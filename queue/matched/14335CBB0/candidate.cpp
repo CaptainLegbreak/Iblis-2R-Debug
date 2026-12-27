@@ -170,6 +170,8 @@ void sub_00000001433867A0(void*, int);   // 0x00000001433867A0
 void sub_0000000143391760(void*);   // 0x0000000143391760
 int sub_00000001433C7FD0(unsigned char);   // 0x00000001433C7FD0
 
+extern int g_00000001481A4510[];   // 0x00000001481A4510
+
 // 0x000000014335CBB0
 void* sub_000000014335CBB0(Object_14335CBB0_4* pArg1, void* pArg2, void* pArg3, Object_14335CBB0_13* pArg4)
 {
@@ -204,7 +206,7 @@ void* sub_000000014335CBB0(Object_14335CBB0_4* pArg1, void* pArg2, void* pArg3, 
             return pArg2;
         }
         Object_14335CBB0_10 tLocal11;
-        tLocal11.n00 = ((int*)((void*)""))[(unsigned int)tLocal2.n09];
+        tLocal11.n00 = g_00000001481A4510[(unsigned int)tLocal2.n09];
         tLocal11.n08 = 0;
         switch ((int)tLocal2.n08)
         {
@@ -265,7 +267,7 @@ void* sub_000000014335CBB0(Object_14335CBB0_4* pArg1, void* pArg2, void* pArg3, 
             return pArg2;
         }
         Object_14335CBB0_12 tLocal19;
-        tLocal19.n00 = ((int*)((void*)""))[(unsigned int)tLocal2.n09];
+        tLocal19.n00 = g_00000001481A4510[(unsigned int)tLocal2.n09];
         switch ((int)tLocal2.n08)
         {
         case 0:

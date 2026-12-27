@@ -174,6 +174,7 @@ void* sub_0000000142CC1790(Object_142CC1790*, Object_142CC1790*, Object_142CC179
 void* sub_0000000142CC6010(void*);   // 0x0000000142CC6010
 unsigned char* sub_0000000142E6E5B0(sub_0000000142E6F140_Object*);   // 0x0000000142E6E5B0
 void* sub_0000000142E75E50(void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, int);   // 0x0000000142E75E50
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000142E76B10(void*, Object_142E76B10*);   // 0x0000000142E76B10
 void* sub_0000000142E81080(Object_142E81080*, void*, void*);   // 0x0000000142E81080
 void* sub_0000000142E81520(void*, void*);   // 0x0000000142E81520
@@ -183,14 +184,21 @@ void sub_0000000142EF64C0(Object_142EF64C0*, void*);   // 0x0000000142EF64C0
 void sub_0000000142EF6520(sub_0000000142EF6520_Object*);   // 0x0000000142EF6520
 void* sub_0000000142EF8B50();   // 0x0000000142EF8B50
 float sub_0000000142EF9590(void*, void*, void*, void*, unsigned char);   // 0x0000000142EF9590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000142EF9930(Object_142EF9930_1*, Object_142EF9930*);   // 0x0000000142EF9930
 void* sub_0000000142F9EF40(void*, void*);   // 0x0000000142F9EF40
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000142F9FBC0(Object_142F9FBC0_1*, void*, float);   // 0x0000000142F9FBC0
 void* sub_00000001430ADFC0(Object_1430ADFC0_2*, void*, void*);   // 0x00000001430ADFC0
 void sub_00000001430C1AF0(void*, void*, unsigned char);   // 0x00000001430C1AF0
 void SubmitDrawCalls(void**, void*, void*);   // 0x00000001431E6570
 
 namespace OmniShadows { void Render(Object_142F76880_3* pArg1, Object_142F76880_2* pArg2, void* pArg3); }
+extern Object_142F76880_20 g_00000001479BD710[];   // 0x00000001479BD710
+// iblis: differs the types here are placeholders, and the code is the same
+extern Object_142F76880_7 g_0000000147B63038;   // 0x0000000147B63038
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x0000000142F76880
 void OmniShadows::Render(Object_142F76880_3* pArg1, Object_142F76880_2* pArg2, void* pArg3)
 {
@@ -218,7 +226,7 @@ void OmniShadows::Render(Object_142F76880_3* pArg1, Object_142F76880_2* pArg2, v
             tLocal2.p48 = &pArg1->n818;
             Object_142F76880_6 tLocal4;
             tLocal2.p50 = sub_0000000141023EC0((Object_141023EC0*)(&tLocal3), &tLocal4, ((Object_142F76880_5*)sub_0000000142F9EF40(tLocal2.p48, (void*)(long long)tLocal2.n00))->p00);
-            *(Object_142F76880_7*)(&tLocal2.nC8) = *(Object_142F76880_7*)(void*)"";
+            *(Object_142F76880_7*)(&tLocal2.nC8) = g_0000000147B63038;
             Object_142F76880_7 tLocal5;
             tLocal5 = *(Object_142F76880_7*)(&tLocal2.nC8);
             Object_142F76880_9 tLocal6;
@@ -249,7 +257,7 @@ void OmniShadows::Render(Object_142F76880_3* pArg1, Object_142F76880_2* pArg2, v
             tLocal12 = *(Object_142F76880_15*)sub_0000000142E75E50(&tLocal11, tLocal2.pA8, tLocal2.pA0, &((Object_142F76880_17*)pArg1)[tLocal2.n00], &pArg1->n610, &((Object_142F76880_17*)pArg1)[tLocal2.n00].n40, &((Object_142F76880_17*)pArg1)[tLocal2.n00].n40, &((Object_142F76880_17*)pArg1)[tLocal2.n00].n80, tLocal2.p98, tLocal2.p90, 0);
             sub_0000000142E76B10(pArg2->p00, (Object_142E76B10*)(&tLocal12));
             Object_142F76880_19 tLocal13;
-            sub_00000001430ADFC0((Object_1430ADFC0_2*)pArg2, &tLocal13, (Object_142F76880_20*)(void*)"" + tLocal2.n00);
+            sub_00000001430ADFC0((Object_1430ADFC0_2*)pArg2, &tLocal13, g_00000001479BD710 + tLocal2.n00);
             Object_142F76880_7 tLocal14;
             tLocal14 = *(Object_142F76880_7*)(&tLocal13);
             SubmitDrawCalls((void**)pArg2, &tLocal14, (void*)32768);

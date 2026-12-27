@@ -133,6 +133,7 @@ struct Interface_143357C30_1
 
 extern char g_00000001481A4BE8[];   // 0x00000001481A4BE8
 extern char g_00000001481AB080[];   // 0x00000001481AB080
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 bool sub_000000014101F7F0(unsigned char*);   // 0x000000014101F7F0
 int sub_00000001430C3A70(int);   // 0x00000001430C3A70
@@ -152,6 +153,8 @@ void* sub_00000001433867D0(void*, int);   // 0x00000001433867D0
 void sub_000000014338B7B0(void*, void*);   // 0x000000014338B7B0
 void sub_0000000143391A80(void*);   // 0x0000000143391A80
 void sub_000000014339FA40(void*, void*, void*, void*);   // 0x000000014339FA40
+
+extern int g_00000001481A4BF8[];   // 0x00000001481A4BF8
 
 // 0x0000000143357C30
 void* sub_0000000143357C30(Object_143357C30* pArg1, Object_143357C30_5* pArg2, Object_143357C30_7* pArg3, unsigned char nArg4, Object_143357C30_9* pArg5)
@@ -181,7 +184,7 @@ void* sub_0000000143357C30(Object_143357C30* pArg1, Object_143357C30_5* pArg2, O
     {
         sub_00000001433867D0(&nLocal7, 0x1000);
     }
-    int nLocal8 = ((int*)((void*)""))[(unsigned int)nArg4];
+    int nLocal8 = g_00000001481A4BF8[(unsigned int)nArg4];
     if (sub_00000001430C3A70(sub_00000001430C3A90(pArg3->n04, 256)))
     {
         nLocal8 = 0x400000;

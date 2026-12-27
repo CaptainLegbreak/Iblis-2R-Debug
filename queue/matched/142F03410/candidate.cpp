@@ -31,21 +31,25 @@ struct Object_142F03410_1
 
 namespace tracy { 
 float ZoneScoped(void*, void*, unsigned char);   // 0x000000014033A3B0
+// iblis: differs the types here are placeholders, and the code is the same
 }
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void* sub_0000000141974FF0();   // 0x0000000141974FF0
 unsigned char sub_00000001419755C0(Object_1419755C0*, int, unsigned char, int);   // 0x00000001419755C0
 int sub_0000000142B359B0(void*, int);   // 0x0000000142B359B0
 int sub_0000000142F11250(void*);   // 0x0000000142F11250
+// iblis: differs the types here are placeholders, and the code is the same
 
 namespace RenderGraph {
+extern char g_0000000147B11E18[];   // 0x0000000147B11E18
+
 // 0x0000000142F03410
 void WaitForFrameWork(Object_142F03410* pArg1)
 {
 #line 435 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Render\\src\\render_graph.cpp"
     D2_ASSERT_TEXT_MESSAGE(pArg1->n5F68, "m_graphExecuting", "Cannot end a RenderGraph frame that was never started. Call BeginFrameWork first.");
     Object_142F03410_1 tLocal1;
-    tracy::ZoneScoped(&tLocal1, (void*)"", 1);
+    tracy::ZoneScoped(&tLocal1, g_0000000147B11E18, 1);
     while (sub_0000000142B359B0(&pArg1->n5828, 2) != sub_0000000142F11250(pArg1))
     {
         int nLocal2 = 0;

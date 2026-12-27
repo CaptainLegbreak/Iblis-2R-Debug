@@ -161,6 +161,7 @@ void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 float sub_000000014101D2E0(void*);   // 0x000000014101D2E0
 // iblis: differs the object is seen here through a placeholder type of this unit
 void* sub_0000000141023EC0(void*, void*, void*);   // 0x0000000141023EC0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000141025160(Object_141025160_1*, void*);   // 0x0000000141025160
 void* sub_00000001413AF190();   // 0x00000001413AF190
 sub_0000000142E707A0_Record* sub_0000000142B782F0();   // 0x0000000142B782F0
@@ -173,11 +174,13 @@ void* sub_0000000142CC1790(Object_142CC1790*, Object_142CC1790*, Object_1430F6F6
 void* sub_0000000142CC1EC0(Object_142CC1EC0*);   // 0x0000000142CC1EC0
 void* sub_0000000142CC6010(void*);   // 0x0000000142CC6010
 namespace PopcornManager { 
-void SubmitDrawCalls(void*, int, void*, void*, void*);   // 0x0000000142DA1B60
+void SubmitDrawCalls_142DA1B60(void*, int, void*, void*, void*);   // 0x0000000142DA1B60
+// iblis: differs the types here are placeholders, and the code is the same
 }
 bool sub_0000000142DA1E40(void*, Object_142E0C080*);   // 0x0000000142DA1E40
 unsigned char* sub_0000000142E6E5B0(sub_0000000142E6F140_Object*);   // 0x0000000142E6E5B0
 void sub_0000000142E76B10(void*, void*);   // 0x0000000142E76B10
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000142E81080(Object_142E81080*, void*, void*);   // 0x0000000142E81080
 void* sub_0000000142E81520(void*, void*);   // 0x0000000142E81520
 void sub_0000000142EF4D80(void*);   // 0x0000000142EF4D80
@@ -195,6 +198,9 @@ void* sub_00000001430F5450(void*, void*);   // 0x00000001430F5450
 void SubmitDrawCalls(void**, void*, void*);   // 0x00000001431E6570
 
 namespace ForwardRenderPass {
+extern Object_1430F6F60_1 g_000000014826EF50;   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x00000001430F6F60
 void RenderToCaptureSurface_1430F6F60(Object_1430F6F60_7* pArg1, void* pArg2, Object_1430F6F60_3* pArg3)
 {
@@ -254,14 +260,14 @@ void RenderToCaptureSurface_1430F6F60(Object_1430F6F60_7* pArg1, void* pArg2, Ob
     sub_0000000142F002A0((Object_142F002A0*)pLocal4, (Object_142F002A0_3*)(&tLocal34), 288, 256, 0);
     Object_1430F6F60_26* pLocal35 = (Object_1430F6F60_26*)tLocal34.p08;
     *(Object_1430F6F60_1*)(&pLocal35->n80) = tLocal3;
-    *(Object_1430F6F60_1*)pLocal35 = *(Object_1430F6F60_1*)(void*)"";
+    *(Object_1430F6F60_1*)pLocal35 = g_000000014826EF50;
     void* pLocal36 = pArg3->p00;
     sub_0000000142EF66F0(pLocal36, 0, tLocal34.p00, tLocal34.n10, 288);
     void* pLocal37 = sub_00000001413AF190();
     void* pLocal38 = ((Interface_1430F6F60*)pArg1)->vf1();
     Object_1430F6F60_27 tLocal39;
     sub_0000000142BC63C0(&tLocal39, (void*)sub_0000000142DA1E40);
-    PopcornManager::SubmitDrawCalls(pLocal37, 0, &tLocal39, pLocal38, pArg3);
+    PopcornManager::SubmitDrawCalls_142DA1B60(pLocal37, 0, &tLocal39, pLocal38, pArg3);
     sub_0000000142C9CA30(&tLocal39);
     sub_0000000142EF4D80(pArg3->p00);
     sub_0000000142EF6520((sub_0000000142EF6520_Object*)pArg3->p00);

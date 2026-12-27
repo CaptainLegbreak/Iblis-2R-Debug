@@ -17,6 +17,9 @@ struct Object_1430E7C80_1
 };
 
 
+extern Object_1430E7C80_1 g_0000000147CBF920[];   // 0x0000000147CBF920
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x00000001430E7C80
 int sub_00000001430E7C80(Object_1430E7C80* pArg1)
 {
@@ -25,6 +28,6 @@ int sub_00000001430E7C80(Object_1430E7C80* pArg1)
     case 0:
         return pArg1->n87C;
     default:
-        return ((Object_1430E7C80_1*)((void*)""))[pArg1->n808].n0C;
+        return g_0000000147CBF920[pArg1->n808].n0C;
     }
 }

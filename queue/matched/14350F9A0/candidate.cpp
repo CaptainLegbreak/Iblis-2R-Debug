@@ -27,9 +27,12 @@ struct Object_14350F9A0_2
 
 int sub_000000014350F6A0(long long, long long, int);   // 0x000000014350F6A0
 void* sub_000000014350F700(int, void*);   // 0x000000014350F700
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014350F920(void*, int);   // 0x000000014350F920
 void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
 extern "C" void* memcpy(void*, const void*, unsigned long long);
+
+extern Object_14350F9A0_2 g_000000014820C050[];   // 0x000000014820C050
 
 // 0x000000014350F9A0
 int SCompCompress(void* pArg1, Object_14350F9A0* pArg2, long long nArg3, unsigned int nArg4, void* pArg5)
@@ -91,11 +94,11 @@ int SCompCompress(void* pArg1, Object_14350F9A0* pArg2, long long nArg3, unsigne
     int nLocal6 = 6;
     for (; nLocal6 >= 0; --nLocal6)
     {
-        if (nLocal3 & ((Object_14350F9A0_2*)((void*)"@"))[nLocal6].n00)
+        if (nLocal3 & g_000000014820C050[nLocal6].n00)
         {
             ++nLocal4;
         }
-        nLocal5 &= ~((Object_14350F9A0_2*)((void*)"@"))[nLocal6].n00;
+        nLocal5 &= ~g_000000014820C050[nLocal6].n00;
     }
     if (nLocal5)
     {
@@ -112,7 +115,7 @@ int SCompCompress(void* pArg1, Object_14350F9A0* pArg2, long long nArg3, unsigne
     nLocal6 = 6;
     for (; nLocal6 >= 0; --nLocal6)
     {
-        if (nLocal3 & ((Object_14350F9A0_2*)((void*)"@"))[nLocal6].n00)
+        if (nLocal3 & g_000000014820C050[nLocal6].n00)
         {
             --nLocal4;
             void* pLocal11 = nLocal4 & 1 ? pLocal8 : pArg1;

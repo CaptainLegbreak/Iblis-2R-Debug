@@ -77,13 +77,16 @@ extern char g_000000014B01C948[];   // 0x000000014B01C948
 extern char g_000000014B01C9C8[];   // 0x000000014B01C9C8
 extern char g_000000014B01C9D8[];   // 0x000000014B01C9D8
 void* sub_0000000140335370(void*);   // 0x0000000140335370
+// iblis: differs the types here are placeholders, and the code is the same
 namespace tracy { 
 float ZoneScoped(void*, void*, unsigned char);   // 0x000000014033A3B0
+// iblis: differs the types here are placeholders, and the code is the same
 }
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void* sub_0000000140354F20(void*, void*, void*);   // 0x0000000140354F20
 void FreeBuffer(Buffer&);   // 0x0000000140366EE0
 void* sub_00000001404B6580(void*, void*);   // 0x00000001404B6580
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140947140(void*, void*, void*);   // 0x0000000140947140
 void sub_0000000140948F80(void*);   // 0x0000000140948F80
 void* sub_000000014101AC30(void*, void*, unsigned char);   // 0x000000014101AC30
@@ -91,8 +94,10 @@ void sub_000000014101E140(Object_14101E140*);   // 0x000000014101E140
 void sub_000000014101E2A0(void*);   // 0x000000014101E2A0
 void sub_000000014102B350(void*);   // 0x000000014102B350
 void* sub_00000001410625B0(void*, void*);   // 0x00000001410625B0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001410668D0(void*);   // 0x00000001410668D0
 void* sub_000000014106B4B0(void*);   // 0x000000014106B4B0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001412AEB50(void*, void*);   // 0x00000001412AEB50
 void* sub_0000000142B58980(void*);   // 0x0000000142B58980
 void* sub_0000000142C86FC0(void*, void*);   // 0x0000000142C86FC0
@@ -107,6 +112,9 @@ bool sub_0000000142D91330(Object_142D91330*, void*, void*);   // 0x0000000142D91
 // iblis: differs the result is used here
 void sub_0000000142D9C110(void*);   // 0x0000000142D9C110
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern char g_00000001479D71D0[];   // 0x00000001479D71D0
 
 // 0x0000000142D7EAC0
 void* sub_0000000142D7EAC0(void* pArg1, void* pArg2, void* pArg3)
@@ -177,7 +185,7 @@ void* sub_0000000142D7EAC0(void* pArg1, void* pArg2, void* pArg3)
         Object_142D7EAC0_8 tLocal19;
         sub_000000014101AC30(&tLocal19, g_000000014B01C948, g_00000001479D0D27);
         Object_142D7EAC0_9 tLocal20;
-        tracy::ZoneScoped(&tLocal20, (void*)"", 1);
+        tracy::ZoneScoped(&tLocal20, g_00000001479D71D0, 1);
         sub_000000014102B350(&tLocal19);
         sub_000000014033AAB0(&tLocal20);
         void* pLocal21 = sub_0000000142B58980(g_000000014B01C9C8);

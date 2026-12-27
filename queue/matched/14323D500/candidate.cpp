@@ -26,6 +26,8 @@ struct Object_14323D500_1
 void* ft_mem_realloc(FT_MemoryRec_FT*, long, long, long, void*, int*);   // 0x00000001431FCEA0
 void sub_00000001431FD090(Object_1431FD090*, void*);   // 0x00000001431FD090
 
+extern Object_14323D500_1 g_00000001481790A0;   // 0x00000001481790A0
+
 // 0x000000014323D500
 int sub_000000014323D500(Object_14323D500* pArg1, int nArg2, void* pArg3)
 {
@@ -43,7 +45,7 @@ int sub_000000014323D500(Object_14323D500* pArg1, int nArg2, void* pArg3)
         pArg1->p00 = 0;
         pArg1->p10 = 0;
         pArg1->p08 = 0;
-        *(Object_14323D500_1*)(&pArg1->n40) = *(Object_14323D500_1*)(void*)"";
+        *(Object_14323D500_1*)(&pArg1->n40) = g_00000001481790A0;
     }
     if (nLocal1)
     {

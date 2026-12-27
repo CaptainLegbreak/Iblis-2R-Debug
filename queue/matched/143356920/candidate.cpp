@@ -421,6 +421,7 @@ struct Interface_143356920_2
 extern char g_00000001481AB050[];   // 0x00000001481AB050
 extern char g_00000001481AB068[];   // 0x00000001481AB068
 extern char g_00000001481AB080[];   // 0x00000001481AB080
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 void* sub_0000000141430210(void*, void*);   // 0x0000000141430210
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
@@ -497,6 +498,8 @@ struct ShaderViewDesc_143356920
     float f34;                          // 0x1C
     long long _unk0x20;
 };
+extern int g_00000001481A4E40[];   // 0x00000001481A4E40
+
 // 0x0000000143356920
 void* sub_0000000143356920(Object_143356920* pArg1, void* pArg2)
 {
@@ -546,7 +549,7 @@ void* sub_0000000143356920(Object_143356920* pArg1, void* pArg2)
     unsigned int nLocal9 = 0;
     for (; nLocal9 < (unsigned int)sub_00000001433765C0(pArg1->a4B0); ++nLocal9)
     {
-        nLocal2 = ((Interface_143356920*)pLocal1)->vf9(((int*)((void*)""))[nLocal9], g_00000001481AB050, sub_000000014336DA20(&pArg1->a4B0[nLocal9]));
+        nLocal2 = ((Interface_143356920*)pLocal1)->vf9(g_00000001481A4E40[nLocal9], g_00000001481AB050, sub_000000014336DA20(&pArg1->a4B0[nLocal9]));
         if (nLocal2 < 0)
         {
             ErrorText_143356920 tError1;

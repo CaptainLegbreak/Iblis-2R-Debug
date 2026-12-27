@@ -59,11 +59,13 @@ int sub_00000001432EA1B0(unsigned char, unsigned char);   // 0x00000001432EA1B0
 void* sub_00000001433288A0(void*, int);   // 0x00000001433288A0
 int sub_00000001433C7FD0(unsigned char);   // 0x00000001433C7FD0
 
+extern int g_00000001481A0340[];   // 0x00000001481A0340
+
 // 0x00000001432F4B30
 int sub_00000001432F4B30(Object_1432F4B30* pArg1, unsigned char nArg2, E8 nArg3)
 {
     int nLocal1 = 0;
-    int nLocal2 = ((int*)((void*)""))[(unsigned int)nArg2];
+    int nLocal2 = g_00000001481A0340[(unsigned int)nArg2];
     if (!nLocal2)
     {
         return nLocal1;

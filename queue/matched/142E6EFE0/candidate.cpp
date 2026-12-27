@@ -38,6 +38,9 @@ void* sub_000000014040E800(void*, void*);   // 0x000000014040E800
 float sub_00000001406EA920(Object_1406EA920*);   // 0x00000001406EA920
 void* sub_000000014101FBF0(Object_14101FBF0*, Object_14101FBF0_1*, Object_14101FBF0_2*);   // 0x000000014101FBF0
 void sub_0000000142E6EEE0(void*, void*, void*, void*);   // 0x0000000142E6EEE0
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern char g_0000000147A97E38[];   // 0x0000000147A97E38
 
 // 0x0000000142E6EFE0
 float sub_0000000142E6EFE0(Object_142E6EFE0* pArg1, void* pArg2)
@@ -46,7 +49,7 @@ float sub_0000000142E6EFE0(Object_142E6EFE0* pArg1, void* pArg2)
     float fLocal2 = pArg1->f154 * 0.5f;
     Object_142E6EFE0_1 tLocal3;
     sub_0000000142E6EEE0(pArg1, &tLocal3, &fLocal1, pArg2);
-    void* pLocal4 = sub_000000014040E800(&fLocal1, (void*)"");
+    void* pLocal4 = sub_000000014040E800(&fLocal1, g_0000000147A97E38);
     Object_142E6EFE0_2 tLocal5;
     sub_0000000142E6EEE0(pArg1, &tLocal5, &pLocal4, pArg2);
     Object_142E6EFE0_4 tLocal6;

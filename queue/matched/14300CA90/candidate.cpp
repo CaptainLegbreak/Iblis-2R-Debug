@@ -44,8 +44,8 @@ struct Array_140572060
     ~Array_140572060();   // 0x0000000140572060
     void* _unk0x00[1];
 };
-void* sub_000000014033DC20(void*);   // 0x000000014033DC20
-void* sub_00000001405715E0(void*);   // 0x00000001405715E0
+void* c_str(void*);   // 0x000000014033DC20
+void* D2DebugString(void*);   // 0x00000001405715E0
 int sub_000000014066A710(void*);   // 0x000000014066A710
 void* sub_00000001406E6670(void*);   // 0x00000001406E6670
 void sub_0000000141066AE0(void*);   // 0x0000000141066AE0
@@ -71,6 +71,9 @@ int sub_0000000142B83540(void*, void*, void*, int, void*, void*, unsigned char);
 bool sub_000000014300B9D0(int, void*);   // 0x000000014300B9D0
 void sub_000000014300BF80(Object_14300C1B0*, int, void*, Object_14300BF80_2*, unsigned char, unsigned char, unsigned char);   // 0x000000014300BF80
 
+extern Object_14300CA90_4 g_000000014826EF50;   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x000000014300CA90
 void sub_000000014300CA90(void* pArg1, void* pArg2, int nArg3)
 {
@@ -88,7 +91,7 @@ void sub_000000014300CA90(void* pArg1, void* pArg2, int nArg3)
         return;
     }
     Object_14300CA90_1 tLocal4;
-    sub_00000001405715E0(&tLocal4);
+    D2DebugString(&tLocal4);
     void* pLocal5 = sub_00000001406E6670(pArg2);
     if (sub_00000001411AD9E0((Object_1411AD9E0*)pLocal5, 0, &tLocal4))
     {
@@ -96,9 +99,9 @@ void sub_000000014300CA90(void* pArg1, void* pArg2, int nArg3)
         void* pLocal7 = sub_00000001406E6670(pArg2);
         sub_00000001411ADB00((Object_1411ADB00*)pLocal7, 1, &nLocal6);
         Object_14300CA90_2 tLocal8;
-        sub_00000001405715E0(&tLocal8);
+        D2DebugString(&tLocal8);
         Object_14300CA90_3 tLocal9;
-        sub_00000001405715E0(&tLocal9);
+        D2DebugString(&tLocal9);
         void* pLocal10 = sub_00000001406E6670(pArg2);
         sub_00000001411AD9E0((Object_1411AD9E0*)pLocal10, 2, &tLocal8);
         void* pLocal11 = sub_00000001406E6670(pArg2);
@@ -107,7 +110,7 @@ void sub_000000014300CA90(void* pArg1, void* pArg2, int nArg3)
         int nLocal13;
         if (nLocal6)
         {
-            tLocal12 = *(Object_14300CA90_4*)(void*)"";
+            tLocal12 = g_000000014826EF50;
             nLocal13 = nArg3;
         }
         else
@@ -120,9 +123,9 @@ void sub_000000014300CA90(void* pArg1, void* pArg2, int nArg3)
         sub_00000001411ADB00((Object_1411ADB00*)pLocal15, 4, &nLocal14);
         bool nLocal16 = !nLocal14;
         void* pLocal17 = Renderer::GetInstance();
-        void* pLocal18 = sub_000000014033DC20(&tLocal9);
-        void* pLocal19 = sub_000000014033DC20(&tLocal8);
-        void* pLocal20 = sub_000000014033DC20(&tLocal4);
+        void* pLocal18 = c_str(&tLocal9);
+        void* pLocal19 = c_str(&tLocal8);
+        void* pLocal20 = c_str(&tLocal4);
         int nLocal21 = sub_0000000142B83540(pLocal17, pLocal20, &tLocal12, nLocal13, pLocal19, pLocal18, (unsigned char)nLocal16);
         if (sub_0000000141133560(pLocal1, nLocal21))
         {

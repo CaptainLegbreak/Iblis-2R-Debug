@@ -158,11 +158,13 @@ void sub_0000000142EF6520(sub_0000000142EF6520_Object*);   // 0x0000000142EF6520
 int sub_0000000142EF66F0(void*, int, void*, int, int);   // 0x0000000142EF66F0
 void* sub_0000000142EF8B50();   // 0x0000000142EF8B50
 float sub_0000000142EF9590(void*, void*, void*, void*, unsigned char);   // 0x0000000142EF9590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000142EF9930(Object_142EF9930_1*, Object_142EF9930*);   // 0x0000000142EF9930
 void* sub_0000000142F002A0(Object_142F002A0*, Object_142F002A0_3*, unsigned int, int, int);   // 0x0000000142F002A0
 // iblis: differs the caller passes 4 bytes
 void* sub_0000000142F83C20(void*, void*);   // 0x0000000142F83C20
 void* sub_0000000142F9EF40(void*, void*);   // 0x0000000142F9EF40
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000142F9FD70(Object_142F9FD70*);   // 0x0000000142F9FD70
 void* sub_0000000142F9FE40(void*, void*);   // 0x0000000142F9FE40
 void sub_00000001430C1AF0(void*, void*, unsigned char);   // 0x00000001430C1AF0
@@ -171,6 +173,9 @@ Object_142F70FB0_9 bcInverse44(void*);   // 0x000000014379B630
 // iblis: differs it hands back a struct
 
 namespace DirectLightShadows { void RenderVFX(Object_142F70FB0_5* pArg1, Object_142F70FB0_2* pArg2, void* pArg3); }
+extern Object_142F70FB0_9 g_000000014826EF50;   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x0000000142F70FB0
 void DirectLightShadows::RenderVFX(Object_142F70FB0_5* pArg1, Object_142F70FB0_2* pArg2, void* pArg3)
 {
@@ -213,7 +218,7 @@ void DirectLightShadows::RenderVFX(Object_142F70FB0_5* pArg1, Object_142F70FB0_2
     sub_0000000142E76B10(pArg2->p00, (Object_142E76B10*)(&tLocal8));
     sub_0000000142F002A0((Object_142F002A0*)tLocal2.p10, (Object_142F002A0_3*)(&tLocal2.pB0), 288, 256, 0);
     tLocal2.p80 = tLocal2.pB8;
-    *(Object_142F70FB0_9*)tLocal2.p80 = *(Object_142F70FB0_9*)(void*)"";
+    *(Object_142F70FB0_9*)tLocal2.p80 = g_000000014826EF50;
     tLocal2.p88 = pArg2->p00;
     sub_0000000142EF66F0(tLocal2.p88, 0, tLocal2.pB0, tLocal2.nC0, 288);
     tLocal2.p90 = sub_00000001413AF190();

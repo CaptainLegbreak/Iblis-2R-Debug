@@ -78,9 +78,11 @@ void sub_000000014101E140(Object_14101E140*);   // 0x000000014101E140
 void sub_00000001410668D0(void*);   // 0x00000001410668D0
 bool sub_000000014106B240(void*);   // 0x000000014106B240
 void* sub_000000014106B4B0(void*);   // 0x000000014106B4B0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014106F7E0(Object_14106F570*);   // 0x000000014106F7E0
 void* sub_0000000142C86FC0(void*, void*);   // 0x0000000142C86FC0
 void* sub_0000000142CA16D0(void*, void*);   // 0x0000000142CA16D0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000142D75CF0(Object_142D75CF0*, unsigned char);   // 0x0000000142D75CF0
 void sub_0000000142D82DA0(void*, void*);   // 0x0000000142D82DA0
 void* sub_0000000142D8B9E0(Object_142D8B9E0*, void*, void*, Object_142D8B9E0_1*, void*);   // 0x0000000142D8B9E0
@@ -89,12 +91,17 @@ void sub_0000000142D8E0E0(void*);   // 0x0000000142D8E0E0
 void sub_0000000142D8E260(Object_142D8E260*);   // 0x0000000142D8E260
 void sub_0000000142D8ED70(void*);   // 0x0000000142D8ED70
 bool sub_0000000142D8F520(void*, void*);   // 0x0000000142D8F520
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000142D8FC30(void*);   // 0x0000000142D8FC30
 void* sub_0000000142D9A0A0(void*, void*);   // 0x0000000142D9A0A0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000142D9B710(void*, void*, void*);   // 0x0000000142D9B710
 void sub_0000000142D9C110(void*);   // 0x0000000142D9C110
 void sub_0000000142D9C3D0(Object_142D9C3D0_1*, void*);   // 0x0000000142D9C3D0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern char g_00000001479D6460[];   // 0x00000001479D6460
 
 // 0x0000000142D7CFA0
 void UploadTextureDataFromFile(void* pArg1, void* pArg2, void* pArg3)
@@ -104,7 +111,7 @@ void UploadTextureDataFromFile(void* pArg1, void* pArg2, void* pArg3)
     Object_142D7CFA0 tLocal2;
     sub_0000000142D8D6F0(&tLocal2, g_000000014B01C948, g_00000001479D0D27);
     Object_142D7CFA0_1 tLocal3;
-    ZoneScoped((Object_14033A3B0*)(&tLocal3), (void*)"", 1);
+    ZoneScoped((Object_14033A3B0*)(&tLocal3), g_00000001479D6460, 1);
     sub_0000000142D9C110(&tLocal2);
     sub_000000014033AAB0(&tLocal3);
     Object_142D7CFA0_2 tLocal4;

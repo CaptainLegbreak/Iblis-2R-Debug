@@ -16,8 +16,11 @@ int sub_00000001430C3AB0(int, int);   // 0x00000001430C3AB0
 int sub_00000001432B1720(int);   // 0x00000001432B1720
 int sub_00000001433C7FD0(unsigned char);   // 0x00000001433C7FD0
 
+extern int g_00000001481A0340[];   // 0x00000001481A0340
+extern int g_00000001481A0560[];   // 0x00000001481A0560
+
 // 0x00000001432EA110
 int sub_00000001432EA110(Object_1432EA110* pArg1)
 {
-    return !pArg1->n3C && (!sub_00000001432B1720(pmGetFormatTypeFlags(sub_00000001433C7FD0(pArg1->n08), 32)) || !sub_00000001430C3A80(sub_00000001430C3AB0(pArg1->n04, 1))) ? ((int*)((void*)""))[pArg1->n08] : ((int*)((void*)""))[pArg1->n08];
+    return !pArg1->n3C && (!sub_00000001432B1720(pmGetFormatTypeFlags(sub_00000001433C7FD0(pArg1->n08), 32)) || !sub_00000001430C3A80(sub_00000001430C3AB0(pArg1->n04, 1))) ? g_00000001481A0340[pArg1->n08] : g_00000001481A0560[pArg1->n08];
 }

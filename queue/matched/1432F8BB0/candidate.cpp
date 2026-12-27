@@ -102,13 +102,17 @@ void* sub_00000001432F6BD0(Object_1432F6BD0*, void*, int);   // 0x00000001432F6B
 void sub_00000001432F6C30(void*, Object_1432F6C30*, void*);   // 0x00000001432F6C30
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
+extern int g_00000001481A0918[];   // 0x00000001481A0918
+extern int g_00000001481A0990[];   // 0x00000001481A0990
+extern Object_1432F8BB0_2 g_00000001481A09A0[];   // 0x00000001481A09A0
+
 // 0x00000001432F8BB0
 void* sub_00000001432F8BB0(Object_1432F8BB0_3* pArg1, void* pArg2, Object_1432F8BB0* pArg3, Object_1432F8BB0_5* pArg4)
 {
-    int nLocal1 = ((int*)((void*)""))[(unsigned int)pArg3->n00];
-    int nLocal2 = ((int*)((void*)""))[(unsigned int)pArg3->n01];
-    int nLocal3 = ((int*)((void*)""))[(unsigned int)pArg3->n02];
-    int nLocal4 = ((int*)((void*)""))[(unsigned int)pArg3->n03];
+    int nLocal1 = g_00000001481A0918[(unsigned int)pArg3->n00];
+    int nLocal2 = g_00000001481A0918[(unsigned int)pArg3->n01];
+    int nLocal3 = g_00000001481A0918[(unsigned int)pArg3->n02];
+    int nLocal4 = g_00000001481A0990[(unsigned int)pArg3->n03];
     int nLocal5 = pArg3->n08 > 1 ? (nLocal4 & 3) << 7 | 21 | 64 : (nLocal1 & 3) << 4 | (nLocal2 & 3) << 2 | nLocal3 & 3 | (nLocal4 & 3) << 7;
     Object_1432F8BB0_1 tLocal6;
     tLocal6.n00 = nLocal5;
@@ -118,7 +122,7 @@ void* sub_00000001432F8BB0(Object_1432F8BB0_3* pArg1, void* pArg2, Object_1432F8
     tLocal6.f10 = pArg3->f18;
     tLocal6.n14 = pArg3->n08;
     tLocal6.n18 = ((int*)g_00000001481A09E8)[(unsigned int)pArg3->n0C];
-    memcpy(&tLocal6.n1C, (Object_1432F8BB0_2*)(void*)"" + ((unsigned int)pArg3->n0D), 16);
+    memcpy(&tLocal6.n1C, g_00000001481A09A0 + ((unsigned int)pArg3->n0D), 16);
     tLocal6.f2C = pArg3->f10;
     tLocal6.f30 = pArg1->n278 < 0xA000 ? 3.402823466e+38f : pArg3->f14;
     int nLocal7 = ((Interface_1432F8BB0*)pArg1->p58)->vf23(&tLocal6, pArg4);

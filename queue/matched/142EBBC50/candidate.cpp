@@ -147,11 +147,15 @@ struct Object_142EBBC50_24
 
 void* sub_000000014046CED0(Object_14046CED0*, Object_14046CED0_1*, float);   // 0x000000014046CED0
 void* sub_000000014106B7E0(void*, void*, void*);   // 0x000000014106B7E0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001411104E0(void*, float, Object_1411104E0_1*);   // 0x00000001411104E0
 void* sub_00000001413D58D0(void*, void*, void*);   // 0x00000001413D58D0
 void* sub_000000014143FC70(Object_14143FC70*, Object_14143FC70_2*);   // 0x000000014143FC70
 void* sub_00000001414507C0(void*, void*, void*);   // 0x00000001414507C0
 void sub_0000000142EBF820(void*, void*);   // 0x0000000142EBF820
+
+extern char g_0000000147AD8500[];   // 0x0000000147AD8500
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000142EBBC50
 void sub_0000000142EBBC50(void* pArg1, Object_142EBBC50_11* pArg2, void* pArg3)
@@ -173,7 +177,7 @@ void sub_0000000142EBBC50(void* pArg1, Object_142EBBC50_11* pArg2, void* pArg3)
     *(Object_142EBBC50*)aLocal10 = *(Object_142EBBC50*)sub_000000014143FC70((Object_14143FC70*)(&tLocal9), (Object_14143FC70_2*)aLocal8);
     Object_142EBBC50_7 tLocal11;
     char aLocal12[12];
-    *(Object_142EBBC50*)aLocal12 = *(Object_142EBBC50*)sub_00000001414507C0(&tLocal11, pArg1, (void*)"");
+    *(Object_142EBBC50*)aLocal12 = *(Object_142EBBC50*)sub_00000001414507C0(&tLocal11, pArg1, g_0000000147AD8500);
     Object_142EBBC50_8 tLocal13;
     char aLocal14[12];
     *(Object_142EBBC50*)aLocal14 = *(Object_142EBBC50*)sub_000000014143FC70((Object_14143FC70*)(&tLocal13), (Object_14143FC70_2*)aLocal12);

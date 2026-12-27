@@ -77,12 +77,14 @@ Object_14311EEB0 bcGe(Object_1431202F0_1*, Object_1431202F0_2*);   // 0x00000001
 Object_14311EEB0 bcLe(Object_143120400_1*, Object_143120400_2*);   // 0x0000000143120400
 // iblis: differs it hands back a struct
 
+extern char g_0000000147DB6BF0[];   // 0x0000000147DB6BF0
+
 // 0x000000014311EEB0
 void* sub_000000014311EEB0(Object_14311EEB0_1* pArg1, Object_14311EEB0_4* pArg2)
 {
 #line 252 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Render\\src\\light_grid_pass.cpp"
-    D2_ASSERT_TEXT(sub_000000014311FFA0((Object_14311FFA0*)&(const Object_14311EEB0&)bcLe((Object_143120400_1*)(&pArg1->n68), (Object_143120400_2*)"")) && sub_000000014311FFA0((Object_14311FFA0*)&(const Object_14311EEB0&)bcGe((Object_1431202F0_1*)(&pArg1->n68), (Object_1431202F0_2*)g_0000000147DB6BE0)), "bcAll(bcLe(m_computeConstants.GridResolution, s_maxGridResolution)) && bcAll(bcGe(m_computeConstants.GridResolution, s_minGridResolution))");
-    Object_14311EEB0 tLocal1 = sub_00000001431201A0((Object_1431201A0_2*)(&pArg1->n68), (Object_1431201A0_3*)g_0000000147DB6BE0, (Object_1431201A0_4*)"");
+    D2_ASSERT_TEXT(sub_000000014311FFA0((Object_14311FFA0*)&(const Object_14311EEB0&)bcLe((Object_143120400_1*)(&pArg1->n68), (Object_143120400_2*)g_0000000147DB6BF0)) && sub_000000014311FFA0((Object_14311FFA0*)&(const Object_14311EEB0&)bcGe((Object_1431202F0_1*)(&pArg1->n68), (Object_1431202F0_2*)g_0000000147DB6BE0)), "bcAll(bcLe(m_computeConstants.GridResolution, s_maxGridResolution)) && bcAll(bcGe(m_computeConstants.GridResolution, s_minGridResolution))");
+    Object_14311EEB0 tLocal1 = sub_00000001431201A0((Object_1431201A0_2*)(&pArg1->n68), (Object_1431201A0_3*)g_0000000147DB6BE0, (Object_1431201A0_4*)g_0000000147DB6BF0);
     *(Object_14311EEB0*)(&pArg1->n68) = tLocal1;
     void* pLocal2 = &pArg1->n470;
     Object_14311EEB0_3 tLocal4;

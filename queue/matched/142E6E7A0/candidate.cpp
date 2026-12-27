@@ -147,6 +147,7 @@ void* sub_0000000140534DF0(Object_140534880_2*, Object_140534DF0*, Object_140534
 float sub_0000000140535100(float);   // 0x0000000140535100
 void* sub_000000014101FBF0(Object_14101FBF0*, Object_14101FBF0_1*, Object_14101FBF0_2*);   // 0x000000014101FBF0
 void* sub_000000014106B7E0(void*, void*, void*);   // 0x000000014106B7E0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014143FC70(Object_14143FC70*, Object_14143FC70_2*);   // 0x000000014143FC70
 extern "C" float tanf(float);
 
@@ -207,13 +208,15 @@ struct Frame_142E6E7A0_1
     Object_142E6E7A0_2 tLocal33;
 };
 
+extern char g_0000000147A98080[];   // 0x0000000147A98080
+
 // 0x0000000142E6E7A0
 void sub_0000000142E6E7A0(Object_142E6E7A0_1* pArg1, Object_142E6E7A0* pArg2, void* pArg3, void* pArg4)
 {
     Frame_142E6E7A0_1 tFrame1;
     tFrame1.fLocal1 = pArg2->f00 / pArg1->f150 * 2.0f - 1.0f;
     (*(float*)((char*)&tFrame1.fLocal2x + 0)) = pArg2->f04 / pArg1->f154 * (-2.0f) + 1.0f;
-    tFrame1.tLocal4 = *(Object_142E6E7A0_2*)sub_0000000140534DF0((Object_140534880_2*)(&tFrame1.tLocal3), (Object_140534DF0*)(&pArg1->n12C), (Object_140534880_2*)"");
+    tFrame1.tLocal4 = *(Object_142E6E7A0_2*)sub_0000000140534DF0((Object_140534880_2*)(&tFrame1.tLocal3), (Object_140534DF0*)(&pArg1->n12C), (Object_140534880_2*)g_0000000147A98080);
     tFrame1.tLocal6 = *(Object_142E6E7A0_2*)sub_0000000140534DF0((Object_140534880_2*)(&tFrame1.tLocal5), (Object_140534DF0*)(&pArg1->n12C), (Object_140534880_2*)"");
     tFrame1.tLocal8 = *(Object_142E6E7A0_2*)sub_0000000140534DF0((Object_140534880_2*)(&tFrame1.tLocal7), (Object_140534DF0*)(&pArg1->n12C), (Object_140534880_2*)"");
     if (pArg1->n168 == 1)

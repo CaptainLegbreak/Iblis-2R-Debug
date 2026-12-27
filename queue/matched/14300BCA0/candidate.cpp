@@ -47,6 +47,8 @@ Object_14300BCA0 sub_00000001413D5630(Object_1413D5630*);   // 0x00000001413D563
 Object_14300BCA0_1 sub_00000001414507C0(void*, void*);   // 0x00000001414507C0
 // iblis: differs it hands back a struct
 
+extern char g_0000000147C23A00[];   // 0x0000000147C23A00
+
 // 0x000000014300BCA0
 void sub_000000014300BCA0(void* pArg1, void* pArg2, Object_14300BCA0_4* pArg3)
 {
@@ -55,6 +57,6 @@ void sub_000000014300BCA0(void* pArg1, void* pArg2, Object_14300BCA0_4* pArg3)
     Object_14300BCA0_3 tLocal2 = sub_0000000140534BF0(&tLocal1, sub_0000000140535100(pArg3->f08));
     Object_14300BCA0_1 tLocal3 = sub_00000001414507C0(pArg1, (void*)"");
     Object_14300BCA0_3 tLocal4 = sub_0000000140534BF0(&tLocal3, sub_0000000140535100(pArg3->f04));
-    Object_14300BCA0_1 tLocal5 = sub_00000001414507C0(pArg1, (void*)"");
+    Object_14300BCA0_1 tLocal5 = sub_00000001414507C0(pArg1, g_0000000147C23A00);
     *(Object_14300BCA0*)pArg1 = sub_0000000141027E40(pArg1, (void*)&(const Object_14300BCA0&)sub_00000001413D5630((Object_1413D5630*)&(const Object_14300BCA0_3&)sub_0000000141078270((Object_141078270_1*)&(const Object_14300BCA0_3&)sub_0000000141078270((Object_141078270_1*)(&tLocal2), (Object_141078270_2*)(&tLocal4)), (Object_141078270_2*)&(const Object_14300BCA0_3&)sub_0000000140534BF0(&tLocal5, sub_0000000140535100(pArg3->f00)))));
 }

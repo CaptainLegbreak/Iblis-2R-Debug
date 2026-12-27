@@ -102,9 +102,10 @@ struct Interface_142E77BF0
 
 extern char g_000000014B022670[];   // 0x000000014B022670
 extern char g_000000014B0226D0[];   // 0x000000014B0226D0
-void* sub_0000000140339D20(void*, void*);   // 0x0000000140339D20
+void* Lock_143E5C680(void*, void*);   // 0x0000000140339D20
 namespace tracy { 
 float ZoneScoped(void*, void*, unsigned char);   // 0x000000014033A3B0
+// iblis: differs the types here are placeholders, and the code is the same
 }
 void sub_000000014033A950(sub_000000014033A950_Object*);   // 0x000000014033A950
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
@@ -116,11 +117,13 @@ void* sub_0000000142E7DDD0(void*, void*, void*);   // 0x0000000142E7DDD0
 void* sub_0000000142E7FF50(void*);   // 0x0000000142E7FF50
 void* sub_0000000142E84D70(Object_142E7DBC0*, void*, void*);   // 0x0000000142E84D70
 
+extern char g_0000000147A9C018[];   // 0x0000000147A9C018
+
 // 0x0000000142E77BF0
 void* CreateDescriptorTable(Object_142E77BF0_10* pArg1, void* pArg2, void* pArg3, Object_142E77BF0_4* pArg4, void* pArg5)
 {
     Object_142E77BF0 tLocal1;
-    tracy::ZoneScoped(&tLocal1, (void*)"", 1);
+    tracy::ZoneScoped(&tLocal1, g_0000000147A9C018, 1);
     void* pLocal2;
     ((Interface_142E77BF0*)pArg3)->vf29(&pLocal2, pArg4, pArg5);
     if (sub_000000014101F7F0((unsigned char*)(&pLocal2)))
@@ -136,7 +139,7 @@ void* CreateDescriptorTable(Object_142E77BF0_10* pArg1, void* pArg2, void* pArg3
             nLocal6 += ((Object_142E77BF0_5*)pArg4->p08)[nLocal7].n0C;
         }
         void* pLocal8;
-        sub_0000000140339D20(&pLocal8, g_000000014B022670);
+        Lock_143E5C680(&pLocal8, g_000000014B022670);
         sub_0000000142E78310((void*)"!Global", nLocal6);
         sub_0000000142E78310(sub_0000000142E7FF50(&tLocal5), nLocal6);
         Object_142E77BF0_7 tLocal9;

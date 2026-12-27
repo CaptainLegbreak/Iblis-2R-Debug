@@ -125,6 +125,7 @@ void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 float sub_000000014101D2E0(void*);   // 0x000000014101D2E0
 // iblis: differs the object is seen here through a placeholder type of this unit
 void* sub_0000000141023EC0(void*, void*, void*);   // 0x0000000141023EC0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000141024C50(Object_141024C50*, Object_141024C50*);   // 0x0000000141024C50
 void* sub_0000000141025160(void*, void*);   // 0x0000000141025160
 // iblis: differs the object is seen here through a placeholder type of this unit
@@ -132,6 +133,7 @@ void* sub_0000000142CC1790(void*, void*, void*);   // 0x0000000142CC1790
 // iblis: differs the object is seen here through a placeholder type of this unit
 void* sub_0000000142CC6010(void*);   // 0x0000000142CC6010
 void sub_0000000142E76B10(void*, void*);   // 0x0000000142E76B10
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000142E81080(Object_142E81080*, void*, void*);   // 0x0000000142E81080
 void* sub_0000000142E81520(void*, void*);   // 0x0000000142E81520
 void sub_0000000142EF4D80(void*);   // 0x0000000142EF4D80
@@ -143,6 +145,7 @@ void sub_0000000142EF6D80(void*, unsigned char);   // 0x0000000142EF6D80
 // iblis: differs the object is seen here through a placeholder type of this unit
 void* sub_0000000142EF8B50();   // 0x0000000142EF8B50
 float sub_0000000142EF9590(void*, void*, void*, void*, unsigned char);   // 0x0000000142EF9590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000142EF9930(Object_142EF9930_1*, Object_142EF9930*);   // 0x0000000142EF9930
 void* sub_0000000142F9FE40(void*, void*);   // 0x0000000142F9FE40
 void* sub_00000001430BE920(void*, void*);   // 0x00000001430BE920
@@ -153,6 +156,8 @@ void sub_00000001430C1AF0(void*, void*, unsigned char);   // 0x00000001430C1AF0
 void RenderGrass(ClutterSystem*, void*, void*);   // 0x0000000143141A30
 
 namespace GrassVisibilityPass {
+extern Object_14311AA90_6 g_0000000147DB4898;   // 0x0000000147DB4898
+
 // 0x000000014311AA90
 void Render_14311AA90(Object_14311AA90_2* pArg1, void* pArg2, Object_14311AA90_1* pArg3)
 {
@@ -174,7 +179,7 @@ void Render_14311AA90(Object_14311AA90_2* pArg1, void* pArg2, Object_14311AA90_1
     Object_14311AA90_4 tLocal10;
     void* pLocal9 = sub_0000000141023EC0(&tLocal8, &tLocal10, ((Object_14311AA90_5*)sub_0000000142CC6010(pArg1->p10))->p00);
     Object_14311AA90_7 tLocal11;
-    *(Object_14311AA90_6*)(&tLocal11) = *(Object_14311AA90_6*)(void*)"";
+    *(Object_14311AA90_6*)(&tLocal11) = g_0000000147DB4898;
     *(Object_14311AA90_6*)(&tLocal11.n18) = *(Object_14311AA90_6*)(&tLocal11);
     Object_14311AA90_8 tLocal13;
     void* pLocal12 = sub_0000000142CC1790(pLocal9, &tLocal13, &tLocal11.n18);

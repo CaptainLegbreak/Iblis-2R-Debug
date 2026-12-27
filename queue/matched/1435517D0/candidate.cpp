@@ -75,9 +75,13 @@ void* GetAllocator();   // 0x0000000143537290
 void* sub_0000000143539090(void*);   // 0x0000000143539090
 void* sub_0000000143549190(Object_143549190*, void*, void*, void*, void*);   // 0x0000000143549190
 void sub_000000014355BFD0(void*, void*, int, int);   // 0x000000014355BFD0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014355C180(void*, void*);   // 0x000000014355C180
 void* sub_000000014355C240(void*, void*);   // 0x000000014355C240
 void* sub_000000014357FDD0(Object_14357FDD0*);   // 0x000000014357FDD0
+
+extern Object_1435517D0_1 g_0000000148214590;   // 0x0000000148214590
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001435517D0
 void* sub_00000001435517D0(Object_1435517D0* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5)
@@ -109,7 +113,7 @@ void* sub_00000001435517D0(Object_1435517D0* pArg1, void* pArg2, void* pArg3, vo
     sub_000000014355C180(&pArg1->n1C8, GetAllocator());
     sub_000000014355C240(&pArg1->n1E0, GetAllocator());
     pArg1->p1F8 = (void*)(*(long long*)g_0000000148214588);
-    *(Object_1435517D0_1*)(&pArg1->n200) = *(Object_1435517D0_1*)(void*)"";
+    *(Object_1435517D0_1*)(&pArg1->n200) = g_0000000148214590;
     pArg1->p210 = 0;
     pArg1->n218 = 0;
     pArg1->n21C = 0;

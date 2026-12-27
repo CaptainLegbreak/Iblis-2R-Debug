@@ -336,19 +336,25 @@ bool bcIsStrNullOrEmpty(char*);   // 0x0000000140362310
 Object_142FA6310_5 sub_000000014046CED0(Object_14046CED0_1*, float);   // 0x000000014046CED0
 // iblis: differs it hands back a struct
 void* sub_00000001406806C0(void*);   // 0x00000001406806C0
+// iblis: differs the types here are placeholders, and the code is the same
 float sub_00000001406C9900(float);   // 0x00000001406C9900
 void* sub_00000001406E85E0(void*);   // 0x00000001406E85E0
 void* sub_00000001408A61C0(Object_1408A61C0*, Object_1408A61C0_1*);   // 0x00000001408A61C0
 __m128 bcVecSet(float, float, float, float);   // 0x00000001408A7690
 float sub_000000014102B800(float, float);   // 0x000000014102B800
 void* sub_00000001410625B0(void*, void*);   // 0x00000001410625B0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014106B240(void*);   // 0x000000014106B240
 void* sub_000000014106B460(void*);   // 0x000000014106B460
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014106B4B0(void*);   // 0x000000014106B4B0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014106F7A0(Object_14106F570*);   // 0x000000014106F7A0
 void sub_000000014106FAB0(Object_14106FAB0_1*, void*);   // 0x000000014106FAB0
 void* sub_00000001410EEA60(void*, int);   // 0x00000001410EEA60
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000141119D10(void*);   // 0x0000000141119D10
+// iblis: differs the types here are placeholders, and the code is the same
 Object_142FA6310_16 sub_00000001413D5630(Object_1413D5630*);   // 0x00000001413D5630
 // iblis: differs it hands back a struct
 Object_142FA6310_9 sub_00000001414504A0(Object_1414504A0*);   // 0x00000001414504A0
@@ -364,6 +370,7 @@ unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
 void sub_0000000142B84770(Object_142B84770_1*, void*, float);   // 0x0000000142B84770
 void sub_0000000142CA0DF0(void*);   // 0x0000000142CA0DF0
 int sub_0000000142CAAB00(int);   // 0x0000000142CAAB00
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000142CAAB20(int, int);   // 0x0000000142CAAB20
 void* sub_0000000142EA0190(void*, void*, unsigned char);   // 0x0000000142EA0190
 void* sub_0000000142F3EF30(void*, void*, unsigned char);   // 0x0000000142F3EF30
@@ -380,8 +387,10 @@ void sub_0000000142FB43D0(void*, void*);   // 0x0000000142FB43D0
 void* sub_0000000142FB54B0(void*, int);   // 0x0000000142FB54B0
 void* sub_0000000142FB5540(void*, int);   // 0x0000000142FB5540
 void* sub_0000000142FB5580(void*, int);   // 0x0000000142FB5580
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000142FB59F0(void*, int);   // 0x0000000142FB59F0
 bool sub_0000000142FB5A50(void*, int);   // 0x0000000142FB5A50
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000142FB8710(void*, int);   // 0x0000000142FB8710
 void* sub_0000000142FB9740(void*, void*);   // 0x0000000142FB9740
 void* sub_0000000142FB98D0(void*, void*);   // 0x0000000142FB98D0
@@ -393,14 +402,18 @@ Object_142FA6310_9 sub_0000000142FBC320(Object_142FBC320_1*, float);   // 0x0000
 // iblis: differs it hands back a struct
 void* sub_0000000142FBD5C0(Object_142FBD5C0*, Object_142FBD5C0_1*);   // 0x0000000142FBD5C0
 void sub_0000000142FBD6A0(void*, void*);   // 0x0000000142FBD6A0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000142FBDAE0(void*);   // 0x0000000142FBDAE0
 bool sub_0000000142FBDB00(void*);   // 0x0000000142FBDB00
 void* sub_0000000142FBEFF0(void*);   // 0x0000000142FBEFF0
 bool sub_0000000142FBF910(void*);   // 0x0000000142FBF910
 void* sub_0000000142FBFED0(void*);   // 0x0000000142FBFED0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 namespace VisualDataSystem { void TransitionInstance(void* pArg1, Object_142FA6310_1* pArg2); }
+extern Object_142FA6310_5 g_0000000147B8C7C0;   // 0x0000000147B8C7C0
+
 // 0x0000000142FA6310
 void VisualDataSystem::TransitionInstance(void* pArg1, Object_142FA6310_1* pArg2)
 {
@@ -443,7 +456,7 @@ void VisualDataSystem::TransitionInstance(void* pArg1, Object_142FA6310_1* pArg2
             float fLocal21 = 0.0f;
             float fLocal22 = 0.0f;
             Object_142FA6310_5 tLocal23;
-            tLocal23 = *(Object_142FA6310_5*)(void*)"";
+            tLocal23 = g_0000000147B8C7C0;
             void* pLocal24 = pArg2;
             Object_142FA6310_7* pLocal25 = (Object_142FA6310_7*)sub_0000000142FBEFF0(pLocal24);
             void* pLocal26 = sub_0000000142FBFED0(pLocal24);

@@ -193,6 +193,9 @@ bool sub_00000001433B33D0(void*);   // 0x00000001433B33D0
 void* sub_00000001433B3580(void*);   // 0x00000001433B3580
 void* sub_00000001433B5F10(void*);   // 0x00000001433B5F10
 
+extern int g_00000001481A4BF8[];   // 0x00000001481A4BF8
+extern int g_00000001481A4C30[];   // 0x00000001481A4C30
+
 // 0x000000014339AC70
 void sub_000000014339AC70(Object_14339AC70* pArg1)
 {
@@ -213,7 +216,7 @@ void sub_000000014339AC70(Object_14339AC70* pArg1)
         case 2:
         {
             Object_14339AC70_3* pLocal7 = (Object_14339AC70_3*)pLocal6->p00;
-            sub_0000000143365170((Object_143365170*)(&((Object_14339AC70_4*)pLocal1)[nLocal2++]), pLocal7->p10, -1, ((int*)((void*)""))[(unsigned int)pLocal6->n10], ((int*)((void*)""))[(unsigned int)pLocal6->n11], ((int*)((void*)""))[(unsigned int)pLocal6->n12]);
+            sub_0000000143365170((Object_143365170*)(&((Object_14339AC70_4*)pLocal1)[nLocal2++]), pLocal7->p10, -1, g_00000001481A4C30[(unsigned int)pLocal6->n10], g_00000001481A4BF8[(unsigned int)pLocal6->n11], g_00000001481A4BF8[(unsigned int)pLocal6->n12]);
             sub_0000000143365E10(pArg1->p58, pLocal7->p68);
             break;
         }
@@ -222,7 +225,7 @@ void sub_000000014339AC70(Object_14339AC70* pArg1)
         case 6:
         {
             Object_14339AC70_5* pLocal8 = (Object_14339AC70_5*)pLocal6->p00;
-            sub_0000000143365170((Object_143365170*)(&((Object_14339AC70_4*)pLocal1)[nLocal2++]), pLocal8->p10, pLocal6->n14, ((int*)((void*)""))[(unsigned int)pLocal6->n10], sub_0000000143364E40((unsigned char)sub_00000001432B3A10((Object_1432B3A10*)(&pLocal8->n18)), pLocal6->n11), sub_0000000143364E40((unsigned char)sub_00000001432B3A10((Object_1432B3A10*)(&pLocal8->n18)), pLocal6->n12));
+            sub_0000000143365170((Object_143365170*)(&((Object_14339AC70_4*)pLocal1)[nLocal2++]), pLocal8->p10, pLocal6->n14, g_00000001481A4C30[(unsigned int)pLocal6->n10], sub_0000000143364E40((unsigned char)sub_00000001432B3A10((Object_1432B3A10*)(&pLocal8->n18)), pLocal6->n11), sub_0000000143364E40((unsigned char)sub_00000001432B3A10((Object_1432B3A10*)(&pLocal8->n18)), pLocal6->n12));
             sub_0000000143365E10(pArg1->p58, pLocal8->p68);
             break;
         }

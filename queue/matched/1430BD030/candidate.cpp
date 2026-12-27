@@ -8,6 +8,8 @@ int sub_00000001430BD4C0(void*);   // 0x00000001430BD4C0
 int sub_00000001430BD4D0(void*);   // 0x00000001430BD4D0
 int sub_00000001430BD4E0(void*);   // 0x00000001430BD4E0
 
+extern float g_0000000147C88BF8[];   // 0x0000000147C88BF8
+
 // 0x00000001430BD030
 void* sub_00000001430BD030(int nArg1, unsigned int nArg2)
 {
@@ -15,7 +17,7 @@ void* sub_00000001430BD030(int nArg1, unsigned int nArg2)
     *(void**)&fLocal1 = g_0000000147C88380;
     if (nArg1 == 1)
     {
-        *(float*)((char*)&fLocal1 + 0) = ((float*)((void*)""))[nArg2 % (unsigned int)sub_00000001430BD4C0((void*)"")];
+        *(float*)((char*)&fLocal1 + 0) = g_0000000147C88BF8[nArg2 % (unsigned int)sub_00000001430BD4C0(g_0000000147C88BF8)];
     }
     else
     {

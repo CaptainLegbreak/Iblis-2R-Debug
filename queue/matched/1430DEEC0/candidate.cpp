@@ -95,7 +95,7 @@ struct Object_1430DEEC0_8
 };
 
 int sub_0000000141023070(int, int);   // 0x0000000141023070
-void* sub_0000000142B6D9E0(void*);   // 0x0000000142B6D9E0
+void* Defines_142B6D9E0(void*);   // 0x0000000142B6D9E0
 void* sub_0000000142C86A90(void*, void*);   // 0x0000000142C86A90
 void* sub_0000000142C86BC0(void*, void*, void*);   // 0x0000000142C86BC0
 void* Object_1407EE900(Object_142C921E0*);   // 0x0000000142C921E0
@@ -112,7 +112,10 @@ void* sub_00000001430C0D50(void*, void*, Object_1430DEEC0_3, int, int, unsigned 
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
 namespace ComputeTask { 
 void Create(void*, void*, void*);   // 0x00000001430D1210
+// iblis: differs the types here are placeholders, and the code is the same
 }
+
+extern Object_1430DEEC0_3 g_0000000147CBDFA0;   // 0x0000000147CBDFA0
 
 // 0x00000001430DEEC0
 void* sub_00000001430DEEC0(Object_1430DEEC0* pArg1, Object_1430DEEC0_2* pArg2, int nArg3, int nArg4, int nArg5)
@@ -133,7 +136,7 @@ void* sub_00000001430DEEC0(Object_1430DEEC0* pArg1, Object_1430DEEC0_2* pArg2, i
     Object_1430DEEC0_5 tLocal10 = {};
     void* pLocal9 = sub_0000000142C92310(&tLocal10);
     void* pLocal11 = &tLocal3.n50;
-    *(Object_1430DEEC0_6*)(&tLocal3.n08) = *(Object_1430DEEC0_6*)sub_0000000142B6D9E0(pLocal11);
+    *(Object_1430DEEC0_6*)(&tLocal3.n08) = *(Object_1430DEEC0_6*)Defines_142B6D9E0(pLocal11);
     *(Object_1430DEEC0_6*)(&tLocal3.n20) = *(Object_1430DEEC0_6*)(&tLocal3.n08);
     void* pLocal12 = sub_0000000142CC6960((Object_142CC6960*)pLocal9, (void*)"atmosphere_generate_c", (Object_142CC6960_1*)(&tLocal3.n20));
     int nLocal13 = pArg1->n1E0 / 16;
@@ -148,7 +151,7 @@ void* sub_00000001430DEEC0(Object_1430DEEC0* pArg1, Object_1430DEEC0_2* pArg2, i
     sub_0000000142C9EC20(&tLocal10);
     void* pLocal20 = &pArg1->n3A8;
     ComputeTask::Create(pLocal20, (void*)"Atmosphere Generate", &tLocal19);
-    *(Object_1430DEEC0_3*)(&pArg1->n610) = *(Object_1430DEEC0_3*)(void*)"";
+    *(Object_1430DEEC0_3*)(&pArg1->n610) = g_0000000147CBDFA0;
     sub_0000000142C9EC40((Object_142C9EC40*)(&tLocal19));
     return pArg1;
 }

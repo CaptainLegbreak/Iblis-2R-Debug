@@ -74,10 +74,15 @@ struct SharedRef_140679190
     void* _unk0x00[1];
 };
 bool sub_00000001403975D0(void*);   // 0x00000001403975D0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140675A40(void*, void*);   // 0x0000000140675A40
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014067AF70(void*);   // 0x000000014067AF70
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014067B010(void*);   // 0x000000014067B010
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001406806C0(void*);   // 0x00000001406806C0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140680A10(Object_140680A10*);   // 0x0000000140680A10
 void* sub_00000001406E85E0(void*);   // 0x00000001406E85E0
 bool sub_0000000141049250(void*, void*);   // 0x0000000141049250
@@ -107,8 +112,12 @@ void sub_00000001417BFF30(Object_1417BFF30*, void*, int, int);   // 0x0000000141
 void* sub_00000001417C82F0(void*, int);   // 0x00000001417C82F0
 void sub_0000000142FC2DD0(void*, Object_142FC2DD0*, void*);   // 0x0000000142FC2DD0
 bool sub_0000000142FC50A0(void*, int, void*, void*, int, float, float, unsigned char);   // 0x0000000142FC50A0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000142FCF8C0(void*);   // 0x0000000142FCF8C0
 bool sub_0000000142FCF9D0(unsigned char*);   // 0x0000000142FCF9D0
+
+extern char g_000000014826EF50[];   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000142FC4AC0
 bool sub_0000000142FC4AC0(Object_142FC4AC0* pArg1, int nArg2, void* pArg3, Object_142FC4AC0_3* pArg4, float fArg5, float fArg6, unsigned char nArg7)
@@ -130,7 +139,7 @@ bool sub_0000000142FC4AC0(Object_142FC4AC0* pArg1, int nArg2, void* pArg3, Objec
                 int nLocal6 = sub_0000000140680A10((Object_140680A10*)sub_000000014067B010(pArg3));
                 int nLocal7 = pArg1->n00;
                 sub_00000001417BFF30((Object_1417BFF30*)pLocal5, pLocal4, nLocal7, nLocal6);
-                sub_000000014106FAB0((Object_14106FAB0_1*)pLocal5, (void*)"");
+                sub_000000014106FAB0((Object_14106FAB0_1*)pLocal5, g_000000014826EF50);
                 void* pLocal8 = sub_00000001406806C0(sub_000000014067B010(pArg3));
                 sub_00000001417988D0(pLocal8, &pArg1->n00);
             }

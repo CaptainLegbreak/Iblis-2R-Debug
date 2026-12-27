@@ -86,7 +86,8 @@ extern char g_0000000147C79E20[];   // 0x0000000147C79E20
 // iblis: differs only its bytes are used here
 void* sub_000000014046CED0(Object_14046CED0*, Object_14046CED0_1*, float);   // 0x000000014046CED0
 __m128 sub_000000014046D2F0(void*);   // 0x000000014046D2F0
-void* sub_000000014105E880(void*, int);   // 0x000000014105E880
+// iblis: differs the types here are placeholders, and the code is the same
+void* try_get(void*, int);   // 0x000000014105E880
 void* sub_000000014128CB90(void*, int);   // 0x000000014128CB90
 namespace EntitySystem { 
 void* GetInstance();   // 0x00000001416F7130
@@ -101,6 +102,8 @@ bool sub_0000000143082090(void*, int);   // 0x0000000143082090
 void* sub_0000000143089F80(void*, int);   // 0x0000000143089F80
 void* sub_0000000143089FF0(void*, int);   // 0x0000000143089FF0
 
+extern char g_0000000147C77E88[];   // 0x0000000147C77E88
+
 // 0x0000000143073190
 void* sub_0000000143073190(void* pArg1, void* pArg2, int nArg3)
 {
@@ -108,7 +111,7 @@ void* sub_0000000143073190(void* pArg1, void* pArg2, int nArg3)
     tLocal1 = *(Object_143073190*)g_0000000147C79E20;
     void* pLocal2 = sub_00000001416F7360(EntitySystem::GetInstance());
     float fLocal3 = 0.50999999f;
-    void* pLocal4 = sub_000000014105E880(pLocal2, nArg3);
+    void* pLocal4 = try_get(pLocal2, nArg3);
     if (pLocal4)
     {
         Object_143073190_3 tLocal5;
@@ -164,12 +167,12 @@ void* sub_0000000143073190(void* pArg1, void* pArg2, int nArg3)
                         {
                             Object_143073190_10 tLocal20;
                             Object_143073190_2 tLocal21;
-                            tLocal21 = *(Object_143073190_2*)sub_000000014046CED0((Object_14046CED0*)(&tLocal20), (Object_14046CED0_1*)"", -0.50999999f);
+                            tLocal21 = *(Object_143073190_2*)sub_000000014046CED0((Object_14046CED0*)(&tLocal20), (Object_14046CED0_1*)g_0000000147C77E88, -0.50999999f);
                             __m128 nLocal22 = sub_000000014046D2F0(&tLocal21);
                             tLocal1.n00 = nLocal22;
                             Object_143073190_2 tLocal24;
                             Object_143073190_12 tLocal23;
-                            tLocal24 = *(Object_143073190_2*)sub_000000014046CED0((Object_14046CED0*)(&tLocal23), (Object_14046CED0_1*)"", 0.50999999f);
+                            tLocal24 = *(Object_143073190_2*)sub_000000014046CED0((Object_14046CED0*)(&tLocal23), (Object_14046CED0_1*)g_0000000147C77E88, 0.50999999f);
                             __m128 nLocal25 = sub_000000014046D2F0(&tLocal24);
                             tLocal1.n10 = nLocal25;
                         }

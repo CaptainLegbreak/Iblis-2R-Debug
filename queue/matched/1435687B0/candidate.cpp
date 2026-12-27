@@ -42,6 +42,8 @@ void* sub_0000000143569470(Object_143569470_1*, void*);   // 0x0000000143569470
 void sub_0000000143569690(Object_143569690*, unsigned int);   // 0x0000000143569690
 unsigned char sub_00000001435699A0(Object_1435699A0*, Object_1435699A0_1*);   // 0x00000001435699A0
 
+extern Object_1435687B0_2 g_0000000148218E18;   // 0x0000000148218E18
+
 // 0x00000001435687B0
 int sub_00000001435687B0(Object_1435687B0* pArg1, void* pArg2, int nArg3, void* pArg4)
 {
@@ -65,7 +67,7 @@ int sub_00000001435687B0(Object_1435687B0* pArg1, void* pArg2, int nArg3, void* 
             if (nLocal2 != E8())
             {
                 sub_0000000143569690((Object_143569690*)pArg1, pLocal3->n20);
-                *(Object_1435687B0_2*)(&pArg1->n40) = *(Object_1435687B0_2*)(void*)"";
+                *(Object_1435687B0_2*)(&pArg1->n40) = g_0000000148218E18;
                 return 0;
             }
         } while (nLocal2 != E8() && (++nLocal4, nLocal4 < 3));

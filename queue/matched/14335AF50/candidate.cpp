@@ -432,6 +432,9 @@ void* sub_0000000143384170(void*, void*, void*);   // 0x0000000143384170
 void sub_0000000143391B20(void*);   // 0x0000000143391B20
 void sub_00000001433993F0(Object_1433993F0*, int, Object_1433993F0_1*, long long, Object_1433993F0_3**);   // 0x00000001433993F0
 void sub_00000001433C1D90(void*, void*, void*, void*, void*);   // 0x00000001433C1D90
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern int g_00000001481A4510[];   // 0x00000001481A4510
 
 // 0x000000014335AF50
 void* sub_000000014335AF50(Object_14335AF50_1* pArg1, Object_14335AF50_31* pArg2, Object_14335AF50* pArg3, Object_14335AF50_32* pArg4)
@@ -567,7 +570,7 @@ void* sub_000000014335AF50(Object_14335AF50_1* pArg1, Object_14335AF50_31* pArg2
                 pLocal31->p00 = (void*)"Attr";
                 pLocal31->n08 = pLocal30->n00;
             }
-            pLocal31->n0C = ((int*)((void*)""))[(unsigned int)pLocal30->n04];
+            pLocal31->n0C = g_00000001481A4510[(unsigned int)pLocal30->n04];
             pLocal31->n10 = nLocal26;
             pLocal31->n14 = pLocal30->n08;
             if (pLocal28->n04 == E8())
@@ -607,14 +610,14 @@ void* sub_000000014335AF50(Object_14335AF50_1* pArg1, Object_14335AF50_31* pArg2
     unsigned int nLocal33 = 0;
     for (; nLocal33 < pArg3->n70; ++nLocal33)
     {
-        tLocal22.a1C4[nLocal33] = ((int*)((void*)""))[(unsigned int)pArg3->a74[nLocal33]];
+        tLocal22.a1C4[nLocal33] = g_00000001481A4510[(unsigned int)pArg3->a74[nLocal33]];
     }
     unsigned int nLocal34 = pArg3->n70;
     for (; nLocal34 < 8; ++nLocal34)
     {
         tLocal22.a1C4[nLocal34] = 0;
     }
-    tLocal22.n1E4 = ((int*)((void*)""))[(unsigned int)pArg3->n7C];
+    tLocal22.n1E4 = g_00000001481A4510[(unsigned int)pArg3->n7C];
     tLocal22.n1E8 = 1 << pArg3->n7D;
     tLocal22.n1EC = 0;
     tLocal22.n1F0 = 0;

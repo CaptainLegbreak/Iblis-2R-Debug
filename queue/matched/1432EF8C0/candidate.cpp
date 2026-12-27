@@ -394,8 +394,10 @@ void sub_0000000143322690(void*);   // 0x0000000143322690
 void* sub_0000000143323350(Object_143323350*, void**);   // 0x0000000143323350
 void sub_000000014332D120(void*);   // 0x000000014332D120
 
+extern int g_00000001481A0340[];   // 0x00000001481A0340
+
 // 0x00000001432EF8C0
-void* Create(Object_1432EF8C0* pArg1, void* pArg2, Object_1432EF8C0_3* pArg3, Object_1432EF8C0_30* pArg4)
+void* sub_00000001432EF8C0_Create(Object_1432EF8C0* pArg1, void* pArg2, Object_1432EF8C0_3* pArg3, Object_1432EF8C0_30* pArg4)
 {
     Object_1432EF8C0_12* pLocal1 = (Object_1432EF8C0_12*)sub_0000000143303500(pArg1->p10);
     Object_1432EF8C0_1 tLocal2;
@@ -427,7 +429,7 @@ void* Create(Object_1432EF8C0* pArg1, void* pArg2, Object_1432EF8C0_3* pArg3, Ob
                     pLocal10->p00 = (void*)"Attr";
                     pLocal10->n08 = pLocal9->n00;
                 }
-                pLocal10->n0C = ((int*)((void*)""))[(unsigned int)pLocal9->n04];
+                pLocal10->n0C = g_00000001481A0340[(unsigned int)pLocal9->n04];
                 pLocal10->n10 = nLocal5;
                 pLocal10->n14 = pLocal9->n08;
                 if (pLocal7->n04 == E8())

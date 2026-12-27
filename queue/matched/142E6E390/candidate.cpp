@@ -52,6 +52,7 @@ void* sub_000000014046CED0(Object_14046CED0*, Object_14046CED0_1*, float);   // 
 void* sub_0000000140534DF0(Object_140534880_2*, Object_140534DF0*, Object_140534880_2*);   // 0x0000000140534DF0
 void* sub_0000000141024A70(void*);   // 0x0000000141024A70
 void* sub_000000014106B7E0(void*, void*, void*);   // 0x000000014106B7E0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000141457AB0(Object_141457AB0*);   // 0x0000000141457AB0
 bool sub_0000000141458840(Object_141458840*);   // 0x0000000141458840
 unsigned char sub_0000000142E704D0(void*, void*, void*, void*, float*);   // 0x0000000142E704D0
@@ -65,6 +66,8 @@ struct Group_142E6E390_6
     float fLocal8;
 };
 
+extern Object_142E6E390_1 g_0000000147A97F18;   // 0x0000000147A97F18
+
 // 0x0000000142E6E390
 void* sub_0000000142E6E390(Object_142E6E390* pArg1, void* pArg2)
 {
@@ -74,7 +77,7 @@ void* sub_0000000142E6E390(Object_142E6E390* pArg1, void* pArg2)
         return pArg2;
     }
     Object_142E6E390_1 tLocal1;
-    tLocal1 = *(Object_142E6E390_1*)(void*)"";
+    tLocal1 = g_0000000147A97F18;
     Object_142E6E390_1 tLocal2;
     tLocal2 = *(Object_142E6E390_1*)sub_0000000141024A70(pArg1);
     Object_142E6E390_4 tLocal3;

@@ -99,9 +99,13 @@ int sub_000000014320C110(void*, unsigned short, unsigned short, void*);   // 0x0
 // iblis: differs the object is seen here through a placeholder type of this unit
 int sub_000000014320C830(TT_SizeRec_*, unsigned char);   // 0x000000014320C830
 void* sub_000000014320D340(void*);   // 0x000000014320D340
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014320D3C0(Object_14320D3C0*);   // 0x000000014320D3C0
 int sub_000000014320DB30(TT_ExecContextRec_*);   // 0x000000014320DB30
 void sub_0000000143226540(Object_143226540*);   // 0x0000000143226540
+
+extern Object_143226710_5 g_0000000148176E40;   // 0x0000000148176E40
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143226710
 int sub_0000000143226710(Object_143226710* pArg1, unsigned char nArg2)
@@ -170,7 +174,7 @@ int sub_0000000143226710(Object_143226710* pArg1, unsigned char nArg2)
         {
         {
             pLocal1->n15C = nLocal7;
-            *(Object_143226710_5*)(&pLocal1->nF0) = *(Object_143226710_5*)(void*)"";
+            *(Object_143226710_5*)(&pLocal1->nF0) = g_0000000148176E40;
             Object_143226710_7* pLocal8 = (Object_143226710_7*)pLocal2->p90->p08;
             pLocal2->p3A0 = (void*)pLocal8->a138[0];
             if (!pLocal2->p3A0)

@@ -240,6 +240,8 @@ int sub_00000001432D92B0(int, int);   // 0x00000001432D92B0
 void* sub_00000001432DA0C0(void*, void***);   // 0x00000001432DA0C0
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
+extern int g_0000000148197C38[];   // 0x0000000148197C38
+
 // 0x00000001432CEE00
 void* sub_00000001432CEE00(Object_1432CEE00_3* pArg1, void* pArg2, Object_1432CEE00* pArg3, Object_1432CEE00_1* pArg4, void* pArg5, int nArg6)
 {
@@ -274,7 +276,7 @@ void* sub_00000001432CEE00(Object_1432CEE00_3* pArg1, void* pArg2, Object_1432CE
     if (pArg1->p50)
     {
         int nLocal4 = pArg1->n80 && pArg3->n39 ? 4 : 0;
-        int nLocal5 = ((int*)((void*)""))[(unsigned int)pArg4->n34];
+        int nLocal5 = g_0000000148197C38[(unsigned int)pArg4->n34];
         if (nLocal4 != 4 && nLocal4 != 3)
         {
             nLocal5 = 0;

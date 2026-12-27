@@ -35,7 +35,11 @@ struct Object_1431E04A0_3
 };
 
 void sub_00000001431E1040(void*, void*);   // 0x00000001431E1040
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001431E6D00(void**);   // 0x00000001431E6D00
+
+extern Object_1431E04A0_2 g_000000014826EEE0;   // 0x000000014826EEE0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001431E04A0
 void sub_00000001431E04A0(Object_1431E04A0* pArg1)
@@ -50,8 +54,8 @@ void sub_00000001431E04A0(Object_1431E04A0* pArg1)
     Object_1431E04A0_1 tLocal1;
     tLocal1.n00 = -1;
     tLocal1.n04 = -1;
-    *(Object_1431E04A0_2*)((char*)&tLocal1 + 16) = *(Object_1431E04A0_2*)(void*)"";
-    *(Object_1431E04A0_2*)((char*)&tLocal1 + 64) = *(Object_1431E04A0_2*)(void*)"";
-    *(Object_1431E04A0_2*)((char*)&tLocal1 + 112) = *(Object_1431E04A0_2*)(void*)"";
+    *(Object_1431E04A0_2*)((char*)&tLocal1 + 16) = g_000000014826EEE0;
+    *(Object_1431E04A0_2*)((char*)&tLocal1 + 64) = g_000000014826EEE0;
+    *(Object_1431E04A0_2*)((char*)&tLocal1 + 112) = g_000000014826EEE0;
     *(Object_1431E04A0_3*)(&pArg1->n30) = *(Object_1431E04A0_3*)(&tLocal1);
 }

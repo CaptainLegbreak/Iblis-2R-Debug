@@ -87,6 +87,7 @@ struct Object_14327C7E0
 };
 namespace tracy { 
 float ZoneScoped(void*, void*, unsigned char);   // 0x000000014033A3B0
+// iblis: differs the types here are placeholders, and the code is the same
 }
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 int bcAlignUp(int, int);   // 0x00000001410173A0
@@ -96,11 +97,13 @@ int sub_00000001433C83C0(unsigned char, int);   // 0x00000001433C83C0
 int sub_00000001433C8410(unsigned char, int, int);   // 0x00000001433C8410
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
+extern char g_0000000147CB7B80[];   // 0x0000000147CB7B80
+
 // 0x00000001430BF0F0
 void D2UploadMip(void* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, int nArg6, int nArg7, void* pArg8, Object_1430BF0F0_1* pArg9)
 {
     Object_1430BF0F0 tLocal1;
-    tracy::ZoneScoped(&tLocal1.n18, (void*)"", 1);
+    tracy::ZoneScoped(&tLocal1.n18, g_0000000147CB7B80, 1);
     sub_000000014101D820((Object_14101D820*)(&tLocal1.n50));
     ((Interface_1430BF0F0*)pArg1)->vf10(pArg4, &tLocal1.n50);
     Object_1430BF0F0_2* pLocal2 = (Object_1430BF0F0_2*)((Interface_1430BF0F0*)pArg1)->vf15();

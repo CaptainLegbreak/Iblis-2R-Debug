@@ -121,11 +121,14 @@ Object_142EB9BB0 sub_00000001414507C0(void*, void*);   // 0x00000001414507C0
 // iblis: differs it hands back a struct
 void sub_0000000142EBF820(void*, void*);   // 0x0000000142EBF820
 
+extern char g_0000000147AD8500[];   // 0x0000000147AD8500
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x0000000142EB9BB0
 void sub_0000000142EB9BB0(void* pArg1, Object_142EB9BB0_4* pArg2, void* pArg3)
 {
     Object_142EB9BB0 tLocal1 = sub_00000001413D58D0(pArg1, (void*)"");
-    Object_142EB9BB0 tLocal2 = sub_00000001414507C0(pArg1, (void*)"");
+    Object_142EB9BB0 tLocal2 = sub_00000001414507C0(pArg1, g_0000000147AD8500);
     Object_142EB9BB0 tLocal3 = sub_00000001414507C0(pArg1, (void*)"");
     Object_142EB9BB0_5 aLocal4[4];
     *(Object_142EB9BB0*)(&aLocal4[0]) = sub_000000014106B7E0((void*)&(const Object_142EB9BB0&)sub_000000014106B7E0(&tLocal1, (void*)&(const Object_142EB9BB0&)sub_00000001411104E0(pArg2->f00, (Object_1411104E0_1*)(&tLocal2))), (void*)&(const Object_142EB9BB0&)sub_00000001411104E0(pArg2->f04, (Object_1411104E0_1*)(&tLocal3)));

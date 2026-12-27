@@ -395,6 +395,10 @@ void sub_0000000143391AA0(void*);   // 0x0000000143391AA0
 void sub_00000001433C1D50(void*, void*, void*);   // 0x00000001433C1D50
 void* sub_00000001433C23B0(Object_1433C23B0*, void*, Object_1433C23B0_4*, void*, Object_1433C23B0_2*);   // 0x00000001433C23B0
 
+extern int g_00000001481A4C68[];   // 0x00000001481A4C68
+extern int g_00000001481A4C70[];   // 0x00000001481A4C70
+extern int g_00000001481A4CA0[];   // 0x00000001481A4CA0
+
 // 0x000000014335D440
 void* sub_000000014335D440(Object_14335D440* pArg1, Object_14335D440_35* pArg2, Object_14335D440_2* pArg3, Object_14335D440_37* pArg4)
 {
@@ -552,10 +556,10 @@ void* sub_000000014335D440(Object_14335D440* pArg1, Object_14335D440_35* pArg2, 
     {
         Object_14335D440_32* pLocal35 = (Object_14335D440_32*)((Object_14335D440_30*)pArg3->p18 + nLocal34);
         Object_14335D440_33* pLocal36 = (Object_14335D440_33*)(&((Object_14335D440_31*)pLocal33)[nLocal34].n00);
-        int nLocal37 = ((int*)((void*)""))[(unsigned int)pLocal35->n00];
-        int nLocal38 = ((int*)((void*)""))[(unsigned int)pLocal35->n01];
-        int nLocal39 = ((int*)((void*)""))[(unsigned int)pLocal35->n02];
-        int n34 = ((int*)((void*)""))[(unsigned int)pLocal35->n03];
+        int nLocal37 = g_00000001481A4C68[(unsigned int)pLocal35->n00];
+        int nLocal38 = g_00000001481A4C68[(unsigned int)pLocal35->n01];
+        int nLocal39 = g_00000001481A4C68[(unsigned int)pLocal35->n02];
+        int n34 = g_00000001481A4C70[(unsigned int)pLocal35->n03];
         int nLocal40 = pLocal35->n08 > 1 ? (n34 & 3) << 7 | 21 | 64 : (nLocal37 & 3) << 4 | (nLocal38 & 3) << 2 | nLocal39 & 3 | (n34 & 3) << 7;
         pLocal36->n00 = nLocal40;
         pLocal36->n04 = ((int*)g_00000001481A4CB0)[(unsigned int)pLocal35->n04];
@@ -564,7 +568,7 @@ void* sub_000000014335D440(Object_14335D440* pArg1, Object_14335D440_35* pArg2, 
         pLocal36->f10 = pLocal35->f18;
         pLocal36->n14 = pLocal35->n08;
         pLocal36->n18 = ((int*)g_00000001481A4CC8)[(unsigned int)pLocal35->n0C];
-        pLocal36->n1C = ((int*)((void*)""))[(unsigned int)pLocal35->n0D];
+        pLocal36->n1C = g_00000001481A4CA0[(unsigned int)pLocal35->n0D];
         pLocal36->f20 = pLocal35->f10;
         pLocal36->f24 = pLocal35->f14;
         pLocal36->n28 = pLocal35->n2C;

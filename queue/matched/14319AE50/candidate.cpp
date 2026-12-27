@@ -75,10 +75,13 @@ struct Object_14319AE50_15
 
 extern __m128 g_0000000147FC61E0;   // 0x0000000147FC61E0
 __m128 sub_000000014046D2F0(void*);   // 0x000000014046D2F0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140534880(Object_140534880*, Object_140534880_1*, Object_140534880_2*);   // 0x0000000140534880
 float sub_00000001406EA920(Object_1406EA920*);   // 0x00000001406EA920
 void* sub_000000014143FC70(Object_14143FC70*, Object_14143FC70_2*);   // 0x000000014143FC70
 void* sub_00000001431A3190(void*, void*);   // 0x00000001431A3190
+
+extern Object_14319AE50 g_0000000147FC59F8;   // 0x0000000147FC59F8
 
 // 0x000000014319AE50
 void* sub_000000014319AE50(void* pArg1, void* pArg2, void* pArg3)
@@ -96,7 +99,7 @@ void* sub_000000014319AE50(void* pArg1, void* pArg2, void* pArg3)
     if (1e-05 > (double)sub_00000001406EA920((Object_1406EA920*)(&tLocal4.f10)))
     {
         Object_14319AE50 tLocal5;
-        tLocal5 = *(Object_14319AE50*)(void*)"";
+        tLocal5 = g_0000000147FC59F8;
         pLocal6 = &tLocal5;
     }
     else

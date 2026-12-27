@@ -37,13 +37,20 @@ struct Object_142DAD1C0_2
 
 __m128 sub_000000014046D1B0(void*, void*);   // 0x000000014046D1B0
 __m128 sub_000000014046D2F0(void*);   // 0x000000014046D2F0
+// iblis: differs the types here are placeholders, and the code is the same
 void** sub_00000001406E8540(D2Record141374A40Strc*);   // 0x00000001406E8540
 bool sub_00000001410EF0B0(void*, int);   // 0x00000001410EF0B0
 __m128 sub_0000000141123AD0(void*, void*);   // 0x0000000141123AD0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000142E1D180(Object_142E1D180*, unsigned char);   // 0x0000000142E1D180
 __m128 sub_0000000142E68010(void*);   // 0x0000000142E68010
 void sub_0000000142FD7FE0(void*, void*, float);   // 0x0000000142FD7FE0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000142FD9DE0(void*, unsigned char);   // 0x0000000142FD9DE0
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern Object_142DAD1C0_2 g_000000014826EF50;   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000142DAD1C0
 void sub_0000000142DAD1C0(Object_142DAD1C0_1* pArg1, int nArg2, void* pArg3, Object_142DAD1C0* pArg4)
@@ -59,7 +66,7 @@ void sub_0000000142DAD1C0(Object_142DAD1C0_1* pArg1, int nArg2, void* pArg3, Obj
     Object_142DAD1C0_2 tLocal3;
     tLocal3 = *(Object_142DAD1C0_2*)sub_00000001406E8540((D2Record141374A40Strc*)pArg3);
     Object_142DAD1C0_2 tLocal4;
-    tLocal4 = *(Object_142DAD1C0_2*)(void*)"";
+    tLocal4 = g_000000014826EF50;
     __m128 nLocal5 = sub_000000014046D2F0(&pArg4->n0C);
     switch (pArg4->n08)
     {

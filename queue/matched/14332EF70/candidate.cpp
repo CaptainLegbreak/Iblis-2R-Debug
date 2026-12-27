@@ -1370,6 +1370,8 @@ int sub_00000001433C8410(unsigned char, int, int);   // 0x00000001433C8410
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 extern "C" unsigned long long strlen(const char*);
 
+extern int g_00000001481A0340[];   // 0x00000001481A0340
+
 // 0x000000014332EF70
 void sub_000000014332EF70(Object_14332EF70_2* pArg1, void* pArg2, void* pArg3)
 {
@@ -1640,7 +1642,7 @@ void sub_000000014332EF70(Object_14332EF70_2* pArg1, void* pArg2, void* pArg3)
         {
                 Object_14332EF70_31 tLocal58;
             tLocal58 = *(Object_14332EF70_31*)pLocal3;
-            int nLocal59 = ((int*)((void*)""))[(unsigned int)((Object_14332EF70_44*)tLocal58.p18)->n38];
+            int nLocal59 = g_00000001481A0340[(unsigned int)((Object_14332EF70_44*)tLocal58.p18)->n38];
             ((Interface_14332EF70_2*)pArg1->p20)->vf57(((Object_14332EF70_44*)tLocal58.p18)->p10, ((Object_14332EF70_44*)tLocal58.p18)->n3C, ((Object_14332EF70_45*)tLocal58.p10)->p10, ((Object_14332EF70_45*)tLocal58.p10)->n3C, nLocal59);
             break;
         }
@@ -1744,7 +1746,7 @@ void sub_000000014332EF70(Object_14332EF70_2* pArg1, void* pArg2, void* pArg3)
                 if (pLocal74->n11 == (E8)2 || pLocal74->n11 == (E8)3)
                 {
                     Object_14332EF70_58* pLocal76 = (Object_14332EF70_58*)pLocal74->p18;
-                    int nLocal77 = ((int*)((void*)""))[(unsigned int)pLocal76->n38];
+                    int nLocal77 = g_00000001481A0340[(unsigned int)pLocal76->n38];
                     ((Interface_14332EF70_2*)pArg1->p20)->vf57(pLocal76->p10, pLocal76->n3C, pLocal75->p10, pLocal75->n3C, nLocal77);
                 }
                 if ((pLocal74->n11 == E8() || pLocal74->n11 == (E8)2) && pArg1->p28)
@@ -1759,7 +1761,7 @@ void sub_000000014332EF70(Object_14332EF70_2* pArg1, void* pArg2, void* pArg3)
                 if (pLocal78->n11 == (E8)2 || pLocal78->n11 == (E8)3)
                 {
                     Object_14332EF70_60* pLocal80 = (Object_14332EF70_60*)pLocal78->p18;
-                    int nLocal81 = ((int*)((void*)""))[(unsigned int)pLocal80->n38];
+                    int nLocal81 = g_00000001481A0340[(unsigned int)pLocal80->n38];
                     ((Interface_14332EF70_2*)pArg1->p20)->vf57(pLocal80->p10, pLocal80->n3C, pLocal79->p10, pLocal79->n3C, nLocal81);
                 }
                 bool nLocal82 = pLocal78->n11 == E8() || pLocal78->n11 == (E8)2;

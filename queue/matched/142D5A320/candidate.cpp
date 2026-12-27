@@ -48,10 +48,12 @@ extern unsigned char g_0000000149A631E0;   // 0x0000000149A631E0
 void* sub_00000001403361E0(void*, void*);   // 0x00000001403361E0
 namespace tracy { 
 float ZoneScoped(void*, void*, unsigned char);   // 0x000000014033A3B0
+// iblis: differs the types here are placeholders, and the code is the same
 }
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 __m128 bcVecSet(float, float, float, float);   // 0x00000001408A7690
 __m128 sub_0000000141123C60(void*);   // 0x0000000141123C60
+// iblis: differs the types here are placeholders, and the code is the same
 namespace EntitySystem { 
 void* GetInstance();   // 0x00000001416F7130
 }
@@ -63,11 +65,13 @@ void sub_0000000142D664F0(void*, void*, void*);   // 0x0000000142D664F0
 void sub_0000000142D67DB0(void*, void*, float, void*, unsigned char);   // 0x0000000142D67DB0
 // iblis: differs the object is seen here through a placeholder type of this unit
 
+extern char g_00000001479CF120[];   // 0x00000001479CF120
+
 // 0x0000000142D5A320
 void UpdateStamps(void* pArg1, void* pArg2)
 {
     Object_142D5A320 tLocal1;
-    tracy::ZoneScoped(&tLocal1, (void*)"", 1);
+    tracy::ZoneScoped(&tLocal1, g_00000001479CF120, 1);
     sub_00000001403361E0(pArg2, (void*)77760);
     if (!g_0000000149A631E0)
     {

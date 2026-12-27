@@ -198,6 +198,8 @@ void sub_00000001430C1AF0(void*, void*, unsigned char);   // 0x00000001430C1AF0
 void sub_000000014327C2D0(Object_14327C2D0*);   // 0x000000014327C2D0
 
 namespace UIRenderPass { void Render(Object_14302EFC0_2* pArg1, void* pArg2, Object_14302EFC0_1* pArg3); }
+extern Object_14302EFC0_5 g_0000000147C705E0;   // 0x0000000147C705E0
+
 // 0x000000014302EFC0
 void UIRenderPass::Render(Object_14302EFC0_2* pArg1, void* pArg2, Object_14302EFC0_1* pArg3)
 {
@@ -213,7 +215,7 @@ void UIRenderPass::Render(Object_14302EFC0_2* pArg1, void* pArg2, Object_14302EF
     Object_14302EFC0_3 tLocal6;
     sub_000000014101D2E0((Object_14101D2E0*)(&tLocal6));
     void* pLocal7 = sub_0000000141023EC0((Object_141023EC0*)(&tLocal6), &tLocal1.n48, ((Object_14302EFC0_4*)sub_0000000142CC6010(pArg1->p1C8))->p00);
-    *(Object_14302EFC0_5*)(&tLocal1.n18) = *(Object_14302EFC0_5*)(void*)"";
+    *(Object_14302EFC0_5*)(&tLocal1.n18) = g_0000000147C705E0;
     *(Object_14302EFC0_5*)(&tLocal1.n28) = *(Object_14302EFC0_5*)(&tLocal1.n18);
     void* pLocal8 = sub_0000000142CC1790((Object_142CC1790*)pLocal7, (Object_142CC1790*)(&tLocal1.n58), (Object_142CC1790_2*)(&tLocal1.n28));
     sub_0000000141025160((Object_141025160_1*)pLocal8, &tLocal1.n68);

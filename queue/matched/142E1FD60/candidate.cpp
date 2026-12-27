@@ -29,6 +29,7 @@ struct Interface_142E1FD60
 
 namespace tracy { 
 float ZoneScoped(void*, void*, unsigned char);   // 0x000000014033A3B0
+// iblis: differs the types here are placeholders, and the code is the same
 }
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void sub_0000000141AAF000(void*);   // 0x0000000141AAF000
@@ -45,6 +46,8 @@ bool sub_0000000142DF9200(Object_142DF9200*);   // 0x0000000142DF9200
 void* sub_0000000142E04E50(Object_142E04E50*);   // 0x0000000142E04E50
 
 namespace PopcornThreadPool {
+extern char g_0000000147A85AD8[];   // 0x0000000147A85AD8
+
 // 0x0000000142E1FD60
 unsigned char TryPopJob(Object_142E1FD60* pArg1)
 {
@@ -54,7 +57,7 @@ unsigned char TryPopJob(Object_142E1FD60* pArg1)
     if (sub_0000000141AF7730(&pLocal2, 0))
     {
         Object_142E1FD60_1 tLocal3;
-        tracy::ZoneScoped(&tLocal3, (void*)"", 1);
+        tracy::ZoneScoped(&tLocal3, g_0000000147A85AD8, 1);
 #line 217 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Render\\src\\popcorn_manager.cpp"
         D2_ASSERT_TEXT(sub_0000000141D09210(sub_0000000141D08E10(&pLocal2)), "job->Ready()");
 #line 218 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Render\\src\\popcorn_manager.cpp"

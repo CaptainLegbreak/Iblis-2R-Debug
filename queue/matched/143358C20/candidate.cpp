@@ -74,13 +74,15 @@ void* sub_0000000143378150(void*, void*, void*);   // 0x0000000143378150
 void sub_000000014337EAE0(void*);   // 0x000000014337EAE0
 void sub_0000000143391800(void*);   // 0x0000000143391800
 
+extern int g_00000001481A4E40[];   // 0x00000001481A4E40
+
 // 0x0000000143358C20
 void* sub_0000000143358C20(Object_143358C20* pArg1, void* pArg2, Object_143358C20_2* pArg3, Object_143358C20_5* pArg4)
 {
     Object_143358C20_3* pLocal1 = (Object_143358C20_3*)sub_000000014336DE60(pArg1->p10);
     Object_143358C20_1 tLocal2;
     sub_0000000143376B40(&tLocal2.n10, sub_0000000143378150(&tLocal2, pArg1, &pLocal1));
-    int nLocal3 = ((Interface_143358C20*)pArg1->p68)->vf9(((int*)((void*)""))[pArg3->n08], g_00000001481AB050, sub_000000014336DA20(&pLocal1->p10));
+    int nLocal3 = ((Interface_143358C20*)pArg1->p68)->vf9(g_00000001481A4E40[pArg3->n08], g_00000001481AB050, sub_000000014336DA20(&pLocal1->p10));
     if (nLocal3 < 0)
     {
         void* pLocal4;

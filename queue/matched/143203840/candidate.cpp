@@ -21,6 +21,9 @@ struct Object_143203840_1
 void* ft_mem_realloc(FT_MemoryRec_FT*, long, long, long, void*, int*);   // 0x00000001431FCEA0
 int sub_0000000143203A10(void*, void*);   // 0x0000000143203A10
 
+extern Object_143203840 g_0000000148176540;   // 0x0000000148176540
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x0000000143203840
 int sub_0000000143203840(void* pArg1, unsigned int nArg2, int nArg3, Object_143203840_1* pArg4)
 {
@@ -28,7 +31,7 @@ int sub_0000000143203840(void* pArg1, unsigned int nArg2, int nArg3, Object_1432
     {
         return 6;
     }
-    *(Object_143203840*)pArg4 = *(Object_143203840*)(void*)"";
+    *(Object_143203840*)pArg4 = g_0000000148176540;
     if (nArg3 < 0 || (unsigned int)nArg3 > nArg2)
     {
         return 6;

@@ -60,6 +60,8 @@ bool sub_0000000143380160(int);   // 0x0000000143380160
 void* sub_0000000143386800(void*, int);   // 0x0000000143386800
 int sub_00000001433C7FD0(unsigned char);   // 0x00000001433C7FD0
 
+extern int g_00000001481A4E60[];   // 0x00000001481A4E60
+
 // 0x0000000143365820
 void* sub_0000000143365820(void* pArg1, Object_143365820_1* pArg2, void* pArg3, Object_143365820* pArg4, void* pArg5)
 {
@@ -126,7 +128,7 @@ void* sub_0000000143365820(void* pArg1, Object_143365820_1* pArg2, void* pArg3, 
 #line 139 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx12\\dx12_conversion.win32.h"
     D2_ASSERT_TEXT(pArg4->n09 == E8(), "desc.layout.type == pmTextureLayoutType::Common");
     *(Object_143365820_2*)pArg3 = *(Object_143365820_2*)(&pArg4->n09);
-    pArg2->n2C = ((int*)((void*)""))[pArg4->n0A];
+    pArg2->n2C = g_00000001481A4E60[pArg4->n0A];
     sub_000000014101D360((Object_14101D360*)pArg1, 0);
     return pArg1;
 }

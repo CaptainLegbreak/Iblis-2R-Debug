@@ -94,10 +94,15 @@ struct Object_143218900_8
 int sub_00000001431FBA20(int, int);   // 0x00000001431FBA20
 // iblis: differs the result is used here
 void sub_00000001431FD4C0(void*);   // 0x00000001431FD4C0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014320CA30(void*, unsigned char);   // 0x000000014320CA30
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014320CC50(Object_14320CC50*, unsigned char);   // 0x000000014320CC50
 int sub_000000014320D4F0(TT_ExecContextRec_*, TT_FaceRec_*, TT_SizeRec_*);   // 0x000000014320D4F0
 extern "C" void* memset(void*, int, unsigned long long);
+
+extern Object_143218900_6 g_0000000148176E40;   // 0x0000000148176E40
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143218900
 int sub_0000000143218900(Object_143218900_7* pArg1, Object_143218900* pArg2, Object_143218900_2* pArg3, int nArg4, unsigned char nArg5)
@@ -212,7 +217,7 @@ int sub_0000000143218900(Object_143218900_7* pArg1, Object_143218900* pArg2, Obj
         }
         if (pLocal8->n1F4 & 2)
         {
-            *(Object_143218900_6*)(&pLocal8->n1C0) = *(Object_143218900_6*)(void*)"";
+            *(Object_143218900_6*)(&pLocal8->n1C0) = g_0000000148176E40;
         }
         pLocal8->n315 = (unsigned char)(nArg4 & 128);
         pArg1->pE8 = pLocal8;

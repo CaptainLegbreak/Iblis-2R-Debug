@@ -81,11 +81,13 @@ struct Mapped_143113080
     void* p40;
     void* p48;
 };
+extern char g_0000000147D823E8[];   // 0x0000000147D823E8
+
 // 0x0000000143113080
 void FXAAPass_143113080_Render(Object_143113080_3* pArg1, Object_143113080_2* pArg2)
 {
     Object_143113080 tLocal1;
-    tracy::ZoneScoped(&tLocal1, (void*)"", 1);
+    tracy::ZoneScoped(&tLocal1, g_0000000147D823E8, 1);
     float tLocal2_f20;
     void* tLocal2_p28;
     void* tLocal2_p30;

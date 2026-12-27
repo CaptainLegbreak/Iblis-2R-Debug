@@ -88,6 +88,8 @@ int sub_00000001432E9B70(void*);   // 0x00000001432E9B70
 void* sub_00000001433410E0(Object_1433410E0*, void*, int);   // 0x00000001433410E0
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
+extern int g_00000001481A0970[];   // 0x00000001481A0970
+
 // 0x000000014334BF20
 void* sub_000000014334BF20(Object_14334BF20_5* pArg1, Object_14334BF20* pArg2, unsigned int nArg3, unsigned int nArg4, unsigned int nArg5)
 {
@@ -136,7 +138,7 @@ void* sub_000000014334BF20(Object_14334BF20_5* pArg1, Object_14334BF20* pArg2, u
         tLocal4.n14 = 2;
         tLocal4.n10 = sub_00000001432E9B70(&pArg2->n18);
         tLocal4.n18 = nLocal2;
-        tLocal4.n1C = ((int*)((void*)""))[0];
+        tLocal4.n1C = g_00000001481A0970[0];
         tLocal4.n20 = nLocal3;
         int nLocal5 = ((Interface_14334BF20*)pArg1->p68->p58)->vf3(&tLocal4.n10, 0, pLocal1);
         if (nLocal5 < 0)

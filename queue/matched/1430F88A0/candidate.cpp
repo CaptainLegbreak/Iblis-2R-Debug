@@ -179,7 +179,7 @@ struct Interface_1430F88A0
 extern char g_0000000147D4C898[];   // 0x0000000147D4C898
 void* ZoneScoped(Object_14033A3B0*, void*, unsigned char);   // 0x000000014033A3B0
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
-float sub_00000001404200A0(float);   // 0x00000001404200A0
+float ceil(float);   // 0x00000001404200A0
 void* sub_000000014101D2E0(Object_14101D2E0*);   // 0x000000014101D2E0
 void* sub_0000000141023EC0(Object_141023EC0*, void*, void*);   // 0x0000000141023EC0
 void* sub_0000000141025160(Object_141025160_1*, void*);   // 0x0000000141025160
@@ -203,6 +203,8 @@ void sub_00000001430C1AF0(void*, void*, unsigned char);   // 0x00000001430C1AF0
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 namespace OutlineRenderPass { void RenderBlurredBuffer(Object_1430F88A0_2* pArg1, Object_1430F88A0_1* pArg2); }
+extern Object_1430F88A0_6 g_0000000147D242F0;   // 0x0000000147D242F0
+
 // 0x00000001430F88A0
 void OutlineRenderPass::RenderBlurredBuffer(Object_1430F88A0_2* pArg1, Object_1430F88A0_1* pArg2)
 {
@@ -223,7 +225,7 @@ void OutlineRenderPass::RenderBlurredBuffer(Object_1430F88A0_2* pArg1, Object_14
     Object_1430F88A0_5 tLocal10;
     void* pLocal9 = sub_0000000141023EC0((Object_141023EC0*)(&tLocal8), &tLocal10, ((Object_1430F88A0_4*)sub_0000000142CC6010(pArg1->p18))->p00);
     Object_1430F88A0_6 tLocal11;
-    tLocal11 = *(Object_1430F88A0_6*)(void*)"";
+    tLocal11 = g_0000000147D242F0;
     Object_1430F88A0_8 tLocal13;
     void* pLocal12 = sub_0000000142CC1790((Object_142CC1790*)pLocal9, (Object_142CC1790*)(&tLocal13), tLocal11);
     Object_1430F88A0_9 tLocal14;
@@ -239,7 +241,7 @@ void OutlineRenderPass::RenderBlurredBuffer(Object_1430F88A0_2* pArg1, Object_14
     tLocal18.f00 = 1.0f / (float)pArg1->p10->n20;
     tLocal18.f04 = 1.0f / (float)pArg1->p10->n24;
     tLocal17.t00 = tLocal18;
-    tLocal17.n0C = (unsigned int)(long long)sub_00000001404200A0(0.00208333321f * (float)pArg1->p10->n24);
+    tLocal17.n0C = (unsigned int)(long long)ceil(0.00208333321f * (float)pArg1->p10->n24);
     tLocal17.f10 = 1.0f / ((float)tLocal17.n0C * 2.0f + 1.0f);
     void* pLocal19 = pArg2->p10;
     Object_1430F88A0_13 tLocal20;

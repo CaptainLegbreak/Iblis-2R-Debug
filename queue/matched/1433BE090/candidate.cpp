@@ -146,7 +146,7 @@ void* sub_00000001433BE090(Object_1433BE090_2* pArg1, void* pArg2, Object_1433BE
     pArg1->p28 = LoadLibraryW(pLocal3);
     if (!pArg1->p28)
     {
-        pArg1->p28 = LoadLibraryExW((void*)"d", 0, 0x800);
+        pArg1->p28 = LoadLibraryExW((void*)L"d3d12.dll", 0, 0x800);
         if (!pArg1->p28)
         {
             void* pLocal5;

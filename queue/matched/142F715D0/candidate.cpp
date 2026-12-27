@@ -488,6 +488,11 @@ Object_142F715D0_18 bcMtx44_RH_Ortho(float, float, float, float, float, float); 
 Object_142F715D0_18 bcInverse44(void*);   // 0x000000014379B630
 // iblis: differs it hands back a struct
 
+extern Object_142F715D0_2 g_0000000147B632A8;   // 0x0000000147B632A8
+extern Object_142F715D0_2 g_0000000147B634A0;   // 0x0000000147B634A0
+extern char g_000000014826EF50[];   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x0000000142F715D0
 void sub_0000000142F715D0(Object_142F715D0_14* pArg1, void* pArg2, Object_142F715D0_1* pArg3, void* pArg4, void* pArg5, unsigned char nArg6)
 {
@@ -496,9 +501,9 @@ void sub_0000000142F715D0(Object_142F715D0_14* pArg1, void* pArg2, Object_142F71
     __m128 nLocal2 = pArg3->n20;
     Object_142F715D0_2 tLocal3 = sub_000000014046D230(&nLocal2);
     Object_142F715D0_2 tLocal4;
-    tLocal4 = *(Object_142F715D0_2*)(void*)"";
+    tLocal4 = g_0000000147B634A0;
     Object_142F715D0_2 tLocal5;
-    tLocal5 = *(Object_142F715D0_2*)(void*)"";
+    tLocal5 = g_0000000147B632A8;
     float fLocal6 = 200.0f;
     Object_142F715D0_6 tLocal8;
     void* pLocal7 = sub_0000000142FA1AB0(&tLocal8);
@@ -764,7 +769,7 @@ void sub_0000000142F715D0(Object_142F715D0_14* pArg1, void* pArg2, Object_142F71
                 *(Object_142F715D0_2*)(&tLocal102.n0C) = *(Object_142F715D0_2*)(&tLocal21);
                 *(Object_142F715D0_2*)(&tLocal102.n18) = tLocal100;
                 void* pLocal103 = sub_0000000142B78350();
-                sub_00000001410CA130((Object_1410CA130*)pLocal103, (void*)"", &tLocal102, 0);
+                sub_00000001410CA130((Object_1410CA130*)pLocal103, g_000000014826EF50, &tLocal102, 0);
             }
         }
     }
@@ -792,7 +797,7 @@ void sub_0000000142F715D0(Object_142F715D0_14* pArg1, void* pArg2, Object_142F71
         tLocal108.f90 = pArg1->f164;
         tLocal108.f94 = pArg1->f168;
         void* pLocal109 = sub_0000000142B78350();
-        sub_00000001410CA2A0(pLocal109, (void*)"", &tLocal108, 0);
+        sub_00000001410CA2A0(pLocal109, g_000000014826EF50, &tLocal108, 0);
         void* pLocal110 = sub_0000000142B83AE0(sub_0000000142B78350());
         if (sub_0000000141457820((Object_141457820*)sub_0000000142B78350()))
         {
@@ -809,7 +814,7 @@ void sub_0000000142F715D0(Object_142F715D0_14* pArg1, void* pArg2, Object_142F71
             tLocal111.f94 = 935.0f;
             tLocal111.n8C = sub_0000000141119AD0(pLocal110);
             void* pLocal113 = sub_0000000142B78350();
-            sub_00000001410CA2A0(pLocal113, (void*)"", &tLocal111, 2);
+            sub_00000001410CA2A0(pLocal113, g_000000014826EF50, &tLocal111, 2);
         }
     }
     *(Object_142F715D0_18*)(&pArg1->nA0) = sub_0000000141027E40(&pArg1->n20, (Object_141027E40_1*)(&pArg1->n60));

@@ -128,18 +128,22 @@ void sub_00000001429969A0(float);   // 0x00000001429969A0
 void sub_0000000142999430();   // 0x0000000142999430
 void sub_0000000142D56C40();   // 0x0000000142D56C40
 void sub_0000000142D780B0(void*);   // 0x0000000142D780B0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000142DA21B0(Object_142DA21B0_2*);   // 0x0000000142DA21B0
 void sub_0000000142ED4040();   // 0x0000000142ED4040
 void sub_0000000142F16CE0(Object_142F16CE0*, unsigned char, unsigned char);   // 0x0000000142F16CE0
 void sub_0000000142F17190(Object_142F17190_2*);   // 0x0000000142F17190
 void sub_0000000142F177E0(Object_142F177E0_2*);   // 0x0000000142F177E0
 void sub_0000000142F18CE0(void*);   // 0x0000000142F18CE0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000142F19D70(void*);   // 0x0000000142F19D70
 void sub_0000000142F19E00(void*);   // 0x0000000142F19E00
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000142F1AA50(Object_142F1AA50*);   // 0x0000000142F1AA50
 void sub_0000000142F1AEF0(Object_142F1AEF0_1*);   // 0x0000000142F1AEF0
 void sub_0000000142F1BA60(Object_142F1BA60*);   // 0x0000000142F1BA60
 void sub_0000000142F1C220(void*);   // 0x0000000142F1C220
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000142F1D720(Object_142F1D720_5*);   // 0x0000000142F1D720
 void sub_0000000142F1E3E0(void*);   // 0x0000000142F1E3E0
 bool sub_0000000142F1E600(Object_142F1E600*);   // 0x0000000142F1E600
@@ -155,6 +159,8 @@ int sub_0000000142F3CF00(void*);   // 0x0000000142F3CF00
 float sub_00000001430B5E70();   // 0x00000001430B5E70
 
 namespace Renderer { void DebugInterface(Object_142F18360_1* pArg1, void* pArg2); }
+extern Object_142F18360_3 g_0000000147B31EA0[];   // 0x0000000147B31EA0
+
 // 0x0000000142F18360
 void Renderer::DebugInterface(Object_142F18360_1* pArg1, void* pArg2)
 {
@@ -210,7 +216,7 @@ void Renderer::DebugInterface(Object_142F18360_1* pArg1, void* pArg2)
         int nLocal7 = 0;
         for (; nLocal7 < 4; ++nLocal7)
         {
-            Color_1403D46C0 tLocal8{ ((Object_142F18360_3*)((void*)""))[nLocal7].f00, ((Object_142F18360_3*)((void*)""))[nLocal7].f04, ((Object_142F18360_3*)((void*)""))[nLocal7].f08, 1.0f };
+            Color_1403D46C0 tLocal8{ g_0000000147B31EA0[nLocal7].f00, g_0000000147B31EA0[nLocal7].f04, g_0000000147B31EA0[nLocal7].f08, 1.0f };
             sub_0000000142995D60(0, &tLocal8);
             BulletText((void*)"%s", (void*)((long long*)g_0000000149A6A600)[nLocal7]);
             sub_0000000142995E00(1);
@@ -228,7 +234,7 @@ void Renderer::DebugInterface(Object_142F18360_1* pArg1, void* pArg2)
         int nLocal9 = 0;
         for (; nLocal9 < 4; ++nLocal9)
         {
-            Color_1403D46C0 tLocal10{ ((Object_142F18360_3*)((void*)""))[nLocal9].f00, ((Object_142F18360_3*)((void*)""))[nLocal9].f04, ((Object_142F18360_3*)((void*)""))[nLocal9].f08, 1.0f };
+            Color_1403D46C0 tLocal10{ g_0000000147B31EA0[nLocal9].f00, g_0000000147B31EA0[nLocal9].f04, g_0000000147B31EA0[nLocal9].f08, 1.0f };
             sub_0000000142995D60(0, &tLocal10);
             BulletText((void*)"%s", (void*)((long long*)g_0000000149A6A600)[nLocal9]);
             sub_0000000142995E00(1);

@@ -25,11 +25,13 @@ void sub_00000001430DFC30(void*, void*);   // 0x00000001430DFC30
 // iblis: differs the object is seen here through a placeholder type of this unit
 
 namespace GlobalAttenuationRenderPass {
+extern char g_0000000147DB0C28[];   // 0x0000000147DB0C28
+
 // 0x0000000143115070
 void Render_143115070(Object_143115070_1* pArg1, void* pArg2)
 {
     Object_143115070 tLocal1;
-    tracy::ZoneScoped(&tLocal1, (void*)"", 1);
+    tracy::ZoneScoped(&tLocal1, g_0000000147DB0C28, 1);
     void* pLocal2 = sub_0000000142B78350();
     sub_0000000142B86F20((Object_142B86F20*)pLocal2, pArg2);
     void* pLocal3 = sub_0000000142CA8E20(&pArg1->n20);

@@ -43,13 +43,16 @@ void* IntSettings(void*, long long);   // 0x0000000143541EC0
 void* sub_00000001435DBF50(Object_1435DBF50*);   // 0x00000001435DBF50
 unsigned char sub_000000014378F650(void*);   // 0x000000014378F650
 
+extern Object_143596920_1 g_0000000148222450;   // 0x0000000148222450
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x0000000143596920
 void* sub_0000000143596920(Object_143596920* pArg1)
 {
     pArg1->p08 = 0;
     IntSettings(&pArg1->n10, (long long)sub_0000000143537330());
     IntSettings(&pArg1->n30, (long long)sub_0000000143537330());
-    *(Object_143596920_1*)(&pArg1->n50) = *(Object_143596920_1*)(void*)"";
+    *(Object_143596920_1*)(&pArg1->n50) = g_0000000148222450;
     sub_00000001435DBF50((Object_1435DBF50*)(&pArg1->n60));
     pArg1->pC0 = 0;
     pArg1->nC8 = 0;

@@ -109,6 +109,8 @@ bool sub_0000000143350800(void*);   // 0x0000000143350800
 void sub_00000001433519E0(void*);   // 0x00000001433519E0
 void sub_0000000143351C30(void*, void*);   // 0x0000000143351C30
 
+extern int g_00000001481A0340[];   // 0x00000001481A0340
+
 // 0x00000001432F8630
 void* sub_00000001432F8630(Object_1432F8630_6* pArg1, Object_1432F8630_2* pArg2, unsigned char nArg3, unsigned char nArg4, Object_1432F8630_1* pArg5, unsigned char nArg6)
 {
@@ -149,7 +151,7 @@ void* sub_00000001432F8630(Object_1432F8630_6* pArg1, Object_1432F8630_2* pArg2,
             tLocal5.n00 = pArg5->n00;
             tLocal5.n04 = 1;
             tLocal5.n08 = 1;
-            tLocal5.n0C = ((int*)((void*)""))[(unsigned int)nArg4];
+            tLocal5.n0C = g_00000001481A0340[(unsigned int)nArg4];
             tLocal5.n10 = 3;
             tLocal5.n14 = 0;
             tLocal5.n18 = nLocal4;
@@ -171,7 +173,7 @@ void* sub_00000001432F8630(Object_1432F8630_6* pArg1, Object_1432F8630_2* pArg2,
             tLocal10.n04 = pArg5->n04;
             tLocal10.n08 = pArg5->n08;
             tLocal10.n0C = 1;
-            tLocal10.n10 = ((int*)((void*)""))[(unsigned int)nArg4];
+            tLocal10.n10 = g_00000001481A0340[(unsigned int)nArg4];
             tLocal10.n14 = 3;
             tLocal10.n18 = 0;
             tLocal10.n1C = nLocal4;
@@ -193,7 +195,7 @@ void* sub_00000001432F8630(Object_1432F8630_6* pArg1, Object_1432F8630_2* pArg2,
             tLocal14.n04 = pArg5->n04;
             tLocal14.n08 = 1;
             tLocal14.n0C = 1;
-            tLocal14.n10 = ((int*)((void*)""))[(unsigned int)nArg4];
+            tLocal14.n10 = g_00000001481A0340[(unsigned int)nArg4];
             tLocal14.n14 = 1;
             tLocal14.n1C = 3;
             tLocal14.n20 = 0;

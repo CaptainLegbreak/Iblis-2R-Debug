@@ -50,12 +50,14 @@ struct Interface_1432D39B0
 };
 
 
+extern int g_0000000148197C20[];   // 0x0000000148197C20
+
 // 0x00000001432D39B0
 void sub_00000001432D39B0(void* pArg1, Object_1432D39B0* pArg2, unsigned char nArg3)
 {
     if (pArg2->p28)
     {
-        int nLocal1 = ((int*)((void*)""))[nArg3];
+        int nLocal1 = g_0000000148197C20[nArg3];
         int nLocal3;
         int nLocal2 = ((Interface_1432D39B0*)pArg2->p28)->vf37(nLocal1, &nLocal3);
         if (nLocal2 < 0)

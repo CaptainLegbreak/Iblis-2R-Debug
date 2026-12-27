@@ -17,6 +17,8 @@ struct Object_14340FF30
 extern unsigned char g_00000001481D3210[];   // 0x00000001481D3210
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
+extern char g_00000001481CC4C8[];   // 0x00000001481CC4C8
+
 // 0x000000014340FF30
 int sub_000000014340FF30(Object_14340FF30* pArg1, unsigned int nArg2, unsigned short** pArg3, int nArg4)
 {
@@ -59,7 +61,7 @@ int sub_000000014340FF30(Object_14340FF30* pArg1, unsigned int nArg2, unsigned s
                     return 105;
                 else if (nArg2 == 304)
                 {
-                    *pArg3 = (unsigned short*)"i";
+                    *pArg3 = (unsigned short*)g_00000001481CC4C8;
                     return 2;
                 }
             }

@@ -143,6 +143,7 @@ void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 float sub_000000014101D2E0(void*);   // 0x000000014101D2E0
 // iblis: differs the object is seen here through a placeholder type of this unit
 void* sub_0000000141023EC0(void*, void*, void*);   // 0x0000000141023EC0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000141025160(Object_141025160_1*, void*);   // 0x0000000141025160
 void* sub_00000001413AF190();   // 0x00000001413AF190
 unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
@@ -150,9 +151,11 @@ void sub_0000000142C9CA30(void*);   // 0x0000000142C9CA30
 void* sub_0000000142CC1790(Object_142CC1790*, Object_142CC1790*, Object_142CC1790_2*);   // 0x0000000142CC1790
 void* sub_0000000142CC2FB0(Object_142CC2FB0*);   // 0x0000000142CC2FB0
 namespace PopcornManager { 
-void SubmitDrawCalls(void*, int, void*, void*, void*);   // 0x0000000142DA1B60
+void SubmitDrawCalls_142DA1B60(void*, int, void*, void*, void*);   // 0x0000000142DA1B60
+// iblis: differs the types here are placeholders, and the code is the same
 }
 void sub_0000000142E76B10(void*, void*);   // 0x0000000142E76B10
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000142EF4D80(void*);   // 0x0000000142EF4D80
 void sub_0000000142EF4E30(void*, int, char const*);   // 0x0000000142EF4E30
 void sub_0000000142EF64C0(Object_142EF64C0*, void*);   // 0x0000000142EF64C0
@@ -160,6 +163,7 @@ void sub_0000000142EF6520(sub_0000000142EF6520_Object*);   // 0x0000000142EF6520
 int sub_0000000142EF66F0(void*, int, void*, int, int);   // 0x0000000142EF66F0
 void* sub_0000000142EF8B50();   // 0x0000000142EF8B50
 float sub_0000000142EF9590(void*, void*, void*, void*, unsigned char);   // 0x0000000142EF9590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000142EF9930(Object_142EF9930_1*, Object_142EF9930*);   // 0x0000000142EF9930
 void* sub_0000000142F002A0(Object_142F002A0*, Object_142F002A0_3*, unsigned int, int, int);   // 0x0000000142F002A0
 // iblis: differs the caller passes 4 bytes
@@ -172,8 +176,12 @@ void sub_0000000143122DC0(void*, void*);   // 0x0000000143122DC0
 void sub_00000001431244C0(void*, void*, void*);   // 0x00000001431244C0
 bool sub_000000014315E600(void*, int, Object_14315E600*, unsigned char);   // 0x000000014315E600
 void sub_00000001431E5FA0(void*, void*, void*);   // 0x00000001431E5FA0
+// iblis: differs the types here are placeholders, and the code is the same
 
 namespace OverdrawAccumulateRenderPass {
+extern Object_143121090_9 g_000000014826EF50;   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x0000000143121090
 void Render_143121090(Object_143121090_4* pArg1, Object_143121090_2* pArg2, Object_143121090_1* pArg3)
 {
@@ -209,7 +217,7 @@ void Render_143121090(Object_143121090_4* pArg1, Object_143121090_2* pArg2, Obje
             sub_0000000142E76B10(pArg3->p00, (Object_143121090_8*)pArg1->p08 + nLocal3);
             sub_0000000142F002A0((Object_142F002A0*)pLocal2, (Object_142F002A0_3*)(&tLocal1), 288, 256, 0);
             void* pLocal14 = tLocal1.p08;
-            *(Object_143121090_9*)pLocal14 = *(Object_143121090_9*)(void*)"";
+            *(Object_143121090_9*)pLocal14 = g_000000014826EF50;
             void* pLocal15 = pArg3->p00;
             sub_0000000142EF66F0(pLocal15, 0, tLocal1.p00, tLocal1.n10, 288);
             sub_00000001431244C0(&tLocal1.n30, &nLocal3, &pArg2);
@@ -218,7 +226,7 @@ void Render_143121090(Object_143121090_4* pArg1, Object_143121090_2* pArg2, Obje
             *(Object_143121090_7*)(&tLocal1.n40) = *(Object_143121090_7*)(&tLocal1.n30);
             Object_143121090_10 tLocal18;
             sub_0000000143122DC0(&tLocal18, &tLocal1.n40);
-            PopcornManager::SubmitDrawCalls(pLocal16, 0, &tLocal18, pLocal17, pArg3);
+            PopcornManager::SubmitDrawCalls_142DA1B60(pLocal16, 0, &tLocal18, pLocal17, pArg3);
             sub_0000000142C9CA30(&tLocal18);
             void* pLocal19 = sub_00000001430F5F30((Object_1430F5F30*)sub_0000000142B78350());
             Object_143121090_11* pLocal20 = (Object_143121090_11*)sub_00000001430FECB0(pLocal19);

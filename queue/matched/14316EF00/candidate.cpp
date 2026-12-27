@@ -230,6 +230,9 @@ union Buf_tLocal18_n18
     char a[8];
 };
 
+extern Object_14316EF00_1 g_000000014826EF50;   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x000000014316EF00
 void* PopcornFrameData::PopcornFrameData(Object_14316EF00* pArg1, unsigned int nArg2)
 {
@@ -248,7 +251,7 @@ void* PopcornFrameData::PopcornFrameData(Object_14316EF00* pArg1, unsigned int n
     pArg1->p48 = 0;
     pArg1->p50 = 0;
     pArg1->n58 = 0;
-    *(Object_14316EF00_1*)(&pArg1->n60) = *(Object_14316EF00_1*)(void*)"";
+    *(Object_14316EF00_1*)(&pArg1->n60) = g_000000014826EF50;
     Object_14316EF00_2 tLocal1;
     ZoneScoped((Object_14033A3B0*)(&tLocal1), g_0000000147F184E0, 1);
     pArg1->n20 = 0;

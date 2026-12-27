@@ -59,7 +59,10 @@ int sub_0000000143549000(void*);   // 0x0000000143549000
 int sub_00000001435A80D0(int, int);   // 0x00000001435A80D0
 int sub_00000001435A8920(void*);   // 0x00000001435A8920
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" void* memcpy(void*, const void*, unsigned long long);
+
+extern Object_1435A6500_3 g_00000001482260C0;   // 0x00000001482260C0
 
 // 0x00000001435A6500
 bool sub_00000001435A6500(Object_1435A6500* pArg1, unsigned int nArg2, Object_1435A6500_1* pArg3)
@@ -143,7 +146,7 @@ bool sub_00000001435A6500(Object_1435A6500* pArg1, unsigned int nArg2, Object_14
     }
     else
     {
-        *(Object_1435A6500_3*)pArg3 = *(Object_1435A6500_3*)(void*)"";
+        *(Object_1435A6500_3*)pArg3 = g_00000001482260C0;
     }
     if (nLocal3)
     {

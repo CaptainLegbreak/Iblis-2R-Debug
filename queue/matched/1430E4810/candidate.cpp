@@ -141,11 +141,14 @@ float sub_00000001430E7DF0(Object_1430E7DF0*);   // 0x00000001430E7DF0
 bool sub_00000001430ED150(void*);   // 0x00000001430ED150
 void* sub_00000001430ED190(void*);   // 0x00000001430ED190
 __m128 sub_00000001430EED30(void*);   // 0x00000001430EED30
+// iblis: differs the types here are placeholders, and the code is the same
 Object_1430E4810_8 bcInverse44(void*);   // 0x000000014379B630
 // iblis: differs it hands back a struct
 extern "C" void* memset(void*, int, unsigned long long);
 extern "C" float expf(float);
 extern "C" float logf(float);
+
+extern Object_1430E4810 g_0000000147CC08F8;   // 0x0000000147CC08F8
 
 // 0x00000001430E4810
 void sub_00000001430E4810(Object_1430E4810_3* pArg1, Object_1430E4810_5* pArg2, void* pArg3)
@@ -160,7 +163,7 @@ void sub_00000001430E4810(Object_1430E4810_3* pArg1, Object_1430E4810_5* pArg2, 
     Object_1430E4810 tLocal2;
     tLocal2 = *(Object_1430E4810*)g_0000000147CBF698;
     Object_1430E4810 tLocal3;
-    tLocal3 = *(Object_1430E4810*)(void*)"";
+    tLocal3 = g_0000000147CC08F8;
     if (sub_00000001430ED150(&pArg1->nAB0))
     {
         tLocal2 = *(Object_1430E4810*)(&((Object_1430E4810_4*)sub_00000001430ED190(&pArg1->nAB0))->n1D8);

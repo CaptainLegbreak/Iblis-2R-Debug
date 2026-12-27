@@ -98,8 +98,12 @@ void sub_00000001435E9790(void*, void*);   // 0x00000001435E9790
 void* sub_0000000143667390(int);   // 0x0000000143667390
 int sub_0000000143671F40(Object_143671F40*, void*, int, void*);   // 0x0000000143671F40
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 int __WSAFDIsSet(void*, void*);   // 0x0000000143A448F3
 // iblis: differs structs passed by value are written the way the compiler passes them
+
+extern char g_0000000148236BF8[];   // 0x0000000148236BF8
+extern char g_0000000148236C00[];   // 0x0000000148236C00
 
 // 0x00000001435E89C0
 bool sub_00000001435E89C0(Object_1435E89C0_1* pArg1, Object_1435E89C0_5* pArg2, Object_1435E89C0_9* pArg3, Object_1435E89C0_10* pArg4)
@@ -189,7 +193,7 @@ bool sub_00000001435E89C0(Object_1435E89C0_1* pArg1, Object_1435E89C0_5* pArg2, 
             } while (false);
         }
     }
-    Object_1435E89C0_6* pLocal10 = (Object_1435E89C0_6*)(pArg2->n00 > 0 ? (void*)sub_000000014358B3E0((Object_14358B3E0*)(&pArg1->nB0), (Object_14358B3E0_1*)"") : (void*)"");
+    Object_1435E89C0_6* pLocal10 = (Object_1435E89C0_6*)(pArg2->n00 > 0 ? (void*)sub_000000014358B3E0((Object_14358B3E0*)(&pArg1->nB0), (Object_14358B3E0_1*)g_0000000148236BF8) : g_0000000148236C00);
     void* pLocal11 = pLocal10->p00;
     Object_1435E89C0_7 tLocal12 = {};
     tLocal12.n04 = (int)((long long)pLocal11 % 0x3B9ACA00);

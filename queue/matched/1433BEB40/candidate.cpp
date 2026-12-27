@@ -276,6 +276,8 @@ void sub_00000001433C0900(void*, void*);   // 0x00000001433C0900
 void sub_00000001433C09D0(void*, unsigned char);   // 0x00000001433C09D0
 bool sub_00000001437C2070();   // 0x00000001437C2070
 
+extern char g_00000001481ACB98[];   // 0x00000001481ACB98
+
 // 0x00000001433BEB40
 void sub_00000001433BEB40(Object_1433BEB40_4* pArg1, Object_1433BEB40_3* pArg2, Object_1433BEB40_6* pArg3, Object_1433BEB40* pArg4)
 {
@@ -286,8 +288,8 @@ void sub_00000001433BEB40(Object_1433BEB40_4* pArg1, Object_1433BEB40_3* pArg2, 
     sub_00000001432C3BC0((Object_1432C3BC0_1*)pArg1->p70, (Object_1432C3BC0*)pLocal1);
     int nLocal2 = 0xB000;
     Object_1433BEB40_5 tLocal3 = {};
-    tLocal3.n00 = sub_00000001433C08F0((void*)"");
-    tLocal3.p08 = (void*)"";
+    tLocal3.n00 = sub_00000001433C08F0(g_00000001481ACB98);
+    tLocal3.p08 = g_00000001481ACB98;
     if (((Interface_1433BEB40*)pArg3->p20)->vf13(2, &tLocal3, 24) >= 0)
     {
         nLocal2 = tLocal3.n10;

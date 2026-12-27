@@ -266,6 +266,8 @@ extern "C" void* memset(void*, int, unsigned long long);
 void* StringLength(void*);   // 0x0000000143AB2ED0
 extern "C" int wcscmp(const wchar_t*, const wchar_t*);
 
+extern int g_0000000148197C48[];   // 0x0000000148197C48
+
 // 0x00000001432D1DA0
 void* sub_00000001432D1DA0(Object_1432D1DA0* pArg1, void* pArg2, unsigned char nArg3)
 {
@@ -312,7 +314,7 @@ void* sub_00000001432D1DA0(Object_1432D1DA0* pArg1, void* pArg2, unsigned char n
     void* pLocal8 = 0;
     if (pArg1->p70)
     {
-        int nLocal9 = ((int*)((void*)""))[(unsigned int)nArg3];
+        int nLocal9 = g_0000000148197C48[(unsigned int)nArg3];
         int nLocal10 = 0;
         for (; ((Interface_1432D1DA0_2*)pArg1->p70)->vf29(nLocal10, nLocal9, g_00000001481984A8, sub_00000001432D5940(&pLocal8)) != -0x7785FFFE; ++nLocal10)
         {

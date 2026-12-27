@@ -64,7 +64,9 @@ void* sub_0000000140A26B90(void*, void*);   // 0x0000000140A26B90
 void* GetAllocator();   // 0x0000000143537290
 int sub_0000000143547170(void*);   // 0x0000000143547170
 bool sub_0000000143598550(void*, unsigned char);   // 0x0000000143598550
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000143598840(void*, unsigned char);   // 0x0000000143598840
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014359A6C0(void*, void*);   // 0x000000014359A6C0
 void sub_000000014359A8D0(void*);   // 0x000000014359A8D0
 void* sub_000000014359AA30(void*, int);   // 0x000000014359AA30
@@ -72,8 +74,14 @@ void* sub_000000014359AFE0(void*);   // 0x000000014359AFE0
 bool sub_000000014359B180(void*);   // 0x000000014359B180
 void sub_000000014359B1F0(void*, int);   // 0x000000014359B1F0
 bool sub_00000001435DCA00(void*, void*, unsigned char, void*, void*, void*);   // 0x00000001435DCA00
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001435DCCF0(void*, void*, unsigned char, int, void*, void*);   // 0x00000001435DCCF0
+// iblis: differs the types here are placeholders, and the code is the same
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern Object_143597130_4 g_0000000148222450;   // 0x0000000148222450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143597130
 bool sub_0000000143597130(Object_143597130* pArg1, void* pArg2, unsigned char nArg3, unsigned int nArg4, unsigned char nArg5, void* pArg6, void* pArg7)
@@ -138,7 +146,7 @@ bool sub_0000000143597130(Object_143597130* pArg1, void* pArg2, unsigned char nA
         }
         if (!sub_000000014359B180(pLocal13))
         {
-            *(Object_143597130_4*)((Object_143597130_5*)pArg6 + nLocal14) = *(Object_143597130_4*)(void*)"";
+            *(Object_143597130_4*)((Object_143597130_5*)pArg6 + nLocal14) = g_0000000148222450;
             pLocal15->n00 = 0;
             continue;
         }
@@ -158,7 +166,7 @@ bool sub_0000000143597130(Object_143597130* pArg1, void* pArg2, unsigned char nA
         }
         if (nLocal19 != E8())
         {
-            *(Object_143597130_4*)((Object_143597130_5*)pArg6 + nLocal14) = *(Object_143597130_4*)(void*)"";
+            *(Object_143597130_4*)((Object_143597130_5*)pArg6 + nLocal14) = g_0000000148222450;
             pLocal15->n00 = 0;
         }
     }

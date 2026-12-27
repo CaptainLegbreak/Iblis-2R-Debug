@@ -75,6 +75,8 @@ struct Object_1433654A0_7
 
 int sub_0000000143365360(int);   // 0x0000000143365360
 
+extern int g_00000001481A4510[];   // 0x00000001481A4510
+
 // 0x00000001433654A0
 void sub_00000001433654A0(Object_1433654A0_2* pArg1, Object_1433654A0* pArg2)
 {
@@ -90,7 +92,7 @@ void sub_00000001433654A0(Object_1433654A0_2* pArg1, Object_1433654A0* pArg2)
         pArg1->n04 = sub_0000000143365360(pArg2->n04);
         pArg1->p08 = pLocal4 ? (char*)pLocal4->p18 + pLocal1->n38 : 0;
         pArg1->n10 = pLocal1->n24 > 0 ? (pLocal1->n28 == E8() ? 57 : 42) : 0;
-        pArg1->n14 = ((int*)((void*)""))[pLocal1->n14];
+        pArg1->n14 = g_00000001481A4510[pLocal1->n14];
         pArg1->n18 = pLocal1->n24;
         pArg1->n1C = pLocal1->n0C;
         pArg1->p20 = pLocal3 ? (char*)pLocal3->p18 + pLocal1->n20 : 0;

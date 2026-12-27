@@ -52,6 +52,7 @@ void sub_0000000142F22C60(int, void*, void**);   // 0x0000000142F22C60
 void sub_0000000142F22DB0(int, void*, void*, void*);   // 0x0000000142F22DB0
 bool sub_0000000142F26660(void*, void*, unsigned char, int, void*, void*, void*, void*, void*);   // 0x0000000142F26660
 int sub_00000001437C0B90(double, void*, int);   // 0x00000001437C0B90
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" double log10(double);
 extern "C" double floor(double);
 extern "C" double frexp(double, int*);
@@ -506,7 +507,7 @@ void sub_0000000142F23270(Object_142F23270* pArg1, void* pArg2, void* pArg3)
         }
         else
         {
-            nLocal4 = sub_0000000142B123D0((void**)(&nLocal1), (void*)"(null)", (void*)"(", (void*)"(", (void*)"(");
+            nLocal4 = sub_0000000142B123D0((void**)(&nLocal1), (void*)"(null)", (void*)L"(null)", (void*)L"(null)", (void*)"(");
         }
         if (pArg1->n24 != -1 && nLocal4 > pArg1->n24)
         {

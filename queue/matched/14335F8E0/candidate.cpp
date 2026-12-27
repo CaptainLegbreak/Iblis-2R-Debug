@@ -97,7 +97,7 @@ struct Object_14335F8E0_12
 };
 
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
-void* sub_000000014101D930(void*);   // 0x000000014101D930
+void* Object_143363630_1(void*);   // 0x000000014101D930
 bool sub_000000014101F7F0(unsigned char*);   // 0x000000014101F7F0
 int pmGetFormatTypeFlags(int, int);   // 0x0000000142E80030
 int sub_00000001430C3A80(int);   // 0x00000001430C3A80
@@ -118,6 +118,8 @@ void* sub_00000001433C1BD0(Object_1433C1BD0_3*, void*, Object_1433C1BD0*, Object
 void sub_00000001433C2E20(void*, Object_1433C2E20_1*, Object_1433C2E20*);   // 0x00000001433C2E20
 int sub_00000001433C7FD0(unsigned char);   // 0x00000001433C7FD0
 
+extern int g_00000001481A4510[];   // 0x00000001481A4510
+
 // 0x000000014335F8E0
 void* sub_000000014335F8E0(Object_14335F8E0* pArg1, Object_14335F8E0_6* pArg2, Object_14335F8E0_8* pArg3, Object_14335F8E0_7* pArg4, unsigned char nArg5, Object_14335F8E0_12* pArg6)
 {
@@ -127,7 +129,7 @@ void* sub_000000014335F8E0(Object_14335F8E0* pArg1, Object_14335F8E0_6* pArg2, O
     sub_0000000143377200(&tLocal2, sub_0000000143378E70(&tLocal3, pArg1, &pLocal1));
     sub_00000001432B3BE0((Object_1432B3BE0*)(&pLocal1->n18), (Object_1432B3BE0_1*)pArg4);
     Object_14335F8E0_4 tLocal4;
-    sub_000000014101D930(&tLocal4);
+    Object_143363630_1(&tLocal4);
     void* pLocal5;
     Object_14335F8E0_5 tLocal6;
     sub_0000000143365820(&pLocal5, (Object_143365820_1*)(&tLocal6), &tLocal4, (Object_143365820*)pArg4, 1);
@@ -145,7 +147,7 @@ void* sub_000000014335F8E0(Object_14335F8E0* pArg1, Object_14335F8E0_6* pArg2, O
     {
         Object_14335F8E0_9 tLocal10;
         pLocal9 = &tLocal10;
-        tLocal10.n00 = ((int*)((void*)""))[(unsigned int)pArg4->n08];
+        tLocal10.n00 = g_00000001481A4510[(unsigned int)pArg4->n08];
         if (sub_00000001432B1720(pmGetFormatTypeFlags(sub_00000001433C7FD0(pArg4->n08), 32)))
         {
             tLocal10.f04 = pArg4->f2C;

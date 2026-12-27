@@ -288,6 +288,7 @@ void sub_0000000142EF6AD0(Object_142EF6AD0_1*, int, void*, void*, int, int);   /
 void sub_0000000142EF6F00(Object_142EF6F00*, int*);   // 0x0000000142EF6F00
 void* sub_0000000142EF8B50();   // 0x0000000142EF8B50
 float sub_0000000142EF9590(void*, void*, void*, void*, unsigned char);   // 0x0000000142EF9590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000142EF9930(Object_142EF9930_1*, Object_142EF9930*);   // 0x0000000142EF9930
 void* sub_0000000142F9FE40(void*, void*);   // 0x0000000142F9FE40
 void* sub_00000001430BE920(void*, void*);   // 0x00000001430BE920
@@ -307,6 +308,9 @@ void* sub_000000014327C9E0(void*, void*, void*, int, int, int);   // 0x000000014
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 namespace DebugGeometryRenderPass { void Render(Object_1431099E0_2* pArg1, void* pArg2, int nArg3, unsigned char nArg4, void* pArg5, void* pArg6, float fArg7, unsigned char nArg8, Object_1431099E0_1* pArg9); }
+extern Object_1431099E0_16 g_000000014826EF50;   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x00000001431099E0
 void DebugGeometryRenderPass::Render(Object_1431099E0_2* pArg1, void* pArg2, int nArg3, unsigned char nArg4, void* pArg5, void* pArg6, float fArg7, unsigned char nArg8, Object_1431099E0_1* pArg9)
 {
@@ -402,7 +406,7 @@ void DebugGeometryRenderPass::Render(Object_1431099E0_2* pArg1, void* pArg2, int
     *(Object_1431099E0_21*)(&aLocal41[1].n0C) = *(Object_1431099E0_21*)(&tLocal44);
     memcpy(pArg1->pB0, &aLocal41[0], 48);
     Object_1431099E0_16 tLocal45;
-    tLocal45 = *(Object_1431099E0_16*)(void*)"";
+    tLocal45 = g_000000014826EF50;
     void* pLocal46 = &pArg1->n10;
     Object_1431099E0_27 tLocal47;
     sub_000000014327C9E0(pLocal46, &tLocal47, &tLocal45, 64, 256, 0);

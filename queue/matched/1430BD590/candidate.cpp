@@ -172,6 +172,7 @@ void* ZoneScoped(Object_14033A3B0*, void*, unsigned char);   // 0x000000014033A3
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void* sub_000000014101D2E0(Object_14101D2E0*);   // 0x000000014101D2E0
 void* sub_0000000141023EC0(void*, void*, void*);   // 0x0000000141023EC0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000141024C50(Object_141024C50*, Object_141024C50*);   // 0x0000000141024C50
 void* sub_0000000141025160(Object_141025160_1*, void*);   // 0x0000000141025160
 void* sub_00000001413AF190();   // 0x00000001413AF190
@@ -180,9 +181,11 @@ void* sub_0000000142CC1790(Object_142CC1790*, Object_142CC1790*, Object_1430BD59
 // iblis: differs the object is seen here through a placeholder type of this unit
 void* sub_0000000142CC6010(void*);   // 0x0000000142CC6010
 namespace PopcornManager { 
-void SubmitDrawCalls(void*, int, void*, void*, void*);   // 0x0000000142DA1B60
+void SubmitDrawCalls_142DA1B60(void*, int, void*, void*, void*);   // 0x0000000142DA1B60
+// iblis: differs the types here are placeholders, and the code is the same
 }
 void sub_0000000142E76B10(void*, void*);   // 0x0000000142E76B10
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000142E81080(Object_142E81080*, void*, void*);   // 0x0000000142E81080
 void* sub_0000000142E81520(void*, void*);   // 0x0000000142E81520
 void sub_0000000142EF4D80(void*);   // 0x0000000142EF4D80
@@ -192,6 +195,7 @@ void sub_0000000142EF6520(sub_0000000142EF6520_Object*);   // 0x0000000142EF6520
 int sub_0000000142EF66F0(void*, int, void*, int, int);   // 0x0000000142EF66F0
 void* sub_0000000142EF8B50();   // 0x0000000142EF8B50
 float sub_0000000142EF9590(void*, void*, void*, void*, unsigned char);   // 0x0000000142EF9590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000142EF9930(Object_142EF9930_1*, Object_142EF9930*);   // 0x0000000142EF9930
 void* sub_0000000142F002A0(Object_142F002A0*, Object_142F002A0_3*, unsigned int, int, int);   // 0x0000000142F002A0
 // iblis: differs the caller passes 4 bytes
@@ -205,6 +209,10 @@ void* sub_00000001430BEAB0(void*, void*);   // 0x00000001430BEAB0
 void sub_00000001430C1AF0(void*, void*, unsigned char);   // 0x00000001430C1AF0
 
 namespace AdditiveRenderPass {
+extern Object_1430BD590_10 g_0000000147CA8B38;   // 0x0000000147CA8B38
+extern Object_1430BD590_24 g_000000014826EF50;   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x00000001430BD590
 void Render_1430BD590(Object_1430BD590_2* pArg1, Object_1430BD590_3* pArg2, Object_1430BD590_1* pArg3)
 {
@@ -250,7 +258,7 @@ void Render_1430BD590(Object_1430BD590_2* pArg1, Object_1430BD590_3* pArg2, Obje
             void* pLocal22 = pArg1->p10;
             Object_1430BD590_9 tLocal24;
             void* pLocal23 = sub_0000000141023EC0(&tLocal15, &tLocal24, ((Object_1430BD590_5*)sub_00000001430BE960((Object_1430BE960*)pLocal22, nLocal10))->p00);
-            *(Object_1430BD590_10*)(&tLocal25.n18) = *(Object_1430BD590_10*)(void*)"";
+            *(Object_1430BD590_10*)(&tLocal25.n18) = g_0000000147CA8B38;
             Object_1430BD590_13 tLocal28;
             void* pLocal27 = sub_0000000142CC1790((Object_142CC1790*)pLocal23, (Object_142CC1790*)(&tLocal28), *(Object_1430BD590_10*)(&tLocal25.n18));
             Object_1430BD590_14 tLocal29;
@@ -273,7 +281,7 @@ void Render_1430BD590(Object_1430BD590_2* pArg1, Object_1430BD590_3* pArg2, Obje
         sub_0000000142E76B10(pArg3->p00, (Object_1430BD590_23*)pArg1->p08 + nLocal10);
         sub_0000000142F002A0((Object_142F002A0*)pLocal2, (Object_142F002A0_3*)(&tLocal25), 288, 256, 0);
         void* pLocal41 = tLocal25.p08;
-        *(Object_1430BD590_24*)pLocal41 = *(Object_1430BD590_24*)(void*)"";
+        *(Object_1430BD590_24*)pLocal41 = g_000000014826EF50;
         void* pLocal42 = pArg3->p00;
         sub_0000000142EF66F0(pLocal42, 0, tLocal25.p00, tLocal25.n10, 288);
         Object_1430BD590_25 tLocal43;
@@ -282,7 +290,7 @@ void Render_1430BD590(Object_1430BD590_2* pArg1, Object_1430BD590_3* pArg2, Obje
         void* pLocal45 = ((Interface_1430BD590*)pArg1)->vf1();
         Object_1430BD590_27 tLocal47;
         sub_00000001430BE0D0(&tLocal47, *(Object_1430BD590_10*)(&tLocal43));
-        PopcornManager::SubmitDrawCalls(pLocal44, 0, &tLocal47, pLocal45, pArg3);
+        PopcornManager::SubmitDrawCalls_142DA1B60(pLocal44, 0, &tLocal47, pLocal45, pArg3);
         sub_0000000142C9CA30(&tLocal47);
         sub_0000000142EF6520((sub_0000000142EF6520_Object*)pArg3->p00);
         void* pLocal48 = sub_0000000142EF8B50();

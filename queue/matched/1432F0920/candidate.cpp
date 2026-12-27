@@ -138,6 +138,8 @@ void sub_00000001433404A0(Object_1433404A0*, void*, int, unsigned int, int, unsi
 void sub_0000000143340710(void*, void*, int, int, int, int, unsigned char, unsigned char);   // 0x0000000143340710
 int sub_00000001433C7FD0(unsigned char);   // 0x00000001433C7FD0
 
+extern int g_00000001481A0340[];   // 0x00000001481A0340
+
 // 0x00000001432F0920
 void* sub_00000001432F0920(Object_1432F0920_3* pArg1, void* pArg2, void* pArg3, Object_1432F0920_11* pArg4)
 {
@@ -157,7 +159,7 @@ void* sub_00000001432F0920(Object_1432F0920_3* pArg1, void* pArg2, void* pArg3, 
     if (sub_00000001432B1720(pmGetFormatTypeFlags(sub_00000001433C7FD0(tLocal1.n09), 32)))
     {
         Object_1432F0920_7 tLocal7 = {};
-        tLocal7.n00 = ((int*)((void*)""))[(unsigned int)tLocal1.n09];
+        tLocal7.n00 = g_00000001481A0340[(unsigned int)tLocal1.n09];
         tLocal7.n08 = 0;
         switch ((int)tLocal1.n08)
         {
@@ -223,7 +225,7 @@ void* sub_00000001432F0920(Object_1432F0920_3* pArg1, void* pArg2, void* pArg3, 
     else
     {
         Object_1432F0920_10 tLocal16 = {};
-        tLocal16.n00 = ((int*)((void*)""))[(unsigned int)tLocal1.n09];
+        tLocal16.n00 = g_00000001481A0340[(unsigned int)tLocal1.n09];
         switch ((int)tLocal1.n08)
         {
         case 0:

@@ -36,11 +36,14 @@ struct Object_1435A94D0_1
 extern void* g_0000000148227AC8;   // 0x0000000148227AC8
 extern void* g_00000001482285C8;   // 0x00000001482285C8
 extern char g_0000000148228830[];   // 0x0000000148228830
-void* sub_0000000143506C40(void*, void*);   // 0x0000000143506C40
+void* Class_143506890_1(void*, void*);   // 0x0000000143506C40
 void* GetAllocator();   // 0x0000000143537290
 void* IntSettings(void*, long long);   // 0x0000000143541EC0
 void* sub_0000000143549190(Object_143549190*, void*, void*, void*, void*);   // 0x0000000143549190
-void* sub_0000000143660DC0(void*);   // 0x0000000143660DC0
+void* Class_143503D20_0(void*);   // 0x0000000143660DC0
+
+extern Object_1435A94D0_1 g_0000000148227AD0;   // 0x0000000148227AD0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001435A94D0
 void* sub_00000001435A94D0(Object_1435A94D0* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5)
@@ -49,14 +52,14 @@ void* sub_00000001435A94D0(Object_1435A94D0* pArg1, void* pArg2, void* pArg3, vo
     pArg1->p00 = g_0000000148228830;
     pArg1->n40 = 0;
     IntSettings(&pArg1->n48, (long long)GetAllocator());
-    *(Object_1435A94D0_1*)(&pArg1->n68) = *(Object_1435A94D0_1*)(void*)"";
+    *(Object_1435A94D0_1*)(&pArg1->n68) = g_0000000148227AD0;
     pArg1->n78 = 1;
     pArg1->n79 = 0;
     pArg1->p80 = 0;
     pArg1->p88 = 0;
     pArg1->p90 = 0;
-    sub_0000000143660DC0(&pArg1->n98);
-    sub_0000000143506C40(&pArg1->nA0, GetAllocator());
+    Class_143503D20_0(&pArg1->n98);
+    Class_143506890_1(&pArg1->nA0, GetAllocator());
     pArg1->pB8 = g_00000001482285C8;
     pArg1->pC0 = g_0000000148227AC8;
     pArg1->nC8 = -1;

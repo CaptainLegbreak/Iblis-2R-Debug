@@ -167,11 +167,16 @@ int sub_0000000142BD1BF0(void*, void*, void*, int);   // 0x0000000142BD1BF0
 void sub_000000014310C5B0(void*, void*, void*, int);   // 0x000000014310C5B0
 
 namespace DebugGeometryRenderPass { void DrawTestGeo(void* pArg1); }
+extern char g_0000000147D7F1B8[];   // 0x0000000147D7F1B8
+extern char g_0000000147D7F9D0[];   // 0x0000000147D7F9D0
+extern char g_000000014826EF50[];   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x000000014310A800
 void DebugGeometryRenderPass::DrawTestGeo(void* pArg1)
 {
     Object_14310A800 tLocal1;
-    ZoneScoped((Object_14033A3B0*)(&tLocal1), (void*)"", 1);
+    ZoneScoped((Object_14033A3B0*)(&tLocal1), g_0000000147D7F9D0, 1);
     Object_14310A800_1 tLocal2;
     tLocal2.f00 = 0.0f;
     tLocal2.f04 = 0.0f;
@@ -183,7 +188,7 @@ void DebugGeometryRenderPass::DrawTestGeo(void* pArg1)
     tLocal2.f1C = 0.0f;
     tLocal2.f20 = 0.0f;
     void* pLocal3 = sub_0000000142B78350();
-    sub_00000001410CA410(pLocal3, (void*)"", &tLocal2, 0);
+    sub_00000001410CA410(pLocal3, g_000000014826EF50, &tLocal2, 0);
     tLocal2.fA8 = 0.0f;
     tLocal2.fAC = 0.0f;
     tLocal2.fB0 = 0.0f;
@@ -195,7 +200,7 @@ void DebugGeometryRenderPass::DrawTestGeo(void* pArg1)
     tLocal2.fC8 = 0.0f;
     *(Object_14310A800_2*)(&tLocal2) = *(Object_14310A800_2*)(&tLocal2.fA8);
     void* pLocal4 = sub_0000000142B78350();
-    sub_00000001410CA410(pLocal4, (void*)"", &tLocal2, 0);
+    sub_00000001410CA410(pLocal4, g_000000014826EF50, &tLocal2, 0);
     tLocal2.fD0 = 0.0f;
     tLocal2.fD4 = 0.0f;
     tLocal2.fD8 = 0.0f;
@@ -207,7 +212,7 @@ void DebugGeometryRenderPass::DrawTestGeo(void* pArg1)
     tLocal2.fF0 = 1.0f;
     *(Object_14310A800_2*)(&tLocal2) = *(Object_14310A800_2*)(&tLocal2.fD0);
     void* pLocal5 = sub_0000000142B78350();
-    sub_00000001410CA410(pLocal5, (void*)"", &tLocal2, 0);
+    sub_00000001410CA410(pLocal5, g_000000014826EF50, &tLocal2, 0);
     tLocal2.f28 = 1.0f;
     tLocal2.f2C = 1.0f;
     tLocal2.f30 = 1.0f;
@@ -221,9 +226,9 @@ void DebugGeometryRenderPass::DrawTestGeo(void* pArg1)
     tLocal7.n04 = 100;
     tLocal2.p110 = (void*)(*(long long*)((char*)&tLocal7 + 0));
     void* pLocal8 = sub_0000000142B78350();
-    sub_0000000142BD1BF0(pLocal8, (void*)"", &tLocal2.p108, 0);
+    sub_0000000142BD1BF0(pLocal8, g_000000014826EF50, &tLocal2.p108, 0);
     Object_14310A800_7 tLocal9;
-    *(Object_14310A800_6*)(&tLocal2.n128) = *(Object_14310A800_6*)sub_0000000140534BF0((Object_140534BF0_2*)(&tLocal9), (void*)"", sub_0000000140535100(45.0f));
+    *(Object_14310A800_6*)(&tLocal2.n128) = *(Object_14310A800_6*)sub_0000000140534BF0((Object_140534BF0_2*)(&tLocal9), g_0000000147D7F1B8, sub_0000000140535100(45.0f));
     Object_14310A800_8 tLocal11;
     Object_14310A800_9 tLocal10;
     tLocal11 = *(Object_14310A800_8*)sub_00000001413D5630(&tLocal10, (Object_1413D5630*)(&tLocal2.n128));
@@ -242,7 +247,7 @@ void DebugGeometryRenderPass::DrawTestGeo(void* pArg1)
     void* pLocal12 = sub_0000000142B78350();
     sub_00000001410CA130((Object_1410CA130*)pLocal12, &tLocal11, &tLocal2.n148, 0);
     Object_14310A800_11 tLocal13;
-    *(Object_14310A800_6*)(&tLocal2.n138) = *(Object_14310A800_6*)sub_0000000140534BF0((Object_140534BF0_2*)(&tLocal13), (void*)"", sub_0000000140535100(45.0f));
+    *(Object_14310A800_6*)(&tLocal2.n138) = *(Object_14310A800_6*)sub_0000000140534BF0((Object_140534BF0_2*)(&tLocal13), g_0000000147D7F1B8, sub_0000000140535100(45.0f));
     Object_14310A800_12 tLocal14;
     Object_14310A800_8 tLocal15;
     tLocal15 = *(Object_14310A800_8*)sub_00000001413D5630(&tLocal14, (Object_1413D5630*)(&tLocal2.n138));
@@ -266,6 +271,6 @@ void DebugGeometryRenderPass::DrawTestGeo(void* pArg1)
     tLocal2.fA0 = 1.0f;
     *(Object_14310A800_3*)(&tLocal2.nFC) = *(Object_14310A800_3*)(&tLocal2.f98);
     void* pLocal17 = sub_0000000142B78350();
-    sub_00000001406D30F0(pLocal17, (void*)"", &tLocal2.fF8, 0);
+    sub_00000001406D30F0(pLocal17, g_000000014826EF50, &tLocal2.fF8, 0);
     sub_000000014033AAB0(&tLocal1);
 }

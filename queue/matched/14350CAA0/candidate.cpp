@@ -73,6 +73,8 @@ void sub_0000000143515A00(Object_143515A00_1*, void*);   // 0x0000000143515A00
 void* sub_0000000143515BE0(void*);   // 0x0000000143515BE0
 extern "C" void* memset(void*, int, unsigned long long);
 
+extern Object_14350CAA0_1 g_000000014820C110[];   // 0x000000014820C110
+
 // 0x000000014350CAA0
 void sub_000000014350CAA0(Object_14350CAA0* pArg1, unsigned char nArg2)
 {
@@ -86,13 +88,13 @@ void sub_000000014350CAA0(Object_14350CAA0* pArg1, unsigned char nArg2)
     int nLocal3 = 0;
     for (; nLocal3 < 256; ++nLocal3)
     {
-        if (((unsigned char*)((Object_14350CAA0_1*)(void*)"\n" + ((unsigned int)nArg2)))[nLocal3])
+        if (((unsigned char*)(g_000000014820C110 + ((unsigned int)nArg2)))[nLocal3])
         {
             void* pLocal4 = sub_0000000143514CF0((Object_143514CF0_1*)pArg1, 2);
             *(long long*)((char*)pArg1 + (long long)nLocal3 * 8 + 20664) = (long long)pLocal4;
             Object_14350CAA0_2* pLocal5 = (Object_14350CAA0_2*)pLocal4;
             pLocal5->n10 = nLocal3;
-            pLocal5->n14 = ((unsigned char*)((Object_14350CAA0_1*)(void*)"\n" + ((unsigned int)nArg2)))[nLocal3];
+            pLocal5->n14 = ((unsigned char*)(g_000000014820C110 + ((unsigned int)nArg2)))[nLocal3];
             if (pLocal5->n14 >= nLocal2)
             {
                 nLocal2 = pLocal5->n14;

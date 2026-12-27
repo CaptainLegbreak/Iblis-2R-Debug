@@ -121,6 +121,7 @@ bool sub_0000000141049250(void*, void*);   // 0x0000000141049250
 void sub_00000001410CA410(void*, void*, void*, int);   // 0x00000001410CA410
 bool sub_000000014119DC20(void*, void*);   // 0x000000014119DC20
 void* sub_0000000141384520(void*);   // 0x0000000141384520
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001413D5780(void*, __m128, __m128);   // 0x00000001413D5780
 // iblis: differs a struct is passed by value
 void* sub_00000001413D58D0(void*, void*, void*);   // 0x00000001413D58D0
@@ -133,6 +134,9 @@ void* sub_0000000142EC9B00(void*, int);   // 0x0000000142EC9B00
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 void* sub_00000001441EE8A0(void*);   // 0x00000001441EE8A0
 void* sub_00000001441EF890(void*, int);   // 0x00000001441EF890
+
+extern char g_000000014826EF50[];   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000142EC2E20
 void sub_0000000142EC2E20(void* pArg1, void* pArg2, int nArg3, Object_142EC2E20_2* pArg4)
@@ -203,7 +207,7 @@ void sub_0000000142EC2E20(void* pArg1, void* pArg2, int nArg3, Object_142EC2E20_
                         tLocal16.f2C = 1.0f;
                         tLocal16.f30 = 0.0f;
                         void* pLocal27 = sub_0000000142B78350();
-                        sub_00000001410CA410(pLocal27, (void*)"", &tLocal16.n10, 1);
+                        sub_00000001410CA410(pLocal27, g_000000014826EF50, &tLocal16.n10, 1);
                     }
                 }
             }

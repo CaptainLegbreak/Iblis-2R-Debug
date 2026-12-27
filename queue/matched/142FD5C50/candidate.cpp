@@ -100,40 +100,51 @@ extern void* g_000000014B024730;   // 0x000000014B024730
 extern char g_000000014B024738[];   // 0x000000014B024738
 extern char g_000000014B0247F8[];   // 0x000000014B0247F8
 extern char g_000000014B0284D8[];   // 0x000000014B0284D8
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014101EE10(void*, void*);   // 0x000000014101EE10
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000141024B10(void*);   // 0x0000000141024B10
 void* sub_0000000142B63A00();   // 0x0000000142B63A00
 void sub_0000000142B6E870(void*);   // 0x0000000142B6E870
 void* sub_0000000142B6ECA0(void*, void*);   // 0x0000000142B6ECA0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000142B6F6B0(void*);   // 0x0000000142B6F6B0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000142B6F7F0(void*);   // 0x0000000142B6F7F0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000142B72160(ShaderManager*, void*, void*, void*);   // 0x0000000142B72160
 void* sub_0000000142B76010(void*);   // 0x0000000142B76010
+// iblis: differs the types here are placeholders, and the code is the same
 sub_0000000142E707A0_Record* sub_0000000142B782F0();   // 0x0000000142B782F0
 unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
 bool sub_0000000142B80F80(Object_142B80F80*, void*, Object_142B80F80_3*);   // 0x0000000142B80F80
 namespace Renderer { 
 void* CreateRenderPipeline(void*, void*, void*, void*);   // 0x0000000142B810B0
+// iblis: differs the types here are placeholders, and the code is the same
 }
 void* sub_0000000142C99E50(Object_142C99E50*);   // 0x0000000142C99E50
 void* sub_0000000142CA1670(void*, void*);   // 0x0000000142CA1670
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000142CC2F00(Object_142CC2F00*);   // 0x0000000142CC2F00
 int sub_0000000142FD67B0(void*);   // 0x0000000142FD67B0
 int sub_0000000142FD67C0(void*);   // 0x0000000142FD67C0
 bool sub_0000000143110580(void*, int, int, int, Object_143110580*);   // 0x0000000143110580
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" void* memcpy(void*, const void*, unsigned long long);
+
+extern char g_0000000147BA50C0[];   // 0x0000000147BA50C0
 
 // 0x0000000142FD5C50
 void sub_0000000142FD5C50()
 {
-    unsigned int nLocal1 = (unsigned int)((unsigned long long)(unsigned int)sub_0000000142FD67C0((void*)"") * 48);
+    unsigned int nLocal1 = (unsigned int)((unsigned long long)(unsigned int)sub_0000000142FD67C0(g_0000000147BA50C0) * 48);
     sub_0000000143110580((void*)"Vertex Buffer", 2, nLocal1, 48, (Object_143110580*)(&g_000000014B024728));
 #line 195 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Render\\src\\image_based_lighting.cpp"
     D2_ASSERT_TEXT(g_000000014B024728, "s_skyboxVB");
     void* pLocal2 = ((Object_142FD5C50*)sub_0000000142B782F0())->p10;
     void* pLocal3 = ((Interface_142FD5C50*)pLocal2)->vf13(TempA{ g_000000014B024728 }, 0, 0);
-    memcpy(pLocal3, (const void*)"", (unsigned long long)nLocal1);
+    memcpy(pLocal3, g_0000000147BA50C0, (unsigned long long)nLocal1);
     unsigned int nLocal4 = (unsigned int)((unsigned long long)(unsigned int)sub_0000000142FD67B0((void*)"") << 2);
     sub_0000000143110580((void*)"Index Buffer", 1, nLocal4, 4, (Object_143110580*)(&g_000000014B024730));
 #line 203 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Render\\src\\image_based_lighting.cpp"

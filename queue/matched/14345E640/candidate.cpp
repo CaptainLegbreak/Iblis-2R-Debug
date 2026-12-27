@@ -44,12 +44,15 @@ void* sub_000000014345DA20(void*);   // 0x000000014345DA20
 void* sub_000000014345DBC0(void*, void*, int*);   // 0x000000014345DBC0
 void* sub_000000014345DDD0(Object_14345DDD0*, void*, void*, long long, void*, unsigned char, void*);   // 0x000000014345DDD0
 void* sub_000000014345E020(void*, void*);   // 0x000000014345E020
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000143460B80(Object_143460B80*);   // 0x0000000143460B80
 bool sub_0000000143460C20(int);   // 0x0000000143460C20
 void sub_0000000145348860(Object_145348860*);   // 0x0000000145348860
 bool sub_00000001453488A0(void*);   // 0x00000001453488A0
 bool sub_0000000145354340(Object_145348860*, void*);   // 0x0000000145354340
 void sub_0000000145354670(Object_145354670*, int*);   // 0x0000000145354670
+
+extern char g_0000000149405458[];   // 0x0000000149405458
 
 // 0x000000014345E640
 void* sub_000000014345E640(void* pArg1, int nArg2, Object_14345E640* pArg3)
@@ -77,7 +80,7 @@ void* sub_000000014345E640(void* pArg1, int nArg2, Object_14345E640* pArg3)
         int nLocal4 = 0;
         for (; nLocal4 < nArg2; ++nLocal4)
         {
-            if (((Object_14345E640_2*)((long long*)g_000000014B079C70)[nLocal4])->p08 == " ")
+            if (((Object_14345E640_2*)((long long*)g_000000014B079C70)[nLocal4])->p08 == g_0000000149405458)
             {
                 void* pLocal5 = 0;
                 sub_0000000143424FD0(&pLocal2);
@@ -85,7 +88,7 @@ void* sub_000000014345E640(void* pArg1, int nArg2, Object_14345E640* pArg3)
             }
         }
         sub_0000000143424FD0(&pLocal2);
-        sub_000000014345D9C0((void*)" ", 0, pArg3);
+        sub_000000014345D9C0(g_0000000149405458, 0, pArg3);
         void* pLocal6;
         sub_0000000143424F60(&pLocal6, 0);
         void* pLocal7 = (void*)((long long*)g_000000014B079C70)[nArg2];

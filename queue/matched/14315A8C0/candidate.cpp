@@ -140,6 +140,9 @@ void sub_000000014315C2A0(void*, void*);   // 0x000000014315C2A0
 void* sub_000000014315C490(void*);   // 0x000000014315C490
 void* sub_00000001431660C0(int*);   // 0x00000001431660C0
 int sub_0000000143171850(void*, void*);   // 0x0000000143171850
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern char g_0000000147EC63B0[];   // 0x0000000147EC63B0
 
 // 0x000000014315A8C0
 void SimInterfaceCallback_CreateAnimatedModelInstance(void* pArg1, void* instanceCtx)
@@ -194,7 +197,7 @@ void SimInterfaceCallback_CreateAnimatedModelInstance(void* pArg1, void* instanc
             }
         }
         Object_14315A8C0_11 tLocal24;
-        sub_000000014315C240((Object_14315C240*)(&tLocal24), (void*)"");
+        sub_000000014315C240((Object_14315C240*)(&tLocal24), g_0000000147EC63B0);
         unsigned long long nLocal25 = 0;
         for (; (void*)nLocal25 < sub_000000014315C490(&tLocal17); ++nLocal25)
         {

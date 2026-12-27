@@ -79,15 +79,20 @@ struct Interface_1432EE940
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 namespace pmApiObject { 
 void* LogFmt(void*, void*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
+// iblis: differs the types here are placeholders, and the code is the same
 }
 void* sub_00000001432F6BD0(void*, void*, int);   // 0x00000001432F6BD0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001432F6C30(void*, void*, void*);   // 0x00000001432F6C30
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143302FA0(void*);   // 0x0000000143302FA0
 void sub_000000014331B3E0(void*, void*);   // 0x000000014331B3E0
 void* sub_000000014331D4A0(void*, void*, void*);   // 0x000000014331D4A0
 void sub_0000000143322250(void*);   // 0x0000000143322250
 void sub_000000014332CF00(void*);   // 0x000000014332CF00
 void sub_0000000143340980(void*, void*, int, int, int, int, unsigned char, unsigned char);   // 0x0000000143340980
+
+extern int g_00000001481A0340[];   // 0x00000001481A0340
 
 // 0x00000001432EE940
 void* sub_00000001432EE940(Object_1432EE940_1* pArg1, void* pArg2, Object_1432EE940* pArg3, Object_1432EE940_8* pArg4)
@@ -115,7 +120,7 @@ void* sub_00000001432EE940(Object_1432EE940_1* pArg1, void* pArg2, Object_1432EE
         break;
     case 2:
         tLocal5.n04 = 1;
-        tLocal5.n00 = ((int*)((void*)""))[pArg3->n14];
+        tLocal5.n00 = g_00000001481A0340[pArg3->n14];
         tLocal5.n08 = pArg3->n0C;
         tLocal5.n0C = pArg3->n10;
     }

@@ -69,7 +69,7 @@ struct Object_14356AB50
     void* _unk0x00[1];
 };
 extern unsigned char g_0000000148217E17;   // 0x0000000148217E17
-void* sub_0000000140344000(void*, void*);   // 0x0000000140344000
+void* Min(void*, void*);   // 0x0000000140344000
 bool sub_0000000140FB2D00(void*, void*, unsigned long long);   // 0x0000000140FB2D00
 bool sub_00000001434DC690(void*, void*);   // 0x00000001434DC690
 void sub_00000001434E4CA0(void*, void*, void*);   // 0x00000001434E4CA0
@@ -80,7 +80,10 @@ void* sub_000000014354D430(void*, void*);   // 0x000000014354D430
 bool sub_000000014356ABC0(unsigned char, unsigned char);   // 0x000000014356ABC0
 void sub_000000014356AD90(Object_14356AD90*, unsigned int, unsigned char);   // 0x000000014356AD90
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" void* memcpy(void*, const void*, unsigned long long);
+
+extern char g_0000000148218EA8[];   // 0x0000000148218EA8
 
 // 0x0000000143568920
 unsigned char sub_0000000143568920(Object_143568920_1* pArg1)
@@ -88,7 +91,7 @@ unsigned char sub_0000000143568920(Object_143568920_1* pArg1)
     int nLocal1 = 10;
     Object_143568920 tLocal2;
     sub_000000014354D430(&tLocal2, &pArg1->n08);
-    unsigned int nLocal3 = ((Object_143568920_2*)sub_0000000140344000((void*)"", &pArg1->n18))->n00;
+    unsigned int nLocal3 = ((Object_143568920_2*)Min(g_0000000148218EA8, &pArg1->n18))->n00;
     if (nLocal3 < 10)
     {
         if (true)

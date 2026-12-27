@@ -68,11 +68,14 @@ struct Object_143006A00_3
 
 void* bcTranspose44(void*, Object_1410281B0*);   // 0x00000001410281B0
 
+extern Object_143006A00 g_000000014826EF50;   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x0000000143006A00
 void* sub_0000000143006A00(void* pArg1, unsigned char nArg2)
 {
     Object_143006A00 tLocal1;
-    tLocal1 = *(Object_143006A00*)(void*)"";
+    tLocal1 = g_000000014826EF50;
     switch (nArg2)
     {
     case 1:

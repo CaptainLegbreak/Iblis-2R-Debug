@@ -261,11 +261,14 @@ bool sub_000000014035E5A0(Object_14035E5A0*);   // 0x000000014035E5A0
 void* View(Object_14035E5A0*, void*);   // 0x000000014035E6F0
 void* MemberEnd(void*, void*);   // 0x000000014035E790
 void* sub_0000000140363840(void*);   // 0x0000000140363840
+// iblis: differs the types here are placeholders, and the code is the same
 void FreeBuffer(Buffer&);   // 0x0000000140366EE0
 void* from_c_str(Object_140384160*, void*);   // 0x0000000140384160
 void* sub_00000001403841B0(Object_1403841B0*);   // 0x00000001403841B0
 void* sub_0000000140387BE0(void*, void*);   // 0x0000000140387BE0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140396840(void*);   // 0x0000000140396840
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140397EB0(void*);   // 0x0000000140397EB0
 void sub_00000001403D4C20(void*);   // 0x00000001403D4C20
 void* sub_00000001403D5C60(void*);   // 0x00000001403D5C60
@@ -279,6 +282,7 @@ void* sub_0000000140450A00(void*);   // 0x0000000140450A00
 void* sub_0000000140450BA0(void*);   // 0x0000000140450BA0
 bool sub_0000000140479BF0(void*, void*);   // 0x0000000140479BF0
 void* sub_00000001404B6580(void*, void*);   // 0x00000001404B6580
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014052CBF0(void*, void*, void*, int);   // 0x000000014052CBF0
 bool sub_000000014052CCF0(void*, void*, void*, int);   // 0x000000014052CCF0
 unsigned char sub_000000014052CEF0(void*, void*, float*, int);   // 0x000000014052CEF0
@@ -287,6 +291,7 @@ void* Class_1435009C0_0(void*);   // 0x000000014052EE80
 void* sub_0000000140531860(void**, int);   // 0x0000000140531860
 int sub_0000000140549820(void*, void*);   // 0x0000000140549820
 void* sub_00000001406E31C0(void*, void*);   // 0x00000001406E31C0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001406E4A20(void*);   // 0x00000001406E4A20
 int sub_00000001408FD230(void*);   // 0x00000001408FD230
 void* sub_0000000140A18BF0(Object_140A18BF0*);   // 0x0000000140A18BF0
@@ -307,9 +312,11 @@ void* sub_0000000142B58120(void*);   // 0x0000000142B58120
 void sub_0000000142B598B0(void*, void*);   // 0x0000000142B598B0
 unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
 void* sub_0000000142EB0CA0(void*, void*);   // 0x0000000142EB0CA0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000142EB10B0(void*, void*);   // 0x0000000142EB10B0
 void sub_0000000142FC2320(Object_142FC2320_1*, void*);   // 0x0000000142FC2320
 void sub_0000000142FC23C0(void*, int, void*);   // 0x0000000142FC23C0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000142FC2500(void*, int, void*, void*, void*, void*);   // 0x0000000142FC2500
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
 void sub_0000000142FC27D0(Object_142FC27D0*, void*);   // 0x0000000142FC27D0
@@ -355,12 +362,14 @@ struct Frame_142FC3370_1
     Object_142FC3370_8 tLocal18;
 };
 
+extern char g_0000000147BA4908[];   // 0x0000000147BA4908
+
 // 0x0000000142FC3370
 void UnitAnimationStateMachine::LoadFromJSON(Object_142FC3370_2* pArg1, void* pArg2)
 {
     Frame_142FC3370_1 tFrame1;
     Object_142FC3370 tLocal1;
-    ZoneScoped((Object_14033A3B0*)(&tLocal1), (void*)"", 1);
+    ZoneScoped((Object_14033A3B0*)(&tLocal1), g_0000000147BA4908, 1);
 #line 271 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Render\\src\\unit_animation_state_machine.cpp"
     D2_ASSERT_TEXT(sub_000000014035E5A0((Object_14035E5A0*)pArg2), "doc.IsObject()");
     void* pLocal2;

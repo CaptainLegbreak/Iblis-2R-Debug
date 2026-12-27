@@ -266,6 +266,7 @@ int sub_0000000142EF66F0(void*, int, void*, int, int);   // 0x0000000142EF66F0
 void sub_0000000142EF6D80(Object_142EF6D80_1*, unsigned char);   // 0x0000000142EF6D80
 void* sub_0000000142EF8B50();   // 0x0000000142EF8B50
 float sub_0000000142EF9590(void*, void*, void*, void*, unsigned char);   // 0x0000000142EF9590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000142EF9930(Object_142EF9930_1*, Object_142EF9930*);   // 0x0000000142EF9930
 void* sub_0000000142F002A0(Object_142F002A0*, Object_142F002A0_3*, unsigned int, int, int);   // 0x0000000142F002A0
 // iblis: differs the caller passes 4 bytes
@@ -282,11 +283,15 @@ void* sub_00000001430F7560(Object_1430F60A0_23);   // 0x00000001430F7560
 // iblis: differs a struct is passed by value
 namespace ClutterSystem { 
 void RenderModels(void*, void*, void*);   // 0x0000000143141370
+// iblis: differs the types here are placeholders, and the code is the same
 }
 void SubmitDrawCalls(void**, Object_1430F60A0_11, void*);   // 0x00000001431E6570
 // iblis: differs a struct is passed by value
 
 namespace ForwardRenderPass { void Render(Object_1430F60A0_9* pArg1, Object_1430F60A0_5* pArg2, void* pArg3, Object_1430F60A0_1* pArg4); }
+extern Object_1430F60A0_3 g_000000014826EF50;   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x00000001430F60A0
 void ForwardRenderPass::Render(Object_1430F60A0_9* pArg1, Object_1430F60A0_5* pArg2, void* pArg3, Object_1430F60A0_1* pArg4)
 {
@@ -449,7 +454,7 @@ void ForwardRenderPass::Render(Object_1430F60A0_9* pArg1, Object_1430F60A0_5* pA
     sub_0000000142F002A0((Object_142F002A0*)pLocal5, (Object_142F002A0_3*)(&tLocal86), 288, 256, 0);
     Object_1430F60A0_36* pLocal87 = (Object_1430F60A0_36*)tLocal86.p08;
     *(Object_1430F60A0_3*)(&pLocal87->n80) = tLocal4;
-    *(Object_1430F60A0_3*)pLocal87 = *(Object_1430F60A0_3*)(void*)"";
+    *(Object_1430F60A0_3*)pLocal87 = g_000000014826EF50;
     void* pLocal88 = pArg4->p00;
     sub_0000000142EF66F0(pLocal88, 0, tLocal86.p00, tLocal86.n10, 288);
     void* pLocal89 = sub_00000001413AF190();

@@ -327,6 +327,9 @@ Object_142F753A0_11 bcMtx44_RH_Persp(float, float, float, float);   // 0x0000000
 Object_142F753A0_11 sub_000000014379B190(float, float, float);   // 0x000000014379B190
 // iblis: differs it hands back a struct
 
+extern char g_000000014826EF50[];   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x0000000142F753A0
 void sub_0000000142F753A0(Object_142F753A0_7* pArg1, void* pArg2, Object_142F753A0* pArg3, void* pArg4, Object_142F753A0_25* pArg5, Object_142F753A0_15* pArg6, unsigned char nArg7, unsigned char nArg8)
 {
@@ -376,7 +379,7 @@ void sub_0000000142F753A0(Object_142F753A0_7* pArg1, void* pArg2, Object_142F753
             {
                 DebugLine tLine = { sub_000000014046D230(vMin), sub_000000014046D230(vMax), { 1.0f, 0.0f, 0.0f } };
                 void* pLocal29 = sub_0000000142B78350();
-                sub_00000001410CA130((Object_1410CA130*)pLocal29, (void*)"", &tLine, 0);
+                sub_00000001410CA130((Object_1410CA130*)pLocal29, g_000000014826EF50, &tLine, 0);
             }
             Object_142F753A0_11 tLocal30 = bcMtx44_RH_Persp(fLocal2, 1.0f, 1.0f, pArg3->f1C);
             void* pLocal31 = &pArg1->nCB0;
@@ -441,7 +444,7 @@ void sub_0000000142F753A0(Object_142F753A0_7* pArg1, void* pArg2, Object_142F753
                     tFrustum.f90 = 1.0f;
                     tFrustum.f94 = pArg3->f1C;
                     void* pLocal58 = sub_0000000142B78350();
-                    sub_00000001410CA2A0(pLocal58, (void*)"", &tFrustum.n00, 0);
+                    sub_00000001410CA2A0(pLocal58, g_000000014826EF50, &tFrustum.n00, 0);
                 }
                 int nLocal59 = 0;
                 if (nLocal35)

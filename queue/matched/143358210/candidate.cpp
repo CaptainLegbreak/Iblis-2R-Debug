@@ -123,6 +123,8 @@ void* sub_00000001433782E0(void*, void*, void*);   // 0x00000001433782E0
 void sub_000000014337EBA0(void*);   // 0x000000014337EBA0
 void sub_0000000143391860(void*);   // 0x0000000143391860
 
+extern int g_00000001481A4510[];   // 0x00000001481A4510
+
 // 0x0000000143358210
 void* sub_0000000143358210(Object_143358210_1* pArg1, void* pArg2, Object_143358210* pArg3, Object_143358210_9* pArg4)
 {
@@ -163,7 +165,7 @@ void* sub_0000000143358210(Object_143358210_1* pArg1, void* pArg2, Object_143358
         tLocal10.n20 = 0;
         break;
     case 2:
-        tLocal10.n00 = ((int*)((void*)""))[(unsigned int)pArg3->n14];
+        tLocal10.n00 = g_00000001481A4510[(unsigned int)pArg3->n14];
         tLocal10.n04 = 1;
         tLocal10.p10 = (void*)(unsigned long long)pArg3->n0C;
         tLocal10.n18 = pArg3->n10;

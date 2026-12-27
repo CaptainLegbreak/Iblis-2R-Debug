@@ -122,6 +122,7 @@ void sub_0000000142EF6520(sub_0000000142EF6520_Object*);   // 0x0000000142EF6520
 int sub_0000000142EF66F0(void*, int, void*, int, int);   // 0x0000000142EF66F0
 void* sub_0000000142EF8B50();   // 0x0000000142EF8B50
 float sub_0000000142EF9590(void*, void*, void*, void*, unsigned char);   // 0x0000000142EF9590
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000142F002A0(Object_142F002A0*, Object_142F002A0_3*, unsigned int, int, int);   // 0x0000000142F002A0
 // iblis: differs the caller passes 4 bytes
 void* sub_0000000142F9FE40(void*, void*);   // 0x0000000142F9FE40
@@ -130,6 +131,8 @@ void SubmitDrawCalls(void**, void*, void*);   // 0x00000001431E6570
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 namespace OutlineRenderPass {
+extern Object_1430F84A0_6 g_0000000147D242F0;   // 0x0000000147D242F0
+
 // 0x00000001430F84A0
 void RenderBaseColor(Object_1430F84A0_2* pArg1, void* pArg2, void* pArg3, Object_1430F84A0_1* pArg4)
 {
@@ -155,7 +158,7 @@ void RenderBaseColor(Object_1430F84A0_2* pArg1, void* pArg2, void* pArg3, Object
     Object_1430F84A0_5 tLocal13;
     void* pLocal12 = sub_0000000141023EC0((Object_141023EC0*)(&tLocal11.n10), &tLocal13, ((Object_1430F84A0_4*)sub_0000000142CC6010(pArg1->p10))->p00);
     Object_1430F84A0_6 tLocal14;
-    tLocal14 = *(Object_1430F84A0_6*)(void*)"";
+    tLocal14 = g_0000000147D242F0;
     Object_1430F84A0_6 tLocal15;
     tLocal15 = tLocal14;
     Object_1430F84A0_9 tLocal17;

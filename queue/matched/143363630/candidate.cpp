@@ -88,6 +88,9 @@ void sub_000000014339FA40(void*, void*, unsigned long long, void*);   // 0x00000
 void sub_00000001433C2E20(void*, Object_1433C2E20_1*, Object_1433C2E20*);   // 0x00000001433C2E20
 int sub_00000001433C7FD0(unsigned char);   // 0x00000001433C7FD0
 
+extern DXGI_FORMAT g_00000001481A4510[];   // 0x00000001481A4510
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x0000000143363630
 void* sub_0000000143363630(Object_143363630_5* pArg1, Object_143363630_3* pArg2, Object_143363630_6* pArg3, unsigned char nArg4, Object_143363630* pArg5, unsigned char nArg6)
 {
@@ -114,7 +117,7 @@ void* sub_0000000143363630(Object_143363630_5* pArg1, Object_143363630_3* pArg2,
     if (sub_00000001430C3A80(sub_00000001430C3AB0(pArg3->n04, 4)))
     {
         pClear = &tClear;
-        tClear.Format = ((DXGI_FORMAT*)((void*)""))[(unsigned int)pArg3->n08];
+        tClear.Format = g_00000001481A4510[(unsigned int)pArg3->n08];
         if (sub_00000001432B1720(pmGetFormatTypeFlags(sub_00000001433C7FD0(pArg3->n08), 32)))
         {
             tClear.DepthStencil.Depth = pArg3->f2C;

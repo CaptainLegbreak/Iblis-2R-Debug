@@ -90,6 +90,9 @@ Object_142F765F0_8 sub_0000000142F9CBC0(void*, void*, void*, void*, void*, void*
 void* sub_00000001430AE100(Object_1430AE100_2*, void*);   // 0x00000001430AE100
 
 namespace OmniShadows { void UpdateMatricesAndDrawLists(Object_142F765F0_4* pArg1, void* pArg2, void* pArg3, void* pArg4); }
+extern Object_142F765F0_1 g_00000001479BD710[];   // 0x00000001479BD710
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x0000000142F765F0
 void OmniShadows::UpdateMatricesAndDrawLists(Object_142F765F0_4* pArg1, void* pArg2, void* pArg3, void* pArg4)
 {
@@ -99,7 +102,7 @@ void OmniShadows::UpdateMatricesAndDrawLists(Object_142F765F0_4* pArg1, void* pA
     Object_142F765F0_3 tLocal4;
     for (; nLocal2 < 6; ++nLocal2)
     {
-        void* pLocal3 = sub_00000001430AE100((Object_1430AE100_2*)pArg3, (Object_142F765F0_1*)(void*)"" + (nLocal2));
+        void* pLocal3 = sub_00000001430AE100((Object_1430AE100_2*)pArg3, g_00000001479BD710 + (nLocal2));
         ((Object_142F765F0_2*)&((D2Array_142F9EC80*)(&tLocal4))->operator[](nLocal2))->p00 = pLocal3;
         sub_0000000142CE8AF0(((Object_142F765F0_2*)&((D2Array_142F9EC80*)(&tLocal4))->operator[](nLocal2))->p00);
         void* pLocal5 = ((Object_142F765F0_2*)&((D2Array_142F9EC80*)(&tLocal4))->operator[](nLocal2))->p00;

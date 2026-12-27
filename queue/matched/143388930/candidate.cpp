@@ -70,9 +70,11 @@ struct Interface_143388930
 };
 
 
+extern int g_00000001481A4E38[];   // 0x00000001481A4E38
+
 // 0x0000000143388930
 void sub_0000000143388930(Object_143388930_1* pArg1, void* pArg2, unsigned char nArg3, int nArg4)
 {
     Object_143388930* pLocal1 = (Object_143388930*)pArg2;
-    ((Interface_143388930*)pArg1->p30)->vf52(pLocal1->p18, ((int*)((void*)""))[nArg3], nArg4);
+    ((Interface_143388930*)pArg1->p30)->vf52(pLocal1->p18, g_00000001481A4E38[nArg3], nArg4);
 }

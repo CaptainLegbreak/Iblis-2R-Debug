@@ -8,6 +8,9 @@ struct Object_1434F9950
 
 void* sub_00000001434F01A0();   // 0x00000001434F01A0
 
+extern char g_0000000148207E00[];   // 0x0000000148207E00
+extern char g_0000000148207F00[];   // 0x0000000148207F00
+
 // 0x00000001434F9950
 void sub_00000001434F9950(unsigned long long nArg1, void* pArg2, void* pArg3, unsigned char nArg4)
 {
@@ -29,7 +32,7 @@ void sub_00000001434F9950(unsigned long long nArg1, void* pArg2, void* pArg3, un
         aLocal4[nLocal3] = -0x11111112;
         aLocal5[nLocal3] = (long long)((int*)pLocal2 + (((int*)pArg2)[nLocal3] << 8));
     }
-    void* pLocal6 = nArg4 ? (void*)"" : (void*)"";
+    void* pLocal6 = nArg4 ? g_0000000148207F00 : g_0000000148207E00;
     while ((char)((Object_1434F9950*)nArg1)->n00)
     {
         unsigned char nLocal7 = ((unsigned char*)pLocal6)[(unsigned int)((Object_1434F9950*)nArg1)->n00];
