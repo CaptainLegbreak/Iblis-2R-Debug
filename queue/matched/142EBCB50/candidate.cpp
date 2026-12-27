@@ -3,9 +3,8 @@
 
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_142EBCB50;
+struct bcMtx44;
 struct Object_142EBCB50_1;
-struct Object_142EBCB50;
 struct Object_142EBCB50_3;
 struct Object_142EBCB50_3;
 struct Object_142EBCB50_3;
@@ -15,8 +14,6 @@ struct Object_142EBCB50_8;
 struct Object_142EBCB50_3;
 struct Object_142EBCB50_10;
 struct Object_142EBCB50_3;
-struct Object_142EBCB50;
-struct Object_142EBCB50;
 struct Object_142EBCB50_14;
 struct Object_142EBCB50_15;
 struct Object_142EBCB50_15;
@@ -36,69 +33,69 @@ struct Object_142EBCB50_29;
 struct Object_142EBCB50_15;
 struct Object_142EBCB50_31;
 struct Object_142EBCB50_15;
-struct Object_142EBCB50
+struct bcMtx44
 {
-    __m128 r0;                          // 0x00
-    __m128 r1;                          // 0x10
-    __m128 r2;                          // 0x20
-    __m128 r3;                          // 0x30
+    __m128 r0;                              // 0x00
+    __m128 r1;                              // 0x10
+    __m128 r2;                              // 0x20
+    __m128 r3;                              // 0x30
 };
 struct Object_142EBCB50_1
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
     char _unk0x01[0x3F];
-    unsigned char n40;                  // 0x40
+    unsigned char n40;                      // 0x40
     char _unk0x41[0x3F];
-    unsigned char n80;                  // 0x80
+    unsigned char n80;                      // 0x80
     char _unk0x81[0xB];
-    int n8C;                            // 0x8C
-    float f90;                          // 0x90
-    float f94;                          // 0x94
+    int n8C;                                // 0x8C
+    float f90;                              // 0x90
+    float f94;                              // 0x94
 };
 struct Object_142EBCB50_3
 {
-    float f00;                          // 0x00
-    float f04;                          // 0x04
-    float f08;                          // 0x08
+    float f00;                              // 0x00
+    float f04;                              // 0x04
+    float f08;                              // 0x08
     char _unk0x0C[0x4];
 };
 struct __declspec(align(16)) Object_142EBCB50_6
 {
     Object_142EBCB50_6() = default; Object_142EBCB50_6(int);
-    float f00;                          // 0x00
-    float f04;                          // 0x04
-    float f08;                          // 0x08
-    float f0C;                          // 0x0C
+    float f00;                              // 0x00
+    float f04;                              // 0x04
+    float f08;                              // 0x08
+    float f0C;                              // 0x0C
 };
 struct __declspec(align(16)) Object_142EBCB50_7
 {
     Object_142EBCB50_7() = default; Object_142EBCB50_7(int);
-    float f00;                          // 0x00
-    float f04;                          // 0x04
-    float f08;                          // 0x08
-    float f0C;                          // 0x0C
+    float f00;                              // 0x00
+    float f04;                              // 0x04
+    float f08;                              // 0x08
+    float f0C;                              // 0x0C
 };
 struct __declspec(align(16)) Object_142EBCB50_8
 {
     Object_142EBCB50_8() = default; Object_142EBCB50_8(int);
-    float f00;                          // 0x00
-    float f04;                          // 0x04
-    float f08;                          // 0x08
-    float f0C;                          // 0x0C
+    float f00;                              // 0x00
+    float f04;                              // 0x04
+    float f08;                              // 0x08
+    float f0C;                              // 0x0C
 };
 struct __declspec(align(16)) Object_142EBCB50_10
 {
     Object_142EBCB50_10() = default; Object_142EBCB50_10(int);
-    float f00;                          // 0x00
-    float f04;                          // 0x04
-    float f08;                          // 0x08
-    float f0C;                          // 0x0C
+    float f00;                              // 0x00
+    float f04;                              // 0x04
+    float f08;                              // 0x08
+    float f0C;                              // 0x0C
 };
 struct Object_142EBCB50_14
 {
-    float f00;                          // 0x00
-    float f04;                          // 0x04
-    float f08;                          // 0x08
+    float f00;                              // 0x00
+    float f04;                              // 0x04
+    float f08;                              // 0x08
 };
 struct Object_142EBCB50_15
 {
@@ -114,45 +111,45 @@ struct Object_142EBCB50_17
 };
 struct Object_142EBCB50_19
 {
-    float f00;                          // 0x00
-    float f04;                          // 0x04
-    float f08;                          // 0x08
+    float f00;                              // 0x00
+    float f04;                              // 0x04
+    float f08;                              // 0x08
 };
 struct Object_142EBCB50_21
 {
-    float f00;                          // 0x00
-    float f04;                          // 0x04
-    float f08;                          // 0x08
+    float f00;                              // 0x00
+    float f04;                              // 0x04
+    float f08;                              // 0x08
 };
 struct Object_142EBCB50_23
 {
-    float f00;                          // 0x00
-    float f04;                          // 0x04
-    float f08;                          // 0x08
+    float f00;                              // 0x00
+    float f04;                              // 0x04
+    float f08;                              // 0x08
 };
 struct Object_142EBCB50_25
 {
-    float f00;                          // 0x00
-    float f04;                          // 0x04
-    float f08;                          // 0x08
+    float f00;                              // 0x00
+    float f04;                              // 0x04
+    float f08;                              // 0x08
 };
 struct Object_142EBCB50_27
 {
-    float f00;                          // 0x00
-    float f04;                          // 0x04
-    float f08;                          // 0x08
+    float f00;                              // 0x00
+    float f04;                              // 0x04
+    float f08;                              // 0x08
 };
 struct Object_142EBCB50_29
 {
-    float f00;                          // 0x00
-    float f04;                          // 0x04
-    float f08;                          // 0x08
+    float f00;                              // 0x00
+    float f04;                              // 0x04
+    float f08;                              // 0x08
 };
 struct Object_142EBCB50_31
 {
-    float f00;                          // 0x00
-    float f04;                          // 0x04
-    float f08;                          // 0x08
+    float f00;                              // 0x00
+    float f04;                              // 0x04
+    float f08;                              // 0x08
 };
 
 Object_142EBCB50_15 sub_00000001413D58D0(void*, void*);   // 0x00000001413D58D0
@@ -163,14 +160,14 @@ void sub_0000000142EBD5D0(void*, Object_142EBCB50_15, void*);   // 0x0000000142E
 // iblis: differs a struct is passed by value
 Object_142EBCB50_15 sub_0000000142EBF700(void*, void*);   // 0x0000000142EBF700
 // iblis: differs it hands back a struct
-Object_142EBCB50 bcInverse44(void*);   // 0x000000014379B630
+bcMtx44 bcInverse44(void*);   // 0x000000014379B630
 // iblis: differs it hands back a struct
 
 // 0x0000000142EBCB50
 void sub_0000000142EBCB50(void* pArg1, Object_142EBCB50_1* pArg2, void* pArg3, int nArg4)
 {
-    Object_142EBCB50 tLocal1;
-    tLocal1 = *(Object_142EBCB50*)(&pArg2->n40);
+    bcMtx44 tLocal1;
+    tLocal1 = *(bcMtx44*)(&pArg2->n40);
     if (!pArg2->n8C)
     {
         __m128 nLocal2 = tLocal1.r2;
@@ -221,8 +218,8 @@ void sub_0000000142EBCB50(void* pArg1, Object_142EBCB50_1* pArg2, void* pArg3, i
         tLocal12.f0C = 1.0f;
         tLocal1.r3 = *(__m128*)((char*)&tLocal12 + 0);
     }
-    Object_142EBCB50 tLocal15 = bcInverse44(&tLocal1);
-    Object_142EBCB50 tLocal16 = bcInverse44(&pArg2->n00);
+    bcMtx44 tLocal15 = bcInverse44(&tLocal1);
+    bcMtx44 tLocal16 = bcInverse44(&pArg2->n00);
     Object_142EBCB50_14 tLocal17;
     tLocal17.f00 = -1.0f;
     tLocal17.f04 = -1.0f;

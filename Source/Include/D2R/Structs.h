@@ -736,9 +736,24 @@ struct D2WaypointSaveDataStrc;
 struct D2WaypointSaveFlagStrc;
 struct D2WeightedRowStrc;
 struct D2rServicesConnectionImplV1;
+struct D3D11_DEPTH_STENCIL_VIEW_DESC;
+struct D3D11_FEATURE_DATA_FORMAT_SUPPORT2;
+struct D3D11_RENDER_TARGET_VIEW_DESC;
+struct D3D11_SAMPLER_DESC;
+struct D3D11_SHADER_RESOURCE_VIEW_DESC;
+struct D3D11_TEXTURE1D_DESC;
+struct D3D11_TEXTURE2D_DESC;
+struct D3D11_TEXTURE3D_DESC;
+struct D3D11_UNORDERED_ACCESS_VIEW_DESC;
+struct D3D12_CLEAR_VALUE;
+struct D3D12_CPU_DESCRIPTOR_HANDLE;
+struct D3D12_GPU_DESCRIPTOR_HANDLE;
 struct DATA_BLOB;
 struct DNSServiceOp;
 struct DRLG_ROOM;
+struct DXGI_ADAPTER_DESC1;
+struct DXGI_OUTPUT_DESC1;
+struct DXGI_QUERY_VIDEO_MEMORY_INFO;
 struct DamageHead;
 struct DamageList;
 struct DamageTail;
@@ -934,6 +949,7 @@ struct LevelInstance;
 struct LevelInstances;
 struct LevelObjectPtr;
 struct LevelTranslationLayer;
+struct LibAlloc;
 struct LightBinPass;
 struct Lines_1403BA4A0;
 struct Link_140B19870;
@@ -949,6 +965,7 @@ struct LootFilterString;
 struct LowPassDsp;
 struct MagicAffix;
 struct MagicAffixTable;
+struct MajorMemBlock;
 struct Material;
 struct MaterialParams;
 struct MaterialParamsArray;
@@ -967,8 +984,10 @@ struct MeshParamsArray;
 struct Message;
 struct MessageId;
 struct Message_145127D70;
+struct MetaDataPage;
 struct Meta_1620A0;
 struct Metadata;
+struct MinorMemBlock;
 struct Mips;
 struct MissileParams;
 struct ModelComponent;
@@ -2114,11 +2133,16 @@ struct Object_143291B20_1;
 struct Object_143291B20_2;
 struct Object_1432B4500;
 struct Object_1432C47F0;
+struct Object_1432C5120_5;
 struct Object_1432C65A0;
+struct Object_1432C6C10_2;
+struct Object_1432C6C10_4;
 struct Object_1432DB720;
 struct Object_1432DD5D0;
-struct Object_1432E2BC0;
-struct Object_1432EA880;
+struct Object_1432EB6B0_1;
+struct Object_1432EB6B0_5;
+struct Object_1432EB6B0_6;
+struct Object_1432EB6B0_7;
 struct Object_1432F63E0_4;
 struct Object_1432F74D0;
 struct Object_1432F74D0_1;
@@ -2128,6 +2152,7 @@ struct Object_14333FF20_1;
 struct Object_1433410E0;
 struct Object_1433543A0;
 struct Object_1433543A0_1;
+struct Object_14335EF00;
 struct Object_1433623A0;
 struct Object_143363500;
 struct Object_143363500_1;
@@ -2141,7 +2166,6 @@ struct Object_143399810_3;
 struct Object_14339C8E0_3;
 struct Object_1433A07A0;
 struct Object_1433A0890;
-struct Object_1433A2AD0;
 struct Object_1433AC990_1;
 struct Object_1433AD1C0;
 struct Object_1433AD1C0_2;
@@ -3148,7 +3172,9 @@ struct _iobuf;
 struct allocator_type;
 struct assert_backtrack;
 struct backtrack_common;
+struct bcDateTime;
 struct bcDuration;
+struct bcMtx44;
 struct bcVec2;
 struct bcVec3;
 struct compile_data;
@@ -3182,6 +3208,32 @@ struct lconv;
 struct mp_int;
 struct mutable_string_view;
 struct number_result;
+struct pmApiObject;
+struct pmBufferDesc;
+struct pmBufferViewDesc;
+struct pmCmdList;
+struct pmCpuFenceDesc;
+struct pmCreateDeviceObjects;
+struct pmDeviceDesc;
+struct pmDisplayModeInfo;
+struct pmGpuStatus;
+struct pmHeapDesc;
+struct pmInstance;
+struct pmInstanceDesc;
+struct pmMemoryAddress;
+struct pmMemoryInfo;
+struct pmMemorySegment;
+struct pmPackedBufferDesc;
+struct pmReplayAllocator;
+struct pmReplayChunk;
+struct pmReplayList;
+struct pmResult;
+struct pmSamplerDesc;
+struct pmShaderBindingTableDesc;
+struct pmShaderDesc;
+struct pmSwapChainDesc;
+struct pmTextureDesc;
+struct pmTextureViewDesc;
 struct sljit_compiler;
 struct stack_head;
 struct state;
@@ -3296,6 +3348,7 @@ typedef unsigned int FT_UInt;
 typedef unsigned int FT_UInt32;
 typedef unsigned long FT_ULong;
 typedef unsigned short FT_UShort;
+typedef UBool (*Filter)(UChar32 codePoint, void* context);
 typedef void (*Fn_1408AC2F0)(bool);
 typedef void (*Fn_1409116E0)(bool, void*, int, void*);
 typedef void (*Fn_140D9BF70)(void*, void*);
@@ -10774,6 +10827,117 @@ struct D2rServicesConnectionImplV1
     Object_145209910 t48;                            // +0x48  0x0000000145209910
 };
 
+struct D3D11_DEPTH_STENCIL_VIEW_DESC
+{
+    int Format;                                      // +0x00  0x00000001432F0920
+    int ViewDimension;                               // +0x04  0x00000001432F0920
+    int Flags;                                       // +0x08  0x00000001432F0920
+    int Texture1D;                                   // +0x0C  0x00000001432F0920
+    int n10;                                         // +0x10  0x00000001432F0920
+    int n14;                                         // +0x14  0x00000001432F0920
+};
+
+struct D3D11_FEATURE_DATA_FORMAT_SUPPORT2
+{
+    int InFormat;                                    // +0x00  0x00000001432F4B30
+    int OutFormatSupport2;                           // +0x04  0x00000001432F4B30
+};
+
+struct D3D11_RENDER_TARGET_VIEW_DESC
+{
+    int Format;                                      // +0x00  0x00000001432F0920
+    int ViewDimension;                               // +0x04  0x00000001432F0920
+    int Texture1D;                                   // +0x08  0x00000001432F0920
+    int n0C;                                         // +0x0C  0x00000001432F0920
+    int n10;                                         // +0x10  0x00000001432F0920
+};
+
+struct D3D11_SAMPLER_DESC
+{
+    int Filter;                                      // +0x00  0x00000001432F8BB0
+    int AddressU;                                    // +0x04  0x00000001432F8BB0
+    int AddressV;                                    // +0x08  0x00000001432F8BB0
+    int AddressW;                                    // +0x0C  0x00000001432F8BB0
+    float MipLODBias;                                // +0x10  0x00000001432F8BB0
+    unsigned int MaxAnisotropy;                      // +0x14  0x00000001432F8BB0
+    int ComparisonFunc;                              // +0x18  0x00000001432F8BB0
+    unsigned char n1C;                               // +0x1C  0x00000001432F8BB0
+    char _unk0x1D[0xF];
+    float MinLOD;                                    // +0x2C  0x00000001432F8BB0
+    float MaxLOD;                                    // +0x30  0x00000001432F8BB0
+};
+
+struct D3D11_SHADER_RESOURCE_VIEW_DESC
+{
+    int Format;                                      // +0x00  0x00000001432EE940
+    int ViewDimension;                               // +0x04  0x00000001432EE940
+    unsigned int Texture2DMS;                        // +0x08  0x00000001432EE940
+    unsigned int n0C;                                // +0x0C  0x00000001432EE940
+    int n10;                                         // +0x10  0x00000001432EE940
+};
+
+struct D3D11_TEXTURE1D_DESC
+{
+    int Width;                                       // +0x00  0x00000001432EA960
+    int MipLevels;                                   // +0x04  0x00000001432EA960
+    int ArraySize;                                   // +0x08  0x00000001432EA960
+    int Format;                                      // +0x0C  0x00000001432EA960
+    int Usage;                                       // +0x10  0x00000001432EA960
+    int BindFlags;                                   // +0x14  0x00000001432EA960
+};
+
+struct D3D11_TEXTURE2D_DESC
+{
+    int Width;                                       // +0x00  0x00000001432EAA20
+    int Height;                                      // +0x04  0x00000001432EAA20
+    int MipLevels;                                   // +0x08  0x00000001432EAA20
+    int ArraySize;                                   // +0x0C  0x00000001432EAA20
+    int Format;                                      // +0x10  0x00000001432EAA20
+    int n14;                                         // +0x14  0x00000001432EAA20
+    char _unk0x18[0x4];
+    int Usage;                                       // +0x1C  0x00000001432EAA20
+    int BindFlags;                                   // +0x20  0x00000001432EAA20
+    char _unk0x24[0x4];
+    int MiscFlags;                                   // +0x28  0x00000001432EAA20
+};
+
+struct D3D11_TEXTURE3D_DESC
+{
+    int Width;                                       // +0x00  0x00000001432EAB70
+    int Height;                                      // +0x04  0x00000001432EAB70
+    int Depth;                                       // +0x08  0x00000001432EAB70
+    int MipLevels;                                   // +0x0C  0x00000001432EAB70
+    int Format;                                      // +0x10  0x00000001432EAB70
+    int Usage;                                       // +0x14  0x00000001432EAB70
+    int BindFlags;                                   // +0x18  0x00000001432EAB70
+};
+
+struct D3D11_UNORDERED_ACCESS_VIEW_DESC
+{
+    int Format;                                      // +0x00  0x00000001432F1CA0
+    int ViewDimension;                               // +0x04  0x00000001432F1CA0
+    unsigned int Texture1D;                          // +0x08  0x00000001432F1CA0
+    unsigned int n0C;                                // +0x0C  0x00000001432F1CA0
+    int n10;                                         // +0x10  0x00000001432F1CA0
+};
+
+struct D3D12_CLEAR_VALUE
+{
+    int Format;                                      // +0x00  0x000000014335F8E0
+    float f04;                                       // +0x04  0x000000014335F8E0
+    unsigned char n08;                               // +0x08  0x000000014335F8E0
+};
+
+struct D3D12_CPU_DESCRIPTOR_HANDLE
+{
+    void* ptr;                                       // +0x00  0x0000000143354760
+};
+
+struct D3D12_GPU_DESCRIPTOR_HANDLE
+{
+    void* ptr;                                       // +0x00  0x0000000143354760
+};
+
 struct DATA_BLOB
 {
     int n00;                                         // +0x00  0x0000000144A505D0
@@ -10818,6 +10982,26 @@ struct DRLG_ROOM
         RoomId tId;                                  // +0x1C0  0x000000014109E980
         RoomKey tKey;                                // +0x1C0  0x00000001410A4C80
     };
+};
+
+struct DXGI_ADAPTER_DESC1
+{
+    char _unk0x00[0x110];
+    void* DedicatedVideoMemory;                      // +0x110  0x00000001432CFC90
+    char _unk0x118[0x8];
+    void* SharedSystemMemory;                        // +0x120  0x00000001432CFC90
+};
+
+struct DXGI_OUTPUT_DESC1
+{
+    char _unk0x00[0x64];
+    int ColorSpace;                                  // +0x64  0x00000001432CFA10
+};
+
+struct DXGI_QUERY_VIDEO_MEMORY_INFO
+{
+    long long Budget;                                // +0x00  0x00000001432D9440
+    void* CurrentUsage;                              // +0x08  0x00000001432D9440
 };
 
 struct DebugBox
@@ -12788,6 +12972,17 @@ struct LevelTranslationLayer
     unsigned char n1E3C;                             // +0x1E3C  0x00000001410A91D0
 };
 
+struct LibAlloc
+{
+    char _unk0x00[0x30];
+    void* m_metaDataAllocator;                       // +0x30  0x00000001432C6C10
+    char _unk0x38[0x10];
+    void* m_metaDataPages;                           // +0x48  0x00000001432C6C10
+    char _unk0x50[0x50];
+    Object_1432C6C10_2* m_metaDataAllocated;         // +0xA0  0x00000001432C6C10
+    Object_1432C6C10_4* m_metaDataInUse;             // +0xA8  0x00000001432C6C10
+};
+
 struct LightBinPass
 {
     void* p00;                                       // +0x00  0x000000014311B1C0
@@ -12893,6 +13088,18 @@ struct MagicAffixTable
     AffixArray aAffixes;                             // +0x00  0x0000000140BCBCC0
     MagicAffix* pPrefixes;                           // +0x20  0x0000000140BCBCC0
     MagicAffix* pAutoAffixes;                        // +0x28  0x0000000140BCBCC0
+};
+
+struct MajorMemBlock
+{
+    void* dataPtr;                                   // +0x00  0x00000001432C5120
+    void* prev;                                      // +0x08  0x00000001432C5120
+    MajorMemBlock* next;                             // +0x10  0x00000001432C5120
+    unsigned long long pages;                        // +0x18  0x00000001432C6290
+    void* size;                                      // +0x20  0x00000001432C5120
+    void* usage;                                     // +0x28  0x00000001432C5120
+    Object_1432C5120_5* first;                       // +0x30  0x00000001432C5120
+    void* freePtr;                                   // +0x38  0x00000001432C6290
 };
 
 struct Material
@@ -13008,6 +13215,11 @@ struct Message_145127D70
     Stream_145039AC0 t68;                            // +0x68  0x00000001451404A0
 };
 
+struct MetaDataPage
+{
+    void* next;                                      // +0x00  0x00000001432C6C10
+};
+
 struct Meta_1620A0
 {
     char _unk0x00[0x18];
@@ -13018,6 +13230,15 @@ struct Metadata
 {
     String first;                                    // +0x00  0x000000014196B260
     String second;                                   // +0x28  0x000000014196B260
+};
+
+struct MinorMemBlock
+{
+    long long n00;                                   // +0x00  0x00000001432C6220
+    void* p08;                                       // +0x08  0x00000001432C6220
+    unsigned char* dataPtr;                          // +0x10  0x00000001432C6220
+    char _unk0x18[0x8];
+    void* next;                                      // +0x20  0x00000001432C6E40
 };
 
 struct Mips
@@ -22598,33 +22819,6 @@ struct Object_1432DB720
     unsigned char n48;                               // +0x48  0x00000001432DB3F0
 };
 
-struct Object_1432E2BC0
-{
-    Object_1432DD5D0* p00;                           // +0x00  0x00000001432DD5D0
-    unsigned char n08;                               // +0x08  0x00000001432E2BC0
-    unsigned char n09;                               // +0x09  0x00000001432E2BC0
-    char _unk0x0A[0x2];
-    int n0C;                                         // +0x0C  0x00000001432E2BC0
-    int n10;                                         // +0x10  0x00000001432E2BC0
-    int n14;                                         // +0x14  0x00000001432E2BC0
-    int n18;                                         // +0x18  0x00000001432E2BC0
-};
-
-struct Object_1432EA880
-{
-    unsigned char n00;                               // +0x00  0x00000001432EA960
-    char _unk0x01[0x3];
-    int n04;                                         // +0x04  0x00000001432EA880
-    unsigned char n08;                               // +0x08  0x00000001432EA880
-    char _unk0x09[0xB];
-    int n14;                                         // +0x14  0x00000001432EA960
-    int n18;                                         // +0x18  0x00000001432EAA20
-    int n1C;                                         // +0x1C  0x00000001432EAB70
-    int n20;                                         // +0x20  0x00000001432EA960
-    int n24;                                         // +0x24  0x00000001432EA960
-    unsigned char n28;                               // +0x28  0x00000001432EAA20
-};
-
 struct Object_1432F74D0
 {
     char _unk0x00[0x30];
@@ -22779,14 +22973,6 @@ struct Object_1433A0890
     char _unk0x00[0x28];
     void* p28;                                       // +0x28  0x00000001433A0890
     Object_1433C5CB0* p30;                           // +0x30  0x00000001433C5CB0
-};
-
-struct Object_1433A2AD0
-{
-    Object_1433A2AD0* p00;                           // +0x00  0x00000001433A2AD0
-    char _unk0x08[0x3C];
-    int n44;                                         // +0x44  0x0000000143354680
-    int n48;                                         // +0x48  0x0000000143354680
 };
 
 struct Object_1433AD1C0
@@ -32647,9 +32833,35 @@ struct backtrack_common
     void* p28;                                       // +0x28  0x0000000144F9DC80
 };
 
+struct bcDateTime
+{
+    char _unk0x00[0x8];
+    int min;                                         // +0x08  0x0000000141963850
+    int hour;                                        // +0x0C  0x0000000141963850
+    int day;                                         // +0x10  0x0000000141963850
+    int month;                                       // +0x14  0x0000000141963850
+    int year;                                        // +0x18  0x0000000141963850
+};
+
 struct bcDuration
 {
     long long n;                                     // +0x00  0x0000000141004B40
+};
+
+struct bcMtx44
+{
+    __m128 n00;                                      // +0x00  0x0000000142B0CD90
+    __m128 n10;                                      // +0x10  0x0000000142B0CD90
+    union
+    {
+        __m128 n20;                                  // +0x20  0x0000000142B0CD90
+        __m128 r2;                                   // +0x20  0x0000000142EBCB50
+    };
+    union
+    {
+        __m128 n30;                                  // +0x30  0x000000014147FDC0
+        __m128 r3;                                   // +0x30  0x0000000142EBCB50
+    };
 };
 
 struct bcVec2
@@ -32973,6 +33185,257 @@ struct number_result
 {
     char* p;                                         // +0x00  0x00000001418D3300
     type t;                                          // +0x08  0x00000001418D3300
+};
+
+struct pmApiObject
+{
+    void* p00;                                       // +0x00  0x000000014327DC60
+    pmInstance* m_pmInstance;                        // +0x08  0x000000014327DC60
+    void* m_allocator;                               // +0x10  0x000000014327DC60
+    void* m_logHandler;                              // +0x18  0x000000014327DC60
+};
+
+struct pmBufferDesc
+{
+    unsigned char heapType;                          // +0x00  0x00000001432E9860
+    char _unk0x01[0x3];
+    int usage;                                       // +0x04  0x00000001432E9860
+    int flags;                                       // +0x08  0x00000001432E9860
+    int size;                                        // +0x0C  0x00000001432E9860
+    int stride;                                      // +0x10  0x00000001432E9860
+};
+
+struct pmBufferViewDesc
+{
+    void* buffer;                                    // +0x00  0x00000001432EE940
+    unsigned char type;                              // +0x08  0x00000001432EE940
+    char _unk0x09[0x3];
+    unsigned int accelerationStructure;              // +0x0C  0x00000001432EE940
+    unsigned int n10;                                // +0x10  0x00000001432EE940
+    unsigned char n14;                               // +0x14  0x00000001432EE940
+    char _unk0x15[0x3];
+    void* name;                                      // +0x18  0x00000001432EE940
+};
+
+struct pmCmdList
+{
+    void* p00;                                       // +0x00  0x000000014327DD50
+    char _unk0x08[0x18];
+    void* p20;                                       // +0x20  0x000000014327DD50
+};
+
+struct pmCpuFenceDesc
+{
+    void* cmdQueue;                                  // +0x00  0x0000000143359130
+    int cmdQueueType;                                // +0x08  0x0000000143359130
+};
+
+struct pmCreateDeviceObjects
+{
+    Object_1432EB6B0_1* device;                      // +0x00  0x00000001432EB6B0
+    Object_1432EB6B0_5* ap08[1];                     // +0x08  0x00000001432EB6B0
+    char _unk0x10[0x38];
+    Object_1432EB6B0_6* ap48[1];                     // +0x48  0x00000001432EB6B0
+    char _unk0x50[0x38];
+    Object_1432EB6B0_7* ap88[1];                     // +0x88  0x00000001432EB6B0
+};
+
+struct pmDeviceDesc
+{
+    bool api;                                        // +0x00  0x00000001432C8110
+    char _unk0x01[0x7];
+    void* gpu;                                       // +0x08  0x00000001432C8110
+};
+
+struct pmDisplayModeInfo
+{
+    int n00;                                         // +0x00  0x0000000143281140
+    int n04;                                         // +0x04  0x0000000143281140
+    int n08;                                         // +0x08  0x0000000143281140
+    int n0C;                                         // +0x0C  0x0000000143281140
+    unsigned char format;                            // +0x10  0x0000000143281140
+};
+
+struct pmGpuStatus
+{
+    unsigned int frequency;                          // +0x00  0x0000000143280F30
+    int temperature;                                 // +0x04  0x0000000143280F30
+    unsigned char throttled;                         // +0x08  0x0000000143280F30
+};
+
+struct pmHeapDesc
+{
+    unsigned char type;                              // +0x00  0x00000001432E9940
+    unsigned char priority;                          // +0x01  0x00000001432E9940
+    char _unk0x02[0x2];
+    int alignment;                                   // +0x04  0x00000001432E9940
+    void* size;                                      // +0x08  0x00000001432E9940
+};
+
+struct pmInstance
+{
+    void* p00;                                       // +0x00  0x000000014327F110
+    char _unk0x08[0x8];
+    void* p10;                                       // +0x10  0x000000014327DC60
+    void* p18;                                       // +0x18  0x000000014327DC60
+};
+
+struct pmInstanceDesc
+{
+    void* allocator;                                 // +0x00  0x000000014327F110
+    void* logHandler;                                // +0x08  0x000000014327F110
+};
+
+struct pmMemoryAddress
+{
+    void* heap;                                      // +0x00  0x000000014335F8E0
+};
+
+struct pmMemoryInfo
+{
+    union
+    {
+        unsigned long long n00;                      // +0x00  0x0000000143281260
+        void* p00;                                   // +0x00  0x00000001432CFC90
+    };
+    unsigned long long n08;                          // +0x08  0x0000000143281260
+    unsigned long long n10;                          // +0x10  0x0000000143281260
+    union
+    {
+        unsigned long long n18;                      // +0x18  0x0000000143281260
+        void* p18;                                   // +0x18  0x00000001432CFC90
+    };
+    unsigned long long n20;                          // +0x20  0x0000000143281260
+    unsigned long long n28;                          // +0x28  0x0000000143281260
+};
+
+struct pmMemorySegment
+{
+    long long total;                                 // +0x00  0x00000001432D9440
+    long long budget;                                // +0x08  0x00000001432D9440
+    void* used;                                      // +0x10  0x00000001432D9440
+};
+
+struct pmPackedBufferDesc
+{
+    char _unk0x00[0x4];
+    int m_size;                                      // +0x04  0x00000001432E7530
+};
+
+struct pmReplayAllocator
+{
+    void* m_allocator;                               // +0x00  0x0000000143340E60
+    void* m_freeList;                                // +0x08  0x0000000143340E60
+};
+
+struct pmReplayChunk
+{
+    pmReplayChunk* next;                             // +0x00  0x0000000143329940
+    unsigned int size;                               // +0x08  0x0000000143329940
+};
+
+struct pmReplayList
+{
+    void* m_allocator;                               // +0x00  0x0000000143321CD0
+    void* m_head;                                    // +0x08  0x0000000143321CD0
+    void* m_tail;                                    // +0x10  0x0000000143321CD0
+    void* m_cur;                                     // +0x18  0x0000000143321CD0
+    int m_offset;                                    // +0x20  0x0000000143321CD0
+    unsigned char m_recording;                       // +0x24  0x0000000143321CD0
+};
+
+struct pmResult
+{
+    unsigned char code;                              // +0x00  0x00000001432D8F90
+    unsigned char source;                            // +0x01  0x00000001432D8F90
+    char _unk0x02[0x2];
+    int systemCode;                                  // +0x04  0x00000001432D8F90
+};
+
+struct pmSamplerDesc
+{
+    unsigned char minFilter;                         // +0x00  0x00000001432F8BB0
+    unsigned char magFilter;                         // +0x01  0x00000001432F8BB0
+    unsigned char mipFilter;                         // +0x02  0x00000001432F8BB0
+    unsigned char filterOp;                          // +0x03  0x00000001432F8BB0
+    unsigned char addressU;                          // +0x04  0x00000001432F8BB0
+    unsigned char addressV;                          // +0x05  0x00000001432F8BB0
+    unsigned char addressW;                          // +0x06  0x00000001432F8BB0
+    char _unk0x07[0x1];
+    unsigned int maxAnisotropy;                      // +0x08  0x00000001432F8BB0
+    unsigned char comparisonFunc;                    // +0x0C  0x00000001432F8BB0
+    unsigned char borderColor;                       // +0x0D  0x00000001432F8BB0
+    char _unk0x0E[0x2];
+    float minLOD;                                    // +0x10  0x00000001432F8BB0
+    float maxLOD;                                    // +0x14  0x00000001432F8BB0
+    float lodBias;                                   // +0x18  0x00000001432F8BB0
+    char _unk0x1C[0x4];
+    void* name;                                      // +0x20  0x00000001432F8BB0
+};
+
+struct pmShaderBindingTableDesc
+{
+    int rayGenRecordCount;                           // +0x00  0x0000000143361900
+    char _unk0x04[0x4];
+    void* rayGenRecords;                             // +0x08  0x0000000143361900
+    int missRecordCount;                             // +0x10  0x0000000143361900
+    char _unk0x14[0x4];
+    void* missRecords;                               // +0x18  0x0000000143361900
+    int hitGroupRecordCount;                         // +0x20  0x0000000143361900
+    char _unk0x24[0x4];
+    void* hitGroupRecords;                           // +0x28  0x0000000143361900
+    int callableRecordCount;                         // +0x30  0x0000000143361900
+    char _unk0x34[0x4];
+    void* callableRecords;                           // +0x38  0x0000000143361900
+};
+
+struct pmShaderDesc
+{
+    char _unk0x00[0x1];
+    unsigned char shaderStage;                       // +0x01  0x000000014335EF00
+    char _unk0x02[0x6];
+    Object_14335EF00* code;                          // +0x08  0x000000014335EF00
+};
+
+struct pmSwapChainDesc
+{
+    char _unk0x00[0x10];
+    void* displayMode;                               // +0x10  0x000000014335F140
+    char _unk0x18[0x10];
+    int flags;                                       // +0x28  0x000000014335F140
+};
+
+struct pmTextureDesc
+{
+    unsigned char type;                              // +0x00  0x00000001432E2BC0
+    char _unk0x01[0x3];
+    int usage;                                       // +0x04  0x00000001432EA110
+    unsigned char format;                            // +0x08  0x00000001432E2BC0
+    char _unk0x09[0xB];
+    int n14;                                         // +0x14  0x00000001432EA960
+    int n18;                                         // +0x18  0x00000001432EAA20
+    int n1C;                                         // +0x1C  0x00000001432EAB70
+    unsigned int arrayLayers;                        // +0x20  0x00000001432E2BC0
+    int mipLevels;                                   // +0x24  0x00000001432E2BC0
+    unsigned char sampleCount;                       // +0x28  0x00000001432EAA20
+    char _unk0x29[0x13];
+    unsigned char allowsFormatConversion;            // +0x3C  0x00000001432EA110
+};
+
+struct pmTextureViewDesc
+{
+    Object_1432DD5D0* texture;                       // +0x00  0x00000001432DD5D0
+    E8 type;                                         // +0x08  0x00000001432A1F20
+    E8 format;                                       // +0x09  0x00000001432A1F20
+    char _unk0x0A[0x2];
+    int n0C;                                         // +0x0C  0x00000001432A1F20
+    int n10;                                         // +0x10  0x00000001432A1F20
+    int n14;                                         // +0x14  0x00000001432A1F20
+    int n18;                                         // +0x18  0x00000001432A1F20
+    unsigned char flags;                             // +0x1C  0x00000001432F0920
+    unsigned char plane;                             // +0x1D  0x00000001432F1FA0
+    char _unk0x1E[0x2];
+    void* name;                                      // +0x20  0x00000001432F0920
 };
 
 struct sljit_compiler

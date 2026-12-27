@@ -1,7 +1,7 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct Object_143281260;
-struct Object_143281260_1;
+struct pmMemoryInfo;
 struct Object_143281260_2;
 struct Object_143281260_3;
 struct Object_143281260_4;
@@ -27,7 +27,7 @@ struct Object_143281260_2
 {
     void* p00;                              // 0x00
 };
-struct Object_143281260_1
+struct pmMemoryInfo
 {
     unsigned long long n00;                 // 0x00
     unsigned long long n08;                 // 0x08
@@ -44,7 +44,7 @@ struct Object_143281260
 void pmLog(void*, unsigned char, void*, void*, int, void*, ...);   // 0x0000000143280880
 
 // 0x0000000143281260
-void sub_0000000143281260(void* pArg1, Object_143281260_1* info)
+void sub_0000000143281260(void* pArg1, pmMemoryInfo* info)
 {
     Object_143281260 tLocal1 = {};
     pmLog(pArg1, 0, nullptr, tLocal1.p00, 0, (void*)"gpu.total: %u MiB", info->n00 / 0x400 / 0x400);

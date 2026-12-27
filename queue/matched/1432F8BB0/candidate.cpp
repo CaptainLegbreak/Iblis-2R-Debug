@@ -5,45 +5,45 @@ struct Object_14327DCC0;
 struct Object_14327DCC0_1;
 struct Object_1432F6BD0;
 struct Object_1432F6C30;
-struct Object_1432F8BB0;
-struct Object_1432F8BB0_1;
+struct pmSamplerDesc;
+struct D3D11_SAMPLER_DESC;
 struct Object_1432F8BB0_2;
 struct Object_1432F8BB0_3;
 struct Object_1432F8BB0_4;
 struct Object_1432F8BB0_5;
-struct Object_1432F8BB0
+struct pmSamplerDesc
 {
-    unsigned char n00;                  // 0x00
-    unsigned char n01;                  // 0x01
-    unsigned char n02;                  // 0x02
-    unsigned char n03;                  // 0x03
-    unsigned char n04;                  // 0x04
-    unsigned char n05;                  // 0x05
-    unsigned char n06;                  // 0x06
+    unsigned char minFilter;                // 0x00
+    unsigned char magFilter;                // 0x01
+    unsigned char mipFilter;                // 0x02
+    unsigned char filterOp;                 // 0x03
+    unsigned char addressU;                 // 0x04
+    unsigned char addressV;                 // 0x05
+    unsigned char addressW;                 // 0x06
     char _unk0x07[0x1];
-    unsigned int n08;                   // 0x08
-    unsigned char n0C;                  // 0x0C
-    unsigned char n0D;                  // 0x0D
+    unsigned int maxAnisotropy;             // 0x08
+    unsigned char comparisonFunc;           // 0x0C
+    unsigned char borderColor;              // 0x0D
     char _unk0x0E[0x2];
-    float f10;                          // 0x10
-    float f14;                          // 0x14
-    float f18;                          // 0x18
+    float minLOD;                           // 0x10
+    float maxLOD;                           // 0x14
+    float lodBias;                          // 0x18
     char _unk0x1C[0x4];
-    void* p20;                          // 0x20
+    void* name;                             // 0x20
 };
-struct Object_1432F8BB0_1
+struct D3D11_SAMPLER_DESC
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    float f10;                          // 0x10
-    unsigned int n14;                   // 0x14
-    int n18;                            // 0x18
-    unsigned char n1C;                  // 0x1C
+    int Filter;                             // 0x00
+    int AddressU;                           // 0x04
+    int AddressV;                           // 0x08
+    int AddressW;                           // 0x0C
+    float MipLODBias;                       // 0x10
+    unsigned int MaxAnisotropy;             // 0x14
+    int ComparisonFunc;                     // 0x18
+    unsigned char n1C;                      // 0x1C
     char _unk0x1D[0xF];
-    float f2C;                          // 0x2C
-    float f30;                          // 0x30
+    float MinLOD;                           // 0x2C
+    float MaxLOD;                           // 0x30
     char _unk0x34[0x4];
 };
 struct Object_1432F8BB0_2
@@ -53,17 +53,17 @@ struct Object_1432F8BB0_2
 struct Object_1432F8BB0_3
 {
     char _unk0x00[0x58];
-    void* p58;                          // 0x58
+    void* p58;                              // 0x58
     char _unk0x60[0x218];
-    int n278;                           // 0x278
+    int n278;                               // 0x278
 };
 struct Object_1432F8BB0_4
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_1432F8BB0_5
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Interface_1432F8BB0
 {
@@ -108,27 +108,27 @@ extern int g_00000001481A0918[];   // 0x00000001481A0918
 extern int g_00000001481A0990[];   // 0x00000001481A0990
 extern Object_1432F8BB0_2 g_00000001481A09A0[];   // 0x00000001481A09A0
 
-namespace pm_dx11 { namespace Device { void* CreateSampler(Object_1432F8BB0_3* pArg1, void* pArg2, Object_1432F8BB0* desc, Object_1432F8BB0_5* d3dSampler); } }
+namespace pm_dx11 { namespace Device { void* CreateSampler(Object_1432F8BB0_3* pArg1, void* pArg2, pmSamplerDesc* desc, Object_1432F8BB0_5* d3dSampler); } }
 
 // 0x00000001432F8BB0
-void* pm_dx11::Device::CreateSampler(Object_1432F8BB0_3* pArg1, void* pArg2, Object_1432F8BB0* desc, Object_1432F8BB0_5* d3dSampler)
+void* pm_dx11::Device::CreateSampler(Object_1432F8BB0_3* pArg1, void* pArg2, pmSamplerDesc* desc, Object_1432F8BB0_5* d3dSampler)
 {
-    int nLocal1 = g_00000001481A0918[(unsigned int)desc->n00];
-    int mag = g_00000001481A0918[(unsigned int)desc->n01];
-    int mip = g_00000001481A0918[(unsigned int)desc->n02];
-    int reduction = g_00000001481A0990[(unsigned int)desc->n03];
-    int filter = desc->n08 > 1 ? (reduction & 3) << 7 | 21 | 64 : (nLocal1 & 3) << 4 | (mag & 3) << 2 | mip & 3 | (reduction & 3) << 7;
-    Object_1432F8BB0_1 d3dDesc;
-    d3dDesc.n00 = filter;
-    d3dDesc.n04 = ((int*)g_00000001481A09D0)[(unsigned int)desc->n04];
-    d3dDesc.n08 = ((int*)g_00000001481A09D0)[(unsigned int)desc->n05];
-    d3dDesc.n0C = ((int*)g_00000001481A09D0)[(unsigned int)desc->n06];
-    d3dDesc.f10 = desc->f18;
-    d3dDesc.n14 = desc->n08;
-    d3dDesc.n18 = ((int*)g_00000001481A09E8)[(unsigned int)desc->n0C];
-    memcpy(&d3dDesc.n1C, g_00000001481A09A0 + ((unsigned int)desc->n0D), 16);
-    d3dDesc.f2C = desc->f10;
-    d3dDesc.f30 = pArg1->n278 < 0xA000 ? 3.402823466e+38f : desc->f14;
+    int nLocal1 = g_00000001481A0918[(unsigned int)desc->minFilter];
+    int mag = g_00000001481A0918[(unsigned int)desc->magFilter];
+    int mip = g_00000001481A0918[(unsigned int)desc->mipFilter];
+    int reduction = g_00000001481A0990[(unsigned int)desc->filterOp];
+    int filter = desc->maxAnisotropy > 1 ? (reduction & 3) << 7 | 21 | 64 : (nLocal1 & 3) << 4 | (mag & 3) << 2 | mip & 3 | (reduction & 3) << 7;
+    D3D11_SAMPLER_DESC d3dDesc;
+    d3dDesc.Filter = filter;
+    d3dDesc.AddressU = ((int*)g_00000001481A09D0)[(unsigned int)desc->addressU];
+    d3dDesc.AddressV = ((int*)g_00000001481A09D0)[(unsigned int)desc->addressV];
+    d3dDesc.AddressW = ((int*)g_00000001481A09D0)[(unsigned int)desc->addressW];
+    d3dDesc.MipLODBias = desc->lodBias;
+    d3dDesc.MaxAnisotropy = desc->maxAnisotropy;
+    d3dDesc.ComparisonFunc = ((int*)g_00000001481A09E8)[(unsigned int)desc->comparisonFunc];
+    memcpy(&d3dDesc.n1C, g_00000001481A09A0 + ((unsigned int)desc->borderColor), 16);
+    d3dDesc.MinLOD = desc->minLOD;
+    d3dDesc.MaxLOD = pArg1->n278 < 0xA000 ? 3.402823466e+38f : desc->maxLOD;
     int hr = ((Interface_1432F8BB0*)pArg1->p58)->vf23(&d3dDesc, d3dSampler);
     if (hr < 0)
     {
@@ -136,7 +136,7 @@ void* pm_dx11::Device::CreateSampler(Object_1432F8BB0_3* pArg1, void* pArg2, Obj
         LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateSampler", ((Object_1432F8BB0_4*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal8, hr))->p00, (void*)"CreateSamplerState Failed");
         return pArg2;
     }
-    sub_00000001432F6C30(pArg1, (Object_1432F6C30*)d3dSampler->p00, desc->p20);
+    sub_00000001432F6C30(pArg1, (Object_1432F6C30*)d3dSampler->p00, desc->name);
     sub_000000014101D360((Object_14101D360*)pArg2, 0);
     return pArg2;
 }

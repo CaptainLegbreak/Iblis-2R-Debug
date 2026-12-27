@@ -1,17 +1,17 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_1432C6290;
+struct MajorMemBlock;
 struct Object_1432C65A0;
-struct Object_1432C6290
+struct MajorMemBlock
 {
     char _unk0x00[0x8];
-    void* p08;                              // 0x08
-    void* p10;                              // 0x10
-    unsigned long long n18;                 // 0x18
-    long long n20;                          // 0x20
-    void* p28;                              // 0x28
-    void* p30;                              // 0x30
-    void* p38;                              // 0x38
+    void* prev;                             // 0x08
+    void* next;                             // 0x10
+    unsigned long long pages;               // 0x18
+    long long size;                         // 0x20
+    void* usage;                            // 0x28
+    void* first;                            // 0x30
+    void* freePtr;                          // 0x38
 };
 struct Object_1432C65A0
 {
@@ -57,14 +57,14 @@ void* LibAlloc::NewBlock(Object_1432C65A0* pArg1, unsigned long long size)
         LibAlloc::Log(pArg1, sub_00000001432C7270(8, 2), (void*)"%s: WARNING: AllocateData(%zu) return NULL\n", pArg1->p40, pagesCount);
         return nullptr;
     }
-    Object_1432C6290* maj = (Object_1432C6290*)sub_00000001432C6C10(pArg1, &pArg1->n60, &pArg1->n68, dataPtr);
-    maj->p08 = nullptr;
-    maj->p10 = nullptr;
-    maj->n18 = pagesCount;
-    maj->n20 = pagesCount * (unsigned long long)pArg1->n80;
-    maj->p28 = nullptr;
-    maj->p30 = nullptr;
-    maj->p38 = freePtr;
-    pArg1->n90 += maj->n20;
+    MajorMemBlock* maj = (MajorMemBlock*)sub_00000001432C6C10(pArg1, &pArg1->n60, &pArg1->n68, dataPtr);
+    maj->prev = nullptr;
+    maj->next = nullptr;
+    maj->pages = pagesCount;
+    maj->size = pagesCount * (unsigned long long)pArg1->n80;
+    maj->usage = nullptr;
+    maj->first = nullptr;
+    maj->freePtr = freePtr;
+    pArg1->n90 += maj->size;
     return maj;
 }

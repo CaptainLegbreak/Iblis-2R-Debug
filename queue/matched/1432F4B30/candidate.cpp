@@ -2,18 +2,18 @@
 
 enum class E8 : unsigned char {};
 struct Object_1432F4B30;
-struct Object_1432F4B30_1;
+struct D3D11_FEATURE_DATA_FORMAT_SUPPORT2;
 struct Object_1432F4B30
 {
     char _unk0x00[0x58];
-    void* p58;                          // 0x58
+    void* p58;                              // 0x58
     char _unk0x60[0x218];
-    int n278;                           // 0x278
+    int n278;                               // 0x278
 };
-struct Object_1432F4B30_1
+struct D3D11_FEATURE_DATA_FORMAT_SUPPORT2
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
+    int InFormat;                           // 0x00
+    int OutFormatSupport2;                  // 0x04
 };
 struct Interface_1432F4B30
 {
@@ -74,11 +74,11 @@ int sub_00000001432F4B30(Object_1432F4B30* pArg1, unsigned char format, E8 sampl
     int formatSupport1 = 0;
     int nLocal5 = 0;
     ((Interface_1432F4B30*)pArg1->p58)->vf29(dxgiFormat, &formatSupport1);
-    Object_1432F4B30_1 data = {};
-    data.n00 = dxgiFormat;
+    D3D11_FEATURE_DATA_FORMAT_SUPPORT2 data = {};
+    data.InFormat = dxgiFormat;
     if (((Interface_1432F4B30*)pArg1->p58)->vf33(3, &data, 8) >= 0)
     {
-        nLocal5 = data.n04;
+        nLocal5 = data.OutFormatSupport2;
     }
     int viewFormatSupport1 = formatSupport1;
     if (sub_00000001432B1720(pmGetFormatTypeFlags(formatTypeFlags, 32)))

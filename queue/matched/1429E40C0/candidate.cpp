@@ -15,19 +15,19 @@ struct Object_1429E40C0_8;
 struct Object_1429E40C0_9;
 struct Object_1429E40C0
 {
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
-    int n10;                            // 0x10
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+    int n10;                                // 0x10
     int _unk0x14;
     void* _unk0x18[1];
 };
 struct Object_1429E40C0_1
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
     char _unk0x0C[0x4];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
 };
 struct Object_1429E40C0_2
 {
@@ -36,46 +36,46 @@ struct Object_1429E40C0_2
 struct Object_1429E40C0_3
 {
     char _unk0x00[0x4];
-    float f04;                          // 0x04
+    float f04;                              // 0x04
     char _unk0x08[0xC];
 };
 struct Object_1429E40C0_4
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_1429E40C0_5
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
     char _unk0x08[0xC];
-    float f14;                          // 0x14
+    float f14;                              // 0x14
     char _unk0x18[0x4];
-    float f1C;                          // 0x1C
+    float f1C;                              // 0x1C
 };
 struct Object_1429E40C0_6
 {
     char _unk0x00[0x4];
-    float f04;                          // 0x04
+    float f04;                              // 0x04
     char _unk0x08[0x4];
-    float f0C;                          // 0x0C
+    float f0C;                              // 0x0C
     char _unk0x10[0x4];
-    unsigned char n14;                  // 0x14
+    unsigned char n14;                      // 0x14
 };
 struct Object_1429E40C0_7
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
     char _unk0x08[0x14];
-    float f1C;                          // 0x1C
+    float f1C;                              // 0x1C
 };
 struct Object_1429E40C0_8
 {
     char _unk0x00[0x4];
-    unsigned char n04;                  // 0x04
+    unsigned char n04;                      // 0x04
 };
 struct Object_1429E40C0_9
 {
     char _unk0x00[0x8];
-    float f08;                          // 0x08
-    float f0C;                          // 0x0C
+    float f08;                              // 0x08
+    float f0C;                              // 0x0C
 };
 
 float sub_0000000140421070(float);   // 0x0000000140421070

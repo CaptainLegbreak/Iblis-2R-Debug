@@ -3,8 +3,8 @@
 struct Object_14327DCC0;
 struct Object_14327DCC0_1;
 struct Object_1432F6BD0;
-struct Object_1432F8630;
-struct Object_1432F8630_1;
+namespace pm_dx11 { struct StagingTextureKey; }
+struct pmExtent3d;
 struct Object_1432F8630_2;
 struct Object_1432F8630_3;
 struct Object_1432F8630_4;
@@ -18,75 +18,77 @@ struct Bits32_2_14 { unsigned int : 2; unsigned int b : 14; };
 struct Bits32_11_8 { unsigned int : 11; unsigned int b : 8; };
 struct Bits32_16_14 { unsigned int : 16; unsigned int b : 14; };
 struct Bits32_19_1 { unsigned int : 19; unsigned int b : 1; };
-struct Object_1432F8630
+namespace pm_dx11 {
+struct StagingTextureKey
 {
-    void* p00;                          // 0x00
+    void* u;                                // 0x00
 };
-struct Object_1432F8630_1
+}
+struct pmExtent3d
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
+    int width;                              // 0x00
+    int height;                             // 0x04
+    int depth;                              // 0x08
 };
 struct Object_1432F8630_2
 {
     char _unk0x00[0x30];
-    unsigned char n30;                  // 0x30
+    unsigned char n30;                      // 0x30
 };
 struct Object_1432F8630_3
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
     char _unk0x01[0x17];
-    unsigned char n18;                  // 0x18
+    unsigned char n18;                      // 0x18
 };
 struct Object_1432F8630_4
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_1432F8630_5
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    int n14;                            // 0x14
-    int n18;                            // 0x18
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+    int n10;                                // 0x10
+    int n14;                                // 0x14
+    int n18;                                // 0x18
     char _unk0x1C[0x4];
 };
 struct Object_1432F8630_6
 {
     char _unk0x00[0x58];
-    void* p58;                          // 0x58
+    void* p58;                              // 0x58
 };
 struct Object_1432F8630_7
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_1432F8630_8
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    int n14;                            // 0x14
-    int n18;                            // 0x18
-    int n1C;                            // 0x1C
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+    int n10;                                // 0x10
+    int n14;                                // 0x14
+    int n18;                                // 0x18
+    int n1C;                                // 0x1C
     char _unk0x20[0x4];
 };
 struct Object_1432F8630_9
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    int n14;                            // 0x14
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+    int n10;                                // 0x10
+    int n14;                                // 0x14
     char _unk0x18[0x4];
-    int n1C;                            // 0x1C
-    int n20;                            // 0x20
-    int n24;                            // 0x24
+    int n1C;                                // 0x1C
+    int n20;                                // 0x20
+    int n24;                                // 0x24
     char _unk0x28[0x4];
 };
 struct Interface_1432F8630
@@ -113,13 +115,13 @@ void sub_0000000143351C30(void*, void*);   // 0x0000000143351C30
 
 extern int g_00000001481A0340[];   // 0x00000001481A0340
 
-namespace pm_dx11 { namespace Device { void* CreateStagingTexture(Object_1432F8630_6* pArg1, Object_1432F8630_2* cmdPool, unsigned char type, unsigned char format, Object_1432F8630_1* extent, unsigned char writeAccess); } }
+namespace pm_dx11 { namespace Device { void* CreateStagingTexture(Object_1432F8630_6* pArg1, Object_1432F8630_2* cmdPool, unsigned char type, unsigned char format, pmExtent3d* extent, unsigned char writeAccess); } }
 
 // 0x00000001432F8630
-void* pm_dx11::Device::CreateStagingTexture(Object_1432F8630_6* pArg1, Object_1432F8630_2* cmdPool, unsigned char type, unsigned char format, Object_1432F8630_1* extent, unsigned char writeAccess)
+void* pm_dx11::Device::CreateStagingTexture(Object_1432F8630_6* pArg1, Object_1432F8630_2* cmdPool, unsigned char type, unsigned char format, pmExtent3d* extent, unsigned char writeAccess)
 {
-    Object_1432F8630 key;
-    key.p00 = 0;
+    pm_dx11::StagingTextureKey key;
+    key.u = 0;
     switch (type)
     {
     case 0:
@@ -131,9 +133,9 @@ void* pm_dx11::Device::CreateStagingTexture(Object_1432F8630_6* pArg1, Object_14
     default:
         *(int*)((char*)&key + 0) = *(int*)((char*)&key + 0) & 0xFFFFFFFC | 1;
     }
-    ((Bits32_2_14*)&*(int*)((char*)&key + 0))->b = extent->n00;
-    ((Bits32_16_14*)&*(int*)((char*)&key + 0))->b = extent->n04;
-    ((Bits32_0_11*)&*(int*)((char*)&key + 4))->b = extent->n08;
+    ((Bits32_2_14*)&*(int*)((char*)&key + 0))->b = extent->width;
+    ((Bits32_16_14*)&*(int*)((char*)&key + 0))->b = extent->height;
+    ((Bits32_0_11*)&*(int*)((char*)&key + 4))->b = extent->depth;
     ((Bits32_11_8*)&*(int*)((char*)&key + 4))->b = format;
     ((Bits32_19_1*)&*(int*)((char*)&key + 4))->b = writeAccess;
     Object_1432F8630_3* group = (Object_1432F8630_3*)sub_0000000143323970(&cmdPool->n30, &key);
@@ -152,7 +154,7 @@ void* pm_dx11::Device::CreateStagingTexture(Object_1432F8630_6* pArg1, Object_14
         case 0:
         {
             Object_1432F8630_5 tLocal5 = {};
-            tLocal5.n00 = extent->n00;
+            tLocal5.n00 = extent->width;
             tLocal5.n04 = 1;
             tLocal5.n08 = 1;
             tLocal5.n0C = g_00000001481A0340[(unsigned int)format];
@@ -173,9 +175,9 @@ void* pm_dx11::Device::CreateStagingTexture(Object_1432F8630_6* pArg1, Object_14
         case 8:
         {
             Object_1432F8630_8 tLocal10 = {};
-            tLocal10.n00 = extent->n00;
-            tLocal10.n04 = extent->n04;
-            tLocal10.n08 = extent->n08;
+            tLocal10.n00 = extent->width;
+            tLocal10.n04 = extent->height;
+            tLocal10.n08 = extent->depth;
             tLocal10.n0C = 1;
             tLocal10.n10 = g_00000001481A0340[(unsigned int)format];
             tLocal10.n14 = 3;
@@ -195,8 +197,8 @@ void* pm_dx11::Device::CreateStagingTexture(Object_1432F8630_6* pArg1, Object_14
         default:
         {
             Object_1432F8630_9 tLocal14 = {};
-            tLocal14.n00 = extent->n00;
-            tLocal14.n04 = extent->n04;
+            tLocal14.n00 = extent->width;
+            tLocal14.n04 = extent->height;
             tLocal14.n08 = 1;
             tLocal14.n0C = 1;
             tLocal14.n10 = g_00000001481A0340[(unsigned int)format];

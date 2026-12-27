@@ -8,45 +8,44 @@ struct Object_1432F6BD0;
 struct Object_1432F6C30;
 struct Object_143303580;
 struct Object_1433404A0;
-struct Object_1432F0920;
-struct Object_1432F0920;
+struct pmTextureViewDesc;
 struct Object_1432F0920_2;
 struct Object_1432F0920_3;
 struct Object_1432F0920_4;
 struct Object_1432F0920_5;
 struct Object_1432F0920_6;
-struct Object_1432F0920_7;
+struct D3D11_DEPTH_STENCIL_VIEW_DESC;
 struct Object_1432F0920_8;
 struct Object_1432F0920_9;
-struct Object_1432F0920_10;
+struct D3D11_RENDER_TARGET_VIEW_DESC;
 struct Object_1432F0920_11;
-struct Object_1432F0920
+struct pmTextureViewDesc
 {
-    void* p00;                          // 0x00
-    unsigned char n08;                  // 0x08
-    unsigned char n09;                  // 0x09
+    void* texture;                          // 0x00
+    unsigned char type;                     // 0x08
+    unsigned char format;                   // 0x09
     unsigned short _unk0x0A;
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    int n14;                            // 0x14
-    int n18;                            // 0x18
-    unsigned char n1C;                  // 0x1C
+    int n0C;                                // 0x0C
+    int n10;                                // 0x10
+    int n14;                                // 0x14
+    int n18;                                // 0x18
+    unsigned char flags;                    // 0x1C
     unsigned char _unk0x1D;
     unsigned short _unk0x1E;
-    void* p20;                          // 0x20
+    void* name;                             // 0x20
 };
 struct Object_1432F0920_2
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
-    unsigned char n18;                  // 0x18
+    void* p10;                              // 0x10
+    unsigned char n18;                      // 0x18
 };
 struct Object_1432F0920_3
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x40];
-    void* p58;                          // 0x58
+    void* p58;                              // 0x58
 };
 struct Object_1432F0920_4
 {
@@ -59,46 +58,46 @@ struct Object_1432F0920_5
 struct Object_1432F0920_6
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
-    unsigned char n18;                  // 0x18
+    void* p10;                              // 0x10
+    unsigned char n18;                      // 0x18
     char _unk0x19[0xF];
-    unsigned char n28;                  // 0x28
+    unsigned char n28;                      // 0x28
     char _unk0x29[0xF];
-    unsigned char n38;                  // 0x38
-    unsigned char n39;                  // 0x39
+    unsigned char n38;                      // 0x38
+    unsigned char n39;                      // 0x39
     char _unk0x3A[0x2];
-    int n3C;                            // 0x3C
+    int n3C;                                // 0x3C
 };
-struct Object_1432F0920_7
+struct D3D11_DEPTH_STENCIL_VIEW_DESC
 {
-    Object_1432F0920_7() = default; Object_1432F0920_7(int);
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    int n14;                            // 0x14
+    D3D11_DEPTH_STENCIL_VIEW_DESC() = default; D3D11_DEPTH_STENCIL_VIEW_DESC(int);
+    int Format;                             // 0x00
+    int ViewDimension;                      // 0x04
+    int Flags;                              // 0x08
+    int Texture1D;                          // 0x0C
+    int n10;                                // 0x10
+    int n14;                                // 0x14
 };
 struct Object_1432F0920_8
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_1432F0920_9
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
-struct Object_1432F0920_10
+struct D3D11_RENDER_TARGET_VIEW_DESC
 {
-    Object_1432F0920_10() = default; Object_1432F0920_10(int);
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
+    D3D11_RENDER_TARGET_VIEW_DESC() = default; D3D11_RENDER_TARGET_VIEW_DESC(int);
+    int Format;                             // 0x00
+    int ViewDimension;                      // 0x04
+    int Texture1D;                          // 0x08
+    int n0C;                                // 0x0C
+    int n10;                                // 0x10
 };
 struct Object_1432F0920_11
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Interface_1432F0920
 {
@@ -147,9 +146,9 @@ namespace pm_dx11 { namespace Device { void* CreateRenderTargetView(Object_1432F
 // 0x00000001432F0920
 void* pm_dx11::Device::CreateRenderTargetView(Object_1432F0920_3* pArg1, void* pArg2, void* desc_, Object_1432F0920_11* outRenderTargetView)
 {
-    Object_1432F0920 desc;
-    desc = *(Object_1432F0920*)desc_;
-    Object_1432F0920_2* pLocal2 = (Object_1432F0920_2*)desc.p00;
+    pmTextureViewDesc desc;
+    desc = *(pmTextureViewDesc*)desc_;
+    Object_1432F0920_2* pLocal2 = (Object_1432F0920_2*)desc.texture;
     sub_00000001432FA510(&desc, pLocal2 ? &pLocal2->n18 : 0);
     Object_1432F0920_6* renderTargetView = (Object_1432F0920_6*)sub_0000000143303580((Object_143303580*)pArg1->p10);
     Object_1432F0920_5 tLocal5;
@@ -157,60 +156,60 @@ void* pm_dx11::Device::CreateRenderTargetView(Object_1432F0920_3* pArg1, void* p
     sub_000000014331B4E0(&guard, sub_000000014331D640(&tLocal5, pArg1, &renderTargetView));
     void* resource = pLocal2 ? pLocal2->p10 : 0;
     renderTargetView->p10 = resource;
-    renderTargetView->n38 = desc.n09;
+    renderTargetView->n38 = desc.format;
     renderTargetView->n39 = (unsigned char)sub_00000001432E99D0((Object_1432E99D0*)(&pLocal2->n18));
     renderTargetView->n3C = sub_000000014332CAE0(desc.n0C, desc.n14, desc.n10);
-    if (sub_00000001432B1720(pmGetFormatTypeFlags(sub_00000001433C7FD0(desc.n09), 32)))
+    if (sub_00000001432B1720(pmGetFormatTypeFlags(sub_00000001433C7FD0(desc.format), 32)))
     {
-        Object_1432F0920_7 dsvDesc = {};
-        dsvDesc.n00 = g_00000001481A0340[(unsigned int)desc.n09];
-        dsvDesc.n08 = 0;
-        switch ((int)desc.n08)
+        D3D11_DEPTH_STENCIL_VIEW_DESC dsvDesc = {};
+        dsvDesc.Format = g_00000001481A0340[(unsigned int)desc.format];
+        dsvDesc.Flags = 0;
+        switch ((int)desc.type)
         {
         case 0:
-            dsvDesc.n04 = 1;
-            dsvDesc.n0C = desc.n0C;
+            dsvDesc.ViewDimension = 1;
+            dsvDesc.Texture1D = desc.n0C;
             break;
         case 1:
-            dsvDesc.n04 = 2;
-            dsvDesc.n0C = desc.n0C;
+            dsvDesc.ViewDimension = 2;
+            dsvDesc.Texture1D = desc.n0C;
             dsvDesc.n10 = desc.n14;
             dsvDesc.n14 = desc.n18;
             break;
         case 2:
-            dsvDesc.n04 = 3;
-            dsvDesc.n0C = desc.n0C;
+            dsvDesc.ViewDimension = 3;
+            dsvDesc.Texture1D = desc.n0C;
             break;
         case 3:
         case 6:
         case 7:
-            dsvDesc.n04 = 4;
-            dsvDesc.n0C = desc.n0C;
+            dsvDesc.ViewDimension = 4;
+            dsvDesc.Texture1D = desc.n0C;
             dsvDesc.n10 = desc.n14;
             dsvDesc.n14 = desc.n18;
             break;
         case 4:
-            dsvDesc.n04 = 5;
+            dsvDesc.ViewDimension = 5;
             break;
         case 5:
-            dsvDesc.n04 = 6;
-            dsvDesc.n0C = desc.n14;
+            dsvDesc.ViewDimension = 6;
+            dsvDesc.Texture1D = desc.n14;
             dsvDesc.n10 = desc.n18;
             break;
         default:
         {
                 void* pLocal9;
             void* pLocal8 = &pLocal9;
-            int nLocal10 = desc.n08;
+            int nLocal10 = desc.type;
             LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRenderTargetView", ((Object_1432F0920_8*)sub_000000014101D360((Object_14101D360*)pLocal8, 1))->p00, (void*)"Invalid texture type: %u", nLocal10);
             sub_0000000143322350(&guard);
             return pArg2;
         }
         }
-        dsvDesc.n08 |= sub_0000000143324030((unsigned char)sub_0000000143324040(desc.n1C, 1)) != 0;
-        dsvDesc.n08 |= sub_0000000143324030((unsigned char)sub_0000000143324040(desc.n1C, 2)) ? 2 : 0;
+        dsvDesc.Flags |= sub_0000000143324030((unsigned char)sub_0000000143324040(desc.flags, 1)) != 0;
+        dsvDesc.Flags |= sub_0000000143324030((unsigned char)sub_0000000143324040(desc.flags, 2)) ? 2 : 0;
         unsigned char read = 1;
-        unsigned char write = sub_0000000143324030((unsigned char)sub_0000000143324040(desc.n1C, (unsigned char)sub_0000000143328820(1, 2))) ? false : true;
+        unsigned char write = sub_0000000143324030((unsigned char)sub_0000000143324040(desc.flags, (unsigned char)sub_0000000143328820(1, 2))) ? false : true;
         void* pLocal13 = 0;
         if (resource)
         {
@@ -224,47 +223,47 @@ void* pm_dx11::Device::CreateRenderTargetView(Object_1432F0920_3* pArg1, void* p
             }
         }
         sub_00000001433404A0((Object_1433404A0*)(&renderTargetView->n28), pLocal13, desc.n0C, 1, desc.n14, desc.n18, read, write);
-        sub_00000001432F6C30(pArg1, (Object_1432F6C30*)pLocal13, desc.p20);
+        sub_00000001432F6C30(pArg1, (Object_1432F6C30*)pLocal13, desc.name);
     }
     else
     {
-        Object_1432F0920_10 rtvDesc = {};
-        rtvDesc.n00 = g_00000001481A0340[(unsigned int)desc.n09];
-        switch ((int)desc.n08)
+        D3D11_RENDER_TARGET_VIEW_DESC rtvDesc = {};
+        rtvDesc.Format = g_00000001481A0340[(unsigned int)desc.format];
+        switch ((int)desc.type)
         {
         case 0:
-            rtvDesc.n04 = 2;
-            rtvDesc.n08 = desc.n0C;
+            rtvDesc.ViewDimension = 2;
+            rtvDesc.Texture1D = desc.n0C;
             break;
         case 1:
-            rtvDesc.n04 = 3;
-            rtvDesc.n08 = desc.n0C;
+            rtvDesc.ViewDimension = 3;
+            rtvDesc.Texture1D = desc.n0C;
             rtvDesc.n0C = desc.n14;
             rtvDesc.n10 = desc.n18;
             break;
         case 2:
-            rtvDesc.n04 = 4;
-            rtvDesc.n08 = desc.n0C;
+            rtvDesc.ViewDimension = 4;
+            rtvDesc.Texture1D = desc.n0C;
             break;
         case 3:
         case 6:
         case 7:
-            rtvDesc.n04 = 5;
-            rtvDesc.n08 = desc.n0C;
+            rtvDesc.ViewDimension = 5;
+            rtvDesc.Texture1D = desc.n0C;
             rtvDesc.n0C = desc.n14;
             rtvDesc.n10 = desc.n18;
             break;
         case 4:
-            rtvDesc.n04 = 6;
+            rtvDesc.ViewDimension = 6;
             break;
         case 5:
-            rtvDesc.n04 = 7;
-            rtvDesc.n08 = desc.n14;
+            rtvDesc.ViewDimension = 7;
+            rtvDesc.Texture1D = desc.n14;
             rtvDesc.n0C = desc.n18;
             break;
         case 8:
-            rtvDesc.n04 = 8;
-            rtvDesc.n08 = desc.n0C;
+            rtvDesc.ViewDimension = 8;
+            rtvDesc.Texture1D = desc.n0C;
             rtvDesc.n0C = desc.n14;
             rtvDesc.n10 = -1;
         }
@@ -281,7 +280,7 @@ void* pm_dx11::Device::CreateRenderTargetView(Object_1432F0920_3* pArg1, void* p
             }
         }
         sub_0000000143340710(&renderTargetView->n18, pLocal17, desc.n0C, 1, desc.n14, desc.n18, 1, 1);
-        sub_00000001432F6C30(pArg1, (Object_1432F6C30*)pLocal17, desc.p20);
+        sub_00000001432F6C30(pArg1, (Object_1432F6C30*)pLocal17, desc.name);
     }
     outRenderTargetView->p00 = renderTargetView;
     sub_000000014332CF80(&guard);

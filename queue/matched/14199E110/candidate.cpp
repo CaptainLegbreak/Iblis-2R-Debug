@@ -16,7 +16,7 @@ struct D2AssertSite;
 struct Object_1419A6640;
 struct Object_1419CFB90;
 struct Object_1419FAD60;
-struct Object_143790CF0_2;
+struct bcFileAttributes;
 struct sub_00000001419FAD80_SaveFile;
 struct Object_14199E110;
 struct Object_14199E110_1;
@@ -27,12 +27,12 @@ struct Object_14199E110
 };
 struct Object_14199E110_1
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
 };
 struct Object_14199E110_2
 {
     void* _unk0x00[4];
-    void* p20;                          // 0x20
+    void* p20;                              // 0x20
 };
 
 bool sub_000000014033AD30(int*);   // 0x000000014033AD30
@@ -54,7 +54,7 @@ void sub_00000001419FAD60(Object_1419FAD60*, int);   // 0x00000001419FAD60
 void sub_00000001419FAD80(sub_00000001419FAD80_SaveFile*, void*);   // 0x00000001419FAD80
 void* Class_1434F20F0_0(void*);   // 0x00000001437905E0
 void sub_0000000143790650(void*);   // 0x0000000143790650
-int bcGetFileAttributes(void**, Object_143790CF0_2*);   // 0x0000000143790CF0
+int bcGetFileAttributes(void**, bcFileAttributes*);   // 0x0000000143790CF0
 int sub_0000000143791140(void*, void*, int, int);   // 0x0000000143791140
 // iblis: differs the types here are placeholders, and the code is the same
 void bcCloseFile(void**);   // 0x0000000143791430
@@ -82,7 +82,7 @@ int sub_000000014199E110(Object_14199E110_1* pArg1, void* pArg2)
     {
         void* pLocal7 = bcGetFileSize(&pLocal5);
         Object_14199E110_2 tLocal9;
-        int nLocal8 = bcGetFileAttributes(&pLocal5, (Object_143790CF0_2*)(&tLocal9));
+        int nLocal8 = bcGetFileAttributes(&pLocal5, (bcFileAttributes*)(&tLocal9));
         if (sub_000000014033AD30(&nLocal8))
         {
             sub_00000001419FAD80((sub_00000001419FAD80_SaveFile*)pArg1, tLocal9.p20);

@@ -19,9 +19,9 @@ struct Object_1432F2C40_7;
 struct Object_1432F2C40
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x40];
-    void* p58;                          // 0x58
+    void* p58;                              // 0x58
 };
 struct Object_1432F2C40_1
 {
@@ -30,65 +30,65 @@ struct Object_1432F2C40_1
 struct alignas(8) Object_1432F2C40_2
 {
     char _unk0x00[0x18];
-    unsigned char n18;                  // 0x18
+    unsigned char n18;                      // 0x18
     char _unk0x19[0x3];
-    int n1C;                            // 0x1C
-    unsigned char n20;                  // 0x20
+    int n1C;                                // 0x1C
+    unsigned char n20;                      // 0x20
     char _unk0x21[0xB];
-    int n2C;                            // 0x2C
-    int n30;                            // 0x30
-    int n34;                            // 0x34
-    int n38;                            // 0x38
-    int n3C;                            // 0x3C
-    unsigned char n40;                  // 0x40
+    int n2C;                                // 0x2C
+    int n30;                                // 0x30
+    int n34;                                // 0x34
+    int n38;                                // 0x38
+    int n3C;                                // 0x3C
+    unsigned char n40;                      // 0x40
     char _unk0x41[0x27];
-    int n68;                            // 0x68
-    int n6C;                            // 0x6C
-    int n70;                            // 0x70
-    int n74;                            // 0x74
-    int n78;                            // 0x78
+    int n68;                                // 0x68
+    int n6C;                                // 0x6C
+    int n70;                                // 0x70
+    int n74;                                // 0x74
+    int n78;                                // 0x78
     char _unk0x7C[0x4];
-    int n80;                            // 0x80
+    int n80;                                // 0x80
     char _unk0x84[0xC];
-    int n90;                            // 0x90
-    int n94;                            // 0x94
-    int n98;                            // 0x98
-    int n9C;                            // 0x9C
+    int n90;                                // 0x90
+    int n94;                                // 0x94
+    int n98;                                // 0x98
+    int n9C;                                // 0x9C
     char _unk0xA0[0x4];
-    int nA4;                            // 0xA4
+    int nA4;                                // 0xA4
     char _unk0xA8[0x8];
-    int nB0;                            // 0xB0
-    int nB4;                            // 0xB4
-    int nB8;                            // 0xB8
-    int nBC;                            // 0xBC
-    int nC0;                            // 0xC0
-    int nC4;                            // 0xC4
+    int nB0;                                // 0xB0
+    int nB4;                                // 0xB4
+    int nB8;                                // 0xB8
+    int nBC;                                // 0xBC
+    int nC0;                                // 0xC0
+    int nC4;                                // 0xC4
     char _unk0xC8[0x8];
-    int nD0;                            // 0xD0
+    int nD0;                                // 0xD0
     char _unk0xD4[0xC];
 };
 struct Object_1432F2C40_3
 {
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
 };
 struct Object_1432F2C40_4
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_1432F2C40_5
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
-    unsigned char n18;                  // 0x18
+    void* p10;                              // 0x10
+    unsigned char n18;                      // 0x18
 };
 struct Object_1432F2C40_6
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_1432F2C40_7
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Interface_1432F2C40
 {

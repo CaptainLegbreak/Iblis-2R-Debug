@@ -1,6 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_143354060;
+namespace pm_dx12 { struct CpuDescriptorHandle; }
 struct Object_143355C80;
 struct Object_143355C80_1;
 struct Object_143355C80_10;
@@ -133,7 +133,7 @@ struct Object_143355C80
 void sub_0000000143353F00(void*);   // 0x0000000143353F00
 // iblis: differs the types here are placeholders, and the code is the same
 namespace pm_dx12 { namespace DescriptorHeapAllocator {
-void Free(void*, Object_143354060*);   // 0x0000000143354060
+void Free(void*, pm_dx12::CpuDescriptorHandle*);   // 0x0000000143354060
 } }
 void sub_0000000143354B70(void*);   // 0x0000000143354B70
 // iblis: differs the types here are placeholders, and the code is the same
@@ -184,12 +184,12 @@ void sub_0000000143355C80(Object_143355C80* pArg1)
         pArg1->pB18->Slot2();
         pArg1->pB18 = nullptr;
     }
-    pm_dx12::DescriptorHeapAllocator::Free(&pArg1->n8F8, (Object_143354060*)(&pArg1->nB28));
-    pm_dx12::DescriptorHeapAllocator::Free(&pArg1->n8F8, (Object_143354060*)(&pArg1->nB38));
-    pm_dx12::DescriptorHeapAllocator::Free(&pArg1->n8F8, (Object_143354060*)(&pArg1->nB48));
-    pm_dx12::DescriptorHeapAllocator::Free(&pArg1->n6E8, (Object_143354060*)(&pArg1->nB78));
-    pm_dx12::DescriptorHeapAllocator::Free(&pArg1->n4D8, (Object_143354060*)(&pArg1->nB58));
-    pm_dx12::DescriptorHeapAllocator::Free(&pArg1->n5E0, (Object_143354060*)(&pArg1->nB68));
+    pm_dx12::DescriptorHeapAllocator::Free(&pArg1->n8F8, (pm_dx12::CpuDescriptorHandle*)(&pArg1->nB28));
+    pm_dx12::DescriptorHeapAllocator::Free(&pArg1->n8F8, (pm_dx12::CpuDescriptorHandle*)(&pArg1->nB38));
+    pm_dx12::DescriptorHeapAllocator::Free(&pArg1->n8F8, (pm_dx12::CpuDescriptorHandle*)(&pArg1->nB48));
+    pm_dx12::DescriptorHeapAllocator::Free(&pArg1->n6E8, (pm_dx12::CpuDescriptorHandle*)(&pArg1->nB78));
+    pm_dx12::DescriptorHeapAllocator::Free(&pArg1->n4D8, (pm_dx12::CpuDescriptorHandle*)(&pArg1->nB58));
+    pm_dx12::DescriptorHeapAllocator::Free(&pArg1->n5E0, (pm_dx12::CpuDescriptorHandle*)(&pArg1->nB68));
     sub_0000000143354B70(&pArg1->n4D0);
     sub_0000000143353F00(&pArg1->n4D8);
     sub_0000000143353F00(&pArg1->n5E0);

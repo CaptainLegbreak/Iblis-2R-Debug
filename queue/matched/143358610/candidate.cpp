@@ -19,11 +19,11 @@ struct Object_143358610_9;
 struct Object_143358610
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x50];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
     char _unk0x70[0x888];
-    unsigned char n8F8;                 // 0x8F8
+    unsigned char n8F8;                     // 0x8F8
 };
 struct Object_143358610_1
 {
@@ -36,11 +36,11 @@ struct Object_143358610_2
 struct Object_143358610_3
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x8];
-    void* p20;                          // 0x20
+    void* gpuAddress;                       // 0x20
     char _unk0x28[0x28];
-    void* p50;                          // 0x50
+    void* managedObject;                    // 0x50
 };
 struct Object_143358610_4
 {
@@ -48,31 +48,31 @@ struct Object_143358610_4
 };
 struct Object_143358610_5
 {
-    void* p00;                          // 0x00
-    unsigned int n08;                   // 0x08
-    int n0C;                            // 0x0C
-    unsigned char n10;                  // 0x10
+    void* p00;                              // 0x00
+    unsigned int n08;                       // 0x08
+    int n0C;                                // 0x0C
+    unsigned char n10;                      // 0x10
 };
 struct Object_143358610_6
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_143358610_7
 {
     char _unk0x00[0x18];
-    void* p18;                          // 0x18
+    void* gpuAddress;                       // 0x18
     char _unk0x20[0x48];
-    void* p68;                          // 0x68
+    void* managedObject;                    // 0x68
 };
 struct Object_143358610_8
 {
-    void* p00;                          // 0x00
-    int n08;                            // 0x08
+    void* BufferLocation;                   // 0x00
+    int SizeInBytes;                        // 0x08
     char _unk0x0C[0x4];
 };
 struct Object_143358610_9
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Interface_143358610
 {
@@ -131,10 +131,10 @@ void* pm_dx12::Device::CreateConstantBufferView(Object_143358610* pArg1, void* p
     Object_143358610_8 d3dCbvDesc = {};
     if (buffer)
     {
-        constantBufferView->p20 = (char*)buffer->p18 + desc->n08;
-        d3dCbvDesc.n08 = desc->n0C;
-        d3dCbvDesc.p00 = (char*)buffer->p18 + desc->n08;
-        constantBufferView->p50 = buffer->p68;
+        constantBufferView->gpuAddress = (char*)buffer->gpuAddress + desc->n08;
+        d3dCbvDesc.SizeInBytes = desc->n0C;
+        d3dCbvDesc.BufferLocation = (char*)buffer->gpuAddress + desc->n08;
+        constantBufferView->managedObject = buffer->managedObject;
     }
     void* pLocal9 = constantBufferView->p10;
     ((Interface_143358610*)pArg1->p68)->vf17(&d3dCbvDesc, pLocal9);

@@ -31,18 +31,18 @@ struct Object_14335CBB0
 };
 struct Object_14335CBB0_1
 {
-    void* p00;                          // 0x00
-    unsigned char n08;                  // 0x08
-    unsigned char n09;                  // 0x09
+    void* p00;                              // 0x00
+    unsigned char n08;                      // 0x08
+    unsigned char n09;                      // 0x09
     unsigned short _unk0x0A;
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    int n14;                            // 0x14
-    int n18;                            // 0x18
-    unsigned char n1C;                  // 0x1C
+    int n0C;                                // 0x0C
+    int n10;                                // 0x10
+    int n14;                                // 0x14
+    int n18;                                // 0x18
+    unsigned char n1C;                      // 0x1C
     unsigned char _unk0x1D;
     unsigned short _unk0x1E;
-    unsigned char n20;                  // 0x20
+    unsigned char n20;                      // 0x20
     unsigned char _unk0x21;
     unsigned short _unk0x22;
     int _unk0x24;
@@ -50,21 +50,21 @@ struct Object_14335CBB0_1
 struct Object_14335CBB0_3
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
-    unsigned char n18;                  // 0x18
+    void* p10;                              // 0x10
+    unsigned char n18;                      // 0x18
     char _unk0x19[0x4F];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
 };
 struct Object_14335CBB0_4
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x50];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
     char _unk0x70[0x468];
-    unsigned char n4D8;                 // 0x4D8
+    unsigned char n4D8;                     // 0x4D8
     char _unk0x4D9[0x107];
-    unsigned char n5E0;                 // 0x5E0
+    unsigned char n5E0;                     // 0x5E0
 };
 struct Object_14335CBB0_5
 {
@@ -77,13 +77,13 @@ struct Object_14335CBB0_6
 struct Object_14335CBB0_7
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x8];
-    void* p20;                          // 0x20
-    unsigned char n28;                  // 0x28
+    void* p20;                              // 0x20
+    unsigned char n28;                      // 0x28
     char _unk0x29[0xB];
-    int n34;                            // 0x34
-    void* p38;                          // 0x38
+    int n34;                                // 0x34
+    void* p38;                              // 0x38
 };
 struct Object_14335CBB0_8
 {
@@ -91,17 +91,17 @@ struct Object_14335CBB0_8
 };
 struct Object_14335CBB0_9
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_14335CBB0_10
 {
     Object_14335CBB0_10() = default; Object_14335CBB0_10(int);
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    int n14;                            // 0x14
+    int Format;                             // 0x00
+    int ViewDimension;                      // 0x04
+    int Flags;                              // 0x08
+    int Texture1D;                          // 0x0C
+    int n10;                                // 0x10
+    int n14;                                // 0x14
 };
 struct Object_14335CBB0_11
 {
@@ -110,16 +110,16 @@ struct Object_14335CBB0_11
 struct Object_14335CBB0_12
 {
     Object_14335CBB0_12() = default; Object_14335CBB0_12(int);
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    int n14;                            // 0x14
+    int Format;                             // 0x00
+    int ViewDimension;                      // 0x04
+    int Texture1D;                          // 0x08
+    int n0C;                                // 0x0C
+    int n10;                                // 0x10
+    int n14;                                // 0x14
 };
 struct Object_14335CBB0_13
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Interface_14335CBB0
 {
@@ -214,38 +214,38 @@ void* pm_dx12::Device::CreateRenderTargetView(Object_14335CBB0_4* pArg1, void* p
             return pArg2;
         }
         Object_14335CBB0_10 dsvDesc;
-        dsvDesc.n00 = g_00000001481A4510[(unsigned int)desc.n09];
-        dsvDesc.n08 = 0;
+        dsvDesc.Format = g_00000001481A4510[(unsigned int)desc.n09];
+        dsvDesc.Flags = 0;
         switch ((int)desc.n08)
         {
         case 0:
-            dsvDesc.n04 = 1;
-            dsvDesc.n0C = desc.n0C;
+            dsvDesc.ViewDimension = 1;
+            dsvDesc.Texture1D = desc.n0C;
             break;
         case 1:
-            dsvDesc.n04 = 2;
-            dsvDesc.n0C = desc.n0C;
+            dsvDesc.ViewDimension = 2;
+            dsvDesc.Texture1D = desc.n0C;
             dsvDesc.n10 = desc.n14;
             dsvDesc.n14 = desc.n18;
             break;
         case 2:
-            dsvDesc.n04 = 3;
-            dsvDesc.n0C = desc.n0C;
+            dsvDesc.ViewDimension = 3;
+            dsvDesc.Texture1D = desc.n0C;
             break;
         case 3:
         case 6:
         case 7:
-            dsvDesc.n04 = 4;
-            dsvDesc.n0C = desc.n0C;
+            dsvDesc.ViewDimension = 4;
+            dsvDesc.Texture1D = desc.n0C;
             dsvDesc.n10 = desc.n14;
             dsvDesc.n14 = desc.n18;
             break;
         case 4:
-            dsvDesc.n04 = 5;
+            dsvDesc.ViewDimension = 5;
             break;
         case 5:
-            dsvDesc.n04 = 6;
-            dsvDesc.n0C = desc.n14;
+            dsvDesc.ViewDimension = 6;
+            dsvDesc.Texture1D = desc.n14;
             dsvDesc.n10 = desc.n18;
             break;
         default:
@@ -258,8 +258,8 @@ void* pm_dx12::Device::CreateRenderTargetView(Object_14335CBB0_4* pArg1, void* p
             return pArg2;
         }
         }
-        sub_00000001433867A0(&dsvDesc.n08, sub_0000000143324030((unsigned char)sub_0000000143324040(desc.n1C, 1)) != 0);
-        sub_00000001433867A0(&dsvDesc.n08, sub_0000000143324030((unsigned char)sub_0000000143324040(desc.n1C, 2)) ? 2 : 0);
+        sub_00000001433867A0(&dsvDesc.Flags, sub_0000000143324030((unsigned char)sub_0000000143324040(desc.n1C, 1)) != 0);
+        sub_00000001433867A0(&dsvDesc.Flags, sub_0000000143324030((unsigned char)sub_0000000143324040(desc.n1C, 2)) ? 2 : 0);
         void* pLocal15 = pLocal4->p10;
         ((Interface_14335CBB0*)pArg1->p68)->vf21(resource, &dsvDesc, pLocal15);
     }
@@ -275,44 +275,44 @@ void* pm_dx12::Device::CreateRenderTargetView(Object_14335CBB0_4* pArg1, void* p
             return pArg2;
         }
         Object_14335CBB0_12 rtvDesc;
-        rtvDesc.n00 = g_00000001481A4510[(unsigned int)desc.n09];
+        rtvDesc.Format = g_00000001481A4510[(unsigned int)desc.n09];
         switch ((int)desc.n08)
         {
         case 0:
-            rtvDesc.n04 = 2;
-            rtvDesc.n08 = desc.n0C;
+            rtvDesc.ViewDimension = 2;
+            rtvDesc.Texture1D = desc.n0C;
             break;
         case 1:
-            rtvDesc.n04 = 3;
-            rtvDesc.n08 = desc.n0C;
+            rtvDesc.ViewDimension = 3;
+            rtvDesc.Texture1D = desc.n0C;
             rtvDesc.n0C = desc.n14;
             rtvDesc.n10 = desc.n18;
             break;
         case 2:
-            rtvDesc.n04 = 4;
-            rtvDesc.n08 = desc.n0C;
+            rtvDesc.ViewDimension = 4;
+            rtvDesc.Texture1D = desc.n0C;
             rtvDesc.n0C = 0;
             break;
         case 3:
         case 6:
         case 7:
-            rtvDesc.n04 = 5;
-            rtvDesc.n08 = desc.n0C;
+            rtvDesc.ViewDimension = 5;
+            rtvDesc.Texture1D = desc.n0C;
             rtvDesc.n0C = desc.n14;
             rtvDesc.n10 = desc.n18;
             rtvDesc.n14 = 0;
             break;
         case 4:
-            rtvDesc.n04 = 6;
+            rtvDesc.ViewDimension = 6;
             break;
         case 5:
-            rtvDesc.n04 = 7;
-            rtvDesc.n08 = desc.n14;
+            rtvDesc.ViewDimension = 7;
+            rtvDesc.Texture1D = desc.n14;
             rtvDesc.n0C = desc.n18;
             break;
         case 8:
-            rtvDesc.n04 = 8;
-            rtvDesc.n08 = desc.n0C;
+            rtvDesc.ViewDimension = 8;
+            rtvDesc.Texture1D = desc.n0C;
             rtvDesc.n0C = desc.n14;
             rtvDesc.n10 = -1;
             break;

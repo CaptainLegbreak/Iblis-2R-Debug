@@ -19,47 +19,49 @@ struct Object_14327DCC0;
 struct Object_14327DCC0_1;
 struct Object_143362D60;
 struct Target_143362DD0;
-struct Object_143359E60;
-struct Object_143359E60_1;
+struct pmQueryPoolDesc;
+struct D3D12_QUERY_HEAP_DESC;
 struct Object_143359E60_2;
 struct Object_143359E60_3;
-struct Object_143359E60_4;
+namespace pm_dx12 { struct QueryPool; }
 struct Object_143359E60_5;
-struct Object_143359E60
+struct pmQueryPoolDesc
 {
-    E8 n00;                             // 0x00
+    E8 type;                                // 0x00
     char _unk0x01[0x3];
-    int n04;                            // 0x04
-    void* p08;                          // 0x08
+    int count;                              // 0x04
+    void* name;                             // 0x08
 };
-struct Object_143359E60_1
+struct D3D12_QUERY_HEAP_DESC
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
+    int Type;                               // 0x00
+    int Count;                              // 0x04
     char _unk0x08[0x4];
 };
 struct Object_143359E60_2
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x50];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
 };
 struct Object_143359E60_3
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
-struct Object_143359E60_4
+namespace pm_dx12 {
+struct QueryPool
 {
     char _unk0x00[0x10];
-    unsigned char n10;                  // 0x10
+    unsigned char type;                     // 0x10
     char _unk0x11[0x3];
-    int n14;                            // 0x14
-    void* p18;                          // 0x18
+    int d3dType;                            // 0x14
+    void* queryHeap;                        // 0x18
 };
+}
 struct Object_143359E60_5
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Interface_143359E60
 {
@@ -114,35 +116,35 @@ void sub_0000000143362DD0(void*, Target_143362DD0*, char const*);   // 0x0000000
 void* sub_000000014336DB40(void*);   // 0x000000014336DB40
 void* sub_000000014336E250(void*);   // 0x000000014336E250
 
-namespace pm_dx12 { namespace Device { void* CreateQueryPool(Object_143359E60_2* pArg1, void* pArg2, Object_143359E60* desc, Object_143359E60_5* outQueryPool); } }
+namespace pm_dx12 { namespace Device { void* CreateQueryPool(Object_143359E60_2* pArg1, void* pArg2, pmQueryPoolDesc* desc, Object_143359E60_5* outQueryPool); } }
 
 // 0x0000000143359E60
-void* pm_dx12::Device::CreateQueryPool(Object_143359E60_2* pArg1, void* pArg2, Object_143359E60* desc, Object_143359E60_5* outQueryPool)
+void* pm_dx12::Device::CreateQueryPool(Object_143359E60_2* pArg1, void* pArg2, pmQueryPoolDesc* desc, Object_143359E60_5* outQueryPool)
 {
     void* queryHeap = 0;
-    Object_143359E60_1 heapDesc = {};
+    D3D12_QUERY_HEAP_DESC heapDesc = {};
     int d3dType = 0;
-    if (desc->n00 == E8())
+    if (desc->type == E8())
     {
         d3dType = 0;
-        heapDesc.n00 = 0;
-        heapDesc.n04 = desc->n04;
+        heapDesc.Type = 0;
+        heapDesc.Count = desc->count;
     }
     else
     {
-        if (desc->n00 == (E8)1)
+        if (desc->type == (E8)1)
         {
             d3dType = 2;
-            heapDesc.n00 = 1;
-            heapDesc.n04 = desc->n04 << 1;
+            heapDesc.Type = 1;
+            heapDesc.Count = desc->count << 1;
         }
         else
         {
-            if (desc->n00 == (E8)2)
+            if (desc->type == (E8)2)
             {
                 d3dType = 3;
-                heapDesc.n00 = 2;
-                heapDesc.n04 = desc->n04 << 1;
+                heapDesc.Type = 2;
+                heapDesc.Count = desc->count << 1;
             }
             else
             {
@@ -160,11 +162,11 @@ void* pm_dx12::Device::CreateQueryPool(Object_143359E60_2* pArg1, void* pArg2, O
         LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateQueryPool", ((Object_143359E60_3*)sub_0000000143362D60((Object_143362D60*)pArg1, &pLocal5, hr))->p00, (void*)"CreateQueryHeap Failed");
         return pArg2;
     }
-    Object_143359E60_4* pool = (Object_143359E60_4*)sub_000000014336E250(pArg1->p10);
-    pool->n10 = (unsigned char)desc->n00;
-    pool->n14 = d3dType;
-    pool->p18 = queryHeap;
-    sub_0000000143362DD0(pArg1, (Target_143362DD0*)pool->p18, (char const*)desc->p08);
+    pm_dx12::QueryPool* pool = (pm_dx12::QueryPool*)sub_000000014336E250(pArg1->p10);
+    pool->type = (unsigned char)desc->type;
+    pool->d3dType = d3dType;
+    pool->queryHeap = queryHeap;
+    sub_0000000143362DD0(pArg1, (Target_143362DD0*)pool->queryHeap, (char const*)desc->name);
     outQueryPool->p00 = pool;
     sub_000000014101D360((Object_14101D360*)pArg2, 0);
     return pArg2;

@@ -48,7 +48,7 @@ struct Object_1414EBD30_2;
 struct Object_1414EC020_1;
 struct Object_1417BFF30;
 struct Object_142A4BA50_1;
-struct Object_143799A90;
+struct bcMtx44;
 struct Registry_1407B78F0;
 struct Object_1417B0500;
 struct Object_1417B0500_1;
@@ -87,11 +87,11 @@ struct Object_1417B0500
 struct Object_1417B0500_1
 {
     char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
+    unsigned char n08;                      // 0x08
     char _unk0x09[0x16F];
-    unsigned char n178;                 // 0x178
+    unsigned char n178;                     // 0x178
     char _unk0x179[0x13];
-    int n18C;                           // 0x18C
+    int n18C;                               // 0x18C
 };
 struct Object_1417B0500_2
 {
@@ -103,7 +103,7 @@ struct Object_1417B0500_3
 };
 struct Object_1417B0500_4
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
 };
 struct Object_1417B0500_5
 {
@@ -119,13 +119,13 @@ struct Object_1417B0500_7
     {
         struct
         {
-    __m128 n00;                         // 0x00
-    unsigned char n10;                  // 0x10
+    __m128 n00;                             // 0x00
+    unsigned char n10;                      // 0x10
     unsigned char _unk0x11;
     unsigned short _unk0x12;
     int _unk0x14;
     void* _unk0x18[3];
-    unsigned char n30;                  // 0x30
+    unsigned char n30;                      // 0x30
     unsigned char _unk0x31;
     unsigned short _unk0x32;
     int _unk0x34;
@@ -136,10 +136,10 @@ struct Object_1417B0500_7
 };
 struct Object_1417B0500_8
 {
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
-    int n10;                            // 0x10
-    unsigned char n14;                  // 0x14
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+    int n10;                                // 0x10
+    unsigned char n14;                      // 0x14
     unsigned char _unk0x15;
     unsigned short _unk0x16;
 };
@@ -152,20 +152,20 @@ struct Object_1417B0500_10
 };
 struct Object_1417B0500_11
 {
-    int n00;                            // 0x00
-    unsigned char n04;                  // 0x04
+    int n00;                                // 0x00
+    unsigned char n04;                      // 0x04
 };
 struct Object_1417B0500_12
 {
     char _unk0x00[0x4];
-    unsigned char n04;                  // 0x04
+    unsigned char n04;                      // 0x04
     char _unk0x05[0xC3];
-    unsigned char nC8;                  // 0xC8
+    unsigned char nC8;                      // 0xC8
 };
 struct Object_1417B0500_13
 {
     char _unk0x00[0xA8];
-    int nA8;                            // 0xA8
+    int nA8;                                // 0xA8
 };
 struct Object_1417B0500_14
 {
@@ -174,9 +174,9 @@ struct Object_1417B0500_14
 struct Object_1417B0500_16
 {
     char _unk0x00[0xC];
-    unsigned char n0C;                  // 0x0C
+    unsigned char n0C;                      // 0x0C
     char _unk0x0D[0xB];
-    unsigned char n18;                  // 0x18
+    unsigned char n18;                      // 0x18
 };
 struct Object_1417B0500_17
 {
@@ -185,9 +185,9 @@ struct Object_1417B0500_17
 struct Object_1417B0500_18
 {
     char _unk0x00[0xC];
-    unsigned char n0C;                  // 0x0C
+    unsigned char n0C;                      // 0x0C
     char _unk0x0D[0xF];
-    unsigned char n1C;                  // 0x1C
+    unsigned char n1C;                      // 0x1C
 };
 struct Object_1417B0500_19
 {
@@ -200,26 +200,26 @@ struct Object_1417B0500_20
 struct Object_1417B0500_22
 {
     char _unk0x00[0x4];
-    unsigned char n04;                  // 0x04
+    unsigned char n04;                      // 0x04
 };
 struct Object_1417B0500_23
 {
-    int n00;                            // 0x00
+    int n00;                                // 0x00
 };
 struct Object_1417B0500_24
 {
     char _unk0x00[0x94];
-    int n94;                            // 0x94
+    int n94;                                // 0x94
 };
 struct Object_1417B0500_25
 {
     char _unk0x00[0x10];
-    __m128 n10;                         // 0x10
+    __m128 n10;                             // 0x10
 };
 struct Object_1417B0500_26
 {
     char _unk0x00[0x30];
-    __m128 n30;                         // 0x30
+    __m128 n30;                             // 0x30
 };
 struct Object_1417B0500_27
 {
@@ -227,17 +227,17 @@ struct Object_1417B0500_27
 };
 struct Object_1417B0500_29
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
 };
 
 struct SharedRef_141066C60
 {
-    ~SharedRef_141066C60();   // 0x0000000141066C60
+    ~SharedRef_141066C60();                 // 0x0000000141066C60
     void* _unk0x00[1];
 };
 struct SharedRef_140679190
 {
-    ~SharedRef_140679190();   // 0x0000000140679190
+    ~SharedRef_140679190();                 // 0x0000000140679190
     void* _unk0x00[1];
 };
 extern __m128 g_0000000145FE0A50;   // 0x0000000145FE0A50
@@ -298,7 +298,7 @@ void* sub_00000001417BF730(void*, void*);   // 0x00000001417BF730
 void sub_00000001417BFF30(Object_1417BFF30*, void*, int, int);   // 0x00000001417BFF30
 void sub_0000000142A4BA50(Object_142A4BA50_1*, int, void*);   // 0x0000000142A4BA50
 void* sub_0000000142B9A9A0(void*, int, void*);   // 0x0000000142B9A9A0
-__m128 bcQuatA_FromMtx(Object_143799A90*);   // 0x0000000143799A90
+__m128 bcQuatA_FromMtx(bcMtx44*);   // 0x0000000143799A90
 
 namespace UnitDefinition { void* PlaceInstance(Object_1417B0500_1* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6, void* pArg7, void* pArg8, unsigned char nArg9); }
 bool sub_00000001415847B0(void*, void*, void*);   // 0x00000001415847B0
@@ -436,7 +436,7 @@ void* UnitDefinition::PlaceInstance(Object_1417B0500_1* pArg1, void* pArg2, void
             tLocal12.n00 = nLocal49;
             __m128 nLocal51 = sub_0000000141123AD0((Object_141123AD0_1*)pLocal50, (Object_141123AD0*)(&tLocal12));
             void* pLocal52 = pLocal48;
-            __m128 nLocal53 = bcQuatA_FromMtx((Object_143799A90*)sub_00000001406E8540((D2Record141374A40Strc*)pLocal43));
+            __m128 nLocal53 = bcQuatA_FromMtx((bcMtx44*)sub_00000001406E8540((D2Record141374A40Strc*)pLocal43));
             __m128 nLocal54 = nLocal53;
             __m128 nLocal55 = nLocal51;
             sub_00000001414DB120(pLocal52, (Object_1414DB120_1*)(&nLocal55), (Object_1414DB120*)(&nLocal54));

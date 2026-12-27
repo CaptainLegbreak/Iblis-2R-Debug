@@ -4,9 +4,9 @@ struct Object_14101D360;
 struct Object_14327DCC0;
 struct Object_14327DCC0_1;
 struct Object_1432E9940;
-struct Object_1432E9940_1;
+struct pmHeapDesc;
 struct Object_143362D60;
-struct Object_1433C1CF0;
+namespace pm_dx12 { struct Device; }
 struct Object_1433C1CF0_1;
 struct Target_143362DD0;
 struct Object_143359AF0;
@@ -19,34 +19,34 @@ struct Object_143359AF0_6;
 struct Object_143359AF0_7;
 struct Object_143359AF0
 {
-    void* p00;                          // 0x00
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    int n14;                            // 0x14
-    int n18;                            // 0x18
+    void* p00;                              // 0x00
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+    int n10;                                // 0x10
+    int n14;                                // 0x14
+    int n18;                                // 0x18
     char _unk0x1C[0x4];
-    void* p20;                          // 0x20
-    unsigned char n28;                  // 0x28
+    void* p20;                              // 0x20
+    unsigned char n28;                      // 0x28
     char _unk0x29[0x7];
 };
 struct Object_143359AF0_1
 {
-    unsigned char n00;                  // 0x00
-    unsigned char n01;                  // 0x01
+    unsigned char n00;                      // 0x00
+    unsigned char n01;                      // 0x01
     char _unk0x02[0x2];
-    unsigned int n04;                   // 0x04
-    void* p08;                          // 0x08
-    void* p10;                          // 0x10
+    unsigned int n04;                       // 0x04
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
 };
 struct Object_143359AF0_2
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x50];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
     char _unk0x70[0x260];
-    unsigned char n2D0;                 // 0x2D0
+    unsigned char n2D0;                     // 0x2D0
 };
 struct Object_143359AF0_3
 {
@@ -59,20 +59,20 @@ struct Object_143359AF0_4
 struct Object_143359AF0_5
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
-    unsigned char n18;                  // 0x18
+    void* p10;                              // 0x10
+    unsigned char n18;                      // 0x18
     char _unk0x19[0xF];
-    unsigned char n28;                  // 0x28
+    unsigned char n28;                      // 0x28
     char _unk0x29[0x3F];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
 };
 struct Object_143359AF0_6
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_143359AF0_7
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Interface_143359AF0
 {
@@ -112,7 +112,7 @@ extern char g_00000001481AB0F0[];   // 0x00000001481AB0F0
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs it takes any number of arguments after these
-void sub_00000001432E9940(Object_1432E9940*, Object_1432E9940_1*);   // 0x00000001432E9940
+void sub_00000001432E9940(Object_1432E9940*, pmHeapDesc*);   // 0x00000001432E9940
 void* sub_0000000143362D60(Object_143362D60*, void*, int);   // 0x0000000143362D60
 void sub_0000000143362DD0(void*, Target_143362DD0*, char const*);   // 0x0000000143362DD0
 void* sub_000000014336DB10(void*);   // 0x000000014336DB10
@@ -127,7 +127,7 @@ void* sub_00000001433867D0(void*, int);   // 0x00000001433867D0
 void sub_000000014338B7B0(void*, void*);   // 0x000000014338B7B0
 void sub_0000000143391900(void*);   // 0x0000000143391900
 void sub_000000014339FA40(void*, void*, void*, void*);   // 0x000000014339FA40
-void sub_00000001433C1CF0(Object_1433C1CF0*, Object_1433C1CF0_1*, void*);   // 0x00000001433C1CF0
+void sub_00000001433C1CF0(pm_dx12::Device*, Object_1433C1CF0_1*, void*);   // 0x00000001433C1CF0
 
 // 0x0000000143359AF0
 void* sub_0000000143359AF0(Object_143359AF0_2* pArg1, void* pArg2, Object_143359AF0_1* desc, Object_143359AF0_7* outHeap)
@@ -152,12 +152,12 @@ void* sub_0000000143359AF0(Object_143359AF0_2* pArg1, void* pArg2, Object_143359
     {
         sub_00000001433867D0(&heapDesc.n28, 64);
     }
-    sub_00000001433C1CF0((Object_1433C1CF0*)pArg1, (Object_1433C1CF0_1*)(&heapDesc), desc);
+    sub_00000001433C1CF0((pm_dx12::Device*)pArg1, (Object_1433C1CF0_1*)(&heapDesc), desc);
     Object_143359AF0_5* heap = (Object_143359AF0_5*)sub_000000014336E1D0(pArg1->p10);
     Object_143359AF0_3 guard;
     Object_143359AF0_4 tLocal4;
     sub_0000000143376D40(&guard, sub_0000000143378510(&tLocal4, pArg1, &heap));
-    sub_00000001432E9940((Object_1432E9940*)(&heap->n18), (Object_1432E9940_1*)desc);
+    sub_00000001432E9940((Object_1432E9940*)(&heap->n18), (pmHeapDesc*)desc);
     int hr = ((Interface_143359AF0*)pArg1->p68)->vf28(&heapDesc, g_00000001481AB0F0, sub_000000014336DB10(&heap->p10));
     if (hr < 0)
     {

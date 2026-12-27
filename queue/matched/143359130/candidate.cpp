@@ -5,11 +5,11 @@ struct Object_143359130;
 struct Object_143359130_1;
 struct Object_143359130_2;
 struct Object_143359130_3;
-struct Object_143359130_4;
-struct Object_143359130_4
+struct pmCpuFenceDesc;
+struct pmCpuFenceDesc
 {
-    void* p00;                              // 0x00
-    int n08;                                // 0x08
+    void* cmdQueue;                         // 0x00
+    int cmdQueueType;                       // 0x08
 };
 struct Object_143359130_3
 {
@@ -41,7 +41,7 @@ void sub_000000014337EB20(void*);   // 0x000000014337EB20
 void sub_0000000143391820(void*);   // 0x0000000143391820
 
 // 0x0000000143359130
-void* sub_0000000143359130(Object_143359130* pArg1, Object_14101D360* pArg2, Object_143359130_4* desc, void** outCpuFence)
+void* sub_0000000143359130(Object_143359130* pArg1, Object_14101D360* pArg2, pmCpuFenceDesc* desc, void** outCpuFence)
 {
     void* cpuFence = sub_000000014336DFD0(pArg1->p10);
     Object_143359130_1 guard;
@@ -49,16 +49,16 @@ void* sub_0000000143359130(Object_143359130* pArg1, Object_14101D360* pArg2, Obj
     sub_0000000143376B80(&guard, sub_0000000143378260(&tLocal3, pArg1, &cpuFence));
     Object_143359130_3 tLocal4 = {};
     unsigned char nLocal5;
-    switch (desc->n08)
+    switch (desc->cmdQueueType)
     {
     case 0:
-        sub_000000014336ADF0(&nLocal5, cpuFence, desc->p00);
+        sub_000000014336ADF0(&nLocal5, cpuFence, desc->cmdQueue);
         break;
     case 1:
-        sub_000000014336AE50(&nLocal5, cpuFence, desc->p00);
+        sub_000000014336AE50(&nLocal5, cpuFence, desc->cmdQueue);
         break;
     case 2:
-        sub_000000014336AEB0(&nLocal5, cpuFence, desc->p00);
+        sub_000000014336AEB0(&nLocal5, cpuFence, desc->cmdQueue);
     }
     *outCpuFence = cpuFence;
     sub_0000000143391820(&guard);

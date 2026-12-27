@@ -23,18 +23,18 @@ struct Object_14335E7B0_12;
 struct Object_14335E7B0_13;
 struct Object_14335E7B0
 {
-    void* p00;                          // 0x00
-    unsigned char n08;                  // 0x08
-    unsigned char n09;                  // 0x09
+    void* p00;                              // 0x00
+    unsigned char n08;                      // 0x08
+    unsigned char n09;                      // 0x09
     unsigned short _unk0x0A;
-    int n0C;                            // 0x0C
+    int n0C;                                // 0x0C
     int _unk0x10;
-    int n14;                            // 0x14
-    int n18;                            // 0x18
+    int n14;                                // 0x14
+    int n18;                                // 0x18
     unsigned char _unk0x1C;
-    unsigned char n1D;                  // 0x1D
+    unsigned char n1D;                      // 0x1D
     unsigned short _unk0x1E;
-    unsigned char n20;                  // 0x20
+    unsigned char n20;                      // 0x20
     unsigned char _unk0x21;
     unsigned short _unk0x22;
     int _unk0x24;
@@ -42,21 +42,21 @@ struct Object_14335E7B0
 struct Object_14335E7B0_2
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
-    unsigned char n18;                  // 0x18
+    void* p10;                              // 0x10
+    unsigned char n18;                      // 0x18
     char _unk0x19[0x4F];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
 };
 struct Object_14335E7B0_3
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x50];
-    Object_14335E7B0_12* p68;           // 0x68
+    Object_14335E7B0_12* p68;               // 0x68
     char _unk0x70[0x888];
-    unsigned char n8F8;                 // 0x8F8
+    unsigned char n8F8;                     // 0x8F8
     char _unk0x8F9[0x107];
-    unsigned char nA00;                 // 0xA00
+    unsigned char nA00;                     // 0xA00
 };
 struct Object_14335E7B0_4
 {
@@ -69,16 +69,16 @@ struct Object_14335E7B0_5
 struct Object_14335E7B0_6
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
+    void* p10;                              // 0x10
+    void* p18;                              // 0x18
     char _unk0x20[0x8];
-    unsigned char n28;                  // 0x28
+    unsigned char n28;                      // 0x28
     char _unk0x29[0xF];
-    unsigned char n38;                  // 0x38
+    unsigned char n38;                      // 0x38
     char _unk0x39[0x7];
-    unsigned char n40;                  // 0x40
+    unsigned char n40;                      // 0x40
     char _unk0x41[0x27];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
 };
 struct Object_14335E7B0_7
 {
@@ -86,36 +86,36 @@ struct Object_14335E7B0_7
 };
 struct Object_14335E7B0_8
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_14335E7B0_9
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    int n14;                            // 0x14
+    int Format;                             // 0x00
+    int ViewDimension;                      // 0x04
+    int Texture1D;                          // 0x08
+    int n0C;                                // 0x0C
+    int n10;                                // 0x10
+    int n14;                                // 0x14
     void* _unk0x18[2];
 };
 struct Object_14335E7B0_10
 {
     void* _unk0x00[1];
-    void* p08;                          // 0x08
+    void* p08;                              // 0x08
     void* _unk0x10[1];
 };
 struct Object_14335E7B0_11
 {
     char _unk0x00[0xC0];
-    void* pC0;                          // 0xC0
+    void* pC0;                              // 0xC0
 };
 struct Object_14335E7B0_12
 {
-    Object_14335E7B0_11* p00;           // 0x00
+    Object_14335E7B0_11* p00;               // 0x00
 };
 struct Object_14335E7B0_13
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Interface_14335E7B0
 {
@@ -183,36 +183,36 @@ void* pm_dx12::Device::CreateRWTextureView(Object_14335E7B0_3* pArg1, void* pArg
         return pArg2;
     }
     Object_14335E7B0_9 uavDesc = {};
-    uavDesc.n00 = sub_0000000143364990(desc.n09, desc.n1D);
+    uavDesc.Format = sub_0000000143364990(desc.n09, desc.n1D);
     switch ((int)desc.n08)
     {
     case 0:
-        uavDesc.n04 = 2;
-        uavDesc.n08 = desc.n0C;
+        uavDesc.ViewDimension = 2;
+        uavDesc.Texture1D = desc.n0C;
         break;
     case 1:
-        uavDesc.n04 = 3;
-        uavDesc.n08 = desc.n0C;
+        uavDesc.ViewDimension = 3;
+        uavDesc.Texture1D = desc.n0C;
         uavDesc.n0C = desc.n14;
         uavDesc.n10 = desc.n18;
         break;
     case 2:
-        uavDesc.n04 = 4;
-        uavDesc.n08 = desc.n0C;
+        uavDesc.ViewDimension = 4;
+        uavDesc.Texture1D = desc.n0C;
         uavDesc.n0C = desc.n1D;
         break;
     case 3:
     case 6:
     case 7:
-        uavDesc.n04 = 5;
-        uavDesc.n08 = desc.n0C;
+        uavDesc.ViewDimension = 5;
+        uavDesc.Texture1D = desc.n0C;
         uavDesc.n0C = desc.n14;
         uavDesc.n10 = desc.n18;
         uavDesc.n14 = desc.n1D;
         break;
     case 8:
-        uavDesc.n04 = 8;
-        uavDesc.n08 = desc.n0C;
+        uavDesc.ViewDimension = 8;
+        uavDesc.Texture1D = desc.n0C;
         uavDesc.n0C = desc.n14;
         uavDesc.n10 = -1;
         break;

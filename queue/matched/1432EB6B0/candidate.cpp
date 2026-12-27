@@ -6,7 +6,7 @@ struct Object_1432EB6B0;
 struct Object_1432EB6B0_1;
 struct Object_1432EB6B0_2;
 struct Object_1432EB6B0_3;
-struct Object_1432EB6B0_4;
+struct pmCreateDeviceObjects;
 struct Object_1432EB6B0_5;
 struct Object_1432EB6B0_6;
 struct Object_1432EB6B0_7;
@@ -22,9 +22,9 @@ struct Object_1432EB6B0_5
 {
     char _unk0x00[0x150];
 };
-struct Object_1432EB6B0_4
+struct pmCreateDeviceObjects
 {
-    Object_1432EB6B0_1* p00;                // 0x00
+    Object_1432EB6B0_1* device;             // 0x00
     Object_1432EB6B0_5* ap08[1];            // 0x08
     char _unk0x10[0x38];
     Object_1432EB6B0_6* ap48[1];            // 0x48
@@ -74,7 +74,7 @@ void sub_00000001433225D0(void*);   // 0x00000001433225D0
 void sub_000000014332D0C0(void*);   // 0x000000014332D0C0
 
 // 0x00000001432EB6B0
-void* sub_00000001432EB6B0(Object_1432EB6B0* pArg1, Object_14101D360* pArg2, Object_1432C47F0* gpu_, void* desc, Object_1432EB6B0_4* objects, void* deviceData)
+void* sub_00000001432EB6B0(Object_1432EB6B0* pArg1, Object_14101D360* pArg2, Object_1432C47F0* gpu_, void* desc, pmCreateDeviceObjects* objects, void* deviceData)
 {
     if (!pm_win32::Instance::IsCompatible(gpu_))
     {
@@ -95,7 +95,7 @@ void* sub_00000001432EB6B0(Object_1432EB6B0* pArg1, Object_14101D360* pArg2, Obj
         sub_00000001433225D0(&guard);
         return pArg2;
     }
-    objects->p00 = device;
+    objects->device = device;
     for (unsigned int nLocal7 = 0; nLocal7 < device->n2A8; ++nLocal7)
     {
         objects->ap08[(unsigned long long)nLocal7] = &device->p290[(unsigned long long)nLocal7];

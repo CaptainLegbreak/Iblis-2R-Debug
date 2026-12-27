@@ -1,12 +1,14 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct Object_143354B70;
-struct Object_143354B70_1;
-struct Object_143354B70_1
+namespace pm_dx12 { struct DescriptorMemoryStreamPage; }
+namespace pm_dx12 {
+struct DescriptorMemoryStreamPage
 {
     char _unk0x00[0x8];
-    void* p08;                              // 0x08
+    void* heapAllocator;                    // 0x08
 };
+}
 struct Object_143354B70
 {
     unsigned char n00;                      // 0x00
@@ -24,8 +26,8 @@ void sub_0000000143354B70(Object_143354B70* pArg1)
 {
     while (!sub_0000000143396A10(&pArg1->n00))
     {
-        Object_143354B70_1* page = (Object_143354B70_1*)sub_00000001433A1B30(&pArg1->n00);
+        pm_dx12::DescriptorMemoryStreamPage* page = (pm_dx12::DescriptorMemoryStreamPage*)sub_00000001433A1B30(&pArg1->n00);
         if (page)
-            sub_00000001433543A0(page->p08, page);
+            sub_00000001433543A0(page->heapAllocator, page);
     }
 }

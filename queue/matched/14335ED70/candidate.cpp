@@ -19,19 +19,19 @@ struct Object_14335ED70_5;
 struct Object_14335ED70
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x6D0];
-    unsigned char n6E8;                 // 0x6E8
+    unsigned char n6E8;                     // 0x6E8
 };
 struct Object_14335ED70_1
 {
     void* _unk0x00[2];
-    unsigned char n10;                  // 0x10
+    unsigned char n10;                      // 0x10
     unsigned char _unk0x11;
     unsigned short _unk0x12;
     int _unk0x14;
     void* _unk0x18[1];
-    unsigned char n20;                  // 0x20
+    unsigned char n20;                      // 0x20
     unsigned char _unk0x21;
     unsigned short _unk0x22;
     int _unk0x24;
@@ -40,22 +40,22 @@ struct Object_14335ED70_1
 struct Object_14335ED70_2
 {
     char _unk0x00[0x10];
-    unsigned char n10;                  // 0x10
+    unsigned char n10;                      // 0x10
     char _unk0x11[0xF];
-    unsigned char n20;                  // 0x20
+    unsigned char n20;                      // 0x20
 };
 struct Object_14335ED70_3
 {
     char _unk0x00[0x20];
-    unsigned char n20;                  // 0x20
+    unsigned char n20;                      // 0x20
 };
 struct Object_14335ED70_4
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_14335ED70_5
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360

@@ -23,21 +23,21 @@ struct Object_143359250_12;
 struct Object_143359250
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x50];
-    Object_143359250_11* p68;           // 0x68
+    Object_143359250_11* p68;               // 0x68
     char _unk0x70[0x780];
-    unsigned char n7F0;                 // 0x7F0
+    unsigned char n7F0;                     // 0x7F0
     char _unk0x7F1[0x20F];
-    unsigned char nA00;                 // 0xA00
+    unsigned char nA00;                     // 0xA00
     char _unk0xA01[0x127];
-    void* pB28;                         // 0xB28
+    void* pB28;                             // 0xB28
     char _unk0xB30[0x8];
-    void* pB38;                         // 0xB38
+    void* pB38;                             // 0xB38
     char _unk0xB40[0x8];
-    void* pB48;                         // 0xB48
+    void* pB48;                             // 0xB48
     char _unk0xB50[0x28];
-    void* pB78;                         // 0xB78
+    void* pB78;                             // 0xB78
 };
 struct Object_143359250_1
 {
@@ -50,23 +50,23 @@ struct Object_143359250_2
 struct Object_143359250_3
 {
     char _unk0x00[0x10];
-    Object_143359250_8* p10;            // 0x10
-    void* p18;                          // 0x18
+    Object_143359250_8* p10;                // 0x10
+    void* p18;                              // 0x18
     char _unk0x20[0x8];
-    unsigned char n28;                  // 0x28
+    unsigned char n28;                      // 0x28
     char _unk0x29[0xF];
-    unsigned int n38;                   // 0x38
+    unsigned int n38;                       // 0x38
     char _unk0x3C[0x4];
-    void* p40;                          // 0x40
-    unsigned int n48;                   // 0x48
+    void* p40;                              // 0x40
+    unsigned int n48;                       // 0x48
     char _unk0x4C[0x4];
-    void* p50;                          // 0x50
+    void* p50;                              // 0x50
 };
 struct Object_143359250_4
 {
-    unsigned int n00;                   // 0x00
+    unsigned int rangeCount;                // 0x00
     char _unk0x04[0x4];
-    void* p08;                          // 0x08
+    void* ranges;                           // 0x08
 };
 struct Object_143359250_5
 {
@@ -74,37 +74,37 @@ struct Object_143359250_5
 };
 struct Object_143359250_6
 {
-    E8 n00;                             // 0x00
+    E8 n00;                                 // 0x00
     char _unk0x01[0xB];
-    int n0C;                            // 0x0C
+    int n0C;                                // 0x0C
 };
 struct Object_143359250_7
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_143359250_8
 {
     char _unk0x00[0x100];
-    unsigned int n100;                  // 0x100
+    unsigned int n100;                      // 0x100
 };
 struct Object_143359250_9
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
     char _unk0x01[0xB];
-    unsigned int n0C;                   // 0x0C
+    unsigned int n0C;                       // 0x0C
 };
 struct Object_143359250_10
 {
     char _unk0x00[0xC0];
-    void* pC0;                          // 0xC0
+    void* pC0;                              // 0xC0
 };
 struct Object_143359250_11
 {
-    Object_143359250_10* p00;           // 0x00
+    Object_143359250_10* p00;               // 0x00
 };
 struct Object_143359250_12
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 
 void* sub_0000000140D9ADE0(void*, void*);   // 0x0000000140D9ADE0
@@ -130,15 +130,15 @@ void* pm_dx12::Device::CreateDescriptorTable(Object_143359250* pArg1, void* pArg
     Object_143359250_1 guard;
     Object_143359250_2 tLocal3;
     sub_0000000143376B00(&guard, sub_0000000143378090(&tLocal3, pArg1, &table));
-    table->n48 = desc->n00;
+    table->n48 = desc->rangeCount;
     table->p40 = sub_0000000140D9ADE0(pArg1->p10, (void*)(unsigned long long)table->n48);
     int generalCount = 0;
     int samplerCount = 0;
     int offset = 0;
     unsigned int nLocal7 = 0;
-    for (; nLocal7 < desc->n00; ++nLocal7)
+    for (; nLocal7 < desc->rangeCount; ++nLocal7)
     {
-        Object_143359250_6* pLocal8 = (Object_143359250_6*)((Object_143359250_5*)desc->p08 + nLocal7);
+        Object_143359250_6* pLocal8 = (Object_143359250_6*)((Object_143359250_5*)desc->ranges + nLocal7);
         table->n38 += pLocal8->n0C;
         ((int*)table->p40)[nLocal7] = offset;
         offset += pLocal8->n0C;
@@ -172,9 +172,9 @@ void* pm_dx12::Device::CreateDescriptorTable(Object_143359250* pArg1, void* pArg
             return pArg2;
         }
         unsigned int rangeIndex = 0;
-        for (; rangeIndex < desc->n00; ++rangeIndex)
+        for (; rangeIndex < desc->rangeCount; ++rangeIndex)
         {
-            Object_143359250_9* pLocal14 = (Object_143359250_9*)((Object_143359250_5*)desc->p08 + rangeIndex);
+            Object_143359250_9* pLocal14 = (Object_143359250_9*)((Object_143359250_5*)desc->ranges + rangeIndex);
             unsigned int descriptorSize = table->p10->n100;
             void* destDescriptor = (void*)((unsigned long long)(((int*)table->p40)[rangeIndex] * descriptorSize) + (long long)table->p18);
             switch ((int)pLocal14->n00)

@@ -8,7 +8,7 @@ struct Object_14101D360;
 struct Object_14327DCC0;
 struct Object_14327DCC0_1;
 struct Object_1432D39B0;
-struct Object_1432D3A50_2;
+namespace pm_dxgi { struct SwapChain; }
 struct Object_1432D3A50_4;
 struct Object_1432CEE00;
 struct Object_1432CEE00_1;
@@ -21,110 +21,110 @@ struct Object_1432CEE00_7;
 struct Object_1432CEE00_8;
 struct Object_1432CEE00
 {
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
-    unsigned char n20;                  // 0x20
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
+    void* p18;                              // 0x18
+    unsigned char n20;                      // 0x20
     char _unk0x21[0x7];
-    unsigned char n28;                  // 0x28
+    unsigned char n28;                      // 0x28
     char _unk0x29[0x7];
-    void* p30;                          // 0x30
-    unsigned char n38;                  // 0x38
-    unsigned char n39;                  // 0x39
+    void* p30;                              // 0x30
+    unsigned char n38;                      // 0x38
+    unsigned char n39;                      // 0x39
     char _unk0x3A[0x2];
-    int n3C;                            // 0x3C
-    unsigned char n40;                  // 0x40
+    int n3C;                                // 0x3C
+    unsigned char n40;                      // 0x40
     char _unk0x41[0xF];
-    int n50;                            // 0x50
-    unsigned char n54;                  // 0x54
+    int n50;                                // 0x50
+    unsigned char n54;                      // 0x54
 };
 struct Object_1432CEE00_1
 {
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
     char _unk0x10[0x8];
-    int n18;                            // 0x18
-    int n1C;                            // 0x1C
-    int n20;                            // 0x20
-    unsigned char n24;                  // 0x24
-    unsigned char n25;                  // 0x25
+    int n18;                                // 0x18
+    int n1C;                                // 0x1C
+    int n20;                                // 0x20
+    unsigned char n24;                      // 0x24
+    unsigned char n25;                      // 0x25
     char _unk0x26[0x2];
-    int n28;                            // 0x28
-    int n2C;                            // 0x2C
-    int n30;                            // 0x30
-    unsigned char n34;                  // 0x34
+    int n28;                                // 0x28
+    int n2C;                                // 0x2C
+    int n30;                                // 0x30
+    unsigned char n34;                      // 0x34
 };
 struct Object_1432CEE00_2
 {
-    void* p00;                          // 0x00
-    Object_1432CEE00_6* p08;            // 0x08
-    int n10;                            // 0x10
-    int n14;                            // 0x14
+    void* p00;                              // 0x00
+    Object_1432CEE00_6* p08;                // 0x08
+    int n10;                                // 0x10
+    int n14;                                // 0x14
 };
 struct Object_1432CEE00_3
 {
     char _unk0x00[0x48];
-    void* p48;                          // 0x48
-    void* p50;                          // 0x50
-    void* p58;                          // 0x58
+    void* p48;                              // 0x48
+    void* p50;                              // 0x50
+    void* p58;                              // 0x58
     char _unk0x60[0x18];
-    int n78;                            // 0x78
+    int n78;                                // 0x78
     char _unk0x7C[0x4];
-    unsigned char n80;                  // 0x80
+    unsigned char n80;                      // 0x80
     char _unk0x81[0x57];
-    unsigned char nD8;                  // 0xD8
-    unsigned char nD9;                  // 0xD9
+    unsigned char nD8;                      // 0xD8
+    unsigned char nD9;                      // 0xD9
 };
 struct Object_1432CEE00_4
 {
     char _unk0x00[0x10];
-    unsigned char n10;                  // 0x10
+    unsigned char n10;                      // 0x10
     char _unk0x11[0xF];
-    int n20;                            // 0x20
+    int n20;                                // 0x20
     char _unk0x24[0x8];
-    int n2C;                            // 0x2C
-    int n30;                            // 0x30
-    int n34;                            // 0x34
-    int n38;                            // 0x38
+    int n2C;                                // 0x2C
+    int n30;                                // 0x30
+    int n34;                                // 0x34
+    int n38;                                // 0x38
     char _unk0x3C[0x4];
-    void* p40;                          // 0x40
-    int n48;                            // 0x48
-    int n4C;                            // 0x4C
-    int n50;                            // 0x50
+    void* p40;                              // 0x40
+    int n48;                                // 0x48
+    int n4C;                                // 0x4C
+    int n50;                                // 0x50
     char _unk0x54[0xC];
-    int n60;                            // 0x60
-    int n64;                            // 0x64
-    int n68;                            // 0x68
-    int n6C;                            // 0x6C
-    int n70;                            // 0x70
-    int n74;                            // 0x74
-    int n78;                            // 0x78
-    int n7C;                            // 0x7C
-    int n80;                            // 0x80
-    int n84;                            // 0x84
-    int n88;                            // 0x88
-    int n8C;                            // 0x8C
+    int n60;                                // 0x60
+    int n64;                                // 0x64
+    int n68;                                // 0x68
+    int n6C;                                // 0x6C
+    int n70;                                // 0x70
+    int n74;                                // 0x74
+    int n78;                                // 0x78
+    int n7C;                                // 0x7C
+    int n80;                                // 0x80
+    int n84;                                // 0x84
+    int n88;                                // 0x88
+    int n8C;                                // 0x8C
 };
 struct Object_1432CEE00_5
 {
-    void* p00;                          // 0x00
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
+    void* p00;                              // 0x00
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+    int n10;                                // 0x10
     char _unk0x14[0x4];
 };
 struct Object_1432CEE00_6
 {
     char _unk0x00[0x18];
-    int n18;                            // 0x18
-    int n1C;                            // 0x1C
+    int n18;                                // 0x18
+    int n1C;                                // 0x1C
     char _unk0x20[0x8];
-    unsigned char n28;                  // 0x28
+    unsigned char n28;                      // 0x28
 };
 struct Object_1432CEE00_7
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_1432CEE00_8
 {
@@ -227,7 +227,7 @@ int sub_00000001430C3AB0(int, int);   // 0x00000001430C3AB0
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs it takes any number of arguments after these
 void sub_00000001432D39B0(void*, Object_1432D39B0*, unsigned char);   // 0x00000001432D39B0
-void sub_00000001432D3A50(void*, Object_1432D3A50_2*, Object_1432D3A50_4*);   // 0x00000001432D3A50
+void sub_00000001432D3A50(void*, pm_dxgi::SwapChain*, Object_1432D3A50_4*);   // 0x00000001432D3A50
 void* D2Value140ABE9B0Strc(void*, int);   // 0x00000001432D3CE0
 namespace pm_dxgi {
 int GetSwapChainFormat(unsigned char);   // 0x00000001432D3DC0
@@ -406,7 +406,7 @@ void* sub_00000001432CEE00(Object_1432CEE00_3* pArg1, void* pArg2, Object_1432CE
     }
     GetClientRect(swapChain->p08, &swapChain->n40);
     sub_00000001432D39B0(pArg1, (Object_1432D39B0*)swapChain, desc->n25);
-    sub_00000001432D3A50(pArg1, (Object_1432D3A50_2*)swapChain, (Object_1432D3A50_4*)(&swapChain->n54));
+    sub_00000001432D3A50(pArg1, (pm_dxgi::SwapChain*)swapChain, (Object_1432D3A50_4*)(&swapChain->n54));
     sub_000000014101D360((Object_14101D360*)pArg2, 0);
     return pArg2;
 }

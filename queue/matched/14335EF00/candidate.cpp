@@ -2,7 +2,7 @@
 
 struct Object_14101D360;
 struct Object_14335EF00;
-struct Object_14335EF00_1;
+struct pmShaderDesc;
 struct Object_14335EF00_2;
 struct Object_14335EF00_3;
 #pragma pack(push, 1)
@@ -25,12 +25,12 @@ struct Object_14335EF00_2
     char _unk0x18[0xB80];
     unsigned char nB98;                     // 0xB98
 };
-struct Object_14335EF00_1
+struct pmShaderDesc
 {
     char _unk0x00[0x1];
-    unsigned char n01;                      // 0x01
+    unsigned char shaderStage;              // 0x01
     char _unk0x02[0x6];
-    Object_14335EF00* p08;                  // 0x08
+    Object_14335EF00* code;                 // 0x08
 };
 struct Object_14335EF00
 {
@@ -59,12 +59,12 @@ void* ComputeRegisterRange(unsigned int, void**);   // 0x000000014338F640
 void sub_00000001433B8340(void*, void*);   // 0x00000001433B8340
 // iblis: differs the types here are placeholders, and the code is the same
 
-namespace pm_dx12 { namespace Device { void* CreateShader(Object_14335EF00_2* pArg1, Object_14101D360* pArg2, Object_14335EF00_1* desc, Object_14335EF00_3** pArg4, void* fnShaderDataRelease); } }
+namespace pm_dx12 { namespace Device { void* CreateShader(Object_14335EF00_2* pArg1, Object_14101D360* pArg2, pmShaderDesc* desc, Object_14335EF00_3** pArg4, void* fnShaderDataRelease); } }
 
 // 0x000000014335EF00
-void* pm_dx12::Device::CreateShader(Object_14335EF00_2* pArg1, Object_14101D360* pArg2, Object_14335EF00_1* desc, Object_14335EF00_3** pArg4, void* fnShaderDataRelease)
+void* pm_dx12::Device::CreateShader(Object_14335EF00_2* pArg1, Object_14101D360* pArg2, pmShaderDesc* desc, Object_14335EF00_3** pArg4, void* fnShaderDataRelease)
 {
-    Object_14335EF00* header = desc->p08;
+    Object_14335EF00* header = desc->code;
     if (header->n00 != 3)
     {
         void* pLocal2;
@@ -73,7 +73,7 @@ void* pm_dx12::Device::CreateShader(Object_14335EF00_2* pArg1, Object_14101D360*
         return pArg2;
     }
     Object_14335EF00_3* shader = (Object_14335EF00_3*)sub_000000014336E630(pArg1->p10);
-    shader->n10 = desc->n01;
+    shader->n10 = desc->shaderStage;
     void* pLocal5 = ComputeRegisterRange(1, (void**)(&header->n28));
     shader->ap14[0] = pLocal5;
     void* pLocal6 = ComputeRegisterRange(1, (void**)(&header->n08));

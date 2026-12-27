@@ -3,12 +3,14 @@
 struct Object_1432F4630;
 struct Object_1432F4630_1;
 struct Object_1432F4630_2;
-struct Object_1432F4630_3;
-struct Object_1432F4630_3
+namespace pm_dx11 { struct Device; }
+namespace pm_dx11 {
+struct Device
 {
     char _unk0x00[0x10];
     void* p10;                              // 0x10
 };
+}
 struct Object_1432F4630_2
 {
     virtual void Slot0();
@@ -32,7 +34,7 @@ struct Object_1432F4630
 void sub_0000000143300FD0(void*, void*);   // 0x0000000143300FD0
 
 // 0x00000001432F4630
-void sub_00000001432F4630(Object_1432F4630_3* pArg1, Object_1432F4630* renderTargetView_)
+void sub_00000001432F4630(pm_dx11::Device* pArg1, Object_1432F4630* renderTargetView_)
 {
     Object_1432F4630* renderTargetView = renderTargetView_;
     if (renderTargetView)

@@ -3,57 +3,57 @@
 struct Object_1432C6E40;
 struct Object_1432C6E40_1;
 struct Object_1432C6E40_2;
-struct Object_1432C6E40_3;
+struct MetaDataPage;
 struct Object_1432C6E40_4;
 struct Object_1432C6E40_5;
 struct Object_1432C6E40_6;
-struct Object_1432C6E40_7;
+struct MinorMemBlock;
 struct Object_1432C6E40
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_1432C6E40_1
 {
     char _unk0x00[0x30];
-    void* p30;                          // 0x30
+    void* p30;                              // 0x30
     char _unk0x38[0x10];
-    void* p48;                          // 0x48
+    void* p48;                              // 0x48
     char _unk0x50[0x50];
-    Object_1432C6E40_2* pA0;            // 0xA0
-    Object_1432C6E40_4* pA8;            // 0xA8
+    Object_1432C6E40_2* pA0;                // 0xA0
+    Object_1432C6E40_4* pA8;                // 0xA8
 };
 struct Object_1432C6E40_2
 {
     char _unk0x00[0x4000];
-    unsigned char n4000;                // 0x4000
+    unsigned char n4000;                    // 0x4000
 };
-struct Object_1432C6E40_3
+struct MetaDataPage
 {
-    void* p00;                          // 0x00
+    void* next;                             // 0x00
 };
 struct Object_1432C6E40_4
 {
     char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
+    unsigned char n08;                      // 0x08
     char _unk0x09[0x3F];
-    unsigned char n48;                  // 0x48
+    unsigned char n48;                      // 0x48
 };
 struct Object_1432C6E40_5
 {
     char _unk0x00[0x20];
-    void* p20;                          // 0x20
+    void* p20;                              // 0x20
     char _unk0x28[0x20];
 };
 struct Object_1432C6E40_6
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
-struct Object_1432C6E40_7
+struct MinorMemBlock
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* dataPtr;                          // 0x10
     char _unk0x18[0x8];
-    void* p20;                          // 0x20
+    void* next;                             // 0x20
 };
 struct Interface_1432C6E40
 {
@@ -65,14 +65,14 @@ struct Interface_1432C6E40
 // 0x00000001432C6E40
 void* sub_00000001432C6E40(Object_1432C6E40_1* pArg1, Object_1432C6E40* firstFreeBlock, Object_1432C6E40_6* lastFreeBlock, void* dataPtr)
 {
-    Object_1432C6E40_7* block = (Object_1432C6E40_7*)firstFreeBlock->p00;
+    MinorMemBlock* block = (MinorMemBlock*)firstFreeBlock->p00;
     if (!block)
     {
-        Object_1432C6E40_3* newPage = (Object_1432C6E40_3*)((Interface_1432C6E40*)pArg1->p30)->vf1(0x4000, 16);
+        MetaDataPage* newPage = (MetaDataPage*)((Interface_1432C6E40*)pArg1->p30)->vf1(0x4000, 16);
         pArg1->pA0 = (Object_1432C6E40_2*)(&pArg1->pA0->n4000);
-        block = (Object_1432C6E40_7*)(&((void**)newPage)[1]);
+        block = (MinorMemBlock*)(&((void**)newPage)[1]);
         firstFreeBlock->p00 = block;
-        newPage->p00 = pArg1->p48;
+        newPage->next = pArg1->p48;
         pArg1->p48 = newPage;
         pArg1->pA8 = (Object_1432C6E40_4*)(&pArg1->pA8->n08);
         ((Object_1432C6E40_5*)block)[226].p20 = 0;
@@ -83,9 +83,9 @@ void* sub_00000001432C6E40(Object_1432C6E40_1* pArg1, Object_1432C6E40* firstFre
             ((Object_1432C6E40_5*)block)[i - 1].p20 = &((Object_1432C6E40_5*)block)[i];
         }
     }
-    block->p10 = dataPtr;
-    firstFreeBlock->p00 = block->p20;
-    if (!block->p20)
+    block->dataPtr = dataPtr;
+    firstFreeBlock->p00 = block->next;
+    if (!block->next)
     {
         lastFreeBlock->p00 = 0;
     }

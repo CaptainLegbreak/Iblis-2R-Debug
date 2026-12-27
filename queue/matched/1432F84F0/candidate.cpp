@@ -3,12 +3,14 @@
 struct Object_1432F84F0;
 struct Object_1432F84F0_1;
 struct Object_1432F84F0_2;
-struct Object_1432F84F0_3;
-struct Object_1432F84F0_3
+namespace pm_dx11 { struct Device; }
+namespace pm_dx11 {
+struct Device
 {
     char _unk0x00[0x10];
     void* p10;                              // 0x10
 };
+}
 struct Object_1432F84F0_2
 {
     virtual void Slot0();
@@ -34,7 +36,7 @@ void* sub_0000000143350030(void*);   // 0x0000000143350030
 void* sub_0000000143350970(void*);   // 0x0000000143350970
 
 // 0x00000001432F84F0
-void sub_00000001432F84F0(Object_1432F84F0_3* pArg1, Object_1432F84F0* queryPool_)
+void sub_00000001432F84F0(pm_dx11::Device* pArg1, Object_1432F84F0* queryPool_)
 {
     Object_1432F84F0* queryPool = queryPool_;
     if (queryPool)

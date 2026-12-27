@@ -21,15 +21,15 @@ struct Object_14335F8E0_4;
 struct Object_14335F8E0_5;
 struct Object_14335F8E0_6;
 struct Object_14335F8E0_7;
-struct Object_14335F8E0_8;
-struct Object_14335F8E0_9;
+struct pmMemoryAddress;
+struct D3D12_CLEAR_VALUE;
 struct Object_14335F8E0_10;
 struct Object_14335F8E0_11;
 struct Object_14335F8E0_12;
 struct Object_14335F8E0
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
 };
 struct Object_14335F8E0_1
 {
@@ -42,10 +42,10 @@ struct Object_14335F8E0_2
 struct Object_14335F8E0_3
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
-    unsigned char n18;                  // 0x18
+    void* p10;                              // 0x10
+    unsigned char n18;                      // 0x18
     char _unk0x19[0x4F];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
 };
 struct Object_14335F8E0_4
 {
@@ -58,42 +58,42 @@ struct Object_14335F8E0_5
 };
 struct Object_14335F8E0_6
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_14335F8E0_7
 {
     char _unk0x00[0x4];
-    int n04;                            // 0x04
-    unsigned char n08;                  // 0x08
+    int n04;                                // 0x04
+    unsigned char n08;                      // 0x08
     char _unk0x09[0x23];
-    float f2C;                          // 0x2C
-    unsigned char n30;                  // 0x30
+    float f2C;                              // 0x2C
+    unsigned char n30;                      // 0x30
     char _unk0x31[0xF];
-    void* p40;                          // 0x40
+    void* p40;                              // 0x40
 };
-struct Object_14335F8E0_8
+struct pmMemoryAddress
 {
-    void* p00;                          // 0x00
+    void* heap;                             // 0x00
 };
-struct Object_14335F8E0_9
+struct D3D12_CLEAR_VALUE
 {
-    int n00;                            // 0x00
-    float f04;                          // 0x04
-    unsigned char n08;                  // 0x08
+    int Format;                             // 0x00
+    float f04;                              // 0x04
+    unsigned char n08;                      // 0x08
     char _unk0x09[0xF];
 };
 struct Object_14335F8E0_10
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_14335F8E0_11
 {
     char _unk0x00[0x28];
-    unsigned char n28;                  // 0x28
+    unsigned char n28;                      // 0x28
 };
 struct Object_14335F8E0_12
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
@@ -123,7 +123,7 @@ int sub_00000001433C7FD0(unsigned char);   // 0x00000001433C7FD0
 extern int g_00000001481A4510[];   // 0x00000001481A4510
 
 // 0x000000014335F8E0
-void* sub_000000014335F8E0(Object_14335F8E0* pArg1, Object_14335F8E0_6* pArg2, Object_14335F8E0_8* address, Object_14335F8E0_7* desc, unsigned char initialState, Object_14335F8E0_12* outTexture)
+void* sub_000000014335F8E0(Object_14335F8E0* pArg1, Object_14335F8E0_6* pArg2, pmMemoryAddress* address, Object_14335F8E0_7* desc, unsigned char initialState, Object_14335F8E0_12* outTexture)
 {
     Object_14335F8E0_3* texture = (Object_14335F8E0_3*)sub_000000014336E730(pArg1->p10);
     Object_14335F8E0_1 guard;
@@ -143,13 +143,13 @@ void* sub_000000014335F8E0(Object_14335F8E0* pArg1, Object_14335F8E0_6* pArg2, O
     }
     sub_00000001433C2E20(pArg1, (Object_1433C2E20_1*)texture, (Object_1433C2E20*)(&textureLayout));
     int d3dInitialState = sub_0000000143364E40(desc->n08, initialState);
-    Object_14335F8E0_11* heap = (Object_14335F8E0_11*)address->p00;
+    Object_14335F8E0_11* heap = (Object_14335F8E0_11*)address->heap;
     void* pClearValue = 0;
     if (sub_00000001430C3A80(sub_00000001430C3AB0(desc->n04, 4)))
     {
-        Object_14335F8E0_9 clearValue;
+        D3D12_CLEAR_VALUE clearValue;
         pClearValue = &clearValue;
-        clearValue.n00 = g_00000001481A4510[(unsigned int)desc->n08];
+        clearValue.Format = g_00000001481A4510[(unsigned int)desc->n08];
         if (sub_00000001432B1720(pmGetFormatTypeFlags(sub_00000001433C7FD0(desc->n08), 32)))
         {
             clearValue.f04 = desc->f2C;

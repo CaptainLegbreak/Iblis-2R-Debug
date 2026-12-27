@@ -19,15 +19,15 @@ struct Object_1432F3A40_5;
 struct Object_1432F3A40_6;
 struct Object_1432F3A40_7;
 struct Object_1432F3A40_8;
-struct Object_1432F3A40_9;
-struct Object_1432F3A40_10;
+namespace pm_dx11 { struct VertexBufferFormat; }
+struct pmVertexBufferFormatDesc;
 struct Object_1432F3A40_11;
 struct Object_1432F3A40_12;
 struct Object_1432F3A40_13;
 struct Object_1432F3A40
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
 };
 struct Object_1432F3A40_1
 {
@@ -36,9 +36,9 @@ struct Object_1432F3A40_1
 struct Object_1432F3A40_2
 {
     char _unk0x00[0x8];
-    unsigned int n08;                   // 0x08
+    unsigned int n08;                       // 0x08
     char _unk0x0C[0x4];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
 };
 struct Object_1432F3A40_3
 {
@@ -47,7 +47,7 @@ struct Object_1432F3A40_3
 struct Object_1432F3A40_4
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
 };
 struct Object_1432F3A40_5
 {
@@ -55,7 +55,7 @@ struct Object_1432F3A40_5
 };
 struct Object_1432F3A40_6
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_1432F3A40_7
 {
@@ -65,30 +65,32 @@ struct Object_1432F3A40_8
 {
     long long _unk0x00[2];
 };
-struct Object_1432F3A40_9
+namespace pm_dx11 {
+struct VertexBufferFormat
 {
     char _unk0x00[0x10];
-    Object_1432F3A40_10* p10;           // 0x10
+    pmVertexBufferFormatDesc* desc;         // 0x10
 };
-struct Object_1432F3A40_10
+}
+struct pmVertexBufferFormatDesc
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* attributes;                       // 0x10
 };
 struct Object_1432F3A40_11
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
 };
 struct Object_1432F3A40_12
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x8];
 };
 struct Object_1432F3A40_13
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
@@ -132,13 +134,13 @@ void* sub_00000001432F3A40(Object_1432F3A40* pArg1, void* pArg2, Object_1432F3A4
         }
     }
     sub_000000014332E790((Object_14332E790*)(&allocator));
-    Object_1432F3A40_9* vbf = (Object_1432F3A40_9*)sub_0000000143303970(&allocator, vbfOffset);
+    pm_dx11::VertexBufferFormat* vbf = (pm_dx11::VertexBufferFormat*)sub_0000000143303970(&allocator, vbfOffset);
     Object_1432F3A40_8 tLocal11;
     Object_1432F3A40_7 guard;
     sub_000000014331B2E0(&guard, sub_000000014331D1C0(&tLocal11, pArg1, &vbf));
     void* attributes = sub_0000000143300A20((Object_14334D610*)(&allocator), attributesOffset, (Object_143300A20_1*)desc->p10, (unsigned long long)desc->n08);
-    vbf->p10 = (Object_1432F3A40_10*)sub_00000001433009B0(&allocator, descOffset, desc);
-    vbf->p10->p10 = attributes;
+    vbf->desc = (pmVertexBufferFormatDesc*)sub_00000001433009B0(&allocator, descOffset, desc);
+    vbf->desc->attributes = attributes;
     unsigned int nLocal13 = 0;
     for (; nLocal13 < desc->n08; ++nLocal13)
     {

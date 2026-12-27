@@ -2,7 +2,7 @@
 
 struct Object_143354840;
 struct Object_143354840_1;
-struct Object_1433A2AD0;
+namespace pm_dx12 { struct DescriptorMemoryStreamPage; }
 struct Object_1433A2AD0_1;
 struct Object_143354840_1
 {
@@ -15,13 +15,15 @@ struct Object_143354840
     void* p00;                              // 0x00
     unsigned char n08;                      // 0x08
     char _unk0x09[0x7];
-    Object_1433A2AD0* p10;                  // 0x10
+    pm_dx12::DescriptorMemoryStreamPage* p10; // 0x10
 };
 
 void sub_0000000143354BD0(void*, void*);   // 0x0000000143354BD0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000143396A60(void*);   // 0x0000000143396A60
 void* sub_00000001433A1BC0(void*);   // 0x00000001433A1BC0
-void sub_00000001433A2AD0(Object_1433A2AD0_1*, Object_1433A2AD0*);   // 0x00000001433A2AD0
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_00000001433A2AD0(Object_1433A2AD0_1*, pm_dx12::DescriptorMemoryStreamPage*);   // 0x00000001433A2AD0
 
 // 0x0000000143354840
 void sub_0000000143354840(Object_143354840* pArg1, void* pArg2, void* pArg3)

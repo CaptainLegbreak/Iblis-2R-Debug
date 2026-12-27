@@ -194,344 +194,344 @@ struct Object_14332EF70_49
 };
 struct Object_14332EF70_52
 {
-    long long n00;                      // 0x00
+    long long n00;                          // 0x00
     char _unk0x08[0x8];
 };
 struct Object_14332EF70
 {
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
-    void* p20;                          // 0x20
-    void* p28;                          // 0x28
-    void* p30;                          // 0x30
-    void* p38;                          // 0x38
-    void* p40;                          // 0x40
-    void* p48;                          // 0x48
-    int n50;                            // 0x50
-    int n54;                            // 0x54
-    unsigned char n58;                  // 0x58
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
+    void* p18;                              // 0x18
+    void* p20;                              // 0x20
+    void* p28;                              // 0x28
+    void* p30;                              // 0x30
+    void* p38;                              // 0x38
+    void* p40;                              // 0x40
+    void* p48;                              // 0x48
+    int n50;                                // 0x50
+    int n54;                                // 0x54
+    unsigned char n58;                      // 0x58
     char _unk0x59[0xF];
-    float f68;                          // 0x68
-    float f6C;                          // 0x6C
-    unsigned char n70;                  // 0x70
+    float f68;                              // 0x68
+    float f6C;                              // 0x6C
+    unsigned char n70;                      // 0x70
     char _unk0x71[0x3];
-    unsigned int n74;                   // 0x74
+    unsigned int n74;                       // 0x74
     Object_14332EF70_49 a78[8];
-    unsigned char n1F8;                 // 0x1F8
+    unsigned char n1F8;                     // 0x1F8
     char _unk0x1F9[0x3F];
     Object_14332EF70_52 a238[8];
-    void* p2B8;                         // 0x2B8
+    void* p2B8;                             // 0x2B8
     char _unk0x2C0[0x8];
-    unsigned char n2C8;                 // 0x2C8
+    unsigned char n2C8;                     // 0x2C8
     char _unk0x2C9[0x247];
-    unsigned char n510;                 // 0x510
+    unsigned char n510;                     // 0x510
     char _unk0x511[0x247];
-    unsigned char n758;                 // 0x758
+    unsigned char n758;                     // 0x758
     char _unk0x759[0x247];
-    unsigned char n9A0;                 // 0x9A0
+    unsigned char n9A0;                     // 0x9A0
     char _unk0x9A1[0x247];
-    unsigned char nBE8;                 // 0xBE8
+    unsigned char nBE8;                     // 0xBE8
     char _unk0xBE9[0x247];
-    unsigned char nE30;                 // 0xE30
+    unsigned char nE30;                     // 0xE30
     char _unk0xE31[0x247];
-    unsigned char n1078;                // 0x1078
+    unsigned char n1078;                    // 0x1078
     char _unk0x1079[0x2027];
-    unsigned char n30A0;                // 0x30A0
+    unsigned char n30A0;                    // 0x30A0
     char _unk0x30A1[0x2027];
-    unsigned char n50C8;                // 0x50C8
+    unsigned char n50C8;                    // 0x50C8
     char _unk0x50C9[0x2027];
-    unsigned char n70F0;                // 0x70F0
+    unsigned char n70F0;                    // 0x70F0
     char _unk0x70F1[0x2027];
-    unsigned char n9118;                // 0x9118
+    unsigned char n9118;                    // 0x9118
     char _unk0x9119[0x2027];
-    unsigned char nB140;                // 0xB140
+    unsigned char nB140;                    // 0xB140
     char _unk0xB141[0x2027];
-    unsigned char nD168;                // 0xD168
+    unsigned char nD168;                    // 0xD168
     char _unk0xD169[0x1027];
-    unsigned char nE190;                // 0xE190
+    unsigned char nE190;                    // 0xE190
     char _unk0xE191[0x1027];
-    unsigned char nF1B8;                // 0xF1B8
+    unsigned char nF1B8;                    // 0xF1B8
     char _unk0xF1B9[0x57];
-    unsigned char nF210;                // 0xF210
+    unsigned char nF210;                    // 0xF210
     char _unk0xF211[0x17];
-    void* pF228;                        // 0xF228
+    void* pF228;                            // 0xF228
     char _unk0xF230[0x8];
-    void* pF238;                        // 0xF238
-    void* pF240;                        // 0xF240
+    void* pF238;                            // 0xF238
+    void* pF240;                            // 0xF240
     char _unk0xF248[0x8];
-    void* pF250;                        // 0xF250
+    void* pF250;                            // 0xF250
     char _unk0xF258[0x8];
-    void* pF260;                        // 0xF260
+    void* pF260;                            // 0xF260
     char _unk0xF268[0x8];
-    void* pF270;                        // 0xF270
+    void* pF270;                            // 0xF270
     char _unk0xF278[0x8];
-    unsigned char nF280;                // 0xF280
+    unsigned char nF280;                    // 0xF280
     char _unk0xF281[0x1F];
 };
 struct Object_14332EF70_1
 {
     char _unk0x00[0x1B0];
-    unsigned int n1B0;                  // 0x1B0
+    unsigned int n1B0;                      // 0x1B0
 };
 struct Object_14332EF70_2
 {
     char _unk0x00[0x20];
-    void* p20;                          // 0x20
-    void* p28;                          // 0x28
-    void* p30;                          // 0x30
+    void* p20;                              // 0x20
+    void* p28;                              // 0x28
+    void* p30;                              // 0x30
     char _unk0x38[0x30];
-    Object_14332EF70_4* p68;            // 0x68
-    void* p70;                          // 0x70
+    Object_14332EF70_4* p68;                // 0x68
+    void* p70;                              // 0x70
     char _unk0x78[0x50];
-    void* pC8;                          // 0xC8
-    unsigned char nD0;                  // 0xD0
+    void* pC8;                              // 0xC8
+    unsigned char nD0;                      // 0xD0
     char _unk0xD1[0x17];
-    unsigned char nE8;                  // 0xE8
+    unsigned char nE8;                      // 0xE8
     char _unk0xE9[0x17];
-    unsigned char n100;                 // 0x100
+    unsigned char n100;                     // 0x100
     char _unk0x101[0x17];
-    unsigned char n118;                 // 0x118
+    unsigned char n118;                     // 0x118
     char _unk0x119[0x17];
-    unsigned char n130;                 // 0x130
+    unsigned char n130;                     // 0x130
 };
 struct Object_14332EF70_3
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
+    int n00;                                // 0x00
+    int n04;                                // 0x04
 };
 struct Object_14332EF70_4
 {
     char _unk0x00[0x58];
-    void* p58;                          // 0x58
+    void* p58;                              // 0x58
     char _unk0x60[0x38];
-    void* p98;                          // 0x98
+    void* p98;                              // 0x98
     char _unk0xA0[0x230];
-    unsigned char n2D0;                 // 0x2D0
+    unsigned char n2D0;                     // 0x2D0
     char _unk0x2D1[0x207];
-    unsigned char n4D8;                 // 0x4D8
+    unsigned char n4D8;                     // 0x4D8
 };
 struct Object_14332EF70_5
 {
     char _unk0x00[0x10];
-    Object_14332EF70_127* p10;          // 0x10
-    Object_14332EF70_7* p18;            // 0x18
-    unsigned int n20;                   // 0x20
-    unsigned int n24;                   // 0x24
-    unsigned int n28;                   // 0x28
+    Object_14332EF70_127* p10;              // 0x10
+    Object_14332EF70_7* p18;                // 0x18
+    unsigned int n20;                       // 0x20
+    unsigned int n24;                       // 0x24
+    unsigned int n28;                       // 0x28
     char _unk0x2C[0x4];
 };
 struct Object_14332EF70_7
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
-    unsigned char n18;                  // 0x18
+    void* p10;                              // 0x10
+    unsigned char n18;                      // 0x18
     char _unk0x19[0x7];
-    void* p20;                          // 0x20
+    void* p20;                              // 0x20
 };
 struct Object_14332EF70_8
 {
-    unsigned int n00;                   // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
+    unsigned int n00;                       // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+    int n10;                                // 0x10
     char _unk0x14[0x4];
 };
 struct Object_14332EF70_9
 {
-    unsigned int n00;                   // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    int n14;                            // 0x14
+    unsigned int n00;                       // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+    int n10;                                // 0x10
+    int n14;                                // 0x14
 };
 struct Object_14332EF70_10
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
     void* _unk0x08[1];
 };
 struct Object_14332EF70_11
 {
-    unsigned int n00;                   // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    int n14;                            // 0x14
+    unsigned int n00;                       // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+    int n10;                                // 0x10
+    int n14;                                // 0x14
 };
 struct alignas(8) Object_14332EF70_12
 {
     char _unk0x00[0x10];
-    Object_14332EF70_14* p10;           // 0x10
-    Object_14332EF70_17* p18;           // 0x18
-    int n20;                            // 0x20
-    int n24;                            // 0x24
-    int n28;                            // 0x28
-    int n2C;                            // 0x2C
-    int n30;                            // 0x30
-    int n34;                            // 0x34
-    int n38;                            // 0x38
-    int n3C;                            // 0x3C
-    int n40;                            // 0x40
-    int n44;                            // 0x44
-    unsigned char n48;                  // 0x48
+    Object_14332EF70_14* p10;               // 0x10
+    Object_14332EF70_17* p18;               // 0x18
+    int n20;                                // 0x20
+    int n24;                                // 0x24
+    int n28;                                // 0x28
+    int n2C;                                // 0x2C
+    int n30;                                // 0x30
+    int n34;                                // 0x34
+    int n38;                                // 0x38
+    int n3C;                                // 0x3C
+    int n40;                                // 0x40
+    int n44;                                // 0x44
+    unsigned char n48;                      // 0x48
     char _unk0x49[0xF];
 };
 struct Object_14332EF70_14
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
-    unsigned char n18;                  // 0x18
+    void* p10;                              // 0x10
+    unsigned char n18;                      // 0x18
 };
 struct Object_14332EF70_15
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    unsigned int n08;                   // 0x08
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    unsigned int n08;                       // 0x08
 };
 struct Object_14332EF70_17
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
-    unsigned char n18;                  // 0x18
+    void* p10;                              // 0x10
+    unsigned char n18;                      // 0x18
 };
 struct Object_14332EF70_18
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    int n14;                            // 0x14
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+    int n10;                                // 0x10
+    int n14;                                // 0x14
 };
 struct alignas(8) Object_14332EF70_19
 {
     char _unk0x00[0x10];
-    Object_14332EF70_23* p10;           // 0x10
-    Object_14332EF70_21* p18;           // 0x18
-    unsigned int n20;                   // 0x20
-    unsigned int n24;                   // 0x24
-    int n28;                            // 0x28
-    int n2C;                            // 0x2C
-    int n30;                            // 0x30
-    int n34;                            // 0x34
-    int n38;                            // 0x38
-    unsigned char n3C;                  // 0x3C
+    Object_14332EF70_23* p10;               // 0x10
+    Object_14332EF70_21* p18;               // 0x18
+    unsigned int n20;                       // 0x20
+    unsigned int n24;                       // 0x24
+    int n28;                                // 0x28
+    int n2C;                                // 0x2C
+    int n30;                                // 0x30
+    int n34;                                // 0x34
+    int n38;                                // 0x38
+    unsigned char n3C;                      // 0x3C
     char _unk0x3D[0xB];
 };
 struct Object_14332EF70_21
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
-    unsigned char n18;                  // 0x18
+    void* p10;                              // 0x10
+    unsigned char n18;                      // 0x18
 };
 struct Object_14332EF70_23
 {
     char _unk0x00[0x20];
-    void* p20;                          // 0x20
+    void* p20;                              // 0x20
 };
 struct Object_14332EF70_24
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    int n14;                            // 0x14
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+    int n10;                                // 0x10
+    int n14;                                // 0x14
 };
 struct Object_14332EF70_26
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
-    unsigned char n18;                  // 0x18
+    void* p10;                              // 0x10
+    unsigned char n18;                      // 0x18
 };
 struct Object_14332EF70_28
 {
     char _unk0x00[0x18];
-    unsigned char n18;                  // 0x18
+    unsigned char n18;                      // 0x18
     char _unk0x19[0x7];
-    void* p20;                          // 0x20
+    void* p20;                              // 0x20
 };
 struct Object_14332EF70_29
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    int n14;                            // 0x14
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+    int n10;                                // 0x10
+    int n14;                                // 0x14
 };
 struct Object_14332EF70_30
 {
-    void* p00;                          // 0x00
-    unsigned int n08;                   // 0x08
-    unsigned int n0C;                   // 0x0C
+    void* p00;                              // 0x00
+    unsigned int n08;                       // 0x08
+    unsigned int n0C;                       // 0x0C
 };
 struct Object_14332EF70_31
 {
     char _unk0x00[0x10];
-    Object_14332EF70_34* p10;           // 0x10
-    Object_14332EF70_33* p18;           // 0x18
+    Object_14332EF70_34* p10;               // 0x10
+    Object_14332EF70_33* p18;               // 0x18
 };
 struct Object_14332EF70_33
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
 };
 struct Object_14332EF70_34
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
 };
 struct Object_14332EF70_36
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
 };
 struct Object_14332EF70_37
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
 };
 struct Object_14332EF70_38
 {
     char _unk0x00[0x10];
-    double f10;                         // 0x10
-    float f18;                          // 0x18
-    float f1C;                          // 0x1C
-    double f20;                         // 0x20
+    double f10;                             // 0x10
+    float f18;                              // 0x18
+    float f1C;                              // 0x1C
+    double f20;                             // 0x20
 };
 struct Object_14332EF70_44
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x20];
-    unsigned char n38;                  // 0x38
+    unsigned char n38;                      // 0x38
     char _unk0x39[0x3];
-    int n3C;                            // 0x3C
+    int n3C;                                // 0x3C
 };
 struct Object_14332EF70_45
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x24];
-    int n3C;                            // 0x3C
+    int n3C;                                // 0x3C
 };
 struct Object_14332EF70_47
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
     char _unk0x01[0x2F];
 };
 struct Object_14332EF70_48
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
     char _unk0x08[0x8];
-    E8 n10;                             // 0x10
+    E8 n10;                                 // 0x10
     char _unk0x11[0xF];
-    unsigned char n20;                  // 0x20
+    unsigned char n20;                      // 0x20
 };
 struct Object_14332EF70_50
 {
@@ -540,19 +540,19 @@ struct Object_14332EF70_50
 struct Object_14332EF70_51
 {
     char _unk0x00[0x18];
-    void* p18;                          // 0x18
+    void* p18;                              // 0x18
 };
 struct Object_14332EF70_53
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
     char _unk0x08[0x8];
-    E8 n10;                             // 0x10
+    E8 n10;                                 // 0x10
     char _unk0x11[0xF];
-    float f20;                          // 0x20
+    float f20;                              // 0x20
     char _unk0x24[0x4];
-    E8 n28;                             // 0x28
+    E8 n28;                                 // 0x28
     char _unk0x29[0xF];
-    unsigned char n38;                  // 0x38
+    unsigned char n38;                      // 0x38
 };
 struct Object_14332EF70_54
 {
@@ -561,100 +561,100 @@ struct Object_14332EF70_54
 struct Object_14332EF70_55
 {
     char _unk0x00[0x28];
-    void* p28;                          // 0x28
+    void* p28;                              // 0x28
 };
 struct Object_14332EF70_56
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
     char _unk0x08[0x9];
-    E8 n11;                             // 0x11
+    E8 n11;                                 // 0x11
     char _unk0x12[0x6];
-    void* p18;                          // 0x18
+    void* p18;                              // 0x18
 };
 struct Object_14332EF70_57
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
+    void* p10;                              // 0x10
+    void* p18;                              // 0x18
     char _unk0x20[0x1C];
-    int n3C;                            // 0x3C
+    int n3C;                                // 0x3C
 };
 struct Object_14332EF70_58
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x20];
-    unsigned char n38;                  // 0x38
+    unsigned char n38;                      // 0x38
     char _unk0x39[0x3];
-    int n3C;                            // 0x3C
+    int n3C;                                // 0x3C
 };
 struct Object_14332EF70_59
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
     char _unk0x08[0x9];
-    E8 n11;                             // 0x11
+    E8 n11;                                 // 0x11
     char _unk0x12[0x6];
-    void* p18;                          // 0x18
+    void* p18;                              // 0x18
     char _unk0x20[0x9];
-    E8 n29;                             // 0x29
+    E8 n29;                                 // 0x29
 };
 struct Object_14332EF70_60
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x20];
-    unsigned char n38;                  // 0x38
+    unsigned char n38;                      // 0x38
     char _unk0x39[0x3];
-    int n3C;                            // 0x3C
+    int n3C;                                // 0x3C
 };
 struct Object_14332EF70_61
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x10];
-    void* p28;                          // 0x28
+    void* p28;                              // 0x28
     char _unk0x30[0xC];
-    int n3C;                            // 0x3C
+    int n3C;                                // 0x3C
 };
 struct Object_14332EF70_62
 {
     char _unk0x00[0x10];
-    Object_14332EF70_64* p10;           // 0x10
+    Object_14332EF70_64* p10;               // 0x10
 };
 struct Object_14332EF70_64
 {
     char _unk0x00[0x38];
-    unsigned char n38;                  // 0x38
+    unsigned char n38;                      // 0x38
 };
 struct Object_14332EF70_66
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
-    void* p20;                          // 0x20
-    void* p28;                          // 0x28
-    void* p30;                          // 0x30
-    void* p38;                          // 0x38
-    void* p40;                          // 0x40
-    unsigned char n48;                  // 0x48
+    void* p10;                              // 0x10
+    void* p18;                              // 0x18
+    void* p20;                              // 0x20
+    void* p28;                              // 0x28
+    void* p30;                              // 0x30
+    void* p38;                              // 0x38
+    void* p40;                              // 0x40
+    unsigned char n48;                      // 0x48
     char _unk0x49[0x7];
-    void* p50;                          // 0x50
-    void* p58;                          // 0x58
-    int n60;                            // 0x60
+    void* p50;                              // 0x50
+    void* p58;                              // 0x58
+    int n60;                                // 0x60
     char _unk0x64[0x4];
-    unsigned char n68;                  // 0x68
+    unsigned char n68;                      // 0x68
 };
 struct Object_14332EF70_80
 {
-    long long n00;                      // 0x00
+    long long n00;                          // 0x00
     char _unk0x08[0x8];
 };
 struct Object_14332EF70_84
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x8];
-    void* p20;                          // 0x20
+    void* p20;                              // 0x20
 };
 struct Object_14332EF70_87
 {
@@ -663,12 +663,12 @@ struct Object_14332EF70_87
 struct Object_14332EF70_88
 {
     char _unk0x00[0x10];
-    int n10;                            // 0x10
-    unsigned int n14;                   // 0x14
-    void* p18;                          // 0x18
-    void* p20;                          // 0x20
-    void* p28;                          // 0x28
-    void* p30;                          // 0x30
+    int n10;                                // 0x10
+    unsigned int n14;                       // 0x14
+    void* p18;                              // 0x18
+    void* p20;                              // 0x20
+    void* p28;                              // 0x28
+    void* p30;                              // 0x30
 };
 struct Object_14332EF70_90
 {
@@ -677,7 +677,7 @@ struct Object_14332EF70_90
 struct Object_14332EF70_92
 {
     char _unk0x00[0x10];
-    long long n10;                      // 0x10
+    long long n10;                          // 0x10
 };
 struct Object_14332EF70_93
 {
@@ -685,34 +685,34 @@ struct Object_14332EF70_93
 };
 struct Object_14332EF70_99
 {
-    float f00;                          // 0x00
-    float f04;                          // 0x04
-    float f08;                          // 0x08
-    float f0C;                          // 0x0C
-    float f10;                          // 0x10
-    float f14;                          // 0x14
+    float f00;                              // 0x00
+    float f04;                              // 0x04
+    float f08;                              // 0x08
+    float f0C;                              // 0x0C
+    float f10;                              // 0x10
+    float f14;                              // 0x14
 };
 struct Object_14332EF70_101
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
 };
 struct Object_14332EF70_106
 {
     char _unk0x00[0x90];
-    unsigned char n90;                  // 0x90
+    unsigned char n90;                      // 0x90
 };
 struct Object_14332EF70_108
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
-    unsigned char n18;                  // 0x18
+    void* p10;                              // 0x10
+    unsigned char n18;                      // 0x18
 };
 struct Object_14332EF70_112
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
 };
 struct Object_14332EF70_113
 {
@@ -721,11 +721,11 @@ struct Object_14332EF70_113
 };
 struct Object_14332EF70_114
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_14332EF70_115
 {
-    unsigned long long n00;             // 0x00
+    unsigned long long n00;                 // 0x00
 };
 struct Object_14332EF70_116
 {
@@ -733,7 +733,7 @@ struct Object_14332EF70_116
 };
 struct Object_14332EF70_117
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_14332EF70_119
 {
@@ -741,7 +741,7 @@ struct Object_14332EF70_119
 };
 struct Object_14332EF70_121
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_14332EF70_122
 {
@@ -750,7 +750,7 @@ struct Object_14332EF70_122
 struct Object_14332EF70_123
 {
     char _unk0x00[0x48];
-    unsigned char n48;                  // 0x48
+    unsigned char n48;                      // 0x48
 };
 struct Object_14332EF70_125
 {
@@ -759,40 +759,40 @@ struct Object_14332EF70_125
 struct Object_14332EF70_127
 {
     char _unk0x00[0x48];
-    unsigned char n48;                  // 0x48
+    unsigned char n48;                      // 0x48
 };
 struct Object_14332EF70_128
 {
-    void* p00;                          // 0x00
-    unsigned int n08;                   // 0x08
+    void* p00;                              // 0x00
+    unsigned int n08;                       // 0x08
     char _unk0x0C[0x4];
-    unsigned char n10;                  // 0x10
+    unsigned char n10;                      // 0x10
 };
 struct Object_14332EF70_130
 {
     char _unk0x00[0x18];
-    unsigned char n18;                  // 0x18
+    unsigned char n18;                      // 0x18
     char _unk0x19[0x17];
-    unsigned char n30;                  // 0x30
+    unsigned char n30;                      // 0x30
 };
 struct Object_14332EF70_132
 {
     char _unk0x00[0x18];
-    unsigned char n18;                  // 0x18
+    unsigned char n18;                      // 0x18
     char _unk0x19[0x17];
-    unsigned char n30;                  // 0x30
+    unsigned char n30;                      // 0x30
 };
 struct Object_14332EF70_134
 {
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
-    unsigned int n10;                   // 0x10
-    unsigned int n14;                   // 0x14
-    unsigned int n18;                   // 0x18
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+    unsigned int n10;                       // 0x10
+    unsigned int n14;                       // 0x14
+    unsigned int n18;                       // 0x18
 };
 struct Object_14332EF70_137
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Interface_14332EF70
 {
@@ -1236,7 +1236,7 @@ struct Interface_14332EF70_9
 
 struct Object_1403880B0
 {
-    void* sub_00000001403880B0(unsigned long long);   // 0x00000001403880B0
+    void* sub_00000001403880B0(unsigned long long); // 0x00000001403880B0
     void* _unk0x00[1];
 };
 extern char g_00000001481A0AF0[];   // 0x00000001481A0AF0

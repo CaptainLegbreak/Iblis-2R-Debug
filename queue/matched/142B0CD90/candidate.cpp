@@ -16,18 +16,16 @@ struct Object_142B0CD90_1;
 struct Object_142B0CD90_3;
 struct Object_142B0CD90_1;
 struct Object_142B0CD90_5;
-struct Object_142B0CD90_6;
+struct bcMtx44;
 struct Object_142B0CD90_7;
-struct Object_142B0CD90_6;
-struct Object_142B0CD90_6;
 struct Object_142B0CD90_10;
 struct Object_142B0CD90_11;
 struct Object_142B0CD90
 {
-    __m128 n00;                         // 0x00
-    __m128 n10;                         // 0x10
-    __m128 n20;                         // 0x20
-    __m128 n30;                         // 0x30
+    __m128 n00;                             // 0x00
+    __m128 n10;                             // 0x10
+    __m128 n20;                             // 0x20
+    __m128 n30;                             // 0x30
 };
 struct Object_142B0CD90_1
 {
@@ -41,12 +39,12 @@ struct Object_142B0CD90_5
 {
     int _unk0x00[3];
 };
-struct Object_142B0CD90_6
+struct bcMtx44
 {
-    __m128 n00;                         // 0x00
-    __m128 n10;                         // 0x10
-    __m128 n20;                         // 0x20
-    __m128 n30;                         // 0x30
+    __m128 n00;                             // 0x00
+    __m128 n10;                             // 0x10
+    __m128 n20;                             // 0x20
+    __m128 n30;                             // 0x30
 };
 struct Object_142B0CD90_7
 {
@@ -54,13 +52,13 @@ struct Object_142B0CD90_7
 };
 struct Object_142B0CD90_10
 {
-    float f00;                          // 0x00
-    float f04;                          // 0x04
+    float f00;                              // 0x00
+    float f04;                              // 0x04
 };
 struct Object_142B0CD90_11
 {
-    float f00;                          // 0x00
-    float f04;                          // 0x04
+    float f00;                              // 0x00
+    float f04;                              // 0x04
 };
 
 extern float g_0000000149A59414;   // 0x0000000149A59414
@@ -87,9 +85,9 @@ void* sub_0000000142B14E80(Object_142B14E80_2*, void*);   // 0x0000000142B14E80
 void sub_0000000142B14FE0(void*, void*);   // 0x0000000142B14FE0
 unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
 void* sub_0000000142B837F0(void*);   // 0x0000000142B837F0
-Object_142B0CD90_6 sub_000000014379A630(void*, void*, void*);   // 0x000000014379A630
+bcMtx44 sub_000000014379A630(void*, void*, void*);   // 0x000000014379A630
 // iblis: differs it hands back a struct
-Object_142B0CD90_6 bcMtx44_RH_Persp(float, float, float, float);   // 0x000000014379AF10
+bcMtx44 bcMtx44_RH_Persp(float, float, float, float);   // 0x000000014379AF10
 // iblis: differs it hands back a struct
 void sub_00000001439C1250();   // 0x00000001439C1250
 void sub_00000001439C1400(void*, void*, void*, void*);   // 0x00000001439C1400
@@ -113,14 +111,14 @@ void sub_0000000142B0CD90(void* pArg1, Object_142B0CD90* pArg2)
     Object_142B0CD90_5 tLocal9;
     sub_0000000142B14FE0(pLocal2, &tLocal9);
     Object_142B0CD90_7 tLocal10;
-    Object_142B0CD90_6 tLocal11 = sub_000000014379A630(&tLocal8, sub_0000000142B14E80((Object_142B14E80_2*)pLocal2, &tLocal10), &tLocal9);
+    bcMtx44 tLocal11 = sub_000000014379A630(&tLocal8, sub_0000000142B14E80((Object_142B14E80_2*)pLocal2, &tLocal10), &tLocal9);
     sub_000000014046D390(&aLocal1[0], tLocal11.n00);
     sub_000000014046D390(&aLocal1[4], tLocal11.n10);
     sub_000000014046D390(&aLocal1[8], tLocal11.n20);
     sub_000000014046D390(&aLocal1[12], tLocal11.n30);
     int aLocal12[16];
     __stosb((unsigned char*)aLocal12, 0, 64);
-    Object_142B0CD90_6 tLocal13 = bcMtx44_RH_Persp(0.785398185f, 1.0f, 0.100000001f, 10.0f);
+    bcMtx44 tLocal13 = bcMtx44_RH_Persp(0.785398185f, 1.0f, 0.100000001f, 10.0f);
     sub_000000014046D390(&aLocal12[0], tLocal13.n00);
     sub_000000014046D390(&aLocal12[4], tLocal13.n10);
     sub_000000014046D390(&aLocal12[8], tLocal13.n20);

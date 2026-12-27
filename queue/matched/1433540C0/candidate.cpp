@@ -14,34 +14,34 @@ struct Object_1433540C0_3;
 struct Object_1433540C0
 {
     char _unk0x00[0x30];
-    void* p30;                          // 0x30
+    void* p30;                              // 0x30
     char _unk0x38[0x48];
-    int n80;                            // 0x80
+    int n80;                                // 0x80
     char _unk0x84[0x3C];
-    void* pC0;                          // 0xC0
+    void* pC0;                              // 0xC0
     char _unk0xC8[0x20];
-    unsigned char nE8;                  // 0xE8
+    unsigned char nE8;                      // 0xE8
     char _unk0xE9[0x17];
-    int n100;                           // 0x100
+    int n100;                               // 0x100
 };
 struct Object_1433540C0_1
 {
     char _unk0x00[0x44];
-    unsigned int n44;                   // 0x44
+    unsigned int pageSize;                  // 0x44
 };
 struct Object_1433540C0_2
 {
     char _unk0x00[0x8];
-    void* p08;                          // 0x08
-    void* p10;                          // 0x10
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
     char _unk0x18[0x8];
-    unsigned char n20;                  // 0x20
+    unsigned char n20;                      // 0x20
     char _unk0x21[0xF];
-    void* p30;                          // 0x30
+    void* p30;                              // 0x30
     char _unk0x38[0x8];
-    int n40;                            // 0x40
-    unsigned int n44;                   // 0x44
-    int n48;                            // 0x48
+    int n40;                                // 0x40
+    unsigned int n44;                       // 0x44
+    int n48;                                // 0x48
 };
 struct Object_1433540C0_3
 {
@@ -77,13 +77,13 @@ void* pm_dx12::DescriptorHeapAllocator::AllocatePage(Object_1433540C0* pArg1, in
     while (!sub_0000000143396A60(&pages))
     {
         Object_1433540C0_1* testPage = (Object_1433540C0_1*)sub_00000001433A1BC0((Object_1433A1BC0*)(&pages));
-        if (!testPage->n44)
+        if (!testPage->pageSize)
         {
             sub_0000000143377580(&testPage, &unallocatedPage);
         }
         else
         {
-            if (testPage->n44 >= size && (!page || page->n44 > testPage->n44))
+            if (testPage->pageSize >= size && (!page || page->n44 > testPage->pageSize))
             {
                 sub_0000000143377580(&testPage, &page);
             }

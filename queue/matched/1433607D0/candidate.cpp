@@ -3,12 +3,14 @@
 struct Object_1433607D0;
 struct Object_1433607D0_1;
 struct Object_1433607D0_2;
-struct Object_1433607D0_3;
-struct Object_1433607D0_3
+namespace pm_dx12 { struct Device; }
+namespace pm_dx12 {
+struct Device
 {
     char _unk0x00[0x10];
     void* p10;                              // 0x10
 };
+}
 struct Object_1433607D0_2
 {
     virtual void Slot0();
@@ -31,7 +33,7 @@ struct Object_1433607D0
 void sub_000000014336CEA0(void*, void*);   // 0x000000014336CEA0
 
 // 0x00000001433607D0
-void sub_00000001433607D0(Object_1433607D0_3* pArg1, Object_1433607D0* gpuFence_)
+void sub_00000001433607D0(pm_dx12::Device* pArg1, Object_1433607D0* gpuFence_)
 {
     Object_1433607D0* gpuFence = gpuFence_;
     if (gpuFence)

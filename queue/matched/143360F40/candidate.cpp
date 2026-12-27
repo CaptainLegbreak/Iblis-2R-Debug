@@ -2,9 +2,9 @@
 
 enum class Byte : unsigned char {};
 struct Object_143360F40;
-struct Object_143360F40_1;
+namespace pm_dx12 { struct Device; }
 struct Object_143360F40_2;
-struct Object_143360F40_3;
+struct D3D12_FEATURE_DATA_FORMAT_SUPPORT;
 struct Object_143360F40_4;
 struct Object_143360F40_4
 {
@@ -13,10 +13,10 @@ struct Object_143360F40_4
     int n08;                                // 0x08
     unsigned int n0C;                       // 0x0C
 };
-struct Object_143360F40_3
+struct D3D12_FEATURE_DATA_FORMAT_SUPPORT
 {
-    int n00;                                // 0x00
-    int n04;                                // 0x04
+    int Format;                             // 0x00
+    int Support1;                           // 0x04
     char _unk0x08[0x4];
 };
 struct Object_143360F40_2
@@ -36,11 +36,13 @@ struct Object_143360F40_2
     virtual void Slot12();
     virtual int Slot13(int, void*, int);
 };
-struct Object_143360F40_1
+namespace pm_dx12 {
+struct Device
 {
     char _unk0x00[0x68];
     Object_143360F40_2* p68;                // 0x68
 };
+}
 struct Object_143360F40
 {
     int n00;                                // 0x00
@@ -57,7 +59,7 @@ int sub_00000001433866C0(int, int);   // 0x00000001433866C0
 int sub_00000001433C7FD0(unsigned char);   // 0x00000001433C7FD0
 
 // 0x0000000143360F40
-int sub_0000000143360F40(Object_143360F40_1* pArg1, unsigned char format, unsigned char sampleCount)
+int sub_0000000143360F40(pm_dx12::Device* pArg1, unsigned char format, unsigned char sampleCount)
 {
     int formatCaps = 0;
     int dxgiFormat = g_00000001481A4510[(unsigned long long)(unsigned int)format];
@@ -76,10 +78,10 @@ int sub_0000000143360F40(Object_143360F40_1* pArg1, unsigned char format, unsign
     int viewFormatSupport1 = formatSupport1;
     if (sub_00000001432B1720(pmGetFormatTypeFlags(formatTypeFlags, 32)))
     {
-        Object_143360F40_3 viewData = {};
-        viewData.n00 = sub_0000000143364990(format, 0);
+        D3D12_FEATURE_DATA_FORMAT_SUPPORT viewData = {};
+        viewData.Format = sub_0000000143364990(format, 0);
         if (pArg1->p68->Slot13(3, &viewData, 12) >= 0)
-            viewFormatSupport1 = viewData.n04;
+            viewFormatSupport1 = viewData.Support1;
     }
     if (formatSupport1 & 2)
         sub_00000001433288A0(&formatCaps, 1);

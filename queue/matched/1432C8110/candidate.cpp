@@ -2,18 +2,18 @@
 
 enum class Byte : unsigned char {};
 struct Object_14101D360;
-struct Object_1432C8110;
+struct pmDeviceDesc;
 struct Object_1432C8110_1;
 struct Object_1432C8110_1
 {
     char _unk0x00[0x270];
     unsigned char n270;                     // 0x270
 };
-struct Object_1432C8110
+struct pmDeviceDesc
 {
-    bool b00;                               // 0x00
+    bool api;                               // 0x00
     char _unk0x01[0x7];
-    void* p08;                              // 0x08
+    void* gpu;                              // 0x08
 };
 
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
@@ -29,9 +29,9 @@ void* sub_00000001432CC8A0(void*);   // 0x00000001432CC8A0
 void* sub_00000001432CCD00(void*);   // 0x00000001432CCD00
 
 // 0x00000001432C8110
-void* sub_00000001432C8110(Object_1432C8110_1* pArg1, Object_14101D360* pArg2, Object_1432C8110* desc, void* objects)
+void* sub_00000001432C8110(Object_1432C8110_1* pArg1, Object_14101D360* pArg2, pmDeviceDesc* desc, void* objects)
 {
-    bool api = Byte(desc->b00) != Byte(9) ? desc->b00 : sub_000000014327F0E0();
+    bool api = Byte(desc->api) != Byte(9) ? desc->api : sub_000000014327F0E0();
     void* apiInstance = sub_00000001432C8560(pArg1, api);
     if (!apiInstance)
     {
@@ -40,7 +40,7 @@ void* sub_00000001432C8110(Object_1432C8110_1* pArg1, Object_14101D360* pArg2, O
         LogFmt(pArg1, pArg2, 2, (void*)"pm_api::PlatformInstance::CreateDevice", *(void**)sub_000000014101D360(pLocal4, 1), (void*)"Unsupported API Backend");
         return pArg2;
     }
-    if (!desc->p08)
+    if (!desc->gpu)
     {
         void* pLocal5 = &pArg1->n270;
         void** pLocal6 = (void**)sub_00000001432CC8A0(pLocal5);
@@ -59,7 +59,7 @@ void* sub_00000001432C8110(Object_1432C8110_1* pArg1, Object_14101D360* pArg2, O
         LogFmt(pArg1, pArg2, 2, (void*)"pm_api::PlatformInstance::CreateDevice", *(void**)sub_000000014101D360(pLocal11, 1), (void*)"No Compatible Gpus Found");
         return pArg2;
     }
-    void* pLocal12 = desc->p08;
+    void* pLocal12 = desc->gpu;
     sub_00000001432C8B50(pArg1, pArg2, pLocal12, api, apiInstance, desc, objects, 1);
     return pArg2;
 }

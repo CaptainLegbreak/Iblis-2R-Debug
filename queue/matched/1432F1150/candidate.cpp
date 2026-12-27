@@ -8,16 +8,16 @@ struct Object_143306C50;
 struct Object_143321C30;
 struct Object_14332E790;
 struct Object_14334D610;
-struct Object_1432F1150;
+struct pmRootSignatureDesc;
 struct Object_1432F1150_1;
 struct Object_1432F1150_2;
 struct Object_1432F1150_3;
 struct Object_1432F1150_4;
 struct Object_1432F1150_5;
 struct Object_1432F1150_6;
-struct Object_1432F1150_7;
+namespace pm_dx11 { struct RootSignature; }
 struct Object_1432F1150_8;
-struct Object_1432F1150_9;
+struct pmDescriptorTableDesc;
 struct Object_1432F1150_10;
 struct Object_1432F1150_11;
 struct Object_1432F1150_12;
@@ -27,14 +27,14 @@ struct Object_1432F1150_15;
 struct Object_1432F1150_16;
 struct Object_1432F1150_17;
 struct Object_1432F1150_18;
-struct Object_1432F1150
+struct pmRootSignatureDesc
 {
-    unsigned int n00;                   // 0x00
+    unsigned int slotCount;                 // 0x00
     char _unk0x04[0x4];
-    void* p08;                          // 0x08
-    unsigned int n10;                   // 0x10
+    void* slots;                            // 0x08
+    unsigned int staticSamplerCount;        // 0x10
     char _unk0x14[0x4];
-    void* p18;                          // 0x18
+    void* staticSamplers;                   // 0x18
 };
 struct Object_1432F1150_1
 {
@@ -42,16 +42,16 @@ struct Object_1432F1150_1
 };
 struct Object_1432F1150_2
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
     char _unk0x01[0x7];
-    int n08;                            // 0x08
+    int n08;                                // 0x08
 };
 struct Object_1432F1150_3
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x258];
-    unsigned int n270;                  // 0x270
+    unsigned int n270;                      // 0x270
 };
 struct Object_1432F1150_4
 {
@@ -65,44 +65,46 @@ struct Object_1432F1150_6
 {
     void* _unk0x00[3];
 };
-struct Object_1432F1150_7
+namespace pm_dx11 {
+struct RootSignature
 {
     char _unk0x00[0x10];
-    unsigned int n10;                   // 0x10
-    unsigned int n14;                   // 0x14
-    unsigned int n18;                   // 0x18
+    unsigned int tableCount;                // 0x10
+    unsigned int rangeCount;                // 0x14
+    unsigned int samplerCount;              // 0x18
     char _unk0x1C[0x4];
-    void* p20;                          // 0x20
-    void* p28;                          // 0x28
-    void* p30;                          // 0x30
-    void* p38;                          // 0x38
-    void* p40;                          // 0x40
-    void* p48;                          // 0x48
-    void* p50;                          // 0x50
-    void* p58;                          // 0x58
-    void* p60;                          // 0x60
-    void* p68;                          // 0x68
-    void* p70;                          // 0x70
-    void* p78;                          // 0x78
-    void* p80;                          // 0x80
-    void* p88;                          // 0x88
-    void* p90;                          // 0x90
-    void* p98;                          // 0x98
-    void* pA0;                          // 0xA0
+    void* tableOffsets;                     // 0x20
+    void* ranges;                           // 0x28
+    void* samplers;                         // 0x30
+    void* p38;                              // 0x38
+    void* p40;                              // 0x40
+    void* p48;                              // 0x48
+    void* p50;                              // 0x50
+    void* p58;                              // 0x58
+    void* p60;                              // 0x60
+    void* p68;                              // 0x68
+    void* p70;                              // 0x70
+    void* p78;                              // 0x78
+    void* p80;                              // 0x80
+    void* p88;                              // 0x88
+    void* p90;                              // 0x90
+    void* p98;                              // 0x98
+    void* pA0;                              // 0xA0
 };
+}
 struct Object_1432F1150_8
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
     char _unk0x01[0x7];
-    unsigned char n08;                  // 0x08
+    unsigned char n08;                      // 0x08
     char _unk0x09[0x3];
-    int n0C;                            // 0x0C
+    int n0C;                                // 0x0C
 };
-struct Object_1432F1150_9
+struct pmDescriptorTableDesc
 {
-    unsigned int n00;                   // 0x00
+    unsigned int rangeCount;                // 0x00
     char _unk0x04[0x4];
-    void* p08;                          // 0x08
+    void* ranges;                           // 0x08
 };
 struct Object_1432F1150_10
 {
@@ -110,23 +112,23 @@ struct Object_1432F1150_10
 };
 struct Object_1432F1150_11
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
     char _unk0x01[0x1];
-    unsigned char n02;                  // 0x02
+    unsigned char n02;                      // 0x02
     char _unk0x03[0x1];
-    int n04;                            // 0x04
+    int n04;                                // 0x04
     char _unk0x08[0x4];
-    int n0C;                            // 0x0C
+    int n0C;                                // 0x0C
 };
 struct Object_1432F1150_12
 {
-    int n00;                            // 0x00
-    unsigned char n04;                  // 0x04
+    int n00;                                // 0x00
+    unsigned char n04;                      // 0x04
     char _unk0x05[0x3];
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    unsigned char n14;                  // 0x14
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+    int n10;                                // 0x10
+    unsigned char n14;                      // 0x14
 };
 struct Object_1432F1150_13
 {
@@ -138,25 +140,25 @@ struct Object_1432F1150_14
 };
 struct Object_1432F1150_15
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
     char _unk0x01[0x3];
-    int n04;                            // 0x04
-    unsigned char n08;                  // 0x08
+    int n04;                                // 0x04
+    unsigned char n08;                      // 0x08
 };
 struct Object_1432F1150_16
 {
     char _unk0x00[0x28];
-    unsigned char n28;                  // 0x28
+    unsigned char n28;                      // 0x28
     char _unk0x29[0x3];
-    int n2C;                            // 0x2C
+    int n2C;                                // 0x2C
 };
 struct Object_1432F1150_17
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_1432F1150_18
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 
 extern char g_00000001481A0AB0[];   // 0x00000001481A0AB0
@@ -184,13 +186,13 @@ void sub_000000014332CEE0(void*);   // 0x000000014332CEE0
 void sub_000000014332E790(Object_14332E790*);   // 0x000000014332E790
 
 // 0x00000001432F1150
-void* sub_00000001432F1150(Object_1432F1150_3* pArg1, Object_1432F1150_17* pArg2, Object_1432F1150* desc, Object_1432F1150_18* outRootSignature)
+void* sub_00000001432F1150(Object_1432F1150_3* pArg1, Object_1432F1150_17* pArg2, pmRootSignatureDesc* desc, Object_1432F1150_18* outRootSignature)
 {
     unsigned int rangeCount = 0;
     unsigned int nLocal2 = 0;
-    for (; nLocal2 < desc->n00; ++nLocal2)
+    for (; nLocal2 < desc->slotCount; ++nLocal2)
     {
-        Object_1432F1150_2* pLocal3 = (Object_1432F1150_2*)((Object_1432F1150_1*)desc->p08 + nLocal2);
+        Object_1432F1150_2* pLocal3 = (Object_1432F1150_2*)((Object_1432F1150_1*)desc->slots + nLocal2);
         switch (pLocal3->n00)
         {
         case 0:
@@ -205,38 +207,38 @@ void* sub_00000001432F1150(Object_1432F1150_3* pArg1, Object_1432F1150_17* pArg2
     void* rootSignatureOffset;
     sub_00000001433065C0(&allocator, (Object_1433065C0*)(&rootSignatureOffset));
     void* tableOffsetsOffset;
-    sub_0000000143306A10(&allocator, (Object_143306A10*)(&tableOffsetsOffset), (void*)(unsigned long long)(desc->n00 + 1));
+    sub_0000000143306A10(&allocator, (Object_143306A10*)(&tableOffsetsOffset), (void*)(unsigned long long)(desc->slotCount + 1));
     void* rangesOffset;
     sub_0000000143306B70(&allocator, (Object_143306B70*)(&rangesOffset), (void*)(unsigned long long)rangeCount);
     void* samplersOffset;
-    sub_0000000143306C50(&allocator, (Object_143306C50*)(&samplersOffset), (void*)(unsigned long long)desc->n10);
+    sub_0000000143306C50(&allocator, (Object_143306C50*)(&samplersOffset), (void*)(unsigned long long)desc->staticSamplerCount);
     sub_000000014332E790((Object_14332E790*)(&allocator));
-    Object_1432F1150_7* rootSignature = (Object_1432F1150_7*)sub_0000000143303600(&allocator, rootSignatureOffset);
+    pm_dx11::RootSignature* rootSignature = (pm_dx11::RootSignature*)sub_0000000143303600(&allocator, rootSignatureOffset);
     Object_1432F1150_5 guard;
     Object_1432F1150_6 tLocal11;
     sub_000000014331B3A0(&guard, sub_000000014331D3F0(&tLocal11, pArg1, &rootSignature));
-    rootSignature->n10 = desc->n00;
-    rootSignature->n14 = rangeCount;
-    rootSignature->n18 = desc->n10;
-    rootSignature->p20 = sub_0000000143303C30((Object_14334D610*)(&allocator), tableOffsetsOffset, (unsigned long long)(desc->n00 + 1));
-    rootSignature->p28 = sub_0000000143303D70((Object_14334D610*)(&allocator), rangesOffset, (unsigned long long)rangeCount);
-    rootSignature->p30 = sub_0000000143303EB0((Object_14334D610*)(&allocator), samplersOffset, (unsigned long long)desc->n10);
-    Object_1432F1150_12* backendRange = (Object_1432F1150_12*)rootSignature->p28;
+    rootSignature->tableCount = desc->slotCount;
+    rootSignature->rangeCount = rangeCount;
+    rootSignature->samplerCount = desc->staticSamplerCount;
+    rootSignature->tableOffsets = sub_0000000143303C30((Object_14334D610*)(&allocator), tableOffsetsOffset, (unsigned long long)(desc->slotCount + 1));
+    rootSignature->ranges = sub_0000000143303D70((Object_14334D610*)(&allocator), rangesOffset, (unsigned long long)rangeCount);
+    rootSignature->samplers = sub_0000000143303EB0((Object_14334D610*)(&allocator), samplersOffset, (unsigned long long)desc->staticSamplerCount);
+    Object_1432F1150_12* backendRange = (Object_1432F1150_12*)rootSignature->ranges;
     unsigned int nLocal13 = 0;
-    for (; nLocal13 < desc->n00; ++nLocal13)
+    for (; nLocal13 < desc->slotCount; ++nLocal13)
     {
-        Object_1432F1150_8* pLocal14 = (Object_1432F1150_8*)((Object_1432F1150_1*)desc->p08 + nLocal13);
-        ((unsigned char*)rootSignature->p20)[nLocal13] = (unsigned char)((long long)((char*)backendRange - (char*)rootSignature->p28) / 20);
+        Object_1432F1150_8* pLocal14 = (Object_1432F1150_8*)((Object_1432F1150_1*)desc->slots + nLocal13);
+        ((unsigned char*)rootSignature->tableOffsets)[nLocal13] = (unsigned char)((long long)((char*)backendRange - (char*)rootSignature->ranges) / 20);
         switch (pLocal14->n00)
         {
         case 0:
         {
-            Object_1432F1150_9* descriptorTable = (Object_1432F1150_9*)(&pLocal14->n08);
+            pmDescriptorTableDesc* descriptorTable = (pmDescriptorTableDesc*)(&pLocal14->n08);
             int entryIndex = 0;
             unsigned int rangeIndex = 0;
-            for (; rangeIndex < descriptorTable->n00; ++rangeIndex)
+            for (; rangeIndex < descriptorTable->rangeCount; ++rangeIndex)
             {
-                Object_1432F1150_11* range = (Object_1432F1150_11*)((Object_1432F1150_10*)descriptorTable->p08 + rangeIndex);
+                Object_1432F1150_11* range = (Object_1432F1150_11*)((Object_1432F1150_10*)descriptorTable->ranges + rangeIndex);
                 switch ((int)range->n00)
                 {
                 case 2:
@@ -332,12 +334,12 @@ void* sub_00000001432F1150(Object_1432F1150_3* pArg1, Object_1432F1150_17* pArg2
         }
         }
     }
-    ((unsigned char*)rootSignature->p20)[desc->n00] = (unsigned char)((long long)((char*)backendRange - (char*)rootSignature->p28) / 20);
+    ((unsigned char*)rootSignature->tableOffsets)[desc->slotCount] = (unsigned char)((long long)((char*)backendRange - (char*)rootSignature->ranges) / 20);
     unsigned int i = 0;
-    for (; i < desc->n10; ++i)
+    for (; i < desc->staticSamplerCount; ++i)
     {
-        Object_1432F1150_16* samplerDesc = (Object_1432F1150_16*)((Object_1432F1150_13*)desc->p18 + i);
-        Object_1432F1150_15* pLocal21 = (Object_1432F1150_15*)((Object_1432F1150_14*)rootSignature->p30 + i);
+        Object_1432F1150_16* samplerDesc = (Object_1432F1150_16*)((Object_1432F1150_13*)desc->staticSamplers + i);
+        Object_1432F1150_15* pLocal21 = (Object_1432F1150_15*)((Object_1432F1150_14*)rootSignature->samplers + i);
         pLocal21->n00 = samplerDesc->n28;
         pLocal21->n04 = samplerDesc->n2C;
         void* r;

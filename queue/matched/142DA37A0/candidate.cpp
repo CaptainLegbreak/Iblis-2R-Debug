@@ -61,8 +61,7 @@ struct Object_142DA37A0_28;
 struct Object_142DA37A0_29;
 struct Object_142DA37A0_30;
 struct Object_142DA37A0_31;
-struct Object_142DA37A0_32;
-struct Object_142DA37A0_32;
+struct bcMtx44;
 struct Object_142DA37A0_34;
 struct Object_142DA37A0_35;
 struct Object_142DA37A0_36;
@@ -70,16 +69,16 @@ struct Object_142DA37A0_37;
 struct Object_142DA37A0
 {
     char _unk0x00[0x1];
-    unsigned char n01;                  // 0x01
+    unsigned char n01;                      // 0x01
 };
 struct Object_142DA37A0_1
 {
     char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
+    unsigned char n08;                      // 0x08
     char _unk0x09[0xB7];
-    unsigned char nC0;                  // 0xC0
+    unsigned char nC0;                      // 0xC0
     char _unk0xC1[0x110BF];
-    unsigned char n11180;               // 0x11180
+    unsigned char n11180;                   // 0x11180
 };
 struct Object_142DA37A0_2
 {
@@ -96,7 +95,7 @@ struct Object_142DA37A0_4
 struct Object_142DA37A0_5
 {
     char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
+    unsigned char n08;                      // 0x08
 };
 struct Object_142DA37A0_6
 {
@@ -117,7 +116,7 @@ struct Object_142DA37A0_9
 struct Object_142DA37A0_10
 {
     char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
+    unsigned char n08;                      // 0x08
 };
 struct Object_142DA37A0_11
 {
@@ -146,153 +145,153 @@ struct Object_142DA37A0_16
 struct Object_142DA37A0_17
 {
     char _unk0x00[0x18];
-    unsigned char n18;                  // 0x18
+    unsigned char n18;                      // 0x18
 };
 struct Object_142DA37A0_18
 {
     char _unk0x00[0x1F4];
-    unsigned char n1F4;                 // 0x1F4
+    unsigned char n1F4;                     // 0x1F4
     char _unk0x1F5[0x3];
-    unsigned char n1F8;                 // 0x1F8
+    unsigned char n1F8;                     // 0x1F8
 };
 struct Object_142DA37A0_19
 {
     char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
+    unsigned char n08;                      // 0x08
     char _unk0x09[0xB7];
-    unsigned char nC0;                  // 0xC0
+    unsigned char nC0;                      // 0xC0
     char _unk0xC1[0x6B];
-    int n12C;                           // 0x12C
-    int n130;                           // 0x130
-    float f134;                         // 0x134
-    int n138;                           // 0x138
-    float f13C;                         // 0x13C
-    unsigned char n140;                 // 0x140
+    int n12C;                               // 0x12C
+    int n130;                               // 0x130
+    float f134;                             // 0x134
+    int n138;                               // 0x138
+    float f13C;                             // 0x13C
+    unsigned char n140;                     // 0x140
     char _unk0x141[0x47];
-    unsigned char n188;                 // 0x188
+    unsigned char n188;                     // 0x188
     char _unk0x189[0x65F];
-    void* p7E8;                         // 0x7E8
+    void* p7E8;                             // 0x7E8
 };
 struct Object_142DA37A0_20
 {
     char _unk0x00[0x18];
-    unsigned char n18;                  // 0x18
+    unsigned char n18;                      // 0x18
     char _unk0x19[0x5F];
-    unsigned char n78;                  // 0x78
+    unsigned char n78;                      // 0x78
 };
 struct Object_142DA37A0_21
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_142DA37A0_22
 {
-    int n00;                            // 0x00
+    int n00;                                // 0x00
 };
 struct Object_142DA37A0_23
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
 };
 struct Object_142DA37A0_24
 {
     char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
+    unsigned char n08;                      // 0x08
 };
 struct Object_142DA37A0_25
 {
     char _unk0x00[0x30];
-    unsigned char n30;                  // 0x30
+    unsigned char n30;                      // 0x30
 };
 struct Object_142DA37A0_26
 {
     char _unk0x00[0x1C];
-    float f1C;                          // 0x1C
+    float f1C;                              // 0x1C
 };
 struct Object_142DA37A0_27
 {
     char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
+    unsigned char n08;                      // 0x08
 };
 struct Object_142DA37A0_28
 {
     char _unk0x00[0x70];
-    unsigned char n70;                  // 0x70
+    unsigned char n70;                      // 0x70
 };
 struct Object_142DA37A0_29
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
     char _unk0x01[0xF];
 };
 struct Object_142DA37A0_30
 {
-    __m128 n00;                         // 0x00
-    __m128 n10;                         // 0x10
-    __m128 n20;                         // 0x20
-    __m128 n30;                         // 0x30
+    __m128 n00;                             // 0x00
+    __m128 n10;                             // 0x10
+    __m128 n20;                             // 0x20
+    __m128 n30;                             // 0x30
 };
 struct __declspec(align(16)) Object_142DA37A0_31
 {
     Object_142DA37A0_31() = default; Object_142DA37A0_31(int);
-    float f00;                          // 0x00
-    float f04;                          // 0x04
-    float f08;                          // 0x08
-    float f0C;                          // 0x0C
+    float f00;                              // 0x00
+    float f04;                              // 0x04
+    float f08;                              // 0x08
+    float f0C;                              // 0x0C
 };
-struct Object_142DA37A0_32
+struct bcMtx44
 {
-    __m128 n00;                         // 0x00
-    __m128 n10;                         // 0x10
-    __m128 n20;                         // 0x20
+    __m128 n00;                             // 0x00
+    __m128 n10;                             // 0x10
+    __m128 n20;                             // 0x20
     char _unk0x30[0x10];
 };
 struct Object_142DA37A0_34
 {
-    float f00;                          // 0x00
-    float f04;                          // 0x04
-    float f08;                          // 0x08
-    float f0C;                          // 0x0C
+    float f00;                              // 0x00
+    float f04;                              // 0x04
+    float f08;                              // 0x08
+    float f0C;                              // 0x0C
 };
 struct Object_142DA37A0_35
 {
-    float f00;                          // 0x00
-    float f04;                          // 0x04
-    float f08;                          // 0x08
-    float f0C;                          // 0x0C
+    float f00;                              // 0x00
+    float f04;                              // 0x04
+    float f08;                              // 0x08
+    float f0C;                              // 0x0C
 };
 struct Object_142DA37A0_36
 {
-    float f00;                          // 0x00
-    float f04;                          // 0x04
-    float f08;                          // 0x08
-    float f0C;                          // 0x0C
+    float f00;                              // 0x00
+    float f04;                              // 0x04
+    float f08;                              // 0x08
+    float f0C;                              // 0x0C
 };
 struct Object_142DA37A0_37
 {
-    float f00;                          // 0x00
-    float f04;                          // 0x04
-    float f08;                          // 0x08
-    float f0C;                          // 0x0C
+    float f00;                              // 0x00
+    float f04;                              // 0x04
+    float f08;                              // 0x08
+    float f0C;                              // 0x0C
 };
 
 struct Static_142DDBBD0
 {
-    Static_142DDBBD0();   // 0x0000000142DDBBD0
-    ~Static_142DDBBD0();   // 0x0000000142DE2CC0
+    Static_142DDBBD0();                     // 0x0000000142DDBBD0
+    ~Static_142DDBBD0();                    // 0x0000000142DE2CC0
     void* _unk0x00[1];
 };
 struct Static_142DDBB90
 {
-    Static_142DDBB90();   // 0x0000000142DDBB90
-    ~Static_142DDBB90();   // 0x0000000142DE2CA0
+    Static_142DDBB90();                     // 0x0000000142DDBB90
+    ~Static_142DDBB90();                    // 0x0000000142DE2CA0
     void* _unk0x00[1];
 };
 struct Array_142DE7DC0
 {
-    Element_142DE7DC0& operator[](unsigned long long);   // 0x0000000142DE7DC0
+    Element_142DE7DC0& operator[](unsigned long long); // 0x0000000142DE7DC0
     void* _unk0x00[1];
 };
 struct sub_0000000142E68F00_Vector
 {
-    void sub_0000000142E68F00();   // 0x0000000142E68F00
+    void sub_0000000142E68F00();            // 0x0000000142E68F00
     void* _unk0x00[1];
 };
 extern char g_000000014B01CAA0[];   // 0x000000014B01CAA0
@@ -300,10 +299,11 @@ extern Object_142DA37A0* g_000000014B021D40;   // 0x000000014B021D40
 void* sub_0000000140383830(sub_00000001402B0650_Block*, int);   // 0x0000000140383830
 // iblis: differs the result is used here
 void* sub_00000001404B6580(void*, void*);   // 0x00000001404B6580
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140BC8B20(void*, void*);   // 0x0000000140BC8B20
 void* sub_0000000140C8AEF0(void*, void*, void*);   // 0x0000000140C8AEF0
 bool sub_0000000140FB2D00(void*, void*, unsigned long long);   // 0x0000000140FB2D00
-Object_142DA37A0_32 bcTranspose44(Object_1410281B0*);   // 0x00000001410281B0
+bcMtx44 bcTranspose44(Object_1410281B0*);   // 0x00000001410281B0
 // iblis: differs it hands back a struct
 float sub_000000014102B800(float, float);   // 0x000000014102B800
 float sub_00000001413D5470(__m128, int);   // 0x00000001413D5470
@@ -380,6 +380,7 @@ void* sub_0000000142E68420(void*);   // 0x0000000142E68420
 void* sub_0000000142E68480(void*);   // 0x0000000142E68480
 void* sub_0000000142E684A0(void*);   // 0x0000000142E684A0
 void* sub_0000000142E684C0(void*);   // 0x0000000142E684C0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000142E68F60(void*);   // 0x0000000142E68F60
 void sub_0000000142E68F90(void*);   // 0x0000000142E68F90
 void* sub_0000000142E69D30(void*);   // 0x0000000142E69D30
@@ -394,7 +395,7 @@ void sub_0000000142E6BAC0(Object_142E6BAC0*, void*);   // 0x0000000142E6BAC0
 void sub_0000000142E6BC30(void*, void*);   // 0x0000000142E6BC30
 int sub_0000000142E6D7D0(void*);   // 0x0000000142E6D7D0
 int sub_0000000142E6D7F0(void*);   // 0x0000000142E6D7F0
-Object_142DA37A0_32 bcInverse44(void*);   // 0x000000014379B630
+bcMtx44 bcInverse44(void*);   // 0x000000014379B630
 // iblis: differs it hands back a struct
 
 // 0x0000000142DA37A0
@@ -577,7 +578,7 @@ void sub_0000000142DA37A0(Object_142DA37A0_1* pArg1)
                                         tLocal82.f08 = 0.0f;
                                         tLocal82.f0C = 1.0f;
                                         tLocal81.n30 = *(__m128*)((char*)&tLocal82 + 0);
-                                        Object_142DA37A0_32 tLocal83 = bcTranspose44((Object_1410281B0*)&(const Object_142DA37A0_32&)bcInverse44(&tLocal81));
+                                        bcMtx44 tLocal83 = bcTranspose44((Object_1410281B0*)&(const bcMtx44&)bcInverse44(&tLocal81));
                                         Object_142DA37A0_34 tLocal84;
                                         tLocal84.f00 = sub_00000001413D5470(tLocal83.n00, 0);
                                         tLocal84.f04 = sub_00000001413D5470(tLocal83.n10, 0);

@@ -10,7 +10,7 @@ struct Object_14106FA40;
 struct Object_14106FA40_1;
 struct Object_141123AD0_1;
 struct Object_1417C0080;
-struct Object_143799A90;
+struct bcMtx44;
 struct Registry_1407B78F0;
 struct SceneDefinition;
 struct Object_142A4F760;
@@ -28,11 +28,11 @@ struct Object_142A4F760_11;
 struct Object_142A4F760_11;
 struct Object_142A4F760
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
     char _unk0x01[0xF];
-    int n10;                            // 0x10
-    unsigned char n14;                  // 0x14
-    unsigned char n15;                  // 0x15
+    int n10;                                // 0x10
+    unsigned char n14;                      // 0x14
+    unsigned char n15;                      // 0x15
 };
 struct Object_142A4F760_1
 {
@@ -44,8 +44,8 @@ struct Object_142A4F760_2
 };
 struct Object_142A4F760_3
 {
-    int n00;                            // 0x00
-    unsigned char n04;                  // 0x04
+    int n00;                                // 0x00
+    unsigned char n04;                      // 0x04
     char _unk0x05[0x8B];
 };
 struct Object_142A4F760_4
@@ -70,12 +70,12 @@ struct Object_142A4F760_8
 };
 struct Object_142A4F760_9
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
 };
 struct Object_142A4F760_10
 {
-    int n00;                            // 0x00
-    unsigned char n04;                  // 0x04
+    int n00;                                // 0x00
+    unsigned char n04;                      // 0x04
 };
 struct Object_142A4F760_11
 {
@@ -84,17 +84,17 @@ struct Object_142A4F760_11
 
 struct SharedRef_140679190
 {
-    ~SharedRef_140679190();   // 0x0000000140679190
+    ~SharedRef_140679190();                 // 0x0000000140679190
     void* _unk0x00[1];
 };
 struct SharedRef_141066C60
 {
-    ~SharedRef_141066C60();   // 0x0000000141066C60
+    ~SharedRef_141066C60();                 // 0x0000000141066C60
     void* _unk0x00[1];
 };
 struct Shared_1405830D0
 {
-    ~Shared_1405830D0();   // 0x0000000141066B60
+    ~Shared_1405830D0();                    // 0x0000000141066B60
     void* _unk0x00[1];
 };
 extern __m128 g_00000001478F1CA0;   // 0x00000001478F1CA0
@@ -131,7 +131,7 @@ void* sub_000000014175DD90(void*, int);   // 0x000000014175DD90
 void* sub_0000000141780B30(void*, void*);   // 0x0000000141780B30
 struct SceneDefinition
 {
-    static void* PlaceInstance(SceneDefinition*, void*, void*, void*, int, int, void*);   // 0x00000001417A0940
+    static void* PlaceInstance(SceneDefinition*, void*, void*, void*, int, int, void*); // 0x00000001417A0940
     // iblis: differs the caller passes 4 bytes
 };
 void* sub_00000001417A9BD0(void*, void*);   // 0x00000001417A9BD0
@@ -147,7 +147,7 @@ void* sub_0000000142A846D0(void*, int);   // 0x0000000142A846D0
 void sub_0000000142A92910(void*, int);   // 0x0000000142A92910
 Object_142A4F760_11 sub_0000000142B9A9A0(int, void*);   // 0x0000000142B9A9A0
 // iblis: differs it hands back a struct
-__m128 bcQuatA_FromMtx(Object_143799A90*);   // 0x0000000143799A90
+__m128 bcQuatA_FromMtx(bcMtx44*);   // 0x0000000143799A90
 
 // 0x0000000142A4F760
 unsigned char sub_0000000142A4F760(void* pArg1, int nArg2, Object_142A4F760* pArg3)
@@ -214,7 +214,7 @@ unsigned char sub_0000000142A4F760(void* pArg1, int nArg2, Object_142A4F760* pAr
             void* pLocal25 = sub_00000001406E8540((D2Record141374A40Strc*)pLocal21);
             __m128 nLocal26 = sub_0000000141123AD0((Object_141123AD0_1*)pLocal25, nLocal24);
             void* pLocal27 = pLocal23;
-            __m128 nLocal28 = bcQuatA_FromMtx((Object_143799A90*)sub_00000001406E8540((D2Record141374A40Strc*)pLocal21));
+            __m128 nLocal28 = bcQuatA_FromMtx((bcMtx44*)sub_00000001406E8540((D2Record141374A40Strc*)pLocal21));
             sub_00000001414DB120(pLocal27, nLocal26, nLocal28);
         }
         sub_000000014106FA40((Object_14106FA40*)pLocal21, (Object_14106FA40_1*)sub_00000001406E8540((D2Record141374A40Strc*)pLocal21));

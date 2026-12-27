@@ -9,27 +9,26 @@ extern "C" __declspec(dllimport) void __stdcall FindClose(void*);
 struct FILE;
 struct Object_14033A3B0;
 struct Object_141963850;
-struct Object_141963850_1;
-struct Object_141963850_1;
+struct bcDateTime;
 struct Object_141963850_3;
 struct Object_141963850
 {
     void* _unk0x00[2];
 };
-struct Object_141963850_1
+struct bcDateTime
 {
     char _unk0x00[0x8];
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    int n14;                            // 0x14
-    int n18;                            // 0x18
+    int min;                                // 0x08
+    int hour;                               // 0x0C
+    int day;                                // 0x10
+    int month;                              // 0x14
+    int year;                               // 0x18
     char _unk0x1C[0xC];
 };
 struct Object_141963850_3
 {
     char _unk0x00[0x2C];
-    unsigned char n2C;                  // 0x2C
+    unsigned char n2C;                      // 0x2C
     char _unk0x2D[0x223];
 };
 
@@ -44,7 +43,7 @@ int sub_00000001419680B0(short*, void*, void*, ...);   // 0x00000001419680B0
 int sub_0000000143701630();   // 0x0000000143701630
 unsigned long long sub_0000000143794CB0();   // 0x0000000143794CB0
 int sub_0000000143794FC0();   // 0x0000000143794FC0
-Object_141963850_1 bcToDateTime(unsigned long long, int);   // 0x0000000143798610
+bcDateTime bcToDateTime(unsigned long long, int);   // 0x0000000143798610
 // iblis: differs it hands back a struct
 extern "C" int fclose(void*);
 
@@ -73,10 +72,10 @@ void FlushLogs()
         void* pLocal5 = (void*)sub_0000000143794CB0();
         int nLocal6 = sub_0000000143794FC0();
         void* pLocal7 = pLocal5;
-        Object_141963850_1 tLocal8 = bcToDateTime((unsigned long long)pLocal7, nLocal6);
-        int nLocal9 = tLocal8.n14 + 1;
+        bcDateTime tLocal8 = bcToDateTime((unsigned long long)pLocal7, nLocal6);
+        int nLocal9 = tLocal8.month + 1;
         char aLocal10[528];
-        sub_00000001419680B0((short*)aLocal10, (void*)(unsigned long long)(unsigned int)sub_0000000141966340(aLocal10), (void*)L"s%02d%02d%02d-%02d%02d", tLocal8.n18 % 100, nLocal9, tLocal8.n10, tLocal8.n0C, tLocal8.n08);
+        sub_00000001419680B0((short*)aLocal10, (void*)(unsigned long long)(unsigned int)sub_0000000141966340(aLocal10), (void*)L"s%02d%02d%02d-%02d%02d", tLocal8.year % 100, nLocal9, tLocal8.day, tLocal8.hour, tLocal8.min);
         if (CreateDirectoryW(aLocal10, 0))
         {
             Object_141963850_3 tLocal12;

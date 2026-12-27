@@ -13,9 +13,9 @@ struct Object_143321C30;
 struct Object_14332E790;
 struct Object_143362D60;
 struct Object_14336F550;
-struct Object_1433993F0;
-struct Object_1433993F0_1;
-struct Object_1433993F0_3;
+namespace pm_dx12 { struct DescriptorTableBounds; }
+namespace pm_dx12 { struct DescriptorLayout; }
+namespace pm_dx12 { struct Shader; }
 struct Target_143362DD0;
 struct Object_143358DC0;
 struct Object_143358DC0_1;
@@ -31,16 +31,16 @@ struct Object_143358DC0_10;
 struct Object_143358DC0_11;
 struct Object_143358DC0
 {
-    void* p00;                          // 0x00
-    Object_143358DC0_9* p08;            // 0x08
-    void* p10;                          // 0x10
+    void* p00;                              // 0x00
+    Object_143358DC0_9* p08;                // 0x08
+    void* p10;                              // 0x10
 };
 struct Object_143358DC0_1
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x50];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
 };
 struct Object_143358DC0_2
 {
@@ -49,9 +49,9 @@ struct Object_143358DC0_2
 struct Object_143358DC0_3
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
-    unsigned int n20;                   // 0x20
+    void* p10;                              // 0x10
+    void* p18;                              // 0x18
+    unsigned int n20;                       // 0x20
 };
 struct Object_143358DC0_4
 {
@@ -64,23 +64,23 @@ struct Object_143358DC0_5
 struct Object_143358DC0_6
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
-    unsigned int n20;                   // 0x20
+    void* p10;                              // 0x10
+    void* p18;                              // 0x18
+    unsigned int n20;                       // 0x20
 };
 struct Object_143358DC0_7
 {
-    void* p00;                          // 0x00
-    unsigned char n08;                  // 0x08
+    void* p00;                              // 0x00
+    unsigned char n08;                      // 0x08
     unsigned char _unk0x09;
     unsigned short _unk0x0A;
     int _unk0x0C;
     void* _unk0x10[1];
-    int n18;                            // 0x18
+    int n18;                                // 0x18
     int _unk0x1C;
-    void* p20;                          // 0x20
-    void* p28;                          // 0x28
-    int n30;                            // 0x30
+    void* p20;                              // 0x20
+    void* p28;                              // 0x28
+    int n30;                                // 0x30
     int _unk0x34;
 };
 struct Object_143358DC0_8
@@ -90,15 +90,15 @@ struct Object_143358DC0_8
 struct Object_143358DC0_9
 {
     char _unk0x00[0x38];
-    unsigned char n38;                  // 0x38
+    unsigned char n38;                      // 0x38
 };
 struct Object_143358DC0_10
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_143358DC0_11
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Interface_143358DC0
 {
@@ -135,7 +135,7 @@ void sub_0000000143377240(void*, void*);   // 0x0000000143377240
 void* sub_0000000143378FA0(void*, void*, void*);   // 0x0000000143378FA0
 void sub_000000014337F260(void*);   // 0x000000014337F260
 void sub_0000000143391AE0(void*);   // 0x0000000143391AE0
-void FillDescriptorTableBounds(Object_1433993F0*, int, Object_1433993F0_1*, long long, Object_1433993F0_3**);   // 0x00000001433993F0
+void FillDescriptorTableBounds(pm_dx12::DescriptorTableBounds*, int, pm_dx12::DescriptorLayout*, long long, pm_dx12::Shader**);   // 0x00000001433993F0
 
 // 0x0000000143358DC0
 void* sub_0000000143358DC0(Object_143358DC0_1* pArg1, void* pArg2, Object_143358DC0* pArg3, Object_143358DC0_11* outPipeline)
@@ -155,7 +155,7 @@ void* sub_0000000143358DC0(Object_143358DC0_1* pArg1, void* pArg2, Object_143358
     pipeline->p18 = sub_000000014336EFD0(&allocator, boundsOffset, (void*)(unsigned long long)rootSignature->n20);
     pipeline->n20 = rootSignature->n20;
     void* shaders = pArg3->p08;
-    FillDescriptorTableBounds((Object_1433993F0*)pipeline->p18, rootSignature->n20, (Object_1433993F0_1*)rootSignature->p18, (unsigned long long)(unsigned int)sub_00000001433765D0(&shaders), (Object_1433993F0_3**)(&shaders));
+    FillDescriptorTableBounds((pm_dx12::DescriptorTableBounds*)pipeline->p18, rootSignature->n20, (pm_dx12::DescriptorLayout*)rootSignature->p18, (unsigned long long)(unsigned int)sub_00000001433765D0(&shaders), (pm_dx12::Shader**)(&shaders));
     Object_143358DC0_7 d3dDesc = {};
     d3dDesc.p00 = rootSignature->p10;
 #line 1648 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx12\\dx12_backend.cpp"

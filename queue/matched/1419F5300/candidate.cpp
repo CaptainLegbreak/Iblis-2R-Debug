@@ -1,7 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Buffer;
-struct Object_1437AE4E0;
+struct bcFileWatcherImpl;
 struct Object_1419F5300;
 struct Object_1419F5300_1;
 struct Object_1419F5300_2;
@@ -24,15 +24,15 @@ struct alignas(8) Object_1419F5300
 struct Object_1419F5300_1
 {
     char _unk0x00[0x20];
-    unsigned char n20;                  // 0x20
+    unsigned char n20;                      // 0x20
     char _unk0x21[0x1F];
-    unsigned char n40;                  // 0x40
+    unsigned char n40;                      // 0x40
     char _unk0x41[0x17];
-    unsigned char n58;                  // 0x58
+    unsigned char n58;                      // 0x58
     char _unk0x59[0x2F];
-    unsigned char n88;                  // 0x88
+    unsigned char n88;                      // 0x88
     char _unk0x89[0x7];
-    unsigned char n90;                  // 0x90
+    unsigned char n90;                      // 0x90
 };
 struct alignas(8) Object_1419F5300_2
 {
@@ -41,35 +41,35 @@ struct alignas(8) Object_1419F5300_2
 struct alignas(8) Object_1419F5300_3
 {
     char _unk0x00[0x18];
-    unsigned char n18;                  // 0x18
+    unsigned char n18;                      // 0x18
     char _unk0x19[0x17];
-    unsigned char n30;                  // 0x30
+    unsigned char n30;                      // 0x30
     char _unk0x31[0x1F];
-    unsigned char n50;                  // 0x50
+    unsigned char n50;                      // 0x50
     char _unk0x51[0x17];
-    unsigned char n68;                  // 0x68
+    unsigned char n68;                      // 0x68
     char _unk0x69[0x17];
-    unsigned char n80;                  // 0x80
+    unsigned char n80;                      // 0x80
     char _unk0x81[0xF];
-    unsigned char n90;                  // 0x90
+    unsigned char n90;                      // 0x90
     char _unk0x91[0x17];
-    unsigned char nA8;                  // 0xA8
+    unsigned char nA8;                      // 0xA8
     char _unk0xA9[0x17];
-    unsigned char nC0;                  // 0xC0
+    unsigned char nC0;                      // 0xC0
     char _unk0xC1[0x17];
-    unsigned char nD8;                  // 0xD8
+    unsigned char nD8;                      // 0xD8
     char _unk0xD9[0x1F];
 };
 struct Object_1419F5300_4
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
     char _unk0x01[0x7];
-    unsigned char n08;                  // 0x08
+    unsigned char n08;                      // 0x08
 };
 struct Object_1419F5300_5
 {
-    int n00;                            // 0x00
-    unsigned char n04;                  // 0x04
+    int n00;                                // 0x00
+    unsigned char n04;                      // 0x04
 };
 struct alignas(8) Object_1419F5300_6
 {
@@ -78,7 +78,7 @@ struct alignas(8) Object_1419F5300_6
 struct Object_1419F5300_7
 {
     char _unk0x00[0x30];
-    unsigned char n30;                  // 0x30
+    unsigned char n30;                      // 0x30
 };
 struct Object_1419F5300_8
 {
@@ -90,22 +90,22 @@ struct alignas(8) Object_1419F5300_9
 };
 struct alignas(8) Object_1419F5300_10
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_1419F5300_11
 {
     char _unk0x00[0x30];
-    unsigned char n30;                  // 0x30
+    unsigned char n30;                      // 0x30
 };
 struct Object_1419F5300_12
 {
-    int n00;                            // 0x00
+    int n00;                                // 0x00
     char _unk0x04[0x4];
-    unsigned char n08;                  // 0x08
+    unsigned char n08;                      // 0x08
     char _unk0x09[0x27];
-    unsigned char n30;                  // 0x30
+    unsigned char n30;                      // 0x30
     char _unk0x31[0x27];
-    unsigned char n58;                  // 0x58
+    unsigned char n58;                      // 0x58
 };
 struct alignas(8) Object_1419F5300_13
 {
@@ -113,12 +113,12 @@ struct alignas(8) Object_1419F5300_13
 };
 struct Object_1419F5300_14
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 
 struct sub_00000001433997B0_Guard
 {
-    ~sub_00000001433997B0_Guard();   // 0x0000000140A26BD0
+    ~sub_00000001433997B0_Guard();          // 0x0000000140A26BD0
     void* _unk0x00[1];
 };
 extern char g_00000001460176E8[];   // 0x00000001460176E8
@@ -159,7 +159,7 @@ void sub_00000001419F9C80(void*, void*, void*);   // 0x00000001419F9C80
 void* sub_00000001419F9E90(void*, void*, void*);   // 0x00000001419F9E90
 void sub_00000001419F9EE0(void*, void*, void*);   // 0x00000001419F9EE0
 void* sub_000000014376CC50(void*, void*, ...);   // 0x000000014376CC50
-void bcStopFileWatcher(Object_1437AE4E0**);   // 0x00000001437AE4E0
+void bcStopFileWatcher(bcFileWatcherImpl**);   // 0x00000001437AE4E0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
 // iblis: differs the types here are placeholders, and the code is the same
 
@@ -245,7 +245,7 @@ void UpdateFileWatch()
             tFrame1.pLocal15 = tFrame1.pLocal2;
             if (sub_00000001419F7B20(&tFrame1.tLocal14, sub_00000001419F9BD0(tFrame1.pLocal15, &tFrame1.tLocal6.n90)))
             {
-                bcStopFileWatcher((Object_1437AE4E0**)(&((Object_1419F5300_7*)sub_00000001419F7BC0(&tFrame1.tLocal14))->n30));
+                bcStopFileWatcher((bcFileWatcherImpl**)(&((Object_1419F5300_7*)sub_00000001419F7BC0(&tFrame1.tLocal14))->n30));
                 tFrame1.pLocal16 = tFrame1.pLocal2;
                 *(Object_1419F5300_8*)(&tFrame1.tLocal6.n18) = *(Object_1419F5300_8*)(&tFrame1.tLocal14);
                 *(Object_1419F5300_8*)(&tFrame1.tLocal6.n30) = *(Object_1419F5300_8*)(&tFrame1.tLocal6.n18);

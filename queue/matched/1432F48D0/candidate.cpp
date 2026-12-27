@@ -2,12 +2,14 @@
 
 struct Object_1432F48D0;
 struct Object_1432F48D0_1;
-struct Object_1432F48D0_2;
-struct Object_1432F48D0_2
+namespace pm_dx11 { struct Device; }
+namespace pm_dx11 {
+struct Device
 {
     char _unk0x00[0x10];
     void* p10;                              // 0x10
 };
+}
 struct Object_1432F48D0_1
 {
     virtual void Slot0();
@@ -29,7 +31,7 @@ void sub_00000001432D9890(void*);   // 0x00000001432D9890
 void sub_00000001433010F0(void*, void*);   // 0x00000001433010F0
 
 // 0x00000001432F48D0
-void sub_00000001432F48D0(Object_1432F48D0_2* pArg1, Object_1432F48D0* shader_)
+void sub_00000001432F48D0(pm_dx11::Device* pArg1, Object_1432F48D0* shader_)
 {
     Object_1432F48D0* shader = shader_;
     if (shader)

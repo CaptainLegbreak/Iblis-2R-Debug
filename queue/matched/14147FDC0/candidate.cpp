@@ -14,8 +14,7 @@ struct Object_141027E40_1;
 struct Object_141123AD0_1;
 struct Object_141133560;
 struct Object_143001D10;
-struct Object_14147FDC0;
-struct Object_14147FDC0;
+struct bcMtx44;
 struct Object_14147FDC0_2;
 struct Object_14147FDC0_3;
 struct Object_14147FDC0_3;
@@ -28,76 +27,76 @@ struct Object_14147FDC0_10;
 struct Object_14147FDC0_11;
 struct Object_14147FDC0_12;
 struct Object_14147FDC0_13;
-struct Object_14147FDC0
+struct bcMtx44
 {
     char _unk0x00[0x30];
-    __m128 n30;                         // 0x30
+    __m128 n30;                             // 0x30
 };
 struct Object_14147FDC0_2
 {
-    __m128 n00;                         // 0x00
-    __m128 n10;                         // 0x10
+    __m128 n00;                             // 0x00
+    __m128 n10;                             // 0x10
 };
 struct Object_14147FDC0_3
 {
     char _unk0x00[0x4];
-    float f04;                          // 0x04
+    float f04;                              // 0x04
     char _unk0x08[0x4];
 };
 struct Object_14147FDC0_5
 {
-    __m128 n00;                         // 0x00
-    __m128 n10;                         // 0x10
-    __m128 n20;                         // 0x20
-    __m128 n30;                         // 0x30
+    __m128 n00;                             // 0x00
+    __m128 n10;                             // 0x10
+    __m128 n20;                             // 0x20
+    __m128 n30;                             // 0x30
 };
 struct Object_14147FDC0_6
 {
     char _unk0x00[0x30];
-    __m128 n30;                         // 0x30
+    __m128 n30;                             // 0x30
 };
 struct Object_14147FDC0_7
 {
     char _unk0x00[0x10];
-    __m128 n10;                         // 0x10
+    __m128 n10;                             // 0x10
     char _unk0x20[0x10];
-    __m128 n30;                         // 0x30
+    __m128 n30;                             // 0x30
 };
 struct Object_14147FDC0_8
 {
     char _unk0x00[0x18];
-    unsigned char n18;                  // 0x18
+    unsigned char n18;                      // 0x18
 };
 struct Object_14147FDC0_10
 {
     char _unk0x00[0x390];
-    unsigned char n390;                 // 0x390
+    unsigned char n390;                     // 0x390
 };
 struct Object_14147FDC0_11
 {
     char _unk0x00[0xC0];
-    unsigned char nC0;                  // 0xC0
+    unsigned char nC0;                      // 0xC0
 };
 struct Object_14147FDC0_12
 {
     char _unk0x00[0xA8];
-    void* pA8;                          // 0xA8
+    void* pA8;                              // 0xA8
 };
 struct Object_14147FDC0_13
 {
-    int n00;                            // 0x00
+    int n00;                                // 0x00
     char _unk0x04[0xC];
-    unsigned char n10;                  // 0x10
+    unsigned char n10;                      // 0x10
     char _unk0x11[0x3F];
-    unsigned char n50;                  // 0x50
+    unsigned char n50;                      // 0x50
     char _unk0x51[0x57];
-    void* pA8;                          // 0xA8
-    int nB0;                            // 0xB0
+    void* pA8;                              // 0xA8
+    int nB0;                                // 0xB0
 };
 
 struct Class_143001A60
 {
-    Object_14147FDC0 sub_0000000143001A60(int);   // 0x0000000143001A60
+    bcMtx44 sub_0000000143001A60(int);      // 0x0000000143001A60
     // iblis: differs it hands back a struct
     void* _unk0x00[1];
 };
@@ -113,7 +112,7 @@ __m128 sub_000000014046D2F0(void*);   // 0x000000014046D2F0
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140BC8B20(void*, void*);   // 0x0000000140BC8B20
 void* sub_0000000140BC8B50(void*, void*);   // 0x0000000140BC8B50
-Object_14147FDC0 sub_0000000141027E40(void*, Object_141027E40_1*);   // 0x0000000141027E40
+bcMtx44 sub_0000000141027E40(void*, Object_141027E40_1*);   // 0x0000000141027E40
 // iblis: differs it hands back a struct
 __m128 sub_0000000141110BB0(__m128, __m128);   // 0x0000000141110BB0
 // iblis: differs a struct is passed by value
@@ -145,11 +144,11 @@ void* sub_00000001417D0030(int);   // 0x00000001417D0030
 void* sub_00000001417D00F0(int, int);   // 0x00000001417D00F0
 void* sub_00000001419EA940();   // 0x00000001419EA940
 void* sub_0000000143001D10(Object_143001D10*, int);   // 0x0000000143001D10
-Object_14147FDC0 bcInverse44(void*);   // 0x000000014379B630
+bcMtx44 bcInverse44(void*);   // 0x000000014379B630
 // iblis: differs it hands back a struct
 bool sub_000000014402E890(void*, void*, E8, E8);   // 0x000000014402E890
 
-extern Object_14147FDC0 g_000000014826EF50;   // 0x000000014826EF50
+extern bcMtx44 g_000000014826EF50;   // 0x000000014826EF50
 // iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014147FDC0
@@ -161,7 +160,7 @@ bool sub_000000014147FDC0(int nArg1, int nArg2, int nArg3, int nArg4, Object_141
     void* pLocal4 = sub_00000001416F7360(EntitySystem::GetInstance());
     int nLocal5 = sub_0000000141480710(nArg1, nArg2, nArg3, pArg5, pLocal2, pLocal3);
     void* pLocal6 = 0;
-    Object_14147FDC0 tLocal7;
+    bcMtx44 tLocal7;
     tLocal7 = g_000000014826EF50;
     Object_14147FDC0_2* pLocal8 = (Object_14147FDC0_2*)sub_00000001417D00F0(nArg2, 0);
     __m128 nLocal9 = pLocal8->n10;
@@ -207,7 +206,7 @@ bool sub_000000014147FDC0(int nArg1, int nArg2, int nArg3, int nArg4, Object_141
         tLocal22.n10 = pLocal3->n10;
         nLocal1 = (unsigned char)sub_000000014402E890(&tLocal22, &tLocal22, (E8)1, (E8)2);
     }
-    *(Object_14147FDC0*)pArg7 = sub_0000000141027E40((void*)&(const Object_14147FDC0&)bcInverse44((void*)&(const Object_14147FDC0&)sub_0000000141027E40(pLocal3, (Object_141027E40_1*)(&tLocal7))), (Object_141027E40_1*)(&tLocal22));
+    *(bcMtx44*)pArg7 = sub_0000000141027E40((void*)&(const bcMtx44&)bcInverse44((void*)&(const bcMtx44&)sub_0000000141027E40(pLocal3, (Object_141027E40_1*)(&tLocal7))), (Object_141027E40_1*)(&tLocal22));
     if (!bcIsStrNullOrEmpty((char*)pLocal6))
     {
         sub_0000000140BC8B50(pArg8, pLocal6);
@@ -242,7 +241,7 @@ bool sub_000000014147FDC0(int nArg1, int nArg2, int nArg3, int nArg4, Object_141
 #line 564 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Prism\\src\\HDOnly\\AttackFX.cpp"
     D2_ASSERT_TEXT(spawnedVfx, "spawnedVfx != nullptr");
     spawnedVfx->n00 = nArg4;
-    *(Object_14147FDC0*)(&spawnedVfx->n10) = *(Object_14147FDC0*)pArg7;
+    *(bcMtx44*)(&spawnedVfx->n10) = *(bcMtx44*)pArg7;
     spawnedVfx->pA8 = pLocal28;
     spawnedVfx->nB0 = sub_000000014147F2E0(nArg6);
     sub_0000000140BC8B20(&spawnedVfx->n50, pArg8);

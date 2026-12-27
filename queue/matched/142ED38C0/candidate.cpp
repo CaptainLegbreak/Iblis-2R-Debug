@@ -1,7 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 
-struct Object_143705E90_1;
+struct OsMemoryStatus;
 struct sub_0000000142E707A0_Record;
 struct Object_142ED38C0;
 struct Object_142ED38C0_1;
@@ -13,7 +13,7 @@ struct Object_142ED38C0_6;
 struct Object_142ED38C0
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
 };
 struct Object_142ED38C0_1
 {
@@ -26,18 +26,18 @@ struct Object_142ED38C0_2
 struct Object_142ED38C0_3
 {
     void* _unk0x00[3];
-    unsigned char n18;                  // 0x18
+    unsigned char n18;                      // 0x18
     unsigned char _unk0x19;
     unsigned short _unk0x1A;
     int _unk0x1C;
     void* _unk0x20[2];
-    void* p30;                          // 0x30
+    void* p30;                              // 0x30
     void* _unk0x38[1];
-    void* p40;                          // 0x40
+    void* p40;                              // 0x40
 };
 struct Object_142ED38C0_5
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
     char _unk0x08[0x28];
 };
 struct Object_142ED38C0_6
@@ -97,7 +97,7 @@ struct Interface_142ED38C0
 };
 
 sub_0000000142E707A0_Record* sub_0000000142B782F0();   // 0x0000000142B782F0
-int sub_0000000143705E90(Object_143705E90_1*);   // 0x0000000143705E90
+int sub_0000000143705E90(OsMemoryStatus*);   // 0x0000000143705E90
 void* sub_0000000143705FC0();   // 0x0000000143705FC0
 
 struct Joined_tLocal2_tLocal4
@@ -116,7 +116,7 @@ void* sub_0000000142ED38C0(void* pArg1)
     *(Object_142ED38C0_2*)(&tLocal3) = *(Object_142ED38C0_2*)(&tJoined.a);
     *(Object_142ED38C0_2*)(&tLocal3.n18) = tJoined.b;
     Object_142ED38C0_5 tLocal5;
-    if (sub_0000000143705E90((Object_143705E90_1*)(&tLocal5)))
+    if (sub_0000000143705E90((OsMemoryStatus*)(&tLocal5)))
     {
         tLocal3.p30 = tLocal5.p00;
     }

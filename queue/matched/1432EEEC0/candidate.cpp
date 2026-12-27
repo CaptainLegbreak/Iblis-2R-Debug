@@ -3,7 +3,7 @@
 struct Object_14101D360;
 struct Object_1432EEEC0;
 struct Object_1432EEEC0_1;
-struct Object_143340E60;
+struct pmReplayAllocator;
 struct Object_1432EEEC0_1
 {
     char _unk0x00[0x10];
@@ -19,7 +19,7 @@ struct Object_1432EEEC0
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 void sub_00000001432E67A0(void*);   // 0x00000001432E67A0
 void* sub_0000000143303020(void*);   // 0x0000000143303020
-void sub_0000000143340E60(Object_143340E60*, void*);   // 0x0000000143340E60
+void sub_0000000143340E60(pmReplayAllocator*, void*);   // 0x0000000143340E60
 
 // 0x00000001432EEEC0
 void* sub_00000001432EEEC0(Object_1432EEEC0_1* pArg1, Object_14101D360* pArg2, void* desc, Object_1432EEEC0** outCmdPool)
@@ -28,7 +28,7 @@ void* sub_00000001432EEEC0(Object_1432EEEC0_1* pArg1, Object_14101D360* pArg2, v
         sub_00000001432E67A0(desc);
     Object_1432EEEC0* cmdPool = (Object_1432EEEC0*)sub_0000000143303020(pArg1->p10);
     cmdPool->p10 = pArg1;
-    sub_0000000143340E60((Object_143340E60*)(&cmdPool->n18), pArg1->p10);
+    sub_0000000143340E60((pmReplayAllocator*)(&cmdPool->n18), pArg1->p10);
     *outCmdPool = cmdPool;
     sub_000000014101D360(pArg2, 0);
     return pArg2;

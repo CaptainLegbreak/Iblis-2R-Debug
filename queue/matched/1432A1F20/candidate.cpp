@@ -4,17 +4,17 @@ enum class E8 : unsigned char {};
 struct Object_1432B3A10;
 struct Object_1432B3BC0;
 struct Object_1432B4500;
-struct Object_1432A1F20;
-struct Object_1432A1F20
+struct pmTextureViewDesc;
+struct pmTextureViewDesc
 {
     char _unk0x00[0x8];
-    E8 n08;                             // 0x08
-    E8 n09;                             // 0x09
+    E8 type;                                // 0x08
+    E8 format;                              // 0x09
     char _unk0x0A[0x2];
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    int n14;                            // 0x14
-    int n18;                            // 0x18
+    int n0C;                                // 0x0C
+    int n10;                                // 0x10
+    int n14;                                // 0x14
+    int n18;                                // 0x18
 };
 
 namespace pmPackedTextureDesc {
@@ -31,16 +31,16 @@ int Type(Object_1432B4500*);   // 0x00000001432B4500
 int pmGetSliceCount(unsigned char, int);   // 0x00000001433CB450
 
 // 0x00000001432A1F20
-void pmInitTextureViewDescDefaults(Object_1432A1F20* viewDesc, void* packedTexDesc)
+void pmInitTextureViewDescDefaults(pmTextureViewDesc* viewDesc, void* packedTexDesc)
 {
     unsigned char type = packedTexDesc ? (unsigned char)pmPackedTextureDesc::Type((Object_1432B4500*)packedTexDesc) : (unsigned char)9;
-    if (viewDesc->n08 == (E8)9)
+    if (viewDesc->type == (E8)9)
     {
-        viewDesc->n08 = (E8)type;
+        viewDesc->type = (E8)type;
     }
-    if (viewDesc->n09 == (E8)136 && packedTexDesc)
+    if (viewDesc->format == (E8)136 && packedTexDesc)
     {
-        viewDesc->n09 = (E8)(unsigned char)sub_00000001432B3A10((Object_1432B3A10*)packedTexDesc);
+        viewDesc->format = (E8)(unsigned char)sub_00000001432B3A10((Object_1432B3A10*)packedTexDesc);
     }
     if (!viewDesc->n10)
     {

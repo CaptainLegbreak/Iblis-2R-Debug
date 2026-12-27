@@ -25,20 +25,20 @@ struct Object_1432E9D70_1
 #pragma pack(pop)
 struct Object_1432E9D70
 {
-    unsigned char n00;                      // 0x00
+    unsigned char type;                     // 0x00
     char _unk0x01[0x3];
-    int n04;                                // 0x04
-    unsigned char n08;                      // 0x08
-    Object_1432E9D70_1 t09;                 // 0x09
+    int usage;                              // 0x04
+    unsigned char format;                   // 0x08
+    Object_1432E9D70_1 layout;              // 0x09
     char _unk0x12[0x2];
-    Object_1432E9D70_2 t14;                 // 0x14
-    int n20;                                // 0x20
-    int n24;                                // 0x24
-    unsigned char n28;                      // 0x28
+    Object_1432E9D70_2 extent;              // 0x14
+    int arrayLayers;                        // 0x20
+    int mipLevels;                          // 0x24
+    unsigned char sampleCount;              // 0x28
     char _unk0x29[0x13];
-    unsigned char n3C;                      // 0x3C
-    unsigned char n3D;                      // 0x3D
-    unsigned char n3E;                      // 0x3E
+    unsigned char allowsFormatConversion;   // 0x3C
+    unsigned char disableCompression;       // 0x3D
+    unsigned char memoryless;               // 0x3E
 };
 struct Object_1432B4500
 {
@@ -74,21 +74,21 @@ namespace pmPackedTextureDesc { void Unpack(Object_1432B4500* pArg1, Object_1432
 // 0x00000001432E9D70
 void pmPackedTextureDesc::Unpack(Object_1432B4500* pArg1, Object_1432E9D70* desc)
 {
-    desc->n00 = pmPackedTextureDesc::Type(pArg1);
-    desc->n08 = sub_00000001432B3A10((Object_1432B3A10*)pArg1);
+    desc->type = pmPackedTextureDesc::Type(pArg1);
+    desc->format = sub_00000001432B3A10((Object_1432B3A10*)pArg1);
     Object_1432E9D70_1 tLocal1;
     Object_143363630_1(&tLocal1);
-    desc->t09 = tLocal1;
+    desc->layout = tLocal1;
     Object_1432E9D70_2 tLocal2;
     tLocal2.n00 = sub_00000001432EA020((int*)pArg1);
     tLocal2.n04 = sub_00000001432E9840((unsigned int*)pArg1);
     tLocal2.n08 = pmPackedTextureDesc::Depth(pArg1);
-    desc->t14 = tLocal2;
-    desc->n20 = pmPackedTextureDesc::ArrayLayers(pArg1);
-    desc->n24 = pmPackedTextureDesc::MipLevels((Object_1432B3BC0*)pArg1);
-    desc->n28 = sub_00000001432E99D0((Object_1432E99D0*)pArg1);
-    desc->n04 = sub_00000001432E9F40((Object_1432E9F40*)pArg1);
-    desc->n3C = sub_00000001432E95B0((Object_1432E95B0*)pArg1);
-    desc->n3D = sub_00000001432E9620((Object_1432E9620*)pArg1);
-    desc->n3E = (unsigned char)(pArg1->n08 >> 7 & 1);
+    desc->extent = tLocal2;
+    desc->arrayLayers = pmPackedTextureDesc::ArrayLayers(pArg1);
+    desc->mipLevels = pmPackedTextureDesc::MipLevels((Object_1432B3BC0*)pArg1);
+    desc->sampleCount = sub_00000001432E99D0((Object_1432E99D0*)pArg1);
+    desc->usage = sub_00000001432E9F40((Object_1432E9F40*)pArg1);
+    desc->allowsFormatConversion = sub_00000001432E95B0((Object_1432E95B0*)pArg1);
+    desc->disableCompression = sub_00000001432E9620((Object_1432E9620*)pArg1);
+    desc->memoryless = (unsigned char)(pArg1->n08 >> 7 & 1);
 }

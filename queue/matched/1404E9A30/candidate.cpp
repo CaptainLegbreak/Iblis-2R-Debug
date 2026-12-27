@@ -6,7 +6,7 @@ struct Object_140384160;
 struct Object_14040D610;
 struct Object_14040DB70;
 struct Object_14041E630_1;
-struct Object_143705E90_1;
+struct OsMemoryStatus;
 struct Object_1404E9A30;
 struct Object_1404E9A30_1;
 struct Object_1404E9A30_2;
@@ -15,7 +15,7 @@ struct Object_1404E9A30_4;
 struct Object_1404E9A30_5;
 struct Object_140384160
 {
-    Object_140384160(void*);   // 0x0000000140384160
+    Object_140384160(void*);                // 0x0000000140384160
     Object_140384160(const Object_140384160&);
     void* _unk0x00[2];
 };
@@ -25,18 +25,18 @@ struct Object_1404E9A30
 };
 struct Object_1404E9A30_1
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
+    int n00;                                // 0x00
+    int n04;                                // 0x04
     int _unk0x08[0xC];
-    int n38;                            // 0x38
+    int n38;                                // 0x38
     int _unk0x3C[0x19];
 };
 struct Object_1404E9A30_2
 {
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
+    void* p18;                              // 0x18
     char _unk0x20[0x10];
 };
 struct Object_1404E9A30_3
@@ -53,10 +53,10 @@ struct Object_1404E9A30_5
 };
 struct String_1404E9A30
 {
-    char* p00;                          // 0x00
-    unsigned long long n08;             // 0x08
-    unsigned long long n10;             // 0x10
-    char a18[16];                       // 0x18
+    char* p00;                              // 0x00
+    unsigned long long n08;                 // 0x08
+    unsigned long long n10;                 // 0x10
+    char a18[16];                           // 0x18
 };
 
 extern char g_0000000145C11A98[];   // 0x0000000145C11A98
@@ -77,6 +77,7 @@ void* sub_000000014033D8E0(void*, void*);   // 0x000000014033D8E0
 void* c_str(void*);   // 0x000000014033DC20
 int sub_00000001403694D0();   // 0x00000001403694D0
 void* sub_00000001403C2910(void*, void*);   // 0x00000001403C2910
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014040D610(Object_14040D610*, int, int, int, int);   // 0x000000014040D610
 void* sub_000000014040DB70(Object_14040DB70*);   // 0x000000014040DB70
 void sub_00000001404EA4F0();   // 0x00000001404EA4F0
@@ -95,7 +96,7 @@ bool GetRenderingToHD();   // 0x000000014158F0B0
 void sub_00000001416D2B40(void*, Object_14041E630_1*, void*, float);   // 0x00000001416D2B40
 void sub_00000001416D4C10(int, int, void*, ...);   // 0x00000001416D4C10
 int sub_0000000143701630();   // 0x0000000143701630
-int sub_0000000143705E90(Object_143705E90_1*);   // 0x0000000143705E90
+int sub_0000000143705E90(OsMemoryStatus*);   // 0x0000000143705E90
 void* sub_000000014376CC50(void*, void*, ...);   // 0x000000014376CC50
 int sub_0000000143E94060();   // 0x0000000143E94060
 int sub_0000000143E940B0();   // 0x0000000143E940B0
@@ -154,7 +155,7 @@ void DrawUpdateFPS()
     sub_000000014033D8E0(&aLocal4, c_str(sub_000000014376CC50(&aLocal12, pLocal11, nLocal10)));
     FreeBuffer(*(Buffer*)&aLocal12);
     Object_1404E9A30_2 tLocal13;
-    sub_0000000143705E90((Object_143705E90_1*)(&tLocal13));
+    sub_0000000143705E90((OsMemoryStatus*)(&tLocal13));
     int nLocal14 = sub_0000000140536CA0();
     int nLocal15 = sub_0000000140536C90();
     sub_00000001416D4C10(85, 30, (void*)"Mouse: %d, %d", nLocal15, nLocal14);

@@ -5,7 +5,7 @@ struct Object_14101D360;
 struct Object_14101D820;
 struct Object_14327DCC0;
 struct Object_14327DCC0_1;
-struct Object_1432A1F20;
+struct pmTextureViewDesc;
 struct Object_1432B3BE0;
 struct Object_1432B3BE0_1;
 struct Object_1433D1B10;
@@ -22,36 +22,36 @@ struct Object_14328B780_7;
 struct Object_14328B780_8;
 struct Object_14328B780
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
     unsigned char _unk0x08;
-    E8 n09;                             // 0x09
+    E8 n09;                                 // 0x09
     unsigned short _unk0x0A;
     int _unk0x0C;
     void* _unk0x10[1];
-    int n18;                            // 0x18
+    int n18;                                // 0x18
     int _unk0x1C;
     void* _unk0x20[1];
 };
 struct Object_14328B780_2
 {
     char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
+    unsigned char n08;                      // 0x08
     char _unk0x09[0x1F];
-    unsigned char n28;                  // 0x28
+    unsigned char n28;                      // 0x28
     char _unk0x29[0x15];
-    unsigned char n3E;                  // 0x3E
+    unsigned char n3E;                      // 0x3E
     char _unk0x3F[0x11];
 };
 struct Object_14328B780_3
 {
     char _unk0x00[0x20];
-    void* p20;                          // 0x20
+    void* p20;                              // 0x20
     char _unk0x28[0x8];
-    void* p30;                          // 0x30
+    void* p30;                              // 0x30
     char _unk0x38[0x28];
-    unsigned char n60;                  // 0x60
+    unsigned char n60;                      // 0x60
     char _unk0x61[0x147];
-    unsigned char n1A8;                 // 0x1A8
+    unsigned char n1A8;                     // 0x1A8
 };
 struct Object_14328B780_4
 {
@@ -61,11 +61,11 @@ struct Object_14328B780_4
 };
 struct Object_14328B780_5
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_14328B780_6
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_14328B780_7
 {
@@ -73,11 +73,11 @@ struct Object_14328B780_7
 };
 struct Object_14328B780_8
 {
-    unsigned char n00;                  // 0x00
-    unsigned char n01;                  // 0x01
-    unsigned char n02;                  // 0x02
+    unsigned char n00;                      // 0x00
+    unsigned char n01;                      // 0x01
+    unsigned char n02;                      // 0x02
     char _unk0x03[0x1];
-    int n04;                            // 0x04
+    int n04;                                // 0x04
 };
 struct Interface_14328B780
 {
@@ -212,7 +212,7 @@ struct Interface_14328B780_1
 
 struct sub_00000001433997B0_Guard
 {
-    ~sub_00000001433997B0_Guard();   // 0x0000000140A26BD0
+    ~sub_00000001433997B0_Guard();          // 0x0000000140A26BD0
     void* _unk0x00[1];
 };
 void* sub_0000000140A26B90(void*, void*);   // 0x0000000140A26B90
@@ -221,7 +221,7 @@ void* sub_000000014101D820(Object_14101D820*);   // 0x000000014101D820
 bool sub_000000014101F7F0(unsigned char*);   // 0x000000014101F7F0
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs it takes any number of arguments after these
-void pmInitTextureViewDescDefaults(Object_1432A1F20*, void*);   // 0x00000001432A1F20
+void pmInitTextureViewDescDefaults(pmTextureViewDesc*, void*);   // 0x00000001432A1F20
 void* sub_00000001432B0370(void*, void*);   // 0x00000001432B0370
 namespace pmPackedTextureDesc {
 void Pack(Object_1432B3BE0*, Object_1432B3BE0_1*);   // 0x00000001432B3BE0
@@ -252,7 +252,7 @@ void* sub_000000014328B780(Object_14328B780_3* pArg1, Object_14328B780_6* pArg2,
     }
     Object_14328B780_7 tLocal6;
     pmPackedTextureDesc::Pack((Object_1432B3BE0*)(&tLocal6), (Object_1432B3BE0_1*)(&tLocal2));
-    pmInitTextureViewDescDefaults((Object_1432A1F20*)(&tLocal1), &tLocal6);
+    pmInitTextureViewDescDefaults((pmTextureViewDesc*)(&tLocal1), &tLocal6);
     void* pLocal7;
     sub_0000000140A26B90(&pLocal7, &pArg1->n60);
     Object_14328B780_8* pLocal8 = (Object_14328B780_8*)sub_00000001432B0370(&pArg1->n1A8, pArg4);

@@ -1,38 +1,40 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_1432D0F30;
-struct Object_1432D0F30_1;
-struct Object_1432D0F30_2;
-struct Object_1432D0F30
+namespace pm_dxgi { struct SwapChain; }
+struct pmHdrMetadata;
+struct DXGI_HDR_METADATA_HDR10;
+namespace pm_dxgi {
+struct SwapChain
 {
     char _unk0x00[0x28];
-    void* p28;                          // 0x28
+    void* dxgiSwapChain4;                   // 0x28
 };
-struct Object_1432D0F30_1
+}
+struct pmHdrMetadata
 {
-    float f00;                          // 0x00
-    float f04;                          // 0x04
-    float f08;                          // 0x08
-    float f0C;                          // 0x0C
-    float f10;                          // 0x10
-    float f14;                          // 0x14
-    float f18;                          // 0x18
-    float f1C;                          // 0x1C
-    float f20;                          // 0x20
-    float f24;                          // 0x24
-    float f28;                          // 0x28
-    float f2C;                          // 0x2C
+    float f00;                              // 0x00
+    float f04;                              // 0x04
+    float f08;                              // 0x08
+    float f0C;                              // 0x0C
+    float f10;                              // 0x10
+    float f14;                              // 0x14
+    float f18;                              // 0x18
+    float f1C;                              // 0x1C
+    float minLuminance;                     // 0x20
+    float maxLuminance;                     // 0x24
+    float maxContentLightLevel;             // 0x28
+    float maxFrameAverageLightLevel;        // 0x2C
 };
-struct Object_1432D0F30_2
+struct DXGI_HDR_METADATA_HDR10
 {
-    unsigned short a00[2];
-    unsigned short a04[2];
-    unsigned short a08[2];
-    unsigned short a0C[2];
-    int n10;                            // 0x10
-    int n14;                            // 0x14
-    unsigned short n18;                 // 0x18
-    unsigned short n1A;                 // 0x1A
+    unsigned short RedPrimary[2];
+    unsigned short GreenPrimary[2];
+    unsigned short BluePrimary[2];
+    unsigned short WhitePoint[2];
+    int MaxMasteringLuminance;              // 0x10
+    int MinMasteringLuminance;              // 0x14
+    unsigned short MaxContentLightLevel;    // 0x18
+    unsigned short MaxFrameAverageLightLevel; // 0x1A
     char _unk0x1C[0x4];
 };
 struct Interface_1432D0F30
@@ -82,23 +84,23 @@ struct Interface_1432D0F30
 
 
 // 0x00000001432D0F30
-void sub_00000001432D0F30(void* pArg1, Object_1432D0F30* swapChain, Object_1432D0F30_1* metadata)
+void sub_00000001432D0F30(void* pArg1, pm_dxgi::SwapChain* swapChain, pmHdrMetadata* metadata)
 {
-    if (swapChain->p28)
+    if (swapChain->dxgiSwapChain4)
     {
-        Object_1432D0F30_2 dxgiMetadata;
-        dxgiMetadata.a00[0] = (unsigned short)(int)(metadata->f00 * 50000.0f);
-        dxgiMetadata.a00[1] = (unsigned short)(int)(metadata->f04 * 50000.0f);
-        dxgiMetadata.a04[0] = (unsigned short)(int)(metadata->f08 * 50000.0f);
-        dxgiMetadata.a04[1] = (unsigned short)(int)(metadata->f0C * 50000.0f);
-        dxgiMetadata.a08[0] = (unsigned short)(int)(metadata->f10 * 50000.0f);
-        dxgiMetadata.a08[1] = (unsigned short)(int)(metadata->f14 * 50000.0f);
-        dxgiMetadata.a0C[0] = (unsigned short)(int)(metadata->f18 * 50000.0f);
-        dxgiMetadata.a0C[1] = (unsigned short)(int)(metadata->f1C * 50000.0f);
-        dxgiMetadata.n10 = (int)(long long)(metadata->f24 * 10000.0f);
-        dxgiMetadata.n14 = (int)(long long)(metadata->f20 * 10000.0f);
-        dxgiMetadata.n18 = (unsigned short)(int)metadata->f28;
-        dxgiMetadata.n1A = (unsigned short)(int)metadata->f2C;
-        ((Interface_1432D0F30*)swapChain->p28)->vf40(1, 28, &dxgiMetadata);
+        DXGI_HDR_METADATA_HDR10 dxgiMetadata;
+        dxgiMetadata.RedPrimary[0] = (unsigned short)(int)(metadata->f00 * 50000.0f);
+        dxgiMetadata.RedPrimary[1] = (unsigned short)(int)(metadata->f04 * 50000.0f);
+        dxgiMetadata.GreenPrimary[0] = (unsigned short)(int)(metadata->f08 * 50000.0f);
+        dxgiMetadata.GreenPrimary[1] = (unsigned short)(int)(metadata->f0C * 50000.0f);
+        dxgiMetadata.BluePrimary[0] = (unsigned short)(int)(metadata->f10 * 50000.0f);
+        dxgiMetadata.BluePrimary[1] = (unsigned short)(int)(metadata->f14 * 50000.0f);
+        dxgiMetadata.WhitePoint[0] = (unsigned short)(int)(metadata->f18 * 50000.0f);
+        dxgiMetadata.WhitePoint[1] = (unsigned short)(int)(metadata->f1C * 50000.0f);
+        dxgiMetadata.MaxMasteringLuminance = (int)(long long)(metadata->maxLuminance * 10000.0f);
+        dxgiMetadata.MinMasteringLuminance = (int)(long long)(metadata->minLuminance * 10000.0f);
+        dxgiMetadata.MaxContentLightLevel = (unsigned short)(int)metadata->maxContentLightLevel;
+        dxgiMetadata.MaxFrameAverageLightLevel = (unsigned short)(int)metadata->maxFrameAverageLightLevel;
+        ((Interface_1432D0F30*)swapChain->dxgiSwapChain4)->vf40(1, 28, &dxgiMetadata);
     }
 }

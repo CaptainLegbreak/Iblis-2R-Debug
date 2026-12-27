@@ -16,98 +16,98 @@ struct Object_142D59FA0_2;
 struct Object_142D59FA0_4;
 struct Vector3_142D5DD90
 {
-    float x;                            // 0x00
-    float y;                            // 0x04
-    float z;                            // 0x08
+    float x;                                // 0x00
+    float y;                                // 0x04
+    float z;                                // 0x08
 };
-struct Matrix_142D5DD90
+struct bcMtx44
 {
-    __m128 n00;                         // 0x00
-    __m128 n10;                         // 0x10
-    __m128 n20;                         // 0x20
-    __m128 n30;                         // 0x30
+    __m128 n00;                             // 0x00
+    __m128 n10;                             // 0x10
+    __m128 n20;                             // 0x20
+    __m128 n30;                             // 0x30
 };
 struct Matrix_142D58980
 {
     Matrix_142D58980(int);
-    float m00, m01, m02, m03;           // 0x00
-    float m10, m11, m12, m13;           // 0x10
-    float m20, m21, m22, m23;           // 0x20
-    float m30, m31, m32, m33;           // 0x30
+    float m00, m01, m02, m03;               // 0x00
+    float m10, m11, m12, m13;               // 0x10
+    float m20, m21, m22, m23;               // 0x20
+    float m30, m31, m32, m33;               // 0x30
 };
 struct Box_1410CA130
 {
-    Vector3_142D5DD90 tMinimum;         // 0x00
-    Vector3_142D5DD90 tMaximum;         // 0x0C
-    Vector3_142D5DD90 tColor;           // 0x18
+    Vector3_142D5DD90 tMinimum;             // 0x00
+    Vector3_142D5DD90 tMaximum;             // 0x0C
+    Vector3_142D5DD90 tColor;               // 0x18
 };
 struct Frustum_142D58770
 {
-    char a00[0x80];                     // 0x00
+    char a00[0x80];                         // 0x00
 };
 struct Tile_142D59020
 {
-    int x;                              // 0x00
-    int y;                              // 0x04
+    int x;                                  // 0x00
+    int y;                                  // 0x04
 };
 struct Instance_142D5DD90
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    int n14;                            // 0x14
-    int n18;                            // 0x18
-    int n1C;                            // 0x1C
-    float f20;                          // 0x20
-    float f24;                          // 0x24
-    Matrix_142D5DD90 t30;               // 0x30
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+    int n10;                                // 0x10
+    int n14;                                // 0x14
+    int n18;                                // 0x18
+    int n1C;                                // 0x1C
+    float f20;                              // 0x20
+    float f24;                              // 0x24
+    bcMtx44 t30;                            // 0x30
 };
 struct Decal_142D5DD90
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    int n14;                            // 0x14
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+    int n10;                                // 0x10
+    int n14;                                // 0x14
     char _unk0x18[0x10];
-    unsigned char n28;                  // 0x28
+    unsigned char n28;                      // 0x28
     char _unk0x29[0x97];
-    int nC0;                            // 0xC0
-    float fC4;                          // 0xC4
-    int nC8;                            // 0xC8
-    float fCC;                          // 0xCC
-    S8 nD0;                    // 0xD0
+    int nC0;                                // 0xC0
+    float fC4;                              // 0xC4
+    int nC8;                                // 0xC8
+    float fCC;                              // 0xCC
+    S8 nD0;                                 // 0xD0
 };
 struct Output_142D5DD90
 {
-    Frustum_142D58770* p00;             // 0x00
-    S8* p08;                   // 0x08
-    Instance_142D5DD90* p10;            // 0x10
+    Frustum_142D58770* p00;                 // 0x00
+    S8* p08;                                // 0x08
+    Instance_142D5DD90* p10;                // 0x10
 };
 struct Settings_1413AD9E0
 {
     char _unk0x00[0xE];
-    unsigned char n0E;                  // 0x0E
+    unsigned char n0E;                      // 0x0E
 };
 struct Room_14AFCDFF0
 {
     char _unk0x00[0x10];
-    unsigned char n10;                  // 0x10
+    unsigned char n10;                      // 0x10
     char _unk0x11[0x7];
-    float f18;                          // 0x18
+    float f18;                              // 0x18
     char _unk0x1C[0x4];
 };
 struct Name_1403888C0
 {
     char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
+    unsigned char n08;                      // 0x08
 };
 struct Renderer_142D5DD90
 {
-    void sub_00000001410CA130(const Matrix_142D5DD90&, const Box_1410CA130&, int);   // 0x00000001410CA130
+    void sub_00000001410CA130(const bcMtx44&, const Box_1410CA130&, int); // 0x00000001410CA130
 };
 
 extern bool g_0000000149A631DE;   // 0x0000000149A631DE
@@ -125,7 +125,9 @@ extern bool g_000000014AFEC9C3;   // 0x000000014AFEC9C3
 // iblis: differs the classes the calls show
 void sub_0000000140386E20(void**);   // 0x0000000140386E20
 bool sub_0000000140388800(void*);   // 0x0000000140388800
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001403888C0(void*);   // 0x00000001403888C0
+// iblis: differs the types here are placeholders, and the code is the same
 float bcGetY(__m128);   // 0x000000014046D1F0
 // iblis: differs the classes the calls show
 bool sub_000000014066A300(void*, void*);   // 0x000000014066A300
@@ -136,6 +138,7 @@ void* sub_0000000141801700(Object_141801700*, __m128);   // 0x0000000141801700
 // iblis: differs the classes the calls show
 unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
 void sub_0000000142D366D0(void*, void*);   // 0x0000000142D366D0
+// iblis: differs the types here are placeholders, and the code is the same
 __m128 sub_0000000142D578E0(float);   // 0x0000000142D578E0
 bool sub_0000000142D58340(void*, void*);   // 0x0000000142D58340
 void* sub_0000000142D58650(Object_142D58650_1*);   // 0x0000000142D58650
@@ -144,19 +147,19 @@ Matrix_142D58980 sub_0000000142D58980(void*);   // 0x0000000142D58980
 // iblis: differs the classes the calls show
 Matrix_142D58980 sub_0000000142D59020(void*);   // 0x0000000142D59020
 // iblis: differs the classes the calls show
-Matrix_142D5DD90 sub_0000000142D590D0(Object_142D590D0*, int);   // 0x0000000142D590D0
+bcMtx44 sub_0000000142D590D0(Object_142D590D0*, int);   // 0x0000000142D590D0
 // iblis: differs the classes the calls show
 void sub_0000000142D59FA0(void*, Object_142D59FA0_4*, Object_142D59FA0_1*, Object_142D59FA0_2*);   // 0x0000000142D59FA0
 Vector3_142D5DD90 sub_0000000142D6B080(char);   // 0x0000000142D6B080
 // iblis: differs the classes the calls show
-Matrix_142D5DD90 bcInverse44(void*);   // 0x000000014379B630
+bcMtx44 bcInverse44(void*);   // 0x000000014379B630
 // iblis: differs the classes the calls show
 
 // 0x0000000142D5DD90
 void sub_0000000142D5DD90(Output_142D5DD90* pOutput, int, Decal_142D5DD90* pDecal, void* pObject)
 {
-    Matrix_142D5DD90 tTransform = *(Matrix_142D5DD90*)sub_00000001406E8540((D2Record141374A40Strc*)pObject);
-    __m128 vOffset = sub_0000000142D578E0(-bcGetY(tTransform.n30) + bcGetY(((Matrix_142D5DD90*)sub_0000000141024840(pObject))->n30));
+    bcMtx44 tTransform = *(bcMtx44*)sub_00000001406E8540((D2Record141374A40Strc*)pObject);
+    __m128 vOffset = sub_0000000142D578E0(-bcGetY(tTransform.n30) + bcGetY(((bcMtx44*)sub_0000000141024840(pObject))->n30));
     sub_0000000141801700((Object_141801700*)&tTransform.n30, vOffset);
     tTransform = sub_0000000142D590D0((Object_142D590D0*)&tTransform, pDecal->nC8);
     Frustum_142D58770 tBounds;
@@ -167,7 +170,7 @@ void sub_0000000142D5DD90(Output_142D5DD90* pOutput, int, Decal_142D5DD90* pDeca
         tBox.tColor = { 0.0f, 0.5f, 0.0f };
         tBox.tMinimum = { -g_0000000149A63AD4, 0.0f, -g_0000000149A63AD4 };
         tBox.tMaximum = { g_0000000149A63AD4, g_0000000149A63AD8, g_0000000149A63AD4 };
-        Matrix_142D5DD90 tMatrix = (const Matrix_142D5DD90&)sub_0000000142D58980(&tBounds);
+        bcMtx44 tMatrix = (const bcMtx44&)sub_0000000142D58980(&tBounds);
         ((Renderer_142D5DD90*)sub_0000000142B78350())->sub_00000001410CA130(tMatrix, tBox, 0);
     }
     if (g_0000000149A631DE && !sub_0000000142D58340(pOutput->p00, &tBounds))
@@ -180,7 +183,7 @@ void sub_0000000142D5DD90(Output_142D5DD90* pOutput, int, Decal_142D5DD90* pDeca
         tBox.tMinimum = { -0.5f, -0.5f, -0.5f };
         tBox.tMaximum = { 0.5f, 0.5f, 0.5f };
         tBox.tColor = sub_0000000142D6B080((char)pDecal->nD0);
-        ((Renderer_142D5DD90*)sub_0000000142B78350())->sub_00000001410CA130(*(Matrix_142D5DD90*)sub_00000001406E8540((D2Record141374A40Strc*)pObject), tBox, 0);
+        ((Renderer_142D5DD90*)sub_0000000142B78350())->sub_00000001410CA130(*(bcMtx44*)sub_00000001406E8540((D2Record141374A40Strc*)pObject), tBox, 0);
     }
     if (pDecal->nD0 > *pOutput->p08)
     {
@@ -223,7 +226,7 @@ void sub_0000000142D5DD90(Output_142D5DD90* pOutput, int, Decal_142D5DD90* pDeca
             }
             tInstance.n04 = pDecal->nC0;
             Tile_142D59020 tTile = { x, y };
-            Matrix_142D5DD90 tTileMatrix = (const Matrix_142D5DD90&)sub_0000000142D59020(&tTile);
+            bcMtx44 tTileMatrix = (const bcMtx44&)sub_0000000142D59020(&tTile);
             Frustum_142D58770 tTileBounds;
             sub_0000000142D58770(&tTileBounds, (Object_142D58770*)&tTileMatrix);
             if (g_000000014AFEC9C3)
@@ -232,7 +235,7 @@ void sub_0000000142D5DD90(Output_142D5DD90* pOutput, int, Decal_142D5DD90* pDeca
                 tBox.tColor = { 0.5f, 0.0f, 0.0f };
                 tBox.tMinimum = { -g_0000000149A63ADC, 0.0f, -g_0000000149A63ADC };
                 tBox.tMaximum = { g_0000000149A63ADC, g_0000000149A63AE0, g_0000000149A63ADC };
-                Matrix_142D5DD90 tMatrix = tTileMatrix;
+                bcMtx44 tMatrix = tTileMatrix;
                 __m128 vHeight = sub_0000000142D578E0(g_000000014AFCDFF0[y * 18 + x].f18);
                 sub_0000000141801700((Object_141801700*)&tMatrix.n30, vHeight);
                 ((Renderer_142D5DD90*)sub_0000000142B78350())->sub_00000001410CA130(tMatrix, tBox, 0);

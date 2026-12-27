@@ -19,23 +19,23 @@ struct Object_143358210_8;
 struct Object_143358210_9;
 struct Object_143358210
 {
-    void* p00;                          // 0x00
-    unsigned char n08;                  // 0x08
+    void* p00;                              // 0x00
+    unsigned char n08;                      // 0x08
     char _unk0x09[0x3];
-    unsigned int n0C;                   // 0x0C
-    unsigned int n10;                   // 0x10
-    unsigned char n14;                  // 0x14
+    unsigned int n0C;                       // 0x0C
+    unsigned int n10;                       // 0x10
+    unsigned char n14;                      // 0x14
     char _unk0x15[0x3];
-    unsigned char n18;                  // 0x18
+    unsigned char n18;                      // 0x18
 };
 struct Object_143358210_1
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x50];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
     char _unk0x70[0x888];
-    unsigned char n8F8;                 // 0x8F8
+    unsigned char n8F8;                     // 0x8F8
 };
 struct Object_143358210_2
 {
@@ -48,20 +48,20 @@ struct Object_143358210_3
 struct Object_143358210_4
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
-    unsigned char n20;                  // 0x20
+    void* p10;                              // 0x10
+    void* p18;                              // 0x18
+    unsigned char n20;                      // 0x20
     char _unk0x21[0x47];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
 };
 struct Object_143358210_5
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x8];
-    unsigned char n20;                  // 0x20
+    unsigned char n20;                      // 0x20
     char _unk0x21[0x27];
-    void* p48;                          // 0x48
+    void* p48;                              // 0x48
 };
 struct Object_143358210_6
 {
@@ -69,23 +69,23 @@ struct Object_143358210_6
 };
 struct Object_143358210_7
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_143358210_8
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
+    int Format;                             // 0x00
+    int ViewDimension;                      // 0x04
+    int Shader4ComponentMapping;            // 0x08
     int _unk0x0C;
-    void* p10;                          // 0x10
-    unsigned int n18;                   // 0x18
-    int n1C;                            // 0x1C
-    int n20;                            // 0x20
+    void* Texture2DMSArray;                 // 0x10
+    unsigned int n18;                       // 0x18
+    int n1C;                                // 0x1C
+    int n20;                                // 0x20
     int _unk0x24;
 };
 struct Object_143358210_9
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Interface_143358210
 {
@@ -151,38 +151,38 @@ void* pm_dx12::Device::CreateBufferView(Object_143358210_1* pArg1, void* pArg2, 
         return pArg2;
     }
     Object_143358210_8 srvDesc;
-    srvDesc.n08 = 0x1688;
+    srvDesc.Shader4ComponentMapping = 0x1688;
     switch (desc->n08)
     {
     case 0:
-        srvDesc.n00 = 39;
-        srvDesc.n04 = 1;
-        srvDesc.p10 = (void*)(unsigned long long)(desc->n0C / 4);
+        srvDesc.Format = 39;
+        srvDesc.ViewDimension = 1;
+        srvDesc.Texture2DMSArray = (void*)(unsigned long long)(desc->n0C / 4);
         srvDesc.n18 = desc->n10 / 4;
         srvDesc.n1C = 0;
         srvDesc.n20 = 1;
         break;
     case 1:
-        srvDesc.n00 = 0;
-        srvDesc.n04 = 1;
-        srvDesc.p10 = (void*)(unsigned long long)desc->n0C;
+        srvDesc.Format = 0;
+        srvDesc.ViewDimension = 1;
+        srvDesc.Texture2DMSArray = (void*)(unsigned long long)desc->n0C;
         srvDesc.n18 = desc->n10;
         srvDesc.n1C = stride;
         srvDesc.n20 = 0;
         break;
     case 2:
-        srvDesc.n00 = g_00000001481A4510[(unsigned int)desc->n14];
-        srvDesc.n04 = 1;
-        srvDesc.p10 = (void*)(unsigned long long)desc->n0C;
+        srvDesc.Format = g_00000001481A4510[(unsigned int)desc->n14];
+        srvDesc.ViewDimension = 1;
+        srvDesc.Texture2DMSArray = (void*)(unsigned long long)desc->n0C;
         srvDesc.n18 = desc->n10;
         srvDesc.n1C = 0;
         srvDesc.n20 = 0;
         break;
     case 3:
     {
-        srvDesc.n00 = 0;
-        srvDesc.n04 = 11;
-        srvDesc.p10 = buffer ? (char*)buffer->p18 + desc->n0C : 0;
+        srvDesc.Format = 0;
+        srvDesc.ViewDimension = 11;
+        srvDesc.Texture2DMSArray = buffer ? (char*)buffer->p18 + desc->n0C : 0;
         resource = 0;
     }
     }

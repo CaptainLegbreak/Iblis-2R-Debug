@@ -4,7 +4,7 @@ struct Object_14101D360;
 struct Object_14327DCC0;
 struct Object_14327DCC0_1;
 struct Object_1432E9860;
-struct Object_1432E9860_1;
+struct pmBufferDesc;
 struct Object_143362D60;
 struct Object_143365730;
 struct Object_143365730_1;
@@ -22,13 +22,13 @@ struct Object_143357C30_9;
 struct Object_143357C30
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x50];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
     char _unk0x70[0x38];
-    void* pA8;                          // 0xA8
+    void* pA8;                              // 0xA8
     char _unk0xB0[0x220];
-    unsigned char n2D0;                 // 0x2D0
+    unsigned char n2D0;                     // 0x2D0
 };
 struct Object_143357C30_1
 {
@@ -41,13 +41,13 @@ struct Object_143357C30_2
 struct Object_143357C30_3
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
-    unsigned char n20;                  // 0x20
+    void* p10;                              // 0x10
+    void* p18;                              // 0x18
+    unsigned char n20;                      // 0x20
     char _unk0x21[0x7];
-    unsigned char n28;                  // 0x28
+    unsigned char n28;                      // 0x28
     char _unk0x29[0x3F];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
 };
 struct Object_143357C30_4
 {
@@ -55,34 +55,34 @@ struct Object_143357C30_4
 };
 struct Object_143357C30_5
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_143357C30_6
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+    int n10;                                // 0x10
     char _unk0x14[0x4];
-    void* p18;                          // 0x18
+    void* p18;                              // 0x18
     char _unk0x20[0x8];
 };
 struct Object_143357C30_7
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
     char _unk0x01[0x3];
-    int n04;                            // 0x04
+    int n04;                                // 0x04
     char _unk0x08[0x10];
-    void* p18;                          // 0x18
+    void* p18;                              // 0x18
 };
 struct Object_143357C30_8
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_143357C30_9
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Interface_143357C30
 {
@@ -141,7 +141,7 @@ int sub_00000001430C3A90(int, int);   // 0x00000001430C3A90
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs it takes any number of arguments after these
 namespace pmPackedBufferDesc {
-void Pack(Object_1432E9860*, Object_1432E9860_1*);   // 0x00000001432E9860
+void Pack(Object_1432E9860*, pmBufferDesc*);   // 0x00000001432E9860
 }
 void* sub_0000000143362D60(Object_143362D60*, void*, int);   // 0x0000000143362D60
 void sub_0000000143362DD0(void*, Target_143362DD0*, char const*);   // 0x0000000143362DD0
@@ -165,7 +165,7 @@ void* sub_0000000143357C30(Object_143357C30* pArg1, Object_143357C30_5* pArg2, O
     Object_143357C30_2 tLocal3;
     Object_143357C30_1 tLocal2;
     sub_0000000143377100(&tLocal2, sub_0000000143378D60(&tLocal3, pArg1, &pLocal1));
-    pmPackedBufferDesc::Pack((Object_1432E9860*)(&pLocal1->n20), (Object_1432E9860_1*)pArg3);
+    pmPackedBufferDesc::Pack((Object_1432E9860*)(&pLocal1->n20), (pmBufferDesc*)pArg3);
     void* pLocal4;
     Object_143357C30_4 tLocal5;
     sub_0000000143365730((Object_14101D360*)(&pLocal4), (Object_143365730*)(&tLocal5), (Object_143365730_1*)pArg3);

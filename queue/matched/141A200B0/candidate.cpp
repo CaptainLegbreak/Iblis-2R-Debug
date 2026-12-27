@@ -4,7 +4,7 @@ struct Object_141A200B0;
 struct Object_141A200B0
 {
     char _unk0x00[0x2C];
-    int n2C;                                // 0x2C
+    int m_writePos;                         // 0x2C
 };
 
 namespace pm_dx12 { namespace BundleDescriptorStorage { int GetWriteOffset(Object_141A200B0* pArg1); } }
@@ -12,5 +12,5 @@ namespace pm_dx12 { namespace BundleDescriptorStorage { int GetWriteOffset(Objec
 // 0x0000000141A200B0
 int pm_dx12::BundleDescriptorStorage::GetWriteOffset(Object_141A200B0* pArg1)
 {
-    return pArg1->n2C;
+    return pArg1->m_writePos;
 }

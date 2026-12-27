@@ -15,7 +15,7 @@ struct Object_141450650;
 struct Object_141450650_1;
 struct Object_1414DD6D0;
 struct Object_1414DD6D0_1;
-struct Object_143799A90;
+struct bcMtx44;
 struct Object_14188E590;
 struct Object_14188E590;
 struct Object_14188E590_2;
@@ -31,9 +31,9 @@ struct Object_14188E590_2
 };
 struct Object_14188E590_4
 {
-    __m128 n00;                         // 0x00
-    __m128 n10;                         // 0x10
-    __m128 n20;                         // 0x20
+    __m128 n00;                             // 0x00
+    __m128 n10;                             // 0x10
+    __m128 n20;                             // 0x20
 };
 
 extern __m128 g_0000000145FF6160;   // 0x0000000145FF6160
@@ -54,7 +54,7 @@ __m128 sub_00000001414DD200(void*);   // 0x00000001414DD200
 // iblis: differs the types here are placeholders, and the code is the same
 __m128 sub_00000001414DD6D0(Object_1414DD6D0*, Object_1414DD6D0_1*);   // 0x00000001414DD6D0
 void* sub_000000014188C4A0(void*, float, float, float);   // 0x000000014188C4A0
-__m128 bcQuatA_FromMtx(Object_143799A90*);   // 0x0000000143799A90
+__m128 bcQuatA_FromMtx(bcMtx44*);   // 0x0000000143799A90
 
 extern Object_14188E590 g_000000014826EF50;   // 0x000000014826EF50
 // iblis: differs the types here are placeholders, and the code is the same
@@ -143,7 +143,7 @@ void sub_000000014188E590(Object_14188E590_4* pArg1, void* pArg2, int nArg3)
     __m128 nLocal45 = nLocal44;
     __m128 nLocal46 = g_0000000145FF6200;
     __m128 nLocal47 = sub_00000001414DCC20(&nLocal46, &nLocal45);
-    __m128 nLocal48 = bcQuatA_FromMtx((Object_143799A90*)(&tLocal12));
+    __m128 nLocal48 = bcQuatA_FromMtx((bcMtx44*)(&tLocal12));
     __m128 nLocal49 = nLocal48;
     __m128 nLocal50 = sub_00000001414DD200(&nLocal49);
     pArg1->n10 = nLocal50;

@@ -4,15 +4,15 @@ struct Object_14101D7B0;
 struct Object_1432D3540_1;
 struct Object_1432D8520;
 struct Object_1432CFA10;
-struct Object_1432CFA10_1;
+struct DXGI_OUTPUT_DESC1;
 struct Object_1432CFA10
 {
     void* _unk0x00[3];
 };
-struct Object_1432CFA10_1
+struct DXGI_OUTPUT_DESC1
 {
     char _unk0x00[0x64];
-    int n64;                            // 0x64
+    int ColorSpace;                         // 0x64
     char _unk0x68[0x38];
 };
 struct Interface_1432CFA10
@@ -96,10 +96,10 @@ void* Query(void* pArg1, void* pArg2, int featureLevel, void* nativeViewHandle, 
         void* output6;
         if (((Interface_1432CFA10*)output)->vf0(g_0000000148198400, sub_00000001432D5A00(&output6)) >= 0)
         {
-            Object_1432CFA10_1 outputDesc;
+            DXGI_OUTPUT_DESC1 outputDesc;
             if (((Interface_1432CFA10_1*)output6)->vf27(&outputDesc) >= 0)
             {
-                if (outputDesc.n64 == 12)
+                if (outputDesc.ColorSpace == 12)
                 {
                     alignas(2) unsigned short nLocal11;
                     sub_000000014101D7B0((Object_14101D7B0*)(&nLocal11), 50, 2);
@@ -108,7 +108,7 @@ void* Query(void* pArg1, void* pArg2, int featureLevel, void* nativeViewHandle, 
                     sub_000000014101D7B0((Object_14101D7B0*)(&nLocal12), 38, 4);
                     sub_000000014102BB10(&swapChainFormats, &nLocal12);
                 }
-                if (outputDesc.n64 == 1)
+                if (outputDesc.ColorSpace == 1)
                 {
                     unsigned short nLocal13;
                     sub_000000014101D7B0((Object_14101D7B0*)(&nLocal13), 50, 2);

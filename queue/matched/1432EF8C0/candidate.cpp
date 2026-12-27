@@ -18,25 +18,25 @@ struct Object_1432EF8C0;
 struct Object_1432EF8C0_1;
 struct Object_1432EF8C0_2;
 struct Object_1432EF8C0_3;
-struct Object_1432EF8C0_4;
+namespace pm_dx11 { struct VertexBufferFormat; }
 struct Object_1432EF8C0_5;
 struct Object_1432EF8C0_6;
 struct Object_1432EF8C0_7;
 struct Object_1432EF8C0_8;
-struct Object_1432EF8C0_9;
-struct Object_1432EF8C0_10;
-struct Object_1432EF8C0_11;
+struct pmVertexAttributeDesc;
+struct D3D11_INPUT_ELEMENT_DESC;
+namespace pm_dx11 { struct Shader; }
 struct Object_1432EF8C0_12;
 struct Object_1432EF8C0_13;
 struct Object_1432EF8C0_14;
 struct Object_1432EF8C0_15;
-struct Object_1432EF8C0_16;
-struct Object_1432EF8C0_17;
-struct Object_1432EF8C0_18;
+struct D3D11_SO_DECLARATION_ENTRY;
+struct pmStreamOutEntryDesc;
+namespace pm_dx11 { struct Shader; }
 struct Object_1432EF8C0_19;
 struct Object_1432EF8C0_20;
 struct Object_1432EF8C0_21;
-struct Object_1432EF8C0_22;
+struct pmBlendAttachmentDesc;
 struct Object_1432EF8C0_23;
 struct Object_1432EF8C0_24;
 struct Object_1432EF8C0_25;
@@ -48,9 +48,9 @@ struct Object_1432EF8C0_30;
 struct Object_1432EF8C0
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x40];
-    void* p58;                          // 0x58
+    void* p58;                              // 0x58
 };
 struct Object_1432EF8C0_1
 {
@@ -67,68 +67,70 @@ struct Object_1432EF8C0_20
 struct Object_1432EF8C0_3
 {
     char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
-    unsigned char n09;                  // 0x09
+    unsigned char n08;                      // 0x08
+    unsigned char n09;                      // 0x09
     Object_1432EF8C0_20 a0A[8];
     char _unk0x4A[0x2];
-    unsigned char n4C;                  // 0x4C
-    unsigned char n4D;                  // 0x4D
-    unsigned char n4E;                  // 0x4E
+    unsigned char n4C;                      // 0x4C
+    unsigned char n4D;                      // 0x4D
+    unsigned char n4E;                      // 0x4E
     char _unk0x4F[0x1];
-    int n50;                            // 0x50
-    float f54;                          // 0x54
-    float f58;                          // 0x58
-    unsigned char n5C;                  // 0x5C
+    int n50;                                // 0x50
+    float f54;                              // 0x54
+    float f58;                              // 0x58
+    unsigned char n5C;                      // 0x5C
     char _unk0x5D[0x3];
-    unsigned char n60;                  // 0x60
-    unsigned char n61;                  // 0x61
-    unsigned char n62;                  // 0x62
-    unsigned char n63;                  // 0x63
-    unsigned char n64;                  // 0x64
-    unsigned char n65;                  // 0x65
-    unsigned char n66;                  // 0x66
-    unsigned char n67;                  // 0x67
-    unsigned char n68;                  // 0x68
-    unsigned char n69;                  // 0x69
-    unsigned char n6A;                  // 0x6A
-    unsigned char n6B;                  // 0x6B
-    unsigned char n6C;                  // 0x6C
-    unsigned char n6D;                  // 0x6D
-    unsigned char n6E;                  // 0x6E
+    unsigned char n60;                      // 0x60
+    unsigned char n61;                      // 0x61
+    unsigned char n62;                      // 0x62
+    unsigned char n63;                      // 0x63
+    unsigned char n64;                      // 0x64
+    unsigned char n65;                      // 0x65
+    unsigned char n66;                      // 0x66
+    unsigned char n67;                      // 0x67
+    unsigned char n68;                      // 0x68
+    unsigned char n69;                      // 0x69
+    unsigned char n6A;                      // 0x6A
+    unsigned char n6B;                      // 0x6B
+    unsigned char n6C;                      // 0x6C
+    unsigned char n6D;                      // 0x6D
+    unsigned char n6E;                      // 0x6E
     char _unk0x6F[0x11];
-    void* p80;                          // 0x80
-    Object_1432EF8C0_25* p88;           // 0x88
-    Object_1432EF8C0_26* p90;           // 0x90
-    Object_1432EF8C0_28* p98;           // 0x98
-    Object_1432EF8C0_27* pA0;           // 0xA0
-    Object_1432EF8C0_29* pA8;           // 0xA8
-    unsigned int nB0;                   // 0xB0
+    void* p80;                              // 0x80
+    Object_1432EF8C0_25* p88;               // 0x88
+    Object_1432EF8C0_26* p90;               // 0x90
+    Object_1432EF8C0_28* p98;               // 0x98
+    Object_1432EF8C0_27* pA0;               // 0xA0
+    Object_1432EF8C0_29* pA8;               // 0xA8
+    unsigned int nB0;                       // 0xB0
     char _unk0xB4[0x4];
-    void* pB8;                          // 0xB8
-    E8 nC0;                             // 0xC0
+    void* pB8;                              // 0xB8
+    E8 nC0;                                 // 0xC0
     char _unk0xC1[0x3];
-    int nC4;                            // 0xC4
-    unsigned int nC8;                   // 0xC8
+    int nC4;                                // 0xC4
+    unsigned int nC8;                       // 0xC8
     char _unk0xCC[0x4];
-    void* pD0;                          // 0xD0
-    int nD8;                            // 0xD8
+    void* pD0;                              // 0xD0
+    int nD8;                                // 0xD8
     char _unk0xDC[0x4];
-    void* pE0;                          // 0xE0
-    int nE8;                            // 0xE8
+    void* pE0;                              // 0xE0
+    int nE8;                                // 0xE8
 };
-struct Object_1432EF8C0_4
+namespace pm_dx11 {
+struct VertexBufferFormat
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* desc;                             // 0x10
 };
+}
 struct Object_1432EF8C0_5
 {
     char _unk0x00[0x4];
-    E8 n04;                             // 0x04
+    E8 n04;                                 // 0x04
     char _unk0x05[0x3];
-    unsigned int n08;                   // 0x08
+    unsigned int n08;                       // 0x08
     char _unk0x0C[0x4];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
 };
 struct Object_1432EF8C0_6
 {
@@ -142,64 +144,59 @@ struct Object_1432EF8C0_7
 {
     Object_1432EF8C0_8 a00[32];
 };
-struct Object_1432EF8C0_9
+struct pmVertexAttributeDesc
 {
-    int n00;                            // 0x00
-    unsigned char n04;                  // 0x04
+    int index;                              // 0x00
+    unsigned char format;                   // 0x04
     char _unk0x05[0x3];
-    int n08;                            // 0x08
+    int offset;                             // 0x08
     char _unk0x0C[0x4];
-    void* p10;                          // 0x10
-    int n18;                            // 0x18
+    void* semanticName;                     // 0x10
+    int semanticIndex;                      // 0x18
 };
-struct Object_1432EF8C0_10
+struct D3D11_INPUT_ELEMENT_DESC
 {
-    void* p00;                          // 0x00
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    unsigned int n10;                   // 0x10
-    int n14;                            // 0x14
-    int n18;                            // 0x18
-    int n1C;                            // 0x1C
+    void* SemanticName;                     // 0x00
+    int SemanticIndex;                      // 0x08
+    int Format;                             // 0x0C
+    unsigned int InputSlot;                 // 0x10
+    int AlignedByteOffset;                  // 0x14
+    int InputSlotClass;                     // 0x18
+    int InstanceDataStepRate;               // 0x1C
 };
-struct Object_1432EF8C0_11
-{
-    char _unk0x00[0x30];
-    void* p30;                          // 0x30
-    unsigned int n38;                   // 0x38
-};
+namespace pm_dx11 { struct Shader; }
 struct Object_1432EF8C0_12
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
-    void* p20;                          // 0x20
-    void* p28;                          // 0x28
-    void* p30;                          // 0x30
-    void* p38;                          // 0x38
-    void* p40;                          // 0x40
-    unsigned char n48;                  // 0x48
+    void* p10;                              // 0x10
+    void* p18;                              // 0x18
+    void* p20;                              // 0x20
+    void* p28;                              // 0x28
+    void* p30;                              // 0x30
+    void* p38;                              // 0x38
+    void* p40;                              // 0x40
+    unsigned char n48;                      // 0x48
     char _unk0x49[0x7];
-    void* p50;                          // 0x50
-    void* p58;                          // 0x58
-    int n60;                            // 0x60
+    void* p50;                              // 0x50
+    void* p58;                              // 0x58
+    int n60;                                // 0x60
     char _unk0x64[0x4];
-    void* p68;                          // 0x68
-    void* p70;                          // 0x70
-    void* p78;                          // 0x78
-    void* p80;                          // 0x80
-    void* p88;                          // 0x88
-    void* p90;                          // 0x90
-    void* p98;                          // 0x98
-    void* pA0;                          // 0xA0
-    void* pA8;                          // 0xA8
-    void* pB0;                          // 0xB0
-    void* pB8;                          // 0xB8
-    unsigned char nC0;                  // 0xC0
+    void* p68;                              // 0x68
+    void* p70;                              // 0x70
+    void* p78;                              // 0x78
+    void* p80;                              // 0x80
+    void* p88;                              // 0x88
+    void* p90;                              // 0x90
+    void* p98;                              // 0x98
+    void* pA0;                              // 0xA0
+    void* pA8;                              // 0xA8
+    void* pB0;                              // 0xB0
+    void* pB8;                              // 0xB8
+    unsigned char nC0;                      // 0xC0
 };
 struct Object_1432EF8C0_13
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_1432EF8C0_14
 {
@@ -207,131 +204,134 @@ struct Object_1432EF8C0_14
 };
 struct Object_1432EF8C0_15
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
     char _unk0x01[0x17];
 };
-struct Object_1432EF8C0_16
+struct D3D11_SO_DECLARATION_ENTRY
 {
-    int n00;                            // 0x00
+    int Stream;                             // 0x00
     char _unk0x04[0x4];
-    void* p08;                          // 0x08
-    int n10;                            // 0x10
-    unsigned char n14;                  // 0x14
-    unsigned char n15;                  // 0x15
-    unsigned char n16;                  // 0x16
+    void* SemanticName;                     // 0x08
+    int SemanticIndex;                      // 0x10
+    unsigned char StartComponent;           // 0x14
+    unsigned char ComponentCount;           // 0x15
+    unsigned char OutputSlot;               // 0x16
 };
-struct Object_1432EF8C0_17
+struct pmStreamOutEntryDesc
 {
-    int n00;                            // 0x00
+    int streamIndex;                        // 0x00
     char _unk0x04[0x4];
-    void* p08;                          // 0x08
-    int n10;                            // 0x10
-    unsigned char n14;                  // 0x14
-    unsigned char n15;                  // 0x15
-    unsigned char n16;                  // 0x16
+    void* semanticName;                     // 0x08
+    int semanticIndex;                      // 0x10
+    unsigned char startComponent;           // 0x14
+    unsigned char componentCount;           // 0x15
+    unsigned char outputSlot;               // 0x16
 };
-struct Object_1432EF8C0_18
+namespace pm_dx11 {
+struct Shader
 {
     char _unk0x00[0x30];
-    void* p30;                          // 0x30
-    unsigned int n38;                   // 0x38
+    void* shaderByteCode;                   // 0x30
+    unsigned int shaderByteCodeSize;        // 0x38
+    char _unk0x3C[0x4];
 };
+}
 struct Object_1432EF8C0_21
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    int n14;                            // 0x14
-    int n18;                            // 0x18
-    unsigned char n1C;                  // 0x1C
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+    int n10;                                // 0x10
+    int n14;                                // 0x14
+    int n18;                                // 0x18
+    unsigned char n1C;                      // 0x1C
     char _unk0x1D[0x3];
 };
 struct Object_1432EF8C0_19
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
+    int n00;                                // 0x00
+    int n04;                                // 0x04
     Object_1432EF8C0_21 a08[8];
     char _unk0x108[0x8];
 };
-struct Object_1432EF8C0_22
+struct pmBlendAttachmentDesc
 {
-    unsigned char n00;                  // 0x00
-    unsigned char n01;                  // 0x01
-    unsigned char n02;                  // 0x02
-    unsigned char n03;                  // 0x03
-    unsigned char n04;                  // 0x04
-    unsigned char n05;                  // 0x05
-    unsigned char n06;                  // 0x06
-    unsigned char n07;                  // 0x07
+    unsigned char enable;                   // 0x00
+    unsigned char rgbSrcFactor;             // 0x01
+    unsigned char rgbDstFactor;             // 0x02
+    unsigned char rgbOp;                    // 0x03
+    unsigned char alphaSrcFactor;           // 0x04
+    unsigned char alphaDstFactor;           // 0x05
+    unsigned char alphaOp;                  // 0x06
+    unsigned char writeMask;                // 0x07
 };
 struct Object_1432EF8C0_23
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    float f10;                          // 0x10
-    float f14;                          // 0x14
-    int n18;                            // 0x18
-    int n1C;                            // 0x1C
-    int n20;                            // 0x20
-    int n24;                            // 0x24
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+    float f10;                              // 0x10
+    float f14;                              // 0x14
+    int n18;                                // 0x18
+    int n1C;                                // 0x1C
+    int n20;                                // 0x20
+    int n24;                                // 0x24
     char _unk0x28[0x8];
 };
 struct Object_1432EF8C0_24
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    unsigned char n10;                  // 0x10
-    unsigned char n11;                  // 0x11
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+    unsigned char n10;                      // 0x10
+    unsigned char n11;                      // 0x11
     char _unk0x12[0x2];
-    int n14;                            // 0x14
-    int n18;                            // 0x18
-    int n1C;                            // 0x1C
-    int n20;                            // 0x20
-    int n24;                            // 0x24
-    int n28;                            // 0x28
-    int n2C;                            // 0x2C
-    int n30;                            // 0x30
+    int n14;                                // 0x14
+    int n18;                                // 0x18
+    int n1C;                                // 0x1C
+    int n20;                                // 0x20
+    int n24;                                // 0x24
+    int n28;                                // 0x28
+    int n2C;                                // 0x2C
+    int n30;                                // 0x30
 };
 struct Object_1432EF8C0_25
 {
     char _unk0x00[0x20];
-    void* p20;                          // 0x20
-    void* p28;                          // 0x28
+    void* p20;                              // 0x20
+    void* p28;                              // 0x28
 };
 struct Object_1432EF8C0_26
 {
     char _unk0x00[0x18];
-    void* p18;                          // 0x18
-    void* p20;                          // 0x20
-    void* p28;                          // 0x28
+    void* p18;                              // 0x18
+    void* p20;                              // 0x20
+    void* p28;                              // 0x28
 };
 struct Object_1432EF8C0_27
 {
     char _unk0x00[0x20];
-    void* p20;                          // 0x20
-    void* p28;                          // 0x28
+    void* p20;                              // 0x20
+    void* p28;                              // 0x28
 };
 struct Object_1432EF8C0_28
 {
     char _unk0x00[0x20];
-    void* p20;                          // 0x20
-    void* p28;                          // 0x28
+    void* p20;                              // 0x20
+    void* p28;                              // 0x28
 };
 struct Object_1432EF8C0_29
 {
     char _unk0x00[0x20];
-    void* p20;                          // 0x20
-    void* p28;                          // 0x28
+    void* p20;                              // 0x20
+    void* p28;                              // 0x28
 };
 struct Object_1432EF8C0_30
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Interface_1432EF8C0
 {
@@ -413,41 +413,41 @@ void* sub_00000001432EF8C0_Create(Object_1432EF8C0* pArg1, void* pArg2, Object_1
         Object_1432EF8C0_7 elems;
         for (; bufferIndex < pArg3->nB0; ++bufferIndex)
         {
-            Object_1432EF8C0_4* vbf = (Object_1432EF8C0_4*)((long long*)pArg3->pB8)[bufferIndex];
-            Object_1432EF8C0_5* vbfDesc = (Object_1432EF8C0_5*)vbf->p10;
+            pm_dx11::VertexBufferFormat* vbf = (pm_dx11::VertexBufferFormat*)((long long*)pArg3->pB8)[bufferIndex];
+            Object_1432EF8C0_5* vbfDesc = (Object_1432EF8C0_5*)vbf->desc;
             unsigned int attrIndex = 0;
             for (; attrIndex < vbfDesc->n08; ++attrIndex)
             {
-                Object_1432EF8C0_9* attr = (Object_1432EF8C0_9*)((Object_1432EF8C0_6*)vbfDesc->p10 + attrIndex);
-                Object_1432EF8C0_10* elem = (Object_1432EF8C0_10*)(&elems.a00[elemCount]);
+                pmVertexAttributeDesc* attr = (pmVertexAttributeDesc*)((Object_1432EF8C0_6*)vbfDesc->p10 + attrIndex);
+                D3D11_INPUT_ELEMENT_DESC* elem = (D3D11_INPUT_ELEMENT_DESC*)(&elems.a00[elemCount]);
                 ++elemCount;
-                if (attr->p10)
+                if (attr->semanticName)
                 {
-                    elem->p00 = attr->p10;
-                    elem->n08 = attr->n18;
+                    elem->SemanticName = attr->semanticName;
+                    elem->SemanticIndex = attr->semanticIndex;
                 }
                 else
                 {
-                    elem->p00 = (void*)"Attr";
-                    elem->n08 = attr->n00;
+                    elem->SemanticName = (void*)"Attr";
+                    elem->SemanticIndex = attr->index;
                 }
-                elem->n0C = g_00000001481A0340[(unsigned int)attr->n04];
-                elem->n10 = bufferIndex;
-                elem->n14 = attr->n08;
+                elem->Format = g_00000001481A0340[(unsigned int)attr->format];
+                elem->InputSlot = bufferIndex;
+                elem->AlignedByteOffset = attr->offset;
                 if (vbfDesc->n04 == E8())
                 {
-                    elem->n18 = 0;
-                    elem->n1C = 0;
+                    elem->InputSlotClass = 0;
+                    elem->InstanceDataStepRate = 0;
                 }
                 else
                 {
-                    elem->n18 = 1;
-                    elem->n1C = 1;
+                    elem->InputSlotClass = 1;
+                    elem->InstanceDataStepRate = 1;
                 }
             }
         }
-        Object_1432EF8C0_11* vs = (Object_1432EF8C0_11*)pArg3->p88;
-        hr = ((Interface_1432EF8C0*)pArg1->p58)->vf11(&elems, elemCount, vs->p30, (void*)(unsigned long long)vs->n38, &pipeline->p10);
+        pm_dx11::Shader* vs = (pm_dx11::Shader*)pArg3->p88;
+        hr = ((Interface_1432EF8C0*)pArg1->p58)->vf11(&elems, elemCount, vs->shaderByteCode, (void*)(unsigned long long)vs->shaderByteCodeSize, &pipeline->p10);
         if (hr < 0)
         {
             void* pLocal14;
@@ -469,21 +469,21 @@ void* sub_00000001432EF8C0_Create(Object_1432EF8C0* pArg1, void* pArg2, Object_1
             ((Interface_1432EF8C0_1*)pipeline->p38)->vf2();
             pipeline->p38 = 0;
         }
-        Object_1432EF8C0_18* gs = (Object_1432EF8C0_18*)pArg3->pA8;
+        pm_dx11::Shader* gs = (pm_dx11::Shader*)pArg3->pA8;
         void* soEntries = _alloca((unsigned long long)pArg3->nC8 * 24);
         unsigned int nLocal17 = 0;
         for (; nLocal17 < pArg3->nC8; ++nLocal17)
         {
-            Object_1432EF8C0_17* entryDesc = (Object_1432EF8C0_17*)((Object_1432EF8C0_14*)pArg3->pD0 + nLocal17);
-            Object_1432EF8C0_16* d3dEntry = (Object_1432EF8C0_16*)(&((Object_1432EF8C0_15*)soEntries)[nLocal17].n00);
-            d3dEntry->n00 = entryDesc->n00;
-            d3dEntry->p08 = entryDesc->p08;
-            d3dEntry->n10 = entryDesc->n10;
-            d3dEntry->n14 = entryDesc->n14;
-            d3dEntry->n15 = entryDesc->n15;
-            d3dEntry->n16 = entryDesc->n16;
+            pmStreamOutEntryDesc* entryDesc = (pmStreamOutEntryDesc*)((Object_1432EF8C0_14*)pArg3->pD0 + nLocal17);
+            D3D11_SO_DECLARATION_ENTRY* d3dEntry = (D3D11_SO_DECLARATION_ENTRY*)(&((Object_1432EF8C0_15*)soEntries)[nLocal17].n00);
+            d3dEntry->Stream = entryDesc->streamIndex;
+            d3dEntry->SemanticName = entryDesc->semanticName;
+            d3dEntry->SemanticIndex = entryDesc->semanticIndex;
+            d3dEntry->StartComponent = entryDesc->startComponent;
+            d3dEntry->ComponentCount = entryDesc->componentCount;
+            d3dEntry->OutputSlot = entryDesc->outputSlot;
         }
-        hr = ((Interface_1432EF8C0*)pArg1->p58)->vf14(gs->p30, (unsigned long long)gs->n38, soEntries, pArg3->nC8, pArg3->pE0, pArg3->nD8, pArg3->nE8, 0, &pipeline->p38);
+        hr = ((Interface_1432EF8C0*)pArg1->p58)->vf14(gs->shaderByteCode, (unsigned long long)gs->shaderByteCodeSize, soEntries, pArg3->nC8, pArg3->pE0, pArg3->nD8, pArg3->nE8, 0, &pipeline->p38);
         if (hr < 0)
         {
             void* pLocal20;
@@ -498,15 +498,15 @@ void* sub_00000001432EF8C0_Create(Object_1432EF8C0* pArg1, void* pArg2, Object_1
     unsigned int nLocal22 = 0;
     for (; nLocal22 < 8; ++nLocal22)
     {
-        Object_1432EF8C0_22* blendi = (Object_1432EF8C0_22*)(&pArg3->a0A[nLocal22]);
-        tLocal21.a08[nLocal22].n00 = blendi->n00;
-        tLocal21.a08[nLocal22].n04 = ((int*)g_00000001481A0A20)[(unsigned int)blendi->n01];
-        tLocal21.a08[nLocal22].n08 = ((int*)g_00000001481A0A20)[(unsigned int)blendi->n02];
-        tLocal21.a08[nLocal22].n0C = ((int*)g_00000001481A0A08)[(unsigned int)blendi->n03];
-        tLocal21.a08[nLocal22].n10 = ((int*)g_00000001481A0A20)[(unsigned int)blendi->n04];
-        tLocal21.a08[nLocal22].n14 = ((int*)g_00000001481A0A20)[(unsigned int)blendi->n05];
-        tLocal21.a08[nLocal22].n18 = ((int*)g_00000001481A0A08)[(unsigned int)blendi->n06];
-        tLocal21.a08[nLocal22].n1C = blendi->n07;
+        pmBlendAttachmentDesc* blendi = (pmBlendAttachmentDesc*)(&pArg3->a0A[nLocal22]);
+        tLocal21.a08[nLocal22].n00 = blendi->enable;
+        tLocal21.a08[nLocal22].n04 = ((int*)g_00000001481A0A20)[(unsigned int)blendi->rgbSrcFactor];
+        tLocal21.a08[nLocal22].n08 = ((int*)g_00000001481A0A20)[(unsigned int)blendi->rgbDstFactor];
+        tLocal21.a08[nLocal22].n0C = ((int*)g_00000001481A0A08)[(unsigned int)blendi->rgbOp];
+        tLocal21.a08[nLocal22].n10 = ((int*)g_00000001481A0A20)[(unsigned int)blendi->alphaSrcFactor];
+        tLocal21.a08[nLocal22].n14 = ((int*)g_00000001481A0A20)[(unsigned int)blendi->alphaDstFactor];
+        tLocal21.a08[nLocal22].n18 = ((int*)g_00000001481A0A08)[(unsigned int)blendi->alphaOp];
+        tLocal21.a08[nLocal22].n1C = blendi->writeMask;
     }
     hr = ((Interface_1432EF8C0*)pArg1->p58)->vf20(&tLocal21, &pipeline->p50);
     if (hr < 0)

@@ -13,8 +13,8 @@ struct Object_143312B20_3
 struct Object_143312B20
 {
     char _unk0x00[0x160];
-    Object_143312B20_3 a160[14];
-    void* p240;                         // 0x240
+    Object_143312B20_3 m_inDevice[14];
+    void* m_isValid;                        // 0x240
 };
 struct Object_143312B20_1
 {
@@ -29,35 +29,35 @@ void sub_000000014330C490(Object_14330C490*, Object_14330C490_4*, int, unsigned 
 // 0x0000000143312B20
 void sub_0000000143312B20(Object_143312B20* pArg1, void* queue)
 {
-    if (!pArg1->p240)
+    if (!pArg1->m_isValid)
     {
         return;
     }
     unsigned int firstSlot;
-    sub_00000001432EAC30(&firstSlot, pArg1->p240);
+    sub_00000001432EAC30(&firstSlot, pArg1->m_isValid);
     unsigned int lastSlot;
-    sub_00000001432EAC60(&lastSlot, pArg1->p240);
+    sub_00000001432EAC60(&lastSlot, pArg1->m_isValid);
     int nLocal3 = lastSlot - firstSlot;
     unsigned int slot = firstSlot;
     while (slot <= lastSlot)
     {
         unsigned int batchSize;
-        if ((long long)pArg1->p240 & 1ULL << slot)
+        if ((long long)pArg1->m_isValid & 1ULL << slot)
         {
-            sub_00000001432EAC30(&batchSize, (void*)((unsigned long long)(~(long long)pArg1->p240) >> slot));
+            sub_00000001432EAC30(&batchSize, (void*)((unsigned long long)(~(long long)pArg1->m_isValid) >> slot));
             unsigned int i = slot;
             for (; i < slot + batchSize; ++i)
             {
                 Object_143312B20_1 tLocal7 = {};
-                *(Object_143312B20_1*)(&pArg1->a160[i]) = tLocal7;
+                *(Object_143312B20_1*)(&pArg1->m_inDevice[i]) = tLocal7;
             }
-            sub_000000014330C490((Object_14330C490*)pArg1, (Object_14330C490_4*)queue, slot, batchSize, &pArg1->a160[slot]);
+            sub_000000014330C490((Object_14330C490*)pArg1, (Object_14330C490_4*)queue, slot, batchSize, &pArg1->m_inDevice[slot]);
         }
         else
         {
-            sub_00000001432EAC30(&batchSize, (void*)((unsigned long long)pArg1->p240 >> slot));
+            sub_00000001432EAC30(&batchSize, (void*)((unsigned long long)pArg1->m_isValid >> slot));
         }
         slot += batchSize;
     }
-    pArg1->p240 = 0;
+    pArg1->m_isValid = 0;
 }

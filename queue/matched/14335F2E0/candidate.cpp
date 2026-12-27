@@ -20,16 +20,16 @@ struct Object_14335F2E0_8;
 struct Object_14335F2E0
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x50];
-    void* p68;                          // 0x68
-    void* p70;                          // 0x70
+    void* p68;                              // 0x68
+    void* p70;                              // 0x70
     char _unk0x78[0x258];
-    unsigned char n2D0;                 // 0x2D0
+    unsigned char n2D0;                     // 0x2D0
 };
 struct Object_14335F2E0_1
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_14335F2E0_2
 {
@@ -41,55 +41,55 @@ struct Object_14335F2E0_3
 };
 struct Object_14335F2E0_4
 {
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
 };
 struct Object_14335F2E0_5
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_14335F2E0_6
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
-    unsigned char n18;                  // 0x18
+    void* p10;                              // 0x10
+    unsigned char n18;                      // 0x18
     char _unk0x19[0xF];
-    unsigned char n28;                  // 0x28
+    unsigned char n28;                      // 0x28
     char _unk0x29[0x3F];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
 };
 struct alignas(8) Object_14335F2E0_7
 {
-    int n00;                            // 0x00
+    int n00;                                // 0x00
     char _unk0x04[0xC];
-    int n10;                            // 0x10
+    int n10;                                // 0x10
     char _unk0x14[0x4];
-    int n18;                            // 0x18
-    unsigned short n1C;                 // 0x1C
-    unsigned short n1E;                 // 0x1E
-    int n20;                            // 0x20
-    int n24;                            // 0x24
+    int n18;                                // 0x18
+    unsigned short n1C;                     // 0x1C
+    unsigned short n1E;                     // 0x1E
+    int n20;                                // 0x20
+    int n24;                                // 0x24
     char _unk0x28[0x8];
-    int n30;                            // 0x30
+    int n30;                                // 0x30
     char _unk0x34[0x4];
-    unsigned char n38;                  // 0x38
+    unsigned char n38;                      // 0x38
     char _unk0x39[0x3];
-    int n3C;                            // 0x3C
-    unsigned char n40;                  // 0x40
+    int n3C;                                // 0x3C
+    unsigned char n40;                      // 0x40
     char _unk0x41[0xB];
-    int n4C;                            // 0x4C
-    int n50;                            // 0x50
-    int n54;                            // 0x54
-    int n58;                            // 0x58
-    int n5C;                            // 0x5C
-    unsigned char n60;                  // 0x60
+    int n4C;                                // 0x4C
+    int n50;                                // 0x50
+    int n54;                                // 0x54
+    int n58;                                // 0x58
+    int n5C;                                // 0x5C
+    unsigned char n60;                      // 0x60
     char _unk0x61[0x27];
-    void* p88;                          // 0x88
+    void* p88;                              // 0x88
     char _unk0x90[0x8];
 };
 struct Object_14335F2E0_8
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Interface_14335F2E0
 {
