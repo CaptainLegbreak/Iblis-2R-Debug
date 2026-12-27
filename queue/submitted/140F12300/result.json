@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F12300",
+ "target": "ACT1Q1_SetRespecRewardPending",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F12300"
+ ],
+ "imports": {},
+ "source_sha256": "f7efa2d87f5d53afa4ecef069b3079c2b1a98cea0d0dd19527842ed2a2d86478",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:25:58",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

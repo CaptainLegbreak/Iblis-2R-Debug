@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EF1360",
+ "target": "AITHINK_Fn131_Wussie",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EF1360"
+ ],
+ "imports": {},
+ "source_sha256": "885a1e0a672eb62f1be608f12ad4bed7ae9a45b8726d575f493221393faef187",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:25:53",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

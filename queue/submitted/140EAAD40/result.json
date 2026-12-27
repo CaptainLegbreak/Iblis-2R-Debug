@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EAAD40",
+ "target": "ACT2Q5_Timer_StatusCycler",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EAAD40"
+ ],
+ "imports": {},
+ "source_sha256": "4e4c0eca42b9fb0e7a5e1d566c7db94602f2818a403008c399ec116f10937d91",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:25:45",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

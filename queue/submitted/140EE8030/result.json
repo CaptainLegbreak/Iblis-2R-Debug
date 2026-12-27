@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EE8030",
+ "target": "AITHINK_SpecialState10_17_DimVision",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EE8030"
+ ],
+ "imports": {},
+ "source_sha256": "b16003c2b5c0c591bc19836c2935f40ac617766dcd5fa0e53c19cad1adcc94ca",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:25:51",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

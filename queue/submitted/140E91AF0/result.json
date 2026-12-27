@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E91AF0",
+ "target": "AIUTIL_FindTargetInAdjacentActiveRooms",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E91AF0",
+  "0x0000000140E94190"
+ ],
+ "imports": {},
+ "source_sha256": "2e5943b6d8691458ba08ea4a36860d4736424a28a4d3f4182ff3288e66e1031b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 23:25:39",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

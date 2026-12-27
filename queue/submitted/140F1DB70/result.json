@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F1DB70",
+ "target": "ACT1Q6_SetPrimaryGoalDone",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F1DB70"
+ ],
+ "imports": {},
+ "source_sha256": "137e668e59c1d5ae4ef0d96cea72c9160136e8ea6eb351fbf7904fc4b0570e74",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:26:08",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

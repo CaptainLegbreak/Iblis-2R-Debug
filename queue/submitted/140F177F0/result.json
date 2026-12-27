@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F177F0",
+ "target": "ACT1Q3_ResetMalus",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F177F0"
+ ],
+ "imports": {},
+ "source_sha256": "93028ab6548543a0336ebea2781ce19ac36da0e6b1eda74a801921c60e7ecef1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:26:01",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

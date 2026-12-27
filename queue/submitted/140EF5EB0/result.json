@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EF5EB0",
+ "target": "AITHINK_ShadowWarriorCheckUseSkill",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EF5EB0"
+ ],
+ "imports": {},
+ "source_sha256": "979a758388803f5a1c808c923835b224039929fcdfd63029f73141c4d99ceefd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 23:25:53",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

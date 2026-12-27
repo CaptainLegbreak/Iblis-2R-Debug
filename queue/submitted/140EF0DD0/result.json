@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EF0DD0",
+ "target": "AITHINK_Fn126_CatapultSpotter",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EF0DD0"
+ ],
+ "imports": {},
+ "source_sha256": "7e1df28697d4453c127ec235b3d9003a29baec7cf8d3b22aeb08cedaa5d97c01",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:25:53",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

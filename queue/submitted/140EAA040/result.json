@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EAA040",
+ "target": "ACT2Q4_SeqCallback",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EAA040"
+ ],
+ "imports": {},
+ "source_sha256": "aa33ed063a774b8e3fcf1c24c4906518ac757d6759d404dd2322be0e16be66eb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:25:45",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

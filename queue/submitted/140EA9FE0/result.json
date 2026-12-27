@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EA9FE0",
+ "target": "ACT2Q4_RunSeqFilter",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EA9FE0"
+ ],
+ "imports": {},
+ "source_sha256": "981db9e953f159a1659e6dae7e1fce4d9d72a59ba8ad2b45ac3c2719a55f9fe2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:25:45",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}
