@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001433A0560",
+ "target": "pmD3DX12Residency::Internal::QueueSyncPoint::IsCompleted",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001433A0560"
+ ],
+ "imports": {},
+ "source_sha256": "ce28768b24ec635c680c696186981a6e7a9436de8fe684e4c456399a18329635",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:53:58",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

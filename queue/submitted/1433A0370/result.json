@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001433A0370",
+ "target": "pmD3DX12Residency::Internal::InsertTailList",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001433A0370"
+ ],
+ "imports": {},
+ "source_sha256": "877b42a39ad19513d05fdeefb118e1738a487c8295a44014e7ba9afce7c07529",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:53:59",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

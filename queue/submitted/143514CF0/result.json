@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143514CF0",
+ "target": "CHuffman::AllocNode",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143514CF0"
+ ],
+ "imports": {},
+ "source_sha256": "dee3c4911095fe7a9a3355dada31bdfbb1feb6cc3a858f3f2401ea4bee0541e1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:54:08",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

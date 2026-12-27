@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014350E250",
+ "target": "PkwareBufferRead",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014350E250"
+ ],
+ "imports": {},
+ "source_sha256": "b446ca5f20657be2cd98b1b99fe282bc7a7d945f734c0953ee839284cb57514a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:54:07",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001433ACEF0",
+ "target": "pmD3DX12Residency::Internal::ResidencyManagerInternal::SignalFence",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001433ACEF0"
+ ],
+ "imports": {},
+ "source_sha256": "5203805706a3ecbb1021fe09a35645bbf65d1894e1d663ed27e621a6d2030660",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:54:01",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

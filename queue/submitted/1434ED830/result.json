@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001434ED830",
+ "target": "SFileOpenStreamAsArchive",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001434ED830"
+ ],
+ "imports": {},
+ "source_sha256": "9f026134bcb53086b4b4142def1eb54bc387d3014dcf4bebf0e8134e7ea0341c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:54:04",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

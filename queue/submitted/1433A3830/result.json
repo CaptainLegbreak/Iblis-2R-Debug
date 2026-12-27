@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001433A3830",
+ "target": "pmD3DX12Residency::ResidencySet::Remove",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001433A3830"
+ ],
+ "imports": {},
+ "source_sha256": "684c65ccea6be43dae655a772dc12377fc486785274a6c035f0fc6844eaeb836",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:54:00",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

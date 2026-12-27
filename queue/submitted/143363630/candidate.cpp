@@ -1,0 +1,150 @@
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+#include <windows.h>
+#include <d3d12.h>
+
+struct Object_14101D360;
+struct Object_14327DCC0;
+struct Object_14327DCC0_1;
+struct Object_1432B3BE0;
+struct Object_1432B3BE0_1;
+struct Object_143362D60;
+struct Object_143365820;
+struct Object_143365820_1;
+struct Object_1433C2E20;
+struct Object_1433C2E20_1;
+struct Target_143362DD0;
+struct Object_143363630;
+struct Object_143363630_1;
+struct Object_143363630_3;
+struct Object_143363630_5;
+struct Object_143363630_6;
+struct Object_143363630_8;
+struct Object_143363630
+{
+    char _unk0x00[0x10];
+    void* p10;                              // 0x10
+    unsigned char n18;                      // 0x18
+    char _unk0x19[0xF];
+    unsigned char n28;                      // 0x28
+    char _unk0x29[0x3F];
+    void* p68;                              // 0x68
+};
+struct Object_143363630_1
+{
+    Object_143363630_1();                   // 0x000000014101D930
+    unsigned char n00, n01, n02, n03, n04, n05, n06, n07, n08, n09;
+};
+struct Object_143363630_3
+{
+    void* p00;                              // 0x00
+};
+struct Object_143363630_5
+{
+    char _unk0x00[0x68];
+    ID3D12Device* p68;                      // 0x68
+    char _unk0x70[0x38];
+    void* pA8;                              // 0xA8
+    char _unk0xB0[0x220];
+    unsigned char n2D0;                     // 0x2D0
+};
+struct Object_143363630_6
+{
+    char _unk0x00[0x4];
+    int n04;                                // 0x04
+    unsigned char n08;                      // 0x08
+    char _unk0x09[0x23];
+    float f2C;                              // 0x2C
+    unsigned char n30;                      // 0x30
+    char _unk0x31[0xF];
+    void* p40;                              // 0x40
+};
+struct Object_143363630_8
+{
+    void* p00;                              // 0x00
+};
+
+extern const IID g_00000001481AB080;   // 0x00000001481AB080
+// iblis: differs the classes the calls show
+void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
+bool sub_000000014101F7F0(unsigned char*);   // 0x000000014101F7F0
+int pmGetFormatTypeFlags(int, int);   // 0x0000000142E80030
+int sub_00000001430C3A80(int);   // 0x00000001430C3A80
+int sub_00000001430C3AB0(int, int);   // 0x00000001430C3AB0
+void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
+// iblis: differs it takes any number of arguments after these
+int sub_00000001432B1720(int);   // 0x00000001432B1720
+namespace pmPackedTextureDesc {
+void Pack(Object_1432B3BE0*, Object_1432B3BE0_1*);   // 0x00000001432B3BE0
+}
+void* sub_000000014331B0A0(void*, void*, void*);   // 0x000000014331B0A0
+void* sub_0000000143362D60(Object_143362D60*, void*, int);   // 0x0000000143362D60
+void sub_0000000143362DD0(void*, Target_143362DD0*, char const*);   // 0x0000000143362DD0
+int sub_0000000143364E40(unsigned char, unsigned char);   // 0x0000000143364E40
+void* sub_0000000143365820(void*, Object_143365820_1*, void*, Object_143365820*, unsigned char);   // 0x0000000143365820
+// iblis: differs the caller passes 1 byte
+void* sub_000000014336DB50(void*);   // 0x000000014336DB50
+void* sub_00000001433867D0(void*, int);   // 0x00000001433867D0
+void sub_000000014338B7B0(void*, void*);   // 0x000000014338B7B0
+void sub_000000014339FA40(void*, void*, unsigned long long, void*);   // 0x000000014339FA40
+// iblis: differs the classes the calls show
+void sub_00000001433C2E20(void*, Object_1433C2E20_1*, Object_1433C2E20*);   // 0x00000001433C2E20
+int sub_00000001433C7FD0(unsigned char);   // 0x00000001433C7FD0
+
+extern DXGI_FORMAT g_00000001481A4510[];   // 0x00000001481A4510
+// iblis: differs the types here are placeholders, and the code is the same
+
+// 0x0000000143363630
+void* sub_0000000143363630(Object_143363630_5* pArg1, Object_143363630_3* pArg2, Object_143363630_6* pArg3, unsigned char nArg4, Object_143363630* pArg5, unsigned char nArg6)
+{
+    pmPackedTextureDesc::Pack((Object_1432B3BE0*)(&pArg5->n18), (Object_1432B3BE0_1*)pArg3);
+    Object_143363630_1 tLocal1;
+    D3D12_RESOURCE_DESC tDesc;
+    void* pLocal2;
+    sub_0000000143365820(&pLocal2, (Object_143365820_1*)(&tDesc), &tLocal1, (Object_143365820*)pArg3, 0);
+    if (!sub_000000014101F7F0((unsigned char*)(&pLocal2)))
+    {
+        pArg2->p00 = pLocal2;
+        return pArg2;
+    }
+    sub_00000001433C2E20(pArg1, (Object_1433C2E20_1*)pArg5, (Object_1433C2E20*)(&tLocal1));
+    D3D12_HEAP_PROPERTIES tHeap = { D3D12_HEAP_TYPE_DEFAULT, D3D12_CPU_PAGE_PROPERTY_UNKNOWN, D3D12_MEMORY_POOL_UNKNOWN, 1, 1 };
+    D3D12_HEAP_FLAGS nFlags = D3D12_HEAP_FLAG_NONE;
+    if (pArg1->pA8)
+    {
+        sub_00000001433867D0(&nFlags, 0x1000);
+    }
+    int nLocal6 = sub_0000000143364E40(pArg3->n08, nArg4);
+    D3D12_CLEAR_VALUE* pClear = nullptr;
+    D3D12_CLEAR_VALUE tClear;
+    if (sub_00000001430C3A80(sub_00000001430C3AB0(pArg3->n04, 4)))
+    {
+        pClear = &tClear;
+        tClear.Format = g_00000001481A4510[(unsigned int)pArg3->n08];
+        if (sub_00000001432B1720(pmGetFormatTypeFlags(sub_00000001433C7FD0(pArg3->n08), 32)))
+        {
+            tClear.DepthStencil.Depth = pArg3->f2C;
+            tClear.DepthStencil.Stencil = pArg3->n30;
+        }
+        else
+        {
+            sub_000000014331B0A0(&tClear.Color, &pArg3->f2C, (void*)4);
+        }
+    }
+    HRESULT hResult = pArg1->p68->CreateCommittedResource(&tHeap, nFlags, &tDesc, (D3D12_RESOURCE_STATES)nLocal6, pClear, g_00000001481AB080, (void**)sub_000000014336DB50(&pArg5->p10));
+    if (hResult < 0)
+    {
+        void* pLocal10;
+        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::InitTexture", ((Object_143363630_8*)sub_0000000143362D60((Object_143362D60*)pArg1, &pLocal10, hResult))->p00, (void*)"CreateCommittedResource Failed");
+        return pArg2;
+    }
+    sub_0000000143362DD0(pArg1, (Target_143362DD0*)pArg5->p10, (char const*)pArg3->p40);
+    if (nArg6)
+    {
+        D3D12_RESOURCE_ALLOCATION_INFO tInfo = pArg1->p68->GetResourceAllocationInfo(0, 1, &tDesc);
+        sub_000000014339FA40(&pArg5->n28, pArg5->p10, tInfo.SizeInBytes, 0);
+        sub_000000014338B7B0(&pArg1->n2D0, &pArg5->n28);
+        pArg5->p68 = &pArg5->n28;
+    }
+    sub_000000014101D360((Object_14101D360*)pArg2, 0);
+    return pArg2;
+}

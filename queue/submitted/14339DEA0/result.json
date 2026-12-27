@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014339DEA0",
+ "target": "pmD3DX12Residency::Internal::ResidencyManagerInternal::GetMasterSet",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014339DEA0"
+ ],
+ "imports": {},
+ "source_sha256": "74996cf6fdcb7938a6806361776b52463162455529326ccdf232ec92064e2125",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:53:56",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

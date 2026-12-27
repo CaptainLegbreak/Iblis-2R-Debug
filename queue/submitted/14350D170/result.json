@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014350D170",
+ "target": "CHuffmanEncoder::Compress",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014350D170"
+ ],
+ "imports": {},
+ "source_sha256": "95d54804a38be1d04f34969d1832aa73dabe130dd6c292f09856528b0589ed13",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:54:07",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

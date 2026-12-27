@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014350C9A0",
+ "target": "CHuffman::AddSymbol",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014350C9A0"
+ ],
+ "imports": {},
+ "source_sha256": "d1e9248a08d828342f6b0d051eddff7c8e5274a2bf70d16beca230126e1fe600",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:54:07",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}
