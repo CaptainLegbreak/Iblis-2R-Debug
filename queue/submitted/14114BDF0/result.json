@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014114BDF0",
+ "target": "UnitTranslationLayer::ProcessLevelInstantiated",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014114BDF0"
+ ],
+ "imports": {},
+ "source_sha256": "d85709c036e5da5b7b9e2c9b6840ce334b4f87c97b54bc510a34c87bd44c4b89",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 17:25:57",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

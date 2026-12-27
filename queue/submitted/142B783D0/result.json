@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142B783D0",
+ "target": "Renderer::Initialize",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142B783D0",
+  "0x0000000142C86CE0",
+  "0x0000000142C86D20",
+  "0x0000000142CAF010",
+  "0x0000000142CAF300",
+  "0x0000000142CB46D0",
+  "0x0000000142CB4770",
+  "0x0000000142CB51B0"
+ ],
+ "imports": {},
+ "source_sha256": "c4413c0025410a5afb81d2c57560aeb5b9d6619917e96ed3c35405b78053135b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 17:26:06",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001419F4510",
+ "target": "BITMANIP_ReadBits",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001419F4510",
+  "0x00000001419F4C00"
+ ],
+ "imports": {},
+ "source_sha256": "f09b2c2e1d41ad53846affd431ba744773607540f3b31c6dd2853509cf64ca08",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 17:26:06",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

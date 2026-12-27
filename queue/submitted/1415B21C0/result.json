@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415B21C0",
+ "target": "CopyFields",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001415B21C0",
+  "0x00000001415B3860",
+  "0x00000001415B4440"
+ ],
+ "imports": {},
+ "source_sha256": "4e47567ccb7fe77a2f2864390c50f2cb4c583c2600985e1490302529832315fa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 17:26:01",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}
