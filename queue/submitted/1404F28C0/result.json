@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404F28C0",
+ "target": "Handle_SCMD_STARTACT",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014049ED30",
+  "0x000000014049EDB0",
+  "0x000000014049F190",
+  "0x00000001404F28C0"
+ ],
+ "imports": {},
+ "source_sha256": "292358232502f4d10a1ae35d0d03fd116604a34d080fcd42c99ef4e0dcb6cc68",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:25:50",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

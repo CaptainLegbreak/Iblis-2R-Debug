@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404B2240",
+ "target": "UNITSND_PlayEventSound",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140382B40",
+  "0x00000001403883C0",
+  "0x000000014038A230",
+  "0x000000014038AFC0",
+  "0x000000014038E5C0",
+  "0x000000014039A190",
+  "0x00000001404B2240"
+ ],
+ "imports": {},
+ "source_sha256": "bdb0c312a7fde3732d86ae4afc49070f3d0bc9bf4494342de61750e8912da2c5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:25:49",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

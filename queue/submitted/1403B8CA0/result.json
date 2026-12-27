@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403B8CA0",
+ "target": "ConsoleUpdateAndDraw",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140340C30",
+  "0x0000000140382210",
+  "0x00000001403823D0",
+  "0x000000014038BAC0",
+  "0x00000001403B8CA0"
+ ],
+ "imports": {},
+ "source_sha256": "ffc0af8ae5aa43a0bd27f044dc584838d9b065e6cfea3eb4dc7823cfde0f0ff2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:25:40",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}
