@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001430F3D30",
+ "target": "DepthRenderPass::Render",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001430F3D30"
+ ],
+ "imports": {},
+ "source_sha256": "92a293d015042bbf98adc7e1a5692229f435f80f7b559164f25f84664b7289c3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 17:27:50",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

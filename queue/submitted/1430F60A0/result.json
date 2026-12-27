@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001430F60A0",
+ "target": "ForwardRenderPass::Render",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001430F60A0"
+ ],
+ "imports": {},
+ "source_sha256": "c29330619d59f7f10e33f45256a078b77495f36f590a3d429edd48125485fcbd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 17:27:50",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

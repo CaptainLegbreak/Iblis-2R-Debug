@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143115070",
+ "target": "Render_143115070",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143115070"
+ ],
+ "imports": {},
+ "source_sha256": "49caf3ed03b530920b23da5b9b8fccc40e5f31a65e94bf48bcdf61aaad5e5645",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 17:27:51",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

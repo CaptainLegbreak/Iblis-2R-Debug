@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001430BD590",
+ "target": "Render_1430BD590",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001430BD590"
+ ],
+ "imports": {},
+ "source_sha256": "100cfdcd17368ebf5a2accf83548a81bfdd257ccac603ddad7d934345f033b6e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 17:27:49",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

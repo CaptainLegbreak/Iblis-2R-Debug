@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142FC3370",
+ "target": "UnitAnimationStateMachine::LoadFromJSON",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142FC3370",
+  "0x0000000142FCCB40",
+  "0x0000000142FCCC60",
+  "0x0000000142FCE180",
+  "0x0000000142FCE6D0",
+  "0x0000000142FCE790",
+  "0x0000000142FCE7D0",
+  "0x0000000142FCE810",
+  "0x0000000142FCEA20",
+  "0x0000000142FCEAD0",
+  "0x0000000142FCECB0",
+  "0x0000000142FCEDF0"
+ ],
+ "imports": {},
+ "source_sha256": "2f99372434cc9adc2558b24c33470b961f2576cdb2f877c523c498cf228aac0c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 17:27:48",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

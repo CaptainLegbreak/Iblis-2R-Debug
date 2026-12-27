@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001431099E0",
+ "target": "DebugGeometryRenderPass::Render",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001431099E0"
+ ],
+ "imports": {},
+ "source_sha256": "6964a60ce1870943915e61d2c24d5577e2195d245d92997ed51204e7577e2780",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 17:27:50",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

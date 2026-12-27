@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142F765F0",
+ "target": "OmniShadows::UpdateMatricesAndDrawLists",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142F765F0"
+ ],
+ "imports": {},
+ "source_sha256": "2710ce991a7f3b89efb5a2c9892cfc5302b15e038d44d475419b4ffbbd390066",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 17:27:48",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}
