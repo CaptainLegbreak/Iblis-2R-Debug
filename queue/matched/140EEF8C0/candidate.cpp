@@ -3,13 +3,12 @@
 struct D2GameStrc;
 struct D2SeedStrc;
 struct D2SkillsTxt;
-struct Object_1401B5340;
+struct UNIT;
 struct Object_1409D5AE0;
 struct Object_140C9ED20;
 struct Object_140EEF8C0;
 struct Object_140EEF8C0_1;
 struct Object_140EEF8C0_2;
-struct UNIT;
 struct Object_140EEF8C0_2
 {
     char _unk0x00[0x68];
@@ -50,27 +49,29 @@ struct Object_140EEF8C0
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;          // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                         // 0x170
 };
 struct D2SkillsTxt
 {
     char _unk0x00[0x190];
-    int an190[1];                           // 0x190
+    int a190[1];                        // 0x190
 };
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409A26A0(UNIT*, UNIT*);   // 0x00000001409A26A0
 void* sub_00000001409D4A50(void*, int, int);   // 0x00000001409D4A50
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int sub_00000001409FDE50(UNIT*, UNIT*, int, int*);   // 0x00000001409FDE50
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C1F650(D2GameStrc*, UNIT*, UNIT*, int);   // 0x0000000140C1F650
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
-void* sub_0000000140CC44A0(void*);   // 0x0000000140CC44A0
+void* AIGENERAL_GetMinionOwner(void*);   // 0x0000000140CC44A0
 int sub_0000000140CC8380(D2GameStrc*, UNIT*, UNIT*, unsigned short);   // 0x0000000140CC8380
 int sub_0000000140CC8F60(D2GameStrc*, UNIT*, void*, UNIT*, int);   // 0x0000000140CC8F60
 void sub_0000000140CC9740(D2GameStrc*, UNIT*, int, UNIT*);   // 0x0000000140CC9740
@@ -88,7 +89,7 @@ void sub_0000000140EEF8C0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EEF8C0_1* pA
 {
     Object_140EEF8C0* pLocal1 = pArg3->p00;
     unsigned char nLocal2 = pArg3->n38;
-    UNIT* pLocal3 = (UNIT*)sub_0000000140CC44A0(pArg2);
+    UNIT* pLocal3 = (UNIT*)AIGENERAL_GetMinionOwner(pArg2);
     if (!pLocal3)
     {
         sub_0000000140CC9980(pArg1, pArg2, 10);
@@ -106,14 +107,14 @@ void sub_0000000140EEF8C0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EEF8C0_1* pA
         if (pLocal4->an1C4[0] >= 0)
         {
             int nLocal5 = pLocal4->an1C4[0];
-            D2SkillsTxt* pLocal6 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->nDataSet, nLocal5);
+            D2SkillsTxt* pLocal6 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal5);
             Object_1409D5AE0* pLocal7 = (Object_1409D5AE0*)sub_00000001409D4A50(pArg2, nLocal5, -1);
             if (pLocal6 && pLocal7)
             {
                 int nLocal8 = SkillsGetLevel(pArg2, pLocal7, 1, 0);
-                int nLocal9 = pLocal6->an190[2];
-                unsigned char nLocal10 = pArg1->nDataSet;
-                pLocal1->n44 = sub_0000000140AE7590(nLocal10, (Object_1401B5340*)pArg2, nLocal9, nLocal5, nLocal8);
+                int nLocal9 = pLocal6->a190[2];
+                unsigned char nLocal10 = pArg1->gameVersion;
+                pLocal1->n44 = sub_0000000140AE7590(nLocal10, (UNIT*)pArg2, nLocal9, nLocal5, nLocal8);
             }
         }
     }
@@ -157,13 +158,13 @@ void sub_0000000140EEF8C0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EEF8C0_1* pA
     }
     int nLocal20 = (pLocal4->an90[(unsigned long long)(unsigned int)nLocal2] + pLocal4->an96[(unsigned long long)(unsigned int)nLocal2]) / 2;
     int nLocal21 = 0;
-    int nLocal22 = pLocal1->n48 < pArg1->dwGameFrame ? 1 : 0;
+    int nLocal22 = pLocal1->n48 < pArg1->nFrame ? 1 : 0;
     if (pLocal13 && nLocal22 != 0 && sub_0000000140491090(UNITS_GetSeed(pArg2), 100) < pLocal4->anA2[(unsigned long long)(unsigned int)nLocal2] && nLocal15 < pLocal4->anA8[(unsigned long long)(unsigned int)nLocal2])
     {
         if (nLocal14 != 0)
         {
             sub_0000000140CC9740(pArg1, pArg2, 4, pLocal13);
-            pLocal1->n48 = pLocal4->an9C[(unsigned long long)(unsigned int)nLocal2] * 10 + pArg1->dwGameFrame;
+            pLocal1->n48 = pLocal4->an9C[(unsigned long long)(unsigned int)nLocal2] * 10 + pArg1->nFrame;
             --pLocal1->n44;
         }
         else

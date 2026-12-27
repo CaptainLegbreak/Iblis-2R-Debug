@@ -11,21 +11,21 @@ enum
 {
     UNIT_MISSILE = 3,
 };
-struct Object_140AEFC00;
+struct D2SkillStrc;
 struct UNIT;
-struct Object_140AEFC00
+struct D2SkillStrc
 {
     char _unk0x00[0x18];
     int n18;                                // 0x18
     char _unk0x1C[0x8];
-    int n24;                                // 0x24
+    int nParam1;                        // 0x24
     char _unk0x28[0x4];
     int n2C;                                // 0x2C
 };
 struct UNIT
 {
     char _unk0x00[0x10];
-    Object_140AEFC00* pMonsterData;         // 0x10
+    D2SkillStrc* uTypeData;             // 0x10
 };
 
 extern char g_0000000149E92A30[];   // 0x0000000149E92A30
@@ -42,13 +42,13 @@ void sub_0000000140AEFC00(UNIT* hMissile)
         return;
     UNIT* pLocal1 = hMissile;
 #line 40 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp"
-    D2_ASSERT_TEXT(!pLocal1->pMonsterData, "ptMissile->uTypeData.hMissileData == nullptr");
-    if (pLocal1->pMonsterData)
+    D2_ASSERT_TEXT(!pLocal1->uTypeData, "ptMissile->uTypeData.hMissileData == nullptr");
+    if (pLocal1->uTypeData)
         return;
-    Object_140AEFC00* pLocal2 = (Object_140AEFC00*)sub_0000000140AFCD70(g_0000000149E92A30);
+    D2SkillStrc* pLocal2 = (D2SkillStrc*)sub_0000000140AFCD70(g_0000000149E92A30);
     sub_00000001403361E0(pLocal2, (void*)96);
-    pLocal2->n24 = -1;
+    pLocal2->nParam1 = -1;
     pLocal2->n2C = -1;
     pLocal2->n18 = 0x7FFFFFFF;
-    pLocal1->pMonsterData = pLocal2;
+    pLocal1->uTypeData = pLocal2;
 }

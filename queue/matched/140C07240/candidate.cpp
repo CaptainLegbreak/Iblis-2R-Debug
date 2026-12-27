@@ -12,11 +12,10 @@ struct D2CoordStrc;
 struct D2GameStrc;
 struct D2ItemsTxt;
 struct D2SeedStrc;
-struct Object_1409F7650;
+struct UNIT;
 struct Object_1409F7650_1;
 struct Object_140C07240;
 struct ROOM;
-struct UNIT;
 struct Object_140C07240
 {
     UNIT* p00;                              // 0x00
@@ -48,24 +47,26 @@ struct D2ItemsTxt
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;          // 0x106
     char _unk0x107[0x21];
-    short n128;                             // 0x128
+    short wVersion;                     // 0x128
 };
 
-D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char, int);   // 0x000000014095E020
+D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 int sub_000000014095E120(unsigned char, int);   // 0x000000014095E120
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 unsigned int UnitGetTickCount(UNIT*);   // 0x00000001409F5430
-void UNITS_GetCoords(Object_1409F7650*, Object_1409F7650_1*);   // 0x00000001409F7650
+void UNITS_GetCoords(UNIT*, Object_1409F7650_1*);   // 0x00000001409F7650
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 UNIT* GameGetActiveRoom(D2GameStrc*, ROOM*, D2CoordStrc*, D2CoordStrc*, unsigned char);   // 0x0000000140C05420
 void* GAME_CreateItemEx(void*, void*, int);   // 0x0000000140C05F20
 // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 int sub_0000000140C08D80(void*, void*, int, int, int);   // 0x0000000140C08D80
+// iblis: differs the types here are placeholders, and the code is the same
 int ITEMS_GetItemLevelForNewItem(UNIT*, int);   // 0x0000000140C09330
 int ITEMS_SelectRandomDropItemId(void*, void*, int, int, int, int);   // 0x0000000140C0CCF0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140C07240
 void* sub_0000000140C07240(D2GameStrc* ptGame, UNIT* pArg2, int nArg3, int* pArg4, void* pArg5, int nArg6, int nArg7)
@@ -85,26 +86,26 @@ void* sub_0000000140C07240(D2GameStrc* ptGame, UNIT* pArg2, int nArg3, int* pArg
         if (nArg3 == 4)
         {
             int nLocal5 = 0;
-            D2ItemsTxt* pLocal6 = DATATBLS_GetItemsTxtRecord(ptGame->nDataSet, nLocal4);
+            D2ItemsTxt* pLocal6 = DataTables_GetItemsTxt(ptGame->gameVersion, nLocal4);
             while (!pLocal6 || !(pLocal6->nE4 & 1))
             {
                 if (nLocal5 > 10)
                     nLocal4 = sub_0000000140C08D80(ptGame, pLocal1, *pArg4, nArg6, nArg7);
                 else
                     nLocal4 = ITEMS_SelectRandomDropItemId(ptGame, pLocal1, *pArg4, nArg6, nArg7, nLocal2);
-                pLocal6 = DATATBLS_GetItemsTxtRecord(ptGame->nDataSet, nLocal4);
+                pLocal6 = DataTables_GetItemsTxt(ptGame->gameVersion, nLocal4);
                 ++nLocal5;
             }
         }
     }
     else
     {
-        nLocal4 = sub_000000014095E120(ptGame->nDataSet, nLocal3);
+        nLocal4 = sub_000000014095E120(ptGame->gameVersion, nLocal3);
 #line 2921 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp"
         D2_ASSERT_TEXT(nLocal4 != -1, "nItemIndex != -1");
     }
     void* pLocal7;
-    UNITS_GetCoords((Object_1409F7650*)pArg2, (Object_1409F7650_1*)(&pLocal7));
+    UNITS_GetCoords((UNIT*)pArg2, (Object_1409F7650_1*)(&pLocal7));
     D2CoordStrc tLocal8;
     UNIT* pLocal9 = GameGetActiveRoom(ptGame, UnitGetRoom(pArg2), (D2CoordStrc*)(&pLocal7), &tLocal8, 1);
     if (pLocal9)
@@ -114,7 +115,7 @@ void* sub_0000000140C07240(D2GameStrc* ptGame, UNIT* pArg2, int nArg3, int* pArg
         tLocal10.p00 = pArg2;
         tLocal10.p08 = nullptr;
         tLocal10.p10 = ptGame;
-        tLocal10.n3A = ptGame->n128;
+        tLocal10.n3A = ptGame->wVersion;
         tLocal10.n20 = nLocal4;
         tLocal10.n24 = 3;
         tLocal10.n28 = tLocal8.nX;

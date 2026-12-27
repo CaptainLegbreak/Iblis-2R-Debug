@@ -3,10 +3,9 @@
 
 struct D2AnimSeqTxt;
 struct Game;
-struct Object_1401B5340;
+struct UNIT;
 struct Object_140C1E5D0;
 struct Object_140C9ED20;
-struct UNIT;
 struct Unit;
 // iblis: std:c++17
 struct D2GameStrc
@@ -14,7 +13,7 @@ struct D2GameStrc
     char _unk0x000[0x106];
     unsigned char gameVersion;              // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                         // 0x170
 };
 struct D2SkillStrc
 {
@@ -23,7 +22,7 @@ struct D2SkillStrc
     int n1C;                                // 0x1C
     int n20;                                // 0x20
     int nParam1;                            // 0x24
-    int nParam2;                            // 0x28
+    int n28;                            // 0x28
     int n2C;                                // 0x2C
     int n30;                                // 0x30
     char _unk0x34[0x1C];
@@ -113,6 +112,7 @@ void sub_0000000140DEECE0(UNIT*, unsigned int);   // 0x0000000140DEECE0
 UNIT* sub_0000000140E3B570(D2GameStrc* ptGame, UNIT* hUnit, int nTargetId);   // 0x0000000140E3B570
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 short sub_00000001403A8E10(unsigned char, unsigned int);   // 0x00000001403A8E10
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
@@ -120,17 +120,22 @@ int UNITS_GetCurrentSequenceFrame(const UNIT*);   // 0x00000001409F55C0
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 int sub_0000000140C94950(void*, void*, int, int);   // 0x0000000140C94950
 void* bcMax(void*, void*);   // 0x00000001404AA3B0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409F6B20(UNIT*);   // 0x00000001409F6B20
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 unsigned short sub_0000000140C1EC00(D2GameStrc*, UNIT*, UNIT*, int, unsigned char, int);   // 0x0000000140C1EC00
 int sub_00000001409D68B0(UNIT*, int, int);   // 0x00000001409D68B0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BF1F90(UNIT*, D2DamageStrc*, int, int);   // 0x0000000140BF1F90
 int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 void MONSTERMODE_UpdateModeAttackStats(void*, int);   // 0x0000000140E77240
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, Object_140C1E5D0*, unsigned char);   // 0x0000000140C1E5D0
+// iblis: differs the types here are placeholders, and the code is the same
 bool Drain(D2GameStrc*, UNIT*, UNIT*, int, unsigned char);   // 0x0000000140C1E780
 void UNITS_SetOverlay(void*, unsigned int, int);   // 0x00000001409FFC40
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E37B30
 int SKILLS_SrvDo067_Charge(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel)
@@ -182,7 +187,7 @@ int SKILLS_SrvDo067_Charge(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nS
                 if (UnitGetType(hUnit) != 1 || sub_00000001403A8E10(ptGame->gameVersion, sub_00000001403A8EA0(hUnit)) != 436 || sub_00000001403A8E10(ptGame->gameVersion, sub_00000001403A8EA0(hUnit)) != 441)
                 {
                     EVENT_DeleteEvent(ptGame, hUnit, 1, 0);
-                    EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 1, ptGame->dwGameFrame + 1, 0, 0, 0);
+                    EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 1, ptGame->nFrame + 1, 0, 0, 0);
                 }
                 return 0;
             }
@@ -195,7 +200,7 @@ int SKILLS_SrvDo067_Charge(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nS
                 sub_00000001409D5F20((D2SkillStrc*)hSkill, 0x1001);
             }
             EVENT_DeleteEvent(ptGame, hUnit, 0, 0);
-            EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 0, ptGame->dwGameFrame + 1, 1, 0, 0);
+            EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 0, ptGame->nFrame + 1, 1, 0, 0);
             UNITS_SetUnitFlag40(hUnit, 0);
         }
     }
@@ -205,7 +210,7 @@ int SKILLS_SrvDo067_Charge(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nS
         ptSkill->n2C = 6;
         ptSkill->n30 = 0;
         sub_0000000140DEECE0(hUnit, nSkillId);
-        int nLeft = sub_0000000140C94950(ptGame, hUnit, 1, 0) - ptGame->dwGameFrame;
+        int nLeft = sub_0000000140C94950(ptGame, hUnit, 1, 0) - ptGame->nFrame;
         int nFrame = nFrames - nLeft;
         int nNext = nEventFrame + 1;
         sub_0000000140C9C6A0(ptGame, hUnit, *(int*)bcMax(&nFrame, &nNext));
@@ -216,7 +221,7 @@ int SKILLS_SrvDo067_Charge(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nS
             if (!hTarget)
             {
                 EVENT_DeleteEvent(ptGame, hUnit, 1, 0);
-                EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 1, ptGame->dwGameFrame + 1, 0, 0, 0);
+                EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 1, ptGame->nFrame + 1, 0, 0, 0);
                 return 0;
             }
         }
@@ -233,10 +238,10 @@ int SKILLS_SrvDo067_Charge(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nS
             {
                 tDamage.tHead.wResultFlags = 9;
             }
-            tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+            tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
         if (ptSkillsTxt->n284 > 0)
         {
-            tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[3], nSkillId, nSkillLevel);
+            tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[3], nSkillId, nSkillLevel);
             if (tDamage.tTail.n34 > 0)
                 tDamage.tTail.b31 = ptSkillsTxt->n284;
         }

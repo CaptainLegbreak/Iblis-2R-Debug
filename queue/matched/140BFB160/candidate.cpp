@@ -12,10 +12,8 @@ struct D2SkillsTxt;
 struct D2StatListStrc;
 struct D2UnitStrc;
 struct Game;
-struct Object_1401B5340;
-struct Object_140914A40;
-struct Object_140915950;
 struct UNIT;
+struct Object_140915950;
 struct Unit;
 struct D2SkillsTxt
 {
@@ -30,9 +28,9 @@ struct D2SkillsTxt
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;          // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                         // 0x170
 };
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
@@ -42,32 +40,33 @@ void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
 // iblis: differs this caller does not show the class behind the pointer
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
-void sub_0000000140914A40(Object_140914A40*, int);   // 0x0000000140914A40
+void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
 void sub_0000000140915950(Object_140915950*, void*);   // 0x0000000140915950
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 // iblis: differs the class name of a placeholder constructor is not the function's name
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-void sub_00000001409FFC40(void*, unsigned int, int);   // 0x00000001409FFC40
+void UNITS_SetOverlay(void*, unsigned int, int);   // 0x00000001409FFC40
 // iblis: differs the class name of a placeholder constructor is not the function's name
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BEFE10(void*, void*, int, void*);   // 0x0000000140BEFE10
 // iblis: differs this caller does not show the class behind the pointer
 void SKILLS_RemoveStateAndRefreshPassives(unsigned char, UNIT*, int, D2StatListStrc*);   // 0x0000000140BF1460
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
-UNIT* Validate(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
 // iblis: differs the class name of a placeholder constructor is not the function's name
 void sub_0000000140E55470(UNIT*, void*, D2SkillsTxt*, int, int);   // 0x0000000140E55470
 
 // 0x0000000140BFB160
 int sub_0000000140BFB160(D2GameStrc* pArg1, D2UnitStrc* pArg2, int nArg3, int nArg4)
 {
-    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->nDataSet, nArg3);
+    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg3);
     if (!pLocal1)
         return 0;
 #line 2496 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp"
-    D2_ASSERT_TEXT(pLocal1->nA0 >= -1 && pLocal1->nA0 < DataTablesGetNumStates(pArg1->nDataSet), "ptSkill->wAuraState >= -1 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion)");
-    if (pLocal1->nA0 > 0 && pLocal1->nA0 < DataTablesGetNumStates(pArg1->nDataSet))
+    D2_ASSERT_TEXT(pLocal1->nA0 >= -1 && pLocal1->nA0 < DataTablesGetNumStates(pArg1->gameVersion), "ptSkill->wAuraState >= -1 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion)");
+    if (pLocal1->nA0 > 0 && pLocal1->nA0 < DataTablesGetNumStates(pArg1->gameVersion))
     {
         D2StatListStrc* pLocal2 = STATLIST_GetStatListFromUnitAndState(pArg2, pLocal1->nA0);
         if (!pLocal2)
@@ -77,25 +76,25 @@ int sub_0000000140BFB160(D2GameStrc* pArg1, D2UnitStrc* pArg2, int nArg3, int nA
             pLocal2 = (D2StatListStrc*)sub_0000000140914660(4, 0, nLocal4, nLocal3);
             if (!pLocal2)
                 return 1;
-            sub_0000000140914A40((Object_140914A40*)pLocal2, pLocal1->nA0);
+            sub_0000000140914A40((D2StatListStrc*)pLocal2, pLocal1->nA0);
             sub_0000000140911120(pArg2, pLocal2, 1);
             sub_0000000140915950((Object_140915950*)pLocal2, (void*)SKILLS_RemoveStateAndRefreshPassives);
         }
-        STATES_ToggleState(pArg2, pLocal1->nA0, 1);
+        SKILLS_GetPassiveState(pArg2, pLocal1->nA0, 1);
         sub_0000000140E55470((UNIT*)pArg2, pLocal2, pLocal1, nArg3, nArg4);
     }
     unsigned char nLocal5 = 0;
     if (!sub_0000000140BEFE10(pArg1, pArg2, nArg4, &nLocal5))
         return 0;
-    UNIT* pLocal6 = Validate(pArg1, (UNIT*)pArg2);
+    UNIT* pLocal6 = SUNIT_GetTargetUnit(pArg1, (UNIT*)pArg2);
     if (nLocal5 && pLocal6)
     {
-        if (pLocal1->n6E > 0 && pLocal1->n6E <= DataTablesGetNumOverlays(pArg1->nDataSet))
-            sub_00000001409FFC40(pLocal6, pLocal1->n6E, 0);
-        if (pLocal1->nA2 >= 0 && pLocal1->nA2 < DataTablesGetNumStates(pArg1->nDataSet))
+        if (pLocal1->n6E > 0 && pLocal1->n6E <= DataTablesGetNumOverlays(pArg1->gameVersion))
+            UNITS_SetOverlay(pLocal6, pLocal1->n6E, 0);
+        if (pLocal1->nA2 >= 0 && pLocal1->nA2 < DataTablesGetNumStates(pArg1->gameVersion))
         {
-            int nLocal7 = sub_0000000140AE7590(pArg1->nDataSet, (Object_1401B5340*)pArg2, pLocal1->dwAuraLenCalc, nArg3, nArg4);
-            int nLocal8 = pArg1->dwGameFrame + (nLocal7 < 1 ? 1 : nLocal7);
+            int nLocal7 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal1->dwAuraLenCalc, nArg3, nArg4);
+            int nLocal8 = pArg1->nFrame + (nLocal7 < 1 ? 1 : nLocal7);
             D2StatListStrc* pLocal9 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pLocal6, pLocal1->nA2);
             if (!pLocal9)
             {
@@ -106,8 +105,8 @@ int sub_0000000140BFB160(D2GameStrc* pArg1, D2UnitStrc* pArg2, int nArg3, int nA
                     return 1;
             }
             EVENT_SetEvent((Game*)pArg1, (Unit*)pLocal6, 12, nLocal8, 0, 0, 0);
-            STATES_ToggleState(pLocal6, pLocal1->nA2, 1);
-            sub_0000000140914A40((Object_140914A40*)pLocal9, pLocal1->nA2);
+            SKILLS_GetPassiveState(pLocal6, pLocal1->nA2, 1);
+            sub_0000000140914A40((D2StatListStrc*)pLocal9, pLocal1->nA2);
             sub_0000000140911120(pLocal6, pLocal9, 1);
             sub_0000000140915950((Object_140915950*)pLocal9, (void*)SKILLS_RemoveStateAndRefreshPassives);
             sub_0000000140E55470(pLocal6, pLocal9, pLocal1, nArg3, nArg4);

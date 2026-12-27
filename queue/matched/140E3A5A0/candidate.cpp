@@ -4,7 +4,6 @@
 struct D2StatListStrc;
 struct D2UnitStrc;
 struct Game;
-struct Object_140914850;
 struct Object_1409148F0;
 struct Object_140914910;
 struct Object_140914940;
@@ -14,7 +13,7 @@ struct D2GameStrc
     char _unk0x000[0x106];
     unsigned char gameVersion;              // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                         // 0x170
 };
 enum class GameVersion : unsigned char { Invalid = 0 };
 struct StatList;
@@ -66,7 +65,7 @@ extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 void* sub_0000000140BF07A0(D2CurseStrc*);   // 0x0000000140BF07A0
 int sub_0000000140BF4DB0(unsigned char, void*, int);   // 0x0000000140BF4DB0
 D2GameStrc* SUNIT_GetGameFromUnit(UNIT*);   // 0x0000000140C9CF50
-int sub_0000000140914850(Object_140914850*);   // 0x0000000140914850
+int sub_0000000140914850(D2StatListStrc*);   // 0x0000000140914850
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 void sub_00000001409148F0(Object_1409148F0*, int);   // 0x00000001409148F0
 int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
@@ -78,15 +77,20 @@ int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short); 
 void sub_00000001409D1D40(void*, int, int);   // 0x00000001409D1D40
 int sub_0000000140C23C10(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140C23C10
 int StatListSetStat(GameVersion, StatListHandle, int, int, unsigned short);   // 0x0000000140914E10
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409148A0(void* hStatList);   // 0x00000001409148A0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140E3A410(Game*, UNIT*, int);   // 0x0000000140E3A410
 int sub_0000000140E2B880(void*, UNIT*, int, int);   // 0x0000000140E2B880
 void UnitUpdateAnimRateAndVel(void*, void*, int);   // 0x00000001409FA190
+// iblis: differs the types here are placeholders, and the code is the same
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int sub_00000001409160B0_Forward(UNIT*, void*);   // 0x00000001409160B0
 void sub_00000001409147C0(unsigned char, void*);   // 0x00000001409147C0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E3A5A0
 int sub_0000000140E3A5A0(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit)
@@ -111,9 +115,9 @@ int sub_0000000140E3A5A0(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit)
         return 0;
     ptPulse->hStatList = hStatList;
     ptPulse->nCastId = sub_0000000140BF4DB0(pAuraCallback->pGame->gameVersion, hStatList, ptPulse->nCastId);
-    unsigned int nFrame = SUNIT_GetGameFromUnit(hUnit)->dwGameFrame;
+    unsigned int nFrame = SUNIT_GetGameFromUnit(hUnit)->nFrame;
 #line 341 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
-    if (sub_0000000140914850((Object_140914850*)hStatList) != UnitGetIdEx(pAuraCallback->pOwner, __FILE__, __LINE__))
+    if (sub_0000000140914850((D2StatListStrc*)hStatList) != UnitGetIdEx(pAuraCallback->pOwner, __FILE__, __LINE__))
     {
         sub_00000001409148F0((Object_1409148F0*)hStatList, nFrame + ptPulse->nLength);
         for (int i = 0; i < 6; ++i)

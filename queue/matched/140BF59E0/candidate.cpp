@@ -1,13 +1,12 @@
 // Runs a skill's server start or do function for a unit, shoots its missile, and pays what it costs.
 struct D2SkillStrc;
 struct Game;
-struct Object_1401B5340;
+struct UNIT;
 struct Object_1409D5AE0;
 struct Object_140BF63B0;
 struct ROOM;
 struct Record_1400C5F30;
 struct Room;
-struct UNIT;
 struct Unit;
 // iblis: std:c++17
 struct D2GameStrc
@@ -15,7 +14,7 @@ struct D2GameStrc
     char _unk0x000[0x106];
     unsigned char gameVersion;              // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                         // 0x170
 };
 struct D2SkillsTxt
 {
@@ -54,11 +53,13 @@ int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 void sub_00000001409F6540(void*, void*, int);   // 0x00000001409F6540
-int sub_0000000140BE5600(void*, void*, void*, int, int, int, int, int);   // 0x0000000140BE5600
+// iblis: differs the types here are placeholders, and the code is the same
+int PLRMODE_ChangeModeToCoords(void*, void*, void*, int, int, int, int, int);   // 0x0000000140BE5600
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
-int sub_0000000140BF6530(UNIT*);   // 0x0000000140BF6530
+int SKILLS_HasManaOrChargesForUsedSkill(UNIT*);   // 0x0000000140BF6530
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 int D2GAME_GetXAndYFromTargetUnit(D2GameStrc*, UNIT*, int*, int*);   // 0x0000000140BF4070
@@ -68,10 +69,14 @@ UNIT* sub_0000000140BF1240(D2GameStrc*, int, UNIT*, int, int, int, int, int, int
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 UNIT* sub_0000000140BF0E50(D2GameStrc*, int, UNIT*, int, int, int, int, int, int, int, int);   // 0x0000000140BF0E50
 int sub_0000000140BF63B0(Object_140BF63B0*, UNIT*, int, int);   // 0x0000000140BF63B0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BF6B00(void*, void*, bool);   // 0x0000000140BF6B00
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BFA540(Game*, Unit*, int);   // 0x0000000140BFA540
 void sub_0000000140BFA6E0(void*, void*, int, int);   // 0x0000000140BFA6E0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BFA2F0(UNIT*);   // 0x0000000140BFA2F0
 
 // 0x0000000140BF59E0
@@ -90,7 +95,7 @@ int sub_0000000140BF59E0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         D2PlayerDataStrc* ptPlayerData = UnitGetPlayerInfo(hUnit);
         if (ptPlayerData && ptPlayerData->n204 > 0)
         {
-            int nFrames = ptGame->dwGameFrame - ptPlayerData->n20C;
+            int nFrames = ptGame->nFrame - ptPlayerData->n20C;
             ptPlayerData->n208 = nFrames * 40 + ptPlayerData->n204;
         }
     }
@@ -106,7 +111,7 @@ int sub_0000000140BF59E0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
                 switch (UnitGetType(hUnit))
                 {
                 case 0:
-                    sub_0000000140BE5600(ptGame, hUnit, nullptr, 5, 0, 0, 1, 0);
+                    PLRMODE_ChangeModeToCoords(ptGame, hUnit, nullptr, 5, 0, 0, 1, 0);
                     break;
                 }
                 return 0;
@@ -132,7 +137,7 @@ int sub_0000000140BF59E0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     }
     if (ptSkillsTxt->wSrvDoFunc < 0 || ptSkillsTxt->wSrvDoFunc >= 191)
         return 0;
-    if (bPlayerOrMonster && (ptSkillsTxt->an24[4] & gdwBitMasks[5]) && !sub_0000000140BF6530(hUnit))
+    if (bPlayerOrMonster && (ptSkillsTxt->an24[4] & gdwBitMasks[5]) && !SKILLS_HasManaOrChargesForUsedSkill(hUnit))
         return 0;
     int nFunction = ptSkillsTxt->wSrvDoFunc;
     if (bSecond && bItemSkill && ptSkillsTxt->wSrvDoFunc2 > 1)
@@ -182,10 +187,10 @@ int sub_0000000140BF59E0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         sub_0000000140BF6B00(ptGame, hUnit, false);
     if (bPlayer)
     {
-        int nCost1 = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCost1Calc, nSkillId, nSkillLevel);
+        int nCost1 = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCost1Calc, nSkillId, nSkillLevel);
         if (nCost1 > 0)
             sub_0000000140BFA540((Game*)ptGame, (Unit*)hUnit, nCost1);
-        int nCost2 = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCost2Calc, nSkillId, nSkillLevel);
+        int nCost2 = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCost2Calc, nSkillId, nSkillLevel);
         if (nCost2 > 0)
             sub_0000000140BFA6E0(ptGame, hUnit, nCost2, nSkillId);
     }

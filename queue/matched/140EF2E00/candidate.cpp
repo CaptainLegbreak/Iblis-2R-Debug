@@ -3,7 +3,6 @@
 struct D2GameStrc;
 struct D2SeedStrc;
 struct D2UnitStrc;
-struct Object_140E03880;
 struct Object_140EF2E00;
 struct Object_140EF2E00_1;
 struct Object_140EF2E00_2;
@@ -37,10 +36,11 @@ struct Object_140EF2E00
 struct D2GameStrc
 {
     char _unk0x00[0x170];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                         // 0x170
 };
 
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014090CBB0(ROOM*, int, int);   // 0x000000014090CBB0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
@@ -49,11 +49,13 @@ int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void UNITS_FreeCollisionPath(UNIT*);   // 0x00000001409F8660
 void UNITROOM_RemoveUnitFromRoom(D2UnitStrc*);   // 0x0000000140A81840
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C1F650(D2GameStrc*, UNIT*, UNIT*, int);   // 0x0000000140C1F650
 // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
-void sub_0000000140C98F80(Object_140E03880*, D2UnitStrc*);   // 0x0000000140C98F80
+void sub_0000000140C98F80(D2GameStrc*, D2UnitStrc*);   // 0x0000000140C98F80
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140CC9740(D2GameStrc*, UNIT*, int, UNIT*);   // 0x0000000140CC9740
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 
@@ -76,7 +78,7 @@ void sub_0000000140EF2E00(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF2E00* pArg
         int nLocal7 = pLocal3->an9C[(unsigned long long)(unsigned int)nLocal5];
         nLocal7 += sub_0000000140491090(pLocal6, nLocal7);
         nLocal7 *= 25;
-        pArg3->p00->n4C = pArg1->dwGameFrame + nLocal7;
+        pArg3->p00->n4C = pArg1->nFrame + nLocal7;
     }
     if (UnitIsDead(pArg2))
     {
@@ -87,10 +89,10 @@ void sub_0000000140EF2E00(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF2E00* pArg
         sub_000000014090CBB0(pLocal10, nLocal9, nLocal8);
         UNITS_FreeCollisionPath(pArg2);
         UNITROOM_RemoveUnitFromRoom((D2UnitStrc*)pArg2);
-        sub_0000000140C98F80((Object_140E03880*)pArg1, (D2UnitStrc*)pArg2);
+        sub_0000000140C98F80((D2GameStrc*)pArg1, (D2UnitStrc*)pArg2);
         return;
     }
-    if (pArg1->dwGameFrame > pArg3->p00->n4C)
+    if (pArg1->nFrame > pArg3->p00->n4C)
     {
         sub_0000000140C1F650(pArg1, pArg2, nullptr, 1);
         return;

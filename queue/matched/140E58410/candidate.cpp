@@ -4,17 +4,16 @@
 struct D2StatListStrc;
 struct D2UnitStrc;
 struct Game;
-struct Object_1401B5340;
+struct UNIT;
 struct ROOM;
 struct Room;
-struct UNIT;
 // iblis: std:c++17
 struct D2GameStrc
 {
     char _unk0x000[0x106];
     unsigned char gameVersion;              // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                         // 0x170
 };
 enum class GameVersion : unsigned char { Invalid = 0 };
 struct StatList;
@@ -107,19 +106,24 @@ extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int sub_00000001409160B0_Forward(UNIT*, void*);   // 0x00000001409160B0
 void sub_00000001409147C0(unsigned char, void*);   // 0x00000001409147C0
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001408A0F50(unsigned char, int);   // 0x00000001408A0F50
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 void sub_0000000140BF1EA0(void*, void*, int, int);   // 0x0000000140BF1EA0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BF1F90(void*, void*, int, int);   // 0x0000000140BF1F90
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BF3B60(D2GameStrc* ptGame, UNIT* hUnit, int nX, int nY, int nRange, D2DamageStrc* ptDamage, unsigned int dwFilter, D2OptionalAreaStrc tArea);   // 0x0000000140BF3B60
 
 // 0x0000000140E58410
@@ -144,7 +148,7 @@ int sub_0000000140E58410(D2GameStrc* ptGame, UNIT* hUnit, int nSkill, int nLevel
         EVENT_DeleteEvent(ptGame, hUnit, 5, nSkill);
         return 0;
     }
-    if (!StatsGetState(hUnit, ptSkill->wAuraState))
+    if (!StatsGetState_1409D1C80(hUnit, ptSkill->wAuraState))
     {
         EVENT_DeleteEvent(ptGame, hUnit, 5, nSkill);
         return 0;
@@ -160,18 +164,18 @@ int sub_0000000140E58410(D2GameStrc* ptGame, UNIT* hUnit, int nSkill, int nLevel
                 sub_00000001409160B0_Forward(hUnit, hStatList);
                 sub_00000001409147C0(ptGame->gameVersion, hStatList);
             }
-            STATES_ToggleState(hUnit, ptSkill->wAuraState, 0);
+            SKILLS_GetPassiveState(hUnit, ptSkill->wAuraState, 0);
             EVENT_DeleteEvent(ptGame, hUnit, 5, nSkill);
             return 0;
         }
     }
-    nRange = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwAuraRangeCalc, nSkill, nLevel);
+    nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraRangeCalc, nSkill, nLevel);
     if (nRange <= 0)
     {
         EVENT_DeleteEvent(ptGame, hUnit, 5, nSkill);
         return 0;
     }
-    int nNextFrame = sub_00000001408A0F50(ptGame->gameVersion, nSkill) + ptGame->dwGameFrame;
+    int nNextFrame = sub_00000001408A0F50(ptGame->gameVersion, nSkill) + ptGame->nFrame;
     EVENT_DeleteEvent(ptGame, hUnit, 5, nSkill);
     EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 5, nNextFrame, nSkill, nLevel, GetUnitCastId(hUnit));
     ROOM* hUnitRoom = UnitGetRoom(hUnit);

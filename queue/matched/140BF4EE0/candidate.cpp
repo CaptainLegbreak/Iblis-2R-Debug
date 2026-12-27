@@ -7,7 +7,6 @@ struct D2UnitStrc;
 struct Game;
 struct MissileParams;
 struct Object_14057F5D0;
-struct Object_140914A40;
 struct Object_140915950;
 struct Object_1409176B0;
 struct UNIT;
@@ -18,7 +17,7 @@ struct D2GameStrc
     char _unk0x000[0x106];
     unsigned char gameVersion;              // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                         // 0x170
 };
 struct D2MissileStrc
 {
@@ -50,16 +49,18 @@ void sub_0000000140BFC840(unsigned char, UNIT*, int, D2StatListStrc*);   // 0x00
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 void sub_0000000140911120(UNIT*, Object_1409176B0*, int);   // 0x0000000140911120
+// iblis: differs the types here are placeholders, and the code is the same
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
 // iblis: differs its verified types are not declared in this unit
 void sub_0000000140916530(unsigned char nVersion, void* hStatList, int nValue);   // 0x0000000140916530
 void sub_0000000140915950(Object_140915950*, void*);   // 0x0000000140915950
-void sub_0000000140914A40(Object_140914A40*, int);   // 0x0000000140914A40
+void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 int sub_0000000140914AB0(unsigned char, D2StatListExStrc*, int, unsigned short);   // 0x0000000140914AB0
 void sub_00000001409164B0(void*, int);   // 0x00000001409164B0
@@ -93,7 +94,7 @@ int sub_0000000140BF4EE0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, 216);
     if (!hStatList)
     {
-        int nExpire = ptGame->dwGameFrame + 20;
+        int nExpire = ptGame->nFrame + 20;
 #line 5997 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp"
         hStatList = sub_0000000140914660(2, nExpire, UnitGetType(hUnit), UnitGetIdEx(hUnit, __FILE__, __LINE__));
         if (!hStatList)
@@ -103,7 +104,7 @@ int sub_0000000140BF4EE0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         StatListSetStat(ptGame->gameVersion, hStatList, 350, nSkillId, 0);
         sub_0000000140916530(ptGame->gameVersion, hStatList, 1);
         sub_0000000140915950((Object_140915950*)hStatList, (void*)&sub_0000000140BFC840);
-        sub_0000000140914A40((Object_140914A40*)hStatList, 216);
+        sub_0000000140914A40((D2StatListStrc*)hStatList, 216);
         SKILLS_GetPassiveState(hUnit, 216, 1);
 #line 6012 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp"
         StatListSetStat(ptGame->gameVersion, hStatList, 84, UnitGetIdEx(hTarget, __FILE__, __LINE__), 0);
@@ -116,7 +117,7 @@ int sub_0000000140BF4EE0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
             SKILLS_GetPassiveState(hUnit, 216, 0);
             return 0;
         }
-        int nExpire = ptGame->dwGameFrame + (nHitFrame + 1);
+        int nExpire = ptGame->nFrame + (nHitFrame + 1);
         sub_00000001409164B0(hStatList, nExpire);
         EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 12, nExpire, 0, 0, 0);
         sub_0000000140C9C6A0(ptGame, hUnit, nRewindFrame - 1);

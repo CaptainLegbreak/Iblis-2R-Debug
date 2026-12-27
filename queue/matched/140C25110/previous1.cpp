@@ -1,0 +1,69 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+struct D2GameStrc;
+struct D2StatListStrc;
+struct D2UnitStrc;
+struct Game;
+struct Object_140914A40;
+struct Object_140915950;
+struct UNIT;
+struct Unit;
+struct D2GameStrc
+{
+    char _unk0x00[0x106];
+    unsigned char nDataSet;                 // 0x106
+    char _unk0x107[0x69];
+    int dwGameFrame;                        // 0x170
+};
+
+void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
+D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
+void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
+void sub_0000000140914A40(Object_140914A40*, int);   // 0x0000000140914A40
+void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
+// iblis: differs its verified types are not declared in this unit
+int sub_0000000140914E60(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E60
+void sub_0000000140915950(Object_140915950*, void*);   // 0x0000000140915950
+int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
+void sub_00000001409164B0(void*, int);   // 0x00000001409164B0
+void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
+int UnitGetType(UNIT*);   // 0x00000001409F3CD0
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
+void SKILLS_RemoveStateAndRefreshPassives(unsigned char, UNIT*, int, D2StatListStrc*);   // 0x0000000140BF1460
+void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
+void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
+D2GameStrc* SUNIT_GetGameFromUnit(UNIT*);   // 0x0000000140C9CF50
+
+// 0x0000000140C25110
+void sub_0000000140C25110(UNIT* pArg1, D2UnitStrc* pArg2, int nArg3, int nArg4)
+{
+    if (nArg4 <= 0 || nArg3 <= 0)
+        return;
+    D2StatListStrc* pLocal1 = STATLIST_GetStatListFromUnitAndState(pArg2, 115);
+    D2GameStrc* pLocal2 = SUNIT_GetGameFromUnit(pArg1);
+    if (UnitGetType((UNIT*)pArg2) == 1)
+    {
+        EVENT_DeleteEvent(pLocal2, (UNIT*)pArg2, 3, 0);
+        EVENT_SetEvent((Game*)pLocal2, (Unit*)pArg2, 3, pLocal2->dwGameFrame + 1, 0, 0, 0);
+    }
+    int nLocal3 = pLocal2->dwGameFrame + nArg4;
+    if (!pLocal1)
+    {
+        STATES_ToggleState(pArg2, 115, 1);
+        int nLocal4 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp", 496);
+        int nLocal5 = UnitGetType(pArg1);
+        pLocal1 = (D2StatListStrc*)sub_0000000140914660(2, nLocal3, nLocal5, nLocal4);
+        EVENT_SetEvent((Game*)pLocal2, (Unit*)pArg2, 12, nLocal3, 0, 0, 0);
+        sub_0000000140914E60(pLocal2->nDataSet, pLocal1, 74, -nArg3, 0);
+        sub_0000000140914A40((Object_140914A40*)pLocal1, 115);
+        sub_0000000140915950((Object_140915950*)pLocal1, (void*)SKILLS_RemoveStateAndRefreshPassives);
+        sub_0000000140911120(pArg2, pLocal1, 1);
+        return;
+    }
+    int nLocal6 = -STATLIST_GetStatValue(pLocal2->nDataSet, pLocal1, 74, 0);
+    if (nLocal6 > nArg3)
+        return;
+    sub_00000001409164B0(pLocal1, nLocal3);
+    EVENT_SetEvent((Game*)pLocal2, (Unit*)pArg2, 12, nLocal3, 0, 0, 0);
+    StatListSetStat(pLocal2->nDataSet, pLocal1, 74, -nArg3, 0);
+}

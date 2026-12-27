@@ -3,7 +3,6 @@
 
 struct D2SeedStrc;
 struct Local;
-struct Object_1401B5340;
 struct UNIT;
 // iblis: std:c++17
 enum class GameType : unsigned char
@@ -13,14 +12,14 @@ enum class GameType : unsigned char
 struct D2GameStrc
 {
     char _unk0x000[0x101];
-    GameType nField101;                     // 0x101
+    GameType nGameType;                 // 0x101
     char _unk0x102[0x2];
-    unsigned char nDifficulty;              // 0x104
+    unsigned char bDifficultyLevel;     // 0x104
     char _unk0x105[0x1];
     unsigned char gameVersion;              // 0x106
-    int nField108;                               // 0x108
+    int bIsLadderGame;                  // 0x108
     char _unk0x10C[0x64];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                         // 0x170
 };
 struct D2SkillsTxt
 {
@@ -38,27 +37,34 @@ struct D2MonsterInitStrc
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
-UNIT* Validate(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140E311F0(D2GameStrc*, UNIT*, UNIT*);   // 0x0000000140E311F0
 void sub_0000000140E31090(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel);   // 0x0000000140E31090
 int SKILLS_RelocateRevivedTarget(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nSkillId, int nSkillLevel);   // 0x0000000140E32390
 // iblis: differs this caller also passes the skill level, which the function does not read
-int sub_0000000140A8D820(unsigned char, int, int, int, int, int, void*, int);   // 0x0000000140A8D820
+int DATATBLS_CalculateMonsterStatsByLevel(unsigned char, int, int, int, int, int, void*, int);   // 0x0000000140A8D820
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014040F460(int, int, int, const char*, int);   // 0x000000014040F460
 // iblis: differs it returns a number, which is used here
 void sub_0000000140E2A610(void*, void*, void*, int, int, int, int);   // 0x0000000140E2A610
+// iblis: differs the types here are placeholders, and the code is the same
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 void sub_0000000140E325F0(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nSkillId, int nSkillLevel);   // 0x0000000140E325F0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140D770D0(void*, void*, void*, int, int);   // 0x0000000140D770D0
 void sub_0000000140E7F4E0(D2GameStrc*, UNIT*, int, int);   // 0x0000000140E7F4E0
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetTargetListNo(UNIT*);   // 0x00000001409F5FB0
 void sub_00000001409E82A0(void*);   // 0x00000001409E82A0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E2DD00
 int sub_0000000140E2DD00(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel)
@@ -71,17 +77,17 @@ int sub_0000000140E2DD00(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     D2_ASSERT(ptSkill->bPetType >= 0 && ptSkill->bPetType < DataTablesGetNumPetTypes(ptGame->gameVersion));
     if (nPetType < 0 || nPetType >= DataTablesGetNumPetTypes(ptGame->gameVersion))
         nPetType = 0;
-    UNIT* hTarget = Validate(ptGame, hUnit);
+    UNIT* hTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
     if (!hTarget)
         return 0;
     if (!sub_0000000140E311F0(ptGame, hUnit, hTarget))
         return 0;
     sub_0000000140E31090(ptGame, hUnit, nSkillId, nSkillLevel);
     SKILLS_RelocateRevivedTarget(ptGame, hUnit, hTarget, nSkillId, nSkillLevel);
-    int bExpansion = ptGame->nField101 == GameType::Local && ptGame->nField108 == 0 ? 0 : 1;
+    int bExpansion = ptGame->nGameType == GameType::Local && ptGame->bIsLadderGame == 0 ? 0 : 1;
     D2MonsterInitStrc tInit = {};
 #line 2187 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    sub_0000000140A8D820(ptGame->gameVersion, UnitGetClassEx(hTarget, __FILE__, __LINE__), bExpansion, ptGame->nDifficulty, StatsGetCurrentStat(hTarget, 12, 0), 1, &tInit, 0);
+    DATATBLS_CalculateMonsterStatsByLevel(ptGame->gameVersion, UnitGetClassEx(hTarget, __FILE__, __LINE__), bExpansion, ptGame->bDifficultyLevel, StatsGetCurrentStat(hTarget, 12, 0), 1, &tInit, 0);
     int nLife = (sub_0000000140491100(UNITS_GetSeed(hTarget), tInit.nMaximumLife - tInit.nMinimumLife + 1) + tInit.nMinimumLife) << 8;
     STATLIST_SetUnitStat(hTarget, 7, nLife, 0);
     STATLIST_SetUnitStat(hTarget, 6, nLife, 0);
@@ -98,7 +104,7 @@ int sub_0000000140E2DD00(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     }
     sub_0000000140E2A610(ptGame, hUnit, hTarget, nSkillId, nSkillLevel, GetUnitCastId(hUnit), 0);
     sub_0000000140E325F0(ptGame, hUnit, hTarget, nSkillId, nSkillLevel);
-    int nPetMax = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwPetMax, nSkillId, nSkillLevel);
+    int nPetMax = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwPetMax, nSkillId, nSkillLevel);
     sub_0000000140D770D0(ptGame, hUnit, hTarget, nPetType, nPetMax);
     sub_0000000140E7F4E0(ptGame, hTarget, 0, UnitGetTargetListNo(hUnit));
     sub_00000001409E82A0(hTarget);

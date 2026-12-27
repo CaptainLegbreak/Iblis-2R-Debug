@@ -1,15 +1,14 @@
 // The rest of a charge-up's end: takes the skill's cost from the charges, and removes the state or starts its time again.
 struct Game;
-struct Object_1401B5340;
-struct Object_1409147C0;
 struct UNIT;
+struct Object_1409147C0;
 struct Unit;
 struct D2GameStrc
 {
     char _unk0x000[0x106];
     unsigned char gameVersion;              // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                         // 0x170
 };
 struct D2SkillsTxt
 {
@@ -38,11 +37,13 @@ int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_00000001409160B0_Forward(UNIT*, void*);   // 0x00000001409160B0
 void sub_00000001409147C0(unsigned char, Object_1409147C0*);   // 0x00000001409147C0
+// iblis: differs the types here are placeholders, and the code is the same
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
 // iblis: differs its verified types are not declared in this unit
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 void sub_00000001409D1D40(void*, int, int);   // 0x00000001409D1D40
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409164B0(void*, int);   // 0x00000001409164B0
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 
@@ -65,8 +66,8 @@ void sub_0000000140E54C80(D2ChargeClosureStrc* ptThis)
     sub_00000001409D1D40(*ptThis->phUnit, *ptThis->pnState, 1);
     if (*ptThis->pbRefresh)
     {
-        int nLength = sub_0000000140AE7590((*ptThis->pptGame)->gameVersion, (Object_1401B5340*)*ptThis->phUnit, (*ptThis->pptSkillsTxt)->dwAuraLenCalc, *ptThis->pnSkill, *ptThis->pnSkillLevel);
-        int nExpire = (*ptThis->pptGame)->dwGameFrame + nLength;
+        int nLength = sub_0000000140AE7590((*ptThis->pptGame)->gameVersion, (UNIT*)*ptThis->phUnit, (*ptThis->pptSkillsTxt)->dwAuraLenCalc, *ptThis->pnSkill, *ptThis->pnSkillLevel);
+        int nExpire = (*ptThis->pptGame)->nFrame + nLength;
         sub_00000001409164B0(*ptThis->phStatList, nExpire);
         EVENT_SetEvent((Game*)*ptThis->pptGame, (Unit*)*ptThis->phUnit, 12, nExpire, 0, 0, 0);
     }

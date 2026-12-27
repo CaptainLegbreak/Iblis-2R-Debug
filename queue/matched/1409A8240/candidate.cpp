@@ -7,7 +7,7 @@ struct Object_140A2A820_1;
 struct Object_1409A8240_2
 {
     char _unk0x00[0x10];
-    Object_1409A8240* p10;                  // 0x10
+    Object_1409A8240* ptRoomFirst;      // 0x10
     char _unk0x18[0x1B0];
     Object_140A2A820_1* ptDrlg;         // 0x1C8
     char _unk0x1D0[0x28];
@@ -57,7 +57,7 @@ int sub_00000001409A8240(unsigned char nArg1, Object_1409A8240_1* pArg2)
         if (pLocal3[nLocal4] != 0)
         {
             Object_1409A8240_2* pLocal5 = (Object_1409A8240_2*)sub_00000001409A68D0(nArg1, pArg2->p1C8, pLocal3[nLocal4]);
-            pLocal1 = pLocal5->p10;
+            pLocal1 = pLocal5->ptRoomFirst;
             if (pLocal1)
             {
                 int* pLocal6 = (int*)sub_0000000140A2A820(nArg1, pLocal5->ptDrlg, pLocal5->nLevelId);
@@ -73,7 +73,7 @@ int sub_00000001409A8240(unsigned char nArg1, Object_1409A8240_1* pArg2)
                         return 0;
                     pLocal1 = pLocal1->p50;
                 }
-                pLocal1 = pLocal5->p10;
+                pLocal1 = pLocal5->ptRoomFirst;
                 while (pLocal1)
                 {
                     if (pLocal1->n58 & nLocal7)

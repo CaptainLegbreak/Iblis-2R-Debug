@@ -4,18 +4,17 @@
 
 struct Game;
 struct MissileParams;
-struct Object_1401B5340;
+struct UNIT;
 struct Object_14057F5D0;
 struct Object_140E5C1A0_1;
 struct Object_140E634A0;
-struct UNIT;
 struct Unit;
 struct D2GameStrc
 {
     char _unk0x000[0x106];
     unsigned char gameVersion;              // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                         // 0x170
 };
 struct D2SkillsTxt
 {
@@ -69,11 +68,15 @@ int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int D2GAME_GetXAndYFromTargetUnit(D2GameStrc*, UNIT*, int*, int*);   // 0x0000000140BF4070
 int sub_0000000140E63720(D2GameStrc*, UNIT*);   // 0x0000000140E63720
-UNIT* sub_0000000140DDB8E0(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
+UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 int sub_0000000140E634A0(Object_140E634A0*, UNIT*, UNIT*, int, int);   // 0x0000000140E634A0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E5C1A0(Object_140E5C1A0_1*, UNIT*);   // 0x0000000140E5C1A0
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 
@@ -107,7 +110,7 @@ int sub_0000000140E5EC30(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         sub_0000000140E63720(ptGame, hUnit);
         return 0;
     }
-    UNIT* hMissile = sub_0000000140DDB8E0(ptGame, (MissileParams*)&tMissile);
+    UNIT* hMissile = MISSILES_CreateMissileFromParams(ptGame, (MissileParams*)&tMissile);
     if (!hMissile)
     {
         sub_0000000140E63720(ptGame, hUnit);
@@ -117,13 +120,13 @@ int sub_0000000140E5EC30(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     sub_0000000140E5C1A0((Object_140E5C1A0_1*)ptSkill, hUnit);
     D2SkillStrc* ptSkillData = hSkill;
     int nEndFrame = ptSkillData->nParam1;
-    if (ptGame->dwGameFrame < nEndFrame && StatsGetState(hUnit, 12))
+    if (ptGame->nFrame < nEndFrame && StatsGetState_1409D1C80(hUnit, 12))
     {
-        int nFrames = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwCalc[2], nSkillId, nSkillLevel);
+        int nFrames = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[2], nSkillId, nSkillLevel);
         nFrames = nFrames < 1 ? 1 : nFrames;
         EVENT_DeleteEvent(ptGame, hUnit, 1, 0);
         EVENT_DeleteEvent(ptGame, hUnit, 0, 0);
-        EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 0, ptGame->dwGameFrame + nFrames, 0, 0, 0);
+        EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 0, ptGame->nFrame + nFrames, 0, 0, 0);
     }
     else
     {

@@ -6,18 +6,17 @@ struct D2DynamicPathStrc;
 struct D2SeedStrc;
 struct Game;
 struct MonsterData;
-struct Object_1401B5340;
+struct UNIT;
 struct Object_140C16F40;
 struct Object_140C18400_1;
 struct Object_140E7F4E0;
-struct UNIT;
 struct Unit;
 struct D2GameStrc
 {
     char _unk0x000[0x106];
     unsigned char gameVersion;              // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                         // 0x170
 };
 struct D2SkillsTxt
 {
@@ -41,7 +40,7 @@ struct D2MonsterDataStrc
 struct D2MonStatsTxt
 {
     char _unk0x000[0x1F4];
-    int n1F4;                               // 0x1F4
+    int nRegenRate;                     // 0x1F4
 };
 struct PetEventCallback
 {
@@ -67,19 +66,24 @@ void sub_00000001409F4720(UNIT*, int);   // 0x00000001409F4720
 void sub_00000001409F45B0(void*, int);   // 0x00000001409F45B0
 void sub_00000001409F4550(void*, int);   // 0x00000001409F4550
 void sub_0000000140A80770(void*, int);   // 0x0000000140A80770
-void sub_0000000140C16DB0(UNIT*, int, D2MonsterModeEvent*);   // 0x0000000140C16DB0
+// iblis: differs the types here are placeholders, and the code is the same
+void MONSTERMODE_GetModeChangeInfo(UNIT*, int, D2MonsterModeEvent*);   // 0x0000000140C16DB0
+// iblis: differs the types here are placeholders, and the code is the same
 int D2GAME_ModeChange(Object_140C18400_1*, Object_140C16F40*, int);   // 0x0000000140C16F40
 void sub_0000000140C94B50(D2GameStrc* ptGame, UNIT* hUnit, int nEvent, const PetEventFunction& tFunction);   // 0x0000000140C94B50
+// iblis: differs the types here are placeholders, and the code is the same
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 void sub_00000001409F3A00(void*, int, int);   // 0x00000001409F3A00
 void sub_0000000140C9E540(UNIT*, unsigned char, int);   // 0x0000000140C9E540
 void MONSTERAI_ClearTargetOverride(void*);   // 0x0000000140E081D0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E7F4E0(Object_140E7F4E0*, UNIT*, int, int);   // 0x0000000140E7F4E0
 int UnitGetTargetListNo(UNIT*);   // 0x00000001409F5FB0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void sub_00000001409F7A00(UNIT*, void*);   // 0x00000001409F7A00
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140D770D0(void*, void*, void*, int, int);   // 0x0000000140D770D0
 MonsterData* UnitGetMonsterData(UNIT*);   // 0x0000000140618EF0
 int sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
@@ -88,9 +92,12 @@ D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 void sub_0000000140A80910(void*, unsigned short);   // 0x0000000140A80910
 int DataTablesGetNumMonUniqueMods(unsigned char);   // 0x00000001406962B0
 bool sub_0000000140CA97F0(UNIT* hUnit, unsigned char nMonMod);   // 0x0000000140CA97F0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140CA9D20(D2GameStrc*, UNIT*, int, int);   // 0x0000000140CA9D20
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140E2A610(D2GameStrc*, UNIT*, UNIT*, int, int, int, int);   // 0x0000000140E2A610
 void sub_0000000140E2AFD0(UNIT*, UNIT*);   // 0x0000000140E2AFD0
 void* sub_0000000140C1DDE0(UNIT*);   // 0x0000000140C1DDE0
@@ -124,21 +131,21 @@ bool sub_0000000140DE3EE0(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nS
     sub_0000000140A80770(hTarget, 22);
     D2MonsterModeEvent tEvent;
     memset(&tEvent, 0, sizeof(tEvent));
-    sub_0000000140C16DB0(hTarget, 1, &tEvent);
+    MONSTERMODE_GetModeChangeInfo(hTarget, 1, &tEvent);
     D2GAME_ModeChange((Object_140C18400_1*)ptGame, (Object_140C16F40*)&tEvent, 1);
     {
         PetEventFunction tFunction(PetEventCallback{});
         sub_0000000140C94B50(ptGame, hTarget, 8, tFunction);
     }
     EVENT_DeleteEvent(ptGame, hTarget, 2, 0);
-    EVENT_SetEvent((Game*)ptGame, (Unit*)hTarget, 2, ptGame->dwGameFrame + 15, 0, 0, 0);
+    EVENT_SetEvent((Game*)ptGame, (Unit*)hTarget, 2, ptGame->nFrame + 15, 0, 0, 0);
     sub_00000001409F3A00(hTarget, 0x80000000, 1);
     sub_0000000140C9E540(hTarget, 2, 1);
     MONSTERAI_ClearTargetOverride(hTarget);
     sub_0000000140E7F4E0((Object_140E7F4E0*)ptGame, hTarget, 0, UnitGetTargetListNo(hUnit));
     if (sub_00000001409F41F0(hUnit))
         sub_00000001409F7A00(hUnit, nullptr);
-    int nPetMax = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwPetMaxCalc, nSkillId, nSkillLevel);
+    int nPetMax = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwPetMaxCalc, nSkillId, nSkillLevel);
     sub_0000000140D770D0(ptGame, hUnit, hTarget, nPetType, nPetMax);
     D2MonsterDataStrc* ptMonsterData = (D2MonsterDataStrc*)UnitGetMonsterData(hTarget);
     int nTypeFlags = ptMonsterData->wTypeFlags;
@@ -155,7 +162,7 @@ bool sub_0000000140DE3EE0(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nS
         const int nLast = 4;
         for (int i = nFirst; i <= nLast; ++i)
         {
-            int nMonMod = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[i], nSkillId, nSkillLevel);
+            int nMonMod = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[i], nSkillId, nSkillLevel);
 #line 629 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp"
             D2_ASSERT(nMonMod >= 0 || nMonMod < DataTablesGetNumMonUniqueMods(ptGame->gameVersion));
             if (nMonMod <= 0 || nMonMod > DataTablesGetNumMonUniqueMods(ptGame->gameVersion))
@@ -172,7 +179,7 @@ bool sub_0000000140DE3EE0(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nS
     sub_0000000140E2AFD0(hUnit, hTarget);
     const int nRegenDefault = 0;
     const int nRegenNone = 1;
-    int nRegen = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[6], nSkillId, nSkillLevel);
+    int nRegen = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[6], nSkillId, nSkillLevel);
     if (nRegen == nRegenNone)
     {
         STATLIST_SetUnitStat(hTarget, 74, 0, 0);
@@ -182,7 +189,7 @@ bool sub_0000000140DE3EE0(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nS
         D2MonStatsTxt* ptMonStatsTxt = (D2MonStatsTxt*)sub_0000000140C1DDE0(hTarget);
         if (ptMonStatsTxt)
         {
-            int nDamageRegen = ptMonStatsTxt->n1F4;
+            int nDamageRegen = ptMonStatsTxt->nRegenRate;
             int nMaxLife = StatsGetCurrentMaxHP(hTarget);
             int nLifeRegen = sub_0000000140E048A0(nMaxLife, nDamageRegen);
             STATLIST_SetUnitStat(hTarget, 74, nLifeRegen, 0);

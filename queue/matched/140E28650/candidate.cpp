@@ -4,7 +4,6 @@
 
 struct Defaults_140377340_1404118E0;
 struct Game;
-struct Object_1401B5340;
 struct UNIT;
 struct Unit;
 struct D2GameStrc
@@ -12,7 +11,7 @@ struct D2GameStrc
     char _unk0x000[0x106];
     unsigned char gameVersion;              // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                         // 0x170
 };
 struct D2SkillsTxt
 {
@@ -41,16 +40,21 @@ int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_0000000140BF38C0(UNIT*, int, int, int, void*, void*, void*);   // 0x0000000140BF38C0
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* sub_0000000140BF2F90(D2GameStrc*, D2SummonStrc*);   // 0x0000000140BF2F90
 int sub_0000000140E2B150(Defaults_140377340_1404118E0*, Unit*, Unit*, int, int);   // 0x0000000140E2B150
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E2A610(void*, void*, void*, int, int, int, int);   // 0x0000000140E2A610
+// iblis: differs the types here are placeholders, and the code is the same
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 void sub_00000001409FBB80(void*, void*);   // 0x00000001409FBB80
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E7F4E0(D2GameStrc*, UNIT*, int, int);   // 0x0000000140E7F4E0
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetTargetListNo(UNIT*);   // 0x00000001409F5FB0
 
 // 0x0000000140E28650
@@ -80,16 +84,16 @@ int sub_0000000140E28650(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tSummon.n14 = 0;
     tSummon.n18 = nMode;
     tSummon.nPetType = nPetType;
-    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwPetMax, nSkillId, nSkillLevel);
+    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwPetMax, nSkillId, nSkillLevel);
     UNIT* hPet = (UNIT*)sub_0000000140BF2F90(ptGame, &tSummon);
     if (!hPet)
         return 0;
     sub_0000000140E2B150((Defaults_140377340_1404118E0*)ptGame, (Unit*)hUnit, (Unit*)hPet, 0, nSkillLevel);
-    int nArg7 = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwCalc[1], nSkillId, nSkillLevel);
+    int nArg7 = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[1], nSkillId, nSkillLevel);
     sub_0000000140E2A610(ptGame, hUnit, hPet, nSkillId, nSkillLevel, GetUnitCastId(hUnit), nArg7);
     EVENT_DeleteEvent(ptGame, hPet, 2, 0);
-    EVENT_SetEvent((Game*)ptGame, (Unit*)hPet, 2, ptGame->dwGameFrame + 20, 0, 0, 0);
-    STATES_ToggleState(hPet, 93, 1);
+    EVENT_SetEvent((Game*)ptGame, (Unit*)hPet, 2, ptGame->nFrame + 20, 0, 0, 0);
+    SKILLS_GetPassiveState(hPet, 93, 1);
     sub_00000001409FBB80(hPet, hUnit);
     sub_0000000140E7F4E0(ptGame, hPet, 0, UnitGetTargetListNo(hUnit));
     return 1;

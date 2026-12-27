@@ -4,7 +4,7 @@
 struct D2GameStrc;
 struct D2ItemsTxt;
 struct D2SeedStrc;
-struct Object_140C0ED60;
+struct D2ItemDropStrc;
 struct Object_140C0ED60_1;
 struct UNIT;
 struct Object_140C0ED60_1
@@ -26,19 +26,19 @@ struct Object_140C0ED60_1
     int n38;                                // 0x38
     int n3C;                                // 0x3C
 };
-struct Object_140C0ED60
+struct D2ItemDropStrc
 {
     char _unk0x00[0x18];
-    int n18;                                // 0x18
+    int nItemLvl;                       // 0x18
     char _unk0x1C[0x24];
-    int n40;                                // 0x40
+    int nQuality;                       // 0x40
     char _unk0x44[0x7C];
     int nC0;                                // 0xC0
 };
 struct D2GameStrc
 {
     char _unk0x00[0x104];
-    unsigned char nDifficulty;              // 0x104
+    unsigned char bDifficultyLevel;     // 0x104
 };
 struct D2ItemsTxt
 {
@@ -49,7 +49,7 @@ struct D2ItemsTxt
 };
 
 extern int g_0000000145D1A390[];   // 0x0000000145D1A390
-D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char, int);   // 0x000000014095E020
+D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 void* sub_000000014095E9F0(unsigned char, int, unsigned char, unsigned short);   // 0x000000014095E9F0
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
@@ -60,27 +60,27 @@ unsigned short sub_0000000140A4A770(UNIT*);   // 0x0000000140A4A770
 D2GameStrc* SUNIT_GetGameFromUnit(UNIT*);   // 0x0000000140C9CF50
 
 // 0x0000000140C0ED60
-int ITEMS_RollItemQuality(UNIT* pArg1, Object_140C0ED60* pArg2)
+int ITEMS_RollItemQuality(UNIT* pArg1, D2ItemDropStrc* pArg2)
 {
-    if (sub_0000000140A4A770(pArg1) >= 1 && pArg2->n40 != 0)
-        return pArg2->n40;
+    if (sub_0000000140A4A770(pArg1) >= 1 && pArg2->nQuality != 0)
+        return pArg2->nQuality;
     D2GameStrc* ptGame = SUNIT_GetGameFromUnit(pArg1);
 #line 1210 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp"
     D2_ASSERT(ptGame);
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     short nLocal2 = (short)(sub_0000000140A4A770(pArg1) >= 1 ? 100 : 0);
-    unsigned char nLocal3 = ptGame->nDifficulty;
+    unsigned char nLocal3 = ptGame->bDifficultyLevel;
     int nLocal4 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0x4BE);
     Object_140C0ED60_1* ptRatio = (Object_140C0ED60_1*)sub_000000014095E9F0(nLocal1, nLocal4, nLocal3, nLocal2);
 #line 1215 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp"
     D2_ASSERT(ptRatio);
-    D2ItemsTxt* ptItemStats = DATATBLS_GetItemsTxtRecord(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0x4C1));
+    D2ItemsTxt* ptItemStats = DataTables_GetItemsTxt(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0x4C1));
 #line 1218 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp"
     D2_ASSERT(ptItemStats);
     if (ptItemStats->n13A)
         return 2;
     int nLocal5 = 0;
-    int nLocal6 = pArg2->n18;
+    int nLocal6 = pArg2->nItemLvl;
     if (sub_0000000140A4A770(pArg1) >= 1)
     {
         if (ITEMSIsA(pArg1, 52))

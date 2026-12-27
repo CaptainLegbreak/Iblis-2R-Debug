@@ -4,7 +4,7 @@
 struct D2GameStrc;
 struct Object_140ADBD30;
 struct Object_140BF8DB0;
-struct Object_140BF8DB0_1;
+struct D2AreaPlaceStrc;
 struct Object_140BF8DB0_2;
 struct Object_140BF8DB0_3;
 struct ROOM;
@@ -21,11 +21,11 @@ struct Object_140BF8DB0_2
     int n00;                                // 0x00
     int n04;                                // 0x04
 };
-struct Object_140BF8DB0_1
+struct D2AreaPlaceStrc
 {
-    void* p00;                              // 0x00
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
+    void* hRoom;                        // 0x00
+    int nX;                             // 0x08
+    int nY;                             // 0x0C
 };
 struct Object_140BF8DB0
 {
@@ -40,7 +40,7 @@ struct Record_1400C5F30
 struct D2GameStrc
 {
     char _unk0x00[0x170];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                         // 0x170
     char _unk0x174[0x1A91C];
     unsigned char n1AA90;                   // 0x1AA90
 };
@@ -52,6 +52,7 @@ Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A8
 void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 int sub_00000001409A1EA0(void*, int, int, int, ...);   // 0x00000001409A1EA0
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
@@ -65,16 +66,19 @@ int sub_00000001409F6B20(UNIT*);   // 0x00000001409F6B20
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_00000001409FDE50(UNIT*, UNIT*, int, int*);   // 0x00000001409FDE50
 int sub_0000000140A36AA0(void*, void*, void*, int);   // 0x0000000140A36AA0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140ADBC60(UNIT*);   // 0x0000000140ADBC60
 int sub_0000000140ADBD30(Object_140ADBD30*, UNIT*);   // 0x0000000140ADBD30
 int sub_0000000140ADC020(void*);   // 0x0000000140ADC020
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
+// iblis: differs the types here are placeholders, and the code is the same
 D2GameStrc* SUNIT_GetGameFromUnit(UNIT*);   // 0x0000000140C9CF50
 int sub_0000000140C9D9E0(void*, void*, void*);   // 0x0000000140C9D9E0
 int sub_0000000140C9DCD0(void*, UNIT*, UNIT*);   // 0x0000000140C9DCD0
 
 // 0x0000000140BF8DB0
-int sub_0000000140BF8DB0(UNIT* pArg1, UNIT* pArg2, Object_140BF8DB0_1* pArg3, int nArg4)
+int sub_0000000140BF8DB0(UNIT* pArg1, UNIT* pArg2, D2AreaPlaceStrc* pArg3, int nArg4)
 {
     Record_1400C5F30* ptMissile;
     int nLocal1;
@@ -204,7 +208,7 @@ int sub_0000000140BF8DB0(UNIT* pArg1, UNIT* pArg2, Object_140BF8DB0_1* pArg3, in
         D2GameStrc* ptGame = SUNIT_GetGameFromUnit(pArg1);
 #line 239 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp"
         D2_ASSERT(ptGame);
-        int nLocal14 = ptGame->dwGameFrame;
+        int nLocal14 = ptGame->nFrame;
         int nLocal15 = UnitGetType(pArg2);
         int nLocal16 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp", 240);
         int nLocal17 = GetUnitCastId(pArg1);
@@ -213,14 +217,14 @@ int sub_0000000140BF8DB0(UNIT* pArg1, UNIT* pArg2, Object_140BF8DB0_1* pArg3, in
     }
     if (nArg4 & 0x200)
     {
-        void* pLocal18 = pArg3->p00;
+        void* pLocal18 = pArg3->hRoom;
         if (!pLocal18)
             return 0;
         if (!UnitGetRoom(pArg2))
             return 0;
         Object_140BF8DB0_2 tLocal19;
-        tLocal19.n00 = pArg3->n08;
-        tLocal19.n04 = pArg3->n0C;
+        tLocal19.n00 = pArg3->nX;
+        tLocal19.n04 = pArg3->nY;
         Object_140BF8DB0_3 tLocal20;
         tLocal20.n00 = UnitGetGameX(pArg2);
         tLocal20.n04 = UnitGetGameY(pArg2);

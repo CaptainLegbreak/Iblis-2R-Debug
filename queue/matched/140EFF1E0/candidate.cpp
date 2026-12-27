@@ -2,7 +2,7 @@
 
 struct D2AiControlStrc;
 struct D2GameStrc;
-struct Object_140EFF1E0;
+struct D2PetSearchStrc;
 struct Object_140EFF1E0_1;
 struct Object_140EFF1E0_2;
 struct Object_140EFF1E0_3;
@@ -25,9 +25,9 @@ struct Object_140EFF1E0_1
     char _unk0x74[0x4];
     unsigned char n78;                      // 0x78
 };
-struct Object_140EFF1E0
+struct D2PetSearchStrc
 {
-    UNIT* p00;                              // 0x00
+    UNIT* hPet;                         // 0x00
     Object_140EFF1E0_1* p08;                // 0x08
 };
 struct D2AiControlStrc
@@ -38,13 +38,14 @@ struct D2AiControlStrc
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 
 void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
-UNIT* Validate(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140C9D9E0(void*, void*, void*);   // 0x0000000140C9D9E0
 void sub_0000000140EFE7C0(void*, void*, void*);   // 0x0000000140EFE7C0
 UNIT* sub_0000000140EFF030(D2GameStrc*, UNIT*);   // 0x0000000140EFF030
@@ -56,12 +57,12 @@ void* sub_0000000140F0EF30(void*);   // 0x0000000140F0EF30
 void sub_0000000140F0F1C0(void*, void*);   // 0x0000000140F0F1C0
 
 // 0x0000000140EFF1E0
-void sub_0000000140EFF1E0(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3, Object_140EFF1E0* pArg4)
+void sub_0000000140EFF1E0(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3, D2PetSearchStrc* pArg4)
 {
-    Object_140EFF1E0* pLocal1 = pArg4;
+    D2PetSearchStrc* pLocal1 = pArg4;
     Object_140EFF1E0_1* pLocal2 = pLocal1->p08;
     ++pLocal2->n70;
-    if (pLocal1->p00 == pArg3)
+    if (pLocal1->hPet == pArg3)
         return;
     if (pLocal2->n10 > 0)
     {
@@ -69,12 +70,12 @@ void sub_0000000140EFF1E0(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3, Object_14
         void* pLocal4;
         int nLocal5;
         unsigned char nLocal6;
-        if (pLocal3 && pLocal3->p08 == (void*)sub_0000000140EFE7C0 && (pLocal4 = (nLocal5 = UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiPet.cpp", 324), (nLocal6 = pArg1->nDataSet, sub_00000001403A85A0(nLocal6, nLocal5)))))
+        if (pLocal3 && pLocal3->p08 == (void*)sub_0000000140EFE7C0 && (pLocal4 = (nLocal5 = UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiPet.cpp", 324), (nLocal6 = pArg1->gameVersion, sub_00000001403A85A0(nLocal6, nLocal5)))))
         {
             UNIT* pLocal7 = sub_0000000140EFF030(pArg1, pArg3);
             if (!pLocal7 || !sub_0000000140C9D9E0(pArg1, pArg3, pLocal7))
             {
-                pLocal7 = Validate(pArg1, pArg3);
+                pLocal7 = SUNIT_GetTargetUnit(pArg1, pArg3);
                 if (!pLocal7 || !sub_0000000140C9D9E0(pArg1, pArg3, pLocal7))
                     pLocal7 = nullptr;
             }

@@ -4,11 +4,10 @@
 struct D2GameStrc;
 struct D2SkillsTxt;
 struct MissileParams;
-struct Object_1401B5340;
+struct UNIT;
 struct Object_14057F5D0;
 struct Object_1409F65C0;
 struct Record_1400C5F30;
-struct UNIT;
 struct Object_14057F5D0
 {
     int n00;                                // 0x00
@@ -31,7 +30,7 @@ struct Object_14057F5D0
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Record_1400C5F30
 {
@@ -43,7 +42,7 @@ struct D2SkillsTxt
     char _unk0x00[0x84];
     int dwAuraRangeCalc;                    // 0x84
     char _unk0x88[0x108];
-    int an190[1];                           // 0x190
+    int a190[1];                        // 0x190
 };
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
@@ -54,23 +53,26 @@ void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void sub_00000001409F65C0(Object_1409F65C0*, int);   // 0x00000001409F65C0
+// iblis: differs the types here are placeholders, and the code is the same
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 int sub_0000000140AF1C60(void*);   // 0x0000000140AF1C60
 void sub_0000000140AF1CA0(void*, int);   // 0x0000000140AF1CA0
-void* sub_0000000140BF3790(void*, void*, int, int, int, int, int, void*);   // 0x0000000140BF3790
+void* SKILLS_FindNextAuraTarget(void*, void*, int, int, int, int, int, void*);   // 0x0000000140BF3790
 void sub_0000000140C30350(void*, void*, unsigned char, void*, void*, unsigned short);   // 0x0000000140C30350
 // iblis: differs this caller does not show the class behind the pointer
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
-UNIT* sub_0000000140DDB8E0(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
+// iblis: differs the types here are placeholders, and the code is the same
+UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 
 // 0x0000000140C3B2A0
 int sub_0000000140C3B2A0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
 {
     int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0xF3B);
-    unsigned char nLocal2 = pArg1->nDataSet;
+    unsigned char nLocal2 = pArg1->gameVersion;
     Record_1400C5F30* pLocal3 = sub_00000001403A81B0(nLocal2, nLocal1);
     if (!pLocal3)
         return 1;
@@ -87,17 +89,17 @@ int sub_0000000140C3B2A0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
     {
         int nLocal9 = sub_0000000140AF0260(pArg2);
         int nLocal10 = sub_0000000140AF0030(pArg2);
-        D2SkillsTxt* pLocal11 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->nDataSet, nLocal9);
+        D2SkillsTxt* pLocal11 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal9);
         if (!pLocal11)
             return 3;
-        nLocal8 = sub_0000000140AE7590(pArg1->nDataSet, (Object_1401B5340*)pLocal4, pLocal11->dwAuraRangeCalc, nLocal9, nLocal10);
+        nLocal8 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pLocal4, pLocal11->dwAuraRangeCalc, nLocal9, nLocal10);
         nLocal8 = nLocal8 < 1 ? 1 : nLocal8;
     }
     UNIT* pLocal12 = pArg3;
     int nLocal13 = 0x88583;
     int nLocal14 = GetUnitCastId(pLocal4);
     sub_00000001409F65C0((Object_1409F65C0*)pLocal4, GetUnitCastId(pArg2));
-    pArg3 = (UNIT*)sub_0000000140BF3790(pArg1, pLocal4, nLocal6, nLocal7, nLocal8, nLocal13, UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0xF60), nullptr);
+    pArg3 = (UNIT*)SKILLS_FindNextAuraTarget(pArg1, pLocal4, nLocal6, nLocal7, nLocal8, nLocal13, UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0xF60), nullptr);
     sub_00000001409F65C0((Object_1409F65C0*)pLocal4, nLocal14);
     if (!pArg3 || pArg3 == pLocal12)
         return 3;
@@ -115,12 +117,12 @@ int sub_0000000140C3B2A0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
     tLocal15.n3C = sub_0000000140AF0260(pArg2);
     tLocal15.n40 = sub_0000000140AF0030(pArg2);
     tLocal15.n68 = GetUnitCastId(pArg2);
-    UNIT* pLocal16 = sub_0000000140DDB8E0(pArg1, (MissileParams*)(&tLocal15));
+    UNIT* pLocal16 = MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal15));
     if (pLocal16)
     {
         sub_0000000140AF1CA0(pLocal16, nLocal5 - 1);
-        D2SkillsTxt* pLocal17 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->nDataSet, tLocal15.n3C);
-        int nLocal18 = sub_0000000140AE7590(pArg1->nDataSet, (Object_1401B5340*)pLocal4, pLocal17->an190[0], tLocal15.n3C, tLocal15.n40);
+        D2SkillsTxt* pLocal17 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, tLocal15.n3C);
+        int nLocal18 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pLocal4, pLocal17->a190[0], tLocal15.n3C, tLocal15.n40);
         sub_0000000140C30350(pLocal4, &pLocal16, 1, pArg3, pLocal12, (unsigned short)(nLocal18 - (nLocal5 - 1)));
     }
     return 3;

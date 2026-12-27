@@ -11,10 +11,9 @@
 struct D2GameStrc;
 struct D2SkillsTxt;
 struct MissileParams;
-struct Object_1401B5340;
+struct UNIT;
 struct Object_14057F5D0;
 struct Record_1400C5F30;
-struct UNIT;
 struct Object_14057F5D0
 {
     int n00;                                // 0x00
@@ -37,14 +36,14 @@ struct Object_14057F5D0
 struct D2SkillsTxt
 {
     char _unk0x00[0x68];
-    short an68[1];                          // 0x68
+    short awSrvMissile[1];              // 0x68
     char _unk0x6A[0x126];
-    int an190[1];                           // 0x190
+    int a190[1];                        // 0x190
 };
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Record_1400C5F30
 {
@@ -61,21 +60,22 @@ Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A8
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
-UNIT* sub_0000000140DDB8E0(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
+UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 
 // 0x0000000140E5FD50
 int sub_0000000140E5FD50(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 {
-    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->nDataSet, nArg3);
+    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg3);
     if (!pLocal1)
         return 0;
-    int nLocal2 = pLocal1->an68[0];
+    int nLocal2 = pLocal1->awSrvMissile[0];
 #line 1585 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-    D2_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumMissileStats(pArg1->nDataSet), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
-    if (nLocal2 < 0 || nLocal2 >= DataTablesGetNumMissileStats(pArg1->nDataSet))
+    D2_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
+    if (nLocal2 < 0 || nLocal2 >= DataTablesGetNumMissileStats(pArg1->gameVersion))
         return 0;
-    Record_1400C5F30* pLocal3 = sub_00000001403A81B0(pArg1->nDataSet, nLocal2);
+    Record_1400C5F30* pLocal3 = sub_00000001403A81B0(pArg1->gameVersion, nLocal2);
     if (!pLocal3)
         return 0;
     UNITS_SetUnitFlag40(pArg2, 1);
@@ -89,15 +89,15 @@ int sub_0000000140E5FD50(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     tLocal4.n24 = UnitGetGameX(pArg2);
     tLocal4.n28 = UnitGetGameY(pArg2);
     tLocal4.n40 = nArg4;
-    tLocal4.n44 = sub_0000000140AE7590(pArg1->nDataSet, (Object_1401B5340*)pArg2, pLocal1->an190[0], nArg3, nArg4);
+    tLocal4.n44 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal1->a190[0], nArg3, nArg4);
     tLocal4.n38 = pLocal3->an5C[0] << 6;
-    int nLocal5 = sub_0000000140AE7590(pArg1->nDataSet, (Object_1401B5340*)pArg2, pLocal1->an190[1], nArg3, nArg4);
+    int nLocal5 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal1->a190[1], nArg3, nArg4);
     nLocal5 = nLocal5 < 1 ? 1 : nLocal5;
     for (int nLocal6 = 0; nLocal6 < 16; nLocal6 += 2)
     {
         tLocal4.n2C = g_0000000145D6EED0[nLocal6];
         tLocal4.n30 = g_0000000145D6EF20[nLocal6];
-        sub_0000000140DDB8E0(pArg1, (MissileParams*)(&tLocal4));
+        MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal4));
     }
     tLocal4.n38 = pLocal3->an5C[1] << 6;
     if (nLocal5 > 1)
@@ -106,7 +106,7 @@ int sub_0000000140E5FD50(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
         {
             tLocal4.n2C = g_0000000145D6EED0[nLocal7];
             tLocal4.n30 = g_0000000145D6EF20[nLocal7];
-            sub_0000000140DDB8E0(pArg1, (MissileParams*)(&tLocal4));
+            MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal4));
         }
     }
     return 1;

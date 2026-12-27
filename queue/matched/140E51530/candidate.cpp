@@ -4,7 +4,6 @@ struct D2StatListStrc;
 struct D2UnitStrc;
 struct Game;
 struct Object_1409147C0;
-struct Object_140914A40;
 struct Object_140915950;
 struct Object_1409176B0;
 struct Object_140E7F4E0;
@@ -18,7 +17,7 @@ struct D2GameStrc
     char _unk0x000[0x106];
     unsigned char gameVersion;              // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                         // 0x170
 };
 struct DamageHead
 {
@@ -88,14 +87,16 @@ void SKILLS_StatRemoveCallback_MindBlast(unsigned char, UNIT*, int, D2StatListSt
 
 int sub_0000000140E51240(D2GameStrc*, UNIT*, UNIT*, int);   // 0x0000000140E51240
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
-void sub_0000000140914A40(Object_140914A40*, int);   // 0x0000000140914A40
+void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
 void sub_0000000140915950(Object_140915950*, void*);   // 0x0000000140915950
 void sub_0000000140911120(UNIT*, Object_1409176B0*, int);   // 0x0000000140911120
+// iblis: differs the types here are placeholders, and the code is the same
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 void sub_00000001409164B0(void*, int);   // 0x00000001409164B0
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
@@ -106,6 +107,7 @@ int UnitGetTargetListNo(UNIT*);   // 0x00000001409F5FB0
 void* sub_0000000140912C50(void*, int);   // 0x0000000140912C50
 int sub_00000001409160B0_Forward(UNIT*, void*);   // 0x00000001409160B0
 void sub_00000001409147C0(unsigned char, Object_1409147C0*);   // 0x00000001409147C0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409F7A00(UNIT*, void*);   // 0x00000001409F7A00
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
@@ -114,13 +116,14 @@ void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x000
 int sub_000000014040F460(int, int, int, const char*, int);   // 0x000000014040F460
 // iblis: differs it returns a number, which is used here
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E51530
 int sub_0000000140E51530(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, D2MindBlastStrc* ptMindBlast)
 {
     if (!sub_0000000140E51240(ptGame, hUnit, hTarget, ptMindBlast->nChance))
         return 0;
-    int nExpire = ptGame->dwGameFrame + ptMindBlast->nLength + sub_0000000140491090(UNITS_GetSeed(hUnit), ptMindBlast->nDelay);
+    int nExpire = ptGame->nFrame + ptMindBlast->nLength + sub_0000000140491090(UNITS_GetSeed(hUnit), ptMindBlast->nDelay);
     void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hTarget, 53);
     if (!hStatList)
     {
@@ -130,7 +133,7 @@ int sub_0000000140E51530(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, D2MindB
         hStatList = sub_0000000140914660(0x802, nExpire, nOwnerType, nOwnerId);
         if (!hStatList)
             return 0;
-        sub_0000000140914A40((Object_140914A40*)hStatList, 53);
+        sub_0000000140914A40((D2StatListStrc*)hStatList, 53);
         sub_0000000140915950((Object_140915950*)hStatList, (void*)&SKILLS_StatRemoveCallback_MindBlast);
         sub_0000000140911120(hTarget, (Object_1409176B0*)hStatList, 1);
         SKILLS_GetPassiveState(hTarget, 53, 1);
@@ -158,7 +161,7 @@ int sub_0000000140E51530(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, D2MindB
         void* hLevelList = sub_0000000140914660(0, 0, nTargetType, nTargetId);
         if (!hLevelList)
             return 1;
-        sub_0000000140914A40((Object_140914A40*)hLevelList, 109);
+        sub_0000000140914A40((D2StatListStrc*)hLevelList, 109);
         sub_0000000140911120(hTarget, (Object_1409176B0*)hLevelList, 1);
         int nLife = StatsGetCurrentStat(hTarget, 6, 0) >> 8;
         int nMaxLife = StatsGetCurrentMaxHP(hTarget) >> 8;

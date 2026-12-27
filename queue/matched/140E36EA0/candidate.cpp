@@ -2,14 +2,13 @@
 #include "D2Assert.h"
 #include <cstring>
 
-struct Object_1401B5340;
 struct UNIT;
 struct D2GameStrc
 {
     char _unk0x000[0x106];
     unsigned char gameVersion;              // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                         // 0x170
 };
 struct D2SkillsTxt
 {
@@ -129,7 +128,8 @@ int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_0000000140BF8520(D2GameStrc*, UNIT*, const D2SkillsTxt*, int, int);   // 0x0000000140BF8520
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BF3D20(D2GameStrc*, UNIT*, AuraCallback, void*);   // 0x0000000140BF3D20
 int sub_0000000140E3AFE0(UNIT*);   // 0x0000000140E3AFE0
 int sub_0000000140BF1F90(UNIT*, D2DamageStrc*, int, int);   // 0x0000000140BF1F90
@@ -150,7 +150,7 @@ int SKILLS_SrvDo066_HolyFire_HolyShock_Sanctuary_Conviction(D2GameStrc* ptGame, 
         return 0;
     int nManaCost = SKILLS_GetManaCosts(ptGame->gameVersion, nSkillId, nSkillLevel);
     int nMana = StatsGetCurrentStat(hUnit, 8, 0);
-    int nLength = sub_0000000140BF8520(ptGame, hUnit, ptSkill, nSkillId, nSkillLevel) - ptGame->dwGameFrame + 1;
+    int nLength = sub_0000000140BF8520(ptGame, hUnit, ptSkill, nSkillId, nSkillLevel) - ptGame->nFrame + 1;
     D2AuraPulseStrc tPulse;
     memset(&tPulse, 0, sizeof(tPulse));
     tPulse.nSkillId = nSkillId;
@@ -165,7 +165,7 @@ int SKILLS_SrvDo066_HolyFire_HolyShock_Sanctuary_Conviction(D2GameStrc* ptGame, 
         int nStat = ptSkill->awPassiveStat[i];
         tPulse.anStat[i] = nStat;
         if (UnitGetType(hUnit) != 0 || nMana >= nManaCost)
-            tPulse.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwPassiveCalc[i], nSkillId, nSkillLevel);
+            tPulse.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwPassiveCalc[i], nSkillId, nSkillLevel);
     }
     sub_0000000140BF3D20(ptGame, hUnit, &sub_0000000140E3A5A0, &tPulse);
     if (!sub_0000000140E3AFE0(hUnit))
@@ -189,7 +189,7 @@ int SKILLS_SrvDo066_HolyFire_HolyShock_Sanctuary_Conviction(D2GameStrc* ptGame, 
             tAura.anStat[i] = nStat;
             if (nMana >= nManaCost)
             {
-                tAura.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwAuraStatCalc[i], nSkillId, nSkillLevel);
+                tAura.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraStatCalc[i], nSkillId, nSkillLevel);
                 if (tAura.anValue[i])
                     tAura.bHasStats = 1;
             }
@@ -209,7 +209,7 @@ int SKILLS_SrvDo066_HolyFire_HolyShock_Sanctuary_Conviction(D2GameStrc* ptGame, 
         tDamage.tHead.n00 |= ptSkill->dwHitFlags;
         tAura.ptDamage = &tDamage;
     }
-    int nRange = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwAuraRangeCalc, nSkillId, nSkillLevel);
+    int nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraRangeCalc, nSkillId, nSkillLevel);
     if (!sub_0000000140BF4C70(ptGame, hUnit, (D2SkillsTxt*)ptSkill, nSkillId, nSkillLevel))
 #line 855 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
         sub_0000000140BF3D90(ptGame, hUnit, 0, 0, nRange, ptSkill->dwAuraFilter, (void*)&sub_0000000140E3B360, &tAura, 0, (void*)__FILE__, __LINE__);

@@ -1,16 +1,15 @@
 // Whirlwind: moves the barbarian on and strikes the units beside him; the last call takes the skill's stats away.
 struct Game;
-struct Object_1401B5340;
+struct UNIT;
 struct Object_140C1E5D0;
 struct Object_140E438D0;
-struct UNIT;
 struct Unit;
 struct D2GameStrc
 {
     char _unk0x000[0x106];
     unsigned char gameVersion;              // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                         // 0x170
 };
 struct D2SkillStrc
 {
@@ -98,6 +97,7 @@ extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 int sub_0000000140E438D0(Object_140E438D0*, UNIT*, D2SkillStrc*, int, int, int);   // 0x0000000140E438D0
+// iblis: differs the types here are placeholders, and the code is the same
 int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
@@ -106,15 +106,18 @@ void sub_0000000140C9C6A0(D2GameStrc*, UNIT*, int);   // 0x0000000140C9C6A0
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 void UNITS_SetAnimationFrame(void*, int);   // 0x00000001409F9160
+// iblis: differs the types here are placeholders, and the code is the same
 void UNITS_SetFrameCount(UNIT*, int);   // 0x00000001409F5E80
 int sub_0000000140E43750(D2GameStrc*, UNIT*, D2SkillStrc*);   // 0x0000000140E43750
 void* SKILLS_FindNextAuraTarget(void*, void*, int, int, int, int, int, void*);   // 0x0000000140BF3790
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 unsigned short sub_0000000140C1EC00(D2GameStrc*, UNIT*, UNIT*, int, unsigned char, int);   // 0x0000000140C1EC00
 int sub_00000001409D68B0(UNIT*, int, int);   // 0x00000001409D68B0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BF1F90(UNIT*, D2DamageStrc*, int, int);   // 0x0000000140BF1F90
 void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, Object_140C1E5D0*, unsigned char);   // 0x0000000140C1E5D0
+// iblis: differs the types here are placeholders, and the code is the same
 bool Drain(D2GameStrc*, UNIT*, UNIT*, int, unsigned char);   // 0x0000000140C1E780
 void sub_00000001409D5F20(D2SkillStrc*, int);   // 0x00000001409D5F20
 
@@ -145,14 +148,14 @@ int SKILLS_SrvDo076_Whirlwind(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int
         if (UnitGetType(hUnit) == 0)
         {
             int nEventFrame = sub_0000000140C94950(ptGame, hUnit, 1, 0);
-            if (nEventFrame - ptGame->dwGameFrame <= 1)
+            if (nEventFrame - ptGame->nFrame <= 1)
             {
                 sub_0000000140C9C6A0(ptGame, hUnit, 3);
             }
             else
             {
                 EVENT_DeleteEvent(ptGame, hUnit, 0, 0);
-                EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 0, ptGame->dwGameFrame + 1, 1, 0, 0);
+                EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 0, ptGame->nFrame + 1, 1, 0, 0);
             }
         }
         else
@@ -183,7 +186,7 @@ int SKILLS_SrvDo076_Whirlwind(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int
                 tDamage.tHead.n00 |= ptSkillsTxt->dwHitFlags;
                 if (ptSkillsTxt->dwHitClass)
                     tDamage.tTail.nHitClass = ptSkillsTxt->dwHitClass;
-                tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+                tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
                 sub_0000000140BF1F90(hUnit, &tDamage, nSkillId, nSkillLevel);
             }
             unsigned char nSrcDamage = ptSkillsTxt->nSrcDamage;

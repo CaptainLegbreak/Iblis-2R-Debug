@@ -2,14 +2,13 @@
 #include "D2Assert.h"
 #include <cstring>
 
-struct Object_1401B5340;
 struct UNIT;
 struct D2GameStrc
 {
     char _unk0x000[0x106];
     unsigned char gameVersion;              // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                         // 0x170
 };
 struct D2SkillsTxt
 {
@@ -20,7 +19,7 @@ struct D2SkillsTxt
     char _unk0x88[0x18];
     short wAuraState;                       // 0xA0
     char _unk0xA2[0x12];
-    short nB4;                              // 0xB4
+    short wAuraEvent;                   // 0xB4
     char _unk0xB6[0x4];
     short anPassiveStat[14];                // 0xBA
     char _unk0xD6[0x2];
@@ -47,22 +46,28 @@ struct D2AuraHitStrc
     int nHits;                              // 0x0C
 };
 int sub_0000000140E3A5A0(D2AuraPulseStrc*, UNIT*);   // 0x0000000140E3A5A0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140E3C000(D2AuraHitStrc*, UNIT*);   // 0x0000000140E3C000
+// iblis: differs the types here are placeholders, and the code is the same
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
-int sub_00000001409D69B0(unsigned char, int, int);   // 0x00000001409D69B0
+int SKILLS_GetManaCosts(unsigned char, int, int);   // 0x00000001409D69B0
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_0000000140BF8520(void*, void*, void*, int, int);   // 0x0000000140BF8520
+// iblis: differs the types here are placeholders, and the code is the same
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BF3D20(D2GameStrc* ptGame, UNIT* hUnit, void* pfnCallback, void* pArgs);   // 0x0000000140BF3D20
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140E3AFE0(UNIT* hUnit);   // 0x0000000140E3AFE0
 bool sub_0000000140BF4C70(D2GameStrc*, UNIT*, D2SkillsTxt*, int, int);   // 0x0000000140BF4C70
 void sub_0000000140BF3D90(void*, UNIT*, int, int, int, int, void*, void*, int, void*, int);   // 0x0000000140BF3D90
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 int sub_0000000140BF6490(void*, int);   // 0x0000000140BF6490
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E39F00
 int sub_0000000140E39F00(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel)
@@ -74,9 +79,9 @@ int sub_0000000140E39F00(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     D2_ASSERT(ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion));
     if (ptSkill->wAuraState < 0 || ptSkill->wAuraState >= DataTablesGetNumStates(ptGame->gameVersion))
         return 0;
-    int nManaCost = sub_00000001409D69B0(ptGame->gameVersion, nSkillId, nSkillLevel);
+    int nManaCost = SKILLS_GetManaCosts(ptGame->gameVersion, nSkillId, nSkillLevel);
     int nMana = StatsGetCurrentStat(hUnit, 8, 0);
-    int nLength = sub_0000000140BF8520(ptGame, hUnit, (void*)ptSkill, nSkillId, nSkillLevel) - ptGame->dwGameFrame + 1;
+    int nLength = sub_0000000140BF8520(ptGame, hUnit, (void*)ptSkill, nSkillId, nSkillLevel) - ptGame->nFrame + 1;
     D2AuraPulseStrc tPulse;
     memset(&tPulse, 0, sizeof(tPulse));
     tPulse.nSkillId = nSkillId;
@@ -84,14 +89,14 @@ int sub_0000000140E39F00(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tPulse.nCastId = GetUnitCastId(hUnit);
     tPulse.nLength = nLength;
     tPulse.nState = ptSkill->wAuraState;
-    if (ptSkill->nB4 > 0)
-        tPulse.n90 = ptSkill->nB4;
+    if (ptSkill->wAuraEvent > 0)
+        tPulse.n90 = ptSkill->wAuraEvent;
     for (int i = 0; i < 14; ++i)
     {
         int nStat = ptSkill->anPassiveStat[i];
         tPulse.anStat[i] = nStat;
         if (nStat >= 0 && (UnitGetType(hUnit) != 0 || nMana >= nManaCost))
-            tPulse.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->anPassiveCalc[i], nSkillId, nSkillLevel);
+            tPulse.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->anPassiveCalc[i], nSkillId, nSkillLevel);
     }
     sub_0000000140BF3D20(ptGame, hUnit, (void*)&sub_0000000140E3A5A0, &tPulse);
     if (!sub_0000000140E3AFE0(hUnit))
@@ -100,7 +105,7 @@ int sub_0000000140E39F00(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tHit.nSkillId = nSkillId;
     tHit.nSkillLevel = nSkillLevel;
     tHit.nCastId = GetUnitCastId(hUnit);
-    int nRange = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwAuraRangeCalc, nSkillId, nSkillLevel);
+    int nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraRangeCalc, nSkillId, nSkillLevel);
     if (!sub_0000000140BF4C70(ptGame, hUnit, (D2SkillsTxt*)ptSkill, nSkillId, nSkillLevel))
 #line 2079 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
         sub_0000000140BF3D90(ptGame, hUnit, 0, 0, nRange, ptSkill->dwAuraFilter, (void*)&sub_0000000140E3C000, &tHit, 1, (void*)__FILE__, __LINE__);
@@ -108,12 +113,12 @@ int sub_0000000140E39F00(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     {
         if (tHit.nHits > 0)
         {
-            STATES_ToggleState(hUnit, 85, 1);
+            SKILLS_GetPassiveState(hUnit, 85, 1);
             sub_0000000140BF6490(hUnit, nManaCost);
         }
         else
         {
-            STATES_ToggleState(hUnit, 85, 0);
+            SKILLS_GetPassiveState(hUnit, 85, 0);
         }
     }
     return 1;

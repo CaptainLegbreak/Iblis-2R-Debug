@@ -12,10 +12,9 @@ struct D2InventoryStrc;
 struct Object_140356B90;
 struct Object_1407DD180;
 struct Object_1407DD180_1;
-struct Object_1407DEBC0;
+struct UNIT;
 struct Pair_00000001407DD180;
 struct UISystem;
-struct UNIT;
 struct sub_000000014035B680_Arg;
 struct sub_000000014035B680_Base;
 struct sub_000000014035B680_Base
@@ -53,7 +52,8 @@ struct UISystem
 
 extern UNIT* player;   // 0x0000000149E8DFC8
 extern D2InventoryStrc* g_0000000149E8DFE8;   // 0x0000000149E8DFE8
-extern Object_1407DEBC0* magicItem;   // 0x0000000149E8E230
+extern UNIT* magicItem;   // 0x0000000149E8E230
+// iblis: differs the types here are placeholders, and the code is the same
 extern void* g_0000000149E8E240;   // 0x0000000149E8E240
 extern char g_0000000149E8E250[];   // 0x0000000149E8E250
 extern Object_1407DD180** g_0000000149E8E298;   // 0x0000000149E8E298
@@ -61,10 +61,14 @@ void* sub_0000000140355A80(void*, sub_000000014035B680_Base, sub_000000014035B68
 // iblis: differs its verified types are not declared in this unit
 void sub_0000000140356B90(Object_140356B90*);   // 0x0000000140356B90
 void sub_000000014059D100(void*, int, unsigned char, void*);   // 0x000000014059D100
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001405B5AC0(void*, void*);   // 0x00000001405B5AC0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014069F900(void*, void*);   // 0x000000014069F900
+// iblis: differs the types here are placeholders, and the code is the same
 int INVENTORYHasItemTest(void*, void*);   // 0x0000000140A6B450
 int INVENTORYCountUnidentified(void*, unsigned char, void*, void*, int);   // 0x0000000140A71510
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001407DD180
 void sub_00000001407DD180(void* pArg1)

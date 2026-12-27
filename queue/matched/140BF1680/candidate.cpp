@@ -13,7 +13,6 @@ struct D2StatListStrc;
 struct D2UnitStrc;
 struct Object_1409D5AE0;
 struct Object_1409F65C0;
-struct Object_140C03BA0;
 struct Object_140C03BA0_1;
 struct UNIT;
 struct Object_140C03BA0_1
@@ -23,35 +22,40 @@ struct Object_140C03BA0_1
 struct D2SkillsTxt
 {
     char _unk0x00[0x24];
-    unsigned char an24[1];                  // 0x24
+    unsigned char a24[1];               // 0x24
     char _unk0x25[0x7B];
     short nA0;                              // 0xA0
 };
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int UnitIsInTown(void*);   // 0x0000000140391EC0
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
 void UNITS_SetFlag(UNIT*, int, int);   // 0x00000001409F3AA0
-void* sub_00000001409F6480(void*);   // 0x00000001409F6480
+void* UNITS_GetRightSkill(void*);   // 0x00000001409F6480
 void sub_00000001409F65C0(Object_1409F65C0*, int);   // 0x00000001409F65C0
+// iblis: differs the types here are placeholders, and the code is the same
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 int sub_0000000140BF59E0(void*, void*, int, int, int, int, int);   // 0x0000000140BF59E0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BFBBD0(D2GameStrc*, UNIT*, int, int, int, int);   // 0x0000000140BFBBD0
 void* sub_0000000140C02450(void*, void*, void*);   // 0x0000000140C02450
-void sub_0000000140C03BA0(Object_140C03BA0_1*, int, Object_140C03BA0*);   // 0x0000000140C03BA0
+void sub_0000000140C03BA0(Object_140C03BA0_1*, int, D2SkillsTxt*);   // 0x0000000140C03BA0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140BF1680
 void sub_0000000140BF1680(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5)
@@ -62,13 +66,13 @@ void sub_0000000140BF1680(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, 
     {
         int nLocal2 = 0;
         D2SkillsTxt* pLocal3 = nullptr;
-        Object_1409D5AE0* pLocal4 = (Object_1409D5AE0*)sub_00000001409F6480(pArg2);
+        Object_1409D5AE0* pLocal4 = (Object_1409D5AE0*)UNITS_GetRightSkill(pArg2);
         if (pLocal4)
         {
             int nLocal5 = sub_00000001409D54B0(pLocal4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp", 0xE1B);
             int nLocal6 = SkillsGetLevel(pArg2, pLocal4, 1, 0);
-            pLocal3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->nDataSet, nLocal5);
-            if (pLocal3 && pLocal3->an24[0] & gdwBitMasks[5] && !UnitIsDead(pArg2))
+            pLocal3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal5);
+            if (pLocal3 && pLocal3->a24[0] & gdwBitMasks[5] && !UnitIsDead(pArg2))
             {
                 int nLocal7 = nArg4;
 #line 3619 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp"
@@ -84,7 +88,7 @@ void sub_0000000140BF1680(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, 
             }
         }
         if (nLocal2 == 0)
-            sub_0000000140C03BA0(&tLocal1, -1, (Object_140C03BA0*)pLocal3);
+            sub_0000000140C03BA0(&tLocal1, -1, (D2SkillsTxt*)pLocal3);
         return;
     }
     if (nArg3 > 0)
@@ -92,31 +96,31 @@ void sub_0000000140BF1680(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, 
         int nLocal9 = nArg3;
         int nLocal10 = nArg4;
         int nLocal11 = nArg5;
-        D2SkillsTxt* pLocal12 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->nDataSet, nLocal9);
-        if (!pLocal12 || pLocal12->nA0 < 0 || pLocal12->nA0 >= DataTablesGetNumStates(pArg1->nDataSet))
+        D2SkillsTxt* pLocal12 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal9);
+        if (!pLocal12 || pLocal12->nA0 < 0 || pLocal12->nA0 >= DataTablesGetNumStates(pArg1->gameVersion))
         {
-            sub_0000000140C03BA0(&tLocal1, nLocal9, (Object_140C03BA0*)pLocal12);
+            sub_0000000140C03BA0(&tLocal1, nLocal9, (D2SkillsTxt*)pLocal12);
             return;
         }
-        if (!StatsGetState(pArg2, pLocal12->nA0))
+        if (!StatsGetState_1409D1C80(pArg2, pLocal12->nA0))
         {
-            sub_0000000140C03BA0(&tLocal1, nLocal9, (Object_140C03BA0*)pLocal12);
+            sub_0000000140C03BA0(&tLocal1, nLocal9, (D2SkillsTxt*)pLocal12);
             return;
         }
         D2StatListStrc* pLocal13 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, pLocal12->nA0);
         if (!pLocal13)
         {
-            sub_0000000140C03BA0(&tLocal1, nLocal9, (Object_140C03BA0*)pLocal12);
+            sub_0000000140C03BA0(&tLocal1, nLocal9, (D2SkillsTxt*)pLocal12);
             return;
         }
-        nLocal10 = STATLIST_GetStatValue(pArg1->nDataSet, pLocal13, 351, 0);
+        nLocal10 = STATLIST_GetStatValue(pArg1->gameVersion, pLocal13, 351, 0);
         void* pLocal14 = sub_00000001409D4A80(pArg2, nLocal9, 0);
-        if (!pLocal14 || nLocal9 != STATLIST_GetStatValue(pArg1->nDataSet, pLocal13, 350, 0))
+        if (!pLocal14 || nLocal9 != STATLIST_GetStatValue(pArg1->gameVersion, pLocal13, 350, 0))
         {
-            sub_0000000140C03BA0(&tLocal1, nLocal9, (Object_140C03BA0*)pLocal12);
+            sub_0000000140C03BA0(&tLocal1, nLocal9, (D2SkillsTxt*)pLocal12);
             return;
         }
-        if (!(pLocal12->an24[1] & gdwBitMasks[0]) && UnitIsInTown(pArg2))
+        if (!(pLocal12->a24[1] & gdwBitMasks[0]) && UnitIsInTown(pArg2))
         {
             sub_0000000140BFBBD0(pArg1, pArg2, nLocal9, nLocal10, nLocal11, 0);
             return;

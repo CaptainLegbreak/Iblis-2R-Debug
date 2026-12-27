@@ -5,17 +5,15 @@ struct D2SeedStrc;
 struct D2StatListStrc;
 struct D2UnitStrc;
 struct Game;
-struct Object_1401B5340;
-struct Object_140914A40;
-struct Object_140915950;
 struct UNIT;
+struct Object_140915950;
 // iblis: std:c++17
 struct D2GameStrc
 {
     char _unk0x000[0x106];
     unsigned char gameVersion;              // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                         // 0x170
 };
 enum class GameVersion : unsigned char { Invalid = 0 };
 struct StatList;
@@ -45,20 +43,24 @@ D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
-void sub_0000000140914A40(Object_140914A40*, int);   // 0x0000000140914A40
+void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
 void sub_0000000140915950(Object_140915950*, void*);   // 0x0000000140915950
 void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
+// iblis: differs the types here are placeholders, and the code is the same
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 void sub_00000001409164B0(void*, int);   // 0x00000001409164B0
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 void sub_0000000140E55470(UNIT*, void*, D2SkillsTxt*, int, int);   // 0x0000000140E55470
 int StatListSetStat(GameVersion, StatListHandle, int, int, unsigned short);   // 0x0000000140914E10
+// iblis: differs the types here are placeholders, and the code is the same
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int sub_00000001408A0F50(unsigned char, int);   // 0x00000001408A0F50
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
@@ -79,9 +81,9 @@ int sub_0000000140E57F60(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         return 0;
     UNITS_SetUnitFlag40(hUnit, 1);
     int nSeed = sub_0000000140491090(UNITS_GetSeed(hUnit), 0x10000);
-    int nLength = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
+    int nLength = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
     nLength = nLength < 1 ? 1 : nLength;
-    int nExpireFrame = ptGame->dwGameFrame + nLength;
+    int nExpireFrame = ptGame->nFrame + nLength;
     void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, ptSkill->wAuraState);
     if (!hStatList)
     {
@@ -89,10 +91,10 @@ int sub_0000000140E57F60(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         hStatList = sub_0000000140914660(2, nExpireFrame, UnitGetType(hUnit), UnitGetIdEx(hUnit, __FILE__, __LINE__));
         if (!hStatList)
             return 0;
-        sub_0000000140914A40((Object_140914A40*)hStatList, ptSkill->wAuraState);
+        sub_0000000140914A40((D2StatListStrc*)hStatList, ptSkill->wAuraState);
         sub_0000000140915950((Object_140915950*)hStatList, (void*)&SKILLS_RemoveStateAndRefreshPassives);
         sub_0000000140911120(hUnit, hStatList, 1);
-        STATES_ToggleState(hUnit, ptSkill->wAuraState, 1);
+        SKILLS_GetPassiveState(hUnit, ptSkill->wAuraState, 1);
     }
     sub_00000001409164B0(hStatList, nExpireFrame);
     EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 12, nExpireFrame, 0, 0, 0);
@@ -100,7 +102,7 @@ int sub_0000000140E57F60(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     StatListSetStat((GameVersion)ptGame->gameVersion, (StatListHandle)hStatList, 350, nSkillId, 0);
     StatListSetStat((GameVersion)ptGame->gameVersion, (StatListHandle)hStatList, 351, nSkillLevel, 0);
     StatListSetStat((GameVersion)ptGame->gameVersion, (StatListHandle)hStatList, 202, GetUnitCastId(hUnit), 0);
-    int nNextFrame = sub_00000001408A0F50(ptGame->gameVersion, nSkillId) + ptGame->dwGameFrame;
+    int nNextFrame = sub_00000001408A0F50(ptGame->gameVersion, nSkillId) + ptGame->nFrame;
     EVENT_DeleteEvent(ptGame, hUnit, 5, nSkillId);
     EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 5, nNextFrame, nSkillId, nSkillLevel, GetUnitCastId(hUnit));
     D2SkillStrc* ptSkillData = hSkill;

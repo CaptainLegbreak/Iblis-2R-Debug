@@ -3,7 +3,6 @@
 #include <cstring>
 
 struct Game;
-struct Object_1401B5340;
 struct UNIT;
 struct Unit;
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -13,7 +12,7 @@ struct D2GameStrc
     char _unk0x000[0x106];
     unsigned char gameVersion;              // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                         // 0x170
 };
 struct D2SkillsTxt
 {
@@ -43,21 +42,26 @@ void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_0000000140BF38C0(UNIT*, int, int, int, void*, void*, void*);   // 0x0000000140BF38C0
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* sub_0000000140BF2F90(D2GameStrc*, D2SummonStrc*);   // 0x0000000140BF2F90
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void sub_0000000140E50E80(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hPet, const D2SkillsTxt* ptSkill, int nSkillId, int nSkillLevel);   // 0x0000000140E50E80
 int sub_00000001408AC130(unsigned char, int, int);   // 0x00000001408AC130
-int sub_0000000140924C10(unsigned char, int);   // 0x0000000140924C10
+int DATATBLS_GetMaxLevel(unsigned char, int);   // 0x0000000140924C10
 void sub_0000000140E47680(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hPet, int nSkillId, int nSkillLevel, int nItemLevel, int nArg7);   // 0x0000000140E47680
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 void sub_00000001409FBB80(void*, void*);   // 0x00000001409FBB80
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140CA9D20(D2GameStrc*, UNIT*, int, int);   // 0x0000000140CA9D20
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E7F4E0(D2GameStrc*, UNIT*, int, int);   // 0x0000000140E7F4E0
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetTargetListNo(UNIT*);   // 0x00000001409F5FB0
 
 // 0x0000000140E4B040
@@ -85,24 +89,24 @@ int sub_0000000140E4B040(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tSummon.n14 = 0;
     tSummon.n18 = nMode;
     tSummon.nPetType = nPetType;
-    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwPetMax, nSkillId, nSkillLevel);
+    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwPetMax, nSkillId, nSkillLevel);
     UNIT* hPet = (UNIT*)sub_0000000140BF2F90(ptGame, &tSummon);
     if (!hPet)
         return 0;
     STATLIST_SetUnitStat(hPet, 12, StatsGetCurrentStat(hUnit, 12, 0), 0);
     sub_0000000140E50E80(ptGame, hUnit, hPet, ptSkill, nSkillId, nSkillLevel);
     int nItemLevel = sub_00000001408AC130(ptGame->gameVersion, nSkillId, nSkillLevel);
-    nItemLevel = D2_MIN(D2_MAX(nItemLevel, 1), sub_0000000140924C10(ptGame->gameVersion, 0));
+    nItemLevel = D2_MIN(D2_MAX(nItemLevel, 1), DATATBLS_GetMaxLevel(ptGame->gameVersion, 0));
     sub_0000000140E47680(ptGame, hUnit, hPet, nSkillId, nSkillLevel, nItemLevel, 0);
     EVENT_DeleteEvent(ptGame, hPet, 2, 0);
-    EVENT_SetEvent((Game*)ptGame, (Unit*)hPet, 2, ptGame->dwGameFrame + 20, 0, 0, 0);
+    EVENT_SetEvent((Game*)ptGame, (Unit*)hPet, 2, ptGame->nFrame + 20, 0, 0, 0);
     if (ptSkill->wAuraState > 0 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion))
-        STATES_ToggleState(hPet, ptSkill->wAuraState, 1);
+        SKILLS_GetPassiveState(hPet, ptSkill->wAuraState, 1);
     sub_00000001409FBB80(hPet, hUnit);
-    int nLength = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
+    int nLength = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
     if (nLength > 0)
     {
-        EVENT_SetEvent((Game*)ptGame, (Unit*)hPet, 7, ptGame->dwGameFrame + nLength, 21, 0, 0);
+        EVENT_SetEvent((Game*)ptGame, (Unit*)hPet, 7, ptGame->nFrame + nLength, 21, 0, 0);
         sub_0000000140CA9D20(ptGame, hPet, 21, 0);
     }
     sub_0000000140E7F4E0(ptGame, hPet, 0, UnitGetTargetListNo(hUnit));

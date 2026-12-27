@@ -10,10 +10,9 @@
 struct D2GameStrc;
 struct D2SkillsTxt;
 struct MissileParams;
-struct Object_1401B5340;
+struct UNIT;
 struct Object_14057F5D0;
 struct Object_140DE0460;
-struct UNIT;
 struct Object_140DE0460
 {
     int n00;                                // 0x00
@@ -44,12 +43,12 @@ struct Object_14057F5D0
 struct D2SkillsTxt
 {
     char _unk0x00[0x190];
-    int an190[1];                           // 0x190
+    int a190[1];                        // 0x190
 };
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 
 void* sub_00000001403361E0(void*, void*);   // 0x00000001403361E0
@@ -59,32 +58,35 @@ int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 void* sub_00000001408A5970(void*);   // 0x00000001408A5970
+// iblis: differs the types here are placeholders, and the code is the same
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140AF50B0(void*, void*);   // 0x0000000140AF50B0
+// iblis: differs the types here are placeholders, and the code is the same
 int D2GAME_GetXAndYFromTargetUnit(D2GameStrc*, UNIT*, int*, int*);   // 0x0000000140BF4070
-UNIT* sub_0000000140DDB8E0(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
+UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 int sub_0000000140E47DC0(UNIT*, int);   // 0x0000000140E47DC0
 
 // 0x0000000140DE0460
 int sub_0000000140DE0460(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 {
     UNITS_SetUnitFlag40(pArg2, 1);
-    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->nDataSet, nArg3);
+    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg3);
     if (!pLocal1)
         return 0;
     int nLocal2 = sub_0000000140E47DC0(pArg2, nArg3);
 #line 1189 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp"
-    D2_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumMissileStats(pArg1->nDataSet), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
-    if (nLocal2 < 0 || nLocal2 >= DataTablesGetNumMissileStats(pArg1->nDataSet))
+    D2_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
+    if (nLocal2 < 0 || nLocal2 >= DataTablesGetNumMissileStats(pArg1->gameVersion))
         return 0;
     int nLocal3;
     int nLocal4;
     if (!D2GAME_GetXAndYFromTargetUnit(pArg1, pArg2, &nLocal4, &nLocal3))
         return 1;
-    int nLocal5 = sub_0000000140AE7590(pArg1->nDataSet, (Object_1401B5340*)pArg2, pLocal1->an190[0], nArg3, nArg4);
-    int nLocal6 = sub_0000000140AE7590(pArg1->nDataSet, (Object_1401B5340*)pArg2, pLocal1->an190[1], nArg3, nArg4);
+    int nLocal5 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal1->a190[0], nArg3, nArg4);
+    int nLocal6 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal1->a190[1], nArg3, nArg4);
     int nLocal7 = UnitGetGameX(pArg2);
     int nLocal8 = UnitGetGameY(pArg2);
     Object_14057F5D0 tLocal9;
@@ -105,7 +107,7 @@ int sub_0000000140DE0460(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
         tLocal9.n38 = 1;
         tLocal9.n00 |= 4;
     }
-    UNIT* pLocal10 = sub_0000000140DDB8E0(pArg1, (MissileParams*)(&tLocal9));
+    UNIT* pLocal10 = MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal9));
     if (pLocal10)
     {
         Object_140DE0460 tLocal11;

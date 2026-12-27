@@ -27,7 +27,7 @@ struct Object_140C96970
 struct D2GameStrc
 {
     char _unk0x00[0x170];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                         // 0x170
 };
 struct D2EventTimerStrc
 {
@@ -45,16 +45,19 @@ struct D2EventTimerStrc
 };
 
 extern int g_0000000145D2C278[];   // 0x0000000145D2C278
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
-void sub_0000000140C94570(void*, void*, int, int, int, int);   // 0x0000000140C94570
+void EVENT_SetRecurringEvent(void*, void*, int, int, int, int);   // 0x0000000140C94570
 D2EventTimerStrc** sub_0000000140C95290(D2GameStrc*, int, int);   // 0x0000000140C95290
+// iblis: differs the types here are placeholders, and the code is the same
 D2EventTimerStrc** sub_0000000140C95390(D2GameStrc*, int, int);   // 0x0000000140C95390
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140C95990(D2GameStrc*, UNIT*);   // 0x0000000140C95990
 void* UnitGetEventList(void*);   // 0x0000000140C9B810
-void SUNIT_SetUninterruptable(UNIT*, int);   // 0x0000000140C9DDD0
+void SUNIT_EndStun(UNIT*, int);   // 0x0000000140C9DDD0
 void DebugTrace(char const*, ...);   // 0x0000000141962F20
 
 // 0x0000000140C96970
@@ -89,14 +92,14 @@ void Event(D2GameStrc* ptGame, UNIT* hUnit, int eEventType, int nArg4, void* pAr
         return;
     if (nArg4 == -1)
     {
-        sub_0000000140C94570(ptGame, hUnit, eEventType, nArg6, nArg7, nArg8);
+        EVENT_SetRecurringEvent(ptGame, hUnit, eEventType, nArg6, nArg7, nArg8);
         return;
     }
-    if (nArg4 <= ptGame->dwGameFrame)
-        nArg4 = ptGame->dwGameFrame + 1;
-    if (UnitGetType(hUnit) == 1 && eEventType == 2 && StatsGetState(hUnit, 54))
+    if (nArg4 <= ptGame->nFrame)
+        nArg4 = ptGame->nFrame + 1;
+    if (UnitGetType(hUnit) == 1 && eEventType == 2 && StatsGetState_1409D1C80(hUnit, 54))
     {
-        SUNIT_SetUninterruptable(hUnit, 0);
+        SUNIT_EndStun(hUnit, 0);
         if (UnitIsDead(hUnit))
             return;
     }

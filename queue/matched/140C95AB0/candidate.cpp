@@ -11,11 +11,11 @@
 typedef void (*Fn_140C95AB0)(void*, void*, bool, int, int);
 struct D2EventTimerStrc;
 struct D2GameStrc;
-struct Object_140C95AB0;
-struct Object_140C95AB0
+struct D2EventTimerQueueStrc;
+struct D2EventTimerQueueStrc
 {
     char _unk0x00[0x1430];
-    D2EventTimerStrc* p1430;                // 0x1430
+    D2EventTimerStrc* pCurrent;         // 0x1430
 };
 struct D2EventTimerStrc
 {
@@ -34,22 +34,22 @@ struct D2EventTimerStrc
 struct D2GameStrc
 {
     char _unk0x00[0x170];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                         // 0x170
 };
 
 void sub_0000000140BE5510(void*, void*, int, int, int, int);   // 0x0000000140BE5510
 void sub_0000000140C957A0(D2GameStrc*, D2EventTimerStrc*);   // 0x0000000140C957A0
 
 // 0x0000000140C95AB0
-void sub_0000000140C95AB0(D2GameStrc* pArg1, Object_140C95AB0* pArg2, D2EventTimerStrc* pArg3, int nArg4)
+void sub_0000000140C95AB0(D2GameStrc* pArg1, D2EventTimerQueueStrc* pArg2, D2EventTimerStrc* pArg3, int nArg4)
 {
-    pArg2->p1430 = nullptr;
+    pArg2->pCurrent = nullptr;
     if (nArg4 != 0)
     {
         while (pArg3)
         {
-            pArg2->p1430 = pArg3->pNextFreeEventTimer;
-            if (pArg3->nUnitType == pArg1->dwGameFrame)
+            pArg2->pCurrent = pArg3->pNextFreeEventTimer;
+            if (pArg3->nUnitType == pArg1->nFrame)
             {
                 pArg3->nFlags |= 1;
 #line 475 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
@@ -61,13 +61,13 @@ void sub_0000000140C95AB0(D2GameStrc* pArg1, Object_140C95AB0* pArg2, D2EventTim
                 pArg3->nFlags &= -2;
                 sub_0000000140C957A0(pArg1, pArg3);
             }
-            pArg3 = pArg2->p1430;
+            pArg3 = pArg2->pCurrent;
         }
         return;
     }
     while (pArg3)
     {
-        pArg2->p1430 = pArg3->pNextFreeEventTimer;
+        pArg2->pCurrent = pArg3->pNextFreeEventTimer;
         pArg3->nFlags |= 1;
 #line 501 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
         D2_ASSERT_TEXT(!(pArg3->nFlags & 2), "!(ptEvent->wFlags & EVENT_UNREGISTERED_FLAG)");
@@ -78,6 +78,6 @@ void sub_0000000140C95AB0(D2GameStrc* pArg1, Object_140C95AB0* pArg2, D2EventTim
         pArg3->nFlags &= -2;
         if (pArg3->nFlags & 8)
             sub_0000000140C957A0(pArg1, pArg3);
-        pArg3 = pArg2->p1430;
+        pArg3 = pArg2->pCurrent;
     }
 }

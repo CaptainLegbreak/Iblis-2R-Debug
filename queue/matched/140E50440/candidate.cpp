@@ -11,12 +11,11 @@
 struct D2GameStrc;
 struct D2MonsterModeEvent;
 struct Defaults_140377340_1404118E0;
-struct Object_1401B5340;
-struct Object_140E50440;
+struct UNIT;
+struct D2SkillsTxt;
 struct Object_140E50440_1;
 struct ROOM;
 struct Room;
-struct UNIT;
 struct Unit;
 struct Object_140E50440_1
 {
@@ -33,10 +32,10 @@ struct Object_140E50440_1
     int n28;                                // 0x28
     int _unk0x2C;
 };
-struct Object_140E50440
+struct D2SkillsTxt
 {
     char _unk0x00[0x24];
-    unsigned char an24[1];                  // 0x24
+    unsigned char a24[1];               // 0x24
     char _unk0x25[0xED];
     char c112;                              // 0x112
     char _unk0x113[0x1];
@@ -49,7 +48,7 @@ struct D2MonsterModeEvent
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
@@ -62,32 +61,39 @@ int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140BF2F90(void*, void*);   // 0x0000000140BF2F90
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BF38C0(UNIT*, int, int, int, void*, void*, void*);   // 0x0000000140BF38C0
 int D2GAME_GetXAndYFromTargetUnit(D2GameStrc*, UNIT*, int*, int*);   // 0x0000000140BF4070
-void sub_0000000140C16DB0(UNIT*, int, D2MonsterModeEvent*);   // 0x0000000140C16DB0
+void MONSTERMODE_GetModeChangeInfo(UNIT*, int, D2MonsterModeEvent*);   // 0x0000000140C16DB0
+// iblis: differs the types here are placeholders, and the code is the same
 void D2GAME_ModeChange(D2GameStrc*, D2MonsterModeEvent*, int);   // 0x0000000140C16F40
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C9E540(void*, unsigned char, int);   // 0x0000000140C9E540
-void* sub_0000000140CC44A0(void*);   // 0x0000000140CC44A0
+// iblis: differs the types here are placeholders, and the code is the same
+void* AIGENERAL_GetMinionOwner(void*);   // 0x0000000140CC44A0
 void sub_0000000140E2A610(void*, void*, void*, int, int, int, int);   // 0x0000000140E2A610
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140E2B150(Defaults_140377340_1404118E0*, Unit*, Unit*, int, int);   // 0x0000000140E2B150
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E50440
-void* sub_0000000140E50440(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, Object_140E50440* pArg5, int nArg6, int nArg7)
+void* sub_0000000140E50440(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, D2SkillsTxt* pArg5, int nArg6, int nArg7)
 {
     int nLocal1;
     int nLocal2 = sub_0000000140BF38C0(pArg2, 0, nArg6, nArg7, &nLocal1, nullptr, nullptr);
 #line 1670 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAss.cpp"
-    D2_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetMonsterCount(pArg1->nDataSet), "nMonster >= 0 && nMonster < DataTablesGetMonsterCount(ptGame->gameVersion)");
-    if (nLocal2 < 0 || nLocal2 >= DataTablesGetMonsterCount(pArg1->nDataSet))
+    D2_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetMonsterCount(pArg1->gameVersion), "nMonster >= 0 && nMonster < DataTablesGetMonsterCount(ptGame->gameVersion)");
+    if (nLocal2 < 0 || nLocal2 >= DataTablesGetMonsterCount(pArg1->gameVersion))
         return nullptr;
     int nLocal3 = pArg5->c112;
 #line 1677 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAss.cpp"
-    D2_ASSERT_TEXT(nLocal3 >= 0 && nLocal3 < DataTablesGetNumPetTypes(pArg1->nDataSet), "nPetType >= 0 && nPetType < DataTablesGetNumPetTypes(ptGame->gameVersion)");
-    if (nLocal3 < 0 || nLocal3 >= DataTablesGetNumPetTypes(pArg1->nDataSet))
+    D2_ASSERT_TEXT(nLocal3 >= 0 && nLocal3 < DataTablesGetNumPetTypes(pArg1->gameVersion), "nPetType >= 0 && nPetType < DataTablesGetNumPetTypes(ptGame->gameVersion)");
+    if (nLocal3 < 0 || nLocal3 >= DataTablesGetNumPetTypes(pArg1->gameVersion))
         nLocal3 = 0;
-    int nLocal4 = sub_0000000140AE7590(pArg1->nDataSet, (Object_1401B5340*)pArg2, pArg5->n114, nArg6, nArg7);
+    int nLocal4 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pArg5->n114, nArg6, nArg7);
     if (nArg3 == 0 || nArg4 == 0)
     {
         nArg3 = UnitGetGameX(pArg2);
@@ -95,7 +101,7 @@ void* sub_0000000140E50440(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4,
     }
     while (UnitGetType(pArg2) == 1)
     {
-        pArg2 = (UNIT*)sub_0000000140CC44A0(pArg2);
+        pArg2 = (UNIT*)AIGENERAL_GetMinionOwner(pArg2);
 #line 1694 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAss.cpp"
         D2_ASSERT_TEXT(pArg2, "hUnit");
         if (!pArg2)
@@ -109,7 +115,7 @@ void* sub_0000000140E50440(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4,
     ROOM* pLocal8 = COLLISION_GetRoomBySubTileCoordinates(pLocal7, nLocal6, nLocal5);
     if (!pLocal8)
         return nullptr;
-    if (!(pArg5->an24[1] & gdwBitMasks[0]) && DungeonTestRoomTown((Room*)pLocal8))
+    if (!(pArg5->a24[1] & gdwBitMasks[0]) && DungeonTestRoomTown((Room*)pLocal8))
         return nullptr;
     Object_140E50440_1 tLocal9;
     memset(&tLocal9, 0, 48);
@@ -129,7 +135,7 @@ void* sub_0000000140E50440(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4,
     sub_0000000140E2B150((Defaults_140377340_1404118E0*)pArg1, (Unit*)pArg2, pLocal10, 0, nArg7);
     sub_0000000140E2A610(pArg1, pArg2, pLocal10, nArg6, nArg7, GetUnitCastId(pArg2), 0);
     D2MonsterModeEvent tLocal11;
-    sub_0000000140C16DB0((UNIT*)pLocal10, nLocal1, &tLocal11);
+    MONSTERMODE_GetModeChangeInfo((UNIT*)pLocal10, nLocal1, &tLocal11);
     D2GAME_ModeChange(pArg1, &tLocal11, 1);
     return pLocal10;
 }

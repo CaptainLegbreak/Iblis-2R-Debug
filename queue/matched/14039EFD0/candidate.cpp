@@ -5,11 +5,11 @@ struct D2ItemsTxt;
 struct Object_14039EFD0;
 struct Object_14039EFD0_1;
 struct Object_14039EFD0_2;
-struct Object_14039EFD0_3;
+struct D2MonStatsTxt;
 struct ROOM;
 struct UNIT;
 struct Unit;
-struct Object_14039EFD0_3
+struct D2MonStatsTxt
 {
     char _unk0x00[0x36];
     short n36;                              // 0x36
@@ -36,11 +36,11 @@ struct Object_14039EFD0
 };
 struct UNIT
 {
-    int dwUnitType;                         // 0x00
+    int eType;                          // 0x00
     short n04;                              // 0x04
     char _unk0x06[0x6];
-    int dwAnimMode;                         // 0x0C
-    Object_14039EFD0** pMonsterData;        // 0x10
+    int dwMode;                         // 0x0C
+    Object_14039EFD0** uTypeData;       // 0x10
 };
 struct D2ItemsTxt
 {
@@ -48,23 +48,26 @@ struct D2ItemsTxt
     short wNameStr;                         // 0xFC
 };
 
-void* sub_0000000140384160(void*, void*);   // 0x0000000140384160
+void* from_c_str(void*, void*);   // 0x0000000140384160
 // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 void* sub_00000001403A30F0(void*);   // 0x00000001403A30F0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001403A3140(void*, void*);   // 0x00000001403A3140
 void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 void* sub_00000001403A9060(void*);   // 0x00000001403A9060
 void DUNGEON_GetAdjacentRoomsListFromRoom(ROOM*, ROOM***, int*);   // 0x000000014090BA80
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014090E170(void*);   // 0x000000014090E170
-D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char, int);   // 0x000000014095E020
+D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned char sub_00000001409F4EF0(Unit*);   // 0x00000001409F4EF0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_00000001409F8C20(void*);   // 0x00000001409F8C20
 void* sub_00000001409FC830(void*);   // 0x00000001409FC830
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140F44550(unsigned short);   // 0x0000000140F44550
-void* sub_0000000140F44630(void*);   // 0x0000000140F44630
+void* StrGetStringByKey(void*);   // 0x0000000140F44630
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
 // 0x000000014039EFD0
@@ -77,10 +80,10 @@ void* sub_000000014039EFD0(UNIT* pArg1)
     void* pLocal4;
     int nLocal5;
     unsigned char nLocal6;
-    switch (pLocal1->dwUnitType)
+    switch (pLocal1->eType)
     {
     case 2:
-        if ((*pLocal1->pMonsterData)->n163 && pLocal1->dwAnimMode == 2)
+        if ((*pLocal1->uTypeData)->n163 && pLocal1->dwMode == 2)
         {
             ROOM* pLocal7 = UnitGetRoom(pArg1);
             void* pLocal8 = sub_000000014090E170(pLocal7);
@@ -101,14 +104,14 @@ void* sub_000000014039EFD0(UNIT* pArg1)
                 }
             }
         }
-        if ((*pLocal1->pMonsterData)->nFA)
+        if ((*pLocal1->uTypeData)->nFA)
         {
             short nLocal13 = 0xC9B;
-            if (pLocal1->dwAnimMode == 5 || pLocal1->dwAnimMode == 4)
+            if (pLocal1->dwMode == 5 || pLocal1->dwMode == 4)
                 nLocal13 = 0xC9C;
-            else if (pLocal1->dwAnimMode == 0)
+            else if (pLocal1->dwMode == 0)
                 nLocal13 = 0xC99;
-            else if (pLocal1->dwAnimMode == 6)
+            else if (pLocal1->dwMode == 6)
                 nLocal13 = 0xC9D;
             return sub_0000000140F44550(nLocal13);
         }
@@ -119,17 +122,17 @@ void* sub_000000014039EFD0(UNIT* pArg1)
                 Object_14039EFD0_1* pLocal14 = (Object_14039EFD0_1*)sub_00000001409FC830(pArg1);
                 return sub_0000000140F44550(pLocal14->n12);
             }
-            if ((*pLocal1->pMonsterData)->n12F && sub_00000001409F4EF0((Unit*)pArg1) & 0x80)
+            if ((*pLocal1->uTypeData)->n12F && sub_00000001409F4EF0((Unit*)pArg1) & 0x80)
                 return sub_0000000140F44550(0xCBE);
             Object_14039EFD0_2 tLocal15;
             Object_14039EFD0_2* pLocal16 = &tLocal15;
-            return sub_0000000140F44630(sub_0000000140384160(pLocal16, &(*pLocal1->pMonsterData)->n42));
+            return StrGetStringByKey(from_c_str(pLocal16, &(*pLocal1->uTypeData)->n42));
         }
     case 1:
         pLocal4 = sub_00000001403A9060(pArg1);
         if (!strlen((const char*)pLocal4))
         {
-            Object_14039EFD0_3* pLocal17 = (Object_14039EFD0_3*)sub_00000001403A85A0(nLocal2, pLocal1->n04);
+            D2MonStatsTxt* pLocal17 = (D2MonStatsTxt*)sub_00000001403A85A0(nLocal2, pLocal1->n04);
             return sub_0000000140F44550(pLocal17->n36);
         }
         else
@@ -141,7 +144,7 @@ void* sub_000000014039EFD0(UNIT* pArg1)
     case 4:
         nLocal5 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0xCD7);
         nLocal6 = UnitGetGameVersion((UNIT const*)pArg1);
-        pLocal3 = DATATBLS_GetItemsTxtRecord(nLocal6, nLocal5);
+        pLocal3 = DataTables_GetItemsTxt(nLocal6, nLocal5);
         return sub_0000000140F44550(pLocal3->wNameStr);
     }
     return nullptr;

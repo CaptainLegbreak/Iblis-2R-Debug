@@ -3,7 +3,7 @@
 struct D2GameStrc;
 struct Object_140EE1C90;
 struct Object_140EE1C90_1;
-struct Object_140EE1C90_2;
+struct D2MonStatsTxt;
 struct Object_140EE1C90_3;
 struct UNIT;
 struct Object_140EE1C90_3
@@ -12,10 +12,10 @@ struct Object_140EE1C90_3
     int n04;                                // 0x04
     int n08;                                // 0x08
 };
-struct Object_140EE1C90_2
+struct D2MonStatsTxt
 {
     char _unk0x00[0x1C4];
-    short an1C4[1];                         // 0x1C4
+    short a1C4[1];                      // 0x1C4
 };
 struct Object_140EE1C90_1
 {
@@ -34,9 +34,9 @@ struct Object_140EE1C90
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;          // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                         // 0x170
 };
 
 void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
@@ -51,20 +51,20 @@ int sub_0000000140EE1C90(D2GameStrc* pArg1, UNIT* pArg2, Object_140EE1C90** pArg
     if (pLocal1->p78 && pLocal1->n44 < pLocal1->p78->n00)
     {
         int nLocal2 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp", 0xF95);
-        unsigned char nLocal3 = pArg1->nDataSet;
-        Object_140EE1C90_2* pLocal4 = (Object_140EE1C90_2*)sub_00000001403A85A0(nLocal3, nLocal2);
+        unsigned char nLocal3 = pArg1->gameVersion;
+        D2MonStatsTxt* pLocal4 = (D2MonStatsTxt*)sub_00000001403A85A0(nLocal3, nLocal2);
         if (!pLocal4)
             return 0;
-        int nLocal5 = pLocal4->an1C4[0];
-        if (nLocal5 < 0 || nLocal5 >= DataTablesGetNumSkills(pArg1->nDataSet))
+        int nLocal5 = pLocal4->a1C4[0];
+        if (nLocal5 < 0 || nLocal5 >= DataTablesGetNumSkills(pArg1->gameVersion))
             return 0;
         Object_140EE1C90_3* pLocal6 = &pLocal1->p78->p08[pLocal1->n44];
         sub_0000000140CC7D20(pArg1, pArg2, 4, nLocal5, nullptr, pLocal6->n04, pLocal6->n08, 0);
         ++pLocal1->n44;
-        pLocal1->n48 = pArg1->dwGameFrame;
+        pLocal1->n48 = pArg1->nFrame;
         return 1;
     }
-    int nLocal7 = pArg1->dwGameFrame - pLocal1->n48;
+    int nLocal7 = pArg1->nFrame - pLocal1->n48;
     if (nLocal7 < 0)
         nLocal7 = -nLocal7;
     if (nLocal7 > 700)

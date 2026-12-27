@@ -2,7 +2,6 @@
 struct D2StatListStrc;
 struct D2UnitStrc;
 struct Game;
-struct Object_140914A40;
 struct Object_140915950;
 struct UNIT;
 // iblis: std:c++17
@@ -11,7 +10,7 @@ struct D2GameStrc
     char _unk0x000[0x106];
     unsigned char gameVersion;              // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                         // 0x170
 };
 struct D2SkillsTxt
 {
@@ -45,10 +44,12 @@ int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
+// iblis: differs the types here are placeholders, and the code is the same
 int StatListSetStat(GameVersion, StatListHandle, int, int, unsigned short);   // 0x0000000140914E10
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140915950(Object_140915950*, void*);   // 0x0000000140915950
-void sub_0000000140914A40(Object_140914A40*, int);   // 0x0000000140914A40
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
+void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 void sub_00000001409164B0(void*, int);   // 0x00000001409164B0
 void sub_0000000140C9C6A0(D2GameStrc*, UNIT*, int);   // 0x0000000140C9C6A0
 
@@ -70,7 +71,7 @@ int sub_0000000140E4AB00(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     {
         if (ptSkillsTxt->nStartMana > 0 && StatsGetCurrentStat(hUnit, 8, 0) < ptSkillsTxt->nStartMana << 8)
             return 0;
-        int nExpireFrame = ptGame->dwGameFrame + 20;
+        int nExpireFrame = ptGame->nFrame + 20;
 #line 2287 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAss.cpp"
         hStatList = sub_0000000140914660(2, nExpireFrame, UnitGetType(hUnit), UnitGetIdEx(hUnit, __FILE__, __LINE__));
         if (!hStatList)
@@ -79,13 +80,13 @@ int sub_0000000140E4AB00(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         sub_0000000140911120(hUnit, hStatList, 1);
         StatListSetStat((GameVersion)ptGame->gameVersion, (StatListHandle)hStatList, 350, nSkillId, 0);
         sub_0000000140915950((Object_140915950*)hStatList, (void*)&sub_0000000140E50DE0);
-        sub_0000000140914A40((Object_140914A40*)hStatList, 12);
-        STATES_ToggleState(hUnit, 12, 1);
+        sub_0000000140914A40((D2StatListStrc*)hStatList, 12);
+        SKILLS_GetPassiveState(hUnit, 12, 1);
         ptSkill->nParam1 = 0;
     }
     else
     {
-        int nExpireFrame = ptGame->dwGameFrame + 7;
+        int nExpireFrame = ptGame->nFrame + 7;
         sub_00000001409164B0(hStatList, nExpireFrame);
         EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 12, nExpireFrame, 0, 0, 0);
         sub_0000000140C9C6A0(ptGame, hUnit, ptSkillsTxt->n36 - 1);

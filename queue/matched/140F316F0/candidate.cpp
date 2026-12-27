@@ -17,9 +17,9 @@ struct D2QuestDataStrc
 struct D2GameStrc
 {
     char unk0x00[0x106];
-    unsigned char nDataSet;     // 0x106
+    unsigned char gameVersion;          // 0x106
     char unk0x107[0x69];
-    int dwGameFrame;                          // 0x170
+    int nFrame;                         // 0x170
 };
 struct D2ObjOperateFnStrc
 {
@@ -29,7 +29,7 @@ struct D2ObjOperateFnStrc
     void* pSeed;                        // 0x18
     int nObjectIdx;                     // 0x20
 };
-struct Record_140A82780
+struct D2ObjectsTxt
 {
     char unk0x00[0x98];
     int dwFrameCnt[8];                  // 0x98
@@ -41,7 +41,7 @@ void* SUNIT_GetServerUnit(D2GameStrc* pGame, int nUnitType, int nUnitGUID);   //
 // iblis: differs written as the class that the calls show
 void UNITS_ChangeAnimMode(UNIT* pUnit, int nMode);   // 0x00000001409F82D0
 // iblis: differs written as the class that the calls show
-Record_140A82780* sub_0000000140A82780(unsigned char nVersion, unsigned int nClassId);   // 0x0000000140A82780
+D2ObjectsTxt* sub_0000000140A82780(unsigned char nVersion, unsigned int nClassId);   // 0x0000000140A82780
 // iblis: differs written as the class that the calls show
 void EVENT_SetEvent(D2GameStrc* pGame, UNIT* pUnit, int nType, unsigned int nFrame, int nArg5, int nArg6, int nArg7);   // 0x0000000140C945D0
 // iblis: differs written as the class that the calls show
@@ -67,10 +67,10 @@ int OBJECTS_OperateFunction45_SewerLever(D2ObjOperateFnStrc* pObjectParam)
         return 0;
     }
     UNITS_ChangeAnimMode(pObjectParam->hObject, 1);
-    Record_140A82780* pObjectsTxtRecord = sub_0000000140A82780(pObjectParam->pGame->nDataSet, pObjectParam->nObjectIdx);
-    EVENT_SetEvent(pObjectParam->pGame, pObjectParam->hObject, 1, pObjectParam->pGame->dwGameFrame + ((unsigned int)pObjectsTxtRecord->dwFrameCnt[1] >> 8), 0, 0, 0);
+    D2ObjectsTxt* pObjectsTxtRecord = sub_0000000140A82780(pObjectParam->pGame->gameVersion, pObjectParam->nObjectIdx);
+    EVENT_SetEvent(pObjectParam->pGame, pObjectParam->hObject, 1, pObjectParam->pGame->nFrame + ((unsigned int)pObjectsTxtRecord->dwFrameCnt[1] >> 8), 0, 0, 0);
     pQuestData->nSewerStairsObjectMode = 2;
-    EVENT_SetEvent(pObjectParam->pGame, pObjectParam->hObject, 7, pObjectParam->pGame->dwGameFrame + 30, 0, 0, 0);
+    EVENT_SetEvent(pObjectParam->pGame, pObjectParam->hObject, 7, pObjectParam->pGame->nFrame + 30, 0, 0, 0);
     QUESTS_TriggerFX(pObjectParam->pGame, 9);
 #line 957 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q2.cpp"
     D2_ASSERT(UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL);

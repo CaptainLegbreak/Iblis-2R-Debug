@@ -13,9 +13,8 @@ struct D2SkillStrc;
 struct D2SkillsTxt;
 struct Game;
 struct MissileParams;
-struct Object_1401B5340;
-struct Object_14057F5D0;
 struct UNIT;
+struct Object_14057F5D0;
 struct Unit;
 struct Object_14057F5D0
 {
@@ -38,14 +37,14 @@ struct Object_14057F5D0
 struct D2SkillsTxt
 {
     char _unk0x00[0x190];
-    int an190[1];                           // 0x190
+    int a190[1];                        // 0x190
 };
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;          // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                         // 0x170
 };
 struct D2SkillStrc
 {
@@ -56,26 +55,29 @@ struct D2SkillStrc
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void sub_00000001409F5610(void*, int);   // 0x00000001409F5610
+// iblis: differs the types here are placeholders, and the code is the same
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int D2GAME_GetXAndYFromTargetUnit(D2GameStrc*, UNIT*, int*, int*);   // 0x0000000140BF4070
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
-UNIT* sub_0000000140DDB8E0(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
+UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 void sub_0000000140E22A40(D2GameStrc*, UNIT*);   // 0x0000000140E22A40
 
 // 0x0000000140E22670
 int sub_0000000140E22670(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5)
 {
-    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->nDataSet, nArg3);
+    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg3);
     if (!pLocal1)
         return 0;
 #line 77 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillSor.cpp"
-    D2_ASSERT_TEXT(nArg5 >= 0 && nArg5 < DataTablesGetNumMissileStats(pArg1->nDataSet), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
-    if (nArg5 < 0 || nArg5 >= DataTablesGetNumMissileStats(pArg1->nDataSet))
+    D2_ASSERT_TEXT(nArg5 >= 0 && nArg5 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
+    if (nArg5 < 0 || nArg5 >= DataTablesGetNumMissileStats(pArg1->gameVersion))
         return 0;
     int nLocal2;
     int nLocal3;
@@ -85,7 +87,7 @@ int sub_0000000140E22670(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, i
     if (!pLocal4)
         return 0;
     D2SkillStrc* pLocal5 = pLocal4;
-    int nLocal6 = sub_0000000140AE7590(pArg1->nDataSet, (Object_1401B5340*)pArg2, pLocal1->an190[0], nArg3, nArg4);
+    int nLocal6 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal1->a190[0], nArg3, nArg4);
     nLocal6 = nLocal6 < 1 ? 1 : nLocal6;
     Object_14057F5D0 tLocal7;
     sub_000000014057F5D0(&tLocal7);
@@ -99,14 +101,14 @@ int sub_0000000140E22670(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, i
     tLocal7.n2C = nLocal3;
     tLocal7.n30 = nLocal2;
     tLocal7.n5C = nLocal6;
-    sub_0000000140DDB8E0(pArg1, (MissileParams*)(&tLocal7));
+    MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal7));
     if (UnitGetType(pArg2) == 1)
     {
         sub_00000001409F5610(pArg2, 11);
-        if (pArg1->dwGameFrame < pLocal5->n28 && StatsGetState(pArg2, 12))
+        if (pArg1->nFrame < pLocal5->n28 && StatsGetState_1409D1C80(pArg2, 12))
         {
             EVENT_DeleteEvent(pArg1, pArg2, 1, 0);
-            EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 0, pArg1->dwGameFrame + 2, 4, 0, 0);
+            EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 0, pArg1->nFrame + 2, 4, 0, 0);
         }
         else
             sub_0000000140E22A40(pArg1, pArg2);

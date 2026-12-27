@@ -11,11 +11,10 @@
 struct D2GameStrc;
 struct D2SkillsTxt;
 struct MissileParams;
-struct Object_1401B5340;
+struct UNIT;
 struct Object_14057F5D0;
 struct ROOM;
 struct Room;
-struct UNIT;
 struct Object_14057F5D0
 {
     int n00;                                // 0x00
@@ -35,14 +34,14 @@ struct Object_14057F5D0
 struct D2SkillsTxt
 {
     char _unk0x00[0x68];
-    short an68[1];                          // 0x68
+    short awSrvMissile[1];              // 0x68
     char _unk0x6A[0x126];
-    int an190[1];                           // 0x190
+    int a190[1];                        // 0x190
 };
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
@@ -55,28 +54,32 @@ int sub_00000001409F5770(void*);   // 0x00000001409F5770
 int sub_00000001409F57A0(void*);   // 0x00000001409F57A0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140AF1DA0(void*, int);   // 0x0000000140AF1DA0
 int sub_0000000140BF76F0(D2GameStrc*, UNIT*, int);   // 0x0000000140BF76F0
-UNIT* Validate(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* SUNIT_IterateUnitsOfType(D2GameStrc*, int, void*, int(*)(D2GameStrc*,UNIT*,void*));   // 0x0000000140C9B880
-UNIT* sub_0000000140DDB8E0(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
+// iblis: differs the types here are placeholders, and the code is the same
+UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 int sub_0000000140E22F10(void*, void*, void*);   // 0x0000000140E22F10
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E1FA20
 int sub_0000000140E1FA20(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 {
-    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->nDataSet, nArg3);
+    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg3);
     if (!pLocal1)
         return 0;
-    int nLocal2 = pLocal1->an68[0];
+    int nLocal2 = pLocal1->awSrvMissile[0];
 #line 881 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillSor.cpp"
-    D2_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumMissileStats(pArg1->nDataSet), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
-    if (nLocal2 < 0 || nLocal2 >= DataTablesGetNumMissileStats(pArg1->nDataSet))
+    D2_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
+    if (nLocal2 < 0 || nLocal2 >= DataTablesGetNumMissileStats(pArg1->gameVersion))
         return 0;
     if (!sub_0000000140BF76F0(pArg1, pArg2, nLocal2))
         return 0;
-    UNIT* pLocal3 = Validate(pArg1, pArg2);
+    UNIT* pLocal3 = SUNIT_GetTargetUnit(pArg1, pArg2);
     int nLocal4;
     int nLocal5;
     if (pLocal3)
@@ -95,7 +98,7 @@ int sub_0000000140E1FA20(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     pLocal6 = COLLISION_GetRoomBySubTileCoordinates(pLocal6, nLocal5, nLocal4);
     if (DungeonTestRoomTown((Room*)pLocal6))
         return 0;
-    int nLocal7 = sub_0000000140AE7590(pArg1->nDataSet, (Object_1401B5340*)pArg2, pLocal1->an190[0], nArg3, nArg4);
+    int nLocal7 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal1->a190[0], nArg3, nArg4);
     if (nLocal7 > 0)
         SUNIT_IterateUnitsOfType(pArg1, 3, pArg2, (int(*)(D2GameStrc*,UNIT*,void*))sub_0000000140E22F10);
     Object_14057F5D0 tLocal8;
@@ -112,22 +115,22 @@ int sub_0000000140E1FA20(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     int nLocal10 = UnitGetGameY(pArg2) - nLocal4;
     tLocal8.n2C = nLocal5 - nLocal10;
     tLocal8.n30 = nLocal4 + nLocal9;
-    UNIT* pLocal11 = sub_0000000140DDB8E0(pArg1, (MissileParams*)(&tLocal8));
+    UNIT* pLocal11 = MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal8));
     if (pLocal11)
         sub_0000000140AF1DA0(pLocal11, nLocal7);
     tLocal8.n2C = nLocal5 + nLocal10;
     tLocal8.n30 = nLocal4 - nLocal9;
-    pLocal11 = sub_0000000140DDB8E0(pArg1, (MissileParams*)(&tLocal8));
+    pLocal11 = MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal8));
     if (pLocal11)
         sub_0000000140AF1DA0(pLocal11, nLocal7);
-    nLocal2 = pLocal1->an68[1];
-    if (nLocal2 < 0 || nLocal2 >= DataTablesGetNumMissileStats(pArg1->nDataSet))
+    nLocal2 = pLocal1->awSrvMissile[1];
+    if (nLocal2 < 0 || nLocal2 >= DataTablesGetNumMissileStats(pArg1->gameVersion))
         return 1;
     tLocal8.n20 = nLocal2;
     tLocal8.n00 = 1;
     tLocal8.n2C = 0;
     tLocal8.n30 = 0;
-    pLocal11 = sub_0000000140DDB8E0(pArg1, (MissileParams*)(&tLocal8));
+    pLocal11 = MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal8));
     if (pLocal11)
         sub_0000000140AF1DA0(pLocal11, nLocal7);
     return 1;
