@@ -1,4 +1,6 @@
 // Lets a pet walk to what it goes for: up to it when it must hit it, or as near as its skill needs, and away again when it is too near.
+#include "D2Common/CmnAccess.h"
+
 struct UNIT;
 // iblis: std:c++17
 struct D2GameStrc
@@ -23,13 +25,9 @@ struct D2PetGoalStrc
 
 int sub_0000000140CC37F0(UNIT*, UNIT*);   // 0x0000000140CC37F0
 int UNITS_IsInMeleeRange(UNIT*, UNIT*, int, int*);   // 0x00000001409FDE50
-int sub_000000014049F0B0(unsigned char, int, int);   // 0x000000014049F0B0
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 bool sub_0000000140F00250(D2GameStrc*, UNIT*, UNIT*, int);   // 0x0000000140F00250
 int UNITS_TestCollisionWithUnit(UNIT*, UNIT*, int);   // 0x00000001409FDFC0
 bool sub_0000000140F000A0(D2GameStrc*, UNIT*, int, int, int, unsigned char, int, unsigned char, int);   // 0x0000000140F000A0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 
 // 0x0000000140F01350
 int AIPET_MoveToGoal(D2GameStrc* ptGame, UNIT* hPet, D2PetAiParamsStrc* ptParams, D2PetGoalStrc* ptGoal)

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "Fog/NarrowCast.h"
 
 struct Object_141119BE0;
 struct Object_1411AD9E0;
@@ -95,17 +98,22 @@ struct SharedRef_140679190
     void* _unk0x00[1];
 };
 void* c_str(void*);   // 0x000000014033DC20
-int sub_0000000140382210(void*);   // 0x0000000140382210
 void* sub_00000001405715E0(void*);   // 0x00000001405715E0
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000140672C60(void*, int);   // 0x0000000140672C60
 void* sub_000000014067B010(void*);   // 0x000000014067B010
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_00000001406806C0(void*);   // 0x00000001406806C0
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000140689B60(void*);   // 0x0000000140689B60
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_000000014068AEE0(void*);   // 0x000000014068AEE0
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_00000001406E6670(void*);   // 0x00000001406E6670
 void sub_0000000141066900(void*);   // 0x0000000141066900
 void sub_0000000141066AE0(void*);   // 0x0000000141066AE0
 void* sub_000000014110FCC0(void*);   // 0x000000014110FCC0
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000141119BE0(Object_141119BE0*);   // 0x0000000141119BE0
 unsigned char sub_00000001411AD9E0(Object_1411AD9E0*, unsigned int, void*);   // 0x00000001411AD9E0
 unsigned char sub_00000001411ADB00(Object_1411ADB00*, unsigned int, unsigned char*);   // 0x00000001411ADB00
@@ -114,6 +122,7 @@ void* sub_000000014128CB90(void*, int);   // 0x000000014128CB90
 void* sub_000000014128E060(void*, int);   // 0x000000014128E060
 bool sub_0000000141384130(void*);   // 0x0000000141384130
 void* sub_00000001413ED410(void*, void*);   // 0x00000001413ED410
+// iblis: differs the pointer types here are ours, and the code is the same
 float sub_000000014149C0E0(void*);   // 0x000000014149C0E0
 bool sub_000000014149C370(float);   // 0x000000014149C370
 namespace EntitySystem { 
@@ -123,6 +132,7 @@ void* sub_00000001416F7360(void*);   // 0x00000001416F7360
 void* sub_0000000142A84480(void*, int, void*);   // 0x0000000142A84480
 void sub_0000000142A85A90(void*, int);   // 0x0000000142A85A90
 void* sub_0000000142B16620(void*);   // 0x0000000142B16620
+// iblis: differs the pointer types here are ours, and the code is the same
 unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
 void* sub_0000000142B82750(Object_142B82750*, void*, int);   // 0x0000000142B82750
 int sub_0000000142E880E0(void*);   // 0x0000000142E880E0
@@ -137,6 +147,7 @@ float sub_000000014300BAE0(int);   // 0x000000014300BAE0
 void sub_000000014300BF80(Object_14300C1B0*, int, void*, Object_14300BF80_2*, unsigned char, unsigned char, unsigned char);   // 0x000000014300BF80
 int sub_000000014300C8F0(int, unsigned char, void*);   // 0x000000014300C8F0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the pointer types here are ours, and the code is the same
 
 // 0x000000014300DA20
 void sub_000000014300DA20(void* pArg1, void* pArg2, int nArg3)
@@ -202,7 +213,7 @@ void sub_000000014300DA20(void* pArg1, void* pArg2, int nArg3)
         sub_00000001411ADB00((Object_1411ADB00*)pLocal22, 1, &nLocal21);
         if (nLocal21)
         {
-            int nLocal23 = sub_0000000140382210(sub_0000000142B16620(sub_0000000142F66B40((Object_142F66B40*)pLocal18->p00)));
+            int nLocal23 = sub_0000000140382210((unsigned long long)(sub_0000000142B16620(sub_0000000142F66B40((Object_142F66B40*)pLocal18->p00))));
             void* pLocal24 = pLocal18->p00;
             sub_0000000142F68660((Object_142F68660*)pLocal24, (void*)(long long)(nLocal23 - 1));
         }

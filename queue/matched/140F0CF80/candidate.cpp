@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct Object_140F0CF80;
@@ -40,12 +43,10 @@ struct D2SkillsTxt
     unsigned char n2D8;                     // 0x2D8
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 int SkillsGetLevel(void*, void*, int, unsigned char);   // 0x00000001409D5AE0
 // iblis: differs this caller does not show the class behind the pointer
-int sub_00000001409D5EB0(void*);   // 0x00000001409D5EB0
+int SKILLS_GetSkillMode(void*);   // 0x00000001409D5EB0
 int sub_00000001409D61F0(void*, int);   // 0x00000001409D61F0
 // iblis: differs this caller does not show the class behind the pointer
 void sub_0000000140F0F320(void*, void*);   // 0x0000000140F0F320
@@ -69,7 +70,7 @@ void sub_0000000140F0CF80(Object_140F0CF80* pArg1, void* pArg2)
         tLocal2.n25 = 0;
         tLocal2.n14 = sub_00000001409D54B0(pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiPet.cpp", 0x7B6);
         tLocal2.n18 = nLocal1;
-        tLocal2.n1C = sub_00000001409D5EB0(pArg2);
+        tLocal2.n1C = SKILLS_GetSkillMode(pArg2);
         D2SkillsTxt* pLocal3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(*pArg1->p10, tLocal2.n14);
         if (pLocal3)
         {

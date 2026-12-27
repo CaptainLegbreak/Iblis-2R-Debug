@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2AiControlStrc;
 struct D2GameStrc;
@@ -41,9 +44,7 @@ struct D2GameStrc
     unsigned char gameVersion;          // 0x106
 };
 
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140C9D9E0(void*, void*, void*);   // 0x0000000140C9D9E0
@@ -70,7 +71,7 @@ void sub_0000000140EFF1E0(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3, D2PetSear
         void* pLocal4;
         int nLocal5;
         unsigned char nLocal6;
-        if (pLocal3 && pLocal3->p08 == (void*)sub_0000000140EFE7C0 && (pLocal4 = (nLocal5 = UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiPet.cpp", 324), (nLocal6 = pArg1->gameVersion, sub_00000001403A85A0(nLocal6, nLocal5)))))
+        if (pLocal3 && pLocal3->p08 == (void*)sub_0000000140EFE7C0 && (pLocal4 = (nLocal5 = UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiPet.cpp", 324), (nLocal6 = pArg1->gameVersion, ((void*)DATATBLS_GetMonStatsTxtRecord(nLocal6, nLocal5))))))
         {
             UNIT* pLocal7 = sub_0000000140EFF030(pArg1, pArg3);
             if (!pLocal7 || !sub_0000000140C9D9E0(pArg1, pArg3, pLocal7))

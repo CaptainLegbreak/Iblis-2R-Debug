@@ -1,6 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -25,11 +26,9 @@ void* sub_0000000140352A80(void*, void*, void*);   // 0x0000000140352A80
 int sub_0000000140367E00();   // 0x0000000140367E00
 bool sub_000000014036B040();   // 0x000000014036B040
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 unsigned short sub_0000000140488EF0(int);   // 0x0000000140488EF0
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001404D02D0(void*);   // 0x00000001404D02D0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 int sub_00000001409FD1D0(UNIT*, int);   // 0x00000001409FD1D0
 int sub_0000000140AEEEB0(UNIT*, void*, void*, int, int);   // 0x0000000140AEEEB0
@@ -61,7 +60,7 @@ int sub_0000000143FBECA0(int nArg1, void* pArg2)
         }
     }
     short nLocal7 = (short)sub_0000000140488EF0(nLocal3);
-    D2MonStatsTxt* statsTable = (D2MonStatsTxt*)sub_00000001403A85A0(UnitGetGameVersion((UNIT const*)pLocal4), nLocal7);
+    D2MonStatsTxt* statsTable = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(UnitGetGameVersion((UNIT const*)pLocal4), nLocal7));
 #line 143 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\char.cpp"
     D2_ASSERT_TEXT(statsTable, "statsTable");
     if (nLocal5)

@@ -1,6 +1,7 @@
 // iblis: std:c++17
 #include "intrin.h"
 #include <xmmintrin.h>
+#include "D2Common/CmnAccess.h"
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Object_14033A3B0;
@@ -91,8 +92,6 @@ extern float g_000000014AA4C8F8;   // 0x000000014AA4C8F8
 void* ZoneScoped(Object_14033A3B0*, void*, unsigned char);   // 0x000000014033A3B0
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 int sub_0000000140367E00();   // 0x0000000140367E00
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 void* sub_000000014069E0A0(Object_14069E0A0*, Object_14069E0A0_1*);   // 0x000000014069E0A0
 float bcGetX(__m128);   // 0x00000001406EA8B0
@@ -100,6 +99,7 @@ float bcGetX(__m128);   // 0x00000001406EA8B0
 float bcGetZ(__m128);   // 0x00000001406EA8E0
 // iblis: differs a struct is passed by value
 void* sub_00000001410A4360(void*, void*, void*, void*, unsigned char);   // 0x00000001410A4360
+// iblis: differs the types here are placeholders, and the code is the same
 struct M_sub_00000001410CB170
 {
     void* sub_00000001410CB170(void*, void*, int, unsigned char);   // 0x00000001410CB170
@@ -110,16 +110,16 @@ void sub_00000001410F32C0(void*, void*);   // 0x00000001410F32C0
 void sub_00000001410F46E0(void*, void*, void*, void*, unsigned char);   // 0x00000001410F46E0
 void* sub_00000001410FF250(void*, void*);   // 0x00000001410FF250
 void* sub_0000000141100960(Object_141100960*, void*, void*, Object_141100960_1*, float*);   // 0x0000000141100960
-void sub_0000000141104910(void*);   // 0x0000000141104910
+void DrlgRooms(void*);   // 0x0000000141104910
 void sub_000000014110A430(void*);   // 0x000000014110A430
 void sub_000000014110ABB0(void*);   // 0x000000014110ABB0
 unsigned char sub_0000000141113490(Object_141113490_1*, unsigned char);   // 0x0000000141113490
 __m128 sub_00000001411239C0(__m128, float);   // 0x00000001411239C0
 // iblis: differs a struct is passed by value
 void* sub_0000000141123CF0(void*);   // 0x0000000141123CF0
-void* sub_0000000141124600(void*);   // 0x0000000141124600
+void* begin(void*);   // 0x0000000141124600
 void* sub_0000000141127A50(void*);   // 0x0000000141127A50
-void* sub_00000001411280B0(void*);   // 0x00000001411280B0
+void* end(void*);   // 0x00000001411280B0
 void sub_0000000141128B80(void*, void*, void*);   // 0x0000000141128B80
 void* sub_0000000141420420(Object_141420420*);   // 0x0000000141420420
 __m128 sub_0000000141420710(__m128, float);   // 0x0000000141420710
@@ -174,7 +174,7 @@ void LevelTranslationLayer::UpdateTerrainTiles(Object_1410AAED0_1* pArg1, void* 
     g_000000014AA4C8F0 = (void*)(*(long long*)((char*)&tLocal11 + 0));
     sub_000000014069E0A0((Object_14069E0A0*)(&tLocal3), (Object_14069E0A0_1*)(&tLocal11));
     Object_1410AAED0_6 tLocal12;
-    sub_0000000141104910(&tLocal12);
+    DrlgRooms(&tLocal12);
     Object_1410AAED0_7 tLocal14 = {};
     unsigned char nLocal13 = tLocal14.n00;
     unsigned char nLocal15 = nLocal13;
@@ -187,12 +187,12 @@ void LevelTranslationLayer::UpdateTerrainTiles(Object_1410AAED0_1* pArg1, void* 
     void* pLocal22 = sub_0000000141123CF0(pArg2);
     void* pLocal23;
     sub_00000001410F46E0(&pLocal23, pLocal22, pLocal21, pLocal20, nLocal16);
-    void* pLocal24 = sub_00000001411280B0(&tLocal12);
-    void* pLocal25 = sub_0000000141124600(&tLocal12);
+    void* pLocal24 = end(&tLocal12);
+    void* pLocal25 = begin(&tLocal12);
     sub_00000001410F32C0(pLocal25, pLocal24);
-    void* pLocal26 = sub_00000001411280B0(&tLocal12);
-    void* pLocal27 = sub_00000001411280B0(&tLocal12);
-    void* pLocal28 = sub_0000000141124600(&tLocal12);
+    void* pLocal26 = end(&tLocal12);
+    void* pLocal27 = end(&tLocal12);
+    void* pLocal28 = begin(&tLocal12);
     void* pLocal29 = sub_00000001410FF250(pLocal28, pLocal27);
     sub_0000000141128B80(&tLocal12, pLocal29, pLocal26);
     sub_0000000142D56630(&tLocal3, fLocal5);

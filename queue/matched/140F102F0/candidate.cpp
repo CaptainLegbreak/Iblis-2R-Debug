@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -20,8 +23,6 @@ struct D2GameStrc
     int eventFlag135;                   // 0x1A5F8
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 int RoomGetLevelID(ROOM*);   // 0x000000014090C630
 // iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
@@ -41,7 +42,7 @@ int sub_0000000140F102F0(D2GameStrc* pArg1, UNIT* pArg2)
     if (nLocal2 > 0)
     {
         D2SeedStrc* pLocal3 = UNITS_GetSeed(pArg2);
-        int nLocal4 = sub_0000000140491090(pLocal3, 3);
+        int nLocal4 = sub_0000000140491090((D2SeedStrc*)pLocal3, 3);
         int nLocal5;
         if (nLocal4 == 0)
             nLocal5 = pArg1->eventFlag133 == 0 ? 133 : pArg1->eventFlag134 == 0 ? 134 : 135;
@@ -53,7 +54,7 @@ int sub_0000000140F102F0(D2GameStrc* pArg1, UNIT* pArg2)
         {
             ROOM* pLocal6 = nullptr;
             Object_1409F7650_1 tLocal7;
-            UNITS_GetCoords((UNIT*)pArg2, &tLocal7);
+            UNITS_GetCoords(pArg2, &tLocal7);
             QUESTS_GetFreePosition(pArg1, pLocal1, &tLocal7, 3, 0x400, &pLocal6, 4, 100);
             UNIT* pLocal8;
             if (pLocal6 && D2GAME_CreatePortalObject(pArg1, pArg2, pLocal6, tLocal7.n00, tLocal7.n04, nLocal5, &pLocal8, 60, 0, 0))

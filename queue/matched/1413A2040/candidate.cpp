@@ -1,6 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 
+#include "D2Common/CmnAccess.h"
+
 struct Object_1413AE6E0;
 struct UNIT;
 struct Object_1413A2040;
@@ -74,8 +76,6 @@ struct Object_1413A2040_12
 
 int sub_0000000140369570();   // 0x0000000140369570
 bool sub_0000000140369580();   // 0x0000000140369580
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 Object_1413A2040_7 sub_00000001408A75A0(void*, void*);   // 0x00000001408A75A0
 // iblis: differs it hands back a struct
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30

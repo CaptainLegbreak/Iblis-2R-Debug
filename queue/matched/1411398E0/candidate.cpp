@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Buffer;
 struct D2ClientGlobalsStrc;
@@ -157,11 +160,9 @@ void* c_str(void*);   // 0x000000014033DC20
 bool bcIsStrNullOrEmpty(char*);   // 0x0000000140362310
 int sub_0000000140367E00();   // 0x0000000140367E00
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_00000001403D46C0(Object_1403D46C0*, float, float, float, float);   // 0x00000001403D46C0
 bool sub_00000001405D53E0(void*, void*);   // 0x00000001405D53E0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void* sub_000000014102CF90();   // 0x000000014102CF90
 void* sub_000000014102D180(void*, int, int);   // 0x000000014102D180
 // iblis: differs the types here are placeholders, and the code is the same
@@ -334,7 +335,7 @@ void sub_00000001411398E0(Object_1411398E0_17* pArg1)
             int nLocal33 = 0;
             for (; nLocal33 < nLocal32; ++nLocal33)
             {
-                Object_1411398E0_24* pLocal34 = (Object_1411398E0_24*)sub_00000001403A81B0(nLocal31, nLocal33);
+                Object_1411398E0_24* pLocal34 = (Object_1411398E0_24*)((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal31, nLocal33));
                 if (!pLocal34)
                 {
                     continue;

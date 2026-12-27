@@ -1,6 +1,8 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 // An assert whose text uses names this unit does not have: the text is given beside the condition.
 #define D2_ASSERT_TEXT(expr, text) \
@@ -51,29 +53,34 @@ struct D2MonsterModeEvent
     void* _unk0x28[1];
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 int sub_00000001409A26A0(UNIT*, UNIT*);   // 0x00000001409A26A0
 int sub_00000001409A27E0(void*, int, int);   // 0x00000001409A27E0
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 void sub_00000001409E9DD0(D2DynamicPathStrc*, bool);   // 0x00000001409E9DD0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 void sub_00000001409F6540(void*, void*, int);   // 0x00000001409F6540
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409FDE50(UNIT*, UNIT*, int, int*);   // 0x00000001409FDE50
-int sub_0000000140B99640(void*);   // 0x0000000140B99640
-void sub_0000000140C16DB0(UNIT*, int, D2MonsterModeEvent*);   // 0x0000000140C16DB0
+int GameGetNextCastId(void*);   // 0x0000000140B99640
+// iblis: differs the types here are placeholders, and the code is the same
+void MONSTERMODE_GetModeChangeInfo(UNIT*, int, D2MonsterModeEvent*);   // 0x0000000140C16DB0
+// iblis: differs the types here are placeholders, and the code is the same
 void D2GAME_ModeChange(D2GameStrc*, D2MonsterModeEvent*, int);   // 0x0000000140C16F40
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140CC8320(D2GameStrc*, UNIT*, UNIT*);   // 0x0000000140CC8320
 void sub_0000000140CC9740(D2GameStrc*, UNIT*, int, UNIT*);   // 0x0000000140CC9740
 void sub_0000000140CC98F0(void*, void*, int);   // 0x0000000140CC98F0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 int sub_0000000140E0BA60(D2GameStrc*);   // 0x0000000140E0BA60
 int AiHasSkill(UNIT*, int);   // 0x0000000140E906A0
-void* sub_0000000140EE88D0(void*, void*, void*, void*, void*, void*);   // 0x0000000140EE88D0
-int sub_0000000140EF7EB0(void*, void*);   // 0x0000000140EF7EB0
+void* AIBAAL_GetTarget(void*, void*, void*, void*, void*, void*);   // 0x0000000140EE88D0
+// iblis: differs the types here are placeholders, and the code is the same
+int AITHINK_AreUnitsInSameLevel(void*, void*);   // 0x0000000140EF7EB0
 
 // 0x0000000140EF7F70
 void sub_0000000140EF7F70(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF7F70_1* pArg3)
@@ -81,7 +88,7 @@ void sub_0000000140EF7F70(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF7F70_1* pA
     Object_140EF7F70* pLocal1 = pArg3->p28;
     unsigned char nLocal2 = pArg3->n38;
     D2SeedStrc* pLocal3 = UNITS_GetSeed(pArg2);
-    if (sub_0000000140E0BA60(pArg1) || StatsGetState(pArg2, 54))
+    if (sub_0000000140E0BA60(pArg1) || StatsGetState_1409D1C80(pArg2, 54))
     {
         sub_0000000140CC9980(pArg1, pArg2, 25);
         return;
@@ -91,7 +98,7 @@ void sub_0000000140EF7F70(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF7F70_1* pA
     {
         int nLocal5;
         int nLocal6;
-        pLocal4 = (UNIT*)sub_0000000140EE88D0(pArg1, pArg2, &nLocal5, &nLocal6, nullptr, (void*)sub_0000000140EF7EB0);
+        pLocal4 = (UNIT*)AIBAAL_GetTarget(pArg1, pArg2, &nLocal5, &nLocal6, nullptr, (void*)AITHINK_AreUnitsInSameLevel);
     }
     if (!pLocal4)
     {
@@ -110,7 +117,7 @@ void sub_0000000140EF7F70(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF7F70_1* pA
             break;
         if (nLocal8 >= pLocal1->an90[(unsigned long long)(unsigned int)nLocal2])
             break;
-        if (pLocal1->an96[(unsigned long long)(unsigned int)nLocal2] <= sub_0000000140491090(pLocal3, 100))
+        if (pLocal1->an96[(unsigned long long)(unsigned int)nLocal2] <= sub_0000000140491090((D2SeedStrc*)pLocal3, 100))
             break;
         int nLocal9 = UnitGetGameX(pLocal4);
         int nLocal10 = UnitGetGameY(pLocal4);
@@ -121,8 +128,8 @@ void sub_0000000140EF7F70(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF7F70_1* pA
         nLocal11 = nLocal11 * pLocal1->anA2[(unsigned long long)(unsigned int)nLocal2] / nLocal14;
         nLocal12 = nLocal12 * pLocal1->anA2[(unsigned long long)(unsigned int)nLocal2] / nLocal14;
         D2MonsterModeEvent tLocal15;
-        sub_0000000140C16DB0(pArg2, pLocal1->ac1D4[0], &tLocal15);
-        sub_00000001409F6540(pArg2, sub_00000001409D4A80(pArg2, pLocal1->an1C4[0], 0), sub_0000000140B99640(pArg1));
+        MONSTERMODE_GetModeChangeInfo(pArg2, pLocal1->ac1D4[0], &tLocal15);
+        sub_00000001409F6540(pArg2, sub_00000001409D4A80(pArg2, pLocal1->an1C4[0], 0), GameGetNextCastId(pArg1));
         sub_00000001409E9DD0(sub_00000001409F41F0(pArg2), true);
         tLocal15.nX = nLocal9 + nLocal11;
         tLocal15.nY = nLocal10 + nLocal12;
@@ -130,9 +137,9 @@ void sub_0000000140EF7F70(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF7F70_1* pA
         D2GAME_ModeChange(pArg1, &tLocal15, 0);
         return;
     } while (0);
-    if (nLocal7 != 0 && sub_0000000140491090(pLocal3, 100) < pLocal1->an9C[(unsigned long long)(unsigned int)nLocal2])
+    if (nLocal7 != 0 && sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < pLocal1->an9C[(unsigned long long)(unsigned int)nLocal2])
     {
-        if (sub_0000000140491090(pLocal3, 2))
+        if (sub_0000000140491090((D2SeedStrc*)pLocal3, 2))
             sub_0000000140CC9740(pArg1, pArg2, 4, pLocal4);
         else
             sub_0000000140CC9740(pArg1, pArg2, 5, pLocal4);

@@ -1,6 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 
+#include "D2Common/CmnAccess.h"
+
 enum class E8 : unsigned char {};
 struct Buffer;
 struct D2ClientGlobalsStrc;
@@ -185,13 +187,11 @@ void sub_000000014036A8A0(Object_1403FBAB0);   // 0x000000014036A8A0
 // iblis: differs an object is passed by value
 void* Object_140383FB0(void*, void*, void*);   // 0x0000000140383FB0
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 void* sub_00000001403D4670(Object_1403D4670*, float, float);   // 0x00000001403D4670
 void* sub_0000000140403860(unsigned char, int);   // 0x0000000140403860
 void* Format(void*, void*, ...);   // 0x00000001404109E0
 void* sub_0000000140562D90(int, unsigned char);   // 0x0000000140562D90
 void* sub_0000000140618580(Object_140618580*, Object_140618580_1*);   // 0x0000000140618580
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int sub_0000000140B15E90(void*, void*, int);   // 0x0000000140B15E90
 void* sub_0000000140CBEB00(void*);   // 0x0000000140CBEB00
 void* sub_0000000140CBEDD0(void*);   // 0x0000000140CBEDD0
@@ -498,7 +498,7 @@ void sub_000000014145D420(Object_14145D420* pArg1)
                                     {
                                     case 0:
                                     {
-                                        Object_14145D420_16* pLocal61 = (Object_14145D420_16*)sub_00000001403A85A0(nLocal38, pLocal58->n08);
+                                        Object_14145D420_16* pLocal61 = (Object_14145D420_16*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal38, pLocal58->n08));
                                         if (pLocal61)
                                         {
                                             int nLocal62 = pLocal58->n08;

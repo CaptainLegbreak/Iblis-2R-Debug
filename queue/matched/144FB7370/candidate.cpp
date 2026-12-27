@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "Fog/NarrowCast.h"
 
 struct Buffer;
 struct Object_144B256F0;
@@ -23,15 +26,20 @@ struct Buffer
 
 extern char g_00000001493786B7[];   // 0x00000001493786B7
 void* sub_0000000140335370(void*);   // 0x0000000140335370
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000140335390(void*, void*);   // 0x0000000140335390
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_00000001403353E0(void*, void const*, unsigned long long);   // 0x00000001403353E0
 // iblis: differs the result is used here
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* sub_000000014033AC50(void*, void*);   // 0x000000014033AC50
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_000000014033EFC0(void*);   // 0x000000014033EFC0
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000140363840(void*);   // 0x0000000140363840
-int sub_0000000140382210(void*);   // 0x0000000140382210
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_00000001403D2460(void*, void*, unsigned char);   // 0x00000001403D2460
+// iblis: differs the pointer types here are ours, and the code is the same
 bool sub_0000000144B256F0(Object_144B256F0*);   // 0x0000000144B256F0
 bool sub_0000000144FBA860(Object_144FBA860*);   // 0x0000000144FBA860
 
@@ -50,7 +58,7 @@ void* sub_0000000144FB7370(Object_144FB7370_1* pArg1, void* pArg2, Object_144FB7
             break;
         }
         sub_00000001403D2460(pArg3, &tLocal2, nArg4);
-        int nLocal4 = sub_0000000140382210(sub_0000000140363840(&tLocal2)) + 2;
+        int nLocal4 = sub_0000000140382210((unsigned long long)(sub_0000000140363840(&tLocal2))) + 2;
         int nLocal5 = pArg1->n90;
         pArg1->n90 = nLocal5 + nLocal4;
         if (sub_0000000144FBA860((Object_144FBA860*)((long long)pArg3 + (long long)(*pArg3)->n04)))

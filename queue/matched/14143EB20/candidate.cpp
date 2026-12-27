@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 enum class Byte : unsigned char {};
 struct Object_140680A10;
@@ -47,20 +50,19 @@ struct Object_14143EB20
     unsigned char n2C;                      // 0x2C
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 void sub_0000000140679190(void*);   // 0x0000000140679190
 // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 bool sub_000000014067AF70(void*);   // 0x000000014067AF70
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_000000014067B010(void*);   // 0x000000014067B010
+// iblis: differs the pointer types here are ours, and the code is the same
 int sub_0000000140680A10(Object_140680A10*);   // 0x0000000140680A10
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* sub_000000014113E6F0(int);   // 0x000000014113E6F0
 bool sub_000000014119D040(void*, void*);   // 0x000000014119D040
 void* sub_00000001413ED410(void*, void*);   // 0x00000001413ED410
+// iblis: differs the pointer types here are ours, and the code is the same
 bool sub_0000000141438110(void*);   // 0x0000000141438110
+// iblis: differs the pointer types here are ours, and the code is the same
 bool sub_000000014143A4F0(void*, void*);   // 0x000000014143A4F0
 
 // 0x000000014143EB20
@@ -148,9 +150,9 @@ bool sub_000000014143EB20(void** pArg1, Object_14143EB20* pArg2, Object_14143EB2
     if (nLocal16 == 1)
     {
         short nLocal20 = UnitGetClassEx(pLocal14, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Prism\\src\\HDOnly\\PointOfInterest.cpp", 122);
-        Object_14143EB20_5* pLocal21 = (Object_14143EB20_5*)sub_00000001403A85A0(nLocal19, nLocal20);
+        Object_14143EB20_5* pLocal21 = (Object_14143EB20_5*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal19, nLocal20));
         short nLocal22 = UnitGetClassEx(pLocal15, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Prism\\src\\HDOnly\\PointOfInterest.cpp", 124);
-        Object_14143EB20_6* pLocal23 = (Object_14143EB20_6*)sub_00000001403A85A0(nLocal19, nLocal22);
+        Object_14143EB20_6* pLocal23 = (Object_14143EB20_6*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal19, nLocal22));
         if (pLocal21->an3C[1] & gdwBitMasks[1] && !(pLocal23->an3C[1] & gdwBitMasks[1]))
         {
             bool bLocal24 = true;

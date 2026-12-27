@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_CAPTURES(...) __VA_ARGS__
 // What a report shows of an object.
@@ -65,8 +67,6 @@ struct Object_14102D780_6
 
 void* c_str(void*);   // 0x000000014033DC20
 int sub_0000000140367200(void*, void*);   // 0x0000000140367200
-void* sub_000000014040F000(unsigned char, int);   // 0x000000014040F000
-void* sub_000000014040F100(unsigned char, int);   // 0x000000014040F100
 void* DataTablesGetItemStatsByCode(unsigned char, unsigned int, Object_14095E090_1*);   // 0x000000014095E090
 bool sub_0000000141030B10(D2AssertSite*, const char*, const void*, const void*, const void*, const void*);   // 0x0000000141030B10
 // iblis: differs the variables are handed on by their address
@@ -89,7 +89,7 @@ int sub_000000014102D780(Object_14102D780* pArg1, int nArg2, int nArg3, int nArg
             void* pLocal2 = &pArg1->n60;
             pLocal1 = (Object_14102D780_4*)sub_0000000141035C80(pLocal2, (void*)(long long)nArg4);
             pLocal3 = &pArg1->n118;
-            nLocal4 = ((Object_14102D780_1*)sub_000000014040F000(3, nArg4))->n28;
+            nLocal4 = ((Object_14102D780_1*)((void*)sub_000000014040F000(3, nArg4)))->n28;
         }
         else
         {
@@ -98,7 +98,7 @@ int sub_000000014102D780(Object_14102D780* pArg1, int nArg2, int nArg3, int nArg
                 void* pLocal5 = &pArg1->n78;
                 pLocal1 = (Object_14102D780_4*)sub_0000000141035C80(pLocal5, (void*)(long long)nArg4);
                 pLocal3 = &pArg1->nF8;
-                nLocal4 = ((Object_14102D780_2*)sub_000000014040F100(3, nArg4))->n28;
+                nLocal4 = ((Object_14102D780_2*)((void*)sub_000000014040F100(3, nArg4)))->n28;
             }
         }
         if (pLocal1)

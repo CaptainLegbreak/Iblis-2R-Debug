@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "intrin.h"
 #include <xmmintrin.h>
+#include "Fog/NarrowCast.h"
 
 struct Element_142D3C2C0;
 struct ImVec2;
@@ -301,7 +303,6 @@ extern int g_000000014AFCC184;   // 0x000000014AFCC184
 void* Lock_143E5C680(void*, void*);   // 0x0000000140339D20
 void sub_000000014033A950(sub_000000014033A950_Object*);   // 0x000000014033A950
 void* c_str(void*);   // 0x000000014033DC20
-int sub_0000000140382210(void*);   // 0x0000000140382210
 void sub_0000000140386E50(void*);   // 0x0000000140386E50
 void* sub_00000001403888E0(void*);   // 0x00000001403888E0
 void* sub_00000001403D4670(Object_1403D4670*, float, float);   // 0x00000001403D4670
@@ -459,7 +460,7 @@ void sub_0000000142D069F0()
                             {
                                 nLocal16 = (unsigned char)(nLocal16 | sub_0000000142952520((void*)"Total Density Max", &pLocal12->n458, 0.0f, 1.0f, (void*)"%.3f", 1.0f));
                                 int nLocal17 = 0;
-                                for (; nLocal17 < sub_0000000140382210(sub_0000000142D4A300(&pLocal12->n460)); ++nLocal17)
+                                for (; nLocal17 < sub_0000000140382210((unsigned long long)(sub_0000000142D4A300(&pLocal12->n460))); ++nLocal17)
                                 {
                                     void* pLocal18 = &pLocal12->n460;
                                     Object_142D069F0_8* pLocal19 = (Object_142D069F0_8*)sub_0000000142D3C1E0(pLocal18, (void*)(long long)nLocal17);

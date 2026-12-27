@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct Object_140EF2B30;
@@ -33,12 +36,9 @@ struct Object_140EF2B30
     unsigned char n38;                      // 0x38
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
-int sub_0000000140C9DF60(void*, void*, void*, int, int, int, int);   // 0x0000000140C9DF60
+int PlayerTrackMovement_ValidateMove(void*, void*, void*, int, int, int, int);   // 0x0000000140C9DF60
 // iblis: differs the class name of a placeholder constructor is not the function's name
 int sub_0000000140CC7D20(D2GameStrc*, UNIT*, unsigned char, int, void*, int, int, unsigned char);   // 0x0000000140CC7D20
 int sub_0000000140CC8320(D2GameStrc*, UNIT*, UNIT*);   // 0x0000000140CC8320
@@ -82,7 +82,7 @@ void sub_0000000140EF2B30(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF2B30* pArg
     ROOM* pLocal8;
     int nLocal9;
     int nLocal10;
-    if (nLocal2 > pLocal3->an9C[(unsigned long long)(unsigned int)nLocal4] && (nLocal10 = UnitGetGameY(pLocal1), (nLocal9 = UnitGetGameX(pLocal1), (pLocal8 = UnitGetRoom(pLocal1), sub_0000000140C9DF60(pArg1, pArg2, pLocal8, nLocal9, nLocal10, 0, 0)))))
+    if (nLocal2 > pLocal3->an9C[(unsigned long long)(unsigned int)nLocal4] && (nLocal10 = UnitGetGameY(pLocal1), (nLocal9 = UnitGetGameX(pLocal1), (pLocal8 = UnitGetRoom(pLocal1), PlayerTrackMovement_ValidateMove(pArg1, pArg2, pLocal8, nLocal9, nLocal10, 0, 0)))))
     {
         sub_0000000140CC9980(pArg1, pArg2, 25);
         return;

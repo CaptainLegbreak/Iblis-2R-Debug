@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -55,17 +57,9 @@ struct Object_141420DB0_6
     short nC6;                          // 0xC6
 };
 
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-int sub_00000001403A84D0(unsigned char, int);   // 0x00000001403A84D0
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-short sub_00000001403A8E10(unsigned char, int);   // 0x00000001403A8E10
-int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
 void* sub_0000000140547730(Object_140547730*, Object_140547730_1*);   // 0x0000000140547730
 bool bcIsZeroSafe(float);   // 0x0000000140732870
 int sub_00000001409E86B0(D2DynamicPathStrc*);   // 0x00000001409E86B0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 UNIT* UnitGetUpdateUnit(UNIT*);   // 0x00000001409F6000
 int sub_00000001409F9BA0(UNIT*, int, int, int);   // 0x00000001409F9BA0
@@ -193,7 +187,7 @@ float sub_0000000141420DB0(Object_141420DB0_3* pArg1, int nArg2, int nArg3, unsi
                                     else
                                     {
                                         int nLocal25 = sub_00000001403A84D0(nLocal3, nArg3);
-                                        Object_141420DB0_4* baseStats = (Object_141420DB0_4*)sub_00000001403A85A0(nLocal3, nLocal25);
+                                        Object_141420DB0_4* baseStats = (Object_141420DB0_4*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal3, nLocal25));
 #line 378 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Prism\\src\\Translation\\translation_utils.cpp"
                                         D2_ASSERT_TEXT(baseStats, "baseStats != nullptr");
                                         fLocal24 = nArg4 == 15 ? (float)baseStats->n6A : (float)baseStats->n68;
@@ -235,7 +229,7 @@ float sub_0000000141420DB0(Object_141420DB0_3* pArg1, int nArg2, int nArg3, unsi
         {
             if (nArg2 == 3)
             {
-                Object_141420DB0_6* missileStats = (Object_141420DB0_6*)sub_00000001403A81B0(nLocal3, nArg3);
+                Object_141420DB0_6* missileStats = (Object_141420DB0_6*)((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal3, nArg3));
 #line 411 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Prism\\src\\Translation\\translation_utils.cpp"
                 D2_ASSERT_TEXT(missileStats, "missileStats != nullptr");
                 fLocal1 = (float)nArg5 / (float)missileStats->nC6;

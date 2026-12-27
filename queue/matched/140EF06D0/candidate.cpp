@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -26,10 +30,6 @@ struct D2AiTickStrc
     unsigned char nDifficulty;          // 0x38
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409A26A0(UNIT*, UNIT*);   // 0x00000001409A26A0
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
@@ -61,9 +61,9 @@ void sub_0000000140EF06D0(D2GameStrc* pArg1, UNIT* pArg2, D2AiTickStrc* pArg3)
     int nLocal6;
     int nLocal7;
     UNIT* pLocal8 = (UNIT*)sub_0000000140CC81C0(pArg1, pArg2, pLocal2, &nLocal6, &nLocal7, 24, nLocal5);
-    if (nLocal7 != 0 && pLocal8 && sub_0000000140491090(pLocal3, 100) < pLocal4->an90[(unsigned long long)(unsigned int)nLocal5] && sub_0000000140CC88D0(pArg1, pArg2, pLocal8, 6, 1))
+    if (nLocal7 != 0 && pLocal8 && sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < pLocal4->an90[(unsigned long long)(unsigned int)nLocal5] && sub_0000000140CC88D0(pArg1, pArg2, pLocal8, 6, 1))
         return;
-    if (sub_0000000140491090(pLocal3, 100) < pLocal4->an96[(unsigned long long)(unsigned int)nLocal5])
+    if (sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < pLocal4->an96[(unsigned long long)(unsigned int)nLocal5])
     {
         pLocal8 = nullptr;
         nLocal7 = 0;

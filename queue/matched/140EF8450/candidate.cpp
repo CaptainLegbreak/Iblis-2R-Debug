@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -39,7 +43,7 @@ struct Object_140EF8450
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;                 // 0x106
 };
 struct D2SkillsTxt
 {
@@ -48,11 +52,10 @@ struct D2SkillsTxt
     short nA2;                              // 0xA2
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 int sub_00000001409A26A0(UNIT*, UNIT*);   // 0x00000001409A26A0
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int sub_00000001409FDE50(UNIT*, UNIT*, int, int*);   // 0x00000001409FDE50
 int sub_0000000140CC7D20(D2GameStrc*, UNIT*, unsigned char, int, void*, int, int, unsigned char);   // 0x0000000140CC7D20
@@ -61,10 +64,12 @@ int sub_0000000140CC8B30(void*, void*, void*, unsigned char);   // 0x0000000140C
 int sub_0000000140CC9740(D2GameStrc*, UNIT*, int, UNIT*);   // 0x0000000140CC9740
 // iblis: differs the result is used here
 void sub_0000000140CC98F0(void*, void*, int);   // 0x0000000140CC98F0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 int sub_0000000140E0BA60(D2GameStrc*);   // 0x0000000140E0BA60
-void* sub_0000000140EE88D0(void*, void*, void*, void*, void*, void*);   // 0x0000000140EE88D0
-int sub_0000000140EF7EB0(void*, void*);   // 0x0000000140EF7EB0
+void* AIBAAL_GetTarget(void*, void*, void*, void*, void*, void*);   // 0x0000000140EE88D0
+// iblis: differs the types here are placeholders, and the code is the same
+int AITHINK_AreUnitsInSameLevel(void*, void*);   // 0x0000000140EF7EB0
 
 // 0x0000000140EF8450
 void sub_0000000140EF8450(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF8450_1* pArg3)
@@ -79,7 +84,7 @@ void sub_0000000140EF8450(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF8450_1* pA
     }
     int nLocal4;
     int nLocal5;
-    UNIT* pLocal6 = (UNIT*)sub_0000000140EE88D0(pArg1, pArg2, &nLocal4, &nLocal5, nullptr, (void*)sub_0000000140EF7EB0);
+    UNIT* pLocal6 = (UNIT*)AIBAAL_GetTarget(pArg1, pArg2, &nLocal4, &nLocal5, nullptr, (void*)AITHINK_AreUnitsInSameLevel);
     if (!pLocal6)
     {
         sub_0000000140CC9980(pArg1, pArg2, 25);
@@ -87,7 +92,7 @@ void sub_0000000140EF8450(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF8450_1* pA
     }
     int nLocal7 = sub_00000001409FDE50(pArg2, pLocal6, 0, nullptr);
     int nLocal8 = sub_00000001409A26A0(pArg2, pLocal6);
-    if (nLocal7 != 0 && sub_0000000140491090(pLocal3, 100) < pLocal1->anA2[(unsigned long long)(unsigned int)nLocal2] && sub_0000000140CC88D0(pArg1, pArg2, pLocal6, pLocal1->atA8[(unsigned long long)(unsigned int)nLocal2].n00, 1))
+    if (nLocal7 != 0 && sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < pLocal1->anA2[(unsigned long long)(unsigned int)nLocal2] && sub_0000000140CC88D0(pArg1, pArg2, pLocal6, pLocal1->atA8[(unsigned long long)(unsigned int)nLocal2].n00, 1))
     {
         sub_0000000140CC98F0(pArg1, pArg2, 25);
         return;
@@ -97,19 +102,19 @@ void sub_0000000140EF8450(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF8450_1* pA
         int nLocal9 = pLocal1->an1C4[0];
         if (nLocal9 <= 0)
             break;
-        D2SkillsTxt* pLocal10 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->nDataSet, nLocal9);
+        D2SkillsTxt* pLocal10 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal9);
         if (!pLocal10)
             break;
-        if (pLocal10->nA0 > 0 && pLocal10->nA0 <= DataTablesGetNumStates(pArg1->nDataSet) && StatsGetState(pArg2, pLocal10->nA0))
+        if (pLocal10->nA0 > 0 && pLocal10->nA0 <= DataTablesGetNumStates(pArg1->gameVersion) && StatsGetState_1409D1C80(pArg2, pLocal10->nA0))
             break;
-        if (pLocal10->nA2 > 0 && pLocal10->nA2 <= DataTablesGetNumStates(pArg1->nDataSet) && pLocal6 && StatsGetState(pLocal6, pLocal10->nA2))
+        if (pLocal10->nA2 > 0 && pLocal10->nA2 <= DataTablesGetNumStates(pArg1->gameVersion) && pLocal6 && StatsGetState_1409D1C80(pLocal6, pLocal10->nA2))
             break;
-        if (sub_0000000140491090(pLocal3, 100) >= pLocal1->an9C[(unsigned long long)(unsigned int)nLocal2])
+        if (sub_0000000140491090((D2SeedStrc*)pLocal3, 100) >= pLocal1->an9C[(unsigned long long)(unsigned int)nLocal2])
             break;
         if (sub_0000000140CC7D20(pArg1, pArg2, pLocal1->an1D4[0], nLocal9, nullptr, 0, 0, 0))
             return;
     } while (0);
-    if (nLocal8 < pLocal1->an90[(unsigned long long)(unsigned int)nLocal2] && sub_0000000140491090(pLocal3, 100) < pLocal1->an96[(unsigned long long)(unsigned int)nLocal2] && sub_0000000140CC9740(pArg1, pArg2, 4, pLocal6))
+    if (nLocal8 < pLocal1->an90[(unsigned long long)(unsigned int)nLocal2] && sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < pLocal1->an96[(unsigned long long)(unsigned int)nLocal2] && sub_0000000140CC9740(pArg1, pArg2, 4, pLocal6))
         return;
     if (nLocal8 >= pLocal1->an90[(unsigned long long)(unsigned int)nLocal2] && sub_0000000140CC8B30(pArg1, pArg2, pLocal6, (unsigned char)(nLocal8 - pLocal1->an90[(unsigned long long)(unsigned int)nLocal2])))
         return;

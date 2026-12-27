@@ -1,4 +1,6 @@
+// iblis: std:c++17
 #include "D2Assert.h"
+#include "Fog/NarrowCast.h"
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
@@ -80,7 +82,6 @@ struct Interface_143F22420_2
     virtual int vf25();
 };
 
-int sub_0000000140382210(void*);   // 0x0000000140382210
 void sub_000000014158F900();   // 0x000000014158F900
 int sub_0000000141614900(Object_141614900*);   // 0x0000000141614900
 int sub_00000001416872D0(Object_1416872D0*, int, unsigned char, int);   // 0x00000001416872D0
@@ -121,7 +122,7 @@ void sub_0000000143F22420(Object_143F22420_1* pArg1, Object_143F22420* pArg2, vo
                 void* pLocal9 = (void*)((long long)nLocal4 + (long long)((Interface_143F22420*)sub_0000000143F25270(pLocal7))->vf8() - (unsigned long long)(unsigned int)((Interface_143F22420_1*)pLocal7)->vf11());
                 if (pLocal9 < (void*)(long long)((Interface_143F22420_2*)pArg1)->vf25())
                 {
-                    sub_00000001416872D0((Object_1416872D0*)pArg1, sub_0000000140382210(pLocal9), 0, 2);
+                    sub_00000001416872D0((Object_1416872D0*)pArg1, sub_0000000140382210((unsigned long long)pLocal9), 0, 2);
                     sub_000000014158F900();
                     nLocal5 = 1;
                 }

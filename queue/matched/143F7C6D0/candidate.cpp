@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2MonStatsTxt;
 struct Object_143F7C6D0_1;
@@ -43,13 +45,11 @@ int sub_0000000140381040(void*, void*, ...);   // 0x0000000140381040
 void* from_c_str(void*, void*);   // 0x0000000140384160
 // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 unsigned int sub_000000014039CF70(UNIT*);   // 0x000000014039CF70
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 void* sub_000000014040D1B0(void*, void*);   // 0x000000014040D1B0
 unsigned short sub_0000000140488EC0(int);   // 0x0000000140488EC0
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001404D02D0(void*);   // 0x00000001404D02D0
 int sub_0000000140849F70(UNIT*, unsigned char);   // 0x0000000140849F70
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void* sub_0000000140F44550(unsigned short);   // 0x0000000140F44550
 void* StrGetStringByKey(void*);   // 0x0000000140F44630
 int sub_0000000143FBE470(int);   // 0x0000000143FBE470
@@ -70,7 +70,7 @@ void* sub_0000000143F7C6D0(void* pArg1, void* pArg2, UNIT* pArg3, unsigned char 
     int nLocal5 = 5;
     nLocal1 = *(int*)sub_0000000140352A80(&nLocal1, &nLocal5, &nLocal4);
     unsigned short nLocal6 = sub_0000000140488EC0(sub_000000014039CF70(pArg3));
-    D2MonStatsTxt* monsterStats = (D2MonStatsTxt*)sub_00000001403A85A0(nLocal3, (short)nLocal6);
+    D2MonStatsTxt* monsterStats = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal3, (short)nLocal6));
 #line 878 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\CharacterStatsPanel.cpp"
     D2_ASSERT(monsterStats);
     Object_143F7C6D0_1 tLocal7 = { "" };

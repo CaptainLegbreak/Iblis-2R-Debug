@@ -1,6 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 #include <xmmintrin.h>
+#include "D2Common/CmnAccess.h"
 
 struct Object_1403D4670;
 struct Object_142997290_1;
@@ -89,15 +90,12 @@ struct Object_14138A5D0_14
 };
 
 int sub_000000014039D360(void*);   // 0x000000014039D360
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 void* sub_00000001403D4670(Object_1403D4670*, float, float);   // 0x00000001403D4670
 Object_14138A5D0_4 sub_000000014046D230(void*);   // 0x000000014046D230
-// iblis: differs it hands back a struct
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000141254F10(void*, int);   // 0x0000000141254F10
 void* sub_000000014128CE20(void*, int);   // 0x000000014128CE20
-float sub_000000014294E2D0(void*, ...);   // 0x000000014294E2D0
+float Text(void*, ...);   // 0x000000014294E2D0
 void sub_0000000142997290(Object_142997290_1*);   // 0x0000000142997290
 bool sub_0000000142E6ECD0(Object_142E6ECD0_7*, void*, Object_142E6ECD0_6*);   // 0x0000000142E6ECD0
 void* sub_000000014402E330(Object_14402E330*, Object_14402E330_1*);   // 0x000000014402E330
@@ -126,7 +124,7 @@ void sub_000000014138A5D0(Object_14138A5D0_7* pArg1, int nArg2, Object_14138A5D0
     Object_14138A5D0_10* pLocal9 = (Object_14138A5D0_10*)sub_000000014128CE20(pLocal8, nArg2);
     if (pLocal9 && pLocal9->n00 > 0)
     {
-        sub_000000014294E2D0((void*)"Global %d", pLocal9->n00 - 1);
+        Text((void*)"Global %d", pLocal9->n00 - 1);
         return;
     }
     void* pLocal10 = pArg1->p08->p00;
@@ -134,7 +132,7 @@ void sub_000000014138A5D0(Object_14138A5D0_7* pArg1, int nArg2, Object_14138A5D0
     {
         int nLocal11 = pArg3->p08->p10->p00->n32;
         unsigned char nLocal12 = UnitGetGameVersion((UNIT const*)pArg3->p08);
-        Object_14138A5D0_14* pLocal13 = (Object_14138A5D0_14*)sub_00000001403A85A0(nLocal12, nLocal11);
+        Object_14138A5D0_14* pLocal13 = (Object_14138A5D0_14*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal12, nLocal11));
         int nLocal14 = sub_000000014039D360(pArg3->p08);
         switch (nLocal14)
         {
@@ -143,19 +141,19 @@ void sub_000000014138A5D0(Object_14138A5D0_7* pArg1, int nArg2, Object_14138A5D0
         case 4:
         case 5:
         case 6:
-            sub_000000014294E2D0((void*)"Enemy %s Level %d", &pLocal13->n02, nLocal14 - 2);
+            Text((void*)"Enemy %s Level %d", &pLocal13->n02, nLocal14 - 2);
             return;
         case 7:
-            sub_000000014294E2D0((void*)"Enemy %s Misc", &pLocal13->n02);
+            Text((void*)"Enemy %s Misc", &pLocal13->n02);
             return;
         case 1:
-            sub_000000014294E2D0((void*)"Enemy %s Poison", &pLocal13->n02);
+            Text((void*)"Enemy %s Poison", &pLocal13->n02);
             return;
         case 0:
-            sub_000000014294E2D0((void*)"Enemy %s Cold", &pLocal13->n02);
+            Text((void*)"Enemy %s Cold", &pLocal13->n02);
             return;
         default:
-            sub_000000014294E2D0((void*)"Random %d", nLocal14 - 8);
+            Text((void*)"Random %d", nLocal14 - 8);
         }
     }
 }

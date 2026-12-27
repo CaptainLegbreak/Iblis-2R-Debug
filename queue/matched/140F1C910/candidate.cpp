@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct UNIT;
@@ -28,8 +31,6 @@ struct Object_140F1C910_2
     void* p00;                          // 0x00
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void DUNGEON_ToggleHasPortalFlag(ROOM*, int);   // 0x000000014090DBA0
 void UNITS_GetCoords(UNIT*, Object_1409F7650_1*);   // 0x00000001409F7650
 // iblis: differs the types here are placeholders, and the code is the same

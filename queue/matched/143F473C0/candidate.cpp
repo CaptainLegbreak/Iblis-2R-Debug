@@ -1,6 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 
+#include "D2Common/CmnAccess.h"
+
 struct Buffer;
 struct D2ButtonWidgetStrc;
 struct D2SkillsTxt;
@@ -200,7 +202,6 @@ struct sub_00000001403C03E0_Pair
     // iblis: differs structs passed by value are written the way the compiler passes them
     void* _unk0x00[1];
 };
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern char g_00000001489C5ADD[];   // 0x00000001489C5ADD
 extern void* g_0000000149C90218;   // 0x0000000149C90218
 extern int g_000000014B844D1C;   // 0x000000014B844D1C
@@ -210,7 +211,6 @@ void* InlineString16(void*);   // 0x0000000140339830
 void* sub_0000000140352A80(void*, void*, void*);   // 0x0000000140352A80
 int sub_0000000140367E00();   // 0x0000000140367E00
 void* from_c_str(Object_140384160*, void*);   // 0x0000000140384160
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 void* Format(void*, void*, ...);   // 0x00000001404109E0
 void* sub_00000001404AA3B0(int*, int*);   // 0x00000001404AA3B0
@@ -221,7 +221,6 @@ void* sub_000000014069E350(Object_14069E350*);   // 0x000000014069E350
 void* sub_000000014069E520(Object_14069E520*);   // 0x000000014069E520
 void sub_000000014069E570(Object_14069E570*, Object_14069E570_1*);   // 0x000000014069E570
 void* sub_00000001406A2CB0(void*, int);   // 0x00000001406A2CB0
-int DataTablesGetSkillMax(unsigned char, int);   // 0x000000014070C560
 int sub_0000000140743640(void*, void*);   // 0x0000000140743640
 void sub_00000001408F6D80(Object_1408F6D80*, Object_143F473C0_2);   // 0x00000001408F6D80
 // iblis: differs a struct is passed by value
@@ -238,8 +237,6 @@ int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x0000000
 int sub_00000001409D64A0(UNIT*, int);   // 0x00000001409D64A0
 int sub_00000001409D6750(UNIT*, int);   // 0x00000001409D6750
 int sub_00000001409D8980(void*, int, unsigned char);   // 0x00000001409D8980
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_0000000140AE7590(unsigned char, void*, unsigned int, int, int);   // 0x0000000140AE7590
 void* StrGetStringByKey(void*);   // 0x0000000140F44630
 bool GetRenderingToHD();   // 0x000000014158F0B0

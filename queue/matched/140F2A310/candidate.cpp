@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 enum class Byte : unsigned char {};
 struct D2GameStrc;
@@ -45,12 +48,11 @@ void* sub_000000014037A860(void*, void*);   // 0x000000014037A860
 bool sub_000000014037A8A0(void*, void*);   // 0x000000014037A8A0
 bool sub_0000000140388CB0(long long, long long);   // 0x0000000140388CB0
 void* sub_000000014038C1E0(void*, void*);   // 0x000000014038C1E0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void sub_0000000140B99AD0(void*, void*);   // 0x0000000140B99AD0
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 UNIT* SUNIT_IterateUnitsOfType(D2GameStrc*, int, void*, int(*)(D2GameStrc*,UNIT*,void*));   // 0x0000000140C9B880
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140F2A0F0(D2GameStrc*, UNIT*, void*);   // 0x0000000140F2A0F0
 void* sub_0000000140F2A1E0(void*, void*, int, int, Object_140F2A1E0_1*);   // 0x0000000140F2A1E0
 unsigned long long TIME_GetNanoseconds();   // 0x0000000143794D00

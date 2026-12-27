@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
 #include "intrin.h"
+#include "D2Common/CmnRand.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -71,7 +73,6 @@ struct Object_140F43D80_2
 };
 
 void* sub_00000001403BE2E0(void*, void*);   // 0x00000001403BE2E0
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 int RoomGetLevelID(void*);   // 0x000000014090C630
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300

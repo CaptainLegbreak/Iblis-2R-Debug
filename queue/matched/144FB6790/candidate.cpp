@@ -1,6 +1,8 @@
 // iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
+#include "Fog/NarrowCast.h"
+
 struct Object_1403C3130;
 struct Object_144880790_1;
 struct Object_144FB6790;
@@ -36,7 +38,7 @@ struct Object_144FB6790_3
 };
 
 void* sub_000000014033EFC0(void*);   // 0x000000014033EFC0
-int sub_0000000140382210(void*);   // 0x0000000140382210
+// iblis: differs the pointer types here are ours, and the code is the same
 struct Left_144FB6790_1403BD140 { void* p; };
 struct Right_144FB6790_1403BD140 { void* p; };
 void* operator<<(Left_144FB6790_1403BD140&, Right_144FB6790_1403BD140&);   // 0x00000001403BD140
@@ -45,16 +47,23 @@ void* sub_00000001403BD1A0(void*, void*);   // 0x00000001403BD1A0
 bool sub_00000001403C3130(Object_1403C3130*);   // 0x00000001403C3130
 void* sub_0000000140A1BFF0(void*, int);   // 0x0000000140A1BFF0
 void* sub_0000000142AD8AA0(void*, void*);   // 0x0000000142AD8AA0
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_00000001431F8F70(void*, void*);   // 0x00000001431F8F70
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_00000001431F8FE0(void*, void*);   // 0x00000001431F8FE0
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_00000001431F9050(void*, void*);   // 0x00000001431F9050
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_000000014487EC50(void*);   // 0x000000014487EC50
 void sub_000000014487F5D0(void*, void(*)(void*));   // 0x000000014487F5D0
 void* sub_0000000144880790(Object_144880790_1*);   // 0x0000000144880790
 void* sub_0000000144B0BEA0(void*, unsigned char);   // 0x0000000144B0BEA0
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000144B16980(void*, float);   // 0x0000000144B16980
 void* sub_0000000144FBACA0(void*);   // 0x0000000144FBACA0
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000144FBACC0(void*);   // 0x0000000144FBACC0
+// iblis: differs the pointer types here are ours, and the code is the same
 
 // 0x0000000144FB6790
 int sub_0000000144FB6790(Object_144FB6790* pArg1, Object_144FB6790_3* pArg2)
@@ -96,7 +105,7 @@ int sub_0000000144FB6790(Object_144FB6790* pArg1, Object_144FB6790_3* pArg2)
     sub_000000014487F5D0(pLocal24, (void(*)(void*))sub_000000014487EC50);
     if (sub_0000000144FBACA0(&pArg1->n60) > (void*)0)
     {
-        int nLocal25 = sub_0000000140382210(sub_0000000144FBACA0(&pArg1->n60));
+        int nLocal25 = sub_0000000140382210((unsigned long long)(sub_0000000144FBACA0(&pArg1->n60)));
         void* pLocal26 = sub_0000000144B0BEA0(sub_00000001403BD1A0(pArg2, (void*)"LUT_1D_SIZE"), 32);
         void* pLocal27 = sub_0000000140A1BFF0(pLocal26, nLocal25);
         sub_000000014487F5D0(pLocal27, (void(*)(void*))sub_000000014487EC50);
@@ -119,7 +128,7 @@ int sub_0000000144FB6790(Object_144FB6790* pArg1, Object_144FB6790_3* pArg2)
     }
     else
     {
-        int nLocal40 = sub_0000000140382210(sub_0000000144FBACC0(&pArg1->n78));
+        int nLocal40 = sub_0000000140382210((unsigned long long)(sub_0000000144FBACC0(&pArg1->n78)));
         void* pLocal41 = sub_0000000144B0BEA0(sub_00000001403BD1A0(pArg2, (void*)"LUT_3D_SIZE"), 32);
         void* pLocal42 = sub_0000000140A1BFF0(pLocal41, nLocal40);
         sub_000000014487F5D0(pLocal42, (void(*)(void*))sub_000000014487EC50);

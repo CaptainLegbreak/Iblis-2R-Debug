@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Buffer;
 struct Object_14038C1A0;
@@ -41,23 +44,24 @@ struct Buffer
     char _unk0x00[0x28];
 };
 
-void* sub_0000000140335370(void*);   // 0x0000000140335370
+void* Allocator_143E5C680(void*);   // 0x0000000140335370
 void* sub_00000001403353E0(void*, void const*, unsigned long long);   // 0x00000001403353E0
 // iblis: differs the result is used here
 void FreeBuffer(Buffer&);   // 0x0000000140335510
-void* sub_000000014033DC20(void*);   // 0x000000014033DC20
+void* c_str(void*);   // 0x000000014033DC20
 bool bcIsStrNullOrEmpty(char*);   // 0x0000000140362310
 unsigned char sub_000000014036B020();   // 0x000000014036B020
 void* sub_000000014037A820(void*, void*);   // 0x000000014037A820
 void* sub_000000014038C1A0(void*, Object_14038C1A0*);   // 0x000000014038C1A0
-void* sub_000000014040F000(unsigned char, int);   // 0x000000014040F000
-void* sub_000000014040F100(unsigned char, int);   // 0x000000014040F100
 void* sub_000000014087B7D0(void*, int);   // 0x000000014087B7D0
 void* DataTablesGetItemStatsByCode(unsigned char, int, void*);   // 0x000000014095E090
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140A40E20(unsigned char, int, int);   // 0x0000000140A40E20
 void* sub_0000000140F44550(unsigned short);   // 0x0000000140F44550
 bool sub_00000001414643C0(void*, void*);   // 0x00000001414643C0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000141464810(void*, void*, void*, void*);   // 0x0000000141464810
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000141467560(void*, void*);   // 0x0000000141467560
 void* sub_0000000141469F00(void*);   // 0x0000000141469F00
 void* sub_000000014146A110(void*);   // 0x000000014146A110
@@ -65,6 +69,7 @@ void* sub_000000014146A7C0(void*);   // 0x000000014146A7C0
 void* sub_000000014146A7E0(void*);   // 0x000000014146A7E0
 bool sub_0000000142959740(void*, int, void*, ...);   // 0x0000000142959740
 float sub_0000000142959A60();   // 0x0000000142959A60
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014376F6D0(void*, int);   // 0x000000014376F6D0
 bool sub_00000001439BA750(Object_1439BA750*, void*);   // 0x00000001439BA750
 
@@ -82,7 +87,7 @@ void sub_0000000141462980(Object_141462980* pArg1)
         bool bLocal7 = sub_0000000141464810(pArg1, &tLocal5, pLocal4, &nLocal6);
         void* pLocal8;
         int nLocal9;
-        if (bLocal7 && (nLocal9 = (int)sub_000000014146A7C0(pLocal4), (pLocal8 = sub_000000014033DC20(&tLocal5), sub_0000000142959740(pLocal8, 32, (void*)"Roll %d. Count: %d", nLocal2 + 1, nLocal9))))
+        if (bLocal7 && (nLocal9 = (int)sub_000000014146A7C0(pLocal4), (pLocal8 = c_str(&tLocal5), sub_0000000142959740(pLocal8, 32, (void*)"Roll %d. Count: %d", nLocal2 + 1, nLocal9))))
         {
             void* pLocal10 = pLocal4;
             Object_141462980_1* pLocal11 = (Object_141462980_1*)sub_0000000141469F00(pLocal10);
@@ -94,9 +99,9 @@ void sub_0000000141462980(Object_141462980* pArg1)
                 int nLocal16 = 0;
                 void* pLocal17 = nullptr;
                 if (pLocal13->n04 == 7)
-                    pLocal17 = sub_0000000140F44550(((Object_141462980_2*)sub_000000014040F100(nLocal1, pLocal13->n08))->n22);
+                    pLocal17 = sub_0000000140F44550(((Object_141462980_2*)((void*)sub_000000014040F100(nLocal1, pLocal13->n08)))->n22);
                 else if (pLocal13->n04 == 5)
-                    pLocal17 = sub_0000000140F44550(((Object_141462980_3*)sub_000000014040F000(nLocal1, pLocal13->n08))->n24);
+                    pLocal17 = sub_0000000140F44550(((Object_141462980_3*)((void*)sub_000000014040F000(nLocal1, pLocal13->n08)))->n24);
                 else
                 {
                     int nLocal18 = 0;
@@ -136,11 +141,11 @@ void sub_0000000141462980(Object_141462980* pArg1)
                         sub_000000014087B7D0(&tLocal22, pLocal13->n04);
                         Buffer tLocal23;
                         unsigned char nLocal24;
-                        sub_000000014038C1A0(&tLocal22, (Object_14038C1A0*)sub_000000014037A820((void*)" ", sub_00000001403353E0(&tLocal23, (void const*)pLocal17, (unsigned long long)sub_0000000140335370(&nLocal24))));
+                        sub_000000014038C1A0(&tLocal22, (Object_14038C1A0*)sub_000000014037A820((void*)" ", sub_00000001403353E0(&tLocal23, (void const*)pLocal17, (unsigned long long)Allocator_143E5C680(&nLocal24))));
                         FreeBuffer(tLocal23);
                         Object_1439BA750* pLocal25;
-                        bool bLocal26 = nLocal6 || (pLocal25 = (Object_1439BA750*)(&pArg1->n330), sub_00000001439BA750(pLocal25, sub_000000014033DC20(&tLocal22)));
-                        if (bLocal26 && sub_0000000142959740(pLocal17, 256, (void*)"%s", sub_000000014033DC20(&tLocal22)))
+                        bool bLocal26 = nLocal6 || (pLocal25 = (Object_1439BA750*)(&pArg1->n330), sub_00000001439BA750(pLocal25, c_str(&tLocal22)));
+                        if (bLocal26 && sub_0000000142959740(pLocal17, 256, (void*)"%s", c_str(&tLocal22)))
                             sub_0000000142959A60();
                         FreeBuffer(tLocal22);
                     }

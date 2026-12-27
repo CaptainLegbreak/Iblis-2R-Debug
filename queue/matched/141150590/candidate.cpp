@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -360,27 +362,29 @@ struct SharedRef_140679190
     void* _unk0x00[1];
 };
 extern char g_0000000145E5CB10[];   // 0x0000000145E5CB10
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern char g_000000014AA56910[];   // 0x000000014AA56910
 extern char g_000000014AA56B98[];   // 0x000000014AA56B98
 extern char g_000000014AA56BC8[];   // 0x000000014AA56BC8
 extern char g_000000014AA56BD8[];   // 0x000000014AA56BD8
 extern char g_000000014AA56CA9[];   // 0x000000014AA56CA9
 void* sub_000000014039C750(int, int);   // 0x000000014039C750
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 bool sub_000000014067AF70(void*);   // 0x000000014067AF70
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_000000014067B010(void*);   // 0x000000014067B010
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_00000001406806C0(void*);   // 0x00000001406806C0
+// iblis: differs the pointer types here are ours, and the code is the same
 int sub_0000000140680A10(Object_140680A10*);   // 0x0000000140680A10
 void* sub_0000000140689AD0(void*);   // 0x0000000140689AD0
 void* sub_0000000140689B60(void*);   // 0x0000000140689B60
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_000000014068AE50(void*);   // 0x000000014068AE50
 void* sub_000000014068AEE0(void*);   // 0x000000014068AEE0
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_00000001406E8600();   // 0x00000001406E8600
 int StatsGetState_1409D1C80(void*, int);   // 0x00000001409D1C80
 int sub_00000001409D3170(UNIT*, int);   // 0x00000001409D3170
 bool sub_00000001409F19C0(float, float, float);   // 0x00000001409F19C0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int sub_00000001409F3980(UNIT*, unsigned int);   // 0x00000001409F3980
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
@@ -425,6 +429,7 @@ bool sub_00000001412D4630(void*, void*);   // 0x00000001412D4630
 void* sub_0000000141384500(void*);   // 0x0000000141384500
 void* sub_00000001413845C0(void*);   // 0x00000001413845C0
 void* sub_0000000141384730(void*);   // 0x0000000141384730
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000141384790(void*);   // 0x0000000141384790
 void* sub_0000000141384890(void*);   // 0x0000000141384890
 void sub_0000000141392C00(Object_141392C00*, unsigned char);   // 0x0000000141392C00
@@ -451,6 +456,7 @@ int sub_0000000142FC2F10(void*, int);   // 0x0000000142FC2F10
 bool sub_0000000142FD8C40(void*);   // 0x0000000142FD8C40
 void sub_0000000142FD9D60(Object_142FD9D60*, unsigned char);   // 0x0000000142FD9D60
 void sub_000000014402DB30(void*, void*);   // 0x000000014402DB30
+// iblis: differs the pointer types here are ours, and the code is the same
 bool sub_000000014402E2D0(Object_14402E2D0*);   // 0x000000014402E2D0
 
 // 0x0000000141150590
@@ -460,7 +466,7 @@ void sub_0000000141150590(Object_141150590_4* pArg1, void* pArg2, int nArg3, voi
     D2_ASSERT_TEXT_MESSAGE(nArg6 != 3 && nArg6 != 5, "rawUnitType != UNIT_MISSILE && rawUnitType != UNIT_ROOMTILE", "Should not update EComponents on missiles and roomtiles.");
     Object_141150590_2* pLocal1 = (Object_141150590_2*)sub_00000001406E8600();
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg5);
-    bool nLocal3 = nArg6 == 1 && !(((Object_141150590*)sub_00000001403A85A0(nLocal2, pArg5->n04))->a3C[1] & ((int*)gdwBitMasks)[0]) && pLocal1->n18;
+    bool nLocal3 = nArg6 == 1 && !(((Object_141150590*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, pArg5->n04)))->a3C[1] & ((int*)gdwBitMasks)[0]) && pLocal1->n18;
     bool nLocal4 = sub_00000001409F3980((UNIT*)pArg5, 0x40000) ? true : false;
     unsigned char nLocal5 = sub_00000001409F3980((UNIT*)pArg5, 128) ? true : false;
     int nLocal6 = UnitGetMode((UNIT const*)pArg5);

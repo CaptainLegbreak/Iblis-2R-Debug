@@ -2,6 +2,7 @@
 // iblis: std:c++17
 #include "intrin.h"
 #include <xmmintrin.h>
+#include "Fog/NarrowCast.h"
 
 struct Object_14033A3B0;
 struct Object_1419755C0;
@@ -283,7 +284,6 @@ extern char g_00000001479C97D8[];   // 0x00000001479C97D8
 void* ZoneScoped(Object_14033A3B0*, void*, unsigned char);   // 0x000000014033A3B0
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void* c_str(void*);   // 0x000000014033DC20
-int sub_0000000140382210(void*);   // 0x0000000140382210
 int sub_00000001403D26B0(void*);   // 0x00000001403D26B0
 int sub_00000001403EBB60(void*);   // 0x00000001403EBB60
 void* sub_0000000140547790(float*, float*);   // 0x0000000140547790
@@ -326,6 +326,7 @@ void* sub_0000000142D4A300(void*);   // 0x0000000142D4A300
 void* sub_0000000142D4A320(void*);   // 0x0000000142D4A320
 void* sub_0000000142F66A60(Object_142F66A60*);   // 0x0000000142F66A60
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" void* memset(void*, int, unsigned long long);
 void* sub_000000014402E330(Object_14402E330*, Object_14402E330_1*);   // 0x000000014402E330
 
@@ -397,7 +398,7 @@ unsigned char InitializeGrassAndClutterConstants(Object_142D0CD80_2* pArg1, void
     memset(pArg2, 0, 0x960);
     memset(pArg3, 0, 0x2DA0);
     int nLocal33 = 0;
-    for (; nLocal33 < sub_0000000140382210(sub_0000000142D4A320(&pArg1->n740)); ++nLocal33)
+    for (; nLocal33 < sub_0000000140382210((unsigned long long)(sub_0000000142D4A320(&pArg1->n740))); ++nLocal33)
     {
         void* pLocal34 = &pArg1->n740;
         Object_142D0CD80_15* pLocal35 = (Object_142D0CD80_15*)sub_0000000142D3C330(pLocal34, (void*)(long long)nLocal33);
@@ -481,7 +482,7 @@ unsigned char InitializeGrassAndClutterConstants(Object_142D0CD80_2* pArg1, void
             }
             float fLocal65 = 0.0f;
             int nLocal66 = 0;
-            for (; nLocal66 < sub_0000000140382210(sub_0000000142D4A300(&pLocal35->n460)); ++nLocal66)
+            for (; nLocal66 < sub_0000000140382210((unsigned long long)(sub_0000000142D4A300(&pLocal35->n460))); ++nLocal66)
             {
                 void* pLocal67 = &pLocal35->n460;
                 Object_142D0CD80_25* pLocal68 = (Object_142D0CD80_25*)sub_0000000142D3C250(pLocal67, (void*)(long long)nLocal66);

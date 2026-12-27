@@ -1,4 +1,6 @@
+// iblis: std:c++17
 #include "D2Assert.h"
+#include "Fog/NarrowCast.h"
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct VerifySite { const char* szFile; int nLine; const char* szMessage; const char* szTitle; const char* szExpression; unsigned char nKind; };
@@ -149,12 +151,15 @@ struct sub_00000001413AD7B0_Value
     void* _unk0x00[1];
 };
 extern char g_000000014B0246D0[];   // 0x000000014B0246D0
-int sub_0000000140382210(void*);   // 0x0000000140382210
 void* sub_00000001404269A0(void*, int, int);   // 0x00000001404269A0
 void* sub_000000014067B010(void*);   // 0x000000014067B010
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_00000001406806C0(void*);   // 0x00000001406806C0
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000140689B60(void*);   // 0x0000000140689B60
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_000000014068AEE0(void*);   // 0x000000014068AEE0
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_00000001406E0F70(void*, int);   // 0x00000001406E0F70
 void* sub_00000001406EAD00(void*);   // 0x00000001406EAD00
 void* sub_00000001406EBB00(void*);   // 0x00000001406EBB00
@@ -164,17 +169,20 @@ void sub_0000000141062EB0(void*, void*);   // 0x0000000141062EB0
 void Release_1401766B0(Vector_1401766B0*);   // 0x0000000141066C20
 bool sub_000000014106B280(void*);   // 0x000000014106B280
 bool sub_000000014106B340(void*);   // 0x000000014106B340
+// iblis: differs the pointer types here are ours, and the code is the same
 bool sub_0000000141119F20(Object_141119F20*);   // 0x0000000141119F20
 void* sub_000000014128CB90(void*, int);   // 0x000000014128CB90
 void* sub_00000001412AEBD0(void*, void*);   // 0x00000001412AEBD0
 bool sub_0000000141384290(void*);   // 0x0000000141384290
 void* sub_0000000141384540(void*);   // 0x0000000141384540
 void* sub_0000000141384750(void*);   // 0x0000000141384750
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000141384790(void*);   // 0x0000000141384790
 int sub_00000001413AD830(Object_1413AD830*);   // 0x00000001413AD830
 int sub_00000001413AE3A0(void*);   // 0x00000001413AE3A0
 bool sub_000000014144B020(void*, void*);   // 0x000000014144B020
 bool sub_000000014144E670(void*);   // 0x000000014144E670
+// iblis: differs the pointer types here are ours, and the code is the same
 namespace EntitySystem { 
 void* GetInstance();   // 0x00000001416F7130
 }
@@ -223,7 +231,7 @@ bool sub_0000000142FC50A0(Object_142FC50A0* pArg1, int nArg2, void* pArg3, void*
         {
             O_tS125_0 tS125_0;
             O_tS125_10 tS125_10;
-            sub_00000001404269A0(&tS125_10.n10, 0, sub_0000000140382210((char*)sub_0000000142FD5590(pLocal5) - 1));
+            sub_00000001404269A0(&tS125_10.n10, 0, sub_0000000140382210((unsigned long long)((char*)sub_0000000142FD5590(pLocal5) - 1)));
             Object_142FC50A0_3 tLocal7;
             auto aT12 = sub_0000000140FBFDA0(&tS125_10.n10, g_000000014B0246D0);
             sub_0000000142FCD640(&tLocal7, &((Vector_142FCE070*)pLocal5)->operator[]((unsigned long long)(unsigned int)aT12));

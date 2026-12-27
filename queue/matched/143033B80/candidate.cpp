@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "Fog/NarrowCast.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -82,12 +84,12 @@ struct Object_143033B80_11
 };
 
 void* c_str(void*);   // 0x000000014033DC20
-int sub_0000000140382210(void*);   // 0x0000000140382210
 void* sub_000000014038F960();   // 0x000000014038F960
 void sub_000000014103BE40(void*, void*);   // 0x000000014103BE40
 void sub_00000001410668D0(void*);   // 0x00000001410668D0
 bool sub_000000014106B240(void*);   // 0x000000014106B240
 void* sub_000000014106B4B0(void*);   // 0x000000014106B4B0
+// iblis: differs the pointer types here are ours, and the code is the same
 bool sub_000000014106F7E0(Object_14106F570*);   // 0x000000014106F7E0
 void sub_0000000142B59650(void*, void*);   // 0x0000000142B59650
 void* sub_0000000142D3C170(void*, void*);   // 0x0000000142D3C170
@@ -103,6 +105,7 @@ void sub_000000014305A2F0(void*);   // 0x000000014305A2F0
 void* sub_000000014305C8B0(Object_143068CA0*, long long);   // 0x000000014305C8B0
 void* sub_0000000143068CA0(Object_143068CA0*);   // 0x0000000143068CA0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the pointer types here are ours, and the code is the same
 
 // 0x0000000143033B80
 unsigned char sub_0000000143033B80(Object_143033B80_1* pArg1, void* pArg2, void* pArg3, void* pArg4)
@@ -151,7 +154,7 @@ unsigned char sub_0000000143033B80(Object_143033B80_1* pArg1, void* pArg2, void*
     Object_143033B80_5 tLocal16;
     sub_00000001430579F0(&tLocal16);
     int nLocal17 = 0;
-    for (; nLocal17 < sub_0000000140382210(sub_0000000143068CA0((Object_143068CA0*)pArg2)); ++nLocal17)
+    for (; nLocal17 < sub_0000000140382210((unsigned long long)(sub_0000000143068CA0((Object_143068CA0*)pArg2))); ++nLocal17)
     {
         void* pLocal18 = ((Object_143033B80_6*)sub_000000014305C8B0((Object_143068CA0*)pArg2, (long long)nLocal17))->p00;
         if (!pLocal18)
@@ -183,7 +186,7 @@ unsigned char sub_0000000143033B80(Object_143033B80_1* pArg1, void* pArg2, void*
         }
     }
     void* pLocal26 = sub_000000014038F960();
-    int nLocal27 = sub_0000000140382210(sub_0000000142D4A2E0(&tLocal16));
+    int nLocal27 = sub_0000000140382210((unsigned long long)(sub_0000000142D4A2E0(&tLocal16)));
     void* pLocal28 = sub_0000000142D3C170(&tLocal16, 0);
     void* pLocal29;
     FindOrLoadTextureArray((TextureCache*)pLocal26, &pLocal29, pArg4, pLocal28, nLocal27, 5, 0);

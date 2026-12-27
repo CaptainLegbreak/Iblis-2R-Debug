@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2AiControlStrc;
 struct D2GameStrc;
@@ -74,8 +78,6 @@ struct D2SkillsTxt
     short nA2;                          // 0xA2
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 void sub_0000000140911120(UNIT*, D2StatListExStrc*, int);   // 0x0000000140911120
 // iblis: differs the types here are placeholders, and the code is the same
@@ -86,13 +88,11 @@ void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x000
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
 // iblis: differs the types here are placeholders, and the code is the same
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int sub_0000000140A8D7B0(unsigned char, int, int);   // 0x0000000140A8D7B0
 void* DATATBLS_GetSuperUniquesTxtRecord(unsigned char, int);   // 0x0000000140A8ECC0
 // iblis: differs the types here are placeholders, and the code is the same
-D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
 void SUNIT_AttachSound(UNIT*, unsigned short, UNIT*);   // 0x0000000140C9A500
 void sub_0000000140CC00A0(void*, void*, void*, int);   // 0x0000000140CC00A0
 // iblis: differs the types here are placeholders, and the code is the same
@@ -118,12 +118,12 @@ void AITHINK_Fn134_BaalThrone(D2GameStrc* pArg1, void* pArg2, Object_140EF21C0* 
     Object_140EF21C0_6* pLocal3 = (Object_140EF21C0_6*)pArg3->p28;
     if (!pLocal3)
     {
-        sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, 10);
+        sub_0000000140CC9980(pArg1, (UNIT*)pArg2, 10);
         return;
     }
     if (pArg1->nFrame < pLocal1->n4C)
     {
-        sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, pArg1->nFrame - pLocal1->n4C);
+        sub_0000000140CC9980(pArg1, (UNIT*)pArg2, pArg1->nFrame - pLocal1->n4C);
         return;
     }
     int nLocal4 = pLocal1->n44;
@@ -160,7 +160,7 @@ void AITHINK_Fn134_BaalThrone(D2GameStrc* pArg1, void* pArg2, Object_140EF21C0* 
                     SUNITMSG_QueueMonsterPrecache(pArg2, 381);
                 }
             }
-            sub_0000000140CC7D20((D2GameStrc*)pArg1, (UNIT*)pArg2, 10, 285, pArg2, 0, 0, 0);
+            sub_0000000140CC7D20(pArg1, (UNIT*)pArg2, 10, 285, pArg2, 0, 0, 0);
             AITHINK_BaalThroneSetAiParamFlag(pArg3, 1, 1);
             pArg3->p00->n4C = pArg1->nFrame + 250;
             SUNIT_AttachSound((UNIT*)pArg2, 17, 0);
@@ -168,7 +168,7 @@ void AITHINK_Fn134_BaalThrone(D2GameStrc* pArg1, void* pArg2, Object_140EF21C0* 
         }
         if (nLocal4 >= 5)
         {
-            sub_0000000140E03F50((D2GameStrc*)pArg1, (UNIT*)pArg2, 559, 1);
+            sub_0000000140E03F50(pArg1, (UNIT*)pArg2, 559, 1);
             sub_0000000140CC00A0(pArg1, pArg2, CMNACCESS_GetMonsterUnk30((UNIT*)pArg2), 0);
             SKILLS_GetPassiveState(pArg2, 142, 1);
             int nLocal9 = UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink4.cpp", 0x1864);
@@ -180,7 +180,7 @@ void AITHINK_Fn134_BaalThrone(D2GameStrc* pArg1, void* pArg2, Object_140EF21C0* 
                 sub_0000000140914A40((D2StatListStrc*)pLocal11, 142);
                 StatListSetStat(pArg1->gameVersion, pLocal11, 355, 559, 0);
             }
-            sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, 5);
+            sub_0000000140CC9980(pArg1, (UNIT*)pArg2, 5);
             return;
         }
         else
@@ -217,8 +217,8 @@ void AITHINK_Fn134_BaalThrone(D2GameStrc* pArg1, void* pArg2, Object_140EF21C0* 
         {
             break;
         }
-        sub_0000000140CC7D20((D2GameStrc*)pArg1, (UNIT*)pArg2, pLocal3->a1D4[0], (short)pLocal3->a1C4[0], pLocal15, 0, 0, 0);
+        sub_0000000140CC7D20(pArg1, (UNIT*)pArg2, pLocal3->a1D4[0], (short)pLocal3->a1C4[0], pLocal15, 0, 0, 0);
         return;
     } while (false);
-    sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, 10);
+    sub_0000000140CC9980(pArg1, (UNIT*)pArg2, 10);
 }

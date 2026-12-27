@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2ClientGlobalsStrc;
 struct Object_141459CC0;
@@ -38,11 +41,9 @@ struct D2ClientGlobalsStrc
 
 D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 int sub_0000000140367E00();   // 0x0000000140367E00
-void* sub_000000014038E4C0(unsigned char, int);   // 0x000000014038E4C0
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
-void* DATATBLS_GetMonStatsTxtRecord(unsigned char, int);   // 0x00000001403A85A0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void* sub_0000000140A82780(unsigned char, int);   // 0x0000000140A82780
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014145A250(int);   // 0x000000014145A250
 void* bcStrCopy(void*, void*, void*);   // 0x0000000143776A30
 // iblis: differs the function keeps parameters of other sizes
@@ -58,11 +59,11 @@ void sub_0000000141459CC0(void* pArg1, Object_141459CC0* pArg2)
     switch (nLocal2)
     {
     case 0:
-        pLocal5 = (Object_141459CC0_3*)sub_000000014038E4C0(nLocal1, pArg2->n0C);
+        pLocal5 = (Object_141459CC0_3*)((void*)sub_000000014038E4C0(nLocal1, pArg2->n0C));
         bcStrCopy(&pArg2->n11, (void*)128, &pLocal5->n20);
         break;
     case 1:
-        pLocal4 = (Object_141459CC0_2*)DATATBLS_GetMonStatsTxtRecord(nLocal1, pArg2->n0C);
+        pLocal4 = (Object_141459CC0_2*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal1, pArg2->n0C));
         bcStrCopy(&pArg2->n11, (void*)128, &pLocal4->n02);
         break;
     case 2:

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 struct Object_14138FFF0;
@@ -54,11 +57,8 @@ struct Object_14138FFF0_8
     unsigned char n08;                  // 0x08
 };
 
-void* sub_00000001403A86A0(unsigned char, int);   // 0x00000001403A86A0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void sub_000000014114F330(void*, void*, UNIT*, int, unsigned short);   // 0x000000014114F330
-void* sub_0000000141199830(void*, void*, void*);   // 0x0000000141199830
+void* Object_1411999E0(void*, void*, void*);   // 0x0000000141199830
 bool sub_00000001412D3CD0(void*, void*);   // 0x00000001412D3CD0
 void* sub_00000001413845C0(void*);   // 0x00000001413845C0
 void* sub_00000001413E3740(void*, void*);   // 0x00000001413E3740
@@ -80,7 +80,7 @@ void sub_000000014138FFF0(Object_14138FFF0_1* pArg1, int nArg2, Object_14138FFF0
         {
             int nLocal7 = -1;
             unsigned short nLocal8 = 0;
-            Object_14138FFF0_6* pLocal9 = (Object_14138FFF0_6*)sub_00000001403A86A0(nLocal2, pArg5->n00);
+            Object_14138FFF0_6* pLocal9 = (Object_14138FFF0_6*)((void*)sub_00000001403A86A0(nLocal2, pArg5->n00));
             if (pLocal9)
             {
                 nLocal8 = (unsigned short)pLocal9->nDB;
@@ -92,7 +92,7 @@ void sub_000000014138FFF0(Object_14138FFF0_1* pArg1, int nArg2, Object_14138FFF0
             void* pLocal10 = pArg1->p00;
             Object_14138FFF0_7 tLocal12;
             void* pLocal11 = &tLocal12;
-            void* pLocal13 = sub_0000000141199830(pLocal11, &((Object_14138FFF0_8*)sub_00000001413845C0(&tLocal4))->n08, 0);
+            void* pLocal13 = Object_1411999E0(pLocal11, &((Object_14138FFF0_8*)sub_00000001413845C0(&tLocal4))->n08, 0);
             sub_000000014114F330(pLocal10, pLocal13, (UNIT*)pLocal1, nLocal7, nLocal8);
         }
     }

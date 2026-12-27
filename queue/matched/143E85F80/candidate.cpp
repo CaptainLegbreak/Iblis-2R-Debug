@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 enum class E8 : unsigned char {};
 struct D2ClientGlobalsStrc;
@@ -57,8 +60,6 @@ bool sub_000000014037A490(void*, void*);   // 0x000000014037A490
 void sub_0000000140386E50(void*);   // 0x0000000140386E50
 void* sub_00000001403888E0(void*);   // 0x00000001403888E0
 long long sub_000000014038F990(char*);   // 0x000000014038F990
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 bool sub_00000001404B6740(void*);   // 0x00000001404B6740
 void* sub_00000001404BA630();   // 0x00000001404BA630
@@ -70,6 +71,7 @@ void* sub_000000014107FCD0();   // 0x000000014107FCD0
 void* sub_00000001410A5710(void*, void*, UNIT*, unsigned char);   // 0x00000001410A5710
 bool sub_000000014158F9C0();   // 0x000000014158F9C0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143C18C30(void*);   // 0x0000000143C18C30
 void sub_0000000143C190A0(Object_143C190A0*, unsigned char);   // 0x0000000143C190A0
 void sub_0000000143C190E0(void*, int);   // 0x0000000143C190E0

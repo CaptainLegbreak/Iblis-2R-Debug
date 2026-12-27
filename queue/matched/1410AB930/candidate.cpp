@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_1410AB930;
 struct Object_1410AB930_1;
@@ -106,21 +109,25 @@ struct Object_1410AB930
 };
 
 int sub_0000000140367E00();   // 0x0000000140367E00
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void* sub_000000014051AD20(void*);   // 0x000000014051AD20
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_000000014051B590(void*);   // 0x000000014051B590
+// iblis: differs the pointer types here are ours, and the code is the same
 bool sub_00000001409AC8F0(void*);   // 0x00000001409AC8F0
 void* sub_0000000140B4C780(void*);   // 0x0000000140B4C780
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000140B4C9B0(void*);   // 0x0000000140B4C9B0
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_00000001410E99C0(void*, void*, void*);   // 0x00000001410E99C0
 void* sub_000000014110DFE0(void*, void*);   // 0x000000014110DFE0
 void* sub_000000014110F0C0(void*, void*);   // 0x000000014110F0C0
 void* sub_0000000141124940(void*);   // 0x0000000141124940
 void* sub_0000000141124B80(void*);   // 0x0000000141124B80
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000141128480(void*);   // 0x0000000141128480
 void* sub_0000000141128720(void*);   // 0x0000000141128720
+// iblis: differs the pointer types here are ours, and the code is the same
 
 // 0x00000001410AB930
 void sub_00000001410AB930(Object_1410AB930* pArg1)

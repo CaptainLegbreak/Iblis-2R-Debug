@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "Fog/NarrowCast.h"
 
 #define D2_CAPTURES(...) __VA_ARGS__
 // A check whose report gets members of the objects it speaks of, or values worked out from them.
@@ -60,9 +62,9 @@ extern char g_000000014B078C28[];   // 0x000000014B078C28
 void* Lock_143E5C680(void*, void*);   // 0x0000000140339D20
 void sub_000000014033A950(sub_000000014033A950_Object*);   // 0x000000014033A950
 void* c_str(void*);   // 0x000000014033DC20
-int sub_0000000140382210(void*);   // 0x0000000140382210
 int sub_000000014066A710(void*);   // 0x000000014066A710
 void* sub_000000014110FCC0(void*);   // 0x000000014110FCC0
+// iblis: differs the pointer types here are ours, and the code is the same
 bool sub_0000000141384130(void*);   // 0x0000000141384130
 void* sub_00000001413ADB10(void*);   // 0x00000001413ADB10
 bool sub_00000001431685B0(void*, void*);   // 0x00000001431685B0
@@ -74,6 +76,7 @@ void* sub_000000014317E2A0(void*);   // 0x000000014317E2A0
 bool sub_000000014317EB70(Object_14317EB70_1*, void*);   // 0x000000014317EB70
 void* sub_000000014317F260(void*);   // 0x000000014317F260
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the pointer types here are ours, and the code is the same
 
 struct Object_1414CBAE0;
 struct Object_143179CA0_1;
@@ -106,7 +109,7 @@ int sub_0000000143171850(Object_143171850* pArg1, void* pArg2)
     {
         if (!((Object_143171850_1*)&((Array_143179000*)g_000000014B078810)->sub_0000000143179000(nLocal4))->n00)
         {
-            nLocal3 = sub_0000000140382210((void*)nLocal4);
+            nLocal3 = sub_0000000140382210((unsigned long long)((void*)nLocal4));
             break;
         }
     }

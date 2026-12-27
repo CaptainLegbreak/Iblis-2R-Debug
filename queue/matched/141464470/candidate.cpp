@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Buffer;
 struct Object_141464470;
@@ -39,13 +42,12 @@ struct Buffer
 };
 
 void FreeBuffer(Buffer&);   // 0x0000000140335510
-void* sub_000000014033DC20(void*);   // 0x000000014033DC20
+void* c_str(void*);   // 0x000000014033DC20
 unsigned char sub_000000014036B020();   // 0x000000014036B020
-void* sub_000000014040F000(unsigned char, int);   // 0x000000014040F000
-void* sub_000000014040F100(unsigned char, int);   // 0x000000014040F100
 void* sub_000000014087B7D0(void*, int);   // 0x000000014087B7D0
 void* sub_0000000140F44550(unsigned short);   // 0x0000000140F44550
 bool sub_00000001414643C0(void*, void*);   // 0x00000001414643C0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000141467030(void*, void*);   // 0x0000000141467030
 bool sub_00000001414670D0(void*, void*);   // 0x00000001414670D0
 void* sub_0000000141467620(void*);   // 0x0000000141467620
@@ -89,7 +91,7 @@ bool sub_0000000141464470(Object_141464470* pArg1, Object_141464470_1* pArg2, vo
                 Buffer tLocal14;
                 sub_000000014087B7D0(&tLocal14, nLocal5);
                 Object_1439BA750* pLocal15;
-                if (pLocal13->n00 > 0 && (pLocal15 = (Object_1439BA750*)(&pArg1->n330), sub_00000001439BA750(pLocal15, sub_000000014033DC20(&tLocal14))))
+                if (pLocal13->n00 > 0 && (pLocal15 = (Object_1439BA750*)(&pArg1->n330), sub_00000001439BA750(pLocal15, c_str(&tLocal14))))
                     bLocal1 = true;
                 FreeBuffer(tLocal14);
             }
@@ -105,7 +107,7 @@ bool sub_0000000141464470(Object_141464470* pArg1, Object_141464470_1* pArg2, vo
                 {
                     int* pLocal20 = (int*)sub_0000000141467620(&pLocal18);
                     int* pLocal21 = pLocal20;
-                    void* pLocal22 = nLocal5 == 7 ? sub_0000000140F44550(((Object_141464470_3*)sub_000000014040F100(nLocal16, *pLocal21))->n22) : sub_0000000140F44550(((Object_141464470_4*)sub_000000014040F000(nLocal16, *pLocal21))->n24);
+                    void* pLocal22 = nLocal5 == 7 ? sub_0000000140F44550(((Object_141464470_3*)((void*)sub_000000014040F100(nLocal16, *pLocal21)))->n22) : sub_0000000140F44550(((Object_141464470_4*)((void*)sub_000000014040F000(nLocal16, *pLocal21)))->n24);
                     Object_1439BA750* pLocal23 = (Object_1439BA750*)(&pArg1->n330);
                     if (sub_00000001439BA750(pLocal23, pLocal22))
                     {

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Buffer;
 struct D2SkillsTxt;
@@ -44,14 +47,13 @@ struct D2SkillsTxt
 };
 
 void FreeBuffer(Buffer&);   // 0x0000000140335510
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* sub_000000014038E6C0(unsigned char, int);   // 0x000000014038E6C0
 void* String_000000014005D040(void*, void*);   // 0x00000001403B6390
 void sub_0000000140744860(Object_140744860*, Object_140744860_Arg2);   // 0x0000000140744860
-// iblis: differs the caller makes a copy of the object: it is passed by value
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001415B7850(Object_1415B7850*, int);   // 0x00000001415B7850
 void* sub_0000000143F837A0(void*, void*, void*);   // 0x0000000143F837A0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143F83560
 void sub_0000000143F83560(Object_143F83560* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5)

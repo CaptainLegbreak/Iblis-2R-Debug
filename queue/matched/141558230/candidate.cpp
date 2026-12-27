@@ -2,6 +2,7 @@
 // iblis: std:c++17
 #include "intrin.h"
 #include <xmmintrin.h>
+#include "D2Common/CmnRand.h"
 
 struct D2Record141374A40Strc;
 struct Object_1411AD8B0;
@@ -75,8 +76,6 @@ struct SharedRef_140679190
 };
 __m128 sub_000000014046D1B0(void*, void*);   // 0x000000014046D1B0
 __m128 sub_000000014046D2F0(void*);   // 0x000000014046D2F0
-// iblis: differs the types here are placeholders, and the code is the same
-void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014067B010(void*);   // 0x000000014067B010
 // iblis: differs the types here are placeholders, and the code is the same
@@ -214,7 +213,7 @@ void sub_0000000141558230(void* pArg1, int nArg2)
                 {
                     tLocal2.n00 = pLocal7->n00;
                     Object_141558230_9* pLocal36 = (Object_141558230_9*)sub_00000001414B6AD0(pLocal1, pLocal7->n00);
-                    float fLocal37 = (float)(unsigned int)sub_0000000140490FC0(&tLocal2, 0x8000, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Physics\\src\\D2PhysicsAnimationEvents.cpp", 91) / 32768.0f;
+                    float fLocal37 = (float)(unsigned int)((void*)sub_0000000140490FC0((D2SeedStrc*)(&tLocal2), 0x8000, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Physics\\src\\D2PhysicsAnimationEvents.cpp"), 91)) / 32768.0f;
                     float fLocal38 = fLocal34 + fLocal37;
                     pLocal36->f00 = fLocal38;
                 }

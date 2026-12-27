@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SettingStrc;
 struct Object_140388C40_1;
@@ -85,7 +88,6 @@ bool sub_0000000140336790();   // 0x0000000140336790
 int sub_0000000140367E00();   // 0x0000000140367E00
 int sub_0000000140369110();   // 0x0000000140369110
 void* sub_0000000140388C40(Object_140388C40_1*, Object_140388C40_2*);   // 0x0000000140388C40
-void sub_0000000140391BE0(UNIT*, Object_140391BE0*);   // 0x0000000140391BE0
 float sub_0000000140396180(Object_140396180*);   // 0x0000000140396180
 void* sub_000000014039C750(int, int);   // 0x000000014039C750
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
@@ -105,7 +107,6 @@ bool sub_00000001406427E0(Object_1406427E0*, void*);   // 0x00000001406427E0
 void DUNGEON_GetAdjacentRoomsListFromRoom(Object_14090BA80*, void**, int*);   // 0x000000014090BA80
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 int sub_00000001409F3980(UNIT*, unsigned int);   // 0x00000001409F3980
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
@@ -161,7 +162,7 @@ void sub_0000000143FC4110(Object_143FC4110* pArg1)
     void* pLocal5;
     DUNGEON_GetAdjacentRoomsListFromRoom((Object_14090BA80*)pLocal3, &pLocal5, &nLocal6);
     void* pLocal7;
-    sub_0000000140391BE0((UNIT*)pLocal2, (Object_140391BE0*)(&pLocal7));
+    sub_0000000140391BE0((UNIT*)pLocal2, (D2ScreenPosStrc*)((Object_140391BE0*)(&pLocal7)));
     void* pLocal8 = (void*)sub_000000014040F3F0((char*)sub_000000014107FCD0());
     void* pLocal9;
     sub_000000014113BD50(pLocal8, pLocal2, &pLocal9, 0);
@@ -206,7 +207,7 @@ void sub_0000000143FC4110(Object_143FC4110* pArg1)
             }
         }
         void* pLocal29;
-        sub_0000000140391BE0((UNIT*)pLocal15, (Object_140391BE0*)(&pLocal29));
+        sub_0000000140391BE0((UNIT*)pLocal15, (D2ScreenPosStrc*)((Object_140391BE0*)(&pLocal29)));
         pLocal14->p0C = pLocal29;
         void* pLocal30 = sub_0000000140388C40((Object_140388C40_1*)(&pLocal29), (Object_140388C40_2*)(&pLocal7));
         pLocal14->f08 = sub_0000000140396180((Object_140396180*)(&pLocal30));
@@ -268,7 +269,7 @@ void sub_0000000143FC4110(Object_143FC4110* pArg1)
                 continue;
             }
             void* pLocal42;
-            sub_0000000140391BE0((UNIT*)pLocal36, (Object_140391BE0*)(&pLocal42));
+            sub_0000000140391BE0((UNIT*)pLocal36, (D2ScreenPosStrc*)((Object_140391BE0*)(&pLocal42)));
             unsigned char nLocal43 = 1;
             int nLocal44 = UnitGetIdEx((UNIT*)pLocal36, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\showitems_controller.cpp", 307);
             Object_143FC4110_3 tLocal45;

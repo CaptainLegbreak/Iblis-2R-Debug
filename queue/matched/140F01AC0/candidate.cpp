@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct Object_140C9ED20;
@@ -104,10 +107,7 @@ struct Object_140F01AC0_14
     int _unk0x1C;
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
-void* sub_000000014070C680(unsigned char, int);   // 0x000000014070C680
 void sub_0000000140D87110(Object_140C9ED20*, UNIT*, void(*)(void*,void*,void*), void*);   // 0x0000000140D87110
 void* sub_0000000140DECED0(void*);   // 0x0000000140DECED0
 // iblis: differs the pointer types here are ours, and the code is the same
@@ -153,7 +153,7 @@ void sub_0000000140F01AC0(D2GameStrc* pArg1, void* pArg2, void* pArg3, void* pAr
             {
                 continue;
             }
-            D2StatesTxt* pLocal10 = (D2StatesTxt*)sub_000000014070C680(pArg1->gameVersion, pLocal9->nA0);
+            D2StatesTxt* pLocal10 = (D2StatesTxt*)((void*)sub_000000014070C680(pArg1->gameVersion, pLocal9->nA0));
             if (!pLocal10)
             {
                 continue;
@@ -192,7 +192,7 @@ void sub_0000000140F01AC0(D2GameStrc* pArg1, void* pArg2, void* pArg3, void* pAr
         int nLocal14 = 0;
         for (; nLocal14 < DataTablesGetNumStates(pArg1->gameVersion); ++nLocal14)
         {
-            D2StatesTxt* pLocal15 = (D2StatesTxt*)sub_000000014070C680(pArg1->gameVersion, nLocal14);
+            D2StatesTxt* pLocal15 = (D2StatesTxt*)((void*)sub_000000014070C680(pArg1->gameVersion, nLocal14));
             if (!pLocal15 || !pLocal15->n1E)
             {
                 continue;

@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -73,13 +75,11 @@ int sub_000000014036B170();   // 0x000000014036B170
 void* sub_000000014036B600(void*, int);   // 0x000000014036B600
 void* sub_000000014039B4A0(Object_14039B4A0_1*, void*);   // 0x000000014039B4A0
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 int sub_0000000140488EF0(unsigned int);   // 0x0000000140488EF0
-bool sub_0000000140561820(void*);   // 0x0000000140561820
-void* sub_00000001405628F0(void*);   // 0x00000001405628F0
+bool has_value(void*);   // 0x0000000140561820
+void* value(void*);   // 0x00000001405628F0
 int RoomGetLevelID(void*);   // 0x000000014090C630
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int UNITS_GetDefense(void*);   // 0x00000001409FCBF0
 int DATATBLS_CalculateMonsterStatsByLevel(unsigned char, int, int, int, int, int, Object_140A8D820_1*, int);   // 0x0000000140A8D820
@@ -104,7 +104,7 @@ int sub_0000000143FBE830()
     D2_ASSERT_TEXT(nLocal9 < 3, "nDifficultyLevel < (3)");
     unsigned char nLocal10 = UnitGetGameVersion((UNIT const*)pLocal2);
     short nLocal11 = (short)sub_0000000140488EF0(nLocal1);
-    Object_143FBE830_5* pLocal12 = (Object_143FBE830_5*)sub_00000001403A85A0(nLocal10, nLocal11);
+    Object_143FBE830_5* pLocal12 = (Object_143FBE830_5*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal10, nLocal11));
     if (!pLocal12)
     {
         return 0;
@@ -116,9 +116,9 @@ int sub_0000000143FBE830()
         int nLocal15 = RoomGetLevelID(pLocal14);
         Object_143FBE830_6 tLocal16;
         sub_000000014036B600(&tLocal16, nLocal15);
-        if (sub_0000000140561820(&tLocal16))
+        if (has_value(&tLocal16))
         {
-            nLocal13 = ((Object_143FBE830_7*)sub_00000001405628F0(&tLocal16))->n00 > nLocal13 ? ((Object_143FBE830_7*)sub_00000001405628F0(&tLocal16))->n00 : nLocal13;
+            nLocal13 = ((Object_143FBE830_7*)value(&tLocal16))->n00 > nLocal13 ? ((Object_143FBE830_7*)value(&tLocal16))->n00 : nLocal13;
         }
         ((Value*)(&tLocal16))->Value::~Value();
     }

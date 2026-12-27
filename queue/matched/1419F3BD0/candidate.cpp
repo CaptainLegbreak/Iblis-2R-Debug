@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "Fog/NarrowCast.h"
 
 // A check whose report gets a message and the variables it speaks of.
 #define BC_ASSERT_WITH(expr, text, message, report, ...) \
@@ -38,7 +40,6 @@ struct Object_1419F3BD0_2
     unsigned char n00;                  // 0x00
 };
 
-int sub_0000000140382210(void*);   // 0x0000000140382210
 bool sub_0000000140546570(D2AssertSite*, const void*);   // 0x0000000140546570
 // iblis: differs the variables are handed on by their address
 void DebugTrace(char const*, ...);   // 0x0000000141962F20
@@ -60,7 +61,7 @@ void BitBufferPushInt(Object_1419F3BD0* pArg1, int nArg2, unsigned long long nAr
     if ((unsigned long long)((long long)((void**)pArg1->p18 + (pArg1->n10)) + nArg3) > pArg1->n08)
     {
         pArg1->n20 = 1;
-        pArg1->n10 = (long long)sub_0000000140382210((void*)(pArg1->n08 / 8));
+        pArg1->n10 = (long long)sub_0000000140382210((unsigned long long)((void*)(pArg1->n08 / 8)));
         pArg1->p18 = 0;
         return;
     }

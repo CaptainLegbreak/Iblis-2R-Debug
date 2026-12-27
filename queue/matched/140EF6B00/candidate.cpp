@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -50,10 +54,6 @@ struct Object_140C9ED20
     int n170;                               // 0x170
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 int sub_00000001409A26A0(UNIT*, UNIT*);   // 0x00000001409A26A0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
@@ -179,7 +179,7 @@ void sub_0000000140EF6B00(Object_140C9ED20* pArg1, UNIT* pArg2, D2AiTickStrc* pA
             sub_0000000140CC9980((D2GameStrc*)pArg1, pArg2, 15);
         return;
     }
-    if (sub_0000000140491090(UNITS_GetSeed(pArg2), 100) < pLocal1->an96[(unsigned long long)(unsigned int)nLocal3])
+    if (sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 100) < pLocal1->an96[(unsigned long long)(unsigned int)nLocal3])
     {
         sub_0000000140CC8570((D2GameStrc*)pArg1, pArg2, 10);
         return;

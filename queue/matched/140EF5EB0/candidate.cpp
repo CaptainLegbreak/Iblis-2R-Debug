@@ -1,6 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 
+#include "D2Common/CmnRand.h"
+
 struct D2SeedStrc;
 struct Object_1409D5AE0;
 struct D2AiTickStrc;
@@ -34,7 +36,6 @@ struct Object_140EF5EB0_3
     unsigned short aBA[1];
 };
 
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
 int SKILLS_GetClassIdFromSkillId(unsigned char, int);   // 0x00000001409D7680
 int SKILLS_GetShiftedManaCosts(unsigned char, int, int);   // 0x00000001409D8850
@@ -55,7 +56,7 @@ int AITHINK_ShadowWarriorCheckUseSkill(D2GameStrc* pArg1, void* pArg2, void* pAr
     {
         return 0;
     }
-    if (!sub_0000000140EF5BC0((D2GameStrc*)pArg1, pArg3, pArg2, nArg5, (D2AiTickStrc*)pArg7))
+    if (!sub_0000000140EF5BC0(pArg1, pArg3, pArg2, nArg5, pArg7))
     {
         return 0;
     }

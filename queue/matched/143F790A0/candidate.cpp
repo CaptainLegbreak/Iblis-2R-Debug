@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Buffer;
 struct Object_140384160;
@@ -55,12 +58,9 @@ struct sub_00000001403C03E0_Pair
 };
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* from_c_str(Object_140384160*, void*);   // 0x0000000140384160
-void* sub_000000014038E4C0(unsigned char, int);   // 0x000000014038E4C0
 void* sub_000000014050BF60(UNIT*);   // 0x000000014050BF60
 void* sub_00000001406994F0(void*, void*);   // 0x00000001406994F0
 int STATLIST_GetUnitBaseStat(UNIT*, int, unsigned short);   // 0x0000000140912920
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* StrGetStringByKey(Object_140384160);   // 0x0000000140F44630
 // iblis: differs an object is passed by value
 int sub_0000000140F7B5A0(void*, void*, int, void*);   // 0x0000000140F7B5A0
@@ -76,7 +76,7 @@ void sub_0000000143F790A0(void* pArg1, void* pArg2)
     from_c_str((Object_140384160*)(&tLocal3), sub_000000014050BF60((UNIT*)pArg2));
     sub_00000001415D8460((Object_1415D8460_1*)pLocal2, &tLocal3);
     int nLocal4 = STATLIST_GetUnitBaseStat((UNIT*)pArg2, 12, 0);
-    Object_143F790A0_1* pLocal5 = (Object_143F790A0_1*)sub_000000014038E4C0(nLocal1, UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\CharacterStatsPanel.cpp", 279));
+    Object_143F790A0_1* pLocal5 = (Object_143F790A0_1*)((void*)sub_000000014038E4C0(nLocal1, UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\CharacterStatsPanel.cpp", 279)));
     void* pLocal6 = sub_00000001406994F0(pArg1, (void*)"FullClassInfo");
     if (pLocal6)
     {

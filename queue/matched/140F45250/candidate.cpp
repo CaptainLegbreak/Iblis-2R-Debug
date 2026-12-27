@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "Fog/NarrowCast.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -23,7 +25,6 @@ extern unsigned char g_00000001499EFD16;   // 0x00000001499EFD16
 extern unsigned char g_00000001499EFD17;   // 0x00000001499EFD17
 extern unsigned char g_00000001499EFD18;   // 0x00000001499EFD18
 extern unsigned char g_00000001499EFD19;   // 0x00000001499EFD19
-int sub_0000000140382210(void*);   // 0x0000000140382210
 void* sub_00000001404AA3B0(int*, int*);   // 0x00000001404AA3B0
 void* sub_0000000140618580(Object_140618580*, Object_140618580_1*);   // 0x0000000140618580
 void sub_0000000140F47B60(void*, void*);   // 0x0000000140F47B60
@@ -40,7 +41,7 @@ void* sub_0000000140F45250(void* pArg1, void* pArg2, int nArg3, int nArg4)
     D2_ASSERT_TEXT(nArg3 > 2, "nMaxLength > 2");
     unsigned char aLocal4[64];
     sub_0000000140F47B60(aLocal4, &pArg2);
-    int nLocal5 = sub_0000000140382210((void*)strlen((const char*)aLocal4));
+    int nLocal5 = sub_0000000140382210((unsigned long long)((void*)strlen((const char*)aLocal4)));
     if (nLocal5)
     {
         int nLocal6 = 0;

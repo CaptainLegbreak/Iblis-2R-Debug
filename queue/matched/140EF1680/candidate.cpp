@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -62,23 +66,21 @@ struct Object_140EF1680
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;                 // 0x106
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
-int sub_00000001409D5EB0(void*);   // 0x00000001409D5EB0
+int SKILLS_GetSkillMode(void*);   // 0x00000001409D5EB0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_0000000140ADD550(unsigned char, ROOM*, int);   // 0x0000000140ADD550
-int sub_0000000140ADECE0(unsigned char, short);   // 0x0000000140ADECE0
 void* sub_0000000140BF45A0(Object_140BF45A0_3*, void*, UNIT*, int, int);   // 0x0000000140BF45A0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140CC7D20(D2GameStrc*, UNIT*, unsigned char, int, void*, int, int, unsigned char);   // 0x0000000140CC7D20
 int sub_0000000140CC8320(D2GameStrc*, UNIT*, UNIT*);   // 0x0000000140CC8320
 int sub_0000000140CC8570(D2GameStrc*, UNIT*, unsigned char);   // 0x0000000140CC8570
@@ -86,11 +88,13 @@ int sub_0000000140CC88D0(void*, UNIT*, UNIT*, unsigned char, int);   // 0x000000
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 int sub_0000000140CC9C80(void*, int, int, int);   // 0x0000000140CC9C80
 int sub_0000000140E0BDA0(void*, void*);   // 0x0000000140E0BDA0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140E8E9D0(void*, void*, void*, void*, int);   // 0x0000000140E8E9D0
 int sub_0000000140E90660(void*);   // 0x0000000140E90660
 int AiHasSkill(UNIT*, int);   // 0x0000000140E906A0
 int sub_0000000140EB2C20(unsigned char, int, ROOM*, int, int, int);   // 0x0000000140EB2C20
 int sub_0000000140ED62B0(Object_140ED62B0*, UNIT*, UNIT*, Object_140ED62B0_1*);   // 0x0000000140ED62B0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140EF1680
 void sub_0000000140EF1680(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF1680* pArg3)
@@ -103,14 +107,14 @@ void sub_0000000140EF1680(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF1680* pArg
     int nLocal6 = pArg3->n20;
     Object_1409D5AE0* pLocal7 = nullptr;
     sub_0000000140E0BDA0(pArg1, pArg2);
-    if (StatsGetState(pArg2, 12))
-        STATES_ToggleState(pArg2, 12, 0);
+    if (StatsGetState_1409D1C80(pArg2, 12))
+        SKILLS_GetPassiveState(pArg2, 12, 0);
     if (!pLocal1)
     {
         pLocal7 = (Object_1409D5AE0*)sub_00000001409D4A80(pArg2, pLocal2->an1C4[0], 0);
         if (pLocal7 && sub_0000000140E90660(pArg2))
         {
-            int nLocal8 = sub_00000001409D5EB0(pLocal7);
+            int nLocal8 = SKILLS_GetSkillMode(pLocal7);
             int nLocal9 = sub_00000001409D54B0(pLocal7, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink4.cpp", 0x1617);
             int nLocal10 = pLocal2->an96[(unsigned long long)(unsigned int)nLocal3];
             sub_0000000140CC9C80(pArg2, nLocal10, nLocal9, nLocal8);
@@ -120,20 +124,20 @@ void sub_0000000140EF1680(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF1680* pArg
         return;
     }
     pLocal7 = (Object_1409D5AE0*)sub_00000001409D4A80(pArg2, pLocal2->an1C4[0], 0);
-    if (pLocal7 && nLocal5 != 0 && sub_0000000140491090(pLocal4, 100) < pLocal2->an90[(unsigned long long)(unsigned int)nLocal3])
+    if (pLocal7 && nLocal5 != 0 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal2->an90[(unsigned long long)(unsigned int)nLocal3])
     {
-        int nLocal11 = sub_00000001409D5EB0(pLocal7);
+        int nLocal11 = SKILLS_GetSkillMode(pLocal7);
         int nLocal12 = sub_00000001409D54B0(pLocal7, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink4.cpp", 0x1624);
         int nLocal13 = pLocal2->an96[(unsigned long long)(unsigned int)nLocal3];
         sub_0000000140CC9C80(pArg2, nLocal13, nLocal12, nLocal11);
         return;
     }
-    if (nLocal6 < pLocal2->anA8[(unsigned long long)(unsigned int)nLocal3] && sub_0000000140491090(pLocal4, 100) < 40 && sub_0000000140CC88D0(pArg1, pArg2, pLocal1, 5, 1))
+    if (nLocal6 < pLocal2->anA8[(unsigned long long)(unsigned int)nLocal3] && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < 40 && sub_0000000140CC88D0(pArg1, pArg2, pLocal1, 5, 1))
         return;
     if (pLocal2->an1C4[2] > 0)
     {
         pLocal7 = (Object_1409D5AE0*)sub_00000001409D4A80(pArg2, pLocal2->an1C4[2], 0);
-        if (pLocal7 && sub_0000000140491090(pLocal4, 100) < pLocal2->an9C[(unsigned long long)(unsigned int)nLocal3])
+        if (pLocal7 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal2->an9C[(unsigned long long)(unsigned int)nLocal3])
         {
             int nLocal14 = SkillsGetLevel(pArg2, pLocal7, 1, 0);
             int nLocal15 = pLocal2->an1C4[2];
@@ -145,13 +149,13 @@ void sub_0000000140EF1680(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF1680* pArg
     if (pLocal2->an1C4[3] > 0)
     {
         pLocal7 = (Object_1409D5AE0*)sub_00000001409D4A80(pArg2, pLocal2->an1C4[3], 0);
-        if (pLocal7 && sub_0000000140491090(pLocal4, 100) < 60 && nLocal6 < 14)
+        if (pLocal7 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < 60 && nLocal6 < 14)
         {
             sub_0000000140CC7D20(pArg1, pArg2, pLocal2->an1D4[3], pLocal2->an1C4[3], pLocal1, 0, 0, 0);
             return;
         }
     }
-    if (pLocal2->an1C4[1] > 0 && sub_0000000140491090(pLocal4, 100) < pLocal2->anA2[(unsigned long long)(unsigned int)nLocal3] && AiHasSkill(pArg2, pLocal2->an1C4[1]))
+    if (pLocal2->an1C4[1] > 0 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal2->anA2[(unsigned long long)(unsigned int)nLocal3] && AiHasSkill(pArg2, pLocal2->an1C4[1]))
     {
         Object_140EF1680_2 tLocal17;
         tLocal17.p00 = nullptr;
@@ -174,11 +178,11 @@ void sub_0000000140EF1680(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF1680* pArg
             int nLocal21;
             int nLocal22;
             unsigned char nLocal23;
-            if (pLocal2->an1C4[4] > 0 && (nLocal22 = UnitGetGameY(pArg2), (nLocal21 = UnitGetGameX(pArg2), (pLocal19 = UnitGetRoom(pArg2), (nLocal20 = sub_0000000140ADECE0(pArg1->nDataSet, 528), (nLocal23 = pArg1->nDataSet, sub_0000000140EB2C20(nLocal23, nLocal20, pLocal19, nLocal21, nLocal22, 0)))))))
+            if (pLocal2->an1C4[4] > 0 && (nLocal22 = UnitGetGameY(pArg2), (nLocal21 = UnitGetGameX(pArg2), (pLocal19 = UnitGetRoom(pArg2), (nLocal20 = sub_0000000140ADECE0(pArg1->gameVersion, 528), (nLocal23 = pArg1->gameVersion, sub_0000000140EB2C20(nLocal23, nLocal20, pLocal19, nLocal21, nLocal22, 0)))))))
             {
-                int nLocal24 = sub_0000000140ADECE0(pArg1->nDataSet, 453);
+                int nLocal24 = sub_0000000140ADECE0(pArg1->gameVersion, 453);
                 ROOM* pLocal25 = UnitGetRoom(pArg2);
-                unsigned char nLocal26 = pArg1->nDataSet;
+                unsigned char nLocal26 = pArg1->gameVersion;
                 int nLocal27 = sub_0000000140ADD550(nLocal26, pLocal25, nLocal24);
                 pArg3->p00->n80 = nLocal27;
                 sub_0000000140CC7D20(pArg1, pArg2, pLocal2->an1D4[4], pLocal2->an1C4[4], pLocal1, 0, 0, 0);
@@ -200,7 +204,7 @@ void sub_0000000140EF1680(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF1680* pArg
             return;
         }
     }
-    if (sub_0000000140491090(pLocal4, 100) < 60)
+    if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < 60)
         sub_0000000140CC8320(pArg1, pArg2, pLocal1);
     sub_0000000140CC9980(pArg1, pArg2, 5);
 }

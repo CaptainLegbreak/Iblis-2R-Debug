@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 bool sub_000000014037A990(D2AssertSite*, const char*, ...);   // 0x000000014037A990
 #define D2_ASSERT_MESSAGE(expr, message) \
@@ -14,13 +16,12 @@ struct D2MonStatsTxt
     short n36;                              // 0x36
 };
 
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 void* sub_0000000140F44550(unsigned short);   // 0x0000000140F44550
 
 // 0x0000000143F84A40
 void* sub_0000000143F84A40(void* pArg1, unsigned char nArg2, int nArg3)
 {
-    D2MonStatsTxt* ptMonster = (D2MonStatsTxt*)sub_00000001403A85A0(nArg2, nArg3);
+    D2MonStatsTxt* ptMonster = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nArg2, nArg3));
 #line 743 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HirelingInventoryPanel.cpp"
     D2_ASSERT_MESSAGE(ptMonster, "No monster stats for hireable!");
     if (ptMonster)

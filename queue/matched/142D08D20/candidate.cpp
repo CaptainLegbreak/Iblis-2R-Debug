@@ -1,6 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Assert.h"
+#include "Fog/NarrowCast.h"
 
 // A check whose report gets a message and the variables it speaks of.
 #define BC_ASSERT_WITH(expr, text, message, report, ...) \
@@ -386,7 +387,6 @@ void sub_000000014033A950(sub_000000014033A950_Object*);   // 0x000000014033A950
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void* c_str(void*);   // 0x000000014033DC20
 void FreeBuffer(Buffer&);   // 0x0000000140366EE0
-int sub_0000000140382210(void*);   // 0x0000000140382210
 void sub_0000000140386E50(void*);   // 0x0000000140386E50
 void* sub_00000001403888E0(void*);   // 0x00000001403888E0
 void* sub_000000014038F960();   // 0x000000014038F960
@@ -394,6 +394,7 @@ bool sub_0000000140423E50(D2AssertSite*, const char*, void* const&);   // 0x0000
 // iblis: differs the variables are handed on by their address
 void ReleaseBuffer(Buffer&);   // 0x0000000140427010
 void* sub_00000001404B6580(void*, void*);   // 0x00000001404B6580
+// iblis: differs the pointer types here are ours, and the code is the same
 bool sub_00000001405338E0(Object_1405338E0*);   // 0x00000001405338E0
 bool sub_0000000140A28D60(D2AssertSite*, const char*, void* const&);   // 0x0000000140A28D60
 // iblis: differs the variables are handed on by their address
@@ -401,6 +402,7 @@ void* sub_0000000140B45650(void*, void*);   // 0x0000000140B45650
 void* MoveFrom(void*, void*);   // 0x0000000140FA5040
 bool sub_000000014106B240(void*);   // 0x000000014106B240
 void* sub_000000014106B4B0(void*);   // 0x000000014106B4B0
+// iblis: differs the pointer types here are ours, and the code is the same
 bool sub_000000014106F570(Object_14106F570*);   // 0x000000014106F570
 int sub_0000000141094AE0(void*);   // 0x0000000141094AE0
 void* sub_0000000141096820(void*, void*, void*);   // 0x0000000141096820
@@ -447,6 +449,7 @@ int sub_000000014376F3C0(void*, Object_14376F3C0*, int);   // 0x000000014376F3C0
 int sub_00000001437763E0(unsigned char*, unsigned char*);   // 0x00000001437763E0
 char const* bcStrStr(void*, void*);   // 0x00000001437767A0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the pointer types here are ours, and the code is the same
 
 namespace BiomeSystem { void OnUpdateBiome(void* pArg1, int nArg2); }
 // 0x0000000142D08D20
@@ -555,7 +558,7 @@ void BiomeSystem::OnUpdateBiome(void* pArg1, int nArg2)
                 String_143E5C680(&tLocal34, pLocal14, (unsigned long long)Allocator_143E5C680(&nLocal35));
                 int nLocal36 = sub_000000014376F3C0(&tLocal34, 0, 10);
                 sub_0000000140335510_FreeBuffer(*(Buffer*)(&tLocal34));
-                while (sub_0000000140382210(sub_0000000142D4A300(&pLocal29->n460)) <= nLocal36)
+                while (sub_0000000140382210((unsigned long long)(sub_0000000142D4A300(&pLocal29->n460))) <= nLocal36)
                 {
                     sub_0000000142D278D0(&pLocal29->n460);
                 }

@@ -1,6 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Assert.h"
+#include "Fog/NarrowCast.h"
 
 struct VerifySite { const char* szFile; int nLine; const char* szMessage; const char* szTitle; const char* szExpression; unsigned char nKind; };
 // A check whose report gets a message and the variables it speaks of.
@@ -117,7 +118,6 @@ struct Object_1419D6EA0_13
     unsigned char n100;                 // 0x100
 };
 
-int sub_0000000140382210(void*);   // 0x0000000140382210
 void sub_0000000141969E50(void*, ...);   // 0x0000000141969E50
 int sub_00000001419D8BC0(Object_1419D8BC0*, unsigned int, int);   // 0x00000001419D8BC0
 int sub_00000001419D9080(Object_1419D9080*, unsigned int);   // 0x00000001419D9080
@@ -612,7 +612,7 @@ void sub_00000001419D6EA0(void* pArg1, void* ptExcelData, void* ptMem, unsigned 
                     ((Object_1419D6EA0_13*)nLocal29)->n00 = 0;
                     if (pLocal6->p18)
                     {
-                        ((void (*)(unsigned char, void*, void*, int, int, int, int))pLocal6->p18)(nArg6, &tLocal30, (void*)nLocal10, sub_0000000140382210((void*)pLocal6->n10), pLocal6->n0C, nLocal9, nLocal5);
+                        ((void (*)(unsigned char, void*, void*, int, int, int, int))pLocal6->p18)(nArg6, &tLocal30, (void*)nLocal10, sub_0000000140382210((unsigned long long)((void*)pLocal6->n10)), pLocal6->n0C, nLocal9, nLocal5);
                     }
                     break;
                 }
@@ -709,7 +709,7 @@ void sub_00000001419D6EA0(void* pArg1, void* ptExcelData, void* ptMem, unsigned 
                 if (pLocal6->p18)
                 {
                     nLocal10 = (unsigned long long)ptMem;
-                    ((void (*)(unsigned char, int, void*, int, int, int, int))pLocal6->p18)(nArg6, 0, (void*)nLocal10, sub_0000000140382210((void*)pLocal6->n10), pLocal6->n0C, nLocal9, nLocal5);
+                    ((void (*)(unsigned char, int, void*, int, int, int, int))pLocal6->p18)(nArg6, 0, (void*)nLocal10, sub_0000000140382210((unsigned long long)((void*)pLocal6->n10)), pLocal6->n0C, nLocal9, nLocal5);
                 }
                 break;
             }

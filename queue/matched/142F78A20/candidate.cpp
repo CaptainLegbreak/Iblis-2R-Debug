@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "Fog/NarrowCast.h"
 
 struct Object_14046CED0;
 struct Object_14046CED0_1;
@@ -50,7 +53,6 @@ float ZoneScoped(void*, void*, unsigned char);   // 0x000000014033A3B0
 // iblis: differs the types here are placeholders, and the code is the same
 }
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
-int sub_0000000140382210(void*);   // 0x0000000140382210
 void* sub_000000014046CED0(Object_14046CED0*, Object_14046CED0_1*, float);   // 0x000000014046CED0
 bool bcIsZeroSafe(float);   // 0x0000000140732870
 void* sub_000000014106B7E0(void*, void*, void*);   // 0x000000014106B7E0
@@ -80,7 +82,7 @@ void* sub_0000000142F78A20(void* pArg1, void* pArg2, void* pArg3, void* pArg4)
     if (bcIsZeroSafe(fLocal3))
     {
         int nLocal4 = 0;
-        for (; nLocal4 < sub_0000000140382210(sub_0000000142FA2C80(pArg2)); ++nLocal4)
+        for (; nLocal4 < sub_0000000140382210((unsigned long long)(sub_0000000142FA2C80(pArg2))); ++nLocal4)
         {
             Object_142F78A20_3 tLocal5;
             Object_142F78A20_1 tLocal6;

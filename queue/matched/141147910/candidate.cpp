@@ -3,6 +3,7 @@
 #include "D2Assert.h"
 #include "intrin.h"
 #include <xmmintrin.h>
+#include "D2Common/CmnRand.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -311,8 +312,6 @@ void* sub_0000000140387B90(LootFilterString*, void*);   // 0x0000000140387B90
 int sub_0000000140391EC0(UNIT*);   // 0x0000000140391EC0
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 float bcAbs(float);   // 0x000000014041B140
-void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
-// iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
 void* sub_000000014054A2F0(UNIT*, int*);   // 0x000000014054A2F0
 void* sub_0000000140672C60(void*, int);   // 0x0000000140672C60
 bool sub_000000014067AF70(void*);   // 0x000000014067AF70
@@ -520,7 +519,7 @@ void sub_0000000141147910(void* pArg1, void* pArg2, Object_141147910_12* unit, v
         if (sub_0000000141421680(unit, *(int*)&nArg5, nArg6) && sub_00000001413AD830((Object_1413AD830*)pLocal16) == -1)
         {
             int nLocal21 = 16;
-            unsigned int nLocal22 = (unsigned int)(long long)sub_0000000140490FC0(UNITS_GetSeed((UNIT*)unit), 16, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Prism\\src\\Translation\\unit_translation.cpp", 0x1210);
+            unsigned int nLocal22 = (unsigned int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(UNITS_GetSeed((UNIT*)unit)), 16, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Prism\\src\\Translation\\unit_translation.cpp"), 0x1210));
             fLocal20 = (float)nLocal22 / 16.0f;
         }
         else

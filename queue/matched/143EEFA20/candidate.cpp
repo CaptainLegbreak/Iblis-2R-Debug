@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2ClientGlobalsStrc;
 struct Object_1416872D0;
@@ -59,7 +62,6 @@ struct Interface_143EEFA20
 };
 
 D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
-void* sub_000000014040F000(unsigned char, int);   // 0x000000014040F000
 int sub_00000001416872D0(Object_1416872D0*, int, unsigned char, int);   // 0x00000001416872D0
 void* sub_0000000143EED5B0(void*, void*);   // 0x0000000143EED5B0
 void* sub_0000000143EEF8E0(void*);   // 0x0000000143EEF8E0
@@ -70,7 +72,7 @@ void* sub_0000000143F9B9D0(void*);   // 0x0000000143F9B9D0
 void sub_0000000143EEFA20(Object_143EEFA20_2* pArg1, unsigned char nArg2, int nArg3)
 {
     unsigned char nLocal1 = ((Object_143EEFA20*)GetGlobalInitParams())->n9CF;
-    Object_143EEFA20_1* pLocal2 = (Object_143EEFA20_1*)sub_000000014040F000(nLocal1, nArg3);
+    Object_143EEFA20_1* pLocal2 = (Object_143EEFA20_1*)((void*)sub_000000014040F000(nLocal1, nArg3));
     int nLocal3 = pLocal2->n30;
     void* pLocal4 = &pArg1->n200;
     sub_0000000143F9B600((Object_143F9B600*)pLocal4, *(unsigned char*)((char*)&nLocal3 + 0));

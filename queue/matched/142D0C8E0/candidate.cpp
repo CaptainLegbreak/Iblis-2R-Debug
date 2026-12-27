@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include <xmmintrin.h>
+#include "Fog/NarrowCast.h"
 
 struct Object_142D0C8E0;
 struct Object_142D0C8E0_1;
@@ -69,7 +71,6 @@ struct Object_142D0C8E0_5
 };
 
 extern char g_0000000149A61280[];   // 0x0000000149A61280
-int sub_0000000140382210(void*);   // 0x0000000140382210
 int sub_0000000142D0C7D0(void*, int);   // 0x0000000142D0C7D0
 void* sub_0000000142D3C330(void*, void*);   // 0x0000000142D3C330
 void* sub_0000000142D4A320(void*);   // 0x0000000142D4A320
@@ -80,7 +81,7 @@ bool sub_0000000142D0C8E0(Object_142D0C8E0_1* pArg1, Object_142D0C8E0_2* pArg2, 
     pArg3->n00 = sub_0000000142D0C7D0(&pArg1->n740, 1);
     pArg3->n04 = sub_0000000142D0C7D0(&pArg1->n740, 2);
     pArg3->n08 = sub_0000000142D0C7D0(&pArg1->n740, 4);
-    pArg2->n290 = sub_0000000140382210(sub_0000000142D4A320(&pArg1->n740));
+    pArg2->n290 = sub_0000000140382210((unsigned long long)(sub_0000000142D4A320(&pArg1->n740)));
     pArg2->f294 = pArg1->f2E0;
     *(Object_142D0C8E0_3*)&pArg2->p280 = *(Object_142D0C8E0_3*)&pArg1->p2E4;
     pArg2->n288 = pArg1->n2EC;

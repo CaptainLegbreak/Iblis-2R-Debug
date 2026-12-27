@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct UNIT;
 struct Object_1409F7650_1;
@@ -34,8 +37,6 @@ struct Object_140F3EC10_3
 };
 
 extern char g_00000001499EF330[];   // 0x00000001499EF330
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 void UNITS_GetCoords(UNIT*, Object_1409F7650_1*);   // 0x00000001409F7650
 // iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
@@ -63,7 +64,7 @@ bool sub_0000000140F3EC10(void* pArg1, Object_140F3EC10* pArg2)
         if (pLocal2)
         {
             void* pLocal3 = QUESTS_GetGlobalSeed((D2GameStrc*)pArg1);
-            int nLocal4 = sub_0000000140491090(pLocal3, 2);
+            int nLocal4 = sub_0000000140491090((D2SeedStrc*)pLocal3, 2);
             void* pLocal5 = UnitGetRoom((UNIT*)pLocal2);
             void* pLocal6;
             UNITS_GetCoords((UNIT*)pLocal2, (Object_1409F7650_1*)(&pLocal6));

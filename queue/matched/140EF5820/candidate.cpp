@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct D2SkillsTxt;
@@ -35,7 +37,6 @@ struct D2SkillsTxt
     int a190[1];                        // 0x190
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int UnitIsInTown(void*);   // 0x0000000140391EC0
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
@@ -79,7 +80,7 @@ int sub_0000000140EF5820(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF5820_1* pAr
         }
         int nLocal5 = SkillsGetLevel(pArg2, pLocal4, 1, 0);
         Object_140EF5820* pLocal6 = pArg3->p00;
-        pLocal6->n48 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, ptSkill->a190[3], nLocal3, nLocal5);
+        pLocal6->n48 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, ptSkill->a190[3], nLocal3, nLocal5);
     }
     if (pLocal2->n48 <= 0)
     {

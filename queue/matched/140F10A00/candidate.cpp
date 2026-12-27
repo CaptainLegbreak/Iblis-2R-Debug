@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct D2QuestDataStrc;
@@ -55,8 +58,6 @@ struct Object_140F10A00_3
 
 extern unsigned char g_0000000145D7AF63;   // 0x0000000145D7AF63
 // iblis: differs the types here are placeholders, and the code is the same
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 bool sub_00000001403EB5F0(void*, void*);   // 0x00000001403EB5F0
 // iblis: differs the types here are placeholders, and the code is the same
 void DUNGEON_GetAdjacentRoomsListFromRoom(Object_14090BA80*, void**, int*);   // 0x000000014090BA80
@@ -64,9 +65,7 @@ void DUNGEON_ToggleHasPortalFlag(ROOM*, int);   // 0x000000014090DBA0
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 int sub_00000001409A5180(void**, int, int);   // 0x00000001409A5180
 void sub_00000001409A5220(void**, int, int);   // 0x00000001409A5220
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
 // iblis: differs the object is seen here through a placeholder type of this unit

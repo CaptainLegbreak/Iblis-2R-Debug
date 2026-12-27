@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -39,8 +42,6 @@ struct D2GameStrc
     int nFrame;                         // 0x170
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014090CBB0(ROOM*, int, int);   // 0x000000014090CBB0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
@@ -76,7 +77,7 @@ void sub_0000000140EF2E00(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF2E00* pArg
     if (pArg3->p00->n4C == 0)
     {
         int nLocal7 = pLocal3->an9C[(unsigned long long)(unsigned int)nLocal5];
-        nLocal7 += sub_0000000140491090(pLocal6, nLocal7);
+        nLocal7 += sub_0000000140491090((D2SeedStrc*)pLocal6, nLocal7);
         nLocal7 *= 25;
         pArg3->p00->n4C = pArg1->nFrame + nLocal7;
     }
@@ -89,7 +90,7 @@ void sub_0000000140EF2E00(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF2E00* pArg
         sub_000000014090CBB0(pLocal10, nLocal9, nLocal8);
         UNITS_FreeCollisionPath(pArg2);
         UNITROOM_RemoveUnitFromRoom((D2UnitStrc*)pArg2);
-        sub_0000000140C98F80((D2GameStrc*)pArg1, (D2UnitStrc*)pArg2);
+        sub_0000000140C98F80(pArg1, (D2UnitStrc*)pArg2);
         return;
     }
     if (pArg1->nFrame > pArg3->p00->n4C)
@@ -97,7 +98,7 @@ void sub_0000000140EF2E00(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF2E00* pArg
         sub_0000000140C1F650(pArg1, pArg2, nullptr, 1);
         return;
     }
-    if (nLocal4 != 0 && sub_0000000140491090(pLocal6, 100) < pLocal3->an90[(unsigned long long)(unsigned int)nLocal5])
+    if (nLocal4 != 0 && sub_0000000140491090((D2SeedStrc*)pLocal6, 100) < pLocal3->an90[(unsigned long long)(unsigned int)nLocal5])
     {
         sub_0000000140CC9740(pArg1, pArg2, 4, pLocal2);
         return;

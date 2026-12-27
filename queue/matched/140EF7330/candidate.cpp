@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -54,9 +58,6 @@ struct D2AiControlStrc
     int n4C;                            // 0x4C
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 int sub_00000001409A26A0(UNIT*, UNIT*);   // 0x00000001409A26A0
 int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
@@ -103,13 +104,13 @@ void sub_0000000140EF7330(D2GameStrc* pArg1, void* pArg2, D2AiTickStrc* pArg3)
                 int nLocal6 = UnitGetGameX((UNIT*)pLocal4);
                 int nLocal7 = (short)pLocal2->a1C4[1];
                 unsigned char nLocal8 = pLocal2->a1D4[1];
-                sub_0000000140CC7D20((D2GameStrc*)pArg1, (UNIT*)pArg2, nLocal8, nLocal7, 0, nLocal6, nLocal5, 0);
+                sub_0000000140CC7D20(pArg1, (UNIT*)pArg2, nLocal8, nLocal7, 0, nLocal6, nLocal5, 0);
                 EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 0, pArg1->nFrame + 6, 0, 0, 0);
-                sub_0000000140CC98F0((D2GameStrc*)pArg1, pArg2, 8);
+                sub_0000000140CC98F0(pArg1, pArg2, 8);
                 return;
             }
         }
-        sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, 10);
+        sub_0000000140CC9980(pArg1, (UNIT*)pArg2, 10);
         return;
     }
     if (pLocal4)
@@ -120,7 +121,7 @@ void sub_0000000140EF7330(D2GameStrc* pArg1, void* pArg2, D2AiTickStrc* pArg3)
     {
         if (!sub_0000000140ED5350(pArg1, (UNIT*)pArg2, 0, (UNIT*)pLocal4, 0, pArg3, 0, 6))
         {
-            sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, 33);
+            sub_0000000140CC9980(pArg1, (UNIT*)pArg2, 33);
         }
         return;
     }
@@ -158,9 +159,9 @@ void sub_0000000140EF7330(D2GameStrc* pArg1, void* pArg2, D2AiTickStrc* pArg3)
         int nLocal20 = UnitGetGameX((UNIT*)pLocal4);
         int nLocal21 = (short)pLocal2->a1C4[1];
         unsigned char nLocal22 = pLocal2->a1D4[1];
-        sub_0000000140CC7D20((D2GameStrc*)pArg1, (UNIT*)pArg2, nLocal22, nLocal21, 0, nLocal20, nLocal19, 0);
+        sub_0000000140CC7D20(pArg1, (UNIT*)pArg2, nLocal22, nLocal21, 0, nLocal20, nLocal19, 0);
         EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 0, pArg1->nFrame + 2, 0, 0, 0);
-        sub_0000000140CC98F0((D2GameStrc*)pArg1, pArg2, 10);
+        sub_0000000140CC98F0(pArg1, pArg2, 10);
         return;
     }
     if (nLocal16 > (short)pLocal2->aA8[(unsigned int)nLocal3])
@@ -189,20 +190,20 @@ void sub_0000000140EF7330(D2GameStrc* pArg1, void* pArg2, D2AiTickStrc* pArg3)
     int nLocal24 = StatsGetState_1409D1C80((UNIT*)pArg2, 138);
     if ((short)pLocal2->a1C4[0] >= 0 && !nLocal24 && (sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg2), 100) < (short)pLocal2->a9C[(unsigned int)nLocal3] || !pLocal10 || pArg3->ptAiControl->n44))
     {
-        void* pLocal25 = sub_0000000140E710E0((D2GameStrc*)pArg1, (UNIT*)pArg2, pLocal4, 10);
+        void* pLocal25 = sub_0000000140E710E0(pArg1, (UNIT*)pArg2, pLocal4, 10);
         if (pLocal25 && sub_00000001409A26A0((UNIT*)pLocal25, (UNIT*)pArg2) < nLocal9 / 2)
         {
             if (sub_00000001409FDE50((UNIT*)pArg2, (UNIT*)pLocal25, 0, 0))
             {
                 pArg3->ptAiControl->n44 = 0;
-                sub_0000000140CC7D20((D2GameStrc*)pArg1, (UNIT*)pArg2, pLocal2->a1D4[0], (short)pLocal2->a1C4[0], pLocal25, 0, 0, 0);
+                sub_0000000140CC7D20(pArg1, (UNIT*)pArg2, pLocal2->a1D4[0], (short)pLocal2->a1C4[0], pLocal25, 0, 0, 0);
                 return;
             }
             else
             {
                 if (!nLocal12)
                 {
-                    sub_0000000140CC8CD0((D2GameStrc*)pArg1, (UNIT*)pArg2, (UNIT*)pLocal25);
+                    sub_0000000140CC8CD0(pArg1, (UNIT*)pArg2, (UNIT*)pLocal25);
                     pArg3->ptAiControl->n44 = 1;
                     int nLocal26 = UnitGetIdEx((UNIT*)pLocal25, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink4.cpp", 0x1336);
                     pArg3->ptAiControl->n48 = nLocal26;
@@ -217,21 +218,21 @@ void sub_0000000140EF7330(D2GameStrc* pArg1, void* pArg2, D2AiTickStrc* pArg3)
     }
     if (nLocal12)
     {
-        sub_0000000140CC9740((D2GameStrc*)pArg1, (UNIT*)pArg2, 4, (UNIT*)pLocal10);
+        sub_0000000140CC9740(pArg1, (UNIT*)pArg2, 4, (UNIT*)pLocal10);
         int nLocal27 = (short)pLocal2->a90[(unsigned int)nLocal3];
-        sub_0000000140CC98F0((D2GameStrc*)pArg1, pArg2, nLocal27);
+        sub_0000000140CC98F0(pArg1, pArg2, nLocal27);
         return;
     }
     if (pLocal10)
     {
         sub_0000000140CC9B00((UNIT*)pArg2, 0, nLocal17, 0);
-        sub_0000000140CC8CD0((D2GameStrc*)pArg1, (UNIT*)pArg2, (UNIT*)pLocal10);
+        sub_0000000140CC8CD0(pArg1, (UNIT*)pArg2, (UNIT*)pLocal10);
         return;
     }
     if (sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg2), 100) < (short)pLocal2->a96[(unsigned int)nLocal3])
     {
-        sub_0000000140CC8570((D2GameStrc*)pArg1, (UNIT*)pArg2, 10);
+        sub_0000000140CC8570(pArg1, (UNIT*)pArg2, 10);
         return;
     }
-    sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, 15);
+    sub_0000000140CC9980(pArg1, (UNIT*)pArg2, 15);
 }

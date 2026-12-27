@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2PlayerDataStrc;
 struct D2PetAiParamsStrc;
@@ -18,12 +21,9 @@ struct D2PlayerDataStrc
     int dwAntiCheatDestY;               // 0x1C4
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_000000014090D6E0(void*, int, int);   // 0x000000014090D6E0
 // iblis: differs the types here are placeholders, and the code is the same
 D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 bool sub_0000000140C9E810(void*);   // 0x0000000140C9E810
 int sub_0000000140CC37F0(void*, void*);   // 0x0000000140CC37F0

@@ -13977,7 +13977,7 @@
 "0x0000000146016440": {
 "name": "gdwBitMasks",
 "proto": "unsigned int[]",
-"source": "declarations in 170 unit(s)",
+"source": "declarations in 156 unit(s)",
 "text": "extern unsigned int gdwBitMasks[];"
 },
 "0x00000001460164C0": {
@@ -279852,7 +279852,7 @@
 "name": "AITHINK_AreUnitsInSameLevel",
 "proto": "int(void*,void*)",
 "source": "declarations in 3 unit(s)",
-"text": "int sub_0000000140EF7EB0(void*, void*);"
+"text": "int AITHINK_AreUnitsInSameLevel(void*, void*);"
 },
 "0x0000000140EF7F70": {
 "name": "sub_0000000140EF7F70",
@@ -826156,15 +826156,15 @@
 },
 "0x0000000144FBACA0": {
 "name": "size",
-"proto": "void*(void*)",
+"proto": null,
 "source": "declarations in 1 unit(s)",
-"text": "void* sub_0000000144FBACA0(void*);"
+"text": null
 },
 "0x0000000144FBACC0": {
 "name": "size",
-"proto": "void*(void*)",
+"proto": null,
 "source": "declarations in 1 unit(s)",
-"text": "void* sub_0000000144FBACC0(void*);"
+"text": null
 },
 "0x0000000144FBACE0": {
 "name": "sub_0000000144FBACE0",

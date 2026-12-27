@@ -1,5 +1,6 @@
 // Weighs a target for Baal: the better it resists and hits, the less life it has and the easier it is to reach, the higher its score.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillStrc;
 struct UNIT;
@@ -45,18 +46,12 @@ int sub_00000001409F8B50(UNIT*);   // 0x00000001409F8B50
 D2SkillStrc* UNITS_GetLeftSkill(UNIT*);   // 0x00000001409F6420
 // iblis: differs the records it takes are written out in this unit
 int SkillsGetLevel(UNIT*, D2SkillStrc*, int, unsigned char);   // 0x00000001409D5AE0
-// iblis: differs the records it takes are written out in this unit
-D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-// iblis: differs the records it takes are written out in this unit
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D54B0(D2SkillStrc*, const char*, int);   // 0x00000001409D54B0
 // iblis: differs the records it takes are written out in this unit
 D2SkillStrc* UNITS_GetRightSkill(UNIT*);   // 0x00000001409F6480
 // iblis: differs the records it takes are written out in this unit
 int AIUTIL_HasClearMissilePath(UNIT*, UNIT*);   // 0x0000000140E90600
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-D2MonStatsTxt* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-// iblis: differs the records it takes are written out in this unit
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 
 // 0x0000000140EF3460
 int AIBAAL_GetTargetScore(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, D2AiCmdStrc* ptCmd)
@@ -117,7 +112,7 @@ int AIBAAL_GetTargetScore(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, D2AiCm
     {
         nLeftSkillLevel = SkillsGetLevel(hTarget, ptLeftSkill, 1, 0);
 #line 595 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink4.cpp"
-        ptSkillsTxt = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, sub_00000001409D54B0(ptLeftSkill, __FILE__, __LINE__));
+        ptSkillsTxt = ((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, sub_00000001409D54B0(ptLeftSkill, __FILE__, __LINE__)));
         nLeftSkillBonus = ptSkillsTxt->nAiBonus;
     }
     D2SkillStrc* ptRightSkill = UNITS_GetRightSkill(hTarget);
@@ -125,7 +120,7 @@ int AIBAAL_GetTargetScore(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, D2AiCm
     {
         nRightSkillLevel = SkillsGetLevel(hTarget, ptRightSkill, 1, 0);
 #line 602 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink4.cpp"
-        ptSkillsTxt = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, sub_00000001409D54B0(ptRightSkill, __FILE__, __LINE__));
+        ptSkillsTxt = ((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, sub_00000001409D54B0(ptRightSkill, __FILE__, __LINE__)));
         nRightSkillBonus = ptSkillsTxt->nAiBonus;
     }
     int nSkillScore = (nLeftSkillLevel * nLeftSkillBonus + nRightSkillLevel * nRightSkillBonus) / 4;
@@ -137,7 +132,7 @@ int AIBAAL_GetTargetScore(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, D2AiCm
     if (UnitGetType(hTarget) == 1)
     {
 #line 617 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink4.cpp"
-        D2MonStatsTxt* ptMonStatsTxt = sub_00000001403A85A0(ptGame->gameVersion, UnitGetClassEx(hTarget, __FILE__, __LINE__));
+        D2MonStatsTxt* ptMonStatsTxt = ((D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(ptGame->gameVersion, UnitGetClassEx(hTarget, __FILE__, __LINE__)));
         if (!ptMonStatsTxt)
             return 0;
         if (ptMonStatsTxt->nThreat <= 1)

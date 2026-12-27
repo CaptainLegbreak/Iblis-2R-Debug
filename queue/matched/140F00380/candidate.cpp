@@ -1,4 +1,7 @@
 // Sends a pet to where it should be: round the target, beside its owner, somewhere near, or home.
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
+
 struct D2SeedStrc;
 struct ROOM;
 struct UNIT;
@@ -32,8 +35,6 @@ D2PlayerInfoStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 // iblis: differs the records it takes are written out in this unit
 
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void sub_0000000140E8F190(UNIT*, int*, int*);   // 0x0000000140E8F190
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_000000014090D6E0(ROOM*, int, int);   // 0x000000014090D6E0
@@ -46,12 +47,8 @@ ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A
 bool sub_0000000140EFFF00(D2GameStrc*, UNIT*, unsigned int, unsigned int, int, int, unsigned char, int);   // 0x0000000140EFFF00
 // iblis: differs the records it takes are written out in this unit
 bool sub_0000000140EFFFD0(D2GameStrc*, UNIT*, unsigned int, unsigned int, int, unsigned char, int, unsigned char, int);   // 0x0000000140EFFFD0
-// iblis: differs the records it takes are written out in this unit
-int sub_000000014049F0B0(unsigned char, int, int);   // 0x000000014049F0B0
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 int AIUTIL_TeleportToUnit(D2GameStrc*, UNIT*, UNIT*);   // 0x0000000140E8EEB0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 bool sub_0000000140F000A0(D2GameStrc*, UNIT*, unsigned int, unsigned int, int, unsigned char, int, unsigned char, int);   // 0x0000000140F000A0
 // iblis: differs the records it takes are written out in this unit
 

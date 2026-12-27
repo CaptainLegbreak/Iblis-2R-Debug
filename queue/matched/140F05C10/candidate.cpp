@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -15,8 +18,6 @@ struct D2PetGoalStrc
     char _unk0x26[0x2];
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 void* bcMax(void*, void*);   // 0x00000001404AA3B0
 // iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
@@ -50,7 +51,7 @@ bool sub_0000000140F05C10(D2GameStrc* pArg1, UNIT* pArg2, D2PetAiParamsStrc* pAr
     if (nLocal2 > 0)
     {
         D2SeedStrc* pLocal5 = UNITS_GetSeed(pArg2);
-        int nLocal6 = sub_0000000140491090(pLocal5, nLocal2);
+        int nLocal6 = sub_0000000140491090((D2SeedStrc*)pLocal5, nLocal2);
         for (D2PetGoalStrc* pLocal7 = (D2PetGoalStrc*)begin(pArg5); (void*)pLocal7 != (void*)end(pArg5); ++pLocal7)
         {
             if (pLocal7->n10 == sub_0000000140F0AA30(0x80000000) || pLocal7->n10 == sub_0000000140F0AA30(0x7FFFFFFF))

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 enum class Byte : unsigned char {};
 struct D2ClientGlobalsStrc;
@@ -34,9 +37,8 @@ struct D2ClientGlobalsStrc
 };
 
 D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
-void* sub_000000014033DC20(void*);   // 0x000000014033DC20
-bool sub_00000001403975D0(void*);   // 0x00000001403975D0
-void* sub_00000001408B8550(unsigned char, int);   // 0x00000001408B8550
+void* c_str(void*);   // 0x000000014033DC20
+bool empty(void*);   // 0x00000001403975D0
 void* sub_0000000140F44550(unsigned short);   // 0x0000000140F44550
 void* sub_0000000143776840(void*, void*);   // 0x0000000143776840
 
@@ -46,14 +48,14 @@ bool sub_0000000143F9D410(Object_143F9D410* pArg1, Object_143F9D410_1* pArg2)
     unsigned char nLocal1 = GetGlobalInitParams()->n9CF;
     void* pLocal2;
     void* pLocal3;
-    if (!sub_00000001403975D0(&pArg1->nA0) && !(pLocal3 = sub_000000014033DC20(&pArg1->nA0), (pLocal2 = sub_0000000140F44550(pArg2->n30), sub_0000000143776840(pLocal2, pLocal3))))
+    if (!empty(&pArg1->nA0) && !(pLocal3 = c_str(&pArg1->nA0), (pLocal2 = sub_0000000140F44550(pArg2->n30), sub_0000000143776840(pLocal2, pLocal3))))
     {
         if (Byte(pArg2->n00) == Byte(0))
         {
-            Object_143F9D410_2* pLocal4 = (Object_143F9D410_2*)sub_00000001408B8550(nLocal1, pArg2->n34);
+            Object_143F9D410_2* pLocal4 = (Object_143F9D410_2*)((void*)sub_00000001408B8550(nLocal1, pArg2->n34));
             void* pLocal5;
             void* pLocal6;
-            if (!pLocal4 || !(pLocal6 = sub_000000014033DC20(&pArg1->nA0), (pLocal5 = sub_0000000140F44550(pLocal4->n02), sub_0000000143776840(pLocal5, pLocal6))))
+            if (!pLocal4 || !(pLocal6 = c_str(&pArg1->nA0), (pLocal5 = sub_0000000140F44550(pLocal4->n02), sub_0000000143776840(pLocal5, pLocal6))))
                 return true;
         }
         else

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillListStrc;
 struct Object_140F03D20;
@@ -46,15 +49,12 @@ struct Object_140F0CF80
     void* _unk0x00[5];
 };
 
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 int DataTablesGetNumSkills(unsigned char);   // 0x00000001404D4850
 void* sub_00000001409D4850(void*);   // 0x00000001409D4850
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409D48C0(void*);   // 0x00000001409D48C0
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409D4A50(void*, int, int);   // 0x00000001409D4A50
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2SkillListStrc* UNITS_GetSkillList(UNIT*);   // 0x00000001409F5D10
 void* sub_0000000140F0B5E0(void*, void*, void*, void*, void*);   // 0x0000000140F0B5E0
 void sub_0000000140F0CF80(Object_140F0CF80*, void*);   // 0x0000000140F0CF80
@@ -97,7 +97,7 @@ void sub_0000000140F03D20(UNIT* pArg1, Object_140F03D20* pArg2, void* pArg3)
         {
             int nLocal7 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiPet.cpp", 0x7CF);
             unsigned char nLocal8 = nLocal2;
-            D2MonStatsTxt* pLocal9 = (D2MonStatsTxt*)sub_00000001403A85A0(nLocal8, nLocal7);
+            D2MonStatsTxt* pLocal9 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal8, nLocal7));
             if (pLocal9->an1C4[nLocal6] > -1 && pLocal9->an1C4[nLocal6] < DataTablesGetNumSkills(nLocal2))
             {
                 void* pLocal10 = sub_00000001409D4A50(pArg1, pLocal9->an1C4[nLocal6], -1);

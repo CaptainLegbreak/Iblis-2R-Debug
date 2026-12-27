@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include <xmmintrin.h>
+#include "D2Common/CmnAccess.h"
 
 struct Object_14046D230_2;
 struct Object_140680A10;
@@ -77,8 +79,6 @@ extern int g_0000000149A03D30;   // 0x0000000149A03D30
 void* sub_00000001403361E0(void*, void*);   // 0x00000001403361E0
 int sub_0000000140367E00();   // 0x0000000140367E00
 unsigned char sub_000000014036B020();   // 0x000000014036B020
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 void* UnitGetCenterRoom();   // 0x000000014039E720
 UNIT* UnitGetEnemy(void*);   // 0x000000014039EF70
@@ -89,12 +89,13 @@ void sub_000000014048CD00(void*);   // 0x000000014048CD00
 void* begin(void*);   // 0x000000014048D3C0
 void* end(void*);   // 0x000000014048D490
 void* sub_000000014067B010(void*);   // 0x000000014067B010
+// iblis: differs the pointer types here are ours, and the code is the same
 int sub_0000000140680A10(Object_140680A10*);   // 0x0000000140680A10
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_0000000140AE6180(unsigned char, Object_140AE6180*);   // 0x0000000140AE6180
 void* sub_000000014107FCD0();   // 0x000000014107FCD0
 void sub_000000014143D2B0(void*, void*, void*, void*, void*, void*, void*);   // 0x000000014143D2B0
 void sub_000000014143E280(void*, void*);   // 0x000000014143E280
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_000000014143F4B0(void*);   // 0x000000014143F4B0
 void* sub_000000014143FD60(Object_14143FD60*, Object_14143FD60*);   // 0x000000014143FD60
 void sub_000000014143FEC0(void*);   // 0x000000014143FEC0
