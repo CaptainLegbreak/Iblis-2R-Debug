@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct ROOM;
 struct Object_140D8CB70;
@@ -15,8 +18,6 @@ struct Object_140D8CB70
     int n28;                                // 0x28
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014090D6E0(void*, int, int);   // 0x000000014090D6E0
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014090DF90(ROOM*);   // 0x000000014090DF90
@@ -49,8 +50,8 @@ int sub_0000000140D8CEC0(void* pArg1, ROOM* pArg2, Object_140D8CB70* pArg3, int 
     int nLocal10 = 0;
     for (int nLocal11 = 0; nLocal11 < 20; ++nLocal11)
     {
-        nLocal9 = nLocal3 + sub_0000000140491090(pLocal7, nLocal4);
-        nLocal10 = nLocal1 + sub_0000000140491090(pLocal7, nLocal2);
+        nLocal9 = nLocal3 + sub_0000000140491090((D2SeedStrc*)pLocal7, nLocal4);
+        nLocal10 = nLocal1 + sub_0000000140491090((D2SeedStrc*)pLocal7, nLocal2);
         int nLocal12 = 1;
         Object_140D8CEC0* pLocal13 = pArg5;
         for (int nLocal14 = 0; nLocal14 < nLocal8; ++nLocal14)

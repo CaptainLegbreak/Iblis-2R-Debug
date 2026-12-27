@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct Object_140C80D30;
 struct UNIT;
@@ -18,8 +20,6 @@ struct Object_140C80D30
 };
 #pragma pack(pop)
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 int sub_0000000140AF0B40(void*);   // 0x0000000140AF0B40
 // iblis: differs the class name of a placeholder constructor is not the function's name

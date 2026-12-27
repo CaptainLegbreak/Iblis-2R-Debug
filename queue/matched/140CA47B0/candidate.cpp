@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SeedStrc;
 struct ROOM;
@@ -16,13 +19,12 @@ struct Object_140CA47B0_1
 };
 
 extern char g_0000000145D2DB90[];   // 0x0000000145D2DB90
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* D2GAME_SpawnMonster(void*, void*, int, int, int, int, int, unsigned short);   // 0x0000000140CA3EF0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140CC45A0(void*, UNIT*, int, int, int, int);   // 0x0000000140CC45A0
 void AIGENERAL_AllocMinionList(void*, void*, void*);   // 0x0000000140CC4750
 

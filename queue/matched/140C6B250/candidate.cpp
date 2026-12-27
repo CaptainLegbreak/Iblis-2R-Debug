@@ -1,5 +1,7 @@
 // Takes an item off the lists of a shared stash: the uniques one may own once, and the quests' items.
 // iblis: std:c++17
+#include "D2Common/CmnAccess.h"
+
 struct UNIT;
 struct D2QuestItemStrc
 {
@@ -28,16 +30,11 @@ struct D2ItemsTxt
     unsigned char n13A;                   // 0x13A
 };
 
-unsigned char UnitGetGameVersion(UNIT*);   // 0x00000001409F3830
-// iblis: differs the records it takes are written out in this unit
 int sub_0000000140A3F7E0(UNIT*);   // 0x0000000140A3F7E0
 int sub_0000000140A40920(UNIT*);   // 0x0000000140A40920
-D2UniqueItemsTxt* sub_000000014040F100(unsigned char, int);   // 0x000000014040F100
-// iblis: differs the records it takes are written out in this unit
 short* sub_0000000140C72A10(short*, short*, const int&);   // 0x0000000140C72A10
 // iblis: differs the records it takes are written out in this unit
 D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 D2QuestItemStrc* sub_0000000140C72AF0(D2QuestItemStrc*, D2QuestItemStrc*, const D2QuestItemStrc&);   // 0x0000000140C72AF0
 // iblis: differs the records it takes are written out in this unit
 int UnitGetItemCode(UNIT*);   // 0x0000000140A41D30
@@ -48,7 +45,7 @@ void ITEMMODE_ForgetLimitedItem(D2TradeStateStrc* ptState, UNIT* hItem)
     unsigned char nVersion = UnitGetGameVersion(hItem);
     if (sub_0000000140A3F7E0(hItem) == 7 && sub_0000000140A40920(hItem) >= 0)
     {
-        D2UniqueItemsTxt* ptUnique = sub_000000014040F100(nVersion, sub_0000000140A40920(hItem));
+        D2UniqueItemsTxt* ptUnique = ((D2UniqueItemsTxt*)sub_000000014040F100(nVersion, sub_0000000140A40920(hItem)));
         if (ptUnique && ptUnique->nCarryOne > 0)
             sub_0000000140C72A10(ptState->anUniques, ptState->anUniques + ptState->nUniques--, sub_0000000140A40920(hItem));
     }

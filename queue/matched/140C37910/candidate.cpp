@@ -1,5 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2DynamicPathStrc;
 struct D2GameStrc;
@@ -48,14 +51,7 @@ struct D2SkillsTxt
     int a190[1];                        // 0x190
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-Record_1400C5F30* DataTables_GetMissileTxt(unsigned char, int);   // 0x00000001403A81B0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int PATH_GetPrecisionX(D2DynamicPathStrc const*);   // 0x0000000140A3EBF0
@@ -79,7 +75,7 @@ int sub_0000000140C37910(D2GameStrc* pArg1, UNIT* pArg2)
 {
     int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0xA51);
     unsigned char nLocal2 = pArg1->gameVersion;
-    Record_1400C5F30* pLocal3 = DataTables_GetMissileTxt(nLocal2, nLocal1);
+    Record_1400C5F30* pLocal3 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal2, nLocal1));
     if (!pLocal3 || pLocal3->an3A[0] < 0)
         return 2;
     int nLocal4 = MISSILE_GetSkill(pArg2);
@@ -108,8 +104,8 @@ int sub_0000000140C37910(D2GameStrc* pArg1, UNIT* pArg2)
         D2SeedStrc* pLocal11 = UNITS_GetSeed(pArg2);
         int nLocal12 = sub_0000000140AF1BE0(pArg2);
         sub_0000000140A3EC10(pLocal11, nLocal12);
-        int nLocal13 = sub_0000000140491090(pLocal11, nLocal8 * 2 + 1) - nLocal8;
-        int nLocal14 = sub_0000000140491090(pLocal11, nLocal8 * 2 + 1) - nLocal8;
+        int nLocal13 = sub_0000000140491090((D2SeedStrc*)pLocal11, nLocal8 * 2 + 1) - nLocal8;
+        int nLocal14 = sub_0000000140491090((D2SeedStrc*)pLocal11, nLocal8 * 2 + 1) - nLocal8;
         nLocal12 = PATH_GetPrecisionX((D2DynamicPathStrc const*)pLocal11);
         sub_0000000140AF1C20(pArg2, nLocal12);
         Object_14057F5D0 tLocal15;

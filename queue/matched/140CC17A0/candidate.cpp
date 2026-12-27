@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct D2AiTickStrc;
@@ -33,13 +36,9 @@ struct D2GameStrc
     unsigned char gameVersion;          // 0x106
 };
 
-int MonsterClassTestFlag(unsigned char, int, int);   // 0x000000014041E790
-int sub_000000014049F0B0(unsigned char, int, int);   // 0x000000014049F0B0
 int RoomGetLevelID(ROOM*);   // 0x000000014090C630
 // iblis: differs the types here are placeholders, and the code is the same
 void* DATATBLS_GetLevelsTxtRecord(unsigned char, int);   // 0x00000001409AF180
-// iblis: differs the class name of a placeholder constructor is not the function's name
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int AITHINK_TryBossTauntOnSight(void*, void*, void*);   // 0x0000000140CC1300
 // iblis: differs this caller does not show the class behind the pointer

@@ -1,5 +1,6 @@
 // Tells a client that a unit moves: to whom it runs, which way it goes, or to what place.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct UNIT;
@@ -31,9 +32,6 @@ int sub_0000000140C82BB0(UNIT*, D2ClientStrc*);   // 0x0000000140C82BB0
 void sub_0000000140C75540(D2ClientStrc*, unsigned char, unsigned char, int, unsigned char, unsigned char, int, unsigned short, unsigned short);   // 0x0000000140C75540
 // iblis: differs the records it takes are written out in this unit
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int PATH_GetType(D2PathStrc*);   // 0x00000001409E96E0
 // iblis: differs the records it takes are written out in this unit
 float* sub_00000001409EAE10(D2PathStrc*);   // 0x00000001409EAE10

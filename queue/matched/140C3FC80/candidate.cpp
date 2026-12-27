@@ -1,4 +1,6 @@
 // A healing vortex gives a unit life.
+#include "D2Common/CmnAccess.h"
+
 struct D2SeedStrc;
 struct D2SkillsTxt;
 struct Record_1400C5F30;
@@ -19,26 +21,26 @@ struct D2MissilesTxt
     unsigned char bCollideKill;             // 0x1AE
 };
 
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int SKILLS_GetMinPhysDamage(unsigned char, void*, int, int, int);   // 0x00000001409D6B20
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
+// iblis: differs the types here are placeholders, and the code is the same
 int SKILLS_GetMaxPhysDamage(unsigned char, void*, int, int, int);   // 0x00000001409D6D40
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
 void UNITS_SetOverlay(void*, unsigned int, int);   // 0x00000001409FFC40
+// iblis: differs the types here are placeholders, and the code is the same
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140C3FC80
 int MISSMODE_SrvHit43_HealingVortex(D2GameStrc* ptGame, UNIT* hMissile, UNIT* hTarget)
 {
 #line 5436 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2MissilesTxt* ptMissilesTxt = (D2MissilesTxt*)sub_00000001403A81B0(ptGame->gameVersion, UnitGetClassEx(hMissile, __FILE__, __LINE__));
+    D2MissilesTxt* ptMissilesTxt = (D2MissilesTxt*)((Record_1400C5F30*)DataTables_GetMissileTxt(ptGame->gameVersion, UnitGetClassEx(hMissile, __FILE__, __LINE__)));
     if (!ptMissilesTxt)
         return 1;
     if (!hTarget)

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_140C7DB00;
 struct UNIT;
@@ -10,7 +13,6 @@ struct Object_140C7DBB0
 };
 
 int sub_0000000140C7DB00(void*, void*, Object_140C7DB00*, int);   // 0x0000000140C7DB00
-void* sub_0000000140C81F60(UNIT*);   // 0x0000000140C81F60
 void* AIGENERAL_GetMinionOwner(void*);   // 0x0000000140CC44A0
 
 // 0x0000000140C7DBB0

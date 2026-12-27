@@ -1,4 +1,6 @@
 // Places the monsters of a room the first time it is made active, by its level's and act's chance.
+#include "D2Common/CmnRand.h"
+
 struct D2SeedStrc;
 struct ROOM;
 // iblis: std:c++17
@@ -42,9 +44,6 @@ int DataTablesGetNumActs(unsigned char);   // 0x00000001409ABEB0
 // iblis: differs it gives a number here
 D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x0000000140924590
 void* sub_000000014090DF90(ROOM*);   // 0x000000014090DF90
-// iblis: differs the types here are placeholders, and the code is the same
-int sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
-// iblis: differs it gives a number here
 void sub_000000014090DCB0(ROOM*, void**, void**);   // 0x000000014090DCB0
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140D8E140(D2GameStrc* ptGame, ROOM* hRoom, int nLevelId, D2LevelsTxt* ptLevel);   // 0x0000000140D8E140
@@ -63,13 +62,13 @@ void MONSTERPLACE_PopulateRoom(D2GameStrc* ptGame, ROOM* hRoom)
     D2DataTablesStrc* ptDataTables = (D2DataTablesStrc*)DataTablesGetInstance(ptGame->gameVersion);
     Vector_1403B01F0& tActs = ptDataTables->tActs;
     int nChance = tActs[nAct].nChance;
-    D2SeedStrc* ptSeed = (D2SeedStrc*)sub_000000014090DF90((ROOM*)hRoom);
+    D2SeedStrc* ptSeed = (D2SeedStrc*)sub_000000014090DF90(hRoom);
 #line 1146 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterPlace.cpp"
-    if (sub_0000000140490FC0(ptSeed, nChance, (void*)__FILE__, __LINE__))
+    if (((int)sub_0000000140490FC0((D2SeedStrc*)ptSeed, nChance, (const char*)((void*)__FILE__), __LINE__)))
         return;
     void* p58;
     void* p50;
-    sub_000000014090DCB0((ROOM*)hRoom, &p58, &p50);
+    sub_000000014090DCB0(hRoom, &p58, &p50);
     if (p50)
         return;
     if (!ptLevel->nMonsters)

@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct MissileParams;
@@ -44,10 +46,8 @@ struct Object_14057F5D0
     char _unk0x6C[0x34];
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
-UNIT* sub_0000000140DDB8E0(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
+UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 
 // 0x0000000140C3CF80
 int sub_0000000140C3CF80(Object_140C3CF80_1* pArg1, UNIT* pArg2)
@@ -67,6 +67,6 @@ int sub_0000000140C3CF80(Object_140C3CF80_1* pArg1, UNIT* pArg2)
     tLocal2.n20 = pLocal1->n20;
     tLocal2.n2C = UnitGetGameX(pArg2);
     tLocal2.n30 = UnitGetGameY(pArg2);
-    sub_0000000140DDB8E0(pArg1->p00, (MissileParams*)(&tLocal2));
+    MISSILES_CreateMissileFromParams(pArg1->p00, (MissileParams*)(&tLocal2));
     return 1;
 }

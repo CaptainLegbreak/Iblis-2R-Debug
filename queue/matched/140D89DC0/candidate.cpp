@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2MonsterRegionListStrc;
 struct D2MonsterRegionStrc;
@@ -26,13 +29,8 @@ struct D2MonsterRegionStrc
     char _unk0x15[0x1F];
 };
 
-void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
-short sub_00000001403A8E10(unsigned char, unsigned int);   // 0x00000001403A8E10
-// iblis: differs the types here are placeholders, and the code is the same
 int RoomGetLevelID(ROOM*);   // 0x000000014090C630
 // iblis: differs the types here are placeholders, and the code is the same
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 void sub_0000000140BCA290(unsigned char, void*, void*, int);   // 0x0000000140BCA290
 // iblis: differs the types here are placeholders, and the code is the same
@@ -43,7 +41,7 @@ void* sub_0000000140D89DC0(D2MonsterRegionListStrc* pArg1, ROOM* pArg2, UNIT* pA
 {
     short nLocal1 = UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterRegion.cpp", 219);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg3);
-    switch (sub_00000001403A8E10(nLocal2, nLocal1))
+    switch (sub_00000001403A8E10(nLocal2, (int)nLocal1))
     {
     case 195:
     case 196:
@@ -64,7 +62,7 @@ void* sub_0000000140D89DC0(D2MonsterRegionListStrc* pArg1, ROOM* pArg2, UNIT* pA
     }
     if (nLocal5 >= 13)
         return nullptr;
-    Object_140D89DC0_1* pLocal6 = (Object_140D89DC0_1*)sub_00000001403A83B0(nLocal2, nLocal1);
+    Object_140D89DC0_1* pLocal6 = (Object_140D89DC0_1*)((void*)sub_00000001403A83B0(nLocal2, nLocal1));
     if (pLocal6 && pLocal6->nEC > 2)
     {
         pLocal4->n00 = nLocal1;

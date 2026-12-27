@@ -1,5 +1,7 @@
 // Says whether the lists hold an item a player may have only once, or another form of the same quest's item.
 // iblis: std:c++17
+#include "D2Common/CmnAccess.h"
+
 struct UNIT;
 struct D2QuestItemStrc
 {
@@ -27,16 +29,11 @@ struct D2SameUniqueStrc
     D2SameUniqueStrc(D2UniqueItemsTxt*& ptUnique, unsigned char& nVersion);   // 0x0000000140C72C10
 };
 
-unsigned char UnitGetGameVersion(UNIT*);   // 0x00000001409F3830
-// iblis: differs the records it takes are written out in this unit
 int sub_0000000140A3F7E0(UNIT*);   // 0x0000000140A3F7E0
 int sub_0000000140A40920(UNIT*);   // 0x0000000140A40920
-D2UniqueItemsTxt* sub_000000014040F100(unsigned char, int);   // 0x000000014040F100
-// iblis: differs the records it takes are written out in this unit
 bool sub_0000000140C724D0(short*, short*, D2SameUniqueStrc);   // 0x0000000140C724D0
 // iblis: differs the records it takes are written out in this unit
 D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 int UnitGetItemCode(UNIT*);   // 0x0000000140A41D30
 unsigned long long sub_0000000140C725C0(D2QuestItemStrc*, D2QuestItemStrc*, const D2QuestItemStrc&);   // 0x0000000140C725C0
 // iblis: differs the records it takes are written out in this unit
@@ -48,7 +45,7 @@ bool ITEMMODE_IsInLimitedLists(UNIT* hItem, short* pFirst, short* pLast, D2Quest
     if (sub_0000000140A3F7E0(hItem) == 7 && sub_0000000140A40920(hItem) >= 0)
     {
         int nUnique = sub_0000000140A40920(hItem);
-        D2UniqueItemsTxt* ptUnique = sub_000000014040F100(nVersion, nUnique);
+        D2UniqueItemsTxt* ptUnique = ((D2UniqueItemsTxt*)sub_000000014040F100(nVersion, nUnique));
         if (ptUnique && ptUnique->nCarryOne > 0 && sub_0000000140C724D0(pFirst, pLast, D2SameUniqueStrc(ptUnique, nVersion)))
             return true;
     }

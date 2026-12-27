@@ -1,4 +1,6 @@
 // What a boss gets when it is made: its modifiers, and its place in its quest.
+#include "D2Common/CmnAccess.h"
+
 struct Object_140CAB2E0;
 struct UNIT;
 // iblis: std:c++17
@@ -17,15 +19,10 @@ struct D2SpawnStrc
     int nClassId;                           // 0x18
 };
 
-short sub_00000001403A8E10(unsigned char, int);   // 0x00000001403A8E10
-int sub_00000001403A84D0(unsigned char, int);   // 0x00000001403A84D0
 int sub_0000000140D9DB50(D2GameStrc*, UNIT*, int);   // 0x0000000140D9DB50
 void sub_0000000140CA9D20(Object_140CAB2E0*, UNIT*, int, int);   // 0x0000000140CA9D20
 void sub_0000000140D9F3F0(D2GameStrc* ptGame, void* hRoom, int nX, int nY, int nClassId);   // 0x0000000140D9F3F0
-// iblis: differs the records it takes are written out in this unit
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int sub_0000000140ADECE0(unsigned char, short);   // 0x0000000140ADECE0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409F5990(void*, int);   // 0x00000001409F5990
 void MonsterSetSummonerFlag(UNIT*, unsigned short, int);   // 0x0000000140E03CA0
 void sub_00000001409F4550(void*, int);   // 0x00000001409F4550

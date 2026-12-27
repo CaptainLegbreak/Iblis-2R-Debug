@@ -1,4 +1,6 @@
 // A missile with a cast of its own: a hit on a unit once for each cast, with its damage.
+#include "D2Common/CmnAccess.h"
+
 struct Object_1409F65C0;
 struct Object_140B99640;
 struct Object_140C241D0_1;
@@ -10,7 +12,7 @@ struct D2GameStrc
     char _unk0x000[0x106];
     unsigned char gameVersion;              // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                        // 0x170
 };
 struct D2MissilesTxt
 {
@@ -76,20 +78,21 @@ struct D2DamageStrc
 };
 
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AF5BB0(UNIT*, UNIT*, void*);   // 0x0000000140AF5BB0
 void sub_00000001409F65C0(Object_1409F65C0*, int);   // 0x00000001409F65C0
+// iblis: differs the types here are placeholders, and the code is the same
 int GameGetNextCastId(Object_140B99640*);   // 0x0000000140B99640
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409A1EA0(void*, int, int, int, ...);   // 0x00000001409A1EA0
+// iblis: differs the types here are placeholders, and the code is the same
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void MISSMODE_FillDamageParams(D2GameStrc* ptGame, UNIT* hOwner, UNIT* hMissile, UNIT* hTarget, D2DamageStrc* ptDamage);   // 0x0000000140C32240
-// iblis: differs these are the types its own code uses
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 void sub_0000000140C31D80(void*, void*, UNIT*, void*);   // 0x0000000140C31D80
 int sub_0000000140AEFDC0(UNIT*);   // 0x0000000140AEFDC0
 int sub_0000000140C241D0(void*, int, void*, void*, Object_140C241D0_1*);   // 0x0000000140C241D0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140AEFE90(UNIT*, int);   // 0x0000000140AEFE90
 int sub_00000001409A20F0(void*, int, int, int, int, int, int, int, int);   // 0x00000001409A20F0
 int MISSILE_GetFramesLeft(UNIT*);   // 0x0000000140AF0670
@@ -108,12 +111,12 @@ int MISSMODE_SrvHit_DamageOncePerCast(D2GameStrc* ptGame, UNIT* hMissile, UNIT* 
         if (hTarget)
         {
 #line 5138 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-            if (sub_00000001409A1EA0((char*)ptGame + 0x1AA90, GetUnitCastId(hMissile), UnitGetIdEx(hTarget, __FILE__, __LINE__), UnitGetType(hTarget), ptGame->dwGameFrame))
+            if (sub_00000001409A1EA0((char*)ptGame + 0x1AA90, GetUnitCastId(hMissile), UnitGetIdEx(hTarget, __FILE__, __LINE__), UnitGetType(hTarget), ptGame->nFrame))
             {
                 D2DamageStrc tDamage = {};
             MISSMODE_FillDamageParams(ptGame, hOwner, hMissile, hTarget, &tDamage);
 #line 5147 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-                D2MissilesTxt* ptMissilesTxt = (D2MissilesTxt*)sub_00000001403A81B0(ptGame->gameVersion, UnitGetClassEx(hMissile, __FILE__, __LINE__));
+                D2MissilesTxt* ptMissilesTxt = (D2MissilesTxt*)((Record_1400C5F30*)DataTables_GetMissileTxt(ptGame->gameVersion, UnitGetClassEx(hMissile, __FILE__, __LINE__)));
                 if (ptMissilesTxt)
                 {
                     tDamage.tHead.n00 |= ptMissilesTxt->dwHitFlags;
@@ -128,7 +131,7 @@ int MISSMODE_SrvHit_DamageOncePerCast(D2GameStrc* ptGame, UNIT* hMissile, UNIT* 
 #line 5162 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
                 sub_00000001409A20F0((char*)ptGame + 0x1AA90,
                     GetUnitCastId(hMissile),
-                    UnitGetIdEx(hTarget, __FILE__, __LINE__), UnitGetType(hTarget), ptGame->dwGameFrame, MISSILE_GetFramesLeft(hMissile) + 1,                     hOwner ? UnitGetType(hOwner) : 6,
+                    UnitGetIdEx(hTarget, __FILE__, __LINE__), UnitGetType(hTarget), ptGame->nFrame, MISSILE_GetFramesLeft(hMissile) + 1,                     hOwner ? UnitGetType(hOwner) : 6,
 
                     hOwner ? UnitGetIdEx(hOwner, __FILE__, __LINE__) : -1, sub_0000000140AF0260(hMissile));
             }

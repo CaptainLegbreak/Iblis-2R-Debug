@@ -1,5 +1,6 @@
 // A gold mine's missile: sounds at its end, opens its object, and drops gold around it.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2SeedStrc;
 struct UNIT;
@@ -63,8 +64,6 @@ struct D2ItemCreateStrc
     char _unk0x44[0x84];
 };
 
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 int MISSILE_GetFramesLeft(UNIT*);   // 0x0000000140AF0670
 int sub_0000000140AF1AE0(void*);   // 0x0000000140AF1AE0
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
@@ -97,7 +96,7 @@ int sub_0000000140C30D70(Object_140C30D70*, void*);   // 0x0000000140C30D70
 int MISSMODE_SrvDo_DropGoldAround(D2GameStrc* ptGame, UNIT* hMissile)
 {
 #line 2169 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2MissilesTxt* ptMissilesTxt = (D2MissilesTxt*)sub_00000001403A81B0(ptGame->gameVersion, UnitGetClassEx(hMissile, __FILE__, __LINE__));
+    D2MissilesTxt* ptMissilesTxt = (D2MissilesTxt*)((Record_1400C5F30*)DataTables_GetMissileTxt(ptGame->gameVersion, UnitGetClassEx(hMissile, __FILE__, __LINE__)));
     if (!ptMissilesTxt)
         return 2;
     int nFrame = MISSILE_GetFramesLeft(hMissile);
@@ -134,7 +133,7 @@ int MISSMODE_SrvDo_DropGoldAround(D2GameStrc* ptGame, UNIT* hMissile)
         if (nFrame % nDelay == 0)
         {
             D2CoordStrc tCoord;
-            UNITS_GetCoords((UNIT*)hMissile, (Object_1409F7650_1*)&tCoord);
+            UNITS_GetCoords(hMissile, (Object_1409F7650_1*)&tCoord);
             int nRange = ptMissilesTxt->dwPar[2];
             D2SeedStrc* ptSeed = UNITS_GetSeed(hMissile);
             tCoord.nX += sub_0000000140491100(ptSeed, nRange * 2 + 1) - nRange;

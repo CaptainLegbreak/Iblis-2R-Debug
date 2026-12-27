@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -19,8 +22,6 @@ struct Object_140CC07B0
     int n20;                                // 0x20
 };
 
-void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
-// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 void sub_0000000140CC00A0(void*, void*, void*, int);   // 0x0000000140CC00A0
 // iblis: differs the types here are placeholders, and the code is the same
@@ -48,12 +49,12 @@ void sub_0000000140CC07B0(D2GameStrc* pArg1, UNIT* pArg2, Object_140CC07B0* pArg
         return;
     }
     D2SeedStrc* pLocal4 = UNITS_GetSeed(pArg2);
-    if ((unsigned int)(int)(long long)sub_0000000140490FC0(pLocal4, 256, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp", 78) < 77)
+    if ((unsigned int)(int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)pLocal4, 256, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp"), 78)) < 77)
     {
         sub_0000000140CC8570(pArg1, pArg2, 4);
         return;
     }
-    if ((unsigned int)(int)(long long)sub_0000000140490FC0(pLocal4, 256, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp", 84) < 26)
+    if ((unsigned int)(int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)pLocal4, 256, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp"), 84)) < 26)
         pLocal3->n44 = 0;
     sub_0000000140CC9980(pArg1, pArg2, 10);
 }

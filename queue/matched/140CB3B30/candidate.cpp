@@ -1,4 +1,6 @@
 // A suicide minion blows up, with fire, with cold or plainly, as its class says.
+#include "D2Common/CmnAccess.h"
+
 struct D2SeedStrc;
 struct Local;
 struct D2GameStrc;
@@ -101,8 +103,6 @@ struct D2MonStatsTxt
     short awRange[3];                       // 0xA2
 };
 
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 GameCreateInfo sub_0000000140C99B60(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140C99B60
 // iblis: differs the assert names this record gameCreateInfo; its type is written out in this unit
 int DATATBLS_CalculateMonsterStatsByLevel(unsigned char, int, int, int, int, int, void*, int);   // 0x0000000140A8D820
@@ -113,8 +113,6 @@ D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int GameGetNextCastId(D2GameStrc*);   // 0x0000000140B99640
 // iblis: differs the types here are placeholders, and the code is the same
 UNIT* sub_0000000140BF0E50(D2GameStrc*, int, UNIT*, int, int, int, int, int, int, int, int);   // 0x0000000140BF0E50
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void SUNITDMG_SetMissileDamageFlagsForNearbyUnits(D2GameStrc* ptGame, UNIT* hMissile, int nX, int nY, int nRange, D2DamageStrc* ptDamage, int nArg7, int nArg8, void* pArg9, int nFlags);   // 0x0000000140C231B0
 // iblis: differs the records it takes are written out in this unit
 
@@ -122,7 +120,7 @@ void SUNITDMG_SetMissileDamageFlagsForNearbyUnits(D2GameStrc* ptGame, UNIT* hMis
 void MONSTERUNIQUE_CastSuicideExplodeMissile(D2GameStrc* ptGame, UNIT* hUnit, int nUMod, int nArg4)
 {
 #line 3191 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)sub_00000001403A85A0(ptGame->gameVersion, (short)UnitGetClassEx(hUnit, __FILE__, __LINE__));
+    D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(ptGame->gameVersion, (short)UnitGetClassEx(hUnit, __FILE__, __LINE__)));
     const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
     UNIT* hMissile = nullptr;
     int nKind = ptMonsterStats->awKind[gameCreateInfo.bDifficultyLevel];
@@ -138,7 +136,7 @@ void MONSTERUNIQUE_CastSuicideExplodeMissile(D2GameStrc* ptGame, UNIT* hUnit, in
     D2DamageStrc tDamage = {};
     tDamage.tHead.nPhysicalDamage = nDamage;
     tDamage.tHead.wResultFlags |= 8;
-    int nCastId = GameGetNextCastId((D2GameStrc*)ptGame);
+    int nCastId = GameGetNextCastId(ptGame);
     if (nKind == 1)
     {
         tDamage.tHead.n20 = nDamage;

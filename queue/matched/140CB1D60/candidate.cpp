@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct MissileParams;
@@ -28,12 +30,11 @@ struct Object_14057F5D0
 
 extern int g_0000000145D2F4E0[];   // 0x0000000145D2F4E0
 extern int g_0000000145D2F4F8[];   // 0x0000000145D2F4F8
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
-int sub_0000000140B99640(void*);   // 0x0000000140B99640
-UNIT* sub_0000000140DDB8E0(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
+int GameGetNextCastId(void*);   // 0x0000000140B99640
+// iblis: differs the types here are placeholders, and the code is the same
+UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 
 // 0x0000000140CB1D60
 void sub_0000000140CB1D60(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
@@ -46,7 +47,7 @@ void sub_0000000140CB1D60(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     tLocal1.n24 = UnitGetGameX(pArg2);
     tLocal1.n28 = UnitGetGameY(pArg2);
     tLocal1.n40 = StatsGetCurrentStat(pArg2, 12, 0);
-    tLocal1.n68 = sub_0000000140B99640(pArg1);
+    tLocal1.n68 = GameGetNextCastId(pArg1);
     tLocal1.n20 = 225;
     tLocal1.n70 = 1;
     for (int nLocal2 = 0; nLocal2 < 4; ++nLocal2)
@@ -60,7 +61,7 @@ void sub_0000000140CB1D60(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
             tLocal1.n74 = nLocal5;
             tLocal1.n2C = nLocal3;
             tLocal1.n30 = nLocal4;
-            sub_0000000140DDB8E0(pArg1, (MissileParams*)(&tLocal1));
+            MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal1));
         }
     }
 }

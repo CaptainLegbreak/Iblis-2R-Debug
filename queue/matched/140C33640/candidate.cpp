@@ -1,5 +1,6 @@
 // Immolation Arrow's fire: a missile on every free place of a circle, told to the clients five at a time.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct MissileParams;
@@ -36,11 +37,10 @@ struct D2MissileStrc
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int MISSMODE_CheckDistanceAndLineOfSight(ROOM* hRoom, int nSquare, int nX, int nY, int nDX, int nDY);   // 0x0000000140C33580
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300

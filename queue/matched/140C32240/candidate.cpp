@@ -1,4 +1,6 @@
 // Fills a damage record from the missile's stats, with what they add against the target's kind.
+#include "D2Common/CmnAccess.h"
+
 struct UNIT;
 // iblis: std:c++17
 struct D2GameStrc
@@ -85,18 +87,17 @@ struct D2StatEx
 };
 
 int MISSMODE_RollDamageValue(void* hMissile, int nMinStat, int nMaxStat, int nPercentStat);   // 0x0000000140C31E50
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140C31FB0(UNIT*);   // 0x0000000140C31FB0
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void* sub_0000000140C23EE0(void*, void*, unsigned char);   // 0x0000000140C23EE0
 int sub_0000000140ADBBB0(UNIT*);   // 0x0000000140ADBBB0
 int sub_0000000140ADBC60(UNIT*);   // 0x0000000140ADBC60
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 int sub_0000000140916770(UNIT*, int, void*, int);   // 0x0000000140916770
 int sub_0000000140C2EF60(unsigned char, int, int);   // 0x0000000140C2EF60
 void* sub_0000000140912480(UNIT*, int, unsigned short);   // 0x0000000140912480
-void sub_0000000140C23FC0(void*, float);   // 0x0000000140C23FC0
+void SUNITDMG_ScaleDamage(void*, float);   // 0x0000000140C23FC0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C321D0(void*, void*);   // 0x0000000140C321D0
 
 // 0x0000000140C32240
@@ -143,7 +144,7 @@ void MISSMODE_FillDamageParams(D2GameStrc* ptGame, UNIT* hOwner, UNIT* hMissile,
         if (UnitGetType(hTarget) == 1)
         {
 #line 622 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-            D2MonStatsTxt* ptMonStatsTxt = (D2MonStatsTxt*)sub_00000001403A85A0(ptGame->gameVersion, UnitGetClassEx(hTarget, __FILE__, __LINE__));
+            D2MonStatsTxt* ptMonStatsTxt = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(ptGame->gameVersion, UnitGetClassEx(hTarget, __FILE__, __LINE__)));
             if (ptMonStatsTxt && ptMonStatsTxt->wMonStatsEx > 0)
             {
                 int nMonType = ptMonStatsTxt->wMonStatsEx;
@@ -172,6 +173,6 @@ void MISSMODE_FillDamageParams(D2GameStrc* ptGame, UNIT* hOwner, UNIT* hMissile,
         ptDamage->tHead.n00 |= 0x400;
     D2StatEx* ptStat = (D2StatEx*)sub_0000000140912480(hMissile, 360, 0);
     if (ptStat)
-        sub_0000000140C23FC0(ptDamage, ptStat->nValue / 100.0f);
+        SUNITDMG_ScaleDamage(ptDamage, ptStat->nValue / 100.0f);
     sub_0000000140C321D0(hMissile, ptDamage);
 }

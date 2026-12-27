@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_140C9ED20;
 struct Object_140CC0E60;
@@ -15,8 +18,6 @@ struct Object_140C9ED20
     unsigned char n106;                     // 0x106
 };
 
-int sub_000000014049F0B0(unsigned char, int, int);   // 0x000000014049F0B0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 void D2GAME_AICORE_WalkToOwner(void*, void*, UNIT*, unsigned char, unsigned short);   // 0x0000000140CC8830

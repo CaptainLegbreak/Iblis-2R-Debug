@@ -1,6 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -51,15 +52,12 @@ struct Object_140CE8630_5
     void* _unk0x00[3];
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void DUNGEON_GetAdjacentRoomsListFromRoom(Object_14090BA80*, void**, int*);   // 0x000000014090BA80
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D2F20(void*);   // 0x00000001409D2F20
 int sub_00000001409D2F70(void*);   // 0x00000001409D2F70
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
 // iblis: differs the types here are placeholders, and the code is the same

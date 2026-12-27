@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2DynamicPathStrc;
 struct D2GameStrc;
@@ -8,7 +12,7 @@ struct UNIT;
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;                 // 0x106
 };
 struct Record_1400C5F30
 {
@@ -16,13 +20,9 @@ struct Record_1400C5F30
     int an5C[1];                            // 0x5C
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-int sub_00000001409E7B60(void*, void*, int, int);   // 0x00000001409E7B60
+int PATH_CalculatePath(void*, void*, int, int);   // 0x00000001409E7B60
 void sub_00000001409E8EF0(void*, unsigned int, unsigned int);   // 0x00000001409E8EF0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
+// iblis: differs the types here are placeholders, and the code is the same
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int PATH_GetPrecisionX(D2DynamicPathStrc const*);   // 0x0000000140A3EBF0
@@ -33,13 +33,14 @@ void sub_0000000140AF1C20(void*, int);   // 0x0000000140AF1C20
 int sub_0000000140AF2460(void*);   // 0x0000000140AF2460
 void sub_0000000140AF24A0(void*, int);   // 0x0000000140AF24A0
 int sub_0000000140C30D70(D2GameStrc*, UNIT*);   // 0x0000000140C30D70
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140C38EC0
 int sub_0000000140C38EC0(D2GameStrc* pArg1, UNIT* pArg2)
 {
     int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0xBDE);
-    unsigned char nLocal2 = pArg1->nDataSet;
-    Record_1400C5F30* pLocal3 = sub_00000001403A81B0(nLocal2, nLocal1);
+    unsigned char nLocal2 = pArg1->gameVersion;
+    Record_1400C5F30* pLocal3 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal2, nLocal1));
     if (!pLocal3)
         return 2;
     int nLocal4 = pLocal3->an5C[0] < 1 ? 1 : pLocal3->an5C[0];
@@ -56,7 +57,7 @@ int sub_0000000140C38EC0(D2GameStrc* pArg1, UNIT* pArg2)
     int nLocal10 = nLocal8;
     int nLocal11;
     int nLocal12;
-    if (sub_0000000140491090(pLocal5, 2))
+    if (sub_0000000140491090((D2SeedStrc*)pLocal5, 2))
     {
         nLocal12 = -nLocal10;
         nLocal11 = nLocal9;
@@ -76,7 +77,7 @@ int sub_0000000140C38EC0(D2GameStrc* pArg1, UNIT* pArg2)
     int nLocal16 = UnitGetGameX(pArg2) + nLocal13;
     D2DynamicPathStrc* pLocal17 = sub_00000001409F41F0(pArg2);
     sub_00000001409E8EF0(pLocal17, nLocal16, nLocal15);
-    sub_00000001409E7B60(sub_00000001409F41F0(pArg2), pArg2, 0, 1);
+    PATH_CalculatePath(sub_00000001409F41F0(pArg2), pArg2, 0, 1);
     sub_0000000140AF1C20(pArg2, PATH_GetPrecisionX((D2DynamicPathStrc const*)pLocal5));
     nLocal6 = (unsigned short)nLocal14;
     nLocal6 <<= 16;

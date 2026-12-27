@@ -1,4 +1,6 @@
 // Makes the monsters again that were put away with a room.
+#include "D2Common/CmnAccess.h"
+
 struct ROOM;
 struct UNIT;
 // iblis: std:c++17
@@ -7,13 +9,12 @@ struct D2CoordStrc
     int nX;                                 // 0x00
     int nY;                                 // 0x04
 };
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 struct D2GameStrc
 {
     char _unk0x000[0x106];
     unsigned char gameVersion;              // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                        // 0x170
     char _unk0x174[0x64];
     void* aptRegions[1];                    // 0x1D8
 };
@@ -84,8 +85,7 @@ UNIT* SUNIT_GetServerUnit(D2GameStrc*, int, int);   // 0x0000000140C99C80
 void SUNIT_Restore(D2GameStrc*, UNIT*, ROOM*, int, int);   // 0x0000000140C9D2A0
 // iblis: differs the records it takes are written out in this unit
 void sub_0000000140CC4A10(D2GameStrc*, void*);   // 0x0000000140CC4A10
-// iblis: differs the records it takes are written out in this unit
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* sub_0000000140CA4310(D2GameStrc*, ROOM*, int, int, int, int, int, int, void*, unsigned short);   // 0x0000000140CA4310
 // iblis: differs the records it takes are written out in this unit
 void sub_0000000140D84790(D2GameStrc*, ROOM*, int, int, int, D2InactiveMonsterStrc*, int, int);   // 0x0000000140D84790
@@ -103,9 +103,7 @@ void sub_0000000140CC4CD0(D2GameStrc*, UNIT*, int, int, int, int, void*);   // 0
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
 // iblis: differs the records it takes are written out in this unit
 void sub_0000000140CC00A0(D2GameStrc*, UNIT*, void*, int);   // 0x0000000140CC00A0
-// iblis: differs the records it takes are written out in this unit
-void* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
-// iblis: differs the records it takes are written out in this unit
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140D841C0(D2GameStrc*, UNIT*, D2InactiveMonsterStrc*);   // 0x0000000140D841C0
 // iblis: differs the records it takes are written out in this unit
 unsigned char* MONSTERUNIQUE_GetUMods(UNIT*);   // 0x0000000140A80730
@@ -166,7 +164,7 @@ void SUNITINACTIVE_RestoreInactiveMonsters(D2GameStrc* ptGame, ROOM* hRoom)
         unsigned short wFlags = 0x462;
         if (ptInactive->dwTypeFlags & 64)
             wFlags |= 8;
-        D2MonStatsTxt* ptMonStatsTxt = (D2MonStatsTxt*)sub_00000001403A85A0(ptGame->gameVersion, nClassId);
+        D2MonStatsTxt* ptMonStatsTxt = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(ptGame->gameVersion, nClassId));
         if (ptMonStatsTxt->anFlags[1] & gdwBitMasks[6])
             wFlags |= 0x80;
         int nKind = 0;
@@ -231,7 +229,7 @@ void SUNITINACTIVE_RestoreInactiveMonsters(D2GameStrc* ptGame, ROOM* hRoom)
         {
             sub_0000000140CC4CD0(ptGame, hUnit, ptInactive->nOwnerGUID, 1, ptInactive->dwTypeFlags & 8, ptInactive->dwTypeFlags & 16, ptInactive->pMinionList);
             STATLIST_SetUnitStat(hUnit, 13, ptInactive->nExperience, 0);
-            if (ptGame->dwGameFrame - ptInactive->nGameFrame >= 7500u)
+            if (ptGame->nFrame - ptInactive->nGameFrame >= 7500u)
             {
                 STATLIST_SetUnitStat(hUnit, 7, ptInactive->nMaxLife, 0);
                 STATLIST_SetUnitStat(hUnit, 6, ptInactive->nMaxLife, 0);
@@ -243,7 +241,7 @@ void SUNITINACTIVE_RestoreInactiveMonsters(D2GameStrc* ptGame, ROOM* hRoom)
             }
             if (nKind == 1)
                 STATLIST_SetUnitStat(hUnit, 74, 0, 0);
-            sub_0000000140CC00A0(ptGame, hUnit, CMNACCESS_GetMonsterUnk30(hUnit), ptInactive->nCommand);
+            sub_0000000140CC00A0(ptGame, hUnit, ((void*)CMNACCESS_GetMonsterUnk30(hUnit)), ptInactive->nCommand);
             sub_0000000140D841C0(ptGame, hUnit, ptInactive);
             unsigned char* ptSaved = ptInactive->abUMods;
             unsigned char* ptMods = MONSTERUNIQUE_GetUMods(hUnit);

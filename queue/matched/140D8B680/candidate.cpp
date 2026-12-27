@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2CoordStrc;
 struct D2GameStrc;
@@ -28,21 +32,13 @@ struct Object_140D8B680_1
     unsigned char a3C[1];
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern int gbPlaceMonsters;   // 0x00000001499C32B0
-int DataTablesGetMonsterCount(unsigned char);   // 0x00000001403A8560
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-short sub_00000001403A8E10(unsigned char, int);   // 0x00000001403A8E10
-void* sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
-// iblis: differs the caller takes 8 bytes
 int RoomGetLevelID(void*);   // 0x000000014090C630
 int sub_000000014090C740(void*);   // 0x000000014090C740
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 void sub_00000001409F5B70(void*, int);   // 0x00000001409F5B70
 int sub_0000000140A8ED40(unsigned char);   // 0x0000000140A8ED40
 int sub_0000000140ADD550(unsigned char, ROOM*, int);   // 0x0000000140ADD550
-int sub_0000000140ADEB60(unsigned char, int, int);   // 0x0000000140ADEB60
-int sub_0000000140ADECE0(unsigned char, short);   // 0x0000000140ADECE0
 int sub_0000000140BCA880(D2GameStrc*, D2MonsterRegionStrc*, ROOM*, void**, unsigned char, int);   // 0x0000000140BCA880
 // iblis: differs the types here are placeholders, and the code is the same
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
@@ -282,7 +278,7 @@ void* sub_0000000140D8B680(Object_140D8B680* pArg1, void* pArg2, int nArg3, int 
         unsigned char nLocal16 = pArg1->n106;
         nArg3 = sub_0000000140ADD550(nLocal16, (ROOM*)pArg2, nLocal15);
         nArg3 = sub_0000000140D8D830(pArg1->n106, nArg3, nLocal5);
-        Object_140D8B680_1* pLocal17 = (Object_140D8B680_1*)sub_00000001403A85A0(pArg1->n106, nArg3);
+        Object_140D8B680_1* pLocal17 = (Object_140D8B680_1*)((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->n106, nArg3));
         if (pLocal17->a3C[2] & ((int*)gdwBitMasks)[2])
         {
             nArg7 = (unsigned short)(nArg7 | 8);
@@ -295,7 +291,7 @@ void* sub_0000000140D8B680(Object_140D8B680* pArg1, void* pArg2, int nArg3, int 
         if (pLocal2 && sub_00000001403A8E10(pArg1->n106, nArg3) == 438)
         {
             int nLocal18 = pArg1->n170;
-            unsigned int nLocal19 = nLocal18 + (int)(long long)sub_0000000140491090(UNITS_GetSeed((UNIT*)pLocal2), 50) + 250;
+            unsigned int nLocal19 = nLocal18 + (int)(long long)((void*)sub_0000000140491090(UNITS_GetSeed((UNIT*)pLocal2), 50)) + 250;
             EVENT_SetEvent((Game*)pArg1, (Unit*)pLocal2, 7, nLocal19, 34, 0, 0);
         }
         if (pLocal2 && nLocal13 == 12)

@@ -1,5 +1,6 @@
 // Gives a unique monster drain of mana from its level, more to the leader than to its group.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct Local;
 struct UNIT;
@@ -39,14 +40,11 @@ struct D2MonLvlTxt
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2GameStrc* SUNIT_GetGameFromUnit(UNIT*);   // 0x0000000140C9CF50
 GameCreateInfo sub_0000000140C99B60(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140C99B60
 // iblis: differs the assert names this record gameCreateInfo; its type is written out in this unit
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_0000000140AC1780(unsigned char);   // 0x0000000140AC1780
-void* sub_0000000140AC17C0(unsigned char nVersion, int nLevel);   // 0x0000000140AC17C0
-// iblis: differs the record is written out in this unit
 int sub_0000000140CAB0B0(unsigned char, int);   // 0x0000000140CAB0B0
 void sub_0000000140912830(UNIT*, int, int, unsigned short);   // 0x0000000140912830
 void MONSTERUNIQUE_UMod8_Resistant(UNIT* hUnit, int nUMod, int bUnique);   // 0x0000000140A80950
@@ -68,7 +66,7 @@ void MONSTERUNIQUE_UMod25_ManaSteal(UNIT* hUnit, int nUMod, int bUnique)
     int bExpansion = gameCreateInfo.eGameType == GameType::Local && gameCreateInfo.bExpansion == 0 ? 0 : 1;
     int nLevel = StatsGetCurrentStat(hUnit, 12, 0);
     nLevel = D2_MIN(D2_MAX(nLevel, 1), sub_0000000140AC1780(ptGame->gameVersion) - 1);
-    D2MonLvlTxt* ptMonLvlTxt = (D2MonLvlTxt*)sub_0000000140AC17C0(ptGame->gameVersion, nLevel);
+    D2MonLvlTxt* ptMonLvlTxt = (D2MonLvlTxt*)((void*)sub_0000000140AC17C0(ptGame->gameVersion, nLevel));
     if (!ptMonLvlTxt)
         return;
     int nMinimum = ptMonLvlTxt->anDamage[bExpansion][nDifficulty];

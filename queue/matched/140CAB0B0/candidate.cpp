@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -14,7 +16,6 @@ struct Object_140CAB0B0
 };
 
 int DataTablesGetMonsterUniqueCount(unsigned char);   // 0x0000000140CBDAA0
-void* sub_0000000140CBDAE0(unsigned char, int);   // 0x0000000140CBDAE0
 
 // 0x0000000140CAB0B0
 int sub_0000000140CAB0B0(unsigned char nArg1, int nArg2)
@@ -25,7 +26,7 @@ int sub_0000000140CAB0B0(unsigned char nArg1, int nArg2)
     {
         return 0;
     }
-    Object_140CAB0B0* pLocal1 = (Object_140CAB0B0*)sub_0000000140CBDAE0(nArg1, nArg2);
+    Object_140CAB0B0* pLocal1 = (Object_140CAB0B0*)((void*)sub_0000000140CBDAE0(nArg1, nArg2));
     if (!pLocal1)
     {
         return 0;

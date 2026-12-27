@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct MonsterData;
 struct UNIT;
@@ -9,12 +12,11 @@ struct Object_140CA97F0
     unsigned char a20[1];
 };
 
-MonsterData* UnitGetMonsterData(UNIT*);   // 0x0000000140618EF0
 
 // 0x0000000140CA97F0
 bool sub_0000000140CA97F0(void* pArg1, unsigned char nArg2)
 {
-    Object_140CA97F0* pLocal1 = (Object_140CA97F0*)UnitGetMonsterData((UNIT*)pArg1);
+    Object_140CA97F0* pLocal1 = (Object_140CA97F0*)((MonsterData*)UnitGetMonsterData((UNIT*)pArg1));
     if (!pLocal1)
     {
         return false;

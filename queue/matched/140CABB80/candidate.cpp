@@ -1,5 +1,7 @@
 // Picks a unique monster's modifier by weight, among those it may have and has not yet; a weight can also force one or rule it out.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct UNIT;
@@ -62,13 +64,11 @@ struct D2UModWeightsStrc
 };
 
 GameCreateInfo sub_0000000140C99B60(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140C99B60
-// iblis: differs the assert names this record gameCreateInfo; its type is written out in this unit
-void* sub_0000000140CBDAE0(unsigned char, int);   // 0x0000000140CBDAE0
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetMonsterUniqueCount(unsigned char);   // 0x0000000140CBDAA0
 int MONSTERUNIQUE_CanAssignUMod(UNIT* hUnit, D2MonUModTxt* ptUModTxt, int bExpansion);   // 0x0000000140CAB3E0
 // iblis: differs the records it takes are written out in this unit
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 
 // 0x0000000140CABB80
 int MONSTERUNIQUE_RollNonChampionUMod(D2GameStrc* ptGame, UNIT* hUnit, unsigned char* pUsed, D2UModWeightsStrc& tWeights)
@@ -87,7 +87,7 @@ int MONSTERUNIQUE_RollNonChampionUMod(D2GameStrc* ptGame, UNIT* hUnit, unsigned 
     D2UModPickStrc tPick[256];
     int nPicks = 0;
     int nTotal = 0;
-    D2MonUModTxt* ptUModTxt = (D2MonUModTxt*)sub_0000000140CBDAE0(ptGame->gameVersion, 0);
+    D2MonUModTxt* ptUModTxt = (D2MonUModTxt*)((void*)sub_0000000140CBDAE0(ptGame->gameVersion, 0));
     int nUMods = DataTablesGetMonsterUniqueCount(ptGame->gameVersion);
     for (int i = 0; i < nUMods; ++i, ++ptUModTxt)
     {

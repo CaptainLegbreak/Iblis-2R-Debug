@@ -1,6 +1,8 @@
 // Makes a super unique monster with its modifiers, its group and what else belongs to it.
 #include "D2Assert.h"
 #include <cstring>
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2AiControlStrc;
 struct D2SeedStrc;
@@ -46,7 +48,6 @@ struct D2UModWeightsStrc
     ~D2UModWeightsStrc();   // 0x0000000140CBB980
 };
 extern int gbAllowSuperUniqueAgain;   // 0x0000000149E9FCDC
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 
 void* DATATBLS_GetSuperUniquesTxtRecord(unsigned char, int);   // 0x0000000140A8ECC0
 // iblis: differs the types here are placeholders, and the code is the same
@@ -68,16 +69,13 @@ void MONSTERUNIQUE_SpawnMinionGroup(D2GameStrc* ptGame, ROOM* hRoom, void* pArg3
 // iblis: differs the records it takes are written out in this unit
 void sub_0000000140CAFF80(void*, void*, void*, void*);   // 0x0000000140CAFF80
 void MONSTERUNIQUE_UMod30_AuraEnchanted(UNIT* hUnit, int nUMod, int bUnique);   // 0x0000000140CADE90
-// iblis: differs the records it takes are written out in this unit
-D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
-int sub_0000000140CBE030(unsigned char, int);   // 0x0000000140CBE030
+// iblis: differs the types here are placeholders, and the code is the same
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 int sub_0000000140D9DB50(D2GameStrc*, UNIT*, int);   // 0x0000000140D9DB50
 void sub_0000000140CC00A0(void*, void*, void*, int);   // 0x0000000140CC00A0
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140D9C140(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140D9C140
-// iblis: differs the records it takes are written out in this unit
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 void sub_0000000140CA4040(void*, UNIT*, int, int, int, unsigned short);   // 0x0000000140CA4040
 void sub_0000000140CA4A80(D2GameStrc* ptGame, UNIT* hUnit, int nClassId, int nArg4, int nArg5, int nArg6, unsigned short wFlags);   // 0x0000000140CA4A80
@@ -156,7 +154,7 @@ UNIT* GAME_GenerateUniqueMonster(D2GameStrc* ptGame, ROOM* hRoom, int nX, int nY
     D2_ASSERT(nK < (UNIQUE_MAX_MODS - (4 + ptGame->bDifficultyLevel)));
     {
         D2UModWeightsStrc tWeights;
-        sub_0000000140CAB6B0((D2GameStrc*)ptGame, hUnit, &tWeights);
+        sub_0000000140CAB6B0(ptGame, hUnit, &tWeights);
         for (int i = 0; i < ptGame->bDifficultyLevel; ++i)
         {
             int nUMod = MONSTERUNIQUE_RollNonChampionUMod(ptGame, hUnit, abUsed, &tWeights);

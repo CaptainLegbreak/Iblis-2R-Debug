@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct D2GameStrc;
@@ -12,13 +15,13 @@ struct D2MonsterModeEvent
     void* _unk0x20[3];
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_000000014041DF40(int);   // 0x000000014041DF40
 void sub_00000001409E9DD0(D2DynamicPathStrc*, bool);   // 0x00000001409E9DD0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
-void sub_0000000140C16DB0(UNIT*, int, D2MonsterModeEvent*);   // 0x0000000140C16DB0
+void MONSTERMODE_GetModeChangeInfo(UNIT*, int, D2MonsterModeEvent*);   // 0x0000000140C16DB0
+// iblis: differs the types here are placeholders, and the code is the same
 void D2GAME_ModeChange(D2GameStrc*, D2MonsterModeEvent*, int);   // 0x0000000140C16F40
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140E8FF90(UNIT*, UNIT*);   // 0x0000000140E8FF90
 
 // 0x0000000140CC90B0
@@ -63,7 +66,7 @@ void sub_0000000140CC90B0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4
     if (nLocal5 < nLocal7)
         nLocal14 = -1;
     D2MonsterModeEvent tLocal15;
-    sub_0000000140C16DB0(pArg2, nArg4, &tLocal15);
+    MONSTERMODE_GetModeChangeInfo(pArg2, nArg4, &tLocal15);
     sub_00000001409E9DD0(sub_00000001409F41F0(pArg2), true);
     tLocal15.nX = nLocal6 + nLocal13 * nLocal1 * nLocal8;
     tLocal15.nY = nLocal7 + nLocal14 * nLocal1 * nLocal9;

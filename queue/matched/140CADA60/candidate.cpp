@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -37,11 +39,8 @@ struct Object_140CADA60_4
     int n28;                            // 0x28
 };
 
-short sub_00000001403A8E10(unsigned char, int);   // 0x00000001403A8E10
-int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
 void sub_0000000140912830(UNIT*, int, int, unsigned short);   // 0x0000000140912830
 void* DATATBLS_GetDifficultyLevelsTxtRecord(unsigned char, int);   // 0x0000000140924E60
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void* sub_0000000140C99B60(void*, void*, void*);   // 0x0000000140C99B60
 // iblis: differs structs passed by value are written the way the compiler passes them
 D2GameStrc* SUNIT_GetGameFromUnit(UNIT*);   // 0x0000000140C9CF50

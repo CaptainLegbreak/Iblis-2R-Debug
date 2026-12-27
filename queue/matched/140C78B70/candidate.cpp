@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "Fog/NarrowCast.h"
 
 struct D2PlayerDataStrc;
 struct Object_140C83480;
@@ -44,7 +47,6 @@ struct Object_140C78B70_3
 };
 
 void sub_000000014037ECD0(void*, void*);   // 0x000000014037ECD0
-int sub_0000000140382210(void*);   // 0x0000000140382210
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
@@ -68,7 +70,7 @@ void ClientSend_SCMD_NEWCLIENT(void* pArg1, void* pArg2, D2ClientStrc* pArg3)
     Object_140C78B70 tLocal2;
     memset(&tLocal2, 0, 351);
     tLocal2.n00 = 91;
-    sub_0000000140C83E80((D2ClientStrc*)pArg3, (void**)(&tLocal2.n03));
+    sub_0000000140C83E80(pArg3, (void**)(&tLocal2.n03));
     tLocal2.n0B = UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0x68C);
     tLocal2.n0F = (unsigned char)UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0x68D);
     tLocal2.n4D = (unsigned short)StatsGetCurrentStat((UNIT*)pArg2, 12, 0);
@@ -85,7 +87,7 @@ void ClientSend_SCMD_NEWCLIENT(void* pArg1, void* pArg2, D2ClientStrc* pArg3)
     pLocal3 = (Object_140C78B70_3*)((char*)pLocal3 + strlen((const char*)pLocal3) + 1);
     void* pLocal4 = (void*)((char*)(&pLocal3->n5F) - (char*)(&tLocal2.n5F));
     tLocal2.n01 = *(unsigned short*)((char*)&pLocal4 + 0);
-    D2GAME_PACKETS_SendPacket(pArg1, (long long)(&tLocal2), (long long)sub_0000000140382210(pLocal4));
+    D2GAME_PACKETS_SendPacket(pArg1, (long long)(&tLocal2), (long long)sub_0000000140382210((unsigned long long)pLocal4));
     if (!UnitGetType((UNIT*)pArg2))
     {
         sub_0000000140D784D0(pArg1, (UNIT*)pArg2);

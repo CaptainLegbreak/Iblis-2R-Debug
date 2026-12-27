@@ -1,4 +1,6 @@
 // The class a monster turns into: the one asked for, or in turn one of the two of its class.
+#include "D2Common/CmnAccess.h"
+
 struct UNIT;
 // iblis: std:c++17
 struct D2SpawnClassStrc
@@ -13,10 +15,6 @@ struct D2MonStatsTxt
     short awSpawn[2];                       // 0x5A
 };
 
-unsigned char UnitGetGameVersion(const UNIT*);   // 0x00000001409F3830
-int DataTablesGetMonsterCount(unsigned char);   // 0x00000001403A8560
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 
 // 0x0000000140CB4B80
 unsigned short MONSTERUNIQUE_GetSpawnClass(UNIT* hUnit, D2SpawnClassStrc* ptSpawn, int* pnNext)
@@ -33,7 +31,7 @@ unsigned short MONSTERUNIQUE_GetSpawnClass(UNIT* hUnit, D2SpawnClassStrc* ptSpaw
         if (ptSpawn->nKind == 1)
         {
 #line 4699 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-            D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)sub_00000001403A85A0(nVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__));
+            D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__)));
             if (ptMonsterStats && ptMonsterStats->awSpawn[0] > -1 && ptMonsterStats->awSpawn[0] < DataTablesGetMonsterCount(nVersion))
             {
                 int nClasses = 1;

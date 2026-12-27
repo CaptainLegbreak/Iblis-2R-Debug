@@ -1,4 +1,6 @@
 // Holy Bolt's hit: heals the owner's side, hits the kinds of unit its parameters name.
+#include "D2Common/CmnAccess.h"
+
 struct D2SeedStrc;
 struct UNIT;
 struct D2GameStrc;
@@ -26,8 +28,6 @@ struct D2SkillsTxt
     int dwMinCalc[6];                       // 0x190
 };
 
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
@@ -35,8 +35,6 @@ UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
 int sub_0000000140C9DA60(D2GameStrc*, UNIT*, UNIT*, int);   // 0x0000000140C9DA60
 // iblis: differs the types here are placeholders, and the code is the same
 int SUNIT_CanAllyBeTargetedBySkill(D2GameStrc*, void*, void*, int);   // 0x0000000140C9DB50
-// iblis: differs the types here are placeholders, and the code is the same
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
@@ -49,7 +47,6 @@ void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912
 // iblis: differs the types here are placeholders, and the code is the same
 void UNITS_SetOverlay(void*, unsigned int, int);   // 0x00000001409FFC40
 // iblis: differs the types here are placeholders, and the code is the same
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_0000000140ADBC60(UNIT*);   // 0x0000000140ADBC60
 int sub_0000000140ADBBB0(UNIT*);   // 0x0000000140ADBBB0
 
@@ -57,7 +54,7 @@ int sub_0000000140ADBBB0(UNIT*);   // 0x0000000140ADBBB0
 int MISSMODE_SrvHit07_HolyBolt_FistOfTheHeavenBolt(D2GameStrc* ptGame, UNIT* hMissile, UNIT* hTarget)
 {
 #line 3401 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2MissilesTxt* ptMissilesTxt = (D2MissilesTxt*)sub_00000001403A81B0(ptGame->gameVersion, UnitGetClassEx(hMissile, __FILE__, __LINE__));
+    D2MissilesTxt* ptMissilesTxt = (D2MissilesTxt*)((Record_1400C5F30*)DataTables_GetMissileTxt(ptGame->gameVersion, UnitGetClassEx(hMissile, __FILE__, __LINE__)));
     if (!ptMissilesTxt)
         return 1;
     if (!hTarget)
@@ -65,7 +62,7 @@ int MISSMODE_SrvHit07_HolyBolt_FistOfTheHeavenBolt(D2GameStrc* ptGame, UNIT* hMi
     int nSkillId = sub_0000000140AF0260(hMissile);
     int nLevel = sub_0000000140AF0030(hMissile);
     UNIT* hOwner = SUNIT_GetOwner(ptGame, hMissile);
-    if (ptMissilesTxt->dwHitPar[0] && hOwner && (sub_0000000140C9DA60((D2GameStrc*)ptGame, hOwner, hTarget, nSkillId) || SUNIT_CanAllyBeTargetedBySkill((D2GameStrc*)ptGame, hOwner, hTarget, nSkillId)))
+    if (ptMissilesTxt->dwHitPar[0] && hOwner && (sub_0000000140C9DA60(ptGame, hOwner, hTarget, nSkillId) || SUNIT_CanAllyBeTargetedBySkill(ptGame, hOwner, hTarget, nSkillId)))
     {
         const D2SkillsTxt* ptSkill = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
         if (!ptSkill)

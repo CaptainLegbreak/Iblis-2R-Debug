@@ -1,4 +1,6 @@
 // Grim Ward's scare: a monster near the ward runs away.
+#include "D2Common/CmnAccess.h"
+
 struct UNIT;
 struct Object_140C9ED20;
 // iblis: std:c++17
@@ -17,17 +19,13 @@ struct D2SkillsTxt
 
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
 // iblis: differs the types here are placeholders, and the code is the same
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 int sub_0000000140AF1AE0(void*);   // 0x0000000140AF1AE0
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
 int PATH_ComputeSquaredDistance(int, int, int, int);   // 0x00000001409EA270
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_0000000140860CA0(unsigned char, int);   // 0x0000000140860CA0
 int sub_0000000140899EF0(unsigned char, int);   // 0x0000000140899EF0
 void sub_0000000140E8EBD0(D2GameStrc* ptGame, void* pSource, UNIT* hUnit, int nSkillId, int nLength, int nDistance);   // 0x0000000140E8EBD0

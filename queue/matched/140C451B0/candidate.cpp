@@ -1,5 +1,6 @@
 // A hit that fires missiles: one from where it hit, and one at each unit around, as many as its class says.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct Record_1400C5F30;
@@ -131,14 +132,10 @@ struct D2MissileGroupStrc
     void Send();   // 0x0000000140C53940
 };
 
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001403361E0(void* pMemory, int nBytes);   // 0x00000001403361E0
-// iblis: differs the records it takes are written out in this unit
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
@@ -153,7 +150,7 @@ void sub_0000000140BEEEB0(void*, void*);   // 0x0000000140BEEEB0
 int MISSMODE_SrvHit_FireAtUnitsAround(D2GameStrc* ptGame, UNIT* hMissile, UNIT* hTarget)
 {
 #line 7362 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2MissilesTxt* ptStats = (D2MissilesTxt*)sub_00000001403A81B0(ptGame->gameVersion, UnitGetClassEx(hMissile, __FILE__, __LINE__));
+    D2MissilesTxt* ptStats = (D2MissilesTxt*)((Record_1400C5F30*)DataTables_GetMissileTxt(ptGame->gameVersion, UnitGetClassEx(hMissile, __FILE__, __LINE__)));
     if (!ptStats)
         return 1;
 #line 7369 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
@@ -188,7 +185,7 @@ int MISSMODE_SrvHit_FireAtUnitsAround(D2GameStrc* ptGame, UNIT* hMissile, UNIT* 
         int nRange = sub_0000000140AE7410(ptGame->gameVersion, hMissile, SUNIT_GetOwner(ptGame, hMissile), ptStats->dwHoming, UnitGetClassEx(hMissile, __FILE__, __LINE__), sub_0000000140AF0030(hMissile));
         int nSubMissile = ptStats->nHitSubMissile[1] >= 0 ? ptStats->nHitSubMissile[1] : ptStats->nHitSubMissile[0];
         tMissile.n20 = nSubMissile;
-        D2UnitListStrc* ptUnits = (D2UnitListStrc*)sub_0000000140BEEDA0((D2GameStrc*)ptGame, hMissile, nRange, UnitGetGameX(hMissile), UnitGetGameY(hMissile));
+        D2UnitListStrc* ptUnits = (D2UnitListStrc*)sub_0000000140BEEDA0(ptGame, hMissile, nRange, UnitGetGameX(hMissile), UnitGetGameY(hMissile));
         if (ptUnits)
         {
             int nCount = 0;

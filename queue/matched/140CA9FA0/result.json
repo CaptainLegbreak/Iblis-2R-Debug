@@ -4,7 +4,13 @@
  "target": "MONSTERUNIQUE_ApplyTerrorZone",
  "problems": [],
  "functions_verified": [
-  "0x0000000140CA9FA0"
+  "0x0000000140AD1ED0",
+  "0x0000000140CA9FA0",
+  "0x0000000140CBAC00",
+  "0x0000000140CBBFD0",
+  "0x0000000140CBC0F0",
+  "0x0000000140CBCC60",
+  "0x0000000140CBDAE0"
  ],
  "imports": {},
  "source_sha256": "f020095b8c4f0db2e49a2b4f1853b6783ec44c140b53c73dd950049330d7e98f",
@@ -29,6 +35,23 @@
     "0x0000000140CA9FA0"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2d-q7x4",
+   "verified": "2026-12-27 11:41:25",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x0000000140AD1ED0",
+    "0x0000000140CA9FA0",
+    "0x0000000140CBAC00",
+    "0x0000000140CBBFD0",
+    "0x0000000140CBC0F0",
+    "0x0000000140CBCC60",
+    "0x0000000140CBDAE0"
+   ],
+   "replaced": "previous2.cpp"
   }
  ]
 }

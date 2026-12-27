@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2PetTypeTxt;
 struct UNIT;
@@ -8,11 +11,6 @@ struct D2PetTypeTxt
     unsigned char an04[1];                  // 0x04
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-unsigned long long sub_0000000140512730(unsigned char, int);   // 0x0000000140512730
-// iblis: differs eight bytes of the result are used here
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void* AIGENERAL_GetMinionOwner(void*);   // 0x0000000140CC44A0
 // iblis: differs the class name of a placeholder constructor is not the function's name
@@ -33,7 +31,7 @@ bool sub_0000000140D83E80(UNIT* pArg1, UNIT* pArg2, unsigned char* pArg3)
     case 0:
         nLocal2 = sub_0000000140D771C0(pArg1, UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitInactive.cpp", 915));
         nLocal3 = UnitGetGameVersion((UNIT const*)pArg2);
-        pLocal1 = (D2PetTypeTxt*)sub_0000000140512730(nLocal3, nLocal2);
+        pLocal1 = (D2PetTypeTxt*)((unsigned long long)sub_0000000140512730(nLocal3, nLocal2));
         if (pLocal1)
             *pArg3 = pLocal1->an04[0] & gdwBitMasks[0] ? true : false;
         return true;

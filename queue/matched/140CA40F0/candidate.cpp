@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_140CA80A0;
 struct ROOM;
@@ -20,10 +23,9 @@ struct Object_140CA80A0
     void* _unk0x38[1];
 };
 
-int UNITS_GetXPosition(UNIT*);   // 0x0000000140391D20
-int UNITS_GetYPosition(UNIT*);   // 0x0000000140391DF0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
-void sub_0000000140CA6820(void*);   // 0x0000000140CA6820
+void D2GAME_SpawnNormalMonster(void*);   // 0x0000000140CA6820
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140CA80A0(Object_140CA80A0*);   // 0x0000000140CA80A0
 
 // 0x0000000140CA40F0
@@ -39,7 +41,7 @@ void sub_0000000140CA40F0(void* pArg1, void* pArg2, UNIT* pArg3, int nArg4, int 
     tLocal1.p00 = pArg1;
     tLocal1.p10 = pArg2;
     tLocal1.n30 = nArg7;
-    tLocal1.n24 = UNITS_GetXPosition(pArg3);
-    tLocal1.n28 = UNITS_GetYPosition(pArg3);
-    sub_0000000140CA6820(&tLocal1);
+    tLocal1.n24 = UnitGetGameX(pArg3);
+    tLocal1.n28 = UnitGetGameY(pArg3);
+    D2GAME_SpawnNormalMonster(&tLocal1);
 }

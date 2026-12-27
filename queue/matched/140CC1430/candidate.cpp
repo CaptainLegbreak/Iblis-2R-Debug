@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -20,14 +24,6 @@ struct D2GameStrc
     unsigned char gameVersion;          // 0x106
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-short sub_00000001403A8E10(unsigned char, unsigned int);   // 0x00000001403A8E10
-// iblis: differs the types here are placeholders, and the code is the same
-int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
-int MonsterClassTestFlag(unsigned char, int, int);   // 0x000000014041E790
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 void* sub_000000014090D750(Object_14090D750*, int, int);   // 0x000000014090D750
 // iblis: differs the types here are placeholders, and the code is the same
@@ -36,7 +32,6 @@ void sub_0000000140912830(UNIT*, int, int, unsigned short);   // 0x0000000140912
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
 int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
 // iblis: differs the types here are placeholders, and the code is the same
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
@@ -55,11 +50,11 @@ int sub_0000000140CC1430(D2GameStrc* pArg1, UNIT* pArg2, D2AiTickStrc* pArg3)
         return 0;
     if (!sub_0000000140E90570(pArg3->ptAiControl, 32))
         return 0;
-    if (sub_0000000140491090(UNITS_GetSeed(pArg2), 100) >= 40)
+    if (sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 100) >= 40)
         return 0;
     int nLocal1 = sub_00000001403A8EA0(pArg2);
     unsigned char nLocal2 = pArg1->gameVersion;
-    short nLocal3 = sub_00000001403A8E10(nLocal2, nLocal1);
+    short nLocal3 = sub_00000001403A8E10(nLocal2, (int)nLocal1);
     int nLocal4 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp", 840);
     unsigned char nLocal5 = pArg1->gameVersion;
     int nLocal6 = MonsterClassTestFlag(nLocal5, nLocal4, 1);
@@ -73,7 +68,7 @@ int sub_0000000140CC1430(D2GameStrc* pArg1, UNIT* pArg2, D2AiTickStrc* pArg3)
     int nLocal7 = sub_00000001409F8B50(pArg2);
     if (nLocal7 < 30 || nLocal6 == 0 && pArg3->nDistance < 10)
     {
-        if (sub_0000000140491090(UNITS_GetSeed(pArg2), 100) >= 15)
+        if (sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 100) >= 15)
             return 0;
         ROOM* pLocal8 = UnitGetRoom(pArg2);
         int nLocal9 = UnitGetGameY(pArg2);
@@ -86,7 +81,7 @@ int sub_0000000140CC1430(D2GameStrc* pArg1, UNIT* pArg2, D2AiTickStrc* pArg3)
         pLocal8 = COLLISION_GetRoomBySubTileCoordinates(pLocal8, nLocal12, nLocal13);
         if (!pLocal8 || DungeonTestRoomTown((Room*)pLocal8))
             return 0;
-        if (nLocal7 < 30 && sub_0000000140491090(UNITS_GetSeed(pArg2), 100) < 25 && !StatsGetState_1409D1C80(pArg2, 52))
+        if (nLocal7 < 30 && sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 100) < 25 && !StatsGetState_1409D1C80(pArg2, 52))
         {
             int nLocal14 = StatsGetCurrentStat(pArg2, 12, 0) << 8;
             int nLocal15 = StatsGetCurrentStat(pArg2, 6, 0);

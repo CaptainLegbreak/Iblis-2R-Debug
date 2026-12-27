@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // An assert whose text uses names this unit does not have: the text is given beside the condition.
 #define D2_ASSERT_TEXT(expr, text) \
@@ -40,8 +42,6 @@ struct D2PlayerPetListStrc
     D2PlayerPairStrc* ptPools;          // 0x08
 };
 
-unsigned long long sub_0000000140512730(unsigned char, int);   // 0x0000000140512730
-// iblis: differs eight bytes of the result are used here
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
 int sub_0000000140925240(unsigned char);   // 0x0000000140925240
 void* sub_0000000140D78CD0(unsigned char, void*, int);   // 0x0000000140D78CD0
@@ -71,7 +71,7 @@ void sub_0000000140D78D60(unsigned char nArg1, D2PlayerPetListStrc* ptList)
     }
     for (int nLocal5 = 0; nLocal5 < DataTablesGetNumPetTypes(nArg1); ++nLocal5)
     {
-        Object_140D78D60_2* pLocal6 = (Object_140D78D60_2*)sub_0000000140512730(nArg1, nLocal5);
+        Object_140D78D60_2* pLocal6 = (Object_140D78D60_2*)((unsigned long long)sub_0000000140512730(nArg1, nLocal5));
         if (!pLocal6)
             continue;
         int nLocal7 = pLocal6->n08;

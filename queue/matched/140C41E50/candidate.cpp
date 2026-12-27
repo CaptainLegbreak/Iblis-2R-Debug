@@ -1,5 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 enum
 {
@@ -26,10 +29,6 @@ struct Record_1400C5F30
     int an9C[1];                            // 0x9C
 };
 
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 
 // 0x0000000140C41E50
@@ -39,9 +38,9 @@ void sub_0000000140C41E50(Object_140C41E50* pArg1, UNIT* hMissile, void* pArg3, 
     D2_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
     int nLocal1 = UnitGetClassEx(hMissile, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x17B5);
     unsigned char nLocal2 = pArg1->n106;
-    Record_1400C5F30* pLocal3 = sub_00000001403A81B0(nLocal2, nLocal1);
+    Record_1400C5F30* pLocal3 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal2, nLocal1));
     if (!pLocal3)
         return;
-    if ((int)(long long)sub_0000000140490FC0(UNITS_GetSeed(hMissile), 128, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x17BB) < pLocal3->an9C[0])
+    if ((int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(UNITS_GetSeed(hMissile)), 128, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"), 0x17BB)) < pLocal3->an9C[0])
         pArg4->n04 |= 0x4000;
 }

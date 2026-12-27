@@ -1,5 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -24,7 +27,7 @@ struct Object_14057F5D0
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;                 // 0x106
 };
 struct Record_1400C5F30
 {
@@ -34,28 +37,26 @@ struct Record_1400C5F30
     int an5C[1];                            // 0x5C
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 int sub_0000000140AF0A60(UNIT*);   // 0x0000000140AF0A60
-void sub_0000000140C2FB30(void*, void*, void*, int);   // 0x0000000140C2FB30
+void MISSMODE_SrvDmgHitHandler(void*, void*, void*, int);   // 0x0000000140C2FB30
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140C33EC0(D2GameStrc*, UNIT*);   // 0x0000000140C33EC0
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
-UNIT* sub_0000000140DDB8E0(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
+// iblis: differs the types here are placeholders, and the code is the same
+UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 
 // 0x0000000140C38C20
 int sub_0000000140C38C20(D2GameStrc* pArg1, UNIT* pArg2)
 {
     int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0xBA3);
-    unsigned char nLocal2 = pArg1->nDataSet;
-    Record_1400C5F30* pLocal3 = sub_00000001403A81B0(nLocal2, nLocal1);
+    unsigned char nLocal2 = pArg1->gameVersion;
+    Record_1400C5F30* pLocal3 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal2, nLocal1));
     if (!pLocal3)
         return 2;
     int nLocal4 = sub_0000000140AF0A60(pArg2);
@@ -71,7 +72,7 @@ int sub_0000000140C38C20(D2GameStrc* pArg1, UNIT* pArg2)
         return sub_0000000140C33EC0(pArg1, pArg2);
     int nLocal6 = UnitGetGameX(pArg2);
     sub_0000000140A3EC10(UNITS_GetSeed(pArg2), nLocal6);
-    int nLocal7 = sub_0000000140491090(UNITS_GetSeed(pArg2), nLocal5);
+    int nLocal7 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), nLocal5);
     int nLocal8 = pLocal3->an5C[nLocal7 + 1];
     if (nLocal4 % nLocal8)
         return sub_0000000140C33EC0(pArg1, pArg2);
@@ -84,8 +85,8 @@ int sub_0000000140C38C20(D2GameStrc* pArg1, UNIT* pArg2)
     tLocal9.n40 = sub_0000000140AF0030(pArg2);
     tLocal9.n68 = GetUnitCastId(pArg2);
     tLocal9.n20 = pLocal3->an3A[nLocal7];
-    UNIT* pLocal10 = sub_0000000140DDB8E0(pArg1, (MissileParams*)(&tLocal9));
+    UNIT* pLocal10 = MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal9));
     if (pLocal10)
-        sub_0000000140C2FB30(pArg1, pLocal10, nullptr, 1);
+        MISSMODE_SrvDmgHitHandler(pArg1, pLocal10, nullptr, 1);
     return sub_0000000140C33EC0(pArg1, pArg2);
 }

@@ -1,5 +1,6 @@
 // A catapult's charged ball bursts into charged bolts.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct MissileParams;
 struct UNIT;
@@ -50,17 +51,12 @@ struct D2MissileStrc
     char _unk0x74[0x2C];
 };
 
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BF23B0(D2GameStrc*, int, MissileParams*);   // 0x0000000140BF23B0
@@ -69,7 +65,7 @@ void sub_0000000140BF23B0(D2GameStrc*, int, MissileParams*);   // 0x0000000140BF
 int MISSMODE_SrvHit38_CatapultChargedBall(D2GameStrc* ptGame, UNIT* hMissile, UNIT* hTarget, int nArg4)
 {
 #line 5269 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2MissilesTxt* ptMissilesTxt = (D2MissilesTxt*)sub_00000001403A81B0(ptGame->gameVersion, UnitGetClassEx(hMissile, __FILE__, __LINE__));
+    D2MissilesTxt* ptMissilesTxt = (D2MissilesTxt*)((Record_1400C5F30*)DataTables_GetMissileTxt(ptGame->gameVersion, UnitGetClassEx(hMissile, __FILE__, __LINE__)));
     if (!ptMissilesTxt || ptMissilesTxt->awHitSubMissile[0] < 0)
         return 1;
     UNIT* hOwner = SUNIT_GetOwner(ptGame, hMissile);

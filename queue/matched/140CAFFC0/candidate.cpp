@@ -1,5 +1,6 @@
 // Gives a unit two damage stats of an element, and a length, from its level.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct Local;
 struct Record_1400C5F30;
@@ -48,21 +49,16 @@ enum
 {
     UNIT_MISSILE = 3
 };
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 GameCreateInfo sub_0000000140C99B60(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140C99B60
 // iblis: differs the assert names this record gameCreateInfo; its type is written out in this unit
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_0000000140AC1780(unsigned char);   // 0x0000000140AC1780
-void* sub_0000000140AC17C0(unsigned char nVersion, int nLevel);   // 0x0000000140AC17C0
-// iblis: differs the record is written out in this unit
 int sub_0000000140CAB0B0(unsigned char, int);   // 0x0000000140CAB0B0
 void* sub_0000000140912C50(void*, int);   // 0x0000000140912C50
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140CAFFC0
 void MONSTERUNIQUE_ApplyElementalDamageStats(D2GameStrc* ptGame, UNIT* hUnit, int nMinStat, int nMaxStat, int nLengthStat)
@@ -70,7 +66,7 @@ void MONSTERUNIQUE_ApplyElementalDamageStats(D2GameStrc* ptGame, UNIT* hUnit, in
     if (UnitGetType(hUnit) == UNIT_MISSILE)
     {
 #line 2035 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-        D2MissilesTxt* ptStats = (D2MissilesTxt*)sub_00000001403A81B0(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__));
+        D2MissilesTxt* ptStats = (D2MissilesTxt*)((Record_1400C5F30*)DataTables_GetMissileTxt(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__)));
 #line 2036 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
         D2_ASSERT(ptStats);
         if (!ptStats)
@@ -83,7 +79,7 @@ void MONSTERUNIQUE_ApplyElementalDamageStats(D2GameStrc* ptGame, UNIT* hUnit, in
     int bExpansion = gameCreateInfo.eGameType == GameType::Local && gameCreateInfo.bExpansion == 0 ? 0 : 1;
     int nLevel = StatsGetCurrentStat(hUnit, 12, 0);
     nLevel = D2_MIN(D2_MAX(nLevel, 1), sub_0000000140AC1780(ptGame->gameVersion) - 1);
-    D2MonLvlTxt* ptMonLvlTxt = (D2MonLvlTxt*)sub_0000000140AC17C0(ptGame->gameVersion, nLevel);
+    D2MonLvlTxt* ptMonLvlTxt = (D2MonLvlTxt*)((void*)sub_0000000140AC17C0(ptGame->gameVersion, nLevel));
     if (!ptMonLvlTxt)
         return;
     int nMinimum = ptMonLvlTxt->anDamage[bExpansion][nDifficulty];

@@ -1,4 +1,7 @@
 // Makes a common monster of a class near a place, in the room or the part of it that is asked for.
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
+
 struct D2SeedStrc;
 struct Object_14090B9F0;
 struct ROOM;
@@ -18,7 +21,6 @@ struct D2GameStrc
     char _unk0x1E0[0x1A3F0];
     unsigned int n1A5D0;                    // 0x1A5D0
 };
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 struct D2MonStatsTxt
 {
     char _unk0x00[0x3C];
@@ -89,17 +91,14 @@ struct D2UnitCreateStrc
 };
 extern int g_0000000149EAA2EC;   // 0x0000000149EAA2EC
 
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
 void* sub_000000014090B9F0(Object_14090B9F0*, void*);   // 0x000000014090B9F0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409D1630(int*, int*);   // 0x00000001409D1630
 void* sub_000000014090DF90(ROOM*);   // 0x000000014090DF90
 // iblis: differs the types here are placeholders, and the code is the same
 void MONSTERSPAWN_FindFloorPosition(D2GameStrc* ptGame, ROOM* hRoom, int* pnX, int* pnY);   // 0x0000000140CA65C0
 // iblis: differs the records it takes are written out in this unit
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
-int sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
-// iblis: differs it gives a number here
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 bool sub_0000000143EAB610(D2RectStrc* ptRect, D2CoordStrc tPos);   // 0x0000000143EAB610
 // iblis: differs the records it takes are written out in this unit
@@ -112,8 +111,6 @@ void* sub_0000000140C98E50(int, int, int, int, D2GameStrc*, void*, unsigned shor
 void MonsterRegion_IncSpawnCount(void** ptRegions, ROOM* hRoom, UNIT* hUnit, int bNoCount);   // 0x0000000140D89F60
 // iblis: differs the records it takes are written out in this unit
 void* sub_000000014090D750(ROOM*, int, int);   // 0x000000014090D750
-// iblis: differs the types here are placeholders, and the code is the same
-void sub_0000000140CA3CE0(UNIT*, void*);   // 0x0000000140CA3CE0
 void sub_0000000140C9E540(UNIT*, unsigned char, int);   // 0x0000000140C9E540
 void sub_00000001409F4550(void*, int);   // 0x00000001409F4550
 void MONSTERSPAWN_SetupNormalMods(D2SpawnStrc* ptSpawn, UNIT* hUnit);   // 0x0000000140CA6190
@@ -133,10 +130,10 @@ void sub_0000000140CA53D0(D2SpawnStrc* ptSpawn, UNIT* hUnit);   // 0x0000000140C
 // 0x0000000140CA6820
 UNIT* D2GAME_SpawnNormalMonster(D2SpawnStrc* ptSpawn)
 {
-    D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)sub_00000001403A85A0(ptSpawn->ptGame->gameVersion, ptSpawn->nClassId);
+    D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(ptSpawn->ptGame->gameVersion, ptSpawn->nClassId));
     if (!ptMonsterStats)
         return nullptr;
-    D2MonStats2Txt* ptMonsterStats2 = (D2MonStats2Txt*)sub_00000001403A83B0(ptSpawn->ptGame->gameVersion, ptSpawn->nClassId);
+    D2MonStats2Txt* ptMonsterStats2 = (D2MonStats2Txt*)((void*)sub_00000001403A83B0(ptSpawn->ptGame->gameVersion, ptSpawn->nClassId));
     if (!ptMonsterStats2)
         return nullptr;
     ROOM* hRoom = ptSpawn->hRoom;
@@ -182,7 +179,7 @@ UNIT* D2GAME_SpawnNormalMonster(D2SpawnStrc* ptSpawn)
         nIndex = ptSpawn->ptCoordList->nIndex;
         bIndex = 1;
     }
-    D2SeedStrc* ptSeed = (D2SeedStrc*)sub_000000014090DF90((ROOM*)hRoom);
+    D2SeedStrc* ptSeed = (D2SeedStrc*)sub_000000014090DF90(hRoom);
     if (!ptSeed)
         return nullptr;
     int nRadius;
@@ -216,7 +213,7 @@ UNIT* D2GAME_SpawnNormalMonster(D2SpawnStrc* ptSpawn)
         int nStepX;
         int nStepY;
 #line 599 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterSpawn.cpp"
-        if (sub_0000000140490FC0(ptSeed, 2, (void*)__FILE__, __LINE__))
+        if (((int)sub_0000000140490FC0(ptSeed, 2, (const char*)((void*)__FILE__), __LINE__)))
         {
             nOffsetX = nRadius;
             nOffsetY = sub_0000000140491100(ptSeed, nSize >> 1);
@@ -231,10 +228,10 @@ UNIT* D2GAME_SpawnNormalMonster(D2SpawnStrc* ptSpawn)
             nStepY = 0;
         }
 #line 613 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterSpawn.cpp"
-        if (sub_0000000140490FC0(ptSeed, 2, (void*)__FILE__, __LINE__))
+        if (((int)sub_0000000140490FC0(ptSeed, 2, (const char*)((void*)__FILE__), __LINE__)))
             nOffsetX = -nOffsetX;
 #line 615 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterSpawn.cpp"
-        if (sub_0000000140490FC0(ptSeed, 2, (void*)__FILE__, __LINE__))
+        if (((int)sub_0000000140490FC0(ptSeed, 2, (const char*)((void*)__FILE__), __LINE__)))
             nOffsetY = -nOffsetY;
         tPos.nX += nOffsetX;
         tPos.nY += nOffsetY;
@@ -317,7 +314,7 @@ UNIT* D2GAME_SpawnNormalMonster(D2SpawnStrc* ptSpawn)
             if (ptSpawn->ptCoordList)
                 ptCoordList = ptSpawn->ptCoordList;
             else
-                ptCoordList = sub_000000014090D750((ROOM*)hRoom, nFoundX, nFoundY);
+                ptCoordList = sub_000000014090D750(hRoom, nFoundX, nFoundY);
             sub_0000000140CA3CE0(hUnit, ptCoordList);
             switch (ptMonsterStats->nAlign)
             {

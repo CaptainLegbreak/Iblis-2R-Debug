@@ -1,4 +1,6 @@
 // Says whether a player may take an item: not a second one of what he may own once, nor one of a quest that is done.
+#include "D2Common/CmnAccess.h"
+
 struct D2ClientStrc;
 struct UNIT;
 // iblis: std:c++17
@@ -38,17 +40,11 @@ struct D2PlayerDataStrc
     void* ahQuestRecords[3];                // 0x040
 };
 
-unsigned char UnitGetGameVersion(UNIT*);   // 0x00000001409F3830
-// iblis: differs the records it takes are written out in this unit
 int StatsGetState_1409D1C80(void*, int);   // 0x00000001409D1C80
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 int sub_0000000140A3F7E0(UNIT*);   // 0x0000000140A3F7E0
 int sub_0000000140A40920(UNIT*);   // 0x0000000140A40920
-D2UniqueItemsTxt* sub_000000014040F100(unsigned char, int);   // 0x000000014040F100
-// iblis: differs the records it takes are written out in this unit
-bool sub_0000000140C6A460(UNIT*, short*, short*, D2QuestItemStrc*, D2QuestItemStrc*);   // 0x0000000140C6A460
+bool ITEMMODE_IsInLimitedLists(UNIT*, short*, short*, D2QuestItemStrc*, D2QuestItemStrc*);   // 0x0000000140C6A460
 UNIT* CLIENTS_GetPlayerFromClient(D2ClientStrc*, int);   // 0x0000000140C82910
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
@@ -71,13 +67,13 @@ bool ITEMMODE_CanTakeLimitedItem(D2TradeStateStrc* ptState, UNIT* hItem)
     if (UnitGetType(ptState->hPlayer) == 1 && sub_0000000140A3F7E0(hItem) == 7 && sub_0000000140A40920(hItem) >= 0)
     {
         int nUnique = sub_0000000140A40920(hItem);
-        D2UniqueItemsTxt* ptUnique = sub_000000014040F100(nVersion, nUnique);
+        D2UniqueItemsTxt* ptUnique = ((D2UniqueItemsTxt*)sub_000000014040F100(nVersion, nUnique));
         if (ptUnique && ptUnique->nCarryOne > 0)
             return false;
     }
     if (StatsGetState_1409D1C80(ptState->hPlayer, 186) || UnitGetType(ptState->hPlayer) == 1)
         return true;
-    if (sub_0000000140C6A460(hItem, ptState->anUniques, &ptState->anUniques[ptState->nUniques], (D2QuestItemStrc*)ptState->aQuestItems, (D2QuestItemStrc*)ptState->aQuestItems + ptState->nQuestItems))
+    if (ITEMMODE_IsInLimitedLists(hItem, ptState->anUniques, &ptState->anUniques[ptState->nUniques], (D2QuestItemStrc*)ptState->aQuestItems, (D2QuestItemStrc*)ptState->aQuestItems + ptState->nQuestItems))
         return false;
     UNIT* hOwner = StatsGetState_1409D1C80(ptState->hPlayer, 7) ? CLIENTS_GetPlayerFromClient(UnitGetClient(ptState->hPlayer), 1) : ptState->hPlayer;
 #line 3253 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
@@ -155,7 +151,7 @@ bool ITEMMODE_CanTakeLimitedItem(D2TradeStateStrc* ptState, UNIT* hItem)
             return false;
         break;
     }
-    if (sub_0000000140C6A460(hItem, ptState->anHandUniques, &ptState->anHandUniques[ptState->nHandUniques], (D2QuestItemStrc*)ptState->aHandQuestItems, (D2QuestItemStrc*)ptState->aHandQuestItems + ptState->nHandQuestItems))
+    if (ITEMMODE_IsInLimitedLists(hItem, ptState->anHandUniques, &ptState->anHandUniques[ptState->nHandUniques], (D2QuestItemStrc*)ptState->aHandQuestItems, (D2QuestItemStrc*)ptState->aHandQuestItems + ptState->nHandQuestItems))
         return false;
     return true;
 }

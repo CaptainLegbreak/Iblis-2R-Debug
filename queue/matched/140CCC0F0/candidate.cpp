@@ -1,8 +1,9 @@
+// iblis: std:c++17
+#include "D2Common/CmnAccess.h"
+
 struct UNIT;
 struct D2ClientStrc;
 
-int UnitGetGameX(UNIT* hUnit);   // 0x0000000140391D20
-int UnitGetGameY(UNIT* hUnit);   // 0x0000000140391DF0
 int UnitGetIdEx(UNIT* hUnit, char const* szFile, int nLine);   // 0x00000001409F3D30
 int UnitGetNodeIndex(UNIT* hUnit);   // 0x00000001409F5EE0
 int sub_00000001409F8B50(UNIT* pArg1);   // 0x00000001409F8B50

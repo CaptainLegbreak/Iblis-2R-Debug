@@ -1,5 +1,6 @@
 // Lets a monster think: first what stands in its way or in its queue, then the function of its kind.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 // iblis: std:c++17
@@ -73,12 +74,6 @@ extern int g_0000000149E9F2F8;   // 0x0000000149E9F2F8
 
 int StatsGetAlignment(UNIT*);   // 0x00000001409136A0
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
-D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
-D2MonStatsTxt* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-// iblis: differs the records it takes are written out in this unit
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
-D2MonStats2Txt* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
-// iblis: differs the records it takes are written out in this unit
 D2AiFunctionRecordStrc* sub_0000000140CC0970(int);   // 0x0000000140CC0970
 // iblis: differs the records it takes are written out in this unit
 int AITHINK_CheckAiTickPreconditions(D2GameStrc*, UNIT*, D2AiTickStrc*);   // 0x0000000140CC1010
@@ -102,8 +97,8 @@ void AITHINK_ExecuteAi(D2GameStrc* ptGame, UNIT* hUnit, int nParam1, int nParam2
     tAiParms.ptAiControl = CMNACCESS_GetMonsterUnk30(hUnit);
     tAiParms.tInfo = sub_0000000140C99B60(ptGame, hUnit);
 #line 996 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp"
-    tAiParms.ptStats = sub_00000001403A85A0(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__));
-    tAiParms.ptStats2 = sub_00000001403A83B0(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__));
+    tAiParms.ptStats = ((D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__)));
+    tAiParms.ptStats2 = ((D2MonStats2Txt*)sub_00000001403A83B0(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__)));
     D2_ASSERT(tAiParms.ptStats && tAiParms.ptStats2);
     if (!tAiParms.ptStats || !tAiParms.ptStats2)
         return;

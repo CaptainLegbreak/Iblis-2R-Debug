@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct MissileParams;
@@ -35,21 +37,18 @@ struct Record_1400C5F30
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;                 // 0x106
 };
 
 extern int g_0000000145D22388[];   // 0x0000000145D22388
 extern int g_0000000145D223B0[];   // 0x0000000145D223B0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
-UNIT* sub_0000000140DDB8E0(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
+UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 
 // 0x0000000140C3DD10
 int sub_0000000140C3DD10(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8)
 {
-    Record_1400C5F30* pLocal1 = sub_00000001403A81B0(pArg1->nDataSet, nArg4);
+    Record_1400C5F30* pLocal1 = ((Record_1400C5F30*)DataTables_GetMissileTxt(pArg1->gameVersion, nArg4));
     if (!pLocal1)
         return 0;
     Object_14057F5D0 tLocal2;
@@ -70,7 +69,7 @@ int sub_0000000140C3DD10(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3, int nArg4,
     {
         tLocal2.n2C = g_0000000145D22388[nLocal3];
         tLocal2.n30 = g_0000000145D223B0[nLocal3];
-        sub_0000000140DDB8E0(pArg1, (MissileParams*)(&tLocal2));
+        MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal2));
     }
     return 1;
 }

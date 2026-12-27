@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_140CA80A0;
 struct ROOM;
@@ -20,10 +23,8 @@ struct Object_140CA80A0
     void* _unk0x38[1];
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
-void sub_0000000140CA6820(void*);   // 0x0000000140CA6820
+void D2GAME_SpawnNormalMonster(void*);   // 0x0000000140CA6820
 // iblis: differs the class name of a placeholder constructor is not the function's name
 void* sub_0000000140CA80A0(Object_140CA80A0*);   // 0x0000000140CA80A0
 
@@ -42,5 +43,5 @@ void sub_0000000140CA4040(void* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nA
     tLocal1.n30 = nArg6;
     tLocal1.n24 = UnitGetGameX(pArg2);
     tLocal1.n28 = UnitGetGameY(pArg2);
-    sub_0000000140CA6820(&tLocal1);
+    D2GAME_SpawnNormalMonster(&tLocal1);
 }

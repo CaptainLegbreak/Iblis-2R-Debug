@@ -4,6 +4,10 @@
  "target": "sub_0000000140CC4D70",
  "problems": [],
  "functions_verified": [
+  "0x0000000140B950A0",
+  "0x0000000140B95120",
+  "0x0000000140B951D0",
+  "0x0000000140B95BA0",
   "0x0000000140CC4D70"
  ],
  "imports": {},
@@ -29,6 +33,21 @@
     "0x0000000140CC4D70"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2d-q7x4",
+   "verified": "2026-12-27 11:41:25",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x0000000140B950A0",
+    "0x0000000140B95120",
+    "0x0000000140B951D0",
+    "0x0000000140B95BA0",
+    "0x0000000140CC4D70"
+   ],
+   "replaced": "previous2.cpp"
   }
  ]
 }

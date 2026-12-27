@@ -1,8 +1,10 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 void sub_00000001409F6C50(UNIT*, int);   // 0x00000001409F6C50
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140A43EB0(UNIT*);   // 0x0000000140A43EB0

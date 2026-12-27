@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2AiControlStrc;
 struct UNIT;
@@ -8,8 +11,6 @@ struct D2AiControlStrc
     void* p70;                              // 0x70
 };
 
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
 void sub_0000000140CC45A0(void*, void*, int, int, int, int);   // 0x0000000140CC45A0
 // iblis: differs this caller does not show the class behind the pointer
 void sub_0000000140CC4A10(void*, void*);   // 0x0000000140CC4A10

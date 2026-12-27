@@ -1,5 +1,6 @@
 // A missile that fires another, linked to it or to the unit it came from.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct Record_1400C5F30;
 struct UNIT;
@@ -121,27 +122,27 @@ struct D2MissileGroupStrc
     void Send();   // 0x0000000140C53940
 };
 
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 int DataTablesGetNumMissileStats(unsigned char nVersion);   // 0x0000000140639C30
 D2PierceStrc sub_0000000140C444F0(int nCount, unsigned char bFlag);   // 0x0000000140C444F0
 int sub_0000000140AE7410(unsigned char, void*, void*, int, int, int);   // 0x0000000140AE7410
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 UNIT* sub_0000000140C44720(D2GameStrc* ptGame, UNIT* hMissile, unsigned char nCount);   // 0x0000000140C44720
 // iblis: differs the records it takes are written out in this unit
 unsigned char& sub_0000000140C52BB0(unsigned char& bLeft, unsigned char bRight);   // 0x0000000140C52BB0
 D2MissileLinkStrc sub_0000000140AF44B0(UNIT* hUnit, unsigned char nArg2);   // 0x0000000140AF44B0
+// iblis: differs the types here are placeholders, and the code is the same
 D2MissileLinkedStrc sub_0000000140AF4780(const D2MissileLinkStrc& tLink, unsigned char nRange, unsigned char bFlags);   // 0x0000000140AF4780
+// iblis: differs the types here are placeholders, and the code is the same
 bool MissileLinkIsValid(const D2MissileLinkedStrc& tLink);   // 0x0000000140AF4810
 // iblis: differs the records it takes are written out in this unit
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 void* sub_0000000140C31C80(void*, void*);   // 0x0000000140C31C80
 void* sub_00000001403361E0(void* pMemory, int nBytes);   // 0x00000001403361E0
-// iblis: differs the records it takes are written out in this unit
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409F5770(void*);   // 0x00000001409F5770
 int sub_00000001409F57A0(void*);   // 0x00000001409F57A0
 
@@ -149,7 +150,7 @@ int sub_00000001409F57A0(void*);   // 0x00000001409F57A0
 int MISSMODE_SrvDo_FireLinkedMissile(D2GameStrc* ptGame, UNIT* hMissile)
 {
 #line 7181 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2MissilesTxt* ptMissilesTxt = (D2MissilesTxt*)sub_00000001403A81B0(ptGame->gameVersion, UnitGetClassEx(hMissile, __FILE__, __LINE__));
+    D2MissilesTxt* ptMissilesTxt = (D2MissilesTxt*)((Record_1400C5F30*)DataTables_GetMissileTxt(ptGame->gameVersion, UnitGetClassEx(hMissile, __FILE__, __LINE__)));
     if (!ptMissilesTxt)
         return 2;
     int eSubMissileClass = ptMissilesTxt->awSubMissile[0];

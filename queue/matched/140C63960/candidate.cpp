@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2CoordStrc;
 struct D2GameStrc;
@@ -42,8 +45,6 @@ struct Class_140BA3D00
     void* operator[](void*);   // 0x0000000140BA3D00
     void* _unk0x00[1];
 };
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 ROOM* sub_000000014090BF60(unsigned char, void*, int, int, void*, void*, int);   // 0x000000014090BF60
 // iblis: differs the types here are placeholders, and the code is the same
 int RoomGetLevelID(void*);   // 0x000000014090C630
@@ -115,7 +116,7 @@ bool sub_0000000140C63960(D2GameStrc* pArg1, void* pArg2)
     int nLocal19 = UnitGetGameY((UNIT*)pArg2);
     int nLocal20 = UnitGetGameX((UNIT*)pArg2);
     void* pLocal21 = UnitGetRoom((UNIT*)pArg2);
-    if (D2GAME_CreatePortalObject((D2GameStrc*)pArg1, (UNIT*)pArg2, (ROOM*)pLocal21, nLocal20, nLocal19, nLocal18, (UNIT**)(&pLocal15), 59, 0, 0))
+    if (D2GAME_CreatePortalObject(pArg1, (UNIT*)pArg2, (ROOM*)pLocal21, nLocal20, nLocal19, nLocal18, (UNIT**)(&pLocal15), 59, 0, 0))
     {
         int nLocal22 = UnitGetIdEx((UNIT*)pLocal15, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x78B);
         ((Object_140C63960_4*)UnitGetPlayerInfo((UNIT*)pArg2))->nA4 = nLocal22;

@@ -1,6 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -79,11 +80,6 @@ struct Object_140CC00A0_9
     void* p08;                          // 0x08
 };
 
-void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
-int DataTablesGetMonsterCount(unsigned char);   // 0x00000001403A8560
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* sub_0000000140C99B60(void*, void*, void*);   // 0x0000000140C99B60
 // iblis: differs structs passed by value are written the way the compiler passes them
 void sub_0000000140CC0760(void*, void*, void*);   // 0x0000000140CC0760
@@ -165,8 +161,8 @@ void sub_0000000140CC00A0(Object_140CC00A0_1* pArg1, void* pArg2, void* pArg3, i
         Object_140CC00A0_5 tLocal7;
         tLocal7 = *(Object_140CC00A0_5*)sub_0000000140C99B60(&tLocal6, pArg1, pArg2);
         *(Object_140CC00A0_5*)(&tLocal5.n38) = tLocal7;
-        tLocal5.p28 = sub_00000001403A85A0(pArg1->n106, nLocal2);
-        tLocal5.p30 = sub_00000001403A83B0(pArg1->n106, nLocal2);
+        tLocal5.p28 = ((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->n106, nLocal2));
+        tLocal5.p30 = ((void*)sub_00000001403A83B0(pArg1->n106, nLocal2));
 #line 572 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp"
         D2_ASSERT_TEXT(tLocal5.p28 && tLocal5.p30, "tAiParms.ptStats && tAiParms.ptStats2");
         if (!tLocal5.p28 || !tLocal5.p30)

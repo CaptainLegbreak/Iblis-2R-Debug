@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2ClientStrc;
 struct ROOM;
@@ -9,11 +12,7 @@ struct D2ClientStrc
     unsigned char n0C;                      // 0x0C
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void sub_000000014090CBB0(ROOM*, int, int);   // 0x000000014090CBB0
-// iblis: differs the class name of a placeholder constructor is not the function's name
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 // iblis: differs this caller does not show the class behind the pointer

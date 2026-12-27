@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2AiControlStrc;
 struct Object_140CC4DE0;
@@ -26,8 +29,8 @@ struct D2AiControlStrc
 int sub_00000001403D26B0(void*);   // 0x00000001403D26B0
 void* sub_000000014068C050(void*);   // 0x000000014068C050
 void* sub_0000000140958E90(void*, void*, void*);   // 0x0000000140958E90
-D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
 void* sub_0000000140CC6AE0(void*, void*, Object_140CC6AE0_Arg3);   // 0x0000000140CC6AE0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140CC6C60(void*, void*, void*);   // 0x0000000140CC6C60
 void* sub_0000000140CC7920(void*);   // 0x0000000140CC7920
 void* sub_0000000140CC7960(void*);   // 0x0000000140CC7960

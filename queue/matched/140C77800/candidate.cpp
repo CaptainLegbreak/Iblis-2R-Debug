@@ -1,6 +1,7 @@
 // iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -28,11 +29,8 @@ struct Object_140C77800
 };
 #pragma pack(pop)
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int RoomGetLevelID(void*);   // 0x000000014090C630
 int sub_00000001409A26A0(UNIT*, UNIT*);   // 0x00000001409A26A0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_00000001409F8B50(UNIT*);   // 0x00000001409F8B50

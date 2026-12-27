@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnRand.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -38,7 +40,6 @@ struct Object_140CABFA0_6
 };
 
 extern int g_0000000149EAA2E8;   // 0x0000000149EAA2E8
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 void MonsterUniqueSetFlag(UNIT*, unsigned short, bool);   // 0x0000000140A80670
@@ -50,7 +51,9 @@ int sub_0000000140CAB0B0(unsigned char, int);   // 0x0000000140CAB0B0
 int sub_0000000140CAB1C0(unsigned char*);   // 0x0000000140CAB1C0
 void sub_0000000140CAB210(void*, int);   // 0x0000000140CAB210
 int MONSTERUNIQUE_RollChampionUMod(void*, void*, void*);   // 0x0000000140CAB7C0
+// iblis: differs the types here are placeholders, and the code is the same
 int MONSTERUNIQUE_RollNonChampionUMod(void*, void*, void*, void*);   // 0x0000000140CABB80
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140CBB980(void*);   // 0x0000000140CBB980
 int DataTablesGetMonsterUniqueCount(unsigned char);   // 0x0000000140CBDAA0
 extern "C" void* memset(void*, int, unsigned long long);

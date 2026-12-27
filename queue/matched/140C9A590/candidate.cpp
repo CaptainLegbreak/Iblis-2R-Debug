@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2ClientStrc;
 struct D2DynamicPathStrc;
@@ -11,15 +13,12 @@ void sub_000000014090DCB0(void*, void*, void*);   // 0x000000014090DCB0
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E8E50(void*, int);   // 0x00000001409E8E50
 // iblis: differs the types here are placeholders, and the code is the same
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_00000001409F8700(void*);   // 0x00000001409F8700
 // iblis: differs the types here are placeholders, and the code is the same
 UNIT* CLIENTS_GetPlayerFromClient(D2ClientStrc*, int);   // 0x0000000140C82910
 void* sub_0000000140C9E3B0(D2GameStrc*, UNIT*);   // 0x0000000140C9E3B0
-// iblis: differs the types here are placeholders, and the code is the same
-void sub_0000000140CA3CE0(UNIT*, void*);   // 0x0000000140CA3CE0
 void SUNITMSG_SendUnitToClient(void*, void*, void*);   // 0x0000000140DED050
 // iblis: differs the types here are placeholders, and the code is the same
 void UnitSendRemoveToClient(void*, void*);   // 0x0000000140DEDBA0

@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -34,8 +36,6 @@ struct Object_140C75CB0
 };
 #pragma pack(pop)
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 bool sub_00000001409E96E0(Object_1409E96E0*);   // 0x00000001409E96E0
 // iblis: differs the caller takes one byte

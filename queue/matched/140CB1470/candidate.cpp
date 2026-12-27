@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct MissileParams;
@@ -28,28 +30,26 @@ struct Object_14057F5D0
 struct D2GameStrc
 {
     char _unk0x00[0x170];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                        // 0x170
 };
 
 extern int g_0000000145D2F4B0[];   // 0x0000000145D2F4B0
 extern int g_0000000145D2F4C8[];   // 0x0000000145D2F4C8
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void MonsterUniqueSetFlag(UNIT*, unsigned short, bool);   // 0x0000000140A80670
-int sub_0000000140B99640(void*);   // 0x0000000140B99640
+int GameGetNextCastId(void*);   // 0x0000000140B99640
 // iblis: differs the class name of a placeholder constructor is not the function's name
 int sub_0000000140CAB140(void*);   // 0x0000000140CAB140
 void sub_0000000140CAB180(void*, int);   // 0x0000000140CAB180
-UNIT* sub_0000000140DDB8E0(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
+UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 
 // 0x0000000140CB1470
 void sub_0000000140CB1470(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 {
     if (nArg4 == 0)
         return;
-    int nLocal1 = pArg1->dwGameFrame - sub_0000000140CAB140(pArg2);
+    int nLocal1 = pArg1->nFrame - sub_0000000140CAB140(pArg2);
     if (nLocal1 < 0)
         nLocal1 = -nLocal1;
     if (nLocal1 < 10)
@@ -57,7 +57,7 @@ void sub_0000000140CB1470(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
         MonsterUniqueSetFlag(pArg2, 256, false);
         return;
     }
-    sub_0000000140CAB180(pArg2, pArg1->dwGameFrame);
+    sub_0000000140CAB180(pArg2, pArg1->nFrame);
     MonsterUniqueSetFlag(pArg2, 256, true);
     int nLocal2 = StatsGetCurrentStat(pArg2, 12, 0) / 2;
     nLocal2 = nLocal2 < 1 ? 1 : nLocal2;
@@ -69,7 +69,7 @@ void sub_0000000140CB1470(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     tLocal3.n24 = UnitGetGameX(pArg2);
     tLocal3.n28 = UnitGetGameY(pArg2);
     tLocal3.n40 = nLocal2;
-    tLocal3.n68 = sub_0000000140B99640(pArg1);
+    tLocal3.n68 = GameGetNextCastId(pArg1);
     tLocal3.n20 = 195;
     tLocal3.n70 = 1;
     int nLocal4 = UnitGetGameX(pArg2);
@@ -83,7 +83,7 @@ void sub_0000000140CB1470(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
             tLocal3.n74 = nLocal9;
             tLocal3.n2C = nLocal7;
             tLocal3.n30 = nLocal8;
-            sub_0000000140DDB8E0(pArg1, (MissileParams*)(&tLocal3));
+            MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal3));
         }
     }
 }

@@ -1,9 +1,9 @@
 // Picks the kinds of monsters a region may spawn.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2SeedStrc;
 // iblis: std:c++17
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 struct D2MonStatsTxt
 {
     char _unk0x00[0x3C];
@@ -38,7 +38,6 @@ struct D2RegionMonstersStrc
 };
 
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 
 // 0x0000000140D8A9D0
 void MONSTERREGION_PickMonsters(unsigned char nVersion, D2LevelMonstersStrc* ptLevel, D2RegionMonstersStrc* ptRegion, D2SeedStrc* ptSeed, int bNightmare)
@@ -73,7 +72,7 @@ void MONSTERREGION_PickMonsters(unsigned char nVersion, D2LevelMonstersStrc* ptL
         {
             for (int nTry = 0; nTry < 20; ++nTry)
             {
-                D2MonStatsTxt* ptStats = (D2MonStatsTxt*)sub_00000001403A85A0(nVersion, wClassId);
+                D2MonStatsTxt* ptStats = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nVersion, wClassId));
                 if (ptStats && ptStats->anFlags[3] & gdwBitMasks[4])
                     break;
                 nPick = sub_0000000140491100(ptSeed, nLeft);
@@ -83,7 +82,7 @@ void MONSTERREGION_PickMonsters(unsigned char nVersion, D2LevelMonstersStrc* ptL
         --nLeft;
         if (nPick < nLeft)
             memcpy(&awMonsters[nPick], &awMonsters[nPick] + 1, (nLeft - nPick) * sizeof(short));
-        D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)sub_00000001403A85A0(nVersion, wClassId);
+        D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nVersion, wClassId));
         if (!ptMonsterStats || !(ptMonsterStats->anFlags[0] & gdwBitMasks[0]))
             continue;
         ptMonster->wClassId = wClassId;

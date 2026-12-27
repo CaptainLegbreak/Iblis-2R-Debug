@@ -4,10 +4,18 @@
  "target": "MONSTERUNIQUE_RollChampionUMod",
  "problems": [],
  "functions_verified": [
+  "0x00000001403A9280",
+  "0x0000000140491090",
+  "0x0000000140AD1ED0",
   "0x0000000140CAB7C0",
+  "0x0000000140CBAC00",
+  "0x0000000140CBBFD0",
+  "0x0000000140CBC0F0",
   "0x0000000140CBC130",
   "0x0000000140CBCB90",
-  "0x0000000140CBCEF0"
+  "0x0000000140CBCC60",
+  "0x0000000140CBCEF0",
+  "0x0000000140CBDAE0"
  ],
  "imports": {},
  "source_sha256": "7ea8487c63db18eef795e9d03141a21751701a2fe7e6f90b5ade697832418366",
@@ -20,5 +28,29 @@
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-25 14:09:30"
+ "verified": "2026-12-25 14:09:30",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2d-q7x4",
+   "verified": "2026-12-27 11:41:25",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x00000001403A9280",
+    "0x0000000140491090",
+    "0x0000000140AD1ED0",
+    "0x0000000140CAB7C0",
+    "0x0000000140CBAC00",
+    "0x0000000140CBBFD0",
+    "0x0000000140CBC0F0",
+    "0x0000000140CBC130",
+    "0x0000000140CBCB90",
+    "0x0000000140CBCC60",
+    "0x0000000140CBCEF0",
+    "0x0000000140CBDAE0"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

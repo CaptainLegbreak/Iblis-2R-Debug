@@ -2,6 +2,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
 #include "intrin.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -369,8 +370,6 @@ struct Class_140A6A550
     void* _unk0x00[1];
 };
 void VectorConstructorIterator(long long, long long, long long, void(*)(void*));   // 0x000000014033B950
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int StatsGetState_1409D1C80(void*, int);   // 0x00000001409D1C80
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0

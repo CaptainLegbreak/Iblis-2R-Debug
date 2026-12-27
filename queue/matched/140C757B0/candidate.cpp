@@ -1,5 +1,6 @@
 // Tells a client that a monster stands or walks from where it is now.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 // iblis: std:c++17
@@ -49,8 +50,6 @@ void D2GAME_PACKETS_SendPacket(D2ClientStrc* ptClient, const void* pData, int nS
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int StatsGetCurrentStat(UNIT*, int, unsigned short = 0);   // 0x0000000140912380
 
 // 0x0000000140C757B0

@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 enum
 {
@@ -29,11 +31,8 @@ struct Object_14057F5D0
     char _unk0x6C[0x34];
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
@@ -43,7 +42,8 @@ int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 int sub_0000000140AF0A60(UNIT*);   // 0x0000000140AF0A60
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
-UNIT* sub_0000000140DDB8E0(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
+// iblis: differs the types here are placeholders, and the code is the same
+UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 
 // 0x0000000140C345A0
 UNIT* sub_0000000140C345A0(D2GameStrc* pArg1, UNIT* hMissile, int nArg3, int nDelay, int nArg5, int nArg6)
@@ -81,5 +81,5 @@ UNIT* sub_0000000140C345A0(D2GameStrc* pArg1, UNIT* hMissile, int nArg3, int nDe
     tLocal5.n28 = UnitGetGameY(hMissile) + nLocal7;
     if (COLLISION_CheckMask(UnitGetRoom(hMissile), tLocal5.n24, tLocal5.n28, nArg6))
         return nullptr;
-    return sub_0000000140DDB8E0(pArg1, (MissileParams*)(&tLocal5));
+    return MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal5));
 }

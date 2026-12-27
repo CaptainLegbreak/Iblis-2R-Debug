@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // A missile that brings its owner a pet where it lands, as many as it carries.
 #include <cstring>
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct Object_140CAB2E0;
 struct D2GameStrc;
@@ -36,9 +38,6 @@ struct D2SkillsTxt
     char bPetType;                          // 0x112
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
@@ -116,5 +115,5 @@ int MISSMODE_SrvDo_SummonPet(D2GameStrc* ptGame, UNIT* hMissile)
             }
         }
     }
-    return sub_0000000140C30D70((D2GameStrc*)ptGame, hMissile);
+    return sub_0000000140C30D70(ptGame, hMissile);
 }

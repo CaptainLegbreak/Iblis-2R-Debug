@@ -1,4 +1,6 @@
 // A missile that hits what is around it every few frames.
+#include "D2Common/CmnAccess.h"
+
 struct D2AuraCallbackStrc;
 struct UNIT;
 struct Object_1409F7650_1;
@@ -90,8 +92,6 @@ struct D2PulseStrc
     ~D2PulseStrc();   // 0x0000000140C50E00
 };
 
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 int sub_0000000140AF0A60(UNIT*);   // 0x0000000140AF0A60
 int sub_0000000140C30D70(D2GameStrc*, void*);   // 0x0000000140C30D70
 // iblis: differs the types here are placeholders, and the code is the same
@@ -117,18 +117,18 @@ int sub_0000000140C458D0(D2AuraCallbackStrc*, UNIT*);   // 0x0000000140C458D0
 int MISSMODE_SrvDo_PulseDamage(D2GameStrc* ptGame, UNIT* hMissile)
 {
 #line 7516 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2MissilesTxt* ptMissilesTxt = (D2MissilesTxt*)sub_00000001403A81B0(ptGame->gameVersion, UnitGetClassEx(hMissile, __FILE__, __LINE__));
+    D2MissilesTxt* ptMissilesTxt = (D2MissilesTxt*)((Record_1400C5F30*)DataTables_GetMissileTxt(ptGame->gameVersion, UnitGetClassEx(hMissile, __FILE__, __LINE__)));
     if (!ptMissilesTxt)
         return 2;
     int nDelay = ptMissilesTxt->dwPar[0] < 1 ? 1 : ptMissilesTxt->dwPar[0];
     if (sub_0000000140AF0A60(hMissile) % nDelay)
-        return sub_0000000140C30D70((D2GameStrc*)ptGame, hMissile);
+        return sub_0000000140C30D70(ptGame, hMissile);
     int nLevel = sub_0000000140AF0030(hMissile);
     UNIT* hOwner = SUNIT_GetOwner(ptGame, hMissile);
 #line 7532 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
     int nRange = sub_0000000140AE7410(ptGame->gameVersion, hMissile, hOwner, ptMissilesTxt->dwHomingCalc, UnitGetClassEx(hMissile, __FILE__, __LINE__), nLevel);
     if (nRange <= 0)
-        return sub_0000000140C30D70((D2GameStrc*)ptGame, hMissile);
+        return sub_0000000140C30D70(ptGame, hMissile);
     D2PulseStrc tPulse = {};
     tPulse.ptGame = ptGame;
     tPulse.hOwner = hOwner;
@@ -146,12 +146,12 @@ int MISSMODE_SrvDo_PulseDamage(D2GameStrc* ptGame, UNIT* hMissile)
         tPulse.tDamage.tTail.b30 = true;
     }
     if (tPulse.tDamage.tHead.wResultFlags & 0x40)
-        UNITS_GetCoords((UNIT*)hMissile, (Object_1409F7650_1*)&tPulse.tDamage.tTail.n24);
+        UNITS_GetCoords(hMissile, (Object_1409F7650_1*)&tPulse.tDamage.tTail.n24);
     int dwFilter = 0xA783;
     int nOldCastId = GetUnitCastId(hOwner);
-    sub_00000001409F65C0((UNIT*)hOwner, GetUnitCastId(hMissile));
+    sub_00000001409F65C0(hOwner, GetUnitCastId(hMissile));
 #line 7574 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
     sub_0000000140BF3D90(ptGame, hMissile, tPulse.tDamage.tTail.n24, tPulse.tDamage.tTail.n28, nRange, dwFilter, (void*)&sub_0000000140C458D0, &tPulse, 0, (void*)__FILE__, __LINE__);
-    sub_00000001409F65C0((UNIT*)hOwner, nOldCastId);
-    return sub_0000000140C30D70((D2GameStrc*)ptGame, hMissile);
+    sub_00000001409F65C0(hOwner, nOldCastId);
+    return sub_0000000140C30D70(ptGame, hMissile);
 }

@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct Object_14057F5D0;
@@ -26,7 +28,7 @@ struct Object_14057F5D0
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;                 // 0x106
 };
 struct Record_1400C5F30
 {
@@ -36,23 +38,21 @@ struct Record_1400C5F30
     int an70[1];                            // 0x70
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 void sub_0000000140BF23B0(void*, int, void*);   // 0x0000000140BF23B0
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140C3FF00
 int sub_0000000140C3FF00(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
 {
     int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x156D);
-    unsigned char nLocal2 = pArg1->nDataSet;
-    Record_1400C5F30* pLocal3 = sub_00000001403A81B0(nLocal2, nLocal1);
+    unsigned char nLocal2 = pArg1->gameVersion;
+    Record_1400C5F30* pLocal3 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal2, nLocal1));
     if (!pLocal3 || pLocal3->an46[0] < 0 || pLocal3->an70[0] <= 0)
         return 1;
     Object_14057F5D0 tLocal4;

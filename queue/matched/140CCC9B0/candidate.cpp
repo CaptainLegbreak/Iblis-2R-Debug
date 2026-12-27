@@ -1,3 +1,6 @@
+// iblis: std:c++17
+#include "D2Common/CmnAccess.h"
+
 struct UNIT;
 struct D2DynamicPathStrc;
 struct Object_140CCC9B0
@@ -11,8 +14,6 @@ extern char g_00000001499D3160[];   // 0x00000001499D3160
 // iblis: differs the types here are placeholders, and the code is the same
 D2DynamicPathStrc* UnitGetPath(UNIT* ptUnit);   // 0x00000001409F41F0
 int UnitGetNodeIndex(UNIT* hUnit);   // 0x00000001409F5EE0
-int UnitGetGameY(UNIT* hUnit);   // 0x0000000140391DF0
-int UnitGetGameX(UNIT* hUnit);   // 0x0000000140391D20
 int sub_00000001409E9090(D2DynamicPathStrc* pArg1);   // 0x00000001409E9090
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E9060(D2DynamicPathStrc* pArg1);   // 0x00000001409E9060

@@ -1,4 +1,6 @@
 // The modifiers that go with a kind of monster, even a common one.
+#include "D2Common/CmnAccess.h"
+
 struct Object_140CAB2E0;
 struct UNIT;
 // iblis: std:c++17
@@ -19,8 +21,6 @@ struct D2SpawnStrc
     unsigned short wFlags;                  // 0x30
 };
 
-short sub_00000001403A8E10(unsigned char, int);   // 0x00000001403A8E10
-int sub_00000001403A84D0(unsigned char, int);   // 0x00000001403A84D0
 void sub_0000000140CA9D20(Object_140CAB2E0*, UNIT*, int, int);   // 0x0000000140CA9D20
 
 // 0x0000000140CA6190

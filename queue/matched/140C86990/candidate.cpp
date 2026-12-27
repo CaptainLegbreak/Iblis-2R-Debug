@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -33,8 +35,6 @@ struct Object_140C86990_1
     char _unk0x368[0x8];
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void DUNGEON_GetAdjacentRoomsListFromRoom(Object_14090BA80*, void**, int*);   // 0x000000014090BA80
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
@@ -55,7 +55,7 @@ void ClientProcessUnitUpdates(D2ClientStrc* pArg1, int nArg2)
     DUNGEON_GetAdjacentRoomsListFromRoom((Object_14090BA80*)pArg1->hRoom, &phRoom, &nLocal2);
 #line 1722 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     D2_ASSERT_TEXT(phRoom, "phRoom");
-    void* pLocal3 = CLIENTS_GetPlayerFromClient((D2ClientStrc*)pArg1, 0);
+    void* pLocal3 = CLIENTS_GetPlayerFromClient(pArg1, 0);
     if (!pLocal3)
     {
         return;
@@ -73,9 +73,9 @@ void ClientProcessUnitUpdates(D2ClientStrc* pArg1, int nArg2)
         void* pLocal9 = sub_000000014090E170((void*)((long long*)phRoom)[nLocal8]);
         while (pLocal9)
         {
-            sub_0000000140C88210((UNIT*)pLocal9, (Object_140C88210_1*)(&tLocal7), nLocal4, nLocal5, &nLocal6, (D2ClientStrc*)pArg1, nArg2);
+            sub_0000000140C88210((UNIT*)pLocal9, (Object_140C88210_1*)(&tLocal7), nLocal4, nLocal5, &nLocal6, pArg1, nArg2);
             pLocal9 = sub_00000001409F4150((UNIT*)pLocal9);
         }
     }
-    sub_0000000140C88580((D2ClientStrc*)pArg1, (Object_140C88580_2*)(&tLocal7));
+    sub_0000000140C88580(pArg1, (Object_140C88580_2*)(&tLocal7));
 }

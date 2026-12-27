@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // An assert whose text uses names this unit does not have: the text is given beside the condition.
 #define D2_ASSERT_TEXT(expr, text) \
@@ -47,17 +49,15 @@ struct Object_140CD2940
 };
 #pragma pack(pop)
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void DUNGEON_GetAdjacentRoomsListFromRoom(ROOM*, ROOM***, int*);   // 0x000000014090BA80
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 int sub_00000001409A2640(UNIT*, UNIT*);   // 0x00000001409A2640
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int UNITS_TestCollisionBetweenInteractingUnits(UNIT*, UNIT*, int);   // 0x00000001409FE3D0
-bool sub_0000000140C65B40(UNIT*, int, unsigned char, int, unsigned char, unsigned char);   // 0x0000000140C65B40
+bool ITEMMODE_PickUpItem(UNIT*, int, unsigned char, int, unsigned char, unsigned char);   // 0x0000000140C65B40
 // iblis: differs the result is used here
 void* sub_0000000140CFEEE0(void*, void*, void*, void*);   // 0x0000000140CFEEE0
 void* sub_0000000140CFF9C0(void*, void*, void*, void*);   // 0x0000000140CFF9C0
@@ -105,7 +105,7 @@ int Handle_CCMD_OPERATEITEM(void* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
     }
     if (nLocal9 > 4 || UNITS_TestCollisionBetweenInteractingUnits(pArg2, pLocal4, 0x804))
         return 4;
-    if (!sub_0000000140C65B40(pArg2, tLocal1.n01, tLocal1.n0D != 0 ? true : false, 4, 1, 0))
+    if (!ITEMMODE_PickUpItem(pArg2, tLocal1.n01, tLocal1.n0D != 0 ? true : false, 4, 1, 0))
     {
         Object_140CD2940_4 tLocal11;
         return sub_0000000140D53060((Object_140D53060_2*)sub_0000000140D065F0(&tLocal11, &pArg1, &pArg2, &tLocal1));

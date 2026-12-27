@@ -1,4 +1,6 @@
 // In a terror zone: raises a boss's level to the zone's, and gives another monster the zone's modifier.
+#include "D2Common/CmnAccess.h"
+
 struct Object_140ADBD30;
 struct Object_140CAB2E0;
 struct D2GameStrc;
@@ -67,8 +69,7 @@ bool sub_0000000140CA97F0(void*, unsigned char);   // 0x0000000140CA97F0
 GameCreateInfo sub_0000000140C99B60(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140C99B60
 // iblis: differs the assert names this record gameCreateInfo; its type is written out in this unit
 int MONSTERUNIQUE_CanAssignUMod(UNIT* hUnit, D2MonUModTxt* ptUModTxt, int bExpansion);   // 0x0000000140CAB3E0
-// iblis: differs the records it takes are written out in this unit
-void* sub_0000000140CBDAE0(unsigned char, int);   // 0x0000000140CBDAE0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140CA9D20(Object_140CAB2E0*, UNIT*, int, int);   // 0x0000000140CA9D20
 
 // 0x0000000140CA9FA0
@@ -82,7 +83,7 @@ void MONSTERUNIQUE_ApplyTerrorZone(D2GameStrc* ptGame, UNIT* hUnit, ROOM* hRoom,
     int nLevelId = RoomGetLevelID(hRoom);
     if (bBoss && !bUnique)
     {
-        int nZoneLevel = sub_0000000140D8A3C0((D2GameStrc*)ptGame, nLevelId, ptGame->bDifficultyLevel, (D2DataSet)ptGame->gameVersion != D2DataSet::Classic) + 3;
+        int nZoneLevel = sub_0000000140D8A3C0(ptGame, nLevelId, ptGame->bDifficultyLevel, (D2DataSet)ptGame->gameVersion != D2DataSet::Classic) + 3;
         int nOldLevel = StatsGetCurrentStat(hUnit, 12, 0);
         int nHighest = D2_MAX(nZoneLevel, nOldLevel);
         int nLevel = sub_0000000140502C70(nOldLevel + 3, nOldLevel, nHighest);
@@ -101,7 +102,7 @@ void MONSTERUNIQUE_ApplyTerrorZone(D2GameStrc* ptGame, UNIT* hUnit, ROOM* hRoom,
         if (nUMod > 0 && nUMod < DataTablesGetNumMonUniqueMods(ptGame->gameVersion) && !sub_0000000140CA97F0(hUnit, nUMod))
         {
             const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
-            if (MONSTERUNIQUE_CanAssignUMod(hUnit, (D2MonUModTxt*)sub_0000000140CBDAE0(ptGame->gameVersion, nUMod), gameCreateInfo.bVersion != GameVersion::Original))
+            if (MONSTERUNIQUE_CanAssignUMod(hUnit, (D2MonUModTxt*)((void*)sub_0000000140CBDAE0(ptGame->gameVersion, nUMod)), gameCreateInfo.bVersion != GameVersion::Original))
             {
                 if (nUMod == 30 && !bUnique && gapfnAuraEnchanted[1])
                     gapfnAuraEnchanted[1](hUnit, 1, 0);

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct D2GameStrc;
@@ -17,7 +20,7 @@ struct Object_140A3EBC0
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;                 // 0x106
 };
 struct Record_1400C5F30
 {
@@ -25,18 +28,15 @@ struct Record_1400C5F30
     unsigned char an24[1];                  // 0x24
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 int sub_00000001409E9060(Object_1409E9060*);   // 0x00000001409E9060
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E9090(Object_1409E9090*);   // 0x00000001409E9090
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 void sub_0000000140A3EBC0(Object_140A3EBC0*);   // 0x0000000140A3EBC0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
 bool MonsterUniqueTestFlag(UNIT*, unsigned short);   // 0x0000000140A80620
 void MonsterUniqueSetFlag(UNIT*, unsigned short, bool);   // 0x0000000140A80670
@@ -44,7 +44,9 @@ int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 UNIT* sub_0000000140BF0E50(D2GameStrc*, int, UNIT*, int, int, int, int, int, int, int, int);   // 0x0000000140BF0E50
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
-UNIT* Validate(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
+UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140CB25E0
 void sub_0000000140CB25E0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
@@ -57,7 +59,7 @@ void sub_0000000140CB25E0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     UNIT* pLocal2 = SUNIT_GetOwner(pArg1, pArg2);
     if (!pLocal2)
         return;
-    Record_1400C5F30* pLocal3 = sub_00000001403A81B0(pArg1->nDataSet, nLocal1);
+    Record_1400C5F30* pLocal3 = ((Record_1400C5F30*)DataTables_GetMissileTxt(pArg1->gameVersion, nLocal1));
     if (!pLocal3)
         return;
     if (pLocal3->an24[1] & gdwBitMasks[4])
@@ -65,7 +67,7 @@ void sub_0000000140CB25E0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     if (MonsterUniqueTestFlag(pLocal2, 128))
         return;
     D2DynamicPathStrc* pLocal4 = sub_00000001409F41F0(pArg2);
-    UNIT* pLocal5 = Validate(pArg1, pLocal2);
+    UNIT* pLocal5 = SUNIT_GetTargetUnit(pArg1, pLocal2);
     int nLocal6;
     int nLocal7;
     if (!pLocal5)

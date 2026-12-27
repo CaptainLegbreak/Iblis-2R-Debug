@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct UNIT;
@@ -8,7 +11,6 @@ struct Object_140CB1F10
     int _unk0x00[3];
 };
 
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 bool MonsterUniqueTestFlag(UNIT*, unsigned short);   // 0x0000000140A80620

@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // An assert whose text uses names this unit does not have: the text is given beside the condition.
 #define D2_ASSERT_TEXT(expr, text) \
@@ -18,13 +20,13 @@ struct Object_140CAB210
     unsigned char an20[1];                  // 0x20
 };
 
-void* sub_0000000140618EF0(void*);   // 0x0000000140618EF0
 int sub_0000000140CAB1C0(void*);   // 0x0000000140CAB1C0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140CAB210
 void sub_0000000140CAB210(void* pArg1, int nArg2)
 {
-    Object_140CAB210* pLocal1 = (Object_140CAB210*)sub_0000000140618EF0(pArg1);
+    Object_140CAB210* pLocal1 = (Object_140CAB210*)((void*)UnitGetMonsterData((UNIT*)pArg1));
     if (!pLocal1)
         return;
 #line 213 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"

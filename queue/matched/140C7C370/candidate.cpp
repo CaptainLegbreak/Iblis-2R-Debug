@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2ClientStrc;
 struct Object_140C7C370;
@@ -16,19 +19,18 @@ struct Object_140C7C370
 
 extern void* g_0000000145D276A8;   // 0x0000000145D276A8
 extern void* g_0000000145D276F8;   // 0x0000000145D276F8
-void* sub_000000014040F100(unsigned char, int);   // 0x000000014040F100
 unsigned long long sub_000000014095E190(unsigned char, int);   // 0x000000014095E190
-// iblis: differs eight bytes of the result are used here
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140A3F7E0(UNIT*);   // 0x0000000140A3F7E0
 unsigned short sub_0000000140A3FB10(UNIT*, int);   // 0x0000000140A3FB10
 int ITEMSDataGetFlags(void*);   // 0x0000000140A40370
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140A40920(UNIT*);   // 0x0000000140A40920
 int sub_0000000140A41D30(UNIT*);   // 0x0000000140A41D30
 void sub_0000000140C7C240(D2ClientStrc*, unsigned char);   // 0x0000000140C7C240
 UNIT* CLIENTS_GetPlayerFromClient(D2ClientStrc*, int);   // 0x0000000140C82910
 int bcStrCmp(void*, void*);   // 0x00000001437763E0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140C7C370
 void sub_0000000140C7C370(D2ClientStrc* pArg1, UNIT* pArg2, UNIT* pArg3, unsigned char nArg4)
@@ -45,7 +47,7 @@ void sub_0000000140C7C370(D2ClientStrc* pArg1, UNIT* pArg2, UNIT* pArg3, unsigne
         unsigned char nLocal4 = nLocal3 != -1 ? true : false;
         if (nLocal4)
         {
-            Object_140C7C370* pLocal5 = (Object_140C7C370*)sub_000000014040F100(nLocal1, nLocal3);
+            Object_140C7C370* pLocal5 = (Object_140C7C370*)((void*)sub_000000014040F100(nLocal1, nLocal3));
             if (pLocal5 && !bcStrCmp(&pLocal5->n02, g_0000000145D276F8))
                 sub_0000000140C7C240(pArg1, 27);
         }

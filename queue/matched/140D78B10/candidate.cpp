@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // The check that stays in every build: the same record under another title, and 2 where an assert has true.
 struct VerifySite { const char* szFile; int nLine; const char* szMessage; const char* szTitle; const char* szExpression; unsigned char nKind; };
@@ -35,9 +37,7 @@ struct Object_140D78B10_2
     char _unk0x04[0x1C];
 };
 
-int sub_000000014041E790(unsigned char, int, int);   // 0x000000014041E790
 int sub_00000001409F3980(UNIT*, unsigned int);   // 0x00000001409F3980
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void sub_00000001409F45B0(void*, int);   // 0x00000001409F45B0
 void MONSTERMODE_GetModeChangeInfo(void*, int, Object_140C16DB0*);   // 0x0000000140C16DB0
 int D2GAME_ModeChange(Object_140C18400_1*, Object_140C16F40*, int);   // 0x0000000140C16F40
@@ -62,16 +62,16 @@ void PLAYERPETS_KillPet(D2GameStrc* pArg1, int nArg2)
         {
 #line 95 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
             BC_VERIFY_TEXT(!pLocal1, "!hPet");
-            sub_0000000140C98F80((D2GameStrc*)pArg1, (D2UnitStrc*)pLocal1);
+            sub_0000000140C98F80(pArg1, (D2UnitStrc*)pLocal1);
         }
         else
         {
             sub_00000001409F45B0(pLocal1, 1);
             int nLocal2 = UnitGetClassEx((UNIT*)pLocal1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp", 102);
             unsigned char nLocal3 = pArg1->gameVersion;
-            if (sub_000000014041E790(nLocal3, nLocal2, 15))
+            if (MonsterClassTestFlag(nLocal3, nLocal2, 15))
             {
-                sub_0000000140C1F650((D2GameStrc*)pArg1, (UNIT*)pLocal1, 0, 0);
+                sub_0000000140C1F650(pArg1, (UNIT*)pLocal1, 0, 0);
             }
             else
             {

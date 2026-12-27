@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 enum
 {
@@ -10,10 +12,10 @@ struct UNIT;
 
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 int STATLIST_GetUnitBaseStat(UNIT*, int, unsigned short);   // 0x0000000140912920
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 bool MonsterUniqueTestFlag(void*, unsigned short);   // 0x0000000140A80620
-void* sub_0000000140C1DDE0(UNIT*);   // 0x0000000140C1DDE0
+// iblis: differs the types here are placeholders, and the code is the same
 D2GameStrc* SUNIT_GetGameFromUnit(UNIT*);   // 0x0000000140C9CF50
 
 // 0x0000000140CAD050

@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
-#include "D2R/Seed.h"
+
+#include "D2Common/CmnRand.h"
 
 enum class Byte : unsigned char {};
 struct Object_140D8A2C0;
@@ -15,7 +17,6 @@ struct Object_140D8A2C0
     unsigned char n1D8;                     // 0x1D8
 };
 
-unsigned int SEED_RollRandomNumber(D2SeedStrc*);   // 0x00000001403A9280
 void sub_0000000140A3EBC0(D2SeedStrc*);   // 0x0000000140A3EBC0
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10

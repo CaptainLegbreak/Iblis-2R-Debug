@@ -1,4 +1,6 @@
 // A catapult's spike ball bursts into spikes all around.
+#include "D2Common/CmnAccess.h"
+
 struct UNIT;
 struct Record_1400C5F30;
 // iblis: std:c++17
@@ -22,13 +24,10 @@ struct D2SkillsTxt
     int dwCalc[6];                          // 0x190
 };
 
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
 int Around(D2GameStrc*, UNIT*, void*, int, int, int, int, int, int);   // 0x0000000140E479C0
@@ -38,7 +37,7 @@ int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int MISSMODE_SrvHit40_CatapultSpikeBall(D2GameStrc* ptGame, UNIT* hMissile, UNIT* hTarget)
 {
 #line 5346 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2MissilesTxt* ptMissilesTxt = (D2MissilesTxt*)sub_00000001403A81B0(ptGame->gameVersion, UnitGetClassEx(hMissile, __FILE__, __LINE__));
+    D2MissilesTxt* ptMissilesTxt = (D2MissilesTxt*)((Record_1400C5F30*)DataTables_GetMissileTxt(ptGame->gameVersion, UnitGetClassEx(hMissile, __FILE__, __LINE__)));
     if (!ptMissilesTxt || ptMissilesTxt->awHitSubMissile[0] < 0)
         return 1;
     UNIT* hOwner = SUNIT_GetOwner(ptGame, hMissile);

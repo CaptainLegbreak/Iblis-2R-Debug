@@ -1,9 +1,11 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2AiControlStrc;
 struct UNIT;
 
-D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
 void sub_0000000140CC48E0(UNIT*);   // 0x0000000140CC48E0
 // iblis: differs the types here are placeholders, and the code is the same
 void AIGENERAL_ChangeLeader(void*, void*);   // 0x0000000140CC5900

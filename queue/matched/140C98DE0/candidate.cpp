@@ -1,9 +1,11 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct UNIT;
 
-unsigned int SEED_RollRandomNumber(D2SeedStrc*);   // 0x00000001403A9280
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
 D2SeedStrc* ITEMS_GetItemSeed(UNIT*);   // 0x0000000140A3F4C0
 void sub_0000000140A3F580(void*);   // 0x0000000140A3F580

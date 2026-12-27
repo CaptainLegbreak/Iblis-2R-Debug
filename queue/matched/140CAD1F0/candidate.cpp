@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -36,14 +38,8 @@ struct Object_140CAD1F0_3
     short n68;                          // 0x68
 };
 
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-short sub_00000001403A8E10(unsigned char, int);   // 0x00000001403A8E10
-int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
 void sub_0000000140912830(UNIT*, int, int, unsigned short);   // 0x0000000140912830
 void* DATATBLS_GetDifficultyLevelsTxtRecord(unsigned char, int);   // 0x0000000140924E60
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* sub_0000000140C99B60(void*, void*, void*);   // 0x0000000140C99B60
 // iblis: differs structs passed by value are written the way the compiler passes them
 D2GameStrc* SUNIT_GetGameFromUnit(UNIT*);   // 0x0000000140C9CF50
@@ -66,7 +62,7 @@ void MONSTERUNIQUE_ApplyMonsterPenalty(void* pArg1, int nArg2, int nArg3)
         return;
     }
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_140CAD1F0_3* pLocal3 = (Object_140CAD1F0_3*)sub_00000001403A85A0(nLocal2, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp", 0x44D));
+    Object_140CAD1F0_3* pLocal3 = (Object_140CAD1F0_3*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp", 0x44D)));
     if (!pLocal3)
     {
         return;

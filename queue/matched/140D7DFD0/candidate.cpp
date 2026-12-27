@@ -1,5 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "intrin.h"
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2ItemsTable;
 struct D2SeedStrc;
@@ -71,14 +74,11 @@ struct Object_140D7DFD0_3
 extern char g_0000000149EAA2F4[];   // 0x0000000149EAA2F4
 extern char g_0000000149EAA2F8[];   // 0x0000000149EAA2F8
 void* sub_0000000140387770(Object_140387770*);   // 0x0000000140387770
-int DataTablesGetMonsterCount(unsigned char);   // 0x00000001403A8560
-unsigned int SEED_RollRandomNumber(D2SeedStrc*);   // 0x00000001403A9280
-// iblis: differs the object is seen here through a placeholder type of this unit
-int sub_000000014041E790(unsigned char, int, int);   // 0x000000014041E790
 void* sub_0000000140945410(void*);   // 0x0000000140945410
 D2ItemsTable const* DATATBLS_GetItemsTable(unsigned char);   // 0x000000014095DFF0
 void* DataTablesGetItemStatsByCode(unsigned char, unsigned int, Object_14095E090_1*);   // 0x000000014095E090
 void sub_0000000140A3EBC0(Object_140A3EBC0*);   // 0x0000000140A3EBC0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
 void* sub_0000000140A8D100(unsigned char, int);   // 0x0000000140A8D100
 void sub_0000000140ABA3D0(void*);   // 0x0000000140ABA3D0
@@ -107,7 +107,7 @@ void GAME_InitMonsterData(Object_140D7DFD0* pArg1)
     int nLocal2 = 0;
     for (; nLocal2 < nLocal1; ++nLocal2)
     {
-        if (sub_000000014041E790(pArg1->n106, nLocal2, 9))
+        if (MonsterClassTestFlag(pArg1->n106, nLocal2, 9))
         {
             Object_140D7DFD0_1 tLocal3;
             __stosb((unsigned char*)(&tLocal3.n70), 0, 8);

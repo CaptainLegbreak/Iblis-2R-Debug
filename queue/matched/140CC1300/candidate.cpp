@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct Object_140ADBD30;
@@ -19,10 +22,6 @@ struct D2GameStrc
     unsigned char gameVersion;          // 0x106
 };
 
-short sub_00000001403A8E10(unsigned char, unsigned int);   // 0x00000001403A8E10
-// iblis: differs the types here are placeholders, and the code is the same
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 bool MonsterUniqueTestFlag(void*, unsigned short);   // 0x0000000140A80620
 // iblis: differs this caller does not show the class behind the pointer
 int sub_0000000140ADBD30(Object_140ADBD30*, UNIT*);   // 0x0000000140ADBD30
@@ -38,7 +37,7 @@ int sub_0000000140CC1300(D2GameStrc* pArg1, UNIT* pArg2, D2AiTickStrc* pArg3)
     int nLocal1 = !MonsterUniqueTestFlag(pArg2, 8) && !sub_0000000140ADBD30(nullptr, pArg2) ? 0 : 1;
     int nLocal2 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp", 802);
     unsigned char nLocal3 = pArg1->gameVersion;
-    if (sub_00000001403A8E10(nLocal3, nLocal2) == 250)
+    if (sub_00000001403A8E10(nLocal3, (int)nLocal2) == 250)
         nLocal1 = 1;
     if (nLocal1 != 0 && pArg3->nDistance < 20 && !UnitGetType(pArg3->hTarget) && !sub_0000000140E90570(pArg3->ptAiControl, 16))
     {

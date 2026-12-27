@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2AiControlStrc;
 struct D2GameStrc;
@@ -20,8 +23,6 @@ struct D2AiControlStrc
 
 void sub_0000000140735290(void*);   // 0x0000000140735290
 void sub_0000000140735840(void*, void*);   // 0x0000000140735840
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
 UNIT* SUNIT_GetServerUnit(D2GameStrc*, int, int);   // 0x0000000140C99C80
 // iblis: differs the types here are placeholders, and the code is the same
 void* AIGENERAL_GetMinionOwner(void*);   // 0x0000000140CC44A0

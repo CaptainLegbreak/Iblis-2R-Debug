@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_1409F3E10;
 struct D2GameStrc;
@@ -16,10 +19,6 @@ struct D2GameStrc
     unsigned char gameVersion;          // 0x106
 };
 
-int sub_000000014041E790(unsigned char, int, int);   // 0x000000014041E790
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(Object_1409F3E10*, void*, int);   // 0x00000001409F3E10
-// iblis: differs the function keeps 3 parameters
 int QUESTS_ActiveCycler(void*, void*, void*);   // 0x0000000140D9EF90
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140E8FF90(void*, void*);   // 0x0000000140E8FF90
@@ -33,9 +32,9 @@ void* sub_0000000140CC9D60(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3, Object_1
     int nLocal1 = sub_0000000140E8FF90(pArg2, pArg3);
     if (nLocal1 > 15)
         return nullptr;
-    int nLocal2 = UnitGetClassEx((Object_1409F3E10*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiTactics.cpp", 144);
+    int nLocal2 = UnitGetClassEx((UNIT*)((Object_1409F3E10*)pArg2), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiTactics.cpp"), 144);
     unsigned char nLocal3 = pArg1->gameVersion;
-    if (!sub_000000014041E790(nLocal3, nLocal2, 9))
+    if (!MonsterClassTestFlag(nLocal3, nLocal2, 9))
     {
         pArg4->p00 = pArg3;
         pArg4->n18 = nLocal1;

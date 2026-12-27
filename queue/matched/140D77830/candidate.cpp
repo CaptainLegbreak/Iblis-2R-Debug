@@ -2,6 +2,7 @@
 // iblis: std:c++17
 #include "D2Assert.h"
 #include <initializer_list>
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -62,9 +63,6 @@ struct Class_140597370
     void* _unk0x00[1];
 };
 void* sub_0000000140383E60(void*);   // 0x0000000140383E60
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-void* sub_0000000140512730(unsigned char, int);   // 0x0000000140512730
-// iblis: differs the caller takes 8 bytes
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
 void* sub_00000001409D4850(D2SkillStrc*);   // 0x00000001409D4850
 // iblis: differs the types here are placeholders, and the code is the same
@@ -72,7 +70,6 @@ void* sub_00000001409D48C0(void**);   // 0x00000001409D48C0
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
 D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2SkillListStrc* UNITS_GetSkillList(UNIT*);   // 0x00000001409F5D10
 int sub_0000000140AE7590(unsigned char, void*, unsigned int, int, int);   // 0x0000000140AE7590
 void* sub_0000000140D78CD0(unsigned char, D2PlayerPetListStrc*, int);   // 0x0000000140D78CD0
@@ -143,7 +140,7 @@ void sub_0000000140D77830(D2GameStrc* pArg1, void* pArg2)
         {
             continue;
         }
-        Object_140D77830_5* pLocal14 = (Object_140D77830_5*)sub_0000000140512730(pArg1->gameVersion, nLocal13);
+        Object_140D77830_5* pLocal14 = (Object_140D77830_5*)((void*)sub_0000000140512730(pArg1->gameVersion, nLocal13));
         if (!pLocal14)
         {
             continue;

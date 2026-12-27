@@ -4,8 +4,14 @@
  "target": "MONSTERUNIQUE_TransferUMods",
  "problems": [],
  "functions_verified": [
+  "0x0000000140AD1ED0",
   "0x0000000140CAC3E0",
-  "0x0000000140CBC700"
+  "0x0000000140CBAC00",
+  "0x0000000140CBBFD0",
+  "0x0000000140CBC0F0",
+  "0x0000000140CBC700",
+  "0x0000000140CBCC60",
+  "0x0000000140CBDAE0"
  ],
  "imports": {},
  "source_sha256": "ba722a8a45fefddd2a88a0101f3e29e9b680b66c8972ed4bb7537e37006dfa52",
@@ -18,5 +24,25 @@
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-25 12:06:24"
+ "verified": "2026-12-25 12:06:24",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2d-q7x4",
+   "verified": "2026-12-27 11:41:25",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x0000000140AD1ED0",
+    "0x0000000140CAC3E0",
+    "0x0000000140CBAC00",
+    "0x0000000140CBBFD0",
+    "0x0000000140CBC0F0",
+    "0x0000000140CBC700",
+    "0x0000000140CBCC60",
+    "0x0000000140CBDAE0"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

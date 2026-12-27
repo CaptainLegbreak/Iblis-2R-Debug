@@ -1,18 +1,17 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 
+#include "D2Common/CmnAccess.h"
+
 struct D2ClientStrc;
 struct D2GameStrc;
 struct D2SkillStrc;
 struct Object_1409D5AE0;
 struct UNIT;
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
 int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 int sub_00000001409F5770(void*);   // 0x00000001409F5770
 int sub_00000001409F57A0(void*);   // 0x00000001409F57A0
@@ -22,6 +21,7 @@ void SCMD_SendSkillUseOnUnit(void*, unsigned char, int, unsigned char, int, unsi
 UNIT* CLIENTS_GetPlayerFromClient(D2ClientStrc*, int);   // 0x0000000140C82910
 int sub_0000000140C82BB0(void*, void*);   // 0x0000000140C82BB0
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140CCCE80(void*, void*, void*, void*);   // 0x0000000140CCCE80
 
 // 0x0000000140CCC490

@@ -1,4 +1,6 @@
 // A dead monster rises again when nothing stands on its corpse; else it tries later.
+#include "D2Common/CmnAccess.h"
+
 struct Game;
 struct ROOM;
 struct UNIT;
@@ -9,7 +11,7 @@ struct D2GameStrc
     char _unk0x000[0x106];
     unsigned char gameVersion;              // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                        // 0x170
 };
 enum class GameVersion : unsigned char
 {
@@ -33,8 +35,6 @@ struct D2MonStatsTxt
     short awDelay[3];                       // 0x90
 };
 
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 int sub_00000001409D30D0(void*);   // 0x00000001409D30D0
@@ -42,8 +42,6 @@ bool MonsterUniqueTestFlag(UNIT*, unsigned short);   // 0x0000000140A80620
 int sub_00000001409136A0(UNIT*);   // 0x00000001409136A0
 unsigned short sub_0000000140A35740(void*, int, int, int, int);   // 0x0000000140A35740
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 GameCreateInfo sub_0000000140C99B60(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140C99B60
 // iblis: differs the assert names this record gameCreateInfo; its type is written out in this unit
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
@@ -58,7 +56,7 @@ void sub_0000000140CC43A0(UNIT*, int, int);   // 0x0000000140CC43A0
 void MONSTERUNIQUE_TrySelfResurrection(D2GameStrc* ptGame, UNIT* hUnit, int nUMod, int nArg4)
 {
 #line 2995 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)sub_00000001403A85A0(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__));
+    D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__)));
     EVENT_DeleteEvent(ptGame, hUnit, 2, 0);
     if (UnitIsDead(hUnit))
     {
@@ -68,7 +66,7 @@ void MONSTERUNIQUE_TrySelfResurrection(D2GameStrc* ptGame, UNIT* hUnit, int nUMo
         if (!bFree)
         {
             const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
-            EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 7, ptGame->dwGameFrame + 1 + ptMonsterStats->awDelay[gameCreateInfo.bDifficultyLevel] * 10, nUMod, 0, 0);
+            EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 7, ptGame->nFrame + 1 + ptMonsterStats->awDelay[gameCreateInfo.bDifficultyLevel] * 10, nUMod, 0, 0);
             return;
         }
         if (sub_0000000140CC4420(hUnit, 1) < 2 && sub_00000001409D7C20(hUnit, 0) && sub_00000001409136A0(hUnit) == 0)
@@ -78,7 +76,7 @@ void MONSTERUNIQUE_TrySelfResurrection(D2GameStrc* ptGame, UNIT* hUnit, int nUMo
             sub_00000001409F4550(hUnit, 0);
             sub_0000000140CC43A0(hUnit, 1, sub_0000000140CC4420(hUnit, 1) + 1);
             EVENT_DeleteEvent(ptGame, hUnit, 2, 0);
-            EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 2, ptGame->dwGameFrame + 51, 0, 0, 0);
+            EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 2, ptGame->nFrame + 51, 0, 0, 0);
         }
     }
 }

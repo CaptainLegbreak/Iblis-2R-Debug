@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // The check that stays in every build: the same record under another title, and 2 where an assert has true.
 struct VerifySite
@@ -38,8 +40,6 @@ struct Object_140CA4570
     short an3E[1];                          // 0x3E
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 int RoomGetLevelID(ROOM*);   // 0x000000014090C630
 // iblis: differs the types here are placeholders, and the code is the same
@@ -60,7 +60,7 @@ int sub_0000000140CA4570(D2GameStrc* pArg1, ROOM* pArg2, int nArg3, int nArg4)
     if (!ptLevelData->bMonTot)
         return 0;
     int nLocal3 = ptLevelData->bMonTot;
-    void* pLocal4 = sub_000000014090DF90((ROOM*)pArg2);
+    void* pLocal4 = sub_000000014090DF90(pArg2);
     int nLocal5 = sub_0000000140491100(pLocal4, nLocal3);
     int i = 0;
     for (; i < ptLevelData->bMonTot; ++i)
@@ -69,7 +69,7 @@ int sub_0000000140CA4570(D2GameStrc* pArg1, ROOM* pArg2, int nArg3, int nArg4)
         if (nLocal5 >= ptLevelData->bMonTot)
             nLocal5 = 0;
         nLocal2 = ptLevelData->an3E[nLocal5];
-        Object_140CA4570_2* pLocal6 = (Object_140CA4570_2*)sub_00000001403A85A0(pArg1->gameVersion, nLocal2);
+        Object_140CA4570_2* pLocal6 = (Object_140CA4570_2*)((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nLocal2));
         if (pLocal6->an3C[0] & gdwBitMasks[0])
             break;
     }
