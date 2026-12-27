@@ -111,8 +111,8 @@ bool bcIsFileOpen(void*);   // 0x00000001437913F0
 void* sub_0000000143793AF0(void*);   // 0x0000000143793AF0
 void sub_0000000143793B80(Object_143793B80_1*, void*, void*);   // 0x0000000143793B80
 void* sub_0000000143793D80(void**);   // 0x0000000143793D80
-void sub_0000000143793E10(unsigned long long, unsigned long long, unsigned char, void*);   // 0x0000000143793E10
-unsigned char sub_0000000143793F10(void**, void**, int, void**, unsigned char);   // 0x0000000143793F10
+void JoinStringArray(unsigned long long, unsigned long long, unsigned char, void*);   // 0x0000000143793E10
+unsigned char CreateSpawnPipe(void**, void**, int, void**, unsigned char);   // 0x0000000143793F10
 bool sub_00000001437947B0(unsigned char);   // 0x00000001437947B0
 bool sub_00000001437947F0(unsigned char);   // 0x00000001437947F0
 bool sub_0000000143794800(unsigned char, unsigned char);   // 0x0000000143794800
@@ -185,7 +185,7 @@ int bcCreateProcess(Object_143792DB0* pArg1, void* path, void* argv, void* envp,
     {
         void* cmdLineLen = sub_0000000143793D80((void**)argv);
         void* cmd8 = _alloca((unsigned long long)cmdLineLen);
-        sub_0000000143793E10((unsigned long long)cmd8, (unsigned long long)cmdLineLen, 32, argv);
+        JoinStringArray((unsigned long long)cmd8, (unsigned long long)cmdLineLen, 32, argv);
         Object_143792DB0_4 tLocal5 = {};
         cmd = sub_0000000143794B60(&tLocal5, _alloca(strlen((const char*)cmd8) * 2 + 2), cmd8);
     }
@@ -201,7 +201,7 @@ int bcCreateProcess(Object_143792DB0* pArg1, void* path, void* argv, void* envp,
         int envLen = (int)(long long)(&((Object_143792DB0_5*)sub_0000000143793D80((void**)envp))->n01);
         void* env8 = _alloca((long long)envLen);
         env = _alloca((long long)envLen << 1);
-        sub_0000000143793E10((unsigned long long)env8, (long long)(envLen - 1), 0, envp);
+        JoinStringArray((unsigned long long)env8, (long long)(envLen - 1), 0, envp);
         ((unsigned char*)env8)[envLen - 1] = 0;
         MultiByteToWideChar(0xFDE9, 0, env8, envLen, env, envLen);
     }
@@ -233,7 +233,7 @@ int bcCreateProcess(Object_143792DB0* pArg1, void* path, void* argv, void* envp,
         si.dwFlags = 256;
         if (pArg5)
         {
-            if (!sub_0000000143793F10(&inPipeRead.h, (void**)(&pArg5->n00), 0, &si.hStdInput, (unsigned char)nonBlocking))
+            if (!CreateSpawnPipe(&inPipeRead.h, (void**)(&pArg5->n00), 0, &si.hStdInput, (unsigned char)nonBlocking))
             {
                 int nLocal15 = bcWin32Result(GetLastError());
                 return nLocal15;
@@ -245,7 +245,7 @@ int bcCreateProcess(Object_143792DB0* pArg1, void* path, void* argv, void* envp,
         }
         if (pArg6)
         {
-            if (!sub_0000000143793F10((void**)(&pArg6->n00), &outPipeWrite.h, 1, &si.hStdOutput, (unsigned char)nonBlocking))
+            if (!CreateSpawnPipe((void**)(&pArg6->n00), &outPipeWrite.h, 1, &si.hStdOutput, (unsigned char)nonBlocking))
             {
                 int nLocal17 = bcWin32Result(GetLastError());
                 return nLocal17;
@@ -263,7 +263,7 @@ int bcCreateProcess(Object_143792DB0* pArg1, void* path, void* argv, void* envp,
             }
             else
             {
-                if (!sub_0000000143793F10((void**)(&pArg7->n00), &errPipeWrite.h, 1, &si.hStdError, (unsigned char)nonBlocking))
+                if (!CreateSpawnPipe((void**)(&pArg7->n00), &errPipeWrite.h, 1, &si.hStdError, (unsigned char)nonBlocking))
                 {
                     int cmdLine = bcWin32Result(GetLastError());
                     return cmdLine;

@@ -8,7 +8,7 @@ struct Object_143780120
 
 void sub_000000014377EE60(void*, short);   // 0x000000014377EE60
 // iblis: differs this caller does not show the class behind the pointer
-int sub_000000014377FDA0(void*, void*, void*, void*);   // 0x000000014377FDA0
+int _bcStrCopySpan(void*, void*, void*, void*);   // 0x000000014377FDA0
 // iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143780120
@@ -22,5 +22,5 @@ int sub_0000000143780120(unsigned char* dst, void* len, unsigned short f)
     }
     Object_143780120 buffer;
     sub_000000014377EE60(&buffer, f);
-    return sub_000000014377FDA0(dst, len, &buffer, (void*)4);
+    return _bcStrCopySpan(dst, len, &buffer, (void*)4);
 }

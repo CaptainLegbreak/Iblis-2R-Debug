@@ -9,7 +9,7 @@ struct Object_1436F2860
 };
 
 void sub_00000001436F0FF0(void*, int, void*, void*, void*, void*);   // 0x00000001436F0FF0
-void sub_00000001436F2820(void*, void**);   // 0x00000001436F2820
+void SaveMouse(void*, void**);   // 0x00000001436F2820
 void* sub_00000001436FE890(void*);   // 0x00000001436FE890
 // iblis: differs the result is used here
 
@@ -21,6 +21,6 @@ int sub_00000001436F2860(void* pArg1)
     ScreenToClient(pArg1, &nLocal1);
     int nLocal2;
     sub_00000001436F0FF0(sub_00000001436FE890(pArg1), 11, 0, &((Object_1436F2860*)((long long)nLocal1))->n00, (void*)(long long)nLocal2, 0);
-    sub_00000001436F2820(pArg1, (void**)(&nLocal1));
+    SaveMouse(pArg1, (void**)(&nLocal1));
     return 1;
 }

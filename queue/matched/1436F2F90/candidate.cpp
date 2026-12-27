@@ -8,7 +8,7 @@ struct Object_1436F2F90
 };
 
 // 0x00000001436F2F90
-bool sub_00000001436F2F90(Object_1436F2F90* mode)
+bool IsPotentialDuplicateDisplayMode(Object_1436F2F90* mode)
 {
     return mode->n14 == 23 || mode->n14 == 29 || mode->n14 == 47 || mode->n14 == 59 || mode->n14 == 71 || mode->n14 == 119;
 }

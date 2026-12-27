@@ -4,7 +4,9 @@ extern "C" __declspec(dllimport) void __stdcall MoveWindow(void*, int, int, int,
 struct Object_1436FEBE0;
 
 void* sub_0000000140340ED0(void*);   // 0x0000000140340ED0
-bool sub_00000001436ED9C0(void*);   // 0x00000001436ED9C0
+namespace OsWindow {
+bool IsFullscreen(void*);   // 0x00000001436ED9C0
+}
 float sub_00000001436FE960(void*);   // 0x00000001436FE960
 float sub_00000001436FEAF0(void*);   // 0x00000001436FEAF0
 float sub_00000001436FEB30(void*);   // 0x00000001436FEB30
@@ -14,7 +16,7 @@ extern "C" long lroundf(float);
 // 0x00000001436EE9B0
 void sub_00000001436EE9B0(void* pArg1, void* frame)
 {
-    if (!sub_00000001436ED9C0(pArg1))
+    if (!OsWindow::IsFullscreen(pArg1))
     {
         void* handle = sub_0000000140340ED0(pArg1);
         int nLocal2 = lroundf(sub_00000001436FE960(frame));

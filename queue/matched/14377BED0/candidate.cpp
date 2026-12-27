@@ -1,6 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-unsigned long long sub_000000014358F4C0(unsigned char*, void*);   // 0x000000014358F4C0
+unsigned long long _bcMultiToString(unsigned char*, void*);   // 0x000000014358F4C0
 // iblis: differs eight bytes of the result are used here
 void* sub_000000014377FF00(void*, void*, short);   // 0x000000014377FF00
 
@@ -15,5 +15,5 @@ void* sub_000000014377BED0(long long dst, long long len, short* pArg3)
     }
     else
         len = 0;
-    return (void*)(length + sub_000000014358F4C0((unsigned char*)dst, (void*)len));
+    return (void*)(length + _bcMultiToString((unsigned char*)dst, (void*)len));
 }

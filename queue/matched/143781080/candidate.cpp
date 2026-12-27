@@ -11,7 +11,7 @@ void* sub_0000000143781C80(void*, void*, void*, void*, void*, void*, void*);   /
 void bcOutputDebugString(char const*);   // 0x0000000143781D40
 
 // 0x0000000143781080
-void sub_0000000143781080(void* message, void* file, int line)
+void _bcOutputError(void* message, void* file, int line)
 {
     unsigned char nLocal1 = 10;
     unsigned char nLocal2 = 40;

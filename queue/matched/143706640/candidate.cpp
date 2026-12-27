@@ -24,7 +24,7 @@ void SStrCopySafe(void*, void*, long long);   // 0x00000001403358A0
 int SStrPrintf(char*, unsigned long long, char const*, ...);   // 0x00000001437DCF20
 
 // 0x0000000143706640
-void sub_0000000143706640(void* string, int nArg2)
+void OsGetHttpUserAgentOsTag(void* string, int nArg2)
 {
 #line 999 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Os\\src\\Microsoft\\OsSystem.cpp"
     D2_ASSERT_TEXT(nArg2 >= 0, "length >= 0");

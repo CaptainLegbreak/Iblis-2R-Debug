@@ -17,9 +17,9 @@ struct Object_143712550
 };
 
 void* sub_0000000140340ED0(void*);   // 0x0000000140340ED0
-void* sub_00000001436F0730();   // 0x00000001436F0730
+void* OsGetMainWindow();   // 0x00000001436F0730
 // iblis: differs the result is used here
-void sub_0000000143712770(void*);   // 0x0000000143712770
+void FailureMessage(void*);   // 0x0000000143712770
 void* sub_0000000143712AC0(void*, void*);   // 0x0000000143712AC0
 void* sub_0000000143712B00(void*, void*);   // 0x0000000143712B00
 void* sub_0000000143712C00(void*, void*);   // 0x0000000143712C00
@@ -37,7 +37,7 @@ extern "C" __declspec(dllimport) int OpenClipboard(void*);
 extern "C" __declspec(dllimport) void SetClipboardData(int, void*);
 
 // 0x0000000143712550
-int sub_0000000143712550(void* string)
+int OsClipboardPutString(void* string)
 {
     int length = MultiByteToWideChar(0xFDE9, 0, string, -1, nullptr, 0);
     if (length == 0)
@@ -45,7 +45,7 @@ int sub_0000000143712550(void* string)
     void* globalObjectHandle = GlobalAlloc(0x2042, (void*)((long long)length << 1));
     if (!globalObjectHandle)
     {
-        sub_0000000143712770((void*)"GlobalAlloc");
+        FailureMessage((void*)"GlobalAlloc");
         return 0;
     }
     void* pLocal3;
@@ -54,7 +54,7 @@ int sub_0000000143712550(void* string)
     void* globalString = GlobalLock(globalObjectHandle);
     if (!globalString)
     {
-        sub_0000000143712770((void*)"GlobalLock");
+        FailureMessage((void*)"GlobalLock");
         int nLocal6 = 0;
         sub_00000001437130C0(&onFailure);
         return nLocal6;
@@ -64,9 +64,9 @@ int sub_0000000143712550(void* string)
     sub_0000000143712AC0(&_scopeGuard5, sub_0000000143712D40(&pLocal8, &globalObjectHandle));
     MultiByteToWideChar(0xFDE9, 0, string, -1, globalString, length);
     sub_0000000143713080(&_scopeGuard5);
-    if (!OpenClipboard(sub_0000000140340ED0(sub_00000001436F0730())))
+    if (!OpenClipboard(sub_0000000140340ED0(OsGetMainWindow())))
     {
-        sub_0000000143712770((void*)"OpenClipboard");
+        FailureMessage((void*)"OpenClipboard");
         int nLocal9 = 0;
         sub_00000001437130C0(&onFailure);
         return nLocal9;
@@ -76,7 +76,7 @@ int sub_0000000143712550(void* string)
     sub_0000000143712C00(&_scopeGuard6, &tLocal10);
     if (!EmptyClipboard())
     {
-        sub_0000000143712770((void*)"EmptyClipboard");
+        FailureMessage((void*)"EmptyClipboard");
         int nLocal12 = 0;
         sub_00000001437131C0(&_scopeGuard6);
         sub_00000001437130C0(&onFailure);

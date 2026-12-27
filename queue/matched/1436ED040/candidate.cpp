@@ -31,7 +31,7 @@ bool sub_00000001436F9370(void*, void*);   // 0x00000001436F9370
 void sub_00000001436FC410(void*);   // 0x00000001436FC410
 void* sub_00000001436FCA30(void*);   // 0x00000001436FCA30
 void* sub_00000001436FEB50(void*);   // 0x00000001436FEB50
-void* sub_0000000143729C80(Object_143729C80_2*, void*, long long);   // 0x0000000143729C80
+void* edid_get_name(Object_143729C80_2*, void*, long long);   // 0x0000000143729C80
 
 // 0x00000001436ED040
 void* sub_00000001436ED040(void* pArg1)
@@ -40,7 +40,7 @@ void* sub_00000001436ED040(void* pArg1)
     sub_00000001436F28F0(&edid, sub_00000001436FEB50(pArg1));
     if (sub_00000001436F9370(&edid, 0))
     {
-        edid.p08 = sub_0000000143729C80((Object_143729C80_2*)sub_00000001436FCA30(&edid), 0, 0);
+        edid.p08 = edid_get_name((Object_143729C80_2*)sub_00000001436FCA30(&edid), 0, 0);
         if (edid.p08)
         {
             edid.n10 = (unsigned long long)((char*)edid.p08 - 1);

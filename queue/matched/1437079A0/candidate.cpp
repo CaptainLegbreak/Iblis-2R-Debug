@@ -10,7 +10,7 @@ struct Object_1437079A0
 
 
 // 0x00000001437079A0
-void sub_00000001437079A0(int cpuIndex)
+void OsSetCurrentThreadAffinity(int cpuIndex)
 {
     unsigned int dwThreadAffinityMask = 1 << cpuIndex;
     SetThreadAffinityMask(GetCurrentThread(), &((Object_1437079A0*)((unsigned long long)dwThreadAffinityMask))->n00);

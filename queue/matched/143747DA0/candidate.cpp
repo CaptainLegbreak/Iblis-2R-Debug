@@ -12,8 +12,10 @@ struct Object_143747DA0
 void sub_00000001437494D0(void*, void*, void*);   // 0x00000001437494D0
 bool utf32_is_valid(unsigned int);   // 0x0000000143749710
 
+namespace stdext { void* to_utf8(void* pArg1, unsigned int in, Object_143747DA0* state); }
+
 // 0x0000000143747DA0
-void* sub_0000000143747DA0(void* pArg1, unsigned int in, Object_143747DA0* state)
+void* stdext::to_utf8(void* pArg1, unsigned int in, Object_143747DA0* state)
 {
     if (!(state->n00 >> 24 & 3))
     {

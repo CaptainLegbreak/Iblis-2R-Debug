@@ -5,7 +5,7 @@ extern void* g_000000014B086110;   // 0x000000014B086110
 void sub_0000000143B641DA(void*, int, int, int);   // 0x0000000143B641DA
 
 // 0x000000014371B020
-void sub_000000014371B020()
+void OsIMECancelComposition()
 {
     if (!g_000000014B08610C)
         return;

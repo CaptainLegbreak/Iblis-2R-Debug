@@ -33,7 +33,7 @@ struct Object_1436EFE40_3
     int n1C;                            // 0x1C
 };
 
-void* sub_00000001436F4130(int*);   // 0x00000001436F4130
+void* OsProgressGetAdjustedFontHeight(int*);   // 0x00000001436F4130
 void* sub_00000001436FEB60(void*);   // 0x00000001436FEB60
 
 // 0x00000001436EFE40
@@ -58,7 +58,7 @@ void sub_00000001436EFE40(void* pArg1, void* text)
     GetObjectW(pLocal6, 92, &tLocal7);
     Object_1436EFE40_1 tLocal8;
     tLocal8 = *(Object_1436EFE40_1*)(&tLocal7);
-    int nLocal9 = (int)(long long)sub_00000001436F4130((int*)(&tLocal8));
+    int nLocal9 = (int)(long long)OsProgressGetAdjustedFontHeight((int*)(&tLocal8));
     int textHeightPixels = lineCount * nLocal9;
     Object_1436EFE40_3 statusRect;
     GetWindowRect(status, &statusRect);

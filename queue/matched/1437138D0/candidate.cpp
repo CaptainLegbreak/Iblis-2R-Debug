@@ -18,7 +18,7 @@ struct Object_1437138D0
     char _unk0x00[0x210];
 };
 
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 int sub_0000000143AE77D0(void*, void*, void*);   // 0x0000000143AE77D0
 extern "C" __declspec(dllimport) int MultiByteToWideChar(int, int, void*, int, void*, int);
 
@@ -29,14 +29,14 @@ void* sub_00000001437138D0(void* pArg1, void* pArg2)
     {
 #line 128 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Os\\src\\Microsoft\\OsFile.cpp"
         D2_ASSERT_FAIL("filename");
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return nullptr;
     }
     if (!pArg2)
     {
 #line 129 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Os\\src\\Microsoft\\OsFile.cpp"
         D2_ASSERT_FAIL("mode");
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return nullptr;
     }
     Object_1437138D0 tLocal1;

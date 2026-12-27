@@ -17,7 +17,7 @@ struct CpuInfo_1437070E0
 };
 
 // 0x00000001437070E0
-int sub_00000001437070E0(CpuInfo_1437070E0* pInfo)
+int IOsGetProcessorFeatures(CpuInfo_1437070E0* pInfo)
 {
     memset(pInfo, 0, sizeof(*pInfo));
     int aRegisters[4];

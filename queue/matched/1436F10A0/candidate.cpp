@@ -131,29 +131,35 @@ extern unsigned char g_000000014B085C23;   // 0x000000014B085C23
 extern ClassMap* g_000000014B085C30;   // 0x000000014B085C30
 extern void* g_000000014B085C38;   // 0x000000014B085C38
 extern unsigned char g_000000014B085C82;   // 0x000000014B085C82
-void sub_00000001436ED300(void*, unsigned char);   // 0x00000001436ED300
+namespace OsWindow {
+void ConfineCursor(void*, unsigned char);   // 0x00000001436ED300
+}
 void sub_00000001436ED440(void*);   // 0x00000001436ED440
-void sub_00000001436ED560(void*, unsigned char);   // 0x00000001436ED560
-bool sub_00000001436ED9C0(void*);   // 0x00000001436ED9C0
+namespace OsWindow {
+void Show(void*, unsigned char);   // 0x00000001436ED560
+}
+namespace OsWindow {
+bool IsFullscreen(void*);   // 0x00000001436ED9C0
+}
 bool sub_00000001436F0F00();   // 0x00000001436F0F00
 void sub_00000001436F0FF0(void*, int, void*, void*, void*, void*);   // 0x00000001436F0FF0
 void* sub_00000001436F34F0(void*);   // 0x00000001436F34F0
-void sub_00000001436F3630(void*);   // 0x00000001436F3630
+void UpdateCursor(void*);   // 0x00000001436F3630
 void sub_00000001436F3700(void*, unsigned char);   // 0x00000001436F3700
 unsigned char sub_00000001436F48C0(void*, int, void*, int*);   // 0x00000001436F48C0
 unsigned char sub_00000001436F4960(void*, int, void*, int*);   // 0x00000001436F4960
-void sub_00000001436F4A30(void*, unsigned char);   // 0x00000001436F4A30
+void UpdateAppIsActive(void*, unsigned char);   // 0x00000001436F4A30
 bool sub_00000001436F4B70(void*, void*, void*);   // 0x00000001436F4B70
 void sub_00000001436F4C00(void*, void*, void*);   // 0x00000001436F4C00
-void sub_00000001436F4CB0(void*, void*, void*);   // 0x00000001436F4CB0
-void sub_00000001436F4D10(void*, void*, long long);   // 0x00000001436F4D10
+void OnIMESetContext(void*, void*, void*);   // 0x00000001436F4CB0
+void OnIMEComposition(void*, void*, long long);   // 0x00000001436F4D10
 void sub_00000001436F4DD0(void*, void*, void*);   // 0x00000001436F4DD0
-void sub_00000001436F4F60(void*, void*, void*);   // 0x00000001436F4F60
-void sub_00000001436F4FB0(void*, void*, void*);   // 0x00000001436F4FB0
-void sub_00000001436F5000(void*, void*, void*, unsigned char);   // 0x00000001436F5000
-bool sub_00000001436F5280(void*, void*, long long, int);   // 0x00000001436F5280
-bool sub_00000001436F59C0(void*);   // 0x00000001436F59C0
-int sub_00000001436F5A10(void*, void*);   // 0x00000001436F5A10
+void OnIMEStartComposition(void*, void*, void*);   // 0x00000001436F4F60
+void OnIMEEndComposition(void*, void*, void*);   // 0x00000001436F4FB0
+void OnChar(void*, void*, void*, unsigned char);   // 0x00000001436F5000
+bool OnKeyEvent(void*, void*, long long, int);   // 0x00000001436F5280
+bool OnCaptureChanged(void*);   // 0x00000001436F59C0
+int OnMouseMove(void*, void*);   // 0x00000001436F5A10
 void sub_00000001436F5BB0(void*, unsigned long long);   // 0x00000001436F5BB0
 void sub_00000001436F5C70(void*, int, int);   // 0x00000001436F5C70
 void sub_00000001436F5D10(void*, Object_1436F10A0_7);   // 0x00000001436F5D10
@@ -188,44 +194,44 @@ void* sub_00000001436F10A0(void* pArg1, int nArg2, void* pArg3, void* pArg4)
         break;
     case 641:
         pArg4 = (void*)((long long)pArg4 & 0xFFFFFFFFFFFFFFFEULL);
-        sub_00000001436F4CB0(pArg1, pArg3, pArg4);
+        OnIMESetContext(pArg1, pArg3, pArg4);
         break;
     case 271:
-        sub_00000001436F4D10(pArg1, pArg3, (long long)pArg4);
+        OnIMEComposition(pArg1, pArg3, (long long)pArg4);
         return (void*)1;
     case 642:
         sub_00000001436F4DD0(pArg1, pArg3, pArg4);
         break;
     case 269:
-        sub_00000001436F4F60(pArg1, pArg3, pArg4);
+        OnIMEStartComposition(pArg1, pArg3, pArg4);
         return (void*)1;
     case 270:
-        sub_00000001436F4FB0(pArg1, pArg3, pArg4);
+        OnIMEEndComposition(pArg1, pArg3, pArg4);
         return (void*)1;
     case 258:
-        sub_00000001436F5000(pArg1, pArg3, pArg4, 0);
+        OnChar(pArg1, pArg3, pArg4, 0);
         return 0;
     case 262:
-        sub_00000001436F5000(pArg1, pArg3, pArg4, 1);
+        OnChar(pArg1, pArg3, pArg4, 1);
         return 0;
     case 265:
         if (pArg3 == (void*)0xFFFF)
         {
             return (void*)1;
         }
-        sub_00000001436F5000(pArg1, pArg3, pArg4, 0);
+        OnChar(pArg1, pArg3, pArg4, 0);
         return 0;
     case 256:
     case 257:
     case 260:
     case 261:
-        if (sub_00000001436F5280(pArg1, pArg3, (long long)pArg4, nArg2))
+        if (OnKeyEvent(pArg1, pArg3, (long long)pArg4, nArg2))
         {
             break;
         }
         return 0;
     case 533:
-        if (sub_00000001436F59C0(pArg1))
+        if (OnCaptureChanged(pArg1))
         {
             break;
         }
@@ -258,7 +264,7 @@ void* sub_00000001436F10A0(void* pArg1, int nArg2, void* pArg3, void* pArg4)
         }
         break;
     case 512:
-        if (sub_00000001436F5A10(pArg1, pArg4))
+        if (OnMouseMove(pArg1, pArg4))
         {
             break;
         }
@@ -290,7 +296,7 @@ void* sub_00000001436F10A0(void* pArg1, int nArg2, void* pArg3, void* pArg4)
     case 130:
     {
         void* pLocal5 = sub_00000001436FE890(pArg1);
-        sub_00000001436ED300(pLocal5, 0);
+        OsWindow::ConfineCursor(pLocal5, 0);
         if (pArg1 == g_000000014B085C30)
         {
             g_000000014B085C30 = 0;
@@ -313,9 +319,9 @@ void* sub_00000001436F10A0(void* pArg1, int nArg2, void* pArg3, void* pArg4)
     {
         bool nLocal9 = pArg3 != 0;
         void* pLocal10 = sub_00000001436FE890(pArg1);
-        if (nLocal9 && sub_00000001436ED9C0(pLocal10))
+        if (nLocal9 && OsWindow::IsFullscreen(pLocal10))
         {
-            sub_00000001436ED560(pLocal10, 1);
+            OsWindow::Show(pLocal10, 1);
             Object_1436F10A0_4* pLocal11 = (Object_1436F10A0_4*)sub_00000001436F34F0(sub_00000001436FE890(pArg1));
                 Object_1436F10A0_3 tLocal12;
             tLocal12 = *(Object_1436F10A0_3*)(&pLocal11->n80);
@@ -350,7 +356,7 @@ void* sub_00000001436F10A0(void* pArg1, int nArg2, void* pArg3, void* pArg4)
         bool nLocal14 = pArg3 && !IsIconic(pArg1);
         if (!nLocal14)
         {
-            sub_00000001436F4A30(pArg1, 0);
+            UpdateAppIsActive(pArg1, 0);
         }
         break;
     }
@@ -360,7 +366,7 @@ void* sub_00000001436F10A0(void* pArg1, int nArg2, void* pArg3, void* pArg4)
     case 6:
     {
         bool nLocal15 = (unsigned short)((long long)pArg3 & 0xFFFF) && !(unsigned short)((unsigned long long)pArg3 >> 16 & 0xFFFF);
-        sub_00000001436F4A30(pArg1, (unsigned char)nLocal15);
+        UpdateAppIsActive(pArg1, (unsigned char)nLocal15);
         break;
     }
     case 274:
@@ -455,7 +461,7 @@ void* sub_00000001436F10A0(void* pArg1, int nArg2, void* pArg3, void* pArg4)
         unsigned int nLocal18 = (unsigned short)((unsigned long long)pArg4 >> 16 & 0xFFFF);
         int nLocal19 = MapVirtualKeyW(nLocal18, 0);
         int nLocal20 = !((long long)pArg4 & 1) ? 256 : 260;
-        sub_00000001436F5280(pArg1, (void*)(unsigned long long)nLocal18, (unsigned long long)(unsigned int)(nLocal19 << 16), nLocal20);
+        OnKeyEvent(pArg1, (void*)(unsigned long long)nLocal18, (unsigned long long)(unsigned int)(nLocal19 << 16), nLocal20);
         break;
     }
     case 126:
@@ -481,7 +487,7 @@ void* sub_00000001436F10A0(void* pArg1, int nArg2, void* pArg3, void* pArg4)
     case 32:
         if ((unsigned short)((long long)pArg4 & 0xFFFF) == 1)
         {
-            sub_00000001436F3630(sub_00000001436FE890(pArg1));
+            UpdateCursor(sub_00000001436FE890(pArg1));
             return (void*)1;
         }
         break;

@@ -16,7 +16,7 @@ extern char g_0000000149AEEF30[];   // 0x0000000149AEEF30
 extern long long g_000000014BD248D0;   // 0x000000014BD248D0
 
 // 0x0000000143794EE0
-void sub_0000000143794EE0(Object_143794EE0* lpSystemTimeAsFileTime)
+void _bcGetSystemTimePreciseAsFileTimeInitial(Object_143794EE0* lpSystemTimeAsFileTime)
 {
     void* function = GetProcAddress(GetModuleHandleW((void*)L"kernel32.dll"), (void*)"GetSystemTimePreciseAsFileTime");
     if (function)

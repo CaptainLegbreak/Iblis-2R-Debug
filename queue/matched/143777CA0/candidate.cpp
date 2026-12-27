@@ -4,7 +4,7 @@ void* bcStrCopy(void*, void*, void*);   // 0x0000000143776A30
 // iblis: differs the function keeps parameters of other sizes
 
 // 0x0000000143777CA0
-void* sub_0000000143777CA0(void* dst, void* dstLen)
+void* bcToDebugStringNotSet(void* dst, void* dstLen)
 {
     return bcStrCopy(dst, dstLen, (void*)"<not set>");
 }

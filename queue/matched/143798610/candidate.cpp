@@ -22,7 +22,7 @@ struct Object_143798610_1
 
 
 // 0x0000000143798610
-void* sub_0000000143798610(void* pArg1, unsigned long long t_, int tzOffset)
+void* bcToDateTime(void* pArg1, unsigned long long t_, int tzOffset)
 {
     int nsec = (int)(t_ % 0x3B9ACA00);
     int nLocal2 = (int)(t_ / 0x3B9ACA00);

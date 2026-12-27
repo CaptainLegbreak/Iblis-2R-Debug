@@ -1,0 +1,38 @@
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+struct Object_1437487F0;
+struct Object_143747CF0;
+struct Bits32_0_24 { unsigned int b : 24; };
+struct Object_143747CF0
+{
+    unsigned int n00;                   // 0x00
+};
+
+void sub_0000000143747DA0(void*, int, void*);   // 0x0000000143747DA0
+void* sub_00000001437487F0(void*, unsigned short, Object_1437487F0*);   // 0x00000001437487F0
+void sub_00000001437492F0(void*, void*, void*);   // 0x00000001437492F0
+
+struct Result_143747CF0
+{
+    int nError;
+    unsigned int nValue;
+};
+
+// 0x0000000143747CF0
+void* sub_0000000143747CF0(void* pArg1, unsigned short nArg2, Object_143747CF0* pArg3)
+{
+    if (!(pArg3->n00 >> 24 & 3))
+    {
+        Result_143747CF0 tLocal1;
+        sub_00000001437487F0(&tLocal1, nArg2, (Object_1437487F0*)pArg3);
+        if (tLocal1.nError)
+        {
+            unsigned char nLocal2 = 0;
+            sub_00000001437492F0(pArg1, &tLocal1, &nLocal2);
+            return pArg1;
+        }
+        ((Bits32_0_24*)&pArg3->n00)->b = tLocal1.nValue;
+    }
+    sub_0000000143747DA0(pArg1, pArg3->n00 & 0xFFFFFF, pArg3);
+    return pArg1;
+}

@@ -13,7 +13,7 @@ extern Object_1437038B0 g_000000014B085EC0[];   // 0x000000014B085EC0
 void sub_0000000143704990(void*, void*, void*);   // 0x0000000143704990
 
 // 0x0000000143703820
-bool sub_0000000143703820(int moduleId, void* buffer, void* chars)
+bool OsGetModuleName(int moduleId, void* buffer, void* chars)
 {
     ((unsigned char*)buffer)[0] = 0;
     unsigned int i = 0;

@@ -2,7 +2,7 @@
 extern "C" __declspec(dllimport) int CloseHandle(void* hObject);
 
 // 0x0000000143791430
-void sub_0000000143791430(void** phHandle)
+void bcCloseFile(void** phHandle)
 {
     if (*phHandle != (void*)-1)
     {

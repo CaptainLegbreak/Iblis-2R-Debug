@@ -5,7 +5,7 @@ void* sub_0000000143701560(void*);   // 0x0000000143701560
 void* strftime(void*, void*, void*, void*);   // 0x0000000143AE2860
 
 // 0x00000001437018A0
-void* sub_00000001437018A0(void* timeStamp, void* len)
+void* OsGetTimeStamp(void* timeStamp, void* len)
 {
     void* ltime;
     sub_0000000143701560(&ltime);

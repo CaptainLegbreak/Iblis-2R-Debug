@@ -1,10 +1,10 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 void* bcStrCat(void*, void*, void*);   // 0x0000000143776B80
-bool sub_000000014378F0D0(char*, char*);   // 0x000000014378F0D0
+bool separatorsMatch(char*, char*);   // 0x000000014378F0D0
 
 // 0x000000014378EAF0
-void* sub_000000014378EAF0(unsigned char* dst, void* dstLen, char* root, char* path)
+void* bcMakeRelativePathFromDirectory(unsigned char* dst, void* dstLen, char* root, char* path)
 {
     char* c = root;
     char* s = path;
@@ -12,7 +12,7 @@ void* sub_000000014378EAF0(unsigned char* dst, void* dstLen, char* root, char* p
     char* sepS = s;
     for (;;)
     {
-        if (sub_000000014378F0D0(c, s))
+        if (separatorsMatch(c, s))
         {
             sepC = c;
             sepS = s;

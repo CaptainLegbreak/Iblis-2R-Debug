@@ -62,26 +62,33 @@ struct Object_143649F00_7
 void* sub_0000000140940CE0(void*, void*, void*);   // 0x0000000140940CE0
 void* sub_0000000140FB0CC0(void*);   // 0x0000000140FB0CC0
 void sub_00000001416FC6E0(void*);   // 0x00000001416FC6E0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001416FC750(void*);   // 0x00000001416FC750
 void* sub_0000000143537150(void*, void*);   // 0x0000000143537150
-void* sub_0000000143544910(Object_143544910*);   // 0x0000000143544910
+namespace bcString {
+void* Data(Object_143544910*);   // 0x0000000143544910
+}
 bool sub_000000014359A9E0(int*, int*);   // 0x000000014359A9E0
 void* sub_00000001435AB4D0(void*, unsigned char*);   // 0x00000001435AB4D0
 void sub_000000014364B620(void*, void*, void*);   // 0x000000014364B620
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014364D5A0(void*, void*);   // 0x000000014364D5A0
 void* sub_000000014364D960(void*, void*);   // 0x000000014364D960
 void sub_000000014364DCC0(void*);   // 0x000000014364DCC0
 void* sub_000000014364E5B0(void*);   // 0x000000014364E5B0
 bool sub_0000000143661F30(Object_143661F30*, void*, unsigned int*);   // 0x0000000143661F30
-void* sub_00000001437905E0(void*);   // 0x00000001437905E0
+void* Class_1434F20F0_0(void*);   // 0x00000001437905E0
 void sub_0000000143790650(void*);   // 0x0000000143790650
 int sub_0000000143790790(void*);   // 0x0000000143790790
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000143791140(void*, void*, int, int);   // 0x0000000143791140
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001437919F0(void**, void*, int, unsigned long long, int*);   // 0x00000001437919F0
-int sub_0000000143791AB0(Object_143791AB0*);   // 0x0000000143791AB0
+int bcFlushFile(Object_143791AB0*);   // 0x0000000143791AB0
 void HashUpdate_140492F00(Object_1437ABB80*, Object_1437ABB80_1*, Object_1437ABB80_2*);   // 0x00000001437ABB80
 void sub_00000001437ABD90(Object_1437ABD90*, long long);   // 0x00000001437ABD90
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143649F00
 void sub_0000000143649F00(Object_143649F00_2* pArg1, void* pArg2)
@@ -105,7 +112,7 @@ void sub_0000000143649F00(Object_143649F00_2* pArg1, void* pArg2)
     Object_143649F00_5 tLocal7;
     sub_00000001437ABD90((Object_1437ABD90*)(&tLocal6), (long long)(&tLocal7));
     void* pLocal8;
-    sub_00000001437905E0(&pLocal8);
+    Class_1434F20F0_0(&pLocal8);
     sub_00000001416FC6E0(&pArg1->n80);
     void* pLocal9 = pArg1->p08;
     void* pLocal10 = pArg1->p10;
@@ -113,7 +120,7 @@ void sub_0000000143649F00(Object_143649F00_2* pArg1, void* pArg2)
     Object_143649F00_6 tLocal11;
     sub_000000014364B620(&tLocal11, (void*)21, pLocal9);
     Object_143649F00_7 tLocal12;
-    sub_0000000140940CE0(&tLocal12, sub_0000000143544910((Object_143544910*)(&pArg1->p00->n08)), &tLocal11);
+    sub_0000000140940CE0(&tLocal12, bcString::Data((Object_143544910*)(&pArg1->p00->n08)), &tLocal11);
     int nLocal13 = sub_0000000143791140(&pLocal8, &tLocal12, 3, 0);
     if (sub_000000014359A9E0(&nLocal13, (int*)""))
     {
@@ -134,7 +141,7 @@ void sub_0000000143649F00(Object_143649F00_2* pArg1, void* pArg2)
         sub_000000014364DCC0(&tLocal1);
         return;
     }
-    int nLocal16 = sub_0000000143791AB0((Object_143791AB0*)(&pLocal8));
+    int nLocal16 = bcFlushFile((Object_143791AB0*)(&pLocal8));
     nLocal13 = nLocal16;
     if (sub_000000014359A9E0(&nLocal13, (int*)""))
     {
@@ -147,7 +154,7 @@ void sub_0000000143649F00(Object_143649F00_2* pArg1, void* pArg2)
     if (pLocal10)
     {
         sub_000000014364B620(&tLocal11, (void*)21, pLocal10);
-        sub_0000000140940CE0(&tLocal12, sub_0000000143544910((Object_143544910*)(&pArg1->p00->n08)), &tLocal11);
+        sub_0000000140940CE0(&tLocal12, bcString::Data((Object_143544910*)(&pArg1->p00->n08)), &tLocal11);
         int nLocal17 = sub_0000000143790790(&tLocal12);
     }
     sub_0000000143790650(&pLocal8);

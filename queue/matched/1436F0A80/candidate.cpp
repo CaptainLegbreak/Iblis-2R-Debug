@@ -13,7 +13,7 @@ extern char g_000000014B085C58[];   // 0x000000014B085C58
 extern unsigned short g_000000014B085C80;   // 0x000000014B085C80
 
 // 0x00000001436F0A80
-void sub_00000001436F0A80()
+void OsInputInitialize()
 {
     timeGetDevCaps(g_000000014B085C58, 8);
     timeBeginPeriod(*(int*)g_000000014B085C58);

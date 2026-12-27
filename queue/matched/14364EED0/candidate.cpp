@@ -8,8 +8,10 @@ struct Object_14364EED0
 };
 
 
+namespace tact { namespace container { unsigned int hashword(Object_14364EED0* k, unsigned long long length, unsigned int initval); } }
+
 // 0x000000014364EED0
-unsigned int sub_000000014364EED0(Object_14364EED0* k, unsigned long long length, unsigned int initval)
+unsigned int tact::container::hashword(Object_14364EED0* k, unsigned long long length, unsigned int initval)
 {
     unsigned int c = 0xDEADBEEF + ((unsigned int)length << 2) + initval;
     unsigned int b = c;

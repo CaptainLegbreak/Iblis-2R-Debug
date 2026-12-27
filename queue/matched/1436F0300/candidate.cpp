@@ -34,7 +34,7 @@ extern unsigned short g_000000014B085C80;   // 0x000000014B085C80
 extern void* g_000000014B085C88;   // 0x000000014B085C88
 
 // 0x00000001436F0300
-void sub_00000001436F0300()
+void OsInputDestroy()
 {
     if ((short)GetKeyState(144) != (short)g_000000014B085C80)
     {

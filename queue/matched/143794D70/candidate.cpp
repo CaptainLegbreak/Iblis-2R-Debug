@@ -3,7 +3,7 @@
 void* sub_0000000143794D50();   // 0x0000000143794D50
 
 // 0x0000000143794D70
-void* sub_0000000143794D70(unsigned long long x)
+void* bcPerfTicksToNanoseconds(unsigned long long x)
 {
     long long freq = (long long)sub_0000000143794D50();
     long long nLocal2 = x / freq * 0x3B9ACA00;

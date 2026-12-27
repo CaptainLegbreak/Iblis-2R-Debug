@@ -38,7 +38,7 @@ extern "C" __declspec(dllimport) int GetFileInformationByHandleEx(void*, int, vo
 extern "C" __declspec(dllimport) int GetLastError();
 
 // 0x0000000143790CF0
-int sub_0000000143790CF0(void** file, Object_143790CF0_2* outAttributes)
+int bcGetFileAttributes(void** file, Object_143790CF0_2* outAttributes)
 {
     Object_143790CF0 basicInfo = {};
     if (!GetFileInformationByHandleEx(*file, 0, &basicInfo, 40))

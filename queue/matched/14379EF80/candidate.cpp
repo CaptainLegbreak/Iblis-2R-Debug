@@ -17,17 +17,21 @@ struct Object_14379EF80
     unsigned int n20;                       // 0x20
 };
 
-void* sub_000000014379F3F0(void*, void*);   // 0x000000014379F3F0
+namespace _bcObjectPoolBase {
+void* _FreeInBlock(void*, void*);   // 0x000000014379F3F0
 // iblis: differs the types here are placeholders, and the code is the same
+}
 void sub_00000001437A0130(void*);   // 0x00000001437A0130
 void* sub_00000001437A0180(void*);   // 0x00000001437A0180
-void sub_00000001437A0220(void*, void*);   // 0x00000001437A0220
+void _bcObjectPoolBlockListPushFront(void*, void*);   // 0x00000001437A0220
 // iblis: differs the types here are placeholders, and the code is the same
 
+namespace _bcObjectPoolBase { void _RawFree(Object_14379EF80_1* pArg1, void* address); }
+
 // 0x000000014379EF80
-void sub_000000014379EF80(Object_14379EF80_1* pArg1, void* address)
+void _bcObjectPoolBase::_RawFree(Object_14379EF80_1* pArg1, void* address)
 {
-    Object_14379EF80* block = (Object_14379EF80*)sub_000000014379F3F0(pArg1, address);
+    Object_14379EF80* block = (Object_14379EF80*)_bcObjectPoolBase::_FreeInBlock(pArg1, address);
     ++pArg1->n8C;
     --pArg1->n88;
     if (!block)
@@ -37,14 +41,14 @@ void sub_000000014379EF80(Object_14379EF80_1* pArg1, void* address)
         if (block->n20 == 1)
         {
             sub_00000001437A0130(&block->n00);
-            sub_00000001437A0220(&pArg1->n18, &block->n00);
+            _bcObjectPoolBlockListPushFront(&pArg1->n18, &block->n00);
             return;
         }
         Object_14379EF80* front = (Object_14379EF80*)sub_00000001437A0180(&pArg1->n18);
         if (front && block != front && block->n20 < front->n20)
         {
             sub_00000001437A0130(&block->n00);
-            sub_00000001437A0220(&pArg1->n18, &block->n00);
+            _bcObjectPoolBlockListPushFront(&pArg1->n18, &block->n00);
         }
     }
 }

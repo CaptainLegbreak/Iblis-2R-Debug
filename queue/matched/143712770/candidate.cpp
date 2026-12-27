@@ -21,7 +21,7 @@ extern "C" __declspec(dllimport) int GetLastError();
 extern "C" __declspec(dllimport) int WideCharToMultiByte(int, int, void*, int, void*, int, void*, void*);
 
 // 0x0000000143712770
-void sub_0000000143712770(void* title)
+void FailureMessage(void* title)
 {
     void* msgBuffer;
     FormatMessageW(0x1300, 0, GetLastError(), 0x400, &msgBuffer, 0, nullptr);

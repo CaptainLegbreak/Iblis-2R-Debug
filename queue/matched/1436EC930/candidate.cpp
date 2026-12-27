@@ -29,7 +29,7 @@ struct Object_1436EC930_1
 bool sub_00000001436F9280(void*, void*);   // 0x00000001436F9280
 void* sub_00000001436FCA30(void*);   // 0x00000001436FCA30
 void* sub_00000001436FEB50(void*);   // 0x00000001436FEB50
-bool sub_000000014372A000(Object_14372A000*, Object_14372A000_3*, Object_14372A000_4*, Object_14372A000_5*);   // 0x000000014372A000
+bool edid_get_preferred_resolution(Object_14372A000*, Object_14372A000_3*, Object_14372A000_4*, Object_14372A000_5*);   // 0x000000014372A000
 
 struct Ret_1436EC930
 {
@@ -58,6 +58,6 @@ Ret_1436EC930 Owner_1436EC930::sub_00000001436EC930()
         return {};
     }
     Ret_1436EC930 mode = { this };
-    sub_000000014372A000((Object_14372A000*)sub_00000001436FCA30(&edid), (Object_14372A000_3*)(&mode.n08), (Object_14372A000_4*)(&mode.n0C), (Object_14372A000_5*)(&mode.n14));
+    edid_get_preferred_resolution((Object_14372A000*)sub_00000001436FCA30(&edid), (Object_14372A000_3*)(&mode.n08), (Object_14372A000_4*)(&mode.n0C), (Object_14372A000_5*)(&mode.n14));
     return mode;
 }

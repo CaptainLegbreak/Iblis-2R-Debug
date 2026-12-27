@@ -21,7 +21,7 @@ struct Object_1437989A0_1
 
 
 // 0x00000001437989A0
-void* sub_00000001437989A0(Object_1437989A0* dt)
+void* bcToSystemTime(Object_1437989A0* dt)
 {
     int y = dt->n18 + 0x76C;
     int m = dt->n14 + 1;

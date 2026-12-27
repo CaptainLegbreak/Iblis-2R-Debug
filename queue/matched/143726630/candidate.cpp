@@ -11,8 +11,10 @@ int sub_00000001437269A0(int, int);   // 0x00000001437269A0
 void* sub_0000000143727120(void*, int);   // 0x0000000143727120
 void sub_0000000143727CE0(void*, int, void*);   // 0x0000000143727CE0
 
+namespace OsHotkeySet { void RemoveHotkey(Object_143726630* pArg1, int modifiers, int key); }
+
 // 0x0000000143726630
-void sub_0000000143726630(Object_143726630* pArg1, int modifiers, int key)
+void OsHotkeySet::RemoveHotkey(Object_143726630* pArg1, int modifiers, int key)
 {
     Object_143726630* pimpl = pArg1;
     int hash = sub_00000001437269A0(modifiers, key);

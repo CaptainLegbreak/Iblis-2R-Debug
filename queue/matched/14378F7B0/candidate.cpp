@@ -13,7 +13,7 @@ extern "C" unsigned long long __cdecl _beginthreadex(void*, unsigned, unsigned(_
 extern "C" int* __cdecl _errno();
 extern "C" __declspec(dllimport) unsigned long __stdcall ResumeThread(void*);
 extern const int g_000000014826FEB8;   // 0x000000014826FEB8
-void sub_0000000141A0DEF0(int);   // 0x0000000141A0DEF0
+void bcAtomicThreadFence(int);   // 0x0000000141A0DEF0
 int sub_000000014378FE80(void* pArg1);   // 0x000000014378FE80
 
 // 0x000000014378F7B0
@@ -32,7 +32,7 @@ int sub_000000014378F7B0(Thread_14378F7B0& t, ThreadFn_14378F7B0 pfn, void* cont
     {
         _mm_pause();
     }
-    sub_0000000141A0DEF0(2);
+    bcAtomicThreadFence(2);
     t.pfn = pfn;
     t.context = context;
     ResumeThread(t.thread);

@@ -15,7 +15,7 @@ extern "C" __declspec(dllimport) void* OpenThread(int, int, int);
 extern "C" __declspec(dllimport) int SuspendThread(void*);
 
 // 0x0000000143782490
-bool sub_0000000143782490(Object_143782490* context, void* threadId)
+bool _bcCaptureThreadContext(Object_143782490* context, void* threadId)
 {
     int access = 74;
     context->p4D0 = OpenThread(74, 0, (int)threadId);

@@ -27,13 +27,15 @@ struct Object_1436EE810_2
 };
 
 void* sub_0000000140340ED0(void*);   // 0x0000000140340ED0
-bool sub_00000001436ED9C0(void*);   // 0x00000001436ED9C0
+namespace OsWindow {
+bool IsFullscreen(void*);   // 0x00000001436ED9C0
+}
 void* sub_00000001436F34F0(void*);   // 0x00000001436F34F0
 
 // 0x00000001436EE810
 void sub_00000001436EE810(void* pArg1, Object_1436EE810_1 tArg2)
 {
-    if (!sub_00000001436ED9C0(pArg1))
+    if (!OsWindow::IsFullscreen(pArg1))
     {
         void* pLocal1 = sub_0000000140340ED0(pArg1);
         int nLocal2 = GetWindowLongW(sub_0000000140340ED0(pArg1), -16);

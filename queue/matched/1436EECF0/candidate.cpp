@@ -17,8 +17,10 @@ struct Object_1436EECF0
 
 void* sub_00000001436F34F0(void*);   // 0x00000001436F34F0
 
+namespace OsWindow { void SetMinBoundsSize(void* pArg1, void* size); }
+
 // 0x00000001436EECF0
-void sub_00000001436EECF0(void* pArg1, void* size)
+void OsWindow::SetMinBoundsSize(void* pArg1, void* size)
 {
     Object_1436EECF0 tLocal1;
     tLocal1.n00 = (int)size;

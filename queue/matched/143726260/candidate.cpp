@@ -23,8 +23,10 @@ struct Object_143726260
 
 void* sub_00000001436ECA00(void*, void*);   // 0x00000001436ECA00
 void* sub_00000001436ECAE0(void*, void*);   // 0x00000001436ECAE0
-void* sub_0000000143727870(void*, void*, void*);   // 0x0000000143727870
+// iblis: differs the types here are placeholders, and the code is the same
+void* Constrain(void*, void*, void*);   // 0x0000000143727870
 bool sub_0000000143727B60(void*, void*);   // 0x0000000143727B60
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143726260
 void* sub_0000000143726260(void* pArg1, Object_143726260_3* pArg2, Object_143726260_3* pArg3, unsigned char nArg4)
@@ -39,6 +41,6 @@ void* sub_0000000143726260(void* pArg1, Object_143726260_3* pArg2, Object_143726
         *pArg2 = *pArg3;
         return pArg2;
     }
-    sub_0000000143727870(pArg2, pArg3, &tLocal4);
+    Constrain(pArg2, pArg3, &tLocal4);
     return pArg2;
 }

@@ -7,7 +7,7 @@ struct Object_143780500
 };
 
 void sub_000000014377F6E0(unsigned char*, long long);   // 0x000000014377F6E0
-int sub_000000014377FDA0(void*, void*, void*, void*);   // 0x000000014377FDA0
+int _bcStrCopySpan(void*, void*, void*, void*);   // 0x000000014377FDA0
 // iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143780500
@@ -21,5 +21,5 @@ int sub_0000000143780500(void* dst, void* len, long long f)
     }
     Object_143780500 buffer;
     sub_000000014377F6E0((unsigned char*)(&buffer), f);
-    return sub_000000014377FDA0(dst, len, &buffer, (void*)16);
+    return _bcStrCopySpan(dst, len, &buffer, (void*)16);
 }

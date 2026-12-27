@@ -12,7 +12,7 @@ struct Object_1437091B0_1
     unsigned char n00;                  // 0x00
 };
 
-void* sub_00000001436F0730();   // 0x00000001436F0730
+void* OsGetMainWindow();   // 0x00000001436F0730
 // iblis: differs the result is used here
 void sub_00000001436F0FF0(void*, int, void*, void*, void*, void*);   // 0x00000001436F0FF0
 void* sub_0000000143709A50(void*, void*);   // 0x0000000143709A50
@@ -26,5 +26,5 @@ void sub_00000001437091B0(void* pArg1, char nArg2, void* pArg3)
     }
     void* pLocal1 = pArg1;
     ((Object_1437091B0*)sub_0000000143709A50(pLocal1, (void*)(long long)nArg2))->p10 = pArg3;
-    sub_00000001436F0FF0(sub_00000001436F0730(), 41, &((Object_1437091B0_1*)(long long)nArg2)->n00, 0, 0, 0);
+    sub_00000001436F0FF0(OsGetMainWindow(), 41, &((Object_1437091B0_1*)(long long)nArg2)->n00, 0, 0, 0);
 }

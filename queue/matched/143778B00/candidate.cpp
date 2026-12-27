@@ -4,7 +4,7 @@ void* sub_00000001436FF570(char);   // 0x00000001436FF570
 bool sub_000000014377FE40(char);   // 0x000000014377FE40
 
 // 0x0000000143778B00
-void* sub_0000000143778B00(unsigned char* dst, unsigned char* dstEnd)
+void* _bcUtf8TrailingPartialSequenceLen(unsigned char* dst, unsigned char* dstEnd)
 {
     unsigned char* truncateEnd = dstEnd;
     while (truncateEnd > dst && sub_000000014377FE40(truncateEnd[-1]))

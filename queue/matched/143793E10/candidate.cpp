@@ -23,7 +23,7 @@ void* bcStrCopy(Registry_1409A3300*, void*, void*);   // 0x0000000143776A30
 // iblis: differs the result is used here
 
 // 0x0000000143793E10
-void sub_0000000143793E10(unsigned long long nArg1, unsigned long long dstLen, unsigned char sep, void* arr)
+void JoinStringArray(unsigned long long nArg1, unsigned long long dstLen, unsigned char sep, void* arr)
 {
     void* pLocal1 = (void*)(nArg1 + dstLen);
     Object_143793E10* p = (Object_143793E10*)arr;

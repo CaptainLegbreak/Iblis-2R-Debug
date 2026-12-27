@@ -27,9 +27,9 @@ struct alignas(8) Object_1436F5280
 
 extern char g_000000014B085C60[];   // 0x000000014B085C60
 extern int g_000000014B085E78;   // 0x000000014B085E78
-int sub_00000001436F0BA0();   // 0x00000001436F0BA0
+int OsInputGetKeyModifers();   // 0x00000001436F0BA0
 void sub_00000001436F0FF0(void*, int, void*, void*, void*, void*);   // 0x00000001436F0FF0
-int sub_00000001436F51D0(int);   // 0x00000001436F51D0
+int GetOsKeyForShift(int);   // 0x00000001436F51D0
 int sub_00000001436F5200(int);   // 0x00000001436F5200
 void* sub_00000001436FE890(void*);   // 0x00000001436FE890
 // iblis: differs the result is used here
@@ -37,7 +37,7 @@ bool sub_0000000143726900(int, int, void*, void*);   // 0x0000000143726900
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x00000001436F5280
-bool sub_00000001436F5280(void* window, void* wparam, long long lparam, int message)
+bool OnKeyEvent(void* window, void* wparam, long long lparam, int message)
 {
     bool down = message == 256 || message == 260;
     bool repeated = ((unsigned short)((unsigned long long)lparam >> 16 & 0xFFFF) & 0x4000) != 0;
@@ -57,7 +57,7 @@ bool sub_00000001436F5280(void* window, void* wparam, long long lparam, int mess
         else
         {
             __stosb((unsigned char*)(&eventArgs.n18), 0, 24);
-            int nLocal7 = sub_00000001436F51D0(vkey);
+            int nLocal7 = GetOsKeyForShift(vkey);
             ((Bits32_0_30*)&eventArgs.n18)->b = nLocal7;
             eventArgs.n20 = vkey;
             sub_00000001436F0FF0(sub_00000001436FE890(window), 9, &eventArgs.n18, 0, 0, 0);
@@ -66,7 +66,7 @@ bool sub_00000001436F5280(void* window, void* wparam, long long lparam, int mess
             {
                 vkey = vkey == 160 ? 161 : 160;
                 __stosb((unsigned char*)(&eventArgs.n30), 0, 24);
-                int nLocal8 = sub_00000001436F51D0(vkey);
+                int nLocal8 = GetOsKeyForShift(vkey);
                 ((Bits32_0_30*)&eventArgs.n30)->b = nLocal8;
                 eventArgs.n38 = vkey;
                 sub_00000001436F0FF0(sub_00000001436FE890(window), 9, &eventArgs.n30, 0, 0, 0);
@@ -87,7 +87,7 @@ bool sub_00000001436F5280(void* window, void* wparam, long long lparam, int mess
     }
     }
     int key = vkey;
-    int modifiers = sub_00000001436F0BA0();
+    int modifiers = OsInputGetKeyModifers();
     int nLocal12;
     unsigned int nLocal11;
     if (down && sub_0000000143726900(modifiers, key, &nLocal11, &nLocal12) && (!repeated || nLocal12 & 1))

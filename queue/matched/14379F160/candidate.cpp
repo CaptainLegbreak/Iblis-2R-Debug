@@ -16,15 +16,21 @@ struct Object_14379F160
 
 int sub_000000014379F220(void*);   // 0x000000014379F220
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_000000014379F840(void*, void*);   // 0x000000014379F840
+namespace _bcObjectPoolBase {
+void _DeleteBlock(void*, void*);   // 0x000000014379F840
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_000000014379F8C0(void*);   // 0x000000014379F8C0
+}
+namespace _bcObjectPoolBase {
+void _MergeAndCompact(void*);   // 0x000000014379F8C0
 // iblis: differs the types here are placeholders, and the code is the same
+}
 void* sub_00000001437A01D0(void*);   // 0x00000001437A01D0
 int sub_00000001437A1DF0(int, int);   // 0x00000001437A1DF0
 
+namespace _bcObjectPoolBase { void _ShrinkToFit(Object_14379F160* pArg1); }
+
 // 0x000000014379F160
-void sub_000000014379F160(Object_14379F160* pArg1)
+void _bcObjectPoolBase::_ShrinkToFit(Object_14379F160* pArg1)
 {
     if (pArg1->n88 == 0)
     {
@@ -33,11 +39,11 @@ void sub_000000014379F160(Object_14379F160* pArg1)
         return;
     }
     pArg1->n94 = (unsigned int)sub_00000001437A1DF0(pArg1->n88, pArg1->n0C) / pArg1->n0C;
-    sub_000000014379F8C0(pArg1);
+    _bcObjectPoolBase::_MergeAndCompact(pArg1);
     void* block;
     while (block = sub_00000001437A01D0(&pArg1->n28))
     {
         --pArg1->n90;
-        sub_000000014379F840(pArg1, block);
+        _bcObjectPoolBase::_DeleteBlock(pArg1, block);
     }
 }

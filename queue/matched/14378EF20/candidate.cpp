@@ -7,7 +7,7 @@ void* bcStrNCopy(void*, void*, void*, void*);   // 0x0000000143776AD0
 // iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014378EF20
-void* sub_000000014378EF20(void* dst, void* dstLen, char* path)
+void* bcDirName(void* dst, void* dstLen, char* path)
 {
     char* p = path;
     char* sep = nullptr;

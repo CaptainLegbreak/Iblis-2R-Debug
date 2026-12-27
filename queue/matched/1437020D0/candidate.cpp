@@ -16,7 +16,7 @@ struct Object_1437020D0
 void sub_0000000143701DB0(long long, void**);   // 0x0000000143701DB0
 void sub_0000000143701EF0(void*, void*);   // 0x0000000143701EF0
 void sub_0000000143701F90(void*, void*);   // 0x0000000143701F90
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001437020D0
 void sub_00000001437020D0(void* pArg1, void* pArg2)
@@ -25,7 +25,7 @@ void sub_00000001437020D0(void* pArg1, void* pArg2)
     {
 #line 260 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Os\\src\\Microsoft\\Time.cpp"
         D2_ASSERT_FAIL("localSysTime");
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return;
     }
     void* pLocal1;

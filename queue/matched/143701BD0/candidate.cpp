@@ -31,7 +31,7 @@ void* sub_0000000143701500(void*);   // 0x0000000143701500
 void* sub_0000000143701560(void*);   // 0x0000000143701560
 
 // 0x0000000143701BD0
-void sub_0000000143701BD0(Object_143701BD0_1* sysTime, long long deltaSeconds)
+void OsGetUTCTime(Object_143701BD0_1* sysTime, long long deltaSeconds)
 {
     long long nLocal1 = (long long)sub_0000000143701560(nullptr);
     long long nLocal2 = deltaSeconds;

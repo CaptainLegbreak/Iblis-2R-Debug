@@ -6,11 +6,12 @@ struct Object_1437055D0
     void* _unk0x00[2];
 };
 
-void sub_00000001437055F0(void*);   // 0x00000001437055F0
+void OsGetProcessorFeaturesEx(void*);   // 0x00000001437055F0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001437055D0
 void sub_00000001437055D0()
 {
     Object_1437055D0 tLocal1;
-    sub_00000001437055F0(&tLocal1);
+    OsGetProcessorFeaturesEx(&tLocal1);
 }

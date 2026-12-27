@@ -9,8 +9,10 @@ struct Object_1436ED9C0
 
 void* sub_00000001436F3590(void*);   // 0x00000001436F3590
 
+namespace OsWindow { bool IsFullscreen(void* pArg1); }
+
 // 0x00000001436ED9C0
-bool sub_00000001436ED9C0(void* pArg1)
+bool OsWindow::IsFullscreen(void* pArg1)
 {
     return ((Object_1436ED9C0*)sub_00000001436F3590(pArg1))->n7C != 0;
 }

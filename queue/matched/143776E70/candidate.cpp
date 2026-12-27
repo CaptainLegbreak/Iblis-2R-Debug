@@ -14,8 +14,10 @@ struct Object_143776E70_1
 bool bcToHexChar(int, unsigned char);   // 0x0000000143776E00
 // iblis: differs the types here are placeholders, and the code is the same
 
+namespace cas { long long ToHexString(void* dst, unsigned long long dstLen, void* src, unsigned long long srcLen); }
+
 // 0x0000000143776E70
-long long sub_0000000143776E70(void* dst, unsigned long long dstLen, void* src, unsigned long long srcLen)
+long long cas::ToHexString(void* dst, unsigned long long dstLen, void* src, unsigned long long srcLen)
 {
     long long expectedLen = srcLen << 1;
     if (!dst || !dstLen)

@@ -21,7 +21,7 @@ void* sub_00000001436FE890(void*);   // 0x00000001436FE890
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x00000001436F5000
-void sub_00000001436F5000(void* window, void* wparam, void* lparam, unsigned char sysKey)
+void OnChar(void* window, void* wparam, void* lparam, unsigned char sysKey)
 {
     int scanCode = (int)((long long)lparam >> 16 & 255);
     unsigned int key = MapVirtualKeyW(scanCode, 1);

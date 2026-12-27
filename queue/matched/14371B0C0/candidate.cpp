@@ -5,7 +5,7 @@ extern void* g_000000014B086110;   // 0x000000014B086110
 int sub_0000000143B641D4(void*);   // 0x0000000143B641D4
 
 // 0x000000014371B0C0
-unsigned char sub_000000014371B0C0()
+unsigned char OsIMEIsOpen()
 {
     if (!g_000000014B08610C)
         return 0;

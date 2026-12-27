@@ -23,7 +23,7 @@ void* bcStrCopy(Registry_1409A3300*, long long, void*);   // 0x0000000143776A30
 void* bcStrNCopy(void*, unsigned long long, void*, void*);   // 0x0000000143776AD0
 
 // 0x000000014378F1A0
-void* sub_000000014378F1A0(void* dst, unsigned long long dstLen, void* src, void* srcLen, void* ext)
+void* _bcAppendExtension(void* dst, unsigned long long dstLen, void* src, void* srcLen, void* ext)
 {
     unsigned long long e = (unsigned long long)ext;
     while (e && ((Object_14378F1A0*)e)->n00 == 46)

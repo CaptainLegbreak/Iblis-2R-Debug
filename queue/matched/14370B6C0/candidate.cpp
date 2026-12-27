@@ -93,7 +93,7 @@ int sub_0000000143708C80(void*, void*, void*);   // 0x0000000143708C80
 void sub_000000014370BC30(void*);   // 0x000000014370BC30
 void sub_000000014370BC40(void*, void*, ...);   // 0x000000014370BC40
 void* sub_000000014370BCD0(void*, unsigned short);   // 0x000000014370BCD0
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 extern "C" int fclose(void*);
 void* sub_0000000143AE7790(void*, void*);   // 0x0000000143AE7790
 
@@ -125,7 +125,7 @@ bool sub_000000014370B6C0(int nArg1, void* pArg2)
     {
 #line 42 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Os\\src\\W32\\OsBrowser.cpp"
         D2_ASSERT_FAIL("length");
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return false;
     }
     tFrame1.pLocal4 = (Object_14370B6C0_2*)sub_000000014370BCD0(&tLocal3, 37);

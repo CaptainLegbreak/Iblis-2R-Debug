@@ -27,7 +27,7 @@ void* sub_00000001436FC760(void*, void*);   // 0x00000001436FC760
 void* sub_00000001436FFF80(void*);   // 0x00000001436FFF80
 
 // 0x00000001436F3630
-void sub_00000001436F3630(void* window)
+void UpdateCursor(void* window)
 {
     Object_1436F3630* windowData = (Object_1436F3630*)sub_00000001436F34F0(window);
     Object_1436F3630_2* pLocal2 = (Object_1436F3630_2*)windowData->pA8;

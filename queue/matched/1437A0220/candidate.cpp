@@ -20,7 +20,7 @@ struct Object_1437A0220_2
 
 
 // 0x00000001437A0220
-void sub_00000001437A0220(Object_1437A0220_1* root, Object_1437A0220* link)
+void _bcObjectPoolBlockListPushFront(Object_1437A0220_1* root, Object_1437A0220* link)
 {
     link->p08 = (Object_1437A0220_2*)root->p08;
     link->p00 = root;

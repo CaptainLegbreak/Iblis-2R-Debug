@@ -49,8 +49,10 @@ struct Object_14379FE20
     int n94;                                // 0x94
 };
 
+namespace _bcObjectPoolBase { void _Move(Object_14379FE20_2* pArg1, Object_14379FE20* other); }
+
 // 0x000000014379FE20
-void sub_000000014379FE20(Object_14379FE20_2* pArg1, Object_14379FE20* other)
+void _bcObjectPoolBase::_Move(Object_14379FE20_2* pArg1, Object_14379FE20* other)
 {
     if ((void*)other->p18 == (void*)(&other->p18))
     {

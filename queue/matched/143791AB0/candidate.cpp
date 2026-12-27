@@ -12,7 +12,7 @@ extern int g_000000014826FEB8;   // 0x000000014826FEB8
 int bcWin32Result(int);   // 0x00000001432C7A90
 
 // 0x0000000143791AB0
-int sub_0000000143791AB0(Object_143791AB0* file)
+int bcFlushFile(Object_143791AB0* file)
 {
     if (!FlushFileBuffers(file->p00))
     {

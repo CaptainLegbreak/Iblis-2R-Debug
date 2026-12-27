@@ -18,11 +18,11 @@ float bcGetX(void*);   // 0x00000001406EA8B0
 float bcGetZ(void*);   // 0x00000001406EA8E0
 // iblis: differs the types here are placeholders, and the code is the same
 __m128 bcVecSet(float, float, float, float);   // 0x00000001408A7690
-__m128 sub_00000001418037B0(void*);   // 0x00000001418037B0
+__m128 bcNormalize4(void*);   // 0x00000001418037B0
 // iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143799A90
-__m128 sub_0000000143799A90(Object_143799A90* m)
+__m128 bcQuatA_FromMtx(Object_143799A90* m)
 {
     __m128 nLocal1 = m->n00;
     float xx = bcGetX(&nLocal1);
@@ -83,6 +83,6 @@ __m128 sub_0000000143799A90(Object_143799A90* m)
     }
     __m128 nLocal24 = bcVecSet(x, y, z, w);
     __m128 nLocal25 = nLocal24;
-    __m128 nLocal26 = sub_00000001418037B0(&nLocal25);
+    __m128 nLocal26 = bcNormalize4(&nLocal25);
     return nLocal26;
 }

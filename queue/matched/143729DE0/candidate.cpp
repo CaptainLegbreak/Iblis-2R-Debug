@@ -10,7 +10,7 @@ struct Object_143729DE0
 extern unsigned char g_0000000148269C80[];   // 0x0000000148269C80
 
 // 0x0000000143729DE0
-unsigned char sub_0000000143729DE0(Object_143729DE0* edid, unsigned char* product_code)
+unsigned char edid_get_product_code(Object_143729DE0* edid, unsigned char* product_code)
 {
     product_code[0] = g_0000000148269C80[edid->n0A >> 12 & 0xF];
     product_code[1] = g_0000000148269C80[edid->n0A >> 8 & 0xF];

@@ -55,7 +55,7 @@ void sub_00000001436FC350(void*);   // 0x00000001436FC350
 void sub_00000001436FC390(void*);   // 0x00000001436FC390
 void sub_00000001436FC410(void*);   // 0x00000001436FC410
 void* sub_00000001436FCA30(void*);   // 0x00000001436FCA30
-bool sub_0000000143729BB0(Object_143729BB0*);   // 0x0000000143729BB0
+bool edid_validate(Object_143729BB0*);   // 0x0000000143729BB0
 
 // 0x00000001436F28F0
 void* sub_00000001436F28F0(void* pArg1, void* monitor)
@@ -131,7 +131,7 @@ void* sub_00000001436F28F0(void* pArg1, void* monitor)
     }
     void* edid;
     sub_00000001436F91B0(&edid, sub_0000000140491190(&edidBuffer));
-    if (!sub_0000000143729BB0((Object_143729BB0*)sub_00000001436FCA30(&edid)))
+    if (!edid_validate((Object_143729BB0*)sub_00000001436FCA30(&edid)))
     {
         sub_00000001436F9180(pArg1, 0);
         sub_00000001436FC410(&edid);

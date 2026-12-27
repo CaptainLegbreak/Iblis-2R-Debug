@@ -3,7 +3,7 @@
 void* bcStrCat(void*, void*, void*);   // 0x0000000143776B80
 
 // 0x000000014378E8F0
-void* sub_000000014378E8F0(unsigned char* dst, void* dstLen, char* root, char* path)
+void* bcMakeRelativePath(unsigned char* dst, void* dstLen, char* root, char* path)
 {
     char* p = root;
     char* sep = root;

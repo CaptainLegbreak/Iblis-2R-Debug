@@ -9,7 +9,7 @@ struct sub_0000000143797C00_Self
 };
 
 // 0x0000000143797C00
-void sub_0000000143797C00(sub_0000000143797C00_Self* pSelf)
+void bcCloseDirectory(sub_0000000143797C00_Self* pSelf)
 {
     if (pSelf->hFind != reinterpret_cast<void*>(-1))
     {

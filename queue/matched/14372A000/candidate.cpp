@@ -78,7 +78,7 @@ void* sub_000000014372B320(void*);   // 0x000000014372B320
 void* sub_000000014372B390(void*, void*);   // 0x000000014372B390
 
 // 0x000000014372A000
-bool sub_000000014372A000(Object_14372A000* edid, Object_14372A000_3* width, Object_14372A000_4* height, Object_14372A000_5* refresh)
+bool edid_get_preferred_resolution(Object_14372A000* edid, Object_14372A000_3* width, Object_14372A000_4* height, Object_14372A000_5* refresh)
 {
     if (edid->a36[0].n00 || edid->a36[0].n02 || edid->a36[0].n04)
     {

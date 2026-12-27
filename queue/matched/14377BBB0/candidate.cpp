@@ -6,7 +6,7 @@ struct Object_14377BBB0
     unsigned char n00;                  // 0x00
 };
 
-void* sub_000000014358F4C0(unsigned char*, void*);   // 0x000000014358F4C0
+void* _bcMultiToString(unsigned char*, void*);   // 0x000000014358F4C0
 // iblis: differs the caller takes 8 bytes
 void* sub_000000014377FE80(void*, void*, char);   // 0x000000014377FE80
 
@@ -23,5 +23,5 @@ unsigned long long sub_000000014377BBB0(void* dst, void* len, Object_14377BBB0* 
     {
         len = 0;
     }
-    return length + (long long)sub_000000014358F4C0((unsigned char*)dst, len);
+    return length + (long long)_bcMultiToString((unsigned char*)dst, len);
 }

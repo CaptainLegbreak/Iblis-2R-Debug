@@ -27,7 +27,7 @@ void* sub_00000001436F28F0(void*, void*);   // 0x00000001436F28F0
 bool sub_00000001436F9370(void*, void*);   // 0x00000001436F9370
 void* sub_00000001436FCA30(void*);   // 0x00000001436FCA30
 void* sub_00000001436FEB50(void*);   // 0x00000001436FEB50
-void* sub_0000000143729C80(Object_143729C80_2*, void*, long long);   // 0x0000000143729C80
+void* edid_get_name(Object_143729C80_2*, void*, long long);   // 0x0000000143729C80
 
 struct DisplayDevice
 {
@@ -44,7 +44,7 @@ unsigned char sub_00000001436ECE50(void* pArg1, void* buffer, long long size)
 {
     void* edid;
     sub_00000001436F28F0(&edid, sub_00000001436FEB50(pArg1));
-    if (sub_00000001436F9370(&edid, 0) && sub_0000000143729C80((Object_143729C80_2*)sub_00000001436FCA30(&edid), buffer, size))
+    if (sub_00000001436F9370(&edid, 0) && edid_get_name((Object_143729C80_2*)sub_00000001436FCA30(&edid), buffer, size))
     {
         unsigned char nLocal2 = 1;
         ((Dc_1436EC930*)(&edid))->Dc_1436EC930::~Dc_1436EC930();

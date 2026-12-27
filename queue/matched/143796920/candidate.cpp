@@ -13,7 +13,7 @@ void* sub_0000000140396220(void*);   // 0x0000000140396220
 extern "C" __declspec(dllimport) int SleepConditionVariableSRW(void*, void*, int, int);
 
 // 0x0000000143796920
-unsigned char sub_0000000143796920(void* cond_, void* lock, void* pArg3)
+unsigned char bcTryWaitForConditionVariable(void* cond_, void* lock, void* pArg3)
 {
 #line 49 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\src\\condition_variable.win32.cpp"
     D2_ASSERT_TEXT(sub_0000000140388CF0((long long)pArg3, g_000000014826EB50), "dt >= bcDuration_Zero");

@@ -39,12 +39,12 @@ struct Object_1436F3240_1
     int n14;                            // 0x14
 };
 
-void sub_00000001436F3000(void*);   // 0x00000001436F3000
+void StripDuplicateDisplayModeList(void*);   // 0x00000001436F3000
 void* sub_00000001436FEB50(void*);   // 0x00000001436FEB50
 void sub_00000001436FFB00(void*, void*);   // 0x00000001436FFB00
 
 // 0x00000001436F3240
-bool sub_00000001436F3240(void* pDisplay, void* availableDisplayModes, Object_1436F3240_1* filter)
+bool EnumerateAvailableDisplayModes(void* pDisplay, void* availableDisplayModes, Object_1436F3240_1* filter)
 {
     Object_1436F3240 tLocal1;
     __stosb((unsigned char*)(&tLocal1.n100), 0, 40);
@@ -94,6 +94,6 @@ bool sub_00000001436F3240(void* pDisplay, void* availableDisplayModes, Object_14
             sub_00000001436FFB00(availableDisplayModes, &tLocal1);
         }
     }
-    sub_00000001436F3000(availableDisplayModes);
+    StripDuplicateDisplayModeList(availableDisplayModes);
     return true;
 }

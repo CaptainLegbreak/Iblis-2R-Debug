@@ -7,10 +7,14 @@ struct Object_1437A1C00
     int n20;                                // 0x20
 };
 
-int sub_00000001437A1C00(Object_1437A1C00*);   // 0x00000001437A1C00
+namespace _bcObjectPoolBlock {
+int Capacity(Object_1437A1C00*);   // 0x00000001437A1C00
+}
+
+namespace _bcObjectPoolBlock { bool IsEmpty(Object_1437A1C00* pArg1); }
 
 // 0x00000001437A1C80
-bool sub_00000001437A1C80(Object_1437A1C00* pArg1)
+bool _bcObjectPoolBlock::IsEmpty(Object_1437A1C00* pArg1)
 {
-    return pArg1->n20 == sub_00000001437A1C00(pArg1);
+    return pArg1->n20 == _bcObjectPoolBlock::Capacity(pArg1);
 }

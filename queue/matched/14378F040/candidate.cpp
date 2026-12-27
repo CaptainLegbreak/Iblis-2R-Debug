@@ -14,7 +14,7 @@ struct Object_14378F040_1
 
 
 // 0x000000014378F040
-void* sub_000000014378F040(void* path)
+void* bcGetBaseName(void* path)
 {
     unsigned long long p = (unsigned long long)path;
     Object_14378F040_1* sep = 0;

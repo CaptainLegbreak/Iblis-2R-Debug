@@ -37,7 +37,7 @@ struct Object_143782120_3
 
 
 // 0x0000000143782120
-void* sub_0000000143782120(Object_143782120* f)
+void* bcWalkStack(Object_143782120* f)
 {
     void* instruction = f->p00;
     if (!instruction)

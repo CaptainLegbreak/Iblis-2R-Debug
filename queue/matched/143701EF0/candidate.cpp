@@ -7,7 +7,7 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 extern "C" __declspec(dllimport) void FileTimeToLocalFileTime(void*, void*);
 
 // 0x0000000143701EF0
@@ -17,14 +17,14 @@ void sub_0000000143701EF0(void* pArg1, void* pArg2)
     {
 #line 230 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Os\\src\\Microsoft\\Time.cpp"
         D2_ASSERT_FAIL("fileTime");
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return;
     }
     if (!pArg2)
     {
 #line 231 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Os\\src\\Microsoft\\Time.cpp"
         D2_ASSERT_FAIL("localFileTime");
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return;
     }
     FileTimeToLocalFileTime(pArg1, pArg2);

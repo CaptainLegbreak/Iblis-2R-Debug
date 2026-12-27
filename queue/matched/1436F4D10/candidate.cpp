@@ -5,7 +5,7 @@ void* sub_00000001436FE890(void*);   // 0x00000001436FE890
 // iblis: differs the result is used here
 
 // 0x00000001436F4D10
-void sub_00000001436F4D10(void* window, void* pArg2, long long lparam)
+void OnIMEComposition(void* window, void* pArg2, long long lparam)
 {
     int param = 0;
     if (lparam & 0x80)

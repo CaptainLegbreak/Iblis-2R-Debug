@@ -9,7 +9,9 @@ struct Object_143777CD0
     void* p18;                          // 0x18
 };
 
-void sub_000000014377EC80(Object_14377EC80*, void*);   // 0x000000014377EC80
+namespace bcDebugArgs {
+void Append(Object_14377EC80*, void*);   // 0x000000014377EC80
+}
 extern "C" unsigned long long strlen(const char*);
 
 // 0x0000000143777CD0
@@ -17,7 +19,7 @@ void sub_0000000143777CD0(Object_143777CD0* pArg1)
 {
     if ((char)((unsigned char*)pArg1->p00)[0])
     {
-        sub_000000014377EC80((Object_14377EC80*)pArg1, (void*)"\n");
+        bcDebugArgs::Append((Object_14377EC80*)pArg1, (void*)"\n");
     }
     if (pArg1->p18)
     {
@@ -27,21 +29,21 @@ void sub_0000000143777CD0(Object_143777CD0* pArg1)
             ++name;
             if (!(char)((unsigned char*)((void*)name))[0])
             {
-                sub_000000014377EC80((Object_14377EC80*)pArg1, (void*)"... = ");
+                bcDebugArgs::Append((Object_14377EC80*)pArg1, (void*)"... = ");
             }
             else
             {
-                sub_000000014377EC80((Object_14377EC80*)pArg1, (void*)"[");
-                sub_000000014377EC80((Object_14377EC80*)pArg1, (void*)name);
-                sub_000000014377EC80((Object_14377EC80*)pArg1, (void*)"] = ...\n... = ");
+                bcDebugArgs::Append((Object_14377EC80*)pArg1, (void*)"[");
+                bcDebugArgs::Append((Object_14377EC80*)pArg1, (void*)name);
+                bcDebugArgs::Append((Object_14377EC80*)pArg1, (void*)"] = ...\n... = ");
             }
         }
         else
         {
             if ((char)((unsigned char*)((void*)name))[0] != 34)
             {
-                sub_000000014377EC80((Object_14377EC80*)pArg1, (void*)name);
-                sub_000000014377EC80((Object_14377EC80*)pArg1, (void*)" = ");
+                bcDebugArgs::Append((Object_14377EC80*)pArg1, (void*)name);
+                bcDebugArgs::Append((Object_14377EC80*)pArg1, (void*)" = ");
             }
         }
         if ((char)((unsigned char*)((void*)name))[0])

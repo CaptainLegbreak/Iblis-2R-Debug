@@ -36,7 +36,7 @@ struct Object_143790FE0
 
 extern int g_000000014826FEB8;   // 0x000000014826FEB8
 int bcWin32Result(int);   // 0x00000001432C7A90
-void* sub_00000001437AA910(unsigned long long);   // 0x00000001437AA910
+void* bcWin32FileTimeFromSystemTime(unsigned long long);   // 0x00000001437AA910
 extern "C" __declspec(dllimport) int GetLastError();
 extern "C" __declspec(dllimport) int SetFileTime(void*, void*, void*, void*);
 
@@ -46,7 +46,7 @@ int sub_0000000143790FE0(void** file, long long* createTime, long long* accessTi
     Object_143790FE0 win32CreateTime = {};
     if (createTime)
     {
-        unsigned long long nLocal2 = (unsigned long long)sub_00000001437AA910(*createTime);
+        unsigned long long nLocal2 = (unsigned long long)bcWin32FileTimeFromSystemTime(*createTime);
         Object_143790FE0_1 tLocal3;
         tLocal3.n00 = (int)nLocal2;
         tLocal3.n04 = (int)(nLocal2 >> 32);
@@ -55,7 +55,7 @@ int sub_0000000143790FE0(void** file, long long* createTime, long long* accessTi
     Object_143790FE0_2 win32AccessTime = {};
     if (accessTime)
     {
-        unsigned long long nLocal5 = (unsigned long long)sub_00000001437AA910(*accessTime);
+        unsigned long long nLocal5 = (unsigned long long)bcWin32FileTimeFromSystemTime(*accessTime);
         Object_143790FE0_3 tLocal6;
         tLocal6.n00 = (int)nLocal5;
         tLocal6.n04 = (int)(nLocal5 >> 32);
@@ -64,7 +64,7 @@ int sub_0000000143790FE0(void** file, long long* createTime, long long* accessTi
     Object_143790FE0_4 win32WriteTime = {};
     if (writeTime)
     {
-        unsigned long long nLocal8 = (unsigned long long)sub_00000001437AA910(*writeTime);
+        unsigned long long nLocal8 = (unsigned long long)bcWin32FileTimeFromSystemTime(*writeTime);
         Object_143790FE0_5 tLocal9;
         tLocal9.n00 = (int)nLocal8;
         tLocal9.n04 = (int)(nLocal8 >> 32);

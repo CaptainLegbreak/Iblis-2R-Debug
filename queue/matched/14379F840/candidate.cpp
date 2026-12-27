@@ -26,8 +26,10 @@ struct Object_14379F840
     void* p28;                              // 0x28
 };
 
+namespace _bcObjectPoolBase { void _DeleteBlock(Object_14379F840_1* pArg1, Object_14379F840* block); }
+
 // 0x000000014379F840
-void sub_000000014379F840(Object_14379F840_1* pArg1, Object_14379F840* block)
+void _bcObjectPoolBase::_DeleteBlock(Object_14379F840_1* pArg1, Object_14379F840* block)
 {
     void* allocation = block->p28;
     pArg1->p00->Slot4(allocation);

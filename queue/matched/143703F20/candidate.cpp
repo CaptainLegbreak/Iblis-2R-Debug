@@ -9,7 +9,7 @@ struct Object_143703F20
 void* sub_00000001405E4700(void*, int);   // 0x00000001405E4700
 
 // 0x0000000143703F20
-bool sub_0000000143703F20(unsigned long long path)
+bool OsPathHasInvalidChars(unsigned long long path)
 {
     unsigned char nLocal1;
     char ch;

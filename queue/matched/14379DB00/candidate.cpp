@@ -22,7 +22,7 @@ struct Object_14379DB00
 
 void* sub_000000014379CB00(void*, void*, void*, void*);   // 0x000000014379CB00
 void* sub_000000014379CB40(void*, void*, void*, void*);   // 0x000000014379CB40
-void sub_00000001437D3190(void*, void*, void*, void*, void*);   // 0x00000001437D3190
+void _bcFmtToString(void*, void*, void*, void*, void*);   // 0x00000001437D3190
 // iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014379DB00
@@ -40,5 +40,5 @@ void sub_000000014379DB00(void* dst, void* len, void* fmt, void* pArg4, void* pA
     items.p40 = pArg8;
     items.p48 = (void*)sub_000000014379CB40;
     Object_14379DB00_1 tLocal2 = {};
-    sub_00000001437D3190(dst, len, fmt, &items, (void*)5);
+    _bcFmtToString(dst, len, fmt, &items, (void*)5);
 }

@@ -24,7 +24,7 @@ struct Object_143797C50
 
 int sub_0000000140547660(void*);   // 0x0000000140547660
 void sub_0000000143790370(void*);   // 0x0000000143790370
-bool sub_0000000143797DE0(void*);   // 0x0000000143797DE0
+bool IsDotOrDotDot(void*);   // 0x0000000143797DE0
 extern "C" __declspec(dllimport) int FindNextFileW(void*, void*);
 extern "C" __declspec(dllimport) int GetLastError();
 extern "C" __declspec(dllimport) int WideCharToMultiByte(int, int, void*, int, void*, int, void*, void*);
@@ -46,7 +46,7 @@ bool sub_0000000143797C50(Object_143797C50* scanner, Object_143797C50_1* outEntr
         }
         if ((unsigned int)sub_0000000140547660(scanner->ac258) <= 0 || !WideCharToMultiByte(0xFDE9, 0, &findData->n2C, -1, scanner->ac258, sub_0000000140547660(scanner->ac258), nullptr, nullptr))
             return false;
-        if (!sub_0000000143797DE0(scanner->ac258))
+        if (!IsDotOrDotDot(scanner->ac258))
         {
             outEntry->p00 = scanner->ac258;
             outEntry->b08 = (findData->n00 & 0x10) != 0;

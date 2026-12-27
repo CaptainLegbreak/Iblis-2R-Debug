@@ -13,7 +13,7 @@ struct Object_143729BB0_1
 
 
 // 0x0000000143729BB0
-bool sub_0000000143729BB0(Object_143729BB0* edid)
+bool edid_validate(Object_143729BB0* edid)
 {
     if (edid->p00 != (void*)0xFFFFFFFFFFFF00LL)
     {

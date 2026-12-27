@@ -26,7 +26,7 @@ struct Object_143701CC0
 };
 
 // 0x0000000143701CC0
-int sub_0000000143701CC0(Object_143701CC0* sysTime1, Object_143701CC0_1* sysTime2)
+int OsSystemTimeCompare(Object_143701CC0* sysTime1, Object_143701CC0_1* sysTime2)
 {
     int compare = sysTime1->n00 - sysTime2->n00;
     if (compare == 0)

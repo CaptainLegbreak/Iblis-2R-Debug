@@ -17,7 +17,7 @@ void* SStrCopySafe(void*, void*, void*);   // 0x00000001403358A0
 // iblis: differs the function keeps parameters of other sizes
 void sub_00000001434FA0C0(void*, void*);   // 0x00000001434FA0C0
 void* sub_0000000143702EF0(void*, int);   // 0x0000000143702EF0
-void sub_0000000143703B80(void*);   // 0x0000000143703B80
+void OsPathStripFilename(void*);   // 0x0000000143703B80
 
 // 0x0000000143703DB0
 void sub_0000000143703DB0(void* string, void* buffer, void* size)
@@ -26,7 +26,7 @@ void sub_0000000143703DB0(void* string, void* buffer, void* size)
     D2_ASSERT(string && buffer && size);
     Object_143703DB0 path;
     sub_00000001434FA0C0(&path, string);
-    sub_0000000143703B80(&path);
+    OsPathStripFilename(&path);
     Object_143703DB0_1* slashString = (Object_143703DB0_1*)sub_0000000143702EF0(&path, 92);
     if (!slashString)
     {

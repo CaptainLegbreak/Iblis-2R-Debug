@@ -15,7 +15,7 @@ void* sub_0000000143776370(void*, unsigned long long);   // 0x0000000143776370
 double sub_00000001437A3850(void*, void*, void*);   // 0x00000001437A3850
 
 // 0x00000001437A2AF0
-bool sub_00000001437A2AF0(void* string, unsigned long long bufferLen, Object_1437A2AF0_1* frequency)
+bool _bcCpuFrequencyFromBrandString(void* string, unsigned long long bufferLen, Object_1437A2AF0_1* frequency)
 {
     if (!string)
     {

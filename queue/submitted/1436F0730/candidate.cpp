@@ -1,9 +1,0 @@
-struct ClassMap;
-extern ClassMap* g_000000014B085C30;   // 0x000000014B085C30
-void sub_00000001436FE890(void* a1);   // 0x00000001436FE890
-
-// 0x00000001436F0730
-void OsGetMainWindow()
-{
-    sub_00000001436FE890((void*)g_000000014B085C30);
-}

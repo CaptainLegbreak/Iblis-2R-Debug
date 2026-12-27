@@ -32,15 +32,19 @@ struct Object_1436EF020_1
 };
 
 void* sub_0000000140340ED0(void*);   // 0x0000000140340ED0
-bool sub_00000001436EDB50(void*);   // 0x00000001436EDB50
+namespace OsWindow {
+bool HasTitleBar(void*);   // 0x00000001436EDB50
+}
 void* sub_00000001436F34F0(void*);   // 0x00000001436F34F0
 
+namespace OsWindow { void ShowTitleBar(void* pArg1, unsigned char show); }
+
 // 0x00000001436EF020
-void sub_00000001436EF020(void* pArg1, unsigned char show)
+void OsWindow::ShowTitleBar(void* pArg1, unsigned char show)
 {
     Object_1436EF020* windowData = (Object_1436EF020*)sub_00000001436F34F0(pArg1);
     void* handle = sub_0000000140340ED0(pArg1);
-    if (sub_00000001436EDB50(pArg1) == show)
+    if (OsWindow::HasTitleBar(pArg1) == show)
     {
         return;
     }

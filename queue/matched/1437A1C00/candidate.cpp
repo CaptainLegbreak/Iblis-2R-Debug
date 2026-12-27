@@ -8,8 +8,10 @@ struct Object_1437A1C00
     int n1C;                                // 0x1C
 };
 
+namespace _bcObjectPoolBlock { int Capacity(Object_1437A1C00* pArg1); }
+
 // 0x00000001437A1C00
-int sub_00000001437A1C00(Object_1437A1C00* pArg1)
+int _bcObjectPoolBlock::Capacity(Object_1437A1C00* pArg1)
 {
     return pArg1->n18 / pArg1->n1C;
 }

@@ -10,7 +10,7 @@ struct Object_1436EDCA0
 
 void* sub_0000000140340ED0(void*);   // 0x0000000140340ED0
 void* sub_00000001436F34F0(void*);   // 0x00000001436F34F0
-void sub_00000001436F3630(void*);   // 0x00000001436F3630
+void UpdateCursor(void*);   // 0x00000001436F3630
 
 // 0x00000001436EDCA0
 void sub_00000001436EDCA0(void* pArg1, unsigned char visible)
@@ -22,6 +22,6 @@ void sub_00000001436EDCA0(void* pArg1, unsigned char visible)
     int pos;
     if (GetCursorPos(&pos) && SendMessageW(handle, 132, 0, (long long)(unsigned int)((unsigned short)((long long)pos & 0xFFFF) | (unsigned short)((long long)nLocal4 & 0xFFFF) << 16)) == (void*)1)
     {
-        sub_00000001436F3630(pArg1);
+        UpdateCursor(pArg1);
     }
 }

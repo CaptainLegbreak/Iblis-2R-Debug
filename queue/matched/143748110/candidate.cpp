@@ -8,8 +8,10 @@ struct Object_143748110
     unsigned int n00;                   // 0x00
 };
 
-void sub_0000000143748270(void*, int, void*);   // 0x0000000143748270
+namespace stdext {
+void to_utf16(void*, int, void*);   // 0x0000000143748270
 // iblis: differs the types here are placeholders, and the code is the same
+}
 void sub_0000000143748470(void*, unsigned char, void*);   // 0x0000000143748470
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143749350(Object_143749350*, void*, void*);   // 0x0000000143749350
@@ -35,6 +37,6 @@ void* sub_0000000143748110(void* pArg1, unsigned char in, Object_143748110* stat
         }
         ((Bits32_0_24*)&state->n00)->b = result.nValue;
     }
-    sub_0000000143748270(pArg1, state->n00 & 0xFFFFFF, state);
+    stdext::to_utf16(pArg1, state->n00 & 0xFFFFFF, state);
     return pArg1;
 }

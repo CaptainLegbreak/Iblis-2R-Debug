@@ -40,11 +40,13 @@ struct Object_1436EF940_3
 };
 
 void* sub_0000000140340ED0(void*);   // 0x0000000140340ED0
-void sub_00000001436F40D0(void*, int, void*, void*);   // 0x00000001436F40D0
-void* sub_00000001436F4130(int*);   // 0x00000001436F4130
+void ProgressDialogProc(void*, int, void*, void*);   // 0x00000001436F40D0
+void* OsProgressGetAdjustedFontHeight(int*);   // 0x00000001436F4130
+
+namespace OsProgressDialog { void* Create(void* owner); }
 
 // 0x00000001436EF940
-void* sub_00000001436EF940(void* owner)
+void* OsProgressDialog::Create(void* owner)
 {
     int StartingWindowHeightPixels = 200;
     int WindowWidthPixels = 600;
@@ -56,14 +58,14 @@ void* sub_00000001436EF940(void* owner)
     void* hDlgFont = CreateFontIndirectW(&frame.n1B8);
     Object_1436EF940_1 tLocal7;
     tLocal7 = *(Object_1436EF940_1*)(&frame.n1B8);
-    int fontHeightPixels = (int)(long long)sub_00000001436F4130((int*)(&tLocal7));
+    int fontHeightPixels = (int)(long long)OsProgressGetAdjustedFontHeight((int*)(&tLocal7));
     Object_1436EF940_3 init;
     init.n00 = 8;
     init.n04 = 255;
     InitCommonControlsEx(&init);
     unsigned short DIALOG_CLASS = 0x8002;
     void* dlg = CreateWindowExW(0, (void*)32770, (void*)L"Please wait...", 0xC00B80, (int)0x80000000, (int)0x80000000, 600, 200, sub_0000000140340ED0(owner), 0, 0, 0);
-    void* proc = SetWindowLongPtrW(dlg, 8, (void*)sub_00000001436F40D0);
+    void* proc = SetWindowLongPtrW(dlg, 8, (void*)ProgressDialogProc);
     SetWindowLongPtrW(dlg, 16, proc);
     SendMessageW(dlg, 48, hDlgFont, 0);
     GetClientRect(dlg, &frame.n10);

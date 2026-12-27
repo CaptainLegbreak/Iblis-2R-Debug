@@ -46,17 +46,23 @@ struct Object_14379F8C0
     void* p00;                              // 0x00
 };
 
-void sub_000000014379F840(void*, void*);   // 0x000000014379F840
+namespace _bcObjectPoolBase {
+void _DeleteBlock(void*, void*);   // 0x000000014379F840
 // iblis: differs the types here are placeholders, and the code is the same
+}
 void* sub_00000001437A01D0(void*);   // 0x00000001437A01D0
 void sub_00000001437A1620(void*, void*);   // 0x00000001437A1620
-bool sub_00000001437A1C80(void*);   // 0x00000001437A1C80
+namespace _bcObjectPoolBlock {
+bool IsEmpty(void*);   // 0x00000001437A1C80
 // iblis: differs the types here are placeholders, and the code is the same
-void* sub_00000001437A1D30(void*, int);   // 0x00000001437A1D30
+}
+void* _bcObjectPoolAllocationToBlock(void*, int);   // 0x00000001437A1D30
 int sub_00000001437A1DF0(int, int);   // 0x00000001437A1DF0
 
+namespace _bcObjectPoolBase { void _MergeAndCompact(Object_14379F8C0_1* pArg1); }
+
 // 0x000000014379F8C0
-void sub_000000014379F8C0(Object_14379F8C0_1* pArg1)
+void _bcObjectPoolBase::_MergeAndCompact(Object_14379F8C0_1* pArg1)
 {
     int newCount = 0;
     Object_14379F8C0* pLocal2 = (Object_14379F8C0*)(&pArg1->n38);
@@ -66,8 +72,8 @@ void sub_000000014379F8C0(Object_14379F8C0_1* pArg1)
         Object_14379F8C0* allocation = pLocal3;
         if (allocation->p00)
         {
-            Object_14379F8C0_2* pLocal6 = (Object_14379F8C0_2*)sub_00000001437A1D30(allocation->p00, pArg1->n08 * pArg1->n0C);
-            if (sub_00000001437A1C80(pLocal6))
+            Object_14379F8C0_2* pLocal6 = (Object_14379F8C0_2*)_bcObjectPoolAllocationToBlock(allocation->p00, pArg1->n08 * pArg1->n0C);
+            if (_bcObjectPoolBlock::IsEmpty(pLocal6))
                 allocation->p00 = nullptr;
             else
             {
@@ -80,8 +86,8 @@ void sub_000000014379F8C0(Object_14379F8C0_1* pArg1)
     int oldCount = 0;
     for (unsigned int i = 0; i < pArg1->n80; ++i)
     {
-        Object_14379F8C0_3* pLocal9 = (Object_14379F8C0_3*)sub_00000001437A1D30(pArg1->p78[(unsigned long long)i], pArg1->n08 * pArg1->n0C);
-        if (sub_00000001437A1C80(pLocal9))
+        Object_14379F8C0_3* pLocal9 = (Object_14379F8C0_3*)_bcObjectPoolAllocationToBlock(pArg1->p78[(unsigned long long)i], pArg1->n08 * pArg1->n0C);
+        if (_bcObjectPoolBlock::IsEmpty(pLocal9))
         {
             pLocal9->n24 = 0;
             pArg1->p78[(unsigned long long)i] = nullptr;
@@ -154,6 +160,6 @@ void sub_000000014379F8C0(Object_14379F8C0_1* pArg1)
     {
         void* pLocal17 = sub_00000001437A01D0(&pArg1->n28);
         --pArg1->n90;
-        sub_000000014379F840(pArg1, pLocal17);
+        _bcObjectPoolBase::_DeleteBlock(pArg1, pLocal17);
     }
 }

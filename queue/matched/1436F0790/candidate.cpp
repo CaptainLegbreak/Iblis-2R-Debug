@@ -13,7 +13,7 @@ extern int g_0000000149AE62F8;   // 0x0000000149AE62F8
 extern ClassMap* g_000000014B085C30;   // 0x000000014B085C30
 void sub_00000001436F2D40(void*);   // 0x00000001436F2D40
 void sub_00000001436F2F50();   // 0x00000001436F2F50
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001436F0790
 void sub_00000001436F0790(int nArg1)
@@ -22,7 +22,7 @@ void sub_00000001436F0790(int nArg1)
     {
 #line 2075 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Os\\src\\W32\\Input.cpp"
         D2_ASSERT_FAIL("mode < OS_MOUSE_MODES");
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return;
     }
     if (nArg1 == g_0000000149AE62F8)

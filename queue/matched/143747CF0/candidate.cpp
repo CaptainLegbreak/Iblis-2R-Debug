@@ -8,7 +8,10 @@ struct Object_143747CF0
     unsigned int n00;                   // 0x00
 };
 
-void sub_0000000143747DA0(void*, int, void*);   // 0x0000000143747DA0
+namespace stdext {
+void to_utf8(void*, int, void*);   // 0x0000000143747DA0
+// iblis: differs the types here are placeholders, and the code is the same
+}
 void* sub_00000001437487F0(void*, unsigned short, Object_1437487F0*);   // 0x00000001437487F0
 void sub_00000001437492F0(void*, void*, void*);   // 0x00000001437492F0
 
@@ -33,6 +36,6 @@ void* sub_0000000143747CF0(void* pArg1, unsigned short nArg2, Object_143747CF0* 
         }
         ((Bits32_0_24*)&pArg3->n00)->b = tLocal1.nValue;
     }
-    sub_0000000143747DA0(pArg1, pArg3->n00 & 0xFFFFFF, pArg3);
+    stdext::to_utf8(pArg1, pArg3->n00 & 0xFFFFFF, pArg3);
     return pArg1;
 }

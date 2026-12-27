@@ -11,7 +11,7 @@ public:
 extern "C" __declspec(dllimport) void* GetTickCount64();
 
 // 0x0000000143794DD0
-int sub_0000000143794DD0(unsigned long long* bootTime)
+int bcReadSystemBootTime(unsigned long long* bootTime)
 {
     if (g_000000014B086E00 == 0)
     {

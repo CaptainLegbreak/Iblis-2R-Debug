@@ -36,7 +36,10 @@ struct Object_14379F220
     int n94;                                // 0x94
 };
 
-void sub_000000014379F8C0(void*);   // 0x000000014379F8C0
+namespace _bcObjectPoolBase {
+void _MergeAndCompact(void*);   // 0x000000014379F8C0
+// iblis: differs the types here are placeholders, and the code is the same
+}
 bool sub_00000001437A00F0(void*);   // 0x00000001437A00F0
 
 // 0x000000014379F220
@@ -45,7 +48,7 @@ void Object_14379F220::sub_000000014379F220()
 #line 333 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\src\\object_pool.cpp"
     D2_ASSERT(m_allocated == 0);
     this->n94 = 0;
-    sub_000000014379F8C0(this);
+    _bcObjectPoolBase::_MergeAndCompact(this);
 #line 337 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\src\\object_pool.cpp"
     D2_ASSERT(m_emptyBlockCount == 0);
 #line 338 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\src\\object_pool.cpp"

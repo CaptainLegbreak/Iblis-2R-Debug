@@ -48,7 +48,7 @@ void sub_0000000143799840(void*, int, int);   // 0x0000000143799840
 void sub_0000000143799960(void*, char*);   // 0x0000000143799960
 
 // 0x0000000143798CE0
-void* sub_0000000143798CE0(void* dst, void* dstLen, unsigned long long fmt, Object_143798CE0_2* dt)
+void* bcFormatDateTime(void* dst, void* dstLen, unsigned long long fmt, Object_143798CE0_2* dt)
 {
     Object_143798CE0 f;
     sub_0000000143799680((Object_143799680*)(&f), dst, dstLen, dt);

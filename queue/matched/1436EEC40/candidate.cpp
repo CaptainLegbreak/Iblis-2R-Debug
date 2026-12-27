@@ -17,7 +17,9 @@ struct Object_1436EEC40_1
 };
 #pragma pack(pop)
 
-void sub_00000001436ED300(void*, unsigned char);   // 0x00000001436ED300
+namespace OsWindow {
+void ConfineCursor(void*, unsigned char);   // 0x00000001436ED300
+}
 bool sub_00000001436ED990(void*);   // 0x00000001436ED990
 void* sub_00000001436F34F0(void*);   // 0x00000001436F34F0
 int sub_00000001436FEA60(void*);   // 0x00000001436FEA60
@@ -25,8 +27,10 @@ int sub_00000001436FEAA0(void*);   // 0x00000001436FEAA0
 int sub_00000001436FEAE0(void*);   // 0x00000001436FEAE0
 int sub_00000001436FEB10(void*);   // 0x00000001436FEB10
 
+namespace OsWindow { void SetCursorBounds(void* pArg1, void* bounds); }
+
 // 0x00000001436EEC40
-void sub_00000001436EEC40(void* pArg1, void* bounds)
+void OsWindow::SetCursorBounds(void* pArg1, void* bounds)
 {
     Object_1436EEC40 tLocal1;
     tLocal1.n00 = sub_00000001436FEAE0(bounds);
@@ -35,5 +39,5 @@ void sub_00000001436EEC40(void* pArg1, void* bounds)
     tLocal1.n0C = sub_00000001436FEAA0(bounds);
     ((Object_1436EEC40_1*)sub_00000001436F34F0(pArg1))->t4C = tLocal1;
     if (sub_00000001436ED990(pArg1))
-        sub_00000001436ED300(pArg1, 1);
+        OsWindow::ConfineCursor(pArg1, 1);
 }

@@ -88,7 +88,7 @@ struct Object_14379B2B0
 
 void* sub_0000000142CE08E0(void*, void*);   // 0x0000000142CE08E0
 // iblis: differs the types here are placeholders, and the code is the same
-float sub_000000014379C070(float, float, float, float, float, float, float, float, float);   // 0x000000014379C070
+float Det(float, float, float, float, float, float, float, float, float);   // 0x000000014379C070
 
 // 0x000000014379B2B0
 float bcDeterminant44(Object_14379B2B0_1* m)
@@ -113,5 +113,5 @@ float bcDeterminant44(Object_14379B2B0_1* m)
     Object_14379B2B0_11 w;
     Object_14379B2B0_12 tLocal12;
     w = *(Object_14379B2B0_11*)sub_0000000142CE08E0(&tLocal12, &tLocal10);
-    return x.f00 * sub_000000014379C070(y.f04, y.f08, y.f0C, z.f04, z.f08, z.f0C, w.f04, w.f08, w.f0C) - x.f04 * sub_000000014379C070(y.f00, y.f08, y.f0C, z.f00, z.f08, z.f0C, w.f00, w.f08, w.f0C) + x.f08 * sub_000000014379C070(y.f00, y.f04, y.f0C, z.f00, z.f04, z.f0C, w.f00, w.f04, w.f0C) - x.f0C * sub_000000014379C070(y.f00, y.f04, y.f08, z.f00, z.f04, z.f08, w.f00, w.f04, w.f08);
+    return x.f00 * Det(y.f04, y.f08, y.f0C, z.f04, z.f08, z.f0C, w.f04, w.f08, w.f0C) - x.f04 * Det(y.f00, y.f08, y.f0C, z.f00, z.f08, z.f0C, w.f00, w.f08, w.f0C) + x.f08 * Det(y.f00, y.f04, y.f0C, z.f00, z.f04, z.f0C, w.f00, w.f04, w.f0C) - x.f0C * Det(y.f00, y.f04, y.f08, z.f00, z.f04, z.f08, w.f00, w.f04, w.f08);
 }

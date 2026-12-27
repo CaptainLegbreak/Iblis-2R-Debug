@@ -12,9 +12,9 @@ struct Object_143712150
 };
 
 void* sub_0000000140340ED0(void*);   // 0x0000000140340ED0
-void* sub_00000001436F0730();   // 0x00000001436F0730
+void* OsGetMainWindow();   // 0x00000001436F0730
 // iblis: differs the result is used here
-void sub_0000000143712770(void*);   // 0x0000000143712770
+void FailureMessage(void*);   // 0x0000000143712770
 void* sub_0000000143712B40(void*, void*);   // 0x0000000143712B40
 void* sub_0000000143712BC0(void*, void*);   // 0x0000000143712BC0
 void* sub_0000000143712DD0(void*, void*);   // 0x0000000143712DD0
@@ -30,9 +30,9 @@ int sub_0000000143712150(void* pArg1, unsigned int nArg2)
 {
     if (nArg2 < 1)
         return 0;
-    if (!OpenClipboard(sub_0000000140340ED0(sub_00000001436F0730())))
+    if (!OpenClipboard(sub_0000000140340ED0(OsGetMainWindow())))
     {
-        sub_0000000143712770((void*)"OpenClipboard");
+        FailureMessage((void*)"OpenClipboard");
         return 0;
     }
     Object_143712150 tLocal1 = {};
@@ -41,7 +41,7 @@ int sub_0000000143712150(void* pArg1, unsigned int nArg2)
     void* pLocal3 = GetClipboardData(13);
     if (!pLocal3)
     {
-        sub_0000000143712770((void*)"GetClipboardData");
+        FailureMessage((void*)"GetClipboardData");
         int nLocal4 = 0;
         sub_0000000143713100(&nLocal2);
         return nLocal4;
@@ -49,7 +49,7 @@ int sub_0000000143712150(void* pArg1, unsigned int nArg2)
     void* pLocal5 = GlobalLock(pLocal3);
     if (!pLocal5)
     {
-        sub_0000000143712770((void*)"GlobalLock");
+        FailureMessage((void*)"GlobalLock");
         int nLocal6 = 0;
         sub_0000000143713100(&nLocal2);
         return nLocal6;

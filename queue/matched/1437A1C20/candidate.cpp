@@ -15,8 +15,10 @@ struct Object_1437A1C20_1
 };
 
 
+namespace _bcObjectPoolBlock { void Free(Object_1437A1C20_1* pArg1, void* address); }
+
 // 0x00000001437A1C20
-void sub_00000001437A1C20(Object_1437A1C20_1* pArg1, void* address)
+void _bcObjectPoolBlock::Free(Object_1437A1C20_1* pArg1, void* address)
 {
     Object_1437A1C20* link = (Object_1437A1C20*)address;
     link->p00 = pArg1->p10;

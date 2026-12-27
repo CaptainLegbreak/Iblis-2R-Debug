@@ -6,7 +6,7 @@ void* sub_0000000140539080(void*, void*, void*);   // 0x0000000140539080
 extern "C" __declspec(dllimport) void SystemParametersInfoW(int, int, void*, int);
 
 // 0x00000001436F0860
-void sub_00000001436F0860(float speed)
+void OsInputSetMouseSpeed(float speed)
 {
     float fLocal1 = 2.0f;
     float fLocal2 = 0.1f;

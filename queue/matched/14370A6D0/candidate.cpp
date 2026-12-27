@@ -59,7 +59,7 @@ void* ZoneScoped(Object_14033A3B0*, void*, unsigned char);   // 0x000000014033A3
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void* sub_0000000140419150(void*, void*);   // 0x0000000140419150
 void* bcToSeconds(void*);   // 0x000000014041FFC0
-void* sub_00000001436F0730();   // 0x00000001436F0730
+void* OsGetMainWindow();   // 0x00000001436F0730
 // iblis: differs the result is used here
 unsigned char sub_0000000143703370(int);   // 0x0000000143703370
 unsigned char sub_0000000143708D30(void*, int, int);   // 0x0000000143708D30
@@ -91,7 +91,7 @@ void OsControllerUpdateControllerMap()
 {
     Object_14370A6D0 tLocal1;
     ZoneScoped((Object_14033A3B0*)(&tLocal1), g_000000014824B7E0, 1);
-    if (sub_00000001436F0730())
+    if (OsGetMainWindow())
     {
         void* pLocal2 = sub_00000001437095E0();
         void* pLocal3 = (void*)sub_0000000143794CB0();

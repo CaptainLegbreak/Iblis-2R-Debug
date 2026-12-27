@@ -17,17 +17,21 @@ struct Object_14379EEC0
     int n20;                                // 0x20
 };
 
-void* sub_000000014379F630(void*);   // 0x000000014379F630
+namespace _bcObjectPoolBase {
+void* _GetEmptyBlock(void*);   // 0x000000014379F630
 // iblis: differs the types here are placeholders, and the code is the same
+}
 void sub_00000001437A0130(void*);   // 0x00000001437A0130
 void* sub_00000001437A0180(void*);   // 0x00000001437A0180
-void sub_00000001437A0220(void*, void*);   // 0x00000001437A0220
+void _bcObjectPoolBlockListPushFront(void*, void*);   // 0x00000001437A0220
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001437A1A50(void*);   // 0x00000001437A1A50
 // iblis: differs the types here are placeholders, and the code is the same
 
+namespace _bcObjectPoolBase { void* _RawAlloc(Object_14379EEC0_1* pArg1); }
+
 // 0x000000014379EEC0
-void* sub_000000014379EEC0(Object_14379EEC0_1* pArg1)
+void* _bcObjectPoolBase::_RawAlloc(Object_14379EEC0_1* pArg1)
 {
     Object_14379EEC0* block = (Object_14379EEC0*)sub_00000001437A0180(&pArg1->n18);
     if (block)
@@ -37,9 +41,9 @@ void* sub_000000014379EEC0(Object_14379EEC0_1* pArg1)
     }
     else
     {
-        block = (Object_14379EEC0*)sub_000000014379F630(pArg1);
+        block = (Object_14379EEC0*)_bcObjectPoolBase::_GetEmptyBlock(pArg1);
         if (block->n20 != 1)
-            sub_00000001437A0220(&pArg1->n18, &block->n00);
+            _bcObjectPoolBlockListPushFront(&pArg1->n18, &block->n00);
     }
     ++pArg1->n88;
     --pArg1->n8C;

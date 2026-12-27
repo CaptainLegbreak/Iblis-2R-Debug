@@ -12,7 +12,7 @@ struct Object_1436F27D0
 extern void* g_000000014B085C48;   // 0x000000014B085C48
 
 // 0x00000001436F27D0
-int sub_00000001436F27D0(Object_1436F27D0* pt)
+int ISetCursorPos(Object_1436F27D0* pt)
 {
     if (LogicalToPhysicalPoint(g_000000014B085C48, pt))
     {

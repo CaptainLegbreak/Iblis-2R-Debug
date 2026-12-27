@@ -25,8 +25,10 @@ extern "C" __declspec(dllimport) int GetWindowLongW(void*, int);
 extern "C" __declspec(dllimport) void SetWindowLongW(void*, int, int);
 extern "C" __declspec(dllimport) void SetWindowPos(void*, int, int, int, int, int, int);
 
+namespace OsWindow { void SetResizable(void* pArg1, unsigned char resizable); }
+
 // 0x00000001436EEDA0
-void sub_00000001436EEDA0(void* pArg1, unsigned char resizable)
+void OsWindow::SetResizable(void* pArg1, unsigned char resizable)
 {
     Object_1436EEDA0* windowData = (Object_1436EEDA0*)sub_00000001436F34F0(pArg1);
     sub_00000001436EE3A0(pArg1);

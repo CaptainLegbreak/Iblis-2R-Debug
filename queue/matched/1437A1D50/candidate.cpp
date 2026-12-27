@@ -9,7 +9,7 @@ struct Object_1437A1D50
 
 
 // 0x00000001437A1D50
-void* sub_00000001437A1D50(void* begin, void* end, unsigned long long needle)
+void* _bcObjectPoolLowerBound(void* begin, void* end, unsigned long long needle)
 {
     while (begin != end)
     {

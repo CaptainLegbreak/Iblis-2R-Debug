@@ -24,7 +24,7 @@ struct Object_143797690_2
 extern int g_000000014826FEB8;   // 0x000000014826FEB8
 int bcWin32Result(int);   // 0x00000001432C7A90
 bool sub_00000001435682C0(void*, void*, void*);   // 0x00000001435682C0
-bool sub_000000014378E300(char*);   // 0x000000014378E300
+bool bcIsRootPath(char*);   // 0x000000014378E300
 void* sub_0000000143798450(void*, void*, void*);   // 0x0000000143798450
 extern "C" unsigned long long strlen(const char*);
 
@@ -35,7 +35,7 @@ int sub_0000000143797690(void* pArg1, unsigned char nArg2)
     Object_143797690_1* pLocal1 = (Object_143797690_1*)sub_0000000143798450(&tLocal2, _alloca(strlen((const char*)pArg1) * 2 + 2), pArg1);
     if (nArg2)
     {
-        void* pLocal3 = sub_000000014378E300((char*)pArg1) ? (void*)(&pLocal1->n06) : (void*)pLocal1;
+        void* pLocal3 = bcIsRootPath((char*)pArg1) ? (void*)(&pLocal1->n06) : (void*)pLocal1;
         bool nLocal4 = sub_00000001435682C0(pArg1, (void*)"\\\\", (void*)2) || sub_00000001435682C0(pArg1, (void*)"//", (void*)2);
         unsigned char nLocal5 = 1;
         Object_143797690_2* pLocal6 = (Object_143797690_2*)pLocal3;

@@ -23,7 +23,9 @@ struct Object_14379EDE0_1
     int n10;                            // 0x10
 };
 
-void sub_000000014379FE20(Object_14379FE20_2*, Object_14379FE20*);   // 0x000000014379FE20
+namespace _bcObjectPoolBase {
+void _Move(Object_14379FE20_2*, Object_14379FE20*);   // 0x000000014379FE20
+}
 void* sub_00000001437A1520(void*);   // 0x00000001437A1520
 namespace _bcObjectPoolListLink { 
 void* _bcObjectPoolListLink(void*);   // 0x00000001437A17E0
@@ -38,6 +40,6 @@ void* sub_000000014379EDE0(Object_14379EDE0* pArg1, Object_14379EDE0_1* other)
     pArg1->n10 = other->n10;
     _bcObjectPoolListLink::_bcObjectPoolListLink(&pArg1->n18);
     _bcObjectPoolListLink::_bcObjectPoolListLink(&pArg1->n28);
-    sub_000000014379FE20((Object_14379FE20_2*)pArg1, (Object_14379FE20*)sub_00000001437A1520(other));
+    _bcObjectPoolBase::_Move((Object_14379FE20_2*)pArg1, (Object_14379FE20*)sub_00000001437A1520(other));
     return pArg1;
 }

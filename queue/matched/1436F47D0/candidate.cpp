@@ -25,7 +25,7 @@ void* sub_00000001436FE890(void*);   // 0x00000001436FE890
 // iblis: differs the result is used here
 
 // 0x00000001436F47D0
-int sub_00000001436F47D0(void* window, int message, unsigned int button, int osEventTag)
+int SendOsMouseEvent(void* window, int message, unsigned int button, int osEventTag)
 {
     Object_1436F47D0 pt;
     if (g_0000000149AE62F8 == 1)

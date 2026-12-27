@@ -6,7 +6,7 @@ void sub_00000001437005A0(void*, void*, void*, int, int, unsigned char);   // 0x
 void sub_0000000143701250();   // 0x0000000143701250
 
 // 0x0000000143700100
-void sub_0000000143700100(void* ptr, void* bytes, int flags, int traceFramesToSkip)
+void OsMemoryReallocInPlace(void* ptr, void* bytes, int flags, int traceFramesToSkip)
 {
     sub_0000000143701250();
     sub_00000001437005A0(ptr, bytes, (void*)16, flags, traceFramesToSkip + 1, 1);

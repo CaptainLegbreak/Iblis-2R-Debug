@@ -11,7 +11,7 @@ struct Object_1436EC350
     void* _unk0x00[3];
 };
 
-bool sub_00000001436F3240(void*, void*, void*);   // 0x00000001436F3240
+bool EnumerateAvailableDisplayModes(void*, void*, void*);   // 0x00000001436F3240
 // iblis: differs the types here are placeholders, and the code is the same
 void* Modes_1436EC520(void*);   // 0x00000001436FC1D0
 void sub_00000001436FC490(void*);   // 0x00000001436FC490
@@ -24,7 +24,7 @@ bool sub_00000001436EC350(void* pArg1, void* cb, void* filter)
 {
     Object_1436EC350 availableDisplayModes;
     Modes_1436EC520(&availableDisplayModes);
-    if (!sub_00000001436F3240(pArg1, &availableDisplayModes, filter))
+    if (!EnumerateAvailableDisplayModes(pArg1, &availableDisplayModes, filter))
     {
         bool bLocal2 = false;
         sub_00000001436FC490(&availableDisplayModes);

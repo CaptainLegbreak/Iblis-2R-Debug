@@ -17,7 +17,7 @@ extern "C" unsigned long long strlen(const char*);
 double sub_0000000143AF0230(void*);   // 0x0000000143AF0230
 
 // 0x0000000143706C50
-int sub_0000000143706C50(void* string)
+int CheckProcessorBrandString(void* string)
 {
     if (!string)
     {

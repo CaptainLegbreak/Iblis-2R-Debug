@@ -22,8 +22,10 @@ void* sub_0000000140335550(void*, void*);   // 0x0000000140335550
 void* sub_00000001437A1730(void*, int, void*, int);   // 0x00000001437A1730
 // iblis: differs the types here are placeholders, and the code is the same
 
+namespace _bcObjectPoolBase { void* _NewBlock(Object_14379F750* pArg1); }
+
 // 0x000000014379F750
-void* sub_000000014379F750(Object_14379F750* pArg1)
+void* _bcObjectPoolBase::_NewBlock(Object_14379F750* pArg1)
 {
     unsigned int blockSize = pArg1->n08 * pArg1->n0C;
     unsigned int rawAllocationSize = (unsigned int)((unsigned long long)blockSize + 48);

@@ -79,7 +79,9 @@ void* sub_00000001435343D0(void*, void*, void*);   // 0x00000001435343D0
 // iblis: differs the caller takes 8 bytes
 void* sub_0000000143537150(void*, void*);   // 0x0000000143537150
 int sub_000000014353F280(Object_14353F280*);   // 0x000000014353F280
-void* sub_0000000143544910(Object_143544910*);   // 0x0000000143544910
+namespace bcString {
+void* Data(Object_143544910*);   // 0x0000000143544910
+}
 void* sub_00000001435AB4D0(void*, unsigned char*);   // 0x00000001435AB4D0
 bool sub_000000014364B490(Object_14364B490*);   // 0x000000014364B490
 void* sub_000000014364B500(unsigned char*);   // 0x000000014364B500
@@ -94,6 +96,7 @@ void sub_0000000143796AE0(void*);   // 0x0000000143796AE0
 int sub_0000000143797AC0(Object_143797AC0*, void*, void*);   // 0x0000000143797AC0
 bool sub_0000000143797C50(Object_143797C50*, Object_143797C50_1*);   // 0x0000000143797C50
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143649450
 int sub_0000000143649450(Object_143649450_3* pArg1, Object_143649450* pArg2)
@@ -102,7 +105,7 @@ int sub_0000000143649450(Object_143649450_3* pArg1, Object_143649450* pArg2)
     Object_143649450_1 tLocal1;
     ((Object_143796A90*)(&tLocal1))->Object_143796A90::Object_143796A90();
     void* pLocal2 = pArg1->p00->p00;
-    void* pLocal3 = sub_0000000143544910((Object_143544910*)(&pArg1->p00->n08));
+    void* pLocal3 = bcString::Data((Object_143544910*)(&pArg1->p00->n08));
     int nLocal4 = sub_0000000143797AC0((Object_143797AC0*)(&tLocal1), pLocal3, pLocal2);
     Object_143649450_4 tLocal5;
     if (!sub_000000014033AD30(&nLocal4))
@@ -148,13 +151,13 @@ int sub_0000000143649450(Object_143649450_3* pArg1, Object_143649450* pArg2)
     Object_143649450_7 tLocal13;
     sub_000000014364B620((Object_14364B620*)(&tLocal13), 21, pArg1->p08);
     Object_143649450_8 tLocal14;
-    sub_0000000140940CE0(&tLocal14, sub_0000000143544910((Object_143544910*)(&pArg1->p00->n08)), &tLocal13);
+    sub_0000000140940CE0(&tLocal14, bcString::Data((Object_143544910*)(&pArg1->p00->n08)), &tLocal13);
     unsigned char nLocal15 = sub_0000000143661140((Object_143661140*)sub_000000014364E5B0(pArg1->p00->pA28), (Object_143661140_1*)(&pArg1->n18), &tLocal14, 2);
     if (*(E8*)&nLocal15 != E8())
     {
         sub_00000001435AB4D0(&tLocal5, &nLocal15);
         LogWrite("casc", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\casc\\1.4.28\\src\\dynamic\\lru.cpp", 844, "Failed to open LRU Table file. Error (%u): %s", nLocal15, &tLocal5);
-        void* pLocal16 = sub_0000000143544910((Object_143544910*)(&pArg1->p00->n08));
+        void* pLocal16 = bcString::Data((Object_143544910*)(&pArg1->p00->n08));
         void* pLocal17 = pArg1->p08;
         sub_000000014364B6F0(pLocal17, pLocal16);
         pArg1->p08 = 0;
@@ -166,7 +169,7 @@ int sub_0000000143649450(Object_143649450_3* pArg1, Object_143649450* pArg2)
     if (!pLocal19 || pLocal19 < (void*)2 || pLocal19 > (void*)0xFFFFFFFFLL)
     {
         sub_0000000143661410(&pArg1->n18);
-        void* pLocal20 = sub_0000000143544910((Object_143544910*)(&pArg1->p00->n08));
+        void* pLocal20 = bcString::Data((Object_143544910*)(&pArg1->p00->n08));
         void* pLocal21 = pArg1->p08;
         sub_000000014364B6F0(pLocal21, pLocal20);
         pArg1->p08 = 0;

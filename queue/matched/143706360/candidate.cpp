@@ -1,6 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-void* sub_0000000143707940(void*);   // 0x0000000143707940
+void* FileTimeToMilliseconds(void*);   // 0x0000000143707940
 // iblis: differs its result is read at the size this caller uses
 extern "C" __declspec(dllimport) void* GetCurrentProcess();
 extern "C" __declspec(dllimport) void GetProcessTimes(void*, void*, void*, void*, void*);
@@ -14,7 +14,7 @@ void sub_0000000143706360(void** userTime, void** systemTime)
     void* ftUser;
     GetProcessTimes(GetCurrentProcess(), &ftCreation, &ftExit, &ftKernel, &ftUser);
     if (userTime)
-        *userTime = sub_0000000143707940(ftUser);
+        *userTime = FileTimeToMilliseconds(ftUser);
     if (systemTime)
-        *systemTime = sub_0000000143707940(ftKernel);
+        *systemTime = FileTimeToMilliseconds(ftKernel);
 }

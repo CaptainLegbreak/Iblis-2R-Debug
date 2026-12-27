@@ -30,23 +30,33 @@ struct Object_1437A1C00
     int n20;                                // 0x20
 };
 
-void sub_000000014379F8C0(Object_14379F8C0_1*);   // 0x000000014379F8C0
+namespace _bcObjectPoolBase {
+void _MergeAndCompact(Object_14379F8C0_1*);   // 0x000000014379F8C0
+}
 void sub_00000001437A0130(void*);   // 0x00000001437A0130
-void sub_00000001437A0220(void*, void*);   // 0x00000001437A0220
+void _bcObjectPoolBlockListPushFront(void*, void*);   // 0x00000001437A0220
 // iblis: differs the types here are placeholders, and the code is the same
-int sub_00000001437A1C00(Object_1437A1C00*);   // 0x00000001437A1C00
-void sub_00000001437A1C20(void*, void*);   // 0x00000001437A1C20
+namespace _bcObjectPoolBlock {
+int Capacity(Object_1437A1C00*);   // 0x00000001437A1C00
+}
+namespace _bcObjectPoolBlock {
+void Free(void*, void*);   // 0x00000001437A1C20
 // iblis: differs the types here are placeholders, and the code is the same
-bool sub_00000001437A1C80(void*);   // 0x00000001437A1C80
+}
+namespace _bcObjectPoolBlock {
+bool IsEmpty(void*);   // 0x00000001437A1C80
 // iblis: differs the types here are placeholders, and the code is the same
-bool sub_00000001437A1CD0(void*, int, void*);   // 0x00000001437A1CD0
+}
+bool _bcObjectPoolAllocationContains(void*, int, void*);   // 0x00000001437A1CD0
 // iblis: differs the types here are placeholders, and the code is the same
-void* sub_00000001437A1D30(void*, int);   // 0x00000001437A1D30
-void* sub_00000001437A1D50(void*, void*, void*);   // 0x00000001437A1D50
+void* _bcObjectPoolAllocationToBlock(void*, int);   // 0x00000001437A1D30
+void* _bcObjectPoolLowerBound(void*, void*, void*);   // 0x00000001437A1D50
 // iblis: differs the types here are placeholders, and the code is the same
 
+namespace _bcObjectPoolBase { void* _FreeInBlock(Object_14379F8C0_1* pArg1, void* address); }
+
 // 0x000000014379F3F0
-void* sub_000000014379F3F0(Object_14379F8C0_1* pArg1, void* address)
+void* _bcObjectPoolBase::_FreeInBlock(Object_14379F8C0_1* pArg1, void* address)
 {
     Object_1437A1C00* block = nullptr;
     Object_14379F3F0* pLocal2 = (Object_14379F3F0*)(&pArg1->n38);
@@ -54,27 +64,27 @@ void* sub_000000014379F3F0(Object_14379F8C0_1* pArg1, void* address)
     for (Object_14379F3F0* pLocal4 = pLocal2 + 8; pLocal3 != pLocal4; ++pLocal3)
     {
         Object_14379F3F0* allocation = pLocal3;
-        if (allocation->p00 && sub_00000001437A1CD0(allocation->p00, pArg1->n08 * pArg1->n0C, address))
+        if (allocation->p00 && _bcObjectPoolAllocationContains(allocation->p00, pArg1->n08 * pArg1->n0C, address))
         {
-            block = (Object_1437A1C00*)sub_00000001437A1D30(allocation->p00, pArg1->n08 * pArg1->n0C);
-            if (block->n20 == sub_00000001437A1C00(block) - 1)
+            block = (Object_1437A1C00*)_bcObjectPoolAllocationToBlock(allocation->p00, pArg1->n08 * pArg1->n0C);
+            if (block->n20 == _bcObjectPoolBlock::Capacity(block) - 1)
                 allocation->p00 = nullptr;
         }
     }
     if (!block)
     {
-        void** it = (void**)sub_00000001437A1D50(pArg1->p78, &pArg1->p78[(unsigned long long)pArg1->n80], address);
-        if (it == &pArg1->p78[(unsigned long long)pArg1->n80] || !sub_00000001437A1CD0(*it, pArg1->n08 * pArg1->n0C, address))
+        void** it = (void**)_bcObjectPoolLowerBound(pArg1->p78, &pArg1->p78[(unsigned long long)pArg1->n80], address);
+        if (it == &pArg1->p78[(unsigned long long)pArg1->n80] || !_bcObjectPoolAllocationContains(*it, pArg1->n08 * pArg1->n0C, address))
             --it;
-        block = (Object_1437A1C00*)sub_00000001437A1D30(*it, pArg1->n08 * pArg1->n0C);
+        block = (Object_1437A1C00*)_bcObjectPoolAllocationToBlock(*it, pArg1->n08 * pArg1->n0C);
     }
-    sub_00000001437A1C20(block, address);
-    if (!sub_00000001437A1C80(block))
+    _bcObjectPoolBlock::Free(block, address);
+    if (!_bcObjectPoolBlock::IsEmpty(block))
         return block;
     sub_00000001437A0130(&block->n00);
-    sub_00000001437A0220(&pArg1->n28, &block->n00);
+    _bcObjectPoolBlockListPushFront(&pArg1->n28, &block->n00);
     ++pArg1->n90;
     if (pArg1->n90 > pArg1->n94)
-        sub_000000014379F8C0(pArg1);
+        _bcObjectPoolBase::_MergeAndCompact(pArg1);
     return nullptr;
 }

@@ -12,7 +12,7 @@ extern "C" __declspec(dllimport) void SetHandleInformation(void*, int, int);
 extern "C" __declspec(dllimport) int SetNamedPipeHandleState(void*, void*, int, int);
 
 // 0x0000000143793F10
-unsigned char sub_0000000143793F10(void** readPipe, void** writePipe, int dupId, void** target, unsigned char nonBlocking)
+unsigned char CreateSpawnPipe(void** readPipe, void** writePipe, int dupId, void** target, unsigned char nonBlocking)
 {
     Object_143793F10 pipeHandles;
     if (!CreatePipe(&pipeHandles.ap00[0], &pipeHandles.ap00[1], 0, 0))

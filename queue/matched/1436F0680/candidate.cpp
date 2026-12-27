@@ -5,8 +5,10 @@ void* sub_00000001436FF670(void*);   // 0x00000001436FF670
 void* sub_00000001436FF850(void*);   // 0x00000001436FF850
 extern "C" __declspec(dllimport) void DestroyCursor(void*);
 
+namespace OsCursor { void Destroy(void* pArg1); }
+
 // 0x00000001436F0680
-void sub_00000001436F0680(void* pArg1)
+void OsCursor::Destroy(void* pArg1)
 {
     void* cursor = pArg1;
     void* pLocal2 = cursor;

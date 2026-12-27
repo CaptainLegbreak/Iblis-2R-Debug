@@ -12,8 +12,10 @@ void sub_0000000143749530(void*, void*, void*);   // 0x0000000143749530
 bool sub_0000000143749690(unsigned short);   // 0x0000000143749690
 bool utf32_is_valid(unsigned int);   // 0x0000000143749710
 
+namespace stdext { void* to_utf16(void* pArg1, unsigned int in, Object_143748270* state); }
+
 // 0x0000000143748270
-void* sub_0000000143748270(void* pArg1, unsigned int in, Object_143748270* state)
+void* stdext::to_utf16(void* pArg1, unsigned int in, Object_143748270* state)
 {
     if (!(state->n00 >> 24 & 3))
     {

@@ -15,7 +15,7 @@ void* sub_0000000143700EB0(void*);   // 0x0000000143700EB0
 void sub_0000000143701250();   // 0x0000000143701250
 
 // 0x00000001437001F0
-void* sub_00000001437001F0(Object_1437001F0_1* pArg1)
+void* OsMemoryGetTrackingStats(Object_1437001F0_1* pArg1)
 {
     sub_0000000143701250();
     Object_1437001F0 tLocal1 = {};

@@ -21,10 +21,10 @@ struct Object_1437063E0_2
 };
 
 extern void* g_000000014B085FC0;   // 0x000000014B085FC0
-long long sub_0000000143707940(void*);   // 0x0000000143707940
+long long FileTimeToMilliseconds(void*);   // 0x0000000143707940
 
 // 0x00000001437063E0
-void sub_00000001437063E0(Object_1437063E0_2* idleTime, Object_1437063E0* userTime, Object_1437063E0_1* systemTime)
+void OsGetSystemTimes(Object_1437063E0_2* idleTime, Object_1437063E0* userTime, Object_1437063E0_1* systemTime)
 {
     if (!g_000000014B085FC0)
     {
@@ -46,15 +46,15 @@ void sub_00000001437063E0(Object_1437063E0_2* idleTime, Object_1437063E0* userTi
     ((void (*)(void*, void*, void*))g_000000014B085FC0)(&ftIdle, &ftSystem, &ftUser);
     if (userTime)
     {
-        userTime->p00 = (void*)sub_0000000143707940(ftUser);
+        userTime->p00 = (void*)FileTimeToMilliseconds(ftUser);
     }
     if (systemTime)
     {
-        systemTime->p00 = (void*)sub_0000000143707940(ftSystem);
+        systemTime->p00 = (void*)FileTimeToMilliseconds(ftSystem);
     }
     if (idleTime)
     {
-        idleTime->p00 = (void*)sub_0000000143707940(ftIdle);
+        idleTime->p00 = (void*)FileTimeToMilliseconds(ftIdle);
     }
     return;
 L_37064C2:;

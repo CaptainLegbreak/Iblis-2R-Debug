@@ -80,7 +80,7 @@ struct Cursor_1436F0450
     Frames_1436FC1A0 t00;               // 0x00
     unsigned int n18;                   // 0x18
 };
-void* sub_00000001436F4160(void*, Point_140539230);   // 0x00000001436F4160
+void* MakeCursor(void*, Point_140539230);   // 0x00000001436F4160
 // iblis: differs its class is passed by value
 
 // 0x00000001436F0450
@@ -92,7 +92,7 @@ void* sub_00000001436F0450(void* imageArray, unsigned int numImages, void* pArg3
     for (; n < numImages; ++n)
     {
         void* image = &((Object_1436F0450_1*)imageArray)[n].n00;
-        void* cursor = sub_00000001436F4160(image, { (int)hotspot.f00, (int)hotspot.f04 });
+        void* cursor = MakeCursor(image, { (int)hotspot.f00, (int)hotspot.f04 });
         if (cursor)
         {
             sub_00000001436FF9D0(&cursorImages, &cursor);

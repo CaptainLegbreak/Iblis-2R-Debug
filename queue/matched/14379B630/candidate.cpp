@@ -25,7 +25,7 @@ float bcDeterminant44(void*);   // 0x000000014379B2B0
 // iblis: differs this caller does not show the class behind the pointer
 void* bcAdjoint(void*, void*);   // 0x000000014379C110
 // iblis: differs the types here are placeholders, and the code is the same
-void* sub_000000014379EB70(void*, float, void*);   // 0x000000014379EB70
+void* bcMul(void*, float, void*);   // 0x000000014379EB70
 // iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014379B630
@@ -37,7 +37,7 @@ void* bcInverse44(Object_14379B630_2* pArg1, void* m)
     tLocal2 = *(Object_14379B630*)bcAdjoint(&tLocal3, m);
     Object_14379B630_2 tLocal4;
     Object_14379B630_3 tLocal5;
-    tLocal4 = *(Object_14379B630_2*)sub_000000014379EB70(&tLocal5, 1.0f / det, &tLocal2);
+    tLocal4 = *(Object_14379B630_2*)bcMul(&tLocal5, 1.0f / det, &tLocal2);
     *pArg1 = tLocal4;
     return pArg1;
 }

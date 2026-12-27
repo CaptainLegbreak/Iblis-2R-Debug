@@ -12,7 +12,7 @@ struct Object_1437039D0
 extern Object_1437038B0 g_000000014B085EC0[];   // 0x000000014B085EC0
 
 // 0x00000001437039D0
-void sub_00000001437039D0(int moduleId)
+void OsClearModuleHandle(int moduleId)
 {
     unsigned int i = 0;
     for (; (unsigned long long)i < 8; ++i)

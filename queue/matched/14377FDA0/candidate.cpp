@@ -9,7 +9,7 @@ struct Object_14377FDA0
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x000000014377FDA0
-void* sub_000000014377FDA0(void* dst, unsigned long long len, void* src, void* n)
+void* _bcStrCopySpan(void* dst, unsigned long long len, void* src, void* n)
 {
     if (len > 0)
     {

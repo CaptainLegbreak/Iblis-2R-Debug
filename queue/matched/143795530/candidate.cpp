@@ -3,7 +3,7 @@
 extern "C" __declspec(dllimport) int TryEnterCriticalSection(void*);
 
 // 0x0000000143795530
-bool sub_0000000143795530(void* m)
+bool bcTryAcquireLock(void* m)
 {
     void* cs = m;
     return TryEnterCriticalSection(cs) != 0;

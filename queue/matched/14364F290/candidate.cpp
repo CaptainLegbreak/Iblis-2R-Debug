@@ -20,8 +20,10 @@ struct Object_14364F290_2
 };
 
 
+namespace tact { namespace container { void hashword2(Object_14364F290_2* k, unsigned long long length, Object_14364F290* pc, Object_14364F290_1* pb); } }
+
 // 0x000000014364F290
-void sub_000000014364F290(Object_14364F290_2* k, unsigned long long length, Object_14364F290* pc, Object_14364F290_1* pb)
+void tact::container::hashword2(Object_14364F290_2* k, unsigned long long length, Object_14364F290* pc, Object_14364F290_1* pb)
 {
     unsigned int c = 0xDEADBEEF + (unsigned int)(length << 2) + pc->n00;
     unsigned int b = c;

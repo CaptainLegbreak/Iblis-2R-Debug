@@ -3,7 +3,7 @@
 int SStrPrintf(char*, unsigned long long, char const*, ...);   // 0x00000001437DCF20
 
 // 0x0000000143704940
-int sub_0000000143704940(void* fileName, void* buffer, int size)
+int OsBuildFontFilePath(void* fileName, void* buffer, int size)
 {
     return SStrPrintf((char*)buffer, (unsigned long long)(unsigned int)size, (char const*)"%s\\%s", "Fonts", fileName);
 }

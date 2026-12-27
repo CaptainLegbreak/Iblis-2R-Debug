@@ -8,7 +8,7 @@ struct Object_14372ACF0
 };
 
 // 0x000000014372ACF0
-unsigned short sub_000000014372ACF0(Object_14372ACF0* edid)
+unsigned short edid_get_manufacturer_id(Object_14372ACF0* edid)
 {
     unsigned short manufacturer_id = (unsigned short)(edid->n08 << 8 | edid->n08 >> 8);
     return manufacturer_id;

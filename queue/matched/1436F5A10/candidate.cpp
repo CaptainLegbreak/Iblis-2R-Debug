@@ -24,13 +24,13 @@ int sub_00000001436F2860(void*);   // 0x00000001436F2860
 void sub_00000001436F2D40(void*);   // 0x00000001436F2D40
 void* sub_00000001436FE890(void*);   // 0x00000001436FE890
 // iblis: differs the result is used here
-void sub_00000001437D67D0(void*, int, void*, ...);   // 0x00000001437D67D0
+void SErrDisplayAppFatal(void*, int, void*, ...);   // 0x00000001437D67D0
 // iblis: differs its verified types are not declared in this unit
 extern "C" __declspec(dllimport) void GetPhysicalCursorPos(void*);
 extern "C" __declspec(dllimport) void TrackMouseEvent(void*);
 
 // 0x00000001436F5A10
-int sub_00000001436F5A10(void* window, void* pArg2)
+int OnMouseMove(void* window, void* pArg2)
 {
     if (!g_000000014B085C21)
     {
@@ -64,7 +64,7 @@ int sub_00000001436F5A10(void* window, void* pArg2)
     case 2:
         break;
     default:
-        sub_00000001437D67D0((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Os\\src\\W32\\Input.cpp", 0xB50, (void*)"Invalid case: %s=%u", "s_mouseMode", g_0000000149AE62F8);
+        SErrDisplayAppFatal((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Os\\src\\W32\\Input.cpp", 0xB50, (void*)"Invalid case: %s=%u", "s_mouseMode", g_0000000149AE62F8);
     }
     return 1;
 }

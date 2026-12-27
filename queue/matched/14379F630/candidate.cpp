@@ -24,19 +24,25 @@ struct Object_14379F750
     int n90;                                // 0x90
 };
 
-void* sub_000000014379F750(Object_14379F750*);   // 0x000000014379F750
-void sub_000000014379F8C0(void*);   // 0x000000014379F8C0
+namespace _bcObjectPoolBase {
+void* _NewBlock(Object_14379F750*);   // 0x000000014379F750
+}
+namespace _bcObjectPoolBase {
+void _MergeAndCompact(void*);   // 0x000000014379F8C0
 // iblis: differs the types here are placeholders, and the code is the same
+}
 void* sub_00000001437A01D0(void*);   // 0x00000001437A01D0
 
+namespace _bcObjectPoolBase { void* _GetEmptyBlock(Object_14379F750* pArg1); }
+
 // 0x000000014379F630
-void* sub_000000014379F630(Object_14379F750* pArg1)
+void* _bcObjectPoolBase::_GetEmptyBlock(Object_14379F750* pArg1)
 {
     Object_14379F630* block = (Object_14379F630*)sub_00000001437A01D0(&pArg1->n28);
     if (block)
         --pArg1->n90;
     else
-        block = (Object_14379F630*)sub_000000014379F750(pArg1);
+        block = (Object_14379F630*)_bcObjectPoolBase::_NewBlock(pArg1);
     if (!block->n24)
     {
         unsigned char found = 0;
@@ -54,7 +60,7 @@ void* sub_000000014379F630(Object_14379F750* pArg1)
         }
         if (!found)
         {
-            sub_000000014379F8C0(pArg1);
+            _bcObjectPoolBase::_MergeAndCompact(pArg1);
             pArg1->ap38[0] = block->p28;
         }
     }

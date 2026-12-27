@@ -101,21 +101,25 @@ void sub_00000001436FC2D0(void*);   // 0x00000001436FC2D0
 void sub_00000001436FC310(void*);   // 0x00000001436FC310
 void sub_00000001436FC3D0(void*);   // 0x00000001436FC3D0
 void* sub_00000001436FEB70(void*);   // 0x00000001436FEB70
-void* sub_00000001436FEB90(Object_1436FEB90_1*, Object_1436FEB90*);   // 0x00000001436FEB90
-int sub_00000001436FEBC0(Object_1436FEBC0*);   // 0x00000001436FEBC0
+namespace OsImage {
+void* Size(Object_1436FEB90_1*, Object_1436FEB90*);   // 0x00000001436FEB90
+}
+namespace OsImage {
+int Stride(Object_1436FEBC0*);   // 0x00000001436FEBC0
+}
 
 // 0x00000001436F4160
-void* sub_00000001436F4160(void* image, Object_1436F4160_4 hotspot)
+void* MakeCursor(void* image, Object_1436F4160_4 hotspot)
 {
     Object_1436F4160 info;
     info.nC8 = 40;
-    info.nCC = ((Object_1436F4160_1*)sub_00000001436FEB90((Object_1436FEB90_1*)image, (Object_1436FEB90*)(&info.nB0)))->n00;
-    info.nD0 = ((Object_1436F4160_1*)sub_00000001436FEB90((Object_1436FEB90_1*)image, (Object_1436FEB90*)(&info.n20)))->n04;
+    info.nCC = ((Object_1436F4160_1*)OsImage::Size((Object_1436FEB90_1*)image, (Object_1436FEB90*)(&info.nB0)))->n00;
+    info.nD0 = ((Object_1436F4160_1*)OsImage::Size((Object_1436FEB90_1*)image, (Object_1436FEB90*)(&info.n20)))->n04;
     info.nD4 = 1;
     info.nD6 = 32;
     info.nD8 = 0;
-    int nLocal3 = sub_00000001436FEBC0((Object_1436FEBC0*)image);
-    info.nDC = nLocal3 * ((Object_1436F4160_1*)sub_00000001436FEB90((Object_1436FEB90_1*)image, (Object_1436FEB90*)(&info.n28)))->n04;
+    int nLocal3 = OsImage::Stride((Object_1436FEBC0*)image);
+    info.nDC = nLocal3 * ((Object_1436F4160_1*)OsImage::Size((Object_1436FEB90_1*)image, (Object_1436FEB90*)(&info.n28)))->n04;
     info.nE0 = 0;
     info.nE4 = 0;
     info.nE8 = 0;
@@ -125,13 +129,13 @@ void* sub_00000001436F4160(void* image, Object_1436F4160_4 hotspot)
     unsigned long long out;
     void* bitmap = CreateDIBSection(dc, &info.nC8, 0, &out, 0, 0);
     int y = 0;
-    for (; y < ((Object_1436F4160_1*)sub_00000001436FEB90((Object_1436FEB90_1*)image, (Object_1436FEB90*)(&info.n38)))->n04; ++y)
+    for (; y < ((Object_1436F4160_1*)OsImage::Size((Object_1436FEB90_1*)image, (Object_1436FEB90*)(&info.n38)))->n04; ++y)
     {
         void* pLocal8 = sub_00000001436FEB70(image);
-        int nLocal9 = ((Object_1436F4160_1*)sub_00000001436FEB90((Object_1436FEB90_1*)image, (Object_1436FEB90*)(&info.n40)))->n04 - 1 - y;
-        Object_1436F4160_3* in = (Object_1436F4160_3*)(&((char*)pLocal8)[(unsigned int)(nLocal9 * sub_00000001436FEBC0((Object_1436FEBC0*)image))]);
+        int nLocal9 = ((Object_1436F4160_1*)OsImage::Size((Object_1436FEB90_1*)image, (Object_1436FEB90*)(&info.n40)))->n04 - 1 - y;
+        Object_1436F4160_3* in = (Object_1436F4160_3*)(&((char*)pLocal8)[(unsigned int)(nLocal9 * OsImage::Stride((Object_1436FEBC0*)image))]);
         int x = 0;
-        for (; x < ((Object_1436F4160_1*)sub_00000001436FEB90((Object_1436FEB90_1*)image, (Object_1436FEB90*)(&info.n48)))->n00; ++x)
+        for (; x < ((Object_1436F4160_1*)OsImage::Size((Object_1436FEB90_1*)image, (Object_1436FEB90*)(&info.n48)))->n00; ++x)
         {
             ((Object_1436F4160_2*)out)->n00 = ((unsigned char*)in)[2];
             ++out;
@@ -145,15 +149,15 @@ void* sub_00000001436F4160(void* image, Object_1436F4160_4 hotspot)
         }
     }
     sub_00000001436FB380(&info.n90, sub_00000001436FB900(&info.n50, &bitmap));
-    int nLocal12 = ((Object_1436F4160_1*)sub_00000001436FEB90((Object_1436FEB90_1*)image, (Object_1436FEB90*)(&info.n58)))->n04;
-    int nLocal13 = ((Object_1436F4160_1*)sub_00000001436FEB90((Object_1436FEB90_1*)image, (Object_1436FEB90*)(&info.n60)))->n00;
+    int nLocal12 = ((Object_1436F4160_1*)OsImage::Size((Object_1436FEB90_1*)image, (Object_1436FEB90*)(&info.n58)))->n04;
+    int nLocal13 = ((Object_1436F4160_1*)OsImage::Size((Object_1436FEB90_1*)image, (Object_1436FEB90*)(&info.n60)))->n00;
     void* mask = CreateBitmap(nLocal13, nLocal12, 1, 1, 0);
     sub_00000001436FB2C0(&info.n80, sub_00000001436FB780(&info.n68, &mask));
     void* old = SelectObject(dc, mask);
     info.nB8 = 0;
     info.nBC = 0;
-    info.nC0 = ((Object_1436F4160_1*)sub_00000001436FEB90((Object_1436FEB90_1*)image, (Object_1436FEB90*)(&info.n70)))->n00;
-    info.nC4 = ((Object_1436F4160_1*)sub_00000001436FEB90((Object_1436FEB90_1*)image, (Object_1436FEB90*)(&info.n78)))->n04;
+    info.nC0 = ((Object_1436F4160_1*)OsImage::Size((Object_1436FEB90_1*)image, (Object_1436FEB90*)(&info.n70)))->n00;
+    info.nC4 = ((Object_1436F4160_1*)OsImage::Size((Object_1436FEB90_1*)image, (Object_1436FEB90*)(&info.n78)))->n04;
     void* brush = GetStockObject(4);
     FillRect(dc, &info.nB8, brush);
     SelectObject(dc, old);

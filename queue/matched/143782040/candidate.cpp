@@ -29,7 +29,7 @@ struct Object_143782040
 };
 
 void* sub_0000000143730870(void*);   // 0x0000000143730870
-void* sub_0000000143782120(void*);   // 0x0000000143782120
+void* bcWalkStack(void*);   // 0x0000000143782120
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143782820();   // 0x0000000143782820
 extern "C" __declspec(dllimport) void RtlCaptureContext(void*);
@@ -47,8 +47,8 @@ void* sub_0000000143782040(Object_143782040* pArg1)
     f.p08 = context.pA0;
     f.p18 = ((Object_143782040_2*)sub_0000000143782820())->p08;
     f.p20 = nullptr;
-    sub_0000000143782120(&f);
-    sub_0000000143782120(&f);
+    bcWalkStack(&f);
+    bcWalkStack(&f);
     *pArg1 = f;
     return pArg1;
 }

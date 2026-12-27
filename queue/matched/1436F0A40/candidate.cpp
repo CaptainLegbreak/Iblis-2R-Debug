@@ -8,7 +8,8 @@ struct Object_1436F0A40
     void* _unk0x08[1];
 };
 
-void sub_00000001436F27D0(void*);   // 0x00000001436F27D0
+void ISetCursorPos(void*);   // 0x00000001436F27D0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001436F0A40
 void sub_00000001436F0A40(void* pArg1)
@@ -16,5 +17,5 @@ void sub_00000001436F0A40(void* pArg1)
     Object_1436F0A40 tLocal1;
     tLocal1.n00 = (int)*(float*)&pArg1;
     tLocal1.n04 = (int)*(float*)((char*)&pArg1 + 4);
-    sub_00000001436F27D0(&tLocal1);
+    ISetCursorPos(&tLocal1);
 }

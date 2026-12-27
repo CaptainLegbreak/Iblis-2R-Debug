@@ -6,7 +6,7 @@ extern int g_000000014B085C2C;   // 0x000000014B085C2C
 extern "C" __declspec(dllimport) void SystemParametersInfoW(int, int, void*, int);
 
 // 0x00000001436F08E0
-void sub_00000001436F08E0()
+void OsInputRestoreDesktopMouseSpeed()
 {
     if (g_000000014B085C22 && g_000000014B085C2C != g_000000014B085C28)
     {

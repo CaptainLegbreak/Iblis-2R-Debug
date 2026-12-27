@@ -18,7 +18,7 @@ __m128 bcVecSet(float, float, float, float);   // 0x00000001408A7690
 extern "C" float tanf(float);
 
 // 0x000000014379B070
-void* sub_000000014379B070(void* pArg1, float fovy, float aspectRatio, float znear)
+void* bcMtx44_LH_InfReversedZPersp(void* pArg1, float fovy, float aspectRatio, float znear)
 {
     float fLocal1 = 1.0f / tanf(fovy * 0.5f);
     float w = fLocal1 / aspectRatio;

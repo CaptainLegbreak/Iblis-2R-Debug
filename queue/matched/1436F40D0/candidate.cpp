@@ -5,7 +5,7 @@ extern "C" __declspec(dllimport) void __stdcall CallWindowProcW(void*, void*, in
 
 
 // 0x00000001436F40D0
-void sub_00000001436F40D0(void* hwndDlg, int uMsg, void* wParam, void* lParam)
+void ProgressDialogProc(void* hwndDlg, int uMsg, void* wParam, void* lParam)
 {
     void* baseproc = GetWindowLongPtrW(hwndDlg, 16);
     CallWindowProcW(baseproc, hwndDlg, uMsg, wParam, lParam);

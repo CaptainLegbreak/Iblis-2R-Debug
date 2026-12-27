@@ -91,7 +91,7 @@ void sub_000000014360BB40(void*);   // 0x000000014360BB40
 void* sub_000000014360C2A0(void*, void*);   // 0x000000014360C2A0
 void* sub_000000014360CF40(void*);   // 0x000000014360CF40
 void* sub_0000000143637690(void*, void*);   // 0x0000000143637690
-int sub_000000014365B9E0(int*);   // 0x000000014365B9E0
+int TranslateBcError(int*);   // 0x000000014365B9E0
 unsigned char sub_000000014365BA20(int);   // 0x000000014365BA20
 void* sub_000000014365BDE0(Object_14365BDE0*, Object_14365BDE0_1*, void*, void*);   // 0x000000014365BDE0
 bool sub_000000014365BF70(Object_14365BF70*, void*);   // 0x000000014365BF70
@@ -106,16 +106,17 @@ void* sub_000000014365C920(void*);   // 0x000000014365C920
 int sub_000000014365C950(void*);   // 0x000000014365C950
 void* sub_000000014365C970(Object_14365C970*);   // 0x000000014365C970
 void sub_000000014365C9D0(void**, Object_14365C9D0*);   // 0x000000014365C9D0
-void* sub_0000000143660DC0(void*);   // 0x0000000143660DC0
+void* Class_143503D20_0(void*);   // 0x0000000143660DC0
 void sub_0000000143660E30(void*);   // 0x0000000143660E30
 void* sub_0000000143660E50(Object_143660E50*, Object_143660E50_1*);   // 0x0000000143660E50
 bool sub_0000000143661140(void*, void*, void*, unsigned char);   // 0x0000000143661140
 // iblis: differs the object is seen here through a placeholder type of this unit
-void* sub_00000001437905E0(void*);   // 0x00000001437905E0
+void* Class_1434F20F0_0(void*);   // 0x00000001437905E0
 void sub_0000000143790650(void*);   // 0x0000000143790650
 void* sub_0000000143790670(Object_143790670*, Object_143790670_1*);   // 0x0000000143790670
 int sub_0000000143791140(Object_143791140*, void*, int, int);   // 0x0000000143791140
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014365B490
 void* sub_000000014365B490(Object_14365B490_2* pArg1, void* pArg2, void* pArg3, void* pArg4, int nArg5, E8 nArg6, void* pArg7, void* pArg8, Object_14365B490_1* pArg9)
@@ -143,9 +144,9 @@ void* sub_000000014365B490(Object_14365B490_2* pArg1, void* pArg2, void* pArg3, 
         sub_000000014365BF70((Object_14365BF70*)tLocal1.p10, &tLocal1.p08->n18);
     }
     void* pLocal2;
-    sub_00000001437905E0(&pLocal2);
+    Class_1434F20F0_0(&pLocal2);
     void* pLocal3;
-    sub_0000000143660DC0(&pLocal3);
+    Class_143503D20_0(&pLocal3);
     unsigned char nLocal4 = 1;
     switch (nArg6)
     {
@@ -164,7 +165,7 @@ void* sub_000000014365B490(Object_14365B490_2* pArg1, void* pArg2, void* pArg3, 
             Object_14365B490_5 tLocal7 = {};
             sub_00000001435FA980(&tLocal7, nLocal6);
             LogWrite("casc", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\casc\\1.4.28\\src\\archive_file_cache.cpp", 176, "Error opening container archive file '%s'. (reason: %s)", pArg4, &tLocal7);
-            pArg9->n00 = sub_000000014365B9E0(&nLocal6);
+            pArg9->n00 = TranslateBcError(&nLocal6);
             sub_000000014360C2A0(pArg2, 0);
             sub_0000000143660E30(&pLocal3);
             sub_0000000143790650(&pLocal2);

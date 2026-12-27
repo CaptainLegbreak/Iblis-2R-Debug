@@ -30,7 +30,7 @@ float sub_00000001436FEB30(void*);   // 0x00000001436FEB30
 float sub_00000001436FEBE0(Object_1436FEBE0*);   // 0x00000001436FEBE0
 
 // 0x0000000143727870
-void* sub_0000000143727870(void* pArg1, void* src, void* tgt)
+void* Constrain(void* pArg1, void* src, void* tgt)
 {
     float fLocal1;
     if (sub_00000001436FEBE0((Object_1436FEBE0*)src) < sub_00000001436FEBE0((Object_1436FEBE0*)tgt))

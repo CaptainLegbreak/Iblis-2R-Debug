@@ -32,7 +32,7 @@ struct Object_1437021B0
 };
 
 void sub_0000000143701F90(void*, void*);   // 0x0000000143701F90
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001437021B0
 void sub_00000001437021B0(void* pArg1, void* pArg2, int nArg3, int nArg4, unsigned char nArg5)
@@ -41,21 +41,21 @@ void sub_00000001437021B0(void* pArg1, void* pArg2, int nArg3, int nArg4, unsign
     {
 #line 326 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Os\\src\\Microsoft\\Time.cpp"
         D2_ASSERT_FAIL("fileTime");
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return;
     }
     if (!pArg2)
     {
 #line 327 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Os\\src\\Microsoft\\Time.cpp"
         D2_ASSERT_FAIL("buffer");
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return;
     }
     if (!nArg3)
     {
 #line 328 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Os\\src\\Microsoft\\Time.cpp"
         D2_ASSERT_FAIL("bufferSize");
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return;
     }
     Object_1437021B0 tLocal1;

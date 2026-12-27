@@ -16,7 +16,7 @@ struct Object_1437038B0
 };
 
 extern Object_1437038B0 g_000000014B085EC0[];   // 0x000000014B085EC0
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001437038B0
 bool sub_00000001437038B0(int nArg1, void* pArg2)
@@ -25,14 +25,14 @@ bool sub_00000001437038B0(int nArg1, void* pArg2)
     {
 #line 191 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Os\\src\\Microsoft\\Path.cpp"
         D2_ASSERT_FAIL("moduleId");
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return false;
     }
     if (!pArg2)
     {
 #line 192 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Os\\src\\Microsoft\\Path.cpp"
         D2_ASSERT_FAIL("moduleHandle");
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return false;
     }
     for (unsigned int i = 0; (unsigned long long)i < 8; ++i)

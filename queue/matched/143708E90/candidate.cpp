@@ -28,7 +28,7 @@ struct Object_143708E90_3
     void* _unk0x00[3];
 };
 
-void* sub_00000001436F0730();   // 0x00000001436F0730
+void* OsGetMainWindow();   // 0x00000001436F0730
 // iblis: differs the result is used here
 void sub_00000001436F0FF0(void*, int, void*, void*, void*, void*);   // 0x00000001436F0FF0
 void* sub_0000000143709A50(void*, void*);   // 0x0000000143709A50
@@ -43,7 +43,7 @@ bool sub_0000000143708E90(void* pArg1, char nArg2)
     void* pLocal1 = pArg1;
     if (((Object_143708E90*)sub_0000000143709A50(pLocal1, (void*)(long long)nArg2))->n00)
     {
-        sub_00000001436F0FF0(sub_00000001436F0730(), 42, &((Object_143708E90_1*)(long long)nArg2)->n00, 0, 0, 0);
+        sub_00000001436F0FF0(OsGetMainWindow(), 42, &((Object_143708E90_1*)(long long)nArg2)->n00, 0, 0, 0);
         Object_143708E90_2 tLocal3;
         tLocal3.n00 = 0;
         tLocal3.n04 = 9;

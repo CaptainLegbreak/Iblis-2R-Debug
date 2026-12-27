@@ -15,7 +15,7 @@ extern "C" __declspec(dllimport) int CallNextHookEx(void*, int, void*, void*);
 extern "C" __declspec(dllimport) unsigned short GetAsyncKeyState(int);
 
 // 0x00000001436F4620
-int sub_00000001436F4620(int nCode, void* wParam, Object_1436F4620* lParam)
+int OsLowLevelKeyboardProc(int nCode, void* wParam, Object_1436F4620* lParam)
 {
     Object_1436F4620* p = lParam;
     if (nCode == 0)

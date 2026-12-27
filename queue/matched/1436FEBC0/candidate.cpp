@@ -9,8 +9,10 @@ struct Object_1436FEBC0
     int n18;                                // 0x18
 };
 
+namespace OsImage { int Stride(Object_1436FEBC0* pArg1); }
+
 // 0x00000001436FEBC0
-int sub_00000001436FEBC0(Object_1436FEBC0* pArg1)
+int OsImage::Stride(Object_1436FEBC0* pArg1)
 {
     return pArg1->n10 * pArg1->n18;
 }

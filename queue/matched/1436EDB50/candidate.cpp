@@ -13,8 +13,10 @@ void* sub_0000000140340ED0(void*);   // 0x0000000140340ED0
 void* sub_00000001436F3590(void*);   // 0x00000001436F3590
 extern "C" __declspec(dllimport) int GetWindowLongW(void*, int);
 
+namespace OsWindow { bool HasTitleBar(void* pArg1); }
+
 // 0x00000001436EDB50
-bool sub_00000001436EDB50(void* pArg1)
+bool OsWindow::HasTitleBar(void* pArg1)
 {
     Object_1436EDB50* windowData = (Object_1436EDB50*)sub_00000001436F3590(pArg1);
     void* handle = sub_0000000140340ED0(pArg1);

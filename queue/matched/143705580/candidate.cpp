@@ -7,12 +7,13 @@ struct Object_143705580
 };
 
 extern int g_000000014B085F84;   // 0x000000014B085F84
-void sub_00000001437055F0(void*);   // 0x00000001437055F0
+void OsGetProcessorFeaturesEx(void*);   // 0x00000001437055F0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143705580
 int sub_0000000143705580()
 {
     Object_143705580 tLocal1;
-    sub_00000001437055F0(&tLocal1);
+    OsGetProcessorFeaturesEx(&tLocal1);
     return g_000000014B085F84;
 }

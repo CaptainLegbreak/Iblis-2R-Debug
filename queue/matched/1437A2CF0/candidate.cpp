@@ -28,11 +28,11 @@ struct Object_1437A2CF0_1
 
 int sub_000000014358B3A0(void*);   // 0x000000014358B3A0
 unsigned char sub_00000001437A2970(Object_1437A2970_2*);   // 0x00000001437A2970
-bool sub_00000001437A2AF0(void*, unsigned long long, Object_1437A2AF0_1*);   // 0x00000001437A2AF0
+bool _bcCpuFrequencyFromBrandString(void*, unsigned long long, Object_1437A2AF0_1*);   // 0x00000001437A2AF0
 int sub_00000001437A3B10(int);   // 0x00000001437A3B10
 
 // 0x00000001437A2CF0
-void sub_00000001437A2CF0(Object_1437A2CF0* info)
+void _bcSetCpuOsInfo(Object_1437A2CF0* info)
 {
     info->n1C = 0;
     void* ptrIsWow64Process2 = 0;
@@ -101,7 +101,7 @@ void sub_00000001437A2CF0(Object_1437A2CF0* info)
     info->n18 = sub_00000001437A3B10(info->n1C);
     if (!info->p10)
     {
-        sub_00000001437A2AF0(&info->n6B, (unsigned long long)(unsigned int)sub_000000014358B3A0(&info->n6B), (Object_1437A2AF0_1*)(&info->p10));
+        _bcCpuFrequencyFromBrandString(&info->n6B, (unsigned long long)(unsigned int)sub_000000014358B3A0(&info->n6B), (Object_1437A2AF0_1*)(&info->p10));
     }
     if (!info->p10)
     {

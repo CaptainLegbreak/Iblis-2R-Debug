@@ -3,7 +3,7 @@
 extern "C" __declspec(dllimport) void SleepConditionVariableSRW(void*, void*, int, int);
 
 // 0x00000001437968D0
-void sub_00000001437968D0(void* cond_, void* lock)
+void bcWaitForConditionVariable(void* cond_, void* lock)
 {
     void* cond = cond_;
     void* srw = lock;

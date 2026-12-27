@@ -29,7 +29,7 @@ void* sub_000000014372B330(void*);   // 0x000000014372B330
 void* sub_000000014372B340(void*, void*);   // 0x000000014372B340
 
 // 0x0000000143729C80
-void* sub_0000000143729C80(Object_143729C80_2* edid, void* name, long long size)
+void* edid_get_name(Object_143729C80_2* edid, void* name, long long size)
 {
     Object_143729C80 tLocal1 = {};
     unsigned char nLocal2 = tLocal1.n00;

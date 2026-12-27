@@ -12,8 +12,10 @@ struct Object_14373DB70
 
 void sub_000000014373D540(Object_14373D540*, void*);   // 0x000000014373D540
 
+namespace stdext { namespace seekable_buffered_output_stream { void attach(Object_14373DB70* pArg1, void* stream); } }
+
 // 0x000000014373DB70
-void sub_000000014373DB70(Object_14373DB70* pArg1, void* stream)
+void stdext::seekable_buffered_output_stream::attach(Object_14373DB70* pArg1, void* stream)
 {
     sub_000000014373D540((Object_14373D540*)pArg1, stream);
     pArg1->p38 = &dynamic_cast<stdext::seekable&>(*(stdext::output_stream*)stream);

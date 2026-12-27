@@ -12,8 +12,10 @@ struct Object_1436FEB90_1
     Object_1436FEB90 t10;                   // 0x10
 };
 
+namespace OsImage { void* Size(Object_1436FEB90_1* pArg1, Object_1436FEB90* pArg2); }
+
 // 0x00000001436FEB90
-void* sub_00000001436FEB90(Object_1436FEB90_1* pArg1, Object_1436FEB90* pArg2)
+void* OsImage::Size(Object_1436FEB90_1* pArg1, Object_1436FEB90* pArg2)
 {
     *pArg2 = pArg1->t10;
     return pArg2;

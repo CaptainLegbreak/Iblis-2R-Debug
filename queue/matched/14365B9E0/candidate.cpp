@@ -3,7 +3,7 @@
 void sub_000000014365C460(void*);   // 0x000000014365C460
 
 // 0x000000014365B9E0
-int sub_000000014365B9E0(int* result)
+int TranslateBcError(int* result)
 {
     if (*result == 2)
         return 2;

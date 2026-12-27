@@ -13,7 +13,7 @@ struct Object_1436F3000
     unsigned char n00;                      // 0x00
 };
 
-bool sub_00000001436F2F90(void*);   // 0x00000001436F2F90
+bool IsPotentialDuplicateDisplayMode(void*);   // 0x00000001436F2F90
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001436FAEB0(void*, void*);   // 0x00000001436FAEB0
 void sub_00000001436FB500(void*, void*, unsigned char);   // 0x00000001436FB500
@@ -28,7 +28,7 @@ void sub_00000001436FFE30(void*, void*);   // 0x00000001436FFE30
 void* sub_00000001436FFFA0(void*);   // 0x00000001436FFFA0
 
 // 0x00000001436F3000
-void sub_00000001436F3000(void* availableDisplayModes)
+void StripDuplicateDisplayModeList(void* availableDisplayModes)
 {
     if (sub_00000001436FF7F0(availableDisplayModes))
         return;
@@ -46,7 +46,7 @@ void sub_00000001436F3000(void* availableDisplayModes)
     {
         Object_1436F3000_1 mode;
         mode = *(Object_1436F3000_1*)sub_00000001436FC7D0(availableDisplayModes, (void*)i);
-        if (sub_00000001436F2F90(&mode))
+        if (IsPotentialDuplicateDisplayMode(&mode))
         {
             ++mode.n14;
             if (sub_00000001436FC610(&mode, sub_00000001436FC7D0(availableDisplayModes, (void*)(i + 1))))

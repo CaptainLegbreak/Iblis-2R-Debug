@@ -9,7 +9,7 @@ extern "C" __declspec(dllimport) void* GetModuleHandleW(void*);
 extern "C" __declspec(dllimport) void* GetProcAddress(void*, void*);
 
 // 0x0000000143706090
-void* sub_0000000143706090()
+void* OsGetSystemBootTime()
 {
     if (!g_000000014B085FB0)
     {

@@ -11,7 +11,7 @@ extern int g_000000014B085C24;   // 0x000000014B085C24
 int sub_00000001436F2DD0(int, void*, void*);   // 0x00000001436F2DD0
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001436F34F0(void*);   // 0x00000001436F34F0
-int sub_00000001436F47D0(void*, int, int, int);   // 0x00000001436F47D0
+int SendOsMouseEvent(void*, int, int, int);   // 0x00000001436F47D0
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001436FE890(void*);   // 0x00000001436FE890
 // iblis: differs the result is used here
@@ -31,7 +31,7 @@ unsigned char sub_00000001436F4960(void* window, int message, void* wparam, int*
         ReleaseCapture();
         windowData->nBF = 0;
     }
-    int value = sub_00000001436F47D0(window, message, button, 14);
+    int value = SendOsMouseEvent(window, message, button, 14);
     if (retVal)
         *retVal = value;
     return 1;

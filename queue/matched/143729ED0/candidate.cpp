@@ -8,7 +8,7 @@ struct Object_143729ED0
 };
 
 // 0x0000000143729ED0
-int sub_0000000143729ED0(Object_143729ED0* edid)
+int edid_get_signal_type(Object_143729ED0* edid)
 {
     return edid->n14 & 0x80 ? 1 : 0;
 }

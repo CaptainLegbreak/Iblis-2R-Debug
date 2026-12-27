@@ -31,7 +31,7 @@ struct Object_14378E3C0_4
 int sub_00000001404CC470(int);   // 0x00000001404CC470
 
 // 0x000000014378E3C0
-void sub_000000014378E3C0(Object_14378E3C0_2* dst, unsigned long long dstLen, Object_14378E3C0_3* path)
+void bcNormalizePath(Object_14378E3C0_2* dst, unsigned long long dstLen, Object_14378E3C0_3* path)
 {
     void* dstEnd = (char*)dst + dstLen + -1;
     unsigned long long p = (unsigned long long)path;

@@ -30,16 +30,16 @@ extern int g_000000014B085F7C;   // 0x000000014B085F7C
 extern int g_000000014B085F80;   // 0x000000014B085F80
 extern int g_000000014B085F84;   // 0x000000014B085F84
 extern int g_000000014B085F88;   // 0x000000014B085F88
-void sub_0000000143707040(void*);   // 0x0000000143707040
+void SetMaxCpuSpeed(void*);   // 0x0000000143707040
 // iblis: differs the object is seen here through a placeholder type of this unit
 int sub_0000000143707090();   // 0x0000000143707090
-int sub_00000001437070E0(void*);   // 0x00000001437070E0
+int IOsGetProcessorFeatures(void*);   // 0x00000001437070E0
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000143707420(Object_143707420_1*);   // 0x0000000143707420
 int sub_0000000143708C80(void*, void*, void*);   // 0x0000000143708C80
 
 // 0x00000001437055F0
-int sub_00000001437055F0(Object_1437055F0* vendorID)
+int OsGetProcessorFeaturesEx(Object_1437055F0* vendorID)
 {
     if (*(int*)g_000000014B085F70)
     {
@@ -53,7 +53,7 @@ int sub_00000001437055F0(Object_1437055F0* vendorID)
     g_000000014B085F84 = sub_0000000143707090();
     g_000000014B085F88 = 0;
     Object_1437055F0_1 featuresRec;
-    if (sub_00000001437070E0(&featuresRec))
+    if (IOsGetProcessorFeatures(&featuresRec))
     {
         if (featuresRec.n20 & 16)
         {
@@ -143,7 +143,7 @@ int sub_00000001437055F0(Object_1437055F0* vendorID)
         features |= 64;
     }
     sub_0000000143707420((Object_143707420_1*)(&featuresRec));
-    sub_0000000143707040(&featuresRec);
+    SetMaxCpuSpeed(&featuresRec);
     vendorID->n00 = g_000000014B085F74;
     return g_000000014B085F78;
 }

@@ -23,7 +23,7 @@ extern "C" void* memcpy(void*, const void*, unsigned long long);
 void* wcstombs(void*, void*, void*);   // 0x0000000143B01000
 
 // 0x0000000143714E60
-int sub_0000000143714E60()
+int OsGetCurrentLocale()
 {
     if (!g_000000014B0860F0)
     {

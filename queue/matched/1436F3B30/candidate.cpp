@@ -77,8 +77,10 @@ bool sub_00000001436F92D0(const Proc_1436FBDB0&, void*);   // 0x00000001436F92D0
 // iblis: differs the classes the calls show
 void* sub_00000001436FE890(void*);   // 0x00000001436FE890
 // iblis: differs the classes the calls show
-void sub_00000001436EEC40(void*, Area_1436ED5D0);   // 0x00000001436EEC40
+namespace OsWindow {
+void SetCursorBounds(void*, Area_1436ED5D0);   // 0x00000001436EEC40
 // iblis: differs the classes the calls show
+}
 
 // 0x00000001436F3B30
 void* sub_00000001436F3B30(Proc_1436FBDB0 proc, void* pParent)
@@ -99,6 +101,6 @@ void* sub_00000001436F3B30(Proc_1436FBDB0 proc, void* pParent)
     RegisterHotKey(window, -2, MOD_NOREPEAT, VK_SNAPSHOT);
     RegisterHotKey(window, -1, MOD_NOREPEAT | MOD_ALT, VK_SNAPSHOT);
     void* pHandle = sub_00000001436FE890(window);
-    sub_00000001436EEC40(pHandle, ((Handle_1436FE890*)pHandle)->sub_00000001436ED5D0());
+    OsWindow::SetCursorBounds(pHandle, ((Handle_1436FE890*)pHandle)->sub_00000001436ED5D0());
     return pHandle;
 }

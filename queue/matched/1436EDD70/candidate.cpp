@@ -35,7 +35,7 @@ struct Object_1436EDD70_3
 extern void* g_000000014B085BD8;   // 0x000000014B085BD8
 void* sub_0000000140340ED0(void*);   // 0x0000000140340ED0
 void* sub_00000001436F34F0(void*);   // 0x00000001436F34F0
-void sub_00000001436F3630(void*);   // 0x00000001436F3630
+void UpdateCursor(void*);   // 0x00000001436F3630
 void sub_00000001436F3FD0(void*, unsigned char);   // 0x00000001436F3FD0
 void* sub_00000001436FFF80(void*);   // 0x00000001436FFF80
 
@@ -70,6 +70,6 @@ void sub_00000001436EDD70(void* pArg1, Object_1436EDD70* cursor, unsigned int ti
     Object_1436EDD70_3 pos;
     if (GetCursorPos(&pos) && SendMessageW(handle, 132, 0, (unsigned long long)(unsigned int)((unsigned short)((long long)pos.n00 & 0xFFFF) | (unsigned short)((long long)pos.n04 & 0xFFFF) << 16)) == (void*)1)
     {
-        sub_00000001436F3630(pArg1);
+        UpdateCursor(pArg1);
     }
 }

@@ -3,7 +3,7 @@
 
 
 // 0x0000000143707940
-long long sub_0000000143707940(void* f)
+long long FileTimeToMilliseconds(void* f)
 {
     long long out = (unsigned long long)(unsigned int)(*(int*)&f);
     out |= (unsigned long long)(unsigned int)(*(int*)((char*)&f + 4)) << 32;

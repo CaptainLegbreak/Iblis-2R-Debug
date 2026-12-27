@@ -21,8 +21,10 @@ void* sub_0000000143728BF0(void*, int, void*);   // 0x0000000143728BF0
 void* sub_0000000143728DC0(void*, int, void*);   // 0x0000000143728DC0
 // iblis: differs the types here are placeholders, and the code is the same
 
+namespace OsHotkeySet { unsigned char SetHotkey(Object_143726470* pArg1, int modifiers, int key, int command, int flags); }
+
 // 0x0000000143726470
-unsigned char sub_0000000143726470(Object_143726470* pArg1, int modifiers, int key, int command, int flags)
+unsigned char OsHotkeySet::SetHotkey(Object_143726470* pArg1, int modifiers, int key, int command, int flags)
 {
     Object_143726470* pimpl = pArg1;
     int hash = sub_00000001437269A0(modifiers, key);

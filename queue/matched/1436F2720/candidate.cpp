@@ -20,7 +20,7 @@ struct Object_1436F2720_1
 void* sub_00000001436FC840(void*);   // 0x00000001436FC840
 
 // 0x00000001436F2720
-int sub_00000001436F2720(void* hdc, void* lprcClip, void* lpfnEnum, void* dwData)
+int InternalEnumDisplayMonitors(void* hdc, void* lprcClip, void* lpfnEnum, void* dwData)
 {
     Object_1436F2720_1 cb = {};
     int retries = 5;

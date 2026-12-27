@@ -3,7 +3,7 @@
 extern "C" __declspec(dllimport) unsigned short GetKeyState(int);
 
 // 0x00000001436F0CA0
-int sub_00000001436F0CA0(int button)
+int OsInputIsMouseButtonDown(int button)
 {
     switch (button)
     {

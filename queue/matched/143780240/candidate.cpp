@@ -7,7 +7,7 @@ struct Object_143780240
 };
 
 void sub_000000014377F020(unsigned char*, int);   // 0x000000014377F020
-void* sub_000000014377FDA0(void*, unsigned long long, void*, void*);   // 0x000000014377FDA0
+void* _bcStrCopySpan(void*, unsigned long long, void*, void*);   // 0x000000014377FDA0
 
 // 0x0000000143780240
 int sub_0000000143780240(void* dst, unsigned long long len, int f)
@@ -20,5 +20,5 @@ int sub_0000000143780240(void* dst, unsigned long long len, int f)
     }
     Object_143780240 buffer;
     sub_000000014377F020((unsigned char*)(&buffer), f);
-    return (int)(long long)sub_000000014377FDA0(dst, len, &buffer, (void*)8);
+    return (int)(long long)_bcStrCopySpan(dst, len, &buffer, (void*)8);
 }

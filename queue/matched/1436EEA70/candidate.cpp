@@ -49,8 +49,10 @@ float sub_00000001436FEAC0(void*);   // 0x00000001436FEAC0
 float sub_00000001436FEAF0(void*);   // 0x00000001436FEAF0
 float sub_00000001436FEB30(void*);   // 0x00000001436FEB30
 
+namespace OsWindow { void SetContentDesktopFrame(void* pArg1, void* frame); }
+
 // 0x00000001436EEA70
-void sub_00000001436EEA70(void* pArg1, void* frame)
+void OsWindow::SetContentDesktopFrame(void* pArg1, void* frame)
 {
     Object_1436EEA70 rect;
     rect.n00 = (int)sub_00000001436FEAF0(frame);

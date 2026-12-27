@@ -17,7 +17,7 @@ unsigned long long SStrLen(char const*);   // 0x00000001403B7930
 void* sub_00000001405E4700(void*, int);   // 0x00000001405E4700
 
 // 0x00000001437035F0
-void* sub_00000001437035F0(Object_1437035F0* path)
+void* OsPathGetRootChars(Object_1437035F0* path)
 {
     void* length = (void*)SStrLen((char const*)path);
     if (length < (void*)2)

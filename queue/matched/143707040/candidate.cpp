@@ -9,13 +9,13 @@ struct Object_143707040
 
 extern void* s_MaxCpuSpeed;   // 0x000000014B085F90
 long long sub_00000001437015A0();   // 0x00000001437015A0
-int sub_0000000143706C50(void*);   // 0x0000000143706C50
+int CheckProcessorBrandString(void*);   // 0x0000000143706C50
 int sub_0000000143707000();   // 0x0000000143707000
 
 // 0x0000000143707040
-void sub_0000000143707040(Object_143707040* features)
+void SetMaxCpuSpeed(Object_143707040* features)
 {
-    if (sub_0000000143706C50(&features->n40))
+    if (CheckProcessorBrandString(&features->n40))
         return;
     if (sub_0000000143707000())
         return;

@@ -17,7 +17,7 @@ void* sub_00000001436FE890(void*);   // 0x00000001436FE890
 extern "C" __declspec(dllimport) void SystemParametersInfoW(int, int, void*, int);
 
 // 0x00000001436F4A30
-void sub_00000001436F4A30(void* window, unsigned char newState)
+void UpdateAppIsActive(void* window, unsigned char newState)
 {
     if (g_000000014B085C20 == newState)
         return;

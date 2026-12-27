@@ -53,8 +53,8 @@ struct Object_1436EC520_5
     int n14;                            // 0x14
 };
 
-bool sub_00000001436F2F90(Object_1436F2F90*);   // 0x00000001436F2F90
-bool sub_00000001436F3240(void*, void*, Object_1436F3240_1*);   // 0x00000001436F3240
+bool IsPotentialDuplicateDisplayMode(Object_1436F2F90*);   // 0x00000001436F2F90
+bool EnumerateAvailableDisplayModes(void*, void*, Object_1436F3240_1*);   // 0x00000001436F3240
 void* sub_00000001436FB150(void*, void*, void*);   // 0x00000001436FB150
 void* sub_00000001436FEB50(void*);   // 0x00000001436FEB50
 void* sub_00000001436FF690(void*);   // 0x00000001436FF690
@@ -96,11 +96,11 @@ Ret_1436EC520 Owner_1436EC520::sub_00000001436EC520()
     }
     Ret_1436EC520 currentMode = { this, (int)devmode.nAC, (int)devmode.nB0, (int)devmode.nA8, (int)devmode.nB8 };
     Modes_1436EC520 availableDisplayModes;
-    if (!sub_00000001436F3240(this, &availableDisplayModes, 0))
+    if (!EnumerateAvailableDisplayModes(this, &availableDisplayModes, 0))
     {
         return {};
     }
-    if (sub_00000001436F2F90((Object_1436F2F90*)(&currentMode)))
+    if (IsPotentialDuplicateDisplayMode((Object_1436F2F90*)(&currentMode)))
     {
         Ret_1436EC520 dupMode = currentMode;
         ++dupMode.n14;

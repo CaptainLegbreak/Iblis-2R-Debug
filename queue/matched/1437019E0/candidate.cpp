@@ -13,7 +13,7 @@ struct Object_1437019E0
     char _unk0x00[0x10];
 };
 
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 extern "C" __declspec(dllimport) void GetSystemTime(void*);
 extern "C" __declspec(dllimport) void SystemTimeToFileTime(void*, void*);
 
@@ -24,7 +24,7 @@ void sub_00000001437019E0(void* pArg1)
     {
 #line 102 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Os\\src\\Microsoft\\Time.cpp"
         D2_ASSERT_FAIL("filetime");
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return;
     }
     Object_1437019E0 tLocal1;

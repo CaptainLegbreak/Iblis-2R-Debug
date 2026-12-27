@@ -20,7 +20,7 @@ struct Object_143780CD0_1
     unsigned char n00;                  // 0x00
 };
 
-bool sub_0000000143780BC0(void*, void*);   // 0x0000000143780BC0
+bool _bcCallHandleError(void*, void*);   // 0x0000000143780BC0
 
 // 0x0000000143780CD0
 unsigned char sub_0000000143780CD0(void* title, void* message, void* details, void* file, int line, Object_143780CD0_1* ignoreAlways)
@@ -34,7 +34,7 @@ unsigned char sub_0000000143780CD0(void* title, void* message, void* details, vo
     record.p20 = message;
     record.n28 = 0;
     void* pLocal2 = details;
-    unsigned char result = (unsigned char)sub_0000000143780BC0(&record, &pLocal2);
+    unsigned char result = (unsigned char)_bcCallHandleError(&record, &pLocal2);
     if (ignoreAlways)
     {
         ignoreAlways->n00 = record.n0C;

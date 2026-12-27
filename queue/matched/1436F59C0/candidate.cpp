@@ -13,7 +13,7 @@ void* sub_00000001436FE890(void*);   // 0x00000001436FE890
 // iblis: differs the result is used here
 
 // 0x00000001436F59C0
-bool sub_00000001436F59C0(void* window)
+bool OnCaptureChanged(void* window)
 {
     if (((Object_1436F59C0*)sub_00000001436F34F0(sub_00000001436FE890(window)))->nBF)
     {

@@ -11,8 +11,10 @@ struct Object_14377EC80
 void* bcStrCopy(void*, void*, void*);   // 0x0000000143776A30
 // iblis: differs the function keeps parameters of other sizes
 
+namespace bcDebugArgs { void Append(Object_14377EC80* pArg1, void* str); }
+
 // 0x000000014377EC80
-void sub_000000014377EC80(Object_14377EC80* pArg1, void* str)
+void bcDebugArgs::Append(Object_14377EC80* pArg1, void* str)
 {
     if (pArg1->n10 < pArg1->n08)
     {

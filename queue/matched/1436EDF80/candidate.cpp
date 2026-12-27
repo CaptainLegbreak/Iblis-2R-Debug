@@ -16,8 +16,10 @@ extern "C" __declspec(dllimport) int GetWindowTextLengthW(void*);
 extern "C" __declspec(dllimport) void GetWindowTextW(void*, void*, int);
 extern "C" __declspec(dllimport) int WideCharToMultiByte(int, int, void*, int, void*, int, void*, void*);
 
+namespace OsWindow { void* GetTitle(void* pArg1, void* buffer, void* size); }
+
 // 0x00000001436EDF80
-void* sub_00000001436EDF80(void* pArg1, void* buffer, void* size)
+void* OsWindow::GetTitle(void* pArg1, void* buffer, void* size)
 {
     void* handle = sub_0000000140340ED0(pArg1);
     int length = GetWindowTextLengthW(handle);

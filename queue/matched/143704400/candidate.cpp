@@ -6,7 +6,7 @@ void* sub_0000000143704370(void*);   // 0x0000000143704370
 int SStrPrintf(char*, unsigned long long, char const*, ...);   // 0x00000001437DCF20
 
 // 0x0000000143704400
-int sub_0000000143704400(long long destPath, long long destPathLength, long long sourcePath, char* newExtension)
+int OsPathReplaceExtension(long long destPath, long long destPathLength, long long sourcePath, char* newExtension)
 {
     long long oldExtension = (long long)sub_0000000143704370((void*)sourcePath);
     long long pathLengthWithoutExtension = oldExtension - sourcePath;

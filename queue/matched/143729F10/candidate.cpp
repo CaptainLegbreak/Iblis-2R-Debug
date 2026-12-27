@@ -24,7 +24,7 @@ struct Object_143729F10
 };
 
 // 0x0000000143729F10
-unsigned char sub_0000000143729F10(Object_143729F10* edid, int* width, int* height)
+unsigned char edid_get_image_size_mm(Object_143729F10* edid, int* width, int* height)
 {
     if (edid->at36[0].n00 || edid->at36[0].n02 || edid->at36[0].n04)
     {

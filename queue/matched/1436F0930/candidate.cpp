@@ -7,7 +7,7 @@ struct Object_140539230;
 
 extern ClassMap* g_000000014B085C30;   // 0x000000014B085C30
 void* sub_0000000140539230(Object_140539230*, int, int);   // 0x0000000140539230
-void sub_00000001436F2820(void*, void**);   // 0x00000001436F2820
+void SaveMouse(void*, void**);   // 0x00000001436F2820
 
 // 0x00000001436F0930
 void* sub_00000001436F0930(void* pArg1)
@@ -16,7 +16,7 @@ void* sub_00000001436F0930(void* pArg1)
     int pt;
     GetCursorPos(&pt);
     ScreenToClient(hWnd, &pt);
-    sub_00000001436F2820(hWnd, (void**)(&pt));
+    SaveMouse(hWnd, (void**)(&pt));
     int nLocal3;
     sub_0000000140539230((Object_140539230*)pArg1, pt, nLocal3);
     return pArg1;

@@ -20,8 +20,10 @@ void* sub_00000001436F3590(void*);   // 0x00000001436F3590
 void* sub_00000001436FB9A0(void*, void*, void*);   // 0x00000001436FB9A0
 // iblis: differs the types here are placeholders, and the code is the same
 
+namespace OsWindow { void* CursorBounds(void* pArg1, void* pArg2); }
+
 // 0x00000001436ED720
-void* sub_00000001436ED720(void* pArg1, void* pArg2)
+void* OsWindow::CursorBounds(void* pArg1, void* pArg2)
 {
     Object_1436ED720* windowData = (Object_1436ED720*)sub_00000001436F3590(pArg1);
     void* pLocal2;

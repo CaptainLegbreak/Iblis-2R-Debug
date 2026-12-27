@@ -106,7 +106,7 @@ void* sub_0000000140940CE0(void*, void*, void*);   // 0x0000000140940CE0
 int bcWin32Result(int);   // 0x00000001432C7A90
 int sub_0000000143798350(void*);   // 0x0000000143798350
 int bcInternalResult(int);   // 0x00000001437C57A0
-unsigned char sub_00000001437D3140(void*, void*);   // 0x00000001437D3140
+unsigned char bcGetSecureRandomBytes(void*, void*);   // 0x00000001437D3140
 
 // 0x0000000143797070
 int sub_0000000143797070(void* pArg1, unsigned long long nArg2, void* pArg3, void* pArg4)
@@ -199,7 +199,7 @@ int sub_0000000143797070(void* pArg1, unsigned long long nArg2, void* pArg3, voi
     do
     {
         unsigned long long nLocal15 = 0;
-        if (!sub_00000001437D3140(&nLocal15, (void*)8))
+        if (!bcGetSecureRandomBytes(&nLocal15, (void*)8))
         {
             int nLocal2 = bcInternalResult(3);
             return nLocal2;

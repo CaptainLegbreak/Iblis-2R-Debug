@@ -8,7 +8,7 @@ extern "C" __declspec(dllimport) void* GetModuleHandleW(void*);
 extern "C" __declspec(dllimport) void* GetProcAddress(void*, void*);
 
 // 0x0000000143782570
-int sub_0000000143782570(void* pArg1, int b, void* pArg3, int d, void* e)
+int _NtQueryInformationThreadInitialize(void* pArg1, int b, void* pArg3, int d, void* e)
 {
     Fn_143782570 function = (Fn_143782570)GetProcAddress(GetModuleHandleW((void*)L"ntdll.dll"), (void*)"NtQueryInformationThread");
     if (!function)
