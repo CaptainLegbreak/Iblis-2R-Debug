@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436F4620",
+ "target": "OsLowLevelKeyboardProc",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436F4620"
+ ],
+ "imports": {},
+ "source_sha256": "990871c2be1955fc005c86c1d5c8bb725516b24c492032417c35c8fb7ac3876b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:58:24",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

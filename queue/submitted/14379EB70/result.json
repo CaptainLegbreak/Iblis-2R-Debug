@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014379EB70",
+ "target": "bcMul",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014379EB70"
+ ],
+ "imports": {},
+ "source_sha256": "9ab5aa3601015155c1a90ebff327556014c0257f8bae0fcd96772c2a57268b3d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 20:58:40",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436F2F90",
+ "target": "IsPotentialDuplicateDisplayMode",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436F2F90"
+ ],
+ "imports": {},
+ "source_sha256": "2ffc3bfa21547c673dfd8a0d8b4df827bc31b34730634a4b7eb175da4211e803",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:58:24",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

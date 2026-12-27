@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437A2CF0",
+ "target": "_bcSetCpuOsInfo",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437A2CF0"
+ ],
+ "imports": {},
+ "source_sha256": "5eb3ea978e0e978d8342f3f73150c5a7ab1fffd2224959b4a424059c6be42fcb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 20:58:43",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

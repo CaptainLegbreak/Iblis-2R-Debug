@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014351D580",
+ "target": "MD5Init",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014351D580"
+ ],
+ "imports": {},
+ "source_sha256": "cc62d8649f08b14998b93f1d3f6f2c2fb2181f7d375abcb3cc6723f0ec3c8968",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:58:20",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

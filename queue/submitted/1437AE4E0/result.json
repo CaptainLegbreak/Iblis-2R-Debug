@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437AE4E0",
+ "target": "bcStopFileWatcher",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437AE4E0"
+ ],
+ "imports": {},
+ "source_sha256": "c0e29ff18eaeecaa49c4aa1c21bc2ec5861ec2dde5de29fe8ad21cead787c3b6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:58:43",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

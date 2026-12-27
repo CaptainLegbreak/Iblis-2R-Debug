@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014379B2B0",
+ "target": "bcDeterminant44",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014379B2B0"
+ ],
+ "imports": {},
+ "source_sha256": "98a5a04b96856d50e2101243dfe0d729f811702bd900a9fa812f01a6bf4eb995",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:58:39",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437E76D0",
+ "target": "LogComputerInfoHeader",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437E76D0"
+ ],
+ "imports": {},
+ "source_sha256": "430e624e221a24e3ff3d003ca2424cfbc483ac8e157f43d85a53da8d3b240cc0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 20:58:51",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

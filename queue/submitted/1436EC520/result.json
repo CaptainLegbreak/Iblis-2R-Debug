@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436EC520",
+ "target": "Owner_1436EC520::sub_00000001436EC520",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436EC520"
+ ],
+ "imports": {},
+ "source_sha256": "152807025de63cc6d60224c24f39e15817d1f55210525ca219a4ff62bb9f9571",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:58:22",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

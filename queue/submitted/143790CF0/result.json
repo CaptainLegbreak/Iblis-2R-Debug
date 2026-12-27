@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143790CF0",
+ "target": "bcGetFileAttributes",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143790CF0"
+ ],
+ "imports": {},
+ "source_sha256": "58950ad2c0412a4003ffef60bda6d8de5122e89b1371a9af4fd40848619deaba",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:58:35",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

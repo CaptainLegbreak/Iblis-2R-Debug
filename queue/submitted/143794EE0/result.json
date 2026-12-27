@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143794EE0",
+ "target": "_bcGetSystemTimePreciseAsFileTimeInitial",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143794EE0"
+ ],
+ "imports": {},
+ "source_sha256": "843edaedf4669e0e44bb80b580dc69920dc45cda328c488140b5111bc313f853",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 20:58:36",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143701BD0",
+ "target": "OsGetUTCTime",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143701BD0"
+ ],
+ "imports": {},
+ "source_sha256": "61f04976224f50f058a69a2d33c7e56e6421ea3372763ef8289d0b47d165610d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:58:26",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

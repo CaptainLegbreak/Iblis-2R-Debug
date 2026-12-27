@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001439EAF10",
+ "target": "tact_LZ4_setStreamDecode",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001439EAF10"
+ ],
+ "imports": {},
+ "source_sha256": "3130c7203b750254cead09be6ddd97c783626ba19dcacf741dc4ac67e0cbb53b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:58:56",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

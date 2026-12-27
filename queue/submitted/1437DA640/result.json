@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437DA640",
+ "target": "LogThreads",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437DA640",
+  "0x00000001437DC200"
+ ],
+ "imports": {},
+ "source_sha256": "b304a0dccaa7279f84b805852dc0604b95536e560d342c25680860a960485662",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:58:51",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

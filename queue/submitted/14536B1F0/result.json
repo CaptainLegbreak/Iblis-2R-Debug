@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014536B1F0",
+ "target": "OsVersionToStringWindows",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014536B1F0"
+ ],
+ "imports": {},
+ "source_sha256": "4acc1fe165d4f87ecad9f5f4af79b1e72016e15568dce5bc1c4460da443e5106",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:58:59",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

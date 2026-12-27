@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436EEA70",
+ "target": "OsWindow::SetContentDesktopFrame",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436EEA70"
+ ],
+ "imports": {},
+ "source_sha256": "9c44db8299adfe6030862c372f0049f062d1dd56181abd44de315e1575f99ce0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:58:23",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

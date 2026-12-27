@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001439EADF0",
+ "target": "tact_LZ4_saveDict",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001439EADF0"
+ ],
+ "imports": {},
+ "source_sha256": "04bb9a9f875d40c208345c3c5513716688ed7c1f40d87f7fa8c61bfdf69f5f34",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:58:56",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

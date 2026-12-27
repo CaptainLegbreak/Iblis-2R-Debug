@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437C6A80",
+ "target": "bcString::_GrowToSize",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437C6A80",
+  "0x00000001437C7280"
+ ],
+ "imports": {},
+ "source_sha256": "d18d3513d72e8961c1668b36e6a5e6f7540161b789eb5e93016ade07e519ce82",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 20:58:48",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

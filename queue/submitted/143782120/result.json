@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143782120",
+ "target": "bcWalkStack",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143782120"
+ ],
+ "imports": {},
+ "source_sha256": "82f5c9268c391fd68a0f4f3992a8f70022d7f6969a3f76bc23eeae78810498c7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:58:33",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

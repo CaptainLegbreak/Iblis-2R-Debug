@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014379F840",
+ "target": "_bcObjectPoolBase::_DeleteBlock",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014379F840"
+ ],
+ "imports": {},
+ "source_sha256": "0f687fee3006180015dc79bf9e09f4f259605bd503aedf2ba42adb3a5982cbab",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 20:58:41",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}
