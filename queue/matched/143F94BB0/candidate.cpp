@@ -145,6 +145,7 @@ float sub_000000014069E330(Object_14069E330*);   // 0x000000014069E330
 int sub_000000014069E540(void*);   // 0x000000014069E540
 int sub_00000001406BBDB0(void*);   // 0x00000001406BBDB0
 bool sub_0000000140740770(void*, void*, unsigned char);   // 0x0000000140740770
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001407541F0(void*, void*);   // 0x00000001407541F0
 int sub_0000000140847840(void*);   // 0x0000000140847840
 bool sub_00000001408C2D00(Object_1408C2D00*);   // 0x00000001408C2D00
@@ -164,7 +165,7 @@ void sub_00000001415B0BC0(Object_1415B0BC0*, int);   // 0x00000001415B0BC0
 void sub_00000001415B0C20(Object_1415B0C20*, int);   // 0x00000001415B0C20
 void sub_00000001415B7850(Object_1415B7850*, int);   // 0x00000001415B7850
 int sub_0000000142A47E70(Object_142A47E70*);   // 0x0000000142A47E70
-Object_143F94BB0_6 sub_0000000143798610(unsigned long long, int);   // 0x0000000143798610
+Object_143F94BB0_6 bcToDateTime(unsigned long long, int);   // 0x0000000143798610
 // iblis: differs it hands back a struct
 bool sub_0000000143C5C640();   // 0x0000000143C5C640
 // iblis: differs the result is used here
@@ -285,7 +286,7 @@ void sub_0000000143F94BB0(Object_143F94BB0* pArg1)
         {
             void* pLocal31 = bcFromSeconds(pLocal30);
             void* pLocal32 = pLocal31;
-            Object_143F94BB0_6 tLocal33 = sub_0000000143798610((unsigned long long)pLocal32, 0);
+            Object_143F94BB0_6 tLocal33 = bcToDateTime((unsigned long long)pLocal32, 0);
             int nLocal34 = tLocal33.n10;
             int nLocal35 = tLocal33.n14 + 1;
             int nLocal36 = tLocal33.n18 + 0x76C;

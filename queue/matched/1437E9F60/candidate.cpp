@@ -26,8 +26,8 @@ struct Object_1437E9F60_3
     int _unk0x04;
 };
 
-void sub_00000001437E89D0(int, void*, void*, void*, int);   // 0x00000001437E89D0
-int sub_00000001437E9C60(void*, void*, void*, void*, void*, void*, void*, long long, void*);   // 0x00000001437E9C60
+void sLogVerboseMessage(int, void*, void*, void*, int);   // 0x00000001437E89D0
+int sDbgHelpGetStackFrameInfo(void*, void*, void*, void*, void*, void*, void*, long long, void*);   // 0x00000001437E9C60
 // iblis: differs the caller passes 8 bytes
 
 // one object in the frame
@@ -38,7 +38,7 @@ struct Group_1437E9F60_6
 };
 
 // 0x00000001437E9F60
-void sub_00000001437E9F60(int logOptions, void* logLineProc, void* logLineProcParam, Object_1437E9F60* stackFrame)
+void sLogDbgHelpStackFrame(int logOptions, void* logLineProc, void* logLineProcParam, Object_1437E9F60* stackFrame)
 {
     void* address = stackFrame->p00;
     Object_1437E9F60_3 symbolDisplacement;
@@ -46,18 +46,18 @@ void sub_00000001437E9F60(int logOptions, void* logLineProc, void* logLineProcPa
     int lineNumber;
     Group_1437E9F60_6 fileName;
 
-    int err = sub_00000001437E9C60(address, &moduleName, (void*)32, &fileName.tLocal4, (void*)256, &symbolDisplacement, fileName.aLocal6, 260, &lineNumber);
+    int err = sDbgHelpGetStackFrameInfo(address, &moduleName, (void*)32, &fileName.tLocal4, (void*)256, &symbolDisplacement, fileName.aLocal6, 260, &lineNumber);
     if (err & 1)
     {
-        sub_00000001437E89D0(logOptions, logLineProc, logLineProcParam, (void*)"**** SymGetModuleInfo() failed, error: %d", GetLastError());
+        sLogVerboseMessage(logOptions, logLineProc, logLineProcParam, (void*)"**** SymGetModuleInfo() failed, error: %d", GetLastError());
     }
     if (err & 2)
     {
-        sub_00000001437E89D0(logOptions, logLineProc, logLineProcParam, (void*)"**** SymGetLineFromAddr() failed, error: %d", GetLastError());
+        sLogVerboseMessage(logOptions, logLineProc, logLineProcParam, (void*)"**** SymGetLineFromAddr() failed, error: %d", GetLastError());
     }
     if (err & 4)
     {
-        sub_00000001437E89D0(logOptions, logLineProc, logLineProcParam, (void*)"**** SymGetSymFromAddr() failed, error: %d", GetLastError());
+        sLogVerboseMessage(logOptions, logLineProc, logLineProcParam, (void*)"**** SymGetSymFromAddr() failed, error: %d", GetLastError());
     }
     if (logOptions & 0x40000)
     {

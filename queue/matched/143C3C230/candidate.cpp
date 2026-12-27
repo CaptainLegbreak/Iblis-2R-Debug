@@ -28,8 +28,12 @@ struct CodedInputStream
     bool ExpectAtEnd();   // 0x0000000143BCD660
     void* _unk0x00[1];
 };
-int sub_0000000143BCDA40(int);   // 0x0000000143BCDA40
-int sub_0000000143BCDA50(int);   // 0x0000000143BCDA50
+namespace google { namespace protobuf { namespace internal { namespace WireFormatLite {
+int GetTagFieldNumber(int);   // 0x0000000143BCDA40
+} } } }
+namespace google { namespace protobuf { namespace internal { namespace WireFormatLite {
+int GetTagWireType(int);   // 0x0000000143BCDA50
+} } } }
 bool sub_0000000143BD3E60(void*, void*);   // 0x0000000143BD3E60
 bool sub_0000000143BD8410(void*, void*);   // 0x0000000143BD8410
 bool sub_0000000143BFD370(void*, void*);   // 0x0000000143BFD370
@@ -54,7 +58,7 @@ bool Blizzard::Telemetry::Fenway::Client::UISettings::MergePartialFromCodedStrea
         {
             goto L_3C3C416;
         }
-        switch (sub_0000000143BCDA40(nLocal2))
+        switch (google::protobuf::internal::WireFormatLite::GetTagFieldNumber(nLocal2))
         {
         case 1:
             if (nLocal2 == 8)
@@ -133,7 +137,7 @@ L_3C3C3CE:;
             break;
         default:
 L_3C3C416:;
-            if (!nLocal2 || sub_0000000143BCDA50(nLocal2) == 4)
+            if (!nLocal2 || google::protobuf::internal::WireFormatLite::GetTagWireType(nLocal2) == 4)
             {
                 goto L_3C3C45A;
             }

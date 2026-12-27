@@ -12,7 +12,7 @@ void* sub_00000001437054F0(void*, int);   // 0x00000001437054F0
 extern "C" void* memchr(const void*, int, unsigned long long);
 
 // 0x00000001437E9260
-void* sub_00000001437E9260(void* filename, unsigned long long maxLength)
+void* sGetFileNameFromPath(void* filename, unsigned long long maxLength)
 {
     if (!memchr(filename, 0, maxLength))
     {

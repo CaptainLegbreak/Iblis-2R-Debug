@@ -12,7 +12,7 @@ extern unsigned char g_000000014B089CA0;   // 0x000000014B089CA0
 double sub_00000001437E1190(double, int);   // 0x00000001437E1190
 
 // 0x00000001437DEB60
-void sub_00000001437DEB60()
+void CheckInitialized()
 {
     if (!g_000000014B089CA0)
     {

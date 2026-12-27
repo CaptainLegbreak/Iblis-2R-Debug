@@ -43,9 +43,10 @@ struct Object_1437E3990
     char _unk0x00[0x310];
 };
 
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 int SStrPrintf(char*, unsigned long long, char const*, ...);   // 0x00000001437DCF20
-void* sub_00000001437E40C0(void*, int, void*, int);   // 0x00000001437E40C0
+void* BuildFullKeyName(void*, int, void*, int);   // 0x00000001437E40C0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001437E5E00(void*, void*);   // 0x00000001437E5E00
 void* sub_00000001437E5FF0(void*, void*);   // 0x00000001437E5FF0
 void sub_00000001437E6460(void*);   // 0x00000001437E6460
@@ -90,11 +91,11 @@ unsigned char sub_00000001437E3990(char* pArg1, int nArg2, int nArg3, void* pArg
     }
     if (nLocal1 == 0)
     {
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return 0;
     }
     Object_1437E3990 tLocal2;
-    sub_00000001437E40C0(pArg1, nArg2, &tLocal2, 780);
+    BuildFullKeyName(pArg1, nArg2, &tLocal2, 780);
     Object_1437E3990_1 tLocal3;
     if (!MultiByteToWideChar(0xFDE9, 0, &tLocal2, -1, &tLocal3, 260))
         return 0;

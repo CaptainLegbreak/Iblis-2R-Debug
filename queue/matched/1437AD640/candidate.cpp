@@ -10,7 +10,7 @@ extern unsigned char g_000000014826FC10[];   // 0x000000014826FC10
 void* sub_00000001437ADCD0(void*);   // 0x00000001437ADCD0
 
 // 0x00000001437AD640
-bool sub_00000001437AD640(unsigned char* dst_, unsigned long long* dstSize, unsigned char* src_, Object_1437AD640* srcSize)
+bool bcDecodeBase64Url(unsigned char* dst_, unsigned long long* dstSize, unsigned char* src_, Object_1437AD640* srcSize)
 {
     unsigned char* src = src_;
     unsigned char* dst = dst_;

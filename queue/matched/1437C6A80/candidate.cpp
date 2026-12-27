@@ -53,28 +53,38 @@ struct Interface_1437C6A80_1
 };
 
 void* sub_0000000140547730(Object_140547730*, Object_140547730_1*);   // 0x0000000140547730
-void* sub_0000000143532A80(long long*);   // 0x0000000143532A80
-void* sub_0000000143533210(Object_143533210*);   // 0x0000000143533210
-bool sub_0000000143533330(long long*);   // 0x0000000143533330
-int sub_00000001435472B0(Object_1435472B0*);   // 0x00000001435472B0
+namespace bcString {
+void* Allocator(long long*);   // 0x0000000143532A80
+}
+namespace bcString {
+void* _AsDynamic(Object_143533210*);   // 0x0000000143533210
+}
+namespace bcString {
+bool _IsEmbedded(long long*);   // 0x0000000143533330
+}
+namespace bcString {
+int _EmbeddedStrLen(Object_1435472B0*);   // 0x00000001435472B0
+}
 void sub_00000001435488D0(Object_143533210*, unsigned int);   // 0x00000001435488D0
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
+namespace bcString { void _GrowToSize(Object_1437C6A80* pArg1, unsigned int newSize); }
+
 // 0x00000001437C6A80
-void sub_00000001437C6A80(Object_1437C6A80* pArg1, unsigned int newSize)
+void bcString::_GrowToSize(Object_1437C6A80* pArg1, unsigned int newSize)
 {
     void* data = 0;
     unsigned int size = 0;
     unsigned int capacity = 0;
-    if (sub_0000000143533330((long long*)pArg1))
+    if (bcString::_IsEmbedded((long long*)pArg1))
     {
         data = &pArg1->n08;
-        size = sub_00000001435472B0((Object_1435472B0*)pArg1);
+        size = bcString::_EmbeddedStrLen((Object_1435472B0*)pArg1);
         capacity = 23;
     }
     else
     {
-        Object_1437C6A80_1* pLocal4 = (Object_1437C6A80_1*)sub_0000000143533210((Object_143533210*)pArg1);
+        Object_1437C6A80_1* pLocal4 = (Object_1437C6A80_1*)bcString::_AsDynamic((Object_143533210*)pArg1);
         data = pLocal4->p00;
         size = pLocal4->n08;
         capacity = pLocal4->n0C;
@@ -87,17 +97,17 @@ void sub_00000001437C6A80(Object_1437C6A80* pArg1, unsigned int newSize)
     newSize = ((Object_1437C6A80_2*)sub_0000000140547730((Object_140547730*)(&newSize), (Object_140547730_1*)(&nLocal5)))->n00;
     int nLocal6 = 8;
     newSize = ((Object_1437C6A80_2*)sub_0000000140547730((Object_140547730*)(&nLocal6), (Object_140547730_1*)(&newSize)))->n00;
-    void* pLocal7 = sub_0000000143532A80((long long*)pArg1);
+    void* pLocal7 = bcString::Allocator((long long*)pArg1);
     void* mem = ((Interface_1437C6A80*)pLocal7)->vf1(TempA{ (void*)(unsigned long long)(newSize + 1) }, 16);
 #line 181 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\src\\string_buffer.cpp"
     D2_ASSERT_TEXT(mem, "mem != nullptr");
     memcpy(mem, data, (unsigned long long)size);
-    if (!sub_0000000143533330((long long*)pArg1))
+    if (!bcString::_IsEmbedded((long long*)pArg1))
     {
-        void* pLocal9 = sub_0000000143532A80((long long*)pArg1);
+        void* pLocal9 = bcString::Allocator((long long*)pArg1);
         ((Interface_1437C6A80_1*)pLocal9)->vf4(data);
     }
-    Object_1437C6A80_3* pLocal10 = (Object_1437C6A80_3*)sub_0000000143533210((Object_143533210*)pArg1);
+    Object_1437C6A80_3* pLocal10 = (Object_1437C6A80_3*)bcString::_AsDynamic((Object_143533210*)pArg1);
     pLocal10->n0C = newSize;
     pLocal10->p00 = mem;
     sub_00000001435488D0((Object_143533210*)pArg1, size);

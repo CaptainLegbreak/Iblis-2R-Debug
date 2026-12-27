@@ -15,8 +15,8 @@ struct Object_1437EDFC0_1
 
 extern int g_0000000148277310;   // 0x0000000148277310
 void* sub_00000001437042F0(void*);   // 0x00000001437042F0
-void sub_00000001437E99C0(long long, void*, int, int*, int*);   // 0x00000001437E99C0
-int sub_00000001437EB2E0(void*);   // 0x00000001437EB2E0
+void sGetLogicalAddress(long long, void*, int, int*, int*);   // 0x00000001437E99C0
+int sUnwindThreadStackTrace(void*);   // 0x00000001437EB2E0
 
 // 0x00000001437EDFC0
 void sub_00000001437EDFC0(Object_1437EDFC0_1* pArg1, void* context, unsigned int framesToSkip)
@@ -29,11 +29,11 @@ void sub_00000001437EDFC0(Object_1437EDFC0_1* pArg1, void* context, unsigned int
             int offset;
             Object_1437EDFC0 modulePath;
             int section;
-            sub_00000001437E99C0(*(long long*)((char*)context + (long long)g_0000000148277310), &modulePath, 260, &section, &offset);
+            sGetLogicalAddress(*(long long*)((char*)context + (long long)g_0000000148277310), &modulePath, 260, &section, &offset);
             void* moduleName = sub_00000001437042F0(&modulePath);
             ((void (*)(void*, void*, void*, void*))pArg1->p00)(pArg1->p08, (void*)"DBG-ADDR<%016llX>(\"%s\")", (void*)(*(long long*)((char*)context + (long long)g_0000000148277310)), moduleName);
         }
-        if (!sub_00000001437EB2E0(context))
+        if (!sUnwindThreadStackTrace(context))
         {
             break;
         }

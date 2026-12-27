@@ -11,8 +11,10 @@ void sub_0000000143BC71A0();   // 0x0000000143BC71A0
 void* sub_0000000143BC71E0(void*, void*, void*);   // 0x0000000143BC71E0
 void sub_0000000143BC7220(void*, void*);   // 0x0000000143BC7220
 
+namespace google { namespace protobuf { void GoogleOnceInitImpl(void* once, void* closure); } }
+
 // 0x0000000143BC7110
-void sub_0000000143BC7110(void* once, void* closure)
+void google::protobuf::GoogleOnceInitImpl(void* once, void* closure)
 {
     void* state = sub_0000000143BC6940(once);
     if (state == (void*)2)

@@ -8,13 +8,13 @@ struct Object_1437D0270
 };
 
 void* bcToString(void*, void*, int);   // 0x0000000142F139F0
-void* sub_00000001437D0050(void*, void*, void*);   // 0x00000001437D0050
+void* _bcGetWideString(void*, void*, void*);   // 0x00000001437D0050
 int sub_00000001437D1330(void*);   // 0x00000001437D1330
 void* sub_00000001437D1360(void*, void*);   // 0x00000001437D1360
 void* sub_00000001437D1390(void*, void*);   // 0x00000001437D1390
 
 // 0x00000001437D0270
-void sub_00000001437D0270(void* file, int line, void* stringW, void* stringWCount)
+void _bcGetFileLineWideString(void* file, int line, void* stringW, void* stringWCount)
 {
     Object_1437D0270 fileLine;
     sub_00000001437D1390(&fileLine, file);
@@ -24,5 +24,5 @@ void sub_00000001437D0270(void* file, int line, void* stringW, void* stringWCoun
         bcToString(&fileLine.an00[length], (void*)((unsigned long long)(unsigned int)sub_00000001437D1330(&fileLine) - length), line);
         sub_00000001437D1360(&fileLine, (void*)")");
     }
-    sub_00000001437D0050(&fileLine, stringW, stringWCount);
+    _bcGetWideString(&fileLine, stringW, stringWCount);
 }

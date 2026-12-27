@@ -17,12 +17,14 @@ struct Object_143FF0770
     unsigned char n88;                      // 0x88
 };
 
-void* sub_000000014035B680(void*, void*, void*);   // 0x000000014035B680
-bool sub_00000001403670A0(void*, void*);   // 0x00000001403670A0
+void* Str_14035B680(void*, void*, void*);   // 0x000000014035B680
+bool Equals(void*, void*);   // 0x00000001403670A0
 void* sub_0000000140F86460(void*);   // 0x0000000140F86460
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001415F1B70(void*, void*);   // 0x00000001415F1B70
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001436ED470(void*);   // 0x00000001436ED470
-void* sub_00000001436F0730();   // 0x00000001436F0730
+void* OsGetMainWindow();   // 0x00000001436F0730
 // iblis: differs the result is used here
 bool sub_000000014370B6C0(int, void*);   // 0x000000014370B6C0
 
@@ -33,10 +35,10 @@ void sub_0000000143FF0770(void* pArg1, Object_143FF0770* pArg2)
     Object_143FF0770_1 tLocal2;
     Object_143FF0770_2 tLocal3;
     void* pLocal4;
-    if (sub_00000001403670A0(pLocal1, sub_000000014035B680(&tLocal3, (void*)"ModalMessage", (void*)12)) && (pLocal4 = &pArg2->n88, sub_00000001403670A0(pLocal4, sub_000000014035B680(&tLocal2, (void*)"Confirm", (void*)7))))
+    if (Equals(pLocal1, Str_14035B680(&tLocal3, (void*)"ModalMessage", (void*)12)) && (pLocal4 = &pArg2->n88, Equals(pLocal4, Str_14035B680(&tLocal2, (void*)"Confirm", (void*)7))))
     {
         sub_000000014370B6C0(0, sub_0000000140F86460(pArg2));
-        sub_00000001436ED470(sub_00000001436F0730());
+        sub_00000001436ED470(OsGetMainWindow());
         return;
     }
     sub_00000001415F1B70(pArg1, pArg2);

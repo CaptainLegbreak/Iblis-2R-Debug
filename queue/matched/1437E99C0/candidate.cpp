@@ -48,7 +48,7 @@ extern "C" __declspec(dllimport) void* VirtualQuery(void*, void*, int);
 extern "C" __declspec(dllimport) void WideCharToMultiByte(int, int, void*, int, void*, int, void*, void*);
 
 // 0x00000001437E99C0
-void sub_00000001437E99C0(long long addr, void* moduleName, int moduleNameSize, int* section, int* offset)
+void sGetLogicalAddress(long long addr, void* moduleName, int moduleNameSize, int* section, int* offset)
 {
     SStrCopySafe(moduleName, (void*)"<unknown>", (void*)(unsigned long long)(unsigned int)moduleNameSize);
     *offset = 0;

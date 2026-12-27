@@ -9,8 +9,10 @@ struct Object_143BC4BA0
     int n10;                                // 0x10
 };
 
+namespace google { namespace protobuf { namespace internal { namespace RepeatedPtrFieldBase { void Swap(Object_143BC4BA0* pArg1, Object_143BC4BA0* other); } } } }
+
 // 0x0000000143BC4BA0
-void sub_0000000143BC4BA0(Object_143BC4BA0* pArg1, Object_143BC4BA0* other)
+void google::protobuf::internal::RepeatedPtrFieldBase::Swap(Object_143BC4BA0* pArg1, Object_143BC4BA0* other)
 {
     if (pArg1 == other)
         return;

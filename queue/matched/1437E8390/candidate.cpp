@@ -7,8 +7,10 @@ struct Object_1437E8390
     int n08;                                // 0x08
 };
 
+namespace CDbgHelpDll { void Unload(Object_1437E8390* pArg1); }
+
 // 0x00000001437E8390
-void sub_00000001437E8390(Object_1437E8390* pArg1)
+void CDbgHelpDll::Unload(Object_1437E8390* pArg1)
 {
     int nLocal1 = pArg1->n08 - 1;
     pArg1->n08 = nLocal1;

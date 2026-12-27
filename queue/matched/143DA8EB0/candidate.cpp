@@ -7,9 +7,12 @@ struct Object_143DA8EB0
     char _unk0x00[0x90];
 };
 
-void sub_0000000143BC5BF0();   // 0x0000000143BC5BF0
+namespace google { namespace protobuf {
+void StartupProtobufLibrary();   // 0x0000000143BC5BF0
+} }
 void sub_0000000143DB8600(void*);   // 0x0000000143DB8600
 bool sub_0000000144A28420();   // 0x0000000144A28420
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000144A28BB0(Object_144A28BB0*);   // 0x0000000144A28BB0
 bool sub_0000000144A28C40(void*);   // 0x0000000144A28C40
 // iblis: differs this caller does not show the class behind the pointer
@@ -23,7 +26,7 @@ bool sub_0000000143DA8EB0(void* pArg1)
     Object_143DA8EB0 tLocal2;
     sub_0000000144A28BB0((Object_144A28BB0*)(&tLocal2));
     bLocal1 = sub_0000000144A28C40(&tLocal2);
-    sub_0000000143BC5BF0();
+    google::protobuf::StartupProtobufLibrary();
     int nLocal3 = sub_0000000144A39D30();
     if (nLocal3 != 0)
     {

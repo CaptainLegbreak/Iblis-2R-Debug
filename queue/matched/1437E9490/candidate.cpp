@@ -28,7 +28,7 @@ void sub_00000001437E9640(void*, void*, void*);   // 0x00000001437E9640
 // iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001437E9490
-void sub_00000001437E9490(Object_1437E9490_1* image, Object_1437E9490* data)
+void sFillExtraDataFromHeaders(Object_1437E9490_1* image, Object_1437E9490* data)
 {
     Object_1437E9490 tLocal1 = {};
     *data = tLocal1;

@@ -37,13 +37,13 @@ extern void* g_0000000149C7E8A0;   // 0x0000000149C7E8A0
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* InlineString16(void*);   // 0x0000000140339830
 void* sub_0000000140387B90(LootFilterString*, void*);   // 0x0000000140387B90
-void* sub_00000001404109E0(void*, void*, ...);   // 0x00000001404109E0
+void* Format(void*, void*, ...);   // 0x00000001404109E0
 void sub_00000001408F9CA0(void*);   // 0x00000001408F9CA0
 void* StrGetStringByKey(Object_140384160);   // 0x0000000140F44630
 // iblis: differs an object is passed by value
 unsigned long long sub_0000000143794CB0();   // 0x0000000143794CB0
 int sub_0000000143794FC0();   // 0x0000000143794FC0
-void* sub_0000000143798610(void*, unsigned long long, int);   // 0x0000000143798610
+void* bcToDateTime(void*, unsigned long long, int);   // 0x0000000143798610
 void* sub_0000000143C5CE60();   // 0x0000000143C5CE60
 bool sub_0000000143DC9F80(void*, void*);   // 0x0000000143DC9F80
 void sub_0000000143DC9FC0(void*, void*, void*);   // 0x0000000143DC9FC0
@@ -58,7 +58,7 @@ void sub_0000000143DC9D40(void* pArg1)
     void* pLocal4 = pLocal2;
     Object_143DC9D40_2 tLocal5;
     Object_143DC9D40_1 tLocal6;
-    tLocal6 = *(Object_143DC9D40_1*)sub_0000000143798610(&tLocal5, (unsigned long long)pLocal4, nLocal3);
+    tLocal6 = *(Object_143DC9D40_1*)bcToDateTime(&tLocal5, (unsigned long long)pLocal4, nLocal3);
     char aLocal7[32];
     sub_0000000143DC9FC0(aLocal7, (void*)"%H:%M:%S", &tLocal6);
     void* pLocal8 = sub_0000000143C5CE60();
@@ -70,10 +70,10 @@ void sub_0000000143DC9D40(void* pArg1)
     {
         Object_143DC9D40_4 tLocal9;
         Object_143DC9D40_1 tLocal10;
-        tLocal10 = *(Object_143DC9D40_1*)sub_0000000143798610(&tLocal9, (unsigned long long)pLocal8, 0);
+        tLocal10 = *(Object_143DC9D40_1*)bcToDateTime(&tLocal9, (unsigned long long)pLocal8, 0);
         char aLocal11[32];
         sub_0000000143DC9FC0(aLocal11, (void*)"%H:%M:%S", &tLocal10);
-        sub_00000001404109E0(&tLocal1, StrGetStringByKey(Object_140384160(g_0000000149C7E8A0)), aLocal7, aLocal11);
+        Format(&tLocal1, StrGetStringByKey(Object_140384160(g_0000000149C7E8A0)), aLocal7, aLocal11);
     }
     sub_00000001408F9CA0(&tLocal1);
     FreeBuffer(*(Buffer*)(&tLocal1));

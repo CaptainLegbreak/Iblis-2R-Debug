@@ -1,7 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 
-void* sub_00000001437AAA10(void*, void*, void*, void*);   // 0x00000001437AAA10
+void* _bcDecimalToString(void*, void*, void*, void*);   // 0x00000001437AAA10
 
 // 0x00000001437AB510
 void* sub_00000001437AB510(void* dst, void* len, void* duration)
@@ -15,5 +15,5 @@ void* sub_00000001437AB510(void* dst, void* len, void* duration)
     {
         f = f / 10;
     }
-    return sub_00000001437AAA10(dst, len, i, (void*)f);
+    return _bcDecimalToString(dst, len, i, (void*)f);
 }

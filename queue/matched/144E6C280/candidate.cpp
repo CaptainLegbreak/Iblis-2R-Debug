@@ -28,8 +28,12 @@ struct CodedInputStream
     void* _unk0x00[1];
 };
 bool sub_0000000143BCC520(void*, void*);   // 0x0000000143BCC520
-int sub_0000000143BCDA40(int);   // 0x0000000143BCDA40
-int sub_0000000143BCDA50(int);   // 0x0000000143BCDA50
+namespace google { namespace protobuf { namespace internal { namespace WireFormatLite {
+int GetTagFieldNumber(int);   // 0x0000000143BCDA40
+} } } }
+namespace google { namespace protobuf { namespace internal { namespace WireFormatLite {
+int GetTagWireType(int);   // 0x0000000143BCDA50
+} } } }
 bool sub_0000000143BD3E60(void*, void*);   // 0x0000000143BD3E60
 void* sub_0000000144E6EAD0(void*);   // 0x0000000144E6EAD0
 void sub_0000000144E6EEB0(void*);   // 0x0000000144E6EEB0
@@ -49,7 +53,7 @@ bool sub_0000000144E6C280(Object_144E6C280_1* pArg1, void* pArg2)
         {
             goto L_4E6C3F8;
         }
-        switch (sub_0000000143BCDA40(nLocal2))
+        switch (google::protobuf::internal::WireFormatLite::GetTagFieldNumber(nLocal2))
         {
         case 1:
             if (nLocal2 == 8)
@@ -109,7 +113,7 @@ L_4E6C3B0:;
             break;
         default:
 L_4E6C3F8:;
-            if (!nLocal2 || sub_0000000143BCDA50(nLocal2) == 4)
+            if (!nLocal2 || google::protobuf::internal::WireFormatLite::GetTagWireType(nLocal2) == 4)
             {
                 goto L_4E6C43C;
             }

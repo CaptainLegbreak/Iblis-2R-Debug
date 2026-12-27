@@ -33,7 +33,7 @@ bool sub_00000001437D03E0(void*, void*, void*, void*, void*, int, void*);   // 0
 bool sub_00000001437D08B0(void*, void*, void*, void*, int);   // 0x00000001437D08B0
 
 // 0x00000001437D0C60
-unsigned char sub_00000001437D0C60(void* title, void* message, void* details, void* file, int line, void* ignoreAlways)
+unsigned char _bcDisplayError(void* title, void* message, void* details, void* file, int line, void* ignoreAlways)
 {
     AcquireSRWLockExclusive(g_000000014B087000);
     title = title ? (void*)title : (void*)g_0000000148274D0F;

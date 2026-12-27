@@ -2,7 +2,7 @@
 #include <cstring>
 
 // 0x00000001437BF5B0
-int sub_00000001437BF5B0(unsigned char* result, unsigned char sign, unsigned char exponent, unsigned char mantissa)
+int copy_special_str(unsigned char* result, unsigned char sign, unsigned char exponent, unsigned char mantissa)
 {
     if (sign)
         result[0] = 45;

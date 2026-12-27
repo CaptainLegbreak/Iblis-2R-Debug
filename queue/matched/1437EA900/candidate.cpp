@@ -55,11 +55,13 @@ extern char g_000000014B09E398[];   // 0x000000014B09E398
 // iblis: differs only its bytes are used here
 extern char g_000000014B09E3B8[];   // 0x000000014B09E3B8
 // iblis: differs only its bytes are used here
-int sub_00000001437E7DB0(Object_1437E7DB0*);   // 0x00000001437E7DB0
-void sub_00000001437E84A0(void*, void*, void*);   // 0x00000001437E84A0
-int sub_00000001437EA280();   // 0x00000001437EA280
+namespace CDbgHelpDll {
+int Load(Object_1437E7DB0*);   // 0x00000001437E7DB0
+}
+void sLogHeader(void*, void*, void*);   // 0x00000001437E84A0
+int sSymInitialize();   // 0x00000001437EA280
 // iblis: differs the result is used here
-void sub_00000001437EA600(int*, int, unsigned int*, int*);   // 0x00000001437EA600
+void EnumerateThreads(int*, int, unsigned int*, int*);   // 0x00000001437EA600
 void sub_00000001437ED8B0(void*, void*);   // 0x00000001437ED8B0
 void sub_00000001437ED8F0(void*, void*);   // 0x00000001437ED8F0
 void* sub_00000001437ED970(void*, void*);   // 0x00000001437ED970
@@ -71,13 +73,13 @@ void sub_00000001437EDD80(void*);   // 0x00000001437EDD80
 void sub_00000001437EDE70(Object_1437EDE70_1*, void*, void*, int);   // 0x00000001437EDE70
 
 // 0x00000001437EA900
-void sub_00000001437EA900(int logOptions, void* logLineProc, void* logLineProcParam, void* thisThreadContext, int stackFramesToSkip)
+void sLogDbgHelpStackTrace(int logOptions, void* logLineProc, void* logLineProcParam, void* thisThreadContext, int stackFramesToSkip)
 {
-    sub_00000001437E84A0(logLineProc, logLineProcParam, (void*)"Stack Trace (Using DBGHELP.DLL)");
+    sLogHeader(logLineProc, logLineProcParam, (void*)"Stack Trace (Using DBGHELP.DLL)");
     Object_1437EA900_1 tLocal2;
     Object_1437EA900 _scopeGuard0;
     sub_00000001437ED8F0(&_scopeGuard0, sub_00000001437EDA40(&tLocal2, &logLineProc, &logLineProcParam));
-    if (!sub_00000001437E7DB0((Object_1437E7DB0*)g_000000014B09E360))
+    if (!CDbgHelpDll::Load((Object_1437E7DB0*)g_000000014B09E360))
     {
         ((void (*)(void*, void*, int))logLineProc)(logLineProcParam, (void*)"****  Couldn't load DBGHELP.DLL, error: %d", GetLastError());
         sub_00000001437EDD00(&_scopeGuard0);
@@ -90,7 +92,7 @@ void sub_00000001437EA900(int logOptions, void* logLineProc, void* logLineProcPa
     symOptions |= 16;
     symOptions |= 4;
     ((void (*)(int))((void*)(*(long long*)g_000000014B09E3B8)))(symOptions);
-    int success = sub_00000001437EA280();
+    int success = sSymInitialize();
     if (!success)
     {
         ((void (*)(void*, void*, int))logLineProc)(logLineProcParam, (void*)"****  Couldn't initialize Debug Help library, error: %d", GetLastError());
@@ -117,7 +119,7 @@ void sub_00000001437EA900(int logOptions, void* logLineProc, void* logLineProcPa
             unsigned int threadIDCnt = 0;
             int realThreadCnt = 0;
             int threadIDs[128];
-            sub_00000001437EA600((int*)threadIDs, 128, &threadIDCnt, &realThreadCnt);
+            EnumerateThreads((int*)threadIDs, 128, &threadIDCnt, &realThreadCnt);
             ((void (*)(void*, void*, int, int))logLineProc)(logLineProcParam, (void*)"Showing %d/%d threads...", threadIDCnt, realThreadCnt);
             unsigned int threadIdx = 0;
             for (; threadIdx < threadIDCnt; ++threadIdx)

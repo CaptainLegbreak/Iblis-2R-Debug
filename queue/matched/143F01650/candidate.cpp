@@ -120,11 +120,13 @@ void* sub_0000000142F55DD0(void*);   // 0x0000000142F55DD0
 void* sub_0000000142F55EC0(void*, void*);   // 0x0000000142F55EC0
 void* sub_0000000142F56340(Object_142F373D0_1*, void*, void*);   // 0x0000000142F56340
 void* sub_0000000142F56560(Object_142F373D0_1*, void*, void*);   // 0x0000000142F56560
-void sub_00000001436ED7B0(void*, void*);   // 0x00000001436ED7B0
+namespace OsWindow {
+void MinBoundsSize(void*, void*);   // 0x00000001436ED7B0
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
+}
 float sub_00000001436ED800(void*);   // 0x00000001436ED800
 float sub_00000001436ED830(void*);   // 0x00000001436ED830
-void* sub_00000001436F0730();   // 0x00000001436F0730
+void* OsGetMainWindow();   // 0x00000001436F0730
 // iblis: differs the result is used here
 void* sub_000000014376CC50(void*, void*, ...);   // 0x000000014376CC50
 void* sub_0000000143F06BE0(void*, void*);   // 0x0000000143F06BE0
@@ -168,8 +170,8 @@ void sub_0000000143F01650(void* pArg1)
         Object_143F01650_8* pLocal12 = (Object_143F01650_8*)sub_0000000142F519F0(&tFrame1.tLocal4);
         while (pLocal12 != sub_0000000142F55DD0(&tFrame1.tLocal4))
         {
-            void* pLocal13 = sub_00000001436F0730();
-            sub_00000001436ED7B0(pLocal13, &tFrame1.tLocal14);
+            void* pLocal13 = OsGetMainWindow();
+            OsWindow::MinBoundsSize(pLocal13, &tFrame1.tLocal14);
             if (pLocal12->n00 < tFrame1.tLocal14.n00 || pLocal12->n04 < tFrame1.tLocal14.n04)
             {
                 pLocal12 = (Object_143F01650_8*)sub_0000000142F55EC0(&tFrame1.tLocal4, pLocal12);

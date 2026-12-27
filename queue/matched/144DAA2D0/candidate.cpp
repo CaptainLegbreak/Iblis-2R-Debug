@@ -41,8 +41,12 @@ struct CodedInputStream
     bool ExpectAtEnd();   // 0x0000000143BCD660
     void* _unk0x00[1];
 };
-int sub_0000000143BCDA40(int);   // 0x0000000143BCDA40
-int sub_0000000143BCDA50(int);   // 0x0000000143BCDA50
+namespace google { namespace protobuf { namespace internal { namespace WireFormatLite {
+int GetTagFieldNumber(int);   // 0x0000000143BCDA40
+} } } }
+namespace google { namespace protobuf { namespace internal { namespace WireFormatLite {
+int GetTagWireType(int);   // 0x0000000143BCDA50
+} } } }
 bool sub_0000000143BD3E60(void*, void*);   // 0x0000000143BD3E60
 bool sub_0000000144B7F970(CodedInput_1411A7D50*, Message_141109970*);   // 0x0000000144B7F970
 void* sub_0000000144DAE730(void*);   // 0x0000000144DAE730
@@ -62,7 +66,7 @@ bool bgs::protocol::notification::v2::client::Filter::MergePartialFromCodedStrea
         {
             goto L_4DAA3DB;
         }
-        switch (sub_0000000143BCDA40(nLocal2))
+        switch (google::protobuf::internal::WireFormatLite::GetTagFieldNumber(nLocal2))
         {
         case 1:
             if (nLocal2 == 8)
@@ -103,7 +107,7 @@ L_4DAA39C:;
             break;
         default:
 L_4DAA3DB:;
-            if (!nLocal2 || sub_0000000143BCDA50(nLocal2) == 4)
+            if (!nLocal2 || google::protobuf::internal::WireFormatLite::GetTagWireType(nLocal2) == 4)
             {
                 goto L_4DAA41F;
             }

@@ -20,8 +20,10 @@ struct Object_144AC4220
 
 void* sub_0000000144AD2EF0(void*);   // 0x0000000144AD2EF0
 
+namespace tact { namespace VFSOverlayImpl { namespace AttachmentIterator { int IsLink(Object_144AC4220_1* pArg1); } } }
+
 // 0x0000000144AC4220
-int sub_0000000144AC4220(Object_144AC4220_1* pArg1)
+int tact::VFSOverlayImpl::AttachmentIterator::IsLink(Object_144AC4220_1* pArg1)
 {
     Object_144AC4220* pLocal1 = (Object_144AC4220*)sub_0000000144AD2EF0(&pArg1->n10);
     return pLocal1->Slot6();

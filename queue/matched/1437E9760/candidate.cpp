@@ -19,18 +19,18 @@ struct Object_1437E9760
     int n58;                            // 0x58
     int n5C;                            // 0x5C
 };
-void sub_00000001437E9490(Object_1437E9490_1*, Object_1437E9490*);   // 0x00000001437E9490
+void sFillExtraDataFromHeaders(Object_1437E9490_1*, Object_1437E9490*);   // 0x00000001437E9490
 int sub_00000001437ED9F0(char*, char const*, ...);   // 0x00000001437ED9F0
 
 typedef void (*DebugPrintProc)(void* pContext, const char* szFormat, ...);
 
 // 0x00000001437E9760
-void sub_00000001437E9760(int nArg1, DebugPrintProc pfnPrint, void* pContext, void* pModule, void* moduleName, int imageSize)
+void sLogModule(int nArg1, DebugPrintProc pfnPrint, void* pContext, void* pModule, void* moduleName, int imageSize)
 {
     Object_1437E9760 tInfo;
     __try
     {
-        sub_00000001437E9490((Object_1437E9490_1*)pModule, (Object_1437E9490*)(&tInfo));
+        sFillExtraDataFromHeaders((Object_1437E9490_1*)pModule, (Object_1437E9490*)(&tInfo));
     }
     __except (GetExceptionCode() == 0xC0000005 || GetExceptionCode() == 0xC0000006)
     {

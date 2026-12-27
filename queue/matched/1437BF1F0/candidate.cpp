@@ -26,16 +26,16 @@ struct Object_1437BF1F0_4
     void* _unk0x00[2];
 };
 
-int sub_00000001437BF5B0(unsigned char*, unsigned char, unsigned char, unsigned char);   // 0x00000001437BF5B0
+int copy_special_str(unsigned char*, unsigned char, unsigned char, unsigned char);   // 0x00000001437BF5B0
 void* sub_00000001437BF690(double);   // 0x00000001437BF690
 void* sub_00000001437BF790(unsigned long long);   // 0x00000001437BF790
-void* sub_00000001437BFC40(void*, void*, int);   // 0x00000001437BFC40
+void* d2d(void*, void*, int);   // 0x00000001437BFC40
 // iblis: differs the types here are placeholders, and the code is the same
-int sub_00000001437C0500(Object_1437C0500*, unsigned char, unsigned char*);   // 0x00000001437C0500
-bool sub_00000001437C0AD0(void*, int, Object_1437C0AD0*);   // 0x00000001437C0AD0
+int to_chars(Object_1437C0500*, unsigned char, unsigned char*);   // 0x00000001437C0500
+bool d2d_small_int(void*, int, Object_1437C0AD0*);   // 0x00000001437C0AD0
 
 // 0x00000001437BF1F0
-int sub_00000001437BF1F0(double f, void* result)
+int d2s_buffered_n(double f, void* result)
 {
     void* bits = sub_00000001437BF690(f);
     unsigned char ieeeSign = (unsigned long long)bits >> 63 & 1 ? true : false;
@@ -43,10 +43,10 @@ int sub_00000001437BF1F0(double f, void* result)
     int ieeeExponent = (int)((unsigned long long)bits >> 52 & 0x7FF);
     if (ieeeExponent == 0x7FF || (!ieeeExponent && !ieeeMantissa))
     {
-        return sub_00000001437BF5B0((unsigned char*)result, ieeeSign, ieeeExponent ? true : false, ieeeMantissa ? true : false);
+        return copy_special_str((unsigned char*)result, ieeeSign, ieeeExponent ? true : false, ieeeMantissa ? true : false);
     }
     Object_1437BF1F0 v;
-    unsigned char isSmallInt = (unsigned char)sub_00000001437C0AD0(ieeeMantissa, ieeeExponent, (Object_1437C0AD0*)(&v));
+    unsigned char isSmallInt = (unsigned char)d2d_small_int(ieeeMantissa, ieeeExponent, (Object_1437C0AD0*)(&v));
     if (isSmallInt)
     {
         for (;;)
@@ -65,10 +65,10 @@ int sub_00000001437BF1F0(double f, void* result)
     {
         Object_1437BF1F0_2 tLocal9;
         Object_1437BF1F0_1 tLocal10;
-        tLocal10 = *(Object_1437BF1F0_1*)sub_00000001437BFC40(&tLocal9, ieeeMantissa, ieeeExponent);
+        tLocal10 = *(Object_1437BF1F0_1*)d2d(&tLocal9, ieeeMantissa, ieeeExponent);
         *(Object_1437BF1F0_1*)(&v) = tLocal10;
     }
     Object_1437BF1F0_4 tLocal11;
     *(Object_1437BF1F0_1*)(&tLocal11) = *(Object_1437BF1F0_1*)(&v);
-    return sub_00000001437C0500((Object_1437C0500*)(&tLocal11), ieeeSign, (unsigned char*)result);
+    return to_chars((Object_1437C0500*)(&tLocal11), ieeeSign, (unsigned char*)result);
 }

@@ -152,16 +152,17 @@ void* sub_0000000140355A80(Object_140355A80*, Object_144003010_3, Object_1440030
 void sub_0000000140356B90(Object_140356B90*);   // 0x0000000140356B90
 Object_144003010_3 sub_000000014035B680_Arg(void*, void*);   // 0x000000014035B680
 // iblis: differs it hands back a struct
-void* sub_0000000140390D80(void*, void*);   // 0x0000000140390D80
-bool sub_00000001403975D0(void*);   // 0x00000001403975D0
+void* Add(void*, void*);   // 0x0000000140390D80
+bool empty(void*);   // 0x00000001403975D0
 void* sub_0000000140699530(void*);   // 0x0000000140699530
-void* sub_0000000140699710(void*);   // 0x0000000140699710
+void* get(void*);   // 0x0000000140699710
 bool sub_00000001406A3D40(Object_1406A3D40*);   // 0x00000001406A3D40
 void* sub_000000014082CE60(void*, void*);   // 0x000000014082CE60
 void* sub_00000001408F4AF0(void*);   // 0x00000001408F4AF0
 bool sub_0000000140F54150(unsigned short, void*);   // 0x0000000140F54150
 namespace UISystem { 
 void Broadcast(void*);   // 0x000000014158E890
+// iblis: differs the types here are placeholders, and the code is the same
 }
 bool sub_000000014158EA50();   // 0x000000014158EA50
 bool GetRenderingToHD();   // 0x000000014158F0B0
@@ -171,7 +172,7 @@ Unk_14010F420_UI* GetPropertyStore();   // 0x000000014158F860
 void sub_000000014158F900();   // 0x000000014158F900
 void OnMessage(Widget*, void*);   // 0x00000001415B04B0
 void sub_0000000141603830(Object_141603830_1*, void*);   // 0x0000000141603830
-int sub_00000001436F0B20_IsKeyDown(int);   // 0x00000001436F0B20
+int OsInputIsKeyDown(int);   // 0x00000001436F0B20
 void* sub_0000000144002B50(Object_144002B50*, void*, unsigned char);   // 0x0000000144002B50
 void sub_0000000144005210(Object_144005210*);   // 0x0000000144005210
 void sub_0000000144009EA0(void*, void*, void*);   // 0x0000000144009EA0
@@ -185,7 +186,7 @@ void sub_0000000144003010(Object_144003010_2* pArg1, Object_144003010* pArg2)
 {
     bool nLocal1 = 0;
     Object_144003010_1* pLocal2 = (Object_144003010_1*)sub_0000000140699530(pArg2);
-    switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
+    switch ((unsigned long long)get(&pArg2->n88))
     {
     case -5280768905400663532:
     {
@@ -220,13 +221,13 @@ void sub_0000000144003010(Object_144003010_2* pArg1, Object_144003010* pArg2)
             }
             else
             {
-                if (pLocal2->n10 == 86 && sub_00000001436F0B20_IsKeyDown(17))
+                if (pLocal2->n10 == 86 && OsInputIsKeyDown(17))
                 {
                     nLocal1 = 1;
                 }
                 else
                 {
-                    if (pLocal2->n10 == 27 && sub_00000001403975D0(g_000000014B84D488))
+                    if (pLocal2->n10 == 27 && empty(g_000000014B84D488))
                     {
                         nLocal1 = 1;
                             Object_144003010_6 tLocal7;
@@ -246,16 +247,16 @@ void sub_0000000144003010(Object_144003010_2* pArg1, Object_144003010* pArg2)
             {
             case 23:
             {
-                if (sub_0000000140336690() && !pArg1->n194 && sub_00000001403975D0(g_000000014B84D488))
+                if (sub_0000000140336690() && !pArg1->n194 && empty(g_000000014B84D488))
                 {
                     nLocal1 = 1;
                             Object_144003010_7 tLocal9;
                     void* pLocal8 = sub_0000000140355A80((Object_140355A80*)(&tLocal9), sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), sub_000000014035B680_Arg((void*)"UnloadPanel", (void*)11));
-                    UISystem::Broadcast(sub_0000000140390D80(pLocal8, (void*)"CharacterOptionsPanel"));
+                    UISystem::Broadcast(Add(pLocal8, (void*)"CharacterOptionsPanel"));
                     sub_0000000140356B90((Object_140356B90*)(&tLocal9));
                             Object_144003010_8 tLocal11;
                     void* pLocal10 = sub_0000000140355A80((Object_140355A80*)(&tLocal11), sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), sub_000000014035B680_Arg((void*)"UnloadPanel", (void*)11));
-                    UISystem::Broadcast(sub_0000000140390D80(pLocal10, (void*)"CharacterCreateNamePanel"));
+                    UISystem::Broadcast(Add(pLocal10, (void*)"CharacterCreateNamePanel"));
                     sub_0000000140356B90((Object_140356B90*)(&tLocal11));
                             Object_144003010_9 tLocal12;
                     UISystem::Broadcast(sub_0000000140355A80((Object_140355A80*)(&tLocal12), sub_000000014035B680_Arg((void*)"FrontEndNavigation", (void*)18), sub_000000014035B680_Arg((void*)"ToCharacterSelect", (void*)17)));
@@ -264,7 +265,7 @@ void sub_0000000144003010(Object_144003010_2* pArg1, Object_144003010* pArg2)
                 }
                 else
                 {
-                    if (sub_0000000140336790() && !sub_0000000140336690() && sub_00000001403975D0(g_000000014B84D488))
+                    if (sub_0000000140336790() && !sub_0000000140336690() && empty(g_000000014B84D488))
                     {
                         nLocal1 = 1;
                                 Object_144003010_10 tLocal13;
@@ -277,7 +278,7 @@ void sub_0000000144003010(Object_144003010_2* pArg1, Object_144003010* pArg2)
                     Object_144003010_11 tLocal14;
             case 0:
             {
-                if (sub_0000000140336690() && !pArg1->n194 && !sub_00000001403975D0(g_000000014B84D488) && GetRenderingToHD())
+                if (sub_0000000140336690() && !pArg1->n194 && !empty(g_000000014B84D488) && GetRenderingToHD())
                 {
                     ((sub_00000001403C03E0_Pair*)g_000000014B84D488)->Make(&tLocal14);
                             void* pLocal15;
@@ -291,7 +292,7 @@ void sub_0000000144003010(Object_144003010_2* pArg1, Object_144003010* pArg2)
                         sub_0000000144009EA0(pLocal18, (void*)0x6D1499B6F40DEE88ULL, &tLocal14.n38);
                                 Object_144003010_14 tLocal20;
                         void* pLocal19 = sub_0000000140355A80((Object_140355A80*)(&tLocal20), sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), sub_000000014035B680_Arg((void*)"OpenPanel", (void*)9));
-                        UISystem::Broadcast(sub_0000000140390D80(pLocal19, (void*)"CharacterOptionsPanel"));
+                        UISystem::Broadcast(Add(pLocal19, (void*)"CharacterOptionsPanel"));
                         sub_0000000140356B90((Object_140356B90*)(&tLocal20));
                     }
                     pArg1->n194 = 1;
@@ -302,7 +303,7 @@ void sub_0000000144003010(Object_144003010_2* pArg1, Object_144003010* pArg2)
             }
             case 2:
             {
-                if (!sub_00000001403975D0(g_000000014B84D488) && sub_0000000140336790() && !sub_0000000140336690())
+                if (!empty(g_000000014B84D488) && sub_0000000140336790() && !sub_0000000140336690())
                 {
                     ((sub_00000001403C03E0_Pair*)g_000000014B84D488)->Make(&tLocal14.n10);
                             void* pLocal21;

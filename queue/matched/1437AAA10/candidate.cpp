@@ -17,7 +17,7 @@ void* sub_00000001437AB470(void*, void*, void*);   // 0x00000001437AB470
 void* sub_00000001437AB4B0(void*, void*, void*, void*, void*);   // 0x00000001437AB4B0
 
 // 0x00000001437AAA10
-void* sub_00000001437AAA10(void* dst, void* len, void* i, void* f)
+void* _bcDecimalToString(void* dst, void* len, void* i, void* f)
 {
     void* pLocal1;
     if (f > (void*)1)

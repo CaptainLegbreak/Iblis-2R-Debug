@@ -10,8 +10,10 @@ struct Object_143BC5B70
 extern char g_000000014B12A410[];   // 0x000000014B12A410
 // iblis: differs the types here are placeholders, and the code is the same
 
+namespace google { namespace protobuf { namespace internal { void OnStartup(Object_143BC5B70* node, void* func); } } }
+
 // 0x0000000143BC5B70
-void sub_0000000143BC5B70(Object_143BC5B70* node, void* func)
+void google::protobuf::internal::OnStartup(Object_143BC5B70* node, void* func)
 {
     node->p00 = func;
     Object_143BC5B70** current = (Object_143BC5B70**)g_000000014B12A410;

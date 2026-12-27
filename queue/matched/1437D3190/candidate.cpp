@@ -55,7 +55,7 @@ bool sub_00000001437D3930(D2AssertSite*, const char*, const void*, const unsigne
 void* sub_00000001437D3C40(Object_1437D3C40*, void*, void*, void*);   // 0x00000001437D3C40
 
 // 0x00000001437D3190
-unsigned long long sub_00000001437D3190(void* dst, void* len, void* pArg3, void* pArg4, unsigned long long nArg5)
+unsigned long long _bcFmtToString(void* dst, void* len, void* pArg3, void* pArg4, unsigned long long nArg5)
 {
     unsigned long long d = 0;
     unsigned int nLocal2 = 0;

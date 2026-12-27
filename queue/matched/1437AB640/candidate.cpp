@@ -1,6 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-void* sub_00000001437AAA10(void*, void*, void*, void*);   // 0x00000001437AAA10
+void* _bcDecimalToString(void*, void*, void*, void*);   // 0x00000001437AAA10
 
 // 0x00000001437AB640
 void* sub_00000001437AB640(void* dst, void* len, unsigned long long duration)
@@ -14,5 +14,5 @@ void* sub_00000001437AB640(void* dst, void* len, unsigned long long duration)
     {
         f /= 10;
     }
-    return sub_00000001437AAA10(dst, len, (void*)i, (void*)f);
+    return _bcDecimalToString(dst, len, (void*)i, (void*)f);
 }

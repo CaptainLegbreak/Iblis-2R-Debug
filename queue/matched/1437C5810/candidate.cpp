@@ -3,7 +3,7 @@
 
 
 // 0x00000001437C5810
-int sub_00000001437C5810(int n)
+int bcNativeErrorToStdError(int n)
 {
     switch (n)
     {

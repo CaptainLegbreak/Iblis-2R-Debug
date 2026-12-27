@@ -24,7 +24,9 @@ struct Object_144ABE670
 
 extern char g_000000014B896AB8[];   // 0x000000014B896AB8
 extern char g_000000014B896AC0[];   // 0x000000014B896AC0
-void sub_0000000143BC5C80();   // 0x0000000143BC5C80
+namespace google { namespace protobuf {
+void ShutdownProtobufLibrary();   // 0x0000000143BC5C80
+} }
 void* sub_0000000144A2AF70();   // 0x0000000144A2AF70
 void sub_0000000144A2B140();   // 0x0000000144A2B140
 void* sub_0000000144A2B160(int);   // 0x0000000144A2B160
@@ -41,6 +43,7 @@ void sub_0000000144ABE460(int);   // 0x0000000144ABE460
 int sub_0000000144ABE580(int);   // 0x0000000144ABE580
 void* sub_0000000144ABE670(Object_144ABE670*, int, void*, int, void*, int);   // 0x0000000144ABE670
 void sub_0000000144ABE810(void*);   // 0x0000000144ABE810
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000144AC1CC0();   // 0x0000000144AC1CC0
 void sub_0000000144AE11C0();   // 0x0000000144AE11C0
 
@@ -66,7 +69,7 @@ void sub_0000000144A2ADD0()
     sub_0000000144A2B140();
     sub_0000000144AE11C0();
     if (((Object_144A2ADD0_2*)sub_0000000144A2AF70())->n2C)
-        sub_0000000143BC5C80();
+        google::protobuf::ShutdownProtobufLibrary();
     if (sub_0000000144A35BA0(sub_0000000144A2AF70()))
     {
         sub_0000000144ABE460(sub_0000000144AC1CC0());

@@ -7,12 +7,12 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 
-bool sub_00000001437DF8E0(char);   // 0x00000001437DF8E0
+bool IsDigit(char);   // 0x00000001437DF8E0
 
 // 0x00000001437DF990
 unsigned char sub_00000001437DF990(char c)
 {
-    if (sub_00000001437DF8E0(c))
+    if (IsDigit(c))
     {
         return (unsigned char)(c - 48);
     }

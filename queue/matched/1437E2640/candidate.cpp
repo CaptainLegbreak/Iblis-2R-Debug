@@ -7,8 +7,9 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 bool sub_00000001437E4B80(void*, void*, int, void*, void*, int, void*);   // 0x00000001437E4B80
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001437E2640
 bool sub_00000001437E2640(char* pArg1, void* pArg2, int nArg3, void* pArg4, int nArg5, void* pArg6)
@@ -39,7 +40,7 @@ bool sub_00000001437E2640(char* pArg1, void* pArg2, int nArg3, void* pArg4, int 
     }
     if (nLocal1 == 0)
     {
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return false;
     }
     if (!pArg6)

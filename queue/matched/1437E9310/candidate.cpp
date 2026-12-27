@@ -40,11 +40,11 @@ struct Object_1437E9310_5
 };
 
 void sub_0000000141A0D7F0(void*, void*);   // 0x0000000141A0D7F0
-void* sub_00000001437E9260(void*, void*);   // 0x00000001437E9260
+void* sGetFileNameFromPath(void*, void*);   // 0x00000001437E9260
 // iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001437E9310
-void sub_00000001437E9310(void* pArg1, Object_1437E9310* debug, unsigned long long size, Object_1437E9310_1* data)
+void sFillDebugInfo(void* pArg1, Object_1437E9310* debug, unsigned long long size, Object_1437E9310_1* data)
 {
     if (size < 4)
     {
@@ -60,7 +60,7 @@ void sub_00000001437E9310(void* pArg1, Object_1437E9310* debug, unsigned long lo
             break;
         }
         data->n54 = pLocal1->n08;
-        sub_0000000141A0D7F0(&data->n00, sub_00000001437E9260(&pLocal1->n10, (void*)64));
+        sub_0000000141A0D7F0(&data->n00, sGetFileNameFromPath(&pLocal1->n10, (void*)64));
         data->n50 = pLocal1->n0C;
         Object_1437E9310_3 tLocal2 = {};
         *(Object_1437E9310_3*)(&data->n40) = tLocal2;
@@ -73,7 +73,7 @@ void sub_00000001437E9310(void* pArg1, Object_1437E9310* debug, unsigned long lo
         {
             break;
         }
-        sub_0000000141A0D7F0(&data->n00, sub_00000001437E9260(&pLocal3->n18, (void*)260));
+        sub_0000000141A0D7F0(&data->n00, sGetFileNameFromPath(&pLocal3->n18, (void*)260));
         data->n50 = pLocal3->n14;
         *(Object_1437E9310_3*)(&data->n40) = *(Object_1437E9310_3*)(&pLocal3->n04);
     }

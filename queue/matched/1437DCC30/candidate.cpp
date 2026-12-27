@@ -11,9 +11,9 @@ struct Object_1437DCC30_1
     char n00;                           // 0x00
 };
 
-int sub_00000001437DEC20(char**, unsigned int*, unsigned int*);   // 0x00000001437DEC20
-int sub_00000001437DF4D0(unsigned int);   // 0x00000001437DF4D0
-bool sub_00000001437DF640(int, long long*, int, long long*);   // 0x00000001437DF640
+int GetNextTextUpper(char**, unsigned int*, unsigned int*);   // 0x00000001437DEC20
+int StripUppercaseAccent(unsigned int);   // 0x00000001437DF4D0
+bool SortUppercaseEquivalent(int, long long*, int, long long*);   // 0x00000001437DF640
 
 // 0x00000001437DCC30
 int SStrSortUTF8I(long long string1, long long string2, unsigned long long maxchars)
@@ -24,11 +24,11 @@ int SStrSortUTF8I(long long string1, long long string2, unsigned long long maxch
     {
         unsigned int c1;
         unsigned int u1;
-        sub_00000001437DEC20((char**)(&string1), &c1, &u1);
+        GetNextTextUpper((char**)(&string1), &c1, &u1);
         unsigned int c2;
         unsigned int u2;
-        sub_00000001437DEC20((char**)(&string2), &c2, &u2);
-        if (sub_00000001437DF640(u1, &string1, u2, &string2))
+        GetNextTextUpper((char**)(&string2), &c2, &u2);
+        if (SortUppercaseEquivalent(u1, &string1, u2, &string2))
         {
             if (!tiebreak)
             {
@@ -37,8 +37,8 @@ int SStrSortUTF8I(long long string1, long long string2, unsigned long long maxch
         }
         else
         {
-            int nLocal1 = sub_00000001437DF4D0(u1);
-            return nLocal1 - sub_00000001437DF4D0(u2);
+            int nLocal1 = StripUppercaseAccent(u1);
+            return nLocal1 - StripUppercaseAccent(u2);
         }
     }
     return tiebreak;

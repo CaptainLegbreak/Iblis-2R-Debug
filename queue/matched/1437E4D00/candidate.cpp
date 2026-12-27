@@ -26,12 +26,14 @@ struct Object_1437E4D00
     char _unk0x00[0x310];
 };
 
-void* sub_000000014337AD30(void*);   // 0x000000014337AD30
+void* Allocator_14337AD30(void*);   // 0x000000014337AD30
 void sub_00000001436EB790(void*);   // 0x00000001436EB790
 void* sub_00000001436EBDC0(void*);   // 0x00000001436EBDC0
 void* sub_00000001436FBD20(void*, void*, void*);   // 0x00000001436FBD20
-int sub_00000001437E4080(int);   // 0x00000001437E4080
-void* sub_00000001437E40C0(void*, int, void*, int);   // 0x00000001437E40C0
+// iblis: differs the types here are placeholders, and the code is the same
+int BuildSamFromFlags(int);   // 0x00000001437E4080
+void* BuildFullKeyName(void*, int, void*, int);   // 0x00000001437E40C0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001437E5D00(void*, void*);   // 0x00000001437E5D00
 void* sub_00000001437E5F30(void*, void*);   // 0x00000001437E5F30
 void sub_00000001437E6360(void*);   // 0x00000001437E6360
@@ -44,11 +46,11 @@ extern "C" __declspec(dllimport) int RegSetValueExW(void*, void*, int, int, void
 unsigned char sub_00000001437E4D00(void* pArg1, void* pArg2, int nArg3, int nArg4, void* pArg5, int nArg6)
 {
     Object_1437E4D00 tLocal1;
-    sub_00000001437E40C0(pArg1, nArg3, &tLocal1, 780);
+    BuildFullKeyName(pArg1, nArg3, &tLocal1, 780);
     Object_1437E4D00_1 tLocal2;
     if (!MultiByteToWideChar(0xFDE9, 0, &tLocal1, -1, &tLocal2, 260))
         return 0;
-    int nLocal3 = sub_00000001437E4080(nArg3);
+    int nLocal3 = BuildSamFromFlags(nArg3);
     int nLocal4 = nLocal3 | 0x20006;
     int nLocal5;
     void* pLocal6;
@@ -67,7 +69,7 @@ unsigned char sub_00000001437E4D00(void* pArg1, void* pArg2, int nArg3, int nArg
     }
     Object_1437E4D00_4 tLocal12;
     unsigned char nLocal13;
-    sub_00000001436FBD20(&tLocal12, (void*)(long long)nLocal10, sub_000000014337AD30(&nLocal13));
+    sub_00000001436FBD20(&tLocal12, (void*)(long long)nLocal10, Allocator_14337AD30(&nLocal13));
     MultiByteToWideChar(0xFDE9, 0, pArg2, -1, sub_00000001436EBDC0(&tLocal12), nLocal10);
     void* pLocal14 = sub_00000001436EBDC0(&tLocal12);
     void* pLocal15 = pLocal6;

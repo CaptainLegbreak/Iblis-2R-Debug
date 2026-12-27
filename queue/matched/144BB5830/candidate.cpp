@@ -8,8 +8,10 @@ struct Object_144BB5830
     unsigned char n08;                      // 0x08
 };
 
+namespace google { namespace protobuf { namespace io { namespace CodedOutputStream { void* WriteLittleEndian64ToArray(void* value, void* target); } } } }
+
 // 0x0000000144BB5830
-void* sub_0000000144BB5830(void* value, void* target)
+void* google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray(void* value, void* target)
 {
     unsigned int part0 = (int)value;
     unsigned int part1 = (unsigned int)((unsigned long long)(long long)value >> 32);

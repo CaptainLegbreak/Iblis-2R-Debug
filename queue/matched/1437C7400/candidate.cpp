@@ -7,12 +7,16 @@ struct Object_1437C7400
     int n0C;                                // 0x0C
 };
 
-bool sub_0000000143533330(void*);   // 0x0000000143533330
+namespace bcString {
+bool _IsEmbedded(void*);   // 0x0000000143533330
 // iblis: differs this caller does not show the class behind the pointer
+}
 void* sub_0000000143547230(void*);   // 0x0000000143547230
 
+namespace bcString { int Capacity(void* pArg1); }
+
 // 0x00000001437C7400
-int sub_00000001437C7400(void* pArg1)
+int bcString::Capacity(void* pArg1)
 {
-    return sub_0000000143533330(pArg1) ? 23 : ((Object_1437C7400*)sub_0000000143547230(pArg1))->n0C;
+    return bcString::_IsEmbedded(pArg1) ? 23 : ((Object_1437C7400*)sub_0000000143547230(pArg1))->n0C;
 }

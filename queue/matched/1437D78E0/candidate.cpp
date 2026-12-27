@@ -89,18 +89,21 @@ int sub_00000001436E9230();   // 0x00000001436E9230
 // iblis: differs the result is used here
 void* sub_0000000143702EF0(void*, int);   // 0x0000000143702EF0
 bool bcIsFileOpen(void*);   // 0x00000001437913F0
-void sub_0000000143791430(void**);   // 0x0000000143791430
+void bcCloseFile(void**);   // 0x0000000143791430
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001437D68C0(int, void*, int);   // 0x00000001437D68C0
-int sub_00000001437D8EC0(int, void*, long long, long long, void*);   // 0x00000001437D8EC0
+namespace SErrInternal {
+int DisplayDialog(int, void*, long long, long long, void*);   // 0x00000001437D8EC0
+}
 void sub_00000001437D9400(unsigned int);   // 0x00000001437D9400
 char const* sub_00000001437D9470(unsigned int);   // 0x00000001437D9470
 void sub_00000001437D9620();   // 0x00000001437D9620
-int sub_00000001437D9630(Object_1437D9630*, char*, int);   // 0x00000001437D9630
-void sub_00000001437D9AA0(void*, void*, unsigned char*, int, Object_1437D9AA0_3*);   // 0x00000001437D9AA0
+int UndecorateObjectName(Object_1437D9630*, char*, int);   // 0x00000001437D9630
+void CreateErrorLogName(void*, void*, unsigned char*, int, Object_1437D9AA0_3*);   // 0x00000001437D9AA0
 void* sub_00000001437D9EA0(void*, void*, void*, void*);   // 0x00000001437D9EA0
-void sub_00000001437DA020(void*, void*, void*, char*, int);   // 0x00000001437DA020
-void sub_00000001437DA160(void*, void*, int);   // 0x00000001437DA160
+void LogBlizzardErrorException(void*, void*, void*, char*, int);   // 0x00000001437DA020
+void LogContext(void*, void*, int);   // 0x00000001437DA160
 bool sub_00000001437DA1B0(int);   // 0x00000001437DA1B0
 void* sub_00000001437DC5C0(void*, void*);   // 0x00000001437DC5C0
 int SStrPrintf(char*, unsigned long long, char const*, ...);   // 0x00000001437DCF20
@@ -110,8 +113,8 @@ bool sub_00000001437E3750(char*, void*, int, int);   // 0x00000001437E3750
 void sub_00000001437E7690();   // 0x00000001437E7690
 void sub_00000001437E76B0();   // 0x00000001437E76B0
 int sub_00000001437E7C30(void*, void*, int, void*);   // 0x00000001437E7C30
-int sub_00000001437E7D50();   // 0x00000001437E7D50
-void* sub_000000014536A1D0(int);   // 0x000000014536A1D0
+int LogMiniDumpIsAvailable();   // 0x00000001437E7D50
+void* OsTlsGetValue(int);   // 0x000000014536A1D0
 
 // 0x00000001437D78E0
 unsigned char sub_00000001437D78E0(int nArg1, void* pArg2, int nArg3, int nArg4, void* pArg5, void* pArg6, unsigned int nArg7, Object_1437D78E0_5* pArg8)
@@ -159,7 +162,7 @@ unsigned char sub_00000001437D78E0(int nArg1, void* pArg2, int nArg3, int nArg4,
         sub_00000001437D9620();
     }
     static void* s_t14B0876D8 = pArg2;
-    if (s_t14B0876D8 && (char)((unsigned char*)s_t14B0876D8)[0] && (nArg3 == -2 || nArg3 == -3) && sub_00000001437D9630((Object_1437D9630*)s_t14B0876D8, g_000000014B0875A0, 256))
+    if (s_t14B0876D8 && (char)((unsigned char*)s_t14B0876D8)[0] && (nArg3 == -2 || nArg3 == -3) && UndecorateObjectName((Object_1437D9630*)s_t14B0876D8, g_000000014B0875A0, 256))
     {
         s_t14B0876D8 = g_000000014B0875A0;
     }
@@ -178,7 +181,7 @@ unsigned char sub_00000001437D78E0(int nArg1, void* pArg2, int nArg3, int nArg4,
     g_0000000149AF1298 = (char*)g_0000000149AF1298 + nLocal10 < g_0000000149AF12A8 ? (void*)((char*)g_0000000149AF1298 + nLocal10) : (void*)g_0000000149AF12A8;
     nLocal10 = (unsigned long long)(unsigned int)SStrPrintf((char*)g_0000000149AF1298, (unsigned long long)((char*)g_0000000149AF12A8 - (char*)g_0000000149AF1298), "%s %s\n", aLocal9, pArg5 ? (void*)pArg5 : (void*)g_00000001482762F7);
     g_0000000149AF1298 = (char*)g_0000000149AF1298 + nLocal10 < g_0000000149AF12A8 ? (void*)((char*)g_0000000149AF1298 + nLocal10) : (void*)g_0000000149AF12A8;
-    Object_1437D78E0_3* pLocal11 = (Object_1437D78E0_3*)sub_000000014536A1D0(((Object_1437D78E0_2*)sub_00000001437E1C10())->n11020);
+    Object_1437D78E0_3* pLocal11 = (Object_1437D78E0_3*)OsTlsGetValue(((Object_1437D78E0_2*)sub_00000001437E1C10())->n11020);
     if (pLocal11)
     {
         pLocal11 = (Object_1437D78E0_3*)(&pLocal11->n04);
@@ -318,18 +321,18 @@ unsigned char sub_00000001437D78E0(int nArg1, void* pArg2, int nArg3, int nArg4,
     sub_00000001437D9EA0(&pLocal60, pLocal59, g_000000014B0876F0, g_000000014B0881C8);
     if (bcIsFileOpen(&pLocal60))
     {
-        sub_00000001437DA020(&pLocal60, aLocal9, pArg5, (char*)s_t14B0876D8, nArg3);
-        sub_00000001437DA160(&pLocal60, pLocal57, nLocal58 | 1);
-        sub_0000000143791430(&pLocal60);
+        LogBlizzardErrorException(&pLocal60, aLocal9, pArg5, (char*)s_t14B0876D8, nArg3);
+        LogContext(&pLocal60, pLocal57, nLocal58 | 1);
+        bcCloseFile(&pLocal60);
     }
     void* pLocal61 = sub_00000001437DC5C0(g_000000014B0876F0, (void*)"Debug Details:");
     if (pLocal61)
     {
         g_0000000149AF1298 = pLocal61;
     }
-    if (sub_00000001437E7D50() && !*(int*)g_000000014B0870A0)
+    if (LogMiniDumpIsAvailable() && !*(int*)g_000000014B0870A0)
     {
-        sub_00000001437D9AA0(pLocal59, (void*)"dmp", (unsigned char*)g_000000014B088090, 260, (Object_1437D9AA0_3*)g_000000014B0881C8);
+        CreateErrorLogName(pLocal59, (void*)"dmp", (unsigned char*)g_000000014B088090, 260, (Object_1437D9AA0_3*)g_000000014B0881C8);
         char aLocal62[528];
         MultiByteToWideChar(0xFDE9, 0, g_000000014B088090, -1, aLocal62, 260);
         void* pLocal63 = CreateFileW(aLocal62, 0x40000000, 0, 0, 2, 128, 0);
@@ -348,7 +351,7 @@ unsigned char sub_00000001437D78E0(int nArg1, void* pArg2, int nArg3, int nArg4,
         void* pLocal65 = (char)((unsigned char*)g_000000014B088090)[0] ? g_000000014B088090 : 0;
         ((void (*)(void*, void*, void*, void*, int, int, unsigned char))g_000000014B087088)(aLocal64, g_000000014B0876F0, &pLocal65, (void*)(long long)(int)(pLocal65 != 0), nArg3, nArg4 + 1, 0);
     }
-    if (!g_000000014B087090 && sub_00000001437D8EC0(*(unsigned char*)&pArg6, g_000000014B0876F0, (long long)g_0000000149AF1298, (long long)g_0000000149AF12A8, aLocal7))
+    if (!g_000000014B087090 && SErrInternal::DisplayDialog(*(unsigned char*)&pArg6, g_000000014B0876F0, (long long)g_0000000149AF1298, (long long)g_0000000149AF12A8, aLocal7))
     {
         g_000000014B087094 = 0;
         unsigned char nLocal66 = 1;

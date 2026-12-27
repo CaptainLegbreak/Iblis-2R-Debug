@@ -7,7 +7,7 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001437DCD20
 int sub_00000001437DCD20(char* pArg1)
@@ -16,7 +16,7 @@ int sub_00000001437DCD20(char* pArg1)
     {
 #line 551 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\src\\SStr.cpp"
         D2_ASSERT_FAIL("string");
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return 0;
     }
     int length = 0;

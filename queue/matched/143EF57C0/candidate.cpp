@@ -122,7 +122,7 @@ void sub_0000000140366EE0_FreeBuffer(Buffer&);   // 0x0000000140366EE0
 // iblis: differs another function here has the name and the same parameters
 void* from_c_str(Object_140384160*, void*);   // 0x0000000140384160
 void* sub_0000000140387B90(LootFilterString*, void*);   // 0x0000000140387B90
-bool sub_00000001403975D0(void*);   // 0x00000001403975D0
+bool empty(void*);   // 0x00000001403975D0
 void* Format(void*, void*, ...);   // 0x00000001404109E0
 void* sub_00000001404D02D0(void*);   // 0x00000001404D02D0
 void* EmbeddedString155(void*, void*);   // 0x000000014052EE20
@@ -138,7 +138,7 @@ void* sub_000000014102C6F0(void*);   // 0x000000014102C6F0
 void* sub_00000001415B6640(Object_1415B6640*);   // 0x00000001415B6640
 void sub_00000001415D8460(Object_1415D8460_1*, void*);   // 0x00000001415D8460
 void* sub_0000000141614940(Object_141614940*, void*);   // 0x0000000141614940
-void* sub_0000000143701850(void*, void*, void*, void*);   // 0x0000000143701850
+void* OsGetTimeStr(void*, void*, void*, void*);   // 0x0000000143701850
 void* sub_0000000143EF5D40(Object_143EF5D40*, void*, void*, unsigned char, Object_143EF57C0_11);   // 0x0000000143EF5D40
 // iblis: differs the records it takes are written out in this unit
 void* sub_0000000143EF6B70(void*, void*, void*);   // 0x0000000143EF6B70
@@ -168,7 +168,7 @@ void sub_0000000143EF57C0(Object_143EF57C0* pArg1, Object_143EF57C0_2* pArg2)
             void* pLocal6;
             sub_00000001408A5820(&pLocal6, &pLocal5);
             void* pLocal7 = sub_000000014102C6F0(&pLocal6);
-            sub_0000000143701850(aLocal3, (void*)200, StrGetStringByKey(Object_140384160((void*)"ChronicleEntryFoundTimestampFormat")), pLocal7);
+            OsGetTimeStr(aLocal3, (void*)200, StrGetStringByKey(Object_140384160((void*)"ChronicleEntryFoundTimestampFormat")), pLocal7);
         }
         Format(&tLocal4, StrGetStringByKey(Object_140384160((void*)"ChronicleEntryFoundTimestampText")), aLocal3);
         void* pLocal8 = pArg1->p858;
@@ -207,7 +207,7 @@ void sub_0000000143EF57C0(Object_143EF57C0* pArg1, Object_143EF57C0_2* pArg2)
     {
         Object_143EF57C0_8 tLocal16;
         EmbeddedString155(&tLocal16, &pArg2->n80);
-        if (sub_00000001403975D0(&tLocal16))
+        if (empty(&tLocal16))
         {
             void* pLocal17 = sub_00000001415B6640((Object_1415B6640*)pArg1);
             void* pLocal18 = FindTile_140496060((Widget*)pLocal17, "ChronicleRunewordAtlas");
@@ -223,7 +223,7 @@ void sub_0000000143EF57C0(Object_143EF57C0* pArg1, Object_143EF57C0_2* pArg2)
                 FreeBuffer(*(Buffer*)(&tLocal22));
             }
         }
-        if (!sub_00000001403975D0(&tLocal16))
+        if (!empty(&tLocal16))
         {
             sub_0000000143EF5D40((Object_143EF5D40*)pArg1, &tLocal16, &pArg2->n138, pArg2->n1E0, *(Object_143EF57C0_11*)(&pArg2->n38));
         }

@@ -20,10 +20,11 @@ struct Object_1437E3480
 };
 
 unsigned long long SStrLen(char const*);   // 0x00000001403B7930
-void* sub_000000014337AD30(void*);   // 0x000000014337AD30
+void* Allocator_14337AD30(void*);   // 0x000000014337AD30
 void* sub_00000001436EBDC0(void*);   // 0x00000001436EBDC0
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 bool sub_00000001437E4D00(void*, void*, int, int, void*, int);   // 0x00000001437E4D00
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001437E6080(void*, void*, void*);   // 0x00000001437E6080
 void sub_00000001437E6340(void*);   // 0x00000001437E6340
 void* sub_00000001437E7670(void*);   // 0x00000001437E7670
@@ -64,7 +65,7 @@ unsigned char sub_00000001437E3480(char* pArg1, void* pArg2, int nArg3, long lon
     }
     if (nLocal1 == 0)
     {
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return 0;
     }
     long long nLocal2 = 0;
@@ -83,7 +84,7 @@ unsigned char sub_00000001437E3480(char* pArg1, void* pArg2, int nArg3, long lon
     }
     Object_1437E3480_1 tLocal6;
     unsigned char nLocal7;
-    sub_00000001437E6080(&tLocal6, (void*)nLocal3, sub_000000014337AD30(&nLocal7));
+    sub_00000001437E6080(&tLocal6, (void*)nLocal3, Allocator_14337AD30(&nLocal7));
     MultiByteToWideChar(0xFDE9, 0, (void*)nArg4, (int)nLocal2, sub_00000001436EBDC0(&tLocal6), (int)nLocal3);
     int nLocal8 = (int)((long long)sub_00000001437E7670(&tLocal6) << 1);
     void* pLocal9 = sub_00000001436EBDC0(&tLocal6);

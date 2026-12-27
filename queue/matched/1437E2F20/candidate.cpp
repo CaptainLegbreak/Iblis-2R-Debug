@@ -25,7 +25,7 @@ struct Object_1437E2F20_2
     void* p00;                          // 0x00
 };
 
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 bool sub_00000001437E4B80(void*, void*, int, int*, void*, int, int*);   // 0x00000001437E4B80
 
 // 0x00000001437E2F20
@@ -63,7 +63,7 @@ bool sub_00000001437E2F20(Object_1437E2F20* pArg1, void* pArg2, int nArg3, Objec
     }
     if (!nLocal1)
     {
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return false;
     }
     Object_1437E2F20_1 tLocal3;

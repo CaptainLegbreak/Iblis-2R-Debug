@@ -16,7 +16,7 @@ void* sub_00000001437DC480(void*, void*);   // 0x00000001437DC480
 void* sub_00000001437DC520(void*, void*);   // 0x00000001437DC520
 
 // 0x00000001437D9630
-int sub_00000001437D9630(Object_1437D9630* pArg1, char* dest, int destchars)
+int UndecorateObjectName(Object_1437D9630* pArg1, char* dest, int destchars)
 {
     if (SStrLen((char const*)pArg1) < 6 || pArg1->ac00[0] != 46 || pArg1->ac00[3] != 85 || !sub_00000001437DC520(&pArg1->n04, (void*)"?@"))
         return 0;

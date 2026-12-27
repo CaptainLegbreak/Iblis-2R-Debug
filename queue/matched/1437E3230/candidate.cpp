@@ -13,11 +13,12 @@ struct Object_1437E3230
     char _unk0x00[0x120];
 };
 
-void* sub_000000014337AD30(void*);   // 0x000000014337AD30
+void* Allocator_14337AD30(void*);   // 0x000000014337AD30
 void sub_00000001436EB790(void*);   // 0x00000001436EB790
 void* sub_00000001436EBDC0(void*);   // 0x00000001436EBDC0
 void* sub_00000001436FBD20(void*, void*, void*);   // 0x00000001436FBD20
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+// iblis: differs the types here are placeholders, and the code is the same
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 unsigned char sub_00000001437E4D00(void*, void*, int, int, void*, int);   // 0x00000001437E4D00
 void* sub_00000001437E7670(void*);   // 0x00000001437E7670
 extern "C" __declspec(dllimport) int MultiByteToWideChar(int, int, void*, int, void*, int);
@@ -57,7 +58,7 @@ unsigned char sub_00000001437E3230(char* pArg1, void* pArg2, int nArg3, void* pA
     }
     if (nLocal1 == 0)
     {
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return 0;
     }
     int nLocal2 = MultiByteToWideChar(0xFDE9, 0, pArg4, -1, nullptr, 0);
@@ -65,7 +66,7 @@ unsigned char sub_00000001437E3230(char* pArg1, void* pArg2, int nArg3, void* pA
         return 0;
     Object_1437E3230 tLocal3;
     unsigned char nLocal4;
-    sub_00000001436FBD20(&tLocal3, (void*)(long long)nLocal2, sub_000000014337AD30(&nLocal4));
+    sub_00000001436FBD20(&tLocal3, (void*)(long long)nLocal2, Allocator_14337AD30(&nLocal4));
     MultiByteToWideChar(0xFDE9, 0, pArg4, -1, sub_00000001436EBDC0(&tLocal3), nLocal2);
     int nLocal5 = (int)((long long)sub_00000001437E7670(&tLocal3) << 1);
     void* pLocal6 = sub_00000001436EBDC0(&tLocal3);

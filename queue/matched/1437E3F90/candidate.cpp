@@ -9,10 +9,10 @@
 
 void* SStrCopySafe(void*, void*, void*);   // 0x00000001403358A0
 // iblis: differs the function keeps parameters of other sizes
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001437E3F90
-unsigned char sub_00000001437E3F90(int flags, void* pArg2, int nArg3)
+unsigned char SRegGetBaseKey(int flags, void* pArg2, int nArg3)
 {
     int intrn_valresult = 0;
     while (true)
@@ -34,7 +34,7 @@ unsigned char sub_00000001437E3F90(int flags, void* pArg2, int nArg3)
     }
     if (intrn_valresult == 0)
     {
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return 0;
     }
     if (flags & 2)

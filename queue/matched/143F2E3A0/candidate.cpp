@@ -29,13 +29,13 @@ struct D2UIWidgetStrc
     unsigned char n168;                     // 0x168
 };
 
-void* sub_000000014035B680(void*, void*, void*);   // 0x000000014035B680
-bool sub_00000001403670A0(void*, void*);   // 0x00000001403670A0
+void* Str_14035B680(void*, void*, void*);   // 0x000000014035B680
+bool Equals(void*, void*);   // 0x00000001403670A0
 void* sub_0000000140699530(void*);   // 0x0000000140699530
 void sub_000000014158F900();   // 0x000000014158F900
 bool sub_00000001415B5DE0(void*);   // 0x00000001415B5DE0
 void sub_00000001415B5F80(D2UIWidgetStrc*);   // 0x00000001415B5F80
-int sub_00000001436F0B20(int);   // 0x00000001436F0B20
+int OsInputIsKeyDown(int);   // 0x00000001436F0B20
 void sub_0000000143F2EB70(void*);   // 0x0000000143F2EB70
 bool sub_0000000143F31BA0(void*);   // 0x0000000143F31BA0
 void* sub_0000000143F31C10(void*);   // 0x0000000143F31C10
@@ -50,7 +50,7 @@ bool sub_0000000143F2E3A0(D2UIWidgetStrc* pArg1, Object_143F2E3A0_1* pArg2)
     Object_143F2E3A0* pLocal2 = (Object_143F2E3A0*)sub_0000000140699530(pArg2);
     void* pLocal3 = &pArg2->n88;
     Object_143F2E3A0_2 tLocal4;
-    if (sub_00000001403670A0(pLocal3, sub_000000014035B680(&tLocal4, (void*)"KeyDown", (void*)7)) && sub_00000001436F0B20(17))
+    if (Equals(pLocal3, Str_14035B680(&tLocal4, (void*)"KeyDown", (void*)7)) && OsInputIsKeyDown(17))
     {
         if (pLocal2->n10 == 90)
         {
@@ -62,7 +62,7 @@ bool sub_0000000143F2E3A0(D2UIWidgetStrc* pArg1, Object_143F2E3A0_1* pArg2)
     {
         void* pLocal5 = &pArg2->n88;
         Object_143F2E3A0_3 tLocal6;
-        if (sub_00000001403670A0(pLocal5, sub_000000014035B680(&tLocal6, (void*)"ControllerActionBegin", (void*)21)))
+        if (Equals(pLocal5, Str_14035B680(&tLocal6, (void*)"ControllerActionBegin", (void*)21)))
         {
             if (pLocal2->n10 == 22 && sub_00000001415B5DE0(pArg1))
             {

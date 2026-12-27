@@ -19,8 +19,10 @@ struct Object_143BC6A10_2
 };
 
 
+namespace google { namespace protobuf { namespace internal { namespace FunctionClosure0 { void Run(Object_143BC6A10* pArg1); } } } }
+
 // 0x0000000143BC6A10
-void sub_0000000143BC6A10(Object_143BC6A10* pArg1)
+void google::protobuf::internal::FunctionClosure0::Run(Object_143BC6A10* pArg1)
 {
     unsigned char needs_delete = pArg1->n10;
     ((void (*)())pArg1->p08)();

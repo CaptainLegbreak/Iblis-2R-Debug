@@ -11,7 +11,7 @@ void sub_00000001437AE7A0(void*, unsigned char);   // 0x00000001437AE7A0
 // iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001437AE4E0
-void sub_00000001437AE4E0(Object_1437AE4E0** watcher_)
+void bcStopFileWatcher(Object_1437AE4E0** watcher_)
 {
     Object_1437AE4E0* watcher = *watcher_;
     if (!watcher)

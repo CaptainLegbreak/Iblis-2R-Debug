@@ -33,7 +33,7 @@ void* sub_0000000140352640(void**, void**);   // 0x0000000140352640
 void sub_00000001437822F0(Object_1437822F0*);   // 0x00000001437822F0
 void* _bcWalkStack(Object_143782350*);   // 0x0000000143782350
 int sub_0000000143782450(Object_143782450*);   // 0x0000000143782450
-bool sub_0000000143782490(Object_143782490*, void*);   // 0x0000000143782490
+bool _bcCaptureThreadContext(Object_143782490*, void*);   // 0x0000000143782490
 unsigned long long sub_000000014378F9F0();   // 0x000000014378F9F0
 bool sub_00000001437D2BF0(void*, void*, unsigned long long);   // 0x00000001437D2BF0
 void* sub_00000001437D2EC0(Object_1437D2EC0*);   // 0x00000001437D2EC0
@@ -49,7 +49,7 @@ void* sub_00000001437D2680(void* pArg1, void* pArg2, unsigned long long nArg3, v
     }
     else
     {
-        if (!sub_0000000143782490((Object_143782490*)(&tLocal4), pArg1))
+        if (!_bcCaptureThreadContext((Object_143782490*)(&tLocal4), pArg1))
         {
             void* pLocal1 = 0;
             sub_00000001437822F0((Object_1437822F0*)(&tLocal4));

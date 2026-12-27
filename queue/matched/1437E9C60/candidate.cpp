@@ -64,7 +64,7 @@ void* SStrCopySafe(void*, void*, void*);   // 0x00000001403358A0
 void* sub_00000001437E8A20(void*);   // 0x00000001437E8A20
 
 // 0x00000001437E9C60
-int sub_00000001437E9C60(void* address, void* moduleName, void* moduleNameSize, void* symbolName, void* symbolNameSize, Object_1437E9C60_5* symbolDisplacement, Object_1437E9C60_1* fileName, int fileNameSize, Object_1437E9C60_2* lineNumber)
+int sDbgHelpGetStackFrameInfo(void* address, void* moduleName, void* moduleNameSize, void* symbolName, void* symbolNameSize, Object_1437E9C60_5* symbolDisplacement, Object_1437E9C60_1* fileName, int fileNameSize, Object_1437E9C60_2* lineNumber)
 {
     int err = 0;
     Object_1437E9C60 tLocal2 = {};

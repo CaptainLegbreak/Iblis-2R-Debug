@@ -37,7 +37,7 @@ struct Object_1437E9640_4
     unsigned char n1C;                  // 0x1C
 };
 
-void sub_00000001437E9310(void*, void*, void*, void*);   // 0x00000001437E9310
+void sFillDebugInfo(void*, void*, void*, void*);   // 0x00000001437E9310
 // iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001437E9640
@@ -56,7 +56,7 @@ void sub_00000001437E9640(void* image, Object_1437E9640_1* ntHeaders, Object_143
             {
                 if (entry->n0C == 2)
                 {
-                    sub_00000001437E9310(image, &((char*)image)[entry->n14], (void*)(unsigned long long)entry->n10, data);
+                    sFillDebugInfo(image, &((char*)image)[entry->n14], (void*)(unsigned long long)entry->n10, data);
                     return;
                 }
             }

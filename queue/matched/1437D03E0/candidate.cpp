@@ -85,9 +85,9 @@ struct Object_1437D03E0_6
 
 extern char g_0000000148274D0A[];   // 0x0000000148274D0A
 bool sub_00000001437CFF10();   // 0x00000001437CFF10
-void* sub_00000001437D0050(void*, void*, void*);   // 0x00000001437D0050
-void* sub_00000001437D00C0(void*, void*, void*);   // 0x00000001437D00C0
-void* sub_00000001437D0270(void*, int, void*, void*);   // 0x00000001437D0270
+void* _bcGetWideString(void*, void*, void*);   // 0x00000001437D0050
+void* _bcGetTitleWideString(void*, void*, void*);   // 0x00000001437D00C0
+void* _bcGetFileLineWideString(void*, int, void*, void*);   // 0x00000001437D0270
 // iblis: differs the result is used here
 int sub_00000001437D1340(void*);   // 0x00000001437D1340
 int sub_00000001437D1350(void*);   // 0x00000001437D1350
@@ -96,21 +96,21 @@ void* sub_00000001437D13C0(void*);   // 0x00000001437D13C0
 // 0x00000001437D03E0
 bool sub_00000001437D03E0(void* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, int nArg6, Object_1437D03E0_6* pArg7)
 {
-    unsigned long long nLocal1 = (unsigned long long)(&((Object_1437D03E0*)sub_00000001437D00C0(pArg2, 0, 0))->n01);
+    unsigned long long nLocal1 = (unsigned long long)(&((Object_1437D03E0*)_bcGetTitleWideString(pArg2, 0, 0))->n01);
     void* pLocal2 = _alloca(nLocal1 << 1);
-    sub_00000001437D00C0(pArg2, pLocal2, (void*)nLocal1);
-    unsigned long long nLocal3 = (unsigned long long)(&((Object_1437D03E0_1*)sub_00000001437D0050(pArg3, 0, 0))->n01);
+    _bcGetTitleWideString(pArg2, pLocal2, (void*)nLocal1);
+    unsigned long long nLocal3 = (unsigned long long)(&((Object_1437D03E0_1*)_bcGetWideString(pArg3, 0, 0))->n01);
     void* pLocal4 = _alloca(nLocal3 << 1);
-    sub_00000001437D0050(pArg3, pLocal4, (void*)nLocal3);
-    void* pLocal5 = sub_00000001437D0270(pArg5, nArg6, 0, 0);
-    unsigned long long nLocal6 = (unsigned long long)sub_00000001437D0050(pArg4, 0, 0);
+    _bcGetWideString(pArg3, pLocal4, (void*)nLocal3);
+    void* pLocal5 = _bcGetFileLineWideString(pArg5, nArg6, 0, 0);
+    unsigned long long nLocal6 = (unsigned long long)_bcGetWideString(pArg4, 0, 0);
     void* pLocal7 = pLocal5 > (void*)0 && nLocal6 > 0 ? (void*)"\n\n" : (void*)g_0000000148274D0A;
-    unsigned long long nLocal8 = (unsigned long long)sub_00000001437D0050(pLocal7, 0, 0);
+    unsigned long long nLocal8 = (unsigned long long)_bcGetWideString(pLocal7, 0, 0);
     void* pLocal9 = (char*)((char*)pLocal5 + nLocal8) + nLocal6 + 1;
     void* pLocal10 = _alloca((long long)pLocal9 << 1);
-    unsigned long long nLocal11 = (unsigned long long)sub_00000001437D0270(pArg5, nArg6, pLocal10, pLocal9);
-    nLocal11 += (unsigned long long)sub_00000001437D0050(pLocal7, (short*)pLocal10 + (nLocal11), (char*)pLocal9 - nLocal11);
-    nLocal11 += (unsigned long long)sub_00000001437D0050(pArg4, (short*)pLocal10 + (nLocal11), (char*)pLocal9 - nLocal11);
+    unsigned long long nLocal11 = (unsigned long long)_bcGetFileLineWideString(pArg5, nArg6, pLocal10, pLocal9);
+    nLocal11 += (unsigned long long)_bcGetWideString(pLocal7, (short*)pLocal10 + (nLocal11), (char*)pLocal9 - nLocal11);
+    nLocal11 += (unsigned long long)_bcGetWideString(pArg4, (short*)pLocal10 + (nLocal11), (char*)pLocal9 - nLocal11);
     bool nLocal12 = IsDebuggerPresent() || sub_00000001437CFF10();
     Object_1437D03E0_2 tLocal13;
     tLocal13.n00 = 1;

@@ -14,9 +14,12 @@ struct Object_14536AF80
 };
 
 int sub_000000014536B110(void*, void*, void*);   // 0x000000014536B110
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014536B1C0(unsigned int);   // 0x000000014536B1C0
-int sub_000000014536B1F0(void*, void*, void*);   // 0x000000014536B1F0
+int OsVersionToStringWindows(void*, void*, void*);   // 0x000000014536B1F0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014536B550(void*, void*, void*);   // 0x000000014536B550
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014536B920(void*, void*, void*, void*, void*);   // 0x000000014536B920
 int sub_000000014536BCF0(void*, void*, void*, void*, void*, void*, void*);   // 0x000000014536BCF0
 
@@ -28,7 +31,7 @@ int sub_000000014536AF80(void* pArg1, void* pArg2, Object_14536AF80* pArg3)
     switch (pArg3->n00)
     {
     case 10:
-        return sub_000000014536B1F0(pArg1, pArg2, pArg3);
+        return OsVersionToStringWindows(pArg1, pArg2, pArg3);
     case 4:
     case 6:
         return sub_000000014536B550(pArg1, pArg2, pArg3);

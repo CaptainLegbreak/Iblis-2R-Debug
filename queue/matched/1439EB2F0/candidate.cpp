@@ -7,8 +7,9 @@ struct Object_1439EB2F0
     int n4000;                              // 0x4000
 };
 
-int sub_00000001439EA2C0(unsigned int);   // 0x00000001439EA2C0
+int tact_LZ4_compressBound(unsigned int);   // 0x00000001439EA2C0
 void sub_00000001439ECDB0(void*, int, int);   // 0x00000001439ECDB0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001439ECF00(void*, void*, void*, unsigned int, void*, int, int, int, int, int, int);   // 0x00000001439ECF00
 
 // 0x00000001439EB2F0
@@ -17,7 +18,7 @@ void sub_00000001439EB2F0(Object_1439EB2F0* pArg1, void* pArg2, void* pArg3, int
     Object_1439EB2F0* pLocal1 = pArg1;
     if (nArg6 < 1)
         nArg6 = 1;
-    if (nArg5 >= sub_00000001439EA2C0(nArg4))
+    if (nArg5 >= tact_LZ4_compressBound(nArg4))
     {
         if (nArg4 < 0x1000B)
         {

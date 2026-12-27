@@ -16,10 +16,10 @@ struct Object_1437EA4A0
     char _unk0x38[0x8];
 };
 
-void sub_00000001437E83C0(void(*)(void*,void*,void*), void*, char, int);   // 0x00000001437E83C0
+void sLogSeparatorLine(void(*)(void*,void*,void*), void*, char, int);   // 0x00000001437E83C0
 
 // 0x00000001437EA4A0
-void sub_00000001437EA4A0(void* logLineProc, void* logLineProcParam)
+void ShowMemoryUsage(void* logLineProc, void* logLineProcParam)
 {
     Object_1437EA4A0 meminfo;
     meminfo.n00 = 64;
@@ -30,5 +30,5 @@ void sub_00000001437EA4A0(void* logLineProc, void* logLineProcParam)
     ((void (*)(void*, void*, void*))logLineProc)(logLineProcParam, (void*)"Page file:              %llu", meminfo.p18);
     ((void (*)(void*, void*, void*))logLineProc)(logLineProcParam, (void*)"Total virtual memory:   %llu", meminfo.p28);
     ((void (*)(void*, void*, void*))logLineProc)(logLineProcParam, (void*)"Free virtual memory:    %llu", meminfo.p30);
-    sub_00000001437E83C0((void(*)(void*,void*,void*))logLineProc, logLineProcParam, 45, 1);
+    sLogSeparatorLine((void(*)(void*,void*,void*))logLineProc, logLineProcParam, 45, 1);
 }

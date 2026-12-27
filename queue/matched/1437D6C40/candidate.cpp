@@ -51,8 +51,8 @@ int SStrPrintf(char*, unsigned long long, char const*, ...);   // 0x00000001437D
 namespace SErrStatic { 
 void* Get();   // 0x00000001437E1C10
 }
-void* sub_000000014536A1D0(int);   // 0x000000014536A1D0
-void sub_000000014536A230(int, void*);   // 0x000000014536A230
+void* OsTlsGetValue(int);   // 0x000000014536A1D0
+void OsTlsSetValue(int, void*);   // 0x000000014536A230
 // iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001437D6C40
@@ -70,7 +70,7 @@ void SErrClearFrameEx(int textBlockNum, void* threadEntry)
         sub_000000014033A950((sub_000000014033A950_Object*)(&lock));
         return;
     }
-    void* base = sub_000000014536A1D0(serrstatic->n11020);
+    void* base = OsTlsGetValue(serrstatic->n11020);
     if (!base)
     {
         void* pLocal6 = (void*)69644;
@@ -78,7 +78,7 @@ void SErrClearFrameEx(int textBlockNum, void* threadEntry)
         void* pLocal7 = &nLocal8;
         base = sub_00000001436FFFC0(pLocal6, ((Object_1437D6C40_3*)sub_00000001414C0AC0(pLocal7, 0))->n00, 0);
         sub_00000001403361E0(base, pLocal6);
-        sub_000000014536A230(serrstatic->n11020, base);
+        OsTlsSetValue(serrstatic->n11020, base);
         if (!threadEntry)
         {
             threadEntry = (void*)0xFFFFFFFFFFFFFFFFULL;

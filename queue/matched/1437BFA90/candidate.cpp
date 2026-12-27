@@ -3,7 +3,7 @@
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
 // 0x00000001437BFA90
-int sub_00000001437BFA90(void* pArg1)
+int decimalLength17(void* pArg1)
 {
     (void)(pArg1 < (void*)0x16345785D8A0000 || (_wassert((wchar_t const*)L"v < 100000000000000000L", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\src\\ryu\\d2s.cpp", 189), 0));
     if (pArg1 >= (void*)0x2386F26FC10000)

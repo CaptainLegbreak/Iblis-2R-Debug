@@ -4,7 +4,7 @@
 
 
 // 0x0000000144F09540
-void* sub_0000000144F09540(void* valuePtr, void* exchange, void* comparand)
+void* SInterlockedCompareExchangePointer(void* valuePtr, void* exchange, void* comparand)
 {
     return (void*)(long long)_InterlockedCompareExchangePointer((void* volatile*)valuePtr, exchange, comparand);
 }

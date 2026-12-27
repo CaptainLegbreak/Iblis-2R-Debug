@@ -9,8 +9,10 @@ struct Object_143BCE1B0
 
 void* sub_00000001456DF130(int, void*);   // 0x00000001456DF130
 
+namespace google { namespace protobuf { namespace io { namespace CodedOutputStream { void* WriteVarint32ToArray(unsigned int value, Object_143BCE1B0* target); } } } }
+
 // 0x0000000143BCE1B0
-void* sub_0000000143BCE1B0(unsigned int value, Object_143BCE1B0* target)
+void* google::protobuf::io::CodedOutputStream::WriteVarint32ToArray(unsigned int value, Object_143BCE1B0* target)
 {
     if (value < 128)
     {

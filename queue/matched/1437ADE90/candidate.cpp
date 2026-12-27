@@ -3,7 +3,7 @@
 extern "C" __declspec(dllimport) int WaitForSingleObject(void*, int);
 
 // 0x00000001437ADE90
-bool sub_00000001437ADE90(void** sem_)
+bool bcTryWaitForSemaphore(void** sem_)
 {
     void* sem = *sem_;
     int result = WaitForSingleObject(sem, 0);

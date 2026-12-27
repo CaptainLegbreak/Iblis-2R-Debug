@@ -2,7 +2,7 @@
 #include <cstring>
 
 extern unsigned char g_00000001482758E0[];   // 0x00000001482758E0
-int sub_00000001437D5130(unsigned int);   // 0x00000001437D5130
+int decimalLength9(unsigned int);   // 0x00000001437D5130
 
 // 0x00000001437D49F0
 int sub_00000001437D49F0(void* v, unsigned char sign, unsigned char* result)
@@ -14,7 +14,7 @@ int sub_00000001437D49F0(void* v, unsigned char sign, unsigned char* result)
         ++index;
     }
     unsigned int output = (int)v;
-    unsigned int olength = sub_00000001437D5130(output);
+    unsigned int olength = decimalLength9(output);
     unsigned int i = 0;
     while (output >= 0x2710)
     {

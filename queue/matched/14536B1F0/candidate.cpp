@@ -20,7 +20,7 @@ bool sub_000000014536C170(void*);   // 0x000000014536C170
 bool sub_000000014536C190(void*);   // 0x000000014536C190
 
 // 0x000000014536B1F0
-void sub_000000014536B1F0(void* dst, void* len, Object_14536B1F0* ver)
+void OsVersionToStringWindows(void* dst, void* len, Object_14536B1F0* ver)
 {
     void* osName = g_00000001494069A7;
     if (sub_000000014536C170(ver))

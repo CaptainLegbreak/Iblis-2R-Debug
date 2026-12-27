@@ -7,7 +7,7 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 bool sub_00000001437E4A60(void*, int);   // 0x00000001437E4A60
 
 // 0x00000001437E1E00
@@ -33,7 +33,7 @@ bool sub_00000001437E1E00(char* pArg1, int nArg2)
     }
     if (nLocal1 == 0)
     {
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return false;
     }
     return sub_00000001437E4A60(pArg1, nArg2);

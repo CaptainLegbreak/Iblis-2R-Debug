@@ -17,18 +17,18 @@ struct Object_1437DDE90_2
     char n00;                           // 0x00
 };
 
-bool sub_00000001437DF920(char);   // 0x00000001437DF920
+bool IsHexDigit(char);   // 0x00000001437DF920
 unsigned char sub_00000001437DF990(char);   // 0x00000001437DF990
 
 // 0x00000001437DDE90
-void sub_00000001437DDE90(void* string, Object_1437DDE90* val)
+void SStrHexToUint128(void* string, Object_1437DDE90* val)
 {
     val->p00 = 0;
     val->p08 = 0;
     unsigned long long s = (unsigned long long)string;
     for (; ((Object_1437DDE90_1*)s)->n00; ++s)
     {
-        if (sub_00000001437DF920(((Object_1437DDE90_1*)s)->n00))
+        if (IsHexDigit(((Object_1437DDE90_1*)s)->n00))
         {
             break;
         }
@@ -36,7 +36,7 @@ void sub_00000001437DDE90(void* string, Object_1437DDE90* val)
     unsigned long long e = s;
     for (; ((Object_1437DDE90_2*)e)->n00; ++e)
     {
-        if (!sub_00000001437DF920(((Object_1437DDE90_2*)e)->n00))
+        if (!IsHexDigit(((Object_1437DDE90_2*)e)->n00))
         {
             break;
         }

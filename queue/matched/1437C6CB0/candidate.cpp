@@ -57,47 +57,57 @@ struct Interface_1437C6CB0_2
     virtual void vf4(Temp);
 };
 
-void* sub_0000000143532A80(long long*);   // 0x0000000143532A80
-void* sub_0000000143533210(Object_143533210*);   // 0x0000000143533210
-bool sub_0000000143533330(long long*);   // 0x0000000143533330
-void* sub_00000001435471D0(void*);   // 0x00000001435471D0
+namespace bcString {
+void* Allocator(long long*);   // 0x0000000143532A80
+}
+namespace bcString {
+void* _AsDynamic(Object_143533210*);   // 0x0000000143533210
+}
+namespace bcString {
+bool _IsEmbedded(long long*);   // 0x0000000143533330
+}
+namespace bcString {
+void* Size(void*);   // 0x00000001435471D0
 // iblis: differs the types here are placeholders, and the code is the same
+}
 void sub_00000001435488D0(Object_143533210*, unsigned int);   // 0x00000001435488D0
 void sub_0000000143548980(Object_143548980*, unsigned int);   // 0x0000000143548980
-int sub_00000001437C7400(void*);   // 0x00000001437C7400
+namespace bcString {
+int Capacity(void*);   // 0x00000001437C7400
+}
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x00000001437C6CB0
 void sub_00000001437C6CB0(Object_1437C6CB0_1* pArg1, unsigned int nArg2)
 {
 #line 196 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\src\\string_buffer.cpp"
-    D2_ASSERT_TEXT(nArg2 <= (unsigned int)sub_00000001437C7400(pArg1), "newSize <= Capacity()");
+    D2_ASSERT_TEXT(nArg2 <= (unsigned int)bcString::Capacity(pArg1), "newSize <= Capacity()");
 #line 197 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\src\\string_buffer.cpp"
-    D2_ASSERT_TEXT(nArg2 >= (unsigned int)(long long)sub_00000001435471D0(pArg1), "newSize >= Size()");
-    if (sub_0000000143533330((long long*)pArg1))
+    D2_ASSERT_TEXT(nArg2 >= (unsigned int)(long long)bcString::Size(pArg1), "newSize >= Size()");
+    if (bcString::_IsEmbedded((long long*)pArg1))
     {
         return;
     }
     if (nArg2 <= 23)
     {
-        Object_1437C6CB0* pLocal1 = (Object_1437C6CB0*)sub_0000000143533210((Object_143533210*)pArg1);
+        Object_1437C6CB0* pLocal1 = (Object_1437C6CB0*)bcString::_AsDynamic((Object_143533210*)pArg1);
         unsigned int size = pLocal1->n08;
         void* data = pLocal1->p00;
         memcpy(&pArg1->n08, data, (unsigned long long)size);
-        void* pLocal4 = sub_0000000143532A80((long long*)pArg1);
+        void* pLocal4 = bcString::Allocator((long long*)pArg1);
         ((Interface_1437C6CB0*)pLocal4)->vf4(data);
         sub_0000000143548980((Object_143548980*)pArg1, size);
         return;
     }
-    if (nArg2 < ((Object_1437C6CB0_2*)sub_0000000143533210((Object_143533210*)pArg1))->n0C)
+    if (nArg2 < ((Object_1437C6CB0_2*)bcString::_AsDynamic((Object_143533210*)pArg1))->n0C)
     {
-        void* pLocal5 = sub_0000000143532A80((long long*)pArg1);
+        void* pLocal5 = bcString::Allocator((long long*)pArg1);
         void* mem = ((Interface_1437C6CB0_1*)pLocal5)->vf1((unsigned long long)(nArg2 + 1), 16);
 #line 218 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\src\\string_buffer.cpp"
         D2_ASSERT_TEXT(mem, "mem != nullptr");
-        Object_1437C6CB0_3* pLocal7 = (Object_1437C6CB0_3*)sub_0000000143533210((Object_143533210*)pArg1);
+        Object_1437C6CB0_3* pLocal7 = (Object_1437C6CB0_3*)bcString::_AsDynamic((Object_143533210*)pArg1);
         memcpy(mem, pLocal7->p00, (unsigned long long)pLocal7->n08);
-        void* pLocal8 = sub_0000000143532A80((long long*)pArg1);
+        void* pLocal8 = bcString::Allocator((long long*)pArg1);
         ((Interface_1437C6CB0_2*)pLocal8)->vf4(Temp{ pLocal7->p00 });
         pLocal7->n0C = nArg2;
         pLocal7->p00 = mem;

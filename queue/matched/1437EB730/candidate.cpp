@@ -20,7 +20,7 @@ struct Object_1437EB730
 extern char g_00000001482773B7[];   // 0x00000001482773B7
 
 // 0x00000001437EB730
-void sub_00000001437EB730(void* logLineProc, void* logLineProcParam, Object_1437EB730* context)
+void sLogContextSSERegisters(void* logLineProc, void* logLineProcParam, Object_1437EB730* context)
 {
     unsigned int x = 0;
     for (; x < 16; x += 2)

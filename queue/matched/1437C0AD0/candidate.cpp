@@ -9,7 +9,7 @@ struct Object_1437C0AD0
 
 
 // 0x00000001437C0AD0
-bool sub_00000001437C0AD0(void* ieeeMantissa, int ieeeExponent, Object_1437C0AD0* v)
+bool d2d_small_int(void* ieeeMantissa, int ieeeExponent, Object_1437C0AD0* v)
 {
     unsigned long long nLocal1 = (long long)ieeeMantissa | 0x10000000000000LL;
     int e2 = ieeeExponent - 0x433;

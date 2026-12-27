@@ -29,8 +29,12 @@ void* sub_0000000140FA1B80(void*);   // 0x0000000140FA1B80
 void* sub_0000000140FA1CA0(void*);   // 0x0000000140FA1CA0
 bool sub_0000000143BCC450(void*, void*);   // 0x0000000143BCC450
 // iblis: differs structs passed by value are written the way the compiler passes them
-int sub_0000000143BCDA40(int);   // 0x0000000143BCDA40
-int sub_0000000143BCDA50(int);   // 0x0000000143BCDA50
+namespace google { namespace protobuf { namespace internal { namespace WireFormatLite {
+int GetTagFieldNumber(int);   // 0x0000000143BCDA40
+} } } }
+namespace google { namespace protobuf { namespace internal { namespace WireFormatLite {
+int GetTagWireType(int);   // 0x0000000143BCDA50
+} } } }
 bool sub_0000000143BD3E60(void*, void*);   // 0x0000000143BD3E60
 bool sub_0000000143BE5910(void*, void*);   // 0x0000000143BE5910
 bool sub_0000000143BE59E0(void*, void*);   // 0x0000000143BE59E0
@@ -53,7 +57,7 @@ bool sub_0000000143C1C350(Object_143C1C350_1* pArg1, void* pArg2)
         {
             goto L_3C1C58D;
         }
-        switch (sub_0000000143BCDA40(nLocal2))
+        switch (google::protobuf::internal::WireFormatLite::GetTagFieldNumber(nLocal2))
         {
         case 1:
             if (nLocal2 == 10)
@@ -148,7 +152,7 @@ L_3C1C545:;
             break;
         default:
 L_3C1C58D:;
-            if (!nLocal2 || sub_0000000143BCDA50(nLocal2) == 4)
+            if (!nLocal2 || google::protobuf::internal::WireFormatLite::GetTagWireType(nLocal2) == 4)
             {
                 goto L_3C1C5D1;
             }

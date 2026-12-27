@@ -44,7 +44,7 @@ void* sub_00000001419B0410(void*, void*);   // 0x00000001419B0410
 void sub_00000001419B0520(void*, void*);   // 0x00000001419B0520
 void* bcStringCopy(void*, void*);   // 0x0000000142B129F0
 int sub_0000000142F387F0(void*);   // 0x0000000142F387F0
-bool sub_000000014378E300(char*);   // 0x000000014378E300
+bool bcIsRootPath(char*);   // 0x000000014378E300
 bool sub_00000001437906D0(void*);   // 0x00000001437906D0
 bool sub_00000001437975D0(void*);   // 0x00000001437975D0
 bool sub_00000001437AEDD0(void*);   // 0x00000001437AEDD0
@@ -65,7 +65,7 @@ bool sub_00000001437AE2F0(Object_1437AE2F0_1** watcher_, void* allocator, void* 
     Object_1437AE2F0_2 tLocal2;
     Object_1437AE2F0_3 guard;
     sub_00000001437AF5C0(&guard, sub_00000001437AF610(&tLocal2, allocator, &watcher));
-    if (sub_000000014378E300((char*)path))
+    if (bcIsRootPath((char*)path))
         sub_00000001419B0520(watcher.p00, path);
     else
     {

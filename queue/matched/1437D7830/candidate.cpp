@@ -19,7 +19,7 @@ struct Object_1437D7830
 
 extern void* g_000000014B087098;   // 0x000000014B087098
 void sub_000000014033AB80(void*);   // 0x000000014033AB80
-void sub_000000014536A180(int);   // 0x000000014536A180
+void OsTlsFree(int);   // 0x000000014536A180
 extern "C" __declspec(dllimport) void* GetProcessHeap();
 extern "C" __declspec(dllimport) void HeapFree(void*, int, void*);
 
@@ -27,7 +27,7 @@ extern "C" __declspec(dllimport) void HeapFree(void*, int, void*);
 void sub_00000001437D7830(Object_1437D7830* pArg1)
 {
     g_000000014B087098 = nullptr;
-    sub_000000014536A180(pArg1->n11020);
+    OsTlsFree(pArg1->n11020);
     pArg1->n10 = 0;
     while (pArg1->p08)
     {

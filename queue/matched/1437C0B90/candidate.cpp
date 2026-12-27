@@ -25,10 +25,10 @@ extern char g_00000001482730B0[];   // 0x00000001482730B0
 extern char g_0000000148273140[];   // 0x0000000148273140
 void* sub_00000001437BF690(double);   // 0x00000001437BF690
 void* sub_00000001437BF790(unsigned long long);   // 0x00000001437BF790
-int sub_00000001437BFA90(void*);   // 0x00000001437BFA90
-Object_1437C0B90_2 sub_00000001437BFC40(void*, int);   // 0x00000001437BFC40
+int decimalLength17(void*);   // 0x00000001437BFA90
+Object_1437C0B90_2 d2d(void*, int);   // 0x00000001437BFC40
 // iblis: differs it hands back a struct
-bool sub_00000001437C0AD0(void*, int, Object_1437C0AD0*);   // 0x00000001437C0AD0
+bool d2d_small_int(void*, int, Object_1437C0AD0*);   // 0x00000001437C0AD0
 int sub_00000001437C16A0(void*);   // 0x00000001437C16A0
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
@@ -44,7 +44,7 @@ int sub_00000001437C0B90(double fArg1, Object_1437C0B90* pArg2, int nArg3)
         return 0;
     }
     Object_1437C0B90_1 tLocal5;
-    unsigned char nLocal4 = (unsigned char)sub_00000001437C0AD0(pLocal2, nLocal3, (Object_1437C0AD0*)(&tLocal5));
+    unsigned char nLocal4 = (unsigned char)d2d_small_int(pLocal2, nLocal3, (Object_1437C0AD0*)(&tLocal5));
     if (nLocal4)
     {
         for (;;)
@@ -61,11 +61,11 @@ int sub_00000001437C0B90(double fArg1, Object_1437C0B90* pArg2, int nArg3)
     }
     else
     {
-        *(Object_1437C0B90_2*)(&tLocal5) = sub_00000001437BFC40(pLocal2, nLocal3);
+        *(Object_1437C0B90_2*)(&tLocal5) = d2d(pLocal2, nLocal3);
     }
     pArg2->n00 = (unsigned long long)tLocal5.p00;
     int nLocal8 = tLocal5.n08;
-    int nLocal9 = sub_00000001437BFA90(tLocal5.p00);
+    int nLocal9 = decimalLength17(tLocal5.p00);
     nLocal8 = nLocal8 + nLocal9 - 1;
     if (nLocal9 < nArg3)
     {

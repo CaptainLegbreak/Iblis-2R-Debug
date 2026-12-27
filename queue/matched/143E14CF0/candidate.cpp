@@ -8,7 +8,9 @@ struct Object_143E14CF0
 };
 
 extern char g_0000000148937E60[];   // 0x0000000148937E60
-void sub_0000000143BC5BF0();   // 0x0000000143BC5BF0
+namespace google { namespace protobuf {
+void StartupProtobufLibrary();   // 0x0000000143BC5BF0
+} }
 void* sub_0000000143E15360(void*);   // 0x0000000143E15360
 
 // 0x0000000143E14CF0
@@ -17,6 +19,6 @@ void* sub_0000000143E14CF0(Object_143E14CF0* pArg1, void* pArg2)
     sub_0000000143E15360(pArg1);
     pArg1->p00 = g_0000000148937E60;
     pArg1->p08 = pArg2;
-    sub_0000000143BC5BF0();
+    google::protobuf::StartupProtobufLibrary();
     return pArg1;
 }

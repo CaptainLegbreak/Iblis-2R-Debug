@@ -26,12 +26,13 @@ struct Object_1437E4130
     char _unk0x00[0x210];
 };
 
-void* sub_000000014337AD30(void*);   // 0x000000014337AD30
+void* Allocator_14337AD30(void*);   // 0x000000014337AD30
 void sub_00000001436EB790(void*);   // 0x00000001436EB790
 void* sub_00000001436EBDC0(void*);   // 0x00000001436EBDC0
 void* sub_00000001436FBD20(void*, void*, void*);   // 0x00000001436FBD20
+// iblis: differs the types here are placeholders, and the code is the same
 wchar_t* sub_0000000143714E30(wchar_t const*, wchar_t);   // 0x0000000143714E30
-int sub_00000001437E4080(int);   // 0x00000001437E4080
+int BuildSamFromFlags(int);   // 0x00000001437E4080
 void* sub_00000001437E5E40(void*, void*);   // 0x00000001437E5E40
 void* sub_00000001437E6020(void*, void*);   // 0x00000001437E6020
 void sub_00000001437E64A0(void*);   // 0x00000001437E64A0
@@ -46,7 +47,7 @@ extern "C" __declspec(dllimport) int RegQueryInfoKeyW(void*, int, int, int, void
 // 0x00000001437E4130
 int sub_00000001437E4130(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
-    int nLocal1 = sub_00000001437E4080(nArg4);
+    int nLocal1 = BuildSamFromFlags(nArg4);
     Object_1437E4130 tLocal2;
     if (!MultiByteToWideChar(0xFDE9, 0, pArg2, -1, &tLocal2, 260))
         return GetLastError();
@@ -66,7 +67,7 @@ int sub_00000001437E4130(void* pArg1, void* pArg2, void* pArg3, int nArg4)
     }
     Object_1437E4130_3 tLocal9;
     unsigned char nLocal10;
-    sub_00000001436FBD20(&tLocal9, (void*)(long long)nLocal7, sub_000000014337AD30(&nLocal10));
+    sub_00000001436FBD20(&tLocal9, (void*)(long long)nLocal7, Allocator_14337AD30(&nLocal10));
     MultiByteToWideChar(0xFDE9, 0, pArg3, -1, sub_00000001436EBDC0(&tLocal9), nLocal7);
     void* pLocal11 = sub_00000001436EBDC0(&tLocal9);
     void* pLocal12 = pLocal3;

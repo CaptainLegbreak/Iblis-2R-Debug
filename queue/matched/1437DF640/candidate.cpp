@@ -1,13 +1,13 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-int sub_00000001437DF4D0(unsigned int);   // 0x00000001437DF4D0
+int StripUppercaseAccent(unsigned int);   // 0x00000001437DF4D0
 int sub_00000001437DF600(void*, int*);   // 0x00000001437DF600
 
 // 0x00000001437DF640
-bool sub_00000001437DF640(int u1, long long* string1, int u2, long long* string2)
+bool SortUppercaseEquivalent(int u1, long long* string1, int u2, long long* string2)
 {
-    if (sub_00000001437DF4D0(u1) == sub_00000001437DF4D0(u2))
+    if (StripUppercaseAccent(u1) == StripUppercaseAccent(u2))
     {
         if (u1 != u2)
         {

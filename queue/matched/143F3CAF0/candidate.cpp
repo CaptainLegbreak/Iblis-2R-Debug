@@ -9,13 +9,13 @@ struct Object_143F3CAF0
 
 void* sub_000000014033DC20(void*);   // 0x000000014033DC20
 // iblis: differs the class name of a placeholder constructor is not the function's name
-int sub_0000000143712550(void*);   // 0x0000000143712550
+int OsClipboardPutString(void*);   // 0x0000000143712550
 void LogWrite(void*, int, void*, int, void*, ...);   // 0x00000001437D6450
 // iblis: differs this caller does not show the class behind the pointer
 
 // 0x0000000143F3CAF0
 void sub_0000000143F3CAF0(Object_143F3CAF0* pArg1)
 {
-    if (!sub_0000000143712550(sub_000000014033DC20(&pArg1->n2B0)))
+    if (!OsClipboardPutString(sub_000000014033DC20(&pArg1->n2B0)))
         LogWrite((void*)"LootFilterExport", 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterExportProfileModal.cpp", 56, (void*)"Failed to copy profile code to clipboard!");
 }

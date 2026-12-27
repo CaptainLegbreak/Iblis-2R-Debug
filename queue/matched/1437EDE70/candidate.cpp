@@ -27,7 +27,7 @@ struct Object_1437EDE70_1
 extern int g_0000000148277310;   // 0x0000000148277310
 extern int g_0000000148277318;   // 0x0000000148277318
 extern int g_0000000148277320;   // 0x0000000148277320
-void sub_00000001437EA770(void*, int, void*, void*, void*, void**, int);   // 0x00000001437EA770
+void sLogDbgHelpThreadStackFrame(void*, int, void*, void*, void*, void**, int);   // 0x00000001437EA770
 
 // 0x00000001437EDE70
 void sub_00000001437EDE70(Object_1437EDE70_1* pArg1, void* thread, void* threadContext, int framesToSkip)
@@ -39,5 +39,5 @@ void sub_00000001437EDE70(Object_1437EDE70_1* pArg1, void* thread, void* threadC
     stackFrame.n2C = 3;
     stackFrame.p30 = (void*)(*(long long*)((char*)threadContext + (long long)g_0000000148277318));
     stackFrame.n3C = 3;
-    sub_00000001437EA770(thread, pArg1->n00, pArg1->p08, pArg1->p10, threadContext, (void**)(&stackFrame), framesToSkip);
+    sLogDbgHelpThreadStackFrame(thread, pArg1->n00, pArg1->p08, pArg1->p10, threadContext, (void**)(&stackFrame), framesToSkip);
 }

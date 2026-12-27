@@ -9,7 +9,7 @@ struct Object_1437C1850
 
 
 // 0x00000001437C1850
-void sub_00000001437C1850(Object_1437C1850* library)
+void bcFreeLibrary(Object_1437C1850* library)
 {
     void* hModule = library->p00;
     if (hModule)

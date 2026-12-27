@@ -11,7 +11,7 @@ struct Object_1437DCB90_1
     char n00;                           // 0x00
 };
 
-int sub_00000001437DF040(char**, unsigned int*, unsigned int*);   // 0x00000001437DF040
+int SStrCmpGetNextTextUpper(char**, unsigned int*, unsigned int*);   // 0x00000001437DF040
 
 // 0x00000001437DCB90
 int SStrCmpUTF8I(Object_1437DCB90* string1, Object_1437DCB90_1* string2, unsigned long long maxchars)
@@ -21,10 +21,10 @@ int SStrCmpUTF8I(Object_1437DCB90* string1, Object_1437DCB90_1* string2, unsigne
     {
         unsigned int c1;
         unsigned int u1;
-        sub_00000001437DF040((char**)(&string1), &c1, &u1);
+        SStrCmpGetNextTextUpper((char**)(&string1), &c1, &u1);
         unsigned int c2;
         unsigned int u2;
-        sub_00000001437DF040((char**)(&string2), &c2, &u2);
+        SStrCmpGetNextTextUpper((char**)(&string2), &c2, &u2);
         if (u1 != u2)
         {
             return u1 - u2;

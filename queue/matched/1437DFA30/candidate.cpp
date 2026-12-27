@@ -11,7 +11,7 @@ struct Object_1437DFA30
 
 
 // 0x00000001437DFA30
-int sub_00000001437DFA30(Object_1437DFA30* k, unsigned int length, unsigned int initval)
+int bjhash(Object_1437DFA30* k, unsigned int length, unsigned int initval)
 {
     unsigned int len = length;
     unsigned int b = 0x9E3779B9;

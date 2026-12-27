@@ -24,11 +24,14 @@ struct Object_143E23300
 
 unsigned long long sub_0000000143794CB0();   // 0x0000000143794CB0
 int sub_0000000143794FC0();   // 0x0000000143794FC0
-void* sub_0000000143798610(void*, void*, int);   // 0x0000000143798610
+void* bcToDateTime(void*, void*, int);   // 0x0000000143798610
+// iblis: differs the types here are placeholders, and the code is the same
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000143C65860(int);   // 0x0000000143C65860
 void* sub_0000000143CDC910(void*, void*, void*);   // 0x0000000143CDC910
 void sub_0000000143DA9C00(void*, void*);   // 0x0000000143DA9C00
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143E23300
 void sub_0000000143E23300(Object_143E23300_3* pArg1, void* pArg2, int nArg3)
@@ -39,7 +42,7 @@ void sub_0000000143E23300(Object_143E23300_3* pArg1, void* pArg2, int nArg3)
     void* pLocal3 = pLocal1;
     Object_143E23300 tLocal4;
     Object_143E23300_1 tLocal5;
-    tLocal4 = *(Object_143E23300*)sub_0000000143798610(&tLocal5, pLocal3, nLocal2);
+    tLocal4 = *(Object_143E23300*)bcToDateTime(&tLocal5, pLocal3, nLocal2);
     Object_143E23300_2 tLocal6;
     sub_0000000143CDC910(&tLocal6, (void*)256, &tLocal4);
     LogWrite((char const*)"QUEUE TIME", 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2BackendServices\\src\\BGS\\BGSLoginCallback.cpp", 936, (char const*)"Success Time: %s", &tLocal6);

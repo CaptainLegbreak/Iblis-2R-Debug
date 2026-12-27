@@ -12,7 +12,9 @@ struct Made_140FE5DD0
 extern unsigned char g_000000014B89BC10;   // 0x000000014B89BC10
 int sub_0000000140FE3A60(const Made_140FE5DD0&);   // 0x0000000140FE3A60
 // iblis: differs an object made on the spot is handed on
-void sub_0000000143BC5BF0();   // 0x0000000143BC5BF0
+namespace google { namespace protobuf {
+void StartupProtobufLibrary();   // 0x0000000143BC5BF0
+} }
 void* sub_0000000145126500();   // 0x0000000145126500
 
 // 0x0000000144FBB1D0
@@ -22,7 +24,7 @@ bool sub_0000000144FBB1D0()
     {
         return sub_0000000140FE3A60(Made_140FE5DD0(1)) ? true : false;
     }
-    sub_0000000143BC5BF0();
+    google::protobuf::StartupProtobufLibrary();
     void* pLocal1 = sub_0000000145126500();
     g_000000014B89BC10 = sub_0000000140FE3A60(Made_140FE5DD0(405)) == sub_0000000140FE3A60(Made_140FE5DD0(405)) ? 1 : 0;
     return sub_0000000140FE3A60(Made_140FE5DD0(1)) ? true : false;

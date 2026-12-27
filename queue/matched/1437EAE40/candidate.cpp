@@ -97,9 +97,9 @@ void* sub_00000001409015B0(void*, void*);   // 0x00000001409015B0
 int sub_00000001416CEE80(void*);   // 0x00000001416CEE80
 void* sub_0000000143702EF0(void*, int);   // 0x0000000143702EF0
 void* sub_0000000143782820();   // 0x0000000143782820
-void sub_00000001437E84A0(void*, void*, void*);   // 0x00000001437E84A0
-int sub_00000001437E91E0(void*, void*);   // 0x00000001437E91E0
-void sub_00000001437E9760(int, void*, void*, void*, void*, int);   // 0x00000001437E9760
+void sLogHeader(void*, void*, void*);   // 0x00000001437E84A0
+int sModuleCompareProc(void*, void*);   // 0x00000001437E91E0
+void sLogModule(int, void*, void*, void*, void*, int);   // 0x00000001437E9760
 // iblis: differs the types it is used with here
 void* sub_0000000143A45001(int, int);   // 0x0000000143A45001
 int sub_0000000143A451F3(void*, void*);   // 0x0000000143A451F3
@@ -112,7 +112,7 @@ void* wcstombs(void*, void*, void*);   // 0x0000000143B01000
 void sub_00000001437EAE40(int nArg1, void* pArg2, void* pArg3)
 {
     ((void (*)(void*, void*))pArg2)(pArg3, g_000000014827739F);
-    sub_00000001437E84A0(pArg2, pArg3, (void*)"Loaded Modules");
+    sLogHeader(pArg2, pArg3, (void*)"Loaded Modules");
     Object_1437EAE40 tLocal1;
     tLocal1.n210 = 0;
     void* pLocal2 = sub_0000000143A45001(8, 0);
@@ -180,13 +180,13 @@ void sub_00000001437EAE40(int nArg1, void* pArg2, void* pArg3)
             }
         }
     }
-    qsort(&tLocal1.a218[0], (unsigned long long)tLocal1.n210, 272, (QsortCompare*)sub_00000001437E91E0);
+    qsort(&tLocal1.a218[0], (unsigned long long)tLocal1.n210, 272, (QsortCompare*)sModuleCompareProc);
     ((void (*)(void*, void*))pArg2)(pArg3, (void*)"<BlizzardError.DebugModules:>");
     unsigned int nLocal15 = 0;
     for (; nLocal15 < tLocal1.n210; ++nLocal15)
     {
         Object_1437EAE40_11* pLocal16 = (Object_1437EAE40_11*)(&tLocal1.a218[nLocal15]);
-        sub_00000001437E9760(nArg1, pArg2, pArg3, pLocal16->p100, (void*)pLocal16->a00, pLocal16->n108);
+        sLogModule(nArg1, pArg2, pArg3, pLocal16->p100, (void*)pLocal16->a00, pLocal16->n108);
     }
     ((void (*)(void*, void*))pArg2)(pArg3, (void*)"<:BlizzardError.DebugModules>");
     if (!tLocal1.n210)

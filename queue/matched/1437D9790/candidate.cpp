@@ -5,7 +5,7 @@ extern "C" __declspec(dllimport) int GetFileAttributesW(void*);
 extern "C" __declspec(dllimport) int GetLastError();
 
 // 0x00000001437D9790
-int sub_00000001437D9790(void* pszFullPath)
+int MakeDirectory(void* pszFullPath)
 {
     if (CreateDirectoryW(pszFullPath, 0))
         return 1;

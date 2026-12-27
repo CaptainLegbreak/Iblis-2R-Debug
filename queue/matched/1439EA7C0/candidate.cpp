@@ -14,7 +14,7 @@ struct Object_1439EA7C0
 };
 
 void* sub_00000001439EBDC0(void*);   // 0x00000001439EBDC0
-void sub_00000001439ECC10(void*, void*, int, void*);   // 0x00000001439ECC10
+void LZ4_putPosition(void*, void*, int, void*);   // 0x00000001439ECC10
 
 // 0x00000001439EA7C0
 int sub_00000001439EA7C0(Object_1439EA7C0* pArg1, long long nArg2, int nArg3)
@@ -35,7 +35,7 @@ int sub_00000001439EA7C0(Object_1439EA7C0* pArg1, long long nArg2, int nArg3)
         return 0;
     while ((unsigned long long)nLocal3 <= nLocal4 - 8)
     {
-        sub_00000001439ECC10((void*)nLocal3, &pLocal1->n00, 2, (void*)nLocal5);
+        LZ4_putPosition((void*)nLocal3, &pLocal1->n00, 2, (void*)nLocal5);
         nLocal3 += 3;
     }
     return pLocal1->n4018;

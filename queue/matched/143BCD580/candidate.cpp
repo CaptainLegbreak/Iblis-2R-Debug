@@ -7,8 +7,10 @@ struct Object_143BCD580
     long long n08;                          // 0x08
 };
 
+namespace google { namespace protobuf { namespace io { namespace CodedInputStream { void Advance(Object_143BCD580* pArg1, int nArg2); } } } }
+
 // 0x0000000143BCD580
-void sub_0000000143BCD580(Object_143BCD580* pArg1, int nArg2)
+void google::protobuf::io::CodedInputStream::Advance(Object_143BCD580* pArg1, int nArg2)
 {
     pArg1->n08 = (long long)nArg2 + pArg1->n08;
 }

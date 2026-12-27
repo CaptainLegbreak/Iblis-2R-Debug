@@ -11,7 +11,7 @@ unsigned long long SStrLen(char const*);   // 0x00000001403B7930
 int sub_0000000143791970(void**, void*, int, int*);   // 0x0000000143791970
 
 // 0x00000001437D9920
-void sub_00000001437D9920(void* logfile, void* message)
+void WriteMessageToLog(void* logfile, void* message)
 {
     unsigned long long messagesize = SStrLen((char const*)message);
     void* convertedmessage = _alloca(messagesize * 2 + 4);

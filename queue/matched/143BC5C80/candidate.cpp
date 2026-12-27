@@ -12,8 +12,10 @@ void sub_0000000143BC69E0();   // 0x0000000143BC69E0
 void* sub_0000000143BC6E20(void*, void*);   // 0x0000000143BC6E20
 void* sub_0000000143BC70F0(void*);   // 0x0000000143BC70F0
 
+namespace google { namespace protobuf { void ShutdownProtobufLibrary(); } }
+
 // 0x0000000143BC5C80
-void sub_0000000143BC5C80()
+void google::protobuf::ShutdownProtobufLibrary()
 {
     if (sub_000000014154EAF0(g_000000014B12A418))
         return;

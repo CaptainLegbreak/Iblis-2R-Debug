@@ -5,7 +5,7 @@
 typedef void (*Fn_1437E83C0)(void*, void*, void*);
 
 // 0x00000001437E83C0
-void sub_00000001437E83C0(Fn_1437E83C0 logLineProc, void* logLineProcParam, char cArg3, int longLine)
+void sLogSeparatorLine(Fn_1437E83C0 logLineProc, void* logLineProcParam, char cArg3, int longLine)
 {
     unsigned int lineLength = longLine != 0 ? 78 : 40;
     char line[80];

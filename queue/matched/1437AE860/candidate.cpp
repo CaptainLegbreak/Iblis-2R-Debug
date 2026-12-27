@@ -62,7 +62,7 @@ struct Object_1437AE860_6
 };
 
 void* sub_0000000140396220(void*);   // 0x0000000140396220
-void sub_000000014378E3C0(Object_14378E3C0_2*, unsigned long long, Object_14378E3C0_3*);   // 0x000000014378E3C0
+void bcNormalizePath(Object_14378E3C0_2*, unsigned long long, Object_14378E3C0_3*);   // 0x000000014378E3C0
 unsigned char sub_00000001437AE550(Object_1437AE550*, void*);   // 0x00000001437AE550
 
 // 0x00000001437AE860
@@ -108,7 +108,7 @@ bool _bcPollFileWatcher(Object_1437AE860* watcher, Object_1437AE860_5* event, vo
         {
             continue;
         }
-        sub_000000014378E3C0((Object_14378E3C0_2*)path, 780, (Object_14378E3C0_3*)mbPath);
+        bcNormalizePath((Object_14378E3C0_2*)path, 780, (Object_14378E3C0_3*)mbPath);
         switch (info->n04)
         {
         case 1:

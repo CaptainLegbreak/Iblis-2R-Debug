@@ -34,20 +34,20 @@ struct Object_1437BFC40_4
 };
 
 extern char g_0000000148270A10[];   // 0x0000000148270A10
-int sub_00000001437BF460(int);   // 0x00000001437BF460
-int sub_00000001437BF4D0(int);   // 0x00000001437BF4D0
-unsigned int sub_00000001437BF540(int);   // 0x00000001437BF540
+int pow5bits(int);   // 0x00000001437BF460
+int log10Pow2(int);   // 0x00000001437BF4D0
+unsigned int log10Pow5(int);   // 0x00000001437BF540
 void* sub_00000001437BF770(unsigned long long);   // 0x00000001437BF770
 void* sub_00000001437BF790(unsigned long long);   // 0x00000001437BF790
-void* sub_00000001437BF7B0(unsigned long long);   // 0x00000001437BF7B0
+void* div100(unsigned long long);   // 0x00000001437BF7B0
 bool sub_00000001437BF880(void*, unsigned int);   // 0x00000001437BF880
 bool sub_00000001437BF8C0(void*, int);   // 0x00000001437BF8C0
-void* sub_00000001437BF9F0(void*, void*, int, Object_1437BF9F0*, Object_1437BF9F0_1*, unsigned int);   // 0x00000001437BF9F0
+void* mulShiftAll(void*, void*, int, Object_1437BF9F0*, Object_1437BF9F0_1*, unsigned int);   // 0x00000001437BF9F0
 
 extern Object_1437BFC40_2 g_0000000148271C50[];   // 0x0000000148271C50
 
 // 0x00000001437BFC40
-void* sub_00000001437BFC40(void* pArg1, void* ieeeMantissa, unsigned int ieeeExponent)
+void* d2d(void* pArg1, void* ieeeMantissa, unsigned int ieeeExponent)
 {
     int e2;
     void* m2;
@@ -73,11 +73,11 @@ void* sub_00000001437BFC40(void* pArg1, void* ieeeMantissa, unsigned int ieeeExp
     void* vr;
     if (e2 >= 0)
     {
-        unsigned int nLocal9 = sub_00000001437BF4D0(e2) - (e2 > 3);
+        unsigned int nLocal9 = log10Pow2(e2) - (e2 > 3);
         e10 = nLocal9;
-        int nLocal11 = sub_00000001437BF460(nLocal9) + 121;
+        int nLocal11 = pow5bits(nLocal9) + 121;
         int nLocal12 = -e2 + nLocal9 + nLocal11;
-        vr = sub_00000001437BF9F0(m2, (Object_1437BFC40*)g_0000000148270A10 + nLocal9, nLocal12, (Object_1437BF9F0*)(&vp), (Object_1437BF9F0_1*)(&vm), mmShift);
+        vr = mulShiftAll(m2, (Object_1437BFC40*)g_0000000148270A10 + nLocal9, nLocal12, (Object_1437BF9F0*)(&vp), (Object_1437BF9F0_1*)(&vm), mmShift);
         if (nLocal9 <= 21)
         {
             int mvMod5 = *(int*)((char*)&mv + 0) - (int)(long long)sub_00000001437BF770((unsigned long long)mv) * 5;
@@ -100,12 +100,12 @@ void* sub_00000001437BFC40(void* pArg1, void* ieeeMantissa, unsigned int ieeeExp
     }
     else
     {
-        unsigned int nLocal17 = sub_00000001437BF540(-e2) - (-e2 > 1);
+        unsigned int nLocal17 = log10Pow5(-e2) - (-e2 > 1);
         e10 = nLocal17 + e2;
         int nLocal18 = -e2 - nLocal17;
-        int nLocal19 = sub_00000001437BF460(nLocal18) - 121;
+        int nLocal19 = pow5bits(nLocal18) - 121;
         int j = nLocal17 - nLocal19;
-        vr = sub_00000001437BF9F0(m2, g_0000000148271C50 + nLocal18, j, (Object_1437BF9F0*)(&vp), (Object_1437BF9F0_1*)(&vm), mmShift);
+        vr = mulShiftAll(m2, g_0000000148271C50 + nLocal18, j, (Object_1437BF9F0*)(&vp), (Object_1437BF9F0_1*)(&vm), mmShift);
         if (nLocal17 <= 1)
         {
             vrIsTrailingZeros = 1;
@@ -180,11 +180,11 @@ void* sub_00000001437BFC40(void* pArg1, void* ieeeMantissa, unsigned int ieeeExp
     else
     {
         bool roundUp = 0;
-        void* vpDiv100 = sub_00000001437BF7B0(vp);
+        void* vpDiv100 = div100(vp);
         void* vmDiv100;
-        if (vpDiv100 > (vmDiv100 = sub_00000001437BF7B0((unsigned long long)vm)))
+        if (vpDiv100 > (vmDiv100 = div100((unsigned long long)vm)))
         {
-            void* vrDiv100 = sub_00000001437BF7B0((unsigned long long)vr);
+            void* vrDiv100 = div100((unsigned long long)vr);
             unsigned int vrMod100 = *(int*)((char*)&vr + 0) - *(int*)((char*)&vrDiv100 + 0) * 100;
             roundUp = vrMod100 >= 50;
             vr = vrDiv100;

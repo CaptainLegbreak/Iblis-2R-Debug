@@ -60,7 +60,7 @@ void* sub_000000014298EB50();   // 0x000000014298EB50
 void* sub_000000014298EB80();   // 0x000000014298EB80
 void sub_000000014299CCF0(Object_14299CCF0*, unsigned int);   // 0x000000014299CCF0
 void* sub_00000001436F0930(void*);   // 0x00000001436F0930
-int sub_00000001436F0B20_IsKeyDown(int);   // 0x00000001436F0B20
+int OsInputIsKeyDown(int);   // 0x00000001436F0B20
 unsigned char sub_00000001439C0BF0(int, Object_1439C0BF0*);   // 0x00000001439C0BF0
 void sub_00000001439C0F50(void*, int);   // 0x00000001439C0F50
 
@@ -157,7 +157,7 @@ void sub_00000001439C0110(Object_1439C0110* pArg1)
             int nLocal10 = 0;
             for (; nLocal10 < 255; ++nLocal10)
             {
-                if (!sub_00000001436F0B20_IsKeyDown(nLocal10))
+                if (!OsInputIsKeyDown(nLocal10))
                 {
                     g_000000014B0E75D0[nLocal10] = 0;
                 }

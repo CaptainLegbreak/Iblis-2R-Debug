@@ -39,7 +39,7 @@ struct Object_1437AEBD0_4
 };
 
 void sub_00000001419F8210(void*, int, void*);   // 0x00000001419F8210
-void sub_000000014378E3C0(Object_14378E3C0_2*, unsigned long long, Object_14378E3C0_3*);   // 0x000000014378E3C0
+void bcNormalizePath(Object_14378E3C0_2*, unsigned long long, Object_14378E3C0_3*);   // 0x000000014378E3C0
 unsigned char sub_00000001437AE550(Object_1437AE550*, void*);   // 0x00000001437AE550
 
 // 0x00000001437AEBD0
@@ -59,7 +59,7 @@ void sub_00000001437AEBD0(Object_1437AEBD0_4* watcher, Object_1437AEBD0* fileInf
             continue;
         }
         Object_1437AEBD0_3 normalized;
-        sub_000000014378E3C0((Object_14378E3C0_2*)(&normalized), 780, (Object_14378E3C0_3*)mbPath);
+        bcNormalizePath((Object_14378E3C0_2*)(&normalized), 780, (Object_14378E3C0_3*)mbPath);
         switch (fileInfo->n04)
         {
         case 1:

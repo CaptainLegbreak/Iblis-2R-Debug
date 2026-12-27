@@ -1,10 +1,10 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 
-int sub_00000001437BF7F0(void*);   // 0x00000001437BF7F0
+int pow5Factor(void*);   // 0x00000001437BF7F0
 
 // 0x00000001437BF880
 bool sub_00000001437BF880(void* value, unsigned int p)
 {
-    return (unsigned int)sub_00000001437BF7F0(value) >= p;
+    return (unsigned int)pow5Factor(value) >= p;
 }

@@ -122,12 +122,16 @@ float sub_000000014033A980(void*);   // 0x000000014033A980
 void* c_str(void*);   // 0x000000014033DC20
 void* sub_000000014033DF70(void*);   // 0x000000014033DF70
 void* sub_000000014033EFC0(void*);   // 0x000000014033EFC0
+// iblis: differs the types here are placeholders, and the code is the same
 void* from_c_str(Object_140384160*, void*);   // 0x0000000140384160
 bool sub_00000001403975D0(void*);   // 0x00000001403975D0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001403C2B70(Object_1403C2B70*, void*);   // 0x00000001403C2B70
 void* Map_1413144C0(void*);   // 0x00000001404764E0
 bool sub_00000001404777B0(void*, void*);   // 0x00000001404777B0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140477B20(void*);   // 0x0000000140477B20
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014047E220(void*, void*);   // 0x000000014047E220
 void* sub_000000014047EC10(void*, void*, void*);   // 0x000000014047EC10
 void* sub_0000000140480EA0(void*, void*);   // 0x0000000140480EA0
@@ -135,7 +139,7 @@ bool sub_00000001406F15A0(void*, void*);   // 0x00000001406F15A0
 int DATATBLS_GetCurrentLevelFromExp(unsigned char, int, unsigned int);   // 0x0000000140924CB0
 void* StrGetStringByKey(void*);   // 0x0000000140F44630
 void* sub_000000014376F580(void*, void*, int);   // 0x000000014376F580
-bool sub_00000001437AD320(void*, Object_1437AD320*, void*, void*);   // 0x00000001437AD320
+bool bcDecodeBase64(void*, Object_1437AD320*, void*, void*);   // 0x00000001437AD320
 void sub_0000000143CCEFE0(void*, void*);   // 0x0000000143CCEFE0
 void sub_0000000143CCF0B0(void*, void*);   // 0x0000000143CCF0B0
 void sub_0000000143CD31D0(void*, void*, void*);   // 0x0000000143CD31D0
@@ -179,7 +183,7 @@ void sub_0000000143CC69D0(Object_143CC69D0* pArg1, unsigned char nArg2, void* pA
         void* pLocal8 = (void*)((char*)sub_000000014033EFC0(pLocal4) - (char*)sub_000000014033EFC0(&tLocal2));
         void* pLocal9 = (char*)c_str(pLocal4) + (long long)sub_000000014033EFC0(&tLocal2);
         void* pLocal10 = sub_000000014033DF70(&tLocal6);
-        if (sub_00000001437AD320(pLocal10, (Object_1437AD320*)(&pLocal7), pLocal9, pLocal8))
+        if (bcDecodeBase64(pLocal10, (Object_1437AD320*)(&pLocal7), pLocal9, pLocal8))
         {
             sub_0000000140480EA0(&tLocal6, pLocal7);
             nLocal5 = (unsigned char)sub_0000000145691300(&tLocal1, &tLocal6);

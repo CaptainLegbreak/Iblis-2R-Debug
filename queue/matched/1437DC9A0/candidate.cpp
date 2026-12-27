@@ -28,7 +28,7 @@ struct Object_1437DC9A0_2
     unsigned char n00;                  // 0x00
 };
 
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001437DC9A0
 void* sub_00000001437DC9A0(void* pArg1, void* pArg2, unsigned long long nArg3, unsigned long long nArg4)
@@ -53,7 +53,7 @@ void* sub_00000001437DC9A0(void* pArg1, void* pArg2, unsigned long long nArg3, u
     }
     if (!nLocal2)
     {
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return 0;
     }
     void* pLocal3 = (char*)pArg1 + nArg3 + -1;

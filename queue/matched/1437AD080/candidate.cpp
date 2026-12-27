@@ -17,7 +17,7 @@ extern unsigned char g_000000014826FA80[];   // 0x000000014826FA80
 void* sub_00000001437ADCF0(void*);   // 0x00000001437ADCF0
 
 // 0x00000001437AD080
-bool sub_00000001437AD080(unsigned char* dst, unsigned long long* dstSize, Object_1437AD080_1* src_, Object_1437AD080* srcSize)
+bool bcEncodeBase64Url(unsigned char* dst, unsigned long long* dstSize, Object_1437AD080_1* src_, Object_1437AD080* srcSize)
 {
     if (*dstSize < (unsigned long long)sub_00000001437ADCF0(srcSize))
         return false;

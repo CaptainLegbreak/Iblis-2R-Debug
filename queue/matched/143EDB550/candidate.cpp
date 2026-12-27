@@ -28,15 +28,19 @@ struct Object_143EDB550
 };
 
 void* sub_000000014033D8E0(void*, void*);   // 0x000000014033D8E0
-void* sub_0000000140384160(void*, void*);   // 0x0000000140384160
+void* from_c_str(void*, void*);   // 0x0000000140384160
 // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 void* sub_00000001403D8E40(void*, unsigned char);   // 0x00000001403D8E40
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140452520();   // 0x0000000140452520
-void* sub_0000000140F44630(void*);   // 0x0000000140F44630
+void* StrGetStringByKey(void*);   // 0x0000000140F44630
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000142A47E70(void*);   // 0x0000000142A47E70
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned long long sub_0000000143794CB0();   // 0x0000000143794CB0
 int sub_0000000143794FC0();   // 0x0000000143794FC0
-void* sub_0000000143798610(void*, void*, int);   // 0x0000000143798610
+void* bcToDateTime(void*, void*, int);   // 0x0000000143798610
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143EDBE10(void*, void*, void*);   // 0x0000000143EDBE10
 
 // 0x0000000143EDB550
@@ -49,11 +53,11 @@ void sub_0000000143EDB550(Object_143EDB550_4* pArg1)
         void* pLocal3 = pLocal1;
         Object_143EDB550 tLocal4;
         Object_143EDB550_1 tLocal5;
-        tLocal4 = *(Object_143EDB550*)sub_0000000143798610(&tLocal5, pLocal3, nLocal2);
+        tLocal4 = *(Object_143EDB550*)bcToDateTime(&tLocal5, pLocal3, nLocal2);
         Object_143EDB550_2 tLocal6;
         Object_143EDB550_2* pLocal7 = &tLocal6;
         Object_143EDB550_3 tLocal8;
-        sub_0000000143EDBE10(&tLocal8, sub_0000000140F44630(sub_0000000140384160(pLocal7, (void*)"HUDWarningsShowClockFormat")), &tLocal4);
+        sub_0000000143EDBE10(&tLocal8, StrGetStringByKey(from_c_str(pLocal7, (void*)"HUDWarningsShowClockFormat")), &tLocal4);
         void* pLocal9 = &pArg1->n198;
         sub_000000014033D8E0(pLocal9, &tLocal8);
         sub_00000001403D8E40(&pArg1->n198, 10);

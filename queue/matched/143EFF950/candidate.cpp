@@ -313,7 +313,7 @@ void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* c_str(void*);   // 0x000000014033DC20
 void* sub_000000014033E540(Object_14033E540*, void*, void*);   // 0x000000014033E540
 void* sub_0000000140352640(void**, void**);   // 0x0000000140352640
-void* sub_0000000140363840(void*);   // 0x0000000140363840
+void* length(void*);   // 0x0000000140363840
 void* substr(Object_14039A230*, void*, unsigned long long, void*);   // 0x000000014039A230
 int sub_00000001403C2B70(Object_1403C2B70*, void*);   // 0x00000001403C2B70
 void* sub_000000014041BE00(void*);   // 0x000000014041BE00
@@ -356,8 +356,10 @@ void* sub_0000000142E71420(Object_142E71420*);   // 0x0000000142E71420
 void* sub_0000000142E71480(Object_142E71480_1*, Object_142E71480*, void*);   // 0x0000000142E71480
 void* sub_0000000142EED110(void*);   // 0x0000000142EED110
 void* sub_00000001433C9090(Object_1433C9090*, void*);   // 0x00000001433C9090
-int sub_00000001436EE5E0(void*);   // 0x00000001436EE5E0
-void* sub_00000001436F0730();   // 0x00000001436F0730
+namespace OsWindow {
+int CurrentWindowMode(void*);   // 0x00000001436EE5E0
+}
+void* OsGetMainWindow();   // 0x00000001436F0730
 // iblis: differs the result is used here
 void* sub_000000014376CC50(void*, void*, ...);   // 0x000000014376CC50
 int sub_000000014376F3C0(void*, Object_14376F3C0*, int);   // 0x000000014376F3C0
@@ -389,7 +391,7 @@ void sub_0000000143EFF950(Object_143EFF950_1* pArg1)
     int nWidth;
     if (pLocal1)
     {
-        nMode = sub_00000001436EE5E0(sub_00000001436F0730());
+        nMode = OsWindow::CurrentWindowMode(OsGetMainWindow());
         int nLocal3 = nMode;
         if (nLocal3 != sub_000000014169F8A0((Object_14169F8A0*)pLocal1))
         {
@@ -449,7 +451,7 @@ void sub_0000000143EFF950(Object_143EFF950_1* pArg1)
             Object_143EFF950_7 tLocal15;
             substr((Object_14039A230*)(&tText), &tLocal15, 0, sub_000000014033E540((Object_14033E540*)(&tText), (void*)"x", 0));
             Object_143EFF950_8 tLocal16;
-            substr((Object_14039A230*)(&tText), &tLocal16, (unsigned long long)(&((Object_143EFF950_9*)sub_0000000140363840(&tLocal15))->n01), (void*)0xFFFFFFFFFFFFFFFFULL);
+            substr((Object_14039A230*)(&tText), &tLocal16, (unsigned long long)(&((Object_143EFF950_9*)length(&tLocal15))->n01), (void*)0xFFFFFFFFFFFFFFFFULL);
             nWidth = sub_000000014376F3C0(&tLocal15, 0, 10);
             int nLocal17 = sub_000000014376F3C0(&tLocal16, 0, 10);
             void* pLocal18 = sub_0000000142B78350();

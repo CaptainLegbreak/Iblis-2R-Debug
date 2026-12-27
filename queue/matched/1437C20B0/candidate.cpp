@@ -5,7 +5,7 @@ int sub_00000001437C2890(int, int);   // 0x00000001437C2890
 extern "C" __declspec(dllimport) void SetThreadExecutionState(int);
 
 // 0x00000001437C20B0
-int sub_00000001437C20B0(int stateMask)
+int bcSetKeepAlive(int stateMask)
 {
     int state = 0x80000000;
     if (sub_00000001437C2880(sub_00000001437C2890(stateMask, 1)))

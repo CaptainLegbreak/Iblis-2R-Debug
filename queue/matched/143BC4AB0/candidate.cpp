@@ -22,8 +22,10 @@ void operator delete[](void*);   // 0x00000001437D56D0
 // iblis: differs the operator itself, for delete[]
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
+namespace google { namespace protobuf { namespace internal { namespace RepeatedPtrFieldBase { void Reserve(Object_143BC4AB0* pArg1, int new_size); } } } }
+
 // 0x0000000143BC4AB0
-void sub_0000000143BC4AB0(Object_143BC4AB0* pArg1, int new_size)
+void google::protobuf::internal::RepeatedPtrFieldBase::Reserve(Object_143BC4AB0* pArg1, int new_size)
 {
     if (pArg1->n10 >= new_size)
     {

@@ -64,12 +64,12 @@ struct Object_1437E1EC0_8
     void* _unk0x00[260];
 };
 
-void* sub_000000014337AD30(void*);   // 0x000000014337AD30
+void* Allocator_14337AD30(void*);   // 0x000000014337AD30
 void sub_00000001436EB790(void*);   // 0x00000001436EB790
 void* sub_00000001436EBDC0(void*);   // 0x00000001436EBDC0
 void* sub_00000001436FBD20(Object_1436FBD20*, long long, void*);   // 0x00000001436FBD20
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
-void* sub_00000001437E40C0(void*, int, unsigned char*, int);   // 0x00000001437E40C0
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
+void* BuildFullKeyName(void*, int, unsigned char*, int);   // 0x00000001437E40C0
 void sub_00000001437E5DC0(void*, void*);   // 0x00000001437E5DC0
 void* sub_00000001437E5FC0(void*, void*);   // 0x00000001437E5FC0
 void* sub_00000001437E6080(void*, void*, void*);   // 0x00000001437E6080
@@ -117,11 +117,11 @@ unsigned char sub_00000001437E1EC0(Object_1437E1EC0* pArg1, Object_1437E1EC0_1* 
     }
     if (!nLocal1)
     {
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return 0;
     }
     Object_1437E1EC0_2 tLocal2;
-    sub_00000001437E40C0(pArg1, nArg3, (unsigned char*)(&tLocal2), 780);
+    BuildFullKeyName(pArg1, nArg3, (unsigned char*)(&tLocal2), 780);
     Object_1437E1EC0_3 tLocal3;
     if (!MultiByteToWideChar(0xFDE9, 0, &tLocal2, -1, &tLocal3, 260))
     {
@@ -146,7 +146,7 @@ unsigned char sub_00000001437E1EC0(Object_1437E1EC0* pArg1, Object_1437E1EC0_1* 
     }
     Object_1437E1EC0_5 tLocal10;
     unsigned char nLocal11;
-    sub_00000001436FBD20((Object_1436FBD20*)(&tLocal10), (long long)nLocal8, sub_000000014337AD30(&nLocal11));
+    sub_00000001436FBD20((Object_1436FBD20*)(&tLocal10), (long long)nLocal8, Allocator_14337AD30(&nLocal11));
     MultiByteToWideChar(0xFDE9, 0, pArg2, -1, sub_00000001436EBDC0(&tLocal10), nLocal8);
     int nLocal12 = 0;
     void* pLocal13 = sub_00000001436EBDC0(&tLocal10);
@@ -169,7 +169,7 @@ unsigned char sub_00000001437E1EC0(Object_1437E1EC0* pArg1, Object_1437E1EC0_1* 
         long long nLocal16 = (unsigned long long)pArg4->n00 / 2;
             Object_1437E1EC0_7 tLocal17;
             unsigned char nLocal18;
-        sub_00000001436FBD20((Object_1436FBD20*)(&tLocal17), nLocal16, sub_000000014337AD30(&nLocal18));
+        sub_00000001436FBD20((Object_1436FBD20*)(&tLocal17), nLocal16, Allocator_14337AD30(&nLocal18));
         void* pLocal19 = sub_00000001436EBDC0(&tLocal17);
         void* pLocal20 = sub_00000001436EBDC0(&tLocal10);
         void* pLocal21 = pLocal5;
@@ -195,7 +195,7 @@ unsigned char sub_00000001437E1EC0(Object_1437E1EC0* pArg1, Object_1437E1EC0_1* 
         void* pLocal23 = (void*)((unsigned long long)pArg4->n00 / 2);
             unsigned char nLocal25;
             Object_1437E1EC0_8 tLocal24;
-        sub_00000001437E6080(&tLocal24, pLocal23, sub_000000014337AD30(&nLocal25));
+        sub_00000001437E6080(&tLocal24, pLocal23, Allocator_14337AD30(&nLocal25));
         void* pLocal26 = sub_00000001436EBDC0(&tLocal24);
         void* pLocal27 = sub_00000001436EBDC0(&tLocal10);
         void* pLocal28 = pLocal5;

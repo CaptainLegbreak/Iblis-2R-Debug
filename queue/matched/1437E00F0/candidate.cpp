@@ -22,7 +22,7 @@ struct Object_1437E00F0_2
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x00000001437E00F0
-void* sub_00000001437E00F0(long long num, void* buf, unsigned int destsize)
+void* Int64ToString(long long num, void* buf, unsigned int destsize)
 {
     if (destsize > 32)
     {

@@ -107,7 +107,7 @@ void* sub_0000000140419150(void*, void*);   // 0x0000000140419150
 void* bcToSeconds(void*);   // 0x000000014041FFC0
 void* bcFromSeconds(void*);   // 0x000000014057FE30
 void* sub_0000000140699A10(Object_140699A10*, void*);   // 0x0000000140699A10
-void* sub_000000014069D660(void*, void*);   // 0x000000014069D660
+void* FindTextBox(void*, void*);   // 0x000000014069D660
 void* sub_00000001406A2C30(void*, void*);   // 0x00000001406A2C30
 void* StrGetStringByKey(Object_140384160);   // 0x0000000140F44630
 // iblis: differs an object is passed by value
@@ -116,7 +116,7 @@ void sub_00000001415D8460(Object_1415D8460_1*, void*);   // 0x00000001415D8460
 void* sub_000000014169D6C0(void*, void*);   // 0x000000014169D6C0
 void* sub_000000014169F850(Object_14169F850*, void*);   // 0x000000014169F850
 int sub_000000014376F4A0(void*, void*, int);   // 0x000000014376F4A0
-void* sub_0000000143798610(void*, unsigned long long, int);   // 0x0000000143798610
+void* bcToDateTime(void*, unsigned long long, int);   // 0x0000000143798610
 void* sub_0000000143C5CE60();   // 0x0000000143C5CE60
 void* sub_0000000143C5D5A0(void*);   // 0x0000000143C5D5A0
 void sub_0000000143CAD270(void*);   // 0x0000000143CAD270
@@ -125,6 +125,7 @@ int sub_0000000143F967C0(void*, void*, int, int, int);   // 0x0000000143F967C0
 int sub_0000000143FE1120(Object_143FE1120*, void*);   // 0x0000000143FE1120
 int sub_0000000143FE1870(void*);   // 0x0000000143FE1870
 void sub_0000000143FE2920(void*, void*);   // 0x0000000143FE2920
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000143FE3490(Object_143FE3490_2*);   // 0x0000000143FE3490
 void* sub_0000000143FE39D0(unsigned long long, unsigned long long, void*, void*);   // 0x0000000143FE39D0
 bool sub_00000001458434D0(void*);   // 0x00000001458434D0
@@ -178,7 +179,7 @@ void sub_0000000143FDFAF0(Object_143FDFAF0_1* pArg1)
                     void* pLocal9 = pLocal8;
                         Object_143FDFAF0_4 tLocal10;
                         Object_143FDFAF0_3 tLocal11;
-                    tLocal11 = *(Object_143FDFAF0_3*)sub_0000000143798610(&tLocal10, (unsigned long long)pLocal9, 0);
+                    tLocal11 = *(Object_143FDFAF0_3*)bcToDateTime(&tLocal10, (unsigned long long)pLocal9, 0);
                     int nLocal12 = tLocal11.n10;
                     int nLocal13 = tLocal11.n14 + 1;
                     int nLocal14 = tLocal11.n18 + 0x76C;
@@ -206,7 +207,7 @@ void sub_0000000143FDFAF0(Object_143FDFAF0_1* pArg1)
         void* pLocal21;
     case 1:
     {
-        void* pLocal20 = sub_000000014069D660(pArg1, (void*)"LadderCountdown");
+        void* pLocal20 = FindTextBox(pArg1, (void*)"LadderCountdown");
         if (pLocal20 && sub_0000000145843550(&pLocal21))
         {
                 Object_143FDFAF0_8 tLocal22;

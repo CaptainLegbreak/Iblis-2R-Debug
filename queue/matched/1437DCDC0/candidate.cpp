@@ -13,7 +13,7 @@ struct Object_1437DCDC0
     char n00;                           // 0x00
 };
 
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001437DCDC0
 int sub_00000001437DCDC0(unsigned long long nArg1, unsigned long long maxBytes)
@@ -22,7 +22,7 @@ int sub_00000001437DCDC0(unsigned long long nArg1, unsigned long long maxBytes)
     {
 #line 565 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\src\\SStr.cpp"
         D2_ASSERT_FAIL("string");
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return 0;
     }
     int length = 0;

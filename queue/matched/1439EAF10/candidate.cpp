@@ -10,7 +10,7 @@ struct Object_1439EAF10
 };
 
 // 0x00000001439EAF10
-int sub_00000001439EAF10(Object_1439EAF10* LZ4_streamDecode, long long dictionary, int dictSize)
+int tact_LZ4_setStreamDecode(Object_1439EAF10* LZ4_streamDecode, long long dictionary, int dictSize)
 {
     Object_1439EAF10* lz4sd = LZ4_streamDecode;
     lz4sd->p18 = (void*)(long long)dictSize;

@@ -3,7 +3,7 @@
 extern "C" __declspec(dllimport) int __stdcall GetSystemMetrics(int nIndex);
 
 // 0x00000001437C2070
-bool sub_00000001437C2070()
+bool bcIsRemoteDesktopSession()
 {
     return GetSystemMetrics(0x1000) != 0;
 }

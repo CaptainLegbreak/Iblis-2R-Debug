@@ -4,7 +4,7 @@ extern char g_000000014827632F[];   // 0x000000014827632F
 void SErrAddFrameText(void*, ...);   // 0x00000001437D69E0
 
 // 0x00000001437D6B40
-void sub_00000001437D6B40(unsigned char* data, unsigned int size)
+void SErrAddFrameDump(unsigned char* data, unsigned int size)
 {
     unsigned char* d = data;
     SErrAddFrameText((void*)"Dump from %p\n", d);

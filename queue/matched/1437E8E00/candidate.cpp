@@ -18,7 +18,7 @@ extern "C" __declspec(dllimport) int GetComputerNameW(void*, void*);
 extern "C" __declspec(dllimport) int WideCharToMultiByte(int, int, void*, int, void*, int, void*, void*);
 
 // 0x00000001437E8E00
-void sub_00000001437E8E00(Fn_1437E8E00 logLineProc, void* logLineProcParam)
+void sLogComputerName(Fn_1437E8E00 logLineProc, void* logLineProcParam)
 {
     int size = 16;
     Object_1437E8E00 wname;

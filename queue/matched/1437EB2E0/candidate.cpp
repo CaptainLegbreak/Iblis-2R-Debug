@@ -17,7 +17,7 @@ extern int g_0000000148277310;   // 0x0000000148277310
 extern int g_0000000148277318;   // 0x0000000148277318
 
 // 0x00000001437EB2E0
-int sub_00000001437EB2E0(void* context)
+int sUnwindThreadStackTrace(void* context)
 {
     __try
     {

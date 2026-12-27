@@ -22,7 +22,7 @@ void sub_000000014033A950(sub_000000014033A950_Object*);   // 0x000000014033A950
 void* sub_0000000140340ED0(void*);   // 0x0000000140340ED0
 int sub_00000001436E9230();   // 0x00000001436E9230
 // iblis: differs the result is used here
-void* sub_00000001436F0730();   // 0x00000001436F0730
+void* OsGetMainWindow();   // 0x00000001436F0730
 // iblis: differs the result is used here
 void* sub_00000001437D9470(int);   // 0x00000001437D9470
 // iblis: differs the types here are placeholders, and the code is the same
@@ -33,8 +33,10 @@ extern "C" __declspec(dllimport) int IsWindowVisible(void*);
 extern "C" __declspec(dllimport) int MessageBoxW(void*, void*, void*, int);
 extern "C" __declspec(dllimport) void MultiByteToWideChar(int, int, void*, int, void*, int);
 
+namespace SErrInternal { int DisplayDialog(int recoverable, void* outstr, long long curr, long long end, void* appname); }
+
 // 0x00000001437D8EC0
-int sub_00000001437D8EC0(int recoverable, void* outstr, long long curr, long long end, void* appname)
+int SErrInternal::DisplayDialog(int recoverable, void* outstr, long long curr, long long end, void* appname)
 {
     int debuggerPresentAtStart = sub_00000001436E9230();
     int debuggerresult;
@@ -98,7 +100,7 @@ int sub_00000001437D8EC0(int recoverable, void* outstr, long long curr, long lon
     if (!g_000000014B087090)
     {
         void* parent = nullptr;
-        parent = sub_0000000140340ED0(sub_00000001436F0730());
+        parent = sub_0000000140340ED0(OsGetMainWindow());
         if (parent && (!IsWindow(parent) || !IsWindowVisible(parent)))
             parent = nullptr;
         MultiByteToWideChar(0xFDE9, 0, outstr, -1, g_000000014B0881E0, 0x800);

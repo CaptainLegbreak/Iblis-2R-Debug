@@ -10,10 +10,10 @@ struct Object_1437C0500
 
 extern unsigned char g_0000000148270940[];   // 0x0000000148270940
 void* sub_00000001437BF7D0(unsigned long long);   // 0x00000001437BF7D0
-int sub_00000001437BFA90(void*);   // 0x00000001437BFA90
+int decimalLength17(void*);   // 0x00000001437BFA90
 
 // 0x00000001437C0500
-int sub_00000001437C0500(Object_1437C0500* v, unsigned char sign, unsigned char* result)
+int to_chars(Object_1437C0500* v, unsigned char sign, unsigned char* result)
 {
     int index = 0;
     if (sign)
@@ -22,7 +22,7 @@ int sub_00000001437C0500(Object_1437C0500* v, unsigned char sign, unsigned char*
         ++index;
     }
     unsigned long long output = v->n00;
-    unsigned int olength = sub_00000001437BFA90((void*)output);
+    unsigned int olength = decimalLength17((void*)output);
     unsigned int i = 0;
     if (output >> 32)
     {

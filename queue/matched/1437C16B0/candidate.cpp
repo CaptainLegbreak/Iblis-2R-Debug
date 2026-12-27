@@ -14,7 +14,7 @@ void* bcStrCopy(void*, void*, void*);   // 0x0000000143776A30
 int bcInternalResult(int);   // 0x00000001437C57A0
 
 // 0x00000001437C16B0
-int sub_00000001437C16B0(long long dst, void* dstLen, void* src)
+int bcMakeNativeLibraryName(long long dst, void* dstLen, void* src)
 {
     Object_1437C16B0* len = (Object_1437C16B0*)bcStrCopy((void*)dst, dstLen, src);
     if ((void*)dstLen < (void*)(&len->n05))

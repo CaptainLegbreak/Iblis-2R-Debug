@@ -3,7 +3,7 @@
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
 // 0x00000001437D5130
-int sub_00000001437D5130(unsigned int nArg1)
+int decimalLength9(unsigned int nArg1)
 {
     (void)(nArg1 < 0x3B9ACA00 || (_wassert((wchar_t const*)L"v < 1000000000", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\src\\ryu\\common.h", 32), 0));
     if (nArg1 >= 0x5F5E100)

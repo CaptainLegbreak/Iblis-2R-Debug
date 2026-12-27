@@ -17,8 +17,10 @@ struct Object_1437D2920_1
 extern char g_000000014B087010[];   // 0x000000014B087010
 extern char g_000000014B087058[];   // 0x000000014B087058
 int sub_00000001405474D0(void*, void*, int);   // 0x00000001405474D0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143782040(Object_143782040*);   // 0x0000000143782040
-void* sub_0000000143782120(void*);   // 0x0000000143782120
+void* bcWalkStack(void*);   // 0x0000000143782120
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001437D2920
 bool sub_00000001437D2920()
@@ -32,7 +34,7 @@ bool sub_00000001437D2920()
     Object_1437D2920 tLocal4;
     Object_1437D2920_1 tLocal3;
     tLocal4 = *(Object_1437D2920*)sub_0000000143782040((Object_143782040*)(&tLocal3));
-    sub_0000000143782120(&tLocal4);
+    bcWalkStack(&tLocal4);
     ((long long*)g_000000014B087010)[nLocal2] = tLocal4.n00;
     return true;
 }

@@ -26,8 +26,8 @@ struct Object_1437DE850_3
     unsigned char n00;                  // 0x00
 };
 
-int sub_00000001437DEC20(char**, unsigned int*, unsigned int*);   // 0x00000001437DEC20
-int sub_00000001437DFA30(void*, int, int);   // 0x00000001437DFA30
+int GetNextTextUpper(char**, unsigned int*, unsigned int*);   // 0x00000001437DEC20
+int bjhash(void*, int, int);   // 0x00000001437DFA30
 // iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001437DE850
@@ -39,7 +39,7 @@ int SStrHashHT(Object_1437DE850_2* string)
     u.n08 = (unsigned long long)(&buf);
     while (string->n00 && (unsigned long long)u.n04 < 1020)
     {
-        sub_00000001437DEC20((char**)(&string), (unsigned int*)(&u.n14), (unsigned int*)(&u));
+        GetNextTextUpper((char**)(&string), (unsigned int*)(&u.n14), (unsigned int*)(&u));
         if (u.n00 == 47)
         {
             u.n00 = 92;
@@ -53,6 +53,6 @@ int SStrHashHT(Object_1437DE850_2* string)
         } while (u.n00);
     }
     ((Object_1437DE850_3*)u.n08)->n00 = 0;
-    u.n10 = sub_00000001437DFA30(&buf, u.n04, 0);
+    u.n10 = bjhash(&buf, u.n04, 0);
     return u.n10;
 }

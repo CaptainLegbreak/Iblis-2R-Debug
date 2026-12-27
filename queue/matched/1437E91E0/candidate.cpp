@@ -15,7 +15,7 @@ struct Object_1437E91E0_1
 
 
 // 0x00000001437E91E0
-int sub_00000001437E91E0(void* elem1, void* elem2)
+int sModuleCompareProc(void* elem1, void* elem2)
 {
     Object_1437E91E0* data1 = (Object_1437E91E0*)elem1;
     Object_1437E91E0_1* data2 = (Object_1437E91E0_1*)elem2;

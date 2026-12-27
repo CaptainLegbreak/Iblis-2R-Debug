@@ -19,16 +19,16 @@ struct Object_1437DD340_1
 };
 
 extern Object_1437DEB60 g_000000014B089520[];   // 0x000000014B089520
-int sub_00000001437DD9C0(char*);   // 0x00000001437DD9C0
-void sub_00000001437DEB60();   // 0x00000001437DEB60
+int SStrToInt(char*);   // 0x00000001437DD9C0
+void CheckInitialized();   // 0x00000001437DEB60
 double sub_00000001437E1190(double, int);   // 0x00000001437E1190
 
 // 0x00000001437DD340
-double sub_00000001437DD340(unsigned long long string)
+double SStrToDouble(unsigned long long string)
 {
 #line 641 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\src\\SStr.cpp"
     D2_ASSERT_TEXT(string, "string");
-    sub_00000001437DEB60();
+    CheckInitialized();
     int negative = ((Object_1437DD340*)string)->n00 == 45;
     if (negative)
     {
@@ -104,7 +104,7 @@ double sub_00000001437DD340(unsigned long long string)
         {
             ++string;
         }
-        result *= sub_00000001437E1190(10.0, sub_00000001437DD9C0((char*)string));
+        result *= sub_00000001437E1190(10.0, SStrToInt((char*)string));
     }
     return negative ? -result : result;
 }

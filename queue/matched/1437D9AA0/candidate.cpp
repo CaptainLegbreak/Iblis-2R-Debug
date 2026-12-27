@@ -40,13 +40,13 @@ unsigned long long SStrLen(char const*);   // 0x00000001403B7930
 void* SStrCatSafe(void*, void*, void*);   // 0x00000001403ED400
 void* sub_0000000143702EF0(void*, int);   // 0x0000000143702EF0
 int bcGetPid();   // 0x0000000143793920
-int sub_00000001437D9790(void*);   // 0x00000001437D9790
+int MakeDirectory(void*);   // 0x00000001437D9790
 extern "C" __declspec(dllimport) void GetModuleFileNameW(int, void*, int);
 extern "C" __declspec(dllimport) void MultiByteToWideChar(int, int, void*, int, void*, int);
 extern "C" __declspec(dllimport) void WideCharToMultiByte(int, int, void*, int, void*, int, void*, void*);
 
 // 0x00000001437D9AA0
-void sub_00000001437D9AA0(void* suffix, void* ext, unsigned char* logpath, int logpathchars, Object_1437D9AA0_3* time)
+void CreateErrorLogName(void* suffix, void* ext, unsigned char* logpath, int logpathchars, Object_1437D9AA0_3* time)
 {
     if (!suffix)
         suffix = (void*)" Log";
@@ -62,7 +62,7 @@ void sub_00000001437D9AA0(void* suffix, void* ext, unsigned char* logpath, int l
         if ((void*)pLocal4 != (void*)(&g_000000014B0870B0[pathLen - 1]))
             SStrCopySafe((void*)((long long)(g_000000014B0870B0) + pathLen), (void*)"\\", (void*)(260 - pathLen));
         MultiByteToWideChar(0xFDE9, 0, g_000000014B0870B0, -1, &logpathw, 260);
-        if (sub_00000001437D9790(&logpathw))
+        if (MakeDirectory(&logpathw))
             SStrCopySafe(logpath, g_000000014B0870B0, (void*)(unsigned long long)(unsigned int)logpathchars);
         else
         {
@@ -84,7 +84,7 @@ void sub_00000001437D9AA0(void* suffix, void* ext, unsigned char* logpath, int l
             pLocal6 = (unsigned char*)((long long)logpath + SStrLen((char const*)logpath));
         SStrCatSafe(logpath, (void*)"Errors\\", (void*)(unsigned long long)(unsigned int)logpathchars);
         MultiByteToWideChar(0xFDE9, 0, logpath, -1, &logpathw, 260);
-        if (!sub_00000001437D9790(&logpathw))
+        if (!MakeDirectory(&logpathw))
             pLocal6[1] = 0;
     }
     int nLocal7 = bcGetPid();

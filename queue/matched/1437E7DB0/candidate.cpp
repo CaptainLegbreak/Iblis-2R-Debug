@@ -43,8 +43,10 @@ extern "C" __declspec(dllimport) void* GetModuleHandleW(void*);
 extern "C" __declspec(dllimport) void* GetProcAddress(void*, void*);
 extern "C" __declspec(dllimport) void* LoadLibraryW(void*);
 
+namespace CDbgHelpDll { int Load(Object_1437E7DB0* pArg1); }
+
 // 0x00000001437E7DB0
-int sub_00000001437E7DB0(Object_1437E7DB0* pArg1)
+int CDbgHelpDll::Load(Object_1437E7DB0* pArg1)
 {
     void* inst = nullptr;
     ++pArg1->n08;

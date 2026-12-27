@@ -10,7 +10,7 @@ void sub_000000014536AAD0(void*);   // 0x000000014536AAD0
 // iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014536A180
-void sub_000000014536A180(int index)
+void OsTlsFree(int index)
 {
     int freed = TlsFree(index);
     if (freed)

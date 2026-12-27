@@ -23,7 +23,7 @@ struct Object_1452D4150_1
     void* _unk0x00[5];
 };
 
-void* sub_0000000143798610(void*, unsigned long long, int);   // 0x0000000143798610
+void* bcToDateTime(void*, unsigned long long, int);   // 0x0000000143798610
 void sub_00000001452D9500(void*, void*);   // 0x00000001452D9500
 void* sub_00000001452DD8C0(Object_1452DD8C0**, int);   // 0x00000001452DD8C0
 
@@ -49,7 +49,7 @@ String_1452D4150 sub_00000001452D4150(unsigned long long nArg2)
 {
     Object_1452D4150_1 tLocal1;
     Object_1452D4150 tLocal2;
-    tLocal2 = *(Object_1452D4150*)sub_0000000143798610(&tLocal1, nArg2, 0);
+    tLocal2 = *(Object_1452D4150*)bcToDateTime(&tLocal1, nArg2, 0);
     Stringstream_1452D4150 tStream(24, 1);
     tStream << tLocal2.n18 + 0x76C << "-";
     void* pLocal6;

@@ -16,7 +16,7 @@ struct Object_1437E8B90
 extern char g_0000000149AF2C38[];   // 0x0000000149AF2C38
 
 // 0x00000001437E8B90
-void sub_00000001437E8B90(void* logLineProc, void* logLineProcParam, Object_1437E8B90* time)
+void sLogDateTimeString(void* logLineProc, void* logLineProcParam, Object_1437E8B90* time)
 {
     char am_pm_char = time->n08 < 12 ? (unsigned char)65 : (unsigned char)80;
     unsigned short hour = time->n08;

@@ -7,7 +7,7 @@ extern SymInitializeFn_141D645A8 g_000000014B09E3A8;   // 0x000000014B09E3A8
 
 // Starts the symbol handler for this process, searching the folder the executable is in.
 // 0x00000001437EA280
-void sub_00000001437EA280()
+void sSymInitialize()
 {
     wchar_t szPath[260];
     szPath[0] = 0;

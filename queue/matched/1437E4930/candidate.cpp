@@ -6,7 +6,8 @@ struct Object_1437E4930
     char _unk0x00[0x110];
 };
 
-void* sub_00000001437E40C0(void*, int, void*, int);   // 0x00000001437E40C0
+void* BuildFullKeyName(void*, int, void*, int);   // 0x00000001437E40C0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001437E4130(void*, void*, void*, int);   // 0x00000001437E4130
 extern "C" __declspec(dllimport) void SetLastError(int);
 
@@ -15,7 +16,7 @@ bool sub_00000001437E4930(void* pArg1, void* pArg2, int nArg3)
 {
     unsigned char nLocal1 = 0;
     Object_1437E4930 tLocal2;
-    sub_00000001437E40C0(pArg1, nArg3, &tLocal2, 260);
+    BuildFullKeyName(pArg1, nArg3, &tLocal2, 260);
     int nLocal3 = 0;
     if (!(nArg3 & 4))
     {

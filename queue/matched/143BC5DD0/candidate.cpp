@@ -7,8 +7,10 @@ int fprintf(void*, void*, ...);   // 0x0000000140905B70
 extern "C" int fflush(void*);
 extern "C" void* __acrt_iob_func(unsigned int);
 
+namespace google { namespace protobuf { namespace internal { int DefaultLogHandler(int level, void* filename, int line, void* message); } } }
+
 // 0x0000000143BC5DD0
-int sub_0000000143BC5DD0(int level, void* filename, int line, void* message)
+int google::protobuf::internal::DefaultLogHandler(int level, void* filename, int line, void* message)
 {
     void* pLocal1 = c_str(message);
     void* pLocal2 = (void*)((long long*)g_0000000149C760F8)[level];

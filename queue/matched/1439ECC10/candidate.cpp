@@ -6,7 +6,7 @@ void LZ4_putPositionOnHash(void*, int, void*, int, void*);   // 0x00000001439ECB
 // iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001439ECC10
-void sub_00000001439ECC10(void* p, void* tableBase, int tableType, void* srcBase)
+void LZ4_putPosition(void* p, void* tableBase, int tableType, void* srcBase)
 {
     int h = sub_00000001439ECA80(p, tableType);
     LZ4_putPositionOnHash(p, h, tableBase, tableType, srcBase);

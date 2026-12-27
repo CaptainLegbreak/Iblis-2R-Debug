@@ -10,7 +10,7 @@ struct Object_14536A1D0
 void sub_000000014536A780(void*);   // 0x000000014536A780
 
 // 0x000000014536A1D0
-void* sub_000000014536A1D0(int index)
+void* OsTlsGetValue(int index)
 {
     void* val = TlsGetValue(index);
     if (!val && GetLastError())

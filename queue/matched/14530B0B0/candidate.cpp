@@ -23,8 +23,10 @@ struct Object_14530B0B0
 void* sub_000000014516A110(void*);   // 0x000000014516A110
 // iblis: differs the types here are placeholders, and the code is the same
 
+namespace tact { namespace VFSOverlayImpl { namespace AttachmentIterator { void GetInfo(Object_14530B0B0_1* pArg1, void* info); } } }
+
 // 0x000000014530B0B0
-void sub_000000014530B0B0(Object_14530B0B0_1* pArg1, void* info)
+void tact::VFSOverlayImpl::AttachmentIterator::GetInfo(Object_14530B0B0_1* pArg1, void* info)
 {
     Object_14530B0B0* pLocal1 = (Object_14530B0B0*)sub_000000014516A110(&pArg1->n10);
     pLocal1->Slot7(info);

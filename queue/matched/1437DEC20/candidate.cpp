@@ -6,7 +6,7 @@ extern int g_0000000148276E20[];   // 0x0000000148276E20
 extern unsigned char g_0000000148276E40[];   // 0x0000000148276E40
 
 // 0x00000001437DEC20
-int sub_00000001437DEC20(char** string, unsigned int* c, unsigned int* u)
+int GetNextTextUpper(char** string, unsigned int* c, unsigned int* u)
 {
     unsigned char bytes = g_0000000148276E40[(unsigned long long)(unsigned int)(unsigned char)**string];
     *c = 0;

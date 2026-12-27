@@ -8,12 +8,12 @@ struct Object_1437AE550
 };
 
 bool StartsWith(void*, void*);   // 0x00000001403624E0
-void* sub_000000014378F040(void*);   // 0x000000014378F040
+void* bcGetBaseName(void*);   // 0x000000014378F040
 
 // 0x00000001437AE550
 unsigned char sub_00000001437AE550(Object_1437AE550* watcher, void* path)
 {
     if (!watcher->ac30C[0])
         return 1;
-    return StartsWith(watcher->ac30C, sub_000000014378F040(path));
+    return StartsWith(watcher->ac30C, bcGetBaseName(path));
 }

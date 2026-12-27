@@ -16,19 +16,20 @@ struct Object_1437D7790
 };
 
 extern char g_000000014B0870A0[];   // 0x000000014B0870A0
-void* sub_000000014033A4F0(void*);   // 0x000000014033A4F0
+void* Second_1403AACE0(void*);   // 0x000000014033A4F0
 void sub_00000001437E2D60(void*, void*, int, void*);   // 0x00000001437E2D60
-int sub_000000014536A130();   // 0x000000014536A130
+// iblis: differs the types here are placeholders, and the code is the same
+int OsTlsAlloc();   // 0x000000014536A130
 
 // 0x00000001437D7790
 void* sub_00000001437D7790(Object_1437D7790* pArg1)
 {
-    sub_000000014033A4F0(&pArg1->n00);
+    Second_1403AACE0(&pArg1->n00);
     pArg1->p08 = nullptr;
     pArg1->n10 = 0;
     __stosb((unsigned char*)(&pArg1->n14), 0, 61452);
     __stosb((unsigned char*)(&pArg1->nF020), 0, 8192);
     sub_00000001437E2D60((void*)"Internal", (void*)"No Minidumps", 0, g_000000014B0870A0);
-    pArg1->n11020 = sub_000000014536A130();
+    pArg1->n11020 = OsTlsAlloc();
     return pArg1;
 }

@@ -47,22 +47,22 @@ void String_143E5C680(void*, void const*, unsigned long long);   // 0x0000000140
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 bool sub_000000014033AD30(int*);   // 0x000000014033AD30
 void* c_str(void*);   // 0x000000014033DC20
-bool sub_00000001403975D0(void*);   // 0x00000001403975D0
-void* sub_0000000140695990(void*, void*, void*);   // 0x0000000140695990
+bool empty(void*);   // 0x00000001403975D0
+void* Concat(void*, void*, void*);   // 0x0000000140695990
 namespace bc { 
 Allocator_1436E8960* AllocatorInstance();   // 0x00000001436E8960
 }
 void sub_0000000143796AE0(void*);   // 0x0000000143796AE0
 int sub_00000001437978D0(void*);   // 0x00000001437978D0
 int sub_0000000143797AC0(Object_143797AC0*, void*, void*);   // 0x0000000143797AC0
-void sub_0000000143797C00(sub_0000000143797C00_Self*);   // 0x0000000143797C00
+void bcCloseDirectory(sub_0000000143797C00_Self*);   // 0x0000000143797C00
 bool sub_0000000143797C50(Object_143797C50*, Object_143797C50_1*);   // 0x0000000143797C50
 
 // 0x00000001457E1D10
 bool sub_00000001457E1D10(void* pArg1, unsigned char nArg2)
 {
     unsigned char nLocal1 = 1;
-    if (sub_00000001403975D0(pArg1))
+    if (empty(pArg1))
     {
         return *(bool*)&nLocal1;
     }
@@ -87,7 +87,7 @@ bool sub_00000001457E1D10(void* pArg1, unsigned char nArg2)
                     continue;
                 }
                 Object_1457E1D10_3 tLocal10;
-                bool nLocal9 = !sub_00000001457E1D10(sub_0000000140695990(&tLocal10, pArg1, &tLocal7), 1);
+                bool nLocal9 = !sub_00000001457E1D10(Concat(&tLocal10, pArg1, &tLocal7), 1);
                 FreeBuffer(*(Buffer*)(&tLocal10));
                 if (nLocal9)
                 {
@@ -100,7 +100,7 @@ bool sub_00000001457E1D10(void* pArg1, unsigned char nArg2)
             }
             FreeBuffer(*(Buffer*)(&tLocal7));
         }
-        sub_0000000143797C00((sub_0000000143797C00_Self*)(&tLocal2));
+        bcCloseDirectory((sub_0000000143797C00_Self*)(&tLocal2));
     }
     if (nLocal1 && nArg2)
     {

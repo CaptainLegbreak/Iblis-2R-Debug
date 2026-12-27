@@ -20,12 +20,12 @@ void SErrClearFrame(void*);   // 0x00000001437D69C0
 long long SStrVPrintf(char*, unsigned long long, char const*, char*);   // 0x00000001437DD010
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001437E1C10();   // 0x00000001437E1C10
-void* sub_000000014536A1D0(int);   // 0x000000014536A1D0
+void* OsTlsGetValue(int);   // 0x000000014536A1D0
 
 // 0x00000001437D69E0
 void SErrAddFrameText(void* frame, ...)
 {
-    Object_1437D69E0_1* base = (Object_1437D69E0_1*)sub_000000014536A1D0(((Object_1437D69E0*)sub_00000001437E1C10())->n11020);
+    Object_1437D69E0_1* base = (Object_1437D69E0_1*)OsTlsGetValue(((Object_1437D69E0*)sub_00000001437E1C10())->n11020);
     if (!base)
     {
         return;

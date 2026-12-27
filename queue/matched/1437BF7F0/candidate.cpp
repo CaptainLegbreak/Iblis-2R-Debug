@@ -5,7 +5,7 @@ void* sub_00000001437BF770(unsigned long long);   // 0x00000001437BF770
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
 // 0x00000001437BF7F0
-int sub_00000001437BF7F0(void* pArg1)
+int pow5Factor(void* pArg1)
 {
     int count = 0;
     for (;;)

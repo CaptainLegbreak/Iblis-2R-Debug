@@ -20,7 +20,7 @@ extern "C" void* memset(void*, int, unsigned long long);
 extern "C" int isprint(int);
 
 // 0x00000001437E8540
-void sub_00000001437E8540(void* logLineProc, void* logLineProcParam, Object_1437E8540* pArg3, unsigned int numBytes, int alignedLines, int writeAddressMarker, int stopOnReadError)
+void sLogMemoryHexDump(void* logLineProc, void* logLineProcParam, Object_1437E8540* pArg3, unsigned int numBytes, int alignedLines, int writeAddressMarker, int stopOnReadError)
 {
     unsigned int numLines = numBytes / 16;
     unsigned int offset = (unsigned int)((unsigned long long)pArg3 % 16);

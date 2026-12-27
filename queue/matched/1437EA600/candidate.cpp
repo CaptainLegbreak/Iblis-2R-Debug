@@ -18,7 +18,7 @@ extern "C" __declspec(dllimport) int GetCurrentProcessId();
 extern "C" __declspec(dllimport) int GetCurrentThreadId();
 
 // 0x00000001437EA600
-void sub_00000001437EA600(int* threadIDs, int maxThreadIDs, unsigned int* threadIDCnt, int* realThreadCnt)
+void EnumerateThreads(int* threadIDs, int maxThreadIDs, unsigned int* threadIDCnt, int* realThreadCnt)
 {
     *threadIDCnt = 0;
     *realThreadCnt = 0;

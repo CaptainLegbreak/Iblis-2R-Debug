@@ -15,8 +15,10 @@ extern unsigned char g_000000014B12A41D;   // 0x000000014B12A41D
 extern Fn_143BC5BF0 g_000000014B12A438;   // 0x000000014B12A438
 int sub_0000000142A22270(void*, int);   // 0x0000000142A22270
 
+namespace google { namespace protobuf { void StartupProtobufLibrary(); } }
+
 // 0x0000000143BC5BF0
-void sub_0000000143BC5BF0()
+void google::protobuf::StartupProtobufLibrary()
 {
     if (sub_0000000142A22270(g_000000014B12A418, 0))
         return;

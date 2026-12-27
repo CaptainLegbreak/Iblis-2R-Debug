@@ -31,15 +31,15 @@ struct Object_1437EB430_3
 };
 
 extern char g_00000001482773B3[];   // 0x00000001482773B3
-void sub_00000001437E84A0(void*, void*, void*);   // 0x00000001437E84A0
-void sub_00000001437EA600(int*, int, unsigned int*, int*);   // 0x00000001437EA600
+void sLogHeader(void*, void*, void*);   // 0x00000001437E84A0
+void EnumerateThreads(int*, int, unsigned int*, int*);   // 0x00000001437EA600
 void sub_00000001437EDAE0(void*, void*, void*);   // 0x00000001437EDAE0
 void sub_00000001437EDFC0(Object_1437EDFC0_1*, void*, unsigned int);   // 0x00000001437EDFC0
 
 // 0x00000001437EB430
-void sub_00000001437EB430(int logOptions, void* logLineProc, void* logLineProcParam, void* pArg4, unsigned int stackFramesToSkip)
+void sLogManualStackTrace(int logOptions, void* logLineProc, void* logLineProcParam, void* pArg4, unsigned int stackFramesToSkip)
 {
-    sub_00000001437E84A0(logLineProc, logLineProcParam, (void*)"Stack Trace (Manual)");
+    sLogHeader(logLineProc, logLineProcParam, (void*)"Stack Trace (Manual)");
     Object_1437EB430 logThread;
     sub_00000001437EDAE0(&logThread, &logLineProc, &logLineProcParam);
     if (logOptions & 0x2000000)
@@ -53,7 +53,7 @@ void sub_00000001437EB430(int logOptions, void* logLineProc, void* logLineProcPa
     unsigned int threadIDCnt = 0;
     int realThreadCnt = 0;
     int threadIDs[128];
-    sub_00000001437EA600((int*)threadIDs, 128, &threadIDCnt, &realThreadCnt);
+    EnumerateThreads((int*)threadIDs, 128, &threadIDCnt, &realThreadCnt);
     ((void (*)(void*, void*, int, int))logLineProc)(logLineProcParam, (void*)"Showing %d/%d threads...", threadIDCnt, realThreadCnt);
     unsigned int threadIdx = 0;
     for (; threadIdx < threadIDCnt; ++threadIdx)

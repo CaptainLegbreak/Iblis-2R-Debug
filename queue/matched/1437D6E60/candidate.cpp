@@ -39,7 +39,7 @@ void SErrClearFrameEx(int, void*);   // 0x00000001437D6C40
 long long SStrVPrintf(char*, unsigned long long, char const*, char*);   // 0x00000001437DD010
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001437E1C10();   // 0x00000001437E1C10
-void* sub_000000014536A1D0(int);   // 0x000000014536A1D0
+void* OsTlsGetValue(int);   // 0x000000014536A1D0
 
 // 0x00000001437D6E60
 void SErrAddFrameTextEx(int textBlockNum, void* frame, ...)
@@ -58,7 +58,7 @@ void SErrAddFrameTextEx(int textBlockNum, void* frame, ...)
     }
     else
     {
-        void* base = sub_000000014536A1D0(serrstatic->n11020);
+        void* base = OsTlsGetValue(serrstatic->n11020);
         if (!base)
         {
             return;

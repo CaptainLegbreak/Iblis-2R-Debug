@@ -2,7 +2,7 @@
 #include "D2Assert.h"
 
 // 0x00000001437DD9C0
-int sub_00000001437DD9C0(char* string)
+int SStrToInt(char* string)
 {
 #line 665 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\src\\SStr.cpp"
     D2_ASSERT(string);

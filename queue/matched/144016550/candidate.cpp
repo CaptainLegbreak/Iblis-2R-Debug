@@ -124,10 +124,10 @@ struct sub_00000001403C03E0_Pair
 extern bool g_0000000149C99449;   // 0x0000000149C99449
 extern void* g_000000014B84D760;   // 0x000000014B84D760
 bool sub_0000000140336690();   // 0x0000000140336690
-void* sub_000000014035B680_Arg(void*, void*, void*);   // 0x000000014035B680
-bool sub_00000001403670A0(void*, void*);   // 0x00000001403670A0
+void* Str_14035B680(void*, void*, void*);   // 0x000000014035B680
+bool Equals(void*, void*);   // 0x00000001403670A0
 void* sub_0000000140699530(void*);   // 0x0000000140699530
-void* sub_0000000140699710(void*);   // 0x0000000140699710
+void* get(void*);   // 0x0000000140699710
 void* sub_00000001406A2C30(void*, void*);   // 0x00000001406A2C30
 void* sub_00000001408F4370(void*);   // 0x00000001408F4370
 void* sub_00000001408F4AB0(Object_1408F4AB0*);   // 0x00000001408F4AB0
@@ -150,7 +150,7 @@ bool sub_0000000141617480(Object_141618470*, Object_141617480*);   // 0x00000001
 bool sub_0000000141618E50(void*);   // 0x0000000141618E50
 void sub_0000000141618E90(Widget*, unsigned char);   // 0x0000000141618E90
 void sub_0000000141618FE0(Object_141618FE0*);   // 0x0000000141618FE0
-int sub_00000001436F0B20_IsKeyDown(int);   // 0x00000001436F0B20
+int OsInputIsKeyDown(int);   // 0x00000001436F0B20
 unsigned long long TIME_GetNanoseconds();   // 0x0000000143794D00
 void sub_0000000144017210(Object_144017210*);   // 0x0000000144017210
 void sub_00000001440174A0(Object_1440174A0*);   // 0x00000001440174A0
@@ -161,7 +161,7 @@ void sub_0000000144016550(Object_144016550_2* pArg1, Object_144016550_4* pArg2)
     unsigned char nLocal1 = 0;
     void* pLocal2 = pArg2;
     Object_144016550 tLocal3;
-    if (sub_00000001403670A0(pLocal2, sub_000000014035B680_Arg(&tLocal3, (void*)"InputMessage", (void*)12)))
+    if (Equals(pLocal2, Str_14035B680(&tLocal3, (void*)"InputMessage", (void*)12)))
     {
         unsigned char nLocal4 = 0;
         Object_144016550_3* pLocal5 = (Object_144016550_3*)(&((Object_144016550_1*)sub_0000000140699530(pArg2))->n10);
@@ -177,7 +177,7 @@ void sub_0000000144016550(Object_144016550_2* pArg1, Object_144016550_4* pArg2)
         }
         void* pLocal7 = &pArg2->n88;
         Object_144016550_5 tLocal8;
-        if (sub_00000001403670A0(pLocal7, sub_000000014035B680_Arg(&tLocal8, (void*)"KeyDown", (void*)7)) && !sub_000000014158EA50() && !nLocal4)
+        if (Equals(pLocal7, Str_14035B680(&tLocal8, (void*)"KeyDown", (void*)7)) && !sub_000000014158EA50() && !nLocal4)
         {
             void* pLocal9 = sub_00000001408F4AB0((Object_1408F4AB0*)sub_00000001415BA5F0());
             switch (pLocal5->n00)
@@ -242,7 +242,7 @@ void sub_0000000144016550(Object_144016550_2* pArg1, Object_144016550_4* pArg2)
                 if (pArg1->p170 && !sub_0000000141618E50(pArg1->p170) && sub_00000001415E72F0((D2UIWidgetStrc*)pArg1->p170))
                 {
                     void* pLocal17 = sub_00000001415BA5F0();
-                    sub_00000001415BC0A0((Object_1415BC0A0*)pLocal17, sub_00000001436F0B20_IsKeyDown(16) ? true : false);
+                    sub_00000001415BC0A0((Object_1415BC0A0*)pLocal17, OsInputIsKeyDown(16) ? true : false);
                     nLocal1 = 1;
                 }
             }
@@ -252,7 +252,7 @@ void sub_0000000144016550(Object_144016550_2* pArg1, Object_144016550_4* pArg2)
         {
             void* pLocal18 = &pArg2->n88;
             Object_144016550_8 tLocal19;
-            if (sub_00000001403670A0(pLocal18, sub_000000014035B680_Arg(&tLocal19, (void*)"ControllerActionBegin", (void*)21)) && !sub_000000014158EA50() && !sub_0000000140336690() && sub_00000001415B5DE0(pArg1))
+            if (Equals(pLocal18, Str_14035B680(&tLocal19, (void*)"ControllerActionBegin", (void*)21)) && !sub_000000014158EA50() && !sub_0000000140336690() && sub_00000001415B5DE0(pArg1))
             {
                 Object_144016550_9* pLocal20 = (Object_144016550_9*)sub_0000000140699530(pArg2);
                 switch (pLocal20->n10)
@@ -297,7 +297,7 @@ void sub_0000000144016550(Object_144016550_2* pArg1, Object_144016550_4* pArg2)
         void* pLocal28;
         Object_144016550_10 tLocal27;
         Object_144016550_11 tLocal29;
-        if (sub_00000001403670A0(pLocal26, sub_000000014035B680_Arg(&tLocal27, (void*)"Lobby", (void*)5)) && (pLocal28 = &pArg2->n88, sub_00000001403670A0(pLocal28, sub_000000014035B680_Arg(&tLocal29, (void*)"SendBNetMessage", (void*)15))))
+        if (Equals(pLocal26, Str_14035B680(&tLocal27, (void*)"Lobby", (void*)5)) && (pLocal28 = &pArg2->n88, Equals(pLocal28, Str_14035B680(&tLocal29, (void*)"SendBNetMessage", (void*)15))))
         {
             sub_00000001440174A0((Object_1440174A0*)pArg1);
         }
@@ -307,7 +307,7 @@ void sub_0000000144016550(Object_144016550_2* pArg1, Object_144016550_4* pArg2)
             Object_144016550_12 tLocal31;
             void* pLocal32;
             Object_144016550_13 tLocal33;
-            if (sub_00000001403670A0(pLocal30, sub_000000014035B680_Arg(&tLocal31, (void*)"ChatChannelsMessage", (void*)19)) && (pLocal32 = &pArg2->n88, sub_00000001403670A0(pLocal32, sub_000000014035B680_Arg(&tLocal33, (void*)"ChannelChanged", (void*)14))))
+            if (Equals(pLocal30, Str_14035B680(&tLocal31, (void*)"ChatChannelsMessage", (void*)19)) && (pLocal32 = &pArg2->n88, Equals(pLocal32, Str_14035B680(&tLocal33, (void*)"ChannelChanged", (void*)14))))
             {
                 sub_0000000144017210((Object_144017210*)pArg1);
             }
@@ -315,9 +315,9 @@ void sub_0000000144016550(Object_144016550_2* pArg1, Object_144016550_4* pArg2)
             {
                 void* pLocal34 = pArg2;
                 Object_144016550_14 tLocal35;
-                if (sub_00000001403670A0(pLocal34, sub_000000014035B680_Arg(&tLocal35, (void*)"SystemMessage", (void*)13)))
+                if (Equals(pLocal34, Str_14035B680(&tLocal35, (void*)"SystemMessage", (void*)13)))
                 {
-                    switch ((long long)sub_0000000140699710(&pArg2->n88))
+                    switch ((long long)get(&pArg2->n88))
                     {
                     case 66143278229106366:
                         g_0000000149C99449 = 0;

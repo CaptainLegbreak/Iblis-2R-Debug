@@ -61,10 +61,13 @@ void* bcFromSeconds(void*);   // 0x000000014057FE30
 void* sub_00000001419A0DB0(void*, void*);   // 0x00000001419A0DB0
 unsigned long long sub_0000000143794CB0();   // 0x0000000143794CB0
 int sub_0000000143794FC0();   // 0x0000000143794FC0
-void* sub_0000000143798610(void*, void*, int);   // 0x0000000143798610
+void* bcToDateTime(void*, void*, int);   // 0x0000000143798610
+// iblis: differs the types here are placeholders, and the code is the same
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143CDC910(void*, void*, void*);   // 0x0000000143CDC910
 void* sub_0000000143DAAA60(void*, int, void*);   // 0x0000000143DAAA60
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143E30B00(void*);   // 0x0000000143E30B00
 void* sub_0000000143E30C50(void*);   // 0x0000000143E30C50
 void* sub_0000000143E30C70(void*);   // 0x0000000143E30C70
@@ -89,7 +92,7 @@ void sub_0000000143E23440(Object_143E23440_10* pArg1, void* pArg2)
         void* pLocal7 = pLocal5;
         Object_143E23440_1 tLocal8;
         Object_143E23440_2 tLocal9;
-        tLocal8 = *(Object_143E23440_1*)sub_0000000143798610(&tLocal9, pLocal7, nLocal6);
+        tLocal8 = *(Object_143E23440_1*)bcToDateTime(&tLocal9, pLocal7, nLocal6);
         Object_143E23440_3 tLocal10;
         sub_0000000143CDC910(&tLocal10, (void*)256, &tLocal8);
         void* pLocal11 = (void*)sub_0000000143794CB0();
@@ -97,7 +100,7 @@ void sub_0000000143E23440(Object_143E23440_10* pArg1, void* pArg2)
         void* pLocal13 = pLocal11;
         Object_143E23440_4 tLocal14;
         Object_143E23440_5 tLocal15;
-        tLocal14 = *(Object_143E23440_4*)sub_0000000143798610(&tLocal15, pLocal13, nLocal12);
+        tLocal14 = *(Object_143E23440_4*)bcToDateTime(&tLocal15, pLocal13, nLocal12);
         Object_143E23440_6 tLocal16;
         sub_0000000143CDC910(&tLocal16, (void*)256, &tLocal14);
         void* pLocal17 = bcFromSeconds(sub_0000000143E30C70(pArg2));
@@ -107,7 +110,7 @@ void sub_0000000143E23440(Object_143E23440_10* pArg1, void* pArg2)
         void* pLocal21 = pLocal19;
         Object_143E23440_7 tLocal22;
         Object_143E23440_8 tLocal23;
-        tLocal22 = *(Object_143E23440_7*)sub_0000000143798610(&tLocal23, pLocal21, nLocal20);
+        tLocal22 = *(Object_143E23440_7*)bcToDateTime(&tLocal23, pLocal21, nLocal20);
         Object_143E23440_9 tLocal24;
         sub_0000000143CDC910(&tLocal24, (void*)256, &tLocal22);
         LogWrite((char const*)"QUEUE TIME", 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2BackendServices\\src\\BGS\\BGSLoginCallback.cpp", 967, (char const*)"Current: %s | Estimate: %s | Calculated: %s | Deviation: %llu", &tLocal16, &tLocal10, &tLocal24, sub_0000000143E30C70(pArg2));

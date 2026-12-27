@@ -9,7 +9,7 @@ struct Object_14536A230
 void sub_000000014536A590(void*);   // 0x000000014536A590
 
 // 0x000000014536A230
-int sub_000000014536A230(int index, void* value)
+int OsTlsSetValue(int index, void* value)
 {
     int set = TlsSetValue(index, value);
     if (set)

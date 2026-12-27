@@ -18,13 +18,18 @@ void FreeBuffer(Buffer&);   // 0x0000000140335510
 bool sub_000000014033AD30(int*);   // 0x000000014033AD30
 void* c_str(void*);   // 0x000000014033DC20
 bool sub_00000001403975D0(void*);   // 0x00000001403975D0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001403977C0(void*);   // 0x00000001403977C0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001404863D0(Object_1404863D0*);   // 0x00000001404863D0
 void* n503940(void*, void*, void*, void*);   // 0x0000000140503940
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001437905E0(void*);   // 0x00000001437905E0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000143790650(void*);   // 0x0000000143790650
 int sub_0000000143791140(void*, void*, int, int);   // 0x0000000143791140
-void sub_0000000143791430(void**);   // 0x0000000143791430
+// iblis: differs the types here are placeholders, and the code is the same
+void bcCloseFile(void**);   // 0x0000000143791430
 int bcReadFile(void**, void*, int, int*);   // 0x00000001437917F0
 void* sub_00000001457E24F0(void*, void*, void*, unsigned char);   // 0x00000001457E24F0
 
@@ -64,7 +69,7 @@ bool sub_00000001457E2790(void* pArg1, void* pArg2, void* pArg3)
                 break;
             }
         }
-        sub_0000000143791430(&pLocal3);
+        bcCloseFile(&pLocal3);
         unsigned char nLocal11 = 1;
         sub_0000000143790650(&pLocal3);
         FreeBuffer(*(Buffer*)(&tLocal1));

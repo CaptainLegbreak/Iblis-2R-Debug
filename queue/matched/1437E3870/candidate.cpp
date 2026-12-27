@@ -7,7 +7,7 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 bool sub_00000001437E4D00(void*, void*, int, int, void*, int);   // 0x00000001437E4D00
 // iblis: differs its result is read at the size this caller uses
 
@@ -40,7 +40,7 @@ bool sub_00000001437E3870(char* pArg1, void* pArg2, int nArg3, void* pArg4)
     }
     if (nLocal1 == 0)
     {
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return false;
     }
     return sub_00000001437E4D00(pArg1, pArg2, nArg3, 11, &pArg4, 8);

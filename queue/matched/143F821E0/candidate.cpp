@@ -47,19 +47,20 @@ void* sub_0000000140355A80(void*, sub_000000014035B680_Arg, sub_000000014035B680
 // iblis: differs its verified types are not declared in this unit
 void sub_0000000140356B90(Object_140356B90*);   // 0x0000000140356B90
 bool GetRenderingToHD();   // 0x000000014158F0B0
-int sub_00000001436F0B20(int);   // 0x00000001436F0B20
+int OsInputIsKeyDown(int);   // 0x00000001436F0B20
 void sub_0000000143F82650(void*);   // 0x0000000143F82650
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143F82E20(void*, void*);   // 0x0000000143F82E20
 
 // 0x0000000143F821E0
 void sub_0000000143F821E0(Object_143F821E0* pArg1)
 {
-    if (sub_00000001436F0B20(16) && GetRenderingToHD())
+    if (OsInputIsKeyDown(16) && GetRenderingToHD())
     {
         sub_0000000143F82650(pArg1);
         return;
     }
-    if (sub_00000001436F0B20(17))
+    if (OsInputIsKeyDown(17))
     {
         Object_143F821E0_1 tLocal1;
         tLocal1.n00 = pArg1->nB88;
@@ -70,7 +71,7 @@ void sub_0000000143F821E0(Object_143F821E0* pArg1)
         sub_0000000140356B90(&tLocal2);
         return;
     }
-    if (sub_00000001436F0B20(18))
+    if (OsInputIsKeyDown(18))
     {
         Object_143F821E0_2 tLocal4;
         tLocal4.n00 = pArg1->nB88;

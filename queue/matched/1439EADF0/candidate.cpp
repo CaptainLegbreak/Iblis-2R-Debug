@@ -11,7 +11,7 @@ struct Object_1439EADF0
 };
 
 // 0x00000001439EADF0
-int sub_00000001439EADF0(Object_1439EADF0* LZ4_dict, long long safeBuffer, unsigned int dictSize)
+int tact_LZ4_saveDict(Object_1439EADF0* LZ4_dict, long long safeBuffer, unsigned int dictSize)
 {
     Object_1439EADF0* dict = LZ4_dict;
     long long previousDictEnd = (unsigned long long)dict->n4018 + dict->n4008;

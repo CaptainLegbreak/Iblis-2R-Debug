@@ -10,7 +10,7 @@ void sub_000000014536A3A0(void*);   // 0x000000014536A3A0
 extern "C" __declspec(dllimport) int TlsAlloc();
 
 // 0x000000014536A130
-int sub_000000014536A130()
+int OsTlsAlloc()
 {
     int tlsIndex = TlsAlloc();
     if (tlsIndex != -1)

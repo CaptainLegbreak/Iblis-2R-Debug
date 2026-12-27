@@ -6,11 +6,11 @@ int sub_00000001437D3E80(int);   // 0x00000001437D3E80
 int sub_00000001437D3EF0(int);   // 0x00000001437D3EF0
 bool sub_00000001437D4110(int, unsigned int);   // 0x00000001437D4110
 bool sub_00000001437D4150(int, int);   // 0x00000001437D4150
-int sub_00000001437D4270(int, int, int);   // 0x00000001437D4270
+int mulPow5InvDivPow2(int, int, int);   // 0x00000001437D4270
 int sub_00000001437D42B0(int, int, int);   // 0x00000001437D42B0
 
 // 0x00000001437D42F0
-void* sub_00000001437D42F0(int ieeeMantissa, unsigned int ieeeExponent)
+void* f2d(int ieeeMantissa, unsigned int ieeeExponent)
 {
     int e2;
     int m2;
@@ -43,13 +43,13 @@ void* sub_00000001437D42F0(int ieeeMantissa, unsigned int ieeeExponent)
         e10 = nLocal12;
         int nLocal14 = sub_00000001437D3E10(nLocal12) + 58;
         int nLocal15 = -e2 + nLocal12 + nLocal14;
-        vr = sub_00000001437D4270(mv, nLocal12, nLocal15);
-        vp = sub_00000001437D4270(mp, nLocal12, nLocal15);
-        vm = sub_00000001437D4270(mm, nLocal12, nLocal15);
+        vr = mulPow5InvDivPow2(mv, nLocal12, nLocal15);
+        vp = mulPow5InvDivPow2(mp, nLocal12, nLocal15);
+        vm = mulPow5InvDivPow2(mm, nLocal12, nLocal15);
         if (nLocal12 && (vp - 1) / 10 <= vm / 10)
         {
             int l = sub_00000001437D3E10(nLocal12 - 1) + 58;
-            lastRemovedDigit = (unsigned char)((unsigned int)sub_00000001437D4270(mv, nLocal12 - 1, -e2 + nLocal12 + l - 1) % 10);
+            lastRemovedDigit = (unsigned char)((unsigned int)mulPow5InvDivPow2(mv, nLocal12 - 1, -e2 + nLocal12 + l - 1) % 10);
         }
         if (nLocal12 <= 9)
         {

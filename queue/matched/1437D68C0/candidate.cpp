@@ -7,7 +7,7 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 bool sub_00000001437DA490(int, void*, int, ...);   // 0x00000001437DA490
 // iblis: differs this caller does not show the class behind the pointer
 
@@ -34,7 +34,7 @@ bool sub_00000001437D68C0(int errorcode, void* pArg2, int nArg3)
     }
     if (intrn_valresult == 0)
     {
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return false;
     }
     return sub_00000001437DA490(errorcode, pArg2, nArg3, errorcode & 0xFFFF, errorcode);

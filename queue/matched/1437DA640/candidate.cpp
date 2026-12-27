@@ -64,9 +64,9 @@ struct Class_1434F20F0_0
 void* sub_0000000140338940(void*, void*);   // 0x0000000140338940
 void sub_000000014033A630(Object_14033A630*);   // 0x000000014033A630
 bool bcIsFileOpen(void*);   // 0x00000001437913F0
-void sub_00000001437D9920(void*, void*);   // 0x00000001437D9920
+void WriteMessageToLog(void*, void*);   // 0x00000001437D9920
 void* sub_00000001437D9EA0(void*, void*, void*, void*);   // 0x00000001437D9EA0
-void sub_00000001437DA160(void*, void*, int);   // 0x00000001437DA160
+void LogContext(void*, void*, int);   // 0x00000001437DA160
 void sub_00000001437DBC30(void*, void*);   // 0x00000001437DBC30
 void sub_00000001437DBC70(void*, void*);   // 0x00000001437DBC70
 void sub_00000001437DBCB0(void*, void*);   // 0x00000001437DBCB0
@@ -82,7 +82,7 @@ void sub_00000001437E76B0();   // 0x00000001437E76B0
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x00000001437DA640
-void sub_00000001437DA640(void* threadids, void* pArg2, void* description, void* suffix)
+void LogThreads(void* threadids, void* pArg2, void* description, void* suffix)
 {
 #line 1462 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\src\\W32\\SErr.cpp"
     D2_ASSERT_TEXT(pArg2 < (void*)64, "numthreads < MAX_REGISTERED_THREADS");
@@ -137,14 +137,14 @@ void sub_00000001437DA640(void* threadids, void* pArg2, void* description, void*
     sub_00000001437DBC70(&_scopeGuard3, sub_00000001437DBD60(&tLocal15, &pArg2, suspended, aLocal5));
     char msg[256];
     SStrPrintf((char*)msg, 256, "==============================================================================\n\nLogging %d threads\n\n", count);
-    sub_00000001437D9920(&logfile, msg);
+    WriteMessageToLog(&logfile, msg);
     count = 0;
     if (currentThreadIndex != -1)
     {
         ++count;
         SStrPrintf((char*)msg, 256, "==============================================================================\n==============================================================================\n\nLogging thread %d of %d (the current thread), thread id = 0x%08X\n\n", count, pArg2, ((Object_1437DA640_1*)threadids)[currentThreadIndex].n00);
-        sub_00000001437D9920(&logfile, msg);
-        sub_00000001437DA160(&logfile, 0, 0x20A0000);
+        WriteMessageToLog(&logfile, msg);
+        LogContext(&logfile, 0, 0x20A0000);
     }
     unsigned long long nLocal17 = 0;
     for (; (void*)nLocal17 < pArg2; ++nLocal17)
@@ -155,13 +155,13 @@ void sub_00000001437DA640(void* threadids, void* pArg2, void* description, void*
         }
         ++count;
         SStrPrintf((char*)msg, 256, "==============================================================================\n==============================================================================\n\nLogging thread %d of %d, thread id = 0x%08X\n\n", count, pArg2, ((Object_1437DA640_1*)threadids)[nLocal17].n00);
-        sub_00000001437D9920(&logfile, msg);
+        WriteMessageToLog(&logfile, msg);
         Object_1437DA640_7 context;
         memset(&context, 0, 0x4D0);
         context.n30 = 0x10000B;
         if (GetThreadContext((void*)aLocal5[nLocal17], &context))
         {
-            sub_00000001437DA160(&logfile, &context, 0x20A0000);
+            LogContext(&logfile, &context, 0x20A0000);
         }
     }
     sub_00000001437DBF70(&_scopeGuard3);

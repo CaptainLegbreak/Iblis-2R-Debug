@@ -6,7 +6,7 @@ bool sub_00000001437D5360(void*, void*);   // 0x00000001437D5360
 // iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001437D3140
-unsigned char sub_00000001437D3140(void* dst, void* size)
+unsigned char bcGetSecureRandomBytes(void* dst, void* size)
 {
     if (!sub_00000001437D5220(dst, size))
         return sub_00000001437D5360(dst, size);

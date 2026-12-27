@@ -12,8 +12,10 @@ struct Object_1437D8E20
 };
 
 
+namespace StormExceptionContext { void SetAssertInfo(Object_1437D8E20* pArg1, long long nArg2, long long nArg3, int nArg4); }
+
 // 0x00000001437D8E20
-void sub_00000001437D8E20(Object_1437D8E20* pArg1, long long nArg2, long long nArg3, int nArg4)
+void StormExceptionContext::SetAssertInfo(Object_1437D8E20* pArg1, long long nArg2, long long nArg3, int nArg4)
 {
     if (nArg2 && nArg3 && pArg1->n10 == -0x3FFFFBE0)
     {

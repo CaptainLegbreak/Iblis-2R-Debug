@@ -21,7 +21,7 @@ extern char g_000000014826FAD0[];   // 0x000000014826FAD0
 void* sub_0000000142D993A0(void*);   // 0x0000000142D993A0
 
 // 0x00000001437AD320
-bool sub_00000001437AD320(void* dst_, Object_1437AD320* dstSize, void* src_, void* srcSize)
+bool bcDecodeBase64(void* dst_, Object_1437AD320* dstSize, void* src_, void* srcSize)
 {
     unsigned long long src = (unsigned long long)src_;
     unsigned long long dst = (unsigned long long)dst_;

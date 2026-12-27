@@ -4,7 +4,7 @@ extern void* g_00000001482759C0[];   // 0x00000001482759C0
 int sub_00000001437D41A0(int, void*, int);   // 0x00000001437D41A0
 
 // 0x00000001437D4270
-int sub_00000001437D4270(int m, int q, int j)
+int mulPow5InvDivPow2(int m, int q, int j)
 {
     return sub_00000001437D41A0(m, g_00000001482759C0[(unsigned long long)(unsigned int)q], j);
 }
