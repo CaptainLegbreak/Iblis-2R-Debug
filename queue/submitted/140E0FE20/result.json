@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E0FE20",
+ "target": "ACT5Q2_Callback11_ScrollMessage",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E0FE20"
+ ],
+ "imports": {},
+ "source_sha256": "7b2b35e4aa52a744d8230b97c432a9df79cd9ef0cb7b51010cfc9835cd408055",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 23:20:32",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

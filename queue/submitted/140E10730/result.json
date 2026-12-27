@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E10730",
+ "target": "ACT5Q2_GetWussieGroupIndex",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E10730"
+ ],
+ "imports": {},
+ "source_sha256": "22dff64687a5307578976fc5c87ae222b49dcc600e97c5f13536e33f771e23da",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:20:32",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

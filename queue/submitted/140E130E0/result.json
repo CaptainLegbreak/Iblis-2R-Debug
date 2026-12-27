@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E130E0",
+ "target": "ACT5Q3_Callback13_PlayerStartedGame",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E130E0"
+ ],
+ "imports": {},
+ "source_sha256": "240251f9452b31451f2b9c914cf50a22ad0be236dbe886df027820482704ff7f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 23:20:33",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}
