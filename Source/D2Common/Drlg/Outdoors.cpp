@@ -501,6 +501,7 @@ static int sub_0000000140B64340(unsigned char nArg1, DRLG_LEVEL* pArg2, int nArg
 static void sub_0000000140B644C0(Object_140B644C0** pArg1, void* pArg2);
 static void sub_0000000140B64610(unsigned char nArg1, DRLG_LEVEL* ptDrlgLevel);
 
+
 // 0x0000000140B61C40
 void sub_0000000140B61C40(Object_140B61C40* pArg1)
 {

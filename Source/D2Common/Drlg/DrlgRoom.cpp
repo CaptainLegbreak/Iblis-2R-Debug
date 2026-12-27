@@ -405,6 +405,7 @@ static void sub_0000000140A2C3D0(unsigned char nArg1, DRLG_ROOM* pArg2, void* pA
 static int sub_0000000140A2C470(unsigned char nArg1, DRLG_ROOM* pArg2, unsigned char nArg3, DRLG_ROOM* pArg4, unsigned char nArg5, int nArg6);
 static void sub_0000000140A2C570(unsigned char nArg1, DRLG_ROOM* ptRoom1, unsigned char bExit1);
 
+
 // 0x0000000140A29DF0
 int sub_0000000140A29DF0(DRLG_ROOM* pArg1)
 {
@@ -1269,4 +1270,4 @@ void* sub_0000000140A2D5F0(void* pArg1)
     return pLocal3;
 }
 
-// Also in this file's object, from templates: 0x0000000140A2E320
+// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140A2E320

@@ -83,6 +83,7 @@ extern Object_140B88700_2 g_0000000145D00430[];   // 0x0000000145D00430
 void sub_0000000140B8A490(void* pArg1, void* pArg2);
 static D2ItemStrc* sub_0000000140B8A4E0(const char* szName, unsigned long long nCount);
 
+
 // 0x0000000140B88700
 void sub_0000000140B88700(unsigned char nArg1, DRLG_LEVEL* ptDrlgLevel)
 {
@@ -249,7 +250,7 @@ void sub_0000000140B893D0(unsigned char nArg1, DRLG_LEVEL* pArg2, int nArg3, int
         return;
     }
     void* pLocal7 = sub_0000000141A00380();
-    void* pLocal8 = sub_0000000140B8A4E0((const char*)pLocal7, (unsigned long long)((void*)(long long)nLocal6));
+    void* pLocal8 = ((void*(*)(void*, void*))sub_0000000140B8A4E0)(pLocal7, (void*)(long long)nLocal6);
     int nLocal9 = 0;
     nLocal9 = 0;
     for (; nLocal9 < nLocal6; ++nLocal9)

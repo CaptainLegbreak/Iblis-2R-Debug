@@ -196,8 +196,6 @@ extern char g_0000000145D01448[];   // 0x0000000145D01448
 extern char g_0000000145D0158C[];   // 0x0000000145D0158C
 extern char g_0000000145D01590[];   // 0x0000000145D01590
 
-extern "C" void* memcpy(void*, const void*, unsigned long long);
-extern "C" void* memset(void*, int, unsigned long long);
 
 
 static void* sub_0000000140B900F0(Object_140B900F0* ptHeader);
@@ -207,6 +205,9 @@ static void* sub_0000000140B90290(unsigned char nArg1, unsigned char nArg2);
 static void* sub_0000000140B902D0(Object_140B902D0* pArg1, Object_140B902D0_2* pArg2);
 static int sub_0000000140B903C0(DRLG_LEVEL* pArg1, Object_140B903C0_3* pArg2, int nArg3, int nArg4, Object_140B903C0* pArg5);
 static void* sub_0000000140B904D0(Object_140B900F0* ptHeader, int nArg2, Object_140B903C0_2* pArg3, Object_140B903C0* pArg4);
+
+extern "C" void* memcpy(void*, const void*, unsigned long long);
+extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x0000000140B8FAE0
 int sub_0000000140B8FAE0(DRLG_LEVEL* ptDrlgLevel, int nArg2)

@@ -244,12 +244,13 @@ struct Object_140B839C0
     void* p20;                          // 0x20
 };
 
-extern Fn_140B815D0 g_00000001499BDFA0[];   // 0x00000001499BDFA0
+extern Fn_g_00000001499BDFA0 g_00000001499BDFA0[];   // 0x00000001499BDFA0
 
 
 
 static bool sub_0000000140B83880(Object_140B83880* ptGrid, int nArg2, int nArg3);
 static void* sub_0000000140B839C0(Object_140B839C0* pArg1, int nArg2, int nArg3);
+
 
 // 0x0000000140B815D0
 void sub_0000000140B815D0(D2DrlgGridStrc* pArg1, int nArg2, int nArg3, void* pArg4, int nArg5)
@@ -258,8 +259,8 @@ void sub_0000000140B815D0(D2DrlgGridStrc* pArg1, int nArg2, int nArg3, void* pAr
     D2_HALT_ASSERT_TEXT(sub_0000000140B83880((Object_140B83880*)pArg1, nArg2, nArg3), "sVerifyGridAndInput(ptGrid, nX, nY)");
     void* pLocal1 = sub_0000000140B839C0((Object_140B839C0*)pArg1, nArg2, nArg3);
 #line 113 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgGrid.cpp"
-    D2_HALT_ASSERT_TEXT(g_00000001499BDFA0[nArg5], "sgpfnGridOperaters[eOp]");
-    g_00000001499BDFA0[nArg5](pLocal1, pArg4);
+    D2_HALT_ASSERT_TEXT(((Fn_140B815D0*)g_00000001499BDFA0)[nArg5], "sgpfnGridOperaters[eOp]");
+    ((Fn_140B815D0*)g_00000001499BDFA0)[nArg5](pLocal1, pArg4);
 }
 
 // 0x0000000140B816D0
@@ -271,8 +272,8 @@ void sub_0000000140B816D0(void* pArg1, Object_140B816D0* ptVertex, void* pArg3, 
     D2_HALT_ASSERT_TEXT(sub_0000000140B83880((Object_140B83880*)pArg1, ptVertex->n00, ptVertex->n04), "sVerifyGridAndInput(ptGrid, ptVertex->nX, ptVertex->nY)");
     void* pLocal1 = sub_0000000140B839C0((Object_140B839C0*)pArg1, ptVertex->n00, ptVertex->n04);
 #line 127 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgGrid.cpp"
-    D2_HALT_ASSERT_TEXT(((long long*)((Fn_g_00000001499BDFA0*)g_00000001499BDFA0))[nArg4], "sgpfnGridOperaters[eOp]");
-    ((void (*)(void*, void*))((void*)((long long*)((Fn_g_00000001499BDFA0*)g_00000001499BDFA0))[nArg4]))(pLocal1, pArg3);
+    D2_HALT_ASSERT_TEXT(((long long*)g_00000001499BDFA0)[nArg4], "sgpfnGridOperaters[eOp]");
+    ((void (*)(void*, void*))((void*)((long long*)g_00000001499BDFA0)[nArg4]))(pLocal1, pArg3);
 }
 
 // 0x0000000140B81820
@@ -299,22 +300,22 @@ void sub_0000000140B81950(Object_140B81950* pArg1, void* pArg2, int nArg3)
     Object_140B81950_1* pLocal1 = (Object_140B81950_1*)((void**)pArg1->p18 + ((int*)pArg1->p20)[0]);
     Object_140B81950_2* pLocal2 = (Object_140B81950_2*)((void**)pArg1->p18 + ((int*)pArg1->p20)[pArg1->n0C - 1]);
 #line 181 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgGrid.cpp"
-    D2_HALT_ASSERT_TEXT(((long long*)((Fn_g_00000001499BDFA0*)g_00000001499BDFA0))[nArg3], "sgpfnGridOperaters[eOp]");
+    D2_HALT_ASSERT_TEXT(((long long*)g_00000001499BDFA0)[nArg3], "sgpfnGridOperaters[eOp]");
     int nLocal3 = 0;
     for (; nLocal3 < pArg1->n08; ++nLocal3)
     {
-        ((void (*)(void*, void*))((void*)((long long*)((Fn_g_00000001499BDFA0*)g_00000001499BDFA0))[nArg3]))(pLocal1, pArg2);
+        ((void (*)(void*, void*))((void*)((long long*)g_00000001499BDFA0)[nArg3]))(pLocal1, pArg2);
         pLocal1 = (Object_140B81950_1*)(&pLocal1->n08);
-        ((void (*)(void*, void*))((void*)((long long*)((Fn_g_00000001499BDFA0*)g_00000001499BDFA0))[nArg3]))(pLocal2, pArg2);
+        ((void (*)(void*, void*))((void*)((long long*)g_00000001499BDFA0)[nArg3]))(pLocal2, pArg2);
         pLocal2 = (Object_140B81950_2*)(&pLocal2->n08);
     }
     int nLocal4 = 1;
     for (; nLocal4 < pArg1->n0C; ++nLocal4)
     {
         void* pLocal5 = (void**)pArg1->p18 + ((int*)pArg1->p20)[nLocal4];
-        ((void (*)(void*, void*))((void*)((long long*)((Fn_g_00000001499BDFA0*)g_00000001499BDFA0))[nArg3]))(pLocal5, pArg2);
+        ((void (*)(void*, void*))((void*)((long long*)g_00000001499BDFA0)[nArg3]))(pLocal5, pArg2);
         void* pLocal6 = (char*)((void**)pArg1->p18 + ((int*)pArg1->p20)[nLocal4]) + -8 + (long long)pArg1->n08 * 8;
-        ((void (*)(void*, void*))((void*)((long long*)((Fn_g_00000001499BDFA0*)g_00000001499BDFA0))[nArg3]))(pLocal6, pArg2);
+        ((void (*)(void*, void*))((void*)((long long*)g_00000001499BDFA0)[nArg3]))(pLocal6, pArg2);
     }
 }
 
@@ -323,18 +324,18 @@ void sub_0000000140B81BA0(Object_140B81BA0* pArg1, void* pArg2, int nArg3)
 {
     Object_140B81BA0_1* pLocal1 = (Object_140B81BA0_1*)((void**)pArg1->p18 + ((int*)pArg1->p20)[pArg1->n0C - 1]);
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgGrid.cpp"
-    D2_HALT_ASSERT_TEXT(((long long*)((Fn_g_00000001499BDFA0*)g_00000001499BDFA0))[nArg3], "sgpfnGridOperaters[eOp]");
+    D2_HALT_ASSERT_TEXT(((long long*)g_00000001499BDFA0)[nArg3], "sgpfnGridOperaters[eOp]");
     int nLocal2 = 0;
     for (; nLocal2 < pArg1->n08 - 1; ++nLocal2)
     {
-        ((void (*)(void*, void*))((void*)((long long*)((Fn_g_00000001499BDFA0*)g_00000001499BDFA0))[nArg3]))(pLocal1, pArg2);
+        ((void (*)(void*, void*))((void*)((long long*)g_00000001499BDFA0)[nArg3]))(pLocal1, pArg2);
         pLocal1 = (Object_140B81BA0_1*)(&pLocal1->n08);
     }
     int nLocal3 = 0;
     for (; nLocal3 < pArg1->n0C; ++nLocal3)
     {
         void* pLocal4 = (char*)((void**)pArg1->p18 + ((int*)pArg1->p20)[nLocal3]) + -8 + (long long)pArg1->n08 * 8;
-        ((void (*)(void*, void*))((void*)((long long*)((Fn_g_00000001499BDFA0*)g_00000001499BDFA0))[nArg3]))(pLocal4, pArg2);
+        ((void (*)(void*, void*))((void*)((long long*)g_00000001499BDFA0)[nArg3]))(pLocal4, pArg2);
     }
 }
 
@@ -412,12 +413,12 @@ void sub_0000000140B81E20(void* pArg1, Object_140B81E20* pArg2, void* pArg3, int
         ++nLocal4;
     }
 #line 295 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgGrid.cpp"
-    D2_HALT_ASSERT_TEXT(((long long*)((Fn_g_00000001499BDFA0*)g_00000001499BDFA0))[nArg4], "sgpfnGridOperaters[eOp]");
+    D2_HALT_ASSERT_TEXT(((long long*)g_00000001499BDFA0)[nArg4], "sgpfnGridOperaters[eOp]");
     void* pLocal6;
     while (nLocal2 != nLocal3 || nLocal4 != nLocal5)
     {
         pLocal6 = sub_0000000140B839C0((Object_140B839C0*)pArg1, nLocal2, nLocal4);
-        ((void (*)(void*, void*))((void*)((long long*)((Fn_g_00000001499BDFA0*)g_00000001499BDFA0))[nArg4]))(pLocal6, pArg3);
+        ((void (*)(void*, void*))((void*)((long long*)g_00000001499BDFA0)[nArg4]))(pLocal6, pArg3);
         if (nLocal1)
         {
             ++nLocal2;
@@ -428,11 +429,11 @@ void sub_0000000140B81E20(void* pArg1, Object_140B81E20* pArg2, void* pArg3, int
         }
     }
     pLocal6 = sub_0000000140B839C0((Object_140B839C0*)pArg1, pArg2->n00, pArg2->n04);
-    ((void (*)(void*, void*))((void*)((long long*)((Fn_g_00000001499BDFA0*)g_00000001499BDFA0))[nArg4]))(pLocal6, pArg3);
+    ((void (*)(void*, void*))((void*)((long long*)g_00000001499BDFA0)[nArg4]))(pLocal6, pArg3);
     if (nArg5)
     {
         pLocal6 = sub_0000000140B839C0((Object_140B839C0*)pArg1, pArg2->p10->n00, pArg2->p10->n04);
-        ((void (*)(void*, void*))((void*)((long long*)((Fn_g_00000001499BDFA0*)g_00000001499BDFA0))[nArg4]))(pLocal6, pArg3);
+        ((void (*)(void*, void*))((void*)((long long*)g_00000001499BDFA0)[nArg4]))(pLocal6, pArg3);
     }
 }
 
@@ -590,7 +591,7 @@ void sub_0000000140B82B60(Object_140B82B60* ptGrid, void* pArg2, int nArg3, int 
     ptGrid->n0C = nArg4;
     ptGrid->p18 = pArg2;
     void* pLocal1 = sub_0000000141A00380();
-    ptGrid->p20 = (int*)sub_00000001409A9CD0((const char*)pLocal1, (unsigned long long)((void*)(long long)nArg4));
+    ptGrid->p20 = (int*)((void*(*)(void*, void*))sub_00000001409A9CD0)(pLocal1, (void*)(long long)nArg4);
     int nLocal2 = 0;
     for (int nLocal3 = 0; nLocal3 < nArg4; ++nLocal3)
     {
@@ -622,7 +623,7 @@ void sub_0000000140B82D20(Object_140B82D20_1* ptGrid, void* pArg2, Object_140B82
     D2_HALT_ASSERT_TEXT(ptGrid->p18, "ptGrid->gridData");
     void* pLocal1 = sub_0000000141A00380();
     void* pLocal2 = (void*)(long long)pArg3->n0C;
-    ptGrid->p20 = sub_00000001409A9CD0((const char*)pLocal1, (unsigned long long)pLocal2);
+    ptGrid->p20 = ((void*(*)(void*, void*))sub_00000001409A9CD0)(pLocal1, pLocal2);
     int nLocal3 = 0;
     int nLocal4 = 0;
     for (; nLocal4 < pArg3->n0C; ++nLocal4)

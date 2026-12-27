@@ -333,28 +333,29 @@ struct Object_140B8CD80_1
     int n24;                                // 0x24
 };
 struct Outdoor{unsigned flags;Grid grids[4];int width,count,gridWidth,gridHeight;};
-struct Point{int x,y;};
+struct Point
+{
+    int x;                                  // 0x00
+    int y;                                  // 0x04
+    char _unk0x08[0x10];
+};
 struct Record{char p[0x24];int sizeX,sizeY;char rest[0x180];};
 struct Special{int level,tall,wide,arg,unused10,count,required;};
-struct VerifySite { const char* szFile; int nLine; const char* szMessage; const char* szTitle; const char* szExpression; unsigned char nKind; };
+struct VerifySite
+{
+    const char* szFile;
+    int nLine;
+    const char* szMessage;
+    const char* szTitle;
+    const char* szExpression;
+    unsigned char nKind;
+};
 
 extern Object_140B8B750_1 g_0000000145D00938[];   // 0x0000000145D00938
 extern char g_0000000145D00980[];   // 0x0000000145D00980
 extern Object_140B8C420_1 g_0000000145D00AD0[];   // 0x0000000145D00AD0
 extern Object_140B8C720_1 g_0000000145D00BC0[];   // 0x0000000145D00BC0
 
-extern "C" void* memset(void*,int,unsigned long long);
-extern D2DataTablesSlotStrc_in8B070 g_aDataTables[4];
-__forceinline Record*GetRecord(unsigned char v,int id){D2_ASSERT(v>=1&&v<=3);if(id>=0){auto t=g_aDataTables[v].tables;if(static_cast<U64>(id)<t->count)return &t->records[id];}return nullptr;}
-bool sub_00000001402BB130(Owner_1402BB130*,int,int,int,int,U64);
-int sub_00000001402BB090(D2LevelContext*,int,int);
-void sub_00000001402ABAE0(Owner1402ABAE0*,int,int);
-void sub_00000001402ABB50(Owner_1402ABB50*,int,int);
-void sub_00000001402B6B40(unsigned char,Context*);
-inline U64 Cell(Grid*g,int x,int y){return g->cells[static_cast<long long>(g->rows[y])+x];}
-const Point g_0000000141644C10[12]={{-1,0},{0,-1},{1,0},{0,1},{0,-1},{1,0},{0,1},{-1,0},{-1,0},{0,-1},{1,0},{0,1}};
-const Special g_0000000141731050[15]={
-{111,955,956,0,25,1,1},{112,955,956,0,25,1,1},{117,955,956,1,25,1,1},{112,953,953,-1,25,1,1},{117,954,954,-1,25,1,1},{111,944,947,-1,10,1,0},{111,942,945,-1,20,4,0},{111,943,946,-1,20,4,0},{112,941,941,-1,10,1,0},{112,939,939,-1,8,1,0},{112,940,940,-1,15,5,0},{117,948,948,-1,9,4,0},{117,949,949,-1,9,4,0},{117,950,950,-1,9,4,0},{117,951,951,-1,5,3,0}};
 
 
 static void sub_0000000140B8B5A0(Object_140B8B5A0* pArg1, int nArg2);
@@ -373,6 +374,19 @@ static int DRLGOUTSIEGE_PlacePrisonAtCell(unsigned char nArg1, void* pArg2, int 
 static void sub_0000000140B8C940(unsigned char nArg1, DRLG_LEVEL* pArg2);
 static void Connect(unsigned char nArg1, DRLG_LEVEL* ptDrlgLevel);
 static void SiegeToTown(unsigned char nArg1, DRLG_LEVEL* pArg2);
+
+extern "C" void* memset(void*,int,unsigned long long);
+extern D2DataTablesSlotStrc_in8B070 g_aDataTables[4];
+__forceinline Record*GetRecord(unsigned char v,int id){D2_ASSERT(v>=1&&v<=3);if(id>=0){auto t=g_aDataTables[v].tables;if(static_cast<U64>(id)<t->count)return &t->records[id];}return nullptr;}
+bool sub_00000001402BB130(Owner_1402BB130*,int,int,int,int,U64);
+int sub_00000001402BB090(D2LevelContext*,int,int);
+void sub_00000001402ABAE0(Owner1402ABAE0*,int,int);
+void sub_00000001402ABB50(Owner_1402ABB50*,int,int);
+void sub_00000001402B6B40(unsigned char,Context*);
+inline U64 Cell(Grid*g,int x,int y){return g->cells[static_cast<long long>(g->rows[y])+x];}
+const Point g_0000000141644C10[12]={{-1,0},{0,-1},{1,0},{0,1},{0,-1},{1,0},{0,1},{-1,0},{-1,0},{0,-1},{1,0},{0,1}};
+const Special g_0000000141731050[15]={
+{111,955,956,0,25,1,1},{112,955,956,0,25,1,1},{117,955,956,1,25,1,1},{112,953,953,-1,25,1,1},{117,954,954,-1,25,1,1},{111,944,947,-1,10,1,0},{111,942,945,-1,20,4,0},{111,943,946,-1,20,4,0},{112,941,941,-1,10,1,0},{112,939,939,-1,8,1,0},{112,940,940,-1,15,5,0},{117,948,948,-1,9,4,0},{117,949,949,-1,9,4,0},{117,950,950,-1,9,4,0},{117,951,951,-1,5,3,0}};
 
 // 0x0000000140B8B070
 void DRLGOUTSIEGE_PlaceRavineBorder(unsigned char version,Level*level){if(level->id==110){SiegeToTown(version,(DRLG_LEVEL*)level);return;}sub_0000000140B66190(version,(DRLG_LEVEL*)level);DRLGOUTSIEGE_PlaceCliffBorder(version,(DRLG_LEVEL*)level);Ravine(version,(DRLG_LEVEL*)level);DRLGOUTSIEGE_PlaceBarricadeEntrancesAndExits(version,(DRLG_LEVEL*)level);DRLGOUTSIEGE_PlaceCaves(version,(DRLG_LEVEL*)level);if(level->id==111)Connect(version,(DRLG_LEVEL*)level);Secondary(version,(DRLG_LEVEL*)level);sub_0000000140B8C940(version,(DRLG_LEVEL*)level);SpecialPresets(version,(DRLG_LEVEL*)level);}

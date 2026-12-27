@@ -265,6 +265,7 @@ static int sub_0000000140B3A7F0(unsigned char nArg1, void* pArg2, int nArg3, int
 static void* sub_0000000140B3A8E0(DRLG_LEVEL* pArg1, int nArg2);
 static void sub_0000000140B3A9A0(DRLG_ROOM* pArg1);
 
+
 // 0x0000000140B395C0
 void* sub_0000000140B395C0(unsigned char nArg1, DRLG_ROOM* pArg2, int nArg3, int* pArg4, Object_140B395C0_1** pArg5)
 {

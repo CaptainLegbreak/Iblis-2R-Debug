@@ -4,6 +4,10 @@
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2R/Drlg.h"
+#include "D2R/ItemData.h"
+
+enum class GameVersion : unsigned char { Invalid = 0 };
+enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE };
 
 struct Buffer;
 struct D2AssertSite;

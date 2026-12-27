@@ -152,6 +152,7 @@ static DRLG_ROOM* sub_00000001409AE260(DRLG* ptDrlg, unsigned char nArg2);
 static void sub_00000001409AE2C0(DRLG* pArg1);
 static int sub_00000001409AE380(int nArg1);
 
+
 // 0x00000001409AC930
 void DrlgTilingUpdate(unsigned char nArg1, DRLG* pArg2)
 {

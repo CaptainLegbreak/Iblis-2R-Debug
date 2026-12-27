@@ -776,6 +776,7 @@ static void sub_00000001409A8770(DRLG* pArg1, Object_1409A8770* pArg2);
 void sub_00000001409AB7D0(Object_1409AB7D0* pArg1, ...);
 void sub_00000001409AB950(Object_1409AB950* pArg1, ...);
 
+
 // 0x00000001409A5BA0
 int sub_00000001409A5BA0(unsigned char nArg1, int nArg2)
 {
@@ -825,7 +826,7 @@ void* sub_00000001409A5D70(unsigned char nArg1, void* pArg2, unsigned char nArg3
     Object_1409A5D70 tLocal2 = {};
     Object_1409AA950_inA5D70 tLocal3 = {};
     Object_1409A5D70_1 tLocal4 = {};
-    VectorConstructorIterator((long long)(&tLocal4), (long long)456, (long long)4, (void(*)(void*))sub_00000001409AA760);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&tLocal4, 456, 4, (void(*)(void*))sub_00000001409AA760);
     sub_00000001409AAA20((Object_1409AAA20*)pLocal1, (Object_1409AAA20_2*)(&tLocal3));
     sub_00000001409AA950((Object_1409AA950*)(&tLocal3));
     pLocal1->n890 = nArg3;
@@ -1397,7 +1398,7 @@ static void sub_00000001409A7D30(unsigned char nArg1, DRLG_LEVEL* pArg2, int nAr
             {
                 void* pLocal3 = sub_0000000141A00380();
                 void* pLocal4 = (void*)(long long)pArg2->n08;
-                pArg2->p258 = (int*)sub_00000001409A9CD0((const char*)pLocal3, (unsigned long long)pLocal4);
+                pArg2->p258 = (int*)((void*(*)(void*, void*))sub_00000001409A9CD0)(pLocal3, pLocal4);
             }
             else
                 pArg2->n08 = 0;
@@ -1683,14 +1684,14 @@ void* sub_00000001409AA580(Object_1409AA580* pArg1, void* pArg2, int nArg3, int 
 // 0x00000001409AA710
 void* sub_00000001409AA710(Object_1409AA710* pArg1)
 {
-    VectorConstructorIterator((long long)(&pArg1->n130), (long long)456, (long long)4, (void(*)(void*))sub_00000001409AA760);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&pArg1->n130, 456, 4, (void(*)(void*))sub_00000001409AA760);
     return pArg1;
 }
 
 // 0x00000001409AA950
 void sub_00000001409AA950(Object_1409AA950* pArg1)
 {
-    VectorDestructorIterator((long long)(&pArg1->n130), (long long)456, (long long)4, (void(*)(void*))sub_00000001409AA990);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorDestructorIterator)(&pArg1->n130, 456, 4, (void(*)(void*))sub_00000001409AA990);
 }
 
 // 0x00000001409AAA20
@@ -1776,4 +1777,4 @@ void* DataTablesGetNumActs(unsigned char nArg1)
     return sub_000000014054C340(&((Object_1409ABEB0*)DataTablesGetInstance(nArg1))->n100);
 }
 
-// Also in this file's object, from templates: 0x00000001409ABBC0
+// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x00000001409ABBC0

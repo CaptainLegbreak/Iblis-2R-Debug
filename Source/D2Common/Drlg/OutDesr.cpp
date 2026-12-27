@@ -158,6 +158,7 @@ static void DRLGOUTDESR_PlaceFillsInLostCity(unsigned char nArg1, void* pArg2);
 static void DRLGOUTDESR_PlaceTombEntriesInCanyon(unsigned char nVersion, Owner_1402BC040* pLevel);
 static void DRLGOUTDESR_PlaceFillsInCanyon(unsigned char nArg1, void* pArg2);
 
+
 // 0x0000000140B87460
 void sub_0000000140B87460(unsigned char nArg1, DRLG_LEVEL* pArg2)
 {

@@ -619,7 +619,15 @@ struct Object_140B77B90_4
     char _unk0x10[0x4];
     int n14;                                // 0x14
 };
-struct VerifySite { const char* szFile; int nLine; const char* szMessage; const char* szTitle; const char* szExpression; unsigned char nKind; };
+struct VerifySite
+{
+    const char* szFile;
+    int nLine;
+    const char* szMessage;
+    const char* szTitle;
+    const char* szExpression;
+    unsigned char nKind;
+};
 
 extern const char g_0000000145CFE150[];   // 0x0000000145CFE150
 extern const char g_0000000145CFE178[];   // 0x0000000145CFE178
@@ -638,6 +646,7 @@ static bool sub_0000000140B775B0(int nArg1, int nArg2, Object_140B775B0* pArg3, 
 static bool sub_0000000140B77880(int nArg1, int nArg2, Object_140B77880_4* pArg3, Object_140B77880* pArg4, Object_140B77880_2* pArg5);
 static void sub_0000000140B77B90(unsigned char nArg1, Object_140B77B90_1* pArg2, Object_140B77B90_3* pArg3);
 static void sub_0000000140B77F10(unsigned char nVersion, D2TileGridStrc* ptGrid, D2SubstTxt* ptSubst);
+
 
 // 0x0000000140B75720
 void sub_0000000140B75720(unsigned char nArg1, Object_140B75720_1* pArg2)

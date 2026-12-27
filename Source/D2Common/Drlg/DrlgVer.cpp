@@ -149,7 +149,15 @@ struct Object_140B81000_1
     int n00;                                // 0x00
     int n04;                                // 0x04
 };
-struct VerifySite { const char* szFile; int nLine; const char* szMessage; const char* szTitle; const char* szExpression; unsigned char nKind; };
+struct VerifySite
+{
+    const char* szFile;
+    int nLine;
+    const char* szMessage;
+    const char* szTitle;
+    const char* szExpression;
+    unsigned char nKind;
+};
 
 
 
@@ -157,6 +165,7 @@ struct VerifySite { const char* szFile; int nLine; const char* szMessage; const 
 static void sub_0000000140B80B70(Object_140B80B70* pArg1, int nArg2);
 static void sub_0000000140B80BB0(Object_140B80BB0* pArg1, void* pArg2, unsigned char nArg3, Object_140B80BB0_3* pArg4);
 static void sub_0000000140B81000(Object_140B81000* pArg1, Object_140B81000_1* pArg2);
+
 
 // 0x0000000140B80560
 void sub_0000000140B80560(Object_140B80560** pArg1, Object_140B80560_2* pArg2, unsigned char nArg3, Object_140B80560_1* pArg4)

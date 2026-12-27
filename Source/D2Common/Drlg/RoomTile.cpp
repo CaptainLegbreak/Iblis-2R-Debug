@@ -564,7 +564,15 @@ struct Object_140B75670_1
     Object_140B75670* p00;                  // 0x00
     void* p08;                              // 0x08
 };
-struct VerifySite { const char* szFile; int nLine; const char* szMessage; const char* szTitle; const char* szExpression; unsigned char nKind; };
+struct VerifySite
+{
+    const char* szFile;
+    int nLine;
+    const char* szMessage;
+    const char* szTitle;
+    const char* szExpression;
+    unsigned char nKind;
+};
 
 extern int g_0000000145CFD240[];   // 0x0000000145CFD240
 extern Object_140B70960 g_0000000145CFD2E0[];   // 0x0000000145CFD2E0
@@ -592,6 +600,7 @@ static void sub_0000000140B72930(unsigned char nArg1, DRLG_ROOM* pArg2, int nArg
 static void sub_0000000140B72A50(unsigned char nArg1, DRLG_ROOM* pArg2, long long nArg3, int nArg4, int nArg5, int nArg6, int nArg7);
 static void sub_0000000140B730C0(DRLG_ROOM* pArg1);
 static void sub_0000000140B73130(DRLG_ROOM* pArg1);
+
 
 // 0x0000000140B6EA90
 void sub_0000000140B6EA90(DRLG_ROOM* pArg1, int nArg2)
@@ -767,7 +776,7 @@ void sub_0000000140B6F300(unsigned char nArg1, DRLG_ROOM* pArg2, void* pArg3, vo
             else
                 nLocal9 = 0;
             int nLocal11 = nLocal9;
-            sub_0000000140B72A50(nArg1, pArg2, (long long)pLocal8, nLocal11, nLocal6 + nLocal3, nLocal5 + nLocal4, nArg5);
+            ((void(*)(unsigned char, void*, void*, int, int, int, int))sub_0000000140B72A50)(nArg1, pArg2, pLocal8, nLocal11, nLocal6 + nLocal3, nLocal5 + nLocal4, nArg5);
         }
     }
 }
@@ -837,7 +846,7 @@ void sub_0000000140B6F670(Object_140B6F670* pArg1)
 void* sub_0000000140B6F830(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, void* pArg5)
 {
     void* pLocal1 = FindHTile((DRLG_ROOM*)pArg2, 13, pArg5);
-    return sub_0000000140B701A0(nArg1, (DRLG_ROOM*)pArg2, nullptr, nArg3, nArg4, (long long)pArg5, pLocal1);
+    return ((void*(*)(unsigned char, void*, void*, int, int, void*, void*))sub_0000000140B701A0)(nArg1, pArg2, nullptr, nArg3, nArg4, pArg5, pLocal1);
 }
 
 // 0x0000000140B6F8B0
@@ -852,7 +861,7 @@ void sub_0000000140B6F8B0(unsigned char nArg1, void* pArg2, Object_140B6F8B0* pA
     pArg3->n3C = 255;
     if (pArg2)
         sub_0000000140B71160((DRLG_ROOM*)pArg2, (Object_140B71160_1*)pArg3, nArg4, nArg5);
-    sub_0000000140B70E20(nArg1, pArg2, (Object_140B70E20*)pArg3, (long long)pArg6, 0, nArg4, nArg5);
+    ((void(*)(unsigned char, void*, void*, void*, int, int, int))sub_0000000140B70E20)(nArg1, pArg2, pArg3, pArg6, 0, nArg4, nArg5);
 }
 
 // 0x0000000140B6F980
@@ -1185,7 +1194,7 @@ static void sub_0000000140B70B00(unsigned char nArg1, DRLG_ROOM* pArg2, Object_1
 static void sub_0000000140B70E20(unsigned char nArg1, void* pArg2, Object_140B70E20* pArg3, long long nArg4, int nArg5, int nArg6, int nArg7)
 {
     if (pArg2 && (nArg5 == 9 || nArg5 == 8))
-        sub_0000000140B70B00(nArg1, (DRLG_ROOM*)pArg2, (Object_140B70B00*)pArg3, (long long)((void*)nArg4), nArg6, nArg7, 0);
+        ((void(*)(unsigned char, void*, void*, void*, int, int, int))sub_0000000140B70B00)(nArg1, pArg2, pArg3, (void*)nArg4, nArg6, nArg7, 0);
     if (nArg5 != 13)
     {
         int nLocal1 = (int)(((unsigned long long)(nArg4 & 0xC0000) >> 18) + 1);
@@ -1474,7 +1483,7 @@ static void* sub_0000000140B71FC0(unsigned char nArg1, DRLG_ROOM* pArg2, int nAr
     if (nArg3 == 0)
         pLocal4 = (Object_140B71FC0_1*)sub_0000000140B6FF90(nArg1, pArg2, (Object_140B6FF90_4*)(&pLocal1->p08), nArg5, nArg6, pArg4, pLocal3);
     else if (nArg3 == 13)
-        pLocal4 = (Object_140B71FC0_1*)sub_0000000140B701A0(nArg1, pArg2, (Object_140B701A0_4*)(&pLocal1->p08), nArg5, nArg6, (long long)pArg4, pLocal3);
+        pLocal4 = (Object_140B71FC0_1*)((void*(*)(unsigned char, void*, void*, int, int, void*, void*))sub_0000000140B701A0)(nArg1, pArg2, &pLocal1->p08, nArg5, nArg6, pArg4, pLocal3);
     else
     {
         pLocal4 = (Object_140B71FC0_1*)sub_0000000140B6FC50(nArg1, pArg2, (Object_140B6FC50_3*)(&pLocal1->p08), nArg5, nArg6, pArg4, pLocal3, nArg3);
@@ -1483,7 +1492,7 @@ static void* sub_0000000140B71FC0(unsigned char nArg1, DRLG_ROOM* pArg2, int nAr
         pLocal4 = pLocal1->p08;
     }
     if (nArg3 == 11 || nArg3 == 10)
-        sub_0000000140B714F0(nArg1, pArg2, (Object_140B714F0_2*)pLocal4, (long long)pArg4, nArg3);
+        ((void(*)(unsigned char, void*, void*, void*, int))sub_0000000140B714F0)(nArg1, pArg2, pLocal4, pArg4, nArg3);
     return pLocal4;
 }
 
@@ -1559,7 +1568,7 @@ static void sub_0000000140B72930(unsigned char nArg1, DRLG_ROOM* pArg2, int nArg
 {
     int nLocal1 = !nArg3;
     void* pLocal2 = 0;
-    void* pLocal3 = sub_0000000140B71DD0(pArg2, nLocal1, (long long)pArg4, nArg5, nArg6, (Object_140B71DD0_2*)(&pLocal2));
+    void* pLocal3 = ((void*(*)(void*, int, void*, int, int, void*))sub_0000000140B71DD0)(pArg2, nLocal1, pArg4, nArg5, nArg6, &pLocal2);
     if (pLocal3)
     {
         SEED_RollRandomNumber((D2SeedStrc*)(&pArg2->tSeed));
@@ -1604,7 +1613,7 @@ static void sub_0000000140B72A50(unsigned char nArg1, DRLG_ROOM* pArg2, long lon
             }
             if (nLocal4 != 0)
             {
-                sub_0000000140B70B00(nArg1, pArg2, nullptr, (long long)((void*)nArg3), nArg5, nArg6, nArg4);
+                ((void(*)(unsigned char, void*, void*, void*, int, int, int))sub_0000000140B70B00)(nArg1, pArg2, nullptr, (void*)nArg3, nArg5, nArg6, nArg4);
                 return;
             }
         }
@@ -1656,7 +1665,7 @@ static void sub_0000000140B72A50(unsigned char nArg1, DRLG_ROOM* pArg2, long lon
     if (nArg3 & 0x8000000)
     {
         pLocal3 = FindHTile(pArg2, 13, (void*)nArg3);
-        sub_0000000140B701A0(nArg1, pArg2, nullptr, nArg5, nArg6, (long long)((void*)nArg3), pLocal3);
+        ((void*(*)(unsigned char, void*, void*, int, int, void*, void*))sub_0000000140B701A0)(nArg1, pArg2, nullptr, nArg5, nArg6, (void*)nArg3, pLocal3);
     }
 }
 

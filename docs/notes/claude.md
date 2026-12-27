@@ -178,3 +178,12 @@
   compiler too). Only whole files show that by themselves; `optcheck.py` tries both for a single source.
 - `Units.cpp` and `LvlTbls.cpp` functions are called, not folded: they are no headers. They fold only inside their own file.
 - Drlg as files: 150 optimized matches of 554.
+
+## Items, Skills and Units as real files (27 Dec 2026)
+
+- 10 files; with Drlg 31 files, 1,606 functions, all equal to Debug from their file (`tools/file_check.py`).
+- `D2R/Unit.h` and `D2R/DataTables.h` hold UNIT and D2DataTablesStrc joined from every source that wrote its own; `D2Common/CmnAccess.h` includes them. Inside the
+  files one struct stands where sources had partial ones (D2SkillsTxt 35, D2ItemsTxt 61). A field read as another type is `*(T*)&p->field`.
+- 0x1409FF7D0: the third argument is set by an if/else before the call. `cond ? 1 : 0` as the argument only matched as C++14.
+- An explicit `(void*)` on an int argument changes when it is loaded: give the parameter its real type.
+- Not in the files, with sources of their own: 0x1409E4110 (std heap sort), 0x140A05230, 0x140A095C0, 0x140A5FCA0. 0x1409E6360 is in CmnAccess.h.

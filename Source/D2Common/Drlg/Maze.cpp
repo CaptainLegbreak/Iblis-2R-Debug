@@ -349,8 +349,6 @@ extern char g_0000000145CFA900[];   // 0x0000000145CFA900
 extern char g_0000000145CFA9F8[];   // 0x0000000145CFA9F8
 extern char g_0000000145CFAA80[];   // 0x0000000145CFAA80
 
-extern "C" void exit(int);
-extern "C" void* memset(void*, int, unsigned long long);
 
 
 static int sub_0000000140B5AA10(DRLG_LEVEL* ptDrlgLevel);
@@ -400,6 +398,9 @@ static void DRLGMAZE_RollAct_1_2_3_BasicPresets(DRLG_LEVEL* pArg1);
 static void sub_0000000140B5F030(DRLG_LEVEL* pArg1, Object_140B5F030* pArg2, int nArg3);
 static void DRLGMAZE_BuildRoomPresetArea(unsigned char nArg1, DRLG_LEVEL* pArg2, DRLG_ROOM* pArg3);
 static void DRLGMAZE_RollBasicPresets(unsigned char nArg1, DRLG_LEVEL* ptDrlgLevel);
+
+extern "C" void exit(int);
+extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x0000000140B59F90
 void sub_0000000140B59F90(unsigned char nArg1, Object_140B59F90* pArg2)

@@ -206,7 +206,15 @@ struct Object_140B523B0
     unsigned char* p08;                     // 0x08
     unsigned char* p10;                     // 0x10
 };
-struct VerifySite { const char* szFile; int nLine; const char* szMessage; const char* szTitle; const char* szExpression; unsigned char nKind; };
+struct VerifySite
+{
+    const char* szFile;
+    int nLine;
+    const char* szMessage;
+    const char* szTitle;
+    const char* szExpression;
+    unsigned char nKind;
+};
 
 extern char g_00000001499BAB00[];   // 0x00000001499BAB00
 extern char g_00000001499BAAC0[];   // 0x00000001499BAAC0
@@ -217,6 +225,7 @@ static void sub_0000000140B51160(Object_140B51160* pArg1, float fArg2);
 static void sub_0000000140B512E0(unsigned char nArg1, DRLG_ROOM* pArg2, int nArg3, void* pArg4, int nArg5, void* pArg6, int nArg7);
 void sub_0000000140B520E0(Object_140B520E0* pArg1, ...);
 void sub_0000000140B523B0(Object_140B523B0* pArg1, ...);
+
 
 // 0x0000000140B50960
 void sub_0000000140B50960(DRLG_ROOM* pArg1, float fArg2)

@@ -4,148 +4,14 @@
 // compares every one with the Debug program. Names without a source are placeholders. Not here yet: the functions at Blizzard's lines
 // 477, 492, 1092, 1520, 1560, 1658, 1686, 1913, 2006 and 2055.
 //
-// Include it instead of declaring its functions. It has the only definitions of UNIT and D2DataTablesStrc a unit may then have; both are
-// partial: what these functions read. Offsets in comments are Debug's.
+// Include it instead of declaring its functions. UNIT and D2DataTablesStrc come with it (D2R/Unit.h, D2R/DataTables.h). Offsets in comments are Debug's.
 #include "D2Assert.h"
-#include "D2R/Seed.h"
+#include "D2R/DataTables.h"
+#include "D2R/Unit.h"
 #include "Fog/NarrowCast.h"
-#include "blz/vector.h"
 
 struct D2AiControlStrc;
 struct D2AiParamStrc;
-struct D2StatListExStrc;
-
-struct D2CharStatsTxt;
-struct D2ItemStatCostTxt;
-struct D2MissilesTxt;
-struct D2MonLvlTxt;
-struct D2MonStatsExTxt;
-struct D2MonStatsTxt;
-struct D2OverlayTxt;
-struct D2PetTypeTxt;
-struct D2SetItemsTxt;
-struct D2SetsTxt;
-struct D2SkillsTxt;
-struct D2StatesTxt;
-struct D2SuperUniquesTxt;
-struct D2UniqueItemsTxt;
-struct D2UniqueMonsterTxt;
-
-// A row of a data table: its size, as operator[] shows it. The row's own type is still written out in each source.
-template <class T, unsigned long long nSize>
-struct D2TxtRow
-{
-    char aData[nSize];
-};
-
-struct D2MonStatsTxtRow
-{
-    char _unk0x00[0x32];
-    short n32;                              // 0x32
-    short n34;                              // 0x34
-    char _unk0x36[0x6];
-    unsigned char an3C[16];                 // 0x3C
-    short nMonStatsEx;                      // 0x4C
-    char _unk0x4E[0x1AE];
-};
-static_assert(sizeof(D2MonStatsTxtRow) == 0x1FC, "D2MonStatsTxt");
-// 0x00000001403A7050 instance:vector<D2MonStatsTxtRow>::operator[]
-// 0x00000001403A9670 instance:vector<D2MonStatsTxtRow>::size
-struct D2MonStatsExTxtRow
-{
-    char _unk0x00[0x4];
-    unsigned char an04[0xEC];               // 0x04
-    unsigned char anF0[0x38];               // 0xF0
-};
-static_assert(sizeof(D2MonStatsExTxtRow) == 0x128, "D2MonStatsExTxt");
-// 0x00000001403A7130 instance:vector<D2MonStatsExTxtRow>::operator[]
-// 0x00000001403A96B0 instance:vector<D2MonStatsExTxtRow>::size
-struct D2MonLvlTxtRow : D2TxtRow<D2MonLvlTxt, 0x78> {};
-// 0x0000000140ABC5A0 instance:vector<D2MonLvlTxtRow>::operator[]
-// 0x0000000140AD1DD0 instance:vector<D2MonLvlTxtRow>::size
-struct D2MissilesTxtRow : D2TxtRow<D2MissilesTxt, 0x1CC> {};
-// 0x00000001403A6FE0 instance:vector<D2MissilesTxtRow>::operator[]
-// 0x00000001403A9650 instance:vector<D2MissilesTxtRow>::size
-struct D2SkillsTxtRow
-{
-    char _unk0x00[0x184];
-    short nMaxLevel;                        // 0x184
-    char _unk0x186[0x32];
-    int anParam[20];                        // 0x1B8
-    char _unk0x208[0xE4];
-};
-static_assert(sizeof(D2SkillsTxtRow) == 0x2EC, "D2SkillsTxt");
-// 0x00000001403883C0 instance:vector<D2SkillsTxtRow>::operator[]
-// 0x000000014039A190 instance:vector<D2SkillsTxtRow>::size
-struct D2OverlayTxtRow : D2TxtRow<D2OverlayTxt, 0xE0> {};
-// 0x00000001403A70C0 instance:vector<D2OverlayTxtRow>::operator[]
-// 0x00000001403A9690 instance:vector<D2OverlayTxtRow>::size
-struct D2StatesTxtRow : D2TxtRow<D2StatesTxt, 0x44> {};
-// 0x000000014070BFD0 instance:vector<D2StatesTxtRow>::operator[]
-// 0x00000001405780A0 instance:vector<D2StatesTxtRow>::size
-struct D2CharStatsTxtRow : D2TxtRow<D2CharStatsTxt, 0xD0> {};
-// 0x0000000140388350 instance:vector<D2CharStatsTxtRow>::operator[]
-// 0x000000014039A170 instance:vector<D2CharStatsTxtRow>::size
-struct D2ItemStatCostTxtRow : D2TxtRow<D2ItemStatCostTxt, 0x144> {};
-// 0x0000000140505520 instance:vector<D2ItemStatCostTxtRow>::operator[]
-// 0x000000014050A860 instance:vector<D2ItemStatCostTxtRow>::size
-struct D2PetTypeTxtRow : D2TxtRow<D2PetTypeTxt, 0xC8> {};
-// 0x00000001405125A0 instance:vector<D2PetTypeTxtRow>::operator[]
-// 0x0000000140512830 instance:vector<D2PetTypeTxtRow>::size
-struct D2SetsTxtRow : D2TxtRow<D2SetsTxt, 0x160> {};
-// 0x0000000140867F50 instance:vector<D2SetsTxtRow>::operator[]
-// 0x00000001408B8670 instance:vector<D2SetsTxtRow>::size
-struct D2SetItemsTxtRow : D2TxtRow<D2SetItemsTxt, 0x1CC> {};
-// 0x000000014040E5A0 instance:vector<D2SetItemsTxtRow>::operator[]
-// 0x0000000140411070 instance:vector<D2SetItemsTxtRow>::size
-struct D2UniqueItemsTxtRow : D2TxtRow<D2UniqueItemsTxt, 0x15C> {};
-// 0x000000014040E610 instance:vector<D2UniqueItemsTxtRow>::operator[]
-// 0x0000000140411090 instance:vector<D2UniqueItemsTxtRow>::size
-struct D2UniqueMonsterTxtRow : D2TxtRow<D2UniqueMonsterTxt, 0x20> {};
-// 0x0000000140CBBFD0 instance:vector<D2UniqueMonsterTxtRow>::operator[]
-// 0x0000000140AD1ED0 instance:vector<D2UniqueMonsterTxtRow>::size
-struct D2SuperUniquesTxtRow
-{
-    char _unk0x00[0xC];
-    int n0C;                                // 0x0C
-    char _unk0x10[0x2C];
-};
-static_assert(sizeof(D2SuperUniquesTxtRow) == 0x3C, "D2SuperUniquesTxt");
-// 0x0000000140ABCA00 instance:vector<D2SuperUniquesTxtRow>::operator[]
-// 0x0000000140AD1F90 instance:vector<D2SuperUniquesTxtRow>::size
-
-struct D2DataTablesStrc
-{
-    char _unk0x000[0x290];
-    blz::vector<D2StatesTxtRow> statesTbl;          // 0x290
-    char _unk0x2A8[0xCB0];
-    blz::vector<D2MonStatsTxtRow> monsterStats;     // 0xF58
-    char _unk0xF70[0x28];
-    blz::vector<D2MonStatsExTxtRow> monsterStatsEx; // 0xF98
-    char _unk0xFB0[0xC8];
-    blz::vector<D2SuperUniquesTxtRow> superUniqueTbl;// 0x1078
-    char _unk0x1090[0x90];
-    blz::vector<D2MissilesTxtRow> missileStats;     // 0x1120
-    char _unk0x1138[0x8];
-    blz::vector<D2MonLvlTxtRow> monLvlStats;        // 0x1140
-    char _unk0x1158[0x58];
-    blz::vector<D2SkillsTxtRow> skillDataTbl;       // 0x11B0
-    char _unk0x11C8[0x60];
-    blz::vector<D2OverlayTxtRow> overlayStats;      // 0x1228
-    blz::vector<D2CharStatsTxtRow> plrDataTbl;      // 0x1240
-    blz::vector<D2ItemStatCostTxtRow> statsTbl;     // 0x1258
-    char _unk0x1270[0x68];
-    blz::vector<D2PetTypeTxtRow> petTypeTbl;        // 0x12D8
-    char _unk0x12F0[0x98];
-    blz::vector<D2SetsTxtRow> setsTbl;              // 0x1388
-    char _unk0x13A0[0x8];
-    blz::vector<D2SetItemsTxtRow> setItemsTbl;      // 0x13A8
-    char _unk0x13C0[0x8];
-    blz::vector<D2UniqueItemsTxtRow> uniqueItemsTbl;// 0x13C8
-    char _unk0x13E0[0x68];
-    blz::vector<D2UniqueMonsterTxtRow> uniqueMonsterTbl;// 0x1448
-};
-static_assert(__builtin_offsetof(D2DataTablesStrc, uniqueMonsterTbl) == 0x1448, "D2DataTablesStrc");
 
 struct D2MonsterInfoStrc
 {
@@ -175,23 +41,6 @@ struct D2StaticPathStrc
     char _unk0x00[0x10];
     int nX;                                 // 0x10
     int nY;                                 // 0x14
-};
-struct UNIT
-{
-    int dwUnitType;                         // 0x00
-    int dwClassId;                          // 0x04
-    int dwUnitId;                           // 0x08
-    int dwAnimMode;                         // 0x0C
-    union
-    {
-        D2MonsterInfoStrc* ptMonsterInfo;   // 0x10
-        D2PlrInfoStrc* ptPlrInfo;           // 0x10
-    } uTypeData;
-    unsigned char nAct;                     // 0x18
-    void* pDrlgAct;                         // 0x20
-    D2SeedStrc tSeed;                       // 0x28
-    unsigned char nDataSet;                 // 0x34
-    void* pPath;                            // 0x38
 };
 struct D2ScreenPosStrc
 {

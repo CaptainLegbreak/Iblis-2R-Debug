@@ -9,7 +9,6 @@
 
 
 struct Input;
-struct Input_in8EA70;
 struct Object_140B82250;
 struct Object_140B82250_2;
 struct Object_140B82960;
@@ -40,9 +39,9 @@ struct Object_140B8E480_6;
 struct Object_140B8E480_7;
 struct Object_140B8E480_8;
 struct Object_140B8E480_9;
+struct Object_140B8EA70;
 struct Object_140B8EA70_1;
 struct Object_140B8EA70_2;
-struct Object_140B8EA70_in8EA70;
 struct Object_140B8EFD0;
 struct Object_140B8EFD0_1;
 struct Object_140B8EFD0_2;
@@ -53,13 +52,10 @@ struct Object_140B8EFD0_6;
 struct Object_140B8EFD0_7;
 struct Object_140B8EFD0_8;
 struct Origin;
-struct Origin_in8EA70;
 struct Point;
-struct Point_in8EA70;
 
 
-struct Input {int x,y;unsigned char direction;};
-struct Input_in8EA70
+struct Input
 {
     int n00;                                // 0x00
     int n04;                                // 0x04
@@ -225,23 +221,19 @@ struct Object_140B8E480_9
     int n08;                            // 0x08
     int n0C;                            // 0x0C
 };
-struct Object_140B8EA70_1
-{
-    char _unk0x00[0x8];
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-};
 struct Object_140B8EA70_2
 {
     int n00;                                // 0x00
     int n04;                                // 0x04
     char _unk0x08[0x10];
 };
-struct Point_in8EA70
+struct Point
 {
-    char _unk0x00[0x18];
+    int x;                                  // 0x00
+    int y;                                  // 0x04
+    char _unk0x08[0x10];
 };
-struct Object_140B8EA70_in8EA70
+struct Object_140B8EA70
 {
     int n00;                                // 0x00
     char _unk0x04[0xA4];
@@ -249,11 +241,17 @@ struct Object_140B8EA70_in8EA70
     char _unk0xA9[0x47];
     Object_140B8EA70_2 atF0[1];             // 0xF0
     char _unk0x108[0x108];
-    Point_in8EA70 at210[1];                         // 0x210
+    Point at210[1];                         // 0x210
     char _unk0x228[0x78];
-    Input_in8EA70 at2A0[1];                         // 0x2A0
+    Input at2A0[1];                         // 0x2A0
     char _unk0x2B8[0x78];
     int n330;                               // 0x330
+};
+struct Object_140B8EA70_1
+{
+    char _unk0x00[0x8];
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
 };
 struct Object_140B8EFD0
 {
@@ -316,23 +314,20 @@ struct Object_140B8EFD0_6
 {
     void* _unk0x00[2];
 };
-struct Origin {char pad[0x24];int x,y;};
-struct Origin_in8EA70
+struct Origin
 {
     char _unk0x00[0x18];
-    Object_140B8EA70_in8EA70* p18;                  // 0x18
+    Object_140B8EA70* p18;                  // 0x18
     char _unk0x20[0x4];
     int n24;                                // 0x24
     int n28;                                // 0x28
 };
-struct Point {int x,y;};
 
 extern unsigned char g_0000000145D01010[];   // 0x0000000145D01010
 extern int g_0000000145D013B8[];   // 0x0000000145D013B8
 extern int g_0000000145D013D0[];   // 0x0000000145D013D0
 extern char g_0000000145D01408[];   // 0x0000000145D01408
 
-extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 
 static int sub_0000000140B8DC80(void* pArg1);
@@ -344,6 +339,8 @@ static void sub_0000000140B8E350(Origin* self, Input* input, Point* output);
 static void sub_0000000140B8E480(Object_140B8E480* pArg1);
 static void sub_0000000140B8EA70(Origin* pArg1);
 static void sub_0000000140B8EFD0(Object_140B8EFD0* pArg1, int nArg2);
+
+extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x0000000140B8DB10
 void sub_0000000140B8DB10(Object_140B8DB10_1* pArg1)
@@ -498,7 +495,7 @@ static void sub_0000000140B8E1B0(DRLG_ROOM* pArg1)
 }
 
 // 0x0000000140B8E350
-static void sub_0000000140B8E350(Origin* self,Input* input,Point* output){output->x=input->x-self->x;output->y=input->y-self->y;switch(input->direction){case 0:output->x=(output->x/8)*8+11;break;case 1:output->y=(output->y/8)*8+11;break;case 2:output->x=(output->x/8)*8-5;break;case 3:output->y=(output->y/8)*8-5;break;}output->x+=self->x;output->y+=self->y;}
+static void sub_0000000140B8E350(Origin* self,Input* input,Point* output){output->x=input->n00-self->n24;output->y=input->n04-self->n28;switch(input->n08){case 0:output->x=(output->x/8)*8+11;break;case 1:output->y=(output->y/8)*8+11;break;case 2:output->x=(output->x/8)*8-5;break;case 3:output->y=(output->y/8)*8-5;break;}output->x+=self->n24;output->y+=self->n28;}
 
 // 0x0000000140B8E480
 static void sub_0000000140B8E480(Object_140B8E480* pArg1)
@@ -626,16 +623,16 @@ static void sub_0000000140B8E480(Object_140B8E480* pArg1)
 // 0x0000000140B8EA70
 static void sub_0000000140B8EA70(Origin* pArg1)
 {
-    Object_140B8EA70_in8EA70* pLocal1 = ((Origin_in8EA70*)pArg1)->p18;
+    Object_140B8EA70* pLocal1 = pArg1->p18;
     Object_140B8EA70_1* pLocal2 = (Object_140B8EA70_1*)(&pLocal1->nA8);
     int nLocal3 = -1;
     int nLocal4 = -1;
     if (pLocal1->n00 & 0x10)
-        sub_0000000140B85170((Object_140B85170_1*)((Origin_in8EA70*)pArg1), &nLocal3, &nLocal4);
+        sub_0000000140B85170((Object_140B85170_1*)pArg1, &nLocal3, &nLocal4);
     if (nLocal3 != -1)
     {
-        int nLocal5 = ((Origin_in8EA70*)pArg1)->n24 + nLocal3 * 8 + 3;
-        int nLocal6 = ((Origin_in8EA70*)pArg1)->n28 + nLocal4 * 8 + 3;
+        int nLocal5 = pArg1->n24 + nLocal3 * 8 + 3;
+        int nLocal6 = pArg1->n28 + nLocal4 * 8 + 3;
         for (int nLocal7 = 0; nLocal7 < pLocal1->n330; ++nLocal7)
         {
             if (pLocal1->atF0[nLocal7].n00 > nLocal5)
@@ -670,8 +667,8 @@ static void sub_0000000140B8EA70(Origin* pArg1)
                 {
                     for (int nLocal12 = 0; nLocal12 < pLocal1->n330; ++nLocal12)
                     {
-                        nLocal9 += pLocal1->atF0[nLocal12].n00 - ((Origin_in8EA70*)pArg1)->n24;
-                        nLocal10 += pLocal1->atF0[nLocal12].n04 - ((Origin_in8EA70*)pArg1)->n28;
+                        nLocal9 += pLocal1->atF0[nLocal12].n00 - pArg1->n24;
+                        nLocal10 += pLocal1->atF0[nLocal12].n04 - pArg1->n28;
                     }
                     nLocal9 /= pLocal1->n330 << 3;
                     nLocal10 /= pLocal1->n330 << 3;
@@ -685,7 +682,7 @@ static void sub_0000000140B8EA70(Origin* pArg1)
                         nLocal4 = nLocal10 + nLocal11 * g_0000000145D013D0[nLocal14];
                         if (nLocal3 < 0 || nLocal3 >= pLocal2->n08 || nLocal4 < 0 || nLocal4 >= pLocal2->n0C)
                             continue;
-                        if (sub_0000000140B62500((Object_140B62500_1*)((Origin_in8EA70*)pArg1), nLocal3, nLocal4))
+                        if (sub_0000000140B62500((Object_140B62500_1*)pArg1, nLocal3, nLocal4))
                         {
                             nLocal13 = 1;
                             break;
@@ -695,8 +692,8 @@ static void sub_0000000140B8EA70(Origin* pArg1)
                 }
 #line 804 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutFlr.cpp"
                 D2_HALT_ASSERT_TEXT(nLocal11 < 8, "nShift < PATH_MAXDESTSHIFT");
-                pLocal1->at2A0[nLocal8].n00 = ((Origin_in8EA70*)pArg1)->n24 + nLocal3 * 8 + 3;
-                pLocal1->at2A0[nLocal8].n04 = ((Origin_in8EA70*)pArg1)->n28 + nLocal4 * 8 + 3;
+                pLocal1->at2A0[nLocal8].n00 = pArg1->n24 + nLocal3 * 8 + 3;
+                pLocal1->at2A0[nLocal8].n04 = pArg1->n28 + nLocal4 * 8 + 3;
                 pLocal1->at2A0[nLocal8].n08 = 4;
             }
             else
@@ -709,7 +706,7 @@ static void sub_0000000140B8EA70(Origin* pArg1)
     }
     for (int nLocal15 = 0; nLocal15 < pLocal1->n330; ++nLocal15)
     {
-        sub_0000000140B8E350((Origin*)((Origin_in8EA70*)pArg1), (Input*)(&pLocal1->at2A0[nLocal15]), (Point*)(&pLocal1->at210[nLocal15]));
+        sub_0000000140B8E350(pArg1, &pLocal1->at2A0[nLocal15], &pLocal1->at210[nLocal15]);
     }
 }
 

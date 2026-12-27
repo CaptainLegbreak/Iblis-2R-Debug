@@ -200,7 +200,15 @@ struct Object_140B861D0
     int nB0;                                // 0xB0
     int nB4;                                // 0xB4
 };
-struct VerifySite { const char* szFile; int nLine; const char* szMessage; const char* szTitle; const char* szExpression; unsigned char nKind; };
+struct VerifySite
+{
+    const char* szFile;
+    int nLine;
+    const char* szMessage;
+    const char* szTitle;
+    const char* szExpression;
+    unsigned char nKind;
+};
 
 extern char g_0000000145CFFC80[];   // 0x0000000145CFFC80
 
@@ -221,6 +229,7 @@ static void sub_0000000140B85E60(unsigned char nArg1, DRLG_LEVEL* pArg2);
 static void sub_0000000140B861D0(unsigned char nArg1, DRLG_LEVEL* pArg2);
 static void DRLGOUTWILD_SpawnCottage(unsigned char nArg1, DRLG_LEVEL* pArg2, int nArg3, int nArg4);
 static int DRLGOUTWILD_SpawnSpecialPresets(unsigned char nArg1, DRLG_LEVEL* pArg2);
+
 
 // 0x0000000140B84F70
 int sub_0000000140B84F70(unsigned char nArg1, DRLG_LEVEL* pArg2)

@@ -41,33 +41,19 @@ struct Array_140B491D0;
 struct BinField;
 struct Buffer;
 struct D2AssertSite;
-struct D2DataTablesStrc_in3F3D0;
-struct D2DataTablesStrc_in3F690;
-struct D2DataTablesStrc_in3F760;
 struct D2ItemStrc;
 struct D2ItemStrc_in46F30;
 struct D2ObjectsTxt;
 struct D2PresetFileStrc;
-struct D2PresetFileStrc_in41770;
-struct D2PresetFileStrc_in42600;
 struct D2PresetRegionStrc;
-struct D2PresetRegionStrc_in416E0;
-struct D2PresetRegionStrc_in41770;
-struct D2PresetRegionStrc_in41820;
 struct D2PresetRegionStrc_in41A60;
-struct D2PresetRegionStrc_in41C70;
-struct D2PresetRegionStrc_in42410;
 struct D2PresetRegionStrc_in42600;
 struct D2PresetUnitStrc;
-struct D2PresetUnitStrc_in3FCE0;
-struct D2PresetUnitStrc_in416E0;
-struct D2PresetUnitStrc_in41C70;
 struct Element_140B491D0;
 struct Element_140B492A0;
 struct Group_140B41FD0_3;
 struct IAllocator;
 struct IAllocator_415AEB00;
-struct IAllocator_415AEB00_in3F930;
 struct IAllocator_in46F30;
 struct Interface_140B3EEC0;
 struct Interface_140B3EEC0_1;
@@ -323,26 +309,9 @@ struct BinField
     long long nOffset;
     void* pLink;
 };
-struct D2DataTablesStrc_in3F3D0
-{
-    char _unk0x00[0x288];
-    unsigned char n288;                 // 0x288
-    char _unk0x289[0x17E7];
-    unsigned char n1A70;                // 0x1A70
-};
-struct D2DataTablesStrc_in3F690
-{
-    char _unk0x00[0x1A70];
-    unsigned char n1A70;                    // 0x1A70
-};
-struct D2DataTablesStrc_in3F760
-{
-    char _unk0x00[0x1A70];
-    unsigned char n1A70;                    // 0x1A70
-};
 struct D2ItemStrc
 {
-    void* p00;                              // 0x00
+    void* n00;                              // 0x00
     void* p08;                              // 0x08
 };
 struct D2ItemStrc_in46F30
@@ -352,55 +321,35 @@ struct D2ItemStrc_in46F30
 struct D2ObjectsTxt
 {
     char _unk0x00[0x127];
-    unsigned char nOperateFlags;        // 0x127
+    unsigned char nOperateFlags;            // 0x127
 };
 struct D2PresetFileStrc
 {
-    char ab00[0x98];                        // 0x00
-    D2PresetUnitStrc* ptUnits;              // 0x98
-};
-struct D2PresetFileStrc_in41770
-{
-    char _unk0x00[0x18];
-    int n18;                                // 0x18
-};
-struct D2PresetFileStrc_in42600
-{
     char _unk0x00[0x14];
-    int n14;                            // 0x14
-    int n18;                            // 0x18
-    int n1C;                            // 0x1C
+    int n14;                                // 0x14
+    int n18;                                // 0x18
+    int n1C;                                // 0x1C
     char _unk0x20[0x8];
-    long long a28[4];                   // 0x28
-    long long a48[10];                  // 0x48
-    void* ptUnits;                      // 0x98
+    long long a28[4];                       // 0x28
+    long long a48[10];                      // 0x48
+    D2PresetUnitStrc* ptUnits;              // 0x98
 };
 struct D2PresetRegionStrc
 {
-    char ab00[0x10];                        // 0x00
+    char ab00[16];                          // 0x00
     D2PresetFileStrc* ptFile;               // 0x10
     int nX;                                 // 0x18
     int nY;                                 // 0x1C
-    char ab20[0x38];                        // 0x20
+    int n20;                                // 0x20
+    int n24;                                // 0x24
+    char _unk0x28[0x30];
     D2PresetUnitStrc* ptUnits;              // 0x58
-};
-struct D2PresetRegionStrc_in416E0
-{
-    char _unk0x00[0x58];
-    D2PresetUnitStrc_in416E0* ptUnits;          // 0x58
-};
-struct D2PresetRegionStrc_in41770
-{
-    char _unk0x00[0x10];
-    D2PresetFileStrc_in41770* ptFile;           // 0x10
-};
-struct D2PresetRegionStrc_in41820
-{
-    char _unk0x00[0x18];
-    int nX;                             // 0x18
-    int nY;                             // 0x1C
-    char _unk0x20[0x4];
-    int n24;                            // 0x24
+    char _unk0x60[0x4];
+    int n64;                                // 0x64
+    int* p68;                               // 0x68
+    void* p70;                              // 0x70
+    void* p78;                              // 0x78
+    Object_140B42410_1* p80;                // 0x80
 };
 struct D2PresetRegionStrc_in41A60
 {
@@ -412,33 +361,12 @@ struct D2PresetRegionStrc_in41A60
     int n20;                                // 0x20
     int n24;                                // 0x24
 };
-struct D2PresetRegionStrc_in41C70
-{
-    char _unk0x00[0x18];
-    int nX;                             // 0x18
-    int nY;                             // 0x1C
-    int n20;                                // 0x20
-    int n24;                                // 0x24
-    char _unk0x28[0x30];
-    D2PresetUnitStrc_in41C70* ptUnits;          // 0x58
-};
-struct D2PresetRegionStrc_in42410
-{
-    char _unk0x00[0x18];
-    int nX;                             // 0x18
-    int nY;                             // 0x1C
-    char _unk0x20[0x44];
-    int n64;                                // 0x64
-    int* p68;                               // 0x68
-    char _unk0x70[0x10];
-    Object_140B42410_1* p80;                // 0x80
-};
 struct D2PresetRegionStrc_in42600
 {
     char _unk0x00[0x4];
     int n04;                            // 0x04
     Object_140B42600_1* p08;            // 0x08
-    D2PresetFileStrc_in42600* ptFile;           // 0x10
+    D2PresetFileStrc* ptFile;           // 0x10
     int nX;                             // 0x18
     int nY;                             // 0x1C
     int n20;                            // 0x20
@@ -453,29 +381,12 @@ struct D2PresetUnitStrc
 {
     int n00;                                // 0x00
     int nIndex;                             // 0x04
-    char ab08[0x8];                         // 0x08
+    char ab08[8];                           // 0x08
     D2PresetUnitStrc* ptNext;               // 0x10
-    char ab18[0x8];                         // 0x18
+    char ab18[8];                           // 0x18
     int nUnitType;                          // 0x20
-};
-struct D2PresetUnitStrc_in3FCE0
-{
-    char _unk0x00[0x10];
-    void* ptNext;                       // 0x10
-    char _unk0x18[0x10];
-    int n28;                            // 0x28
-};
-struct D2PresetUnitStrc_in416E0
-{
-    char _unk0x00[0x10];
-    D2PresetUnitStrc_in416E0* ptNext;           // 0x10
-    char _unk0x18[0x10];
+    char _unk0x24[0x4];
     int n28;                                // 0x28
-};
-struct D2PresetUnitStrc_in41C70
-{
-    char _unk0x00[0x10];
-    D2PresetUnitStrc_in41C70* ptNext;           // 0x10
 };
 struct Object_140B41FD0_2
 {
@@ -494,10 +405,6 @@ struct IAllocator
     void* sub_0000000140B46DD0(unsigned long long nCount);   // 0x0000000140B46DD0
 };
 struct IAllocator_415AEB00
-{
-    Object_140B3F080_2* pVtbl;              // 0x00
-};
-struct IAllocator_415AEB00_in3F930
 {
     Object_140B3F930* pVtbl;                // 0x00
 };
@@ -1382,6 +1289,7 @@ struct Object_140B3FCE0_9
     unsigned char n01;                  // 0x01
     unsigned short n02;                 // 0x02
 };
+   // eight bytes passed as an object
 struct Object_140B40F20
 {
     char _unk0x00[0x8];
@@ -1792,14 +1700,26 @@ struct Object_141321170_1404270D0
     ~Object_141321170_1404270D0();   // 0x00000001404270D0
     void* _unk0x00[1];
 };
-struct Temp { void* p; };   // eight bytes passed as an object
+struct Temp
+{
+    void* p;                                // 0x00
+};
+   // eight bytes passed as an object
 struct alignas(8) TempA { void* p; };   // the same with an alignment of its own: copied once less
 struct Vector_140B492A0
 {
     Element_140B492A0& operator[](unsigned long long);   // 0x0000000140B492A0
     void* _unk0x00[1];
 };
-struct VerifySite { const char* szFile; int nLine; const char* szMessage; const char* szTitle; const char* szExpression; unsigned char nKind; };
+struct VerifySite
+{
+    const char* szFile;
+    int nLine;
+    const char* szMessage;
+    const char* szTitle;
+    const char* szExpression;
+    unsigned char nKind;
+};
 
 extern char g_0000000149E92BB8[];   // 0x0000000149E92BB8
 extern char g_0000000149E92BB0[];   // 0x0000000149E92BB0
@@ -1812,14 +1732,11 @@ extern char g_0000000145CF6DE8[];   // 0x0000000145CF6DE8
 extern char g_00000001499B9270[];   // 0x00000001499B9270
 extern unsigned char g_0000000145CF65E7;   // 0x0000000145CF65E7
 
-extern "C" void* memset(void*, int, unsigned long long);
-extern "C" int strcmp(const char*, const char*);
 class bc
 {
 public:
-    static IAllocator_415AEB00_in3F930* AllocatorInstance();   // 0x00000001436E8960
+    static IAllocator_415AEB00* AllocatorInstance();   // 0x00000001436E8960
 };
-extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 void VectorConstructorIterator(long long, long long, long long, void(*)(void*));   // 0x000000014033B950
 void VectorDestructorIterator(long long, long long, long long, void(*)(void*));   // 0x000000014033B9D0
@@ -1841,6 +1758,10 @@ static void sub_0000000140B42600(unsigned char nArg1, DRLG_LEVEL* pArg2, void* p
 static void sub_0000000140B432A0(Object_140B432A0* pArg1, int nArg2, Object_140B432A0_3* pArg3, long long nArg4, int nArg5);
 void* sub_0000000140B4A0A0(unsigned char* pArg1, void* pArg2, int nArg3);
 
+extern "C" void* memset(void*, int, unsigned long long);
+extern "C" int strcmp(const char*, const char*);
+extern "C" void* memcpy(void*, const void*, unsigned long long);
+
 // 0x0000000140B3B9F0
 void* sub_0000000140B3B9F0(Object_140B3B9F0* ptPresetPath)
 {
@@ -1850,7 +1771,7 @@ void* sub_0000000140B3B9F0(Object_140B3B9F0* ptPresetPath)
     pLocal1->n00 = ptPresetPath->n00;
     void* pLocal2 = sub_0000000141A00380();
     void* pLocal3 = (void*)(unsigned long long)pLocal1->n00;
-    pLocal1->p08 = sub_0000000140B46F30((const char*)pLocal2, (unsigned long long)pLocal3);
+    pLocal1->p08 = ((void*(*)(void*, void*))sub_0000000140B46F30)(pLocal2, pLocal3);
     memcpy(pLocal1->p08, ptPresetPath->p08, (unsigned long long)pLocal1->n00 * 12);
     return pLocal1;
 }
@@ -2686,7 +2607,7 @@ void sub_0000000140B3F080(void** pArg1)
     sub_0000000140B40F20((Object_140B40F20*)(*pArg1));
     IAllocator_415AEB00* pLocal4 = FOG_GetAllocator();
     Object_140B3F080* pLocal6;
-    pLocal4->pVtbl->p20(pLocal4, pLocal6 = pLocal1);
+    (*(Object_140B3F080_2**)&pLocal4->pVtbl)->p20(pLocal4, pLocal6 = pLocal1);
     *pArg1 = nullptr;
 }
 
@@ -2739,7 +2660,7 @@ void sub_0000000140B3F360(unsigned char nArg1)
 // 0x0000000140B3F3D0
 void sub_0000000140B3F3D0(unsigned char nArg1)
 {
-    D2DataTablesStrc_in3F3D0* pLocal1 = (D2DataTablesStrc_in3F3D0*)((const D2DataTablesStrc_in3F3D0*)DataTablesGetInstance(nArg1));
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     BinField aLocal3[] = 
     {
         {"Index", 8, 0, 0, nullptr},
@@ -2777,7 +2698,7 @@ void sub_0000000140B3F3D0(unsigned char nArg1)
 // 0x0000000140B3F690
 int sub_0000000140B3F690(unsigned char nArg1, int nArg2, int nArg3)
 {
-    D2DataTablesStrc_in3F690* pLocal1 = (D2DataTablesStrc_in3F690*)((const D2DataTablesStrc_in3F690*)DataTablesGetInstance(nArg1));
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     if (nArg2 < 0 || (unsigned long long)(long long)nArg2 >= (unsigned long long)sub_0000000140B4DB90(&pLocal1->n1A70))
         return -1;
     void* pLocal2 = &pLocal1->n1A70;
@@ -2790,7 +2711,7 @@ int sub_0000000140B3F690(unsigned char nArg1, int nArg2, int nArg3)
 // 0x0000000140B3F760
 void sub_0000000140B3F760(unsigned char nArg1)
 {
-    D2DataTablesStrc_in3F760* pLocal1 = (D2DataTablesStrc_in3F760*)((const D2DataTablesStrc_in3F760*)DataTablesGetInstance(nArg1));
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     sub_0000000140B4C820(&pLocal1->n1A70);
 }
 
@@ -2829,7 +2750,7 @@ static void sub_0000000140B3F8C0(void** pArg1, int nArg2)
 // 0x0000000140B3F930
 void* sub_0000000140B3F930(unsigned int* pArg1, int nArg2)
 {
-    IAllocator_415AEB00_in3F930* pLocal1 = bc::AllocatorInstance();
+    IAllocator_415AEB00* pLocal1 = bc::AllocatorInstance();
     void** pLocal2 = (void**)pLocal1->pVtbl->p08(pLocal1, (void*)((unsigned long long)(unsigned int)nArg2 << 3), 16);
     unsigned int* pLocal3 = pArg1;
     for (unsigned int nLocal4 = 0; nLocal4 < nArg2; ++nLocal4)
@@ -3166,8 +3087,8 @@ void sPresetFileLoadGuts(unsigned char nArg1, Object_140B3FCE0_6* ptFile, void* 
             }
             if (nLocal24 >= 0 && (nLocal23 != 1 || nLocal13 > 4))
             {
-                D2PresetUnitStrc_in3FCE0* pLocal41 = (D2PresetUnitStrc_in3FCE0*)sub_0000000140A2A9E0(nArg1, 0, nLocal23, nLocal24, nLocal25, nLocal38, nLocal39);
-                pLocal41->ptNext = ptFile->p98;
+                D2PresetUnitStrc* pLocal41 = (D2PresetUnitStrc*)sub_0000000140A2A9E0(nArg1, 0, nLocal23, nLocal24, nLocal25, nLocal38, nLocal39);
+                (*(void**)&pLocal41->ptNext) = ptFile->p98;
                 ptFile->p98 = pLocal41;
                 pLocal41->n28 |= nLocal40;
             }
@@ -3445,10 +3366,10 @@ static void sub_0000000140B41330(unsigned char nVersion, D2PresetRegionStrc* ptR
 // 0x0000000140B416E0
 static void DRLGPRESET_AddSpawnedObjectPresetUnit(unsigned char nArg1, D2PresetRegionStrc* pArg2, int nArg3, int nArg4, int nArg5)
 {
-    D2PresetUnitStrc_in416E0* pLocal1 = (D2PresetUnitStrc_in416E0*)sub_0000000140A2A9E0(nArg1, nullptr, 2, nArg5, 0, nArg3, nArg4);
+    D2PresetUnitStrc* pLocal1 = (D2PresetUnitStrc*)sub_0000000140A2A9E0(nArg1, nullptr, 2, nArg5, 0, nArg3, nArg4);
     pLocal1->n28 |= 1;
-    pLocal1->ptNext = ((D2PresetRegionStrc_in416E0*)pArg2)->ptUnits;
-    ((D2PresetRegionStrc_in416E0*)pArg2)->ptUnits = pLocal1;
+    pLocal1->ptNext = pArg2->ptUnits;
+    pArg2->ptUnits = pLocal1;
 }
 
 // 0x0000000140B41770
@@ -3457,12 +3378,12 @@ static void DRLGPRESET_SpawnRiver(unsigned char nArg1, D2PresetRegionStrc* pArg2
     int nLocal1 = nArg3;
     int nLocal2 = nArg4;
     int nLocal3 = 0;
-    int nLocal4 = nArg4 + ((D2PresetRegionStrc_in41770*)pArg2)->ptFile->n18;
+    int nLocal4 = nArg4 + pArg2->ptFile->n18;
     SKILLS_GameTileToSubtileCoords(&nLocal1, &nLocal2);
     SKILLS_GameTileToSubtileCoords(&nLocal3, &nLocal4);
     while (nLocal2 < nLocal4)
     {
-        DRLGPRESET_AddSpawnedObjectPresetUnit(nArg1, (D2PresetRegionStrc*)((D2PresetRegionStrc_in41770*)pArg2), nLocal1, nLocal2, 65);
+        DRLGPRESET_AddSpawnedObjectPresetUnit(nArg1, pArg2, nLocal1, nLocal2, 65);
         nLocal2 += 40;
     }
 }
@@ -3471,17 +3392,17 @@ static void DRLGPRESET_SpawnRiver(unsigned char nArg1, D2PresetRegionStrc* pArg2
 static void DRLGPRESET_AddPresetRiverObjects(unsigned char nArg1, D2PresetRegionStrc* pArg2, int nArg3, void* pArg4)
 {
     int nLocal1 = 0;
-    for (; nLocal1 < ((D2PresetRegionStrc_in41820*)pArg2)->n24; ++nLocal1)
+    for (; nLocal1 < pArg2->n24; ++nLocal1)
     {
-        int nLocal2 = nArg3 + ((D2PresetRegionStrc_in41820*)pArg2)->nX;
-        int nLocal3 = nLocal1 + ((D2PresetRegionStrc_in41820*)pArg2)->nY;
+        int nLocal2 = nArg3 + pArg2->nX;
+        int nLocal3 = nLocal1 + pArg2->nY;
         SKILLS_GameTileToSubtileCoords(&nLocal2, &nLocal3);
         nLocal2 -= 5;
-        DRLGPRESET_AddSpawnedObjectPresetUnit(nArg1, (D2PresetRegionStrc*)((D2PresetRegionStrc_in41820*)((D2PresetRegionStrc_in41820*)pArg2)), nLocal2, nLocal3, 40);
-        DRLGPRESET_AddSpawnedObjectPresetUnit(nArg1, (D2PresetRegionStrc*)((D2PresetRegionStrc_in41820*)((D2PresetRegionStrc_in41820*)pArg2)), nLocal2 + 5, nLocal3, 41);
-        DRLGPRESET_AddSpawnedObjectPresetUnit(nArg1, (D2PresetRegionStrc*)((D2PresetRegionStrc_in41820*)((D2PresetRegionStrc_in41820*)pArg2)), nLocal2 + 10, nLocal3, 41);
-        DRLGPRESET_AddSpawnedObjectPresetUnit(nArg1, (D2PresetRegionStrc*)((D2PresetRegionStrc_in41820*)((D2PresetRegionStrc_in41820*)pArg2)), nLocal2 + 15, nLocal3, 41);
-        DRLGPRESET_AddSpawnedObjectPresetUnit(nArg1, (D2PresetRegionStrc*)((D2PresetRegionStrc_in41820*)((D2PresetRegionStrc_in41820*)pArg2)), nLocal2 + 20, nLocal3, 42);
+        DRLGPRESET_AddSpawnedObjectPresetUnit(nArg1, pArg2, nLocal2, nLocal3, 40);
+        DRLGPRESET_AddSpawnedObjectPresetUnit(nArg1, pArg2, nLocal2 + 5, nLocal3, 41);
+        DRLGPRESET_AddSpawnedObjectPresetUnit(nArg1, pArg2, nLocal2 + 10, nLocal3, 41);
+        DRLGPRESET_AddSpawnedObjectPresetUnit(nArg1, pArg2, nLocal2 + 15, nLocal3, 41);
+        DRLGPRESET_AddSpawnedObjectPresetUnit(nArg1, pArg2, nLocal2 + 20, nLocal3, 42);
         int nLocal4 = 0;
         void* pLocal5 = GridGetVal((D2DrlgGridStrc*)pArg4, ((Object_140B41820_1*)bcMax(&nArg3, &nLocal4))->n00, nLocal1);
         void* pLocal6 = pLocal5;
@@ -3544,13 +3465,13 @@ static void DRLGPRESET_SpawnMapRivers(unsigned char nArg1, D2PresetRegionStrc* p
 // 0x0000000140B41C70
 static void DRLGPRESET_AddNaviPresetUnit(unsigned char nArg1, D2PresetRegionStrc* pArg2)
 {
-    int nLocal1 = ((D2PresetRegionStrc_in41C70*)pArg2)->n20 / 2 + ((D2PresetRegionStrc_in41C70*)pArg2)->nX;
-    int nLocal2 = ((D2PresetRegionStrc_in41C70*)pArg2)->n24 / 2 + ((D2PresetRegionStrc_in41C70*)pArg2)->nY;
+    int nLocal1 = pArg2->n20 / 2 + pArg2->nX;
+    int nLocal2 = pArg2->n24 / 2 + pArg2->nY;
     SKILLS_GameTileToSubtileCoords(&nLocal1, &nLocal2);
     int nLocal3 = sub_0000000140ADECE0(nArg1, 266);
-    D2PresetUnitStrc_in41C70* pLocal4 = (D2PresetUnitStrc_in41C70*)sub_0000000140A2A9E0(nArg1, nullptr, 1, nLocal3, 1, nLocal1, nLocal2);
-    pLocal4->ptNext = ((D2PresetRegionStrc_in41C70*)pArg2)->ptUnits;
-    ((D2PresetRegionStrc_in41C70*)pArg2)->ptUnits = pLocal4;
+    D2PresetUnitStrc* pLocal4 = (D2PresetUnitStrc*)sub_0000000140A2A9E0(nArg1, nullptr, 1, nLocal3, 1, nLocal1, nLocal2);
+    pLocal4->ptNext = pArg2->ptUnits;
+    pArg2->ptUnits = pLocal4;
 }
 
 // 0x0000000140B41D30
@@ -3697,21 +3618,21 @@ static void DRLGPRESET_FindTombStoneTiles(DRLG_ROOM* pArg1)
 // 0x0000000140B42410
 static void sub_0000000140B42410(D2PresetRegionStrc* pArg1, int nArg2)
 {
-    ((D2PresetRegionStrc_in42410*)pArg1)->n64 = nArg2;
+    pArg1->n64 = nArg2;
     for (int nLocal1 = 0; nLocal1 < nArg2; ++nLocal1)
     {
-        Object_140B42410_1* pLocal2 = &((D2PresetRegionStrc_in42410*)pArg1)->p80[nLocal1];
+        Object_140B42410_1* pLocal2 = &pArg1->p80[nLocal1];
         int nLocal3 = *(int*)sub_0000000140618580(&pLocal2->n00, &pLocal2->n08);
         int nLocal4 = *(int*)sub_0000000140618580(&pLocal2->n04, &pLocal2->n0C);
         int nLocal5 = *(int*)bcMax(&pLocal2->n00, &pLocal2->n08);
         int nLocal6 = *(int*)bcMax(&pLocal2->n04, &pLocal2->n0C);
-        pLocal2->n00 = nLocal3 + ((D2PresetRegionStrc_in42410*)pArg1)->nX;
-        pLocal2->n04 = nLocal4 + ((D2PresetRegionStrc_in42410*)pArg1)->nY;
+        pLocal2->n00 = nLocal3 + pArg1->nX;
+        pLocal2->n04 = nLocal4 + pArg1->nY;
         pLocal2->n08 = nLocal5 - nLocal3 + 1;
         pLocal2->n0C = nLocal6 - nLocal4 + 1;
-        ((D2PresetRegionStrc_in42410*)pArg1)->p68[nLocal1] = ((D2PresetRegionStrc_in42410*)pArg1)->p68[nLocal1] / 4 - 1;
+        pArg1->p68[nLocal1] = pArg1->p68[nLocal1] / 4 - 1;
 #line 1971 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
-        D2_HALT_ASSERT_TEXT(((D2PresetRegionStrc_in42410*)pArg1)->p68[nLocal1] >= 1 && ((D2PresetRegionStrc_in42410*)pArg1)->p68[nLocal1] <= 6, "ptRegion->pnPopGroup[ii] >= 1 && ptRegion->pnPopGroup[ii] <= 6");
+        D2_HALT_ASSERT_TEXT(pArg1->p68[nLocal1] >= 1 && pArg1->p68[nLocal1] <= 6, "ptRegion->pnPopGroup[ii] >= 1 && ptRegion->pnPopGroup[ii] <= 6");
     }
 }
 
@@ -3751,15 +3672,15 @@ static void sub_0000000140B42600(unsigned char nArg1, DRLG_LEVEL* pArg2, void* p
     if (nLocal6)
     {
         void* pLocal9 = sub_0000000141A00380();
-        ((D2PresetRegionStrc_in42600*)pArg5)->p68 = sub_00000001409A9CD0((const char*)pLocal9, (unsigned long long)((void*)(long long)nLocal6));
+        ((D2PresetRegionStrc_in42600*)pArg5)->p68 = ((void*(*)(void*, void*))sub_00000001409A9CD0)(pLocal9, (void*)(long long)nLocal6);
         void* pLocal10 = sub_0000000141A00380();
-        ((D2PresetRegionStrc_in42600*)pArg5)->p70 = sub_00000001409A9CD0((const char*)pLocal10, (unsigned long long)((void*)(long long)nLocal6));
+        ((D2PresetRegionStrc_in42600*)pArg5)->p70 = ((void*(*)(void*, void*))sub_00000001409A9CD0)(pLocal10, (void*)(long long)nLocal6);
         void* pLocal11 = sub_0000000141A00380();
         ((D2PresetRegionStrc_in42600*)pArg5)->p78 = sub_0000000140B47040(pLocal11, (void*)(long long)nLocal6);
         void* pLocal12 = sub_0000000141A00380();
-        ((D2PresetRegionStrc_in42600*)pArg5)->p80 = sub_0000000140B46E20((const char*)pLocal12, (unsigned long long)((void*)(long long)nLocal6));
+        ((D2PresetRegionStrc_in42600*)pArg5)->p80 = ((void*(*)(void*, void*))sub_0000000140B46E20)(pLocal12, (void*)(long long)nLocal6);
     }
-    D2PresetFileStrc_in42600* pLocal13 = (D2PresetFileStrc_in42600*)((D2PresetRegionStrc_in42600*)pArg5)->ptFile;
+    D2PresetFileStrc* pLocal13 = (D2PresetFileStrc*)((D2PresetRegionStrc_in42600*)pArg5)->ptFile;
     Object_140B42600_5 tLocal14;
     sub_00000001409C3C80((Object_1409C3C80*)(&tLocal14));
     Object_140B42600_6 tLocal15;
@@ -3860,7 +3781,7 @@ static void sub_0000000140B42600(unsigned char nArg1, DRLG_LEVEL* pArg2, void* p
     }
     if (nLocal5)
     {
-        Object_140B42600_13* pLocal31 = (Object_140B42600_13*)pLocal13->ptUnits;
+        Object_140B42600_13* pLocal31 = (Object_140B42600_13*)(*(void**)&pLocal13->ptUnits);
         while (pLocal31)
         {
             if (pLocal31->n20 == 2 && pLocal31->n04 < DataTablesGetNumObjects(nArg1))
@@ -4024,7 +3945,7 @@ void* sub_0000000140B47CD0(void* pArg1, void* pArg2, void* pArg3)
 // 0x0000000140B48790
 void* sub_0000000140B48790(Object_140B48790* pArg1)
 {
-    VectorConstructorIterator((long long)(&pArg1->n00), (long long)24, (long long)5, (void(*)(void*))sub_0000000140B48D90);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&pArg1->n00, 24, 5, (void(*)(void*))sub_0000000140B48D90);
     return pArg1;
 }
 
@@ -4064,9 +3985,9 @@ void* sub_0000000140B48DD0(Object_140B48DD0* pArg1)
 // 0x0000000140B48E00
 void* sub_0000000140B48E00(Object_140B48E00* pArg1)
 {
-    VectorConstructorIterator((long long)(&pArg1->n18), (long long)40, (long long)4, (void(*)(void*))sub_00000001409C3C80);
-    VectorConstructorIterator((long long)(&pArg1->nB8), (long long)40, (long long)4, (void(*)(void*))sub_00000001409C3C80);
-    VectorConstructorIterator((long long)(&pArg1->n158), (long long)40, (long long)2, (void(*)(void*))sub_00000001409C3C80);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&pArg1->n18, 40, 4, (void(*)(void*))sub_00000001409C3C80);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&pArg1->nB8, 40, 4, (void(*)(void*))sub_00000001409C3C80);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&pArg1->n158, 40, 2, (void(*)(void*))sub_00000001409C3C80);
     sub_00000001409C3C80(&pArg1->n1A8);
     return pArg1;
 }
@@ -4074,7 +3995,7 @@ void* sub_0000000140B48E00(Object_140B48E00* pArg1)
 // 0x0000000140B48F00
 void sub_0000000140B48F00(Object_140B48F00* pArg1)
 {
-    VectorDestructorIterator((long long)(&pArg1->n00), (long long)24, (long long)5, (void(*)(void*))sub_0000000140B490A0);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorDestructorIterator)(&pArg1->n00, 24, 5, (void(*)(void*))sub_0000000140B490A0);
 }
 
 // 0x0000000140B49230
@@ -4139,4 +4060,4 @@ void sub_0000000140B4C4C0(Object_140B4C4C0* pArg1, void* pArg2)
     sub_00000001409509D0(pArg1);
 }
 
-// Also in this file's object, from templates: 0x0000000140B47EF0, 0x0000000140B491D0, 0x0000000140B492A0
+// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140B47EF0, 0x0000000140B491D0, 0x0000000140B492A0

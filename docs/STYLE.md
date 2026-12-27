@@ -30,8 +30,8 @@ In Debug the original's form is visible, so the rule is simple: write what is th
 
 ## Real source files
 
-`Source/D2Common/Drlg/*.cpp` are the first files that stand for Blizzard's own: every function of the file in one unit, in the program's order, sharing
-`Source/Include/D2Common/DrlgPrivate.h`. The third line of the heading tells them from the generated stubs; `survey.py` and `source_tree.py` don't write over them.
+`Source/D2Common/{Drlg,Items,Skills,Units}/*.cpp` stand for Blizzard's own files: every function of the file in one unit, in the program's order, sharing
+`Source/Include/D2Common/<Folder>Private.h`. The third line of the heading tells them from the generated stubs; `survey.py` and `source_tree.py` don't write over them.
 
 - `python tools/file_check.py <file>` compares every function in it with Debug. It has to say all are equal before you push.
 - `python tools/optcheck.py --file <file>` counts the ones that also give ReleaseAssert's code.

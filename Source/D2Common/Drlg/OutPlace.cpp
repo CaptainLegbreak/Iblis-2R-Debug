@@ -128,13 +128,13 @@ typedef int (*D2OutdoorPosFn)(unsigned char nVersion, D2OutdoorLinkDataStrc* ptD
 typedef int (*D2OutdoorTestFn)(D2OutdoorLinkDataStrc* ptData, int nIndex);
 struct D2DrlgGridStrc
 {
-    char ab00[0x18];                        // 0x00
+    char _unk0x00[0x18];
 };
 struct D2DrlgOutdoorStrc
 {
-    char ab00[0x58];                        // 0x00
+    char _unk0x00[0x58];
     D2DrlgGridStrc tGrid;                   // 0x58
-    char ab70[0x40];                        // 0x70
+    char _unk0x70[0x40];
     int nWidth;                             // 0xB0
     int nHeight;                            // 0xB4
 };
@@ -152,15 +152,15 @@ struct D2LevelCoordsStrc
 };
 struct D2LevelDefTxt
 {
-    char ab00[0xC];                         // 0x00
+    char ab00[12];                          // 0x00
     int anWidth[3];                         // 0x0C
     int anHeight[3];                        // 0x18
 };
 struct D2OutdoorLinkDataStrc
 {
-    D2SeedStrc tSeed;                       // 0x000
-    D2LevelCoordsStrc atCoords[15];         // 0x00C
-    char ab0FC[0x4];                        // 0x0FC
+    D2SeedStrc tSeed;                       // 0x00
+    D2LevelCoordsStrc atCoords[15];         // 0x0C
+    char ab0FC[4];                          // 0xFC
     const D2OutdoorPosChart* cptChart;      // 0x100
     int an108[15];                          // 0x108
     int an144[15];                          // 0x144
@@ -193,11 +193,13 @@ struct Object_140B66190_2
     int n0C;                                // 0x0C
     Object_140B66190_2* p10;                // 0x10
 };
+#pragma pack(push, 1)
 struct Object_140B662A0_1
 {
     Object_140B662A0_2* p00;            // 0x00
     int _unk0x08;
 };
+#pragma pack(pop)
 struct Object_140B662A0_10
 {
     int n00;                            // 0x00
@@ -717,7 +719,15 @@ struct Object_140B6C800_1
     int n24;                                // 0x24
     int n28;                                // 0x28
 };
-struct VerifySite { const char* szFile; int nLine; const char* szMessage; const char* szTitle; const char* szExpression; unsigned char nKind; };
+struct VerifySite
+{
+    const char* szFile;
+    int nLine;
+    const char* szMessage;
+    const char* szTitle;
+    const char* szExpression;
+    unsigned char nKind;
+};
 
 extern char g_0000000145CFCAB8[];   // 0x0000000145CFCAB8
 extern char g_0000000145CFB240[];   // 0x0000000145CFB240
@@ -739,8 +749,6 @@ extern D2DrlgLinkStrc gAct5UbersDrlgLink[];   // 0x0000000145CFB8D0
 extern D2DrlgLinkStrc gAct5OutdoorDrlgLink[];   // 0x0000000145CFBD20
 extern D2DrlgLinkStrc gAct5TundraDrlgLink[];   // 0x0000000145CFBE90
 
-extern "C" void* memcpy(void*, const void*, unsigned long long);
-extern "C" void* memset(void*, int, unsigned long long);
 
 
 static void DRLGOUTPLACE_Place(Object_140B67030_1* pArg1, Object_140B67030* pArg2, int nArg3, int nArg4);
@@ -772,6 +780,9 @@ static void* DRLGOUTPLACE_PlaceKurastLevels(unsigned char nArg1, DRLG_LEVEL* pAr
 static void DRLGOUTPLACE_CreateAct3LevelConnections(unsigned char nArg1, DRLG* pArg2);
 static void DRLGOUTPLACE_CreateAct4LevelConnections(unsigned char nArg1, DRLG* pArg2);
 static void DRLGOUTPLACE_CreateAct5LevelConnections(unsigned char nArg1, DRLG* pArg2);
+
+extern "C" void* memcpy(void*, const void*, unsigned long long);
+extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x0000000140B660F0
 void DRLGOUTPLACE_CreateLevelConnections(unsigned char nVersion, DRLG* ptDrlg, unsigned char nAct)

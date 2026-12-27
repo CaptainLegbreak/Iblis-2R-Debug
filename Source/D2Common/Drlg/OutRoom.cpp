@@ -134,12 +134,13 @@ struct Object_140B80270
 struct Owner{Container a,b,c,d;char tail[8];};
 
 
-extern "C" void* memset(void*, int, unsigned long long);
-HeapInit_14075F1C0* sub_000000014075F1C0();
-extern IAllocator_415AEB00 allocator;
 
 
 static void sub_0000000140B7FE90(Owner* owner);
+
+extern "C" void* memset(void*, int, unsigned long long);
+HeapInit_14075F1C0* sub_000000014075F1C0();
+extern IAllocator_415AEB00 allocator;
 
 // 0x0000000140B7F3A0
 void sub_0000000140B7F3A0(DRLG_ROOM* pArg1)
