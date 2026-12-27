@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014064E8E0",
+ "target": "ITEM_HandleBodyGridSwap",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014064E8E0",
+  "0x0000000140656770",
+  "0x00000001406567B0",
+  "0x00000001406567F0",
+  "0x0000000140656830",
+  "0x0000000140656930",
+  "0x0000000140656A00",
+  "0x0000000140656A80",
+  "0x0000000140656AC0",
+  "0x0000000140656B40"
+ ],
+ "imports": {},
+ "source_sha256": "09522eb7d0ebdf1fce6dd1f8da5307eeb46f5be52cab81923657fd1ddfaacee8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 22:53:08",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

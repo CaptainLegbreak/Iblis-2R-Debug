@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405E6090",
+ "target": "TargetingController::UnitTestSelect",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405E6090",
+  "0x00000001405EE770"
+ ],
+ "imports": {},
+ "source_sha256": "7643e69db64e26489821d7457ffb19df9531ae565e717430b4e8bd233e329f37",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 22:53:00",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403A2920",
+ "target": "CUNIT_GetUnitSelectRect",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403A2920"
+ ],
+ "imports": {},
+ "source_sha256": "98ab5f0f85487e7ce0fbd442cc80a95081353aeb3ab5af7bda021457f945e297",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 22:52:47",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140659F10",
+ "target": "OBJECT_TickEnvObject",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140659F10"
+ ],
+ "imports": {},
+ "source_sha256": "ee1ab4b097cb16cdf53e3fe136fc1a094f9baaa4482ebb916fdab1c8b975c8e8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 22:53:12",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

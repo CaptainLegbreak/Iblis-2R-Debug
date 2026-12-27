@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140624650",
+ "target": "MISSILE_CltDoSeededSpawn",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140624650"
+ ],
+ "imports": {},
+ "source_sha256": "7290680545749f7bfa8aa42a4e0d2c7d17f2e7e1749f868a8765e3ed042c2056",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 22:53:05",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

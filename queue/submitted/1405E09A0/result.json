@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405E09A0",
+ "target": "CHAT_HandleChatCommand",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405E09A0"
+ ],
+ "imports": {},
+ "source_sha256": "38edb2d286f33450b70b651baab69695c900be9dffc873c297c8913151bfa6e6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 22:53:00",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

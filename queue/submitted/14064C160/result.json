@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014064C160",
+ "target": "ITEM_HandleIndirectSwapBodyItem",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014064C160"
+ ],
+ "imports": {},
+ "source_sha256": "2624b8bbce5172aea525eb06ec36bd61f3e2d2507e9b55085125d7d43b1daaf6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 22:53:08",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

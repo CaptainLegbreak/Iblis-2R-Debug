@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140629DC0",
+ "target": "MISSILE_CltHitBurst",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140629DC0"
+ ],
+ "imports": {},
+ "source_sha256": "6c48d3a66130e058333c310b0f1f2481de28102191ff8a33014bd14a7abb2cd8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 22:53:06",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

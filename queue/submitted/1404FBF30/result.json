@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404FBF30",
+ "target": "sSCmd_NewMonsterEx",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404FBF30"
+ ],
+ "imports": {},
+ "source_sha256": "240459d7761c5c9713a823d470f3e1be32e2ce490ff2d289ea74af701566790a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 22:52:55",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

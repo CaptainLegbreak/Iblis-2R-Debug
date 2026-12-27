@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140489F30",
+ "target": "SelectUpdate",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140489F30",
+  "0x000000014048CDD0"
+ ],
+ "imports": {},
+ "source_sha256": "529ceba8e87f73bdabad135e54f3cd4fcd11e435d482da3ce35ebfe15455ec5e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 22:52:49",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

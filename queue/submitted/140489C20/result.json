@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140489C20",
+ "target": "SELECT_CheckDoorSideA",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140489C20"
+ ],
+ "imports": {},
+ "source_sha256": "3579ba9a203e0995c0e7ce8e31ab8fa0b43c14a3884705399d5b2d2145b545b6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 22:52:48",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

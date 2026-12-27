@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014061C6E0",
+ "target": "MISSILE_CltDoCommon",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014061C6E0"
+ ],
+ "imports": {},
+ "source_sha256": "c53ffafafbe418b39088c661499fba137df5511285a62e7715dc59b088c603e5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 22:53:04",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

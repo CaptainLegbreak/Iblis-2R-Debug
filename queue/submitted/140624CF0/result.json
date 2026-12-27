@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140624CF0",
+ "target": "MISSILE_CltDoVolcano",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140624CF0"
+ ],
+ "imports": {},
+ "source_sha256": "7581374914368339069205738a750ff22ffb42c2d8ef21430780c81e20fc318e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 22:53:05",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405E5630",
+ "target": "GetInteractionTarget",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405E5630"
+ ],
+ "imports": {},
+ "source_sha256": "ac99afd9200ee679b9f760984be549296ae0b5a2b70a4a97aac360593c70b021",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 22:53:00",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

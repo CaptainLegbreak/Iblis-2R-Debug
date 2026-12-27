@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014039EF70",
+ "target": "UnitGetEnemy",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014039EF70"
+ ],
+ "imports": {},
+ "source_sha256": "ccb17d599c7ddf567d24cbf6968c4f6b687cfa408f9146947aec216610b3d23c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 22:52:46",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

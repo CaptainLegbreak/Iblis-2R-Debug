@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404BF720",
+ "target": "NPCMENU_HireMercWait",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404BF720"
+ ],
+ "imports": {},
+ "source_sha256": "8586bc80fea5532f2d33f16284cc0f21a9c38075f4921c14f8b19192075ba324",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 22:52:53",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

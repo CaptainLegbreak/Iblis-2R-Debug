@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014064DB60",
+ "target": "ITEM_HandleAutoUnequip",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014064DB60",
+  "0x00000001406568F0"
+ ],
+ "imports": {},
+ "source_sha256": "676a336787f5c9f35a6867df902aad50194e34b91bcbc5959022956764877b58",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 22:53:08",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

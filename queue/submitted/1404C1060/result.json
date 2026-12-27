@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404C1060",
+ "target": "NPCMENU_SendTradeRequest",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404C1060",
+  "0x00000001404C97D0"
+ ],
+ "imports": {},
+ "source_sha256": "7c9a119ae28e1f61368d95b7c80bbcefe7604b5e5be567e84cb63e8cf2139cab",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 22:52:54",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

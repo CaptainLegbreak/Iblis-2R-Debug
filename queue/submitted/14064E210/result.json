@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014064E210",
+ "target": "ITEM_HandleItemToSocket",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014064E210"
+ ],
+ "imports": {},
+ "source_sha256": "dc68b9d8b7dc4bd7ccadc433f149ac135f3aac9bfee4c1d9f1fc267cd7f56ff4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 22:53:08",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}
