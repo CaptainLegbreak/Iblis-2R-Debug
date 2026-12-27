@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B41820",
+ "target": "DRLGPRESET_AddPresetRiverObjects",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B41820"
+ ],
+ "imports": {},
+ "source_sha256": "cc817c626820326717a150b3afe6daec984597a35af898981231bface92af177",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:06:50",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

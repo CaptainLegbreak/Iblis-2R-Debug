@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B9BAC0",
+ "target": "GAME_FreeInactiveRooms",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B9BAC0"
+ ],
+ "imports": {},
+ "source_sha256": "ce03b2c99e17d953ae73a0e5c953e543142120a83ba0b03c74944cdfe142ddfb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:07:01",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

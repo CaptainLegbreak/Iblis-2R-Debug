@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BEAC90",
+ "target": "PLRMODE_EventSynchronizePartyAndPets",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BEAC90"
+ ],
+ "imports": {},
+ "source_sha256": "7a3d79df0b8ad90376d40b5b5f242ea7028847d1e459624c6628b323225dfc47",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:07:11",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

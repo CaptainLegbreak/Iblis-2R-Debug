@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C18590",
+ "target": "MONSTERMODE_CleanupDeath",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C18590"
+ ],
+ "imports": {},
+ "source_sha256": "fd416c134d6f9d95d60b0a7d58ea96052e774341c5fdc0a4f1038b6a3363b9b2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:07:27",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

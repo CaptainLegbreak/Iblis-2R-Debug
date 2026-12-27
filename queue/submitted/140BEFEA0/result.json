@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BEFEA0",
+ "target": "D2GAME_CreateLinkPortal",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BEFEA0",
+  "0x0000000140C031F0",
+  "0x0000000140C03F50"
+ ],
+ "imports": {},
+ "source_sha256": "8adcb381c4a9e0f16176bfb73b9032350d51c6ea99eae5da5f88cfd7dda139c7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 23:07:12",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

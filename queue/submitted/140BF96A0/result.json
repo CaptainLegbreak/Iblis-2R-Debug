@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BF96A0",
+ "target": "SKILLS_IterateTargetsAroundTarget",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BF96A0",
+  "0x0000000140C033F0",
+  "0x0000000140C03470",
+  "0x0000000140C03D10"
+ ],
+ "imports": {},
+ "source_sha256": "7bb797c441d6546bd40dc528e752c99fdf032601d623e387c484fe341cd36499",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 23:07:14",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

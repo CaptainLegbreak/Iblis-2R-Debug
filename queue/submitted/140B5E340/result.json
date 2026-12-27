@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B5E340",
+ "target": "DRLGMAZE_PlaceAct1Barracks",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B5E340",
+  "0x0000000140B61540",
+  "0x0000000140B61640",
+  "0x0000000140B61A40"
+ ],
+ "imports": {},
+ "source_sha256": "c57745fee8efe5d893405fcb89fa0340b83d16d9af8c43bc19166962d789a3f8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 23:06:55",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

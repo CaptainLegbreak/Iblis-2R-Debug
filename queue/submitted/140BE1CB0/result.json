@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BE1CB0",
+ "target": "PLAYER_IsBusy",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BE1CB0"
+ ],
+ "imports": {},
+ "source_sha256": "aac53c05a8f9f87d3c4a7332e2651f8bf3662e35dfb5b6d74a6b60c9f9aa7584",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:07:08",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

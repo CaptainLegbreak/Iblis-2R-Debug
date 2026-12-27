@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B99F70",
+ "target": "GameOpenFromClientID",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B99F70"
+ ],
+ "imports": {},
+ "source_sha256": "557bbc0eebf107fbc6b79a6c2d258c6ca18003689dcb72b69c0d61c1bb2318ab",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:06:59",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

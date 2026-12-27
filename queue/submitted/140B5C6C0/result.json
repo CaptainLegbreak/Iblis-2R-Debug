@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B5C6C0",
+ "target": "DRLGMAZE_PlaceAct2TombPrev_Act5BaalPrev",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B5C6C0",
+  "0x0000000140B60D80",
+  "0x0000000140B61A00"
+ ],
+ "imports": {},
+ "source_sha256": "367b7f038e42dc49eb6e19c6b4bad3ef19b7e4eb303abf4f7856b5616f724dfb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:06:54",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

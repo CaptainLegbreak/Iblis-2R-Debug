@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B9CD30",
+ "target": "GAME_GetItemDescription",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B9CD30"
+ ],
+ "imports": {},
+ "source_sha256": "e00dfedae64c33e75ea74f5111f6bdd51aa1e670ef39be3c2f30f537688232aa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:07:01",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

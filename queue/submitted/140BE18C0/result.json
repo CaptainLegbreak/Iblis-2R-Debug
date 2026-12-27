@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BE18C0",
+ "target": "PLAYER_CreateStartItemsFromCharStatsTxt",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BE18C0"
+ ],
+ "imports": {},
+ "source_sha256": "53515edae9970f94fd5159e805836e2f018f25873d65e19303de41e124fec3a3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:07:08",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B69FD0",
+ "target": "DRLG_GenerateJungles",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B69FD0",
+  "0x0000000140B6E650",
+  "0x0000000140B6E6D0",
+  "0x0000000140B6E710",
+  "0x0000000140B6E810",
+  "0x0000000140B6EA10"
+ ],
+ "imports": {},
+ "source_sha256": "97169fa4d802dfc7ea04116d3a7ad23afba2de03804da1db497c929b4803fec2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:06:56",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

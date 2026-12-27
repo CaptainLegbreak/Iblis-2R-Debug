@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BD35B0",
+ "target": "GameSaveClient",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BD35B0",
+  "0x0000000140BE0D20",
+  "0x0000000140BE0F90",
+  "0x0000000140BE11A0"
+ ],
+ "imports": {},
+ "source_sha256": "78815cd7194c7628adb1200bea497045ce524020128a21adccc3cd3cd2635265",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:07:06",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

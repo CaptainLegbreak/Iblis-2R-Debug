@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BDA730",
+ "target": "PLRSAVE_ReadLegacyMerc",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BDA730",
+  "0x0000000140BE0BE0",
+  "0x0000000140BE11E0"
+ ],
+ "imports": {},
+ "source_sha256": "d9372bc942e1196067976fd78bc47dcfa67843ea4a9edb3aaebdc164fdf81fb8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:07:07",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}
