@@ -1,11 +1,5 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
-#include "D2Assert.h"
-
-// The report alone: the condition is tested by the statement around it.
-#define D2_ASSERT_FAIL(text) \
-    ((void)(([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
+#include "D2HaltAssert.h"
 
 struct Object_140B75EF0;
 struct Object_140B75EF0_1;
@@ -81,25 +75,16 @@ struct Object_140B76710_8
 };
 
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
-void sub_00000001409A7A00();   // 0x00000001409A7A00
-void sub_00000001409AC000();   // 0x00000001409AC000
 bool sub_0000000140B75EF0(unsigned char, int, int, Object_140B75EF0*, Object_140B75EF0_2*, Object_140B75EF0_1*);   // 0x0000000140B75EF0
 void sub_0000000140B76300(unsigned char, int, int, Object_140B76300*, Object_140B76300_1*, Object_140B76300_2*, int);   // 0x0000000140B76300
-extern "C" void exit(int);
 
 // 0x0000000140B76710
 bool sub_0000000140B76710(unsigned char nArg1, Object_140B76710* pArg2, Object_140B76710_4* pArg3, Object_140B76710_5* pArg4)
 {
     Object_140B76710_1* pLocal1 = (Object_140B76710_1*)pArg2->p00;
     Object_140B76710_3* pLocal2 = (Object_140B76710_3*)pArg2->p08;
-    if ((pLocal1->n00 == 3) == false)
-    {
-        sub_00000001409A7A00();
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\TileSub.cpp"
-        D2_ASSERT_FAIL("ptDrlgLevel->eDrlgType == DRLG_TYPE_OUTDOOR");
-        sub_00000001409AC000();
-        exit(-1);
-    }
+    D2_HALT_ASSERT_TEXT(pLocal1->n00 == 3, "ptDrlgLevel->eDrlgType == DRLG_TYPE_OUTDOOR");
     Object_140B76710_2* pLocal3 = (Object_140B76710_2*)pLocal1->p18;
     int nLocal4 = pArg2->n28 == 1;
     int nLocal5 = pLocal3->n00 & 12;
@@ -112,14 +97,8 @@ bool sub_0000000140B76710(unsigned char nArg1, Object_140B76710* pArg2, Object_1
         return false;
     }
     int nLocal10 = nLocal4 && nLocal6 && nLocal7 < 6 && nLocal8 < 6;
-    if ((nLocal9 < 256) == false)
-    {
-        sub_00000001409A7A00();
 #line 239 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\TileSub.cpp"
-        D2_ASSERT_FAIL("nSizeP < MAX_POINT_LIST");
-        sub_00000001409AC000();
-        exit(-1);
-    }
+    D2_HALT_ASSERT_TEXT(nLocal9 < 256, "nSizeP < MAX_POINT_LIST");
     int nLocal11 = 0;
     nLocal11 = 0;
     Object_140B76710_6 tLocal12;
@@ -148,14 +127,8 @@ bool sub_0000000140B76710(unsigned char nArg1, Object_140B76710* pArg2, Object_1
         }
         if (sub_0000000140B75EF0(nArg1, nLocal15, nLocal16, (Object_140B75EF0*)pArg2, (Object_140B75EF0_2*)pArg4, (Object_140B75EF0_1*)pArg3))
         {
-            if (!pArg4->n14)
-            {
-                sub_00000001409A7A00();
 #line 276 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\TileSub.cpp"
-                D2_ASSERT_FAIL("ptCluster->nSubstitutions");
-                sub_00000001409AC000();
-                exit(-1);
-            }
+            D2_HALT_ASSERT_TEXT(pArg4->n14, "ptCluster->nSubstitutions");
             int nLocal17 = sub_0000000140491100(&pLocal1->n1E4, pArg4->n14);
             int nLocal18 = (pArg4->n08 + 1) * (nLocal17 + 1);
             sub_0000000140B76300(nArg1, nLocal15, nLocal16, (Object_140B76300*)pArg2, (Object_140B76300_1*)pArg4, (Object_140B76300_2*)pArg3, nLocal18);

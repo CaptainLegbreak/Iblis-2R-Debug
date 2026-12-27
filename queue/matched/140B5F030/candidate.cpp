@@ -1,8 +1,8 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2R/Drlg.h"
 
 struct Object_140B5F030;
 struct Object_140B5F030_1;
-struct Object_140B5F030_2;
 struct Object_140B5F030_3;
 struct Object_140B5F030_3
 {
@@ -11,14 +11,6 @@ struct Object_140B5F030_3
     int n08;                                // 0x08
     char _unk0x0C[0x4];
     Object_140B5F030_3* p10;                // 0x10
-};
-struct Object_140B5F030_2
-{
-    char _unk0x00[0x1E0];
-    int n1E0;                               // 0x1E0
-    unsigned char n1E4;                     // 0x1E4
-    char _unk0x1E5[0xB];
-    Object_140B5F030_3* p1F0;               // 0x1F0
 };
 struct Object_140B5F030_1
 {
@@ -38,7 +30,7 @@ void* sub_0000000140B60B70(void*);   // 0x0000000140B60B70
 void* sub_0000000141A00380();   // 0x0000000141A00380
 
 // 0x0000000140B5F030
-void sub_0000000140B5F030(Object_140B5F030_2* pArg1, Object_140B5F030* pArg2, int nArg3)
+void sub_0000000140B5F030(DRLG_LEVEL* pArg1, Object_140B5F030* pArg2, int nArg3)
 {
     Object_140B5F030* pLocal1 = pArg2;
     if (nArg3 != -1)
@@ -98,7 +90,7 @@ void sub_0000000140B5F030(Object_140B5F030_2* pArg1, Object_140B5F030* pArg2, in
     }
     if (nLocal4 != 0 && nLocal2 > nLocal4 && nLocal2 < nLocal4 + 16)
     {
-        Object_140B5F030_3* pLocal5 = pArg1->p1F0;
+        Object_140B5F030_3* pLocal5 = (*(Object_140B5F030_3 **)&pArg1->p1F0);
         while (pLocal5)
         {
             if (pLocal5->n00 == nLocal2)
@@ -110,9 +102,9 @@ void sub_0000000140B5F030(Object_140B5F030_2* pArg1, Object_140B5F030* pArg2, in
             pLocal5 = (Object_140B5F030_3*)sub_0000000140B60B70(sub_0000000141A00380());
             pLocal5->n00 = nLocal2;
             pLocal5->n04 = nLocal3;
-            pLocal5->n08 = sub_0000000140491100(&pArg1->n1E4, nLocal3);
-            pLocal5->p10 = pArg1->p1F0;
-            pArg1->p1F0 = pLocal5;
+            pLocal5->n08 = sub_0000000140491100((unsigned char*)&pArg1->tSeed, nLocal3);
+            pLocal5->p10 = (*(Object_140B5F030_3 **)&pArg1->p1F0);
+            (*(Object_140B5F030_3 **)&pArg1->p1F0) = pLocal5;
         }
         ++pLocal5->n08;
         pLocal5->n08 %= pLocal5->n04;

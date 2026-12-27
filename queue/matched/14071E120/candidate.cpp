@@ -1,14 +1,9 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2R/Seed.h"
 
-struct D2SeedStrc;
 struct D2SkillStrc;
 struct D2SkillsTxt;
 struct UNIT;
-struct Object_140A3EBC0;
-struct Object_140A3EBC0
-{
-    char _unk0x00[0x10];
-};
 struct D2SkillsTxt
 {
     char _unk0x00[0x190];
@@ -31,7 +26,8 @@ unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
-void sub_0000000140A3EBC0(Object_140A3EBC0*);   // 0x0000000140A3EBC0
+void sub_0000000140A3EBC0(D2SeedStrc*);   // 0x0000000140A3EBC0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
@@ -49,8 +45,8 @@ int sub_000000014071E120(UNIT* pArg1, int nArg2, int nArg3)
     UNIT* pLocal4 = UnitGetEnemy(pArg1);
     if (!pLocal4)
         return 0;
-    Object_140A3EBC0 tLocal5;
-    Object_140A3EBC0* pLocal6 = &tLocal5;
+    D2SeedStrc tLocal5;
+    D2SeedStrc* pLocal6 = &tLocal5;
     sub_0000000140A3EBC0(pLocal6);
     int nLocal7 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsMon.cpp", 0x5A9);
     sub_0000000140A3EC10((D2SeedStrc*)pLocal6, nLocal7 + UnitGetIdEx(pLocal4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsMon.cpp", 0x5A9));

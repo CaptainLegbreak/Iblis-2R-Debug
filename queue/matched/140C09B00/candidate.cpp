@@ -1,6 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2R/ItemData.h"
 
-struct ItemData;
 struct D2GameStrc;
 struct UNIT;
 struct D2GameStrc
@@ -9,11 +9,6 @@ struct D2GameStrc
     int nFrame;                         // 0x170
     char _unk0x174[0x1C];
     unsigned char n190;                     // 0x190
-};
-struct ItemData
-{
-    char _unk0x00[0x38];
-    int n38;                                // 0x38
 };
 
 void* sub_000000014090C5E0(void*);   // 0x000000014090C5E0

@@ -1,11 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2R/Drlg.h"
 
-struct ROOM;
-struct ROOM
-{
-    char _unk0x00[0x18];
-    void* p18;                              // 0x18
-};
 
 void* sub_0000000140B39770(void*, void*);   // 0x0000000140B39770
 // iblis: differs this caller does not show the class behind the pointer

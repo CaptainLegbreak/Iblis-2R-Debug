@@ -1,4 +1,5 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+#include "D2R/ItemData.h"
 
 enum class E8 : unsigned char {};
 struct D2ClientStrc;
@@ -8,7 +9,6 @@ struct D2ItemsTxt;
 struct D2StatListStrc;
 struct D2UnitStrc;
 struct Element_140BE0B40;
-struct ItemData;
 struct Object_1404D3960;
 struct Object_1409F4B40;
 struct Object_140A40AB0;
@@ -22,7 +22,6 @@ struct sub_0000000140A6AC50_Record;
 struct Object_140BD8740;
 struct Object_140BD8740_2;
 struct Object_140BD8740_3;
-struct Object_140BD8740_4;
 struct Object_140BD8740_5;
 struct Object_140BD8740_6;
 struct Object_140BD8740_7;
@@ -68,11 +67,6 @@ struct Object_140BD8740_3
     unsigned char n11F;                 // 0x11F
     char _unk0x120[0x23];
     unsigned char n143;                 // 0x143
-};
-struct Object_140BD8740_4
-{
-    char _unk0x00[0x4];
-    int n04;                            // 0x04
 };
 struct Object_140BD8740_5
 {
@@ -287,7 +281,7 @@ int PLRSAVE_ReadItems(D2GameStrc* pArg1, void* pArg2, Object_140BD8740* pArg3, u
         pArg3 = (Object_140BD8740*)(&((char*)pArg3)[nLocal22]);
         if (sub_0000000140388CA0(pArg1->gameVersion) < sub_0000000140388CA0(3) && pLocal21)
         {
-            Object_140BD8740_4* pLocal23 = (Object_140BD8740_4*)UnitGetItemData((UNIT*)pLocal21);
+            ItemData* pLocal23 = (ItemData*)UnitGetItemData((UNIT*)pLocal21);
             if (pLocal23)
             {
                 if (pLocal23->n04 == 7)

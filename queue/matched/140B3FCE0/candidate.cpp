@@ -1,12 +1,6 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
-
-// The report alone: the condition is tested by the statement around it.
-#define D2_ASSERT_FAIL(text) \
-    ((void)(([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
+#include "D2HaltAssert.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -184,8 +178,6 @@ bool sub_000000014054AA80(void*);   // 0x000000014054AA80
 int sub_000000014054AFB0(Object_14054AFB0*);   // 0x000000014054AFB0
 void sub_000000014054BA60(char*);   // 0x000000014054BA60
 void* DataTablesGetItemStatsByCode(unsigned char, unsigned int, Object_14095E090_1*);   // 0x000000014095E090
-void sub_00000001409A7A00();   // 0x00000001409A7A00
-void sub_00000001409AC000();   // 0x00000001409AC000
 void* sub_0000000140A2A9E0(unsigned char, Object_140A2A9E0_1*, int, int, int, int, int);   // 0x0000000140A2A9E0
 void* sub_0000000140A8D6D0(unsigned char, int, Object_140A8D6D0_1*);   // 0x0000000140A8D6D0
 int sub_0000000140A8ED40(unsigned char);   // 0x0000000140A8ED40
@@ -205,21 +197,14 @@ namespace bc {
 Allocator_1436E8960* AllocatorInstance();   // 0x00000001436E8960
 }
 extern "C" void* memcpy(void*, const void*, unsigned long long);
-extern "C" void exit(int);
 
 // 0x0000000140B3FCE0
-void sPresetFileLoadGuts(unsigned char nArg1, Object_140B3FCE0_6* pArg2, void* pArg3)
+void sPresetFileLoadGuts(unsigned char nArg1, Object_140B3FCE0_6* ptFile, void* pArg3)
 {
     Object_140B3FCE0 tLocal1;
     ZoneScoped((Object_14033A3B0*)(&tLocal1), g_0000000145CF6DE8, 1);
-    if (!pArg2)
-    {
-        sub_00000001409A7A00();
 #line 385 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
-        D2_ASSERT_FAIL("ptFile");
-        sub_00000001409AC000();
-        exit(-1);
-    }
+    D2_HALT_ASSERT(ptFile);
     Object_140B3FCE0_1 tLocal2;
     sub_000000014052F480(&tLocal2);
     Object_140B3FCE0_2 tLocal3;
@@ -241,28 +226,28 @@ void sPresetFileLoadGuts(unsigned char nArg1, Object_140B3FCE0_6* pArg2, void* p
     }
     void* pLocal9 = (void*)(unsigned long long)(unsigned int)sub_000000014054AFB0((Object_14054AFB0*)(&tLocal3));
     void* pLocal10 = bc::AllocatorInstance();
-    pArg2->p08 = ((Interface_140B3FCE0*)pLocal10)->vf1(pLocal9, 16);
+    ptFile->p08 = ((Interface_140B3FCE0*)pLocal10)->vf1(pLocal9, 16);
     void* pLocal11 = sub_0000000140549D10(&tLocal3);
-    void* pLocal12 = pArg2->p08;
+    void* pLocal12 = ptFile->p08;
     memcpy(pLocal12, pLocal11, (unsigned long long)pLocal9);
     int nLocal13 = 0;
     int nLocal14 = 0;
-    Object_140B3FCE0_7* pLocal15 = (Object_140B3FCE0_7*)pArg2->p08;
+    Object_140B3FCE0_7* pLocal15 = (Object_140B3FCE0_7*)ptFile->p08;
     nLocal13 = pLocal15->n00;
     pLocal15 = (Object_140B3FCE0_7*)(&pLocal15->n04);
-    pArg2->n14 = pLocal15->n00;
+    ptFile->n14 = pLocal15->n00;
     pLocal15 = (Object_140B3FCE0_7*)(&pLocal15->n04);
-    pArg2->n18 = pLocal15->n00;
+    ptFile->n18 = pLocal15->n00;
     pLocal15 = (Object_140B3FCE0_7*)(&pLocal15->n04);
     if (nLocal13 >= 8)
     {
         nLocal14 = pLocal15->n00;
         pLocal15 = (Object_140B3FCE0_7*)(&pLocal15->n04);
     }
-    pArg2->n00 = 0;
+    ptFile->n00 = 0;
     if (nLocal13 >= 10)
     {
-        pArg2->n00 = pLocal15->n00;
+        ptFile->n00 = pLocal15->n00;
         pLocal15 = (Object_140B3FCE0_7*)(&pLocal15->n04);
     }
     if (nLocal13 >= 3)
@@ -275,7 +260,7 @@ void sPresetFileLoadGuts(unsigned char nArg1, Object_140B3FCE0_6* pArg2, void* p
             pLocal15 = (Object_140B3FCE0_7*)((char*)pLocal15 + SStrLen((char const*)pLocal15) + 1);
         }
     }
-    int nLocal18 = (pArg2->n14 + 1) * (pArg2->n18 + 1);
+    int nLocal18 = (ptFile->n14 + 1) * (ptFile->n18 + 1);
     if (nLocal13 >= 9 && nLocal13 < 14)
     {
         pLocal15 = (Object_140B3FCE0_7*)(&pLocal15->n04);
@@ -283,60 +268,60 @@ void sPresetFileLoadGuts(unsigned char nArg1, Object_140B3FCE0_6* pArg2, void* p
     }
     if (nLocal13 >= 4)
     {
-        pArg2->n1C = pLocal15->n00;
+        ptFile->n1C = pLocal15->n00;
         pLocal15 = (Object_140B3FCE0_7*)(&pLocal15->n04);
         if (nLocal13 >= 16)
         {
-            pArg2->n20 = pLocal15->n00;
+            ptFile->n20 = pLocal15->n00;
             pLocal15 = (Object_140B3FCE0_7*)(&pLocal15->n04);
         }
         else
         {
-            pArg2->n20 = 1;
+            ptFile->n20 = 1;
         }
         int nLocal19 = 0;
-        for (; nLocal19 < pArg2->n1C; ++nLocal19)
+        for (; nLocal19 < ptFile->n1C; ++nLocal19)
         {
-            pArg2->a48[nLocal19] = (long long)sub_0000000140B3F930((unsigned int*)pLocal15, nLocal18);
+            ptFile->a48[nLocal19] = (long long)sub_0000000140B3F930((unsigned int*)pLocal15, nLocal18);
             pLocal15 = (Object_140B3FCE0_7*)((int*)pLocal15 + nLocal18);
-            pArg2->a28[nLocal19] = (long long)sub_0000000140B3F930((unsigned int*)pLocal15, nLocal18);
+            ptFile->a28[nLocal19] = (long long)sub_0000000140B3F930((unsigned int*)pLocal15, nLocal18);
             pLocal15 = (Object_140B3FCE0_7*)((int*)pLocal15 + nLocal18);
         }
         nLocal19 = 0;
-        for (; nLocal19 < pArg2->n20; ++nLocal19)
+        for (; nLocal19 < ptFile->n20; ++nLocal19)
         {
-            pArg2->a68[nLocal19] = (long long)sub_0000000140B3F930((unsigned int*)pLocal15, nLocal18);
+            ptFile->a68[nLocal19] = (long long)sub_0000000140B3F930((unsigned int*)pLocal15, nLocal18);
             pLocal15 = (Object_140B3FCE0_7*)((int*)pLocal15 + nLocal18);
         }
     }
     else
     {
-        pArg2->n1C = 1;
-        pArg2->a48[0] = (long long)sub_0000000140B3F930((unsigned int*)pLocal15, nLocal18);
+        ptFile->n1C = 1;
+        ptFile->a48[0] = (long long)sub_0000000140B3F930((unsigned int*)pLocal15, nLocal18);
         pLocal15 = (Object_140B3FCE0_7*)((int*)pLocal15 + nLocal18);
-        pArg2->a68[0] = (long long)sub_0000000140B3F930((unsigned int*)pLocal15, nLocal18);
+        ptFile->a68[0] = (long long)sub_0000000140B3F930((unsigned int*)pLocal15, nLocal18);
         pLocal15 = (Object_140B3FCE0_7*)((int*)pLocal15 + nLocal18);
-        pArg2->a28[0] = (long long)sub_0000000140B3F930((unsigned int*)pLocal15, nLocal18);
+        ptFile->a28[0] = (long long)sub_0000000140B3F930((unsigned int*)pLocal15, nLocal18);
         pLocal15 = (Object_140B3FCE0_7*)((int*)pLocal15 + nLocal18);
-        pArg2->p80 = pLocal15;
+        ptFile->p80 = pLocal15;
         pLocal15 = (Object_140B3FCE0_7*)((int*)pLocal15 + nLocal18);
     }
     if (nLocal13 < 7)
     {
         int nLocal20 = 0;
-        for (; nLocal20 < pArg2->n1C; ++nLocal20)
+        for (; nLocal20 < ptFile->n1C; ++nLocal20)
         {
-            sub_0000000140B3F8C0((void**)pArg2->a28[nLocal20], nLocal18);
+            sub_0000000140B3F8C0((void**)ptFile->a28[nLocal20], nLocal18);
         }
     }
-    pArg2->p78 = sub_0000000140B3F930((unsigned int*)pLocal15, nLocal18);
+    ptFile->p78 = sub_0000000140B3F930((unsigned int*)pLocal15, nLocal18);
     pLocal15 = (Object_140B3FCE0_7*)((int*)pLocal15 + nLocal18);
-    switch (pArg2->n00)
+    switch (ptFile->n00)
     {
     case 1:
     case 2:
     {
-        pArg2->p80 = pLocal15;
+        ptFile->p80 = pLocal15;
         pLocal15 = (Object_140B3FCE0_7*)((int*)pLocal15 + nLocal18);
     }
     }
@@ -464,14 +449,8 @@ void sPresetFileLoadGuts(unsigned char nArg1, Object_140B3FCE0_6* pArg2, void* p
                 if (nLocal13 > 5)
                 {
                     nLocal24 = sub_0000000140B3F690(nArg1, nLocal14, nLocal24);
-                    if ((nLocal24 && nLocal24 > 0) == false)
-                    {
-                        sub_00000001409A7A00();
 #line 735 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
-                        D2_ASSERT_FAIL("nClass != OBJECTCLASS_NULL && nClass > 0");
-                        sub_00000001409AC000();
-                        exit(-1);
-                    }
+                    D2_HALT_ASSERT_TEXT(nLocal24 && nLocal24 > 0, "nClass != OBJECTCLASS_NULL && nClass > 0");
                     break;
                 }
                 if (nLocal24 == 573)
@@ -493,15 +472,15 @@ void sPresetFileLoadGuts(unsigned char nArg1, Object_140B3FCE0_6* pArg2, void* p
             if (nLocal24 >= 0 && (nLocal23 != 1 || nLocal13 > 4))
             {
                 D2PresetUnitStrc* pLocal41 = (D2PresetUnitStrc*)sub_0000000140A2A9E0(nArg1, 0, nLocal23, nLocal24, nLocal25, nLocal38, nLocal39);
-                pLocal41->ptNext = pArg2->p98;
-                pArg2->p98 = pLocal41;
+                pLocal41->ptNext = ptFile->p98;
+                ptFile->p98 = pLocal41;
                 pLocal41->n28 |= nLocal40;
             }
         }
     }
     if (nLocal13 >= 12)
     {
-        switch (pArg2->n00)
+        switch (ptFile->n00)
         {
         case 1:
         case 2:
@@ -510,30 +489,30 @@ void sPresetFileLoadGuts(unsigned char nArg1, Object_140B3FCE0_6* pArg2, void* p
             {
                 pLocal15 = (Object_140B3FCE0_7*)(&pLocal15->n04);
             }
-            pArg2->n88 = pLocal15->n00;
+            ptFile->n88 = pLocal15->n00;
             pLocal15 = (Object_140B3FCE0_7*)(&pLocal15->n04);
             void* pLocal42 = (void*)((long long)(nLocal13 >= 13 ? 5 : 4) << 2);
-            unsigned long long nLocal43 = (unsigned long long)((char*)pLocal9 - (char*)(void*)((char*)pLocal15 - (char*)pArg2->p08)) / (unsigned long long)pLocal42;
-            if (nLocal43 < (unsigned long long)(long long)pArg2->n88)
+            unsigned long long nLocal43 = (unsigned long long)((char*)pLocal9 - (char*)(void*)((char*)pLocal15 - (char*)ptFile->p08)) / (unsigned long long)pLocal42;
+            if (nLocal43 < (unsigned long long)(long long)ptFile->n88)
             {
-                pArg2->n88 = *(int*)((char*)&nLocal43 + 0);
+                ptFile->n88 = *(int*)((char*)&nLocal43 + 0);
             }
             void* pLocal44 = bc::AllocatorInstance();
-            pArg2->p90 = ((Interface_140B3FCE0_1*)pLocal44)->vf1(TempA{ (void*)((long long)pArg2->n88 * 24) }, 16);
+            ptFile->p90 = ((Interface_140B3FCE0_1*)pLocal44)->vf1(TempA{ (void*)((long long)ptFile->n88 * 24) }, 16);
             int nLocal45 = 0;
-            for (; nLocal45 < pArg2->n88; ++nLocal45)
+            for (; nLocal45 < ptFile->n88; ++nLocal45)
             {
-                ((Object_140B3FCE0_11*)pArg2->p90)[nLocal45].n00 = pLocal15->n00;
+                ((Object_140B3FCE0_11*)ptFile->p90)[nLocal45].n00 = pLocal15->n00;
                 pLocal15 = (Object_140B3FCE0_7*)(&pLocal15->n04);
-                ((Object_140B3FCE0_11*)pArg2->p90)[nLocal45].n04 = pLocal15->n00;
+                ((Object_140B3FCE0_11*)ptFile->p90)[nLocal45].n04 = pLocal15->n00;
                 pLocal15 = (Object_140B3FCE0_7*)(&pLocal15->n04);
-                ((Object_140B3FCE0_11*)pArg2->p90)[nLocal45].n08 = pLocal15->n00;
+                ((Object_140B3FCE0_11*)ptFile->p90)[nLocal45].n08 = pLocal15->n00;
                 pLocal15 = (Object_140B3FCE0_7*)(&pLocal15->n04);
-                ((Object_140B3FCE0_11*)pArg2->p90)[nLocal45].n0C = pLocal15->n00;
+                ((Object_140B3FCE0_11*)ptFile->p90)[nLocal45].n0C = pLocal15->n00;
                 pLocal15 = (Object_140B3FCE0_7*)(&pLocal15->n04);
                 if (nLocal13 >= 13)
                 {
-                    ((Object_140B3FCE0_11*)pArg2->p90)[nLocal45].n14 = pLocal15->n00;
+                    ((Object_140B3FCE0_11*)ptFile->p90)[nLocal45].n14 = pLocal15->n00;
                     pLocal15 = (Object_140B3FCE0_7*)(&pLocal15->n04);
                 }
             }
@@ -555,7 +534,7 @@ void sPresetFileLoadGuts(unsigned char nArg1, Object_140B3FCE0_6* pArg2, void* p
             pLocal15 = (Object_140B3FCE0_7*)(&pLocal15->n04);
             if (nLocal48)
             {
-                Object_140B3FCE0_12* pLocal51 = (Object_140B3FCE0_12*)pArg2->p98;
+                Object_140B3FCE0_12* pLocal51 = (Object_140B3FCE0_12*)ptFile->p98;
                 while (pLocal51)
                 {
                     if (pLocal51->n08 == nLocal49 && pLocal51->n24 == nLocal50)

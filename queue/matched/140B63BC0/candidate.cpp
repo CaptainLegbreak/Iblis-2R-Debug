@@ -1,11 +1,5 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
-#include "D2Assert.h"
-
-// The report alone: the condition is tested by the statement around it.
-#define D2_ASSERT_FAIL(text) \
-    ((void)(([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
+#include "D2HaltAssert.h"
 
 struct Object_140B62500_1;
 struct Object_140B63BC0;
@@ -48,11 +42,8 @@ struct Object_140B63BC0_4
 void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
-void sub_00000001409A7A00();   // 0x00000001409A7A00
-void sub_00000001409AC000();   // 0x00000001409AC000
 bool sub_0000000140B62500(Object_140B62500_1*, int, int);   // 0x0000000140B62500
 void sub_0000000140B815D0(void*, int, int, void*, int);   // 0x0000000140B815D0
-extern "C" void exit(int);
 
 extern int g_0000000145CFB040[];   // 0x0000000145CFB040
 
@@ -68,14 +59,8 @@ void DRLGOUTDOORS_SpawnAct12Shrines(Object_140B63BC0* pArg1, int nArg2)
     {
         return;
     }
-    if ((nLocal5 < 256) == false)
-    {
-        sub_00000001409A7A00();
 #line 731 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Outdoors.cpp"
-        D2_ASSERT_FAIL("nSizeP < MAX_POINT_LIST");
-        sub_00000001409AC000();
-        exit(-1);
-    }
+    D2_HALT_ASSERT_TEXT(nLocal5 < 256, "nSizeP < MAX_POINT_LIST");
     int nLocal6 = 0;
     nLocal6 = 0;
     Object_140B63BC0_2 tLocal7;

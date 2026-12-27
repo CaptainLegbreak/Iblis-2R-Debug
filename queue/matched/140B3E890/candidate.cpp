@@ -1,12 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstdlib>
-#include "D2Assert.h"
-
-// The report alone: the condition is tested by the statement around it.
-#define D2_ASSERT_FAIL(text) \
-    ((void)(([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
+#include "D2HaltAssert.h"
 
 bool sub_000000014040C5E0(D2AssertSite*, const char*, ...);   // 0x000000014040C5E0
 #define D2_ASSERT_MESSAGE(expr, message) \
@@ -42,9 +36,7 @@ struct Object_140B3E890
 
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 void sub_00000001409A7220(unsigned char, void*, void*);   // 0x00000001409A7220
-// iblis: differs this caller does not show the class behind the pointer
-void sub_00000001409A7A00();   // 0x00000001409A7A00
-void sub_00000001409AC000();   // 0x00000001409AC000
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409AFA00(unsigned char, int);   // 0x00000001409AFA00
 void* sub_0000000140B46B90(void*);   // 0x0000000140B46B90
 void* sub_0000000141A00380();   // 0x0000000141A00380
@@ -52,14 +44,8 @@ void* sub_0000000141A00380();   // 0x0000000141A00380
 // 0x0000000140B3E890
 void sub_0000000140B3E890(unsigned char nArg1, Object_140B3E890* pArg2)
 {
-    if ((pArg2->n00 == 2 ? 1 : 0) == 0)
-    {
-        sub_00000001409A7A00();
 #line 2679 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
-        D2_ASSERT_FAIL("ptDrlgLevel->eDrlgType == DRLG_TYPE_PRESET");
-        sub_00000001409AC000();
-        exit(-1);
-    }
+    D2_HALT_ASSERT_TEXT(pArg2->n00 == 2, "ptDrlgLevel->eDrlgType == DRLG_TYPE_PRESET");
     Object_140B3E890_1* pLocal1 = (Object_140B3E890_1*)sub_0000000140B46B90(sub_0000000141A00380());
     Object_140B3E890_2* ptPresetDef = (Object_140B3E890_2*)sub_00000001409AFA00(nArg1, pArg2->n1F8);
 #line 2683 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"

@@ -1,5 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2R/Drlg.h"
 
 // The check that stays in every build: the same record under another title, and 2 where an assert has true.
 struct VerifySite
@@ -16,7 +17,6 @@ struct VerifySite
         static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " #expr, 2 }; \
         return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
 
-struct Object_140A2A9E0_1;
 struct Object_140B71270;
 struct Object_140B714F0;
 struct Object_140B714F0_1;
@@ -44,15 +44,6 @@ struct Object_140B714F0
     int n00;                                // 0x00
     int n04;                                // 0x04
 };
-struct Object_140A2A9E0_1
-{
-    char _unk0x00[0x68];
-    unsigned char n68;                      // 0x68
-    char _unk0x69[0x17];
-    Object_140B71270* p80;                  // 0x80
-    char _unk0x88[0x10];
-    void* p98;                              // 0x98
-};
 struct Object_140B71270
 {
     char _unk0x00[0x8];
@@ -65,18 +56,21 @@ struct Object_140B71270
 
 int sub_0000000140B39FB0(unsigned char, void*, unsigned char);   // 0x0000000140B39FB0
 void* sub_0000000140B6FC50(unsigned char, void*, void*, int, int, void*, void*, int);   // 0x0000000140B6FC50
+// iblis: differs the types here are placeholders, and the code is the same
 void* FindHTile(void*, int, void*);   // 0x0000000140B70660
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140B71270(unsigned char, Object_140B71270*, int);   // 0x0000000140B71270
-int sub_0000000140B71350(unsigned char, Object_140A2A9E0_1*, int, int, long long, int);   // 0x0000000140B71350
+int sub_0000000140B71350(unsigned char, DRLG_ROOM*, int, int, long long, int);   // 0x0000000140B71350
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140B714F0
-void sub_0000000140B714F0(unsigned char nArg1, Object_140A2A9E0_1* pArg2, Object_140B714F0_2* pArg3, long long nArg4, int nArg5)
+void sub_0000000140B714F0(unsigned char nArg1, DRLG_ROOM* pArg2, Object_140B714F0_2* pArg3, long long nArg4, int nArg5)
 {
     unsigned char nLocal1 = (unsigned char)((unsigned long long)(nArg4 & 0x3F00000) >> 20);
     unsigned char nLocal2 = (unsigned char)((unsigned long long)(nArg4 & 0xFF00) >> 8);
-    Object_140B714F0* pLocal3 = (Object_140B714F0*)(&pArg2->n68);
-    Object_140B71270* ptWarp = pArg2->p80;
-    int nLocal4 = sub_0000000140B39FB0(nArg1, pArg2->p98, nLocal1);
+    Object_140B714F0* pLocal3 = (Object_140B714F0*)((unsigned char*)&pArg2->tCoords);
+    Object_140B71270* ptWarp = (*(Object_140B71270 **)&pArg2->ptWarps);
+    int nLocal4 = sub_0000000140B39FB0(nArg1, (*(void **)&pArg2->ptDrlgLevel), nLocal1);
     while (ptWarp && ptWarp->p20->n2C != nLocal4)
     {
         ptWarp = ptWarp->p08;

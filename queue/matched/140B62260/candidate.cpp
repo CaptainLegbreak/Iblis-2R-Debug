@@ -1,15 +1,9 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstdlib>
 #include <cstring>
-#include "D2Assert.h"
+#include "D2HaltAssert.h"
+#include "D2R/Drlg.h"
 
-// The report alone: the condition is tested by the statement around it.
-#define D2_ASSERT_FAIL(text) \
-    ((void)(([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-
-struct Object_140B62260;
 struct Object_140B62260_1;
 struct Object_140B807F0;
 struct Object_140B62260_1
@@ -40,33 +34,20 @@ struct Object_140B62260_1
     char _unk0x334[0x4];
     void* p338;                             // 0x338
 };
-struct Object_140B62260
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x14];
-    Object_140B62260_1* p18;                // 0x18
-};
 
-void sub_00000001409A7A00();   // 0x00000001409A7A00
-void sub_00000001409AC000();   // 0x00000001409AC000
 void sub_0000000140A2BA00(void*);   // 0x0000000140A2BA00
 void sub_0000000140B65910(void*, void*);   // 0x0000000140B65910
 void sub_0000000140B807F0(Object_140B807F0**);   // 0x0000000140B807F0
 void Clear(void*);   // 0x0000000140B836D0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000141A00380();   // 0x0000000141A00380
 
 // 0x0000000140B62260
-void sub_0000000140B62260(Object_140B62260* pArg1, int nArg2)
+void sub_0000000140B62260(DRLG_LEVEL* pArg1, int nArg2)
 {
-    if ((pArg1->n00 == 3 ? 1 : 0) == 0)
-    {
-        sub_00000001409A7A00();
 #line 1059 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Outdoors.cpp"
-        D2_ASSERT_FAIL("ptDrlgLevel->eDrlgType == DRLG_TYPE_OUTDOOR");
-        sub_00000001409AC000();
-        exit(-1);
-    }
-    Object_140B62260_1* pLocal1 = pArg1->p18;
+    D2_HALT_ASSERT_TEXT(pArg1->eDrlgType == 3, "ptDrlgLevel->eDrlgType == DRLG_TYPE_OUTDOOR");
+    Object_140B62260_1* pLocal1 = (*(Object_140B62260_1 **)&pArg1->p18);
     if (pLocal1->n00 & 0x20)
         pLocal1->n00 ^= 32;
     if (pLocal1->n00 & 0x40)
@@ -89,8 +70,8 @@ void sub_0000000140B62260(Object_140B62260* pArg1, int nArg2)
     {
         sub_0000000140A2BA00(pLocal1->p338);
         void* pLocal3 = sub_0000000141A00380();
-        Object_140B62260_1* pLocal4 = pArg1->p18;
+        Object_140B62260_1* pLocal4 = (*(Object_140B62260_1 **)&pArg1->p18);
         sub_0000000140B65910(pLocal3, pLocal4);
-        pArg1->p18 = nullptr;
+        (*(Object_140B62260_1 **)&pArg1->p18) = nullptr;
     }
 }

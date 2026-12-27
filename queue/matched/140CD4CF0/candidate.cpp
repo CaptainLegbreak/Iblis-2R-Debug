@@ -1,9 +1,9 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2R/ItemData.h"
 
 struct D2GameStrc;
 struct D2InventoryStrc;
-struct ItemData;
 struct Object_140C6BB50;
 struct Object_140C9ED20;
 struct Object_140CD4CF0;
@@ -55,11 +55,6 @@ struct Object_140CD4CF0
 struct Object_140CFD410
 {
     void* _unk0x00[3];
-};
-struct ItemData
-{
-    char _unk0x00[0xA4];
-    unsigned char nA4;                      // 0xA4
 };
 
 void* D2RoomSearchStrc(void*);   // 0x000000014048CC30

@@ -32,13 +32,8 @@ struct D2MissileStrc
     int n74;                                // 0x74
     char _unk0x78[0x28];
 };
-struct D2SeedStrc
-{
-    unsigned int dwLow;                     // 0x00
-    unsigned int dwHigh;                    // 0x04
-    int n08;                                // 0x08
-};
 #include "D2Assert.h"
+#include "D2R/Seed.h"
 // The check that stays in every build: the same record under another title, and 2 where an assert has true.
 struct VerifySite
 {

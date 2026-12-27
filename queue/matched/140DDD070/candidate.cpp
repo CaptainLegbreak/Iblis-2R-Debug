@@ -1,5 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2R/Seed.h"
 
 enum
 {
@@ -7,7 +8,6 @@ enum
     UNIT_PLAYER = 0,
     UNIT_MONSTER = 1,
 };
-struct D2SeedStrc;
 struct D2GameStrc;
 struct Record_1400C5F30;
 struct UNIT;
@@ -15,10 +15,6 @@ struct D2GameStrc
 {
     char _unk0x00[0x106];
     unsigned char gameVersion;          // 0x106
-};
-struct D2SeedStrc
-{
-    char _unk0x00[0x10];
 };
 struct Record_1400C5F30
 {

@@ -1,14 +1,10 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2R/ItemData.h"
 
-struct ItemData;
 struct UNIT;
-struct ItemData
-{
-    char _unk0x00[0xA4];
-    unsigned char nA4;                      // 0xA4
-};
 
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 ItemData* UnitGetItemData(UNIT*);   // 0x00000001409F4C50
 // iblis: differs the class name of a placeholder constructor is not the function's name
 void* AdvancedStashGetItem(void*, int);   // 0x0000000140C6BA90
@@ -19,7 +15,7 @@ bool sub_0000000140C6BFE0(UNIT*);   // 0x0000000140C6BFE0
 // 0x0000000140C6BF30
 void* sub_0000000140C6BF30(UNIT* pArg1, int nArg2)
 {
-    if (!StatsGetState(pArg1, 209))
+    if (!StatsGetState_1409D1C80(pArg1, 209))
         return nullptr;
     UNIT* pLocal1 = (UNIT*)AdvancedStashGetItem(pArg1, nArg2);
     if (!pLocal1)

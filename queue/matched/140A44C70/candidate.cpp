@@ -1,12 +1,8 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2R/ItemData.h"
 
 struct UNIT;
-struct ItemData
-{
-    char _unk0x00[0xD8];
-    void* pD8;                              // 0xD8
-};
 
 ItemData* UnitGetItemData(UNIT*);   // 0x00000001409F4C50
 

@@ -1,11 +1,5 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
-#include "D2Assert.h"
-
-// The report alone: the condition is tested by the statement around it.
-#define D2_ASSERT_FAIL(text) \
-    ((void)(([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
+#include "D2HaltAssert.h"
 
 struct Object_140A2A9E0_1;
 struct Object_140B6F980;
@@ -90,8 +84,6 @@ struct Object_140B76F60_10
     void* _unk0x28[1];
 };
 
-void sub_00000001409A7A00();   // 0x00000001409A7A00
-void sub_00000001409AC000();   // 0x00000001409AC000
 void* sub_0000000140A2E750();   // 0x0000000140A2E750
 void* sub_0000000140B6F830(unsigned char, void*, int, int, void*);   // 0x0000000140B6F830
 void sub_0000000140B6F980(Object_140B6F980*, int);   // 0x0000000140B6F980
@@ -101,7 +93,6 @@ void sub_0000000140B79C80(void*, void*);   // 0x0000000140B79C80
 void* sub_0000000140B79D60(void*);   // 0x0000000140B79D60
 void sub_0000000140B815D0(void*, int, int, void*, int);   // 0x0000000140B815D0
 void* sub_0000000140B818B0(void*, int, int);   // 0x0000000140B818B0
-extern "C" void exit(int);
 
 // 0x0000000140B76F60
 void sub_0000000140B76F60(unsigned char nArg1, int nArg2, int nArg3, Object_140B76F60_2* pArg4, Object_140B76F60_4* pArg5, Object_140B76F60* pArg6, int nArg7, int nArg8)
@@ -109,15 +100,9 @@ void sub_0000000140B76F60(unsigned char nArg1, int nArg2, int nArg3, Object_140B
     Object_140B76F60_1* pLocal1 = (Object_140B76F60_1*)pArg6->p158;
     int nLocal2 = pLocal1->n1C;
     Object_140B76F60_3* pLocal3 = (Object_140B76F60_3*)pArg4->p00;
-    void* pLocal4 = pLocal3->p90;
-    if (!pLocal4)
-    {
-        sub_00000001409A7A00();
+    void* ptDrlgTiles = pLocal3->p90;
 #line 409 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\TileSub.cpp"
-        D2_ASSERT_FAIL("ptDrlgTiles");
-        sub_00000001409AC000();
-        exit(-1);
-    }
+    D2_HALT_ASSERT(ptDrlgTiles);
     int nLocal5 = pArg5->n00 + nArg7;
     int nLocal6 = pArg5->n04;
     int nLocal7 = 0;
@@ -136,7 +121,7 @@ void sub_0000000140B76F60(unsigned char nArg1, int nArg2, int nArg3, Object_140B
             }
         }
     }
-    sub_0000000140B6F980((Object_140B6F980*)pLocal4, nLocal7);
+    sub_0000000140B6F980((Object_140B6F980*)ptDrlgTiles, nLocal7);
     nLocal8 = 0;
     for (; nLocal8 < pArg5->n0C; ++nLocal8)
     {
@@ -154,14 +139,8 @@ void sub_0000000140B76F60(unsigned char nArg1, int nArg2, int nArg3, Object_140B
             {
                 void* pLocal15 = sub_0000000140B818B0(&((Object_140B76F60_6*)(&pArg6->a200[nLocal14]))->n00, nLocal9 + nLocal5, nLocal8 + nLocal6);
                 void* pLocal16 = pLocal15;
-                if ((!((long long)pLocal16 & 2)) == false)
-                {
-                    sub_00000001409A7A00();
 #line 441 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\TileSub.cpp"
-                    D2_ASSERT_FAIL("!(wall & TILE_FLOOR_MASK)");
-                    sub_00000001409AC000();
-                    exit(-1);
-                }
+                D2_HALT_ASSERT_TEXT(!((long long)pLocal16 & 2), "!(wall & TILE_FLOOR_MASK)");
                 if ((long long)pLocal16 & 1 && pArg4->a28[nLocal14])
                 {
                     sub_0000000140B815D0((void*)pArg4->a28[nLocal14], nArg2 + nLocal9, nArg3 + nLocal8, pLocal16, 3);

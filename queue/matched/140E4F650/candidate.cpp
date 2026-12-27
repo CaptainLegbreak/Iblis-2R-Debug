@@ -1,5 +1,6 @@
 // Fires missiles from one place in a ring, every nSkip-th of 64 directions, on curving ways.
 #include <cstring>
+#include "D2R/Seed.h"
 
 struct MissileParams;
 struct Object_14057F5D0;
@@ -30,12 +31,6 @@ struct D2MissileStrc
     int n70;                                // 0x70
     int n74;                                // 0x74
     char _unk0x78[0x28];
-};
-struct D2SeedStrc
-{
-    unsigned int dwLow;                     // 0x00
-    unsigned int dwHigh;                    // 0x04
-    int n08;                                // 0x08
 };
 
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10

@@ -2,6 +2,7 @@
 #include "D2Assert.h"
 #include "intrin.h"
 #include <xmmintrin.h>
+#include "D2R/Drlg.h"
 
 #define D2_CAPTURES(...) __VA_ARGS__
 // A check whose report gets members of the objects it speaks of, or values worked out from them.
@@ -30,12 +31,9 @@ struct Object_141199A50;
 struct Object_1413A2C70;
 struct Object_1413AE6E0;
 struct Object_141420420;
-struct ROOM;
-struct UNIT;
 struct Object_14114F520;
 struct Object_14114F520_1;
 struct Object_14114F520_2;
-struct Object_14114F520_3;
 struct Object_14114F520_4;
 struct Object_14114F520_5;
 struct Object_14114F520_6;
@@ -67,11 +65,6 @@ struct Object_14114F520_2
 {
     char _unk0x00[0x24];
     int n24;                            // 0x24
-};
-struct Object_14114F520_3
-{
-    char _unk0x00[0x18];
-    void* p18;                          // 0x18
 };
 struct Object_14114F520_4
 {
@@ -228,7 +221,7 @@ void sub_000000014114F520(Object_14114F520_6* pArg1, void* pArg2, int nArg3, voi
     {
         return;
     }
-    Object_14114F520_3* pLocal5 = (Object_14114F520_3*)UnitGetRoom((UNIT*)pArg5);
+    ROOM* pLocal5 = (ROOM*)UnitGetRoom((UNIT*)pArg5);
     void* pLocal6 = pLocal5 ? pLocal5->p18 : 0;
     void* pLocal7 = sub_0000000141420420((Object_141420420*)pArg5);
     float fLocal8 = sub_0000000141420AE0(pArg5);

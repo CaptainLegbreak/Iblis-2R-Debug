@@ -1,12 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstdlib>
-#include "D2Assert.h"
-
-// The report alone: the condition is tested by the statement around it.
-#define D2_ASSERT_FAIL(text) \
-    ((void)(([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
+#include "D2HaltAssert.h"
 
 struct D2PresetRegionStrc;
 struct Object_140B42410_1;
@@ -33,8 +27,6 @@ void* bcMax(void*, void*);   // 0x00000001404AA3B0
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140618580(void*, void*);   // 0x0000000140618580
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_00000001409A7A00();   // 0x00000001409A7A00
-void sub_00000001409AC000();   // 0x00000001409AC000
 
 // 0x0000000140B42410
 void sub_0000000140B42410(D2PresetRegionStrc* pArg1, int nArg2)
@@ -52,13 +44,7 @@ void sub_0000000140B42410(D2PresetRegionStrc* pArg1, int nArg2)
         pLocal2->n08 = nLocal5 - nLocal3 + 1;
         pLocal2->n0C = nLocal6 - nLocal4 + 1;
         pArg1->p68[nLocal1] = pArg1->p68[nLocal1] / 4 - 1;
-        if ((pArg1->p68[nLocal1] >= 1 && pArg1->p68[nLocal1] <= 6 ? 1 : 0) == 0)
-        {
-            sub_00000001409A7A00();
 #line 1971 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
-            D2_ASSERT_FAIL("ptRegion->pnPopGroup[ii] >= 1 && ptRegion->pnPopGroup[ii] <= 6");
-            sub_00000001409AC000();
-            exit(-1);
-        }
+        D2_HALT_ASSERT_TEXT(pArg1->p68[nLocal1] >= 1 && pArg1->p68[nLocal1] <= 6, "ptRegion->pnPopGroup[ii] >= 1 && ptRegion->pnPopGroup[ii] <= 6");
     }
 }

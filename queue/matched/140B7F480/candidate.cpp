@@ -1,27 +1,14 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+#include "D2R/Drlg.h"
 
-struct Object_140B6F4B0;
 struct Object_140B75830;
 struct Object_140B81950;
 struct Object_140B82960;
-struct D2DrlgLevelStrc;
 struct Object_140B7F480_1;
 struct Object_140B7F480_2;
 struct Object_140B7F480_3;
 struct Object_140B7F480_5;
 struct Object_140B7F480_6;
-struct D2DrlgLevelStrc
-{
-    char _unk0x00[0x48];
-    void* p48;                          // 0x48
-    char _unk0x50[0x8];
-    int n58;                            // 0x58
-    char _unk0x5C[0x14];
-    int n70;                            // 0x70
-    int n74;                            // 0x74
-    char _unk0x78[0x20];
-    void* p98;                          // 0x98
-};
 struct Object_140B7F480_1
 {
     char _unk0x00[0x1E0];
@@ -66,31 +53,32 @@ struct Object_140B7F480_6
 
 unsigned char sub_00000001409A5C40(unsigned char, int);   // 0x00000001409A5C40
 void* sub_00000001409AF830(unsigned char, int);   // 0x00000001409AF830
-void sub_0000000140B6F4B0(Object_140B6F4B0*);   // 0x0000000140B6F4B0
+void sub_0000000140B6F4B0(DRLG_ROOM*);   // 0x0000000140B6F4B0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140B75830(unsigned char, Object_140B75830*);   // 0x0000000140B75830
 void sub_0000000140B815D0(void*, int, int, void*, int);   // 0x0000000140B815D0
 void* sub_0000000140B818B0(void*, int, int);   // 0x0000000140B818B0
 void sub_0000000140B81950(Object_140B81950*, void*, int);   // 0x0000000140B81950
 void sub_0000000140B82960(Object_140B82960*, int, int);   // 0x0000000140B82960
-void sub_0000000140B8DBC0(void*, D2DrlgLevelStrc*);   // 0x0000000140B8DBC0
+void sub_0000000140B8DBC0(void*, DRLG_ROOM*);   // 0x0000000140B8DBC0
 // iblis: differs the types here are placeholders, and the code is the same
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x0000000140B7F480
-void sub_0000000140B7F480(unsigned char nArg1, D2DrlgLevelStrc* pArg2)
+void sub_0000000140B7F480(unsigned char nArg1, DRLG_ROOM* pArg2)
 {
-    Object_140B7F480_1* pLocal1 = (Object_140B7F480_1*)pArg2->p98;
+    Object_140B7F480_1* pLocal1 = (Object_140B7F480_1*)pArg2->ptDrlgLevel;
     int nLocal2 = pLocal1->n1F8;
     unsigned char nLocal3 = sub_00000001409A5C40(nArg1, nLocal2);
     Object_140B7F480_6* pLocal4 = (Object_140B7F480_6*)pArg2->p48;
     Object_140B7F480_2* pLocal5 = (Object_140B7F480_2*)pLocal4;
     Object_140B7F480_5* pLocal6 = (Object_140B7F480_5*)sub_00000001409AF830(nArg1, nLocal2);
-    int nLocal7 = pArg2->n70 + 1;
-    int nLocal8 = pArg2->n74 + 1;
+    int nLocal7 = pArg2->tCoords.nSizeTileX + 1;
+    int nLocal8 = pArg2->tCoords.nSizeTileY + 1;
     int nLocal9 = 0;
     int nLocal10 = 0;
-    int nLocal11 = (unsigned int)(pArg2->n58 & 0x30000) >> 16;
-    int nLocal12 = (unsigned int)(pArg2->n58 & 0xF000) >> 12;
+    int nLocal11 = (unsigned int)(pArg2->dwFlags & 0x30000) >> 16;
+    int nLocal12 = (unsigned int)(pArg2->dwFlags & 0xF000) >> 12;
     int nLocal13 = 0;
     sub_0000000140B82960((Object_140B82960*)(&pLocal5->n00), nLocal7, nLocal8);
     sub_0000000140B82960((Object_140B82960*)(&pLocal5->n28), nLocal7, nLocal8);
@@ -106,9 +94,9 @@ void sub_0000000140B7F480(unsigned char nArg1, D2DrlgLevelStrc* pArg2)
     }
     if (!nLocal3)
     {
-        sub_0000000140B8DBC0(pLocal1, (D2DrlgLevelStrc*)pArg2);
+        sub_0000000140B8DBC0(pLocal1, (DRLG_ROOM*)pArg2);
     }
-    sub_0000000140B6F4B0((Object_140B6F4B0*)pArg2);
+    sub_0000000140B6F4B0((DRLG_ROOM*)pArg2);
     Object_140B7F480_3 tLocal14;
     memset(&tLocal14, 0, 104);
     tLocal14.p00 = pArg2;

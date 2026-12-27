@@ -1,17 +1,10 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+#include "D2R/Drlg.h"
 
-struct D2DrlgLevelStrc;
 struct Object_140B8E1B0_1;
 struct Object_140B8E1B0_2;
 struct Object_140B8E1B0_3;
 struct Object_140B8E1B0_4;
-struct D2DrlgLevelStrc
-{
-    char _unk0x00[0x48];
-    void* p48;                          // 0x48
-    char _unk0x50[0x18];
-    unsigned char n68;                  // 0x68
-};
 struct Object_140B8E1B0_1
 {
     char _unk0x00[0x8];
@@ -42,11 +35,11 @@ void sub_0000000140B8DE00(void*, void**, int, int);   // 0x0000000140B8DE00
 extern unsigned char g_0000000145D01010[];   // 0x0000000145D01010
 
 // 0x0000000140B8E1B0
-void sub_0000000140B8E1B0(D2DrlgLevelStrc* pArg1)
+void sub_0000000140B8E1B0(DRLG_ROOM* pArg1)
 {
     void* pLocal1 = pArg1->p48;
     Object_140B8E1B0_2* pLocal2 = (Object_140B8E1B0_2*)pLocal1;
-    Object_140B8E1B0_1* pLocal3 = (Object_140B8E1B0_1*)(&pArg1->n68);
+    Object_140B8E1B0_1* pLocal3 = (Object_140B8E1B0_1*)(&pArg1->tCoords);
     int nLocal4 = 1;
     for (; nLocal4 <= pLocal3->n08 + 1; ++nLocal4)
     {

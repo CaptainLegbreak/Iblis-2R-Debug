@@ -1,7 +1,7 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2R/Drlg.h"
 
 struct Object_14090AF00;
-struct ROOM;
 struct Object_14090AF00
 {
     char _unk0x00[0x8];
@@ -11,11 +11,6 @@ struct Object_14090AF00
     unsigned char n20;                      // 0x20
     char _unk0x21[0x4F];
     void* p70;                              // 0x70
-};
-struct ROOM
-{
-    char _unk0x00[0xB8];
-    ROOM* pB8;                          // 0xB8
 };
 
 void sub_000000014090E3E0(ROOM*);   // 0x000000014090E3E0

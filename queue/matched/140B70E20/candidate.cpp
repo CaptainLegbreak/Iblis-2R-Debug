@@ -1,12 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstdlib>
-#include "D2Assert.h"
-
-// The report alone: the condition is tested by the statement around it.
-#define D2_ASSERT_FAIL(text) \
-    ((void)(([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
+#include "D2HaltAssert.h"
 
 struct Object_140B70E20;
 struct Object_140B70E20
@@ -17,10 +11,10 @@ struct Object_140B70E20
     void* p20;                              // 0x20
 };
 
-void sub_00000001409A7A00();   // 0x00000001409A7A00
-void sub_00000001409AC000();   // 0x00000001409AC000
 void sub_0000000140B70B00(unsigned char, void*, void*, void*, int, int, int);   // 0x0000000140B70B00
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000143EAE470(void*);   // 0x0000000143EAE470
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140B70E20
 void sub_0000000140B70E20(unsigned char nArg1, void* pArg2, Object_140B70E20* pArg3, long long nArg4, int nArg5, int nArg6, int nArg7)
@@ -30,14 +24,8 @@ void sub_0000000140B70E20(unsigned char nArg1, void* pArg2, Object_140B70E20* pA
     if (nArg5 != 13)
     {
         int nLocal1 = (int)(((unsigned long long)(nArg4 & 0xC0000) >> 18) + 1);
-        if ((nLocal1 < 8 ? 1 : 0) == 0)
-        {
-            sub_00000001409A7A00();
 #line 381 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
-            D2_ASSERT_FAIL("nLayer < 8");
-            sub_00000001409AC000();
-            exit(-1);
-        }
+        D2_HALT_ASSERT_TEXT(nLocal1 < 8, "nLayer < 8");
         pArg3->n18 |= nLocal1 << 14;
     }
     if (nArg5 == 14)

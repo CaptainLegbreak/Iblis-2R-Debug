@@ -1,5 +1,6 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2R/Drlg.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -23,13 +24,10 @@ struct Object_1413AF4D0_1;
 struct Object_141440DF0;
 struct Object_142E8A970;
 struct Object_142FC49E0;
-struct ROOM;
-struct UNIT;
 struct Object_1411436D0;
 struct Object_1411436D0_1;
 struct Object_1411436D0_2;
 struct Object_1411436D0_3;
-struct Object_1411436D0_4;
 struct Object_1411436D0_5;
 struct Object_1411436D0_6;
 struct Object_1411436D0_7;
@@ -83,12 +81,6 @@ struct Object_1411436D0_2
 struct Object_1411436D0_3
 {
     void* _unk0x00[2];
-};
-struct Object_1411436D0_4
-{
-    char _unk0x00[0x90];
-    int n90;                            // 0x90
-    int n94;                            // 0x94
 };
 struct Object_1411436D0_5
 {
@@ -370,12 +362,12 @@ void* UnitTranslationLayer::ProcessUnitCreation(void* pArg1, void* pArg2, Object
         void* pLocal8 = sub_000000014067B010(&tLocal6);
         int nLocal9 = UnitGetIdEx((UNIT*)pArg3->p10, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Prism\\src\\Translation\\unit_translation.cpp", 0x7D3);
         sub_00000001413AF360(pLocal8, nLocal9);
-        Object_1411436D0_4* pLocal10 = (Object_1411436D0_4*)UnitGetRoom((UNIT*)pArg3->p10);
+        ROOM* pLocal10 = (ROOM*)UnitGetRoom((UNIT*)pArg3->p10);
         if (pLocal10)
         {
             void* pLocal11 = sub_000000014067B010(&tLocal6);
-            int nLocal12 = pLocal10->n94;
-            int nLocal13 = pLocal10->n90;
+            int nLocal12 = pLocal10->tCoords.nBackCornerTileY;
+            int nLocal13 = pLocal10->tCoords.nBackCornerTileX;
             sub_00000001413AF4D0((Object_1413AF4D0_1*)pLocal11, nLocal13, nLocal12);
         }
     }

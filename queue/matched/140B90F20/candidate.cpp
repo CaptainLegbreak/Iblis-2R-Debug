@@ -1,5 +1,6 @@
 // iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+#include "D2R/Drlg.h"
 
 struct Object_1406BFA90;
 struct Object_14090BA80;
@@ -7,7 +8,6 @@ struct Object_140B90F20;
 struct Object_140B90F20_1;
 struct Object_140B90F20_2;
 struct Object_140B90F20_3;
-struct ROOM;
 struct Object_140B90F20
 {
     void* _unk0x00[5];
@@ -23,11 +23,6 @@ struct Object_140B90F20_2
 struct Object_140B90F20_3
 {
     void* _unk0x00[3];
-};
-struct ROOM
-{
-    char _unk0x00[0x18];
-    void* p18;                          // 0x18
 };
 
 struct Object_1406BFDA0

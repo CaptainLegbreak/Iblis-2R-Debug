@@ -1,24 +1,19 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2R/Drlg.h"
 
 struct Object_1409A6030;
-struct Object_1409A6030_1;
 struct Object_1409A6030_2;
 struct Object_1409A6030_2
 {
     char _unk0x00[0x48];
     Object_1409A6030_2* p48;                // 0x48
 };
-struct Object_1409A6030_1
-{
-    char _unk0x00[0x1B8];
-    Object_1409A6030_1* p1B8;               // 0x1B8
-};
 struct Object_1409A6030
 {
     char _unk0x00[0x118];
     Object_1409A6030_2* p118;               // 0x118
     char _unk0x120[0x768];
-    Object_1409A6030_1* p888;               // 0x888
+    DRLG_LEVEL* p888;               // 0x888
 };
 
 extern char g_0000000149E90D50[];   // 0x0000000149E90D50
@@ -36,12 +31,12 @@ void sub_00000001409A6030(unsigned char nArg1, Object_1409A6030* pArg2)
     Object_1409A6030* pLocal1 = pArg2;
     if (pLocal1->p888)
     {
-        Object_1409A6030_1* pLocal2 = pLocal1->p888;
-        Object_1409A6030_1* pLocal3 = nullptr;
+        DRLG_LEVEL* pLocal2 = pLocal1->p888;
+        DRLG_LEVEL* pLocal3 = nullptr;
         while (pLocal2)
         {
             pLocal3 = pLocal2;
-            pLocal2 = pLocal2->p1B8;
+            pLocal2 = pLocal2->ptNext;
             sub_00000001409A7D30(nArg1, pLocal3, 0);
             sub_00000001409ABF20(g_0000000149E90E90, pLocal3);
         }

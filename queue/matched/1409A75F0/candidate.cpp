@@ -1,7 +1,7 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2R/Drlg.h"
 
 struct Object_1409A75F0;
-struct Object_1409A75F0_1;
 struct Object_1409A75F0_2;
 struct Object_1409A75F0_2
 {
@@ -9,11 +9,6 @@ struct Object_1409A75F0_2
     int an48[1];                            // 0x48
     char _unk0x4C[0x1C];
     int an68[1];                            // 0x68
-};
-struct Object_1409A75F0_1
-{
-    char _unk0x00[0x118];
-    Object_1409A75F0* p118;                 // 0x118
 };
 struct Object_1409A75F0
 {
@@ -30,9 +25,9 @@ void* sub_00000001409A9C50(void*);   // 0x00000001409A9C50
 void* sub_00000001409AF830(unsigned char, int);   // 0x00000001409AF830
 
 // 0x00000001409A75F0
-void* sub_00000001409A75F0(unsigned char nArg1, Object_1409A75F0_1* pArg2, int nArg3)
+void* sub_00000001409A75F0(unsigned char nArg1, DRLG* pArg2, int nArg3)
 {
-    Object_1409A75F0* pLocal1 = pArg2->p118;
+    Object_1409A75F0* pLocal1 = (*(Object_1409A75F0 **)&pArg2->p118);
     while (pLocal1)
     {
         if (pLocal1->n00 == nArg3)
@@ -49,7 +44,7 @@ void* sub_00000001409A75F0(unsigned char nArg1, Object_1409A75F0_1* pArg2, int n
         pLocal1->an04[nLocal4] = pLocal2->an48[nLocal4];
         pLocal1->an24[nLocal4] = pLocal2->an68[nLocal4];
     }
-    pLocal1->p48 = pArg2->p118;
-    pArg2->p118 = pLocal1;
+    pLocal1->p48 = (*(Object_1409A75F0 **)&pArg2->p118);
+    (*(Object_1409A75F0 **)&pArg2->p118) = pLocal1;
     return pLocal1;
 }

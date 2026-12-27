@@ -12,5 +12,20 @@
   "0x00000001409F4D40",
   "0x0000000140A077F0"
  ],
- "verified": "2026-12-24 22:27:26"
+ "verified": "2026-12-24 22:27:26",
+ "imports": {},
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2d-q7x4",
+   "verified": "2026-12-27 08:39:43",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x00000001409F4D40",
+    "0x0000000140A077F0"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

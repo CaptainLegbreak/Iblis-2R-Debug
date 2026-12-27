@@ -1,5 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2R/Drlg.h"
 
 enum
 {
@@ -7,11 +8,9 @@ enum
 };
 struct D2DrlgActStrc;
 struct D2Record14005F300Strc;
-struct ROOM;
 struct Object_14036A0A0_1;
 struct Object_14036A0A0_2;
 struct Object_14090C8E0;
-struct UNIT;
 struct Object_14036A0A0_2
 {
     char _unk0x00[0x1F8];
@@ -26,11 +25,6 @@ struct Object_14036A0A0_1
     int n6C;                                // 0x6C
     char _unk0x70[0x28];
     Object_14036A0A0_2* p98;                // 0x98
-};
-struct ROOM
-{
-    char _unk0x00[0x18];
-    Object_14036A0A0_1* p18;                // 0x18
 };
 struct UNIT
 {
@@ -72,7 +66,7 @@ void sub_000000014036A0A0(UNIT* ptLocalPortal)
     ROOM* destRoom = (ROOM*)sub_000000014090BC00(gpGlobal_007A0634, nLocal1, nLocal2);
 #line 3084 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp"
     D2_ASSERT(destRoom);
-    Object_14036A0A0_1* drlgDestRoom = destRoom->p18;
+    Object_14036A0A0_1* drlgDestRoom = (*(Object_14036A0A0_1 **)&destRoom->p18);
 #line 3086 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp"
     D2_ASSERT(drlgDestRoom);
     for (int nLocal6 = 0; (unsigned long long)(long long)nLocal6 < (unsigned long long)sub_000000014039A110(&drlgDestRoom->n10); ++nLocal6)

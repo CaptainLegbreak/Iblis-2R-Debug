@@ -1,12 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstdlib>
-#include "D2Assert.h"
-
-// The report alone: the condition is tested by the statement around it.
-#define D2_ASSERT_FAIL(text) \
-    ((void)(([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
+#include "D2HaltAssert.h"
 
 struct Object_140B4E950;
 struct Object_140B4E950_1;
@@ -27,22 +21,15 @@ struct Object_140B4E950
     int n34;                                // 0x34
 };
 
-void sub_00000001409A7A00();   // 0x00000001409A7A00
-void sub_00000001409AC000();   // 0x00000001409AC000
 void sFillLocation(void*, int, int, int);   // 0x0000000140B4E400
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140B818B0(void*, int, int);   // 0x0000000140B818B0
 
 // 0x0000000140B4E950
 void sub_0000000140B4E950(Object_140B4E950* pArg1)
 {
-    if (pArg1->n30 == 0)
-    {
-        sub_00000001409A7A00();
 #line 193 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgLogic.cpp"
-        D2_ASSERT_FAIL("ptRoomInfo->nIdCurr");
-        sub_00000001409AC000();
-        exit(-1);
-    }
+    D2_HALT_ASSERT_TEXT(pArg1->n30, "ptRoomInfo->nIdCurr");
     int nLocal1 = pArg1->p00->n70;
     int nLocal2 = pArg1->p00->n74;
     for (int nLocal3 = 0; nLocal3 <= nLocal2; ++nLocal3)

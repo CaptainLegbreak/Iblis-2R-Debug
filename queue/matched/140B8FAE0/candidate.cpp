@@ -1,17 +1,10 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
-#include "D2Assert.h"
-
-// The report alone: the condition is tested by the statement around it.
-#define D2_ASSERT_FAIL(text) \
-    ((void)(([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
+#include "D2HaltAssert.h"
+#include "D2R/Drlg.h"
 
 struct Object_140A2B8F0;
 struct Object_140B900F0;
 struct Object_140B903C0;
-struct Object_140B903C0_2;
-struct Object_140B8FAE0;
 struct Object_140B8FAE0_1;
 struct Object_140B8FAE0_2;
 struct Object_140B8FAE0_3;
@@ -23,15 +16,6 @@ struct Object_140B8FAE0_8;
 struct Object_140B8FAE0_9;
 struct Object_140B8FAE0_10;
 struct Object_140B8FAE0_11;
-struct Object_140B8FAE0
-{
-    int n00;                            // 0x00
-    char _unk0x04[0x14];
-    void* p18;                          // 0x18
-    char _unk0x20[0x4];
-    int n24;                            // 0x24
-    int n28;                            // 0x28
-};
 struct alignas(8) Object_140B8FAE0_1
 {
     int n00;                            // 0x00
@@ -119,46 +103,32 @@ struct Object_140B8FAE0_11
 };
 
 int sub_000000014041DF40(int);   // 0x000000014041DF40
-void sub_00000001409A7A00();   // 0x00000001409A7A00
-void sub_00000001409AC000();   // 0x00000001409AC000
 int sub_0000000140A2B8F0(Object_140A2B8F0*, int, int);   // 0x0000000140A2B8F0
 int sub_0000000140B07A50(int, int, int, int);   // 0x0000000140B07A50
 void* sub_0000000140B80520(unsigned char);   // 0x0000000140B80520
 void* sub_0000000140B900F0(Object_140B900F0*);   // 0x0000000140B900F0
 int sub_0000000140B901B0(int, int, int, int);   // 0x0000000140B901B0
 void* sub_0000000140B90290(unsigned char, unsigned char);   // 0x0000000140B90290
-void* sub_0000000140B904D0(Object_140B900F0*, int, Object_140B903C0_2*, Object_140B903C0*);   // 0x0000000140B904D0
+void* sub_0000000140B904D0(Object_140B900F0*, int, DRLG_LEVEL*, Object_140B903C0*);   // 0x0000000140B904D0
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 extern "C" void* memset(void*, int, unsigned long long);
-extern "C" void exit(int);
 
 // 0x0000000140B8FAE0
-int sub_0000000140B8FAE0(Object_140B8FAE0* pArg1, int nArg2)
+int sub_0000000140B8FAE0(DRLG_LEVEL* ptDrlgLevel, int nArg2)
 {
-    if (!pArg1)
-    {
-        sub_00000001409A7A00();
 #line 276 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPath.cpp"
-        D2_ASSERT_FAIL("ptDrlgLevel");
-        sub_00000001409AC000();
-        exit(-1);
-    }
-    if ((pArg1->n00 == 3) == false)
-    {
-        sub_00000001409A7A00();
+    D2_HALT_ASSERT(ptDrlgLevel);
 #line 277 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPath.cpp"
-        D2_ASSERT_FAIL("ptDrlgLevel->eDrlgType == DRLG_TYPE_OUTDOOR");
-        sub_00000001409AC000();
-        exit(-1);
-    }
-    Object_140B8FAE0_2* pLocal1 = (Object_140B8FAE0_2*)pArg1->p18;
+    D2_HALT_ASSERT_TEXT(ptDrlgLevel->eDrlgType == 3, "ptDrlgLevel->eDrlgType == DRLG_TYPE_OUTDOOR");
+    Object_140B8FAE0_2* pLocal1 = (Object_140B8FAE0_2*)ptDrlgLevel->p18;
     Object_140B8FAE0_1 tLocal2;
     memset(&tLocal2.n58, 0, 24);
     memset(&tLocal2.n40, 0, 24);
-    tLocal2.n58 = (pLocal1->a180[nArg2].n00 - pArg1->n24) / 8;
-    tLocal2.n5C = (pLocal1->a180[nArg2].n04 - pArg1->n28) / 8;
-    tLocal2.n40 = (pLocal1->a210[nArg2].n00 - pArg1->n24) / 8;
-    tLocal2.n44 = (pLocal1->a210[nArg2].n04 - pArg1->n28) / 8;
+    tLocal2.n58 = (pLocal1->a180[nArg2].n00 - ptDrlgLevel->tCoords.nBackCornerTileX) / 8;
+    tLocal2.n5C = (pLocal1->a180[nArg2].n04 - ptDrlgLevel->tCoords.nBackCornerTileY) / 8;
+    tLocal2.n40 = (pLocal1->a210[nArg2].n00 - ptDrlgLevel->tCoords.nBackCornerTileX) / 8;
+    tLocal2.n44 = (pLocal1->a210[nArg2].n04 - ptDrlgLevel->tCoords.nBackCornerTileY) / 8;
     int nLocal3 = tLocal2.n58;
     int nLocal4 = tLocal2.n5C;
     int nLocal5 = tLocal2.n40;
@@ -176,22 +146,10 @@ int sub_0000000140B8FAE0(Object_140B8FAE0* pArg1, int nArg2)
     }
     void* pLocal8 = &pLocal1->nA8;
     unsigned char nLocal9 = (unsigned char)(sub_0000000140B07A50(nLocal3, nLocal4, nLocal5, nLocal6) / 2);
-    if (!sub_0000000140A2B8F0((Object_140A2B8F0*)pLocal8, nLocal3, nLocal4))
-    {
-        sub_00000001409A7A00();
 #line 328 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPath.cpp"
-        D2_ASSERT_FAIL("DrlgCoordsTestInclude(ptCoordsRoom, nSrceX, nSrceY)");
-        sub_00000001409AC000();
-        exit(-1);
-    }
-    if (!sub_0000000140A2B8F0((Object_140A2B8F0*)pLocal8, nLocal5, nLocal6))
-    {
-        sub_00000001409A7A00();
+    D2_HALT_ASSERT_TEXT(sub_0000000140A2B8F0((Object_140A2B8F0*)pLocal8, nLocal3, nLocal4), "DrlgCoordsTestInclude(ptCoordsRoom, nSrceX, nSrceY)");
 #line 329 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPath.cpp"
-        D2_ASSERT_FAIL("DrlgCoordsTestInclude(ptCoordsRoom, nDestX, nDestY)");
-        sub_00000001409AC000();
-        exit(-1);
-    }
+    D2_HALT_ASSERT_TEXT(sub_0000000140A2B8F0((Object_140A2B8F0*)pLocal8, nLocal5, nLocal6), "DrlgCoordsTestInclude(ptCoordsRoom, nDestX, nDestY)");
     tLocal2.n08 = 0;
     tLocal2.n04 = sub_0000000140B901B0(nLocal3, nLocal4, nLocal5, nLocal6);
     tLocal2.n00 = tLocal2.n04;
@@ -210,7 +168,7 @@ int sub_0000000140B8FAE0(Object_140B8FAE0* pArg1, int nArg2)
     do
     {
         memcpy(tLocal2.p78, &tLocal2, 56);
-        pLocal12 = (Object_140B8FAE0_11*)sub_0000000140B904D0((Object_140B900F0*)(&tLocal2.p78), nLocal10, (Object_140B903C0_2*)pArg1, (Object_140B903C0*)(&tLocal2.n40));
+        pLocal12 = (Object_140B8FAE0_11*)sub_0000000140B904D0((Object_140B900F0*)(&tLocal2.p78), nLocal10, (DRLG_LEVEL*)ptDrlgLevel, (Object_140B903C0*)(&tLocal2.n40));
         nLocal10 += 5;
         if (tLocal2.nC560 >= 900)
         {

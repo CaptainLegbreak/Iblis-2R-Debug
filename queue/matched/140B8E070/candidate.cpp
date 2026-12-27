@@ -1,20 +1,13 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+#include "D2R/Drlg.h"
 
 struct Object_140B82250;
 struct Object_140B82250_2;
-struct D2DrlgLevelStrc;
 struct Object_140B8E070_1;
 struct Object_140B8E070_2;
 struct Object_140B8E070_3;
 struct Object_140B8E070_4;
 struct Object_140B8E070_5;
-struct D2DrlgLevelStrc
-{
-    char _unk0x00[0x48];
-    void* p48;                          // 0x48
-    char _unk0x50[0x18];
-    unsigned char n68;                  // 0x68
-};
 struct Object_140B8E070_1
 {
     char _unk0x00[0x18];
@@ -48,13 +41,13 @@ void sub_0000000140B82250(void*, Object_140B82250*, Object_140B82250_2*, void*, 
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x0000000140B8E070
-void sub_0000000140B8E070(Object_140B8E070_1* pArg1, D2DrlgLevelStrc* pArg2)
+void sub_0000000140B8E070(Object_140B8E070_1* pArg1, DRLG_ROOM* pArg2)
 {
     void* pLocal1 = pArg2->p48;
     Object_140B8E070_3* pLocal2 = (Object_140B8E070_3*)pArg1->p18;
     Object_140B8E070_5* pLocal3 = (Object_140B8E070_5*)pLocal1;
     Object_140B8E070_2 tLocal4;
-    memcpy(&tLocal4, &pArg2->n68, 16);
+    memcpy(&tLocal4, &pArg2->tCoords, 16);
     --tLocal4.n00;
     --tLocal4.n04;
     tLocal4.n08 += 3;

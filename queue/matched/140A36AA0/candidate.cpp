@@ -1,15 +1,14 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2R/Drlg.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct ROOM;
 struct Object_140A36AA0;
 struct Object_140A36AA0_1;
-struct Object_140A36AA0_2;
 struct Object_140A36AA0_3;
 struct Object_140A36AA0_4;
 struct Object_140A36AA0_5;
@@ -29,14 +28,6 @@ struct Object_140A36AA0_1
 {
     int n00;                            // 0x00
     int n04;                            // 0x04
-};
-struct Object_140A36AA0_2
-{
-    char _unk0x00[0x80];
-    int n80;                            // 0x80
-    int n84;                            // 0x84
-    int n88;                            // 0x88
-    int n8C;                            // 0x8C
 };
 struct Object_140A36AA0_3
 {
@@ -102,7 +93,7 @@ void* sub_000000014090D900(void*);   // 0x000000014090D900
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 
 // 0x0000000140A36AA0
-int sub_0000000140A36AA0(Object_140A36AA0_2* pArg1, Object_140A36AA0* pArg2, Object_140A36AA0_1* pArg3, int nArg4)
+int sub_0000000140A36AA0(ROOM* pArg1, Object_140A36AA0* pArg2, Object_140A36AA0_1* pArg3, int nArg4)
 {
     int nLocal1 = pArg2->n00;
     int nLocal2 = pArg2->n04;
@@ -126,21 +117,21 @@ int sub_0000000140A36AA0(Object_140A36AA0_2* pArg1, Object_140A36AA0* pArg2, Obj
         nLocal6 = -nLocal6;
         nLocal8 = -1;
     }
-    int nLocal9 = pArg1->n80;
-    int nLocal10 = pArg1->n84;
-    int nLocal11 = pArg1->n80 + pArg1->n88;
-    int nLocal12 = pArg1->n84 + pArg1->n8C;
+    int nLocal9 = pArg1->tCoords.nBackCornerGameX;
+    int nLocal10 = pArg1->tCoords.nBackCornerGameY;
+    int nLocal11 = pArg1->tCoords.nBackCornerGameX + pArg1->tCoords.nSizeGameX;
+    int nLocal12 = pArg1->tCoords.nBackCornerGameY + pArg1->tCoords.nSizeGameY;
     if (nLocal1 < nLocal9 || nLocal1 >= nLocal11 || nLocal2 < nLocal10 || nLocal2 >= nLocal12)
     {
-        pArg1 = (Object_140A36AA0_2*)COLLISION_GetRoomBySubTileCoordinates((ROOM*)pArg1, nLocal1, nLocal2);
+        pArg1 = (ROOM*)COLLISION_GetRoomBySubTileCoordinates((ROOM*)pArg1, nLocal1, nLocal2);
         if (!pArg1)
         {
             goto L_A37C2B;
         }
-        nLocal9 = pArg1->n80;
-        nLocal10 = pArg1->n84;
-        nLocal11 = pArg1->n80 + pArg1->n88;
-        nLocal12 = pArg1->n84 + pArg1->n8C;
+        nLocal9 = pArg1->tCoords.nBackCornerGameX;
+        nLocal10 = pArg1->tCoords.nBackCornerGameY;
+        nLocal11 = pArg1->tCoords.nBackCornerGameX + pArg1->tCoords.nSizeGameX;
+        nLocal12 = pArg1->tCoords.nBackCornerGameY + pArg1->tCoords.nSizeGameY;
         if (nLocal1 < nLocal9 || nLocal1 >= nLocal11 || nLocal2 < nLocal10 || nLocal2 >= nLocal12)
         {
             goto L_A37C2B;
@@ -186,7 +177,7 @@ int sub_0000000140A36AA0(Object_140A36AA0_2* pArg1, Object_140A36AA0* pArg2, Obj
             Object_140A36AA0_5* pLocal19 = (Object_140A36AA0_5*)sub_000000014090D900(pArg1);
             int nLocal20 = pLocal19->n08;
             Object_140A36AA0_6* pLocal21 = (Object_140A36AA0_6*)((short*)((short*)pLocal19->p20 + ((nLocal2 - nLocal10) * nLocal20)) + (nLocal1 - nLocal9));
-            int nLocal22 = pArg1->n88 * nLocal8;
+            int nLocal22 = pArg1->tCoords.nSizeGameX * nLocal8;
             void* pLocal23 = (short*)pLocal21 + (nLocal6 * nLocal22);
             while (pLocal21 != pLocal23)
             {
@@ -203,15 +194,15 @@ int sub_0000000140A36AA0(Object_140A36AA0_2* pArg1, Object_140A36AA0* pArg2, Obj
             {
                 return 0;
             }
-            pArg1 = (Object_140A36AA0_2*)COLLISION_GetRoomBySubTileCoordinates((ROOM*)pArg1, nLocal1, nLocal2);
+            pArg1 = (ROOM*)COLLISION_GetRoomBySubTileCoordinates((ROOM*)pArg1, nLocal1, nLocal2);
             if (!pArg1)
             {
                 goto L_A37C2B;
             }
-            nLocal9 = pArg1->n80;
-            nLocal10 = pArg1->n84;
-            nLocal11 = pArg1->n80 + pArg1->n88;
-            nLocal12 = pArg1->n84 + pArg1->n8C;
+            nLocal9 = pArg1->tCoords.nBackCornerGameX;
+            nLocal10 = pArg1->tCoords.nBackCornerGameY;
+            nLocal11 = pArg1->tCoords.nBackCornerGameX + pArg1->tCoords.nSizeGameX;
+            nLocal12 = pArg1->tCoords.nBackCornerGameY + pArg1->tCoords.nSizeGameY;
 #line 2160 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
             D2_ASSERT_TEXT(nLocal2 >= nLocal10 && nLocal1 >= nLocal9 && nLocal2 < nLocal12 && nLocal1 < nLocal11, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
             if (nLocal1 < nLocal9 || nLocal1 >= nLocal11 || nLocal2 < nLocal10 || nLocal2 >= nLocal12)
@@ -268,15 +259,15 @@ int sub_0000000140A36AA0(Object_140A36AA0_2* pArg1, Object_140A36AA0* pArg2, Obj
                 {
                     return 0;
                 }
-                pArg1 = (Object_140A36AA0_2*)COLLISION_GetRoomBySubTileCoordinates((ROOM*)pArg1, nLocal1, nLocal2);
+                pArg1 = (ROOM*)COLLISION_GetRoomBySubTileCoordinates((ROOM*)pArg1, nLocal1, nLocal2);
                 if (!pArg1)
                 {
                     goto L_A37C2B;
                 }
-                nLocal9 = pArg1->n80;
-                nLocal10 = pArg1->n84;
-                nLocal11 = pArg1->n80 + pArg1->n88;
-                nLocal12 = pArg1->n84 + pArg1->n8C;
+                nLocal9 = pArg1->tCoords.nBackCornerGameX;
+                nLocal10 = pArg1->tCoords.nBackCornerGameY;
+                nLocal11 = pArg1->tCoords.nBackCornerGameX + pArg1->tCoords.nSizeGameX;
+                nLocal12 = pArg1->tCoords.nBackCornerGameY + pArg1->tCoords.nSizeGameY;
 #line 2221 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
                 D2_ASSERT_TEXT(nLocal2 >= nLocal10 && nLocal1 >= nLocal9 && nLocal2 < nLocal12 && nLocal1 < nLocal11, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
                 if (nLocal1 < nLocal9 || nLocal1 >= nLocal11 || nLocal2 < nLocal10 || nLocal2 >= nLocal12)
@@ -323,7 +314,7 @@ int sub_0000000140A36AA0(Object_140A36AA0_2* pArg1, Object_140A36AA0* pArg2, Obj
                     Object_140A36AA0_9* pLocal36 = (Object_140A36AA0_9*)sub_000000014090D900(pArg1);
                     int nLocal37 = pLocal36->n08;
                     Object_140A36AA0_10* pLocal38 = (Object_140A36AA0_10*)((short*)((short*)pLocal36->p20 + ((nLocal2 - nLocal10) * nLocal37)) + (nLocal1 - nLocal9));
-                    int nLocal39 = pArg1->n88 * nLocal8;
+                    int nLocal39 = pArg1->tCoords.nSizeGameX * nLocal8;
                     do
                     {
 #line 2266 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
@@ -350,15 +341,15 @@ int sub_0000000140A36AA0(Object_140A36AA0_2* pArg1, Object_140A36AA0* pArg2, Obj
                     {
                         return 0;
                     }
-                    pArg1 = (Object_140A36AA0_2*)COLLISION_GetRoomBySubTileCoordinates((ROOM*)pArg1, nLocal1, nLocal2);
+                    pArg1 = (ROOM*)COLLISION_GetRoomBySubTileCoordinates((ROOM*)pArg1, nLocal1, nLocal2);
                     if (!pArg1)
                     {
                         goto L_A37C2B;
                     }
-                    nLocal9 = pArg1->n80;
-                    nLocal10 = pArg1->n84;
-                    nLocal11 = pArg1->n80 + pArg1->n88;
-                    nLocal12 = pArg1->n84 + pArg1->n8C;
+                    nLocal9 = pArg1->tCoords.nBackCornerGameX;
+                    nLocal10 = pArg1->tCoords.nBackCornerGameY;
+                    nLocal11 = pArg1->tCoords.nBackCornerGameX + pArg1->tCoords.nSizeGameX;
+                    nLocal12 = pArg1->tCoords.nBackCornerGameY + pArg1->tCoords.nSizeGameY;
 #line 2297 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
                     D2_ASSERT_TEXT(nLocal2 >= nLocal10 && nLocal1 >= nLocal9 && nLocal2 < nLocal12 && nLocal1 < nLocal11, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
                     if (nLocal1 < nLocal9 || nLocal1 >= nLocal11 || nLocal2 < nLocal10 || nLocal2 >= nLocal12)
@@ -402,7 +393,7 @@ int sub_0000000140A36AA0(Object_140A36AA0_2* pArg1, Object_140A36AA0* pArg2, Obj
                     Object_140A36AA0_11* pLocal45 = (Object_140A36AA0_11*)sub_000000014090D900(pArg1);
                     int nLocal46 = pLocal45->n08;
                     Object_140A36AA0_12* pLocal47 = (Object_140A36AA0_12*)((short*)((short*)pLocal45->p20 + ((nLocal2 - nLocal10) * nLocal46)) + (nLocal1 - nLocal9));
-                    int nLocal48 = pArg1->n88 * nLocal8;
+                    int nLocal48 = pArg1->tCoords.nSizeGameX * nLocal8;
                     do
                     {
 #line 2341 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
@@ -429,15 +420,15 @@ int sub_0000000140A36AA0(Object_140A36AA0_2* pArg1, Object_140A36AA0* pArg2, Obj
                     {
                         return 0;
                     }
-                    pArg1 = (Object_140A36AA0_2*)COLLISION_GetRoomBySubTileCoordinates((ROOM*)pArg1, nLocal1, nLocal2);
+                    pArg1 = (ROOM*)COLLISION_GetRoomBySubTileCoordinates((ROOM*)pArg1, nLocal1, nLocal2);
                     if (!pArg1)
                     {
                         goto L_A37C2B;
                     }
-                    nLocal9 = pArg1->n80;
-                    nLocal10 = pArg1->n84;
-                    nLocal11 = pArg1->n80 + pArg1->n88;
-                    nLocal12 = pArg1->n84 + pArg1->n8C;
+                    nLocal9 = pArg1->tCoords.nBackCornerGameX;
+                    nLocal10 = pArg1->tCoords.nBackCornerGameY;
+                    nLocal11 = pArg1->tCoords.nBackCornerGameX + pArg1->tCoords.nSizeGameX;
+                    nLocal12 = pArg1->tCoords.nBackCornerGameY + pArg1->tCoords.nSizeGameY;
 #line 2372 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
                     D2_ASSERT_TEXT(nLocal2 >= nLocal10 && nLocal1 >= nLocal9 && nLocal2 < nLocal12 && nLocal1 < nLocal11, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
                     if (nLocal1 < nLocal9 || nLocal1 >= nLocal11 || nLocal2 < nLocal10 || nLocal2 >= nLocal12)

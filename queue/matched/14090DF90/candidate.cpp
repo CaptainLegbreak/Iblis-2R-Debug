@@ -1,18 +1,13 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2R/Drlg.h"
 
-struct ROOM;
-struct ROOM
-{
-    char _unk0x00[0xA0];
-    unsigned char nA0;                      // 0xA0
-};
 
 // 0x000000014090DF90
 void* sub_000000014090DF90(ROOM* pArg1)
 {
     ROOM* pLocal1 = pArg1;
     if (pLocal1)
-        return &pLocal1->nA0;
+        return &pLocal1->tSeed;
     else
         return nullptr;
 }

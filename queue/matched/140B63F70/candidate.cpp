@@ -1,19 +1,10 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+#include "D2R/Drlg.h"
 
-struct Object_140B63EC0;
 struct Object_140B63EC0_1;
-struct Object_140B63F70;
 struct Object_140B63F70_1;
 struct Object_140B63F70_2;
 struct Object_140B63F70_3;
-struct Object_140B63F70
-{
-    char _unk0x00[0x18];
-    void* p18;                          // 0x18
-    char _unk0x20[0x4];
-    int n24;                            // 0x24
-    int n28;                            // 0x28
-};
 struct Object_140B63F70_1
 {
     int n00;                            // 0x00
@@ -41,10 +32,11 @@ struct Object_140B63F70_3
 extern char g_0000000145CFAE20[];   // 0x0000000145CFAE20
 int sub_0000000140A2B880(void*, int, int);   // 0x0000000140A2B880
 // iblis: differs the object is seen here through a placeholder type of this unit
-int sub_0000000140B63EC0(unsigned char, Object_140B63EC0*, Object_140B63EC0_1*);   // 0x0000000140B63EC0
+int sub_0000000140B63EC0(unsigned char, DRLG_LEVEL*, Object_140B63EC0_1*);   // 0x0000000140B63EC0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140B63F70
-int sub_0000000140B63F70(unsigned char nArg1, Object_140B63F70* pArg2, Object_140B63F70_1* pArg3)
+int sub_0000000140B63F70(unsigned char nArg1, DRLG_LEVEL* pArg2, Object_140B63F70_1* pArg3)
 {
     Object_140B63F70_2* pLocal1 = (Object_140B63F70_2*)pArg2->p18;
     int nLocal2;
@@ -98,8 +90,8 @@ int sub_0000000140B63F70(unsigned char nArg1, Object_140B63F70* pArg2, Object_14
             }
         }
     }
-    int nLocal3 = pArg2->n24 + pArg3->n00 * 8 + ((int*)((void**)g_0000000145CFAE20 + nLocal2))[0];
-    int nLocal4 = pArg2->n28 + pArg3->n04 * 8 + ((int*)((void**)g_0000000145CFAE20 + nLocal2))[1];
+    int nLocal3 = pArg2->tCoords.nBackCornerTileX + pArg3->n00 * 8 + ((int*)((void**)g_0000000145CFAE20 + nLocal2))[0];
+    int nLocal4 = pArg2->tCoords.nBackCornerTileY + pArg3->n04 * 8 + ((int*)((void**)g_0000000145CFAE20 + nLocal2))[1];
     Object_140B63F70_3* pLocal5 = (Object_140B63F70_3*)pLocal1->p338;
     while (pLocal5)
     {
@@ -117,5 +109,5 @@ int sub_0000000140B63F70(unsigned char nArg1, Object_140B63F70* pArg2, Object_14
     {
         return 0;
     }
-    return sub_0000000140B63EC0(nArg1, (Object_140B63EC0*)pArg2, (Object_140B63EC0_1*)pLocal5->p00);
+    return sub_0000000140B63EC0(nArg1, (DRLG_LEVEL*)pArg2, (Object_140B63EC0_1*)pLocal5->p00);
 }

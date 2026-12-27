@@ -1,9 +1,0 @@
-#include "D2R/Drlg.h"
-using U64=unsigned long long;
-struct D2RoomCollisionGridStrc{int x,y,width,height;char gap10[0x10];unsigned short*mask;};
-ROOM*COLLISION_GetRoomBySubTileCoordinates(ROOM*,int,int); // 0x0000000140A80530
-void Set_2ACB80(ROOM*room,int x,int y,unsigned mask);   // 0x0000000140A39F20
-// iblis: differs the types here are placeholders, and the code is the same
-// Actual D2MOO D2Collision.cpp SMALL-size cross and SetCollisionMask body; D2R formal mask is32-bit and index extends row/column separately.
-// 0x0000000140A391A0
-void sub_0000000140A391A0(ROOM*room,int x,int y,unsigned mask){Set_2ACB80(room,x-1,y,mask);Set_2ACB80(room,x,y,mask);Set_2ACB80(room,x+1,y,mask);Set_2ACB80(room,x,y-1,mask);Set_2ACB80(room,x,y+1,mask);}

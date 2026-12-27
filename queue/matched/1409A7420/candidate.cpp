@@ -1,5 +1,6 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2R/Drlg.h"
 
 #define D2_CAPTURES(...) __VA_ARGS__
 // A check whose report gets members of the objects it speaks of, or values worked out from them.
@@ -25,18 +26,9 @@ struct VerifySite { const char* szFile; int nLine; const char* szMessage; const 
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct D2DrlgLevelStrc;
-struct Object_1409A7420;
 struct Object_1409A7420_1;
 struct Object_1409A7420_2;
 struct Object_1409A7420_3;
-struct Object_1409A7420
-{
-    char _unk0x00[0x10];
-    void* p10;                          // 0x10
-    char _unk0x18[0xC];
-    unsigned char n24;                  // 0x24
-};
 struct Object_1409A7420_1
 {
     int n00;                            // 0x00
@@ -57,7 +49,7 @@ struct Object_1409A7420_3
     int n04;                            // 0x04
 };
 
-void sub_00000001409A7AA0(D2DrlgLevelStrc*, int*, int*, int*, int*);   // 0x00000001409A7AA0
+void sub_00000001409A7AA0(DRLG_LEVEL*, int*, int*, int*, int*);   // 0x00000001409A7AA0
 // iblis: differs the types here are placeholders, and the code is the same
 
 struct Object_1409A9540_2;
@@ -131,19 +123,19 @@ bool sub_00000001409A9730(void*, void*, void*, void*, void*, void*, void*);   //
 // iblis: differs what a check hands on is known by its address here
 
 // 0x00000001409A7420
-void sub_00000001409A7420(Object_1409A7420* ptDrlgLevel)
+void sub_00000001409A7420(DRLG_LEVEL* ptDrlgLevel)
 {
 #line 853 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"
-    D2_ASSERT_TEXT(ptDrlgLevel, "ptDrlgLevel");
+    D2_ASSERT(ptDrlgLevel);
 #line 854 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"
-    BC_VERIFY_TEXT(ptDrlgLevel->p10, "ptDrlgLevel->ptRoomFirst");
+    BC_VERIFY_TEXT(ptDrlgLevel->ptRoomFirst, "ptDrlgLevel->ptRoomFirst");
     int nLocal2;
     int nLocal4;
     int nLocal1;
     int nLocal3;
-    sub_00000001409A7AA0((D2DrlgLevelStrc*)ptDrlgLevel, &nLocal1, &nLocal2, &nLocal3, &nLocal4);
-    Object_1409A7420_1* pLocal5 = (Object_1409A7420_1*)(&ptDrlgLevel->n24);
-    Object_1409A7420_2* pLocal6 = (Object_1409A7420_2*)ptDrlgLevel->p10;
+    sub_00000001409A7AA0((DRLG_LEVEL*)ptDrlgLevel, &nLocal1, &nLocal2, &nLocal3, &nLocal4);
+    Object_1409A7420_1* pLocal5 = (Object_1409A7420_1*)(&ptDrlgLevel->tCoords);
+    Object_1409A7420_2* pLocal6 = (Object_1409A7420_2*)ptDrlgLevel->ptRoomFirst;
 #line 861 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"
     BC_VERIFY_SAY(pLocal5->n08 >= nLocal3 - nLocal1, (&c0 = *(Object_1409AB950_3*)(&ptDrlgLevel), &c1 = *(Object_1409AB950_4*)(&pLocal5), &c2 = *(Object_1409AB950*)(&nLocal3), &c3 = *(Object_1409AB950_2*)(&nLocal1)), "ptCoordsLevel->nSizeTileX >= nTileMaxX - nTileMinX", "\"Level \"\0ptDrlgLevel->eLevelId\0\": has a width of \"\0ptCoordsLevel->nSizeTileX\0\" but a bounds width of \"\0nTileMaxX - nTileMinX", int nLocal1 = (&c2)->n00 - (&c3)->n00; return sub_00000001409A9540((Object_1409A9540_2*)&site, (void*)"Level ", &(&c0)->p00->n1F8, (void*)": has a width of ", &(&c1)->p00->n08, (void*)" but a bounds width of ", &nLocal1););
 #line 862 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"

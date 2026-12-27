@@ -1,26 +1,21 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2R/Drlg.h"
 
-struct Object_14090E3B0;
-struct Object_140B73080;
 struct Object_140B73080_1;
 struct Object_140B73080_1
 {
     char _unk0x00[0x18];
     int n18;                                // 0x18
 };
-struct Object_140B73080
-{
-    char _unk0x00[0x90];
-    Object_140B73080_1* p90;                // 0x90
-};
 
-void* sub_000000014090E3B0(Object_14090E3B0*);   // 0x000000014090E3B0
+void* sub_000000014090E3B0(ROOM*);   // 0x000000014090E3B0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140B73080
-int sub_0000000140B73080(Object_14090E3B0* pArg1)
+int sub_0000000140B73080(ROOM* pArg1)
 {
     if (!pArg1)
         return 0;
-    Object_140B73080* pLocal1 = (Object_140B73080*)sub_000000014090E3B0(pArg1);
-    return pLocal1->p90->n18;
+    DRLG_ROOM* pLocal1 = (DRLG_ROOM*)sub_000000014090E3B0(pArg1);
+    return (*(Object_140B73080_1 **)&pLocal1->ptDrlgTiles)->n18;
 }

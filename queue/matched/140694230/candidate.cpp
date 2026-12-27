@@ -1,16 +1,9 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2R/Seed.h"
 
 struct D2DynamicPathStrc;
-struct D2SeedStrc;
-struct Object_140A3EBC0;
 struct Record_1400C5F30;
 struct UNIT;
-struct Object_140A3EBC0
-{
-    char _unk0x00[0x4];
-    int n04;                                // 0x04
-    char _unk0x08[0x8];
-};
 struct Record_1400C5F30
 {
     char _unk0x00[0x24];
@@ -36,7 +29,8 @@ int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
-void sub_0000000140A3EBC0(Object_140A3EBC0*);   // 0x0000000140A3EBC0
+void sub_0000000140A3EBC0(D2SeedStrc*);   // 0x0000000140A3EBC0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
 bool MonsterUniqueTestFlag(UNIT*, unsigned short);   // 0x0000000140A80620
 void MonsterUniqueSetFlag(UNIT*, unsigned short, bool);   // 0x0000000140A80670
@@ -76,11 +70,11 @@ void sub_0000000140694230(UNIT* pArg1, int nArg2, int nArg3)
         nLocal7 = UnitGetGameX(pLocal6);
         nLocal8 = UnitGetGameY(pLocal6);
     }
-    Object_140A3EBC0 tLocal9;
-    Object_140A3EBC0* pLocal10 = &tLocal9;
+    D2SeedStrc tLocal9;
+    D2SeedStrc* pLocal10 = &tLocal9;
     sub_0000000140A3EBC0(pLocal10);
     sub_0000000140A3EC10((D2SeedStrc*)pLocal10, 0x53454953);
-    tLocal9.n04 = UnitGetIdEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\MonUnique.cpp", 760);
+    tLocal9.dwHigh = UnitGetIdEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\MonUnique.cpp", 760);
     int nLocal11 = UnitGetGameX(pLocal2) - nLocal7;
     int nLocal12 = UnitGetGameY(pLocal2) - nLocal8;
     if (nLocal11 < 0)

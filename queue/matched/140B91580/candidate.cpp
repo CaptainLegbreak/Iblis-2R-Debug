@@ -1,6 +1,6 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+#include "D2R/Drlg.h"
 
-struct ROOM;
 struct Object_140B91580;
 struct Object_140B91580_1;
 struct Object_140B91580_3;
@@ -16,11 +16,6 @@ struct Object_140B91580_1
 {
     char _unk0x00[0x98];
     Object_140B91580* p98;              // 0x98
-};
-struct ROOM
-{
-    char _unk0x00[0x18];
-    Object_140B91580_1* p18;            // 0x18
 };
 struct Object_140B91580_3
 {
@@ -60,7 +55,7 @@ void* sub_00000001437768B0(void*, void*);   // 0x00000001437768B0
 // 0x0000000140B91580
 bool sub_0000000140B91580(ROOM* pArg1)
 {
-    Object_140B91580_3* pLocal1 = (Object_140B91580_3*)pArg1->p18->p98->p1C0;
+    Object_140B91580_3* pLocal1 = (Object_140B91580_3*)(*(Object_140B91580_1 **)&pArg1->p18)->p98->p1C0;
     while (pLocal1)
     {
         void* pLocal2 = &pLocal1->p08->a40[pLocal1->n04];

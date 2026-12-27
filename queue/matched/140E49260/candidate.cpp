@@ -1,5 +1,6 @@
 // Rains the skill's missiles on random places in a circle around the target's place.
 #include <cstring>
+#include "D2R/Seed.h"
 
 struct MissileParams;
 struct UNIT;
@@ -37,12 +38,6 @@ struct D2MissileStrc
     int n70;                                // 0x70
     int n74;                                // 0x74
     char _unk0x78[0x28];
-};
-struct D2SeedStrc
-{
-    unsigned int dwLow;                     // 0x00
-    unsigned int dwHigh;                    // 0x04
-    int n08;                                // 0x08
 };
 
 unsigned int SEED_RollRandomNumber(D2SeedStrc*);   // 0x00000001403A9280

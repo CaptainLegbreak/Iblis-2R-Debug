@@ -1,16 +1,11 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2R/Drlg.h"
 
 struct Object_14090BC00;
-struct ROOM;
 struct Object_14090BC00
 {
     char _unk0x00[0x18];
     ROOM* p18;                              // 0x18
-};
-struct ROOM
-{
-    char _unk0x00[0xB8];
-    ROOM* pB8;                              // 0xB8
 };
 
 int DungeonTestRoomGame(ROOM*, int, int);   // 0x000000014090DEA0

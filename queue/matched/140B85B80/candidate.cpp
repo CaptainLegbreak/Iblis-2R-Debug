@@ -1,13 +1,8 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2R/Drlg.h"
 
 struct Object_140B85A50_1;
 struct Object_140B85B80;
-struct Object_140B85B80_1;
-struct Object_140B85B80_1
-{
-    char _unk0x00[0x18];
-    Object_140B85B80* p18;                  // 0x18
-};
 struct Object_140B85B80
 {
     int n00;                                // 0x00
@@ -23,13 +18,15 @@ struct Object_140B85A50_1
 };
 
 bool sub_0000000140B859A0(void*, void*);   // 0x0000000140B859A0
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char sub_0000000140B85A50(Object_140B85A50_1*);   // 0x0000000140B85A50
 bool sub_0000000140B85B10(void*);   // 0x0000000140B85B10
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140B85B80
-void sub_0000000140B85B80(Object_140B85B80_1* pArg1)
+void sub_0000000140B85B80(DRLG_LEVEL* pArg1)
 {
-    Object_140B85B80* pLocal1 = pArg1->p18;
+    Object_140B85B80* pLocal1 = (*(Object_140B85B80 **)&pArg1->p18);
     Object_140B85A50_1* pLocal2 = pLocal1->pB8;
     Object_140B85A50_1* pLocal3 = pLocal2;
     int nLocal4 = 0;

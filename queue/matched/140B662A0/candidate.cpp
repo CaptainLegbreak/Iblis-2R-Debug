@@ -1,11 +1,9 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+#include "D2R/Drlg.h"
 
 struct Object_140618580;
 struct Object_140618580_1;
-struct Object_140B64340_1;
 struct Object_140B80A30;
-struct Object_140B8B560;
-struct Object_140B662A0;
 struct Object_140B662A0_1;
 struct Object_140B662A0_2;
 struct Object_140B662A0_3;
@@ -16,13 +14,6 @@ struct Object_140B662A0_7;
 struct Object_140B662A0_8;
 struct Object_140B662A0_9;
 struct Object_140B662A0_10;
-struct Object_140B662A0
-{
-    char _unk0x00[0x18];
-    void* p18;                          // 0x18
-    char _unk0x20[0x1D8];
-    int n1F8;                           // 0x1F8
-};
 #pragma pack(push, 1)
 struct Object_140B662A0_1
 {
@@ -84,18 +75,21 @@ extern char g_0000000145CFCAB8[];   // 0x0000000145CFCAB8
 int sub_000000014041DF40(int);   // 0x000000014041DF40
 void* sub_0000000140618580(Object_140618580*, Object_140618580_1*);   // 0x0000000140618580
 unsigned char sub_00000001409A5C40(unsigned char, int);   // 0x00000001409A5C40
-void sub_0000000140B629A0(unsigned char, Object_140B64340_1*, int, int, int, int, unsigned char);   // 0x0000000140B629A0
+void sub_0000000140B629A0(unsigned char, DRLG_LEVEL*, int, int, int, int, unsigned char);   // 0x0000000140B629A0
+// iblis: differs the types here are placeholders, and the code is the same
 int DRLGOUTDOORS_GetCornerPresetId(int, int, int, int, int);   // 0x0000000140B66B30
 int sub_0000000140B66C30(int, int, int);   // 0x0000000140B66C30
 void DRLGOUTPLACE_SetBlankBorderGridCells(void*);   // 0x0000000140B66D20
-int sub_0000000140B66FA0(Object_140B8B560*, unsigned char);   // 0x0000000140B66FA0
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140B66FA0(DRLG_LEVEL*, unsigned char);   // 0x0000000140B66FA0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140B80A30(Object_140B80A30*, int*, int*);   // 0x0000000140B80A30
 void sub_0000000140B815D0(void*, int, int, void*, int);   // 0x0000000140B815D0
 
 // 0x0000000140B662A0
-void DRLGOUTPLACE_PlaceAct1245OutdoorBorders(unsigned char nArg1, Object_140B662A0* pArg2)
+void DRLGOUTPLACE_PlaceAct1245OutdoorBorders(unsigned char nArg1, DRLG_LEVEL* pArg2)
 {
-    unsigned char nLocal1 = sub_00000001409A5C40(nArg1, pArg2->n1F8);
+    unsigned char nLocal1 = sub_00000001409A5C40(nArg1, pArg2->eLevelId);
     Object_140B662A0_2* pLocal2 = (Object_140B662A0_2*)pArg2->p18;
     Object_140B662A0_3* pLocal3 = (Object_140B662A0_3*)pLocal2->pB8;
     Object_140B662A0_4* pLocal4 = (Object_140B662A0_4*)pLocal3->p10;
@@ -116,7 +110,7 @@ void DRLGOUTPLACE_PlaceAct1245OutdoorBorders(unsigned char nArg1, Object_140B662
         int nLocal15 = nLocal9 ? sub_000000014041DF40(nLocal11 - nLocal13) : sub_000000014041DF40(nLocal12 - nLocal14);
         unsigned char nLocal16 = pLocal3->n08;
         void* pLocal17 = (void*)(long long)(pLocal3->n08 ? 3 : 1);
-        int nLocal18 = sub_0000000140B66FA0((Object_140B8B560*)pArg2, nLocal16);
+        int nLocal18 = sub_0000000140B66FA0((DRLG_LEVEL*)pArg2, nLocal16);
         int nLocal19 = sub_0000000140B66C30(nLocal5, nLocal6, nLocal18);
         if (!(pLocal3->n0C & 2))
         {
@@ -124,7 +118,7 @@ void DRLGOUTPLACE_PlaceAct1245OutdoorBorders(unsigned char nArg1, Object_140B662
             {
                 nLocal11 += nLocal5;
                 nLocal12 += nLocal6;
-                sub_0000000140B629A0(nArg1, (Object_140B64340_1*)pArg2, nLocal11, nLocal12, nLocal19, -1, 0);
+                sub_0000000140B629A0(nArg1, (DRLG_LEVEL*)pArg2, nLocal11, nLocal12, nLocal19, -1, 0);
                 sub_0000000140B815D0(&pLocal2->n58, nLocal11, nLocal12, pLocal17, 0);
             }
         }
@@ -137,7 +131,7 @@ void DRLGOUTPLACE_PlaceAct1245OutdoorBorders(unsigned char nArg1, Object_140B662
             {
                 int nLocal21 = *(int*)sub_0000000140618580((Object_140618580*)(&pLocal3->n00), (Object_140618580_1*)(&pLocal4->n00)) + nLocal9 * nLocal15 / 2;
                 int nLocal23 = *(int*)sub_0000000140618580((Object_140618580*)(&pLocal3->n04), (Object_140618580_1*)(&pLocal4->n04)) + nLocal10 * nLocal15 / 2;
-                if (pArg2->n1F8 == 17)
+                if (pArg2->eLevelId == 17)
                 {
                     sub_0000000140B815D0(&pLocal2->n58, nLocal21, nLocal23, (void*)983040, 5);
                     sub_0000000140B815D0(&pLocal2->n58, nLocal21, nLocal23, (void*)263168, 0);
@@ -162,8 +156,8 @@ void DRLGOUTPLACE_PlaceAct1245OutdoorBorders(unsigned char nArg1, Object_140B662
                 int nLocal29 = *(int*)sub_0000000140618580((Object_140618580*)(&pLocal3->n00), (Object_140618580_1*)(&pLocal4->n00)) + nLocal9 * nLocal15 / 2;
                 int nLocal31 = *(int*)sub_0000000140618580((Object_140618580*)(&pLocal3->n04), (Object_140618580_1*)(&pLocal4->n04)) + nLocal10 * nLocal15 / 2;
                 int nLocal32 = nLocal5 + nLocal6 * 2 + 2;
-                sub_0000000140B629A0(nArg1, (Object_140B64340_1*)pArg2, nLocal29, nLocal31, ((int*)((void**)g_0000000145CFCAB8 + nLocal32))[0], -1, 0);
-                sub_0000000140B629A0(nArg1, (Object_140B64340_1*)pArg2, nLocal29 + nLocal9, nLocal31 + nLocal10, ((int*)((void**)g_0000000145CFCAB8 + nLocal32))[1], -1, 0);
+                sub_0000000140B629A0(nArg1, (DRLG_LEVEL*)pArg2, nLocal29, nLocal31, ((int*)((void**)g_0000000145CFCAB8 + nLocal32))[0], -1, 0);
+                sub_0000000140B629A0(nArg1, (DRLG_LEVEL*)pArg2, nLocal29 + nLocal9, nLocal31 + nLocal10, ((int*)((void**)g_0000000145CFCAB8 + nLocal32))[1], -1, 0);
             }
             }
         }
@@ -175,7 +169,7 @@ void DRLGOUTPLACE_PlaceAct1245OutdoorBorders(unsigned char nArg1, Object_140B662
         {
             pLocal17 = (void*)((long long)pLocal17 | 2);
         }
-        nLocal18 = sub_0000000140B66FA0((Object_140B8B560*)pArg2, nLocal16);
+        nLocal18 = sub_0000000140B66FA0((DRLG_LEVEL*)pArg2, nLocal16);
         if (pLocal3->n0C & 2)
         {
             if (pLocal4->n0C & 2)
@@ -218,7 +212,7 @@ void DRLGOUTPLACE_PlaceAct1245OutdoorBorders(unsigned char nArg1, Object_140B662
         }
         if (nLocal19)
         {
-            sub_0000000140B629A0(nArg1, (Object_140B64340_1*)pArg2, nLocal13, nLocal14, nLocal19, -1, 0);
+            sub_0000000140B629A0(nArg1, (DRLG_LEVEL*)pArg2, nLocal13, nLocal14, nLocal19, -1, 0);
             sub_0000000140B815D0(&pLocal2->n58, nLocal13, nLocal14, pLocal17, 0);
         }
         pLocal3 = (Object_140B662A0_3*)pLocal4;

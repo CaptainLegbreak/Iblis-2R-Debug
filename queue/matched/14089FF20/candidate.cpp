@@ -1,7 +1,7 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2R/Seed.h"
 
-struct D2SeedStrc;
 struct Object_14057F5D0;
 struct UNIT;
 struct Object_14057F5D0
@@ -25,16 +25,13 @@ struct Object_14057F5D0
     unsigned int n74;                       // 0x74
     void* _unk0x78[5];
 };
-struct D2SeedStrc
-{
-    char _unk0x00[0x10];
-};
 
 extern int g_0000000145CA4300[];   // 0x0000000145CA4300
 extern int g_0000000145CA4440[];   // 0x0000000145CA4440
 unsigned int SEED_RollRandomNumber(D2SeedStrc*);   // 0x00000001403A9280
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140899E90(unsigned char, int);   // 0x0000000140899E90
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10

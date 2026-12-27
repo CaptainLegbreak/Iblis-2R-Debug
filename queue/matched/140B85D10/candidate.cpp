@@ -1,26 +1,22 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2R/Drlg.h"
 
 struct Object_140B85D10;
-struct Owner_1402BC040;
 struct Object_140B85D10
 {
     int n00;                                // 0x00
     char _unk0x04[0x4];
     unsigned char n08;                      // 0x08
 };
-struct Owner_1402BC040
-{
-    char _unk0x00[0x18];
-    Object_140B85D10* p18;                  // 0x18
-};
 
-void sub_0000000140B629A0(unsigned char, Owner_1402BC040*, int, int, int, int, bool);   // 0x0000000140B629A0
+void sub_0000000140B629A0(unsigned char, DRLG_LEVEL*, int, int, int, int, bool);   // 0x0000000140B629A0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140B818B0(void*, int, int);   // 0x0000000140B818B0
 
 // 0x0000000140B85D10
-int sub_0000000140B85D10(unsigned char nArg1, Owner_1402BC040* pArg2, int nArg3, int nArg4)
+int sub_0000000140B85D10(unsigned char nArg1, DRLG_LEVEL* pArg2, int nArg3, int nArg4)
 {
-    Object_140B85D10* pLocal1 = pArg2->p18;
+    Object_140B85D10* pLocal1 = (*(Object_140B85D10 **)&pArg2->p18);
     void* pLocal2 = sub_0000000140B818B0(&pLocal1->n08, nArg3, nArg4);
     int nLocal3 = (int)pLocal2;
     switch (nLocal3)

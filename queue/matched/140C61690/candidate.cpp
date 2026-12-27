@@ -1,8 +1,8 @@
 // Does what a change of an item's stat means to the unit that wears it: skills, auras, states, life and mana.
 #include "D2Assert.h"
+#include "D2R/ItemData.h"
 
 struct D2ClientStrc;
-struct ItemData;
 struct UNIT;
 // iblis: std:c++17
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
@@ -55,11 +55,6 @@ struct D2MonStatsStrc
 {
     char _unk0x000[0x1F4];
     int nRegen;                             // 0x1F4
-};
-struct D2ItemDataStrc
-{
-    char _unk0x000[0x44];
-    int nExpireFrame;                       // 0x044
 };
 struct D2DataTablesStrc
 {
@@ -358,7 +353,7 @@ void ITEMMODE_ServerStatlistCallback(D2GameStrc* ptData, UNIT* hUnit, UNIT* hIte
             tAura.nState = nAuraState;
             if (hItem)
             {
-                tAura.nTimer = ((D2ItemDataStrc*)UnitGetItemData(hItem))->nExpireFrame;
+                tAura.nTimer = ((ItemData*)UnitGetItemData(hItem))->nExpireFrame;
                 tAura.nCastId = GetUnitCastId(hItem);
             }
             else

@@ -1,12 +1,8 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2R/Seed.h"
 
-struct D2SeedStrc;
 struct Record_1400C5F30;
 struct UNIT;
-struct D2SeedStrc
-{
-    char _unk0x00[0x10];
-};
 struct Record_1400C5F30
 {
     char _unk0x00[0x24];
@@ -20,7 +16,9 @@ Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A8
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_0000000140912590(void*, int, unsigned short);   // 0x0000000140912590
+// iblis: differs the types here are placeholders, and the code is the same
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 int STATLIST_GetUnitBaseStat(UNIT*, int, unsigned short);   // 0x0000000140912920
 int sub_00000001409D8060(void*, void*, void*, int, void*);   // 0x00000001409D8060
 // iblis: differs the function keeps parameters of other sizes

@@ -1,6 +1,7 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
 #include "D2Assert.h"
+#include "D2R/Seed.h"
 
 bool sub_000000014048B790(D2AssertSite*, const char*, ...);   // 0x000000014048B790
 // BC_VERIFY with a message, used as a condition.
@@ -18,7 +19,6 @@ struct VerifySiteMessage
         static VerifySiteMessage site = { __FILE__, __LINE__, #message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
         return sub_000000014048B790((D2AssertSite*)&site, message); }() && (__debugbreak(), 0)))
 
-struct D2SeedStrc;
 struct Object_14057F5D0;
 struct Object_14057F5D0
 {
@@ -41,16 +41,13 @@ struct Object_14057F5D0
     unsigned int n74;                       // 0x74
     void* _unk0x78[5];
 };
-struct D2SeedStrc
-{
-    char _unk0x00[0x10];
-};
 
 extern int g_0000000145CA4000[];   // 0x0000000145CA4000
 extern int g_0000000145CA4140[];   // 0x0000000145CA4140
 unsigned int SEED_RollRandomNumber(D2SeedStrc*);   // 0x00000001403A9280
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
 
 // 0x000000014089FDA0

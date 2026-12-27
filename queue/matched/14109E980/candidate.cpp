@@ -2,6 +2,7 @@
 // LevelTranslationLayer::RenderTick of level_translation.cpp: the layer's debug views. Names without a source are placeholders.
 #include <stddef.h>
 #include <xmmintrin.h>
+#include "D2R/Drlg.h"
 
 struct Float2
 {
@@ -138,8 +139,6 @@ struct Name
 void sub_00000001416D4E60(int nX, int nY, const char* szFormat, ...);   // 0x00000001416D4E60
 // iblis: differs the library's own name and prototype
 
-struct UNIT;
-struct DRLG_ROOM;
 struct ROOM_EX
 {
     void* _unk0x00[3];
@@ -210,16 +209,6 @@ struct RoomTiles
 struct RoomId
 {
     void* p;
-};
-struct DRLG_ROOM
-{
-    char _unk0x000[0x70];
-    int nWidth;                         // 0x070
-    int nHeight;                        // 0x074
-    char _unk0x078[0x18];
-    RoomTiles* pTiles;                  // 0x090
-    char _unk0x098[0x128];
-    RoomId tId;                         // 0x1C0
 };
 
 struct Preset
@@ -606,11 +595,11 @@ void LevelTranslationLayer::RenderTick(float fElapsed)
         for (TranslatedRoom& tRoom : m_tRooms)
         {
             DRLG_ROOM* pRoom = tRoom.pRoom;
-            if (!pRoom || !pRoom->pTiles)
+            if (!pRoom || !(*(RoomTiles **)&pRoom->ptDrlgTiles))
             {
                 continue;
             }
-            for (Tile& tTile : pRoom->pTiles->tFloors)
+            for (Tile& tTile : (*(RoomTiles **)&pRoom->ptDrlgTiles)->tFloors)
             {
                 int nFlags = 0;
                 if (sub_00000001419E3D30(g_000000014AA4C2F8))
@@ -623,7 +612,7 @@ void LevelTranslationLayer::RenderTick(float fElapsed)
                 }
                 sub_00000001410AE760(pRoom, &tTile, nFlags);
             }
-            for (Tile& tTile : pRoom->pTiles->tWalls)
+            for (Tile& tTile : (*(RoomTiles **)&pRoom->ptDrlgTiles)->tWalls)
             {
                 int nFlags = 0;
                 if (sub_00000001419E3D30(g_000000014AA4C2F8))
@@ -640,9 +629,9 @@ void LevelTranslationLayer::RenderTick(float fElapsed)
         {
             if (sub_00000001419E3D30(g_000000014AA4C2F0))
             {
-                Float3 tColor = UnitGetCenterRoom() && tRoom.tId.p == UnitGetCenterRoom()->pDrlgRoom->tId.p ? Float3{0.0f, 0.9f, 1.0f} : Float3{1.0f, 1.0f, 0.0f};
+                Float3 tColor = UnitGetCenterRoom() && tRoom.tId.p == (*(RoomId*)&UnitGetCenterRoom()->pDrlgRoom->uniqueId).p ? Float3{0.0f, 0.9f, 1.0f} : Float3{1.0f, 1.0f, 0.0f};
                 Float3 tOrigin = sub_00000001410A4960(tRoom.pRoom, 0, 0);
-                Float3 tSize = {sub_0000000141420900((float)tRoom.pRoom->nWidth), 0.0f, sub_0000000141420900((float)tRoom.pRoom->nHeight)};
+                Float3 tSize = {sub_0000000141420900((float)tRoom.pRoom->tCoords.nSizeTileX), 0.0f, sub_0000000141420900((float)tRoom.pRoom->tCoords.nSizeTileY)};
                 sub_00000001410AFEB0(sub_000000014106B7E0(tOrigin, g_0000000145E0AC88), tSize, tColor);
             }
             if (sub_00000001419E3D30(g_000000014AA4C160) && tRoom.tClusters.has_value())
@@ -672,7 +661,7 @@ void LevelTranslationLayer::RenderTick(float fElapsed)
             {
                 Float3 tColor = pRoom == pCenterRoom->pDrlgRoom ? Float3{0.0f, 0.901f, 0.054f} : Float3{0.18f, 0.721f, 0.603f};
                 Float3 tOrigin = sub_00000001410A4960(pRoom, 0, 0);
-                Float3 tSize = {sub_0000000141420900((float)pRoom->nWidth), 0.0f, sub_0000000141420900((float)pRoom->nHeight)};
+                Float3 tSize = {sub_0000000141420900((float)pRoom->tCoords.nSizeTileX), 0.0f, sub_0000000141420900((float)pRoom->tCoords.nSizeTileY)};
                 sub_00000001410AFEB0(sub_000000014106B7E0(tOrigin, g_0000000145E0AC88), tSize, tColor);
             }
         }
@@ -689,7 +678,7 @@ void LevelTranslationLayer::RenderTick(float fElapsed)
             {
                 Float3 tColor = pRoom == pCenterRoom ? Float3{0.0f, 0.901f, 0.054f} : Float3{0.886f, 0.376f, 0.843f};
                 Float3 tOrigin = sub_00000001410A4960(pRoom->pDrlgRoom, 0, 0);
-                Float3 tSize = {sub_0000000141420900((float)pRoom->pDrlgRoom->nWidth), 0.0f, sub_0000000141420900((float)pRoom->pDrlgRoom->nHeight)};
+                Float3 tSize = {sub_0000000141420900((float)pRoom->pDrlgRoom->tCoords.nSizeTileX), 0.0f, sub_0000000141420900((float)pRoom->pDrlgRoom->tCoords.nSizeTileY)};
                 sub_00000001410AFEB0(sub_000000014106B7E0(tOrigin, g_0000000145E0AC88), tSize, tColor);
             }
         }
@@ -767,11 +756,11 @@ void LevelTranslationLayer::RenderTick(float fElapsed)
         {
             Box tRoomBox = g_0000000145E0E9E0;
             DRLG_ROOM* pRoom = tRoom.pRoom;
-            if (!pRoom || !pRoom->pTiles)
+            if (!pRoom || !(*(RoomTiles **)&pRoom->ptDrlgTiles))
             {
                 continue;
             }
-            for (Tile& tTile : pRoom->pTiles->tFloors)
+            for (Tile& tTile : (*(RoomTiles **)&pRoom->ptDrlgTiles)->tFloors)
             {
                 Float3 tOrigin = sub_00000001410A4960(pRoom, tTile.nX, tTile.nY);
                 Float3 tSize = {10.0f, 0.05f, 10.0f};

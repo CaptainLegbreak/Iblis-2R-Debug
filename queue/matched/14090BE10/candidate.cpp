@@ -1,11 +1,8 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2R/Drlg.h"
 
-struct Object_14090BE10;
 struct Object_14090BE10_1;
 struct Object_14090BE10_2;
-struct Object_14090E3B0;
-struct ROOM;
-struct UNIT;
 struct Object_14090BE10_2
 {
     char _unk0x00[0x2C];
@@ -20,13 +17,9 @@ struct Object_14090BE10_1
     char _unk0x10[0x10];
     Object_14090BE10_2* p20;                // 0x20
 };
-struct Object_14090BE10
-{
-    char _unk0x00[0x80];
-    Object_14090BE10_1* p80;                // 0x80
-};
 
-void* sub_000000014090E3B0(Object_14090E3B0*);   // 0x000000014090E3B0
+void* sub_000000014090E3B0(ROOM*);   // 0x000000014090E3B0
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
@@ -39,9 +32,9 @@ int sub_000000014090BE10(UNIT* pArg1)
     (void)(UnitGetType(pArg1) == 5 || (_wassert((wchar_t const*)L"UnitGetType(warp) == UNIT_ROOMTILE", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 149), 0));
     ROOM* pLocal1 = UnitGetRoom(pArg1);
     (void)(pLocal1 || (_wassert((wchar_t const*)L"room", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 151), 0));
-    Object_14090BE10* pLocal2 = (Object_14090BE10*)sub_000000014090E3B0((Object_14090E3B0*)pLocal1);
+    DRLG_ROOM* pLocal2 = (DRLG_ROOM*)sub_000000014090E3B0((ROOM*)pLocal1);
     (void)(pLocal2 || (_wassert((wchar_t const*)L"drlgRoom", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 153), 0));
-    Object_14090BE10_1* pLocal3 = pLocal2->p80;
+    Object_14090BE10_1* pLocal3 = (*(Object_14090BE10_1 **)&pLocal2->ptWarps);
     while (pLocal3 && pLocal3->p20->n2C != UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 155))
     {
         pLocal3 = pLocal3->p08;

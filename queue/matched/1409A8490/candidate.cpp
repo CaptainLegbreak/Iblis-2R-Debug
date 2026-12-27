@@ -1,26 +1,13 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2R/Drlg.h"
 
-struct D2DrlgLevelStrc;
-struct D2DrlgLevelStrc
-{
-    char _unk0x00[0x8];
-    int n08;                            // 0x08
-    char _unk0x0C[0x4];
-    D2DrlgLevelStrc* p10;               // 0x10
-    char _unk0x18[0x38];
-    D2DrlgLevelStrc* p50;               // 0x50
-    char _unk0x58[0x50];
-    int nA8;                            // 0xA8
-    char _unk0xAC[0x1AC];
-    int* p258;                          // 0x258
-};
 
 // 0x00000001409A8490
-void sub_00000001409A8490(D2DrlgLevelStrc* pArg1)
+void sub_00000001409A8490(DRLG_LEVEL* pArg1)
 {
     if (pArg1->n08 != 0 && pArg1->p258)
     {
-        D2DrlgLevelStrc* pLocal1 = pArg1->p10;
+        DRLG_ROOM* pLocal1 = pArg1->ptRoomFirst;
         int nLocal2 = 0;
         while (pLocal1)
         {
@@ -28,7 +15,7 @@ void sub_00000001409A8490(D2DrlgLevelStrc* pArg1)
             ++nLocal2;
             if (nLocal3 != 0)
                 pLocal1->nA8 |= 1;
-            pLocal1 = pLocal1->p50;
+            pLocal1 = pLocal1->ptNext;
         }
     }
 }

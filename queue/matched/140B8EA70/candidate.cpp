@@ -1,13 +1,7 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstdlib>
-#include "D2Assert.h"
-
-// The report alone: the condition is tested by the statement around it.
-#define D2_ASSERT_FAIL(text) \
-    ((void)(([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
+#include "D2HaltAssert.h"
 
 struct Input;
 struct Object_140B8EA70;
@@ -63,10 +57,10 @@ struct Object_140B8EA70
 
 extern int g_0000000145D013B8[];   // 0x0000000145D013B8
 extern int g_0000000145D013D0[];   // 0x0000000145D013D0
-void sub_00000001409A7A00();   // 0x00000001409A7A00
-void sub_00000001409AC000();   // 0x00000001409AC000
 bool sub_0000000140B62500(void*, int, int);   // 0x0000000140B62500
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140B85170(void*, void*, void*);   // 0x0000000140B85170
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140B8E350(Origin*, Input*, Point*);   // 0x0000000140B8E350
 
 // 0x0000000140B8EA70
@@ -139,14 +133,8 @@ void sub_0000000140B8EA70(Origin* pArg1)
                     }
                     ++nLocal11;
                 }
-                if ((nLocal11 < 8 ? 1 : 0) == 0)
-                {
-                    sub_00000001409A7A00();
 #line 804 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutFlr.cpp"
-                    D2_ASSERT_FAIL("nShift < PATH_MAXDESTSHIFT");
-                    sub_00000001409AC000();
-                    exit(-1);
-                }
+                D2_HALT_ASSERT_TEXT(nLocal11 < 8, "nShift < PATH_MAXDESTSHIFT");
                 pLocal1->at2A0[nLocal8].n00 = pArg1->n24 + nLocal3 * 8 + 3;
                 pLocal1->at2A0[nLocal8].n04 = pArg1->n28 + nLocal4 * 8 + 3;
                 pLocal1->at2A0[nLocal8].n08 = 4;

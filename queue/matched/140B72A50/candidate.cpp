@@ -1,38 +1,32 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2R/Drlg.h"
 
-struct Object_140A2A9E0_1;
 struct Object_140A2B880;
-struct Object_140B6FF90;
 struct Object_140B6FF90_4;
 struct Object_140B714F0_2;
-struct Object_140B72A50;
-struct Object_140B72A50
-{
-    char _unk0x00[0x1F8];
-    int n1F8;                               // 0x1F8
-};
-struct Object_140A2A9E0_1
-{
-    char _unk0x00[0x68];
-    unsigned char n68;                      // 0x68
-    char _unk0x69[0x2F];
-    Object_140B72A50* p98;                  // 0x98
-};
 
 int sub_0000000140A2B880(Object_140A2B880*, int, int);   // 0x0000000140A2B880
 void* sub_0000000140B6FC50(unsigned char, void*, void*, int, int, void*, void*, int);   // 0x0000000140B6FC50
-void* sub_0000000140B6FF90(unsigned char, Object_140B6FF90*, Object_140B6FF90_4*, int, int, void*, void*);   // 0x0000000140B6FF90
+// iblis: differs the types here are placeholders, and the code is the same
+void* sub_0000000140B6FF90(unsigned char, DRLG_ROOM*, Object_140B6FF90_4*, int, int, void*, void*);   // 0x0000000140B6FF90
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140B701A0(unsigned char, void*, void*, int, int, void*, void*);   // 0x0000000140B701A0
+// iblis: differs the types here are placeholders, and the code is the same
 void* FindHTile(void*, int, void*);   // 0x0000000140B70660
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140B70B00(unsigned char, void*, void*, void*, int, int, int);   // 0x0000000140B70B00
-int sub_0000000140B71350(unsigned char, Object_140A2A9E0_1*, int, int, long long, int);   // 0x0000000140B71350
-void sub_0000000140B714F0(unsigned char, Object_140A2A9E0_1*, Object_140B714F0_2*, long long, int);   // 0x0000000140B714F0
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140B71350(unsigned char, DRLG_ROOM*, int, int, long long, int);   // 0x0000000140B71350
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140B714F0(unsigned char, DRLG_ROOM*, Object_140B714F0_2*, long long, int);   // 0x0000000140B714F0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140B717E0(unsigned char, void*, int, int, void*, int);   // 0x0000000140B717E0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140B72930(unsigned char, void*, int, void*, int, int);   // 0x0000000140B72930
 // iblis: differs this caller does not show the class behind the pointer
 
 // 0x0000000140B72A50
-void sub_0000000140B72A50(unsigned char nArg1, Object_140A2A9E0_1* pArg2, long long nArg3, int nArg4, int nArg5, int nArg6, int nArg7)
+void sub_0000000140B72A50(unsigned char nArg1, DRLG_ROOM* pArg2, long long nArg3, int nArg4, int nArg5, int nArg6, int nArg7)
 {
     unsigned char nLocal1 = (unsigned char)((unsigned long long)(nArg3 & 0x3F00000) >> 20);
     unsigned char nLocal2 = (unsigned char)((unsigned long long)(nArg3 & 0xFF00) >> 8);
@@ -57,7 +51,7 @@ void sub_0000000140B72A50(unsigned char nArg1, Object_140A2A9E0_1* pArg2, long l
         case 8:
         case 9:
             nLocal4 = 1;
-            switch (pArg2->p98->n1F8)
+            switch (pArg2->ptDrlgLevel->eLevelId)
             {
             case 111:
             case 112:
@@ -93,12 +87,12 @@ void sub_0000000140B72A50(unsigned char nArg1, Object_140A2A9E0_1* pArg2, long l
     if (nArg3 & 2)
     {
         pLocal3 = FindHTile(pArg2, 0, (void*)nArg3);
-        sub_0000000140B6FF90(nArg1, (Object_140B6FF90*)pArg2, nullptr, nArg5, nArg6, (void*)nArg3, pLocal3);
+        sub_0000000140B6FF90(nArg1, (DRLG_ROOM*)pArg2, nullptr, nArg5, nArg6, (void*)nArg3, pLocal3);
     }
-    else if (nArg7 != 0 && sub_0000000140A2B880((Object_140A2B880*)(&pArg2->n68), nArg5, nArg6))
+    else if (nArg7 != 0 && sub_0000000140A2B880((Object_140A2B880*)(&pArg2->tCoords), nArg5, nArg6))
     {
         unsigned int nLocal6 = (unsigned int)(nArg3 & 0xFFFFFFFFFFFFFF7F | 0xFFFFFFFF80000000);
-        switch (pArg2->p98->n1F8)
+        switch (pArg2->ptDrlgLevel->eLevelId)
         {
         case 74:
             pLocal3 = FindHTile(pArg2, 0, (void*)0x1E00100);
@@ -106,13 +100,13 @@ void sub_0000000140B72A50(unsigned char nArg1, Object_140A2A9E0_1* pArg2, long l
         default:
             pLocal3 = FindHTile(pArg2, 0, (void*)0x1E00000);
         }
-        sub_0000000140B6FF90(nArg1, (Object_140B6FF90*)pArg2, nullptr, nArg5, nArg6, (void*)(unsigned long long)nLocal6, pLocal3);
+        sub_0000000140B6FF90(nArg1, (DRLG_ROOM*)pArg2, nullptr, nArg5, nArg6, (void*)(unsigned long long)nLocal6, pLocal3);
     }
     if (nArg3 & 1)
     {
         pLocal3 = FindHTile(pArg2, nArg4, (void*)nArg3);
         Object_140B714F0_2* pLocal7 = (Object_140B714F0_2*)sub_0000000140B6FC50(nArg1, pArg2, nullptr, nArg5, nArg6, (void*)nArg3, pLocal3, nArg4);
-        if ((nArg4 == 11 || nArg4 == 10) && pArg2->p98->n1F8 != 133)
+        if ((nArg4 == 11 || nArg4 == 10) && pArg2->ptDrlgLevel->eLevelId != 133)
             sub_0000000140B714F0(nArg1, pArg2, pLocal7, nArg3, nArg4);
     }
     if (nArg3 & 0x8000000)

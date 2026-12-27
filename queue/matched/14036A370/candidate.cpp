@@ -1,5 +1,6 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2R/Drlg.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -9,12 +10,8 @@
 struct D2DrlgActStrc;
 struct Object_14090BA80;
 struct Object_14090C990;
-struct ROOM;
-struct Room;
-struct UNIT;
 struct Object_14036A370;
 struct Object_14036A370_1;
-struct Object_14036A370_2;
 struct Object_14036A370
 {
     char _unk0x00[0x74];
@@ -24,14 +21,6 @@ struct Object_14036A370_1
 {
     int n00;                            // 0x00
     int n04;                            // 0x04
-};
-struct Object_14036A370_2
-{
-    char _unk0x00[0x18];
-    void* p18;                          // 0x18
-    char _unk0x20[0x70];
-    int n90;                            // 0x90
-    int n94;                            // 0x94
 };
 
 struct sub_0000000140388900_UniquePtr
@@ -48,7 +37,8 @@ void sub_000000014039E770(void*, int, int, int);   // 0x000000014039E770
 void DUNGEON_GetAdjacentRoomsListFromRoom(Object_14090BA80*, void**, int*);   // 0x000000014090BA80
 void sub_000000014090C990(unsigned char, Object_14090C990*, int, int, int, ROOM*);   // 0x000000014090C990
 // iblis: differs the types here are placeholders, and the code is the same
-int DungeonTestRoomTown(Room*);   // 0x000000014090D300
+int DungeonTestRoomTown(ROOM*);   // 0x000000014090D300
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_0000000140A2A010(void*);   // 0x0000000140A2A010
@@ -58,7 +48,7 @@ void sub_000000014036A370()
 {
     void* pLocal1 = sub_000000014039CEC0(sub_0000000140367E00());
 #line 3109 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp"
-    D2_ASSERT_TEXT(!DungeonTestRoomTown((Room*)UnitGetRoom((UNIT*)pLocal1)), "!DungeonTestRoomTown(UnitGetRoom(controlUnit))");
+    D2_ASSERT_TEXT(!DungeonTestRoomTown((ROOM*)UnitGetRoom((UNIT*)pLocal1)), "!DungeonTestRoomTown(UnitGetRoom(controlUnit))");
     void* pLocal2 = 0;
     int nLocal3 = 0;
     DUNGEON_GetAdjacentRoomsListFromRoom((Object_14090BA80*)UnitGetRoom((UNIT*)pLocal1), &pLocal2, &nLocal3);
@@ -71,11 +61,11 @@ void sub_000000014036A370()
     unsigned int nLocal9 = 0;
     for (; nLocal9 < (unsigned int)nLocal3; ++nLocal9)
     {
-        Object_14036A370_2* pLocal10 = (Object_14036A370_2*)((long long*)pLocal2)[nLocal9];
+        ROOM* pLocal10 = (ROOM*)((long long*)pLocal2)[nLocal9];
         if (pLocal10)
         {
-            int nLocal11 = pLocal10->n90;
-            int nLocal12 = pLocal10->n94;
+            int nLocal11 = pLocal10->tCoords.nBackCornerTileX;
+            int nLocal12 = pLocal10->tCoords.nBackCornerTileY;
             int nLocal13 = sub_0000000140A2A010(pLocal10->p18);
             void* pLocal14 = gpGlobal_007A0634;
             unsigned char nLocal15 = UnitGetGameVersion((UNIT const*)pLocal1);

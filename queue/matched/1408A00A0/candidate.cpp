@@ -1,8 +1,8 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2R/Seed.h"
 
 struct D2DynamicPathStrc;
-struct D2SeedStrc;
 struct Object_14057F5D0;
 struct Object_14057F5D0
 {
@@ -22,14 +22,12 @@ struct Object_14057F5D0
     int _unk0x44;
     void* _unk0x48[11];
 };
-struct D2SeedStrc
-{
-    char _unk0x00[0x10];
-};
 
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 int PATH_GetPrecisionX(D2DynamicPathStrc const*);   // 0x0000000140A3EBF0
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
 void sub_0000000140AF1C20(void*, int);   // 0x0000000140AF1C20

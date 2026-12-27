@@ -1,5 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2R/ItemData.h"
 
 // BC_VERIFY used as a condition: true when the expression is; the text is given beside it.
 struct VerifySite
@@ -16,13 +17,7 @@ struct VerifySite
         static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
         return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
 
-struct ItemData;
 struct UNIT;
-struct ItemData
-{
-    char _unk0x00[0xA4];
-    unsigned char nA4;                      // 0xA4
-};
 
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 ItemData* UnitGetItemData(UNIT*);   // 0x00000001409F4C50

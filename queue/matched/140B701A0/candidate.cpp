@@ -1,25 +1,13 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
-#include "D2Assert.h"
-
-// The report alone: the condition is tested by the statement around it.
-#define D2_ASSERT_FAIL(text) \
-    ((void)(([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
+#include "D2HaltAssert.h"
+#include "D2R/Drlg.h"
 
 struct Object_140B70E20;
-struct Object_140B71160;
 struct Object_140B71160_1;
-struct Object_140B701A0;
 struct Object_140B701A0_1;
 struct Object_140B701A0_2;
 struct Object_140B701A0_3;
 struct Object_140B701A0_4;
-struct Object_140B701A0
-{
-    char _unk0x00[0x90];
-    void* p90;                          // 0x90
-};
 struct Object_140B701A0_1
 {
     char _unk0x00[0x18];
@@ -52,35 +40,21 @@ struct Object_140B701A0_4
 };
 
 void* sub_0000000140910C90(void*);   // 0x0000000140910C90
-void sub_00000001409A7A00();   // 0x00000001409A7A00
-void sub_00000001409AC000();   // 0x00000001409AC000
 void sub_0000000140B70E20(unsigned char, void*, Object_140B70E20*, long long, int, int, int);   // 0x0000000140B70E20
-void sub_0000000140B71160(Object_140B71160*, Object_140B71160_1*, int, int);   // 0x0000000140B71160
+void sub_0000000140B71160(DRLG_ROOM*, Object_140B71160_1*, int, int);   // 0x0000000140B71160
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140B74880(void*, void*);   // 0x0000000140B74880
-extern "C" void exit(int);
 
 // 0x0000000140B701A0
-void* sub_0000000140B701A0(unsigned char nArg1, Object_140B701A0* pArg2, Object_140B701A0_4* pArg3, int nArg4, int nArg5, long long nArg6, void* pArg7)
+void* sub_0000000140B701A0(unsigned char nArg1, DRLG_ROOM* pArg2, Object_140B701A0_4* pArg3, int nArg4, int nArg5, long long nArg6, void* pArg7)
 {
-    Object_140B701A0_1* pLocal1 = (Object_140B701A0_1*)pArg2->p90;
-    if (!pLocal1)
-    {
-        sub_00000001409A7A00();
+    Object_140B701A0_1* pLocal1 = (Object_140B701A0_1*)pArg2->ptDrlgTiles;
 #line 593 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
-        D2_ASSERT_FAIL("ptDrlgTiles");
-        sub_00000001409AC000();
-        exit(-1);
-    }
-    Object_140B701A0_2* pLocal2 = (Object_140B701A0_2*)(&pLocal1->n20);
-    if (!pLocal2)
-    {
-        sub_00000001409A7A00();
+    D2_HALT_ASSERT_TEXT(pLocal1, "ptDrlgTiles");
+    Object_140B701A0_2* ptTiles = (Object_140B701A0_2*)(&pLocal1->n20);
 #line 597 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
-        D2_ASSERT_FAIL("ptTiles");
-        sub_00000001409AC000();
-        exit(-1);
-    }
-    void* pLocal3 = &pLocal2->n40;
+    D2_HALT_ASSERT(ptTiles);
+    void* pLocal3 = &ptTiles->n40;
     Object_140B701A0_3* pLocal4 = (Object_140B701A0_3*)sub_0000000140B74880(pLocal3, (void*)(long long)pLocal1->n18);
     if (pArg3)
     {
@@ -91,16 +65,10 @@ void* sub_0000000140B701A0(unsigned char nArg1, Object_140B701A0* pArg2, Object_
     {
         pLocal4->p30 = 0;
     }
-    if ((pLocal1->n18 < (int)(long long)sub_0000000140910C90(&pLocal2->n40)) == false)
-    {
-        sub_00000001409A7A00();
 #line 611 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
-        D2_ASSERT_FAIL("ptDrlgTiles->nShadowTilesCurr < (int)ptTiles->tShadowTiles.size()");
-        sub_00000001409AC000();
-        exit(-1);
-    }
+    D2_HALT_ASSERT_TEXT(pLocal1->n18 < (int)(long long)sub_0000000140910C90(&ptTiles->n40), "ptDrlgTiles->nShadowTilesCurr < (int)ptTiles->tShadowTiles.size()");
     ++pLocal1->n18;
-    sub_0000000140B71160((Object_140B71160*)pArg2, (Object_140B71160_1*)pLocal4, nArg4, nArg5);
+    sub_0000000140B71160((DRLG_ROOM*)pArg2, (Object_140B71160_1*)pLocal4, nArg4, nArg5);
     pLocal4->p20 = pArg7;
     pLocal4->n28 = 13;
     pLocal4->n18 = 0;

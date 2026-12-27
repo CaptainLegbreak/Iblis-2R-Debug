@@ -1,12 +1,7 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2R/Drlg.h"
 
 struct Object_140B73130;
-struct Object_140B73130_1;
-struct Object_140B73130_1
-{
-    char _unk0x00[0x80];
-    Object_140B73130* p80;                  // 0x80
-};
 struct Object_140B73130
 {
     char _unk0x00[0x8];
@@ -18,9 +13,9 @@ struct Object_140B73130
 };
 
 // 0x0000000140B73130
-void sub_0000000140B73130(Object_140B73130_1* pArg1)
+void sub_0000000140B73130(DRLG_ROOM* pArg1)
 {
-    Object_140B73130* pLocal1 = pArg1->p80;
+    Object_140B73130* pLocal1 = (*(Object_140B73130 **)&pArg1->ptWarps);
     while (pLocal1)
     {
         pLocal1->p28 = nullptr;

@@ -1,11 +1,5 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
-#include "D2Assert.h"
-
-// The report alone: the condition is tested by the statement around it.
-#define D2_ASSERT_FAIL(text) \
-    ((void)(([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
+#include "D2HaltAssert.h"
 
 struct Object_1409C3C80;
 struct Object_140B41E70_2;
@@ -71,43 +65,35 @@ struct Object_140B3DA00_7
 };
 
 void* sub_0000000140618580(void*, void*);   // 0x0000000140618580
-// iblis: differs the object is seen here through a placeholder type of this unit
-void sub_00000001409A7A00();   // 0x00000001409A7A00
-void sub_00000001409AC000();   // 0x00000001409AC000
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409C3C80(Object_1409C3C80*);   // 0x00000001409C3C80
 void* sub_0000000140B41E70(void*, Object_140B41E70_2*, void*, int, long long, void*, Object_140B41E70_4*);   // 0x0000000140B41E70
 void sub_0000000140B42600(unsigned char, void*, void*, void*, void*, unsigned char);   // 0x0000000140B42600
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140B818B0(void*, int, int);   // 0x0000000140B818B0
 void sub_0000000140B830A0(Object_140B830A0*, int, int, void*, int*);   // 0x0000000140B830A0
 void sub_0000000140B83740(Object_140B83740*);   // 0x0000000140B83740
-extern "C" void exit(int);
 
 // 0x0000000140B3DA00
 void* sub_0000000140B3DA00(unsigned char nArg1, void* pArg2, void* pArg3, void* pArg4, unsigned char nArg5)
 {
-    Object_140B3DA00* pLocal1 = (Object_140B3DA00*)pArg3;
-    if (!pLocal1)
-    {
-        sub_00000001409A7A00();
+    Object_140B3DA00* ptRegion = (Object_140B3DA00*)pArg3;
 #line 2193 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
-        D2_ASSERT_FAIL("ptRegion");
-        sub_00000001409AC000();
-        exit(-1);
-    }
-    int nLocal2 = pLocal1->n20 / 8 + 1;
-    int nLocal3 = pLocal1->n24 / 8 + 1;
+    D2_HALT_ASSERT(ptRegion);
+    int nLocal2 = ptRegion->n20 / 8 + 1;
+    int nLocal3 = ptRegion->n24 / 8 + 1;
     Object_140B3DA00_1 tLocal4;
     sub_00000001409C3C80((Object_1409C3C80*)(&tLocal4));
-    if (pLocal1->p08->n10)
+    if (ptRegion->p08->n10)
     {
         pArg4 = (void*)((long long)pArg4 | 0x80000);
     }
     Object_140B3DA00_4 tLocal6;
     Object_140B3DA00_3 tLocal5;
     sub_0000000140B830A0((Object_140B830A0*)(&tLocal4), nLocal2, nLocal3, &tLocal5, (int*)(&tLocal6));
-    sub_0000000140B42600(nArg1, pArg2, &tLocal4, pArg4, pLocal1, nArg5);
-    Object_140B3DA00_5* pLocal7 = (Object_140B3DA00_5*)(&pLocal1->n18);
-    int nLocal8 = pLocal1->p08->n1A8;
+    sub_0000000140B42600(nArg1, pArg2, &tLocal4, pArg4, ptRegion, nArg5);
+    Object_140B3DA00_5* pLocal7 = (Object_140B3DA00_5*)(&ptRegion->n18);
+    int nLocal8 = ptRegion->p08->n1A8;
     void* pLocal9 = 0;
     if (nArg5)
     {
@@ -144,9 +130,9 @@ void* sub_0000000140B3DA00(unsigned char nArg1, void* pArg2, void* pArg3, void* 
                 void* pLocal23 = sub_0000000140B818B0(&tLocal4, nLocal18, nLocal16);
                 pArg4 = pLocal23;
                 void* pLocal25;
-                if (pLocal1->p28)
+                if (ptRegion->p28)
                 {
-                    void* pLocal24 = sub_0000000140B818B0(&pLocal1->n30, nLocal18, nLocal16);
+                    void* pLocal24 = sub_0000000140B818B0(&ptRegion->n30, nLocal18, nLocal16);
                     pLocal25 = pLocal24;
                 }
                 else

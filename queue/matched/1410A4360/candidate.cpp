@@ -2,18 +2,16 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "intrin.h"
 #include <xmmintrin.h>
+#include "D2R/Drlg.h"
 
 struct Object_14046CD30;
 struct Object_14046D230_2;
 struct Object_14149FC30;
-struct ROOM;
-struct UNIT;
 struct Object_1410A4360_1;
 struct Object_1410A4360_2;
 struct Object_1410A4360_3;
 struct Object_1410A4360_4;
 struct Object_1410A4360_5;
-struct Object_1410A4360_6;
 struct Object_1410A4360_7;
 struct Object_1410A4360_8;
 struct Object_1410A4360_9;
@@ -69,11 +67,6 @@ struct Object_1410A4360_5
     __m128 n00;                         // 0x00
     char _unk0x10[0x30];
 };
-struct Object_1410A4360_6
-{
-    char _unk0x00[0x18];
-    void* p18;                          // 0x18
-};
 struct Object_1410A4360_7
 {
     char _unk0x00[0x1C0];
@@ -126,6 +119,7 @@ void* sub_000000014149D1E0();   // 0x000000014149D1E0
 bool sub_000000014149FC30(Object_14149FC30*, void*, void*, unsigned char);   // 0x000000014149FC30
 void* sub_00000001414A1050(void*);   // 0x00000001414A1050
 void sub_00000001414E4500(void*, void*, void*, unsigned char, Object_1410A4360_9, Object_1410A4360_9, Object_1410A4360_9);   // 0x00000001414E4500
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001410A4360
 void* sub_00000001410A4360(Object_1410A4360_3* pArg1, void* pArg2, Object_1410A4360_1 tArg3, void* pArg4, unsigned char nArg5)
@@ -159,7 +153,7 @@ void* sub_00000001410A4360(Object_1410A4360_3* pArg1, void* pArg2, Object_1410A4
     {
         if (pArg4)
         {
-            Object_1410A4360_6* pLocal14 = (Object_1410A4360_6*)UnitGetRoom((UNIT*)pArg4);
+            ROOM* pLocal14 = (ROOM*)UnitGetRoom((UNIT*)pArg4);
             if (pLocal14)
             {
                 Object_1410A4360_7* pLocal15 = (Object_1410A4360_7*)pLocal14->p18;

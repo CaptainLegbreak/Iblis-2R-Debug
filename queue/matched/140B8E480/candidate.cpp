@@ -1,11 +1,5 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
-#include "D2Assert.h"
-
-// The report alone: the condition is tested by the statement around it.
-#define D2_ASSERT_FAIL(text) \
-    ((void)(([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
+#include "D2HaltAssert.h"
 
 struct Input;
 struct Origin;
@@ -107,11 +101,8 @@ struct Object_140B8E480_11
     int n04;                            // 0x04
 };
 
-void sub_00000001409A7A00();   // 0x00000001409A7A00
-void sub_00000001409AC000();   // 0x00000001409AC000
 void* GridGetVal(void*, int, int);   // 0x0000000140B818B0
 void sub_0000000140B8E350(Origin*, Input*, Point*);   // 0x0000000140B8E350
-extern "C" void exit(int);
 
 // 0x0000000140B8E480
 void sub_0000000140B8E480(Object_140B8E480* pArg1)
@@ -227,14 +218,8 @@ void sub_0000000140B8E480(Object_140B8E480* pArg1)
             }
         }
     }
-    if ((pLocal1->n330 < 6) == false)
-    {
-        sub_00000001409A7A00();
 #line 693 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutFlr.cpp"
-        D2_ASSERT_FAIL("ptLevelData->nPaths < OUT_MAX_PATHS");
-        sub_00000001409AC000();
-        exit(-1);
-    }
+    D2_HALT_ASSERT_TEXT(pLocal1->n330 < 6, "ptLevelData->nPaths < OUT_MAX_PATHS");
     int nLocal16 = 0;
     for (; nLocal16 < pLocal1->n330; ++nLocal16)
     {

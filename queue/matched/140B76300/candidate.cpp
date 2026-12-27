@@ -1,13 +1,7 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstdlib>
-#include "D2Assert.h"
-
-// The report alone: the condition is tested by the statement around it.
-#define D2_ASSERT_FAIL(text) \
-    ((void)(([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
+#include "D2HaltAssert.h"
 
 typedef int (*Fn_140B76300)(void*, int, int);
 typedef void (*Fn_140B76300_1)(bool, void*, int, int, int, int, bool);
@@ -40,10 +34,10 @@ struct Object_140B76300
     Fn_140B76300_1 p60;                     // 0x60
 };
 
-void sub_00000001409A7A00();   // 0x00000001409A7A00
-void sub_00000001409AC000();   // 0x00000001409AC000
 void* sub_0000000140B75E00(void*, int, int);   // 0x0000000140B75E00
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140B75E70(void*, int, int);   // 0x0000000140B75E70
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140B76300
 void sub_0000000140B76300(unsigned char nArg1, int nArg2, int nArg3, Object_140B76300* pArg4, Object_140B76300_1* pArg5, Object_140B76300_2* pArg6, int nArg7)
@@ -51,30 +45,12 @@ void sub_0000000140B76300(unsigned char nArg1, int nArg2, int nArg3, Object_140B
     void* pLocal1 = pArg4->p00;
     int nLocal2 = pArg5->n00 + nArg7;
     int nLocal3 = pArg5->n04;
-    if (!pArg4->p60)
-    {
-        sub_00000001409A7A00();
 #line 140 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\TileSub.cpp"
-        D2_ASSERT_FAIL("ptSubLevelData->pfnPlace");
-        sub_00000001409AC000();
-        exit(-1);
-    }
-    if (!pArg4->p50)
-    {
-        sub_00000001409A7A00();
+    D2_HALT_ASSERT_TEXT(pArg4->p60, "ptSubLevelData->pfnPlace");
 #line 141 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\TileSub.cpp"
-        D2_ASSERT_FAIL("ptSubLevelData->pfnClear");
-        sub_00000001409AC000();
-        exit(-1);
-    }
-    if (!pArg4->p58)
-    {
-        sub_00000001409A7A00();
+    D2_HALT_ASSERT_TEXT(pArg4->p50, "ptSubLevelData->pfnClear");
 #line 142 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\TileSub.cpp"
-        D2_ASSERT_FAIL("ptSubLevelData->pfnEmpty");
-        sub_00000001409AC000();
-        exit(-1);
-    }
+    D2_HALT_ASSERT_TEXT(pArg4->p58, "ptSubLevelData->pfnEmpty");
     nArg2 -= nArg2 % pArg6->n4C;
     nArg3 -= nArg3 % pArg6->n4C;
     for (int nLocal4 = 0; nLocal4 < pArg5->n0C; ++nLocal4)

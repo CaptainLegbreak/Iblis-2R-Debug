@@ -1,16 +1,12 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2R/Drlg.h"
 
-struct Object_140B8B560;
-struct Object_140B8B560
-{
-    char _unk0x00[0x1E0];
-    int n1E0;                               // 0x1E0
-};
 
-int sub_0000000140B8B560(Object_140B8B560*);   // 0x0000000140B8B560
+int sub_0000000140B8B560(DRLG_LEVEL*);   // 0x0000000140B8B560
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140B66FA0
-int sub_0000000140B66FA0(Object_140B8B560* pArg1, unsigned char nArg2)
+int sub_0000000140B66FA0(DRLG_LEVEL* pArg1, unsigned char nArg2)
 {
     switch (pArg1->n1E0)
     {

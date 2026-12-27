@@ -1,5 +1,6 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2R/Drlg.h"
 
 // The check that stays in every build: the same record under another title, and 2 where an assert has true.
 struct VerifySite { const char* szFile; int nLine; const char* szMessage; const char* szTitle; const char* szExpression; unsigned char nKind; };
@@ -9,14 +10,11 @@ struct VerifySite { const char* szFile; int nLine; const char* szMessage; const 
         return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
 
 struct D2SeedStrc;
-struct D2DrlgStrc;
 struct Object_140B69E40;
 struct Object_140B69E40_1;
 struct Object_140B69F70;
 struct Object_140B69F70_1;
-struct Object_140B69FD0;
 struct Object_140B69FD0_1;
-struct Object_140B69FD0_2;
 struct Object_140B69FD0_3;
 struct Object_140B69FD0_4;
 struct Object_140B69FD0_5;
@@ -25,26 +23,11 @@ struct Object_140B69FD0_7;
 struct Object_140B69FD0_8;
 struct Object_140B69FD0_9;
 struct Object_140B69FD0_10;
-struct Object_140B69FD0_11;
-struct Object_140B69FD0
-{
-    char _unk0x00[0x24];
-    int n24;                            // 0x24
-    int n28;                            // 0x28
-    char _unk0x2C[0x19C];
-    void* p1C8;                         // 0x1C8
-};
 struct Object_140B69FD0_1
 {
     char _unk0x00[0xC];
     int a0C[3];
     int a18[1];
-};
-struct Object_140B69FD0_2
-{
-    unsigned char n00;                  // 0x00
-    char _unk0x01[0x84F];
-    unsigned char n850;                 // 0x850
 };
 struct Object_140B69FD0_4
 {
@@ -94,15 +77,6 @@ struct Object_140B69FD0_10
 {
     void* _unk0x00[10];
 };
-struct Object_140B69FD0_11
-{
-    char _unk0x00[0x24];
-    unsigned char n24;                  // 0x24
-    char _unk0x25[0x1AB];
-    int n1D0;                           // 0x1D0
-    char _unk0x1D4[0x4];
-    void* p1D8;                         // 0x1D8
-};
 
 extern char g_0000000145CFD110[];   // 0x0000000145CFD110
 int sub_000000014041DF40(int);   // 0x000000014041DF40
@@ -111,7 +85,7 @@ void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
 // iblis: differs all eight bytes of the result are used here
 int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
-void* sub_00000001409A68D0(unsigned char, D2DrlgStrc*, int);   // 0x00000001409A68D0
+void* sub_00000001409A68D0(unsigned char, DRLG*, int);   // 0x00000001409A68D0
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409A9BA0(void*, void*);   // 0x00000001409A9BA0
 int* sub_00000001409A9CD0(char const*, unsigned long long);   // 0x00000001409A9CD0
@@ -126,30 +100,30 @@ extern "C" void* memset(void*, int, unsigned long long);
 extern Object_140B69FD0_9 g_0000000145CFCFD0[];   // 0x0000000145CFCFD0
 
 // 0x0000000140B69FD0
-void* DRLG_GenerateJungles(unsigned char nArg1, Object_140B69FD0* pArg2)
+void* DRLG_GenerateJungles(unsigned char nArg1, DRLG_LEVEL* pArg2)
 {
     Object_140B69FD0_1* pLocal1 = (Object_140B69FD0_1*)sub_00000001409AF830(nArg1, 76);
     int nLocal2 = 32;
     int nLocal3 = 3;
     int nLocal4 = 1;
-    Object_140B69FD0_2* pLocal5 = (Object_140B69FD0_2*)pArg2->p1C8;
+    DRLG* pLocal5 = (DRLG*)(*(void **)&pArg2->ptDrlg);
     int nLocal6 = pLocal1->a0C[(unsigned int)pLocal5->n850];
     int nLocal7 = pLocal1->a18[(unsigned int)pLocal5->n850];
     int nLocal8 = nLocal6 / 32;
     int nLocal9 = nLocal7 / 32;
-    int nLocal10 = pArg2->n24;
-    int nLocal11 = pArg2->n28 - nLocal7;
-    int nLocal12 = pArg2->n24 + nLocal6;
-    int nLocal13 = pArg2->n28;
+    int nLocal10 = pArg2->tCoords.nBackCornerTileX;
+    int nLocal11 = pArg2->tCoords.nBackCornerTileY - nLocal7;
+    int nLocal12 = pArg2->tCoords.nBackCornerTileX + nLocal6;
+    int nLocal13 = pArg2->tCoords.nBackCornerTileY;
     int nLocal14 = 0;
     int nLocal15 = 0;
     Object_140B69FD0_3 tLocal16;
     memset(&tLocal16, 0, 240);
-    sub_0000000140B69E40((Object_140B69E40_1*)(&pArg2->n24), (Object_140B69E40*)(&tLocal16.a00[0]), 0, nLocal6, nLocal7);
+    sub_0000000140B69E40((Object_140B69E40_1*)(&pArg2->tCoords.nBackCornerTileX), (Object_140B69E40*)(&tLocal16.a00[0]), 0, nLocal6, nLocal7);
     while (nLocal4 < 3)
     {
-        int nLocal17 = sub_0000000140491100(&pLocal5->n00, nLocal4);
-        int nLocal18 = sub_0000000140491090((D2SeedStrc*)(&pLocal5->n00), 5);
+        int nLocal17 = sub_0000000140491100((unsigned char*)&pLocal5->tSeed, nLocal4);
+        int nLocal18 = sub_0000000140491090((D2SeedStrc*)((unsigned char*)&pLocal5->tSeed), 5);
         sub_0000000140B69E40((Object_140B69E40_1*)(&tLocal16.a00[nLocal17]), (Object_140B69E40*)(&tLocal16.a00[nLocal4]), nLocal18, nLocal6, nLocal7);
         nLocal14 = 0;
         for (; nLocal14 < nLocal4; ++nLocal14)
@@ -216,7 +190,7 @@ L_B6A57D:;
         tLocal16.a00[nLocal14].p40 = sub_00000001409A9CD0((char const*)pLocal36, (long long)(nLocal8 * nLocal9));
         if (!nLocal14)
         {
-            nLocal35 = (int)(long long)sub_0000000140490FC0(&pLocal5->n00, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp", 0x898);
+            nLocal35 = (int)(long long)sub_0000000140490FC0((unsigned char*)&pLocal5->tSeed, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp", 0x898);
         }
         else
         {
@@ -271,7 +245,7 @@ L_B6A736:;
             int nLocal39 = (nLocal14 + 1) * 100 + nLocal4;
             ++nLocal4;
             ((int*)((int*)pLocal27 + nLocal20))[nLocal22 * nLocal21] = nLocal39;
-            if (!nLocal38 || nLocal21 == nLocal34 || sub_0000000140491090((D2SeedStrc*)(&pLocal5->n00), 3))
+            if (!nLocal38 || nLocal21 == nLocal34 || sub_0000000140491090((D2SeedStrc*)((unsigned char*)&pLocal5->tSeed), 3))
             {
                 ++nLocal38;
                 if (nLocal38 >= 2 && nLocal21 > 1 && !((int*)((int*)pLocal29 + (nLocal20 + (nLocal35 ? -1 : 1))))[nLocal22 * nLocal21])
@@ -302,7 +276,7 @@ L_B6A736:;
         }
         while (nLocal37 > 3)
         {
-            int nLocal40 = sub_0000000140491100(&pLocal5->n00, nLocal37);
+            int nLocal40 = sub_0000000140491100((unsigned char*)&pLocal5->tSeed, nLocal37);
             int nLocal41 = 0;
             int nLocal42 = 0;
             nLocal21 = 0;
@@ -419,7 +393,7 @@ L_B6A736:;
         {
             int nLocal46 = ((int*)((int*)pLocal25 + nLocal20))[nLocal22 * nLocal21];
             int nLocal47 = ((int*)((int*)pLocal31 + nLocal20))[nLocal22 * nLocal21];
-            int nLocal48 = (int)(long long)sub_0000000140490FC0(&pLocal5->n00, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp", 0x98A);
+            int nLocal48 = (int)(long long)sub_0000000140490FC0((unsigned char*)&pLocal5->tSeed, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp", 0x98A);
             int nLocal49 = 1;
             int nLocal50 = !nLocal47;
             if (((int*)((int*)pLocal29 + nLocal20))[nLocal22 * nLocal21] == 2)
@@ -516,8 +490,8 @@ L_B6A736:;
                         }
                         }
                     }
-                    nLocal49 = (int)(long long)sub_0000000140490FC0(&pLocal5->n00, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp", 0x9E8) && nLocal49;
-                    nLocal48 = (int)(long long)sub_0000000140490FC0(&pLocal5->n00, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp", 0x9E9);
+                    nLocal49 = (int)(long long)sub_0000000140490FC0((unsigned char*)&pLocal5->tSeed, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp", 0x9E8) && nLocal49;
+                    nLocal48 = (int)(long long)sub_0000000140490FC0((unsigned char*)&pLocal5->tSeed, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp", 0x9E9);
                     nLocal14 = 0;
                     for (; nLocal14 < 4 && nLocal49; ++nLocal14)
                     {
@@ -667,14 +641,14 @@ L_B6A736:;
             }
         }
     }
-    Object_140B69FD0_11* pLocal55 = 0;
+    DRLG_LEVEL* pLocal55 = 0;
     nLocal14 = 0;
     for (; nLocal14 < 3; ++nLocal14)
     {
-        pLocal55 = (Object_140B69FD0_11*)sub_00000001409A68D0(nArg1, (D2DrlgStrc*)pLocal5, nLocal14 + 76);
-        pLocal55->p1D8 = tLocal16.a00[nLocal14].p40;
+        pLocal55 = (DRLG_LEVEL*)sub_00000001409A68D0(nArg1, (DRLG*)pLocal5, nLocal14 + 76);
+        (*(void **)&pLocal55->pnJungleDefs) = tLocal16.a00[nLocal14].p40;
         pLocal55->n1D0 = tLocal16.a00[nLocal14].n48;
-        memcpy(&pLocal55->n24, &tLocal16.a00[nLocal14], 16);
+        memcpy((unsigned char*)&pLocal55->tCoords, &tLocal16.a00[nLocal14], 16);
     }
     void* pLocal56 = sub_0000000141A00380();
     sub_00000001409A9BA0(pLocal56, pLocal25);

@@ -1,5 +1,6 @@
 // Marks the empty cells at the borders of an outdoor level, from each of its corners inwards.
 // iblis: std:c++17
+#include "D2R/Drlg.h"
 struct D2DrlgGridStrc
 {
     char ab00[0x18];                        // 0x00
@@ -12,11 +13,6 @@ struct D2DrlgOutdoorStrc
     int nWidth;                             // 0xB0
     int nHeight;                            // 0xB4
 };
-struct D2DrlgLevelStrc
-{
-    char ab00[0x18];                        // 0x00
-    D2DrlgOutdoorStrc* ptOutdoor;           // 0x18
-};
 unsigned long long sub_0000000140B818B0(D2DrlgGridStrc* ptGrid, int nX, int nY);   // 0x0000000140B818B0
 // iblis: differs the records it takes are written out in this unit
 void sub_0000000140B815D0(D2DrlgGridStrc* ptGrid, int nX, int nY, int nFlag, int nOperation);   // 0x0000000140B815D0
@@ -25,9 +21,9 @@ void sub_0000000140B815D0(D2DrlgGridStrc* ptGrid, int nX, int nY, int nFlag, int
 
 
 // 0x0000000140B66D20
-void DRLGOUTPLACE_SetBlankBorderGridCells(D2DrlgLevelStrc* ptLevel)
+void DRLGOUTPLACE_SetBlankBorderGridCells(DRLG_LEVEL* ptLevel)
 {
-    D2DrlgOutdoorStrc* ptOutdoor = ptLevel->ptOutdoor;
+    D2DrlgOutdoorStrc* ptOutdoor = (*(D2DrlgOutdoorStrc **)&ptLevel->p18);
     int anCorners[4][4] = { { 0, 0, 1, 1 }, { 1, 0, -1, 1 }, { 0, 1, 1, -1 }, { 1, 1, -1, -1 } };
     for (int i = 0; i < 4; ++i)
     {

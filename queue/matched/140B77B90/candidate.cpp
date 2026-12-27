@@ -1,12 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstdlib>
-#include "D2Assert.h"
-
-// The report alone: the condition is tested by the statement around it.
-#define D2_ASSERT_FAIL(text) \
-    ((void)(([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
+#include "D2HaltAssert.h"
 
 struct Object_140B77B90;
 struct Object_140B77B90_1;
@@ -52,12 +46,14 @@ struct Object_140B77B90
 };
 
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
-void sub_00000001409A7A00();   // 0x00000001409A7A00
-void sub_00000001409AC000();   // 0x00000001409AC000
 void sub_0000000140B76F60(unsigned char, int, int, void*, void*, void*, int, int);   // 0x0000000140B76F60
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140B775B0(int, int, void*, void*, void*);   // 0x0000000140B775B0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140B77880(int, int, void*, void*, void*);   // 0x0000000140B77880
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140B77B90
 void sub_0000000140B77B90(unsigned char nArg1, Object_140B77B90_1* pArg2, Object_140B77B90_3* pArg3)
@@ -89,14 +85,8 @@ void sub_0000000140B77B90(unsigned char nArg1, Object_140B77B90_1* pArg2, Object
                 {
                     if (sub_0000000140B77880(nLocal13, nLocal12, pArg2, pLocal4, pArg3) && pArg3->an11C[pArg2->n60] < sub_0000000140491090(&pLocal1->n30, 100))
                     {
-                        if (pLocal4->n14 == 0)
-                        {
-                            sub_00000001409A7A00();
 #line 630 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\TileSub.cpp"
-                            D2_ASSERT_FAIL("ptCluster->nSubstitutions");
-                            sub_00000001409AC000();
-                            exit(-1);
-                        }
+                        D2_HALT_ASSERT_TEXT(pLocal4->n14, "ptCluster->nSubstitutions");
                         int nLocal14 = 0;
                         int nLocal15 = sub_0000000140491100(&pLocal1->n30, pLocal4->n14);
                         nLocal14 = (pLocal4->n08 + 1) * (nLocal15 + 1);

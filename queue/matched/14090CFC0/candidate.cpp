@@ -1,11 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2R/Drlg.h"
 
-struct ROOM;
-struct ROOM
-{
-    char _unk0x00[0x68];
-    unsigned char n68;                      // 0x68
-};
 
 int sub_000000014090E630(void*);   // 0x000000014090E630
 // iblis: differs the types here are placeholders, and the code is the same

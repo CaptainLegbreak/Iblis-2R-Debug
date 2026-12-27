@@ -1,12 +1,6 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
-
-// The report alone: the condition is tested by the statement around it.
-#define D2_ASSERT_FAIL(text) \
-    ((void)(([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
+#include "D2HaltAssert.h"
 
 struct Object_140B83880;
 struct Object_140B839C0;
@@ -27,32 +21,17 @@ struct Object_140B81E20_1
 
 typedef void(*Fn_g_00000001499BDFA0)(void*,void*);
 extern Fn_g_00000001499BDFA0 g_00000001499BDFA0[];   // 0x00000001499BDFA0
-void sub_00000001409A7A00();   // 0x00000001409A7A00
-void sub_00000001409AC000();   // 0x00000001409AC000
 void sub_0000000140B815D0(void*, int, int, void*, int);   // 0x0000000140B815D0
 bool sub_0000000140B83880(Object_140B83880*, int, int);   // 0x0000000140B83880
 void* sub_0000000140B839C0(Object_140B839C0*, int, int);   // 0x0000000140B839C0
-extern "C" void exit(int);
 
 // 0x0000000140B81E20
 void sub_0000000140B81E20(void* pArg1, Object_140B81E20* pArg2, void* pArg3, int nArg4, int nArg5)
 {
-    if (!sub_0000000140B83880((Object_140B83880*)pArg1, pArg2->n00, pArg2->n04))
-    {
-        sub_00000001409A7A00();
 #line 238 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgGrid.cpp"
-        D2_ASSERT_FAIL("sVerifyGridAndInput(ptGrid, ptVertex->nX, ptVertex->nY)");
-        sub_00000001409AC000();
-        exit(-1);
-    }
-    if (!sub_0000000140B83880((Object_140B83880*)pArg1, pArg2->p10->n00, pArg2->p10->n04))
-    {
-        sub_00000001409A7A00();
+    D2_HALT_ASSERT_TEXT(sub_0000000140B83880((Object_140B83880*)pArg1, pArg2->n00, pArg2->n04), "sVerifyGridAndInput(ptGrid, ptVertex->nX, ptVertex->nY)");
 #line 239 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgGrid.cpp"
-        D2_ASSERT_FAIL("sVerifyGridAndInput(ptGrid, ptVertex->ptNext->nX, ptVertex->ptNext->nY)");
-        sub_00000001409AC000();
-        exit(-1);
-    }
+    D2_HALT_ASSERT_TEXT(sub_0000000140B83880((Object_140B83880*)pArg1, pArg2->p10->n00, pArg2->p10->n04), "sVerifyGridAndInput(ptGrid, ptVertex->ptNext->nX, ptVertex->ptNext->nY)");
     if (pArg2->n00 == pArg2->p10->n00 && pArg2->n04 == pArg2->p10->n04)
     {
         sub_0000000140B815D0(pArg1, pArg2->n00, pArg2->n04, pArg3, nArg4);
@@ -103,14 +82,8 @@ void sub_0000000140B81E20(void* pArg1, Object_140B81E20* pArg2, void* pArg3, int
     {
         ++nLocal4;
     }
-    if (!((long long*)g_00000001499BDFA0)[nArg4])
-    {
-        sub_00000001409A7A00();
 #line 295 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgGrid.cpp"
-        D2_ASSERT_FAIL("sgpfnGridOperaters[eOp]");
-        sub_00000001409AC000();
-        exit(-1);
-    }
+    D2_HALT_ASSERT_TEXT(((long long*)g_00000001499BDFA0)[nArg4], "sgpfnGridOperaters[eOp]");
     void* pLocal6;
     while (nLocal2 != nLocal3 || nLocal4 != nLocal5)
     {

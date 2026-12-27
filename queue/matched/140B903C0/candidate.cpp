@@ -1,8 +1,8 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2R/Drlg.h"
 
 struct Object_140B903C0;
 struct Object_140B903C0_1;
-struct Object_140B903C0_2;
 struct Object_140B903C0_3;
 struct Object_140B903C0_3
 {
@@ -11,11 +11,6 @@ struct Object_140B903C0_3
     int n10;                                // 0x10
     char _unk0x14[0x14];
     Object_140B903C0_3* p28;                // 0x28
-};
-struct Object_140B903C0_2
-{
-    char _unk0x00[0x18];
-    Object_140B903C0_1* p18;                // 0x18
 };
 struct Object_140B903C0_1
 {
@@ -31,14 +26,15 @@ struct Object_140B903C0
 };
 
 int sub_0000000140A2B880(void*, int, int);   // 0x0000000140A2B880
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140B818B0(void*, int, int);   // 0x0000000140B818B0
 
 // 0x0000000140B903C0
-int sub_0000000140B903C0(Object_140B903C0_2* pArg1, Object_140B903C0_3* pArg2, int nArg3, int nArg4, Object_140B903C0* pArg5)
+int sub_0000000140B903C0(DRLG_LEVEL* pArg1, Object_140B903C0_3* pArg2, int nArg3, int nArg4, Object_140B903C0* pArg5)
 {
     if (nArg3 == pArg5->n00 && nArg4 == pArg5->n04)
         return 1;
-    Object_140B903C0_1* pLocal1 = pArg1->p18;
+    Object_140B903C0_1* pLocal1 = (*(Object_140B903C0_1 **)&pArg1->p18);
     void* pLocal2 = &pLocal1->nA8;
     if (!sub_0000000140A2B880(pLocal2, nArg3, nArg4))
         return 0;

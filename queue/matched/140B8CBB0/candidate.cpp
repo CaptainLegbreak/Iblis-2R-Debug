@@ -1,5 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2R/Drlg.h"
 
 enum
 {
@@ -7,7 +8,6 @@ enum
 };
 struct Object_140B8CBB0;
 struct Object_140B8CBB0_1;
-struct Owner_1402BC040;
 struct Object_140B8CBB0_1
 {
     char _unk0x00[0x24];
@@ -20,25 +20,19 @@ struct Object_140B8CBB0
     int nB0;                                // 0xB0
     int nB4;                                // 0xB4
 };
-struct Owner_1402BC040
-{
-    char _unk0x00[0x18];
-    Object_140B8CBB0* p18;                  // 0x18
-    char _unk0x20[0x1D8];
-    int eLevelId;                           // 0x1F8
-};
 
 void* sub_00000001409AF930(unsigned char, int);   // 0x00000001409AF930
-void sub_0000000140B629A0(unsigned char, Owner_1402BC040*, int, int, int, int, bool);   // 0x0000000140B629A0
+void sub_0000000140B629A0(unsigned char, DRLG_LEVEL*, int, int, int, int, bool);   // 0x0000000140B629A0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140B8CBB0
-void Connect(unsigned char nArg1, Owner_1402BC040* ptDrlgLevel)
+void Connect(unsigned char nArg1, DRLG_LEVEL* ptDrlgLevel)
 {
 #line 930 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"
     D2_ASSERT(ptDrlgLevel);
 #line 931 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"
     D2_ASSERT(ptDrlgLevel->eLevelId == LEVEL_ID_ACT5_BARRICADE_1);
-    Object_140B8CBB0* ptLevelData = ptDrlgLevel->p18;
+    Object_140B8CBB0* ptLevelData = (*(Object_140B8CBB0 **)&ptDrlgLevel->p18);
 #line 934 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"
     D2_ASSERT(ptLevelData);
     int nLocal1 = 880;

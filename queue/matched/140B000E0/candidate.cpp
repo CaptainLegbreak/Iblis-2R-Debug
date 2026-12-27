@@ -1,7 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2R/Seed.h"
 
-struct D2SeedStrc;
-struct Object_140A3EBC0;
 struct Object_140B000E0;
 struct Object_140B000E0_1;
 struct D2HirelingDataStrc;
@@ -49,15 +48,12 @@ struct Object_140B000E0
     char _unk0x58[0x24];
     int n7C;                                // 0x7C
 };
-struct Object_140A3EBC0
-{
-    char _unk0x00[0x10];
-};
 
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-void sub_0000000140A3EBC0(Object_140A3EBC0*);   // 0x0000000140A3EBC0
+void sub_0000000140A3EBC0(D2SeedStrc*);   // 0x0000000140A3EBC0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
 void* sub_0000000140A8CFB0(unsigned char, int, int, int, void*);   // 0x0000000140A8CFB0
 // iblis: differs the types here are placeholders, and the code is the same
@@ -66,8 +62,8 @@ int sub_0000000140B007E0(int, int);   // 0x0000000140B007E0
 // 0x0000000140B000E0
 int sub_0000000140B000E0(int nArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5, D2HirelingDataStrc* pArg6)
 {
-    Object_140A3EBC0 tLocal1;
-    Object_140A3EBC0* pLocal2 = &tLocal1;
+    D2SeedStrc tLocal1;
+    D2SeedStrc* pLocal2 = &tLocal1;
     sub_0000000140A3EBC0(pLocal2);
     sub_0000000140A3EC10((D2SeedStrc*)pLocal2, nArg3);
     int nLocal3 = 0;

@@ -1,17 +1,12 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2R/Drlg.h"
 
 struct Object_140B4E200;
-struct Object_140B4E200_1;
 struct Object_140B4E200_2;
 struct Object_140B4E200_2
 {
     char _unk0x00[0x30];
     Object_140B4E200_2* p30;                // 0x30
-};
-struct Object_140B4E200_1
-{
-    char _unk0x00[0xB0];
-    Object_140B4E200* pB0;                  // 0xB0
 };
 struct Object_140B4E200
 {
@@ -27,12 +22,13 @@ struct Object_140B4E200
 void sub_0000000140B50450(void*, void*);   // 0x0000000140B50450
 void sub_0000000140B504E0(void*, void*);   // 0x0000000140B504E0
 void Clear(void*);   // 0x0000000140B836D0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000141A00380();   // 0x0000000141A00380
 
 // 0x0000000140B4E200
-void sub_0000000140B4E200(Object_140B4E200_1* pArg1)
+void sub_0000000140B4E200(DRLG_ROOM* pArg1)
 {
-    Object_140B4E200* pLocal1 = pArg1->pB0;
+    Object_140B4E200* pLocal1 = (*(Object_140B4E200 **)&pArg1->pB0);
     if (!pLocal1)
         return;
     if (pLocal1->n00 & 2)
@@ -53,5 +49,5 @@ void sub_0000000140B4E200(Object_140B4E200_1* pArg1)
     }
     void* pLocal5 = sub_0000000141A00380();
     sub_0000000140B50450(pLocal5, pLocal1);
-    pArg1->pB0 = nullptr;
+    (*(Object_140B4E200 **)&pArg1->pB0) = nullptr;
 }

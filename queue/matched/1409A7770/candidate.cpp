@@ -1,12 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstdlib>
-#include "D2Assert.h"
-
-// The report alone: the condition is tested by the statement around it.
-#define D2_ASSERT_FAIL(text) \
-    ((void)(([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
+#include "D2HaltAssert.h"
 
 struct Object_1409A7770;
 struct Object_1409A7770
@@ -17,8 +11,6 @@ struct Object_1409A7770
     int an24[1];                            // 0x24
 };
 
-void sub_00000001409A7A00();   // 0x00000001409A7A00
-void sub_00000001409AC000();   // 0x00000001409AC000
 
 // 0x00000001409A7770
 void* sub_00000001409A7770(Object_1409A7770* pArg1, int nArg2, int nArg3, int nArg4)
@@ -28,14 +20,8 @@ void* sub_00000001409A7770(Object_1409A7770* pArg1, int nArg2, int nArg3, int nA
         if (pArg1->an04[nLocal1] == nArg2)
         {
             pArg1->an24[nLocal1] = nArg3;
-            if ((nArg4 != -1 && nArg4 != nLocal1 ? 0 : 1) == 0)
-            {
-                sub_00000001409A7A00();
 #line 1153 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"
-                D2_ASSERT_FAIL("nExit == -1 || nExit == ii");
-                sub_00000001409AC000();
-                exit(-1);
-            }
+            D2_HALT_ASSERT_TEXT(nArg4 != -1 && nArg4 != nLocal1 ? 0 : 1, "nExit == -1 || nExit == ii");
             return pArg1;
         }
     }
@@ -49,31 +35,13 @@ void* sub_00000001409A7770(Object_1409A7770* pArg1, int nArg2, int nArg3, int nA
     }
     else
     {
-        if ((pArg1->an04[nArg4] == 0 ? 1 : 0) == 0)
-        {
-            sub_00000001409A7A00();
 #line 1173 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"
-            D2_ASSERT_FAIL("ptVisInfo->peVisibleLevels[nExit] == LEVEL_ID_NONE");
-            sub_00000001409AC000();
-            exit(-1);
-        }
-        if ((pArg1->an24[nArg4] == -1 ? 1 : 0) == 0)
-        {
-            sub_00000001409A7A00();
+        D2_HALT_ASSERT_TEXT(pArg1->an04[nArg4] == 0, "ptVisInfo->peVisibleLevels[nExit] == LEVEL_ID_NONE");
 #line 1174 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"
-            D2_ASSERT_FAIL("ptVisInfo->pnWarpLevels[nExit] == WARP_NONE");
-            sub_00000001409AC000();
-            exit(-1);
-        }
+        D2_HALT_ASSERT_TEXT(pArg1->an24[nArg4] == -1, "ptVisInfo->pnWarpLevels[nExit] == WARP_NONE");
     }
-    if ((nArg4 >= 0 && nArg4 < 8 ? 1 : 0) == 0)
-    {
-        sub_00000001409A7A00();
 #line 1178 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"
-        D2_ASSERT_FAIL("nExit >= 0 && nExit < LEVEL_VIS_MAX");
-        sub_00000001409AC000();
-        exit(-1);
-    }
+    D2_HALT_ASSERT_TEXT(nArg4 >= 0 && nArg4 < 8, "nExit >= 0 && nExit < LEVEL_VIS_MAX");
     pArg1->an04[nArg4] = nArg2;
     pArg1->an24[nArg4] = nArg3;
     return pArg1;

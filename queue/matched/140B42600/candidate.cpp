@@ -1,11 +1,6 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
-#include "D2Assert.h"
-
-// The report alone: the condition is tested by the statement around it.
-#define D2_ASSERT_FAIL(text) \
-    ((void)(([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
+#include "D2HaltAssert.h"
+#include "D2R/Drlg.h"
 
 // The check that stays in every build: the same record under another title, and 2 where an assert has true.
 struct VerifySite { const char* szFile; int nLine; const char* szMessage; const char* szTitle; const char* szExpression; unsigned char nKind; };
@@ -15,14 +10,12 @@ struct VerifySite { const char* szFile; int nLine; const char* szMessage; const 
         return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
 
 struct Object_1409C3C80;
-struct Object_140A2A820_1;
 struct Object_140B3EEC0_1;
 struct D2PresetRegionStrc;
 struct Object_140B81D10;
 struct Object_140B83330;
 struct Object_140B83330_1;
 struct Object_140B83740;
-struct Object_140B42600;
 struct Object_140B42600_1;
 struct Object_140B42600_3;
 struct D2PresetFileStrc;
@@ -40,19 +33,6 @@ struct Object_140B42600_12
     int n00;                            // 0x00
     int n04;                            // 0x04
     int n08;                            // 0x08
-};
-struct Object_140B42600
-{
-    char _unk0x00[0x34];
-    Object_140B42600_12 a34[33];
-    char _unk0x1C0[0x8];
-    void* p1C8;                         // 0x1C8
-    char _unk0x1D0[0x14];
-    unsigned char n1E4;                 // 0x1E4
-    char _unk0x1E5[0x13];
-    int n1F8;                           // 0x1F8
-    char _unk0x1FC[0x4];
-    int n200;                           // 0x200
 };
 struct Object_140B42600_3
 {
@@ -139,12 +119,11 @@ struct D2ObjectsTxt
     unsigned char nOperateFlags;        // 0x127
 };
 
-void sub_00000001409A7A00();   // 0x00000001409A7A00
 void* sub_00000001409A9CD0(void*, void*);   // 0x00000001409A9CD0
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_00000001409AC000();   // 0x00000001409AC000
 void* sub_00000001409C3C80(Object_1409C3C80*);   // 0x00000001409C3C80
-void* sub_0000000140A2A820(unsigned char, Object_140A2A820_1*, int);   // 0x0000000140A2A820
+void* sub_0000000140A2A820(unsigned char, DRLG*, int);   // 0x0000000140A2A820
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140A82780(unsigned char, unsigned int);   // 0x0000000140A82780
 int DataTablesGetNumObjects(unsigned char);   // 0x0000000140A82890
 int sub_0000000140B39FB0(unsigned char, void*, unsigned char);   // 0x0000000140B39FB0
@@ -163,13 +142,12 @@ void sub_0000000140B83330(Object_140B83330_1*, void*, Object_140B83330*, int, vo
 void sub_0000000140B83740(Object_140B83740*);   // 0x0000000140B83740
 void* sub_0000000141A00380();   // 0x0000000141A00380
 extern "C" void* memset(void*, int, unsigned long long);
-extern "C" void exit(int);
 
 // 0x0000000140B42600
-void sub_0000000140B42600(unsigned char nArg1, Object_140B42600* pArg2, void* pArg3, void* pArg4, D2PresetRegionStrc* pArg5, unsigned char nArg6)
+void sub_0000000140B42600(unsigned char nArg1, DRLG_LEVEL* pArg2, void* pArg3, void* pArg4, D2PresetRegionStrc* pArg5, unsigned char nArg6)
 {
-    void* pLocal1 = pArg2->p1C8;
-    void* pLocal2 = sub_0000000140A2A820(nArg1, (Object_140A2A820_1*)pLocal1, pArg2->n1F8);
+    void* pLocal1 = pArg2->ptDrlg;
+    void* pLocal2 = sub_0000000140A2A820(nArg1, (DRLG*)pLocal1, pArg2->eLevelId);
     unsigned int nLocal3 = 16;
     int nLocal4 = 0;
     nLocal4 = 0;
@@ -189,17 +167,11 @@ void sub_0000000140B42600(unsigned char nArg1, Object_140B42600* pArg2, void* pA
     {
         return;
     }
-    if ((!pArg5->ptFile) == false)
-    {
-        sub_00000001409A7A00();
 #line 2024 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
-        D2_ASSERT_FAIL("ptRegion->ptFile == nullptr");
-        sub_00000001409AC000();
-        exit(-1);
-    }
+    D2_HALT_ASSERT_TEXT(!pArg5->ptFile, "ptRegion->ptFile == nullptr");
     void* pLocal8 = &pArg5->p08->a40[pArg5->n04];
     sub_0000000140B3EEC0(nArg1, (Object_140B3EEC0_1*)(&pArg5->ptFile), pLocal8);
-    sub_0000000140B41330(nArg1, pArg5, &pArg2->n1E4);
+    sub_0000000140B41330(nArg1, pArg5, &pArg2->tSeed);
 #line 2032 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
     BC_VERIFY_TEXT(pArg5->ptFile->n14 == pArg5->n20, "ptRegion->ptFile->nSizeX == ptRegion->tCoords.nSizeTileX");
 #line 2033 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
@@ -259,14 +231,8 @@ void sub_0000000140B42600(unsigned char nArg1, Object_140B42600* pArg2, void* pA
                         {
                             if (((int*)pArg5->p68)[nLocal30] == nLocal25)
                             {
-                                if ((((int*)pArg5->p70)[nLocal30] == nLocal26) == false)
-                                {
-                                    sub_00000001409A7A00();
 #line 2102 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
-                                    D2_ASSERT_FAIL("ptRegion->pnPopStyle[jj] == nSequence");
-                                    sub_00000001409AC000();
-                                    exit(-1);
-                                }
+                                D2_HALT_ASSERT_TEXT(((int*)pArg5->p70)[nLocal30] == nLocal26, "ptRegion->pnPopStyle[jj] == nSequence");
                                 ((Object_140B42600_11*)pArg5->p80)[nLocal30].n08 = nLocal20;
                                 ((Object_140B42600_11*)pArg5->p80)[nLocal30].n0C = nLocal19;
                                 break;
@@ -274,14 +240,8 @@ void sub_0000000140B42600(unsigned char nArg1, Object_140B42600* pArg2, void* pA
                         }
                         if (nLocal30 == nLocal7)
                         {
-                            if ((nLocal7 < nLocal6) == false)
-                            {
-                                sub_00000001409A7A00();
 #line 2113 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
-                                D2_ASSERT_FAIL("nPopsFound < nPops");
-                                sub_00000001409AC000();
-                                exit(-1);
-                            }
+                            D2_HALT_ASSERT_TEXT(nLocal7 < nLocal6, "nPopsFound < nPops");
                             ((int*)pArg5->p68)[nLocal7] = nLocal25;
                             ((int*)pArg5->p70)[nLocal7] = nLocal26;
                             ((Object_140B42600_11*)pArg5->p80)[nLocal7].n00 = nLocal20;
@@ -291,34 +251,28 @@ void sub_0000000140B42600(unsigned char nArg1, Object_140B42600* pArg2, void* pA
                     }
                     if (nLocal5 && nLocal25 >= 30 && nLocal25 <= 33)
                     {
-                        if ((pArg2->n200 < 32) == false)
-                        {
-                            sub_00000001409A7A00();
 #line 2128 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
-                            D2_ASSERT_FAIL("ptDrlgLevel->nPositions < MAX_DRLG_POSITIONS");
-                            sub_00000001409AC000();
-                            exit(-1);
-                        }
-                        pArg2->a34[pArg2->n200].n00 = nLocal20 + pArg5->nX;
-                        pArg2->a34[pArg2->n200].n04 = nLocal19 + pArg5->nY;
+                        D2_HALT_ASSERT_TEXT(pArg2->nPositions < 32, "ptDrlgLevel->nPositions < MAX_DRLG_POSITIONS");
+                        pArg2->at34[pArg2->nPositions].n00 = nLocal20 + pArg5->nX;
+                        pArg2->at34[pArg2->nPositions].n04 = nLocal19 + pArg5->nY;
                         switch (nLocal25)
                         {
                         case 30:
-                            pArg2->a34[pArg2->n200].n08 = nLocal26;
+                            pArg2->at34[pArg2->nPositions].n08 = nLocal26;
                             break;
                         case 31:
-                            pArg2->a34[pArg2->n200].n08 = nLocal26 + 5;
+                            pArg2->at34[pArg2->nPositions].n08 = nLocal26 + 5;
                             break;
                         case 32:
-                            pArg2->a34[pArg2->n200].n08 = 10;
+                            pArg2->at34[pArg2->nPositions].n08 = 10;
                             break;
                         case 33:
-                            pArg2->a34[pArg2->n200].n08 = 11;
+                            pArg2->at34[pArg2->nPositions].n08 = 11;
                             break;
                         case 34:
-                            pArg2->a34[pArg2->n200].n08 = 12;
+                            pArg2->at34[pArg2->nPositions].n08 = 12;
                         }
-                        ++pArg2->n200;
+                        ++pArg2->nPositions;
                     }
                 }
             }
@@ -328,14 +282,8 @@ void sub_0000000140B42600(unsigned char nArg1, Object_140B42600* pArg2, void* pA
     }
     if (nLocal6)
     {
-        if ((nLocal7 <= nLocal6) == false)
-        {
-            sub_00000001409A7A00();
 #line 2154 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
-            D2_ASSERT_FAIL("nPopsFound <= nPops");
-            sub_00000001409AC000();
-            exit(-1);
-        }
+        D2_HALT_ASSERT_TEXT(nLocal7 <= nLocal6, "nPopsFound <= nPops");
         sub_0000000140B42410((D2PresetRegionStrc*)pArg5, nLocal7);
     }
     if (nLocal5)

@@ -1,7 +1,7 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2R/Drlg.h"
 
 struct Object_140B41D30;
-struct D2DrlgLevelStrc;
 struct Object_140B41D30_2;
 struct Object_140B41D30_3;
 struct Object_140B41D30_4;
@@ -30,11 +30,6 @@ struct Object_140B41D30_2
     char _unk0x00[0x10];
     Object_140B41D30_3* p10;                // 0x10
 };
-struct D2DrlgLevelStrc
-{
-    char _unk0x00[0x48];
-    Object_140B41D30* p48;                  // 0x48
-};
 struct Object_140B41D30
 {
     char _unk0x00[0x8];
@@ -53,9 +48,9 @@ void Clear(void*);   // 0x0000000140B836D0
 // iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140B41D30
-void sub_0000000140B41D30(D2DrlgLevelStrc* pArg1)
+void sub_0000000140B41D30(DRLG_ROOM* pArg1)
 {
-    Object_140B41D30* pLocal1 = pArg1->p48;
+    Object_140B41D30* pLocal1 = (*(Object_140B41D30 **)&pArg1->p48);
     if (!pLocal1)
         return;
     Object_140B41D30_2* pLocal2 = pLocal1->p08;

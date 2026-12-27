@@ -1,14 +1,8 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstdlib>
-#include "D2Assert.h"
+#include "D2HaltAssert.h"
+#include "D2R/Drlg.h"
 
-// The report alone: the condition is tested by the statement around it.
-#define D2_ASSERT_FAIL(text) \
-    ((void)(([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-
-struct Object_140B6F540;
 struct Object_140B6F540_1;
 struct Object_140B6F540_2;
 struct Object_140B6F540_2
@@ -27,37 +21,18 @@ struct Object_140B6F540_1
     char _unk0x00[0x20];
     unsigned char n20;                      // 0x20
 };
-struct Object_140B6F540
-{
-    char _unk0x00[0x90];
-    Object_140B6F540_1* p90;                // 0x90
-};
 
-void sub_00000001409A7A00();   // 0x00000001409A7A00
-void sub_00000001409AC000();   // 0x00000001409AC000
 bool sub_00000001409AC8F0(void*);   // 0x00000001409AC8F0
 void sub_0000000140B4D7F0(void*, void*);   // 0x0000000140B4D7F0
 
 // 0x0000000140B6F540
-void sub_0000000140B6F540(Object_140B6F540* pArg1)
+void sub_0000000140B6F540(DRLG_ROOM* ptRoom)
 {
-    if (!pArg1)
-    {
-        sub_00000001409A7A00();
 #line 1508 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
-        D2_ASSERT_FAIL("ptRoom");
-        sub_00000001409AC000();
-        exit(-1);
-    }
-    if (!pArg1->p90)
-    {
-        sub_00000001409A7A00();
+    D2_HALT_ASSERT(ptRoom);
 #line 1509 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
-        D2_ASSERT_FAIL("ptRoom->ptDrlgTiles");
-        sub_00000001409AC000();
-        exit(-1);
-    }
-    Object_140B6F540_2* pLocal1 = (Object_140B6F540_2*)(&pArg1->p90->n20);
+    D2_HALT_ASSERT_TEXT((Object_140B6F540_1 *)ptRoom->ptDrlgTiles, "ptRoom->ptDrlgTiles");
+    Object_140B6F540_2* pLocal1 = (Object_140B6F540_2*)(&((Object_140B6F540_1 *)ptRoom->ptDrlgTiles)->n20);
     void* pLocal2 = &pLocal1->n20;
     sub_0000000140B4D7F0(pLocal2, pLocal1->p38);
     Object_140B6F540_2* pLocal3 = pLocal1;

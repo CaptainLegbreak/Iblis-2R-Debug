@@ -1,14 +1,8 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstdlib>
-#include "D2Assert.h"
+#include "D2HaltAssert.h"
+#include "D2R/Drlg.h"
 
-// The report alone: the condition is tested by the statement around it.
-#define D2_ASSERT_FAIL(text) \
-    ((void)(([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-
-struct Object_140B71BD0;
 struct Object_140B71BD0_1;
 struct Object_140B71BD0_2;
 struct Object_140B71BD0_2
@@ -30,35 +24,20 @@ struct Object_140B71BD0_1
     Object_140B71BD0_2* p08;                // 0x08
     Object_140B71BD0_1* p10;                // 0x10
 };
-struct Object_140B71BD0
-{
-    char _unk0x00[0x68];
-    int n68;                                // 0x68
-    int n6C;                                // 0x6C
-    char _unk0x70[0x20];
-    Object_140B71BD0_1** p90;               // 0x90
-};
 
-void sub_00000001409A7A00();   // 0x00000001409A7A00
-void sub_00000001409AC000();   // 0x00000001409AC000
 int sub_0000000140A2B8F0(void*, int, int);   // 0x0000000140A2B8F0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140B71BD0
-void* sub_0000000140B71BD0(Object_140B71BD0* pArg1, int nArg2, long long nArg3, int nArg4, int nArg5)
+void* sub_0000000140B71BD0(DRLG_ROOM* ptRoom, int nArg2, long long nArg3, int nArg4, int nArg5)
 {
-    if (!pArg1)
-    {
-        sub_00000001409A7A00();
 #line 888 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
-        D2_ASSERT_FAIL("ptRoom");
-        sub_00000001409AC000();
-        exit(-1);
-    }
-    if (!pArg1->p90)
+    D2_HALT_ASSERT(ptRoom);
+    if (!(*(Object_140B71BD0_1 ***)&ptRoom->ptDrlgTiles))
         return nullptr;
-    if (!sub_0000000140A2B8F0(&pArg1->n68, nArg4, nArg5))
+    if (!sub_0000000140A2B8F0(&ptRoom->tCoords.nBackCornerTileX, nArg4, nArg5))
         return nullptr;
-    for (Object_140B71BD0_1* pLocal1 = *pArg1->p90; pLocal1; pLocal1 = pLocal1->p10)
+    for (Object_140B71BD0_1* pLocal1 = *(*(Object_140B71BD0_1 ***)&ptRoom->ptDrlgTiles); pLocal1; pLocal1 = pLocal1->p10)
     {
         Object_140B71BD0_2* pLocal2 = pLocal1->p08;
         if (pLocal1->n00 != 0 && nArg2 == 0)
@@ -67,7 +46,7 @@ void* sub_0000000140B71BD0(Object_140B71BD0* pArg1, int nArg2, long long nArg3, 
             continue;
         while (pLocal2)
         {
-            if (pLocal2->n08 + pArg1->n68 == nArg4 && pLocal2->n0C + pArg1->n6C == nArg5)
+            if (pLocal2->n08 + ptRoom->tCoords.nBackCornerTileX == nArg4 && pLocal2->n0C + ptRoom->tCoords.nBackCornerTileY == nArg5)
             {
                 if (pLocal2->n28 == 4)
                 {

@@ -1,5 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2R/Drlg.h"
 
 // The check that stays in every build: the same record under another title, and 2 where an assert has true.
 struct VerifySite
@@ -21,17 +22,11 @@ enum
     LEVEL_ID_NONE = 0,
 };
 struct Object_140A2A820;
-struct Object_140A2A820_1;
 struct Object_140A2A820_2;
 struct Object_140A2A820_2
 {
     char _unk0x00[0x48];
     unsigned char n48;                      // 0x48
-};
-struct Object_140A2A820_1
-{
-    char _unk0x00[0x118];
-    Object_140A2A820* p118;                 // 0x118
 };
 struct Object_140A2A820
 {
@@ -44,9 +39,9 @@ struct Object_140A2A820
 void* sub_00000001409AF830(unsigned char, int);   // 0x00000001409AF830
 
 // 0x0000000140A2A820
-void* sub_0000000140A2A820(unsigned char nArg1, Object_140A2A820_1* pArg2, int nArg3)
+void* sub_0000000140A2A820(unsigned char nArg1, DRLG* pArg2, int nArg3)
 {
-    Object_140A2A820* ptVisInfo = pArg2->p118;
+    Object_140A2A820* ptVisInfo = (*(Object_140A2A820 **)&pArg2->p118);
     while (ptVisInfo)
     {
 #line 1221 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgRoom.cpp"

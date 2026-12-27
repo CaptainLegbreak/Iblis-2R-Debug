@@ -1,14 +1,12 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2R/Drlg.h"
 
 struct D2ClientStrc;
-struct D2DrlgLevelStrc;
 struct Object_140C6B6F0;
 struct Object_140C6B6F0_1;
 struct Object_140C6B6F0_2;
 struct Object_140C6B6F0_3;
 struct Object_140C6B6F0_4;
-struct ROOM;
-struct UNIT;
 struct Object_140C6B6F0_4
 {
     char _unk0x00[0x90];
@@ -39,21 +37,16 @@ struct Object_140C6B6F0_1
 struct Object_140C6B6F0
 {
     char _unk0x00[0x18];
-    D2DrlgLevelStrc* p18;               // 0x18
+    DRLG_ROOM* p18;                  // 0x18
     char _unk0x20[0x60];
     int n80;                                // 0x80
     int n84;                                // 0x84
-};
-struct D2DrlgLevelStrc
-{
-    char _unk0x00[0xA0];
-    Object_140C6B6F0_3* pA0;                // 0xA0
 };
 
 void DUNGEON_GetAdjacentRoomsListFromRoom(ROOM*, ROOM***, int*);   // 0x000000014090BA80
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409A2420(UNIT*, int, int, int);   // 0x00000001409A2420
-void* sub_00000001409AD400(unsigned char, D2DrlgLevelStrc*);   // 0x00000001409AD400
+void* sub_00000001409AD400(unsigned char, DRLG_ROOM*);   // 0x00000001409AD400
 // iblis: differs the types here are placeholders, and the code is the same
 int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
 // iblis: differs the types here are placeholders, and the code is the same
@@ -79,7 +72,7 @@ bool sub_0000000140C6B6F0(Object_140C6B6F0_1* pArg1, int nArg2, unsigned int nAr
     for (unsigned int nLocal4 = 0; nLocal4 < nLocal2; ++nLocal4)
     {
         sub_00000001409AD400(pArg1->p10->n106, pLocal1[(unsigned long long)nLocal4]->p18);
-        for (Object_140C6B6F0_3* pLocal5 = pLocal1[(unsigned long long)nLocal4]->p18->pA0; pLocal5; pLocal5 = pLocal5->p10)
+        for (Object_140C6B6F0_3* pLocal5 = (*(Object_140C6B6F0_3 **)&pLocal1[(unsigned long long)nLocal4]->p18->pA0); pLocal5; pLocal5 = pLocal5->p10)
         {
             int nLocal6;
             int nLocal7;

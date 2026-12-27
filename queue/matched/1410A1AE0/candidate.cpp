@@ -1,5 +1,6 @@
 // iblis: std:c++17
 #include <xmmintrin.h>
+#include "D2R/Drlg.h"
 
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
@@ -7,7 +8,6 @@ struct Buffer;
 struct LevelTranslationLayer;
 struct Object_1403D4670;
 struct Object_1403D46C0;
-struct Object_140A2A2E0;
 struct Object_14106F770;
 struct Object_1410A91D0;
 struct Object_1410CA130;
@@ -51,7 +51,6 @@ struct Object_1410A1AE0_31;
 struct Object_1410A1AE0_32;
 struct Object_1410A1AE0_33;
 struct Object_1410A1AE0_34;
-struct Object_1410A1AE0_35;
 struct Object_1410A1AE0_36;
 struct Object_1410A1AE0_37;
 struct Object_1410A1AE0_38;
@@ -238,13 +237,6 @@ struct Object_1410A1AE0_34
     char _unk0x00[0x8];
     void* p08;                          // 0x08
 };
-struct Object_1410A1AE0_35
-{
-    char _unk0x00[0x48];
-    void* p48;                          // 0x48
-    char _unk0x50[0x170];
-    void* p1C0;                         // 0x1C0
-};
 struct Object_1410A1AE0_36
 {
     char _unk0x00[0x8];
@@ -426,7 +418,8 @@ bool sub_00000001405D53E0(void*, void*);   // 0x00000001405D53E0
 void* sub_00000001406806C0(void*);   // 0x00000001406806C0
 // iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001406DCC70(void*, int);   // 0x00000001406DCC70
-void* sub_0000000140A2A2E0(Object_140A2A2E0*);   // 0x0000000140A2A2E0
+void* sub_0000000140A2A2E0(DRLG_ROOM*);   // 0x0000000140A2A2E0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014106B400(void*);   // 0x000000014106B400
 // iblis: differs the library's own name and prototype
 void* sub_000000014106B420(void*);   // 0x000000014106B420
@@ -744,12 +737,12 @@ bool sub_00000001410A1AE0(Object_1410A1AE0* pArg1)
                         Object_1410A1AE0_34* pLocal77 = (Object_1410A1AE0_34*)sub_0000000141129AB0(pLocal76, &pLocal67->n00);
                         if (pLocal77 != sub_0000000141128720(&pArg1->n2B0))
                         {
-                            Object_1410A1AE0_35* pLocal78 = (Object_1410A1AE0_35*)pLocal77->p08;
+                            DRLG_ROOM* pLocal78 = (DRLG_ROOM*)pLocal77->p08;
                             if (pLocal78->p48)
                             {
                                 unsigned char nLocal80;
                                 void* pLocal79 = Allocator_143E5C680(&nLocal80);
-                                void* pLocal81 = sub_0000000140A2A2E0((Object_140A2A2E0*)pLocal78);
+                                void* pLocal81 = sub_0000000140A2A2E0((DRLG_ROOM*)pLocal78);
                                 String_1410A1AE0 tText82;
                                 String_143E5C680(&tText82, pLocal81, (unsigned long long)pLocal79);
                                 unsigned char nLocal84;
@@ -758,7 +751,7 @@ bool sub_00000001410A1AE0(Object_1410A1AE0* pArg1)
                                 Object_1410A1AE0_37 tLocal86;
                                 sub_0000000140354F20(&tLocal86, pLocal85, pLocal83);
                                 tLocal86.nB8 = (unsigned char)sub_000000014106F770((Object_14106F770*)sub_000000014106B400(&pLocal75->n08));
-                                tLocal86.nC0 = (unsigned __int64)pLocal78->p1C0;
+                                tLocal86.nC0 = (unsigned __int64)pLocal78->uniqueId;
                                 D2Value1414FAA90Strc(&tLocal86.nC8, &tText82);
                                 sub_000000014112EEF0(&tLocal63, &tLocal86);
                                 sub_000000014110BD30((Object_14110BD30*)(&tLocal86));
@@ -855,7 +848,7 @@ bool sub_00000001410A1AE0(Object_1410A1AE0* pArg1)
                             Object_1410A1AE0_53* pLocal133 = (Object_1410A1AE0_53*)pLocal131;
                             if (pLocal133->p08->p98 == tLocal116.p00)
                             {
-                                void* pLocal134 = bcGetBaseName(sub_0000000140A2A2E0((Object_140A2A2E0*)pLocal133->p08));
+                                void* pLocal134 = bcGetBaseName(sub_0000000140A2A2E0((DRLG_ROOM*)pLocal133->p08));
                                 void* pLocal135 = (void*)((long long*)g_00000001499FA430)[pLocal133->p08->n7C];
                                 void* pLocal136;
                                 if (UnitGetCenterRoom() && pLocal133->p00 == ((Object_1410A1AE0_55*)UnitGetCenterRoom())->p18->p1C0)
