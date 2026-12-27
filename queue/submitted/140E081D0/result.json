@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E081D0",
+ "target": "MONSTERAI_ClearTargetOverride",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140618C80",
+  "0x0000000140618EF0",
+  "0x0000000140E081D0"
+ ],
+ "imports": {},
+ "source_sha256": "3625208a2b97e1ac4dd3b0afca026f98635870a73a37e3c009f4d3d01aeb6443",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:43:13",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

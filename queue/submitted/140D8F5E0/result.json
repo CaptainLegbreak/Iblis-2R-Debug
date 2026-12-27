@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D8F5E0",
+ "target": "OBJECTS_InitHandler",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403A9280",
+  "0x0000000140491090",
+  "0x0000000140D8F5E0",
+  "0x0000000140D97DA0",
+  "0x0000000140D981E0",
+  "0x0000000140D98260"
+ ],
+ "imports": {},
+ "source_sha256": "ffb1b5aa6361dd0550c5562d2cd342450ee24665925a00c44ca6d16f2fbf8964",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:43:01",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

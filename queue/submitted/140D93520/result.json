@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D93520",
+ "target": "OBJECTS_SpawnActChest",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403A9280",
+  "0x0000000140491090",
+  "0x0000000140D93520",
+  "0x0000000140D98560"
+ ],
+ "imports": {},
+ "source_sha256": "ae14757292d9e020755ce3cc83604b0b3500df6e83577d85ad528ec77028d013",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:43:02",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

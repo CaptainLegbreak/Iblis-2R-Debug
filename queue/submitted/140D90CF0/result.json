@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D90CF0",
+ "target": "OBJECTS_PopulateRoomWithGroups",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403A9280",
+  "0x0000000140491090",
+  "0x0000000140D90CF0",
+  "0x0000000140D97DE0",
+  "0x0000000140D98520"
+ ],
+ "imports": {},
+ "source_sha256": "36cec5fb39dca042d07efbdd30dfc0e65953a071dbc18006d234c961c5ef46d7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:43:02",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

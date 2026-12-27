@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E32170",
+ "target": "SKILLS_AuraCallback_ApplyCorpseExplosionDamage",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140389360",
+  "0x0000000140389CE0",
+  "0x0000000140391D20",
+  "0x0000000140391DF0",
+  "0x0000000140E32170",
+  "0x0000000140E35380"
+ ],
+ "imports": {},
+ "source_sha256": "5167423e2ba04b89852fd78cb9f0c76459ba44507cd6004a8211a82ac46ccfae",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:43:23",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

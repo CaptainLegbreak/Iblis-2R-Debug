@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E03C40",
+ "target": "MonsterTestSummonerFlag",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140618C80",
+  "0x0000000140618EF0",
+  "0x0000000140E03C40"
+ ],
+ "imports": {},
+ "source_sha256": "78d7c2957a3cdcf1bdafb643cbc943281f8fb5481111c32e40a9d86aed016065",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:43:11",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

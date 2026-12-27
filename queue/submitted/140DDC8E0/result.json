@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DDC8E0",
+ "target": "MISSILES_SyncToClient",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140389360",
+  "0x0000000140389CE0",
+  "0x0000000140391D20",
+  "0x0000000140391DF0",
+  "0x00000001403A69C0",
+  "0x00000001403A6FE0",
+  "0x00000001403A7C30",
+  "0x00000001403A7D10",
+  "0x00000001403A81B0",
+  "0x00000001403A9650",
+  "0x0000000140DDC8E0",
+  "0x0000000140DDDBF0",
+  "0x0000000140DDDE90"
+ ],
+ "imports": {},
+ "source_sha256": "67b491ac119cdad8ce807f3047bd3e5f9f3a8ddf246bc6b7d42eb3c2e6ffcbd7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:43:05",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

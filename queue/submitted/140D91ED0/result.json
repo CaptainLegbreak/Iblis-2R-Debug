@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D91ED0",
+ "target": "OBJECTS_InitFunction02_Urn",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403A9280",
+  "0x0000000140491090",
+  "0x0000000140D91ED0"
+ ],
+ "imports": {},
+ "source_sha256": "1a6345b2d37ee378d7d81ea45ea29177a07dc719fbdef013c769940a6ae343c3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:43:02",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

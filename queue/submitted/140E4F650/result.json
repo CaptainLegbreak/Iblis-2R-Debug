@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E4F650",
+ "target": "SKILLS_CreateCurvingMissileRing",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403A9280",
+  "0x0000000140E4F650"
+ ],
+ "imports": {},
+ "source_sha256": "dc2eba5ec2bff6fe1495dd7844f3dcf33fde1512bf1ebf6050900c7b4224dcfd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:43:31",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

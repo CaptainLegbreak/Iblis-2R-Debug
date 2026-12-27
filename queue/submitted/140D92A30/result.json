@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D92A30",
+ "target": "OBJECTS_InitFunction_SpawnMonsterGroups",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403A9280",
+  "0x0000000140490F20",
+  "0x0000000140490FC0",
+  "0x0000000140D92A30"
+ ],
+ "imports": {},
+ "source_sha256": "341fb488a6e08da22eda52fb0c3670e102944734bf154b86636f6302c57d346a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:43:02",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

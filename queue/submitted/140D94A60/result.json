@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D94A60",
+ "target": "OBJECTS_SpawnBarrel",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403A9280",
+  "0x0000000140491090",
+  "0x0000000140D94A60",
+  "0x0000000140D97A20"
+ ],
+ "imports": {},
+ "source_sha256": "04b5bdaa7bb6b33697fc2175e8f1ea93c7e29ebd22dfe56bb113d6865b3c1b86",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:43:03",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}
