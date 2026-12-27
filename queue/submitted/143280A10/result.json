@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143280A10",
+ "target": "OnEvent",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143280A10"
+ ],
+ "imports": {},
+ "source_sha256": "d4a9b3c0f53fe04088f1507a392ba954eb90e962daabf1c5ed719cdc703a1205",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:02:26",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}
