@@ -9,9 +9,9 @@ struct Object_1433A04F0_1
 struct Object_1433A04F0
 {
     char _unk0x00[0x8];
-    unsigned int n08;                       // 0x08
+    unsigned int NumQueueSyncPoints;        // 0x08
     char _unk0x0C[0x14];
-    Object_1433A04F0_1 at20[1];             // 0x20
+    Object_1433A04F0_1 pQueueSyncPoints[1]; // 0x20
 };
 
 namespace pmD3DX12Residency { namespace Internal { namespace QueueSyncPoint {
@@ -24,9 +24,9 @@ namespace pmD3DX12Residency { namespace Internal { namespace DeviceWideSyncPoint
 // 0x00000001433A04F0
 unsigned char pmD3DX12Residency::Internal::DeviceWideSyncPoint::IsCompleted(Object_1433A04F0* pArg1)
 {
-    for (unsigned int i = 0; i < pArg1->n08; ++i)
+    for (unsigned int i = 0; i < pArg1->NumQueueSyncPoints; ++i)
     {
-        if (!pmD3DX12Residency::Internal::QueueSyncPoint::IsCompleted(&pArg1->at20[(unsigned long long)i]))
+        if (!pmD3DX12Residency::Internal::QueueSyncPoint::IsCompleted(&pArg1->pQueueSyncPoints[(unsigned long long)i]))
             return 0;
     }
     return 1;

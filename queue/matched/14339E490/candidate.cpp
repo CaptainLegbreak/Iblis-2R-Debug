@@ -6,46 +6,45 @@ struct Object_14101D360;
 struct Object_14327DCC0;
 struct Object_14327DCC0_1;
 struct Object_1433A07A0;
-struct Object_1433A9790;
-struct Object_1433A9790_1;
+struct D3D12_COMMAND_QUEUE_DESC;
+struct pmCmdQueueDesc;
 struct Target_143362DD0;
 struct Object_14339E490;
 struct Object_14339E490_1;
-struct Object_14339E490_2;
 struct Object_14339E490_3;
 struct Object_14339E490_4;
 struct Object_14339E490
 {
     char _unk0x00[0x68];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
 };
 struct Object_14339E490_1
 {
     char _unk0x00[0x20];
-    Object_14339E490* p20;              // 0x20
+    Object_14339E490* p20;                  // 0x20
     char _unk0x28[0x8];
-    void* p30;                          // 0x30
-    unsigned int n38;                   // 0x38
+    void* p30;                              // 0x30
+    unsigned int n38;                       // 0x38
     char _unk0x3C[0x4];
-    unsigned char n40;                  // 0x40
+    unsigned char n40;                      // 0x40
     char _unk0x41[0x7];
-    void* p48;                          // 0x48
-    void* p50;                          // 0x50
+    void* p48;                              // 0x48
+    void* p50;                              // 0x50
 };
-struct Object_14339E490_2
+struct D3D12_COMMAND_QUEUE_DESC
 {
-    int n00;                            // 0x00
+    int Type;                               // 0x00
     char _unk0x04[0xC];
 };
 struct Object_14339E490_3
 {
-    unsigned int n00;                   // 0x00
+    unsigned int n00;                       // 0x00
     char _unk0x04[0xC];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
 };
 struct Object_14339E490_4
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Interface_14339E490
 {
@@ -97,7 +96,7 @@ void sub_0000000143362DD0(void*, Target_143362DD0*, char const*);   // 0x0000000
 void* sub_000000014336DA30(void*);   // 0x000000014336DA30
 void* sub_000000014336DA90(void*);   // 0x000000014336DA90
 void* sub_00000001433A07A0(Object_1433A07A0*, void*, int);   // 0x00000001433A07A0
-void sub_00000001433A9790(void*, Object_1433A9790*, Object_1433A9790_1*);   // 0x00000001433A9790
+void sub_00000001433A9790(void*, D3D12_COMMAND_QUEUE_DESC*, pmCmdQueueDesc*);   // 0x00000001433A9790
 
 extern int g_00000001481A4E50[];   // 0x00000001481A4E50
 
@@ -107,9 +106,9 @@ void* sub_000000014339E490(Object_14339E490_1* pArg1, void* pArg2, Object_14339E
     void* pLocal1 = pArg1->p20->p68;
     if (!pArg1->p30)
     {
-        Object_14339E490_2 d3dDesc = {};
-        d3dDesc.n00 = g_00000001481A4E50[pArg3->n00];
-        sub_00000001433A9790(pArg1, (Object_1433A9790*)(&d3dDesc), (Object_1433A9790_1*)pArg3);
+        D3D12_COMMAND_QUEUE_DESC d3dDesc = {};
+        d3dDesc.Type = g_00000001481A4E50[pArg3->n00];
+        sub_00000001433A9790(pArg1, (D3D12_COMMAND_QUEUE_DESC*)(&d3dDesc), (pmCmdQueueDesc*)pArg3);
         int nLocal3 = ((Interface_14339E490*)pLocal1)->vf8(&d3dDesc, g_00000001481AB500, sub_000000014336DA30(&pArg1->p30));
         if (nLocal3 < 0)
         {

@@ -18,7 +18,7 @@ struct Object_1433982C0_6;
 struct Object_1433982C0_7;
 struct Object_1433982C0_8;
 struct Object_1433982C0_9;
-struct Object_1433C0AE0_1;
+struct pmResourceBarrier;
 struct Object_1433C1120_1;
 struct Object_1433982C0_15
 {
@@ -262,7 +262,7 @@ void sub_000000014339B840(void*);   // 0x000000014339B840
 void* sub_000000014339F670(void*, void*, unsigned char, unsigned char);   // 0x000000014339F670
 // iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001433B33D0(void*);   // 0x00000001433B33D0
-void pmInsertResourceBarrier(Object_1433C1120_1*, Object_1433C0AE0_1*);   // 0x00000001433C0AE0
+void pmInsertResourceBarrier(Object_1433C1120_1*, pmResourceBarrier*);   // 0x00000001433C0AE0
 
 // 0x00000001433982C0
 void sub_00000001433982C0(Object_1433982C0* pArg1)
@@ -281,7 +281,7 @@ void sub_00000001433982C0(Object_1433982C0* pArg1)
             if ((Byte(pLocal2->n11) == Byte(2) || Byte(pLocal2->n11) == Byte(3)) && Byte(pLocal2->n08) != Byte(14))
             {
                 Object_1433982C0_3 tLocal3 = {};
-                pmInsertResourceBarrier((Object_1433C1120_1*)(&pArg1->n38), (Object_1433C0AE0_1*)sub_000000014339F670(&tLocal3, pLocal2->p00, pLocal2->n08, 14));
+                pmInsertResourceBarrier((Object_1433C1120_1*)(&pArg1->n38), (pmResourceBarrier*)sub_000000014339F670(&tLocal3, pLocal2->p00, pLocal2->n08, 14));
             }
         }
         if (pArg1->n390)
@@ -290,7 +290,7 @@ void sub_00000001433982C0(Object_1433982C0* pArg1)
             if ((Byte(pLocal4->n11) == Byte(2) || Byte(pLocal4->n11) == Byte(3)) && Byte(pLocal4->n08) != Byte(14))
             {
                 Object_1433982C0_6 tLocal5 = {};
-                pmInsertResourceBarrier((Object_1433C1120_1*)(&pArg1->n38), (Object_1433C0AE0_1*)sub_000000014339F670(&tLocal5, pLocal4->p00, pLocal4->n08, 14));
+                pmInsertResourceBarrier((Object_1433C1120_1*)(&pArg1->n38), (pmResourceBarrier*)sub_000000014339F670(&tLocal5, pLocal4->p00, pLocal4->n08, 14));
             }
         }
         if (!sub_00000001433B33D0(&pArg1->n38))
@@ -307,7 +307,7 @@ void sub_00000001433982C0(Object_1433982C0* pArg1)
                 if (Byte(pLocal7->n08) != Byte(14))
                 {
                     Object_1433982C0_9 tLocal11 = {};
-                    pmInsertResourceBarrier((Object_1433C1120_1*)(&pArg1->n38), (Object_1433C0AE0_1*)sub_000000014339F670(&tLocal11, pLocal7->p00, 14, pLocal7->n08));
+                    pmInsertResourceBarrier((Object_1433C1120_1*)(&pArg1->n38), (pmResourceBarrier*)sub_000000014339F670(&tLocal11, pLocal7->p00, 14, pLocal7->n08));
                 }
             }
             if (Byte(pLocal7->n11) == Byte(0))
@@ -330,7 +330,7 @@ void sub_00000001433982C0(Object_1433982C0* pArg1)
                 if (Byte(pLocal13->n08) != Byte(14))
                 {
                     Object_1433982C0_14 tLocal17 = {};
-                    pmInsertResourceBarrier((Object_1433C1120_1*)(&pArg1->n38), (Object_1433C0AE0_1*)sub_000000014339F670(&tLocal17, pLocal13->p00, 14, pLocal13->n08));
+                    pmInsertResourceBarrier((Object_1433C1120_1*)(&pArg1->n38), (pmResourceBarrier*)sub_000000014339F670(&tLocal17, pLocal13->p00, 14, pLocal13->n08));
                 }
             }
             bool depthDiscard = Byte(pLocal13->n11) == Byte(0);

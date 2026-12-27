@@ -8,9 +8,7 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Object_1432B3A10;
-struct Object_143365170;
-struct Object_1433651E0;
-struct Object_143365220;
+struct D3D12_RESOURCE_BARRIER;
 struct Object_14339B840;
 struct Object_14339B840_1;
 struct Object_14339B840_2;
@@ -31,32 +29,32 @@ struct Object_14339B840_16;
 struct Object_14339B840
 {
     char _unk0x00[0x30];
-    void* p30;                          // 0x30
-    unsigned char n38;                  // 0x38
+    void* p30;                              // 0x30
+    unsigned char n38;                      // 0x38
     char _unk0x39[0x1F];
-    void* p58;                          // 0x58
+    void* p58;                              // 0x58
 };
 struct Object_14339B840_1
 {
     char _unk0x00[0x18];
-    unsigned char n18;                  // 0x18
+    unsigned char n18;                      // 0x18
 };
 struct Object_14339B840_2
 {
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
-    unsigned char n10;                  // 0x10
-    unsigned char n11;                  // 0x11
-    unsigned char n12;                  // 0x12
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+    unsigned char n10;                      // 0x10
+    unsigned char n11;                      // 0x11
+    unsigned char n12;                      // 0x12
     char _unk0x13[0x1];
-    int n14;                            // 0x14
+    int n14;                                // 0x14
 };
 struct Object_14339B840_3
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x50];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
 };
 struct Object_14339B840_4
 {
@@ -65,89 +63,89 @@ struct Object_14339B840_4
 struct Object_14339B840_5
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
-    unsigned char n18;                  // 0x18
+    void* p10;                              // 0x10
+    unsigned char n18;                      // 0x18
     char _unk0x19[0x4F];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
 };
 struct Object_14339B840_6
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x50];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
 };
 struct Object_14339B840_7
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x50];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
 };
 struct Object_14339B840_8
 {
     char _unk0x00[0x20];
-    void* p20;                          // 0x20
-    unsigned char n28;                  // 0x28
+    void* p20;                              // 0x20
+    unsigned char n28;                      // 0x28
     char _unk0x29[0xB];
-    int n34;                            // 0x34
-    void* p38;                          // 0x38
+    int n34;                                // 0x34
+    void* p38;                              // 0x38
 };
 struct Object_14339B840_9
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x50];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
 };
 struct Object_14339B840_10
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x50];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
 };
 struct Object_14339B840_11
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x50];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
 };
 struct Object_14339B840_12
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x50];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
 };
 struct Object_14339B840_13
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x50];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
 };
 struct Object_14339B840_14
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x50];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
 };
 struct Object_14339B840_15
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x50];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
 };
 struct Object_14339B840_16
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x50];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
 };
 struct Interface_14339B840
 {
@@ -184,13 +182,13 @@ bool sub_00000001432B3A10(Object_1432B3A10*);   // 0x00000001432B3A10
 // iblis: differs the caller takes one byte
 int sub_0000000143364E40(unsigned char, unsigned char);   // 0x0000000143364E40
 namespace pm_dx12 {
-void InitTransitionResource(Object_143365170*, void*, int, int, int, int);   // 0x0000000143365170
+void InitTransitionResource(D3D12_RESOURCE_BARRIER*, void*, int, int, int, int);   // 0x0000000143365170
 }
 namespace pm_dx12 {
-void InitUavBarrier(Object_1433651E0*, void*);   // 0x00000001433651E0
+void InitUavBarrier(D3D12_RESOURCE_BARRIER*, void*);   // 0x00000001433651E0
 }
 namespace pm_dx12 {
-void InitAliasingBarrier(Object_143365220*, void*, void*);   // 0x0000000143365220
+void InitAliasingBarrier(D3D12_RESOURCE_BARRIER*, void*, void*);   // 0x0000000143365220
 }
 bool sub_0000000143365DC0(void*, void*);   // 0x0000000143365DC0
 void* sub_00000001433B29B0(void*);   // 0x00000001433B29B0
@@ -222,7 +220,7 @@ void sub_000000014339B840(Object_14339B840* pArg1)
         case 2:
         {
             Object_14339B840_3* pLocal7 = (Object_14339B840_3*)pLocal6->p00;
-            pm_dx12::InitTransitionResource((Object_143365170*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal7->p10, -1, g_00000001481A4C30[(unsigned int)pLocal6->n10], g_00000001481A4BF8[(unsigned int)pLocal6->n11], g_00000001481A4BF8[(unsigned int)pLocal6->n12]);
+            pm_dx12::InitTransitionResource((D3D12_RESOURCE_BARRIER*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal7->p10, -1, g_00000001481A4C30[(unsigned int)pLocal6->n10], g_00000001481A4BF8[(unsigned int)pLocal6->n11], g_00000001481A4BF8[(unsigned int)pLocal6->n12]);
             sub_0000000143365DC0(pArg1->p58, pLocal7->p68);
             break;
         }
@@ -231,28 +229,28 @@ void sub_000000014339B840(Object_14339B840* pArg1)
         case 6:
         {
             Object_14339B840_5* pLocal8 = (Object_14339B840_5*)pLocal6->p00;
-            pm_dx12::InitTransitionResource((Object_143365170*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal8->p10, pLocal6->n14, g_00000001481A4C30[(unsigned int)pLocal6->n10], sub_0000000143364E40((unsigned char)sub_00000001432B3A10((Object_1432B3A10*)(&pLocal8->n18)), pLocal6->n11), sub_0000000143364E40((unsigned char)sub_00000001432B3A10((Object_1432B3A10*)(&pLocal8->n18)), pLocal6->n12));
+            pm_dx12::InitTransitionResource((D3D12_RESOURCE_BARRIER*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal8->p10, pLocal6->n14, g_00000001481A4C30[(unsigned int)pLocal6->n10], sub_0000000143364E40((unsigned char)sub_00000001432B3A10((Object_1432B3A10*)(&pLocal8->n18)), pLocal6->n11), sub_0000000143364E40((unsigned char)sub_00000001432B3A10((Object_1432B3A10*)(&pLocal8->n18)), pLocal6->n12));
             sub_0000000143365DC0(pArg1->p58, pLocal8->p68);
             break;
         }
         case 3:
         {
             Object_14339B840_6* pLocal9 = (Object_14339B840_6*)pLocal6->p00;
-            pm_dx12::InitUavBarrier((Object_1433651E0*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal9 ? pLocal9->p10 : 0);
+            pm_dx12::InitUavBarrier((D3D12_RESOURCE_BARRIER*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal9 ? pLocal9->p10 : 0);
             sub_0000000143365DC0(pArg1->p58, pLocal9 ? pLocal9->p68 : 0);
             break;
         }
         case 7:
         {
             Object_14339B840_7* pLocal10 = (Object_14339B840_7*)pLocal6->p00;
-            pm_dx12::InitUavBarrier((Object_1433651E0*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal10 ? pLocal10->p10 : 0);
+            pm_dx12::InitUavBarrier((D3D12_RESOURCE_BARRIER*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal10 ? pLocal10->p10 : 0);
             sub_0000000143365DC0(pArg1->p58, pLocal10 ? pLocal10->p68 : 0);
             break;
         }
         case 8:
         {
             Object_14339B840_8* pLocal11 = (Object_14339B840_8*)pLocal6->p00;
-            pm_dx12::InitTransitionResource((Object_143365170*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal11->p20, pLocal11->n34, 0, sub_0000000143364E40((unsigned char)sub_00000001432B3A10((Object_1432B3A10*)(&pLocal11->n28)), pLocal6->n11), sub_0000000143364E40((unsigned char)sub_00000001432B3A10((Object_1432B3A10*)(&pLocal11->n28)), pLocal6->n12));
+            pm_dx12::InitTransitionResource((D3D12_RESOURCE_BARRIER*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal11->p20, pLocal11->n34, 0, sub_0000000143364E40((unsigned char)sub_00000001432B3A10((Object_1432B3A10*)(&pLocal11->n28)), pLocal6->n11), sub_0000000143364E40((unsigned char)sub_00000001432B3A10((Object_1432B3A10*)(&pLocal11->n28)), pLocal6->n12));
             sub_0000000143365DC0(pArg1->p58, pLocal11->p38);
             break;
         }
@@ -260,7 +258,7 @@ void sub_000000014339B840(Object_14339B840* pArg1)
         {
             Object_14339B840_9* pLocal12 = (Object_14339B840_9*)pLocal6->p00;
             Object_14339B840_10* pLocal13 = (Object_14339B840_10*)pLocal6->p08;
-            pm_dx12::InitAliasingBarrier((Object_143365220*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal12 ? pLocal12->p10 : 0, pLocal13 ? pLocal13->p10 : 0);
+            pm_dx12::InitAliasingBarrier((D3D12_RESOURCE_BARRIER*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal12 ? pLocal12->p10 : 0, pLocal13 ? pLocal13->p10 : 0);
             sub_0000000143365DC0(pArg1->p58, pLocal12 ? pLocal12->p68 : 0);
             sub_0000000143365DC0(pArg1->p58, pLocal13 ? pLocal13->p68 : 0);
             break;
@@ -269,7 +267,7 @@ void sub_000000014339B840(Object_14339B840* pArg1)
         {
             Object_14339B840_11* pLocal14 = (Object_14339B840_11*)pLocal6->p00;
             Object_14339B840_12* pLocal15 = (Object_14339B840_12*)pLocal6->p08;
-            pm_dx12::InitAliasingBarrier((Object_143365220*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal14 ? pLocal14->p10 : 0, pLocal15 ? pLocal15->p10 : 0);
+            pm_dx12::InitAliasingBarrier((D3D12_RESOURCE_BARRIER*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal14 ? pLocal14->p10 : 0, pLocal15 ? pLocal15->p10 : 0);
             sub_0000000143365DC0(pArg1->p58, pLocal14 ? pLocal14->p68 : 0);
             sub_0000000143365DC0(pArg1->p58, pLocal15 ? pLocal15->p68 : 0);
             break;
@@ -278,7 +276,7 @@ void sub_000000014339B840(Object_14339B840* pArg1)
         {
             Object_14339B840_13* pLocal16 = (Object_14339B840_13*)pLocal6->p00;
             Object_14339B840_14* pLocal17 = (Object_14339B840_14*)pLocal6->p08;
-            pm_dx12::InitAliasingBarrier((Object_143365220*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal16 ? pLocal16->p10 : 0, pLocal17 ? pLocal17->p10 : 0);
+            pm_dx12::InitAliasingBarrier((D3D12_RESOURCE_BARRIER*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal16 ? pLocal16->p10 : 0, pLocal17 ? pLocal17->p10 : 0);
             sub_0000000143365DC0(pArg1->p58, pLocal16 ? pLocal16->p68 : 0);
             sub_0000000143365DC0(pArg1->p58, pLocal17 ? pLocal17->p68 : 0);
             break;
@@ -287,7 +285,7 @@ void sub_000000014339B840(Object_14339B840* pArg1)
         {
             Object_14339B840_15* pLocal18 = (Object_14339B840_15*)pLocal6->p00;
             Object_14339B840_16* pLocal19 = (Object_14339B840_16*)pLocal6->p08;
-            pm_dx12::InitAliasingBarrier((Object_143365220*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal18 ? pLocal18->p10 : 0, pLocal19 ? pLocal19->p10 : 0);
+            pm_dx12::InitAliasingBarrier((D3D12_RESOURCE_BARRIER*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal18 ? pLocal18->p10 : 0, pLocal19 ? pLocal19->p10 : 0);
             sub_0000000143365DC0(pArg1->p58, pLocal18 ? pLocal18->p68 : 0);
             sub_0000000143365DC0(pArg1->p58, pLocal19 ? pLocal19->p68 : 0);
         }

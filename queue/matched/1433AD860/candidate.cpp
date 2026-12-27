@@ -1,12 +1,12 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct Object_1433AD860;
-struct Object_1433AD860_1;
+namespace pm_dx12 { struct Buffer; }
 struct Object_1433AD860_2;
-struct Object_1433AD860_3;
-struct Object_1433AD860_4;
-struct Object_1433AD860_5;
-struct Object_1433AD860_6;
+namespace pm_dx12 { struct Buffer; }
+namespace pm_dx12 { struct Buffer; }
+namespace pm_dx12 { struct Buffer; }
+struct D3D12_DISPATCH_RAYS_DESC;
 struct Object_1433AD860_7;
 struct Object_1433AD860_7
 {
@@ -88,7 +88,7 @@ struct Object_1433AD860_7
     virtual void Slot75();
     virtual void Slot76(void*);
 };
-struct Object_1433AD860_6
+struct D3D12_DISPATCH_RAYS_DESC
 {
     long long n00;                          // 0x00
     void* p08;                              // 0x08
@@ -101,48 +101,30 @@ struct Object_1433AD860_6
     long long n40;                          // 0x40
     void* p48;                              // 0x48
     void* p50;                              // 0x50
-    int n58;                                // 0x58
-    int n5C;                                // 0x5C
-    int n60;                                // 0x60
+    int Width;                              // 0x58
+    int Height;                             // 0x5C
+    int Depth;                              // 0x60
     char _unk0x64[0x4];
 };
-struct Object_1433AD860_5
-{
-    char _unk0x00[0x18];
-    long long n18;                          // 0x18
-    char _unk0x20[0x48];
-    void* p68;                              // 0x68
-};
-struct Object_1433AD860_4
-{
-    char _unk0x00[0x18];
-    long long n18;                          // 0x18
-    char _unk0x20[0x48];
-    void* p68;                              // 0x68
-};
-struct Object_1433AD860_3
-{
-    char _unk0x00[0x18];
-    long long n18;                          // 0x18
-    char _unk0x20[0x48];
-    void* p68;                              // 0x68
-};
+namespace pm_dx12 { struct Buffer; }
+namespace pm_dx12 { struct Buffer; }
+namespace pm_dx12 { struct Buffer; }
 struct Object_1433AD860_2
 {
-    Object_1433AD860_1* p00;                // 0x00
+    pm_dx12::Buffer* p00;                   // 0x00
     unsigned int n08;                       // 0x08
     unsigned int n0C;                       // 0x0C
-    Object_1433AD860_3* p10;                // 0x10
+    pm_dx12::Buffer* p10;                   // 0x10
     unsigned int n18;                       // 0x18
     unsigned int n1C;                       // 0x1C
     unsigned int n20;                       // 0x20
     char _unk0x24[0x4];
-    Object_1433AD860_4* p28;                // 0x28
+    pm_dx12::Buffer* p28;                   // 0x28
     unsigned int n30;                       // 0x30
     unsigned int n34;                       // 0x34
     unsigned int n38;                       // 0x38
     char _unk0x3C[0x4];
-    Object_1433AD860_5* p40;                // 0x40
+    pm_dx12::Buffer* p40;                   // 0x40
     unsigned int n48;                       // 0x48
     unsigned int n4C;                       // 0x4C
     unsigned int n50;                       // 0x50
@@ -150,13 +132,15 @@ struct Object_1433AD860_2
     int n58;                                // 0x58
     int n5C;                                // 0x5C
 };
-struct Object_1433AD860_1
+namespace pm_dx12 {
+struct Buffer
 {
     char _unk0x00[0x18];
-    long long n18;                          // 0x18
+    long long gpuAddress;                   // 0x18
     char _unk0x20[0x48];
-    void* p68;                              // 0x68
+    void* managedObject;                    // 0x68
 };
+}
 struct Object_1433AD860
 {
     char _unk0x00[0x38];
@@ -173,31 +157,31 @@ void sub_00000001433A1D10(void*);   // 0x00000001433A1D10
 void sub_00000001433AD860(Object_1433AD860* pArg1, Object_1433AD860_2* args)
 {
     sub_00000001433A1D10((char*)pArg1 - 32);
-    Object_1433AD860_1* rayGenShaderRecordBuffer = args->p00;
-    Object_1433AD860_3* missShaderTableBuffer = args->p10;
-    Object_1433AD860_4* hitShaderTableBuffer = args->p28;
-    Object_1433AD860_5* callableShaderTableBuffer = args->p40;
-    Object_1433AD860_6 desc = {};
-    desc.n00 = (unsigned long long)args->n08 + rayGenShaderRecordBuffer->n18;
+    pm_dx12::Buffer* rayGenShaderRecordBuffer = args->p00;
+    pm_dx12::Buffer* missShaderTableBuffer = args->p10;
+    pm_dx12::Buffer* hitShaderTableBuffer = args->p28;
+    pm_dx12::Buffer* callableShaderTableBuffer = args->p40;
+    D3D12_DISPATCH_RAYS_DESC desc = {};
+    desc.n00 = (unsigned long long)args->n08 + rayGenShaderRecordBuffer->gpuAddress;
     desc.p08 = (void*)(unsigned long long)args->n0C;
-    desc.n10 = (unsigned long long)args->n18 + missShaderTableBuffer->n18;
+    desc.n10 = (unsigned long long)args->n18 + missShaderTableBuffer->gpuAddress;
     desc.p18 = (void*)(unsigned long long)args->n1C;
     desc.p20 = (void*)(unsigned long long)args->n20;
-    desc.n28 = (unsigned long long)args->n30 + hitShaderTableBuffer->n18;
+    desc.n28 = (unsigned long long)args->n30 + hitShaderTableBuffer->gpuAddress;
     desc.p30 = (void*)(unsigned long long)args->n34;
     desc.p38 = (void*)(unsigned long long)args->n38;
     if (callableShaderTableBuffer)
     {
-        desc.n40 = (unsigned long long)args->n48 + callableShaderTableBuffer->n18;
+        desc.n40 = (unsigned long long)args->n48 + callableShaderTableBuffer->gpuAddress;
         desc.p48 = (void*)(unsigned long long)args->n4C;
         desc.p50 = (void*)(unsigned long long)args->n50;
     }
-    desc.n58 = args->n54;
-    desc.n5C = args->n58;
-    desc.n60 = args->n5C;
+    desc.Width = args->n54;
+    desc.Height = args->n58;
+    desc.Depth = args->n5C;
     pArg1->p60->Slot76(&desc);
-    sub_0000000143365E10(pArg1->p38, callableShaderTableBuffer ? callableShaderTableBuffer->p68 : nullptr);
-    sub_0000000143365E10(pArg1->p38, rayGenShaderRecordBuffer->p68);
-    sub_0000000143365E10(pArg1->p38, missShaderTableBuffer->p68);
-    sub_0000000143365E10(pArg1->p38, hitShaderTableBuffer->p68);
+    sub_0000000143365E10(pArg1->p38, callableShaderTableBuffer ? callableShaderTableBuffer->managedObject : nullptr);
+    sub_0000000143365E10(pArg1->p38, rayGenShaderRecordBuffer->managedObject);
+    sub_0000000143365E10(pArg1->p38, missShaderTableBuffer->managedObject);
+    sub_0000000143365E10(pArg1->p38, hitShaderTableBuffer->managedObject);
 }

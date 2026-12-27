@@ -5,11 +5,11 @@ struct Object_1432B3BC0;
 struct Object_143392C60;
 struct Object_143392C60_1;
 struct Object_143392C60_2;
-struct Object_143392C60_3;
-struct Object_143392C60_4;
+struct pmExtent3d;
+struct pmBufferTextureCopy;
 struct Object_143392C60_5;
 struct Object_143392C60_6;
-struct Object_143392C60_7;
+struct D3D12_BOX;
 struct Object_143392C60_8;
 struct Object_143392C60_8
 {
@@ -31,19 +31,19 @@ struct Object_143392C60_8
     virtual void Slot15();
     virtual void Slot16(void*, int, int, int, void*, void*);
 };
-struct Object_143392C60_7
+struct D3D12_BOX
 {
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    int n10;                                // 0x10
-    int n14;                                // 0x14
+    int left;                               // 0x00
+    int top;                                // 0x04
+    int front;                              // 0x08
+    int right;                              // 0x0C
+    int bottom;                             // 0x10
+    int back;                               // 0x14
 };
 struct Object_143392C60_6
 {
-    void* p00;                              // 0x00
-    int n08;                                // 0x08
+    void* pResource;                        // 0x00
+    int Type;                               // 0x08
     int _unk0x0C;
     void* p10;                              // 0x10
     int n18;                                // 0x18
@@ -55,29 +55,29 @@ struct Object_143392C60_6
 };
 struct Object_143392C60_5
 {
-    void* p00;                              // 0x00
-    int n08;                                // 0x08
+    void* pResource;                        // 0x00
+    int Type;                               // 0x08
     int _unk0x0C;
-    int n10;                                // 0x10
+    int SubresourceIndex;                   // 0x10
     int _unk0x14;
     void* _unk0x18[3];
 };
-struct Object_143392C60_3
+struct pmExtent3d
 {
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
+    int width;                              // 0x00
+    int height;                             // 0x04
+    int depth;                              // 0x08
 };
-struct Object_143392C60_4
+struct pmBufferTextureCopy
 {
-    unsigned int n00;                       // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
+    unsigned int bufferOffset;              // 0x00
+    int bufferRowPitch;                     // 0x04
+    int textureSlice;                       // 0x08
+    int textureLevel;                       // 0x0C
     int n10;                                // 0x10
     int n14;                                // 0x14
     int n18;                                // 0x18
-    Object_143392C60_3 t1C;                 // 0x1C
+    pmExtent3d textureExtent;               // 0x1C
 };
 struct Object_143392C60_2
 {
@@ -121,42 +121,42 @@ int sub_00000001433C8060(unsigned char);   // 0x00000001433C8060
 int sub_00000001433C8210(unsigned char);   // 0x00000001433C8210
 
 // 0x0000000143392C60
-void sub_0000000143392C60(Object_143392C60_2* pArg1, Object_143392C60* srcTexture_, Object_143392C60_1* dstBuffer_, Object_143392C60_4* region)
+void sub_0000000143392C60(Object_143392C60_2* pArg1, Object_143392C60* srcTexture_, Object_143392C60_1* dstBuffer_, pmBufferTextureCopy* region)
 {
     Object_143392C60* srcTexture = srcTexture_;
     Object_143392C60_1* dstBuffer = dstBuffer_;
     if (!sub_00000001433B33D0(&pArg1->n38))
         sub_000000014339A0A0(pArg1);
     unsigned char format = Format((Object_1432B3A10*)(&srcTexture->n18));
-    Object_143392C60_3 extent;
-    extent = region->t1C;
+    pmExtent3d extent;
+    extent = region->textureExtent;
     if (sub_00000001432B1720(pmGetFormatTypeFlags(sub_00000001433C7FD0(format), 16)))
     {
         int blockWidth = sub_00000001433C8060(format);
         int blockHeight = sub_00000001433C8210(format);
-        extent.n00 = bcAlignUp(extent.n00, blockWidth);
-        extent.n04 = bcAlignUp(extent.n04, blockHeight);
+        extent.width = bcAlignUp(extent.width, blockWidth);
+        extent.height = bcAlignUp(extent.height, blockHeight);
     }
     Object_143392C60_5 srcLocation;
-    srcLocation.p00 = srcTexture->p10;
-    srcLocation.n08 = 0;
-    srcLocation.n10 = sub_00000001433648C0(region->n0C, region->n08, pmPackedTextureDesc::MipLevels((Object_1432B3BC0*)(&srcTexture->n18)));
+    srcLocation.pResource = srcTexture->p10;
+    srcLocation.Type = 0;
+    srcLocation.SubresourceIndex = sub_00000001433648C0(region->textureLevel, region->textureSlice, pmPackedTextureDesc::MipLevels((Object_1432B3BC0*)(&srcTexture->n18)));
     Object_143392C60_6 dstLocation;
-    dstLocation.p00 = dstBuffer->p10;
-    dstLocation.n08 = 1;
-    dstLocation.p10 = (void*)(unsigned long long)region->n00;
+    dstLocation.pResource = dstBuffer->p10;
+    dstLocation.Type = 1;
+    dstLocation.p10 = (void*)(unsigned long long)region->bufferOffset;
     dstLocation.n18 = g_00000001481A4510[(unsigned long long)(unsigned int)format];
-    dstLocation.n1C = extent.n00;
-    dstLocation.n20 = extent.n04;
-    dstLocation.n24 = extent.n08;
-    dstLocation.n28 = region->n04;
-    Object_143392C60_7 srcBox;
-    srcBox.n00 = region->n10;
-    srcBox.n04 = region->n14;
-    srcBox.n08 = region->n18;
-    srcBox.n0C = extent.n00 + srcBox.n00;
-    srcBox.n10 = extent.n04 + srcBox.n04;
-    srcBox.n14 = extent.n08 + srcBox.n08;
+    dstLocation.n1C = extent.width;
+    dstLocation.n20 = extent.height;
+    dstLocation.n24 = extent.depth;
+    dstLocation.n28 = region->bufferRowPitch;
+    D3D12_BOX srcBox;
+    srcBox.left = region->n10;
+    srcBox.top = region->n14;
+    srcBox.front = region->n18;
+    srcBox.right = extent.width + srcBox.left;
+    srcBox.bottom = extent.height + srcBox.top;
+    srcBox.back = extent.depth + srcBox.front;
     pArg1->p30->Slot16(&dstLocation, 0, 0, 0, &srcLocation, &srcBox);
     sub_0000000143365CF0(pArg1->p58, srcTexture->p68);
     sub_0000000143365CF0(pArg1->p58, dstBuffer->p68);

@@ -1,27 +1,27 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_14339F300;
-struct Object_14339F300
+struct pmResourceBarrier;
+struct pmResourceBarrier
 {
-    void* p00;                              // 0x00
-    void* p08;                              // 0x08
-    unsigned char n10;                      // 0x10
-    unsigned char n11;                      // 0x11
-    unsigned char n12;                      // 0x12
+    void* resource;                         // 0x00
+    void* resourceAfter;                    // 0x08
+    unsigned char type;                     // 0x10
+    unsigned char oldState;                 // 0x11
+    unsigned char newState;                 // 0x12
     char _unk0x13;
-    int n14;                                // 0x14
+    int subresource;                        // 0x14
 };
 
 // 0x000000014339F300
-void* sub_000000014339F300(Object_14339F300* pArg1, void* before, void* after)
+void* sub_000000014339F300(pmResourceBarrier* pArg1, void* before, void* after)
 {
-    Object_14339F300 tLocal1;
-    tLocal1.p00 = before;
-    tLocal1.p08 = after;
-    tLocal1.n10 = 9;
-    tLocal1.n11 = 128;
-    tLocal1.n12 = 128;
-    tLocal1.n14 = -1;
+    pmResourceBarrier tLocal1;
+    tLocal1.resource = before;
+    tLocal1.resourceAfter = after;
+    tLocal1.type = 9;
+    tLocal1.oldState = 128;
+    tLocal1.newState = 128;
+    tLocal1.subresource = -1;
     *pArg1 = tLocal1;
     return pArg1;
 }

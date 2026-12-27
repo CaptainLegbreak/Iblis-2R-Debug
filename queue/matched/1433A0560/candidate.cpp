@@ -1,16 +1,18 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Object_1433A0560;
-struct Object_1433A0560_1;
+namespace pmD3DX12Residency { namespace Internal { struct Fence; }}
 struct Object_1433A0560
 {
-    Object_1433A0560_1* p00;            // 0x00
-    unsigned long long n08;             // 0x08
+    pmD3DX12Residency::Internal::Fence* pFence; // 0x00
+    unsigned long long LastUsedValue;       // 0x08
 };
-struct Object_1433A0560_1
+namespace pmD3DX12Residency { namespace Internal {
+struct Fence
 {
-    void* p00;                          // 0x00
+    void* pFence;                           // 0x00
 };
+}}
 struct Interface_1433A0560
 {
     virtual void vf0();
@@ -30,5 +32,5 @@ namespace pmD3DX12Residency { namespace Internal { namespace QueueSyncPoint { bo
 // 0x00000001433A0560
 bool pmD3DX12Residency::Internal::QueueSyncPoint::IsCompleted(Object_1433A0560* pArg1)
 {
-    return (void*)pArg1->n08 <= ((Interface_1433A0560*)pArg1->p00->p00)->vf8();
+    return (void*)pArg1->LastUsedValue <= ((Interface_1433A0560*)pArg1->pFence->pFence)->vf8();
 }

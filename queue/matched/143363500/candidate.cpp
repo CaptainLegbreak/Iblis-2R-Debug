@@ -1,6 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_143354060;
+namespace pm_dx12 { struct CpuDescriptorHandle; }
 struct Object_143363500;
 struct Object_143363500_1;
 struct Object_143363500_2;
@@ -42,7 +42,7 @@ struct Object_143363500
 };
 
 namespace pm_dx12 { namespace DescriptorHeapAllocator {
-void Free(void*, Object_143354060*);   // 0x0000000143354060
+void Free(void*, pm_dx12::CpuDescriptorHandle*);   // 0x0000000143354060
 } }
 void sub_0000000143354090(void*, void*);   // 0x0000000143354090
 void sub_00000001433C3470(void*, void*);   // 0x00000001433C3470
@@ -59,9 +59,9 @@ void sub_0000000143363500(Object_143363500* pArg1, Object_143363500_1* pArg2)
             pLocal2->p10->Slot2();
             pLocal2->p10 = nullptr;
         }
-        pm_dx12::DescriptorHeapAllocator::Free(&pArg1->n4D8, (Object_143354060*)(&pLocal2->n80));
-        pm_dx12::DescriptorHeapAllocator::Free(&pArg1->n8F8, (Object_143354060*)(&pLocal2->nC0));
-        pm_dx12::DescriptorHeapAllocator::Free(&pArg1->n8F8, (Object_143354060*)(&pLocal2->n118));
+        pm_dx12::DescriptorHeapAllocator::Free(&pArg1->n4D8, (pm_dx12::CpuDescriptorHandle*)(&pLocal2->n80));
+        pm_dx12::DescriptorHeapAllocator::Free(&pArg1->n8F8, (pm_dx12::CpuDescriptorHandle*)(&pLocal2->nC0));
+        pm_dx12::DescriptorHeapAllocator::Free(&pArg1->n8F8, (pm_dx12::CpuDescriptorHandle*)(&pLocal2->n118));
         sub_0000000143354090(&pArg1->nA00, &pLocal2->n128);
     }
     pArg2->nAC = 0;

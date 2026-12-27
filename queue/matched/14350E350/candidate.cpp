@@ -10,12 +10,12 @@
 struct Object_14350E350;
 struct Object_14350E350
 {
-    void* p00;                              // 0x00
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    void* p10;                              // 0x10
-    int n18;                                // 0x18
-    int n1C;                                // 0x1C
+    void* dest;                             // 0x00
+    int destpos;                            // 0x08
+    int destsize;                           // 0x0C
+    void* source;                           // 0x10
+    int sourcepos;                          // 0x18
+    int sourcesize;                         // 0x1C
     void* _unk0x20[1];
 };
 
@@ -30,12 +30,12 @@ int sub_00000001437EFEE0(void*, void*, void*, void*, void*, void*);   // 0x00000
 int sub_000000014350E350(void* dest, int* destsize, void* pArg3, int sourcesize)
 {
     Object_14350E350 info;
-    info.p00 = dest;
-    info.n08 = 0;
-    info.n0C = *destsize;
-    info.p10 = pArg3;
-    info.n18 = 0;
-    info.n1C = sourcesize;
+    info.dest = dest;
+    info.destpos = 0;
+    info.destsize = *destsize;
+    info.source = pArg3;
+    info.sourcepos = 0;
+    info.sourcesize = sourcesize;
     int err = sub_00000001437EFEE0((void*)PkwareBufferRead, &info, (void*)PkwareBufferWrite, &info, nullptr, nullptr);
     if (err != 0)
     {
@@ -43,6 +43,6 @@ int sub_000000014350E350(void* dest, int* destsize, void* pArg3, int sourcesize)
         D2_ASSERT_FAIL("Bad Pkware data");
         return 0;
     }
-    *destsize = info.n08;
+    *destsize = info.destpos;
     return 1;
 }

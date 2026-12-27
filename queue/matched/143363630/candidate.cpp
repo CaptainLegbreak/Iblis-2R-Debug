@@ -22,45 +22,45 @@ struct Object_143363630_8;
 struct Object_143363630
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
-    unsigned char n18;                  // 0x18
+    void* p10;                              // 0x10
+    unsigned char n18;                      // 0x18
     char _unk0x19[0xF];
-    unsigned char n28;                  // 0x28
+    unsigned char n28;                      // 0x28
     char _unk0x29[0x3F];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
 };
 struct Object_143363630_1
 {
-    Object_143363630_1();               // 0x000000014101D930
+    Object_143363630_1();                   // 0x000000014101D930
     unsigned char n00, n01, n02, n03, n04, n05, n06, n07, n08, n09;
 };
 struct Object_143363630_3
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_143363630_5
 {
     char _unk0x00[0x68];
-    ID3D12Device* p68;                  // 0x68
+    ID3D12Device* p68;                      // 0x68
     char _unk0x70[0x38];
-    void* pA8;                          // 0xA8
+    void* pA8;                              // 0xA8
     char _unk0xB0[0x220];
-    unsigned char n2D0;                 // 0x2D0
+    unsigned char n2D0;                     // 0x2D0
 };
 struct Object_143363630_6
 {
     char _unk0x00[0x4];
-    int n04;                            // 0x04
-    unsigned char n08;                  // 0x08
+    int n04;                                // 0x04
+    unsigned char n08;                      // 0x08
     char _unk0x09[0x23];
-    float f2C;                          // 0x2C
-    unsigned char n30;                  // 0x30
+    float f2C;                              // 0x2C
+    unsigned char n30;                      // 0x30
     char _unk0x31[0xF];
-    void* p40;                          // 0x40
+    void* p40;                              // 0x40
 };
 struct Object_143363630_8
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 
 extern const IID g_00000001481AB080;   // 0x00000001481AB080

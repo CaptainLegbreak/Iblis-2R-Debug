@@ -9,16 +9,16 @@ struct Object_14350CAA0_3;
 struct Object_14350CAA0_4;
 struct Object_14350CAA0_5;
 struct Object_14350CAA0_6;
-struct Object_14350CAA0_7;
+struct HUFFNODE;
 struct Object_14350CAA0_8;
 struct Object_14350CAA0
 {
     char _unk0x00[0x4];
-    int n04;                            // 0x04
+    int n04;                                // 0x04
     char _unk0x08[0x5078];
-    unsigned char n5080;                // 0x5080
+    unsigned char n5080;                    // 0x5080
     char _unk0x5081[0x17];
-    unsigned char n5098;                // 0x5098
+    unsigned char n5098;                    // 0x5098
 };
 struct Object_14350CAA0_1
 {
@@ -27,43 +27,43 @@ struct Object_14350CAA0_1
 struct Object_14350CAA0_2
 {
     char _unk0x00[0x10];
-    int n10;                            // 0x10
-    unsigned int n14;                   // 0x14
+    int n10;                                // 0x10
+    unsigned int n14;                       // 0x14
 };
 struct Object_14350CAA0_3
 {
     char _unk0x00[0x14];
-    unsigned int n14;                   // 0x14
+    unsigned int n14;                       // 0x14
 };
 struct Object_14350CAA0_4
 {
     char _unk0x00[0x10];
-    int n10;                            // 0x10
-    int n14;                            // 0x14
+    int n10;                                // 0x10
+    int n14;                                // 0x14
 };
 struct Object_14350CAA0_5
 {
     char _unk0x00[0x14];
-    unsigned int n14;                   // 0x14
+    unsigned int n14;                       // 0x14
     char _unk0x18[0x8];
-    void* p20;                          // 0x20
+    void* p20;                              // 0x20
 };
 struct Object_14350CAA0_6
 {
     char _unk0x00[0x14];
-    int n14;                            // 0x14
-    void* p18;                          // 0x18
+    int n14;                                // 0x14
+    void* p18;                              // 0x18
 };
-struct Object_14350CAA0_7
+struct HUFFNODE
 {
     char _unk0x00[0x14];
-    int n14;                            // 0x14
-    void* p18;                          // 0x18
+    int weight;                             // 0x14
+    void* parent;                           // 0x18
 };
 struct Object_14350CAA0_8
 {
     char _unk0x00[0x14];
-    unsigned int n14;                   // 0x14
+    unsigned int n14;                       // 0x14
 };
 
 namespace CHuffman {
@@ -123,14 +123,14 @@ void CHuffman::BuildTree(Object_14350CAA0* pArg1, unsigned char hint)
         pLocal8->n14 = 1;
     }
     Object_14350CAA0_6* pLocal9 = (Object_14350CAA0_6*)sub_0000000143515490(&pArg1->n5098);
-    Object_14350CAA0_7* nextnode;
-    for (; pLocal9 && (nextnode = (Object_14350CAA0_7*)sub_0000000143515BE0(pLocal9), nextnode); pLocal9 = (Object_14350CAA0_6*)sub_0000000143515BE0(nextnode))
+    HUFFNODE* nextnode;
+    for (; pLocal9 && (nextnode = (HUFFNODE*)sub_0000000143515BE0(pLocal9), nextnode); pLocal9 = (Object_14350CAA0_6*)sub_0000000143515BE0(nextnode))
     {
         Object_14350CAA0_5* pLocal11 = (Object_14350CAA0_5*)CHuffman::AllocNode((Object_143514CF0_1*)pArg1, 2);
-        pLocal11->n14 = pLocal9->n14 + nextnode->n14;
+        pLocal11->n14 = pLocal9->n14 + nextnode->weight;
         pLocal11->p20 = pLocal9;
         pLocal9->p18 = pLocal11;
-        nextnode->p18 = pLocal11;
+        nextnode->parent = pLocal11;
         if (pLocal11->n14 >= maxweight)
         {
             maxweight = pLocal11->n14;

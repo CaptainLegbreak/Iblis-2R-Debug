@@ -11,34 +11,34 @@
 struct Mapping_140B55870;
 struct Object_1434F17C0;
 struct Object_1434F4BC0;
-struct Object_1434F4BC0_1;
+struct FILEREC;
 struct Object_1434F4BC0_2;
 struct Object_1434F4BC0
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
-    unsigned int n20;                   // 0x20
-    int n24;                            // 0x24
-    void* p28;                          // 0x28
-    int n30;                            // 0x30
+    void* p10;                              // 0x10
+    void* p18;                              // 0x18
+    unsigned int n20;                       // 0x20
+    int n24;                                // 0x24
+    void* p28;                              // 0x28
+    int n30;                                // 0x30
     char _unk0x34[0x4];
-    void* p38;                          // 0x38
-    void* p40;                          // 0x40
-    int n48;                            // 0x48
-    int n4C;                            // 0x4C
+    void* p38;                              // 0x38
+    void* p40;                              // 0x40
+    int n48;                                // 0x48
+    int n4C;                                // 0x4C
 };
-struct Object_1434F4BC0_1
+struct FILEREC
 {
     char _unk0x00[0x128];
-    void* p128;                         // 0x128
+    void* handle;                           // 0x128
     char _unk0x130[0x8];
-    void* p138;                         // 0x138
+    void* p138;                             // 0x138
 };
 struct Object_1434F4BC0_2
 {
     char _unk0x00[0x1420];
-    unsigned char n1420;                // 0x1420
+    unsigned char n1420;                    // 0x1420
 };
 
 unsigned long sub_0000000142A2EF10(Mapping_140B55870*);   // 0x0000000142A2EF10
@@ -53,12 +53,12 @@ void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 // a local with a destructor
 struct Scoped_1434F4BC0_3
 {
-    Scoped_1434F4BC0_3();   // 0x00000001434FB640
-    ~Scoped_1434F4BC0_3();   // 0x00000001434FBB20
+    Scoped_1434F4BC0_3();                   // 0x00000001434FB640
+    ~Scoped_1434F4BC0_3();                  // 0x00000001434FBB20
     unsigned char a00;
 };
 // 0x00000001434F4BC0
-void* sub_00000001434F4BC0(Object_1434F4BC0_1* file, unsigned int offset, void* pArg3, void* bufferbegin, int bytestoread, unsigned int nArg6, int urgent, void* event, int autodelrequest, int triggerreadthread)
+void* sub_00000001434F4BC0(FILEREC* file, unsigned int offset, void* pArg3, void* bufferbegin, int bytestoread, unsigned int nArg6, int urgent, void* event, int autodelrequest, int triggerreadthread)
 {
     int intrn_valresult = 0;
     while (true)
@@ -82,7 +82,7 @@ void* sub_00000001434F4BC0(Object_1434F4BC0_1* file, unsigned int offset, void* 
     request->p10 = event;
     request->p18 = file;
     request->n20 = offset;
-    request->n24 = file->p128 ? (int)offset : (int)(long long)((char*)file->p138 + (offset / 2));
+    request->n24 = file->handle ? (int)offset : (int)(long long)((char*)file->p138 + (offset / 2));
     request->p28 = (char*)sub_0000000143701610() + nArg6;
     request->n30 = urgent;
     request->p38 = pArg3;

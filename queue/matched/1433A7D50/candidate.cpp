@@ -27,15 +27,15 @@ struct Object_1433A7D50_8;
 struct Object_1433A7D50
 {
     char _unk0x00[0x20];
-    void* p20;                          // 0x20
-    void* p28;                          // 0x28
-    void* p30;                          // 0x30
-    int n38;                            // 0x38
+    void* p20;                              // 0x20
+    void* p28;                              // 0x28
+    void* p30;                              // 0x30
+    int n38;                                // 0x38
     char _unk0x3C[0x4];
-    unsigned char n40;                  // 0x40
+    unsigned char n40;                      // 0x40
     char _unk0x41[0x27];
-    void* p68;                          // 0x68
-    int n70;                            // 0x70
+    void* p68;                              // 0x68
+    int n70;                                // 0x70
 };
 struct Object_1433A7D50_1
 {
@@ -44,48 +44,48 @@ struct Object_1433A7D50_1
 struct Object_1433A7D50_2
 {
     char _unk0x00[0x1];
-    E8 n01;                             // 0x01
+    E8 n01;                                 // 0x01
     char _unk0x02[0xE];
 };
 struct Object_1433A7D50_3
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
     char _unk0x08[0x4];
-    unsigned int n0C;                   // 0x0C
-    int n10;                            // 0x10
-    unsigned char n14;                  // 0x14
+    unsigned int n0C;                       // 0x0C
+    int n10;                                // 0x10
+    unsigned char n14;                      // 0x14
 };
 struct Object_1433A7D50_4
 {
-    unsigned int n00;                   // 0x00
-    int n04;                            // 0x04
-    unsigned int n08;                   // 0x08
+    unsigned int n00;                       // 0x00
+    int n04;                                // 0x04
+    unsigned int n08;                       // 0x08
     int _unk0x0C;
-    unsigned char n10;                  // 0x10
+    unsigned char n10;                      // 0x10
     unsigned char _unk0x11;
     unsigned short _unk0x12;
     int _unk0x14;
-    void* p18;                          // 0x18
-    void* p20;                          // 0x20
+    void* p18;                              // 0x18
+    void* p20;                              // 0x20
 };
 struct Object_1433A7D50_5
 {
     char _unk0x00[0x20];
-    void* p20;                          // 0x20
+    void* m_heapAllocator;                  // 0x20
 };
 struct Object_1433A7D50_6
 {
-    unsigned int n00;                   // 0x00
-    int n04;                            // 0x04
+    unsigned int n00;                       // 0x00
+    int n04;                                // 0x04
 };
 struct Object_1433A7D50_7
 {
-    unsigned int n00;                   // 0x00
+    unsigned int n00;                       // 0x00
 };
 struct Object_1433A7D50_8
 {
     char _unk0x00[0x100];
-    int n100;                           // 0x100
+    int n100;                               // 0x100
 };
 
 void* Min(void*, void*);   // 0x0000000140344000
@@ -121,7 +121,7 @@ void sub_00000001433A7D50(Object_1433A7D50* pArg1, void* cmdList, unsigned int s
     params.tLocal4.n00 = slot;
     params.tLocal4.n08 = 0;
     params.tLocal4.n04 = pLocal1->n0C;
-    params.pLocal5 = (Object_1433A7D50_8*)memoryStream->p20;
+    params.pLocal5 = (Object_1433A7D50_8*)memoryStream->m_heapAllocator;
     if (pLocal1->n14)
     {
         Object_1433A7D50_6* pLocal6 = (Object_1433A7D50_6*)((void**)pArg1->p68 + slot);

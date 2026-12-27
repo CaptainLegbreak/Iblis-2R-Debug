@@ -12,24 +12,24 @@ struct Object_1433913C0;
 struct Object_1433913C0
 {
     char _unk0x00[0x8];
-    void* p08;                          // 0x08
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
+    void* p18;                              // 0x18
     char _unk0x20[0x28];
-    unsigned char n48;                  // 0x48
+    unsigned char n48;                      // 0x48
     char _unk0x49[0x17];
-    void* p60;                          // 0x60
+    void* p60;                              // 0x60
     char _unk0x68[0x10];
-    unsigned char n78;                  // 0x78
+    unsigned char n78;                      // 0x78
     char _unk0x79[0x1F];
-    void* p98;                          // 0x98
+    void* p98;                              // 0x98
     char _unk0xA0[0x10];
-    void* pB0;                          // 0xB0
-    void* pB8;                          // 0xB8
-    void* pC0;                          // 0xC0
+    void* pB0;                              // 0xB0
+    void* pB8;                              // 0xB8
+    void* pC0;                              // 0xC0
     char _unk0xC8[0x8];
-    void* pD0;                          // 0xD0
-    void* pD8;                          // 0xD8
+    void* pD0;                              // 0xD0
+    void* pD8;                              // 0xD8
 };
 struct Interface_1433913C0
 {

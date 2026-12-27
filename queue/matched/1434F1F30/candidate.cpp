@@ -1,22 +1,22 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_1434FB670_1;
+struct UseGlob;
 struct Object_1434F1F30;
 struct Object_1434F1F30_1;
 struct Object_1434F1F30_2;
 struct Object_1434F1F30
 {
-    int n00;                            // 0x00
+    int n00;                                // 0x00
 };
 struct Object_1434F1F30_1
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_1434F1F30_2
 {
-    int n00;                            // 0x00
+    int n00;                                // 0x00
     char _unk0x04[0x4];
-    void* p08;                          // 0x08
+    void* p08;                              // 0x08
 };
 struct Interface_1434F1F30
 {
@@ -24,7 +24,7 @@ struct Interface_1434F1F30
     virtual bool vf1(void*, void*, unsigned long long, void*);
 };
 
-void* sub_00000001434FB670(Object_1434FB670_1*);   // 0x00000001434FB670
+void* sub_00000001434FB670(UseGlob*);   // 0x00000001434FB670
 void sub_00000001434FBB50(void*);   // 0x00000001434FBB50
 void* sub_00000001434FBCE0(void*);   // 0x00000001434FBCE0
 void SErrDisplayError(int, void*, int, void*, unsigned char, int, int, int);   // 0x00000001437D66F0
@@ -52,7 +52,7 @@ int sub_00000001434F1F30(void* position, Object_1434F1F30_1* currentposition, vo
         }
         int errorcode = sub_00000001437D6890();
         void* glob;
-        sub_00000001434FB670((Object_1434FB670_1*)(&glob));
+        sub_00000001434FB670((UseGlob*)(&glob));
         int s_ioerrormode = ((Object_1434F1F30_2*)sub_00000001434FBCE0(&glob))->n00;
         void* s_ioerrorproc = ((Object_1434F1F30_2*)sub_00000001434FBCE0(&glob))->p08;
         sub_00000001434FBB50(&glob);

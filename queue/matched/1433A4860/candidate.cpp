@@ -14,21 +14,21 @@ struct Object_1433A4860_4;
 struct Object_1433A4860_5;
 struct Object_1433A4860_6;
 struct Object_1433A4860_7;
-struct Object_1433A4860_8;
-struct Object_1433A4860_9;
-struct Object_1433A4860_10;
+struct pmConstantBufferViewDesc;
+struct D3D12_CONSTANT_BUFFER_VIEW_DESC;
+namespace pm_dx12 { struct Buffer; }
 struct Object_1433A4860
 {
     char _unk0x00[0x8];
-    void* p08;                          // 0x08
+    void* p08;                              // 0x08
     char _unk0x10[0x18];
-    Object_1433A4860_6* p28;            // 0x28
-    void* p30;                          // 0x30
-    unsigned int n38;                   // 0x38
+    Object_1433A4860_6* p28;                // 0x28
+    void* p30;                              // 0x30
+    unsigned int n38;                       // 0x38
     char _unk0x3C[0x4];
-    unsigned char n40;                  // 0x40
+    unsigned char n40;                      // 0x40
     char _unk0x41[0x17];
-    void* p58;                          // 0x58
+    void* p58;                              // 0x58
 };
 struct Object_1433A4860_1
 {
@@ -36,10 +36,10 @@ struct Object_1433A4860_1
 };
 struct Object_1433A4860_2
 {
-    void* p00;                          // 0x00
-    unsigned int n08;                   // 0x08
+    void* p00;                              // 0x00
+    unsigned int n08;                       // 0x08
     char _unk0x0C[0x4];
-    int n10;                            // 0x10
+    int n10;                                // 0x10
 };
 struct Object_1433A4860_3
 {
@@ -47,44 +47,46 @@ struct Object_1433A4860_3
 };
 struct Object_1433A4860_4
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
     char _unk0x01[0x3];
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    unsigned int n0C;                   // 0x0C
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    unsigned int n0C;                       // 0x0C
 };
 struct Object_1433A4860_5
 {
     char _unk0x00[0x100];
-    unsigned int n100;                  // 0x100
+    unsigned int n100;                      // 0x100
 };
 struct Object_1433A4860_6
 {
     char _unk0x00[0x20];
-    Object_1433A4860_5* p18;            // 0x20
+    Object_1433A4860_5* p18;                // 0x20
 };
 struct Object_1433A4860_7
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
     char _unk0x01[0x17];
 };
-struct Object_1433A4860_8
+struct pmConstantBufferViewDesc
 {
-    void* p00;                          // 0x00
-    unsigned int n08;                   // 0x08
-    int n0C;                            // 0x0C
+    void* buffer;                           // 0x00
+    unsigned int offset;                    // 0x08
+    int size;                               // 0x0C
 };
-struct Object_1433A4860_9
+struct D3D12_CONSTANT_BUFFER_VIEW_DESC
 {
-    void* p00;                          // 0x00
-    int n08;                            // 0x08
+    void* BufferLocation;                   // 0x00
+    int SizeInBytes;                        // 0x08
     char _unk0x0C[0x4];
 };
-struct Object_1433A4860_10
+namespace pm_dx12 {
+struct Buffer
 {
     char _unk0x00[0x18];
-    void* p18;                          // 0x20
+    void* gpuAddress;                       // 0x20
 };
+}
 struct Interface_1433A4860
 {
     virtual void vf0();
@@ -136,11 +138,11 @@ void sub_00000001433A4860(Object_1433A4860* pArg1, void* d3dDevice, unsigned int
     unsigned int i = 0;
     for (; i < nArg6; ++i)
     {
-        Object_1433A4860_8* cBufferView = (Object_1433A4860_8*)(&((Object_1433A4860_7*)cBufferViews)[i].n00);
-        Object_1433A4860_10* buffer = (Object_1433A4860_10*)cBufferView->p00;
-        Object_1433A4860_9 d3dCbvDesc;
-        d3dCbvDesc.n08 = cBufferView->n0C;
-        d3dCbvDesc.p00 = (char*)buffer->p18 + cBufferView->n08;
+        pmConstantBufferViewDesc* cBufferView = (pmConstantBufferViewDesc*)(&((Object_1433A4860_7*)cBufferViews)[i].n00);
+        pm_dx12::Buffer* buffer = (pm_dx12::Buffer*)cBufferView->buffer;
+        D3D12_CONSTANT_BUFFER_VIEW_DESC d3dCbvDesc;
+        d3dCbvDesc.SizeInBytes = cBufferView->size;
+        d3dCbvDesc.BufferLocation = (char*)buffer->gpuAddress + cBufferView->offset;
         ((Interface_1433A4860*)d3dDevice)->vf17(&d3dCbvDesc, ownedCbvHandle);
         ((long long*)cpuHandles)[i] = (long long)ownedCbvHandle;
         ownedCbvHandle = &((char*)ownedCbvHandle)[descriptorSize];

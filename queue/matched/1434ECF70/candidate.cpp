@@ -7,7 +7,7 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_1434ECF70;
+struct ARCHIVEREC;
 struct Object_1434ECF70_1;
 struct Object_1434ECF70_2;
 struct Object_1434ECF70_3;
@@ -34,19 +34,19 @@ struct Object_1434ECF70_1
     char _unk0x00[0x24];
     unsigned char n24;                      // 0x24
 };
-struct Object_1434ECF70
+struct ARCHIVEREC
 {
     char _unk0x00[0x24];
     unsigned char n24;                      // 0x24
     char _unk0x25[0x103];
-    void* p128;                             // 0x128
+    void* handle;                           // 0x128
     char _unk0x130[0x4];
-    int n134;                               // 0x134
+    int priority;                           // 0x134
     char _unk0x138[0x50];
-    Object_1434ECF70_1* p188;               // 0x188
+    Object_1434ECF70_1* parentArchive;      // 0x188
     unsigned char n190;                     // 0x190
     char _unk0x191[0x14F];
-    int n2E0;                               // 0x2E0
+    int disableCount;                       // 0x2E0
 };
 
 extern char g_000000014B07A188[];   // 0x000000014B07A188
@@ -75,7 +75,7 @@ void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x0000
 void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001434ECF70
-int SFileOpenPathAsArchive(Object_1434ECF70_1* ownerarchive, char* pArg2, int priority, int nArg4, Object_1434ECF70** pArg5)
+int SFileOpenPathAsArchive(Object_1434ECF70_1* ownerarchive, char* pArg2, int priority, int nArg4, ARCHIVEREC** pArg5)
 {
     int intrn_valresult = 0;
     while (true)
@@ -118,19 +118,19 @@ int SFileOpenPathAsArchive(Object_1434ECF70_1* ownerarchive, char* pArg2, int pr
         sub_00000001434FB950(&parent);
         return nLocal3;
     }
-    Object_1434ECF70* archiveptr = (Object_1434ECF70*)sub_00000001434FDC30(g_000000014B07A1B0, 0);
+    ARCHIVEREC* archiveptr = (ARCHIVEREC*)sub_00000001434FDC30(g_000000014B07A1B0, 0);
     sub_00000001434F07B0((Object_1434F07B0*)sub_00000001434FD2D0(&parent));
     sub_00000001434FA0C0(&archiveptr->n24, &((Object_1434ECF70_2*)sub_00000001434FBC80(&parent))->n24);
     void* pLocal5;
-    archiveptr->p128 = sub_00000001434F9D90(sub_00000001434FB440(&pLocal5, ((Object_1434ECF70_3*)sub_00000001434FBC80(&parent))->p128));
-    archiveptr->p188 = ownerarchive;
-    archiveptr->n134 = priority;
-    archiveptr->n2E0 = 0;
+    archiveptr->handle = sub_00000001434F9D90(sub_00000001434FB440(&pLocal5, ((Object_1434ECF70_3*)sub_00000001434FBC80(&parent))->p128));
+    archiveptr->parentArchive = ownerarchive;
+    archiveptr->priority = priority;
+    archiveptr->disableCount = 0;
     sub_00000001434FA0C0(&archiveptr->n190, pArg2);
     void* lock;
     sub_0000000140339D20(&lock, g_000000014B07A188);
     Object_1434ECF70_4* curr = (Object_1434ECF70_4*)sub_00000001434FD3D0(g_000000014B07A1B0);
-    while (curr && curr->n134 > archiveptr->n134)
+    while (curr && curr->n134 > archiveptr->priority)
     {
         curr = (Object_1434ECF70_4*)sub_00000001434FDF30(curr);
     }

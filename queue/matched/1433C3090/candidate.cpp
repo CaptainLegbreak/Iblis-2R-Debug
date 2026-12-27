@@ -23,65 +23,65 @@ struct Object_1433C3090_8;
 struct Object_1433C3090
 {
     char _unk0x00[0xB0];
-    unsigned char nB0;                  // 0xB0
+    unsigned char nB0;                      // 0xB0
     char _unk0xB1[0xC7];
 };
 struct Object_1433C3090_1
 {
     char _unk0x00[0x70];
-    void* p70;                          // 0x70
+    void* p70;                              // 0x70
 };
 struct Object_1433C3090_2
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
     char _unk0x08[0x10];
-    int n18;                            // 0x18
-    int n1C;                            // 0x1C
+    int n18;                                // 0x18
+    int n1C;                                // 0x1C
     char _unk0x20[0x4];
-    unsigned char n24;                  // 0x24
+    unsigned char n24;                      // 0x24
     char _unk0x25[0xB];
-    int n30;                            // 0x30
+    int n30;                                // 0x30
 };
 struct alignas(8) Object_1433C3090_3
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
     char _unk0x10[0x8];
-    unsigned char n18;                  // 0x18
+    unsigned char n18;                      // 0x18
     char _unk0x19[0x3];
-    int n1C;                            // 0x1C
-    unsigned char n20;                  // 0x20
+    int n1C;                                // 0x1C
+    unsigned char n20;                      // 0x20
     char _unk0x21[0xB];
-    int n2C;                            // 0x2C
-    int n30;                            // 0x30
+    int n2C;                                // 0x2C
+    int n30;                                // 0x30
     char _unk0x34[0x24];
-    unsigned char n58;                  // 0x58
+    unsigned char n58;                      // 0x58
     char _unk0x59[0xF];
-    unsigned char n68;                  // 0x68
+    unsigned char n68;                      // 0x68
     char _unk0x69[0x3];
-    int n6C;                            // 0x6C
-    unsigned char n70;                  // 0x70
+    int n6C;                                // 0x6C
+    unsigned char n70;                      // 0x70
     char _unk0x71[0xB];
-    int n7C;                            // 0x7C
-    int n80;                            // 0x80
+    int n7C;                                // 0x7C
+    int n80;                                // 0x80
     char _unk0x84[0x24];
-    unsigned char nA8;                  // 0xA8
+    unsigned char nA8;                      // 0xA8
     char _unk0xA9[0xF];
-    unsigned char nB8;                  // 0xB8
+    unsigned char nB8;                      // 0xB8
     char _unk0xB9[0xF];
-    int nC8;                            // 0xC8
+    int nC8;                                // 0xC8
     char _unk0xCC[0x4];
-    int nD0;                            // 0xD0
+    int nD0;                                // 0xD0
     char _unk0xD4[0x1C];
 };
 struct Object_1433C3090_4
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
     char _unk0x01[0xF];
-    void* p10;                          // 0x10
-    unsigned char n18;                  // 0x18
+    void* p10;                              // 0x10
+    unsigned char n18;                      // 0x18
 };
 struct Object_1433C3090_6
 {
@@ -90,17 +90,17 @@ struct Object_1433C3090_6
 struct Object_1433C3090_5
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x98];
     Object_1433C3090_6 aB0[1];
 };
 struct Object_1433C3090_7
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_1433C3090_8
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Interface_1433C3090
 {

@@ -9,13 +9,11 @@
 
 
 enum class E8 : unsigned char {};
-struct Object_14336B130;
+struct D3D12_RENDER_PASS_BEGINNING_ACCESS;
 struct Object_14336B130_1;
 struct Object_14336B130_2;
-struct Object_14336BAC0;
 struct Object_14336BAC0_1;
 struct Object_14336BAC0_2;
-struct Object_14336C450;
 struct Object_14336C450_1;
 struct Object_14336C450_2;
 struct Object_143388B10;
@@ -51,57 +49,57 @@ struct Object_143388B10_29;
 struct Object_143388B10_30;
 struct Object_143388B10_7
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
     char _unk0x08[0x28];
 };
 struct Object_143388B10
 {
     char _unk0x00[0x28];
-    Object_143388B10_2* p28;            // 0x28
-    Object_143388B10_26* p30;           // 0x30
-    unsigned char n38;                  // 0x38
+    Object_143388B10_2* p28;                // 0x28
+    Object_143388B10_26* p30;               // 0x30
+    unsigned char n38;                      // 0x38
     char _unk0x39[0x1F];
-    void* p58;                          // 0x58
+    void* p58;                              // 0x58
     char _unk0x60[0x8];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
     char _unk0x70[0x10];
-    void* p80;                          // 0x80
+    void* p80;                              // 0x80
     char _unk0x88[0x160];
-    unsigned int n1E8;                  // 0x1E8
+    unsigned int n1E8;                      // 0x1E8
     char _unk0x1EC[0x4];
     Object_143388B10_7 a1F0[8];
-    void* p370;                         // 0x370
+    void* p370;                             // 0x370
     char _unk0x378[0x38];
-    unsigned char n3B0;                 // 0x3B0
-    unsigned char n3B1;                 // 0x3B1
-    unsigned char n3B2;                 // 0x3B2
+    unsigned char n3B0;                     // 0x3B0
+    unsigned char n3B1;                     // 0x3B1
+    unsigned char n3B2;                     // 0x3B2
 };
 struct Object_143388B10_1
 {
-    int n00;                            // 0x00
+    int n00;                                // 0x00
     char _unk0x04[0x4];
-    void* p08;                          // 0x08
-    void* p10;                          // 0x10
-    unsigned char n18;                  // 0x18
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
+    unsigned char n18;                      // 0x18
     char _unk0x19[0x7];
-    void* p20;                          // 0x20
+    void* p20;                              // 0x20
 };
 struct Object_143388B10_2
 {
     char _unk0x00[0x24];
-    int n24;                            // 0x24
+    int n24;                                // 0x24
     char _unk0x28[0x268];
-    unsigned int n290;                  // 0x290
+    unsigned int n290;                      // 0x290
 };
 struct Object_143388B10_3
 {
-    unsigned char n00;                  // 0x00
-    unsigned char n01;                  // 0x01
+    unsigned char n00;                      // 0x00
+    unsigned char n01;                      // 0x01
 };
 struct Object_143388B10_4
 {
-    char n00;                           // 0x00
-    char n01;                           // 0x01
+    char n00;                               // 0x00
+    char n01;                               // 0x01
 };
 struct Object_143388B10_5
 {
@@ -118,14 +116,14 @@ struct Object_143388B10_8
 struct Object_143388B10_9
 {
     char _unk0x00[0x11];
-    E8 n11;                             // 0x11
+    E8 n11;                                 // 0x11
 };
 struct Object_143388B10_10
 {
     char _unk0x00[0x11];
-    E8 n11;                             // 0x11
+    E8 n11;                                 // 0x11
     char _unk0x12[0x17];
-    E8 n29;                             // 0x29
+    E8 n29;                                 // 0x29
 };
 struct Object_143388B10_11
 {
@@ -139,21 +137,21 @@ struct Object_143388B10_13
 };
 struct Object_143388B10_14
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
     char _unk0x08[0x8];
-    unsigned char n10;                  // 0x10
+    unsigned char n10;                      // 0x10
 };
 struct Object_143388B10_15
 {
-    void* p00;                          // 0x00
-    unsigned char n08;                  // 0x08
+    void* p00;                              // 0x00
+    unsigned char n08;                      // 0x08
     char _unk0x09[0x17];
-    unsigned char n20;                  // 0x20
+    unsigned char n20;                      // 0x20
 };
 struct Object_143388B10_16
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
 };
 struct Object_143388B10_17
 {
@@ -161,26 +159,26 @@ struct Object_143388B10_17
 };
 struct Object_143388B10_18
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
     char _unk0x08[0x8];
-    unsigned char n10;                  // 0x10
+    unsigned char n10;                      // 0x10
     char _unk0x11[0x17];
-    unsigned char n28;                  // 0x28
+    unsigned char n28;                      // 0x28
 };
 struct Object_143388B10_19
 {
-    unsigned long long n00;             // 0x00
-    unsigned char n08;                  // 0x08
+    unsigned long long n00;                 // 0x00
+    unsigned char n08;                      // 0x08
     char _unk0x09[0x17];
-    unsigned char n20;                  // 0x20
+    unsigned char n20;                      // 0x20
     char _unk0x21[0x17];
-    unsigned char n38;                  // 0x38
+    unsigned char n38;                      // 0x38
     char _unk0x39[0x37];
 };
 struct Object_143388B10_20
 {
     char _unk0x00[0x10];
-    unsigned long long n10;             // 0x10
+    unsigned long long n10;                 // 0x10
 };
 struct Object_143388B10_21
 {
@@ -188,74 +186,74 @@ struct Object_143388B10_21
 };
 struct Object_143388B10_22
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
     char _unk0x08[0x8];
-    E8 n10;                             // 0x10
+    E8 n10;                                 // 0x10
     char _unk0x11[0xF];
-    unsigned char n20;                  // 0x20
+    unsigned char n20;                      // 0x20
 };
 struct Object_143388B10_23
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x8];
-    void* p20;                          // 0x20
+    void* p20;                              // 0x20
     char _unk0x28[0xC];
-    int n34;                            // 0x34
+    int n34;                                // 0x34
 };
 struct Object_143388B10_24
 {
     void* _unk0x00[2];
-    int n10;                            // 0x10
-    int n14;                            // 0x14
-    unsigned char n18;                  // 0x18
+    int n10;                                // 0x10
+    int n14;                                // 0x14
+    unsigned char n18;                      // 0x18
     unsigned char _unk0x19;
     unsigned short _unk0x1A;
     int _unk0x1C;
     void* _unk0x20[1];
-    int n28;                            // 0x28
-    int n2C;                            // 0x2C
+    int n28;                                // 0x28
+    int n2C;                                // 0x2C
 };
 struct Object_143388B10_25
 {
     char _unk0x00[0x178];
-    void* p178;                         // 0x178
-    void* p180;                         // 0x180
+    void* p178;                             // 0x178
+    void* p180;                             // 0x180
 };
 struct Object_143388B10_26
 {
-    Object_143388B10_25* p00;           // 0x00
+    Object_143388B10_25* p00;               // 0x00
 };
 struct Object_143388B10_27
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
     char _unk0x08[0x8];
-    E8 n10;                             // 0x10
+    E8 n10;                                 // 0x10
     char _unk0x11[0xF];
-    float f20;                          // 0x20
+    float f20;                              // 0x20
     char _unk0x24[0x4];
-    E8 n28;                             // 0x28
+    E8 n28;                                 // 0x28
     char _unk0x29[0xF];
-    unsigned char n38;                  // 0x38
+    unsigned char n38;                      // 0x38
 };
 struct Object_143388B10_28
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x8];
-    void* p20;                          // 0x20
+    void* p20;                              // 0x20
     char _unk0x28[0xC];
-    int n34;                            // 0x34
+    int n34;                                // 0x34
 };
 struct Object_143388B10_29
 {
     char _unk0x00[0x38];
-    void* p38;                          // 0x38
+    void* p38;                              // 0x38
 };
 struct Object_143388B10_30
 {
     char _unk0x00[0x38];
-    void* p38;                          // 0x38
+    void* p38;                              // 0x38
 };
 struct Interface_143388B10
 {
@@ -453,15 +451,16 @@ struct Interface_143388B10_2
 };
 
 void sub_0000000143365CF0(void*, void*);   // 0x0000000143365CF0
-void sub_000000014336B130(void*, Object_14336B130*, Object_14336B130_2**, Object_14336B130_1*);   // 0x000000014336B130
+void sub_000000014336B130(void*, D3D12_RENDER_PASS_BEGINNING_ACCESS*, Object_14336B130_2**, Object_14336B130_1*);   // 0x000000014336B130
 void sub_000000014336B570(void*, void*, void*, void*);   // 0x000000014336B570
-void sub_000000014336BAC0(void*, Object_14336BAC0*, Object_14336BAC0_2**, Object_14336BAC0_1*);   // 0x000000014336BAC0
+void sub_000000014336BAC0(void*, D3D12_RENDER_PASS_BEGINNING_ACCESS*, Object_14336BAC0_2**, Object_14336BAC0_1*);   // 0x000000014336BAC0
 void sub_000000014336BF00(void*, void*, void*, void*);   // 0x000000014336BF00
-void sub_000000014336C450(void*, Object_14336C450*, Object_14336C450_2**, Object_14336C450_1*);   // 0x000000014336C450
+void sub_000000014336C450(void*, D3D12_RENDER_PASS_BEGINNING_ACCESS*, Object_14336C450_2**, Object_14336C450_1*);   // 0x000000014336C450
 void sub_000000014336C890(void*, void*, void*, void*);   // 0x000000014336C890
 int sub_0000000143376600(void*);   // 0x0000000143376600
 void sub_0000000143386770(void*, int);   // 0x0000000143386770
 void sub_000000014339A0A0(void*);   // 0x000000014339A0A0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001433B33D0(void*);   // 0x00000001433B33D0
 
 // 0x0000000143388B10
@@ -541,7 +540,7 @@ void sub_0000000143388B10(Object_143388B10* pArg1, Object_143388B10_1* pArg2)
             Object_143388B10_15* pLocal12 = (Object_143388B10_15*)(&aLocal13[nLocal10]);
             Object_143388B10_16* pLocal14 = (Object_143388B10_16*)pLocal11->p00;
             *(Object_143388B10_17*)&pLocal12->p00 = *(Object_143388B10_17*)&pLocal14->p10;
-            sub_000000014336B130(&nLocal15, (Object_14336B130*)(&pLocal12->n08), (Object_14336B130_2**)pLocal11, (Object_14336B130_1*)(&pLocal11->n10));
+            sub_000000014336B130(&nLocal15, (D3D12_RENDER_PASS_BEGINNING_ACCESS*)(&pLocal12->n08), (Object_14336B130_2**)pLocal11, (Object_14336B130_1*)(&pLocal11->n10));
             sub_000000014336B570(&nLocal16, &pLocal12->n20, pLocal11, &pLocal11->n10);
         }
         Object_143388B10_19 tLocal19;
@@ -550,9 +549,9 @@ void sub_0000000143388B10(Object_143388B10* pArg1, Object_143388B10_1* pArg2)
             Object_143388B10_18* pLocal17 = (Object_143388B10_18*)(&pArg1->p370);
             Object_143388B10_20* pLocal18 = (Object_143388B10_20*)pLocal17->p00;
             tLocal19.n00 = pLocal18->n10;
-            sub_000000014336C450(&nLocal15, (Object_14336C450*)(&tLocal19.n08), (Object_14336C450_2**)pLocal17, (Object_14336C450_1*)(&pLocal17->n10));
+            sub_000000014336C450(&nLocal15, (D3D12_RENDER_PASS_BEGINNING_ACCESS*)(&tLocal19.n08), (Object_14336C450_2**)pLocal17, (Object_14336C450_1*)(&pLocal17->n10));
             sub_000000014336C890(&nLocal16, &tLocal19.n38, pLocal17, &pLocal17->n10);
-            sub_000000014336BAC0(&nLocal15, (Object_14336BAC0*)(&tLocal19.n20), (Object_14336BAC0_2**)pLocal17, (Object_14336BAC0_1*)(&pLocal17->n28));
+            sub_000000014336BAC0(&nLocal15, (D3D12_RENDER_PASS_BEGINNING_ACCESS*)(&tLocal19.n20), (Object_14336BAC0_2**)pLocal17, (Object_14336BAC0_1*)(&pLocal17->n28));
             Object_143388B10_21 tLocal20;
             sub_000000014336BF00(&nLocal16, &tLocal20, pLocal17, &pLocal17->n28);
         }

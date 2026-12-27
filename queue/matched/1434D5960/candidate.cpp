@@ -7,12 +7,12 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_1434D5960;
-struct Object_1434D5960
+struct _bcFunctionImplTraits;
+struct _bcFunctionImplTraits
 {
-    void* p00;                          // 0x00
-    unsigned long long n08;             // 0x08
-    unsigned char n10;                  // 0x10
+    void* size;                             // 0x00
+    unsigned long long align;               // 0x08
+    unsigned char isNoThrowMoveConstructible; // 0x10
     char _unk0x11[0x7];
 };
 struct Interface_1434D5960
@@ -40,11 +40,11 @@ void* sub_00000001434D5960(void* pArg1, void* pArg2) noexcept
     {
         return sub_00000001434E0B60(pArg1);
     }
-    Object_1434D5960 traits;
+    _bcFunctionImplTraits traits;
     ((Interface_1434D5960*)ximpl)->vf2(&traits);
-    if (traits.n10 && ((traits.p00 <= (void*)40 && traits.n08 <= 8) || !sub_00000001419B83D0(pArg2)))
+    if (traits.isNoThrowMoveConstructible && ((traits.size <= (void*)40 && traits.align <= 8) || !sub_00000001419B83D0(pArg2)))
     {
-        void* p = sub_00000001434DF650(pArg1, traits.p00, traits.n08, 1);
+        void* p = sub_00000001434DF650(pArg1, traits.size, traits.align, 1);
         ((Interface_1434D5960*)ximpl)->vf3(p);
         sub_00000001419B7F10(pArg2);
     }

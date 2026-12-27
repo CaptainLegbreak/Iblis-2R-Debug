@@ -5,7 +5,7 @@ enum class E8 : unsigned char {};
 struct Buffer;
 struct Object_140384120;
 struct Object_140384120_1;
-struct Object_1434ECF70;
+struct ARCHIVEREC;
 struct Object_1434ECF70_1;
 struct Object_143501000_1;
 struct Object_1435009C0;
@@ -13,7 +13,7 @@ struct Object_1435009C0_1;
 struct Object_1435009C0_2;
 struct Object_140384120
 {
-    Object_140384120(Object_140384120_1*);   // 0x0000000140384120
+    Object_140384120(Object_140384120_1*);  // 0x0000000140384120
     Object_140384120(const Object_140384120&);
     void* _unk0x00[2];
 };
@@ -23,7 +23,7 @@ struct Object_1435009C0
 };
 struct Object_1435009C0_1
 {
-    char n00;                           // 0x00
+    char n00;                               // 0x00
 };
 struct Object_1435009C0_2
 {
@@ -54,7 +54,7 @@ void* sub_00000001434DEE10(void*, Object_140384120);   // 0x00000001434DEE10
 // iblis: differs an object is passed by value
 int SFileOpenArchive(void*, int, int, void*);   // 0x00000001434EC9F0
 // iblis: differs the result is used here
-int SFileOpenPathAsArchive(Object_1434ECF70_1*, char*, int, int, Object_1434ECF70**);   // 0x00000001434ECF70
+int SFileOpenPathAsArchive(Object_1434ECF70_1*, char*, int, int, ARCHIVEREC**);   // 0x00000001434ECF70
 int SFileOpenFileAsArchive(void*, void*, int, int, void*);   // 0x00000001434ED2E0
 // iblis: differs the result is used here
 void* sub_0000000143502050(void*);   // 0x0000000143502050
@@ -66,18 +66,18 @@ struct View_1435009C0
 };
 struct Owner_1435009C0
 {
-    View_1435009C0 sub_00000001403C03E0();   // 0x00000001403C03E0
+    View_1435009C0 sub_00000001403C03E0();  // 0x00000001403C03E0
 };
 struct Object_143501000
 {
-    Object_143501000(void*, View_1435009C0, void*, int, void*);   // 0x0000000143501000
+    Object_143501000(void*, View_1435009C0, void*, int, void*); // 0x0000000143501000
     void* a00[18];
 };
 void operator delete(void*, unsigned long long) noexcept;   // 0x00000001437D55F0
 struct Class_1435009C0_0
 {
-    Class_1435009C0_0();   // 0x000000014052EE80
-    ~Class_1435009C0_0();   // 0x0000000140366EE0
+    Class_1435009C0_0();                    // 0x000000014052EE80
+    ~Class_1435009C0_0();                   // 0x0000000140366EE0
     long long _unk0x00[24];
 };
 
@@ -107,7 +107,7 @@ void* sub_00000001435009C0(void* pArg1, int nArg2, void* pArg3, unsigned char nA
             nLocal6 = SFileOpenFileAsArchive(pLocal7, sub_0000000140396840(pArg1), 0, 0, &pLocal5) ? true : false;
             if (!nLocal6 && nArg4)
             {
-                nLocal6 = SFileOpenPathAsArchive((Object_1434ECF70_1*)pLocal7, (char*)sub_0000000140396840(pArg1), 0, 0x20000, (Object_1434ECF70**)(&pLocal5)) ? true : false;
+                nLocal6 = SFileOpenPathAsArchive((Object_1434ECF70_1*)pLocal7, (char*)sub_0000000140396840(pArg1), 0, 0x20000, (ARCHIVEREC**)(&pLocal5)) ? true : false;
             }
         }
     }

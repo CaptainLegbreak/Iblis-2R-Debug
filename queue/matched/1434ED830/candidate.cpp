@@ -2,20 +2,20 @@
 
 struct Object_1434ED830;
 struct Object_1434ED830_1;
-struct Object_1434ED830_2;
-struct Object_1434ED830_2
+struct ARCHIVEREC;
+struct ARCHIVEREC
 {
     char _unk0x00[0x24];
     unsigned char an24[1];                  // 0x24
     char _unk0x25[0x103];
-    void* p128;                             // 0x128
-    int n130;                               // 0x130
-    int n134;                               // 0x134
+    void* handle;                           // 0x128
+    int dontCheckDisk;                      // 0x130
+    int priority;                           // 0x134
     char _unk0x138[0x160];
-    void* p298;                             // 0x298
-    void* p2A0;                             // 0x2A0
+    void* startinglocation;                 // 0x298
+    void* endinglocation;                   // 0x2A0
     char _unk0x2A8[0x38];
-    int n2E0;                               // 0x2E0
+    int disableCount;                       // 0x2E0
 };
 struct Object_1434ED830_1
 {
@@ -64,14 +64,14 @@ int SFileOpenStreamAsArchive(void* stream, int priority, int flags, void* handle
         sub_00000001434FB8B0(stream);
         return nLocal7;
     }
-    Object_1434ED830_2* archiveptr = (Object_1434ED830_2*)sub_00000001434FDC30(g_000000014B07A1B0, 0);
+    ARCHIVEREC* archiveptr = (ARCHIVEREC*)sub_00000001434FDC30(g_000000014B07A1B0, 0);
     archiveptr->an24[0] = 0;
-    archiveptr->p128 = inputHandle;
-    archiveptr->n130 = 1;
-    archiveptr->n134 = priority;
-    archiveptr->n2E0 = 0;
-    archiveptr->p298 = nullptr;
-    archiveptr->p2A0 = endingLocation;
+    archiveptr->handle = inputHandle;
+    archiveptr->dontCheckDisk = 1;
+    archiveptr->priority = priority;
+    archiveptr->disableCount = 0;
+    archiveptr->startinglocation = nullptr;
+    archiveptr->endinglocation = endingLocation;
     if (!sub_00000001434F0A20(archiveptr, flags, handle))
     {
         sub_00000001434FD1F0(g_000000014B07A1B0, archiveptr);

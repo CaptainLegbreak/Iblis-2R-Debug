@@ -2,57 +2,57 @@
 
 struct Object_1433A0370;
 struct Object_1433A0370_1;
-struct Object_14339D740;
+struct _GUID;
 struct Object_14339D740_1;
 struct Object_14339D740_2;
 struct Object_14339D740_3;
 struct Object_14339D740_4;
 struct Object_14339D740_5;
 struct Object_14339D740_6;
-struct Object_14339D740
+struct _GUID
 {
-    int n00;                            // 0x00
-    unsigned short n04;                 // 0x04
-    unsigned short n06;                 // 0x06
-    unsigned char n08;                  // 0x08
-    unsigned char n09;                  // 0x09
-    unsigned char n0A;                  // 0x0A
-    unsigned char n0B;                  // 0x0B
-    unsigned char n0C;                  // 0x0C
-    unsigned char n0D;                  // 0x0D
-    unsigned char n0E;                  // 0x0E
-    unsigned char n0F;                  // 0x0F
+    int Data1;                              // 0x00
+    unsigned short Data2;                   // 0x04
+    unsigned short Data3;                   // 0x06
+    unsigned char n08;                      // 0x08
+    unsigned char n09;                      // 0x09
+    unsigned char n0A;                      // 0x0A
+    unsigned char n0B;                      // 0x0B
+    unsigned char n0C;                      // 0x0C
+    unsigned char n0D;                      // 0x0D
+    unsigned char n0E;                      // 0x0E
+    unsigned char n0F;                      // 0x0F
 };
 struct Object_14339D740_1
 {
-    Object_14339D740_4* p00;            // 0x00
+    Object_14339D740_4* p00;                // 0x00
 };
 struct Object_14339D740_2
 {
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
 };
 struct Object_14339D740_3
 {
     char _unk0x00[0x60];
-    unsigned char n60;                  // 0x60
+    unsigned char n60;                      // 0x60
     char _unk0x61[0xF];
-    unsigned char n70;                  // 0x70
+    unsigned char n70;                      // 0x70
     char _unk0x71[0x4F];
-    void* pC0;                          // 0xC0
-    void* pC8;                          // 0xC8
+    void* pC0;                              // 0xC0
+    void* pC8;                              // 0xC8
     char _unk0xD0[0xC8];
-    void* p198;                         // 0x198
+    void* p198;                             // 0x198
 };
 struct Object_14339D740_4
 {
     char _unk0x00[0x10];
-    unsigned char n10;                  // 0x10
+    unsigned char n10;                      // 0x10
 };
 struct Object_14339D740_5
 {
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
 };
 struct Object_14339D740_6
 {
@@ -80,10 +80,10 @@ extern "C" void* memcpy(void*, const void*, unsigned long long);
 // 0x000000014339D740
 int sub_000000014339D740(Object_14339D740_3* pArg1, void* Queue, Object_14339D740_1* QueueFence)
 {
-    Object_14339D740 FenceGuid;
-    FenceGuid.n00 = 240;
-    FenceGuid.n04 = 0;
-    FenceGuid.n06 = 13;
+    _GUID FenceGuid;
+    FenceGuid.Data1 = 240;
+    FenceGuid.Data2 = 0;
+    FenceGuid.Data3 = 13;
     FenceGuid.n08 = 0;
     FenceGuid.n09 = 0;
     FenceGuid.n0A = 0;

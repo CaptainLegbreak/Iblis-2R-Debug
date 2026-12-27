@@ -1,20 +1,24 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_14336DBD0;
-struct Object_14336DBD0_1;
-struct Object_14336DBD0_1
+namespace pm_dx12 { struct DescriptorTable; }
+namespace pm_dx12 { struct BufferView; }
+namespace pm_dx12 {
+struct BufferView
 {
     char _unk0x00[0x48];
-    void* p48;                              // 0x48
+    void* managedObject;                    // 0x48
 };
-struct Object_14336DBD0
+}
+namespace pm_dx12 {
+struct DescriptorTable
 {
     char _unk0x00[0x50];
-    void** p50;                             // 0x50
+    void** managedObjects;                  // 0x50
 };
+}
 
 // 0x000000014336DBD0
-void sub_000000014336DBD0(Object_14336DBD0* table, int nArg2, Object_14336DBD0_1* pArg3)
+void sub_000000014336DBD0(pm_dx12::DescriptorTable* table, int nArg2, pm_dx12::BufferView* pArg3)
 {
-    table->p50[(unsigned long long)(unsigned int)nArg2] = pArg3->p48;
+    table->managedObjects[(unsigned long long)(unsigned int)nArg2] = pArg3->managedObject;
 }

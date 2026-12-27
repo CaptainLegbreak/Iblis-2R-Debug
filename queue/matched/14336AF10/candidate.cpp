@@ -6,25 +6,25 @@ struct Object_14336AF10;
 struct Object_14336AF10_1;
 struct Object_14336AF10_2;
 struct Object_14336AF10_3;
-struct Object_14336AF10_4;
-struct Object_14336AF10_5;
-struct Object_14336AF10_5
+struct D3D12_RENDER_PASS_ENDING_ACCESS_RESOLVE_SUBRESOURCE_PARAMETERS;
+struct D3D12_RENDER_PASS_ENDING_ACCESS_RESOLVE_PARAMETERS;
+struct D3D12_RENDER_PASS_ENDING_ACCESS_RESOLVE_PARAMETERS
 {
-    void* p00;                              // 0x00
-    void* p08;                              // 0x08
-    int n10;                                // 0x10
+    void* pSrcResource;                     // 0x00
+    void* pDstResource;                     // 0x08
+    int SubresourceCount;                   // 0x10
     char _unk0x14[0x4];
-    Object_14336AF10_4* p18;                // 0x18
-    int n20;                                // 0x20
-    int n24;                                // 0x24
-    int n28;                                // 0x28
+    D3D12_RENDER_PASS_ENDING_ACCESS_RESOLVE_SUBRESOURCE_PARAMETERS* pSubresourceParameters; // 0x18
+    int Format;                             // 0x20
+    int ResolveMode;                        // 0x24
+    int PreserveResolveSource;              // 0x28
 };
-struct Object_14336AF10_4
+struct D3D12_RENDER_PASS_ENDING_ACCESS_RESOLVE_SUBRESOURCE_PARAMETERS
 {
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
+    int SrcSubresource;                     // 0x00
+    int DstSubresource;                     // 0x04
+    int DstX;                               // 0x08
+    int DstY;                               // 0x0C
     int n10;                                // 0x10
     int n14;                                // 0x14
     int n18;                                // 0x18
@@ -74,22 +74,22 @@ void sub_000000014336AF10(void* pArg1, Object_14336AF10* endingAccess, Object_14
     {
         Object_14336AF10_2* srcView = *attachment;
         Object_14336AF10_3* dstView = action->p08;
-        Object_14336AF10_4 subresource;
-        subresource.n00 = srcView->n34;
-        subresource.n04 = dstView->n34;
-        subresource.n08 = 0;
-        subresource.n0C = 0;
+        D3D12_RENDER_PASS_ENDING_ACCESS_RESOLVE_SUBRESOURCE_PARAMETERS subresource;
+        subresource.SrcSubresource = srcView->n34;
+        subresource.DstSubresource = dstView->n34;
+        subresource.DstX = 0;
+        subresource.DstY = 0;
         subresource.n10 = 0;
         subresource.n14 = 0;
         subresource.n18 = sub_00000001432EA020((int*)(&srcView->n28));
         subresource.n1C = sub_00000001432E9840((unsigned int*)(&srcView->n28));
-        Object_14336AF10_5* resolve = (Object_14336AF10_5*)(&endingAccess->n08);
-        resolve->p00 = srcView->p20;
-        resolve->p08 = dstView->p20;
-        resolve->n10 = 1;
-        resolve->p18 = &subresource;
-        resolve->n20 = g_00000001481A4510[(unsigned long long)(unsigned int)(unsigned char)sub_00000001432B3A10((Object_1432B3A10*)(&dstView->n28))];
-        resolve->n24 = 3;
-        resolve->n28 = Byte(action->n01) == Byte(3) ? 1 : 0;
+        D3D12_RENDER_PASS_ENDING_ACCESS_RESOLVE_PARAMETERS* resolve = (D3D12_RENDER_PASS_ENDING_ACCESS_RESOLVE_PARAMETERS*)(&endingAccess->n08);
+        resolve->pSrcResource = srcView->p20;
+        resolve->pDstResource = dstView->p20;
+        resolve->SubresourceCount = 1;
+        resolve->pSubresourceParameters = &subresource;
+        resolve->Format = g_00000001481A4510[(unsigned long long)(unsigned int)(unsigned char)sub_00000001432B3A10((Object_1432B3A10*)(&dstView->n28))];
+        resolve->ResolveMode = 3;
+        resolve->PreserveResolveSource = Byte(action->n01) == Byte(3) ? 1 : 0;
     }
 }

@@ -2,17 +2,17 @@
 void operator delete(void*, unsigned long long) noexcept;   // 0x00000001437D55F0
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_143516080;
+struct IOAlignParam;
 struct Object_143516080_1;
-struct Object_143516080
+struct IOAlignParam
 {
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
-    void* p10;                          // 0x10
-    unsigned char n18;                  // 0x18
-    unsigned char n19;                  // 0x19
+    void* ioBlockOrigin;                    // 0x00
+    void* ioBlockSize;                      // 0x08
+    void* ioCacheEntries;                   // 0x10
+    unsigned char ioAllowMultiBlockIO;      // 0x18
+    unsigned char ioAllowUnalignedFileSize; // 0x19
     char _unk0x1A[0x6];
-    void* p20;                          // 0x20
+    void* ioAlignMemoryTo;                  // 0x20
 };
 struct Object_143516080_1
 {
@@ -36,12 +36,12 @@ void SErrDisplayAppFatal(void*, int, void*, ...);   // 0x00000001437D67D0
 namespace IOAlignUnit {
 struct New_143516080
 {
-    New_143516080(void*, void*, void*, unsigned char, unsigned char, void*, void*, void*);   // 0x0000000143516DB0
+    New_143516080(void*, void*, void*, unsigned char, unsigned char, void*, void*, void*); // 0x0000000143516DB0
     char a00[112];
 };
 
 // 0x0000000143516080
-void* Create_143516080(Object_143516080* param, void* next)
+void* Create_143516080(IOAlignParam* param, void* next)
 {
     if (!next)
     {
@@ -52,7 +52,7 @@ void* Create_143516080(Object_143516080* param, void* next)
     {
         return 0;
     }
-    if (!((long long)param->p20 & (long long)((char*)param->p20 - 1)))
+    if (!((long long)param->ioAlignMemoryTo & (long long)((char*)param->ioAlignMemoryTo - 1)))
     {
     }
     else
@@ -60,6 +60,6 @@ void* Create_143516080(Object_143516080* param, void* next)
         Object_143516080_1 tLocal3;
         sub_0000000143519170(sub_0000000143518E00(&tLocal3, param));
     }
-    return new New_143516080(param->p00, param->p08, param->p10, param->n18, param->n19, param->p20, fileSize, next);
+    return new New_143516080(param->ioBlockOrigin, param->ioBlockSize, param->ioCacheEntries, param->ioAllowMultiBlockIO, param->ioAllowUnalignedFileSize, param->ioAlignMemoryTo, fileSize, next);
 }
 }

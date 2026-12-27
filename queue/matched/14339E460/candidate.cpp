@@ -9,11 +9,11 @@ struct Object_14339E460_1
 struct Object_14339E460
 {
     char _unk0x00[0x8];
-    Object_14339E460_1* p08;                // 0x08
+    Object_14339E460_1* FenceValue;         // 0x08
 };
 
 // 0x000000014339E460
 void sub_000000014339E460(Object_14339E460* pArg1)
 {
-    ++pArg1->p08;
+    ++pArg1->FenceValue;
 }

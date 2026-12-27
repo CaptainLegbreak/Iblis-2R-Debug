@@ -5,9 +5,9 @@ struct Object_1433A37A0_1;
 struct Object_1433A37A0_1
 {
     char _unk0x00[0x20];
-    int n20;                                // 0x20
-    int n24;                                // 0x24
-    long long n28;                          // 0x28
+    int NumResidentObjects;                 // 0x20
+    int NumEvictedObjects;                  // 0x24
+    long long ResidentSize;                 // 0x28
 };
 struct Object_1433A37A0
 {
@@ -31,9 +31,9 @@ void pmD3DX12Residency::Internal::LRUCache::Remove(Object_1433A37A0_1* pArg1, Ob
     pmD3DX12Residency::Internal::RemoveEntryList(&pObject->n30);
     if (pObject->n00 == 0)
     {
-        --pArg1->n20;
-        pArg1->n28 -= pObject->n10;
+        --pArg1->NumResidentObjects;
+        pArg1->ResidentSize -= pObject->n10;
         return;
     }
-    --pArg1->n24;
+    --pArg1->NumEvictedObjects;
 }

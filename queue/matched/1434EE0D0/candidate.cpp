@@ -13,13 +13,13 @@ void* operator new(unsigned long long);   // 0x00000001437D54F0
 struct Mapping_140B55870;
 struct Object_142A2DF50;
 struct Object_1434F1D20;
-struct Object_1434F4BC0_1;
-struct Object_1434FB670_1;
+struct FILEREC;
+struct UseGlob;
 struct Object_14351A9B0_1;
-struct Object_14351D7C0_1;
+struct MD5_CTX;
 struct Reader_140AA3080;
 struct Object_1434EE0D0;
-struct Object_1434EE0D0_1;
+struct SOVERLAPPED;
 struct Object_1434EE0D0_2;
 struct Object_1434EE0D0_3;
 struct Object_1434EE0D0_4;
@@ -38,101 +38,101 @@ struct Object_1434EE0D0_16;
 struct Object_1434EE0D0_17;
 struct Object_1434EE0D0
 {
-    unsigned int n00;                   // 0x00
+    unsigned int n00;                       // 0x00
 };
-struct Object_1434EE0D0_1
+struct SOVERLAPPED
 {
     char _unk0x00[0x8];
-    int n08;                            // 0x08
+    int Offset;                             // 0x08
     char _unk0x0C[0x4];
-    void* p10;                          // 0x10
+    void* pEvent;                           // 0x10
 };
 struct Object_1434EE0D0_2
 {
     char _unk0x00[0x10];
-    unsigned char n10;                  // 0x10
+    unsigned char n10;                      // 0x10
     char _unk0x11[0xB];
-    unsigned char n1C;                  // 0x1C
+    unsigned char n1C;                      // 0x1C
     char _unk0x1D[0x10B];
-    void* p128;                         // 0x128
-    Object_1434EE0D0_11* p130;          // 0x130
+    void* p128;                             // 0x128
+    Object_1434EE0D0_11* p130;              // 0x130
     char _unk0x138[0xC];
-    int n144;                           // 0x144
+    int n144;                               // 0x144
     char _unk0x148[0x10];
-    int n158;                           // 0x158
+    int n158;                               // 0x158
     char _unk0x15C[0x20];
-    int n17C;                           // 0x17C
+    int n17C;                               // 0x17C
     char _unk0x180[0x18];
-    void* p198;                         // 0x198
-    unsigned int n1A0;                  // 0x1A0
-    unsigned int n1A4;                  // 0x1A4
-    int n1A8;                           // 0x1A8
-    int n1AC;                           // 0x1AC
-    int n1B0;                           // 0x1B0
-    int n1B4;                           // 0x1B4
-    int n1B8;                           // 0x1B8
-    int n1BC;                           // 0x1BC
-    unsigned char n1C0;                 // 0x1C0
+    void* p198;                             // 0x198
+    unsigned int n1A0;                      // 0x1A0
+    unsigned int n1A4;                      // 0x1A4
+    int n1A8;                               // 0x1A8
+    int n1AC;                               // 0x1AC
+    int n1B0;                               // 0x1B0
+    int n1B4;                               // 0x1B4
+    int n1B8;                               // 0x1B8
+    int n1BC;                               // 0x1BC
+    unsigned char n1C0;                     // 0x1C0
     char _unk0x1C1[0x57];
-    unsigned char n218;                 // 0x218
+    unsigned char n218;                     // 0x218
 };
 struct Object_1434EE0D0_3
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
 };
 struct Object_1434EE0D0_4
 {
     char _unk0x00[0x1A4];
-    int n1A4;                           // 0x1A4
+    int n1A4;                               // 0x1A4
 };
 struct Object_1434EE0D0_5
 {
     char _unk0x00[0x198];
-    void* p198;                         // 0x198
+    void* p198;                             // 0x198
 };
 struct Object_1434EE0D0_6
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
 };
 struct Object_1434EE0D0_7
 {
-    int n00;                            // 0x00
+    int n00;                                // 0x00
 };
 struct Object_1434EE0D0_8
 {
-    int n00;                            // 0x00
+    int n00;                                // 0x00
 };
 struct Object_1434EE0D0_9
 {
     char _unk0x00[0x294];
-    int n294;                           // 0x294
+    int n294;                               // 0x294
 };
 struct Object_1434EE0D0_10
 {
     char _unk0x00[0x17C];
-    int n17C;                           // 0x17C
+    int n17C;                               // 0x17C
 };
 struct Object_1434EE0D0_11
 {
     char _unk0x00[0x294];
-    int n294;                           // 0x294
+    int n294;                               // 0x294
     char _unk0x298[0x4C];
-    int n2E4;                           // 0x2E4
+    int n2E4;                               // 0x2E4
 };
 struct Object_1434EE0D0_12
 {
     char _unk0x00[0x294];
-    int n294;                           // 0x294
+    int n294;                               // 0x294
 };
 struct Object_1434EE0D0_13
 {
     char _unk0x00[0x17C];
-    int n17C;                           // 0x17C
+    int n17C;                               // 0x17C
 };
 struct Object_1434EE0D0_14
 {
     char _unk0x00[0x14];
-    unsigned int n14;                   // 0x14
+    unsigned int n14;                       // 0x14
 };
 struct Object_1434EE0D0_15
 {
@@ -141,17 +141,17 @@ struct Object_1434EE0D0_15
 struct Object_1434EE0D0_16
 {
     char _unk0x00[0x50];
-    int n50;                            // 0x50
+    int n50;                                // 0x50
 };
 struct Object_1434EE0D0_17
 {
-    int n00;                            // 0x00
+    int n00;                                // 0x00
 };
 
 struct Lock_1434F09A0
 {
-    ~Lock_1434F09A0();   // 0x00000001434FB950
-    Lock_1434F09A0(void*);   // 0x00000001434FAF00
+    ~Lock_1434F09A0();                      // 0x00000001434FB950
+    Lock_1434F09A0(void*);                  // 0x00000001434FAF00
     // iblis: differs a constructor
     void* _unk0x00[1];
 };
@@ -162,11 +162,11 @@ void* sub_0000000142A2DF50(Object_142A2DF50*, unsigned char, unsigned char);   /
 unsigned long sub_0000000142A2EF10(Mapping_140B55870*);   // 0x0000000142A2EF10
 void sub_00000001434F1D20(Object_1434F1D20*);   // 0x00000001434F1D20
 int sub_00000001434F3B70(Reader_140AA3080*, int, long long, unsigned int);   // 0x00000001434F3B70
-void* sub_00000001434F4BC0(Object_1434F4BC0_1*, unsigned int, void*, void*, int, unsigned int, int, void*, int, int);   // 0x00000001434F4BC0
+void* sub_00000001434F4BC0(FILEREC*, unsigned int, void*, void*, int, unsigned int, int, void*, int, int);   // 0x00000001434F4BC0
 void sub_00000001434FA470(void*, void*);   // 0x00000001434FA470
 void* sub_00000001434FA840(void*, void*);   // 0x00000001434FA840
 void* sub_00000001434FB2F0(void*, void*);   // 0x00000001434FB2F0
-void* sub_00000001434FB670(Object_1434FB670_1*);   // 0x00000001434FB670
+void* sub_00000001434FB670(UseGlob*);   // 0x00000001434FB670
 void sub_00000001434FB870(void*);   // 0x00000001434FB870
 void sub_00000001434FBA40(void*);   // 0x00000001434FBA40
 void sub_00000001434FBB50(void*);   // 0x00000001434FBB50
@@ -178,7 +178,7 @@ void* sub_00000001434FD020(void*, int);   // 0x00000001434FD020
 void* sub_00000001434FD2F0(void*);   // 0x00000001434FD2F0
 void sub_00000001434FFBF0(void*);   // 0x00000001434FFBF0
 void* sub_000000014351A9B0(Object_14351A9B0_1*, void*, void*);   // 0x000000014351A9B0
-void MD5Final(void*, Object_14351D7C0_1*);   // 0x000000014351D7C0
+void MD5Final(void*, MD5_CTX*);   // 0x000000014351D7C0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
 // iblis: differs the types here are placeholders, and the code is the same
 void SErrDisplayError(int, void*, int, void*, unsigned char, int, int, int);   // 0x00000001437D66F0
@@ -188,7 +188,7 @@ extern "C" void* memcpy(void*, const void*, unsigned long long);
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x00000001434EE0D0
-int SFileReadFileEx2(void* handle, void* pArg2, unsigned int bytestoread, Object_1434EE0D0* pArg4, Object_1434EE0D0_1* overlapped, int nArg6, void* pArg7)
+int SFileReadFileEx2(void* handle, void* pArg2, unsigned int bytestoread, Object_1434EE0D0* pArg4, SOVERLAPPED* overlapped, int nArg6, void* pArg7)
 {
     if (pArg4)
     {
@@ -208,9 +208,9 @@ int SFileReadFileEx2(void* handle, void* pArg2, unsigned int bytestoread, Object
     }
     if (!bytestoread)
     {
-        if (overlapped && overlapped->p10)
+        if (overlapped && overlapped->pEvent)
         {
-            sub_0000000142A2EF10((Mapping_140B55870*)overlapped->p10);
+            sub_0000000142A2EF10((Mapping_140B55870*)overlapped->pEvent);
         }
         int nLocal3 = 1;
         sub_00000001434FBA40(&fileptr);
@@ -306,19 +306,19 @@ int SFileReadFileEx2(void* handle, void* pArg2, unsigned int bytestoread, Object
     }
     if (!readbytes)
     {
-        if (overlapped && overlapped->p10)
+        if (overlapped && overlapped->pEvent)
         {
-            sub_0000000142A2EF10((Mapping_140B55870*)overlapped->p10);
+            sub_0000000142A2EF10((Mapping_140B55870*)overlapped->pEvent);
         }
         int nLocal25 = 1;
         sub_00000001434FBA40(&fileptr);
         return nLocal25;
     }
     void* glob;
-    sub_00000001434FB670((Object_1434FB670_1*)(&glob));
+    sub_00000001434FB670((UseGlob*)(&glob));
     unsigned int useChunkSize = ((Object_1434EE0D0_14*)sub_00000001434FBCE0(&glob))->n14;
     sub_00000001434FBB50(&glob);
-    int location = overlapped ? overlapped->n08 : ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n17C;
+    int location = overlapped ? overlapped->Offset : ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n17C;
     unsigned int totalbytesread = 0;
     if (((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->p128 || ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->p130->n2E4)
     {
@@ -326,7 +326,7 @@ int SFileReadFileEx2(void* handle, void* pArg2, unsigned int bytestoread, Object
         void* pLocal31;
         if (overlapped)
         {
-            pLocal31 = overlapped->p10;
+            pLocal31 = overlapped->pEvent;
         }
         else
         {
@@ -369,7 +369,7 @@ int SFileReadFileEx2(void* handle, void* pArg2, unsigned int bytestoread, Object
             {
                 nLocal42 = 1;
             }
-            requestptr = (Object_1434EE0D0_16*)sub_00000001434F4BC0((Object_1434F4BC0_1*)sub_00000001434FD2F0(&fileptr), location + loop * useChunkSize, &((char*)readbuffer)[offset], readbuffer, bytes, 0x7FFFFFFF, nLocal42, pLocal41, nLocal40, lastblock);
+            requestptr = (Object_1434EE0D0_16*)sub_00000001434F4BC0((FILEREC*)sub_00000001434FD2F0(&fileptr), location + loop * useChunkSize, &((char*)readbuffer)[offset], readbuffer, bytes, 0x7FFFFFFF, nLocal42, pLocal41, nLocal40, lastblock);
             if (!lastblock)
             {
                 totalbytesread += bytes;
@@ -421,7 +421,7 @@ int SFileReadFileEx2(void* handle, void* pArg2, unsigned int bytestoread, Object
         if (((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1B8 && ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1BC == 2)
         {
             memset(&((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n218, 0, 16);
-            MD5Final(&((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n218, (Object_14351D7C0_1*)(&((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1C0));
+            MD5Final(&((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n218, (MD5_CTX*)(&((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1C0));
             sub_00000001434F1D20((Object_1434F1D20*)sub_00000001434FD2F0(&fileptr));
         }
         else
@@ -432,9 +432,9 @@ int SFileReadFileEx2(void* handle, void* pArg2, unsigned int bytestoread, Object
             }
         }
     }
-    if (overlapped && overlapped->p10)
+    if (overlapped && overlapped->pEvent)
     {
-        sub_0000000142A2EF10((Mapping_140B55870*)overlapped->p10);
+        sub_0000000142A2EF10((Mapping_140B55870*)overlapped->pEvent);
     }
     unsigned int userbytesread = bytestoread < totalbytesread ? bytestoread : totalbytesread;
     if (readbuffer != pArg2)

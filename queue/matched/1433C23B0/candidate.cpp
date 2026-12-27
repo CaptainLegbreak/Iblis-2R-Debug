@@ -9,124 +9,124 @@ struct Object_1433C23B0;
 struct Object_1433C23B0_1;
 struct Object_1433C23B0_2;
 struct Object_1433C23B0_3;
-struct Object_1433C23B0_4;
+struct D3D12_VERSIONED_ROOT_SIGNATURE_DESC;
 struct Object_1433C23B0_5;
 struct Object_1433C23B0_6;
 struct Object_1433C23B0_7;
-struct Object_1433C23B0_8;
+struct D3D12_ROOT_PARAMETER;
 struct Object_1433C23B0_9;
 struct Object_1433C23B0_10;
 struct Object_1433C23B0_11;
-struct Object_1433C23B0_12;
+struct D3D12_DESCRIPTOR_RANGE;
 struct Object_1433C23B0_13;
 struct Object_1433C23B0_14;
-struct Object_1433C23B0_15;
+struct D3D12_ROOT_SIGNATURE_DESC;
 struct Object_1433C23B0_16;
 struct Object_1433C23B0
 {
     char _unk0x00[0x20];
-    int n20;                            // 0x20
+    int n20;                                // 0x20
     char _unk0x24[0xC];
-    Object_1433C23B0_1* p30;            // 0x30
+    Object_1433C23B0_1* p30;                // 0x30
 };
 struct Object_1433C23B0_1
 {
     char _unk0x00[0x40];
-    void* p40;                          // 0x40
-    void* p48;                          // 0x48
+    void* p40;                              // 0x40
+    void* p48;                              // 0x48
 };
 struct Object_1433C23B0_2
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_1433C23B0_3
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
-struct Object_1433C23B0_4
+struct D3D12_VERSIONED_ROOT_SIGNATURE_DESC
 {
     char _unk0x00[0x8];
-    unsigned int n08;                   // 0x08
+    unsigned int n08;                       // 0x08
     char _unk0x0C[0x4];
-    void* p10;                          // 0x10
-    int n18;                            // 0x18
+    void* p10;                              // 0x10
+    int n18;                                // 0x18
     char _unk0x1C[0x4];
-    void* p20;                          // 0x20
-    int n28;                            // 0x28
+    void* p20;                              // 0x20
+    int n28;                                // 0x28
 };
 struct Object_1433C23B0_5
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
     char _unk0x01[0x1F];
 };
 struct Object_1433C23B0_6
 {
-    int n00;                            // 0x00
+    int n00;                                // 0x00
     char _unk0x04[0x4];
-    int n08;                            // 0x08
+    int n08;                                // 0x08
 };
 struct Object_1433C23B0_7
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
     char _unk0x01[0x1F];
 };
-struct Object_1433C23B0_8
+struct D3D12_ROOT_PARAMETER
 {
-    int n00;                            // 0x00
+    int ParameterType;                      // 0x00
     char _unk0x04[0x4];
-    unsigned int n08;                   // 0x08
-    int n0C;                            // 0x0C
-    void* p10;                          // 0x10
-    int n18;                            // 0x18
+    unsigned int n08;                       // 0x08
+    int n0C;                                // 0x0C
+    void* p10;                              // 0x10
+    int ShaderVisibility;                   // 0x18
 };
 struct Object_1433C23B0_9
 {
-    int n00;                            // 0x00
+    int n00;                                // 0x00
     char _unk0x04[0x4];
-    unsigned int n08;                   // 0x08
-    int n0C;                            // 0x0C
-    void* p10;                          // 0x10
-    int n18;                            // 0x18
+    unsigned int n08;                       // 0x08
+    int n0C;                                // 0x0C
+    void* p10;                              // 0x10
+    int n18;                                // 0x18
 };
 struct Object_1433C23B0_10
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
     char _unk0x01[0x13];
 };
 struct Object_1433C23B0_11
 {
     long long _unk0x00[3];
 };
-struct Object_1433C23B0_12
+struct D3D12_DESCRIPTOR_RANGE
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
+    int RangeType;                          // 0x00
+    int NumDescriptors;                     // 0x04
+    int BaseShaderRegister;                 // 0x08
+    int RegisterSpace;                      // 0x0C
+    int OffsetInDescriptorsFromTableStart;  // 0x10
 };
 struct Object_1433C23B0_13
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
     char _unk0x10[0x4];
-    int n14;                            // 0x14
+    int n14;                                // 0x14
 };
 struct Object_1433C23B0_14
 {
     int _unk0x00[3];
 };
-struct Object_1433C23B0_15
+struct D3D12_ROOT_SIGNATURE_DESC
 {
-    unsigned int n00;                   // 0x00
+    unsigned int NumParameters;             // 0x00
     int _unk0x04;
-    void* p08;                          // 0x08
-    int n10;                            // 0x10
+    void* pParameters;                      // 0x08
+    int NumStaticSamplers;                  // 0x10
     int _unk0x14;
-    void* p18;                          // 0x18
-    int n20;                            // 0x20
+    void* pStaticSamplers;                  // 0x18
+    int Flags;                              // 0x20
     int _unk0x24;
 };
 struct Object_1433C23B0_16
@@ -146,10 +146,10 @@ void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*
 // iblis: differs it takes any number of arguments after these
 void* sub_0000000143362D60(Object_143362D60*, void*, int);   // 0x0000000143362D60
 
-namespace pm_dx12 { namespace Device { void* SerializeVersionedRootSignature(Object_1433C23B0* pArg1, void* pArg2, Object_1433C23B0_4* rootSignatureDesc, void* signature, Object_1433C23B0_2* error); } }
+namespace pm_dx12 { namespace Device { void* SerializeVersionedRootSignature(Object_1433C23B0* pArg1, void* pArg2, D3D12_VERSIONED_ROOT_SIGNATURE_DESC* rootSignatureDesc, void* signature, Object_1433C23B0_2* error); } }
 
 // 0x00000001433C23B0
-void* pm_dx12::Device::SerializeVersionedRootSignature(Object_1433C23B0* pArg1, void* pArg2, Object_1433C23B0_4* rootSignatureDesc, void* signature, Object_1433C23B0_2* error)
+void* pm_dx12::Device::SerializeVersionedRootSignature(Object_1433C23B0* pArg1, void* pArg2, D3D12_VERSIONED_ROOT_SIGNATURE_DESC* rootSignatureDesc, void* signature, Object_1433C23B0_2* error)
 {
     if (pArg1->n20 == 2)
     {
@@ -183,9 +183,9 @@ void* pm_dx12::Device::SerializeVersionedRootSignature(Object_1433C23B0* pArg1, 
         for (; nLocal12 < slotCount; ++nLocal12)
         {
             Object_1433C23B0_9* pLocal13 = (Object_1433C23B0_9*)(&((Object_1433C23B0_5*)rootParams1)[nLocal12].n00);
-            Object_1433C23B0_8* rootParam = (Object_1433C23B0_8*)(&((Object_1433C23B0_7*)rootParams)[nLocal12].n00);
-            rootParam->n00 = pLocal13->n00;
-            switch (rootParam->n00)
+            D3D12_ROOT_PARAMETER* rootParam = (D3D12_ROOT_PARAMETER*)(&((Object_1433C23B0_7*)rootParams)[nLocal12].n00);
+            rootParam->ParameterType = pLocal13->n00;
+            switch (rootParam->ParameterType)
             {
             case 0:
             {
@@ -196,12 +196,12 @@ void* pm_dx12::Device::SerializeVersionedRootSignature(Object_1433C23B0* pArg1, 
                 for (; rangeIndex < rangeCount; ++rangeIndex)
                 {
                     Object_1433C23B0_13* pLocal17 = (Object_1433C23B0_13*)((Object_1433C23B0_11*)pLocal13->p10 + rangeIndex);
-                    Object_1433C23B0_12* range = (Object_1433C23B0_12*)(&((Object_1433C23B0_10*)ranges)[rangeOffset + rangeIndex].n00);
-                    range->n00 = pLocal17->n00;
-                    range->n04 = pLocal17->n04;
-                    range->n08 = pLocal17->n08;
-                    range->n0C = pLocal17->n0C;
-                    range->n10 = pLocal17->n14;
+                    D3D12_DESCRIPTOR_RANGE* range = (D3D12_DESCRIPTOR_RANGE*)(&((Object_1433C23B0_10*)ranges)[rangeOffset + rangeIndex].n00);
+                    range->RangeType = pLocal17->n00;
+                    range->NumDescriptors = pLocal17->n04;
+                    range->BaseShaderRegister = pLocal17->n08;
+                    range->RegisterSpace = pLocal17->n0C;
+                    range->OffsetInDescriptorsFromTableStart = pLocal17->n14;
                 }
                 rangeOffset += rangeCount;
                 break;
@@ -215,14 +215,14 @@ void* pm_dx12::Device::SerializeVersionedRootSignature(Object_1433C23B0* pArg1, 
                 rootParam->n08 = pLocal13->n08;
                 rootParam->n0C = pLocal13->n0C;
             }
-            rootParam->n18 = pLocal13->n18;
+            rootParam->ShaderVisibility = pLocal13->n18;
         }
-        Object_1433C23B0_15 rootSignatureDesc10;
-        rootSignatureDesc10.n00 = slotCount;
-        rootSignatureDesc10.p08 = rootParams;
-        rootSignatureDesc10.n10 = rootSignatureDesc->n18;
-        rootSignatureDesc10.p18 = rootSignatureDesc->p20;
-        rootSignatureDesc10.n20 = rootSignatureDesc->n28;
+        D3D12_ROOT_SIGNATURE_DESC rootSignatureDesc10;
+        rootSignatureDesc10.NumParameters = slotCount;
+        rootSignatureDesc10.pParameters = rootParams;
+        rootSignatureDesc10.NumStaticSamplers = rootSignatureDesc->n18;
+        rootSignatureDesc10.pStaticSamplers = rootSignatureDesc->p20;
+        rootSignatureDesc10.Flags = rootSignatureDesc->n28;
         int nLocal20 = ((int (*)(void*, int, void*, void*))pArg1->p30->p40)(&rootSignatureDesc10, 1, signature, error);
         if (nLocal20 < 0)
         {

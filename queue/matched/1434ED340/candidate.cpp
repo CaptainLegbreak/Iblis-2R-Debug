@@ -7,29 +7,29 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Object_1434F1B60;
-struct Object_1434FB3B0;
+struct IOAlignParam;
 struct Object_1434ED340;
 struct Object_1434ED340_1;
 struct Object_1434ED340_2;
 struct Object_1434ED340_3;
 struct Object_1434ED340_4;
 struct Object_1434ED340_5;
-struct Object_1434ED340_6;
+struct ARCHIVEREC;
 struct Object_1434ED340_7;
 struct Object_1434ED340
 {
     char _unk0x00[0x128];
-    void* p128;                         // 0x128
-    Object_1434ED340_1* p130;           // 0x130
-    void* p138;                         // 0x138
+    void* p128;                             // 0x128
+    Object_1434ED340_1* p130;               // 0x130
+    void* p138;                             // 0x138
     char _unk0x140[0x4];
-    unsigned int n144;                  // 0x144
-    int n148;                           // 0x148
+    unsigned int n144;                      // 0x144
+    int n148;                               // 0x148
 };
 struct Object_1434ED340_1
 {
     char _unk0x00[0x128];
-    void* p128;                         // 0x128
+    void* p128;                             // 0x128
 };
 struct Object_1434ED340_2
 {
@@ -41,32 +41,32 @@ struct Object_1434ED340_3
 };
 struct Object_1434ED340_4
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
 };
 struct Object_1434ED340_5
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
 };
-struct Object_1434ED340_6
+struct ARCHIVEREC
 {
     char _unk0x00[0x24];
-    unsigned char n24;                  // 0x24
+    unsigned char n24;                      // 0x24
     char _unk0x25[0x103];
-    void* p128;                         // 0x128
-    int n130;                           // 0x130
-    int n134;                           // 0x134
+    void* handle;                           // 0x128
+    int dontCheckDisk;                      // 0x130
+    int priority;                           // 0x134
     char _unk0x138[0x30];
-    void* p168;                         // 0x168
+    void* ownerarchivefile;                 // 0x168
     char _unk0x170[0x128];
-    void* p298;                         // 0x298
-    void* p2A0;                         // 0x2A0
+    void* startinglocation;                 // 0x298
+    void* endinglocation;                   // 0x2A0
     char _unk0x2A8[0x38];
-    int n2E0;                           // 0x2E0
+    int disableCount;                       // 0x2E0
 };
 struct Object_1434ED340_7
 {
     char _unk0x00[0x138];
-    void* p138;                         // 0x138
+    void* p138;                             // 0x138
 };
 
 extern char g_000000014B07A1B0[];   // 0x000000014B07A1B0
@@ -86,7 +86,7 @@ void sub_00000001434FA0C0(void*, void*);   // 0x00000001434FA0C0
 void* sub_00000001434FB280(void*, void*);   // 0x00000001434FB280
 void* sub_00000001434FB2F0(void*, void*);   // 0x00000001434FB2F0
 void* sub_00000001434FB350(void*, void*, void*, void*);   // 0x00000001434FB350
-void* sub_00000001434FB3B0(Object_1434FB3B0*, void*, void*, void*, unsigned char, unsigned char, void*);   // 0x00000001434FB3B0
+void* sub_00000001434FB3B0(IOAlignParam*, void*, void*, void*, unsigned char, unsigned char, void*);   // 0x00000001434FB3B0
 void* sub_00000001434FB440(void*, void*);   // 0x00000001434FB440
 void sub_00000001434FB9F0(void*);   // 0x00000001434FB9F0
 void sub_00000001434FBA40(void*);   // 0x00000001434FBA40
@@ -142,7 +142,7 @@ int sub_00000001434ED340(void* ownerarchive, void* filename, int priority, int f
                 void* pLocal14;
                 Object_1434ED340_2 tLocal16;
                 Object_1434ED340_3 tLocal17;
-            subarchivehandle = sub_00000001434F9C70(sub_00000001434FB3B0((Object_1434FB3B0*)(&tLocal17), ((Object_1434ED340*)sub_00000001434FBCA0(&pLocal10))->p138, (void*)4096, (void*)4, 0, 1, (void*)1), &((Object_1434ED340_4*)sub_00000001434FB350(&tLocal16, decryptKeyData, (void*)(unsigned long long)decryptKeySize, (void*)4096))->n00, &((Object_1434ED340_5*)sub_00000001434FB440(&pLocal14, ((Object_1434ED340*)sub_00000001434FBCA0(&pLocal10))->p130->p128))->n00);
+            subarchivehandle = sub_00000001434F9C70(sub_00000001434FB3B0((IOAlignParam*)(&tLocal17), ((Object_1434ED340*)sub_00000001434FBCA0(&pLocal10))->p138, (void*)4096, (void*)4, 0, 1, (void*)1), &((Object_1434ED340_4*)sub_00000001434FB350(&tLocal16, decryptKeyData, (void*)(unsigned long long)decryptKeySize, (void*)4096))->n00, &((Object_1434ED340_5*)sub_00000001434FB440(&pLocal14, ((Object_1434ED340*)sub_00000001434FBCA0(&pLocal10))->p130->p128))->n00);
         }
         }
     }
@@ -159,16 +159,16 @@ int sub_00000001434ED340(void* ownerarchive, void* filename, int priority, int f
         sub_00000001434FBA40(&pLocal10);
         return nLocal1;
     }
-    Object_1434ED340_6* archiveptr = (Object_1434ED340_6*)sub_00000001434FDC30(g_000000014B07A1B0, 0);
+    ARCHIVEREC* archiveptr = (ARCHIVEREC*)sub_00000001434FDC30(g_000000014B07A1B0, 0);
     sub_00000001434FA0C0(&archiveptr->n24, filename);
-    archiveptr->p128 = subarchivehandle;
-    archiveptr->n130 = (flags & 4) != 0;
-    archiveptr->n134 = priority;
-    archiveptr->n2E0 = 0;
-    archiveptr->p168 = filehandle;
-    archiveptr->p298 = ((Object_1434ED340*)sub_00000001434FBCA0(&pLocal10))->p138;
+    archiveptr->handle = subarchivehandle;
+    archiveptr->dontCheckDisk = (flags & 4) != 0;
+    archiveptr->priority = priority;
+    archiveptr->disableCount = 0;
+    archiveptr->ownerarchivefile = filehandle;
+    archiveptr->startinglocation = ((Object_1434ED340*)sub_00000001434FBCA0(&pLocal10))->p138;
     Object_1434ED340_7* pLocal20 = (Object_1434ED340_7*)sub_00000001434FBCA0(&pLocal10);
-    archiveptr->p2A0 = (char*)pLocal20->p138 + ((Object_1434ED340*)sub_00000001434FBCA0(&pLocal10))->n144;
+    archiveptr->endinglocation = (char*)pLocal20->p138 + ((Object_1434ED340*)sub_00000001434FBCA0(&pLocal10))->n144;
     if (!sub_00000001434F0A20(archiveptr, flags, handle))
     {
         sub_00000001434FD1F0(g_000000014B07A1B0, archiveptr);

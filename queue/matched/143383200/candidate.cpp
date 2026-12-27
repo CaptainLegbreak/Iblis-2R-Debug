@@ -12,11 +12,11 @@ struct Entry_143383200
     char _unk0x00[0x20];
     unsigned int n20;                       // 0x20
 };
-struct Out_143383200
+struct RecordSizes
 {
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
+    int offset;                             // 0x00
+    int stride;                             // 0x04
+    int count;                              // 0x08
 };
 struct Object_140547730
 {
@@ -31,7 +31,7 @@ void* sub_0000000140547730(Object_140547730* pArg1, Object_140547730_1* pArg2); 
 int bcAlignUp(int nArg1, int nArg2);   // 0x00000001410173A0
 
 // 0x0000000143383200
-void sub_0000000143383200(Object_143383200** pArg1, Out_143383200* recordSizes, Entry_143383200** records, unsigned int count)
+void sub_0000000143383200(Object_143383200** pArg1, RecordSizes* recordSizes, Entry_143383200** records, unsigned int count)
 {
     unsigned int nMax = 0;
     for (unsigned int nIndex = 0; nIndex < count; ++nIndex)
@@ -44,8 +44,8 @@ void sub_0000000143383200(Object_143383200** pArg1, Out_143383200* recordSizes, 
         }
         nMax = *(unsigned int*)sub_0000000140547730((Object_140547730*)&nMax, (Object_140547730_1*)&nSize);
     }
-    recordSizes->n00 = bcAlignUp((*pArg1)->n30, 0x40);
-    recordSizes->n04 = bcAlignUp(nMax, 0x20);
-    recordSizes->n08 = count;
-    (*pArg1)->n30 = (*pArg1)->n30 + (recordSizes->n00 + recordSizes->n04 * recordSizes->n08);
+    recordSizes->offset = bcAlignUp((*pArg1)->n30, 0x40);
+    recordSizes->stride = bcAlignUp(nMax, 0x20);
+    recordSizes->count = count;
+    (*pArg1)->n30 = (*pArg1)->n30 + (recordSizes->offset + recordSizes->stride * recordSizes->count);
 }

@@ -28,23 +28,23 @@ struct IFile_1434E9B20
 struct ArchiveHeader_1434E9B20
 {
     char _unk0x00[0x18];
-    unsigned int archivesize;           // 0x18
+    unsigned int archivesize;               // 0x18
 };
 struct Archive_1434E9B20
 {
     char _unk0x00[0x128];
-    IFile_1434E9B20* file;              // 0x128
+    IFile_1434E9B20* file;                  // 0x128
     char _unk0x130[0x10];
-    unsigned int archivesize;           // 0x140
+    unsigned int archivesize;               // 0x140
     char _unk0x144[0x154];
-    long long startinglocation;         // 0x298
+    long long startinglocation;             // 0x298
 };
-struct Block_1434E9B20
+struct BLOCKENTRY
 {
-    long long offset;                   // 0x00
+    long long offset;                       // 0x00
     char _unk0x08[0x4];
-    unsigned int sizefile;              // 0x0C
-    unsigned int flags;                 // 0x10
+    unsigned int sizefile;                  // 0x0C
+    unsigned int flags;                     // 0x10
 };
 struct SignatureHeader { int n[2]; };
 struct Range_1434E9B20;
@@ -52,21 +52,21 @@ struct ArchiveRef_1434E9B20
 {
     ArchiveRef_1434E9B20(void* hArchive);   // 0x00000001434FAF00
     // iblis: differs a constructor
-    ~ArchiveRef_1434E9B20();   // 0x00000001434FB950
+    ~ArchiveRef_1434E9B20();                // 0x00000001434FB950
     // iblis: differs a destructor
-    Archive_1434E9B20* operator->();   // 0x00000001434FBC80
+    Archive_1434E9B20* operator->();        // 0x00000001434FBC80
     // iblis: differs a member
-    void* get();   // 0x00000001434FD2D0
+    void* get();                            // 0x00000001434FD2D0
     // iblis: differs a member
-    bool operator==(void* p);   // 0x00000001434FBB80
+    bool operator==(void* p);               // 0x00000001434FBB80
     // iblis: differs a member
     void* v;
 };
 struct Range_1434E9B20
 {
-    void** begin();   // 0x00000001434FF130
+    void** begin();                         // 0x00000001434FF130
     // iblis: differs a member
-    void** end();   // 0x00000001434FF270
+    void** end();                           // 0x00000001434FF270
     // iblis: differs a member
 };
 struct CryptApi_1434E9B20
@@ -91,7 +91,7 @@ HMODULE sub_00000001434F00E0();   // 0x00000001434F00E0
 int sub_00000001434F09A0(void*);   // 0x00000001434F09A0
 int sub_00000001434F4330(void*, const void*, int, unsigned short, unsigned char, int*);   // 0x00000001434F4330
 // iblis: differs the types it is used with here
-Block_1434E9B20* sub_00000001434F4650(void*, int);   // 0x00000001434F4650
+BLOCKENTRY* sub_00000001434F4650(void*, int);   // 0x00000001434F4650
 // iblis: differs the types it is used with here
 int* sub_00000001414C0AC0(void*, int);   // 0x00000001414C0AC0
 // iblis: differs the types it is used with here
@@ -182,7 +182,7 @@ int SFileAuthenticateArchive(void* hArchive, unsigned int* extendedresult)
         int index = sub_00000001434F4330(archiveptr.get(), "(signature)", 0, locale, 0, 0);
         if (index == -1)
             goto cleanup;
-        Block_1434E9B20* block = sub_00000001434F4650(archiveptr.get(), index);
+        BLOCKENTRY* block = sub_00000001434F4650(archiveptr.get(), index);
         if (!block || (block->flags & 0x1FF00) || block->sizefile <= sizeof(SignatureHeader) || !block->offset)
         {
             if (extendedresult)

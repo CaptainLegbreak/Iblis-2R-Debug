@@ -8,13 +8,13 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Object_14350C9A0_1;
-struct Object_1435154C0;
+struct HUFFNODE;
 struct Object_1435154C0_1;
 struct Object_14350C9A0_1
 {
     int n00;                                // 0x00
     char _unk0x04[0x50B4];
-    Object_1435154C0* ap50B8[1];            // 0x50B8
+    HUFFNODE* ap50B8[1];                    // 0x50B8
 };
 
 namespace CHuffman {
@@ -27,7 +27,7 @@ void BuildTree(void*, unsigned char);   // 0x000000014350CAA0
 int DecodeOne(void*, void*);   // 0x0000000143514E30
 // iblis: differs the types here are placeholders, and the code is the same
 namespace CHuffman {
-void IncrementWeight(Object_1435154C0_1*, Object_1435154C0*);   // 0x00000001435154C0
+void IncrementWeight(Object_1435154C0_1*, HUFFNODE*);   // 0x00000001435154C0
 }
 int sub_0000000143515790(void*, int, int);   // 0x0000000143515790
 

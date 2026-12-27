@@ -12,23 +12,23 @@ struct Object_14339DEA0_6;
 struct Object_14339DEA0_7;
 struct alignas(8) Object_14339DEA0
 {
-    unsigned long long n00;             // 0x00
+    unsigned long long n00;                 // 0x00
     char _unk0x08[0x18];
-    void* p20;                          // 0x20
+    void* p20;                              // 0x20
     char _unk0x28[0x18];
 };
 struct Object_14339DEA0_1
 {
     char _unk0x00[0x14];
-    int n14;                            // 0x14
-    unsigned char n18;                  // 0x18
+    int n14;                                // 0x14
+    unsigned char n18;                      // 0x18
 };
 struct Object_14339DEA0_2
 {
     char _unk0x00[0xC0];
-    void* pC0;                          // 0xC0
+    void* Allocator;                        // 0xC0
     char _unk0xC8[0xD8];
-    void* p1A0;                         // 0x1A0
+    void* ResidencyManagerUniqueID;         // 0x1A0
 };
 struct Object_14339DEA0_3
 {
@@ -42,23 +42,23 @@ struct Object_14339DEA0_4
 struct Object_14339DEA0_5
 {
     char _unk0x00[0x8];
-    void* p08;                          // 0x08
+    void* p08;                              // 0x08
     char _unk0x10[0x4];
-    int n14;                            // 0x14
+    int n14;                                // 0x14
 };
 struct Object_14339DEA0_6
 {
     char _unk0x00[0x10];
-    unsigned long long n10;             // 0x10
+    unsigned long long n10;                 // 0x10
 };
 struct Object_14339DEA0_7
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 
 struct Object_14339FFD0
 {
-    bool sub_000000014339FFD0(void*, int);   // 0x000000014339FFD0
+    bool sub_000000014339FFD0(void*, int);  // 0x000000014339FFD0
     void* _unk0x00[1];
 };
 void* sub_000000014336EB60(void*, void*);   // 0x000000014336EB60
@@ -103,11 +103,11 @@ int pmD3DX12Residency::Internal::ResidencyManagerInternal::GetMasterSet(Object_1
             MaxObjectsReferenced += ((Object_14339DEA0_1*)((long long*)ResidencySets)[nLocal5])->n14;
         }
     }
-    void* pMasterSet = sub_000000014336EB60(pArg1->pC0, &pArg1->pC0);
+    void* pMasterSet = sub_000000014336EB60(pArg1->Allocator, &pArg1->Allocator);
     Object_14339DEA0_4 tLocal8;
     Object_14339DEA0_3 guard;
     sub_0000000143376A00(&guard, sub_0000000143377EB0(&tLocal8, pArg1, &pMasterSet));
-    if (!pMasterSet || !((Object_14339FFD0*)pMasterSet)->sub_000000014339FFD0(pArg1->p1A0, MaxObjectsReferenced))
+    if (!pMasterSet || !((Object_14339FFD0*)pMasterSet)->sub_000000014339FFD0(pArg1->ResidencyManagerUniqueID, MaxObjectsReferenced))
     {
         int nLocal9 = -0x7FF8FFF2;
         sub_000000014337E9A0(&guard);

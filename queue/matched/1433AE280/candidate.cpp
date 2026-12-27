@@ -5,9 +5,9 @@ struct Object_1433AE280_1;
 struct Object_1433AE280_1
 {
     char _unk0x00[0x8];
-    void* p08;                              // 0x08
-    long long n10;                          // 0x10
-    void* p18;                              // 0x18
+    void* pUnderlying;                      // 0x08
+    long long Size;                         // 0x10
+    void* LastGPUSyncPoint;                 // 0x18
 };
 struct Object_1433AE280
 {
@@ -29,12 +29,12 @@ void pmD3DX12Residency::Internal::LRUCache::TrimToSyncPointInclusive(Object_1433
     while (pResourceEntry != pArg1)
     {
         Object_1433AE280_1* pObject = (Object_1433AE280_1*)((char*)pResourceEntry - 48);
-        if (pObject->p18 > SyncPoint || CurrentUsage < CurrentBudget)
+        if (pObject->LastGPUSyncPoint > SyncPoint || CurrentUsage < CurrentBudget)
             break;
-        EvictionList[(unsigned long long)*NumObjectsToEvict] = pObject->p08;
+        EvictionList[(unsigned long long)*NumObjectsToEvict] = pObject->pUnderlying;
         ++*NumObjectsToEvict;
         pmD3DX12Residency::Internal::LRUCache::Evict(pArg1, pObject);
-        CurrentUsage -= pObject->n10;
+        CurrentUsage -= pObject->Size;
         pResourceEntry = pArg1->p00;
     }
 }

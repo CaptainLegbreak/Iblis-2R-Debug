@@ -5,15 +5,15 @@ struct Object_14339D510_1;
 struct Object_14339D510
 {
     char _unk0x00[0x178];
-    void* p178;                         // 0x178
+    void* p178;                             // 0x178
     char _unk0x180[0x8];
-    void* p188;                         // 0x188
-    float f190;                         // 0x190
+    void* p188;                             // 0x188
+    float f190;                             // 0x190
 };
 struct Object_14339D510_1
 {
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
+    void* Budget;                           // 0x00
+    void* CurrentUsage;                     // 0x08
 };
 
 
@@ -22,11 +22,11 @@ namespace pmD3DX12Residency { namespace Internal { namespace ResidencyManagerInt
 // 0x000000014339D510
 void* pmD3DX12Residency::Internal::ResidencyManagerInternal::GetCurrentEvictionGracePeriod(Object_14339D510* pArg1, Object_14339D510_1* LocalMemoryState)
 {
-    if (!LocalMemoryState->p00)
+    if (!LocalMemoryState->Budget)
     {
         return (void*)0xFFFFFFFFFFFFFFFFULL;
     }
-    double Pressure = (double)(unsigned long long)LocalMemoryState->p08 / (double)(unsigned long long)LocalMemoryState->p00;
+    double Pressure = (double)(unsigned long long)LocalMemoryState->CurrentUsage / (double)(unsigned long long)LocalMemoryState->Budget;
     Pressure = 1.0 > Pressure ? Pressure : 1.0;
     if (Pressure > (double)pArg1->f190)
     {

@@ -1,14 +1,14 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Object_1433A1BC0;
-struct Object_1433A1BC0_1;
+struct pmStackEntry;
 struct Object_1433A1BC0
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
-struct Object_1433A1BC0_1
+struct pmStackEntry
 {
-    void* p00;                          // 0x00
+    void* next;                             // 0x00
 };
 
 
@@ -19,8 +19,8 @@ void* sub_00000001433A1BC0(Object_1433A1BC0* pArg1)
     {
         return 0;
     }
-    Object_1433A1BC0_1* entry = (Object_1433A1BC0_1*)pArg1->p00;
-    pArg1->p00 = entry->p00;
-    entry->p00 = 0;
+    pmStackEntry* entry = (pmStackEntry*)pArg1->p00;
+    pArg1->p00 = entry->next;
+    entry->next = 0;
     return entry;
 }

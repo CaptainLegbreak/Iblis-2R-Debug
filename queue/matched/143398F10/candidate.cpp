@@ -4,22 +4,24 @@ struct Object_1409A5930;
 struct Object_14337FCE0;
 struct Object_143398F10;
 struct Object_143398F10_1;
-struct Object_143398F10_2;
-struct Object_143398F10_3;
+struct _LIST_ENTRY;
+namespace pmD3DX12Residency { namespace Internal { struct Fence; }}
 struct Object_143398F10_4;
 struct Object_143398F10_4
 {
-    Object_143398F10_3* p00;                // 0x00
+    pmD3DX12Residency::Internal::Fence* p00; // 0x00
     void* p08;                              // 0x08
 };
-struct Object_143398F10_3
+namespace pmD3DX12Residency { namespace Internal {
+struct Fence
 {
     char _unk0x00[0x8];
-    void* p08;                              // 0x08
+    void* FenceValue;                       // 0x08
 };
-struct Object_143398F10_2
+}}
+struct _LIST_ENTRY
 {
-    Object_143398F10_2* p00;                // 0x00
+    _LIST_ENTRY* Flink;                     // 0x00
 };
 struct Object_143398F10_1
 {
@@ -33,7 +35,7 @@ struct Object_143398F10
     char _unk0x00[0x20];
     unsigned char n20;                      // 0x20
     char _unk0x21[0x3F];
-    Object_143398F10_2* p60;                // 0x60
+    _LIST_ENTRY* p60;                       // 0x60
     char _unk0x68[0x8];
     int n70;                                // 0x70
     char _unk0x74[0x24];
@@ -66,13 +68,13 @@ int sub_0000000143398F10(Object_143398F10* pArg1)
         return nLocal3;
     }
     unsigned int i = 0;
-    Object_143398F10_2* pFenceEntry = pArg1->p60;
+    _LIST_ENTRY* pFenceEntry = pArg1->p60;
     while ((void*)pFenceEntry != (void*)(&pArg1->p60))
     {
-        Object_143398F10_3* pFence = (Object_143398F10_3*)((char*)pFenceEntry - 16);
-        pFenceEntry = pFenceEntry->p00;
+        pmD3DX12Residency::Internal::Fence* pFence = (pmD3DX12Residency::Internal::Fence*)((char*)pFenceEntry - 16);
+        pFenceEntry = pFenceEntry->Flink;
         pPoint->at20[(unsigned long long)i].p00 = pFence;
-        pPoint->at20[(unsigned long long)i].p08 = (char*)pFence->p08 - 1;
+        pPoint->at20[(unsigned long long)i].p08 = (char*)pFence->FenceValue - 1;
         ++i;
     }
     pmD3DX12Residency::Internal::InsertTailList(&pArg1->n98, &pPoint->n10);

@@ -7,7 +7,7 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_1434FB480;
+struct IOFileParam;
 struct Object_1434FE2A0;
 struct Object_14351A9B0_1;
 struct Object_1434EAC00;
@@ -16,11 +16,11 @@ struct Object_1434EAC00_2;
 struct Object_1434EAC00_3;
 struct Object_1434EAC00
 {
-    char n00;                           // 0x00
+    char n00;                               // 0x00
 };
 struct Object_1434EAC00_1
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
 };
 struct Object_1434EAC00_2
 {
@@ -33,7 +33,7 @@ struct Object_1434EAC00_3
 
 void* sub_00000001434F9DC0(void*, void*);   // 0x00000001434F9DC0
 void* sub_00000001434FB470(void*);   // 0x00000001434FB470
-void* sub_00000001434FB480(Object_1434FB480*, void*, int, int, int, int);   // 0x00000001434FB480
+void* sub_00000001434FB480(IOFileParam*, void*, int, int, int, int);   // 0x00000001434FB480
 namespace IORefcount {
 void Release(Object_1434FE2A0*);   // 0x00000001434FE2A0
 }
@@ -76,7 +76,7 @@ int SFileCalcFileCrc(Object_1434EAC00* pArg1)
     }
     Object_1434EAC00_2 tLocal5;
     unsigned char nLocal4;
-    void* filehandle = sub_00000001434F9DC0(sub_00000001434FB470(&nLocal4), &((Object_1434EAC00_1*)sub_00000001434FB480((Object_1434FB480*)(&tLocal5), pArg1, (int)0x80000000, 3, 3, 0x8000000))->n00);
+    void* filehandle = sub_00000001434F9DC0(sub_00000001434FB470(&nLocal4), &((Object_1434EAC00_1*)sub_00000001434FB480((IOFileParam*)(&tLocal5), pArg1, (int)0x80000000, 3, 3, 0x8000000))->n00);
     if (!filehandle)
     {
         return 0;

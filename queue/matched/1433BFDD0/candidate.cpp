@@ -1,6 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_1432CFC90;
+struct pmMemoryInfo;
 struct Object_1432CFC90_2;
 struct Object_1433BFDD0;
 struct Object_1433BFDD0_1;
@@ -55,10 +55,10 @@ struct Object_1433BFDD0
     char _unk0x00[0x20];
 };
 
-void* sub_00000001432CFC90(void*, Object_1432CFC90*, Object_1432CFC90_2*, void*, void*, unsigned char);   // 0x00000001432CFC90
+void* sub_00000001432CFC90(void*, pmMemoryInfo*, Object_1432CFC90_2*, void*, void*, unsigned char);   // 0x00000001432CFC90
 
 // 0x00000001433BFDD0
-void* sub_00000001433BFDD0(Object_1433BFDD0_5* pArg1, Object_1432CFC90* pArg2, Object_1433BFDD0_2* pArg3, unsigned char nArg4)
+void* sub_00000001433BFDD0(Object_1433BFDD0_5* pArg1, pmMemoryInfo* pArg2, Object_1433BFDD0_2* pArg3, unsigned char nArg4)
 {
     Object_1433BFDD0 tLocal1 = {};
     Object_1433BFDD0_1 tLocal2 = {};

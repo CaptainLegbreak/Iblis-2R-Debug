@@ -40,78 +40,78 @@ struct Object_1433A1E90_1
 struct Object_1433A1E90_2
 {
     char _unk0x00[0x78];
-    void* p78;                          // 0x78
-    Object_1433A1E90_9* p80;            // 0x80
+    void* p78;                              // 0x78
+    Object_1433A1E90_9* p80;                // 0x80
     char _unk0x88[0x38];
-    void* pC0;                          // 0xC0
-    void* pC8;                          // 0xC8
-    void* pD0;                          // 0xD0
-    void* pD8;                          // 0xD8
+    void* pC0;                              // 0xC0
+    void* pC8;                              // 0xC8
+    void* pD0;                              // 0xD0
+    void* pD8;                              // 0xD8
     char _unk0xE0[0x10];
-    unsigned char nF0;                  // 0xF0
+    unsigned char nF0;                      // 0xF0
     char _unk0xF1[0x1F];
-    unsigned int n110;                  // 0x110
+    unsigned int n110;                      // 0x110
     char _unk0x114[0xC];
-    unsigned char n120;                 // 0x120
+    unsigned char n120;                     // 0x120
 };
 struct Object_1433A1E90_3
 {
     char _unk0x00[0x8];
-    void* p08;                          // 0x08
+    void* p08;                              // 0x08
     char _unk0x10[0x4];
-    int n14;                            // 0x14
+    int n14;                                // 0x14
 };
 struct Object_1433A1E90_4
 {
-    void* p00;                          // 0x00
-    Object_1433A1E90_3* p08;            // 0x08
-    void* p10;                          // 0x10
+    void* p00;                              // 0x00
+    Object_1433A1E90_3* p08;                // 0x08
+    void* p10;                              // 0x10
 };
 struct Object_1433A1E90_5
 {
-    int n00;                            // 0x00
+    int n00;                                // 0x00
     char _unk0x04[0xC];
-    unsigned long long n10;             // 0x10
-    void* p18;                          // 0x18
-    void* p20;                          // 0x20
+    unsigned long long n10;                 // 0x10
+    void* p18;                              // 0x18
+    void* p20;                              // 0x20
 };
 struct Object_1433A1E90_6
 {
-    Object_1433A1E90_5* p00;            // 0x00
+    Object_1433A1E90_5* p00;                // 0x00
 };
 struct alignas(8) Object_1433A1E90_7
 {
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
     char _unk0x10[0x10];
-    unsigned long long n20;             // 0x20
-    unsigned long long n28;             // 0x28
+    unsigned long long n20;                 // 0x20
+    unsigned long long n28;                 // 0x28
     char _unk0x30[0x10];
 };
 struct Object_1433A1E90_8
 {
     char _unk0x00[0x8];
-    long long n08;                      // 0x08
-    unsigned long long n10;             // 0x10
+    long long n08;                          // 0x08
+    unsigned long long n10;                 // 0x10
 };
 struct Object_1433A1E90_9
 {
     char _unk0x00[0x1];
-    unsigned char n01;                  // 0x01
+    unsigned char n01;                      // 0x01
 };
 struct Object_1433A1E90_10
 {
     char _unk0x00[0x18];
-    unsigned long long n18;             // 0x18
+    unsigned long long n18;                 // 0x18
 };
 struct Object_1433A1E90_11
 {
     char _unk0x00[0x8];
-    long long n08;                      // 0x08
+    long long n08;                          // 0x08
 };
 struct Object_1433A1E90_12
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Interface_1433A1E90
 {

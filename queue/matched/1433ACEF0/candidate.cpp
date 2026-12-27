@@ -4,7 +4,7 @@ struct Object_1433ACEF0;
 struct Object_1433ACEF0
 {
     char _unk0x00[0xA8];
-    long long nA8;                          // 0xA8
+    long long CurrentSyncPointGeneration;   // 0xA8
 };
 
 int sub_0000000143398F10(void*);   // 0x0000000143398F10
@@ -23,6 +23,6 @@ int pmD3DX12Residency::Internal::ResidencyManagerInternal::SignalFence(Object_14
     sub_000000014339E460(QueueFence);
     if (hr >= 0)
         hr = sub_0000000143398F10(pArg1);
-    ++pArg1->nA8;
+    ++pArg1->CurrentSyncPointGeneration;
     return hr;
 }

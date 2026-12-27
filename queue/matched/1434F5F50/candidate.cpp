@@ -1,7 +1,7 @@
 // iblis: eh:sc
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_1434FB670_1;
+struct UseGlob;
 struct Object_1434F5F50;
 struct Object_1434F5F50_1;
 struct Object_1434F5F50
@@ -22,8 +22,8 @@ void* sub_0000000143704250(char*);   // 0x0000000143704250
 
 struct Class_1434F5F50_0
 {
-    Class_1434F5F50_0();   // 0x00000001434FB670
-    ~Class_1434F5F50_0();   // 0x00000001434FBB50
+    Class_1434F5F50_0();                    // 0x00000001434FB670
+    ~Class_1434F5F50_0();                   // 0x00000001434FBB50
     void* a00;
 };
 

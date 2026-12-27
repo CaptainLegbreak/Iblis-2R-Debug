@@ -8,8 +8,8 @@
 
 struct D3D12_CPU_DESCRIPTOR_HANDLE { unsigned long long ptr; };
 struct CD3DX12_CPU_DESCRIPTOR_HANDLE : D3D12_CPU_DESCRIPTOR_HANDLE {};
-struct Object_14336DBD0;
-struct Object_14336DBD0_1;
+namespace pm_dx12 { struct DescriptorTable; }
+namespace pm_dx12 { struct BufferView; }
 struct Object_143374920;
 struct Object_143374920_1;
 struct Object_143374920_2;
@@ -17,30 +17,30 @@ struct Object_143374920_3;
 struct Object_143374920
 {
     char _unk0x00[0x10];
-    Object_143374920_1* p10;            // 0x10
-    void* p18;                          // 0x18
+    Object_143374920_1* p10;                // 0x10
+    void* p18;                              // 0x18
     char _unk0x20[0x18];
-    unsigned int n38;                   // 0x38
+    unsigned int n38;                       // 0x38
     char _unk0x3C[0x4];
-    void* p40;                          // 0x40
-    unsigned int n48;                   // 0x48
+    void* p40;                              // 0x40
+    unsigned int n48;                       // 0x48
 };
 struct Object_143374920_1
 {
     char _unk0x00[0xF8];
-    int nF8;                            // 0xF8
+    int nF8;                                // 0xF8
     char _unk0xFC[0x4];
-    unsigned int n100;                  // 0x100
+    unsigned int n100;                      // 0x100
 };
 struct Object_143374920_2
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
 };
 struct Object_143374920_3
 {
     char _unk0x00[0x68];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
 };
 struct Interface_143374920
 {
@@ -71,7 +71,7 @@ struct Interface_143374920
     virtual void vf24(int, D3D12_CPU_DESCRIPTOR_HANDLE, D3D12_CPU_DESCRIPTOR_HANDLE, int);
 };
 
-void sub_000000014336DBD0(Object_14336DBD0*, int, Object_14336DBD0_1*);   // 0x000000014336DBD0
+void sub_000000014336DBD0(pm_dx12::DescriptorTable*, int, pm_dx12::BufferView*);   // 0x000000014336DBD0
 
 // 0x0000000143374920
 void sub_0000000143374920(Object_143374920_3* pArg1, void* pArg2, unsigned int nArg3, int nArg4, unsigned int nArg5, void* pArg6)
@@ -90,6 +90,6 @@ void sub_0000000143374920(Object_143374920_3* pArg1, void* pArg2, unsigned int n
         Object_143374920_2* pLocal6 = (Object_143374920_2*)((long long*)pArg6)[nLocal5];
         ((Interface_143374920*)pArg1->p68)->vf24(1, *(D3D12_CPU_DESCRIPTOR_HANDLE*)&pLocal4, *(CD3DX12_CPU_DESCRIPTOR_HANDLE*)&pLocal6->p10, pLocal1->p10->nF8);
         pLocal4 = &((char*)pLocal4)[nLocal3];
-        sub_000000014336DBD0((Object_14336DBD0*)pLocal1, nLocal2 + nLocal5, (Object_14336DBD0_1*)pLocal6);
+        sub_000000014336DBD0((pm_dx12::DescriptorTable*)pLocal1, nLocal2 + nLocal5, (pm_dx12::BufferView*)pLocal6);
     }
 }

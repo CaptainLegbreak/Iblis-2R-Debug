@@ -11,12 +11,12 @@ struct Object_1434F2390;
 struct Object_1434F2470;
 struct Object_1434F2470
 {
-    void* p00;                              // 0x00
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    void* p10;                              // 0x10
-    int n18;                                // 0x18
-    int n1C;                                // 0x1C
+    void* dest;                             // 0x00
+    int destpos;                            // 0x08
+    int destsize;                           // 0x0C
+    void* source;                           // 0x10
+    int sourcepos;                          // 0x18
+    int sourcesize;                         // 0x1C
     void* _unk0x20[1];
 };
 
@@ -30,12 +30,12 @@ int sub_00000001437EFEE0(void*, void*, void*, void*, void*, void*);   // 0x00000
 int sub_00000001434F2470(void* dest, void* pArg2, int sourcebytes)
 {
     Object_1434F2470 info;
-    info.p00 = dest;
-    info.n08 = 0;
-    info.n0C = -1;
-    info.p10 = pArg2;
-    info.n18 = 0;
-    info.n1C = sourcebytes;
+    info.dest = dest;
+    info.destpos = 0;
+    info.destsize = -1;
+    info.source = pArg2;
+    info.sourcepos = 0;
+    info.sourcesize = sourcebytes;
     int err = sub_00000001437EFEE0((void*)sub_00000001434F2390, &info, (void*)sub_00000001434F23D0, &info, nullptr, nullptr);
     if (err != 0)
     {

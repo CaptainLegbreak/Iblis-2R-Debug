@@ -1,8 +1,8 @@
 // The code of 0x00000001433ABD30 with other addresses and constants; the names are placeholders.
 struct Object_1433ABB60;
 struct Object_1433ABB60_1;
-struct Object_1433ABB60_2;
-struct Object_1433ABB60_3;
+struct D3D12_STREAM_OUTPUT_BUFFER_VIEW;
+namespace pm_dx12 { struct Buffer; }
 struct Object_1433ABB60_4;
 struct Object_1433ABB60_5;
 struct Object_1433ABB60_1
@@ -13,31 +13,33 @@ struct Object_1433ABB60
 {
     Object_1433ABB60_1 a00[4];
 };
-struct Object_1433ABB60_2
+struct D3D12_STREAM_OUTPUT_BUFFER_VIEW
 {
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
-    void* p10;                          // 0x30
+    void* BufferLocation;                   // 0x00
+    void* SizeInBytes;                      // 0x08
+    void* BufferFilledSizeLocation;         // 0x30
 };
-struct Object_1433ABB60_3
+namespace pm_dx12 {
+struct Buffer
 {
     char _unk0x00[0x18];
-    void* p18;                          // 0x18
+    void* gpuAddress;                       // 0x18
     char _unk0x20[0x48];
-    void* p68;                          // 0x68
+    void* managedObject;                    // 0x68
 };
+}
 struct Object_1433ABB60_4
 {
     char _unk0x00[0xB90];
-    void* pB90;                         // 0xB90
+    void* pB90;                             // 0xB90
 };
 struct Object_1433ABB60_5
 {
     char _unk0x00[0x28];
-    Object_1433ABB60_4* p08;            // 0x08
-    void* p10;                          // 0x30
+    Object_1433ABB60_4* p08;                // 0x08
+    void* p10;                              // 0x30
     char _unk0x18[0x20];
-    void* p38;                          // 0x58
+    void* p38;                              // 0x58
 };
 struct Interface_1433ABB60
 {
@@ -98,12 +100,12 @@ void sub_00000001433ABB60(Object_1433ABB60_5* pArg1, unsigned int count, void* b
     Object_1433ABB60 views;
     for (; i < count; ++i)
     {
-        Object_1433ABB60_3* buffer = (Object_1433ABB60_3*)((long long*)buffers)[i];
-        Object_1433ABB60_2* view = (Object_1433ABB60_2*)(&views.a00[i]);
-        view->p00 = buffer ? (char*)buffer->p18 + (unsigned int)((int*)offsets)[i] : 0;
-        view->p08 = (void*)(unsigned long long)(unsigned int)((int*)sizes)[i];
-        view->p10 = pArg1->p08->pB90;
-        sub_0000000143365CF0(pArg1->p38, buffer ? buffer->p68 : 0);
+        pm_dx12::Buffer* buffer = (pm_dx12::Buffer*)((long long*)buffers)[i];
+        D3D12_STREAM_OUTPUT_BUFFER_VIEW* view = (D3D12_STREAM_OUTPUT_BUFFER_VIEW*)(&views.a00[i]);
+        view->BufferLocation = buffer ? (char*)buffer->gpuAddress + (unsigned int)((int*)offsets)[i] : 0;
+        view->SizeInBytes = (void*)(unsigned long long)(unsigned int)((int*)sizes)[i];
+        view->BufferFilledSizeLocation = pArg1->p08->pB90;
+        sub_0000000143365CF0(pArg1->p38, buffer ? buffer->managedObject : 0);
     }
     ((Interface_1433ABB60*)pArg1->p10)->vf45(0, count, &views);
 }

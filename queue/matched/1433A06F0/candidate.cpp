@@ -2,7 +2,7 @@
 
 struct Object_1433A06F0;
 struct Object_1433A06F0_1;
-struct Object_1433A38C0;
+struct _LIST_ENTRY;
 struct Object_1433A06F0_1
 {
     unsigned char n00;                      // 0x00
@@ -25,7 +25,7 @@ void InsertTailList(void*, void*);   // 0x00000001433A0370
 // iblis: differs this caller does not show the class behind the pointer
 } }
 namespace pmD3DX12Residency { namespace Internal {
-void RemoveEntryList(Object_1433A38C0*);   // 0x00000001433A38C0
+void RemoveEntryList(_LIST_ENTRY*);   // 0x00000001433A38C0
 } }
 
 namespace pmD3DX12Residency { namespace Internal { namespace LRUCache { void MakeResident(Object_1433A06F0_1* pArg1, Object_1433A06F0* pObject); } } }
@@ -34,7 +34,7 @@ namespace pmD3DX12Residency { namespace Internal { namespace LRUCache { void Mak
 void pmD3DX12Residency::Internal::LRUCache::MakeResident(Object_1433A06F0_1* pArg1, Object_1433A06F0* pObject)
 {
     pObject->n00 = 0;
-    pmD3DX12Residency::Internal::RemoveEntryList((Object_1433A38C0*)(&pObject->n30));
+    pmD3DX12Residency::Internal::RemoveEntryList((_LIST_ENTRY*)(&pObject->n30));
     pmD3DX12Residency::Internal::InsertTailList(&pArg1->n00, &pObject->n30);
     --pArg1->n24;
     ++pArg1->n20;

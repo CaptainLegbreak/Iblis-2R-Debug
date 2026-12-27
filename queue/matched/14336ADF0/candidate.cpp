@@ -1,6 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_14336ADF0;
+namespace pm_dx12 { struct CpuFence; }
 struct Object_14336ADF0_1;
 struct Object_14336ADF0_1
 {
@@ -9,18 +9,20 @@ struct Object_14336ADF0_1
     void* p48;                              // 0x48
     void* p50;                              // 0x50
 };
-struct Object_14336ADF0
+namespace pm_dx12 {
+struct CpuFence
 {
     char _unk0x00[0x10];
-    void* p10;                              // 0x10
-    void* p18;                              // 0x18
-    void* p20;                              // 0x20
+    void* d3dFence;                         // 0x10
+    void* event;                            // 0x18
+    void* value;                            // 0x20
 };
+}
 
 // 0x000000014336ADF0
-void sub_000000014336ADF0(void* pArg1, Object_14336ADF0* pArg2, Object_14336ADF0_1* pArg3)
+void sub_000000014336ADF0(void* pArg1, pm_dx12::CpuFence* pArg2, Object_14336ADF0_1* pArg3)
 {
-    pArg2->p10 = pArg3->p40;
-    pArg2->p18 = pArg3->p48;
-    pArg2->p20 = pArg3->p50;
+    pArg2->d3dFence = pArg3->p40;
+    pArg2->event = pArg3->p48;
+    pArg2->value = pArg3->p50;
 }

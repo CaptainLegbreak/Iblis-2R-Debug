@@ -21,56 +21,56 @@ struct Object_1434F20F0_1;
 struct Object_14350F9A0;
 struct sub_000000014033A950_Object;
 struct Object_1434F2530;
-struct Object_1434F2530_1;
+struct FILEREC;
 struct Object_1434F2530_2;
 struct Object_1434F2530_3;
 struct Object_1434F2530_4;
 struct Object_1434F2530
 {
     char _unk0x00[0x18];
-    unsigned char n18;                  // 0x18
+    unsigned char n18;                      // 0x18
     char _unk0x19[0xB];
-    unsigned char n24;                  // 0x24
+    unsigned char n24;                      // 0x24
     char _unk0x25[0x103];
-    void* p128;                         // 0x128
+    void* p128;                             // 0x128
     char _unk0x130[0x164];
-    unsigned int n294;                  // 0x294
+    unsigned int n294;                      // 0x294
     char _unk0x298[0x10];
-    int n2A8;                           // 0x2A8
+    int n2A8;                               // 0x2A8
     char _unk0x2AC[0x4];
-    void* p2B0;                         // 0x2B0
+    void* p2B0;                             // 0x2B0
 };
-struct Object_1434F2530_1
+struct FILEREC
 {
     char _unk0x00[0x130];
-    Object_1434F2530* p130;             // 0x130
-    void* p138;                         // 0x138
-    int n140;                           // 0x140
-    unsigned int n144;                  // 0x144
-    int n148;                           // 0x148
+    Object_1434F2530* archive;              // 0x130
+    void* p138;                             // 0x138
+    int n140;                               // 0x140
+    unsigned int n144;                      // 0x144
+    int n148;                               // 0x148
     char _unk0x14C[0x2C];
-    int n178;                           // 0x178
+    int key;                                // 0x178
     char _unk0x17C[0x8];
-    unsigned int n184;                  // 0x184
-    void* p188;                         // 0x188
-    int n190;                           // 0x190
+    unsigned int sectors;                   // 0x184
+    void* sectoroffsettable;                // 0x188
+    int sectoroffsettablevalid;             // 0x190
     char _unk0x194[0x18];
-    int n1AC;                           // 0x1AC
-    int n1B0;                           // 0x1B0
+    int crcavail;                           // 0x1AC
+    int crcmode;                            // 0x1B0
 };
 struct Object_1434F2530_2
 {
-    unsigned int n00;                   // 0x00
+    unsigned int n00;                       // 0x00
 };
 struct Object_1434F2530_3
 {
     char _unk0x00[0x294];
-    int n294;                           // 0x294
+    int n294;                               // 0x294
 };
 struct Object_1434F2530_4
 {
     char _unk0x00[0x294];
-    int n294;                           // 0x294
+    int n294;                               // 0x294
 };
 struct Interface_1434F2530
 {
@@ -152,17 +152,17 @@ extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 struct Lock_1434F2530
 {
-    Lock_1434F2530(void*);   // 0x0000000140339D20
-    ~Lock_1434F2530();   // 0x000000014033A950
+    Lock_1434F2530(void*);                  // 0x0000000140339D20
+    ~Lock_1434F2530();                      // 0x000000014033A950
     void* p;
 };
 // 0x00000001434F2530
-int sub_00000001434F2530(Object_1434F2530_1* pArg1, unsigned int nArg2, void* pArg3, unsigned int nArg4, Object_1434F2530_2* lpbytesread, int rawdisk)
+int sub_00000001434F2530(FILEREC* pArg1, unsigned int nArg2, void* pArg3, unsigned int nArg4, Object_1434F2530_2* lpbytesread, int rawdisk)
 {
     int intrn_valresult = 0;
     while (true)
     {
-        if (nArg2 & pArg1->p130->n294 - 1)
+        if (nArg2 & pArg1->archive->n294 - 1)
         {
 #line 1556 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp"
             D2_ASSERT_FAIL("(location & (file->archive->sectorsize - 1)) == 0");
@@ -183,40 +183,40 @@ int sub_00000001434F2530(Object_1434F2530_1* pArg1, unsigned int nArg2, void* pA
     }
     int singleSectorFile = (pArg1->n148 & 0x1000000) != 0;
     int compressedFile = (pArg1->n148 & 0xFF00) != 0;
-    if (compressedFile && !singleSectorFile && !pArg1->n190)
+    if (compressedFile && !singleSectorFile && !pArg1->sectoroffsettablevalid)
     {
         int nLocal4 = 0;
         {
-        Lock_1434F2530 lock(&pArg1->p130->n18);
-        void* pLocal6 = pArg1->p130->p2B0;
-                pArg1->p188 = ((Interface_1434F2530*)bc::AllocatorInstance())->vf1((void*)((unsigned long long)(pArg1->n184 + 1) << 2), 16);
-        if (!sub_00000001434F1F30(pArg1->p138, (Object_1434F1F30_1*)(&pLocal6), pArg1->p130->p128, pArg1->p188, (unsigned int)((unsigned long long)(pArg1->n184 + 1) << 2), (Object_1434F1F30*)(&nLocal4), &pArg1->p130->n24))
+        Lock_1434F2530 lock(&pArg1->archive->n18);
+        void* pLocal6 = pArg1->archive->p2B0;
+                pArg1->sectoroffsettable = ((Interface_1434F2530*)bc::AllocatorInstance())->vf1((void*)((unsigned long long)(pArg1->sectors + 1) << 2), 16);
+        if (!sub_00000001434F1F30(pArg1->p138, (Object_1434F1F30_1*)(&pLocal6), pArg1->archive->p128, pArg1->sectoroffsettable, (unsigned int)((unsigned long long)(pArg1->sectors + 1) << 2), (Object_1434F1F30*)(&nLocal4), &pArg1->archive->n24))
         {
             return 2;
         }
-        pArg1->p130->p2B0 = pLocal6;
+        pArg1->archive->p2B0 = pLocal6;
         }
         if (pArg1->n148 & 0x10000)
         {
-            sub_00000001434F1E40((int*)pArg1->p188, nLocal4, pArg1->n178 + 0xFFFFFFFF);
+            sub_00000001434F1E40((int*)pArg1->sectoroffsettable, nLocal4, pArg1->key + 0xFFFFFFFF);
         }
         unsigned int loop = 0;
-        for (; loop < pArg1->n184; ++loop)
+        for (; loop < pArg1->sectors; ++loop)
         {
-            if ((unsigned int)((int*)pArg1->p188)[loop] > (unsigned int)((int*)pArg1->p188)[loop + 1])
+            if ((unsigned int)((int*)pArg1->sectoroffsettable)[loop] > (unsigned int)((int*)pArg1->sectoroffsettable)[loop + 1])
             {
-                return !(pArg1->p130->n2A8 & 0x20000) ? 9 : 0;
+                return !(pArg1->archive->n2A8 & 0x20000) ? 9 : 0;
             }
         }
-        pArg1->n190 = 1;
+        pArg1->sectoroffsettablevalid = 1;
     }
     unsigned int disklocation = nArg2;
     unsigned int diskbytes = nArg4;
-    if (pArg1->n190)
+    if (pArg1->sectoroffsettablevalid)
     {
-        Object_1434F2530_3* pLocal12 = (Object_1434F2530_3*)pArg1->p130;
-        disklocation = ((int*)pArg1->p188)[nArg2 / (unsigned int)pLocal12->n294];
-        diskbytes = ((int*)pArg1->p188)[(nArg2 + nArg4) / pArg1->p130->n294] - disklocation;
+        Object_1434F2530_3* pLocal12 = (Object_1434F2530_3*)pArg1->archive;
+        disklocation = ((int*)pArg1->sectoroffsettable)[nArg2 / (unsigned int)pLocal12->n294];
+        diskbytes = ((int*)pArg1->sectoroffsettable)[(nArg2 + nArg4) / pArg1->archive->n294] - disklocation;
     }
     else
     {
@@ -234,11 +234,11 @@ int sub_00000001434F2530(Object_1434F2530_1* pArg1, unsigned int nArg2, void* pA
     }
     unsigned int diskbytesread = 0;
     {
-    Lock_1434F2530 lock(&pArg1->p130->n18);
-    void* pLocal17 = pArg1->p130->p2B0;
+    Lock_1434F2530 lock(&pArg1->archive->n18);
+    void* pLocal17 = pArg1->archive->p2B0;
     if (rawdisk)
     {
-        if (!sub_00000001434F20F0((long long)((char*)pArg1->p138 + disklocation), &pArg1->p130->n24, pLocal13, diskbytes, (Object_1434F20F0_1*)(&diskbytesread)))
+        if (!sub_00000001434F20F0((long long)((char*)pArg1->p138 + disklocation), &pArg1->archive->n24, pLocal13, diskbytes, (Object_1434F20F0_1*)(&diskbytesread)))
         {
             if (pLocal13 != pArg3)
             {
@@ -249,7 +249,7 @@ int sub_00000001434F2530(Object_1434F2530_1* pArg1, unsigned int nArg2, void* pA
     }
     else
     {
-        if (!sub_00000001434F1F30((char*)pArg1->p138 + disklocation, (Object_1434F1F30_1*)(&pLocal17), pArg1->p130->p128, pLocal13, diskbytes, (Object_1434F1F30*)(&diskbytesread), &pArg1->p130->n24))
+        if (!sub_00000001434F1F30((char*)pArg1->p138 + disklocation, (Object_1434F1F30_1*)(&pLocal17), pArg1->archive->p128, pLocal13, diskbytes, (Object_1434F1F30*)(&diskbytesread), &pArg1->archive->n24))
         {
             if (pLocal13 != pArg3)
             {
@@ -258,20 +258,20 @@ int sub_00000001434F2530(Object_1434F2530_1* pArg1, unsigned int nArg2, void* pA
             return 5;
         }
     }
-    pArg1->p130->p2B0 = pLocal17;
+    pArg1->archive->p2B0 = pLocal17;
     }
     unsigned int nLocal22 = nArg4;
     if (diskbytesread < diskbytes)
     {
-        if (pArg1->n190)
+        if (pArg1->sectoroffsettablevalid)
         {
             nLocal22 = 0;
-            Object_1434F2530_4* pLocal23 = (Object_1434F2530_4*)pArg1->p130;
+            Object_1434F2530_4* pLocal23 = (Object_1434F2530_4*)pArg1->archive;
             unsigned int checksector = nArg2 / (unsigned int)pLocal23->n294 + 1;
-            while (checksector <= pArg1->n184 && diskbytesread >= ((int*)pArg1->p188)[checksector] - disklocation)
+            while (checksector <= pArg1->sectors && diskbytesread >= ((int*)pArg1->sectoroffsettable)[checksector] - disklocation)
             {
                 ++checksector;
-                nLocal22 += pArg1->p130->n294;
+                nLocal22 += pArg1->archive->n294;
             }
         }
         else
@@ -290,7 +290,7 @@ int sub_00000001434F2530(Object_1434F2530_1* pArg1, unsigned int nArg2, void* pA
             }
         }
     }
-    unsigned int sectorSize = pArg1->p130->n294;
+    unsigned int sectorSize = pArg1->archive->n294;
     unsigned int firstSector = nArg2 / sectorSize;
     int numSectors = (nLocal22 + sectorSize - 1) / sectorSize;
     if (singleSectorFile)
@@ -304,12 +304,12 @@ int sub_00000001434F2530(Object_1434F2530_1* pArg1, unsigned int nArg2, void* pA
         unsigned int nLocal30 = firstSector;
         int nLocal31 = numSectors;
         int nLocal32;
-        while (nLocal30 < pArg1->n184 && (nLocal32 = nLocal31, --nLocal31, nLocal32))
+        while (nLocal30 < pArg1->sectors && (nLocal32 = nLocal31, --nLocal31, nLocal32))
         {
             unsigned int processbytes;
-            if (pArg1->n190)
+            if (pArg1->sectoroffsettablevalid)
             {
-                processbytes = ((int*)pArg1->p188)[nLocal30 + 1] - ((int*)pArg1->p188)[nLocal30];
+                processbytes = ((int*)pArg1->sectoroffsettable)[nLocal30 + 1] - ((int*)pArg1->sectoroffsettable)[nLocal30];
             }
             else
             {
@@ -319,14 +319,14 @@ int sub_00000001434F2530(Object_1434F2530_1* pArg1, unsigned int nArg2, void* pA
                 }
                 else
                 {
-                    processbytes = pArg1->p130->n294 < nLocal22 - offset ? pArg1->p130->n294 : nLocal22 - offset;
-                    if (nLocal30 == pArg1->n184 - 1 && pArg1->n144 & pArg1->p130->n294 - 1)
+                    processbytes = pArg1->archive->n294 < nLocal22 - offset ? pArg1->archive->n294 : nLocal22 - offset;
+                    if (nLocal30 == pArg1->sectors - 1 && pArg1->n144 & pArg1->archive->n294 - 1)
                     {
-                        processbytes = processbytes < (pArg1->n144 & pArg1->p130->n294 - 1) ? processbytes : pArg1->n144 & pArg1->p130->n294 - 1;
+                        processbytes = processbytes < (pArg1->n144 & pArg1->archive->n294 - 1) ? processbytes : pArg1->n144 & pArg1->archive->n294 - 1;
                     }
                 }
             }
-            sub_00000001434F1E40((int*)(&((char*)pLocal13)[offset]), processbytes & 0xFFFFFFFC, pArg1->n178 + nLocal30);
+            sub_00000001434F1E40((int*)(&((char*)pLocal13)[offset]), processbytes & 0xFFFFFFFC, pArg1->key + nLocal30);
             ++nLocal30;
             offset += processbytes;
         }
@@ -338,14 +338,14 @@ int sub_00000001434F2530(Object_1434F2530_1* pArg1, unsigned int nArg2, void* pA
         unsigned int nLocal36 = firstSector;
         int nLocal37 = numSectors;
         int nLocal38;
-        while (nLocal36 < pArg1->n184 && (nLocal38 = nLocal37, --nLocal37, nLocal38))
+        while (nLocal36 < pArg1->sectors && (nLocal38 = nLocal37, --nLocal37, nLocal38))
         {
             unsigned int sourcebytes;
             unsigned int targetbytes;
-            if (pArg1->n190)
+            if (pArg1->sectoroffsettablevalid)
             {
-                sourcebytes = ((int*)pArg1->p188)[nLocal36 + 1] - ((int*)pArg1->p188)[nLocal36];
-                targetbytes = nLocal36 == pArg1->n184 - 1 ? (pArg1->n144 && !(pArg1->n144 & pArg1->p130->n294 - 1) ? pArg1->p130->n294 : pArg1->n144 & pArg1->p130->n294 - 1) : pArg1->p130->n294;
+                sourcebytes = ((int*)pArg1->sectoroffsettable)[nLocal36 + 1] - ((int*)pArg1->sectoroffsettable)[nLocal36];
+                targetbytes = nLocal36 == pArg1->sectors - 1 ? (pArg1->n144 && !(pArg1->n144 & pArg1->archive->n294 - 1) ? pArg1->archive->n294 : pArg1->n144 & pArg1->archive->n294 - 1) : pArg1->archive->n294;
             }
             else
             {
@@ -381,11 +381,11 @@ int sub_00000001434F2530(Object_1434F2530_1* pArg1, unsigned int nArg2, void* pA
                 {
                     unsigned int destsize = targetbytes;
                         unsigned char comptype;
-                    if (pArg1->n1AC && pArg1->n1B0 != 1 && (comptype = ((unsigned char*)pLocal13)[sourceoffset], comptype & 192))
+                    if (pArg1->crcavail && pArg1->crcmode != 1 && (comptype = ((unsigned char*)pLocal13)[sourceoffset], comptype & 192))
                     {
-                        pArg1->n1B0 = 1;
+                        pArg1->crcmode = 1;
                     }
-                    if (!SCompCompress(&((char*)pArg3)[destoffset], (Object_14350F9A0*)(&destsize), (long long)(&((char*)pLocal13)[sourceoffset]), sourcebytes, &pArg1->p130->n24))
+                    if (!SCompCompress(&((char*)pArg3)[destoffset], (Object_14350F9A0*)(&destsize), (long long)(&((char*)pLocal13)[sourceoffset]), sourcebytes, &pArg1->archive->n24))
                     {
 #line 1826 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp"
                         D2_ASSERT_TEXT(pLocal13 != pArg3, "diskbuffer != buffer");

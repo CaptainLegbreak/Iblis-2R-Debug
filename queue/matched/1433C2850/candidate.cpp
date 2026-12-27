@@ -1,41 +1,41 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Object_1433C2850;
-struct Object_1433C2850_1;
+struct D3D12_SAMPLER_DESC;
 struct Object_1433C2850_2;
 struct Object_1433C2850_3;
 struct Object_1433C2850_4;
 struct Object_1433C2850
 {
-    unsigned char n00;                  // 0x00
-    unsigned char n01;                  // 0x01
-    unsigned char n02;                  // 0x02
-    unsigned char n03;                  // 0x03
-    unsigned char n04;                  // 0x04
-    unsigned char n05;                  // 0x05
-    unsigned char n06;                  // 0x06
+    unsigned char minFilter;                // 0x00
+    unsigned char magFilter;                // 0x01
+    unsigned char mipFilter;                // 0x02
+    unsigned char filterOp;                 // 0x03
+    unsigned char addressU;                 // 0x04
+    unsigned char addressV;                 // 0x05
+    unsigned char addressW;                 // 0x06
     char _unk0x07[0x1];
-    unsigned int n08;                   // 0x08
-    unsigned char n0C;                  // 0x0C
-    unsigned char n0D;                  // 0x0D
+    unsigned int maxAnisotropy;             // 0x08
+    unsigned char comparisonFunc;           // 0x0C
+    unsigned char borderColor;              // 0x0D
     char _unk0x0E[0x2];
-    float f10;                          // 0x10
-    float f14;                          // 0x14
-    float f18;                          // 0x18
+    float minLOD;                           // 0x10
+    float maxLOD;                           // 0x14
+    float lodBias;                          // 0x18
 };
-struct Object_1433C2850_1
+struct D3D12_SAMPLER_DESC
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    float f10;                          // 0x10
-    unsigned int n14;                   // 0x14
-    int n18;                            // 0x18
-    unsigned char n1C;                  // 0x1C
+    int Filter;                             // 0x00
+    int AddressU;                           // 0x04
+    int AddressV;                           // 0x08
+    int AddressW;                           // 0x0C
+    float MipLODBias;                       // 0x10
+    unsigned int MaxAnisotropy;             // 0x14
+    int ComparisonFunc;                     // 0x18
+    unsigned char n1C;                      // 0x1C
     char _unk0x1D[0xF];
-    float f2C;                          // 0x2C
-    float f30;                          // 0x30
+    float MinLOD;                           // 0x2C
+    float MaxLOD;                           // 0x30
     char _unk0x34[0x4];
 };
 struct Object_1433C2850_2
@@ -45,12 +45,12 @@ struct Object_1433C2850_2
 struct Object_1433C2850_3
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
 };
 struct Object_1433C2850_4
 {
     char _unk0x00[0x68];
-    void* p68;                          // 0x68
+    void* p68;                              // 0x68
 };
 struct Interface_1433C2850
 {
@@ -90,22 +90,22 @@ extern Object_1433C2850_2 g_00000001481AD038[];   // 0x00000001481AD038
 // 0x00000001433C2850
 void sub_00000001433C2850(Object_1433C2850_4* pArg1, Object_1433C2850_3* pArg2, Object_1433C2850* desc)
 {
-    int nLocal1 = g_00000001481AD020[desc->n00];
-    int mag = g_00000001481AD020[desc->n01];
-    int mip = g_00000001481AD020[desc->n02];
-    int reduction = g_00000001481AD028[desc->n03];
-    int filter = desc->n08 > 1 ? (reduction & 3) << 7 | 21 | 64 : (nLocal1 & 3) << 4 | (mag & 3) << 2 | mip & 3 | (reduction & 3) << 7;
-    Object_1433C2850_1 d3dDesc;
-    d3dDesc.n00 = filter;
-    d3dDesc.n04 = ((int*)g_00000001481AD068)[desc->n04];
-    d3dDesc.n08 = ((int*)g_00000001481AD068)[desc->n05];
-    d3dDesc.n0C = ((int*)g_00000001481AD068)[desc->n06];
-    d3dDesc.f10 = desc->f18;
-    d3dDesc.n14 = desc->n08;
-    d3dDesc.n18 = ((int*)g_00000001481AD080)[desc->n0C];
-    sub_000000014331B0A0(&d3dDesc.n1C, g_00000001481AD038 + (desc->n0D), (void*)4);
-    d3dDesc.f2C = desc->f10;
-    d3dDesc.f30 = desc->f14;
+    int nLocal1 = g_00000001481AD020[desc->minFilter];
+    int mag = g_00000001481AD020[desc->magFilter];
+    int mip = g_00000001481AD020[desc->mipFilter];
+    int reduction = g_00000001481AD028[desc->filterOp];
+    int filter = desc->maxAnisotropy > 1 ? (reduction & 3) << 7 | 21 | 64 : (nLocal1 & 3) << 4 | (mag & 3) << 2 | mip & 3 | (reduction & 3) << 7;
+    D3D12_SAMPLER_DESC d3dDesc;
+    d3dDesc.Filter = filter;
+    d3dDesc.AddressU = ((int*)g_00000001481AD068)[desc->addressU];
+    d3dDesc.AddressV = ((int*)g_00000001481AD068)[desc->addressV];
+    d3dDesc.AddressW = ((int*)g_00000001481AD068)[desc->addressW];
+    d3dDesc.MipLODBias = desc->lodBias;
+    d3dDesc.MaxAnisotropy = desc->maxAnisotropy;
+    d3dDesc.ComparisonFunc = ((int*)g_00000001481AD080)[desc->comparisonFunc];
+    sub_000000014331B0A0(&d3dDesc.n1C, g_00000001481AD038 + (desc->borderColor), (void*)4);
+    d3dDesc.MinLOD = desc->minLOD;
+    d3dDesc.MaxLOD = desc->maxLOD;
     void* pLocal7 = pArg2->p10;
     ((Interface_1433C2850*)pArg1->p68)->vf22(&d3dDesc, pLocal7);
 }

@@ -10,15 +10,14 @@
 
 struct Guard_140339D20
 {
-    Guard_140339D20(void*);   // 0x0000000140339D20
-    ~Guard_140339D20();   // 0x000000014033A950
+    Guard_140339D20(void*);                 // 0x0000000140339D20
+    ~Guard_140339D20();                     // 0x000000014033A950
     void* p;
 };
 struct Object_1434F1F30;
 struct Object_1434F1F30_1;
 struct Object_1434F4830_3;
-struct Object_1434FD070;
-struct Object_1434FD370;
+struct ArchiveHeaderV1;
 struct sub_000000014033A950_Object;
 struct Object_1434F0A20;
 struct Object_1434F0A20_1;
@@ -31,69 +30,69 @@ struct Object_1434F0A20_7;
 struct Object_1434F0A20
 {
     char _unk0x00[0x24];
-    unsigned char n24;                  // 0x24
+    unsigned char n24;                      // 0x24
     char _unk0x25[0x103];
-    void* p128;                         // 0x128
+    void* p128;                             // 0x128
     char _unk0x130[0x4];
-    int n134;                           // 0x134
-    int n138;                           // 0x138
-    unsigned int n13C;                  // 0x13C
+    int n134;                               // 0x134
+    int n138;                               // 0x138
+    unsigned int n13C;                      // 0x13C
     char _unk0x140[0x4];
-    unsigned short n144;                // 0x144
-    unsigned short n146;                // 0x146
+    unsigned short n144;                    // 0x144
+    unsigned short n146;                    // 0x146
     char _unk0x148[0x8];
-    unsigned int n150;                  // 0x150
-    unsigned int n154;                  // 0x154
-    long long n158;                     // 0x158
+    unsigned int n150;                      // 0x150
+    unsigned int n154;                      // 0x154
+    long long n158;                         // 0x158
     char _unk0x160[0x134];
-    unsigned int n294;                  // 0x294
-    Object_1434F0A20_1* p298;           // 0x298
-    long long n2A0;                     // 0x2A0
+    unsigned int n294;                      // 0x294
+    Object_1434F0A20_1* p298;               // 0x298
+    long long n2A0;                         // 0x2A0
     char _unk0x2A8[0x4];
-    unsigned int n2AC;                  // 0x2AC
-    unsigned char n2B0;                 // 0x2B0
+    unsigned int n2AC;                      // 0x2AC
+    unsigned char n2B0;                     // 0x2B0
     char _unk0x2B1[0x7];
-    void* p2B8;                         // 0x2B8
-    void* p2C0;                         // 0x2C0
-    void* p2C8;                         // 0x2C8
-    void* p2D0;                         // 0x2D0
-    void* p2D8;                         // 0x2D8
+    void* p2B8;                             // 0x2B8
+    void* p2C0;                             // 0x2C0
+    void* p2C8;                             // 0x2C8
+    void* p2D0;                             // 0x2D0
+    void* p2D8;                             // 0x2D8
 };
 struct Object_1434F0A20_1
 {
     char _unk0x00[0x20];
-    unsigned char n20;                  // 0x20
+    unsigned char n20;                      // 0x20
 };
 struct Object_1434F0A20_2
 {
-    int n00;                            // 0x00
+    int n00;                                // 0x00
 };
 struct Object_1434F0A20_3
 {
     char _unk0x00[0xB];
-    unsigned char n0B;                  // 0x0B
-    unsigned int n0C;                   // 0x0C
+    unsigned char n0B;                      // 0x0B
+    unsigned int n0C;                       // 0x0C
 };
 struct Object_1434F0A20_4
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
     char _unk0x08[0x8];
-    int n10;                            // 0x10
+    int n10;                                // 0x10
     char _unk0x14[0x24];
 };
 struct Object_1434F0A20_5
 {
     char _unk0x00[0xC];
-    int n0C;                            // 0x0C
+    int n0C;                                // 0x0C
 };
 struct Object_1434F0A20_6
 {
     char _unk0x00[0x134];
-    int n134;                           // 0x134
+    int n134;                               // 0x134
 };
 struct Object_1434F0A20_7
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Interface_1434F0A20
 {
@@ -111,9 +110,9 @@ void sub_00000001434F1E40(int*, int, int);   // 0x00000001434F1E40
 int sub_00000001434F1F30(void*, Object_1434F1F30_1*, void*, void*, unsigned int, Object_1434F1F30*, void*);   // 0x00000001434F1F30
 void sub_00000001434F4700(void*, unsigned int);   // 0x00000001434F4700
 int sub_00000001434F4830(void*, Object_1434F4830_3*, unsigned int);   // 0x00000001434F4830
-unsigned long long sub_00000001434FD070(Object_1434FD070*);   // 0x00000001434FD070
+unsigned long long sub_00000001434FD070(ArchiveHeaderV1*);   // 0x00000001434FD070
 int sub_00000001434FD310(void*, int, unsigned char);   // 0x00000001434FD310
-unsigned long long sub_00000001434FD370(Object_1434FD370*);   // 0x00000001434FD370
+unsigned long long sub_00000001434FD370(ArchiveHeaderV1*);   // 0x00000001434FD370
 void* sub_00000001434FD3D0(void*);   // 0x00000001434FD3D0
 void sub_00000001434FD6A0(void*, void*, int, void*);   // 0x00000001434FD6A0
 void* sub_00000001434FDF30(void*);   // 0x00000001434FDF30
@@ -172,7 +171,7 @@ int sub_00000001434F0A20(Object_1434F0A20* pArg1, int nArg2, Object_1434F0A20_7*
     sub_00000001403361E0(pArg1->p2D0, (void*)((unsigned long long)pArg1->n150 * 16));
     pArg1->p2D8 = (Object_1434F0A20_3*)pArg1->p2D0 + pArg1->n150;
     int nLocal12;
-    if (!sub_00000001434F1F30((void*)(sub_00000001434FD370((Object_1434FD370*)(&pArg1->n138)) + (long long)pArg1->p298), (Object_1434F1F30_1*)(&pArg1->n2B0), pArg1->p128, pArg1->p2D0, (unsigned int)((unsigned long long)pArg1->n150 * 16), (Object_1434F1F30*)(&nLocal12), &pArg1->n24) && !nLocal1)
+    if (!sub_00000001434F1F30((void*)(sub_00000001434FD370((ArchiveHeaderV1*)(&pArg1->n138)) + (long long)pArg1->p298), (Object_1434F1F30_1*)(&pArg1->n2B0), pArg1->p128, pArg1->p2D0, (unsigned int)((unsigned long long)pArg1->n150 * 16), (Object_1434F1F30*)(&nLocal12), &pArg1->n24) && !nLocal1)
     {
         return 0;
     }
@@ -187,7 +186,7 @@ int sub_00000001434F0A20(Object_1434F0A20* pArg1, int nArg2, Object_1434F0A20_7*
     pArg1->p2C0 = sub_00000001436FFFC0((void*)((unsigned long long)pArg1->n154 * 56), ((Object_1434F0A20_2*)sub_00000001414C0AC0(pLocal14, 0))->n00, 0);
     sub_00000001403361E0(pArg1->p2C0, (void*)((unsigned long long)pArg1->n154 * 56));
     pArg1->p2C8 = (Object_1434F0A20_4*)pArg1->p2C0 + pArg1->n154;
-    if (!sub_00000001434F1F30((void*)(sub_00000001434FD070((Object_1434FD070*)(&pArg1->n138)) + (long long)pArg1->p298), (Object_1434F1F30_1*)(&pArg1->n2B0), pArg1->p128, pArg1->p2C0, (unsigned int)((unsigned long long)pArg1->n154 * 16), (Object_1434F1F30*)(&nLocal12), &pArg1->n24) && !nLocal1)
+    if (!sub_00000001434F1F30((void*)(sub_00000001434FD070((ArchiveHeaderV1*)(&pArg1->n138)) + (long long)pArg1->p298), (Object_1434F1F30_1*)(&pArg1->n2B0), pArg1->p128, pArg1->p2C0, (unsigned int)((unsigned long long)pArg1->n154 * 16), (Object_1434F1F30*)(&nLocal12), &pArg1->n24) && !nLocal1)
     {
         return 0;
     }

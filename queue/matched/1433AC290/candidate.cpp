@@ -2,10 +2,10 @@
 
 struct Object_1433AC290;
 struct Object_1433AC290_1;
-struct Object_1433AC290_2;
-struct Object_1433AC290_3;
-struct Object_1433AC290_4;
-struct Object_1433AC290_5;
+struct D3D12_VERTEX_BUFFER_VIEW;
+namespace pm_dx12 { struct Buffer; }
+struct pmVertexBufferFormatDesc;
+namespace pm_dx12 { struct VertexBufferFormat; }
 struct Object_1433AC290_6;
 struct Object_1433AC290_1
 {
@@ -15,34 +15,38 @@ struct Object_1433AC290
 {
     Object_1433AC290_1 a00[32];
 };
-struct Object_1433AC290_2
+struct D3D12_VERTEX_BUFFER_VIEW
 {
-    void* p00;                          // 0x00
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
+    void* BufferLocation;                   // 0x00
+    int SizeInBytes;                        // 0x08
+    int StrideInBytes;                      // 0x0C
 };
-struct Object_1433AC290_3
+namespace pm_dx12 {
+struct Buffer
 {
     char _unk0x00[0x18];
-    void* p18;                          // 0x18
+    void* gpuAddress;                       // 0x18
     char _unk0x20[0x48];
-    void* p68;                          // 0x68
+    void* managedObject;                    // 0x68
 };
-struct Object_1433AC290_4
+}
+struct pmVertexBufferFormatDesc
 {
-    int n00;                            // 0x00
+    int slot;                               // 0x00
 };
-struct Object_1433AC290_5
+namespace pm_dx12 {
+struct VertexBufferFormat
 {
     char _unk0x00[0x10];
-    Object_1433AC290_4* p10;            // 0x10
+    pmVertexBufferFormatDesc* desc;         // 0x10
 };
+}
 struct Object_1433AC290_6
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
     char _unk0x18[0x20];
-    void* p38;                          // 0x38
+    void* p38;                              // 0x38
 };
 struct Interface_1433AC290
 {
@@ -102,13 +106,13 @@ void sub_00000001433AC290(Object_1433AC290_6* pArg1, int index, unsigned int cou
     Object_1433AC290 views;
     for (; i < count; ++i)
     {
-        Object_1433AC290_5* vbf = (Object_1433AC290_5*)((long long*)vbfs)[i];
-        Object_1433AC290_3* buffer = (Object_1433AC290_3*)((long long*)buffers)[i];
-        Object_1433AC290_2* view = (Object_1433AC290_2*)(&views.a00[i]);
-        view->p00 = (char*)buffer->p18 + (unsigned int)((int*)offsets)[i];
-        view->n08 = ((int*)sizes)[i];
-        view->n0C = vbf->p10->n00;
-        sub_0000000143365E10(pArg1->p38, buffer->p68);
+        pm_dx12::VertexBufferFormat* vbf = (pm_dx12::VertexBufferFormat*)((long long*)vbfs)[i];
+        pm_dx12::Buffer* buffer = (pm_dx12::Buffer*)((long long*)buffers)[i];
+        D3D12_VERTEX_BUFFER_VIEW* view = (D3D12_VERTEX_BUFFER_VIEW*)(&views.a00[i]);
+        view->BufferLocation = (char*)buffer->gpuAddress + (unsigned int)((int*)offsets)[i];
+        view->SizeInBytes = ((int*)sizes)[i];
+        view->StrideInBytes = vbf->desc->slot;
+        sub_0000000143365E10(pArg1->p38, buffer->managedObject);
     }
     ((Interface_1433AC290*)pArg1->p10)->vf44(index, count, count ? &views : 0);
 }

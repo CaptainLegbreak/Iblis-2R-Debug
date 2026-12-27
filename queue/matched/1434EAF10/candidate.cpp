@@ -8,14 +8,14 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 #define STORM_ASSERT(expr) STORM_ASSERT_TEXT(expr, #expr)
 
-struct Object_1434EAF10;
+struct ARCHIVEREC;
 struct sub_000000014033A950_Object;
-struct Object_1434EAF10
+struct ARCHIVEREC
 {
     char _unk0x00[0x168];
-    void* p168;                             // 0x168
+    void* ownerarchivefile;                 // 0x168
     char _unk0x170[0x18];
-    void* p188;                             // 0x188
+    void* parentArchive;                    // 0x188
 };
 struct sub_000000014033A950_Object
 {
@@ -49,22 +49,22 @@ int SFileCloseArchive(void* handle)
 {
     if (0 != 1)
         LogWrite((char const*)"SFileTraceFileInternal", 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp", 0xE47, (char const*)"SFileCloseArchive(%p)", handle);
-    Object_1434EAF10* archiveptr = (Object_1434EAF10*)sub_00000001434F18E0(handle);
+    ARCHIVEREC* archiveptr = (ARCHIVEREC*)sub_00000001434F18E0(handle);
     if (!archiveptr)
         return 0;
     if (sub_00000001434F08A0(handle))
     {
         void* fileptr;
-        sub_00000001434FB280(&fileptr, archiveptr->p168);
+        sub_00000001434FB280(&fileptr, archiveptr->ownerarchivefile);
 #line 3670 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp"
         STORM_ASSERT_TEXT(!sub_00000001434FBBC0(&fileptr, nullptr), "SFileCloseArchive-child archive file is closed!");
         sub_00000001434FB9F0(&fileptr);
-        sub_00000001434EB180(archiveptr->p168);
+        sub_00000001434EB180(archiveptr->ownerarchivefile);
     }
     else if (sub_00000001434F0920(handle))
     {
         void* parent;
-        Lock_1434F09A0(&parent, archiveptr->p188);
+        Lock_1434F09A0(&parent, archiveptr->parentArchive);
         if (sub_00000001434FBC00(&parent, nullptr))
             sub_00000001434F07F0(get(&parent));
         sub_00000001434FB950(&parent);

@@ -1,31 +1,33 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_14337DB10;
-struct Object_14337DB10
+namespace pmD3DX12Residency { struct ResidencySet; }
+namespace pmD3DX12Residency {
+struct ResidencySet
 {
-    int n00;                            // 0x00
+    int CommandListIndex;                   // 0x00
     char _unk0x04[0x4];
-    void* p08;                          // 0x08
-    int n10;                            // 0x10
-    int n14;                            // 0x14
-    unsigned char n18;                  // 0x18
-    unsigned char n19;                  // 0x19
+    void* ppSet;                            // 0x08
+    int MaxResidencySetSize;                // 0x10
+    int CurrentSetSize;                     // 0x14
+    unsigned char IsOpen;                   // 0x18
+    unsigned char OutOfMemory;              // 0x19
     char _unk0x1A[0x6];
-    void* p20;                          // 0x20
-    void* p28;                          // 0x28
+    void* pSyncManager;                     // 0x20
+    void* Allocator;                        // 0x28
 };
+}
 
 
 // 0x000000014337DB10
-void* sub_000000014337DB10(Object_14337DB10* pArg1, void* pArg2)
+void* sub_000000014337DB10(pmD3DX12Residency::ResidencySet* pArg1, void* pArg2)
 {
-    pArg1->n00 = -1;
-    pArg1->p08 = 0;
-    pArg1->n10 = 0;
-    pArg1->n14 = 0;
-    pArg1->n18 = 0;
-    pArg1->n19 = 0;
-    pArg1->p20 = 0;
-    pArg1->p28 = pArg2;
+    pArg1->CommandListIndex = -1;
+    pArg1->ppSet = 0;
+    pArg1->MaxResidencySetSize = 0;
+    pArg1->CurrentSetSize = 0;
+    pArg1->IsOpen = 0;
+    pArg1->OutOfMemory = 0;
+    pArg1->pSyncManager = 0;
+    pArg1->Allocator = pArg2;
     return pArg1;
 }

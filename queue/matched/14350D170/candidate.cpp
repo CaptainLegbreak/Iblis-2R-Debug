@@ -2,14 +2,14 @@
 
 struct Object_14350C9A0_1;
 struct Object_143515100_1;
-struct Object_1435154C0;
+struct HUFFNODE;
 struct Object_1435154C0_1;
-struct Object_143515C90;
+struct CBitOutput;
 struct Object_143515100_1
 {
     int n00;                                // 0x00
     char _unk0x04[0x50B4];
-    Object_1435154C0* ap50B8[1];            // 0x50B8
+    HUFFNODE* ap50B8[1];                    // 0x50B8
 };
 
 int sub_000000014350C830(void*);   // 0x000000014350C830
@@ -27,14 +27,14 @@ namespace CHuffmanEncoder {
 int EncodeSymbol(Object_143515100_1*, void*, int);   // 0x0000000143515100
 }
 namespace CHuffman {
-void IncrementWeight(Object_1435154C0_1*, Object_1435154C0*);   // 0x00000001435154C0
+void IncrementWeight(Object_1435154C0_1*, HUFFNODE*);   // 0x00000001435154C0
 }
-int sub_0000000143515C90(Object_143515C90*, int, int);   // 0x0000000143515C90
+int sub_0000000143515C90(CBitOutput*, int, int);   // 0x0000000143515C90
 
-namespace CHuffmanEncoder { int Compress(Object_143515100_1* pArg1, Object_143515C90* output, unsigned char* pArg3, int sourcesize, unsigned char hint); }
+namespace CHuffmanEncoder { int Compress(Object_143515100_1* pArg1, CBitOutput* output, unsigned char* pArg3, int sourcesize, unsigned char hint); }
 
 // 0x000000014350D170
-int CHuffmanEncoder::Compress(Object_143515100_1* pArg1, Object_143515C90* output, unsigned char* pArg3, int sourcesize, unsigned char hint)
+int CHuffmanEncoder::Compress(Object_143515100_1* pArg1, CBitOutput* output, unsigned char* pArg3, int sourcesize, unsigned char hint)
 {
     CHuffman::BuildTree(pArg1, hint);
     pArg1->n00 = !hint ? 1 : 0;

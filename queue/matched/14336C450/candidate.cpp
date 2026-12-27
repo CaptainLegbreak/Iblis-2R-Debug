@@ -2,7 +2,7 @@
 
 enum class Byte : unsigned char {};
 struct Object_1432B3A10;
-struct Object_14336C450;
+struct D3D12_RENDER_PASS_BEGINNING_ACCESS;
 struct Object_14336C450_1;
 struct Object_14336C450_2;
 struct Object_14336C450_3;
@@ -26,10 +26,10 @@ struct Object_14336C450_1
     char _unk0x01[0xF];
     float f10;                              // 0x10
 };
-struct Object_14336C450
+struct D3D12_RENDER_PASS_BEGINNING_ACCESS
 {
-    int n00;                                // 0x00
-    Object_14336C450_3 t04;                 // 0x04
+    int Type;                               // 0x00
+    Object_14336C450_3 Clear;               // 0x04
 };
 
 extern int g_00000001481A4E00[];   // 0x00000001481A4E00
@@ -38,9 +38,9 @@ void* sub_0000000143365070(void*, unsigned char, float);   // 0x0000000143365070
 // iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014336C450
-void sub_000000014336C450(void* pArg1, Object_14336C450* beginningAccess, Object_14336C450_2** attachment, Object_14336C450_1* action)
+void sub_000000014336C450(void* pArg1, D3D12_RENDER_PASS_BEGINNING_ACCESS* beginningAccess, Object_14336C450_2** attachment, Object_14336C450_1* action)
 {
-    beginningAccess->n00 = g_00000001481A4E00[(unsigned long long)(unsigned int)action->n00];
+    beginningAccess->Type = g_00000001481A4E00[(unsigned long long)(unsigned int)action->n00];
     if (Byte(action->n00) == Byte(2))
     {
         Object_14336C450_2* renderTargetView = *attachment;
@@ -48,6 +48,6 @@ void sub_000000014336C450(void* pArg1, Object_14336C450* beginningAccess, Object
         Object_14336C450_3 tLocal3;
         Object_14336C450_4 tLocal4;
         tLocal3 = *(Object_14336C450_3*)sub_0000000143365070(&tLocal4, format, action->f10);
-        beginningAccess->t04 = tLocal3;
+        beginningAccess->Clear = tLocal3;
     }
 }

@@ -1,11 +1,13 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_143362860;
-struct Object_143362860
+namespace pm_dx12 { struct GpuFence; }
+namespace pm_dx12 {
+struct GpuFence
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* d3dFence;                         // 0x10
 };
+}
 struct Interface_143362860
 {
     virtual void vf0();
@@ -25,7 +27,7 @@ namespace pm_dx12 { namespace Device { void GetFenceValue(void* pArg1, void* gpu
 // 0x0000000143362860
 void pm_dx12::Device::GetFenceValue(void* pArg1, void* gpuFence_)
 {
-    Object_143362860* gpuFence = (Object_143362860*)gpuFence_;
-    void* d3dFence = gpuFence->p10;
+    pm_dx12::GpuFence* gpuFence = (pm_dx12::GpuFence*)gpuFence_;
+    void* d3dFence = gpuFence->d3dFence;
     ((Interface_143362860*)d3dFence)->vf8();
 }

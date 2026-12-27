@@ -16,17 +16,17 @@ struct Object_14350AC80_1;
 struct Object_14350AC80_2;
 struct Object_14350AC80
 {
-    unsigned int n00;                   // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    Object_14350AC80_1* p10;            // 0x10
-    unsigned char n18;                  // 0x18
+    unsigned int n00;                       // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+    Object_14350AC80_1* p10;                // 0x10
+    unsigned char n18;                      // 0x18
 };
 struct Object_14350AC80_1
 {
-    int n00;                            // 0x00
-    unsigned char n04;                  // 0x04
+    int n00;                                // 0x00
+    unsigned char n04;                      // 0x04
 };
 struct Object_14350AC80_2
 {
@@ -43,7 +43,7 @@ struct Interface_14350AC80
 
 struct Class_14350B430
 {
-    Class_14350B430();   // 0x000000014350B430
+    Class_14350B430();                      // 0x000000014350B430
     void* _unk0x00[1];
 };
 void sub_000000014350B4A0(void*);   // 0x000000014350B4A0

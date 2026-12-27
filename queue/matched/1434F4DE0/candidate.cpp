@@ -1,23 +1,23 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: eh:sc
 
-struct Object_1434FB670_1;
+struct UseGlob;
 struct Object_1434F4DE0;
-struct Object_1434F4DE0_1;
+struct SFILEASYNCREQUEST;
 struct Object_1434F4DE0_2;
 struct Object_1434F4DE0
 {
     char _unk0x00[0x1C];
-    unsigned int n1C;                   // 0x1C
+    unsigned int n1C;                       // 0x1C
 };
-struct Object_1434F4DE0_1
+struct SFILEASYNCREQUEST
 {
     char _unk0x00[0x48];
-    int n48;                            // 0x48
+    int bytesread;                          // 0x48
 };
 struct Object_1434F4DE0_2
 {
-    unsigned int n00;                   // 0x00
+    unsigned int n00;                       // 0x00
 };
 
 extern void* g_000000014B07A1E0;   // 0x000000014B07A1E0
@@ -28,15 +28,15 @@ void* sub_0000000143701610();   // 0x0000000143701610
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
 struct Class_1434F4DE0_0
 {
-    Class_1434F4DE0_0();   // 0x00000001434FB670
-    ~Class_1434F4DE0_0();   // 0x00000001434FBB50
+    Class_1434F4DE0_0();                    // 0x00000001434FB670
+    ~Class_1434F4DE0_0();                   // 0x00000001434FBB50
     void* a00;
 };
 
 // iblis: differs the caller takes 8 bytes
 
 // 0x00000001434F4DE0
-int sub_00000001434F4DE0(Object_1434F4DE0_1* req, Object_1434F4DE0_2* milliseconds)
+int sub_00000001434F4DE0(SFILEASYNCREQUEST* req, Object_1434F4DE0_2* milliseconds)
 {
     Class_1434F4DE0_0 glob;
     if (!((Object_1434F4DE0*)sub_00000001434FBCE0((void**)&glob))->n1C)
@@ -52,7 +52,7 @@ int sub_00000001434F4DE0(Object_1434F4DE0_1* req, Object_1434F4DE0_2* millisecon
     }
     if (g_000000014B07A1EC < ((Object_1434F4DE0*)sub_00000001434FBCE0((void**)&glob))->n1C)
     {
-        g_000000014B07A1EC += req->n48;
+        g_000000014B07A1EC += req->bytesread;
         return 1;
     }
     else

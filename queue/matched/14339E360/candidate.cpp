@@ -4,7 +4,7 @@ struct Object_1433A0600;
 struct Object_14339E360;
 struct Object_14339E360
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 
 namespace pmD3DX12Residency { namespace Internal {

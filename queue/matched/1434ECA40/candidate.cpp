@@ -7,8 +7,8 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_1434FB3B0;
-struct Object_1434FB480;
+struct IOAlignParam;
+struct IOFileParam;
 struct Object_1434ECA40;
 struct Object_1434ECA40_1;
 struct Object_1434ECA40_2;
@@ -21,11 +21,11 @@ struct Object_1434ECA40_8;
 struct Object_1434ECA40_9;
 struct Object_1434ECA40
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_1434ECA40_1
 {
-    char n00;                           // 0x00
+    char n00;                               // 0x00
 };
 struct Object_1434ECA40_2
 {
@@ -45,11 +45,11 @@ struct Object_1434ECA40_5
 };
 struct Object_1434ECA40_6
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
 };
 struct Object_1434ECA40_7
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
 };
 struct Object_1434ECA40_8
 {
@@ -58,19 +58,19 @@ struct Object_1434ECA40_8
 struct Object_1434ECA40_9
 {
     char _unk0x00[0x24];
-    unsigned char n24;                  // 0x24
+    unsigned char n24;                      // 0x24
     char _unk0x25[0x103];
-    void* p128;                         // 0x128
-    int n130;                           // 0x130
-    int n134;                           // 0x134
+    void* p128;                             // 0x128
+    int n130;                               // 0x130
+    int n134;                               // 0x134
     char _unk0x138[0x160];
-    void* p298;                         // 0x298
-    unsigned char n2A0;                 // 0x2A0
+    void* p298;                             // 0x298
+    unsigned char n2A0;                     // 0x2A0
     char _unk0x2A1[0x7];
-    int n2A8;                           // 0x2A8
+    int n2A8;                               // 0x2A8
     char _unk0x2AC[0x34];
-    int n2E0;                           // 0x2E0
-    int n2E4;                           // 0x2E4
+    int n2E0;                               // 0x2E0
+    int n2E4;                               // 0x2E4
 };
 struct Interface_1434ECA40
 {
@@ -91,8 +91,8 @@ void* sub_00000001434F9D00(void*, void*, void*);   // 0x00000001434F9D00
 void* sub_00000001434F9E20(void*);   // 0x00000001434F9E20
 void sub_00000001434FA0C0(void*, void*);   // 0x00000001434FA0C0
 void* sub_00000001434FB350(void*, void*, void*, void*);   // 0x00000001434FB350
-void* sub_00000001434FB3B0(Object_1434FB3B0*, void*, void*, void*, unsigned char, unsigned char, void*);   // 0x00000001434FB3B0
-void* sub_00000001434FB480(Object_1434FB480*, void*, int, int, int, int);   // 0x00000001434FB480
+void* sub_00000001434FB3B0(IOAlignParam*, void*, void*, void*, unsigned char, unsigned char, void*);   // 0x00000001434FB3B0
+void* sub_00000001434FB480(IOFileParam*, void*, int, int, int, int);   // 0x00000001434FB480
 void* sub_00000001434FD1F0(void*, void*);   // 0x00000001434FD1F0
 void* sub_00000001434FDC30(void*, int);   // 0x00000001434FDC30
 bool sub_00000001437906D0(void*);   // 0x00000001437906D0
@@ -161,14 +161,14 @@ int SFileOpenArchiveEx(Object_1434ECA40_1* pArg1, int priority, int flags, Objec
                 Object_1434ECA40_3 tLocal6;
                 Object_1434ECA40_4 tLocal8;
                 Object_1434ECA40_5 tLocal9;
-            archivehandle = sub_00000001434F9D00(sub_00000001434FB3B0((Object_1434FB3B0*)(&tLocal9), 0, (void*)4096, (void*)4, 0, 1, (void*)1), &((Object_1434ECA40_6*)sub_00000001434FB350(&tLocal8, decryptKeyData, (void*)(unsigned long long)decryptKeySize, (void*)4096))->n00, &((Object_1434ECA40_7*)sub_00000001434FB480((Object_1434FB480*)(&tLocal6), &localarchivename, (int)0x80000000, 1, 3, 128))->n00);
+            archivehandle = sub_00000001434F9D00(sub_00000001434FB3B0((IOAlignParam*)(&tLocal9), 0, (void*)4096, (void*)4, 0, 1, (void*)1), &((Object_1434ECA40_6*)sub_00000001434FB350(&tLocal8, decryptKeyData, (void*)(unsigned long long)decryptKeySize, (void*)4096))->n00, &((Object_1434ECA40_7*)sub_00000001434FB480((IOFileParam*)(&tLocal6), &localarchivename, (int)0x80000000, 1, 3, 128))->n00);
         }
         }
     }
     else
     {
         Object_1434ECA40_8 tLocal10;
-        archivehandle = sub_00000001434F9E20(sub_00000001434FB480((Object_1434FB480*)(&tLocal10), &localarchivename, (int)0x80000000, 1, 3, 128));
+        archivehandle = sub_00000001434F9E20(sub_00000001434FB480((IOFileParam*)(&tLocal10), &localarchivename, (int)0x80000000, 1, 3, 128));
     }
     if (!archivehandle)
     {

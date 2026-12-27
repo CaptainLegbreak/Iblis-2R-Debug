@@ -12,16 +12,16 @@ struct Object_143371320_2;
 struct Object_143371320_3;
 struct Object_143371320_4;
 struct Object_143371320_5;
-struct Object_143371320_6;
+namespace pm_dx12 { struct RWBufferView; }
 struct Object_143371320
 {
     char _unk0x00[0x8];
-    void* p08;                          // 0x08
+    void* p08;                              // 0x08
     char _unk0x10[0x20];
-    void* p30;                          // 0x30
-    unsigned int n38;                   // 0x38
+    void* p30;                              // 0x30
+    unsigned int n38;                       // 0x38
     char _unk0x3C[0x4];
-    unsigned char n40;                  // 0x40
+    unsigned char n40;                      // 0x40
 };
 struct Object_143371320_1
 {
@@ -29,10 +29,10 @@ struct Object_143371320_1
 };
 struct Object_143371320_2
 {
-    void* p00;                          // 0x00
-    unsigned int n08;                   // 0x08
+    void* p00;                              // 0x00
+    unsigned int n08;                       // 0x08
     char _unk0x0C[0x4];
-    int n10;                            // 0x10
+    int n10;                                // 0x10
 };
 struct Object_143371320_3
 {
@@ -41,18 +41,20 @@ struct Object_143371320_3
 struct Object_143371320_4
 {
     char _unk0x00[0x8];
-    int n08;                            // 0x08
-    unsigned int n0C;                   // 0x0C
+    int n08;                                // 0x08
+    unsigned int n0C;                       // 0x0C
 };
 struct Object_143371320_5
 {
     long long _unk0x00[1];
 };
-struct Object_143371320_6
+namespace pm_dx12 {
+struct RWBufferView
 {
     char _unk0x00[0x18];
-    void* p18;                          // 0x18
+    void* p18;                              // 0x18
 };
+}
 
 void* sub_0000000143380410(void*, void*);   // 0x0000000143380410
 
@@ -73,7 +75,7 @@ void sub_0000000143371320(Object_143371320* pArg1, unsigned int nArg2, unsigned 
     unsigned int i = 0;
     for (; i < nArg5; ++i)
     {
-        Object_143371320_6* view = (Object_143371320_6*)((long long*)views)[i];
+        pm_dx12::RWBufferView* view = (pm_dx12::RWBufferView*)((long long*)views)[i];
         *(Object_143371320_5*)&((long long*)cpuHandles)[i] = *(Object_143371320_5*)&view->p18;
     }
     pArg1->p08 = (void*)((long long)pArg1->p08 | (long long)((void*)((void*)1)) << nArg2);

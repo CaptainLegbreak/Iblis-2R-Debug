@@ -3,21 +3,20 @@
 
 struct Guard_1434F09A0
 {
-    Guard_1434F09A0(void*);   // 0x00000001434FAF00
-    ~Guard_1434F09A0();   // 0x00000001434FB950
+    Guard_1434F09A0(void*);                 // 0x00000001434FAF00
+    ~Guard_1434F09A0();                     // 0x00000001434FB950
     void* p;
 };
 struct Guard_140339D20
 {
-    Guard_140339D20(void*);   // 0x0000000140339D20
-    ~Guard_140339D20();   // 0x000000014033A950
+    Guard_140339D20(void*);                 // 0x0000000140339D20
+    ~Guard_140339D20();                     // 0x000000014033A950
     void* p;
 };
 struct Object_1434F07B0;
 struct Object_1434F1B60;
-struct Object_1434F4330;
-struct Object_1434F4650_1;
-struct Object_1434FB670_1;
+struct ARCHIVEREC;
+struct UseGlob;
 struct sub_000000014033A950_Object;
 struct Object_1434F5640;
 struct Object_1434F5640_1;
@@ -27,35 +26,34 @@ struct Object_1434F5640_4;
 struct Object_1434F5640_5;
 struct Object_1434F5640_6;
 struct Object_1434F5640_7;
-struct Object_1434F5640_8;
 struct Object_1434F5640_9;
 struct Object_1434F5640
 {
     char _unk0x00[0x170];
-    unsigned char n170;                 // 0x170
+    unsigned char n170;                     // 0x170
 };
 struct Object_1434F5640_1
 {
-    void* p00;                          // 0x00
-    unsigned char n08;                  // 0x08
+    void* p00;                              // 0x00
+    unsigned char n08;                      // 0x08
 };
 struct Object_1434F5640_2
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_1434F5640_3
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_1434F5640_4
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_1434F5640_5
 {
     char _unk0x00[0x10];
-    unsigned short n10;                 // 0x10
-    unsigned char n12;                  // 0x12
+    unsigned short n10;                     // 0x10
+    unsigned char n12;                      // 0x12
 };
 struct Object_1434F5640_6
 {
@@ -64,26 +62,26 @@ struct Object_1434F5640_6
 struct Object_1434F5640_7
 {
     char _unk0x00[0x2E0];
-    int n2E0;                           // 0x2E0
+    int n2E0;                               // 0x2E0
 };
-struct Object_1434F5640_8
+struct ARCHIVEREC
 {
     char _unk0x00[0x130];
-    int n130;                           // 0x130
+    int dontCheckDisk;                      // 0x130
     char _unk0x134[0x54];
-    void* p188;                         // 0x188
+    void* parentArchive;                    // 0x188
     unsigned char a190[1];
 };
 struct Object_1434F5640_9
 {
     char _unk0x00[0x10];
-    int n10;                            // 0x10
+    int n10;                                // 0x10
 };
 
 struct Lock_1434F09A0
 {
-    ~Lock_1434F09A0();   // 0x00000001434FB950
-    Lock_1434F09A0(void*);   // 0x00000001434FAF00
+    ~Lock_1434F09A0();                      // 0x00000001434FB950
+    Lock_1434F09A0(void*);                  // 0x00000001434FAF00
     // iblis: differs a constructor
     void* _unk0x00[1];
 };
@@ -94,9 +92,9 @@ void* Lock_143E5C680(void*, void*);   // 0x0000000140339D20
 void sub_000000014033A950(sub_000000014033A950_Object*);   // 0x000000014033A950
 void sub_00000001434F07B0(Object_1434F07B0*);   // 0x00000001434F07B0
 int sub_00000001434F1B60(char*, int, Object_1434F1B60*, void*);   // 0x00000001434F1B60
-int sub_00000001434F4330(Object_1434F4330*, void*, int, unsigned short, unsigned char, int*);   // 0x00000001434F4330
-void* sub_00000001434F4650(Object_1434F4650_1*, int);   // 0x00000001434F4650
-void* sub_00000001434FB670(Object_1434FB670_1*);   // 0x00000001434FB670
+int sub_00000001434F4330(ARCHIVEREC*, void*, int, unsigned short, unsigned char, int*);   // 0x00000001434F4330
+void* sub_00000001434F4650(ARCHIVEREC*, int);   // 0x00000001434F4650
+void* sub_00000001434FB670(UseGlob*);   // 0x00000001434FB670
 void sub_00000001434FBB50(void*);   // 0x00000001434FBB50
 bool sub_00000001434FBB80(void**, void*);   // 0x00000001434FBB80
 bool sub_00000001434FBC00(void**, void*);   // 0x00000001434FBC00
@@ -138,7 +136,7 @@ int sub_00000001434F5640(void* archivehandle, void* filename, int flags, Object_
     }
     Object_1434F5640_9* blockptr = 0;
     void* logArchive = 0;
-    Object_1434F5640_8* physArchive = 0;
+    ARCHIVEREC* physArchive = 0;
     if (archive)
     {
         archive->p00 = 0;
@@ -152,7 +150,7 @@ int sub_00000001434F5640(void* archivehandle, void* filename, int flags, Object_
         block->p00 = 0;
     }
     void* glob;
-    sub_00000001434FB670((Object_1434FB670_1*)(&glob));
+    sub_00000001434FB670((UseGlob*)(&glob));
     unsigned short s_languageId = ((Object_1434F5640_5*)sub_00000001434FBCE0(&glob))->n10;
     unsigned char s_platformId = ((Object_1434F5640_5*)sub_00000001434FBCE0(&glob))->n12;
     sub_00000001434FBB50(&glob);
@@ -176,13 +174,13 @@ int sub_00000001434F5640(void* archivehandle, void* filename, int flags, Object_
                 continue;
             }
             logArchive = archiveptr;
-            physArchive = (Object_1434F5640_8*)archiveptr;
+            physArchive = (ARCHIVEREC*)archiveptr;
             unsigned long long pathPartCount = 0;
             void* localpath = filename;
             if (archiveptr)
             {
                 void* pathParts[128];
-                while (physArchive->p188)
+                while (physArchive->parentArchive)
                 {
                     if ((char)physArchive->a190[0])
                     {
@@ -193,7 +191,7 @@ int sub_00000001434F5640(void* archivehandle, void* filename, int flags, Object_
                             break;
                         }
                     }
-                    physArchive = (Object_1434F5640_8*)physArchive->p188;
+                    physArchive = (ARCHIVEREC*)physArchive->parentArchive;
                 }
                 unsigned char path[260];
                 path[0] = 0;
@@ -218,7 +216,7 @@ int sub_00000001434F5640(void* archivehandle, void* filename, int flags, Object_
                 localpath = path;
             }
             char localfilename[272];
-            if (flags & 3 && (!physArchive || !physArchive->n130) && sub_00000001434F1B60((char*)localpath, flags, (Object_1434F1B60*)localfilename, (void*)260))
+            if (flags & 3 && (!physArchive || !physArchive->dontCheckDisk) && sub_00000001434F1B60((char*)localpath, flags, (Object_1434F1B60*)localfilename, (void*)260))
             {
                 if (diskname)
                 {
@@ -232,7 +230,7 @@ int sub_00000001434F5640(void* archivehandle, void* filename, int flags, Object_
                 break;
             }
             int deleted = 0;
-            index = sub_00000001434F4330((Object_1434F4330*)physArchive, localpath, flags, s_languageId, s_platformId, &deleted);
+            index = sub_00000001434F4330((ARCHIVEREC*)physArchive, localpath, flags, s_languageId, s_platformId, &deleted);
             if (deleted)
             {
                 exists = 3;
@@ -251,7 +249,7 @@ int sub_00000001434F5640(void* archivehandle, void* filename, int flags, Object_
         }
         else if (exists == 1)
         {
-            blockptr = (Object_1434F5640_9*)sub_00000001434F4650((Object_1434F4650_1*)physArchive, index);
+            blockptr = (Object_1434F5640_9*)sub_00000001434F4650((ARCHIVEREC*)physArchive, index);
             if (!blockptr || !(blockptr->n10 & 0x80000000))
             {
                 exists = 0;

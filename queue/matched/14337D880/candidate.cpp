@@ -4,54 +4,54 @@
 struct Object_14337CE50;
 struct Object_14337D0A0;
 struct Object_14337D1D0;
-struct Object_1433A00D0;
+struct _LIST_ENTRY;
 struct Object_14337D880;
 struct Object_14337D880
 {
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
-    unsigned char n20;                  // 0x20
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
+    void* p18;                              // 0x18
+    unsigned char n20;                      // 0x20
     char _unk0x21[0x27];
-    unsigned char n48;                  // 0x48
+    unsigned char n48;                      // 0x48
     char _unk0x49[0x7];
-    void* p50;                          // 0x50
-    void* p58;                          // 0x58
-    unsigned char n60;                  // 0x60
+    void* p50;                              // 0x50
+    void* p58;                              // 0x58
+    unsigned char n60;                      // 0x60
     char _unk0x61[0xF];
-    int n70;                            // 0x70
+    int n70;                                // 0x70
     char _unk0x74[0x4];
-    unsigned char n78;                  // 0x78
+    unsigned char n78;                      // 0x78
     char _unk0x79[0x1F];
-    unsigned char n98;                  // 0x98
+    unsigned char n98;                      // 0x98
     char _unk0x99[0xF];
-    void* pA8;                          // 0xA8
-    void* pB0;                          // 0xB0
-    void* pB8;                          // 0xB8
+    void* pA8;                              // 0xA8
+    void* pB0;                              // 0xB0
+    void* pB8;                              // 0xB8
     char _unk0xC0[0x8];
-    void* pC8;                          // 0xC8
-    void* pD0;                          // 0xD0
-    void* pD8;                          // 0xD8
-    int nE0;                            // 0xE0
+    void* pC8;                              // 0xC8
+    void* pD0;                              // 0xD0
+    void* pD8;                              // 0xD8
+    int nE0;                                // 0xE0
     char _unk0xE4[0x4];
-    void* pE8;                          // 0xE8
-    unsigned char nF0;                  // 0xF0
+    void* pE8;                              // 0xE8
+    unsigned char nF0;                      // 0xF0
     char _unk0xF1[0x2F];
-    unsigned char n120;                 // 0x120
+    unsigned char n120;                     // 0x120
     char _unk0x121[0x27];
-    unsigned char n148;                 // 0x148
+    unsigned char n148;                     // 0x148
     char _unk0x149[0x27];
-    unsigned char n170;                 // 0x170
+    unsigned char n170;                     // 0x170
     char _unk0x171[0x3];
-    float f174;                         // 0x174
+    float f174;                             // 0x174
     char _unk0x178[0x8];
-    float f180;                         // 0x180
+    float f180;                             // 0x180
     char _unk0x184[0xC];
-    float f190;                         // 0x190
-    int n194;                           // 0x194
-    void* p198;                         // 0x198
-    void* p1A0;                         // 0x1A0
+    float f190;                             // 0x190
+    int n194;                               // 0x194
+    void* p198;                             // 0x198
+    void* p1A0;                             // 0x1A0
 };
 
 extern char g_000000014B0797B8[];   // 0x000000014B0797B8
@@ -59,7 +59,7 @@ void* sub_000000014337CE50(Object_14337CE50*);   // 0x000000014337CE50
 void* sub_000000014337D0A0(Object_14337D0A0*, void*);   // 0x000000014337D0A0
 void* sub_000000014337D1D0(Object_14337D1D0*);   // 0x000000014337D1D0
 namespace pmD3DX12Residency { namespace Internal {
-void InitializeListHead(Object_1433A00D0*);   // 0x00000001433A00D0
+void InitializeListHead(_LIST_ENTRY*);   // 0x00000001433A00D0
 } }
 
 // 0x000000014337D880
@@ -92,8 +92,8 @@ void* sub_000000014337D880(Object_14337D880* pArg1, void* pSyncManagerIn)
     pArg1->f190 = 0.699999988f;
     pArg1->n194 = 6;
     pArg1->p1A0 = pSyncManagerIn;
-    pmD3DX12Residency::Internal::InitializeListHead((Object_1433A00D0*)(&pArg1->n60));
-    pmD3DX12Residency::Internal::InitializeListHead((Object_1433A00D0*)(&pArg1->n98));
+    pmD3DX12Residency::Internal::InitializeListHead((_LIST_ENTRY*)(&pArg1->n60));
+    pmD3DX12Residency::Internal::InitializeListHead((_LIST_ENTRY*)(&pArg1->n98));
     pArg1->p198 = (void*)_InterlockedIncrement64((volatile long long*)g_000000014B0797B8);
     return pArg1;
 }

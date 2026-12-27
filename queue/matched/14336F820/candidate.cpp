@@ -12,16 +12,16 @@ struct Object_14336F820_2;
 struct Object_14336F820_3;
 struct Object_14336F820_4;
 struct Object_14336F820_5;
-struct Object_14336F820_6;
+namespace pm_dx12 { struct BufferView; }
 struct Object_14336F820
 {
     char _unk0x00[0x8];
-    void* p08;                          // 0x08
+    void* p08;                              // 0x08
     char _unk0x10[0x20];
-    void* p30;                          // 0x30
-    unsigned int n38;                   // 0x38
+    void* p30;                              // 0x30
+    unsigned int n38;                       // 0x38
     char _unk0x3C[0x4];
-    unsigned char n40;                  // 0x40
+    unsigned char n40;                      // 0x40
 };
 struct Object_14336F820_1
 {
@@ -29,10 +29,10 @@ struct Object_14336F820_1
 };
 struct Object_14336F820_2
 {
-    void* p00;                          // 0x00
-    unsigned int n08;                   // 0x08
+    void* p00;                              // 0x00
+    unsigned int n08;                       // 0x08
     char _unk0x0C[0x4];
-    int n10;                            // 0x10
+    int n10;                                // 0x10
 };
 struct Object_14336F820_3
 {
@@ -41,18 +41,20 @@ struct Object_14336F820_3
 struct Object_14336F820_4
 {
     char _unk0x00[0x8];
-    int n08;                            // 0x08
-    unsigned int n0C;                   // 0x0C
+    int n08;                                // 0x08
+    unsigned int n0C;                       // 0x0C
 };
 struct Object_14336F820_5
 {
     long long _unk0x00[1];
 };
-struct Object_14336F820_6
+namespace pm_dx12 {
+struct BufferView
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* p10;                              // 0x10
 };
+}
 
 void* sub_0000000143380410(void*, void*);   // 0x0000000143380410
 
@@ -73,7 +75,7 @@ void sub_000000014336F820(Object_14336F820* pArg1, unsigned int nArg2, unsigned 
     unsigned int i = 0;
     for (; i < nArg5; ++i)
     {
-        Object_14336F820_6* view = (Object_14336F820_6*)((long long*)views)[i];
+        pm_dx12::BufferView* view = (pm_dx12::BufferView*)((long long*)views)[i];
         *(Object_14336F820_5*)&((long long*)cpuHandles)[i] = *(Object_14336F820_5*)&view->p10;
     }
     pArg1->p08 = (void*)((long long)pArg1->p08 | (long long)((void*)((void*)1)) << nArg2);

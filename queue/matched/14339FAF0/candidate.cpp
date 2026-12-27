@@ -12,35 +12,35 @@ struct Object_14339FAF0;
 struct Object_14339FAF0_1;
 struct Object_14339FAF0
 {
-    unsigned long long n00;             // 0x00
-    void* p08;                          // 0x08
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
+    unsigned long long n00;                 // 0x00
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
+    void* p18;                              // 0x18
     char _unk0x20[0x58];
-    unsigned char n78;                  // 0x78
+    unsigned char n78;                      // 0x78
     char _unk0x79[0x37];
-    void* pB0;                          // 0xB0
-    void* pB8;                          // 0xB8
-    void* pC0;                          // 0xC0
-    void* pC8;                          // 0xC8
-    void* pD0;                          // 0xD0
-    void* pD8;                          // 0xD8
-    int nE0;                            // 0xE0
+    void* pB0;                              // 0xB0
+    void* pB8;                              // 0xB8
+    void* pC0;                              // 0xC0
+    void* pC8;                              // 0xC8
+    void* pD0;                              // 0xD0
+    void* pD8;                              // 0xD8
+    int nE0;                                // 0xE0
     char _unk0xE4[0x4];
-    void* pE8;                          // 0xE8
+    void* pE8;                              // 0xE8
     char _unk0xF0[0x84];
-    float f174;                         // 0x174
-    void* p178;                         // 0x178
-    float f180;                         // 0x180
+    float f174;                             // 0x174
+    void* p178;                             // 0x178
+    float f180;                             // 0x180
     char _unk0x184[0x4];
-    void* p188;                         // 0x188
+    void* p188;                             // 0x188
     char _unk0x190[0x4];
-    int n194;                           // 0x194
+    int n194;                               // 0x194
 };
 struct Object_14339FAF0_1
 {
     char _unk0x00[0x18];
-    void* p18;                          // 0x18
+    void* p18;                              // 0x18
 };
 struct Interface_14339FAF0
 {
