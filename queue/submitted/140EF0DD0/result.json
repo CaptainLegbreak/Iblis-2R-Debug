@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EF0DD0",
+ "target": "AITHINK_Fn126_CatapultSpotter",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140389360",
+  "0x0000000140389CE0",
+  "0x0000000140391D20",
+  "0x0000000140391DF0",
+  "0x00000001403A9280",
+  "0x0000000140491090",
+  "0x0000000140EF0DD0"
+ ],
+ "imports": {},
+ "source_sha256": "c7342c208dd29125a878d0267cd1e17b990f694bf1b69110033768e1845ebdb4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:49:34",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

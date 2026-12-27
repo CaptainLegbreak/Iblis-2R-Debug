@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001419F3BD0",
+ "target": "BitBufferPushInt",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140340C30",
+  "0x0000000140382210",
+  "0x00000001403823D0",
+  "0x000000014038BAC0",
+  "0x00000001419F3BD0",
+  "0x00000001419F4BD0",
+  "0x00000001419F4C40",
+  "0x00000001419F4C80"
+ ],
+ "imports": {},
+ "source_sha256": "3bda975779ffa213ec9b0166123a26c91ac65a26952fd5ab61297d3fa16049b1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:50:02",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}
