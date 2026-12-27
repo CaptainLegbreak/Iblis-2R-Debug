@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CCC0F0",
+ "target": "PLRMSG_SendKnockbackStatus",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140389360",
+  "0x0000000140389CE0",
+  "0x0000000140391D20",
+  "0x0000000140391DF0",
+  "0x0000000140CCC0F0"
+ ],
+ "imports": {},
+ "source_sha256": "f7e14dcbc6d13de50439c7efded401c6686dc12b503b3f3fdc325c9e919f0637",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:39:31",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

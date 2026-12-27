@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C6A460",
+ "target": "ITEMMODE_IsInLimitedLists",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014040D3F0",
+  "0x000000014040E610",
+  "0x000000014040E860",
+  "0x000000014040ED20",
+  "0x000000014040F100",
+  "0x0000000140411090",
+  "0x0000000140C6A460"
+ ],
+ "imports": {},
+ "source_sha256": "346e3f1dc74207c0fa4321fe8ab7fd71afd512471e8fb9311f181c73cb6e8c5f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:39:19",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

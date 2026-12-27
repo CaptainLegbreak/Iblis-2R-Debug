@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CABFA0",
+ "target": "MONSTERUNIQUE_AssignRandomUMods",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403A9280",
+  "0x0000000140491090",
+  "0x0000000140CABFA0",
+  "0x0000000140CBC2F0",
+  "0x0000000140CBC450",
+  "0x0000000140CBD260",
+  "0x0000000140CBD5F0"
+ ],
+ "imports": {},
+ "source_sha256": "360208f887411d0059a866a5020d1602042d0e950d3b3c4185e7e2f18520b59c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:39:23",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

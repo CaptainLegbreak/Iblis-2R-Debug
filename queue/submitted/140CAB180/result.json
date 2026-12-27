@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CAB180",
+ "target": "sub_0000000140CAB180",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140618C80",
+  "0x0000000140618EF0",
+  "0x0000000140CAB180"
+ ],
+ "imports": {},
+ "source_sha256": "286618f00eb958d2b5a3137a822d54d6c99631190fcc3f90cdc680da71195082",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:39:23",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

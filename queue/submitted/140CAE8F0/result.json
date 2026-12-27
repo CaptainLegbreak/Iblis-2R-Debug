@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CAE8F0",
+ "target": "MONSTERUNIQUE_UMod9_FireEnchanted",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140AB7AD0",
+  "0x0000000140ABC5A0",
+  "0x0000000140ABD620",
+  "0x0000000140ABD890",
+  "0x0000000140AC17C0",
+  "0x0000000140AD1DD0",
+  "0x0000000140CAE8F0",
+  "0x0000000140CBCA50",
+  "0x0000000140CBD5B0"
+ ],
+ "imports": {},
+ "source_sha256": "529ea72ecda00f6636feb112110708a808f534e1e7d24674321aea3dc45afee4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:39:24",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

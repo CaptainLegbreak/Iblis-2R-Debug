@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C33BE0",
+ "target": "MISSMODE_CreatePlagueJavelin_PoisonJavelin_PoisonTrapHitSubmissiles",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140389360",
+  "0x0000000140389CE0",
+  "0x0000000140391D20",
+  "0x0000000140391DF0",
+  "0x0000000140C33BE0"
+ ],
+ "imports": {},
+ "source_sha256": "7a6beb5652fd69a45778741a829a71ec1558ef54afbe01a717975d794c6c46b0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:38:53",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

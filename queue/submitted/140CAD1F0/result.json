@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CAD1F0",
+ "target": "MONSTERUNIQUE_ApplyMonsterPenalty",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403A6920",
+  "0x00000001403A7050",
+  "0x00000001403A7670",
+  "0x00000001403A7730",
+  "0x00000001403A77F0",
+  "0x00000001403A79A0",
+  "0x00000001403A7BF0",
+  "0x00000001403A84D0",
+  "0x00000001403A85A0",
+  "0x00000001403A8E10",
+  "0x00000001403A8EA0",
+  "0x00000001403A9670",
+  "0x0000000140CAD1F0",
+  "0x0000000140CBC170",
+  "0x0000000140CBD030"
+ ],
+ "imports": {},
+ "source_sha256": "e8172dcb42f1263ce833ffb018af9d7a31086b6501dd817fae6d067025c94ca8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:39:23",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

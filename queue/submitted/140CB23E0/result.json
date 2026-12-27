@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CB23E0",
+ "target": "MONSTERUNIQUE_CastQueenPoisonCloudMissile",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140389360",
+  "0x0000000140389CE0",
+  "0x0000000140391D20",
+  "0x0000000140391DF0",
+  "0x0000000140CB23E0"
+ ],
+ "imports": {},
+ "source_sha256": "22d76900675422212002e58ddc0363ad09368feb93aa56a7e645f7ada4c3ee5d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:39:26",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CA6190",
+ "target": "MONSTERSPAWN_SetupNormalMods",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403A6920",
+  "0x00000001403A7050",
+  "0x00000001403A7670",
+  "0x00000001403A7730",
+  "0x00000001403A77F0",
+  "0x00000001403A79A0",
+  "0x00000001403A84D0",
+  "0x00000001403A85A0",
+  "0x00000001403A8E10",
+  "0x00000001403A9670",
+  "0x0000000140CA6190"
+ ],
+ "imports": {},
+ "source_sha256": "8a5794990c44ac2a2dd09440cffced428ee866c5784948fd51bf21805843ab00",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:39:21",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

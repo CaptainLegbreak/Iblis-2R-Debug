@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D78B10",
+ "target": "PLAYERPETS_KillPet",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403A6920",
+  "0x00000001403A7050",
+  "0x00000001403A7670",
+  "0x00000001403A79A0",
+  "0x00000001403A85A0",
+  "0x00000001403A9670",
+  "0x000000014041D4A0",
+  "0x000000014041E790",
+  "0x0000000140D78B10",
+  "0x0000000140D7D590"
+ ],
+ "imports": {},
+ "source_sha256": "9c91bb0cd193337441443dfb8ac609a2571cc4c0609ded650dcb917a4d663e72",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:39:34",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

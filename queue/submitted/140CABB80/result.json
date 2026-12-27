@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CABB80",
+ "target": "MONSTERUNIQUE_RollNonChampionUMod",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403A9280",
+  "0x0000000140491090",
+  "0x0000000140AD1ED0",
+  "0x0000000140CABB80",
+  "0x0000000140CBAC00",
+  "0x0000000140CBBFD0",
+  "0x0000000140CBC0F0",
+  "0x0000000140CBC620",
+  "0x0000000140CBCC60",
+  "0x0000000140CBCF70",
+  "0x0000000140CBD570",
+  "0x0000000140CBDAE0"
+ ],
+ "imports": {},
+ "source_sha256": "9efc7e3d0f9e94ec23871196dd98ae161e3dcbe98ef2c36a1d84935b6a67cbf4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:39:23",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

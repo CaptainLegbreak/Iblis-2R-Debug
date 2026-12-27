@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C78B70",
+ "target": "ClientSend_SCMD_NEWCLIENT",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140340C30",
+  "0x0000000140382210",
+  "0x00000001403823D0",
+  "0x000000014038BAC0",
+  "0x0000000140C78B70"
+ ],
+ "imports": {},
+ "source_sha256": "83fd5e240ff1d4a4b51bd743a4e365f24daa75716d9666596a2bc25c8842bcd2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:39:18",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

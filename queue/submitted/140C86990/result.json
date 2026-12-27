@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C86990",
+ "target": "ClientProcessUnitUpdates",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140389360",
+  "0x0000000140389CE0",
+  "0x0000000140391D20",
+  "0x0000000140391DF0",
+  "0x0000000140C86990",
+  "0x0000000140C8C890",
+  "0x0000000140C8CCD0"
+ ],
+ "imports": {},
+ "source_sha256": "9c781fe2c944d7ec82dbbbf9633cd372c207e9f75f0130737d9600dd777fdef7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:39:19",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}
