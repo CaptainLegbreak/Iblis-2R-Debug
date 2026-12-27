@@ -12,23 +12,23 @@ void* sub_0000000143BC71E0(void*, void*, void*);   // 0x0000000143BC71E0
 void sub_0000000143BC7220(void*, void*);   // 0x0000000143BC7220
 
 // 0x0000000143BC7110
-void sub_0000000143BC7110(void* pArg1, void* pArg2)
+void sub_0000000143BC7110(void* once, void* closure)
 {
-    void* pLocal1 = sub_0000000143BC6940(pArg1);
-    if (pLocal1 == (void*)2)
+    void* state = sub_0000000143BC6940(once);
+    if (state == (void*)2)
     {
         return;
     }
-    pLocal1 = sub_0000000143BC71E0(pArg1, 0, (void*)1);
-    if (!pLocal1)
+    state = sub_0000000143BC71E0(once, 0, (void*)1);
+    if (!state)
     {
-        ((Interface_143BC7110*)pArg2)->vf1();
-        sub_0000000143BC7220(pArg1, (void*)2);
+        ((Interface_143BC7110*)closure)->vf1();
+        sub_0000000143BC7220(once, (void*)2);
         return;
     }
-    while (pLocal1 == (void*)1)
+    while (state == (void*)1)
     {
         sub_0000000143BC71A0();
-        pLocal1 = sub_0000000143BC6940(pArg1);
+        state = sub_0000000143BC6940(once);
     }
 }

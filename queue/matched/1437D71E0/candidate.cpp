@@ -20,9 +20,10 @@ struct sub_000000014033A950_Object
     void* _unk0x00[2];
 };
 
-void* sub_0000000140339D20(void*, void*);   // 0x0000000140339D20
+void* Lock_143E5C680(void*, void*);   // 0x0000000140339D20
 void sub_000000014033A950(sub_000000014033A950_Object*);   // 0x000000014033A950
 long long SStrVPrintf(char*, unsigned long long, char const*, char*);   // 0x00000001437DD010
+// iblis: differs the types here are placeholders, and the code is the same
 class SErrStatic
 {
 public:
@@ -30,36 +31,36 @@ public:
 };
 
 // 0x00000001437D71E0
-int sub_00000001437D71E0(void* pArg1, ...)
+int sub_00000001437D71E0(void* fmt, ...)
 {
-    Object_1437D71E0* pLocal1 = (Object_1437D71E0*)SErrStatic::Get();
-    Object_1437D71E0_1* pLocal2 = (Object_1437D71E0_1*)(&pLocal1->nF020);
-    if (!pLocal2)
+    Object_1437D71E0* serrstatic = (Object_1437D71E0*)SErrStatic::Get();
+    Object_1437D71E0_1* base = (Object_1437D71E0_1*)(&serrstatic->nF020);
+    if (!base)
         return -1;
-    sub_000000014033A950_Object tLocal3;
-    sub_0000000140339D20(&tLocal3, &pLocal1->n00);
-    int nLocal4 = 0;
-    Object_1437D71E0_1* pLocal5 = nullptr;
-    nLocal4 = 16;
-    for (; (unsigned long long)(long long)nLocal4 < 32; ++nLocal4)
+    sub_000000014033A950_Object lock;
+    Lock_143E5C680(&lock, &serrstatic->n00);
+    int dynLineIdx = 0;
+    Object_1437D71E0_1* dynline = nullptr;
+    dynLineIdx = 16;
+    for (; (unsigned long long)(long long)dynLineIdx < 32; ++dynLineIdx)
     {
-        Object_1437D71E0_1* pLocal6 = &pLocal2[nLocal4];
-        if (pLocal6 && !pLocal6->c00)
+        Object_1437D71E0_1* linebase = &base[dynLineIdx];
+        if (linebase && !linebase->c00)
         {
-            pLocal5 = pLocal6;
+            dynline = linebase;
             break;
         }
     }
-    if (pLocal5)
+    if (dynline)
     {
-        va_list pLocal7;
-        va_start(pLocal7, pArg1);
-        SStrVPrintf((char*)pLocal5, 256, (char const*)pArg1, (char*)pLocal7);
-        va_end(pLocal7);
+        va_list vl;
+        va_start(vl, fmt);
+        SStrVPrintf((char*)dynline, 256, (char const*)fmt, (char*)vl);
+        va_end(vl);
     }
     else
-        nLocal4 = -1;
-    int nLocal8 = nLocal4;
-    sub_000000014033A950(&tLocal3);
+        dynLineIdx = -1;
+    int nLocal8 = dynLineIdx;
+    sub_000000014033A950(&lock);
     return nLocal8;
 }

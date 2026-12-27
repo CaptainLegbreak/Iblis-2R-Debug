@@ -14,17 +14,17 @@ extern "C" __declspec(dllimport) int RegGetValueW(void*, void*, void*, int, void
 // 0x00000001437CFF10
 bool sub_00000001437CFF10()
 {
-    void* pLocal1 = (void*)L"SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\AeDebug";
-    void* pLocal2 = (void*)L"Debugger";
-    int nLocal3 = 520;
-    Object_1437CFF10 tLocal4;
-    int nLocal5 = RegGetValueW((void*)-2147483646, pLocal1, pLocal2, 2, nullptr, &tLocal4, &nLocal3);
-    if (nLocal5 != 0)
+    void* subKey = (void*)L"SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\AeDebug";
+    void* value = (void*)L"Debugger";
+    int size = 520;
+    Object_1437CFF10 debuggerCmd;
+    int result = RegGetValueW((void*)-2147483646, subKey, value, 2, nullptr, &debuggerCmd, &size);
+    if (result != 0)
         return false;
-    int nLocal6 = 0;
-    Object_1437CFF10** pLocal7 = (Object_1437CFF10**)CommandLineToArgvW(&tLocal4, &nLocal6);
-    Object_1437CFF10* pLocal8 = nLocal6 > 0 ? pLocal7[0] : &tLocal4;
-    int nLocal9 = GetFileAttributesW(pLocal8);
-    LocalFree(pLocal7);
-    return nLocal9 != -1 && !(nLocal9 & 0x10);
+    int argc = 0;
+    Object_1437CFF10** argv = (Object_1437CFF10**)CommandLineToArgvW(&debuggerCmd, &argc);
+    Object_1437CFF10* debuggerPath = argc > 0 ? argv[0] : &debuggerCmd;
+    int attributes = GetFileAttributesW(debuggerPath);
+    LocalFree(argv);
+    return attributes != -1 && !(attributes & 0x10);
 }

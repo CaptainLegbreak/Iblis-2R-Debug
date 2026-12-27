@@ -9,15 +9,16 @@ struct Object_144949FD0
 };
 
 void sub_00000001437D56D0(void*);   // 0x00000001437D56D0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014494C020(void*);   // 0x000000014494C020
 void sub_00000001449515F0(void*);   // 0x00000001449515F0
 
 // 0x0000000144949FD0
 void sub_0000000144949FD0(Object_144949FD0* pArg1)
 {
-    for (int nLocal1 = 0; nLocal1 < pArg1->n0C; ++nLocal1)
+    for (int i = 0; i < pArg1->n0C; ++i)
     {
-        sub_00000001449515F0(sub_000000014494C020(pArg1->p00[nLocal1]));
+        sub_00000001449515F0(sub_000000014494C020(pArg1->p00[i]));
     }
     void** pLocal2 = pArg1->p00;
     sub_00000001437D56D0(pLocal2);

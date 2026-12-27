@@ -10,7 +10,7 @@
 void* sub_00000001405E4700(void*, int);   // 0x00000001405E4700
 
 // 0x00000001437DE180
-void sub_00000001437DE180(char** string, char* buffer, long long bufferchars, void* whitespace, int* pArg5)
+void sub_00000001437DE180(char** string, char* buffer, long long bufferchars, void* whitespace, int* quoted)
 {
 #line 811 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\src\\SStr.cpp"
     D2_ASSERT(string);
@@ -20,55 +20,55 @@ void sub_00000001437DE180(char** string, char* buffer, long long bufferchars, vo
     D2_ASSERT(buffer || !bufferchars);
 #line 814 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\src\\SStr.cpp"
     D2_ASSERT(whitespace);
-    int nLocal1 = sub_00000001405E4700(whitespace, 34) ? 1 : 0;
-    int nLocal2 = 0;
-    int nLocal3 = 0;
-    char* pLocal4 = *string;
-    while (*pLocal4 && sub_00000001405E4700(whitespace, *pLocal4))
+    int checkquotes = sub_00000001405E4700(whitespace, 34) ? 1 : 0;
+    int inquotes = 0;
+    int usedquotes = 0;
+    char* currsource = *string;
+    while (*currsource && sub_00000001405E4700(whitespace, *currsource))
     {
-        if (nLocal1 != 0 && *pLocal4 == 34)
+        if (checkquotes != 0 && *currsource == 34)
         {
-            nLocal3 = 1;
-            nLocal2 = nLocal2 == 0 ? 1 : 0;
-            ++pLocal4;
-            if (nLocal2 != 0)
+            usedquotes = 1;
+            inquotes = inquotes == 0 ? 1 : 0;
+            ++currsource;
+            if (inquotes != 0)
                 break;
         }
         else
-            ++pLocal4;
+            ++currsource;
     }
-    unsigned int nLocal5 = 0;
+    unsigned int destchars = 0;
     char cLocal6;
-    while (cLocal6 = *pLocal4)
+    while (cLocal6 = *currsource)
     {
-        if (nLocal1 != 0 && cLocal6 == 34)
+        if (checkquotes != 0 && cLocal6 == 34)
         {
-            if (nLocal5 != 0 && nLocal2 == 0)
+            if (destchars != 0 && inquotes == 0)
                 break;
-            nLocal3 = 1;
-            nLocal2 = nLocal2 == 0 ? 1 : 0;
-            ++pLocal4;
-            if (nLocal2 == 0)
+            usedquotes = 1;
+            inquotes = inquotes == 0 ? 1 : 0;
+            ++currsource;
+            if (inquotes == 0)
                 break;
         }
-        else if (nLocal2 != 0 || !sub_00000001405E4700(whitespace, cLocal6))
+        else if (inquotes != 0 || !sub_00000001405E4700(whitespace, cLocal6))
         {
-            if ((unsigned long long)(nLocal5 + 1) < bufferchars)
+            if ((unsigned long long)(destchars + 1) < bufferchars)
             {
-                buffer[(unsigned long long)nLocal5] = cLocal6;
-                ++nLocal5;
+                buffer[(unsigned long long)destchars] = cLocal6;
+                ++destchars;
             }
-            ++pLocal4;
+            ++currsource;
         }
         else
         {
-            ++pLocal4;
+            ++currsource;
             break;
         }
     }
-    if ((unsigned long long)nLocal5 < bufferchars)
-        buffer[(unsigned long long)nLocal5] = 0;
-    *string = pLocal4;
-    if (pArg5)
-        *pArg5 = nLocal3;
+    if ((unsigned long long)destchars < bufferchars)
+        buffer[(unsigned long long)destchars] = 0;
+    *string = currsource;
+    if (quoted)
+        *quoted = usedquotes;
 }

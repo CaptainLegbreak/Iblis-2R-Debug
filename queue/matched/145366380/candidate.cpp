@@ -21,7 +21,7 @@ void* sub_00000001451FF8A0(void*);   // 0x00000001451FF8A0
 // 0x0000000145366380
 void sub_0000000145366380(void* pArg1)
 {
-    unsigned long long nLocal1 = ((Object_145366380_1*)pArg1)->p28 - ((Object_145366380_1*)pArg1)->p20;
-    if (nLocal1 > (unsigned long long)sub_00000001451FF8A0(&((Object_145366380_1*)pArg1)->n38))
-        sub_000000014376E2A0(&((Object_145366380_1*)pArg1)->n38, (void*)nLocal1);
+    unsigned long long n = ((Object_145366380_1*)pArg1)->p28 - ((Object_145366380_1*)pArg1)->p20;
+    if (n > (unsigned long long)sub_00000001451FF8A0(&((Object_145366380_1*)pArg1)->n38))
+        sub_000000014376E2A0(&((Object_145366380_1*)pArg1)->n38, (void*)n);
 }

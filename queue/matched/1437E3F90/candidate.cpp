@@ -12,9 +12,9 @@ void* SStrCopySafe(void*, void*, void*);   // 0x00000001403358A0
 void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001437E3F90
-unsigned char sub_00000001437E3F90(int nArg1, void* pArg2, int nArg3)
+unsigned char sub_00000001437E3F90(int flags, void* pArg2, int nArg3)
 {
-    int nLocal1 = 0;
+    int intrn_valresult = 0;
     while (true)
     {
         if (!pArg2)
@@ -29,15 +29,15 @@ unsigned char sub_00000001437E3F90(int nArg1, void* pArg2, int nArg3)
             D2_ASSERT_FAIL("bufferChars");
             break;
         }
-        nLocal1 = 1;
+        intrn_valresult = 1;
         break;
     }
-    if (nLocal1 == 0)
+    if (intrn_valresult == 0)
     {
         sub_00000001437D6850(87);
         return 0;
     }
-    if (nArg1 & 2)
+    if (flags & 2)
         SStrCopySafe(pArg2, (void*)"Software\\Battle.net\\", (void*)(unsigned long long)(unsigned int)nArg3);
     else
         SStrCopySafe(pArg2, (void*)"Software\\Blizzard Entertainment\\", (void*)(unsigned long long)(unsigned int)nArg3);

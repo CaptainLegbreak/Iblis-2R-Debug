@@ -37,53 +37,53 @@ void sub_00000001437EDAE0(void*, void*, void*);   // 0x00000001437EDAE0
 void sub_00000001437EDFC0(Object_1437EDFC0_1*, void*, unsigned int);   // 0x00000001437EDFC0
 
 // 0x00000001437EB430
-void sub_00000001437EB430(int nArg1, void* pArg2, void* pArg3, void* pArg4, unsigned int nArg5)
+void sub_00000001437EB430(int logOptions, void* logLineProc, void* logLineProcParam, void* pArg4, unsigned int stackFramesToSkip)
 {
-    sub_00000001437E84A0(pArg2, pArg3, (void*)"Stack Trace (Manual)");
-    Object_1437EB430 tLocal1;
-    sub_00000001437EDAE0(&tLocal1, &pArg2, &pArg3);
-    if (nArg1 & 0x2000000)
+    sub_00000001437E84A0(logLineProc, logLineProcParam, (void*)"Stack Trace (Manual)");
+    Object_1437EB430 logThread;
+    sub_00000001437EDAE0(&logThread, &logLineProc, &logLineProcParam);
+    if (logOptions & 0x2000000)
     {
-        Object_1437EB430_1 tLocal2;
-        tLocal2 = *(Object_1437EB430_1*)pArg4;
-        sub_00000001437EDFC0((Object_1437EDFC0_1*)(&tLocal1), &tLocal2, 0);
+        Object_1437EB430_1 contextCopy;
+        contextCopy = *(Object_1437EB430_1*)pArg4;
+        sub_00000001437EDFC0((Object_1437EDFC0_1*)(&logThread), &contextCopy, 0);
         return;
     }
-    int nLocal3 = GetCurrentThreadId();
-    unsigned int nLocal4 = 0;
-    int nLocal5 = 0;
-    int aLocal6[128];
-    sub_00000001437EA600((int*)aLocal6, 128, &nLocal4, &nLocal5);
-    ((void (*)(void*, void*, int, int))pArg2)(pArg3, (void*)"Showing %d/%d threads...", nLocal4, nLocal5);
-    unsigned int nLocal7 = 0;
-    for (; nLocal7 < nLocal4; ++nLocal7)
+    int currentThreadID = GetCurrentThreadId();
+    unsigned int threadIDCnt = 0;
+    int realThreadCnt = 0;
+    int threadIDs[128];
+    sub_00000001437EA600((int*)threadIDs, 128, &threadIDCnt, &realThreadCnt);
+    ((void (*)(void*, void*, int, int))logLineProc)(logLineProcParam, (void*)"Showing %d/%d threads...", threadIDCnt, realThreadCnt);
+    unsigned int threadIdx = 0;
+    for (; threadIdx < threadIDCnt; ++threadIdx)
     {
-        int nLocal8 = aLocal6[nLocal7];
-        void* pLocal9 = OpenThread(74, 0, nLocal8);
-        ((void (*)(void*, void*))pArg2)(pArg3, g_00000001482773B3);
-        ((void (*)(void*, void*, int))pArg2)(pArg3, nLocal8 == nLocal3 ? (void*)"--- Thread ID: %d [Current Thread] ---" : (void*)"--- Thread ID: %d ---", nLocal8);
-        if (!pLocal9 && nLocal4 == 1)
+        int threadID = threadIDs[threadIdx];
+        void* pLocal9 = OpenThread(74, 0, threadID);
+        ((void (*)(void*, void*))logLineProc)(logLineProcParam, g_00000001482773B3);
+        ((void (*)(void*, void*, int))logLineProc)(logLineProcParam, threadID == currentThreadID ? (void*)"--- Thread ID: %d [Current Thread] ---" : (void*)"--- Thread ID: %d ---", threadID);
+        if (!pLocal9 && threadIDCnt == 1)
         {
             pLocal9 = GetCurrentThread();
         }
-        Object_1437EB430_3 tLocal10 = {};
-        if (nLocal8 != nLocal3)
+        Object_1437EB430_3 threadContext = {};
+        if (threadID != currentThreadID)
         {
             SuspendThread(pLocal9);
-            tLocal10.n30 = 0x10000B;
-            int nLocal11 = GetThreadContext(pLocal9, &tLocal10);
+            threadContext.n30 = 0x10000B;
+            int retGetContext = GetThreadContext(pLocal9, &threadContext);
             ResumeThread(pLocal9);
-            if (!nLocal11)
+            if (!retGetContext)
             {
-                ((void (*)(void*, void*, int))pArg2)(pArg3, (void*)"**** Unable to retrieve thread context, error: %d", GetLastError());
+                ((void (*)(void*, void*, int))logLineProc)(logLineProcParam, (void*)"**** Unable to retrieve thread context, error: %d", GetLastError());
                 continue;
             }
         }
         else
         {
-            *(Object_1437EB430_1*)(&tLocal10) = *(Object_1437EB430_1*)pArg4;
+            *(Object_1437EB430_1*)(&threadContext) = *(Object_1437EB430_1*)pArg4;
         }
-        sub_00000001437EDFC0((Object_1437EDFC0_1*)(&tLocal1), &tLocal10, nLocal8 == nLocal3 ? nArg5 : 0);
+        sub_00000001437EDFC0((Object_1437EDFC0_1*)(&logThread), &threadContext, threadID == currentThreadID ? stackFramesToSkip : 0);
         CloseHandle(pLocal9);
     }
 }

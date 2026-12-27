@@ -18,37 +18,37 @@ extern "C" __declspec(dllimport) int GetCurrentProcessId();
 extern "C" __declspec(dllimport) int GetCurrentThreadId();
 
 // 0x00000001437EA600
-void sub_00000001437EA600(int* pArg1, int nArg2, unsigned int* pArg3, int* pArg4)
+void sub_00000001437EA600(int* threadIDs, int maxThreadIDs, unsigned int* threadIDCnt, int* realThreadCnt)
 {
-    *pArg3 = 0;
-    *pArg4 = 0;
-    void* pLocal1 = sub_0000000143A45001(4, 0);
-    if (pLocal1 != (void*)-1)
+    *threadIDCnt = 0;
+    *realThreadCnt = 0;
+    void* snapShot = sub_0000000143A45001(4, 0);
+    if (snapShot != (void*)-1)
     {
-        Object_1437EA600 tLocal2;
-        tLocal2.n00 = 28;
-        if (sub_0000000143A451E7(pLocal1, &tLocal2))
+        Object_1437EA600 te32;
+        te32.n00 = 28;
+        if (sub_0000000143A451E7(snapShot, &te32))
         {
-            int nLocal3 = GetCurrentProcessId();
-            while (sub_0000000143A451ED(pLocal1, &tLocal2))
+            int processID = GetCurrentProcessId();
+            while (sub_0000000143A451ED(snapShot, &te32))
             {
-                if (tLocal2.n08 != 0 && tLocal2.n0C == nLocal3)
+                if (te32.n08 != 0 && te32.n0C == processID)
                 {
-                    if (*pArg3 < nArg2)
+                    if (*threadIDCnt < maxThreadIDs)
                     {
-                        pArg1[(unsigned long long)*pArg3] = tLocal2.n08;
-                        ++*pArg3;
+                        threadIDs[(unsigned long long)*threadIDCnt] = te32.n08;
+                        ++*threadIDCnt;
                     }
-                    ++*pArg4;
+                    ++*realThreadCnt;
                 }
             }
         }
-        CloseHandle(pLocal1);
+        CloseHandle(snapShot);
     }
-    if (*pArg3 == 0)
+    if (*threadIDCnt == 0)
     {
-        pArg1[0] = GetCurrentThreadId();
-        *pArg3 = 1;
-        *pArg4 = 1;
+        threadIDs[0] = GetCurrentThreadId();
+        *threadIDCnt = 1;
+        *realThreadCnt = 1;
     }
 }

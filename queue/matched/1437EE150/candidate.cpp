@@ -21,13 +21,13 @@ struct Object_1437EE150_2
 
 
 // 0x00000001437EE150
-int sub_00000001437EE150(void* pArg1, void* pArg2, void* pArg3, void* pArg4, unsigned int nArg5, Object_1437EE150_2* pArg6)
+int sub_00000001437EE150(void* pArg1, void* pArg2, void* qwBaseAddress, void* lpBuffer, unsigned int nSize, Object_1437EE150_2* lpNumberOfBytesRead)
 {
-    Object_1437EE150_1 tLocal1;
-    if (!ReadProcessMemory(GetCurrentProcess(), pArg3, pArg4, &((Object_1437EE150*)((unsigned long long)nArg5))->n00, &tLocal1))
+    Object_1437EE150_1 bytesRead;
+    if (!ReadProcessMemory(GetCurrentProcess(), qwBaseAddress, lpBuffer, &((Object_1437EE150*)((unsigned long long)nSize))->n00, &bytesRead))
     {
         return 0;
     }
-    pArg6->n00 = tLocal1.n00;
+    lpNumberOfBytesRead->n00 = bytesRead.n00;
     return 1;
 }

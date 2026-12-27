@@ -43,7 +43,7 @@ struct Object_1437D6C40_6
 };
 
 void* sub_00000001403361E0(void*, void*);   // 0x00000001403361E0
-void* sub_0000000140339D20(void*, void*);   // 0x0000000140339D20
+void* Lock_143E5C680(void*, void*);   // 0x0000000140339D20
 void sub_000000014033A950(sub_000000014033A950_Object*);   // 0x000000014033A950
 void* sub_00000001414C0AC0(void*, int);   // 0x00000001414C0AC0
 void* sub_00000001436FFFC0(void*, int, int);   // 0x00000001436FFFC0
@@ -53,55 +53,56 @@ void* Get();   // 0x00000001437E1C10
 }
 void* sub_000000014536A1D0(int);   // 0x000000014536A1D0
 void sub_000000014536A230(int, void*);   // 0x000000014536A230
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001437D6C40
-void SErrClearFrameEx(int nArg1, void* pArg2)
+void SErrClearFrameEx(int textBlockNum, void* threadEntry)
 {
-    Object_1437D6C40* pLocal1 = (Object_1437D6C40*)SErrStatic::Get();
-    if (nArg1 < 0)
+    Object_1437D6C40* serrstatic = (Object_1437D6C40*)SErrStatic::Get();
+    if (textBlockNum < 0)
     {
-        void* pLocal2;
-        sub_0000000140339D20(&pLocal2, &pLocal1->n00);
-        int nLocal3 = -nArg1 - 1;
-        Object_1437D6C40_2* pLocal4 = (Object_1437D6C40_2*)(&pLocal1->a14[nLocal3]);
+        void* lock;
+        Lock_143E5C680(&lock, &serrstatic->n00);
+        int blockIdx = -textBlockNum - 1;
+        Object_1437D6C40_2* pLocal4 = (Object_1437D6C40_2*)(&serrstatic->a14[blockIdx]);
         pLocal4->n00 = 0;
         ((unsigned char*)pLocal4)[4] = 0;
-        sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal2));
+        sub_000000014033A950((sub_000000014033A950_Object*)(&lock));
         return;
     }
-    void* pLocal5 = sub_000000014536A1D0(pLocal1->n11020);
-    if (!pLocal5)
+    void* base = sub_000000014536A1D0(serrstatic->n11020);
+    if (!base)
     {
         void* pLocal6 = (void*)69644;
         int nLocal8;
         void* pLocal7 = &nLocal8;
-        pLocal5 = sub_00000001436FFFC0(pLocal6, ((Object_1437D6C40_3*)sub_00000001414C0AC0(pLocal7, 0))->n00, 0);
-        sub_00000001403361E0(pLocal5, pLocal6);
-        sub_000000014536A230(pLocal1->n11020, pLocal5);
-        if (!pArg2)
+        base = sub_00000001436FFFC0(pLocal6, ((Object_1437D6C40_3*)sub_00000001414C0AC0(pLocal7, 0))->n00, 0);
+        sub_00000001403361E0(base, pLocal6);
+        sub_000000014536A230(serrstatic->n11020, base);
+        if (!threadEntry)
         {
-            pArg2 = (void*)0xFFFFFFFFFFFFFFFFULL;
+            threadEntry = (void*)0xFFFFFFFFFFFFFFFFULL;
         }
     }
-    if (!pLocal5)
+    if (!base)
     {
         return;
     }
-    if (pArg2)
+    if (threadEntry)
     {
-        int nLocal9 = 0;
-        for (; (unsigned long long)(long long)nLocal9 < 3; ++nLocal9)
+        int i = 0;
+        for (; (unsigned long long)(long long)i < 3; ++i)
         {
-            Object_1437D6C40_5* pLocal10 = (Object_1437D6C40_5*)(&((Object_1437D6C40_4*)pLocal5)[nLocal9]);
+            Object_1437D6C40_5* pLocal10 = (Object_1437D6C40_5*)(&((Object_1437D6C40_4*)base)[i]);
             pLocal10->n00 = 0;
             ((unsigned char*)pLocal10)[4] = 0;
-            void* pLocal11 = &pLocal10->n04;
-            int nLocal12 = SStrPrintf((char*)pLocal11, 0x5000, "%08lx\n", pArg2);
-            pLocal10->n00 = nLocal12;
+            void* start = &pLocal10->n04;
+            int curlen = SStrPrintf((char*)start, 0x5000, "%08lx\n", threadEntry);
+            pLocal10->n00 = curlen;
         }
         return;
     }
-    Object_1437D6C40_6* pLocal13 = (Object_1437D6C40_6*)(&((Object_1437D6C40_4*)pLocal5)[nArg1]);
+    Object_1437D6C40_6* pLocal13 = (Object_1437D6C40_6*)(&((Object_1437D6C40_4*)base)[textBlockNum]);
     pLocal13->n00 = 9;
     ((unsigned char*)pLocal13)[13] = 0;
 }

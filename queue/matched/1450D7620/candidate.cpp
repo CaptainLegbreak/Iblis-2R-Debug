@@ -3,7 +3,7 @@
 
 
 // 0x00000001450D7620
-bool sub_00000001450D7620(void* pArg1, unsigned long long nArg2)
+bool sub_00000001450D7620(void* pArg1, unsigned long long pos)
 {
-    return (((int*)pArg1)[(nArg2 / 32)] & 1 << (nArg2 % 32)) != 0;
+    return (((int*)pArg1)[(pos / 32)] & 1 << (pos % 32)) != 0;
 }

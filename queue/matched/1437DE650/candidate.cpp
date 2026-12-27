@@ -16,42 +16,42 @@ struct Object_1437DE650
 extern char g_0000000148276DA0[];   // 0x0000000148276DA0
 
 // 0x00000001437DE650
-unsigned long long sub_00000001437DE650(unsigned long long string, int nArg2, void* pArg3)
+unsigned long long sub_00000001437DE650(unsigned long long string, int flags, void* seed)
 {
 #line 913 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\src\\SStr.cpp"
     D2_ASSERT_TEXT(string, "string");
-    unsigned long long nLocal1 = pArg3 ? (unsigned long long)pArg3 : 0x7FED7FED7FED7FEDLL;
-    unsigned long long nLocal2 = 0xEEEEEEEEEEEEEEEEULL;
-    unsigned int nLocal4;
-    if (nArg2 & 1)
+    unsigned long long result = seed ? (unsigned long long)seed : 0x7FED7FED7FED7FEDLL;
+    unsigned long long adjust = 0xEEEEEEEEEEEEEEEEULL;
+    unsigned int ch;
+    if (flags & 1)
     {
         unsigned int nLocal3;
-        while ((nLocal3 = ((Object_1437DE650*)string)->n00, ++string, nLocal4 = nLocal3, nLocal4))
+        while ((nLocal3 = ((Object_1437DE650*)string)->n00, ++string, ch = nLocal3, ch))
         {
-            nLocal1 = nLocal1 + nLocal2 ^ ((long long*)g_0000000148276DA0)[nLocal4 >> 4] + ((long long*)g_0000000148276DA0)[nLocal4 & 15];
-            nLocal2 += (unsigned long long)nLocal4 + nLocal1 + (nLocal2 << 5) + 3;
+            result = result + adjust ^ ((long long*)g_0000000148276DA0)[ch >> 4] + ((long long*)g_0000000148276DA0)[ch & 15];
+            adjust += (unsigned long long)ch + result + (adjust << 5) + 3;
         }
     }
     else
     {
         unsigned int nLocal5;
-        while ((nLocal5 = ((Object_1437DE650*)string)->n00, ++string, nLocal4 = nLocal5, nLocal4))
+        while ((nLocal5 = ((Object_1437DE650*)string)->n00, ++string, ch = nLocal5, ch))
         {
-            if (nLocal4 >= 97 && nLocal4 <= 122)
+            if (ch >= 97 && ch <= 122)
             {
-                nLocal4 -= 32;
+                ch -= 32;
             }
-            if (nLocal4 == 47)
+            if (ch == 47)
             {
-                nLocal4 = 92;
+                ch = 92;
             }
-            nLocal1 = nLocal1 + nLocal2 ^ ((long long*)g_0000000148276DA0)[nLocal4 >> 4] + ((long long*)g_0000000148276DA0)[nLocal4 & 15];
-            nLocal2 += (unsigned long long)nLocal4 + nLocal1 + (nLocal2 << 5) + 3;
+            result = result + adjust ^ ((long long*)g_0000000148276DA0)[ch >> 4] + ((long long*)g_0000000148276DA0)[ch & 15];
+            adjust += (unsigned long long)ch + result + (adjust << 5) + 3;
         }
     }
-    if (!nLocal1)
+    if (!result)
     {
-        ++nLocal1;
+        ++result;
     }
-    return nLocal1;
+    return result;
 }

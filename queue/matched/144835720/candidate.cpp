@@ -8,13 +8,13 @@ void* sub_0000000144838160(void*);   // 0x0000000144838160
 void* sub_0000000144838190(void*);   // 0x0000000144838190
 
 // 0x0000000144835720
-void* sub_0000000144835720(void** pArg1, void* pArg2, void* pArg3, void* pArg4)
+void* sub_0000000144835720(void** pArg1, void* first, void* last, void* result)
 {
-    for (; sub_00000001448380A0(&pArg2, &pArg3); sub_0000000144838190(&pArg4), sub_0000000144838160(&pArg2))
+    for (; sub_00000001448380A0(&first, &last); sub_0000000144838190(&result), sub_0000000144838160(&first))
     {
-        void* pLocal1 = sub_00000001448380F0(&pArg2);
-        sub_0000000144837FF0(sub_0000000144838110(&pArg4), pLocal1);
+        void* pLocal1 = sub_00000001448380F0(&first);
+        sub_0000000144837FF0(sub_0000000144838110(&result), pLocal1);
     }
-    *pArg1 = pArg4;
+    *pArg1 = result;
     return pArg1;
 }

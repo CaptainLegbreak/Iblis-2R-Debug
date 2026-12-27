@@ -25,16 +25,16 @@ extern "C" __declspec(dllimport) void* GetProcessHeap();
 extern "C" __declspec(dllimport) void* HeapAlloc(void*, int, int);
 
 // 0x00000001437D9550
-void sub_00000001437D9550(unsigned short nArg1)
+void sub_00000001437D9550(unsigned short facility)
 {
-    Object_1437D9550** pLocal1 = (Object_1437D9550**)(&((Object_1437D9550_1*)SErrStatic::Get())->n08);
-    while (*pLocal1)
+    Object_1437D9550** nextptr = (Object_1437D9550**)(&((Object_1437D9550_1*)SErrStatic::Get())->n08);
+    while (*nextptr)
     {
-        pLocal1 = (Object_1437D9550**)(&(*pLocal1)->p10);
+        nextptr = (Object_1437D9550**)(&(*nextptr)->p10);
     }
-    *pLocal1 = (Object_1437D9550*)HeapAlloc(GetProcessHeap(), 4, 24);
-    (*pLocal1)->n00 = nArg1;
+    *nextptr = (Object_1437D9550*)HeapAlloc(GetProcessHeap(), 4, 24);
+    (*nextptr)->n00 = facility;
     void* pLocal2 = sub_00000001437D9430();
-    (*pLocal1)->p08 = pLocal2;
-    (*pLocal1)->p10 = nullptr;
+    (*nextptr)->p08 = pLocal2;
+    (*nextptr)->p10 = nullptr;
 }

@@ -33,7 +33,7 @@ struct Object_1437E7DB0
 };
 
 extern char g_000000014B09E350[];   // 0x000000014B09E350
-void* sub_0000000140339D20(void*, void*);   // 0x0000000140339D20
+void* Lock_143E5C680(void*, void*);   // 0x0000000140339D20
 void sub_000000014033A950(sub_000000014033A950_Object*);   // 0x000000014033A950
 void* sub_00000001437ED930(void*, void*);   // 0x00000001437ED930
 void* sub_00000001437EDB30(void*, void*, void*);   // 0x00000001437EDB30
@@ -46,142 +46,142 @@ extern "C" __declspec(dllimport) void* LoadLibraryW(void*);
 // 0x00000001437E7DB0
 int sub_00000001437E7DB0(Object_1437E7DB0* pArg1)
 {
-    void* pLocal1 = nullptr;
+    void* inst = nullptr;
     ++pArg1->n08;
     if (pArg1->p00)
         return 1;
-    void* pLocal2;
-    sub_0000000140339D20(&pLocal2, g_000000014B09E350);
-    pLocal1 = GetModuleHandleW((void*)L"dbghelp.dll");
-    bool bLocal3 = false;
-    if (!pLocal1)
+    void* crawlGuard;
+    Lock_143E5C680(&crawlGuard, g_000000014B09E350);
+    inst = GetModuleHandleW((void*)L"dbghelp.dll");
+    bool loadedDbgHelpDLL = false;
+    if (!inst)
     {
-        pLocal1 = LoadLibraryW((void*)L"dbghelp.dll");
-        bLocal3 = pLocal1 != nullptr;
+        inst = LoadLibraryW((void*)L"dbghelp.dll");
+        loadedDbgHelpDLL = inst != nullptr;
     }
     Object_1437E7DB0_1 tLocal4;
-    Object_1437E7DB0_2 tLocal5;
-    sub_00000001437ED930(&tLocal5, sub_00000001437EDB30(&tLocal4, &bLocal3, &pLocal1));
-    if (!pLocal1)
+    Object_1437E7DB0_2 onError;
+    sub_00000001437ED930(&onError, sub_00000001437EDB30(&tLocal4, &loadedDbgHelpDLL, &inst));
+    if (!inst)
     {
         int nLocal6 = 0;
-        sub_00000001437EDD40(&tLocal5);
-        sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal2));
+        sub_00000001437EDD40(&onError);
+        sub_000000014033A950((sub_000000014033A950_Object*)(&crawlGuard));
         return nLocal6;
     }
-    void* pLocal7 = GetProcAddress(pLocal1, (void*)"StackWalk64");
+    void* pLocal7 = GetProcAddress(inst, (void*)"StackWalk64");
     pArg1->p10 = pLocal7;
     if (!pLocal7)
     {
         int nLocal8 = 0;
-        sub_00000001437EDD40(&tLocal5);
-        sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal2));
+        sub_00000001437EDD40(&onError);
+        sub_000000014033A950((sub_000000014033A950_Object*)(&crawlGuard));
         return nLocal8;
     }
-    void* pLocal9 = GetProcAddress(pLocal1, (void*)"SymFunctionTableAccess64");
+    void* pLocal9 = GetProcAddress(inst, (void*)"SymFunctionTableAccess64");
     pArg1->p18 = pLocal9;
     if (!pLocal9)
     {
         int nLocal10 = 0;
-        sub_00000001437EDD40(&tLocal5);
-        sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal2));
+        sub_00000001437EDD40(&onError);
+        sub_000000014033A950((sub_000000014033A950_Object*)(&crawlGuard));
         return nLocal10;
     }
-    void* pLocal11 = GetProcAddress(pLocal1, (void*)"SymGetLineFromAddrW64");
+    void* pLocal11 = GetProcAddress(inst, (void*)"SymGetLineFromAddrW64");
     pArg1->p20 = pLocal11;
     if (!pLocal11)
     {
         int nLocal12 = 0;
-        sub_00000001437EDD40(&tLocal5);
-        sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal2));
+        sub_00000001437EDD40(&onError);
+        sub_000000014033A950((sub_000000014033A950_Object*)(&crawlGuard));
         return nLocal12;
     }
-    void* pLocal13 = GetProcAddress(pLocal1, (void*)"SymGetModuleBase64");
+    void* pLocal13 = GetProcAddress(inst, (void*)"SymGetModuleBase64");
     pArg1->p28 = pLocal13;
     if (!pLocal13)
     {
         int nLocal14 = 0;
-        sub_00000001437EDD40(&tLocal5);
-        sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal2));
+        sub_00000001437EDD40(&onError);
+        sub_000000014033A950((sub_000000014033A950_Object*)(&crawlGuard));
         return nLocal14;
     }
-    void* pLocal15 = GetProcAddress(pLocal1, (void*)"SymGetModuleInfoW64");
+    void* pLocal15 = GetProcAddress(inst, (void*)"SymGetModuleInfoW64");
     pArg1->p30 = pLocal15;
     if (!pLocal15)
     {
         int nLocal16 = 0;
-        sub_00000001437EDD40(&tLocal5);
-        sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal2));
+        sub_00000001437EDD40(&onError);
+        sub_000000014033A950((sub_000000014033A950_Object*)(&crawlGuard));
         return nLocal16;
     }
-    void* pLocal17 = GetProcAddress(pLocal1, (void*)"SymGetOptions");
+    void* pLocal17 = GetProcAddress(inst, (void*)"SymGetOptions");
     pArg1->p38 = pLocal17;
     if (!pLocal17)
     {
         int nLocal18 = 0;
-        sub_00000001437EDD40(&tLocal5);
-        sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal2));
+        sub_00000001437EDD40(&onError);
+        sub_000000014033A950((sub_000000014033A950_Object*)(&crawlGuard));
         return nLocal18;
     }
-    void* pLocal19 = GetProcAddress(pLocal1, (void*)"SymGetSymFromAddr64");
+    void* pLocal19 = GetProcAddress(inst, (void*)"SymGetSymFromAddr64");
     pArg1->p40 = pLocal19;
     if (!pLocal19)
     {
         int nLocal20 = 0;
-        sub_00000001437EDD40(&tLocal5);
-        sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal2));
+        sub_00000001437EDD40(&onError);
+        sub_000000014033A950((sub_000000014033A950_Object*)(&crawlGuard));
         return nLocal20;
     }
-    void* pLocal21 = GetProcAddress(pLocal1, (void*)"SymInitializeW");
+    void* pLocal21 = GetProcAddress(inst, (void*)"SymInitializeW");
     pArg1->p48 = pLocal21;
     if (!pLocal21)
     {
         int nLocal22 = 0;
-        sub_00000001437EDD40(&tLocal5);
-        sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal2));
+        sub_00000001437EDD40(&onError);
+        sub_000000014033A950((sub_000000014033A950_Object*)(&crawlGuard));
         return nLocal22;
     }
-    void* pLocal23 = GetProcAddress(pLocal1, (void*)"SymCleanup");
+    void* pLocal23 = GetProcAddress(inst, (void*)"SymCleanup");
     pArg1->p50 = pLocal23;
     if (!pLocal23)
     {
         int nLocal24 = 0;
-        sub_00000001437EDD40(&tLocal5);
-        sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal2));
+        sub_00000001437EDD40(&onError);
+        sub_000000014033A950((sub_000000014033A950_Object*)(&crawlGuard));
         return nLocal24;
     }
-    void* pLocal25 = GetProcAddress(pLocal1, (void*)"SymSetOptions");
+    void* pLocal25 = GetProcAddress(inst, (void*)"SymSetOptions");
     pArg1->p58 = pLocal25;
     if (!pLocal25)
     {
         int nLocal26 = 0;
-        sub_00000001437EDD40(&tLocal5);
-        sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal2));
+        sub_00000001437EDD40(&onError);
+        sub_000000014033A950((sub_000000014033A950_Object*)(&crawlGuard));
         return nLocal26;
     }
-    void* pLocal27 = GetProcAddress(pLocal1, (void*)"SymEnumerateModulesW64");
+    void* pLocal27 = GetProcAddress(inst, (void*)"SymEnumerateModulesW64");
     pArg1->p60 = pLocal27;
     if (!pLocal27)
     {
         int nLocal28 = 0;
-        sub_00000001437EDD40(&tLocal5);
-        sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal2));
+        sub_00000001437EDD40(&onError);
+        sub_000000014033A950((sub_000000014033A950_Object*)(&crawlGuard));
         return nLocal28;
     }
-    void* pLocal29 = GetProcAddress(pLocal1, (void*)"SymEnumerateSymbolsW64");
+    void* pLocal29 = GetProcAddress(inst, (void*)"SymEnumerateSymbolsW64");
     pArg1->p68 = pLocal29;
     if (!pLocal29)
     {
         int nLocal30 = 0;
-        sub_00000001437EDD40(&tLocal5);
-        sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal2));
+        sub_00000001437EDD40(&onError);
+        sub_000000014033A950((sub_000000014033A950_Object*)(&crawlGuard));
         return nLocal30;
     }
-    pArg1->p70 = GetProcAddress(pLocal1, (void*)"MiniDumpWriteDump");
-    pArg1->p00 = pLocal1;
-    sub_00000001437EE200(&tLocal5);
+    pArg1->p70 = GetProcAddress(inst, (void*)"MiniDumpWriteDump");
+    pArg1->p00 = inst;
+    sub_00000001437EE200(&onError);
     int nLocal31 = 1;
-    sub_00000001437EDD40(&tLocal5);
-    sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal2));
+    sub_00000001437EDD40(&onError);
+    sub_000000014033A950((sub_000000014033A950_Object*)(&crawlGuard));
     return nLocal31;
 }

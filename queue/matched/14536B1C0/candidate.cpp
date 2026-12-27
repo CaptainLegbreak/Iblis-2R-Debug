@@ -3,9 +3,9 @@
 extern void* g_0000000149406C50[];   // 0x0000000149406C50
 
 // 0x000000014536B1C0
-void* sub_000000014536B1C0(unsigned int nArg1)
+void* sub_000000014536B1C0(unsigned int platform)
 {
-    if (nArg1 < 13)
-        return g_0000000149406C50[(unsigned long long)nArg1];
+    if (platform < 13)
+        return g_0000000149406C50[(unsigned long long)platform];
     return (void*)"Unknown";
 }

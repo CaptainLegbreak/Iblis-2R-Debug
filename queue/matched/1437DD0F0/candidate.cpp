@@ -21,7 +21,7 @@ struct Object_1437DD0F0_1
 
 
 // 0x00000001437DD0F0
-void sub_00000001437DD0F0(void* dest, unsigned long long destLen, void* data, unsigned long long dataLen, unsigned char nArg5)
+void sub_00000001437DD0F0(void* dest, unsigned long long destLen, void* data, unsigned long long dataLen, unsigned char spaces)
 {
 #line 759 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\src\\SStr.cpp"
     D2_ASSERT_TEXT(dest, "dest");
@@ -33,21 +33,21 @@ void sub_00000001437DD0F0(void* dest, unsigned long long destLen, void* data, un
     D2_ASSERT_TEXT(dataLen, "dataLen");
     if (dest && destLen && data && dataLen)
     {
-        unsigned long long nLocal1 = 0;
-        unsigned long long nLocal2 = 0;
-        unsigned long long nLocal3 = (long long)(nArg5 ? 3 : 2);
-        for (; nLocal1 < dataLen && (char*)(void*)nLocal2 + nLocal3 + -1 < (void*)destLen; ++nLocal1, nLocal2 += nLocal3)
+        unsigned long long idxData = 0;
+        unsigned long long idxDest = 0;
+        unsigned long long destStep = (long long)(spaces ? 3 : 2);
+        for (; idxData < dataLen && (char*)(void*)idxDest + destStep + -1 < (void*)destLen; ++idxData, idxDest += destStep)
         {
-            ((Object_1437DD0F0*)((char*)dest + nLocal2))->n00 = ((unsigned char*)((void*)"0123456789abcdef"))[((Object_1437DD0F0_1*)((char*)data + nLocal1))->n00 >> 4];
-            ((Object_1437DD0F0*)((char*)dest + nLocal2))->n01 = ((unsigned char*)((void*)"0123456789abcdef"))[((Object_1437DD0F0_1*)((char*)data + nLocal1))->n00 & 15];
-            if (nArg5)
+            ((Object_1437DD0F0*)((char*)dest + idxDest))->n00 = ((unsigned char*)((void*)"0123456789abcdef"))[((Object_1437DD0F0_1*)((char*)data + idxData))->n00 >> 4];
+            ((Object_1437DD0F0*)((char*)dest + idxDest))->n01 = ((unsigned char*)((void*)"0123456789abcdef"))[((Object_1437DD0F0_1*)((char*)data + idxData))->n00 & 15];
+            if (spaces)
             {
-                ((Object_1437DD0F0*)((char*)dest + nLocal2))->n02 = 32;
+                ((Object_1437DD0F0*)((char*)dest + idxDest))->n02 = 32;
             }
         }
-        if (nLocal2 < destLen)
+        if (idxDest < destLen)
         {
-            ((Object_1437DD0F0*)((char*)dest + nLocal2))->n00 = 0;
+            ((Object_1437DD0F0*)((char*)dest + idxDest))->n00 = 0;
             return;
         }
         *(unsigned char*)((char*)((char*)dest + destLen) + -1) = 0;

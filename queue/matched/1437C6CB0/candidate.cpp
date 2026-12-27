@@ -61,6 +61,7 @@ void* sub_0000000143532A80(long long*);   // 0x0000000143532A80
 void* sub_0000000143533210(Object_143533210*);   // 0x0000000143533210
 bool sub_0000000143533330(long long*);   // 0x0000000143533330
 void* sub_00000001435471D0(void*);   // 0x00000001435471D0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001435488D0(Object_143533210*, unsigned int);   // 0x00000001435488D0
 void sub_0000000143548980(Object_143548980*, unsigned int);   // 0x0000000143548980
 int sub_00000001437C7400(void*);   // 0x00000001437C7400
@@ -80,12 +81,12 @@ void sub_00000001437C6CB0(Object_1437C6CB0_1* pArg1, unsigned int nArg2)
     if (nArg2 <= 23)
     {
         Object_1437C6CB0* pLocal1 = (Object_1437C6CB0*)sub_0000000143533210((Object_143533210*)pArg1);
-        unsigned int nLocal2 = pLocal1->n08;
-        void* pLocal3 = pLocal1->p00;
-        memcpy(&pArg1->n08, pLocal3, (unsigned long long)nLocal2);
+        unsigned int size = pLocal1->n08;
+        void* data = pLocal1->p00;
+        memcpy(&pArg1->n08, data, (unsigned long long)size);
         void* pLocal4 = sub_0000000143532A80((long long*)pArg1);
-        ((Interface_1437C6CB0*)pLocal4)->vf4(pLocal3);
-        sub_0000000143548980((Object_143548980*)pArg1, nLocal2);
+        ((Interface_1437C6CB0*)pLocal4)->vf4(data);
+        sub_0000000143548980((Object_143548980*)pArg1, size);
         return;
     }
     if (nArg2 < ((Object_1437C6CB0_2*)sub_0000000143533210((Object_143533210*)pArg1))->n0C)

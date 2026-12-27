@@ -2,20 +2,21 @@
 
 unsigned short sub_0000000145366510();   // 0x0000000145366510
 unsigned short sub_0000000145366830(void*);   // 0x0000000145366830
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned short sub_0000000145366F70(unsigned short);   // 0x0000000145366F70
 
 // 0x00000001453671D0
-void* sub_00000001453671D0(void* pArg1, unsigned short* pArg2, long long nArg3)
+void* sub_00000001453671D0(void* pArg1, unsigned short* s, long long n)
 {
-    unsigned short* pLocal1 = pArg2;
-    unsigned short* pLocal2 = &pArg2[nArg3];
-    while (pArg2 < pLocal2)
+    unsigned short* begin = s;
+    unsigned short* end = &s[n];
+    while (s < end)
     {
-        unsigned short nLocal3 = sub_0000000145366830(pArg1);
-        if (nLocal3 == sub_0000000145366510())
+        unsigned short c = sub_0000000145366830(pArg1);
+        if (c == sub_0000000145366510())
             break;
-        *pArg2 = sub_0000000145366F70(nLocal3);
-        ++pArg2;
+        *s = sub_0000000145366F70(c);
+        ++s;
     }
-    return (void*)(pArg2 - pLocal1);
+    return (void*)(s - begin);
 }

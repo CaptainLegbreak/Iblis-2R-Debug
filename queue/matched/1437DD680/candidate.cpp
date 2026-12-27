@@ -29,15 +29,15 @@ float sub_00000001437DD680(unsigned long long string)
 #line 653 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\src\\SStr.cpp"
     D2_ASSERT_TEXT(string, "string");
     sub_00000001437DEB60();
-    int nLocal1 = ((Object_1437DD680*)string)->n00 == 45;
-    if (nLocal1)
+    int negative = ((Object_1437DD680*)string)->n00 == 45;
+    if (negative)
     {
         ++string;
     }
-    double fLocal2 = 0.0f;
-    void* pLocal3 = (void*)string;
-    unsigned int nLocal4 = ((Object_1437DD680*)string)->n00 - 48;
-    if (nLocal4 < 10)
+    double result = 0.0f;
+    void* last = (void*)string;
+    unsigned int whole = ((Object_1437DD680*)string)->n00 - 48;
+    if (whole < 10)
     {
         ++string;
         for (;;)
@@ -46,12 +46,12 @@ float sub_00000001437DD680(unsigned long long string)
             if (nLocal5 < 10)
             {
                 ++string;
-                nLocal4 = nLocal4 * 10 + nLocal5;
-                if (nLocal4 >= 0x19999999)
+                whole = whole * 10 + nLocal5;
+                if (whole >= 0x19999999)
                 {
-                    fLocal2 = fLocal2 * sub_00000001437E1190(10.0, (int)(string - (long long)pLocal3)) + (double)nLocal4;
-                    nLocal4 = 0;
-                    pLocal3 = (void*)string;
+                    result = result * sub_00000001437E1190(10.0, (int)(string - (long long)last)) + (double)whole;
+                    whole = 0;
+                    last = (void*)string;
                 }
             }
             else
@@ -62,34 +62,34 @@ float sub_00000001437DD680(unsigned long long string)
     }
     else
     {
-        nLocal4 = 0;
+        whole = 0;
     }
-    if (fLocal2 != 0.0)
+    if (result != 0.0)
     {
-        fLocal2 = fLocal2 * sub_00000001437E1190(10.0, (int)(string - (long long)pLocal3)) + (double)nLocal4;
+        result = result * sub_00000001437E1190(10.0, (int)(string - (long long)last)) + (double)whole;
     }
     else
     {
-        fLocal2 = (double)nLocal4;
+        result = (double)whole;
     }
     if (((Object_1437DD680*)string)->n00 == 46)
     {
         ++string;
-        int nLocal6 = 0;
-        for (; ; ++nLocal6)
+        int level = 0;
+        for (; ; ++level)
         {
             unsigned int nLocal7 = ((Object_1437DD680*)string)->n00 - 48;
             if (nLocal7 < 10)
             {
                 ++string;
-                if (nLocal6 >= 20)
+                if (level >= 20)
                 {
                     double fLocal8 = (double)nLocal7;
-                    fLocal2 += fLocal8 * sub_00000001437E1190(10.0, -1 - nLocal6);
+                    result += fLocal8 * sub_00000001437E1190(10.0, -1 - level);
                 }
                 else
                 {
-                    fLocal2 += ((double*)((Object_1437DD680_1*)g_000000014B089520 + nLocal6))[nLocal7];
+                    result += ((double*)((Object_1437DD680_1*)g_000000014B089520 + level))[nLocal7];
                 }
             }
             else
@@ -105,7 +105,7 @@ float sub_00000001437DD680(unsigned long long string)
         {
             ++string;
         }
-        fLocal2 *= sub_00000001437E1190(10.0, sub_00000001437DD9C0((char*)string));
+        result *= sub_00000001437E1190(10.0, sub_00000001437DD9C0((char*)string));
     }
-    return nLocal1 ? (float)(-fLocal2) : (float)fLocal2;
+    return negative ? (float)(-result) : (float)result;
 }

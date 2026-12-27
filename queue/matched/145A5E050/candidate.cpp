@@ -37,15 +37,15 @@ struct Interface_145A5E050
 };
 
 extern "C" int fflush(void*);
-int sub_0000000143AE93C0(void*, int, int);   // 0x0000000143AE93C0
+int fseek(void*, int, int);   // 0x0000000143AE93C0
 unsigned short sub_0000000145366510();   // 0x0000000145366510
 void sub_0000000145A5DEF0(void*, void*, void*, void*);   // 0x0000000145A5DEF0
 
 // 0x0000000145A5E050
 int sub_0000000145A5E050(Object_145A5E050* pArg1)
 {
-    void* pLocal1 = (void*)((long long)((char*)pArg1->p28 - (char*)pArg1->p20) >> 1);
-    if (pLocal1)
+    void* n = (void*)((long long)((char*)pArg1->p28 - (char*)pArg1->p20) >> 1);
+    if (n)
     {
         if (((Interface_145A5E050*)pArg1)->vf11(sub_0000000145366510()) == sub_0000000145366510())
         {
@@ -60,10 +60,10 @@ int sub_0000000145A5E050(Object_145A5E050* pArg1)
     {
         sub_0000000145A5DEF0(pArg1, pArg1->p48, pArg1->p60, pArg1->p68);
     }
-    pLocal1 = (void*)((long long)((char*)pArg1->p18 - (char*)pArg1->p10) >> 1);
-    if (pLocal1)
+    n = (void*)((long long)((char*)pArg1->p18 - (char*)pArg1->p10) >> 1);
+    if (n)
     {
-        if (sub_0000000143AE93C0(pArg1->p38, (int)(-(long long)pLocal1), 1))
+        if (fseek(pArg1->p38, (int)(-(long long)n), 1))
         {
             return -1;
         }

@@ -48,42 +48,42 @@ extern "C" __declspec(dllimport) void* VirtualQuery(void*, void*, int);
 extern "C" __declspec(dllimport) void WideCharToMultiByte(int, int, void*, int, void*, int, void*, void*);
 
 // 0x00000001437E99C0
-void sub_00000001437E99C0(long long nArg1, void* pArg2, int nArg3, int* pArg4, int* pArg5)
+void sub_00000001437E99C0(long long addr, void* moduleName, int moduleNameSize, int* section, int* offset)
 {
-    SStrCopySafe(pArg2, (void*)"<unknown>", (void*)(unsigned long long)(unsigned int)nArg3);
-    *pArg5 = 0;
-    *pArg4 = 0;
-    Object_1437E99C0 tLocal1;
-    void* pLocal2 = VirtualQuery((void*)nArg1, &tLocal1, 48);
-    if (!pLocal2)
+    SStrCopySafe(moduleName, (void*)"<unknown>", (void*)(unsigned long long)(unsigned int)moduleNameSize);
+    *offset = 0;
+    *section = 0;
+    Object_1437E99C0 memInfo;
+    void* numBytesCopied = VirtualQuery((void*)addr, &memInfo, 48);
+    if (!numBytesCopied)
         return;
-    Object_1437E99C0_1* pLocal3 = tLocal1.p08;
-    if (!pLocal3)
-        pLocal3 = (Object_1437E99C0_1*)GetModuleHandleW(0);
-    Object_1437E99C0_2 tLocal4;
-    if (!GetModuleFileNameW(pLocal3, &tLocal4, 260))
+    Object_1437E99C0_1* module = memInfo.p08;
+    if (!module)
+        module = (Object_1437E99C0_1*)GetModuleHandleW(0);
+    Object_1437E99C0_2 wname;
+    if (!GetModuleFileNameW(module, &wname, 260))
         return;
-    if (!pLocal3)
+    if (!module)
         return;
-    Object_1437E99C0_1* pLocal5 = pLocal3;
-    if (pLocal5->n00 != 0x5A4D)
+    Object_1437E99C0_1* dosHdr = module;
+    if (dosHdr->n00 != 0x5A4D)
         return;
-    if (pLocal5->n3C == 0)
+    if (dosHdr->n3C == 0)
         return;
-    Object_1437E99C0_3* pLocal6 = (Object_1437E99C0_3*)((long long)pLocal3 + (long long)pLocal5->n3C);
-    if (pLocal6->n00 != 0x4550)
+    Object_1437E99C0_3* ntHdr = (Object_1437E99C0_3*)((long long)module + (long long)dosHdr->n3C);
+    if (ntHdr->n00 != 0x4550)
         return;
-    Object_1437E99C0_4* pLocal7 = (Object_1437E99C0_4*)(&pLocal6->an18[(unsigned long long)(unsigned int)pLocal6->n14]);
-    unsigned int nLocal8 = (unsigned int)(nArg1 - (long long)pLocal3);
-    for (unsigned int nLocal9 = 0; nLocal9 < pLocal6->n06; ++nLocal9, ++pLocal7)
+    Object_1437E99C0_4* imageSection = (Object_1437E99C0_4*)(&ntHdr->an18[(unsigned long long)(unsigned int)ntHdr->n14]);
+    unsigned int rva = (unsigned int)(addr - (long long)module);
+    for (unsigned int i = 0; i < ntHdr->n06; ++i, ++imageSection)
     {
-        unsigned int nLocal10 = pLocal7->n0C;
-        unsigned int nLocal11 = nLocal10 + (pLocal7->n10 > pLocal7->n08 ? pLocal7->n10 : pLocal7->n08);
-        if (nLocal8 >= nLocal10 && nLocal8 <= nLocal11)
+        unsigned int sectionStart = imageSection->n0C;
+        unsigned int sectionEnd = sectionStart + (imageSection->n10 > imageSection->n08 ? imageSection->n10 : imageSection->n08);
+        if (rva >= sectionStart && rva <= sectionEnd)
         {
-            *pArg4 = nLocal9 + 1;
-            *pArg5 = nLocal8 - nLocal10;
-            WideCharToMultiByte(0xFDE9, 0, &tLocal4, -1, pArg2, nArg3, nullptr, nullptr);
+            *section = i + 1;
+            *offset = rva - sectionStart;
+            WideCharToMultiByte(0xFDE9, 0, &wname, -1, moduleName, moduleNameSize, nullptr, nullptr);
             break;
         }
     }

@@ -15,7 +15,7 @@ struct Object_1437D7070
     unsigned char nF020;                    // 0xF020
 };
 
-void* sub_0000000140339D20(void*, void*);   // 0x0000000140339D20
+void* Lock_143E5C680(void*, void*);   // 0x0000000140339D20
 void sub_000000014033A950(sub_000000014033A950_Object*);   // 0x000000014033A950
 class SErrStatic
 {
@@ -24,18 +24,18 @@ public:
 };
 
 // 0x00000001437D7070
-void sub_00000001437D7070(int nArg1)
+void sub_00000001437D7070(int lineNum)
 {
-    if (nArg1 < 0 || (unsigned long long)(long long)nArg1 >= 32)
+    if (lineNum < 0 || (unsigned long long)(long long)lineNum >= 32)
         return;
-    Object_1437D7070* pLocal1 = (Object_1437D7070*)SErrStatic::Get();
-    Object_1437D7070_1* pLocal2 = (Object_1437D7070_1*)(&pLocal1->nF020);
-    if (!pLocal2)
+    Object_1437D7070* serrstatic = (Object_1437D7070*)SErrStatic::Get();
+    Object_1437D7070_1* base = (Object_1437D7070_1*)(&serrstatic->nF020);
+    if (!base)
         return;
-    void* pLocal3;
-    sub_0000000140339D20(&pLocal3, &pLocal1->n00);
-    Object_1437D7070_1* pLocal4 = &pLocal2[nArg1];
-    if (pLocal4)
-        pLocal4->n00 = 0;
-    sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal3));
+    void* lock;
+    Lock_143E5C680(&lock, &serrstatic->n00);
+    Object_1437D7070_1* linebase = &base[lineNum];
+    if (linebase)
+        linebase->n00 = 0;
+    sub_000000014033A950((sub_000000014033A950_Object*)(&lock));
 }

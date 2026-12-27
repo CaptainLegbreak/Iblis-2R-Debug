@@ -9,17 +9,17 @@ struct Object_144BB5830
 };
 
 // 0x0000000144BB5830
-void* sub_0000000144BB5830(void* pArg1, void* pArg2)
+void* sub_0000000144BB5830(void* value, void* target)
 {
-    unsigned int nLocal1 = (int)pArg1;
-    unsigned int nLocal2 = (unsigned int)((unsigned long long)(long long)pArg1 >> 32);
-    ((Object_144BB5830*)pArg2)->an00[0] = (unsigned char)nLocal1;
-    ((Object_144BB5830*)pArg2)->an00[1] = (unsigned char)(nLocal1 >> 8);
-    ((Object_144BB5830*)pArg2)->an00[2] = (unsigned char)(nLocal1 >> 16);
-    ((Object_144BB5830*)pArg2)->an00[3] = (unsigned char)(nLocal1 >> 24);
-    ((Object_144BB5830*)pArg2)->an00[4] = (unsigned char)nLocal2;
-    ((Object_144BB5830*)pArg2)->an00[5] = (unsigned char)(nLocal2 >> 8);
-    ((Object_144BB5830*)pArg2)->an00[6] = (unsigned char)(nLocal2 >> 16);
-    ((Object_144BB5830*)pArg2)->an00[7] = (unsigned char)(nLocal2 >> 24);
-    return &((Object_144BB5830*)pArg2)->n08;
+    unsigned int part0 = (int)value;
+    unsigned int part1 = (unsigned int)((unsigned long long)(long long)value >> 32);
+    ((Object_144BB5830*)target)->an00[0] = (unsigned char)part0;
+    ((Object_144BB5830*)target)->an00[1] = (unsigned char)(part0 >> 8);
+    ((Object_144BB5830*)target)->an00[2] = (unsigned char)(part0 >> 16);
+    ((Object_144BB5830*)target)->an00[3] = (unsigned char)(part0 >> 24);
+    ((Object_144BB5830*)target)->an00[4] = (unsigned char)part1;
+    ((Object_144BB5830*)target)->an00[5] = (unsigned char)(part1 >> 8);
+    ((Object_144BB5830*)target)->an00[6] = (unsigned char)(part1 >> 16);
+    ((Object_144BB5830*)target)->an00[7] = (unsigned char)(part1 >> 24);
+    return &((Object_144BB5830*)target)->n08;
 }

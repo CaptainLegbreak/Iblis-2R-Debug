@@ -13,28 +13,28 @@ void sub_00000001437E99C0(long long, void*, int, int*, int*);   // 0x00000001437
 int sub_00000001437EB2E0(void*);   // 0x00000001437EB2E0
 
 // 0x00000001437EBB80
-int sub_00000001437EBB80(void* pArg1)
+int sub_00000001437EBB80(void* context)
 {
-    unsigned char nLocal2 = 0;
-    unsigned int nLocal1 = 100;
-    unsigned int nLocal3 = 0;
-    for (; nLocal3 < 100; ++nLocal3)
+    unsigned char isLastAddressKernel32 = 0;
+    unsigned int maxStackIndex = 100;
+    unsigned int i = 0;
+    for (; i < 100; ++i)
     {
-        int nLocal6;
-        Object_1437EBB80 tLocal4;
-        int nLocal5;
-        sub_00000001437E99C0(*(long long*)((char*)pArg1 + (long long)g_0000000148277310), &tLocal4, 260, &nLocal5, &nLocal6);
-        void* pLocal7 = sub_00000001437042F0(&tLocal4);
-        bool nLocal8 = !SStrCmpI(pLocal7, (void*)"kernel32.dll");
-        if (nLocal8 && !nLocal2)
+        int offset;
+        Object_1437EBB80 modulePath;
+        int section;
+        sub_00000001437E99C0(*(long long*)((char*)context + (long long)g_0000000148277310), &modulePath, 260, &section, &offset);
+        void* moduleName = sub_00000001437042F0(&modulePath);
+        bool isCurrentAddressKernel32 = !SStrCmpI(moduleName, (void*)"kernel32.dll");
+        if (isCurrentAddressKernel32 && !isLastAddressKernel32)
         {
-            nLocal1 = nLocal3;
+            maxStackIndex = i;
         }
-        nLocal2 = (unsigned char)nLocal8;
-        if (!sub_00000001437EB2E0(pArg1))
+        isLastAddressKernel32 = (unsigned char)isCurrentAddressKernel32;
+        if (!sub_00000001437EB2E0(context))
         {
             break;
         }
     }
-    return nLocal1;
+    return maxStackIndex;
 }

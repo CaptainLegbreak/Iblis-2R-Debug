@@ -3,18 +3,18 @@
 
 
 // 0x00000001439ECCD0
-void* sub_00000001439ECCD0(unsigned int nArg1, void* pArg2, int nArg3, void* pArg4)
+void* sub_00000001439ECCD0(unsigned int h, void* tableBase, int nArg3, void* srcBase)
 {
     if (nArg3 == 1)
     {
-        void* pLocal1 = pArg2;
-        return (void*)((long long*)pLocal1)[nArg1];
+        void* pLocal1 = tableBase;
+        return (void*)((long long*)pLocal1)[h];
     }
     if (nArg3 == 2)
     {
-        void* pLocal2 = pArg2;
-        return &((char*)pArg4)[(unsigned int)((int*)pLocal2)[nArg1]];
+        void* pLocal2 = tableBase;
+        return &((char*)srcBase)[(unsigned int)((int*)pLocal2)[h]];
     }
-    void* pLocal3 = pArg2;
-    return &((char*)pArg4)[(unsigned int)((unsigned short*)pLocal3)[nArg1]];
+    void* pLocal3 = tableBase;
+    return &((char*)srcBase)[(unsigned int)((unsigned short*)pLocal3)[h]];
 }

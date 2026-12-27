@@ -19,24 +19,24 @@ void* sub_00000001437DDCA0(unsigned long long string)
 {
 #line 683 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\src\\SStr.cpp"
     D2_ASSERT_TEXT(string, "string");
-    void* pLocal1 = 0;
-    void* pLocal2 = (void*)string;
-    unsigned int nLocal3 = ((Object_1437DDCA0*)string)->n00 - 48;
-    if (nLocal3 < 10)
+    void* result = 0;
+    void* last = (void*)string;
+    unsigned int whole = ((Object_1437DDCA0*)string)->n00 - 48;
+    if (whole < 10)
     {
         ++string;
         for (;;)
         {
-            unsigned int nLocal4 = ((Object_1437DDCA0*)string)->n00 - 48;
-            if (nLocal4 < 10)
+            unsigned int digit = ((Object_1437DDCA0*)string)->n00 - 48;
+            if (digit < 10)
             {
                 ++string;
-                nLocal3 = nLocal3 * 10 + nLocal4;
-                if (nLocal3 >= 0x19999999)
+                whole = whole * 10 + digit;
+                if (whole >= 0x19999999)
                 {
-                    pLocal1 = (void*)((long long)pLocal1 * (unsigned long long)(sub_00000001437E1190(10.0, (int)(string - (long long)pLocal2)) + 0.5) + (unsigned long long)nLocal3);
-                    nLocal3 = 0;
-                    pLocal2 = (void*)string;
+                    result = (void*)((long long)result * (unsigned long long)(sub_00000001437E1190(10.0, (int)(string - (long long)last)) + 0.5) + (unsigned long long)whole);
+                    whole = 0;
+                    last = (void*)string;
                 }
             }
             else
@@ -47,15 +47,15 @@ void* sub_00000001437DDCA0(unsigned long long string)
     }
     else
     {
-        nLocal3 = 0;
+        whole = 0;
     }
-    if (pLocal1)
+    if (result)
     {
-        pLocal1 = (void*)((long long)pLocal1 * (unsigned long long)(sub_00000001437E1190(10.0, (int)(string - (long long)pLocal2)) + 0.5) + (unsigned long long)nLocal3);
+        result = (void*)((long long)result * (unsigned long long)(sub_00000001437E1190(10.0, (int)(string - (long long)last)) + 0.5) + (unsigned long long)whole);
     }
     else
     {
-        pLocal1 = (void*)(unsigned long long)nLocal3;
+        result = (void*)(unsigned long long)whole;
     }
-    return pLocal1;
+    return result;
 }

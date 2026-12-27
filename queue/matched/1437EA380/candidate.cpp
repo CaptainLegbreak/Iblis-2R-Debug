@@ -13,29 +13,32 @@ extern Fn_1437EA380_2 g_000000014B09E3B0;   // 0x000000014B09E3B0
 extern Fn_1437EA380_1 g_000000014B09E3B8;   // 0x000000014B09E3B8
 extern int g_000000014B09E3F4;   // 0x000000014B09E3F4
 void sub_000000014033EAD0(void*);   // 0x000000014033EAD0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014033FE80(void*);   // 0x000000014033FE80
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001437E7DB0(void*);   // 0x00000001437E7DB0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001437E8390(Object_1437E8390*);   // 0x00000001437E8390
 int sub_00000001437EA280();   // 0x00000001437EA280
 // iblis: differs the result is used here
 extern "C" __declspec(dllimport) void* GetCurrentProcess();
 
 // 0x00000001437EA380
-int sub_00000001437EA380(int nArg1)
+int sub_00000001437EA380(int init)
 {
-    if (nArg1 != 0)
+    if (init != 0)
     {
         if (g_000000014B09E3F4 != 0)
             return 1;
         if (!sub_00000001437E7DB0(g_000000014B09E360))
             return 0;
         sub_000000014033EAD0(g_000000014B09E350);
-        int nLocal1 = g_000000014B09E398();
-        nLocal1 |= 16;
-        g_000000014B09E3B8(nLocal1);
-        int nLocal2 = sub_00000001437EA280();
+        int symOptions = g_000000014B09E398();
+        symOptions |= 16;
+        g_000000014B09E3B8(symOptions);
+        int success = sub_00000001437EA280();
         sub_000000014033FE80(g_000000014B09E350);
-        if (nLocal2 == 0)
+        if (success == 0)
         {
             sub_00000001437E8390((Object_1437E8390*)g_000000014B09E360);
             return 0;

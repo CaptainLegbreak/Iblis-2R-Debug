@@ -19,14 +19,14 @@ void* sub_0000000145A5DDB0(void*, void*, void*);   // 0x0000000145A5DDB0
 // iblis: differs this caller does not show the class behind the pointer
 
 // 0x0000000145A5D380
-void* sub_0000000145A5D380(Object_145A5D380* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000145A5D380(Object_145A5D380* pArg1, void* fp, void* bufsize)
 {
     sub_0000000145365890(pArg1);
     pArg1->p00 = g_0000000149553B10;
-    pArg1->p38 = pArg2;
+    pArg1->p38 = fp;
     pArg1->n40 = 0;
     pArg1->p48 = nullptr;
     pArg1->n5A = 0;
-    sub_0000000145A5DDB0(pArg1, nullptr, pArg3);
+    sub_0000000145A5DDB0(pArg1, nullptr, bufsize);
     return pArg1;
 }

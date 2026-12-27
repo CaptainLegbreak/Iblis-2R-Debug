@@ -17,13 +17,13 @@ extern "C" __declspec(dllimport) int GetModuleFileNameW(int, void*, int);
 extern "C" __declspec(dllimport) int WideCharToMultiByte(int, int, void*, int, void*, int, void*, void*);
 
 // 0x00000001437E8AC0
-void sub_00000001437E8AC0(Fn_1437E8AC0 pArg1, void* pArg2)
+void sub_00000001437E8AC0(Fn_1437E8AC0 logLineProc, void* logLineProcParam)
 {
-    Object_1437E8AC0 tLocal1;
-    if (!GetModuleFileNameW(0, &tLocal1, 260))
+    Object_1437E8AC0 exeFullPath;
+    if (!GetModuleFileNameW(0, &exeFullPath, 260))
         return;
-    Object_1437E8AC0_1 tLocal2;
-    if (!WideCharToMultiByte(0xFDE9, 0, &tLocal1, -1, &tLocal2, 260, nullptr, nullptr))
+    Object_1437E8AC0_1 path;
+    if (!WideCharToMultiByte(0xFDE9, 0, &exeFullPath, -1, &path, 260, nullptr, nullptr))
         return;
-    pArg1(pArg2, (void*)"%-10s%s", (void*)"Exe:", &tLocal2);
+    logLineProc(logLineProcParam, (void*)"%-10s%s", (void*)"Exe:", &path);
 }

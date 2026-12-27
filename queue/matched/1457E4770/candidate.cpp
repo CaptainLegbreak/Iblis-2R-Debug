@@ -10,10 +10,10 @@ struct Object_1457E4770
 void* D2Value1414FAA90Strc(void*, void*);   // 0x0000000140339790
 
 // 0x00000001457E4770
-void* sub_00000001457E4770(Object_1457E4770* pArg1, unsigned char nArg2, void* pArg3)
+void* sub_00000001457E4770(Object_1457E4770* pArg1, unsigned char nArg2, void* x)
 {
     void* pLocal1 = pArg1;
-    D2Value1414FAA90Strc(pLocal1, pArg3);
+    D2Value1414FAA90Strc(pLocal1, x);
     pArg1->n28 = 0;
     return pArg1;
 }

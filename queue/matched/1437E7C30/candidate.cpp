@@ -25,33 +25,33 @@ void sub_00000001437EC010(void*);   // 0x00000001437EC010
 // iblis: differs the types it is used with here
 
 // 0x00000001437E7C30
-int sub_00000001437E7C30(void* pArg1, void* pArg2, int nArg3, void* pArg4)
+int sub_00000001437E7C30(void* logfile, void* exceptionPointers, int userStringCount, void* userStrings)
 {
-    int nLocal1 = 0;
-    int nLocal2 = 0;
-    void* pLocal3 = 0;
+    int result = 0;
+    int threadid = 0;
+    void* thread = 0;
     if (_InterlockedIncrement((volatile long*)g_000000014B09E35C) != 1)
     {
         goto L_37E7D37;
     }
-    Object_1437E7C30 tLocal4;
-    tLocal4.p00 = pArg1;
-    tLocal4.n10 = GetCurrentThreadId();
-    tLocal4.n18 = nArg3;
-    tLocal4.p20 = pArg4;
-    tLocal4.p08 = pArg2;
+    Object_1437E7C30 miniDumpParam;
+    miniDumpParam.p00 = logfile;
+    miniDumpParam.n10 = GetCurrentThreadId();
+    miniDumpParam.n18 = userStringCount;
+    miniDumpParam.p20 = userStrings;
+    miniDumpParam.p08 = exceptionPointers;
     if (!GetModuleHandleW((void*)L"psapi.dll"))
     {
         LoadLibraryW((void*)L"psapi.dll");
     }
-    pLocal3 = CreateThread(0, 0, (void*)sub_00000001437EC010, &tLocal4, 0, &nLocal2);
-    if (pLocal3)
+    thread = CreateThread(0, 0, (void*)sub_00000001437EC010, &miniDumpParam, 0, &threadid);
+    if (thread)
     {
-        WaitForSingleObject(pLocal3, -1);
-        CloseHandle(pLocal3);
-        nLocal1 = tLocal4.n14;
+        WaitForSingleObject(thread, -1);
+        CloseHandle(thread);
+        result = miniDumpParam.n14;
     }
 L_37E7D37:;
     _InterlockedDecrement((volatile long*)g_000000014B09E35C);
-    return nLocal1;
+    return result;
 }

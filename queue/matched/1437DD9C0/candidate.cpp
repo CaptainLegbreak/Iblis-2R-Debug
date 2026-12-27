@@ -6,26 +6,26 @@ int sub_00000001437DD9C0(char* string)
 {
 #line 665 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\src\\SStr.cpp"
     D2_ASSERT(string);
-    int nLocal1 = *string == 45 ? 1 : 0;
-    if (nLocal1 != 0)
+    int negative = *string == 45 ? 1 : 0;
+    if (negative != 0)
         ++string;
-    unsigned int nLocal2 = *string - 48;
-    if (nLocal2 < 10)
+    unsigned int whole = *string - 48;
+    if (whole < 10)
     {
         ++string;
         for (;;)
         {
-            unsigned int nLocal3 = *string - 48;
-            if (nLocal3 < 10)
+            unsigned int digit = *string - 48;
+            if (digit < 10)
             {
                 ++string;
-                nLocal2 = nLocal2 * 10 + nLocal3;
+                whole = whole * 10 + digit;
             }
             else
                 break;
         }
     }
     else
-        nLocal2 = 0;
-    return nLocal1 != 0 ? -nLocal2 : nLocal2;
+        whole = 0;
+    return negative != 0 ? -whole : whole;
 }

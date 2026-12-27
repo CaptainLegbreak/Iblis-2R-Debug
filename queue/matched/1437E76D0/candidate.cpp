@@ -24,49 +24,49 @@ void sub_00000001437E8CD0(void(*)(void*,void*,void*,void*), void*);   // 0x00000
 void sub_00000001437E8E00(void(*)(void*,void*,void*,void*), void*);   // 0x00000001437E8E00
 
 // 0x00000001437E76D0
-void sub_00000001437E76D0(int nArg1, void* pArg2, void* pArg3, Object_1437E76D0* pArg4, void* pArg5)
+void sub_00000001437E76D0(int logOptions, void* logLineProc, void* logLineProcParam, Object_1437E76D0* headerTitleLine, void* time)
 {
     if (_InterlockedIncrement((volatile long*)g_000000014B09E35C) != 1)
     {
         goto L_37E7870;
     }
-    if (!nArg1 || nArg1 & 1)
+    if (!logOptions || logOptions & 1)
     {
-        nArg1 |= 60;
-        if (pArg4 && pArg4->n00)
+        logOptions |= 60;
+        if (headerTitleLine && headerTitleLine->n00)
         {
-            nArg1 |= 2;
+            logOptions |= 2;
         }
     }
-    sub_00000001437E83C0((void(*)(void*,void*,void*))pArg2, pArg3, 61, 1);
-    if (nArg1 & 2 && pArg4 && pArg4->n00)
+    sub_00000001437E83C0((void(*)(void*,void*,void*))logLineProc, logLineProcParam, 61, 1);
+    if (logOptions & 2 && headerTitleLine && headerTitleLine->n00)
     {
-        ((void (*)(void*, void*, void*))pArg2)(pArg3, (void*)"%s", pArg4);
-        ((void (*)(void*, void*))pArg2)(pArg3, g_00000001482773DE);
+        ((void (*)(void*, void*, void*))logLineProc)(logLineProcParam, (void*)"%s", headerTitleLine);
+        ((void (*)(void*, void*))logLineProc)(logLineProcParam, g_00000001482773DE);
     }
-    if (nArg1 & 4)
+    if (logOptions & 4)
     {
-        sub_00000001437E8AC0((void(*)(void*,void*,void*,void*))pArg2, pArg3);
+        sub_00000001437E8AC0((void(*)(void*,void*,void*,void*))logLineProc, logLineProcParam);
     }
-    if (nArg1 & 8)
+    if (logOptions & 8)
     {
-        if (!pArg5)
+        if (!time)
         {
-            Object_1437E76D0_1 tLocal1;
-            GetLocalTime(&tLocal1);
-            pArg5 = &tLocal1;
+            Object_1437E76D0_1 currentTime;
+            GetLocalTime(&currentTime);
+            time = &currentTime;
         }
-        sub_00000001437E8B90(pArg2, pArg3, (Object_1437E8B90*)pArg5);
+        sub_00000001437E8B90(logLineProc, logLineProcParam, (Object_1437E8B90*)time);
     }
-    if (nArg1 & 32)
+    if (logOptions & 32)
     {
-        sub_00000001437E8CD0((void(*)(void*,void*,void*,void*))pArg2, pArg3);
+        sub_00000001437E8CD0((void(*)(void*,void*,void*,void*))logLineProc, logLineProcParam);
     }
-    if (nArg1 & 16)
+    if (logOptions & 16)
     {
-        sub_00000001437E8E00((void(*)(void*,void*,void*,void*))pArg2, pArg3);
+        sub_00000001437E8E00((void(*)(void*,void*,void*,void*))logLineProc, logLineProcParam);
     }
-    sub_00000001437E83C0((void(*)(void*,void*,void*))pArg2, pArg3, 45, 1);
+    sub_00000001437E83C0((void(*)(void*,void*,void*))logLineProc, logLineProcParam, 45, 1);
 L_37E7870:;
     _InterlockedDecrement((volatile long*)g_000000014B09E35C);
 }

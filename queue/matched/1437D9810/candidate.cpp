@@ -9,20 +9,20 @@ int sub_0000000143791970(void**, void*, int, int*);   // 0x0000000143791970
 void sub_00000001437DBBC0(void*, void*);   // 0x00000001437DBBC0
 
 // 0x00000001437D9810
-void sub_00000001437D9810(void* pArg1, void* pArg2, ...)
+void sub_00000001437D9810(void* param, void* format, ...)
 {
-    void* pLocal1 = pArg1;
-    if (!pArg2)
+    void* logfile = param;
+    if (!format)
     {
-        pArg2 = g_00000001482762AF;
+        format = g_00000001482762AF;
     }
-    char* pLocal2;
-    va_start(pLocal2, pArg2);
-    unsigned char aLocal3[512];
-    sub_0000000142A0F870(aLocal3, (void*)509, pArg2, pLocal2);
-    aLocal3[509] = 0;
-    pLocal2 = 0;
-    sub_00000001437DBBC0(aLocal3, (void*)"\r\n");
-    int nLocal5;
-    int nLocal4 = sub_0000000143791970((void**)pLocal1, aLocal3, (int)SStrLen((char const*)aLocal3), &nLocal5);
+    char* args;
+    va_start(args, format);
+    unsigned char buffer[512];
+    sub_0000000142A0F870(buffer, (void*)509, format, args);
+    buffer[509] = 0;
+    args = 0;
+    sub_00000001437DBBC0(buffer, (void*)"\r\n");
+    int byteswritten;
+    int nLocal4 = sub_0000000143791970((void**)logfile, buffer, (int)SStrLen((char const*)buffer), &byteswritten);
 }

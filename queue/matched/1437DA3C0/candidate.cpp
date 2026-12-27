@@ -18,32 +18,32 @@ struct Object_1437DA3C0
     int n10;                                // 0x10
 };
 
-void* sub_0000000140339D20(void*, void*);   // 0x0000000140339D20
+void* Lock_143E5C680(void*, void*);   // 0x0000000140339D20
 void sub_000000014033A950(sub_000000014033A950_Object*);   // 0x000000014033A950
 void sub_00000001437D95F0();   // 0x00000001437D95F0
 void* sub_00000001437E1C10();   // 0x00000001437E1C10
 
 // 0x00000001437DA3C0
-void* sub_00000001437DA3C0(int nArg1)
+void* sub_00000001437DA3C0(int errorcode)
 {
-    Object_1437DA3C0* pLocal1 = (Object_1437DA3C0*)sub_00000001437E1C10();
-    void* pLocal2;
-    sub_0000000140339D20(&pLocal2, &pLocal1->n00);
-    if (pLocal1->n10 == 0)
+    Object_1437DA3C0* serrstatic = (Object_1437DA3C0*)sub_00000001437E1C10();
+    void* lock;
+    Lock_143E5C680(&lock, &serrstatic->n00);
+    if (serrstatic->n10 == 0)
     {
-        pLocal1->n10 = 1;
+        serrstatic->n10 = 1;
         sub_00000001437D95F0();
     }
-    unsigned short nLocal3 = (unsigned short)((unsigned int)nArg1 >> 16 & 0xFFF);
-    void* pLocal4 = nullptr;
-    Object_1437DA3C0_1* pLocal5 = pLocal1->p08;
-    while (pLocal5 && pLocal5->n00 != nLocal3)
+    unsigned short facility = (unsigned short)((unsigned int)errorcode >> 16 & 0xFFF);
+    void* module = nullptr;
+    Object_1437DA3C0_1* curr = serrstatic->p08;
+    while (curr && curr->n00 != facility)
     {
-        pLocal5 = pLocal5->p10;
+        curr = curr->p10;
     }
-    if (pLocal5)
-        pLocal4 = pLocal5->p08;
-    void* pLocal6 = pLocal4;
-    sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal2));
+    if (curr)
+        module = curr->p08;
+    void* pLocal6 = module;
+    sub_000000014033A950((sub_000000014033A950_Object*)(&lock));
     return pLocal6;
 }

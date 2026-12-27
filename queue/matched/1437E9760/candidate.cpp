@@ -25,7 +25,7 @@ int sub_00000001437ED9F0(char*, char const*, ...);   // 0x00000001437ED9F0
 typedef void (*DebugPrintProc)(void* pContext, const char* szFormat, ...);
 
 // 0x00000001437E9760
-void sub_00000001437E9760(int nArg1, DebugPrintProc pfnPrint, void* pContext, void* pModule, void* pArg5, int nArg6)
+void sub_00000001437E9760(int nArg1, DebugPrintProc pfnPrint, void* pContext, void* pModule, void* moduleName, int imageSize)
 {
     Object_1437E9760 tInfo;
     __try
@@ -45,5 +45,5 @@ void sub_00000001437E9760(int nArg1, DebugPrintProc pfnPrint, void* pContext, vo
     {
         szChecksum[0] = 0;
     }
-    pfnPrint(pContext, "DBG-MODULE<%016llX %08lX \"%s\" \"%s\" %lu {%08lx-%04hx-%04hx-%02x%02x%02x%02x%02x%02x%02x%02x} %lu %lu%s>", pModule, nArg6, pArg5, &tInfo, tInfo.n54, tInfo.n40, tInfo.n44, tInfo.n46, tInfo.a48[0], tInfo.a48[1], tInfo.a48[2], tInfo.a48[3], tInfo.a48[4], tInfo.a48[5], tInfo.a48[6], tInfo.a48[7], tInfo.n50, tInfo.n5C, szChecksum);
+    pfnPrint(pContext, "DBG-MODULE<%016llX %08lX \"%s\" \"%s\" %lu {%08lx-%04hx-%04hx-%02x%02x%02x%02x%02x%02x%02x%02x} %lu %lu%s>", pModule, imageSize, moduleName, &tInfo, tInfo.n54, tInfo.n40, tInfo.n44, tInfo.n46, tInfo.a48[0], tInfo.a48[1], tInfo.a48[2], tInfo.a48[3], tInfo.a48[4], tInfo.a48[5], tInfo.a48[6], tInfo.a48[7], tInfo.n50, tInfo.n5C, szChecksum);
 }

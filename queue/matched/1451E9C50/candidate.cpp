@@ -15,10 +15,10 @@ struct Object_1451E9C50_1
 void sub_00000001451EAE90(void*, void*);   // 0x00000001451EAE90
 
 // 0x00000001451E9C50
-void* sub_00000001451E9C50(Object_1451E9C50* pArg1, void* pArg2, Object_1451E9C50_1* pArg3)
+void* sub_00000001451E9C50(Object_1451E9C50* pArg1, void* x, Object_1451E9C50_1* y)
 {
     void* pLocal1 = pArg1;
-    sub_00000001451EAE90(pLocal1, pArg2);
-    pArg1->p28 = pArg3->p00;
+    sub_00000001451EAE90(pLocal1, x);
+    pArg1->p28 = y->p00;
     return pArg1;
 }

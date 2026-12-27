@@ -8,10 +8,10 @@ void* sub_00000001459F00F0(void*);   // 0x00000001459F00F0
 int sub_00000001459F4E80(BigInt_141446790*, BigInt_141446790*, mp_int*);   // 0x00000001459F4E80
 
 // 0x00000001459EF290
-int sub_00000001459EF290(void* pArg1, void* pArg2)
+int sub_00000001459EF290(void* pArg1, void* b)
 {
     void* pLocal1 = sub_00000001459F00C0(pArg1);
-    void* pLocal2 = sub_00000001459F00F0(pArg2);
+    void* pLocal2 = sub_00000001459F00F0(b);
     void* pLocal3 = sub_00000001459F00C0(pArg1);
     return sub_00000001459F4E80((BigInt_141446790*)pLocal3, (BigInt_141446790*)pLocal2, (mp_int*)pLocal1);
 }

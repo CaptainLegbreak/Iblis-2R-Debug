@@ -30,14 +30,14 @@ extern int g_0000000148277320;   // 0x0000000148277320
 void sub_00000001437EA770(void*, int, void*, void*, void*, void**, int);   // 0x00000001437EA770
 
 // 0x00000001437EDE70
-void sub_00000001437EDE70(Object_1437EDE70_1* pArg1, void* pArg2, void* pArg3, int nArg4)
+void sub_00000001437EDE70(Object_1437EDE70_1* pArg1, void* thread, void* threadContext, int framesToSkip)
 {
-    Object_1437EDE70 tLocal1 = {};
-    tLocal1.p00 = (void*)(*(long long*)((char*)pArg3 + (long long)g_0000000148277310));
-    tLocal1.n0C = 3;
-    tLocal1.p20 = (void*)(*(long long*)((char*)pArg3 + (long long)g_0000000148277320));
-    tLocal1.n2C = 3;
-    tLocal1.p30 = (void*)(*(long long*)((char*)pArg3 + (long long)g_0000000148277318));
-    tLocal1.n3C = 3;
-    sub_00000001437EA770(pArg2, pArg1->n00, pArg1->p08, pArg1->p10, pArg3, (void**)(&tLocal1), nArg4);
+    Object_1437EDE70 stackFrame = {};
+    stackFrame.p00 = (void*)(*(long long*)((char*)threadContext + (long long)g_0000000148277310));
+    stackFrame.n0C = 3;
+    stackFrame.p20 = (void*)(*(long long*)((char*)threadContext + (long long)g_0000000148277320));
+    stackFrame.n2C = 3;
+    stackFrame.p30 = (void*)(*(long long*)((char*)threadContext + (long long)g_0000000148277318));
+    stackFrame.n3C = 3;
+    sub_00000001437EA770(thread, pArg1->n00, pArg1->p08, pArg1->p10, threadContext, (void**)(&stackFrame), framesToSkip);
 }

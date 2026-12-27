@@ -41,40 +41,41 @@ struct Object_1437E9310_5
 
 void sub_0000000141A0D7F0(void*, void*);   // 0x0000000141A0D7F0
 void* sub_00000001437E9260(void*, void*);   // 0x00000001437E9260
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001437E9310
-void sub_00000001437E9310(void* pArg1, Object_1437E9310* pArg2, unsigned long long nArg3, Object_1437E9310_1* pArg4)
+void sub_00000001437E9310(void* pArg1, Object_1437E9310* debug, unsigned long long size, Object_1437E9310_1* data)
 {
-    if (nArg3 < 4)
+    if (size < 4)
     {
         return;
     }
-    switch (pArg2->n00)
+    switch (debug->n00)
     {
     case 808534606:
     {
-        Object_1437E9310_2* pLocal1 = (Object_1437E9310_2*)pArg2;
-        if (nArg3 < 20)
+        Object_1437E9310_2* pLocal1 = (Object_1437E9310_2*)debug;
+        if (size < 20)
         {
             break;
         }
-        pArg4->n54 = pLocal1->n08;
-        sub_0000000141A0D7F0(&pArg4->n00, sub_00000001437E9260(&pLocal1->n10, (void*)64));
-        pArg4->n50 = pLocal1->n0C;
+        data->n54 = pLocal1->n08;
+        sub_0000000141A0D7F0(&data->n00, sub_00000001437E9260(&pLocal1->n10, (void*)64));
+        data->n50 = pLocal1->n0C;
         Object_1437E9310_3 tLocal2 = {};
-        *(Object_1437E9310_3*)(&pArg4->n40) = tLocal2;
+        *(Object_1437E9310_3*)(&data->n40) = tLocal2;
         break;
     }
     case 1396986706:
     {
-        Object_1437E9310_5* pLocal3 = (Object_1437E9310_5*)pArg2;
-        if (nArg3 < 28)
+        Object_1437E9310_5* pLocal3 = (Object_1437E9310_5*)debug;
+        if (size < 28)
         {
             break;
         }
-        sub_0000000141A0D7F0(&pArg4->n00, sub_00000001437E9260(&pLocal3->n18, (void*)260));
-        pArg4->n50 = pLocal3->n14;
-        *(Object_1437E9310_3*)(&pArg4->n40) = *(Object_1437E9310_3*)(&pLocal3->n04);
+        sub_0000000141A0D7F0(&data->n00, sub_00000001437E9260(&pLocal3->n18, (void*)260));
+        data->n50 = pLocal3->n14;
+        *(Object_1437E9310_3*)(&data->n40) = *(Object_1437E9310_3*)(&pLocal3->n04);
     }
     }
 }

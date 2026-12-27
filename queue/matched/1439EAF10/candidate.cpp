@@ -10,12 +10,12 @@ struct Object_1439EAF10
 };
 
 // 0x00000001439EAF10
-int sub_00000001439EAF10(Object_1439EAF10* pArg1, long long nArg2, int nArg3)
+int sub_00000001439EAF10(Object_1439EAF10* LZ4_streamDecode, long long dictionary, int dictSize)
 {
-    Object_1439EAF10* pLocal1 = pArg1;
-    pLocal1->p18 = (void*)(long long)nArg3;
-    pLocal1->n10 = nArg2 + (long long)nArg3;
-    pLocal1->p00 = nullptr;
-    pLocal1->p08 = nullptr;
+    Object_1439EAF10* lz4sd = LZ4_streamDecode;
+    lz4sd->p18 = (void*)(long long)dictSize;
+    lz4sd->n10 = dictionary + (long long)dictSize;
+    lz4sd->p00 = nullptr;
+    lz4sd->p08 = nullptr;
     return 1;
 }

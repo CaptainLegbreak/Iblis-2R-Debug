@@ -12,17 +12,17 @@ void* sub_00000001437054F0(void*, int);   // 0x00000001437054F0
 extern "C" void* memchr(const void*, int, unsigned long long);
 
 // 0x00000001437E9260
-void* sub_00000001437E9260(void* pArg1, unsigned long long nArg2)
+void* sub_00000001437E9260(void* filename, unsigned long long maxLength)
 {
-    if (!memchr(pArg1, 0, nArg2))
+    if (!memchr(filename, 0, maxLength))
     {
         return g_0000000148277387;
     }
-    Object_1437E9260* pLocal1 = (Object_1437E9260*)sub_00000001437054F0(pArg1, 47);
-    void* pLocal2 = sub_00000001437054F0(pArg1, 92);
-    if (!pLocal1 || (pLocal2 && pLocal1 < pLocal2))
+    Object_1437E9260* slash = (Object_1437E9260*)sub_00000001437054F0(filename, 47);
+    void* backslash = sub_00000001437054F0(filename, 92);
+    if (!slash || (backslash && slash < backslash))
     {
-        pLocal1 = (Object_1437E9260*)pLocal2;
+        slash = (Object_1437E9260*)backslash;
     }
-    return pLocal1 ? &pLocal1->n01 : pArg1;
+    return slash ? &slash->n01 : filename;
 }

@@ -7,9 +7,10 @@ struct Object_143DBB630
 };
 
 bool bcAtomicCompareExchangeStrong(void*, void*, void*, int, int);   // 0x0000000140343890
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143DBB630
-bool sub_0000000143DBB630(Object_143DBB630* pArg1, void* pArg2, int nArg3, int nArg4)
+bool sub_0000000143DBB630(Object_143DBB630* pArg1, void* e, int d, int m)
 {
-    return bcAtomicCompareExchangeStrong(&pArg1->n00, pArg2, &nArg3, nArg4, 5);
+    return bcAtomicCompareExchangeStrong(&pArg1->n00, e, &d, m, 5);
 }

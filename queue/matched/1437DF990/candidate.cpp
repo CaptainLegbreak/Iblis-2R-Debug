@@ -10,23 +10,23 @@
 bool sub_00000001437DF8E0(char);   // 0x00000001437DF8E0
 
 // 0x00000001437DF990
-unsigned char sub_00000001437DF990(char nArg1)
+unsigned char sub_00000001437DF990(char c)
 {
-    if (sub_00000001437DF8E0(nArg1))
+    if (sub_00000001437DF8E0(c))
     {
-        return (unsigned char)(nArg1 - 48);
+        return (unsigned char)(c - 48);
     }
     else
     {
-        if (nArg1 >= 97 && nArg1 <= 102)
+        if (c >= 97 && c <= 102)
         {
-            return (unsigned char)(nArg1 - 87);
+            return (unsigned char)(c - 87);
         }
         else
         {
-            if (nArg1 >= 65 && nArg1 <= 70)
+            if (c >= 65 && c <= 70)
             {
-                return (unsigned char)(nArg1 - 55);
+                return (unsigned char)(c - 55);
             }
             else
             {

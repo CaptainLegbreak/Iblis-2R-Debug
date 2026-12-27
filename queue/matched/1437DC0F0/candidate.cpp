@@ -13,10 +13,10 @@ extern "C" __declspec(dllimport) void ResumeThread(void*);
 // 0x00000001437DC0F0
 void sub_00000001437DC0F0(Object_1437DC0F0* pArg1)
 {
-    for (unsigned long long nLocal1 = 0; nLocal1 < *pArg1->p00; ++nLocal1)
+    for (unsigned long long n = 0; n < *pArg1->p00; ++n)
     {
-        if (!pArg1->p08[nLocal1])
+        if (!pArg1->p08[n])
             continue;
-        ResumeThread(pArg1->p10[nLocal1]);
+        ResumeThread(pArg1->p10[n]);
     }
 }

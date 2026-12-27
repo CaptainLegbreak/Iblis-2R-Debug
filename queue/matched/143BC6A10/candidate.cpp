@@ -22,9 +22,9 @@ struct Object_143BC6A10_2
 // 0x0000000143BC6A10
 void sub_0000000143BC6A10(Object_143BC6A10* pArg1)
 {
-    unsigned char nLocal1 = pArg1->n10;
+    unsigned char needs_delete = pArg1->n10;
     ((void (*)())pArg1->p08)();
-    if (nLocal1)
+    if (needs_delete)
     {
         Object_143BC6A10_2* pLocal2 = (Object_143BC6A10_2*)pArg1;
         void* pLocal4;

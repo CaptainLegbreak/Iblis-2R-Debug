@@ -13,22 +13,22 @@ struct Object_1439EE630
 };
 
 // 0x00000001439EE630
-void sub_00000001439EE630(Object_1439EE630* pArg1, int nArg2)
+void sub_00000001439EE630(Object_1439EE630* LZ4_dict, int nArg2)
 {
-    if ((unsigned int)(pArg1->n4000 + nArg2) > 0x80000000)
+    if ((unsigned int)(LZ4_dict->n4000 + nArg2) > 0x80000000)
     {
-        unsigned int nLocal1 = pArg1->n4000 - 0x10000;
-        long long nLocal2 = (unsigned long long)pArg1->n4018 + pArg1->n4008;
-        for (int nLocal3 = 0; nLocal3 < 0x1000; ++nLocal3)
+        unsigned int delta = LZ4_dict->n4000 - 0x10000;
+        long long dictEnd = (unsigned long long)LZ4_dict->n4018 + LZ4_dict->n4008;
+        for (int i = 0; i < 0x1000; ++i)
         {
-            if (pArg1->an00[nLocal3] < nLocal1)
-                pArg1->an00[nLocal3] = 0;
+            if (LZ4_dict->an00[i] < delta)
+                LZ4_dict->an00[i] = 0;
             else
-                pArg1->an00[nLocal3] -= nLocal1;
+                LZ4_dict->an00[i] -= delta;
         }
-        pArg1->n4000 = 0x10000;
-        if (pArg1->n4018 > 0x10000)
-            pArg1->n4018 = 0x10000;
-        pArg1->n4008 = nLocal2 - (unsigned long long)pArg1->n4018;
+        LZ4_dict->n4000 = 0x10000;
+        if (LZ4_dict->n4018 > 0x10000)
+            LZ4_dict->n4018 = 0x10000;
+        LZ4_dict->n4008 = dictEnd - (unsigned long long)LZ4_dict->n4018;
     }
 }

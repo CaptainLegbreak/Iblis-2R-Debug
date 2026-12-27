@@ -17,28 +17,28 @@ extern int g_0000000148277310;   // 0x0000000148277310
 extern int g_0000000148277318;   // 0x0000000148277318
 
 // 0x00000001437EB2E0
-int sub_00000001437EB2E0(void* pArg1)
+int sub_00000001437EB2E0(void* context)
 {
     __try
     {
-        void* pLocal1 = 0;
-        void* pLocal2 = RtlLookupFunctionEntry((void*)(*(long long*)((char*)pArg1 + (long long)g_0000000148277310)), &pLocal1, 0);
-        if (!pLocal2)
+        void* imageBase = 0;
+        void* functionEntry = RtlLookupFunctionEntry((void*)(*(long long*)((char*)context + (long long)g_0000000148277310)), &imageBase, 0);
+        if (!functionEntry)
         {
-            *(long long*)((char*)pArg1 + (long long)g_0000000148277310) = ((Object_1437EB2E0*)*(long long*)((char*)pArg1 + (long long)g_0000000148277318))->n00;
-            *(long long*)((char*)pArg1 + (long long)g_0000000148277318) += 8;
+            *(long long*)((char*)context + (long long)g_0000000148277310) = ((Object_1437EB2E0*)*(long long*)((char*)context + (long long)g_0000000148277318))->n00;
+            *(long long*)((char*)context + (long long)g_0000000148277318) += 8;
         }
         else
         {
-            Object_1437EB2E0_1 tLocal3;
-            void* pLocal4;
-            RtlVirtualUnwind(0, pLocal1, (void*)(*(long long*)((char*)pArg1 + (long long)g_0000000148277310)), pLocal2, pArg1, &tLocal3, &pLocal4, 0);
+            Object_1437EB2E0_1 handlerData;
+            void* establisherFrame;
+            RtlVirtualUnwind(0, imageBase, (void*)(*(long long*)((char*)context + (long long)g_0000000148277310)), functionEntry, context, &handlerData, &establisherFrame, 0);
         }
-        if (!*(long long*)((char*)pArg1 + (long long)g_0000000148277310) || *(long long*)((char*)pArg1 + (long long)g_0000000148277310) == -1)
+        if (!*(long long*)((char*)context + (long long)g_0000000148277310) || *(long long*)((char*)context + (long long)g_0000000148277310) == -1)
         {
             return 0;
         }
-        unsigned char nLocal5 = *(unsigned char*)*(long long*)((char*)pArg1 + (long long)g_0000000148277310);
+        unsigned char temp = *(unsigned char*)*(long long*)((char*)context + (long long)g_0000000148277310);
     }
     __except (1)
     {

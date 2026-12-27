@@ -45,7 +45,7 @@ void sub_0000000145A5DEF0(void*, void*, void*, void*);   // 0x0000000145A5DEF0
 void sub_0000000145A5DF40(void*, void*, void*);   // 0x0000000145A5DF40
 
 // 0x0000000145A5D660
-int sub_0000000145A5D660(Object_145A5D660* pArg1, unsigned short nArg2)
+int sub_0000000145A5D660(Object_145A5D660* pArg1, unsigned short c)
 {
     if (!pArg1->p38)
     {
@@ -67,21 +67,21 @@ int sub_0000000145A5D660(Object_145A5D660* pArg1, unsigned short nArg2)
         }
         sub_0000000145A5DEF0(pArg1, 0, 0, 0);
     }
-    if (nArg2 != (unsigned short)sub_0000000145366510())
+    if (c != (unsigned short)sub_0000000145366510())
     {
-        pArg1->p28->n00 = sub_0000000145366F70(nArg2);
+        pArg1->p28->n00 = sub_0000000145366F70(c);
         pArg1->p28 = (Object_145A5D660_3*)(&pArg1->p28->n02);
     }
-    if (pArg1->p28 >= pArg1->p30 || nArg2 == (unsigned short)sub_0000000145366510())
+    if (pArg1->p28 >= pArg1->p30 || c == (unsigned short)sub_0000000145366510())
     {
         unsigned long long nLocal2 = (long long)((char*)pArg1->p28 - (char*)pArg1->p20) >> 1;
         if (fwrite(pArg1->p20, 2, nLocal2, pArg1->p38) == nLocal2)
         {
-            nArg2 = (unsigned short)sub_0000000145A5D610(nArg2);
+            c = (unsigned short)sub_0000000145A5D610(c);
         }
         else
         {
-            nArg2 = sub_0000000145366510();
+            c = sub_0000000145366510();
         }
         sub_0000000145A5DF40(pArg1, pArg1->p20, pArg1->p30);
     }
@@ -89,5 +89,5 @@ int sub_0000000145A5D660(Object_145A5D660* pArg1, unsigned short nArg2)
     {
         sub_0000000145A5DF40(pArg1, 0, 0);
     }
-    return nArg2;
+    return c;
 }

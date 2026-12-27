@@ -10,148 +10,148 @@ int sub_00000001437D4270(int, int, int);   // 0x00000001437D4270
 int sub_00000001437D42B0(int, int, int);   // 0x00000001437D42B0
 
 // 0x00000001437D42F0
-void* sub_00000001437D42F0(int nArg1, unsigned int nArg2)
+void* sub_00000001437D42F0(int ieeeMantissa, unsigned int ieeeExponent)
 {
-    int nLocal1;
-    int nLocal2;
-    if (!nArg2)
+    int e2;
+    int m2;
+    if (!ieeeExponent)
     {
-        nLocal1 = -151;
-        nLocal2 = nArg1;
+        e2 = -151;
+        m2 = ieeeMantissa;
     }
     else
     {
-        nLocal1 = nArg2 - 152;
-        nLocal2 = nArg1 | 0x800000;
+        e2 = ieeeExponent - 152;
+        m2 = ieeeMantissa | 0x800000;
     }
-    unsigned char nLocal3 = !(nLocal2 & 1) ? true : false;
-    unsigned char nLocal4 = nLocal3;
-    int nLocal5 = nLocal2 << 2;
-    int nLocal6 = nLocal2 * 4 + 2;
-    int nLocal7 = nArg1 || nArg2 <= 1;
-    int nLocal8 = nLocal2 * 4 - 1 - nLocal7;
-    bool nLocal9 = 0;
-    unsigned char nLocal10 = 0;
-    unsigned char nLocal11 = 0;
-    unsigned int nLocal13;
-    unsigned int nLocal16;
-    unsigned int nLocal17;
-    unsigned int nLocal18;
-    if (nLocal1 >= 0)
+    unsigned char even = !(m2 & 1) ? true : false;
+    unsigned char acceptBounds = even;
+    int mv = m2 << 2;
+    int mp = m2 * 4 + 2;
+    int mmShift = ieeeMantissa || ieeeExponent <= 1;
+    int mm = m2 * 4 - 1 - mmShift;
+    bool vmIsTrailingZeros = 0;
+    unsigned char vrIsTrailingZeros = 0;
+    unsigned char lastRemovedDigit = 0;
+    unsigned int e10;
+    unsigned int vr;
+    unsigned int vp;
+    unsigned int vm;
+    if (e2 >= 0)
     {
-        unsigned int nLocal12 = sub_00000001437D3E80(nLocal1);
-        nLocal13 = nLocal12;
+        unsigned int nLocal12 = sub_00000001437D3E80(e2);
+        e10 = nLocal12;
         int nLocal14 = sub_00000001437D3E10(nLocal12) + 58;
-        int nLocal15 = -nLocal1 + nLocal12 + nLocal14;
-        nLocal16 = sub_00000001437D4270(nLocal5, nLocal12, nLocal15);
-        nLocal17 = sub_00000001437D4270(nLocal6, nLocal12, nLocal15);
-        nLocal18 = sub_00000001437D4270(nLocal8, nLocal12, nLocal15);
-        if (nLocal12 && (nLocal17 - 1) / 10 <= nLocal18 / 10)
+        int nLocal15 = -e2 + nLocal12 + nLocal14;
+        vr = sub_00000001437D4270(mv, nLocal12, nLocal15);
+        vp = sub_00000001437D4270(mp, nLocal12, nLocal15);
+        vm = sub_00000001437D4270(mm, nLocal12, nLocal15);
+        if (nLocal12 && (vp - 1) / 10 <= vm / 10)
         {
-            int nLocal19 = sub_00000001437D3E10(nLocal12 - 1) + 58;
-            nLocal11 = (unsigned char)((unsigned int)sub_00000001437D4270(nLocal5, nLocal12 - 1, -nLocal1 + nLocal12 + nLocal19 - 1) % 10);
+            int l = sub_00000001437D3E10(nLocal12 - 1) + 58;
+            lastRemovedDigit = (unsigned char)((unsigned int)sub_00000001437D4270(mv, nLocal12 - 1, -e2 + nLocal12 + l - 1) % 10);
         }
         if (nLocal12 <= 9)
         {
-            if (!((unsigned int)nLocal5 % 5))
+            if (!((unsigned int)mv % 5))
             {
-                nLocal10 = (unsigned char)sub_00000001437D4110(nLocal5, nLocal12);
+                vrIsTrailingZeros = (unsigned char)sub_00000001437D4110(mv, nLocal12);
             }
             else
             {
-                if (nLocal4)
+                if (acceptBounds)
                 {
-                    nLocal9 = sub_00000001437D4110(nLocal8, nLocal12);
+                    vmIsTrailingZeros = sub_00000001437D4110(mm, nLocal12);
                 }
                 else
                 {
-                    nLocal17 -= sub_00000001437D4110(nLocal6, nLocal12);
+                    vp -= sub_00000001437D4110(mp, nLocal12);
                 }
             }
         }
     }
     else
     {
-        unsigned int nLocal20 = sub_00000001437D3EF0(-nLocal1);
-        nLocal13 = nLocal20 + nLocal1;
-        int nLocal21 = -nLocal1 - nLocal20;
+        unsigned int nLocal20 = sub_00000001437D3EF0(-e2);
+        e10 = nLocal20 + e2;
+        int nLocal21 = -e2 - nLocal20;
         int nLocal22 = sub_00000001437D3E10(nLocal21) - 61;
-        int nLocal23 = nLocal20 - nLocal22;
-        nLocal16 = sub_00000001437D42B0(nLocal5, nLocal21, nLocal23);
-        nLocal17 = sub_00000001437D42B0(nLocal6, nLocal21, nLocal23);
-        nLocal18 = sub_00000001437D42B0(nLocal8, nLocal21, nLocal23);
-        if (nLocal20 && (nLocal17 - 1) / 10 <= nLocal18 / 10)
+        int j = nLocal20 - nLocal22;
+        vr = sub_00000001437D42B0(mv, nLocal21, j);
+        vp = sub_00000001437D42B0(mp, nLocal21, j);
+        vm = sub_00000001437D42B0(mm, nLocal21, j);
+        if (nLocal20 && (vp - 1) / 10 <= vm / 10)
         {
-            nLocal23 = nLocal20 - 1 - (sub_00000001437D3E10(nLocal21 + 1) - 61);
-            nLocal11 = (unsigned char)((unsigned int)sub_00000001437D42B0(nLocal5, nLocal21 + 1, nLocal23) % 10);
+            j = nLocal20 - 1 - (sub_00000001437D3E10(nLocal21 + 1) - 61);
+            lastRemovedDigit = (unsigned char)((unsigned int)sub_00000001437D42B0(mv, nLocal21 + 1, j) % 10);
         }
         if (nLocal20 <= 1)
         {
-            nLocal10 = 1;
-            if (nLocal4)
+            vrIsTrailingZeros = 1;
+            if (acceptBounds)
             {
-                nLocal9 = nLocal7 == 1;
+                vmIsTrailingZeros = mmShift == 1;
             }
             else
             {
-                --nLocal17;
+                --vp;
             }
         }
         else
         {
             if (nLocal20 < 31)
             {
-                nLocal10 = (unsigned char)sub_00000001437D4150(nLocal5, nLocal20 - 1);
+                vrIsTrailingZeros = (unsigned char)sub_00000001437D4150(mv, nLocal20 - 1);
             }
         }
     }
-    int nLocal24 = 0;
-    int nLocal25;
-    if (nLocal9 || nLocal10)
+    int removed = 0;
+    int output;
+    if (vmIsTrailingZeros || vrIsTrailingZeros)
     {
-        while (nLocal17 / 10 > nLocal18 / 10)
+        while (vp / 10 > vm / 10)
         {
-            nLocal9 &= !(nLocal18 % 10);
-            nLocal10 &= !nLocal11;
-            nLocal11 = (unsigned char)(nLocal16 % 10);
-            nLocal16 = nLocal16 / 10;
-            nLocal17 = nLocal17 / 10;
-            nLocal18 = nLocal18 / 10;
-            ++nLocal24;
+            vmIsTrailingZeros &= !(vm % 10);
+            vrIsTrailingZeros &= !lastRemovedDigit;
+            lastRemovedDigit = (unsigned char)(vr % 10);
+            vr = vr / 10;
+            vp = vp / 10;
+            vm = vm / 10;
+            ++removed;
         }
-        if (nLocal9)
+        if (vmIsTrailingZeros)
         {
-            while (!(nLocal18 % 10))
+            while (!(vm % 10))
             {
-                nLocal10 &= !nLocal11;
-                nLocal11 = (unsigned char)(nLocal16 % 10);
-                nLocal16 = nLocal16 / 10;
-                nLocal17 = nLocal17 / 10;
-                nLocal18 = nLocal18 / 10;
-                ++nLocal24;
+                vrIsTrailingZeros &= !lastRemovedDigit;
+                lastRemovedDigit = (unsigned char)(vr % 10);
+                vr = vr / 10;
+                vp = vp / 10;
+                vm = vm / 10;
+                ++removed;
             }
         }
-        if (nLocal10 && nLocal11 == 5 && !(nLocal16 % 2))
+        if (vrIsTrailingZeros && lastRemovedDigit == 5 && !(vr % 2))
         {
-            nLocal11 = 4;
+            lastRemovedDigit = 4;
         }
-        nLocal25 = nLocal16 + ((nLocal16 == nLocal18 && (!nLocal4 || !nLocal9)) || nLocal11 >= 5);
+        output = vr + ((vr == vm && (!acceptBounds || !vmIsTrailingZeros)) || lastRemovedDigit >= 5);
     }
     else
     {
-        while (nLocal17 / 10 > nLocal18 / 10)
+        while (vp / 10 > vm / 10)
         {
-            nLocal11 = (unsigned char)(nLocal16 % 10);
-            nLocal16 = nLocal16 / 10;
-            nLocal17 = nLocal17 / 10;
-            nLocal18 = nLocal18 / 10;
-            ++nLocal24;
+            lastRemovedDigit = (unsigned char)(vr % 10);
+            vr = vr / 10;
+            vp = vp / 10;
+            vm = vm / 10;
+            ++removed;
         }
-        nLocal25 = nLocal16 + (nLocal16 == nLocal18 || nLocal11 >= 5);
+        output = vr + (vr == vm || lastRemovedDigit >= 5);
     }
-    int nLocal26 = nLocal13 + nLocal24;
-    void* pLocal27;
-    *(int*)((char*)&pLocal27 + 4) = nLocal26;
-    *(int*)((char*)&pLocal27 + 0) = nLocal25;
-    return pLocal27;
+    int exp = e10 + removed;
+    void* fd;
+    *(int*)((char*)&fd + 4) = exp;
+    *(int*)((char*)&fd + 0) = output;
+    return fd;
 }

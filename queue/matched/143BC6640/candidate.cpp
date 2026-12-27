@@ -12,11 +12,11 @@ extern char g_000000014841FF70[];   // 0x000000014841FF70
 void* sub_0000000143BC6620(void*);   // 0x0000000143BC6620
 
 // 0x0000000143BC6640
-void* sub_0000000143BC6640(Object_143BC6640* pArg1, void* pArg2, unsigned char nArg3)
+void* sub_0000000143BC6640(Object_143BC6640* pArg1, void* function, unsigned char self_deleting)
 {
     sub_0000000143BC6620(pArg1);
     pArg1->p00 = g_000000014841FF70;
-    pArg1->p08 = pArg2;
-    pArg1->n10 = nArg3;
+    pArg1->p08 = function;
+    pArg1->n10 = self_deleting;
     return pArg1;
 }

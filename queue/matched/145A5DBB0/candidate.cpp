@@ -13,11 +13,11 @@ struct Object_145A5DBB0
 };
 
 void* sub_00000001403BEFD0(void*, void*);   // 0x00000001403BEFD0
-int sub_0000000143AE93C0(void*, int, int);   // 0x0000000143AE93C0
-int sub_0000000143AEA650(void*);   // 0x0000000143AEA650
+int fseek(void*, int, int);   // 0x0000000143AE93C0
+int ftell(void*);   // 0x0000000143AEA650
 
 // 0x0000000145A5DBB0
-void* sub_0000000145A5DBB0(Object_145A5DBB0* pArg1, void* pArg2, void* pArg3, int nArg4)
+void* sub_0000000145A5DBB0(Object_145A5DBB0* pArg1, void* pArg2, void* off, int way)
 {
     if (!pArg1->p38)
     {
@@ -29,27 +29,27 @@ void* sub_0000000145A5DBB0(Object_145A5DBB0* pArg1, void* pArg2, void* pArg3, in
         sub_00000001403BEFD0(pArg2, (void*)-1);
         return pArg2;
     }
-    int nLocal1;
-    switch (nArg4)
+    int origin;
+    switch (way)
     {
     case 0:
-        nLocal1 = 0;
+        origin = 0;
         break;
     case 1:
-        nLocal1 = 1;
+        origin = 1;
         break;
     case 2:
-        nLocal1 = 2;
+        origin = 2;
         break;
     default:
         sub_00000001403BEFD0(pArg2, (void*)-1);
         return pArg2;
     }
-    if (sub_0000000143AE93C0(pArg1->p38, (int)((long long)(int)pArg3 << 1), nLocal1))
+    if (fseek(pArg1->p38, (int)((long long)(int)off << 1), origin))
     {
         sub_00000001403BEFD0(pArg2, (void*)-1);
         return pArg2;
     }
-    sub_00000001403BEFD0(pArg2, (void*)((unsigned long long)(long long)sub_0000000143AEA650(pArg1->p38) / 2));
+    sub_00000001403BEFD0(pArg2, (void*)((unsigned long long)(long long)ftell(pArg1->p38) / 2));
     return pArg2;
 }

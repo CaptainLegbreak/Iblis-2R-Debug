@@ -10,10 +10,10 @@ struct Object_1439A8540
 void* sub_00000001439A8370(void*);   // 0x00000001439A8370
 
 // 0x00000001439A8540
-void sub_00000001439A8540(void* pArg1, void* pArg2)
+void sub_00000001439A8540(void* pArg1, void* b)
 {
-    Object_1439A8540 tLocal1;
-    tLocal1 = *(Object_1439A8540*)sub_00000001439A8370(pArg1);
-    *(Object_1439A8540*)pArg1 = *(Object_1439A8540*)sub_00000001439A8370(pArg2);
-    *(Object_1439A8540*)pArg2 = *(Object_1439A8540*)sub_00000001439A8370(&tLocal1);
+    Object_1439A8540 c;
+    c = *(Object_1439A8540*)sub_00000001439A8370(pArg1);
+    *(Object_1439A8540*)pArg1 = *(Object_1439A8540*)sub_00000001439A8370(b);
+    *(Object_1439A8540*)b = *(Object_1439A8540*)sub_00000001439A8370(&c);
 }

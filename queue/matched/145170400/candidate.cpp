@@ -23,25 +23,25 @@ void sub_00000001451724F0(void*, void*);   // 0x00000001451724F0
 void sub_0000000145170400(Object_145170400* pArg1)
 {
     unsigned char nLocal1;
-    unsigned char nLocal2;
-    sub_0000000145160E90(&nLocal2, sub_0000000145170250(pArg1, &nLocal1));
+    unsigned char alloc_bucket;
+    sub_0000000145160E90(&alloc_bucket, sub_0000000145170250(pArg1, &nLocal1));
     unsigned char nLocal3;
-    unsigned char nLocal4;
-    sub_0000000145160EB0(&nLocal4, sub_0000000145170250(pArg1, &nLocal3));
+    unsigned char alloc_node;
+    sub_0000000145160EB0(&alloc_node, sub_0000000145170250(pArg1, &nLocal3));
     if (pArg1->p08)
     {
-        for (unsigned long long nLocal5 = 0; nLocal5 < pArg1->n00; ++nLocal5)
+        for (unsigned long long i = 0; i < pArg1->n00; ++i)
         {
-            Object_145170400_1* pLocal6 = pArg1->p08[nLocal5];
-            while (pLocal6)
+            Object_145170400_1* node = pArg1->p08[i];
+            while (node)
             {
-                Object_145170400_1* pLocal7 = pLocal6->p00;
-                sub_000000014516BC30(pLocal6, 0);
-                sub_00000001451724F0(&nLocal4, pLocal6);
-                pLocal6 = pLocal7;
+                Object_145170400_1* next = node->p00;
+                sub_000000014516BC30(node, 0);
+                sub_00000001451724F0(&alloc_node, node);
+                node = next;
             }
         }
-        sub_0000000145172400(&nLocal2, pArg1->p08);
+        sub_0000000145172400(&alloc_bucket, pArg1->p08);
         pArg1->p08 = nullptr;
     }
 }

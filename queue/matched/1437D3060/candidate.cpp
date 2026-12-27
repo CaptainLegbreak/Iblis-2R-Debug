@@ -10,15 +10,15 @@ struct Object_1437D3060
 int sub_00000001437BF1F0(double, void*);   // 0x00000001437BF1F0
 
 // 0x00000001437D3060
-void* sub_00000001437D3060(void* pArg1, void* pArg2, double dArg3)
+void* sub_00000001437D3060(void* dst, void* dstLen, double x)
 {
-    if (pArg2 < (void*)24)
+    if (dstLen < (void*)24)
     {
         Object_1437D3060 tLocal1;
-        void* pLocal2 = (void*)(long long)sub_00000001437BF1F0(dArg3, &tLocal1);
-        memcpy(pArg1, (const void*)(&tLocal1), (unsigned long long)(pLocal2 < pArg2 ? pLocal2 : pArg2));
+        void* pLocal2 = (void*)(long long)sub_00000001437BF1F0(x, &tLocal1);
+        memcpy(dst, (const void*)(&tLocal1), (unsigned long long)(pLocal2 < dstLen ? pLocal2 : dstLen));
         return pLocal2;
     }
-    void* pLocal3 = (void*)(long long)sub_00000001437BF1F0(dArg3, pArg1);
+    void* pLocal3 = (void*)(long long)sub_00000001437BF1F0(x, dst);
     return pLocal3;
 }

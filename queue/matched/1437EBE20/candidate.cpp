@@ -20,37 +20,37 @@ int sub_00000001437EB2E0(void*);   // 0x00000001437EB2E0
 int sub_00000001437EBB80(void*);   // 0x00000001437EBB80
 
 // 0x00000001437EBE20
-void sub_00000001437EBE20(void* pArg1, void* pArg2, unsigned int nArg3, void* pArg4)
+void sub_00000001437EBE20(void* logLineProc, void* logLineProcParam, unsigned int stackFramesToSkip, void* context)
 {
-    ((void (*)(void*, void*))pArg1)(pArg2, (void*)"<Exception.HashBlock:>");
-    ((void (*)(void*, void*))pArg1)(pArg2, (void*)"DBG-OPTIONS<NoImage NoAddress NoFileLine NoDbgAddr>");
-    unsigned int nLocal1 = 0;
-    int nLocal2 = 6;
+    ((void (*)(void*, void*))logLineProc)(logLineProcParam, (void*)"<Exception.HashBlock:>");
+    ((void (*)(void*, void*))logLineProc)(logLineProcParam, (void*)"DBG-OPTIONS<NoImage NoAddress NoFileLine NoDbgAddr>");
+    unsigned int framesDumped = 0;
+    int MAX_HASH_BLOCK_FRAMES = 6;
     Object_1437EBE20 tLocal3;
-    tLocal3 = *(Object_1437EBE20*)pArg4;
-    unsigned int nLocal4 = sub_00000001437EBB80(&tLocal3);
-    unsigned int nLocal5 = 0;
-    for (; nLocal5 < nLocal4; ++nLocal5)
+    tLocal3 = *(Object_1437EBE20*)context;
+    unsigned int maxStackIndex = sub_00000001437EBB80(&tLocal3);
+    unsigned int i = 0;
+    for (; i < maxStackIndex; ++i)
     {
-        if (nLocal5 >= nArg3)
+        if (i >= stackFramesToSkip)
         {
-            int nLocal7;
-            int nLocal8;
-            Object_1437EBE20_2 tLocal6;
-            sub_00000001437E99C0(*(long long*)((char*)pArg4 + (long long)g_0000000148277310), &tLocal6, 260, &nLocal7, &nLocal8);
-            void* pLocal9 = sub_00000001437042F0(&tLocal6);
-            ((void (*)(void*, void*, void*, void*))pArg1)(pArg2, (void*)"DBG-ADDR<%016llX>(\"%s\")", (void*)(*(long long*)((char*)pArg4 + (long long)g_0000000148277310)), pLocal9);
-            ++nLocal1;
+            int section;
+            int offset;
+            Object_1437EBE20_2 modulePath;
+            sub_00000001437E99C0(*(long long*)((char*)context + (long long)g_0000000148277310), &modulePath, 260, &section, &offset);
+            void* moduleName = sub_00000001437042F0(&modulePath);
+            ((void (*)(void*, void*, void*, void*))logLineProc)(logLineProcParam, (void*)"DBG-ADDR<%016llX>(\"%s\")", (void*)(*(long long*)((char*)context + (long long)g_0000000148277310)), moduleName);
+            ++framesDumped;
         }
-        if (nLocal1 >= 6)
+        if (framesDumped >= 6)
         {
             break;
         }
-        if (!sub_00000001437EB2E0(pArg4))
+        if (!sub_00000001437EB2E0(context))
         {
             break;
         }
     }
-    ((void (*)(void*, void*))pArg1)(pArg2, (void*)"DBG-OPTIONS<>");
-    ((void (*)(void*, void*))pArg1)(pArg2, (void*)"<:Exception.HashBlock>");
+    ((void (*)(void*, void*))logLineProc)(logLineProcParam, (void*)"DBG-OPTIONS<>");
+    ((void (*)(void*, void*))logLineProc)(logLineProcParam, (void*)"<:Exception.HashBlock>");
 }

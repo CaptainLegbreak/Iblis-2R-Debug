@@ -3,8 +3,8 @@
 int sub_00000001437D3CA0(float, void*);   // 0x00000001437D3CA0
 
 // 0x00000001437D3D90
-void sub_00000001437D3D90(float fArg1, unsigned char* pArg2)
+void sub_00000001437D3D90(float f, unsigned char* result)
 {
-    int nLocal1 = sub_00000001437D3CA0(fArg1, pArg2);
-    pArg2[nLocal1] = 0;
+    int index = sub_00000001437D3CA0(f, result);
+    result[index] = 0;
 }

@@ -18,15 +18,15 @@ extern "C" __declspec(dllimport) int GetUserNameW(void*, void*);
 extern "C" __declspec(dllimport) int WideCharToMultiByte(int, int, void*, int, void*, int, void*, void*);
 
 // 0x00000001437E8CD0
-void sub_00000001437E8CD0(Fn_1437E8CD0 pArg1, void* pArg2)
+void sub_00000001437E8CD0(Fn_1437E8CD0 logLineProc, void* logLineProcParam)
 {
-    int nLocal1 = 257;
-    Object_1437E8CD0 tLocal2;
-    bool bLocal3 = GetUserNameW(&tLocal2, &nLocal1) != 0;
-    Object_1437E8CD0_1 tLocal4;
-    if (bLocal3)
-        bLocal3 = WideCharToMultiByte(0xFDE9, 0, &tLocal2, -1, &tLocal4, 257, nullptr, nullptr) != 0;
-    if (!bLocal3)
-        sub_00000001437ED830(&tLocal4, (void*)"<unknown>");
-    pArg1(pArg2, (void*)"%-10s%s", (void*)"User:", &tLocal4);
+    int size = 257;
+    Object_1437E8CD0 wname;
+    bool success = GetUserNameW(&wname, &size) != 0;
+    Object_1437E8CD0_1 name;
+    if (success)
+        success = WideCharToMultiByte(0xFDE9, 0, &wname, -1, &name, 257, nullptr, nullptr) != 0;
+    if (!success)
+        sub_00000001437ED830(&name, (void*)"<unknown>");
+    logLineProc(logLineProcParam, (void*)"%-10s%s", (void*)"User:", &name);
 }

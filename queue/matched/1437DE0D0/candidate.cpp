@@ -6,12 +6,12 @@ int sub_00000001437DE0D0(char** string)
 {
 #line 797 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\src\\SStr.cpp"
     D2_ASSERT(string);
-    int nLocal1 = 0;
+    int whole = 0;
     while (**string >= 48 && **string <= 57)
     {
-        nLocal1 *= 10;
-        nLocal1 = nLocal1 + **string - 48;
+        whole *= 10;
+        whole = whole + **string - 48;
         ++*string;
     }
-    return nLocal1;
+    return whole;
 }

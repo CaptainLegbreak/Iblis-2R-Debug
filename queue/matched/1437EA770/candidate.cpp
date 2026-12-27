@@ -12,31 +12,32 @@ extern void* g_000000014B09E378;   // 0x000000014B09E378
 extern void* g_000000014B09E388;   // 0x000000014B09E388
 void sub_00000001437E89D0(int, void*, void*, void*, int);   // 0x00000001437E89D0
 void sub_00000001437E9F60(int, void*, void*, void*);   // 0x00000001437E9F60
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001437EDDE0(void*);   // 0x00000001437EDDE0
 extern "C" __declspec(dllimport) int GetLastError();
 
 // 0x00000001437EA770
-void sub_00000001437EA770(void* pArg1, int nArg2, void* pArg3, void* pArg4, void* pArg5, void** pArg6, int nArg7)
+void sub_00000001437EA770(void* thread, int logOptions, void* logLineProc, void* logLineProcParam, void* context, void** stackFrame, int stackFramesToSkip)
 {
-    Object_1437EA770 tLocal1 = {};
-    for (unsigned int nLocal2 = 0; nLocal2 < 100; ++nLocal2)
+    Object_1437EA770 readMemory = {};
+    for (unsigned int i = 0; i < 100; ++i)
     {
         Fn_1437EA770 pLocal3;
         void* pLocal4;
         void* pLocal5;
         void* pLocal6;
-        int nLocal7;
-        if ((nLocal7 = (pLocal3 = g_000000014B09E370, (pLocal6 = g_000000014B09E388, (pLocal5 = g_000000014B09E378, (pLocal4 = sub_00000001437EDDE0(&tLocal1), pLocal3(0x8664, 0, pArg1, pArg6, pArg5, pLocal4, pLocal5, pLocal6, nullptr)))))) == 0)
+        int success;
+        if ((success = (pLocal3 = g_000000014B09E370, (pLocal6 = g_000000014B09E388, (pLocal5 = g_000000014B09E378, (pLocal4 = sub_00000001437EDDE0(&readMemory), pLocal3(0x8664, 0, thread, stackFrame, context, pLocal4, pLocal5, pLocal6, nullptr)))))) == 0)
         {
-            sub_00000001437E89D0(nArg2, pArg3, pArg4, (void*)"**** StackWalk() returned FALSE, error: %d", GetLastError());
+            sub_00000001437E89D0(logOptions, logLineProc, logLineProcParam, (void*)"**** StackWalk() returned FALSE, error: %d", GetLastError());
             break;
         }
-        if (!*pArg6)
+        if (!*stackFrame)
         {
-            sub_00000001437E89D0(nArg2, pArg3, pArg4, (void*)"**** StackWalk() returned zero address - skipping stack frame", 0);
+            sub_00000001437E89D0(logOptions, logLineProc, logLineProcParam, (void*)"**** StackWalk() returned zero address - skipping stack frame", 0);
             continue;
         }
-        if (nLocal2 >= nArg7)
-            sub_00000001437E9F60(nArg2, pArg3, pArg4, pArg6);
+        if (i >= stackFramesToSkip)
+            sub_00000001437E9F60(logOptions, logLineProc, logLineProcParam, stackFrame);
     }
 }

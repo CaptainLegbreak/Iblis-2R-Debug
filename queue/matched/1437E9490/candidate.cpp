@@ -25,30 +25,31 @@ struct Object_1437E9490
 };
 
 void sub_00000001437E9640(void*, void*, void*);   // 0x00000001437E9640
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001437E9490
-void sub_00000001437E9490(Object_1437E9490_1* pArg1, Object_1437E9490* pArg2)
+void sub_00000001437E9490(Object_1437E9490_1* image, Object_1437E9490* data)
 {
     Object_1437E9490 tLocal1 = {};
-    *pArg2 = tLocal1;
-    Object_1437E9490_1* pLocal2 = pArg1;
-    if (pLocal2->n00 != 0x5A4D)
+    *data = tLocal1;
+    Object_1437E9490_1* dosHeader = image;
+    if (dosHeader->n00 != 0x5A4D)
         return;
-    if (pLocal2->an28[8] == 0xB74F && pLocal2->an28[9] == 0x2D98)
+    if (dosHeader->an28[8] == 0xB74F && dosHeader->an28[9] == 0x2D98)
     {
-        pArg2->n58 = (pLocal2->an28[7] << 16) + pLocal2->an28[6];
-        if (pArg2->n58 != 0)
-            pArg2->n58 *= -37063237;
+        data->n58 = (dosHeader->an28[7] << 16) + dosHeader->an28[6];
+        if (data->n58 != 0)
+            data->n58 *= -37063237;
     }
-    Object_1437E9490_2* pLocal3 = (Object_1437E9490_2*)((long long)pLocal2 + (long long)pLocal2->n3C);
-    if (pLocal3->n00 != 0x4550)
+    Object_1437E9490_2* ntHeaders = (Object_1437E9490_2*)((long long)dosHeader + (long long)dosHeader->n3C);
+    if (ntHeaders->n00 != 0x4550)
         return;
-    switch (pLocal3->n18)
+    switch (ntHeaders->n18)
     {
     case 267:
-        sub_00000001437E9640(pArg1, pLocal3, pArg2);
+        sub_00000001437E9640(image, ntHeaders, data);
         break;
     case 523:
-        sub_00000001437E9640(pArg1, pLocal3, pArg2);
+        sub_00000001437E9640(image, ntHeaders, data);
     }
 }

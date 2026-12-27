@@ -10,7 +10,7 @@
 void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001437DCE80
-void* sub_00000001437DCE80(char* pArg1, long long nArg2)
+void* sub_00000001437DCE80(char* pArg1, long long numChars)
 {
     if (!pArg1)
     {
@@ -19,10 +19,10 @@ void* sub_00000001437DCE80(char* pArg1, long long nArg2)
         sub_00000001437D6850(87);
         return nullptr;
     }
-    while (*pArg1 && nArg2 != 0)
+    while (*pArg1 && numChars != 0)
     {
         if ((*pArg1 & 0xC0) != 128)
-            --nArg2;
+            --numChars;
         ++pArg1;
     }
     return pArg1;

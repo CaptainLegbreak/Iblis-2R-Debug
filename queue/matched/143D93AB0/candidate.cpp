@@ -9,10 +9,10 @@ struct Object_143D93AB0
 };
 
 // 0x0000000143D93AB0
-void sub_0000000143D93AB0(Object_143D93AB0* pArg1, Object_143D93AB0* pArg2, unsigned char nArg3)
+void sub_0000000143D93AB0(Object_143D93AB0* first, Object_143D93AB0* last, unsigned char nArg3)
 {
-    for (; pArg1 != pArg2; ++pArg1)
+    for (; first != last; ++first)
     {
-        pArg1->Slot0(0);
+        first->Slot0(0);
     }
 }

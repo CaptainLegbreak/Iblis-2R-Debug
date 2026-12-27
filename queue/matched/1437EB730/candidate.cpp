@@ -20,13 +20,13 @@ struct Object_1437EB730
 extern char g_00000001482773B7[];   // 0x00000001482773B7
 
 // 0x00000001437EB730
-void sub_00000001437EB730(void* pArg1, void* pArg2, Object_1437EB730* pArg3)
+void sub_00000001437EB730(void* logLineProc, void* logLineProcParam, Object_1437EB730* context)
 {
-    unsigned int nLocal1 = 0;
-    for (; nLocal1 < 16; nLocal1 += 2)
+    unsigned int x = 0;
+    for (; x < 16; x += 2)
     {
-        ((void (*)(void*, void*, int, void*, void*, int, void*, void*))pArg1)(pArg2, (void*)"XMM%-2u=%016llX%016llX  XMM%-2u=%016llX%016llX", nLocal1, (void*)(*(long long*)((char*)pArg3 + (unsigned long long)nLocal1 * 16 + 168)), pArg3->aA0[nLocal1].p00, nLocal1 + 1, (void*)(*(long long*)((char*)pArg3 + (unsigned long long)(nLocal1 + 1) * 16 + 168)), pArg3->aA0[nLocal1 + 1].p00);
+        ((void (*)(void*, void*, int, void*, void*, int, void*, void*))logLineProc)(logLineProcParam, (void*)"XMM%-2u=%016llX%016llX  XMM%-2u=%016llX%016llX", x, (void*)(*(long long*)((char*)context + (unsigned long long)x * 16 + 168)), context->aA0[x].p00, x + 1, (void*)(*(long long*)((char*)context + (unsigned long long)(x + 1) * 16 + 168)), context->aA0[x + 1].p00);
     }
-    ((void (*)(void*, void*, int, int))pArg1)(pArg2, (void*)"CSR=%08X  MSK=%08X", pArg3->n18, pArg3->n1C);
-    ((void (*)(void*, void*))pArg1)(pArg2, g_00000001482773B7);
+    ((void (*)(void*, void*, int, int))logLineProc)(logLineProcParam, (void*)"CSR=%08X  MSK=%08X", context->n18, context->n1C);
+    ((void (*)(void*, void*))logLineProc)(logLineProcParam, g_00000001482773B7);
 }

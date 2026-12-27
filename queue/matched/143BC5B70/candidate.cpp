@@ -8,15 +8,16 @@ struct Object_143BC5B70
 };
 
 extern char g_000000014B12A410[];   // 0x000000014B12A410
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143BC5B70
-void sub_0000000143BC5B70(Object_143BC5B70* pArg1, void* pArg2)
+void sub_0000000143BC5B70(Object_143BC5B70* node, void* func)
 {
-    pArg1->p00 = pArg2;
-    Object_143BC5B70** pLocal1 = (Object_143BC5B70**)g_000000014B12A410;
-    while (*pLocal1)
+    node->p00 = func;
+    Object_143BC5B70** current = (Object_143BC5B70**)g_000000014B12A410;
+    while (*current)
     {
-        pLocal1 = (Object_143BC5B70**)(&(*pLocal1)->n08);
+        current = (Object_143BC5B70**)(&(*current)->n08);
     }
-    *pLocal1 = pArg1;
+    *current = node;
 }

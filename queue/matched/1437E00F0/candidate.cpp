@@ -22,48 +22,48 @@ struct Object_1437E00F0_2
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x00000001437E00F0
-void* sub_00000001437E00F0(long long nArg1, void* pArg2, unsigned int nArg3)
+void* sub_00000001437E00F0(long long num, void* buf, unsigned int destsize)
 {
-    if (nArg3 > 32)
+    if (destsize > 32)
     {
-        nArg3 = 32;
+        destsize = 32;
     }
-    char aLocal2[32];
-    unsigned long long nLocal1 = (unsigned long long)(&aLocal2[0]);
-    Object_1437E00F0 tLocal3;
-    tLocal3.n00 = 0;
-    if (!nArg1)
+    char nbuf[32];
+    unsigned long long e = (unsigned long long)(&nbuf[0]);
+    Object_1437E00F0 thou;
+    thou.n00 = 0;
+    if (!num)
     {
-        ((Object_1437E00F0_1*)nLocal1)->n00 = 48;
-        ++nLocal1;
+        ((Object_1437E00F0_1*)e)->n00 = 48;
+        ++e;
     }
-    while (nArg1)
+    while (num)
     {
-        if ((void*)nLocal1 >= &((char*)((char*)&tLocal3 + 15))[nArg3])
+        if ((void*)e >= &((char*)((char*)&thou + 15))[destsize])
         {
-            memset(pArg2, 42, (unsigned long long)(nArg3 - 1));
-            ((unsigned char*)pArg2)[nArg3 - 1] = 0;
-            return pArg2;
+            memset(buf, 42, (unsigned long long)(destsize - 1));
+            ((unsigned char*)buf)[destsize - 1] = 0;
+            return buf;
         }
-        ((Object_1437E00F0_1*)nLocal1)->n00 = (unsigned char)(nArg1 % 10 + 48);
-        ++nLocal1;
-        nArg1 = nArg1 / 10;
-        ++tLocal3.n00;
-        if (tLocal3.n00 == 3 && nArg1)
+        ((Object_1437E00F0_1*)e)->n00 = (unsigned char)(num % 10 + 48);
+        ++e;
+        num = num / 10;
+        ++thou.n00;
+        if (thou.n00 == 3 && num)
         {
-            ((Object_1437E00F0_1*)nLocal1)->n00 = 44;
-            ++nLocal1;
-            tLocal3.n00 = 0;
+            ((Object_1437E00F0_1*)e)->n00 = 44;
+            ++e;
+            thou.n00 = 0;
         }
     }
-    tLocal3.n08 = (unsigned long long)pArg2;
-    while ((void*)nLocal1 >= aLocal2)
+    thou.n08 = (unsigned long long)buf;
+    while ((void*)e >= nbuf)
     {
-        --nLocal1;
-        ((Object_1437E00F0_2*)tLocal3.n08)->n00 = ((Object_1437E00F0_1*)nLocal1)->n00;
-        ++tLocal3.n08;
+        --e;
+        ((Object_1437E00F0_2*)thou.n08)->n00 = ((Object_1437E00F0_1*)e)->n00;
+        ++thou.n08;
     }
-    ((Object_1437E00F0_2*)tLocal3.n08)->n00 = 0;
-    ++tLocal3.n08;
-    return pArg2;
+    ((Object_1437E00F0_2*)thou.n08)->n00 = 0;
+    ++thou.n08;
+    return buf;
 }

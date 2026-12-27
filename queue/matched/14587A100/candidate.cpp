@@ -9,9 +9,9 @@ struct Object_14587A100
 };
 
 // 0x000000014587A100
-void sub_000000014587A100(void* pArg1, Object_14587A100* pArg2)
+void sub_000000014587A100(void* pArg1, Object_14587A100* p)
 {
-    Object_14587A100* pLocal1 = pArg2;
+    Object_14587A100* pLocal1 = p;
     void* pLocal2;
     if (pLocal1)
     {

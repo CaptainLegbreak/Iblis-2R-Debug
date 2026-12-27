@@ -20,36 +20,38 @@ struct Object_1437D5220_2
 };
 
 void* sub_00000001437A1E20();   // 0x00000001437A1E20
+// iblis: differs the types here are placeholders, and the code is the same
 bool _bcRdRand(void*);   // 0x00000001437A3980
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x00000001437D5220
-bool sub_00000001437D5220(Object_1437D5220_1* pArg1, unsigned long long nArg2)
+bool sub_00000001437D5220(Object_1437D5220_1* dstBytes, unsigned long long size)
 {
-    Object_1437D5220* pLocal1 = (Object_1437D5220*)sub_00000001437A1E20();
-    if (!((Bits8_6_1*)&pLocal1->n24)->b)
+    Object_1437D5220* cpuInfo = (Object_1437D5220*)sub_00000001437A1E20();
+    if (!((Bits8_6_1*)&cpuInfo->n24)->b)
     {
         return false;
     }
-    while (nArg2 >= 8)
+    while (size >= 8)
     {
         void* pLocal2;
         if (!_bcRdRand(&pLocal2))
         {
             return false;
         }
-        memcpy(pArg1, &pLocal2, 8);
-        pArg1 = (Object_1437D5220_1*)(&pArg1->n08);
-        nArg2 -= 8;
+        memcpy(dstBytes, &pLocal2, 8);
+        dstBytes = (Object_1437D5220_1*)(&dstBytes->n08);
+        size -= 8;
     }
-    if (nArg2 > 0)
+    if (size > 0)
     {
         Object_1437D5220_2 tLocal3;
         if (!_bcRdRand(&tLocal3))
         {
             return false;
         }
-        memcpy(pArg1, &tLocal3, nArg2);
+        memcpy(dstBytes, &tLocal3, size);
     }
     return true;
 }

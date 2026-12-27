@@ -6,11 +6,11 @@ extern int g_0000000148276E20[];   // 0x0000000148276E20
 extern unsigned char g_0000000148276E40[];   // 0x0000000148276E40
 
 // 0x00000001437DEC20
-int sub_00000001437DEC20(char** pArg1, unsigned int* pArg2, unsigned int* pArg3)
+int sub_00000001437DEC20(char** string, unsigned int* c, unsigned int* u)
 {
-    unsigned char nLocal1 = g_0000000148276E40[(unsigned long long)(unsigned int)(unsigned char)**pArg1];
-    *pArg2 = 0;
-    *pArg3 = 0;
+    unsigned char bytes = g_0000000148276E40[(unsigned long long)(unsigned int)(unsigned char)**string];
+    *c = 0;
+    *u = 0;
     unsigned int nLocal2;
     int nLocal3;
     unsigned int nLocal4;
@@ -23,79 +23,79 @@ int sub_00000001437DEC20(char** pArg1, unsigned int* pArg2, unsigned int* pArg3)
     int nLocal11;
     unsigned int nLocal12;
     int nLocal13;
-    switch (nLocal1)
+    switch (bytes)
     {
     case 6:
-        nLocal13 = (unsigned char)**pArg1;
-        ++*pArg1;
-        nLocal12 = *pArg2;
-        *pArg2 = nLocal12 + nLocal13;
-        if (!**pArg1)
+        nLocal13 = (unsigned char)**string;
+        ++*string;
+        nLocal12 = *c;
+        *c = nLocal12 + nLocal13;
+        if (!**string)
             return 0;
-        *pArg2 <<= 6;
+        *c <<= 6;
     case 5:
-        nLocal11 = (unsigned char)**pArg1;
-        ++*pArg1;
-        nLocal10 = *pArg2;
-        *pArg2 = nLocal10 + nLocal11;
-        if (!**pArg1)
+        nLocal11 = (unsigned char)**string;
+        ++*string;
+        nLocal10 = *c;
+        *c = nLocal10 + nLocal11;
+        if (!**string)
             return 0;
-        *pArg2 <<= 6;
+        *c <<= 6;
     case 4:
-        nLocal9 = (unsigned char)**pArg1;
-        ++*pArg1;
-        nLocal8 = *pArg2;
-        *pArg2 = nLocal8 + nLocal9;
-        if (!**pArg1)
+        nLocal9 = (unsigned char)**string;
+        ++*string;
+        nLocal8 = *c;
+        *c = nLocal8 + nLocal9;
+        if (!**string)
             return 0;
-        *pArg2 <<= 6;
+        *c <<= 6;
     case 3:
-        nLocal7 = (unsigned char)**pArg1;
-        ++*pArg1;
-        nLocal6 = *pArg2;
-        *pArg2 = nLocal6 + nLocal7;
-        if (!**pArg1)
+        nLocal7 = (unsigned char)**string;
+        ++*string;
+        nLocal6 = *c;
+        *c = nLocal6 + nLocal7;
+        if (!**string)
             return 0;
-        *pArg2 <<= 6;
+        *c <<= 6;
     case 2:
-        nLocal5 = (unsigned char)**pArg1;
-        ++*pArg1;
-        nLocal4 = *pArg2;
-        *pArg2 = nLocal4 + nLocal5;
-        if (!**pArg1)
+        nLocal5 = (unsigned char)**string;
+        ++*string;
+        nLocal4 = *c;
+        *c = nLocal4 + nLocal5;
+        if (!**string)
             return 0;
-        *pArg2 <<= 6;
+        *c <<= 6;
     case 1:
-        nLocal3 = (unsigned char)**pArg1;
-        ++*pArg1;
-        nLocal2 = *pArg2;
-        *pArg2 = nLocal2 + nLocal3;
+        nLocal3 = (unsigned char)**string;
+        ++*string;
+        nLocal2 = *c;
+        *c = nLocal2 + nLocal3;
     }
-    *pArg2 -= g_0000000148276E20[(unsigned long long)(unsigned int)nLocal1];
-    if (*pArg2 > 0xFFFF)
-        *pArg2 = 0xFFFD;
-    switch (Byte(nLocal1))
+    *c -= g_0000000148276E20[(unsigned long long)(unsigned int)bytes];
+    if (*c > 0xFFFF)
+        *c = 0xFFFD;
+    switch (Byte(bytes))
     {
     case Byte(2):
-        if (*pArg2 >= 224 && *pArg2 <= 254)
-            *pArg3 = *pArg2 - 32;
-        else if (*pArg2 == 339)
-            *pArg3 = 338;
-        else if (*pArg2 == 0x451)
-            *pArg3 = 0x401;
-        else if (*pArg2 >= 0x430 && *pArg2 <= 0x44F)
-            *pArg3 = *pArg2 - 32;
+        if (*c >= 224 && *c <= 254)
+            *u = *c - 32;
+        else if (*c == 339)
+            *u = 338;
+        else if (*c == 0x451)
+            *u = 0x401;
+        else if (*c >= 0x430 && *c <= 0x44F)
+            *u = *c - 32;
         else
-            *pArg3 = *pArg2;
+            *u = *c;
         break;
     case Byte(1):
-        if (*pArg2 >= 97 && *pArg2 <= 122)
-            *pArg3 = *pArg2 - 32;
+        if (*c >= 97 && *c <= 122)
+            *u = *c - 32;
         else
-            *pArg3 = *pArg2;
+            *u = *c;
         break;
     default:
-        *pArg3 = *pArg2;
+        *u = *c;
     }
-    return nLocal1;
+    return bytes;
 }

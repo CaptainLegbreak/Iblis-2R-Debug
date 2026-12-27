@@ -19,15 +19,15 @@ struct Object_1448809F0
 int sub_00000001403C4720(unsigned char);   // 0x00000001403C4720
 
 // 0x00000001448809F0
-int sub_00000001448809F0(Object_1448809F0* pArg1, unsigned char nArg2)
+int sub_00000001448809F0(Object_1448809F0* pArg1, unsigned char c)
 {
     if (pArg1->p28 == pArg1->p30)
     {
         Fn_1448809F0 pLocal1 = pArg1->p00->p58;
-        int nLocal2 = sub_00000001403C4720(nArg2);
+        int nLocal2 = sub_00000001403C4720(c);
         return pLocal1(pArg1, nLocal2);
     }
-    *pArg1->p28 = nArg2;
+    *pArg1->p28 = c;
     ++pArg1->p28;
-    return sub_00000001403C4720(nArg2);
+    return sub_00000001403C4720(c);
 }

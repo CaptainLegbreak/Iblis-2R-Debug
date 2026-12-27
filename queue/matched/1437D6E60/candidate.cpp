@@ -37,53 +37,54 @@ unsigned long long SStrLen(char const*);   // 0x00000001403B7930
 void* SStrCatSafe(void*, void*, void*);   // 0x00000001403ED400
 void SErrClearFrameEx(int, void*);   // 0x00000001437D6C40
 long long SStrVPrintf(char*, unsigned long long, char const*, char*);   // 0x00000001437DD010
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001437E1C10();   // 0x00000001437E1C10
 void* sub_000000014536A1D0(int);   // 0x000000014536A1D0
 
 // 0x00000001437D6E60
-void SErrAddFrameTextEx(int nArg1, void* pArg2, ...)
+void SErrAddFrameTextEx(int textBlockNum, void* frame, ...)
 {
-    Object_1437D6E60* pLocal1 = (Object_1437D6E60*)sub_00000001437E1C10();
-    Object_1437D6E60_2* pLocal2 = 0;
-    void* pLocal3 = 0;
-    int nLocal4 = 0;
-    if (nArg1 < 0)
+    Object_1437D6E60* serrstatic = (Object_1437D6E60*)sub_00000001437E1C10();
+    Object_1437D6E60_2* blockbase = 0;
+    void* frameText = 0;
+    int curlen = 0;
+    if (textBlockNum < 0)
     {
-        blz::mutex::lock(&pLocal1->n00);
-        int nLocal5 = -nArg1 - 1;
-        pLocal2 = (Object_1437D6E60_2*)(&pLocal1->a14[nLocal5]);
-        nLocal4 = pLocal2->n00;
-        pLocal3 = &pLocal2->n04;
+        blz::mutex::lock(&serrstatic->n00);
+        int blockIdx = -textBlockNum - 1;
+        blockbase = (Object_1437D6E60_2*)(&serrstatic->a14[blockIdx]);
+        curlen = blockbase->n00;
+        frameText = &blockbase->n04;
     }
     else
     {
-        void* pLocal6 = sub_000000014536A1D0(pLocal1->n11020);
-        if (!pLocal6)
+        void* base = sub_000000014536A1D0(serrstatic->n11020);
+        if (!base)
         {
             return;
         }
-        pLocal2 = (Object_1437D6E60_2*)(&((Object_1437D6E60_3*)pLocal6)[nArg1]);
-        nLocal4 = pLocal2->n00;
-        pLocal3 = &pLocal2->n04;
+        blockbase = (Object_1437D6E60_2*)(&((Object_1437D6E60_3*)base)[textBlockNum]);
+        curlen = blockbase->n00;
+        frameText = &blockbase->n04;
     }
-    char* pLocal7;
-    va_start(pLocal7, pArg2);
-    void* pLocal8 = &((char*)pLocal3)[nLocal4];
-    if ((void*)((char*)pLocal8 - (char*)pLocal3) >= (void*)0x4FFE)
+    char* vl;
+    va_start(vl, frame);
+    void* start = &((char*)frameText)[curlen];
+    if ((void*)((char*)start - (char*)frameText) >= (void*)0x4FFE)
     {
-        SErrClearFrameEx(nArg1, 0);
-        SStrCatSafe(pLocal3, (void*)"==>FRAME CLEARED\n", (void*)20480);
-        nLocal4 = (int)SStrLen((char const*)pLocal3);
-        nLocal4 += (int)SStrVPrintf(&((char*)pLocal3)[nLocal4], 0x5000 - (long long)nLocal4, (char const*)pArg2, pLocal7);
+        SErrClearFrameEx(textBlockNum, 0);
+        SStrCatSafe(frameText, (void*)"==>FRAME CLEARED\n", (void*)20480);
+        curlen = (int)SStrLen((char const*)frameText);
+        curlen += (int)SStrVPrintf(&((char*)frameText)[curlen], 0x5000 - (long long)curlen, (char const*)frame, vl);
     }
     else
     {
-        nLocal4 += (int)SStrVPrintf((char*)pLocal8, 0x5000 - (long long)((char*)pLocal8 - (char*)pLocal3), (char const*)pArg2, pLocal7);
+        curlen += (int)SStrVPrintf((char*)start, 0x5000 - (long long)((char*)start - (char*)frameText), (char const*)frame, vl);
     }
-    pLocal2->n00 = nLocal4;
-    pLocal7 = 0;
-    if (nArg1 < 0)
+    blockbase->n00 = curlen;
+    vl = 0;
+    if (textBlockNum < 0)
     {
-        blz::mutex::unlock(&pLocal1->n00);
+        blz::mutex::unlock(&serrstatic->n00);
     }
 }

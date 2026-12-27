@@ -3,6 +3,7 @@
 
 extern unsigned char g_0000000148276E40[];   // 0x0000000148276E40
 int SStrCmpUTF8I(void*, void*, void*);   // 0x00000001437DCB90
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001437DCD20(char*);   // 0x00000001437DCD20
 
 // 0x00000001437DE940
@@ -12,13 +13,13 @@ void* sub_00000001437DE940(char* string, void* search)
     D2_ASSERT(string);
 #line 1067 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\src\\SStr.cpp"
     D2_ASSERT(search);
-    unsigned int nLocal1 = sub_00000001437DCD20((char*)search);
+    unsigned int searchLen = sub_00000001437DCD20((char*)search);
     while (*string)
     {
-        if (!SStrCmpUTF8I(string, search, (void*)(unsigned long long)nLocal1))
+        if (!SStrCmpUTF8I(string, search, (void*)(unsigned long long)searchLen))
             return string;
-        int nLocal2 = g_0000000148276E40[(unsigned long long)(unsigned int)(unsigned char)*string];
-        while (nLocal2-- != 0)
+        int bytes = g_0000000148276E40[(unsigned long long)(unsigned int)(unsigned char)*string];
+        while (bytes-- != 0)
         {
             if (!*string)
                 break;

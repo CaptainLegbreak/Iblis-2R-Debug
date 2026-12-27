@@ -21,43 +21,43 @@ bool sub_00000001437DF920(char);   // 0x00000001437DF920
 unsigned char sub_00000001437DF990(char);   // 0x00000001437DF990
 
 // 0x00000001437DDE90
-void sub_00000001437DDE90(void* pArg1, Object_1437DDE90* pArg2)
+void sub_00000001437DDE90(void* string, Object_1437DDE90* val)
 {
-    pArg2->p00 = 0;
-    pArg2->p08 = 0;
-    unsigned long long nLocal1 = (unsigned long long)pArg1;
-    for (; ((Object_1437DDE90_1*)nLocal1)->n00; ++nLocal1)
+    val->p00 = 0;
+    val->p08 = 0;
+    unsigned long long s = (unsigned long long)string;
+    for (; ((Object_1437DDE90_1*)s)->n00; ++s)
     {
-        if (sub_00000001437DF920(((Object_1437DDE90_1*)nLocal1)->n00))
+        if (sub_00000001437DF920(((Object_1437DDE90_1*)s)->n00))
         {
             break;
         }
     }
-    unsigned long long nLocal2 = nLocal1;
-    for (; ((Object_1437DDE90_2*)nLocal2)->n00; ++nLocal2)
+    unsigned long long e = s;
+    for (; ((Object_1437DDE90_2*)e)->n00; ++e)
     {
-        if (!sub_00000001437DF920(((Object_1437DDE90_2*)nLocal2)->n00))
+        if (!sub_00000001437DF920(((Object_1437DDE90_2*)e)->n00))
         {
             break;
         }
     }
-    long long nLocal3 = nLocal2 - nLocal1;
-    if (nLocal3 > 32)
+    long long c = e - s;
+    if (c > 32)
     {
-        nLocal3 = 32;
+        c = 32;
     }
-    int nLocal4 = 0;
-    --nLocal2;
-    for (; (long long)nLocal4 < nLocal3; ++nLocal4, --nLocal2)
+    int i = 0;
+    --e;
+    for (; (long long)i < c; ++i, --e)
     {
-        void* pLocal5 = (void*)(unsigned long long)(unsigned int)sub_00000001437DF990(((Object_1437DDE90_2*)nLocal2)->n00);
-        if (nLocal4 < 16)
+        void* v = (void*)(unsigned long long)(unsigned int)sub_00000001437DF990(((Object_1437DDE90_2*)e)->n00);
+        if (i < 16)
         {
-            pArg2->p00 = (void*)((long long)pArg2->p00 | (long long)pLocal5 << (nLocal4 << 2));
+            val->p00 = (void*)((long long)val->p00 | (long long)v << (i << 2));
         }
         else
         {
-            pArg2->p08 = (void*)((long long)pArg2->p08 | (long long)pLocal5 << nLocal4 * 4 - 64);
+            val->p08 = (void*)((long long)val->p08 | (long long)v << i * 4 - 64);
         }
     }
 }

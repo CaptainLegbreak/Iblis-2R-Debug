@@ -13,15 +13,15 @@ struct Object_1439EBFB0
 };
 
 // 0x00000001439EBFB0
-void sub_00000001439EBFB0(Object_1439EBFB0* pArg1, Object_1439EBFB0_1* pArg2, Object_1439EBFB0* pArg3)
+void sub_00000001439EBFB0(Object_1439EBFB0* dstPtr, Object_1439EBFB0_1* srcPtr, Object_1439EBFB0* dstEnd)
 {
-    Object_1439EBFB0* pLocal1 = pArg1;
-    Object_1439EBFB0_1* pLocal2 = pArg2;
-    Object_1439EBFB0* pLocal3 = pArg3;
+    Object_1439EBFB0* d = dstPtr;
+    Object_1439EBFB0_1* s = srcPtr;
+    Object_1439EBFB0* e = dstEnd;
     do
     {
-        memcpy(pLocal1, (const void*)pLocal2, 8);
-        ++pLocal1;
-        ++pLocal2;
-    } while (pLocal1 < pLocal3);
+        memcpy(d, (const void*)s, 8);
+        ++d;
+        ++s;
+    } while (d < e);
 }

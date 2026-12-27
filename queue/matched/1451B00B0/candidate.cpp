@@ -25,10 +25,10 @@ void* sub_000000014059CD90(Object_14059CD90*, Object_140384120_1*, void*);   // 
 void* sub_00000001451B00B0(void* pArg1, void* pArg2, void* pArg3)
 {
     Object_1451B00B0 tLocal2;
-    void* pLocal1 = &tLocal2;
-    void* pLocal3 = ((sub_00000001403C03E0_Pair*)pArg3)->Make(pLocal1);
+    void* s2 = &tLocal2;
+    void* pLocal3 = ((sub_00000001403C03E0_Pair*)pArg3)->Make(s2);
     Object_1451B00B0_1 tLocal5;
-    void* pLocal4 = &tLocal5;
-    void* pLocal6 = ((sub_00000001403C03E0_Pair*)pArg2)->Make(pLocal4);
+    void* s1 = &tLocal5;
+    void* pLocal6 = ((sub_00000001403C03E0_Pair*)pArg2)->Make(s1);
     return sub_000000014059CD90((Object_14059CD90*)pArg1, (Object_140384120_1*)pLocal6, pLocal3);
 }

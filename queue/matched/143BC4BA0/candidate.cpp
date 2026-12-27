@@ -10,20 +10,20 @@ struct Object_143BC4BA0
 };
 
 // 0x0000000143BC4BA0
-void sub_0000000143BC4BA0(Object_143BC4BA0* pArg1, Object_143BC4BA0* pArg2)
+void sub_0000000143BC4BA0(Object_143BC4BA0* pArg1, Object_143BC4BA0* other)
 {
-    if (pArg1 == pArg2)
+    if (pArg1 == other)
         return;
-    void* pLocal1 = pArg1->p00;
-    int nLocal2 = pArg1->n08;
-    int nLocal3 = pArg1->n0C;
-    int nLocal4 = pArg1->n10;
-    pArg1->p00 = pArg2->p00;
-    pArg1->n08 = pArg2->n08;
-    pArg1->n0C = pArg2->n0C;
-    pArg1->n10 = pArg2->n10;
-    pArg2->p00 = pLocal1;
-    pArg2->n08 = nLocal2;
-    pArg2->n0C = nLocal3;
-    pArg2->n10 = nLocal4;
+    void* swap_elements = pArg1->p00;
+    int swap_current_size = pArg1->n08;
+    int swap_allocated_size = pArg1->n0C;
+    int swap_total_size = pArg1->n10;
+    pArg1->p00 = other->p00;
+    pArg1->n08 = other->n08;
+    pArg1->n0C = other->n0C;
+    pArg1->n10 = other->n10;
+    other->p00 = swap_elements;
+    other->n08 = swap_current_size;
+    other->n0C = swap_allocated_size;
+    other->n10 = swap_total_size;
 }

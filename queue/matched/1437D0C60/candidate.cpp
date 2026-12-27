@@ -33,34 +33,34 @@ bool sub_00000001437D03E0(void*, void*, void*, void*, void*, int, void*);   // 0
 bool sub_00000001437D08B0(void*, void*, void*, void*, int);   // 0x00000001437D08B0
 
 // 0x00000001437D0C60
-unsigned char sub_00000001437D0C60(void* pArg1, void* pArg2, void* pArg3, void* pArg4, int nArg5, void* pArg6)
+unsigned char sub_00000001437D0C60(void* title, void* message, void* details, void* file, int line, void* ignoreAlways)
 {
     AcquireSRWLockExclusive(g_000000014B087000);
-    pArg1 = pArg1 ? (void*)pArg1 : (void*)g_0000000148274D0F;
-    pArg2 = pArg2 ? (void*)pArg2 : (void*)g_0000000148274D22;
-    pArg3 = pArg3 ? (void*)pArg3 : (void*)g_0000000148274D23;
-    pArg4 = pArg4 ? (void*)pArg4 : (void*)g_0000000148274D26;
-    void* pLocal1 = 0;
-    Object_1437D0C60 tLocal2;
-    tLocal2.n00 = 56;
-    __stosb((unsigned char*)(&tLocal2.n04), 0, 52);
-    tLocal2.n04 = 136;
-    tLocal2.p20 = (void*)124;
-    tLocal2.p30 = GetModuleHandleW((void*)L"SHELL32.dll");
-    ActivateActCtx(CreateActCtxW(&tLocal2), &pLocal1);
+    title = title ? (void*)title : (void*)g_0000000148274D0F;
+    message = message ? (void*)message : (void*)g_0000000148274D22;
+    details = details ? (void*)details : (void*)g_0000000148274D23;
+    file = file ? (void*)file : (void*)g_0000000148274D26;
+    void* cookie = 0;
+    Object_1437D0C60 actCtx;
+    actCtx.n00 = 56;
+    __stosb((unsigned char*)(&actCtx.n04), 0, 52);
+    actCtx.n04 = 136;
+    actCtx.p20 = (void*)124;
+    actCtx.p30 = GetModuleHandleW((void*)L"SHELL32.dll");
+    ActivateActCtx(CreateActCtxW(&actCtx), &cookie);
     void* pLocal3 = 0;
-    void* pLocal4 = LoadLibraryW((void*)L"COMCTL32.DLL");
-    if (pLocal4)
+    void* comctrl32 = LoadLibraryW((void*)L"COMCTL32.DLL");
+    if (comctrl32)
     {
-        pLocal3 = GetProcAddress(pLocal4, (void*)"TaskDialogIndirect");
+        pLocal3 = GetProcAddress(comctrl32, (void*)"TaskDialogIndirect");
     }
     sub_00000001437D03B0();
-    unsigned char nLocal5 = pLocal3 ? (unsigned char)sub_00000001437D03E0(pLocal3, pArg1, pArg2, pArg3, pArg4, nArg5, pArg6) : (unsigned char)sub_00000001437D08B0(pArg1, pArg2, pArg3, pArg4, nArg5);
-    if (pLocal4)
+    unsigned char result = pLocal3 ? (unsigned char)sub_00000001437D03E0(pLocal3, title, message, details, file, line, ignoreAlways) : (unsigned char)sub_00000001437D08B0(title, message, details, file, line);
+    if (comctrl32)
     {
-        FreeLibrary(pLocal4);
+        FreeLibrary(comctrl32);
     }
-    DeactivateActCtx(0, pLocal1);
+    DeactivateActCtx(0, cookie);
     ReleaseSRWLockExclusive(g_000000014B087000);
-    return (unsigned char)nLocal5;
+    return (unsigned char)result;
 }

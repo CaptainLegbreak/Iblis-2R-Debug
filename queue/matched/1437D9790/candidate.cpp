@@ -5,19 +5,19 @@ extern "C" __declspec(dllimport) int GetFileAttributesW(void*);
 extern "C" __declspec(dllimport) int GetLastError();
 
 // 0x00000001437D9790
-int sub_00000001437D9790(void* pArg1)
+int sub_00000001437D9790(void* pszFullPath)
 {
-    if (CreateDirectoryW(pArg1, 0))
+    if (CreateDirectoryW(pszFullPath, 0))
         return 1;
-    int nLocal1 = GetLastError();
-    if (nLocal1 != 183 && nLocal1 != 5)
+    int dwErr = GetLastError();
+    if (dwErr != 183 && dwErr != 5)
         return 0;
     else
     {
-        int nLocal2 = GetFileAttributesW(pArg1);
-        if (nLocal2 == -1)
+        int dwAttrib = GetFileAttributesW(pszFullPath);
+        if (dwAttrib == -1)
             return 0;
-        else if (nLocal2 & 0x10)
+        else if (dwAttrib & 0x10)
             return 1;
         else
             return 0;

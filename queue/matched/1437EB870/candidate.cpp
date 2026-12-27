@@ -42,18 +42,18 @@ void sub_00000001437E84A0(void*, void*, void*);   // 0x00000001437E84A0
 void sub_00000001437EB730(void*, void*, Object_1437EB730*);   // 0x00000001437EB730
 
 // 0x00000001437EB870
-void sub_00000001437EB870(void* pArg1, void* pArg2, Object_1437EB870* pArg3, unsigned char nArg4)
+void sub_00000001437EB870(void* logLineProc, void* logLineProcParam, Object_1437EB870* context, unsigned char logFloatRegisters)
 {
-    sub_00000001437E84A0(pArg1, pArg2, (void*)"x64 Registers");
-    ((void (*)(void*, void*, void*, void*, void*, void*))pArg1)(pArg2, (void*)"RAX=%016llX  RCX=%016llX  RDX=%016llX  RBX=%016llX", pArg3->p78, pArg3->p80, pArg3->p88, pArg3->p90);
-    ((void (*)(void*, void*, void*, void*, void*, void*))pArg1)(pArg2, (void*)"RSP=%016llX  RBP=%016llX  RSI=%016llX  RDI=%016llX", pArg3->p98, pArg3->pA0, pArg3->pA8, pArg3->pB0);
-    ((void (*)(void*, void*, void*, void*, void*, void*))pArg1)(pArg2, (void*)"R8 =%016llX  R9 =%016llX  R10=%016llX  R11=%016llX", pArg3->pB8, pArg3->pC0, pArg3->pC8, pArg3->pD0);
-    ((void (*)(void*, void*, void*, void*, void*, void*))pArg1)(pArg2, (void*)"R12=%016llX  R13=%016llX  R14=%016llX  R15=%016llX", pArg3->pD8, pArg3->pE0, pArg3->pE8, pArg3->pF0);
-    ((void (*)(void*, void*, void*, int, int))pArg1)(pArg2, (void*)"RIP=%016llX  CSR=%08X          FLG=%08X", pArg3->pF8, pArg3->n34, pArg3->n44);
-    ((void(*)(void*, const char*, ...))pArg1)(pArg2, "CS =%04X      DS =%04X      ES =%04X      SS =%04X      FS =%04X      GS =%04X", pArg3->n38, pArg3->n3A, pArg3->n3C, pArg3->n42, pArg3->n3E, pArg3->n40);
-    ((void (*)(void*, void*))pArg1)(pArg2, g_00000001482773CF);
-    if (nArg4 && pArg3->n30 & 0x100008)
+    sub_00000001437E84A0(logLineProc, logLineProcParam, (void*)"x64 Registers");
+    ((void (*)(void*, void*, void*, void*, void*, void*))logLineProc)(logLineProcParam, (void*)"RAX=%016llX  RCX=%016llX  RDX=%016llX  RBX=%016llX", context->p78, context->p80, context->p88, context->p90);
+    ((void (*)(void*, void*, void*, void*, void*, void*))logLineProc)(logLineProcParam, (void*)"RSP=%016llX  RBP=%016llX  RSI=%016llX  RDI=%016llX", context->p98, context->pA0, context->pA8, context->pB0);
+    ((void (*)(void*, void*, void*, void*, void*, void*))logLineProc)(logLineProcParam, (void*)"R8 =%016llX  R9 =%016llX  R10=%016llX  R11=%016llX", context->pB8, context->pC0, context->pC8, context->pD0);
+    ((void (*)(void*, void*, void*, void*, void*, void*))logLineProc)(logLineProcParam, (void*)"R12=%016llX  R13=%016llX  R14=%016llX  R15=%016llX", context->pD8, context->pE0, context->pE8, context->pF0);
+    ((void (*)(void*, void*, void*, int, int))logLineProc)(logLineProcParam, (void*)"RIP=%016llX  CSR=%08X          FLG=%08X", context->pF8, context->n34, context->n44);
+    ((void(*)(void*, const char*, ...))logLineProc)(logLineProcParam, "CS =%04X      DS =%04X      ES =%04X      SS =%04X      FS =%04X      GS =%04X", context->n38, context->n3A, context->n3C, context->n42, context->n3E, context->n40);
+    ((void (*)(void*, void*))logLineProc)(logLineProcParam, g_00000001482773CF);
+    if (logFloatRegisters && context->n30 & 0x100008)
     {
-        sub_00000001437EB730(pArg1, pArg2, (Object_1437EB730*)(&pArg3->n100));
+        sub_00000001437EB730(logLineProc, logLineProcParam, (Object_1437EB730*)(&context->n100));
     }
 }

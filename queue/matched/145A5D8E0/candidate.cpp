@@ -65,12 +65,12 @@ int sub_0000000145A5D8E0(Object_145A5D8E0* pArg1, unsigned short nArg2)
     {
         return sub_0000000145366510();
     }
-    unsigned short nLocal1 = sub_0000000145366510();
+    unsigned short prev = sub_0000000145366510();
     if (pArg1->p10 > (void*)pArg1->n08)
     {
         Object_145A5D8E0_1* pLocal2 = (Object_145A5D8E0_1*)((char*)pArg1->p10 - 2);
         pArg1->p10 = pLocal2;
-        nLocal1 = sub_0000000145366F80(pLocal2->n00);
+        prev = sub_0000000145366F80(pLocal2->n00);
     }
     else
     {
@@ -82,15 +82,15 @@ int sub_0000000145A5D8E0(Object_145A5D8E0* pArg1, unsigned short nArg2)
         {
             return sub_0000000145366510();
         }
-        nLocal1 = ((Interface_145A5D8E0*)pArg1)->vf7();
-        if (nLocal1 == (unsigned short)sub_0000000145366510())
+        prev = ((Interface_145A5D8E0*)pArg1)->vf7();
+        if (prev == (unsigned short)sub_0000000145366510())
         {
             return sub_0000000145366510();
         }
     }
-    if (nLocal1 == nArg2 || nArg2 == (unsigned short)sub_0000000145366510())
+    if (prev == nArg2 || nArg2 == (unsigned short)sub_0000000145366510())
     {
-        return nLocal1;
+        return prev;
     }
     sub_0000000145A5DFF0(pArg1);
     pArg1->n5C = sub_0000000145366F70(nArg2);

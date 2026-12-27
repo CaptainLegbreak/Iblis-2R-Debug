@@ -11,16 +11,16 @@ struct Object_1439EADF0
 };
 
 // 0x00000001439EADF0
-int sub_00000001439EADF0(Object_1439EADF0* pArg1, long long nArg2, unsigned int nArg3)
+int sub_00000001439EADF0(Object_1439EADF0* LZ4_dict, long long safeBuffer, unsigned int dictSize)
 {
-    Object_1439EADF0* pLocal1 = pArg1;
-    long long nLocal2 = (unsigned long long)pLocal1->n4018 + pLocal1->n4008;
-    if (nArg3 > 0x10000)
-        nArg3 = 0x10000;
-    if (nArg3 > pLocal1->n4018)
-        nArg3 = pLocal1->n4018;
-    memcpy((void*)nArg2, (const void*)(nLocal2 - (long long)(int)nArg3), (long long)(int)nArg3);
-    pLocal1->n4008 = nArg2;
-    pLocal1->n4018 = nArg3;
-    return nArg3;
+    Object_1439EADF0* dict = LZ4_dict;
+    long long previousDictEnd = (unsigned long long)dict->n4018 + dict->n4008;
+    if (dictSize > 0x10000)
+        dictSize = 0x10000;
+    if (dictSize > dict->n4018)
+        dictSize = dict->n4018;
+    memcpy((void*)safeBuffer, (const void*)(previousDictEnd - (long long)(int)dictSize), (long long)(int)dictSize);
+    dict->n4008 = safeBuffer;
+    dict->n4018 = dictSize;
+    return dictSize;
 }

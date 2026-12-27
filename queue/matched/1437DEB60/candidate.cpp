@@ -16,12 +16,12 @@ void sub_00000001437DEB60()
 {
     if (!g_000000014B089CA0)
     {
-        for (int nLocal1 = 0; nLocal1 < 20; ++nLocal1)
+        for (int level = 0; level < 20; ++level)
         {
-            for (int nLocal2 = 0; nLocal2 < 10; ++nLocal2)
+            for (int digit = 0; digit < 10; ++digit)
             {
-                double dLocal3 = (double)nLocal2;
-                (&g_000000014B089520[nLocal1])->ad00[nLocal2] = dLocal3 * sub_00000001437E1190(10.0, -1 - nLocal1);
+                double dLocal3 = (double)digit;
+                (&g_000000014B089520[level])->ad00[digit] = dLocal3 * sub_00000001437E1190(10.0, -1 - level);
             }
         }
     }

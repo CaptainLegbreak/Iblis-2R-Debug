@@ -10,9 +10,9 @@ struct Object_1458165D0
 void* sub_00000001458165A0(void*, void*);   // 0x00000001458165A0
 
 // 0x00000001458165D0
-void* sub_00000001458165D0(Object_1458165D0* pArg1, int* pArg2, void* pArg3)
+void* sub_00000001458165D0(Object_1458165D0* pArg1, int* x, void* pArg3)
 {
     sub_00000001458165A0(pArg1, pArg3);
-    pArg1->n04 = *pArg2;
+    pArg1->n04 = *x;
     return pArg1;
 }

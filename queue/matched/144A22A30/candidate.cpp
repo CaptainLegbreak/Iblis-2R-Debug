@@ -19,10 +19,10 @@ void sub_00000001433B52C0(void*, void*);   // 0x00000001433B52C0
 void sub_0000000144A229E0(void*, void*);   // 0x0000000144A229E0
 
 // 0x0000000144A22A30
-void sub_0000000144A22A30(Object_144A22A30* pArg1, unsigned short nArg2)
+void sub_0000000144A22A30(Object_144A22A30* pArg1, unsigned short c)
 {
-    unsigned long long nLocal1 = pArg1->n08 + 1;
-    sub_00000001433B52C0(pArg1, (void*)nLocal1);
-    sub_0000000144A229E0((short*)pArg1->p00 + (pArg1->n08), &nArg2);
-    sub_00000001433B1A80((Object_1433B1A80*)pArg1, (void*)nLocal1);
+    unsigned long long new_len = pArg1->n08 + 1;
+    sub_00000001433B52C0(pArg1, (void*)new_len);
+    sub_0000000144A229E0((short*)pArg1->p00 + (pArg1->n08), &c);
+    sub_00000001433B1A80((Object_1433B1A80*)pArg1, (void*)new_len);
 }

@@ -61,44 +61,44 @@ void sub_00000001435488D0(Object_143533210*, unsigned int);   // 0x0000000143548
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x00000001437C6A80
-void sub_00000001437C6A80(Object_1437C6A80* pArg1, unsigned int nArg2)
+void sub_00000001437C6A80(Object_1437C6A80* pArg1, unsigned int newSize)
 {
-    void* pLocal1 = 0;
-    unsigned int nLocal2 = 0;
-    unsigned int nLocal3 = 0;
+    void* data = 0;
+    unsigned int size = 0;
+    unsigned int capacity = 0;
     if (sub_0000000143533330((long long*)pArg1))
     {
-        pLocal1 = &pArg1->n08;
-        nLocal2 = sub_00000001435472B0((Object_1435472B0*)pArg1);
-        nLocal3 = 23;
+        data = &pArg1->n08;
+        size = sub_00000001435472B0((Object_1435472B0*)pArg1);
+        capacity = 23;
     }
     else
     {
         Object_1437C6A80_1* pLocal4 = (Object_1437C6A80_1*)sub_0000000143533210((Object_143533210*)pArg1);
-        pLocal1 = pLocal4->p00;
-        nLocal2 = pLocal4->n08;
-        nLocal3 = pLocal4->n0C;
+        data = pLocal4->p00;
+        size = pLocal4->n08;
+        capacity = pLocal4->n0C;
     }
-    if (nArg2 <= nLocal3)
+    if (newSize <= capacity)
     {
         return;
     }
-    int nLocal5 = nLocal3 + nLocal3 / 2;
-    nArg2 = ((Object_1437C6A80_2*)sub_0000000140547730((Object_140547730*)(&nArg2), (Object_140547730_1*)(&nLocal5)))->n00;
+    int nLocal5 = capacity + capacity / 2;
+    newSize = ((Object_1437C6A80_2*)sub_0000000140547730((Object_140547730*)(&newSize), (Object_140547730_1*)(&nLocal5)))->n00;
     int nLocal6 = 8;
-    nArg2 = ((Object_1437C6A80_2*)sub_0000000140547730((Object_140547730*)(&nLocal6), (Object_140547730_1*)(&nArg2)))->n00;
+    newSize = ((Object_1437C6A80_2*)sub_0000000140547730((Object_140547730*)(&nLocal6), (Object_140547730_1*)(&newSize)))->n00;
     void* pLocal7 = sub_0000000143532A80((long long*)pArg1);
-    void* mem = ((Interface_1437C6A80*)pLocal7)->vf1(TempA{ (void*)(unsigned long long)(nArg2 + 1) }, 16);
+    void* mem = ((Interface_1437C6A80*)pLocal7)->vf1(TempA{ (void*)(unsigned long long)(newSize + 1) }, 16);
 #line 181 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\src\\string_buffer.cpp"
     D2_ASSERT_TEXT(mem, "mem != nullptr");
-    memcpy(mem, pLocal1, (unsigned long long)nLocal2);
+    memcpy(mem, data, (unsigned long long)size);
     if (!sub_0000000143533330((long long*)pArg1))
     {
         void* pLocal9 = sub_0000000143532A80((long long*)pArg1);
-        ((Interface_1437C6A80_1*)pLocal9)->vf4(pLocal1);
+        ((Interface_1437C6A80_1*)pLocal9)->vf4(data);
     }
     Object_1437C6A80_3* pLocal10 = (Object_1437C6A80_3*)sub_0000000143533210((Object_143533210*)pArg1);
-    pLocal10->n0C = nArg2;
+    pLocal10->n0C = newSize;
     pLocal10->p00 = mem;
-    sub_00000001435488D0((Object_143533210*)pArg1, nLocal2);
+    sub_00000001435488D0((Object_143533210*)pArg1, size);
 }

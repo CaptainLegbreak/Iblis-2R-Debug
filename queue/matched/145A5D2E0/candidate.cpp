@@ -20,14 +20,14 @@ void sub_00000001403BEBB0(void*);   // 0x00000001403BEBB0
 void* sub_00000001431F7480(Object_1431F7480*, void*, void*);   // 0x00000001431F7480
 
 // 0x0000000145A5D2E0
-void* sub_0000000145A5D2E0(Object_145A5D2E0* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000145A5D2E0(Object_145A5D2E0* pArg1, void* fp, void* bufsize)
 {
     sub_00000001403BEBB0(pArg1);
     pArg1->p00 = g_0000000148174168;
-    pArg1->p38 = pArg2;
+    pArg1->p38 = fp;
     pArg1->n40 = 0;
     pArg1->p48 = 0;
     pArg1->n59 = 0;
-    sub_00000001431F7480((Object_1431F7480*)pArg1, 0, pArg3);
+    sub_00000001431F7480((Object_1431F7480*)pArg1, 0, bufsize);
     return pArg1;
 }

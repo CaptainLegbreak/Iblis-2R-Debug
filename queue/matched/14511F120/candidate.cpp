@@ -5,10 +5,10 @@
 // 0x000000014511F120
 void sub_000000014511F120(void* pArg1)
 {
-    void* pLocal1 = 0;
-    if (pLocal1 && true)
+    void* rem = 0;
+    if (rem && true)
     {
-        int nLocal2 = (1 << (long long)pLocal1) - 1;
-        ((int*)pArg1)[0] &= nLocal2;
+        int mask = (1 << (long long)rem) - 1;
+        ((int*)pArg1)[0] &= mask;
     }
 }

@@ -18,33 +18,34 @@ unsigned long long SStrLen(char const*);   // 0x00000001403B7930
 void* SStrCatSafe(void*, void*, void*);   // 0x00000001403ED400
 void SErrClearFrame(void*);   // 0x00000001437D69C0
 long long SStrVPrintf(char*, unsigned long long, char const*, char*);   // 0x00000001437DD010
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001437E1C10();   // 0x00000001437E1C10
 void* sub_000000014536A1D0(int);   // 0x000000014536A1D0
 
 // 0x00000001437D69E0
-void SErrAddFrameText(void* pArg1, ...)
+void SErrAddFrameText(void* frame, ...)
 {
-    Object_1437D69E0_1* pLocal1 = (Object_1437D69E0_1*)sub_000000014536A1D0(((Object_1437D69E0*)sub_00000001437E1C10())->n11020);
-    if (!pLocal1)
+    Object_1437D69E0_1* base = (Object_1437D69E0_1*)sub_000000014536A1D0(((Object_1437D69E0*)sub_00000001437E1C10())->n11020);
+    if (!base)
     {
         return;
     }
-    int nLocal2 = pLocal1->n00;
-    void* pLocal3 = &pLocal1->n04;
-    char* pLocal4;
-    va_start(pLocal4, pArg1);
-    void* pLocal5 = &((char*)pLocal3)[nLocal2];
-    if ((void*)((char*)pLocal5 - (char*)pLocal3) >= (void*)0x4FFE)
+    int curlen = base->n00;
+    void* frameText = &base->n04;
+    char* vl;
+    va_start(vl, frame);
+    void* start = &((char*)frameText)[curlen];
+    if ((void*)((char*)start - (char*)frameText) >= (void*)0x4FFE)
     {
         SErrClearFrame(0);
-        SStrCatSafe(pLocal3, (void*)"==>FRAME CLEARED\n", (void*)20480);
-        nLocal2 = (int)SStrLen((char const*)pLocal3);
-        nLocal2 += (int)SStrVPrintf(&((char*)pLocal3)[nLocal2], 0x5000 - (long long)nLocal2, (char const*)pArg1, pLocal4);
+        SStrCatSafe(frameText, (void*)"==>FRAME CLEARED\n", (void*)20480);
+        curlen = (int)SStrLen((char const*)frameText);
+        curlen += (int)SStrVPrintf(&((char*)frameText)[curlen], 0x5000 - (long long)curlen, (char const*)frame, vl);
     }
     else
     {
-        nLocal2 += (int)SStrVPrintf((char*)pLocal5, 0x5000 - (long long)((char*)pLocal5 - (char*)pLocal3), (char const*)pArg1, pLocal4);
+        curlen += (int)SStrVPrintf((char*)start, 0x5000 - (long long)((char*)start - (char*)frameText), (char const*)frame, vl);
     }
-    pLocal1->n00 = nLocal2;
-    pLocal4 = 0;
+    base->n00 = curlen;
+    vl = 0;
 }

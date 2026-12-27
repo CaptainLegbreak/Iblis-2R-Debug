@@ -7,15 +7,18 @@ struct Object_1437D66F0
 };
 
 void sub_00000001437D78E0(int, void*, int, int, void*, unsigned char, int, void*);   // 0x00000001437D78E0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001437D8C40(void*, void*, int);   // 0x00000001437D8C40
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001437D8E20(void*, void*, void*, int);   // 0x00000001437D8E20
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001437DC470(void*);   // 0x00000001437DC470
 
 // 0x00000001437D66F0
-void sub_00000001437D66F0(int nArg1, void* pArg2, int nArg3, void* pArg4, unsigned char nArg5, int nArg6, int nArg7)
+void sub_00000001437D66F0(int errorcode, void* filename, int linenumber, void* description, unsigned char recoverable, int exitcode, int numFramesToSkip)
 {
-    Object_1437D66F0 tLocal1;
-    sub_00000001437D8C40(&tLocal1, nullptr, nArg7 + 1);
-    sub_00000001437D8E20(&tLocal1, pArg4, pArg2, nArg3);
-    sub_00000001437D78E0(nArg1, pArg2, nArg3, nArg7 + 1, pArg4, nArg5, nArg6, sub_00000001437DC470(&tLocal1));
+    Object_1437D66F0 stormException;
+    sub_00000001437D8C40(&stormException, nullptr, numFramesToSkip + 1);
+    sub_00000001437D8E20(&stormException, description, filename, linenumber);
+    sub_00000001437D78E0(errorcode, filename, linenumber, numFramesToSkip + 1, description, recoverable, exitcode, sub_00000001437DC470(&stormException));
 }

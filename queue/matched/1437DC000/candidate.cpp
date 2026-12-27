@@ -12,8 +12,8 @@ extern "C" __declspec(dllimport) void CloseHandle(void*);
 // 0x00000001437DC000
 void sub_00000001437DC000(Object_1437DC000* pArg1)
 {
-    for (unsigned long long nLocal1 = 0; nLocal1 < *pArg1->p00; ++nLocal1)
+    for (unsigned long long n = 0; n < *pArg1->p00; ++n)
     {
-        CloseHandle(pArg1->p08[nLocal1]);
+        CloseHandle(pArg1->p08[n]);
     }
 }

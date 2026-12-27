@@ -15,14 +15,14 @@ void* sub_00000001437DBFF0(void*);   // 0x00000001437DBFF0
 int sub_00000001437DC370(void*, void*, ...);   // 0x00000001437DC370
 
 // 0x00000001437DA020
-void sub_00000001437DA020(void* pArg1, void* pArg2, void* pArg3, char* pArg4, int nArg5)
+void sub_00000001437DA020(void* logfile, void* errorStr, void* description, char* fileName, int lineNumber)
 {
-    Object_1437DA020 tLocal1;
-    sub_00000001437DBDF0(&tLocal1, (void*)"<Exception.IssueType> Exception\r\n<BlizzardError.Summary:>\r\n%s %s", pArg2 ? pArg2 : g_00000001482762F6, pArg3 ? pArg3 : g_00000001482762F5);
-    if (nArg5 > 0)
-        sub_00000001437DC370(&tLocal1, (void*)" at %s(%u)", pArg4, nArg5);
-    else if (pArg4 && *pArg4)
-        sub_00000001437DC370(&tLocal1, (void*)"\r\n%s", pArg4);
-    sub_00000001437D9920(pArg1, sub_00000001437DBFF0(&tLocal1));
-    sub_00000001437D9810(pArg1, (void*)"<:BlizzardError.Summary>");
+    Object_1437DA020 blizzardErrorException;
+    sub_00000001437DBDF0(&blizzardErrorException, (void*)"<Exception.IssueType> Exception\r\n<BlizzardError.Summary:>\r\n%s %s", errorStr ? errorStr : g_00000001482762F6, description ? description : g_00000001482762F5);
+    if (lineNumber > 0)
+        sub_00000001437DC370(&blizzardErrorException, (void*)" at %s(%u)", fileName, lineNumber);
+    else if (fileName && *fileName)
+        sub_00000001437DC370(&blizzardErrorException, (void*)"\r\n%s", fileName);
+    sub_00000001437D9920(logfile, sub_00000001437DBFF0(&blizzardErrorException));
+    sub_00000001437D9810(logfile, (void*)"<:BlizzardError.Summary>");
 }

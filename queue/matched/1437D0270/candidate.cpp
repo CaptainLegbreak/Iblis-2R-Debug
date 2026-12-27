@@ -14,15 +14,15 @@ void* sub_00000001437D1360(void*, void*);   // 0x00000001437D1360
 void* sub_00000001437D1390(void*, void*);   // 0x00000001437D1390
 
 // 0x00000001437D0270
-void sub_00000001437D0270(void* pArg1, int nArg2, void* pArg3, void* pArg4)
+void sub_00000001437D0270(void* file, int line, void* stringW, void* stringWCount)
 {
-    Object_1437D0270 tLocal1;
-    sub_00000001437D1390(&tLocal1, pArg1);
-    if (nArg2 != 0)
+    Object_1437D0270 fileLine;
+    sub_00000001437D1390(&fileLine, file);
+    if (line != 0)
     {
-        long long nLocal2 = (long long)sub_00000001437D1360(&tLocal1, (void*)"(");
-        bcToString(&tLocal1.an00[nLocal2], (void*)((unsigned long long)(unsigned int)sub_00000001437D1330(&tLocal1) - nLocal2), nArg2);
-        sub_00000001437D1360(&tLocal1, (void*)")");
+        long long length = (long long)sub_00000001437D1360(&fileLine, (void*)"(");
+        bcToString(&fileLine.an00[length], (void*)((unsigned long long)(unsigned int)sub_00000001437D1330(&fileLine) - length), line);
+        sub_00000001437D1360(&fileLine, (void*)")");
     }
-    sub_00000001437D0050(&tLocal1, pArg3, pArg4);
+    sub_00000001437D0050(&fileLine, stringW, stringWCount);
 }

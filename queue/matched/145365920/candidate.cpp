@@ -11,15 +11,15 @@ struct Object_145365920
 };
 
 extern char g_00000001494067B8[];   // 0x00000001494067B8
-void* sub_000000014376D780(void*);   // 0x000000014376D780
+void* Url_14376D780(void*);   // 0x000000014376D780
 void* sub_0000000145365890(void*);   // 0x0000000145365890
 
 // 0x0000000145365920
-void* sub_0000000145365920(Object_145365920* pArg1, int nArg2)
+void* sub_0000000145365920(Object_145365920* pArg1, int which)
 {
     sub_0000000145365890(pArg1);
     pArg1->p00 = g_00000001494067B8;
-    sub_000000014376D780(&pArg1->n38);
-    pArg1->n70 = nArg2;
+    Url_14376D780(&pArg1->n38);
+    pArg1->n70 = which;
     return pArg1;
 }

@@ -16,7 +16,7 @@ struct Object_1437DCDC0
 void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001437DCDC0
-int sub_00000001437DCDC0(unsigned long long nArg1, unsigned long long nArg2)
+int sub_00000001437DCDC0(unsigned long long nArg1, unsigned long long maxBytes)
 {
     if (!nArg1)
     {
@@ -25,15 +25,15 @@ int sub_00000001437DCDC0(unsigned long long nArg1, unsigned long long nArg2)
         sub_00000001437D6850(87);
         return 0;
     }
-    int nLocal1 = 0;
+    int length = 0;
     void* pLocal2;
-    while (((Object_1437DCDC0*)nArg1)->n00 && (pLocal2 = (void*)nArg2, --nArg2, pLocal2))
+    while (((Object_1437DCDC0*)nArg1)->n00 && (pLocal2 = (void*)maxBytes, --maxBytes, pLocal2))
     {
         if ((((Object_1437DCDC0*)nArg1)->n00 & 192) != 128)
         {
-            ++nLocal1;
+            ++length;
         }
         ++nArg1;
     }
-    return nLocal1;
+    return length;
 }

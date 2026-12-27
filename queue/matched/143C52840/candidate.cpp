@@ -16,9 +16,9 @@ struct Object_143C52840
 void* sub_0000000143C52810(void*, void*);   // 0x0000000143C52810
 
 // 0x0000000143C52840
-void* sub_0000000143C52840(Object_143C52840* pArg1, Object_143C52840_1* pArg2)
+void* sub_0000000143C52840(Object_143C52840* pArg1, Object_143C52840_1* x)
 {
-    pArg1->n04 = pArg2->n04;
-    sub_0000000143C52810(pArg1, pArg2);
+    pArg1->n04 = x->n04;
+    sub_0000000143C52810(pArg1, x);
     return pArg1;
 }

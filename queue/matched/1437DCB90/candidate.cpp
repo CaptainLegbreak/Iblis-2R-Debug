@@ -14,20 +14,20 @@ struct Object_1437DCB90_1
 int sub_00000001437DF040(char**, unsigned int*, unsigned int*);   // 0x00000001437DF040
 
 // 0x00000001437DCB90
-int SStrCmpUTF8I(Object_1437DCB90* pArg1, Object_1437DCB90_1* pArg2, unsigned long long nArg3)
+int SStrCmpUTF8I(Object_1437DCB90* string1, Object_1437DCB90_1* string2, unsigned long long maxchars)
 {
     void* pLocal1;
-    while ((pArg1->n00 || pArg2->n00) && (pLocal1 = (void*)nArg3, --nArg3, pLocal1))
+    while ((string1->n00 || string2->n00) && (pLocal1 = (void*)maxchars, --maxchars, pLocal1))
     {
-        unsigned int nLocal2;
-        unsigned int nLocal3;
-        sub_00000001437DF040((char**)(&pArg1), &nLocal2, &nLocal3);
-        unsigned int nLocal4;
-        unsigned int nLocal5;
-        sub_00000001437DF040((char**)(&pArg2), &nLocal4, &nLocal5);
-        if (nLocal3 != nLocal5)
+        unsigned int c1;
+        unsigned int u1;
+        sub_00000001437DF040((char**)(&string1), &c1, &u1);
+        unsigned int c2;
+        unsigned int u2;
+        sub_00000001437DF040((char**)(&string2), &c2, &u2);
+        if (u1 != u2)
         {
-            return nLocal3 - nLocal5;
+            return u1 - u2;
         }
     }
     return 0;

@@ -12,9 +12,9 @@ bool sub_00000001437DA490(int, void*, int, ...);   // 0x00000001437DA490
 // iblis: differs this caller does not show the class behind the pointer
 
 // 0x00000001437D68C0
-bool sub_00000001437D68C0(int nArg1, void* pArg2, int nArg3)
+bool sub_00000001437D68C0(int errorcode, void* pArg2, int nArg3)
 {
-    int nLocal1 = 0;
+    int intrn_valresult = 0;
     while (true)
     {
         if (!pArg2)
@@ -29,13 +29,13 @@ bool sub_00000001437D68C0(int nArg1, void* pArg2, int nArg3)
             D2_ASSERT_FAIL("bufferchars");
             break;
         }
-        nLocal1 = 1;
+        intrn_valresult = 1;
         break;
     }
-    if (nLocal1 == 0)
+    if (intrn_valresult == 0)
     {
         sub_00000001437D6850(87);
         return false;
     }
-    return sub_00000001437DA490(nArg1, pArg2, nArg3, nArg1 & 0xFFFF, nArg1);
+    return sub_00000001437DA490(errorcode, pArg2, nArg3, errorcode & 0xFFFF, errorcode);
 }

@@ -4,10 +4,10 @@ void* sub_0000000140335350(void*, void*);   // 0x0000000140335350
 void sub_0000000144B24070(void*, void*, void*, unsigned char);   // 0x0000000144B24070
 
 // 0x0000000144B23D60
-void* sub_0000000144B23D60(void* pArg1, void* pArg2, void* pArg3, void* pArg4)
+void* sub_0000000144B23D60(void* pArg1, void* begin, void* end, void* alloc)
 {
-    sub_0000000140335350(pArg1, pArg4);
+    sub_0000000140335350(pArg1, alloc);
     unsigned char nLocal1;
-    sub_0000000144B24070(pArg1, pArg2, pArg3, nLocal1);
+    sub_0000000144B24070(pArg1, begin, end, nLocal1);
     return pArg1;
 }

@@ -25,58 +25,59 @@ struct Object_1439EC560_1
 
 unsigned short sub_00000001439EBDF0(void*);   // 0x00000001439EBDF0
 // iblis: differs the result is used here as unsigned short
-int sub_00000001439EBE20(void*);   // 0x00000001439EBE20
+int LZ4_read32(void*);   // 0x00000001439EBE20
 void* sub_00000001439EBE50(void*);   // 0x00000001439EBE50
-void* sub_00000001439EC4C0(void*);   // 0x00000001439EC4C0
+void* LZ4_NbCommonBytes(void*);   // 0x00000001439EC4C0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001439EC560
-unsigned long long sub_00000001439EC560(unsigned long long nArg1, Object_1439EC560_1* pArg2, void* pArg3)
+unsigned long long sub_00000001439EC560(unsigned long long pIn, Object_1439EC560_1* pMatch, void* pInLimit)
 {
-    void* pLocal1 = (void*)nArg1;
-    if (((void*)nArg1 < (char*)pArg3 - 7) != false)
+    void* pLocal1 = (void*)pIn;
+    if (((void*)pIn < (char*)pInLimit - 7) != false)
     {
-        void* pLocal3 = (void*)((long long)sub_00000001439EBE50(pArg2) ^ (long long)sub_00000001439EBE50((void*)nArg1));
+        void* pLocal3 = (void*)((long long)sub_00000001439EBE50(pMatch) ^ (long long)sub_00000001439EBE50((void*)pIn));
         if (!pLocal3)
         {
-            nArg1 += 8;
-            pArg2 = (Object_1439EC560_1*)(&pArg2->n08);
+            pIn += 8;
+            pMatch = (Object_1439EC560_1*)(&pMatch->n08);
         }
         else
         {
-            return (unsigned long long)sub_00000001439EC4C0(pLocal3);
+            return (unsigned long long)LZ4_NbCommonBytes(pLocal3);
         }
     }
-    while (((void*)nArg1 < (char*)pArg3 - 7) != false)
+    while (((void*)pIn < (char*)pInLimit - 7) != false)
     {
-        void* pLocal5 = (void*)((long long)sub_00000001439EBE50(pArg2) ^ (long long)sub_00000001439EBE50((void*)nArg1));
-        if (!pLocal5)
+        void* diff = (void*)((long long)sub_00000001439EBE50(pMatch) ^ (long long)sub_00000001439EBE50((void*)pIn));
+        if (!diff)
         {
-            nArg1 += 8;
-            pArg2 = (Object_1439EC560_1*)(&pArg2->n08);
+            pIn += 8;
+            pMatch = (Object_1439EC560_1*)(&pMatch->n08);
             continue;
         }
-        nArg1 += (unsigned int)sub_00000001439EC4C0(pLocal5);
-        return nArg1 - (long long)pLocal1;
+        pIn += (unsigned int)LZ4_NbCommonBytes(diff);
+        return pIn - (long long)pLocal1;
     }
-    if (true && (void*)nArg1 < (char*)pArg3 - 3)
+    if (true && (void*)pIn < (char*)pInLimit - 3)
     {
-        if (sub_00000001439EBE20(pArg2) == sub_00000001439EBE20((void*)nArg1))
+        if (LZ4_read32(pMatch) == LZ4_read32((void*)pIn))
         {
-            nArg1 += 4;
-            pArg2 = (Object_1439EC560_1*)(&pArg2->n04);
+            pIn += 4;
+            pMatch = (Object_1439EC560_1*)(&pMatch->n04);
         }
     }
-    if ((void*)nArg1 < (char*)pArg3 - 1)
+    if ((void*)pIn < (char*)pInLimit - 1)
     {
-        if (sub_00000001439EBDF0(pArg2) == sub_00000001439EBDF0((void*)nArg1))
+        if (sub_00000001439EBDF0(pMatch) == sub_00000001439EBDF0((void*)pIn))
         {
-            nArg1 += 2;
-            pArg2 = (Object_1439EC560_1*)(&pArg2->n02);
+            pIn += 2;
+            pMatch = (Object_1439EC560_1*)(&pMatch->n02);
         }
     }
-    if ((void*)nArg1 < pArg3 && pArg2->n00 == ((Object_1439EC560*)nArg1)->n00)
+    if ((void*)pIn < pInLimit && pMatch->n00 == ((Object_1439EC560*)pIn)->n00)
     {
-        ++nArg1;
+        ++pIn;
     }
-    return nArg1 - (long long)pLocal1;
+    return pIn - (long long)pLocal1;
 }

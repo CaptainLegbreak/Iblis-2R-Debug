@@ -38,33 +38,33 @@ struct Group_1437E9F60_6
 };
 
 // 0x00000001437E9F60
-void sub_00000001437E9F60(int nArg1, void* pArg2, void* pArg3, Object_1437E9F60* pArg4)
+void sub_00000001437E9F60(int logOptions, void* logLineProc, void* logLineProcParam, Object_1437E9F60* stackFrame)
 {
-    void* pLocal1 = pArg4->p00;
-    Object_1437E9F60_3 tLocal5;
-    Object_1437E9F60_1 tLocal3;
-    int nLocal7;
-    Group_1437E9F60_6 tGroup6;
+    void* address = stackFrame->p00;
+    Object_1437E9F60_3 symbolDisplacement;
+    Object_1437E9F60_1 moduleName;
+    int lineNumber;
+    Group_1437E9F60_6 fileName;
 
-    int nLocal2 = sub_00000001437E9C60(pLocal1, &tLocal3, (void*)32, &tGroup6.tLocal4, (void*)256, &tLocal5, tGroup6.aLocal6, 260, &nLocal7);
-    if (nLocal2 & 1)
+    int err = sub_00000001437E9C60(address, &moduleName, (void*)32, &fileName.tLocal4, (void*)256, &symbolDisplacement, fileName.aLocal6, 260, &lineNumber);
+    if (err & 1)
     {
-        sub_00000001437E89D0(nArg1, pArg2, pArg3, (void*)"**** SymGetModuleInfo() failed, error: %d", GetLastError());
+        sub_00000001437E89D0(logOptions, logLineProc, logLineProcParam, (void*)"**** SymGetModuleInfo() failed, error: %d", GetLastError());
     }
-    if (nLocal2 & 2)
+    if (err & 2)
     {
-        sub_00000001437E89D0(nArg1, pArg2, pArg3, (void*)"**** SymGetLineFromAddr() failed, error: %d", GetLastError());
+        sub_00000001437E89D0(logOptions, logLineProc, logLineProcParam, (void*)"**** SymGetLineFromAddr() failed, error: %d", GetLastError());
     }
-    if (nLocal2 & 4)
+    if (err & 4)
     {
-        sub_00000001437E89D0(nArg1, pArg2, pArg3, (void*)"**** SymGetSymFromAddr() failed, error: %d", GetLastError());
+        sub_00000001437E89D0(logOptions, logLineProc, logLineProcParam, (void*)"**** SymGetSymFromAddr() failed, error: %d", GetLastError());
     }
-    if (nArg1 & 0x40000)
+    if (logOptions & 0x40000)
     {
-        void* pLocal8 = (char)tGroup6.aLocal6[0] ? (void*)"%016llX %-12s %s+%d (%016llX,%016llX,%016llX,%016llX) (%s,%d)" : (void*)"%016llX %-12s %s+%d (%016llX,%016llX,%016llX,%016llX)";
-        ((void (*)(void*, void*, void*, void*, void*, int, void*, void*, void*, void*, void*, int))pArg2)(pArg3, pLocal8, pLocal1, &tLocal3, &tGroup6.tLocal4, tLocal5.n00, (void*)pArg4->a58[0], (void*)pArg4->a58[1], (void*)pArg4->a58[2], (void*)pArg4->a58[3], tGroup6.aLocal6, nLocal7);
+        void* pLocal8 = (char)fileName.aLocal6[0] ? (void*)"%016llX %-12s %s+%d (%016llX,%016llX,%016llX,%016llX) (%s,%d)" : (void*)"%016llX %-12s %s+%d (%016llX,%016llX,%016llX,%016llX)";
+        ((void (*)(void*, void*, void*, void*, void*, int, void*, void*, void*, void*, void*, int))logLineProc)(logLineProcParam, pLocal8, address, &moduleName, &fileName.tLocal4, symbolDisplacement.n00, (void*)stackFrame->a58[0], (void*)stackFrame->a58[1], (void*)stackFrame->a58[2], (void*)stackFrame->a58[3], fileName.aLocal6, lineNumber);
         return;
     }
-    void* pLocal9 = (char)tGroup6.aLocal6[0] ? (void*)"%016llX %-12s %s+%d (%s,%d)" : (void*)"%016llX %-12s %s+%d";
-    ((void (*)(void*, void*, void*, void*, void*, int, void*, int))pArg2)(pArg3, pLocal9, pLocal1, &tLocal3, &tGroup6.tLocal4, tLocal5.n00, tGroup6.aLocal6, nLocal7);
+    void* pLocal9 = (char)fileName.aLocal6[0] ? (void*)"%016llX %-12s %s+%d (%s,%d)" : (void*)"%016llX %-12s %s+%d";
+    ((void (*)(void*, void*, void*, void*, void*, int, void*, int))logLineProc)(logLineProcParam, pLocal9, address, &moduleName, &fileName.tLocal4, symbolDisplacement.n00, fileName.aLocal6, lineNumber);
 }

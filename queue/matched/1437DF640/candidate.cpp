@@ -5,68 +5,68 @@ int sub_00000001437DF4D0(unsigned int);   // 0x00000001437DF4D0
 int sub_00000001437DF600(void*, int*);   // 0x00000001437DF600
 
 // 0x00000001437DF640
-bool sub_00000001437DF640(int nArg1, long long* pArg2, int nArg3, long long* pArg4)
+bool sub_00000001437DF640(int u1, long long* string1, int u2, long long* string2)
 {
-    if (sub_00000001437DF4D0(nArg1) == sub_00000001437DF4D0(nArg3))
+    if (sub_00000001437DF4D0(u1) == sub_00000001437DF4D0(u2))
     {
-        if (nArg1 != nArg3)
+        if (u1 != u2)
         {
-            if (nArg1 == 198)
+            if (u1 == 198)
             {
                 int nLocal1;
-                if (sub_00000001437DF600((void*)*pArg4, &nLocal1) == 69)
+                if (sub_00000001437DF600((void*)*string2, &nLocal1) == 69)
                 {
-                    *pArg4 = (long long)nLocal1 + *pArg4;
+                    *string2 = (long long)nLocal1 + *string2;
                     return true;
                 }
                 return false;
             }
-            if (nArg3 == 198)
+            if (u2 == 198)
             {
                 int nLocal2;
-                if (sub_00000001437DF600((void*)*pArg2, &nLocal2) == 69)
+                if (sub_00000001437DF600((void*)*string1, &nLocal2) == 69)
                 {
-                    *pArg2 = (long long)nLocal2 + *pArg2;
+                    *string1 = (long long)nLocal2 + *string1;
                     return true;
                 }
                 return false;
             }
-            if (nArg1 == 223)
+            if (u1 == 223)
             {
                 int nLocal3;
-                if (sub_00000001437DF600((void*)*pArg4, &nLocal3) == 83)
+                if (sub_00000001437DF600((void*)*string2, &nLocal3) == 83)
                 {
-                    *pArg4 = (long long)nLocal3 + *pArg4;
+                    *string2 = (long long)nLocal3 + *string2;
                     return true;
                 }
                 return false;
             }
-            if (nArg3 == 223)
+            if (u2 == 223)
             {
                 int nLocal4;
-                if (sub_00000001437DF600((void*)*pArg2, &nLocal4) == 83)
+                if (sub_00000001437DF600((void*)*string1, &nLocal4) == 83)
                 {
-                    *pArg2 = (long long)nLocal4 + *pArg2;
+                    *string1 = (long long)nLocal4 + *string1;
                     return true;
                 }
                 return false;
             }
-            if (nArg1 == 338)
+            if (u1 == 338)
             {
                 int nLocal5;
-                if (sub_00000001437DF600((void*)*pArg4, &nLocal5) == 69)
+                if (sub_00000001437DF600((void*)*string2, &nLocal5) == 69)
                 {
-                    *pArg4 = (long long)nLocal5 + *pArg4;
+                    *string2 = (long long)nLocal5 + *string2;
                     return true;
                 }
                 return false;
             }
-            if (nArg3 == 338)
+            if (u2 == 338)
             {
                 int nLocal6;
-                if (sub_00000001437DF600((void*)*pArg2, &nLocal6) == 69)
+                if (sub_00000001437DF600((void*)*string1, &nLocal6) == 69)
                 {
-                    *pArg2 = (long long)nLocal6 + *pArg2;
+                    *string1 = (long long)nLocal6 + *string1;
                     return true;
                 }
                 return false;

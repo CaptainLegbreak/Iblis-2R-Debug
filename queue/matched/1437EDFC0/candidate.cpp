@@ -19,21 +19,21 @@ void sub_00000001437E99C0(long long, void*, int, int*, int*);   // 0x00000001437
 int sub_00000001437EB2E0(void*);   // 0x00000001437EB2E0
 
 // 0x00000001437EDFC0
-void sub_00000001437EDFC0(Object_1437EDFC0_1* pArg1, void* pArg2, unsigned int nArg3)
+void sub_00000001437EDFC0(Object_1437EDFC0_1* pArg1, void* context, unsigned int framesToSkip)
 {
-    unsigned int nLocal1 = 0;
-    for (; nLocal1 < 100; ++nLocal1)
+    unsigned int i = 0;
+    for (; i < 100; ++i)
     {
-        if (nLocal1 >= nArg3)
+        if (i >= framesToSkip)
         {
-            int nLocal4;
-            Object_1437EDFC0 tLocal2;
-            int nLocal3;
-            sub_00000001437E99C0(*(long long*)((char*)pArg2 + (long long)g_0000000148277310), &tLocal2, 260, &nLocal3, &nLocal4);
-            void* pLocal5 = sub_00000001437042F0(&tLocal2);
-            ((void (*)(void*, void*, void*, void*))pArg1->p00)(pArg1->p08, (void*)"DBG-ADDR<%016llX>(\"%s\")", (void*)(*(long long*)((char*)pArg2 + (long long)g_0000000148277310)), pLocal5);
+            int offset;
+            Object_1437EDFC0 modulePath;
+            int section;
+            sub_00000001437E99C0(*(long long*)((char*)context + (long long)g_0000000148277310), &modulePath, 260, &section, &offset);
+            void* moduleName = sub_00000001437042F0(&modulePath);
+            ((void (*)(void*, void*, void*, void*))pArg1->p00)(pArg1->p08, (void*)"DBG-ADDR<%016llX>(\"%s\")", (void*)(*(long long*)((char*)context + (long long)g_0000000148277310)), moduleName);
         }
-        if (!sub_00000001437EB2E0(pArg2))
+        if (!sub_00000001437EB2E0(context))
         {
             break;
         }

@@ -7,10 +7,10 @@ extern "C" __declspec(dllimport) int __stdcall GetProcAddress(void*, void*);
 // 0x00000001437D5310
 int sub_00000001437D5310()
 {
-    void* pLocal1 = LoadLibraryExW((void*)L"bcrypt.dll", 0, 0x800);
-    if (pLocal1)
+    void* library = LoadLibraryExW((void*)L"bcrypt.dll", 0, 0x800);
+    if (library)
     {
-        return GetProcAddress(pLocal1, (void*)"BCryptGenRandom");
+        return GetProcAddress(library, (void*)"BCryptGenRandom");
     }
     return 0;
 }

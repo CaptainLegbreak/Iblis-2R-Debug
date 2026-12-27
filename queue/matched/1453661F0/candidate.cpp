@@ -20,12 +20,12 @@ void* sub_000000014376E050(void*);   // 0x000000014376E050
 void* sub_0000000145366430(void*);   // 0x0000000145366430
 
 // 0x00000001453661F0
-void sub_00000001453661F0(Object_1453661F0* pArg1, long long nArg2, long long nArg3)
+void sub_00000001453661F0(Object_1453661F0* pArg1, long long goff, long long poff)
 {
     if (pArg1->n70 & 8)
     {
         pArg1->p08 = (short*)sub_000000014376E050(&pArg1->n38);
-        pArg1->p10 = &pArg1->p08[nArg2];
+        pArg1->p10 = &pArg1->p08[goff];
         pArg1->p18 = &pArg1->p08[(long long)sub_00000001433B3DF0(&pArg1->n38)];
     }
     else
@@ -37,7 +37,7 @@ void sub_00000001453661F0(Object_1453661F0* pArg1, long long nArg2, long long nA
     if (pArg1->n70 & 0x10)
     {
         pArg1->p20 = (short*)sub_000000014376E050(&pArg1->n38);
-        pArg1->p28 = &pArg1->p20[nArg3];
+        pArg1->p28 = &pArg1->p20[poff];
         pArg1->p30 = &pArg1->p20[(long long)sub_0000000145366430(&pArg1->n38)];
         return;
     }

@@ -4,20 +4,20 @@ extern char g_000000014827632F[];   // 0x000000014827632F
 void SErrAddFrameText(void*, ...);   // 0x00000001437D69E0
 
 // 0x00000001437D6B40
-void sub_00000001437D6B40(unsigned char* pArg1, unsigned int nArg2)
+void sub_00000001437D6B40(unsigned char* data, unsigned int size)
 {
-    unsigned char* pLocal1 = pArg1;
-    SErrAddFrameText((void*)"Dump from %p\n", pLocal1);
-    while (nArg2 > 0)
+    unsigned char* d = data;
+    SErrAddFrameText((void*)"Dump from %p\n", d);
+    while (size > 0)
     {
-        unsigned int nLocal2 = nArg2 > 16 ? 16 : nArg2;
-        for (unsigned int nLocal3 = 0; nLocal3 < nLocal2; ++nLocal3)
+        unsigned int nLocal2 = size > 16 ? 16 : size;
+        for (unsigned int x = 0; x < nLocal2; ++x)
         {
-            int nLocal4 = pLocal1[(unsigned long long)nLocal3];
-            SErrAddFrameText((void*)"%s%02X", nLocal3 > 0 ? (void*)" " : g_000000014827632F, nLocal4);
+            int nLocal4 = d[(unsigned long long)x];
+            SErrAddFrameText((void*)"%s%02X", x > 0 ? (void*)" " : g_000000014827632F, nLocal4);
         }
         SErrAddFrameText((void*)"\n");
-        nArg2 -= nLocal2;
-        pLocal1 = (unsigned char*)((long long)pLocal1 + (unsigned long long)nLocal2);
+        size -= nLocal2;
+        d = (unsigned char*)((long long)d + (unsigned long long)nLocal2);
     }
 }

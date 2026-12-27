@@ -12,8 +12,8 @@ extern "C" __declspec(dllimport) int TlsAlloc();
 // 0x000000014536A130
 int sub_000000014536A130()
 {
-    int nLocal1 = TlsAlloc();
-    if (nLocal1 != -1)
+    int tlsIndex = TlsAlloc();
+    if (tlsIndex != -1)
     {
     }
     else
@@ -21,5 +21,5 @@ int sub_000000014536A130()
         Object_14536A130 tLocal2 = {};
         sub_000000014536A3A0(&tLocal2);
     }
-    return nLocal1;
+    return tlsIndex;
 }

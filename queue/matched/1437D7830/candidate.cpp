@@ -31,11 +31,11 @@ void sub_00000001437D7830(Object_1437D7830* pArg1)
     pArg1->n10 = 0;
     while (pArg1->p08)
     {
-        Object_1437D7830_1* pLocal1 = pArg1->p08->p10;
+        Object_1437D7830_1* next = pArg1->p08->p10;
         Object_1437D7830_1* pLocal2 = pArg1->p08;
         void* pLocal3 = GetProcessHeap();
         HeapFree(pLocal3, 0, pLocal2);
-        pArg1->p08 = pLocal1;
+        pArg1->p08 = next;
     }
     sub_000000014033AB80(&pArg1->n00);
 }

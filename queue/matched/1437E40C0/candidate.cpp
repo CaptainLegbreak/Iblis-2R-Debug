@@ -5,10 +5,10 @@ bool sub_00000001437E3F90(int, void*, int);   // 0x00000001437E3F90
 // iblis: differs its result is read at the size this caller uses
 
 // 0x00000001437E40C0
-void* sub_00000001437E40C0(void* pArg1, int nArg2, unsigned char* pArg3, int nArg4)
+void* sub_00000001437E40C0(void* keyname, int flags, unsigned char* buffer, int bufferChars)
 {
-    pArg3[0] = 0;
-    if (!(nArg2 & 0x10))
-        sub_00000001437E3F90(nArg2, pArg3, nArg4);
-    return SStrCatSafe(pArg3, pArg1, (void*)(unsigned long long)(unsigned int)nArg4);
+    buffer[0] = 0;
+    if (!(flags & 0x10))
+        sub_00000001437E3F90(flags, buffer, bufferChars);
+    return SStrCatSafe(buffer, keyname, (void*)(unsigned long long)(unsigned int)bufferChars);
 }

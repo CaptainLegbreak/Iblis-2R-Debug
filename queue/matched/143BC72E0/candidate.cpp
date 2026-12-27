@@ -4,8 +4,8 @@
 
 
 // 0x0000000143BC72E0
-void* sub_0000000143BC72E0(void* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143BC72E0(void* ptr, void* old_value, void* new_value)
 {
-    void* pLocal1 = (void*)(long long)_InterlockedCompareExchangePointer((void* volatile*)pArg1, ((void*)pArg3), pArg2);
-    return pLocal1;
+    void* result = (void*)(long long)_InterlockedCompareExchangePointer((void* volatile*)ptr, ((void*)new_value), old_value);
+    return result;
 }

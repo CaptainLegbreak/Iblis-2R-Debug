@@ -15,17 +15,17 @@ struct Object_1437E91E0_1
 
 
 // 0x00000001437E91E0
-int sub_00000001437E91E0(void* pArg1, void* pArg2)
+int sub_00000001437E91E0(void* elem1, void* elem2)
 {
-    Object_1437E91E0* pLocal1 = (Object_1437E91E0*)pArg1;
-    Object_1437E91E0_1* pLocal2 = (Object_1437E91E0_1*)pArg2;
-    if (pLocal1->n100 > pLocal2->n100)
+    Object_1437E91E0* data1 = (Object_1437E91E0*)elem1;
+    Object_1437E91E0_1* data2 = (Object_1437E91E0_1*)elem2;
+    if (data1->n100 > data2->n100)
     {
         return 1;
     }
     else
     {
-        if (pLocal1->n100 < pLocal2->n100)
+        if (data1->n100 < data2->n100)
         {
             return -1;
         }

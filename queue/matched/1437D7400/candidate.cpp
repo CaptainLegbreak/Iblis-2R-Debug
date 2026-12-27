@@ -8,16 +8,18 @@ struct Object_1437D7400
 };
 
 void sub_00000001437D8C40(void*, void*, int);   // 0x00000001437D8C40
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001437DA240(int, void*, int, void*, void*, unsigned char, int, void*);   // 0x00000001437DA240
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001437D7400
-unsigned char sub_00000001437D7400(int nArg1, void* pArg2, int nArg3, unsigned char nArg4, int nArg5, void* pArg6, ...)
+unsigned char sub_00000001437D7400(int errorcode, void* filename, int linenumber, unsigned char recoverable, int exitcode, void* format, ...)
 {
-    Object_1437D7400 tLocal1;
-    sub_00000001437D8C40(&tLocal1, nullptr, 1);
-    va_list pLocal2;
-    va_start(pLocal2, pArg6);
-    bool bLocal3 = sub_00000001437DA240(nArg1, pArg2, nArg3, pArg6, pLocal2, nArg4, nArg5, &tLocal1);
-    va_end(pLocal2);
-    return bLocal3;
+    Object_1437D7400 stormException;
+    sub_00000001437D8C40(&stormException, nullptr, 1);
+    va_list arglist;
+    va_start(arglist, format);
+    bool result = sub_00000001437DA240(errorcode, filename, linenumber, format, arglist, recoverable, exitcode, &stormException);
+    va_end(arglist);
+    return result;
 }

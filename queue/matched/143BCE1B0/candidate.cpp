@@ -10,13 +10,13 @@ struct Object_143BCE1B0
 void* sub_00000001456DF130(int, void*);   // 0x00000001456DF130
 
 // 0x0000000143BCE1B0
-void* sub_0000000143BCE1B0(unsigned int nArg1, Object_143BCE1B0* pArg2)
+void* sub_0000000143BCE1B0(unsigned int value, Object_143BCE1B0* target)
 {
-    if (nArg1 < 128)
+    if (value < 128)
     {
-        pArg2->n00 = (unsigned char)nArg1;
-        return &pArg2->n01;
+        target->n00 = (unsigned char)value;
+        return &target->n01;
     }
     else
-        return sub_00000001456DF130(nArg1, pArg2);
+        return sub_00000001456DF130(value, target);
 }

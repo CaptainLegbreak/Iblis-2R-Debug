@@ -6,7 +6,7 @@ void* sub_00000001437D5310();   // 0x00000001437D5310
 // iblis: differs the caller takes 8 bytes
 
 // 0x00000001437D5360
-bool sub_00000001437D5360(void* pArg1, unsigned long long nArg2)
+bool sub_00000001437D5360(void* dstBytes, unsigned long long size)
 {
     static void* s_t14B087070 = sub_00000001437D5310();
     if (!s_t14B087070)
@@ -14,18 +14,18 @@ bool sub_00000001437D5360(void* pArg1, unsigned long long nArg2)
         return false;
     }
     int nLocal1 = -1;
-    while (nArg2 > 0xFFFFFFFFLL)
+    while (size > 0xFFFFFFFFLL)
     {
-        if (((int (*)(int, void*, int, int))s_t14B087070)(0, pArg1, -1, 2) < 0)
+        if (((int (*)(int, void*, int, int))s_t14B087070)(0, dstBytes, -1, 2) < 0)
         {
             return false;
         }
-        pArg1 = (void*)((long long)pArg1 + 0xFFFFFFFFLL);
-        nArg2 -= 0xFFFFFFFFLL;
+        dstBytes = (void*)((long long)dstBytes + 0xFFFFFFFFLL);
+        size -= 0xFFFFFFFFLL;
     }
-    if (nArg2 > 0)
+    if (size > 0)
     {
-        return ((int (*)(int, void*, int, int))s_t14B087070)(0, pArg1, *(int*)&nArg2, 2) >= 0;
+        return ((int (*)(int, void*, int, int))s_t14B087070)(0, dstBytes, *(int*)&size, 2) >= 0;
     }
     return true;
 }

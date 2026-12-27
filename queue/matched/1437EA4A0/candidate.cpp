@@ -19,16 +19,16 @@ struct Object_1437EA4A0
 void sub_00000001437E83C0(void(*)(void*,void*,void*), void*, char, int);   // 0x00000001437E83C0
 
 // 0x00000001437EA4A0
-void sub_00000001437EA4A0(void* pArg1, void* pArg2)
+void sub_00000001437EA4A0(void* logLineProc, void* logLineProcParam)
 {
-    Object_1437EA4A0 tLocal1;
-    tLocal1.n00 = 64;
-    GlobalMemoryStatusEx(&tLocal1);
-    ((void (*)(void*, void*, int))pArg1)(pArg2, (void*)"Percent memory used:    %u", tLocal1.n04);
-    ((void (*)(void*, void*, void*))pArg1)(pArg2, (void*)"Total physical memory:  %llu", tLocal1.p08);
-    ((void (*)(void*, void*, void*))pArg1)(pArg2, (void*)"Free physical memory:   %llu", tLocal1.p10);
-    ((void (*)(void*, void*, void*))pArg1)(pArg2, (void*)"Page file:              %llu", tLocal1.p18);
-    ((void (*)(void*, void*, void*))pArg1)(pArg2, (void*)"Total virtual memory:   %llu", tLocal1.p28);
-    ((void (*)(void*, void*, void*))pArg1)(pArg2, (void*)"Free virtual memory:    %llu", tLocal1.p30);
-    sub_00000001437E83C0((void(*)(void*,void*,void*))pArg1, pArg2, 45, 1);
+    Object_1437EA4A0 meminfo;
+    meminfo.n00 = 64;
+    GlobalMemoryStatusEx(&meminfo);
+    ((void (*)(void*, void*, int))logLineProc)(logLineProcParam, (void*)"Percent memory used:    %u", meminfo.n04);
+    ((void (*)(void*, void*, void*))logLineProc)(logLineProcParam, (void*)"Total physical memory:  %llu", meminfo.p08);
+    ((void (*)(void*, void*, void*))logLineProc)(logLineProcParam, (void*)"Free physical memory:   %llu", meminfo.p10);
+    ((void (*)(void*, void*, void*))logLineProc)(logLineProcParam, (void*)"Page file:              %llu", meminfo.p18);
+    ((void (*)(void*, void*, void*))logLineProc)(logLineProcParam, (void*)"Total virtual memory:   %llu", meminfo.p28);
+    ((void (*)(void*, void*, void*))logLineProc)(logLineProcParam, (void*)"Free virtual memory:    %llu", meminfo.p30);
+    sub_00000001437E83C0((void(*)(void*,void*,void*))logLineProc, logLineProcParam, 45, 1);
 }

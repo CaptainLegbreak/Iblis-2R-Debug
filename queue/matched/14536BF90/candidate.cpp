@@ -27,16 +27,16 @@ struct Frame_14536BF90_1
 };
 
 // 0x000000014536BF90
-void* sub_000000014536BF90(void* pArg1, unsigned long long nArg2, Object_14536BF90_1* pArg3)
+void* sub_000000014536BF90(void* dst, unsigned long long len, Object_14536BF90_1* value)
 {
     Frame_14536BF90_1 tFrame1;
     tFrame1.nLocal1 = (unsigned long long)(&tFrame1.tLocal2);
-    tFrame1.nLocal3 = pArg3->n00;
+    tFrame1.nLocal3 = value->n00;
     do
     {
         --tFrame1.nLocal1;
         ((Object_14536BF90_2*)tFrame1.nLocal1)->n00 = ((unsigned char*)((void*)"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"))[tFrame1.nLocal3 % 36];
         tFrame1.nLocal3 = tFrame1.nLocal3 / 36;
     } while (tFrame1.nLocal3);
-    return bcStrNCopy(pArg1, nArg2, (void*)tFrame1.nLocal1, (char*)(&tFrame1.tLocal2) - tFrame1.nLocal1);
+    return bcStrNCopy(dst, len, (void*)tFrame1.nLocal1, (char*)(&tFrame1.tLocal2) - tFrame1.nLocal1);
 }

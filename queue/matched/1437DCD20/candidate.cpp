@@ -19,12 +19,12 @@ int sub_00000001437DCD20(char* pArg1)
         sub_00000001437D6850(87);
         return 0;
     }
-    int nLocal1 = 0;
+    int length = 0;
     while (*pArg1)
     {
         if ((*pArg1 & 0xC0) != 128)
-            ++nLocal1;
+            ++length;
         ++pArg1;
     }
-    return nLocal1;
+    return length;
 }

@@ -9,10 +9,11 @@ struct Object_1437DC660
 };
 
 long long SStrVPrintf(char*, unsigned long long, char const*, char*);   // 0x00000001437DD010
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001437DC660
-int sub_00000001437DC660(Object_1437DC660* pArg1, void* pArg2, void* pArg3)
+int sub_00000001437DC660(Object_1437DC660* pArg1, void* format, void* args)
 {
-    pArg1->n400 = (int)SStrVPrintf((char*)(&pArg1->n00), 0x400, (char const*)pArg2, (char*)pArg3);
+    pArg1->n400 = (int)SStrVPrintf((char*)(&pArg1->n00), 0x400, (char const*)format, (char*)args);
     return pArg1->n400;
 }

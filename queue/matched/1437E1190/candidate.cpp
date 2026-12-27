@@ -2,7 +2,7 @@
 #include <cmath>
 
 // 0x00000001437E1190
-double sub_00000001437E1190(double dArg1, int nArg2)
+double sub_00000001437E1190(double _Left, int _Right)
 {
-    return pow(dArg1, (double)nArg2);
+    return pow(_Left, (double)_Right);
 }

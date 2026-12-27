@@ -20,40 +20,40 @@ bool sub_000000014536C170(void*);   // 0x000000014536C170
 bool sub_000000014536C190(void*);   // 0x000000014536C190
 
 // 0x000000014536B1F0
-void sub_000000014536B1F0(void* pArg1, void* pArg2, Object_14536B1F0* pArg3)
+void sub_000000014536B1F0(void* dst, void* len, Object_14536B1F0* ver)
 {
-    void* pLocal1 = g_00000001494069A7;
-    if (sub_000000014536C170(pArg3))
+    void* osName = g_00000001494069A7;
+    if (sub_000000014536C170(ver))
     {
-        if (pArg3->n04 == 6 && pArg3->n08 == 1)
-            pLocal1 = (void*)"Windows Server 2008 R2";
-        else if (pArg3->n04 == 6 && pArg3->n08 == 2)
-            pLocal1 = (void*)"Windows Server 2012";
-        else if (pArg3->n04 == 6 && pArg3->n08 == 3)
-            pLocal1 = (void*)"Windows Server 2012 R2";
-        else if (pArg3->n04 == 10 && pArg3->n08 == 0 && pArg3->n10 <= 0x3839)
-            pLocal1 = (void*)"Windows Server 2016";
-        else if (pArg3->n04 == 10 && pArg3->n08 == 0 && pArg3->n10 <= 0x4563)
-            pLocal1 = (void*)"Windows Server 2019";
+        if (ver->n04 == 6 && ver->n08 == 1)
+            osName = (void*)"Windows Server 2008 R2";
+        else if (ver->n04 == 6 && ver->n08 == 2)
+            osName = (void*)"Windows Server 2012";
+        else if (ver->n04 == 6 && ver->n08 == 3)
+            osName = (void*)"Windows Server 2012 R2";
+        else if (ver->n04 == 10 && ver->n08 == 0 && ver->n10 <= 0x3839)
+            osName = (void*)"Windows Server 2016";
+        else if (ver->n04 == 10 && ver->n08 == 0 && ver->n10 <= 0x4563)
+            osName = (void*)"Windows Server 2019";
         else
-            pLocal1 = (void*)"Windows Server";
+            osName = (void*)"Windows Server";
     }
-    else if (pArg3->n04 == 6 && pArg3->n08 == 1)
-        pLocal1 = (void*)"Windows 7";
-    else if (pArg3->n04 == 6 && pArg3->n08 == 2)
-        pLocal1 = (void*)"Windows 8";
-    else if (pArg3->n04 == 6 && pArg3->n08 == 3)
-        pLocal1 = (void*)"Windows 8.1";
-    else if (pArg3->n04 == 6 && pArg3->n08 == 4)
-        pLocal1 = (void*)"Windows 10 Beta";
-    else if (pArg3->n04 == 10 && pArg3->n08 == 0)
-        pLocal1 = (void*)"Windows 10";
+    else if (ver->n04 == 6 && ver->n08 == 1)
+        osName = (void*)"Windows 7";
+    else if (ver->n04 == 6 && ver->n08 == 2)
+        osName = (void*)"Windows 8";
+    else if (ver->n04 == 6 && ver->n08 == 3)
+        osName = (void*)"Windows 8.1";
+    else if (ver->n04 == 6 && ver->n08 == 4)
+        osName = (void*)"Windows 10 Beta";
+    else if (ver->n04 == 10 && ver->n08 == 0)
+        osName = (void*)"Windows 10";
     else
-        pLocal1 = (void*)"Windows";
-    void* pLocal2 = sub_000000014536C190(pArg3) ? (void*)" (wine emulation)" : g_00000001494069B3;
-    void* pLocal3 = &pArg3->n10;
-    void* pLocal4 = &pArg3->n08;
-    void* pLocal5 = &pArg3->n04;
-    void* pLocal6 = !pArg3->ac16[0] ? g_00000001494069BE : (void*)" ";
-    sub_000000014536BA00(pArg1, pArg2, (void*)"{} {}{}({}.{}.{}){}", &pLocal1, pArg3->ac16, &pLocal6, pLocal5, pLocal4, pLocal3, &pLocal2);
+        osName = (void*)"Windows";
+    void* pLocal2 = sub_000000014536C190(ver) ? (void*)" (wine emulation)" : g_00000001494069B3;
+    void* pLocal3 = &ver->n10;
+    void* pLocal4 = &ver->n08;
+    void* pLocal5 = &ver->n04;
+    void* pLocal6 = !ver->ac16[0] ? g_00000001494069BE : (void*)" ";
+    sub_000000014536BA00(dst, len, (void*)"{} {}{}({}.{}.{}){}", &osName, ver->ac16, &pLocal6, pLocal5, pLocal4, pLocal3, &pLocal2);
 }

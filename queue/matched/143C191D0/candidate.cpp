@@ -10,8 +10,8 @@ struct Object_143C191D0
 void sub_0000000143C19440(void*);   // 0x0000000143C19440
 
 // 0x0000000143C191D0
-void sub_0000000143C191D0(Object_143C191D0* pArg1, int nArg2)
+void sub_0000000143C191D0(Object_143C191D0* pArg1, int value)
 {
     sub_0000000143C19440(pArg1);
-    pArg1->n50 = nArg2;
+    pArg1->n50 = value;
 }

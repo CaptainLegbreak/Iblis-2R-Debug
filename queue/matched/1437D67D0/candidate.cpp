@@ -8,14 +8,15 @@ struct Object_1437D67D0
 };
 
 void sub_00000001437D8C40(void*, void*, int);   // 0x00000001437D8C40
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001437DA350(int, void*, int, void*, void*, void*);   // 0x00000001437DA350
 
 // 0x00000001437D67D0
-void sub_00000001437D67D0(void* pArg1, int nArg2, void* pArg3, ...)
+void sub_00000001437D67D0(void* fileName, int lineNumber, void* format, ...)
 {
-    Object_1437D67D0 tLocal1;
-    sub_00000001437D8C40(&tLocal1, nullptr, 1);
-    va_list pLocal2;
-    va_start(pLocal2, pArg3);
-    sub_00000001437DA350(0x85100086, pArg1, nArg2, pArg3, pLocal2, &tLocal1);
+    Object_1437D67D0 stormException;
+    sub_00000001437D8C40(&stormException, nullptr, 1);
+    va_list arglist;
+    va_start(arglist, format);
+    sub_00000001437DA350(0x85100086, fileName, lineNumber, format, arglist, &stormException);
 }

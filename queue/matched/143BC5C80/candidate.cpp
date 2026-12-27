@@ -20,9 +20,9 @@ void sub_0000000143BC5C80()
     sub_0000000143BC69E0();
     if (!g_000000014B12A420)
         return;
-    for (int nLocal1 = 0; (unsigned long long)(long long)nLocal1 < (unsigned long long)sub_0000000143BC70F0(g_000000014B12A420); ++nLocal1)
+    for (int i = 0; (unsigned long long)(long long)i < (unsigned long long)sub_0000000143BC70F0(g_000000014B12A420); ++i)
     {
-        (*(Fn_143BC5C80*)sub_0000000143BC6E20(g_000000014B12A420, (void*)(long long)nLocal1))();
+        (*(Fn_143BC5C80*)sub_0000000143BC6E20(g_000000014B12A420, (void*)(long long)i))();
     }
     void* pLocal2 = g_000000014B12A420;
     void* pLocal3;

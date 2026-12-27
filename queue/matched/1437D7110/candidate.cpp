@@ -19,30 +19,31 @@ struct sub_000000014033A950_Object
     void* _unk0x00[2];
 };
 
-void* sub_0000000140339D20(void*, void*);   // 0x0000000140339D20
+void* Lock_143E5C680(void*, void*);   // 0x0000000140339D20
 bool sub_000000014033A950(sub_000000014033A950_Object*);   // 0x000000014033A950
 // iblis: differs the result is used here
-long long sub_00000001437DD010(char*, unsigned long long, char const*, char*);   // 0x00000001437DD010
+long long SStrVPrintf(char*, unsigned long long, char const*, char*);   // 0x00000001437DD010
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001437E1C10();   // 0x00000001437E1C10
 
 // 0x00000001437D7110
-void sub_00000001437D7110(int nArg1, void* pArg2, ...)
+void sub_00000001437D7110(int lineNum, void* fmt, ...)
 {
-    if (nArg1 < 0 || (unsigned long long)(long long)nArg1 >= 16)
+    if (lineNum < 0 || (unsigned long long)(long long)lineNum >= 16)
         return;
-    Object_1437D7110* pLocal1 = (Object_1437D7110*)sub_00000001437E1C10();
-    Object_1437D7110_1* pLocal2 = (Object_1437D7110_1*)(&pLocal1->nF020);
-    if (!pLocal2)
+    Object_1437D7110* serrstatic = (Object_1437D7110*)sub_00000001437E1C10();
+    Object_1437D7110_1* base = (Object_1437D7110_1*)(&serrstatic->nF020);
+    if (!base)
         return;
-    sub_000000014033A950_Object tLocal3;
-    sub_0000000140339D20(&tLocal3, &pLocal1->n00);
-    Object_1437D7110_1* pLocal4 = &pLocal2[nArg1];
-    if (pLocal4)
+    sub_000000014033A950_Object lock;
+    Lock_143E5C680(&lock, &serrstatic->n00);
+    Object_1437D7110_1* linebase = &base[lineNum];
+    if (linebase)
     {
-        va_list pLocal5;
-        va_start(pLocal5, pArg2);
-        sub_00000001437DD010((char*)pLocal4, 256, (char const*)pArg2, (char*)pLocal5);
-        va_end(pLocal5);
+        va_list vl;
+        va_start(vl, fmt);
+        SStrVPrintf((char*)linebase, 256, (char const*)fmt, (char*)vl);
+        va_end(vl);
     }
-    sub_000000014033A950(&tLocal3);
+    sub_000000014033A950(&lock);
 }

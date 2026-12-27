@@ -22,12 +22,13 @@ void* sub_000000014536B1C0(unsigned int);   // 0x000000014536B1C0
 int sub_000000014536BBA0(void*, void*, void*, void*, void*, void*, void*, void*);   // 0x000000014536BBA0
 void* sub_000000014536BF80(void*);   // 0x000000014536BF80
 void sub_000000014536BF90(void*, void*, void*);   // 0x000000014536BF90
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014536B550
-int sub_000000014536B550(void* pArg1, void* pArg2, Object_14536B550_1* pArg3)
+int sub_000000014536B550(void* dst, void* len, Object_14536B550_1* ver)
 {
-    Object_14536B550 tLocal1;
-    sub_000000014536BF90(&tLocal1, (void*)8, sub_000000014536BF80(&pArg3->n10));
-    void* pLocal2 = sub_000000014536B1C0(pArg3->n00);
-    return sub_000000014536BBA0(pArg1, pArg2, (void*)"{} {}.{}.{} ({})", &pLocal2, &pArg3->n04, &pArg3->n08, &pArg3->n0C, &tLocal1);
+    Object_14536B550 buildNum;
+    sub_000000014536BF90(&buildNum, (void*)8, sub_000000014536BF80(&ver->n10));
+    void* pLocal2 = sub_000000014536B1C0(ver->n00);
+    return sub_000000014536BBA0(dst, len, (void*)"{} {}.{}.{} ({})", &pLocal2, &ver->n04, &ver->n08, &ver->n0C, &buildNum);
 }

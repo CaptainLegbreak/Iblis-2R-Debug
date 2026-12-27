@@ -9,10 +9,10 @@ struct Object_14536A230
 void sub_000000014536A590(void*);   // 0x000000014536A590
 
 // 0x000000014536A230
-int sub_000000014536A230(int nArg1, void* pArg2)
+int sub_000000014536A230(int index, void* value)
 {
-    int nLocal3 = TlsSetValue(nArg1, pArg2);
-    if (nLocal3)
+    int set = TlsSetValue(index, value);
+    if (set)
     {
     }
     else
@@ -22,5 +22,5 @@ int sub_000000014536A230(int nArg1, void* pArg2)
         sub_000000014536A590(&tLocal2);
     }
     }
-    return nLocal3;
+    return set;
 }

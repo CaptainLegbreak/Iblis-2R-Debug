@@ -31,6 +31,7 @@ struct Object_1455970D0
 
 void sub_00000001403390D0(void*, void*);   // 0x00000001403390D0
 void sub_00000001403B8020(void*, void*);   // 0x00000001403B8020
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001404421C0(void*, void*);   // 0x00000001404421C0
 void sub_0000000140638A30(void*, void*);   // 0x0000000140638A30
 void sub_0000000140867AD0(void*, void*);   // 0x0000000140867AD0
@@ -38,24 +39,24 @@ void sub_0000000143BCCCF0(void*, void*);   // 0x0000000143BCCCF0
 void sub_00000001455A75A0(void*, void*);   // 0x00000001455A75A0
 
 // 0x00000001455970D0
-void sub_00000001455970D0(Object_1455970D0* pArg1, Object_1455970D0* pArg2)
+void sub_00000001455970D0(Object_1455970D0* pArg1, Object_1455970D0* other)
 {
-    if (pArg2 != pArg1)
+    if (other != pArg1)
     {
-        sub_00000001403390D0(&pArg1->n38, &pArg2->n38);
-        sub_0000000143BCCCF0(&pArg1->n40, &pArg2->n40);
-        sub_00000001403390D0(&pArg1->n48, &pArg2->n48);
+        sub_00000001403390D0(&pArg1->n38, &other->n38);
+        sub_0000000143BCCCF0(&pArg1->n40, &other->n40);
+        sub_00000001403390D0(&pArg1->n48, &other->n48);
         void* pLocal1 = &pArg1->n50;
-        sub_00000001455A75A0(pLocal1, &pArg2->n50);
-        sub_0000000140638A30(&pArg1->n70, &pArg2->n70);
-        sub_0000000143BCCCF0(&pArg1->n68, &pArg2->n68);
-        sub_0000000140867AD0(&pArg1->n74, &pArg2->n74);
-        sub_0000000140638A30(&pArg1->n71, &pArg2->n71);
-        sub_0000000140867AD0(&pArg1->n80, &pArg2->n80);
-        sub_0000000143BCCCF0(&pArg1->n78, &pArg2->n78);
-        sub_0000000140867AD0(&pArg1->an30[0], &pArg2->an30[0]);
+        sub_00000001455A75A0(pLocal1, &other->n50);
+        sub_0000000140638A30(&pArg1->n70, &other->n70);
+        sub_0000000143BCCCF0(&pArg1->n68, &other->n68);
+        sub_0000000140867AD0(&pArg1->n74, &other->n74);
+        sub_0000000140638A30(&pArg1->n71, &other->n71);
+        sub_0000000140867AD0(&pArg1->n80, &other->n80);
+        sub_0000000143BCCCF0(&pArg1->n78, &other->n78);
+        sub_0000000140867AD0(&pArg1->an30[0], &other->an30[0]);
         void* pLocal2 = &pArg1->n08;
-        sub_00000001403B8020(pLocal2, &pArg2->n08);
-        sub_00000001404421C0(&pArg1->n34, &pArg2->n34);
+        sub_00000001403B8020(pLocal2, &other->n08);
+        sub_00000001404421C0(&pArg1->n34, &other->n34);
     }
 }

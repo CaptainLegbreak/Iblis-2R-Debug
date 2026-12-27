@@ -3,12 +3,12 @@
 bool sub_0000000145196810(void*, char);   // 0x0000000145196810
 
 // 0x000000014518DDA0
-void* sub_000000014518DDA0(unsigned char* pArg1, unsigned char* pArg2, unsigned char nArg3)
+void* sub_000000014518DDA0(unsigned char* first, unsigned char* last, unsigned char pred)
 {
-    for (; pArg1 != pArg2; ++pArg1)
+    for (; first != last; ++first)
     {
-        if (sub_0000000145196810(&nArg3, *pArg1))
+        if (sub_0000000145196810(&pred, *first))
             break;
     }
-    return pArg1;
+    return first;
 }

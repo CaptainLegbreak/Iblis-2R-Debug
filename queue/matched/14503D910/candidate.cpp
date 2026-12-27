@@ -3,11 +3,11 @@
 bool sub_000000014503DC90(void*, unsigned char);   // 0x000000014503DC90
 
 // 0x000000014503D910
-void* sub_000000014503D910(unsigned char* pArg1, unsigned char* pArg2, bool* pArg3, unsigned char nArg4)
+void* sub_000000014503D910(unsigned char* first, unsigned char* last, bool* result, unsigned char op)
 {
-    for (; pArg1 != pArg2; ++pArg3, ++pArg1)
+    for (; first != last; ++result, ++first)
     {
-        *pArg3 = sub_000000014503DC90(&nArg4, *pArg1);
+        *result = sub_000000014503DC90(&op, *first);
     }
-    return pArg3;
+    return result;
 }

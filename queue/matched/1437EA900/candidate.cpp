@@ -71,93 +71,93 @@ void sub_00000001437EDD80(void*);   // 0x00000001437EDD80
 void sub_00000001437EDE70(Object_1437EDE70_1*, void*, void*, int);   // 0x00000001437EDE70
 
 // 0x00000001437EA900
-void sub_00000001437EA900(int nArg1, void* pArg2, void* pArg3, void* pArg4, int nArg5)
+void sub_00000001437EA900(int logOptions, void* logLineProc, void* logLineProcParam, void* thisThreadContext, int stackFramesToSkip)
 {
-    sub_00000001437E84A0(pArg2, pArg3, (void*)"Stack Trace (Using DBGHELP.DLL)");
+    sub_00000001437E84A0(logLineProc, logLineProcParam, (void*)"Stack Trace (Using DBGHELP.DLL)");
     Object_1437EA900_1 tLocal2;
-    Object_1437EA900 tLocal1;
-    sub_00000001437ED8F0(&tLocal1, sub_00000001437EDA40(&tLocal2, &pArg2, &pArg3));
+    Object_1437EA900 _scopeGuard0;
+    sub_00000001437ED8F0(&_scopeGuard0, sub_00000001437EDA40(&tLocal2, &logLineProc, &logLineProcParam));
     if (!sub_00000001437E7DB0((Object_1437E7DB0*)g_000000014B09E360))
     {
-        ((void (*)(void*, void*, int))pArg2)(pArg3, (void*)"****  Couldn't load DBGHELP.DLL, error: %d", GetLastError());
-        sub_00000001437EDD00(&tLocal1);
+        ((void (*)(void*, void*, int))logLineProc)(logLineProcParam, (void*)"****  Couldn't load DBGHELP.DLL, error: %d", GetLastError());
+        sub_00000001437EDD00(&_scopeGuard0);
         return;
     }
     Object_1437EA900_2 tLocal5 = {};
-    unsigned short nLocal4;
-    sub_00000001437ED970(&nLocal4, &tLocal5);
-    int nLocal3 = ((int (*)())((void*)(*(long long*)g_000000014B09E398)))();
-    nLocal3 |= 16;
-    nLocal3 |= 4;
-    ((void (*)(int))((void*)(*(long long*)g_000000014B09E3B8)))(nLocal3);
-    int nLocal6 = sub_00000001437EA280();
-    if (!nLocal6)
+    unsigned short _scopeGuard1;
+    sub_00000001437ED970(&_scopeGuard1, &tLocal5);
+    int symOptions = ((int (*)())((void*)(*(long long*)g_000000014B09E398)))();
+    symOptions |= 16;
+    symOptions |= 4;
+    ((void (*)(int))((void*)(*(long long*)g_000000014B09E3B8)))(symOptions);
+    int success = sub_00000001437EA280();
+    if (!success)
     {
-        ((void (*)(void*, void*, int))pArg2)(pArg3, (void*)"****  Couldn't initialize Debug Help library, error: %d", GetLastError());
-        sub_00000001437EDD80(&nLocal4);
-        sub_00000001437EDD00(&tLocal1);
+        ((void (*)(void*, void*, int))logLineProc)(logLineProcParam, (void*)"****  Couldn't initialize Debug Help library, error: %d", GetLastError());
+        sub_00000001437EDD80(&_scopeGuard1);
+        sub_00000001437EDD00(&_scopeGuard0);
         return;
     }
     Object_1437EA900_3 tLocal8 = {};
-    unsigned short nLocal7;
-    sub_00000001437ED8B0(&nLocal7, &tLocal8);
-    if (nArg1 & 0x20000)
+    unsigned short _scopeGuard2;
+    sub_00000001437ED8B0(&_scopeGuard2, &tLocal8);
+    if (logOptions & 0x20000)
     {
-        Object_1437EA900_4 tLocal9;
-        sub_00000001437EDA80(&tLocal9, &nArg1, &pArg2, &pArg3);
-        if (nArg1 & 0x2000000)
+        Object_1437EA900_4 logThread;
+        sub_00000001437EDA80(&logThread, &logOptions, &logLineProc, &logLineProcParam);
+        if (logOptions & 0x2000000)
         {
-            Object_1437EA900_5 tLocal10;
-            tLocal10 = *(Object_1437EA900_5*)pArg4;
-            sub_00000001437EDE70((Object_1437EDE70_1*)(&tLocal9), (void*)1, &tLocal10, 0);
+            Object_1437EA900_5 contextCopy;
+            contextCopy = *(Object_1437EA900_5*)thisThreadContext;
+            sub_00000001437EDE70((Object_1437EDE70_1*)(&logThread), (void*)1, &contextCopy, 0);
         }
         else
         {
-            int nLocal11 = GetCurrentThreadId();
-            unsigned int nLocal12 = 0;
-            int nLocal13 = 0;
-            int aLocal14[128];
-            sub_00000001437EA600((int*)aLocal14, 128, &nLocal12, &nLocal13);
-            ((void (*)(void*, void*, int, int))pArg2)(pArg3, (void*)"Showing %d/%d threads...", nLocal12, nLocal13);
-            unsigned int nLocal15 = 0;
-            for (; nLocal15 < nLocal12; ++nLocal15)
+            int currentThreadID = GetCurrentThreadId();
+            unsigned int threadIDCnt = 0;
+            int realThreadCnt = 0;
+            int threadIDs[128];
+            sub_00000001437EA600((int*)threadIDs, 128, &threadIDCnt, &realThreadCnt);
+            ((void (*)(void*, void*, int, int))logLineProc)(logLineProcParam, (void*)"Showing %d/%d threads...", threadIDCnt, realThreadCnt);
+            unsigned int threadIdx = 0;
+            for (; threadIdx < threadIDCnt; ++threadIdx)
             {
-                int nLocal16 = aLocal14[nLocal15];
-                void* pLocal17 = OpenThread(74, 0, nLocal16);
-                ((void (*)(void*, void*))pArg2)(pArg3, g_000000014827739E);
-                ((void (*)(void*, void*, int))pArg2)(pArg3, nLocal16 == nLocal11 ? (void*)"--- Thread ID: %d [Current Thread] ---" : (void*)"--- Thread ID: %d ---", nLocal16);
-                if (!pLocal17 && nLocal12 == 1)
+                int threadID = threadIDs[threadIdx];
+                void* pLocal17 = OpenThread(74, 0, threadID);
+                ((void (*)(void*, void*))logLineProc)(logLineProcParam, g_000000014827739E);
+                ((void (*)(void*, void*, int))logLineProc)(logLineProcParam, threadID == currentThreadID ? (void*)"--- Thread ID: %d [Current Thread] ---" : (void*)"--- Thread ID: %d ---", threadID);
+                if (!pLocal17 && threadIDCnt == 1)
                 {
                     pLocal17 = GetCurrentThread();
                 }
                 if (!pLocal17)
                 {
-                    ((void (*)(void*, void*, int))pArg2)(pArg3, (void*)"**** Unable to gain access to the thread, error: ", GetLastError());
+                    ((void (*)(void*, void*, int))logLineProc)(logLineProcParam, (void*)"**** Unable to gain access to the thread, error: ", GetLastError());
                     continue;
                 }
-                Object_1437EA900_7 tLocal18 = {};
-                if (nLocal16 != nLocal11)
+                Object_1437EA900_7 threadContext = {};
+                if (threadID != currentThreadID)
                 {
                     SuspendThread(pLocal17);
-                    tLocal18.n30 = 0x10000B;
-                    int nLocal19 = GetThreadContext(pLocal17, &tLocal18);
+                    threadContext.n30 = 0x10000B;
+                    int retGetContext = GetThreadContext(pLocal17, &threadContext);
                     ResumeThread(pLocal17);
-                    if (!nLocal19)
+                    if (!retGetContext)
                     {
-                        ((void (*)(void*, void*, int))pArg2)(pArg3, (void*)"**** Unable to retrieve thread context, error: %d", GetLastError());
+                        ((void (*)(void*, void*, int))logLineProc)(logLineProcParam, (void*)"**** Unable to retrieve thread context, error: %d", GetLastError());
                         continue;
                     }
                 }
                 else
                 {
-                    *(Object_1437EA900_5*)(&tLocal18) = *(Object_1437EA900_5*)pArg4;
+                    *(Object_1437EA900_5*)(&threadContext) = *(Object_1437EA900_5*)thisThreadContext;
                 }
-                sub_00000001437EDE70((Object_1437EDE70_1*)(&tLocal9), pLocal17, &tLocal18, nLocal16 == nLocal11 ? nArg5 : 0);
+                sub_00000001437EDE70((Object_1437EDE70_1*)(&logThread), pLocal17, &threadContext, threadID == currentThreadID ? stackFramesToSkip : 0);
                 CloseHandle(pLocal17);
             }
         }
     }
-    sub_00000001437EDCC0(&nLocal7);
-    sub_00000001437EDD80(&nLocal4);
-    sub_00000001437EDD00(&tLocal1);
+    sub_00000001437EDCC0(&_scopeGuard2);
+    sub_00000001437EDD80(&_scopeGuard1);
+    sub_00000001437EDD00(&_scopeGuard0);
 }

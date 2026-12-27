@@ -22,29 +22,29 @@ void* sub_00000001403C0420(void*);   // 0x00000001403C0420
 void sub_0000000145366380(void*);   // 0x0000000145366380
 
 // 0x0000000145366BF0
-void* sub_0000000145366BF0(Object_145366BF0* pArg1, Object_145366BF0_1* pArg2, Object_145366BF0_1* pArg3, int nArg4)
+void* sub_0000000145366BF0(Object_145366BF0* pArg1, Object_145366BF0_1* pArg2, Object_145366BF0_1* sp, int which)
 {
     sub_0000000145366380(pArg1);
-    if (nArg4 & 8)
+    if (which & 8)
     {
-        void* pLocal1 = &pArg1->p08[(long long)sub_00000001403C0420(pArg3)];
-        if (pLocal1 > pArg1->p18)
+        void* gnext = &pArg1->p08[(long long)sub_00000001403C0420(sp)];
+        if (gnext > pArg1->p18)
         {
             sub_00000001403BEFD0(pArg2, (void*)-1);
             return pArg2;
         }
-        pArg1->p10 = pLocal1;
+        pArg1->p10 = gnext;
     }
-    if (nArg4 & 0x10)
+    if (which & 0x10)
     {
-        void* pLocal2 = &pArg1->p20[(long long)sub_00000001403C0420(pArg3)];
-        if (pLocal2 > pArg1->p30)
+        void* pnext = &pArg1->p20[(long long)sub_00000001403C0420(sp)];
+        if (pnext > pArg1->p30)
         {
             sub_00000001403BEFD0(pArg2, (void*)-1);
             return pArg2;
         }
-        pArg1->p28 = pLocal2;
+        pArg1->p28 = pnext;
     }
-    *pArg2 = *pArg3;
+    *pArg2 = *sp;
     return pArg2;
 }

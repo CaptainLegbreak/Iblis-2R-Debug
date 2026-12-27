@@ -19,8 +19,8 @@ void* sub_000000014536B1C0(unsigned int);   // 0x000000014536B1C0
 void sub_000000014536BE10(void*, void*, void*, void*, void*, void*, void*, void*, void*);   // 0x000000014536BE10
 
 // 0x000000014536B110
-void sub_000000014536B110(void* pArg1, void* pArg2, Object_14536B110* pArg3)
+void sub_000000014536B110(void* dst, void* len, Object_14536B110* ver)
 {
-    void* pLocal1 = sub_000000014536B1C0(pArg3->n00);
-    sub_000000014536BE10(pArg1, pArg2, (void*)"bcOsVersion{{ .platform = {}, .major = {}, .minor = {}, .patch = {}, .build = {}, ._extra = \"{}\" }", &pLocal1, &pArg3->n04, &pArg3->n08, &pArg3->n0C, &pArg3->n10, &pArg3->n16);
+    void* pLocal1 = sub_000000014536B1C0(ver->n00);
+    sub_000000014536BE10(dst, len, (void*)"bcOsVersion{{ .platform = {}, .major = {}, .minor = {}, .patch = {}, .build = {}, ._extra = \"{}\" }", &pLocal1, &ver->n04, &ver->n08, &ver->n0C, &ver->n10, &ver->n16);
 }

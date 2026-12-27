@@ -6,11 +6,11 @@ extern "C" __declspec(dllimport) void __stdcall ShowWindow(void*, int);
 
 
 // 0x00000001437D0350
-int sub_00000001437D0350(void* pArg1, void* pArg2)
+int sub_00000001437D0350(void* hwnd, void* pArg2)
 {
-    if (!GetWindow(pArg1, 4) && IsWindowVisible(pArg1))
+    if (!GetWindow(hwnd, 4) && IsWindowVisible(hwnd))
     {
-        ShowWindow(pArg1, 6);
+        ShowWindow(hwnd, 6);
     }
     return 1;
 }

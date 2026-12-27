@@ -25,12 +25,12 @@ void sub_0000000143BC5BF0()
         g_000000014B12A41C = 1;
         if (g_000000014B12A438)
             g_000000014B12A438();
-        Object_143BC5BF0* pLocal1 = g_000000014B12A410;
+        Object_143BC5BF0* current = g_000000014B12A410;
         g_000000014B12A410 = nullptr;
-        while (pLocal1)
+        while (current)
         {
-            pLocal1->p00();
-            pLocal1 = pLocal1->p08;
+            current->p00();
+            current = current->p08;
         }
         g_000000014B12A41D = 1;
     }

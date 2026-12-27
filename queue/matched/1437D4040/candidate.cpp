@@ -2,9 +2,9 @@
 #include <cstring>
 
 // 0x00000001437D4040
-int sub_00000001437D4040(float fArg1)
+int sub_00000001437D4040(float f)
 {
-    int nLocal1 = 0;
-    memcpy(&nLocal1, (const void*)(&fArg1), 4);
-    return nLocal1;
+    int bits = 0;
+    memcpy(&bits, (const void*)(&f), 4);
+    return bits;
 }

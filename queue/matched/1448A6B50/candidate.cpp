@@ -15,9 +15,9 @@ struct Object_1448A6B50_1
 void sub_000000014052F4F0(void*, void*);   // 0x000000014052F4F0
 
 // 0x00000001448A6B50
-void* sub_00000001448A6B50(Object_1448A6B50* pArg1, Object_1448A6B50_1* pArg2, void* pArg3)
+void* sub_00000001448A6B50(Object_1448A6B50* pArg1, Object_1448A6B50_1* x, void* pArg3)
 {
     sub_000000014052F4F0(pArg1, pArg3);
-    pArg1->p08 = pArg2->p00;
+    pArg1->p08 = x->p00;
     return pArg1;
 }

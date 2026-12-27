@@ -11,24 +11,24 @@ extern "C" wchar_t* wcsrchr(const wchar_t*, wchar_t);
 
 namespace crashy { namespace internal {
 // 0x00000001438269F0
-void* GetPathLeaf(void* pArg1)
+void* GetPathLeaf(void* path)
 {
-    void* pLocal1 = pArg1;
-    Object_1438269F0* pLocal2 = (Object_1438269F0*)wcsrchr((const wchar_t*)pLocal1, 47);
-    if (pLocal2)
+    void* leaf = path;
+    Object_1438269F0* sep = (Object_1438269F0*)wcsrchr((const wchar_t*)leaf, 47);
+    if (sep)
     {
-        pLocal1 = &pLocal2->n02;
+        leaf = &sep->n02;
     }
-    pLocal2 = (Object_1438269F0*)wcsrchr((const wchar_t*)pLocal1, 92);
-    if (pLocal2)
+    sep = (Object_1438269F0*)wcsrchr((const wchar_t*)leaf, 92);
+    if (sep)
     {
-        pLocal1 = &pLocal2->n02;
+        leaf = &sep->n02;
     }
-    pLocal2 = (Object_1438269F0*)wcsrchr((const wchar_t*)pLocal1, 58);
-    if (pLocal2)
+    sep = (Object_1438269F0*)wcsrchr((const wchar_t*)leaf, 58);
+    if (sep)
     {
-        pLocal1 = &pLocal2->n02;
+        leaf = &sep->n02;
     }
-    return pLocal1;
+    return leaf;
 }
 }}

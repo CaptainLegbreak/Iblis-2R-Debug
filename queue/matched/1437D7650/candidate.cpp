@@ -6,7 +6,7 @@ struct sub_000000014033A950_Object
 };
 
 extern char g_000000014B0870B0[];   // 0x000000014B0870B0
-void* sub_0000000140339D20(void*, void*);   // 0x0000000140339D20
+void* Lock_143E5C680(void*, void*);   // 0x0000000140339D20
 void sub_000000014033A950(sub_000000014033A950_Object*);   // 0x000000014033A950
 void* sub_00000001434FA0C0(void*, void*);   // 0x00000001434FA0C0
 // iblis: differs its result is used here
@@ -17,10 +17,10 @@ public:
 };
 
 // 0x00000001437D7650
-void sub_00000001437D7650(void* pArg1)
+void sub_00000001437D7650(void* path)
 {
-    sub_000000014033A950_Object tLocal1;
-    sub_0000000140339D20(&tLocal1, SErrStatic::Get());
-    sub_00000001434FA0C0(g_000000014B0870B0, pArg1);
-    sub_000000014033A950(&tLocal1);
+    sub_000000014033A950_Object lock;
+    Lock_143E5C680(&lock, SErrStatic::Get());
+    sub_00000001434FA0C0(g_000000014B0870B0, path);
+    sub_000000014033A950(&lock);
 }

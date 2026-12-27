@@ -28,30 +28,31 @@ struct Object_1437DE850_3
 
 int sub_00000001437DEC20(char**, unsigned int*, unsigned int*);   // 0x00000001437DEC20
 int sub_00000001437DFA30(void*, int, int);   // 0x00000001437DFA30
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001437DE850
-int SStrHashHT(Object_1437DE850_2* pArg1)
+int SStrHashHT(Object_1437DE850_2* string)
 {
-    Object_1437DE850 tLocal1;
-    tLocal1.n04 = 0;
-    Object_1437DE850_1 tLocal2;
-    tLocal1.n08 = (unsigned long long)(&tLocal2);
-    while (pArg1->n00 && (unsigned long long)tLocal1.n04 < 1020)
+    Object_1437DE850 u;
+    u.n04 = 0;
+    Object_1437DE850_1 buf;
+    u.n08 = (unsigned long long)(&buf);
+    while (string->n00 && (unsigned long long)u.n04 < 1020)
     {
-        sub_00000001437DEC20((char**)(&pArg1), (unsigned int*)(&tLocal1.n14), (unsigned int*)(&tLocal1));
-        if (tLocal1.n00 == 47)
+        sub_00000001437DEC20((char**)(&string), (unsigned int*)(&u.n14), (unsigned int*)(&u));
+        if (u.n00 == 47)
         {
-            tLocal1.n00 = 92;
+            u.n00 = 92;
         }
         do
         {
-            ((Object_1437DE850_3*)tLocal1.n08)->n00 = (unsigned char)(tLocal1.n00 & 255);
-            ++tLocal1.n08;
-            ++tLocal1.n04;
-            tLocal1.n00 = tLocal1.n00 >> 8;
-        } while (tLocal1.n00);
+            ((Object_1437DE850_3*)u.n08)->n00 = (unsigned char)(u.n00 & 255);
+            ++u.n08;
+            ++u.n04;
+            u.n00 = u.n00 >> 8;
+        } while (u.n00);
     }
-    ((Object_1437DE850_3*)tLocal1.n08)->n00 = 0;
-    tLocal1.n10 = sub_00000001437DFA30(&tLocal2, tLocal1.n04, 0);
-    return tLocal1.n10;
+    ((Object_1437DE850_3*)u.n08)->n00 = 0;
+    u.n10 = sub_00000001437DFA30(&buf, u.n04, 0);
+    return u.n10;
 }

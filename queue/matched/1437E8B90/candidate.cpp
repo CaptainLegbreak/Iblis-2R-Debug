@@ -16,21 +16,21 @@ struct Object_1437E8B90
 extern char g_0000000149AF2C38[];   // 0x0000000149AF2C38
 
 // 0x00000001437E8B90
-void sub_00000001437E8B90(void* pArg1, void* pArg2, Object_1437E8B90* pArg3)
+void sub_00000001437E8B90(void* logLineProc, void* logLineProcParam, Object_1437E8B90* time)
 {
-    char nLocal1 = pArg3->n08 < 12 ? (unsigned char)65 : (unsigned char)80;
-    unsigned short nLocal2 = pArg3->n08;
-    if (nLocal2 > 12)
+    char am_pm_char = time->n08 < 12 ? (unsigned char)65 : (unsigned char)80;
+    unsigned short hour = time->n08;
+    if (hour > 12)
     {
-        nLocal2 = (unsigned short)(nLocal2 - 12);
+        hour = (unsigned short)(hour - 12);
     }
     else
     {
-        if (!nLocal2)
+        if (!hour)
         {
-            nLocal2 = 12;
+            hour = 12;
         }
     }
-    void* pLocal3 = pArg1;
-    ((void (*)(void*, void*, void*, void*, int, int, int, int, int, int, int))pLocal3)(pArg2, (void*)"%-10s%3s %2d, %4d %2d:%02d:%02d.%03d %cM", (void*)"Time:", (int*)g_0000000149AF2C38 + (pArg3->n02 - 1), pArg3->n06, pArg3->n00, nLocal2, pArg3->n0A, pArg3->n0C, pArg3->n0E, nLocal1);
+    void* pLocal3 = logLineProc;
+    ((void (*)(void*, void*, void*, void*, int, int, int, int, int, int, int))pLocal3)(logLineProcParam, (void*)"%-10s%3s %2d, %4d %2d:%02d:%02d.%03d %cM", (void*)"Time:", (int*)g_0000000149AF2C38 + (time->n02 - 1), time->n06, time->n00, hour, time->n0A, time->n0C, time->n0E, am_pm_char);
 }

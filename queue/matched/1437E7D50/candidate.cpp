@@ -10,11 +10,11 @@ void sub_00000001437E8390(void*);   // 0x00000001437E8390
 // 0x00000001437E7D50
 int sub_00000001437E7D50()
 {
-    int nLocal1 = 0;
+    int result = 0;
     if (sub_00000001437E7DB0(g_000000014B09E360))
     {
-        nLocal1 = g_000000014B09E3D0 ? 1 : 0;
+        result = g_000000014B09E3D0 ? 1 : 0;
         sub_00000001437E8390(g_000000014B09E360);
     }
-    return nLocal1;
+    return result;
 }

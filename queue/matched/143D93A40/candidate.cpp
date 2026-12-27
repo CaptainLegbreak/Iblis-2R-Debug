@@ -14,10 +14,10 @@ struct Interface_143D93A40
 
 
 // 0x0000000143D93A40
-void sub_0000000143D93A40(Object_143D93A40* pArg1, void* pArg2, unsigned char nArg3)
+void sub_0000000143D93A40(Object_143D93A40* first, void* last, unsigned char nArg3)
 {
-    for (; pArg1 != pArg2; pArg1 = (Object_143D93A40*)(&pArg1->n58))
+    for (; first != last; first = (Object_143D93A40*)(&first->n58))
     {
-        ((Interface_143D93A40*)pArg1)->vf0(0);
+        ((Interface_143D93A40*)first)->vf0(0);
     }
 }
