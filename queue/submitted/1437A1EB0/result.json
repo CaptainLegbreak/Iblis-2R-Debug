@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437A1EB0",
+ "target": "_bcPopCntSafe64",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437A1EB0"
+ ],
+ "imports": {},
+ "source_sha256": "039fc2258248923b1175754d84d9b6b16b76bdb672956e829e9854739a56c154",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:04:05",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

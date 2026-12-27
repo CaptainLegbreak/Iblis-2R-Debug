@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436F27D0",
+ "target": "ISetCursorPos",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436F27D0"
+ ],
+ "imports": {},
+ "source_sha256": "2fba28f0cc315c67f1973220050a70dbae39b35faa766f766ed07cb7d368bbdc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:46",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014379C110",
+ "target": "bcAdjoint",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014379C110"
+ ],
+ "imports": {},
+ "source_sha256": "f2548ab85b47ee597c66430d974bb0546d57e33dad2e3e097ae583ae7fb97f68",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 20:04:03",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

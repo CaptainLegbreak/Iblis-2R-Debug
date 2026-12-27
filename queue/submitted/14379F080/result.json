@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014379F080",
+ "target": "_bcObjectPoolBase::_GrowToSize",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014379F080"
+ ],
+ "imports": {},
+ "source_sha256": "b3d73a5a2ca0131ad8d4e0f16d3ef21d5c6b0697d53d8e008841f84889ea32dc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:04:04",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

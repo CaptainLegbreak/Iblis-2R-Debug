@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436EFDD0",
+ "target": "OsProgressDialog::Value",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436EFDD0"
+ ],
+ "imports": {},
+ "source_sha256": "16436ed32293e54cda388db276c394e835c5400b6c818669960263e919e6d83c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:44",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143777F70",
+ "target": "_bcEnumToDebugString",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143777F70"
+ ],
+ "imports": {},
+ "source_sha256": "b5f0c22a654fd2d118da8cb10cea20eabd1f02c9f98b664ebd57e603d474bea7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:57",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

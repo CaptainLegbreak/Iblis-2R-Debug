@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143714E60",
+ "target": "OsGetCurrentLocale",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143714E60"
+ ],
+ "imports": {},
+ "source_sha256": "4e53171ef1c73548ecf804334b0093342592dc6317931abadcd8a19bc1f7335f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 20:03:53",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

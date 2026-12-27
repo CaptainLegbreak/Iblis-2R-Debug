@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436F4FB0",
+ "target": "OnIMEEndComposition",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436F4FB0"
+ ],
+ "imports": {},
+ "source_sha256": "b7f33556e9ec3e6a2a2ddb5ae9dfcc4c4f8389e976eb0000683f501c54103c8b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:48",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

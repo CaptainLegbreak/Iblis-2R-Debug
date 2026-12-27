@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436EDB50",
+ "target": "OsWindow::HasTitleBar",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436EDB50"
+ ],
+ "imports": {},
+ "source_sha256": "faf9d1d2be3c402a582018b2c29cae2e0cbc10b422911fe02547c9d3f12b07e1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:42",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

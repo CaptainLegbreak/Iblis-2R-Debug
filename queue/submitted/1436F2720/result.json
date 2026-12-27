@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436F2720",
+ "target": "InternalEnumDisplayMonitors",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436F2720"
+ ],
+ "imports": {},
+ "source_sha256": "7bd27bf30cac802055b62e62e46215826743d6a9a6448d3576abca38be29bf14",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:45",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

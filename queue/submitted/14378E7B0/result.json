@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014378E7B0",
+ "target": "PathJoin",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014378E7B0"
+ ],
+ "imports": {},
+ "source_sha256": "f05a16c46af1392f75d8bd0f2b17a98d4080caca68a631d75943af58a4537a81",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:59",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143797DE0",
+ "target": "IsDotOrDotDot",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143797DE0"
+ ],
+ "imports": {},
+ "source_sha256": "24cc40a1497efa3bd4ae2b3eeaa60ca2056b0dc7fa7480c6b5c5b040eb450548",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:04:01",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

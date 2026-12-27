@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436ED300",
+ "target": "OsWindow::ConfineCursor",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436ED300"
+ ],
+ "imports": {},
+ "source_sha256": "0768a52754b066ed9b3f025758974f8b8c338ee918127bff540cb967e6a2e471",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:42",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

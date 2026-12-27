@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437A1C80",
+ "target": "_bcObjectPoolBlock::IsEmpty",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437A1C80"
+ ],
+ "imports": {},
+ "source_sha256": "a8e10a9679826682a3dcae11a05a80b8381cbfe3ea50a5c0fb97b44023e583e3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:04:05",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

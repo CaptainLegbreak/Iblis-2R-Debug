@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014364F290",
+ "target": "tact::container::hashword2",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014364F290"
+ ],
+ "imports": {},
+ "source_sha256": "dfacf2e7b4421aa4add3a8b453920dbc601c024c669b3d339bfbc58b6ee3d25f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:40",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

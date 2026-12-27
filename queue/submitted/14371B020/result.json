@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014371B020",
+ "target": "OsIMECancelComposition",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014371B020"
+ ],
+ "imports": {},
+ "source_sha256": "a0d190bc50fb7db823919d5fd7fe62f78cea780e1e58ce932380c0813289974e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:54",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014379EEC0",
+ "target": "_bcObjectPoolBase::_RawAlloc",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014379EEC0"
+ ],
+ "imports": {},
+ "source_sha256": "fdbab01a6a2a1a8f05cc65af4354e5cf7885b01e37a477ecc7af4b5c87ba140e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:04:03",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

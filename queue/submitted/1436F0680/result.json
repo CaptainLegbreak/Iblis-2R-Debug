@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436F0680",
+ "target": "OsCursor::Destroy",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436F0680"
+ ],
+ "imports": {},
+ "source_sha256": "08fc77843b52261a5b607cb31555cb83bfc2468ce5d7a715e47f03dadfbe1cc2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:44",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

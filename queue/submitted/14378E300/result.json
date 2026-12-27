@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014378E300",
+ "target": "bcIsRootPath",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014378E300"
+ ],
+ "imports": {},
+ "source_sha256": "a47e4b2dd453e8ea1e05d1a4903dcc585af3683f27d7f53632296742667b81c6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:59",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

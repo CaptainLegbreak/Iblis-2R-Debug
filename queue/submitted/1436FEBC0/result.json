@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436FEBC0",
+ "target": "OsImage::Stride",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436FEBC0"
+ ],
+ "imports": {},
+ "source_sha256": "a24cf8f1f8157bff255ff016c3e33f71b757c0181fabb6835a6c7b8931d95bd0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:48",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

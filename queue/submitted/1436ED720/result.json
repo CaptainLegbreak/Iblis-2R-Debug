@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436ED720",
+ "target": "OsWindow::CursorBounds",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436ED720"
+ ],
+ "imports": {},
+ "source_sha256": "a46cd8b4b663e5d3a2a95b67d0f2af8a10ce9c91ae8a79afe2bf1f4769e2a1ae",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:42",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

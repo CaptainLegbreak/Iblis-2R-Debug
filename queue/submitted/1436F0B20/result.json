@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436F0B20",
+ "target": "OsInputIsKeyDown",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436F0B20"
+ ],
+ "imports": {},
+ "source_sha256": "32fd403310707c5a0b9b2c8e8de92d62b25c045e90637389dcf993c9101defbe",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:45",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

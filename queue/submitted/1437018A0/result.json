@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437018A0",
+ "target": "OsGetTimeStamp",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437018A0"
+ ],
+ "imports": {},
+ "source_sha256": "d43b4b3686d23002e6d2d62d18db6f38bbde10b54218c3cf59a8827f0365a2db",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:49",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

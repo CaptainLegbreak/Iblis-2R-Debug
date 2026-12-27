@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436F0300",
+ "target": "OsInputDestroy",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436F0300"
+ ],
+ "imports": {},
+ "source_sha256": "37d31346a3db4afa7e5e95711f2d089bbdf49920ce1712988d179ff73769ae10",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:44",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

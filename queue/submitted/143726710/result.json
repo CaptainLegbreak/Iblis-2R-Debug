@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143726710",
+ "target": "OsHotkeySet::CheckHotkey",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143726710"
+ ],
+ "imports": {},
+ "source_sha256": "ac5b9e3e2e75b2b4f71608b48929f442c0881dd5f267f8841ed96c13e7d38093",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:55",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

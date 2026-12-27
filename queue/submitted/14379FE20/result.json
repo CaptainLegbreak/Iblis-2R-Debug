@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014379FE20",
+ "target": "_bcObjectPoolBase::_Move",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014379FE20"
+ ],
+ "imports": {},
+ "source_sha256": "61775b4767ff4cf050c0cf62259840a2289204998a264fe6da1e2e94ac53d326",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:04:04",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

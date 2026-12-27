@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436F4CB0",
+ "target": "OnIMESetContext",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436F4CB0"
+ ],
+ "imports": {},
+ "source_sha256": "afed49847fc3ffd9ec32383b47d03d4c738ba0651f56f745cd3fda707f8117a3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:48",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

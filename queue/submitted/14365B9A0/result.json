@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014365B9A0",
+ "target": "cas::ArchiveFileCache::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014365B9A0"
+ ],
+ "imports": {},
+ "source_sha256": "3b8cabe5e38b92bb8c9bd5adb81fbdfe3e873e52eb9e3402de11efd5171df585",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:41",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143780BC0",
+ "target": "_bcCallHandleError",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143780BC0"
+ ],
+ "imports": {},
+ "source_sha256": "13cc81e2c786081a03190412de9efbb0f728f8e1effbabc39d778f28ea1aaf03",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:58",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

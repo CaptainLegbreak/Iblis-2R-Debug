@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143707040",
+ "target": "SetMaxCpuSpeed",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143707040"
+ ],
+ "imports": {},
+ "source_sha256": "c9638f4929ab6fbb5890feb5af5e7c95177512fcf86513835a1d8ae40c5e9a37",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:52",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437989A0",
+ "target": "bcToSystemTime",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437989A0"
+ ],
+ "imports": {},
+ "source_sha256": "29121d541e2f05284c38bd457743e36ecec02750f1349691a7b2920cbda13f33",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:04:02",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

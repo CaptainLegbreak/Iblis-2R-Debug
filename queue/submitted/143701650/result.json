@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143701650",
+ "target": "OsGetAsyncTimeMsPrecise",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143701650"
+ ],
+ "imports": {},
+ "source_sha256": "0ed9162c99d132450217a95b6e21d4aeb6a9c1f7e58481cad5d6b49ecb62904d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:49",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

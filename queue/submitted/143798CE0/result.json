@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143798CE0",
+ "target": "bcFormatDateTime",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143798CE0"
+ ],
+ "imports": {},
+ "source_sha256": "713657be866e16d1f66b2f5c80e68ad2eff0c5e5d021ca0ba9574961b387f1eb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:04:02",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

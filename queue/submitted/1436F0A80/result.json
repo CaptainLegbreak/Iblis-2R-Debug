@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436F0A80",
+ "target": "OsInputInitialize",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436F0A80"
+ ],
+ "imports": {},
+ "source_sha256": "b24556ad3a77e629189c654e8de6e9ea0962a85ab51860a42484610def0feb02",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:45",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

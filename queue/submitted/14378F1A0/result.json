@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014378F1A0",
+ "target": "_bcAppendExtension",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014378F1A0"
+ ],
+ "imports": {},
+ "source_sha256": "cc10955427e5b1d4980c5781ea4a22f2a629b8b45e8db033246cd4b08bb3febb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:59",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

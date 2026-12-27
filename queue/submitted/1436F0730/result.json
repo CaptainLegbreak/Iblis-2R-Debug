@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436F0730",
+ "target": "OsGetMainWindow",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436F0730"
+ ],
+ "imports": {},
+ "source_sha256": "5fc0d925a1508a9e87232a822ef75b82114078507b9a2249e2050d18bae7b04c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:44",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

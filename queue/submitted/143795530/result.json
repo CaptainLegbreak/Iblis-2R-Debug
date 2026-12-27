@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143795530",
+ "target": "bcTryAcquireLock",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143795530"
+ ],
+ "imports": {},
+ "source_sha256": "0aa5a7d523255b1ebed252f8972202690a86ed0a248c859745844893a918718b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:04:01",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

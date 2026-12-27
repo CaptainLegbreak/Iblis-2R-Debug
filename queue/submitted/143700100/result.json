@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143700100",
+ "target": "OsMemoryReallocInPlace",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143700100"
+ ],
+ "imports": {},
+ "source_sha256": "68c63e99f9e4462cf2cffec35fa7c0fc92f301782fc0c679fd6c9ffd9ea2766b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:49",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

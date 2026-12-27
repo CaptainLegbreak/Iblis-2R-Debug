@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143703820",
+ "target": "OsGetModuleName",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143703820"
+ ],
+ "imports": {},
+ "source_sha256": "05fd8088db4df03e466346bccc0754576e4e27078336f3105a29164fdc4d0b7f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:50",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143703B80",
+ "target": "OsPathStripFilename",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143703B80"
+ ],
+ "imports": {},
+ "source_sha256": "b64430d68a80a2df4ac0c2c28ff0e3fddb7603c271549690a62443d989a510dd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:50",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

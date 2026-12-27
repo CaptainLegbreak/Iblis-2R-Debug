@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014371B0C0",
+ "target": "OsIMEIsOpen",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014371B0C0"
+ ],
+ "imports": {},
+ "source_sha256": "cb33c85ea4e29546caffc68a9b2e22dcdf16e6b848499b147a011aa34b52ea7c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:54",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

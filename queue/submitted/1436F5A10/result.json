@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436F5A10",
+ "target": "OnMouseMove",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436F5A10"
+ ],
+ "imports": {},
+ "source_sha256": "d0bd33ae7e87fe355fbf0efd1b80a8201e531ec28f0de71ac007807cdf010997",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:48",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

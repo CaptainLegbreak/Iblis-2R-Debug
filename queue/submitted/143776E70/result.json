@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143776E70",
+ "target": "cas::ToHexString",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143776E70"
+ ],
+ "imports": {},
+ "source_sha256": "f2c4e8e8c7da2cc58fd8321e7c78b3464b5c676217c04c2f3d4ccc0cca3473ee",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:57",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

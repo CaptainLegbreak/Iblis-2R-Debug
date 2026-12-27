@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437001F0",
+ "target": "OsMemoryGetTrackingStats",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437001F0"
+ ],
+ "imports": {},
+ "source_sha256": "7b53c8899aeed38ebf71be3ae40db99e04e393b128882170f2de0d2b1c1dd88a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:49",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

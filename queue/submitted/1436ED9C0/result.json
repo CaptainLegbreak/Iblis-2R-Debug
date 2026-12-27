@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436ED9C0",
+ "target": "OsWindow::IsFullscreen",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436ED9C0"
+ ],
+ "imports": {},
+ "source_sha256": "163ccc4d4690fb7ee3cfec884561eeb676adee220be11482731e2331c2fe1f39",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:42",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

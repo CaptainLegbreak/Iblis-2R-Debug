@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014378EE60",
+ "target": "bcSetExtension",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014378EE60"
+ ],
+ "imports": {},
+ "source_sha256": "b87535727ee4e915ea0f7b0b036bd680c6906591fb42e8da8920605159b0aafd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:59",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436F08E0",
+ "target": "OsInputRestoreDesktopMouseSpeed",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436F08E0"
+ ],
+ "imports": {},
+ "source_sha256": "f5eb057b5c28796f8c3156c1629809ba2acb4e3346b136087e5fc151444c36f7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:44",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

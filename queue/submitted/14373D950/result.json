@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014373D950",
+ "target": "stdext::seekable_buffered_input_stream::attach",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014373D950"
+ ],
+ "imports": {},
+ "source_sha256": "76949bd7d3a9b7c7269aeadf1b2e6679155b9f9423e41c1517514e0ff2520d0a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:56",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

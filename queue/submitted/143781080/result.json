@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143781080",
+ "target": "_bcOutputError",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143781080"
+ ],
+ "imports": {},
+ "source_sha256": "e4d274034487580d7a82a7b4c22968d6df1b85df9de6f07054f36de219dc2f31",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:58",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

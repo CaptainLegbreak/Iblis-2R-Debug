@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014372AC80",
+ "target": "edid_decode_manufacturer_id",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014372AC80"
+ ],
+ "imports": {},
+ "source_sha256": "1e0acee660f4a130e175feee8518c94c0935f54764a3f3601b52e40ca9c6e395",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:03:55",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}
