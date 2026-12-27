@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B6C640",
+ "target": "DRLGOUTPLACE_PlaceKurastLevels",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B6C640",
+  "0x0000000140B6E9D0"
+ ],
+ "imports": {},
+ "source_sha256": "53d59037b9fb5d61ca22b095ab7d3b9b276ab103d76edd11c2eed6c4074eedce",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-27 08:37:10",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

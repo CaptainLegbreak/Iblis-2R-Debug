@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B5DE00",
+ "target": "DRLGMAZE_PlaceAct2LairStuff",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B5DE00"
+ ],
+ "imports": {},
+ "source_sha256": "47d7a6e3567512095615fef8d767d6ea48c6cdceadaf8b83e7d073afc42ae2cc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-27 08:37:06",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B5D430",
+ "target": "DRLGMAZE_PlaceAct1JailStuff",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B5D430"
+ ],
+ "imports": {},
+ "source_sha256": "c39d36a58ec2d9b825d5850623af5d6cb1847e060a189fc30cd4694cf0c08bc6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-27 08:37:05",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

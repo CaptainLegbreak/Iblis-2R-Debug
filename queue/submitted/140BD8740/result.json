@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BD8740",
+ "target": "PLRSAVE_ReadItems",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BD8740"
+ ],
+ "imports": {},
+ "source_sha256": "4e34efb4627b25451308d3b2c76f6209c9d2f017ac0ee458eeedc8094136f27f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-27 08:37:24",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

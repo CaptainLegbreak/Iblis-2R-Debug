@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B67880",
+ "target": "DRLGOUTPLACE_PlaceAtLevelDefOffset",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B67880",
+  "0x0000000140B6E750"
+ ],
+ "imports": {},
+ "source_sha256": "6d8fa8fbd6936e0671ba84257e6899bd4521ba5272bfc806010842785c349de9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-27 08:37:09",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

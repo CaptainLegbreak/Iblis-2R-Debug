@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B70660",
+ "target": "FindHTile",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B70660",
+  "0x0000000140B749F0",
+  "0x0000000140B74E70",
+  "0x0000000140B75350"
+ ],
+ "imports": {},
+ "source_sha256": "0747ead63049d31769e932b0ced16d761705dbd5d25f4e06d807e3cc12b64a1c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-27 08:37:13",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

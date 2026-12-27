@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B6C800",
+ "target": "DRLGOUTPLACE_CreateAct3LevelConnections",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B6C800",
+  "0x0000000140B6E690",
+  "0x0000000140B6E990"
+ ],
+ "imports": {},
+ "source_sha256": "85963e637d948cbe2bc035987be7a254567903d0363a8fd2b9773f0955bf0362",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-27 08:37:10",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

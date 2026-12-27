@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014109E980",
+ "target": "LevelTranslationLayer::RenderTick",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014109E980",
+  "0x0000000145B63200"
+ ],
+ "imports": {},
+ "source_sha256": "ad7a780c1fd1c681b1bd8c4a6f6b271a77a1ce35f7b13f66b075a71ba30300cc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 08:37:26",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

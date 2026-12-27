@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B5E860",
+ "target": "DRLGMAZE_PlaceAct4Lava",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B5E860",
+  "0x0000000140B60E40"
+ ],
+ "imports": {},
+ "source_sha256": "29b3d15ee0e741c9d49381695e016dd427e6e98507e1e03453cf06f72a89f3f1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-27 08:37:07",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

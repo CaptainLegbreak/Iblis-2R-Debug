@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411436D0",
+ "target": "UnitTranslationLayer::ProcessUnitCreation",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001411436D0",
+  "0x0000000141395110",
+  "0x0000000141397660",
+  "0x000000014139A290"
+ ],
+ "imports": {},
+ "source_sha256": "71d147eb41e6188af82ef863e969e634e8460228c220a18b71024310718dd975",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-27 08:37:28",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}
