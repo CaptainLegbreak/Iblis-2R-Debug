@@ -2,9 +2,9 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 
+// 0x0000000140D8D910
 #include "D2Common/CmnAccess.h"
 
-// 0x0000000140D8D910
 int sub_0000000140D8D910(unsigned char nArg1, int nArg2)
 {
     switch (sub_00000001403A8E10(nArg1, (int)nArg2))

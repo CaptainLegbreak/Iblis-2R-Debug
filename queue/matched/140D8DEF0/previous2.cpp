@@ -2,9 +2,9 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 
+// 0x0000000140D8DEF0
 #include "D2Common/CmnAccess.h"
 
-// 0x0000000140D8DEF0
 int sub_0000000140D8DEF0(unsigned char nArg1, int nArg2)
 {
     switch ((int)sub_00000001403A8E10(nArg1, (int)(sub_00000001403A84D0(nArg1, nArg2))))

@@ -11,5 +11,19 @@
  "functions_verified": [
   "0x00000001419692E0"
  ],
- "verified": "2026-12-24 22:27:26"
+ "verified": "2026-12-24 22:27:26",
+ "imports": {},
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2d-q7x4",
+   "verified": "2026-12-27 13:10:44",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x00000001419692E0"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

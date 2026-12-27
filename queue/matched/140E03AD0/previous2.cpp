@@ -2,9 +2,9 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 
+// 0x0000000140E03AD0
 #include "D2Common/CmnAccess.h"
 
-// 0x0000000140E03AD0
 int sub_0000000140E03AD0(void* pArg1)
 {
     unsigned char* pLocal1 = (unsigned char*)((void*)sub_00000001403A8F70((UNIT*)pArg1));

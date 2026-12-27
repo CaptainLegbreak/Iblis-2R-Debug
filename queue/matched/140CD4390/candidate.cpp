@@ -35,7 +35,6 @@ bool ITEMMODE_MoveItems(UNIT*, D2ItemPlaceStrc*, D2ItemPlaceStrc*, int*, int*, u
 // iblis: differs the records it takes are written out in this unit
 bool ITEMMODE_EquipCursorItem(UNIT*, D2ItemPlaceStrc*, int*, unsigned long long, bool);   // 0x0000000140C67340
 // iblis: differs the records it takes are written out in this unit
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E50
 struct D2StashError
 {
     void* ap00[3];                          // 0x00

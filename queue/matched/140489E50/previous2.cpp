@@ -1,6 +1,7 @@
+// 0x0000000140489E50
+
 #include "D2Assert.h"
 
-// 0x0000000140489E50
 struct StaticPath_1400EA5E0 {
     unsigned char pad00[8];
     int nX;   // 0x08

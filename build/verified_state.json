@@ -1,6 +1,6 @@
 {
  "verifier": "claude",
- "time": "2026-12-27 11:52:17",
+ "time": "2026-12-27 13:10:56",
  "files": {
   "tools/array_helper_test.py": "83238ddadfc63c5b67ebe9d3027c4532d24c5fb1bd8df51d0794f08ac5bb0250",
   "tools/batch_test.py": "a55c3370a8659b4a989961c9e796ae35de681d7ab65c7dc42396c02309a9ed28",
@@ -49,7 +49,7 @@
   "Source/Include/D2Assert.h": "52cb2d5adbcf005e8d27a4548b91cae83985e9e1ebac772b34c038bedb5f9eb3",
   "Source/Include/D2Common/CmnAccess.h": "06661407d4c49b935f454dc9f87c97e5d2410464011178b6e5d0d8a0a8bbaf5d",
   "Source/Include/D2Common/CmnRand.h": "cc634d4ed1843d4b065774bba9b46644f643578f3433242265c3d2c75e346673",
-  "Source/Include/D2Common/DrlgPrivate.h": "b0ed647963e4894db4f7e5ab780ae8d2397d9941964c27c4fa0c3b0a0923d237",
+  "Source/Include/D2Common/DrlgPrivate.h": "4b35f4e8bf50421af6d078cbbb4fa6b94516c48bf23b59053948d249460c110c",
   "Source/Include/D2HaltAssert.h": "7d9a45c1119351c854cd17402c1f437210997d5bef49ea4ef36507f70e530fd4",
   "Source/Include/D2R/Allocator.h": "66ebc1a61d22fac2d20a88f11e5c63ca84b05a70ccd2b16f7b5b58f0ac238ab7",
   "Source/Include/D2R/BlzString.h": "62ab07218d9c38abbe446c9b7a2425ab2be1fd4382711fbf46f354ee3db9952b",

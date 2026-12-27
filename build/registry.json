@@ -212168,12 +212168,6 @@
 "source": "definition in 0x00000001409F3E10",
 "text": "int UnitGetClassEx(UNIT* hUnit, const char* szFile, int nLine);"
 },
-"0x00000001409F3E50": {
-"name": "UnitGetClassEx",
-"proto": "int(UNIT*,char const*,int)",
-"source": "declarations in 1 unit(s)",
-"text": "int UnitGetClassEx(UNIT*, const char*, int);"
-},
 "0x00000001409F3E90": {
 "name": "sub_00000001409F3E90",
 "proto": "void(UNIT*,int)",
