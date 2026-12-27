@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -54,14 +58,11 @@ struct D2SkillsTxt
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;                 // 0x106
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int UNITS_TestCollisionWithUnit(UNIT*, UNIT*, int);   // 0x00000001409FDFC0
 int sub_0000000140CC7D20(D2GameStrc*, UNIT*, unsigned char, int, void*, int, int, unsigned char);   // 0x0000000140CC7D20
@@ -84,8 +85,8 @@ void sub_0000000140EC9280(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC9280* pArg
     int nLocal9 = UnitGetGameY(pLocal3);
     if (pLocal5->an1C4[1] >= 0)
     {
-        D2SkillsTxt* pLocal10 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->nDataSet, pLocal5->an1C4[1]);
-        if (pLocal10 && pLocal10->nA0 >= 0 && !StatsGetState(pArg2, pLocal10->nA0))
+        D2SkillsTxt* pLocal10 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, pLocal5->an1C4[1]);
+        if (pLocal10 && pLocal10->nA0 >= 0 && !StatsGetState_1409D1C80(pArg2, pLocal10->nA0))
         {
             sub_0000000140CC7D20(pArg1, pArg2, pLocal5->an1D4[1], pLocal5->an1C4[1], nullptr, 0, 0, 0);
             return;
@@ -104,14 +105,14 @@ void sub_0000000140EC9280(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC9280* pArg
     }
     if (nLocal2 == 0)
     {
-        if (pLocal5->an1C4[0] >= 0 && nLocal1 < 10 && pLocal6->n4C <= 0 && sub_0000000140491090(pLocal4, 100) < pLocal5->an9C[(unsigned long long)(unsigned int)nLocal7])
+        if (pLocal5->an1C4[0] >= 0 && nLocal1 < 10 && pLocal6->n4C <= 0 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->an9C[(unsigned long long)(unsigned int)nLocal7])
         {
             sub_0000000140CC7D20(pArg1, pArg2, pLocal5->an1D4[0], pLocal5->an1C4[0], pLocal3, nLocal8, nLocal9, 0);
             pLocal6->n48 = pLocal5->anA8[(unsigned long long)(unsigned int)nLocal7];
             pLocal6->n4C = pLocal5->anAE[(unsigned long long)(unsigned int)nLocal7];
             return;
         }
-        if (pLocal6->n4C > 0 || sub_0000000140491090(pLocal4, 100) < pLocal5->an96[(unsigned long long)(unsigned int)nLocal7])
+        if (pLocal6->n4C > 0 || sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->an96[(unsigned long long)(unsigned int)nLocal7])
         {
             sub_0000000140CC8380(pArg1, pArg2, pLocal3, 7);
             return;
@@ -124,7 +125,7 @@ void sub_0000000140EC9280(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC9280* pArg
         sub_0000000140CC9980(pArg1, pArg2, pLocal5->an8A[(unsigned long long)(unsigned int)nLocal7]);
         return;
     }
-    if (pLocal6->n4C > 0 || sub_0000000140491090(pLocal4, 100) < pLocal5->an90[(unsigned long long)(unsigned int)nLocal7])
+    if (pLocal6->n4C > 0 || sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->an90[(unsigned long long)(unsigned int)nLocal7])
     {
         if (pLocal6->n4C > 0)
             --pLocal6->n4C;
@@ -132,7 +133,7 @@ void sub_0000000140EC9280(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC9280* pArg
         return;
     }
     pLocal6->n4C = 0;
-    if (pLocal5->an1C4[0] >= 0 && sub_0000000140491090(pLocal4, 100) < pLocal5->anA2[(unsigned long long)(unsigned int)nLocal7])
+    if (pLocal5->an1C4[0] >= 0 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->anA2[(unsigned long long)(unsigned int)nLocal7])
     {
         sub_0000000140CC7D20(pArg1, pArg2, pLocal5->an1D4[0], pLocal5->an1C4[0], pLocal3, nLocal8, nLocal9, 0);
         pLocal6->n48 = pLocal5->anA8[(unsigned long long)(unsigned int)nLocal7];

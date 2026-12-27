@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "Fog/NarrowCast.h"
 
 struct D2DataTablesStrc;
 struct D2DynamicPathStrc;
@@ -48,7 +50,6 @@ struct D2DataTablesStrc
 };
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-int sub_0000000140382210(void*);   // 0x0000000140382210
 void* sub_00000001408B8670(void*);   // 0x00000001408B8670
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void sub_00000001409127B0(void*, int, int, unsigned short);   // 0x00000001409127B0
@@ -101,7 +102,7 @@ int sub_0000000140E7CBE0(D2GameStrc* pArg1, UNIT* pArg2, void** pArg3)
             break;
     }
     long long nLocal12 = nLocal10;
-    int nLocal13 = sub_0000000140382210((void*)nLocal12);
+    int nLocal13 = sub_0000000140382210((unsigned long long)((void*)nLocal12));
     D2SeedStrc* pLocal14 = ITEMS_GetItemSeed(pArg2);
     unsigned int nLocal15 = sub_0000000140A20210(pLocal14, nLocal13);
     int nLocal16 = -1;

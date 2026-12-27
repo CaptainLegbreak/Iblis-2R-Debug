@@ -1,5 +1,6 @@
 // Gives the monsters around a unit a modifier that blows them up, each after a time of its own.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2SeedStrc;
 struct Object_140AE6180;
@@ -11,7 +12,7 @@ struct D2GameStrc
     char _unk0x000[0x106];
     unsigned char gameVersion;              // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                        // 0x170
 };
 struct D2UnitFindArgStrc
 {
@@ -52,12 +53,7 @@ struct D2UnitFindStrc
 };
 
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_0000000140AE6180(unsigned char, Object_140AE6180*);   // 0x0000000140AE6180
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 int sub_00000001409136A0(UNIT*);   // 0x00000001409136A0
 int sub_0000000140ADBC60(UNIT*);   // 0x0000000140ADBC60
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
@@ -96,7 +92,7 @@ void QUESTSFX_MainHandler(D2GameStrc* ptGame, UNIT* hUnit, int nRange, int nDela
         if (UnitGetType(hTarget) == 1)
         {
 #line 61 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\QuestsFX.cpp"
-            void* ptMonStatsTxt = sub_00000001403A85A0(ptGame->gameVersion, (short)UnitGetClassEx(hTarget, __FILE__, __LINE__));
+            void* ptMonStatsTxt = ((void*)DATATBLS_GetMonStatsTxtRecord(ptGame->gameVersion, (short)UnitGetClassEx(hTarget, __FILE__, __LINE__)));
             int bExplode = 0;
             if (sub_00000001409136A0(hTarget) == 0)
                 bExplode = 1;
@@ -111,7 +107,7 @@ void QUESTSFX_MainHandler(D2GameStrc* ptGame, UNIT* hUnit, int nRange, int nDela
             if (bExplode)
             {
                 int nDelay = nDelayMin + sub_0000000140491100(UNITS_GetSeed(hUnit), nDelayMax - nDelayMin);
-                EVENT_SetEvent(ptGame, hTarget, 7, ptGame->dwGameFrame + nDelay, 21, 0, 0);
+                EVENT_SetEvent(ptGame, hTarget, 7, ptGame->nFrame + nDelay, 21, 0, 0);
                 sub_0000000140CA9D20(ptGame, hTarget, 21, 0);
             }
         }

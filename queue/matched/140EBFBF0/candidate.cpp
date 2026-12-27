@@ -1,4 +1,7 @@
 // The cows think: they walk, rest and strike, and when four or five of them stand together by a player, they may dance round him.
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
+
 struct D2SeedStrc;
 struct Object_140AE6180;
 struct ROOM;
@@ -9,7 +12,7 @@ struct D2GameStrc
     char _unk0x000[0x106];
     unsigned char gameVersion;              // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                        // 0x170
 };
 struct D2UnitFindArgStrc
 {
@@ -95,10 +98,7 @@ struct D2AiTickStrc
 
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int sub_0000000140CC37F0(UNIT*, UNIT*);   // 0x0000000140CC37F0
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_0000000140AE6180(unsigned char, Object_140AE6180*);   // 0x0000000140AE6180
 void sub_0000000140CC43A0(UNIT*, int, int);   // 0x0000000140CC43A0
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
@@ -106,7 +106,6 @@ int sub_0000000140E900A0(UNIT*, int, int);   // 0x0000000140E900A0
 int sub_0000000140CC8570(D2GameStrc*, UNIT*, unsigned char);   // 0x0000000140CC8570
 void sub_0000000140CC9390(D2GameStrc*, UNIT*, int, int, int);   // 0x0000000140CC9390
 void sub_0000000140CC97A0(D2GameStrc*, UNIT*, int, int, int);   // 0x0000000140CC97A0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 D2StatListStrc* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
 // iblis: differs the records it takes are written out in this unit
@@ -156,7 +155,7 @@ void AITHINK_Fn_HellBovine(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTick
     int anCircleLook[1][5][2] = { { { 6, 3 }, { 3, 6 }, { -5, 3 }, { -5, -5 }, { 3, -5 } } };
     const int nBar = 337;
     const int nBeat = 67;
-    if (hTarget && ptGame->dwGameFrame > ptAiControl->nParam && sub_0000000140CC37F0(hUnit, hTarget) < 1024 && ptAiControl->nMode < 4 && sub_0000000140491090(ptSeed, 1000) <= nDifficulty + 2)
+    if (hTarget && ptGame->nFrame > ptAiControl->nParam && sub_0000000140CC37F0(hUnit, hTarget) < 1024 && ptAiControl->nMode < 4 && sub_0000000140491090(ptSeed, 1000) <= nDifficulty + 2)
         ptAiControl->nMode = 4;
     if (ptAiControl->nMode == 4)
     {
@@ -185,9 +184,9 @@ void AITHINK_Fn_HellBovine(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTick
                 sub_0000000140CC43A0(hDancer, 1, 6);
                 sub_0000000140CC43A0(hDancer, 2, 0);
                 sub_0000000140CC43A0(hDancer, 3, ++nPlace);
-                sub_0000000140CC9980(ptGame, hDancer, nBar - ptGame->dwGameFrame % nBar);
+                sub_0000000140CC9980(ptGame, hDancer, nBar - ptGame->nFrame % nBar);
             }
-            sub_0000000140CC9980(ptGame, hUnit, nBar - ptGame->dwGameFrame % nBar);
+            sub_0000000140CC9980(ptGame, hUnit, nBar - ptGame->nFrame % nBar);
         }
         else if (sub_0000000140AE6FF0(&tFind) == 5)
         {
@@ -197,9 +196,9 @@ void AITHINK_Fn_HellBovine(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTick
                 sub_0000000140CC43A0(hDancer, 1, 5);
                 sub_0000000140CC43A0(hDancer, 2, 0);
                 sub_0000000140CC43A0(hDancer, 3, ++nPlace);
-                sub_0000000140CC9980(ptGame, hDancer, nBar - ptGame->dwGameFrame % nBar);
+                sub_0000000140CC9980(ptGame, hDancer, nBar - ptGame->nFrame % nBar);
             }
-            sub_0000000140CC9980(ptGame, hUnit, nBar - ptGame->dwGameFrame % nBar);
+            sub_0000000140CC9980(ptGame, hUnit, nBar - ptGame->nFrame % nBar);
         }
         else
         {
@@ -226,9 +225,9 @@ void AITHINK_Fn_HellBovine(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTick
                 sub_0000000140CC9390(ptGame, hUnit, nX, nY, 2);
             return;
         }
-        else if (ptGame->dwGameFrame % nBeat)
+        else if (ptGame->nFrame % nBeat)
         {
-            sub_0000000140CC9980(ptGame, hUnit, nBeat - ptGame->dwGameFrame % nBeat);
+            sub_0000000140CC9980(ptGame, hUnit, nBeat - ptGame->nFrame % nBeat);
             return;
         }
         else if (ptAiControl->nStep < 3)
@@ -243,7 +242,7 @@ void AITHINK_Fn_HellBovine(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTick
             else
             {
                 ptAiControl->nStep++;
-                sub_0000000140CC9980(ptGame, hUnit, nBeat - ptGame->dwGameFrame % nBeat);
+                sub_0000000140CC9980(ptGame, hUnit, nBeat - ptGame->nFrame % nBeat);
             }
             return;
         }
@@ -254,12 +253,12 @@ void AITHINK_Fn_HellBovine(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTick
             if (ptAiControl->nMode - 6 > 6)
             {
                 ptAiControl->nMode = 2;
-                ptAiControl->nParam = ptGame->dwGameFrame + 1800;
+                ptAiControl->nParam = ptGame->nFrame + 1800;
             }
-            sub_0000000140CC9980(ptGame, hUnit, nBar - ptGame->dwGameFrame % nBar);
+            sub_0000000140CC9980(ptGame, hUnit, nBar - ptGame->nFrame % nBar);
             if (hTarget && UnitGetType(hTarget) == 0 && !UnitIsDead(hTarget))
             {
-                int nExpires = ptGame->dwGameFrame + 1728000;
+                int nExpires = ptGame->nFrame + 1728000;
 #line 3025 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink2.cpp"
                 D2StatListStrc* ptStatList = sub_0000000140914660(2, nExpires, UnitGetType(hTarget), UnitGetIdEx(hTarget, __FILE__, __LINE__));
                 if (ptStatList)
@@ -291,9 +290,9 @@ void AITHINK_Fn_HellBovine(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTick
                 sub_0000000140CC9390(ptGame, hUnit, nX, nY, 2);
             return;
         }
-        else if (ptGame->dwGameFrame % nBeat)
+        else if (ptGame->nFrame % nBeat)
         {
-            sub_0000000140CC9980(ptGame, hUnit, nBeat - ptGame->dwGameFrame % nBeat);
+            sub_0000000140CC9980(ptGame, hUnit, nBeat - ptGame->nFrame % nBeat);
             return;
         }
         else if (ptAiControl->nStep < 3)
@@ -308,15 +307,15 @@ void AITHINK_Fn_HellBovine(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTick
             else
             {
                 ptAiControl->nStep++;
-                sub_0000000140CC9980(ptGame, hUnit, nBar - ptGame->dwGameFrame % nBar);
+                sub_0000000140CC9980(ptGame, hUnit, nBar - ptGame->nFrame % nBar);
             }
             return;
         }
         else
         {
             ptAiControl->nMode = 2;
-            ptAiControl->nParam = ptGame->dwGameFrame + 1800;
-            sub_0000000140CC9980(ptGame, hUnit, nBar - ptGame->dwGameFrame % nBar);
+            ptAiControl->nParam = ptGame->nFrame + 1800;
+            sub_0000000140CC9980(ptGame, hUnit, nBar - ptGame->nFrame % nBar);
             return;
         }
     }

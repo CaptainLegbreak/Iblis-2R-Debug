@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -18,11 +22,6 @@ struct D2GameStrc
     unsigned char gameVersion;          // 0x106
 };
 
-int MonsterClassTestFlag(unsigned char, int, int);   // 0x000000014041E790
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
-int sub_000000014049F0B0(unsigned char, int, int);   // 0x000000014049F0B0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int sub_0000000140CC8570(D2GameStrc*, UNIT*, unsigned char);   // 0x0000000140CC8570
 void sub_0000000140CC9740(D2GameStrc*, UNIT*, int, UNIT*);   // 0x0000000140CC9740
@@ -45,15 +44,15 @@ void AITHINK_SpecialState10_17_DimVision(D2GameStrc* pArg1, void* pArg2, Object_
             unsigned char nLocal8 = pArg1->gameVersion;
             if (sub_000000014049F0B0(nLocal8, nLocal7, 4))
             {
-                sub_0000000140CC9740((D2GameStrc*)pArg1, (UNIT*)pArg2, 4, (UNIT*)pLocal1);
+                sub_0000000140CC9740(pArg1, (UNIT*)pArg2, 4, (UNIT*)pLocal1);
                 return;
             }
         }
     }
-    if (sub_0000000140491090(pLocal4, 100) < 20)
+    if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < 20)
     {
-        sub_0000000140CC8570((D2GameStrc*)pArg1, (UNIT*)pArg2, 3);
+        sub_0000000140CC8570(pArg1, (UNIT*)pArg2, 3);
         return;
     }
-    sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, 10);
+    sub_0000000140CC9980(pArg1, (UNIT*)pArg2, 10);
 }

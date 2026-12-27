@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // The check that stays in every build: the same record under another title, and 2 where an assert has true.
 struct VerifySite
@@ -32,13 +34,10 @@ struct D2SkillsTxt
     int n244;                               // 0x244
 };
 
-void* sub_000000014038E4C0(unsigned char, int);   // 0x000000014038E4C0
 int sub_0000000140912590(void*, int, unsigned short);   // 0x0000000140912590
 // iblis: differs the types here are placeholders, and the code is the same
 void* SKILLS_GetSkillsTxtRecordFromSkill(void*);   // 0x00000001409D5A20
 int SKILLS_GetWeaponMasteryBonus(void*, void*, void*, int);   // 0x00000001409D7DD0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2InventoryStrc* UNITS_GetInventory(UNIT*, char const*, int);   // 0x00000001409F4B40
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409FCE30(void*);   // 0x00000001409FCE30
@@ -68,7 +67,7 @@ void sub_0000000140E8A230(unsigned char nArg1, UNIT* pArg2, int* pArg3, int nArg
     *pArg3 = *pArg3 * nLocal1 / 100 + *pArg3;
     if (!UnitGetType(pArg2))
     {
-        Object_140E8A230_1* pLocal4 = (Object_140E8A230_1*)sub_000000014038E4C0(nArg1, UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0x8B7));
+        Object_140E8A230_1* pLocal4 = (Object_140E8A230_1*)((void*)sub_000000014038E4C0(nArg1, UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0x8B7)));
         if (pLocal4)
             *pArg3 += pLocal4->n38;
     }

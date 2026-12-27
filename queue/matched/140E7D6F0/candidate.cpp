@@ -1,6 +1,8 @@
 // iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
+#include "Fog/NarrowCast.h"
+
 struct D2ItemsTxt;
 struct D2SeedStrc;
 struct D2ItemCreateStrc;
@@ -16,7 +18,6 @@ struct D2ItemsTxt
     unsigned char n121;                 // 0x121
 };
 
-int sub_0000000140382210(void*);   // 0x0000000140382210
 int sub_0000000140912590(UNIT*, int, unsigned short);   // 0x0000000140912590
 void sub_00000001409127B0(UNIT*, int, int, unsigned short);   // 0x00000001409127B0
 int STATLIST_GetUnitBaseStat(UNIT*, int, unsigned short);   // 0x0000000140912920
@@ -51,7 +52,7 @@ int ITEMS_ApplyLowQuality(void* pArg1, void* pArg2)
     {
         return 0;
     }
-    int nLocal5 = sub_0000000140382210(sub_00000001409A1BB0(&pLocal3->n00));
+    int nLocal5 = sub_0000000140382210((unsigned long long)(sub_00000001409A1BB0(&pLocal3->n00)));
     void* pLocal6 = ITEMS_GetItemSeed((UNIT*)pArg1);
     int nLocal7 = sub_0000000140A3ED60(pLocal6, nLocal5);
     ITEMS_SetItemRow((UNIT*)pArg1, nLocal7);

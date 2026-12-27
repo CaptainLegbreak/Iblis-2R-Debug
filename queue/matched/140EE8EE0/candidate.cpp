@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 enum class Byte : unsigned char {};
 struct D2GameStrc;
@@ -56,13 +59,9 @@ struct D2GameStrc
     unsigned char gameVersion;          // 0x106
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
 // iblis: differs the types here are placeholders, and the code is the same
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int PLAYER_GetUniqueIdFromPlayerData(void*);   // 0x0000000140BE1DE0
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80

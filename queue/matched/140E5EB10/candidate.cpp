@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillStrc;
 struct D2SkillsTxt;
@@ -22,7 +25,6 @@ struct D2SkillStrc
     int nParam1;                            // 0x24
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
 // iblis: differs the types here are placeholders, and the code is the same
@@ -40,7 +42,7 @@ int sub_0000000140E5EB10(Object_140E5EB10* pArg1, UNIT* pArg2, int nArg3, int nA
     if (!pLocal2)
         return 0;
     D2SkillStrc* pLocal3 = pLocal2;
-    int nLocal4 = sub_0000000140AE7590(pArg1->n106, (UNIT*)pArg2, pLocal1->an190[1], nArg3, nArg4);
+    int nLocal4 = sub_0000000140AE7590(pArg1->n106, pArg2, pLocal1->an190[1], nArg3, nArg4);
     nLocal4 = nLocal4 < 1 ? 1 : nLocal4;
     pLocal3->nParam1 = pArg1->n170 + nLocal4;
     if (!StatsGetState_1409D1C80(pArg2, 12))

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -37,7 +40,6 @@ struct Object_140CC5260_1
     void* _unk0x20[2];
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
@@ -70,7 +72,7 @@ void sub_0000000140ECD0D0(D2GameStrc* pArg1, UNIT* pArg2, Object_140ECD0D0* pArg
     }
     if (nLocal1 != 0)
     {
-        if (sub_0000000140491090(pLocal3, 100) < pLocal4->an90[(unsigned long long)(unsigned int)nLocal5])
+        if (sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < pLocal4->an90[(unsigned long long)(unsigned int)nLocal5])
         {
             sub_0000000140CC9740(pArg1, pArg2, 4, pLocal2);
             return;
@@ -78,7 +80,7 @@ void sub_0000000140ECD0D0(D2GameStrc* pArg1, UNIT* pArg2, Object_140ECD0D0* pArg
         sub_0000000140CC9980(pArg1, pArg2, pLocal4->an9C[(unsigned long long)(unsigned int)nLocal5]);
         return;
     }
-    if (sub_0000000140491090(pLocal3, 100) < pLocal4->an96[(unsigned long long)(unsigned int)nLocal5])
+    if (sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < pLocal4->an96[(unsigned long long)(unsigned int)nLocal5])
     {
         sub_0000000140CC8380(pArg1, pArg2, pLocal2, 7);
         return;

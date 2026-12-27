@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct D2SkillsTxt;
@@ -17,13 +19,12 @@ struct D2SkillsTxt
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;                 // 0x106
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 void sub_00000001409F65C0(Object_1409F65C0*, int);   // 0x00000001409F65C0
+// iblis: differs the types here are placeholders, and the code is the same
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int sub_0000000140BF59E0(void*, void*, int, int, int, int, int);   // 0x0000000140BF59E0
 // iblis: differs this caller does not show the class behind the pointer
@@ -39,12 +40,12 @@ void sub_0000000140E65F50(D2GameStrc* pArg1, UNIT* hUnit, int nArg3, int nArg4, 
     D2_ASSERT(hUnit);
     if (!hUnit)
         return;
-    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->nDataSet, nArg4);
+    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg4);
     if (!pLocal1)
         return;
     if (!(pLocal1->an24[0] & gdwBitMasks[5]))
         return;
-    if (pLocal1->nA0 < 0 || pLocal1->nA0 >= DataTablesGetNumStates(pArg1->nDataSet))
+    if (pLocal1->nA0 < 0 || pLocal1->nA0 >= DataTablesGetNumStates(pArg1->gameVersion))
         return;
     EVENT_DeleteEvent(pArg1, hUnit, 9, nArg3);
     int nLocal2 = sub_0000000140BF8520(pArg1, hUnit, pLocal1, nArg4, nArg5);

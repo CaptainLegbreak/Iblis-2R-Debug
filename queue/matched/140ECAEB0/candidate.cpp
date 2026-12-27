@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct Object_140ECAEB0;
@@ -29,16 +32,17 @@ struct Object_140ECAEB0
     short an96[1];                          // 0x96
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void sub_00000001409F45B0(void*, int);   // 0x00000001409F45B0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
-void sub_0000000140ADC300(void*, void*, void*, void*, void*, int, void*);   // 0x0000000140ADC300
+void MONSTERS_GetMinionSpawnInfo(void*, void*, void*, void*, void*, int, void*);   // 0x0000000140ADC300
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140CA3EF0(void*, void*, int, int, int, int, int, unsigned short);   // 0x0000000140CA3EF0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140CC5410(UNIT*);   // 0x0000000140CC5410
 void sub_0000000140CC9310(D2GameStrc*, UNIT*, int, int, int);   // 0x0000000140CC9310
 void sub_0000000140CC98F0(void*, void*, int);   // 0x0000000140CC98F0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 
 // 0x0000000140ECAEB0
@@ -68,7 +72,7 @@ void sub_0000000140ECAEB0(D2GameStrc* pArg1, UNIT* pArg2, Object_140ECAEB0_1* pA
         int nLocal7;
         int nLocal8;
         int nLocal9;
-        sub_0000000140ADC300(pArg2, &nLocal6, &nLocal8, &nLocal9, &nLocal7, 0, (void*)sub_0000000140CC5410);
+        MONSTERS_GetMinionSpawnInfo(pArg2, &nLocal6, &nLocal8, &nLocal9, &nLocal7, 0, (void*)sub_0000000140CC5410);
         int nLocal10 = nLocal9;
         int nLocal11 = nLocal8;
         ROOM* pLocal12 = UnitGetRoom(pArg2);

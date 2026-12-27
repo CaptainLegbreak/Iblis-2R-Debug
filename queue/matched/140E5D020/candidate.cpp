@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Keeps the target's position in the used skill.
+#include "D2Common/CmnAccess.h"
+
 struct D2GameStrc;
 struct D2SkillsTxt;
 struct UNIT;
@@ -12,15 +15,14 @@ struct D2SkillStrc
     int n30;                                // 0x30
 };
 
-UNIT* Validate(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 
 // 0x0000000140E5D020
 int sub_0000000140E5D020(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel)
 {
-    UNIT* hTarget = Validate(ptGame, hUnit);
+    UNIT* hTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
     if (!hTarget)
         return 0;
     D2SkillStrc* hSkill = UNITS_GetUsedSkill(hUnit);

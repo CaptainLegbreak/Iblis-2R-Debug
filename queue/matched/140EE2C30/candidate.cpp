@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Float3;
 struct Object_140EE2C30;
@@ -24,12 +27,9 @@ struct Float3
     unsigned char n106;                     // 0x106
 };
 
-int sub_000000014049F0B0(unsigned char, int, int);   // 0x000000014049F0B0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* sub_0000000140CC51D0(void*, void*, int, int);   // 0x0000000140CC51D0
 bool Gather(Float3 const*, Float3*, Float3 const*, unsigned int const*);   // 0x0000000140EE29F0
-// iblis: differs the result is used here
-void DebugTrace(char const*, ...);   // 0x0000000141962F20
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140EE2C30
 bool sub_0000000140EE2C30(Float3* pArg1, Float3* pArg2, Float3* pArg3, Object_140EE2C30* pArg4)

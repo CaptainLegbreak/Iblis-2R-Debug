@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Adds an item's value to the stat its file index names.
+#include "D2Common/CmnAccess.h"
+
 struct UNIT;
 struct D2GameStrc
 {
@@ -9,7 +12,6 @@ struct D2GameStrc
 };
 
 int sub_0000000140A40920(UNIT*);   // 0x0000000140A40920
-void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void sub_0000000140912830(UNIT*, int, int, unsigned short);   // 0x0000000140912830
 
@@ -17,7 +19,7 @@ void sub_0000000140912830(UNIT*, int, int, unsigned short);   // 0x0000000140912
 bool sub_0000000140E6B8A0(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hItem)
 {
     int nStat = sub_0000000140A40920(hItem);
-    if (!DataTablesGetItemStatCost(ptGame->gameVersion, nStat))
+    if (!((void*)DataTablesGetItemStatCost(ptGame->gameVersion, nStat)))
         return false;
     int nValue = StatsGetCurrentStat(hItem, 71, 0);
     if (nValue)

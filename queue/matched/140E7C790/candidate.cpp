@@ -1,4 +1,6 @@
 // Picks which set a new set item belongs to, by the weights of those that may drop now.
+#include "Fog/NarrowCast.h"
+
 struct ROOM;
 struct UNIT;
 // iblis: std:c++17
@@ -78,9 +80,7 @@ unsigned long long sub_0000000140411070(void*);   // 0x0000000140411070
 bool sub_0000000140A45150(void*);   // 0x0000000140A45150
 // iblis: differs the records it takes are written out in this unit
 bool sub_0000000140B995C0(D2GameStrc*, unsigned short, unsigned short);   // 0x0000000140B995C0
-// iblis: differs the records it takes are written out in this unit
-int sub_0000000140382210(unsigned long long);   // 0x0000000140382210
-// iblis: differs the records it takes are written out in this unit
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AE78B0(unsigned char, UNIT*, int);   // 0x0000000140AE78B0
 // iblis: differs the records it takes are written out in this unit
 int sub_0000000140A20210(void*, int);   // 0x0000000140A20210

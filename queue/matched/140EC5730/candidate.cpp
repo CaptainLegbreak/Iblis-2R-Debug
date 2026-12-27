@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -37,10 +40,9 @@ struct Object_140EC5730
 struct D2GameStrc
 {
     char _unk0x00[0x170];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                        // 0x170
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 void sub_0000000140C1F650(D2GameStrc*, UNIT*, UNIT*, int);   // 0x0000000140C1F650
 // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
@@ -76,7 +78,7 @@ void sub_0000000140EC5730(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC5730* pArg
     {
         if (nLocal2 == 0)
         {
-            if (sub_0000000140491090(pLocal4, 100) < pLocal5->an90[(unsigned long long)(unsigned int)nLocal7])
+            if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->an90[(unsigned long long)(unsigned int)nLocal7])
             {
                 sub_0000000140CC8380(pArg1, pArg2, pLocal3, 0);
                 return;
@@ -90,7 +92,7 @@ void sub_0000000140EC5730(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC5730* pArg
         else
         {
             sub_0000000140CC9740(pArg1, pArg2, 8, pLocal3);
-            EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 0, pArg1->dwGameFrame + 1, 0, 0, 0);
+            EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 0, pArg1->nFrame + 1, 0, 0, 0);
             pLocal6->n44 = 2;
             return;
         }

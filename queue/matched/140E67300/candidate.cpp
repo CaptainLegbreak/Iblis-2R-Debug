@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Blinds or slows the monster hit, by a chance and for a time that grow with the level difference and the item's stat.
+#include "D2Common/CmnRand.h"
+
 struct D2SeedStrc;
 struct UNIT;
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -15,8 +18,6 @@ int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_0000000140912590(void*, int, unsigned short);   // 0x0000000140912590
 // iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 void sub_00000001409F65C0(UNIT*, int);   // 0x00000001409F65C0
@@ -40,15 +41,15 @@ int sub_0000000140E67300(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hTar
     if (nEvent == 6 && nChance > 0)
         nChance /= 3;
     nChance = D2_MIN(D2_MAX(nChance, 1), 99);
-    int nRoll = sub_0000000140491090(UNITS_GetSeed(hUnit), 100);
+    int nRoll = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(hUnit)), 100);
     if (nRoll >= nChance)
         return 0;
     int nCastId = nParam3;
     int nLevel = (nChance - nRoll) / 5 + 1;
     nLevel = D2_MIN(D2_MAX(nLevel, 1), 20);
     int nOldCastId = GetUnitCastId(hUnit);
-    sub_00000001409F65C0((UNIT*)hUnit, nCastId);
+    sub_00000001409F65C0(hUnit, nCastId);
     sub_0000000140E30D80(ptGame, hUnit, hTarget, nLevel);
-    sub_00000001409F65C0((UNIT*)hUnit, nOldCastId);
+    sub_00000001409F65C0(hUnit, nOldCastId);
     return 1;
 }

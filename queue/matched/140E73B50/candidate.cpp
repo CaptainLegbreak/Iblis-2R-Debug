@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // A minion shoots the skill's missile at its owner's cost on a target without state 118, which it gets.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct MissileParams;
 struct Object_14057F5D0;
@@ -36,16 +38,16 @@ struct D2MissileStrc
     char _unk0x78[0x28];
 };
 
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
-void* sub_0000000140CC44A0(void*);   // 0x0000000140CC44A0
-UNIT* Validate(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
+void* AIGENERAL_GetMinionOwner(void*);   // 0x0000000140CC44A0
+UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 void sub_0000000140A81DE0(UNIT*);   // 0x0000000140A81DE0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
-UNIT* sub_0000000140DDB8E0(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
+UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 void sub_0000000140DEEBB0(UNIT*, UNIT*, unsigned short, unsigned short, int, int, unsigned char);   // 0x0000000140DEEBB0
 
 // 0x0000000140E73B50
@@ -59,15 +61,15 @@ int sub_0000000140E73B50(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     int nMissileId = ptSkillsTxt->awSrvMissile[0];
     if (nMissileId <= 0 || nMissileId >= DataTablesGetNumMissileStats(ptGame->gameVersion))
         return 0;
-    UNIT* hOwner = (UNIT*)sub_0000000140CC44A0(hUnit);
+    UNIT* hOwner = (UNIT*)AIGENERAL_GetMinionOwner(hUnit);
     if (!hOwner)
         return 0;
-    UNIT* hTarget = Validate(ptGame, hUnit);
+    UNIT* hTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
     if (!hTarget)
         return 0;
-    if (StatsGetState(hTarget, 118))
+    if (StatsGetState_1409D1C80(hTarget, 118))
         return 0;
-    STATES_ToggleState(hTarget, 118, 1);
+    SKILLS_GetPassiveState(hTarget, 118, 1);
     sub_0000000140A81DE0(hTarget);
     D2MissileStrc tMissile;
     sub_000000014057F5D0((Object_14057F5D0*)&tMissile);
@@ -77,7 +79,7 @@ int sub_0000000140E73B50(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tMissile.p10 = hTarget;
     tMissile.n3C = nSkillId;
     tMissile.n40 = nSkillLevel;
-    sub_0000000140DDB8E0(ptGame, (MissileParams*)&tMissile);
+    MISSILES_CreateMissileFromParams(ptGame, (MissileParams*)&tMissile);
     sub_0000000140DEEBB0(hUnit, hTarget, (unsigned short)nSkillId, 1, 0, 0, 0);
     return 1;
 }

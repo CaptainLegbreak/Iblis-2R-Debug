@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2ItemsTxt;
 struct Object_140E6BA50;
@@ -34,11 +37,11 @@ struct D2ItemsTxt
     int nB0;                                // 0xB0
 };
 
-void* sub_000000014070C680(unsigned char, int);   // 0x000000014070C680
-D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char, int);   // 0x000000014095E020
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
+D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 int sub_0000000140AE77B0(unsigned char, void*, void*, int);   // 0x0000000140AE77B0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140E6E320(void*, void*, Object_140E6E320_Arg3);   // 0x0000000140E6E320
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140E6E390(void*);   // 0x0000000140E6E390
 void* sub_0000000140E6E3A0(Object_140E6E3A0*);   // 0x0000000140E6E3A0
 void* sub_0000000140E6E4B0(void*, void*, void*, void*, void*);   // 0x0000000140E6E4B0
@@ -48,10 +51,10 @@ bool sub_0000000140E6BA50(Object_140E6BA50* pArg1, void* pArg2, UNIT* pArg3)
 {
     int nLocal1 = UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp", 803);
     unsigned char nLocal2 = pArg1->n106;
-    D2ItemsTxt* pLocal3 = DATATBLS_GetItemsTxtRecord(nLocal2, nLocal1);
+    D2ItemsTxt* pLocal3 = DataTables_GetItemsTxt(nLocal2, nLocal1);
     if (pLocal3)
     {
-        if (sub_0000000140AE77B0(pArg1->n106, pArg2, pArg3, pLocal3->nB0) > 0 && !sub_000000014070C680(pArg1->n106, pLocal3->n98))
+        if (sub_0000000140AE77B0(pArg1->n106, pArg2, pArg3, pLocal3->nB0) > 0 && !((void*)sub_000000014070C680(pArg1->n106, pLocal3->n98)))
             return false;
         Object_140E6BA50_1 tLocal4;
         Object_140E6BA50_2 tLocal5;

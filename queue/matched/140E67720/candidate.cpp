@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Stuns the target by a chance and for a time that grow with the level difference and the item's stat.
+#include "D2Common/CmnRand.h"
+
 struct D2SeedStrc;
 struct UNIT;
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -64,8 +67,8 @@ struct D2DamageStrc
 };
 
 int sub_0000000140912590(void*, int, unsigned short);   // 0x0000000140912590
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 void SUNITDMG_ExecuteEvents(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, int nArg4, D2DamageStrc* ptDamage);   // 0x0000000140C1EED0
 
@@ -88,7 +91,7 @@ int sub_0000000140E67720(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hTar
     if (nEvent == 6)
         nChance /= 3;
     nChance = D2_MIN(D2_MAX(nChance, 0), 100);
-    int nRoll = sub_0000000140491090(UNITS_GetSeed(hUnit), 100);
+    int nRoll = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(hUnit)), 100);
     if (nRoll >= nChance)
         return 0;
     int nLength = (nChance - nRoll) * 2 + 25;

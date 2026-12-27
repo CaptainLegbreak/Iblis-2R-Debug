@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Raises the skill's monster at the unit's target, outside town.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct D2SkillsTxt;
@@ -15,7 +17,6 @@ struct D2GameStrc
     int dwGameFrame;                        // 0x170
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_0000000140BF38C0(UNIT*, int, int, int, void*, void*, void*);   // 0x0000000140BF38C0
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
 // iblis: differs the types here are placeholders, and the code is the same

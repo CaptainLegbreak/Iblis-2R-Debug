@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnRand.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -21,8 +23,6 @@ struct D2AiCmdStrc
 };
 
 extern int g_000000014A890E7C;   // 0x000000014A890E7C
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the object is seen here through a placeholder type of this unit
 void sub_00000001409E8B00(void*, unsigned char);   // 0x00000001409E8B00
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
@@ -117,7 +117,7 @@ bool sub_0000000140EE2520(void* pArg1, void* pArg2, void* pArg3)
                 sub_00000001409E8B00(sub_00000001409F41F0((UNIT*)pArg2), 48);
             }
         }
-        if (UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp", 0x124C) == 511 && sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg2), 100) > 4)
+        if (UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp", 0x124C) == 511 && sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed((UNIT*)pArg2)), 100) > 4)
         {
             pLocal1->nX = 0;
             sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, 50);
@@ -136,7 +136,7 @@ bool sub_0000000140EE2520(void* pArg1, void* pArg2, void* pArg3)
             }
             return true;
         }
-        if (UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp", 0x1261) == 178 && sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg2), 100) < 66)
+        if (UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp", 0x1261) == 178 && sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed((UNIT*)pArg2)), 100) < 66)
         {
             pLocal1->nX = 8;
         }

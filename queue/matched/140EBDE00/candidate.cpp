@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -34,7 +37,6 @@ struct Object_140EBDE00_2
     char _unk0x1C[0x54];
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int sub_0000000140CC0680(void*, UNIT*, UNIT*, Object_140CC0680*);   // 0x0000000140CC0680
 int sub_0000000140CC8380(D2GameStrc*, UNIT*, UNIT*, unsigned short);   // 0x0000000140CC8380
@@ -55,7 +57,7 @@ void sub_0000000140EBDE00(void* pArg1, void* pArg2, Object_140EBDE00* pArg3)
     unsigned char nLocal5 = pArg3->n38;
     if (nLocal1)
     {
-        if (sub_0000000140491090(pLocal3, 100) < (short)pLocal4->a96[nLocal5])
+        if (sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < (short)pLocal4->a96[nLocal5])
         {
             sub_0000000140CC9740((D2GameStrc*)pArg1, (UNIT*)pArg2, 4, (UNIT*)pLocal2);
             return;
@@ -63,13 +65,13 @@ void sub_0000000140EBDE00(void* pArg1, void* pArg2, Object_140EBDE00* pArg3)
         sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, (short)pLocal4->aA2[nLocal5]);
         return;
     }
-    if (!nLocal1 && sub_0000000140491090(pLocal3, 100) < (short)pLocal4->a90[nLocal5])
+    if (!nLocal1 && sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < (short)pLocal4->a90[nLocal5])
     {
         sub_0000000140CC9B00((UNIT*)pArg2, 0, 75, 0);
         sub_0000000140CC8BA0(pArg1, pArg2, pLocal2, 7);
         return;
     }
-    if (!nLocal1 || sub_0000000140491090(pLocal3, 100) < (short)pLocal4->aA8[nLocal5])
+    if (!nLocal1 || sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < (short)pLocal4->aA8[nLocal5])
     {
         Object_140EBDE00_2 tLocal6;
         tLocal6.p00 = 0;
@@ -84,7 +86,7 @@ void sub_0000000140EBDE00(void* pArg1, void* pArg2, Object_140EBDE00* pArg3)
             return;
         }
     }
-    if (!nLocal1 && sub_0000000140491090(pLocal3, 100) < 25)
+    if (!nLocal1 && sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < 25)
     {
         sub_0000000140CC84A0(pArg1, pArg2, pLocal2, 3, 0);
         return;

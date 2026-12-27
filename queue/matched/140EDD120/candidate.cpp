@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2AiParamStrc;
 struct D2GameStrc;
@@ -46,17 +50,12 @@ struct Object_140EDD120
     short an9C[1];                          // 0x9C
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014090D6E0(void*, int, int);   // 0x000000014090D6E0
 // iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void MONSTERMODE_SetVelocityParams(D2AiParamStrc*, int, int, unsigned char);   // 0x0000000140C17420
 // iblis: differs the types here are placeholders, and the code is the same
-D2AiParamStrc* MONSTER_GetAiParam(UNIT*);   // 0x0000000140C1DED0
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 void sub_0000000140CC5110(void*, void*, void*);   // 0x0000000140CC5110
 // iblis: differs the types here are placeholders, and the code is the same
@@ -138,7 +137,7 @@ void sub_0000000140EDD120(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDD120_1* pA
         return;
     if (nLocal5 != 0)
     {
-        if (sub_0000000140491090(pLocal7, 100) < pLocal1->an9C[(unsigned long long)(unsigned int)nLocal6] + 10)
+        if (sub_0000000140491090((D2SeedStrc*)pLocal7, 100) < pLocal1->an9C[(unsigned long long)(unsigned int)nLocal6] + 10)
         {
             sub_0000000140CC9740(pArg1, pArg2, 4, pLocal3);
             return;
@@ -146,7 +145,7 @@ void sub_0000000140EDD120(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDD120_1* pA
         sub_0000000140CC9980(pArg1, pArg2, pLocal1->an96[(unsigned long long)(unsigned int)nLocal6]);
         return;
     }
-    if (sub_0000000140491090(pLocal7, 100) < pLocal1->an90[(unsigned long long)(unsigned int)nLocal6])
+    if (sub_0000000140491090((D2SeedStrc*)pLocal7, 100) < pLocal1->an90[(unsigned long long)(unsigned int)nLocal6])
     {
         sub_0000000140CC9B00(pArg2, 0, 100, 0);
         sub_0000000140CC8CD0(pArg1, pArg2, pLocal3);

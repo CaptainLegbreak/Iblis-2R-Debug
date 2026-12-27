@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -39,22 +43,19 @@ struct Object_140EC5470
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;                 // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                        // 0x170
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 void sub_00000001409F4550(void*, int);   // 0x00000001409F4550
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
-int sub_0000000140ADECE0(unsigned char, short);   // 0x0000000140ADECE0
 int sub_0000000140CC7D20(D2GameStrc*, UNIT*, unsigned char, int, void*, int, int, unsigned char);   // 0x0000000140CC7D20
 void sub_0000000140CC97A0(D2GameStrc*, UNIT*, int, int, int);   // 0x0000000140CC97A0
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 int sub_0000000140EB2C20(unsigned char, int, void*, int, int, int);   // 0x0000000140EB2C20
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140EC5470
 void sub_0000000140EC5470(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC5470* pArg3)
@@ -76,7 +77,7 @@ void sub_0000000140EC5470(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC5470* pArg
         sub_0000000140CC97A0(pArg1, pArg2, 0, 0, 0);
         return;
     }
-    int nLocal7 = pArg1->dwGameFrame - pLocal5->n44;
+    int nLocal7 = pArg1->nFrame - pLocal5->n44;
     if (nLocal7 < 0)
         nLocal7 = -nLocal7;
     ROOM* pLocal8;
@@ -84,12 +85,12 @@ void sub_0000000140EC5470(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC5470* pArg
     int nLocal10;
     int nLocal11;
     unsigned char nLocal12;
-    if (pLocal4->an1C4[0] >= 0 && nLocal7 >= pLocal4->an90[(unsigned long long)(unsigned int)nLocal6] && (nLocal11 = UnitGetGameY(pArg2), (nLocal10 = UnitGetGameX(pArg2), (pLocal8 = UnitGetRoom(pArg2), (nLocal9 = sub_0000000140ADECE0(pArg1->nDataSet, 228), (nLocal12 = pArg1->nDataSet, sub_0000000140EB2C20(nLocal12, nLocal9, pLocal8, nLocal10, nLocal11, 0)))))))
+    if (pLocal4->an1C4[0] >= 0 && nLocal7 >= pLocal4->an90[(unsigned long long)(unsigned int)nLocal6] && (nLocal11 = UnitGetGameY(pArg2), (nLocal10 = UnitGetGameX(pArg2), (pLocal8 = UnitGetRoom(pArg2), (nLocal9 = sub_0000000140ADECE0(pArg1->gameVersion, 228), (nLocal12 = pArg1->gameVersion, sub_0000000140EB2C20(nLocal12, nLocal9, pLocal8, nLocal10, nLocal11, 0)))))))
     {
-        pLocal5->n44 = pArg1->dwGameFrame;
+        pLocal5->n44 = pArg1->nFrame;
         ++pLocal5->n48;
         sub_0000000140CC7D20(pArg1, pArg2, pLocal4->an1D4[0], pLocal4->an1C4[0], pLocal2, 0, 0, 0);
         return;
     }
-    sub_0000000140CC9980(pArg1, pArg2, sub_0000000140491090(pLocal3, 10) + 20);
+    sub_0000000140CC9980(pArg1, pArg2, sub_0000000140491090((D2SeedStrc*)pLocal3, 10) + 20);
 }

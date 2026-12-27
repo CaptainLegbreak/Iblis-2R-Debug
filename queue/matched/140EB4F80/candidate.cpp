@@ -1,6 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -34,15 +35,11 @@ struct Object_140EB4F80_3
     int n00;                            // 0x00
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int PATH_CalculatePath(void*, void*, int, int);   // 0x00000001409E7B60
 int sub_00000001409E88A0(D2DynamicPathStrc*);   // 0x00000001409E88A0
 // iblis: differs the types here are placeholders, and the code is the same
 void PATH_SetPathTarget(void*, void*);   // 0x00000001409E9160
 int sub_00000001409E9480(D2DynamicPathStrc*, int);   // 0x00000001409E9480
-// iblis: differs the types here are placeholders, and the code is the same
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 unsigned char UnitGetAct(UNIT*);   // 0x00000001409F3F50
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0

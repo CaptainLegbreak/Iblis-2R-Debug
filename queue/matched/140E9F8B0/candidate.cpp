@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -46,9 +48,6 @@ struct Object_140E9F8B0_3
 };
 
 extern unsigned char g_0000000145D74E33;   // 0x0000000145D74E33
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void DUNGEON_ToggleHasPortalFlag(ROOM*, int);   // 0x000000014090DBA0
 void sub_00000001409A5220(void**, int, int);   // 0x00000001409A5220
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
@@ -77,18 +76,18 @@ void sub_0000000140E9F8B0(D2GameStrc* pArg1, void* pArg2, void* pArg3)
     QUESTS_DeleteItem(pArg1, pArg2, 0x20747368, Object_140DA52F0(g_0000000145D74E33));
     QUESTS_DeleteItem(pArg1, pArg2, 0x20706976, Object_140DA52F0(g_0000000145D74E33));
     QUESTS_DeleteItem(pArg1, pArg2, 0x2066736D, Object_140DA52F0(g_0000000145D74E33));
-    sub_00000001409A5220((void**)sub_0000000140BC9360((D2GameStrc*)pArg1, pArg2), 10, 0);
-    sub_00000001409A5220((void**)sub_0000000140BC9360((D2GameStrc*)pArg1, pArg2), 10, 13);
+    sub_00000001409A5220((void**)sub_0000000140BC9360(pArg1, pArg2), 10, 0);
+    sub_00000001409A5220((void**)sub_0000000140BC9360(pArg1, pArg2), 10, 13);
     unsigned short nLocal1 = sub_0000000140C9E490(pArg2);
     if (nLocal1 != 0xFFFF)
     {
         PARTY_IteratePartyMembers(pArg1, nLocal1, (void*)sub_0000000140EAD960, 0);
     }
-    QUESTS_TriggerFX((D2GameStrc*)pArg1, 3);
-    D2MissilesTxt* pLocal2 = (D2MissilesTxt*)sub_00000001403A81B0(pArg1->gameVersion, 338);
+    QUESTS_TriggerFX(pArg1, 3);
+    D2MissilesTxt* pLocal2 = (D2MissilesTxt*)((Record_1400C5F30*)DataTables_GetMissileTxt(pArg1->gameVersion, 338));
     int nLocal3 = sub_0000000140AE7410(pArg1->gameVersion, 0, 0, pLocal2->dwRangeCalc, 338, 1);
     int nLocal4 = (nLocal3 - 75) / 20;
-    D2QuestDataStrc* pLocal5 = (D2QuestDataStrc*)QUESTS_GetQuestData((D2GameStrc*)pArg1, 13);
+    D2QuestDataStrc* pLocal5 = (D2QuestDataStrc*)QUESTS_GetQuestData(pArg1, 13);
     Object_140E9F8B0_3* pLocal6 = (Object_140E9F8B0_3*)(&pLocal5->tState);
     pLocal6->n0D = 1;
     pLocal6->n0E = 1;

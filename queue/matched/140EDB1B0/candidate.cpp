@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -55,15 +59,14 @@ struct Object_140C9ED20
     unsigned char n106;                     // 0x106
 };
 
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 int StatsGetAlignment(UNIT*);   // 0x00000001409136A0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
-int sub_0000000140ADECE0(unsigned char, short);   // 0x0000000140ADECE0
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140CC37F0(void*, void*);   // 0x0000000140CC37F0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140CC7D20(D2GameStrc*, UNIT*, unsigned char, int, void*, int, int, unsigned char);   // 0x0000000140CC7D20
 int sub_0000000140CC8380(D2GameStrc*, UNIT*, UNIT*, unsigned short);   // 0x0000000140CC8380
 int sub_0000000140CC8570(D2GameStrc*, UNIT*, unsigned char);   // 0x0000000140CC8570
@@ -71,7 +74,8 @@ int sub_0000000140CC88D0(void*, UNIT*, UNIT*, unsigned char, int);   // 0x000000
 int sub_0000000140CC8B30(void*, void*, void*, unsigned char);   // 0x0000000140CC8B30
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 int sub_0000000140CC9C80(void*, int, int, int);   // 0x0000000140CC9C80
-void* sub_0000000140E8F3A0(void*, void*, void*, void*);   // 0x0000000140E8F3A0
+void* AIUTIL_SelectAiTargetWithCollisionCheck(void*, void*, void*, void*);   // 0x0000000140E8F3A0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140E90640(void*);   // 0x0000000140E90640
 void sub_0000000140EDF7C0(UNIT*, UNIT*);   // 0x0000000140EDF7C0
 
@@ -88,16 +92,16 @@ void sub_0000000140EDB1B0(Object_140C9ED20* pArg1, UNIT* pArg2, Object_140EDB1B0
     int nLocal8 = sub_0000000140ADECE0(pArg1->n106, 492);
     unsigned char nLocal9 = pArg1->n106;
     Object_140EDB1B0_3 tLocal10;
-    tLocal10.ap00[0] = (Object_140EDB1B0_4*)sub_00000001403A85A0(nLocal9, nLocal8);
+    tLocal10.ap00[0] = (Object_140EDB1B0_4*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal9, nLocal8));
     int nLocal11 = sub_0000000140ADECE0(pArg1->n106, 493);
     unsigned char nLocal12 = pArg1->n106;
-    tLocal10.ap00[1] = (Object_140EDB1B0_4*)sub_00000001403A85A0(nLocal12, nLocal11);
+    tLocal10.ap00[1] = (Object_140EDB1B0_4*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal12, nLocal11));
     int nLocal13 = sub_0000000140ADECE0(pArg1->n106, 494);
     unsigned char nLocal14 = pArg1->n106;
-    tLocal10.ap00[2] = (Object_140EDB1B0_4*)sub_00000001403A85A0(nLocal14, nLocal13);
+    tLocal10.ap00[2] = (Object_140EDB1B0_4*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal14, nLocal13));
     int nLocal15 = sub_0000000140ADECE0(pArg1->n106, 495);
     unsigned char nLocal16 = pArg1->n106;
-    tLocal10.ap00[3] = (Object_140EDB1B0_4*)sub_00000001403A85A0(nLocal16, nLocal15);
+    tLocal10.ap00[3] = (Object_140EDB1B0_4*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal16, nLocal15));
     if (pLocal5->n44 != -1 && !StatsGetAlignment(pArg2))
     {
         int nLocal17 = pLocal5->n44;
@@ -122,45 +126,45 @@ void sub_0000000140EDB1B0(Object_140C9ED20* pArg1, UNIT* pArg2, Object_140EDB1B0
             sub_0000000140CC9C80(pArg2, tLocal10.ap00[0]->an96[(unsigned long long)(unsigned int)nLocal7], pLocal6->an1C4[0], pLocal6->ac1D4[0]);
             return;
         }
-        if (sub_0000000140491090(pLocal4, 100) < tLocal10.ap00[2]->an96[(unsigned long long)(unsigned int)nLocal7] && sub_0000000140CC88D0(pArg1, pArg2, pLocal3, 5, 1))
+        if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < tLocal10.ap00[2]->an96[(unsigned long long)(unsigned int)nLocal7] && sub_0000000140CC88D0(pArg1, pArg2, pLocal3, 5, 1))
             return;
     }
-    if (pLocal6->an1C4[0] >= 0 && sub_0000000140491090(pLocal4, 100) < tLocal10.ap00[0]->an9C[(unsigned long long)(unsigned int)nLocal7])
+    if (pLocal6->an1C4[0] >= 0 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < tLocal10.ap00[0]->an9C[(unsigned long long)(unsigned int)nLocal7])
     {
         sub_0000000140CC9C80(pArg2, tLocal10.ap00[0]->an96[(unsigned long long)(unsigned int)nLocal7], pLocal6->an1C4[0], pLocal6->ac1D4[0]);
         return;
     }
-    if (nLocal1 < tLocal10.ap00[2]->an90[(unsigned long long)(unsigned int)nLocal7] && sub_0000000140491090(pLocal4, 100) < tLocal10.ap00[2]->an96[(unsigned long long)(unsigned int)nLocal7])
+    if (nLocal1 < tLocal10.ap00[2]->an90[(unsigned long long)(unsigned int)nLocal7] && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < tLocal10.ap00[2]->an96[(unsigned long long)(unsigned int)nLocal7])
     {
         sub_0000000140CC88D0(pArg1, pArg2, pLocal3, 5, 0);
         return;
     }
     if (pLocal6->an1C4[3] >= 0)
     {
-        void* pLocal19 = sub_0000000140E8F3A0(pArg1, pArg2, &nLocal1, nullptr);
+        void* pLocal19 = AIUTIL_SelectAiTargetWithCollisionCheck(pArg1, pArg2, &nLocal1, nullptr);
         if (pLocal19)
         {
             if (nLocal1 < tLocal10.ap00[2]->an9C[(unsigned long long)(unsigned int)nLocal7])
             {
-                if (sub_0000000140491090(pLocal4, 100) < tLocal10.ap00[2]->anA2[(unsigned long long)(unsigned int)nLocal7])
+                if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < tLocal10.ap00[2]->anA2[(unsigned long long)(unsigned int)nLocal7])
                 {
                     sub_0000000140CC7D20((D2GameStrc*)pArg1, pArg2, pLocal6->ac1D4[3], pLocal6->an1C4[3], pLocal19, 0, 0, 0);
                     return;
                 }
             }
-            else if (nLocal1 < tLocal10.ap00[3]->an9C[(unsigned long long)(unsigned int)nLocal7] && sub_0000000140491090(pLocal4, 100) < tLocal10.ap00[3]->anA2[(unsigned long long)(unsigned int)nLocal7])
+            else if (nLocal1 < tLocal10.ap00[3]->an9C[(unsigned long long)(unsigned int)nLocal7] && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < tLocal10.ap00[3]->anA2[(unsigned long long)(unsigned int)nLocal7])
             {
                 sub_0000000140CC7D20((D2GameStrc*)pArg1, pArg2, pLocal6->ac1D4[3], pLocal6->an1C4[3], pLocal19, 0, 0, 0);
                 return;
             }
         }
     }
-    if (sub_0000000140491090(pLocal4, 100) < 33)
+    if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < 33)
     {
         sub_0000000140CC8B30(pArg1, pArg2, pLocal3, 4);
         return;
     }
-    if (sub_0000000140491090(pLocal4, 100) < 20)
+    if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < 20)
     {
         sub_0000000140CC8570((D2GameStrc*)pArg1, pArg2, 8);
         return;

@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2AiParamStrc;
 struct D2DynamicPathStrc;
@@ -26,30 +30,32 @@ struct D2SearchStrc
 struct D2PlayerDataStrc
 {
     char _unk0x00[0x110];
-    unsigned char n110;                     // 0x110
+    unsigned char nPosHistoryIndex;                     // 0x110
     char _unk0x111[0xF];
     Object_140EDF9F0 at120[1];              // 0x120
 };
 
 extern unsigned char g_0000000145D79198[];   // 0x0000000145D79198
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 int sub_000000014090D6E0(void*, int, int);   // 0x000000014090D6E0
+// iblis: differs the types here are placeholders, and the code is the same
 D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 bool sub_00000001409FBDE0(void*, int, int);   // 0x00000001409FBDE0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140ADBB00(unsigned char);   // 0x0000000140ADBB00
 void sub_0000000140ADBB40(unsigned char, void*, void*);   // 0x0000000140ADBB40
-void sub_0000000140C17420(D2AiParamStrc*, int, int, unsigned char);   // 0x0000000140C17420
-D2AiParamStrc* MONSTER_GetAiParam(UNIT*);   // 0x0000000140C1DED0
+// iblis: differs the types here are placeholders, and the code is the same
+void MONSTERMODE_SetVelocityParams(D2AiParamStrc*, int, int, unsigned char);   // 0x0000000140C17420
+// iblis: differs the types here are placeholders, and the code is the same
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 int sub_0000000140CC83E0(D2GameStrc*, UNIT*, int, int);   // 0x0000000140CC83E0
 int sub_0000000140CC8440(void*, void*, int, int);   // 0x0000000140CC8440
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140CC86D0(void*, void*, void*, unsigned char);   // 0x0000000140CC86D0
+// iblis: differs the types here are placeholders, and the code is the same
 int D2GAME_AICORE_WalkToOwner(void*, void*, UNIT*, unsigned char, unsigned short);   // 0x0000000140CC8830
 // iblis: differs the result is used here
 int sub_0000000140CC88D0(void*, UNIT*, UNIT*, unsigned char, int);   // 0x0000000140CC88D0
@@ -57,7 +63,9 @@ int sub_0000000140CC8DA0(D2GameStrc*, UNIT*, int, int);   // 0x0000000140CC8DA0
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 void sub_0000000140CC9B00(UNIT*, int, int, unsigned char);   // 0x0000000140CC9B00
 void sub_0000000140D77FF0(D2GameStrc*, UNIT*, void(*)(void*,void*,UNIT*,Search_140466350*), D2SearchStrc*, bool);   // 0x0000000140D77FF0
-int sub_0000000140E8EEB0(void*, void*, void*);   // 0x0000000140E8EEB0
+// iblis: differs the types here are placeholders, and the code is the same
+int AIUTIL_TeleportToUnit(void*, void*, void*);   // 0x0000000140E8EEB0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E8F190(UNIT*, int*, int*);   // 0x0000000140E8F190
 int sub_0000000140E8FF90(UNIT*, UNIT*);   // 0x0000000140E8FF90
 int sub_0000000140E900A0(UNIT*, int, int);   // 0x0000000140E900A0
@@ -134,8 +142,8 @@ int sub_0000000140EDF9F0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4,
         if (nArg6 != 0)
             nLocal16 = nArg6;
         else
-            nLocal16 = sub_0000000140491090(pLocal1, 15) + 50;
-        nLocal20 = pLocal4->n110;
+            nLocal16 = sub_0000000140491090((D2SeedStrc*)pLocal1, 15) + 50;
+        nLocal20 = pLocal4->nPosHistoryIndex;
         pLocal7 = MONSTER_GetAiParam(pArg3);
         nLocal12 = 0;
         nLocal14 = 0;
@@ -170,7 +178,7 @@ int sub_0000000140EDF9F0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4,
                 if (nLocal12 == 0)
                 {
                     nLocal12 = 1;
-                    sub_0000000140C17420(pLocal7, 1, nLocal16, 100);
+                    MONSTERMODE_SetVelocityParams(pLocal7, 1, nLocal16, 100);
                     if (nArg5 != 0)
                     {
                         if (sub_0000000140CC8DA0(pArg1, pArg3, nLocal24, nLocal25))
@@ -189,9 +197,9 @@ int sub_0000000140EDF9F0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4,
         sub_0000000140CC86D0(pArg1, pArg3, pArg2, (unsigned char)nLocal13);
         return 1;
     case 2:
-        if (sub_0000000140491090(pLocal1, 100) < 10)
+        if (sub_0000000140491090((D2SeedStrc*)pLocal1, 100) < 10)
         {
-            if (sub_0000000140CC86D0(pArg1, pArg3, pArg2, (unsigned char)(sub_0000000140491090(pLocal1, 3) + 3)))
+            if (sub_0000000140CC86D0(pArg1, pArg3, pArg2, (unsigned char)(sub_0000000140491090((D2SeedStrc*)pLocal1, 3) + 3)))
                 return 1;
             EVENT_DeleteEvent(pArg1, pArg3, 2, 0);
             sub_0000000140CC9B00(pArg3, 0, 0, 40);
@@ -201,7 +209,7 @@ int sub_0000000140EDF9F0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4,
         sub_0000000140CC9980(pArg1, pArg3, 15);
         return 1;
     case 3:
-        return sub_0000000140E8EEB0(pArg1, pArg2, pArg3);
+        return AIUTIL_TeleportToUnit(pArg1, pArg2, pArg3);
     case 4:
         tLocal2.p00 = pArg3;
         tLocal2.n10 = 0;

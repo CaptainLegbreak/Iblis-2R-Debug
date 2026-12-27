@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct D2GameStrc;
@@ -48,8 +51,6 @@ struct Object_140ED7250_4
 };
 
 extern char g_0000000145D79130[];   // 0x0000000145D79130
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void PATH_SetTargetPos(void*, unsigned int, unsigned int);   // 0x00000001409E8EF0
 // iblis: differs the object is seen here through a placeholder type of this unit
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
@@ -74,14 +75,14 @@ void sub_0000000140ED7250(D2GameStrc* pArg1, void* pArg2, Object_140ED7250* pArg
     unsigned char nLocal5 = pArg3->n38;
     if ((short)pLocal3->a1C4[0] >= 0 && !pLocal4->n44)
     {
-        sub_0000000140CC7D20((D2GameStrc*)pArg1, (UNIT*)pArg2, pLocal3->a1D4[0], (short)pLocal3->a1C4[0], 0, 0, 0, 0);
+        sub_0000000140CC7D20(pArg1, (UNIT*)pArg2, pLocal3->a1D4[0], (short)pLocal3->a1C4[0], 0, 0, 0, 0);
         pLocal4->n4C = 0;
         pLocal4->n44 = pArg1->nFrame;
         return;
     }
     if (pArg1->nFrame < pLocal4->n44)
     {
-        sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, 10);
+        sub_0000000140CC9980(pArg1, (UNIT*)pArg2, 10);
         return;
     }
     if (nLocal1 > (short)pLocal3->aA2[nLocal5])
@@ -90,7 +91,7 @@ void sub_0000000140ED7250(D2GameStrc* pArg1, void* pArg2, Object_140ED7250* pArg
         {
             --pLocal4->n48;
         }
-        sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, 15);
+        sub_0000000140CC9980(pArg1, (UNIT*)pArg2, 15);
         return;
     }
     int nLocal6 = UnitGetGameX((UNIT*)pLocal2);
@@ -112,7 +113,7 @@ void sub_0000000140ED7250(D2GameStrc* pArg1, void* pArg2, Object_140ED7250* pArg
         int nLocal14 = (short)pLocal3->a1C4[0];
         if (sub_0000000140EB2420(pArg1, pArg2, nLocal14, pLocal2, nLocal13, nLocal12))
         {
-            sub_0000000140CC7D20((D2GameStrc*)pArg1, (UNIT*)pArg2, pLocal3->a1D4[0], (short)pLocal3->a1C4[0], 0, nLocal6, nLocal7, 0);
+            sub_0000000140CC7D20(pArg1, (UNIT*)pArg2, pLocal3->a1D4[0], (short)pLocal3->a1C4[0], 0, nLocal6, nLocal7, 0);
             PATH_SetTargetPos(sub_00000001409F41F0((UNIT*)pArg2), nLocal6, nLocal7);
             ++pLocal4->n48;
             if (pLocal4->n48 > (short)pLocal3->a96[nLocal5])
@@ -131,5 +132,5 @@ void sub_0000000140ED7250(D2GameStrc* pArg1, void* pArg2, Object_140ED7250* pArg
     {
         --pLocal4->n48;
     }
-    sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, 10);
+    sub_0000000140CC9980(pArg1, (UNIT*)pArg2, 10);
 }

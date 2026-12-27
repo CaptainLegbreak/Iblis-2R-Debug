@@ -1,11 +1,12 @@
 // Picks one of the players on a unit's level that is near enough: every class has its own weight, and chance does the rest.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct ROOM;
 struct UNIT;
 // iblis: std:c++17
-int UnitGetType(UNIT* hUnit);   // 0x00000001409F3CD0
 struct D2GameStrc;
 struct D2PlayerEntryStrc
 {
@@ -17,17 +18,13 @@ enum D2UnitType
 };
 
 D2PlayerEntryStrc** sub_0000000140E80040(D2GameStrc*);   // 0x0000000140E80040
-// iblis: differs the records it takes are written out in this unit
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
+// iblis: differs the types here are placeholders, and the code is the same
 int RoomGetLevelID(void*);   // 0x000000014090C630
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 unsigned int sub_0000000140E904D0(UNIT*, int, int);   // 0x0000000140E904D0
-// iblis: differs the records it takes are written out in this unit
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 
 // 0x0000000140EB9DE0
 UNIT* AITHINK_PickNearbyPlayer(D2GameStrc* ptGame, UNIT* hUnit)

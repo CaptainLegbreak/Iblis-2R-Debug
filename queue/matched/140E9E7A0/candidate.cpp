@@ -1,21 +1,20 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
+#include "D2Common/CmnAccess.h"
+
 struct D2ClientStrc;
 struct D2UnitStrc;
 struct D2GameStrc;
 struct ROOM;
 struct UNIT;
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_0000000140913800(void*);   // 0x0000000140913800
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D1FF0(void*);   // 0x00000001409D1FF0
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D2F20(void*);   // 0x00000001409D2F20
 int sub_00000001409D2F70(void*);   // 0x00000001409D2F70
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 int sub_00000001409F4610(void*);   // 0x00000001409F4610
 int sub_00000001409F4680(void*);   // 0x00000001409F4680

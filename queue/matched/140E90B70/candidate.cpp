@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct Object_140C9ED20;
@@ -20,12 +24,9 @@ struct Object_140E90B70
     char _unk0x31[0x3F];
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
 int sub_000000014090D6E0(void*, int, int);   // 0x000000014090D6E0
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetAlignment(UNIT*);   // 0x00000001409136A0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int UNITS_TestCollisionWithUnit(UNIT*, UNIT*, int);   // 0x00000001409FDFC0
@@ -34,7 +35,8 @@ void sub_0000000140C9E540(void*, unsigned char, int);   // 0x0000000140C9E540
 // iblis: differs this caller does not show the class behind the pointer
 int MonsterGetAiState(UNIT*);   // 0x0000000140E08110
 int MonsterGetAiParam(UNIT*);   // 0x0000000140E08170
-void sub_0000000140E081D0(void*);   // 0x0000000140E081D0
+void MONSTERAI_ClearTargetOverride(void*);   // 0x0000000140E081D0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140E8E9D0(void*, void*, void*, void*, int);   // 0x0000000140E8E9D0
 int sub_0000000140E8FF90(UNIT*, UNIT*);   // 0x0000000140E8FF90
 int sub_0000000140E90AF0(void*);   // 0x0000000140E90AF0
@@ -93,12 +95,12 @@ int sub_0000000140E90B70(Object_140C9ED20* pArg1, UNIT* pArg2, int nArg3, int nA
         nLocal5 = StatsGetAlignment(pArg2);
         if (nLocal5 == 1)
         {
-            if ((int)(long long)sub_0000000140490FC0(UNITS_GetSeed(pArg2), 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiUtil.cpp", 416))
+            if ((int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiUtil.cpp"), 416)))
                 sub_0000000140C9E540(pArg2, 2, 1);
             else
                 sub_0000000140C9E540(pArg2, 0, 1);
         }
-        else if ((int)(long long)sub_0000000140490FC0(UNITS_GetSeed(pArg2), 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiUtil.cpp", 427))
+        else if ((int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiUtil.cpp"), 427)))
         {
             if (nLocal5 == 0)
                 sub_0000000140C9E540(pArg2, 2, 1);
@@ -134,7 +136,7 @@ int sub_0000000140E90B70(Object_140C9ED20* pArg1, UNIT* pArg2, int nArg3, int nA
     }
     else
     {
-        sub_0000000140E081D0(pArg2);
+        MONSTERAI_ClearTargetOverride(pArg2);
         return 0;
     }
 }

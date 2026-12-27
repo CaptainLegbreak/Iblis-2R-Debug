@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -27,8 +30,8 @@ struct Object_140EBA360
     unsigned char n38;                      // 0x38
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-int DUNGEON_GetLevelIdFromRoom(ROOM*);   // 0x000000014090C630
+int RoomGetLevelID(ROOM*);   // 0x000000014090C630
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_0000000140CC8570(D2GameStrc*, UNIT*, unsigned char);   // 0x0000000140CC8570
@@ -48,7 +51,7 @@ void sub_0000000140EBA360(D2GameStrc* pArg1, UNIT* pArg2, Object_140EBA360* pArg
     unsigned char nLocal6 = pArg3->n38;
     if (nLocal2 != 0)
     {
-        if (sub_0000000140491090(pLocal4, 100) < pLocal5->anA2[(unsigned long long)(unsigned int)nLocal6])
+        if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->anA2[(unsigned long long)(unsigned int)nLocal6])
             sub_0000000140CC9740(pArg1, pArg2, 4, pLocal3);
         else
             sub_0000000140CC9740(pArg1, pArg2, 5, pLocal3);
@@ -59,9 +62,9 @@ void sub_0000000140EBA360(D2GameStrc* pArg1, UNIT* pArg2, Object_140EBA360* pArg
     int nLocal9 = pLocal5->an90[(unsigned long long)(unsigned int)nLocal6];
     if (sub_0000000140E90660(pArg2))
         nLocal7 = 1;
-    else if (nLocal1 < nLocal8 && sub_0000000140491090(pLocal4, 100) < nLocal9)
+    else if (nLocal1 < nLocal8 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < nLocal9)
         nLocal7 = 1;
-    else if (DUNGEON_GetLevelIdFromRoom(UnitGetRoom(pArg2)) == 17)
+    else if (RoomGetLevelID(UnitGetRoom(pArg2)) == 17)
         nLocal7 = 1;
     if (nLocal7 != 0)
     {

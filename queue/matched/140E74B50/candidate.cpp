@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Takes a state off a unit; when it is dead, raises the monster the state's skill summons (551 by default).
+#include "D2Common/CmnAccess.h"
+
 struct D2GameStrc;
 struct D2StatListStrc;
 struct UNIT;
@@ -12,8 +15,6 @@ struct D2SkillsTxt
 
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 int sub_0000000140916610(void*);   // 0x0000000140916610
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int DataTablesGetMonsterCount(unsigned char);   // 0x00000001403A8560
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 void* sub_0000000140CA43D0(D2GameStrc*, UNIT*, int, int, int, unsigned short);   // 0x0000000140CA43D0
 // iblis: differs the types here are placeholders, and the code is the same

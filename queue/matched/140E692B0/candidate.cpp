@@ -1,5 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 // An assert whose text uses names this unit does not have: the text is given beside the condition.
 #define D2_ASSERT_TEXT(expr, text) \
@@ -44,10 +47,7 @@ struct D2ItemsTxt
 };
 
 int sub_000000014041DF40(int);   // 0x000000014041DF40
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
-void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
 void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
@@ -67,9 +67,7 @@ int sub_0000000140916490(void*);   // 0x0000000140916490
 void sub_00000001409164B0(void*, int);   // 0x00000001409164B0
 D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int sub_0000000140A4A610(UNIT*, int);   // 0x0000000140A4A610
 int sub_0000000140A4A6C0(void*, int);   // 0x0000000140A4A6C0
@@ -118,7 +116,7 @@ bool sub_0000000140E692B0(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3)
             D2_ASSERT_TEXT(nLocal10 > 0, "ii > 0");
             break;
         }
-        Object_140E692B0* pLocal12 = (Object_140E692B0*)DataTablesGetItemStatCost(pArg1->gameVersion, nLocal11);
+        Object_140E692B0* pLocal12 = (Object_140E692B0*)((void*)DataTablesGetItemStatCost(pArg1->gameVersion, nLocal11));
         if (!pLocal12)
             continue;
         int nLocal13 = sub_0000000140AE77B0(pArg1->gameVersion, pArg2, pArg3, pLocal3->anA4[nLocal10]);
@@ -133,7 +131,7 @@ bool sub_0000000140E692B0(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3)
         case 6:
             nLocal13 = sub_0000000140A4A610((UNIT*)pArg2, nLocal13);
             nLocal17 = StatsGetCurrentStat((UNIT*)pArg2, 3, 0);
-            if (nLocal17 > 0 && (nLocal15 = (unsigned int)sub_0000000140491100(UNITS_GetSeed((UNIT*)pArg2), nLocal17) / 2, sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg2), 100) < nLocal15))
+            if (nLocal17 > 0 && (nLocal15 = (unsigned int)sub_0000000140491100(UNITS_GetSeed((UNIT*)pArg2), nLocal17) / 2, sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed((UNIT*)pArg2)), 100) < nLocal15))
                 nLocal13 <<= 1;
             break;
         case 26:
@@ -141,7 +139,7 @@ bool sub_0000000140E692B0(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3)
         case 8:
             nLocal13 = sub_0000000140A4A6C0(pArg2, nLocal13);
             nLocal16 = StatsGetCurrentStat((UNIT*)pArg2, 1, 0);
-            if (nLocal16 > 0 && (nLocal14 = (unsigned int)sub_0000000140491100(UNITS_GetSeed((UNIT*)pArg2), nLocal16) / 2, sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg2), 100) < nLocal14))
+            if (nLocal16 > 0 && (nLocal14 = (unsigned int)sub_0000000140491100(UNITS_GetSeed((UNIT*)pArg2), nLocal16) / 2, sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed((UNIT*)pArg2)), 100) < nLocal14))
                 nLocal13 <<= 1;
         }
         nLocal13 <<= pLocal12->n14;

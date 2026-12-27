@@ -1,5 +1,7 @@
 // A pack animal: the leader walks round in a square with the pack behind him, until one of them is hurt or sees somebody; then the pack breaks up and hunts.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct UNIT;
@@ -73,11 +75,6 @@ void sub_0000000140CC5260(D2GameStrc*, UNIT*, D2AiCmdStrc*);   // 0x0000000140CC
 UNIT* AIGENERAL_GetMinionOwner(UNIT*);   // 0x0000000140CC44A0
 // iblis: differs the records it takes are written out in this unit
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int sub_0000000140490FC0(D2SeedStrc*, int, const char*, int);   // 0x0000000140490FC0
-// iblis: differs the records it takes are written out in this unit
 int sub_0000000140CC8440(D2GameStrc*, UNIT*, int, int);   // 0x0000000140CC8440
 void sub_0000000140CC5640(D2GameStrc*, UNIT*);   // 0x0000000140CC5640
 // iblis: differs the records it takes are written out in this unit
@@ -128,7 +125,7 @@ void AITHINK_Fn_PackAnimal(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTick
         if (nStep < 25)
         {
 #line 3882 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp"
-            if (sub_0000000140490FC0(pSeed, 2, __FILE__, __LINE__))
+            if (((int)sub_0000000140490FC0(pSeed, 2, __FILE__, __LINE__)))
                 nOffset = -nOffset;
             nX += nOffset;
             nY -= 5;
@@ -136,7 +133,7 @@ void AITHINK_Fn_PackAnimal(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTick
         if (nStep >= 25 && nStep < 50)
         {
 #line 3890 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp"
-            if (sub_0000000140490FC0(pSeed, 2, __FILE__, __LINE__))
+            if (((int)sub_0000000140490FC0(pSeed, 2, __FILE__, __LINE__)))
                 nOffset = -nOffset;
             nX += 5;
             nY += nOffset;
@@ -144,7 +141,7 @@ void AITHINK_Fn_PackAnimal(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTick
         if (nStep >= 50 && nStep < 75)
         {
 #line 3898 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp"
-            if (sub_0000000140490FC0(pSeed, 2, __FILE__, __LINE__))
+            if (((int)sub_0000000140490FC0(pSeed, 2, __FILE__, __LINE__)))
                 nOffset = -nOffset;
             nX += nOffset;
             nY += 5;
@@ -152,7 +149,7 @@ void AITHINK_Fn_PackAnimal(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTick
         if (nStep >= 75)
         {
 #line 3906 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp"
-            if (sub_0000000140490FC0(pSeed, 2, __FILE__, __LINE__))
+            if (((int)sub_0000000140490FC0(pSeed, 2, __FILE__, __LINE__)))
                 nOffset = -nOffset;
             nX -= 5;
             nY += nOffset;

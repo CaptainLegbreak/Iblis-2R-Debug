@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Open Wounds: by the chance of the item's stat the target bleeds for 200 frames; less for players and bosses.
 #include <cstring>
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct UNIT;
@@ -24,7 +26,7 @@ struct D2CurseStrc
 };
 
 int sub_0000000140912590(void*, int, unsigned short);   // 0x0000000140912590
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_0000000140E6BF70(int nLevel, int* pnPerLevel);   // 0x0000000140E6BF70
@@ -40,7 +42,7 @@ int SKILLITEM_EventFunc15_OpenWounds(D2GameStrc* ptGame, int nEvent, UNIT* hUnit
     int nChance = sub_0000000140912590(hUnit, (nParam1 >> 16) & 0xFFFF, (unsigned short)(nParam1 & 0xFFFF));
     if (nChance <= 0)
         return 0;
-    int nRoll = sub_0000000140491090(UNITS_GetSeed(hUnit), 100);
+    int nRoll = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(hUnit)), 100);
     if (nRoll >= nChance)
         return 0;
     int nLevel = StatsGetCurrentStat(hUnit, 12, 0);

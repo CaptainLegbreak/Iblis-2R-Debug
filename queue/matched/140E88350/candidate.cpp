@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_140ADBD30;
 struct Object_140E88350;
@@ -9,19 +12,16 @@ struct Object_140E88350
     unsigned char n0B;                      // 0x0B
 };
 
-void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
-int sub_000000014049F0B0(unsigned char, int, int);   // 0x000000014049F0B0
 int sub_0000000140910CB0(void*, void*);   // 0x0000000140910CB0
 int StatsGetAlignment(UNIT*);   // 0x00000001409136A0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitClassId(UNIT*, char const*, int);   // 0x00000001409F3E10
-unsigned int UNITS_GetUnitMode(UNIT const*);   // 0x00000001409F3EF0
+unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 bool MonsterUniqueTestFlag(void*, unsigned short);   // 0x0000000140A80620
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140A80E70(void*, unsigned char);   // 0x0000000140A80E70
 int sub_0000000140ADBD30(Object_140ADBD30*, UNIT*);   // 0x0000000140ADBD30
 int MONSTERS_IsDead(UNIT*);   // 0x0000000140ADBFD0
 int sub_0000000140ADC020(void*);   // 0x0000000140ADC020
-void* sub_0000000140C1DDE0(UNIT*);   // 0x0000000140C1DDE0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E88350
 int sub_0000000140E88350(unsigned char nArg1, UNIT* pArg2, UNIT* pArg3)
@@ -41,15 +41,15 @@ int sub_0000000140E88350(unsigned char nArg1, UNIT* pArg2, UNIT* pArg3)
     Object_140ADBD30* pLocal3;
     Object_140E88350* pLocal4;
     unsigned char nLocal5;
-    switch ((int)UNITS_GetUnitMode((UNIT const*)pArg2))
+    switch ((int)UnitGetMode((UNIT const*)pArg2))
     {
     default:
         return 0;
     case 1:
     case 2:
-        if (!sub_000000014049F0B0(nArg1, UNITS_GetUnitClassId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0x5FE), 2))
+        if (!sub_000000014049F0B0(nArg1, UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0x5FE), 2))
             return 0;
-        pLocal4 = (Object_140E88350*)sub_00000001403A83B0(nArg1, UNITS_GetUnitClassId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0x605));
+        pLocal4 = (Object_140E88350*)((void*)sub_00000001403A83B0(nArg1, UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0x605)));
         if (!pLocal4 || !pLocal4->n0B)
             return 0;
         pLocal3 = (Object_140ADBD30*)sub_0000000140C1DDE0(pArg2);

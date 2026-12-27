@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2AiControlStrc;
 struct D2DynamicPathStrc;
@@ -31,19 +34,15 @@ struct Object_140C9ED20
     int n170;                               // 0x170
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
-int DataTablesGetMonsterCount(unsigned char);   // 0x00000001403A8560
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 void* sub_00000001409D4A50(void*, int, int);   // 0x00000001409D4A50
 int sub_00000001409D7C20(void*, int);   // 0x00000001409D7C20
 // iblis: differs the class name of a placeholder constructor is not the function's name
 void sub_00000001409E82A0(void*);   // 0x00000001409E82A0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E9DD0(D2DynamicPathStrc*, bool);   // 0x00000001409E9DD0
 int sub_00000001409E9F90(UNIT*);   // 0x00000001409E9F90
 void sub_00000001409F3A00(void*, int, int);   // 0x00000001409F3A00
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void sub_00000001409F4550(void*, int);   // 0x00000001409F4550
@@ -53,14 +52,17 @@ void UNITS_SetUnitFlag04(UNIT*, int);   // 0x00000001409F4780
 void sub_00000001409F47E0(UNIT*, int);   // 0x00000001409F47E0
 int UnitGetTargetListNo(UNIT*);   // 0x00000001409F5FB0
 void sub_00000001409F6540(void*, void*, int);   // 0x00000001409F6540
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void COLLISION_ResetMaskWithPattern(ROOM*, int, int, int, int);   // 0x0000000140A36170
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
-D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
-int sub_0000000140B99640(void*);   // 0x0000000140B99640
+int GameGetNextCastId(void*);   // 0x0000000140B99640
 // iblis: differs the class name of a placeholder constructor is not the function's name
-void sub_0000000140C16DB0(UNIT*, int, D2MonsterModeEvent*);   // 0x0000000140C16DB0
+void MONSTERMODE_GetModeChangeInfo(UNIT*, int, D2MonsterModeEvent*);   // 0x0000000140C16DB0
+// iblis: differs the types here are placeholders, and the code is the same
 void D2GAME_ModeChange(D2GameStrc*, D2MonsterModeEvent*, int);   // 0x0000000140C16F40
+// iblis: differs the types here are placeholders, and the code is the same
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 // iblis: differs this caller does not show the class behind the pointer
@@ -68,8 +70,11 @@ void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 void sub_0000000140C9E540(void*, unsigned char, int);   // 0x0000000140C9E540
 // iblis: differs this caller does not show the class behind the pointer
 void* sub_0000000140CA3EF0(void*, void*, int, int, int, int, int, unsigned short);   // 0x0000000140CA3EF0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140CA9D20(D2GameStrc*, UNIT*, int, int);   // 0x0000000140CA9D20
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140CC00A0(void*, void*, void*, int);   // 0x0000000140CC00A0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140CC45A0(void*, UNIT*, int, int, int, int);   // 0x0000000140CC45A0
 // iblis: differs this caller does not show the class behind the pointer
 void sub_0000000140E03D20(D2GameStrc*, UNIT*, unsigned char);   // 0x0000000140E03D20
@@ -96,7 +101,7 @@ int sub_0000000140E6C120(Object_140C9ED20* pArg1, int nArg2, UNIT* pArg3, void* 
     pLocal5 = COLLISION_GetRoomBySubTileCoordinates(pLocal5, nLocal3, nLocal4);
     if (!pLocal5)
         return 0;
-    Object_140E6C120* pLocal6 = (Object_140E6C120*)sub_00000001403A83B0(pArg1->n106, nLocal2);
+    Object_140E6C120* pLocal6 = (Object_140E6C120*)((void*)sub_00000001403A83B0(pArg1->n106, nLocal2));
     if (!pLocal6)
         return 0;
     int nLocal7 = sub_00000001409E9F90(pArg3);
@@ -122,7 +127,7 @@ int sub_0000000140E6C120(Object_140C9ED20* pArg1, int nArg2, UNIT* pArg3, void* 
     EVENT_SetEvent((Game*)pArg1, (Unit*)pLocal11, 2, pArg1->n170 + 25, 0, 0, 0);
     sub_0000000140C9E540(pLocal11, 2, 0);
     sub_00000001409F3A00(pLocal11, 0x80000000, 1);
-    STATES_ToggleState(pLocal11, 96, 1);
+    SKILLS_GetPassiveState(pLocal11, 96, 1);
     sub_0000000140CA9D20((D2GameStrc*)pArg1, pLocal11, 21, 0);
     EVENT_SetEvent((Game*)pArg1, (Unit*)pLocal11, 7, pArg1->n170 + 0x5DC, 21, 0, 0);
     sub_0000000140E7F4E0((D2GameStrc*)pArg1, pLocal11, 0, UnitGetTargetListNo(pLocal1));
@@ -130,8 +135,8 @@ int sub_0000000140E6C120(Object_140C9ED20* pArg1, int nArg2, UNIT* pArg3, void* 
     if (pLocal6->n10B == 14)
     {
         D2MonsterModeEvent tLocal14;
-        sub_0000000140C16DB0(pLocal11, 14, &tLocal14);
-        int nLocal15 = sub_0000000140B99640(pArg1);
+        MONSTERMODE_GetModeChangeInfo(pLocal11, 14, &tLocal14);
+        int nLocal15 = GameGetNextCastId(pArg1);
         void* pLocal16 = sub_00000001409D4A50(pLocal11, 158, -1);
         sub_00000001409F6540(pLocal11, pLocal16, nLocal15);
         sub_00000001409E9DD0(sub_00000001409F41F0(pLocal11), true);
@@ -140,7 +145,7 @@ int sub_0000000140E6C120(Object_140C9ED20* pArg1, int nArg2, UNIT* pArg3, void* 
         tLocal14.nY = nLocal4;
         D2GAME_ModeChange((D2GameStrc*)pArg1, &tLocal14, 0);
     }
-    STATES_ToggleState(pLocal11, 118, 1);
-    STATES_ToggleState(pArg3, 173, 1);
+    SKILLS_GetPassiveState(pLocal11, 118, 1);
+    SKILLS_GetPassiveState(pArg3, 173, 1);
     return 1;
 }

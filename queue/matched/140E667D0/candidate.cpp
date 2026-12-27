@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Runs 0x140C63D40 for the unit when 0x140C63960 allows it.
+#include "D2Common/CmnAccess.h"
+
 struct D2SkillsTxt;
 struct UNIT;
 struct D2GameStrc
@@ -9,8 +12,8 @@ struct D2GameStrc
     int dwGameFrame;                        // 0x170
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 bool sub_0000000140C63960(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140C63960
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C63D40(void*, void*);   // 0x0000000140C63D40
 
 // 0x0000000140E667D0

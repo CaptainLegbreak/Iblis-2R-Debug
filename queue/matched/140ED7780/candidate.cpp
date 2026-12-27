@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -46,12 +49,12 @@ struct Object_140ED7780
 struct D2GameStrc
 {
     char _unk0x00[0x170];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                        // 0x170
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409D4A50(void*, int, int);   // 0x00000001409D4A50
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
@@ -80,29 +83,29 @@ void sub_0000000140ED7780(D2GameStrc* pArg1, UNIT* pArg2, Object_140ED7780* pArg
     }
     if (nLocal8 <= 0)
         nLocal8 = 1;
-    int nLocal10 = StatsGetState(pArg2, 12);
-    if (pLocal5->an1C4[0] >= 0 && nLocal2 == 0 && nLocal1 < nLocal8 && nLocal10 == 0 && pArg1->dwGameFrame > pLocal6->n44 && sub_0000000140491090(pLocal4, 100) < pLocal5->an90[(unsigned long long)(unsigned int)nLocal7])
+    int nLocal10 = StatsGetState_1409D1C80(pArg2, 12);
+    if (pLocal5->an1C4[0] >= 0 && nLocal2 == 0 && nLocal1 < nLocal8 && nLocal10 == 0 && pArg1->nFrame > pLocal6->n44 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->an90[(unsigned long long)(unsigned int)nLocal7])
     {
-        pLocal6->n44 = pLocal5->anAE[(unsigned long long)(unsigned int)nLocal7] + pArg1->dwGameFrame;
+        pLocal6->n44 = pLocal5->anAE[(unsigned long long)(unsigned int)nLocal7] + pArg1->nFrame;
         sub_0000000140CC7D20(pArg1, pArg2, pLocal5->an1D4[0], pLocal5->an1C4[0], pLocal3, 0, 0, 0);
         return;
     }
     if (nLocal10 != 0)
-        STATES_ToggleState(pArg2, 12, 0);
+        SKILLS_GetPassiveState(pArg2, 12, 0);
     if (nLocal2 != 0)
     {
-        if (pLocal5->an1C4[0] >= 0 && pArg1->dwGameFrame > pLocal6->n44 && sub_0000000140491090(pLocal4, 100) < pLocal5->an96[(unsigned long long)(unsigned int)nLocal7])
+        if (pLocal5->an1C4[0] >= 0 && pArg1->nFrame > pLocal6->n44 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->an96[(unsigned long long)(unsigned int)nLocal7])
         {
-            pLocal6->n44 = pLocal5->anAE[(unsigned long long)(unsigned int)nLocal7] + pArg1->dwGameFrame;
+            pLocal6->n44 = pLocal5->anAE[(unsigned long long)(unsigned int)nLocal7] + pArg1->nFrame;
             sub_0000000140CC7D20(pArg1, pArg2, pLocal5->an1D4[0], pLocal5->an1C4[0], pLocal3, 0, 0, 0);
             return;
         }
-        if (sub_0000000140491090(pLocal4, 100) < pLocal5->an9C[(unsigned long long)(unsigned int)nLocal7])
+        if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->an9C[(unsigned long long)(unsigned int)nLocal7])
         {
             sub_0000000140CC9740(pArg1, pArg2, 4, pLocal3);
             return;
         }
-        if (sub_0000000140491090(pLocal4, 100) < pLocal5->anA8[(unsigned long long)(unsigned int)nLocal7])
+        if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->anA8[(unsigned long long)(unsigned int)nLocal7])
         {
             sub_0000000140CC84A0(pArg1, pArg2, pLocal3, 3, 0);
             return;
@@ -110,7 +113,7 @@ void sub_0000000140ED7780(D2GameStrc* pArg1, UNIT* pArg2, Object_140ED7780* pArg
         sub_0000000140CC9980(pArg1, pArg2, 5);
         return;
     }
-    if (sub_0000000140491090(pLocal4, 100) < pLocal5->anA2[(unsigned long long)(unsigned int)nLocal7])
+    if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->anA2[(unsigned long long)(unsigned int)nLocal7])
     {
         sub_0000000140CC8380(pArg1, pArg2, pLocal3, 7);
         return;

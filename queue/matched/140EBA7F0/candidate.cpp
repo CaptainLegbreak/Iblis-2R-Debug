@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -37,7 +40,6 @@ struct Object_140EBA7F0
     unsigned char n38;                      // 0x38
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int sub_0000000140CC8380(D2GameStrc*, UNIT*, UNIT*, unsigned short);   // 0x0000000140CC8380
 int sub_0000000140CC8570(D2GameStrc*, UNIT*, unsigned char);   // 0x0000000140CC8570
@@ -64,7 +66,7 @@ void sub_0000000140EBA7F0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EBA7F0* pArg
     pLocal6->n44 = 0;
     if (nLocal2 != 0)
     {
-        if (sub_0000000140491090(pLocal4, 100) < pLocal5->an9C[(unsigned long long)(unsigned int)nLocal7])
+        if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->an9C[(unsigned long long)(unsigned int)nLocal7])
         {
             sub_0000000140CC9740(pArg1, pArg2, 4, pLocal3);
             return;
@@ -74,7 +76,7 @@ void sub_0000000140EBA7F0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EBA7F0* pArg
             sub_0000000140CC9740(pArg1, pArg2, 4, pLocal3);
         return;
     }
-    if (sub_0000000140491090(pLocal4, 100) < pLocal5->an90[(unsigned long long)(unsigned int)nLocal7])
+    if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->an90[(unsigned long long)(unsigned int)nLocal7])
     {
         sub_0000000140CC9B00(pArg2, 0, pLocal5->anA8[(unsigned long long)(unsigned int)nLocal7], (unsigned char)nLocal1);
         pLocal6->n44 = 1;
@@ -83,7 +85,7 @@ void sub_0000000140EBA7F0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EBA7F0* pArg
     }
     if (nLocal1 > 3)
     {
-        if (sub_0000000140491090(pLocal4, 100) < pLocal5->an96[(unsigned long long)(unsigned int)nLocal7])
+        if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->an96[(unsigned long long)(unsigned int)nLocal7])
         {
             sub_0000000140CC9B00(pArg2, 0, -50, 0);
             sub_0000000140CC8570(pArg1, pArg2, 4);

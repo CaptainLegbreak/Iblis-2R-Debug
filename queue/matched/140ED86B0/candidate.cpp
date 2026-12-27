@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -38,7 +41,6 @@ struct Object_140ED86B0
     unsigned char n38;                      // 0x38
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 void sub_00000001409F4720(UNIT*, int);   // 0x00000001409F4720
 void UNITS_SetUnitFlag04(UNIT*, int);   // 0x00000001409F4780
 void sub_00000001409F47E0(UNIT*, int);   // 0x00000001409F47E0
@@ -48,7 +50,7 @@ int sub_0000000140CC8380(D2GameStrc*, UNIT*, UNIT*, unsigned short);   // 0x0000
 int sub_0000000140CC8C20(D2GameStrc*, UNIT*, UNIT*, int, int);   // 0x0000000140CC8C20
 void sub_0000000140CC9740(D2GameStrc*, UNIT*, int, UNIT*);   // 0x0000000140CC9740
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
-int sub_0000000140E902B0(void*, void*);   // 0x0000000140E902B0
+int AIUTIL_HasClearApproachToTarget(void*, void*);   // 0x0000000140E902B0
 
 // 0x0000000140ED86B0
 void sub_0000000140ED86B0(D2GameStrc* pArg1, UNIT* pArg2, Object_140ED86B0* pArg3)
@@ -64,7 +66,7 @@ void sub_0000000140ED86B0(D2GameStrc* pArg1, UNIT* pArg2, Object_140ED86B0* pArg
     sub_00000001409F47E0(pArg2, 1);
     if (nLocal2 != 0)
     {
-        if (sub_0000000140491090(pLocal4, 100) < pLocal5->an90[(unsigned long long)(unsigned int)nLocal6])
+        if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->an90[(unsigned long long)(unsigned int)nLocal6])
         {
             sub_0000000140CC9740(pArg1, pArg2, 4, pLocal3);
             return;
@@ -72,17 +74,17 @@ void sub_0000000140ED86B0(D2GameStrc* pArg1, UNIT* pArg2, Object_140ED86B0* pArg
         sub_0000000140CC9980(pArg1, pArg2, pLocal5->an96[(unsigned long long)(unsigned int)nLocal6]);
         return;
     }
-    if (pLocal5->an1C4[1] >= 0 && sub_0000000140E902B0(pArg2, pLocal3) && nLocal1 < pLocal5->an9C[(unsigned long long)(unsigned int)nLocal6] && nLocal1 > 5 && sub_0000000140491090(pLocal4, 100) < pLocal5->anA2[(unsigned long long)(unsigned int)nLocal6])
+    if (pLocal5->an1C4[1] >= 0 && AIUTIL_HasClearApproachToTarget(pArg2, pLocal3) && nLocal1 < pLocal5->an9C[(unsigned long long)(unsigned int)nLocal6] && nLocal1 > 5 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->anA2[(unsigned long long)(unsigned int)nLocal6])
     {
         sub_0000000140CC7D20(pArg1, pArg2, pLocal5->an1D4[1], pLocal5->an1C4[1], pLocal3, 0, 0, 0);
         return;
     }
-    if (sub_0000000140491090(pLocal4, 100) < pLocal5->anA8[(unsigned long long)(unsigned int)nLocal6])
+    if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->anA8[(unsigned long long)(unsigned int)nLocal6])
     {
         sub_0000000140CC8380(pArg1, pArg2, pLocal3, 0);
         return;
     }
-    if (sub_0000000140491090(pLocal4, 100) < pLocal5->anAE[(unsigned long long)(unsigned int)nLocal6])
+    if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->anAE[(unsigned long long)(unsigned int)nLocal6])
     {
         sub_0000000140CC8C20(pArg1, pArg2, pLocal3, 4, 0);
         return;

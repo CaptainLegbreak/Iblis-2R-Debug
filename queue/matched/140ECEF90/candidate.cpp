@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct Object_140ECEF90;
@@ -26,10 +29,11 @@ struct Object_140ECEF90
     char _unk0x44[0x24];
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int sub_0000000140E8E9D0(void*, void*, void*, void*, int);   // 0x0000000140E8E9D0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140ECEE10(void*, void*, void*, void*);   // 0x0000000140ECEE10
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140ECEF90
 void* sub_0000000140ECEF90(void* pArg1, UNIT* pArg2, Object_140ECEF90_1* pArg3, void* pArg4, unsigned char nArg5)
@@ -45,9 +49,9 @@ void* sub_0000000140ECEF90(void* pArg1, UNIT* pArg2, Object_140ECEF90_1* pArg3, 
     tLocal2.n38 = 0x7FFFFFFF;
     tLocal2.n40 = 0;
     sub_0000000140E8E9D0(pArg1, pArg2, &tLocal2, (void*)sub_0000000140ECEE10, 1);
-    if (tLocal2.p10 && sub_0000000140491090(pLocal1, 100) < pArg3->an96[(unsigned long long)(unsigned int)nArg5])
+    if (tLocal2.p10 && sub_0000000140491090((D2SeedStrc*)pLocal1, 100) < pArg3->an96[(unsigned long long)(unsigned int)nArg5])
         return tLocal2.p10;
-    if (tLocal2.p08 && sub_0000000140491090(pLocal1, 100) < pArg3->an9C[(unsigned long long)(unsigned int)nArg5])
+    if (tLocal2.p08 && sub_0000000140491090((D2SeedStrc*)pLocal1, 100) < pArg3->an9C[(unsigned long long)(unsigned int)nArg5])
         return tLocal2.p08;
     return pArg4;
 }

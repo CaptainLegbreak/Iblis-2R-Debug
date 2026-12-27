@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -49,9 +53,6 @@ struct Object_140EC7F60
     unsigned char n38;                      // 0x38
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 unsigned short COLLISION_CheckMask(ROOM*, int, int, int);   // 0x0000000140A35560
@@ -60,6 +61,7 @@ int sub_0000000140CC84A0(void*, void*, void*, unsigned char, int);   // 0x000000
 int sub_0000000140CC8B30(void*, void*, void*, unsigned char);   // 0x0000000140CC8B30
 void sub_0000000140CC9740(D2GameStrc*, UNIT*, int, UNIT*);   // 0x0000000140CC9740
 void sub_0000000140CC98F0(void*, void*, int);   // 0x0000000140CC98F0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 void sub_0000000140ECE8A0(void*, UNIT*);   // 0x0000000140ECE8A0
 int sub_0000000140ECE9A0(void*, UNIT*);   // 0x0000000140ECE9A0
@@ -129,17 +131,17 @@ void sub_0000000140EC7F60(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC7F60* pArg
     }
     if (nLocal2 != 0)
     {
-        if (sub_0000000140491090(pLocal4, 100) < pLocal5->an96[(unsigned long long)(unsigned int)nLocal6])
+        if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->an96[(unsigned long long)(unsigned int)nLocal6])
         {
             sub_0000000140CC9740(pArg1, pArg2, 5, pLocal3);
             return;
         }
-        if (sub_0000000140491090(pLocal4, 100) < pLocal5->an90[(unsigned long long)(unsigned int)nLocal6])
+        if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->an90[(unsigned long long)(unsigned int)nLocal6])
         {
             sub_0000000140CC9740(pArg1, pArg2, 4, pLocal3);
             return;
         }
-        if (sub_0000000140491090(pLocal4, 100) < pLocal5->an9C[(unsigned long long)(unsigned int)nLocal6])
+        if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->an9C[(unsigned long long)(unsigned int)nLocal6])
         {
             sub_0000000140CC84A0(pArg1, pArg2, pLocal3, 3, 0);
             return;
@@ -149,12 +151,12 @@ void sub_0000000140EC7F60(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC7F60* pArg
     }
     if (nLocal1 < pLocal5->anAE[(unsigned long long)(unsigned int)nLocal6])
     {
-        if (sub_0000000140491090(pLocal4, 100) < pLocal5->anA8[(unsigned long long)(unsigned int)nLocal6])
+        if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->anA8[(unsigned long long)(unsigned int)nLocal6])
         {
             sub_0000000140CC9740(pArg1, pArg2, 5, pLocal3);
             return;
         }
-        if (sub_0000000140491090(pLocal4, 100) < pLocal5->anA2[(unsigned long long)(unsigned int)nLocal6])
+        if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->anA2[(unsigned long long)(unsigned int)nLocal6])
         {
             sub_0000000140CC84A0(pArg1, pArg2, pLocal3, 4, 0);
             return;
@@ -162,7 +164,7 @@ void sub_0000000140EC7F60(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC7F60* pArg
         sub_0000000140CC98F0(pArg1, pArg2, pLocal5->anB4[(unsigned long long)(unsigned int)nLocal6]);
         return;
     }
-    if (sub_0000000140491090(pLocal4, 100) < pLocal5->anA2[(unsigned long long)(unsigned int)nLocal6])
+    if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->anA2[(unsigned long long)(unsigned int)nLocal6])
     {
         sub_0000000140CC84A0(pArg1, pArg2, pLocal3, 3, 0);
         return;

@@ -1,4 +1,6 @@
 // Siege beast stomp: damages everything around the unit.
+#include "D2Common/CmnAccess.h"
+
 struct UNIT;
 // iblis: std:c++17
 struct D2GameStrc
@@ -83,7 +85,6 @@ struct D2OptionalAreaStrc
 };
 extern const NullOptStrc g_0000000145D70113;   // 0x0000000145D70113
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 void sub_0000000140BF1EA0(void*, void*, int, int);   // 0x0000000140BF1EA0
 // iblis: differs the types here are placeholders, and the code is the same
@@ -108,7 +109,7 @@ int SKILLS_SrvDo134_SiegeBeastStomp(D2GameStrc* ptGame, UNIT* hUnit, int nSkillI
         tDamage.tTail.nHitClass = ptSkillsTxt->dwHitClass;
     sub_0000000140BF1EA0(hUnit, &tDamage, nSkillId, nSkillLevel);
     sub_0000000140BF1F90(hUnit, &tDamage, nSkillId, nSkillLevel);
-    int nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwAuraRangeCalc, nSkillId, nSkillLevel);
+    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwAuraRangeCalc, nSkillId, nSkillLevel);
     sub_0000000140BF3B60(ptGame, hUnit, 0, 0, nRange, &tDamage, 0, g_0000000145D70113);
     return 1;
 }

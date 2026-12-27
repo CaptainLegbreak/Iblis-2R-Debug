@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct Object_140EE1C90;
@@ -39,9 +42,7 @@ struct D2GameStrc
     int nFrame;                         // 0x170
 };
 
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 int DataTablesGetNumSkills(unsigned char);   // 0x00000001404D4850
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_0000000140CC7D20(D2GameStrc*, UNIT*, unsigned char, int, void*, int, int, unsigned char);   // 0x0000000140CC7D20
 
 // 0x0000000140EE1C90
@@ -52,7 +53,7 @@ int sub_0000000140EE1C90(D2GameStrc* pArg1, UNIT* pArg2, Object_140EE1C90** pArg
     {
         int nLocal2 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp", 0xF95);
         unsigned char nLocal3 = pArg1->gameVersion;
-        D2MonStatsTxt* pLocal4 = (D2MonStatsTxt*)sub_00000001403A85A0(nLocal3, nLocal2);
+        D2MonStatsTxt* pLocal4 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal3, nLocal2));
         if (!pLocal4)
             return 0;
         int nLocal5 = pLocal4->a1C4[0];

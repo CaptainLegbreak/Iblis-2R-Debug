@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -31,8 +34,6 @@ struct D2GameStrc
     int nFrame;                         // 0x170
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
@@ -59,9 +60,9 @@ void AITHINK_Fn103_InvisoPet(D2GameStrc* pArg1, void* pArg2, Object_140EEBA50* p
         void* pLocal7 = UNITS_GetSeed((UNIT*)pArg2);
         int nLocal8 = UnitGetGameX((UNIT*)pLocal4) + sub_0000000140491100(pLocal7, nLocal5 << 1) - nLocal5;
         int nLocal9 = UnitGetGameY((UNIT*)pLocal4) + sub_0000000140491100(pLocal7, nLocal5 << 1) - nLocal5;
-        sub_0000000140CC7D20((D2GameStrc*)pArg1, (UNIT*)pArg2, 9, 292, 0, nLocal8, nLocal9, 0);
+        sub_0000000140CC7D20(pArg1, (UNIT*)pArg2, 9, 292, 0, nLocal8, nLocal9, 0);
         pLocal3->n44 = (short)pLocal1->a96[(unsigned int)nLocal2] + pArg1->nFrame;
         return;
     }
-    sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, (short)pLocal1->a96[(unsigned int)nLocal2]);
+    sub_0000000140CC9980(pArg1, (UNIT*)pArg2, (short)pLocal1->a96[(unsigned int)nLocal2]);
 }

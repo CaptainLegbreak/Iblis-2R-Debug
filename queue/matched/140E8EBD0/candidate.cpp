@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2AiControlStrc;
 struct D2GameStrc;
@@ -22,17 +24,19 @@ struct Object_140E8EBD0
 struct D2GameStrc
 {
     char _unk0x00[0x170];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                        // 0x170
 };
 
 bool sub_00000001409F6620(void*, unsigned char, unsigned char, unsigned char, unsigned char);   // 0x00000001409F6620
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 void sub_00000001409F7A00(UNIT*, void*);   // 0x00000001409F7A00
-D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
 void* sub_0000000140BF07A0(void*);   // 0x0000000140BF07A0
+// iblis: differs the types here are placeholders, and the code is the same
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 void sub_0000000140CC00A0(void*, void*, void*, int);   // 0x0000000140CC00A0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E8EBD0
 void sub_0000000140E8EBD0(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3, int nArg4, void* pArg5, int nArg6)
@@ -55,5 +59,5 @@ void sub_0000000140E8EBD0(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3, int nArg4
     D2AiControlStrc* pLocal2 = CMNACCESS_GetMonsterUnk30(pArg3);
     sub_0000000140CC00A0(pArg1, pArg3, pLocal2, 11);
     EVENT_DeleteEvent(pArg1, pArg3, 2, 0);
-    EVENT_SetEvent((Game*)pArg1, (Unit*)pArg3, 2, pArg1->dwGameFrame + 1, 0, 0, 0);
+    EVENT_SetEvent((Game*)pArg1, (Unit*)pArg3, 2, pArg1->nFrame + 1, 0, 0, 0);
 }

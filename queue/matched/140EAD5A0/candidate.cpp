@@ -1,4 +1,6 @@
 // Opens the way out of Duriel's chamber, or leaves it open.
+#include "D2Common/CmnAccess.h"
+
 struct ROOM;
 struct UNIT;
 // iblis: std:c++17
@@ -7,7 +9,7 @@ struct D2GameStrc
     char _unk0x000[0x106];
     unsigned char gameVersion;              // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                        // 0x170
 };
 struct D2QuestStateStrc
 {
@@ -50,11 +52,8 @@ UNIT* SUNIT_GetServerUnit(D2GameStrc*, int, int);   // 0x0000000140C99C80
 unsigned int UnitGetMode(const UNIT*);   // 0x00000001409F3EF0
 int UNITS_ChangeAnimMode(void*, int);   // 0x00000001409F82D0
 void* sub_0000000140A82780(unsigned char, unsigned int);   // 0x0000000140A82780
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 void EVENT_SetEvent(D2GameStrc*, UNIT*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
-// iblis: differs the records it takes are written out in this unit
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 UNIT* sub_0000000140C98E50(int, int, int, int, D2GameStrc*, ROOM*, unsigned short, int, int, void*);   // 0x0000000140C98E50
@@ -85,7 +84,7 @@ bool ACT2Q6_Timer_UpdateObjects(D2GameStrc* ptGame, D2QuestDataStrc* pQuest)
                         UNITS_ChangeAnimMode(hDoor, 1);
 #line 1206 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q6.cpp"
                         D2ObjectsTxt* ptObjectsTxt = (D2ObjectsTxt*)sub_0000000140A82780(ptGame->gameVersion, UnitGetClassEx(hDoor, __FILE__, __LINE__));
-                        EVENT_SetEvent(pQuest->pGame, hDoor, 1, pQuest->pGame->dwGameFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+                        EVENT_SetEvent(pQuest->pGame, hDoor, 1, pQuest->pGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
                     }
                 }
             }
@@ -113,7 +112,7 @@ bool ACT2Q6_Timer_UpdateObjects(D2GameStrc* ptGame, D2QuestDataStrc* pQuest)
                             UNITS_ChangeAnimMode(hPortal, 1);
 #line 1243 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q6.cpp"
                             D2ObjectsTxt* ptObjectsTxt = (D2ObjectsTxt*)sub_0000000140A82780(ptGame->gameVersion, UnitGetClassEx(hPortal, __FILE__, __LINE__));
-                            EVENT_SetEvent(pQuest->pGame, hPortal, 1, pQuest->pGame->dwGameFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+                            EVENT_SetEvent(pQuest->pGame, hPortal, 1, pQuest->pGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
                             DUNGEON_ToggleHasPortalFlag(UnitGetRoom(hObject), 1);
                             DUNGEON_ToggleHasPortalFlag(hRoom, 1);
                         }

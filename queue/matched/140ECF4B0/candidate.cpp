@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct ROOM;
@@ -33,13 +36,10 @@ struct Object_140ECF4B0_2
     unsigned char a1D4[1];
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_00000001409FBDE0(UNIT*, int, int);   // 0x00000001409FBDE0
 bool sub_0000000140ADBB00(unsigned char);   // 0x0000000140ADBB00
 void sub_0000000140ADBB40(unsigned char, int*, int*);   // 0x0000000140ADBB40
-int sub_0000000140ADECE0(unsigned char, short);   // 0x0000000140ADECE0
 int sub_0000000140CC7D20(D2GameStrc*, UNIT*, unsigned char, int, void*, int, int, unsigned char);   // 0x0000000140CC7D20
 int sub_0000000140EB2C20(unsigned char, int, ROOM*, int, int, int);   // 0x0000000140EB2C20
 
@@ -73,7 +73,7 @@ int sub_0000000140ECF4B0(D2GameStrc* pArg1, void* pArg2, void* pArg3, Object_140
             unsigned char nLocal8 = pArg1->gameVersion;
             if (sub_0000000140EB2C20(nLocal8, tLocal4.n08, (ROOM*)tLocal4.p10, nLocal6, nLocal7, 0))
             {
-                sub_0000000140CC7D20((D2GameStrc*)pArg1, (UNIT*)pArg2, pArg4->a1D4[0], (short)pArg4->a1C4[0], 0, nLocal6, nLocal7, 0);
+                sub_0000000140CC7D20(pArg1, (UNIT*)pArg2, pArg4->a1D4[0], (short)pArg4->a1C4[0], 0, nLocal6, nLocal7, 0);
                 return 1;
             }
         }

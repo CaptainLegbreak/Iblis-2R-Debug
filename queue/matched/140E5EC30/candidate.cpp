@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // A monster's breath: one more missile and the next one's event, until the time the skill remembers.
 #include "D2Assert.h"
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct Game;
 struct MissileParams;
@@ -59,13 +61,9 @@ struct D2MissileStrc
     char _unk0x78[0x28];
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int D2GAME_GetXAndYFromTargetUnit(D2GameStrc*, UNIT*, int*, int*);   // 0x0000000140BF4070
 int sub_0000000140E63720(D2GameStrc*, UNIT*);   // 0x0000000140E63720
 UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
@@ -94,7 +92,7 @@ int sub_0000000140E5EC30(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     D2_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion));
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ptGame->gameVersion))
         return 0;
-    Record_1400C5F30* ptMissile = sub_00000001403A81B0(ptGame->gameVersion, nMissile);
+    Record_1400C5F30* ptMissile = ((Record_1400C5F30*)DataTables_GetMissileTxt(ptGame->gameVersion, nMissile));
     D2MissileStrc tMissile;
     sub_000000014057F5D0((Object_14057F5D0*)&tMissile);
     memset(&tMissile, 0, 152);
@@ -122,7 +120,7 @@ int sub_0000000140E5EC30(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     int nEndFrame = ptSkillData->nParam1;
     if (ptGame->nFrame < nEndFrame && StatsGetState_1409D1C80(hUnit, 12))
     {
-        int nFrames = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[2], nSkillId, nSkillLevel);
+        int nFrames = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwCalc[2], nSkillId, nSkillLevel);
         nFrames = nFrames < 1 ? 1 : nFrames;
         EVENT_DeleteEvent(ptGame, hUnit, 1, 0);
         EVENT_DeleteEvent(ptGame, hUnit, 0, 0);

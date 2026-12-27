@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Brings a dead unit back: full life, its flags, and for a monster its mode, lists and collision.
+#include "D2Common/CmnAccess.h"
+
 struct ROOM;
 struct D2GameStrc;
 struct D2DynamicPathStrc;
@@ -16,7 +19,6 @@ void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912
 void sub_00000001409F4720(UNIT*, int);   // 0x00000001409F4720
 void UNITS_SetUnitFlag04(UNIT*, int);   // 0x00000001409F4780
 void sub_00000001409F47E0(UNIT*, int);   // 0x00000001409F47E0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void sub_00000001409F45B0(void*, int);   // 0x00000001409F45B0
 void sub_00000001409F4550(void*, int);   // 0x00000001409F4550
 void sub_0000000140E03D20(D2GameStrc*, UNIT*, unsigned char);   // 0x0000000140E03D20
@@ -30,8 +32,6 @@ void PATH_SetFootprintCollisionMask(D2DynamicPathStrc*, int);   // 0x00000001409
 void sub_00000001409E82A0(void*);   // 0x00000001409E82A0
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E9F90(UNIT*);   // 0x00000001409E9F90
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void sub_0000000140A364D0(void*, int, int, int, int);   // 0x0000000140A364D0
 
 // 0x0000000140E632B0
@@ -51,7 +51,7 @@ int SKILLS_ResurrectUnit(D2GameStrc* ptGame, UNIT* hUnit)
         sub_00000001409F4550(hUnit, 1);
         sub_0000000140E03D20(ptGame, hUnit, 0);
         MONSTERREGION_UndoMonsterKill(&ptGame->ap1D8[0], hUnit);
-        sub_0000000140D9D600((D2GameStrc*)ptGame, hUnit, hRoom, 0);
+        sub_0000000140D9D600(ptGame, hUnit, hRoom, 0);
         PATH_SetFootprintCollisionMask(sub_00000001409F41F0(hUnit), 0x100);
         sub_00000001409E82A0(hUnit);
         int nSize = sub_00000001409E9F90(hUnit);

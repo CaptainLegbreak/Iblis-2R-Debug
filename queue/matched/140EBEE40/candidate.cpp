@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2CoordStrc;
 struct D2GameStrc;
@@ -54,11 +58,6 @@ struct Object_140EBEE40_4
     int n04;                            // 0x04
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
-// iblis: differs the types here are placeholders, and the code is the same
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int GetCachedSizeX(UNIT*);   // 0x00000001409F6FB0
@@ -130,7 +129,7 @@ void sub_0000000140EBEE40(void* pArg1, void* pArg2, Object_140EBEE40* pArg3)
     if (!nLocal7 && !AIGENERAL_GetMinionOwner(pArg2) && pLocal2 && nLocal8 && sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < 60)
     {
         sub_0000000140ECE8A0(pArg1, (UNIT*)pArg2);
-        pLocal5->n44 = (int)(long long)sub_0000000140490FC0(pLocal3, 8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink2.cpp", 0x912) + 24;
+        pLocal5->n44 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)pLocal3, 8, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink2.cpp"), 0x912)) + 24;
         sub_0000000140CC90B0((D2GameStrc*)pArg1, (UNIT*)pArg2, (UNIT*)pLocal2, 8, 8, 8);
         sub_0000000140CC98F0((D2GameStrc*)pArg1, pArg2, 12);
         return;

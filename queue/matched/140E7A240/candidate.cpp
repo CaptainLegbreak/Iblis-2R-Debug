@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SeedStrc;
 struct D2SkillsTxt;
@@ -49,7 +52,6 @@ struct Array_140E7EF00
     Element_140E7EF00& operator[](unsigned long long);   // 0x0000000140E7EF00
     void* _unk0x00[1];
 };
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void sub_0000000140398420(void*, void*);   // 0x0000000140398420
 void* sub_000000014050A820(void*);   // 0x000000014050A820
 void* sub_0000000140597370(void*, void*);   // 0x0000000140597370
@@ -167,7 +169,7 @@ void ITEMS_AssignModernStaffMods(D2GameStrc* pArg1, void* pArg2, int nArg3, int 
         }
         Object_140E7A240 tLocal9;
         sub_0000000140E7EE60((Object_140E7EE60*)(&tLocal9));
-        if (sub_0000000140B996A0((D2GameStrc*)pArg1))
+        if (sub_0000000140B996A0(pArg1))
         {
             sub_0000000140E7ED40((Object_140E7ED40*)(&tLocal9));
             int nLocal10 = nArg4;
@@ -240,7 +242,7 @@ void ITEMS_AssignModernStaffMods(D2GameStrc* pArg1, void* pArg2, int nArg3, int 
         int nLocal36 = 6;
         while (nLocal36 > 0)
         {
-            if (sub_0000000140B996A0((D2GameStrc*)pArg1))
+            if (sub_0000000140B996A0(pArg1))
             {
                 if (!sub_0000000140E7F280((Object_140E7F280*)(&tLocal9)))
                 {

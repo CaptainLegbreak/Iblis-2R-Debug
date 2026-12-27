@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct D2SkillsTxt;
@@ -26,22 +28,20 @@ struct Object_14057F5D0
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;                 // 0x106
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void sub_0000000140AF1D20(void*, int);   // 0x0000000140AF1D20
 void sub_0000000140AF23A0(void*, int);   // 0x0000000140AF23A0
-UNIT* sub_0000000140DDB8E0(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
+UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 int sub_0000000140E47DC0(UNIT*, int);   // 0x0000000140E47DC0
 
 // 0x0000000140E5A090
 void sub_0000000140E5A090(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6, int nArg7)
 {
-    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->nDataSet, nArg5);
+    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg5);
     if (!pLocal1)
         return;
     int nLocal2 = sub_0000000140E47DC0(pArg2, nArg5);
@@ -58,7 +58,7 @@ void sub_0000000140E5A090(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4
     tLocal3.n40 = nArg6;
     tLocal3.n68 = nArg7;
     tLocal3.n5C = nArg4;
-    UNIT* pLocal4 = sub_0000000140DDB8E0(pArg1, (MissileParams*)(&tLocal3));
+    UNIT* pLocal4 = MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal3));
     if (!pLocal4)
         return;
     sub_0000000140AF1D20(pLocal4, UnitGetType(pArg2));

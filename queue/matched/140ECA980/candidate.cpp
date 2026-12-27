@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -60,8 +63,6 @@ struct Object_140CC5260_1
     void* _unk0x20[1];
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
 // iblis: differs the types here are placeholders, and the code is the same
@@ -127,12 +128,12 @@ void sub_0000000140ECA980(D2GameStrc* pArg1, UNIT* pArg2, Object_140ECA980* pArg
     {
         if (tLocal9.n28 == 0)
             tLocal9.n28 = 1;
-        sub_0000000140ECE290((D2GameStrc*)pArg1, pArg2, pArg3, &tLocal9, (void*)sub_0000000140ECF2D0, 1);
+        sub_0000000140ECE290(pArg1, pArg2, pArg3, &tLocal9, (void*)sub_0000000140ECF2D0, 1);
     }
     else
         sub_0000000140E8E9D0(pArg1, pArg2, &tLocal9, (void*)sub_0000000140ECF2D0, 1);
     UNIT* pLocal10 = tLocal9.p00;
-    if (pLocal10 && sub_0000000140491090(pLocal3, 100) < pLocal4->an90[(unsigned long long)(unsigned int)nLocal5] && sub_0000000140EB2420(pArg1, pArg2, pLocal4->an1C4[2], pLocal10, 0, 0))
+    if (pLocal10 && sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < pLocal4->an90[(unsigned long long)(unsigned int)nLocal5] && sub_0000000140EB2420(pArg1, pArg2, pLocal4->an1C4[2], pLocal10, 0, 0))
     {
         Object_140CC5260_1 tLocal11;
         tLocal11.n10 = 10;
@@ -147,7 +148,7 @@ void sub_0000000140ECA980(D2GameStrc* pArg1, UNIT* pArg2, Object_140ECA980* pArg
         sub_0000000140CC9800(pArg1, pArg2, pLocal4->an1C4[2], pLocal10, 0, 0);
         return;
     }
-    if (sub_0000000140491090(pLocal3, 100) < pLocal4->anA2[(unsigned long long)(unsigned int)nLocal5])
+    if (sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < pLocal4->anA2[(unsigned long long)(unsigned int)nLocal5])
     {
         sub_0000000140CC84A0(pArg1, pArg2, pLocal2, 4, 0);
         return;

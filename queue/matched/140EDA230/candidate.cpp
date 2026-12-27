@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -63,10 +66,9 @@ struct Object_140EDA230
 struct D2GameStrc
 {
     char _unk0x00[0x170];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                        // 0x170
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 int StatsGetAlignment(UNIT*);   // 0x00000001409136A0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int sub_0000000140CC7D20(D2GameStrc*, UNIT*, unsigned char, int, void*, int, int, unsigned char);   // 0x0000000140CC7D20
@@ -81,6 +83,7 @@ void* sub_0000000140E8E9D0(void*, void*, void*, void*, int);   // 0x0000000140E8
 int sub_0000000140E90660(void*);   // 0x0000000140E90660
 int AiHasSkill(UNIT*, int);   // 0x0000000140E906A0
 int sub_0000000140ED62B0(Object_140ED62B0*, UNIT*, UNIT*, Object_140ED62B0_1*);   // 0x0000000140ED62B0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140EDA230
 void sub_0000000140EDA230(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDA230* pArg3)
@@ -94,15 +97,15 @@ void sub_0000000140EDA230(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDA230* pArg
     unsigned char nLocal7 = pArg3->n38;
     sub_0000000140E0BD10(pArg1, pArg2);
     void* pLocal8 = sub_0000000140CC9BB0(pArg1, pArg2);
-    if (pLocal5->an1C4[0] >= 0 && sub_0000000140E90660(pArg2) && pArg1->dwGameFrame > pLocal6->n44 && pLocal8 && AiHasSkill(pArg2, pLocal5->an1C4[0]))
+    if (pLocal5->an1C4[0] >= 0 && sub_0000000140E90660(pArg2) && pArg1->nFrame > pLocal6->n44 && pLocal8 && AiHasSkill(pArg2, pLocal5->an1C4[0]))
     {
         sub_0000000140CC7D20(pArg1, pArg2, pLocal5->an1D4[0], pLocal5->an1C4[0], pLocal8, 0, 0, 0);
-        pLocal6->n44 = pLocal5->an90[(unsigned long long)(unsigned int)nLocal7] + pArg1->dwGameFrame;
+        pLocal6->n44 = pLocal5->an90[(unsigned long long)(unsigned int)nLocal7] + pArg1->nFrame;
         return;
     }
-    if (nLocal2 != 0 && sub_0000000140491090(pLocal4, 100) < pLocal5->anAE[(unsigned long long)(unsigned int)nLocal7])
+    if (nLocal2 != 0 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->anAE[(unsigned long long)(unsigned int)nLocal7])
     {
-        if (sub_0000000140491090(pLocal4, 100) < pLocal5->anB4[(unsigned long long)(unsigned int)nLocal7])
+        if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->anB4[(unsigned long long)(unsigned int)nLocal7])
         {
             sub_0000000140CC9740(pArg1, pArg2, 5, pLocal3);
             return;
@@ -124,12 +127,12 @@ void sub_0000000140EDA230(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDA230* pArg
     void* pLocal10 = tLocal9.p00;
     void* pLocal11 = tLocal9.p08;
     int nLocal12 = tLocal9.n34;
-    if (pLocal5->an1C4[1] >= 0 && pLocal10 && sub_0000000140491090(pLocal4, 100) < pLocal5->an96[(unsigned long long)(unsigned int)nLocal7] && AiHasSkill(pArg2, pLocal5->an1C4[1]))
+    if (pLocal5->an1C4[1] >= 0 && pLocal10 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->an96[(unsigned long long)(unsigned int)nLocal7] && AiHasSkill(pArg2, pLocal5->an1C4[1]))
     {
         sub_0000000140CC7D20(pArg1, pArg2, pLocal5->an1D4[1], pLocal5->an1C4[1], pLocal10, 0, 0, 0);
         return;
     }
-    if (pLocal5->an1C4[2] && pLocal11 && sub_0000000140491090(pLocal4, 100) < pLocal5->an9C[(unsigned long long)(unsigned int)nLocal7] && StatsGetAlignment(pArg2) != 2 && AiHasSkill(pArg2, pLocal5->an1C4[2]))
+    if (pLocal5->an1C4[2] && pLocal11 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->an9C[(unsigned long long)(unsigned int)nLocal7] && StatsGetAlignment(pArg2) != 2 && AiHasSkill(pArg2, pLocal5->an1C4[2]))
     {
         sub_0000000140CC7D20(pArg1, pArg2, pLocal5->an1D4[2], pLocal5->an1C4[2], pLocal11, 0, 0, 0);
         return;
@@ -146,7 +149,7 @@ void sub_0000000140EDA230(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDA230* pArg
             sub_0000000140CC8380(pArg1, pArg2, pLocal3, 0);
             return;
         }
-        if (sub_0000000140491090(pLocal4, 100) < 50)
+        if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < 50)
         {
             sub_0000000140CC84A0(pArg1, pArg2, pLocal3, 5, 0);
             return;
@@ -154,7 +157,7 @@ void sub_0000000140EDA230(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDA230* pArg
         sub_0000000140CC9980(pArg1, pArg2, 10);
         return;
     }
-    if (sub_0000000140491090(pLocal4, 100) < 60)
+    if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < 60)
     {
         sub_0000000140CC8380(pArg1, pArg2, pLocal3, 0);
         return;

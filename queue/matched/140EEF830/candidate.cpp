@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct UNIT;
@@ -26,7 +29,6 @@ struct Object_140EEF830_2
     unsigned short a9C[1];
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 
 // 0x0000000140EEF830
@@ -37,5 +39,5 @@ void AITHINK_InitializeRaven(void* pArg1, void* pArg2, Object_140EEF830* pArg3)
     unsigned char nLocal3 = pArg3->n38;
     pLocal2->n44 = -1;
     pLocal2->n48 = (short)pLocal1->a9C[nLocal3] + 1;
-    pLocal2->n4C = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg2), 2);
+    pLocal2->n4C = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed((UNIT*)pArg2)), 2);
 }

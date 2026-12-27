@@ -1,4 +1,6 @@
 // Does what Baal decided on: a spell, a blow, a step to his target or away from it, or a rest.
+#include "D2Common/CmnAccess.h"
+
 struct ROOM;
 struct UNIT;
 // iblis: std:c++17
@@ -67,9 +69,6 @@ struct D2AiTickStrc
     D2MonStats2Txt* ptStats2;               // 0x030
 };
 
-D2MonStatsTxt* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-// iblis: differs the records it takes are written out in this unit
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 int sub_0000000140CC83E0(D2GameStrc*, UNIT*, int, int);   // 0x0000000140CC83E0
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 int sub_0000000140CC8570(D2GameStrc*, UNIT*, unsigned char);   // 0x0000000140CC8570
@@ -84,9 +83,6 @@ int sub_0000000140CC9740(D2GameStrc*, UNIT*, int, UNIT*);   // 0x0000000140CC974
 // iblis: differs the records it takes are written out in this unit
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
 int sub_0000000140916110(UNIT*);   // 0x0000000140916110
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_00000001409A26A0(UNIT*, UNIT*);   // 0x00000001409A26A0
 int sub_0000000140D8C3A0(D2GameStrc*, ROOM*, void*, int, int*, int*, int);   // 0x0000000140D8C3A0
 // iblis: differs the records it takes are written out in this unit
@@ -98,7 +94,7 @@ void AIBAAL_SummonClone(D2GameStrc*, UNIT*, D2AiTickStrc*);   // 0x0000000140EB6
 void AIBAAL_MainSkillHandler(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTick, UNIT* hTarget, int eAction, D2AiCmdStrc* ptCmd)
 {
 #line 1146 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiBaal.cpp"
-    D2MonStatsTxt* ptStats = sub_00000001403A85A0(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__));
+    D2MonStatsTxt* ptStats = ((D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__)));
     if (!ptStats)
         return;
     switch (eAction)

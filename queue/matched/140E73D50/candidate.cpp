@@ -1,4 +1,7 @@
 // A monster calls its minions to the target: more of them in a higher difficulty.
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
+
 struct D2SeedStrc;
 struct D2UnitStrc;
 struct ROOM;
@@ -30,17 +33,18 @@ struct D2GameStrc
 
 D2UnitLevelSettingsStrc sub_0000000140C99B60(D2GameStrc*, UNIT*);   // 0x0000000140C99B60
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 void MONSTERS_GetMinionSpawnInfo(void*, void*, void*, void*, void*, int, void*);   // 0x0000000140ADC300
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* D2GAME_SpawnMonster(void*, void*, int, int, int, int, int, unsigned short);   // 0x0000000140CA3EF0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409F45B0(void*, int);   // 0x00000001409F45B0
 void sub_00000001409F4550(void*, int);   // 0x00000001409F4550
 void sub_0000000140CC98F0(void*, void*, int);   // 0x0000000140CC98F0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409FBB80(D2UnitStrc*, UNIT*);   // 0x00000001409FBB80
 
 // 0x0000000140E73D50
@@ -50,7 +54,7 @@ int sub_0000000140E73D50(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         return 0;
     unsigned char nDifficulty = sub_0000000140C99B60(ptGame, hUnit).nDifficulty;
     D2SeedStrc* ptSeed = UNITS_GetSeed(hUnit);
-    int nCount = nDifficulty + sub_0000000140491090(ptSeed, 3) + 2;
+    int nCount = nDifficulty + sub_0000000140491090((D2SeedStrc*)ptSeed, 3) + 2;
     int nMinion;
     int nX;
     int nY;
@@ -61,8 +65,8 @@ int sub_0000000140E73D50(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     int nTargetY = hTarget ? UnitGetGameY(hTarget) : UnitGetGameY(hUnit);
     for (int i = 0; i < nCount; ++i)
     {
-        nX = nTargetX + sub_0000000140491090(ptSeed, 18) - 9;
-        nY = nTargetY + sub_0000000140491090(ptSeed, 18) - 9;
+        nX = nTargetX + sub_0000000140491090((D2SeedStrc*)ptSeed, 18) - 9;
+        nY = nTargetY + sub_0000000140491090((D2SeedStrc*)ptSeed, 18) - 9;
         ROOM* hRoom = COLLISION_GetRoomBySubTileCoordinates(UnitGetRoom(hUnit), nX, nY);
         if (hRoom)
         {

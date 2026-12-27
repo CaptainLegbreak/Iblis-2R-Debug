@@ -1,4 +1,6 @@
 // A monster's charge step by step: starts to run, strikes when it reaches its place, or gives up.
+#include "D2Common/CmnAccess.h"
+
 struct D2DynamicPathStrc;
 struct D2SkillsTxt;
 struct Object_1409E97E0;
@@ -33,8 +35,6 @@ void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 void Drain(D2GameStrc*, UNIT*, UNIT*, int, bool);   // 0x0000000140C1E780
 // iblis: differs the types here are placeholders, and the code is the same
 int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void SKILLS_SetFlags(D2SkillStrc*, int);   // 0x00000001409D5F20
 void SUNIT_EndStun(UNIT*, int);   // 0x0000000140C9DDD0
 void COLLISION_ResetMaskWithPattern(ROOM*, int, int, int, int);   // 0x0000000140A36170
@@ -46,10 +46,6 @@ void PATH_SetFootprintCollisionMask(D2DynamicPathStrc*, int);   // 0x00000001409
 void sub_00000001409E9450(D2DynamicPathStrc*, int);   // 0x00000001409E9450
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E9480(D2DynamicPathStrc*, int);   // 0x00000001409E9480
-// iblis: differs the types here are placeholders, and the code is the same
-short sub_00000001403A8E10(unsigned char, unsigned int);   // 0x00000001403A8E10
-// iblis: differs the types here are placeholders, and the code is the same
-int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
 void sub_00000001409F9160(void*, int);   // 0x00000001409F9160
 // iblis: differs the types here are placeholders, and the code is the same
 void UNITS_SetFrameCount(UNIT*, int);   // 0x00000001409F5E80
@@ -100,7 +96,7 @@ int sub_0000000140E5D870(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
             PATH_SetFootprintCollisionMask(hPath, 256);
             sub_00000001409E9450((D2DynamicPathStrc*)hPath, 0x3C01);
             sub_00000001409E9480((D2DynamicPathStrc*)hPath, 101);
-            if (sub_00000001403A8E10(ptGame->gameVersion, sub_00000001403A8EA0(hUnit)) == 78)
+            if (sub_00000001403A8E10(ptGame->gameVersion, (int)(sub_00000001403A8EA0(hUnit))) == 78)
             {
                 UNIT* hTarget = (UNIT*)SUNIT_GetServerUnit((Object_140C9ED20*)ptGame, ptSkill->n2C, ptSkill->n30);
                 if (hTarget)
@@ -125,7 +121,7 @@ int sub_0000000140E5D870(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         else
         {
             int nFrame = 0;
-            if (sub_00000001403A8E10(ptGame->gameVersion, sub_00000001403A8EA0(hUnit)) == 78)
+            if (sub_00000001403A8E10(ptGame->gameVersion, (int)(sub_00000001403A8EA0(hUnit))) == 78)
                 nFrame = 8;
             sub_00000001409F9160(hUnit, nFrame);
             UNITS_SetFrameCount(hUnit, UNITS_GetFrameCount(hUnit) + 1);

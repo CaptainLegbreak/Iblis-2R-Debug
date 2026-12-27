@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -29,12 +33,6 @@ struct Object_140EDC210
     unsigned char n38;                      // 0x38
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
-// iblis: differs the types here are placeholders, and the code is the same
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 int sub_000000014090D6E0(void*, int, int);   // 0x000000014090D6E0
 // iblis: differs the types here are placeholders, and the code is the same
@@ -42,8 +40,6 @@ void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E9F90(UNIT*);   // 0x00000001409E9F90
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
@@ -169,7 +165,7 @@ void sub_0000000140EDC210(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDC210* pArg
         int nLocal25 = 6;
         if (tLocal4.n00 != 2)
             nLocal25 = 12;
-        if ((int)(long long)sub_0000000140490FC0(pLocal9, 128, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp", 0xE81) < nLocal25)
+        if ((int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)pLocal9, 128, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp"), 0xE81)) < nLocal25)
         {
             sub_0000000140CC8570(pArg1, pArg2, 5);
             return;
@@ -209,7 +205,7 @@ void sub_0000000140EDC210(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDC210* pArg
         sub_0000000140EDF9F0(pArg1, pLocal5, pArg2, 5, 0, 0, (unsigned char)(nLocal11 - 1));
         return;
     }
-    if (sub_0000000140491090(pLocal9, 100) < 5)
+    if (sub_0000000140491090((D2SeedStrc*)pLocal9, 100) < 5)
     {
         D2GAME_AICORE_WalkToOwner(pArg1, pArg2, pLocal5, (unsigned char)nLocal13, 0);
         return;

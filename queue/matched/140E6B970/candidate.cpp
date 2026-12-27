@@ -1,5 +1,7 @@
 // Says whether an item's file index names a stat and the item has a value for it.
 // iblis: std:c++17
+#include "D2Common/CmnAccess.h"
+
 struct UNIT;
 struct D2GameStrc
 {
@@ -9,12 +11,11 @@ struct D2GameStrc
     int dwGameFrame;                        // 0x170
 };
 
-void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 int sub_0000000140A40920(UNIT*);   // 0x0000000140A40920
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 
 // 0x0000000140E6B970
 bool sub_0000000140E6B970(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hItem)
 {
-    return DataTablesGetItemStatCost(ptGame->gameVersion, sub_0000000140A40920(hItem)) && StatsGetCurrentStat(hItem, 71, 0);
+    return ((void*)DataTablesGetItemStatCost(ptGame->gameVersion, sub_0000000140A40920(hItem))) && StatsGetCurrentStat(hItem, 71, 0);
 }

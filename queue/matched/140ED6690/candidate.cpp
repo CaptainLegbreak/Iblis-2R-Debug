@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct Object_140ED6690;
@@ -40,16 +43,13 @@ struct Object_140ED6690
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;                 // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                        // 0x170
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void sub_00000001409F4550(void*, int);   // 0x00000001409F4550
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
-int sub_0000000140ADECE0(unsigned char, short);   // 0x0000000140ADECE0
 int sub_0000000140CC7D20(D2GameStrc*, UNIT*, unsigned char, int, void*, int, int, unsigned char);   // 0x0000000140CC7D20
 void sub_0000000140CC97A0(D2GameStrc*, UNIT*, int, int, int);   // 0x0000000140CC97A0
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
@@ -80,9 +80,9 @@ void sub_0000000140ED6690(D2GameStrc* pArg1, UNIT* pArg2, Object_140ED6690* pArg
     int nLocal8;
     int nLocal9;
     unsigned char nLocal10;
-    if (pLocal3->an1C4[0] >= 0 && pArg1->dwGameFrame > pLocal4->n44 && (nLocal9 = UnitGetGameY(pArg2), (nLocal8 = UnitGetGameX(pArg2), (pLocal6 = UnitGetRoom(pArg2), (nLocal7 = sub_0000000140ADECE0(pArg1->nDataSet, 334), (nLocal10 = pArg1->nDataSet, sub_0000000140EB2C20(nLocal10, nLocal7, pLocal6, nLocal8, nLocal9, 0)))))))
+    if (pLocal3->an1C4[0] >= 0 && pArg1->nFrame > pLocal4->n44 && (nLocal9 = UnitGetGameY(pArg2), (nLocal8 = UnitGetGameX(pArg2), (pLocal6 = UnitGetRoom(pArg2), (nLocal7 = sub_0000000140ADECE0(pArg1->gameVersion, 334), (nLocal10 = pArg1->gameVersion, sub_0000000140EB2C20(nLocal10, nLocal7, pLocal6, nLocal8, nLocal9, 0)))))))
     {
-        pLocal4->n44 = pLocal3->an9C[(unsigned long long)(unsigned int)nLocal5] + pArg1->dwGameFrame;
+        pLocal4->n44 = pLocal3->an9C[(unsigned long long)(unsigned int)nLocal5] + pArg1->nFrame;
         ++pLocal4->n48;
         sub_0000000140CC7D20(pArg1, pArg2, pLocal3->an1D4[0], pLocal3->an1C4[0], pLocal2, 0, 0, 0);
         return;

@@ -1,6 +1,8 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
+#include "D2Common/CmnAccess.h"
+
 typedef int (*Fn_140EDEC20)(void*, void*, void*);
 typedef void (*Fn_140EDEC20_1)(void*, void*);
 typedef int (*Fn_140EDEC20_2)(void*, void*);
@@ -23,11 +25,8 @@ struct D2AiCmdStrc
     int nTargetY;                       // 0x20
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
 // iblis: differs the types here are placeholders, and the code is the same
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void* sub_0000000140CC5580(UNIT*, int, int);   // 0x0000000140CC5580
 int sub_0000000140CC83E0(D2GameStrc*, UNIT*, int, int);   // 0x0000000140CC83E0

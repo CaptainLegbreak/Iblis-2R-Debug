@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // An assert whose text uses names this unit does not have: the text is given beside the condition.
 #define D2_ASSERT_TEXT(expr, text) \
@@ -46,10 +48,6 @@ struct D2GameStrc
     unsigned char gameVersion;          // 0x106
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 void sub_00000001409EAAD0(void*, int, int, int);   // 0x00000001409EAAD0
@@ -75,7 +73,7 @@ int sub_0000000140E60360(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     D2_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
     if (nLocal2 < 0 || nLocal2 >= DataTablesGetNumMissileStats(pArg1->gameVersion))
         return 0;
-    Record_1400C5F30* pLocal3 = sub_00000001403A81B0(pArg1->gameVersion, nLocal2);
+    Record_1400C5F30* pLocal3 = ((Record_1400C5F30*)DataTables_GetMissileTxt(pArg1->gameVersion, nLocal2));
     if (!pLocal3)
         return 0;
     UNITS_SetUnitFlag40(pArg2, 1);
@@ -90,7 +88,7 @@ int sub_0000000140E60360(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     tLocal4.n28 = UnitGetGameY(pArg2);
     tLocal4.n3C = nArg3;
     tLocal4.n40 = nArg4;
-    tLocal4.n44 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal1->a190[0], nArg3, nArg4);
+    tLocal4.n44 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal1->a190[0], nArg3, nArg4);
     UNIT* pLocal5 = SUNIT_GetTargetUnit(pArg1, pArg2);
     if (pLocal5)
     {

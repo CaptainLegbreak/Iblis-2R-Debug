@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "Fog/NarrowCast.h"
 
 struct D2RareAffixTable;
 struct D2SeedStrc;
@@ -26,7 +29,6 @@ struct Object_140B1B990
     char _unk0x00[0x48];
 };
 
-int sub_0000000140382210(void*);   // 0x0000000140382210
 D2RareAffixTable const* DATATBLS_GetRareAffixTable(unsigned char);   // 0x000000014095E7B0
 void* sub_0000000140999580(void*);   // 0x0000000140999580
 void* sub_00000001409A1BD0(void*);   // 0x00000001409A1BD0
@@ -65,7 +67,7 @@ int sub_0000000140E7B930(UNIT* pArg1, int nArg2)
         if (!sub_0000000140B1B990(pArg1, pLocal10))
             continue;
         else
-            nLocal7 = sub_0000000140E79DE0(&tLocal9, pLocal10, sub_0000000140382210((void*)(nLocal8 + nLocal4)), nLocal7);
+            nLocal7 = sub_0000000140E79DE0(&tLocal9, pLocal10, sub_0000000140382210((unsigned long long)((void*)(nLocal8 + nLocal4))), nLocal7);
     }
     if (nLocal7 == 0)
         return 0;

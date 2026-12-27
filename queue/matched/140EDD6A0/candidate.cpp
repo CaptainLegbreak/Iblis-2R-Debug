@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct Object_140EDD6A0;
@@ -37,21 +40,19 @@ struct Object_140EDD6A0
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;                 // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                        // 0x170
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void sub_00000001409F4550(void*, int);   // 0x00000001409F4550
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
-int sub_0000000140ADECE0(unsigned char, short);   // 0x0000000140ADECE0
 void sub_0000000140CC97A0(D2GameStrc*, UNIT*, int, int, int);   // 0x0000000140CC97A0
 int sub_0000000140CC9800(D2GameStrc*, UNIT*, int, void*, int, int);   // 0x0000000140CC9800
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 int sub_0000000140EB2C20(unsigned char, int, ROOM*, int, int, int);   // 0x0000000140EB2C20
 bool sub_0000000140EE1E60(Object_140EE1E60*, UNIT*, int*);   // 0x0000000140EE1E60
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140EDD6A0
 void sub_0000000140EDD6A0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDD6A0* pArg3)
@@ -84,17 +85,17 @@ void sub_0000000140EDD6A0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDD6A0* pArg
         sub_0000000140CC97A0(pArg1, pArg2, 0, 0, 0);
         return;
     }
-    int nLocal7 = pArg1->dwGameFrame - pLocal5->n44;
+    int nLocal7 = pArg1->nFrame - pLocal5->n44;
     if (nLocal7 < 0)
         nLocal7 = -nLocal7;
     if (nLocal7 >= pLocal4->an90[(unsigned long long)(unsigned int)nLocal6])
     {
-        pLocal5->n44 = pArg1->dwGameFrame;
+        pLocal5->n44 = pArg1->nFrame;
         int nLocal8 = UnitGetGameY(pArg2);
         int nLocal9 = UnitGetGameX(pArg2);
         ROOM* pLocal10 = UnitGetRoom(pArg2);
-        int nLocal11 = sub_0000000140ADECE0(pArg1->nDataSet, 528);
-        unsigned char nLocal12 = pArg1->nDataSet;
+        int nLocal11 = sub_0000000140ADECE0(pArg1->gameVersion, 528);
+        unsigned char nLocal12 = pArg1->gameVersion;
         if (sub_0000000140EB2C20(nLocal12, nLocal11, pLocal10, nLocal9, nLocal8, 0))
         {
             ++pLocal5->n48;

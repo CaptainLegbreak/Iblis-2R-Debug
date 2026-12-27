@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // A monster's strike with the skill's own result flags and hit class; a player runs the ordinary attack.
+#include "D2Common/CmnAccess.h"
+
 struct D2DamageStrc;
 struct UNIT;
 struct D2GameStrc
@@ -66,11 +69,8 @@ struct D2DamageStrc
     ~D2DamageStrc();   // 0x0000000140BC19B0
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
 // iblis: differs the types here are placeholders, and the code is the same
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_0000000140E3E880(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel);   // 0x0000000140E3E880
 short sub_0000000140C1EC00(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, int nToHit, bool bArg5, int nArg6);   // 0x0000000140C1EC00
 // iblis: differs the types here are placeholders, and the code is the same

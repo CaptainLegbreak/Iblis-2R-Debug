@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct Game;
@@ -38,11 +41,8 @@ struct D2GameStrc
     int nFrame;                         // 0x170
 };
 
-int MonsterClassTestFlag(unsigned char, int, int);   // 0x000000014041E790
-int sub_000000014049F0B0(unsigned char, int, int);   // 0x000000014049F0B0
 int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
 // iblis: differs the types here are placeholders, and the code is the same
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 void sub_0000000140CC00A0(void*, void*, void*, int);   // 0x0000000140CC00A0

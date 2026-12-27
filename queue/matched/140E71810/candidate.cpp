@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -65,10 +67,6 @@ struct Object_140E71810_4
     int n24;                            // 0x24
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int StatsGetState_1409D1C80(void*, int);   // 0x00000001409D1C80
@@ -104,7 +102,7 @@ int SKILLITEM_HandleItemEffectSkill(D2GameStrc* pArg1, void* pArg2, int nArg3, i
     {
         return 0;
     }
-    Object_140E71810_3* pLocal3 = (Object_140E71810_3*)sub_00000001403A81B0(pArg1->gameVersion, nLocal2);
+    Object_140E71810_3* pLocal3 = (Object_140E71810_3*)((Record_1400C5F30*)DataTables_GetMissileTxt(pArg1->gameVersion, nLocal2));
     if (!pLocal3)
     {
         return 0;
@@ -142,7 +140,7 @@ int SKILLITEM_HandleItemEffectSkill(D2GameStrc* pArg1, void* pArg2, int nArg3, i
     tLocal10.n38 = pLocal3->nC0 + pLocal3->nC1 * nArg4 / 8;
     tLocal10.n2C = sub_00000001409F5770(pArg2);
     tLocal10.n30 = sub_00000001409F57A0(pArg2);
-    void* pLocal12 = MISSILES_CreateMissileFromParams((D2GameStrc*)pArg1, (MissileParams*)(&tLocal10));
+    void* pLocal12 = MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal10));
     if (pLocal12)
     {
         int nLocal14 = pLocal3->a5C[1] + sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal1->a190[1], nArg3, nArg4);
@@ -153,12 +151,12 @@ int SKILLITEM_HandleItemEffectSkill(D2GameStrc* pArg1, void* pArg2, int nArg3, i
     sub_0000000140E5C1A0((D2SkillsTxt*)pLocal1, (UNIT*)pArg2);
     if (pArg1->nFrame < pLocal5->n24 && StatsGetState_1409D1C80(pArg2, 12))
     {
-        EVENT_DeleteEvent((D2GameStrc*)pArg1, (UNIT*)pArg2, 1, 0);
+        EVENT_DeleteEvent(pArg1, (UNIT*)pArg2, 1, 0);
         EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 0, pArg1->nFrame + 3, 0, 0, 0);
     }
     else
     {
-        sub_0000000140E74190((D2GameStrc*)pArg1, (UNIT*)pArg2);
+        sub_0000000140E74190(pArg1, (UNIT*)pArg2);
     }
     return 1;
 }

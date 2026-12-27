@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2DynamicPathStrc;
 struct D2GameStrc;
@@ -30,8 +33,6 @@ struct Object_140EE0870_2
     unsigned char a1D4[1];
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the object is seen here through a placeholder type of this unit
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
@@ -106,7 +107,7 @@ void sub_0000000140EE0870(void* pArg1, void* pArg2, D2AiTickStrc* pArg3)
             }
         }
     }
-    if (sub_0000000140491090(pLocal8, 100) < 15)
+    if (sub_0000000140491090((D2SeedStrc*)pLocal8, 100) < 15)
     {
         if (sub_0000000140ED5350(pArg1, (UNIT*)pArg2, pLocal12, (UNIT*)pLocal4, nLocal14, pArg3, 1, 8))
         {
@@ -133,12 +134,12 @@ void sub_0000000140EE0870(void* pArg1, void* pArg2, D2AiTickStrc* pArg3)
             return;
         }
     }
-    if (sub_0000000140491090(pLocal8, 100) < 80)
+    if (sub_0000000140491090((D2SeedStrc*)pLocal8, 100) < 80)
     {
         sub_0000000140CC7D20((D2GameStrc*)pArg1, (UNIT*)pArg2, pLocal1->a1D4[0], (short)pLocal1->a1C4[0], pLocal12, 0, 0, 0);
         return;
     }
-    if (sub_0000000140491090(pLocal8, 100) < 75)
+    if (sub_0000000140491090((D2SeedStrc*)pLocal8, 100) < 75)
     {
         sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, 10);
         return;

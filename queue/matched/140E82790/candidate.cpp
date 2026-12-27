@@ -1,4 +1,6 @@
 // The timer of a light: it goes out by day and burns again at night, and one kind of it flares up at odd times.
+#include "D2Common/CmnRand.h"
+
 struct D2SeedStrc;
 struct Game;
 struct ROOM;
@@ -14,7 +16,7 @@ struct D2GameStrc
     char _unk0x000[0x106];
     unsigned char gameVersion;              // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                        // 0x170
     char _unk0x174[0x1C];
     D2ActListStrc tActs;                    // 0x190
 };
@@ -35,7 +37,6 @@ struct D2ObjectsTxt
 unsigned int UnitGetMode(const UNIT*);   // 0x00000001409F3EF0
 int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 D2SeedStrc* OBJRGN_GetObjectControlFromGame(D2GameStrc*, ROOM*);   // 0x0000000140D99D20
 // iblis: differs the records it takes are written out in this unit
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
@@ -57,11 +58,11 @@ void OBJMODE_ObjectTimer_Light(D2GameStrc* ptGame, UNIT* hObject)
         case 0:
         case 2:
         {
-            EVENT_SetEvent((Game *)ptGame, (Unit *)hObject, 8, ptGame->dwGameFrame + sub_0000000140491090(OBJRGN_GetObjectControlFromGame(ptGame, UnitGetRoom(hObject)), 250) + 25, 0, 0, 0);
+            EVENT_SetEvent((Game *)ptGame, (Unit *)hObject, 8, ptGame->nFrame + sub_0000000140491090(OBJRGN_GetObjectControlFromGame(ptGame, UnitGetRoom(hObject)), 250) + 25, 0, 0, 0);
             UNITS_ChangeAnimMode(hObject, 1);
 #line 90 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
     D2ObjectsTxt* ptObjectsTxt = sub_0000000140A82780(ptGame->gameVersion, UnitGetClassEx(hObject, __FILE__, __LINE__));
-            EVENT_SetEvent((Game *)ptGame, (Unit *)hObject, 1, 1 + ptGame->dwGameFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+            EVENT_SetEvent((Game *)ptGame, (Unit *)hObject, 1, 1 + ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
             break;
         }
         }
@@ -74,7 +75,7 @@ void OBJMODE_ObjectTimer_Light(D2GameStrc* ptGame, UNIT* hObject)
     case 0:
         if (nMode == 2 || nMode == 1)
             UNITS_ChangeAnimMode(hObject, 0);
-        EVENT_SetEvent((Game *)ptGame, (Unit *)hObject, 8, ptGame->dwGameFrame + 1000, 0, 0, 0);
+        EVENT_SetEvent((Game *)ptGame, (Unit *)hObject, 8, ptGame->nFrame + 1000, 0, 0, 0);
         return;
     case 1:
     case 2:
@@ -84,10 +85,10 @@ void OBJMODE_ObjectTimer_Light(D2GameStrc* ptGame, UNIT* hObject)
             UNITS_ChangeAnimMode(hObject, 1);
 #line 116 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
     D2ObjectsTxt* ptObjectsTxt = sub_0000000140A82780(ptGame->gameVersion, UnitGetClassEx(hObject, __FILE__, __LINE__));
-            EVENT_SetEvent((Game *)ptGame, (Unit *)hObject, 1, 1 + ptGame->dwGameFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+            EVENT_SetEvent((Game *)ptGame, (Unit *)hObject, 1, 1 + ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
         }
-        EVENT_SetEvent((Game *)ptGame, (Unit *)hObject, 8, ptGame->dwGameFrame + 1000, 0, 0, 0);
+        EVENT_SetEvent((Game *)ptGame, (Unit *)hObject, 8, ptGame->nFrame + 1000, 0, 0, 0);
         return;
     }
-    EVENT_SetEvent((Game *)ptGame, (Unit *)hObject, 8, ptGame->dwGameFrame + 600, 0, 0, 0);
+    EVENT_SetEvent((Game *)ptGame, (Unit *)hObject, 8, ptGame->nFrame + 600, 0, 0, 0);
 }

@@ -1,6 +1,9 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
+
 struct D2DynamicPathStrc;
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -43,11 +46,7 @@ struct Object_140ECA2F0
 
 extern bool g_0000000145D78350[];   // 0x0000000145D78350
 extern bool g_0000000145D7839C[];   // 0x0000000145D7839C
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_000000014041DF40(int);   // 0x000000014041DF40
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E8B60(D2DynamicPathStrc*, unsigned char);   // 0x00000001409E8B60
 // iblis: differs the types here are placeholders, and the code is the same
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
@@ -88,7 +87,7 @@ void sub_0000000140ECA2F0(D2GameStrc* pArg1, UNIT* pArg2, Object_140ECA2F0* pArg
     bLocal13 = g_0000000145D78350[(unsigned long long)bLocal13];
     bLocal13 = g_0000000145D7839C[(unsigned long long)bLocal13];
     sub_00000001409E8B60((D2DynamicPathStrc*)sub_00000001409F41F0(pArg2), bLocal13);
-    if ((sub_000000014041DF40(nLocal7 - nLocal9) < 6 || sub_000000014041DF40(nLocal8 - nLocal10) < 6) && pLocal4->an1C4[0] >= 0 && nLocal1 < pLocal4->an90[(unsigned long long)(unsigned int)nLocal6] && sub_0000000140491090(pLocal3, 100) < pLocal4->an96[(unsigned long long)(unsigned int)nLocal6])
+    if ((sub_000000014041DF40(nLocal7 - nLocal9) < 6 || sub_000000014041DF40(nLocal8 - nLocal10) < 6) && pLocal4->an1C4[0] >= 0 && nLocal1 < pLocal4->an90[(unsigned long long)(unsigned int)nLocal6] && sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < pLocal4->an96[(unsigned long long)(unsigned int)nLocal6])
     {
         sub_0000000140CC7D20(pArg1, pArg2, pLocal4->an1D4[0], pLocal4->an1C4[0], pLocal2, 0, 0, 0);
         pLocal5->n44 = pLocal4->an9C[(unsigned long long)(unsigned int)nLocal6];

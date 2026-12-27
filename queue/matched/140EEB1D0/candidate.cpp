@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -27,18 +29,20 @@ struct Object_140EEB1D0
     short an1C4[1];                         // 0x1C4
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
-int sub_00000001409D5EB0(void*);   // 0x00000001409D5EB0
+int SKILLS_GetSkillMode(void*);   // 0x00000001409D5EB0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 int sub_0000000140CC7D20(D2GameStrc*, UNIT*, unsigned char, int, void*, int, int, unsigned char);   // 0x0000000140CC7D20
 void sub_0000000140CC97A0(D2GameStrc*, UNIT*, int, int, int);   // 0x0000000140CC97A0
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
-void* sub_0000000140E8F3A0(void*, void*, void*, void*);   // 0x0000000140E8F3A0
+void* AIUTIL_SelectAiTargetWithCollisionCheck(void*, void*, void*, void*);   // 0x0000000140E8F3A0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140EF5820(void*, void*, void*, int);   // 0x0000000140EF5820
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140EEB1D0
 void sub_0000000140EEB1D0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EEB1D0_1* pArg3)
@@ -57,20 +61,20 @@ void sub_0000000140EEB1D0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EEB1D0_1* pA
         sub_0000000140CC97A0(pArg1, pArg2, 0, 0, 0);
         return;
     }
-    if (StatsGetState(pArg2, 12))
-        STATES_ToggleState(pArg2, 12, 0);
+    if (StatsGetState_1409D1C80(pArg2, 12))
+        SKILLS_GetPassiveState(pArg2, 12, 0);
     D2SeedStrc* pLocal5 = UNITS_GetSeed(pArg2);
     int nLocal6;
     int nLocal7;
-    void* pLocal8 = sub_0000000140E8F3A0(pArg1, pArg2, &nLocal7, &nLocal6);
+    void* pLocal8 = AIUTIL_SelectAiTargetWithCollisionCheck(pArg1, pArg2, &nLocal7, &nLocal6);
     if (pLocal8 && nLocal7 < nLocal3)
     {
-        if (sub_0000000140491090(pLocal5, 100) < pLocal1->an90[(unsigned long long)(unsigned int)nLocal2])
+        if (sub_0000000140491090((D2SeedStrc*)pLocal5, 100) < pLocal1->an90[(unsigned long long)(unsigned int)nLocal2])
         {
             if (!sub_0000000140EF5820(pArg1, pArg2, pArg3, 1))
             {
                 EVENT_DeleteEvent(pArg1, pArg2, 2, 0);
-                sub_0000000140CC7D20(pArg1, pArg2, sub_00000001409D5EB0(hSkill), nLocal4, pLocal8, 0, 0, 0);
+                sub_0000000140CC7D20(pArg1, pArg2, SKILLS_GetSkillMode(hSkill), nLocal4, pLocal8, 0, 0, 0);
             }
             return;
         }

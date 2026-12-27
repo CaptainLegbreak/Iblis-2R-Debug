@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "intrin.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct MissileParams;
@@ -60,8 +62,6 @@ struct Object_140E88FF0_3
     unsigned char n08;                  // 0x08
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* D2RoomSearchStrc(void*);   // 0x000000014048CC30
 void sub_000000014048CD00(void*);   // 0x000000014048CD00
 void* begin(void*);   // 0x000000014048D3C0
@@ -69,7 +69,6 @@ void* end(void*);   // 0x000000014048D490
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void sub_0000000140912830(UNIT*, int, int, unsigned short);   // 0x0000000140912830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_0000000140AE6180(unsigned char, Object_140AE6180*);   // 0x0000000140AE6180

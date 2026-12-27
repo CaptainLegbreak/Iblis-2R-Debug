@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -41,8 +44,6 @@ struct Object_140ED8180
     unsigned char n38;                      // 0x38
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 void* sub_0000000140CC5540(UNIT*);   // 0x0000000140CC5540
@@ -103,7 +104,7 @@ void sub_0000000140ED8180(Object_140C9ED20* pArg1, UNIT* pArg2, Object_140ED8180
         D2GAME_AICORE_WalkToOwner(pArg1, pArg2, pLocal3, 6, 0);
         return;
     }
-    if ((nLocal2 != 0 || nLocal1 < 6) && sub_0000000140491090(pLocal4, 100) < pLocal5->an96[(unsigned long long)(unsigned int)nLocal7])
+    if ((nLocal2 != 0 || nLocal1 < 6) && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->an96[(unsigned long long)(unsigned int)nLocal7])
         pLocal6->n44 = 2;
     void* pLocal11;
     UNIT* pLocal12 = (UNIT*)AIUTIL_SelectAiTargetWithCollisionCheck(pArg1, pArg2, &pLocal11, nullptr);
@@ -111,7 +112,7 @@ void sub_0000000140ED8180(Object_140C9ED20* pArg1, UNIT* pArg2, Object_140ED8180
     {
     case 0:
         ++pLocal6->n48;
-        if (pLocal6->n48 > sub_0000000140491090(pLocal4, 3) + 3)
+        if (pLocal6->n48 > sub_0000000140491090((D2SeedStrc*)pLocal4, 3) + 3)
         {
             pLocal6->n44 = 1;
             pLocal6->n48 = 0;
@@ -134,7 +135,7 @@ void sub_0000000140ED8180(Object_140C9ED20* pArg1, UNIT* pArg2, Object_140ED8180
     case 2:
         if (nLocal1 > 12)
         {
-            if (sub_0000000140491090(pLocal4, 100) < 20 && sub_0000000140CC84A0(pArg1, pArg2, pLocal3, 4, 1))
+            if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < 20 && sub_0000000140CC84A0(pArg1, pArg2, pLocal3, 4, 1))
                 break;
         }
         else

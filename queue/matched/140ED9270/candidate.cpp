@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -34,10 +37,9 @@ struct Object_140ED9270
 struct D2GameStrc
 {
     char _unk0x00[0x170];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                        // 0x170
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int sub_0000000140CC8380(D2GameStrc*, UNIT*, UNIT*, unsigned short);   // 0x0000000140CC8380
 void sub_0000000140CC9740(D2GameStrc*, UNIT*, int, UNIT*);   // 0x0000000140CC9740
@@ -52,7 +54,7 @@ void sub_0000000140ED9270(D2GameStrc* pArg1, UNIT* pArg2, Object_140ED9270* pArg
     Object_140ED9270_1* pLocal4 = pArg3->p28;
     Object_140ED9270_2* pLocal5 = pArg3->p00;
     unsigned char nLocal6 = pArg3->n38;
-    if (pLocal5->n44 != 0 && pArg1->dwGameFrame > pLocal5->n44)
+    if (pLocal5->n44 != 0 && pArg1->nFrame > pLocal5->n44)
     {
         sub_0000000140CC9740(pArg1, pArg2, 0, pLocal2);
         return;
@@ -64,11 +66,11 @@ void sub_0000000140ED9270(D2GameStrc* pArg1, UNIT* pArg2, Object_140ED9270* pArg
     }
     if (nLocal1 != 0)
     {
-        pLocal5->n44 = pLocal4->anA8[(unsigned long long)(unsigned int)nLocal6] + pArg1->dwGameFrame;
+        pLocal5->n44 = pLocal4->anA8[(unsigned long long)(unsigned int)nLocal6] + pArg1->nFrame;
         sub_0000000140CC9980(pArg1, pArg2, pLocal4->an96[(unsigned long long)(unsigned int)nLocal6]);
         return;
     }
-    if (sub_0000000140491090(pLocal3, 100) < pLocal4->an9C[(unsigned long long)(unsigned int)nLocal6])
+    if (sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < pLocal4->an9C[(unsigned long long)(unsigned int)nLocal6])
     {
         sub_0000000140CC8380(pArg1, pArg2, pLocal2, 0);
         return;

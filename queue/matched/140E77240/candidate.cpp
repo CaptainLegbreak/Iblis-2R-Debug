@@ -1,6 +1,8 @@
 // Sets what a monster's attack does for the mode it starts: damage, attack rating and the elements of its class.
 #include "D2Assert.h"
 #include <cstring>
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct Local;
@@ -71,14 +73,10 @@ struct D2MonStatsTxt
     unsigned char anElementChance[3][3];    // 0x156
 };
 
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-void* sub_0000000140C1DDE0(UNIT*);   // 0x0000000140C1DDE0
 void sub_0000000140BF2BC0(UNIT* hMonster, int nMode, D2ExtraDamageStrc* ptExtra);   // 0x0000000140BF2BC0
 // iblis: differs the records it takes are written out in this unit
 void* sub_0000000140912C50(void*, int);   // 0x0000000140912C50
 void sub_0000000140915380(unsigned char, D2StatListStrc*);   // 0x0000000140915380
-// iblis: differs the types here are placeholders, and the code is the same
-unsigned char UnitGetGameVersion(const UNIT*);   // 0x00000001409F3830
 D2GameStrc* SUNIT_GetGameFromUnit(UNIT*);   // 0x0000000140C9CF50
 GameCreateInfo sub_0000000140C99B60(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140C99B60
 // iblis: differs the assert names this record gameCreateInfo; its type is written out in this unit
@@ -87,9 +85,7 @@ int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_0000000140E77F60(unsigned char nDifficulty, int nPlayers);   // 0x0000000140E77F60
 int DATATBLS_CalculateMonsterStatsByLevel(unsigned char, int, int, int, int, int, void*, int);   // 0x0000000140A8D820
 // iblis: differs the types here are placeholders, and the code is the same
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 
 // 0x0000000140E77240

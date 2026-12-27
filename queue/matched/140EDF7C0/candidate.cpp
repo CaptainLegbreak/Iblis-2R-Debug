@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2AiControlStrc;
 struct D2GameStrc;
@@ -9,11 +12,12 @@ struct D2AiControlStrc
     int n44;                                // 0x44
 };
 
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
-D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 UNIT* SUNIT_GetServerUnit(D2GameStrc*, int, int);   // 0x0000000140C99C80
+// iblis: differs the types here are placeholders, and the code is the same
 D2GameStrc* SUNIT_GetGameFromUnit(UNIT*);   // 0x0000000140C9CF50
 int sub_0000000140CC37F0(void*, void*);   // 0x0000000140CC37F0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140EDF7C0
 void sub_0000000140EDF7C0(UNIT* pArg1, UNIT* pArg2)
@@ -26,7 +30,7 @@ void sub_0000000140EDF7C0(UNIT* pArg1, UNIT* pArg2)
         UNIT* pLocal4 = SUNIT_GetServerUnit(pLocal3, 1, nLocal2);
         if (pLocal4 && sub_0000000140CC37F0(pArg1, pArg2) > sub_0000000140CC37F0(pArg1, pLocal4))
             return;
-        pLocal1->n44 = UNITS_GetUnitId(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp", 885);
+        pLocal1->n44 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp", 885);
         return;
     }
     pLocal1->n44 = -1;

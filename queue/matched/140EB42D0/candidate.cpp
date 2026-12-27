@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -67,10 +71,6 @@ struct Object_140EB42D0_5
     unsigned char a1D4[1];
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
 // iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
@@ -154,7 +154,7 @@ void sub_0000000140EB42D0(D2GameStrc* pArg1, void* pArg2, Object_140EB42D0_1* pA
         D2SkillsTxt* pLocal8 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, (short)pLocal7->a1C4[7]);
         if (pLocal8 && pLocal8->nA0 >= 0 && !StatsGetState_1409D1C80((UNIT*)pArg2, pLocal8->nA0))
         {
-            sub_0000000140CC7D20((D2GameStrc*)pArg1, (UNIT*)pArg2, pLocal7->a1D4[7], (short)pLocal7->a1C4[7], 0, 0, 0, 0);
+            sub_0000000140CC7D20(pArg1, (UNIT*)pArg2, pLocal7->a1D4[7], (short)pLocal7->a1C4[7], 0, 0, 0, 0);
             return;
         }
     }
@@ -178,13 +178,13 @@ void sub_0000000140EB42D0(D2GameStrc* pArg1, void* pArg2, Object_140EB42D0_1* pA
             int nLocal14 = UnitGetGameX((UNIT*)pLocal3);
             int nLocal15 = (short)pLocal12->a1C4[4];
             unsigned char nLocal16 = pLocal12->a1D4[4];
-            sub_0000000140CC7D20((D2GameStrc*)pArg1, (UNIT*)pArg2, nLocal16, nLocal15, 0, nLocal14, nLocal13, 0);
+            sub_0000000140CC7D20(pArg1, (UNIT*)pArg2, nLocal16, nLocal15, 0, nLocal14, nLocal13, 0);
             return;
         }
         else
         {
             AIBAAL_MainSkillHandler(pArg1, pArg2, pLocal10, pLocal3, nLocal11, pLocal9);
-            sub_0000000140CC98F0((D2GameStrc*)pArg1, pArg2, 25);
+            sub_0000000140CC98F0(pArg1, pArg2, 25);
         }
     }
 }

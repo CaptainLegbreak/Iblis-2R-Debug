@@ -1,6 +1,8 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
+#include "D2Common/CmnAccess.h"
+
 typedef int (*Fn_140EE3180)(void*, void*);
 typedef void (*Fn_140EE3180_1)(void*, void*);
 struct D2GameStrc;
@@ -15,16 +17,15 @@ struct Object_140EE3180
     int n20;                                // 0x20
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140CC51D0(void*, void*, int, int);   // 0x0000000140CC51D0
 void sub_0000000140CC97A0(D2GameStrc*, UNIT*, int, int, int);   // 0x0000000140CC97A0
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 void ACT5Q3_OnDrehyaRescued(D2GameStrc*, UNIT*);   // 0x0000000140E0B630
 int sub_0000000140E0B6A0(void*, void*);   // 0x0000000140E0B6A0
 void sub_0000000140F0FDC0(void*, void*);   // 0x0000000140F0FDC0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140F0FFD0(void*, void*);   // 0x0000000140F0FFD0
 
 // 0x0000000140EE3180

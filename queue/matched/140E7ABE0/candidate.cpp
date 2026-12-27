@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "Fog/NarrowCast.h"
 
 struct D2SeedStrc;
 struct Object_140B1B7D0;
@@ -51,7 +54,6 @@ struct Object_140E7ABE0_6
     int n00;                            // 0x00
 };
 
-int sub_0000000140382210(void*);   // 0x0000000140382210
 void* sub_000000014068A280(void*);   // 0x000000014068A280
 void* sub_000000014095E160(unsigned char);   // 0x000000014095E160
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
@@ -119,7 +121,7 @@ int ITEMS_RollMagicAffixesOld(void* pArg1, int nArg2, int nArg3, int nArg4, int 
             {
                 continue;
             }
-            nLocal6 = sub_0000000140E79DE0(&tLocal12, pLocal11, sub_0000000140382210((void*)(nLocal10 + (long long)pLocal5)), nLocal6);
+            nLocal6 = sub_0000000140E79DE0(&tLocal12, pLocal11, sub_0000000140382210((unsigned long long)((void*)(nLocal10 + (long long)pLocal5))), nLocal6);
         }
         if (nLocal6 <= 0)
         {
@@ -134,7 +136,7 @@ int ITEMS_RollMagicAffixesOld(void* pArg1, int nArg2, int nArg3, int nArg4, int 
         nLocal1 = pLocal14->n00;
         if (nArg6 > 0)
         {
-            nArg6 += sub_0000000140382210(pLocal5);
+            nArg6 += sub_0000000140382210((unsigned long long)pLocal5);
         }
         if (nArg6 > 0)
         {

@@ -1,6 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -65,19 +66,15 @@ struct Object_140E8F560_6
     unsigned int n00;                   // 0x00
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_000000014090BDD0(Object_14090BDD0*);   // 0x000000014090BDD0
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 int sub_000000014090D6E0(ROOM*, int, int);   // 0x000000014090D6E0
 int sub_00000001409136A0(UNIT*);   // 0x00000001409136A0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 unsigned char UnitGetAct(UNIT*);   // 0x00000001409F3F50
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_00000001409FDE50(UNIT*, UNIT*, int, int*);   // 0x00000001409FDE50
 int sub_00000001409FDFC0(UNIT*, UNIT*, int);   // 0x00000001409FDFC0
-void* sub_0000000140C1DDE0(UNIT*);   // 0x0000000140C1DDE0
 void* sub_0000000140E80040(Object_140E80040*);   // 0x0000000140E80040
 void* sub_0000000140E8E9D0(void*, void*, void*, void*, int);   // 0x0000000140E8E9D0
 int sub_0000000140E904D0(UNIT*, int, int);   // 0x0000000140E904D0
@@ -87,7 +84,6 @@ void sub_0000000140E905A0(D2AiControlStrc*, unsigned short, int);   // 0x0000000
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140E908D0(void*, UNIT*, void**, int*, void*, int);   // 0x0000000140E908D0
 int sub_0000000140E90B70(Object_140C9ED20*, UNIT*, int, int, UNIT**, int*);   // 0x0000000140E90B70
-void* sub_0000000140E94340(UNIT*);   // 0x0000000140E94340
 
 // 0x0000000140E8F560
 void* sub_0000000140E8F560(void* pArg1, void* pArg2, void* pArg3, Object_140E8F560_6* pArg4, Object_140E8F560_5* pArg5, unsigned char nArg6)

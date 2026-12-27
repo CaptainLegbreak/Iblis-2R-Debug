@@ -1,5 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct Object_140EDCA10;
@@ -12,16 +15,13 @@ struct Object_140EDCA10
     int n4C;                                // 0x4C
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
-void* sub_0000000140CC44A0(void*);   // 0x0000000140CC44A0
+void* AIGENERAL_GetMinionOwner(void*);   // 0x0000000140CC44A0
 
 // 0x0000000140EDCA10
 void sub_0000000140EDCA10(void* pArg1, UNIT* pArg2, Object_140EDCA10** pArg3)
 {
-    UNIT* pLocal1 = (UNIT*)sub_0000000140CC44A0(pArg2);
+    UNIT* pLocal1 = (UNIT*)AIGENERAL_GetMinionOwner(pArg2);
     if (!pLocal1)
     {
 #line 3806 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp"
@@ -36,5 +36,5 @@ void sub_0000000140EDCA10(void* pArg1, UNIT* pArg2, Object_140EDCA10** pArg3)
     pLocal6->n44 = nLocal4 - nLocal2;
     pLocal6->n48 = nLocal5 - nLocal3;
     if (pLocal1 == pArg2)
-        pLocal6->n4C = sub_0000000140491090(UNITS_GetSeed(pArg2), 100);
+        pLocal6->n4C = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 100);
 }

@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // An assert whose text uses names this unit does not have: the text is given beside the condition.
 #define D2_ASSERT_TEXT(expr, text) \
@@ -43,7 +45,6 @@ struct D2ItemsTxt
 };
 
 int sub_000000014041DF40(int);   // 0x000000014041DF40
-void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
 void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
@@ -63,9 +64,7 @@ int sub_0000000140916490(void*);   // 0x0000000140916490
 void sub_00000001409164B0(void*, int);   // 0x00000001409164B0
 D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_0000000140AE77B0(unsigned char, void*, void*, int);   // 0x0000000140AE77B0
 // iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140BE7D00(void*);   // 0x0000000140BE7D00
@@ -110,7 +109,7 @@ bool sub_0000000140E69B70(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3)
             D2_ASSERT_TEXT(nLocal10 > 0, "ii > 0");
             break;
         }
-        Object_140E69B70* pLocal12 = (Object_140E69B70*)DataTablesGetItemStatCost(pArg1->gameVersion, nLocal11);
+        Object_140E69B70* pLocal12 = (Object_140E69B70*)((void*)DataTablesGetItemStatCost(pArg1->gameVersion, nLocal11));
         if (!pLocal12)
             continue;
         int nLocal13 = sub_0000000140AE77B0(pArg1->gameVersion, pArg2, pArg3, pLocal3->anA4[nLocal10]);

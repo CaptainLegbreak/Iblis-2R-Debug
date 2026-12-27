@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_140E8D8F0;
 struct Object_140E8D8F0_1;
@@ -27,7 +30,6 @@ struct D2RegionMonsterStrc
     short n00;                          // 0x00
 };
 
-int sub_000000014049F0B0(unsigned char, int, int);   // 0x000000014049F0B0
 
 // 0x0000000140E8D8F0
 int sub_0000000140E8D8F0(Object_140E8D8F0_3* pArg1, D2RegionMonsterStrc* pArg2)

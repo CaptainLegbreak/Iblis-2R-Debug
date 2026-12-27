@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct D2SkillStrc;
@@ -16,7 +18,6 @@ struct D2GameStrc
     unsigned char gameVersion;          // 0x106
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void sub_00000001409F45B0(void*, int);   // 0x00000001409F45B0
 void UNITS_SetSequenceSpeed(UNIT*, int);   // 0x00000001409F5560
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
@@ -43,7 +44,7 @@ int sub_0000000140E5C5E0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     if (!pLocal3)
         return 0;
     UNITS_SetSequenceSpeed(pArg2, 0);
-    int nLocal4 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal1->a190[0], nArg3, nArg4);
+    int nLocal4 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal1->a190[0], nArg3, nArg4);
     if (nLocal4 > 0)
     {
         int nLocal5 = 0;

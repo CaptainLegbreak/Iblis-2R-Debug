@@ -1,6 +1,8 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
+#include "D2Common/CmnAccess.h"
+
 typedef void (*Fn_140EABFB0)(void*);
 struct D2GameStrc;
 struct D2QuestDataStrc;
@@ -57,29 +59,34 @@ struct D2QuestDataStrc
 };
 
 extern unsigned char g_0000000145D74E33;   // 0x0000000145D74E33
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_00000001409A5180(void*, int, int);   // 0x00000001409A5180
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409A5220(void*, int, int);   // 0x00000001409A5220
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409A52B0(void*, int, int);   // 0x00000001409A52B0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* sub_0000000140BC9360(void*, void*);   // 0x0000000140BC9360
+// iblis: differs the types here are placeholders, and the code is the same
 int D2GAME_CreatePortalObject(D2GameStrc*, UNIT*, ROOM*, int, int, int, UNIT**, int, int, int);   // 0x0000000140BF0390
 UNIT* SUNIT_IterateUnitsOfType(D2GameStrc*, int, void*, int(*)(D2GameStrc*,UNIT*,void*));   // 0x0000000140C9B880
+// iblis: differs the types here are placeholders, and the code is the same
 D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc*, int);   // 0x0000000140D9F660
-void sub_0000000140D9FA30(void*, void*, int, sub_0000000140DA52F0_Arg);   // 0x0000000140D9FA30
+void QUESTS_DeleteItem(void*, void*, int, sub_0000000140DA52F0_Arg);   // 0x0000000140D9FA30
 // iblis: differs the caller makes a copy of the object: it is passed by value
 void QUESTS_UnitIterate(D2QuestDataStrc*, int, UNIT*, int(*)(D2GameStrc*,UNIT*,void*), bool);   // 0x0000000140DA0340
 void QUESTS_StateDebug(D2QuestDataStrc*, int, char const*, int);   // 0x0000000140DA06A0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140DA0740(void*, int, int);   // 0x0000000140DA0740
-void sub_0000000140DA07C0(void*, int);   // 0x0000000140DA07C0
-void sub_0000000140DA0FE0(void*, void*);   // 0x0000000140DA0FE0
-void sub_0000000140DA11D0(void*, void*, void*);   // 0x0000000140DA11D0
+void QUESTS_AddPlayerGUID(void*, int);   // 0x0000000140DA07C0
+// iblis: differs the types here are placeholders, and the code is the same
+void QUESTS_UpdatePlayerFlags(void*, void*);   // 0x0000000140DA0FE0
+// iblis: differs the types here are placeholders, and the code is the same
+void QUESTS_NPCActivateSpeeches(void*, void*, void*);   // 0x0000000140DA11D0
 int sub_0000000140EAB6B0(void*, void*, void*);   // 0x0000000140EAB6B0
 void* sub_0000000140EAB890(D2QuestDataStrc*, Object_140EAB890*);   // 0x0000000140EAB890
 int sub_0000000140EABAD0(D2GameStrc*, UNIT*, void*);   // 0x0000000140EABAD0
-int sub_0000000140EABD10(void*, void*, void*);   // 0x0000000140EABD10
+int ACT2Q6_UnitIterate_SetPrimaryGoalDoneForPartyMembers(void*, void*, void*);   // 0x0000000140EABD10
 int sub_0000000140EABDA0(void*, void*, void*);   // 0x0000000140EABDA0
 
 // 0x0000000140EABFB0
@@ -104,7 +111,7 @@ void sub_0000000140EABFB0(D2QuestDataStrc* pArg1, Object_140EABFB0* pArg2)
             {
                 QUESTS_StateDebug(pLocal1, 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q6.cpp", 508);
                 SUNIT_IterateUnitsOfType(pArg2->p00, 0, pArg2->p10, (int(*)(D2GameStrc*,UNIT*,void*))sub_0000000140EABAD0);
-                SUNIT_IterateUnitsOfType(pArg2->p00, 0, pArg2->p10, (int(*)(D2GameStrc*,UNIT*,void*))sub_0000000140EABD10);
+                SUNIT_IterateUnitsOfType(pArg2->p00, 0, pArg2->p10, (int(*)(D2GameStrc*,UNIT*,void*))ACT2Q6_UnitIterate_SetPrimaryGoalDoneForPartyMembers);
                 SUNIT_IterateUnitsOfType(pArg2->p00, 0, pArg2->p10, (int(*)(D2GameStrc*,UNIT*,void*))sub_0000000140EABDA0);
                 pLocal5->n0F = 1;
                 pLocal5->n09 = 1;
@@ -118,7 +125,7 @@ void sub_0000000140EABFB0(D2QuestDataStrc* pArg1, Object_140EABFB0* pArg2)
     {
         if (nLocal4 == 430)
         {
-            sub_0000000140DA11D0(pArg2->p00, pArg2->p18, pArg2->p10);
+            QUESTS_NPCActivateSpeeches(pArg2->p00, pArg2->p18, pArg2->p10);
             QUESTS_StateDebug(pLocal1, 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q6.cpp", 527);
             D2QuestDataStrc* pLocal11 = QUESTS_GetQuestData(pLocal1->pGame, 10);
             pLocal5->n08 = 1;
@@ -134,7 +141,7 @@ void sub_0000000140EABFB0(D2QuestDataStrc* pArg1, Object_140EABFB0* pArg2)
             pLocal1->ap270[2] = (void*)sub_0000000140EAB890;
             sub_00000001409A5220(pLocal2, 14, 4);
             sub_00000001409A52B0(pLocal2, 14, 3);
-            sub_0000000140DA11D0(pArg2->p00, pArg2->p18, pArg2->p10);
+            QUESTS_NPCActivateSpeeches(pArg2->p00, pArg2->p18, pArg2->p10);
         }
         return;
     }
@@ -144,10 +151,10 @@ void sub_0000000140EABFB0(D2QuestDataStrc* pArg1, Object_140EABFB0* pArg2)
         {
             if (sub_00000001409A5180(pLocal2, 10, 0))
             {
-                sub_0000000140D9FA30(pArg2->p00, pArg2->p18, 0x20747368, sub_0000000140DA52F0_Arg(g_0000000145D74E33));
-                sub_0000000140D9FA30(pArg2->p00, pArg2->p18, 0x20706976, sub_0000000140DA52F0_Arg(g_0000000145D74E33));
-                sub_0000000140D9FA30(pArg2->p00, pArg2->p18, 0x2066736D, sub_0000000140DA52F0_Arg(g_0000000145D74E33));
-                sub_0000000140D9FA30(pArg2->p00, pArg2->p18, 0x20317274, sub_0000000140DA52F0_Arg(g_0000000145D74E33));
+                QUESTS_DeleteItem(pArg2->p00, pArg2->p18, 0x20747368, sub_0000000140DA52F0_Arg(g_0000000145D74E33));
+                QUESTS_DeleteItem(pArg2->p00, pArg2->p18, 0x20706976, sub_0000000140DA52F0_Arg(g_0000000145D74E33));
+                QUESTS_DeleteItem(pArg2->p00, pArg2->p18, 0x2066736D, sub_0000000140DA52F0_Arg(g_0000000145D74E33));
+                QUESTS_DeleteItem(pArg2->p00, pArg2->p18, 0x20317274, sub_0000000140DA52F0_Arg(g_0000000145D74E33));
             }
             if (sub_00000001409A5180(pLocal2, 14, 13))
             {
@@ -157,11 +164,11 @@ void sub_0000000140EABFB0(D2QuestDataStrc* pArg1, Object_140EABFB0* pArg2)
                 QUESTS_UnitIterate(pLocal1, 13, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))sub_0000000140EAB6B0, true);
             }
             sub_00000001409A5220(pLocal2, 14, 0);
-            sub_0000000140DA0FE0(pLocal1->pGame, pArg2->p18);
+            QUESTS_UpdatePlayerFlags(pLocal1->pGame, pArg2->p18);
             sub_00000001409A52B0(pLocal2, 14, 4);
             int nLocal12 = UnitGetIdEx(pArg2->p18, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q6.cpp", 582);
             void* pLocal13 = &pLocal1->n1E8;
-            sub_0000000140DA07C0(pLocal13, nLocal12);
+            QUESTS_AddPlayerGUID(pLocal13, nLocal12);
         }
         return;
     }

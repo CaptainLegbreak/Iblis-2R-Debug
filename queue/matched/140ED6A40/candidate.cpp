@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -73,13 +77,6 @@ struct D2MissilesTxt
 };
 
 extern char g_0000000145D78FC8[];   // 0x0000000145D78FC8
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
-// iblis: differs the types here are placeholders, and the code is the same
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 void* DATATBLS_GetDifficultyLevelsTxtRecord(unsigned char, int);   // 0x0000000140924E60
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int sub_0000000140AE7410(unsigned char, void*, void*, int, int, int);   // 0x0000000140AE7410
@@ -109,16 +106,16 @@ void sub_0000000140ED6A40(D2GameStrc* pArg1, void* pArg2, Object_140ED6A40* pArg
     {
         if (nLocal2)
         {
-            if (sub_0000000140491090(pLocal4, 100) < (short)pLocal5->a90[nLocal7])
+            if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < (short)pLocal5->a90[nLocal7])
             {
                 pLocal6->n44 = 1;
-                sub_0000000140CC9740((D2GameStrc*)pArg1, (UNIT*)pArg2, 4, (UNIT*)pLocal3);
+                sub_0000000140CC9740(pArg1, (UNIT*)pArg2, 4, (UNIT*)pLocal3);
                 return;
             }
             sub_0000000140CC88D0(pArg1, (UNIT*)pArg2, (UNIT*)pLocal3, 6, 1);
             return;
         }
-        if ((short)pLocal5->a1C4[1] >= 0 && pArg1->nFrame > pLocal6->n48 && sub_0000000140491090(pLocal4, 100) < (short)pLocal5->a96[nLocal7])
+        if ((short)pLocal5->a1C4[1] >= 0 && pArg1->nFrame > pLocal6->n48 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < (short)pLocal5->a96[nLocal7])
         {
             Object_140ED6A40_4 tLocal8;
             tLocal8.p00 = 0;
@@ -129,35 +126,35 @@ void sub_0000000140ED6A40(D2GameStrc* pArg1, void* pArg2, Object_140ED6A40* pArg
             if (pLocal9)
             {
                 pLocal6->n48 = (short)pLocal5->a9C[nLocal7] + pArg1->nFrame;
-                sub_0000000140CC7D20((D2GameStrc*)pArg1, (UNIT*)pArg2, pLocal5->a1D4[1], (short)pLocal5->a1C4[1], pLocal9, 0, 0, 0);
+                sub_0000000140CC7D20(pArg1, (UNIT*)pArg2, pLocal5->a1D4[1], (short)pLocal5->a1C4[1], pLocal9, 0, 0, 0);
                 return;
             }
         }
-        if ((short)pLocal5->a1C4[0] >= 0 && pArg1->nFrame > pLocal6->n48 && nLocal1 < (short)pLocal5->aBA[nLocal7] && sub_0000000140491090(pLocal4, 100) < (short)pLocal5->aA2[nLocal7])
+        if ((short)pLocal5->a1C4[0] >= 0 && pArg1->nFrame > pLocal6->n48 && nLocal1 < (short)pLocal5->aBA[nLocal7] && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < (short)pLocal5->aA2[nLocal7])
         {
-            int nLocal10 = (int)(long long)sub_0000000140490FC0(pLocal4, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp", 259);
+            int nLocal10 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)pLocal4, 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp"), 259));
             int nLocal11 = UnitGetGameX((UNIT*)pLocal3) + ((int*)((void**)g_0000000145D78FC8 + nLocal10))[0];
             int nLocal12 = UnitGetGameY((UNIT*)pLocal3) + ((int*)((void**)g_0000000145D78FC8 + nLocal10))[1];
-            sub_0000000140CC7D20((D2GameStrc*)pArg1, (UNIT*)pArg2, pLocal5->a1D4[0], (short)pLocal5->a1C4[0], pLocal3, nLocal11, nLocal12, 0);
+            sub_0000000140CC7D20(pArg1, (UNIT*)pArg2, pLocal5->a1D4[0], (short)pLocal5->a1C4[0], pLocal3, nLocal11, nLocal12, 0);
             pLocal6->n48 = pArg1->nFrame + 100;
             return;
         }
         if ((short)pLocal5->aA8[nLocal7] > 0 && pLocal5->n74 > 0)
         {
-            D2MissilesTxt* pLocal13 = (D2MissilesTxt*)sub_00000001403A81B0(pArg1->gameVersion, pLocal5->n74);
+            D2MissilesTxt* pLocal13 = (D2MissilesTxt*)((Record_1400C5F30*)DataTables_GetMissileTxt(pArg1->gameVersion, pLocal5->n74));
             if (pLocal13)
             {
                 Object_140ED6A40_5* pLocal14 = (Object_140ED6A40_5*)DATATBLS_GetDifficultyLevelsTxtRecord(pArg1->gameVersion, nLocal7);
                 int nLocal15 = (pLocal14 ? pLocal14->n0C : 0) + 1;
                 int nLocal16 = sub_0000000140AE7410(pArg1->gameVersion, 0, pArg2, pLocal13->dwRangeCalc, pLocal5->n74, nLocal15);
-                if (nLocal1 < nLocal16 - 2 && sub_0000000140491090(pLocal4, 100) < (short)pLocal5->aA8[nLocal7])
+                if (nLocal1 < nLocal16 - 2 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < (short)pLocal5->aA8[nLocal7])
                 {
-                    sub_0000000140CC9740((D2GameStrc*)pArg1, (UNIT*)pArg2, 8, (UNIT*)pLocal3);
+                    sub_0000000140CC9740(pArg1, (UNIT*)pArg2, 8, (UNIT*)pLocal3);
                     return;
                 }
             }
         }
-        if (sub_0000000140491090(pLocal4, 100) < 80)
+        if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < 80)
         {
             if (nLocal1 > (short)pLocal5->aBA[nLocal7])
             {
@@ -174,40 +171,40 @@ void sub_0000000140ED6A40(D2GameStrc* pArg1, void* pArg2, Object_140ED6A40* pArg
     pLocal6->n44 = 1;
     if (nLocal2)
     {
-        if (sub_0000000140491090(pLocal4, 100) < (short)pLocal5->aB4[nLocal7])
+        if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < (short)pLocal5->aB4[nLocal7])
         {
-            sub_0000000140CC9740((D2GameStrc*)pArg1, (UNIT*)pArg2, 8, (UNIT*)pLocal3);
+            sub_0000000140CC9740(pArg1, (UNIT*)pArg2, 8, (UNIT*)pLocal3);
             return;
         }
-        if (sub_0000000140491090(pLocal4, 100) < (short)pLocal5->aAE[nLocal7])
+        if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < (short)pLocal5->aAE[nLocal7])
         {
             sub_0000000140CC88D0(pArg1, (UNIT*)pArg2, (UNIT*)pLocal3, 6, 1);
             pLocal6->n44 = 0;
             return;
         }
-        if (sub_0000000140491090(pLocal4, 100) < 90)
+        if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < 90)
         {
-            sub_0000000140CC9740((D2GameStrc*)pArg1, (UNIT*)pArg2, 4, (UNIT*)pLocal3);
+            sub_0000000140CC9740(pArg1, (UNIT*)pArg2, 4, (UNIT*)pLocal3);
             return;
         }
-        sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, 10);
+        sub_0000000140CC9980(pArg1, (UNIT*)pArg2, 10);
         return;
     }
-    if (nLocal1 < 6 && sub_0000000140491090(pLocal4, 100) < (short)pLocal5->aB4[nLocal7])
+    if (nLocal1 < 6 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < (short)pLocal5->aB4[nLocal7])
     {
-        sub_0000000140CC9740((D2GameStrc*)pArg1, (UNIT*)pArg2, 8, (UNIT*)pLocal3);
+        sub_0000000140CC9740(pArg1, (UNIT*)pArg2, 8, (UNIT*)pLocal3);
         return;
     }
-    if (sub_0000000140491090(pLocal4, 100) < (short)pLocal5->aAE[nLocal7])
+    if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < (short)pLocal5->aAE[nLocal7])
     {
         pLocal6->n44 = 0;
-        sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, 10);
+        sub_0000000140CC9980(pArg1, (UNIT*)pArg2, 10);
         return;
     }
-    if (sub_0000000140491090(pLocal4, 100) < 70)
+    if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < 70)
     {
-        sub_0000000140CC8380((D2GameStrc*)pArg1, (UNIT*)pArg2, (UNIT*)pLocal3, 7);
+        sub_0000000140CC8380(pArg1, (UNIT*)pArg2, (UNIT*)pLocal3, 7);
         return;
     }
-    sub_0000000140CC8570((D2GameStrc*)pArg1, (UNIT*)pArg2, 12);
+    sub_0000000140CC8570(pArg1, (UNIT*)pArg2, 12);
 }

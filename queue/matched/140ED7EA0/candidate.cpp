@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -36,7 +39,6 @@ struct Object_140ED7EA0_2
     char _unk0x1C[0x54];
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int sub_0000000140CC0680(void*, UNIT*, UNIT*, Object_140CC0680*);   // 0x0000000140CC0680
 int sub_0000000140CC8380(D2GameStrc*, UNIT*, UNIT*, unsigned short);   // 0x0000000140CC8380
@@ -46,6 +48,7 @@ void sub_0000000140CC9740(D2GameStrc*, UNIT*, int, UNIT*);   // 0x0000000140CC97
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 void* sub_0000000140E8E9D0(void*, void*, void*, void*, int);   // 0x0000000140E8E9D0
 void* AIUTIL_SelectAiTargetWithCollisionCheck(void*, void*, void*, void*);   // 0x0000000140E8F3A0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140ED7EA0
 void sub_0000000140ED7EA0(void* pArg1, void* pArg2, Object_140ED7EA0* pArg3)
@@ -56,19 +59,19 @@ void sub_0000000140ED7EA0(void* pArg1, void* pArg2, Object_140ED7EA0* pArg3)
     Object_140ED7EA0_1* pLocal4 = (Object_140ED7EA0_1*)pArg3->p28;
     unsigned char nLocal5 = pArg3->n38;
     void* pLocal6 = AIUTIL_SelectAiTargetWithCollisionCheck(pArg1, pArg2, &nLocal1, 0);
-    if (nLocal1 < 8 && sub_0000000140491090(pLocal3, 100) < (short)pLocal4->aA2[nLocal5])
+    if (nLocal1 < 8 && sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < (short)pLocal4->aA2[nLocal5])
     {
         sub_0000000140CC88D0(pArg1, (UNIT*)pArg2, (UNIT*)pLocal2, 16, 1);
         return;
     }
-    if (nLocal1 > (short)pLocal4->aAE[nLocal5] - 6 && sub_0000000140491090(pLocal3, 100) < (short)pLocal4->a90[nLocal5])
+    if (nLocal1 > (short)pLocal4->aAE[nLocal5] - 6 && sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < (short)pLocal4->a90[nLocal5])
     {
         sub_0000000140CC8830(pArg1, pArg2, (UNIT*)pLocal2, 4, 0);
         return;
     }
     if (pLocal6 && nLocal1 < (short)pLocal4->aAE[nLocal5])
     {
-        if (sub_0000000140491090(pLocal3, 100) < (short)pLocal4->a96[nLocal5])
+        if (sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < (short)pLocal4->a96[nLocal5])
         {
             sub_0000000140CC9740((D2GameStrc*)pArg1, (UNIT*)pArg2, 4, (UNIT*)pLocal6);
             return;

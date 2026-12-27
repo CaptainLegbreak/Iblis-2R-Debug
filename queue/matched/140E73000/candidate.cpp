@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Creates the monster the used skill remembers at the spot it remembers, as the unit's, with the skill's overlay.
+#include "D2Common/CmnAccess.h"
+
 struct ROOM;
 struct UNIT;
 struct D2GameStrc
@@ -23,16 +26,18 @@ struct D2SkillStrc
     int n30;                                // 0x30
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* sub_0000000140CA3EF0(void*, void*, int, int, int, int, int, unsigned short);   // 0x0000000140CA3EF0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409F45B0(void*, int);   // 0x00000001409F45B0
 void sub_00000001409F4550(void*, int);   // 0x00000001409F4550
 void sub_00000001409FBB80(void*, void*);   // 0x00000001409FBB80
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumOverlays(unsigned char);   // 0x0000000140506D40
-void sub_00000001409FFC40(void*, unsigned int, int);   // 0x00000001409FFC40
+void UNITS_SetOverlay(void*, unsigned int, int);   // 0x00000001409FFC40
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E73000
 int sub_0000000140E73000(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel)
@@ -60,6 +65,6 @@ int sub_0000000140E73000(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     sub_00000001409F4550(hMonster, 1);
     sub_00000001409FBB80(hMonster, hUnit);
     if (ptSkillsTxt->nCltOverlay >= 0 && ptSkillsTxt->nCltOverlay < DataTablesGetNumOverlays(ptGame->gameVersion))
-        sub_00000001409FFC40(hMonster, ptSkillsTxt->nCltOverlay, 0);
+        UNITS_SetOverlay(hMonster, ptSkillsTxt->nCltOverlay, 0);
     return 1;
 }

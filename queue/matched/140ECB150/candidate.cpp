@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -50,14 +54,10 @@ struct Object_140ECB150_4
     char _unk0x38[0x38];
 };
 
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int sub_00000001409136A0(UNIT*);   // 0x00000001409136A0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 unsigned char sub_00000001409F8CE0(UNIT*);   // 0x00000001409F8CE0
 int sub_0000000140A8D450(unsigned char, int, int*, int*);   // 0x0000000140A8D450
-int sub_0000000140ADEB60(unsigned char, int, int);   // 0x0000000140ADEB60
-int sub_0000000140ADECE0(unsigned char, short);   // 0x0000000140ADECE0
 int sub_0000000140CC8380(D2GameStrc*, UNIT*, UNIT*, unsigned short);   // 0x0000000140CC8380
 int sub_0000000140CC84A0(void*, void*, void*, unsigned char, int);   // 0x0000000140CC84A0
 void sub_0000000140CC9740(D2GameStrc*, UNIT*, int, UNIT*);   // 0x0000000140CC9740
@@ -111,15 +111,15 @@ void sub_0000000140ECB150(D2GameStrc* pArg1, void* pArg2, Object_140ECB150* pArg
     {
         if (sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < (short)pLocal4->aA2[(unsigned int)nLocal6])
         {
-            sub_0000000140CC9740((D2GameStrc*)pArg1, (UNIT*)pArg2, 4, (UNIT*)pLocal2);
+            sub_0000000140CC9740(pArg1, (UNIT*)pArg2, 4, (UNIT*)pLocal2);
             return;
         }
-        sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, (short)pLocal4->aB4[(unsigned int)nLocal6]);
+        sub_0000000140CC9980(pArg1, (UNIT*)pArg2, (short)pLocal4->aB4[(unsigned int)nLocal6]);
         return;
     }
     if (pLocal5->n44 >= (short)pLocal4->a90[(unsigned int)nLocal6] || sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < (short)pLocal4->aA8[(unsigned int)nLocal6])
     {
-        sub_0000000140CC8380((D2GameStrc*)pArg1, (UNIT*)pArg2, (UNIT*)pLocal2, 7);
+        sub_0000000140CC8380(pArg1, (UNIT*)pArg2, (UNIT*)pLocal2, 7);
         return;
     }
     if (sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < (short)pLocal4->aAE[(unsigned int)nLocal6])
@@ -127,5 +127,5 @@ void sub_0000000140ECB150(D2GameStrc* pArg1, void* pArg2, Object_140ECB150* pArg
         sub_0000000140CC84A0(pArg1, pArg2, pLocal2, 4, 0);
         return;
     }
-    sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, 15);
+    sub_0000000140CC9980(pArg1, (UNIT*)pArg2, 15);
 }

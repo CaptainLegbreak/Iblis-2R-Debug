@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct Game;
@@ -35,24 +37,24 @@ struct Object_14057F5D0
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;                 // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                        // 0x170
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void DUNGEON_ToggleHasPortalFlag(ROOM*, int);   // 0x000000014090DBA0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void UNITS_ChangeAnimMode(UNIT*, int);   // 0x00000001409F82D0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140A82780(unsigned char, int);   // 0x0000000140A82780
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140AE5EE0(ROOM*, int, int);   // 0x0000000140AE5EE0
 void sub_0000000140AF1B20(void*, int);   // 0x0000000140AF1B20
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
-UNIT* sub_0000000140DDB8E0(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
+UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 
 // 0x0000000140EB32D0
 void sub_0000000140EB32D0(D2GameStrc* pArg1, UNIT* pArg2)
@@ -71,7 +73,7 @@ void sub_0000000140EB32D0(D2GameStrc* pArg1, UNIT* pArg2)
     tLocal1.n30 = UnitGetGameY(hStairs);
     tLocal1.n40 = 1;
     tLocal1.n68 = -1;
-    UNIT* pLocal2 = sub_0000000140DDB8E0(pArg1, (MissileParams*)(&tLocal1));
+    UNIT* pLocal2 = MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal1));
     if (pLocal2)
     {
         sub_0000000140AF1B20(pLocal2, UnitGetIdEx(hStairs, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\QuestsFX.cpp", 160));
@@ -82,7 +84,7 @@ void sub_0000000140EB32D0(D2GameStrc* pArg1, UNIT* pArg2)
     if (!UnitGetMode((UNIT const*)hStairs))
     {
         UNITS_ChangeAnimMode(hStairs, 1);
-        Object_140EB32D0* pLocal4 = (Object_140EB32D0*)sub_0000000140A82780(pArg1->nDataSet, 386);
-        EVENT_SetEvent((Game*)pArg1, (Unit*)hStairs, 1, (pLocal4->an98[1] >> 8) + pArg1->dwGameFrame, 0, 0, 0);
+        Object_140EB32D0* pLocal4 = (Object_140EB32D0*)sub_0000000140A82780(pArg1->gameVersion, 386);
+        EVENT_SetEvent((Game*)pArg1, (Unit*)hStairs, 1, (pLocal4->an98[1] >> 8) + pArg1->nFrame, 0, 0, 0);
     }
 }

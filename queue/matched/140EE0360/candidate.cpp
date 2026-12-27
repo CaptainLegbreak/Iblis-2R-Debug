@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -30,7 +33,6 @@ struct Object_140EE0360_2
     short n6A;                          // 0x6A
 };
 
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0

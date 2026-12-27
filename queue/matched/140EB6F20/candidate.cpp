@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct D2UnitStrc;
@@ -56,14 +60,9 @@ struct Object_140EB6F20_6
 };
 
 extern char g_0000000145D776B3[];   // 0x0000000145D776B3
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-void* sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
-// iblis: differs the caller takes 8 bytes
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void STATLIST_SetUnitStat(void*, int, int, unsigned short);   // 0x0000000140912620
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void sub_00000001409F4550(void*, int);   // 0x00000001409F4550
 void sub_00000001409F45B0(void*, int);   // 0x00000001409F45B0
@@ -74,7 +73,6 @@ void sub_00000001409FBB80(D2UnitStrc*, UNIT*);   // 0x00000001409FBB80
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 void MONSTERS_GetMinionSpawnInfo(void*, void*, void*, void*, void*, int, void*);   // 0x0000000140ADC300
 // iblis: differs the types here are placeholders, and the code is the same
-int sub_0000000140ADECE0(unsigned char, short);   // 0x0000000140ADECE0
 void* sub_0000000140C99B60(void*, void*, void*);   // 0x0000000140C99B60
 // iblis: differs structs passed by value are written the way the compiler passes them
 UNIT* SUNIT_GetOwner(void*, void*);   // 0x0000000140C99D50
@@ -126,8 +124,8 @@ bool AIBAAL_SummonClone(D2GameStrc* pArg1, void* pArg2, Object_140EB6F20_6* pArg
     int nLocal17 = pLocal16 ? UnitGetGameX((UNIT*)pLocal16) : UnitGetGameX((UNIT*)pArg2);
     int nLocal18 = pLocal16 ? UnitGetGameY((UNIT*)pLocal16) : UnitGetGameY((UNIT*)pArg2);
     void* pLocal19 = UNITS_GetSeed((UNIT*)pArg2);
-    nLocal14 = nLocal17 + (int)(long long)sub_0000000140491090((D2SeedStrc*)pLocal19, 24) - 12;
-    nLocal15 = nLocal18 + (int)(long long)sub_0000000140491090((D2SeedStrc*)pLocal19, 24) - 12;
+    nLocal14 = nLocal17 + (int)(long long)((void*)sub_0000000140491090((D2SeedStrc*)pLocal19, 24)) - 12;
+    nLocal15 = nLocal18 + (int)(long long)((void*)sub_0000000140491090((D2SeedStrc*)pLocal19, 24)) - 12;
     int nLocal20 = nLocal15;
     int nLocal21 = nLocal14;
     void* pLocal22 = UnitGetRoom((UNIT*)pArg2);
@@ -143,7 +141,7 @@ bool AIBAAL_SummonClone(D2GameStrc* pArg1, void* pArg2, Object_140EB6F20_6* pArg
         {
             sub_00000001409F45B0(pLocal27, 1);
             sub_00000001409F4550(pLocal27, 1);
-            sub_0000000140CC98F0((D2GameStrc*)pArg1, pLocal27, 15);
+            sub_0000000140CC98F0(pArg1, pLocal27, 15);
             int nLocal28 = UnitGetType((UNIT*)pArg2);
             int nLocal29 = UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiBaal.cpp", 0x45E);
             void* pLocal30 = pArg2;

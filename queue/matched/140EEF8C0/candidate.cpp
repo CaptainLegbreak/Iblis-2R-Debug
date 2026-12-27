@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -59,9 +63,6 @@ struct D2SkillsTxt
     int a190[1];                        // 0x190
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409A26A0(UNIT*, UNIT*);   // 0x00000001409A26A0
 void* sub_00000001409D4A50(void*, int, int);   // 0x00000001409D4A50
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
@@ -80,9 +81,6 @@ bool sub_0000000140E8EE20(void*, void*, void*);   // 0x0000000140E8EE20
 int sub_0000000140E8FF90(UNIT*, UNIT*);   // 0x0000000140E8FF90
 int sub_0000000140ED56E0(void*, void*, void*, int, int, int, unsigned char);   // 0x0000000140ED56E0
 int sub_0000000140EF6A70(void*, void*, void*, unsigned char, int);   // 0x0000000140EF6A70
-void sub_0000000140EFE480(UNIT*);   // 0x0000000140EFE480
-int sub_0000000140EFE590(UNIT*);   // 0x0000000140EFE590
-int sub_0000000140EFE690(UNIT*);   // 0x0000000140EFE690
 
 // 0x0000000140EEF8C0
 void sub_0000000140EEF8C0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EEF8C0_1* pArg3)
@@ -114,7 +112,7 @@ void sub_0000000140EEF8C0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EEF8C0_1* pA
                 int nLocal8 = SkillsGetLevel(pArg2, pLocal7, 1, 0);
                 int nLocal9 = pLocal6->a190[2];
                 unsigned char nLocal10 = pArg1->gameVersion;
-                pLocal1->n44 = sub_0000000140AE7590(nLocal10, (UNIT*)pArg2, nLocal9, nLocal5, nLocal8);
+                pLocal1->n44 = sub_0000000140AE7590(nLocal10, pArg2, nLocal9, nLocal5, nLocal8);
             }
         }
     }
@@ -159,7 +157,7 @@ void sub_0000000140EEF8C0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EEF8C0_1* pA
     int nLocal20 = (pLocal4->an90[(unsigned long long)(unsigned int)nLocal2] + pLocal4->an96[(unsigned long long)(unsigned int)nLocal2]) / 2;
     int nLocal21 = 0;
     int nLocal22 = pLocal1->n48 < pArg1->nFrame ? 1 : 0;
-    if (pLocal13 && nLocal22 != 0 && sub_0000000140491090(UNITS_GetSeed(pArg2), 100) < pLocal4->anA2[(unsigned long long)(unsigned int)nLocal2] && nLocal15 < pLocal4->anA8[(unsigned long long)(unsigned int)nLocal2])
+    if (pLocal13 && nLocal22 != 0 && sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 100) < pLocal4->anA2[(unsigned long long)(unsigned int)nLocal2] && nLocal15 < pLocal4->anA8[(unsigned long long)(unsigned int)nLocal2])
     {
         if (nLocal14 != 0)
         {

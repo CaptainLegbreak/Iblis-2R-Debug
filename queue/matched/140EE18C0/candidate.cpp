@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2DynamicPathStrc;
 struct D2GameStrc;
@@ -30,8 +33,6 @@ struct Object_140EE18C0
     Object_140EE18C0_3* p30;                // 0x30
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 unsigned long long StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 // iblis: differs eight bytes of the result are used here
 void sub_00000001409E9DD0(D2DynamicPathStrc*, bool);   // 0x00000001409E9DD0
@@ -74,7 +75,7 @@ void sub_0000000140EE18C0(D2GameStrc* pArg1, UNIT* pArg2, unsigned short nArg3, 
     }
     int nLocal7 = pLocal6->nId;
     int nLocal8 = 0;
-    if (sub_0000000140491090(pArg6, 100) < nLocal4)
+    if (sub_0000000140491090((D2SeedStrc*)pArg6, 100) < nLocal4)
     {
         nLocal8 = 1;
         pLocal2->n44 = 0;
@@ -83,7 +84,7 @@ void sub_0000000140EE18C0(D2GameStrc* pArg1, UNIT* pArg2, unsigned short nArg3, 
         pLocal2->n44 += 10;
     if (*pArg8 != 2)
     {
-        if (nLocal5 < 4 && sub_0000000140491090(pArg6, 100) < 50)
+        if (nLocal5 < 4 && sub_0000000140491090((D2SeedStrc*)pArg6, 100) < 50)
         {
             if (D2GAME_AICORE_WalkToOwner(pArg1, pArg2, pArg4, 4, 0))
                 return;

@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct Object_140E67040;
@@ -21,12 +25,8 @@ struct Object_140E67040
     unsigned short n04;                     // 0x04
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
-void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
 int sub_0000000140912590(void*, int, unsigned short);   // 0x0000000140912590
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 
 // 0x0000000140E67040
@@ -45,7 +45,7 @@ int sub_0000000140E67040(Object_140E67040_1* pArg1, int nArg2, UNIT* pArg3, UNIT
     {
         int nLocal4 = UnitGetClassEx(pArg4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp", 0x515);
         unsigned char nLocal5 = pArg1->n106;
-        Object_140E67040_2* pLocal6 = (Object_140E67040_2*)sub_00000001403A83B0(nLocal5, nLocal4);
+        Object_140E67040_2* pLocal6 = (Object_140E67040_2*)((void*)sub_00000001403A83B0(nLocal5, nLocal4));
         if (pLocal6)
         {
             if (pLocal6->an04[1] & gdwBitMasks[3])
@@ -54,7 +54,7 @@ int sub_0000000140E67040(Object_140E67040_1* pArg1, int nArg2, UNIT* pArg3, UNIT
                 nLocal3 = 128;
         }
     }
-    int nLocal7 = (int)sub_0000000140490FC0(UNITS_GetSeed(pArg3), 128, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp", 0x523);
+    int nLocal7 = (int)((void*)sub_0000000140490FC0((D2SeedStrc*)(UNITS_GetSeed(pArg3)), 128, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp"), 0x523));
     if (nLocal7 >= nLocal3)
         return 0;
     pLocal1->n04 |= 8;

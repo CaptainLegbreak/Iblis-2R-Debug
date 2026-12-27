@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -46,9 +49,9 @@ struct Object_140EC1BD0
     unsigned char n38;                      // 0x38
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int sub_00000001409F8B50(void*);   // 0x00000001409F8B50
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140CC7D20(D2GameStrc*, UNIT*, unsigned char, int, void*, int, int, unsigned char);   // 0x0000000140CC7D20
 int sub_0000000140CC8380(D2GameStrc*, UNIT*, UNIT*, unsigned short);   // 0x0000000140CC8380
 int sub_0000000140CC84A0(void*, void*, void*, unsigned char, int);   // 0x0000000140CC84A0
@@ -56,7 +59,8 @@ int sub_0000000140CC88D0(void*, UNIT*, UNIT*, unsigned char, int);   // 0x000000
 void sub_0000000140CC9740(D2GameStrc*, UNIT*, int, UNIT*);   // 0x0000000140CC9740
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 void sub_0000000140CC9B00(UNIT*, int, int, unsigned char);   // 0x0000000140CC9B00
-void* sub_0000000140E8F3A0(void*, void*, void*, void*);   // 0x0000000140E8F3A0
+void* AIUTIL_SelectAiTargetWithCollisionCheck(void*, void*, void*, void*);   // 0x0000000140E8F3A0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140E90660(void*);   // 0x0000000140E90660
 
 // 0x0000000140EC1BD0
@@ -75,7 +79,7 @@ void sub_0000000140EC1BD0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC1BD0* pArg
     if (pLocal6->n4C > 0)
         --pLocal6->n4C;
     int nLocal11;
-    void* pLocal12 = sub_0000000140E8F3A0(pArg1, pArg2, &nLocal11, nullptr);
+    void* pLocal12 = AIUTIL_SelectAiTargetWithCollisionCheck(pArg1, pArg2, &nLocal11, nullptr);
     int nLocal13 = sub_0000000140E90660(pArg2);
     if (nLocal13 != 0)
     {
@@ -85,9 +89,9 @@ void sub_0000000140EC1BD0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC1BD0* pArg
             pLocal6->n48 = nLocal1;
         if (nLocal2 != 0)
         {
-            if (sub_0000000140491090(pLocal4, 100) > 30 || nLocal8 == 0)
+            if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) > 30 || nLocal8 == 0)
                 sub_0000000140CC9740(pArg1, pArg2, 4, pLocal3);
-            else if (sub_0000000140491090(pLocal4, 100) < 50)
+            else if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < 50)
                 sub_0000000140CC7D20(pArg1, pArg2, pLocal5->an1D4[0], pLocal5->an1C4[0], pLocal3, 0, 0, 0);
             else
                 sub_0000000140CC7D20(pArg1, pArg2, pLocal5->an1D4[3], pLocal5->an1C4[3], pLocal3, 0, 0, 0);
@@ -113,15 +117,15 @@ void sub_0000000140EC1BD0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC1BD0* pArg
             if (sub_0000000140CC88D0(pArg1, pArg2, pLocal3, 8, 1))
                 return;
         }
-        if (nLocal1 < pLocal5->an9C[(unsigned long long)(unsigned int)nLocal7] && sub_0000000140491090(pLocal4, 100) < pLocal5->an96[(unsigned long long)(unsigned int)nLocal7])
+        if (nLocal1 < pLocal5->an9C[(unsigned long long)(unsigned int)nLocal7] && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->an96[(unsigned long long)(unsigned int)nLocal7])
         {
-            if (nLocal9 != 0 && pLocal6->n4C <= 0 && sub_0000000140491090(pLocal4, 100) < pLocal5->anA2[(unsigned long long)(unsigned int)nLocal7])
+            if (nLocal9 != 0 && pLocal6->n4C <= 0 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->anA2[(unsigned long long)(unsigned int)nLocal7])
             {
                 sub_0000000140CC7D20(pArg1, pArg2, pLocal5->an1D4[1], pLocal5->an1C4[1], pLocal3, 0, 0, 0);
                 pLocal6->n4C = 11;
                 return;
             }
-            if (nLocal10 != 0 && pLocal6->n4C <= 0 && sub_0000000140491090(pLocal4, 100) < pLocal5->anA2[(unsigned long long)(unsigned int)nLocal7])
+            if (nLocal10 != 0 && pLocal6->n4C <= 0 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->anA2[(unsigned long long)(unsigned int)nLocal7])
             {
                 sub_0000000140CC7D20(pArg1, pArg2, pLocal5->an1D4[2], pLocal5->an1C4[2], pLocal3, 0, 0, 0);
                 pLocal6->n4C = 11;
@@ -129,7 +133,7 @@ void sub_0000000140EC1BD0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC1BD0* pArg
             }
             if (nLocal8 != 0 && pLocal12 && nLocal11 <= 20)
             {
-                if (sub_0000000140491090(pLocal4, 100) < 50)
+                if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < 50)
                 {
                     sub_0000000140CC7D20(pArg1, pArg2, pLocal5->an1D4[0], pLocal5->an1C4[0], pLocal12, 0, 0, 0);
                     return;
@@ -155,23 +159,23 @@ void sub_0000000140EC1BD0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC1BD0* pArg
     if (nLocal2 != 0)
     {
         pLocal6->n44 = 1;
-        if (sub_0000000140491090(pLocal4, 100) < pLocal5->an90[(unsigned long long)(unsigned int)nLocal7])
+        if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->an90[(unsigned long long)(unsigned int)nLocal7])
         {
-            if (nLocal8 == 0 || !pLocal12 || sub_0000000140491090(pLocal4, 100) > 30)
+            if (nLocal8 == 0 || !pLocal12 || sub_0000000140491090((D2SeedStrc*)pLocal4, 100) > 30)
             {
                 sub_0000000140CC9740(pArg1, pArg2, 4, pLocal3);
                 return;
             }
             else if (nLocal8 != 0 && pLocal12 && nLocal11 <= 20)
             {
-                if (sub_0000000140491090(pLocal4, 100) < 50)
+                if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < 50)
                     sub_0000000140CC7D20(pArg1, pArg2, pLocal5->an1D4[0], pLocal5->an1C4[0], pLocal12, 0, 0, 0);
                 else
                     sub_0000000140CC7D20(pArg1, pArg2, pLocal5->an1D4[3], pLocal5->an1C4[3], pLocal12, 0, 0, 0);
                 return;
             }
         }
-        if (sub_0000000140491090(pLocal4, 100) < 33)
+        if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < 33)
         {
             sub_0000000140CC84A0(pArg1, pArg2, pLocal3, 4, 0);
             return;
@@ -182,15 +186,15 @@ void sub_0000000140EC1BD0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC1BD0* pArg
     if (nLocal1 < pLocal5->an9C[(unsigned long long)(unsigned int)nLocal7])
     {
         pLocal6->n44 = 1;
-        if (sub_0000000140491090(pLocal4, 100) < pLocal5->an96[(unsigned long long)(unsigned int)nLocal7])
+        if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->an96[(unsigned long long)(unsigned int)nLocal7])
         {
-            if (nLocal9 != 0 && pLocal6->n4C <= 0 && sub_0000000140491090(pLocal4, 100) < pLocal5->anA2[(unsigned long long)(unsigned int)nLocal7])
+            if (nLocal9 != 0 && pLocal6->n4C <= 0 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->anA2[(unsigned long long)(unsigned int)nLocal7])
             {
                 sub_0000000140CC7D20(pArg1, pArg2, pLocal5->an1D4[1], pLocal5->an1C4[1], pLocal3, 0, 0, 0);
                 pLocal6->n4C = 11;
                 return;
             }
-            if (nLocal10 != 0 && pLocal6->n4C <= 0 && sub_0000000140491090(pLocal4, 100) < pLocal5->anA2[(unsigned long long)(unsigned int)nLocal7])
+            if (nLocal10 != 0 && pLocal6->n4C <= 0 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->anA2[(unsigned long long)(unsigned int)nLocal7])
             {
                 sub_0000000140CC7D20(pArg1, pArg2, pLocal5->an1D4[2], pLocal5->an1C4[2], pLocal3, 0, 0, 0);
                 pLocal6->n4C = 11;
@@ -198,9 +202,9 @@ void sub_0000000140EC1BD0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC1BD0* pArg
             }
             if (nLocal8 != 0 && pLocal12 && nLocal11 <= 20)
             {
-                if (sub_0000000140491090(pLocal4, 100) < 75)
+                if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < 75)
                 {
-                    if (sub_0000000140491090(pLocal4, 100) < 50)
+                    if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < 50)
                         sub_0000000140CC7D20(pArg1, pArg2, pLocal5->an1D4[0], pLocal5->an1C4[0], pLocal12, 0, 0, 0);
                     else
                         sub_0000000140CC7D20(pArg1, pArg2, pLocal5->an1D4[3], pLocal5->an1C4[3], pLocal12, 0, 0, 0);
@@ -217,12 +221,12 @@ void sub_0000000140EC1BD0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC1BD0* pArg
             sub_0000000140CC8380(pArg1, pArg2, pLocal3, 7);
             return;
         }
-        if (nLocal1 < 9 && sub_0000000140491090(pLocal4, 100) < 50)
+        if (nLocal1 < 9 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < 50)
         {
             sub_0000000140CC88D0(pArg1, pArg2, pLocal3, 8, 0);
             return;
         }
-        if (sub_0000000140491090(pLocal4, 100) < 50)
+        if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < 50)
         {
             sub_0000000140CC84A0(pArg1, pArg2, pLocal3, 4, 0);
             return;

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -40,18 +43,19 @@ struct Object_140ED9410
     unsigned char n38;                      // 0x38
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 void* sub_0000000140912C50(void*, int);   // 0x0000000140912C50
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
 int sub_0000000140916110(UNIT*);   // 0x0000000140916110
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int sub_00000001409F8B50(void*);   // 0x00000001409F8B50
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140CC7D20(D2GameStrc*, UNIT*, unsigned char, int, void*, int, int, unsigned char);   // 0x0000000140CC7D20
 int sub_0000000140CC8380(D2GameStrc*, UNIT*, UNIT*, unsigned short);   // 0x0000000140CC8380
 void sub_0000000140CC9740(D2GameStrc*, UNIT*, int, UNIT*);   // 0x0000000140CC9740
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
-void* sub_0000000140E8F3A0(void*, void*, void*, void*);   // 0x0000000140E8F3A0
+void* AIUTIL_SelectAiTargetWithCollisionCheck(void*, void*, void*, void*);   // 0x0000000140E8F3A0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140ED9410
 void sub_0000000140ED9410(D2GameStrc* pArg1, UNIT* pArg2, Object_140ED9410* pArg3)
@@ -63,7 +67,7 @@ void sub_0000000140ED9410(D2GameStrc* pArg1, UNIT* pArg2, Object_140ED9410* pArg
     Object_140ED9410_1* pLocal5 = pArg3->p28;
     int nLocal6 = sub_0000000140912C50(pLocal3, 32) ? 1 : 0;
     unsigned char nLocal7 = pArg3->n38;
-    if (nLocal6 == 0 && nLocal1 < pLocal5->anA2[(unsigned long long)(unsigned int)nLocal7] && sub_0000000140491090(pLocal4, 100) < pLocal5->an9C[(unsigned long long)(unsigned int)nLocal7])
+    if (nLocal6 == 0 && nLocal1 < pLocal5->anA2[(unsigned long long)(unsigned int)nLocal7] && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->an9C[(unsigned long long)(unsigned int)nLocal7])
     {
         if (pLocal5->an1C4[0] > 0 && sub_00000001409F8B50(pLocal3) >= pLocal5->anB4[(unsigned long long)(unsigned int)nLocal7])
         {
@@ -88,7 +92,7 @@ void sub_0000000140ED9410(D2GameStrc* pArg1, UNIT* pArg2, Object_140ED9410* pArg
     }
     if (nLocal2 != 0)
     {
-        if (sub_0000000140491090(pLocal4, 100) < pLocal5->an90[(unsigned long long)(unsigned int)nLocal7])
+        if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->an90[(unsigned long long)(unsigned int)nLocal7])
         {
             sub_0000000140CC9740(pArg1, pArg2, 4, pLocal3);
             return;
@@ -98,14 +102,14 @@ void sub_0000000140ED9410(D2GameStrc* pArg1, UNIT* pArg2, Object_140ED9410* pArg
     }
     if (pLocal5->an1C4[4] > 0 && pLocal5->anBA[(unsigned long long)(unsigned int)nLocal7] > 0)
     {
-        void* pLocal8 = sub_0000000140E8F3A0(pArg1, pArg2, &nLocal1, nullptr);
-        if (pLocal8 && sub_0000000140491090(pLocal4, 100) < pLocal5->anBA[(unsigned long long)(unsigned int)nLocal7])
+        void* pLocal8 = AIUTIL_SelectAiTargetWithCollisionCheck(pArg1, pArg2, &nLocal1, nullptr);
+        if (pLocal8 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->anBA[(unsigned long long)(unsigned int)nLocal7])
         {
             sub_0000000140CC7D20(pArg1, pArg2, pLocal5->an1D4[4], pLocal5->an1C4[4], pLocal8, 0, 0, 0);
             return;
         }
     }
-    if (sub_0000000140491090(pLocal4, 100) < pLocal5->an96[(unsigned long long)(unsigned int)nLocal7])
+    if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->an96[(unsigned long long)(unsigned int)nLocal7])
     {
         sub_0000000140CC8380(pArg1, pArg2, pLocal3, 0);
         return;

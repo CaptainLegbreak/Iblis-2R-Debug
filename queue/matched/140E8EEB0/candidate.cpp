@@ -1,4 +1,6 @@
 // Moves a follower to a free place by its leader.
+#include "D2Common/CmnAccess.h"
+
 struct ROOM;
 struct UNIT;
 // iblis: std:c++17
@@ -17,14 +19,8 @@ struct D2ItemCellStrc
 
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* DUNGEON_GetRoomCoordListAtSubtile(ROOM*, int, int);   // 0x000000014090D750
-// iblis: differs the records it takes are written out in this unit
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_0000000140D8C3A0(D2GameStrc*, ROOM*, void*, int, int*, int*, int);   // 0x0000000140D8C3A0
-// iblis: differs the records it takes are written out in this unit
-int sub_0000000140ADECE0(unsigned char, unsigned short);   // 0x0000000140ADECE0
-// iblis: differs the records it takes are written out in this unit
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 int PlayerTrackMovement_ValidateMove(D2GameStrc*, UNIT*, ROOM*, int, int, int, int);   // 0x0000000140C9DF60
 D2ItemCellStrc sub_00000001409F7610(UNIT*);   // 0x00000001409F7610
@@ -44,7 +40,7 @@ int AIUTIL_TeleportToUnit(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hMinion)
     int nX;
     int nY;
 #line 1817 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiUtil.cpp"
-    if (sub_0000000140D8C3A0(ptGame, hRoom, pCoordList, sub_0000000140ADECE0(ptGame->gameVersion, (unsigned short)UnitGetClassEx(hMinion, __FILE__, __LINE__)), &nX, &nY, 0))
+    if (sub_0000000140D8C3A0(ptGame, hRoom, pCoordList, sub_0000000140ADECE0(ptGame->gameVersion, (short)((unsigned short)UnitGetClassEx(hMinion, __FILE__, __LINE__))), &nX, &nY, 0))
     {
         hRoom = COLLISION_GetRoomBySubTileCoordinates(hRoom, nX, nY);
         if (hRoom)

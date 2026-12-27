@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -42,21 +46,24 @@ struct Object_140C9ED20
     unsigned char n106;                     // 0x106
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-int DUNGEON_GetLevelIdFromRoom(ROOM*);   // 0x000000014090C630
+int RoomGetLevelID(ROOM*);   // 0x000000014090C630
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409A5180(void*, int, int);   // 0x00000001409A5180
+// iblis: differs the types here are placeholders, and the code is the same
 bool DrlgGetActNum(unsigned char, int);   // 0x00000001409A5C40
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_00000001409F8B50(void*);   // 0x00000001409F8B50
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned short COLLISION_CheckMask(ROOM*, int, int, int);   // 0x0000000140A35560
 bool sub_0000000140ADC090(void*);   // 0x0000000140ADC090
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140BC9360(void*, void*);   // 0x0000000140BC9360
+// iblis: differs the types here are placeholders, and the code is the same
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 void sub_0000000140CC4520(void*, void*, void*);   // 0x0000000140CC4520
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140CC8380(D2GameStrc*, UNIT*, UNIT*, unsigned short);   // 0x0000000140CC8380
 int sub_0000000140CC84A0(void*, void*, void*, unsigned char, int);   // 0x0000000140CC84A0
 int sub_0000000140CC8570(D2GameStrc*, UNIT*, unsigned char);   // 0x0000000140CC8570
@@ -67,6 +74,7 @@ void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 void sub_0000000140CC9B00(UNIT*, int, int, unsigned char);   // 0x0000000140CC9B00
 int sub_0000000140E90660(void*);   // 0x0000000140E90660
 int sub_0000000140ED5240(void*);   // 0x0000000140ED5240
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140EC5B40
 void sub_0000000140EC5B40(Object_140C9ED20* pArg1, UNIT* pArg2, Object_140EC5B40* pArg3)
@@ -93,7 +101,7 @@ void sub_0000000140EC5B40(Object_140C9ED20* pArg1, UNIT* pArg2, Object_140EC5B40
         int nLocal12;
         unsigned char nLocal13;
         unsigned char nLocal14;
-        if (pLocal9 && !UnitGetType(pLocal9) && (nLocal13 = (nLocal12 = DUNGEON_GetLevelIdFromRoom(UnitGetRoom(pArg2)), (nLocal14 = pArg1->n106, DrlgGetActNum(nLocal14, nLocal12)))) == 2 && sub_00000001409A5180(sub_0000000140BC9360(pArg1, pLocal9), 21, 0))
+        if (pLocal9 && !UnitGetType(pLocal9) && (nLocal13 = (nLocal12 = RoomGetLevelID(UnitGetRoom(pArg2)), (nLocal14 = pArg1->n106, DrlgGetActNum(nLocal14, nLocal12)))) == 2 && sub_00000001409A5180(sub_0000000140BC9360(pArg1, pLocal9), 21, 0))
         {
             sub_0000000140CC9B00(pArg2, 0, nLocal7, 0);
             if (sub_0000000140CC8E60(pArg1, pArg2, pLocal2, 8, 1))
@@ -128,24 +136,24 @@ void sub_0000000140EC5B40(Object_140C9ED20* pArg1, UNIT* pArg2, Object_140EC5B40
         --pLocal5->n48;
     if (nLocal1 != 0)
     {
-        if (pLocal5->n44 == 0 || sub_0000000140491090(pLocal3, 100) < pLocal4->an90[(unsigned long long)(unsigned int)nLocal6])
+        if (pLocal5->n44 == 0 || sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < pLocal4->an90[(unsigned long long)(unsigned int)nLocal6])
         {
             pLocal5->n44 = 1;
-            if (sub_0000000140491090(pLocal3, 100) < pLocal4->an96[(unsigned long long)(unsigned int)nLocal6])
+            if (sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < pLocal4->an96[(unsigned long long)(unsigned int)nLocal6])
                 sub_0000000140CC9740((D2GameStrc*)pArg1, pArg2, 5, pLocal2);
             else
                 sub_0000000140CC9740((D2GameStrc*)pArg1, pArg2, 4, pLocal2);
             return;
         }
         pLocal5->n44 = 0;
-        if (sub_0000000140491090(pLocal3, 100) < 80)
+        if (sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < 80)
             sub_0000000140CC9980((D2GameStrc*)pArg1, pArg2, 10);
         else
             sub_0000000140CC84A0(pArg1, pArg2, pLocal2, 4, 0);
         return;
     }
     pLocal5->n44 = 0;
-    if (sub_0000000140491090(pLocal3, 100) < pLocal4->anA2[(unsigned long long)(unsigned int)nLocal6])
+    if (sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < pLocal4->anA2[(unsigned long long)(unsigned int)nLocal6])
     {
         sub_0000000140CC9B00(pArg2, 0, nLocal7, 0);
         sub_0000000140CC8CD0((D2GameStrc*)pArg1, pArg2, pLocal2);

@@ -1,5 +1,6 @@
 // An imp leaves the tower it stood on; a weak one dies.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2AiControlStrc;
 struct D2UnitStrc;
@@ -13,18 +14,17 @@ struct D2GameStrc
     int dwGameFrame;                        // 0x170
 };
 
-short sub_00000001403A8E10(unsigned char, unsigned int);   // 0x00000001403A8E10
-int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 void sub_00000001409FBB80(D2UnitStrc*, UNIT*);   // 0x00000001409FBB80
 int sub_00000001409F8B50(void*);   // 0x00000001409F8B50
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C1F650(D2GameStrc*, UNIT*, UNIT*, int);   // 0x0000000140C1F650
 void UNITS_SetUnitFlag04(UNIT*, int);   // 0x00000001409F4780
 void sub_00000001409F47E0(UNIT*, int);   // 0x00000001409F47E0
 void sub_00000001409F4720(UNIT*, int);   // 0x00000001409F4720
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 void sub_0000000140CC00A0(void*, void*, void*, int);   // 0x0000000140CC00A0
-D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E743D0
 void sub_0000000140E743D0(D2GameStrc* ptGame, UNIT* hImp, UNIT* hTower, int nEvent)
@@ -33,9 +33,9 @@ void sub_0000000140E743D0(D2GameStrc* ptGame, UNIT* hImp, UNIT* hTower, int nEve
     D2_ASSERT(hImp && hTower);
     if (!hImp || !hTower)
         return;
-    if (sub_00000001403A8E10(ptGame->gameVersion, sub_00000001403A8EA0(hImp)) != 492)
+    if (sub_00000001403A8E10(ptGame->gameVersion, (int)(sub_00000001403A8EA0(hImp))) != 492)
         return;
-    switch (sub_00000001403A8E10(ptGame->gameVersion, sub_00000001403A8EA0(hTower)))
+    switch (sub_00000001403A8E10(ptGame->gameVersion, (int)(sub_00000001403A8EA0(hTower))))
     {
     case 435:
     case 441:

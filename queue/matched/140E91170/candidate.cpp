@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2AiControlStrc;
 struct Object_140E91170;
@@ -23,23 +26,20 @@ struct D2AiControlStrc
     unsigned short n38;                     // 0x38
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_000000014090D6E0(void*, int, int);   // 0x000000014090D6E0
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetAlignment(UNIT*);   // 0x00000001409136A0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int UNITS_TestCollisionWithUnit(UNIT*, UNIT*, int);   // 0x00000001409FDFC0
 int MONSTERS_IsDead(UNIT*);   // 0x0000000140ADBFD0
-D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
 int sub_0000000140E8F300(void*);   // 0x0000000140E8F300
 int sub_0000000140E8FF90(UNIT*, UNIT*);   // 0x0000000140E8FF90
-int sub_0000000140E910F0(void*, void*, void*);   // 0x0000000140E910F0
+int AIUTIL_IsHostileTarget(void*, void*, void*);   // 0x0000000140E910F0
 
 // 0x0000000140E91170
 int sub_0000000140E91170(void* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140E91170* pArg4)
 {
-    if (sub_0000000140E910F0(pArg1, pArg2, pArg3))
+    if (AIUTIL_IsHostileTarget(pArg1, pArg2, pArg3))
     {
         int nLocal1 = sub_0000000140E8FF90(pArg3, pArg2);
         if (nLocal1 > pArg4->n20)

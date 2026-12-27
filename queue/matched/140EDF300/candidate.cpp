@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -36,7 +39,6 @@ struct Object_140EDF300
     unsigned char n38;                      // 0x38
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
@@ -49,7 +51,9 @@ int sub_0000000140CC8570(D2GameStrc*, UNIT*, unsigned char);   // 0x0000000140CC
 void sub_0000000140CC9740(D2GameStrc*, UNIT*, int, UNIT*);   // 0x0000000140CC9740
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 void* sub_0000000140E8F560(void*, void*, void*, void*, void*, unsigned char);   // 0x0000000140E8F560
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140EE0FF0(void*, unsigned char, void*);   // 0x0000000140EE0FF0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140EDF300
 void sub_0000000140EDF300(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDF300* pArg3)
@@ -71,7 +75,7 @@ void sub_0000000140EDF300(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDF300* pArg
         {
             if (nLocal5 != 0)
             {
-                if (sub_0000000140491090(pLocal3, 100) < 80)
+                if (sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < 80)
                 {
                     if (sub_00000001409F5900(pArg2))
                     {
@@ -96,7 +100,7 @@ void sub_0000000140EDF300(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDF300* pArg
                 sub_0000000140CC9980(pArg1, pArg2, 10);
                 return;
             }
-            if (sub_0000000140491090(pLocal3, 100) < 30)
+            if (sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < 30)
             {
                 sub_0000000140CC8380(pArg1, pArg2, pLocal6, 7);
                 return;
@@ -105,7 +109,7 @@ void sub_0000000140EDF300(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDF300* pArg
             return;
         }
     }
-    if (sub_0000000140491090(pLocal3, 100) < 20)
+    if (sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < 20)
     {
         sub_0000000140CC8570(pArg1, pArg2, 5);
         return;

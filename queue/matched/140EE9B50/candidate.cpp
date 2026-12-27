@@ -1,4 +1,7 @@
 // The Lord of Terror thinks: whom to fight, whether to imprison somebody, and which of his spells or blows comes next.
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
+
 struct D2SeedStrc;
 struct UNIT;
 // iblis: std:c++17
@@ -97,20 +100,15 @@ int sub_0000000140EF4850(UNIT*, UNIT*);   // 0x0000000140EF4850
 int AIDIABLO_ChooseAction(D2AiControlStrc*, UNIT*, UNIT*, unsigned int, int, D2AiCmdStrc*);   // 0x0000000140EF4940
 
 D2AiCmdStrc* AIGENERAL_GetAiCommandFromParam(UNIT*, int, int);   // 0x0000000140CC5580
-// iblis: differs the records it takes are written out in this unit
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140CC5110(D2GameStrc*, UNIT*, D2AiCmdStrc*);   // 0x0000000140CC5110
 // iblis: differs the records it takes are written out in this unit
 UNIT* AIBAAL_GetTarget(D2GameStrc*, UNIT*, int*, int*, void*, D2TargetFilter);   // 0x0000000140EE88D0
 // iblis: differs the records it takes are written out in this unit
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 void sub_0000000140EF57D0(D2GameStrc*, UNIT*, UNIT*);   // 0x0000000140EF57D0
 // iblis: differs the records it takes are written out in this unit
 UNIT* AITHINK_PickNearbyPlayer(D2GameStrc*, UNIT*);   // 0x0000000140EB9DE0
-D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-// iblis: differs the records it takes are written out in this unit
 int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
 // iblis: differs the records it takes are written out in this unit
 int sub_0000000140CC7D20(D2GameStrc*, UNIT*, unsigned char, int, UNIT*, int, int, unsigned char);   // 0x0000000140CC7D20
@@ -127,7 +125,6 @@ int sub_0000000140CC84A0(D2GameStrc*, UNIT*, UNIT*, unsigned char, int);   // 0x
 int sub_0000000140CC8440(D2GameStrc*, UNIT*, int, int);   // 0x0000000140CC8440
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 int sub_0000000140E900A0(UNIT*, int, int);   // 0x0000000140E900A0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int PLAYER_GetUniqueIdFromPlayerData(void*);   // 0x0000000140BE1DE0
 UNIT* SUNIT_GetServerUnit(D2GameStrc*, int, int);   // 0x0000000140C99C80
 // iblis: differs the records it takes are written out in this unit
@@ -193,7 +190,7 @@ void AITHINK_Fn051_Diablo(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTick)
     int bDone = 1;
     if (eAction != 5 && ptStats->nSkills[7] >= 0)
     {
-        D2SkillsTxt* ptSkillsTxt = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, ptStats->nSkills[7]);
+        D2SkillsTxt* ptSkillsTxt = ((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, ptStats->nSkills[7]));
         if (ptSkillsTxt && ptSkillsTxt->nAuraState >= 0 && !StatsGetState_1409D1C80(hUnit, ptSkillsTxt->nAuraState)
             && sub_0000000140CC7D20(ptGame, hUnit, ptStats->nSkillModes[7], ptStats->nSkills[7], hTarget, 0, 0, 0))
         {

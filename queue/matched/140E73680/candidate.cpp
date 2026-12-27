@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct D2SkillsTxt;
@@ -37,9 +39,6 @@ struct D2GameStrc
     unsigned char gameVersion;          // 0x106
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
@@ -72,10 +71,10 @@ int sub_0000000140E73680(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     int nLocal6 = nLocal3 - UnitGetGameY(pArg2);
     sub_00000001409DCC90(&nLocal5, &nLocal6);
     sub_00000001409DCD40(&nLocal5, &nLocal6);
-    int nLocal7 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal1->a190[0], nArg3, nArg4);
+    int nLocal7 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal1->a190[0], nArg3, nArg4);
     nLocal4 -= nLocal5 * nLocal7 / 2;
     nLocal3 -= nLocal6 * nLocal7 / 2;
-    int nLocal8 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal1->a190[1], nArg3, nArg4);
+    int nLocal8 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal1->a190[1], nArg3, nArg4);
     Object_14057F5D0 tLocal9;
     sub_000000014057F5D0(&tLocal9);
     memset(&tLocal9, 0, 152);

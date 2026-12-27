@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct Object_140ED62B0_1;
@@ -21,12 +24,8 @@ struct D2GameStrc
     unsigned char gameVersion;          // 0x106
 };
 
-short sub_00000001403A8E10(unsigned char, unsigned int);   // 0x00000001403A8E10
-// iblis: differs the types here are placeholders, and the code is the same
-int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
 int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
 // iblis: differs the types here are placeholders, and the code is the same
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_00000001409F8B50(void*);   // 0x00000001409F8B50
 // iblis: differs the types here are placeholders, and the code is the same
 bool MonsterUniqueTestFlag(void*, unsigned short);   // 0x0000000140A80620
@@ -45,7 +44,7 @@ int sub_0000000140ED62B0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140
         return 0;
     int nLocal1 = sub_00000001403A8EA0(pArg3);
     unsigned char nLocal2 = pArg1->gameVersion;
-    if (sub_00000001403A8E10(nLocal2, nLocal1) != 453)
+    if (sub_00000001403A8E10(nLocal2, (int)nLocal1) != 453)
         return 0;
     if (MONSTERS_IsDead(pArg3))
         return 0;

@@ -1,6 +1,7 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnRand.h"
 
 typedef bool (*Fn_140EE2FB0)(void*, void*, void*, void*);
 struct D2SeedStrc;
@@ -26,7 +27,6 @@ struct Object_140EE2FB0
 };
 
 extern Fn_140EE2FB0 g_00000001499E8F18[];   // 0x00000001499E8F18
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 
@@ -36,7 +36,7 @@ bool sub_0000000140EE2FB0(void* pArg1, UNIT* pArg2, Object_140EE2FB0** pArg3)
     bool bLocal1 = false;
     Object_140EE2FB0* pLocal2 = *pArg3;
     Object_140EE2FB0_1* ptPresetPath = pLocal2->p78;
-    if (ptPresetPath && sub_0000000140491090(UNITS_GetSeed(pArg2), 100) < 66)
+    if (ptPresetPath && sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 100) < 66)
     {
 #line 4906 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp"
         D2_ASSERT(ptPresetPath->nNodes);

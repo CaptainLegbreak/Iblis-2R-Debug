@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // A monster's sure hit with the skill's damage and a stun; shows the skill's overlay on the target.
+#include "D2Common/CmnAccess.h"
+
 struct UNIT;
 struct D2GameStrc
 {
@@ -69,16 +72,20 @@ struct D2DamageStrc
     ~D2DamageStrc();   // 0x0000000140BC19B0
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
-UNIT* Validate(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
-int sub_00000001409D7240(unsigned char, UNIT*, int, int, int);   // 0x00000001409D7240
+UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
+int SKILLS_GetElementalLength(unsigned char, UNIT*, int, int, int);   // 0x00000001409D7240
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BF1F90(void*, void*, int, int);   // 0x0000000140BF1F90
+// iblis: differs the types here are placeholders, and the code is the same
 void SUNITDMG_ExecuteEvents(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, int nArg4, D2DamageStrc* ptDamage);   // 0x0000000140C1EED0
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void SUNITDMG_ExecuteMissileDamage(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, D2DamageStrc* ptDamage);   // 0x0000000140C1F9A0
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumOverlays(unsigned char);   // 0x0000000140506D40
-void sub_00000001409FFC40(void*, unsigned int, int);   // 0x00000001409FFC40
+void UNITS_SetOverlay(void*, unsigned int, int);   // 0x00000001409FFC40
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E600D0
 int sub_0000000140E600D0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel)
@@ -87,7 +94,7 @@ int sub_0000000140E600D0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (!ptSkillsTxt)
         return 0;
     UNITS_SetUnitFlag40(hUnit, 1);
-    UNIT* hTarget = Validate(ptGame, hUnit);
+    UNIT* hTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
     if (!hTarget)
         return 1;
     D2DamageStrc tDamage = {};
@@ -96,13 +103,13 @@ int sub_0000000140E600D0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tDamage.tHead.n00 |= ptSkillsTxt->dwHitFlags;
     if (ptSkillsTxt->dwHitClass)
         tDamage.tTail.nHitClass = ptSkillsTxt->dwHitClass;
-    tDamage.tTail.n04 = sub_00000001409D7240(ptGame->gameVersion, hUnit, nSkillId, nSkillLevel, 1);
+    tDamage.tTail.n04 = SKILLS_GetElementalLength(ptGame->gameVersion, hUnit, nSkillId, nSkillLevel, 1);
     sub_0000000140BF1F90(hUnit, &tDamage, nSkillId, nSkillLevel);
     SUNITDMG_ExecuteEvents(ptGame, hUnit, hTarget, 1, &tDamage);
     if (!StatsGetCurrentStat(hTarget, 6, 0))
         tDamage.tHead.wResultFlags |= 2;
     SUNITDMG_ExecuteMissileDamage(ptGame, hUnit, hTarget, &tDamage);
     if (ptSkillsTxt->nTgtOverlay > 0 && ptSkillsTxt->nTgtOverlay <= DataTablesGetNumOverlays(ptGame->gameVersion))
-        sub_00000001409FFC40(hTarget, ptSkillsTxt->nTgtOverlay, 0);
+        UNITS_SetOverlay(hTarget, ptSkillsTxt->nTgtOverlay, 0);
     return 1;
 }

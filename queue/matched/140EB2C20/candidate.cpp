@@ -1,9 +1,10 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct ROOM;
 
-int sub_00000001403A84D0(unsigned char, int);   // 0x00000001403A84D0
-short sub_00000001403A8E10(unsigned char, unsigned int);   // 0x00000001403A8E10
 int sub_0000000140A355A0(void*, int, int, int, int);   // 0x0000000140A355A0
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 
@@ -12,7 +13,7 @@ int sub_0000000140EB2C20(unsigned char nArg1, int nArg2, ROOM* pArg3, int nArg4,
 {
     int nLocal1;
     int nLocal2;
-    switch (sub_00000001403A8E10(nArg1, sub_00000001403A84D0(nArg1, nArg2)))
+    switch (sub_00000001403A8E10(nArg1, (int)(sub_00000001403A84D0(nArg1, nArg2))))
     {
     case 206:
         nLocal1 = nArg4;

@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Runs a skill for an item: points the unit where the item's effect wants, uses the skill, and points it back.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 struct D2GameStrc
@@ -23,8 +25,6 @@ struct D2SkillsTxt
     short nItemEffect;                      // 0x20A
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 bool sub_00000001409D8800(UNIT* hUnit, int nSkillId);   // 0x00000001409D8800
 // iblis: differs the types here are placeholders, and the code is the same
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
@@ -36,7 +36,6 @@ void sub_00000001409F7A00(UNIT*, void*);   // 0x00000001409F7A00
 void sub_00000001409F5730(void*, int, int);   // 0x00000001409F5730
 // iblis: differs the types here are placeholders, and the code is the same
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 int sub_0000000140E78D20(void*, UNIT*, int, int);   // 0x0000000140E78D20
 int sub_0000000140E78E60(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel, int* pnTargetType, int* pnTargetId);   // 0x0000000140E78E60
@@ -117,14 +116,14 @@ int sub_0000000140E78860(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         break;
     }
     nCastId = GameGetNextCastId(ptGame);
-    sub_00000001409F65C0((UNIT*)hUnit, nCastId);
+    sub_00000001409F65C0(hUnit, nCastId);
     if ((ptSkill->an24[4] & gdwBitMasks[2]) && !SKILLS_StartSkill(ptGame, hUnit, nSkillId, nSkillLevel, 1))
     {
         goto Restore;
     }
     nResult = sub_0000000140BF59E0(ptGame, hUnit, nSkillId, nSkillLevel, 0, 1, bSecond);
 Restore:
-    sub_00000001409F65C0((UNIT*)hUnit, nOldCastId);
+    sub_00000001409F65C0(hUnit, nOldCastId);
     if (hOldTarget)
         sub_00000001409F7A00(hUnit, hOldTarget);
     else

@@ -1,9 +1,10 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_00000001409FE570(UNIT*, int, int, int);   // 0x00000001409FE570
 int sub_0000000140E8FF90(UNIT*, UNIT*);   // 0x0000000140E8FF90
 

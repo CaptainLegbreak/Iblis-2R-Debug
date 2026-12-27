@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // BC_VERIFY used as a condition: true when the expression is; the text is given beside it.
 struct VerifySite
@@ -47,7 +49,6 @@ struct D2ItemsTxt
     int dwSpellLenCalc;                 // 0xB0
 };
 
-void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
 // iblis: differs the types here are placeholders, and the code is the same
@@ -65,9 +66,7 @@ int sub_0000000140916490(void*);   // 0x0000000140916490
 void sub_00000001409164B0(void*, int);   // 0x00000001409164B0
 D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_0000000140AE77B0(unsigned char, void*, void*, int);   // 0x0000000140AE77B0
 // iblis: differs the types here are placeholders, and the code is the same
 void SKILLS_RemoveStateAndRefreshPassives(unsigned char, UNIT*, int, D2StatListStrc*);   // 0x0000000140BF1460
@@ -121,7 +120,7 @@ bool sub_0000000140E6AA60(Game* game, D2UnitStrc* pArg2, UNIT* pArg3)
         if (pLocal10->n00 < 0)
             continue;
 #line 573 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp"
-        if (!BC_VERIFIED(DataTablesGetItemStatCost(game->gameVersion, pLocal10->n00), "DataTablesGetStatsDesc(game->gameVersion, stat)"))
+        if (!BC_VERIFIED(((void*)DataTablesGetItemStatCost(game->gameVersion, pLocal10->n00)), "DataTablesGetStatsDesc(game->gameVersion, stat)"))
             continue;
         int nLocal11 = sub_0000000140AE77B0(game->gameVersion, pArg2, pArg3, itemStats->anA4[(long long)pLocal10 - (long long)(&itemStats->n9E) >> 1]);
         if (nLocal11 != 0)

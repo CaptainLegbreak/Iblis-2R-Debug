@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Shoots the skill's missile at the target spot and gives it the offset it has to cover.
+#include "D2Common/CmnAccess.h"
+
 struct UNIT;
 struct D2GameStrc
 {
@@ -13,12 +16,9 @@ struct D2SkillsTxt
     short awSrvMissile[1];                  // 0x68
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 int D2GAME_GetXAndYFromTargetUnit(D2GameStrc*, UNIT*, int*, int*);   // 0x0000000140BF4070
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* sub_0000000140BF0E50(D2GameStrc*, int, UNIT*, int, int, int, int, int, int, int, int);   // 0x0000000140BF0E50
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 void sub_0000000140AF1A20(void*, int);   // 0x0000000140AF1A20

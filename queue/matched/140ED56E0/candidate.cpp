@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2AiParamStrc;
 struct D2DynamicPathStrc;
@@ -30,9 +34,6 @@ struct Object_140ED56E0_2
 };
 
 extern char g_0000000145D791A8[];   // 0x0000000145D791A8
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int sub_000000014090D6E0(ROOM*, int, int);   // 0x000000014090D6E0
 D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
@@ -44,7 +45,6 @@ bool sub_00000001409FBDE0(UNIT*, int, int);   // 0x00000001409FBDE0
 bool sub_0000000140ADBB00(unsigned char);   // 0x0000000140ADBB00
 void sub_0000000140ADBB40(unsigned char, int*, int*);   // 0x0000000140ADBB40
 void MONSTERMODE_SetVelocityParams(void*, int, int, unsigned char);   // 0x0000000140C17420
-D2AiParamStrc* MONSTER_GetAiParam(UNIT*);   // 0x0000000140C1DED0
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 int sub_0000000140CC83E0(D2GameStrc*, UNIT*, int, int);   // 0x0000000140CC83E0
 int sub_0000000140CC8440(D2GameStrc*, UNIT*, int, int);   // 0x0000000140CC8440

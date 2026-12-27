@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct Object_140EA9110;
 struct Object_140EA9110_1;
@@ -31,14 +34,18 @@ struct Object_140EA9110
 };
 
 extern int g_00000001499E76D0[];   // 0x00000001499E76D0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 int sub_00000001409A5180(void*, int, int);   // 0x00000001409A5180
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* sub_0000000140BC9360(void*, void*);   // 0x0000000140BC9360
-void sub_0000000140D9F560(void*, void*, short, int);   // 0x0000000140D9F560
-int sub_0000000140DA0AC0(void*, int);   // 0x0000000140DA0AC0
-void* sub_0000000140DA1040(void*);   // 0x0000000140DA1040
+// iblis: differs the types here are placeholders, and the code is the same
+void QUESTS_InitScrollTextChain(void*, void*, short, int);   // 0x0000000140D9F560
+// iblis: differs the types here are placeholders, and the code is the same
+int QUESTS_CheckPlayerGUID(void*, int);   // 0x0000000140DA0AC0
+// iblis: differs the types here are placeholders, and the code is the same
+void* QUESTS_GetGlobalSeed(void*);   // 0x0000000140DA1040
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140EA9110
 void sub_0000000140EA9110(Object_140EA9110* pArg1, Object_140EA9110_1* pArg2)
@@ -48,26 +55,26 @@ void sub_0000000140EA9110(Object_140EA9110* pArg1, Object_140EA9110_1* pArg2)
     short nLocal3 = UnitGetClassEx(pArg2->p10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q4.cpp", 422);
     if (nLocal3 == 331)
     {
-        void* pLocal4 = sub_0000000140DA1040(pLocal1->p08);
+        void* pLocal4 = QUESTS_GetGlobalSeed(pLocal1->p08);
         Object_140EA9110_2* pLocal5 = (Object_140EA9110_2*)(&pLocal1->n20);
         if (pLocal5->n12)
         {
-            int nLocal6 = sub_0000000140491090(pLocal4, 3) + 8;
+            int nLocal6 = sub_0000000140491090((D2SeedStrc*)pLocal4, 3) + 8;
             void* pLocal7 = pArg2->p28;
-            sub_0000000140D9F560(pLocal1, pLocal7, nLocal3, nLocal6);
+            QUESTS_InitScrollTextChain(pLocal1, pLocal7, nLocal3, nLocal6);
         }
         else
-            sub_0000000140D9F560(pLocal1, pArg2->p28, nLocal3, 7);
+            QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal3, 7);
         return;
     }
     if (sub_00000001409A5180(pLocal2, 12, 1))
     {
-        sub_0000000140D9F560(pLocal1, pArg2->p28, nLocal3, 4);
+        QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal3, 4);
         return;
     }
-    if (sub_0000000140DA0AC0(pLocal1, UnitGetIdEx(pArg2->p18, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q4.cpp", 450)))
+    if (QUESTS_CheckPlayerGUID(pLocal1, UnitGetIdEx(pArg2->p18, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q4.cpp", 450)))
     {
-        sub_0000000140D9F560(pLocal1, pArg2->p28, nLocal3, 5);
+        QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal3, 5);
         return;
     }
     if (!pLocal1->n14 || !pLocal1->n11)
@@ -78,5 +85,5 @@ void sub_0000000140EA9110(Object_140EA9110* pArg1, Object_140EA9110_1* pArg2)
         return;
     int nLocal8 = g_00000001499E76D0[(unsigned long long)(unsigned int)pLocal1->n14];
     if (nLocal8 != -1 && (unsigned long long)(long long)nLocal8 < 12)
-        sub_0000000140D9F560(pLocal1, pArg2->p28, nLocal3, nLocal8);
+        QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal3, nLocal8);
 }

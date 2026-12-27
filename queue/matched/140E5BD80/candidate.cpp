@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -49,9 +51,6 @@ struct D2SkillsTxt
     unsigned short awSrvMissile[1];
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int DataTablesGetNumSkills(unsigned char);   // 0x00000001404D4850
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
@@ -133,7 +132,7 @@ void* sub_0000000140E5BD80(D2GameStrc* pArg1, void* pArg2)
         tLocal2.n40 = nLocal6;
         tLocal2.n68 = nLocal7;
         tLocal2.n20 = nLocal9;
-        pLocal1 = MISSILES_CreateMissileFromParams((D2GameStrc*)pArg1, (MissileParams*)(&tLocal2));
+        pLocal1 = MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal2));
     }
     return pLocal1;
 }

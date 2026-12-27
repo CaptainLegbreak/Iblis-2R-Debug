@@ -1,9 +1,10 @@
+// iblis: std:c++17
+#include "D2Common/CmnAccess.h"
+
 struct D2AiControlStrc { unsigned char pad0000[0x3c]; int nLinkedUnitId; int nLinkedUnitType; };
 struct UNIT;
-int UnitGetType(UNIT*); // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, const char*, int); // 0x00000001409F3D30
 
-D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT* pUnit);   // 0x0000000140B95BA0
 
 // 0x0000000140E8ED50
 void sub_0000000140E8ED50(UNIT* pMonster, UNIT* pLinked)

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // A monster's charge: strikes the target it passes, then remembers the place as far behind it.
+#include "D2Common/CmnAccess.h"
+
 struct D2DynamicPathStrc;
 struct UNIT;
 struct D2DamageStrc;
@@ -84,8 +87,6 @@ struct D2DamageStrc
     ~D2DamageStrc();   // 0x0000000140BC19B0
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
@@ -94,8 +95,6 @@ UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409F5770(void*);   // 0x00000001409F5770
 int sub_00000001409F57A0(void*);   // 0x00000001409F57A0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 short sub_0000000140C1EC00(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, int nToHit, bool bArg5, int nArg6);   // 0x0000000140C1EC00
@@ -106,8 +105,6 @@ int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140
 int sub_0000000140BF1F90(void*, void*, int, int);   // 0x0000000140BF1F90
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, D2DamageStrc*, unsigned char);   // 0x0000000140C1E5D0
-// iblis: differs the types here are placeholders, and the code is the same
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 void sub_0000000140A364D0(void*, int, int, int, int);   // 0x0000000140A364D0
 int sub_00000001409E9F90(UNIT*);   // 0x00000001409E9F90
@@ -158,7 +155,7 @@ int sub_0000000140E5D430(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
             tDamage.tHead.n00 |= ptSkill->dwHitFlags;
             if (ptSkill->dwHitClass)
                 tDamage.tTail.nHitClass = ptSkill->dwHitClass;
-            tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[0], nSkillId, nSkillLevel);
+            tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwCalc[0], nSkillId, nSkillLevel);
             sub_0000000140BF1F90(hUnit, &tDamage, nSkillId, nSkillLevel);
         }
         sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (D2DamageStrc*)&tDamage, 128);

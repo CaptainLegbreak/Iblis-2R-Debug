@@ -1,6 +1,9 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
+
 struct D2GameStrc;
 struct D2SeedStrc;
 struct Object_140EBE890;
@@ -53,14 +56,11 @@ struct Object_140EBE890
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;                 // 0x106
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 void sub_00000001409F7A00(UNIT*, void*);   // 0x00000001409F7A00
-int sub_0000000140ADECE0(unsigned char, short);   // 0x0000000140ADECE0
 int sub_0000000140CC7D20(D2GameStrc*, UNIT*, unsigned char, int, void*, int, int, unsigned char);   // 0x0000000140CC7D20
 int sub_0000000140CC84A0(void*, void*, void*, unsigned char, int);   // 0x0000000140CC84A0
 int sub_0000000140CC8B30(void*, void*, void*, unsigned char);   // 0x0000000140CC8B30
@@ -69,9 +69,11 @@ int sub_0000000140CC9800(D2GameStrc*, UNIT*, int, void*, int, int);   // 0x00000
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 void sub_0000000140CC9B00(UNIT*, int, int, unsigned char);   // 0x0000000140CC9B00
 void* sub_0000000140E8E9D0(void*, void*, void*, void*, int);   // 0x0000000140E8E9D0
-void* sub_0000000140E8F3A0(void*, void*, void*, void*);   // 0x0000000140E8F3A0
+void* AIUTIL_SelectAiTargetWithCollisionCheck(void*, void*, void*, void*);   // 0x0000000140E8F3A0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140EA1C60(D2GameStrc*, UNIT*);   // 0x0000000140EA1C60
 int sub_0000000140EB2420(void*, void*, int, void*, int, int);   // 0x0000000140EB2420
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140ECE660(void*, void*, void*, void*);   // 0x0000000140ECE660
 // iblis: differs this caller does not show the class behind the pointer
 
@@ -84,12 +86,12 @@ void sub_0000000140EBE890(D2GameStrc* pArg1, UNIT* pArg2, Object_140EBE890* pArg
     D2SeedStrc* pLocal4 = UNITS_GetSeed(pArg2);
     Object_140EBE890_1* pLocal5 = pArg3->p28;
     unsigned char nLocal6 = pArg3->n38;
-    if (nLocal2 != 0 && sub_0000000140491090(pLocal4, 100) < pLocal5->an90[(unsigned long long)(unsigned int)nLocal6])
+    if (nLocal2 != 0 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->an90[(unsigned long long)(unsigned int)nLocal6])
     {
         sub_0000000140CC9740(pArg1, pArg2, 4, pLocal3);
         return;
     }
-    if (nLocal1 < 5 && sub_0000000140491090(pLocal4, 100) < pLocal5->an90[(unsigned long long)(unsigned int)nLocal6])
+    if (nLocal1 < 5 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->an90[(unsigned long long)(unsigned int)nLocal6])
     {
         sub_0000000140CC9740(pArg1, pArg2, 5, pLocal3);
         return;
@@ -102,7 +104,7 @@ void sub_0000000140EBE890(D2GameStrc* pArg1, UNIT* pArg2, Object_140EBE890* pArg
     tLocal7.n38 = 0;
     tLocal7.n28 = 0;
     tLocal7.n30 = 0;
-    if (UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink2.cpp", 0x831) == sub_0000000140ADECE0(pArg1->nDataSet, 229))
+    if (UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink2.cpp", 0x831) == sub_0000000140ADECE0(pArg1->gameVersion, 229))
     {
         sub_0000000140EA1C60(pArg1, pArg2);
         tLocal7.n28 = 1;
@@ -112,22 +114,22 @@ void sub_0000000140EBE890(D2GameStrc* pArg1, UNIT* pArg2, Object_140EBE890* pArg
     }
     sub_0000000140E8E9D0(pArg1, pArg2, &tLocal7, (void*)sub_0000000140ECE660, 1);
     void* pLocal8 = tLocal7.p08;
-    if (pLocal5->an1C4[1] >= 0 && pLocal8 && sub_0000000140491090(pLocal4, 100) < pLocal5->an9C[(unsigned long long)(unsigned int)nLocal6])
+    if (pLocal5->an1C4[1] >= 0 && pLocal8 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->an9C[(unsigned long long)(unsigned int)nLocal6])
     {
         sub_00000001409F7A00(pArg2, pLocal8);
         sub_0000000140CC7D20(pArg1, pArg2, pLocal5->an1D4[1], pLocal5->an1C4[1], pLocal8, 0, 0, 0);
         return;
     }
     pLocal8 = tLocal7.p00;
-    if (pLocal8 && sub_0000000140491090(pLocal4, 100) < pLocal5->an96[(unsigned long long)(unsigned int)nLocal6] && sub_0000000140EB2420(pArg1, pArg2, pLocal5->an1C4[0], pLocal8, 0, 0))
+    if (pLocal8 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->an96[(unsigned long long)(unsigned int)nLocal6] && sub_0000000140EB2420(pArg1, pArg2, pLocal5->an1C4[0], pLocal8, 0, 0))
     {
         sub_00000001409F7A00(pArg2, pLocal8);
         sub_0000000140CC9800(pArg1, pArg2, pLocal5->an1C4[0], pLocal8, 0, 0);
         return;
     }
-    if (pLocal5->an1C4[2] >= 0 && sub_0000000140491090(pLocal4, 100) < pLocal5->anA2[(unsigned long long)(unsigned int)nLocal6])
+    if (pLocal5->an1C4[2] >= 0 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < pLocal5->anA2[(unsigned long long)(unsigned int)nLocal6])
     {
-        void* pLocal9 = sub_0000000140E8F3A0(pArg1, pArg2, &nLocal1, nullptr);
+        void* pLocal9 = AIUTIL_SelectAiTargetWithCollisionCheck(pArg1, pArg2, &nLocal1, nullptr);
         if (pLocal9)
         {
             sub_0000000140CC7D20(pArg1, pArg2, pLocal5->an1D4[2], pLocal5->an1C4[2], pLocal9, 0, 0, 0);
@@ -140,7 +142,7 @@ void sub_0000000140EBE890(D2GameStrc* pArg1, UNIT* pArg2, Object_140EBE890* pArg
         sub_0000000140CC8B30(pArg1, pArg2, pLocal3, 3);
         return;
     }
-    if (sub_0000000140491090(pLocal4, 100) < 50)
+    if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < 50)
     {
         sub_0000000140CC84A0(pArg1, pArg2, pLocal3, 3, 0);
         return;

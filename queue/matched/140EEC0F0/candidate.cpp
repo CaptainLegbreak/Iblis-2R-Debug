@@ -1,6 +1,9 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
+
 struct D2GameStrc;
 struct D2SeedStrc;
 struct D2SkillsTxt;
@@ -54,9 +57,6 @@ struct D2SkillsTxt
     int dwCost1Calc;                    // 0x234
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409A26A0(UNIT*, UNIT*);   // 0x00000001409A26A0
 void* sub_00000001409D4A50(void*, int, int);   // 0x00000001409D4A50
 void sub_00000001409D4EB0(UNIT*, int, int, int, void*, int);   // 0x00000001409D4EB0
@@ -132,12 +132,12 @@ void sub_0000000140EEC0F0(D2GameStrc* pArg1, UNIT* pArg2, D2AiTickStrc* pArg3)
         sub_0000000140CC9980(pArg1, pArg2, 25);
         return;
     }
-    Object_1409D5AE0* pLocal17 = sub_0000000140491090(UNITS_GetSeed(pArg2), 2) ? pLocal16 : pLocal15;
+    Object_1409D5AE0* pLocal17 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 2) ? pLocal16 : pLocal15;
     int nLocal18 = sub_00000001409D54B0(pLocal17, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink4.cpp", 0xBEA);
     int nLocal19 = pArg3->ptAiControl->n4C > 1 ? pArg3->ptAiControl->n4C : 1;
     int nLocal20 = pLocal1->an9C[(unsigned long long)(unsigned int)nLocal2] - (nLocal19 << 1);
     nLocal20 = (nLocal20 > 5 ? nLocal20 : 5) < 100 ? nLocal20 > 5 ? nLocal20 : 5 : 100;
-    if (nLocal4 != 0 && sub_0000000140491090(UNITS_GetSeed(pArg2), 100) < nLocal20)
+    if (nLocal4 != 0 && sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 100) < nLocal20)
     {
         pLocal17 = (Object_1409D5AE0*)sub_00000001409D4A50(pArg2, 0, -1);
         nLocal18 = 0;
@@ -174,7 +174,7 @@ void sub_0000000140EEC0F0(D2GameStrc* pArg1, UNIT* pArg2, D2AiTickStrc* pArg3)
             D2SkillsTxt* pLocal24 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal18);
             int nLocal25 = SkillsGetLevel(pArg2, pLocal17, 1, 0);
             nLocal25 = nLocal25 > 1 ? nLocal25 : 1;
-            int nLocal26 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal24->dwCost1Calc, nLocal18, nLocal25);
+            int nLocal26 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal24->dwCost1Calc, nLocal18, nLocal25);
             int nLocal27 = pArg1->nFrame;
             pArg3->ptAiControl->n44 = nLocal27 + nLocal26 / 3 + 18;
         }
@@ -188,7 +188,7 @@ void sub_0000000140EEC0F0(D2GameStrc* pArg1, UNIT* pArg2, D2AiTickStrc* pArg3)
     D2SkillsTxt* pLocal30 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal18);
     int nLocal31 = SkillsGetLevel(pArg2, pLocal17, 1, 0);
     nLocal31 = nLocal31 > 1 ? nLocal31 : 1;
-    int nLocal32 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal30->dwCost1Calc, nLocal18, nLocal31);
+    int nLocal32 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal30->dwCost1Calc, nLocal18, nLocal31);
     int nLocal33 = pArg1->nFrame;
     pArg3->ptAiControl->n44 = nLocal33 + nLocal32 / 3 + 18;
 }

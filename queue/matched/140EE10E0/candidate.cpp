@@ -1,11 +1,12 @@
 // Lets a hireling fight: rolls among the skills his row allows him now, else he strikes or uses his plain attack.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct D2SkillStrc;
 struct UNIT;
 // iblis: std:c++17
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 struct D2GameStrc
 {
     char _unk0x000[0x106];
@@ -77,14 +78,10 @@ struct D2HirelingAttackStrc
     short nMode;                            // 0x04
 };
 
-D2MonStatsTxt* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-// iblis: differs the records it takes are written out in this unit
 int StatsGetCurrentStat(UNIT*, int, unsigned short = 0);   // 0x0000000140912380
 D2HirelingTxt* sub_0000000140A8CB10(unsigned char, int, int, int);   // 0x0000000140A8CB10
 // iblis: differs the records it takes are written out in this unit
 int DataTablesGetNumSkills(unsigned char);   // 0x00000001404D4850
-D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-// iblis: differs the records it takes are written out in this unit
 D2SkillStrc* sub_00000001409D4A50(UNIT*, int, int);   // 0x00000001409D4A50
 // iblis: differs the records it takes are written out in this unit
 int SkillsGetLevel(UNIT*, D2SkillStrc*, int, unsigned char);   // 0x00000001409D5AE0
@@ -95,7 +92,6 @@ UNIT* sub_0000000140EE0DE0(D2GameStrc*, UNIT*, D2SkillsTxt*);   // 0x0000000140E
 bool sub_0000000140EE1070(UNIT*, D2SkillsTxt*);   // 0x0000000140EE1070
 // iblis: differs the records it takes are written out in this unit
 int sub_00000001409A26A0(UNIT*, UNIT*);   // 0x00000001409A26A0
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int sub_0000000140CC7D20(D2GameStrc*, UNIT*, unsigned char, int, UNIT*, int, int, unsigned char);   // 0x0000000140CC7D20
 // iblis: differs the records it takes are written out in this unit
 void D2GAME_AssignSkill(UNIT*, int, unsigned int, int);   // 0x0000000140BEF0B0
@@ -107,7 +103,7 @@ int sub_0000000140CC9740(D2GameStrc*, UNIT*, int, UNIT*);   // 0x0000000140CC974
 // 0x0000000140EE10E0
 void AITHINK_HirelingFight(D2GameStrc* ptGame, UNIT* hUnit, short nClass, int nHireDifficulty, UNIT* hTarget, D2SeedStrc* pSeed, D2HirelingAttackStrc* ptAttack)
 {
-    D2MonStatsTxt* ptStats = sub_00000001403A85A0(ptGame->gameVersion, nClass);
+    D2MonStatsTxt* ptStats = ((D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(ptGame->gameVersion, nClass));
     if (!ptStats)
         return;
     const D2GameCreateInfoStrc& tInfo = sub_0000000140C99B60(ptGame, hUnit);
@@ -133,7 +129,7 @@ void AITHINK_HirelingFight(D2GameStrc* ptGame, UNIT* hUnit, short nClass, int nH
         if (ptHireStats->nSkill[i] > 0)
         {
             int nSkillId = ptHireStats->nSkill[i];
-            ptSkillsTxt = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
+            ptSkillsTxt = ((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId));
             if (!ptSkillsTxt)
                 continue;
             anChances[i] = 0;
@@ -169,7 +165,7 @@ void AITHINK_HirelingFight(D2GameStrc* ptGame, UNIT* hUnit, short nClass, int nH
         if (i < 6 && ptHireStats->nSkill[i] > 0)
         {
             int nSkillId = ptHireStats->nSkill[i];
-            ptSkillsTxt = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
+            ptSkillsTxt = ((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId));
             if (ptSkillsTxt->nAiKind == 1)
             {
                 UNIT* hFriend = sub_0000000140EE0DE0(ptGame, hUnit, ptSkillsTxt);

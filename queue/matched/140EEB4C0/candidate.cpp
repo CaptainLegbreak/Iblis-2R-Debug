@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct D2SkillsTxt;
@@ -49,9 +52,6 @@ struct D2GameStrc
     int nFrame;                         // 0x170
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void sub_0000000140912830(UNIT*, int, int, unsigned short);   // 0x0000000140912830
@@ -97,7 +97,7 @@ void sub_0000000140EEB4C0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EEB4C0_1* pA
     }
     int nLocal5 = SkillsGetLevel(pArg2, pLocal4, 1, 0);
     if (pLocal1->n44 < 0)
-        pLocal1->n44 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal3->a190[3], nLocal2, nLocal5) + pArg1->nFrame;
+        pLocal1->n44 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal3->a190[3], nLocal2, nLocal5) + pArg1->nFrame;
     if (pLocal1->n44 < pArg1->nFrame)
     {
         sub_0000000140CC97A0(pArg1, pArg2, 0, 0, 0);

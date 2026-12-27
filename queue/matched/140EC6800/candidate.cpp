@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -35,9 +38,9 @@ struct Object_140ECEF90_1
     unsigned char an1D4[1];                 // 0x1D4
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int sub_00000001409F8B50(void*);   // 0x00000001409F8B50
+// iblis: differs the types here are placeholders, and the code is the same
 int UNITS_TestCollisionWithUnit(UNIT*, UNIT*, int);   // 0x00000001409FDFC0
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 int sub_0000000140CC7D20(D2GameStrc*, UNIT*, unsigned char, int, void*, int, int, unsigned char);   // 0x0000000140CC7D20
@@ -70,27 +73,27 @@ void sub_0000000140EC6800(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC6800* pArg
     int nLocal10 = pLocal5->n4C;
     if (nLocal2 != 0)
     {
-        if (sub_0000000140491090(pLocal4, 100) > pLocal6->an90[(unsigned long long)(unsigned int)nLocal7])
+        if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) > pLocal6->an90[(unsigned long long)(unsigned int)nLocal7])
             nLocal10 = 3;
         else
         {
             nLocal10 = 2;
-            pLocal5->n44 = sub_0000000140491090(pLocal4, 3) + 3;
+            pLocal5->n44 = sub_0000000140491090((D2SeedStrc*)pLocal4, 3) + 3;
         }
     }
     else if (nLocal1 > 20)
         nLocal10 = 4;
     while (nLocal10 == 0)
     {
-        if (nLocal8 <= 20 && nLocal1 < 5 && sub_0000000140491090(pLocal4, 100) < 40)
+        if (nLocal8 <= 20 && nLocal1 < 5 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < 40)
         {
             nLocal10 = 1;
             break;
         }
-        if (sub_0000000140491090(pLocal4, 100) < nLocal9 + 50)
+        if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < nLocal9 + 50)
         {
             nLocal10 = 2;
-            pLocal5->n44 = sub_0000000140491090(pLocal4, 3) + 3;
+            pLocal5->n44 = sub_0000000140491090((D2SeedStrc*)pLocal4, 3) + 3;
             break;
         }
         nLocal10 = 5;
@@ -130,7 +133,7 @@ void sub_0000000140EC6800(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC6800* pArg
             if (nLocal11 > 0)
             {
                 int nLocal13 = 100 / nLocal11;
-                int nLocal14 = sub_0000000140491090(pLocal4, 100);
+                int nLocal14 = sub_0000000140491090((D2SeedStrc*)pLocal4, 100);
                 int nLocal15 = 0;
                 if (nLocal7 > 0 && pLocal3 && UNITS_TestCollisionWithUnit(pArg2, pLocal3, 4))
                     nLocal15 = 1;
@@ -147,7 +150,7 @@ void sub_0000000140EC6800(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC6800* pArg
             }
             else
                 sub_0000000140CC8570(pArg1, pArg2, 6);
-            if (sub_0000000140491090(pLocal4, 100) < 50 - nLocal9)
+            if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < 50 - nLocal9)
                 pLocal5->n48 = 0;
             break;
         }
@@ -158,9 +161,9 @@ void sub_0000000140EC6800(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC6800* pArg
         break;
     case 3:
         nLocal10 = 0;
-        if (sub_0000000140491090(pLocal4, 100) < nLocal9 + 80)
+        if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < nLocal9 + 80)
         {
-            if (sub_0000000140491090(pLocal4, 100) < 80 - nLocal9)
+            if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < 80 - nLocal9)
                 sub_0000000140CC9740(pArg1, pArg2, 4, pLocal3);
             else
                 sub_0000000140CC7D20(pArg1, pArg2, pLocal6->an1D4[2], pLocal6->an1C4[2], pLocal3, 0, 0, 0);
@@ -184,9 +187,9 @@ void sub_0000000140EC6800(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC6800* pArg
         break;
     default:
         nLocal10 = 0;
-        if (sub_0000000140491090(pLocal4, 100) < 65)
+        if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < 65)
         {
-            if (sub_0000000140491090(pLocal4, 100) < 65 || nLocal1 > 5)
+            if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < 65 || nLocal1 > 5)
                 sub_0000000140CC84A0(pArg1, pArg2, pLocal3, 4, 0);
             else
             {

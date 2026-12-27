@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -50,12 +54,6 @@ struct Object_140EDD9D0
     unsigned char n38;                      // 0x38
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
-// iblis: differs the types here are placeholders, and the code is the same
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
@@ -135,12 +133,12 @@ void sub_0000000140EDD9D0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDD9D0* pArg
     D2SeedStrc* pLocal12 = UNITS_GetSeed(pArg2);
     int nLocal13 = nLocal5 * 2 + 8;
     pLocal9->n44 += 3;
-    if (pLocal4->an1C4[0] >= 0 && nLocal3 == 0 && pLocal9->n48 < nLocal13 && sub_0000000140491090(pLocal12, 100) < pLocal9->n44)
+    if (pLocal4->an1C4[0] >= 0 && nLocal3 == 0 && pLocal9->n48 < nLocal13 && sub_0000000140491090((D2SeedStrc*)pLocal12, 100) < pLocal9->n44)
     {
-        int nLocal14 = sub_0000000140491090(pLocal12, 15) + 5;
+        int nLocal14 = sub_0000000140491090((D2SeedStrc*)pLocal12, 15) + 5;
         int nLocal15;
         int nLocal16;
-        if ((int)(long long)sub_0000000140490FC0(pLocal12, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp", 0x10F3))
+        if ((int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)pLocal12, 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp"), 0x10F3)))
         {
             nLocal15 = nLocal14;
             nLocal16 = sub_0000000140491100(pLocal12, nLocal14);
@@ -150,9 +148,9 @@ void sub_0000000140EDD9D0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDD9D0* pArg
             nLocal15 = sub_0000000140491100(pLocal12, nLocal14);
             nLocal16 = nLocal14;
         }
-        if ((int)(long long)sub_0000000140490FC0(pLocal12, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp", 0x10FD))
+        if ((int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)pLocal12, 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp"), 0x10FD)))
             nLocal15 = -nLocal15;
-        if ((int)(long long)sub_0000000140490FC0(pLocal12, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp", 0x10FF))
+        if ((int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)pLocal12, 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp"), 0x10FF)))
             nLocal16 = -nLocal16;
         int nLocal17 = UnitGetGameY(pLocal1) + nLocal16;
         int nLocal18 = UnitGetGameX(pLocal1) + nLocal15;
@@ -165,7 +163,7 @@ void sub_0000000140EDD9D0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDD9D0* pArg
     }
     if (nLocal2 > 5)
     {
-        if (sub_0000000140491090(pLocal12, 100) < 5 && nLocal8 < 50)
+        if (sub_0000000140491090((D2SeedStrc*)pLocal12, 100) < 5 && nLocal8 < 50)
         {
             sub_0000000140CC9B00(pArg2, 7, 100, 0);
             int nLocal21 = UnitGetGameY(pLocal1);
@@ -176,10 +174,10 @@ void sub_0000000140EDD9D0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDD9D0* pArg
         int nLocal23;
         int nLocal24;
         UNIT* pLocal25 = (UNIT*)AIUTIL_SelectAiTargetWithCollisionCheck(pArg1, pArg2, &nLocal23, &nLocal24);
-        if (pLocal25 && !AIUTIL_IsGettingHit(pArg2) && sub_0000000140491090(pLocal12, 100) < 80)
+        if (pLocal25 && !AIUTIL_IsGettingHit(pArg2) && sub_0000000140491090((D2SeedStrc*)pLocal12, 100) < 80)
         {
             int nLocal26 = nLocal5 * 10 + 40;
-            if (pLocal4->an1C4[1] >= 0 && sub_0000000140491090(pLocal12, 100) < nLocal26)
+            if (pLocal4->an1C4[1] >= 0 && sub_0000000140491090((D2SeedStrc*)pLocal12, 100) < nLocal26)
             {
                 sub_0000000140CC7D20(pArg1, pArg2, pLocal4->an1D4[1], pLocal4->an1C4[1], pLocal25, 0, 0, 0);
                 return;
@@ -197,7 +195,7 @@ void sub_0000000140EDD9D0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDD9D0* pArg
                 return;
         }
     }
-    if (sub_0000000140491090(pLocal12, 100) < 30 && nLocal2 < 12)
+    if (sub_0000000140491090((D2SeedStrc*)pLocal12, 100) < 30 && nLocal2 < 12)
     {
         sub_0000000140CC9B00(pArg2, 7, 100, 0);
         if (sub_0000000140CC8E60(pArg1, pArg2, pLocal1, (unsigned char)(12 - nLocal2), 0))

@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -19,13 +23,8 @@ struct Object_140EB6B70_1
     int n18;                            // 0x18
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the object is seen here through a placeholder type of this unit
 int RoomGetLevelID(void*);   // 0x000000014090C630
 int sub_00000001409A27E0(UNIT*, int, int);   // 0x00000001409A27E0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_00000001409FDE50(UNIT*, UNIT*, int, int*);   // 0x00000001409FDE50
@@ -36,8 +35,11 @@ D2GameStrc* SUNIT_GetGameFromUnit(UNIT*);   // 0x0000000140C9CF50
 int sub_0000000140E8FF90(UNIT*, UNIT*);   // 0x0000000140E8FF90
 int sub_0000000140E90600(UNIT*, UNIT*);   // 0x0000000140E90600
 int sub_0000000140EB6420(void*, void*, void*, void*, int, int);   // 0x0000000140EB6420
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140EB65F0(void*, void*, void*, void*, int, int, int, int);   // 0x0000000140EB65F0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140EB6810(void*, void*, void*, void*, int, int, int, int, int);   // 0x0000000140EB6810
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140EB6B70
 int sub_0000000140EB6B70(void* pArg1, void* pArg2, Object_140EB6B70* pArg3, void* pArg4, int nArg5, int nArg6, Object_140EB6B70_1* pArg7)
@@ -56,7 +58,7 @@ int sub_0000000140EB6B70(void* pArg1, void* pArg2, Object_140EB6B70* pArg3, void
         {
             return 4;
         }
-        if (sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg2), 100) < 8)
+        if (sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed((UNIT*)pArg2)), 100) < 8)
         {
             return 9;
         }
