@@ -171,7 +171,7 @@ void* sub_0000000141974FF0();   // 0x0000000141974FF0
 void* sub_00000001419855E0();   // 0x00000001419855E0
 void* sub_0000000141985900(Streamer*, void*, void*, int);   // 0x0000000141985900
 void* sub_0000000141A00380();   // 0x0000000141A00380
-void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+void LogWrite(void*, int, void*, int, char const*, ...);   // 0x00000001437D6450
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 int D2CMPSpriteBuildName(Object_143E94DD0*, void*);   // 0x0000000143E94DD0
 int D2CMPSpriteBuildPath(Object_143E95360*, void*, void*, void*);   // 0x0000000143E95360
@@ -261,7 +261,7 @@ int sub_0000000143E96410(void* pArg1, Object_143E96410* pArg2, void* pArg3, int 
         D2CMPSpriteBuildName((Object_143E94DD0*)pArg2, &tLocal10);
         Object_143E96410_4 tLocal11;
         D2CMPSpriteBuildPath((Object_143E95360*)pArg2, &tLocal11, (void*)(unsigned long long)(unsigned int)sub_0000000140547660(&tLocal11), &tLocal10);
-        LogWrite("sValidateSynchLoadDirectionBlock", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2CMP\\src\\SpriteCache.cpp", 758, "There are differences between the CEL Data and the Cel File: %s", &tLocal11);
+        LogWrite((void*)"sValidateSynchLoadDirectionBlock", 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2CMP\\src\\SpriteCache.cpp", 758, "There are differences between the CEL Data and the Cel File: %s", &tLocal11);
         return 0;
     }
 #line 762 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2CMP\\src\\SpriteCache.cpp"
