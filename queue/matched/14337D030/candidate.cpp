@@ -13,10 +13,10 @@ void VectorConstructorIterator(long long, long long, long long, void(*)(void*));
 void sub_000000014337D4C0(void*);   // 0x000000014337D4C0
 
 // 0x000000014337D030
-void* sub_000000014337D030(Object_14337D030* pArg1, int nArg2, void* pArg3)
+void* sub_000000014337D030(Object_14337D030* pArg1, int NumQueues, void* Generation)
 {
-    pArg1->p00 = pArg3;
-    pArg1->n08 = nArg2;
+    pArg1->p00 = Generation;
+    pArg1->n08 = NumQueues;
     VectorConstructorIterator((long long)(&pArg1->n20), 16, 1, (void(*)(void*))sub_000000014337D4C0);
     return pArg1;
 }

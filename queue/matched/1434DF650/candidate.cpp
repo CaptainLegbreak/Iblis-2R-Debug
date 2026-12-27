@@ -16,27 +16,28 @@ struct Interface_1434DF650
 void sub_00000001419B8550(void*, void*);   // 0x00000001419B8550
 namespace bc { 
 IAllocator_415AEB00* AllocatorInstance();   // 0x00000001436E8960
+// iblis: differs the types here are placeholders, and the code is the same
 }
 
 // 0x00000001434DF650
-void* sub_00000001434DF650(void* pArg1, void* pArg2, unsigned long long nArg3, unsigned char nArg4)
+void* sub_00000001434DF650(void* pArg1, void* n, unsigned long long nArg3, unsigned char embed)
 {
 #line 1001 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\include\\bc\\function.h"
     D2_ASSERT_TEXT(nArg3 <= 16, "align <= BC_DEFAULT_ALLOC_ALIGNMENT");
     void* pLocal2;
-    if (nArg4 && pArg2 <= (void*)40 && nArg3 <= 8)
+    if (embed && n <= (void*)40 && nArg3 <= 8)
     {
         pLocal2 = pArg1;
     }
     else
     {
         void* pLocal3 = bc::AllocatorInstance();
-        pLocal2 = ((Interface_1434DF650*)pLocal3)->vf1(pArg2, 16);
+        pLocal2 = ((Interface_1434DF650*)pLocal3)->vf1(n, 16);
     }
-    void* pLocal1 = pLocal2;
-    if (pLocal1 != pArg1)
+    void* p = pLocal2;
+    if (p != pArg1)
     {
-        sub_00000001419B8550(pArg1, pLocal1);
+        sub_00000001419B8550(pArg1, p);
     }
-    return pLocal1;
+    return p;
 }

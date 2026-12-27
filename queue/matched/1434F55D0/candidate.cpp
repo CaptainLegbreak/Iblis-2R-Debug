@@ -8,24 +8,25 @@ struct Object_1434F55D0
 };
 
 void* sub_00000001434FB670(void*);   // 0x00000001434FB670
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001434FBB50(void*);   // 0x00000001434FBB50
 void* sub_00000001434FBCE0(void*);   // 0x00000001434FBCE0
 
 // 0x00000001434F55D0
 int sub_00000001434F55D0()
 {
-    void* pLocal1;
-    sub_00000001434FB670(&pLocal1);
-    int nLocal2 = ((Object_1434F55D0*)sub_00000001434FBCE0(&pLocal1))->n20;
-    sub_00000001434FBB50(&pLocal1);
-    int nLocal3 = 0;
-    if (nLocal2 & 1)
+    void* glob;
+    sub_00000001434FB670(&glob);
+    int access = ((Object_1434F55D0*)sub_00000001434FBCE0(&glob))->n20;
+    sub_00000001434FBB50(&glob);
+    int flags = 0;
+    if (access & 1)
     {
-        nLocal3 |= 1;
+        flags |= 1;
     }
-    if (nLocal2 & 2)
+    if (access & 2)
     {
-        nLocal3 |= 2;
+        flags |= 2;
     }
-    return nLocal3;
+    return flags;
 }

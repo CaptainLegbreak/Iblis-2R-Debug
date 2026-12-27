@@ -3,16 +3,16 @@
 enum class Byte : unsigned char {};
 
 // 0x00000001433CB1B0
-bool sub_00000001433CB1B0(unsigned char nArg1, unsigned char nArg2)
+bool sub_00000001433CB1B0(unsigned char breakLevel, unsigned char logLevel)
 {
-    switch (Byte(nArg1))
+    switch (Byte(breakLevel))
     {
     case Byte(1):
-        return Byte(nArg2) >= Byte(2);
+        return Byte(logLevel) >= Byte(2);
     case Byte(2):
-        return Byte(nArg2) >= Byte(1);
+        return Byte(logLevel) >= Byte(1);
     case Byte(3):
-        return Byte(nArg2) >= Byte(0);
+        return Byte(logLevel) >= Byte(0);
     }
     return false;
 }

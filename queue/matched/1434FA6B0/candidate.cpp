@@ -5,19 +5,19 @@ void* sub_00000001434FA4E0(void*, void*);   // 0x00000001434FA4E0
 bool sub_00000001434FBE70(void*, void*, int);   // 0x00000001434FBE70
 
 // 0x00000001434FA6B0
-void* sub_00000001434FA6B0(void** pArg1, void** pArg2, int* pArg3, unsigned char nArg4)
+void* sub_00000001434FA6B0(void** first, void** last, int* value, unsigned char comp)
 {
-    while (pArg1 != pArg2)
+    while (first != last)
     {
-        void** pLocal1 = pArg1;
-        sub_00000001434FA420(&pLocal1, (void*)((long long)sub_00000001434FA4E0(pArg1, pArg2) / 2));
-        if (sub_00000001434FBE70(&nArg4, *pLocal1, *pArg3))
+        void** mid = first;
+        sub_00000001434FA420(&mid, (void*)((long long)sub_00000001434FA4E0(first, last) / 2));
+        if (sub_00000001434FBE70(&comp, *mid, *value))
         {
-            pArg1 = pLocal1;
-            ++pArg1;
+            first = mid;
+            ++first;
         }
         else
-            pArg2 = pLocal1;
+            last = mid;
     }
-    return pArg1;
+    return first;
 }

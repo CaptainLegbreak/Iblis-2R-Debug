@@ -110,7 +110,7 @@ struct Interface_1433A4C60
 void* sub_0000000143380410(void*, void*);   // 0x0000000143380410
 
 // 0x00000001433A4C60
-void sub_00000001433A4C60(Object_1433A4C60* pArg1, void* pArg2, unsigned int nArg3, unsigned int nArg4, int nArg5, unsigned int nArg6, void* pArg7)
+void sub_00000001433A4C60(Object_1433A4C60* pArg1, void* d3dDevice, unsigned int nArg3, unsigned int nArg4, int nArg5, unsigned int nArg6, void* cBufferViews)
 {
 #line 543 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx12\\dx12_backend.cpp"
     D2_ASSERT_TEXT(nArg3 < pArg1->n38, "slot < m_slotCount");
@@ -118,8 +118,8 @@ void sub_00000001433A4C60(Object_1433A4C60* pArg1, void* pArg2, unsigned int nAr
 #line 545 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx12\\dx12_backend.cpp"
     D2_ASSERT_TEXT(nArg4 < pLocal1->n08, "rangeIndex < layout.rangeCount");
     Object_1433A4C60_4* pLocal2 = (Object_1433A4C60_4*)((Object_1433A4C60_3*)pLocal1->p00 + nArg4);
-    unsigned int nLocal3 = pLocal2->n00;
-    if (nLocal3 >= 7)
+    unsigned int stageIndex = pLocal2->n00;
+    if (stageIndex >= 7)
     {
         return;
     }
@@ -129,21 +129,21 @@ void sub_00000001433A4C60(Object_1433A4C60* pArg1, void* pArg2, unsigned int nAr
     D2_ASSERT_TEXT(nArg5 + nArg6 <= pLocal2->n0C, "descIndex + count <= range.count");
 #line 555 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx12\\dx12_backend.cpp"
     D2_ASSERT_TEXT(nArg5 + nArg6 + pLocal2->n04 <= 14, "descIndex + count + range.baseRegister <= pmMaxConstantBuffersPerStage");
-    unsigned int nLocal4 = pArg1->p28->p18->n100;
-    int nLocal5 = nLocal3 * 14 + pLocal2->n04 + nArg5;
-    void* pLocal6 = (char*)pArg1->p58 + (nLocal5 * nLocal4);
-    void* pLocal7 = sub_0000000143380410(&pArg1->n40, (void*)(unsigned long long)(unsigned int)(pLocal1->n10 + pLocal2->n08 + nArg5));
-    unsigned int nLocal8 = 0;
-    for (; nLocal8 < nArg6; ++nLocal8)
+    unsigned int descriptorSize = pArg1->p28->p18->n100;
+    int baseIndex = stageIndex * 14 + pLocal2->n04 + nArg5;
+    void* ownedCbvHandle = (char*)pArg1->p58 + (baseIndex * descriptorSize);
+    void* cpuHandles = sub_0000000143380410(&pArg1->n40, (void*)(unsigned long long)(unsigned int)(pLocal1->n10 + pLocal2->n08 + nArg5));
+    unsigned int i = 0;
+    for (; i < nArg6; ++i)
     {
-        Object_1433A4C60_8* pLocal9 = (Object_1433A4C60_8*)(&((Object_1433A4C60_7*)pArg7)[nLocal8].n00);
-        Object_1433A4C60_10* pLocal10 = (Object_1433A4C60_10*)pLocal9->p00;
-        Object_1433A4C60_9 tLocal11;
-        tLocal11.n08 = pLocal9->n0C;
-        tLocal11.p00 = (char*)pLocal10->p18 + pLocal9->n08;
-        ((Interface_1433A4C60*)pArg2)->vf17(&tLocal11, pLocal6);
-        ((long long*)pLocal7)[nLocal8] = (long long)pLocal6;
-        pLocal6 = &((char*)pLocal6)[nLocal4];
+        Object_1433A4C60_8* cBufferView = (Object_1433A4C60_8*)(&((Object_1433A4C60_7*)cBufferViews)[i].n00);
+        Object_1433A4C60_10* buffer = (Object_1433A4C60_10*)cBufferView->p00;
+        Object_1433A4C60_9 d3dCbvDesc;
+        d3dCbvDesc.n08 = cBufferView->n0C;
+        d3dCbvDesc.p00 = (char*)buffer->p18 + cBufferView->n08;
+        ((Interface_1433A4C60*)d3dDevice)->vf17(&d3dCbvDesc, ownedCbvHandle);
+        ((long long*)cpuHandles)[i] = (long long)ownedCbvHandle;
+        ownedCbvHandle = &((char*)ownedCbvHandle)[descriptorSize];
     }
     pArg1->p08 = (void*)((long long)pArg1->p08 | 1ULL << nArg3);
 }

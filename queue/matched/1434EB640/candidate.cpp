@@ -9,13 +9,15 @@
 
 int sub_00000001434F19F0(void*);   // 0x00000001434F19F0
 int sub_00000001434F5640(void*, void*, int, void*, void*, void*, void*, int);   // 0x00000001434F5640
+// iblis: differs the types here are placeholders, and the code is the same
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001434EB640
-int sub_00000001434EB640(void* pArg1, char* pArg2, int nArg3, void** pArg4)
+int sub_00000001434EB640(void* archivehandle, char* pArg2, int flags, void** existsInArchive)
 {
-    int nLocal1 = 0;
+    int intrn_valresult = 0;
     while (true)
     {
         if (!pArg2)
@@ -30,26 +32,26 @@ int sub_00000001434EB640(void* pArg1, char* pArg2, int nArg3, void** pArg4)
             D2_ASSERT_FAIL("*filename");
             break;
         }
-        nLocal1 = 1;
+        intrn_valresult = 1;
         break;
     }
-    if (nLocal1 == 0)
+    if (intrn_valresult == 0)
     {
         sub_00000001437D6850(87);
         return 0;
     }
     if (0 != 1)
-        LogWrite((char const*)"SFileTraceFileInternal", 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp", 0xF2A, (char const*)"SFileFileExistsEx(%p, \"%s\", 0x%x, )", pArg1, pArg2, nArg3);
-    void* pLocal2 = nullptr;
-    if (pArg4)
-        *pArg4 = nullptr;
-    int nLocal3 = sub_00000001434F5640(pArg1, pArg2, nArg3, nullptr, pArg4 ? &pLocal2 : nullptr, nullptr, nullptr, 0);
-    if (nLocal3 == 3)
-        nLocal3 = 0;
-    if (pArg4 && pLocal2)
+        LogWrite((char const*)"SFileTraceFileInternal", 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp", 0xF2A, (char const*)"SFileFileExistsEx(%p, \"%s\", 0x%x, )", archivehandle, pArg2, flags);
+    void* archiveptr = nullptr;
+    if (existsInArchive)
+        *existsInArchive = nullptr;
+    int exists = sub_00000001434F5640(archivehandle, pArg2, flags, nullptr, existsInArchive ? &archiveptr : nullptr, nullptr, nullptr, 0);
+    if (exists == 3)
+        exists = 0;
+    if (existsInArchive && archiveptr)
     {
-        *pArg4 = pLocal2;
-        sub_00000001434F19F0(pLocal2);
+        *existsInArchive = archiveptr;
+        sub_00000001434F19F0(archiveptr);
     }
-    return nLocal3;
+    return exists;
 }

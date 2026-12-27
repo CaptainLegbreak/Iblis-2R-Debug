@@ -44,24 +44,24 @@ void sub_0000000140A26BD0(void*);   // 0x0000000140A26BD0
 void sub_00000001433AD1C0(Object_1433AD1C0*);   // 0x00000001433AD1C0
 
 // 0x00000001433AC990
-void sub_00000001433AC990(Object_1433AD1C0* pArg1, Object_1433AC990* pArg2, void* pArg3)
+void sub_00000001433AC990(Object_1433AD1C0* pArg1, Object_1433AC990* fence_, void* pArg3)
 {
-    Object_1433AC990* pLocal1 = pArg2;
-    void* pLocal2;
-    sub_0000000140A26B90(&pLocal2, &pArg1->n28);
+    Object_1433AC990* fence = fence_;
+    void* lock;
+    sub_0000000140A26B90(&lock, &pArg1->n28);
     if (pArg1->nA8 < 0)
     {
-        sub_0000000140A26BD0(&pLocal2);
+        sub_0000000140A26BD0(&lock);
         return;
     }
     sub_00000001433AD1C0(pArg1);
-    int nLocal3 = pArg1->p30->Slot14(pLocal1->p10, pArg3);
-    if (nLocal3 < 0)
+    int hr = pArg1->p30->Slot14(fence->p10, pArg3);
+    if (hr < 0)
     {
-        pArg1->nA8 = nLocal3;
+        pArg1->nA8 = hr;
         pArg1->pB0 = (void*)"Signal";
-        sub_0000000140A26BD0(&pLocal2);
+        sub_0000000140A26BD0(&lock);
         return;
     }
-    sub_0000000140A26BD0(&pLocal2);
+    sub_0000000140A26BD0(&lock);
 }

@@ -32,6 +32,7 @@ void* sub_0000000143376900(void*, void*);   // 0x0000000143376900
 void* sub_0000000143378DD0(void*, void*);   // 0x0000000143378DD0
 void sub_000000014337F160(void*);   // 0x000000014337F160
 int sub_0000000143399130(void*, void*, void*, void*, int);   // 0x0000000143399130
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001433B2D90(void*);   // 0x00000001433B2D90
 void* sub_00000001433B2DB0(void*);   // 0x00000001433B2DB0
 void* sub_00000001433B5E90(void*);   // 0x00000001433B5E90
@@ -39,22 +40,22 @@ void* sub_00000001433B5E90(void*);   // 0x00000001433B5E90
 // 0x00000001433AD1C0
 void sub_00000001433AD1C0(Object_1433AD1C0* pArg1)
 {
-    int nLocal1 = (int)sub_00000001433B5E90(&pArg1->n58);
-    if (nLocal1 == 0)
+    int cmdListCount = (int)sub_00000001433B5E90(&pArg1->n58);
+    if (cmdListCount == 0)
         return;
-    void* pLocal2 = sub_00000001433B2D90(&pArg1->n58);
-    void* pLocal3 = sub_00000001433B2DB0(&pArg1->n70);
-    void* pLocal4;
-    sub_0000000143378DD0(&pLocal4, pArg1);
-    Object_1433AD1C0_1 tLocal5;
-    sub_0000000143376900(&tLocal5, &pLocal4);
-    int nLocal6 = sub_0000000143399130(&pArg1->p20->n2D0, pArg1->p30, pLocal2, pLocal3, nLocal1);
-    if (nLocal6 < 0)
+    void* d3dLists = sub_00000001433B2D90(&pArg1->n58);
+    void* residencySets = sub_00000001433B2DB0(&pArg1->n70);
+    void* AtScopeExit;
+    sub_0000000143378DD0(&AtScopeExit, pArg1);
+    Object_1433AD1C0_1 _scopeGuard4;
+    sub_0000000143376900(&_scopeGuard4, &AtScopeExit);
+    int hr = sub_0000000143399130(&pArg1->p20->n2D0, pArg1->p30, d3dLists, residencySets, cmdListCount);
+    if (hr < 0)
     {
-        pArg1->nA8 = nLocal6;
+        pArg1->nA8 = hr;
         pArg1->pB0 = (void*)"ExecuteCommandLists";
-        sub_000000014337F160(&tLocal5);
+        sub_000000014337F160(&_scopeGuard4);
         return;
     }
-    sub_000000014337F160(&tLocal5);
+    sub_000000014337F160(&_scopeGuard4);
 }

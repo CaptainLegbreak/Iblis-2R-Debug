@@ -54,18 +54,19 @@ struct Interface_143392390
 
 void sub_0000000143365CF0(void*, void*);   // 0x0000000143365CF0
 void sub_000000014339A0A0(void*);   // 0x000000014339A0A0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001433B33D0(void*);   // 0x00000001433B33D0
 
 // 0x0000000143392390
-void sub_0000000143392390(Object_143392390* pArg1, void* pArg2, void* pArg3, Object_143392390_3* pArg4)
+void sub_0000000143392390(Object_143392390* pArg1, void* srcBuffer_, void* dstBuffer_, Object_143392390_3* pArg4)
 {
-    Object_143392390_2* pLocal1 = (Object_143392390_2*)pArg2;
-    Object_143392390_1* pLocal2 = (Object_143392390_1*)pArg3;
+    Object_143392390_2* srcBuffer = (Object_143392390_2*)srcBuffer_;
+    Object_143392390_1* dstBuffer = (Object_143392390_1*)dstBuffer_;
     if (!sub_00000001433B33D0(&pArg1->n38))
     {
         sub_000000014339A0A0(pArg1);
     }
-    ((Interface_143392390*)pArg1->p30)->vf15(pLocal2->p10, (unsigned long long)pArg4->n04, pLocal1->p10, (void*)(unsigned long long)pArg4->n00, (void*)(unsigned long long)pArg4->n08);
-    sub_0000000143365CF0(pArg1->p58, pLocal1->p68);
-    sub_0000000143365CF0(pArg1->p58, pLocal2->p68);
+    ((Interface_143392390*)pArg1->p30)->vf15(dstBuffer->p10, (unsigned long long)pArg4->n04, srcBuffer->p10, (void*)(unsigned long long)pArg4->n00, (void*)(unsigned long long)pArg4->n08);
+    sub_0000000143365CF0(pArg1->p58, srcBuffer->p68);
+    sub_0000000143365CF0(pArg1->p58, dstBuffer->p68);
 }

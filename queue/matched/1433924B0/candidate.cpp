@@ -102,42 +102,43 @@ int sub_00000001432B3BC0(Object_1432B3BC0*);   // 0x00000001432B3BC0
 int sub_00000001433648C0(int, int, int);   // 0x00000001433648C0
 void sub_0000000143365CF0(void*, void*);   // 0x0000000143365CF0
 void sub_000000014339A0A0(void*);   // 0x000000014339A0A0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001433B33D0(void*);   // 0x00000001433B33D0
 int sub_00000001433C7FD0(unsigned char);   // 0x00000001433C7FD0
 int sub_00000001433C8060(unsigned char);   // 0x00000001433C8060
 int sub_00000001433C8210(unsigned char);   // 0x00000001433C8210
 
 // 0x00000001433924B0
-void sub_00000001433924B0(Object_1433924B0_2* pArg1, Object_1433924B0* pArg2, Object_1433924B0_1* pArg3, Object_1433924B0_4* pArg4)
+void sub_00000001433924B0(Object_1433924B0_2* pArg1, Object_1433924B0* srcBuffer_, Object_1433924B0_1* dstTexture_, Object_1433924B0_4* region)
 {
-    Object_1433924B0* pLocal1 = pArg2;
-    Object_1433924B0_1* pLocal2 = pArg3;
+    Object_1433924B0* srcBuffer = srcBuffer_;
+    Object_1433924B0_1* dstTexture = dstTexture_;
     if (!sub_00000001433B33D0(&pArg1->n38))
         sub_000000014339A0A0(pArg1);
-    unsigned char nLocal3 = Format((Object_1432B3A10*)(&pLocal2->n18));
-    Object_1433924B0_3 tLocal4;
-    tLocal4 = pArg4->t1C;
-    if (sub_00000001432B1720(pmGetFormatTypeFlags(sub_00000001433C7FD0(nLocal3), 16)))
+    unsigned char format = Format((Object_1432B3A10*)(&dstTexture->n18));
+    Object_1433924B0_3 extent;
+    extent = region->t1C;
+    if (sub_00000001432B1720(pmGetFormatTypeFlags(sub_00000001433C7FD0(format), 16)))
     {
-        int nLocal5 = sub_00000001433C8060(nLocal3);
-        int nLocal6 = sub_00000001433C8210(nLocal3);
-        tLocal4.n00 = bcAlignUp(tLocal4.n00, nLocal5);
-        tLocal4.n04 = bcAlignUp(tLocal4.n04, nLocal6);
+        int blockWidth = sub_00000001433C8060(format);
+        int blockHeight = sub_00000001433C8210(format);
+        extent.n00 = bcAlignUp(extent.n00, blockWidth);
+        extent.n04 = bcAlignUp(extent.n04, blockHeight);
     }
-    Object_1433924B0_5 tLocal7;
-    tLocal7.p00 = pLocal1->p10;
-    tLocal7.n08 = 1;
-    tLocal7.p10 = (void*)(unsigned long long)pArg4->n00;
-    tLocal7.n18 = g_00000001481A4510[(unsigned long long)(unsigned int)nLocal3];
-    tLocal7.n1C = tLocal4.n00;
-    tLocal7.n20 = tLocal4.n04;
-    tLocal7.n24 = tLocal4.n08;
-    tLocal7.n28 = pArg4->n04;
-    Object_1433924B0_6 tLocal8;
-    tLocal8.p00 = pLocal2->p10;
-    tLocal8.n08 = 0;
-    tLocal8.n10 = sub_00000001433648C0(pArg4->n0C, pArg4->n08, sub_00000001432B3BC0((Object_1432B3BC0*)(&pLocal2->n18)));
-    pArg1->p30->Slot16(&tLocal8, pArg4->n10, pArg4->n14, pArg4->n18, &tLocal7, nullptr);
-    sub_0000000143365CF0(pArg1->p58, pLocal1->p68);
-    sub_0000000143365CF0(pArg1->p58, pLocal2->p68);
+    Object_1433924B0_5 srcLocation;
+    srcLocation.p00 = srcBuffer->p10;
+    srcLocation.n08 = 1;
+    srcLocation.p10 = (void*)(unsigned long long)region->n00;
+    srcLocation.n18 = g_00000001481A4510[(unsigned long long)(unsigned int)format];
+    srcLocation.n1C = extent.n00;
+    srcLocation.n20 = extent.n04;
+    srcLocation.n24 = extent.n08;
+    srcLocation.n28 = region->n04;
+    Object_1433924B0_6 dstLocation;
+    dstLocation.p00 = dstTexture->p10;
+    dstLocation.n08 = 0;
+    dstLocation.n10 = sub_00000001433648C0(region->n0C, region->n08, sub_00000001432B3BC0((Object_1432B3BC0*)(&dstTexture->n18)));
+    pArg1->p30->Slot16(&dstLocation, region->n10, region->n14, region->n18, &srcLocation, nullptr);
+    sub_0000000143365CF0(pArg1->p58, srcBuffer->p68);
+    sub_0000000143365CF0(pArg1->p58, dstTexture->p68);
 }

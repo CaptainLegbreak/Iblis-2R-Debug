@@ -6,7 +6,7 @@ struct TypeInfo_143468C70
 };
 
 // 0x0000000143468C70
-bool sub_0000000143468C70(TypeInfo_143468C70* pArg1, TypeInfo_143468C70* pArg2)
+bool sub_0000000143468C70(TypeInfo_143468C70* pArg1, TypeInfo_143468C70* _Other)
 {
-    return __std_type_info_compare(&pArg1->m_data, &pArg2->m_data) != 0;
+    return __std_type_info_compare(&pArg1->m_data, &_Other->m_data) != 0;
 }

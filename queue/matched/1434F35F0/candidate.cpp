@@ -24,30 +24,31 @@ void* sub_0000000140901570(void*, void*);   // 0x0000000140901570
 void* sub_00000001409015B0(void*, void*);   // 0x00000001409015B0
 char const* ReadFileUnbuffered(int);   // 0x00000001434F22C0
 int sub_00000001434F2530(void*, int, void*, int, void*, int);   // 0x00000001434F2530
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001437D66F0(int, void*, int, void*, unsigned char, int, int, int);   // 0x00000001437D66F0
 // iblis: differs the caller passes 8 arguments
 
 // 0x00000001434F35F0
-unsigned int sub_00000001434F35F0(Object_1434F35F0_1* pArg1, int nArg2, void* pArg3, int nArg4)
+unsigned int sub_00000001434F35F0(Object_1434F35F0_1* file, int location, void* buffer, int bytes)
 {
-    unsigned int nLocal2;
-    int nLocal1 = sub_00000001434F2530(pArg1, nArg2, pArg3, nArg4, &nLocal2, 0);
-    if (!nLocal1)
+    unsigned int bytesread;
+    int cachedReadError = sub_00000001434F2530(file, location, buffer, bytes, &bytesread, 0);
+    if (!cachedReadError)
     {
-        return nLocal2;
+        return bytesread;
     }
-    int nLocal3 = sub_00000001434F2530(pArg1, nArg2, pArg3, nArg4, &nLocal2, 1);
-    if (!nLocal3)
+    int rawReadError = sub_00000001434F2530(file, location, buffer, bytes, &bytesread, 1);
+    if (!rawReadError)
     {
-        return nLocal2;
+        return bytesread;
     }
-    Object_1434F35F0 tLocal4;
-    sub_00000001409015B0(&tLocal4, (void*)"File        = ");
-    sub_0000000140901570(&tLocal4, &pArg1->n1C);
-    sub_0000000140901570(&tLocal4, (void*)"\nCached Read = ");
-    sub_0000000140901570(&tLocal4, (void*)ReadFileUnbuffered(nLocal1));
-    sub_0000000140901570(&tLocal4, (void*)"\nRaw Read    = ");
-    sub_0000000140901570(&tLocal4, (void*)ReadFileUnbuffered(nLocal3));
-    sub_00000001437D66F0(-0x7AEFFF7D, &pArg1->p130->n24, -4, &tLocal4, 0, 1, 0, 0x11111111);
+    Object_1434F35F0 szDescription;
+    sub_00000001409015B0(&szDescription, (void*)"File        = ");
+    sub_0000000140901570(&szDescription, &file->n1C);
+    sub_0000000140901570(&szDescription, (void*)"\nCached Read = ");
+    sub_0000000140901570(&szDescription, (void*)ReadFileUnbuffered(cachedReadError));
+    sub_0000000140901570(&szDescription, (void*)"\nRaw Read    = ");
+    sub_0000000140901570(&szDescription, (void*)ReadFileUnbuffered(rawReadError));
+    sub_00000001437D66F0(-0x7AEFFF7D, &file->p130->n24, -4, &szDescription, 0, 1, 0, 0x11111111);
     return 0;
 }

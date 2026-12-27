@@ -14,9 +14,9 @@ struct Object_1434FABB0_1
 void* sub_00000001434FA570(void*, void*);   // 0x00000001434FA570
 
 // 0x00000001434FABB0
-void* sub_00000001434FABB0(Object_1434FABB0* pArg1, Object_1434FABB0_1* pArg2)
+void* sub_00000001434FABB0(Object_1434FABB0* pArg1, Object_1434FABB0_1* r)
 {
     void* pLocal1 = 0;
-    pArg1->p00 = sub_00000001434FA570(&pArg2->n00, &pLocal1);
+    pArg1->p00 = sub_00000001434FA570(&r->n00, &pLocal1);
     return pArg1;
 }

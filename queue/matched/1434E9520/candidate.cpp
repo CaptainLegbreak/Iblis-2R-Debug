@@ -21,10 +21,10 @@ int sub_00000001434ED2A0(void*, void*);   // 0x00000001434ED2A0
 void sub_00000001434FA0C0(void*, void*);   // 0x00000001434FA0C0
 
 // 0x00000001434E9520
-bool sub_00000001434E9520(Object_1434E9520* pArg1, void* pArg2) noexcept
+bool sub_00000001434E9520(Object_1434E9520* pArg1, void* filename) noexcept
 {
 #line 442 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp"
     D2_ASSERT_TEXT(!sub_00000001434E94E0(pArg1), "!is_open()");
-    sub_00000001434FA0C0(&pArg1->n20, pArg2);
-    return sub_00000001434ED2A0(pArg2, &pArg1->n18) != 0;
+    sub_00000001434FA0C0(&pArg1->n20, filename);
+    return sub_00000001434ED2A0(filename, &pArg1->n18) != 0;
 }

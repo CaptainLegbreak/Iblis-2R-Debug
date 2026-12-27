@@ -35,20 +35,20 @@ void* sub_000000014350A1A0(void*, int, int, int, int);   // 0x000000014350A1A0
 void* sub_000000014350A390(void*, void*);   // 0x000000014350A390
 
 // 0x00000001434F4700
-void sub_00000001434F4700(void* pArg1, unsigned int nArg2)
+void sub_00000001434F4700(void* pBlockTbl, unsigned int dwBlockTblEntries)
 {
-    Object_1434F4700_3* pLocal1 = (Object_1434F4700_3*)((char*)pArg1 + -16 + (unsigned long long)nArg2 * 16);
-    Object_1434F4700_1* pLocal2 = (Object_1434F4700_1*)((char*)pArg1 + -56 + (unsigned long long)nArg2 * 56);
-    unsigned int nLocal3 = 0;
-    for (; nLocal3 < nArg2; ++nLocal3, pLocal2 = (Object_1434F4700_1*)((char*)pLocal2 - 56), pLocal1 = (Object_1434F4700_3*)((char*)pLocal1 - 16))
+    Object_1434F4700_3* pFile = (Object_1434F4700_3*)((char*)pBlockTbl + -16 + (unsigned long long)dwBlockTblEntries * 16);
+    Object_1434F4700_1* pMem = (Object_1434F4700_1*)((char*)pBlockTbl + -56 + (unsigned long long)dwBlockTblEntries * 56);
+    unsigned int i = 0;
+    for (; i < dwBlockTblEntries; ++i, pMem = (Object_1434F4700_1*)((char*)pMem - 56), pFile = (Object_1434F4700_3*)((char*)pFile - 16))
     {
         Object_1434F4700_2 tLocal4;
-        sub_000000014350A390(&pLocal2->n24, sub_000000014350A1A0(&tLocal4, 0, 0, 0, 0));
-        pLocal2->n20 = 0;
-        pLocal2->p18 = 0;
-        pLocal2->n10 = pLocal1->n0C;
-        pLocal2->n0C = pLocal1->n08;
-        pLocal2->n08 = pLocal1->n04;
-        pLocal2->p00 = (void*)(unsigned long long)pLocal1->n00;
+        sub_000000014350A390(&pMem->n24, sub_000000014350A1A0(&tLocal4, 0, 0, 0, 0));
+        pMem->n20 = 0;
+        pMem->p18 = 0;
+        pMem->n10 = pFile->n0C;
+        pMem->n0C = pFile->n08;
+        pMem->n08 = pFile->n04;
+        pMem->p00 = (void*)(unsigned long long)pFile->n00;
     }
 }

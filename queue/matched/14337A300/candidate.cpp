@@ -21,12 +21,12 @@ void* sub_000000014337C200(void*);   // 0x000000014337C200
 void sub_00000001433B58C0(void*, void*);   // 0x00000001433B58C0
 
 // 0x000000014337A300
-void* sub_000000014337A300(Object_14337A300* pArg1, void* pArg2, void* pArg3, void* pArg4)
+void* sub_000000014337A300(Object_14337A300* pArg1, void* cbvCpuDescriptorHeap, void* samplerHeapMemoryStream, void* generalHeapMemoryStream)
 {
     sub_000000014337BD20(pArg1);
-    pArg1->p18 = pArg2;
-    pArg1->p20 = pArg3;
-    pArg1->p28 = pArg4;
+    pArg1->p18 = cbvCpuDescriptorHeap;
+    pArg1->p20 = samplerHeapMemoryStream;
+    pArg1->p28 = generalHeapMemoryStream;
     pArg1->p30 = nullptr;
     pArg1->n38 = 0;
     sub_000000014337C200(&pArg1->n40);

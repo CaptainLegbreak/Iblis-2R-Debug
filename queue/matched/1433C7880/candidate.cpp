@@ -3,8 +3,8 @@
 void* sub_00000001433C7D80(unsigned short);   // 0x00000001433C7D80
 
 // 0x00000001433C7880
-void* sub_00000001433C7880(unsigned short nArg1)
+void* sub_00000001433C7880(unsigned short vendorId)
 {
-    void* pLocal1 = sub_00000001433C7D80(nArg1);
-    return pLocal1 ? pLocal1 : (void*)"Unknown";
+    void* s = sub_00000001433C7D80(vendorId);
+    return s ? s : (void*)"Unknown";
 }

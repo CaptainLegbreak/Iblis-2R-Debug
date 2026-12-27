@@ -42,49 +42,50 @@ struct Object_1433993F0
 };
 
 void* sub_00000001403361E0(void*, void*);   // 0x00000001403361E0
-void* sub_0000000140344000(void*, void*);   // 0x0000000140344000
+void* Min(void*, void*);   // 0x0000000140344000
 void* sub_0000000140547730(void*, void*);   // 0x0000000140547730
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001433993F0
-void sub_00000001433993F0(Object_1433993F0* pArg1, int nArg2, Object_1433993F0_1* pArg3, long long nArg4, Object_1433993F0_3** pArg5)
+void sub_00000001433993F0(Object_1433993F0* bounds, int slotCount, Object_1433993F0_1* layouts, long long numShaders, Object_1433993F0_3** shaders)
 {
-    sub_00000001403361E0(pArg1, (void*)((unsigned long long)(unsigned int)nArg2 << 3));
-    for (unsigned int nLocal1 = 0; nLocal1 < nArg2; ++nLocal1)
+    sub_00000001403361E0(bounds, (void*)((unsigned long long)(unsigned int)slotCount << 3));
+    for (unsigned int slot = 0; slot < slotCount; ++slot)
     {
-        unsigned int nLocal2 = 0xFFFFFFFF;
-        unsigned int nLocal3 = 0;
-        Object_1433993F0_1* pLocal4 = &pArg3[(unsigned long long)nLocal1];
-        for (unsigned int nLocal5 = 0; nLocal5 < pLocal4->n08; ++nLocal5)
+        unsigned int tableFirst = 0xFFFFFFFF;
+        unsigned int tableLast = 0;
+        Object_1433993F0_1* layout = &layouts[(unsigned long long)slot];
+        for (unsigned int rangeIndex = 0; rangeIndex < layout->n08; ++rangeIndex)
         {
-            Object_1433993F0_2* pLocal6 = &pLocal4->p00[(unsigned long long)nLocal5];
-            for (unsigned int nLocal7 = 0; (unsigned long long)nLocal7 < nArg4; ++nLocal7)
+            Object_1433993F0_2* descRange = &layout->p00[(unsigned long long)rangeIndex];
+            for (unsigned int shaderIndex = 0; (unsigned long long)shaderIndex < numShaders; ++shaderIndex)
             {
-                Object_1433993F0_3* pLocal8 = pArg5[(unsigned long long)nLocal7];
-                if (pLocal8 && Byte(pLocal8->n10) == Byte(pLocal6->n00))
+                Object_1433993F0_3* pLocal8 = shaders[(unsigned long long)shaderIndex];
+                if (pLocal8 && Byte(pLocal8->n10) == Byte(descRange->n00))
                 {
-                    Object_1433993F0_4* pLocal9 = (Object_1433993F0_4*)(&pLocal8->ap14[(unsigned long long)(unsigned int)pLocal6->n01]);
-                    if (pLocal9->n04 > 0)
+                    Object_1433993F0_4* regRange = (Object_1433993F0_4*)(&pLocal8->ap14[(unsigned long long)(unsigned int)descRange->n01]);
+                    if (regRange->n04 > 0)
                     {
-                        unsigned int nLocal10 = *(unsigned int*)sub_0000000140547730(&pLocal6->n04, &pLocal9->n00);
-                        int nLocal11 = pLocal9->n00 + pLocal9->n04 - 1;
-                        int nLocal12 = pLocal6->n04 + pLocal6->n0C - 1;
-                        unsigned int nLocal13 = *(unsigned int*)sub_0000000140344000(&nLocal12, &nLocal11);
-                        if (nLocal10 <= nLocal13)
+                        unsigned int rangeFirst = *(unsigned int*)sub_0000000140547730(&descRange->n04, &regRange->n00);
+                        int nLocal11 = regRange->n00 + regRange->n04 - 1;
+                        int nLocal12 = descRange->n04 + descRange->n0C - 1;
+                        unsigned int rangeLast = *(unsigned int*)Min(&nLocal12, &nLocal11);
+                        if (rangeFirst <= rangeLast)
                         {
-                            int nLocal14 = nLocal10 + pLocal6->n08 - pLocal6->n04;
-                            nLocal2 = *(unsigned int*)sub_0000000140344000(&nLocal2, &nLocal14);
-                            int nLocal15 = nLocal13 + pLocal6->n08 - pLocal6->n04;
-                            nLocal3 = *(unsigned int*)sub_0000000140547730(&nLocal3, &nLocal15);
+                            int nLocal14 = rangeFirst + descRange->n08 - descRange->n04;
+                            tableFirst = *(unsigned int*)Min(&tableFirst, &nLocal14);
+                            int nLocal15 = rangeLast + descRange->n08 - descRange->n04;
+                            tableLast = *(unsigned int*)sub_0000000140547730(&tableLast, &nLocal15);
                         }
                     }
                     break;
                 }
             }
         }
-        if (nLocal2 <= nLocal3)
+        if (tableFirst <= tableLast)
         {
-            pArg1[(unsigned long long)nLocal1].n00 = nLocal2;
-            pArg1[(unsigned long long)nLocal1].n04 = nLocal3 - nLocal2 + 1;
+            bounds[(unsigned long long)slot].n00 = tableFirst;
+            bounds[(unsigned long long)slot].n04 = tableLast - tableFirst + 1;
         }
     }
 }

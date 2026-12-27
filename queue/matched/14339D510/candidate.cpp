@@ -18,18 +18,18 @@ struct Object_14339D510_1
 
 
 // 0x000000014339D510
-void* sub_000000014339D510(Object_14339D510* pArg1, Object_14339D510_1* pArg2)
+void* sub_000000014339D510(Object_14339D510* pArg1, Object_14339D510_1* LocalMemoryState)
 {
-    if (!pArg2->p00)
+    if (!LocalMemoryState->p00)
     {
         return (void*)0xFFFFFFFFFFFFFFFFULL;
     }
-    double fLocal1 = (double)(unsigned long long)pArg2->p08 / (double)(unsigned long long)pArg2->p00;
-    fLocal1 = 1.0 > fLocal1 ? fLocal1 : 1.0;
-    if (fLocal1 > (double)pArg1->f190)
+    double Pressure = (double)(unsigned long long)LocalMemoryState->p08 / (double)(unsigned long long)LocalMemoryState->p00;
+    Pressure = 1.0 > Pressure ? Pressure : 1.0;
+    if (Pressure > (double)pArg1->f190)
     {
-        fLocal1 = (fLocal1 - (double)pArg1->f190) / (1.0 - (double)pArg1->f190);
-        return (void*)((unsigned long long)((double)(unsigned long long)((char*)pArg1->p188 - (char*)pArg1->p178) * (1.0 - fLocal1)) + (long long)pArg1->p178);
+        Pressure = (Pressure - (double)pArg1->f190) / (1.0 - (double)pArg1->f190);
+        return (void*)((unsigned long long)((double)(unsigned long long)((char*)pArg1->p188 - (char*)pArg1->p178) * (1.0 - Pressure)) + (long long)pArg1->p178);
     }
     else
     {

@@ -11,11 +11,11 @@ struct Object_1434F23D0
 };
 
 // 0x00000001434F23D0
-int sub_00000001434F23D0(Object_1434F23D0* pArg1, void* pArg2, int nArg3)
+int sub_00000001434F23D0(Object_1434F23D0* param, void* buffer, int size)
 {
-    Object_1434F23D0* infoptr = pArg1;
-    memcpy((void*)((unsigned long long)infoptr->destpos + infoptr->n00), pArg2, (unsigned long long)(unsigned int)nArg3);
-    infoptr->destpos += nArg3;
+    Object_1434F23D0* infoptr = param;
+    memcpy((void*)((unsigned long long)infoptr->destpos + infoptr->n00), buffer, (unsigned long long)(unsigned int)size);
+    infoptr->destpos += size;
 #line 1515 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp"
     D2_ASSERT(infoptr->destpos <= infoptr->destsize);
     return 0;

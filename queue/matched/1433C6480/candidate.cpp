@@ -9,9 +9,9 @@ struct Object_1433C6480
 void sub_00000001433C6610(void*, void*);   // 0x00000001433C6610
 
 // 0x00000001433C6480
-bool sub_00000001433C6480(Object_1433C6480* pArg1, void* pArg2)
+bool sub_00000001433C6480(Object_1433C6480* pArg1, void* desc)
 {
     if (0 != 0)
-        sub_00000001433C6610(pArg2, &pArg1->n00);
+        sub_00000001433C6610(desc, &pArg1->n00);
     return false;
 }

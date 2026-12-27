@@ -28,18 +28,18 @@ struct Class_1434F5F50_0
 };
 
 // 0x00000001434F5F50
-void sub_00000001434F5F50(void* pArg1, void* pArg2, void* pArg3, int nArg4)
+void sub_00000001434F5F50(void* inputpath, void* outputpath, void* outputsize, int strippath)
 {
-    Class_1434F5F50_0 pLocal1;
-    if (!(char)((Object_1434F5F50*)sub_00000001434FBCE0((void**)&pLocal1))->a24[0])
+    Class_1434F5F50_0 glob;
+    if (!(char)((Object_1434F5F50*)sub_00000001434FBCE0((void**)&glob))->a24[0])
     {
-        sub_00000001434F55A0(((Object_1434F5F50*)sub_00000001434FBCE0((void**)&pLocal1))->a24, 260);
+        sub_00000001434F55A0(((Object_1434F5F50*)sub_00000001434FBCE0((void**)&glob))->a24, 260);
     }
-    if (nArg4)
+    if (strippath)
     {
-        pArg1 = sub_0000000143704250((char*)pArg1);
+        inputpath = sub_0000000143704250((char*)inputpath);
     }
-    Object_1434F5F50_1 tLocal2;
-    sub_00000001434FA100((char*)(&tLocal2), "%s%s", ((Object_1434F5F50*)sub_00000001434FBCE0((void**)&pLocal1))->a24, pArg1);
-    sub_0000000143704100(&tLocal2, pArg2, pArg3);
+    Object_1434F5F50_1 absolutepath;
+    sub_00000001434FA100((char*)(&absolutepath), "%s%s", ((Object_1434F5F50*)sub_00000001434FBCE0((void**)&glob))->a24, inputpath);
+    sub_0000000143704100(&absolutepath, outputpath, outputsize);
 }

@@ -123,6 +123,7 @@ struct Interface_1434ED9E0
 void sub_00000001434F07B0(Object_1434F07B0*);   // 0x00000001434F07B0
 int sub_00000001434F19F0(void*);   // 0x00000001434F19F0
 int sub_00000001434F5640(void*, void*, int, void*, void*, void*, void*, int);   // 0x00000001434F5640
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001434F9DC0(void*, void*);   // 0x00000001434F9DC0
 void sub_00000001434FA0C0(void*, void*);   // 0x00000001434FA0C0
 void* sub_00000001434FB470(void*);   // 0x00000001434FB470
@@ -139,6 +140,7 @@ Allocator_1436E8960* AllocatorInstance();   // 0x00000001436E8960
 }
 void* sub_0000000143704250(char*);   // 0x0000000143704250
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
 void* sub_00000001437DC6F0(void*);   // 0x00000001437DC6F0
 extern "C" void* memcpy(void*, const void*, unsigned long long);
@@ -150,9 +152,9 @@ struct Sc1_1434ED9E0
 };
 
 // 0x00000001434ED9E0
-int sub_00000001434ED9E0(void* pArg1, Object_1434ED9E0_1* pArg2, int nArg3, Object_1434ED9E0* pArg4)
+int sub_00000001434ED9E0(void* archivehandle, Object_1434ED9E0_1* pArg2, int flags, Object_1434ED9E0* pArg4)
 {
-    int nLocal1 = 0;
+    int intrn_valresult = 0;
     while (true)
     {
         if (!pArg4)
@@ -174,73 +176,73 @@ int sub_00000001434ED9E0(void* pArg1, Object_1434ED9E0_1* pArg2, int nArg3, Obje
             D2_ASSERT_FAIL("*filename");
             break;
         }
-        nLocal1 = 1;
+        intrn_valresult = 1;
         break;
     }
-    if (!nLocal1)
+    if (!intrn_valresult)
     {
         sub_00000001437D6850(87);
         return 0;
     }
     if (true)
     {
-        LogWrite("SFileTraceFileInternal", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp", 0x133E, "SFileOpenFileEx(%p, \"%s\", 0x%x, *handle)", pArg1, pArg2, nArg3);
+        LogWrite("SFileTraceFileInternal", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp", 0x133E, "SFileOpenFileEx(%p, \"%s\", 0x%x, *handle)", archivehandle, pArg2, flags);
     }
-    Object_1434ED9E0_7* pLocal2 = 0;
-    int nLocal3 = 0;
-    Object_1434ED9E0_2 tLocal6;
-    Object_1434ED9E0_6* pLocal5;
-    int nLocal4 = sub_00000001434F5640(pArg1, pArg2, nArg3, &pLocal2, 0, &pLocal5, &tLocal6, 260);
-    if (!nLocal4 || nLocal4 == 3)
+    Object_1434ED9E0_7* archiveptr = 0;
+    int success = 0;
+    Object_1434ED9E0_2 localfilename;
+    Object_1434ED9E0_6* block;
+    int exists = sub_00000001434F5640(archivehandle, pArg2, flags, &archiveptr, 0, &block, &localfilename, 260);
+    if (!exists || exists == 3)
     {
     }
     else
     {
-        if (nLocal4 == 2)
+        if (exists == 2)
         {
             Object_1434ED9E0_3 tLocal9;
             unsigned char nLocal8;
-            void* pLocal7 = sub_00000001434F9DC0(sub_00000001434FB470(&nLocal8), sub_00000001434FB480((Object_1434FB480*)(&tLocal9), &tLocal6, (int)0x80000000, 3, 3, 0x8000000));
-            if (pLocal7)
+            void* filehandle = sub_00000001434F9DC0(sub_00000001434FB470(&nLocal8), sub_00000001434FB480((Object_1434FB480*)(&tLocal9), &localfilename, (int)0x80000000, 3, 3, 0x8000000));
+            if (filehandle)
             {
                 Object_1434ED9E0_4 tLocal11 = {};
                 Object_1434ED9E0_5* pLocal10 = (Object_1434ED9E0_5*)sub_00000001434FC8C0(&tLocal11);
                 sub_00000001434FA0C0(&pLocal10->n1C, pArg2);
-                pLocal10->p120 = sub_00000001437DC6F0(&tLocal6);
-                pLocal10->p128 = pLocal7;
+                pLocal10->p120 = sub_00000001437DC6F0(&localfilename);
+                pLocal10->p128 = filehandle;
                 pLocal10->n1AC = 0;
                 pArg4->p00 = pLocal10;
-                nLocal3 = 2;
+                success = 2;
                 goto L_34EDF1C;
             }
-            nLocal3 = 0;
+            success = 0;
         }
         else
         {
-            void* pLocal12 = sub_0000000143704250((char*)pArg2);
-            int nLocal13 = sub_00000001434FD310(pLocal12, 3, 0);
-            if (pLocal5->n10 & 0x20000)
+            void* name = sub_0000000143704250((char*)pArg2);
+            int key = sub_00000001434FD310(name, 3, 0);
+            if (block->n10 & 0x20000)
             {
-                nLocal13 = nLocal13 + (int)(long long)((char*)pLocal5->p00 - (char*)pLocal2->p298) ^ pLocal5->n0C;
+                key = key + (int)(long long)((char*)block->p00 - (char*)archiveptr->p298) ^ block->n0C;
             }
-            int nLocal14;
-            if (pLocal5->n10 & 0x1000000)
+            int sectors;
+            if (block->n10 & 0x1000000)
             {
-                nLocal14 = 1;
+                sectors = 1;
             }
             else
             {
-                nLocal14 = (unsigned int)(pLocal5->n0C + pLocal2->n294 - 1) / (unsigned int)pLocal2->n294;
+                sectors = (unsigned int)(block->n0C + archiveptr->n294 - 1) / (unsigned int)archiveptr->n294;
             }
             Object_1434ED9E0_8 tLocal16 = {};
             Object_1434ED9E0_9* pLocal15 = (Object_1434ED9E0_9*)sub_00000001434FC960(&tLocal16);
             sub_00000001434FA0C0(&pLocal15->n1C, pArg2);
             pLocal15->p128 = 0;
-            pLocal15->p130 = pLocal2;
-            memcpy(&pLocal15->n138, pLocal5, 56);
-            pLocal15->p170 = pLocal5;
-            pLocal15->n178 = nLocal13;
-            pLocal15->n184 = nLocal14;
+            pLocal15->p130 = archiveptr;
+            memcpy(&pLocal15->n138, block, 56);
+            pLocal15->p170 = block;
+            pLocal15->n178 = key;
+            pLocal15->n184 = sectors;
             pLocal15->p188 = 0;
             void* pLocal17 = bc::AllocatorInstance();
             pLocal15->p198 = ((Interface_1434ED9E0*)pLocal17)->vf1(0x1000, 16);
@@ -249,25 +251,25 @@ int sub_00000001434ED9E0(void* pArg1, Object_1434ED9E0_1* pArg2, int nArg3, Obje
             pLocal15->n1AC = 0;
             pLocal15->n1B0 = 1;
             pLocal15->n230 = -1;
-            sub_00000001434F07B0((Object_1434F07B0*)pLocal2);
+            sub_00000001434F07B0((Object_1434F07B0*)archiveptr);
             pArg4->p00 = pLocal15;
-            nLocal3 = 1;
+            success = 1;
         }
     }
 L_34EDF1C:;
-    sub_00000001434F19F0(pLocal2);
-    void* pLocal19;
-    void* pLocal20;
+    sub_00000001434F19F0(archiveptr);
+    void* s_loadNotifyProc;
+    void* s_loadNotifyData;
     {
-    Sc1_1434ED9E0 pLocal18;
-    sub_00000001434FB670((Object_1434FB670_1*)(&pLocal18.v));
-    pLocal19 = ((Object_1434ED9E0_10*)sub_00000001434FBCE0(&pLocal18.v))->p230;
-    pLocal20 = ((Object_1434ED9E0_10*)sub_00000001434FBCE0(&pLocal18.v))->p238;
+    Sc1_1434ED9E0 glob;
+    sub_00000001434FB670((Object_1434FB670_1*)(&glob.v));
+    s_loadNotifyProc = ((Object_1434ED9E0_10*)sub_00000001434FBCE0(&glob.v))->p230;
+    s_loadNotifyData = ((Object_1434ED9E0_10*)sub_00000001434FBCE0(&glob.v))->p238;
     }
-    if (nLocal3 && pLocal19)
+    if (success && s_loadNotifyProc)
     {
         Object_1434ED9E0_11* pLocal21 = (Object_1434ED9E0_11*)pArg4->p00;
-        ((void (*)(void*, void*, void*, void*, void*))pLocal19)(&pLocal21->n1C, &pLocal21->p130->n24, pLocal21, pLocal21->p130, pLocal20);
+        ((void (*)(void*, void*, void*, void*, void*))s_loadNotifyProc)(&pLocal21->n1C, &pLocal21->p130->n24, pLocal21, pLocal21->p130, s_loadNotifyData);
     }
-    return nLocal3;
+    return success;
 }

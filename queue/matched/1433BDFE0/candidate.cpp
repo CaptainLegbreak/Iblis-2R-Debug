@@ -26,11 +26,11 @@ void* sub_00000001432C8D40(void*, void*);   // 0x00000001432C8D40
 void* sub_00000001433C0940(void*);   // 0x00000001433C0940
 
 // 0x00000001433BDFE0
-void* sub_00000001433BDFE0(Object_1433BDFE0* pArg1, Object_1433BDFE0_1* pArg2)
+void* sub_00000001433BDFE0(Object_1433BDFE0* pArg1, Object_1433BDFE0_1* instance)
 {
-    sub_00000001432C8D40(pArg1, pArg2);
+    sub_00000001432C8D40(pArg1, instance);
     pArg1->p00 = g_00000001481ACA70;
-    pArg1->p20 = &pArg2->n2B0;
+    pArg1->p20 = &instance->n2B0;
     pArg1->p28 = nullptr;
     pArg1->p30 = nullptr;
     pArg1->p38 = nullptr;

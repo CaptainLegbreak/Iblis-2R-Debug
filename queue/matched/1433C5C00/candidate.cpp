@@ -6,11 +6,11 @@ void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x00000001410
 void sub_00000001433C5F00(void*);   // 0x00000001433C5F00
 
 // 0x00000001433C5C00
-void* sub_00000001433C5C00(void* pArg1, void* pArg2, void* pArg3)
+void* sub_00000001433C5C00(void* pArg1, void* pArg2, void* desc)
 {
     if (false)
     {
-        sub_00000001433C5F00(pArg3);
+        sub_00000001433C5F00(desc);
     }
     sub_000000014101D360((Object_14101D360*)pArg2, 0);
     return pArg2;

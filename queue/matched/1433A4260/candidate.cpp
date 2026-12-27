@@ -25,13 +25,13 @@ void sub_000000014337FCE0(Object_14337FCE0**);   // 0x000000014337FCE0
 // 0x00000001433A4260
 void sub_00000001433A4260(Object_1433A4260* pArg1)
 {
-    unsigned int nLocal1 = pArg1->n00 / 64;
-    int nLocal2 = pArg1->n00 % 64;
-    void* pLocal3 = (void*)(1ULL << nLocal2);
-    void* pLocal4;
-    sub_000000014337DC80((Object_14337DC80**)(&pLocal4), (Object_14337DC80*)(&pArg1->p20->n00));
-    pArg1->p20->a28[nLocal1] &= ~(long long)pLocal3;
+    unsigned int dwQwordIndex = pArg1->n00 / 64;
+    int dwBitIndex = pArg1->n00 % 64;
+    void* qwBitMask = (void*)(1ULL << dwBitIndex);
+    void* Lock;
+    sub_000000014337DC80((Object_14337DC80**)(&Lock), (Object_14337DC80*)(&pArg1->p20->n00));
+    pArg1->p20->a28[dwQwordIndex] &= ~(long long)qwBitMask;
     pArg1->n00 = 0xFFFFFFFF;
     pArg1->n18 = 0;
-    sub_000000014337FCE0((Object_14337FCE0**)(&pLocal4));
+    sub_000000014337FCE0((Object_14337FCE0**)(&Lock));
 }

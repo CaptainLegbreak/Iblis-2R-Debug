@@ -2,17 +2,19 @@
 
 
 void sub_00000001434FE2A0(void*);   // 0x00000001434FE2A0
+// iblis: differs the types here are placeholders, and the code is the same
 namespace IOARC4Unit { 
-void* Create(void*, void*);   // 0x0000000143519EA0
+void* Create_143519EA0(void*, void*);   // 0x0000000143519EA0
+// iblis: differs the types here are placeholders, and the code is the same
 }
 
 // 0x00000001434F9E80
-void* sub_00000001434F9E80(void* pArg1, void* pArg2)
+void* sub_00000001434F9E80(void* param, void* parent)
 {
-    void* pLocal1 = IOARC4Unit::Create(pArg1, pArg2);
-    if (!pLocal1 && pArg2)
+    void* unit = IOARC4Unit::Create_143519EA0(param, parent);
+    if (!unit && parent)
     {
-        sub_00000001434FE2A0(pArg2);
+        sub_00000001434FE2A0(parent);
     }
-    return pLocal1;
+    return unit;
 }

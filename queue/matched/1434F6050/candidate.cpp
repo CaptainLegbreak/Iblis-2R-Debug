@@ -15,15 +15,19 @@ struct Object_1434F6050
 };
 
 void sub_000000014351D580(void*);   // 0x000000014351D580
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014351D610(void*, void*, unsigned int);   // 0x000000014351D610
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014351D7C0(void*, void*);   // 0x000000014351D7C0
+// iblis: differs the types here are placeholders, and the code is the same
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001434F6050
 int sub_00000001434F6050(void* pArg1, int nArg2, int* pArg3)
 {
-    int nLocal1 = 0;
+    int intrn_valresult = 0;
     while (true)
     {
         if (!pArg1)
@@ -44,10 +48,10 @@ int sub_00000001434F6050(void* pArg1, int nArg2, int* pArg3)
             D2_ASSERT_FAIL("md5");
             break;
         }
-        nLocal1 = 1;
+        intrn_valresult = 1;
         break;
     }
-    if (nLocal1 == 0)
+    if (intrn_valresult == 0)
     {
         sub_00000001437D6850(87);
         return 0;
@@ -55,10 +59,10 @@ int sub_00000001434F6050(void* pArg1, int nArg2, int* pArg3)
     if (0 != 1)
         LogWrite((char const*)"SFileTraceFileInternal", 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp", 0xE09, (char const*)"SFileCalcMemMD5(\"%p, %u, %p\")", pArg1, nArg2, pArg3);
     memset(pArg3, 0, 16);
-    Object_1434F6050 tLocal2;
-    sub_000000014351D580(&tLocal2);
-    sub_000000014351D610(&tLocal2, pArg1, nArg2);
-    sub_000000014351D7C0(pArg3, &tLocal2);
-    int* pLocal3 = pArg3;
-    return pLocal3[0] | pLocal3[1] | pLocal3[2] | pLocal3[3] ? 1 : 0;
+    Object_1434F6050 context;
+    sub_000000014351D580(&context);
+    sub_000000014351D610(&context, pArg1, nArg2);
+    sub_000000014351D7C0(pArg3, &context);
+    int* digest = pArg3;
+    return digest[0] | digest[1] | digest[2] | digest[3] ? 1 : 0;
 }

@@ -3,9 +3,9 @@
 enum class Byte : unsigned char {};
 
 // 0x00000001433CB2B0
-unsigned char sub_00000001433CB2B0(unsigned char nArg1)
+unsigned char sub_00000001433CB2B0(unsigned char t)
 {
-    unsigned char nLocal1 = nArg1;
+    unsigned char nLocal1 = t;
     if (Byte(nLocal1) != Byte(6) && Byte(nLocal1) != Byte(7))
     {
     }

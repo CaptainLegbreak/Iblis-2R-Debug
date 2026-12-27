@@ -3,17 +3,17 @@
 void* sub_00000001434F01A0();   // 0x00000001434F01A0
 
 // 0x00000001434F1E40
-void sub_00000001434F1E40(int* pArg1, int nArg2, int nArg3)
+void sub_00000001434F1E40(int* data, int bytes, int key)
 {
-    int* pLocal1 = (int*)sub_00000001434F01A0();
-    int nLocal2 = 0xEEEEEEEE;
-    int nLocal3 = (unsigned int)nArg2 >> 2;
-    while (nLocal3-- != 0)
+    int* sfilestatic = (int*)sub_00000001434F01A0();
+    int adjust = 0xEEEEEEEE;
+    int iter = (unsigned int)bytes >> 2;
+    while (iter-- != 0)
     {
-        nLocal2 += pLocal1[(unsigned long long)(unsigned int)((nArg3 & 0xFF) + 0x400)];
-        *pArg1 ^= nLocal2 + nArg3;
-        nLocal2 = nLocal2 + (*pArg1 + (nLocal2 << 5)) + 3;
-        ++pArg1;
-        nArg3 = (unsigned int)nArg3 >> 11 | (nArg3 << 21 ^ 0xFFE00000) + 0x11111111;
+        adjust += sfilestatic[(unsigned long long)(unsigned int)((key & 0xFF) + 0x400)];
+        *data ^= adjust + key;
+        adjust = adjust + (*data + (adjust << 5)) + 3;
+        ++data;
+        key = (unsigned int)key >> 11 | (key << 21 ^ 0xFFE00000) + 0x11111111;
     }
 }

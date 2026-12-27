@@ -1,0 +1,149 @@
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+#include "D2Assert.h"
+
+#define D2_ASSERT_TEXT(expr, text) \
+    ((void)((expr) || ([](...) -> bool { \
+        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
+        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
+
+struct Object_1433A5060;
+struct Object_1433A5060_1;
+struct Object_1433A5060_2;
+struct Object_1433A5060_3;
+struct Object_1433A5060_4;
+struct Object_1433A5060_5;
+struct Object_1433A5060_6;
+struct Object_1433A5060_7;
+struct Object_1433A5060_8;
+struct Object_1433A5060_9;
+struct Object_1433A5060_10;
+struct Object_1433A5060
+{
+    char _unk0x00[0x8];
+    void* p08;                          // 0x08
+    char _unk0x10[0x18];
+    Object_1433A5060_6* p28;            // 0x28
+    void* p30;                          // 0x30
+    unsigned int n38;                   // 0x38
+    char _unk0x3C[0x4];
+    unsigned char n40;                  // 0x40
+    char _unk0x41[0x17];
+    void* p58;                          // 0x58
+};
+struct Object_1433A5060_1
+{
+    long long _unk0x00[3];
+};
+struct Object_1433A5060_2
+{
+    void* p00;                          // 0x00
+    unsigned int n08;                   // 0x08
+    char _unk0x0C[0x4];
+    int n10;                            // 0x10
+};
+struct Object_1433A5060_3
+{
+    long long _unk0x00[2];
+};
+struct Object_1433A5060_4
+{
+    unsigned char n00;                  // 0x00
+    char _unk0x01[0x3];
+    int n04;                            // 0x04
+    int n08;                            // 0x08
+    unsigned int n0C;                   // 0x0C
+};
+struct Object_1433A5060_5
+{
+    char _unk0x00[0x100];
+    unsigned int n100;                  // 0x100
+};
+struct Object_1433A5060_6
+{
+    char _unk0x00[0x18];
+    Object_1433A5060_5* p18;            // 0x18
+};
+struct Object_1433A5060_7
+{
+    unsigned char n00;                  // 0x00
+    char _unk0x01[0x17];
+};
+struct Object_1433A5060_8
+{
+    void* p00;                          // 0x00
+    unsigned int n08;                   // 0x08
+    int n0C;                            // 0x0C
+};
+struct Object_1433A5060_9
+{
+    void* p00;                          // 0x00
+    int n08;                            // 0x08
+    char _unk0x0C[0x4];
+};
+struct Object_1433A5060_10
+{
+    char _unk0x00[0x18];
+    void* p18;                          // 0x18
+};
+struct Interface_1433A5060
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17(void*, void*);
+};
+
+void* sub_0000000143380410(void*, void*);   // 0x0000000143380410
+
+// 0x00000001433A5060
+void sub_00000001433A5060(Object_1433A5060* pArg1, void* pArg2, unsigned int nArg3, unsigned int nArg4, int nArg5, unsigned int nArg6, void* pArg7)
+{
+#line 543 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx12\\dx12_backend.cpp"
+    D2_ASSERT_TEXT(nArg3 < pArg1->n38, "slot < m_slotCount");
+    Object_1433A5060_2* pLocal1 = (Object_1433A5060_2*)((Object_1433A5060_1*)pArg1->p30 + nArg3);
+#line 545 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx12\\dx12_backend.cpp"
+    D2_ASSERT_TEXT(nArg4 < pLocal1->n08, "rangeIndex < layout.rangeCount");
+    Object_1433A5060_4* pLocal2 = (Object_1433A5060_4*)((Object_1433A5060_3*)pLocal1->p00 + nArg4);
+    unsigned int nLocal3 = pLocal2->n00 - 7;
+    if (nLocal3 >= 1)
+    {
+        return;
+    }
+#line 553 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx12\\dx12_backend.cpp"
+    D2_ASSERT_TEXT(pLocal2->n0C != -1, "range.count != pmDescriptorRange::Unbounded");
+#line 554 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx12\\dx12_backend.cpp"
+    D2_ASSERT_TEXT(nArg5 + nArg6 <= pLocal2->n0C, "descIndex + count <= range.count");
+#line 555 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx12\\dx12_backend.cpp"
+    D2_ASSERT_TEXT(nArg5 + nArg6 + pLocal2->n04 <= 14, "descIndex + count + range.baseRegister <= pmMaxConstantBuffersPerStage");
+    unsigned int nLocal4 = pArg1->p28->p18->n100;
+    int nLocal5 = nLocal3 * 14 + pLocal2->n04 + nArg5;
+    void* pLocal6 = (char*)pArg1->p58 + (nLocal5 * nLocal4);
+    void* pLocal7 = sub_0000000143380410(&pArg1->n40, (void*)(unsigned long long)(unsigned int)(pLocal1->n10 + pLocal2->n08 + nArg5));
+    unsigned int nLocal8 = 0;
+    for (; nLocal8 < nArg6; ++nLocal8)
+    {
+        Object_1433A5060_8* pLocal9 = (Object_1433A5060_8*)(&((Object_1433A5060_7*)pArg7)[nLocal8].n00);
+        Object_1433A5060_10* pLocal10 = (Object_1433A5060_10*)pLocal9->p00;
+        Object_1433A5060_9 tLocal11;
+        tLocal11.n08 = pLocal9->n0C;
+        tLocal11.p00 = (char*)pLocal10->p18 + pLocal9->n08;
+        ((Interface_1433A5060*)pArg2)->vf17(&tLocal11, pLocal6);
+        ((long long*)pLocal7)[nLocal8] = (long long)pLocal6;
+        pLocal6 = &((char*)pLocal6)[nLocal4];
+    }
+    pArg1->p08 = (void*)((long long)pArg1->p08 | 1ULL << nArg3);
+}

@@ -14,8 +14,8 @@ struct Object_1433A38C0
 };
 
 // 0x00000001433A38C0
-void sub_00000001433A38C0(Object_1433A38C0* pArg1)
+void sub_00000001433A38C0(Object_1433A38C0* pEntry)
 {
-    *pArg1->p08 = pArg1->p00;
-    pArg1->p00->p08 = pArg1->p08;
+    *pEntry->p08 = pEntry->p00;
+    pEntry->p00->p08 = pEntry->p08;
 }

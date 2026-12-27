@@ -10,17 +10,18 @@ struct Object_14339C520
 bool sub_0000000143353A90(void*, void*);   // 0x0000000143353A90
 // iblis: differs its result is read at the size this caller uses
 void sub_00000001433A7D50(void*, void*, int);   // 0x00000001433A7D50
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014339C520
-void sub_000000014339C520(Object_14339C520* pArg1, void* pArg2)
+void sub_000000014339C520(Object_14339C520* pArg1, void* context)
 {
-    long long nLocal1 = pArg1->n08;
-    while (nLocal1 != 0)
+    long long dirty = pArg1->n08;
+    while (dirty != 0)
     {
-        int nLocal2;
-        sub_0000000143353A90(&nLocal2, (void*)nLocal1);
-        nLocal1 &= nLocal1 - 1;
-        sub_00000001433A7D50(pArg1, pArg2, nLocal2);
+        int slot;
+        sub_0000000143353A90(&slot, (void*)dirty);
+        dirty &= dirty - 1;
+        sub_00000001433A7D50(pArg1, context, slot);
     }
     pArg1->n00 |= pArg1->n08;
     pArg1->n08 = 0;

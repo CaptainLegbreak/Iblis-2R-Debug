@@ -3,7 +3,7 @@
 extern int g_00000001481AF010[];   // 0x00000001481AF010
 
 // 0x00000001433C7FD0
-int sub_00000001433C7FD0(unsigned char nArg1)
+int sub_00000001433C7FD0(unsigned char f)
 {
-    return g_00000001481AF010[(unsigned long long)(unsigned int)nArg1];
+    return g_00000001481AF010[(unsigned long long)(unsigned int)f];
 }

@@ -3,7 +3,7 @@
 extern void* g_0000000149AC13D8[];   // 0x0000000149AC13D8
 
 // 0x00000001433C7BC0
-void* sub_00000001433C7BC0(unsigned int nArg1)
+void* sub_00000001433C7BC0(unsigned int windowsVersion)
 {
-    return nArg1 < 7 ? g_0000000149AC13D8[(unsigned long long)nArg1] : (void*)"Unknown";
+    return windowsVersion < 7 ? g_0000000149AC13D8[(unsigned long long)windowsVersion] : (void*)"Unknown";
 }

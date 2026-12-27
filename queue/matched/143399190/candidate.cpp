@@ -17,41 +17,43 @@ struct Object_143399190
 };
 
 int sub_000000014336D7E0(void*, void*, void*, void*);   // 0x000000014336D7E0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143376D80(void*, void*);   // 0x0000000143376D80
 void* sub_0000000143378200(void*, void*, void*, void*);   // 0x0000000143378200
 void* sub_0000000143378550(void*, void*, void*);   // 0x0000000143378550
 void sub_000000014337ED20(void*);   // 0x000000014337ED20
 void sub_0000000143391920(void*);   // 0x0000000143391920
 int sub_000000014339DEA0(void*, void*, unsigned int, void*);   // 0x000000014339DEA0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143399190
-int sub_0000000143399190(void* pArg1, void* pArg2, void** pArg3, void** pArg4, int nArg5)
+int sub_0000000143399190(void* pArg1, void* Queue, void** CommandLists, void** ResidencySets, int Count)
 {
-    if (nArg5 == 0)
+    if (Count == 0)
         return 0;
-    void* pLocal1 = nullptr;
+    void* pMasterSet = nullptr;
     Object_143399190 tLocal2;
-    Object_143399190_1 tLocal3;
-    sub_0000000143376D80(&tLocal3, sub_0000000143378550(&tLocal2, pArg1, &pLocal1));
-    int nLocal4 = sub_000000014339DEA0(pArg1, pArg4, nArg5, &pLocal1);
-    if (nLocal4 < 0)
+    Object_143399190_1 guard;
+    sub_0000000143376D80(&guard, sub_0000000143378550(&tLocal2, pArg1, &pMasterSet));
+    int hr = sub_000000014339DEA0(pArg1, ResidencySets, Count, &pMasterSet);
+    if (hr < 0)
     {
-        int nLocal5 = nLocal4;
-        sub_000000014337ED20(&tLocal3);
+        int nLocal5 = hr;
+        sub_000000014337ED20(&guard);
         return nLocal5;
     }
-    if (!pLocal1)
+    if (!pMasterSet)
     {
-        unsigned int nLocal6 = (unsigned int)nArg5 / 2;
-        int nLocal7 = sub_0000000143399190(pArg1, pArg2, pArg3, pArg4, nLocal6);
-        int nLocal8 = sub_0000000143399190(pArg1, pArg2, &pArg3[(unsigned long long)nLocal6], &pArg4[(unsigned long long)nLocal6], nArg5 - nLocal6);
-        int nLocal9 = nLocal7 == 0 && nLocal8 == 0 ? 0 : 0x80004005;
-        sub_000000014337ED20(&tLocal3);
+        unsigned int Half = (unsigned int)Count / 2;
+        int LowerHR = sub_0000000143399190(pArg1, Queue, CommandLists, ResidencySets, Half);
+        int UpperHR = sub_0000000143399190(pArg1, Queue, &CommandLists[(unsigned long long)Half], &ResidencySets[(unsigned long long)Half], Count - Half);
+        int nLocal9 = LowerHR == 0 && UpperHR == 0 ? 0 : 0x80004005;
+        sub_000000014337ED20(&guard);
         return nLocal9;
     }
-    sub_0000000143391920(&tLocal3);
+    sub_0000000143391920(&guard);
     Object_143399190_2 tLocal10;
-    int nLocal11 = sub_000000014336D7E0(pArg1, pArg2, pLocal1, sub_0000000143378200(&tLocal10, &pArg2, &pArg3, &nArg5));
-    sub_000000014337ED20(&tLocal3);
+    int nLocal11 = sub_000000014336D7E0(pArg1, Queue, pMasterSet, sub_0000000143378200(&tLocal10, &Queue, &CommandLists, &Count));
+    sub_000000014337ED20(&guard);
     return nLocal11;
 }

@@ -41,16 +41,19 @@ unsigned long long SStrLen(char const*);   // 0x00000001403B7930
 void* sub_00000001403EA9E0(void*, void*);   // 0x00000001403EA9E0
 void sub_00000001434FA0C0(void*, void*);   // 0x00000001434FA0C0
 void* sub_00000001434FB670(void*);   // 0x00000001434FB670
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001434FBB50(void*);   // 0x00000001434FBB50
 void* sub_00000001434FBCE0(void*);   // 0x00000001434FBCE0
 void* sub_0000000143704250(void*);   // 0x0000000143704250
+// iblis: differs the types here are placeholders, and the code is the same
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001434EF060
 int sub_00000001434EF060(char* pArg1)
 {
-    int nLocal1 = 0;
+    int intrn_valresult = 0;
     while (true)
     {
         if (!pArg1)
@@ -59,35 +62,35 @@ int sub_00000001434EF060(char* pArg1)
             D2_ASSERT_FAIL("path");
             break;
         }
-        nLocal1 = 1;
+        intrn_valresult = 1;
         break;
     }
-    if (nLocal1 == 0)
+    if (intrn_valresult == 0)
     {
         sub_00000001437D6850(87);
         return 0;
     }
     if (0 != 1)
         LogWrite((char const*)"SFileTraceFileInternal", 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp", 0x14F4, (char const*)"SFileSetBasePath(\"%s\")", pArg1);
-    Object_1434EF060 tLocal2;
-    sub_00000001434FB670(&tLocal2);
+    Object_1434EF060 glob;
+    sub_00000001434FB670(&glob);
     if (!pArg1[0])
-        ((Object_1434EF060_1*)sub_00000001434FBCE0(&tLocal2))->an24[0] = 0;
+        ((Object_1434EF060_1*)sub_00000001434FBCE0(&glob))->an24[0] = 0;
     else
     {
-        int nLocal3 = !((char*)sub_0000000143704250(pArg1))[0] ? 1 : 0;
-        if (&((Object_1434EF060_2*)SStrLen((char const*)pArg1))->an01[nLocal3 != 0 ? 0 : 1] > (unsigned char*)260)
+        int terminated = !((char*)sub_0000000143704250(pArg1))[0] ? 1 : 0;
+        if (&((Object_1434EF060_2*)SStrLen((char const*)pArg1))->an01[terminated != 0 ? 0 : 1] > (unsigned char*)260)
         {
             sub_00000001437D6850(161);
             int nLocal4 = 0;
-            sub_00000001434FBB50(&tLocal2);
+            sub_00000001434FBB50(&glob);
             return nLocal4;
         }
-        sub_00000001434FA0C0(&((Object_1434EF060_3*)sub_00000001434FBCE0(&tLocal2))->n24, pArg1);
-        if (nLocal3 == 0)
-            sub_00000001403EA9E0(&((Object_1434EF060_4*)sub_00000001434FBCE0(&tLocal2))->n24, (void*)"/");
+        sub_00000001434FA0C0(&((Object_1434EF060_3*)sub_00000001434FBCE0(&glob))->n24, pArg1);
+        if (terminated == 0)
+            sub_00000001403EA9E0(&((Object_1434EF060_4*)sub_00000001434FBCE0(&glob))->n24, (void*)"/");
     }
     int nLocal5 = 1;
-    sub_00000001434FBB50(&tLocal2);
+    sub_00000001434FBB50(&glob);
     return nLocal5;
 }

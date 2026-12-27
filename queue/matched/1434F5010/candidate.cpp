@@ -47,7 +47,7 @@ long long sub_0000000143701610();   // 0x0000000143701610
 // iblis: differs milliseconds in eight bytes
 
 // 0x00000001434F5010
-void sub_00000001434F5010(void* pArg1, unsigned int nArg2, Request_1434F5010** ppNearest, Request_1434F5010** ppNext, unsigned int* pnWait)
+void sub_00000001434F5010(void* lastarchive, unsigned int lastarchivelocation, Request_1434F5010** ppNearest, Request_1434F5010** ppNext, unsigned int* pnWait)
 {
     *ppNearest = nullptr;
     *ppNext = nullptr;
@@ -62,12 +62,12 @@ void sub_00000001434F5010(void* pArg1, unsigned int nArg2, Request_1434F5010** p
             continue;
         }
         unsigned int nPosition = 0;
-        if (pRequest->p18->p130 && nArg2 > pRequest->p18->p130->n294)
+        if (pRequest->p18->p130 && lastarchivelocation > pRequest->p18->p130->n294)
         {
-            nPosition = nArg2 - pRequest->p18->p130->n294;
+            nPosition = lastarchivelocation - pRequest->p18->p130->n294;
         }
         unsigned int nDistance;
-        if (pRequest->p18->p130 == pArg1)
+        if (pRequest->p18->p130 == lastarchive)
         {
             if (pRequest->n24 < nPosition)
             {

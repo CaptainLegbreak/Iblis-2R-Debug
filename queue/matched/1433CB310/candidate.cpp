@@ -3,24 +3,24 @@
 enum class Byte : unsigned char {};
 
 // 0x00000001433CB310
-bool sub_00000001433CB310(unsigned char nArg1, unsigned char nArg2)
+bool sub_00000001433CB310(unsigned char x, unsigned char y)
 {
-    switch (nArg1)
+    switch (x)
     {
     case 0:
     case 1:
-        return Byte(nArg2) == Byte(0) || Byte(nArg2) == Byte(1);
+        return Byte(y) == Byte(0) || Byte(y) == Byte(1);
     case 2:
-        return Byte(nArg2) == Byte(2) || Byte(nArg2) == Byte(3);
+        return Byte(y) == Byte(2) || Byte(y) == Byte(3);
     case 3:
     case 6:
     case 7:
-        return Byte(nArg2) == Byte(2) || Byte(nArg2) == Byte(3) || Byte(nArg2) == Byte(6) || Byte(nArg2) == Byte(7);
+        return Byte(y) == Byte(2) || Byte(y) == Byte(3) || Byte(y) == Byte(6) || Byte(y) == Byte(7);
     case 4:
     case 5:
-        return Byte(nArg2) == Byte(4) || Byte(nArg2) == Byte(5);
+        return Byte(y) == Byte(4) || Byte(y) == Byte(5);
     case 8:
-        return Byte(nArg2) == Byte(8);
+        return Byte(y) == Byte(8);
     }
     return false;
 }

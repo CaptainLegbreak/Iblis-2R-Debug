@@ -3,7 +3,7 @@
 
 
 // 0x00000001433CB490
-unsigned char sub_00000001433CB490(unsigned int nArg1)
+unsigned char sub_00000001433CB490(unsigned int sampleCount)
 {
-    return nArg1 >= 16 ? (unsigned char)4 : (nArg1 >= 8 ? (unsigned char)3 : (nArg1 >= 4 ? (unsigned char)2 : (nArg1 >= 2 ? (unsigned char)1 : (unsigned char)0)));
+    return sampleCount >= 16 ? (unsigned char)4 : (sampleCount >= 8 ? (unsigned char)3 : (sampleCount >= 4 ? (unsigned char)2 : (sampleCount >= 2 ? (unsigned char)1 : (unsigned char)0)));
 }

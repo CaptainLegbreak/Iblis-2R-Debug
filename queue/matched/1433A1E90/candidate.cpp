@@ -270,7 +270,7 @@ struct Frame_1433A1E90_1
 };
 
 // 0x00000001433A1E90
-void sub_00000001433A1E90(Object_1433A1E90_2* pArg1, Object_1433A1E90_4* pArg2)
+void sub_00000001433A1E90(Object_1433A1E90_2* pArg1, Object_1433A1E90_4* pWork)
 {
     Frame_1433A1E90_1 tFrame1;
     tFrame1.pLocal1 = (Object_1433A1E90_12*)sub_0000000143391240((Object_143391240*)pArg1);
@@ -278,19 +278,19 @@ void sub_00000001433A1E90(Object_1433A1E90_2* pArg1, Object_1433A1E90_4* pArg2)
     tFrame1.nLocal3 = 0;
     tFrame1.pLocal4 = 0;
     tFrame1.nLocal5 = 0;
-    Object_1433A1E90 tLocal6;
+    Object_1433A1E90 _scopeGuard0;
     Object_1433A1E90_1 tLocal7;
-    sub_0000000143376AC0(&tLocal6, sub_0000000143378030(&tLocal7, pArg1, &tFrame1.pLocal2, &tFrame1.pLocal4));
+    sub_0000000143376AC0(&_scopeGuard0, sub_0000000143378030(&tLocal7, pArg1, &tFrame1.pLocal2, &tFrame1.pLocal4));
     tFrame1.nLocal8 = 0;
     QueryPerformanceCounter(&tFrame1.pLocal9);
-    void* pLocal10;
-    sub_000000014337DC80((Object_14337DC80**)(&pLocal10), (Object_14337DC80*)(&pArg1->n120));
-    tFrame1.pLocal2 = sub_000000014336ECE0(pArg1->pC0, (void*)(long long)pArg2->p08->n14);
+    void* Lock;
+    sub_000000014337DC80((Object_14337DC80**)(&Lock), (Object_14337DC80*)(&pArg1->n120));
+    tFrame1.pLocal2 = sub_000000014336ECE0(pArg1->pC0, (void*)(long long)pWork->p08->n14);
     tFrame1.pLocal4 = sub_000000014336EC40(pArg1->pC0, (void*)(unsigned long long)pArg1->n110);
     tFrame1.nLocal11 = 0;
-    for (; tFrame1.nLocal11 < pArg2->p08->n14; ++tFrame1.nLocal11)
+    for (; tFrame1.nLocal11 < pWork->p08->n14; ++tFrame1.nLocal11)
     {
-        tFrame1.pLocal12 = (Object_1433A1E90_6*)((void**)pArg2->p08->p08 + tFrame1.nLocal11);
+        tFrame1.pLocal12 = (Object_1433A1E90_6*)((void**)pWork->p08->p08 + tFrame1.nLocal11);
         if (tFrame1.pLocal12->p00->n00 == 1)
         {
             ((long long*)tFrame1.pLocal2)[tFrame1.nLocal3] = (long long)tFrame1.pLocal12->p00;
@@ -298,15 +298,15 @@ void sub_00000001433A1E90(Object_1433A1E90_2* pArg1, Object_1433A1E90_4* pArg2)
             sub_00000001433A06F0((Object_1433A06F0_1*)(&pArg1->nF0), (Object_1433A06F0*)tFrame1.pLocal12->p00);
             tFrame1.nLocal8 += tFrame1.pLocal12->p00->n10;
         }
-        tFrame1.pLocal12->p00->p18 = pArg2->p00;
+        tFrame1.pLocal12->p00->p18 = pWork->p00;
         tFrame1.pLocal12->p00->p20 = tFrame1.pLocal9;
         sub_00000001433A0AF0((Object_1433A0AF0_1*)(&pArg1->nF0), (Object_1433A0AF0*)tFrame1.pLocal12->p00);
     }
-    Object_1433A1E90_7 tLocal13;
-    memset(&tLocal13, 0, 32);
-    sub_000000014339D450((Object_14339D450*)pArg1, &tLocal13, 0);
-    void* pLocal14 = sub_000000014339D510((Object_14339D510*)pArg1, (Object_14339D510_1*)(&tLocal13));
-    sub_00000001433AE180((Object_1433AE180*)(&pArg1->nF0), (void**)tFrame1.pLocal1, (void**)tFrame1.pLocal4, &tFrame1.nLocal5, (long long)tFrame1.pLocal9, (long long)pLocal14);
+    Object_1433A1E90_7 LocalMemory;
+    memset(&LocalMemory, 0, 32);
+    sub_000000014339D450((Object_14339D450*)pArg1, &LocalMemory, 0);
+    void* EvictionGracePeriod = sub_000000014339D510((Object_14339D510*)pArg1, (Object_14339D510_1*)(&LocalMemory));
+    sub_00000001433AE180((Object_1433AE180*)(&pArg1->nF0), (void**)tFrame1.pLocal1, (void**)tFrame1.pLocal4, &tFrame1.nLocal5, (long long)tFrame1.pLocal9, (long long)EvictionGracePeriod);
     if (tFrame1.nLocal5)
     {
         ((Interface_1433A1E90*)pArg1->pC8)->vf35(tFrame1.nLocal5, tFrame1.pLocal4);
@@ -318,12 +318,12 @@ void sub_00000001433A1E90(Object_1433A1E90_2* pArg1, Object_1433A1E90_4* pArg2)
         tFrame1.nLocal16 = 0;
         while (true)
         {
-            memset(&tLocal13, 0, 32);
-            sub_000000014339D450((Object_14339D450*)pArg1, &tLocal13, 0);
-            memset(&tLocal13.n20, 0, 32);
-            sub_000000014339D450((Object_14339D450*)pArg1, &tLocal13.n20, 1);
-            tFrame1.pLocal17 = (char*)tLocal13.p08 + tLocal13.n28;
-            tFrame1.pLocal18 = (char*)tLocal13.p00 + tLocal13.n20;
+            memset(&LocalMemory, 0, 32);
+            sub_000000014339D450((Object_14339D450*)pArg1, &LocalMemory, 0);
+            memset(&LocalMemory.n20, 0, 32);
+            sub_000000014339D450((Object_14339D450*)pArg1, &LocalMemory.n20, 1);
+            tFrame1.pLocal17 = (char*)LocalMemory.p08 + LocalMemory.n28;
+            tFrame1.pLocal18 = (char*)LocalMemory.p00 + LocalMemory.n20;
             tFrame1.pLocal19 = (void*)((char*)tFrame1.pLocal18 - (char*)tFrame1.pLocal17);
             tFrame1.pLocal20 = 0;
             tFrame1.nLocal21 = 0;
@@ -368,7 +368,7 @@ void sub_00000001433A1E90(Object_1433A1E90_2* pArg1, Object_1433A1E90_4* pArg2)
             {
                 tFrame1.pLocal25 = (Object_1433A1E90_10*)sub_000000014339E360((Object_14339E360*)(&pArg1->nF0));
                 tFrame1.pLocal1 = (Object_1433A1E90_12*)sub_0000000143391240((Object_143391240*)pArg1);
-                if (!tFrame1.pLocal25 || (void*)tFrame1.pLocal25->n18 >= pArg2->p00 || !tFrame1.pLocal1)
+                if (!tFrame1.pLocal25 || (void*)tFrame1.pLocal25->n18 >= pWork->p00 || !tFrame1.pLocal1)
                 {
                     tFrame1.nLocal26 = tFrame1.nLocal3 - tFrame1.nLocal15;
                     tFrame1.nLocal27 = tFrame1.nLocal16;
@@ -391,7 +391,7 @@ void sub_00000001433A1E90(Object_1433A1E90_2* pArg1, Object_1433A1E90_4* pArg2)
                     break;
                 }
                 tFrame1.nLocal28 = (unsigned long long)tFrame1.pLocal1->p00;
-                if ((void*)tFrame1.nLocal28 == pArg2->p00)
+                if ((void*)tFrame1.nLocal28 == pWork->p00)
                 {
                     --tFrame1.nLocal28;
                 }
@@ -405,12 +405,12 @@ void sub_00000001433A1E90(Object_1433A1E90_2* pArg1, Object_1433A1E90_4* pArg2)
             }
         }
     }
-    sub_000000014337FCE0((Object_14337FCE0**)(&pLocal10));
+    sub_000000014337FCE0((Object_14337FCE0**)(&Lock));
     if (!pArg1->pD0 && !pArg1->pD8)
     {
-        ((Interface_1433A1E90_2*)pArg1->p78)->vf10(pArg2->p10);
+        ((Interface_1433A1E90_2*)pArg1->p78)->vf10(pWork->p10);
     }
-    sub_000000014336D5C0(pArg1->pC0, pArg2->p08);
-    pArg2->p08 = 0;
-    sub_000000014337EA60(&tLocal6);
+    sub_000000014336D5C0(pArg1->pC0, pWork->p08);
+    pWork->p08 = 0;
+    sub_000000014337EA60(&_scopeGuard0);
 }

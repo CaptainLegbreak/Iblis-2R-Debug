@@ -33,11 +33,11 @@ void* sub_00000001433A0890(Object_1433A0890*, void*, int);   // 0x00000001433A08
 // 0x00000001433C5CB0
 void* sub_00000001433C5CB0(Object_1433A0890* pArg1, Object_14101D360* pArg2)
 {
-    int nLocal1 = pArg1->p30->Slot9();
-    if (nLocal1 < 0)
+    int hr = pArg1->p30->Slot9();
+    if (hr < 0)
     {
         int nLocal2;
-        pmApiObject::LogFmt(pArg1, pArg2, 2, (void*)"pm_dx12::BundleCmdList::CloseBundle", *(void**)sub_00000001433A0890(pArg1, &nLocal2, nLocal1), (void*)"Close Failed");
+        pmApiObject::LogFmt(pArg1, pArg2, 2, (void*)"pm_dx12::BundleCmdList::CloseBundle", *(void**)sub_00000001433A0890(pArg1, &nLocal2, hr), (void*)"Close Failed");
         return pArg2;
     }
     sub_000000014101D360(pArg2, 0);

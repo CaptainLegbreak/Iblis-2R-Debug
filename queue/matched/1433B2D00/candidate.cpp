@@ -2,7 +2,7 @@
 #include <cstring>
 
 // 0x00000001433B2D00
-void* sub_00000001433B2D00(void* pArg1, void* pArg2, long long nArg3)
+void* sub_00000001433B2D00(void* s, void* p, long long n)
 {
-    return nArg3 != 0 ? memcpy(pArg1, pArg2, nArg3 << 1) : pArg1;
+    return n != 0 ? memcpy(s, p, n << 1) : s;
 }

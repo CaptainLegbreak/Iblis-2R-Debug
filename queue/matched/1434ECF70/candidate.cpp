@@ -52,27 +52,32 @@ struct Object_1434ECF70
 extern char g_000000014B07A188[];   // 0x000000014B07A188
 extern char g_000000014B07A1B0[];   // 0x000000014B07A1B0
 void* sub_0000000140339D20(void*, void*);   // 0x0000000140339D20
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014033A950(sub_000000014033A950_Object*);   // 0x000000014033A950
 void sub_00000001434F07B0(Object_1434F07B0*);   // 0x00000001434F07B0
 void* sub_00000001434F9D90(void*);   // 0x00000001434F9D90
 void sub_00000001434FA0C0(void*, void*);   // 0x00000001434FA0C0
 void* sub_00000001434FAF00(void*, void*);   // 0x00000001434FAF00
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001434FB440(void*, void*);   // 0x00000001434FB440
 void sub_00000001434FB950(void*);   // 0x00000001434FB950
 bool sub_00000001434FBB80(void**, void*);   // 0x00000001434FBB80
 void* sub_00000001434FBC80(void*);   // 0x00000001434FBC80
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001434FD2D0(void*);   // 0x00000001434FD2D0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001434FD3D0(void*);   // 0x00000001434FD3D0
 void sub_00000001434FD6A0(void*, void*, int, void*);   // 0x00000001434FD6A0
 void* sub_00000001434FDC30(void*, int);   // 0x00000001434FDC30
 void* sub_00000001434FDF30(void*);   // 0x00000001434FDF30
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001434ECF70
-int sub_00000001434ECF70(Object_1434ECF70_1* pArg1, char* pArg2, int nArg3, int nArg4, Object_1434ECF70** pArg5)
+int sub_00000001434ECF70(Object_1434ECF70_1* ownerarchive, char* pArg2, int priority, int nArg4, Object_1434ECF70** pArg5)
 {
-    int nLocal1 = 0;
+    int intrn_valresult = 0;
     while (true)
     {
         if (!pArg5)
@@ -94,45 +99,45 @@ int sub_00000001434ECF70(Object_1434ECF70_1* pArg1, char* pArg2, int nArg3, int 
             D2_ASSERT_FAIL("*pathPrefix");
             break;
         }
-        nLocal1 = 1;
+        intrn_valresult = 1;
         break;
     }
-    if (nLocal1 == 0)
+    if (intrn_valresult == 0)
     {
         sub_00000001437D6850(87);
         return 0;
     }
     if (0 != 1)
-        LogWrite((char const*)"SFileTraceFileInternal", 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp", 0x1172, (char const*)"SFileOpenPathAsArchive(%p, \"%s\", %d, %x, *handle)", &pArg1->n24, pArg2, nArg3, nArg4);
-    void* pLocal2;
-    sub_00000001434FAF00(&pLocal2, pArg1);
-    if (sub_00000001434FBB80(&pLocal2, nullptr))
+        LogWrite((char const*)"SFileTraceFileInternal", 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp", 0x1172, (char const*)"SFileOpenPathAsArchive(%p, \"%s\", %d, %x, *handle)", &ownerarchive->n24, pArg2, priority, nArg4);
+    void* parent;
+    sub_00000001434FAF00(&parent, ownerarchive);
+    if (sub_00000001434FBB80(&parent, nullptr))
     {
         sub_00000001437D6850(87);
         int nLocal3 = 0;
-        sub_00000001434FB950(&pLocal2);
+        sub_00000001434FB950(&parent);
         return nLocal3;
     }
-    Object_1434ECF70* pLocal4 = (Object_1434ECF70*)sub_00000001434FDC30(g_000000014B07A1B0, 0);
-    sub_00000001434F07B0((Object_1434F07B0*)sub_00000001434FD2D0(&pLocal2));
-    sub_00000001434FA0C0(&pLocal4->n24, &((Object_1434ECF70_2*)sub_00000001434FBC80(&pLocal2))->n24);
+    Object_1434ECF70* archiveptr = (Object_1434ECF70*)sub_00000001434FDC30(g_000000014B07A1B0, 0);
+    sub_00000001434F07B0((Object_1434F07B0*)sub_00000001434FD2D0(&parent));
+    sub_00000001434FA0C0(&archiveptr->n24, &((Object_1434ECF70_2*)sub_00000001434FBC80(&parent))->n24);
     void* pLocal5;
-    pLocal4->p128 = sub_00000001434F9D90(sub_00000001434FB440(&pLocal5, ((Object_1434ECF70_3*)sub_00000001434FBC80(&pLocal2))->p128));
-    pLocal4->p188 = pArg1;
-    pLocal4->n134 = nArg3;
-    pLocal4->n2E0 = 0;
-    sub_00000001434FA0C0(&pLocal4->n190, pArg2);
-    void* pLocal6;
-    sub_0000000140339D20(&pLocal6, g_000000014B07A188);
-    Object_1434ECF70_4* pLocal7 = (Object_1434ECF70_4*)sub_00000001434FD3D0(g_000000014B07A1B0);
-    while (pLocal7 && pLocal7->n134 > pLocal4->n134)
+    archiveptr->p128 = sub_00000001434F9D90(sub_00000001434FB440(&pLocal5, ((Object_1434ECF70_3*)sub_00000001434FBC80(&parent))->p128));
+    archiveptr->p188 = ownerarchive;
+    archiveptr->n134 = priority;
+    archiveptr->n2E0 = 0;
+    sub_00000001434FA0C0(&archiveptr->n190, pArg2);
+    void* lock;
+    sub_0000000140339D20(&lock, g_000000014B07A188);
+    Object_1434ECF70_4* curr = (Object_1434ECF70_4*)sub_00000001434FD3D0(g_000000014B07A1B0);
+    while (curr && curr->n134 > archiveptr->n134)
     {
-        pLocal7 = (Object_1434ECF70_4*)sub_00000001434FDF30(pLocal7);
+        curr = (Object_1434ECF70_4*)sub_00000001434FDF30(curr);
     }
-    sub_00000001434FD6A0(g_000000014B07A1B0, pLocal4, 2, pLocal7);
-    sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal6));
-    *pArg5 = pLocal4;
+    sub_00000001434FD6A0(g_000000014B07A1B0, archiveptr, 2, curr);
+    sub_000000014033A950((sub_000000014033A950_Object*)(&lock));
+    *pArg5 = archiveptr;
     int nLocal8 = 1;
-    sub_00000001434FB950(&pLocal2);
+    sub_00000001434FB950(&parent);
     return nLocal8;
 }

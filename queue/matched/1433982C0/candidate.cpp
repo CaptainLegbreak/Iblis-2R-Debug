@@ -256,7 +256,9 @@ extern int g_00000001481A4510[];   // 0x00000001481A4510
 int Format(Object_1432B3A10*);   // 0x00000001432B3A10
 int sub_0000000143364A40(unsigned char);   // 0x0000000143364A40
 void sub_000000014339B840(void*);   // 0x000000014339B840
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014339F670(void*, void*, unsigned char, unsigned char);   // 0x000000014339F670
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001433B33D0(void*);   // 0x00000001433B33D0
 void sub_00000001433C0AE0(Object_1433C1120_1*, Object_1433C0AE0_1*);   // 0x00000001433C0AE0
 
@@ -329,9 +331,9 @@ void sub_00000001433982C0(Object_1433982C0* pArg1)
                     sub_00000001433C0AE0((Object_1433C1120_1*)(&pArg1->n38), (Object_1433C0AE0_1*)sub_000000014339F670(&tLocal17, pLocal13->p00, 14, pLocal13->n08));
                 }
             }
-            bool bLocal18 = Byte(pLocal13->n11) == Byte(0);
-            bool bLocal19 = Byte(pLocal13->n29) == Byte(0);
-            if (bLocal18 && bLocal19)
+            bool depthDiscard = Byte(pLocal13->n11) == Byte(0);
+            bool stencilDiscard = Byte(pLocal13->n29) == Byte(0);
+            if (depthDiscard && stencilDiscard)
             {
                 Object_1433982C0_15 tLocal20 = {};
                 tLocal20.n10 = pLocal14->n34;

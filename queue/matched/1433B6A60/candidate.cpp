@@ -3,8 +3,8 @@
 void sub_00000001433B6D10(void*, void*, void*);   // 0x00000001433B6D10
 
 // 0x00000001433B6A60
-void sub_00000001433B6A60(void* pArg1, unsigned char nArg2, float fArg3, float fArg4)
+void sub_00000001433B6A60(void* pArg1, unsigned char enabled, float fArg3, float fArg4)
 {
     if (0)
-        sub_00000001433B6D10(&nArg2, &fArg3, &fArg4);
+        sub_00000001433B6D10(&enabled, &fArg3, &fArg4);
 }

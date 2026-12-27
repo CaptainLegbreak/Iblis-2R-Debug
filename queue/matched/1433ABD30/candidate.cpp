@@ -93,18 +93,18 @@ struct Interface_1433ABD30
 bool sub_0000000143365E10(void*, void*);   // 0x0000000143365E10
 
 // 0x00000001433ABD30
-void sub_00000001433ABD30(Object_1433ABD30_5* pArg1, unsigned int nArg2, void* pArg3, void* pArg4, void* pArg5)
+void sub_00000001433ABD30(Object_1433ABD30_5* pArg1, unsigned int count, void* buffers, void* offsets, void* sizes)
 {
-    unsigned int nLocal1 = 0;
-    Object_1433ABD30 tLocal4;
-    for (; nLocal1 < nArg2; ++nLocal1)
+    unsigned int i = 0;
+    Object_1433ABD30 views;
+    for (; i < count; ++i)
     {
-        Object_1433ABD30_3* pLocal2 = (Object_1433ABD30_3*)((long long*)pArg3)[nLocal1];
-        Object_1433ABD30_2* pLocal3 = (Object_1433ABD30_2*)(&tLocal4.a00[nLocal1]);
-        pLocal3->p00 = pLocal2 ? (char*)pLocal2->p18 + (unsigned int)((int*)pArg4)[nLocal1] : 0;
-        pLocal3->p08 = (void*)(unsigned long long)(unsigned int)((int*)pArg5)[nLocal1];
-        pLocal3->p10 = pArg1->p08->pB90;
-        sub_0000000143365E10(pArg1->p38, pLocal2 ? pLocal2->p68 : 0);
+        Object_1433ABD30_3* buffer = (Object_1433ABD30_3*)((long long*)buffers)[i];
+        Object_1433ABD30_2* view = (Object_1433ABD30_2*)(&views.a00[i]);
+        view->p00 = buffer ? (char*)buffer->p18 + (unsigned int)((int*)offsets)[i] : 0;
+        view->p08 = (void*)(unsigned long long)(unsigned int)((int*)sizes)[i];
+        view->p10 = pArg1->p08->pB90;
+        sub_0000000143365E10(pArg1->p38, buffer ? buffer->p68 : 0);
     }
-    ((Interface_1433ABD30*)pArg1->p10)->vf45(0, nArg2, &tLocal4);
+    ((Interface_1433ABD30*)pArg1->p10)->vf45(0, count, &views);
 }

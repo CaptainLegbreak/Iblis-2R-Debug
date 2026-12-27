@@ -13,15 +13,15 @@ struct Object_14339F940
 };
 
 // 0x000000014339F940
-void* sub_000000014339F940(Object_14339F940* pArg1, void* pArg2, unsigned char nArg3, unsigned char nArg4, int nArg5)
+void* sub_000000014339F940(Object_14339F940* pArg1, void* texture, unsigned char oldState_, unsigned char newState_, int subresource_)
 {
     Object_14339F940 tLocal1;
-    tLocal1.p00 = pArg2;
+    tLocal1.p00 = texture;
     tLocal1.p08 = nullptr;
     tLocal1.n10 = 6;
-    tLocal1.n11 = nArg3;
-    tLocal1.n12 = nArg4;
-    tLocal1.n14 = nArg5;
+    tLocal1.n11 = oldState_;
+    tLocal1.n12 = newState_;
+    tLocal1.n14 = subresource_;
     *pArg1 = tLocal1;
     return pArg1;
 }

@@ -69,80 +69,82 @@ int sub_000000014338F590(Object_14338F590*);   // 0x000000014338F590
 void sub_0000000143391780(void*);   // 0x0000000143391780
 void sub_000000014339D450(Object_14339D450*, void*, int);   // 0x000000014339D450
 bool sub_00000001433A01C0(void*, void*);   // 0x00000001433A01C0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001433A1980(void*);   // 0x00000001433A1980
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x000000014339DEA0
-int sub_000000014339DEA0(Object_14339DEA0_2* pArg1, void* pArg2, unsigned int nArg3, Object_14339DEA0_7* pArg4)
+int sub_000000014339DEA0(Object_14339DEA0_2* pArg1, void* ResidencySets, unsigned int Count, Object_14339DEA0_7* ppResidencySet)
 {
-    int nLocal1 = 0;
+    int hr = 0;
     Object_14339DEA0 tLocal2;
     memset(&tLocal2.p20, 0, 32);
     sub_000000014339D450((Object_14339D450*)pArg1, &tLocal2.p20, 0);
     memset(&tLocal2, 0, 32);
     sub_000000014339D450((Object_14339D450*)pArg1, &tLocal2, 1);
-    void* pLocal3 = 0;
-    int nLocal4 = 0;
+    void* TotalSizeNeeded = 0;
+    int MaxObjectsReferenced = 0;
     unsigned int nLocal5 = 0;
-    for (; nLocal5 < nArg3; ++nLocal5)
+    for (; nLocal5 < Count; ++nLocal5)
     {
-        if (((long long*)pArg2)[nLocal5])
+        if (((long long*)ResidencySets)[nLocal5])
         {
-            if (((Object_14339DEA0_1*)((long long*)pArg2)[nLocal5])->n18)
+            if (((Object_14339DEA0_1*)((long long*)ResidencySets)[nLocal5])->n18)
             {
                 return -0x7FF8FFA9;
             }
-            nLocal4 += ((Object_14339DEA0_1*)((long long*)pArg2)[nLocal5])->n14;
+            MaxObjectsReferenced += ((Object_14339DEA0_1*)((long long*)ResidencySets)[nLocal5])->n14;
         }
     }
-    void* pLocal6 = sub_000000014336EB60(pArg1->pC0, &pArg1->pC0);
+    void* pMasterSet = sub_000000014336EB60(pArg1->pC0, &pArg1->pC0);
     Object_14339DEA0_4 tLocal8;
-    Object_14339DEA0_3 tLocal7;
-    sub_0000000143376A00(&tLocal7, sub_0000000143377EB0(&tLocal8, pArg1, &pLocal6));
-    if (!pLocal6 || !((Object_14339FFD0*)pLocal6)->sub_000000014339FFD0(pArg1->p1A0, nLocal4))
+    Object_14339DEA0_3 guard;
+    sub_0000000143376A00(&guard, sub_0000000143377EB0(&tLocal8, pArg1, &pMasterSet));
+    if (!pMasterSet || !((Object_14339FFD0*)pMasterSet)->sub_000000014339FFD0(pArg1->p1A0, MaxObjectsReferenced))
     {
         int nLocal9 = -0x7FF8FFF2;
-        sub_000000014337E9A0(&tLocal7);
+        sub_000000014337E9A0(&guard);
         return nLocal9;
     }
-    nLocal1 = sub_00000001433A1980(pLocal6);
-    if (nLocal1 < 0)
+    hr = sub_00000001433A1980(pMasterSet);
+    if (hr < 0)
     {
-        int nLocal10 = nLocal1;
-        sub_000000014337E9A0(&tLocal7);
+        int nLocal10 = hr;
+        sub_000000014337E9A0(&guard);
         return nLocal10;
     }
     unsigned int nLocal11 = 0;
-    for (; nLocal11 < nArg3; ++nLocal11)
+    for (; nLocal11 < Count; ++nLocal11)
     {
-        if (((long long*)pArg2)[nLocal11])
+        if (((long long*)ResidencySets)[nLocal11])
         {
-            int nLocal12 = 0;
-            for (; nLocal12 < ((Object_14339DEA0_5*)((long long*)pArg2)[nLocal11])->n14; ++nLocal12)
+            int x = 0;
+            for (; x < ((Object_14339DEA0_5*)((long long*)ResidencySets)[nLocal11])->n14; ++x)
             {
-                if (sub_00000001433A01C0(pLocal6, (void*)((long long*)((Object_14339DEA0_5*)((long long*)pArg2)[nLocal11])->p08)[nLocal12]))
+                if (sub_00000001433A01C0(pMasterSet, (void*)((long long*)((Object_14339DEA0_5*)((long long*)ResidencySets)[nLocal11])->p08)[x]))
                 {
-                    pLocal3 = (char*)pLocal3 + ((Object_14339DEA0_6*)((long long*)((Object_14339DEA0_5*)((long long*)pArg2)[nLocal11])->p08)[nLocal12])->n10;
+                    TotalSizeNeeded = (char*)TotalSizeNeeded + ((Object_14339DEA0_6*)((long long*)((Object_14339DEA0_5*)((long long*)ResidencySets)[nLocal11])->p08)[x])->n10;
                 }
             }
         }
     }
-    nLocal1 = sub_000000014338F590((Object_14338F590*)pLocal6);
-    if (nLocal1 < 0)
+    hr = sub_000000014338F590((Object_14338F590*)pMasterSet);
+    if (hr < 0)
     {
-        int nLocal13 = nLocal1;
-        sub_000000014337E9A0(&tLocal7);
+        int nLocal13 = hr;
+        sub_000000014337E9A0(&guard);
         return nLocal13;
     }
-    if (nArg3 > 1 && pLocal3 > (char*)tLocal2.p20 + tLocal2.n00)
+    if (Count > 1 && TotalSizeNeeded > (char*)tLocal2.p20 + tLocal2.n00)
     {
         int nLocal14 = 1;
-        sub_000000014337E9A0(&tLocal7);
+        sub_000000014337E9A0(&guard);
         return nLocal14;
     }
-    pArg4->p00 = pLocal6;
-    sub_0000000143391780(&tLocal7);
+    ppResidencySet->p00 = pMasterSet;
+    sub_0000000143391780(&guard);
     int nLocal15 = 0;
-    sub_000000014337E9A0(&tLocal7);
+    sub_000000014337E9A0(&guard);
     return nLocal15;
 }

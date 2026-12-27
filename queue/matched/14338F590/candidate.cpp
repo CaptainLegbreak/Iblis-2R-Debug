@@ -12,7 +12,9 @@ struct Object_14338F590
 };
 
 void sub_00000001433A3830(void*, void*);   // 0x00000001433A3830
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001433A4260(void*);   // 0x00000001433A4260
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014338F590
 int sub_000000014338F590(Object_14338F590* pArg1)
@@ -21,9 +23,9 @@ int sub_000000014338F590(Object_14338F590* pArg1)
         return 0x80070057;
     if (pArg1->n19 == 1)
         return 0x8007000E;
-    for (int nLocal1 = 0; nLocal1 < pArg1->n14; ++nLocal1)
+    for (int i = 0; i < pArg1->n14; ++i)
     {
-        sub_00000001433A3830(pArg1, pArg1->p08[nLocal1]);
+        sub_00000001433A3830(pArg1, pArg1->p08[i]);
     }
     sub_00000001433A4260(pArg1);
     pArg1->n18 = 0;

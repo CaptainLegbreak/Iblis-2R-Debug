@@ -8,16 +8,18 @@ struct Object_1434F08A0
 };
 
 void* sub_00000001434FAF00(void*, void*);   // 0x00000001434FAF00
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001434FB950(void*);   // 0x00000001434FB950
 bool sub_00000001434FBC00(void**, void*);   // 0x00000001434FBC00
 void* sub_00000001434FBC80(void*);   // 0x00000001434FBC80
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001434F08A0
-int sub_00000001434F08A0(void* pArg1)
+int sub_00000001434F08A0(void* archive)
 {
-    void* pLocal1;
-    sub_00000001434FAF00(&pLocal1, pArg1);
-    int nLocal2 = sub_00000001434FBC00(&pLocal1, 0) && ((Object_1434F08A0*)sub_00000001434FBC80(&pLocal1))->p168;
-    sub_00000001434FB950(&pLocal1);
+    void* base;
+    sub_00000001434FAF00(&base, archive);
+    int nLocal2 = sub_00000001434FBC00(&base, 0) && ((Object_1434F08A0*)sub_00000001434FBC80(&base))->p168;
+    sub_00000001434FB950(&base);
     return nLocal2;
 }

@@ -49,6 +49,7 @@ int sub_00000001415A5A80(int);   // 0x00000001415A5A80
 void sub_000000014336CE60(void*, void*);   // 0x000000014336CE60
 void sub_000000014336D6E0(Object_14336D6E0_1*, Object_14336D6E0*);   // 0x000000014336D6E0
 void* sub_00000001433911B0(void*);   // 0x00000001433911B0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000143391340(Object_143391340*);   // 0x0000000143391340
 bool sub_00000001433A0600(Object_1433A0600*);   // 0x00000001433A0600
 void* sub_00000001433A3900(void**);   // 0x00000001433A3900
@@ -62,10 +63,10 @@ void sub_00000001433913C0(Object_1433913C0* pArg1)
         CloseHandle(pArg1->pB0);
         pArg1->pB0 = (void*)0xFFFFFFFFFFFFFFFFULL;
     }
-    void* pLocal1 = sub_00000001433911B0(pArg1);
-    while (pLocal1)
+    void* pWork = sub_00000001433911B0(pArg1);
+    while (pWork)
     {
-        pLocal1 = sub_00000001433911B0(pArg1);
+        pWork = sub_00000001433911B0(pArg1);
     }
     pArg1->n48 = 1;
     if (!SetEvent(pArg1->p10))
@@ -90,10 +91,10 @@ void sub_00000001433913C0(Object_1433913C0* pArg1)
     }
     while (!sub_00000001433A0600((Object_1433A0600*)(&pArg1->p60)))
     {
-        void* pLocal2 = (char*)pArg1->p60 - 16;
-        sub_0000000143391340((Object_143391340*)pLocal2);
+        void* pObject = (char*)pArg1->p60 - 16;
+        sub_0000000143391340((Object_143391340*)pObject);
         sub_00000001433A3900(&pArg1->p60);
-        sub_000000014336CE60(pArg1->pC0, pLocal2);
+        sub_000000014336CE60(pArg1->pC0, pObject);
     }
     if (pArg1->pD0)
     {
@@ -119,9 +120,9 @@ void sub_00000001433913C0(Object_1433913C0* pArg1)
     }
     while (!sub_00000001433A0600((Object_1433A0600*)(&pArg1->p98)))
     {
-        void* pLocal3 = (char*)pArg1->p98 - 16;
+        void* pPoint = (char*)pArg1->p98 - 16;
         sub_00000001433A3900(&pArg1->p98);
-        sub_00000001409A5810(pArg1->pC0, pLocal3);
+        sub_00000001409A5810(pArg1->pC0, pPoint);
     }
     sub_000000014336D6E0((Object_14336D6E0_1*)pArg1->pC0, (Object_14336D6E0*)pArg1->p08);
     pArg1->p08 = 0;

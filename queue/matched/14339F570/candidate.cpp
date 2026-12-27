@@ -19,10 +19,10 @@ struct Object_14339F570_1
 
 
 // 0x000000014339F570
-void* sub_000000014339F570(void* pArg1, void* pArg2)
+void* sub_000000014339F570(void* pArg1, void* texture)
 {
     Object_14339F570 tLocal1;
-    tLocal1.p00 = pArg2;
+    tLocal1.p00 = texture;
     tLocal1.p08 = 0;
     tLocal1.n10 = 7;
     tLocal1.n11 = 128;

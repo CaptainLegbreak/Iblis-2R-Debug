@@ -25,13 +25,13 @@ struct Object_1434F4650
 int sub_00000001434F0120(int, int);   // 0x00000001434F0120
 
 // 0x00000001434F4650
-void* sub_00000001434F4650(Object_1434F4650_1* pArg1, int nArg2)
+void* sub_00000001434F4650(Object_1434F4650_1* archive, int index)
 {
-    unsigned int nLocal1 = pArg1->p2D0[(unsigned long long)(unsigned int)nArg2].n0C;
-    if (pArg1->n2A8 & 0x20000)
-        nLocal1 = sub_00000001434F0120(nLocal1, 16);
-    Object_1434F4650_2* pLocal2 = &pArg1->p2C0[(unsigned long long)nLocal1];
-    if (pLocal2 < pArg1->p2C0 || pLocal2 >= pArg1->p2C8)
+    unsigned int blkIdx = archive->p2D0[(unsigned long long)(unsigned int)index].n0C;
+    if (archive->n2A8 & 0x20000)
+        blkIdx = sub_00000001434F0120(blkIdx, 16);
+    Object_1434F4650_2* block = &archive->p2C0[(unsigned long long)blkIdx];
+    if (block < archive->p2C0 || block >= archive->p2C8)
         return nullptr;
-    return pLocal2;
+    return block;
 }

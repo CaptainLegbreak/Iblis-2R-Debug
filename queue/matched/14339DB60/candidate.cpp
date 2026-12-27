@@ -60,26 +60,26 @@ int sub_00000001432B3A10(Object_1432B3A10*);   // 0x00000001432B3A10
 int sub_00000001432E99D0(Object_1432E99D0*);   // 0x00000001432E99D0
 
 // 0x000000014339DB60
-void sub_000000014339DB60(Object_14339DB60_3* pArg1, Object_14339DB60_2* pArg2)
+void sub_000000014339DB60(Object_14339DB60_3* pArg1, Object_14339DB60_2* desc)
 {
     Object_14339DB60 tLocal1;
     tLocal1.n00 = 0;
     __stosb((unsigned char*)(&tLocal1.n04), 0, 8);
     tLocal1.n0C = 0;
     tLocal1.n0D = 0;
-    *(Object_14339DB60_1*)pArg2 = *(Object_14339DB60_1*)(&tLocal1);
-    pArg2->n00 = pArg1->n1A8;
-    unsigned int nLocal2 = 0;
-    for (; nLocal2 < pArg1->n1A8; ++nLocal2)
+    *(Object_14339DB60_1*)desc = *(Object_14339DB60_1*)(&tLocal1);
+    desc->n00 = pArg1->n1A8;
+    unsigned int i = 0;
+    for (; i < pArg1->n1A8; ++i)
     {
-        Object_14339DB60_5* pLocal3 = (Object_14339DB60_5*)pArg1->a1B0[nLocal2].p00;
-        pArg2->a04[nLocal2] = (unsigned char)sub_00000001432B3A10((Object_1432B3A10*)(&pLocal3->n28));
-        pArg2->n0D = (unsigned char)sub_00000001432E99D0((Object_1432E99D0*)(&pLocal3->n28));
+        Object_14339DB60_5* pLocal3 = (Object_14339DB60_5*)pArg1->a1B0[i].p00;
+        desc->a04[i] = (unsigned char)sub_00000001432B3A10((Object_1432B3A10*)(&pLocal3->n28));
+        desc->n0D = (unsigned char)sub_00000001432E99D0((Object_1432E99D0*)(&pLocal3->n28));
     }
     if (pArg1->n370)
     {
         Object_14339DB60_6* pLocal4 = (Object_14339DB60_6*)pArg1->p330;
-        pArg2->n0C = (unsigned char)sub_00000001432B3A10((Object_1432B3A10*)(&pLocal4->n28));
-        pArg2->n0D = (unsigned char)sub_00000001432E99D0((Object_1432E99D0*)(&pLocal4->n28));
+        desc->n0C = (unsigned char)sub_00000001432B3A10((Object_1432B3A10*)(&pLocal4->n28));
+        desc->n0D = (unsigned char)sub_00000001432E99D0((Object_1432E99D0*)(&pLocal4->n28));
     }
 }

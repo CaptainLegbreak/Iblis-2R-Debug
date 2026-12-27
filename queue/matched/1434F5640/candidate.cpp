@@ -101,177 +101,181 @@ void sub_00000001434FBB50(void*);   // 0x00000001434FBB50
 bool sub_00000001434FBB80(void**, void*);   // 0x00000001434FBB80
 bool sub_00000001434FBC00(void**, void*);   // 0x00000001434FBC00
 void* sub_00000001434FBC80(void*);   // 0x00000001434FBC80
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001434FBCE0(void*);   // 0x00000001434FBCE0
 void* sub_00000001434FD2D0(void*);   // 0x00000001434FD2D0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001434FD3D0(void*);   // 0x00000001434FD3D0
 void* sub_00000001434FDF30(void*);   // 0x00000001434FDF30
 void* sub_00000001434FF130(void*);   // 0x00000001434FF130
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001434FF270(void*);   // 0x00000001434FF270
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001434FFBD0(void*);   // 0x00000001434FFBD0
 void* bcStrCopy(void*, unsigned long long, void*);   // 0x0000000143776A30
 void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001434F5640
-int sub_00000001434F5640(void* pArg1, void* pArg2, int nArg3, Object_1434F5640_2* pArg4, Object_1434F5640_3* pArg5, Object_1434F5640_4* pArg6, void* pArg7, unsigned int nArg8)
+int sub_00000001434F5640(void* archivehandle, void* filename, int flags, Object_1434F5640_2* archive, Object_1434F5640_3* logicalArchive, Object_1434F5640_4* block, void* diskname, unsigned int disknamesize)
 {
-    Guard_1434F09A0 pLocal1(pArg1);
-    if (sub_00000001434FBC00((void**)&pLocal1, 0) && sub_00000001434FFBD0(&((Object_1434F5640*)sub_00000001434FBC80((void**)&pLocal1))->n170))
+    Guard_1434F09A0 baseArchive(archivehandle);
+    if (sub_00000001434FBC00((void**)&baseArchive, 0) && sub_00000001434FFBD0(&((Object_1434F5640*)sub_00000001434FBC80((void**)&baseArchive))->n170))
     {
-        Guard_1434F09A0 pLocal2(pArg1);
-        void* pLocal3 = &((Object_1434F5640*)sub_00000001434FBC80((void**)&pLocal2))->n170;
+        Guard_1434F09A0 group(archivehandle);
+        void* pLocal3 = &((Object_1434F5640*)sub_00000001434FBC80((void**)&group))->n170;
         Object_1434F5640_1* pLocal4 = (Object_1434F5640_1*)sub_00000001434FF130(pLocal3);
         void* pLocal5 = sub_00000001434FF270(pLocal3);
         for (; pLocal4 != pLocal5; pLocal4 = (Object_1434F5640_1*)(&pLocal4->n08))
         {
-            void* pLocal6 = pLocal4->p00;
-            int nLocal7 = sub_00000001434F5640(pLocal6, pArg2, nArg3, pArg4, pArg5, pArg6, pArg7, nArg8);
-            if (nLocal7)
+            void* arch = pLocal4->p00;
+            int exist = sub_00000001434F5640(arch, filename, flags, archive, logicalArchive, block, diskname, disknamesize);
+            if (exist)
             {
-                return nLocal7;
+                return exist;
             }
         }
         return 0;
     }
-    Object_1434F5640_9* pLocal10 = 0;
-    void* pLocal11 = 0;
-    Object_1434F5640_8* pLocal12 = 0;
-    if (pArg4)
+    Object_1434F5640_9* blockptr = 0;
+    void* logArchive = 0;
+    Object_1434F5640_8* physArchive = 0;
+    if (archive)
     {
-        pArg4->p00 = 0;
+        archive->p00 = 0;
     }
-    if (pArg5)
+    if (logicalArchive)
     {
-        pArg5->p00 = 0;
+        logicalArchive->p00 = 0;
     }
-    if (pArg6)
+    if (block)
     {
-        pArg6->p00 = 0;
+        block->p00 = 0;
     }
-    void* pLocal13;
-    sub_00000001434FB670((Object_1434FB670_1*)(&pLocal13));
-    unsigned short nLocal14 = ((Object_1434F5640_5*)sub_00000001434FBCE0(&pLocal13))->n10;
-    unsigned char nLocal15 = ((Object_1434F5640_5*)sub_00000001434FBCE0(&pLocal13))->n12;
-    sub_00000001434FBB50(&pLocal13);
-    Guard_140339D20 tLocal16(g_000000014B07A188);
-    int nLocal17 = 0;
-    if (pArg1 && sub_00000001434FBB80((void**)&pLocal1, 0))
+    void* glob;
+    sub_00000001434FB670((Object_1434FB670_1*)(&glob));
+    unsigned short s_languageId = ((Object_1434F5640_5*)sub_00000001434FBCE0(&glob))->n10;
+    unsigned char s_platformId = ((Object_1434F5640_5*)sub_00000001434FBCE0(&glob))->n12;
+    sub_00000001434FBB50(&glob);
+    Guard_140339D20 lock(g_000000014B07A188);
+    int exists = 0;
+    if (archivehandle && sub_00000001434FBB80((void**)&baseArchive, 0))
     {
     }
     else
     {
-        int nLocal18 = -1;
-        Object_1434F5640_7* pLocal19 = (Object_1434F5640_7*)sub_00000001434FD3D0(g_000000014B07A1B0);
+        int index = -1;
+        Object_1434F5640_7* archiveptr = (Object_1434F5640_7*)sub_00000001434FD3D0(g_000000014B07A1B0);
         do
         {
-            if (sub_00000001434FBC00((void**)&pLocal1, 0) && pLocal19 != sub_00000001434FD2D0((void**)&pLocal1))
+            if (sub_00000001434FBC00((void**)&baseArchive, 0) && archiveptr != sub_00000001434FD2D0((void**)&baseArchive))
             {
                 continue;
             }
-            if (pLocal19 && pLocal19->n2E0 > 0)
+            if (archiveptr && archiveptr->n2E0 > 0)
             {
                 continue;
             }
-            pLocal11 = pLocal19;
-            pLocal12 = (Object_1434F5640_8*)pLocal19;
-            unsigned long long nLocal20 = 0;
-            void* pLocal21 = pArg2;
-            if (pLocal19)
+            logArchive = archiveptr;
+            physArchive = (Object_1434F5640_8*)archiveptr;
+            unsigned long long pathPartCount = 0;
+            void* localpath = filename;
+            if (archiveptr)
             {
-                void* aLocal22[128];
-                while (pLocal12->p188)
+                void* pathParts[128];
+                while (physArchive->p188)
                 {
-                    if ((char)pLocal12->a190[0])
+                    if ((char)physArchive->a190[0])
                     {
-                        aLocal22[nLocal20] = pLocal12->a190;
-                        ++nLocal20;
-                        if (nLocal20 >= 128)
+                        pathParts[pathPartCount] = physArchive->a190;
+                        ++pathPartCount;
+                        if (pathPartCount >= 128)
                         {
                             break;
                         }
                     }
-                    pLocal12 = (Object_1434F5640_8*)pLocal12->p188;
+                    physArchive = (Object_1434F5640_8*)physArchive->p188;
                 }
-                unsigned char aLocal23[260];
-                aLocal23[0] = 0;
-                unsigned long long nLocal24 = 0;
-                while (nLocal20 > 0)
+                unsigned char path[260];
+                path[0] = 0;
+                unsigned long long pathLen = 0;
+                while (pathPartCount > 0)
                 {
-                    --nLocal20;
-                    void* pLocal25 = bcStrCopy(&aLocal23[nLocal24], 260 - nLocal24, aLocal22[nLocal20]);
-                    nLocal24 += (unsigned long long)pLocal25;
-                    if (nLocal24 + 1 >= 260)
+                    --pathPartCount;
+                    void* srcSize = bcStrCopy(&path[pathLen], 260 - pathLen, pathParts[pathPartCount]);
+                    pathLen += (unsigned long long)srcSize;
+                    if (pathLen + 1 >= 260)
                     {
                         break;
                     }
-                    aLocal23[nLocal24] = 47;
-                    ++nLocal24;
-                    aLocal23[nLocal24] = 0;
+                    path[pathLen] = 47;
+                    ++pathLen;
+                    path[pathLen] = 0;
                 }
-                if (nLocal24 < 260)
+                if (pathLen < 260)
                 {
-                    bcStrCopy(&aLocal23[nLocal24], 260 - nLocal24, pArg2);
+                    bcStrCopy(&path[pathLen], 260 - pathLen, filename);
                 }
-                pLocal21 = aLocal23;
+                localpath = path;
             }
-            char aLocal26[272];
-            if (nArg3 & 3 && (!pLocal12 || !pLocal12->n130) && sub_00000001434F1B60((char*)pLocal21, nArg3, (Object_1434F1B60*)aLocal26, (void*)260))
+            char localfilename[272];
+            if (flags & 3 && (!physArchive || !physArchive->n130) && sub_00000001434F1B60((char*)localpath, flags, (Object_1434F1B60*)localfilename, (void*)260))
             {
-                if (pArg7)
+                if (diskname)
                 {
-                    SStrCopySafe(pArg7, aLocal26, (void*)(unsigned long long)nArg8);
+                    SStrCopySafe(diskname, localfilename, (void*)(unsigned long long)disknamesize);
                 }
-                nLocal17 = 2;
+                exists = 2;
                 break;
             }
-            if (!pLocal19)
+            if (!archiveptr)
             {
                 break;
             }
-            int nLocal27 = 0;
-            nLocal18 = sub_00000001434F4330((Object_1434F4330*)pLocal12, pLocal21, nArg3, nLocal14, nLocal15, &nLocal27);
-            if (nLocal27)
+            int deleted = 0;
+            index = sub_00000001434F4330((Object_1434F4330*)physArchive, localpath, flags, s_languageId, s_platformId, &deleted);
+            if (deleted)
             {
-                nLocal17 = 3;
+                exists = 3;
                 break;
             }
-            if (nLocal18 != -1)
+            if (index != -1)
             {
-                nLocal17 = 1;
+                exists = 1;
                 break;
             }
-        } while (pLocal19 && (pLocal19 = (Object_1434F5640_7*)sub_00000001434FDF30(pLocal19), pLocal19));
-        if (!nLocal17 || nLocal17 == 3)
+        } while (archiveptr && (archiveptr = (Object_1434F5640_7*)sub_00000001434FDF30(archiveptr), archiveptr));
+        if (!exists || exists == 3)
         {
             sub_00000001437D6850(2);
             goto L_34F5CD7;
         }
-        else if (nLocal17 == 1)
+        else if (exists == 1)
         {
-            pLocal10 = (Object_1434F5640_9*)sub_00000001434F4650((Object_1434F4650_1*)pLocal12, nLocal18);
-            if (!pLocal10 || !(pLocal10->n10 & 0x80000000))
+            blockptr = (Object_1434F5640_9*)sub_00000001434F4650((Object_1434F4650_1*)physArchive, index);
+            if (!blockptr || !(blockptr->n10 & 0x80000000))
             {
-                nLocal17 = 0;
+                exists = 0;
                 sub_00000001437D6850(1006);
             }
         }
     }
 L_34F5CD7:;
-    if (nLocal17 == 1)
+    if (exists == 1)
     {
-        if (pArg4)
+        if (archive)
         {
-            sub_00000001434F07B0((Object_1434F07B0*)pLocal12);
-            pArg4->p00 = pLocal12;
+            sub_00000001434F07B0((Object_1434F07B0*)physArchive);
+            archive->p00 = physArchive;
         }
-        if (pArg5)
+        if (logicalArchive)
         {
-            sub_00000001434F07B0((Object_1434F07B0*)pLocal11);
-            pArg5->p00 = pLocal11;
+            sub_00000001434F07B0((Object_1434F07B0*)logArchive);
+            logicalArchive->p00 = logArchive;
         }
-        if (pArg6)
+        if (block)
         {
-            pArg6->p00 = pLocal10;
+            block->p00 = blockptr;
         }
     }
-    return nLocal17;
+    return exists;
 }

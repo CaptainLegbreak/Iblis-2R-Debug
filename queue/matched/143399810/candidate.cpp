@@ -72,6 +72,7 @@ public:
     static void* LogFmt(void*, void*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 };
 void sub_0000000143354C60(void*, void*, void*);   // 0x0000000143354C60
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014339C8E0(void*, void*);   // 0x000000014339C8E0
 // iblis: differs this caller does not show the class behind the pointer
 void* sub_00000001433A07A0(Object_1433A07A0*, void*, int);   // 0x00000001433A07A0
@@ -80,32 +81,32 @@ extern "C" __declspec(dllimport) void WaitForSingleObjectEx(void*, int, int);
 // 0x0000000143399810
 void* sub_0000000143399810(Object_1433A07A0* pArg1, Object_14101D360* pArg2)
 {
-    void* pLocal1;
-    sub_000000014339C8E0(pArg1, &pLocal1);
-    if (!sub_000000014101F7F0((unsigned char*)(&pLocal1)))
+    void* r;
+    sub_000000014339C8E0(pArg1, &r);
+    if (!sub_000000014101F7F0((unsigned char*)(&r)))
     {
-        pArg2->p00 = pLocal1;
+        pArg2->p00 = r;
         return pArg2;
     }
     Object_143399810* pLocal2 = (Object_143399810*)(&pArg1->p50->n01);
     pArg1->p50 = pLocal2;
-    Object_143399810* pLocal3 = pLocal2;
-    int nLocal4 = pArg1->p30->Slot14(pArg1->p40, pLocal3);
-    if (nLocal4 < 0)
+    Object_143399810* fenceValue = pLocal2;
+    int hr = pArg1->p30->Slot14(pArg1->p40, fenceValue);
+    if (hr < 0)
     {
         void* pLocal5;
-        pmApiObject::LogFmt(pArg1, pArg2, 2, (void*)"pm_dx12::CmdQueueImpl<struct pm_dx12::CmdQueueTraits>::FinishInternal", *(void**)sub_00000001433A07A0(pArg1, &pLocal5, nLocal4), (void*)"Signal Failed");
+        pmApiObject::LogFmt(pArg1, pArg2, 2, (void*)"pm_dx12::CmdQueueImpl<struct pm_dx12::CmdQueueTraits>::FinishInternal", *(void**)sub_00000001433A07A0(pArg1, &pLocal5, hr), (void*)"Signal Failed");
         return pArg2;
     }
-    nLocal4 = pArg1->p40->Slot9(pLocal3, pArg1->p48);
-    if (nLocal4 < 0)
+    hr = pArg1->p40->Slot9(fenceValue, pArg1->p48);
+    if (hr < 0)
     {
         void* pLocal6;
-        pmApiObject::LogFmt(pArg1, pArg2, 2, (void*)"pm_dx12::CmdQueueImpl<struct pm_dx12::CmdQueueTraits>::FinishInternal", *(void**)sub_00000001433A07A0(pArg1, &pLocal6, nLocal4), (void*)"SetEventOnCompletion Failed");
+        pmApiObject::LogFmt(pArg1, pArg2, 2, (void*)"pm_dx12::CmdQueueImpl<struct pm_dx12::CmdQueueTraits>::FinishInternal", *(void**)sub_00000001433A07A0(pArg1, &pLocal6, hr), (void*)"SetEventOnCompletion Failed");
         return pArg2;
     }
     WaitForSingleObjectEx(pArg1->p48, -1, 0);
-    sub_0000000143354C60(&pArg1->p20->n4D0, pArg1, pLocal3);
+    sub_0000000143354C60(&pArg1->p20->n4D0, pArg1, fenceValue);
     sub_000000014101D360(pArg2, 0);
     return pArg2;
 }

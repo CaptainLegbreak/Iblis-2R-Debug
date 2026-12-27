@@ -147,14 +147,14 @@ void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*
 void* sub_0000000143362D60(Object_143362D60*, void*, int);   // 0x0000000143362D60
 
 // 0x00000001433C23B0
-void* sub_00000001433C23B0(Object_1433C23B0* pArg1, void* pArg2, Object_1433C23B0_4* pArg3, void* pArg4, Object_1433C23B0_2* pArg5)
+void* sub_00000001433C23B0(Object_1433C23B0* pArg1, void* pArg2, Object_1433C23B0_4* rootSignatureDesc, void* signature, Object_1433C23B0_2* error)
 {
     if (pArg1->n20 == 2)
     {
-        int nLocal1 = ((int (*)(void*, void*, void*))pArg1->p30->p48)(pArg3, pArg4, pArg5);
+        int nLocal1 = ((int (*)(void*, void*, void*))pArg1->p30->p48)(rootSignatureDesc, signature, error);
         if (nLocal1 < 0)
         {
-            void* pLocal2 = ((Interface_1433C23B0*)pArg5->p00)->vf3();
+            void* pLocal2 = ((Interface_1433C23B0*)error->p00)->vf3();
             void* pLocal3;
             LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::SerializeVersionedRootSignature", ((Object_1433C23B0_3*)sub_0000000143362D60((Object_143362D60*)pArg1, &pLocal3, nLocal1))->p00, (void*)"D3D12SerializeVersionedRootSignature Failed\n\t%s", pLocal2);
             return pArg2;
@@ -162,69 +162,69 @@ void* sub_00000001433C23B0(Object_1433C23B0* pArg1, void* pArg2, Object_1433C23B
     }
     else
     {
-        unsigned int nLocal4 = pArg3->n08;
-        void* pLocal5 = pArg3->p10;
+        unsigned int slotCount = rootSignatureDesc->n08;
+        void* rootParams1 = rootSignatureDesc->p10;
         unsigned int nLocal6 = 0;
         unsigned int nLocal7 = 0;
-        for (; nLocal7 < nLocal4; ++nLocal7)
+        for (; nLocal7 < slotCount; ++nLocal7)
         {
-            Object_1433C23B0_6* pLocal8 = (Object_1433C23B0_6*)(&((Object_1433C23B0_5*)pLocal5)[nLocal7].n00);
+            Object_1433C23B0_6* pLocal8 = (Object_1433C23B0_6*)(&((Object_1433C23B0_5*)rootParams1)[nLocal7].n00);
             if (!pLocal8->n00)
             {
                 nLocal6 += pLocal8->n08;
             }
         }
-        void* pLocal9 = _alloca((unsigned long long)nLocal4 * 32);
-        void* pLocal10 = _alloca((unsigned long long)nLocal6 * 20);
-        unsigned int nLocal11 = 0;
+        void* rootParams = _alloca((unsigned long long)slotCount * 32);
+        void* ranges = _alloca((unsigned long long)nLocal6 * 20);
+        unsigned int rangeOffset = 0;
         unsigned int nLocal12 = 0;
-        for (; nLocal12 < nLocal4; ++nLocal12)
+        for (; nLocal12 < slotCount; ++nLocal12)
         {
-            Object_1433C23B0_9* pLocal13 = (Object_1433C23B0_9*)(&((Object_1433C23B0_5*)pLocal5)[nLocal12].n00);
-            Object_1433C23B0_8* pLocal14 = (Object_1433C23B0_8*)(&((Object_1433C23B0_7*)pLocal9)[nLocal12].n00);
-            pLocal14->n00 = pLocal13->n00;
-            switch (pLocal14->n00)
+            Object_1433C23B0_9* pLocal13 = (Object_1433C23B0_9*)(&((Object_1433C23B0_5*)rootParams1)[nLocal12].n00);
+            Object_1433C23B0_8* rootParam = (Object_1433C23B0_8*)(&((Object_1433C23B0_7*)rootParams)[nLocal12].n00);
+            rootParam->n00 = pLocal13->n00;
+            switch (rootParam->n00)
             {
             case 0:
             {
-                unsigned int nLocal15 = pLocal13->n08;
-                pLocal14->n08 = nLocal15;
-                pLocal14->p10 = &((Object_1433C23B0_10*)pLocal10)[nLocal11].n00;
-                unsigned int nLocal16 = 0;
-                for (; nLocal16 < nLocal15; ++nLocal16)
+                unsigned int rangeCount = pLocal13->n08;
+                rootParam->n08 = rangeCount;
+                rootParam->p10 = &((Object_1433C23B0_10*)ranges)[rangeOffset].n00;
+                unsigned int rangeIndex = 0;
+                for (; rangeIndex < rangeCount; ++rangeIndex)
                 {
-                    Object_1433C23B0_13* pLocal17 = (Object_1433C23B0_13*)((Object_1433C23B0_11*)pLocal13->p10 + nLocal16);
-                    Object_1433C23B0_12* pLocal18 = (Object_1433C23B0_12*)(&((Object_1433C23B0_10*)pLocal10)[nLocal11 + nLocal16].n00);
-                    pLocal18->n00 = pLocal17->n00;
-                    pLocal18->n04 = pLocal17->n04;
-                    pLocal18->n08 = pLocal17->n08;
-                    pLocal18->n0C = pLocal17->n0C;
-                    pLocal18->n10 = pLocal17->n14;
+                    Object_1433C23B0_13* pLocal17 = (Object_1433C23B0_13*)((Object_1433C23B0_11*)pLocal13->p10 + rangeIndex);
+                    Object_1433C23B0_12* range = (Object_1433C23B0_12*)(&((Object_1433C23B0_10*)ranges)[rangeOffset + rangeIndex].n00);
+                    range->n00 = pLocal17->n00;
+                    range->n04 = pLocal17->n04;
+                    range->n08 = pLocal17->n08;
+                    range->n0C = pLocal17->n0C;
+                    range->n10 = pLocal17->n14;
                 }
-                nLocal11 += nLocal15;
+                rangeOffset += rangeCount;
                 break;
             }
             case 1:
-                *(Object_1433C23B0_14*)(&pLocal14->n08) = *(Object_1433C23B0_14*)(&pLocal13->n08);
+                *(Object_1433C23B0_14*)(&rootParam->n08) = *(Object_1433C23B0_14*)(&pLocal13->n08);
                 break;
             case 2:
             case 3:
             case 4:
-                pLocal14->n08 = pLocal13->n08;
-                pLocal14->n0C = pLocal13->n0C;
+                rootParam->n08 = pLocal13->n08;
+                rootParam->n0C = pLocal13->n0C;
             }
-            pLocal14->n18 = pLocal13->n18;
+            rootParam->n18 = pLocal13->n18;
         }
-        Object_1433C23B0_15 tLocal19;
-        tLocal19.n00 = nLocal4;
-        tLocal19.p08 = pLocal9;
-        tLocal19.n10 = pArg3->n18;
-        tLocal19.p18 = pArg3->p20;
-        tLocal19.n20 = pArg3->n28;
-        int nLocal20 = ((int (*)(void*, int, void*, void*))pArg1->p30->p40)(&tLocal19, 1, pArg4, pArg5);
+        Object_1433C23B0_15 rootSignatureDesc10;
+        rootSignatureDesc10.n00 = slotCount;
+        rootSignatureDesc10.p08 = rootParams;
+        rootSignatureDesc10.n10 = rootSignatureDesc->n18;
+        rootSignatureDesc10.p18 = rootSignatureDesc->p20;
+        rootSignatureDesc10.n20 = rootSignatureDesc->n28;
+        int nLocal20 = ((int (*)(void*, int, void*, void*))pArg1->p30->p40)(&rootSignatureDesc10, 1, signature, error);
         if (nLocal20 < 0)
         {
-            void* pLocal21 = ((Interface_1433C23B0*)pArg5->p00)->vf3();
+            void* pLocal21 = ((Interface_1433C23B0*)error->p00)->vf3();
             Object_1433C23B0_16 tLocal22;
             LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::SerializeVersionedRootSignature", ((Object_1433C23B0_3*)sub_0000000143362D60((Object_143362D60*)pArg1, &tLocal22, nLocal20))->p00, (void*)"D3D12SerializeRootSignature Failed\n\t%s", pLocal21);
             return pArg2;

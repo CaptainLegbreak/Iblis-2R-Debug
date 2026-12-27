@@ -84,12 +84,16 @@ struct Object_1433A07A0
 
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 void* LogFmt(void*, void*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000143354C60(void*, void*, void*);   // 0x0000000143354C60
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000143362A30(void*);   // 0x0000000143362A30
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143376EC0(void*, void*);   // 0x0000000143376EC0
 void* sub_00000001433788C0(void*, void*);   // 0x00000001433788C0
 void sub_000000014337EEA0(void*);   // 0x000000014337EEA0
 void sub_000000014339C420(void*, void*, void*);   // 0x000000014339C420
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001433A06C0(void*);   // 0x00000001433A06C0
 void* sub_00000001433A07A0(Object_1433A07A0*, void*, int);   // 0x00000001433A07A0
 void sub_00000001433AD1C0(Object_1433AD1C0*);   // 0x00000001433AD1C0
@@ -100,41 +104,41 @@ void* sub_00000001433B34F0(void*);   // 0x00000001433B34F0
 void* sub_000000014339C8E0(Object_1433A07A0* pArg1, Object_14101D360* pArg2)
 {
     void* pLocal1;
-    Object_14339C8E0 tLocal2;
-    sub_0000000143376EC0(&tLocal2, sub_00000001433788C0(&pLocal1, pArg1));
+    Object_14339C8E0 _scopeGuard5;
+    sub_0000000143376EC0(&_scopeGuard5, sub_00000001433788C0(&pLocal1, pArg1));
     if (pArg1->nA8 < 0)
     {
         void* pLocal3;
         LogFmt(pArg1, pArg2, 2, (void*)"pm_dx12::CmdQueueImpl<struct pm_dx12::CmdQueueTraits>::FlushInternal", *(void**)sub_00000001433A07A0(pArg1, &pLocal3, pArg1->nA8), (void*)"%s Failed", pArg1->pB0);
-        sub_000000014337EEA0(&tLocal2);
+        sub_000000014337EEA0(&_scopeGuard5);
         return pArg2;
     }
     sub_00000001433AD1C0((Object_1433AD1C0*)pArg1);
     Object_14339C8E0_1* pLocal4 = pArg1->p40;
     Object_14339C8E0_2* pLocal5 = (Object_14339C8E0_2*)(&pArg1->p50->n01);
     pArg1->p50 = pLocal5;
-    Object_14339C8E0_2* pLocal6 = pLocal5;
+    Object_14339C8E0_2* fenceValue = pLocal5;
     if (pArg1->pA0)
-        pArg1->pA0->p20 = pLocal6;
+        pArg1->pA0->p20 = fenceValue;
     sub_0000000143354C60(&pArg1->p20->n4D0, pArg1, pLocal4->Slot8());
-    int nLocal7 = pArg1->p30->Slot14(pLocal4, pLocal6);
-    if (nLocal7 < 0)
+    int hr = pArg1->p30->Slot14(pLocal4, fenceValue);
+    if (hr < 0)
     {
         Object_14339C8E0_6 tLocal8;
-        LogFmt(pArg1, pArg2, 2, (void*)"pm_dx12::CmdQueueImpl<struct pm_dx12::CmdQueueTraits>::FlushInternal", *(void**)sub_00000001433A07A0(pArg1, &tLocal8, nLocal7), (void*)"Signal Failed");
-        sub_000000014337EEA0(&tLocal2);
+        LogFmt(pArg1, pArg2, 2, (void*)"pm_dx12::CmdQueueImpl<struct pm_dx12::CmdQueueTraits>::FlushInternal", *(void**)sub_00000001433A07A0(pArg1, &tLocal8, hr), (void*)"Signal Failed");
+        sub_000000014337EEA0(&_scopeGuard5);
         return pArg2;
     }
     void* pLocal9 = &pArg1->n88;
     void** pLocal10 = (void**)sub_00000001433B2950(pLocal9);
     for (void** pLocal11 = (void**)sub_00000001433B34F0(pLocal9); pLocal10 != pLocal11; ++pLocal10)
     {
-        void* pLocal12 = *pLocal10;
-        sub_000000014339C420(pLocal12, pArg1, pLocal6);
+        void* cmdList = *pLocal10;
+        sub_000000014339C420(cmdList, pArg1, fenceValue);
     }
     sub_00000001433A06C0(pArg1);
     sub_0000000143362A30(pArg1->p20);
     sub_000000014101D360(pArg2, 0);
-    sub_000000014337EEA0(&tLocal2);
+    sub_000000014337EEA0(&_scopeGuard5);
     return pArg2;
 }

@@ -20,10 +20,10 @@ struct Object_1433A3830_1
 
 
 // 0x00000001433A3830
-void sub_00000001433A3830(Object_1433A3830* pArg1, Object_1433A3830_1* pArg2)
+void sub_00000001433A3830(Object_1433A3830* pArg1, Object_1433A3830_1* pObject)
 {
-    unsigned int nLocal1 = pArg1->n00 / 64;
-    int nLocal2 = pArg1->n00 % 64;
-    void* pLocal3 = (void*)(1ULL << nLocal2);
-    _InterlockedAnd64((volatile long long*)(&pArg2->a28[nLocal1]), ~(long long)pLocal3);
+    unsigned int dwQwordIndex = pArg1->n00 / 64;
+    int dwBitIndex = pArg1->n00 % 64;
+    void* qwBitMask = (void*)(1ULL << dwBitIndex);
+    _InterlockedAnd64((volatile long long*)(&pObject->a28[dwQwordIndex]), ~(long long)qwBitMask);
 }

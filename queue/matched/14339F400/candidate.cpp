@@ -19,11 +19,11 @@ struct Object_14339F400_1
 
 
 // 0x000000014339F400
-void* sub_000000014339F400(void* pArg1, void* pArg2, void* pArg3)
+void* sub_000000014339F400(void* pArg1, void* before, void* after)
 {
     Object_14339F400 tLocal1;
-    tLocal1.p00 = pArg2;
-    tLocal1.p08 = pArg3;
+    tLocal1.p00 = before;
+    tLocal1.p08 = after;
     tLocal1.n10 = 12;
     tLocal1.n11 = 128;
     tLocal1.n12 = 128;

@@ -9,21 +9,22 @@ struct Object_1434EF2F0
 
 int sub_00000001434F19F0(void*);   // 0x00000001434F19F0
 int sub_00000001434F5640(void*, void*, int, void*, void*, void*, void*, int);   // 0x00000001434F5640
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014350A350(void*, void*);   // 0x000000014350A350
 // iblis: differs this caller does not show the class behind the pointer
 
 // 0x00000001434EF2F0
-int sub_00000001434EF2F0(void* pArg1, void* pArg2)
+int sub_00000001434EF2F0(void* path, void* pArg2)
 {
-    Object_1434EF2F0* pLocal1;
-    void* pLocal2;
-    int nLocal3 = sub_00000001434F5640(nullptr, pArg1, 0, &pLocal2, nullptr, &pLocal1, nullptr, 0);
-    int nLocal4 = 1;
-    if (nLocal3 == 0 || nLocal3 == 3)
-        nLocal4 = 0;
+    Object_1434EF2F0* block;
+    void* archiveptr;
+    int exists = sub_00000001434F5640(nullptr, path, 0, &archiveptr, nullptr, &block, nullptr, 0);
+    int result = 1;
+    if (exists == 0 || exists == 3)
+        result = 0;
     else
-        sub_000000014350A350(&pLocal1->n24, pArg2);
-    if (pLocal2)
-        sub_00000001434F19F0(pLocal2);
-    return nLocal4;
+        sub_000000014350A350(&block->n24, pArg2);
+    if (archiveptr)
+        sub_00000001434F19F0(archiveptr);
+    return result;
 }

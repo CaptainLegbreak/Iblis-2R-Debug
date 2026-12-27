@@ -8,10 +8,10 @@ struct Object_1433A0310
 };
 
 // 0x00000001433A0310
-void sub_00000001433A0310(Object_1433A0310* pArg1, Object_1433A0310* pArg2)
+void sub_00000001433A0310(Object_1433A0310* pHead, Object_1433A0310* pEntry)
 {
-    pArg2->p08 = pArg1;
-    pArg2->p00 = pArg1->p00;
-    pArg1->p00->p08 = pArg2;
-    pArg1->p00 = pArg2;
+    pEntry->p08 = pHead;
+    pEntry->p00 = pHead->p00;
+    pHead->p00->p08 = pEntry;
+    pHead->p00 = pEntry;
 }

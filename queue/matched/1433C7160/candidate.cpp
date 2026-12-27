@@ -9,11 +9,11 @@ struct Object_1433C7160
 };
 
 // 0x00000001433C7160
-void sub_00000001433C7160(void* pArg1, Object_1433C7160* pArg2)
+void sub_00000001433C7160(void* pArg1, Object_1433C7160* device)
 {
-    if (pArg2)
+    if (device)
     {
-        pArg2->Slot2();
-        pArg2 = nullptr;
+        device->Slot2();
+        device = nullptr;
     }
 }

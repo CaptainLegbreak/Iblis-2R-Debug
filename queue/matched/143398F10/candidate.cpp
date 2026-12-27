@@ -45,34 +45,36 @@ struct Object_143398F10
 };
 
 void* sub_000000014337DC80(void*, void*);   // 0x000000014337DC80
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014337FCE0(Object_14337FCE0**);   // 0x000000014337FCE0
 void* sub_00000001433910C0(Object_1409A5930*, int, void*);   // 0x00000001433910C0
 void sub_00000001433A0370(void*, void*);   // 0x00000001433A0370
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143398F10
 int sub_0000000143398F10(Object_143398F10* pArg1)
 {
-    void* pLocal1;
-    sub_000000014337DC80(&pLocal1, &pArg1->n20);
-    Object_143398F10_1* pLocal2 = (Object_143398F10_1*)sub_00000001433910C0(pArg1->pC0, pArg1->n70, pArg1->pA8);
-    if (!pLocal2)
+    void* Lock;
+    sub_000000014337DC80(&Lock, &pArg1->n20);
+    Object_143398F10_1* pPoint = (Object_143398F10_1*)sub_00000001433910C0(pArg1->pC0, pArg1->n70, pArg1->pA8);
+    if (!pPoint)
     {
         int nLocal3 = 0x8007000E;
-        sub_000000014337FCE0((Object_14337FCE0**)(&pLocal1));
+        sub_000000014337FCE0((Object_14337FCE0**)(&Lock));
         return nLocal3;
     }
-    unsigned int nLocal4 = 0;
-    Object_143398F10_2* pLocal5 = pArg1->p60;
-    while ((void*)pLocal5 != (void*)(&pArg1->p60))
+    unsigned int i = 0;
+    Object_143398F10_2* pFenceEntry = pArg1->p60;
+    while ((void*)pFenceEntry != (void*)(&pArg1->p60))
     {
-        Object_143398F10_3* pLocal6 = (Object_143398F10_3*)((char*)pLocal5 - 16);
-        pLocal5 = pLocal5->p00;
-        pLocal2->at20[(unsigned long long)nLocal4].p00 = pLocal6;
-        pLocal2->at20[(unsigned long long)nLocal4].p08 = (char*)pLocal6->p08 - 1;
-        ++nLocal4;
+        Object_143398F10_3* pFence = (Object_143398F10_3*)((char*)pFenceEntry - 16);
+        pFenceEntry = pFenceEntry->p00;
+        pPoint->at20[(unsigned long long)i].p00 = pFence;
+        pPoint->at20[(unsigned long long)i].p08 = (char*)pFence->p08 - 1;
+        ++i;
     }
-    sub_00000001433A0370(&pArg1->n98, &pLocal2->n10);
+    sub_00000001433A0370(&pArg1->n98, &pPoint->n10);
     int nLocal7 = 0;
-    sub_000000014337FCE0((Object_14337FCE0**)(&pLocal1));
+    sub_000000014337FCE0((Object_14337FCE0**)(&Lock));
     return nLocal7;
 }

@@ -61,7 +61,7 @@ void* sub_000000014337D1D0(Object_14337D1D0*);   // 0x000000014337D1D0
 void sub_00000001433A00D0(Object_1433A00D0*);   // 0x00000001433A00D0
 
 // 0x000000014337D880
-void* sub_000000014337D880(Object_14337D880* pArg1, void* pArg2)
+void* sub_000000014337D880(Object_14337D880* pArg1, void* pSyncManagerIn)
 {
     pArg1->p00 = (void*)7;
     pArg1->p08 = 0;
@@ -89,7 +89,7 @@ void* sub_000000014337D880(Object_14337D880* pArg1, void* pArg2)
     pArg1->f180 = 60.0f;
     pArg1->f190 = 0.699999988f;
     pArg1->n194 = 6;
-    pArg1->p1A0 = pArg2;
+    pArg1->p1A0 = pSyncManagerIn;
     sub_00000001433A00D0((Object_1433A00D0*)(&pArg1->n60));
     sub_00000001433A00D0((Object_1433A00D0*)(&pArg1->n98));
     pArg1->p198 = (void*)_InterlockedIncrement64((volatile long long*)g_000000014B0797B8);

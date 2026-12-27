@@ -21,12 +21,12 @@ int sub_00000001434EF480(void*, int, void*, int);   // 0x00000001434EF480
 // iblis: differs the function keeps parameters of other sizes
 
 // 0x00000001434E97E0
-void* sub_00000001434E97E0(Object_1434E97E0* pArg1, long long nArg2)
+void* sub_00000001434E97E0(Object_1434E97E0* pArg1, long long size)
 {
 #line 497 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp"
     D2_ASSERT_TEXT(sub_00000001434E94E0(pArg1), "is_open()");
-    unsigned int nLocal1 = sub_00000001434EF480(pArg1->p18, 0, nullptr, 1);
-    nArg2 = (long long)((unsigned long long)nLocal1 + nArg2 < (unsigned long long)(unsigned int)sub_00000001434EC3C0(pArg1->p18, nullptr) ? (void*)((unsigned long long)nLocal1 + nArg2) : (void*)(unsigned long long)(unsigned int)sub_00000001434EC3C0(pArg1->p18, nullptr)) - (unsigned long long)nLocal1;
-    sub_00000001434EF480(pArg1->p18, (int)nArg2, nullptr, 1);
-    return (void*)nArg2;
+    unsigned int pos = sub_00000001434EF480(pArg1->p18, 0, nullptr, 1);
+    size = (long long)((unsigned long long)pos + size < (unsigned long long)(unsigned int)sub_00000001434EC3C0(pArg1->p18, nullptr) ? (void*)((unsigned long long)pos + size) : (void*)(unsigned long long)(unsigned int)sub_00000001434EC3C0(pArg1->p18, nullptr)) - (unsigned long long)pos;
+    sub_00000001434EF480(pArg1->p18, (int)size, nullptr, 1);
+    return (void*)size;
 }

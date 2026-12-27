@@ -59,18 +59,19 @@ struct Object_1433AA4E0
 
 void sub_0000000143365CF0(void*, void*);   // 0x0000000143365CF0
 void sub_000000014339A0A0(void*);   // 0x000000014339A0A0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001433B33D0(void*);   // 0x00000001433B33D0
 
 // 0x00000001433AA4E0
-void sub_00000001433AA4E0(Object_1433AA4E0* pArg1, int nArg2, Object_1433AA4E0_1* pArg3)
+void sub_00000001433AA4E0(Object_1433AA4E0* pArg1, int slot, Object_1433AA4E0_1* table_)
 {
     if (!sub_00000001433B33D0(&pArg1->n38))
         sub_000000014339A0A0(pArg1);
-    Object_1433AA4E0_1* pLocal1 = pArg3;
+    Object_1433AA4E0_1* pLocal1 = table_;
     void* pLocal2 = pLocal1->p28;
-    pArg1->p30->Slot32(nArg2, pLocal2);
-    for (unsigned int nLocal3 = 0; nLocal3 < pLocal1->n38; ++nLocal3)
+    pArg1->p30->Slot32(slot, pLocal2);
+    for (unsigned int i = 0; i < pLocal1->n38; ++i)
     {
-        sub_0000000143365CF0(pArg1->p58, pLocal1->p50[(unsigned long long)nLocal3]);
+        sub_0000000143365CF0(pArg1->p58, pLocal1->p50[(unsigned long long)i]);
     }
 }

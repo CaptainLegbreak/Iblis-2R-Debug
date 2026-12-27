@@ -46,7 +46,9 @@ unsigned long sub_0000000142A2EF10(Mapping_140B55870*);   // 0x0000000142A2EF10
 void* sub_00000001434F01A0();   // 0x00000001434F01A0
 int sub_00000001434F3B70(Reader_140AA3080*, int, long long, unsigned int);   // 0x00000001434F3B70
 int sub_00000001434F4DE0(void*, void*);   // 0x00000001434F4DE0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001434F5010(void*, int, void*, void*, void*);   // 0x00000001434F5010
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001434F9700(void**, unsigned int*, void*);   // 0x00000001434F9700
 void* sub_00000001434FBCC0(void*);   // 0x00000001434FBCC0
 void* sub_00000001434FCF80(void*, int);   // 0x00000001434FCF80
@@ -72,57 +74,57 @@ Value_1434F5280_2 Lock_143E5C680(void*);   // 0x0000000140339D20
 // 0x00000001434F5280
 int sub_00000001434F5280(void* pArg1)
 {
-    Object_1434F5280* pLocal1 = (Object_1434F5280*)sub_00000001434F01A0();
-    void* pLocal2 = 0;
-    int nLocal3 = 0;
-    while (!sub_000000014033AD00(&pLocal1->n1448))
+    Object_1434F5280* sfilestatic = (Object_1434F5280*)sub_00000001434F01A0();
+    void* lastarchive = 0;
+    int lastarchivelocation = 0;
+    while (!sub_000000014033AD00(&sfilestatic->n1448))
     {
-        void* pLocal5;
-        void* pLocal4;
-        unsigned int nLocal6;
-        sub_00000001434F5010(pLocal2, nLocal3, &pLocal4, &pLocal5, &nLocal6);
-        unsigned int nLocal7 = 250;
-        bool nLocal8 = pLocal5 && nLocal6 <= 1000;
-        bool nLocal9 = pLocal4 && sub_00000001434F4DE0(pLocal4, &nLocal7);
-        if (!nLocal8 && !nLocal9)
+        void* urgentreq;
+        void* nextreq;
+        unsigned int lowcompletetime;
+        sub_00000001434F5010(lastarchive, lastarchivelocation, &nextreq, &urgentreq, &lowcompletetime);
+        unsigned int millisecondSleepTime = 250;
+        bool haveurgent = urgentreq && lowcompletetime <= 1000;
+        bool havenext = nextreq && sub_00000001434F4DE0(nextreq, &millisecondSleepTime);
+        if (!haveurgent && !havenext)
         {
             void* pLocal10;
-            sub_0000000142A2DCA0(&pLocal1->n1420, sub_00000001434F9700(&pLocal10, &nLocal7, 0));
+            sub_0000000142A2DCA0(&sfilestatic->n1420, sub_00000001434F9700(&pLocal10, &millisecondSleepTime, 0));
             continue;
         }
-        Object_1434F5280_1* pLocal11 = nLocal8 ? (Object_1434F5280_1*)pLocal5 : (Object_1434F5280_1*)pLocal4;
+        Object_1434F5280_1* request = haveurgent ? (Object_1434F5280_1*)urgentreq : (Object_1434F5280_1*)nextreq;
         {
-        Value_1434F5280_1 nLocal12 = sub_00000001434FB640();
-        sub_00000001434FE6D0(sub_00000001434FBCC0(&nLocal12), pLocal11);
+        Value_1434F5280_1 cd = sub_00000001434FB640();
+        sub_00000001434FE6D0(sub_00000001434FBCC0(&cd), request);
         }
         {
-        Value_1434F5280_2 pLocal13 = Lock_143E5C680(&pLocal11->p18->n10);
-        pLocal2 = pLocal11->p18->p130;
-        nLocal3 = pLocal11->n24;
-        void* pLocal14 = pLocal11->p38;
-        unsigned int nLocal15 = pLocal11->n48;
-        if (pLocal14)
+        Value_1434F5280_2 lock = Lock_143E5C680(&request->p18->n10);
+        lastarchive = request->p18->p130;
+        lastarchivelocation = request->n24;
+        void* readbuffer = request->p38;
+        unsigned int bytestoread = request->n48;
+        if (readbuffer)
         {
-            void* pLocal16 = pLocal11->p18->p128;
-            if (!pLocal16)
+            void* handle = request->p18->p128;
+            if (!handle)
             {
-                pLocal11->n50 = sub_00000001434F3B70((Reader_140AA3080*)pLocal11->p18, pLocal11->n20, (long long)pLocal14, nLocal15);
+                request->n50 = sub_00000001434F3B70((Reader_140AA3080*)request->p18, request->n20, (long long)readbuffer, bytestoread);
             }
             else
             {
-                sub_000000014351AAC0((Object_14351AAC0_1*)pLocal16, (unsigned long long)pLocal11->n20, 0);
-                pLocal11->n50 = (int)(long long)sub_000000014351A9B0((Object_14351A9B0_1*)pLocal16, pLocal14, (void*)(unsigned long long)nLocal15);
+                sub_000000014351AAC0((Object_14351AAC0_1*)handle, (unsigned long long)request->n20, 0);
+                request->n50 = (int)(long long)sub_000000014351A9B0((Object_14351A9B0_1*)handle, readbuffer, (void*)(unsigned long long)bytestoread);
             }
         }
         else
         {
-            pLocal11->n50 = 0;
+            request->n50 = 0;
         }
         }
-        void* pLocal17 = pLocal11->p10;
-        if (pLocal11->n4C)
+        void* event = request->p10;
+        if (request->n4C)
         {
-            void* pLocal18 = pLocal11;
+            void* pLocal18 = request;
             void* pLocal19;
             if (pLocal18)
             {
@@ -133,11 +135,11 @@ int sub_00000001434F5280(void* pArg1)
                 pLocal19 = 0;
             }
         }
-        if (pLocal17)
+        if (event)
         {
-            sub_0000000142A2EF10((Mapping_140B55870*)pLocal17);
+            sub_0000000142A2EF10((Mapping_140B55870*)event);
         }
     }
-    sub_000000014033ABD0(&pLocal1->n1448, 0);
+    sub_000000014033ABD0(&sfilestatic->n1448, 0);
     return 0;
 }

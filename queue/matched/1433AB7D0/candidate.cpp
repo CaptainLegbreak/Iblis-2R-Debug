@@ -91,19 +91,19 @@ int sub_0000000143365270(unsigned char);   // 0x0000000143365270
 int sub_0000000143365300(unsigned char);   // 0x0000000143365300
 
 // 0x00000001433AB7D0
-void sub_00000001433AB7D0(Object_1433AB7D0* pArg1, unsigned char nArg2, void* pArg3)
+void sub_00000001433AB7D0(Object_1433AB7D0* pArg1, unsigned char shadingRate, void* ops)
 {
-    int nLocal1 = sub_0000000143365270(nArg2);
-    void* pLocal2 = 0;
-    if (pArg3)
+    int baseShadingRate = sub_0000000143365270(shadingRate);
+    void* pCombiners = 0;
+    if (ops)
     {
-        unsigned int nLocal3 = 0;
-        int aLocal4[2];
-        for (; nLocal3 < 2; ++nLocal3)
+        unsigned int i = 0;
+        int combiners[2];
+        for (; i < 2; ++i)
         {
-            aLocal4[nLocal3] = sub_0000000143365300(((unsigned char*)pArg3)[nLocal3]);
+            combiners[i] = sub_0000000143365300(((unsigned char*)ops)[i]);
         }
-        pLocal2 = aLocal4;
+        pCombiners = combiners;
     }
-    ((Interface_1433AB7D0*)pArg1->p88)->vf77(nLocal1, pLocal2);
+    ((Interface_1433AB7D0*)pArg1->p88)->vf77(baseShadingRate, pCombiners);
 }

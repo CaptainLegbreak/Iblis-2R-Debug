@@ -26,11 +26,11 @@ struct Object_1433819F0_3
 
 
 // 0x00000001433819F0
-void* sub_00000001433819F0(Object_1433819F0_1* pArg1, int nArg2, void* pArg3)
+void* sub_00000001433819F0(Object_1433819F0_1* pArg1, int type, void* pDesc)
 {
-    Object_1433819F0_3* pLocal1 = (Object_1433819F0_3*)pArg1->p00->p00;
+    Object_1433819F0_3* subobject = (Object_1433819F0_3*)pArg1->p00->p00;
     pArg1->p00->p00 = (Object_1433819F0_2*)(&pArg1->p00->p00->n10);
-    pLocal1->n00 = nArg2;
-    pLocal1->p08 = pArg3;
-    return pLocal1;
+    subobject->n00 = type;
+    subobject->p08 = pDesc;
+    return subobject;
 }

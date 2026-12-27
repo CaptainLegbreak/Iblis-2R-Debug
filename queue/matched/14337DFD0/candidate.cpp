@@ -15,10 +15,10 @@ void* sub_000000014337CE50(Object_14337CE50*);   // 0x000000014337CE50
 void* sub_000000014337DFD0(Object_14337DFD0* pArg1)
 {
     sub_000000014337CE50((Object_14337CE50*)(&pArg1->n00));
-    unsigned int nLocal1 = 0;
-    for (; (unsigned long long)nLocal1 < 1; ++nLocal1)
+    unsigned int i = 0;
+    for (; (unsigned long long)i < 1; ++i)
     {
-        pArg1->a28[nLocal1] = 0;
+        pArg1->a28[i] = 0;
     }
     return pArg1;
 }

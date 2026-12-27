@@ -17,13 +17,14 @@ struct Object_1433AEA60
 bool sub_00000001433A0560(void*);   // 0x00000001433A0560
 // iblis: differs this caller does not show the class behind the pointer
 void sub_00000001433AEB00(void*, void*);   // 0x00000001433AEB00
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001433AEA60
 void sub_00000001433AEA60(Object_1433AEA60* pArg1, void* pArg2)
 {
-    for (unsigned int nLocal1 = 0; nLocal1 < pArg1->n08; ++nLocal1)
+    for (unsigned int i = 0; i < pArg1->n08; ++i)
     {
-        if (!sub_00000001433A0560(&pArg1->at20[(unsigned long long)nLocal1]))
-            sub_00000001433AEB00(&pArg1->at20[(unsigned long long)nLocal1], pArg2);
+        if (!sub_00000001433A0560(&pArg1->at20[(unsigned long long)i]))
+            sub_00000001433AEB00(&pArg1->at20[(unsigned long long)i], pArg2);
     }
 }

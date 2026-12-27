@@ -16,13 +16,13 @@ void sub_0000000140347710(void*, void*);   // 0x0000000140347710
 void sub_00000001433B9A50(long long, long long, void*);   // 0x00000001433B9A50
 
 // 0x00000001433BA210
-void* sub_00000001433BA210(Object_1433BA210* pArg1, unsigned long long nArg2, void* pArg3, void* pArg4)
+void* sub_00000001433BA210(Object_1433BA210* pArg1, unsigned long long n, void* value, void* alloc)
 {
-    sub_0000000140335350(pArg1, pArg4);
-    void* pLocal1 = sub_0000000140336120(pArg1, (void*)nArg2);
-    sub_00000001433B9A50((long long)pLocal1, (long long)((char*)pLocal1 + nArg2), pArg3);
-    sub_0000000140347710(pArg1, pLocal1);
-    pArg1->p08 = (void*)nArg2;
-    ((Bits64_0_63*)&pArg1->p10)->b = nArg2;
+    sub_0000000140335350(pArg1, alloc);
+    void* elements = sub_0000000140336120(pArg1, (void*)n);
+    sub_00000001433B9A50((long long)elements, (long long)((char*)elements + n), value);
+    sub_0000000140347710(pArg1, elements);
+    pArg1->p08 = (void*)n;
+    ((Bits64_0_63*)&pArg1->p10)->b = n;
     return pArg1;
 }

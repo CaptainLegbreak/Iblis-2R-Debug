@@ -4,7 +4,7 @@
 extern char g_0000000149AC19E8[];   // 0x0000000149AC19E8
 
 // 0x00000001433C7A40
-void* sub_00000001433C7A40(void* pArg1)
+void* sub_00000001433C7A40(void* result)
 {
-    return *(unsigned char*)&pArg1 < 5 ? (void*)((long long*)g_0000000149AC19E8)[*(unsigned char*)&pArg1] : (void*)"Unknown";
+    return *(unsigned char*)&result < 5 ? (void*)((long long*)g_0000000149AC19E8)[*(unsigned char*)&result] : (void*)"Unknown";
 }

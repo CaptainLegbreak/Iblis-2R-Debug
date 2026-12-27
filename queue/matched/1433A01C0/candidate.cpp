@@ -28,14 +28,14 @@ struct Object_1433A01C0_2
 void sub_00000001433A3510(Object_1433A3510*);   // 0x00000001433A3510
 
 // 0x00000001433A01C0
-bool sub_00000001433A01C0(Object_1433A01C0* pArg1, Object_1433A01C0_1* pArg2)
+bool sub_00000001433A01C0(Object_1433A01C0* pArg1, Object_1433A01C0_1* pObject)
 {
-    unsigned int nLocal1 = pArg1->n00 / 64;
-    int nLocal2 = pArg1->n00 % 64;
-    long long nLocal3 = 1ULL << nLocal2;
-    if (!(pArg2->a28[nLocal1] & nLocal3))
+    unsigned int dwQwordIndex = pArg1->n00 / 64;
+    int dwBitIndex = pArg1->n00 % 64;
+    long long qwBitMask = 1ULL << dwBitIndex;
+    if (!(pObject->a28[dwQwordIndex] & qwBitMask))
     {
-        _InterlockedOr64((volatile long long*)(&pArg2->a28[nLocal1]), nLocal3);
+        _InterlockedOr64((volatile long long*)(&pObject->a28[dwQwordIndex]), qwBitMask);
         if (!pArg1->p08 || pArg1->n14 >= pArg1->n10)
         {
             sub_00000001433A3510((Object_1433A3510*)pArg1);
@@ -45,7 +45,7 @@ bool sub_00000001433A01C0(Object_1433A01C0* pArg1, Object_1433A01C0_1* pArg2)
             pArg1->n19 = 1;
             return false;
         }
-        ((long long*)pArg1->p08)[pArg1->n14] = (long long)pArg2;
+        ((long long*)pArg1->p08)[pArg1->n14] = (long long)pObject;
         ++pArg1->n14;
         return true;
     }

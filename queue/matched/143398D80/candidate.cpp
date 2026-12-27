@@ -31,20 +31,20 @@ int sub_00000001415A5A80(int);   // 0x00000001415A5A80
 void sub_000000014336D5C0(void*, void*);   // 0x000000014336D5C0
 
 // 0x0000000143398D80
-int sub_0000000143398D80(Object_143398D80* pArg1, void* pArg2, void* pArg3, void* pArg4)
+int sub_0000000143398D80(Object_143398D80* pArg1, void* pMasterSet, void* FenceValueToSignal, void* SyncPointGeneration)
 {
     while (pArg1->n58 - pArg1->p50 >= (unsigned long long)pArg1->n194)
     {
         WaitForSingleObject(pArg1->pB8, -1);
     }
-    unsigned long long nLocal1 = pArg1->n58 % pArg1->p00;
-    if (((Object_143398D80_1*)pArg1->p08)[nLocal1].p08)
+    unsigned long long currentIndex = pArg1->n58 % pArg1->p00;
+    if (((Object_143398D80_1*)pArg1->p08)[currentIndex].p08)
     {
-        sub_000000014336D5C0(pArg1->pC0, ((Object_143398D80_1*)pArg1->p08)[nLocal1].p08);
+        sub_000000014336D5C0(pArg1->pC0, ((Object_143398D80_1*)pArg1->p08)[currentIndex].p08);
     }
-    ((Object_143398D80_1*)pArg1->p08)[nLocal1].p08 = pArg2;
-    ((Object_143398D80_1*)pArg1->p08)[nLocal1].p10 = pArg3;
-    ((Object_143398D80_1*)pArg1->p08)[nLocal1].p00 = pArg4;
+    ((Object_143398D80_1*)pArg1->p08)[currentIndex].p08 = pMasterSet;
+    ((Object_143398D80_1*)pArg1->p08)[currentIndex].p10 = FenceValueToSignal;
+    ((Object_143398D80_1*)pArg1->p08)[currentIndex].p00 = SyncPointGeneration;
     ++pArg1->n58;
     if (!SetEvent(pArg1->p10))
     {

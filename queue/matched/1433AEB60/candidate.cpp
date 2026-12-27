@@ -16,37 +16,39 @@ struct Object_1433AEB60
 
 void sub_00000001409A5810(void*, void*);   // 0x00000001409A5810
 void* sub_000000014337DC80(void*, void*);   // 0x000000014337DC80
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014337FCE0(Object_14337FCE0**);   // 0x000000014337FCE0
 void* sub_00000001433A3900(void**);   // 0x00000001433A3900
 void sub_00000001433AEA60(void*, void*);   // 0x00000001433AEA60
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001433AEB60
-void sub_00000001433AEB60(Object_1433AEB60* pArg1, void* pArg2)
+void sub_00000001433AEB60(Object_1433AEB60* pArg1, void* SyncPointID)
 {
-    void* pLocal1;
-    sub_000000014337DC80(&pLocal1, &pArg1->n20);
-    void* pLocal2 = pArg1->p98;
-    while ((void*)pLocal2 != (void*)(&pArg1->p98))
+    void* Lock;
+    sub_000000014337DC80(&Lock, &pArg1->n20);
+    void* pPointEntry = pArg1->p98;
+    while ((void*)pPointEntry != (void*)(&pArg1->p98))
     {
-        void** pLocal3 = (void**)((char*)pArg1->p98 - 16);
-        if (*pLocal3 > pArg2)
+        void** pPoint = (void**)((char*)pArg1->p98 - 16);
+        if (*pPoint > SyncPointID)
         {
-            sub_000000014337FCE0((Object_14337FCE0**)(&pLocal1));
+            sub_000000014337FCE0((Object_14337FCE0**)(&Lock));
             return;
         }
-        else if (*pLocal3 < pArg2)
+        else if (*pPoint < SyncPointID)
         {
             sub_00000001433A3900(&pArg1->p98);
-            sub_00000001409A5810(pArg1->pC0, pLocal3);
+            sub_00000001409A5810(pArg1->pC0, pPoint);
         }
         else
         {
-            sub_00000001433AEA60(pLocal3, pArg1->pB0);
+            sub_00000001433AEA60(pPoint, pArg1->pB0);
             sub_00000001433A3900(&pArg1->p98);
-            sub_00000001409A5810(pArg1->pC0, pLocal3);
-            sub_000000014337FCE0((Object_14337FCE0**)(&pLocal1));
+            sub_00000001409A5810(pArg1->pC0, pPoint);
+            sub_000000014337FCE0((Object_14337FCE0**)(&Lock));
             return;
         }
     }
-    sub_000000014337FCE0((Object_14337FCE0**)(&pLocal1));
+    sub_000000014337FCE0((Object_14337FCE0**)(&Lock));
 }

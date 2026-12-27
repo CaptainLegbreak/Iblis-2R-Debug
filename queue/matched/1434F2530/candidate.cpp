@@ -157,9 +157,9 @@ struct Lock_1434F2530
     void* p;
 };
 // 0x00000001434F2530
-int sub_00000001434F2530(Object_1434F2530_1* pArg1, unsigned int nArg2, void* pArg3, unsigned int nArg4, Object_1434F2530_2* pArg5, int nArg6)
+int sub_00000001434F2530(Object_1434F2530_1* pArg1, unsigned int nArg2, void* pArg3, unsigned int nArg4, Object_1434F2530_2* lpbytesread, int rawdisk)
 {
-    int nLocal1 = 0;
+    int intrn_valresult = 0;
     while (true)
     {
         if (nArg2 & pArg1->p130->n294 - 1)
@@ -168,22 +168,22 @@ int sub_00000001434F2530(Object_1434F2530_1* pArg1, unsigned int nArg2, void* pA
             D2_ASSERT_FAIL("(location & (file->archive->sectorsize - 1)) == 0");
             break;
         }
-        nLocal1 = 1;
+        intrn_valresult = 1;
         break;
     }
-    if (!nLocal1)
+    if (!intrn_valresult)
     {
         sub_00000001437D6850(87);
         return 1;
     }
-    pArg5->n00 = 0;
+    lpbytesread->n00 = 0;
     if (!nArg4)
     {
         return 0;
     }
     int singleSectorFile = (pArg1->n148 & 0x1000000) != 0;
-    int nLocal3 = (pArg1->n148 & 0xFF00) != 0;
-    if (nLocal3 && !singleSectorFile && !pArg1->n190)
+    int compressedFile = (pArg1->n148 & 0xFF00) != 0;
+    if (compressedFile && !singleSectorFile && !pArg1->n190)
     {
         int nLocal4 = 0;
         {
@@ -200,23 +200,23 @@ int sub_00000001434F2530(Object_1434F2530_1* pArg1, unsigned int nArg2, void* pA
         {
             sub_00000001434F1E40((int*)pArg1->p188, nLocal4, pArg1->n178 + 0xFFFFFFFF);
         }
-        unsigned int nLocal9 = 0;
-        for (; nLocal9 < pArg1->n184; ++nLocal9)
+        unsigned int loop = 0;
+        for (; loop < pArg1->n184; ++loop)
         {
-            if ((unsigned int)((int*)pArg1->p188)[nLocal9] > (unsigned int)((int*)pArg1->p188)[nLocal9 + 1])
+            if ((unsigned int)((int*)pArg1->p188)[loop] > (unsigned int)((int*)pArg1->p188)[loop + 1])
             {
                 return !(pArg1->p130->n2A8 & 0x20000) ? 9 : 0;
             }
         }
         pArg1->n190 = 1;
     }
-    unsigned int nLocal10 = nArg2;
-    unsigned int nLocal11 = nArg4;
+    unsigned int disklocation = nArg2;
+    unsigned int diskbytes = nArg4;
     if (pArg1->n190)
     {
         Object_1434F2530_3* pLocal12 = (Object_1434F2530_3*)pArg1->p130;
-        nLocal10 = ((int*)pArg1->p188)[nArg2 / (unsigned int)pLocal12->n294];
-        nLocal11 = ((int*)pArg1->p188)[(nArg2 + nArg4) / pArg1->p130->n294] - nLocal10;
+        disklocation = ((int*)pArg1->p188)[nArg2 / (unsigned int)pLocal12->n294];
+        diskbytes = ((int*)pArg1->p188)[(nArg2 + nArg4) / pArg1->p130->n294] - disklocation;
     }
     else
     {
@@ -224,21 +224,21 @@ int sub_00000001434F2530(Object_1434F2530_1* pArg1, unsigned int nArg2, void* pA
         {
 #line 1619 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp"
             D2_ASSERT_TEXT(!nArg2 && nArg4 == pArg1->n144, "location == 0 && bytes == file->block.sizefile");
-            nLocal11 = pArg1->n140;
+            diskbytes = pArg1->n140;
         }
     }
     void* pLocal13 = pArg3;
-    if (nLocal3 && (pLocal13 = ((Interface_1434F2530_1*)bc::AllocatorInstance())->vf1((void*)((unsigned long long)nLocal11 + 4), 16), !pLocal13))
+    if (compressedFile && (pLocal13 = ((Interface_1434F2530_1*)bc::AllocatorInstance())->vf1((void*)((unsigned long long)diskbytes + 4), 16), !pLocal13))
     {
         return 3;
     }
-    unsigned int nLocal15 = 0;
+    unsigned int diskbytesread = 0;
     {
     Lock_1434F2530 lock(&pArg1->p130->n18);
     void* pLocal17 = pArg1->p130->p2B0;
-    if (nArg6)
+    if (rawdisk)
     {
-        if (!sub_00000001434F20F0((long long)((char*)pArg1->p138 + nLocal10), &pArg1->p130->n24, pLocal13, nLocal11, (Object_1434F20F0_1*)(&nLocal15)))
+        if (!sub_00000001434F20F0((long long)((char*)pArg1->p138 + disklocation), &pArg1->p130->n24, pLocal13, diskbytes, (Object_1434F20F0_1*)(&diskbytesread)))
         {
             if (pLocal13 != pArg3)
             {
@@ -249,7 +249,7 @@ int sub_00000001434F2530(Object_1434F2530_1* pArg1, unsigned int nArg2, void* pA
     }
     else
     {
-        if (!sub_00000001434F1F30((char*)pArg1->p138 + nLocal10, (Object_1434F1F30_1*)(&pLocal17), pArg1->p130->p128, pLocal13, nLocal11, (Object_1434F1F30*)(&nLocal15), &pArg1->p130->n24))
+        if (!sub_00000001434F1F30((char*)pArg1->p138 + disklocation, (Object_1434F1F30_1*)(&pLocal17), pArg1->p130->p128, pLocal13, diskbytes, (Object_1434F1F30*)(&diskbytesread), &pArg1->p130->n24))
         {
             if (pLocal13 != pArg3)
             {
@@ -261,16 +261,16 @@ int sub_00000001434F2530(Object_1434F2530_1* pArg1, unsigned int nArg2, void* pA
     pArg1->p130->p2B0 = pLocal17;
     }
     unsigned int nLocal22 = nArg4;
-    if (nLocal15 < nLocal11)
+    if (diskbytesread < diskbytes)
     {
         if (pArg1->n190)
         {
             nLocal22 = 0;
             Object_1434F2530_4* pLocal23 = (Object_1434F2530_4*)pArg1->p130;
-            unsigned int nLocal24 = nArg2 / (unsigned int)pLocal23->n294 + 1;
-            while (nLocal24 <= pArg1->n184 && nLocal15 >= ((int*)pArg1->p188)[nLocal24] - nLocal10)
+            unsigned int checksector = nArg2 / (unsigned int)pLocal23->n294 + 1;
+            while (checksector <= pArg1->n184 && diskbytesread >= ((int*)pArg1->p188)[checksector] - disklocation)
             {
-                ++nLocal24;
+                ++checksector;
                 nLocal22 += pArg1->p130->n294;
             }
         }
@@ -286,75 +286,75 @@ int sub_00000001434F2530(Object_1434F2530_1* pArg1, unsigned int nArg2, void* pA
             }
             else
             {
-                nLocal22 = nLocal15;
+                nLocal22 = diskbytesread;
             }
         }
     }
-    unsigned int nLocal26 = pArg1->p130->n294;
-    unsigned int nLocal27 = nArg2 / nLocal26;
-    int nLocal28 = (nLocal22 + nLocal26 - 1) / nLocal26;
+    unsigned int sectorSize = pArg1->p130->n294;
+    unsigned int firstSector = nArg2 / sectorSize;
+    int numSectors = (nLocal22 + sectorSize - 1) / sectorSize;
     if (singleSectorFile)
     {
-        nLocal28 = 1;
-        nLocal26 = pArg1->n140;
+        numSectors = 1;
+        sectorSize = pArg1->n140;
     }
     if (pArg1->n148 & 0x10000)
     {
-        unsigned int nLocal29 = 0;
-        unsigned int nLocal30 = nLocal27;
-        int nLocal31 = nLocal28;
+        unsigned int offset = 0;
+        unsigned int nLocal30 = firstSector;
+        int nLocal31 = numSectors;
         int nLocal32;
         while (nLocal30 < pArg1->n184 && (nLocal32 = nLocal31, --nLocal31, nLocal32))
         {
-            unsigned int nLocal33;
+            unsigned int processbytes;
             if (pArg1->n190)
             {
-                nLocal33 = ((int*)pArg1->p188)[nLocal30 + 1] - ((int*)pArg1->p188)[nLocal30];
+                processbytes = ((int*)pArg1->p188)[nLocal30 + 1] - ((int*)pArg1->p188)[nLocal30];
             }
             else
             {
                 if (singleSectorFile)
                 {
-                    nLocal33 = nLocal26;
+                    processbytes = sectorSize;
                 }
                 else
                 {
-                    nLocal33 = pArg1->p130->n294 < nLocal22 - nLocal29 ? pArg1->p130->n294 : nLocal22 - nLocal29;
+                    processbytes = pArg1->p130->n294 < nLocal22 - offset ? pArg1->p130->n294 : nLocal22 - offset;
                     if (nLocal30 == pArg1->n184 - 1 && pArg1->n144 & pArg1->p130->n294 - 1)
                     {
-                        nLocal33 = nLocal33 < (pArg1->n144 & pArg1->p130->n294 - 1) ? nLocal33 : pArg1->n144 & pArg1->p130->n294 - 1;
+                        processbytes = processbytes < (pArg1->n144 & pArg1->p130->n294 - 1) ? processbytes : pArg1->n144 & pArg1->p130->n294 - 1;
                     }
                 }
             }
-            sub_00000001434F1E40((int*)(&((char*)pLocal13)[nLocal29]), nLocal33 & 0xFFFFFFFC, pArg1->n178 + nLocal30);
+            sub_00000001434F1E40((int*)(&((char*)pLocal13)[offset]), processbytes & 0xFFFFFFFC, pArg1->n178 + nLocal30);
             ++nLocal30;
-            nLocal29 += nLocal33;
+            offset += processbytes;
         }
     }
-    if (nLocal3)
+    if (compressedFile)
     {
-        unsigned int nLocal34 = 0;
-        unsigned int nLocal35 = 0;
-        unsigned int nLocal36 = nLocal27;
-        int nLocal37 = nLocal28;
+        unsigned int destoffset = 0;
+        unsigned int sourceoffset = 0;
+        unsigned int nLocal36 = firstSector;
+        int nLocal37 = numSectors;
         int nLocal38;
         while (nLocal36 < pArg1->n184 && (nLocal38 = nLocal37, --nLocal37, nLocal38))
         {
-            unsigned int nLocal39;
-            unsigned int nLocal40;
+            unsigned int sourcebytes;
+            unsigned int targetbytes;
             if (pArg1->n190)
             {
-                nLocal39 = ((int*)pArg1->p188)[nLocal36 + 1] - ((int*)pArg1->p188)[nLocal36];
-                nLocal40 = nLocal36 == pArg1->n184 - 1 ? (pArg1->n144 && !(pArg1->n144 & pArg1->p130->n294 - 1) ? pArg1->p130->n294 : pArg1->n144 & pArg1->p130->n294 - 1) : pArg1->p130->n294;
+                sourcebytes = ((int*)pArg1->p188)[nLocal36 + 1] - ((int*)pArg1->p188)[nLocal36];
+                targetbytes = nLocal36 == pArg1->n184 - 1 ? (pArg1->n144 && !(pArg1->n144 & pArg1->p130->n294 - 1) ? pArg1->p130->n294 : pArg1->n144 & pArg1->p130->n294 - 1) : pArg1->p130->n294;
             }
             else
             {
 #line 1769 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp"
                 D2_ASSERT_TEXT(singleSectorFile, "singleSectorFile");
-                nLocal39 = nLocal15;
-                nLocal40 = pArg1->n144;
+                sourcebytes = diskbytesread;
+                targetbytes = pArg1->n144;
             }
-            if (nLocal40 > nLocal39)
+            if (targetbytes > sourcebytes)
             {
                 switch (pArg1->n148 & 0xFF00)
                 {
@@ -368,7 +368,7 @@ int sub_00000001434F2530(Object_1434F2530_1* pArg1, unsigned int nArg2, void* pA
                 }
                 case 256:
                 {
-                    if (!sub_00000001434F2470(&((char*)pArg3)[nLocal34], &((char*)pLocal13)[nLocal35], nLocal39))
+                    if (!sub_00000001434F2470(&((char*)pArg3)[destoffset], &((char*)pLocal13)[sourceoffset], sourcebytes))
                     {
 #line 1788 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp"
                         D2_ASSERT_TEXT(pLocal13 != pArg3, "diskbuffer != buffer");
@@ -379,13 +379,13 @@ int sub_00000001434F2530(Object_1434F2530_1* pArg1, unsigned int nArg2, void* pA
                 }
                 case 512:
                 {
-                    unsigned int nLocal43 = nLocal40;
-                        unsigned char nLocal44;
-                    if (pArg1->n1AC && pArg1->n1B0 != 1 && (nLocal44 = ((unsigned char*)pLocal13)[nLocal35], nLocal44 & 192))
+                    unsigned int destsize = targetbytes;
+                        unsigned char comptype;
+                    if (pArg1->n1AC && pArg1->n1B0 != 1 && (comptype = ((unsigned char*)pLocal13)[sourceoffset], comptype & 192))
                     {
                         pArg1->n1B0 = 1;
                     }
-                    if (!SCompCompress(&((char*)pArg3)[nLocal34], (Object_14350F9A0*)(&nLocal43), (long long)(&((char*)pLocal13)[nLocal35]), nLocal39, &pArg1->p130->n24))
+                    if (!SCompCompress(&((char*)pArg3)[destoffset], (Object_14350F9A0*)(&destsize), (long long)(&((char*)pLocal13)[sourceoffset]), sourcebytes, &pArg1->p130->n24))
                     {
 #line 1826 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp"
                         D2_ASSERT_TEXT(pLocal13 != pArg3, "diskbuffer != buffer");
@@ -399,11 +399,11 @@ int sub_00000001434F2530(Object_1434F2530_1* pArg1, unsigned int nArg2, void* pA
             {
                 if (pLocal13 != pArg3)
                 {
-                    memcpy(&((char*)pArg3)[nLocal34], &((char*)pLocal13)[nLocal35], (unsigned long long)nLocal40);
+                    memcpy(&((char*)pArg3)[destoffset], &((char*)pLocal13)[sourceoffset], (unsigned long long)targetbytes);
                 }
             }
-            nLocal34 += nLocal40;
-            nLocal35 += nLocal39;
+            destoffset += targetbytes;
+            sourceoffset += sourcebytes;
             ++nLocal36;
         }
     }
@@ -411,6 +411,6 @@ int sub_00000001434F2530(Object_1434F2530_1* pArg1, unsigned int nArg2, void* pA
     {
                 ((Interface_1434F2530_8*)bc::AllocatorInstance())->vf4(pLocal13);
     }
-    pArg5->n00 = nLocal22;
+    lpbytesread->n00 = nLocal22;
     return 0;
 }

@@ -88,22 +88,23 @@ struct Interface_1433A3E50
 
 void sub_0000000143365CF0(void*, void*);   // 0x0000000143365CF0
 void sub_000000014339A0A0(void*);   // 0x000000014339A0A0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001433B33D0(void*);   // 0x00000001433B33D0
 
 // 0x00000001433A3E50
-void sub_00000001433A3E50(Object_1433A3E50* pArg1, void* pArg2, int nArg3, int nArg4, void* pArg5, unsigned int nArg6)
+void sub_00000001433A3E50(Object_1433A3E50* pArg1, void* queryPool, int index, int count, void* dstBuffer, unsigned int nArg6)
 {
-    Object_1433A3E50_1* pLocal1 = (Object_1433A3E50_1*)pArg2;
-    Object_1433A3E50_2* pLocal2 = (Object_1433A3E50_2*)pArg5;
+    Object_1433A3E50_1* pool = (Object_1433A3E50_1*)queryPool;
+    Object_1433A3E50_2* buffer = (Object_1433A3E50_2*)dstBuffer;
     if (!sub_00000001433B33D0(&pArg1->n38))
     {
         sub_000000014339A0A0(pArg1);
     }
-    if (pLocal1->n10 != E8())
+    if (pool->n10 != E8())
     {
-        nArg3 <<= 1;
-        nArg4 <<= 1;
+        index <<= 1;
+        count <<= 1;
     }
-    ((Interface_1433A3E50*)pArg1->p30)->vf54(pLocal1->p18, pLocal1->n14, nArg3, nArg4, pLocal2->p10, (void*)(unsigned long long)nArg6);
-    sub_0000000143365CF0(pArg1->p58, pLocal2->p68);
+    ((Interface_1433A3E50*)pArg1->p30)->vf54(pool->p18, pool->n14, index, count, buffer->p10, (void*)(unsigned long long)nArg6);
+    sub_0000000143365CF0(pArg1->p58, buffer->p68);
 }

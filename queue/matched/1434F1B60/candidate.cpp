@@ -13,30 +13,30 @@ void sub_00000001434F5F50(void*, void*, void*, int);   // 0x00000001434F5F50
 bool sub_00000001437906D0(void*);   // 0x00000001437906D0
 
 // 0x00000001434F1B60
-int sub_00000001434F1B60(char* pArg1, int nArg2, Object_1434F1B60* pArg3, void* pArg4)
+int sub_00000001434F1B60(char* filename, int flags, Object_1434F1B60* localfilename, void* localsize)
 {
-    int nLocal1 = 0;
-    if (!pArg3)
+    int found = 0;
+    if (!localfilename)
     {
-        Object_1434F1B60 tLocal2;
-        pArg3 = &tLocal2;
-        pArg4 = (void*)260;
+        Object_1434F1B60 localonly;
+        localfilename = &localonly;
+        localsize = (void*)260;
     }
-    if (nArg2 & 3)
+    if (flags & 3)
     {
-        if (nArg2 & 2)
+        if (flags & 2)
         {
-            sub_00000001434F5F50(pArg1, pArg3, pArg4, 1);
-            nLocal1 = sub_00000001437906D0(pArg3);
+            sub_00000001434F5F50(filename, localfilename, localsize, 1);
+            found = sub_00000001437906D0(localfilename);
         }
-        if (nLocal1 == 0 && nArg2 & 1)
+        if (found == 0 && flags & 1)
         {
-            if (pArg1[0] == 92 || pArg1[0] == 47 || sub_00000001419E8EB0(pArg1, (void*)":\\") || sub_00000001419E8EB0(pArg1, (void*)":/") || sub_00000001419E8EB0(pArg1, (void*)"\\\\"))
-                SStrCopySafe(pArg3, pArg1, pArg4);
+            if (filename[0] == 92 || filename[0] == 47 || sub_00000001419E8EB0(filename, (void*)":\\") || sub_00000001419E8EB0(filename, (void*)":/") || sub_00000001419E8EB0(filename, (void*)"\\\\"))
+                SStrCopySafe(localfilename, filename, localsize);
             else
-                sub_00000001434F5F50(pArg1, pArg3, pArg4, 0);
-            nLocal1 = sub_00000001437906D0(pArg3);
+                sub_00000001434F5F50(filename, localfilename, localsize, 0);
+            found = sub_00000001437906D0(localfilename);
         }
     }
-    return nLocal1;
+    return found;
 }

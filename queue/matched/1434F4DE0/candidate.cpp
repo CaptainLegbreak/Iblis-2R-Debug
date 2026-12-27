@@ -36,29 +36,29 @@ struct Class_1434F4DE0_0
 // iblis: differs the caller takes 8 bytes
 
 // 0x00000001434F4DE0
-int sub_00000001434F4DE0(Object_1434F4DE0_1* pArg1, Object_1434F4DE0_2* pArg2)
+int sub_00000001434F4DE0(Object_1434F4DE0_1* req, Object_1434F4DE0_2* milliseconds)
 {
-    Class_1434F4DE0_0 pLocal1;
-    if (!((Object_1434F4DE0*)sub_00000001434FBCE0((void**)&pLocal1))->n1C)
+    Class_1434F4DE0_0 glob;
+    if (!((Object_1434F4DE0*)sub_00000001434FBCE0((void**)&glob))->n1C)
     {
         return 1;
     }
     void* pLocal3 = sub_0000000143701610();
     if (pLocal3 != g_000000014B07A1E0)
     {
-        unsigned int nLocal4 = (unsigned int)(long long)((float)(long long)((char*)pLocal3 - (char*)g_000000014B07A1E0) / 1000.0f * (float)((Object_1434F4DE0*)sub_00000001434FBCE0((void**)&pLocal1))->n1C);
+        unsigned int subtract = (unsigned int)(long long)((float)(long long)((char*)pLocal3 - (char*)g_000000014B07A1E0) / 1000.0f * (float)((Object_1434F4DE0*)sub_00000001434FBCE0((void**)&glob))->n1C);
         g_000000014B07A1E0 = pLocal3;
-        g_000000014B07A1EC -= g_000000014B07A1EC < nLocal4 ? g_000000014B07A1EC : nLocal4;
+        g_000000014B07A1EC -= g_000000014B07A1EC < subtract ? g_000000014B07A1EC : subtract;
     }
-    if (g_000000014B07A1EC < ((Object_1434F4DE0*)sub_00000001434FBCE0((void**)&pLocal1))->n1C)
+    if (g_000000014B07A1EC < ((Object_1434F4DE0*)sub_00000001434FBCE0((void**)&glob))->n1C)
     {
-        g_000000014B07A1EC += pArg1->n48;
+        g_000000014B07A1EC += req->n48;
         return 1;
     }
     else
     {
-        pArg2->n00 = (unsigned int)(long long)((float)(g_000000014B07A1EC - ((Object_1434F4DE0*)sub_00000001434FBCE0((void**)&pLocal1))->n1C) * 1000.0f / (float)((Object_1434F4DE0*)sub_00000001434FBCE0((void**)&pLocal1))->n1C);
-        pArg2->n00 = (pArg2->n00 > 250 ? 250 : pArg2->n00) < 1 ? 1 : (pArg2->n00 > 250 ? 250 : pArg2->n00);
+        milliseconds->n00 = (unsigned int)(long long)((float)(g_000000014B07A1EC - ((Object_1434F4DE0*)sub_00000001434FBCE0((void**)&glob))->n1C) * 1000.0f / (float)((Object_1434F4DE0*)sub_00000001434FBCE0((void**)&glob))->n1C);
+        milliseconds->n00 = (milliseconds->n00 > 250 ? 250 : milliseconds->n00) < 1 ? 1 : (milliseconds->n00 > 250 ? 250 : milliseconds->n00);
         return 0;
     }
 }

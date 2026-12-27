@@ -70,47 +70,48 @@ struct Interface_14339D740
 void* sub_000000014336E0D0(void*, void*);   // 0x000000014336E0D0
 // iblis: differs the object is seen here through a placeholder type of this unit
 int sub_000000014339F9D0(void*, void*);   // 0x000000014339F9D0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001433A0370(Object_1433A0370_1*, Object_1433A0370*);   // 0x00000001433A0370
 void sub_00000001433AF180(void*);   // 0x00000001433AF180
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x000000014339D740
-int sub_000000014339D740(Object_14339D740_3* pArg1, void* pArg2, Object_14339D740_1* pArg3)
+int sub_000000014339D740(Object_14339D740_3* pArg1, void* Queue, Object_14339D740_1* QueueFence)
 {
-    Object_14339D740 tLocal1;
-    tLocal1.n00 = 240;
-    tLocal1.n04 = 0;
-    tLocal1.n06 = 13;
-    tLocal1.n08 = 0;
-    tLocal1.n09 = 0;
-    tLocal1.n0A = 0;
-    tLocal1.n0B = 0;
-    tLocal1.n0C = 0;
-    tLocal1.n0D = 0;
-    tLocal1.n0E = 0;
-    tLocal1.n0F = 0;
-    memcpy(&tLocal1.n08, &pArg2, 8);
-    pArg3->p00 = 0;
-    int nLocal2 = 0;
-    int nLocal3 = 16;
-    Object_14339D740_2 tLocal4;
-    nLocal2 = ((Interface_14339D740*)pArg2)->vf3(&tLocal1, &nLocal3, &tLocal4);
-    if (nLocal2 < 0 || pArg1->p198 != tLocal4.p08)
+    Object_14339D740 FenceGuid;
+    FenceGuid.n00 = 240;
+    FenceGuid.n04 = 0;
+    FenceGuid.n06 = 13;
+    FenceGuid.n08 = 0;
+    FenceGuid.n09 = 0;
+    FenceGuid.n0A = 0;
+    FenceGuid.n0B = 0;
+    FenceGuid.n0C = 0;
+    FenceGuid.n0D = 0;
+    FenceGuid.n0E = 0;
+    FenceGuid.n0F = 0;
+    memcpy(&FenceGuid.n08, &Queue, 8);
+    QueueFence->p00 = 0;
+    int hr = 0;
+    int Size = 16;
+    Object_14339D740_2 CommandQueuePrivateData;
+    hr = ((Interface_14339D740*)Queue)->vf3(&FenceGuid, &Size, &CommandQueuePrivateData);
+    if (hr < 0 || pArg1->p198 != CommandQueuePrivateData.p08)
     {
         int nLocal5 = 1;
-        pArg3->p00 = (Object_14339D740_4*)sub_000000014336E0D0(pArg1->pC0, &nLocal5);
-        nLocal2 = sub_000000014339F9D0(pArg3->p00, pArg1->pC8);
-        sub_00000001433A0370((Object_1433A0370_1*)(&pArg1->n60), (Object_1433A0370*)(&pArg3->p00->n10));
+        QueueFence->p00 = (Object_14339D740_4*)sub_000000014336E0D0(pArg1->pC0, &nLocal5);
+        hr = sub_000000014339F9D0(QueueFence->p00, pArg1->pC8);
+        sub_00000001433A0370((Object_1433A0370_1*)(&pArg1->n60), (Object_1433A0370*)(&QueueFence->p00->n10));
         sub_00000001433AF180(&pArg1->n70);
-        if (nLocal2 >= 0)
+        if (hr >= 0)
         {
             Object_14339D740_5 tLocal6;
-            tLocal6.p00 = pArg3->p00;
+            tLocal6.p00 = QueueFence->p00;
             tLocal6.p08 = pArg1->p198;
-            *(Object_14339D740_6*)(&tLocal4) = *(Object_14339D740_6*)(&tLocal6);
-            nLocal2 = ((Interface_14339D740*)pArg2)->vf4(&tLocal1, 16, &tLocal4);
+            *(Object_14339D740_6*)(&CommandQueuePrivateData) = *(Object_14339D740_6*)(&tLocal6);
+            hr = ((Interface_14339D740*)Queue)->vf4(&FenceGuid, 16, &CommandQueuePrivateData);
         }
     }
-    pArg3->p00 = (Object_14339D740_4*)tLocal4.p00;
-    return nLocal2;
+    QueueFence->p00 = (Object_14339D740_4*)CommandQueuePrivateData.p00;
+    return hr;
 }

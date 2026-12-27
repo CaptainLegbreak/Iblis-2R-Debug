@@ -8,32 +8,36 @@ struct Object_1434EB420
 };
 
 void* sub_00000001434FAF70(void*, void*);   // 0x00000001434FAF70
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001434FB9A0(void*);   // 0x00000001434FB9A0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001434FBB80(void**, void*);   // 0x00000001434FBB80
 void* sub_00000001434FBC80(void*);   // 0x00000001434FBC80
+// iblis: differs the types here are placeholders, and the code is the same
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001434EB420
-int sub_00000001434EB420(void* pArg1, int nArg2)
+int sub_00000001434EB420(void* archive, int enable)
 {
     if (0 != 1)
-        LogWrite((char const*)"SFileTraceFileInternal", 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp", 0xEFE, (char const*)"SFileEnableArchive(%p, %d)", pArg1, nArg2);
-    void* pLocal1;
-    sub_00000001434FAF70(&pLocal1, pArg1);
-    if (sub_00000001434FBB80(&pLocal1, nullptr))
+        LogWrite((char const*)"SFileTraceFileInternal", 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp", 0xEFE, (char const*)"SFileEnableArchive(%p, %d)", archive, enable);
+    void* archiveptr;
+    sub_00000001434FAF70(&archiveptr, archive);
+    if (sub_00000001434FBB80(&archiveptr, nullptr))
     {
         int nLocal2 = 0;
-        sub_00000001434FB9A0(&pLocal1);
+        sub_00000001434FB9A0(&archiveptr);
         return nLocal2;
     }
     int nLocal3;
-    if (nArg2 != 0)
+    if (enable != 0)
         nLocal3 = -1;
     else
         nLocal3 = 1;
-    int* pLocal4 = (int*)(&((Object_1434EB420*)sub_00000001434FBC80(&pLocal1))->n2E0);
+    int* pLocal4 = (int*)(&((Object_1434EB420*)sub_00000001434FBC80(&archiveptr))->n2E0);
     *pLocal4 += nLocal3;
     int nLocal5 = 1;
-    sub_00000001434FB9A0(&pLocal1);
+    sub_00000001434FB9A0(&archiveptr);
     return nLocal5;
 }

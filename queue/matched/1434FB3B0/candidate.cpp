@@ -13,13 +13,13 @@ struct Object_1434FB3B0
 };
 
 // 0x00000001434FB3B0
-void* sub_00000001434FB3B0(Object_1434FB3B0* pArg1, void* pArg2, void* pArg3, void* pArg4, unsigned char nArg5, unsigned char nArg6, void* pArg7)
+void* sub_00000001434FB3B0(Object_1434FB3B0* pArg1, void* pArg2, void* pArg3, void* pArg4, unsigned char allowMultiBlockIO, unsigned char allowUnalignedFileSize, void* alignMemoryTo)
 {
     pArg1->p00 = pArg2;
     pArg1->p08 = pArg3;
     pArg1->p10 = pArg4;
-    pArg1->n18 = nArg5;
-    pArg1->n19 = nArg6;
-    pArg1->p20 = pArg7;
+    pArg1->n18 = allowMultiBlockIO;
+    pArg1->n19 = allowUnalignedFileSize;
+    pArg1->p20 = alignMemoryTo;
     return pArg1;
 }

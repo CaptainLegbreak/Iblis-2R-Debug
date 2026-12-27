@@ -13,11 +13,11 @@ struct Object_14339F380
 };
 
 // 0x000000014339F380
-void* sub_000000014339F380(Object_14339F380* pArg1, void* pArg2, void* pArg3)
+void* sub_000000014339F380(Object_14339F380* pArg1, void* before, void* after)
 {
     Object_14339F380 tLocal1;
-    tLocal1.p00 = pArg2;
-    tLocal1.p08 = pArg3;
+    tLocal1.p00 = before;
+    tLocal1.p08 = after;
     tLocal1.n10 = 10;
     tLocal1.n11 = 128;
     tLocal1.n12 = 128;

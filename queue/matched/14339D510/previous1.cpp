@@ -1,0 +1,38 @@
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+struct Object_14339D510;
+struct Object_14339D510_1;
+struct Object_14339D510
+{
+    char _unk0x00[0x178];
+    void* p178;                         // 0x178
+    char _unk0x180[0x8];
+    void* p188;                         // 0x188
+    float f190;                         // 0x190
+};
+struct Object_14339D510_1
+{
+    void* p00;                          // 0x00
+    void* p08;                          // 0x08
+};
+
+
+// 0x000000014339D510
+void* sub_000000014339D510(Object_14339D510* pArg1, Object_14339D510_1* pArg2)
+{
+    if (!pArg2->p00)
+    {
+        return (void*)0xFFFFFFFFFFFFFFFFULL;
+    }
+    double fLocal1 = (double)(unsigned long long)pArg2->p08 / (double)(unsigned long long)pArg2->p00;
+    fLocal1 = 1.0 > fLocal1 ? fLocal1 : 1.0;
+    if (fLocal1 > (double)pArg1->f190)
+    {
+        fLocal1 = (fLocal1 - (double)pArg1->f190) / (1.0 - (double)pArg1->f190);
+        return (void*)((unsigned long long)((double)(unsigned long long)((char*)pArg1->p188 - (char*)pArg1->p178) * (1.0 - fLocal1)) + (long long)pArg1->p178);
+    }
+    else
+    {
+        return (void*)0xFFFFFFFFFFFFFFFFULL;
+    }
+}

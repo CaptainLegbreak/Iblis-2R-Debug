@@ -2,10 +2,11 @@
 
 
 void sub_00000001434EC770(void*, void*, void*, void*, int, int, void*, int);   // 0x00000001434EC770
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001434F55D0();   // 0x00000001434F55D0
 
 // 0x00000001434EC6A0
-void sub_00000001434EC6A0(void* pArg1, void* pArg2, void* pArg3, int nArg4, void* pArg5)
+void sub_00000001434EC6A0(void* filename, void* buffer, void* bytes, int extraBytes, void* overlapped)
 {
-    sub_00000001434EC770(0, pArg1, pArg2, pArg3, nArg4, sub_00000001434F55D0(), pArg5, 0);
+    sub_00000001434EC770(0, filename, buffer, bytes, extraBytes, sub_00000001434F55D0(), overlapped, 0);
 }

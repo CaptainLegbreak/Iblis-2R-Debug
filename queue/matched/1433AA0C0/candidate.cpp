@@ -31,13 +31,14 @@ struct Object_1433AA0C0
 
 void sub_0000000143365CF0(void*, void*);   // 0x0000000143365CF0
 void sub_00000001433A4C60(void*, void*, unsigned int, unsigned int, int, int, void*);   // 0x00000001433A4C60
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001433AA0C0
-void sub_00000001433AA0C0(Object_1433AA0C0* pArg1, int nArg2, int nArg3, int nArg4, int nArg5, Object_1433AA0C0_2* pArg6)
+void sub_00000001433AA0C0(Object_1433AA0C0* pArg1, int slot, int rangeIndex, int nArg4, int count, Object_1433AA0C0_2* cBufferViews)
 {
-    sub_00000001433A4C60(&pArg1->nF8, pArg1->p28->p68, nArg2, nArg3, nArg4, nArg5, pArg6);
-    for (unsigned int nLocal1 = 0; nLocal1 < nArg5; ++nLocal1)
+    sub_00000001433A4C60(&pArg1->nF8, pArg1->p28->p68, slot, rangeIndex, nArg4, count, cBufferViews);
+    for (unsigned int i = 0; i < count; ++i)
     {
-        sub_0000000143365CF0(pArg1->p58, pArg6[(unsigned long long)nLocal1].p00->p68);
+        sub_0000000143365CF0(pArg1->p58, cBufferViews[(unsigned long long)i].p00->p68);
     }
 }

@@ -17,10 +17,10 @@ void* sub_00000001433867D0(void*, int);   // 0x00000001433867D0
 void sub_00000001433C4670(void*);   // 0x00000001433C4670
 
 // 0x00000001433C1CF0
-void sub_00000001433C1CF0(Object_1433C1CF0* pArg1, Object_1433C1CF0_1* pArg2, void* pArg3)
+void sub_00000001433C1CF0(Object_1433C1CF0* pArg1, Object_1433C1CF0_1* heapDesc, void* desc)
 {
     if (pArg1->pA8)
-        sub_00000001433867D0(&pArg2->n28, 0x1000);
+        sub_00000001433867D0(&heapDesc->n28, 0x1000);
     if (0)
-        sub_00000001433C4670(pArg3);
+        sub_00000001433C4670(desc);
 }

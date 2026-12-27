@@ -16,10 +16,10 @@ void sub_000000014339FFB0(void*, void*);   // 0x000000014339FFB0
 void* sub_0000000143391040(Object_143391040* pArg1)
 {
     void* pLocal1 = sub_000000014339D430(&pArg1->n00);
-    void* pLocal2 = sub_000000014336EBD0(sub_000000014339D430(&pArg1->n00), &pLocal1);
-    if (pLocal2)
+    void* pSet = sub_000000014336EBD0(sub_000000014339D430(&pArg1->n00), &pLocal1);
+    if (pSet)
     {
-        sub_000000014339FFB0(pLocal2, &pArg1->n1A8);
+        sub_000000014339FFB0(pSet, &pArg1->n1A8);
     }
-    return pLocal2;
+    return pSet;
 }

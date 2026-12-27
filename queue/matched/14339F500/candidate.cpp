@@ -13,10 +13,10 @@ struct Object_14339F500
 };
 
 // 0x000000014339F500
-void* sub_000000014339F500(Object_14339F500* pArg1, void* pArg2)
+void* sub_000000014339F500(Object_14339F500* pArg1, void* buffer)
 {
     Object_14339F500 tLocal1;
-    tLocal1.p00 = pArg2;
+    tLocal1.p00 = buffer;
     tLocal1.p08 = nullptr;
     tLocal1.n10 = 3;
     tLocal1.n11 = 128;

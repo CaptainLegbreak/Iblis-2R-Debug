@@ -36,7 +36,9 @@ struct Interface_1434EC770_1
 int sub_00000001434EB180(void*);   // 0x00000001434EB180
 unsigned int sub_00000001434EC3C0(void*, Object_1434EC3C0*);   // 0x00000001434EC3C0
 int sub_00000001434ED9E0(void*, void*, int, void*);   // 0x00000001434ED9E0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001434EE0D0(void*, void*, unsigned int, void*, void*, int, void*);   // 0x00000001434EE0D0
+// iblis: differs the types here are placeholders, and the code is the same
 namespace bc { 
 Allocator_1436E8960* AllocatorInstance();   // 0x00000001436E8960
 }
@@ -44,9 +46,9 @@ void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x00000001434EC770
-int sub_00000001434EC770(void* pArg1, void* pArg2, Object_1434EC770* pArg3, Object_1434EC770_1* pArg4, unsigned int nArg5, int nArg6, void* pArg7, int nArg8)
+int sub_00000001434EC770(void* archive, void* pArg2, Object_1434EC770* pArg3, Object_1434EC770_1* bytes, unsigned int extraBytes, int flags, void* overlapped, int overlappedpriority)
 {
-    int nLocal1 = 0;
+    int intrn_valresult = 0;
     while (true)
     {
         if (!pArg2)
@@ -62,47 +64,47 @@ int sub_00000001434EC770(void* pArg1, void* pArg2, Object_1434EC770* pArg3, Obje
             break;
         }
         pArg3->p00 = 0;
-        nLocal1 = 1;
+        intrn_valresult = 1;
         break;
     }
-    if (!nLocal1)
+    if (!intrn_valresult)
     {
         sub_00000001437D6850(87);
         return 0;
     }
-    if (pArg4)
+    if (bytes)
     {
-        pArg4->n00 = 0;
+        bytes->n00 = 0;
     }
-    void* pLocal2 = 0;
-    void* pLocal3 = 0;
-    if (!sub_00000001434ED9E0(pArg1, pArg2, nArg6, &pLocal2))
+    void* file = 0;
+    void* localBuffer = 0;
+    if (!sub_00000001434ED9E0(archive, pArg2, flags, &file))
     {
         goto L_34EC982;
     }
-    unsigned int nLocal4 = sub_00000001434EC3C0(pLocal2, 0);
+    unsigned int localBytes = sub_00000001434EC3C0(file, 0);
     void* pLocal5 = bc::AllocatorInstance();
-    pLocal3 = ((Interface_1434EC770*)pLocal5)->vf1((unsigned long long)(nLocal4 + nArg5), 16);
-    if (!sub_00000001434EE0D0(pLocal2, pLocal3, nLocal4, 0, pArg7, nArg8, 0))
+    localBuffer = ((Interface_1434EC770*)pLocal5)->vf1((unsigned long long)(localBytes + extraBytes), 16);
+    if (!sub_00000001434EE0D0(file, localBuffer, localBytes, 0, overlapped, overlappedpriority, 0))
     {
         goto L_34EC982;
     }
-    if (nArg5)
+    if (extraBytes)
     {
-        memset(&((char*)pLocal3)[nLocal4], 0, (unsigned long long)nArg5);
+        memset(&((char*)localBuffer)[localBytes], 0, (unsigned long long)extraBytes);
     }
-    pArg3->p00 = pLocal3;
-    pLocal3 = 0;
-    if (pArg4)
+    pArg3->p00 = localBuffer;
+    localBuffer = 0;
+    if (bytes)
     {
-        pArg4->n00 = nLocal4;
+        bytes->n00 = localBytes;
     }
 L_34EC982:;
     void* pLocal6 = bc::AllocatorInstance();
-    ((Interface_1434EC770_1*)pLocal6)->vf4(pLocal3);
-    if (pLocal2)
+    ((Interface_1434EC770_1*)pLocal6)->vf4(localBuffer);
+    if (file)
     {
-        sub_00000001434EB180(pLocal2);
+        sub_00000001434EB180(file);
     }
     return pArg3->p00 != 0;
 }

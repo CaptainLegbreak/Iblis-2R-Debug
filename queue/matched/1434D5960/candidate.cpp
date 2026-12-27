@@ -35,17 +35,17 @@ void* sub_00000001434D5960(void* pArg1, void* pArg2) noexcept
 {
 #line 935 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\include\\bc\\function.h"
     D2_ASSERT_TEXT(!sub_00000001419B8360(pArg1), "Impl() == nullptr");
-    void* pLocal1 = sub_00000001419B8360(pArg2);
-    if (!pLocal1)
+    void* ximpl = sub_00000001419B8360(pArg2);
+    if (!ximpl)
     {
         return sub_00000001434E0B60(pArg1);
     }
-    Object_1434D5960 tLocal2;
-    ((Interface_1434D5960*)pLocal1)->vf2(&tLocal2);
-    if (tLocal2.n10 && ((tLocal2.p00 <= (void*)40 && tLocal2.n08 <= 8) || !sub_00000001419B83D0(pArg2)))
+    Object_1434D5960 traits;
+    ((Interface_1434D5960*)ximpl)->vf2(&traits);
+    if (traits.n10 && ((traits.p00 <= (void*)40 && traits.n08 <= 8) || !sub_00000001419B83D0(pArg2)))
     {
-        void* pLocal3 = sub_00000001434DF650(pArg1, tLocal2.p00, tLocal2.n08, 1);
-        ((Interface_1434D5960*)pLocal1)->vf3(pLocal3);
+        void* p = sub_00000001434DF650(pArg1, traits.p00, traits.n08, 1);
+        ((Interface_1434D5960*)ximpl)->vf3(p);
         sub_00000001419B7F10(pArg2);
     }
     else

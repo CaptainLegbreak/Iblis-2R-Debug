@@ -33,43 +33,43 @@ void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
 int sub_00000001437D6890();   // 0x00000001437D6890
 
 // 0x00000001434F1F30
-int sub_00000001434F1F30(void* pArg1, Object_1434F1F30_1* pArg2, void* pArg3, void* pArg4, unsigned int nArg5, Object_1434F1F30* pArg6, void* pArg7)
+int sub_00000001434F1F30(void* position, Object_1434F1F30_1* currentposition, void* file, void* buffer, unsigned int bytestoread, Object_1434F1F30* bytesread, void* filename)
 {
     int nLocal1 = 0;
     while (true)
     {
-        unsigned long long nLocal2;
-        if (((Interface_1434F1F30*)pArg3)->vf1(pArg4, pArg1, (unsigned long long)nArg5, &nLocal2))
+        unsigned long long bytes;
+        if (((Interface_1434F1F30*)file)->vf1(buffer, position, (unsigned long long)bytestoread, &bytes))
         {
-            pArg6->n00 = *(int*)((char*)&nLocal2 + 0);
-            pArg2->p00 = (char*)pArg1 + nLocal2;
-            if (nLocal2 == (unsigned long long)nArg5)
+            bytesread->n00 = *(int*)((char*)&bytes + 0);
+            currentposition->p00 = (char*)position + bytes;
+            if (bytes == (unsigned long long)bytestoread)
             {
                 return 1;
             }
             sub_00000001437D6850(38);
             return 0;
         }
-        int nLocal3 = sub_00000001437D6890();
-        void* pLocal4;
-        sub_00000001434FB670((Object_1434FB670_1*)(&pLocal4));
-        int nLocal5 = ((Object_1434F1F30_2*)sub_00000001434FBCE0(&pLocal4))->n00;
-        void* pLocal6 = ((Object_1434F1F30_2*)sub_00000001434FBCE0(&pLocal4))->p08;
-        sub_00000001434FBB50(&pLocal4);
-        switch (nLocal5)
+        int errorcode = sub_00000001437D6890();
+        void* glob;
+        sub_00000001434FB670((Object_1434FB670_1*)(&glob));
+        int s_ioerrormode = ((Object_1434F1F30_2*)sub_00000001434FBCE0(&glob))->n00;
+        void* s_ioerrorproc = ((Object_1434F1F30_2*)sub_00000001434FBCE0(&glob))->p08;
+        sub_00000001434FBB50(&glob);
+        switch (s_ioerrormode)
         {
         case 0:
             return 0;
         case 1:
             int nLocal7;
             int nLocal8;
-            if (!pLocal6 || (nLocal7 = nLocal1, nLocal8 = ((int (*)(void*, int, int))pLocal6)(pArg7, nLocal3, nLocal7), ++nLocal1, !nLocal8))
+            if (!s_ioerrorproc || (nLocal7 = nLocal1, nLocal8 = ((int (*)(void*, int, int))s_ioerrorproc)(filename, errorcode, nLocal7), ++nLocal1, !nLocal8))
             {
                 return 0;
             }
             break;
         case 2:
-            sub_00000001437D66F0(nLocal3, pArg7, -4, 0, 0, 1, 0, 0x11111111);
+            sub_00000001437D66F0(errorcode, filename, -4, 0, 0, 1, 0, 0x11111111);
         }
     }
 }

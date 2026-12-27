@@ -25,13 +25,13 @@ void* sub_0000000140A26B90(void*, void*);   // 0x0000000140A26B90
 void sub_0000000140A26BD0(void*);   // 0x0000000140A26BD0
 
 // 0x00000001433AC8E0
-void sub_00000001433AC8E0(Object_1433AC8E0_1* pArg1, void* pArg2)
+void sub_00000001433AC8E0(Object_1433AC8E0_1* pArg1, void* fence_)
 {
-    void* pLocal1 = pArg2;
-    Object_1433AC8E0 tLocal2;
-    sub_0000000140A26B90(&tLocal2, &pArg1->n28);
+    void* pLocal1 = fence_;
+    Object_1433AC8E0 lock;
+    sub_0000000140A26B90(&lock, &pArg1->n28);
 #line 4844 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx12\\dx12_backend.cpp"
     D2_ASSERT_TEXT(!pArg1->pA0, "m_state.fence == nullptr");
     pArg1->pA0 = pLocal1;
-    sub_0000000140A26BD0(&tLocal2);
+    sub_0000000140A26BD0(&lock);
 }

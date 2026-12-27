@@ -15,6 +15,7 @@ struct Object_1434EF240
 };
 
 void* sub_00000001434FB670(void*);   // 0x00000001434FB670
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001434FBB50(void*);   // 0x00000001434FBB50
 void* sub_00000001434FBCE0(void*);   // 0x00000001434FBCE0
 void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
@@ -22,7 +23,7 @@ void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
 // 0x00000001434EF240
 void sub_00000001434EF240(int nArg1)
 {
-    int nLocal1 = 0;
+    int intrn_valresult = 0;
     while (true)
     {
         if (nArg1 & nArg1 - 1)
@@ -31,16 +32,16 @@ void sub_00000001434EF240(int nArg1)
             D2_ASSERT_FAIL("(bytes & (bytes - 1)) == 0");
             break;
         }
-        nLocal1 = 1;
+        intrn_valresult = 1;
         break;
     }
-    if (nLocal1 == 0)
+    if (intrn_valresult == 0)
     {
         sub_00000001437D6850(87);
         return;
     }
-    void* pLocal2;
-    sub_00000001434FB670(&pLocal2);
-    ((Object_1434EF240*)sub_00000001434FBCE0(&pLocal2))->n14 = nArg1;
-    sub_00000001434FBB50(&pLocal2);
+    void* glob;
+    sub_00000001434FB670(&glob);
+    ((Object_1434EF240*)sub_00000001434FBCE0(&glob))->n14 = nArg1;
+    sub_00000001434FBB50(&glob);
 }

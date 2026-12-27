@@ -1,0 +1,31 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+struct Object_14338F590;
+struct Object_14338F590
+{
+    char _unk0x00[0x8];
+    void** p08;                             // 0x08
+    char _unk0x10[0x4];
+    int n14;                                // 0x14
+    unsigned char n18;                      // 0x18
+    unsigned char n19;                      // 0x19
+};
+
+void sub_00000001433A3830(void*, void*);   // 0x00000001433A3830
+void sub_00000001433A4260(void*);   // 0x00000001433A4260
+
+// 0x000000014338F590
+int sub_000000014338F590(Object_14338F590* pArg1)
+{
+    if (!pArg1->n18)
+        return 0x80070057;
+    if (pArg1->n19 == 1)
+        return 0x8007000E;
+    for (int nLocal1 = 0; nLocal1 < pArg1->n14; ++nLocal1)
+    {
+        sub_00000001433A3830(pArg1, pArg1->p08[nLocal1]);
+    }
+    sub_00000001433A4260(pArg1);
+    pArg1->n18 = 0;
+    return 0;
+}

@@ -18,8 +18,8 @@ void sub_00000001433A38C0(void*);   // 0x00000001433A38C0
 // iblis: differs this caller does not show the class behind the pointer
 
 // 0x00000001433A0AF0
-void sub_00000001433A0AF0(Object_1433A0AF0_1* pArg1, Object_1433A0AF0* pArg2)
+void sub_00000001433A0AF0(Object_1433A0AF0_1* pArg1, Object_1433A0AF0* pObject)
 {
-    sub_00000001433A38C0(&pArg2->n30);
-    sub_00000001433A0370(&pArg1->n00, &pArg2->n30);
+    sub_00000001433A38C0(&pObject->n30);
+    sub_00000001433A0370(&pArg1->n00, &pObject->n30);
 }

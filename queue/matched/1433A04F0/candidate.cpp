@@ -20,9 +20,9 @@ bool sub_00000001433A0560(void*);   // 0x00000001433A0560
 // 0x00000001433A04F0
 unsigned char sub_00000001433A04F0(Object_1433A04F0* pArg1)
 {
-    for (unsigned int nLocal1 = 0; nLocal1 < pArg1->n08; ++nLocal1)
+    for (unsigned int i = 0; i < pArg1->n08; ++i)
     {
-        if (!sub_00000001433A0560(&pArg1->at20[(unsigned long long)nLocal1]))
+        if (!sub_00000001433A0560(&pArg1->at20[(unsigned long long)i]))
             return 0;
     }
     return 1;

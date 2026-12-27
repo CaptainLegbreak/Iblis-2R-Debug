@@ -26,17 +26,17 @@ void* sub_000000014350A390(void*, void*);   // 0x000000014350A390
 // 0x00000001434EAE60
 int sub_00000001434EAE60()
 {
-    int nLocal1 = 1;
-    Object_1434EAE60* pLocal2 = (Object_1434EAE60*)sub_00000001434FD3D0(g_000000014B07A1B0);
-    while (pLocal2)
+    int result = 1;
+    Object_1434EAE60* archiveptr = (Object_1434EAE60*)sub_00000001434FD3D0(g_000000014B07A1B0);
+    while (archiveptr)
     {
-        for (unsigned int nLocal3 = 0; nLocal3 < pLocal2->n154; ++nLocal3)
+        for (unsigned int i = 0; i < archiveptr->n154; ++i)
         {
-            Object_1434EAE60_1* pLocal4 = &pLocal2->p2C0[(unsigned long long)nLocal3];
-            sub_000000014350A390(&pLocal4->n24, g_000000014B07BBD8);
+            Object_1434EAE60_1* block = &archiveptr->p2C0[(unsigned long long)i];
+            sub_000000014350A390(&block->n24, g_000000014B07BBD8);
         }
-        pLocal2 = (Object_1434EAE60*)sub_00000001434FDF30(pLocal2);
+        archiveptr = (Object_1434EAE60*)sub_00000001434FDF30(archiveptr);
     }
     g_000000014B07A1C8 = 1;
-    return nLocal1;
+    return result;
 }

@@ -13,8 +13,8 @@ struct Object_1433C4EB0
 };
 
 // 0x00000001433C4EB0
-void* sub_00000001433C4EB0(Object_1433C4EB0* pArg1, Object_1433C4EB0_1* pArg2)
+void* sub_00000001433C4EB0(Object_1433C4EB0* pArg1, Object_1433C4EB0_1* x)
 {
-    pArg1->t04 = *pArg2;
+    pArg1->t04 = *x;
     return pArg1;
 }

@@ -1,0 +1,36 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+struct Object_1433A06F0;
+struct Object_1433A06F0_1;
+struct Object_1433A38C0;
+struct Object_1433A06F0_1
+{
+    unsigned char n00;                      // 0x00
+    char _unk0x01[0x1F];
+    int n20;                                // 0x20
+    int n24;                                // 0x24
+    long long n28;                          // 0x28
+};
+struct Object_1433A06F0
+{
+    int n00;                                // 0x00
+    char _unk0x04[0xC];
+    long long n10;                          // 0x10
+    char _unk0x18[0x18];
+    unsigned char n30;                      // 0x30
+};
+
+void sub_00000001433A0370(void*, void*);   // 0x00000001433A0370
+// iblis: differs this caller does not show the class behind the pointer
+void sub_00000001433A38C0(Object_1433A38C0*);   // 0x00000001433A38C0
+
+// 0x00000001433A06F0
+void sub_00000001433A06F0(Object_1433A06F0_1* pArg1, Object_1433A06F0* pArg2)
+{
+    pArg2->n00 = 0;
+    sub_00000001433A38C0((Object_1433A38C0*)(&pArg2->n30));
+    sub_00000001433A0370(&pArg1->n00, &pArg2->n30);
+    --pArg1->n24;
+    ++pArg1->n20;
+    pArg1->n28 += pArg2->n10;
+}

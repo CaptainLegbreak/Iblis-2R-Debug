@@ -22,17 +22,18 @@ struct Object_1433A0100
 };
 
 void sub_00000001433A0310(void*, void*);   // 0x00000001433A0310
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001433A0100
-void sub_00000001433A0100(Object_1433A0100_1* pArg1, Object_1433A0100* pArg2)
+void sub_00000001433A0100(Object_1433A0100_1* pArg1, Object_1433A0100* pObject)
 {
-    if (pArg2->n00 == 0)
+    if (pObject->n00 == 0)
     {
-        sub_00000001433A0310(&pArg1->n00, &pArg2->n30);
+        sub_00000001433A0310(&pArg1->n00, &pObject->n30);
         ++pArg1->n20;
-        pArg1->n28 += pArg2->n10;
+        pArg1->n28 += pObject->n10;
         return;
     }
-    sub_00000001433A0310(&pArg1->n10, &pArg2->n30);
+    sub_00000001433A0310(&pArg1->n10, &pObject->n30);
     ++pArg1->n24;
 }

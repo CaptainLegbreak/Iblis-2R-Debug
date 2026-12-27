@@ -88,24 +88,24 @@ extern int g_00000001481AD028[];   // 0x00000001481AD028
 extern Object_1433C2850_2 g_00000001481AD038[];   // 0x00000001481AD038
 
 // 0x00000001433C2850
-void sub_00000001433C2850(Object_1433C2850_4* pArg1, Object_1433C2850_3* pArg2, Object_1433C2850* pArg3)
+void sub_00000001433C2850(Object_1433C2850_4* pArg1, Object_1433C2850_3* pArg2, Object_1433C2850* desc)
 {
-    int nLocal1 = g_00000001481AD020[pArg3->n00];
-    int nLocal2 = g_00000001481AD020[pArg3->n01];
-    int nLocal3 = g_00000001481AD020[pArg3->n02];
-    int nLocal4 = g_00000001481AD028[pArg3->n03];
-    int nLocal5 = pArg3->n08 > 1 ? (nLocal4 & 3) << 7 | 21 | 64 : (nLocal1 & 3) << 4 | (nLocal2 & 3) << 2 | nLocal3 & 3 | (nLocal4 & 3) << 7;
-    Object_1433C2850_1 tLocal6;
-    tLocal6.n00 = nLocal5;
-    tLocal6.n04 = ((int*)g_00000001481AD068)[pArg3->n04];
-    tLocal6.n08 = ((int*)g_00000001481AD068)[pArg3->n05];
-    tLocal6.n0C = ((int*)g_00000001481AD068)[pArg3->n06];
-    tLocal6.f10 = pArg3->f18;
-    tLocal6.n14 = pArg3->n08;
-    tLocal6.n18 = ((int*)g_00000001481AD080)[pArg3->n0C];
-    sub_000000014331B0A0(&tLocal6.n1C, g_00000001481AD038 + (pArg3->n0D), (void*)4);
-    tLocal6.f2C = pArg3->f10;
-    tLocal6.f30 = pArg3->f14;
+    int nLocal1 = g_00000001481AD020[desc->n00];
+    int mag = g_00000001481AD020[desc->n01];
+    int mip = g_00000001481AD020[desc->n02];
+    int reduction = g_00000001481AD028[desc->n03];
+    int filter = desc->n08 > 1 ? (reduction & 3) << 7 | 21 | 64 : (nLocal1 & 3) << 4 | (mag & 3) << 2 | mip & 3 | (reduction & 3) << 7;
+    Object_1433C2850_1 d3dDesc;
+    d3dDesc.n00 = filter;
+    d3dDesc.n04 = ((int*)g_00000001481AD068)[desc->n04];
+    d3dDesc.n08 = ((int*)g_00000001481AD068)[desc->n05];
+    d3dDesc.n0C = ((int*)g_00000001481AD068)[desc->n06];
+    d3dDesc.f10 = desc->f18;
+    d3dDesc.n14 = desc->n08;
+    d3dDesc.n18 = ((int*)g_00000001481AD080)[desc->n0C];
+    sub_000000014331B0A0(&d3dDesc.n1C, g_00000001481AD038 + (desc->n0D), (void*)4);
+    d3dDesc.f2C = desc->f10;
+    d3dDesc.f30 = desc->f14;
     void* pLocal7 = pArg2->p10;
-    ((Interface_1433C2850*)pArg1->p68)->vf22(&tLocal6, pLocal7);
+    ((Interface_1433C2850*)pArg1->p68)->vf22(&d3dDesc, pLocal7);
 }

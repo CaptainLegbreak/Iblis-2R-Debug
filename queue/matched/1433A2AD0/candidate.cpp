@@ -12,9 +12,9 @@ struct Object_1433A2AD0
 };
 
 // 0x00000001433A2AD0
-void sub_00000001433A2AD0(Object_1433A2AD0_1* pArg1, Object_1433A2AD0* pArg2)
+void sub_00000001433A2AD0(Object_1433A2AD0_1* pArg1, Object_1433A2AD0* item)
 {
-    Object_1433A2AD0* pLocal1 = pArg2;
-    pLocal1->p00 = pArg1->p00;
-    pArg1->p00 = pLocal1;
+    Object_1433A2AD0* entry = item;
+    entry->p00 = pArg1->p00;
+    pArg1->p00 = entry;
 }

@@ -19,11 +19,11 @@ void sub_0000000143365CF0(void*, void*);   // 0x0000000143365CF0
 void sub_00000001433705A0(void*, unsigned int, unsigned int, int, int, void*);   // 0x00000001433705A0
 
 // 0x00000001433A6780
-void sub_00000001433A6780(Object_1433A6780* pArg1, int nArg2, int nArg3, int nArg4, int nArg5, Object_1433A6780_1** pArg6)
+void sub_00000001433A6780(Object_1433A6780* pArg1, int slot, int rangeIndex, int descIndex, int count, Object_1433A6780_1** bufferViews)
 {
-    sub_00000001433705A0(&pArg1->n170, nArg2, nArg3, nArg4, nArg5, pArg6);
-    for (unsigned int nLocal1 = 0; nLocal1 < nArg5; ++nLocal1)
+    sub_00000001433705A0(&pArg1->n170, slot, rangeIndex, descIndex, count, bufferViews);
+    for (unsigned int i = 0; i < count; ++i)
     {
-        sub_0000000143365CF0(pArg1->p58, pArg6[(unsigned long long)nLocal1]->p50);
+        sub_0000000143365CF0(pArg1->p58, bufferViews[(unsigned long long)i]->p50);
     }
 }

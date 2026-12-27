@@ -31,21 +31,21 @@ void* sub_0000000140547730(Object_140547730* pArg1, Object_140547730_1* pArg2); 
 int bcAlignUp(int nArg1, int nArg2);   // 0x00000001410173A0
 
 // 0x0000000143383200
-void sub_0000000143383200(Object_143383200** pArg1, Out_143383200* pArg2, Entry_143383200** pArg3, unsigned int nArg4)
+void sub_0000000143383200(Object_143383200** pArg1, Out_143383200* recordSizes, Entry_143383200** records, unsigned int count)
 {
     unsigned int nMax = 0;
-    for (unsigned int nIndex = 0; nIndex < nArg4; ++nIndex)
+    for (unsigned int nIndex = 0; nIndex < count; ++nIndex)
     {
         unsigned int nSize = 0x20;
-        if (pArg3[nIndex])
+        if (records[nIndex])
         {
-            Entry_143383200* pEntry = pArg3[nIndex];
+            Entry_143383200* pEntry = records[nIndex];
             nSize += pEntry->n20 * sizeof(void*);
         }
         nMax = *(unsigned int*)sub_0000000140547730((Object_140547730*)&nMax, (Object_140547730_1*)&nSize);
     }
-    pArg2->n00 = bcAlignUp((*pArg1)->n30, 0x40);
-    pArg2->n04 = bcAlignUp(nMax, 0x20);
-    pArg2->n08 = nArg4;
-    (*pArg1)->n30 = (*pArg1)->n30 + (pArg2->n00 + pArg2->n04 * pArg2->n08);
+    recordSizes->n00 = bcAlignUp((*pArg1)->n30, 0x40);
+    recordSizes->n04 = bcAlignUp(nMax, 0x20);
+    recordSizes->n08 = count;
+    (*pArg1)->n30 = (*pArg1)->n30 + (recordSizes->n00 + recordSizes->n04 * recordSizes->n08);
 }

@@ -96,19 +96,19 @@ struct Interface_1433AC0D0
 void sub_0000000143365CF0(void*, void*);   // 0x0000000143365CF0
 
 // 0x00000001433AC0D0
-void sub_00000001433AC0D0(Object_1433AC0D0_6* pArg1, int nArg2, unsigned int nArg3, void* pArg4, void* pArg5, void* pArg6, void* pArg7)
+void sub_00000001433AC0D0(Object_1433AC0D0_6* pArg1, int index, unsigned int count, void* vbfs, void* buffers, void* offsets, void* sizes)
 {
-    unsigned int nLocal1 = 0;
-    Object_1433AC0D0 tLocal5;
-    for (; nLocal1 < nArg3; ++nLocal1)
+    unsigned int i = 0;
+    Object_1433AC0D0 views;
+    for (; i < count; ++i)
     {
-        Object_1433AC0D0_5* pLocal2 = (Object_1433AC0D0_5*)((long long*)pArg4)[nLocal1];
-        Object_1433AC0D0_3* pLocal3 = (Object_1433AC0D0_3*)((long long*)pArg5)[nLocal1];
-        Object_1433AC0D0_2* pLocal4 = (Object_1433AC0D0_2*)(&tLocal5.a00[nLocal1]);
-        pLocal4->p00 = (char*)pLocal3->p18 + (unsigned int)((int*)pArg6)[nLocal1];
-        pLocal4->n08 = ((int*)pArg7)[nLocal1];
-        pLocal4->n0C = pLocal2->p10->n00;
-        sub_0000000143365CF0(pArg1->p58, pLocal3->p68);
+        Object_1433AC0D0_5* vbf = (Object_1433AC0D0_5*)((long long*)vbfs)[i];
+        Object_1433AC0D0_3* buffer = (Object_1433AC0D0_3*)((long long*)buffers)[i];
+        Object_1433AC0D0_2* view = (Object_1433AC0D0_2*)(&views.a00[i]);
+        view->p00 = (char*)buffer->p18 + (unsigned int)((int*)offsets)[i];
+        view->n08 = ((int*)sizes)[i];
+        view->n0C = vbf->p10->n00;
+        sub_0000000143365CF0(pArg1->p58, buffer->p68);
     }
-    ((Interface_1433AC0D0*)pArg1->p30)->vf44(nArg2, nArg3, nArg3 ? &tLocal5 : 0);
+    ((Interface_1433AC0D0*)pArg1->p30)->vf44(index, count, count ? &views : 0);
 }

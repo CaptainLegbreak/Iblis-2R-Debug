@@ -31,21 +31,21 @@ void* sub_00000001433C1050(void*, void*);   // 0x00000001433C1050
 void sub_00000001433C1120(Object_1433C1120_1*, void*);   // 0x00000001433C1120
 
 // 0x00000001433C0AE0
-void sub_00000001433C0AE0(Object_1433C1120_1* pArg1, Object_1433C0AE0_1* pArg2)
+void sub_00000001433C0AE0(Object_1433C1120_1* barriers, Object_1433C0AE0_1* newBarrier)
 {
-    for (Object_1433C0AE0* pLocal1 = (Object_1433C0AE0*)sub_00000001433B29B0(pArg1); (void*)pLocal1 != (void*)sub_00000001433B3580(pArg1); ++pLocal1)
+    for (Object_1433C0AE0* pLocal1 = (Object_1433C0AE0*)sub_00000001433B29B0(barriers); (void*)pLocal1 != (void*)sub_00000001433B3580(barriers); ++pLocal1)
     {
-        Object_1433C0AE0* pLocal2 = pLocal1;
-        if (Byte(pLocal2->n10) == Byte(pArg2->n10) && pLocal2->p00 == pArg2->p00 && pLocal2->p08 == pArg2->p08 && pLocal2->n14 == pArg2->n14 && pLocal2->n12 == pArg2->n11)
+        Object_1433C0AE0* oldBarrier = pLocal1;
+        if (Byte(oldBarrier->n10) == Byte(newBarrier->n10) && oldBarrier->p00 == newBarrier->p00 && oldBarrier->p08 == newBarrier->p08 && oldBarrier->n14 == newBarrier->n14 && oldBarrier->n12 == newBarrier->n11)
         {
-            if (pLocal2->n11 != 128)
+            if (oldBarrier->n11 != 128)
             {
-                pLocal2->n12 = pArg2->n12;
-                if (pLocal2->n11 == pLocal2->n12)
-                    sub_00000001433C1050(pArg1, pLocal1);
+                oldBarrier->n12 = newBarrier->n12;
+                if (oldBarrier->n11 == oldBarrier->n12)
+                    sub_00000001433C1050(barriers, pLocal1);
             }
             return;
         }
     }
-    sub_00000001433C1120(pArg1, pArg2);
+    sub_00000001433C1120(barriers, newBarrier);
 }

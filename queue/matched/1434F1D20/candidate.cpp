@@ -50,18 +50,18 @@ struct Scoped_1434F1D20_2
     void* _unk0x00[2];
 };
 // 0x00000001434F1D20
-void sub_00000001434F1D20(Object_1434F1D20* pArg1)
+void sub_00000001434F1D20(Object_1434F1D20* fileptr)
 {
-    if (sub_000000014350A6F0(&pArg1->n218, &pArg1->n15C))
+    if (sub_000000014350A6F0(&fileptr->n218, &fileptr->n15C))
     {
-        Object_1434F1D20_1 tLocal1;
-        SStrPrintf((char*)(&tLocal1), 300, "MD5 comparison failed for file %s.", &pArg1->n1C);
-        sub_00000001437D66F0(13, g_0000000148207DF1, 0, &tLocal1, 0, 1, 0, 0x11111111);
+        Object_1434F1D20_1 message;
+        SStrPrintf((char*)(&message), 300, "MD5 comparison failed for file %s.", &fileptr->n1C);
+        sub_00000001437D66F0(13, g_0000000148207DF1, 0, &message, 0, 1, 0, 0x11111111);
     }
     if (g_000000014B07A1C8 != 2)
     {
-        Scoped_1434F1D20_2 tLocal2(pArg1->p130);
-        sub_000000014350A2B0(&pArg1->p170->n24);
+        Scoped_1434F1D20_2 archiveptr(fileptr->p130);
+        sub_000000014350A2B0(&fileptr->p170->n24);
     }
-    pArg1->n1BC = 4;
+    fileptr->n1BC = 4;
 }

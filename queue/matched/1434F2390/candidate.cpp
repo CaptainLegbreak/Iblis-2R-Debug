@@ -10,9 +10,9 @@ struct Object_1434F2390
 };
 
 // 0x00000001434F2390
-int sub_00000001434F2390(Object_1434F2390* pArg1, void** pArg2)
+int sub_00000001434F2390(Object_1434F2390* param, void** buffer)
 {
-    Object_1434F2390* pLocal1 = pArg1;
-    *pArg2 = pLocal1->p10;
-    return pLocal1->n1C;
+    Object_1434F2390* infoptr = param;
+    *buffer = infoptr->p10;
+    return infoptr->n1C;
 }

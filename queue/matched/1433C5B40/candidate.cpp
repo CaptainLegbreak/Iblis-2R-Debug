@@ -11,10 +11,10 @@ public:
 void sub_00000001433C5EF0(void*, void*);   // 0x00000001433C5EF0
 
 // 0x00000001433C5B40
-void* sub_00000001433C5B40(void* pArg1, void* pArg2, unsigned char nArg3, void* pArg4)
+void* sub_00000001433C5B40(void* pArg1, void* pArg2, unsigned char initialState, void* outBuffer)
 {
     if (0)
-        sub_00000001433C5EF0(&nArg3, &pArg4);
+        sub_00000001433C5EF0(&initialState, &outBuffer);
     void* pLocal1;
     Object_14101D360* pLocal2 = (Object_14101D360*)(&pLocal1);
     pmApiObject::LogFmt(pArg1, pArg2, 2, (void*)"pm_dx12::BundleCmdList::AliasCommandBuffer", *(void**)sub_000000014101D360(pLocal2, 1), (void*)"Unsupported API");

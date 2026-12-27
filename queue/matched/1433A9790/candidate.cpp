@@ -14,7 +14,7 @@ struct Object_1433A9790
 };
 
 // 0x00000001433A9790
-void sub_00000001433A9790(void* pArg1, Object_1433A9790* pArg2, Object_1433A9790_1* pArg3)
+void sub_00000001433A9790(void* pArg1, Object_1433A9790* d3dDesc, Object_1433A9790_1* desc)
 {
-    pArg2->n04 = pArg3->n04 == 1 ? 100 : 0;
+    d3dDesc->n04 = desc->n04 == 1 ? 100 : 0;
 }

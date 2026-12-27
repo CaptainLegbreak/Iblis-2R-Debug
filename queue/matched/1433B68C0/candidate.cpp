@@ -16,16 +16,16 @@ struct Object_1433B68C0
 };
 
 // 0x00000001433B68C0
-void sub_00000001433B68C0(void* pArg1, Object_1433B68C0* pArg2, Object_1433B68C0_1* pArg3)
+void sub_00000001433B68C0(void* pArg1, Object_1433B68C0* device, Object_1433B68C0_1* immediateContext)
 {
-    if (pArg2)
+    if (device)
     {
-        pArg2->Slot2();
-        pArg2 = nullptr;
+        device->Slot2();
+        device = nullptr;
     }
-    if (pArg3)
+    if (immediateContext)
     {
-        pArg3->Slot2();
-        pArg3 = nullptr;
+        immediateContext->Slot2();
+        immediateContext = nullptr;
     }
 }

@@ -21,12 +21,12 @@ void sub_000000014337C650(void*);   // 0x000000014337C650
 void sub_000000014337C8D0(void*, void*);   // 0x000000014337C8D0
 
 // 0x000000014337A040
-void* sub_000000014337A040(Object_14337A040* pArg1, void* pArg2)
+void* sub_000000014337A040(Object_14337A040* pArg1, void* device)
 {
-    sub_000000014337C8D0(pArg1, pArg2);
+    sub_000000014337C8D0(pArg1, device);
     pArg1->p00 = g_00000001481AA120;
     pArg1->p20 = g_00000001481AA318;
-    pArg1->p28 = pArg2;
+    pArg1->p28 = device;
     pArg1->p30 = 0;
     sub_000000014337C650(&pArg1->n38);
     pArg1->n50 = 0;

@@ -19,8 +19,8 @@ void* sub_00000001433A1BC0(Object_1433A1BC0* pArg1)
     {
         return 0;
     }
-    Object_1433A1BC0_1* pLocal1 = (Object_1433A1BC0_1*)pArg1->p00;
-    pArg1->p00 = pLocal1->p00;
-    pLocal1->p00 = 0;
-    return pLocal1;
+    Object_1433A1BC0_1* entry = (Object_1433A1BC0_1*)pArg1->p00;
+    pArg1->p00 = entry->p00;
+    entry->p00 = 0;
+    return entry;
 }

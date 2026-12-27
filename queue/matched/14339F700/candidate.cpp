@@ -19,15 +19,15 @@ struct Object_14339F700_1
 
 
 // 0x000000014339F700
-void* sub_000000014339F700(void* pArg1, void* pArg2, unsigned char nArg3, unsigned char nArg4, int nArg5)
+void* sub_000000014339F700(void* pArg1, void* texture, unsigned char oldState_, unsigned char newState_, int subresource_)
 {
     Object_14339F700 tLocal1;
-    tLocal1.p00 = pArg2;
+    tLocal1.p00 = texture;
     tLocal1.p08 = 0;
     tLocal1.n10 = 4;
-    tLocal1.n11 = nArg3;
-    tLocal1.n12 = nArg4;
-    tLocal1.n14 = nArg5;
+    tLocal1.n11 = oldState_;
+    tLocal1.n12 = newState_;
+    tLocal1.n14 = subresource_;
     *(Object_14339F700_1*)pArg1 = *(Object_14339F700_1*)(&tLocal1);
     return pArg1;
 }

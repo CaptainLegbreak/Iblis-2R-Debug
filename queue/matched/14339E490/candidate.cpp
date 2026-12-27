@@ -107,10 +107,10 @@ void* sub_000000014339E490(Object_14339E490_1* pArg1, void* pArg2, Object_14339E
     void* pLocal1 = pArg1->p20->p68;
     if (!pArg1->p30)
     {
-        Object_14339E490_2 tLocal2 = {};
-        tLocal2.n00 = g_00000001481A4E50[pArg3->n00];
-        sub_00000001433A9790(pArg1, (Object_1433A9790*)(&tLocal2), (Object_1433A9790_1*)pArg3);
-        int nLocal3 = ((Interface_14339E490*)pLocal1)->vf8(&tLocal2, g_00000001481AB500, sub_000000014336DA30(&pArg1->p30));
+        Object_14339E490_2 d3dDesc = {};
+        d3dDesc.n00 = g_00000001481A4E50[pArg3->n00];
+        sub_00000001433A9790(pArg1, (Object_1433A9790*)(&d3dDesc), (Object_1433A9790_1*)pArg3);
+        int nLocal3 = ((Interface_14339E490*)pLocal1)->vf8(&d3dDesc, g_00000001481AB500, sub_000000014336DA30(&pArg1->p30));
         if (nLocal3 < 0)
         {
             void* pLocal4;

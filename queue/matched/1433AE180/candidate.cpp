@@ -16,19 +16,20 @@ struct Object_1433AE180
 };
 
 void sub_0000000143399080(void*, void*);   // 0x0000000143399080
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001433AE180
-void sub_00000001433AE180(Object_1433AE180* pArg1, void** pArg2, void** pArg3, unsigned int* pArg4, long long nArg5, long long nArg6)
+void sub_00000001433AE180(Object_1433AE180* pArg1, void** MaxSyncPoint, void** EvictionList, unsigned int* NumObjectsToEvict, long long CurrentTimeStamp, long long MinDelta)
 {
-    Object_1433AE180* pLocal1 = pArg1->p00;
-    while (pLocal1 != pArg1)
+    Object_1433AE180* pResourceEntry = pArg1->p00;
+    while (pResourceEntry != pArg1)
     {
-        Object_1433AE180_1* pLocal2 = (Object_1433AE180_1*)((char*)pLocal1 - 48);
-        if (pArg2 && pLocal2->p18 >= *pArg2 || (unsigned long long)(nArg5 - pLocal2->n20) <= nArg6)
+        Object_1433AE180_1* pObject = (Object_1433AE180_1*)((char*)pResourceEntry - 48);
+        if (MaxSyncPoint && pObject->p18 >= *MaxSyncPoint || (unsigned long long)(CurrentTimeStamp - pObject->n20) <= MinDelta)
             break;
-        pArg3[(unsigned long long)*pArg4] = pLocal2->p08;
-        ++*pArg4;
-        sub_0000000143399080(pArg1, pLocal2);
-        pLocal1 = pArg1->p00;
+        EvictionList[(unsigned long long)*NumObjectsToEvict] = pObject->p08;
+        ++*NumObjectsToEvict;
+        sub_0000000143399080(pArg1, pObject);
+        pResourceEntry = pArg1->p00;
     }
 }

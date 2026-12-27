@@ -25,12 +25,12 @@ void sub_00000001433A0370(void*, void*);   // 0x00000001433A0370
 void sub_00000001433A38C0(Object_1433A38C0*);   // 0x00000001433A38C0
 
 // 0x00000001433A06F0
-void sub_00000001433A06F0(Object_1433A06F0_1* pArg1, Object_1433A06F0* pArg2)
+void sub_00000001433A06F0(Object_1433A06F0_1* pArg1, Object_1433A06F0* pObject)
 {
-    pArg2->n00 = 0;
-    sub_00000001433A38C0((Object_1433A38C0*)(&pArg2->n30));
-    sub_00000001433A0370(&pArg1->n00, &pArg2->n30);
+    pObject->n00 = 0;
+    sub_00000001433A38C0((Object_1433A38C0*)(&pObject->n30));
+    sub_00000001433A0370(&pArg1->n00, &pObject->n30);
     --pArg1->n24;
     ++pArg1->n20;
-    pArg1->n28 += pArg2->n10;
+    pArg1->n28 += pObject->n10;
 }

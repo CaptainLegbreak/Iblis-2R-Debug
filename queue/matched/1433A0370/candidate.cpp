@@ -20,10 +20,10 @@ struct Object_1433A0370_2
 
 
 // 0x00000001433A0370
-void sub_00000001433A0370(Object_1433A0370_1* pArg1, Object_1433A0370* pArg2)
+void sub_00000001433A0370(Object_1433A0370_1* pHead, Object_1433A0370* pEntry)
 {
-    pArg2->p00 = pArg1;
-    pArg2->p08 = pArg1->p08;
-    pArg1->p08->p00 = pArg2;
-    pArg1->p08 = (Object_1433A0370_2*)pArg2;
+    pEntry->p00 = pHead;
+    pEntry->p08 = pHead->p08;
+    pHead->p08->p00 = pEntry;
+    pHead->p08 = (Object_1433A0370_2*)pEntry;
 }

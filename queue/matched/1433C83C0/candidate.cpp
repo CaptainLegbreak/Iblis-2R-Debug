@@ -4,9 +4,9 @@ int sub_00000001433C8040(unsigned char);   // 0x00000001433C8040
 int sub_00000001433C8060(unsigned char);   // 0x00000001433C8060
 
 // 0x00000001433C83C0
-int sub_00000001433C83C0(unsigned char nArg1, int nArg2)
+int sub_00000001433C83C0(unsigned char f, int w)
 {
-    int nLocal1 = sub_00000001433C8060(nArg1);
-    int nLocal2 = (unsigned int)(nArg2 + nLocal1 - 1) / nLocal1;
-    return nLocal2 * sub_00000001433C8040(nArg1);
+    int blockWidth = sub_00000001433C8060(f);
+    int blockCount = (unsigned int)(w + blockWidth - 1) / blockWidth;
+    return blockCount * sub_00000001433C8040(f);
 }

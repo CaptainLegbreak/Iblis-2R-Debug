@@ -10,9 +10,9 @@ struct Object_1434F17C0
 int sub_0000000142A22270(void*, int);   // 0x0000000142A22270
 
 // 0x00000001434F17C0
-void sub_00000001434F17C0(Object_1434F17C0* pArg1)
+void sub_00000001434F17C0(Object_1434F17C0* file)
 {
-    if (!pArg1)
+    if (!file)
         return;
-    sub_0000000142A22270(&pArg1->n18, 0);
+    sub_0000000142A22270(&file->n18, 0);
 }

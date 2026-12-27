@@ -47,39 +47,41 @@ void* sub_00000001434FBCA0(void*);   // 0x00000001434FBCA0
 void* sub_00000001434FD2F0(void*);   // 0x00000001434FD2F0
 namespace bc { 
 IAllocator_415AEB00* AllocatorInstance();   // 0x00000001436E8960
+// iblis: differs the types here are placeholders, and the code is the same
 }
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001434EB180
-int sub_00000001434EB180(void* pArg1)
+int sub_00000001434EB180(void* handle)
 {
     if (true)
     {
-        LogWrite("SFileTraceFileInternal", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp", 0xE87, "SFileCloseFile(%p)", pArg1);
+        LogWrite("SFileTraceFileInternal", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp", 0xE87, "SFileCloseFile(%p)", handle);
     }
-    void* pLocal1;
-    sub_00000001434FB2F0(&pLocal1, pArg1);
-    if (sub_00000001434FBBC0(&pLocal1, 0))
+    void* fileptr;
+    sub_00000001434FB2F0(&fileptr, handle);
+    if (sub_00000001434FBBC0(&fileptr, 0))
     {
         int nLocal2 = 0;
-        sub_00000001434FBA40(&pLocal1);
+        sub_00000001434FBA40(&fileptr);
         return nLocal2;
     }
-    if (((Object_1434EB180*)sub_00000001434FBCA0(&pLocal1))->n1B8 && (((Object_1434EB180*)sub_00000001434FBCA0(&pLocal1))->n1BC == 3 || (((Object_1434EB180*)sub_00000001434FBCA0(&pLocal1))->n1BC == 2 && ((Object_1434EB180*)sub_00000001434FBCA0(&pLocal1))->n17C != ((Object_1434EB180*)sub_00000001434FBCA0(&pLocal1))->n144)))
+    if (((Object_1434EB180*)sub_00000001434FBCA0(&fileptr))->n1B8 && (((Object_1434EB180*)sub_00000001434FBCA0(&fileptr))->n1BC == 3 || (((Object_1434EB180*)sub_00000001434FBCA0(&fileptr))->n1BC == 2 && ((Object_1434EB180*)sub_00000001434FBCA0(&fileptr))->n17C != ((Object_1434EB180*)sub_00000001434FBCA0(&fileptr))->n144)))
     {
         void* pLocal3 = bc::AllocatorInstance();
-        void* pLocal4 = ((Interface_1434EB180*)pLocal3)->vf1((unsigned long long)((Object_1434EB180*)sub_00000001434FBCA0(&pLocal1))->n144, 16);
-        int nLocal5 = 0;
-        sub_00000001434EF480(pArg1, 0, 0, 0);
-        sub_00000001434EE010(pArg1, pLocal4, ((Object_1434EB180*)sub_00000001434FBCA0(&pLocal1))->n144, &nLocal5, 0);
-        sub_00000001434EF480(pArg1, 0, 0, 0);
-        sub_00000001434F6280(pLocal4, ((Object_1434EB180*)sub_00000001434FBCA0(&pLocal1))->n144, &((Object_1434EB180_1*)(&((Object_1434EB180*)sub_00000001434FBCA0(&pLocal1))->n218))->n00);
+        void* buffer = ((Interface_1434EB180*)pLocal3)->vf1((unsigned long long)((Object_1434EB180*)sub_00000001434FBCA0(&fileptr))->n144, 16);
+        int bytesRead = 0;
+        sub_00000001434EF480(handle, 0, 0, 0);
+        sub_00000001434EE010(handle, buffer, ((Object_1434EB180*)sub_00000001434FBCA0(&fileptr))->n144, &bytesRead, 0);
+        sub_00000001434EF480(handle, 0, 0, 0);
+        sub_00000001434F6280(buffer, ((Object_1434EB180*)sub_00000001434FBCA0(&fileptr))->n144, &((Object_1434EB180_1*)(&((Object_1434EB180*)sub_00000001434FBCA0(&fileptr))->n218))->n00);
         void* pLocal6 = bc::AllocatorInstance();
-        ((Interface_1434EB180_1*)pLocal6)->vf4(pLocal4);
-        sub_00000001434F1D20((Object_1434F1D20*)sub_00000001434FD2F0(&pLocal1));
+        ((Interface_1434EB180_1*)pLocal6)->vf4(buffer);
+        sub_00000001434F1D20((Object_1434F1D20*)sub_00000001434FD2F0(&fileptr));
     }
-    sub_00000001434F1800((Object_1434F1800*)sub_00000001434FD2F0(&pLocal1));
+    sub_00000001434F1800((Object_1434F1800*)sub_00000001434FD2F0(&fileptr));
     int nLocal7 = 1;
-    sub_00000001434FBA40(&pLocal1);
+    sub_00000001434FBA40(&fileptr);
     return nLocal7;
 }

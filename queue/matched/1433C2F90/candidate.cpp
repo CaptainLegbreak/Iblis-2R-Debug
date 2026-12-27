@@ -15,9 +15,9 @@ struct Object_1433C2F90_1
 
 
 // 0x00000001433C2F90
-void* sub_00000001433C2F90(void* pArg1, Object_1433C2F90* pArg2, Object_1433C2F90_1* pArg3)
+void* sub_00000001433C2F90(void* pArg1, Object_1433C2F90* pArg2, Object_1433C2F90_1* allocationInfo)
 {
-    pArg2->p00 = pArg3->p00;
-    pArg2->n08 = pArg3->n08 <= 0x10000 ? 0x10000 : 0x400000;
+    pArg2->p00 = allocationInfo->p00;
+    pArg2->n08 = allocationInfo->n08 <= 0x10000 ? 0x10000 : 0x400000;
     return pArg2;
 }

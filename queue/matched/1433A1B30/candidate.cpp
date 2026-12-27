@@ -17,12 +17,12 @@ void* sub_0000000143376580(void*, int);   // 0x0000000143376580
 // 0x00000001433A1B30
 void* sub_00000001433A1B30(Object_1433A1B30_1* pArg1)
 {
-    Object_1433A1B30* pLocal1 = (Object_1433A1B30*)sub_0000000143376580(&pArg1->n00, 5);
+    Object_1433A1B30* entry = (Object_1433A1B30*)sub_0000000143376580(&pArg1->n00, 5);
     do
     {
-        if (!pLocal1)
+        if (!entry)
             return nullptr;
-    } while (!sub_00000001433764D0(&pArg1->n00, &pLocal1, &pLocal1->p00, 5, 5));
-    pLocal1->p00 = nullptr;
-    return pLocal1;
+    } while (!sub_00000001433764D0(&pArg1->n00, &entry, &entry->p00, 5, 5));
+    entry->p00 = nullptr;
+    return entry;
 }

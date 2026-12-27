@@ -23,8 +23,8 @@ void* sub_00000001433911B0(Object_1433911B0* pArg1)
     {
         return 0;
     }
-    unsigned long long nLocal1 = pArg1->n50 % (unsigned long long)pArg1->p00;
-    void* pLocal2 = (Object_1433911B0_1*)pArg1->p08 + (nLocal1);
+    unsigned long long currentHead = pArg1->n50 % (unsigned long long)pArg1->p00;
+    void* pWork = (Object_1433911B0_1*)pArg1->p08 + (currentHead);
     ++pArg1->n50;
-    return pLocal2;
+    return pWork;
 }

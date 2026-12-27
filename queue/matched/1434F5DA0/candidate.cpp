@@ -16,31 +16,31 @@ struct Object_1434F5DA0
 extern unsigned short g_000000014820800C;   // 0x000000014820800C
 
 // 0x00000001434F5DA0
-int sub_00000001434F5DA0(void* pArg1)
+int sub_00000001434F5DA0(void* path)
 {
-    void* pLocal1;
-    if (!MultiByteToWideChar(0xFDE9, 0, pArg1, -1, &pLocal1, 4))
+    void* rootpath;
+    if (!MultiByteToWideChar(0xFDE9, 0, path, -1, &rootpath, 4))
     {
         return 0;
     }
-    int nLocal2 = GetDriveTypeW(&pLocal1);
-    int nLocal3 = 0;
-    Object_1434F5DA0 tLocal4;
-    tLocal4.n00 = g_000000014820800C;
-    __stosb((unsigned char*)(&tLocal4.n02), 0, 518);
-    if (!GetVolumeInformationW(&pLocal1, 0, 0, 0, 0, &nLocal3, &tLocal4, 260))
+    int drivetype = GetDriveTypeW(&rootpath);
+    int fsflags = 0;
+    Object_1434F5DA0 fsname;
+    fsname.n00 = g_000000014820800C;
+    __stosb((unsigned char*)(&fsname.n02), 0, 518);
+    if (!GetVolumeInformationW(&rootpath, 0, 0, 0, 0, &fsflags, &fsname, 260))
     {
         return 0;
     }
-    int nLocal5 = 0;
-    int nLocal6 = 0;
-    int nLocal7 = 0;
-    int nLocal8 = 0;
-    if (!GetDiskFreeSpaceW(&pLocal1, &nLocal5, &nLocal6, &nLocal7, &nLocal8))
+    int sectorspercluster = 0;
+    int bytespersector = 0;
+    int freeclusters = 0;
+    int totalclusters = 0;
+    if (!GetDiskFreeSpaceW(&rootpath, &sectorspercluster, &bytespersector, &freeclusters, &totalclusters))
     {
         return 0;
     }
-    unsigned int nLocal9 = nLocal2 ^ *(int*)((char*)&tLocal4 + 0) ^ nLocal3 & 4 ^ nLocal6 ^ nLocal7;
-    unsigned short nLocal10 = (unsigned short)((unsigned short)((unsigned long long)nLocal9 & 0xFFFF) ^ (unsigned short)((unsigned long long)nLocal9 >> 16 & 0xFFFF));
-    return nLocal10 == 0x1F00 || nLocal10 == 0x805;
+    unsigned int value = drivetype ^ *(int*)((char*)&fsname + 0) ^ fsflags & 4 ^ bytespersector ^ freeclusters;
+    unsigned short check = (unsigned short)((unsigned short)((unsigned long long)value & 0xFFFF) ^ (unsigned short)((unsigned long long)value >> 16 & 0xFFFF));
+    return check == 0x1F00 || check == 0x805;
 }

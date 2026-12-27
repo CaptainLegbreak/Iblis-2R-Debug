@@ -53,17 +53,18 @@ void* sub_000000014336DA70(void*);   // 0x000000014336DA70
 void* sub_000000014336ED30(Object_14336ED30_1*, long long);   // 0x000000014336ED30
 int sub_000000014336F070(Object_14336F070*, void*);   // 0x000000014336F070
 void sub_0000000143387D90(void*);   // 0x0000000143387D90
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014339E460(Object_14339E460*);   // 0x000000014339E460
 int sub_000000014339F9D0(Object_14339F9D0*, void*);   // 0x000000014339F9D0
 
 // 0x000000014339FAF0
-int sub_000000014339FAF0(Object_14339FAF0* pArg1, void* pArg2, void* pArg3, int nArg4, void* pArg5, int nArg6)
+int sub_000000014339FAF0(Object_14339FAF0* pArg1, void* ParentAllocator, void* ParentDevice, int DeviceNodeIndex, void* ParentAdapter, int MaxLatency)
 {
-    pArg1->pC0 = pArg2;
-    pArg1->pC8 = pArg3;
-    pArg1->nE0 = nArg4;
-    pArg1->pE8 = pArg5;
-    pArg1->n194 = nArg6;
+    pArg1->pC0 = ParentAllocator;
+    pArg1->pC8 = ParentDevice;
+    pArg1->nE0 = DeviceNodeIndex;
+    pArg1->pE8 = ParentAdapter;
+    pArg1->n194 = MaxLatency;
     if (sub_000000014336F070((Object_14336F070*)pArg1->pC8, &pArg1->pD0) < 0)
     {
         sub_000000014339E460((Object_14339E460*)(&pArg1->n78));
@@ -73,54 +74,54 @@ int sub_000000014339FAF0(Object_14339FAF0* pArg1, void* pArg2, void* pArg3, int 
     {
         return -0x7FFFBFFE;
     }
-    pArg1->n00 = (unsigned long long)(unsigned int)(nArg6 + 1);
+    pArg1->n00 = (unsigned long long)(unsigned int)(MaxLatency + 1);
     pArg1->p08 = sub_000000014336ED30((Object_14336ED30_1*)pArg1->pC0, (long long)pArg1->n00);
     if (!pArg1->p08)
     {
         return -0x7FF8FFF2;
     }
-    int nLocal1 = 0;
-    for (; (unsigned long long)(long long)nLocal1 < pArg1->n00; ++nLocal1)
+    int i = 0;
+    for (; (unsigned long long)(long long)i < pArg1->n00; ++i)
     {
-        ((Object_14339FAF0_1*)pArg1->p08)[nLocal1].p18 = pArg1->pC0;
+        ((Object_14339FAF0_1*)pArg1->p08)[i].p18 = pArg1->pC0;
     }
-    void* pLocal2;
-    QueryPerformanceFrequency(&pLocal2);
-    pArg1->p178 = (void*)(unsigned long long)((float)(long long)pLocal2 * pArg1->f174);
-    pArg1->p188 = (void*)(unsigned long long)((float)(long long)pLocal2 * pArg1->f180);
-    int nLocal3 = 0;
-    nLocal3 = sub_000000014339F9D0((Object_14339F9D0*)(&pArg1->n78), pArg1->pC8);
-    if (nLocal3 >= 0)
+    void* Frequency;
+    QueryPerformanceFrequency(&Frequency);
+    pArg1->p178 = (void*)(unsigned long long)((float)(long long)Frequency * pArg1->f174);
+    pArg1->p188 = (void*)(unsigned long long)((float)(long long)Frequency * pArg1->f180);
+    int hr = 0;
+    hr = sub_000000014339F9D0((Object_14339F9D0*)(&pArg1->n78), pArg1->pC8);
+    if (hr >= 0)
     {
         pArg1->pB0 = CreateEventA(0, 0, 0, 0);
         if (pArg1->pB0 == (void*)-1)
         {
-            nLocal3 = sub_00000001415A5A80(GetLastError());
+            hr = sub_00000001415A5A80(GetLastError());
         }
     }
-    if (nLocal3 >= 0)
+    if (hr >= 0)
     {
         pArg1->pB8 = CreateEventA(0, 0, 0, 0);
         if (pArg1->pB8 == (void*)-1)
         {
-            nLocal3 = sub_00000001415A5A80(GetLastError());
+            hr = sub_00000001415A5A80(GetLastError());
         }
     }
-    if (nLocal3 >= 0)
+    if (hr >= 0)
     {
         pArg1->p10 = CreateEventA(0, 1, 0, 0);
         if (pArg1->p10 == (void*)-1)
         {
-            nLocal3 = sub_00000001415A5A80(GetLastError());
+            hr = sub_00000001415A5A80(GetLastError());
         }
     }
-    if (nLocal3 >= 0 && !pArg1->pD0 && !pArg1->pD8)
+    if (hr >= 0 && !pArg1->pD0 && !pArg1->pD8)
     {
         pArg1->p18 = CreateThread(0, 0, (void*)sub_0000000143387D90, pArg1, 0, 0);
         if (pArg1->p18 == (void*)-1)
         {
-            nLocal3 = sub_00000001415A5A80(GetLastError());
+            hr = sub_00000001415A5A80(GetLastError());
         }
     }
-    return nLocal3;
+    return hr;
 }

@@ -24,12 +24,13 @@ void sub_00000001434FB9F0(void*);   // 0x00000001434FB9F0
 bool sub_00000001434FBBC0(void*, void*);   // 0x00000001434FBBC0
 void* sub_00000001434FBCA0(void*);   // 0x00000001434FBCA0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001434EBD10
-int sub_00000001434EBD10(void* pArg1, void** pArg2)
+int sub_00000001434EBD10(void* file, void** pArg2)
 {
-    int nLocal1 = 0;
+    int intrn_valresult = 0;
     while (true)
     {
         if (!pArg2)
@@ -39,26 +40,26 @@ int sub_00000001434EBD10(void* pArg1, void** pArg2)
             break;
         }
         *pArg2 = nullptr;
-        nLocal1 = 1;
+        intrn_valresult = 1;
         break;
     }
-    if (nLocal1 == 0)
+    if (intrn_valresult == 0)
     {
         sub_00000001437D6850(87);
         return 0;
     }
     if (0 != 1)
-        LogWrite((char const*)"SFileTraceFileInternal", 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp", 0xFAB, (char const*)"SFileGetFileArchive(%p, *archive)", pArg1);
-    Object_1434EBD10 tLocal2;
-    sub_00000001434FB280(&tLocal2, pArg1);
-    if (sub_00000001434FBBC0(&tLocal2, nullptr))
+        LogWrite((char const*)"SFileTraceFileInternal", 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp", 0xFAB, (char const*)"SFileGetFileArchive(%p, *archive)", file);
+    Object_1434EBD10 fileptr;
+    sub_00000001434FB280(&fileptr, file);
+    if (sub_00000001434FBBC0(&fileptr, nullptr))
     {
         int nLocal3 = 0;
-        sub_00000001434FB9F0(&tLocal2);
+        sub_00000001434FB9F0(&fileptr);
         return nLocal3;
     }
-    *pArg2 = ((Object_1434EBD10_1*)sub_00000001434FBCA0(&tLocal2))->p130;
+    *pArg2 = ((Object_1434EBD10_1*)sub_00000001434FBCA0(&fileptr))->p130;
     int nLocal4 = 1;
-    sub_00000001434FB9F0(&tLocal2);
+    sub_00000001434FB9F0(&fileptr);
     return nLocal4;
 }

@@ -84,6 +84,7 @@ struct Interface_1434ECA40
 extern char g_000000014B07A1B0[];   // 0x000000014B07A1B0
 void* sub_00000001419E8EB0(void*, void*);   // 0x00000001419E8EB0
 int sub_00000001434F0A20(void*, int, void*);   // 0x00000001434F0A20
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001434F5DA0(void*);   // 0x00000001434F5DA0
 void sub_00000001434F5F50(void*, void*, void*, int);   // 0x00000001434F5F50
 void* sub_00000001434F9D00(void*, void*, void*);   // 0x00000001434F9D00
@@ -96,12 +97,13 @@ void* sub_00000001434FD1F0(void*, void*);   // 0x00000001434FD1F0
 void* sub_00000001434FDC30(void*, int);   // 0x00000001434FDC30
 bool sub_00000001437906D0(void*);   // 0x00000001437906D0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001434ECA40
-int sub_00000001434ECA40(Object_1434ECA40_1* pArg1, int nArg2, int nArg3, Object_1434ECA40* pArg4, void* pArg5, unsigned int nArg6)
+int sub_00000001434ECA40(Object_1434ECA40_1* pArg1, int priority, int flags, Object_1434ECA40* pArg4, void* decryptKeyData, unsigned int decryptKeySize)
 {
-    int nLocal1 = 0;
+    int intrn_valresult = 0;
     while (true)
     {
         if (!pArg4)
@@ -123,84 +125,84 @@ int sub_00000001434ECA40(Object_1434ECA40_1* pArg1, int nArg2, int nArg3, Object
             D2_ASSERT_FAIL("*archivename");
             break;
         }
-        nLocal1 = 1;
+        intrn_valresult = 1;
         break;
     }
-    if (!nLocal1)
+    if (!intrn_valresult)
     {
         sub_00000001437D6850(87);
         return 0;
     }
     if (true)
     {
-        LogWrite("SFileTraceFileInternal", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp", 0x1100, "SFileOpenArchive(\"%s\", %d, %x, *handle)", pArg1, nArg2, nArg3);
+        LogWrite("SFileTraceFileInternal", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp", 0x1100, "SFileOpenArchive(\"%s\", %d, %x, *handle)", pArg1, priority, flags);
     }
-    Object_1434ECA40_2 tLocal2;
-    sub_00000001434FA0C0(&tLocal2, pArg1);
-    if (!sub_00000001437906D0(&tLocal2))
+    Object_1434ECA40_2 localarchivename;
+    sub_00000001434FA0C0(&localarchivename, pArg1);
+    if (!sub_00000001437906D0(&localarchivename))
     {
         if ((char)((unsigned char*)pArg1)[0] == 92 || (char)((unsigned char*)pArg1)[0] == 47 || sub_00000001419E8EB0(pArg1, (void*)":\\") || sub_00000001419E8EB0(pArg1, (void*)":/") || sub_00000001419E8EB0(pArg1, (void*)"\\\\"))
         {
-            sub_00000001434FA0C0(&tLocal2, pArg1);
+            sub_00000001434FA0C0(&localarchivename, pArg1);
         }
         else
         {
-            sub_00000001434F5F50(pArg1, &tLocal2, (void*)260, 0);
+            sub_00000001434F5F50(pArg1, &localarchivename, (void*)260, 0);
         }
     }
-    void* pLocal3 = 0;
-    int nLocal4 = nArg3 & 16;
-    if (pArg5 && nArg6 > 0 && nLocal4)
+    void* archivehandle = 0;
+    int decryptionType = flags & 16;
+    if (decryptKeyData && decryptKeySize > 0 && decryptionType)
     {
-        switch (nLocal4)
+        switch (decryptionType)
         {
         case 16:
         {
                 Object_1434ECA40_3 tLocal6;
                 Object_1434ECA40_4 tLocal8;
                 Object_1434ECA40_5 tLocal9;
-            pLocal3 = sub_00000001434F9D00(sub_00000001434FB3B0((Object_1434FB3B0*)(&tLocal9), 0, (void*)4096, (void*)4, 0, 1, (void*)1), &((Object_1434ECA40_6*)sub_00000001434FB350(&tLocal8, pArg5, (void*)(unsigned long long)nArg6, (void*)4096))->n00, &((Object_1434ECA40_7*)sub_00000001434FB480((Object_1434FB480*)(&tLocal6), &tLocal2, (int)0x80000000, 1, 3, 128))->n00);
+            archivehandle = sub_00000001434F9D00(sub_00000001434FB3B0((Object_1434FB3B0*)(&tLocal9), 0, (void*)4096, (void*)4, 0, 1, (void*)1), &((Object_1434ECA40_6*)sub_00000001434FB350(&tLocal8, decryptKeyData, (void*)(unsigned long long)decryptKeySize, (void*)4096))->n00, &((Object_1434ECA40_7*)sub_00000001434FB480((Object_1434FB480*)(&tLocal6), &localarchivename, (int)0x80000000, 1, 3, 128))->n00);
         }
         }
     }
     else
     {
         Object_1434ECA40_8 tLocal10;
-        pLocal3 = sub_00000001434F9E20(sub_00000001434FB480((Object_1434FB480*)(&tLocal10), &tLocal2, (int)0x80000000, 1, 3, 128));
+        archivehandle = sub_00000001434F9E20(sub_00000001434FB480((Object_1434FB480*)(&tLocal10), &localarchivename, (int)0x80000000, 1, 3, 128));
     }
-    if (!pLocal3)
+    if (!archivehandle)
     {
         sub_00000001437D6850(2);
         return 0;
     }
-    Object_1434ECA40_9* pLocal11 = (Object_1434ECA40_9*)sub_00000001434FDC30(g_000000014B07A1B0, 0);
-    sub_00000001434FA0C0(&pLocal11->n24, &tLocal2);
-    pLocal11->p128 = pLocal3;
-    pLocal11->n134 = nArg2;
-    pLocal11->n2A8 = nArg3;
-    int nLocal12 = sub_00000001434F5DA0(&tLocal2);
-    if (nLocal12)
+    Object_1434ECA40_9* archiveptr = (Object_1434ECA40_9*)sub_00000001434FDC30(g_000000014B07A1B0, 0);
+    sub_00000001434FA0C0(&archiveptr->n24, &localarchivename);
+    archiveptr->p128 = archivehandle;
+    archiveptr->n134 = priority;
+    archiveptr->n2A8 = flags;
+    int cdrom = sub_00000001434F5DA0(&localarchivename);
+    if (cdrom)
     {
-        pLocal11->n2E4 = 2;
+        archiveptr->n2E4 = 2;
     }
     else
     {
-        if (nArg3 & 2)
+        if (flags & 2)
         {
-            pLocal11->n2E4 = 1;
+            archiveptr->n2E4 = 1;
         }
         else
         {
-            pLocal11->n2E4 = 0;
+            archiveptr->n2E4 = 0;
         }
     }
-    pLocal11->n130 = (nArg3 & 4) != 0;
-    ((Interface_1434ECA40*)pLocal3)->vf4(&pLocal11->n2A0);
-    pLocal11->p298 = 0;
-    pLocal11->n2E0 = 0;
-    if (!sub_00000001434F0A20(pLocal11, nArg3, pArg4))
+    archiveptr->n130 = (flags & 4) != 0;
+    ((Interface_1434ECA40*)archivehandle)->vf4(&archiveptr->n2A0);
+    archiveptr->p298 = 0;
+    archiveptr->n2E0 = 0;
+    if (!sub_00000001434F0A20(archiveptr, flags, pArg4))
     {
-        sub_00000001434FD1F0(g_000000014B07A1B0, pLocal11);
+        sub_00000001434FD1F0(g_000000014B07A1B0, archiveptr);
         return 0;
     }
     return 1;

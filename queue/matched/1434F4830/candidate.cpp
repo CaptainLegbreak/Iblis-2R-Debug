@@ -53,100 +53,102 @@ int sub_00000001434EB180(void*);   // 0x00000001434EB180
 int sub_00000001434EB640(void*, char*, int, void**);   // 0x00000001434EB640
 unsigned int sub_00000001434EC3C0(void*, Object_1434EC3C0*);   // 0x00000001434EC3C0
 int sub_00000001434ED9E0(void*, void*, int, void*);   // 0x00000001434ED9E0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001434EE010(void*, void*, int, void*, void*);   // 0x00000001434EE010
 void* sub_000000014350A390(void*, void*);   // 0x000000014350A390
 namespace bc { 
 IAllocator_415AEB00* AllocatorInstance();   // 0x00000001436E8960
+// iblis: differs the types here are placeholders, and the code is the same
 }
 
 // 0x00000001434F4830
-int sub_00000001434F4830(void* pArg1, Object_1434F4830_3* pArg2, unsigned int nArg3)
+int sub_00000001434F4830(void* archive, Object_1434F4830_3* pBlockTbl, unsigned int dwBlockTblEntries)
 {
-    int nLocal1 = 0;
-    void* pLocal2;
-    if (!sub_00000001434ED9E0(pArg1, (void*)"(attributes)", 0, &pLocal2))
+    int ret = 0;
+    void* hfile;
+    if (!sub_00000001434ED9E0(archive, (void*)"(attributes)", 0, &hfile))
     {
-        return !sub_00000001434EB640(pArg1, (char*)"(attributes)", 0, 0);
+        return !sub_00000001434EB640(archive, (char*)"(attributes)", 0, 0);
     }
-    unsigned int nLocal3 = sub_00000001434EC3C0(pLocal2, 0);
-    if ((unsigned long long)nLocal3 > (unsigned long long)(nArg3 * 512) + 8)
+    unsigned int len = sub_00000001434EC3C0(hfile, 0);
+    if ((unsigned long long)len > (unsigned long long)(dwBlockTblEntries * 512) + 8)
     {
         return 0;
     }
     void* pLocal4 = bc::AllocatorInstance();
-    void* pLocal5 = ((Interface_1434F4830*)pLocal4)->vf1((unsigned long long)nLocal3, 16);
-    if (sub_00000001434EE010(pLocal2, pLocal5, nLocal3, 0, 0))
+    void* pBuf = ((Interface_1434F4830*)pLocal4)->vf1((unsigned long long)len, 16);
+    if (sub_00000001434EE010(hfile, pBuf, len, 0, 0))
     {
-        int nLocal6 = 8;
-        unsigned int nLocal7;
-        if (nLocal3 >= (nLocal7 = 8))
+        int headerSize = 8;
+        unsigned int expect;
+        if (len >= (expect = 8))
         {
-            Object_1434F4830* pLocal8 = (Object_1434F4830*)pLocal5;
-            int nLocal9 = pLocal8->n04;
-            pLocal8 = (Object_1434F4830*)(&((char*)pLocal8)[nLocal7]);
-            unsigned int nLocal10 = 0;
-            if (nLocal9 & 1)
+            Object_1434F4830* p = (Object_1434F4830*)pBuf;
+            int attrib = p->n04;
+            p = (Object_1434F4830*)(&((char*)p)[expect]);
+            unsigned int perBlockExpect = 0;
+            if (attrib & 1)
             {
-                nLocal10 = (unsigned int)((unsigned long long)nLocal10 + 4);
+                perBlockExpect = (unsigned int)((unsigned long long)perBlockExpect + 4);
             }
-            if (nLocal9 & 2)
+            if (attrib & 2)
             {
-                nLocal10 = (unsigned int)((unsigned long long)nLocal10 + 8);
+                perBlockExpect = (unsigned int)((unsigned long long)perBlockExpect + 8);
             }
-            if (nLocal9 & 4)
+            if (attrib & 4)
             {
-                nLocal10 = (unsigned int)((unsigned long long)nLocal10 + 16);
+                perBlockExpect = (unsigned int)((unsigned long long)perBlockExpect + 16);
             }
-            if (nLocal3 == (nLocal7 += nArg3 * nLocal10))
+            if (len == (expect += dwBlockTblEntries * perBlockExpect))
             {
-                nLocal1 = 1;
+                ret = 1;
             }
             else
             {
-                if (nLocal3 > nLocal7 && nLocal9 & 0xFFFFFFF8)
+                if (len > expect && attrib & 0xFFFFFFF8)
                 {
-                    nLocal1 = 1;
+                    ret = 1;
                 }
                 else
                 {
-                    if (nLocal3 < nLocal7 && !(nLocal9 & 0xFFFFFFF8) && !((nLocal3 - 8) % nLocal10))
+                    if (len < expect && !(attrib & 0xFFFFFFF8) && !((len - 8) % perBlockExpect))
                     {
-                        nArg3 = (nLocal3 - 8) / nLocal10;
-                        nLocal1 = 1;
+                        dwBlockTblEntries = (len - 8) / perBlockExpect;
+                        ret = 1;
                     }
                 }
             }
-            if (nLocal1)
+            if (ret)
             {
-                if (nLocal9 & 1)
+                if (attrib & 1)
                 {
                     unsigned int nLocal11 = 0;
-                    for (; nLocal11 < nArg3; ++nLocal11, pLocal8 = (Object_1434F4830*)(&pLocal8->n04))
+                    for (; nLocal11 < dwBlockTblEntries; ++nLocal11, p = (Object_1434F4830*)(&p->n04))
                     {
-                        ((Object_1434F4830_1*)pArg2)[nLocal11].n20 = pLocal8->n00;
+                        ((Object_1434F4830_1*)pBlockTbl)[nLocal11].n20 = p->n00;
                     }
                 }
-                if (nLocal9 & 2)
+                if (attrib & 2)
                 {
                     unsigned int nLocal12 = 0;
-                    for (; nLocal12 < nArg3; ++nLocal12, pLocal8 = (Object_1434F4830*)(&pLocal8->n08))
+                    for (; nLocal12 < dwBlockTblEntries; ++nLocal12, p = (Object_1434F4830*)(&p->n08))
                     {
-                        *(Object_1434F4830_2*)&((Object_1434F4830_1*)pArg2)[nLocal12].p18 = *(Object_1434F4830_2*)&*(long long*)((char*)pLocal8 + 0);
+                        *(Object_1434F4830_2*)&((Object_1434F4830_1*)pBlockTbl)[nLocal12].p18 = *(Object_1434F4830_2*)&*(long long*)((char*)p + 0);
                     }
                 }
-                if (nLocal9 & 4)
+                if (attrib & 4)
                 {
                     unsigned int nLocal13 = 0;
-                    for (; nLocal13 < nArg3; ++nLocal13, pLocal8 = (Object_1434F4830*)(&pLocal8->n10))
+                    for (; nLocal13 < dwBlockTblEntries; ++nLocal13, p = (Object_1434F4830*)(&p->n10))
                     {
-                        sub_000000014350A390(&pArg2->a24[nLocal13], pLocal8);
+                        sub_000000014350A390(&pBlockTbl->a24[nLocal13], p);
                     }
                 }
             }
         }
     }
     void* pLocal14 = bc::AllocatorInstance();
-    ((Interface_1434F4830_1*)pLocal14)->vf4(pLocal5);
-    sub_00000001434EB180(pLocal2);
-    return nLocal1;
+    ((Interface_1434F4830_1*)pLocal14)->vf4(pBuf);
+    sub_00000001434EB180(hfile);
+    return ret;
 }

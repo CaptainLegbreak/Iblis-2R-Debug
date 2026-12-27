@@ -22,20 +22,22 @@ struct Object_1434F2470
 
 int sub_00000001434F2390(Object_1434F2390*, void**);   // 0x00000001434F2390
 int sub_00000001434F23D0(void*, void*, int);   // 0x00000001434F23D0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001437EFEE0(void*, void*, void*, void*, void*, void*);   // 0x00000001437EFEE0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001434F2470
-int sub_00000001434F2470(void* pArg1, void* pArg2, int nArg3)
+int sub_00000001434F2470(void* dest, void* pArg2, int sourcebytes)
 {
-    Object_1434F2470 tLocal1;
-    tLocal1.p00 = pArg1;
-    tLocal1.n08 = 0;
-    tLocal1.n0C = -1;
-    tLocal1.p10 = pArg2;
-    tLocal1.n18 = 0;
-    tLocal1.n1C = nArg3;
-    int nLocal2 = sub_00000001437EFEE0((void*)sub_00000001434F2390, &tLocal1, (void*)sub_00000001434F23D0, &tLocal1, nullptr, nullptr);
-    if (nLocal2 != 0)
+    Object_1434F2470 info;
+    info.p00 = dest;
+    info.n08 = 0;
+    info.n0C = -1;
+    info.p10 = pArg2;
+    info.n18 = 0;
+    info.n1C = sourcebytes;
+    int err = sub_00000001437EFEE0((void*)sub_00000001434F2390, &info, (void*)sub_00000001434F23D0, &info, nullptr, nullptr);
+    if (err != 0)
     {
 #line 1535 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp"
         D2_ASSERT_FAIL("Bad Pkware data");

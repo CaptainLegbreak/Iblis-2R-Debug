@@ -167,36 +167,37 @@ struct Object_1433AD860
 
 bool sub_0000000143365E10(void*, void*);   // 0x0000000143365E10
 void sub_00000001433A1D10(void*);   // 0x00000001433A1D10
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001433AD860
-void sub_00000001433AD860(Object_1433AD860* pArg1, Object_1433AD860_2* pArg2)
+void sub_00000001433AD860(Object_1433AD860* pArg1, Object_1433AD860_2* args)
 {
     sub_00000001433A1D10((char*)pArg1 - 32);
-    Object_1433AD860_1* pLocal1 = pArg2->p00;
-    Object_1433AD860_3* pLocal2 = pArg2->p10;
-    Object_1433AD860_4* pLocal3 = pArg2->p28;
-    Object_1433AD860_5* pLocal4 = pArg2->p40;
-    Object_1433AD860_6 tLocal5 = {};
-    tLocal5.n00 = (unsigned long long)pArg2->n08 + pLocal1->n18;
-    tLocal5.p08 = (void*)(unsigned long long)pArg2->n0C;
-    tLocal5.n10 = (unsigned long long)pArg2->n18 + pLocal2->n18;
-    tLocal5.p18 = (void*)(unsigned long long)pArg2->n1C;
-    tLocal5.p20 = (void*)(unsigned long long)pArg2->n20;
-    tLocal5.n28 = (unsigned long long)pArg2->n30 + pLocal3->n18;
-    tLocal5.p30 = (void*)(unsigned long long)pArg2->n34;
-    tLocal5.p38 = (void*)(unsigned long long)pArg2->n38;
-    if (pLocal4)
+    Object_1433AD860_1* rayGenShaderRecordBuffer = args->p00;
+    Object_1433AD860_3* missShaderTableBuffer = args->p10;
+    Object_1433AD860_4* hitShaderTableBuffer = args->p28;
+    Object_1433AD860_5* callableShaderTableBuffer = args->p40;
+    Object_1433AD860_6 desc = {};
+    desc.n00 = (unsigned long long)args->n08 + rayGenShaderRecordBuffer->n18;
+    desc.p08 = (void*)(unsigned long long)args->n0C;
+    desc.n10 = (unsigned long long)args->n18 + missShaderTableBuffer->n18;
+    desc.p18 = (void*)(unsigned long long)args->n1C;
+    desc.p20 = (void*)(unsigned long long)args->n20;
+    desc.n28 = (unsigned long long)args->n30 + hitShaderTableBuffer->n18;
+    desc.p30 = (void*)(unsigned long long)args->n34;
+    desc.p38 = (void*)(unsigned long long)args->n38;
+    if (callableShaderTableBuffer)
     {
-        tLocal5.n40 = (unsigned long long)pArg2->n48 + pLocal4->n18;
-        tLocal5.p48 = (void*)(unsigned long long)pArg2->n4C;
-        tLocal5.p50 = (void*)(unsigned long long)pArg2->n50;
+        desc.n40 = (unsigned long long)args->n48 + callableShaderTableBuffer->n18;
+        desc.p48 = (void*)(unsigned long long)args->n4C;
+        desc.p50 = (void*)(unsigned long long)args->n50;
     }
-    tLocal5.n58 = pArg2->n54;
-    tLocal5.n5C = pArg2->n58;
-    tLocal5.n60 = pArg2->n5C;
-    pArg1->p60->Slot76(&tLocal5);
-    sub_0000000143365E10(pArg1->p38, pLocal4 ? pLocal4->p68 : nullptr);
-    sub_0000000143365E10(pArg1->p38, pLocal1->p68);
-    sub_0000000143365E10(pArg1->p38, pLocal2->p68);
-    sub_0000000143365E10(pArg1->p38, pLocal3->p68);
+    desc.n58 = args->n54;
+    desc.n5C = args->n58;
+    desc.n60 = args->n5C;
+    pArg1->p60->Slot76(&desc);
+    sub_0000000143365E10(pArg1->p38, callableShaderTableBuffer ? callableShaderTableBuffer->p68 : nullptr);
+    sub_0000000143365E10(pArg1->p38, rayGenShaderRecordBuffer->p68);
+    sub_0000000143365E10(pArg1->p38, missShaderTableBuffer->p68);
+    sub_0000000143365E10(pArg1->p38, hitShaderTableBuffer->p68);
 }

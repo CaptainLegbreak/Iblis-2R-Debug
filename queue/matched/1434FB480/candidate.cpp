@@ -11,12 +11,12 @@ struct Object_1434FB480
 };
 
 // 0x00000001434FB480
-void* sub_00000001434FB480(Object_1434FB480* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6)
+void* sub_00000001434FB480(Object_1434FB480* pArg1, void* pArg2, int nArg3, int nArg4, int createDisposition, int flagsAndAttributes)
 {
     pArg1->p00 = pArg2;
     pArg1->n08 = nArg3;
     pArg1->n0C = nArg4;
-    pArg1->n10 = nArg5;
-    pArg1->n14 = nArg6;
+    pArg1->n10 = createDisposition;
+    pArg1->n14 = flagsAndAttributes;
     return pArg1;
 }

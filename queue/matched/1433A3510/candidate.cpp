@@ -19,11 +19,11 @@ void* sub_000000014336EC90(void*, void*);   // 0x000000014336EC90
 void sub_00000001433A3510(Object_1433A3510* pArg1)
 {
     pArg1->n10 = pArg1->n10 == 0 ? 0x1000 : (int)((float)pArg1->n10 + (float)pArg1->n10 / 2.0f);
-    void* pLocal1 = sub_000000014336EC90(pArg1->p28, (void*)(long long)pArg1->n10);
-    if (pArg1->p08 && pLocal1)
+    void* ppNewAlloc = sub_000000014336EC90(pArg1->p28, (void*)(long long)pArg1->n10);
+    if (pArg1->p08 && ppNewAlloc)
     {
-        memcpy(pLocal1, pArg1->p08, (long long)pArg1->n14 << 3);
+        memcpy(ppNewAlloc, pArg1->p08, (long long)pArg1->n14 << 3);
         sub_000000014336D660(pArg1->p28, pArg1->p08);
     }
-    pArg1->p08 = pLocal1;
+    pArg1->p08 = ppNewAlloc;
 }

@@ -180,6 +180,7 @@ void sub_00000001434FFBF0(void*);   // 0x00000001434FFBF0
 void* sub_000000014351A9B0(Object_14351A9B0_1*, void*, void*);   // 0x000000014351A9B0
 void sub_000000014351D7C0(void*, Object_14351D7C0_1*);   // 0x000000014351D7C0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001437D66F0(int, void*, int, void*, unsigned char, int, int, int);   // 0x00000001437D66F0
 // iblis: differs the caller passes 8 arguments
 void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
@@ -187,7 +188,7 @@ extern "C" void* memcpy(void*, const void*, unsigned long long);
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x00000001434EE0D0
-int sub_00000001434EE0D0(void* pArg1, void* pArg2, unsigned int nArg3, Object_1434EE0D0* pArg4, Object_1434EE0D0_1* pArg5, int nArg6, void* pArg7)
+int sub_00000001434EE0D0(void* handle, void* pArg2, unsigned int bytestoread, Object_1434EE0D0* pArg4, Object_1434EE0D0_1* overlapped, int nArg6, void* pArg7)
 {
     if (pArg4)
     {
@@ -195,24 +196,24 @@ int sub_00000001434EE0D0(void* pArg1, void* pArg2, unsigned int nArg3, Object_14
     }
     if (true)
     {
-        LogWrite("SFileTraceFileInternal", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp", 0x1421, "SFileReadFileEx2(%p, %p, %u, *bytesread, %p, %d, %p)", pArg1, pArg2, nArg3, pArg5, nArg6, pArg7);
+        LogWrite("SFileTraceFileInternal", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp", 0x1421, "SFileReadFileEx2(%p, %p, %u, *bytesread, %p, %d, %p)", handle, pArg2, bytestoread, overlapped, nArg6, pArg7);
     }
-    void* pLocal1;
-    sub_00000001434FB2F0(&pLocal1, pArg1);
-    if (sub_00000001434FBBC0(&pLocal1, 0))
+    void* fileptr;
+    sub_00000001434FB2F0(&fileptr, handle);
+    if (sub_00000001434FBBC0(&fileptr, 0))
     {
         int nLocal2 = 0;
-        sub_00000001434FBA40(&pLocal1);
+        sub_00000001434FBA40(&fileptr);
         return nLocal2;
     }
-    if (!nArg3)
+    if (!bytestoread)
     {
-        if (pArg5 && pArg5->p10)
+        if (overlapped && overlapped->p10)
         {
-            sub_0000000142A2EF10((Mapping_140B55870*)pArg5->p10);
+            sub_0000000142A2EF10((Mapping_140B55870*)overlapped->p10);
         }
         int nLocal3 = 1;
-        sub_00000001434FBA40(&pLocal1);
+        sub_00000001434FBA40(&fileptr);
         return nLocal3;
     }
     if (!pArg2)
@@ -221,47 +222,47 @@ int sub_00000001434EE0D0(void* pArg1, void* pArg2, unsigned int nArg3, Object_14
         D2_ASSERT_FAIL("buffer");
         sub_00000001437D6850(87);
         int nLocal4 = 0;
-        sub_00000001434FBA40(&pLocal1);
+        sub_00000001434FBA40(&fileptr);
         return nLocal4;
     }
-    if (((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->p128 && !pArg5)
+    if (((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->p128 && !overlapped)
     {
-        void* pLocal5 = sub_000000014351A9B0((Object_14351A9B0_1*)((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->p128, pArg2, &((Object_1434EE0D0_3*)((unsigned long long)nArg3))->n00);
+        void* actualBytesRead = sub_000000014351A9B0((Object_14351A9B0_1*)((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->p128, pArg2, &((Object_1434EE0D0_3*)((unsigned long long)bytestoread))->n00);
         if (pArg4)
         {
-            pArg4->n00 = *(int*)((char*)&pLocal5 + 0);
+            pArg4->n00 = *(int*)((char*)&actualBytesRead + 0);
         }
         int nLocal6 = 1;
-        sub_00000001434FBA40(&pLocal1);
+        sub_00000001434FBA40(&fileptr);
         return nLocal6;
     }
-    if (((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->p198 && ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n1A0 < ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n1A4 && !pArg5)
+    if (((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->p198 && ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1A0 < ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1A4 && !overlapped)
     {
         unsigned int nLocal8;
-        if (nArg3 < ((Object_1434EE0D0_4*)sub_00000001434FBCA0(&pLocal1))->n1A4 - ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n1A0)
+        if (bytestoread < ((Object_1434EE0D0_4*)sub_00000001434FBCA0(&fileptr))->n1A4 - ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1A0)
         {
-            nLocal8 = nArg3;
+            nLocal8 = bytestoread;
         }
         else
         {
-            nLocal8 = ((Object_1434EE0D0_4*)sub_00000001434FBCA0(&pLocal1))->n1A4 - ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n1A0;
+            nLocal8 = ((Object_1434EE0D0_4*)sub_00000001434FBCA0(&fileptr))->n1A4 - ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1A0;
         }
-        unsigned int nLocal10 = nLocal8;
-        memcpy(pArg2, (char*)((Object_1434EE0D0_5*)sub_00000001434FBCA0(&pLocal1))->p198 + ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n1A0, nLocal10);
-        Object_1434EE0D0_7* pLocal12 = (Object_1434EE0D0_7*)(&((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n17C);
-        pLocal12->n00 += nLocal10;
-        Object_1434EE0D0_8* pLocal13 = (Object_1434EE0D0_8*)(&((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n1A0);
-        pLocal13->n00 += nLocal10;
-        pArg2 = &((char*)pArg2)[nLocal10];
-        nArg3 -= nLocal10;
+        unsigned int satisfybytes = nLocal8;
+        memcpy(pArg2, (char*)((Object_1434EE0D0_5*)sub_00000001434FBCA0(&fileptr))->p198 + ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1A0, satisfybytes);
+        Object_1434EE0D0_7* pLocal12 = (Object_1434EE0D0_7*)(&((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n17C);
+        pLocal12->n00 += satisfybytes;
+        Object_1434EE0D0_8* pLocal13 = (Object_1434EE0D0_8*)(&((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1A0);
+        pLocal13->n00 += satisfybytes;
+        pArg2 = &((char*)pArg2)[satisfybytes];
+        bytestoread -= satisfybytes;
         if (pArg4)
         {
-            pArg4->n00 = nLocal10;
+            pArg4->n00 = satisfybytes;
         }
-        if (!nArg3)
+        if (!bytestoread)
         {
             int nLocal14;
-            if (((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n1AC && ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n1B0 == 4 && ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n1B4 != ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n158)
+            if (((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1AC && ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1B0 == 4 && ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1B4 != ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n158)
             {
                 nLocal14 = 1;
             }
@@ -272,60 +273,60 @@ int sub_00000001434EE0D0(void* pArg1, void* pArg2, unsigned int nArg3, Object_14
             int nLocal15 = nLocal14;
             if (nLocal15)
             {
-                sub_00000001437D66F0(-0x7AEFFF7D, &((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n1C, -4, 0, 0, 1, 0, 0x11111111);
+                sub_00000001437D66F0(-0x7AEFFF7D, &((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1C, -4, 0, 0, 1, 0, 0x11111111);
             }
             int nLocal16 = !nLocal15;
-            sub_00000001434FBA40(&pLocal1);
+            sub_00000001434FBA40(&fileptr);
             return nLocal16;
         }
     }
-    void* pLocal17 = pArg2;
-    unsigned int nLocal18 = nArg3;
-    if (!pArg5)
+    void* readbuffer = pArg2;
+    unsigned int readbytes = bytestoread;
+    if (!overlapped)
     {
-        Object_1434EE0D0_9* pLocal19 = (Object_1434EE0D0_9*)((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->p130;
-        Object_1434EE0D0_10* pLocal20 = (Object_1434EE0D0_10*)sub_00000001434FBCA0(&pLocal1);
+        Object_1434EE0D0_9* pLocal19 = (Object_1434EE0D0_9*)((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->p130;
+        Object_1434EE0D0_10* pLocal20 = (Object_1434EE0D0_10*)sub_00000001434FBCA0(&fileptr);
         unsigned int nLocal21;
-        if ((unsigned int)(pLocal19->n294 - (pLocal20->n17C & ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->p130->n294 - 1)) > 0x1000)
+        if ((unsigned int)(pLocal19->n294 - (pLocal20->n17C & ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->p130->n294 - 1)) > 0x1000)
         {
             nLocal21 = 0x1000;
         }
         else
         {
-            Object_1434EE0D0_12* pLocal22 = (Object_1434EE0D0_12*)((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->p130;
-            Object_1434EE0D0_13* pLocal23 = (Object_1434EE0D0_13*)sub_00000001434FBCA0(&pLocal1);
-            nLocal21 = pLocal22->n294 - (pLocal23->n17C & ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->p130->n294 - 1);
+            Object_1434EE0D0_12* pLocal22 = (Object_1434EE0D0_12*)((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->p130;
+            Object_1434EE0D0_13* pLocal23 = (Object_1434EE0D0_13*)sub_00000001434FBCA0(&fileptr);
+            nLocal21 = pLocal22->n294 - (pLocal23->n17C & ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->p130->n294 - 1);
         }
-        unsigned int nLocal24;
-        if (nArg3 < (nLocal24 = nLocal21))
+        unsigned int desiredreadahead;
+        if (bytestoread < (desiredreadahead = nLocal21))
         {
-            pLocal17 = ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->p198;
-            nLocal18 = nLocal24;
+            readbuffer = ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->p198;
+            readbytes = desiredreadahead;
         }
     }
-    if (!nLocal18)
+    if (!readbytes)
     {
-        if (pArg5 && pArg5->p10)
+        if (overlapped && overlapped->p10)
         {
-            sub_0000000142A2EF10((Mapping_140B55870*)pArg5->p10);
+            sub_0000000142A2EF10((Mapping_140B55870*)overlapped->p10);
         }
         int nLocal25 = 1;
-        sub_00000001434FBA40(&pLocal1);
+        sub_00000001434FBA40(&fileptr);
         return nLocal25;
     }
-    void* pLocal26;
-    sub_00000001434FB670((Object_1434FB670_1*)(&pLocal26));
-    unsigned int nLocal27 = ((Object_1434EE0D0_14*)sub_00000001434FBCE0(&pLocal26))->n14;
-    sub_00000001434FBB50(&pLocal26);
-    int nLocal28 = pArg5 ? pArg5->n08 : ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n17C;
-    unsigned int nLocal29 = 0;
-    if (((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->p128 || ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->p130->n2E4)
+    void* glob;
+    sub_00000001434FB670((Object_1434FB670_1*)(&glob));
+    unsigned int useChunkSize = ((Object_1434EE0D0_14*)sub_00000001434FBCE0(&glob))->n14;
+    sub_00000001434FBB50(&glob);
+    int location = overlapped ? overlapped->n08 : ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n17C;
+    unsigned int totalbytesread = 0;
+    if (((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->p128 || ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->p130->n2E4)
     {
-        Object_1434EE0D0_16* pLocal30 = 0;
+        Object_1434EE0D0_16* requestptr = 0;
         void* pLocal31;
-        if (pArg5)
+        if (overlapped)
         {
-            pLocal31 = pArg5->p10;
+            pLocal31 = overlapped->p10;
         }
         else
         {
@@ -333,16 +334,16 @@ int sub_00000001434EE0D0(void* pArg1, void* pArg2, unsigned int nArg3, Object_14
             void* pLocal33 = pLocal32 ? sub_0000000142A2DF50((Object_142A2DF50*)pLocal32, 1, 0) : 0;
             pLocal31 = pLocal33;
         }
-        void* pLocal34 = pLocal31;
-        unsigned int nLocal35 = (nLocal18 + nLocal27 - 1) / nLocal27;
-        unsigned int nLocal36 = 0;
-        for (; nLocal36 < nLocal35; ++nLocal36)
+        void* event = pLocal31;
+        unsigned int blocks = (readbytes + useChunkSize - 1) / useChunkSize;
+        unsigned int loop = 0;
+        for (; loop < blocks; ++loop)
         {
-            int nLocal37 = nLocal36 == nLocal35 - 1;
-            unsigned int nLocal38 = nLocal36 * nLocal27;
-            int nLocal39 = nLocal27 < nLocal18 - nLocal38 ? (int)nLocal27 : nLocal18 - nLocal38;
+            int lastblock = loop == blocks - 1;
+            unsigned int offset = loop * useChunkSize;
+            int bytes = useChunkSize < readbytes - offset ? (int)useChunkSize : readbytes - offset;
             int nLocal40;
-            if (!pArg5 && nLocal37)
+            if (!overlapped && lastblock)
             {
                 nLocal40 = 0;
             }
@@ -351,16 +352,16 @@ int sub_00000001434EE0D0(void* pArg1, void* pArg2, unsigned int nArg3, Object_14
                 nLocal40 = 1;
             }
             void* pLocal41;
-            if (nLocal37)
+            if (lastblock)
             {
-                pLocal41 = pLocal34;
+                pLocal41 = event;
             }
             else
             {
                 pLocal41 = 0;
             }
             int nLocal42;
-            if (pArg5)
+            if (overlapped)
             {
                 nLocal42 = 0;
             }
@@ -368,26 +369,26 @@ int sub_00000001434EE0D0(void* pArg1, void* pArg2, unsigned int nArg3, Object_14
             {
                 nLocal42 = 1;
             }
-            pLocal30 = (Object_1434EE0D0_16*)sub_00000001434F4BC0((Object_1434F4BC0_1*)sub_00000001434FD2F0(&pLocal1), nLocal28 + nLocal36 * nLocal27, &((char*)pLocal17)[nLocal38], pLocal17, nLocal39, 0x7FFFFFFF, nLocal42, pLocal41, nLocal40, nLocal37);
-            if (!nLocal37)
+            requestptr = (Object_1434EE0D0_16*)sub_00000001434F4BC0((Object_1434F4BC0_1*)sub_00000001434FD2F0(&fileptr), location + loop * useChunkSize, &((char*)readbuffer)[offset], readbuffer, bytes, 0x7FFFFFFF, nLocal42, pLocal41, nLocal40, lastblock);
+            if (!lastblock)
             {
-                nLocal29 += nLocal39;
+                totalbytesread += bytes;
             }
         }
-        if (pArg5)
+        if (overlapped)
         {
             int nLocal43 = 1;
-            sub_00000001434FBA40(&pLocal1);
+            sub_00000001434FBA40(&fileptr);
             return nLocal43;
         }
-        blz::mutex::unlock(&((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n10);
-        Object_1434EE0D0_15 tLocal44;
+        blz::mutex::unlock(&((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n10);
+        Object_1434EE0D0_15 _scopeGuard0;
         void* pLocal45;
-        sub_00000001434FA470(&tLocal44, sub_00000001434FA840(&pLocal45, &pLocal1));
-        sub_00000001434FFBF0(pLocal34);
-        sub_00000001434FB870(&tLocal44);
-        nLocal29 += pLocal30->n50;
-        void* pLocal46 = pLocal34;
+        sub_00000001434FA470(&_scopeGuard0, sub_00000001434FA840(&pLocal45, &fileptr));
+        sub_00000001434FFBF0(event);
+        sub_00000001434FB870(&_scopeGuard0);
+        totalbytesread += requestptr->n50;
+        void* pLocal46 = event;
         void* pLocal47;
         if (pLocal46)
         {
@@ -397,7 +398,7 @@ int sub_00000001434EE0D0(void* pArg1, void* pArg2, unsigned int nArg3, Object_14
         {
             pLocal47 = 0;
         }
-        void* pLocal48 = pLocal30;
+        void* pLocal48 = requestptr;
         void* pLocal49;
         if (pLocal48)
         {
@@ -410,55 +411,55 @@ int sub_00000001434EE0D0(void* pArg1, void* pArg2, unsigned int nArg3, Object_14
     }
     else
     {
-        void* pLocal50;
-        ((Lock_1434F09A0*)(&pLocal50))->Lock_1434F09A0::Lock_1434F09A0(((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->p130);
-        nLocal29 = sub_00000001434F3B70((Reader_140AA3080*)sub_00000001434FD2F0(&pLocal1), nLocal28, (long long)pLocal17, nLocal18);
-        ((Lock_1434F09A0*)(&pLocal50))->Lock_1434F09A0::~Lock_1434F09A0();
+        void* archiveptr;
+        ((Lock_1434F09A0*)(&archiveptr))->Lock_1434F09A0::Lock_1434F09A0(((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->p130);
+        totalbytesread = sub_00000001434F3B70((Reader_140AA3080*)sub_00000001434FD2F0(&fileptr), location, (long long)readbuffer, readbytes);
+        ((Lock_1434F09A0*)(&archiveptr))->Lock_1434F09A0::~Lock_1434F09A0();
     }
-    if (((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n1A8 == ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n144)
+    if (((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1A8 == ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n144)
     {
-        if (((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n1B8 && ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n1BC == 2)
+        if (((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1B8 && ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1BC == 2)
         {
-            memset(&((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n218, 0, 16);
-            sub_000000014351D7C0(&((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n218, (Object_14351D7C0_1*)(&((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n1C0));
-            sub_00000001434F1D20((Object_1434F1D20*)sub_00000001434FD2F0(&pLocal1));
+            memset(&((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n218, 0, 16);
+            sub_000000014351D7C0(&((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n218, (Object_14351D7C0_1*)(&((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1C0));
+            sub_00000001434F1D20((Object_1434F1D20*)sub_00000001434FD2F0(&fileptr));
         }
         else
         {
-            if (((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n1AC && ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n1B0 == 2)
+            if (((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1AC && ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1B0 == 2)
             {
-                ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n1B0 = 4;
+                ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1B0 = 4;
             }
         }
     }
-    if (pArg5 && pArg5->p10)
+    if (overlapped && overlapped->p10)
     {
-        sub_0000000142A2EF10((Mapping_140B55870*)pArg5->p10);
+        sub_0000000142A2EF10((Mapping_140B55870*)overlapped->p10);
     }
-    unsigned int nLocal51 = nArg3 < nLocal29 ? nArg3 : nLocal29;
-    if (pLocal17 != pArg2)
+    unsigned int userbytesread = bytestoread < totalbytesread ? bytestoread : totalbytesread;
+    if (readbuffer != pArg2)
     {
-        memcpy(pArg2, pLocal17, (unsigned long long)nLocal51);
-        ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n1A0 = nLocal51;
-        ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n1A4 = nLocal29;
+        memcpy(pArg2, readbuffer, (unsigned long long)userbytesread);
+        ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1A0 = userbytesread;
+        ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1A4 = totalbytesread;
     }
-    if (!pArg5)
+    if (!overlapped)
     {
-        Object_1434EE0D0_17* pLocal52 = (Object_1434EE0D0_17*)(&((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n17C);
-        pLocal52->n00 += nLocal51;
+        Object_1434EE0D0_17* pLocal52 = (Object_1434EE0D0_17*)(&((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n17C);
+        pLocal52->n00 += userbytesread;
     }
     if (pArg4)
     {
-        pArg4->n00 += nLocal51;
+        pArg4->n00 += userbytesread;
     }
-    if (nLocal51 != nArg3)
+    if (userbytesread != bytestoread)
     {
         int nLocal53 = 1;
-        sub_00000001434FBA40(&pLocal1);
+        sub_00000001434FBA40(&fileptr);
         return nLocal53;
     }
     int nLocal54;
-    if (((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n1AC && ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n1B0 == 4 && ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n1B4 != ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n158)
+    if (((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1AC && ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1B0 == 4 && ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1B4 != ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n158)
     {
         nLocal54 = 1;
     }
@@ -469,9 +470,9 @@ int sub_00000001434EE0D0(void* pArg1, void* pArg2, unsigned int nArg3, Object_14
     int nLocal55 = nLocal54;
     if (nLocal55)
     {
-        sub_00000001437D66F0(-0x7AEFFF7D, &((Object_1434EE0D0_2*)sub_00000001434FBCA0(&pLocal1))->n1C, -4, 0, 0, 1, 0, 0x11111111);
+        sub_00000001437D66F0(-0x7AEFFF7D, &((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1C, -4, 0, 0, 1, 0, 0x11111111);
     }
     int nLocal56 = !nLocal55;
-    sub_00000001434FBA40(&pLocal1);
+    sub_00000001434FBA40(&fileptr);
     return nLocal56;
 }

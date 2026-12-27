@@ -89,7 +89,7 @@ struct Object_1433A8530_8
     int n100;                           // 0x100
 };
 
-void* sub_0000000140344000(void*, void*);   // 0x0000000140344000
+void* Min(void*, void*);   // 0x0000000140344000
 bool sub_0000000143354680(Object_143354680*, unsigned int);   // 0x0000000143354680
 bool sub_0000000143354760(void*, int, void*, void*);   // 0x0000000143354760
 // iblis: differs the object is seen here through a placeholder type of this unit
@@ -106,60 +106,60 @@ struct Group_1433A8530_4
 };
 
 // 0x00000001433A8530
-void sub_00000001433A8530(Object_1433A8530* pArg1, void* pArg2, unsigned int nArg3)
+void sub_00000001433A8530(Object_1433A8530* pArg1, void* cmdList, unsigned int slot)
 {
 #line 594 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx12\\dx12_backend.cpp"
     D2_ASSERT_TEXT(pArg1->n38 == pArg1->n70, "m_slotCount == m_numBounds");
-    Object_1433A8530_3* pLocal1 = (Object_1433A8530_3*)((Object_1433A8530_1*)pArg1->p30 + nArg3);
+    Object_1433A8530_3* pLocal1 = (Object_1433A8530_3*)((Object_1433A8530_1*)pArg1->p30 + slot);
     void* pLocal2 = ((Object_1433A8530_2*)pLocal1->p00)[0].n01 == (E8)3 ? pArg1->p20 : pArg1->p28;
-    Object_1433A8530_5* pLocal3 = (Object_1433A8530_5*)pLocal2;
-    Group_1433A8530_4 tGroup4;
+    Object_1433A8530_5* memoryStream = (Object_1433A8530_5*)pLocal2;
+    Group_1433A8530_4 params;
 
-    tGroup4.tLocal4.n00 = nArg3;
-    tGroup4.tLocal4.n08 = 0;
-    tGroup4.tLocal4.n04 = pLocal1->n0C;
-    tGroup4.pLocal5 = (Object_1433A8530_8*)pLocal3->p18;
+    params.tLocal4.n00 = slot;
+    params.tLocal4.n08 = 0;
+    params.tLocal4.n04 = pLocal1->n0C;
+    params.pLocal5 = (Object_1433A8530_8*)memoryStream->p18;
     if (pLocal1->n14)
     {
-        Object_1433A8530_6* pLocal6 = (Object_1433A8530_6*)((void**)pArg1->p68 + nArg3);
+        Object_1433A8530_6* pLocal6 = (Object_1433A8530_6*)((void**)pArg1->p68 + slot);
 #line 607 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx12\\dx12_backend.cpp"
         D2_ASSERT_TEXT(pLocal6->n00 + pLocal6->n04 <= pLocal1->n0C, "bounds.offset + bounds.count <= layout.entryCount");
         if (!pLocal6->n04)
         {
             return;
         }
-        if (sub_0000000143354680((Object_143354680*)pLocal3, pLocal6->n04) && pLocal6->n00 <= (unsigned int)sub_00000001433548F0((Object_1433548F0*)pLocal3))
+        if (sub_0000000143354680((Object_143354680*)memoryStream, pLocal6->n04) && pLocal6->n00 <= (unsigned int)sub_00000001433548F0((Object_1433548F0*)memoryStream))
         {
-            tGroup4.tLocal4.n08 = pLocal6->n00;
-            tGroup4.tLocal4.n04 = pLocal6->n04;
+            params.tLocal4.n08 = pLocal6->n00;
+            params.tLocal4.n04 = pLocal6->n04;
         }
         else
         {
-            if (sub_0000000143354680((Object_143354680*)pLocal3, pLocal6->n00 + pLocal6->n04))
+            if (sub_0000000143354680((Object_143354680*)memoryStream, pLocal6->n00 + pLocal6->n04))
             {
-                int nLocal7 = sub_00000001433548F0((Object_1433548F0*)pLocal3);
-                tGroup4.tLocal4.n08 = ((Object_1433A8530_7*)sub_0000000140344000(&pLocal6->n00, &nLocal7))->n00;
-                tGroup4.tLocal4.n04 = pLocal6->n00 + pLocal6->n04 - tGroup4.tLocal4.n08;
+                int nLocal7 = sub_00000001433548F0((Object_1433548F0*)memoryStream);
+                params.tLocal4.n08 = ((Object_1433A8530_7*)Min(&pLocal6->n00, &nLocal7))->n00;
+                params.tLocal4.n04 = pLocal6->n00 + pLocal6->n04 - params.tLocal4.n08;
             }
         }
     }
-    int nLocal8 = 0;
-    for (; nLocal8 < 2; ++nLocal8)
+    int attempt = 0;
+    for (; attempt < 2; ++attempt)
     {
-        void* pLocal9;
-        if (sub_0000000143354760(pLocal3, tGroup4.tLocal4.n04, &tGroup4.tLocal4.n10, &pLocal9))
+        void* dstGpuHandle;
+        if (sub_0000000143354760(memoryStream, params.tLocal4.n04, &params.tLocal4.n10, &dstGpuHandle))
         {
-            tGroup4.tLocal4.p20 = sub_0000000143380410(&pArg1->n40, (void*)(unsigned long long)(pLocal1->n10 + tGroup4.tLocal4.n08));
-            void* pLocal10 = (char*)pLocal9 - (unsigned long long)(tGroup4.tLocal4.n08 * tGroup4.pLocal5->n100);
-            tGroup4.tLocal4.p18 = pLocal10;
-            sub_0000000143366030(pArg2, &tGroup4.tLocal4);
+            params.tLocal4.p20 = sub_0000000143380410(&pArg1->n40, (void*)(unsigned long long)(pLocal1->n10 + params.tLocal4.n08));
+            void* pLocal10 = (char*)dstGpuHandle - (unsigned long long)(params.tLocal4.n08 * params.pLocal5->n100);
+            params.tLocal4.p18 = pLocal10;
+            sub_0000000143366030(cmdList, &params.tLocal4);
             return;
         }
         else
         {
-            if (!nLocal8)
+            if (!attempt)
             {
-                sub_0000000143366000(pArg2);
+                sub_0000000143366000(cmdList);
             }
             else
             {

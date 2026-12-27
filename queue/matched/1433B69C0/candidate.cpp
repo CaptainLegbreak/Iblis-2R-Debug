@@ -5,10 +5,10 @@ void* sub_000000014101D360(void*, unsigned char);   // 0x000000014101D360
 void sub_00000001433B6CF0(void*, void*);   // 0x00000001433B6CF0
 
 // 0x00000001433B69C0
-void* sub_00000001433B69C0(void* pArg1, void* pArg2, void* pArg3, unsigned char nArg4)
+void* sub_00000001433B69C0(void* pArg1, void* pArg2, void* resource, unsigned char action)
 {
     if (0)
-        sub_00000001433B6CF0(&pArg3, &nArg4);
+        sub_00000001433B6CF0(&resource, &action);
     sub_000000014101D360(pArg2, 0);
     return pArg2;
 }

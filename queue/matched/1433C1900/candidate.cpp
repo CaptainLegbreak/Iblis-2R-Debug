@@ -38,15 +38,15 @@ struct Object_1433C1900
 extern "C" __declspec(dllimport) void WaitForSingleObjectEx(void*, int, int);
 
 // 0x00000001433C1900
-void* sub_00000001433C1900(void* pArg1, Object_1433C1900_2* pArg2, Object_1433C1900* pArg3)
+void* sub_00000001433C1900(void* pArg1, Object_1433C1900_2* pArg2, Object_1433C1900* swapChain_)
 {
-    Object_1433C1900* pLocal1 = pArg3;
+    Object_1433C1900* pLocal1 = swapChain_;
     if (pLocal1->p40)
         WaitForSingleObjectEx(pLocal1->p40, 1000, 1);
-    Object_1433C1900_1* pLocal2 = (Object_1433C1900_1*)(&pLocal1[(unsigned long long)pLocal1->nA8].nB0);
-    pArg2->p00 = &pLocal2->n00;
-    pArg2->p08 = &pLocal2->n70;
-    pArg2->p10 = !pLocal2->pC0 ? nullptr : &pLocal2->nB0;
-    pArg2->p18 = !pLocal2->p118 ? nullptr : &pLocal2->n100;
+    Object_1433C1900_1* buffer = (Object_1433C1900_1*)(&pLocal1[(unsigned long long)pLocal1->nA8].nB0);
+    pArg2->p00 = &buffer->n00;
+    pArg2->p08 = &buffer->n70;
+    pArg2->p10 = !buffer->pC0 ? nullptr : &buffer->nB0;
+    pArg2->p18 = !buffer->p118 ? nullptr : &buffer->n100;
     return pArg2;
 }

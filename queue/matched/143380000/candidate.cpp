@@ -13,8 +13,8 @@ struct Object_143380000
 };
 
 // 0x0000000143380000
-void* sub_0000000143380000(Object_143380000* pArg1, Object_143380000_1* pArg2)
+void* sub_0000000143380000(Object_143380000* pArg1, Object_143380000_1* x)
 {
-    pArg1->t08 = *pArg2;
+    pArg1->t08 = *x;
     return pArg1;
 }

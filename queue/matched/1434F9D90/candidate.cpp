@@ -4,7 +4,7 @@ void* sub_00000001434F9F40(void*, void*);   // 0x00000001434F9F40
 void* sub_00000001434FA5E0(void*);   // 0x00000001434FA5E0
 
 // 0x00000001434F9D90
-void* sub_00000001434F9D90(void* pArg1)
+void* sub_00000001434F9D90(void* param)
 {
-    return sub_00000001434F9F40(sub_00000001434FA5E0(pArg1), nullptr);
+    return sub_00000001434F9F40(sub_00000001434FA5E0(param), nullptr);
 }

@@ -1,0 +1,27 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+struct Object_14339F300;
+struct Object_14339F300
+{
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+    unsigned char n10;                      // 0x10
+    unsigned char n11;                      // 0x11
+    unsigned char n12;                      // 0x12
+    char _unk0x13;
+    int n14;                                // 0x14
+};
+
+// 0x000000014339F300
+void* sub_000000014339F300(Object_14339F300* pArg1, void* pArg2, void* pArg3)
+{
+    Object_14339F300 tLocal1;
+    tLocal1.p00 = pArg2;
+    tLocal1.p08 = pArg3;
+    tLocal1.n10 = 9;
+    tLocal1.n11 = 128;
+    tLocal1.n12 = 128;
+    tLocal1.n14 = -1;
+    *pArg1 = tLocal1;
+    return pArg1;
+}

@@ -13,14 +13,14 @@ struct Object_14339F5E0
 };
 
 // 0x000000014339F5E0
-void* sub_000000014339F5E0(Object_14339F5E0* pArg1, void* pArg2, unsigned char nArg3, unsigned char nArg4)
+void* sub_000000014339F5E0(Object_14339F5E0* pArg1, void* buffer, unsigned char oldState_, unsigned char newState_)
 {
     Object_14339F5E0 tLocal1;
-    tLocal1.p00 = pArg2;
+    tLocal1.p00 = buffer;
     tLocal1.p08 = nullptr;
     tLocal1.n10 = 0;
-    tLocal1.n11 = nArg3;
-    tLocal1.n12 = nArg4;
+    tLocal1.n11 = oldState_;
+    tLocal1.n12 = newState_;
     tLocal1.n14 = -1;
     *pArg1 = tLocal1;
     return pArg1;

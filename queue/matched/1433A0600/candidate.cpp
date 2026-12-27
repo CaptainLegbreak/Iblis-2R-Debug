@@ -7,7 +7,7 @@ struct Object_1433A0600
 };
 
 // 0x00000001433A0600
-bool sub_00000001433A0600(Object_1433A0600* pArg1)
+bool sub_00000001433A0600(Object_1433A0600* pEntry)
 {
-    return pArg1->p00 == pArg1;
+    return pEntry->p00 == pEntry;
 }

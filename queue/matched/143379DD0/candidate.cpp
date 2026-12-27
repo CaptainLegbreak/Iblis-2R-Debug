@@ -20,14 +20,15 @@ struct Object_143379DD0
 extern char g_00000001481AAC70[];   // 0x00000001481AAC70
 void* sub_000000014327ECD0(void*, void*);   // 0x000000014327ECD0
 void* sub_000000014337DD50(void*);   // 0x000000014337DD50
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char sub_000000014378F650(void*);   // 0x000000014378F650
 
 // 0x0000000143379DD0
-void* sub_0000000143379DD0(Object_143379DD0* pArg1, void* pArg2)
+void* sub_0000000143379DD0(Object_143379DD0* pArg1, void* device)
 {
-    sub_000000014327ECD0(pArg1, pArg2);
+    sub_000000014327ECD0(pArg1, device);
     pArg1->p00 = g_00000001481AAC70;
-    pArg1->p20 = pArg2;
+    pArg1->p20 = device;
     pArg1->p30 = nullptr;
     pArg1->n38 = 3;
     pArg1->p40 = nullptr;

@@ -4,7 +4,7 @@ void sub_00000001433A9100(void*, void*, int, int, unsigned char);   // 0x0000000
 // iblis: differs this caller does not show the class behind the pointer
 
 // 0x00000001433C5920
-void sub_00000001433C5920(void* pArg1, void* pArg2, int nArg3, int nArg4, unsigned char nArg5)
+void sub_00000001433C5920(void* pArg1, void* buffer, int offset, int size, unsigned char type)
 {
-    sub_00000001433A9100(pArg1, pArg2, nArg3, nArg4, nArg5);
+    sub_00000001433A9100(pArg1, buffer, offset, size, type);
 }

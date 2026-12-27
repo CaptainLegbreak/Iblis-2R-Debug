@@ -279,258 +279,258 @@ bool sub_00000001437C2070();   // 0x00000001437C2070
 extern char g_00000001481ACB98[];   // 0x00000001481ACB98
 
 // 0x00000001433BEB40
-void sub_00000001433BEB40(Object_1433BEB40_4* pArg1, Object_1433BEB40_3* pArg2, Object_1433BEB40_6* pArg3, Object_1433BEB40* pArg4)
+void sub_00000001433BEB40(Object_1433BEB40_4* pArg1, Object_1433BEB40_3* gpu, Object_1433BEB40_6* objects, Object_1433BEB40* deviceData)
 {
-    Object_1433BEB40_1* pLocal1 = (Object_1433BEB40_1*)(&pArg4->n10);
-    pLocal1->n00 = 3;
-    pLocal1->n01 = 1;
-    *(Object_1433BEB40_2*)(&pLocal1->n02) = *(Object_1433BEB40_2*)(&pArg2->n20);
-    sub_00000001432C3BC0((Object_1432C3BC0_1*)pArg1->p70, (Object_1432C3BC0*)pLocal1);
-    int nLocal2 = 0xB000;
+    Object_1433BEB40_1* caps = (Object_1433BEB40_1*)(&deviceData->n10);
+    caps->n00 = 3;
+    caps->n01 = 1;
+    *(Object_1433BEB40_2*)(&caps->n02) = *(Object_1433BEB40_2*)(&gpu->n20);
+    sub_00000001432C3BC0((Object_1432C3BC0_1*)pArg1->p70, (Object_1432C3BC0*)caps);
+    int featureLevel = 0xB000;
     Object_1433BEB40_5 tLocal3 = {};
     tLocal3.n00 = sub_00000001433C08F0(g_00000001481ACB98);
     tLocal3.p08 = g_00000001481ACB98;
-    if (((Interface_1433BEB40*)pArg3->p20)->vf13(2, &tLocal3, 24) >= 0)
+    if (((Interface_1433BEB40*)objects->p20)->vf13(2, &tLocal3, 24) >= 0)
     {
-        nLocal2 = tLocal3.n10;
+        featureLevel = tLocal3.n10;
     }
-    pLocal1->nB8 = nLocal2;
-    pLocal1->a102[0] = 1;
-    pLocal1->n108 = 0x1FFFFF;
-    pLocal1->n11C = 0x4000;
-    pLocal1->n120 = 0x4000;
-    pLocal1->n124 = 0x4000;
-    pLocal1->n128 = 0x800;
+    caps->nB8 = featureLevel;
+    caps->a102[0] = 1;
+    caps->n108 = 0x1FFFFF;
+    caps->n11C = 0x4000;
+    caps->n120 = 0x4000;
+    caps->n124 = 0x4000;
+    caps->n128 = 0x800;
     int nLocal4 = 0x800;
     int nLocal5 = 0x800;
-    pLocal1->n12C = ((Object_1433BEB40_7*)sub_0000000140618580((Object_140618580*)(&nLocal5), (Object_140618580_1*)(&nLocal4)))->n00;
-    pLocal1->n130 = 0;
-    pLocal1->n134 = 0x10000;
-    pLocal1->n148 = 256;
-    pLocal1->n14C = 256;
-    pLocal1->n150 = 16;
-    pLocal1->n154 = 16;
-    pLocal1->n140 = 4;
-    pLocal1->n144 = 4;
-    pLocal1->n158 = 256;
-    pLocal1->n15C = 512;
-    pLocal1->n160 = 256;
-    pLocal1->n164 = 16;
-    pLocal1->n168 = 64;
-    pLocal1->n16C = 16;
-    pLocal1->n170 = 48;
-    pLocal1->n174 = 8;
-    pLocal1->n178 = 16;
-    pLocal1->n17C = 8;
-    pLocal1->n180 = 32;
-    pLocal1->n18C = 0xFFFF;
-    pLocal1->n190 = 0xFFFF;
-    pLocal1->f194 = -32768.0f;
-    pLocal1->f198 = 32767.0f;
-    pLocal1->f19C = -16.0f;
-    pLocal1->f1A0 = 15.9899998f;
-    pLocal1->f1A4 = 0.0f;
-    pLocal1->n1A8 = nLocal2 >= 0xB100 ? (unsigned char)5 : (unsigned char)4;
-    pLocal1->n1AE = 1;
-    pLocal1->n1AF = 1;
-    pLocal1->p110 = sub_00000001433287F0(sub_00000001433287F0(sub_00000001433287F0(sub_00000001433287F0(sub_00000001433287F0(sub_00000001433287F0(sub_00000001433287F0(sub_00000001433287F0(sub_00000001433287F0(sub_00000001433287F0(sub_00000001433287F0(sub_00000001433287F0(sub_00000001433287F0((void*)4, (void*)1), (void*)2), (void*)8), (void*)16), (void*)32), (void*)64), (void*)128), (void*)256), (void*)512), (void*)1024), (void*)2048), (void*)4096), (void*)8192);
-    pLocal1->n1B0 |= 1;
-    pLocal1->n1B0 |= 2;
-    pLocal1->n1B0 |= 4;
-    pLocal1->n1B0 |= 8;
-    pLocal1->n1B0 |= 16;
-    pLocal1->n1B0 |= 32;
-    pLocal1->n1B0 |= 64;
-    pLocal1->n1B0 &= 0xFFFFFF7F;
-    pLocal1->n1B0 |= 256;
-    pLocal1->n1B0 |= 512;
-    pLocal1->n1B0 |= 0x400;
-    pLocal1->n1B0 |= 0x800;
-    pLocal1->n1B0 |= 0x1000;
-    pLocal1->n1B0 |= 0x2000;
-    pLocal1->n1B0 |= 0x4000;
-    pLocal1->n1B0 |= 0x10000;
-    ((Bits32_17_1*)&pLocal1->n1B0)->b = !sub_00000001432E80A0(sub_00000001432E80F0(pArg1->nB0, 1));
-    ((Bits32_18_1*)&pLocal1->n1B0)->b = !sub_00000001432E80A0(sub_00000001432E80F0(pArg1->nB0, 2));
-    pLocal1->n1B0 |= 0x80000;
-    pLocal1->n1B0 |= 0x400000;
-    pLocal1->n1B0 |= 0x800000;
-    pLocal1->n1B0 |= 0x1000000;
-    pLocal1->n1B0 |= 0x2000000;
-    pLocal1->n1B0 |= 0x4000000;
-    pLocal1->n1B0 |= 0x8000000;
-    pLocal1->n1B0 |= 0x10000000;
-    pLocal1->n1B0 |= 0x20000000;
-    pLocal1->n1B0 |= 0x40000000;
-    pLocal1->n1B0 &= 0x7FFFFFFF;
-    ((Bits32_1_1*)&pLocal1->n1B4)->b = !pArg3->p28;
+    caps->n12C = ((Object_1433BEB40_7*)sub_0000000140618580((Object_140618580*)(&nLocal5), (Object_140618580_1*)(&nLocal4)))->n00;
+    caps->n130 = 0;
+    caps->n134 = 0x10000;
+    caps->n148 = 256;
+    caps->n14C = 256;
+    caps->n150 = 16;
+    caps->n154 = 16;
+    caps->n140 = 4;
+    caps->n144 = 4;
+    caps->n158 = 256;
+    caps->n15C = 512;
+    caps->n160 = 256;
+    caps->n164 = 16;
+    caps->n168 = 64;
+    caps->n16C = 16;
+    caps->n170 = 48;
+    caps->n174 = 8;
+    caps->n178 = 16;
+    caps->n17C = 8;
+    caps->n180 = 32;
+    caps->n18C = 0xFFFF;
+    caps->n190 = 0xFFFF;
+    caps->f194 = -32768.0f;
+    caps->f198 = 32767.0f;
+    caps->f19C = -16.0f;
+    caps->f1A0 = 15.9899998f;
+    caps->f1A4 = 0.0f;
+    caps->n1A8 = featureLevel >= 0xB100 ? (unsigned char)5 : (unsigned char)4;
+    caps->n1AE = 1;
+    caps->n1AF = 1;
+    caps->p110 = sub_00000001433287F0(sub_00000001433287F0(sub_00000001433287F0(sub_00000001433287F0(sub_00000001433287F0(sub_00000001433287F0(sub_00000001433287F0(sub_00000001433287F0(sub_00000001433287F0(sub_00000001433287F0(sub_00000001433287F0(sub_00000001433287F0(sub_00000001433287F0((void*)4, (void*)1), (void*)2), (void*)8), (void*)16), (void*)32), (void*)64), (void*)128), (void*)256), (void*)512), (void*)1024), (void*)2048), (void*)4096), (void*)8192);
+    caps->n1B0 |= 1;
+    caps->n1B0 |= 2;
+    caps->n1B0 |= 4;
+    caps->n1B0 |= 8;
+    caps->n1B0 |= 16;
+    caps->n1B0 |= 32;
+    caps->n1B0 |= 64;
+    caps->n1B0 &= 0xFFFFFF7F;
+    caps->n1B0 |= 256;
+    caps->n1B0 |= 512;
+    caps->n1B0 |= 0x400;
+    caps->n1B0 |= 0x800;
+    caps->n1B0 |= 0x1000;
+    caps->n1B0 |= 0x2000;
+    caps->n1B0 |= 0x4000;
+    caps->n1B0 |= 0x10000;
+    ((Bits32_17_1*)&caps->n1B0)->b = !sub_00000001432E80A0(sub_00000001432E80F0(pArg1->nB0, 1));
+    ((Bits32_18_1*)&caps->n1B0)->b = !sub_00000001432E80A0(sub_00000001432E80F0(pArg1->nB0, 2));
+    caps->n1B0 |= 0x80000;
+    caps->n1B0 |= 0x400000;
+    caps->n1B0 |= 0x800000;
+    caps->n1B0 |= 0x1000000;
+    caps->n1B0 |= 0x2000000;
+    caps->n1B0 |= 0x4000000;
+    caps->n1B0 |= 0x8000000;
+    caps->n1B0 |= 0x10000000;
+    caps->n1B0 |= 0x20000000;
+    caps->n1B0 |= 0x40000000;
+    caps->n1B0 &= 0x7FFFFFFF;
+    ((Bits32_1_1*)&caps->n1B4)->b = !objects->p28;
     if (sub_00000001437C2070())
     {
-        pLocal1->n1B4 &= 0xFFFFFFFD;
+        caps->n1B4 &= 0xFFFFFFFD;
     }
-    pLocal1->n1B4 |= 8;
+    caps->n1B4 |= 8;
     if (sub_0000000143340EF0(pArg1->pD0))
     {
-        pLocal1->n1B4 |= 64;
-        pLocal1->n1B4 |= 128;
+        caps->n1B4 |= 64;
+        caps->n1B4 |= 128;
     }
     Object_1433BEB40_8 tLocal6 = {};
-    if (((Interface_1433BEB40*)pArg3->p20)->vf13(0, &tLocal6, 60) >= 0)
+    if (((Interface_1433BEB40*)objects->p20)->vf13(0, &tLocal6, 60) >= 0)
     {
-        ((Bits32_0_1*)&pLocal1->nBC)->b = tLocal6.n18 != 0;
-        pLocal1->n1A9 = (unsigned char)sub_00000001433BFF50(tLocal6.n10);
-        ((Bits32_0_1*)&pLocal1->n1B4)->b = tLocal6.n1C != 0;
-        pLocal1->n1AA = (E8)(unsigned char)sub_00000001433BFF90(tLocal6.n38);
-        ((Bits32_5_1*)&pLocal1->n1B4)->b = pLocal1->n1AA > (E8)0;
+        ((Bits32_0_1*)&caps->nBC)->b = tLocal6.n18 != 0;
+        caps->n1A9 = (unsigned char)sub_00000001433BFF50(tLocal6.n10);
+        ((Bits32_0_1*)&caps->n1B4)->b = tLocal6.n1C != 0;
+        caps->n1AA = (E8)(unsigned char)sub_00000001433BFF90(tLocal6.n38);
+        ((Bits32_5_1*)&caps->n1B4)->b = caps->n1AA > (E8)0;
         if (tLocal6.n10 == 3)
         {
-            pLocal1->n1A8 = 6;
+            caps->n1A8 = 6;
         }
-        ((Bits32_31_1*)&pLocal1->n1B0)->b = tLocal6.n08 == 2;
+        ((Bits32_31_1*)&caps->n1B0)->b = tLocal6.n08 == 2;
     }
     Object_1433BEB40_9 tLocal7 = {};
     tLocal7.n00 = 0;
-    if (((Interface_1433BEB40*)pArg3->p20)->vf13(1, &tLocal7, 16) >= 0)
+    if (((Interface_1433BEB40*)objects->p20)->vf13(1, &tLocal7, 16) >= 0)
     {
-        ((Bits32_2_1*)&pLocal1->n1B4)->b = tLocal7.n08 != 0;
+        ((Bits32_2_1*)&caps->n1B4)->b = tLocal7.n08 != 0;
     }
     else
     {
-        ((Bits32_2_1*)&pLocal1->n1B4)->b = pArg2->n2A == (E8)2;
+        ((Bits32_2_1*)&caps->n1B4)->b = gpu->n2A == (E8)2;
     }
-    void* pLocal8;
-    sub_00000001433C0900(&pLocal8, pLocal1);
-    sub_00000001433C09D0(&pLocal8, 4);
-    sub_00000001433C09D0(&pLocal8, 5);
-    if (pArg3->p30)
+    void* SupportShaderModel;
+    sub_00000001433C0900(&SupportShaderModel, caps);
+    sub_00000001433C09D0(&SupportShaderModel, 4);
+    sub_00000001433C09D0(&SupportShaderModel, 5);
+    if (objects->p30)
     {
         Object_1433BEB40_10* pLocal9 = (Object_1433BEB40_10*)"f";
         Object_1433BEB40_11* pLocal10 = (Object_1433BEB40_11*)pLocal9;
         void* pLocal11 = &pLocal9->n1C;
         for (; pLocal10 != pLocal11; pLocal10 = (Object_1433BEB40_11*)(&pLocal10->n04))
         {
-            int nLocal12 = pLocal10->n00;
+            int shaderModel = pLocal10->n00;
             Object_1433BEB40_12 tLocal13 = {};
-            tLocal13.n00 = nLocal12;
-            if (((Interface_1433BEB40*)pArg3->p20)->vf13(7, &tLocal13, 4) >= 0)
+            tLocal13.n00 = shaderModel;
+            if (((Interface_1433BEB40*)objects->p20)->vf13(7, &tLocal13, 4) >= 0)
             {
                 if (tLocal13.n00 >= 96)
                 {
-                    sub_00000001433C09D0(&pLocal8, 6);
+                    sub_00000001433C09D0(&SupportShaderModel, 6);
                 }
                 if (tLocal13.n00 >= 97)
                 {
-                    sub_00000001433C09D0(&pLocal8, 7);
+                    sub_00000001433C09D0(&SupportShaderModel, 7);
                 }
                 if (tLocal13.n00 >= 98)
                 {
-                    sub_00000001433C09D0(&pLocal8, 8);
+                    sub_00000001433C09D0(&SupportShaderModel, 8);
                 }
                 if (tLocal13.n00 >= 99)
                 {
-                    sub_00000001433C09D0(&pLocal8, 9);
+                    sub_00000001433C09D0(&SupportShaderModel, 9);
                 }
                 if (tLocal13.n00 >= 100)
                 {
-                    sub_00000001433C09D0(&pLocal8, 10);
+                    sub_00000001433C09D0(&SupportShaderModel, 10);
                 }
                 if (tLocal13.n00 >= 101)
                 {
-                    sub_00000001433C09D0(&pLocal8, 11);
+                    sub_00000001433C09D0(&SupportShaderModel, 11);
                 }
                 if (tLocal13.n00 >= 102)
                 {
-                    sub_00000001433C09D0(&pLocal8, 12);
+                    sub_00000001433C09D0(&SupportShaderModel, 12);
                 }
                 break;
             }
         }
     }
-    if (pArg3->p30)
+    if (objects->p30)
     {
         Object_1433BEB40_13 tLocal14 = {};
-        if (((Interface_1433BEB40*)pArg3->p20)->vf13(8, &tLocal14, 24) >= 0)
+        if (((Interface_1433BEB40*)objects->p20)->vf13(8, &tLocal14, 24) >= 0)
         {
-            ((Bits32_8_1*)&pLocal1->n1B4)->b = tLocal14.n00;
-            pLocal1->n184 = tLocal14.n04;
-            pLocal1->n188 = tLocal14.n08;
+            ((Bits32_8_1*)&caps->n1B4)->b = tLocal14.n00;
+            caps->n184 = tLocal14.n04;
+            caps->n188 = tLocal14.n08;
         }
     }
-    if (pArg3->p38)
+    if (objects->p38)
     {
         Object_1433BEB40_14 tLocal15 = {};
-        if (((Interface_1433BEB40*)pArg3->p20)->vf13(18, &tLocal15, 8) >= 0)
+        if (((Interface_1433BEB40*)objects->p20)->vf13(18, &tLocal15, 8) >= 0)
         {
-            ((Bits32_15_1*)&pLocal1->n1B0)->b = tLocal15.n00 != 0;
-            ((Bits32_21_1*)&pLocal1->n1B0)->b = tLocal15.n04 >= 1;
+            ((Bits32_15_1*)&caps->n1B0)->b = tLocal15.n00 != 0;
+            ((Bits32_21_1*)&caps->n1B0)->b = tLocal15.n04 >= 1;
         }
     }
-    if (pArg3->p38)
+    if (objects->p38)
     {
         Object_1433BEB40_15 tLocal16 = {};
-        ((Interface_1433BEB40*)pArg3->p20)->vf13(19, &tLocal16, 4);
+        ((Interface_1433BEB40*)objects->p20)->vf13(19, &tLocal16, 4);
     }
-    if (pArg3->p40)
+    if (objects->p40)
     {
         Object_1433BEB40_16 tLocal17 = {};
-        if (((Interface_1433BEB40*)pArg3->p20)->vf13(21, &tLocal17, 20) >= 0)
+        if (((Interface_1433BEB40*)objects->p20)->vf13(21, &tLocal17, 20) >= 0)
         {
-            ((Bits32_4_1*)&pLocal1->n1B4)->b = tLocal17.n10;
+            ((Bits32_4_1*)&caps->n1B4)->b = tLocal17.n10;
         }
     }
-    if (pArg3->p40)
+    if (objects->p40)
     {
         Object_1433BEB40_17 tLocal18 = {};
-        ((Interface_1433BEB40*)pArg3->p20)->vf13(23, &tLocal18, 12);
+        ((Interface_1433BEB40*)objects->p20)->vf13(23, &tLocal18, 12);
     }
-    unsigned char nLocal19 = 0;
-    nLocal19 = (unsigned char)sub_0000000143340EF0(pArg1->pD0);
-    if (pArg3->p50 && !nLocal19)
+    unsigned char renderDocEnabled = 0;
+    renderDocEnabled = (unsigned char)sub_0000000143340EF0(pArg1->pD0);
+    if (objects->p50 && !renderDocEnabled)
     {
         Object_1433BEB40_18 tLocal20 = {};
-        if (((Interface_1433BEB40*)pArg3->p20)->vf13(27, &tLocal20, 12) >= 0)
+        if (((Interface_1433BEB40*)objects->p20)->vf13(27, &tLocal20, 12) >= 0)
         {
-            pLocal1->n1AB = sub_00000001432E80E0(sub_00000001432E80F0(pArg1->nB0, 8)) ? (unsigned char)sub_00000001433BFFD0(tLocal20.n08) : (unsigned char)0;
+            caps->n1AB = sub_00000001432E80E0(sub_00000001432E80F0(pArg1->nB0, 8)) ? (unsigned char)sub_00000001433BFFD0(tLocal20.n08) : (unsigned char)0;
         }
     }
-    if (pArg3->p58)
+    if (objects->p58)
     {
         Object_1433BEB40_19 tLocal21 = {};
-        if (((Interface_1433BEB40*)pArg3->p20)->vf13(30, &tLocal21, 20) >= 0)
+        if (((Interface_1433BEB40*)objects->p20)->vf13(30, &tLocal21, 20) >= 0)
         {
-            pLocal1->n1AC = tLocal21.n08;
+            caps->n1AC = tLocal21.n08;
         }
     }
-    if (pArg3->p60)
+    if (objects->p60)
     {
         Object_1433BEB40_20 tLocal22 = {};
-        if (((Interface_1433BEB40*)pArg3->p20)->vf13(32, &tLocal22, 8) >= 0)
+        if (((Interface_1433BEB40*)objects->p20)->vf13(32, &tLocal22, 8) >= 0)
         {
-            pLocal1->n1AD = (unsigned char)sub_00000001433C0010(tLocal22.n00);
+            caps->n1AD = (unsigned char)sub_00000001433C0010(tLocal22.n00);
         }
     }
-    Object_1433BEB40_21 tLocal23;
-    sub_00000001433BFDD0((Object_1433BFDD0_5*)pArg1, (Object_1432CFC90*)(&tLocal23), (Object_1433BFDD0_2*)pArg3, (unsigned char)(pLocal1->n1B4 >> 2 & 1));
-    unsigned int nLocal24 = (unsigned int)(tLocal23.n00 / 0x400 / 0x400);
-    unsigned long long nLocal25 = 0x8000000;
-    unsigned long long nLocal26 = (unsigned long long)(0.25f * (float)nLocal24) * 0x400 * 0x400;
-    if (nLocal26 < nLocal25)
+    Object_1433BEB40_21 memoryInfo;
+    sub_00000001433BFDD0((Object_1433BFDD0_5*)pArg1, (Object_1432CFC90*)(&memoryInfo), (Object_1433BFDD0_2*)objects, (unsigned char)(caps->n1B4 >> 2 & 1));
+    unsigned int gpuMemoryInMB = (unsigned int)(memoryInfo.n00 / 0x400 / 0x400);
+    unsigned long long minBufferSize = 0x8000000;
+    unsigned long long maxBufferSize = (unsigned long long)(0.25f * (float)gpuMemoryInMB) * 0x400 * 0x400;
+    if (maxBufferSize < minBufferSize)
     {
-        nLocal26 = nLocal25;
+        maxBufferSize = minBufferSize;
     }
-    if (nLocal26 <= 0xFFFFFFFFLL)
+    if (maxBufferSize <= 0xFFFFFFFFLL)
     {
-        pLocal1->n118 = *(int*)((char*)&nLocal26 + 0);
+        caps->n118 = *(int*)((char*)&maxBufferSize + 0);
     }
     else
     {
-        pLocal1->n118 = -1;
+        caps->n118 = -1;
     }
-    pLocal1->n138 = pLocal1->n118;
-    pLocal1->n13C = pLocal1->n118;
-    if (*(E16*)&pLocal1->n02 == (E16)5140 && pLocal1->n04 == 140)
+    caps->n138 = caps->n118;
+    caps->n13C = caps->n118;
+    if (*(E16*)&caps->n02 == (E16)5140 && caps->n04 == 140)
     {
-        pLocal1->n1B0 &= 0xFFDFFFFF;
+        caps->n1B0 &= 0xFFDFFFFF;
     }
-    ((Interface_1433BEB40_1*)pArg3->p70)->vf3(pLocal1);
+    ((Interface_1433BEB40_1*)objects->p70)->vf3(caps);
 }

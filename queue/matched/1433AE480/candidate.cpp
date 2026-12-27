@@ -16,8 +16,8 @@ struct Object_1433AE480
 bool sub_0000000143365E10(void*, void*);   // 0x0000000143365E10
 
 // 0x00000001433AE480
-bool sub_00000001433AE480(Object_1433AE480_1* pArg1, Object_1433AE480* pArg2)
+bool sub_00000001433AE480(Object_1433AE480_1* pArg1, Object_1433AE480* heap_)
 {
-    Object_1433AE480* pLocal1 = pArg2;
-    return sub_0000000143365E10(pArg1->p38, pLocal1->p68);
+    Object_1433AE480* heap = heap_;
+    return sub_0000000143365E10(pArg1->p38, heap->p68);
 }
