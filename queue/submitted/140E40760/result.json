@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E40760",
+ "target": "SKILLS_SrvDo076_Whirlwind",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E40760"
+ ],
+ "imports": {},
+ "source_sha256": "a9672cbffa199960b51cfd9e48aa52eeafeb28537539c17b6c51813710f1cc75",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-27 00:02:48",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

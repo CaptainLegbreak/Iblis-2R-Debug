@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C0ED60",
+ "target": "ITEMS_RollItemQuality",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C0ED60",
+  "0x0000000140C15400",
+  "0x0000000140C15850",
+  "0x0000000140C15E50"
+ ],
+ "imports": {},
+ "source_sha256": "7a480c1a74f5617af82b4ff14b0bbc7077b22248ae61811a18b3e4f5b07fb269",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-27 00:02:41",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

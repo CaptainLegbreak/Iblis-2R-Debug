@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409F7870",
+ "target": "UnitGetRoom",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409F7870",
+  "0x0000000140A07570"
+ ],
+ "imports": {},
+ "source_sha256": "78b842a62877d1ce4c8452e632f5da1892808b78c02e5d5ffaaa94c2443f0dcc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-27 00:02:40",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}
