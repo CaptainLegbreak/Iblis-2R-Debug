@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct Buffer;
 struct D2AiControlStrc;
@@ -132,7 +136,6 @@ struct Object_140BAE000_17
 
 extern char g_0000000145D0503A[];   // 0x0000000145D0503A
 extern char g_0000000145D0503B[];   // 0x0000000145D0503B
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern int g_0000000149E9D6F8;   // 0x0000000149E9D6F8
 extern int g_0000000149E9D6FC;   // 0x0000000149E9D6FC
 extern int g_0000000149EAA2EC;   // 0x0000000149EAA2EC
@@ -144,15 +147,10 @@ void* InlineString16(void*);   // 0x0000000140339830
 void* c_str(void*);   // 0x000000014033DC20
 void* length(void*);   // 0x0000000140363840
 void* sub_0000000140387B90(LootFilterString*, void*);   // 0x0000000140387B90
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* substr(Object_14039A230*, void*, unsigned long long, void*);   // 0x000000014039A230
 void* sub_000000014039B510(int, int, int, int, int);   // 0x000000014039B510
-int DataTablesGetMonsterCount(unsigned char);   // 0x00000001403A8560
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 void* String_000000014005D040(void*, void*);   // 0x00000001403B6390
 void* sub_00000001404819E0(Object_1404819E0*, Object_1404819E0_1*, void*);   // 0x00000001404819E0
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* sub_0000000140A2E750();   // 0x0000000140A2E750
@@ -160,7 +158,6 @@ void sub_0000000140A2E7D0(void*, unsigned char);   // 0x0000000140A2E7D0
 bool sub_0000000140A2E7F0(void*);   // 0x0000000140A2E7F0
 bool MonsterUniqueTestFlag(UNIT*, unsigned short);   // 0x0000000140A80620
 void* sub_0000000140AD1FB0(void*, int);   // 0x0000000140AD1FB0
-D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
 void sub_0000000140BAD3B0(ROOM*, Object_140BAD3B0_1*, int, int, ROOM**);   // 0x0000000140BAD3B0
 void sub_0000000140BAF070(void*, void*, void*);   // 0x0000000140BAF070
 // iblis: differs the types here are placeholders, and the code is the same
@@ -259,7 +256,7 @@ int sub_0000000140BAE000(D2GameStrc* pArg1, void* pArg2, void* pArg3)
     if (!memcmp((const void*)"unique", (const void*)nLocal15, 6))
     {
         nLocal20 = sub_0000000143A6B4B0((char const*)(nLocal15 + 7));
-        void* pLocal21 = MONSTERUNIQUE_SpawnRandomUnique((D2GameStrc*)pArg1, (ROOM*)pLocal11, 0, (short)(*(unsigned short*)((char*)&nLocal20 + 0)), 1, *(unsigned short*)((char*)&tLocal18 + 0), *(unsigned short*)((char*)&tLocal18 + 4), 0, 0);
+        void* pLocal21 = MONSTERUNIQUE_SpawnRandomUnique(pArg1, (ROOM*)pLocal11, 0, (short)(*(unsigned short*)((char*)&nLocal20 + 0)), 1, *(unsigned short*)((char*)&tLocal18 + 0), *(unsigned short*)((char*)&tLocal18 + 4), 0, 0);
         if (!pLocal21)
         {
             int nLocal2 = 0;
@@ -287,7 +284,7 @@ int sub_0000000140BAE000(D2GameStrc* pArg1, void* pArg2, void* pArg3)
     if (!memcmp((const void*)"super", (const void*)nLocal15, 5))
     {
         nLocal20 = sub_0000000143A6B4B0((char const*)(nLocal15 + 6));
-        void* pLocal26 = GAME_GenerateUniqueMonster((D2GameStrc*)pArg1, (ROOM*)pLocal11, tLocal18.n00, tLocal18.n04, nLocal20, 0);
+        void* pLocal26 = GAME_GenerateUniqueMonster(pArg1, (ROOM*)pLocal11, tLocal18.n00, tLocal18.n04, nLocal20, 0);
         if (!pLocal26)
         {
             int nLocal4 = 0;
@@ -382,7 +379,7 @@ int sub_0000000140BAE000(D2GameStrc* pArg1, void* pArg2, void* pArg3)
     int nLocal48 = sub_0000000140BAF3F0(Object_140339790(&tLocal44));
     if (nLocal20 >= 0 && nLocal20 < DataTablesGetMonsterCount(pArg1->gameVersion))
     {
-        Object_140BAE000_13* pLocal49 = (Object_140BAE000_13*)sub_00000001403A85A0(pArg1->gameVersion, (short)(*(unsigned short*)((char*)&nLocal20 + 0)));
+        Object_140BAE000_13* pLocal49 = (Object_140BAE000_13*)((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, (short)(*(unsigned short*)((char*)&nLocal20 + 0))));
         if (!pLocal49)
         {
             int nLocal7 = 0;

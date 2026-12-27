@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Record_1400C5F30;
 struct Object_140B04690;
@@ -16,13 +19,11 @@ struct Object_140B04690_1
     char _unk0x18[0x8];
 };
 
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-void DebugTrace(char const*, ...);   // 0x0000000141962F20
 
 // 0x0000000140B04690
 void sub_0000000140B04690(unsigned char nArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8)
 {
-    void* pLocal1 = sub_00000001403A81B0(nArg1, nArg4);
+    void* pLocal1 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nArg1, nArg4));
     Object_140B04690* pLocal2 = (Object_140B04690*)pLocal1;
     pLocal2 = (Object_140B04690*)(&((char*)pLocal2)[nArg5]);
     int nLocal3 = 0;

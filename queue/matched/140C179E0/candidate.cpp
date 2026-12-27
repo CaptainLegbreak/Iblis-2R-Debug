@@ -1,5 +1,6 @@
 // A monster's treasure class: by its difficulty, whether it is a champion, a unique or a super unique, and whether its better one is asked for.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2AssertSite;
 struct D2SuperUniquesTxt;
@@ -40,8 +41,6 @@ struct D2SuperUniquesTxt
     D2SuperUniqueTreasureStrc atTreasure[3];   // 0x2E
 };
 
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 int sub_0000000140CA9F40(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140CA9F40
 // iblis: differs the records it takes are written out in this unit
 D2SuperUniquesTxt* DATATBLS_GetSuperUniquesTxtRecord(unsigned char, int);   // 0x0000000140A8ECC0
@@ -52,7 +51,7 @@ bool MonsterUniqueTestFlag(UNIT*, unsigned short);   // 0x0000000140A80620
 unsigned short MonsterGetTreasureClassIndex(D2GameStrc* ptGame, UNIT* hUnit, int nDifficulty, unsigned char bChampion)
 {
 #line 383 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)sub_00000001403A85A0(ptGame->gameVersion, (short)UnitGetClassEx(hUnit, __FILE__, __LINE__));
+    D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(ptGame->gameVersion, (short)UnitGetClassEx(hUnit, __FILE__, __LINE__)));
 #line 384 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
     D2_ASSERT(ptMonsterStats);
     int nSuperUnique = sub_0000000140CA9F40(ptGame, hUnit);

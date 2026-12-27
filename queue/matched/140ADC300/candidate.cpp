@@ -1,6 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -32,26 +34,15 @@ struct Object_140ADC300_3
     int n00;                            // 0x00
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-short sub_00000001403A8E10(unsigned char, int);   // 0x00000001403A8E10
-int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
-// iblis: differs the caller takes 8 bytes
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 int sub_00000001409E9060(D2DynamicPathStrc*);   // 0x00000001409E9060
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E9090(D2DynamicPathStrc*);   // 0x00000001409E9090
-// iblis: differs the types here are placeholders, and the code is the same
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_0000000140A8D450(unsigned char, int, int*, int*);   // 0x0000000140A8D450
 int sub_0000000140ADD550(unsigned char, ROOM*, int);   // 0x0000000140ADD550
-int sub_0000000140ADEB60(unsigned char, int, int);   // 0x0000000140ADEB60
-int sub_0000000140ADECE0(unsigned char, short);   // 0x0000000140ADECE0
 
 // 0x0000000140ADC300
 void MONSTERS_GetMinionSpawnInfo(void* pArg1, Object_140ADC300* pArg2, Object_140ADC300_1* pArg3, Object_140ADC300_2* pArg4, Object_140ADC300_3* pArg5, int nArg6, void* pfnSpawnClass)

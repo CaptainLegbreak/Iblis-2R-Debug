@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_140A2A9E0_1;
 struct D2PresetRegionStrc;
@@ -21,7 +24,7 @@ struct D2PresetRegionStrc
 
 void sub_00000001409D1630(int*, int*);   // 0x00000001409D1630
 void* sub_0000000140A2A9E0(unsigned char, Object_140A2A9E0_1*, int, int, int, int, int);   // 0x0000000140A2A9E0
-int sub_0000000140ADECE0(unsigned char, short);   // 0x0000000140ADECE0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140B41C70
 void sub_0000000140B41C70(unsigned char nArg1, D2PresetRegionStrc* pArg2)

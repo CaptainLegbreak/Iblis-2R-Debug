@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct Object_140CAAA80;
@@ -24,9 +27,6 @@ extern char g_0000000145D04FE3[];   // 0x0000000145D04FE3
 void* Allocator_143E5C680(void*);   // 0x0000000140335370
 void* c_str(void*);   // 0x000000014033DC20
 void* Object_140383FB0(void*, void*, void*);   // 0x0000000140383FB0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int DataTablesGetMonsterCount(unsigned char);   // 0x00000001403A8560
 void* Format(void*, void*, ...);   // 0x00000001404109E0
 int RoomGetLevelID(void*);   // 0x000000014090C630
 int sub_000000014090D260(int);   // 0x000000014090D260
@@ -51,7 +51,7 @@ int sub_0000000140BB6970(D2GameStrc* pArg1, void* pArg2, void* pArg3)
     {
         return 0;
     }
-    if (!sub_0000000140C8F820((D2GameStrc*)pArg1, nLocal3))
+    if (!sub_0000000140C8F820(pArg1, nLocal3))
     {
         unsigned char nLocal5;
         Object_140BB6970_1 tLocal4;

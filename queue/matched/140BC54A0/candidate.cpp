@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct D2SkillsTxt;
@@ -76,8 +79,6 @@ void* sub_000000014033DA40(void*, void*, ...);   // 0x000000014033DA40
 void* c_str(void*);   // 0x000000014033DC20
 bool bcIsStrNullOrEmpty(char*);   // 0x0000000140362310
 float sub_0000000140386330(void*);   // 0x0000000140386330
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* Static_1403FBB10(void*);   // 0x00000001403FBB10
 void* Format(void*, void*, ...);   // 0x00000001404109E0
 int DataTablesGetNumSkills(unsigned char);   // 0x00000001404D4850
@@ -86,7 +87,6 @@ int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 float sub_0000000140877F30(Object_140877F30*);   // 0x0000000140877F30
 void* sub_00000001408D6900(void*);   // 0x00000001408D6900
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 bool sub_0000000140BC5040();   // 0x0000000140BC5040
 void sub_0000000140BC5050(void*);   // 0x0000000140BC5050
@@ -129,7 +129,7 @@ void sub_0000000140BC54A0(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4
     int nLocal11 = sub_0000000140BC86C0(pArg9->n08);
     if (nLocal10 > 0 && nLocal10 < DataTablesGetNumMissileStats(pArg1->gameVersion))
     {
-        Object_140BC54A0_4* pLocal12 = (Object_140BC54A0_4*)sub_00000001403A81B0(pArg1->gameVersion, pArg9->n10);
+        Object_140BC54A0_4* pLocal12 = (Object_140BC54A0_4*)((Record_1400C5F30*)DataTables_GetMissileTxt(pArg1->gameVersion, pArg9->n10));
         if (pLocal12)
         {
             pLocal9 = &pLocal12->n02;
@@ -171,7 +171,7 @@ void sub_0000000140BC54A0(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4
         }
         sub_000000014033DA40(&tLocal14, (void*)" = %d]", nArg7);
     }
-    sub_0000000140BC71D0((D2GameStrc*)pArg1, (UNIT*)pArg2, c_str(&tLocal14), 4);
+    sub_0000000140BC71D0(pArg1, (UNIT*)pArg2, c_str(&tLocal14), 4);
     if (sub_0000000140BC5040())
     {
         Object_140BC54A0_7 tLocal20;

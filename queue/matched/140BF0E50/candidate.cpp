@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // Creates a skill's missile for a unit at an offset from it, towards the given point, the unit's own aim or its target.
 #include "D2Assert.h"
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct MissileParams;
@@ -28,17 +30,16 @@ struct Object_14057F5D0
 };
 
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 bool sub_0000000140A003D0(void*);   // 0x0000000140A003D0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140BF4130(D2GameStrc* ptGame, UNIT* hUnit, Object_14057F5D0* ptMissile);   // 0x0000000140BF4130
+// iblis: differs the types here are placeholders, and the code is the same
 int D2GAME_GetXAndYFromTargetUnit(D2GameStrc*, UNIT*, int*, int*);   // 0x0000000140BF4070
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_0000000140BFA460(void*, void*, State_140363700*);   // 0x0000000140BFA460
 // iblis: differs this caller tests the result it returns in eax
 int sub_00000001409D68B0(UNIT*, int, int);   // 0x00000001409D68B0
-UNIT* sub_0000000140DDB8E0(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
+UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 
 // 0x0000000140BF0E50
 UNIT* sub_0000000140BF0E50(D2GameStrc* ptGame, int nMissileId, UNIT* hUnit, int nSkillId, int nSkillLevel, int nArg6, int nOffsetX, int nOffsetY, int nTargetX, int nTargetY, int bUseAmmo)
@@ -88,5 +89,5 @@ UNIT* sub_0000000140BF0E50(D2GameStrc* ptGame, int nMissileId, UNIT* hUnit, int 
             tMissile.n58 = nToHit;
         }
     }
-    return sub_0000000140DDB8E0(ptGame, (MissileParams*)&tMissile);
+    return MISSILES_CreateMissileFromParams(ptGame, (MissileParams*)&tMissile);
 }

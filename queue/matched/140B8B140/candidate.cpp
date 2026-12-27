@@ -1,6 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 
+#include "D2Common/CmnRand.h"
+
 struct Object_140B8B650;
 struct Object_140B8B650_1;
 struct Object_140B8B140;
@@ -33,8 +35,6 @@ struct Object_140B8B140_2
     unsigned char n00;                  // 0x00
 };
 
-int sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
-// iblis: differs the caller keeps 4 bytes
 void sub_0000000140B8B650(Object_140B8B650_1*, Object_140B8B650*, int, int);   // 0x0000000140B8B650
 
 // 0x0000000140B8B140
@@ -42,7 +42,7 @@ int sub_0000000140B8B140(unsigned char nArg1, Object_140B8B140* pArg2)
 {
     if (pArg2->a144[pArg2->n1F8] == -1)
     {
-        pArg2->a144[pArg2->n1F8] = sub_0000000140490FC0(&pArg2->n00, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp", 139);
+        pArg2->a144[pArg2->n1F8] = ((int)sub_0000000140490FC0((D2SeedStrc*)(&pArg2->n00), 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"), 139));
         pArg2->a108[pArg2->n1F8] = pArg2->a144[pArg2->n1F8];
     }
     else

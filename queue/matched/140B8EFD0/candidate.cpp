@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2HaltAssert.h"
+#include "D2Common/CmnRand.h"
 
 struct Object_140B8EFD0;
 struct Object_140B8EFD0_1;
@@ -73,8 +75,6 @@ struct Object_140B8EFD0_6
 };
 
 extern char g_0000000145D01408[];   // 0x0000000145D01408
-void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
-// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140B80520(unsigned char);   // 0x0000000140B80520
 
 // 0x0000000140B8EFD0
@@ -83,7 +83,7 @@ void sub_0000000140B8EFD0(Object_140B8EFD0* pArg1, int nArg2)
     Object_140B8EFD0_1* pLocal1 = (Object_140B8EFD0_1*)pArg1->p18;
     Object_140B8EFD0_4* ptVertexCurr = (Object_140B8EFD0_4*)pLocal1->aC0[nArg2];
     Object_140B8EFD0_2* pLocal3 = 0;
-    int nLocal4 = (int)(long long)sub_0000000140490FC0(&pArg1->n1E4, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutFlr.cpp", 837);
+    int nLocal4 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg1->n1E4), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutFlr.cpp"), 837));
 #line 839 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutFlr.cpp"
     D2_HALT_ASSERT(ptVertexCurr);
     if (!ptVertexCurr)
@@ -105,8 +105,8 @@ void sub_0000000140B8EFD0(Object_140B8EFD0* pArg1, int nArg2)
     {
         if (ptVertexCurr->p10)
         {
-            int nLocal5 = ((int*)(&((Object_140B8EFD0_6*)g_0000000145D01408)[0]))[nLocal4] * ((int)(long long)sub_0000000140490FC0(&pArg1->n1E4, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutFlr.cpp", 872) + 2);
-            int nLocal6 = ((int*)(&((Object_140B8EFD0_6*)g_0000000145D01408)[1]))[nLocal4] * ((int)(long long)sub_0000000140490FC0(&pArg1->n1E4, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutFlr.cpp", 873) + 2);
+            int nLocal5 = ((int*)(&((Object_140B8EFD0_6*)g_0000000145D01408)[0]))[nLocal4] * ((int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg1->n1E4), 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutFlr.cpp"), 872)) + 2);
+            int nLocal6 = ((int*)(&((Object_140B8EFD0_6*)g_0000000145D01408)[1]))[nLocal4] * ((int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg1->n1E4), 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutFlr.cpp"), 873)) + 2);
             ++nLocal4;
             nLocal4 = nLocal4 % 4;
             ptVertexCurr->n00 <<= 3;

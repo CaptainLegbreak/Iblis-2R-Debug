@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "Fog/NarrowCast.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -104,7 +106,6 @@ extern int g_00000001499C1FD4;   // 0x00000001499C1FD4
 extern int g_0000000149E9D6F8;   // 0x0000000149E9D6F8
 extern int g_0000000149E9D6FC;   // 0x0000000149E9D6FC
 extern int g_0000000149EAA430;   // 0x0000000149EAA430
-int sub_0000000140382210(void*);   // 0x0000000140382210
 int sub_0000000140547870(void*, void*, ...);   // 0x0000000140547870
 D2ItemsTable const* DATATBLS_GetItemsTable(unsigned char);   // 0x000000014095DFF0
 void* sub_00000001409A1B90(void*);   // 0x00000001409A1B90
@@ -177,7 +178,7 @@ int sub_0000000140BB3B50(D2GameStrc* pArg1, void* pArg2, unsigned long long nArg
     {
         return 0;
     }
-    if (!sub_0000000140BBA490((D2GameStrc*)pArg1, pArg2, (D2RecipeStrc*)pLocal6, nLocal4))
+    if (!sub_0000000140BBA490(pArg1, pArg2, (D2RecipeStrc*)pLocal6, nLocal4))
     {
         return 0;
     }
@@ -219,7 +220,7 @@ int sub_0000000140BB3B50(D2GameStrc* pArg1, void* pArg2, unsigned long long nArg
                     for (; (void*)nLocal13 < sub_00000001409A1B90(&pLocal10->n00); ++nLocal13)
                     {
                         int nLocal14 = pLocal11->n02;
-                        int nLocal15 = sub_0000000140382210((void*)nLocal13);
+                        int nLocal15 = sub_0000000140382210((unsigned long long)((void*)nLocal13));
                         unsigned char nLocal16 = pArg1->gameVersion;
                         if (!sub_0000000140A40E20(nLocal16, nLocal15, nLocal14))
                         {
@@ -230,7 +231,7 @@ int sub_0000000140BB3B50(D2GameStrc* pArg1, void* pArg2, unsigned long long nArg
                         {
                             continue;
                         }
-                        nLocal12 = sub_0000000140382210((void*)nLocal13);
+                        nLocal12 = sub_0000000140382210((unsigned long long)((void*)nLocal13));
                         break;
                     }
                 }
@@ -266,8 +267,8 @@ int sub_0000000140BB3B50(D2GameStrc* pArg1, void* pArg2, unsigned long long nArg
         UNITS_GetCoords((UNIT*)pArg2, (Object_1409F7650_1*)(&pLocal23));
         void* pLocal24 = UnitGetRoom((UNIT*)pArg2);
         Object_140BB3B50_12 tLocal26;
-        void* pLocal25 = sub_0000000140C05420((D2GameStrc*)pArg1, (ROOM*)pLocal24, (D2CoordStrc*)(&pLocal23), (D2CoordStrc*)(&tLocal26), 1);
-        sub_0000000140C099D0((D2GameStrc*)pArg1, pArg2, (UNIT*)pLocal19, (ROOM*)pLocal25, tLocal26.n00, tLocal26.n04);
+        void* pLocal25 = sub_0000000140C05420(pArg1, (ROOM*)pLocal24, (D2CoordStrc*)(&pLocal23), (D2CoordStrc*)(&tLocal26), 1);
+        sub_0000000140C099D0(pArg1, pArg2, (UNIT*)pLocal19, (ROOM*)pLocal25, tLocal26.n00, tLocal26.n04);
     }
     return 1;
 }

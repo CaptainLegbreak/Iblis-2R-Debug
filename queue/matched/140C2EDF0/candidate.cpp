@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_140C2EDF0;
 struct D2StatesTxt;
@@ -13,8 +16,6 @@ struct D2StatesTxt
     unsigned char a10[1];
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-void* sub_000000014070C680(unsigned char, int);   // 0x000000014070C680
 
 // 0x0000000140C2EDF0
 bool sub_0000000140C2EDF0(Object_140C2EDF0* pArg1, int nArg2)
@@ -23,7 +24,7 @@ bool sub_0000000140C2EDF0(Object_140C2EDF0* pArg1, int nArg2)
     {
         return false;
     }
-    D2StatesTxt* pLocal1 = (D2StatesTxt*)sub_000000014070C680(pArg1->n01, nArg2);
+    D2StatesTxt* pLocal1 = (D2StatesTxt*)((void*)sub_000000014070C680(pArg1->n01, nArg2));
     if (!pLocal1 || !(pLocal1->a10[5] & ((int*)gdwBitMasks)[1]))
     {
         return false;

@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Puts a skill's state on a unit, with the length and the stat's value from the skill's first three parameters.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 struct D2SkillsTxt
@@ -20,8 +22,6 @@ struct D2CurseStrc
     void* pfnRemove;                        // 0x28
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-unsigned char UnitGetGameVersion(const UNIT*);   // 0x00000001409F3830
 void* sub_0000000140BF07A0(D2CurseStrc*);   // 0x0000000140BF07A0
 
 // 0x0000000140BF0D40

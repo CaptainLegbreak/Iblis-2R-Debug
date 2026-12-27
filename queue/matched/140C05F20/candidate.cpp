@@ -1,5 +1,6 @@
 // Makes an item: a new one with everything that is rolled for it, or one out of a saved character's stream.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2ClientStrc;
 struct D2SeedStrc;
@@ -181,11 +182,7 @@ void ITEMSDataChronicleInit(UNIT*);   // 0x0000000140A3EFC0
 void sub_0000000140C0E900(D2GameStrc*, UNIT*);   // 0x0000000140C0E900
 // iblis: differs the records it takes are written out in this unit
 void sub_0000000140A446E0(UNIT*, unsigned short);   // 0x0000000140A446E0
-D2MonStatsTxt* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-// iblis: differs the records it takes are written out in this unit
 bool MonsterUniqueTestFlag(UNIT*, unsigned short);   // 0x0000000140A80620
-D2MonsterDataStrc* UnitGetMonsterData(UNIT*);   // 0x0000000140618EF0
-// iblis: differs the records it takes are written out in this unit
 D2SuperUniquesTxt* DATATBLS_GetSuperUniquesTxtRecord(unsigned char, int);   // 0x0000000140A8ECC0
 // iblis: differs the records it takes are written out in this unit
 void LOGMANAGER_LogWritePrefixedLine(const char*, const char*, ...);   // 0x0000000141962FC0
@@ -204,7 +201,6 @@ void sub_00000001409127B0(UNIT*, int, int, unsigned short);   // 0x0000000140912
 void ItemSetPlayerName(UNIT*, const char*);   // 0x0000000140A44290
 // iblis: differs the records it takes are written out in this unit
 void ItemSetEarLevel(UNIT*, unsigned char);   // 0x0000000140A44550
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2PlayerInfoStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 // iblis: differs the records it takes are written out in this unit
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
@@ -280,10 +276,10 @@ UNIT* GAME_CreateItemEx(D2GameStrc* ptGame, D2ItemCreateStrc* ptCreate, int bKee
             switch (((D2SpawnerStrc*)ptCreate->hSpawner)->nType)
             {
             case UNIT_MONSTER:
-                sub_0000000140A446E0(hNewItem, sub_00000001403A85A0((unsigned char)ptGame->gameVersion, ((D2SpawnerStrc*)ptCreate->hSpawner)->nClass)->nNameStr);
+                sub_0000000140A446E0(hNewItem, ((D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord((unsigned char)ptGame->gameVersion, ((D2SpawnerStrc*)ptCreate->hSpawner)->nClass))->nNameStr);
                 if (MonsterUniqueTestFlag(ptCreate->hSpawner, 2))
                 {
-                    D2MonsterDataStrc* ptMonsterData = UnitGetMonsterData(ptCreate->hSpawner);
+                    D2MonsterDataStrc* ptMonsterData = ((D2MonsterDataStrc*)UnitGetMonsterData(ptCreate->hSpawner));
                     if (!ptMonsterData || !ptMonsterData->nSuperUnique)
                         break;
                     D2SuperUniquesTxt* ptSuperUnique = DATATBLS_GetSuperUniquesTxtRecord((unsigned char)ptGame->gameVersion, ptMonsterData->nSuperUnique);

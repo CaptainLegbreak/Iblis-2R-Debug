@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct Object_1409F3E10;
 struct Object_140C28460;
@@ -17,19 +19,16 @@ struct Object_140C28460
     void* _unk0x28[2];
 };
 
-int sub_000000014041E790(unsigned char, int, int);   // 0x000000014041E790
 int sub_0000000140912590(void*, int, unsigned short);   // 0x0000000140912590
-unsigned char UNITS_GetDataSet(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UNITS_GetUnitClassId(Object_1409F3E10*, void*, int);   // 0x00000001409F3E10
-// iblis: differs the function keeps 3 parameters
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140BF07A0(void*);   // 0x0000000140BF07A0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140C28460
 void* sub_0000000140C28460(UNIT* pArg1, UNIT* pArg2)
 {
     int nLocal1;
-    if (!UnitGetType(pArg1) && UnitGetType(pArg2) == 1 && sub_0000000140912590(pArg1, 117, 0) && !(nLocal1 = UNITS_GetUnitClassId((Object_1409F3E10*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp", 0xC89), sub_000000014041E790(UNITS_GetDataSet((UNIT const*)pArg1), nLocal1, 32)))
+    if (!UnitGetType(pArg1) && UnitGetType(pArg2) == 1 && sub_0000000140912590(pArg1, 117, 0) && !(nLocal1 = UnitGetClassEx((UNIT*)((Object_1409F3E10*)pArg2), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp"), 0xC89), MonsterClassTestFlag(UnitGetGameVersion((UNIT const*)pArg1), nLocal1, 32)))
     {
         Object_140C28460 tLocal2;
         memset(&tLocal2, 0, 48);

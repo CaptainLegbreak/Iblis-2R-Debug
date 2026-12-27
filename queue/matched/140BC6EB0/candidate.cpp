@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2ClientStrc;
 struct Record_1400C5F30;
@@ -18,13 +21,8 @@ struct Object_140BC6EB0_1
 
 extern void* g_00000001499C2F60;   // 0x00000001499C2F60
 void clear(void*);   // 0x00000001403965F0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 void* Format(void*, void*, ...);   // 0x00000001404109E0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 bool sub_0000000140BC93D0(unsigned short);   // 0x0000000140BC93D0
 void* ClientGetPlayerName(void*);   // 0x0000000140C831A0
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
@@ -46,7 +44,7 @@ void* sub_0000000140BC6EB0(void* pArg1, void* pArg2)
     }
     case 1:
     {
-        D2MonStatsTxt* pLocal5 = (D2MonStatsTxt*)sub_00000001403A85A0(nLocal1, (short)UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\Debug.cpp", 208));
+        D2MonStatsTxt* pLocal5 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal1, (short)UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\Debug.cpp", 208)));
         void* pLocal6 = sub_0000000140F44550(pLocal5->n36);
         if (!sub_0000000140BC93D0(pLocal5->n36) && pLocal6)
         {
@@ -64,7 +62,7 @@ void* sub_0000000140BC6EB0(void* pArg1, void* pArg2)
         break;
     case 3:
     {
-        Object_140BC6EB0_1* pLocal9 = (Object_140BC6EB0_1*)sub_00000001403A81B0(nLocal1, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\Debug.cpp", 229));
+        Object_140BC6EB0_1* pLocal9 = (Object_140BC6EB0_1*)((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal1, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\Debug.cpp", 229)));
         void* pLocal10 = &pLocal9->n02;
         if (pLocal10)
         {

@@ -1,6 +1,7 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 typedef int (*Fn_140AE6460)(void*, void*);
 struct D2FieldStrc;
@@ -30,14 +31,7 @@ struct Record_1400C5F30
     unsigned char an24[1];                  // 0x24
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 int sub_00000001409F4750(void*);   // 0x00000001409F4750
 int sub_00000001409F47B0(void*);   // 0x00000001409F47B0
@@ -45,6 +39,7 @@ ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 unsigned short COLLISION_CheckMask(ROOM*, int, int, int);   // 0x0000000140A35560
 int sub_0000000140ADBC60(UNIT*);   // 0x0000000140ADBC60
 int D2Common_11098(D2FieldStrc*, int*, int*);   // 0x0000000140B52940
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140AE6460
 int sub_0000000140AE6460(UNIT* pArg1, Object_140AE6460* pArg2)
@@ -108,7 +103,7 @@ int sub_0000000140AE6460(UNIT* pArg1, Object_140AE6460* pArg2)
             return 0;
         nLocal5 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitFinds.cpp", 350);
         nLocal8 = UnitGetGameVersion((UNIT const*)pArg1);
-        ptMissile = sub_00000001403A81B0(nLocal8, nLocal5);
+        ptMissile = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal8, nLocal5));
 #line 351 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitFinds.cpp"
         D2_ASSERT(ptMissile);
         if (!ptMissile || ptMissile->an24[0] & gdwBitMasks[1])

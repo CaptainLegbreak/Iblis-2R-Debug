@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Creates the 64 missiles of a nova around a unit.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct MissileParams;
@@ -26,9 +28,7 @@ struct Object_14057F5D0
 };
 
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-UNIT* sub_0000000140DDB8E0(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
+UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 extern const int g_0000000145D188F0[];   // 0x0000000145D188F0
 extern const int g_0000000145D18A30[];   // 0x0000000145D18A30
 
@@ -55,6 +55,6 @@ void sub_0000000140BF3390(D2GameStrc* ptGame, UNIT* hOwner, UNIT* hOrigin, int n
     {
         tParams.n2C = g_0000000145D188F0[i];
         tParams.n30 = g_0000000145D18A30[i];
-        sub_0000000140DDB8E0(ptGame, (MissileParams*)&tParams);
+        MISSILES_CreateMissileFromParams(ptGame, (MissileParams*)&tParams);
     }
 }

@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
 #include "D2R/Drlg.h"
+#include "D2Common/CmnRand.h"
 
 // The check that stays in every build: the same record under another title, and 2 where an assert has true.
 struct VerifySite { const char* szFile; int nLine; const char* szMessage; const char* szTitle; const char* szExpression; unsigned char nKind; };
@@ -81,9 +83,6 @@ struct Object_140B69FD0_10
 extern char g_0000000145CFD110[];   // 0x0000000145CFD110
 int sub_000000014041DF40(int);   // 0x000000014041DF40
 void* sub_000000014046CB00(void*, unsigned long long);   // 0x000000014046CB00
-void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
-// iblis: differs all eight bytes of the result are used here
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 void* sub_00000001409A68D0(unsigned char, DRLG*, int);   // 0x00000001409A68D0
 // iblis: differs the types here are placeholders, and the code is the same
@@ -190,7 +189,7 @@ L_B6A57D:;
         tLocal16.a00[nLocal14].p40 = sub_00000001409A9CD0((char const*)pLocal36, (long long)(nLocal8 * nLocal9));
         if (!nLocal14)
         {
-            nLocal35 = (int)(long long)sub_0000000140490FC0((unsigned char*)&pLocal5->tSeed, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp", 0x898);
+            nLocal35 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)((unsigned char*)&pLocal5->tSeed), 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp"), 0x898));
         }
         else
         {
@@ -393,7 +392,7 @@ L_B6A736:;
         {
             int nLocal46 = ((int*)((int*)pLocal25 + nLocal20))[nLocal22 * nLocal21];
             int nLocal47 = ((int*)((int*)pLocal31 + nLocal20))[nLocal22 * nLocal21];
-            int nLocal48 = (int)(long long)sub_0000000140490FC0((unsigned char*)&pLocal5->tSeed, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp", 0x98A);
+            int nLocal48 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)((unsigned char*)&pLocal5->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp"), 0x98A));
             int nLocal49 = 1;
             int nLocal50 = !nLocal47;
             if (((int*)((int*)pLocal29 + nLocal20))[nLocal22 * nLocal21] == 2)
@@ -490,8 +489,8 @@ L_B6A736:;
                         }
                         }
                     }
-                    nLocal49 = (int)(long long)sub_0000000140490FC0((unsigned char*)&pLocal5->tSeed, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp", 0x9E8) && nLocal49;
-                    nLocal48 = (int)(long long)sub_0000000140490FC0((unsigned char*)&pLocal5->tSeed, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp", 0x9E9);
+                    nLocal49 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)((unsigned char*)&pLocal5->tSeed), 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp"), 0x9E8)) && nLocal49;
+                    nLocal48 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)((unsigned char*)&pLocal5->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp"), 0x9E9));
                     nLocal14 = 0;
                     for (; nLocal14 < 4 && nLocal49; ++nLocal14)
                     {

@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "Fog/NarrowCast.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -69,7 +71,6 @@ struct Object_140BAC2A0_4
 
 extern bool g_00000001499C1FD0;   // 0x00000001499C1FD0
 extern int g_00000001499C1FD4;   // 0x00000001499C1FD4
-int sub_0000000140382210(void*);   // 0x0000000140382210
 void* sub_000000014095E160(unsigned char);   // 0x000000014095E160
 void UNITS_SetFlag(UNIT*, int, int);   // 0x00000001409F3AA0
 void UNITS_GetCoords(UNIT*, Object_1409F7650_1*);   // 0x00000001409F7650
@@ -108,7 +109,7 @@ int sub_0000000140BAC2A0(D2GameStrc* pArg1, void* pArg2, void* pArg3)
             if (nLocal7 != -1)
             {
                 UNITS_GetCoords((UNIT*)pArg2, (Object_1409F7650_1*)(&tLocal4.n20));
-                tLocal4.p08 = sub_0000000140C05420((D2GameStrc*)pArg1, UnitGetRoom((UNIT*)pArg2), (D2CoordStrc*)(&tLocal4.n20), (D2CoordStrc*)(&tLocal4), 1);
+                tLocal4.p08 = sub_0000000140C05420(pArg1, UnitGetRoom((UNIT*)pArg2), (D2CoordStrc*)(&tLocal4.n20), (D2CoordStrc*)(&tLocal4), 1);
                 if (tLocal4.p08)
                 {
                     memset(&tLocal4.p30, 0, 200);
@@ -123,11 +124,11 @@ int sub_0000000140BAC2A0(D2GameStrc* pArg1, void* pArg2, void* pArg3)
                     tLocal4.n68 = 1;
                     tLocal4.n70 = 4;
                     tLocal4.n48 = g_00000001499C1FD4;
-                    tLocal4.aE4[0] = sub_0000000140382210((void*)(nLocal5 + 1));
+                    tLocal4.aE4[0] = sub_0000000140382210((unsigned long long)((void*)(nLocal5 + 1)));
                     tLocal4.p10 = GAME_CreateItemEx(pArg1, &tLocal4.p30, 0);
                     if (!tLocal4.p10)
                     {
-                        sub_0000000141969BE0(1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0x61A, (void*)"Problems with magic suffix: %d!", sub_0000000140382210((void*)nLocal5));
+                        sub_0000000141969BE0(1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0x61A, (void*)"Problems with magic suffix: %d!", sub_0000000140382210((unsigned long long)((void*)nLocal5)));
                     }
                     else
                     {

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "Fog/NarrowCast.h"
 
 struct D2DataTablesStrc;
 struct Object_140B32C30;
@@ -31,7 +34,6 @@ struct Object_140B303F0_4
 
 extern char g_0000000149E92B40[];   // 0x0000000149E92B40
 extern char g_0000000149E92B58[];   // 0x0000000149E92B58
-int sub_0000000140382210(void*);   // 0x0000000140382210
 D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x0000000140924590
 void* sub_000000014095EBC0(unsigned char);   // 0x000000014095EBC0
 void* sub_000000014098B940(void*, void*);   // 0x000000014098B940
@@ -98,5 +100,5 @@ int sub_0000000140B303F0()
         void* pLocal17 = sub_000000014098B940(pLocal16, (void*)(long long)nLocal7);
         sub_0000000140B33290(g_0000000149E92B58, &pLocal17);
     }
-    return sub_0000000140382210(sub_0000000140B39580(g_0000000149E92B40));
+    return sub_0000000140382210((unsigned long long)(sub_0000000140B39580(g_0000000149E92B40)));
 }

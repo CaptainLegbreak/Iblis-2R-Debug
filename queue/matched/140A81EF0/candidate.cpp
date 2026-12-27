@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 bool sub_00000001405581D0(D2AssertSite*, const char*, ...);   // 0x00000001405581D0
 #define D2_ASSERT_MESSAGE(expr, message) \
@@ -15,9 +17,8 @@ struct Object_140A81EF0
     char _unk0x00[0x20];
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014090B9F0(void*, void*);   // 0x000000014090B9F0
+// iblis: differs the types here are placeholders, and the code is the same
 int DungeonTestRoomGame(ROOM*, int, int);   // 0x000000014090DEA0
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150

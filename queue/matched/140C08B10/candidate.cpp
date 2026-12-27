@@ -1,6 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Assert.h"
+#include "Fog/NarrowCast.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -47,7 +48,6 @@ struct Object_140C08B10_5
     long long _unk0x00[2048];
 };
 
-int sub_0000000140382210(void*);   // 0x0000000140382210
 D2ItemsTable const* DATATBLS_GetItemsTable(unsigned char);   // 0x000000014095DFF0
 void* data(void*);   // 0x00000001409994E0
 int sub_0000000140A20210(void*, int);   // 0x0000000140A20210
@@ -82,7 +82,7 @@ int sub_0000000140C08B10(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4, i
         {
             continue;
         }
-        sub_0000000140C0C860((Object_140C0C860*)(&tLocal9), pLocal8, sub_0000000140382210((void*)(nLocal7 + (long long)pLocal3)), &nLocal5);
+        sub_0000000140C0C860((Object_140C0C860*)(&tLocal9), pLocal8, sub_0000000140382210((unsigned long long)((void*)(nLocal7 + (long long)pLocal3))), &nLocal5);
     }
     Object_140C08B10* ptChooseNode = (Object_140C08B10*)sub_0000000140C0C910(&tLocal9, sub_0000000140A20210(pArg2, nLocal5), nLocal5);
 #line 264 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp"

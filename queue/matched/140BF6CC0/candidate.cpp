@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 enum class Byte : unsigned char {};
 struct D2SkillsTxt;
@@ -22,8 +25,6 @@ struct D2SkillsTxt
     unsigned char n284;                     // 0x284
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 
 // 0x0000000140BF6CC0
 void sub_0000000140BF6CC0(UNIT* pArg1, Object_140BF6CC0* pArg2, int nArg3, int nArg4)

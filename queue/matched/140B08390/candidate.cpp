@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct Object_140B08390;
@@ -18,9 +20,8 @@ struct Object_140B08390
     unsigned char n8D;                      // 0x8D
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-bool sub_00000001409E8A50(void*);   // 0x00000001409E8A50
+bool PATH_GetDirection(void*);   // 0x00000001409E8A50
+// iblis: differs the types here are placeholders, and the code is the same
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 float sub_0000000141973960(int);   // 0x0000000141973960
 float sub_00000001419739A0(int);   // 0x00000001419739A0
@@ -36,7 +37,7 @@ void sub_0000000140B08390(Object_140B08390_1* pArg1, Object_140B08390* ptPath)
     pArg1->n02 = UnitGetGameY(ptPath->hTarget);
     if (ptPath->n8D)
     {
-        int nLocal1 = sub_00000001409E8A50(sub_00000001409F41F0(ptPath->hTarget));
+        int nLocal1 = PATH_GetDirection(sub_00000001409F41F0(ptPath->hTarget));
         nLocal1 <<= 3;
         nLocal1 += ptPath->n8D << 8;
         nLocal1 &= 511;

@@ -1,6 +1,7 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 enum
 {
@@ -45,7 +46,6 @@ int sub_00000001409E9480(D2DynamicPathStrc*, int);   // 0x00000001409E9480
 void PATH_SetNewDistance(void*, unsigned char);   // 0x00000001409E9710
 void sub_00000001409EA170(void*, int);   // 0x00000001409EA170
 void PATH_AddCollisionFootprintForUnit(void*);   // 0x00000001409EA330
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void sub_00000001409F58D0(void*, int);   // 0x00000001409F58D0
@@ -64,7 +64,6 @@ void* sub_0000000140C1B820(void*, int);   // 0x0000000140C1B820
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140C1BB60(void*, void*, int);   // 0x0000000140C1BB60
 // iblis: differs the types here are placeholders, and the code is the same
-D2AiParamStrc* MONSTER_GetAiParam(UNIT*);   // 0x0000000140C1DED0
 void sub_0000000140C9A960(UNIT*);   // 0x0000000140C9A960
 void sub_0000000140C9BBE0(D2GameStrc*, UNIT*);   // 0x0000000140C9BBE0
 void sub_0000000140C9BC30(void*, void*);   // 0x0000000140C9BC30

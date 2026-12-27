@@ -1,6 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 
+#include "D2Common/CmnAccess.h"
+
 struct D2DamageStrc;
 struct D2GameStrc;
 struct Object_140BC19B0;
@@ -75,23 +77,17 @@ struct DamageCallbackStorage
     ~DamageCallbackStorage();   // 0x0000000140BC1940
     void* _unk0x00[1];
 };
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 typedef void(*Fn_gpfnMissileHit)(void*,void*,int);
 extern Fn_gpfnMissileHit gpfnMissileHit[];   // 0x00000001499C8270
 typedef void(*Fn_g_00000001499C84B0)(void*,void*,void*,void*);
 extern Fn_g_00000001499C84B0 g_00000001499C84B0[];   // 0x00000001499C84B0
 extern int gnMissileHitFuncs;   // 0x00000001499C8644
 extern int g_00000001499C8648;   // 0x00000001499C8648
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_0000000140912590(UNIT*, int, unsigned short);   // 0x0000000140912590
 int sub_00000001409A1EA0(void*, int, int, int, int);   // 0x00000001409A1EA0
-// iblis: differs the caller passes 4 bytes
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int GetCachedSizeX(UNIT*);   // 0x00000001409F6FB0
@@ -126,7 +122,7 @@ int MISSMODE_SrvDmgHitHandler(D2GameStrc* pArg1, void* pArg2, void* pArg3, int n
 {
     int nLocal4 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x1F31);
     unsigned char nLocal5 = pArg1->gameVersion;
-    Object_140C2FB30_1* pLocal6 = (Object_140C2FB30_1*)sub_00000001403A81B0(nLocal5, nLocal4);
+    Object_140C2FB30_1* pLocal6 = (Object_140C2FB30_1*)((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal5, nLocal4));
     void* pLocal7 = SUNIT_GetOwner(pArg1, pArg2);
     int nLocal8 = 2;
     int nLocal9 = 3;
@@ -228,7 +224,7 @@ int MISSMODE_SrvDmgHitHandler(D2GameStrc* pArg1, void* pArg2, void* pArg3, int n
     {
         Object_140C2FB30_8 tLocal26;
         sub_0000000140C026E0((Object_140C026E0*)(&tLocal26));
-        MISSMODE_FillDamageParams((D2GameStrc*)pArg1, (UNIT*)pLocal7, (UNIT*)pArg2, (UNIT*)pArg3, (D2DamageStrc*)(&tLocal26));
+        MISSMODE_FillDamageParams(pArg1, (UNIT*)pLocal7, (UNIT*)pArg2, (UNIT*)pArg3, (D2DamageStrc*)(&tLocal26));
         if (pLocal6->n30 > 0 && pLocal6->n30 < g_00000001499C8648)
         {
             ((void (*)(void*, void*, void*, void*))((void*)((long long*)g_00000001499C84B0)[(long long)pLocal6->n30]))(pArg1, pArg2, pArg3, &tLocal26);

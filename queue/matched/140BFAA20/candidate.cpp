@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Hits the unit's target with the skill's own damage at half the weapon's.
+#include "D2Common/CmnAccess.h"
+
 struct D2DamageStrc;
 struct UNIT;
 struct D2GameStrc
@@ -63,7 +66,6 @@ struct D2DamageStrc
 
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
 // iblis: differs the types here are placeholders, and the code is the same
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, D2DamageStrc*, unsigned char);   // 0x0000000140C1E5D0
 // iblis: differs the types here are placeholders, and the code is the same
 

@@ -1,4 +1,6 @@
 // Ends a freeze: the state goes, and a monster thinks again after its usual delay.
+#include "D2Common/CmnAccess.h"
+
 struct Local;
 struct UNIT;
 // iblis: std:c++17
@@ -21,7 +23,7 @@ struct GameCreateInfo
 struct D2GameStrc
 {
     char _unk0x000[0x170];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                        // 0x170
 };
 struct D2MonStatsTxt
 {
@@ -36,8 +38,6 @@ void SKILLS_GetPassiveState(UNIT*, int, int);   // 0x00000001409D1BD0
 void SUNIT_SetCombatMode(D2GameStrc*, UNIT*, int);   // 0x0000000140C9B2D0
 // iblis: differs the records it takes are written out in this unit
 D2GameStrc* SUNIT_GetGameFromUnit(UNIT*);   // 0x0000000140C9CF50
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-void* sub_0000000140C1DDE0(UNIT*);   // 0x0000000140C1DDE0
 GameCreateInfo sub_0000000140C99B60(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140C99B60
 // iblis: differs the assert names this record gameCreateInfo; its type is written out in this unit
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
@@ -68,7 +68,7 @@ void SUNITDMG_RemoveFreezeState(unsigned char nVersion, UNIT* hUnit, int nState,
                 if (nDelay <= 0)
                     nDelay = 15;
                 EVENT_DeleteEvent(ptGame, hUnit, 2, 0);
-                EVENT_SetEvent(ptGame, hUnit, 2, ptGame->dwGameFrame + nDelay, 0, 0, 0);
+                EVENT_SetEvent(ptGame, hUnit, 2, ptGame->nFrame + nDelay, 0, 0, 0);
             }
         }
     }

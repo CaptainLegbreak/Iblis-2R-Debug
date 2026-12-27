@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 enum class Byte : unsigned char {};
 struct D2SeedStrc;
@@ -42,12 +45,13 @@ struct Object_140C9ED20
 };
 
 void MSG_SendDwords3(unsigned char, int, int, int);   // 0x0000000140481F60
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 void* sub_000000014054CAE0();   // 0x000000014054CAE0
 int sub_0000000140571070(int);   // 0x0000000140571070
 void DUNGEON_AllocDrlgDelete(ROOM*, int, int);   // 0x000000014090CBB0
 void* sub_000000014098BBE0(void*, void*);   // 0x000000014098BBE0
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the pointer types here are ours, and the code is the same
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the pointer types here are ours, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
@@ -64,10 +68,11 @@ void* GAME_CreateItemEx(void*, void*, int);   // 0x0000000140C05F20
 // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 void ITEMS_RemoveFromAllPlayers(void*, void*);   // 0x0000000140C08680
 // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
-bool sub_0000000140C65B40(UNIT*, int, unsigned char, int, unsigned char, unsigned char);   // 0x0000000140C65B40
+bool ITEMMODE_PickUpItem(UNIT*, int, unsigned char, int, unsigned char, unsigned char);   // 0x0000000140C65B40
 // iblis: differs the result is used here
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the pointer types here are ours, and the code is the same
 
 // 0x0000000140BC20D0
 bool sub_0000000140BC20D0(Object_140BC20D0* pArg1)
@@ -96,7 +101,7 @@ bool sub_0000000140BC20D0(Object_140BC20D0* pArg1)
             int nLocal10 = SharedInventoryGetProxyUnitId((int*)pLocal9);
             Object_140C9ED20* pLocal11 = pArg1->pE8;
             UNIT* pLocal12 = (UNIT*)SUNIT_GetServerUnit(pLocal11, 0, nLocal10);
-            unsigned char nLocal13 = StatsGetState(pLocal12, 209) ? true : false;
+            unsigned char nLocal13 = StatsGetState_1409D1C80(pLocal12, 209) ? true : false;
             if (nLocal13)
                 break;
             int nLocal14 = sub_00000001409F8DC0(pLocal12, pArg1->nF4, Byte(pArg1->pE8->n106) != Byte(1) ? 1 : 0);
@@ -106,7 +111,7 @@ bool sub_0000000140BC20D0(Object_140BC20D0* pArg1)
             int nLocal18;
             int nLocal19;
             int nLocal20;
-            if (INVENTORY_GetFreePosition(pLocal16, pLocal6, nLocal14, &nLocal18, &nLocal19, nLocal15) && (nLocal20 = UnitGetIdEx(pLocal6, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0x1884), (pLocal17 = pArg1->p08, sub_0000000140C65B40(pLocal17, nLocal20, 0, 100, 1, 0))))
+            if (INVENTORY_GetFreePosition(pLocal16, pLocal6, nLocal14, &nLocal18, &nLocal19, nLocal15) && (nLocal20 = UnitGetIdEx(pLocal6, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0x1884), (pLocal17 = pArg1->p08, ITEMMODE_PickUpItem(pLocal17, nLocal20, 0, 100, 1, 0))))
             {
                 int nLocal21 = nLocal18 | nLocal19 << 16;
                 int nLocal22 = UnitGetIdEx(pLocal12, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0x1887);

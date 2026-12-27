@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct Object_140ADBD30;
@@ -45,18 +47,10 @@ struct D2GameStrc
     unsigned char n1AA90;                   // 0x1AA90
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 int sub_00000001409A1EA0(void*, int, int, int, ...);   // 0x00000001409A1EA0
 // iblis: differs the types here are placeholders, and the code is the same
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 int sub_00000001409F4750(void*);   // 0x00000001409F4750
 int sub_00000001409F47B0(void*);   // 0x00000001409F47B0
@@ -126,7 +120,7 @@ int sub_0000000140BF8DB0(UNIT* pArg1, UNIT* pArg2, D2AreaPlaceStrc* pArg3, int n
             return 0;
         nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp", 129);
         nLocal4 = UnitGetGameVersion((UNIT const*)pArg2);
-        ptMissile = sub_00000001403A81B0(nLocal4, nLocal1);
+        ptMissile = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal4, nLocal1));
 #line 130 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp"
         D2_ASSERT(ptMissile);
         if (!ptMissile || ptMissile->an24[0] & gdwBitMasks[1])
@@ -160,7 +154,7 @@ int sub_0000000140BF8DB0(UNIT* pArg1, UNIT* pArg2, D2AreaPlaceStrc* pArg3, int n
         {
             int nLocal6 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp", 177);
             unsigned char nLocal7 = UnitGetGameVersion((UNIT const*)pArg2);
-            Object_140BF8DB0* pLocal8 = (Object_140BF8DB0*)sub_00000001403A85A0(nLocal7, nLocal6);
+            Object_140BF8DB0* pLocal8 = (Object_140BF8DB0*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal7, nLocal6));
             if (!pLocal8 || pLocal8->an3C[1] & gdwBitMasks[0])
                 return 0;
         }

@@ -1,4 +1,6 @@
 // Carries out a hit: its damage, what it steals, stuns, chills and burns, and whether it kills.
+#include "D2Common/CmnAccess.h"
+
 struct UNIT;
 // iblis: std:c++17
 struct DamageHead
@@ -65,7 +67,7 @@ struct D2GameStrc
     char _unk0x000[0x106];
     unsigned char gameVersion;              // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                        // 0x170
 };
 extern unsigned char g_0000000149E9F2F4;   // 0x0000000149E9F2F4
 extern unsigned char g_0000000149E9F2F5;   // 0x0000000149E9F2F5
@@ -73,13 +75,10 @@ extern unsigned char g_0000000149EA96AD;   // 0x0000000149EA96AD
 extern unsigned char g_0000000149EA96AE;   // 0x0000000149EA96AE
 
 int sub_0000000140C9D890(D2GameStrc*, UNIT*, UNIT*);   // 0x0000000140C9D890
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int sub_000000014041E790(unsigned char, int, int);   // 0x000000014041E790
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 void UNITS_StoreLastAttacker(UNIT*, UNIT*);   // 0x00000001409FBCF0
 // iblis: differs the records it takes are written out in this unit
-void sub_0000000140C20A30(D2GameStrc*, UNIT*, UNIT*, D2DamageStrc*);   // 0x0000000140C20A30
+void SUNITDMG_CalculateTotalDamage(D2GameStrc*, UNIT*, UNIT*, D2DamageStrc*);   // 0x0000000140C20A30
 // iblis: differs the records it takes are written out in this unit
 void sub_0000000140C241D0(D2GameStrc*, int, UNIT*, UNIT*, D2DamageStrc*);   // 0x0000000140C241D0
 // iblis: differs the records it takes are written out in this unit
@@ -128,13 +127,13 @@ void SUNITDMG_ExecuteEvents(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, 
     int nAttackerType = UnitGetType(hAttacker);
     int nTargetType = UnitGetType(hTarget);
 #line 2058 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp"
-    if (nTargetType == 1 && !sub_000000014041E790(ptGame->gameVersion, UnitGetClassEx(hTarget, __FILE__, __LINE__), 15))
+    if (nTargetType == 1 && !MonsterClassTestFlag(ptGame->gameVersion, UnitGetClassEx(hTarget, __FILE__, __LINE__), 15))
         return;
     if (UnitIsDead(hTarget))
         return;
     UNITS_StoreLastAttacker(hTarget, hAttacker);
     if (bMissile)
-        sub_0000000140C20A30(ptGame, hAttacker, hTarget, ptDamage);
+        SUNITDMG_CalculateTotalDamage(ptGame, hAttacker, hTarget, ptDamage);
     if (!(ptDamage->tHead.wResultFlags & 32) && ptDamage->tHead.wResultFlags & 1)
     {
         if (bMissile)
@@ -181,7 +180,7 @@ void SUNITDMG_ExecuteEvents(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, 
             if (StatsGetCurrentStat(hTarget, 74, 0))
             {
                 EVENT_DeleteEvent(ptGame, hTarget, 3, 0);
-                EVENT_SetEvent(ptGame, hTarget, 3, ptGame->dwGameFrame + 1, 0, 0, 0);
+                EVENT_SetEvent(ptGame, hTarget, 3, ptGame->nFrame + 1, 0, 0, 0);
             }
             sub_0000000140E47BD0(hTarget);
         }

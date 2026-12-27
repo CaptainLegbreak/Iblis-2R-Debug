@@ -1,5 +1,7 @@
 // iblis: std:c++17
 
+#include "D2Common/CmnAccess.h"
+
 struct UNIT;
 struct Game
 {
@@ -67,14 +69,12 @@ void sub_00000001408EC2C0(char* szBuf, unsigned long long nSize);   // 0x0000000
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
 unsigned short ItemGetVersion(UNIT* hItem);   // 0x0000000140A4A770
 int UnitGetItemCode(UNIT* hItem);   // 0x0000000140A41D30
-int UnitGetType(UNIT* hUnit);   // 0x00000001409F3CD0
 void* sub_0000000140BC9360(Game* ptGame, UNIT* hPlayer);   // 0x0000000140BC9360
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
 int sub_0000000140A45C20(UNIT* hPlayer, UNIT* hItem, int nDifficulty, void* pQuestFlags, int nVendor, int nTransaction);   // 0x0000000140A45C20
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
 unsigned int ITEMSDataGetFlags(UNIT* hItem);   // 0x0000000140A40370
-// iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
-int UnitGetClassEx(UNIT* hUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
+// iblis: differs the types here are placeholders, and the code is the same
 ItemsTxt* DataTables_GetItemsTxt(unsigned char nDataFlag, int nId);   // 0x000000014095E020
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
 unsigned long long SStrLen(const char* string);   // 0x00000001403B7930
@@ -92,9 +92,7 @@ const wchar_t* StrGetStringById(unsigned short wId);   // 0x0000000140F44550
 void sub_00000001403BE0F0(wchar_t* wszDst, const wchar_t* wszSrc);   // 0x00000001403BE0F0
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
 void sub_00000001403BE0C0(char* szDst, const wchar_t* wszSrc);   // 0x00000001403BE0C0
-// iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
-int UnitGetGameY(UNIT* hUnit);   // 0x0000000140391DF0
-int UnitGetGameX(UNIT* hUnit);   // 0x0000000140391D20
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char ItemGetInvPage(UNIT* hItem);   // 0x0000000140A43D20
 unsigned char ItemGetBodyLoc(UNIT* hItem);   // 0x0000000140A3F330
 unsigned char ItemGetGUID(UNIT* hItem, Guid* ptGuid);   // 0x0000000140A40AB0
@@ -121,22 +119,14 @@ unsigned short ItemGetRareSuffix(UNIT* hItem);   // 0x0000000140A3FFE0
 unsigned short ItemGetRarePrefix(UNIT* hItem);   // 0x0000000140A3FE50
 unsigned short ItemGetMagicPrefix(UNIT* hItem, int nIndex);   // 0x0000000140A3FB10
 unsigned short ItemGetMagicSuffix(UNIT* hItem, int nIndex);   // 0x0000000140A3FCB0
-UniqueItemsTxt* sub_000000014040F100(unsigned char nDataFlag, int nId);   // 0x000000014040F100
-// iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
-SetItemsTxt* sub_000000014040F000(unsigned char nDataFlag, int nId);   // 0x000000014040F000
-// iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
 RunesTxt* ITEMS_GetRunesTxtRecordFromItem(UNIT* hItem);   // 0x0000000140A485B0
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
 int ITEMS_CheckIfFlagIsSet(unsigned int dwFlags, int dwMask);   // 0x0000000140A42830
-// iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
-ItemStatCostTxt* DataTablesGetItemStatCost(unsigned char nDataFlag, int nStat);   // 0x0000000140506D80
-// iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
+// iblis: differs the types here are placeholders, and the code is the same
 int STATLIST_GetUnitBaseStat(UNIT* hUnit, int nStat, unsigned short nLayer);   // 0x0000000140912920
 int ITEMS_CheckIfStackable(UNIT* hItem);   // 0x0000000140A45060
 StatList* sub_0000000140912DF0(UNIT* hUnit, int nState, int nFlag);   // 0x0000000140912DF0
-// iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
-int sub_0000000140382210(unsigned long long n);   // 0x0000000140382210
-// iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
+// iblis: differs the types here are placeholders, and the code is the same
 int ITEMSDataTestFlagsDebug(UNIT* hItem, int dwMask, int nLine, const char* szFile);   // 0x0000000140A40170
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
 StatList* StatsGetListWithStateOrFlag(UNIT* hUnit, int nState, int nFlag);   // 0x0000000140912D10
@@ -338,7 +328,7 @@ char* sub_0000000140BCBCC0(Game* ptGame, UNIT* hItem, UNIT* hPlayer, char* szBuf
                 }
                 else
                 {
-                    UniqueItemsTxt* ptUnique = sub_000000014040F100(ptGame->nDataFlag, ItemGetFileIndex(hItem));
+                    UniqueItemsTxt* ptUnique = ((UniqueItemsTxt*)sub_000000014040F100(ptGame->nDataFlag, ItemGetFileIndex(hItem)));
                     if (!ptUnique)
                     {
                         sub_00000001403BE0F0(wszName, StrGetStringById(ptItemsTxt->wNameStr));
@@ -360,7 +350,7 @@ char* sub_0000000140BCBCC0(Game* ptGame, UNIT* hItem, UNIT* hPlayer, char* szBuf
             }
         case 5:
             {
-                SetItemsTxt* ptSet = sub_000000014040F000(ptGame->nDataFlag, ItemGetFileIndex(hItem));
+                SetItemsTxt* ptSet = ((SetItemsTxt*)sub_000000014040F000(ptGame->nDataFlag, ItemGetFileIndex(hItem)));
                 if (nFileIndex < 0)
                 {
                     nFileIndex = 0xFFF;
@@ -441,16 +431,16 @@ char* sub_0000000140BCBCC0(Game* ptGame, UNIT* hItem, UNIT* hPlayer, char* szBuf
         ItemStatCostTxt* ptStat;
         if (ITEMSIsA(hItem, 50))
         {
-            ptStat = DataTablesGetItemStatCost(ptGame->nDataFlag, 31);
+            ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, 31));
             int nArmorClass = STATLIST_GetUnitBaseStat(hItem, 31, 0) + ptStat->n18[0];
-            ptStat = DataTablesGetItemStatCost(ptGame->nDataFlag, 73);
+            ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, 73));
             int nMax = STATLIST_GetUnitBaseStat(hItem, 0x49, 0) + ptStat->n18[0];
             int nMaxDurability = nMax + ptStat->n18[0];
             nLen = SStrLen(szBuf);
             SStrPrintf(szBuf + nLen, nSize - nLen, "    STATS_ARMORCLASS    = %d    STATS_MAXDURABILITY = %d", nArmorClass, nMaxDurability);
             if (nMax != 0)
             {
-                ptStat = DataTablesGetItemStatCost(ptGame->nDataFlag, 72);
+                ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, 72));
                 int nDurability = StatsGetCurrentStat(hItem, 0x48, 0) + ptStat->n18[0];
                 nLen = SStrLen(szBuf);
                 SStrPrintf(szBuf + nLen, nSize - nLen, "    STATS_DURABILITY    = %d", nDurability);
@@ -458,14 +448,14 @@ char* sub_0000000140BCBCC0(Game* ptGame, UNIT* hItem, UNIT* hPlayer, char* szBuf
         }
         else if (ITEMSIsA(hItem, 45))
         {
-            ptStat = DataTablesGetItemStatCost(ptGame->nDataFlag, 73);
+            ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, 73));
             int nMax = STATLIST_GetUnitBaseStat(hItem, 0x49, 0) + ptStat->n18[0];
             int nMaxDurability = nMax + ptStat->n18[0];
             nLen = SStrLen(szBuf);
             SStrPrintf(szBuf + nLen, nSize - nLen, "    STATS_MAXDURABILITY = %d", nMaxDurability);
             if (nMax != 0)
             {
-                ptStat = DataTablesGetItemStatCost(ptGame->nDataFlag, 72);
+                ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, 72));
                 int nDurability = StatsGetCurrentStat(hItem, 0x48, 0) + ptStat->n18[0];
                 nLen = SStrLen(szBuf);
                 SStrPrintf(szBuf + nLen, nSize - nLen, "    STATS_DURABILITY    = %d", nDurability);
@@ -483,7 +473,7 @@ char* sub_0000000140BCBCC0(Game* ptGame, UNIT* hItem, UNIT* hPlayer, char* szBuf
         }
         if (ITEMSDataGetFlags(hItem) & 0x800)
         {
-            ptStat = DataTablesGetItemStatCost(ptGame->nDataFlag, 194);
+            ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, 194));
             nLen = SStrLen(szBuf);
             SStrPrintf(szBuf + nLen, nSize - nLen, "    STATS_ITEM_NUMSOCKETS = %d", STATLIST_GetUnitBaseStat(hItem, 194, 0));
         }
@@ -541,7 +531,7 @@ char* sub_0000000140BCBCC0(Game* ptGame, UNIT* hItem, UNIT* hPlayer, char* szBuf
                 {
                     int nStat = (aEntries[j].nKey >> 16) & 0xFFFF;
                     unsigned short wParam = aEntries[j].nKey & 0xFFFF;
-                    ptStat = DataTablesGetItemStatCost(ptGame->nDataFlag, nStat);
+                    ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, nStat));
                     if (!ptStat->nSaveBits[0])
                     {
                         continue;
@@ -569,7 +559,7 @@ char* sub_0000000140BCBCC0(Game* ptGame, UNIT* hItem, UNIT* hPlayer, char* szBuf
                             SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", GetStatEnumName(nStat), nValue, ptStat->n18[0]);
                         }
                         nStat = 18;
-                        ptStat = DataTablesGetItemStatCost(ptGame->nDataFlag, nStat);
+                        ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, nStat));
                         nValue = STATLIST_GetStatValue(ptGame->nDataFlag, pList, nStat, 0);
                         aStats[nStat] = nValue;
                         nLen = SStrLen(szBuf);
@@ -593,7 +583,7 @@ char* sub_0000000140BCBCC0(Game* ptGame, UNIT* hItem, UNIT* hPlayer, char* szBuf
                             SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", GetStatEnumName(nStat), nValue, ptStat->n18[0]);
                         }
                         nStat = 49;
-                        ptStat = DataTablesGetItemStatCost(ptGame->nDataFlag, nStat);
+                        ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, nStat));
                         nValue = STATLIST_GetStatValue(ptGame->nDataFlag, pList, nStat, 0);
                         aStats[nStat] = nValue;
                         nLen = SStrLen(szBuf);
@@ -617,7 +607,7 @@ char* sub_0000000140BCBCC0(Game* ptGame, UNIT* hItem, UNIT* hPlayer, char* szBuf
                             SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", GetStatEnumName(nStat), nValue, ptStat->n18[0]);
                         }
                         nStat = 51;
-                        ptStat = DataTablesGetItemStatCost(ptGame->nDataFlag, nStat);
+                        ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, nStat));
                         nValue = STATLIST_GetStatValue(ptGame->nDataFlag, pList, nStat, 0);
                         aStats[nStat] = nValue;
                         nLen = SStrLen(szBuf);
@@ -641,7 +631,7 @@ char* sub_0000000140BCBCC0(Game* ptGame, UNIT* hItem, UNIT* hPlayer, char* szBuf
                             SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", GetStatEnumName(nStat), nValue, ptStat->n18[0]);
                         }
                         nStat = 53;
-                        ptStat = DataTablesGetItemStatCost(ptGame->nDataFlag, nStat);
+                        ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, nStat));
                         nValue = STATLIST_GetStatValue(ptGame->nDataFlag, pList, nStat, 0);
                         aStats[nStat] = nValue;
                         nLen = SStrLen(szBuf);
@@ -665,7 +655,7 @@ char* sub_0000000140BCBCC0(Game* ptGame, UNIT* hItem, UNIT* hPlayer, char* szBuf
                             SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", GetStatEnumName(nStat), nValue, ptStat->n18[0]);
                         }
                         nStat = 55;
-                        ptStat = DataTablesGetItemStatCost(ptGame->nDataFlag, nStat);
+                        ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, nStat));
                         nValue = STATLIST_GetStatValue(ptGame->nDataFlag, pList, nStat, 0);
                         aStats[nStat] = nValue;
                         nLen = SStrLen(szBuf);
@@ -678,7 +668,7 @@ char* sub_0000000140BCBCC0(Game* ptGame, UNIT* hItem, UNIT* hPlayer, char* szBuf
                             SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", GetStatEnumName(nStat), nValue, ptStat->n18[0]);
                         }
                         nStat = 56;
-                        ptStat = DataTablesGetItemStatCost(ptGame->nDataFlag, nStat);
+                        ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, nStat));
                         nValue = STATLIST_GetStatValue(ptGame->nDataFlag, pList, nStat, 0);
                         aStats[nStat] = nValue;
                         nLen = SStrLen(szBuf);
@@ -702,7 +692,7 @@ char* sub_0000000140BCBCC0(Game* ptGame, UNIT* hItem, UNIT* hPlayer, char* szBuf
                             SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", GetStatEnumName(nStat), nValue, ptStat->n18[0]);
                         }
                         nStat = 58;
-                        ptStat = DataTablesGetItemStatCost(ptGame->nDataFlag, nStat);
+                        ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, nStat));
                         nValue = STATLIST_GetStatValue(ptGame->nDataFlag, pList, nStat, 0);
                         aStats[nStat] = nValue;
                         nLen = SStrLen(szBuf);
@@ -715,7 +705,7 @@ char* sub_0000000140BCBCC0(Game* ptGame, UNIT* hItem, UNIT* hPlayer, char* szBuf
                             SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", GetStatEnumName(nStat), nValue, ptStat->n18[0]);
                         }
                         nStat = 59;
-                        ptStat = DataTablesGetItemStatCost(ptGame->nDataFlag, nStat);
+                        ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, nStat));
                         nValue = STATLIST_GetStatValue(ptGame->nDataFlag, pList, nStat, 0);
                         aStats[nStat] = nValue;
                         nLen = SStrLen(szBuf);

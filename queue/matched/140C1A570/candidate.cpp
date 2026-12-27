@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 enum class Byte : unsigned char {};
 struct D2GameStrc;
@@ -23,10 +25,7 @@ struct D2GameStrc
     unsigned char gameVersion;          // 0x106
 };
 
-int DataTablesGetMonsterCount(unsigned char);   // 0x00000001403A8560
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 int StatsGetAlignment(UNIT*);   // 0x00000001409136A0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* sub_0000000140BC1400(void*);   // 0x0000000140BC1400
 // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 void sub_0000000140BC1940(void*);   // 0x0000000140BC1940
@@ -54,24 +53,24 @@ void sub_0000000140C1A570(D2GameStrc* pArg1, UNIT* hUnit)
     sub_0000000140BC1400(&tLocal1);
     sub_0000000140E76220(pArg1, 13, hUnit, nullptr, nullptr, &tLocal1);
     sub_0000000140BC1940(&tLocal1);
-    int nLocal2 = UnitGetClassEx((UNIT*)hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp", 0x4B7);
+    int nLocal2 = UnitGetClassEx(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp", 0x4B7);
     unsigned char nLocal3 = pArg1->gameVersion;
-    Object_140C1A570_1* pLocal4 = (Object_140C1A570_1*)sub_00000001403A85A0(nLocal3, nLocal2);
+    Object_140C1A570_1* pLocal4 = (Object_140C1A570_1*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal3, nLocal2));
     if (!pLocal4)
         return;
     UNIT* pLocal5;
     switch (Byte(pLocal4->n1F8))
     {
     case Byte(1):
-        if (StatsGetAlignment((UNIT*)hUnit) != 2 && pLocal4->an5A[0] >= 0 && pLocal4->an5A[0] <= DataTablesGetMonsterCount(pArg1->gameVersion))
+        if (StatsGetAlignment(hUnit) != 2 && pLocal4->an5A[0] >= 0 && pLocal4->an5A[0] <= DataTablesGetMonsterCount(pArg1->gameVersion))
         {
             short nLocal6 = pLocal4->an5A[0];
             sub_0000000140E03F50(pArg1, hUnit, nLocal6, 1);
-            sub_0000000140E03D20(pArg1, (UNIT*)hUnit, 0);
+            sub_0000000140E03D20(pArg1, hUnit, 0);
         }
         break;
     case Byte(2):
-        pLocal5 = SUNIT_GetOwner(pArg1, (UNIT*)hUnit);
+        pLocal5 = SUNIT_GetOwner(pArg1, hUnit);
         if (pLocal5)
             sub_0000000140C1F650(pArg1, pLocal5, nullptr, 1);
     }

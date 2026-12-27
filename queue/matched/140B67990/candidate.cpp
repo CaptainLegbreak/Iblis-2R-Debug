@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct Object_140B67030;
 struct Object_140B67030_1;
@@ -32,7 +35,6 @@ struct Object_140B67990_2
     unsigned char n00;                  // 0x00
 };
 
-void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
 void sub_0000000140B67030(Object_140B67030_1*, Object_140B67030*, int, int);   // 0x0000000140B67030
 
 // 0x0000000140B67990
@@ -40,7 +42,7 @@ int sub_0000000140B67990(unsigned char nArg1, Object_140B67990* pArg2)
 {
     if (pArg2->a144[pArg2->n1F8] == -1)
     {
-        int nLocal1 = (int)(long long)sub_0000000140490FC0(&pArg2->n00, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp", 0x408);
+        int nLocal1 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg2->n00), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp"), 0x408));
         pArg2->a144[pArg2->n1F8] = nLocal1;
         pArg2->a108[pArg2->n1F8] = pArg2->a144[pArg2->n1F8];
     }

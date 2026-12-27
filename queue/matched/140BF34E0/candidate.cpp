@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct MissileParams;
@@ -27,12 +30,10 @@ struct Object_14057F5D0
 extern int g_0000000145D18B70[];   // 0x0000000145D18B70
 extern int g_0000000145D18CB0[];   // 0x0000000145D18CB0
 void* sub_00000001403361E0(void*, void*);   // 0x00000001403361E0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 bool sub_000000014070BF50(int);   // 0x000000014070BF50
 int sub_0000000140BEE990(int);   // 0x0000000140BEE990
-UNIT* sub_0000000140DDB8E0(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
+UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 
 // 0x0000000140BF34E0
 void sub_0000000140BF34E0(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8, int nArg9)
@@ -61,6 +62,6 @@ void sub_0000000140BF34E0(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3, int nArg4
     {
         tLocal1.n2C = g_0000000145D18B70[nLocal3];
         tLocal1.n30 = g_0000000145D18CB0[nLocal3];
-        sub_0000000140DDB8E0(pArg1, (MissileParams*)(&tLocal1));
+        MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal1));
     }
 }

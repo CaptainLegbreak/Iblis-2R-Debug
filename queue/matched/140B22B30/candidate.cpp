@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // An assert whose text uses names this unit does not have: the text is given beside the condition.
 #define D2_ASSERT_TEXT(expr, text) \
@@ -16,7 +18,6 @@ struct Object_140B22B30
     int n0C;                                // 0x0C
 };
 
-void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
 // iblis: differs its verified types are not declared in this unit
 void* sItemModsGetStatList(void*, void*, int, int);   // 0x0000000140B1D160
@@ -29,7 +30,7 @@ int sub_0000000140B22B30(unsigned char nArg1, int nArg2, void* pArg3, void* pArg
     D2_ASSERT(ptProperty);
     if (!ptProperty)
         return 0;
-    void* pLocal1 = DataTablesGetItemStatCost(nArg1, nArg7);
+    void* pLocal1 = ((void*)DataTablesGetItemStatCost(nArg1, nArg7));
     if (!pLocal1)
         return 0;
     int nPeriod = ptProperty->n04;

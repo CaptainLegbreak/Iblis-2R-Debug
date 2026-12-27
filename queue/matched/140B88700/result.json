@@ -4,6 +4,8 @@
  "target": "sub_0000000140B88700",
  "problems": [],
  "functions_verified": [
+  "0x00000001403A9280",
+  "0x0000000140491090",
   "0x0000000140B88700",
   "0x0000000140B8A6E0",
   "0x0000000140B8A760"
@@ -33,6 +35,21 @@
     "0x0000000140B8A760"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2d-q7x4",
+   "verified": "2026-12-27 11:37:01",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x00000001403A9280",
+    "0x0000000140491090",
+    "0x0000000140B88700",
+    "0x0000000140B8A6E0",
+    "0x0000000140B8A760"
+   ],
+   "replaced": "previous2.cpp"
   }
  ]
 }

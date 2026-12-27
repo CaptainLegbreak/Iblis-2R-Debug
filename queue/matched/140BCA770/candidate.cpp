@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct ROOM;
 struct Object_140BCA770;
@@ -15,8 +18,6 @@ struct Object_140BCA770
     unsigned char n2C8;                     // 0x2C8
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014090DF90(ROOM*);   // 0x000000014090DF90
 // iblis: differs the types here are placeholders, and the code is the same
 
@@ -33,18 +34,18 @@ int sub_0000000140BCA770(Object_140BCA770* pArg1, ROOM* pArg2)
         if (nLocal5 != 0)
         {
             int nLocal6 = pArg1->n04;
-            nLocal4 = sub_0000000140491090(sub_000000014090DF90(pArg2), 100);
+            nLocal4 = sub_0000000140491090((D2SeedStrc*)(sub_000000014090DF90(pArg2)), 100);
             if (nLocal4 < nLocal6 * 100 / nLocal5)
                 return 0;
         }
     }
     if (nLocal3 < nLocal2)
     {
-        nLocal4 = sub_0000000140491090(sub_000000014090DF90(pArg2), 100);
+        nLocal4 = sub_0000000140491090((D2SeedStrc*)(sub_000000014090DF90(pArg2)), 100);
         if (nLocal4 <= 5)
             return 0;
     }
-    nLocal4 = sub_0000000140491090(sub_000000014090DF90(pArg2), 100);
+    nLocal4 = sub_0000000140491090((D2SeedStrc*)(sub_000000014090DF90(pArg2)), 100);
     if (nLocal4 <= 35)
         return 1;
     return 2;

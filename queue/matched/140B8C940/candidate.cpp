@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
 #include "D2R/Drlg.h"
+#include "D2Common/CmnRand.h"
 
 struct VerifySite { const char* szFile; int nLine; const char* szMessage; const char* szTitle; const char* szExpression; unsigned char nKind; };
 // A check whose report gets a message and the variables it speaks of.
@@ -29,7 +31,6 @@ struct Object_140B8C940_1
     int nB4;                            // 0xB4
 };
 
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 bool sub_0000000140743210(D2AssertSite*, const char*);   // 0x0000000140743210
 // iblis: differs the variables are handed on by their address
 int DRLGOUTSIEGE_PlacePrisonAtCell(unsigned char, void*, int, int);   // 0x0000000140B8C8B0

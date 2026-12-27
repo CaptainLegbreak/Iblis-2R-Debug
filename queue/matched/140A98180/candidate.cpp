@@ -1,6 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Assert.h"
+#include "Fog/NarrowCast.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -66,7 +67,6 @@ struct Vector_140ABC4C0
     Element_140ABC4C0& operator[](unsigned long long);   // 0x0000000140ABC4C0
     void* _unk0x00[1];
 };
-int sub_0000000140382210(void*);   // 0x0000000140382210
 D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x0000000140924590
 unsigned short sub_0000000140924FB0(void*);   // 0x0000000140924FB0
 void sub_0000000140947CD0(void*);   // 0x0000000140947CD0
@@ -189,7 +189,7 @@ void DATATBLS_LoadHirelingTxt(unsigned char nArg1)
             int nLocal7 = ((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->n520))->operator[](nLocal5))->n04;
             if (((int*)(&pLocal1->a538[nLocal6]))[nLocal7] < 0)
             {
-                ((int*)(&pLocal1->a538[nLocal6]))[nLocal7] = sub_0000000140382210((void*)nLocal5);
+                ((int*)(&pLocal1->a538[nLocal6]))[nLocal7] = sub_0000000140382210((unsigned long long)((void*)nLocal5));
             }
         }
     }

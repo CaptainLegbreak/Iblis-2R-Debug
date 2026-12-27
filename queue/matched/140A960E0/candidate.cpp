@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "Fog/NarrowCast.h"
 
 struct Element_140ABC8B0;
 struct Object_140A960E0;
@@ -70,9 +73,9 @@ struct Vector_140ABC8B0
 extern int g_0000000149E92A28;   // 0x0000000149E92A28
 extern unsigned short g_0000000149E92A2C;   // 0x0000000149E92A2C
 void* sub_00000001403810B0(void*, void*, void*);   // 0x00000001403810B0
-int sub_0000000140382210(void*);   // 0x0000000140382210
 void* sub_0000000140A94EC0(unsigned char, void*);   // 0x0000000140A94EC0
 void* sub_0000000140A958E0(unsigned char, void*, void*, int, int, int);   // 0x0000000140A958E0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140AADD20(void*, unsigned char, void*, void*);   // 0x0000000140AADD20
 int sub_0000000140AB6760(int);   // 0x0000000140AB6760
 void sub_0000000140ABB4B0(void*);   // 0x0000000140ABB4B0
@@ -186,7 +189,7 @@ void DATATBLS_CompileTreasureClassExTxt(unsigned char nArg1)
                 break;
             }
             int nLocal7 = sub_0000000140AB6760(nLocal6);
-            int nLocal8 = sub_0000000140382210((void*)nLocal3);
+            int nLocal8 = sub_0000000140382210((unsigned long long)((void*)nLocal3));
             unsigned long long nLocal9 = (long long)nLocal6;
             int nLocal10 = ((Object_140A960E0_2*)&((Vector_140ABC8B0*)(&tLocal1))->operator[](nLocal3))->a2C8[nLocal9];
             unsigned long long nLocal11 = (long long)nLocal6 * 64;

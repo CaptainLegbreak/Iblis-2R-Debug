@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 struct Object_140C27030;
@@ -23,8 +26,6 @@ struct Object_140C27030_2
     unsigned char aF2[1];
 };
 
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-void* sub_0000000140C1DDE0(UNIT*);   // 0x0000000140C1DDE0
 void* sub_0000000140C99B60(void*, void*, void*);   // 0x0000000140C99B60
 // iblis: differs structs passed by value are written the way the compiler passes them
 

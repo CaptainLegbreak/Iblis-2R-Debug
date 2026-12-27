@@ -1,5 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2CoordStrc;
 struct D2GameStrc;
@@ -70,9 +73,6 @@ struct D2GameStrc
 
 extern bool g_00000001499C1FD0;   // 0x00000001499C1FD0
 extern int g_00000001499C1FD4;   // 0x00000001499C1FD4
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
-void* sub_00000001408B8550(unsigned char, int);   // 0x00000001408B8550
 int sub_000000014095E120(unsigned char, int);   // 0x000000014095E120
 void UNITS_SetFlag(UNIT*, int, int);   // 0x00000001409F3AA0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
@@ -113,7 +113,7 @@ int sub_0000000140BB2640(D2GameStrc* pArg1, UNIT* pArg2, Object_140BB2640* pArg3
         nLocal5 = nLocal2;
     for (int nLocal6 = 0; nLocal6 < nLocal4 && nLocal5 < nLocal2 + 1; ++nLocal5)
     {
-        Object_140BB2640_1* pLocal7 = (Object_140BB2640_1*)sub_00000001408B8550(pArg1->gameVersion, nLocal5);
+        Object_140BB2640_1* pLocal7 = (Object_140BB2640_1*)((void*)sub_00000001408B8550(pArg1->gameVersion, nLocal5));
         for (int nLocal8 = 0; nLocal8 < pLocal7->n0C; ++nLocal8, ++nLocal6)
         {
             if (nLocal6 < nLocal3)
@@ -123,7 +123,7 @@ int sub_0000000140BB2640(D2GameStrc* pArg1, UNIT* pArg2, Object_140BB2640* pArg3
             void* pLocal9;
             UNITS_GetCoords(pArg2, (Object_1409F7650_1*)(&pLocal9));
             D2CoordStrc tLocal10;
-            UNIT* pLocal11 = sub_0000000140C05420(pArg1, UnitGetRoom((UNIT*)pArg2), (D2CoordStrc*)(&pLocal9), &tLocal10, 1);
+            UNIT* pLocal11 = sub_0000000140C05420(pArg1, UnitGetRoom(pArg2), (D2CoordStrc*)(&pLocal9), &tLocal10, 1);
             if (!pLocal11)
                 break;
             Object_140BB2640_2 tLocal12;
@@ -136,8 +136,8 @@ int sub_0000000140BB2640(D2GameStrc* pArg1, UNIT* pArg2, Object_140BB2640* pArg3
             tLocal12.n28 = tLocal10.nX;
             tLocal12.n2C = tLocal10.nY;
             tLocal12.p30 = pLocal11;
-            tLocal12.n58 = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg2), 0x7FFFFFFF);
-            tLocal12.n5C = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg2), 0x7FFFFFFF);
+            tLocal12.n58 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 0x7FFFFFFF);
+            tLocal12.n5C = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 0x7FFFFFFF);
             tLocal12.n38 = 1;
             tLocal12.n40 = 5;
             tLocal12.n18 = g_00000001499C1FD4;

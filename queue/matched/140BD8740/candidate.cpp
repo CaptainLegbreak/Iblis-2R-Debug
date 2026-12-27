@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2R/ItemData.h"
+#include "D2Common/CmnAccess.h"
 
 enum class E8 : unsigned char {};
 struct D2ClientStrc;
@@ -128,17 +130,13 @@ int sub_0000000140340BA0(void*);   // 0x0000000140340BA0
 bool sub_0000000140388CA0(unsigned char);   // 0x0000000140388CA0
 void* sub_00000001403BE0C0(void*, void*);   // 0x00000001403BE0C0
 void* sub_00000001403BE0F0(void*, void*);   // 0x00000001403BE0F0
-void* sub_000000014040F000(unsigned char, int);   // 0x000000014040F000
-void* sub_000000014040F100(unsigned char, int);   // 0x000000014040F100
 void* sub_00000001404D3960(Object_1404D3960*, void*, void*);   // 0x00000001404D3960
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void* sub_0000000140912DF0(UNIT*, int, int);   // 0x0000000140912DF0
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
 D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 int StatsGetState_1409D1C80(void*, int);   // 0x00000001409D1C80
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 ItemData* UnitGetItemData(UNIT*);   // 0x00000001409F4C50
 int sub_0000000140A3F7E0(UNIT*);   // 0x0000000140A3F7E0
@@ -273,7 +271,7 @@ int PLRSAVE_ReadItems(D2GameStrc* pArg1, void* pArg2, Object_140BD8740* pArg3, u
             }
         }
         int nLocal22;
-        void* pLocal21 = sub_0000000140C05090((D2GameStrc*)pArg1, 0, pArg3, nArg5 - sub_0000000140340BA0((void*)((char*)pArg3 - (char*)pLocal1)), 1, (Object_140C05090*)(&tLocal9), &nLocal22, nArg4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0x12F7);
+        void* pLocal21 = sub_0000000140C05090(pArg1, 0, pArg3, nArg5 - sub_0000000140340BA0((void*)((char*)pArg3 - (char*)pLocal1)), 1, (Object_140C05090*)(&tLocal9), &nLocal22, nArg4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0x12F7);
         if (!pLocal21 && nLocal22 <= 0)
         {
             return 14;
@@ -288,7 +286,7 @@ int PLRSAVE_ReadItems(D2GameStrc* pArg1, void* pArg2, Object_140BD8740* pArg3, u
                 {
                     int nLocal24 = sub_0000000140A40920((UNIT*)pLocal21);
                     unsigned char nLocal25 = pArg1->gameVersion;
-                    Object_140BD8740_5* pLocal26 = (Object_140BD8740_5*)sub_000000014040F100(nLocal25, nLocal24);
+                    Object_140BD8740_5* pLocal26 = (Object_140BD8740_5*)((void*)sub_000000014040F100(nLocal25, nLocal24));
                     if (pLocal26 && !sub_0000000140A45150(&pLocal26->n2C))
                     {
                         nLocal20 = 1;
@@ -300,7 +298,7 @@ int PLRSAVE_ReadItems(D2GameStrc* pArg1, void* pArg2, Object_140BD8740* pArg3, u
                     {
                         int nLocal27 = sub_0000000140A40920((UNIT*)pLocal21);
                         unsigned char nLocal28 = pArg1->gameVersion;
-                        Object_140BD8740_6* pLocal29 = (Object_140BD8740_6*)sub_000000014040F000(nLocal28, nLocal27);
+                        Object_140BD8740_6* pLocal29 = (Object_140BD8740_6*)((void*)sub_000000014040F000(nLocal28, nLocal27));
                         if (pLocal29 && !sub_0000000140A45150(&pLocal29->n2C))
                         {
                             nLocal20 = 1;
@@ -346,7 +344,7 @@ int PLRSAVE_ReadItems(D2GameStrc* pArg1, void* pArg2, Object_140BD8740* pArg3, u
             sub_0000000141969520(7, (void*)"[sUnitLoadInventoryFromStreamEx] ITEMSCreateEx", aLocal33);
             if (pLocal21)
             {
-                sub_0000000140C98F80((D2GameStrc*)pArg1, (D2UnitStrc*)pLocal21);
+                sub_0000000140C98F80(pArg1, (D2UnitStrc*)pLocal21);
                 pLocal21 = 0;
             }
             int nLocal34 = tLocal9.n14;
@@ -356,7 +354,7 @@ int PLRSAVE_ReadItems(D2GameStrc* pArg1, void* pArg2, Object_140BD8740* pArg3, u
                 long long nLocal36 = (long long)(nArg5 - sub_0000000140340BA0((void*)((char*)pArg3 - (char*)pLocal1)));
                 unsigned char nLocal37 = pArg1->gameVersion;
                 ITEMS_GetCompactItemDataFromBitstream(nLocal37, pArg3, nLocal36, 1, (Object_140A4B3E0_1*)(&tLocal9), nArg4);
-                pLocal21 = sub_0000000140C05090((D2GameStrc*)pArg1, 0, pArg3, nArg5 - sub_0000000140340BA0((void*)((char*)pArg3 - (char*)pLocal1)), 1, (Object_140C05090*)(&tLocal9), &nLocal22, nArg4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0x136F);
+                pLocal21 = sub_0000000140C05090(pArg1, 0, pArg3, nArg5 - sub_0000000140340BA0((void*)((char*)pArg3 - (char*)pLocal1)), 1, (Object_140C05090*)(&tLocal9), &nLocal22, nArg4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0x136F);
                 if (!pLocal21)
                 {
                     if (nLocal22 <= 0)
@@ -366,7 +364,7 @@ int PLRSAVE_ReadItems(D2GameStrc* pArg1, void* pArg2, Object_140BD8740* pArg3, u
                 }
                 else
                 {
-                    sub_0000000140C98F80((D2GameStrc*)pArg1, (D2UnitStrc*)pLocal21);
+                    sub_0000000140C98F80(pArg1, (D2UnitStrc*)pLocal21);
                     pLocal21 = 0;
                 }
                 pArg3 = (Object_140BD8740*)(&((char*)pArg3)[nLocal22]);
@@ -428,7 +426,7 @@ int PLRSAVE_ReadItems(D2GameStrc* pArg1, void* pArg2, Object_140BD8740* pArg3, u
         {
             if (pLocal21)
             {
-                sub_0000000140C98F80((D2GameStrc*)pArg1, (D2UnitStrc*)pLocal21);
+                sub_0000000140C98F80(pArg1, (D2UnitStrc*)pLocal21);
             }
             pLocal21 = 0;
             pLocal59 = 0;
@@ -439,7 +437,7 @@ int PLRSAVE_ReadItems(D2GameStrc* pArg1, void* pArg2, Object_140BD8740* pArg3, u
             long long nLocal61 = (long long)(nArg5 - sub_0000000140340BA0((void*)((char*)pArg3 - (char*)pLocal1)));
             unsigned char nLocal62 = pArg1->gameVersion;
             ITEMS_GetCompactItemDataFromBitstream(nLocal62, pArg3, nLocal61, 1, (Object_140A4B3E0_1*)(&tLocal9), nArg4);
-            pLocal21 = sub_0000000140C05090((D2GameStrc*)pArg1, 0, pArg3, nArg5 - sub_0000000140340BA0((void*)((char*)pArg3 - (char*)pLocal1)), 1, (Object_140C05090*)(&tLocal9), &nLocal22, nArg4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0x13D3);
+            pLocal21 = sub_0000000140C05090(pArg1, 0, pArg3, nArg5 - sub_0000000140340BA0((void*)((char*)pArg3 - (char*)pLocal1)), 1, (Object_140C05090*)(&tLocal9), &nLocal22, nArg4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0x13D3);
             if (!pLocal21 && nLocal22 <= 0)
             {
                 return 14;
@@ -454,7 +452,7 @@ int PLRSAVE_ReadItems(D2GameStrc* pArg1, void* pArg2, Object_140BD8740* pArg3, u
             {
                 if (pLocal21)
                 {
-                    sub_0000000140C98F80((D2GameStrc*)pArg1, (D2UnitStrc*)pLocal21);
+                    sub_0000000140C98F80(pArg1, (D2UnitStrc*)pLocal21);
                     pLocal21 = 0;
                 }
                 continue;
@@ -544,7 +542,7 @@ int PLRSAVE_ReadItems(D2GameStrc* pArg1, void* pArg2, Object_140BD8740* pArg3, u
         void* pLocal83 = &((Array_140BE0B40*)aLocal3)->operator[](nLocal81);
         if (!ITEMMODE_EquipCursorItem(pArg2, pLocal83, pLocal82, (void*)1, 0))
         {
-            sub_0000000140C98F80((D2GameStrc*)pArg1, (D2UnitStrc*)SUNIT_GetServerUnit((Object_140C9ED20*)pArg1, 4, ((Object_140BD8740_12*)sub_0000000140BE0AE0(aLocal78, (void*)nLocal81))->n00));
+            sub_0000000140C98F80(pArg1, (D2UnitStrc*)SUNIT_GetServerUnit((Object_140C9ED20*)pArg1, 4, ((Object_140BD8740_12*)sub_0000000140BE0AE0(aLocal78, (void*)nLocal81))->n00));
         }
     }
     if (pArg7)

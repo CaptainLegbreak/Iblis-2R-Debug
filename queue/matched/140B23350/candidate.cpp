@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // An assert whose text uses names this unit does not have: the text is given beside the condition.
 #define D2_ASSERT_TEXT(expr, text) \
@@ -10,11 +12,8 @@
 enum class Byte : unsigned char {};
 struct UNIT;
 
-void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
-// iblis: differs its verified types are not declared in this unit
 void StatListAddStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140915220
-// iblis: differs its verified types are not declared in this unit
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sItemModsGetStatList(void*, void*, int, int);   // 0x0000000140B1D160
 // iblis: differs its verified types are not declared in this unit
 
@@ -29,7 +28,7 @@ int sub_0000000140B23350(unsigned char nArg1, int nArg2, void* pArg3, UNIT* pArg
         return 0;
 #line 3293 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
     D2_ASSERT_TEXT(Byte(nArg1) != Byte(0), "ver != GameVersion::Invalid");
-    void* pLocal1 = DataTablesGetItemStatCost(nArg1, 152);
+    void* pLocal1 = ((void*)DataTablesGetItemStatCost(nArg1, 152));
     if (!pLocal1)
         return 0;
     void* hList = sItemModsGetStatList(pArg3, pArg4, nArg10, nArg11);

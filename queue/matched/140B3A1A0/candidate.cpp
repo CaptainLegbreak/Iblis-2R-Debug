@@ -1,7 +1,9 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstdlib>
 #include "D2HaltAssert.h"
 #include "D2R/Drlg.h"
+#include "D2Common/CmnRand.h"
 
 struct Object_1409A70A0;
 struct Object_140B3A1A0;
@@ -31,8 +33,6 @@ struct Object_140B3A1A0
 };
 
 extern void* g_0000000145CF63C0[];   // 0x0000000145CF63C0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409A70A0(unsigned char, int, int, void*, Object_1409A70A0*, DRLG_LEVEL*);   // 0x00000001409A70A0
 // iblis: differs the types here are placeholders, and the code is the same
 
@@ -53,7 +53,7 @@ void* sub_0000000140B3A1A0(unsigned char nArg1, DRLG_LEVEL* pArg2, int nArg3, in
         else if (pLocal1->n00 != 0 && pLocal1->n04 == pLocal5->n04)
             ++nLocal2;
     }
-    nLocal2 = nLocal2 != 0 ? sub_0000000140491090(&pArg2->tSeed, nLocal2) + 1 : 0;
+    nLocal2 = nLocal2 != 0 ? sub_0000000140491090((D2SeedStrc*)(&pArg2->tSeed), nLocal2) + 1 : 0;
     nLocal3 = 0;
     for (; nLocal3 < pArg2->nPositions; ++nLocal3)
     {

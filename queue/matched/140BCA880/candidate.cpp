@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct ROOM;
 struct D2GameStrc;
@@ -44,11 +48,7 @@ struct D2GameStrc
     unsigned char gameVersion;          // 0x106
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern short g_00000001499C32AC;   // 0x00000001499C32AC
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 void* sub_000000014090DF90(ROOM*);   // 0x000000014090DF90
 // iblis: differs the types here are placeholders, and the code is the same
@@ -65,7 +65,7 @@ int sub_0000000140BCA880(D2GameStrc* pArg1, D2MonsterRegionStrc* pArg2, ROOM* pA
         {
             int nLocal3 = sub_0000000140491100(pLocal1, pLocal2->n3D);
             int nLocal4 = pLocal2->anA2[nLocal3];
-            *pArg4 = sub_00000001403A85A0(pArg1->gameVersion, nLocal4);
+            *pArg4 = ((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nLocal4));
             return nLocal4;
         }
         *pArg4 = nullptr;
@@ -86,11 +86,11 @@ int sub_0000000140BCA880(D2GameStrc* pArg1, D2MonsterRegionStrc* pArg2, ROOM* pA
         ++pLocal6;
     }
     short nLocal8 = pLocal6->n00;
-    Object_140BCA880_4* pLocal9 = (Object_140BCA880_4*)sub_00000001403A85A0(pArg1->gameVersion, nLocal8);
-    if (pLocal9 && pLocal9->n54 >= 0 && pLocal9->an3C[2] & gdwBitMasks[7] && sub_0000000140491090(pLocal1, 100) > nArg5)
+    Object_140BCA880_4* pLocal9 = (Object_140BCA880_4*)((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nLocal8));
+    if (pLocal9 && pLocal9->n54 >= 0 && pLocal9->an3C[2] & gdwBitMasks[7] && sub_0000000140491090((D2SeedStrc*)pLocal1, 100) > nArg5)
         nLocal8 = pLocal9->n54;
     if (g_00000001499C32AC != -1)
         nLocal8 = g_00000001499C32AC;
-    *pArg4 = sub_00000001403A85A0(pArg1->gameVersion, nLocal8);
+    *pArg4 = ((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nLocal8));
     return nLocal8;
 }

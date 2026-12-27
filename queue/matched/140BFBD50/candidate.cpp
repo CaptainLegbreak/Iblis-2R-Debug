@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Sets the event of an aura's or periodic skill's next pulse.
+#include "D2Common/CmnAccess.h"
+
 struct Game;
 struct UNIT;
 struct Unit;
@@ -15,8 +18,6 @@ struct D2SkillsTxt
     unsigned char an24[6];                  // 0x24
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_0000000140BF8520(D2GameStrc*, UNIT*, const D2SkillsTxt*, int, int);   // 0x0000000140BF8520
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0

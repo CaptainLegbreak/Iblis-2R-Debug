@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 enum
 {
@@ -15,18 +17,22 @@ struct Object_140396180
 };
 
 void* sub_0000000140388C40(void*, void*);   // 0x0000000140388C40
-void sub_0000000140391BE0(UNIT*, Object_140391BE0*);   // 0x0000000140391BE0
+// iblis: differs the types here are placeholders, and the code is the same
 float sub_0000000140396180(Object_140396180*);   // 0x0000000140396180
 void* sub_000000014040E7A0(void*, float);   // 0x000000014040E7A0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014040E800(void*, void*);   // 0x000000014040E800
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140534B10(void*);   // 0x0000000140534B10
+// iblis: differs the types here are placeholders, and the code is the same
 float sub_0000000140739980(float);   // 0x0000000140739980
 int sub_00000001409A27E0(void*, int, int);   // 0x00000001409A27E0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E8CC0(void*);   // 0x00000001409E8CC0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void* sub_0000000140B085C0(unsigned int);   // 0x0000000140B085C0
 int sub_0000000140B08C20(void*, unsigned int, void*);   // 0x0000000140B08C20
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140AD4470
 bool sub_0000000140AD4470(UNIT* player, unsigned int nArg2, Object_140396180* pArg3, Object_140396180* pArg4, void** pArg5)
@@ -34,7 +40,7 @@ bool sub_0000000140AD4470(UNIT* player, unsigned int nArg2, Object_140396180* pA
 #line 2194 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp"
     D2_ASSERT(UnitGetType(player) == UNIT_PLAYER);
     void* pLocal1;
-    sub_0000000140391BE0(player, (Object_140391BE0*)(&pLocal1));
+    sub_0000000140391BE0(player, (D2ScreenPosStrc*)((Object_140391BE0*)(&pLocal1)));
     void* pLocal2 = sub_000000014040E7A0(pArg3, 2.0f);
     void* pLocal3 = sub_000000014040E800(&pLocal1, &pLocal2);
     *pArg5 = pLocal3;

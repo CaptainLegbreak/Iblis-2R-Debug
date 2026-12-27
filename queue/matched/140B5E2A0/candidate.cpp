@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2R/Drlg.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct Object_140B5D0B0;
@@ -11,7 +13,6 @@ struct Object_140B5E2A0_1
 };
 
 extern char g_0000000145CFA820[];   // 0x0000000145CFA820
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 void DRLGMAZE_ScanReplaceSpecialPreset(void*, Object_140B5D0B0*, Object_140B5D0B0_1*);   // 0x0000000140B5D0B0
 
 // 0x0000000140B5E2A0

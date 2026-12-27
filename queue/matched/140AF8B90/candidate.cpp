@@ -1,3 +1,6 @@
+// iblis: std:c++17
+
+#include "D2Common/CmnAccess.h"
 
 struct Record_1400C5F30;
 struct UNIT;
@@ -22,9 +25,7 @@ struct Object_140AF8B90_2
 };
 
 extern char g_00000001499AF0A0[];   // 0x00000001499AF0A0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_0000000140AE7410(unsigned char, void*, void*, unsigned int, int, int);   // 0x0000000140AE7410
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 int sub_0000000140AF0A60(UNIT*);   // 0x0000000140AF0A60
@@ -32,12 +33,12 @@ int sub_0000000140AF0A60(UNIT*);   // 0x0000000140AF0A60
 // 0x0000000140AF8B90
 int sub_0000000140AF8B90(unsigned char nArg1, void* pArg2, void* pArg3, int nArg4, int nArg5)
 {
-    Object_140AF8B90_1* pLocal2 = (Object_140AF8B90_1*)sub_00000001403A81B0(nArg1, UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp", 0x83A));
+    Object_140AF8B90_1* pLocal2 = (Object_140AF8B90_1*)((Record_1400C5F30*)DataTables_GetMissileTxt(nArg1, UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp", 0x83A)));
     if (!pLocal2)
     {
         return 0;
     }
-    D2MissilesTxt* pLocal3 = (D2MissilesTxt*)sub_00000001403A81B0(nArg1, nArg4);
+    D2MissilesTxt* pLocal3 = (D2MissilesTxt*)((Record_1400C5F30*)DataTables_GetMissileTxt(nArg1, nArg4));
     if (!pLocal3)
     {
         return 0;

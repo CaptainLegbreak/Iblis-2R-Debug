@@ -1,6 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -35,8 +36,6 @@ struct Object_140BE5800_3
     void* p08;                          // 0x08
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void STATLIST_SetUnitStat(void*, int, int, unsigned short);   // 0x0000000140912620
 int STATLIST_GetUnitBaseStat(UNIT*, int, unsigned short);   // 0x0000000140912920
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
@@ -91,7 +90,7 @@ int sub_0000000140BE5800(D2GameStrc* ptGame, void* pArg2, void* pArg3, int nArg4
         sub_0000000140A26260(1, 2, 4, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 0x958, (void*)"StartModeID: Bad Target");
         return 1;
     }
-    nLocal1 = sub_0000000140BE7DA0((D2GameStrc*)ptGame, (UNIT*)pArg2, nArg4, pArg3, nArg7);
+    nLocal1 = sub_0000000140BE7DA0(ptGame, (UNIT*)pArg2, nArg4, pArg3, nArg7);
     if (nLocal1)
     {
         return nLocal1;
@@ -114,7 +113,7 @@ int sub_0000000140BE5800(D2GameStrc* ptGame, void* pArg2, void* pArg3, int nArg4
     }
     if (pArg3)
     {
-        int nLocal9 = GameGetNextCastId((D2GameStrc*)ptGame);
+        int nLocal9 = GameGetNextCastId(ptGame);
         void* pLocal10 = pArg3;
         sub_00000001409F6540((UNIT*)pArg2, pLocal10, nLocal9);
     }

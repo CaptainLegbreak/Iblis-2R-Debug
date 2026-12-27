@@ -8,5 +8,30 @@
  "verifier": "claude",
  "cl": "19.28.29924",
  "ported": "Iblis-2R 0x140293FE0",
- "verified": "2026-12-24 22:27:26"
+ "verified": "2026-12-24 22:27:26",
+ "functions_verified": [
+  "0x0000000140389360",
+  "0x0000000140389CE0",
+  "0x0000000140391D20",
+  "0x0000000140391DF0",
+  "0x0000000140AF4620"
+ ],
+ "imports": {},
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2d-q7x4",
+   "verified": "2026-12-27 11:37:01",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x0000000140389360",
+    "0x0000000140389CE0",
+    "0x0000000140391D20",
+    "0x0000000140391DF0",
+    "0x0000000140AF4620"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

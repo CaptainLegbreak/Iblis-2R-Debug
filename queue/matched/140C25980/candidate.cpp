@@ -30,7 +30,7 @@ struct D2GameStrc
     char _unk0x000[0x106];
     unsigned char gameVersion;              // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                        // 0x170
 };
 // The check that stays in every build: the same record under another title, and 2 where an assert has true.
 struct VerifySite
@@ -43,6 +43,7 @@ struct VerifySite
     unsigned char nKind;
 };
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 #define BC_VERIFY(expr) \
     ((expr) || ([](...) -> bool { \
         static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " #expr, 2 }; \
@@ -55,16 +56,11 @@ struct D2DifficultyLevelsTxt
 };
 void SUNITDMG_RemoveFreezeState(unsigned char, UNIT*, int, void*);   // 0x0000000140C25790
 
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void SUNITDMG_ApplyColdState(UNIT*, UNIT*, int);   // 0x0000000140C25410
 // iblis: differs the records it takes are written out in this unit
 int StatsGetState_1409D1C80(void*, int);   // 0x00000001409D1C80
 int MONSTERS_IsBoss(void*, UNIT*);   // 0x0000000140ADBD30
-// iblis: differs the records it takes are written out in this unit
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-unsigned char UnitGetGameVersion(UNIT*);   // 0x00000001409F3830
-// iblis: differs the records it takes are written out in this unit
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
+// iblis: differs the types here are placeholders, and the code is the same
 bool MonsterUniqueTestFlag(UNIT*, unsigned short);   // 0x0000000140A80620
 int MONSTERS_GetHirelingAct(UNIT*);   // 0x0000000140ADCFD0
 // iblis: differs the records it takes are written out in this unit
@@ -108,7 +104,7 @@ void SUNITDMG_ApplyFreezeState(UNIT* hAttacker, UNIT* hTarget, int nLength)
         if (StatsGetState_1409D1C80(hTarget, 54))
             return;
 #line 709 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp"
-        if (MONSTERS_IsBoss(sub_00000001403A85A0(UnitGetGameVersion(hAttacker), (short)UnitGetClassEx(hTarget, __FILE__, __LINE__)), hTarget) || MonsterUniqueTestFlag(hTarget, 8))
+        if (MONSTERS_IsBoss(((void*)DATATBLS_GetMonStatsTxtRecord(UnitGetGameVersion(hAttacker), (short)UnitGetClassEx(hTarget, __FILE__, __LINE__))), hTarget) || MonsterUniqueTestFlag(hTarget, 8))
         {
             SUNITDMG_ApplyColdState(hAttacker, hTarget, nLength);
             return;
@@ -133,7 +129,7 @@ void SUNITDMG_ApplyFreezeState(UNIT* hAttacker, UNIT* hTarget, int nLength)
         D2_ASSERT(ptDifficultyLevel->nMonsterFreezeDivisor);
         nLength /= ptDifficultyLevel->nMonsterFreezeDivisor;
     }
-    int nExpireFrame = ptGame->dwGameFrame + nLength;
+    int nExpireFrame = ptGame->nFrame + nLength;
     if (!ptStatList)
     {
         SKILLS_GetPassiveState(hTarget, 1, 1);
@@ -155,5 +151,5 @@ void SUNITDMG_ApplyFreezeState(UNIT* hAttacker, UNIT* hTarget, int nLength)
 #line 773 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp"
     BC_VERIFY(UnitGetType(hTarget) == UNIT_MONSTER);
     EVENT_DeleteEvent(ptGame, hTarget, 2, 0);
-    EVENT_SetEvent(ptGame, hTarget, 2, ptGame->dwGameFrame + nLength + 1, 0, 0, 0);
+    EVENT_SetEvent(ptGame, hTarget, 2, ptGame->nFrame + nLength + 1, 0, 0, 0);
 }

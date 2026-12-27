@@ -6,6 +6,7 @@
 #include <string.h>
 #include "D2Assert.h"
 #include "D2R/Drlg.h"
+#include "D2Common/CmnRand.h"
 struct D2OutdoorLinkDataStrc;
 typedef int (*D2OutdoorPosFn)(unsigned char nVersion, D2OutdoorLinkDataStrc* ptData);
 struct D2OutdoorPosChart
@@ -52,9 +53,7 @@ typedef void (*D2OutdoorFlagFn)(DRLG_LEVEL* ptLevel, int nIndex, int* anDirectio
 D2LevelDefTxt* sub_00000001409AF830(unsigned char nVersion, int nLevel);   // 0x00000001409AF830
 // iblis: differs the records it takes are written out in this unit
 DRLG_LEVEL* sub_00000001409A68D0(unsigned char nVersion, DRLG* ptDrlg, int nLevel);   // 0x00000001409A68D0
-// iblis: differs the records it takes are written out in this unit
-int sub_0000000140490FC0(D2SeedStrc* ptSeed, int nMax, const char* szFile, int nLine);   // 0x0000000140490FC0
-// iblis: differs the records it takes are written out in this unit
+// iblis: differs the types here are placeholders, and the code is the same
 D2DrlgWarpStrc* sub_00000001409A75F0(unsigned char nVersion, DRLG* ptDrlg, int nLevel);   // 0x00000001409A75F0
 // iblis: differs the records it takes are written out in this unit
 void sub_00000001409A7770(D2DrlgWarpStrc* ptWarp, int nLevel, int n2, int n3);   // 0x00000001409A7770
@@ -76,7 +75,6 @@ void sub_00000001409AC000();   // 0x00000001409AC000
 #define LEVEL_VIS_MAX 8
 #define MAX_POINT_LIST 256
 #define FALSE 0
-
 
 
 // 0x0000000140B69200
@@ -158,11 +156,11 @@ void DRLGOUTPLACE_InitLevelLinks(unsigned char nVersion, DRLG* ptDrlg, const D2O
             {
             case 1:
 #line 1817 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp"
-                ptOuterPreset->nDirection = sub_0000000140490FC0(&ptDrlg->tSeed, 2, __FILE__, __LINE__) ? 1 : 2;
+                ptOuterPreset->nDirection = ((int)sub_0000000140490FC0(&ptDrlg->tSeed, 2, __FILE__, __LINE__)) ? 1 : 2;
                 break;
             case 3:
 #line 1818 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp"
-                ptOuterPreset->nDirection = sub_0000000140490FC0(&ptDrlg->tSeed, 2, __FILE__, __LINE__) ? 0 : 1;
+                ptOuterPreset->nDirection = ((int)sub_0000000140490FC0(&ptDrlg->tSeed, 2, __FILE__, __LINE__)) ? 0 : 1;
                 break;
             }
         }

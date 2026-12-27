@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 enum class Byte : unsigned char {};
 struct D2GameStrc;
@@ -10,8 +13,6 @@ struct D2GameStrc
     unsigned char gameVersion;          // 0x106
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
@@ -34,7 +35,7 @@ int SUNITDMG_ApplyBlockOrDodge(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int 
         return sub_0000000140C28960(pArg2, pArg3, nArg4);
     if (!UnitGetType(pArg3) && sub_00000001409F68C0(pArg3) && UnitGetMode((UNIT const*)pArg3) != 2)
         nLocal1 /= 3;
-    int nLocal2 = sub_0000000140491090(UNITS_GetSeed(pArg3), 100);
+    int nLocal2 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg3)), 100);
     sub_0000000140BC5310(SUNIT_GetGameFromUnit(pArg2), pArg2, pArg3, nLocal1, nLocal2, (void*)"blocks");
     if (nLocal2 >= nLocal1)
         return sub_0000000140C28960(pArg2, pArg3, nArg4);

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct D2GameStrc;
@@ -16,8 +19,6 @@ struct D2SkillsTxt
     unsigned char a24[1];
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 void sub_00000001409E9E80(D2DynamicPathStrc*, int);   // 0x00000001409E9E80
 // iblis: differs the types here are placeholders, and the code is the same
@@ -42,7 +43,7 @@ void sub_0000000140BEA8C0(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4)
     case 7:
     case 8:
     case 11:
-        sub_0000000140BE7A20((D2GameStrc*)pArg1, (UNIT*)pArg2);
+        sub_0000000140BE7A20(pArg1, (UNIT*)pArg2);
         sub_0000000140BE7B20(pArg1, (UNIT*)pArg2);
         break;
     default:
@@ -55,7 +56,7 @@ void sub_0000000140BEA8C0(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4)
             D2SkillsTxt* pLocal5 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal4, nLocal3);
             if (pLocal5 && pLocal5->a24[2] & ((int*)gdwBitMasks)[2])
             {
-                sub_0000000140BE7A20((D2GameStrc*)pArg1, (UNIT*)pArg2);
+                sub_0000000140BE7A20(pArg1, (UNIT*)pArg2);
                 sub_0000000140BE7B20(pArg1, (UNIT*)pArg2);
             }
         }
@@ -68,7 +69,7 @@ void sub_0000000140BEA8C0(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4)
         PLRMODE_ChangeModeToCoords(pArg1, pArg2, 0, 4, -1, 0, 0, 0);
         return;
     case 0:
-        sub_0000000140BE9730((D2GameStrc*)pArg1, (UNIT*)pArg2, 17, 0, 0);
+        sub_0000000140BE9730(pArg1, (UNIT*)pArg2, 17, 0, 0);
         return;
     default:
         PLRMODE_StartXY_Neutral(pArg1, pArg2, 1, 0, 0);

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "Fog/NarrowCast.h"
 
 struct D2CoordStrc;
 struct D2DataTablesStrc;
@@ -118,7 +121,6 @@ extern int g_00000001499C1FD4;   // 0x00000001499C1FD4
 extern int g_0000000149E9D6F8;   // 0x0000000149E9D6F8
 extern int g_0000000149E9D6FC;   // 0x0000000149E9D6FC
 int sub_0000000140340BA0(void*);   // 0x0000000140340BA0
-int sub_0000000140382210(void*);   // 0x0000000140382210
 int sub_0000000140547870(void*, void*, ...);   // 0x0000000140547870
 void* sub_000000014086AC60(void*, void*);   // 0x000000014086AC60
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
@@ -194,7 +196,7 @@ int sub_0000000140BB3310(D2GameStrc* pArg1, void* pArg2, void* pArg3)
     {
         return 0;
     }
-    if (!sub_0000000140BBA490((D2GameStrc*)pArg1, pArg2, (D2RecipeStrc*)pLocal6, nLocal5))
+    if (!sub_0000000140BBA490(pArg1, pArg2, (D2RecipeStrc*)pLocal6, nLocal5))
     {
         return 0;
     }
@@ -222,7 +224,7 @@ int sub_0000000140BB3310(D2GameStrc* pArg1, void* pArg2, void* pArg3)
                 for (; (void*)nLocal12 < sub_00000001409A1B90(&pLocal7->n00); ++nLocal12)
                 {
                     int nLocal13 = pLocal9->n02;
-                    int nLocal14 = sub_0000000140382210((void*)nLocal12);
+                    int nLocal14 = sub_0000000140382210((unsigned long long)((void*)nLocal12));
                     unsigned char nLocal15 = pArg1->gameVersion;
                     if (!sub_0000000140A40E20(nLocal15, nLocal14, nLocal13))
                     {
@@ -268,7 +270,7 @@ int sub_0000000140BB3310(D2GameStrc* pArg1, void* pArg2, void* pArg3)
         for (; nLocal20 < nLocal19; ++nLocal20)
         {
             UNITS_GetCoords((UNIT*)pArg2, (Object_1409F7650_1*)(&tLocal11.n28));
-            tLocal11.p08 = sub_0000000140C05420((D2GameStrc*)pArg1, UnitGetRoom((UNIT*)pArg2), (D2CoordStrc*)(&tLocal11.n28), (D2CoordStrc*)(&tLocal11), 1);
+            tLocal11.p08 = sub_0000000140C05420(pArg1, UnitGetRoom((UNIT*)pArg2), (D2CoordStrc*)(&tLocal11.n28), (D2CoordStrc*)(&tLocal11), 1);
             if (!tLocal11.p08)
             {
                 continue;

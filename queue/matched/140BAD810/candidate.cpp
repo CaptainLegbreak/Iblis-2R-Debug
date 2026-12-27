@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2ClientGlobalsStrc;
 struct D2CoordStrc;
@@ -39,7 +43,6 @@ struct Object_140BAD810_3
 
 extern char g_0000000145D0502E[];   // 0x0000000145D0502E
 extern char g_0000000145D0502F[];   // 0x0000000145D0502F
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern int g_0000000149E9D6F8;   // 0x0000000149E9D6F8
 extern int g_0000000149E9D6FC;   // 0x0000000149E9D6FC
 extern char g_0000000149E9F1E8[];   // 0x0000000149E9F1E8
@@ -47,12 +50,7 @@ extern char g_0000000149E9F1F8[];   // 0x0000000149E9F1F8
 extern char g_0000000149E9F1FC[];   // 0x0000000149E9F1FC
 extern int g_0000000149EAA2EC;   // 0x0000000149EAA2EC
 D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014039B510(int, int, int, int, int);   // 0x000000014039B510
-int DataTablesGetMonsterCount(unsigned char);   // 0x00000001403A8560
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* sub_0000000140A2E750();   // 0x0000000140A2E750
@@ -141,7 +139,7 @@ int sub_0000000140BAD810(D2GameStrc* pArg1, void* pArg2, void* pArg3)
     if (!memcmp((const void*)"unique", (const void*)nLocal5, 6))
     {
         nLocal9 = sub_0000000143A6B4B0((char const*)(nLocal5 + 7));
-        void* pLocal10 = MONSTERUNIQUE_SpawnRandomUnique((D2GameStrc*)pArg1, (ROOM*)(*(long long*)g_0000000149E9F1E8), 0, (short)(*(unsigned short*)((char*)&nLocal9 + 0)), 1, *(unsigned short*)g_0000000149E9F1F8, *(unsigned short*)g_0000000149E9F1FC, 0, 0);
+        void* pLocal10 = MONSTERUNIQUE_SpawnRandomUnique(pArg1, (ROOM*)(*(long long*)g_0000000149E9F1E8), 0, (short)(*(unsigned short*)((char*)&nLocal9 + 0)), 1, *(unsigned short*)g_0000000149E9F1F8, *(unsigned short*)g_0000000149E9F1FC, 0, 0);
         if (!pLocal10)
         {
             return 0;
@@ -165,7 +163,7 @@ int sub_0000000140BAD810(D2GameStrc* pArg1, void* pArg2, void* pArg3)
     if (!memcmp((const void*)"super", (const void*)nLocal5, 5))
     {
         nLocal9 = sub_0000000143A6B4B0((char const*)(nLocal5 + 6));
-        void* pLocal15 = GAME_GenerateUniqueMonster((D2GameStrc*)pArg1, (ROOM*)(*(long long*)g_0000000149E9F1E8), *(int*)g_0000000149E9F1F8, *(int*)g_0000000149E9F1FC, nLocal9, 0);
+        void* pLocal15 = GAME_GenerateUniqueMonster(pArg1, (ROOM*)(*(long long*)g_0000000149E9F1E8), *(int*)g_0000000149E9F1F8, *(int*)g_0000000149E9F1FC, nLocal9, 0);
         if (!pLocal15)
         {
             return 0;
@@ -194,7 +192,7 @@ int sub_0000000140BAD810(D2GameStrc* pArg1, void* pArg2, void* pArg3)
     }
     if (nLocal9 >= 0 && nLocal9 < DataTablesGetMonsterCount(pArg1->gameVersion))
     {
-        Object_140BAD810_3* pLocal18 = (Object_140BAD810_3*)sub_00000001403A85A0(pArg1->gameVersion, (short)(*(unsigned short*)((char*)&nLocal9 + 0)));
+        Object_140BAD810_3* pLocal18 = (Object_140BAD810_3*)((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, (short)(*(unsigned short*)((char*)&nLocal9 + 0))));
         if (!pLocal18)
         {
             return 0;

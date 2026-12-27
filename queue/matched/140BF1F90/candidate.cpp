@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Adds a roll of the skill's elemental damage, with its length, to a damage record; returns the roll.
+#include "D2Common/CmnAccess.h"
+
 struct D2SeedStrc;
 struct Object_140BF7980;
 struct UNIT;
@@ -64,11 +67,10 @@ struct D2DamageStrc
     ~D2DamageStrc();   // 0x0000000140BC19B0
 };
 
-unsigned char UnitGetGameVersion(const UNIT*);   // 0x00000001409F3830
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int sub_00000001409D7240(unsigned char, UNIT*, int, int, int);   // 0x00000001409D7240
-int sub_00000001409D6F60(unsigned char, void*, int, int, int);   // 0x00000001409D6F60
-int sub_00000001409D70E0(unsigned char, void*, int, int, int);   // 0x00000001409D70E0
+int SKILLS_GetElementalLength(unsigned char, UNIT*, int, int, int);   // 0x00000001409D7240
+// iblis: differs the types here are placeholders, and the code is the same
+int SKILLS_GetMinElemDamage(unsigned char, void*, int, int, int);   // 0x00000001409D6F60
+int SKILLS_GetMaxElemDamage(unsigned char, void*, int, int, int);   // 0x00000001409D70E0
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 void sub_0000000140BF7980(UNIT*, Object_140BF7980*, int, int, int, int*, int*);   // 0x0000000140BF7980
@@ -82,9 +84,9 @@ int sub_0000000140BF1F90(UNIT* hUnit, D2DamageStrc* ptDamage, int nSkillId, int 
         return 0;
     ptDamage->tHead.nSkillId = nSkillId;
     ptDamage->tHead.b0C = true;
-    int nLength = sub_00000001409D7240(ver, hUnit, nSkillId, nSkillLevel, 1);
-    int nMinimum = sub_00000001409D6F60(ver, hUnit, nSkillId, nSkillLevel, 1);
-    int nMaximum = sub_00000001409D70E0(ver, hUnit, nSkillId, nSkillLevel, 1);
+    int nLength = SKILLS_GetElementalLength(ver, hUnit, nSkillId, nSkillLevel, 1);
+    int nMinimum = SKILLS_GetMinElemDamage(ver, hUnit, nSkillId, nSkillLevel, 1);
+    int nMaximum = SKILLS_GetMaxElemDamage(ver, hUnit, nSkillId, nSkillLevel, 1);
     int nDamage = nMinimum + sub_0000000140491100(UNITS_GetSeed(hUnit), nMaximum - nMinimum);
     sub_0000000140BF7980(hUnit, (Object_140BF7980*)ptDamage, ptSkillsTxt->n284, nDamage, nLength, nullptr, nullptr);
     return nDamage;

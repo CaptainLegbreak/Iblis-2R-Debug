@@ -1,7 +1,8 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-int DataTablesGetSkillMax(unsigned char, int);   // 0x000000014070C560
+#include "D2Common/CmnAccess.h"
+
 int SKILLS_GetLevelRequirementForCharges(unsigned char, int);   // 0x00000001409D63C0
 
 // 0x0000000140B1C740

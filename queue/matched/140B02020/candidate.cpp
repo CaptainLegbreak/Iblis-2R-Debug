@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "Fog/NarrowCast.h"
 
 struct D2DataTablesStrc;
 struct Object_1419DA690;
@@ -42,7 +45,6 @@ struct Object_140B02020_2
     unsigned char n00;                  // 0x00
 };
 
-int sub_0000000140382210(void*);   // 0x0000000140382210
 void* sub_00000001403A9650(void*);   // 0x00000001403A9650
 // iblis: differs the result is used here
 D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x0000000140924590
@@ -221,7 +223,7 @@ unsigned char sub_0000000140B02020(unsigned char nArg1)
     unsigned long long nLocal6 = 0;
     for (; (void*)nLocal6 < sub_00000001403A9650(&pLocal1->n1120); ++nLocal6)
     {
-        sub_0000000140B04690(nArg1, pLocal2, aLocal4, sub_0000000140382210((void*)nLocal6), 427, 1, 0, 8);
+        sub_0000000140B04690(nArg1, pLocal2, aLocal4, sub_0000000140382210((unsigned long long)((void*)nLocal6)), 427, 1, 0, 8);
     }
     sub_0000000140924FF0(nArg1, (void*)"misscode", &pLocal1->n188);
     return sub_00000001419DA690((Object_1419DDE00*)(&pLocal1->n2700), (void*)"Missiles", (Object_1419DA690*)aLocal4);

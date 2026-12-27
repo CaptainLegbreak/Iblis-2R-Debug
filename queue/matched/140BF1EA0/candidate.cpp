@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Adds a roll of the skill's physical damage to a damage record.
+#include "D2Common/CmnAccess.h"
+
 struct D2SeedStrc;
 struct UNIT;
 struct D2SkillsTxt
@@ -62,10 +65,8 @@ struct D2DamageStrc
     ~D2DamageStrc();   // 0x0000000140BC19B0
 };
 
-unsigned char UnitGetGameVersion(const UNIT*);   // 0x00000001409F3830
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int sub_00000001409D6B20(unsigned char, void*, int, int, int);   // 0x00000001409D6B20
-int sub_00000001409D6D40(unsigned char, void*, int, int, int);   // 0x00000001409D6D40
+int SKILLS_GetMinPhysDamage(unsigned char, void*, int, int, int);   // 0x00000001409D6B20
+int SKILLS_GetMaxPhysDamage(unsigned char, void*, int, int, int);   // 0x00000001409D6D40
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 
@@ -76,8 +77,8 @@ void sub_0000000140BF1EA0(UNIT* hUnit, D2DamageStrc* ptDamage, int nSkillId, int
     const D2SkillsTxt* ptSkillsTxt = SKILLS_GetSkillsTxtRecord(ver, nSkillId);
     if (!ptSkillsTxt)
         return;
-    int nMinimum = sub_00000001409D6B20(ver, hUnit, nSkillId, nSkillLevel, 0);
-    int nMaximum = sub_00000001409D6D40(ver, hUnit, nSkillId, nSkillLevel, 0);
+    int nMinimum = SKILLS_GetMinPhysDamage(ver, hUnit, nSkillId, nSkillLevel, 0);
+    int nMaximum = SKILLS_GetMaxPhysDamage(ver, hUnit, nSkillId, nSkillLevel, 0);
     int nDamage = nMinimum + sub_0000000140491100(UNITS_GetSeed(hUnit), nMaximum - nMinimum);
     ptDamage->tHead.nPhysicalDamage += nDamage;
 }

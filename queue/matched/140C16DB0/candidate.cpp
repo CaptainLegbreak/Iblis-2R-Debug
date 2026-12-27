@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -19,10 +21,8 @@ struct Object_140C16DB0
     unsigned char n29;                  // 0x29
 };
 
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void UNITS_SetUsedSkill(void*, void*, int);   // 0x00000001409F6540
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140C190E0(UNIT*, int);   // 0x0000000140C190E0
 extern "C" void* memset(void*, int, unsigned long long);
 
@@ -41,7 +41,7 @@ void MONSTERMODE_GetModeChangeInfo(void* hMonster, int nArg2, Object_140C16DB0* 
     ptModeInit->p08 = hMonster;
     int nLocal1 = (short)UnitGetClassEx((UNIT*)hMonster, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp", 0x8A9);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)hMonster);
-    void* pLocal3 = sub_00000001403A85A0(nLocal2, nLocal1);
+    void* pLocal3 = ((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
     int nLocal4 = 100;
     if (sub_0000000140C190E0((UNIT*)hMonster, nArg2))
     {

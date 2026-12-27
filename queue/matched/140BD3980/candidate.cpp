@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 enum class E8 : unsigned char {};
 struct D2PlayerDataStrc;
@@ -29,10 +32,8 @@ struct Object_140BD3980_3
 };
 
 bool sub_0000000140336860();   // 0x0000000140336860
-void* sub_000000014038E4C0(unsigned char, int);   // 0x000000014038E4C0
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void PLRSAVE_AttachPlayerToClient(void*, void*, void*);   // 0x0000000140BD38E0
 void sub_0000000140BD3960(void*, void*, void*, void*, int, int);   // 0x0000000140BD3960
 // iblis: differs the caller passes 6 arguments
@@ -59,7 +60,7 @@ int PLRSAVE_CreateNewPlayer(D2GameStrc* pArg1, void* pArg2, Object_140BD3980_3* 
 {
     CLIENTS_SetPlayerUnitAlive(pArg2);
     int nLocal1 = ClientGetClassId(pArg2);
-    void* pLocal2 = sub_0000000140C98E50(0, nLocal1, 0, 0, (D2GameStrc*)pArg1, 0, 0, 0, 0, 0);
+    void* pLocal2 = sub_0000000140C98E50(0, nLocal1, 0, 0, pArg1, 0, 0, 0, 0, 0);
     PLRSAVE_AttachPlayerToClient(pArg1, pLocal2, pArg2);
     SUNITMSG_SendUnitToClient(pArg1, pLocal2, pArg2);
     unsigned char nLocal3 = (unsigned char)sub_0000000140C837D0((D2ClientStrc*)pArg2);
@@ -72,7 +73,7 @@ int PLRSAVE_CreateNewPlayer(D2GameStrc* pArg1, void* pArg2, Object_140BD3980_3* 
     {
         int nLocal5 = UnitGetClassEx((UNIT*)pLocal2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0xAFD);
         unsigned char nLocal6 = (unsigned char)pArg1->gameVersion;
-        Object_140BD3980_2* pLocal7 = (Object_140BD3980_2*)sub_000000014038E4C0(nLocal6, nLocal5);
+        Object_140BD3980_2* pLocal7 = (Object_140BD3980_2*)((void*)sub_000000014038E4C0(nLocal6, nLocal5));
         if (pLocal7 && pLocal7->nB0 && sub_00000001409D4A80(pLocal2, pLocal7->nB0, 0))
         {
             sub_0000000140BEF0B0((UNIT*)pLocal2, 0, pLocal7->nB0, -1);

@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2InventoryStrc;
 struct D2ItemsTxt;
@@ -25,15 +27,16 @@ struct D2ItemsTxt
 };
 
 extern unsigned char g_0000000149E9FCD0;   // 0x0000000149E9FCD0
-void* sub_000000014038E4C0(unsigned char, int);   // 0x000000014038E4C0
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_0000000140912590(void*, int, unsigned short);   // 0x0000000140912590
+// iblis: differs the types here are placeholders, and the code is the same
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140912830(UNIT*, int, int, unsigned short);   // 0x0000000140912830
-D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char, int);   // 0x000000014095E020
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
-D2InventoryStrc* UnitGetInventoryEx(UNIT*, char const*, int);   // 0x00000001409F4B40
+D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
+D2InventoryStrc* UNITS_GetInventory(UNIT*, char const*, int);   // 0x00000001409F4B40
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* sub_0000000140A6C8B0(void*, int);   // 0x0000000140A6C8B0
 
@@ -50,11 +53,11 @@ int sub_0000000140BE8E40(Object_140BE8E40* pArg1, UNIT* hPlayer)
         return 1;
     int nLocal1 = UnitGetClassEx(hPlayer, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 620);
     unsigned char nLocal2 = pArg1->n106;
-    Object_140BE8E40_1* pLocal3 = (Object_140BE8E40_1*)sub_000000014038E4C0(nLocal2, nLocal1);
+    Object_140BE8E40_1* pLocal3 = (Object_140BE8E40_1*)((void*)sub_000000014038E4C0(nLocal2, nLocal1));
     if (!pLocal3)
         return 0;
     int nLocal4 = pLocal3->n3E << 1;
-    D2InventoryStrc* pLocal5 = UnitGetInventoryEx(hPlayer, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 627);
+    D2InventoryStrc* pLocal5 = UNITS_GetInventory(hPlayer, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 627);
     if (!pLocal5)
         return 0;
     UNIT* pLocal6 = (UNIT*)sub_0000000140A6C8B0(pLocal5, 3);
@@ -62,7 +65,7 @@ int sub_0000000140BE8E40(Object_140BE8E40* pArg1, UNIT* hPlayer)
     {
         int nLocal7 = UnitGetClassEx(pLocal6, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 636);
         unsigned char nLocal8 = pArg1->n106;
-        D2ItemsTxt* pLocal9 = DATATBLS_GetItemsTxtRecord(nLocal8, nLocal7);
+        D2ItemsTxt* pLocal9 = DataTables_GetItemsTxt(nLocal8, nLocal7);
         if (pLocal9)
             nLocal4 *= pLocal9->nE0 / 10 + 1;
     }

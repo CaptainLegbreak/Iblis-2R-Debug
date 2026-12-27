@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Game;
 struct Object_140BFA540;
@@ -16,19 +19,18 @@ struct Game
     int n170;                               // 0x170
 };
 
-void* sub_000000014038E4C0(unsigned char, int);   // 0x000000014038E4C0
 void* sub_00000001404AA3B0(void*, void*);   // 0x00000001404AA3B0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001409D8BF0(void*, int);   // 0x00000001409D8BF0
-int UNITS_GetUnitClassId(void*, void*, int);   // 0x00000001409F3E10
-// iblis: differs the function keeps 3 parameters
+// iblis: differs the types here are placeholders, and the code is the same
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 
 // 0x0000000140BFA540
 void sub_0000000140BFA540(Game* pArg1, Unit* pArg2, int nArg3)
 {
-    int nLocal1 = UNITS_GetUnitClassId(pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp", 0x7BE);
+    int nLocal1 = UnitGetClassEx((UNIT*)pArg2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp"), 0x7BE);
     unsigned char nLocal2 = pArg1->n106;
-    Object_140BFA540* pLocal3 = (Object_140BFA540*)sub_000000014038E4C0(nLocal2, nLocal1);
+    Object_140BFA540* pLocal3 = (Object_140BFA540*)((void*)sub_000000014038E4C0(nLocal2, nLocal1));
     if (pLocal3)
         nArg3 = *(int*)sub_00000001404AA3B0(&pLocal3->n50, &nArg3);
     int nLocal4 = pArg1->n170 + nArg3;

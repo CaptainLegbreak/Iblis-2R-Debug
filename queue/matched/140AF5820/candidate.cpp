@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct Object_14057F5D0;
@@ -40,15 +43,11 @@ struct Object_140AF5820_1
 };
 
 void* sub_00000001403361E0(void*, void*);   // 0x00000001403361E0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_00000001403A66D0(int);   // 0x00000001403A66D0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void sub_00000001409E85E0(D2DynamicPathStrc*, int, void*, int);   // 0x00000001409E85E0
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E86B0(D2DynamicPathStrc*);   // 0x00000001409E86B0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int sub_0000000140A65920(D2DynamicPathStrc*);   // 0x0000000140A65920
@@ -64,7 +63,7 @@ void sub_0000000140AFFEC0(Object_140AFFEC0*, Object_140AFCF70*);   // 0x00000001
 // 0x0000000140AF5820
 bool sub_0000000140AF5820(unsigned char nArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, void* pArg6)
 {
-    D2MissilesTxt* pLocal1 = (D2MissilesTxt*)sub_00000001403A81B0(nArg1, UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp", 0x8EB));
+    D2MissilesTxt* pLocal1 = (D2MissilesTxt*)((Record_1400C5F30*)DataTables_GetMissileTxt(nArg1, UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp", 0x8EB)));
     if (!pLocal1)
     {
         return false;
@@ -119,7 +118,7 @@ bool sub_0000000140AF5820(unsigned char nArg1, void* pArg2, void* pArg3, int nAr
     }
     if (nArg5 >= 0)
     {
-        void* pLocal17 = sub_00000001403A81B0(nArg1, nArg5);
+        void* pLocal17 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nArg1, nArg5));
         if (pLocal17)
         {
             int nLocal18 = sub_0000000140AF8B90(nArg1, pArg2, pArg3, nArg5, nLocal3, nLocal4);

@@ -1,11 +1,12 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2DynamicPathStrc;
 struct D2SeedStrc;
 struct UNIT;
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 int PATH_CalculatePath(void*, void*, int, int);   // 0x00000001409E7B60
 int sub_00000001409E9060(D2DynamicPathStrc*);   // 0x00000001409E9060
 // iblis: differs the types here are placeholders, and the code is the same
@@ -38,7 +39,7 @@ void sub_0000000140AFA1C0(UNIT* pArg1, int nArg2)
     int nLocal3 = sub_00000001409E9060((D2DynamicPathStrc*)pLocal2) + nArg2;
     D2SeedStrc* pLocal4 = UNITS_GetSeed(pArg1);
     sub_0000000140A3EC10(pLocal4, nLocal3);
-    if (sub_0000000140491090(UNITS_GetSeed(pArg1), 100) < 20)
+    if (sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg1)), 100) < 20)
         return;
     sub_00000001409E9480(pLocal2, 10);
     PATH_SetNewDistance(pLocal2, (unsigned char)nLocal1);

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // A player puts skill points into a skill: as many as its calculation asks for.
+#include "D2Common/CmnAccess.h"
+
 struct D2ClientStrc;
 struct UNIT;
 struct Object_1409D5AE0;
@@ -8,7 +11,6 @@ struct D2SkillsTxt
     int dwSkillPoints;                      // 0x210
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* sub_00000001409D4A50(void*, int, int);   // 0x00000001409D4A50
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
@@ -36,7 +38,7 @@ int sub_0000000140BEFB90(unsigned char nVersion, UNIT* hUnit, int nSkillId)
         void* hOldSkill = sub_00000001409D4A50(hUnit, nSkillId, -1);
         if (hOldSkill)
             nLevel = SkillsGetLevel(hUnit, (Object_1409D5AE0*)hOldSkill, 1, 0);
-        nCost = sub_0000000140AE7590(nVersion, (UNIT*)hUnit, ptSkillsTxt->dwSkillPoints, nSkillId, nLevel);
+        nCost = sub_0000000140AE7590(nVersion, hUnit, ptSkillsTxt->dwSkillPoints, nSkillId, nLevel);
     }
     int nPoints = STATLIST_GetUnitBaseStat(hUnit, 5, 0);
     if (nPoints < nCost)

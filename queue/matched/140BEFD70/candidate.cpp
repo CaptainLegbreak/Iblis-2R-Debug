@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Takes a skill from the unit, with the state of a passive one.
+#include "D2Common/CmnAccess.h"
+
 struct D2SkillsTxt;
 struct UNIT;
 struct D2GameStrc
@@ -9,7 +12,6 @@ struct D2GameStrc
     int dwGameFrame;                        // 0x170
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void sub_0000000140BF2740(D2GameStrc*, UNIT*, int);   // 0x0000000140BF2740
 int sub_00000001409D40C0(unsigned char, int);   // 0x00000001409D40C0
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0

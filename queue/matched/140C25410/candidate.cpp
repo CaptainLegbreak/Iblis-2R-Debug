@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -26,8 +28,6 @@ struct D2GameStrc
     int nFrame;                         // 0x170
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
 // iblis: differs this caller does not show the class behind the pointer
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
@@ -99,7 +99,7 @@ void sub_0000000140C25410(UNIT* pArg1, D2UnitStrc* pArg2, int nArg3)
             EVENT_SetEvent((Game*)pLocal2, (Unit*)pArg2, 12, nLocal4, 0, 0, 0);
         }
     }
-    if (sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg2), 100) < 20 && SUNITDMG_IsMonsterWithoutDeadCol(pArg2))
+    if (sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed((UNIT*)pArg2)), 100) < 20 && SUNITDMG_IsMonsterWithoutDeadCol(pArg2))
     {
         SKILLS_GetPassiveState(pArg2, 107, 1);
         return;

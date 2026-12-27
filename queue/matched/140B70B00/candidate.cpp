@@ -1,5 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2R/Drlg.h"
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct Object_140B70960_1;
@@ -18,11 +21,8 @@ struct Object_140B70B00_3
 };
 
 extern Object_140B70960_1 g_0000000145CFD4A0[];   // 0x0000000145CFD4A0
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 void sub_00000001409D1630(int*, int*);   // 0x00000001409D1630
 void* sub_0000000140A2A9E0(unsigned char, DRLG_ROOM*, int, int, int, int, int);   // 0x0000000140A2A9E0
-// iblis: differs the types here are placeholders, and the code is the same
-int sub_0000000140ADECE0(unsigned char, short);   // 0x0000000140ADECE0
 int sub_0000000140B70960(int, long long, unsigned char);   // 0x0000000140B70960
 
 // 0x0000000140B70B00
@@ -75,7 +75,7 @@ void sub_0000000140B70B00(unsigned char nArg1, DRLG_ROOM* pArg2, Object_140B70B0
     unsigned char nLocal9 = pArg2->dwFlags & 0x200000 ? true : false;
     if (nLocal7 && !nLocal9)
     {
-        sub_0000000140A2A9E0(nArg1, (DRLG_ROOM*)pArg2, nLocal6, nLocal5, nLocal8, nLocal3, nLocal4);
+        sub_0000000140A2A9E0(nArg1, pArg2, nLocal6, nLocal5, nLocal8, nLocal3, nLocal4);
     }
     if (pArg3)
     {

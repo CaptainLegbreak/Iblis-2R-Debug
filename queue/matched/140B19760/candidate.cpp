@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_140B19760;
 struct Object_140B19760_1;
@@ -21,15 +24,11 @@ struct Object_140B19760
 
 extern int* g_00000001499B4F00[];   // 0x00000001499B4F00
 extern int* g_00000001499B4F80[];   // 0x00000001499B4F80
-void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
-short sub_00000001403A8E10(unsigned char, unsigned int);   // 0x00000001403A8E10
-int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
-int DUNGEON_GetLevelIdFromRoom(ROOM*);   // 0x000000014090C630
+int RoomGetLevelID(ROOM*);   // 0x000000014090C630
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140924AD0(unsigned char, void*);   // 0x0000000140924AD0
 bool DrlgGetActNum(unsigned char, int);   // 0x00000001409A5C40
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 
 // 0x0000000140B19760
@@ -41,7 +40,7 @@ int sub_0000000140B19760(UNIT* pArg1, unsigned int nArg2, unsigned int nArg3)
         return 0;
     int nLocal1 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\MonsterRand.cpp", 129);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_140B19760* pLocal3 = (Object_140B19760*)sub_00000001403A83B0(nLocal2, nLocal1);
+    Object_140B19760* pLocal3 = (Object_140B19760*)((void*)sub_00000001403A83B0(nLocal2, nLocal1));
     if (!pLocal3)
         return 0;
     if (pLocal3->an15[(unsigned long long)nArg2] <= nArg3)
@@ -53,11 +52,11 @@ int sub_0000000140B19760(UNIT* pArg1, unsigned int nArg2, unsigned int nArg3)
     int nLocal8;
     int nLocal9;
     unsigned char nLocal10;
-    if (pLocal7 && (nLocal8 = (nLocal9 = DUNGEON_GetLevelIdFromRoom(pLocal7), (nLocal10 = UnitGetGameVersion((UNIT const*)pArg1), DrlgGetActNum(nLocal10, nLocal9)))) == 1)
+    if (pLocal7 && (nLocal8 = (nLocal9 = RoomGetLevelID(pLocal7), (nLocal10 = UnitGetGameVersion((UNIT const*)pArg1), DrlgGetActNum(nLocal10, nLocal9)))) == 1)
     {
         int nLocal11 = sub_00000001403A8EA0(pArg1);
         unsigned char nLocal12 = UnitGetGameVersion((UNIT const*)pArg1);
-        switch (sub_00000001403A8E10(nLocal12, nLocal11))
+        switch (sub_00000001403A8E10(nLocal12, (int)nLocal11))
         {
         case 0:
             if (g_00000001499B4F00[(unsigned long long)nArg2])

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct Object_14057F5D0;
@@ -75,18 +78,16 @@ struct Object_140AF52E0_6
 };
 
 void* sub_00000001403361E0(void*, void*);   // 0x00000001403361E0
-void* sub_0000000140344000(void*, void*);   // 0x0000000140344000
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
+void* Min(void*, void*);   // 0x0000000140344000
 int sub_00000001403D26B0(void*);   // 0x00000001403D26B0
 void* bcMax(void*, void*);   // 0x00000001404AA3B0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140571070(int);   // 0x0000000140571070
 // iblis: differs the caller takes 8 bytes
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_00000001408A5970(void*);   // 0x00000001408A5970
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409DCDE0(int, int, int, int, int, void*);   // 0x00000001409DCDE0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int sub_00000001409F5770(void*);   // 0x00000001409F5770
 int sub_00000001409F57A0(void*);   // 0x00000001409F57A0
@@ -97,10 +98,14 @@ int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 int sub_0000000140AF0A60(UNIT*);   // 0x0000000140AF0A60
 void sub_0000000140AF50B0(void*, void*);   // 0x0000000140AF50B0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140AF83E0(void*, void*);   // 0x0000000140AF83E0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140AF8610(void*, int, void*);   // 0x0000000140AF8610
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140AF8870(Object_140AF8870*, int);   // 0x0000000140AF8870
 void sub_0000000140AF8910(void*, int, int, int, int);   // 0x0000000140AF8910
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AF89F0(unsigned char, int, int, void*, int, unsigned int, int);   // 0x0000000140AF89F0
 void sub_0000000140AFD4D0(void*);   // 0x0000000140AFD4D0
 void sub_0000000140AFD680(void*);   // 0x0000000140AFD680
@@ -112,7 +117,7 @@ void* sub_0000000140B000C0(void*);   // 0x0000000140B000C0
 // 0x0000000140AF52E0
 bool sub_0000000140AF52E0(unsigned char nArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, void* pArg6)
 {
-    Object_140AF52E0_2* pLocal1 = (Object_140AF52E0_2*)sub_00000001403A81B0(nArg1, UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp", 0x864));
+    Object_140AF52E0_2* pLocal1 = (Object_140AF52E0_2*)((Record_1400C5F30*)DataTables_GetMissileTxt(nArg1, UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp", 0x864)));
     if (!pLocal1)
     {
         return false;
@@ -165,7 +170,7 @@ bool sub_0000000140AF52E0(unsigned char nArg1, void* pArg2, void* pArg3, int nAr
         ++nLocal19;
     }
     int nLocal20 = sub_00000001403D26B0(sub_0000000140B000C0(&tLocal18));
-    nLocal19 = ((Object_140AF52E0_5*)sub_0000000140344000(&nLocal19, &nLocal20))->n00;
+    nLocal19 = ((Object_140AF52E0_5*)Min(&nLocal19, &nLocal20))->n00;
     sub_0000000140B00000(pArg6, (void*)(unsigned long long)(nLocal19 - nLocal3));
     for (; nLocal3 < nLocal19; ++nLocal3)
     {

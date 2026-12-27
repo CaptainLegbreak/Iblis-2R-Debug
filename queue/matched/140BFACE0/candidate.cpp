@@ -1,5 +1,7 @@
 // An attack with the weapon in hand: shoots its missile, or strikes the target with the charge-up skills' damage.
 // iblis: std:c++17
+#include "D2Common/CmnAccess.h"
+
 struct D2DamageStrc;
 struct D2GameStrc;
 struct UNIT;
@@ -70,7 +72,6 @@ struct D2DamageStrc
     ~D2DamageStrc();   // 0x0000000140BC19B0
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 UNIT* sub_0000000140BE2AC0(UNIT*);   // 0x0000000140BE2AC0
 int ITEMSGetType(void*);   // 0x0000000140A42620
@@ -83,7 +84,6 @@ int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BC5F60(void*, void*);   // 0x0000000140BC5F60
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 short sub_0000000140C1EC00(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, int nToHit, bool bArg5, int nArg6);   // 0x0000000140C1EC00
 // iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
@@ -101,7 +101,6 @@ D2DamageStrc* sub_0000000140C22720(UNIT*, UNIT*);   // 0x0000000140C22720
 void sub_0000000140E4D0D0(D2GameStrc*, UNIT*, int, D2DamageStrc*);   // 0x0000000140E4D0D0
 void Drain(D2GameStrc*, UNIT*, UNIT*, int, bool);   // 0x0000000140C1E780
 // iblis: differs the types here are placeholders, and the code is the same
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void sub_0000000140BE7B20(D2GameStrc*, UNIT*);   // 0x0000000140BE7B20
 // iblis: differs the types here are placeholders, and the code is the same
 
@@ -132,7 +131,7 @@ int sub_0000000140BFACE0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     D2DamageStrc tDamage = {};
     tDamage.tHead.wResultFlags = sub_0000000140C1EC00(ptGame, hUnit, hTarget, StatsGetCurrentStat(hUnit, 325, 0), bFlag, 0);
     tDamage.tHead.n00 |= 2;
-    sub_0000000140E4CD60((D2GameStrc*)ptGame, hUnit, (D2DamageStrc*)&tDamage);
+    sub_0000000140E4CD60(ptGame, hUnit, (D2DamageStrc*)&tDamage);
     sub_0000000140C21650(ptGame, hUnit, hTarget, &tDamage, 0, 128);
     sub_0000000140E4CEF0(ptGame, hUnit, &tDamage);
     sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (D2DamageStrc*)&tDamage, 128);

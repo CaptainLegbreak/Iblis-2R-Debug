@@ -4,7 +4,10 @@
  "target": "MONSTERMODE_StartNeutral",
  "problems": [],
  "functions_verified": [
-  "0x0000000140C1A930"
+  "0x0000000140C1A930",
+  "0x0000000140C1D620",
+  "0x0000000140C1DD20",
+  "0x0000000140C1DDE0"
  ],
  "imports": {},
  "source_sha256": "1c7075ee9a6b88e149976f4dc31cf553dede0ab4fd95b9401e640a3ce06a908a",
@@ -17,5 +20,21 @@
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-25 14:09:30"
+ "verified": "2026-12-25 14:09:30",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2d-q7x4",
+   "verified": "2026-12-27 11:37:01",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x0000000140C1A930",
+    "0x0000000140C1D620",
+    "0x0000000140C1DD20",
+    "0x0000000140C1DDE0"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

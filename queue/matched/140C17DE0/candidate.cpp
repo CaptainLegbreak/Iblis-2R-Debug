@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -28,10 +30,6 @@ struct D2GameStrc
     unsigned char gameVersion;          // 0x106
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_00000001409F4580(void*);   // 0x00000001409F4580
 // iblis: differs the result is used here
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
@@ -63,7 +61,7 @@ void MONSTERMODE_TryDropTreasure(D2GameStrc* pArg1, D2ModeChangeStrc* pArg2, int
     D2_ASSERT_TEXT(hRoom, "hRoom");
     int nLocal6 = (short)UnitGetClassEx((UNIT*)hUnit, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp", 555);
     unsigned char nLocal7 = pArg1->gameVersion;
-    void* ptMonsterStats = sub_00000001403A85A0(nLocal7, nLocal6);
+    void* ptMonsterStats = ((void*)DATATBLS_GetMonStatsTxtRecord(nLocal7, nLocal6));
 #line 556 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
     D2_ASSERT_TEXT(ptMonsterStats, "ptMonsterStats");
     MONSTERMODE_DropTreasure(pArg1, hUnit, 0, pArg2);

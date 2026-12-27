@@ -1,6 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 #include "D2HaltAssert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -158,8 +159,6 @@ extern char g_00000001499B9270[];   // 0x00000001499B9270
 void* ZoneScoped(Object_14033A3B0*, void*, unsigned char);   // 0x000000014033A3B0
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void* sub_00000001403558F0(Object_1403558F0*, void*);   // 0x00000001403558F0
-int DataTablesGetMonsterCount(unsigned char);   // 0x00000001403A8560
-short sub_00000001403A8E10(unsigned char, int);   // 0x00000001403A8E10
 unsigned long long SStrLen(char const*);   // 0x00000001403B7930
 void ReleaseBuffer(Buffer&);   // 0x0000000140427010
 void* sub_000000014049A420(void*);   // 0x000000014049A420
@@ -179,9 +178,9 @@ int sub_000000014054AFB0(Object_14054AFB0*);   // 0x000000014054AFB0
 void sub_000000014054BA60(char*);   // 0x000000014054BA60
 void* DataTablesGetItemStatsByCode(unsigned char, unsigned int, Object_14095E090_1*);   // 0x000000014095E090
 void* sub_0000000140A2A9E0(unsigned char, Object_140A2A9E0_1*, int, int, int, int, int);   // 0x0000000140A2A9E0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140A8D6D0(unsigned char, int, Object_140A8D6D0_1*);   // 0x0000000140A8D6D0
 int sub_0000000140A8ED40(unsigned char);   // 0x0000000140A8ED40
-int sub_0000000140ADECE0(unsigned char, short);   // 0x0000000140ADECE0
 void sub_0000000140B3BD10(void*, void*);   // 0x0000000140B3BD10
 int sub_0000000140B3F690(unsigned char, int, int);   // 0x0000000140B3F690
 void sub_0000000140B3F8C0(void**, int);   // 0x0000000140B3F8C0

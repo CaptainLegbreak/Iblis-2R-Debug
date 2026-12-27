@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Record_1400C5F30;
 struct Record_1400C5F30
@@ -10,20 +13,22 @@ struct Record_1400C5F30
 };
 
 int sub_00000001403A66D0(int);   // 0x00000001403A66D0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 int sub_00000001404AA320(int*);   // 0x00000001404AA320
 int sub_00000001404D38A0(void*);   // 0x00000001404D38A0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140571070(int);   // 0x0000000140571070
 void* sub_0000000140618580(void*, void*);   // 0x0000000140618580
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AE7410(unsigned char, void*, void*, int, int, int);   // 0x0000000140AE7410
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140AF89F0
 int sub_0000000140AF89F0(unsigned char nArg1, int nArg2, int nArg3, void* pArg4, int nArg5, unsigned int nArg6, int nArg7)
 {
-    Record_1400C5F30* pLocal1 = sub_00000001403A81B0(nArg1, nArg2);
+    Record_1400C5F30* pLocal1 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nArg1, nArg2));
     if (!pLocal1)
         return 0;
-    Record_1400C5F30* pLocal2 = sub_00000001403A81B0(nArg1, nArg3);
+    Record_1400C5F30* pLocal2 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nArg1, nArg3));
     if (!pLocal2)
         return 0;
     int nLocal3 = sub_0000000140AE7410(nArg1, nullptr, pArg4, pLocal2->nBC, nArg3, nArg5);

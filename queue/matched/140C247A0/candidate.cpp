@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -39,8 +43,6 @@ struct D2GameStrc
     int nFrame;                         // 0x170
 };
 
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 void* sub_0000000140618580(Object_140618580*, Object_140618580_1*);   // 0x0000000140618580
 void sub_0000000140911120(UNIT*, D2StatListExStrc*, int);   // 0x0000000140911120
 // iblis: differs the types here are placeholders, and the code is the same
@@ -53,10 +55,7 @@ void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
 void sub_0000000140915950(Object_140915950*, void*);   // 0x0000000140915950
 void* DATATBLS_GetDifficultyLevelsTxtRecord(unsigned char, int);   // 0x0000000140924E60
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 bool MonsterUniqueTestFlag(UNIT*, unsigned short);   // 0x0000000140A80620
 int sub_0000000140ADBD30(Object_140ADBD30*, UNIT*);   // 0x0000000140ADBD30
@@ -84,7 +83,7 @@ void SUNITDMG_ApplyStun(void* pArg1, void* pArg2, int nArg3)
         }
         int nLocal1 = (short)UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp", 266);
         unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-        Object_140C247A0* pLocal3 = (Object_140C247A0*)sub_00000001403A85A0(nLocal2, nLocal1);
+        Object_140C247A0* pLocal3 = (Object_140C247A0*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
         if (!pLocal3->n68)
         {
             return;

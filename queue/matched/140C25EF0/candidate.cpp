@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 struct D2MonStatsTxt;
@@ -25,11 +28,7 @@ struct Object_140C25EF0_3
     int n1C;                            // 0x1C
 };
 
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 int sub_0000000140916770(UNIT*, int, void*, int);   // 0x0000000140916770
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_0000000140C2EF60(unsigned char, int, int);   // 0x0000000140C2EF60
 
 // 0x0000000140C25EF0
@@ -41,7 +40,7 @@ void SUNITDMG_AddMonTypeDamagePercent(void* pArg1, void* pArg2, Object_140C25EF0
     }
     int nLocal1 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp", 947);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-    D2MonStatsTxt* pLocal3 = (D2MonStatsTxt*)sub_00000001403A85A0(nLocal2, nLocal1);
+    D2MonStatsTxt* pLocal3 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
     if (pLocal3 && pLocal3->wMonStatsEx > 0)
     {
         int nLocal4 = pLocal3->wMonStatsEx;

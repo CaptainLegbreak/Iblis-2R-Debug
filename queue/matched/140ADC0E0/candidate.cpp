@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct Object_140ADC0E0;
@@ -19,14 +22,6 @@ struct D2SkillsTxt
     char c113;                              // 0x113
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int DataTablesGetMonsterCount(unsigned char);   // 0x00000001403A8560
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 
 // 0x0000000140ADC0E0
 int sub_0000000140ADC0E0(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int* pArg5, int* pArg6, int* pArg7)
@@ -35,7 +30,7 @@ int sub_0000000140ADC0E0(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int* pArg
     {
         int nLocal1 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp", 412);
         unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-        Object_140ADC0E0* pLocal3 = (Object_140ADC0E0*)sub_00000001403A85A0(nLocal2, nLocal1);
+        Object_140ADC0E0* pLocal3 = (Object_140ADC0E0*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
         if (!pLocal3)
             return -1;
         int nLocal4 = pLocal3->n54;

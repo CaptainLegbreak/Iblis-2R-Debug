@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_140BE2E20;
 struct Object_140BE2E20_1;
@@ -21,8 +24,6 @@ struct Object_140BE18C0_1
     Object_140BE18C0_2 a60[1];
 };
 
-void* sub_000000014038E4C0(unsigned char, int);   // 0x000000014038E4C0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void sub_0000000140BE2E20(Object_140BE2E20_1*, void*, void*, int, Object_140BE2E20*);   // 0x0000000140BE2E20
 
 struct Frame_140BE18C0_1
@@ -42,7 +43,7 @@ void PLAYER_CreateStartItemsFromCharStatsTxt(void* pArg1, D2GameStrc* pArg2, uns
     tFrame1.nLocal1 = nArg3;
     tFrame1.nLocal2 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp", 300);
     tFrame1.nLocal3 = pArg2->gameVersion;
-    tFrame1.pLocal4 = (Object_140BE18C0_1*)sub_000000014038E4C0(tFrame1.nLocal3, tFrame1.nLocal2);
+    tFrame1.pLocal4 = (Object_140BE18C0_1*)((void*)sub_000000014038E4C0(tFrame1.nLocal3, tFrame1.nLocal2));
     if (!tFrame1.pLocal4)
     {
         return;

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 enum class E8 : unsigned char {};
 struct Object_140A04F50;
@@ -25,11 +28,7 @@ struct Object_140C0C580_2
     char _unk0x24[0x14];
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* D2MonsterLevelOverrideStrc(Object_140A04F50*);   // 0x0000000140A04F50
 bool MonsterUniqueTestFlag(UNIT*, unsigned short);   // 0x0000000140A80620
 void* sub_0000000140A8EAC0(unsigned char, unsigned short, int);   // 0x0000000140A8EAC0
@@ -45,7 +44,7 @@ void* sub_0000000140C0C580(D2GameStrc* pArg1, void* pArg2, unsigned short nArg3)
     {
         int nLocal2 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0x1207);
         unsigned char nLocal3 = (unsigned char)pArg1->gameVersion;
-        Object_140C0C580_1* pLocal4 = (Object_140C0C580_1*)sub_00000001403A85A0(nLocal3, nLocal2);
+        Object_140C0C580_1* pLocal4 = (Object_140C0C580_1*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal3, nLocal2));
         bool nLocal5 = pArg1->gameVersion != (E8)1 && pArg1->bDifficultyLevel > 0 && pLocal4 && !(pLocal4->a3C[0] & ((int*)gdwBitMasks)[2]) && !(pLocal4->a3C[0] & ((int*)gdwBitMasks)[6]);
         if (nLocal5 || sub_0000000140ADC090(pArg2))
         {

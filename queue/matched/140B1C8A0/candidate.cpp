@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -33,10 +35,6 @@ struct Object_140B1C8A0_1
     Object_140B1C8A0_3 a94[1];
 };
 
-void* sub_000000014040F000(unsigned char, int);   // 0x000000014040F000
-void* sub_00000001408B8550(unsigned char, int);   // 0x00000001408B8550
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_0000000140A3F7E0(UNIT*);   // 0x0000000140A3F7E0
 int sub_0000000140A40920(UNIT*);   // 0x0000000140A40920
 int ITEMS_GetSetItemsMask(void*, void*, int);   // 0x0000000140A4A230
@@ -64,12 +62,12 @@ void sub_0000000140B1C8A0(void* pArg1, void* pArg2, int nArg3)
         return;
     }
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg2);
-    Object_140B1C8A0* pLocal2 = (Object_140B1C8A0*)sub_000000014040F000(nLocal1, sub_0000000140A40920((UNIT*)pArg2));
+    Object_140B1C8A0* pLocal2 = (Object_140B1C8A0*)((void*)sub_000000014040F000(nLocal1, sub_0000000140A40920((UNIT*)pArg2)));
     if (!pLocal2)
     {
         return;
     }
-    Object_140B1C8A0_1* pLocal3 = (Object_140B1C8A0_1*)sub_00000001408B8550(nLocal1, pLocal2->n30);
+    Object_140B1C8A0_1* pLocal3 = (Object_140B1C8A0_1*)((void*)sub_00000001408B8550(nLocal1, pLocal2->n30));
     if (!pLocal3)
     {
         return;

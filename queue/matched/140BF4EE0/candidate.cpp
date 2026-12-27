@@ -1,5 +1,6 @@
 // A channelled missile on one target: keeps its state and its missile alive while the player goes on with the same target.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2StatListExStrc;
 struct D2StatListStrc;
@@ -46,8 +47,6 @@ struct D2SkillsTxt
 };
 void sub_0000000140BFC840(unsigned char, UNIT*, int, D2StatListStrc*);   // 0x0000000140BFC840
 
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
 // iblis: differs the types here are placeholders, and the code is the same
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
@@ -72,8 +71,6 @@ int MISSILE_GetFramesLeft(UNIT*);   // 0x0000000140AF0670
 int sub_0000000140AF0A60(UNIT*);   // 0x0000000140AF0A60
 void sub_0000000140AF0560(UNIT*, int);   // 0x0000000140AF0560
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 void sub_0000000140AF6300(void*, UNIT*);   // 0x0000000140AF6300
 void MISSILE_SetHomeType(UNIT*, UNIT*);   // 0x0000000140AF2860

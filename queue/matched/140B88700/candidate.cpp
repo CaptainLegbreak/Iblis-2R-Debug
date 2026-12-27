@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
 #include "D2R/Drlg.h"
+#include "D2Common/CmnRand.h"
 
 // The check that stays in every build: the same record under another title, and 2 where an assert has true.
 struct VerifySite
@@ -34,8 +36,6 @@ struct Object_140B88700
 
 extern int g_0000000145D00420[];   // 0x0000000145D00420
 extern Object_140B88700_2 g_0000000145D00430[];   // 0x0000000145D00430
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409AF830(unsigned char, int);   // 0x00000001409AF830
 void sub_0000000140B629A0(unsigned char, DRLG_LEVEL*, int, int, int, int, bool);   // 0x0000000140B629A0
 // iblis: differs the types here are placeholders, and the code is the same
@@ -61,7 +61,7 @@ void sub_0000000140B88700(unsigned char nArg1, DRLG_LEVEL* ptDrlgLevel)
         nLocal4 = pLocal1->an0C[(unsigned long long)(unsigned int)pLocal2->n850] / 32;
         nLocal5 = pLocal1->an18[(unsigned long long)(unsigned int)pLocal2->n850] / 32;
         nLocal6 = 0;
-        nLocal3 = sub_0000000140491090(&ptDrlgLevel->tSeed, ptDrlgLevel->n1D0 == 3 ? 6 : 2);
+        nLocal3 = sub_0000000140491090((D2SeedStrc*)(&ptDrlgLevel->tSeed), ptDrlgLevel->n1D0 == 3 ? 6 : 2);
         nFileIndex = 0;
 #line 41 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutJung.cpp"
         BC_VERIFY(ptDrlgLevel->pnJungleDefs);

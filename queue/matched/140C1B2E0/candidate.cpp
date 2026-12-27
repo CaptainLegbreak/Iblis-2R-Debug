@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct Object_1409E97E0;
@@ -16,15 +19,10 @@ struct Object_140C1B2E0
     UNIT* p08;                              // 0x08
 };
 
-short sub_00000001403A8E10(unsigned char, unsigned int);   // 0x00000001403A8E10
-// iblis: differs the types here are placeholders, and the code is the same
-int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
-int sub_000000014049F0B0(unsigned char, int, int);   // 0x000000014049F0B0
 int PATH_CalculatePath(void*, void*, int, int);   // 0x00000001409E7B60
 int sub_00000001409E9480(void*, int);   // 0x00000001409E9480
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E97E0(Object_1409E97E0*, unsigned char);   // 0x00000001409E97E0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int SUNIT_SetCombatMode(void*, void*, int);   // 0x0000000140C9B2D0
@@ -48,7 +46,7 @@ int sub_0000000140C1B2E0(D2GameStrc* pArg1, Object_140C1B2E0* pArg2)
     sub_00000001409E9480(pLocal6, 8);
     int nLocal7 = sub_00000001403A8EA0(pLocal1);
     unsigned char nLocal8 = pArg1->gameVersion;
-    if (sub_00000001403A8E10(nLocal8, nLocal7) != 78)
+    if (sub_00000001403A8E10(nLocal8, (int)nLocal7) != 78)
         sub_00000001409E97E0((Object_1409E97E0*)pLocal6, 5);
     else
         sub_00000001409E97E0((Object_1409E97E0*)pLocal6, 10);

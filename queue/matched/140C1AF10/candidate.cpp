@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct D2SkillStrc;
@@ -19,9 +22,6 @@ struct Object_140C1AF10
     unsigned char n29;                      // 0x29
 };
 
-short sub_00000001403A8E10(unsigned char, unsigned int);   // 0x00000001403A8E10
-// iblis: differs the types here are placeholders, and the code is the same
-int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
 int PATH_CalculatePath(void*, void*, int, int);   // 0x00000001409E7B60
 // iblis: differs the class name of a placeholder constructor is not the function's name
 int sub_00000001409E88A0(D2DynamicPathStrc*);   // 0x00000001409E88A0
@@ -45,7 +45,7 @@ int sub_0000000140C1AF10(D2GameStrc* pArg1, Object_140C1AF10* pArg2)
         {
             int nLocal3;
             unsigned char nLocal4;
-            if ((nLocal3 = sub_00000001403A8EA0(pLocal1), (nLocal4 = pArg1->gameVersion, sub_00000001403A8E10(nLocal4, nLocal3))) == 110)
+            if ((nLocal3 = sub_00000001403A8EA0(pLocal1), (nLocal4 = pArg1->gameVersion, sub_00000001403A8E10(nLocal4, (int)nLocal3))) == 110)
             {
                 PATH_CalculatePath(pLocal2, pLocal1, 0, 1);
                 SUNIT_SetCombatMode(pArg1, pLocal1, pArg2->n00);

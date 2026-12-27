@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct D2SkillsTxt;
@@ -21,8 +24,6 @@ struct D2GameStrc
     unsigned char gameVersion;          // 0x106
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
 // iblis: differs this caller does not show the class behind the pointer
@@ -41,7 +42,6 @@ void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
 void UNITS_SetFlag(UNIT*, int, int);   // 0x00000001409F3AA0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void sub_00000001409F65C0(Object_1409F65C0*, int);   // 0x00000001409F65C0
 // iblis: differs the types here are placeholders, and the code is the same

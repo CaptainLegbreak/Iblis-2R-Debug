@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2AiControlStrc;
 struct D2ClientStrc;
@@ -48,18 +51,12 @@ struct Object_140B91C50_3
 
 extern void* g_0000000149E92DE0;   // 0x0000000149E92DE0
 bool StartsWith(void*, void*);   // 0x00000001403624E0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int DataTablesGetMonsterCount(unsigned char);   // 0x00000001403A8560
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void sub_0000000140B90C40(void*, void*, int);   // 0x0000000140B90C40
 // iblis: differs the object is seen here through a placeholder type of this unit
 void* sub_0000000140B91170();   // 0x0000000140B91170
 void sub_0000000140B919E0(void*, void*, int, int, void*);   // 0x0000000140B919E0
-D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
 void sub_0000000140BEF0B0(UNIT*, int, unsigned int, int);   // 0x0000000140BEF0B0
 void sub_0000000140BF28F0(UNIT*, int, int, int);   // 0x0000000140BF28F0
 UNIT* CLIENTS_GetPlayerFromClient(D2ClientStrc*, int);   // 0x0000000140C82910
@@ -109,7 +106,7 @@ void sub_0000000140B91C50(void* pArg1, int nArg2)
                 sub_0000000140B90C40(pLocal2, (void*)"Error: Invalid monster id", 1);
                 return;
             }
-            Object_140B91C50_3* pLocal5 = (Object_140B91C50_3*)sub_00000001403A85A0(pLocal2->gameVersion, (short)(*(unsigned short*)((char*)&nLocal4 + 0)));
+            Object_140B91C50_3* pLocal5 = (Object_140B91C50_3*)((void*)DATATBLS_GetMonStatsTxtRecord(pLocal2->gameVersion, (short)(*(unsigned short*)((char*)&nLocal4 + 0))));
             if (!pLocal5)
             {
                 sub_0000000140B90C40(pLocal2, (void*)"Error: Monster has no stats", 1);

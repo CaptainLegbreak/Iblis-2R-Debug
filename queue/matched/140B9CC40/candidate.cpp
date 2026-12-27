@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Based on Iblis-Codex GAME_GetMonsterDescription (Source/D2Game/GAME/Game.cpp).
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2MonStatsTxt
 {
@@ -7,8 +9,6 @@ struct D2MonStatsTxt
     unsigned short wNameStr;                    // +0x36
 };
 
-const D2MonStatsTxt* DATATBLS_GetMonStatsTxtRecord(unsigned char nDataSet, int nClassId);   // 0x00000001403A85A0
-// iblis: differs verified name or prototype; this translation unit keeps its own declaration
 // Call redirected by D2RLoader to D2RCore GetNamespacedStringById; original callee unknown.
 const unsigned short* D2LANG_GetStringById_Unknown(unsigned short nStringId);   // 0x0000000140F44550
 // iblis: differs verified name or prototype; this translation unit keeps its own declaration

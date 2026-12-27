@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Record_1400C5F30;
 struct UNIT;
@@ -10,12 +13,11 @@ struct Record_1400C5F30
     int n1C8;                               // 0x1C8
 };
 
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_0000000140502C70(void*, void*, void*);   // 0x0000000140502C70
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409EAAC0();   // 0x00000001409EAAC0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_0000000140AE7410(unsigned char, void*, void*, int, int, int);   // 0x0000000140AE7410
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 int sub_0000000140AF0B40(void*);   // 0x0000000140AF0B40
 // iblis: differs the class name of a placeholder constructor is not the function's name
@@ -29,7 +31,7 @@ int sub_0000000140AF4AB0(UNIT* pArg1, void* pArg2)
     {
         int nLocal2 = sub_0000000140AF0B40(pArg1);
         unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pArg1);
-        Record_1400C5F30* pLocal4 = sub_00000001403A81B0(nLocal3, nLocal2);
+        Record_1400C5F30* pLocal4 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal3, nLocal2));
         if (pLocal4)
         {
             int nLocal5 = sub_0000000140AF0030(pArg1);

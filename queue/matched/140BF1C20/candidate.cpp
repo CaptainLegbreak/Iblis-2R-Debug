@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct D2SkillsTxt;
@@ -13,18 +15,20 @@ struct D2SkillsTxt
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;                 // 0x106
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void UNITS_SetFlag(UNIT*, int, int);   // 0x00000001409F3AA0
 void sub_00000001409F65C0(Object_1409F65C0*, int);   // 0x00000001409F65C0
+// iblis: differs the types here are placeholders, and the code is the same
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 int sub_0000000140BF59E0(void*, void*, int, int, int, int, int);   // 0x0000000140BF59E0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BFBD50(void*, void*, int, int, int, int);   // 0x0000000140BFBD50
+// iblis: differs the types here are placeholders, and the code is the same
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 
 // 0x0000000140BF1C20
@@ -33,8 +37,8 @@ void sub_0000000140BF1C20(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, 
     int nLocal1 = nArg3;
     int nLocal2 = nArg4;
     int nSkillCastId = nArg5;
-    D2SkillsTxt* pLocal3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->nDataSet, nLocal2);
-    if (!pLocal3 || pLocal3->nA0 < 0 || pLocal3->nA0 >= DataTablesGetNumStates(pArg1->nDataSet))
+    D2SkillsTxt* pLocal3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal2);
+    if (!pLocal3 || pLocal3->nA0 < 0 || pLocal3->nA0 >= DataTablesGetNumStates(pArg1->gameVersion))
     {
         EVENT_DeleteEvent(pArg1, pArg2, 9, nLocal1);
         return;

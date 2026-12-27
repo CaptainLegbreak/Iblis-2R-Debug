@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_140B19960;
 struct Object_140B19960_1;
@@ -17,7 +20,6 @@ struct Object_140B19960
 };
 #pragma pack(pop)
 
-void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
 int sub_0000000140924AD0(unsigned char, void*);   // 0x0000000140924AD0
 
 // 0x0000000140B19960
@@ -25,7 +27,7 @@ int sub_0000000140B19960(unsigned char nArg1, int nArg2, unsigned int nArg3, uns
 {
     if (nArg3 >= 16)
         return 0;
-    Object_140B19960* pLocal1 = (Object_140B19960*)sub_00000001403A83B0(nArg1, nArg2);
+    Object_140B19960* pLocal1 = (Object_140B19960*)((void*)sub_00000001403A83B0(nArg1, nArg2));
     if (!pLocal1)
         return 0;
     if (pLocal1->an15[(unsigned long long)nArg3] <= nArg4)

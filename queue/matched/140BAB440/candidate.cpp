@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -45,9 +47,6 @@ struct Object_140BAB440_4
 
 void* sub_0000000140366AB0(void*, void*);   // 0x0000000140366AB0
 int sub_0000000140367BA0(void*, void*, ...);   // 0x0000000140367BA0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 void* sub_00000001403BE0C0(void*, void*);   // 0x00000001403BE0C0
 void* sub_0000000140670D20(void*, void*);   // 0x0000000140670D20
 int fprintf(void*, void*, ...);   // 0x0000000140905B70
@@ -56,7 +55,6 @@ void sub_000000014090CBB0(ROOM*, int, int);   // 0x000000014090CBB0
 void* sub_0000000140924740(unsigned char, UNIT*, unsigned char*, int);   // 0x0000000140924740
 D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_0000000140A3F7E0(UNIT*);   // 0x0000000140A3F7E0
 int ITEMSIsA(UNIT*, int);   // 0x0000000140A411A0
@@ -195,7 +193,7 @@ int sub_0000000140BAB440(D2GameStrc* pArg1, void* pArg2, void* pArg3)
         return 0;
     }
     int nLocal17 = RoomGetLevelID(pLocal13);
-    Object_140BAB440_1* ptMonsterStats = (Object_140BAB440_1*)sub_00000001403A85A0(pArg1->gameVersion, nLocal1);
+    Object_140BAB440_1* ptMonsterStats = (Object_140BAB440_1*)((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nLocal1));
 #line 1101 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp"
     D2_ASSERT_TEXT(ptMonsterStats, "ptMonsterStats");
     int nLocal19 = sub_0000000140C09330((UNIT*)pLocal16, nLocal17);
@@ -283,7 +281,7 @@ int sub_0000000140BAB440(D2GameStrc* pArg1, void* pArg2, void* pArg3)
     int nLocal40 = UnitGetIdEx((UNIT*)pLocal16, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0x4BA);
     void* pLocal41 = UnitGetRoom((UNIT*)pLocal16);
     sub_000000014090CBB0((ROOM*)pLocal41, 1, nLocal40);
-    sub_0000000140C98F80((D2GameStrc*)pArg1, (D2UnitStrc*)pLocal16);
+    sub_0000000140C98F80(pArg1, (D2UnitStrc*)pLocal16);
     fclose(pLocal20);
     return 1;
 }

@@ -1,7 +1,9 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstdlib>
 #include "D2HaltAssert.h"
 #include "D2R/Drlg.h"
+#include "D2Common/CmnRand.h"
 
 bool sub_00000001408B7C80(D2AssertSite*, const char*, ...);   // 0x00000001408B7C80
 #define D2_ASSERT_MESSAGE(expr, message) \
@@ -31,8 +33,6 @@ extern int g_0000000149E90C44;   // 0x0000000149E90C44
 extern unsigned char g_0000000149E90C48;   // 0x0000000149E90C48
 extern bool g_0000000149E90C49;   // 0x0000000149E90C49
 extern int g_0000000149E90C4C;   // 0x0000000149E90C4C
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409A7420(void*);   // 0x00000001409A7420
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409A7A30(void*);   // 0x00000001409A7A30
@@ -112,35 +112,35 @@ void sub_0000000140B5A040(unsigned char nArg1, DRLG_LEVEL* ptDrlgLevel)
     switch (ptDrlgLevel->n1E0)
     {
     case 3:
-        sub_0000000140B5C030((DRLG_LEVEL*)ptDrlgLevel);
+        sub_0000000140B5C030(ptDrlgLevel);
         DRLGMAZE_PlaceAct1CaveStuff(ptDrlgLevel);
         break;
     case 4:
-        sub_0000000140B5C030((DRLG_LEVEL*)ptDrlgLevel);
+        sub_0000000140B5C030(ptDrlgLevel);
         DRLGMAZE_PlaceAct1CryptStuff(ptDrlgLevel);
         break;
     case 7:
-        sub_0000000140B5BDD0((DRLG_LEVEL*)ptDrlgLevel, 2);
-        sub_0000000140B5C030((DRLG_LEVEL*)ptDrlgLevel);
+        sub_0000000140B5BDD0(ptDrlgLevel, 2);
+        sub_0000000140B5C030(ptDrlgLevel);
         break;
     case 8:
-        sub_0000000140B5BDD0((DRLG_LEVEL*)ptDrlgLevel, 2);
-        sub_0000000140B5C030((DRLG_LEVEL*)ptDrlgLevel);
+        sub_0000000140B5BDD0(ptDrlgLevel, 2);
+        sub_0000000140B5C030(ptDrlgLevel);
         DRLGMAZE_PlaceAct1JailStuff(ptDrlgLevel);
         break;
     case 10:
-        sub_0000000140B5C4F0((DRLG_LEVEL*)ptDrlgLevel, ptDrlgLevel->eLevelId == 34 ? 1 : 0);
-        sub_0000000140B5C030((DRLG_LEVEL*)ptDrlgLevel);
+        sub_0000000140B5C4F0(ptDrlgLevel, ptDrlgLevel->eLevelId == 34 ? 1 : 0);
+        sub_0000000140B5C030(ptDrlgLevel);
         DRLGMAZE_PlaceAct1CatacombsStuff(ptDrlgLevel);
         break;
     case 13:
-        sub_0000000140B5BDD0((DRLG_LEVEL*)ptDrlgLevel, 2);
-        sub_0000000140B5C030((DRLG_LEVEL*)ptDrlgLevel);
+        sub_0000000140B5BDD0(ptDrlgLevel, 2);
+        sub_0000000140B5C030(ptDrlgLevel);
         DRLGMAZE_ScanReplaceSpecialAct2SewersPresets(ptDrlgLevel);
         break;
     case 14:
     case 15:
-        sub_0000000140B5BDD0((DRLG_LEVEL*)ptDrlgLevel, 2);
+        sub_0000000140B5BDD0(ptDrlgLevel, 2);
         break;
     case 17:
         if (ptDrlgLevel->eLevelId == 61)
@@ -148,13 +148,13 @@ void sub_0000000140B5A040(unsigned char nArg1, DRLG_LEVEL* ptDrlgLevel)
         else
         {
             DRLGMAZE_PlaceAct2TombPrev_Act5BaalPrev(ptDrlgLevel);
-            sub_0000000140B5C030((DRLG_LEVEL*)ptDrlgLevel);
+            sub_0000000140B5C030(ptDrlgLevel);
             DRLGMAZE_PlaceAct2TombStuff(ptDrlgLevel);
         }
         break;
     case 18:
-        sub_0000000140B5BDD0((DRLG_LEVEL*)ptDrlgLevel, 2);
-        sub_0000000140B5C030((DRLG_LEVEL*)ptDrlgLevel);
+        sub_0000000140B5BDD0(ptDrlgLevel, 2);
+        sub_0000000140B5C030(ptDrlgLevel);
         DRLGMAZE_PlaceAct2LairStuff(ptDrlgLevel);
         break;
     case 19:
@@ -162,42 +162,42 @@ void sub_0000000140B5A040(unsigned char nArg1, DRLG_LEVEL* ptDrlgLevel)
         sub_0000000140B5DF00(ptDrlgLevel);
         break;
     case 23:
-        sub_0000000140B5BDD0((DRLG_LEVEL*)ptDrlgLevel, 2);
+        sub_0000000140B5BDD0(ptDrlgLevel, 2);
         break;
     case 22:
-        sub_0000000140B5BDD0((DRLG_LEVEL*)ptDrlgLevel, 2);
-        sub_0000000140B5C030((DRLG_LEVEL*)ptDrlgLevel);
+        sub_0000000140B5BDD0(ptDrlgLevel, 2);
+        sub_0000000140B5C030(ptDrlgLevel);
         DRLGMAZE_PlaceAct3MephistoStuff(ptDrlgLevel);
         break;
     case 24:
-        sub_0000000140B5BDD0((DRLG_LEVEL*)ptDrlgLevel, 2);
-        sub_0000000140B5C030((DRLG_LEVEL*)ptDrlgLevel);
+        sub_0000000140B5BDD0(ptDrlgLevel, 2);
+        sub_0000000140B5C030(ptDrlgLevel);
         sub_0000000140B5DF70(ptDrlgLevel);
         break;
     case 25:
         if (ptDrlgLevel->eLevelId == 92)
         {
-            sub_0000000140B5BDD0((DRLG_LEVEL*)ptDrlgLevel, 5);
-            ptRoom = (DRLG_ROOM*)sub_0000000140B5B680((DRLG_LEVEL*)ptDrlgLevel, 709, 735, -1, 0);
+            sub_0000000140B5BDD0(ptDrlgLevel, 5);
+            ptRoom = (DRLG_ROOM*)sub_0000000140B5B680(ptDrlgLevel, 709, 735, -1, 0);
 #line 2463 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
             BC_VERIFY(ptRoom);
-            ptRoom = (DRLG_ROOM*)sub_0000000140B5B680((DRLG_LEVEL*)ptDrlgLevel, 710, 736, -1, 0);
+            ptRoom = (DRLG_ROOM*)sub_0000000140B5B680(ptDrlgLevel, 710, 736, -1, 0);
 #line 2465 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
             BC_VERIFY(ptRoom);
-            ptRoom = (DRLG_ROOM*)sub_0000000140B5B680((DRLG_LEVEL*)ptDrlgLevel, 713, 737, -1, 0);
+            ptRoom = (DRLG_ROOM*)sub_0000000140B5B680(ptDrlgLevel, 713, 737, -1, 0);
 #line 2467 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
             BC_VERIFY(ptRoom);
-            ptRoom = (DRLG_ROOM*)sub_0000000140B5B680((DRLG_LEVEL*)ptDrlgLevel, 714, 738, -1, 0);
+            ptRoom = (DRLG_ROOM*)sub_0000000140B5B680(ptDrlgLevel, 714, 738, -1, 0);
 #line 2469 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
             BC_VERIFY(ptRoom);
         }
         else
-            sub_0000000140B5BDD0((DRLG_LEVEL*)ptDrlgLevel, 2);
-        sub_0000000140B5C030((DRLG_LEVEL*)ptDrlgLevel);
+            sub_0000000140B5BDD0(ptDrlgLevel, 2);
+        sub_0000000140B5C030(ptDrlgLevel);
         sub_0000000140B5E010(ptDrlgLevel);
         break;
     case 28:
-        sub_0000000140B5C030((DRLG_LEVEL*)ptDrlgLevel);
+        sub_0000000140B5C030(ptDrlgLevel);
         break;
     case 33:
         switch (ptDrlgLevel->eLevelId)
@@ -205,7 +205,7 @@ void sub_0000000140B5A040(unsigned char nArg1, DRLG_LEVEL* ptDrlgLevel)
         case 114:
 #line 2490 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
             D2_ASSERT(ptDrlgLevel->ptRoomFirst);
-            nLocal1 = sub_0000000140491090(&ptRoom->ptDrlgLevel->tSeed, 2) ? 0x40E : 0x40F;
+            nLocal1 = sub_0000000140491090((D2SeedStrc*)(&ptRoom->ptDrlgLevel->tSeed), 2) ? 0x40E : 0x40F;
             sub_0000000140B5AF30(ptDrlgLevel->ptRoomFirst, nLocal1, -1, 0);
             break;
         case 116:
@@ -215,22 +215,22 @@ void sub_0000000140B5A040(unsigned char nArg1, DRLG_LEVEL* ptDrlgLevel)
             sub_0000000140B5AF30(ptDrlgLevel->ptRoomFirst, 0x411, -1, 0);
             break;
         default:
-            sub_0000000140B5BDD0((DRLG_LEVEL*)ptDrlgLevel, 2);
-            sub_0000000140B5C030((DRLG_LEVEL*)ptDrlgLevel);
+            sub_0000000140B5BDD0(ptDrlgLevel, 2);
+            sub_0000000140B5C030(ptDrlgLevel);
             DRLGMAZE_PlaceAct5IceStuff(ptDrlgLevel);
         }
         break;
     case 32:
-        sub_0000000140B5BDD0((DRLG_LEVEL*)ptDrlgLevel, 2);
+        sub_0000000140B5BDD0(ptDrlgLevel, 2);
         DRLGMAZE_PlaceAct5TempleStuff(ptDrlgLevel);
         break;
     case 34:
         DRLGMAZE_PlaceAct2TombPrev_Act5BaalPrev(ptDrlgLevel);
-        sub_0000000140B5C030((DRLG_LEVEL*)ptDrlgLevel);
+        sub_0000000140B5C030(ptDrlgLevel);
         DRLGMAZE_PlaceAct5BaalStuff(ptDrlgLevel);
         break;
     case 35:
-        sub_0000000140B5C360((DRLG_LEVEL*)ptDrlgLevel);
+        sub_0000000140B5C360(ptDrlgLevel);
         break;
     default:
 #line 2527 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
@@ -279,5 +279,5 @@ void sub_0000000140B5A040(unsigned char nArg1, DRLG_LEVEL* ptDrlgLevel)
         }
     }
     DRLGMAZE_RollAct_1_2_3_BasicPresets(ptDrlgLevel);
-    sub_0000000140B5F4C0(nArg1, (DRLG_LEVEL*)ptDrlgLevel);
+    sub_0000000140B5F4C0(nArg1, ptDrlgLevel);
 }

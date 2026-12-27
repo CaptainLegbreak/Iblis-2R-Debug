@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -53,8 +55,6 @@ extern unsigned int g_00000001499AD784;   // 0x00000001499AD784
 extern char g_00000001499AD788[];   // 0x00000001499AD788
 extern unsigned int g_00000001499AD794;   // 0x00000001499AD794
 int sub_0000000140362420(void*, void*, void*, ...);   // 0x0000000140362420
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-int sub_00000001403A8D60(unsigned char, int, int);   // 0x00000001403A8D60
 int COMPOSIT_GetWeaponClassCode(void*, int, int, int, void*, Object_140AEE920*, unsigned char);   // 0x0000000140AEE920
 void sub_0000000140AEF200(Object_140AEF200*, int);   // 0x0000000140AEF200
 void* sub_0000000140B09CA0(unsigned char, int, int);   // 0x0000000140B09CA0
@@ -127,7 +127,7 @@ void D2Common_10884_COMPOSIT_unk(void* pArg1, int nArg2, int nArg3, int nArg4, v
     }
     case 1:
     {
-        Object_140AED840_5* pLocal9 = (Object_140AED840_5*)sub_00000001403A85A0(nArg11, nArg2);
+        Object_140AED840_5* pLocal9 = (Object_140AED840_5*)((void*)DATATBLS_GetMonStatsTxtRecord(nArg11, nArg2));
         if (!pLocal9)
         {
             break;

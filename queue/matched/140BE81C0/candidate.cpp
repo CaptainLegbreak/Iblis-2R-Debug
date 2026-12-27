@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct D2SkillStrc;
@@ -33,11 +37,7 @@ struct D2SkillStrc
     int nParam1;                        // 0x24
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_00000001403A9410(unsigned char, int);   // 0x00000001403A9410
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
 int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
@@ -94,7 +94,7 @@ int sub_0000000140BE81C0(D2GameStrc* pArg1, void* pArg2, int nArg3, void* pArg4,
         }
         nLocal7 = pLocal8->a24[0] & ((int*)gdwBitMasks)[4] ? true : false;
     }
-    int nLocal9 = PLRMODE_IsEndAnimDue((D2GameStrc*)pArg1, pArg2);
+    int nLocal9 = PLRMODE_IsEndAnimDue(pArg1, pArg2);
     if (pLocal4->n36 > 0)
     {
         if (!(pLocal4->a24[3] & ((int*)gdwBitMasks)[7]))
@@ -176,14 +176,14 @@ int sub_0000000140BE81C0(D2GameStrc* pArg1, void* pArg2, int nArg3, void* pArg4,
         {
             void* pLocal13 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, 140);
             int nLocal14 = STATLIST_GetStatValue(pArg1->gameVersion, (D2StatListStrc*)pLocal13, 164, 0);
-            int nLocal15 = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg2), 100);
+            int nLocal15 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed((UNIT*)pArg2)), 100);
             nLocal12 = nLocal14 > nLocal15;
         }
         if (!nLocal12 && StatsGetState_1409D1C80((UNIT*)pArg2, 42))
         {
             void* pLocal16 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, 42);
             int nLocal17 = STATLIST_GetStatValue(pArg1->gameVersion, (D2StatListStrc*)pLocal16, 164, 0);
-            int nLocal18 = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg2), 100);
+            int nLocal18 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed((UNIT*)pArg2)), 100);
             nLocal12 = nLocal17 > nLocal18;
         }
         return nLocal12 != 0;

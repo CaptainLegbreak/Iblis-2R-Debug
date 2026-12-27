@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnRand.h"
 
 enum
 {
@@ -33,7 +35,6 @@ struct Object_140BF7980
 };
 
 extern int g_0000000145D18808[];   // 0x0000000145D18808
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 
 // 0x0000000140BF7980
@@ -43,7 +44,7 @@ void sub_0000000140BF7980(UNIT* pArg1, Object_140BF7980* pArg2, int nEType, int 
     D2_ASSERT(nEType >= 0 && nEType < NUM_ELEMENTAL_TYPES);
     if (nEType == 10)
     {
-        nEType = g_0000000145D18808[sub_0000000140491090(UNITS_GetSeed(pArg1), 4)];
+        nEType = g_0000000145D18808[sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg1)), 4)];
         if (nArg5 <= 0)
             nArg5 = 50;
         if (pArg7)

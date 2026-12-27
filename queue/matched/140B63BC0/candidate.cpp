@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2HaltAssert.h"
+#include "D2Common/CmnRand.h"
 
 struct Object_140B62500_1;
 struct Object_140B63BC0;
@@ -39,8 +41,6 @@ struct Object_140B63BC0_4
     long long _unk0x00[1];
 };
 
-void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
-// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 bool sub_0000000140B62500(Object_140B62500_1*, int, int);   // 0x0000000140B62500
 void sub_0000000140B815D0(void*, int, int, void*, int);   // 0x0000000140B815D0
@@ -51,7 +51,7 @@ extern int g_0000000145CFB040[];   // 0x0000000145CFB040
 void DRLGOUTDOORS_SpawnAct12Shrines(Object_140B63BC0* pArg1, int nArg2)
 {
     Object_140B63BC0_1* pLocal1 = (Object_140B63BC0_1*)pArg1->p18;
-    int nLocal2 = (int)(long long)sub_0000000140490FC0(&pArg1->n1E4, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Outdoors.cpp", 718);
+    int nLocal2 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg1->n1E4), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Outdoors.cpp"), 718));
     int nLocal3 = pLocal1->nB0 - 2;
     int nLocal4 = pLocal1->nB4 - 2;
     int nLocal5 = nLocal3 * nLocal4;

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_140A6CA10;
 struct UNIT;
@@ -21,11 +24,6 @@ struct Object_140AEE920_2
     int n10;                            // 0x10
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-void* sub_000000014038E4C0(unsigned char, int);   // 0x000000014038E4C0
-void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int ITEMSIsA(UNIT*, int);   // 0x0000000140A411A0
 int sub_0000000140A41B50(UNIT*);   // 0x0000000140A41B50
 int sub_0000000140A41C40(UNIT*);   // 0x0000000140A41C40
@@ -82,7 +80,7 @@ int COMPOSIT_GetWeaponClassCode(void* pArg1, int nArg2, int nArg3, int nArg4, vo
                 }
             }
         }
-        Object_140AEE920_1* pLocal4 = (Object_140AEE920_1*)sub_000000014038E4C0(UnitGetGameVersion((UNIT const*)pArg1), nArg3);
+        Object_140AEE920_1* pLocal4 = (Object_140AEE920_1*)((void*)sub_000000014038E4C0(UnitGetGameVersion((UNIT const*)pArg1), nArg3));
         if (!nArg4 || nArg4 == 17)
         {
             pArg6->n00 = sub_0000000140AEE8C0(pLocal4->n48);
@@ -190,7 +188,7 @@ int COMPOSIT_GetWeaponClassCode(void* pArg1, int nArg2, int nArg3, int nArg4, vo
     }
     case 1:
     {
-        Object_140AEE920_2* pLocal11 = (Object_140AEE920_2*)sub_00000001403A83B0(nArg7, nArg3);
+        Object_140AEE920_2* pLocal11 = (Object_140AEE920_2*)((void*)sub_00000001403A83B0(nArg7, nArg3));
         if (!pLocal11)
         {
             pArg6->n00 = sub_0000000140AEE8C0(0x20687468);

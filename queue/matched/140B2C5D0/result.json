@@ -4,6 +4,12 @@
  "target": "sub_0000000140B2C5D0_GetItemTypeThrowable",
  "problems": [],
  "functions_verified": [
+  "0x00000001403A68B0",
+  "0x00000001403A70C0",
+  "0x00000001403A7830",
+  "0x00000001403A7A40",
+  "0x00000001403A86A0",
+  "0x00000001403A9690",
   "0x0000000140B2C5D0"
  ],
  "imports": {},
@@ -17,5 +23,24 @@
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-25 12:16:22"
+ "verified": "2026-12-25 12:16:22",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2d-q7x4",
+   "verified": "2026-12-27 11:37:01",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x00000001403A68B0",
+    "0x00000001403A70C0",
+    "0x00000001403A7830",
+    "0x00000001403A7A40",
+    "0x00000001403A86A0",
+    "0x00000001403A9690",
+    "0x0000000140B2C5D0"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

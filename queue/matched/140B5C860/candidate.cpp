@@ -1,10 +1,10 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2HaltAssert.h"
 #include "D2R/Drlg.h"
+#include "D2Common/CmnRand.h"
 
 
-void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
-// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140B5B080(DRLG_ROOM*, int);   // 0x0000000140B5B080
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140B5BBD0(void*, int, int);   // 0x0000000140B5BBD0
@@ -18,7 +18,7 @@ void sub_0000000140B5C860(DRLG_LEVEL* ptDrlgLevel)
 #line 1022 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
     D2_HALT_ASSERT_TEXT(ptDrlgLevel->ptRoomFirst, "ptDrlgLevel->ptRoomFirst");
     void* pLocal1 = ptDrlgLevel->ptRoomFirst;
-    int nLocal2 = (int)(long long)sub_0000000140490FC0(&ptDrlgLevel->tSeed, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp", 0x401);
+    int nLocal2 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&ptDrlgLevel->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 0x401));
     int nLocal3 = 0;
     int nLocal4 = 0;
     long long aLocal5[60];

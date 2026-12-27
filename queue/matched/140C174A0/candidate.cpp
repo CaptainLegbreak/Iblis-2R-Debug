@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2AiParamStrc;
 struct UNIT;
@@ -11,7 +14,6 @@ struct Object_140C174A0
     unsigned char n28;                  // 0x28
 };
 
-D2AiParamStrc* MONSTER_GetAiParam(UNIT*);   // 0x0000000140C1DED0
 
 // 0x0000000140C174A0
 void sub_0000000140C174A0(void* pArg1)

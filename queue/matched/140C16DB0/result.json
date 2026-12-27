@@ -4,6 +4,12 @@
  "target": "MONSTERMODE_GetModeChangeInfo",
  "problems": [],
  "functions_verified": [
+  "0x00000001403A6920",
+  "0x00000001403A7050",
+  "0x00000001403A7670",
+  "0x00000001403A79A0",
+  "0x00000001403A85A0",
+  "0x00000001403A9670",
   "0x0000000140C16DB0",
   "0x0000000140C1D5A0",
   "0x0000000140C1D6E0",
@@ -21,5 +27,28 @@
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-25 10:25:48"
+ "verified": "2026-12-25 10:25:48",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2d-q7x4",
+   "verified": "2026-12-27 11:37:01",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x00000001403A6920",
+    "0x00000001403A7050",
+    "0x00000001403A7670",
+    "0x00000001403A79A0",
+    "0x00000001403A85A0",
+    "0x00000001403A9670",
+    "0x0000000140C16DB0",
+    "0x0000000140C1D5A0",
+    "0x0000000140C1D6E0",
+    "0x0000000140C1D8E0",
+    "0x0000000140C1DC60"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

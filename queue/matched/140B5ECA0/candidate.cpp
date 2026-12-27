@@ -1,9 +1,10 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2R/Drlg.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 void* sub_0000000140B5B680(DRLG_LEVEL*, int, int, int, int);   // 0x0000000140B5B680
 // iblis: differs the types here are placeholders, and the code is the same
 
@@ -88,7 +89,7 @@ void DRLGMAZE_RollAct_1_2_3_BasicPresets(DRLG_LEVEL* pArg1)
     {
         int nLocal10 = nLocal1 + aLocal9[nLocal2];
         int nLocal11 = nLocal1 + aLocal9[nLocal2] + 15;
-        if (sub_0000000140B5B680((DRLG_LEVEL*)pArg1, nLocal10, nLocal11, -1, 0))
+        if (sub_0000000140B5B680(pArg1, nLocal10, nLocal11, -1, 0))
         {
             --nLocal3;
         }

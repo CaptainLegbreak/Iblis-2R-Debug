@@ -1,6 +1,7 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 typedef void (*Fn_140BF6D90)(void*, void*);
 struct D2GameStrc;
@@ -8,18 +9,18 @@ struct ROOM;
 struct Room;
 struct UNIT;
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void DUNGEON_GetAdjacentRoomsListFromRoom(ROOM*, ROOM***, int*);   // 0x000000014090BA80
+// iblis: differs the types here are placeholders, and the code is the same
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 void* sub_000000014090E170(void*);   // 0x000000014090E170
-int sub_00000001409EA270(int, int, int, int);   // 0x00000001409EA270
+int PATH_ComputeSquaredDistance(int, int, int, int);   // 0x00000001409EA270
 UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 int sub_0000000140BF3CB0(void*, void*, int);   // 0x0000000140BF3CB0
+// iblis: differs the types here are placeholders, and the code is the same
 int D2GAME_GetXAndYFromTargetUnit(D2GameStrc*, UNIT*, int*, int*);   // 0x0000000140BF4070
-int sub_0000000140BF9590(void*, int, int, int);   // 0x0000000140BF9590
+int SKILLS_IsRoomInRange(void*, int, int, int);   // 0x0000000140BF9590
 
 // 0x0000000140BF6D90
 int sub_0000000140BF6D90(D2GameStrc* pArg1, int nArg2, UNIT* pArg3, int nArg4, Fn_140BF6D90 pfnCurse, void* pArg6)
@@ -46,7 +47,7 @@ int sub_0000000140BF6D90(D2GameStrc* pArg1, int nArg2, UNIT* pArg3, int nArg4, F
     {
         if (nArg2 & 0x2000 && DungeonTestRoomTown(pLocal8[nLocal10]))
             continue;
-        if (!sub_0000000140BF9590(pLocal8[nLocal10], nLocal1, nLocal2, nArg4))
+        if (!SKILLS_IsRoomInRange(pLocal8[nLocal10], nLocal1, nLocal2, nArg4))
             continue;
         UNIT* pLocal11 = (UNIT*)sub_000000014090E170(pLocal8[nLocal10]);
         while (pLocal11)
@@ -55,7 +56,7 @@ int sub_0000000140BF6D90(D2GameStrc* pArg1, int nArg2, UNIT* pArg3, int nArg4, F
             int nLocal13;
             int nLocal14;
             int nLocal15;
-            if (nLocal7 >= (nLocal15 = UnitGetGameY(pLocal11), (nLocal14 = UnitGetGameX(pLocal11), (nLocal13 = nLocal2, (nLocal12 = nLocal1, sub_00000001409EA270(nLocal12, nLocal13, nLocal14, nLocal15))))) && sub_0000000140BF3CB0(pArg3, pLocal11, nArg2))
+            if (nLocal7 >= (nLocal15 = UnitGetGameY(pLocal11), (nLocal14 = UnitGetGameX(pLocal11), (nLocal13 = nLocal2, (nLocal12 = nLocal1, PATH_ComputeSquaredDistance(nLocal12, nLocal13, nLocal14, nLocal15))))) && sub_0000000140BF3CB0(pArg3, pLocal11, nArg2))
                 pfnCurse(pLocal11, pArg6);
             pLocal11 = sub_00000001409F4150(pLocal11);
         }

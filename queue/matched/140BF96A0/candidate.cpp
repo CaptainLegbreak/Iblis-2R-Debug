@@ -1,5 +1,6 @@
 // Calls a function for every unit around a place that passes the filter.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct D2AreaPlaceStrc;
@@ -22,9 +23,6 @@ struct D2AreaPlaceStrc
 };
 typedef int (*AreaCallback)(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit);
 
-void DebugTrace(char const*, ...);   // 0x0000000141962F20
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void DUNGEON_GetAdjacentRoomsListFromRoom(ROOM*, ROOM***, int*);   // 0x000000014090BA80
 // iblis: differs the types here are placeholders, and the code is the same
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
@@ -34,11 +32,6 @@ UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
 // iblis: differs the types here are placeholders, and the code is the same
 int PATH_ComputeSquaredDistance(int, int, int, int);   // 0x00000001409EA270
 int sub_0000000140BF8DB0(UNIT*, UNIT*, D2AreaPlaceStrc*, int);   // 0x0000000140BF8DB0
-// iblis: differs the types here are placeholders, and the code is the same
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int MonsterClassTestFlag(unsigned char, int, int);   // 0x000000014041E790
-unsigned char UnitGetGameVersion(const UNIT*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 
 // 0x0000000140BF96A0
 void SKILLS_IterateTargetsAroundTarget(D2GameStrc* ptGame, UNIT* hUnit, D2AreaPlaceStrc* ptPlace, int nRadius, int dwFilter, AreaCallback pfnCallback, void* pArgs, int bSkipImmune, const char* szFile, int nLine)
@@ -101,7 +94,7 @@ void SKILLS_IterateTargetsAroundTarget(D2GameStrc* ptGame, UNIT* hUnit, D2AreaPl
             {
                 goto Next;
             }
-            if (!sub_0000000140BF8DB0(hUnit, hTarget, (D2AreaPlaceStrc*)ptPlace, dwFilter))
+            if (!sub_0000000140BF8DB0(hUnit, hTarget, ptPlace, dwFilter))
             {
                 goto Next;
             }

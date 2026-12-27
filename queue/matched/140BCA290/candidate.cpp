@@ -1,5 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -39,8 +42,6 @@ struct Object_140BCA290_4
     long long _unk0x00[2];
 };
 
-void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 extern "C" int memcmp(const void*, const void*, unsigned long long);
 
 // 0x0000000140BCA290
@@ -50,7 +51,7 @@ void sub_0000000140BCA290(unsigned char nArg1, void* hRand, D2RegionMonsterStrc*
     D2_ASSERT_TEXT(hRand, "hRand");
 #line 112 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterChoose.cpp"
     D2_ASSERT_TEXT(ptMonsterNode, "ptMonsterNode");
-    Object_140BCA290_1* pLocal1 = (Object_140BCA290_1*)sub_00000001403A83B0(nArg1, ptMonsterNode->n00);
+    Object_140BCA290_1* pLocal1 = (Object_140BCA290_1*)((void*)sub_00000001403A83B0(nArg1, ptMonsterNode->n00));
     if (!pLocal1)
     {
         return;

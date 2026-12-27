@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // An assert whose text uses names this unit does not have: the text is given beside the condition.
 #define D2_ASSERT_TEXT(expr, text) \
@@ -33,7 +35,6 @@ struct D2GameStrc
     int nFrame;                         // 0x170
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumOverlays(unsigned char);   // 0x0000000140506D40
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
@@ -43,8 +44,6 @@ void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
 void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
 void sub_0000000140915950(Object_140915950*, void*);   // 0x0000000140915950
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
-// iblis: differs the class name of a placeholder constructor is not the function's name
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void UNITS_SetOverlay(void*, unsigned int, int);   // 0x00000001409FFC40
 // iblis: differs the class name of a placeholder constructor is not the function's name

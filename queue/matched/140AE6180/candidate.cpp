@@ -1,6 +1,7 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "Fog/NarrowCast.h"
 
 typedef int (*Fn_140AE6180)(bool, void*, void*);
 struct Object_140AE6180;
@@ -22,14 +23,16 @@ struct Object_140AE6180
 
 extern char g_0000000145CEDBF3[];   // 0x0000000145CEDBF3
 extern char g_0000000145CEDBF4[];   // 0x0000000145CEDBF4
-int sub_0000000140382210(void*);   // 0x0000000140382210
 void sub_000000014048D3E0(void*);   // 0x000000014048D3E0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014048D5D0(void*, void*);   // 0x000000014048D5D0
 void DUNGEON_GetAdjacentRoomsListFromRoom(ROOM*, ROOM***, int*);   // 0x000000014090BA80
+// iblis: differs the types here are placeholders, and the code is the same
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
 int sub_0000000140AE6460(void*, void*);   // 0x0000000140AE6460
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AE6900(void*, int, int, int);   // 0x0000000140AE6900
 int sub_0000000140AE69C0(void*, int, int, int);   // 0x0000000140AE69C0
 void* sub_0000000140AE6FF0(void*);   // 0x0000000140AE6FF0
@@ -80,5 +83,5 @@ int sub_0000000140AE6180(unsigned char nArg1, Object_140AE6180* ufData)
             }
         }
     }
-    return sub_0000000140382210(sub_0000000140AE6FF0(&ufData->n00));
+    return sub_0000000140382210((unsigned long long)(sub_0000000140AE6FF0(&ufData->n00)));
 }

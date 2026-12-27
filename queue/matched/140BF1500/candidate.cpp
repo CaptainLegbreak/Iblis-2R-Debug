@@ -1,6 +1,8 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
+#include "D2Common/CmnAccess.h"
+
 typedef void (*Fn_140BF1500)(void*, void*, int, int);
 struct D2SkillsTxt;
 struct UNIT;
@@ -23,9 +25,7 @@ struct D2SkillsTxt
 };
 
 extern Fn_140BF1500 g_00000001499C46A0[];   // 0x00000001499C46A0
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
-void* sub_000000014070C680(unsigned char, int);   // 0x000000014070C680
 void sub_00000001409F65C0(UNIT*, int);   // 0x00000001409F65C0
 // iblis: differs the types here are placeholders, and the code is the same
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
@@ -43,7 +43,7 @@ void sub_0000000140BF1500(Object_140BF1500* pArg1, UNIT* pArg2, int nArg3, int n
         return;
     if (pLocal4->nA0 < 0 || pLocal4->nA0 >= DataTablesGetNumStates(pArg1->n106))
         return;
-    Object_140BF1500_1* pLocal5 = (Object_140BF1500_1*)sub_000000014070C680(pArg1->n106, pLocal4->nA0);
+    Object_140BF1500_1* pLocal5 = (Object_140BF1500_1*)((void*)sub_000000014070C680(pArg1->n106, pLocal4->nA0));
     if (!pLocal5)
         return;
     if (pLocal5->n36 < 0 || pLocal5->n36 >= 191)
@@ -51,8 +51,8 @@ void sub_0000000140BF1500(Object_140BF1500* pArg1, UNIT* pArg2, int nArg3, int n
     if (g_00000001499C46A0[pLocal5->n36])
     {
         int nLocal6 = GetUnitCastId(pArg2);
-        sub_00000001409F65C0((UNIT*)pArg2, nLocal3);
+        sub_00000001409F65C0(pArg2, nLocal3);
         g_00000001499C46A0[pLocal5->n36](pArg1, pArg2, nLocal1, nLocal2);
-        sub_00000001409F65C0((UNIT*)pArg2, nLocal6);
+        sub_00000001409F65C0(pArg2, nLocal6);
     }
 }

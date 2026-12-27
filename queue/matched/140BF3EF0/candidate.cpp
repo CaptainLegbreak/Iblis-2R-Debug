@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct Object_140BF96A0_Arg3;
 struct Object_140C026A0;
@@ -16,12 +18,10 @@ struct Object_140C026A0
     int n0C;                                // 0x0C
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
-void sub_0000000140BF96A0(void*, void*, Object_140BF96A0_Arg3, int, int, void*, void*, int, void*, int);   // 0x0000000140BF96A0
+void SKILLS_IterateTargetsAroundTarget(void*, void*, Object_140BF96A0_Arg3, int, int, void*, void*, int, void*, int);   // 0x0000000140BF96A0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140C026A0(Object_140C026A0*);   // 0x0000000140C026A0
-void DebugTrace(char const*, ...);   // 0x0000000141962F20
 
 // 0x0000000140BF3EF0
 void sub_0000000140BF3EF0(void* ptGame, UNIT* hTarget, void* hUnit, int nArg4, int nArg5, void* pArg6, void* pArg7, int nArg8, void* pArg9, int nArg10)
@@ -38,5 +38,5 @@ void sub_0000000140BF3EF0(void* ptGame, UNIT* hTarget, void* hUnit, int nArg4, i
     tLocal1.p00 = UnitGetRoom(hTarget);
     tLocal1.n08 = UnitGetGameX(hTarget);
     tLocal1.n0C = UnitGetGameY(hTarget);
-    sub_0000000140BF96A0(ptGame, hUnit, *(Object_140BF96A0_Arg3*)(&tLocal1), nArg4, nArg5, pArg6, pArg7, nArg8, pArg9, nArg10);
+    SKILLS_IterateTargetsAroundTarget(ptGame, hUnit, *(Object_140BF96A0_Arg3*)(&tLocal1), nArg4, nArg5, pArg6, pArg7, nArg8, pArg9, nArg10);
 }

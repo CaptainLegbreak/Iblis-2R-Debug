@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_140ADD550;
 struct Object_140ADD550_1;
@@ -20,20 +23,19 @@ struct Object_140ADD550
     short an3E[1];                          // 0x3E
 };
 
-int sub_00000001403A84D0(unsigned char, int);   // 0x00000001403A84D0
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-int DUNGEON_GetLevelIdFromRoom(ROOM*);   // 0x000000014090C630
-void* sub_00000001409AF180(unsigned char, int);   // 0x00000001409AF180
+int RoomGetLevelID(ROOM*);   // 0x000000014090C630
+// iblis: differs the types here are placeholders, and the code is the same
+void* DATATBLS_GetLevelsTxtRecord(unsigned char, int);   // 0x00000001409AF180
 int sub_0000000140A8D450(unsigned char, int, int*, int*);   // 0x0000000140A8D450
 
 // 0x0000000140ADD550
 int sub_0000000140ADD550(unsigned char nArg1, ROOM* pArg2, int nArg3)
 {
-    Object_140ADD550* pLocal1 = (Object_140ADD550*)sub_00000001409AF180(nArg1, DUNGEON_GetLevelIdFromRoom(pArg2));
+    Object_140ADD550* pLocal1 = (Object_140ADD550*)DATATBLS_GetLevelsTxtRecord(nArg1, RoomGetLevelID(pArg2));
     if (!pLocal1->n3B)
         return nArg3;
     int nLocal2 = sub_00000001403A84D0(nArg1, nArg3);
-    Object_140ADD550_1* pLocal3 = (Object_140ADD550_1*)sub_00000001403A85A0(nArg1, nLocal2);
+    Object_140ADD550_1* pLocal3 = (Object_140ADD550_1*)((void*)DATATBLS_GetMonStatsTxtRecord(nArg1, nLocal2));
     if (!pLocal3)
         return nArg3;
     for (int nLocal4 = 0; nLocal4 < pLocal1->n3B; ++nLocal4)
@@ -49,7 +51,7 @@ int sub_0000000140ADD550(unsigned char nArg1, ROOM* pArg2, int nArg3)
     {
         if (nLocal6 < 0)
             return nArg3;
-        pLocal3 = (Object_140ADD550_1*)sub_00000001403A85A0(nArg1, nLocal6);
+        pLocal3 = (Object_140ADD550_1*)((void*)DATATBLS_GetMonStatsTxtRecord(nArg1, nLocal6));
         if (!pLocal3)
             return nArg3;
         if (pLocal3->anFC[0] > pLocal1->an1E[0] + 1)

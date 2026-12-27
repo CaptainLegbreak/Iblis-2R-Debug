@@ -1,4 +1,6 @@
 // Runs a skill's server start or do function for a unit, shoots its missile, and pays what it costs.
+#include "D2Common/CmnAccess.h"
+
 struct D2SkillStrc;
 struct Game;
 struct UNIT;
@@ -44,9 +46,6 @@ typedef int (*SkillFunction)(void*, void*, int, int);
 extern SkillFunction g_00000001499C46A0[];   // 0x00000001499C46A0
 // iblis: differs the functions' result is used here
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
@@ -60,11 +59,8 @@ int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 int SKILLS_HasManaOrChargesForUsedSkill(UNIT*);   // 0x0000000140BF6530
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 int D2GAME_GetXAndYFromTargetUnit(D2GameStrc*, UNIT*, int*, int*);   // 0x0000000140BF4070
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* sub_0000000140BF1240(D2GameStrc*, int, UNIT*, int, int, int, int, int, int, int, int);   // 0x0000000140BF1240
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 UNIT* sub_0000000140BF0E50(D2GameStrc*, int, UNIT*, int, int, int, int, int, int, int, int);   // 0x0000000140BF0E50
@@ -148,7 +144,7 @@ int sub_0000000140BF59E0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     bool bShot = false;
     if (ptSkillsTxt->wSrvMissile >= 0)
     {
-        void* ptMissilesTxt = sub_00000001403A81B0(ptGame->gameVersion, ptSkillsTxt->wSrvMissile);
+        void* ptMissilesTxt = ((Record_1400C5F30*)DataTables_GetMissileTxt(ptGame->gameVersion, ptSkillsTxt->wSrvMissile));
         if (ptMissilesTxt)
         {
             UNITS_SetUnitFlag40(hUnit, 1);
@@ -187,10 +183,10 @@ int sub_0000000140BF59E0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         sub_0000000140BF6B00(ptGame, hUnit, false);
     if (bPlayer)
     {
-        int nCost1 = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCost1Calc, nSkillId, nSkillLevel);
+        int nCost1 = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwCost1Calc, nSkillId, nSkillLevel);
         if (nCost1 > 0)
             sub_0000000140BFA540((Game*)ptGame, (Unit*)hUnit, nCost1);
-        int nCost2 = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCost2Calc, nSkillId, nSkillLevel);
+        int nCost2 = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwCost2Calc, nSkillId, nSkillLevel);
         if (nCost2 > 0)
             sub_0000000140BFA6E0(ptGame, hUnit, nCost2, nSkillId);
     }

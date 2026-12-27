@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstdlib>
 #include "D2HaltAssert.h"
+#include "D2Common/CmnRand.h"
 
 struct Object_140B77B90;
 struct Object_140B77B90_1;
@@ -45,8 +47,6 @@ struct Object_140B77B90
     int n74;                                // 0x74
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 void sub_0000000140B76F60(unsigned char, int, int, void*, void*, void*, int, int);   // 0x0000000140B76F60
 // iblis: differs the types here are placeholders, and the code is the same
@@ -83,7 +83,7 @@ void sub_0000000140B77B90(unsigned char nArg1, Object_140B77B90_1* pArg2, Object
             {
                 for (int nLocal13 = nLocal9; nLocal13 < nLocal5; ++nLocal13)
                 {
-                    if (sub_0000000140B77880(nLocal13, nLocal12, pArg2, pLocal4, pArg3) && pArg3->an11C[pArg2->n60] < sub_0000000140491090(&pLocal1->n30, 100))
+                    if (sub_0000000140B77880(nLocal13, nLocal12, pArg2, pLocal4, pArg3) && pArg3->an11C[pArg2->n60] < sub_0000000140491090((D2SeedStrc*)(&pLocal1->n30), 100))
                     {
 #line 630 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\TileSub.cpp"
                         D2_HALT_ASSERT_TEXT(pLocal4->n14, "ptCluster->nSubstitutions");

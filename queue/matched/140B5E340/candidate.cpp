@@ -2,6 +2,7 @@
 // iblis: std:c++17
 #include "D2HaltAssert.h"
 #include "D2R/Drlg.h"
+#include "D2Common/CmnRand.h"
 
 struct Object_140B5D0B0;
 struct Object_140B5D0B0_1;
@@ -26,8 +27,6 @@ struct Object_140B5E340_5
 
 extern char g_0000000145CFA8C0[];   // 0x0000000145CFA8C0
 extern char g_0000000145CFA900[];   // 0x0000000145CFA900
-void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
-// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409A68D0(unsigned char, DRLG*, int);   // 0x00000001409A68D0
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409A7AA0(DRLG_LEVEL*, int*, int*, int*, int*);   // 0x00000001409A7AA0
@@ -78,7 +77,7 @@ void DRLGMAZE_PlaceAct1Barracks(unsigned char nArg1, DRLG_LEVEL* pArg2)
         nLocal7 = nLocal7 + (pLocal1->tCoords.nSizeTileY / 2 - ptRoom->tCoords.nBackCornerTileY) + 1;
     }
     }
-    if ((int)(long long)sub_0000000140490FC0(&pArg2->tSeed, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp", 0x79F))
+    if ((int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg2->tSeed), 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 0x79F)))
     {
         DRLGMAZE_ScanReplaceSpecialPreset(pArg2, (Object_140B5D0B0*)(&((Object_140B5E340_5*)g_0000000145CFA900)[nLocal3 + 0]), (Object_140B5D0B0_1*)(&nLocal3));
         DRLGMAZE_ScanReplaceSpecialPreset(pArg2, (Object_140B5D0B0*)((Object_140B5E340_5*)g_0000000145CFA900 + (nLocal3 + 4)), (Object_140B5D0B0_1*)(&nLocal3));
@@ -99,7 +98,7 @@ void DRLGMAZE_PlaceAct1Barracks(unsigned char nArg1, DRLG_LEVEL* pArg2)
     int nLocal9 = 0;
     int nLocal10 = 0;
     int nLocal11 = 0;
-    sub_00000001409A7AA0((DRLG_LEVEL*)pArg2, &nLocal8, &nLocal9, &nLocal10, &nLocal11);
+    sub_00000001409A7AA0(pArg2, &nLocal8, &nLocal9, &nLocal10, &nLocal11);
     pArg2->tCoords.nBackCornerTileX = nLocal8;
     pArg2->tCoords.nBackCornerTileY = nLocal9;
     pArg2->tCoords.nSizeTileX = nLocal10 - nLocal8;

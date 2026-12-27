@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -78,12 +80,8 @@ struct D2SkillsTxt
 
 extern unsigned char g_0000000149E9F2F4;   // 0x0000000149E9F2F4
 extern unsigned char g_0000000149EA96AF;   // 0x0000000149EA96AF
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_00000001403A9410(unsigned char, int);   // 0x00000001403A9410
 int sub_000000014041DF40(int);   // 0x000000014041DF40
-int sub_000000014049F0B0(unsigned char, int, int);   // 0x000000014049F0B0
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
@@ -96,9 +94,7 @@ int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 void sub_00000001409D5F20(D2SkillStrc*, int);   // 0x00000001409D5F20
 int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void sub_00000001409F5860(void*, int);   // 0x00000001409F5860
 void UnitSetNodeIndex(UNIT*, int);   // 0x00000001409F5F30
@@ -130,7 +126,7 @@ void sub_0000000140E76F10(D2GameStrc*, void*, UNIT*, D2DamageStrc*);   // 0x0000
 // 0x0000000140C1F9A0
 void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pArg1, void* pArg2, void* pArg3, Object_140C1F9A0* pArg4)
 {
-    if (!sub_0000000140C9D890((D2GameStrc*)pArg1, (UNIT*)pArg2, (UNIT*)pArg3) && !(pArg4->n00 & 0x1000))
+    if (!sub_0000000140C9D890(pArg1, (UNIT*)pArg2, (UNIT*)pArg3) && !(pArg4->n00 & 0x1000))
     {
         return;
     }
@@ -172,10 +168,10 @@ void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pArg1, void* pArg2, void* pArg3, 
                 pArg4->n04 = (unsigned short)(pArg4->n04 | 4);
             }
         }
-        sub_0000000140E76F10((D2GameStrc*)pArg1, pArg2, (UNIT*)pArg3, (D2DamageStrc*)pArg4);
+        sub_0000000140E76F10(pArg1, pArg2, (UNIT*)pArg3, (D2DamageStrc*)pArg4);
         if (pArg4->n04 & 2)
         {
-            sub_0000000140C1F650((D2GameStrc*)pArg1, (UNIT*)pArg3, (UNIT*)pArg2, 1);
+            sub_0000000140C1F650(pArg1, (UNIT*)pArg3, (UNIT*)pArg2, 1);
         }
         else
         {

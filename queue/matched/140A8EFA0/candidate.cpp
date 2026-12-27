@@ -1,6 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 
+#include "Fog/NarrowCast.h"
+
 struct D2DataTablesStrc;
 struct Object_140A8EFA0;
 struct Object_140A8EFA0_1;
@@ -36,7 +38,6 @@ struct Object_140A8EFA0_2
 };
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-int sub_0000000140382210(void*);   // 0x0000000140382210
 void* sub_0000000140867EE0(void*, void*);   // 0x0000000140867EE0
 void* sub_00000001408ED550(void*);   // 0x00000001408ED550
 D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x0000000140924590
@@ -66,7 +67,7 @@ void sub_0000000140A8EFA0(unsigned char nArg1)
     Object_140A8EFA0_1 tLocal2;
     sub_0000000140ABC130(&pLocal1->n1408, sub_0000000140AAD7C0(&tLocal2, nArg1, (void*)"MonType", aLocal3));
     sub_0000000140948230(&tLocal2);
-    pLocal1->n1438 = sub_0000000140382210((void*)((unsigned long long)(&((Object_140A8EFA0_2*)sub_00000001408ED550(&pLocal1->n1408))->n1F) / 32));
+    pLocal1->n1438 = sub_0000000140382210((unsigned long long)((void*)((unsigned long long)(&((Object_140A8EFA0_2*)sub_00000001408ED550(&pLocal1->n1408))->n1F) / 32)));
     void* pLocal4 = (void*)((long long)sub_00000001408ED550(&pLocal1->n1408) * (long long)pLocal1->n1438);
     void* pLocal5 = &pLocal1->n1420;
     sub_000000014095BC50(pLocal5, pLocal4);
@@ -78,8 +79,8 @@ void sub_0000000140A8EFA0(unsigned char nArg1)
         unsigned long long nLocal9 = 0;
         for (; (void*)nLocal9 < sub_00000001408ED550(&pLocal1->n1408); ++nLocal9)
         {
-            int nLocal10 = sub_0000000140382210((void*)nLocal9);
-            int nLocal11 = sub_0000000140382210((void*)nLocal6);
+            int nLocal10 = sub_0000000140382210((unsigned long long)((void*)nLocal9));
+            int nLocal11 = sub_0000000140382210((unsigned long long)((void*)nLocal6));
             if (sub_0000000140A9CBD0(nArg1, nLocal11, nLocal10))
             {
                 ((int*)pLocal8)[(nLocal9 >> 5)] |= ((int*)gdwBitMasks)[(nLocal9 & 31)];

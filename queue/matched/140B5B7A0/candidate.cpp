@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2R/Drlg.h"
+#include "D2Common/CmnRand.h"
 
 struct Object_1409A6F10;
 struct Object_1409A6F10_1;
@@ -17,8 +19,6 @@ struct Object_140B5B7A0_2
     int n18;                                // 0x18
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409A6F10(Object_1409A6F10*, Object_1409A6F10_1*);   // 0x00000001409A6F10
 void sub_0000000140A2AFC0(void*, void*, int);   // 0x0000000140A2AFC0
 int sub_0000000140A2B1F0(void*, void*, int, void*, void*);   // 0x0000000140A2B1F0
@@ -55,7 +55,7 @@ void sub_0000000140B5B7A0(DRLG_ROOM* pArg1)
                         }
                         pLocal6 = pLocal6->p20;
                     }
-                    if (nLocal7 == 0 && sub_0000000140491090((unsigned char*)&pLocal1->tSeed, 1000) < pLocal2->n18)
+                    if (nLocal7 == 0 && sub_0000000140491090((D2SeedStrc*)((unsigned char*)&pLocal1->tSeed), 1000) < pLocal2->n18)
                     {
                         int nLocal8 = sub_00000001409A6F10((Object_1409A6F10*)((unsigned char*)&pLocal1->tCoords), (Object_1409A6F10_1*)((unsigned char*)&pArg1->tCoords));
                         if (nLocal8 != -1)

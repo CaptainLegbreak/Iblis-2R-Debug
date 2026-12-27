@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct Object_140BF9CF0;
 struct Object_140BF9CF0_1;
@@ -40,8 +42,6 @@ struct Object_140BF9CF0
     unsigned char n10;                      // 0x10
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_0000000140571070(int);   // 0x0000000140571070
 bool sub_0000000140AFD7B0(void*);   // 0x0000000140AFD7B0
 bool sub_0000000140AFF790(void*, void*);   // 0x0000000140AFF790
@@ -49,9 +49,10 @@ void sub_0000000140C01D80(void*, void*);   // 0x0000000140C01D80
 void sub_0000000140C01EE0(void*, void*);   // 0x0000000140C01EE0
 void sub_0000000140C02000(void*, void*);   // 0x0000000140C02000
 void* sub_0000000140C02FD0(void*, void*);   // 0x0000000140C02FD0
-void* sub_0000000140C04AC0(void*);   // 0x0000000140C04AC0
-void* sub_0000000140C04B30(void*);   // 0x0000000140C04B30
+void* begin(void*);   // 0x0000000140C04AC0
+void* end(void*);   // 0x0000000140C04B30
 void sub_0000000140C04B90(void*);   // 0x0000000140C04B90
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C04C30(void*, void*);   // 0x0000000140C04C30
 void* sub_0000000140C04E90(void*);   // 0x0000000140C04E90
 
@@ -77,15 +78,15 @@ int sub_0000000140BF9CF0(Object_140BF9CF0_1* pArg1, UNIT* hFind)
     {
         if (!ptData->n10)
         {
-            void* pLocal7 = sub_0000000140C04B30(pLocal2);
-            void* pLocal8 = sub_0000000140C04AC0(pLocal2);
+            void* pLocal7 = end(pLocal2);
+            void* pLocal8 = begin(pLocal2);
             sub_0000000140C01D80(pLocal8, pLocal7);
             ptData->n10 = 1;
         }
         if (((Object_140BF9CF0_3*)sub_0000000140C02FD0(pLocal2, nullptr))->n08 < nLocal6)
             return 0;
-        void* pLocal9 = sub_0000000140C04B30(pLocal2);
-        void* pLocal10 = sub_0000000140C04AC0(pLocal2);
+        void* pLocal9 = end(pLocal2);
+        void* pLocal10 = begin(pLocal2);
         sub_0000000140C01EE0(pLocal10, pLocal9);
         sub_0000000140C04B90(pLocal2);
     }
@@ -95,8 +96,8 @@ int sub_0000000140BF9CF0(Object_140BF9CF0_1* pArg1, UNIT* hFind)
     sub_0000000140C04C30(pLocal2, &tLocal11);
     if (ptData->n10)
     {
-        void* pLocal12 = sub_0000000140C04B30(pLocal2);
-        void* pLocal13 = sub_0000000140C04AC0(pLocal2);
+        void* pLocal12 = end(pLocal2);
+        void* pLocal13 = begin(pLocal2);
         sub_0000000140C02000(pLocal13, pLocal12);
     }
     return 1;

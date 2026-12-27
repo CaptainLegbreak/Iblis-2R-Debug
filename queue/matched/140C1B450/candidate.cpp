@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct D2GameStrc;
@@ -18,15 +21,9 @@ struct Game
     int n170;                               // 0x170
 };
 
-short sub_00000001403A8E10(unsigned char, unsigned int);   // 0x00000001403A8E10
-// iblis: differs the types here are placeholders, and the code is the same
-int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
-int sub_000000014049F0B0(unsigned char, int, int);   // 0x000000014049F0B0
 int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E9620(D2DynamicPathStrc*);   // 0x00000001409E9620
-// iblis: differs the types here are placeholders, and the code is the same
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void UnitSetNodeIndex(void*, int);   // 0x00000001409F5F30
 // iblis: differs the types here are placeholders, and the code is the same
@@ -50,7 +47,7 @@ void sub_0000000140C1B450(Game* pArg1, UNIT* pArg2)
     }
     int nLocal4 = sub_00000001403A8EA0(pArg2);
     unsigned char nLocal5 = pArg1->n106;
-    if (sub_00000001403A8E10(nLocal5, nLocal4) != 78)
+    if (sub_00000001403A8E10(nLocal5, (int)nLocal4) != 78)
     {
         D2MonsterModeEvent tLocal6;
         MONSTERMODE_GetModeChangeInfo(pArg2, 3, &tLocal6);

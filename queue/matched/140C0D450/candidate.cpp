@@ -1,6 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -29,11 +30,8 @@ struct D2ItemsTxt
     unsigned char n13A;                 // 0x13A
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern int gbAllowSuperUniqueAgain;   // 0x0000000149E9FCDC
-void* sub_000000014040F100(unsigned char, int);   // 0x000000014040F100
 D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_0000000140A40920(UNIT*);   // 0x0000000140A40920
 int sub_0000000140C09810(void*, void*);   // 0x0000000140C09810
 
@@ -54,7 +52,7 @@ int ITEMS_CanUniqueItemBeDropped(Object_140C0D450* ptGame, void* pArg2)
         return 0;
     }
     int nLocal4 = sub_0000000140A40920((UNIT*)pArg2);
-    Object_140C0D450_1* pLocal5 = (Object_140C0D450_1*)sub_000000014040F100(ptGame->n106, nLocal4);
+    Object_140C0D450_1* pLocal5 = (Object_140C0D450_1*)((void*)sub_000000014040F100(ptGame->n106, nLocal4));
     if (!pLocal5)
     {
         return 0;

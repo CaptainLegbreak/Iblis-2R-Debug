@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct D2HoverTextStrc;
@@ -13,8 +16,6 @@ struct D2GameStrc
     unsigned char gameVersion;          // 0x106
 };
 
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-int sub_00000001403A8D60(unsigned char, int, int);   // 0x00000001403A8D60
 void sub_00000001409142A0(UNIT*);   // 0x00000001409142A0
 void sub_00000001409D2070(UNIT*, int);   // 0x00000001409D2070
 int sub_00000001409D2F20(void*);   // 0x00000001409D2F20
@@ -25,7 +26,6 @@ void sub_00000001409E8B60(D2DynamicPathStrc*, unsigned char);   // 0x00000001409
 void sub_00000001409F3B40(void*, void*);   // 0x00000001409F3B40
 // iblis: differs the object is seen here through a placeholder type of this unit
 D2HoverTextStrc* UNITS_GetHoverText(UNIT*);   // 0x00000001409F3BB0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void sub_00000001409F4720(UNIT*, int);   // 0x00000001409F4720
 void UNITS_SetUnitFlag04(UNIT*, int);   // 0x00000001409F4780
@@ -52,7 +52,7 @@ void MONSTERMODE_CleanupDeath(D2GameStrc* pArg1, void* pArg2, unsigned char nArg
     sub_0000000140CC53A0(pArg2);
     int nLocal2 = (short)UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp", 344);
     unsigned char nLocal3 = pArg1->gameVersion;
-    void* pLocal4 = sub_00000001403A85A0(nLocal3, nLocal2);
+    void* pLocal4 = ((void*)DATATBLS_GetMonStatsTxtRecord(nLocal3, nLocal2));
     sub_0000000140E7FC10((Object_140E7FC10*)pArg1, (UNIT*)pArg2);
     sub_00000001409F47E0((UNIT*)pArg2, 0);
     UNITS_SetUnitFlag04((UNIT*)pArg2, 0);

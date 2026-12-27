@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // The first unit a search around a unit's place finds.
+#include "D2Common/CmnAccess.h"
+
 struct D2AreaPlaceStrc;
 struct ROOM;
 struct UNIT;
@@ -11,8 +14,6 @@ struct D2RoomPositionStrc
 };
 
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_0000000140BF8DB0(UNIT*, UNIT*, D2AreaPlaceStrc*, int);   // 0x0000000140BF8DB0
 // iblis: differs the types here are placeholders, and the code is the same
 

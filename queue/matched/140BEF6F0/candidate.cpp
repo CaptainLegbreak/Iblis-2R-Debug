@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Starts the skill a unit has in use, after the checks that can stop it: its state, its uses left, its target, the town.
+#include "D2Common/CmnAccess.h"
+
 struct D2ClientStrc;
 struct D2SkillStrc;
 struct Object_1409D5080;
@@ -12,7 +15,7 @@ struct D2GameStrc
     char _unk0x000[0x106];
     unsigned char gameVersion;              // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                        // 0x170
 };
 struct D2SkillsTxt
 {
@@ -29,21 +32,23 @@ struct D2PlayerDataStrc
     int n20C;                               // 0x20C
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 bool sub_0000000140BEF530(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId);   // 0x0000000140BEF530
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int sub_0000000140BE5600(void*, void*, void*, int, int, int, int, int);   // 0x0000000140BE5600
+int PLRMODE_ChangeModeToCoords(void*, void*, void*, int, int, int, int, int);   // 0x0000000140BE5600
+// iblis: differs the types here are placeholders, and the code is the same
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
 int sub_00000001409D5080(Object_1409D5080*, int*, int*, int*, int*);   // 0x00000001409D5080
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char sub_00000001409DA2F0(UNIT*);   // 0x00000001409DA2F0
-UNIT* Validate(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
-int sub_0000000140C9DB50(void*, void*, void*, int);   // 0x0000000140C9DB50
+UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
+int SUNIT_CanAllyBeTargetedBySkill(void*, void*, void*, int);   // 0x0000000140C9DB50
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 void sub_00000001409F6540(void*, void*, int);   // 0x00000001409F6540
+// iblis: differs the types here are placeholders, and the code is the same
 int SKILLS_StartSkill(D2GameStrc*, UNIT*, int, int, int);   // 0x0000000140BF5540
 D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
@@ -60,7 +65,7 @@ int sub_0000000140BEF6F0(D2GameStrc* ptGame, UNIT* hUnit)
     if (!sub_0000000140BEF530(ptGame, hUnit, nSkillId))
     {
         if (UnitGetType(hUnit) == 0)
-            sub_0000000140BE5600(ptGame, hUnit, nullptr, 5, 0, 0, 1, 0);
+            PLRMODE_ChangeModeToCoords(ptGame, hUnit, nullptr, 5, 0, 0, 1, 0);
         return 0;
     }
     int nSkillLevel = SkillsGetLevel(hUnit, (Object_1409D5AE0*)hSkill, 1, 0);
@@ -74,8 +79,8 @@ int sub_0000000140BEF6F0(D2GameStrc* ptGame, UNIT* hUnit)
         return 0;
     if (ptSkillsTxt->n2D0 == 3)
         sub_00000001409DA2F0(hUnit);
-    UNIT* hTarget = Validate(ptGame, hUnit);
-    if (hTarget && !(ptSkillsTxt->an24[3] & gdwBitMasks[2]) && sub_0000000140C9DB50(ptGame, hUnit, hTarget, nSkillId))
+    UNIT* hTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
+    if (hTarget && !(ptSkillsTxt->an24[3] & gdwBitMasks[2]) && SUNIT_CanAllyBeTargetedBySkill(ptGame, hUnit, hTarget, nSkillId))
         return 0;
     if (!(ptSkillsTxt->an24[1] & gdwBitMasks[0]))
     {
@@ -88,7 +93,7 @@ int sub_0000000140BEF6F0(D2GameStrc* ptGame, UNIT* hUnit)
             case 1:
                 return 0;
             case 0:
-                sub_0000000140BE5600(ptGame, hUnit, nullptr, 5, 0, 0, 1, 0);
+                PLRMODE_ChangeModeToCoords(ptGame, hUnit, nullptr, 5, 0, 0, 1, 0);
                 break;
             }
             return 0;
@@ -102,11 +107,11 @@ int sub_0000000140BEF6F0(D2GameStrc* ptGame, UNIT* hUnit)
             D2PlayerDataStrc* ptPlayerData = UnitGetPlayerInfo(hUnit);
             D2ClientStrc* hClient = UnitGetClient(hUnit);
             ptPlayerData->n204 = hClient ? sub_0000000140C868E0((Object_140C868E0*)hClient) : 0;
-            ptPlayerData->n20C = ptGame->dwGameFrame;
+            ptPlayerData->n20C = ptGame->nFrame;
         }
         else
         {
-            sub_0000000140BE5600(ptGame, hUnit, nullptr, 5, 0, 0, 1, 0);
+            PLRMODE_ChangeModeToCoords(ptGame, hUnit, nullptr, 5, 0, 0, 1, 0);
         }
     }
     return nResult;

@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Creates a skill's missile at the unit, moved by an offset, towards the given point or the unit's target.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct MissileParams;
@@ -27,11 +29,8 @@ struct Object_14057F5D0
 };
 
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-UNIT* sub_0000000140DDB8E0(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
+UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 int D2GAME_GetXAndYFromTargetUnit(D2GameStrc*, UNIT*, int*, int*);   // 0x0000000140BF4070
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_0000000140BFA460(void*, void*, State_140363700*);   // 0x0000000140BFA460
 // iblis: differs this caller tests the result it returns in eax
 
@@ -61,5 +60,5 @@ UNIT* sub_0000000140BF1240(D2GameStrc* ptGame, int nMissileId, UNIT* hUnit, int 
     }
     if (hUnit && bUseAmmo && UnitGetType(hUnit) == 0 && sub_0000000140BFA460(ptGame, hUnit, (State_140363700*)&tParams) <= 0)
         return nullptr;
-    return sub_0000000140DDB8E0(ptGame, (MissileParams*)&tParams);
+    return MISSILES_CreateMissileFromParams(ptGame, (MissileParams*)&tParams);
 }

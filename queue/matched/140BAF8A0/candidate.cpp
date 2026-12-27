@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2ClientStrc;
 struct Object_140BAF8A0;
@@ -9,18 +12,17 @@ struct Object_140BAF8A0
     int n04;                                // 0x04
 };
 
-int UNITS_GetXPosition(UNIT*);   // 0x0000000140391D20
-int UNITS_GetYPosition(UNIT*);   // 0x0000000140391DF0
 void* sub_0000000140C83010(void*, int, void*);   // 0x0000000140C83010
-D2ClientStrc* SUNIT_GetClientFromPlayer(UNIT*);   // 0x0000000140C99910
+// iblis: differs the types here are placeholders, and the code is the same
+D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 
 // 0x0000000140BAF8A0
 int sub_0000000140BAF8A0(void* pArg1, UNIT* pArg2, char* pArg3)
 {
     int nLocal1 = 5;
     Object_140BAF8A0 tLocal2;
-    tLocal2.n00 = UNITS_GetXPosition(pArg2) + nLocal1;
-    tLocal2.n04 = UNITS_GetYPosition(pArg2);
+    tLocal2.n00 = UnitGetGameX(pArg2) + nLocal1;
+    tLocal2.n04 = UnitGetGameY(pArg2);
     int nLocal3;
     switch (pArg3[0])
     {
@@ -51,7 +53,7 @@ int sub_0000000140BAF8A0(void* pArg1, UNIT* pArg2, char* pArg3)
     default:
         return 0;
     }
-    D2ClientStrc* pLocal4 = SUNIT_GetClientFromPlayer(pArg2);
+    D2ClientStrc* pLocal4 = UnitGetClient(pArg2);
     void* pLocal5 = sub_0000000140C83010(pLocal4, nLocal3, (void*)*(long long*)&tLocal2);
     if (!pLocal5)
         return 0;

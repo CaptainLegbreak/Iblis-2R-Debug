@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2AiControlStrc;
 struct D2GameStrc;
@@ -30,11 +33,8 @@ struct D2GameStrc
 
 extern int g_0000000149E9D6F8;   // 0x0000000149E9D6F8
 extern int g_0000000149E9D6FC;   // 0x0000000149E9D6FC
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
-D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
 void sub_0000000140BAD3B0(ROOM*, Object_140BAD3B0_1*, int, int, ROOM**);   // 0x0000000140BAD3B0
 int sub_0000000140BB8720(unsigned char, void*);   // 0x0000000140BB8720
 int sub_0000000140BB8780(void*);   // 0x0000000140BB8780
@@ -109,7 +109,7 @@ int sub_0000000140BB8F40(D2GameStrc* pArg1, void* pArg2, void* pArg3)
         Group_140BB8F40_13 tGroup13;
         tGroup13.nLocal13 = g_0000000149E9D6F8;
         tGroup13.nLocal14 = g_0000000149E9D6FC;
-        tLocal5.p10 = sub_00000001403A85A0(pArg1->gameVersion, (short)(*(unsigned short*)((char*)&nLocal8 + 0)));
+        tLocal5.p10 = ((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, (short)(*(unsigned short*)((char*)&nLocal8 + 0))));
         if (!tLocal5.p10)
         {
             sub_0000000140CCB9F0(pArg1, pLocal4, (void*)strlen((const char*)pLocal4), 1);
@@ -132,7 +132,7 @@ int sub_0000000140BB8F40(D2GameStrc* pArg1, void* pArg2, void* pArg3)
                 sub_0000000140CC45A0(pArg1, (UNIT*)pLocal15, nLocal17, nLocal16, 0, 0);
             }
             sub_0000000140CC00A0(pArg1, pLocal15, CMNACCESS_GetMonsterUnk30((UNIT*)pLocal15), nLocal11);
-            EVENT_DeleteEvent((D2GameStrc*)pArg1, (UNIT*)pLocal15, 2, 0);
+            EVENT_DeleteEvent(pArg1, (UNIT*)pLocal15, 2, 0);
             EVENT_SetEvent((Game*)pArg1, (Unit*)pLocal15, 2, pArg1->nFrame + 15, 0, 0, 0);
         }
         else

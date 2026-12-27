@@ -1,5 +1,6 @@
 // Sets the level of a unit's skill and starts it at once when it is a passive one.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct UNIT;
@@ -22,16 +23,11 @@ struct D2SkillLevelStrc
 };
 typedef void (*SrvDoFunction)(void*, void*, int, int);
 extern SrvDoFunction g_00000001499C4DF0[];   // 0x00000001499C4DF0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int DataTablesGetSkillMax(unsigned char, int);   // 0x000000014070C560
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-unsigned char UnitGetGameVersion(const UNIT*);   // 0x00000001409F3830
 int DataTablesGetNumSkills(unsigned char);   // 0x00000001404D4850
 void sub_00000001409D4EB0(UNIT*, int, int, int, void*, int);   // 0x00000001409D4EB0
 void sub_0000000140BF4550(void*);   // 0x0000000140BF4550
 // iblis: differs the types here are placeholders, and the code is the same
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* sub_00000001409D4A50(void*, int, int);   // 0x00000001409D4A50
 int GameGetNextCastId(void* ptGame);   // 0x0000000140B99640
 // iblis: differs the types here are placeholders, and the code is the same
@@ -62,9 +58,9 @@ void sub_0000000140BF28F0(UNIT* hUnit, int nSkillId, int nLevel, int bRemove)
         {
             int nCastId = GameGetNextCastId(SUNIT_GetGameFromUnit(hUnit));
             int nOldCastId = GetUnitCastId(hUnit);
-            sub_00000001409F65C0((UNIT*)hUnit, nCastId);
+            sub_00000001409F65C0(hUnit, nCastId);
             g_00000001499C4DF0[nFunction](SUNIT_GetGameFromUnit(hUnit), hUnit, nSkillId, ptSkill->n40);
-            sub_00000001409F65C0((UNIT*)hUnit, nOldCastId);
+            sub_00000001409F65C0(hUnit, nOldCastId);
         }
     }
 }

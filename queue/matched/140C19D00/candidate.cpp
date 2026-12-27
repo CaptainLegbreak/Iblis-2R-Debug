@@ -1,4 +1,6 @@
 // A siege beast's rider dies: the beast goes on alone when there is room, else it dies too.
+#include "D2Common/CmnAccess.h"
+
 struct ROOM;
 struct UNIT;
 // iblis: std:c++17
@@ -22,10 +24,6 @@ struct D2MonStatsTxt
 };
 
 UNIT* SUNIT_GetOwner(void*, void*);   // 0x0000000140C99D50
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int GetCachedSizeX(UNIT*);   // 0x00000001409F6FB0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 ROOM* COLLISION_FindFreeSpotWithStep(ROOM*, D2CoordStrc*, int, int, int);   // 0x0000000140A36670
@@ -41,7 +39,7 @@ void MONSTERMODE_HandleSiegeBeastDeath(D2GameStrc* ptGame, UNIT* hUnit)
     if (!hBeast)
         return;
 #line 1065 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)sub_00000001403A85A0(ptGame->gameVersion, UnitGetClassEx(hBeast, __FILE__, __LINE__));
+    D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(ptGame->gameVersion, UnitGetClassEx(hBeast, __FILE__, __LINE__)));
     if (!ptMonsterStats)
         return;
     D2CoordStrc tCoord;

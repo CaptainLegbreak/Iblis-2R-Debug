@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -24,9 +26,7 @@ struct Object_140AF2C00
     unsigned int n1C8;                  // 0x1C8
 };
 
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 int sub_00000001409D9330(int, int, int);   // 0x00000001409D9330
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_0000000140AE7410(unsigned char, void*, void*, unsigned int, int, int);   // 0x0000000140AE7410
 int sub_0000000140AF0A60(UNIT*);   // 0x0000000140AF0A60
 int MISSILE_GetMinDamage(unsigned char, void*, void*, int, int);   // 0x0000000140AF35C0
@@ -44,7 +44,7 @@ int sub_0000000140AF2C00(unsigned char nArg1, void* pArg2, void* pArg3, unsigned
     {
         return 0;
     }
-    Object_140AF2C00* pLocal1 = (Object_140AF2C00*)sub_00000001403A81B0(nArg1, nArg5);
+    Object_140AF2C00* pLocal1 = (Object_140AF2C00*)((Record_1400C5F30*)DataTables_GetMissileTxt(nArg1, nArg5));
     if (!pLocal1)
     {
         return 0;

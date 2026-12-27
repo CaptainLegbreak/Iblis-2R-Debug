@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct Object_140B7C230;
 struct Object_140B7C2F0;
@@ -85,7 +88,6 @@ struct Object_140B7C4E0_9
 
 extern char g_0000000145CFEC30[];   // 0x0000000145CFEC30
 extern char g_0000000145CFEE70[];   // 0x0000000145CFEE70
-void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
 int sub_0000000140A35850(void*, int, int, int, int);   // 0x0000000140A35850
 int sub_0000000140B07DD0(Object_140B7C4E0, Object_140B7C4E0);   // 0x0000000140B07DD0
 // iblis: differs the records it takes are written out in this unit
@@ -170,7 +172,7 @@ void* PATH_IDAStar_VisitNodes(Object_140B7C4E0_2* pArg1, int nArg2, Object_140B7
         pLocal3->p10 = (Object_140B7C4E0_9*)sub_0000000140B7C2B0(pLocal3->p20->n18, nLocal5);
         if (pArg1->n3B624)
         {
-            pLocal3->n18 = pLocal3->p10->n00 + pLocal3->p20->n18 + ((int*)g_0000000145CFEC30)[(unsigned int)(long long)sub_0000000140490FC0(pArg1->p3B628, 32, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\IDAstar.cpp", 311)] & 7;
+            pLocal3->n18 = pLocal3->p10->n00 + pLocal3->p20->n18 + ((int*)g_0000000145CFEC30)[(unsigned int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)pArg1->p3B628, 32, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\IDAstar.cpp"), 311))] & 7;
         }
         else
         {

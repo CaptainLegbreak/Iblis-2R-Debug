@@ -1,4 +1,6 @@
 // Turns an aura on or off for its unit: the skill in use, the client's picture and the states that go with it.
+#include "D2Common/CmnAccess.h"
+
 struct D2ClientStrc;
 struct D2GameStrc;
 struct D2StatListStrc;
@@ -14,7 +16,6 @@ struct D2SkillsTxt
     short wAuraState;                       // 0xA0
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
 // iblis: differs the types here are placeholders, and the code is the same
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
@@ -23,15 +24,11 @@ void sub_00000001409D52D0(UNIT*, int, int);   // 0x00000001409D52D0
 void* UNITS_GetRightSkill(void*);   // 0x00000001409F6480
 void sub_00000001409D53C0(UNIT*, int, int);   // 0x00000001409D53C0
 int sub_00000001409D5080(D2SkillStrc*, int*, int*, int*, int*);   // 0x00000001409D5080
-// iblis: differs the types here are placeholders, and the code is the same
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void D2GAME_PACKETS_SendPacket0x23(D2ClientStrc* pClient, unsigned char nUnitType, int nUnitId, int bOn, unsigned short nSkillId, int nOwnerId);   // 0x0000000140C79430
 // iblis: differs the types here are placeholders, and the code is the same
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
-unsigned char UnitGetGameVersion(const UNIT*);   // 0x00000001409F3830
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int sub_00000001409160B0_Forward(UNIT*, void*);   // 0x00000001409160B0
