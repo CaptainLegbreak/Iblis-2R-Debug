@@ -1,7 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct D2SeedStrc;
-struct Object_140B5B680;
+struct D2DrlgLevelStrc;
 struct Object_140B5ECA0;
 struct Object_140B5ECA0
 {
@@ -15,7 +15,8 @@ struct Object_140B5ECA0
 };
 
 int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
-void* sub_0000000140B5B680(Object_140B5B680*, int, int, int, int);   // 0x0000000140B5B680
+void* sub_0000000140B5B680(D2DrlgLevelStrc*, int, int, int, int);   // 0x0000000140B5B680
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140B5ECA0
 void DRLGMAZE_RollAct_1_2_3_BasicPresets(Object_140B5ECA0* pArg1)
@@ -98,7 +99,7 @@ void DRLGMAZE_RollAct_1_2_3_BasicPresets(Object_140B5ECA0* pArg1)
     {
         int nLocal10 = nLocal1 + aLocal9[nLocal2];
         int nLocal11 = nLocal1 + aLocal9[nLocal2] + 15;
-        if (sub_0000000140B5B680((Object_140B5B680*)pArg1, nLocal10, nLocal11, -1, 0))
+        if (sub_0000000140B5B680((D2DrlgLevelStrc*)pArg1, nLocal10, nLocal11, -1, 0))
         {
             --nLocal3;
         }

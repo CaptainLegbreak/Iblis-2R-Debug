@@ -5,7 +5,6 @@ struct D2SeedStrc;
 struct D2StatListStrc;
 struct D2UnitStrc;
 struct Object_14070CB10;
-struct Object_140914A80;
 struct UNIT;
 struct Object_14070CB10
 {
@@ -28,18 +27,23 @@ void sub_000000014053BCA0(void*, int, int, int, int, int, int);   // 0x000000014
 void* sub_0000000140601530(int, UNIT*, int, int, unsigned char);   // 0x0000000140601530
 void* sub_000000014070C680(unsigned char, int);   // 0x000000014070C680
 void sub_000000014070D6C0(void*, int);   // 0x000000014070D6C0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014070FE40(UNIT*);   // 0x000000014070FE40
 void sub_0000000140710410(UNIT*);   // 0x0000000140710410
 void* sub_0000000140711A40(void*);   // 0x0000000140711A40
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 void sub_00000001409147C0(unsigned char, void*);   // 0x00000001409147C0
-int sub_0000000140914A80(Object_140914A80*);   // 0x0000000140914A80
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140914A80(D2StatListStrc*);   // 0x0000000140914A80
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409160B0(UNIT*, void*);   // 0x00000001409160B0
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 void UnitUpdateAnimRateAndVel(void*, void*, int);   // 0x00000001409FA190
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140A2E750();   // 0x0000000140A2E750
 int sub_0000000140B2BD10(unsigned char, int);   // 0x0000000140B2BD10
 
@@ -54,10 +58,10 @@ void sub_000000014070CB10(UNIT* hUnit, int nArg2)
     Object_14070CB10* pLocal2 = (Object_14070CB10*)sub_000000014070C680(nLocal1, nArg2);
     if (!pLocal2)
         return;
-    if (StatsGetState(hUnit, nArg2))
+    if (StatsGetState_1409D1C80(hUnit, nArg2))
     {
         D2StatListStrc* pLocal3 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, nArg2);
-        if (pLocal3 && nArg2 == sub_0000000140914A80((Object_140914A80*)pLocal3))
+        if (pLocal3 && nArg2 == sub_0000000140914A80((D2StatListStrc*)pLocal3))
         {
             sub_00000001409160B0(hUnit, pLocal3);
             sub_00000001409147C0(nLocal1, pLocal3);
@@ -65,7 +69,7 @@ void sub_000000014070CB10(UNIT* hUnit, int nArg2)
         if (pLocal2->n28 >= 0)
             sub_0000000140601530(pLocal2->n28, hUnit, 0, 0, 0);
     }
-    STATES_ToggleState(hUnit, nArg2, 0);
+    SKILLS_GetPassiveState(hUnit, nArg2, 0);
     if (pLocal2->n21)
         sub_000000014070FE40(hUnit);
     if (pLocal2->n0C >= 0)

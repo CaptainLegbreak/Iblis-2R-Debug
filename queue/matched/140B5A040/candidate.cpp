@@ -32,7 +32,6 @@ struct VerifySite
 struct Object_140A2AAD0;
 struct Object_140B5A040;
 struct D2DrlgLevelStrc;
-struct Object_140B5B680;
 struct Object_140B5BDD0;
 struct Object_140B5C4F0;
 struct Object_140B5A040
@@ -93,7 +92,8 @@ int sub_0000000140B5AEA0(void*);   // 0x0000000140B5AEA0
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140B5AF30(D2DrlgLevelStrc*, int, int, int);   // 0x0000000140B5AF30
 // iblis: differs the types here are placeholders, and the code is the same
-void* sub_0000000140B5B680(Object_140B5B680*, int, int, int, int);   // 0x0000000140B5B680
+void* sub_0000000140B5B680(D2DrlgLevelStrc*, int, int, int, int);   // 0x0000000140B5B680
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140B5BDD0(Object_140B5BDD0*, int);   // 0x0000000140B5BDD0
 void sub_0000000140B5C030(D2DrlgLevelStrc*);   // 0x0000000140B5C030
 // iblis: differs the types here are placeholders, and the code is the same
@@ -227,16 +227,16 @@ void sub_0000000140B5A040(unsigned char nArg1, Object_140A2AAD0* ptDrlgLevel)
         if (ptDrlgLevel->n1F8 == 92)
         {
             sub_0000000140B5BDD0((Object_140B5BDD0*)ptDrlgLevel, 5);
-            ptRoom = (D2DrlgLevelStrc*)sub_0000000140B5B680((Object_140B5B680*)ptDrlgLevel, 709, 735, -1, 0);
+            ptRoom = (D2DrlgLevelStrc*)sub_0000000140B5B680((D2DrlgLevelStrc*)ptDrlgLevel, 709, 735, -1, 0);
 #line 2463 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
             BC_VERIFY(ptRoom);
-            ptRoom = (D2DrlgLevelStrc*)sub_0000000140B5B680((Object_140B5B680*)ptDrlgLevel, 710, 736, -1, 0);
+            ptRoom = (D2DrlgLevelStrc*)sub_0000000140B5B680((D2DrlgLevelStrc*)ptDrlgLevel, 710, 736, -1, 0);
 #line 2465 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
             BC_VERIFY(ptRoom);
-            ptRoom = (D2DrlgLevelStrc*)sub_0000000140B5B680((Object_140B5B680*)ptDrlgLevel, 713, 737, -1, 0);
+            ptRoom = (D2DrlgLevelStrc*)sub_0000000140B5B680((D2DrlgLevelStrc*)ptDrlgLevel, 713, 737, -1, 0);
 #line 2467 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
             BC_VERIFY(ptRoom);
-            ptRoom = (D2DrlgLevelStrc*)sub_0000000140B5B680((Object_140B5B680*)ptDrlgLevel, 714, 738, -1, 0);
+            ptRoom = (D2DrlgLevelStrc*)sub_0000000140B5B680((D2DrlgLevelStrc*)ptDrlgLevel, 714, 738, -1, 0);
 #line 2469 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
             BC_VERIFY(ptRoom);
         }

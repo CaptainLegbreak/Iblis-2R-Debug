@@ -2,7 +2,6 @@
 
 struct D2DynamicPathStrc;
 struct Object_14061C070;
-struct Object_1409E9450;
 struct Record_1400C5F30;
 struct UNIT;
 struct Object_14061C070
@@ -24,9 +23,12 @@ extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern Object_14061C070 g_0000000149970990[];   // 0x0000000149970990
 int sub_00000001403A0330(UNIT*, int);   // 0x00000001403A0330
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-void sub_00000001409E7210(void*, unsigned int, unsigned int, void*, int);   // 0x00000001409E7210
+void PATH_AllocDynamicPath(void*, unsigned int, unsigned int, void*, int);   // 0x00000001409E7210
+// iblis: differs the types here are placeholders, and the code is the same
 void PATH_SetFootprintCollisionMask(D2DynamicPathStrc*, int);   // 0x00000001409E92C0
-void sub_00000001409E9450(Object_1409E9450*, int);   // 0x00000001409E9450
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_00000001409E9450(D2DynamicPathStrc*, int);   // 0x00000001409E9450
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
@@ -47,13 +49,13 @@ void sub_000000014061C070(UNIT* pArg1, void* pArg2, int nArg3, int nArg4)
         return;
     sub_0000000140AEFC00(pArg1);
     sub_00000001403A0330(pArg1, pLocal2->n1AB);
-    sub_00000001409E7210(pArg2, nArg3, nArg4, pArg1, 1);
+    PATH_AllocDynamicPath(pArg2, nArg3, nArg4, pArg1, 1);
     D2DynamicPathStrc* pLocal3 = sub_00000001409F41F0(pArg1);
     if (pLocal2->n1AC)
         PATH_SetFootprintCollisionMask(pLocal3, 64);
     else
         PATH_SetFootprintCollisionMask(pLocal3, 0);
-    sub_00000001409E9450((Object_1409E9450*)pLocal3, g_0000000149970990[(unsigned long long)(unsigned int)pLocal2->n1AB].n08);
+    sub_00000001409E9450((D2DynamicPathStrc*)pLocal3, g_0000000149970990[(unsigned long long)(unsigned int)pLocal2->n1AB].n08);
     UNITS_SetUnitFlag04(pArg1, pLocal2->an24[0] & gdwBitMasks[4]);
     sub_00000001409F4720(pArg1, 0);
     sub_00000001409F47E0(pArg1, 0);

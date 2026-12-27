@@ -7,10 +7,10 @@ struct UNIT;
 struct ROOM;
 struct Record_1400C5F30;
 struct Room;
-struct Object_14061C6E0;
+struct D2MissilesTxt;
 struct Object_14061C6E0_1;
 struct Object_14061C6E0_2;
-struct Object_14061C6E0
+struct D2MissilesTxt
 {
     char _unk0x00[0x154];
     unsigned char n154;                 // 0x154
@@ -21,9 +21,9 @@ struct Object_14061C6E0
     char _unk0x160[0x40];
     unsigned char n1A0;                 // 0x1A0
     char _unk0x1A1[0x7];
-    unsigned char n1A8;                 // 0x1A8
-    unsigned char n1A9;                 // 0x1A9
-    unsigned char n1AA;                 // 0x1AA
+    unsigned char b1A8;                 // 0x1A8
+    unsigned char b1A9;                 // 0x1A9
+    unsigned char b1AA;                 // 0x1AA
     char _unk0x1AB[0x2];
     unsigned char n1AD;                 // 0x1AD
 };
@@ -85,7 +85,7 @@ void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A7
 void MISSILE_CltDoCommon(void* pArg1, float fArg2)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_14061C6E0* pLocal2 = (Object_14061C6E0*)sub_00000001403A81B0(nLocal1, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x1F1E));
+    D2MissilesTxt* pLocal2 = (D2MissilesTxt*)sub_00000001403A81B0(nLocal1, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x1F1E));
     pLocal2 || (_wassert(L"ptStats", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x1F1F), 0);
     if (!pLocal2)
     {
@@ -128,15 +128,15 @@ L_61C7BA:;
             }
             else
             {
-                if (pLocal2->n1A8)
+                if (pLocal2->b1A8)
                 {
-                    if (MISSILE_GetFramesLeft((UNIT*)pArg1) <= pLocal2->n1A0 - pLocal2->n1AA + 1)
+                    if (MISSILE_GetFramesLeft((UNIT*)pArg1) <= pLocal2->n1A0 - pLocal2->b1AA + 1)
                     {
                         sub_00000001409F9880((UNIT*)pArg1, fArg2);
                     }
                     else
                     {
-                        sub_00000001409F9960((UNIT*)pArg1, pLocal2->n1A9, pLocal2->n1AA, fArg2);
+                        sub_00000001409F9960((UNIT*)pArg1, pLocal2->b1A9, pLocal2->b1AA, fArg2);
                     }
                 }
                 else

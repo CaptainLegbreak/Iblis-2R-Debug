@@ -6,7 +6,6 @@ struct D2GameStrc;
 struct D2InventoryStrc;
 struct D2SeedStrc;
 struct UNIT;
-struct Object_140A70730;
 struct Object_140BD9EB0;
 struct Object_140BD9EB0_1;
 struct Object_140BD9EB0_1
@@ -30,7 +29,8 @@ void sub_00000001409FC4B0(UNIT*, void*);   // 0x00000001409FC4B0
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140A705D0(D2InventoryStrc*, int);   // 0x0000000140A705D0
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_0000000140A70730(Object_140A70730*, int, int, int);   // 0x0000000140A70730
+void sub_0000000140A70730(D2InventoryStrc*, int, int, int);   // 0x0000000140A70730
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140BA5230(void*);   // 0x0000000140BA5230
 int sub_0000000140BD9DD0(void*, void*, void*, unsigned int, int, int, void*);   // 0x0000000140BD9DD0
 void D2GAME_SendPacket0x8E_CorpseAssign_ToAllPlayers(D2GameStrc*, int, int, int);   // 0x0000000140C7ABA0
@@ -82,7 +82,7 @@ int sub_0000000140BD9EB0(D2GameStrc* pArg1, UNIT* pArg2, Object_140BD9EB0_1* pAr
     nArg5 -= nLocal7;
     int nLocal9 = UnitGetIdEx(pLocal3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0x1563);
     D2InventoryStrc* pLocal10 = UNITS_GetInventory(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0x1563);
-    sub_0000000140A70730((Object_140A70730*)pLocal10, nLocal9, 0, 1);
+    sub_0000000140A70730((D2InventoryStrc*)pLocal10, nLocal9, 0, 1);
     int nLocal11 = UnitGetIdEx(pLocal3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0x1565);
     int nLocal12 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0x1565);
     D2GAME_SendPacket0x8E_CorpseAssign_ToAllPlayers(pArg1, nLocal12, nLocal11, 1);

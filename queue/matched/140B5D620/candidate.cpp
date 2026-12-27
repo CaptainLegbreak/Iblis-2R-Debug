@@ -7,8 +7,7 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_140B5CEB0_1;
-struct Object_140B5CFB0_1;
+struct D2DrlgLevelStrc;
 struct Object_140B5D0B0;
 struct Object_140B5D0B0_1;
 struct Object_140B5D620;
@@ -27,12 +26,15 @@ struct Object_140B5D620_1
 
 extern char g_0000000145CF9F30[];   // 0x0000000145CF9F30
 void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409A7A00();   // 0x00000001409A7A00
 void sub_00000001409AC000();   // 0x00000001409AC000
 void* sub_0000000140B5BAB0(void*, int, int, int, int);   // 0x0000000140B5BAB0
 void* sub_0000000140B5BBD0(void*, int, int);   // 0x0000000140B5BBD0
-void* sub_0000000140B5CEB0(Object_140B5CEB0_1*);   // 0x0000000140B5CEB0
-void* sub_0000000140B5CFB0(Object_140B5CFB0_1*);   // 0x0000000140B5CFB0
+void* sub_0000000140B5CEB0(D2DrlgLevelStrc*);   // 0x0000000140B5CEB0
+// iblis: differs the types here are placeholders, and the code is the same
+void* sub_0000000140B5CFB0(D2DrlgLevelStrc*);   // 0x0000000140B5CFB0
+// iblis: differs the types here are placeholders, and the code is the same
 void DRLGMAZE_ScanReplaceSpecialPreset(void*, Object_140B5D0B0*, Object_140B5D0B0_1*);   // 0x0000000140B5D0B0
 extern "C" void exit(int);
 
@@ -47,7 +49,7 @@ void DRLGMAZE_ScanReplaceSpecialAct2SewersPresets(Object_140B5D620* pArg1)
     {
     case 47:
     {
-        pLocal1 = sub_0000000140B5CEB0((Object_140B5CEB0_1*)pArg1);
+        pLocal1 = sub_0000000140B5CEB0((D2DrlgLevelStrc*)pArg1);
         if (!pLocal1)
         {
             sub_00000001409A7A00();
@@ -67,7 +69,7 @@ void DRLGMAZE_ScanReplaceSpecialAct2SewersPresets(Object_140B5D620* pArg1)
             sub_00000001409AC000();
             exit(-1);
         }
-        pLocal1 = sub_0000000140B5CFB0((Object_140B5CFB0_1*)pArg1);
+        pLocal1 = sub_0000000140B5CFB0((D2DrlgLevelStrc*)pArg1);
         if (!pLocal1)
         {
             sub_00000001409A7A00();

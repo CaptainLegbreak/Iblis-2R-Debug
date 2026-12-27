@@ -5,7 +5,6 @@ struct D2UnitStrc;
 struct Object_1403D46C0;
 struct Object_1405D9480;
 struct Object_1405DA930;
-struct Object_140914A00;
 struct D2StatStrc;
 struct UNIT;
 struct Object_1405D18D0;
@@ -124,7 +123,8 @@ void sub_00000001405DDD20(void*);   // 0x00000001405DDD20
 void* sub_00000001405DE0B0(void*);   // 0x00000001405DE0B0
 void sub_00000001405DE490(void*, void*);   // 0x00000001405DE490
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
-int sub_0000000140914A00(Object_140914A00*);   // 0x0000000140914A00
+int sub_0000000140914A00(D2StatListStrc*);   // 0x0000000140914A00
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetStatsInList(void*, void*, int);   // 0x00000001409156D0
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140916320(unsigned char, void*, D2StatStrc*);   // 0x0000000140916320
@@ -146,7 +146,7 @@ void sub_00000001405D18D0(unsigned char nArg1)
         if (StatsGetState_1409D1C80((UNIT*)pLocal1, 121))
         {
             void* pLocal2 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pLocal1, 121);
-            int nLocal3 = sub_0000000140914A00((Object_140914A00*)pLocal2);
+            int nLocal3 = sub_0000000140914A00((D2StatListStrc*)pLocal2);
             *(unsigned char*)g_0000000149969928 = 0;
             g_0000000149969930 = nLocal3;
         }
@@ -189,7 +189,7 @@ void sub_00000001405D18D0(unsigned char nArg1)
             if (StatsGetState_1409D1C80((UNIT*)pLocal17, 121))
             {
                 void* pLocal19 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pLocal17, 121);
-                int nLocal20 = sub_0000000140914A00((Object_140914A00*)pLocal19) - pLocal18->n170;
+                int nLocal20 = sub_0000000140914A00((D2StatListStrc*)pLocal19) - pLocal18->n170;
                 *(unsigned char*)g_0000000149969928 = 0;
                 g_0000000149969934 = nLocal20;
             }

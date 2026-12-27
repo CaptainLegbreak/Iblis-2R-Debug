@@ -16,8 +16,6 @@ struct Object_140508DE0;
 struct Object_140508DE0_1;
 struct Object_140508E30;
 struct Object_1409E8EF0;
-struct Object_1409E9480;
-struct Object_1409EAED0;
 struct UNIT;
 struct Object_140BE8BA0;
 struct Object_140BE8BA0_1;
@@ -59,9 +57,11 @@ int sub_00000001409E88A0(D2DynamicPathStrc*);   // 0x00000001409E88A0
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E8CC0(void*);   // 0x00000001409E8CC0
 void sub_00000001409E8EF0(Object_1409E8EF0*, unsigned int, unsigned int);   // 0x00000001409E8EF0
-int sub_00000001409E9480(Object_1409E9480*, int);   // 0x00000001409E9480
+int sub_00000001409E9480(D2DynamicPathStrc*, int);   // 0x00000001409E9480
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409EAE00();   // 0x00000001409EAE00
-void sub_00000001409EAED0(Object_1409EAED0*, Object_140508DE0*, float);   // 0x00000001409EAED0
+void sub_00000001409EAED0(D2DynamicPathStrc*, Object_140508DE0*, float);   // 0x00000001409EAED0
+// iblis: differs the types here are placeholders, and the code is the same
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void UnitUpdateAnimRateAndVel(UNIT*, void*, int);   // 0x00000001409FA190
 bool sub_0000000140AD4470(UNIT*, unsigned int, Object_140396180*, Object_140396180*, void**);   // 0x0000000140AD4470
@@ -85,12 +85,12 @@ void sub_0000000140BE8BA0(void* ptGame, void* pArg2, int nArg3, void* pArg4, flo
     sub_00000001409E8EF0((Object_1409E8EF0*)pLocal5, (int)tLocal4.f00, (int)tLocal4.f04);
     if (nLocal2)
     {
-        sub_00000001409E9480((Object_1409E9480*)pLocal5, 17);
-        sub_00000001409EAED0((Object_1409EAED0*)pLocal5, (Object_140508DE0*)(&pLocal3), fArg5);
+        sub_00000001409E9480((D2DynamicPathStrc*)pLocal5, 17);
+        sub_00000001409EAED0((D2DynamicPathStrc*)pLocal5, (Object_140508DE0*)(&pLocal3), fArg5);
     }
     else
     {
-        sub_00000001409E9480((Object_1409E9480*)pLocal5, sub_00000001409EAE00());
+        sub_00000001409E9480((D2DynamicPathStrc*)pLocal5, sub_00000001409EAE00());
     }
     UnitUpdateAnimRateAndVel((UNIT*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 561);
     sub_0000000140BE8880((D2GameStrc*)ptGame, (UNIT*)pArg2, nArg3);

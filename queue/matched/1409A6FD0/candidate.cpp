@@ -16,26 +16,23 @@ struct VerifySite
         static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " #expr, 2 }; \
         return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
 
-struct Object_1409A6FD0;
 struct D2DrlgLevelStrc;
 struct D2DrlgLevelStrc
 {
-    char _unk0x00[0x50];
-    D2DrlgLevelStrc* p50;               // 0x50
-    char _unk0x58[0x10];
-    unsigned char n68;                      // 0x68
-};
-struct Object_1409A6FD0
-{
     char _unk0x00[0x10];
     D2DrlgLevelStrc* ptRoomFirst;       // 0x10
+    char _unk0x18[0x38];
+    D2DrlgLevelStrc* p50;               // 0x50
+    char _unk0x58[0x10];
+    unsigned char n68;                  // 0x68
+    char _unk0x69[0x7];
 };
 
 int sub_0000000140A2B880(void*, int, int);   // 0x0000000140A2B880
 // iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001409A6FD0
-void* sub_00000001409A6FD0(Object_1409A6FD0* ptDrlgLevel, int nArg2, int nArg3)
+void* sub_00000001409A6FD0(D2DrlgLevelStrc* ptDrlgLevel, int nArg2, int nArg3)
 {
 #line 881 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"
     D2_ASSERT(ptDrlgLevel);

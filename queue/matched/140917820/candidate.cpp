@@ -3,9 +3,9 @@
 
 struct D2StatStrc;
 struct D2StatsArrayStrc;
-struct Object_140917820;
+struct D2StatListExStrc;
 struct Object_140917820_2;
-struct Object_140917820
+struct D2StatListExStrc
 {
     char _unk0x00[0x1C];
     int n1C;                            // 0x1C
@@ -36,7 +36,7 @@ void* sub_0000000140917280(void*, int);   // 0x0000000140917280
 void* sub_0000000140917300(void*, void*);   // 0x0000000140917300
 
 // 0x0000000140917820
-int sub_0000000140917820(Object_140917820* pArg1, int nArg2, int nArg3, Object_140917820_2* pArg4, void* pArg5)
+int sub_0000000140917820(D2StatListExStrc* pArg1, int nArg2, int nArg3, Object_140917820_2* pArg4, void* pArg5)
 {
     D2StatStrc* pLocal1 = (D2StatStrc*)STATLIST_FindStat((D2StatsArrayStrc*)(&pArg1->nA8), nArg2);
     if (!pLocal1)

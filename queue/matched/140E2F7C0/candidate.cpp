@@ -4,7 +4,6 @@
 struct D2StatListStrc;
 struct D2UnitStrc;
 struct UNIT;
-struct Object_140914810;
 struct Object_140C9ED20;
 // iblis: std:c++17
 struct D2GameStrc
@@ -89,7 +88,8 @@ int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
 // iblis: differs the types here are placeholders, and the code is the same
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
-int sub_0000000140914810(Object_140914810*);   // 0x0000000140914810
+int sub_0000000140914810(D2StatListStrc*);   // 0x0000000140914810
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140914850(D2StatListStrc*);   // 0x0000000140914850
 // iblis: differs the types here are placeholders, and the code is the same
 unsigned int MONSTERS_GetHirelingAct(UNIT*);   // 0x0000000140ADCFD0
@@ -133,7 +133,7 @@ int sub_0000000140E2F7C0(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hTar
     if (!hStatList)
         return 0;
     D2DamageStrc* ptDamage = ptEventDamage;
-    UNIT* hOwner = (UNIT*)SUNIT_GetServerUnit((Object_140C9ED20*)ptGame, sub_0000000140914810((Object_140914810*)hStatList), sub_0000000140914850((D2StatListStrc*)hStatList));
+    UNIT* hOwner = (UNIT*)SUNIT_GetServerUnit((Object_140C9ED20*)ptGame, sub_0000000140914810((D2StatListStrc*)hStatList), sub_0000000140914850((D2StatListStrc*)hStatList));
     int nReflected = 0;
     int nBonus = 0;
     if (ptDamage->tHead.nPhysicalDamage > 0)

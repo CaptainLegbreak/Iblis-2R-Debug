@@ -2,8 +2,8 @@
 
 struct UNIT;
 struct Object_1409F7650_1;
-struct Object_140489D40;
-struct Object_140489D40
+struct D2ObjectsTxt;
+struct D2ObjectsTxt
 {
     char _unk0x00[0xFC];
     unsigned char nFC;                  // 0xFC
@@ -46,7 +46,7 @@ int SELECT_CheckDoorSideB(void* pArg1, void* pArg2)
     {
         return 0;
     }
-    Object_140489D40* pLocal2 = (Object_140489D40*)sub_00000001409FF8A0((UNIT*)pArg1);
+    D2ObjectsTxt* pLocal2 = (D2ObjectsTxt*)sub_00000001409FF8A0((UNIT*)pArg1);
     void* pLocal3 = sub_000000014039CEC0(sub_0000000140367E00());
     Group_140489D40_4 tGroup4;
     if (pLocal3)

@@ -9,7 +9,6 @@ struct Object_140703D90;
 struct Object_140704010;
 struct Object_1409D4600;
 struct Object_1409E8EF0;
-struct Object_1409E9480;
 struct Object_1409E97E0;
 struct Object_140ADB6F0;
 struct Object_140ADBD30;
@@ -176,7 +175,8 @@ void sub_00000001409E8410(UNIT*, int);   // 0x00000001409E8410
 unsigned char PATH_GetDirection(void*);   // 0x00000001409E8A50
 void sub_00000001409E8B00(void*, unsigned char);   // 0x00000001409E8B00
 void sub_00000001409E8EF0(Object_1409E8EF0*, unsigned int, unsigned int);   // 0x00000001409E8EF0
-int sub_00000001409E9480(Object_1409E9480*, int);   // 0x00000001409E9480
+int sub_00000001409E9480(D2DynamicPathStrc*, int);   // 0x00000001409E9480
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E9620(D2DynamicPathStrc*);   // 0x00000001409E9620
 // iblis: differs the types here are placeholders, and the code is the same
 void PATH_SetNewDistance(void*, unsigned char);   // 0x00000001409E9710
@@ -253,7 +253,7 @@ void sub_0000000140611CB0(int nArg1, UNIT* pArg2, Object_140611CB0_1* pArg3, int
         if (pArg3->n18 > 0)
         {
             int nLocal5 = pArg3->n18;
-            sub_00000001409E9480((Object_1409E9480*)pLocal3, nLocal5);
+            sub_00000001409E9480((D2DynamicPathStrc*)pLocal3, nLocal5);
             if (nArg1 == 20)
             {
                 PATH_SetNewDistance(pLocal3, *(unsigned char*)((char*)pArg3 + 40));
@@ -486,7 +486,7 @@ void sub_0000000140611CB0(int nArg1, UNIT* pArg2, Object_140611CB0_1* pArg3, int
         UnitSetNodeIndex((UNIT*)pLocal2, pArg3->n30);
         sub_00000001409EA000((UNIT*)pLocal2, 0);
         sub_0000000140A658C0((D2DynamicPathStrc*)pLocal3);
-        sub_00000001409E9480((Object_1409E9480*)pLocal3, 11);
+        sub_00000001409E9480((D2DynamicPathStrc*)pLocal3, 11);
         sub_00000001409E97E0((Object_1409E97E0*)pLocal3, *(unsigned char*)((char*)pArg3 + 16));
         sub_00000001409E8EF0((Object_1409E8EF0*)pLocal3, pArg3->n00, *(int*)((char*)pArg3 + 8));
         sub_0000000140616590(pLocal2, pArg3, nArg4, *(unsigned short*)((char*)pArg3 + 0), *(unsigned short*)((char*)pArg3 + 8));

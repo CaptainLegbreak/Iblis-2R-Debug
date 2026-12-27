@@ -4,7 +4,6 @@ struct Object_1409C3C80;
 struct D2DrlgLevelStrc;
 struct Object_140B4E950;
 struct Object_140B4EB40;
-struct Object_140B4F140_1;
 struct Object_140B4F270_1;
 struct Object_140B82960;
 struct Object_140B830A0;
@@ -70,7 +69,8 @@ void* sub_0000000140B4EB00(D2DrlgLevelStrc*);   // 0x0000000140B4EB00
 void sub_0000000140B4EB40(Object_140B4EB40*, int);   // 0x0000000140B4EB40
 void sub_0000000140B4EF00(D2DrlgLevelStrc*);   // 0x0000000140B4EF00
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_0000000140B4F140(Object_140B4F140_1*, void*);   // 0x0000000140B4F140
+void sub_0000000140B4F140(D2DrlgLevelStrc*, void*);   // 0x0000000140B4F140
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140B4F270(Object_140B4F270_1*, void*);   // 0x0000000140B4F270
 void sub_0000000140B4F4D0(D2DrlgLevelStrc*);   // 0x0000000140B4F4D0
 // iblis: differs the types here are placeholders, and the code is the same
@@ -86,7 +86,7 @@ void sub_0000000140B4DD00(D2DrlgLevelStrc* pArg1, void* pArg2, void* pArg3, void
 {
     Object_140B4DD00_3* pLocal1 = (Object_140B4DD00_3*)pArg1->p98;
     Object_140B4DD00_1* pLocal2 = (Object_140B4DD00_1*)sub_0000000140B4EB00((D2DrlgLevelStrc*)pArg1);
-    sub_0000000140B4F140((Object_140B4F140_1*)pArg1, pArg4);
+    sub_0000000140B4F140((D2DrlgLevelStrc*)pArg1, pArg4);
     pLocal2->n00 |= 2;
     sub_0000000140B82960((Object_140B82960*)(&((Object_140B4DD00_2*)(&pLocal2->n08))->n00), pArg1->n70 + 1, pArg1->n74 + 1);
     if (!pLocal1->n204)

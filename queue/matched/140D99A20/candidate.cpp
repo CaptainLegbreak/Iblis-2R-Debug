@@ -1,6 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_140D99A20;
+struct D2ObjectControlStrc;
 struct D2GameStrc;
 struct Object_140D99A20_2;
 struct UNIT;
@@ -14,9 +14,9 @@ struct Object_140D99A20_2
 struct D2GameStrc
 {
     char _unk0x00[0x21D8];
-    Object_140D99A20* pObjectControl;   // 0x21D8
+    D2ObjectControlStrc* pObjectControl; // 0x21D8
 };
-struct Object_140D99A20
+struct D2ObjectControlStrc
 {
     char _unk0x00[0x2138];
     Object_140D99A20_2* p2138;              // 0x2138
@@ -30,7 +30,7 @@ void* sub_0000000141A00380();   // 0x0000000141A00380
 // 0x0000000140D99A20
 void sub_0000000140D99A20(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
 {
-    Object_140D99A20* pLocal1 = pArg1->pObjectControl;
+    D2ObjectControlStrc* pLocal1 = pArg1->pObjectControl;
     Object_140D99A20_2* pLocal2 = (Object_140D99A20_2*)sub_0000000140D9AD50(sub_0000000141A00380());
     pLocal2->n08 = UnitGetGameX(pArg2);
     pLocal2->n0C = UnitGetGameY(pArg2);

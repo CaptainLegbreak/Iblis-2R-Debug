@@ -1,8 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_140DEE410;
+struct UNIT;
 struct Object_140DEE410_1;
-struct Object_140DEE410
+struct UNIT
 {
     char _unk0x00[0x168];
     void* p168;                         // 0x168
@@ -17,7 +17,7 @@ extern char g_0000000149EAA440[];   // 0x0000000149EAA440
 void sub_0000000140DF1E00(void*, void*);   // 0x0000000140DF1E00
 
 // 0x0000000140DEE410
-void D2GAME_SUNITMSG_FreeUnitMessages(Object_140DEE410* pArg1)
+void D2GAME_SUNITMSG_FreeUnitMessages(UNIT* pArg1)
 {
     if (!pArg1->p168)
     {

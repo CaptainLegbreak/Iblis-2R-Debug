@@ -20,7 +20,6 @@ struct Object_1409F7650_1;
 struct Object_140A6A010;
 struct Object_140A6A120;
 struct Object_140A6A180;
-struct Object_140A70730;
 struct Object_140A71E90;
 struct Object_140A71E90_3;
 struct Object_140A72100_1;
@@ -205,7 +204,8 @@ void* sub_0000000140A6E210(void*, int);   // 0x0000000140A6E210
 UNIT* INVENTORY_GetFirstItem(D2InventoryStrc const*);   // 0x0000000140A6F520
 void sub_0000000140A705D0(D2InventoryStrc*, int);   // 0x0000000140A705D0
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_0000000140A70730(Object_140A70730*, int, int, int);   // 0x0000000140A70730
+void sub_0000000140A70730(D2InventoryStrc*, int, int, int);   // 0x0000000140A70730
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140A70BE0(void*);   // 0x0000000140A70BE0
 bool sub_0000000140A71E90(void*, Object_140A71E90_3*, Object_140A71E90*, void*);   // 0x0000000140A71E90
 void sub_0000000140A72100(void*, Object_140A72100_1*, void*);   // 0x0000000140A72100
@@ -365,7 +365,7 @@ void* sub_0000000140BE5D50(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4,
         ClientSetExpLoss(pLocal36, 0);
         int nLocal37 = UnitGetIdEx((UNIT*)hDeadBody, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 865);
         void* pLocal38 = UNITS_GetInventory((Object_1409F4B40*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 865);
-        sub_0000000140A70730((Object_140A70730*)pLocal38, nLocal37, 0, 1);
+        sub_0000000140A70730((D2InventoryStrc*)pLocal38, nLocal37, 0, 1);
         int nLocal39 = UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 866);
         void* pLocal40 = UNITS_GetInventory((Object_1409F4B40*)hDeadBody, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 866);
         sub_0000000140A705D0((D2InventoryStrc*)pLocal40, nLocal39);

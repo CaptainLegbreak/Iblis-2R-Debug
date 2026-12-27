@@ -1,9 +1,9 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_140C69BC0;
+struct D2ItemSpotStrc;
 struct Object_140C69BC0_1;
 struct Object_140C69BC0_2;
-struct Object_140C69BC0
+struct D2ItemSpotStrc
 {
     char _unk0x00[0x8];
     unsigned short n08;                 // 0x08
@@ -23,7 +23,7 @@ void sub_0000000140A42040(void*, void*, void*, void*, int);   // 0x0000000140A42
 // iblis: differs the object is seen here through a placeholder type of this unit
 
 // 0x0000000140C69BC0
-bool sub_0000000140C69BC0(void* pArg1, void* pArg2, Object_140C69BC0* pArg3, Object_140C69BC0_1* pArg4, void* pArg5)
+bool sub_0000000140C69BC0(void* pArg1, void* pArg2, D2ItemSpotStrc* pArg3, Object_140C69BC0_1* pArg4, void* pArg5)
 {
     unsigned char nLocal1 = 0;
     unsigned char nLocal2 = 0;

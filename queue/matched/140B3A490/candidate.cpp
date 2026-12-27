@@ -1,7 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct D2DrlgLevelStrc;
-struct Object_140B3A490;
 struct Object_140B3A490_1;
 struct Object_140B3A490_2;
 struct Object_140B3A490_3;
@@ -26,20 +25,17 @@ struct Object_140B3A490_1
     int n20;                                // 0x20
     int n24;                                // 0x24
 };
-struct Object_140B3A490
+struct D2DrlgLevelStrc
 {
     char _unk0x00[0x10];
     D2DrlgLevelStrc* p10;               // 0x10
-};
-struct D2DrlgLevelStrc
-{
-    char _unk0x00[0x50];
+    char _unk0x18[0x38];
     D2DrlgLevelStrc* p50;               // 0x50
     char _unk0x58[0x10];
-    int n68;                                // 0x68
-    int n6C;                                // 0x6C
+    int n68;                            // 0x68
+    int n6C;                            // 0x6C
     char _unk0x70[0x30];
-    Object_140B3A490_1* pA0;                // 0xA0
+    Object_140B3A490_1* pA0;            // 0xA0
 };
 
 void* sub_00000001409AD400(unsigned char, D2DrlgLevelStrc*);   // 0x00000001409AD400
@@ -51,7 +47,7 @@ void* sub_0000000140A82780(unsigned char, int);   // 0x0000000140A82780
 int DataTablesGetNumObjects(unsigned char);   // 0x0000000140A82890
 
 // 0x0000000140B3A490
-void* sub_0000000140B3A490(unsigned char nArg1, Object_140B3A490* pArg2, int* pArg3, int* pArg4)
+void* sub_0000000140B3A490(unsigned char nArg1, D2DrlgLevelStrc* pArg2, int* pArg3, int* pArg4)
 {
     D2DrlgLevelStrc* pLocal1 = pArg2->p10;
     while (pLocal1)

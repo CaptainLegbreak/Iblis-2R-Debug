@@ -1,8 +1,6 @@
 // A monster's charge step by step: starts to run, strikes when it reaches its place, or gives up.
 struct D2DynamicPathStrc;
 struct D2SkillsTxt;
-struct Object_1409E9450;
-struct Object_1409E9480;
 struct Object_1409E97E0;
 struct Object_140C9ED20;
 struct ROOM;
@@ -45,8 +43,10 @@ ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_00000001409E9F90(UNIT*);   // 0x00000001409E9F90
 void PATH_SetFootprintCollisionMask(D2DynamicPathStrc*, int);   // 0x00000001409E92C0
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_00000001409E9450(Object_1409E9450*, int);   // 0x00000001409E9450
-int sub_00000001409E9480(Object_1409E9480*, int);   // 0x00000001409E9480
+void sub_00000001409E9450(D2DynamicPathStrc*, int);   // 0x00000001409E9450
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_00000001409E9480(D2DynamicPathStrc*, int);   // 0x00000001409E9480
+// iblis: differs the types here are placeholders, and the code is the same
 short sub_00000001403A8E10(unsigned char, unsigned int);   // 0x00000001403A8E10
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
@@ -98,8 +98,8 @@ int sub_0000000140E5D870(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
             SUNIT_EndStun(hUnit, 0);
             COLLISION_ResetMaskWithPattern(UnitGetRoom(hUnit), nX, nY, sub_00000001409E9F90(hUnit), 256);
             PATH_SetFootprintCollisionMask(hPath, 256);
-            sub_00000001409E9450((Object_1409E9450*)hPath, 0x3C01);
-            sub_00000001409E9480((Object_1409E9480*)hPath, 101);
+            sub_00000001409E9450((D2DynamicPathStrc*)hPath, 0x3C01);
+            sub_00000001409E9480((D2DynamicPathStrc*)hPath, 101);
             if (sub_00000001403A8E10(ptGame->gameVersion, sub_00000001403A8EA0(hUnit)) == 78)
             {
                 UNIT* hTarget = (UNIT*)SUNIT_GetServerUnit((Object_140C9ED20*)ptGame, ptSkill->n2C, ptSkill->n30);
@@ -115,7 +115,7 @@ int sub_0000000140E5D870(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
                     nX = nX + (nX - UnitGetGameX(hTarget)) * 2;
                     nY = nY + (nY - UnitGetGameY(hTarget)) * 2;
                     sub_00000001409E8EF0(hPath, nX, nY);
-                    sub_00000001409E9480((Object_1409E9480*)hPath, 8);
+                    sub_00000001409E9480((D2DynamicPathStrc*)hPath, 8);
                     sub_00000001409E97E0((Object_1409E97E0*)hPath, 5);
                     PATH_CalculatePath(hPath, hUnit, 0, 1);
                 }
@@ -135,10 +135,10 @@ int sub_0000000140E5D870(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (nFlags & 0x80)
     {
         SKILLS_SetFlags(hSkill, 0x101);
-        sub_00000001409E9450((Object_1409E9450*)hPath, 0);
+        sub_00000001409E9450((D2DynamicPathStrc*)hPath, 0);
         PATH_SetFootprintCollisionMask(hPath, 0);
         sub_00000001409E8EF0(hPath, nX, nY);
-        sub_00000001409E9480((Object_1409E9480*)hPath, 9);
+        sub_00000001409E9480((D2DynamicPathStrc*)hPath, 9);
 #line 649 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
         sub_00000001409E85E0((D2DynamicPathStrc*)hPath, sub_0000000140BF7F70(hUnit), (void*)__FILE__, __LINE__);
         PATH_CalculatePath(hPath, hUnit, 0, 1);

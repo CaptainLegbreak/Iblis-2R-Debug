@@ -1,7 +1,7 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_140609030;
+struct D2LootFilterRuleStrc;
 struct Object_140609030_1;
 struct Object_140609030_10;
 struct Object_140609030_2;
@@ -59,12 +59,13 @@ struct Object_140609030_1
 {
     void* _unk0x00[3];
 };
-struct Object_140609030
+struct D2LootFilterRuleStrc
 {
     char _unk0x00[0x8];
 };
 
 bool sub_0000000140608F90(void*, void*, void*);   // 0x0000000140608F90
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140609660(void*, void*, void*);   // 0x0000000140609660
 void* sub_00000001406099C0(void*, void*, void*);   // 0x00000001406099C0
 void sub_000000014060A610(void*, void*, void*);   // 0x000000014060A610
@@ -72,17 +73,17 @@ void sub_000000014060B270(void*, void*);   // 0x000000014060B270
 void* ErrorCode_1412C7280(void*, void*);   // 0x000000014060B700
 
 // 0x0000000140609030
-void sub_0000000140609030(Object_140609030* pArg1, Object_140609030* pArg2, long long nArg3, void* pArg4)
+void sub_0000000140609030(D2LootFilterRuleStrc* pArg1, D2LootFilterRuleStrc* pArg2, long long nArg3, void* pArg4)
 {
     int nLocal1 = 32;
     while (pArg2 - pArg1 > 32 && nArg3 > 0)
     {
-        Object_140609030* pLocal2 = pArg1;
-        Object_140609030* pLocal3 = (Object_140609030*)((char*)pArg2 - 8);
-        Object_140609030* pLocal4 = pLocal2;
-        Object_140609030* pLocal5 = pLocal3;
-        Object_140609030* pLocal6 = pLocal2;
-        Object_140609030* pLocal7 = pLocal3;
+        D2LootFilterRuleStrc* pLocal2 = pArg1;
+        D2LootFilterRuleStrc* pLocal3 = (D2LootFilterRuleStrc*)((char*)pArg2 - 8);
+        D2LootFilterRuleStrc* pLocal4 = pLocal2;
+        D2LootFilterRuleStrc* pLocal5 = pLocal3;
+        D2LootFilterRuleStrc* pLocal6 = pLocal2;
+        D2LootFilterRuleStrc* pLocal7 = pLocal3;
         Object_140609030_1 tLocal8;
         Object_140609030_1* pLocal9 = &tLocal8;
         void* pLocal10 = sub_00000001406099C0(pArg1, pArg2, ErrorCode_1412C7280(pLocal9, pArg4));
@@ -112,7 +113,7 @@ void sub_0000000140609030(Object_140609030* pArg1, Object_140609030* pArg2, long
             Object_140609030_5* pLocal18;
             if (!sub_0000000140608F90(ErrorCode_1412C7280(pLocal16, pArg4), pLocal4, pLocal3) && !sub_0000000140608F90((pLocal18 = &tLocal17, ErrorCode_1412C7280(pLocal18, pArg4)), pLocal3, pLocal4))
             {
-                Object_140609030* pLocal19 = pLocal6;
+                D2LootFilterRuleStrc* pLocal19 = pLocal6;
                 ++pLocal6;
                 sub_000000014060B270(pLocal19, pLocal4);
             }
@@ -128,13 +129,13 @@ void sub_0000000140609030(Object_140609030* pArg1, Object_140609030* pArg2, long
             ++pLocal4;
         }
         sub_000000014060B270(pLocal4, pLocal3);
-        pLocal5 = (Object_140609030*)((char*)pLocal4 - 8);
+        pLocal5 = (D2LootFilterRuleStrc*)((char*)pLocal4 - 8);
         ++pLocal4;
-        for (Object_140609030* pLocal24 = pLocal2; pLocal24 + 1 < pLocal6; ++pLocal24, --pLocal5)
+        for (D2LootFilterRuleStrc* pLocal24 = pLocal2; pLocal24 + 1 < pLocal6; ++pLocal24, --pLocal5)
         {
             sub_000000014060B270(pLocal24, pLocal5);
         }
-        for (Object_140609030* pLocal25 = (Object_140609030*)((char*)pLocal3 - 8); pLocal25 > pLocal7; --pLocal25, ++pLocal4)
+        for (D2LootFilterRuleStrc* pLocal25 = (D2LootFilterRuleStrc*)((char*)pLocal3 - 8); pLocal25 > pLocal7; --pLocal25, ++pLocal4)
         {
             sub_000000014060B270(pLocal4, pLocal25);
         }

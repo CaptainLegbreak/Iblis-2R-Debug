@@ -2,13 +2,12 @@
 
 struct Object_140618580;
 struct Object_140618580_1;
-struct Object_1409D77E0;
+struct D2SkillStrc;
 struct Object_1409F4B40;
 struct Object_140A6CA10;
 struct Object_142A47E70;
 struct UNIT;
 struct Object_1407416D0;
-struct D2SkillStrc;
 struct Object_1407416D0_2;
 struct Object_1407416D0_3;
 struct Object_1407416D0_4;
@@ -48,7 +47,8 @@ void* sub_0000000140618580(Object_140618580*, Object_140618580_1*);   // 0x00000
 int sub_0000000140744200(void*, void*);   // 0x0000000140744200
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
-void sub_00000001409D77E0(Object_1409D77E0*, int);   // 0x00000001409D77E0
+void sub_00000001409D77E0(D2SkillStrc*, int);   // 0x00000001409D77E0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001409D8560(void*, void*);   // 0x00000001409D8560
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 int sub_0000000140A45EE0(UNIT*);   // 0x0000000140A45EE0
@@ -133,5 +133,5 @@ void sub_00000001407416D0(void* pArg1, void* pArg2, D2SkillStrc* pArg3)
             }
         }
     }
-    sub_00000001409D77E0((Object_1409D77E0*)pArg3, nLocal2);
+    sub_00000001409D77E0((D2SkillStrc*)pArg3, nLocal2);
 }

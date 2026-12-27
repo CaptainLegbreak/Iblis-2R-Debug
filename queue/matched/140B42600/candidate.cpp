@@ -17,20 +17,18 @@ struct VerifySite { const char* szFile; int nLine; const char* szMessage; const 
 struct Object_1409C3C80;
 struct Object_140A2A820_1;
 struct Object_140B3EEC0_1;
-struct Object_140B42410;
+struct D2PresetRegionStrc;
 struct Object_140B81D10;
 struct Object_140B83330;
 struct Object_140B83330_1;
 struct Object_140B83740;
 struct Object_140B42600;
 struct Object_140B42600_1;
-struct D2PresetRegionStrc;
 struct Object_140B42600_3;
 struct D2PresetFileStrc;
 struct Object_140B42600_5;
 struct Object_140B42600_6;
 struct Object_140B42600_7;
-struct Object_140B42600_8;
 struct Object_140B42600_9;
 struct Object_140B42600_10;
 struct Object_140B42600_11;
@@ -84,12 +82,6 @@ struct D2PresetRegionStrc
     void* p78;                          // 0x78
     void* p80;                          // 0x80
 };
-struct D2PresetFileStrc
-{
-    char _unk0x00[0x14];
-    int n14;                            // 0x14
-    int n18;                            // 0x18
-};
 struct Object_140B42600_5
 {
     long long _unk0x00[5];
@@ -104,16 +96,16 @@ struct Object_140B42600_7
     int n08;                            // 0x08
     int n0C;                            // 0x0C
 };
-struct Object_140B42600_8
+struct D2PresetFileStrc
 {
     char _unk0x00[0x14];
     int n14;                            // 0x14
     int n18;                            // 0x18
     int n1C;                            // 0x1C
     char _unk0x20[0x8];
-    long long a28[4];
-    long long a48[10];
-    void* p98;                          // 0x98
+    long long a28[4];                   // 0x28
+    long long a48[10];                  // 0x48
+    void* ptUnits;                      // 0x98
 };
 struct Object_140B42600_9
 {
@@ -159,7 +151,8 @@ int sub_0000000140B39FB0(unsigned char, void*, unsigned char);   // 0x0000000140
 void sub_0000000140B3EEC0(unsigned char, Object_140B3EEC0_1*, void*);   // 0x0000000140B3EEC0
 void sub_0000000140B41330(unsigned char, void*, void*);   // 0x0000000140B41330
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_0000000140B42410(Object_140B42410*, int);   // 0x0000000140B42410
+void sub_0000000140B42410(D2PresetRegionStrc*, int);   // 0x0000000140B42410
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140B46E20(void*, void*);   // 0x0000000140B46E20
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140B47040(void*, void*);   // 0x0000000140B47040
@@ -222,7 +215,7 @@ void sub_0000000140B42600(unsigned char nArg1, Object_140B42600* pArg2, void* pA
         void* pLocal12 = sub_0000000141A00380();
         pArg5->p80 = sub_0000000140B46E20(pLocal12, (void*)(long long)nLocal6);
     }
-    Object_140B42600_8* pLocal13 = (Object_140B42600_8*)pArg5->ptFile;
+    D2PresetFileStrc* pLocal13 = (D2PresetFileStrc*)pArg5->ptFile;
     Object_140B42600_5 tLocal14;
     sub_00000001409C3C80((Object_1409C3C80*)(&tLocal14));
     Object_140B42600_6 tLocal15;
@@ -343,11 +336,11 @@ void sub_0000000140B42600(unsigned char nArg1, Object_140B42600* pArg2, void* pA
             sub_00000001409AC000();
             exit(-1);
         }
-        sub_0000000140B42410((Object_140B42410*)pArg5, nLocal7);
+        sub_0000000140B42410((D2PresetRegionStrc*)pArg5, nLocal7);
     }
     if (nLocal5)
     {
-        Object_140B42600_13* pLocal31 = (Object_140B42600_13*)pLocal13->p98;
+        Object_140B42600_13* pLocal31 = (Object_140B42600_13*)pLocal13->ptUnits;
         while (pLocal31)
         {
             if (pLocal31->n20 == 2 && pLocal31->n04 < DataTablesGetNumObjects(nArg1))

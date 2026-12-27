@@ -12,7 +12,6 @@ struct Object_140E7F280;
 struct UNIT;
 struct Object_140E7A240;
 struct Object_140E7A240_3;
-struct Object_140E7A240_4;
 struct Object_140E7A240_5;
 struct Object_140E7A240_6;
 struct Object_140E7A240
@@ -24,12 +23,6 @@ struct D2GameStrc
     char _unk0x00[0x106];
     unsigned char gameVersion;          // 0x106
 };
-struct D2SkillsTxt
-{
-    short n00;                          // 0x00
-    char _unk0x02[0x212];
-    short n214;                         // 0x214
-};
 struct Object_140E7A240_3
 {
     int n00;                            // 0x00
@@ -38,10 +31,13 @@ struct Object_140E7A240_5
 {
     char _unk0x00[0x6];
 };
-struct Object_140E7A240_4
+struct D2SkillsTxt
 {
-    char _unk0x00[0x38];
-    Object_140E7A240_5 a38[1];
+    short n00;                          // 0x00
+    char _unk0x02[0x36];
+    Object_140E7A240_5 a38[1];          // 0x38
+    char _unk0x3E[0x1D6];
+    short n214;                         // 0x214
 };
 struct Object_140E7A240_6
 {
@@ -270,7 +266,7 @@ void ITEMS_AssignModernStaffMods(D2GameStrc* pArg1, void* pArg2, int nArg3, int 
             {
                 nLocal6 = nArg4 + sub_0000000140A3ED60(ITEMS_GetItemSeed((UNIT*)pArg2), 5) + (nLocal7 - 1) * 5;
             }
-            Object_140E7A240_4* pLocal45 = (Object_140E7A240_4*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal6);
+            D2SkillsTxt* pLocal45 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal6);
             if (pLocal45 && (short)((unsigned short*)(&pLocal45->a38[0]))[0] > 0 && !ITEMSIsA((UNIT*)pArg2, (short)((unsigned short*)(&pLocal45->a38[0]))[0]))
             {
                 --nLocal36;

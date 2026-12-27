@@ -1,8 +1,8 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct D2PresetRegionStrc;
-struct Object_140B41770_1;
-struct Object_140B41770_1
+struct D2PresetFileStrc;
+struct D2PresetFileStrc
 {
     char _unk0x00[0x18];
     int n18;                                // 0x18
@@ -10,7 +10,7 @@ struct Object_140B41770_1
 struct D2PresetRegionStrc
 {
     char _unk0x00[0x10];
-    Object_140B41770_1* ptFile;         // 0x10
+    D2PresetFileStrc* ptFile;           // 0x10
 };
 
 void sub_00000001409D1630(int*, int*);   // 0x00000001409D1630

@@ -8,8 +8,6 @@ struct Object_140391BE0;
 struct Object_140508E30;
 struct Object_1409D5AE0;
 struct Object_1409E8EF0;
-struct Object_1409E9450;
-struct Object_1409E9480;
 struct UNIT;
 struct Object_1409D98F0;
 struct Object_1409D98F0_1;
@@ -60,8 +58,10 @@ void sub_00000001409E85E0(D2DynamicPathStrc*, int, void*, int);   // 0x000000014
 void sub_00000001409E8EF0(Object_1409E8EF0*, unsigned int, unsigned int);   // 0x00000001409E8EF0
 void PATH_SetFootprintCollisionMask(D2DynamicPathStrc*, int);   // 0x00000001409E92C0
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_00000001409E9450(Object_1409E9450*, int);   // 0x00000001409E9450
-int sub_00000001409E9480(Object_1409E9480*, int);   // 0x00000001409E9480
+void sub_00000001409E9450(D2DynamicPathStrc*, int);   // 0x00000001409E9450
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_00000001409E9480(D2DynamicPathStrc*, int);   // 0x00000001409E9480
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
@@ -89,10 +89,10 @@ bool sub_00000001409D98F0(void* pArg1, void* pArg2)
     }
     unsigned char nLocal5 = UnitGetGameVersion((UNIT const*)pArg1);
     sub_00000001409D5F20((D2SkillStrc*)pArg2, 0x1101);
-    sub_00000001409E9450((Object_1409E9450*)pLocal1, 0);
+    sub_00000001409E9450((D2DynamicPathStrc*)pLocal1, 0);
     PATH_SetFootprintCollisionMask((D2DynamicPathStrc*)pLocal1, 0);
     sub_00000001409E8EF0((Object_1409E8EF0*)pLocal1, nLocal3, nLocal4);
-    sub_00000001409E9480((Object_1409E9480*)pLocal1, 9);
+    sub_00000001409E9480((D2DynamicPathStrc*)pLocal1, 9);
     int nLocal6 = SkillsGetLevel((UNIT*)pArg1, (Object_1409D5AE0*)pArg2, 1, 0);
     Object_1409D98F0_1* pLocal7 = (Object_1409D98F0_1*)pLocal2->p00;
     int nLocal8 = 100;

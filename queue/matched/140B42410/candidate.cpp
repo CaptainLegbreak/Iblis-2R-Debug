@@ -8,7 +8,7 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_140B42410;
+struct D2PresetRegionStrc;
 struct Object_140B42410_1;
 struct Object_140B42410_1
 {
@@ -17,11 +17,11 @@ struct Object_140B42410_1
     int n08;                                // 0x08
     int n0C;                                // 0x0C
 };
-struct Object_140B42410
+struct D2PresetRegionStrc
 {
     char _unk0x00[0x18];
-    int n18;                                // 0x18
-    int n1C;                                // 0x1C
+    int nX;                             // 0x18
+    int nY;                             // 0x1C
     char _unk0x20[0x44];
     int n64;                                // 0x64
     int* p68;                               // 0x68
@@ -30,12 +30,14 @@ struct Object_140B42410
 };
 
 void* bcMax(void*, void*);   // 0x00000001404AA3B0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140618580(void*, void*);   // 0x0000000140618580
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409A7A00();   // 0x00000001409A7A00
 void sub_00000001409AC000();   // 0x00000001409AC000
 
 // 0x0000000140B42410
-void sub_0000000140B42410(Object_140B42410* pArg1, int nArg2)
+void sub_0000000140B42410(D2PresetRegionStrc* pArg1, int nArg2)
 {
     pArg1->n64 = nArg2;
     for (int nLocal1 = 0; nLocal1 < nArg2; ++nLocal1)
@@ -45,8 +47,8 @@ void sub_0000000140B42410(Object_140B42410* pArg1, int nArg2)
         int nLocal4 = *(int*)sub_0000000140618580(&pLocal2->n04, &pLocal2->n0C);
         int nLocal5 = *(int*)bcMax(&pLocal2->n00, &pLocal2->n08);
         int nLocal6 = *(int*)bcMax(&pLocal2->n04, &pLocal2->n0C);
-        pLocal2->n00 = nLocal3 + pArg1->n18;
-        pLocal2->n04 = nLocal4 + pArg1->n1C;
+        pLocal2->n00 = nLocal3 + pArg1->nX;
+        pLocal2->n04 = nLocal4 + pArg1->nY;
         pLocal2->n08 = nLocal5 - nLocal3 + 1;
         pLocal2->n0C = nLocal6 - nLocal4 + 1;
         pArg1->p68[nLocal1] = pArg1->p68[nLocal1] / 4 - 1;

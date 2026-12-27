@@ -14,13 +14,12 @@ struct UNIT;
 struct Object_1409F7650_1;
 struct Object_140A6A180;
 struct Object_140BAD3B0_1;
-struct Object_140BBA490;
+struct D2RecipeStrc;
 struct ROOM;
 struct Object_140BB3B50;
 struct Object_140BB3B50_2;
 struct Object_140BB3B50_3;
 struct Object_140BB3B50_4;
-struct D2RecipeStrc;
 struct Object_140BB3B50_6;
 struct Object_140BB3B50_7;
 struct Object_140BB3B50_8;
@@ -128,7 +127,7 @@ void* sub_0000000140B53F90(unsigned char, int);   // 0x0000000140B53F90
 int sub_0000000140B54030(unsigned char);   // 0x0000000140B54030
 void sub_0000000140BAD3B0(ROOM*, Object_140BAD3B0_1*, int, int, ROOM**);   // 0x0000000140BAD3B0
 void sub_0000000140BB82C0(void*, void*);   // 0x0000000140BB82C0
-int sub_0000000140BBA490(D2GameStrc*, void*, Object_140BBA490*, int);   // 0x0000000140BBA490
+int sub_0000000140BBA490(D2GameStrc*, void*, D2RecipeStrc*, int);   // 0x0000000140BBA490
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BBFFF0(void*);   // 0x0000000140BBFFF0
 UNIT* sub_0000000140C05420(D2GameStrc*, ROOM*, D2CoordStrc*, D2CoordStrc*, unsigned char);   // 0x0000000140C05420
@@ -178,7 +177,7 @@ int sub_0000000140BB3B50(D2GameStrc* pArg1, void* pArg2, unsigned long long nArg
     {
         return 0;
     }
-    if (!sub_0000000140BBA490((D2GameStrc*)pArg1, pArg2, (Object_140BBA490*)pLocal6, nLocal4))
+    if (!sub_0000000140BBA490((D2GameStrc*)pArg1, pArg2, (D2RecipeStrc*)pLocal6, nLocal4))
     {
         return 0;
     }

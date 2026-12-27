@@ -5,7 +5,6 @@ struct D2ClientStrc;
 struct D2CoordStrc;
 struct D2GameStrc;
 struct D2InventoryStrc;
-struct Object_140A70880;
 struct Object_140C821E0;
 struct Object_140C9ED20;
 struct ROOM;
@@ -51,7 +50,8 @@ int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 D2InventoryStrc* UNITS_GetInventory(UNIT*, char const*, int);   // 0x00000001409F4B40
 // iblis: differs the pointer types here are ours, and the code is the same
 int GetCachedSizeX(UNIT*);   // 0x00000001409F6FB0
-int sub_0000000140A70880(Object_140A70880*, int, int);   // 0x0000000140A70880
+int sub_0000000140A70880(D2InventoryStrc*, int, int);   // 0x0000000140A70880
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140A70A30(D2InventoryStrc*);   // 0x0000000140A70A30
 // iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000140A72870(void*);   // 0x0000000140A72870
@@ -127,7 +127,7 @@ void sub_0000000140C821E0(D2ClientStrc* hClient, UNIT* hUnit, Object_140C9ED20* 
         {
             unsigned short nLocal16 = sub_0000000140A72950(pLocal14);
             pLocal14 = sub_0000000140A72870(pLocal14);
-            sub_0000000140A70880((Object_140A70880*)UNITS_GetInventory(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp", 500), nLocal15, 0);
+            sub_0000000140A70880((D2InventoryStrc*)UNITS_GetInventory(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp", 500), nLocal15, 0);
             if (nLocal15 != 0 && nLocal16)
                 sub_0000000140DF8450(ptGame, hUnit, nLocal16, nLocal15, 0xFFFF, 0, 0);
             continue;

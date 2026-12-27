@@ -2,7 +2,7 @@
 
 struct Object_140F08B30;
 struct Object_140F08B30_1;
-struct Object_140F08B30_2;
+struct D2PetGoalStrc;
 struct Object_140F08B30_3;
 struct Object_140F08B30
 {
@@ -13,7 +13,7 @@ struct Object_140F08B30_1
     Object_140F08B30* p00;              // 0x00
     Object_140F08B30_3* p08;            // 0x08
 };
-struct Object_140F08B30_2
+struct D2PetGoalStrc
 {
     char _unk0x00[0x14];
     int n14;                            // 0x14
@@ -28,7 +28,7 @@ struct Object_140F08B30_3
 
 
 // 0x0000000140F08B30
-unsigned char sub_0000000140F08B30(Object_140F08B30_1* pArg1, Object_140F08B30_2* pArg2)
+unsigned char sub_0000000140F08B30(Object_140F08B30_1* pArg1, D2PetGoalStrc* pArg2)
 {
     int nLocal1;
     if (pArg1->p00->n00)

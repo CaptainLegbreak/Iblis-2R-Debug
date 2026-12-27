@@ -2,13 +2,13 @@
 
 struct Object_140B82250;
 struct Object_140B82250_2;
-struct Object_140B8E070;
+struct D2DrlgLevelStrc;
 struct Object_140B8E070_1;
 struct Object_140B8E070_2;
 struct Object_140B8E070_3;
 struct Object_140B8E070_4;
 struct Object_140B8E070_5;
-struct Object_140B8E070
+struct D2DrlgLevelStrc
 {
     char _unk0x00[0x48];
     void* p48;                          // 0x48
@@ -48,7 +48,7 @@ void sub_0000000140B82250(void*, Object_140B82250*, Object_140B82250_2*, void*, 
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x0000000140B8E070
-void sub_0000000140B8E070(Object_140B8E070_1* pArg1, Object_140B8E070* pArg2)
+void sub_0000000140B8E070(Object_140B8E070_1* pArg1, D2DrlgLevelStrc* pArg2)
 {
     void* pLocal1 = pArg2->p48;
     Object_140B8E070_3* pLocal2 = (Object_140B8E070_3*)pArg1->p18;

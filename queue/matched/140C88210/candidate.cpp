@@ -1,6 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_140C88210;
+struct D2ClientStrc;
 struct Object_140C88210_1;
 struct UNIT;
 struct Object_140C88210_1
@@ -9,7 +9,7 @@ struct Object_140C88210_1
     unsigned int n08;                       // 0x08
     unsigned int n0C;                       // 0x0C
 };
-struct Object_140C88210
+struct D2ClientStrc
 {
     char _unk0x00[0x4D8];
     unsigned int n4D8;                      // 0x4D8
@@ -22,7 +22,7 @@ int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 
 // 0x0000000140C88210
-void sub_0000000140C88210(UNIT* pArg1, Object_140C88210_1* pArg2, int nArg3, int nArg4, unsigned int* pArg5, Object_140C88210* pArg6, int nArg7)
+void sub_0000000140C88210(UNIT* pArg1, Object_140C88210_1* pArg2, int nArg3, int nArg4, unsigned int* pArg5, D2ClientStrc* pArg6, int nArg7)
 {
     int nLocal1 = UnitGetType(pArg1);
     if (nLocal1 != 0)

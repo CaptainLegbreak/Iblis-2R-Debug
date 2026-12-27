@@ -8,11 +8,11 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Object_143EAE470;
-struct Object_140B50BC0;
+struct D2DrlgLevelStrc;
 struct Object_140B50BC0_1;
 struct Object_140B50BC0_2;
 struct Object_140B50BC0_3;
-struct Object_140B50BC0
+struct D2DrlgLevelStrc
 {
     char _unk0x00[0x58];
     int n58;                            // 0x58
@@ -51,7 +51,7 @@ int sub_0000000143EAE470(Object_143EAE470*);   // 0x0000000143EAE470
 int sub_0000000143EAEA60(void**, int, int, int, void**, int);   // 0x0000000143EAEA60
 
 // 0x0000000140B50BC0
-void sub_0000000140B50BC0(Object_140B50BC0* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6)
+void sub_0000000140B50BC0(D2DrlgLevelStrc* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6)
 {
     if (!pArg1)
     {

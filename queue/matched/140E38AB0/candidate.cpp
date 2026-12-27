@@ -5,7 +5,6 @@ struct D2DynamicPathStrc;
 struct D2SkillsTxt;
 struct MissileParams;
 struct Object_14057F5D0;
-struct Object_1409E9480;
 struct UNIT;
 struct D2GameStrc
 {
@@ -39,15 +38,17 @@ int sub_0000000140E47DC0(UNIT*, int);   // 0x0000000140E47DC0
 int D2GAME_GetXAndYFromTargetUnit(D2GameStrc*, UNIT*, int*, int*);   // 0x0000000140BF4070
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
-UNIT* sub_0000000140DDB8E0(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
+UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
-int sub_00000001409E9480(Object_1409E9480*, int);   // 0x00000001409E9480
-int sub_00000001409E7B60(void*, void*, int, int);   // 0x00000001409E7B60
+int sub_00000001409E9480(D2DynamicPathStrc*, int);   // 0x00000001409E9480
+// iblis: differs the types here are placeholders, and the code is the same
+int PATH_CalculatePath(void*, void*, int, int);   // 0x00000001409E7B60
 int sub_00000001409DA1E0(UNIT* hUnit, int nSkillId, int nSkillLevel);   // 0x00000001409DA1E0
 int STATLIST_GetUnitBaseStat(UNIT*, int, unsigned short);   // 0x0000000140912920
 int sub_000000014040F460(int, int, int, const char*, int);   // 0x000000014040F460
 // iblis: differs it returns a number, which is used here
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E38AB0
 int sub_0000000140E38AB0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel)
@@ -74,12 +75,12 @@ int sub_0000000140E38AB0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tMissile.n3C = nSkillId;
     tMissile.n40 = nSkillLevel;
     tMissile.n20 = nMissile;
-    UNIT* hMissile = sub_0000000140DDB8E0(ptGame, (MissileParams*)&tMissile);
+    UNIT* hMissile = MISSILES_CreateMissileFromParams(ptGame, (MissileParams*)&tMissile);
     if (!hMissile)
         return 0;
     D2DynamicPathStrc* hPath = sub_00000001409F41F0(hMissile);
-    sub_00000001409E9480((Object_1409E9480*)hPath, 14);
-    sub_00000001409E7B60(hPath, hMissile, 0, 1);
+    sub_00000001409E9480((D2DynamicPathStrc*)hPath, 14);
+    PATH_CalculatePath(hPath, hMissile, 0, 1);
     int nBonus = sub_00000001409DA1E0(hUnit, nSkillId, nSkillLevel);
     if (nBonus)
     {

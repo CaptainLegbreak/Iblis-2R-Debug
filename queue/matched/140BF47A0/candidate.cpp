@@ -1,7 +1,6 @@
 // Calls an event function by its number at once, or records it on the unit for its event.
 // iblis: std:c++17
 struct D2GameStrc;
-struct Object_140E75F30;
 struct UNIT;
 struct D2UnitIdStrc
 {
@@ -22,7 +21,8 @@ extern EventFunction g_00000001499C4CA0[];   // 0x00000001499C4CA0
 
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
-void* sub_0000000140E75F30(void*, Object_140E75F30*, int, int, int, int, void*, int, int, UNIT*);   // 0x0000000140E75F30
+void* sub_0000000140E75F30(void*, UNIT*, int, int, int, int, void*, int, int, UNIT*);   // 0x0000000140E75F30
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140BF47A0
 void* sub_0000000140BF47A0(D2GameStrc* ptGame, UNIT* hUnit, int nEvent, int nParam1, int nParam2, int nParam3, int nFunction, int nArg8, int nArg9, UNIT* hOther)
@@ -40,6 +40,6 @@ void* sub_0000000140BF47A0(D2GameStrc* ptGame, UNIT* hUnit, int nEvent, int nPar
     }
     else
     {
-        return sub_0000000140E75F30(ptGame, (Object_140E75F30*)hUnit, nEvent, nParam1, nParam2, nParam3, (void*)g_00000001499C4CA0[nFunction], nArg8, nArg9, hOther);
+        return sub_0000000140E75F30(ptGame, (UNIT*)hUnit, nEvent, nParam1, nParam2, nParam3, (void*)g_00000001499C4CA0[nFunction], nArg8, nArg9, hOther);
     }
 }

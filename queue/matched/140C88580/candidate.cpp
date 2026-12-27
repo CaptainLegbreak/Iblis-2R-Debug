@@ -1,7 +1,7 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_140C88580;
+struct D2ClientStrc;
 struct Object_140C88580_1;
 struct Object_140C88580_2;
 struct UNIT;
@@ -20,7 +20,7 @@ struct Object_140C88580_1
     short n07;                              // 0x07
 };
 #pragma pack(pop)
-struct Object_140C88580
+struct D2ClientStrc
 {
     char _unk0x00[0x2E8];
     Object_140C88580_1 at2E8[1];            // 0x2E8
@@ -34,7 +34,7 @@ int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 
 // 0x0000000140C88580
-void sub_0000000140C88580(Object_140C88580* pArg1, Object_140C88580_2* pArg2)
+void sub_0000000140C88580(D2ClientStrc* pArg1, Object_140C88580_2* pArg2)
 {
     pArg1->n4D8 = 0;
     unsigned int nLocal1 = 0;

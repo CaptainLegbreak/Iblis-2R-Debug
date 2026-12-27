@@ -11,7 +11,6 @@ enum class Byte : unsigned char {};
 struct D2StatListExStrc;
 struct Object_140915AD0;
 struct Object_140915AD0_1;
-struct Object_1409179A0;
 struct Object_1409179A0_1;
 struct UNIT;
 struct Object_140915AD0_1
@@ -35,8 +34,10 @@ struct D2StatListExStrc
 };
 
 void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
-void sub_00000001409179A0(Object_1409179A0*, int, int, Object_1409179A0_1*, void*);   // 0x00000001409179A0
+void sub_00000001409179A0(D2StatListExStrc*, int, int, Object_1409179A0_1*, void*);   // 0x00000001409179A0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140917ED0(void*, int);   // 0x0000000140917ED0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409226C0(void*);   // 0x00000001409226C0
 void* sub_0000000140922970(void*);   // 0x0000000140922970
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
@@ -77,7 +78,7 @@ void sub_0000000140915AD0(UNIT* pArg1, UNIT* pArg2)
                 Object_1409179A0_1* pLocal9 = (Object_1409179A0_1*)DataTablesGetItemStatCost(nLocal2, pLocal7->an54[nLocal8]);
                 int nLocal10 = pLocal7->an54[nLocal8] << 16;
                 int nLocal11 = sub_0000000140917ED0(UNITS_GetStatListEx(pArg1), nLocal10);
-                sub_00000001409179A0((Object_1409179A0*)UNITS_GetStatListEx(pArg1), nLocal10, nLocal11, pLocal9, pArg1);
+                sub_00000001409179A0((D2StatListExStrc*)UNITS_GetStatListEx(pArg1), nLocal10, nLocal11, pLocal9, pArg1);
             }
         }
     }

@@ -9,7 +9,6 @@
 
 struct D2DynamicPathStrc;
 struct Object_1409E8A10;
-struct Object_1409E9480;
 struct UNIT;
 struct Object_140B19D50;
 struct Object_140B19D50_1;
@@ -40,7 +39,8 @@ void* sub_0000000140867EE0(void*, void*);   // 0x0000000140867EE0
 void sub_000000014095BC50(void*, void*);   // 0x000000014095BC50
 int PATH_CalculatePath(void*, void*, int, int);   // 0x00000001409E7B60
 int sub_00000001409E8A10(Object_1409E8A10*, void**);   // 0x00000001409E8A10
-int sub_00000001409E9480(Object_1409E9480*, int);   // 0x00000001409E9480
+int sub_00000001409E9480(D2DynamicPathStrc*, int);   // 0x00000001409E9480
+// iblis: differs the types here are placeholders, and the code is the same
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 bool PATH_GetDirectionBetweenPoints(int, int, int, int);   // 0x0000000140A65140
 // iblis: differs the caller takes one byte
@@ -50,7 +50,7 @@ void* sub_0000000140AF8170(UNIT*);   // 0x0000000140AF8170
 void sub_0000000140B19D50(void* pArg1, void* pArg2, int nArg3, int nArg4, void* pArg5, void* pArg6)
 {
     void* pLocal1 = sub_00000001409F41F0((UNIT*)pArg2);
-    sub_00000001409E9480((Object_1409E9480*)pLocal1, 16);
+    sub_00000001409E9480((D2DynamicPathStrc*)pLocal1, 16);
     PATH_CalculatePath(pLocal1, pArg2, 0, 1);
     Object_140B19D50* pLocal3;
     int nLocal2 = sub_00000001409E8A10((Object_1409E8A10*)pLocal1, (void**)(&pLocal3));

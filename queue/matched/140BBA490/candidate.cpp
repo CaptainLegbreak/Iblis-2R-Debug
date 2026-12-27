@@ -2,12 +2,12 @@
 
 enum class E8 : unsigned char {};
 struct UNIT;
-struct Object_140BBA490;
+struct D2RecipeStrc;
 struct Object_140BBA490_1;
 struct D2GameStrc;
 struct Object_140BBA490_3;
 struct Object_140BBA490_4;
-struct Object_140BBA490
+struct D2RecipeStrc
 {
     unsigned char n00;                  // 0x00
     unsigned char n01;                  // 0x01
@@ -40,7 +40,7 @@ int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void sub_0000000140BB82C0(void*, void*);   // 0x0000000140BB82C0
 
 // 0x0000000140BBA490
-int sub_0000000140BBA490(D2GameStrc* pArg1, void* pArg2, Object_140BBA490* pArg3, int nArg4)
+int sub_0000000140BBA490(D2GameStrc* pArg1, void* pArg2, D2RecipeStrc* pArg3, int nArg4)
 {
     Object_140BBA490_1 tLocal1;
     if (!pArg3->n00)

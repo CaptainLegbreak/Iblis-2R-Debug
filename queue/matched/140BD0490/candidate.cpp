@@ -13,7 +13,6 @@ struct Object_140A6A180;
 struct Object_140BE0F30_1;
 struct Object_140BD0490;
 struct Object_140BD0490_1;
-struct Object_140BD0490_3;
 struct Object_140BD0490_4;
 struct Object_140BD0490_5;
 struct Object_140BD0490_6;
@@ -32,7 +31,7 @@ struct D2GameStrc
     char _unk0x00[0x106];
     unsigned char gameVersion;          // 0x106
 };
-struct Object_140BD0490_3
+struct D2ItemsTxt
 {
     char _unk0x00[0x1BD];
     unsigned char n1BD;                 // 0x1BD
@@ -92,7 +91,7 @@ int PLRSAVE_PlacePlayerItem(D2GameStrc* pArg1, void* pArg2, Object_140BD0490_1* 
         int nLocal2 = UnitGetClassEx((UNIT*)pArg3->p00, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 377);
         if (!sub_0000000140C6BCC0(pArg2, nLocal2))
         {
-            Object_140BD0490_3* pLocal3 = (Object_140BD0490_3*)DataTables_GetItemsTxt(pArg1->gameVersion, nLocal2);
+            D2ItemsTxt* pLocal3 = (D2ItemsTxt*)DataTables_GetItemsTxt(pArg1->gameVersion, nLocal2);
             if (!pLocal3 || !pLocal3->n1BD)
             {
                 LogWrite("AdvancedStash", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 383, "Found non stackable item in stash itemClass=%d item=%p", nLocal2, pArg3->p00);

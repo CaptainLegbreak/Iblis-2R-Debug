@@ -6,8 +6,7 @@ struct D2UnitStrc;
 struct Object_142A47E70;
 struct Setting_0000000140093760;
 struct UNIT;
-struct Object_1404B2240;
-struct Object_1404B2240
+struct D2SkillsTxt
 {
     char _unk0x00[0x2C];
     unsigned char n2C;                  // 0x2C
@@ -81,7 +80,7 @@ void UNITSND_PlayEventSound(int nArg1, unsigned char nArg2, unsigned short nArg3
             void* pLocal7 = sub_00000001409D4A80(pLocal1, nLocal6, 0);
             if (pLocal7)
             {
-                Object_1404B2240* pLocal8 = (Object_1404B2240*)SKILLS_GetSkillsTxtRecord(nLocal5, nLocal6);
+                D2SkillsTxt* pLocal8 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal5, nLocal6);
                 if (pLocal8)
                 {
                     if (pLocal8->n154 > 0 && !UnitGetType((UNIT*)pLocal1) && UnitGetClassEx((UNIT*)pLocal1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitSnd.cpp", 0x132F) == pLocal8->n2C)

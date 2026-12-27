@@ -1,7 +1,6 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct D2DataTablesStrc;
-struct Object_140931F80;
 struct Object_140931F80_1;
 struct Object_140931F80_2;
 struct Object_140931F80_3;
@@ -14,7 +13,7 @@ struct BinField
     long long nOffset;
     void* pLink;
 };
-struct Object_140931F80
+struct D2DataTablesStrc
 {
     char _unk0x00[0x12D8];
     unsigned char n12D8;                // 0x12D8
@@ -46,6 +45,7 @@ int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
 void* sub_000000014085FA60(void*);   // 0x000000014085FA60
 void sub_000000014085FAD0(void*);   // 0x000000014085FAD0
 void sub_00000001408618D0(void*, void*);   // 0x00000001408618D0
+// iblis: differs the types here are placeholders, and the code is the same
 D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x0000000140924590
 unsigned short sub_0000000140924FB0(void*);   // 0x0000000140924FB0
 void* sub_000000014093C050(void*, unsigned char, void*, void*);   // 0x000000014093C050
@@ -58,7 +58,7 @@ void* sub_00000001419D8A80(void*, int);   // 0x00000001419D8A80
 // 0x0000000140931F80
 void DATATBLS_LoadPetTypeTxt(unsigned char nArg1)
 {
-    Object_140931F80* pLocal1 = (Object_140931F80*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     BinField aLocal3[] = 
     {
         {"pet type", 18, 0, 0, &pLocal1->p12F0},

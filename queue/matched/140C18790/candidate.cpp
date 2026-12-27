@@ -1,7 +1,6 @@
 // Drops a monster's treasure: its class's own, or the quest's when the killer has not had that yet.
 #include "D2Assert.h"
 
-struct Object_140914810;
 struct D2StatListStrc;
 struct D2GameStrc;
 struct Object_140C9ED20;
@@ -66,7 +65,8 @@ int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void* AIGENERAL_GetMinionOwner(void*);   // 0x0000000140CC44A0
 int sub_00000001409D2CA0(void*);   // 0x00000001409D2CA0
 void* sub_0000000140912C50(void*, int);   // 0x0000000140912C50
-int sub_0000000140914810(Object_140914810*);   // 0x0000000140914810
+int sub_0000000140914810(D2StatListStrc*);   // 0x0000000140914810
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140914850(D2StatListStrc*);   // 0x0000000140914850
 // iblis: differs the types here are placeholders, and the code is the same
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
@@ -107,7 +107,7 @@ void* MONSTERMODE_DropTreasure(D2GameStrc* ptGame, UNIT* hUnit, int nArg3, D2Mod
                 hStatList = sub_0000000140912C50(hKiller, 0x800);
             if (hStatList)
             {
-                int nOwnerType = sub_0000000140914810((Object_140914810*)hStatList);
+                int nOwnerType = sub_0000000140914810((D2StatListStrc*)hStatList);
                 int nOwnerId = sub_0000000140914850((D2StatListStrc*)hStatList);
                 hOwner = (UNIT*)SUNIT_GetServerUnit((Object_140C9ED20*)ptGame, nOwnerType, nOwnerId);
             }

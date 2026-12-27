@@ -6,7 +6,6 @@ struct Object_140915DB0_2;
 struct Object_140915DB0_3;
 struct Object_140915DB0_4;
 struct D2StatListExStrc;
-struct Object_1409179A0;
 struct Object_1409179A0_1;
 struct UNIT;
 struct Object_140915DB0_4
@@ -55,7 +54,8 @@ struct Object_1409179A0_1
 void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 void* sub_00000001409176B0(D2StatListExStrc*);   // 0x00000001409176B0
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_00000001409179A0(Object_1409179A0*, int, int, Object_1409179A0_1*, void*);   // 0x00000001409179A0
+void sub_00000001409179A0(D2StatListExStrc*, int, int, Object_1409179A0_1*, void*);   // 0x00000001409179A0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140917ED0(void*, int);   // 0x0000000140917ED0
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409226C0(void*);   // 0x00000001409226C0
@@ -106,7 +106,7 @@ void sub_0000000140915DB0(UNIT* pArg1, D2StatListExStrc* pArg2)
                     }
                 }
                 if (!nLocal16)
-                    sub_00000001409179A0((Object_1409179A0*)pLocal2, tLocal9.an00[nLocal12], nLocal14, pLocal13, nullptr);
+                    sub_00000001409179A0((D2StatListExStrc*)pLocal2, tLocal9.an00[nLocal12], nLocal14, pLocal13, nullptr);
             }
         }
     }

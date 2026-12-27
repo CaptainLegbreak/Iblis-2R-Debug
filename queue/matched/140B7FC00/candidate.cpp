@@ -8,9 +8,9 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_140B7FC00;
+struct D2DrlgLevelStrc;
 struct Owner;
-struct Object_140B7FC00
+struct D2DrlgLevelStrc
 {
     char _unk0x00[0x48];
     Owner* p48;                             // 0x48
@@ -21,7 +21,7 @@ void sub_00000001409AC000();   // 0x00000001409AC000
 void sub_0000000140B7FE90(Owner*);   // 0x0000000140B7FE90
 
 // 0x0000000140B7FC00
-void sub_0000000140B7FC00(Object_140B7FC00* pArg1)
+void sub_0000000140B7FC00(D2DrlgLevelStrc* pArg1)
 {
     Owner* pLocal1 = pArg1->p48;
     if (!pLocal1)

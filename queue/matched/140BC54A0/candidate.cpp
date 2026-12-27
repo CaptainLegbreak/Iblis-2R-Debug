@@ -9,7 +9,6 @@ struct Object_140BC54A0;
 struct Object_140BC54A0_1;
 struct Object_140BC54A0_2;
 struct Object_140BC54A0_4;
-struct Object_140BC54A0_5;
 struct Object_140BC54A0_6;
 struct Object_140BC54A0_7;
 struct Object_140BC54A0
@@ -40,7 +39,7 @@ struct Object_140BC54A0_4
     char _unk0x00[0x2];
     unsigned char n02;                  // 0x02
 };
-struct Object_140BC54A0_5
+struct D2SkillsTxt
 {
     char _unk0x00[0x2];
     unsigned char n02;                  // 0x02
@@ -140,7 +139,7 @@ void sub_0000000140BC54A0(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4
     {
         if (nLocal11 > -1 && nLocal11 < DataTablesGetNumSkills(pArg1->gameVersion))
         {
-            Object_140BC54A0_5* pLocal13 = (Object_140BC54A0_5*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, pArg9->n08);
+            D2SkillsTxt* pLocal13 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, pArg9->n08);
             if (pLocal13)
             {
                 pLocal9 = &pLocal13->n02;

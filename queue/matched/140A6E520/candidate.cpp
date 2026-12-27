@@ -7,7 +7,7 @@ struct Object_140A6A120;
 struct Object_140A71E90;
 struct Object_140A71E90_3;
 struct Object_140A72100_1;
-struct Object_140A721C0_1;
+struct D2ItemSpotStrc;
 struct Object_140A74310;
 struct UNIT;
 struct D2ItemCellStrc;
@@ -80,7 +80,8 @@ int INVENTORY_CanItemsBeExchanged(Object_140A74310*, UNIT*, int, int, int, UNIT*
 UNIT* INVENTORY_GetFirstItem(D2InventoryStrc const*);   // 0x0000000140A6F520
 bool sub_0000000140A71E90(void*, Object_140A71E90_3*, Object_140A71E90*, void*);   // 0x0000000140A71E90
 void sub_0000000140A72100(void*, Object_140A72100_1*, void*);   // 0x0000000140A72100
-void sub_0000000140A721C0(void*, Object_140A721C0_1*, void*);   // 0x0000000140A721C0
+void sub_0000000140A721C0(void*, D2ItemSpotStrc*, void*);   // 0x0000000140A721C0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140A72320(UNIT*);   // 0x0000000140A72320
 void sub_0000000140B0CE20(unsigned char, int, int, void*);   // 0x0000000140B0CE20
 
@@ -137,7 +138,7 @@ int sub_0000000140A6E520(void* pArg1, void* pArg2, void* pArg3, void* pArg4, D2I
         int nLocal13 = sub_00000001409F7610(pArg2);
         Object_140A6E520_7 tLocal14;
         sub_0000000140A6A120((Object_140A6A120*)(&tLocal14), nLocal3, nLocal13);
-        sub_0000000140A721C0(pArg2, (Object_140A721C0_1*)(&tLocal14), &tLocal11);
+        sub_0000000140A721C0(pArg2, (D2ItemSpotStrc*)(&tLocal14), &tLocal11);
         int nLocal15 = 0;
         for (; nLocal15 < 2; ++nLocal15)
         {
@@ -166,7 +167,7 @@ int sub_0000000140A6E520(void* pArg1, void* pArg2, void* pArg3, void* pArg4, D2I
                 {
                     if (nLocal6)
                     {
-                        sub_0000000140A721C0(pArg3, (Object_140A721C0_1*)(&tLocal2), &tLocal11);
+                        sub_0000000140A721C0(pArg3, (D2ItemSpotStrc*)(&tLocal2), &tLocal11);
                         nLocal6 = 0;
                         continue;
                     }

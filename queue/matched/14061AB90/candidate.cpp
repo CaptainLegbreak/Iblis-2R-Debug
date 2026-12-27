@@ -9,7 +9,6 @@ struct D2UnitStrc;
 struct Item_14011C0A0;
 struct UNIT;
 struct Object_14090BC00;
-struct Object_1409E86E0;
 struct Object_1409E8EF0;
 struct Object_140AF4810;
 struct Object_140AF4850_1;
@@ -147,7 +146,8 @@ int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
 int PATH_CalculatePath(void*, void*, int, int);   // 0x00000001409E7B60
 void sub_00000001409E85E0(D2DynamicPathStrc*, int, void*, int);   // 0x00000001409E85E0
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_00000001409E86E0(Object_1409E86E0*, int);   // 0x00000001409E86E0
+void sub_00000001409E86E0(D2DynamicPathStrc*, int);   // 0x00000001409E86E0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E8740(D2DynamicPathStrc*, int);   // 0x00000001409E8740
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E88D0(UNIT*, int);   // 0x00000001409E88D0
@@ -411,7 +411,7 @@ void* sub_000000014061AB90(Object_14061AB90* pArg1, unsigned int nArg2)
     }
     sub_0000000140AF0BC0((UNIT*)pLocal16, (UNIT*)pArg1->p08);
     sub_00000001409E8740((D2DynamicPathStrc*)pLocal18, pLocal2->nC4);
-    sub_00000001409E86E0((Object_1409E86E0*)pLocal18, pLocal2->nC2 << 8);
+    sub_00000001409E86E0((D2DynamicPathStrc*)pLocal18, pLocal2->nC2 << 8);
     if (pArg1->n00 & 0x2000)
     {
         unsigned char nLocal21 = (unsigned char)sub_0000000140491090(UNITS_GetSeed((UNIT*)pLocal16), 64);

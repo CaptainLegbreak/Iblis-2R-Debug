@@ -9,7 +9,7 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2DrlgStrc;
-struct Object_1409A7AA0_1;
+struct D2DrlgLevelStrc;
 struct Object_140A2B160_1;
 struct Object_140B5D0B0;
 struct Object_140B5D0B0_1;
@@ -76,7 +76,8 @@ void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
 void* sub_00000001409A68D0(unsigned char, D2DrlgStrc*, int);   // 0x00000001409A68D0
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409A7A00();   // 0x00000001409A7A00
-void sub_00000001409A7AA0(Object_1409A7AA0_1*, int*, int*, int*, int*);   // 0x00000001409A7AA0
+void sub_00000001409A7AA0(D2DrlgLevelStrc*, int*, int*, int*, int*);   // 0x00000001409A7AA0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409AC000();   // 0x00000001409AC000
 void sub_0000000140A2B160(void*, Object_140A2B160_1*, int, int);   // 0x0000000140A2B160
 int sub_0000000140A2B380(void*, void*, int);   // 0x0000000140A2B380
@@ -157,7 +158,7 @@ void DRLGMAZE_PlaceAct1Barracks(unsigned char nArg1, Object_140B5E340* pArg2)
     int nLocal9 = 0;
     int nLocal10 = 0;
     int nLocal11 = 0;
-    sub_00000001409A7AA0((Object_1409A7AA0_1*)pArg2, &nLocal8, &nLocal9, &nLocal10, &nLocal11);
+    sub_00000001409A7AA0((D2DrlgLevelStrc*)pArg2, &nLocal8, &nLocal9, &nLocal10, &nLocal11);
     pArg2->n24 = nLocal8;
     pArg2->n28 = nLocal9;
     pArg2->n2C = nLocal10 - nLocal8;

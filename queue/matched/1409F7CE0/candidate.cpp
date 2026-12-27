@@ -14,7 +14,7 @@ struct Object_1409D7940_5;
 struct Record_1400C5F30;
 struct UNIT;
 struct Object_1409F7CE0_3;
-struct Object_1409F7CE0_4;
+struct D2MissilesTxt;
 struct Object_1409F7CE0_5;
 struct UNIT
 {
@@ -42,7 +42,7 @@ struct Object_1409F7CE0_3
     unsigned char aE9[74];
     unsigned char n133;                 // 0x133
 };
-struct Object_1409F7CE0_4
+struct D2MissilesTxt
 {
     char _unk0x00[0xC6];
     short nC6;                          // 0xC6
@@ -183,7 +183,7 @@ int sub_00000001409F7CE0(void* pArg1)
         break;
     case 3:
     {
-        Object_1409F7CE0_4* ptStats = (Object_1409F7CE0_4*)sub_00000001403A81B0(nLocal5, ptUnit->nClass);
+        D2MissilesTxt* ptStats = (D2MissilesTxt*)sub_00000001403A81B0(nLocal5, ptUnit->nClass);
 #line 2512 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
         D2_ASSERT_TEXT(ptStats, "ptStats");
         if (!ptStats)

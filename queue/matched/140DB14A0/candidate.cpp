@@ -12,7 +12,6 @@ struct Object_140C83F60;
 struct Object_140C83FA0;
 struct Object_140C9ED20;
 struct D2TradeStateStrc;
-struct Object_140DBAA90_2;
 struct Object_140DC2BB0;
 struct Object_140DC2BB0_1;
 struct Object_140DC2BB0_2;
@@ -133,7 +132,8 @@ int sub_0000000140DB7D40(void*, void*, void*, void*, unsigned char);   // 0x0000
 // iblis: differs the types here are placeholders, and the code is the same
 unsigned char sub_0000000140DB8080(void*, void*, UNIT*, D2TradeStateStrc*, UNIT*, D2TradeStateStrc*);   // 0x0000000140DB8080
 // iblis: differs the types here are placeholders, and the code is the same
-unsigned char sub_0000000140DBAA90(void*, void*, void*, Object_140DBAA90_2*);   // 0x0000000140DBAA90
+unsigned char sub_0000000140DBAA90(void*, void*, void*, D2TradeStateStrc*);   // 0x0000000140DBAA90
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140DBB010(void*, void*, void*, void*);   // 0x0000000140DBB010
 // iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140DBB3B0(void*, void*, void*);   // 0x0000000140DBB3B0
@@ -234,7 +234,7 @@ int sub_0000000140DB14A0(void* pArg1, void* pArg2, void* pArg3, int nArg4)
             tLocal28.n0E = pLocal15->a18[nLocal26].n04;
             sub_0000000140DC1D20(pLocal27, &tLocal28);
         }
-        if (!sub_0000000140DBAA90(pArg1, pArg2, hClient, (Object_140DBAA90_2*)pLocal17))
+        if (!sub_0000000140DBAA90(pArg1, pArg2, hClient, (D2TradeStateStrc*)pLocal17))
         {
             int nLocal3 = sub_0000000140DB7D40(pArg1, pArg2, hClient, pLocal17, 0);
             sub_0000000140DC3340(&tLocal13);
@@ -277,7 +277,7 @@ int sub_0000000140DB14A0(void* pArg1, void* pArg2, void* pArg3, int nArg4)
         tLocal28.n1E = pLocal15->a18[nLocal30].n04;
         sub_0000000140DC1D20(pLocal31, &tLocal28.n10);
     }
-    if (!sub_0000000140DBAA90(pArg1, pArg2, hClient, (Object_140DBAA90_2*)pLocal17))
+    if (!sub_0000000140DBAA90(pArg1, pArg2, hClient, (D2TradeStateStrc*)pLocal17))
     {
         int nLocal7 = sub_0000000140DB7D40(pArg1, pArg2, hClient, pLocal17, 0);
         sub_0000000140DC3340(&tLocal13);

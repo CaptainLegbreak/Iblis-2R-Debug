@@ -19,7 +19,6 @@ struct Object_140B3E9D0_1;
 struct Object_140B3E9D0_2;
 struct Object_140B3E9D0_4;
 struct Object_140B3E9D0_5;
-struct Object_140B3E9D0_7;
 struct Object_140B3E9D0
 {
     int n00;                            // 0x00
@@ -69,10 +68,7 @@ struct D2DrlgLevelStrc
 {
     char _unk0x00[0x10];
     void* p10;                          // 0x10
-};
-struct Object_140B3E9D0_7
-{
-    char _unk0x00[0x50];
+    char _unk0x18[0x38];
     void* p50;                          // 0x50
     char _unk0x58[0x8];
     void* p60;                          // 0x60
@@ -146,12 +142,12 @@ void sub_0000000140B3E9D0(unsigned char nArg1, Object_140B3E9D0* pArg2)
                     }
                 }
             }
-            Object_140B3E9D0_7* pLocal7 = (Object_140B3E9D0_7*)pArg2->p10;
+            D2DrlgLevelStrc* pLocal7 = (D2DrlgLevelStrc*)pArg2->p10;
             while (pLocal7)
             {
                 sub_00000001409AD400(nArg1, (D2DrlgLevelStrc*)pLocal7);
                 ((void (*)(void*))pArg2->p1C8->p858)(pLocal7->p60);
-                pLocal7 = (Object_140B3E9D0_7*)pLocal7->p50;
+                pLocal7 = (D2DrlgLevelStrc*)pLocal7->p50;
             }
         }
     }

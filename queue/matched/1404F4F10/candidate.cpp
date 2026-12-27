@@ -8,7 +8,6 @@
 
 struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
-struct Object_1409E9450;
 struct Room;
 struct UNIT;
 struct Object_1404F4F10;
@@ -69,7 +68,8 @@ void sub_00000001409E8F50(D2DynamicPathStrc*, int, int, int, int);   // 0x000000
 // iblis: differs the caller passes a whole int
 // iblis: differs the caller passes 2 bytes
 void PATH_SetFootprintCollisionMask(void*, int);   // 0x00000001409E92C0
-void sub_00000001409E9450(Object_1409E9450*, int);   // 0x00000001409E9450
+void sub_00000001409E9450(D2DynamicPathStrc*, int);   // 0x00000001409E9450
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void UNITS_SetDrlgAct(UNIT*, unsigned char, D2DrlgActStrc*);   // 0x00000001409F3FF0
@@ -151,7 +151,7 @@ void Handle_SCMD_WARP_XY(void* pArg1)
         if (!UnitGetType((UNIT*)pLocal7))
         {
             sub_00000001409E82A0((UNIT*)pLocal7);
-            sub_00000001409E9450((Object_1409E9450*)sub_00000001409F41F0((UNIT*)pLocal7), 0x1C09);
+            sub_00000001409E9450((D2DynamicPathStrc*)sub_00000001409F41F0((UNIT*)pLocal7), 0x1C09);
             if (pLocal7 == sub_000000014039CEC0(sub_0000000140367E00()))
             {
                 UnitsForceSyncToServerState();

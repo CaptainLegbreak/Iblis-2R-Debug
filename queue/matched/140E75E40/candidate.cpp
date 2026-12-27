@@ -5,7 +5,7 @@ enum
 {
     EVENTFLAG_PROCESSING = 1,
 };
-struct Object_140E75E40;
+struct UNIT;
 struct Object_140E75E40_1;
 struct Object_140E75E40_1
 {
@@ -14,7 +14,7 @@ struct Object_140E75E40_1
     char _unk0x04[0x2C];
     Object_140E75E40_1* p30;                // 0x30
 };
-struct Object_140E75E40
+struct UNIT
 {
     char _unk0x00[0xE0];
     Object_140E75E40_1* pE0;                // 0xE0
@@ -24,13 +24,13 @@ void sub_0000000140E767C0(void*, void*);   // 0x0000000140E767C0
 void* sub_0000000141A00380();   // 0x0000000141A00380
 
 // 0x0000000140E75E40
-void sub_0000000140E75E40(void* pArg1, Object_140E75E40* hUnit)
+void sub_0000000140E75E40(void* pArg1, UNIT* hUnit)
 {
 #line 54 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitEvent.cpp"
     D2_ASSERT(hUnit);
     if (!hUnit)
         return;
-    Object_140E75E40* pLocal1 = hUnit;
+    UNIT* pLocal1 = hUnit;
     Object_140E75E40_1* ptEvent = pLocal1->pE0;
     while (ptEvent)
     {

@@ -7,7 +7,7 @@ bool sub_0000000140C2CEA0(D2AssertSite*, const char*, ...);   // 0x0000000140C2C
         static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
         return sub_0000000140C2CEA0(&site, message); }() && (__debugbreak(), 0))))
 
-struct Object_140C263D0;
+struct D2DamageStatTableStrc;
 struct D2DamageInfoStrc;
 struct D2GameStrc;
 struct Object_140C263D0_3;
@@ -37,7 +37,7 @@ struct D2DamageInfoStrc
     char _unk0x20[0x4];
     int bTargetMonster;                 // 0x24
 };
-struct Object_140C263D0
+struct D2DamageStatTableStrc
 {
     char _unk0x00[0x8];
     int n08;                                // 0x08
@@ -59,7 +59,7 @@ void* sub_0000000140C2F790(void*);   // 0x0000000140C2F790
 void* sub_0000000140C2F7D0(void*);   // 0x0000000140C2F7D0
 
 // 0x0000000140C263D0
-int sub_0000000140C263D0(D2DamageInfoStrc* pArg1, Object_140C263D0* pArg2, int nArg3)
+int sub_0000000140C263D0(D2DamageInfoStrc* pArg1, D2DamageStatTableStrc* pArg2, int nArg3)
 {
     if (pArg2->n10 == -1)
         return nArg3;

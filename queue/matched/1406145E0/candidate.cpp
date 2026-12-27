@@ -3,7 +3,6 @@
 struct D2DynamicPathStrc;
 struct D2SeedStrc;
 struct D2UnitStrc;
-struct Object_1409E9450;
 struct UNIT;
 
 extern void* g_0000000149E887C0;   // 0x0000000149E887C0
@@ -19,7 +18,8 @@ void sub_00000001406144B0(UNIT*);   // 0x00000001406144B0
 void* sub_000000014061BCA0(void*, int, int, int, int, int, int, int, int);   // 0x000000014061BCA0
 void sub_00000001409E8B60(D2DynamicPathStrc*, unsigned char);   // 0x00000001409E8B60
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_00000001409E9450(Object_1409E9450*, int);   // 0x00000001409E9450
+void sub_00000001409E9450(D2DynamicPathStrc*, int);   // 0x00000001409E9450
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E9CF0(void*, int);   // 0x00000001409E9CF0
 void sub_00000001409E9FC0(UNIT*, int);   // 0x00000001409E9FC0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
@@ -46,7 +46,7 @@ void MONSTER_HandleMonsterEvent(void* pArg1, short nArg2)
     case 158:
     case 319:
         sub_00000001409E9FC0((UNIT*)pArg1, 5);
-        sub_00000001409E9450((Object_1409E9450*)sub_00000001409F41F0((UNIT*)pArg1), 0);
+        sub_00000001409E9450((D2DynamicPathStrc*)sub_00000001409F41F0((UNIT*)pArg1), 0);
         return;
     case 150:
         g_0000000149E887C0 = pArg1;

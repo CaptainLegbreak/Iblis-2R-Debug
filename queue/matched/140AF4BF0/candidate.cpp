@@ -9,7 +9,6 @@ struct UNIT;
 struct Object_140AF4BF0_1;
 struct Object_140AF4BF0_2;
 struct Object_140AF4BF0_3;
-struct Object_140AF4BF0_4;
 struct UNIT
 {
     int eType;                          // 0x00
@@ -37,7 +36,7 @@ struct Object_140AF4BF0_3
     int n00;                            // 0x00
 };
 #pragma pack(push, 1)
-struct Object_140AF4BF0_4
+struct D2DynamicPathStrc
 {
     char _unk0x00[0x8E];
     int n8E;                            // 0x8E
@@ -80,7 +79,7 @@ bool sub_0000000140AF4BF0(UNIT* pArg1, void* pArg2, int nArg3, int nArg4, Object
             sub_0000000140391BE0((UNIT*)pArg1, (Object_140391BE0*)(&pLocal2));
             void* pLocal3 = sub_0000000140388C40(&pLocal2, &tLocal1.f20);
             tLocal1.f0C = sub_0000000140508E30(&pLocal3);
-            Object_140AF4BF0_4* pLocal4 = (Object_140AF4BF0_4*)sub_00000001409F41F0((UNIT*)pArg2);
+            D2DynamicPathStrc* pLocal4 = (D2DynamicPathStrc*)sub_00000001409F41F0((UNIT*)pArg2);
             if (!pLocal4)
             {
                 return false;

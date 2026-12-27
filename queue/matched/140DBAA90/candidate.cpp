@@ -2,8 +2,8 @@
 
 struct Object_140DBAA90;
 struct Object_140DBAA90_1;
-struct Object_140DBAA90_2;
-struct Object_140DBAA90_2
+struct D2TradeStateStrc;
+struct D2TradeStateStrc
 {
     char _unk0x00[0x18];
     unsigned char n18;                      // 0x18
@@ -23,7 +23,7 @@ void* sub_0000000140DC5190(void*);   // 0x0000000140DC5190
 void* sub_0000000140DC5230(void*);   // 0x0000000140DC5230
 
 // 0x0000000140DBAA90
-unsigned char sub_0000000140DBAA90(void* pArg1, void* pArg2, void* pArg3, Object_140DBAA90_2* pArg4)
+unsigned char sub_0000000140DBAA90(void* pArg1, void* pArg2, void* pArg3, D2TradeStateStrc* pArg4)
 {
     Object_140DBAA90 tLocal1;
     Object_140DBAA90_1 tLocal2;

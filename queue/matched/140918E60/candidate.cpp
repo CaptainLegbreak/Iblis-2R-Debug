@@ -6,9 +6,8 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_1409179A0;
-struct Object_1409179A0_1;
 struct D2StatListExStrc;
+struct Object_1409179A0_1;
 struct UNIT;
 struct Object_140918E60;
 struct Object_140918E60_2;
@@ -39,7 +38,8 @@ struct D2StatListExStrc
 void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_00000001409176F0(void*, int, void*);   // 0x00000001409176F0
-void sub_00000001409179A0(Object_1409179A0*, int, int, Object_1409179A0_1*, void*);   // 0x00000001409179A0
+void sub_00000001409179A0(D2StatListExStrc*, int, int, Object_1409179A0_1*, void*);   // 0x00000001409179A0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140917ED0(D2StatListExStrc*, int);   // 0x0000000140917ED0
 // iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
@@ -51,12 +51,12 @@ int sub_0000000140918E60(D2StatListExStrc* pArg1, int nArg2, Object_140918E60* p
     int nLocal1 = sub_0000000140917ED0((D2StatListExStrc*)pArg1, nArg2);
     if (!pArg3->n4D)
     {
-        sub_00000001409179A0((Object_1409179A0*)pArg1, nArg2, nLocal1, (Object_1409179A0_1*)pArg3, pArg4);
+        sub_00000001409179A0((D2StatListExStrc*)pArg1, nArg2, nLocal1, (Object_1409179A0_1*)pArg3, pArg4);
         return nLocal1;
     }
     if (!nLocal1)
     {
-        sub_00000001409179A0((Object_1409179A0*)pArg1, nArg2, nLocal1, (Object_1409179A0_1*)pArg3, pArg4);
+        sub_00000001409179A0((D2StatListExStrc*)pArg1, nArg2, nLocal1, (Object_1409179A0_1*)pArg3, pArg4);
     }
 #line 910 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
     D2_ASSERT_TEXT(pArg1->pA0, "ptStats->hUnit");
@@ -72,7 +72,7 @@ int sub_0000000140918E60(D2StatListExStrc* pArg1, int nArg2, Object_140918E60* p
         void* pLocal5 = DataTablesGetItemStatCost(nLocal2, pArg3->a54[nLocal4]);
         int nLocal6 = pArg3->a54[nLocal4] << 16;
         int nLocal7 = sub_0000000140918E60(pArg1, nLocal6, (Object_140918E60*)pLocal5, pArg4);
-        sub_00000001409179A0((Object_1409179A0*)pArg1, nLocal6, nLocal7, (Object_1409179A0_1*)pLocal5, pArg4);
+        sub_00000001409179A0((D2StatListExStrc*)pArg1, nLocal6, nLocal7, (Object_1409179A0_1*)pLocal5, pArg4);
         if (nLocal7)
         {
             switch ((int)pArg3->n50)
@@ -156,7 +156,7 @@ int sub_0000000140918E60(D2StatListExStrc* pArg1, int nArg2, Object_140918E60* p
     }
     if (nLocal3 && nLocal1)
     {
-        sub_00000001409179A0((Object_1409179A0*)pArg1, nArg2, nLocal1, (Object_1409179A0_1*)pArg3, pArg4);
+        sub_00000001409179A0((D2StatListExStrc*)pArg1, nArg2, nLocal1, (Object_1409179A0_1*)pArg3, pArg4);
         int nLocal13 = 0;
         for (; nLocal13 < 64; ++nLocal13)
         {
@@ -167,7 +167,7 @@ int sub_0000000140918E60(D2StatListExStrc* pArg1, int nArg2, Object_140918E60* p
             void* pLocal14 = DataTablesGetItemStatCost(nLocal2, pArg3->a5A[nLocal13]);
             int nLocal15 = pArg3->a5A[nLocal13] << 16;
             int nLocal16 = sub_0000000140918E60(pArg1, nLocal15, (Object_140918E60*)pLocal14, pArg4);
-            sub_00000001409179A0((Object_1409179A0*)pArg1, nLocal15, nLocal16, (Object_1409179A0_1*)pLocal14, pArg4);
+            sub_00000001409179A0((D2StatListExStrc*)pArg1, nLocal15, nLocal16, (Object_1409179A0_1*)pLocal14, pArg4);
         }
     }
     return nLocal1;

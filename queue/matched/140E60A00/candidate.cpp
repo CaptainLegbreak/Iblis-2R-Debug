@@ -1,7 +1,6 @@
 // A demon's charge: runs faster until the frame of the blow, strikes, and starts again.
 struct D2DynamicPathStrc;
 struct UNIT;
-struct Object_1409E9480;
 struct Object_140C9ED20;
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -107,7 +106,8 @@ int sub_000000014040F460(int, int, int, const char*, int);   // 0x000000014040F4
 // iblis: differs it returns a number, which is used here
 void sub_00000001409E85E0(D2DynamicPathStrc*, int, void*, int);   // 0x00000001409E85E0
 // iblis: differs the types here are placeholders, and the code is the same
-int sub_00000001409E9480(Object_1409E9480*, int);   // 0x00000001409E9480
+int sub_00000001409E9480(D2DynamicPathStrc*, int);   // 0x00000001409E9480
+// iblis: differs the types here are placeholders, and the code is the same
 int PATH_CalculatePath(void*, void*, int, int);   // 0x00000001409E7B60
 int UnitGetActionFrame(UNIT*);   // 0x00000001409F5CC0
 // iblis: differs this caller reads all of eax
@@ -149,7 +149,7 @@ int SKILLS_SrvDo103_DiabRun(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int n
 #line 1883 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
         nVelocity = sub_000000014040F460(nVelocity, nPercent, 100, __FILE__, __LINE__);
         sub_00000001409E85E0((D2DynamicPathStrc*)ptPath, nVelocity, (void*)__FILE__, __LINE__);
-        sub_00000001409E9480((Object_1409E9480*)ptPath, 1);
+        sub_00000001409E9480((D2DynamicPathStrc*)ptPath, 1);
         PATH_CalculatePath(ptPath, hUnit, 0, 1);
         sub_00000001409D5F20(ptSkill, 1);
         return 1;

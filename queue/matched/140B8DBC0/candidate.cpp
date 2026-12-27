@@ -8,9 +8,8 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Object_140B82960;
-struct Object_140B8E070;
-struct Object_140B8E070_1;
 struct D2DrlgLevelStrc;
+struct Object_140B8E070_1;
 struct Object_140B8DBC0_1;
 struct Object_140B8DBC0_2;
 struct D2DrlgLevelStrc
@@ -34,7 +33,8 @@ struct Object_140B8DBC0_2
 void sub_00000001409A7A00();   // 0x00000001409A7A00
 void sub_00000001409AC000();   // 0x00000001409AC000
 void sub_0000000140B82960(Object_140B82960*, int, int);   // 0x0000000140B82960
-void sub_0000000140B8E070(Object_140B8E070_1*, Object_140B8E070*);   // 0x0000000140B8E070
+void sub_0000000140B8E070(Object_140B8E070_1*, D2DrlgLevelStrc*);   // 0x0000000140B8E070
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140B8E1B0(void*);   // 0x0000000140B8E1B0
 // iblis: differs the types here are placeholders, and the code is the same
 extern "C" void exit(int);
@@ -52,6 +52,6 @@ void sub_0000000140B8DBC0(void* pArg1, D2DrlgLevelStrc* pArg2)
         exit(-1);
     }
     sub_0000000140B82960((Object_140B82960*)(&((Object_140B8DBC0_1*)(&pLocal1->n78))->n00), pArg2->n70 + 3, pArg2->n74 + 3);
-    sub_0000000140B8E070((Object_140B8E070_1*)pArg1, (Object_140B8E070*)pArg2);
+    sub_0000000140B8E070((Object_140B8E070_1*)pArg1, (D2DrlgLevelStrc*)pArg2);
     sub_0000000140B8E1B0(pArg2);
 }

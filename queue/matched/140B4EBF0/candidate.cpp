@@ -9,14 +9,8 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Object_140B4EBF0;
-struct Object_140B4EBF0_1;
-struct Object_140B4EBF0_2;
 struct D2DrlgLevelStrc;
-struct D2DrlgLevelStrc
-{
-    char _unk0x00[0x1F8];
-    int nLevelId;                       // 0x1F8
-};
+struct Object_140B4EBF0_2;
 struct Object_140B4EBF0_2
 {
     char _unk0x00[0x28];
@@ -24,14 +18,16 @@ struct Object_140B4EBF0_2
     char _unk0x2C[0x4];
     Object_140B4EBF0_2* p30;                // 0x30
 };
-struct Object_140B4EBF0_1
+struct D2DrlgLevelStrc
 {
     char _unk0x00[0x10];
-    unsigned char n10;                      // 0x10
+    unsigned char n10;                  // 0x10
     char _unk0x11[0x87];
     D2DrlgLevelStrc* p98;               // 0x98
     char _unk0xA0[0x10];
-    Object_140B4EBF0* pB0;                  // 0xB0
+    Object_140B4EBF0* pB0;              // 0xB0
+    char _unk0xB8[0x140];
+    int nLevelId;                       // 0x1F8
 };
 struct Object_140B4EBF0
 {
@@ -46,7 +42,7 @@ void* sub_0000000140B4C740(void*);   // 0x0000000140B4C740
 void* sub_0000000140B4C960(void*);   // 0x0000000140B4C960
 
 // 0x0000000140B4EBF0
-void sub_0000000140B4EBF0(Object_140B4EBF0_1* pArg1, int nArg2, int nArg3, int nArg4)
+void sub_0000000140B4EBF0(D2DrlgLevelStrc* pArg1, int nArg2, int nArg3, int nArg4)
 {
     Object_140B4EBF0* pLocal1 = pArg1->pB0;
     if (nArg2 == 0)
@@ -83,10 +79,10 @@ void sub_0000000140B4EBF0(Object_140B4EBF0_1* pArg1, int nArg2, int nArg3, int n
     if (nLocal3 != 0)
     {
         void* pLocal4 = &pArg1->n10;
-        Object_140B4EBF0_1** pLocal5 = (Object_140B4EBF0_1**)sub_0000000140B4C740(pLocal4);
-        for (Object_140B4EBF0_1** pLocal6 = (Object_140B4EBF0_1**)sub_0000000140B4C960(pLocal4); pLocal5 != pLocal6; ++pLocal5)
+        D2DrlgLevelStrc** pLocal5 = (D2DrlgLevelStrc**)sub_0000000140B4C740(pLocal4);
+        for (D2DrlgLevelStrc** pLocal6 = (D2DrlgLevelStrc**)sub_0000000140B4C960(pLocal4); pLocal5 != pLocal6; ++pLocal5)
         {
-            Object_140B4EBF0_1* pLocal7 = *pLocal5;
+            D2DrlgLevelStrc* pLocal7 = *pLocal5;
             if (pLocal7 == pArg1)
                 continue;
             if (pLocal7->p98->nLevelId != pArg1->p98->nLevelId)

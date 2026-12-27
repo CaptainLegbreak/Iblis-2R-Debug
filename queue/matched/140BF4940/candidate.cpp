@@ -1,9 +1,9 @@
 // Registers an item skill's event functions, one for each event listed.
 struct D2GameStrc;
-struct Object_140E760B0;
 struct UNIT;
 
-void sub_0000000140E760B0(void*, Object_140E760B0*, int, int);   // 0x0000000140E760B0
+void sub_0000000140E760B0(void*, UNIT*, int, int);   // 0x0000000140E760B0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140BF47A0(D2GameStrc*, UNIT*, int, int, int, int, int, int, int, UNIT*);   // 0x0000000140BF47A0
 
 // 0x0000000140BF4940
@@ -13,7 +13,7 @@ void sub_0000000140BF4940(D2GameStrc* ptGame, UNIT* hUnit, int nParam1, int nPar
         return;
     if (pnEvents[0] >= 0 && pnFunctions[0] > 0)
     {
-        sub_0000000140E760B0(ptGame, (Object_140E760B0*)hUnit, nArg6, nArg7);
+        sub_0000000140E760B0(ptGame, (UNIT*)hUnit, nArg6, nArg7);
         for (int i = 0; i < nCount; ++i)
         {
             if (pnEvents[i] < 0 && pnFunctions[i] <= 0)

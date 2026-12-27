@@ -5,7 +5,6 @@ struct D2SkillsTxt;
 struct D2StatListStrc;
 struct D2UnitStrc;
 struct UNIT;
-struct Object_140914810;
 struct Object_140C9ED20;
 struct Object_140E2FD70;
 struct Object_140E2FD70
@@ -20,7 +19,7 @@ struct D2SkillsTxt
     char _unk0xA4[0xBE];
     short wPrgOverlay;                  // 0x162
     char _unk0x164[0x2C];
-    int an190[1];                           // 0x190
+    int a190[1];                        // 0x190
 };
 struct Object_140C9ED20
 {
@@ -37,7 +36,8 @@ D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
 // iblis: differs the types here are placeholders, and the code is the same
-int sub_0000000140914810(Object_140914810*);   // 0x0000000140914810
+int sub_0000000140914810(D2StatListStrc*);   // 0x0000000140914810
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140914850(D2StatListStrc*);   // 0x0000000140914850
 // iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
@@ -84,9 +84,9 @@ int sub_0000000140E2FD70(Object_140C9ED20* pArg1, int nArg2, UNIT* pArg3, UNIT* 
     if (!pLocal4)
         return 0;
     int nLocal5 = sub_0000000140914850((D2StatListStrc*)pLocal4);
-    int nLocal6 = sub_0000000140914810((Object_140914810*)pLocal4);
+    int nLocal6 = sub_0000000140914810((D2StatListStrc*)pLocal4);
     UNIT* pLocal7 = (UNIT*)SUNIT_GetServerUnit(pArg1, nLocal6, nLocal5);
-    int nLocal8 = sub_0000000140AE7590(pArg1->n106, pLocal7, pLocal3->an190[0], nLocal2, nLevel);
+    int nLocal8 = sub_0000000140AE7590(pArg1->n106, pLocal7, pLocal3->a190[0], nLocal2, nLevel);
     int nLocal9 = (int)sub_000000014040F460(pLocal1->n18, nLocal8, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp", 0xB0B);
     int nLocal10 = StatsGetCurrentStat(pArg4, 6, 0);
     int nLocal11 = StatsGetCurrentMaxHP(pArg4);

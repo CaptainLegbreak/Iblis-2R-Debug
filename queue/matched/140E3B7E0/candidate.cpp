@@ -3,7 +3,6 @@
 struct D2GameStrc;
 struct D2StatListStrc;
 struct D2UnitStrc;
-struct Object_140914810;
 struct Object_140C9ED20;
 struct UNIT;
 
@@ -17,7 +16,8 @@ void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912
 void* sub_0000000140912C50(void*, int);   // 0x0000000140912C50
 void sub_00000001409147C0(unsigned char, void*);   // 0x00000001409147C0
 // iblis: differs the types here are placeholders, and the code is the same
-int sub_0000000140914810(Object_140914810*);   // 0x0000000140914810
+int sub_0000000140914810(D2StatListStrc*);   // 0x0000000140914810
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140914850(D2StatListStrc*);   // 0x0000000140914850
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409160B0(UNIT*, void*);   // 0x00000001409160B0
@@ -77,7 +77,7 @@ int sub_0000000140E3B7E0(unsigned char nArg1, UNIT* pArg2, int nArg3, D2StatList
         if (!UnitIsDead(pArg2) || nLocal11 != 0)
         {
             int nLocal12 = sub_0000000140914850(pArg4);
-            int nLocal13 = sub_0000000140914810((Object_140914810*)pArg4);
+            int nLocal13 = sub_0000000140914810((D2StatListStrc*)pArg4);
             D2GameStrc* pLocal14 = SUNIT_GetGameFromUnit(pArg2);
             UNIT* pLocal15 = (UNIT*)SUNIT_GetServerUnit((Object_140C9ED20*)pLocal14, nLocal13, nLocal12);
             if (pLocal15 && !UnitGetType(pLocal15))

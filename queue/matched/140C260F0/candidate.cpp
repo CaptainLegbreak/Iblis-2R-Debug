@@ -1,6 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_140C260F0;
+struct D2DamageStatTableStrc;
 struct D2DamageInfoStrc;
 struct D2GameStrc;
 struct Object_140C260F0_3;
@@ -29,7 +29,7 @@ struct D2DamageInfoStrc
     char _unk0x20[0x4];
     int bTargetMonster;                 // 0x24
 };
-struct Object_140C260F0
+struct D2DamageStatTableStrc
 {
     char _unk0x00[0x8];
     int n08;                                // 0x08
@@ -53,7 +53,7 @@ void* sub_0000000140C2F790(void*);   // 0x0000000140C2F790
 void* sub_0000000140C2F7D0(void*);   // 0x0000000140C2F7D0
 
 // 0x0000000140C260F0
-int sub_0000000140C260F0(D2DamageInfoStrc* pArg1, Object_140C260F0* pArg2, int nArg3)
+int sub_0000000140C260F0(D2DamageInfoStrc* pArg1, D2DamageStatTableStrc* pArg2, int nArg3)
 {
     if (pArg2->n14 == -1 || pArg1->bTargetMonster == 0)
         return nArg3;

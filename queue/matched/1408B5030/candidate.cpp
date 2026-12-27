@@ -21,7 +21,6 @@ struct D2ItemsTxt;
 struct Object_140384160;
 struct Object_140600FA0;
 struct Object_1408B1A40;
-struct Object_1408B3210_3;
 struct Object_1409F4B40;
 struct UNIT;
 struct Object_1408B5030;
@@ -112,7 +111,8 @@ void sub_00000001408B2310(unsigned char*, D2ItemsTxt*, int);   // 0x00000001408B
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001408B2410(int);   // 0x00000001408B2410
 void sub_00000001408B2870(unsigned char, void*, void*, void*);   // 0x00000001408B2870
-void sub_00000001408B3210(UNIT*, void*, Object_1408B3210_3*);   // 0x00000001408B3210
+void sub_00000001408B3210(UNIT*, void*, D2ItemsTxt*);   // 0x00000001408B3210
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001408B3450(unsigned char, UNIT*, void*, D2ItemsTxt*);   // 0x00000001408B3450
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001408B36A0(void*, void*, void*, void*);   // 0x00000001408B36A0
@@ -329,7 +329,7 @@ void* sub_00000001408B5030(void* pArg1, void* pArg2, void* pArg3, void* pArg4, v
                 sub_0000000140406C30((char*)aLocal15, 0);
                 sub_000000014040D210(&tLocal42, aLocal15);
             }
-            sub_00000001408B3210((UNIT*)pArg3, aLocal14, (Object_1408B3210_3*)pLocal28);
+            sub_00000001408B3210((UNIT*)pArg3, aLocal14, (D2ItemsTxt*)pLocal28);
             sub_0000000140406C30((char*)aLocal14, 0);
             sub_000000014040D210(&tLocal42, aLocal14);
         }

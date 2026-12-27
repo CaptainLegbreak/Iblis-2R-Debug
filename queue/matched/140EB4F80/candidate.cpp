@@ -8,7 +8,6 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2DynamicPathStrc;
-struct Object_1409E9480;
 struct Object_140E80040;
 struct UNIT;
 struct Object_140EB4F80;
@@ -41,7 +40,8 @@ int PATH_CalculatePath(void*, void*, int, int);   // 0x00000001409E7B60
 int sub_00000001409E88A0(D2DynamicPathStrc*);   // 0x00000001409E88A0
 // iblis: differs the types here are placeholders, and the code is the same
 void PATH_SetPathTarget(void*, void*);   // 0x00000001409E9160
-int sub_00000001409E9480(Object_1409E9480*, int);   // 0x00000001409E9480
+int sub_00000001409E9480(D2DynamicPathStrc*, int);   // 0x00000001409E9480
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 unsigned char UnitGetAct(UNIT*);   // 0x00000001409F3F50
@@ -152,7 +152,7 @@ void* AIBAAL_GetUberTarget(void* pArg1, void* pArg2, Object_140EB4F80_3* pArg3, 
         {
             void* pLocal20 = sub_00000001409F41F0((UNIT*)pArg2);
             PATH_SetPathTarget(pLocal20, pLocal1);
-            sub_00000001409E9480((Object_1409E9480*)pLocal20, 2);
+            sub_00000001409E9480((D2DynamicPathStrc*)pLocal20, 2);
             PATH_CalculatePath(pLocal20, pArg2, 0, 1);
             if (!sub_00000001409E88A0((D2DynamicPathStrc*)pLocal20))
             {

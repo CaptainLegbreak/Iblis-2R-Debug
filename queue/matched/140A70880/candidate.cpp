@@ -5,7 +5,7 @@ enum
 {
     DEBUG_MAGIC_TAG = 0x1020304,
 };
-struct Object_140A70880;
+struct D2InventoryStrc;
 struct Object_140A70880_1;
 struct Object_140A70880_1
 {
@@ -14,7 +14,7 @@ struct Object_140A70880_1
     char _unk0x08[0x8];
     Object_140A70880_1* p10;                // 0x10
 };
-struct Object_140A70880
+struct D2InventoryStrc
 {
     int dwDebugMagicTag;                    // 0x00
     char _unk0x04[0x4C];
@@ -27,13 +27,13 @@ void sub_0000000140A7ADE0(void*, void*);   // 0x0000000140A7ADE0
 void* sub_0000000141A00380();   // 0x0000000141A00380
 
 // 0x0000000140A70880
-int sub_0000000140A70880(Object_140A70880* hInventory, int nArg2, int nArg3)
+int sub_0000000140A70880(D2InventoryStrc* hInventory, int nArg2, int nArg3)
 {
 #line 4187 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
     D2_ASSERT(hInventory);
     if (!hInventory)
         return 0;
-    Object_140A70880* pInventory = hInventory;
+    D2InventoryStrc* pInventory = hInventory;
 #line 4197 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
     D2_ASSERT(pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG);
     if (pInventory->dwDebugMagicTag != 0x1020304)

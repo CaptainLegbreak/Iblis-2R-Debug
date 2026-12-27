@@ -22,7 +22,6 @@ struct Object_140C1F9A0_2;
 struct Object_140C1F9A0_3;
 struct Object_140C1F9A0_4;
 struct Object_140C1F9A0_5;
-struct Object_140C1F9A0_6;
 struct Object_140C1F9A0
 {
     int n00;                            // 0x00
@@ -71,7 +70,7 @@ struct Object_140C1F9A0_5
     int n38;                            // 0x38
     int n3C;                            // 0x3C
 };
-struct Object_140C1F9A0_6
+struct D2SkillsTxt
 {
     char _unk0x00[0x152];
     short n152;                         // 0x152
@@ -345,7 +344,7 @@ void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pArg1, void* pArg2, void* pArg3, 
                     }
                     if (!nLocal23)
                     {
-                        Object_140C1F9A0_6* pLocal27 = (Object_140C1F9A0_6*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal21);
+                        D2SkillsTxt* pLocal27 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal21);
                         if (pLocal27 && pLocal27->n152 > 0)
                         {
                             SUNIT_AttachSound((UNIT*)pArg3, 12, (UNIT*)pArg3);

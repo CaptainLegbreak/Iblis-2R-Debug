@@ -5,7 +5,6 @@ struct D2SkillStrc;
 struct D2SkillsTxt;
 struct UNIT;
 struct Object_1407210D0;
-struct Object_1409E9480;
 struct Object_1407210D0
 {
     UNIT* p00;                              // 0x00
@@ -21,9 +20,9 @@ struct UNIT
 struct D2SkillsTxt
 {
     char _unk0x00[0x190];
-    int an190[1];                           // 0x190
+    int a190[1];                        // 0x190
     char _unk0x194[0x24];
-    int an1B8[1];                           // 0x1B8
+    int a1B8[1];                        // 0x1B8
 };
 struct D2SkillStrc
 {
@@ -45,7 +44,8 @@ void sub_00000001409E85E0(D2DynamicPathStrc*, int, void*, int);   // 0x000000014
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409E9240(D2DynamicPathStrc*);   // 0x00000001409E9240
 // iblis: differs the types here are placeholders, and the code is the same
-int sub_00000001409E9480(Object_1409E9480*, int);   // 0x00000001409E9480
+int sub_00000001409E9480(D2DynamicPathStrc*, int);   // 0x00000001409E9480
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void UNITS_SetFrameCount(UNIT*, int);   // 0x00000001409F5E80
@@ -68,7 +68,7 @@ int sub_000000014071D5E0(UNIT* pArg1, int nArg2, int nArg3)
     if (!pLocal3)
         return 0;
     int nLocal4 = pArg1->dwFrameCountPrecise >> 8;
-    if (nLocal4 > pLocal2->an1B8[3])
+    if (nLocal4 > pLocal2->a1B8[3])
         return 0;
     D2DynamicPathStrc* pLocal5 = sub_00000001409F41F0(pArg1);
     if (!pLocal5)
@@ -78,8 +78,8 @@ int sub_000000014071D5E0(UNIT* pArg1, int nArg2, int nArg3)
     if (pLocal6 && (nLocal7 = sub_00000001409A2640(pLocal6, pArg1)) <= 1)
     {
         SKILLS_SetFlags(pLocal3, 0);
-        UNITS_SetFrameCount(pArg1, pLocal2->an1B8[0]);
-        sub_00000001409F9160(pArg1, pLocal2->an1B8[1]);
+        UNITS_SetFrameCount(pArg1, pLocal2->a1B8[0]);
+        sub_00000001409F9160(pArg1, pLocal2->a1B8[1]);
         Object_1407210D0 tLocal8;
         sub_00000001407210D0(&tLocal8);
         tLocal8.p00 = pArg1;
@@ -93,8 +93,8 @@ int sub_000000014071D5E0(UNIT* pArg1, int nArg2, int nArg3)
     if (nLocal10 & 2)
     {
         SKILLS_SetFlags(pLocal3, 0);
-        UNITS_SetFrameCount(pArg1, pLocal2->an1B8[0]);
-        sub_00000001409F9160(pArg1, pLocal2->an1B8[1]);
+        UNITS_SetFrameCount(pArg1, pLocal2->a1B8[0]);
+        sub_00000001409F9160(pArg1, pLocal2->a1B8[1]);
         Object_1407210D0 tLocal11;
         sub_00000001407210D0(&tLocal11);
         tLocal11.p00 = pArg1;
@@ -104,14 +104,14 @@ int sub_000000014071D5E0(UNIT* pArg1, int nArg2, int nArg3)
         sub_0000000140721CC0(pLocal12, &tLocal11);
         return 1;
     }
-    if (sub_00000001409FB8D0(pArg1, pLocal2->an1B8[2]))
+    if (sub_00000001409FB8D0(pArg1, pLocal2->a1B8[2]))
     {
-        int nLocal13 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->an190[0], nArg2, nArg3) << 8;
+        int nLocal13 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->a190[0], nArg2, nArg3) << 8;
         nLocal13 = nLocal13 > 256 ? nLocal13 : 256;
         int nLocal14 = StatsGetCurrentStat(pArg1, 67, 0);
         nLocal13 = (int)sub_000000014040F460(nLocal13, nLocal14, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsMon.cpp", 0x4CC);
         sub_00000001409E85E0((D2DynamicPathStrc*)pLocal5, nLocal13, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsMon.cpp", 0x4CD);
-        sub_00000001409E9480((Object_1409E9480*)pLocal5, 1);
+        sub_00000001409E9480((D2DynamicPathStrc*)pLocal5, 1);
         sub_0000000140707D00(pArg1, pLocal5);
         SKILLS_SetFlags(pLocal3, 1);
         Object_1407210D0 tLocal15;
@@ -123,10 +123,10 @@ int sub_000000014071D5E0(UNIT* pArg1, int nArg2, int nArg3)
         sub_0000000140721CC0(pLocal16, &tLocal15);
         return 1;
     }
-    if (sub_00000001409FB8D0(pArg1, pLocal2->an1B8[3]))
+    if (sub_00000001409FB8D0(pArg1, pLocal2->a1B8[3]))
     {
-        UNITS_SetFrameCount(pArg1, pLocal2->an1B8[4]);
-        sub_00000001409F9160(pArg1, pLocal2->an1B8[5]);
+        UNITS_SetFrameCount(pArg1, pLocal2->a1B8[4]);
+        sub_00000001409F9160(pArg1, pLocal2->a1B8[5]);
         return 1;
     }
     return 1;

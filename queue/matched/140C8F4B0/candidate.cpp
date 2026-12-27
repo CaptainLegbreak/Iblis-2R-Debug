@@ -8,7 +8,6 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2ClientStrc;
-struct Object_140C837D0;
 struct ROOM;
 struct UNIT;
 struct D2GameStrc;
@@ -36,7 +35,8 @@ int RoomGetLevelID(void*);   // 0x000000014090C630
 unsigned char sub_00000001409A5C40(unsigned char, int);   // 0x00000001409A5C40
 int GetCachedSizeX(UNIT*);   // 0x00000001409F6FB0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
-bool sub_0000000140C837D0(Object_140C837D0*);   // 0x0000000140C837D0
+bool sub_0000000140C837D0(D2ClientStrc*);   // 0x0000000140C837D0
+// iblis: differs the types here are placeholders, and the code is the same
 void LEVEL_ChangeAct(void*, void*, int, int);   // 0x0000000140C8EFB0
 // iblis: differs the types here are placeholders, and the code is the same
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
@@ -59,7 +59,7 @@ void LEVEL_WarpUnit(D2GameStrc* ptGame, void* pArg2, int nArg3, int nArg4)
     {
         nLocal3 = RoomGetLevelID(pLocal4);
     }
-    if (nLocal1 != sub_0000000140C837D0((Object_140C837D0*)hClient))
+    if (nLocal1 != sub_0000000140C837D0((D2ClientStrc*)hClient))
     {
         sub_0000000140D7E2E0(ptGame, pArg2, nLocal3, nArg3);
         LEVEL_ChangeAct(ptGame, hClient, nArg3, nArg4);

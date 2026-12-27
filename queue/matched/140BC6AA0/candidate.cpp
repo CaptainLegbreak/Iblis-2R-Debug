@@ -12,12 +12,12 @@ struct Object_140BC6AA0_5;
 #pragma pack(push, 1)
 struct Object_140BC6AA0
 {
-    unsigned int n00;                   // 0x00
-    unsigned int n04;                   // 0x04
-    void* p08;                          // 0x08
+    unsigned int dwPrecisionX;          // 0x00
+    unsigned int dwPrecisionY;          // 0x04
+    void* t08;                          // 0x08
     int n10;                            // 0x10
     int n14;                            // 0x14
-    int n18;                            // 0x18
+    int t18;                            // 0x18
     char _unk0x1C[0x14];
     int n30;                            // 0x30
     int n34;                            // 0x34
@@ -136,8 +136,8 @@ void sub_0000000140BC6AA0(void* pArg1)
         D2DynamicPathStrc* pLocal5 = (D2DynamicPathStrc*)sub_00000001409F41F0((UNIT*)pLocal3);
         if (pLocal4 && pLocal5)
         {
-            int nLocal6 = (unsigned short)(pLocal4->n00 >> 16);
-            int nLocal7 = (unsigned short)(pLocal4->n04 >> 16);
+            int nLocal6 = (unsigned short)(pLocal4->dwPrecisionX >> 16);
+            int nLocal7 = (unsigned short)(pLocal4->dwPrecisionY >> 16);
             void* pLocal8 = UnitGetRoom((UNIT*)pLocal3);
             void* pLocal9 = COLLISION_GetRoomBySubTileCoordinates((ROOM*)pLocal8, nLocal6, nLocal7);
             if (!pLocal9)
@@ -146,13 +146,13 @@ void sub_0000000140BC6AA0(void* pArg1)
             }
             sub_0000000140A65620((D2DynamicPathStrc*)pLocal5, pLocal3, pLocal9, nLocal6, nLocal7);
             *(Object_140BC6AA0_2*)&pLocal5->p00 = *(Object_140BC6AA0_2*)&*(long long*)((char*)pLocal4 + 0);
-            *(Object_140BC6AA0_2*)&pLocal5->t08 = *(Object_140BC6AA0_2*)&pLocal4->p08;
+            *(Object_140BC6AA0_2*)&pLocal5->t08 = *(Object_140BC6AA0_2*)&pLocal4->t08;
             pLocal5->n30 = pLocal4->n30;
             pLocal5->n34 = pLocal4->n34;
             pLocal5->n4C = pLocal4->n4C;
             *(Object_140BC6AA0_3*)&pLocal5->n10 = *(Object_140BC6AA0_3*)&pLocal4->n10;
             *(Object_140BC6AA0_3*)&pLocal5->n14 = *(Object_140BC6AA0_3*)&pLocal4->n14;
-            *(Object_140BC6AA0_3*)&pLocal5->t18 = *(Object_140BC6AA0_3*)&pLocal4->n18;
+            *(Object_140BC6AA0_3*)&pLocal5->t18 = *(Object_140BC6AA0_3*)&pLocal4->t18;
             pLocal5->n78 = pLocal4->n78;
             pLocal5->n7C = pLocal4->n7C;
             pLocal5->n8C = pLocal4->n8C;

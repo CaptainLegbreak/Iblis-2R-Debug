@@ -1,9 +1,9 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_140C849A0;
+struct D2ClientStrc;
 struct Object_140C849A0_1;
 struct Object_140C849A0_2;
-struct Object_140C849A0
+struct D2ClientStrc
 {
     char _unk0x00[0x764];
     unsigned char n764;                 // 0x764
@@ -23,7 +23,7 @@ struct Object_140C849A0_2
 
 
 // 0x0000000140C849A0
-bool ClientGetQueuedPacketData(Object_140C849A0* pArg1, Object_140C849A0_1* pArg2, Object_140C849A0_2* pArg3)
+bool ClientGetQueuedPacketData(D2ClientStrc* pArg1, Object_140C849A0_1* pArg2, Object_140C849A0_2* pArg3)
 {
     if (!pArg1)
     {

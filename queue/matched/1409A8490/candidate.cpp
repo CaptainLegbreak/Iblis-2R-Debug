@@ -1,26 +1,22 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_1409A8490;
 struct D2DrlgLevelStrc;
 struct D2DrlgLevelStrc
 {
-    char _unk0x00[0x50];
-    D2DrlgLevelStrc* p50;               // 0x50
-    char _unk0x58[0x50];
-    int nA8;                                // 0xA8
-};
-struct Object_1409A8490
-{
     char _unk0x00[0x8];
-    int n08;                                // 0x08
+    int n08;                            // 0x08
     char _unk0x0C[0x4];
     D2DrlgLevelStrc* p10;               // 0x10
-    char _unk0x18[0x240];
-    int* p258;                              // 0x258
+    char _unk0x18[0x38];
+    D2DrlgLevelStrc* p50;               // 0x50
+    char _unk0x58[0x50];
+    int nA8;                            // 0xA8
+    char _unk0xAC[0x1AC];
+    int* p258;                          // 0x258
 };
 
 // 0x00000001409A8490
-void sub_00000001409A8490(Object_1409A8490* pArg1)
+void sub_00000001409A8490(D2DrlgLevelStrc* pArg1)
 {
     if (pArg1->n08 != 0 && pArg1->p258)
     {

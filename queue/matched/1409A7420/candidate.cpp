@@ -25,7 +25,7 @@ struct VerifySite { const char* szFile; int nLine; const char* szMessage; const 
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_1409A7AA0_1;
+struct D2DrlgLevelStrc;
 struct Object_1409A7420;
 struct Object_1409A7420_1;
 struct Object_1409A7420_2;
@@ -57,7 +57,8 @@ struct Object_1409A7420_3
     int n04;                            // 0x04
 };
 
-void sub_00000001409A7AA0(Object_1409A7AA0_1*, int*, int*, int*, int*);   // 0x00000001409A7AA0
+void sub_00000001409A7AA0(D2DrlgLevelStrc*, int*, int*, int*, int*);   // 0x00000001409A7AA0
+// iblis: differs the types here are placeholders, and the code is the same
 
 struct Object_1409A9540_2;
 struct Object_1409AB950;
@@ -140,7 +141,7 @@ void sub_00000001409A7420(Object_1409A7420* ptDrlgLevel)
     int nLocal4;
     int nLocal1;
     int nLocal3;
-    sub_00000001409A7AA0((Object_1409A7AA0_1*)ptDrlgLevel, &nLocal1, &nLocal2, &nLocal3, &nLocal4);
+    sub_00000001409A7AA0((D2DrlgLevelStrc*)ptDrlgLevel, &nLocal1, &nLocal2, &nLocal3, &nLocal4);
     Object_1409A7420_1* pLocal5 = (Object_1409A7420_1*)(&ptDrlgLevel->n24);
     Object_1409A7420_2* pLocal6 = (Object_1409A7420_2*)ptDrlgLevel->p10;
 #line 861 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"

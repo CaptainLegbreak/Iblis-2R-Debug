@@ -6,7 +6,6 @@ struct Object_14090BDD0;
 struct Object_14090C1E0;
 struct Object_14090C1E0_1;
 struct Object_14090C1E0_2;
-struct Object_1409E8DC0;
 struct ROOM;
 struct Room;
 struct UNIT;
@@ -20,9 +19,11 @@ void sub_000000014057C200(ROOM*);   // 0x000000014057C200
 int sub_000000014090BDD0(Object_14090BDD0*);   // 0x000000014090BDD0
 void sub_000000014090C1E0(Object_14090C1E0_2*, Object_14090C1E0*, Object_14090C1E0_1*);   // 0x000000014090C1E0
 int RoomGetLevelID(ROOM*);   // 0x000000014090C630
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014090D280(unsigned char, int);   // 0x000000014090D280
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
-void* sub_00000001409E8DC0(Object_1409E8DC0*);   // 0x00000001409E8DC0
+void* sub_00000001409E8DC0(D2DynamicPathStrc*);   // 0x00000001409E8DC0
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
@@ -43,7 +44,7 @@ void PLAYER_UpdateRoomState(void* pArg1)
     nLocal3 |= sub_000000014090D280(nLocal4, nLocal2);
     UnitSetPortalFlags((UNIT*)pArg1, nLocal3);
     void* pLocal5 = UnitGetRoom((UNIT*)pArg1);
-    void* pLocal6 = sub_00000001409E8DC0((Object_1409E8DC0*)sub_00000001409F41F0((UNIT*)pArg1));
+    void* pLocal6 = sub_00000001409E8DC0((D2DynamicPathStrc*)sub_00000001409F41F0((UNIT*)pArg1));
     void* pLocal7 = gpGlobal_007A0634;
     sub_000000014090C1E0((Object_14090C1E0_2*)pLocal7, (Object_14090C1E0*)pLocal6, (Object_14090C1E0_1*)pLocal5);
     int nLocal8;

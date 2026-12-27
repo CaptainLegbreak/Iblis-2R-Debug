@@ -2,7 +2,7 @@
 
 enum class E8 : unsigned char {};
 struct D2PlayerDataStrc;
-struct Object_140C837D0;
+struct D2ClientStrc;
 struct D2GameStrc;
 struct UNIT;
 struct Object_140BD3980_2;
@@ -40,7 +40,8 @@ void PLAYER_CreateStartItemsFromCharStatsTxt(void*, void*, unsigned char);   // 
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BEF0B0(UNIT*, int, unsigned int, int);   // 0x0000000140BEF0B0
 int ClientGetClassId(void*);   // 0x0000000140C83200
-bool sub_0000000140C837D0(Object_140C837D0*);   // 0x0000000140C837D0
+bool sub_0000000140C837D0(D2ClientStrc*);   // 0x0000000140C837D0
+// iblis: differs the types here are placeholders, and the code is the same
 void CLIENTS_SetPlayerUnitAlive(void*);   // 0x0000000140C840B0
 void* sub_0000000140C98E50(int, int, int, int, D2GameStrc*, void*, unsigned short, int, int, void*);   // 0x0000000140C98E50
 // iblis: differs the types here are placeholders, and the code is the same
@@ -61,7 +62,7 @@ int PLRSAVE_CreateNewPlayer(D2GameStrc* pArg1, void* pArg2, Object_140BD3980_3* 
     void* pLocal2 = sub_0000000140C98E50(0, nLocal1, 0, 0, (D2GameStrc*)pArg1, 0, 0, 0, 0, 0);
     PLRSAVE_AttachPlayerToClient(pArg1, pLocal2, pArg2);
     SUNITMSG_SendUnitToClient(pArg1, pLocal2, pArg2);
-    unsigned char nLocal3 = (unsigned char)sub_0000000140C837D0((Object_140C837D0*)pArg2);
+    unsigned char nLocal3 = (unsigned char)sub_0000000140C837D0((D2ClientStrc*)pArg2);
     sub_0000000140DAFF50(pArg1, pLocal2, nLocal3);
     PLAYER_CreateStartItemsFromCharStatsTxt(pLocal2, pArg1, nLocal3);
     D2PlayerDataStrc* pLocal4 = (D2PlayerDataStrc*)UnitGetPlayerInfo((UNIT*)pLocal2);

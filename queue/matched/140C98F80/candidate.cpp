@@ -9,7 +9,6 @@ enum
 struct D2DynamicPathStrc;
 struct D2UnitStrc;
 struct D2GameStrc;
-struct Object_140E75E40;
 struct UNIT;
 struct D2UnitStrc
 {
@@ -50,7 +49,8 @@ void D2GAME_SUNITMSG_FreeUnitMessages(void*);   // 0x0000000140DEE410
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E03880(D2GameStrc*, UNIT*);   // 0x0000000140E03880
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_0000000140E75E40(void*, Object_140E75E40*);   // 0x0000000140E75E40
+void sub_0000000140E75E40(void*, UNIT*);   // 0x0000000140E75E40
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E7F9F0(void*, void*);   // 0x0000000140E7F9F0
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E7FC10(void*, void*);   // 0x0000000140E7FC10
@@ -123,7 +123,7 @@ void sub_0000000140C98F80(D2GameStrc* ptGame, D2UnitStrc* pArg2)
         UnitFreeStaticPath((UNIT*)pArg2);
     }
     int nLocal3 = ptUnit->eType;
-    sub_0000000140E75E40(ptGame, (Object_140E75E40*)pArg2);
+    sub_0000000140E75E40(ptGame, (UNIT*)pArg2);
     D2GAME_SUNITMSG_FreeUnitMessages(pArg2);
     sub_00000001409F6330((UNIT*)ptUnit);
     --g_0000000149EAA2C8[nLocal3];

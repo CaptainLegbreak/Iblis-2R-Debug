@@ -4,7 +4,6 @@
 
 struct D2DynamicPathStrc;
 struct D2UnitStrc;
-struct Object_1409E9480;
 struct Object_1409F2400;
 struct UNIT;
 struct Object_1409E7210;
@@ -154,7 +153,8 @@ void* operator new(unsigned long long, void*) noexcept;   // 0x0000000140335550
 short sub_00000001403A8E10(unsigned char, int);   // 0x00000001403A8E10
 int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
 void sub_00000001409D15D0(int*, int*);   // 0x00000001409D15D0
-int sub_00000001409E9480(Object_1409E9480*, int);   // 0x00000001409E9480
+int sub_00000001409E9480(D2DynamicPathStrc*, int);   // 0x00000001409E9480
+// iblis: differs the types here are placeholders, and the code is the same
 void PATH_AddCollisionFootprintForUnit(void*);   // 0x00000001409EA330
 int sub_00000001409EA9B0(UNIT*, int);   // 0x00000001409EA9B0
 int sub_00000001409EAE00();   // 0x00000001409EAE00
@@ -189,7 +189,7 @@ void PATH_AllocDynamicPath(void* pArg1, int nArg2, int nArg3, void* pArg4, int n
     {
         pLocal2->n60 = 128;
         pLocal2->n64 = 0x1C09;
-        sub_00000001409E9480((Object_1409E9480*)pLocal2, sub_00000001409EAE00());
+        sub_00000001409E9480((D2DynamicPathStrc*)pLocal2, sub_00000001409EAE00());
         pLocal2->nBD = 73;
         pLocal2->nBE = 70;
         if (nArg5)
@@ -201,7 +201,7 @@ void PATH_AllocDynamicPath(void* pArg1, int nArg2, int nArg3, void* pArg4, int n
     case 1:
     {
         pLocal2->n60 = 256;
-        sub_00000001409E9480((Object_1409E9480*)pLocal2, 2);
+        sub_00000001409E9480((D2DynamicPathStrc*)pLocal2, 2);
         int nLocal4 = sub_00000001403A8EA0((UNIT*)pArg4);
         unsigned char nLocal5 = UnitGetGameVersion((UNIT const*)pArg4);
         switch ((int)sub_00000001403A8E10(nLocal5, nLocal4))
@@ -218,7 +218,7 @@ void PATH_AllocDynamicPath(void* pArg1, int nArg2, int nArg3, void* pArg4, int n
     case 3:
         pLocal2->n60 = 0;
         pLocal2->n64 = 0;
-        sub_00000001409E9480((Object_1409E9480*)pLocal2, 4);
+        sub_00000001409E9480((D2DynamicPathStrc*)pLocal2, 4);
     }
     if (pArg1)
     {

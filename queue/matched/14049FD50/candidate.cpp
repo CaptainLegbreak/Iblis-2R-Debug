@@ -10,7 +10,6 @@ struct VerifySite { const char* szFile; int nLine; const char* szMessage; const 
 
 enum class E8 : unsigned char {};
 struct D2DynamicPathStrc;
-struct Object_1409E9450;
 struct Object_1409F4B40;
 struct D2InventoryStrc;
 struct ROOM;
@@ -46,7 +45,8 @@ bool PATH_GetDirection(void*);   // 0x00000001409E8A50
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E8B60(D2DynamicPathStrc*, unsigned char);   // 0x00000001409E8B60
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_00000001409E9450(Object_1409E9450*, int);   // 0x00000001409E9450
+void sub_00000001409E9450(D2DynamicPathStrc*, int);   // 0x00000001409E9450
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E9FC0(UNIT*, int);   // 0x00000001409E9FC0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
@@ -82,7 +82,7 @@ void sub_000000014049FD50(Object_14049FD50* pArg1)
             return;
         }
         void* pLocal5 = sub_00000001409F41F0((UNIT*)pLocal1);
-        sub_00000001409E9450((Object_1409E9450*)pLocal5, 0);
+        sub_00000001409E9450((D2DynamicPathStrc*)pLocal5, 0);
         sub_00000001409E9FC0((UNIT*)pLocal1, 5);
         int nLocal6 = UnitGetGameY((UNIT*)pLocal4);
         unsigned int nLocal7 = UnitGetGameX((UNIT*)pLocal4);

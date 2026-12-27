@@ -3,7 +3,6 @@
 
 struct D2DynamicPathStrc;
 struct UNIT;
-struct Object_1409E9480;
 struct Object_1409E9D90;
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -84,7 +83,8 @@ int sub_000000014040F460(int, int, int, const char*, int);   // 0x000000014040F4
 // iblis: differs it returns a number, which is used here
 void sub_00000001409E85E0(D2DynamicPathStrc*, int, void*, int);   // 0x00000001409E85E0
 // iblis: differs the types here are placeholders, and the code is the same
-int sub_00000001409E9480(Object_1409E9480*, int);   // 0x00000001409E9480
+int sub_00000001409E9480(D2DynamicPathStrc*, int);   // 0x00000001409E9480
+// iblis: differs the types here are placeholders, and the code is the same
 int PATH_CalculatePath(void*, void*, int, int);   // 0x00000001409E7B60
 void SKILLS_SetFlags(D2SkillStrc*, int);   // 0x00000001409D5F20
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
@@ -175,7 +175,7 @@ int sub_0000000140E37610(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
 #line 976 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
     int nSpeed = sub_000000014040F460(nVelocity, nPercent, 100, __FILE__, __LINE__);
     sub_00000001409E85E0((D2DynamicPathStrc*)hPath, nSpeed, (void*)__FILE__, __LINE__);
-    sub_00000001409E9480((Object_1409E9480*)hPath, 7);
+    sub_00000001409E9480((D2DynamicPathStrc*)hPath, 7);
     PATH_CalculatePath(hPath, hUnit, 0, 1);
     SKILLS_SetFlags(hSkill, 0x1001);
     SKILLS_GetPassiveState(hUnit, 18, 1);

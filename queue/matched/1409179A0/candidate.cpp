@@ -4,7 +4,7 @@
 typedef void (*Fn_1409179A0)(void*, void*, void*, int, int, int);
 struct D2StatStrc;
 struct D2StatsArrayStrc;
-struct Object_1409179A0;
+struct D2StatListExStrc;
 struct Object_1409179A0_1;
 struct Object_1409179A0_1
 {
@@ -15,7 +15,7 @@ struct Object_1409179A0_1
     char _unk0x4D[0x2];
     unsigned char n4F;                      // 0x4F
 };
-struct Object_1409179A0
+struct D2StatListExStrc
 {
     char _unk0x00[0x1C];
     int n1C;                                // 0x1C
@@ -38,7 +38,7 @@ void* sub_0000000140917280(void*, int);   // 0x0000000140917280
 void* sub_0000000140917300(void*, void*);   // 0x0000000140917300
 
 // 0x00000001409179A0
-void sub_00000001409179A0(Object_1409179A0* pArg1, int nArg2, int nArg3, Object_1409179A0_1* pArg4, void* pArg5)
+void sub_00000001409179A0(D2StatListExStrc* pArg1, int nArg2, int nArg3, Object_1409179A0_1* pArg4, void* pArg5)
 {
     D2StatStrc* pLocal1 = STATLIST_FindStat((D2StatsArrayStrc*)(&pArg1->nA8), nArg2);
     if (!pLocal1)

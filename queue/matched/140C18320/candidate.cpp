@@ -1,23 +1,26 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_140C18320;
+struct D2AiParamStrc;
 struct UNIT;
-struct Object_140C18320
+struct D2AiParamStrc
 {
     char _unk0x00[0x18];
     int n18;                                // 0x18
 };
 
 void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140912C50(void*, int);   // 0x0000000140912C50
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
 int sub_0000000140914E60(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E60
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void UnitUpdateAnimRateAndVel(void*, void*, int);   // 0x00000001409FA190
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140C18320
-void sub_0000000140C18320(UNIT* pArg1, Object_140C18320* pArg2)
+void sub_0000000140C18320(UNIT* pArg1, D2AiParamStrc* pArg2)
 {
     int nLocal1 = pArg2->n18;
     if (nLocal1 != 0)

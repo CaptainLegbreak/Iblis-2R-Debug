@@ -2,19 +2,19 @@
 
 struct ROOM;
 struct UNIT;
-struct Object_1404055B0;
+struct D2ObjectsTxt;
 struct Object_1404055B0_2;
 struct Object_1404055B0_3;
 struct Object_1404055B0_4;
 struct Object_1404055B0_5;
 struct Object_1404055B0_6;
 struct Object_1404055B0_7;
-struct Object_1404055B0
+struct D2ObjectsTxt
 {
     char _unk0x00[0xFA];
     unsigned char nFA;                  // 0xFA
     char _unk0xFB[0x2C];
-    unsigned char n127;                 // 0x127
+    unsigned char nOperateFlags;        // 0x127
     char _unk0x128[0x3B];
     unsigned char n163;                 // 0x163
 };
@@ -102,7 +102,7 @@ void* sub_00000001404055B0(UNIT* pArg1)
     case 2:
     {
         unsigned short nLocal2 = (unsigned short)UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp", 0x4AA);
-        Object_1404055B0* pLocal3 = (Object_1404055B0*)sub_0000000140A82780(UnitGetGameVersion((UNIT const*)pArg1), nLocal2);
+        D2ObjectsTxt* pLocal3 = (D2ObjectsTxt*)sub_0000000140A82780(UnitGetGameVersion((UNIT const*)pArg1), nLocal2);
         pLocal1 = (void*)"ControllerInteractButton";
         if (pLocal3->n163)
         {
@@ -123,7 +123,7 @@ void* sub_00000001404055B0(UNIT* pArg1)
             }
             else
             {
-                if (pLocal3->n127 & 64)
+                if (pLocal3->nOperateFlags & 64)
                 {
                     pLocal1 = (void*)"ControllerInteractButton";
                 }

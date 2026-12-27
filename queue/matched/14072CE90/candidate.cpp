@@ -6,7 +6,6 @@ struct D2SkillStrc;
 struct D2SkillsTxt;
 struct D2CharStatsTxt;
 struct D2MonStatsTxt;
-struct Object_1409E9480;
 struct UNIT;
 struct D2MonStatsTxt
 {
@@ -59,7 +58,8 @@ void SKILLS_SetFlags(D2SkillStrc*, int);   // 0x00000001409D5F20
 int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
 void sub_00000001409E85E0(D2DynamicPathStrc*, int, void*, int);   // 0x00000001409E85E0
 // iblis: differs the types here are placeholders, and the code is the same
-int sub_00000001409E9480(Object_1409E9480*, int);   // 0x00000001409E9480
+int sub_00000001409E9480(D2DynamicPathStrc*, int);   // 0x00000001409E9480
+// iblis: differs the types here are placeholders, and the code is the same
 void PATH_SetNewDistance(void*, unsigned char);   // 0x00000001409E9710
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
@@ -142,7 +142,7 @@ int sub_000000014072CE90(UNIT* pArg1, int nArg2, int nArg3)
     nLocal12 += sub_000000014072E590(nLocal1, nArg2);
     int nLocal13 = (int)sub_000000014040F460(nLocal9, nLocal12, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsPal.cpp", 465);
     sub_00000001409E85E0((D2DynamicPathStrc*)pLocal4, nLocal13, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsPal.cpp", 466);
-    sub_00000001409E9480((Object_1409E9480*)pLocal4, 7);
+    sub_00000001409E9480((D2DynamicPathStrc*)pLocal4, 7);
     sub_0000000140707D00(pArg1, pLocal4);
     if (pLocal5)
         CUNIT_SetPathTargetToTargetUnit(pArg1, 1);

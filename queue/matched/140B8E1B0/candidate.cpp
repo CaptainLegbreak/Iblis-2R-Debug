@@ -1,11 +1,11 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_140B8E1B0;
+struct D2DrlgLevelStrc;
 struct Object_140B8E1B0_1;
 struct Object_140B8E1B0_2;
 struct Object_140B8E1B0_3;
 struct Object_140B8E1B0_4;
-struct Object_140B8E1B0
+struct D2DrlgLevelStrc
 {
     char _unk0x00[0x48];
     void* p48;                          // 0x48
@@ -42,7 +42,7 @@ void sub_0000000140B8DE00(void*, void**, int, int);   // 0x0000000140B8DE00
 extern unsigned char g_0000000145D01010[];   // 0x0000000145D01010
 
 // 0x0000000140B8E1B0
-void sub_0000000140B8E1B0(Object_140B8E1B0* pArg1)
+void sub_0000000140B8E1B0(D2DrlgLevelStrc* pArg1)
 {
     void* pLocal1 = pArg1->p48;
     Object_140B8E1B0_2* pLocal2 = (Object_140B8E1B0_2*)pLocal1;

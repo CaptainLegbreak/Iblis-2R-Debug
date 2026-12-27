@@ -1,7 +1,7 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_14090E630;
-struct Object_14090E630
+struct ROOM;
+struct ROOM
 {
     char _unk0x00[0x68];
     unsigned char n68;                      // 0x68
@@ -13,7 +13,7 @@ void* sub_0000000140910670(void*);   // 0x0000000140910670
 void _wassert(const wchar_t*, const wchar_t*, unsigned int);   // 0x0000000143A72220
 
 // 0x000000014090E630
-int sub_000000014090E630(Object_14090E630* pArg1)
+int sub_000000014090E630(ROOM* pArg1)
 {
     void* pLocal1 = &pArg1->n68;
     void** pLocal2 = (void**)sub_0000000140910580(pLocal1);

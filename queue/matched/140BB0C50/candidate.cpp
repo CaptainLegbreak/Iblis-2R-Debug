@@ -8,7 +8,6 @@ struct Object_14090CB40;
 struct Object_1419D9380;
 struct ROOM;
 struct UNIT;
-struct Object_140BB0C50_1;
 struct Object_140BB0C50_2;
 struct Object_140BB0C50_3;
 struct Object_140BB0C50_4;
@@ -19,7 +18,7 @@ struct D2GameStrc
     char _unk0x107[0x89];
     unsigned char n190;                 // 0x190
 };
-struct Object_140BB0C50_1
+struct D2DataTablesStrc
 {
     char _unk0x00[0x1478];
     void* p1478;                        // 0x1478
@@ -79,7 +78,7 @@ int sub_0000000140BB0C50(D2GameStrc* pArg1, void* pArg2, Object_140BB0C50_2* pAr
     int nLocal4 = 0;
     int nLocal5 = 0;
     int nLocal6 = 0;
-    Object_140BB0C50_1* pLocal7 = (Object_140BB0C50_1*)DataTablesGetInstance((unsigned char)pArg1->gameVersion);
+    D2DataTablesStrc* pLocal7 = (D2DataTablesStrc*)DataTablesGetInstance((unsigned char)pArg1->gameVersion);
     nLocal4 = sub_00000001419D9380((Object_1419D9380*)pLocal7->p1478, (char*)pArg3, 0);
     if (nLocal4 == -1)
     {

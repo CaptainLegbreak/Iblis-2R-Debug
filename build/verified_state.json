@@ -1,6 +1,6 @@
 {
  "verifier": "claude",
- "time": "2026-12-26 23:37:37",
+ "time": "2026-12-26 23:51:43",
  "files": {
   "tools/array_helper_test.py": "83238ddadfc63c5b67ebe9d3027c4532d24c5fb1bd8df51d0794f08ac5bb0250",
   "tools/batch_test.py": "a55c3370a8659b4a989961c9e796ae35de681d7ab65c7dc42396c02309a9ed28",
@@ -50,7 +50,7 @@
   "Source/Include/D2R/BlzString.h": "62ab07218d9c38abbe446c9b7a2425ab2be1fd4382711fbf46f354ee3db9952b",
   "Source/Include/D2R/BlzVector.h": "f4b15fd1b63d47fe8b3fa72553702278dc38a8a1200db13368da319792ca8af2",
   "Source/Include/D2R/SkillLevel.h": "16cf19ae7726f36a8964a7c39ab461987bb2b21dee289ad365aae8bacf5d8bb4",
-  "Source/Include/D2R/Structs.h": "0a75b468bc69c9abef8c367afa5953505c1ecd19fd641e0eecce215079bebb2c",
+  "Source/Include/D2R/Structs.h": "4db08cf5e22a9bd84c2284745940015d55d098a8de4659127559f513076e1305",
   "Source/Include/FreeType/cmap14.h": "7c2fb806f438d03004b89592097988e21fb5127e70485f43a204c34a4532ac85",
   "Source/Include/FreeType/cmap14decl.h": "1dcd7e52cadb3cf204ae72333b7da8baad2cbaf2e3044be40d9650ffb17189b9",
   "Source/Include/FreeType/cmap14rec.h": "b09b5bf6150bd0e19e4b68f43d932bc99775e88039c5a6497f9033978def75a2",

@@ -1,11 +1,11 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_1409E9480;
+struct D2DynamicPathStrc;
 struct UNIT;
-struct Object_1409E9480
+struct D2DynamicPathStrc
 {
     char _unk0x00[0x40];
-    UNIT* p40;                              // 0x40
+    UNIT* hUnit;                        // 0x40
     int n48;                                // 0x48
     char _unk0x4C[0x4];
     int n50;                                // 0x50
@@ -25,10 +25,10 @@ int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
 // 0x00000001409E9480
-int sub_00000001409E9480(Object_1409E9480* pArg1, int nArg2)
+int sub_00000001409E9480(D2DynamicPathStrc* pArg1, int nArg2)
 {
-    Object_1409E9480* pLocal1 = pArg1;
-    (void)(UnitGetType(pLocal1->p40) || nArg2 != 2 || (_wassert((wchar_t const*)L"!(UnitGetType(ptPath->hUnit) == UNIT_PLAYER && eType == PATH_TYPE_TOWARD)", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Path.cpp", 0xAF4), 0));
+    D2DynamicPathStrc* pLocal1 = pArg1;
+    (void)(UnitGetType(pLocal1->hUnit) || nArg2 != 2 || (_wassert((wchar_t const*)L"!(UnitGetType(ptPath->hUnit) == UNIT_PLAYER && eType == PATH_TYPE_TOWARD)", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Path.cpp", 0xAF4), 0));
     int nLocal2 = g_0000000145CD2B90[nArg2];
     if (nLocal2 & 0x2000 && !(pLocal1->n48 & 0x4000))
         pLocal1->n54 = pLocal1->n50;

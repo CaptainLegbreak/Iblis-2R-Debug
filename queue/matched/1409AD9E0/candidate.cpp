@@ -8,7 +8,7 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2DrlgLevelStrc;
-struct Object_1409AD9E0_2;
+struct D2DrlgStrc;
 struct Object_1409AD9E0_3;
 struct Object_1409AD9E0_4;
 struct Object_1409AD9E0_5;
@@ -23,16 +23,16 @@ struct D2DrlgLevelStrc
     char _unk0xA0[0x118];
     void* pNextLevel;                   // 0x1B8
     char _unk0x1C0[0x8];
-    Object_1409AD9E0_2* ptDrlg;         // 0x1C8
+    D2DrlgStrc* ptDrlg;                 // 0x1C8
 };
 struct Object_1409AD9E0_3
 {
     void* _unk0x00[57];
 };
-struct Object_1409AD9E0_2
+struct D2DrlgStrc
 {
     char _unk0x00[0x130];
-    Object_1409AD9E0_3 a130[1];
+    Object_1409AD9E0_3 at130[1];
 };
 struct Object_1409AD9E0_4
 {
@@ -69,7 +69,7 @@ void sub_00000001409AD9E0(D2DrlgLevelStrc* pArg1, unsigned char nArg2)
     sub_00000001409AD910((D2DrlgLevelStrc*)pArg1);
     if (nArg2 < 4)
     {
-        Object_1409AD9E0_4* pLocal1 = (Object_1409AD9E0_4*)(&pArg1->p98->ptDrlg->a130[nArg2]);
+        Object_1409AD9E0_4* pLocal1 = (Object_1409AD9E0_4*)(&pArg1->p98->ptDrlg->at130[nArg2]);
         pArg1->p40 = pLocal1;
         pArg1->pNextLevel = pLocal1->p1B8;
         pLocal1->p1B8->p40 = pArg1;

@@ -12,7 +12,6 @@ struct D2SkillStrc;
 struct D2SkillsTxt;
 struct D2StatListStrc;
 struct D2UnitStrc;
-struct Object_1409E9450;
 struct D2GameStrc;
 struct ROOM;
 struct UNIT;
@@ -37,7 +36,8 @@ void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 void SKILLS_SetFlags(D2SkillStrc*, int);   // 0x00000001409D5F20
 void PATH_SetFootprintCollisionMask(D2DynamicPathStrc*, int);   // 0x00000001409E92C0
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_00000001409E9450(Object_1409E9450*, int);   // 0x00000001409E9450
+void sub_00000001409E9450(D2DynamicPathStrc*, int);   // 0x00000001409E9450
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E9F90(UNIT*);   // 0x00000001409E9F90
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
@@ -66,7 +66,7 @@ int sub_0000000140E438D0(D2GameStrc* pArg1, UNIT* pArg2, D2SkillStrc* pArg3, int
         COLLISION_ResetMaskWithPattern(pLocal6, nArg5, nArg6, nLocal5, nLocal3);
     }
     PATH_SetFootprintCollisionMask(pLocal1, nLocal3);
-    sub_00000001409E9450((Object_1409E9450*)pLocal1, nLocal4);
+    sub_00000001409E9450((D2DynamicPathStrc*)pLocal1, nLocal4);
     D2SkillsTxt* pLocal7 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg4);
     if (!pLocal7)
         return 1;

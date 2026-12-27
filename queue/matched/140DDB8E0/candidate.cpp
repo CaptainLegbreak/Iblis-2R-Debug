@@ -4,8 +4,6 @@
 struct D2DynamicPathStrc;
 struct D2StatListStrc;
 struct D2UnitStrc;
-struct Object_1409E86E0;
-struct Object_1409E9450;
 struct UNIT;
 struct Object_140AF4810;
 struct Object_140AF4850_1;
@@ -125,13 +123,15 @@ void PATH_SetTargetPos(void*, unsigned int, unsigned int);   // 0x00000001409E8E
 // iblis: differs the types here are placeholders, and the code is the same
 void PATH_SetFootprintCollisionMask(D2DynamicPathStrc*, int);   // 0x00000001409E92C0
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_00000001409E9450(Object_1409E9450*, int);   // 0x00000001409E9450
+void sub_00000001409E9450(D2DynamicPathStrc*, int);   // 0x00000001409E9450
+// iblis: differs the types here are placeholders, and the code is the same
 void UNITS_SetUnitFlag04(UNIT*, int);   // 0x00000001409F4780
 int PATH_CalculatePath(void*, void*, int, int);   // 0x00000001409E7B60
 void sub_0000000140AF0BC0(UNIT*, UNIT*);   // 0x0000000140AF0BC0
 void sub_00000001409E8740(D2DynamicPathStrc*, int);   // 0x00000001409E8740
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_00000001409E86E0(Object_1409E86E0*, int);   // 0x00000001409E86E0
+void sub_00000001409E86E0(D2DynamicPathStrc*, int);   // 0x00000001409E86E0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409A27E0(UNIT*, int, int);   // 0x00000001409A27E0
 void sub_0000000140910DA0(void*, int, void*, void*);   // 0x0000000140910DA0
 void sub_0000000140AF6210(void*, Object_140AF6210*);   // 0x0000000140AF6210
@@ -303,7 +303,7 @@ UNIT* MISSILES_CreateMissileFromParams(D2GameStrc* ptGame, MissileParams* ptCrea
         PATH_SetFootprintCollisionMask(hPath, 64);
     else
         PATH_SetFootprintCollisionMask(hPath, 0);
-    sub_00000001409E9450((Object_1409E9450*)hPath, gtMissileCollision[ptStats->nCollideType].nMask);
+    sub_00000001409E9450((D2DynamicPathStrc*)hPath, gtMissileCollision[ptStats->nCollideType].nMask);
     if (ptStats->an24[0] & gdwBitMasks[4])
         UNITS_SetUnitFlag04(hMissile, 1);
     if (nVelocity)
@@ -314,7 +314,7 @@ UNIT* MISSILES_CreateMissileFromParams(D2GameStrc* ptGame, MissileParams* ptCrea
     }
     sub_0000000140AF0BC0(hMissile, ptCreate->hSource);
     sub_00000001409E8740((D2DynamicPathStrc*)hPath, ptStats->wAcceleration);
-    sub_00000001409E86E0((Object_1409E86E0*)hPath, ptStats->nMaxVelocity << 8);
+    sub_00000001409E86E0((D2DynamicPathStrc*)hPath, ptStats->nMaxVelocity << 8);
     if (ptCreate->nFlags & 0x400)
     {
         unsigned int nDistance = sub_00000001409A27E0(hMissile, nTargetX, nTargetY);

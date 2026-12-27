@@ -25,7 +25,7 @@ struct Object_140B3DE80;
 struct Object_140B3DE80_1;
 struct Object_140B3DE80_3;
 struct Object_140B3DE80_4;
-struct Object_140B3DE80_5;
+struct D2PresetFileStrc;
 struct D2DrlgLevelStrc;
 struct Object_140B3DE80
 {
@@ -48,7 +48,7 @@ struct D2PresetRegionStrc
     int n00;                            // 0x00
     int n04;                            // 0x04
     Object_140B3DE80_3* p08;            // 0x08
-    Object_140B3DE80_5* ptFile;         // 0x10
+    D2PresetFileStrc* ptFile;           // 0x10
     char _unk0x18[0x8];
     int n20;                            // 0x20
     int n24;                            // 0x24
@@ -64,7 +64,7 @@ struct Object_140B3DE80_3
     char _unk0x00[0x40];
     Object_140B3DE80_4 a40[1];
 };
-struct Object_140B3DE80_5
+struct D2PresetFileStrc
 {
     char _unk0x00[0x14];
     int n14;                            // 0x14
