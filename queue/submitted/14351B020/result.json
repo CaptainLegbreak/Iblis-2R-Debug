@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014351B020",
+ "target": "sub_000000014351B020",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014351B020"
+ ],
+ "imports": {},
+ "source_sha256": "9f9de93142d44401b59ec433541dc3b0cde12f42d0006739d2f9d614de602797",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:13:51",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

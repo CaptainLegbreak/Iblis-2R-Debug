@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143514E30",
+ "target": "DecodeOne",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143514E30"
+ ],
+ "imports": {},
+ "source_sha256": "d2fad3e500843677b3db3909a2db9b7d492ee750ccc1b52e2295ebb8d0fb0b5a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:13:48",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

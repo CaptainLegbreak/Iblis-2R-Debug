@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143541EC0",
+ "target": "IntSettings",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143541EC0",
+  "0x0000000143543C00"
+ ],
+ "imports": {},
+ "source_sha256": "54d4fef6946d2a8e5b39f67b2c820f26e843157d57d79f71eb5f7f60e0769b81",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:14:03",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}
