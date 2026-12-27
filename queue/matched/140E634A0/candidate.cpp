@@ -4,14 +4,13 @@
 enum class Byte : unsigned char {};
 struct D2DynamicPathStrc;
 struct D2SkillsTxt;
-struct Object_1401B5340;
-struct Object_140E634A0;
-struct Record_1400C5F30;
 struct UNIT;
-struct Object_140E634A0
+struct D2GameStrc;
+struct Record_1400C5F30;
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct D2SkillsTxt
 {
@@ -29,12 +28,14 @@ struct Record_1400C5F30
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_000000014040F460(int, int, int, void*, int);   // 0x000000014040F460
-void sub_00000001409E9710(void*, unsigned char);   // 0x00000001409E9710
+// iblis: differs the types here are placeholders, and the code is the same
+void PATH_SetNewDistance(void*, unsigned char);   // 0x00000001409E9710
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void sub_00000001409F9A70(UNIT*, int);   // 0x00000001409F9A70
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140AF0330(UNIT*, int);   // 0x0000000140AF0330
 int sub_0000000140AF0490(UNIT*);   // 0x0000000140AF0490
 void sub_0000000140AF0560(UNIT*, int);   // 0x0000000140AF0560
@@ -42,7 +43,7 @@ void sub_0000000140AF1490(UNIT*, int);   // 0x0000000140AF1490
 int sub_0000000140AF15F0(UNIT*);   // 0x0000000140AF15F0
 
 // 0x0000000140E634A0
-int sub_0000000140E634A0(Object_140E634A0* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4, int nArg5)
+int sub_0000000140E634A0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4, int nArg5)
 {
     D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg2), nArg4);
     if (!pLocal1)
@@ -52,14 +53,14 @@ int sub_0000000140E634A0(Object_140E634A0* pArg1, UNIT* pArg2, UNIT* pArg3, int 
     Record_1400C5F30* pLocal4 = sub_00000001403A81B0(nLocal3, nLocal2);
     if (!pLocal4)
         return 0;
-    int nRange = sub_0000000140AE7590(pArg1->n106, (Object_1401B5340*)pArg2, pLocal1->an190[0], nArg4, nArg5);
+    int nRange = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal1->an190[0], nArg4, nArg5);
     if (nRange <= 0)
         nRange = pLocal4->an5C[1] + nArg5 - 1;
 #line 1115 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
     D2_ASSERT(nRange > 0 && nRange < 0xff);
     nRange = (nRange > 1 ? nRange : 1) < 255 ? nRange > 1 ? nRange : 1 : 255;
-    sub_00000001409E9710(sub_00000001409F41F0(pArg3), (unsigned char)nRange);
-    if (Byte(pArg1->n106) == Byte(3))
+    PATH_SetNewDistance(sub_00000001409F41F0(pArg3), (unsigned char)nRange);
+    if (Byte(pArg1->gameVersion) == Byte(3))
     {
         int nLocal5 = sub_0000000140AF0490(pArg3);
         int nLocal6 = sub_0000000140AF15F0(pArg3);

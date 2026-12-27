@@ -2,12 +2,10 @@
 
 struct D2CoordStrc;
 struct D2GameStrc;
-struct Object_1409F7650;
+struct UNIT;
 struct Object_1409F7650_1;
 struct ROOM;
-struct UNIT;
 struct Object_140C107F0;
-struct Object_140C107F0_1;
 struct Object_140C107F0
 {
     int n00;                            // 0x00
@@ -35,30 +33,32 @@ struct Object_140C107F0
     int nE0;                            // 0xE0
     char _unk0xE4[0xC];
 };
-struct Object_140C107F0_1
+struct D2GameStrc
 {
     char _unk0x00[0x128];
-    unsigned short n128;                // 0x128
+    unsigned short wVersion;            // 0x128
 };
 
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
-void UNITS_GetCoords(Object_1409F7650*, Object_1409F7650_1*);   // 0x00000001409F7650
+void UNITS_GetCoords(UNIT*, Object_1409F7650_1*);   // 0x00000001409F7650
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 UNIT* sub_0000000140C05420(D2GameStrc*, ROOM*, D2CoordStrc*, D2CoordStrc*, unsigned char);   // 0x0000000140C05420
 void* GAME_CreateItemEx(void*, void*, int);   // 0x0000000140C05F20
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140C09330(UNIT*, int);   // 0x0000000140C09330
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x0000000140C107F0
-int sub_0000000140C107F0(Object_140C107F0_1* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6)
+int sub_0000000140C107F0(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6)
 {
     if (nArg3 < 0)
     {
         return 0;
     }
     Object_140C107F0 tLocal1;
-    UNITS_GetCoords((Object_1409F7650*)pArg2, (Object_1409F7650_1*)(&tLocal1.n10));
+    UNITS_GetCoords((UNIT*)pArg2, (Object_1409F7650_1*)(&tLocal1.n10));
     tLocal1.p08 = sub_0000000140C05420((D2GameStrc*)pArg1, UnitGetRoom((UNIT*)pArg2), (D2CoordStrc*)(&tLocal1.n10), (D2CoordStrc*)(&tLocal1), 1);
     if (!tLocal1.p08)
     {
@@ -68,7 +68,7 @@ int sub_0000000140C107F0(Object_140C107F0_1* pArg1, void* pArg2, int nArg3, int 
     tLocal1.p20 = pArg2;
     tLocal1.p28 = 0;
     tLocal1.p30 = pArg1;
-    tLocal1.n5A = pArg1->n128;
+    tLocal1.n5A = pArg1->wVersion;
     tLocal1.n40 = nArg3;
     tLocal1.n44 = 3;
     tLocal1.n48 = tLocal1.n00;

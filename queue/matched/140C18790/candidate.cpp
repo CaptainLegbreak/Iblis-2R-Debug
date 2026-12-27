@@ -2,8 +2,8 @@
 #include "D2Assert.h"
 
 struct Object_140914810;
-struct Object_140914850;
-struct Object_140BC9360_1;
+struct D2StatListStrc;
+struct D2GameStrc;
 struct Object_140C9ED20;
 struct ROOM;
 struct UNIT;
@@ -61,15 +61,17 @@ GameCreateInfo sub_0000000140C99B60(D2GameStrc* ptGame, UNIT* hUnit);   // 0x000
 // iblis: differs the assert names this record gameCreateInfo; its type is written out in this unit
 int sub_0000000140C09330(UNIT*, int);   // 0x0000000140C09330
 unsigned char sub_0000000140ADC090(UNIT*);   // 0x0000000140ADC090
-unsigned short sub_0000000140C179E0(D2GameStrc* ptGame, UNIT* hUnit, int nDifficulty, unsigned char bChampion);   // 0x0000000140C179E0
+unsigned short MonsterGetTreasureClassIndex(D2GameStrc* ptGame, UNIT* hUnit, int nDifficulty, unsigned char bChampion);   // 0x0000000140C179E0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void* AIGENERAL_GetMinionOwner(void*);   // 0x0000000140CC44A0
 int sub_00000001409D2CA0(void*);   // 0x00000001409D2CA0
 void* sub_0000000140912C50(void*, int);   // 0x0000000140912C50
 int sub_0000000140914810(Object_140914810*);   // 0x0000000140914810
-int sub_0000000140914850(Object_140914850*);   // 0x0000000140914850
+int sub_0000000140914850(D2StatListStrc*);   // 0x0000000140914850
+// iblis: differs the types here are placeholders, and the code is the same
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
-void* sub_0000000140BC9360(Object_140BC9360_1*, void*);   // 0x0000000140BC9360
+void* sub_0000000140BC9360(D2GameStrc*, void*);   // 0x0000000140BC9360
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409A5180(void**, int, int);   // 0x00000001409A5180
 void* sub_0000000140C0C4D0(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, unsigned short wTreasure, int nArg5, int nItemLevel, int nArg7, void* pArg8, void* pArg9, int nArg10);   // 0x0000000140C0C4D0
 // iblis: differs the records it takes are written out in this unit
@@ -91,7 +93,7 @@ void* MONSTERMODE_DropTreasure(D2GameStrc* ptGame, UNIT* hUnit, int nArg3, D2Mod
     int nDifficulty = sub_0000000140C99B60(ptGame, hUnit).bDifficultyLevel;
     int nItemLevel = sub_0000000140C09330(hUnit, nLevelId);
     unsigned char bChampion = sub_0000000140ADC090(hUnit);
-    unsigned short wTreasure = sub_0000000140C179E0(ptGame, hUnit, nDifficulty, bChampion);
+    unsigned short wTreasure = MonsterGetTreasureClassIndex(ptGame, hUnit, nDifficulty, bChampion);
     if (ptMonsterStats->nTreasureQuest > 0 && ptMonsterStats->atTreasure[nDifficulty].awTreasure[3] > 0)
     {
         UNIT* hKiller = nullptr;
@@ -106,7 +108,7 @@ void* MONSTERMODE_DropTreasure(D2GameStrc* ptGame, UNIT* hUnit, int nArg3, D2Mod
             if (hStatList)
             {
                 int nOwnerType = sub_0000000140914810((Object_140914810*)hStatList);
-                int nOwnerId = sub_0000000140914850((Object_140914850*)hStatList);
+                int nOwnerId = sub_0000000140914850((D2StatListStrc*)hStatList);
                 hOwner = (UNIT*)SUNIT_GetServerUnit((Object_140C9ED20*)ptGame, nOwnerType, nOwnerId);
             }
             if (hOwner)
@@ -114,7 +116,7 @@ void* MONSTERMODE_DropTreasure(D2GameStrc* ptGame, UNIT* hUnit, int nArg3, D2Mod
         }
         void* ptQuests = nullptr;
         if (hKiller && UnitGetType(hKiller) == 0)
-            ptQuests = sub_0000000140BC9360((Object_140BC9360_1*)ptGame, hKiller);
+            ptQuests = sub_0000000140BC9360((D2GameStrc*)ptGame, hKiller);
         if (ptQuests && sub_00000001409A5180((void**)ptQuests, ptMonsterStats->nTreasureQuest, 15) != 1 && sub_00000001409A5180((void**)ptQuests, ptMonsterStats->nTreasureQuest, 1) != 1 && sub_00000001409A5180((void**)ptQuests, ptMonsterStats->nTreasureQuest, 0) != 1 && sub_00000001409A5180((void**)ptQuests, ptMonsterStats->nTreasureQuest, ptMonsterStats->nTreasureQuestStep) != 1)
             wTreasure = ptMonsterStats->atTreasure[nDifficulty].awTreasure[3];
     }

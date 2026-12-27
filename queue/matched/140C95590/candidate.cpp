@@ -2,7 +2,7 @@
 #include <cstring>
 #include "D2Assert.h"
 
-struct Object_140C95590;
+struct D2EventTimerQueueStrc;
 struct Object_140C95590_1;
 struct Object_140C95590_2;
 struct Object_140C95590_2
@@ -16,7 +16,7 @@ struct Object_140C95590_1
     Object_140C95590_2* pBB80;              // 0xBB80
     Object_140C95590_1* pBB88;              // 0xBB88
 };
-struct Object_140C95590
+struct D2EventTimerQueueStrc
 {
     char _unk0x00[0x1438];
     Object_140C95590_1* p1438;              // 0x1438
@@ -25,7 +25,7 @@ struct Object_140C95590
 void* sub_0000000140C95480(void*);   // 0x0000000140C95480
 
 // 0x0000000140C95590
-void* sub_0000000140C95590(void* pArg1, Object_140C95590* ptGameEventList)
+void* sub_0000000140C95590(void* pArg1, D2EventTimerQueueStrc* ptGameEventList)
 {
 #line 203 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
     D2_ASSERT(ptGameEventList);

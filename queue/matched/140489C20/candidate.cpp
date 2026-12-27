@@ -4,7 +4,6 @@ struct D2CoordStrc
     int nX;
     int nY;
 };
-struct Object_1409FF8A0;
 
 unsigned int UnitGetMode(const UNIT* hUnit);   // 0x00000001409F3EF0
 int UnitGetControlIndex();   // 0x0000000140367E00

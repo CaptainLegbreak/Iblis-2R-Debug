@@ -12,18 +12,18 @@ struct Object_1409F4B40;
 struct Object_140A74310;
 struct UNIT;
 struct Object_140E88D50;
-struct Object_140E88D50_1;
+struct D2GameStrc;
 struct Object_140E88D50_2;
 struct Object_140E88D50
 {
-    Object_140E88D50_1* p00;            // 0x00
+    D2GameStrc* p00;                    // 0x00
     char _unk0x08[0x8];
     void* p10;                          // 0x10
 };
-struct Object_140E88D50_1
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140E88D50_2
 {
@@ -39,6 +39,7 @@ D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int sub_0000000140A3ED60(void*, int);   // 0x0000000140A3ED60
 void* sub_0000000140A6F7B0(Object_140A74310*, int, UNIT*);   // 0x0000000140A6F7B0
 int OBJMODE_DropShrineGem(void*, void*, int, void*);   // 0x0000000140E88A40
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E88D50
 void D2GAME_SHRINES_Gem(unsigned char nArg1, Object_140E88D50* pArg2, void* pArg3)
@@ -49,11 +50,11 @@ void D2GAME_SHRINES_Gem(unsigned char nArg1, Object_140E88D50* pArg2, void* pArg
     while (pLocal2 && !nLocal3)
     {
         int nLocal4 = UnitGetClassEx((UNIT*)pLocal2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0x6D6);
-        unsigned char nLocal5 = pArg2->p00->n106;
+        unsigned char nLocal5 = pArg2->p00->gameVersion;
         Object_140E88D50_2* pLocal6 = (Object_140E88D50_2*)DataTables_GetItemsTxt(nLocal5, nLocal4);
         if (pLocal6->nC4 != 0x206E6F6E)
         {
-            int nLocal7 = sub_000000014095E120(pArg2->p00->n106, pLocal6->nC4);
+            int nLocal7 = sub_000000014095E120(pArg2->p00->gameVersion, pLocal6->nC4);
 #line 1754 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
             D2_ASSERT_TEXT(nLocal7 != -1, "nBetterGemIndex != -1");
             if (OBJMODE_DropShrineGem(pArg2->p00, pArg2->p10, nLocal7, pLocal2))
@@ -102,7 +103,7 @@ void D2GAME_SHRINES_Gem(unsigned char nArg1, Object_140E88D50* pArg2, void* pArg
             nLocal10 = 0x20766367;
         }
         }
-        int nLocal11 = sub_000000014095E120(pArg2->p00->n106, nLocal10);
+        int nLocal11 = sub_000000014095E120(pArg2->p00->gameVersion, nLocal10);
 #line 1796 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
         D2_ASSERT_TEXT(nLocal11 != -1, "nNewGemIndex != -1");
         OBJMODE_DropShrineGem(pArg2->p00, pArg2->p10, nLocal11, 0);

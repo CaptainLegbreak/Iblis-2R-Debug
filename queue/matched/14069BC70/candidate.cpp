@@ -8,7 +8,7 @@ struct Object_14069E570_1;
 struct Object_14069E5A0;
 struct Object_140894060;
 struct Object_1409F4B40;
-struct Object_140A6D450;
+struct D2InventoryStrc;
 struct Object_1415B16D0;
 struct Object_1415B7810;
 struct Object_1415D8460_1;
@@ -91,6 +91,7 @@ bool sub_000000014054FCF0(UNIT*);   // 0x000000014054FCF0
 void* sub_00000001406994F0(void*, void*);   // 0x00000001406994F0
 int sub_000000014069AFD0(void*, int, int*, void*, void*);   // 0x000000014069AFD0
 bool sub_000000014069B610(void*);   // 0x000000014069B610
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014069D6A0(void*, int);   // 0x000000014069D6A0
 void* sub_000000014069D6E0(void*, void*);   // 0x000000014069D6E0
 void* sub_000000014069E520(Object_14069E520*);   // 0x000000014069E520
@@ -98,7 +99,8 @@ void sub_000000014069E570(Object_14069E570*, Object_14069E570_1*);   // 0x000000
 void sub_000000014069E5A0(Object_14069E5A0*, float);   // 0x000000014069E5A0
 void sub_0000000140894060(Object_140894060*, int);   // 0x0000000140894060
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001415B16D0(Object_1415B16D0*, void*);   // 0x00000001415B16D0
 void sub_00000001415B7810(Object_1415B7810*, void*);   // 0x00000001415B7810
 void sub_00000001415D8460(Object_1415D8460_1*, void*);   // 0x00000001415D8460
@@ -125,7 +127,7 @@ bool sub_000000014069BC70(Object_14069BC70* pArg1)
             pArg1->n1D4 = sub_0000000143701630();
         }
         unsigned char nLocal5 = 1;
-        void* pLocal6 = INVENTORYGetHandItem((Object_140A6D450*)UNITS_GetInventory((Object_1409F4B40*)sub_000000014039CEC0(sub_0000000140367E00()), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HireablesPanel.cpp", 468));
+        void* pLocal6 = INVENTORYGetHandItem((D2InventoryStrc*)UNITS_GetInventory((Object_1409F4B40*)sub_000000014039CEC0(sub_0000000140367E00()), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HireablesPanel.cpp", 468));
         if ((pLocal6 && (sub_000000014054FCF0((UNIT*)pLocal6) || sub_000000014054F1D0(pLocal6, 1))) || sub_0000000143701630() - pArg1->n1D4 >= pArg1->n1A0)
         {
             nLocal4 = 1;

@@ -10,7 +10,6 @@
 struct D2DynamicPathStrc;
 struct D2SkillListStrc;
 struct D2SkillStrc;
-struct Object_1409E85E0;
 struct Object_1409E96E0;
 struct Object_1409F4B40;
 struct Object_1409FA190;
@@ -40,7 +39,7 @@ struct UNIT
     char _unk0x10[0x44];
     int dwSeqSpeed;                         // 0x54
     char _unk0x58[0x10];
-    short n68;                              // 0x68
+    short wAnimSpeed;                   // 0x68
 };
 
 void sub_00000001403A8B00(void*, void*);   // 0x00000001403A8B00
@@ -48,7 +47,8 @@ void* sub_00000001403A91E0(void*);   // 0x00000001403A91E0
 void* sub_0000000140502C70(int*, int*, int*);   // 0x0000000140502C70
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void sub_0000000140912FC0(UNIT*, UNIT*, int);   // 0x0000000140912FC0
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D3170(UNIT*, int);   // 0x00000001409D3170
 int StatsUnitIsDisguised(void*);   // 0x00000001409D3290
 D2SkillStrc* SKILLS_GetUsedSkillFromSkillList(D2SkillListStrc*);   // 0x00000001409D4A20
@@ -56,7 +56,8 @@ void* SKILLS_GetSkillsTxtRecordFromSkill(void*);   // 0x00000001409D5A20
 void D2COMMON_11013_ConvertMode(void*, void*, void*, void*, void*, int);   // 0x00000001409D7940
 // iblis: differs the function keeps 4 parameters
 bool sub_00000001409DCC30(void*);   // 0x00000001409DCC30
-void PATH_SetVelocity(Object_1409E85E0*, int, void*, int);   // 0x00000001409E85E0
+void PATH_SetVelocity(D2DynamicPathStrc*, int, void*, int);   // 0x00000001409E85E0
+// iblis: differs the types here are placeholders, and the code is the same
 int PATH_GetType(Object_1409E96E0*);   // 0x00000001409E96E0
 float sub_00000001409EAE70(void*);   // 0x00000001409EAE70
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
@@ -72,6 +73,7 @@ int UNITS_IsAnimModeKnockBack(void*, int, int);   // 0x00000001409F9C50
 int UNITS_CanAnimModeUseVelocityModifier(void*, int, int, int);   // 0x00000001409F9CB0
 int UNITS_CanAnimModeUseAttackRate(UNIT*, int, int, int);   // 0x00000001409F9E00
 int UNITS_AnimModeAllowsAnimSpeed(void*, int, int, int);   // 0x00000001409F9F50
+// iblis: differs the types here are placeholders, and the code is the same
 int UNITS_IsAnimModeGetHit(void*, int, int);   // 0x00000001409F9FC0
 int UNITS_IsAnimModeBlock(void*, int, int);   // 0x00000001409FA020
 int UNITS_IsSeqAnimSpeedModulatedByFCR(UNIT*, int, int);   // 0x00000001409FA080
@@ -130,20 +132,20 @@ void UnitUpdateAnimRateAndVel(UNIT* pArg1, void* pArg2, int nArg3)
         int nLocal9 = nLocal8 * nLocal6 / 100;
 #line 3819 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
         D2_ASSERT_TEXT(nLocal9 >= 0 && nLocal9 <= 0x7FFF, "nAnimRate >= 0 && nAnimRate <= 32767");
-        pLocal2->n68 = (short)((nLocal9 > 0 ? nLocal9 : 0) < 0x7FFF ? nLocal9 > 0 ? nLocal9 : 0 : 0x7FFF);
-        pLocal2->dwSeqSpeed = pLocal2->n68;
+        pLocal2->wAnimSpeed = (short)((nLocal9 > 0 ? nLocal9 : 0) < 0x7FFF ? nLocal9 > 0 ? nLocal9 : 0 : 0x7FFF);
+        pLocal2->dwSeqSpeed = pLocal2->wAnimSpeed;
     }
     else if (UNITS_IsAnimModeBlock(pArg1, nLocal1, nLocal4))
     {
         int nLocal10 = UNITS_GetAnimStatBasePercentage(pArg1, 3);
         int nLocal11 = 50;
-        if (StatsGetState(pArg1, 101))
+        if (StatsGetState_1409D1C80(pArg1, 101))
             nLocal11 += nLocal11;
         nLocal11 += nLocal10;
         int nLocal12 = nLocal11 * nLocal6 / 100 < 1 ? 1 : nLocal11 * nLocal6 / 100;
 #line 3833 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
         D2_ASSERT_TEXT(nLocal12 >= 0 && nLocal12 <= 0x7FFF, "nAnimRate >= 0 && nAnimRate <= 32767");
-        pLocal2->n68 = (short)((nLocal12 > 0 ? nLocal12 : 0) < 0x7FFF ? nLocal12 > 0 ? nLocal12 : 0 : 0x7FFF);
+        pLocal2->wAnimSpeed = (short)((nLocal12 > 0 ? nLocal12 : 0) < 0x7FFF ? nLocal12 > 0 ? nLocal12 : 0 : 0x7FFF);
     }
     else if (UNITS_IsAnimModeGetHit(pArg1, nLocal1, nLocal4))
     {
@@ -154,16 +156,16 @@ void UnitUpdateAnimRateAndVel(UNIT* pArg1, void* pArg2, int nArg3)
         int nLocal15 = nLocal14 * nLocal6 / 100;
 #line 3847 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
         D2_ASSERT_TEXT(nLocal15 >= 0 && nLocal15 <= 0x7FFF, "nAnimRate >= 0 && nAnimRate <= 32767");
-        pLocal2->n68 = (short)((nLocal15 > 0 ? nLocal15 : 0) < 0x7FFF ? nLocal15 > 0 ? nLocal15 : 0 : 0x7FFF);
+        pLocal2->wAnimSpeed = (short)((nLocal15 > 0 ? nLocal15 : 0) < 0x7FFF ? nLocal15 > 0 ? nLocal15 : 0 : 0x7FFF);
     }
     else if (UNITS_IsAnimModeKnockBack(pArg1, nLocal1, nLocal4))
     {
         int nLocal16 = UNITS_GetBaseAnimSpeed(pArg1, nLocal1, nLocal3, nLocal4);
 #line 3853 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
         D2_ASSERT_TEXT(nLocal16 >= 0 && nLocal16 <= 0x7FFF, "nAnimRate >= 0 && nAnimRate <= 32767");
-        pLocal2->n68 = (short)((nLocal16 > 0 ? nLocal16 : 0) < 0x7FFF ? nLocal16 > 0 ? nLocal16 : 0 : 0x7FFF);
+        pLocal2->wAnimSpeed = (short)((nLocal16 > 0 ? nLocal16 : 0) < 0x7FFF ? nLocal16 > 0 ? nLocal16 : 0 : 0x7FFF);
         int nLocal17 = 0x1000;
-        PATH_SetVelocity((Object_1409E85E0*)UnitGetPath(pArg1), nLocal17, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp", 0xF11);
+        PATH_SetVelocity((D2DynamicPathStrc*)UnitGetPath(pArg1), nLocal17, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp", 0xF11);
     }
     else if (UNITS_CanAnimModeUseVelocityModifier(pArg1, nLocal1, nLocal3, nLocal4))
     {
@@ -191,10 +193,10 @@ void UnitUpdateAnimRateAndVel(UNIT* pArg1, void* pArg2, int nArg3)
 #line 3892 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
             D2_ASSERT_TEXT(nLocal23 >= 0 && nLocal23 <= 0x7FFF, "nAnimRate >= 0 && nAnimRate <= 32767");
         }
-        pLocal2->n68 = (short)((nLocal23 > 0 ? nLocal23 : 0) < 0x7FFF ? nLocal23 > 0 ? nLocal23 : 0 : 0x7FFF);
+        pLocal2->wAnimSpeed = (short)((nLocal23 > 0 ? nLocal23 : 0) < 0x7FFF ? nLocal23 > 0 ? nLocal23 : 0 : 0x7FFF);
         int nLocal24 = sub_0000000140A005F0(pArg1, nLocal1, nLocal3);
         int nLocal25 = nLocal20 * nLocal24 / 100;
-        PATH_SetVelocity((Object_1409E85E0*)UnitGetPath(pArg1), nLocal25, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp", 0xF39);
+        PATH_SetVelocity((D2DynamicPathStrc*)UnitGetPath(pArg1), nLocal25, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp", 0xF39);
     }
     else if (UNITS_CanAnimModeUseAttackRate(pArg1, nLocal1, nLocal3, nLocal4))
     {
@@ -270,15 +272,15 @@ void UnitUpdateAnimRateAndVel(UNIT* pArg1, void* pArg2, int nArg3)
         }
 #line 4000 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
         D2_ASSERT_TEXT(nLocal45 >= 0 && nLocal45 <= 0x7FFF, "nAnimRate >= 0 && nAnimRate <= 32767");
-        pLocal2->n68 = (short)((nLocal45 > 0 ? nLocal45 : 0) < 0x7FFF ? nLocal45 > 0 ? nLocal45 : 0 : 0x7FFF);
-        pLocal2->dwSeqSpeed = pLocal2->n68;
+        pLocal2->wAnimSpeed = (short)((nLocal45 > 0 ? nLocal45 : 0) < 0x7FFF ? nLocal45 > 0 ? nLocal45 : 0 : 0x7FFF);
+        pLocal2->dwSeqSpeed = pLocal2->wAnimSpeed;
     }
     else if (UNITS_AnimModeAllowsAnimSpeed(pArg1, nLocal1, nLocal3, nLocal4))
     {
         unsigned int nLocal60 = nLocal6;
 #line 4007 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
         D2_ASSERT_TEXT((int)nLocal60 >= 0 && (int)nLocal60 <= 0x7FFF, "nAnimRate >= 0 && nAnimRate <= 32767");
-        pLocal2->n68 = (short)((int)((int)nLocal60 > 0 ? nLocal60 : 0) < 0x7FFF ? (int)nLocal60 > 0 ? nLocal60 : 0 : 0x7FFF);
+        pLocal2->wAnimSpeed = (short)((int)((int)nLocal60 > 0 ? nLocal60 : 0) < 0x7FFF ? (int)nLocal60 > 0 ? nLocal60 : 0 : 0x7FFF);
     }
     else
     {
@@ -290,7 +292,7 @@ void UnitUpdateAnimRateAndVel(UNIT* pArg1, void* pArg2, int nArg3)
         int nLocal62 = nLocal61 * nLocal6 / 100;
 #line 4018 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
         D2_ASSERT_TEXT(nLocal62 >= 0 && nLocal62 <= 0x7FFF, "nAnimRate >= 0 && nAnimRate <= 32767");
-        pLocal2->n68 = (short)((nLocal62 > 0 ? nLocal62 : 0) < 0x7FFF ? nLocal62 > 0 ? nLocal62 : 0 : 0x7FFF);
+        pLocal2->wAnimSpeed = (short)((nLocal62 > 0 ? nLocal62 : 0) < 0x7FFF ? nLocal62 > 0 ? nLocal62 : 0 : 0x7FFF);
     }
     void* pLocal63 = sub_00000001403A91E0(sub_0000000140A2E750());
     UNIT* pLocal64 = pArg1;

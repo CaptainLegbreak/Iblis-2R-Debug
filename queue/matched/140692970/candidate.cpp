@@ -3,14 +3,13 @@
 #include <initializer_list>
 
 struct D2SeedStrc;
-struct Element_140ABCA00;
+struct D2SuperUniquesTxt;
 struct Object_140695870;
 struct UNIT;
 struct Object_140692970;
 struct Object_140692970_1;
-struct Object_140692970_2;
 struct Object_140692970_3;
-struct Object_140692970_4;
+struct D2MonStatsTxt;
 struct Object_140692970_5;
 struct Object_140692970_6;
 struct Object_140692970_7;
@@ -54,12 +53,12 @@ struct Object_140692970
 struct Object_140692970_1
 {
     void* _unk0x00[1];
-    Object_140692970_2* p08;            // 0x08
+    D2SuperUniquesTxt* p08;             // 0x08
 };
-struct Object_140692970_2
+struct D2SuperUniquesTxt
 {
     char _unk0x00[0x2];
-    unsigned short n02;                 // 0x02
+    unsigned short nNameStr;            // 0x02
 };
 struct Object_140692970_3
 {
@@ -67,7 +66,7 @@ struct Object_140692970_3
     unsigned short n04;                 // 0x04
     char _unk0x06[0x2];
 };
-struct Object_140692970_4
+struct D2MonStatsTxt
 {
     char _unk0x00[0x36];
     unsigned short n36;                 // 0x36
@@ -106,7 +105,8 @@ int MonsterGetBossHcIdx(UNIT*);   // 0x0000000140A80850
 unsigned short sub_0000000140A8EC30(unsigned char, void*);   // 0x0000000140A8EC30
 unsigned short sub_0000000140A8EC60(unsigned char, void*);   // 0x0000000140A8EC60
 unsigned short sub_0000000140A8EC90(unsigned char, void*);   // 0x0000000140A8EC90
-Element_140ABCA00* DATATBLS_GetSuperUniquesTxtRecord(unsigned char, int);   // 0x0000000140A8ECC0
+D2SuperUniquesTxt* DATATBLS_GetSuperUniquesTxtRecord(unsigned char, int);   // 0x0000000140A8ECC0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140ADD870(UNIT*, unsigned short);   // 0x0000000140ADD870
 void sub_0000000140ADD940(UNIT*, unsigned short, unsigned short, unsigned short, unsigned short);   // 0x0000000140ADD940
 
@@ -127,16 +127,16 @@ void MONUNIQUE_SetMonsterHoverName(void* pArg1, int nArg2, int nArg3)
     unsigned char nValue00 = UnitGetGameVersion((UNIT const*)pArg1);
     if (MonsterUniqueTestFlag((UNIT*)pArg1, 2))
     {
-        Object_140692970_2* pRecord = (Object_140692970_2*)DATATBLS_GetSuperUniquesTxtRecord(nValue00, (short)MonsterGetBossHcIdx((UNIT*)pArg1));
+        D2SuperUniquesTxt* pRecord = (D2SuperUniquesTxt*)DATATBLS_GetSuperUniquesTxtRecord(nValue00, (short)MonsterGetBossHcIdx((UNIT*)pArg1));
         if (pRecord)
         {
-            if (!pRecord->n02)
+            if (!pRecord->nNameStr)
             {
                 sub_0000000140ADD870((UNIT*)pArg1, 0x1506);
             }
             else
             {
-                sub_0000000140ADD870((UNIT*)pArg1, pRecord->n02);
+                sub_0000000140ADD870((UNIT*)pArg1, pRecord->nNameStr);
             }
         }
         return;
@@ -152,7 +152,7 @@ void MONUNIQUE_SetMonsterHoverName(void* pArg1, int nArg2, int nArg3)
                 break;
             }
         }
-        Object_140692970_4* pLocal5 = (Object_140692970_4*)sub_00000001403A85A0(nValue00, nValue04);
+        D2MonStatsTxt* pLocal5 = (D2MonStatsTxt*)sub_00000001403A85A0(nValue00, nValue04);
         sub_0000000140ADD940((UNIT*)pArg1, 0x2B40, ((Object_140692970_3*)g_0000000145C6D318)[nValue10].n04, pLocal5->n36, 0);
         return;
     }

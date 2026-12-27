@@ -9,7 +9,6 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2GameStrc;
-struct Object_140BE7DA0;
 struct Object_140C9ED20;
 struct Object_140CD1340;
 struct Object_140CD1340_1;
@@ -80,7 +79,9 @@ int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 int sub_00000001409FF940(UNIT*, UNIT*);   // 0x00000001409FF940
 void* sub_0000000140A82780(unsigned char, int);   // 0x0000000140A82780
-int sub_0000000140BE7DA0(Object_140BE7DA0*, UNIT*, int, void*, int);   // 0x0000000140BE7DA0
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140BE7DA0(D2GameStrc*, UNIT*, int, void*, int);   // 0x0000000140BE7DA0
+// iblis: differs the types here are placeholders, and the code is the same
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 void* sub_0000000140CFE560(void*, void*, void*, void*);   // 0x0000000140CFE560
 void* sub_0000000140D00100(void*, void*, void*, void*);   // 0x0000000140D00100
@@ -136,7 +137,7 @@ int Handle_CCMD_OPERATE_OBJECT(Object_140C9ED20* pArg1, UNIT* pArg2, void* pArg3
     {
     case 5:
         pLocal12 = sub_00000001409D4A50(pArg2, 1, -1);
-        if (!pLocal12 || (nLocal13 = SKILLS_GetSkillMode(pLocal12), (pLocal11 = pArg2, (pLocal10 = pArg1, sub_0000000140BE7DA0((Object_140BE7DA0*)pLocal10, pLocal11, nLocal13, pLocal12, 0)))))
+        if (!pLocal12 || (nLocal13 = SKILLS_GetSkillMode(pLocal12), (pLocal11 = pArg2, (pLocal10 = pArg1, sub_0000000140BE7DA0((D2GameStrc*)pLocal10, pLocal11, nLocal13, pLocal12, 0)))))
         {
             Object_140CD1340_6 tLocal14;
             return sub_0000000140D0D360((Object_140D0D360_2*)sub_0000000140CFE560(&tLocal14, &pArg1, &pArg2, &tLocal1));
@@ -149,7 +150,7 @@ int Handle_CCMD_OPERATE_OBJECT(Object_140C9ED20* pArg1, UNIT* pArg2, void* pArg3
     case 50:
     case 66:
     case 71:
-        if (sub_0000000140BE7DA0((Object_140BE7DA0*)pArg1, pArg2, 2, nullptr, 0))
+        if (sub_0000000140BE7DA0((D2GameStrc*)pArg1, pArg2, 2, nullptr, 0))
         {
             Object_140CD1340_7 tLocal15;
             return sub_0000000140D354A0((Object_140D354A0_2*)sub_0000000140D02FA0(&tLocal15, &pArg1, &pArg2, &tLocal1));

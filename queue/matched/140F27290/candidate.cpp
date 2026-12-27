@@ -5,7 +5,7 @@ struct D2QuestDataStrc;
 struct Object_140F27290;
 struct Object_140F27290_1;
 struct Object_140F280D0;
-struct Object_140F29190_1;
+struct D2QuestArgStrc;
 struct Object_140F29300;
 struct Object_140F293C0;
 struct Object_140F293C0_1;
@@ -39,10 +39,15 @@ extern char g_00000001499EC360[];   // 0x00000001499EC360
 unsigned char sub_0000000140F280D0(Object_140F280D0*, short, void*, void*);   // 0x0000000140F280D0
 void sub_0000000140F28270(void*);   // 0x0000000140F28270
 void sub_0000000140F283A0(void*, void*);   // 0x0000000140F283A0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140F286E0(void*, void*);   // 0x0000000140F286E0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140F28B30(void*, void*);   // 0x0000000140F28B30
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140F28F80(void*, void*);   // 0x0000000140F28F80
-void sub_0000000140F29190(D2QuestDataStrc*, Object_140F29190_1*);   // 0x0000000140F29190
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140F29190(D2QuestDataStrc*, D2QuestArgStrc*);   // 0x0000000140F29190
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140F29300(D2QuestDataStrc*, Object_140F29300*);   // 0x0000000140F29300
 void sub_0000000140F293C0(Object_140F293C0*, Object_140F293C0_1*);   // 0x0000000140F293C0
 

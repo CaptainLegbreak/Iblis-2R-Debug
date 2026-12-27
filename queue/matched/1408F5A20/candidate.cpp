@@ -7,7 +7,7 @@ struct Object_1408F5A20;
 struct Object_1408F5A20_1;
 struct Object_1408F6010;
 struct Object_1409F4B40;
-struct Object_140A6D450;
+struct D2InventoryStrc;
 struct UNIT;
 struct Unk_14010F420_UI;
 struct Widget;
@@ -38,12 +38,13 @@ int sub_0000000140536D40();   // 0x0000000140536D40
 void* sub_0000000140699470(void*, void*);   // 0x0000000140699470
 void* sub_0000000140699530(void*);   // 0x0000000140699530
 void* sub_0000000140699560(void*);   // 0x0000000140699560
-void* sub_0000000140699710(void*);   // 0x0000000140699710
+void* get(void*);   // 0x0000000140699710
 void* sub_000000014069F740(void*);   // 0x000000014069F740
 void sub_00000001406A4DA0();   // 0x00000001406A4DA0
 void sub_00000001408F6010(Object_1408F6010*);   // 0x00000001408F6010
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014158EA50();   // 0x000000014158EA50
 void sub_000000014158F210();   // 0x000000014158F210
 Unk_14010F420_UI* GetPropertyStore();   // 0x000000014158F860
@@ -61,7 +62,7 @@ void sub_00000001408F5A20(Object_1408F6010* pArg1, Object_1408F5A20_1* pArg2)
     Unk_14010F420_UI* pLocal3;
     Unk_14010F420_UI* pLocal4;
     int nLocal5;
-    switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
+    switch ((unsigned long long)get(&pArg2->n88))
     {
     case 0xBDF8DAFF2E44666FULL:
         pLocal4 = GetPropertyStore();
@@ -74,7 +75,7 @@ void sub_00000001408F5A20(Object_1408F6010* pArg1, Object_1408F5A20_1* pArg2)
             bool bLocal10 = sub_000000014069F740(sub_000000014048CFD0(sub_000000014158F8B0())) != nullptr;
             if (bLocal9)
                 bLocal1 = true;
-            else if (INVENTORYGetHandItem((Object_140A6D450*)UNITS_GetInventory((Object_1409F4B40*)UnitGetControl(UnitGetControlIndex()), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\TradePanel.cpp", 261)) && !bLocal10)
+            else if (INVENTORYGetHandItem((D2InventoryStrc*)UNITS_GetInventory((Object_1409F4B40*)UnitGetControl(UnitGetControlIndex()), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\TradePanel.cpp", 261)) && !bLocal10)
                 bLocal1 = true;
             else if (!bLocal7)
                 sub_00000001408F6010(pArg1);

@@ -29,11 +29,10 @@ struct D2AssertSite;
 struct D2DataTablesStrc;
 struct Object_1419D8BC0;
 struct Object_1419D9380;
-struct Object_140AE8D90;
 struct Object_140AE8D90_1;
 struct Object_140AE8D90_2;
 struct Object_140AE8D90_3;
-struct Object_140AE8D90
+struct D2DataTablesStrc
 {
     char _unk0x00[0x130];
     void* p130;                         // 0x130
@@ -42,7 +41,7 @@ struct Object_140AE8D90
     char _unk0x188[0x30];
     void* p1B8;                         // 0x1B8
     char _unk0x1C0[0xF78];
-    void* p1138;                        // 0x1138
+    void* hMissileStatsIdx;             // 0x1138
     char _unk0x1140[0x130];
     void* p1270;                        // 0x1270
 };
@@ -96,13 +95,13 @@ int sub_00000001419D9380(Object_1419D9380*, char*, int);   // 0x00000001419D9380
 // 0x0000000140AE8D90
 bool sub_0000000140AE8D90(unsigned char nArg1, void* pArg2, Object_140AE8D90_1* pArg3, Object_140AE8D90_2* pArg4, int nArg5, int nArg6, void* pArg7, Object_140AE8D90_3* pArg8, void* pArg9)
 {
-    Object_140AE8D90* pLocal1 = (Object_140AE8D90*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 165 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
     D2_ASSERT_TEXT(pLocal1->p1B8, "dataTable->hSkillNameIdx");
 #line 166 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
     D2_ASSERT_TEXT(pLocal1->p130, "dataTable->hSkillCalcIdx");
 #line 167 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-    D2_ASSERT_TEXT(pLocal1->p1138, "dataTable->hMissileStatsIdx");
+    D2_ASSERT_TEXT(pLocal1->hMissileStatsIdx, "dataTable->hMissileStatsIdx");
 #line 168 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
     D2_ASSERT_TEXT(pLocal1->p180, "dataTable->hMissCalcIdx");
 #line 169 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
@@ -142,7 +141,7 @@ bool sub_0000000140AE8D90(unsigned char nArg1, void* pArg2, Object_140AE8D90_1* 
         case 4:
             if (!*(int*)&pArg7)
             {
-                pArg3->n00 = sub_00000001419D9380((Object_1419D9380*)pLocal1->p1138, (char*)pArg2, 0);
+                pArg3->n00 = sub_00000001419D9380((Object_1419D9380*)pLocal1->hMissileStatsIdx, (char*)pArg2, 0);
 #line 209 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
                 BC_ASSERT_WITH(pArg3->n00 >= 0, "outIndex >= 0", "\"Missile string in a \\\"miss\\\" function does not correspond to an existing missile.\"", sub_0000000140AEB6B0, "Missile string in a \"miss\" function does not correspond to an existing missile.", &pArg2);
                 if (pArg3->n00 >= 0)

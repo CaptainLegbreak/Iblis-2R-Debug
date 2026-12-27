@@ -3,17 +3,11 @@
 struct D2GameStrc;
 struct D2QuestDataStrc;
 struct Object_14090BA80;
-struct Object_140C08760;
 struct Object_140C9ED20;
-struct Object_140DA06A0;
-struct Object_140DA1180;
 struct Object_140DA52F0;
-struct Object_140F19830;
-struct Object_140F1AC70;
 struct ROOM;
 struct UNIT;
 struct Object_140F10A00;
-struct Object_140F10A00_1;
 struct Object_140F10A00_2;
 struct Object_140F10A00_3;
 struct Object_140F10A00
@@ -24,19 +18,19 @@ struct Object_140F10A00
     char _unk0x18[0x8];
     int n20;                            // 0x20
 };
-struct Object_140F10A00_1
+struct D2QuestDataStrc
 {
     char _unk0x00[0x8];
-    void* p08;                          // 0x08
+    void* pGame;                        // 0x08
     char _unk0x10[0x1];
-    unsigned char n11;                  // 0x11
+    unsigned char bNotIntro;            // 0x11
     char _unk0x12[0x1];
     unsigned char n13;                  // 0x13
-    unsigned char n14;                  // 0x14
+    unsigned char fState;               // 0x14
     char _unk0x15[0x7];
-    unsigned char n1C;                  // 0x1C
+    unsigned char nStatusFlags;         // 0x1C
     char _unk0x1D[0x3];
-    unsigned char n20;                  // 0x20
+    unsigned char tState;               // 0x20
 };
 struct Object_140F10A00_2
 {
@@ -60,9 +54,11 @@ struct Object_140F10A00_3
 };
 
 extern unsigned char g_0000000145D7AF63;   // 0x0000000145D7AF63
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 bool sub_00000001403EB5F0(void*, void*);   // 0x00000001403EB5F0
+// iblis: differs the types here are placeholders, and the code is the same
 void DUNGEON_GetAdjacentRoomsListFromRoom(Object_14090BA80*, void**, int*);   // 0x000000014090BA80
 void DUNGEON_ToggleHasPortalFlag(ROOM*, int);   // 0x000000014090DBA0
 void* sub_000000014090E170(void*);   // 0x000000014090E170
@@ -76,24 +72,32 @@ UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
 // iblis: differs the object is seen here through a placeholder type of this unit
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void UNITS_ChangeAnimMode(UNIT*, int);   // 0x00000001409F82D0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140BC9360(void*, void*);   // 0x0000000140BC9360
 // iblis: differs the object is seen here through a placeholder type of this unit
 void* sub_0000000140BF10E0(D2GameStrc*, UNIT*, int, int, int, int, int, int);   // 0x0000000140BF10E0
-void* sub_0000000140C08760(Object_140C08760*, void*, int);   // 0x0000000140C08760
+void* sub_0000000140C08760(D2GameStrc*, void*, int);   // 0x0000000140C08760
+// iblis: differs the types here are placeholders, and the code is the same
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 void SUNIT_AttachSound(UNIT*, unsigned short, UNIT*);   // 0x0000000140C9A500
 unsigned short sub_0000000140C9E490(void*);   // 0x0000000140C9E490
 void PARTY_IteratePartyMembers(void*, unsigned short, void*, void*);   // 0x0000000140D86FF0
 D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc*, int);   // 0x0000000140D9F660
-void sub_0000000140D9FA30(void*, void*, int, void*);   // 0x0000000140D9FA30
+void QUESTS_DeleteItem(void*, void*, int, void*);   // 0x0000000140D9FA30
+// iblis: differs the types here are placeholders, and the code is the same
 void QUESTS_UnitIterate(D2QuestDataStrc*, int, UNIT*, int(*)(D2GameStrc*,UNIT*,void*), bool);   // 0x0000000140DA0340
-void QUESTS_StateDebug(Object_140DA06A0*, int, void*, int);   // 0x0000000140DA06A0
-void* QUESTS_TriggerFX(Object_140DA1180*, unsigned char);   // 0x0000000140DA1180
+void QUESTS_StateDebug(D2QuestDataStrc*, int, void*, int);   // 0x0000000140DA06A0
+// iblis: differs the types here are placeholders, and the code is the same
+void* QUESTS_TriggerFX(D2GameStrc*, unsigned char);   // 0x0000000140DA1180
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140DA52F0(Object_140DA52F0*, unsigned char);   // 0x0000000140DA52F0
 int sub_0000000140F18310(D2GameStrc*, UNIT*, void*);   // 0x0000000140F18310
-void sub_0000000140F19830(Object_140F19830*);   // 0x0000000140F19830
+void sub_0000000140F19830(D2QuestDataStrc*);   // 0x0000000140F19830
+// iblis: differs the types here are placeholders, and the code is the same
 void ACT1Q4_SetMonolithOrder(void*);   // 0x0000000140F1A5F0
-void sub_0000000140F1AC70(Object_140F1AC70*, UNIT*, void*);   // 0x0000000140F1AC70
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140F1AC70(D2GameStrc*, UNIT*, void*);   // 0x0000000140F1AC70
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140F23010(void*, void*);   // 0x0000000140F23010
 void* sub_0000000140F23280(void*, void*);   // 0x0000000140F23280
 void sub_0000000140F23520(void*);   // 0x0000000140F23520
@@ -105,23 +109,23 @@ int sub_0000000140F10A00(Object_140F10A00* pArg1)
     {
         return 0;
     }
-    Object_140F10A00_1* pLocal3 = (Object_140F10A00_1*)QUESTS_GetQuestData((D2GameStrc*)pArg1->p00, 4);
+    D2QuestDataStrc* pLocal3 = (D2QuestDataStrc*)QUESTS_GetQuestData((D2GameStrc*)pArg1->p00, 4);
     void* pLocal4 = sub_0000000140BC9360(pArg1->p00, pArg1->p10);
     if (sub_00000001409A5180((void**)pLocal4, 4, 0) || sub_00000001409A5180((void**)pLocal4, 4, 1))
     {
         SUNIT_AttachSound((UNIT*)pArg1->p10, 20, (UNIT*)pArg1->p10);
         return 0;
     }
-    if (!pLocal3->n11 || pLocal3->n14 >= 6)
+    if (!pLocal3->bNotIntro || pLocal3->fState >= 6)
     {
         return 0;
     }
-    Object_140F10A00_2* pLocal5 = (Object_140F10A00_2*)(&pLocal3->n20);
+    Object_140F10A00_2* pLocal5 = (Object_140F10A00_2*)(&pLocal3->tState);
     if (pLocal5->n4F)
     {
         return 0;
     }
-    if (!sub_0000000140C08760((Object_140C08760*)pArg1->p00, pArg1->p10, 0x20646B62))
+    if (!sub_0000000140C08760((D2GameStrc*)pArg1->p00, pArg1->p10, 0x20646B62))
     {
         if (!(pLocal5->n2C % 64) && !sub_00000001409A5180((void**)pLocal4, 4, 3) && !sub_00000001409A5180((void**)pLocal4, 4, 4))
         {
@@ -130,14 +134,14 @@ int sub_0000000140F10A00(Object_140F10A00* pArg1)
         ++pLocal5->n2C;
         return 0;
     }
-    if (pLocal3->n14 != 5)
+    if (pLocal3->fState != 5)
     {
-        if (!pLocal3->n14 && pLocal3->n11 == 1)
+        if (!pLocal3->fState && pLocal3->bNotIntro == 1)
         {
-            sub_0000000140F19830((Object_140F19830*)pLocal3);
-            QUESTS_StateDebug((Object_140DA06A0*)pLocal3, 1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp", 0x632);
+            sub_0000000140F19830((D2QuestDataStrc*)pLocal3);
+            QUESTS_StateDebug((D2QuestDataStrc*)pLocal3, 1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp", 0x632);
         }
-        pLocal3->n14 = 5;
+        pLocal3->fState = 5;
     }
     unsigned char nLocal6 = 1;
     if (!sub_00000001403EB5F0(&pLocal5->n4A, &nLocal6))
@@ -172,7 +176,7 @@ int sub_0000000140F10A00(Object_140F10A00* pArg1)
     void* pLocal13 = sub_0000000140DA52F0((Object_140DA52F0*)pLocal11, g_0000000145D7AF63);
     void* pLocal14 = pArg1->p10;
     void* pLocal15 = pArg1->p00;
-    sub_0000000140D9FA30(pLocal15, pLocal14, 0x20646B62, pLocal13);
+    QUESTS_DeleteItem(pLocal15, pLocal14, 0x20646B62, pLocal13);
     --pLocal5->n84;
     void* pLocal16 = 0;
     int nLocal17 = 0;
@@ -204,7 +208,7 @@ int sub_0000000140F10A00(Object_140F10A00* pArg1)
     }
     if (pLocal3->n13 < 4)
     {
-        pLocal3->n1C = 0;
+        pLocal3->nStatusFlags = 0;
         QUESTS_UnitIterate((D2QuestDataStrc*)pLocal3, 4, (UNIT*)pArg1->p10, (int(*)(D2GameStrc*,UNIT*,void*))sub_0000000140F18310, 1);
         unsigned short nLocal26 = sub_0000000140C9E490(pArg1->p10);
         if (nLocal26 != 0xFFFF)
@@ -213,7 +217,7 @@ int sub_0000000140F10A00(Object_140F10A00* pArg1)
         }
         sub_00000001409A5220((void**)pLocal4, 4, 4);
     }
-    QUESTS_TriggerFX((Object_140DA1180*)pLocal3->p08, 1);
+    QUESTS_TriggerFX((D2GameStrc*)pLocal3->pGame, 1);
     int nLocal2 = 1;
     sub_0000000140F23520(&tLocal9);
     return nLocal2;

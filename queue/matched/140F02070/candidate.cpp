@@ -2,9 +2,8 @@
 
 struct D2SkillsTxt;
 struct Object_140F02070;
-struct Object_140F02070_1;
+struct D2StatesTxt;
 struct Object_140F02070_2;
-struct Object_140F02070_3;
 struct Object_140F02070_4;
 struct Object_140F0AB60;
 struct Object_140F0EFB0_1;
@@ -16,11 +15,6 @@ struct Object_140F02070_4
     int n48;                                // 0x48
     char _unk0x4C[0x4];
 };
-struct Object_140F02070_3
-{
-    char _unk0x00[0x1E];
-    short n1E;                              // 0x1E
-};
 struct Object_140F02070_2
 {
     char _unk0x00[0x8];
@@ -28,10 +22,10 @@ struct Object_140F02070_2
     char _unk0x09[0x3F];
     int n48;                                // 0x48
 };
-struct Object_140F02070_1
+struct D2StatesTxt
 {
     char _unk0x00[0x1E];
-    short n1E;                              // 0x1E
+    short n1E;                          // 0x1E
 };
 struct Object_140F02070
 {
@@ -54,10 +48,13 @@ int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 void* sub_000000014070C680(unsigned char, int);   // 0x000000014070C680
 void* sub_0000000140F0AB60(Object_140F0AB60*, void*);   // 0x0000000140F0AB60
 void* sub_0000000140F0EC00(void*);   // 0x0000000140F0EC00
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000140F0EC40(void*);   // 0x0000000140F0EC40
+// iblis: differs the pointer types here are ours, and the code is the same
 void sub_0000000140F0ECC0(void*);   // 0x0000000140F0ECC0
 bool sub_0000000140F0EEA0(void*);   // 0x0000000140F0EEA0
 void* sub_0000000140F0EF70(void*);   // 0x0000000140F0EF70
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000140F0EFB0(Object_140F0EFB0_1*);   // 0x0000000140F0EFB0
 void sub_0000000140F0F450(void*, void*);   // 0x0000000140F0F450
 
@@ -77,7 +74,7 @@ void sub_0000000140F02070(unsigned char nArg1, void* pArg2, Object_140F0AB60* pA
             D2SkillsTxt* pLocal6 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nArg1, pLocal5->n14);
             if (!pLocal6 || pLocal6->nA2 < 0 || pLocal6->nA2 >= DataTablesGetNumStates(nArg1))
                 continue;
-            Object_140F02070_1* pLocal7 = (Object_140F02070_1*)sub_000000014070C680(nArg1, pLocal6->nA2);
+            D2StatesTxt* pLocal7 = (D2StatesTxt*)sub_000000014070C680(nArg1, pLocal6->nA2);
             if (!pLocal7)
                 continue;
             Object_140F02070_2* pLocal8 = (Object_140F02070_2*)sub_0000000140F0AB60(pArg3, pLocal5);
@@ -100,7 +97,7 @@ void sub_0000000140F02070(unsigned char nArg1, void* pArg2, Object_140F0AB60* pA
     {
         for (int nLocal11 = 0; nLocal11 < DataTablesGetNumStates(nArg1); ++nLocal11)
         {
-            Object_140F02070_3* pLocal12 = (Object_140F02070_3*)sub_000000014070C680(nArg1, nLocal11);
+            D2StatesTxt* pLocal12 = (D2StatesTxt*)sub_000000014070C680(nArg1, nLocal11);
             if (!pLocal12 || !pLocal12->n1E)
                 continue;
             Object_140F0AB60* pLocal13 = pArg3;

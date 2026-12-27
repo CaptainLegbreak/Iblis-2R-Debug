@@ -1,7 +1,6 @@
 // Gives a pet what its skill names: stats, state, life, skills, events, its special ability, its overlay and its equipment.
-struct Object_1401B5340;
-struct Object_140914A40;
 struct UNIT;
+struct D2StatListStrc;
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 struct D2GameStrc
@@ -51,29 +50,38 @@ extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
 void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140912830(UNIT*, int, int, unsigned short);   // 0x0000000140912830
 void sub_0000000140BF4B40(D2GameStrc* ptGame, UNIT* hUnit, int nParam1, int nArg4, int nArg5, const short* pnEvents, const short* pnFunctions, int nCount);   // 0x0000000140BF4B40
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
 void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
+// iblis: differs the types here are placeholders, and the code is the same
 int StatListSetStat(GameVersion, StatListHandle, int, int, unsigned short);   // 0x0000000140914E10
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
-void sub_0000000140914A40(Object_140914A40*, int);   // 0x0000000140914A40
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
+void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
 int sub_000000014040F460(int, int, int, const char*, int);   // 0x000000014040F460
 // iblis: differs it returns a number, which is used here
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumSkills(unsigned char);   // 0x00000001404D4850
 void sub_0000000140BF28F0(void*, int, int, int);   // 0x0000000140BF28F0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BEF0B0(void*, int, unsigned int, int);   // 0x0000000140BEF0B0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BF4AA0(D2GameStrc*, UNIT*, int, int, int, int, int, const short*, const short*, int);   // 0x0000000140BF4AA0
 int DataTablesGetNumMonUniqueMods(unsigned char);   // 0x00000001406962B0
 void sub_0000000140CA9D20(D2GameStrc*, UNIT*, int, int);   // 0x0000000140CA9D20
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumOverlays(unsigned char);   // 0x0000000140506D40
-void sub_00000001409FFC40(void*, unsigned int, int);   // 0x00000001409FFC40
+void UNITS_SetOverlay(void*, unsigned int, int);   // 0x00000001409FFC40
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void sub_0000000140E47680(D2GameStrc*, UNIT*, UNIT*, int, int, int, int);   // 0x0000000140E47680
 
@@ -91,7 +99,7 @@ int sub_0000000140E2A610(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hPet, int nSkill
             D2ItemStatCostTxt* ptItemStatCostTxt = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->gameVersion, nStat);
             if (!ptItemStatCostTxt)
                 continue;
-            int nValue = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->adwPassiveCalc[i], nSkillId, nSkillLevel);
+            int nValue = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->adwPassiveCalc[i], nSkillId, nSkillLevel);
             sub_0000000140912830(hPet, nStat, nValue, 0);
 #line 1453 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
             sub_0000000140BF4B40(ptGame, hPet, nStat, 2, UnitGetIdEx(hPet, __FILE__, __LINE__), ptItemStatCostTxt->awItemEvent, ptItemStatCostTxt->awItemEventFunc, 2);
@@ -107,7 +115,7 @@ int sub_0000000140E2A610(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hPet, int nSkill
             D2ItemStatCostTxt* ptItemStatCostTxt = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->gameVersion, nStat);
             if (!ptItemStatCostTxt)
                 continue;
-            int nValue = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->adwAuraStatCalc[i], nSkillId, nSkillLevel);
+            int nValue = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->adwAuraStatCalc[i], nSkillId, nSkillLevel);
             if (nValue != 0)
             {
                 if (!hStatList)
@@ -129,11 +137,11 @@ int sub_0000000140E2A610(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hPet, int nSkill
     }
     if (ptSkillsTxt->wAuraState > 0 && ptSkillsTxt->wAuraState <= DataTablesGetNumStates(ptGame->gameVersion))
     {
-        STATES_ToggleState(hPet, ptSkillsTxt->wAuraState, 1);
+        SKILLS_GetPassiveState(hPet, ptSkillsTxt->wAuraState, 1);
         if (hStatList)
-            sub_0000000140914A40((Object_140914A40*)hStatList, ptSkillsTxt->wAuraState);
+            sub_0000000140914A40((D2StatListStrc*)hStatList, ptSkillsTxt->wAuraState);
     }
-    int nLifePercent = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+    int nLifePercent = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
     int nLife = StatsGetCurrentMaxHP(hPet);
 #line 1503 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
     nLife += sub_000000014040F460(nLife, nLifePercent, 100, __FILE__, __LINE__);
@@ -143,7 +151,7 @@ int sub_0000000140E2A610(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hPet, int nSkill
     {
         if (ptSkillsTxt->awSumSkill[i] <= 0 || ptSkillsTxt->awSumSkill[i] >= DataTablesGetNumSkills(ptGame->gameVersion))
             continue;
-        int nLevel = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->adwSumSkillCalc[i], nSkillId, nSkillLevel);
+        int nLevel = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->adwSumSkillCalc[i], nSkillId, nSkillLevel);
         if (nLevel <= 0)
         {
             sub_0000000140BF28F0(hPet, ptSkillsTxt->awSumSkill[i], 0, 1);
@@ -157,11 +165,11 @@ int sub_0000000140E2A610(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hPet, int nSkill
             sub_0000000140BEF0B0(hPet, 0, ptSkillsTxt->awSumSkill[i], -1);
     }
     sub_0000000140BF4AA0(ptGame, hPet, nSkillId, nSkillLevel, nCastId, 1, ptSkillsTxt->wAuraState, ptSkillsTxt->awAuraEvent, ptSkillsTxt->awAuraEventFunc, 4);
-    int nUniqueMod = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwSumUModCalc, nSkillId, nSkillLevel);
+    int nUniqueMod = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwSumUModCalc, nSkillId, nSkillLevel);
     if (nUniqueMod > 0 && nUniqueMod < DataTablesGetNumMonUniqueMods(ptGame->gameVersion))
         sub_0000000140CA9D20(ptGame, hPet, nUniqueMod, 1);
     if (ptSkillsTxt->nSumOverlay > 0 && ptSkillsTxt->nSumOverlay < DataTablesGetNumOverlays(ptGame->gameVersion))
-        sub_00000001409FFC40(hPet, ptSkillsTxt->nSumOverlay, 0);
+        UNITS_SetOverlay(hPet, ptSkillsTxt->nSumOverlay, 0);
     if (!nItemLevel)
     {
         int nUnitLevel = StatsGetCurrentStat(hUnit, 12, 0);

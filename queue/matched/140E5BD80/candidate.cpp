@@ -14,12 +14,9 @@ struct D2UnitStrc;
 struct MissileParams;
 struct Object_14057F5D0;
 struct Object_1409E8AC0;
-struct Object_140A65920;
 struct ROOM;
 struct UNIT;
 struct Object_140E5BD80;
-struct Object_140E5BD80_1;
-struct Object_140E5BD80_2;
 struct Object_140E5BD80
 {
     int n00;                            // 0x00
@@ -41,15 +38,15 @@ struct Object_140E5BD80
     int _unk0x6C;
     void* _unk0x70[6];
 };
-struct Object_140E5BD80_1
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
-struct Object_140E5BD80_2
+struct D2SkillsTxt
 {
     char _unk0x00[0x68];
-    unsigned short a68[1];
+    unsigned short awSrvMissile[1];
 };
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
@@ -63,7 +60,8 @@ int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short); 
 unsigned char sub_00000001409E8AC0(Object_1409E8AC0*);   // 0x00000001409E8AC0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
-int sub_0000000140A65920(Object_140A65920*);   // 0x0000000140A65920
+int sub_0000000140A65920(D2DynamicPathStrc*);   // 0x0000000140A65920
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 bool sub_0000000140ADBB00(unsigned char);   // 0x0000000140ADBB00
 void sub_0000000140ADBB40(unsigned char, int*, int*);   // 0x0000000140ADBB40
@@ -71,25 +69,25 @@ UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x0000000140E5BD80
-void* sub_0000000140E5BD80(Object_140E5BD80_1* pArg1, void* pArg2)
+void* sub_0000000140E5BD80(D2GameStrc* pArg1, void* pArg2)
 {
     Object_140E5BD80 tLocal2;
     sub_000000014057F5D0((Object_14057F5D0*)(&tLocal2));
     void* pLocal1 = 0;
     void* pLocal3 = sub_00000001409F41F0((UNIT*)pArg2);
-    if (pLocal3 && sub_0000000140A65920((Object_140A65920*)pLocal3))
+    if (pLocal3 && sub_0000000140A65920((D2DynamicPathStrc*)pLocal3))
     {
         void* pLocal4 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, 22);
         if (!pLocal4)
         {
             return pLocal1;
         }
-        int nLocal5 = STATLIST_GetStatValue(pArg1->n106, (D2StatListStrc*)pLocal4, 350, 0);
-        int nLocal6 = STATLIST_GetStatValue(pArg1->n106, (D2StatListStrc*)pLocal4, 351, 0);
-        int nLocal7 = STATLIST_GetStatValue(pArg1->n106, (D2StatListStrc*)pLocal4, 202, 0);
+        int nLocal5 = STATLIST_GetStatValue(pArg1->gameVersion, (D2StatListStrc*)pLocal4, 350, 0);
+        int nLocal6 = STATLIST_GetStatValue(pArg1->gameVersion, (D2StatListStrc*)pLocal4, 351, 0);
+        int nLocal7 = STATLIST_GetStatValue(pArg1->gameVersion, (D2StatListStrc*)pLocal4, 202, 0);
 #line 2668 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-        D2_ASSERT_TEXT(nLocal5 > 0 && nLocal5 < DataTablesGetNumSkills(pArg1->n106), "nSkill > 0 && nSkill < DataTablesGetNumSkills(ptGame->gameVersion)");
-        if (nLocal5 <= 0 || nLocal5 >= DataTablesGetNumSkills(pArg1->n106))
+        D2_ASSERT_TEXT(nLocal5 > 0 && nLocal5 < DataTablesGetNumSkills(pArg1->gameVersion), "nSkill > 0 && nSkill < DataTablesGetNumSkills(ptGame->gameVersion)");
+        if (nLocal5 <= 0 || nLocal5 >= DataTablesGetNumSkills(pArg1->gameVersion))
         {
             return pLocal1;
         }
@@ -99,15 +97,15 @@ void* sub_0000000140E5BD80(Object_140E5BD80_1* pArg1, void* pArg2)
         {
             nLocal6 = 1;
         }
-        Object_140E5BD80_2* pLocal8 = (Object_140E5BD80_2*)SKILLS_GetSkillsTxtRecord(pArg1->n106, nLocal5);
+        D2SkillsTxt* pLocal8 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal5);
         if (!pLocal8)
         {
             return pLocal1;
         }
-        int nLocal9 = (short)pLocal8->a68[0];
+        int nLocal9 = (short)pLocal8->awSrvMissile[0];
 #line 2684 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-        D2_ASSERT_TEXT(nLocal9 >= 0 && nLocal9 < DataTablesGetNumMissileStats(pArg1->n106), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
-        if (nLocal9 < 0 || nLocal9 >= DataTablesGetNumMissileStats(pArg1->n106))
+        D2_ASSERT_TEXT(nLocal9 >= 0 && nLocal9 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
+        if (nLocal9 < 0 || nLocal9 >= DataTablesGetNumMissileStats(pArg1->gameVersion))
         {
             return pLocal1;
         }

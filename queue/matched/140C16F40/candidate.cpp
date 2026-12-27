@@ -14,7 +14,6 @@ struct Object_1409E9480;
 struct Object_140C16F40;
 struct Object_140C16F40_1;
 struct Object_140C18320;
-struct Object_140C18400;
 struct Object_140C18400_1;
 struct UNIT;
 struct Object_140C16F40_1
@@ -38,35 +37,46 @@ struct Object_140C16F40
     unsigned char n28;                      // 0x28
 };
 
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E8EF0(void*, unsigned int, unsigned int);   // 0x00000001409E8EF0
-void sub_00000001409E9160(void*, void*);   // 0x00000001409E9160
+// iblis: differs the types here are placeholders, and the code is the same
+void PATH_SetPathTarget(void*, void*);   // 0x00000001409E9160
 int sub_00000001409E9480(Object_1409E9480*, int);   // 0x00000001409E9480
-void sub_00000001409E9710(void*, unsigned char);   // 0x00000001409E9710
+void PATH_SetNewDistance(void*, unsigned char);   // 0x00000001409E9710
 void sub_00000001409EA170(void*, int);   // 0x00000001409EA170
-void sub_00000001409EA330(void*);   // 0x00000001409EA330
+void PATH_AddCollisionFootprintForUnit(void*);   // 0x00000001409EA330
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void sub_00000001409F58D0(void*, int);   // 0x00000001409F58D0
 void sub_00000001409F6540(void*, void*, int);   // 0x00000001409F6540
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 void sub_0000000140C18320(UNIT*, Object_140C18320*);   // 0x0000000140C18320
-void sub_0000000140C18400(Object_140C18400_1*, UNIT*, Object_140C18400*, int, int, unsigned char);   // 0x0000000140C18400
-void sub_0000000140C18C00(void*, int);   // 0x0000000140C18C00
+void sub_0000000140C18400(Object_140C18400_1*, UNIT*, D2AiParamStrc*, int, int, unsigned char);   // 0x0000000140C18400
+// iblis: differs the types here are placeholders, and the code is the same
+void MONSTERMODE_SetAiStateForMode(void*, int);   // 0x0000000140C18C00
 int sub_0000000140C190E0(UNIT*, int);   // 0x0000000140C190E0
-int sub_0000000140C1A930(void*, void*);   // 0x0000000140C1A930
+int MONSTERMODE_StartNeutral(void*, void*);   // 0x0000000140C1A930
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140C1B820(void*, int);   // 0x0000000140C1B820
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140C1BB60(void*, void*, int);   // 0x0000000140C1BB60
+// iblis: differs the types here are placeholders, and the code is the same
 D2AiParamStrc* MONSTER_GetAiParam(UNIT*);   // 0x0000000140C1DED0
 void sub_0000000140C9A960(UNIT*);   // 0x0000000140C9A960
 void sub_0000000140C9BBE0(D2GameStrc*, UNIT*);   // 0x0000000140C9BBE0
 void sub_0000000140C9BC30(void*, void*);   // 0x0000000140C9BC30
-void sub_0000000140C9BF50(void*, void*);   // 0x0000000140C9BF50
-void SUNIT_SetUninterruptable(UNIT*, int);   // 0x0000000140C9DDD0
-void sub_0000000140CAAF10(void*, void*);   // 0x0000000140CAAF10
-void sub_0000000140CAAF50(void*, void*);   // 0x0000000140CAAF50
-void sub_0000000140E77240(void*, int);   // 0x0000000140E77240
+// iblis: differs the types here are placeholders, and the code is the same
+void SUNIT_ResetRecurringModeChangeEvent(void*, void*);   // 0x0000000140C9BF50
+void SUNIT_EndStun(UNIT*, int);   // 0x0000000140C9DDD0
+void MONSTERUNIQUE_ExecuteUModModeStartCallbacks(void*, void*);   // 0x0000000140CAAF10
+// iblis: differs the types here are placeholders, and the code is the same
+void MONSTERUNIQUE_ExecuteUModModeChangeCallbacks(void*, void*);   // 0x0000000140CAAF50
+// iblis: differs the types here are placeholders, and the code is the same
+void MONSTERMODE_UpdateModeAttackStats(void*, int);   // 0x0000000140E77240
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140C16F40
 int D2GAME_ModeChange(Object_140C18400_1* pArg1, Object_140C16F40* pArg2, int nArg3)
@@ -78,29 +88,29 @@ int D2GAME_ModeChange(Object_140C18400_1* pArg1, Object_140C16F40* pArg2, int nA
         return 0;
     D2DynamicPathStrc* pLocal1 = sub_00000001409F41F0(hMonster);
     int nLocal2 = pArg2->n00;
-    if (StatsGetState(hMonster, 54))
+    if (StatsGetState_1409D1C80(hMonster, 54))
     {
-        SUNIT_SetUninterruptable(hMonster, 0);
+        SUNIT_EndStun(hMonster, 0);
         if (UnitIsDead(hMonster))
             return 1;
     }
     if (!UnitIsDead(hMonster))
-        sub_00000001409EA330(hMonster);
+        PATH_AddCollisionFootprintForUnit(hMonster);
     unsigned int nLocal3 = UnitGetMode((UNIT const*)hMonster);
     if (nLocal3 != 1)
-        sub_0000000140C18C00(hMonster, nLocal3);
+        MONSTERMODE_SetAiStateForMode(hMonster, nLocal3);
     D2AiParamStrc* pLocal4 = nullptr;
     if (nLocal2 != 3)
     {
         if (pArg2->p10)
-            sub_00000001409E9160(pLocal1, pArg2->p10);
+            PATH_SetPathTarget(pLocal1, pArg2->p10);
         else
             sub_00000001409E8EF0(pLocal1, pArg2->n18, pArg2->n1C);
         sub_00000001409EA170(pLocal1, 20);
         pLocal4 = MONSTER_GetAiParam(hMonster);
-        sub_0000000140C18400(pArg1, hMonster, (Object_140C18400*)pLocal4, pArg2->n21, pArg2->n24, pArg2->n28);
-        sub_0000000140E77240(hMonster, nLocal2);
-        sub_0000000140CAAF10(pArg1, hMonster);
+        sub_0000000140C18400(pArg1, hMonster, (D2AiParamStrc*)pLocal4, pArg2->n21, pArg2->n24, pArg2->n28);
+        MONSTERMODE_UpdateModeAttackStats(hMonster, nLocal2);
+        MONSTERUNIQUE_ExecuteUModModeStartCallbacks(pArg1, hMonster);
     }
     Object_140C16F40_1* cptModeEntry = (Object_140C16F40_1*)sub_0000000140C1B820(hMonster, nLocal2);
 #line 2109 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
@@ -124,13 +134,13 @@ int D2GAME_ModeChange(Object_140C18400_1* pArg1, Object_140C16F40* pArg2, int nA
         if (nLocal2 != 0 && nLocal2 != 12 && UnitIsDead(hMonster))
             return 1;
         else
-            sub_0000000140C1A930(pArg1, pArg2);
+            MONSTERMODE_StartNeutral(pArg1, pArg2);
     }
     sub_00000001409F58D0(hMonster, 1);
     sub_0000000140C9A960(hMonster);
     if (pLocal4)
         sub_0000000140C18320(hMonster, (Object_140C18320*)pLocal4);
-    sub_0000000140CAAF50(pArg1, hMonster);
+    MONSTERUNIQUE_ExecuteUModModeChangeCallbacks(pArg1, hMonster);
     nLocal3 = UnitGetMode((UNIT const*)hMonster);
     if (nArg3 != 0 && nLocal2 == nLocal3)
         sub_00000001409F6540(hMonster, nullptr, -1);
@@ -146,14 +156,14 @@ int D2GAME_ModeChange(Object_140C18400_1* pArg1, Object_140C16F40* pArg2, int nA
     if (cptModeEntry->n18 != 0)
     {
         if (sub_0000000140C190E0(hMonster, nLocal3))
-            sub_0000000140C9BF50(pArg1, hMonster);
+            SUNIT_ResetRecurringModeChangeEvent(pArg1, hMonster);
         else
             sub_0000000140C9BC30(pArg1, hMonster);
     }
     if (nLocal3 == 3)
     {
         sub_00000001409E9480((Object_1409E9480*)pLocal1, 0);
-        sub_00000001409E9710(pLocal1, 0);
+        PATH_SetNewDistance(pLocal1, 0);
     }
     return nLocal5;
 }

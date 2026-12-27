@@ -2,7 +2,7 @@
 #include "D2Assert.h"
 
 struct Object_140D86A10;
-struct Object_140D86A10_1;
+struct D2GameStrc;
 struct Object_140D86A10_2;
 struct Object_140D86A10_2
 {
@@ -10,10 +10,10 @@ struct Object_140D86A10_2
     char _unk0x02[0xE];
     Object_140D86A10_2* p10;                // 0x10
 };
-struct Object_140D86A10_1
+struct D2GameStrc
 {
     char _unk0x00[0x5670];
-    Object_140D86A10* p5670;                // 0x5670
+    Object_140D86A10* hParty;           // 0x5670
 };
 struct Object_140D86A10
 {
@@ -22,11 +22,12 @@ struct Object_140D86A10
 };
 
 void sub_0000000140D87870(void*, void*);   // 0x0000000140D87870
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140D86A10
-void sub_0000000140D86A10(Object_140D86A10_1* pArg1, unsigned short nArg2)
+void sub_0000000140D86A10(D2GameStrc* pArg1, unsigned short nArg2)
 {
-    Object_140D86A10* ptSystem = pArg1->p5670;
+    Object_140D86A10* ptSystem = pArg1->hParty;
     Object_140D86A10_2* pLocal1 = nullptr;
     Object_140D86A10_2* pLocal2 = nullptr;
 #line 177 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"

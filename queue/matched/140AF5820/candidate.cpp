@@ -2,8 +2,6 @@
 
 struct D2DynamicPathStrc;
 struct Object_14057F5D0;
-struct Object_1409E85E0;
-struct Object_140A65920;
 struct Object_140AF51E0;
 struct Object_140AF51E0_1;
 struct Object_140AF51E0_2;
@@ -12,13 +10,13 @@ struct Object_140AFCF70;
 struct Object_140AFFEC0;
 struct Record_1400C5F30;
 struct UNIT;
-struct Object_140AF5820;
+struct D2MissilesTxt;
 struct Object_140AF5820_1;
-struct Object_140AF5820
+struct D2MissilesTxt
 {
     char _unk0x00[0xC0];
-    unsigned char nC0;                  // 0xC0
-    unsigned char nC1;                  // 0xC1
+    unsigned char nVelocity;            // 0xC0
+    unsigned char nVelocityPerLevel;    // 0xC1
     char _unk0xC2[0x9B];
     unsigned char n15D;                 // 0x15D
 };
@@ -47,12 +45,14 @@ int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_00000001403A66D0(int);   // 0x00000001403A66D0
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
-void sub_00000001409E85E0(Object_1409E85E0*, int, void*, int);   // 0x00000001409E85E0
+void sub_00000001409E85E0(D2DynamicPathStrc*, int, void*, int);   // 0x00000001409E85E0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E86B0(D2DynamicPathStrc*);   // 0x00000001409E86B0
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
-int sub_0000000140A65920(Object_140A65920*);   // 0x0000000140A65920
+int sub_0000000140A65920(D2DynamicPathStrc*);   // 0x0000000140A65920
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 int sub_0000000140AF0A60(UNIT*);   // 0x0000000140AF0A60
@@ -64,7 +64,7 @@ void sub_0000000140AFFEC0(Object_140AFFEC0*, Object_140AFCF70*);   // 0x00000001
 // 0x0000000140AF5820
 bool sub_0000000140AF5820(unsigned char nArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, void* pArg6)
 {
-    Object_140AF5820* pLocal1 = (Object_140AF5820*)sub_00000001403A81B0(nArg1, UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp", 0x8EB));
+    D2MissilesTxt* pLocal1 = (D2MissilesTxt*)sub_00000001403A81B0(nArg1, UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp", 0x8EB));
     if (!pLocal1)
     {
         return false;
@@ -89,12 +89,12 @@ bool sub_0000000140AF5820(unsigned char nArg1, void* pArg2, void* pArg3, int nAr
         int nLocal8 = sub_00000001409E86B0((D2DynamicPathStrc*)pLocal2);
         if (nLocal7 >= sub_00000001403A66D0(nLocal5) && nLocal8 <= 256)
         {
-            int nLocal11 = pLocal1->nC0 + pLocal1->nC1 * sub_0000000140AF0030((UNIT*)pArg2) / 8 << 8;
-            sub_00000001409E85E0((Object_1409E85E0*)pLocal2, nLocal11, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp", 0x90A);
+            int nLocal11 = pLocal1->nVelocity + pLocal1->nVelocityPerLevel * sub_0000000140AF0030((UNIT*)pArg2) / 8 << 8;
+            sub_00000001409E85E0((D2DynamicPathStrc*)pLocal2, nLocal11, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp", 0x90A);
         }
     }
     int nLocal12 = pLocal1->n15D + nLocal5;
-    unsigned char nLocal13 = nLocal7 >= nLocal12 && sub_0000000140A65920((Object_140A65920*)pLocal2) ? true : false;
+    unsigned char nLocal13 = nLocal7 >= nLocal12 && sub_0000000140A65920((D2DynamicPathStrc*)pLocal2) ? true : false;
     if (!nLocal13)
     {
         return false;

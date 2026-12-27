@@ -4,8 +4,6 @@ struct D2DynamicPathStrc;
 struct D2GameStrc;
 struct D2SeedStrc;
 struct Object_1409E8EF0;
-struct Object_1409E9060;
-struct Object_1409E9090;
 struct Object_140A3EBC0;
 struct UNIT;
 struct Object_140C191D0;
@@ -50,9 +48,12 @@ void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 short sub_00000001403A8E10(unsigned char, int);   // 0x00000001403A8E10
 int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
 void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E8EF0(Object_1409E8EF0*, unsigned int, unsigned int);   // 0x00000001409E8EF0
-int sub_00000001409E9060(Object_1409E9060*);   // 0x00000001409E9060
-int sub_00000001409E9090(Object_1409E9090*);   // 0x00000001409E9090
+int sub_00000001409E9060(D2DynamicPathStrc*);   // 0x00000001409E9060
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_00000001409E9090(D2DynamicPathStrc*);   // 0x00000001409E9090
+// iblis: differs the types here are placeholders, and the code is the same
 void PATH_SetPathTarget(void*, void*);   // 0x00000001409E9160
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
@@ -78,8 +79,8 @@ void MONSTERMODE_FireMissileVolley(Object_140C191D0* pArg1, void* pArg2, int nAr
         int nLocal6;
         if (!pLocal4)
         {
-            nLocal5 = sub_00000001409E9060((Object_1409E9060*)pLocal3);
-            nLocal6 = sub_00000001409E9090((Object_1409E9090*)pLocal3);
+            nLocal5 = sub_00000001409E9060((D2DynamicPathStrc*)pLocal3);
+            nLocal6 = sub_00000001409E9090((D2DynamicPathStrc*)pLocal3);
         }
         else
         {

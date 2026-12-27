@@ -5,10 +5,7 @@ struct D2DynamicPathStrc;
 struct D2GameStrc;
 struct D2SeedStrc;
 struct D2UnitStrc;
-struct Object_1409E87A0;
 struct Object_140CC8240_1;
-struct Object_140E03880;
-struct Object_140E0A070;
 struct Object_140E7F720;
 struct ROOM;
 struct UNIT;
@@ -27,7 +24,8 @@ int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 void sub_000000014090CBB0(ROOM*, int, int);   // 0x000000014090CBB0
-void sub_00000001409E87A0(Object_1409E87A0*);   // 0x00000001409E87A0
+void sub_00000001409E87A0(D2DynamicPathStrc*);   // 0x00000001409E87A0
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
@@ -38,13 +36,15 @@ void UNITS_FreeCollisionPath(UNIT*);   // 0x00000001409F8660
 void UNITROOM_RemoveUnitFromRoom(UNIT*);   // 0x0000000140A81840
 void sub_0000000140C77B90(void*, void*);   // 0x0000000140C77B90
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
-void sub_0000000140C98F80(Object_140E03880*, D2UnitStrc*);   // 0x0000000140C98F80
+void sub_0000000140C98F80(D2GameStrc*, D2UnitStrc*);   // 0x0000000140C98F80
+// iblis: differs the types here are placeholders, and the code is the same
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 void* sub_0000000140CC8240(void*, void*, Object_140CC8240_1*);   // 0x0000000140CC8240
 int sub_0000000140CC8380(D2GameStrc*, UNIT*, UNIT*, unsigned short);   // 0x0000000140CC8380
 int sub_0000000140CC8570(D2GameStrc*, UNIT*, unsigned char);   // 0x0000000140CC8570
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
-int sub_0000000140E0A070(Object_140E0A070*, UNIT*, UNIT*);   // 0x0000000140E0A070
+int sub_0000000140E0A070(D2GameStrc*, UNIT*, UNIT*);   // 0x0000000140E0A070
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E0A8A0(D2GameStrc*, void*, void*);   // 0x0000000140E0A8A0
 int sub_0000000140E0A960(D2GameStrc*, void*, UNIT**);   // 0x0000000140E0A960
 void sub_0000000140E0AA20(void*, void*, void*);   // 0x0000000140E0AA20
@@ -72,7 +72,7 @@ void AITHINK_Fn131_Wussie(void* pArg1, void* pArg2, void* pArg3)
         if (pLocal1 && (sub_0000000140E0C5E0((D2GameStrc*)pArg1, pArg2) || (nLocal3 = UnitGetGameY((UNIT*)pLocal1), nLocal4 = UnitGetGameX((UNIT*)pLocal1), (unsigned int)sub_0000000140E900A0((UNIT*)pArg2, nLocal4, nLocal3) < 4)))
         {
             sub_0000000140E0A8A0((D2GameStrc*)pArg1, 0, pArg2);
-            sub_00000001409E87A0((Object_1409E87A0*)sub_00000001409F41F0((UNIT*)pArg2));
+            sub_00000001409E87A0((D2DynamicPathStrc*)sub_00000001409F41F0((UNIT*)pArg2));
             EVENT_DeleteEvent((D2GameStrc*)pArg1, (UNIT*)pArg2, 2, 0);
             int nLocal5 = UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink4.cpp", 0x15A6);
             int nLocal6 = UnitGetType((UNIT*)pArg2);
@@ -80,7 +80,7 @@ void AITHINK_Fn131_Wussie(void* pArg1, void* pArg2, void* pArg3)
             sub_000000014090CBB0((ROOM*)pLocal7, nLocal6, nLocal5);
             UNITS_FreeCollisionPath((UNIT*)pArg2);
             UNITROOM_RemoveUnitFromRoom((UNIT*)pArg2);
-            sub_0000000140C98F80((Object_140E03880*)pArg1, (D2UnitStrc*)pArg2);
+            sub_0000000140C98F80((D2GameStrc*)pArg1, (D2UnitStrc*)pArg2);
             return;
         }
         else
@@ -115,7 +115,7 @@ void AITHINK_Fn131_Wussie(void* pArg1, void* pArg2, void* pArg3)
     tGroup9.pLocal9 = sub_0000000140CC8240(pArg1, pArg2, (Object_140CC8240_1*)(&nLocal8));
     if (tGroup9.pLocal9 && !UnitGetType((UNIT*)tGroup9.pLocal9))
     {
-        if (sub_0000000140E0A070((Object_140E0A070*)pArg1, (UNIT*)tGroup9.pLocal9, (UNIT*)pArg2))
+        if (sub_0000000140E0A070((D2GameStrc*)pArg1, (UNIT*)tGroup9.pLocal9, (UNIT*)pArg2))
         {
             sub_0000000140E0AA20(pArg1, tGroup9.pLocal9, pArg2);
             if (UnitGetTargetListNo((UNIT*)pArg2) == 11)

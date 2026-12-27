@@ -1,11 +1,11 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct Object_140C11280;
-struct Object_140C11280_1;
-struct Object_140C11280_1
+struct D2GameStrc;
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140C11280
 {
@@ -21,13 +21,16 @@ struct Object_140C11280
 };
 
 int sub_0000000140AE78B0(unsigned char, void*, int);   // 0x0000000140AE78B0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140B995C0(void*, short, short);   // 0x0000000140B995C0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140C15200(unsigned char);   // 0x0000000140C15200
 bool sub_0000000140C15210(unsigned char, unsigned char);   // 0x0000000140C15210
 int sub_0000000140D9DFB0(void*, int, int);   // 0x0000000140D9DFB0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140C11280
-bool sub_0000000140C11280(Object_140C11280_1* pArg1, Object_140C11280* pArg2, void* pArg3, unsigned char nArg4)
+bool sub_0000000140C11280(D2GameStrc* pArg1, Object_140C11280* pArg2, void* pArg3, unsigned char nArg4)
 {
     if (sub_0000000140C15200(sub_0000000140C15210(pArg2->n25, 1)) && !sub_0000000140B995C0(pArg1, pArg2->n04, pArg2->n06))
         return false;
@@ -37,7 +40,7 @@ bool sub_0000000140C11280(Object_140C11280_1* pArg1, Object_140C11280* pArg2, vo
         if (nLocal1 >= 0 && nLocal1 < 42 && !sub_0000000140D9DFB0(pArg1, nLocal1, 0) && !sub_0000000140D9DFB0(pArg1, nLocal1, 15) && !sub_0000000140D9DFB0(pArg1, nLocal1, 13))
             return false;
     }
-    if (sub_0000000140C15200(sub_0000000140C15210(pArg2->n25, 4)) && !sub_0000000140AE78B0(pArg1->n106, pArg3, pArg2->n20))
+    if (sub_0000000140C15200(sub_0000000140C15210(pArg2->n25, 4)) && !sub_0000000140AE78B0(pArg1->gameVersion, pArg3, pArg2->n20))
         return false;
     return true;
 }

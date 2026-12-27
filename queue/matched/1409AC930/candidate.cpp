@@ -9,12 +9,12 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Object_1409AC930;
-struct Object_1409AC930_1;
-struct Object_1409AC930_2;
-struct Object_1409AC930_2
+struct D2DrlgStrc;
+struct D2DrlgLevelStrc;
+struct D2DrlgLevelStrc
 {
     char _unk0x00[0x40];
-    Object_1409AC930_2* p40;                // 0x40
+    D2DrlgLevelStrc* p40;               // 0x40
     char _unk0x48[0x10];
     int n58;                                // 0x58
     char _unk0x5C[0x4];
@@ -23,16 +23,16 @@ struct Object_1409AC930_2
     unsigned char n78;                      // 0x78
     char _unk0x79[0x14F];
 };
-struct Object_1409AC930_1
+struct D2DrlgStrc
 {
     char _unk0x00[0x124];
     unsigned char n124;                     // 0x124
     char _unk0x125[0xB];
-    Object_1409AC930_2 at130[1];            // 0x130
+    D2DrlgLevelStrc at130[1];           // 0x130
     char _unk0x2F8[0x56C];
     unsigned char n864;                     // 0x864
     char _unk0x865[0x3];
-    Object_1409AC930_2* p868;               // 0x868
+    D2DrlgLevelStrc* pLevel;            // 0x868
 };
 struct Object_1409AC930
 {
@@ -40,21 +40,26 @@ struct Object_1409AC930
 };
 
 extern char g_0000000145CCB570[];   // 0x0000000145CCB570
-float sub_000000014033A3B0(void*, void*, unsigned char);   // 0x000000014033A3B0
+float ZoneScoped(void*, void*, unsigned char);   // 0x000000014033A3B0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void sub_00000001409A7A00();   // 0x00000001409A7A00
 int sub_00000001409A7A30(void*);   // 0x00000001409A7A30
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409AC000();   // 0x00000001409AC000
 void sub_00000001409AD7B0(void*);   // 0x00000001409AD7B0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409AD7F0(unsigned char, void*);   // 0x00000001409AD7F0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409AE2C0(void*);   // 0x00000001409AE2C0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001409AC930
-void DrlgTilingUpdate(unsigned char nArg1, Object_1409AC930_1* pArg2)
+void DrlgTilingUpdate(unsigned char nArg1, D2DrlgStrc* pArg2)
 {
     Object_1409AC930 tLocal1;
-    sub_000000014033A3B0(&tLocal1, g_0000000145CCB570, 1);
-    Object_1409AC930_1* pLocal2 = pArg2;
+    ZoneScoped(&tLocal1, g_0000000145CCB570, 1);
+    D2DrlgStrc* pLocal2 = pArg2;
     if (!pLocal2)
     {
         sub_00000001409A7A00();
@@ -85,15 +90,15 @@ void DrlgTilingUpdate(unsigned char nArg1, Object_1409AC930_1* pArg2)
         return;
     }
     sub_00000001409AD7B0(pLocal2);
-    if (!pLocal2->p868 || pLocal2->p868->n78 != 2)
-        pLocal2->p868 = pLocal2->at130[2].p40;
-    Object_1409AC930_2* pLocal3 = pLocal2->p868;
+    if (!pLocal2->pLevel || pLocal2->pLevel->n78 != 2)
+        pLocal2->pLevel = pLocal2->at130[2].p40;
+    D2DrlgLevelStrc* pLocal3 = pLocal2->pLevel;
     if (!pLocal3)
     {
         sub_000000014033AAB0(&tLocal1);
         return;
     }
-    Object_1409AC930_2* pLocal4 = pLocal3;
+    D2DrlgLevelStrc* pLocal4 = pLocal3;
     do
     {
         if ((pLocal4->n78 == 2 ? 1 : 0) == 0)
@@ -109,6 +114,6 @@ void DrlgTilingUpdate(unsigned char nArg1, Object_1409AC930_1* pArg2)
         pLocal4 = pLocal4->p40;
     } while (pLocal4 != pLocal3 && pLocal2->n124 < 1);
     pLocal2->n124 = 0;
-    pLocal2->p868 = pLocal4;
+    pLocal2->pLevel = pLocal4;
     sub_000000014033AAB0(&tLocal1);
 }

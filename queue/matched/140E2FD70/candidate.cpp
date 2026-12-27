@@ -4,12 +4,10 @@
 struct D2SkillsTxt;
 struct D2StatListStrc;
 struct D2UnitStrc;
-struct Object_1401B5340;
+struct UNIT;
 struct Object_140914810;
-struct Object_140914850;
 struct Object_140C9ED20;
 struct Object_140E2FD70;
-struct UNIT;
 struct Object_140E2FD70
 {
     char _unk0x00[0x18];
@@ -20,7 +18,7 @@ struct D2SkillsTxt
     char _unk0x00[0xA2];
     short nA2;                              // 0xA2
     char _unk0xA4[0xBE];
-    short n162;                             // 0x162
+    short wPrgOverlay;                  // 0x162
     char _unk0x164[0x2C];
     int an190[1];                           // 0x190
 };
@@ -32,19 +30,25 @@ struct Object_140C9ED20
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* sub_000000014040F460(int, int, int, void*, int);   // 0x000000014040F460
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumOverlays(unsigned char);   // 0x0000000140506D40
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140914810(Object_140914810*);   // 0x0000000140914810
-int sub_0000000140914850(Object_140914850*);   // 0x0000000140914850
+int sub_0000000140914850(D2StatListStrc*);   // 0x0000000140914850
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
-void sub_00000001409FFC40(void*, unsigned int, int);   // 0x00000001409FFC40
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+void UNITS_SetOverlay(void*, unsigned int, int);   // 0x00000001409FFC40
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 
 // 0x0000000140E2FD70
@@ -74,14 +78,14 @@ int sub_0000000140E2FD70(Object_140C9ED20* pArg1, int nArg2, UNIT* pArg3, UNIT* 
         nLevel = 1;
     if (pLocal3->nA2 < 0 || pLocal3->nA2 >= DataTablesGetNumStates(pArg1->n106))
         return 0;
-    if (!StatsGetState(pArg3, pLocal3->nA2))
+    if (!StatsGetState_1409D1C80(pArg3, pLocal3->nA2))
         return 0;
     D2StatListStrc* pLocal4 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg3, pLocal3->nA2);
     if (!pLocal4)
         return 0;
-    int nLocal5 = sub_0000000140914850((Object_140914850*)pLocal4);
+    int nLocal5 = sub_0000000140914850((D2StatListStrc*)pLocal4);
     int nLocal6 = sub_0000000140914810((Object_140914810*)pLocal4);
-    Object_1401B5340* pLocal7 = (Object_1401B5340*)SUNIT_GetServerUnit(pArg1, nLocal6, nLocal5);
+    UNIT* pLocal7 = (UNIT*)SUNIT_GetServerUnit(pArg1, nLocal6, nLocal5);
     int nLocal8 = sub_0000000140AE7590(pArg1->n106, pLocal7, pLocal3->an190[0], nLocal2, nLevel);
     int nLocal9 = (int)sub_000000014040F460(pLocal1->n18, nLocal8, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp", 0xB0B);
     int nLocal10 = StatsGetCurrentStat(pArg4, 6, 0);
@@ -91,7 +95,7 @@ int sub_0000000140E2FD70(Object_140C9ED20* pArg1, int nArg2, UNIT* pArg3, UNIT* 
     nLocal10 += nLocal9;
     nLocal10 = (nLocal10 < 1 ? 1 : nLocal10) < nLocal11 ? nLocal10 < 1 ? 1 : nLocal10 : nLocal11;
     STATLIST_SetUnitStat(pArg4, 6, nLocal10, 0);
-    if (pLocal3->n162 > 0 && pLocal3->n162 < DataTablesGetNumOverlays(pArg1->n106))
-        sub_00000001409FFC40(pArg4, pLocal3->n162, 0);
+    if (pLocal3->wPrgOverlay > 0 && pLocal3->wPrgOverlay < DataTablesGetNumOverlays(pArg1->n106))
+        UNITS_SetOverlay(pArg4, pLocal3->wPrgOverlay, 0);
     return 1;
 }

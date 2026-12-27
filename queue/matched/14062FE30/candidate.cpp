@@ -2,7 +2,6 @@
 
 struct D2DynamicPathStrc;
 struct D2SeedStrc;
-struct Object_1409E85E0;
 struct UNIT;
 
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
@@ -10,7 +9,8 @@ int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 void sub_00000001405F1450(UNIT*, int, int);   // 0x00000001405F1450
 void* sub_000000014061BDA0(UNIT*, int, int, int, int, int, int, int, int);   // 0x000000014061BDA0
-void sub_00000001409E85E0(Object_1409E85E0*, int, void*, int);   // 0x00000001409E85E0
+void sub_00000001409E85E0(D2DynamicPathStrc*, int, void*, int);   // 0x00000001409E85E0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E86B0(D2DynamicPathStrc*);   // 0x00000001409E86B0
 void sub_00000001409EAAD0(void**, int, int, int);   // 0x00000001409EAAD0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
@@ -64,7 +64,7 @@ int sub_000000014062FE30(void* pArg1, void* pArg2)
             sub_0000000140AF0330((UNIT*)pLocal20, nLocal21);
             void* pLocal22 = sub_00000001409F41F0((UNIT*)pLocal20);
             int nLocal23 = sub_0000000140491090((D2SeedStrc*)pLocal7, sub_00000001409E86B0((D2DynamicPathStrc*)pLocal22));
-            sub_00000001409E85E0((Object_1409E85E0*)pLocal22, nLocal23, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x1BE2);
+            sub_00000001409E85E0((D2DynamicPathStrc*)pLocal22, nLocal23, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x1BE2);
             sub_00000001405F1450((UNIT*)pLocal20, 30, nLocal21);
         }
     }

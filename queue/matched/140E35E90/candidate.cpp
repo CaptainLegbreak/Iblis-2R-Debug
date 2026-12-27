@@ -1,5 +1,4 @@
 // Sacrifice: strikes the target; a part of the damage done hurts the paladin, who keeps the least life the skill leaves.
-struct Object_1401B5340;
 struct UNIT;
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -76,13 +75,17 @@ struct D2DamageStrc
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 D2DamageStrc* sub_0000000140C22720(UNIT*, UNIT*);   // 0x0000000140C22720
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014040F460(int, int, int, const char*, int);   // 0x000000014040F460
 // iblis: differs it returns a number, which is used here
 void SUNITDMG_ExecuteEvents(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, int nArg4, D2DamageStrc* ptDamage);   // 0x0000000140C1EED0
 void SUNITDMG_ExecuteMissileDamage(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, D2DamageStrc* ptDamage);   // 0x0000000140C1F9A0
+// iblis: differs the types here are placeholders, and the code is the same
 bool Drain(D2GameStrc*, UNIT*, UNIT*, int, unsigned char);   // 0x0000000140C1E780
 
 // 0x0000000140E35E90
@@ -100,7 +103,7 @@ int sub_0000000140E35E90(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     D2DamageStrc tDamage = {};
     tDamage.tHead.n00 |= 0x1000;
     int nDamage = D2_MIN(StatsGetCurrentStat(hTarget, 6, 0), ptDone->tHead.nPhysicalDamage);
-    int nPercent = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[1], nSkillId, nSkillLevel);
+    int nPercent = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[1], nSkillId, nSkillLevel);
 #line 110 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
     tDamage.tHead.nPhysicalDamage = sub_000000014040F460(nDamage, nPercent, 100, __FILE__, __LINE__);
     int nLeast = ptSkillsTxt->dwParam[3] << 8;

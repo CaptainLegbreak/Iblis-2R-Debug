@@ -1,10 +1,8 @@
 // A demon's charge: runs faster until the frame of the blow, strikes, and starts again.
 struct D2DynamicPathStrc;
-struct Object_1401B5340;
-struct Object_1409E85E0;
+struct UNIT;
 struct Object_1409E9480;
 struct Object_140C9ED20;
-struct UNIT;
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 struct D2GameStrc
@@ -99,13 +97,16 @@ int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
 void sub_00000001409D5F20(D2SkillStrc*, int);   // 0x00000001409D5F20
 void UNITS_SetFrameCount(UNIT*, int);   // 0x00000001409F5E80
 void UNITS_SetAnimationFrame(void*, int);   // 0x00000001409F9160
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001409FB8D0(void*, int);   // 0x00000001409FB8D0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_000000014040F460(int, int, int, const char*, int);   // 0x000000014040F460
 // iblis: differs it returns a number, which is used here
-void sub_00000001409E85E0(Object_1409E85E0*, int, void*, int);   // 0x00000001409E85E0
+void sub_00000001409E85E0(D2DynamicPathStrc*, int, void*, int);   // 0x00000001409E85E0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E9480(Object_1409E9480*, int);   // 0x00000001409E9480
 int PATH_CalculatePath(void*, void*, int, int);   // 0x00000001409E7B60
 int UnitGetActionFrame(UNIT*);   // 0x00000001409F5CC0
@@ -118,6 +119,7 @@ void sub_0000000140BF1EA0(UNIT*, D2DamageStrc*, int, int);   // 0x0000000140BF1E
 int sub_0000000140BF1F90(UNIT*, D2DamageStrc*, int, int);   // 0x0000000140BF1F90
 void SUNITDMG_ExecuteEvents(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, int nArg4, D2DamageStrc* ptDamage);   // 0x0000000140C1EED0
 void SUNITDMG_ExecuteMissileDamage(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, D2DamageStrc* ptDamage);   // 0x0000000140C1F9A0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E60A00
 int SKILLS_SrvDo103_DiabRun(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel)
@@ -141,12 +143,12 @@ int SKILLS_SrvDo103_DiabRun(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int n
         void* ptPath = sub_00000001409F41F0(hUnit);
         if (!ptPath)
             return 0;
-        int nVelocity = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel) << 8;
+        int nVelocity = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel) << 8;
         nVelocity = D2_MAX(nVelocity, 256);
         int nPercent = StatsGetCurrentStat(hUnit, 67, 0);
 #line 1883 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
         nVelocity = sub_000000014040F460(nVelocity, nPercent, 100, __FILE__, __LINE__);
-        sub_00000001409E85E0((Object_1409E85E0*)ptPath, nVelocity, (void*)__FILE__, __LINE__);
+        sub_00000001409E85E0((D2DynamicPathStrc*)ptPath, nVelocity, (void*)__FILE__, __LINE__);
         sub_00000001409E9480((Object_1409E9480*)ptPath, 1);
         PATH_CalculatePath(ptPath, hUnit, 0, 1);
         sub_00000001409D5F20(ptSkill, 1);

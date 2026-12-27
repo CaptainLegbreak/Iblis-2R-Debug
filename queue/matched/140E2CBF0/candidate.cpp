@@ -1,9 +1,8 @@
 // Corpse explosion: takes a part of the corpse's full life as damage to what is around it, some of it as fire.
 struct D2SeedStrc;
 struct Local;
-struct Object_1401B5340;
-struct Object_140BF7980;
 struct UNIT;
+struct Object_140BF7980;
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 // iblis: std:c++17
@@ -114,25 +113,29 @@ struct D2ExplosionStrc
     int nY;                                 // 0x0C
     int nInnerRange;                        // 0x10
 };
-int sub_0000000140E32170(void*, UNIT*);   // 0x0000000140E32170
+int SKILLS_AuraCallback_ApplyCorpseExplosionDamage(void*, UNIT*);   // 0x0000000140E32170
+// iblis: differs the types here are placeholders, and the code is the same
 
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 void sub_0000000140A81DE0(UNIT*);   // 0x0000000140A81DE0
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int STATLIST_GetUnitBaseStat(UNIT*, int, unsigned short);   // 0x0000000140912920
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2UnitLevelSettingsStrc sub_0000000140C99B60(D2GameStrc*, UNIT*);   // 0x0000000140C99B60
-int sub_0000000140A8D820(unsigned char, int, int, int, int, int, void*, int);   // 0x0000000140A8D820
+int DATATBLS_CalculateMonsterStatsByLevel(unsigned char, int, int, int, int, int, void*, int);   // 0x0000000140A8D820
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014040F460(int, int, int, const char*, int);   // 0x000000014040F460
 // iblis: differs it returns a number, which is used here
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
-int sub_00000001409D7240(unsigned char, UNIT*, int, int, int);   // 0x00000001409D7240
+int SKILLS_GetElementalLength(unsigned char, UNIT*, int, int, int);   // 0x00000001409D7240
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BF7980(UNIT*, Object_140BF7980*, int, int, int, int*, int*);   // 0x0000000140BF7980
 bool sub_0000000140BF4C70(D2GameStrc*, UNIT*, D2SkillsTxt*, int, int);   // 0x0000000140BF4C70
 void sub_0000000140BF3D90(void*, UNIT*, int, int, int, int, void*, void*, int, void*, int);   // 0x0000000140BF3D90
@@ -140,7 +143,7 @@ void sub_0000000140BF3D90(void*, UNIT*, int, int, int, int, void*, void*, int, v
 // 0x0000000140E2CBF0
 int sub_0000000140E2CBF0(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nSkillId, int nSkillLevel, unsigned char bSkillFlags)
 {
-    STATES_ToggleState(hTarget, 104, 1);
+    SKILLS_GetPassiveState(hTarget, 104, 1);
     sub_0000000140A81DE0(hTarget);
     const D2SkillsTxt* ptSkillsTxt = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
     if (!ptSkillsTxt)
@@ -152,17 +155,17 @@ int sub_0000000140E2CBF0(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nSk
         int bExpansion = tLevelSettings.nField08 == GameType::Local && tLevelSettings.nField04 == 0 ? 0 : 1;
         D2MonsterInitStrc tInit = {};
 #line 1794 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-        sub_0000000140A8D820(ptGame->gameVersion, UnitGetClassEx(hTarget, __FILE__, __LINE__), bExpansion, tLevelSettings.nDifficulty, StatsGetCurrentStat(hTarget, 12, 0), 1, &tInit, 0);
+        DATATBLS_CalculateMonsterStatsByLevel(ptGame->gameVersion, UnitGetClassEx(hTarget, __FILE__, __LINE__), bExpansion, tLevelSettings.nDifficulty, StatsGetCurrentStat(hTarget, 12, 0), 1, &tInit, 0);
         nCorpseLife = (tInit.nMinimumLife + tInit.nMaximumLife) << 7;
     }
     int nX = UnitGetGameX(hTarget);
     int nY = UnitGetGameY(hTarget);
-    int nRange = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwAuraRangeCalc, nSkillId, nSkillLevel);
+    int nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwAuraRangeCalc, nSkillId, nSkillLevel);
     int nInnerRange = nRange / 2;
     int nOuterRange = (nRange + 1) / 2;
 #line 1806 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    int nMinimum = sub_000000014040F460(sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel), nCorpseLife, 100, __FILE__, __LINE__);
-    int nMaximum = sub_000000014040F460(sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[1], nSkillId, nSkillLevel), nCorpseLife, 100, __FILE__, __LINE__);
+    int nMinimum = sub_000000014040F460(sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel), nCorpseLife, 100, __FILE__, __LINE__);
+    int nMaximum = sub_000000014040F460(sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[1], nSkillId, nSkillLevel), nCorpseLife, 100, __FILE__, __LINE__);
     int nDamage = nMinimum + sub_0000000140491100(UNITS_GetSeed(hTarget), nMaximum - nMinimum);
     int nTargetLevel = StatsGetCurrentStat(hTarget, 12, 0);
     int nUnitLevel = StatsGetCurrentStat(hUnit, 12, 0);
@@ -175,13 +178,13 @@ int sub_0000000140E2CBF0(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nSk
         tDamage.tHead.n00 |= ptSkillsTxt->dwHitFlags;
         tDamage.tHead.wResultFlags |= ptSkillsTxt->wResultFlags;
     }
-    int nElementPercent = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[2], nSkillId, nSkillLevel);
+    int nElementPercent = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[2], nSkillId, nSkillLevel);
     nElementPercent = D2_MIN(D2_MAX(nElementPercent, 0), 100);
     if (nElementPercent > 0 && ptSkillsTxt->n284)
     {
 #line 1829 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
         int nElementDamage = sub_000000014040F460(nDamage, nElementPercent, 100, __FILE__, __LINE__);
-        int nLength = sub_00000001409D7240(ptGame->gameVersion, hUnit, nSkillId, nSkillLevel, 1);
+        int nLength = SKILLS_GetElementalLength(ptGame->gameVersion, hUnit, nSkillId, nSkillLevel, 1);
         sub_0000000140BF7980(hUnit, (Object_140BF7980*)&tDamage, ptSkillsTxt->n284, nElementDamage, nLength, nullptr, nullptr);
 #line 1833 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
         nDamage = sub_000000014040F460(nDamage, 100 - nElementPercent, 100, __FILE__, __LINE__);
@@ -194,6 +197,6 @@ int sub_0000000140E2CBF0(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nSk
     tExplosion.nY = nY;
     if (!sub_0000000140BF4C70(ptGame, hUnit, (D2SkillsTxt*)ptSkillsTxt, nSkillId, nSkillLevel))
 #line 1845 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-        sub_0000000140BF3D90(ptGame, hUnit, nX, nY, nOuterRange, ptSkillsTxt->dwAuraFilter, (void*)&sub_0000000140E32170, &tExplosion, 0, (void*)__FILE__, __LINE__);
+        sub_0000000140BF3D90(ptGame, hUnit, nX, nY, nOuterRange, ptSkillsTxt->dwAuraFilter, (void*)&SKILLS_AuraCallback_ApplyCorpseExplosionDamage, &tExplosion, 0, (void*)__FILE__, __LINE__);
     return 1;
 }

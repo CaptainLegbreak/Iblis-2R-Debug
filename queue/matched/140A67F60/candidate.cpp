@@ -2,10 +2,10 @@
 
 struct Object_140508DE0;
 struct Object_140508DE0_1;
-struct Object_140A67F60;
+struct D2DynamicPathStrc;
 struct Object_140A67F60_1;
 #pragma pack(push, 1)
-struct Object_140A67F60
+struct D2DynamicPathStrc
 {
     char _unk0x00[0x50];
     int n50;                            // 0x50
@@ -38,14 +38,17 @@ struct Object_140A67F60_1
 
 float sub_0000000140508DE0(Object_140508DE0*, Object_140508DE0_1*);   // 0x0000000140508DE0
 void* sub_0000000140534B80(void*);   // 0x0000000140534B80
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014073B010(void*, void*);   // 0x000000014073B010
+// iblis: differs the types here are placeholders, and the code is the same
 float sub_00000001409F1D60(float, float, float, float, float);   // 0x00000001409F1D60
 bool sub_0000000140A67CD0(void*);   // 0x0000000140A67CD0
+// iblis: differs the types here are placeholders, and the code is the same
 float sub_0000000140A69DF0(float*, float*, float*, float, float);   // 0x0000000140A69DF0
 extern "C" float cosf(float);
 
 // 0x0000000140A67F60
-void sub_0000000140A67F60(Object_140A67F60* pArg1, float fArg2)
+void sub_0000000140A67F60(D2DynamicPathStrc* pArg1, float fArg2)
 {
     if (pArg1->nAC)
     {

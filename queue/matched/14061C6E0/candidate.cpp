@@ -3,13 +3,10 @@
 struct D2DynamicPathStrc;
 struct Object_14061C070;
 struct Object_1409E9B00_1;
-struct Object_1409E9C70;
-struct Object_1409F5610;
-struct Object_140A651C0;
+struct UNIT;
 struct ROOM;
 struct Record_1400C5F30;
 struct Room;
-struct UNIT;
 struct Object_14061C6E0;
 struct Object_14061C6E0_1;
 struct Object_14061C6E0_2;
@@ -59,13 +56,15 @@ int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 void* sub_00000001409A2E60(unsigned char, ROOM*, int, int, int(*)(bool,void*,void*), void*, int, int);   // 0x00000001409A2E60
 int sub_00000001409E86B0(D2DynamicPathStrc*);   // 0x00000001409E86B0
 int sub_00000001409E9B00(void*, Object_1409E9B00_1*);   // 0x00000001409E9B00
-unsigned short sub_00000001409E9C70(Object_1409E9C70*);   // 0x00000001409E9C70
+unsigned short sub_00000001409E9C70(D2DynamicPathStrc*);   // 0x00000001409E9C70
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void sub_00000001409F4060(UNIT*, int);   // 0x00000001409F4060
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
-void sub_00000001409F5610(Object_1409F5610*, int);   // 0x00000001409F5610
+void sub_00000001409F5610(UNIT*, int);   // 0x00000001409F5610
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 int GetCachedSizeX(UNIT*);   // 0x00000001409F6FB0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
@@ -73,7 +72,8 @@ void sub_00000001409F97A0(UNIT*, float);   // 0x00000001409F97A0
 void sub_00000001409F9880(UNIT*, float);   // 0x00000001409F9880
 void sub_00000001409F9960(UNIT*, int, int, float);   // 0x00000001409F9960
 int sub_00000001409FB4E0(UNIT*);   // 0x00000001409FB4E0
-int sub_0000000140A651C0(Object_140A651C0*, float, unsigned char);   // 0x0000000140A651C0
+int sub_0000000140A651C0(UNIT*, float, unsigned char);   // 0x0000000140A651C0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140AF0560(UNIT*, int);   // 0x0000000140AF0560
 int MISSILE_GetFramesLeft(UNIT*);   // 0x0000000140AF0670
 void sub_0000000140AF0750(UNIT*, int, float);   // 0x0000000140AF0750
@@ -148,7 +148,7 @@ L_61C7BA:;
         void* pLocal6 = sub_00000001409F41F0((UNIT*)pArg1);
         if (sub_00000001409E86B0((D2DynamicPathStrc*)pLocal6))
         {
-            sub_0000000140A651C0((Object_140A651C0*)pArg1, fArg2, 1);
+            sub_0000000140A651C0((UNIT*)pArg1, fArg2, 1);
         }
         sub_0000000140AF0750((UNIT*)pArg1, 1, fArg2);
         if (MISSILE_GetFramesLeft((UNIT*)pArg1) <= 0)
@@ -184,7 +184,7 @@ L_61C7BA:;
                     int nLocal10 = pLocal2->n1A0 - pLocal2->n154;
                     if (nLocal10 > 0)
                     {
-                        sub_00000001409F5610((Object_1409F5610*)pArg1, nLocal10);
+                        sub_00000001409F5610((UNIT*)pArg1, nLocal10);
                     }
                 }
             }
@@ -194,7 +194,7 @@ L_61C7BA:;
         {
             break;
         }
-        unsigned short nLocal12 = sub_00000001409E9C70((Object_1409E9C70*)pLocal6);
+        unsigned short nLocal12 = sub_00000001409E9C70((D2DynamicPathStrc*)pLocal6);
         if (nLocal12 & 5)
         {
             sub_00000001406198A0((UNIT*)pArg1, 0, 1);

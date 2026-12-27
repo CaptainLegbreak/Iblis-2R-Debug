@@ -9,14 +9,14 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Object_140B5AEA0_1;
-struct Object_140B5B080;
+struct D2DrlgLevelStrc;
 struct Object_140B5B080_1;
 struct Object_140B5B080_1
 {
     char _unk0x00[0x4];
     int n04;                                // 0x04
 };
-struct Object_140B5B080
+struct D2DrlgLevelStrc
 {
     char _unk0x00[0x48];
     Object_140B5B080_1* p48;                // 0x48
@@ -28,7 +28,7 @@ int sub_0000000140B5AEA0(Object_140B5AEA0_1*);   // 0x0000000140B5AEA0
 // iblis: differs this caller does not show the class behind the pointer
 
 // 0x0000000140B5B080
-void* sub_0000000140B5B080(Object_140B5B080* pArg1, int nArg2)
+void* sub_0000000140B5B080(D2DrlgLevelStrc* pArg1, int nArg2)
 {
     if (!pArg1)
     {

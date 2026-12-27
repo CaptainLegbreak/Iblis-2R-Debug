@@ -6,7 +6,6 @@ struct D2ClientStrc;
 struct D2GameStrc;
 struct D2QuestDataStrc;
 struct Object_140C9B880;
-struct Object_140DA06A0;
 struct Object_140DA07C0;
 struct UNIT;
 struct Object_140E0FE20;
@@ -63,16 +62,20 @@ struct Object_140E0FE20_3
 extern char g_00000001499DDBA0[];   // 0x00000001499DDBA0
 int sub_00000001409A5180(void**, int, int);   // 0x00000001409A5180
 void sub_00000001409A5220(void*, int, int);   // 0x00000001409A5220
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409A52B0(void*, int, int);   // 0x00000001409A52B0
 void sub_00000001409A5340(void*, int);   // 0x00000001409A5340
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void* sub_0000000140BC9360(void*, void*);   // 0x0000000140BC9360
+// iblis: differs the types here are placeholders, and the code is the same
 void SCMD_SendPacket0x5D(void*, void*);   // 0x0000000140C78E20
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 UNIT* SUNIT_IterateUnitsOfType(Object_140C9B880*, int, void*, void*);   // 0x0000000140C9B880
 void* QUESTS_CreateItem(void*, void*, int, int, int, int);   // 0x0000000140D9FF00
+// iblis: differs the types here are placeholders, and the code is the same
 void QUESTS_UnitIterate(D2QuestDataStrc*, int, UNIT*, int(*)(D2GameStrc*,UNIT*,void*), bool);   // 0x0000000140DA0340
-void QUESTS_StateDebug(Object_140DA06A0*, int, void*, int);   // 0x0000000140DA06A0
+void QUESTS_StateDebug(D2QuestDataStrc*, int, void*, int);   // 0x0000000140DA06A0
+// iblis: differs the types here are placeholders, and the code is the same
 void QUESTS_AddPlayerGUID(Object_140DA07C0*, int);   // 0x0000000140DA07C0
 void QUESTS_NPCActivateSpeeches(void*, void*, void*);   // 0x0000000140DA11D0
 int sub_0000000140E0FBD0(void*, void*, void*);   // 0x0000000140E0FBD0
@@ -91,7 +94,7 @@ void ACT5Q2_Callback11_ScrollMessage(void* pArg1, Object_140E0FE20_1* pArg2)
         if (nLocal4 == 0x4E80)
         {
             pLocal2->n84 = 1;
-            QUESTS_StateDebug((Object_140DA06A0*)pLocal1, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q2.cpp", 220);
+            QUESTS_StateDebug((D2QuestDataStrc*)pLocal1, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q2.cpp", 220);
             SUNIT_IterateUnitsOfType((Object_140C9B880*)pLocal1->p08, 0, 0, (void*)sub_0000000140E0FD50);
             QUESTS_NPCActivateSpeeches(pArg2->p00, pArg2->p18, pArg2->p10);
             return;
@@ -106,7 +109,7 @@ void ACT5Q2_Callback11_ScrollMessage(void* pArg1, Object_140E0FE20_1* pArg2)
             {
                 if (pLocal1->n14 != 5)
                 {
-                    QUESTS_StateDebug((Object_140DA06A0*)pLocal1, 5, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q2.cpp", 259);
+                    QUESTS_StateDebug((D2QuestDataStrc*)pLocal1, 5, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q2.cpp", 259);
                     ((void (*)(void*))pLocal1->p308)(pLocal1);
                     pLocal1->n1C = 0;
                     QUESTS_UnitIterate((D2QuestDataStrc*)pLocal1, 13, 0, (int(*)(D2GameStrc*,UNIT*,void*))sub_0000000140E0FBD0, 0);

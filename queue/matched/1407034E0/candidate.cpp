@@ -9,7 +9,6 @@
 
 struct D2SkillsTxt;
 struct Object_140468C10;
-struct Object_140709030;
 struct UNIT;
 struct Object_1407034E0;
 struct Object_1407034E0
@@ -50,7 +49,8 @@ void* sub_00000001407050B0(int, void*, int, int, int, int, int, int, int);   // 
 void sub_0000000140708CF0(UNIT*, int, int);   // 0x0000000140708CF0
 unsigned char sub_0000000140708E30(UNIT*, int);   // 0x0000000140708E30
 void sub_0000000140708F50(UNIT*, int, int);   // 0x0000000140708F50
-bool sub_0000000140709030(Object_140709030*);   // 0x0000000140709030
+bool sub_0000000140709030(D2SkillsTxt*);   // 0x0000000140709030
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409D4B10(UNIT*, void*);   // 0x00000001409D4B10
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
@@ -180,7 +180,7 @@ int SKILLS_DoClientSkill(void* pArg1, int nArg2, int nArg3, int nArg4, unsigned 
         {
             sub_0000000140708F50((UNIT*)pArg1, nLocal27, nArg2);
         }
-        if (!sub_0000000140709030((Object_140709030*)pLocal2) || pLocal2->a24[4] & ((int*)gdwBitMasks)[5])
+        if (!sub_0000000140709030((D2SkillsTxt*)pLocal2) || pLocal2->a24[4] & ((int*)gdwBitMasks)[5])
         {
             sub_0000000140708CF0((UNIT*)pArg1, nArg2, nArg3);
         }

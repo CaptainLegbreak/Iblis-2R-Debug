@@ -2,7 +2,7 @@
 #include "D2Assert.h"
 
 struct Object_140CAB2E0;
-struct Object_140CAB6B0;
+struct D2GameStrc;
 struct ROOM;
 struct UNIT;
 // iblis: std:c++17
@@ -54,7 +54,8 @@ void MonsterUniqueSetFlag(UNIT*, unsigned short, bool);   // 0x0000000140A80670
 void sub_0000000140CAB2E0(Object_140CAB2E0*, UNIT*);   // 0x0000000140CAB2E0
 GameCreateInfo sub_0000000140C99B60(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140C99B60
 // iblis: differs the assert names this record gameCreateInfo; its type is written out in this unit
-void sub_0000000140CAB6B0(Object_140CAB6B0*, UNIT*, void*);   // 0x0000000140CAB6B0
+void sub_0000000140CAB6B0(D2GameStrc*, UNIT*, void*);   // 0x0000000140CAB6B0
+// iblis: differs the types here are placeholders, and the code is the same
 void MONSTERUNIQUE_AssignRandomUMods(D2GameStrc* ptGame, UNIT* hUnit, int nArg3, int nMinimum, int nMaximum, D2UModWeightsStrc tWeights);   // 0x0000000140CABFA0
 // iblis: differs it takes the weights by value
 void sub_0000000140CAFF80(void*, void*, void*, void*);   // 0x0000000140CAFF80
@@ -76,7 +77,7 @@ void MONSTERUNIQUE_MakeUnique(D2GameStrc* ptGame, UNIT* hUnit)
     sub_0000000140CAB2E0((Object_140CAB2E0*)ptGame, hUnit);
     const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
     D2UModWeightsStrc tWeights;
-    sub_0000000140CAB6B0((Object_140CAB6B0*)ptGame, hUnit, &tWeights);
+    sub_0000000140CAB6B0((D2GameStrc*)ptGame, hUnit, &tWeights);
     MONSTERUNIQUE_AssignRandomUMods(ptGame, hUnit, 1, gameCreateInfo.bDifficultyLevel + 1, gameCreateInfo.bDifficultyLevel + 1, tWeights);
     sub_0000000140CAFF80(ptGame, UnitGetRoom(hUnit), nullptr, hUnit);
     sub_00000001409F5990(hUnit, 1);

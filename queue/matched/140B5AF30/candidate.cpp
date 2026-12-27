@@ -8,7 +8,7 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_140B5AF30;
+struct D2DrlgLevelStrc;
 struct Object_140B5AF30_1;
 struct Object_140B5AF30_1
 {
@@ -17,7 +17,7 @@ struct Object_140B5AF30_1
     char _unk0x08[0x8];
     long long n10;                          // 0x10
 };
-struct Object_140B5AF30
+struct D2DrlgLevelStrc
 {
     char _unk0x00[0x48];
     Object_140B5AF30_1* p48;                // 0x48
@@ -26,9 +26,10 @@ struct Object_140B5AF30
 void sub_00000001409A7A00();   // 0x00000001409A7A00
 void sub_00000001409AC000();   // 0x00000001409AC000
 int sub_0000000140B5AEA0(void*);   // 0x0000000140B5AEA0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140B5AF30
-void* sub_0000000140B5AF30(Object_140B5AF30* pArg1, int nArg2, int nArg3, int nArg4)
+void* sub_0000000140B5AF30(D2DrlgLevelStrc* pArg1, int nArg2, int nArg3, int nArg4)
 {
     if (!pArg1)
     {

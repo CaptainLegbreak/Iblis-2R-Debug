@@ -22,10 +22,9 @@ struct Object_1405E0170_2;
 struct Object_1406A5210;
 struct Object_1408F7190_1;
 struct Object_1409F4B40;
-struct Object_1409F8D40;
+struct UNIT;
 struct Object_142A47E70;
 struct Registry_1409A3300;
-struct UNIT;
 struct Object_1405E09A0;
 struct Object_1405E09A0_1;
 struct Object_1405E09A0_2;
@@ -402,7 +401,8 @@ void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 D2GfxLightStrc* UNITS_GetLight(UNIT const*);   // 0x00000001409F5380
 int sub_00000001409F7610(void*);   // 0x00000001409F7610
 // iblis: differs structs passed by value are written the way the compiler passes them
-void* sub_00000001409F8D40(Object_1409F8D40*);   // 0x00000001409F8D40
+void* sub_00000001409F8D40(UNIT*);   // 0x00000001409F8D40
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char sub_0000000140A43D20(UNIT*);   // 0x0000000140A43D20
 UNIT* INVENTORY_GetFirstItem(D2InventoryStrc const*);   // 0x0000000140A6F520
 void* sub_0000000140A72320(UNIT*);   // 0x0000000140A72320
@@ -774,7 +774,7 @@ void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
             void* pLocal28 = UNITS_GetLight((UNIT const*)pLocal27);
             if (pLocal28)
             {
-                sub_00000001409F8D40((Object_1409F8D40*)pLocal27);
+                sub_00000001409F8D40((UNIT*)pLocal27);
                 sub_0000000140468C10((Object_140468C10*)pLocal28);
             }
         }

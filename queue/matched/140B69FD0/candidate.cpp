@@ -9,7 +9,7 @@ struct VerifySite { const char* szFile; int nLine; const char* szMessage; const 
         return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
 
 struct D2SeedStrc;
-struct Object_1409A68D0;
+struct D2DrlgStrc;
 struct Object_140B69E40;
 struct Object_140B69E40_1;
 struct Object_140B69F70;
@@ -111,7 +111,8 @@ void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
 // iblis: differs all eight bytes of the result are used here
 int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
-void* sub_00000001409A68D0(unsigned char, Object_1409A68D0*, int);   // 0x00000001409A68D0
+void* sub_00000001409A68D0(unsigned char, D2DrlgStrc*, int);   // 0x00000001409A68D0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409A9BA0(void*, void*);   // 0x00000001409A9BA0
 int* sub_00000001409A9CD0(char const*, unsigned long long);   // 0x00000001409A9CD0
 void* sub_00000001409AF830(unsigned char, int);   // 0x00000001409AF830
@@ -670,7 +671,7 @@ L_B6A736:;
     nLocal14 = 0;
     for (; nLocal14 < 3; ++nLocal14)
     {
-        pLocal55 = (Object_140B69FD0_11*)sub_00000001409A68D0(nArg1, (Object_1409A68D0*)pLocal5, nLocal14 + 76);
+        pLocal55 = (Object_140B69FD0_11*)sub_00000001409A68D0(nArg1, (D2DrlgStrc*)pLocal5, nLocal14 + 76);
         pLocal55->p1D8 = tLocal16.a00[nLocal14].p40;
         pLocal55->n1D0 = tLocal16.a00[nLocal14].n48;
         memcpy(&pLocal55->n24, &tLocal16.a00[nLocal14], 16);

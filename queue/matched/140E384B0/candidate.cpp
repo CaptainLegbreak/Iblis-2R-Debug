@@ -1,9 +1,8 @@
 // Vengeance: strikes the target with parts of the weapon's damage as fire, lightning and cold.
 #include "D2Assert.h"
 
-struct Object_1401B5340;
-struct Object_140C1E5D0;
 struct UNIT;
+struct D2DamageStrc;
 struct D2GameStrc
 {
     char _unk0x000[0x106];
@@ -90,17 +89,22 @@ struct D2DamageStrc
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
-UNIT* Validate(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 short sub_0000000140C1EC00(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, int nToHit, bool bArg5, int nArg6);   // 0x0000000140C1EC00
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D68B0(UNIT*, int, int);   // 0x00000001409D68B0
 int sub_0000000140C22840(UNIT*, int, UNIT*, int, int, int, int, unsigned char);   // 0x0000000140C22840
 int sub_0000000140E3B660(UNIT* hUnit);   // 0x0000000140E3B660
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_000000014040F460(int, int, int, const char*, int);   // 0x000000014040F460
 // iblis: differs it returns a number, which is used here
-int sub_00000001409D7240(unsigned char, UNIT*, int, int, int);   // 0x00000001409D7240
-void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, Object_140C1E5D0*, unsigned char);   // 0x0000000140C1E5D0
+int SKILLS_GetElementalLength(unsigned char, UNIT*, int, int, int);   // 0x00000001409D7240
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, D2DamageStrc*, unsigned char);   // 0x0000000140C1E5D0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E384B0
 int sub_0000000140E384B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel)
@@ -113,7 +117,7 @@ int sub_0000000140E384B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     D2_ASSERT(hSkill);
     if (!hSkill)
         return 0;
-    UNIT* hTarget = Validate(ptGame, hUnit);
+    UNIT* hTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
     if (!hTarget)
         return 1;
     D2DamageStrc tDamage = {};
@@ -125,7 +129,7 @@ int sub_0000000140E384B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         tDamage.tHead.wResultFlags |= ptSkill->wResultFlags;
         tDamage.tHead.n00 |= ptSkill->dwHitFlags;
         int nWeaponDamage = sub_0000000140E3B660(hUnit);
-        int nFirePercent = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwCalc[0], nSkillId, nSkillLevel);
+        int nFirePercent = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[0], nSkillId, nSkillLevel);
         if (nFirePercent)
         {
             int nMastery = StatsGetCurrentStat(hUnit, 329, 0);
@@ -135,7 +139,7 @@ int sub_0000000140E384B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         }
 #line 1298 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
         tDamage.tHead.n20 += sub_000000014040F460(nWeaponDamage, nFirePercent, 100, __FILE__, __LINE__);
-        int nColdPercent = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwCalc[1], nSkillId, nSkillLevel);
+        int nColdPercent = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[1], nSkillId, nSkillLevel);
         if (nColdPercent)
         {
             int nMastery = StatsGetCurrentStat(hUnit, 331, 0);
@@ -145,7 +149,7 @@ int sub_0000000140E384B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         }
 #line 1309 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
         tDamage.tHead.n34 += sub_000000014040F460(nWeaponDamage, nColdPercent, 100, __FILE__, __LINE__);
-        int nLightningPercent = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwCalc[2], nSkillId, nSkillLevel);
+        int nLightningPercent = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[2], nSkillId, nSkillLevel);
         if (nLightningPercent)
         {
             int nMastery = StatsGetCurrentStat(hUnit, 330, 0);
@@ -155,7 +159,7 @@ int sub_0000000140E384B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         }
 #line 1320 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
         tDamage.tHead.n2C += sub_000000014040F460(nWeaponDamage, nLightningPercent, 100, __FILE__, __LINE__);
-        tDamage.tTail.n00 += sub_00000001409D7240(ptGame->gameVersion, hUnit, nSkillId, nSkillLevel, 1);
+        tDamage.tTail.n00 += SKILLS_GetElementalLength(ptGame->gameVersion, hUnit, nSkillId, nSkillLevel, 1);
         D2SkillStrc* ptSkillData = hSkill;
         int nTurn = ptSkillData->nParam1;
         switch (nTurn)
@@ -172,6 +176,6 @@ int sub_0000000140E384B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         }
         ptSkillData->nParam1 = (nTurn + 1) % 3;
     }
-    sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (Object_140C1E5D0*)&tDamage, 128);
+    sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (D2DamageStrc*)&tDamage, 128);
     return 1;
 }

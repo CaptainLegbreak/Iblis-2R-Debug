@@ -3,26 +3,19 @@
 struct Object_1403A95A0;
 struct UNIT;
 struct Object_14039C3D0;
-struct Object_14039C3D0_1;
 struct Object_14039C3D0_2;
-struct Object_14039C3D0_3;
 struct Object_14039C3D0
 {
     void* _unk0x00[128];
-};
-struct Object_14039C3D0_1
-{
-    char _unk0x00[0x158];
-    void* p158;                         // 0x158
 };
 struct Object_14039C3D0_2
 {
     void* _unk0x00[128];
 };
-struct Object_14039C3D0_3
+struct UNIT
 {
     char _unk0x00[0x158];
-    void* p158;                         // 0x158
+    void* pListNext;                    // 0x158
 };
 
 extern char g_0000000145BD5B98[];   // 0x0000000145BD5B98
@@ -41,12 +34,12 @@ void* sub_000000014039C3D0()
         int nLocal2 = 0;
         for (; nLocal2 < 128; ++nLocal2)
         {
-            Object_14039C3D0_1* pLocal3 = (Object_14039C3D0_1*)((long long*)((Object_14039C3D0*)g_0000000149D2C700 + ((int*)g_0000000145BD5B98)[nLocal1]))[nLocal2];
+            UNIT* pLocal3 = (UNIT*)((long long*)((Object_14039C3D0*)g_0000000149D2C700 + ((int*)g_0000000145BD5B98)[nLocal1]))[nLocal2];
             while (pLocal3)
             {
-                void* pLocal4 = pLocal3->p158;
+                void* pLocal4 = pLocal3->pListNext;
                 sub_00000001403A0440((UNIT*)pLocal3);
-                pLocal3 = (Object_14039C3D0_1*)pLocal4;
+                pLocal3 = (UNIT*)pLocal4;
                 ((long long*)((Object_14039C3D0*)g_0000000149D2C700 + ((int*)g_0000000145BD5B98)[nLocal1]))[nLocal2] = (long long)pLocal3;
             }
         }
@@ -57,12 +50,12 @@ void* sub_000000014039C3D0()
         int nLocal5 = 0;
         for (; nLocal5 < 128; ++nLocal5)
         {
-            Object_14039C3D0_3* pLocal6 = (Object_14039C3D0_3*)((long long*)((Object_14039C3D0_2*)g_0000000149D2DF00 + ((int*)g_0000000145BD5B98)[nLocal1]))[nLocal5];
+            UNIT* pLocal6 = (UNIT*)((long long*)((Object_14039C3D0_2*)g_0000000149D2DF00 + ((int*)g_0000000145BD5B98)[nLocal1]))[nLocal5];
             while (pLocal6)
             {
-                void* pLocal7 = pLocal6->p158;
+                void* pLocal7 = pLocal6->pListNext;
                 sub_00000001403A0440((UNIT*)pLocal6);
-                pLocal6 = (Object_14039C3D0_3*)pLocal7;
+                pLocal6 = (UNIT*)pLocal7;
                 ((long long*)((Object_14039C3D0_2*)g_0000000149D2DF00 + ((int*)g_0000000145BD5B98)[nLocal1]))[nLocal5] = (long long)pLocal6;
             }
         }

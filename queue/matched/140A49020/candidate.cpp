@@ -9,18 +9,12 @@ struct UNIT;
 struct Object_140A49020;
 struct Object_140A49020_1;
 struct Object_140A49020_2;
-struct Object_140A49020_3;
 struct Object_140A49020_4;
 struct Object_140A49020_5;
-struct Object_140A49020_6;
 struct Object_140A49020_7;
-struct Object_140A49020_8;
 struct Object_140A49020_9;
-struct Object_140A49020_10;
 struct Object_140A49020_11;
-struct Object_140A49020_12;
 struct Object_140A49020_13;
-struct Object_140A49020_14;
 struct Object_140A49020
 {
     char _unk0x00[0x4B0];
@@ -37,11 +31,6 @@ struct Object_140A49020_2
     short n2A;                          // 0x2A
     unsigned char n2C;                  // 0x2C
 };
-struct Object_140A49020_3
-{
-    char _unk0x00[0x151];
-    unsigned char n151;                 // 0x151
-};
 struct Object_140A49020_4
 {
     char _unk0x00[0x56];
@@ -51,22 +40,10 @@ struct Object_140A49020_5
 {
     unsigned char n00;                  // 0x00
 };
-struct Object_140A49020_6
-{
-    char _unk0x00[0x151];
-    unsigned char n151;                 // 0x151
-    unsigned char n152;                 // 0x152
-};
 struct Object_140A49020_7
 {
     char _unk0x00[0x56];
     unsigned char n56;                  // 0x56
-};
-struct Object_140A49020_8
-{
-    char _unk0x00[0x151];
-    unsigned char n151;                 // 0x151
-    unsigned char n152;                 // 0x152
 };
 struct Object_140A49020_9
 {
@@ -74,30 +51,18 @@ struct Object_140A49020_9
     char n3C;                           // 0x3C
     char n3D;                           // 0x3D
 };
-struct Object_140A49020_10
-{
-    char _unk0x00[0x151];
-    unsigned char n151;                 // 0x151
-    unsigned char n152;                 // 0x152
-};
 struct Object_140A49020_11
 {
     char _unk0x00[0x44];
     char n44;                           // 0x44
     char n45;                           // 0x45
 };
-struct Object_140A49020_12
-{
-    char _unk0x00[0x151];
-    unsigned char n151;                 // 0x151
-    unsigned char n152;                 // 0x152
-};
 struct Object_140A49020_13
 {
     char _unk0x00[0x56];
     unsigned char n56;                  // 0x56
 };
-struct Object_140A49020_14
+struct D2ItemsTxt
 {
     char _unk0x00[0x151];
     unsigned char n151;                 // 0x151
@@ -164,7 +129,7 @@ void* ITEMS_GetColor(void* pArg1, void* pArg2, Object_140A49020_5* pArg3, int nA
                 {
                     int nLocal7 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x1462);
                     unsigned char nLocal8 = UnitGetGameVersion((UNIT const*)pArg2);
-                    Object_140A49020_3* pLocal9 = (Object_140A49020_3*)DataTables_GetItemsTxt(nLocal8, nLocal7);
+                    D2ItemsTxt* pLocal9 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal8, nLocal7);
                     if (pLocal9)
                     {
                         return sub_0000000143EAA5B0(pLocal9->n151, pLocal6->n2C);
@@ -187,7 +152,7 @@ void* ITEMS_GetColor(void* pArg1, void* pArg2, Object_140A49020_5* pArg3, int nA
                 {
                     int nLocal14 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x1479);
                     unsigned char nLocal15 = UnitGetGameVersion((UNIT const*)pArg2);
-                    Object_140A49020_6* pLocal16 = (Object_140A49020_6*)DataTables_GetItemsTxt(nLocal15, nLocal14);
+                    D2ItemsTxt* pLocal16 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal15, nLocal14);
                     pArg3->n00 = sub_0000000140A501F0(pLocal16->n151, pLocal13->n56);
                     if (nArg4)
                     {
@@ -209,7 +174,7 @@ void* ITEMS_GetColor(void* pArg1, void* pArg2, Object_140A49020_5* pArg3, int nA
                 {
                     int nLocal20 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x1489);
                     unsigned char nLocal21 = UnitGetGameVersion((UNIT const*)pArg2);
-                    Object_140A49020_8* pLocal22 = (Object_140A49020_8*)DataTables_GetItemsTxt(nLocal21, nLocal20);
+                    D2ItemsTxt* pLocal22 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal21, nLocal20);
                     pArg3->n00 = sub_0000000140A501F0(pLocal22->n151, pLocal19->n56);
                     if (nArg4)
                     {
@@ -227,7 +192,7 @@ void* ITEMS_GetColor(void* pArg1, void* pArg2, Object_140A49020_5* pArg3, int nA
         {
             int nLocal23 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x1496);
             unsigned char nLocal24 = UnitGetGameVersion((UNIT const*)pArg2);
-            Object_140A49020_10* pLocal25 = (Object_140A49020_10*)DataTables_GetItemsTxt(nLocal24, nLocal23);
+            D2ItemsTxt* pLocal25 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal24, nLocal23);
             if (!pLocal25)
             {
                 return 0;
@@ -263,7 +228,7 @@ void* ITEMS_GetColor(void* pArg1, void* pArg2, Object_140A49020_5* pArg3, int nA
         {
             int nLocal29 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x14B4);
             unsigned char nLocal30 = UnitGetGameVersion((UNIT const*)pArg2);
-            Object_140A49020_12* pLocal31 = (Object_140A49020_12*)DataTables_GetItemsTxt(nLocal30, nLocal29);
+            D2ItemsTxt* pLocal31 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal30, nLocal29);
             if (!pLocal31)
             {
                 return 0;
@@ -316,7 +281,7 @@ void* ITEMS_GetColor(void* pArg1, void* pArg2, Object_140A49020_5* pArg3, int nA
         {
             int nLocal42 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x14E2);
             unsigned char nLocal43 = UnitGetGameVersion((UNIT const*)pArg2);
-            Object_140A49020_14* pLocal44 = (Object_140A49020_14*)DataTables_GetItemsTxt(nLocal43, nLocal42);
+            D2ItemsTxt* pLocal44 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal43, nLocal42);
             pArg3->n00 = sub_0000000140A501F0(pLocal44->n151, pLocal41->n56);
             if (nArg4)
             {

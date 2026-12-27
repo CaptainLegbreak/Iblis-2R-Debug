@@ -16,7 +16,7 @@ struct Object_140594230_7;
 struct Object_140594230_8;
 struct Object_140594230_9;
 struct Object_140594230_10;
-struct Object_140594230_11;
+struct D2MonStatsTxt;
 struct Object_140594230_12;
 struct Object_140383FB0
 {
@@ -92,7 +92,7 @@ struct Object_140594230_10
 {
     long long _unk0x00[32];
 };
-struct Object_140594230_11
+struct D2MonStatsTxt
 {
     char _unk0x00[0x36];
     unsigned short n36;                 // 0x36
@@ -439,7 +439,7 @@ void sub_0000000140594230()
                     Object_140594230_7* pLocal49 = (Object_140594230_7*)sub_00000001403A85A0(nLocal48, nLocal47);
                     int nLocal50 = pLocal49->n32;
                     unsigned char nLocal51 = ((Object_140594230*)GetGlobalInitParams())->n9CF;
-                    Object_140594230_11* pLocal52 = (Object_140594230_11*)sub_00000001403A85A0(nLocal51, nLocal50);
+                    D2MonStatsTxt* pLocal52 = (D2MonStatsTxt*)sub_00000001403A85A0(nLocal51, nLocal50);
                     Object_140594230_8 tLocal53;
                     sub_00000001403BE0C0(&tLocal53, sub_0000000140F44550(pLocal49->n36));
                     char aLocal54[780];

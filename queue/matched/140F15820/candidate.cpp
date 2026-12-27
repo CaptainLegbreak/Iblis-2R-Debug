@@ -3,17 +3,17 @@
 struct D2GameStrc;
 struct D2QuestDataStrc;
 struct Object_140F15820;
-struct Object_140F15820_1;
+struct D2QuestArgStrc;
 struct UNIT;
-struct Object_140F15820_1
+struct D2QuestArgStrc
 {
-    void* p00;                              // 0x00
+    void* ptGame;                       // 0x00
     char _unk0x08[0x10];
     void* p18;                              // 0x18
     char _unk0x20[0x8];
-    int n28;                                // 0x28
+    int nOldLevelId;                    // 0x28
     char _unk0x2C[0x4];
-    int n30;                                // 0x30
+    int nNewLevelId;                    // 0x30
 };
 struct Object_140F15820
 {
@@ -32,29 +32,34 @@ struct D2QuestDataStrc
     char _unk0x15[0x7];
     unsigned char nStatusFlags;             // 0x1C
     char _unk0x1D[0x3];
-    unsigned char n20;                      // 0x20
+    unsigned char tState;               // 0x20
     char _unk0x21[0x24F];
     void* ap270[1];                         // 0x270
     char _unk0x278[0x78];
-    int n2F0;                               // 0x2F0
+    int nQuestFlag;                     // 0x2F0
 };
 
 int sub_00000001409A5180(void*, int, int);   // 0x00000001409A5180
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140BC9360(void*, void*);   // 0x0000000140BC9360
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* SUNIT_IterateUnitsOfType(D2GameStrc*, int, void*, int(*)(D2GameStrc*,UNIT*,void*));   // 0x0000000140C9B880
+// iblis: differs the types here are placeholders, and the code is the same
 void QUESTS_UnitIterate(D2QuestDataStrc*, int, UNIT*, int(*)(D2GameStrc*,UNIT*,void*), bool);   // 0x0000000140DA0340
 void QUESTS_StateDebug(D2QuestDataStrc*, int, char const*, int);   // 0x0000000140DA06A0
-int sub_0000000140DA0B20(void*, void*);   // 0x0000000140DA0B20
+// iblis: differs the types here are placeholders, and the code is the same
+int QUESTS_QuickRemovePlayerGUID(void*, void*);   // 0x0000000140DA0B20
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140F149F0(void*, void*, void*);   // 0x0000000140F149F0
 int sub_0000000140F14B60(D2GameStrc*, void*, void*);   // 0x0000000140F14B60
 
 // 0x0000000140F15820
-void sub_0000000140F15820(D2QuestDataStrc* pArg1, Object_140F15820_1* pArg2)
+void sub_0000000140F15820(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg2)
 {
     D2QuestDataStrc* pLocal1 = pArg1;
-    Object_140F15820* pLocal2 = (Object_140F15820*)(&pLocal1->n20);
-    int nLocal3 = pArg2->n28;
-    int nLocal4 = pArg2->n30;
+    Object_140F15820* pLocal2 = (Object_140F15820*)(&pLocal1->tState);
+    int nLocal3 = pArg2->nOldLevelId;
+    int nLocal4 = pArg2->nNewLevelId;
     if (nLocal4 == 8)
     {
         if (!pLocal1->bNotIntro)
@@ -79,11 +84,11 @@ void sub_0000000140F15820(D2QuestDataStrc* pArg1, Object_140F15820_1* pArg2)
     }
     if (nLocal3 == 1)
     {
-        sub_0000000140DA0B20(pLocal1, pArg2);
+        QUESTS_QuickRemovePlayerGUID(pLocal1, pArg2);
         if (pLocal1->fState == 2)
         {
-            void* pLocal6 = sub_0000000140BC9360(pArg2->p00, pArg2->p18);
-            if (sub_00000001409A5180(pLocal6, pLocal1->n2F0, 0) == 1 || sub_00000001409A5180(pLocal6, pLocal1->n2F0, 1) == 1)
+            void* pLocal6 = sub_0000000140BC9360(pArg2->ptGame, pArg2->p18);
+            if (sub_00000001409A5180(pLocal6, pLocal1->nQuestFlag, 0) == 1 || sub_00000001409A5180(pLocal6, pLocal1->nQuestFlag, 1) == 1)
                 return;
             QUESTS_StateDebug(pLocal1, 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q1.cpp", 588);
             SUNIT_IterateUnitsOfType(pLocal1->pGame, 0, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))sub_0000000140F14B60);

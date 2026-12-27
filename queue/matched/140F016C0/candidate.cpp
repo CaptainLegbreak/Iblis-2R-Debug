@@ -1,6 +1,6 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_140D77FF0_1;
+struct D2GameStrc;
 struct Object_140F0EFB0_1;
 struct UNIT;
 struct Object_140F016C0;
@@ -60,15 +60,20 @@ struct Object_140F016C0_8
 
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_0000000140CC37F0(void*, void*);   // 0x0000000140CC37F0
-void sub_0000000140D77FF0(Object_140D77FF0_1*, void*, void*, void*, unsigned char);   // 0x0000000140D77FF0
+// iblis: differs the pointer types here are ours, and the code is the same
+void sub_0000000140D77FF0(D2GameStrc*, void*, void*, void*, unsigned char);   // 0x0000000140D77FF0
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000140DECED0(void*);   // 0x0000000140DECED0
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000140DECF40(void*);   // 0x0000000140DECF40
+// iblis: differs the pointer types here are ours, and the code is the same
 void sub_0000000140F01A80(void*, void*, void*, void*);   // 0x0000000140F01A80
 bool sub_0000000140F0AF80(void*, void*, void*);   // 0x0000000140F0AF80
 bool sub_0000000140F0B060(void*, void*, void*);   // 0x0000000140F0B060
 void* sub_0000000140F0B5B0(void*, void*);   // 0x0000000140F0B5B0
 void* sub_0000000140F0B7F0(void*, void*);   // 0x0000000140F0B7F0
 void* sub_0000000140F0EC40(void*);   // 0x0000000140F0EC40
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000140F0EFB0(Object_140F0EFB0_1*);   // 0x0000000140F0EFB0
 
 // 0x0000000140F016C0
@@ -121,7 +126,7 @@ void sub_0000000140F016C0(void* pArg1, void* pArg2, void* pArg3)
         }
         if (nLocal4)
         {
-            sub_0000000140D77FF0((Object_140D77FF0_1*)pArg1, pArg2, (void*)sub_0000000140F01A80, pLocal1, 0);
+            sub_0000000140D77FF0((D2GameStrc*)pArg1, pArg2, (void*)sub_0000000140F01A80, pLocal1, 0);
         }
         break;
     }

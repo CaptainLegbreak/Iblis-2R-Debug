@@ -3,8 +3,7 @@
 
 struct D2GameStrc;
 struct Object_14095E090_1;
-struct Object_140E045F0;
-struct Object_140E045F0_1;
+struct D2PetItemStrc;
 struct UNIT;
 // iblis: std:c++17
 enum class GameVersion : unsigned char
@@ -48,7 +47,8 @@ GameCreateInfo sub_0000000140C99B60(D2GameStrc* ptGame, UNIT* hUnit);   // 0x000
 unsigned char UnitGetGameVersion(const UNIT*);   // 0x00000001409F3830
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void* DataTablesGetItemStatsByCode(unsigned char, unsigned int, Object_14095E090_1*);   // 0x000000014095E090
-void sub_0000000140E045F0(Object_140E045F0*, UNIT*, Object_140E045F0_1*, int, int);   // 0x0000000140E045F0
+void sub_0000000140E045F0(D2GameStrc*, UNIT*, D2PetItemStrc*, int, int);   // 0x0000000140E045F0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140CA51E0(unsigned short nFirstClass);   // 0x0000000140CA51E0
 // iblis: differs the records it takes are written out in this unit
 
@@ -77,6 +77,6 @@ void MONSTERSPAWN_EquipAncientBarbarians(UNIT* hUnit, short nFirstClass)
             tItem.dwItemCode = ptItemsTxt->n8C;
             break;
         }
-        sub_0000000140E045F0((Object_140E045F0*)ptGame, hUnit, (Object_140E045F0_1*)&tItem, nItemLevel, sub_0000000140CA51E0(nFirstClass));
+        sub_0000000140E045F0((D2GameStrc*)ptGame, hUnit, (D2PetItemStrc*)&tItem, nItemLevel, sub_0000000140CA51E0(nFirstClass));
     }
 }

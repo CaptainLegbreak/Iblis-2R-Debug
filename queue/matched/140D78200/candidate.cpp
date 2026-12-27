@@ -9,21 +9,20 @@
 struct D2PlayerDataStrc;
 struct Object_140C9ED20;
 struct UNIT;
-struct Object_140D78200;
-struct Object_140D78200_1;
+struct D2GameStrc;
 struct Object_140D78200_2;
 struct Object_140D78200_3;
 struct Object_140D78200_4;
 struct Object_140D78200_5;
-struct Object_140D78200
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
-struct Object_140D78200_1
+struct D2PlayerDataStrc
 {
     char _unk0x00[0x98];
-    void* p98;                          // 0x98
+    void* pPetList;                     // 0x98
 };
 struct Object_140D78200_2
 {
@@ -50,20 +49,20 @@ D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 
 // 0x0000000140D78200
-UNIT* sub_0000000140D78200(Object_140D78200* pArg1, void* pArg2, int nArg3, int nArg4)
+UNIT* sub_0000000140D78200(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4)
 {
-    Object_140D78200_1* pLocal1 = (Object_140D78200_1*)UnitGetPlayerInfo((UNIT*)pArg2);
+    D2PlayerDataStrc* pLocal1 = (D2PlayerDataStrc*)UnitGetPlayerInfo((UNIT*)pArg2);
     if (!pLocal1)
     {
         return 0;
     }
 #line 1627 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-    D2_ASSERT_TEXT(nArg3 < DataTablesGetNumPetTypes(pArg1->n106), "ePetType < DataTablesGetNumPetTypes(ptGame->gameVersion)");
-    if (nArg3 < 0 || nArg3 >= DataTablesGetNumPetTypes(pArg1->n106))
+    D2_ASSERT_TEXT(nArg3 < DataTablesGetNumPetTypes(pArg1->gameVersion), "ePetType < DataTablesGetNumPetTypes(ptGame->gameVersion)");
+    if (nArg3 < 0 || nArg3 >= DataTablesGetNumPetTypes(pArg1->gameVersion))
     {
         return 0;
     }
-    Object_140D78200_2* pLocal2 = (Object_140D78200_2*)pLocal1->p98;
+    Object_140D78200_2* pLocal2 = (Object_140D78200_2*)pLocal1->pPetList;
     if (!pLocal2)
     {
         return 0;

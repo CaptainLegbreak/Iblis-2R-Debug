@@ -8,21 +8,20 @@
 
 struct D2PlayerDataStrc;
 struct Object_140C9BA40;
-struct Object_140D78CD0;
+struct D2PlayerPetListStrc;
 struct Object_140D79BA0;
 struct UNIT;
-struct Object_140D76B60;
-struct Object_140D76B60_1;
+struct D2GameStrc;
 struct Object_140D76B60_2;
-struct Object_140D76B60
+struct D2PlayerDataStrc
 {
     char _unk0x00[0x98];
-    void* p98;                          // 0x98
+    void* pPetList;                     // 0x98
 };
-struct Object_140D76B60_1
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140D76B60_2
 {
@@ -35,19 +34,21 @@ void sub_0000000140C9BA40(Object_140C9BA40*, void(*)(void*,void*,void*), void*);
 int sub_0000000140D771C0(UNIT*, int);   // 0x0000000140D771C0
 void sub_0000000140D78A80(void*, void*, void*);   // 0x0000000140D78A80
 void PLAYERPETS_KillPet(void*, int);   // 0x0000000140D78B10
-void* sub_0000000140D78CD0(unsigned char, Object_140D78CD0*, int);   // 0x0000000140D78CD0
+// iblis: differs the types here are placeholders, and the code is the same
+void* sub_0000000140D78CD0(unsigned char, D2PlayerPetListStrc*, int);   // 0x0000000140D78CD0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140D79BA0(void*, Object_140D79BA0*, int, int);   // 0x0000000140D79BA0
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x0000000140D76B60
-void sub_0000000140D76B60(Object_140D76B60_1* pArg1, void* pArg2, int nArg3, int nArg4)
+void sub_0000000140D76B60(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4)
 {
-    Object_140D76B60* ptInfo = (Object_140D76B60*)UnitGetPlayerInfo((UNIT*)pArg2);
+    D2PlayerDataStrc* ptInfo = (D2PlayerDataStrc*)UnitGetPlayerInfo((UNIT*)pArg2);
     void* pLocal2 = 0;
     void* pLocal3 = 0;
 #line 636 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
     D2_ASSERT_TEXT(ptInfo, "ptInfo");
-    pLocal2 = ptInfo->p98;
+    pLocal2 = ptInfo->pPetList;
     if (!pLocal2)
     {
         return;
@@ -57,7 +58,7 @@ void sub_0000000140D76B60(Object_140D76B60_1* pArg1, void* pArg2, int nArg3, int
     {
         PLAYERPETS_KillPet(pArg1, nArg3);
     }
-    pLocal3 = sub_0000000140D78CD0(pArg1->n106, (Object_140D78CD0*)pLocal2, nLocal4);
+    pLocal3 = sub_0000000140D78CD0(pArg1->gameVersion, (D2PlayerPetListStrc*)pLocal2, nLocal4);
     if (!pLocal3)
     {
         return;

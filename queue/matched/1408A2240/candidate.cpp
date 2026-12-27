@@ -6,13 +6,11 @@ struct Object_14060CC40;
 struct Object_1408A43C0;
 struct Object_1408A61C0;
 struct Object_1408A61C0_1;
-struct Object_1409F7650;
+struct UNIT;
 struct Object_1409F7650_1;
 struct Object_1409FC080_1;
-struct UNIT;
 struct Object_1408A2240;
 struct Object_1408A2240_1;
-struct Object_1408A2240_2;
 struct Object_1408A2240_3;
 struct Object_1408A2240_4;
 struct Object_1408A2240_5;
@@ -57,7 +55,7 @@ struct Object_1408A2240_1
     float f40;                          // 0x40
     float f44;                          // 0x44
 };
-struct Object_1408A2240_2
+struct D2SkillsTxt
 {
     char _unk0x00[0x190];
     int a190[1];
@@ -189,7 +187,8 @@ Object_1408A2240_18 sub_00000001408A75A0(void*, void*);   // 0x00000001408A75A0
 int sub_00000001409A2420(UNIT*, int, int, int);   // 0x00000001409A2420
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int sub_00000001409F6B20(UNIT*);   // 0x00000001409F6B20
-void UNITS_GetCoords(Object_1409F7650*, Object_1409F7650_1*);   // 0x00000001409F7650
+void UNITS_GetCoords(UNIT*, Object_1409F7650_1*);   // 0x00000001409F7650
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409FC080(unsigned char, Object_1409FC080_1*);   // 0x00000001409FC080
 int UNITS_GetMeleeRange(void*);   // 0x00000001409FDC90
 int PATH_GetDirectionBetweenPoints(int, int, int, int);   // 0x0000000140A65140
@@ -212,7 +211,7 @@ void sub_00000001408A2240_Start(void* pArg1, int nArg2, int nArg3)
     if (sub_00000001419E3D30(sub_00000001419E47F0((void*)"s_drawSkillDebugGeometry")))
     {
         unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-        Object_1408A2240_2* pLocal2 = (Object_1408A2240_2*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
+        D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
         if (!pLocal2)
         {
             return;
@@ -224,7 +223,7 @@ void sub_00000001408A2240_Start(void* pArg1, int nArg2, int nArg3)
             return;
         }
         Object_1408A2240 tLocal5 = {};
-        UNITS_GetCoords((Object_1409F7650*)pArg1, (Object_1409F7650_1*)(&tLocal5));
+        UNITS_GetCoords((UNIT*)pArg1, (Object_1409F7650_1*)(&tLocal5));
         int nDirection = PATH_GetDirectionBetweenPoints(tLocal5.n00, tLocal5.n04, nLocal3, nLocal4);
         int nLocal7 = sub_0000000140AE7590(nLocal1, pArg1, pLocal2->a190[4], nArg2, nArg3);
         int nLocal8 = sub_0000000140AE7590(nLocal1, pArg1, pLocal2->a190[5], nArg2, nArg3);

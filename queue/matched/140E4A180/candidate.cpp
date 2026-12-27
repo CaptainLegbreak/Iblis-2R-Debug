@@ -1,6 +1,5 @@
 // Creates the skill's object at the spot the unit aims at.
 struct D2SkillsTxt;
-struct Object_140E50440;
 struct UNIT;
 struct D2GameStrc
 {
@@ -14,7 +13,7 @@ D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x0000000
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 int D2GAME_GetXAndYFromTargetUnit(D2GameStrc*, UNIT*, int*, int*);   // 0x0000000140BF4070
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
-void* sub_0000000140E50440(D2GameStrc*, UNIT*, int, int, Object_140E50440*, int, int, int);   // 0x0000000140E50440
+void* sub_0000000140E50440(D2GameStrc*, UNIT*, int, int, D2SkillsTxt*, int, int, int);   // 0x0000000140E50440
 // iblis: differs this caller passes an eighth argument
 
 // 0x0000000140E4A180
@@ -31,7 +30,7 @@ int sub_0000000140E4A180(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     int nCastId = GetUnitCastId(hUnit);
     int nTargetY = nY;
     int nTargetX = nX;
-    void* hObject = sub_0000000140E50440(ptGame, hUnit, nTargetX, nTargetY, (Object_140E50440*)ptSkillsTxt, nSkillId, nSkillLevel, nCastId);
+    void* hObject = sub_0000000140E50440(ptGame, hUnit, nTargetX, nTargetY, (D2SkillsTxt*)ptSkillsTxt, nSkillId, nSkillLevel, nCastId);
     if (!hObject)
         return 0;
     return 1;

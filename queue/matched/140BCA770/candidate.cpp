@@ -1,6 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_14090DF90;
+struct ROOM;
 struct Object_140BCA770;
 struct Object_140BCA770
 {
@@ -16,10 +16,12 @@ struct Object_140BCA770
 };
 
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
-void* sub_000000014090DF90(Object_14090DF90*);   // 0x000000014090DF90
+// iblis: differs the types here are placeholders, and the code is the same
+void* sub_000000014090DF90(ROOM*);   // 0x000000014090DF90
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140BCA770
-int sub_0000000140BCA770(Object_140BCA770* pArg1, Object_14090DF90* pArg2)
+int sub_0000000140BCA770(Object_140BCA770* pArg1, ROOM* pArg2)
 {
     unsigned char nLocal1 = pArg1->n2BC;
     unsigned char nLocal2 = pArg1->n2BD;

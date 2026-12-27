@@ -1,7 +1,6 @@
 // A druid's strike with the skill's damage, flags and drains.
-struct Object_1401B5340;
-struct Object_140C1E5D0;
 struct UNIT;
+struct D2DamageStrc;
 struct D2GameStrc
 {
     char _unk0x000[0x106];
@@ -75,16 +74,23 @@ struct D2DamageStrc
 };
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-UNIT* Validate(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 bool sub_0000000140BF8210(void*, void*, void*, void*, int, int, void*, int);   // 0x0000000140BF8210
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C21650(void*, void*, void*, void*, int, unsigned char);   // 0x0000000140C21650
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BF1F90(void*, void*, int, int);   // 0x0000000140BF1F90
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014040F460(int, int, int, const char*, int);   // 0x000000014040F460
 // iblis: differs it returns a number, which is used here
-void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, Object_140C1E5D0*, unsigned char);   // 0x0000000140C1E5D0
+void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, D2DamageStrc*, unsigned char);   // 0x0000000140C1E5D0
+// iblis: differs the types here are placeholders, and the code is the same
 void Drain(D2GameStrc*, UNIT*, UNIT*, int, bool);   // 0x0000000140C1E780
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E579C0
 int sub_0000000140E579C0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel)
@@ -92,7 +98,7 @@ int sub_0000000140E579C0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     const D2SkillsTxt* ptSkillsTxt = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
     if (!ptSkillsTxt)
         return 0;
-    UNIT* hTarget = Validate(ptGame, hUnit);
+    UNIT* hTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
     if (!hTarget)
         return 1;
     UNITS_SetUnitFlag40(hUnit, 1);
@@ -107,15 +113,15 @@ int sub_0000000140E579C0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
             tDamage.tTail.nHitClass = ptSkillsTxt->dwHitClass;
         sub_0000000140C21650(ptGame, hUnit, hTarget, &tDamage, 0, ptSkillsTxt->nSrcDamage);
         sub_0000000140BF1F90(hUnit, &tDamage, nSkillId, nSkillLevel);
-        int nPercent = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+        int nPercent = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
 #line 1055 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillDruid.cpp"
         tDamage.tHead.nPhysicalDamage += sub_000000014040F460(tDamage.tHead.nPhysicalDamage, nPercent, 100, __FILE__, __LINE__);
-        int nBonus1 = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[1], nSkillId, nSkillLevel);
-        int nBonus2 = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[2], nSkillId, nSkillLevel);
+        int nBonus1 = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[1], nSkillId, nSkillLevel);
+        int nBonus2 = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[2], nSkillId, nSkillLevel);
         tDamage.tTail.n08 += nBonus1;
         tDamage.tTail.n0C += nBonus2;
     }
-    sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (Object_140C1E5D0*)&tDamage, 128);
+    sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (D2DamageStrc*)&tDamage, 128);
     Drain(ptGame, hUnit, hTarget, 0, true);
     return 1;
 }

@@ -3,14 +3,13 @@
 struct D2DataTablesStrc;
 struct D2Record1414811A0Strc;
 struct Object_14086F3F0_1;
-struct Object_140B30640;
 struct Object_140B30640_1;
 struct Object_140B30640_2;
 struct Object_140B30640_3;
 struct Object_140B30640_4;
 struct Object_140B30640_5;
 struct Object_140B30640_6;
-struct Object_140B30640
+struct D2DataTablesStrc
 {
     char _unk0x00[0x1388];
     unsigned char n1388;                // 0x1388
@@ -68,7 +67,7 @@ void sub_0000000140B39220(void*, void*);   // 0x0000000140B39220
 // 0x0000000140B30640
 int sub_0000000140B30640()
 {
-    Object_140B30640* pLocal1 = (Object_140B30640*)DataTablesGetInstance(3);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(3);
     sub_0000000140B37A40(g_0000000149E92B28);
     sub_0000000140B39220(g_0000000149E92B28, (char*)sub_00000001408B8670(&pLocal1->n1388) + (long long)sub_0000000140411070(&pLocal1->n13A8));
     int nLocal2 = 0;

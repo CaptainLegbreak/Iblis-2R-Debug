@@ -3,15 +3,15 @@
 struct D2DataTablesStrc;
 struct D2ItemsTxt;
 struct Object_140BC7290;
-struct Object_140BC7290_1;
+struct UNIT;
 struct Object_140C9ED20;
 struct sub_0000000140914D20_Object;
 struct sub_0000000140914D70_Object;
 struct sub_0000000140914DC0_Object;
-struct Object_140BC7290_1
+struct UNIT
 {
     char _unk0x00[0x4];
-    int n04;                                // 0x04
+    int nClass;                         // 0x04
 };
 struct Object_140BC7290
 {
@@ -26,7 +26,7 @@ struct Object_140C9ED20
 struct D2DataTablesStrc
 {
     char _unk0x00[0x1138];
-    void* p1138;                            // 0x1138
+    void* hMissileStatsIdx;             // 0x1138
 };
 struct D2ItemsTxt
 {
@@ -38,8 +38,8 @@ void* sub_000000014038E6C0(unsigned char, int);   // 0x000000014038E6C0
 int sub_0000000140914D20(sub_0000000140914D20_Object*);   // 0x0000000140914D20
 int sub_0000000140914D70(sub_0000000140914D70_Object*);   // 0x0000000140914D70
 int sub_0000000140914DC0(sub_0000000140914DC0_Object*);   // 0x0000000140914DC0
-D2DataTablesStrc const* DATATBLS_GetDataTables(unsigned char);   // 0x0000000140924590
-D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char, int);   // 0x000000014095E020
+D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x0000000140924590
+D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 void* sub_0000000140F44550(unsigned short);   // 0x0000000140F44550
 void* sub_00000001419D95A0(void*, int, int);   // 0x00000001419D95A0
@@ -62,14 +62,14 @@ void* sub_0000000140BC7290(Object_140C9ED20* pArg1, sub_0000000140914D20_Object*
     if (nLocal3 != -1)
     {
         bcStrCopy(pArg3, (void*)128, (void*)"missile");
-        bcStrCopy(pArg4, (void*)128, sub_00000001419D95A0(((D2DataTablesStrc*)DATATBLS_GetDataTables(pArg1->n106))->p1138, nLocal3, 0));
+        bcStrCopy(pArg4, (void*)128, sub_00000001419D95A0(((D2DataTablesStrc*)DataTablesGetInstance(pArg1->n106))->hMissileStatsIdx, nLocal3, 0));
     }
     int nLocal4 = sub_0000000140914DC0((sub_0000000140914DC0_Object*)pArg2);
     if (nLocal4 != -1)
     {
         bcStrCopy(pArg3, (void*)128, (void*)"item");
-        Object_140BC7290_1* pLocal5 = (Object_140BC7290_1*)SUNIT_GetServerUnit(pArg1, 4, nLocal4);
-        D2ItemsTxt* pLocal6 = DATATBLS_GetItemsTxtRecord(pArg1->n106, pLocal5->n04);
+        UNIT* pLocal5 = (UNIT*)SUNIT_GetServerUnit(pArg1, 4, nLocal4);
+        D2ItemsTxt* pLocal6 = DataTables_GetItemsTxt(pArg1->n106, pLocal5->nClass);
         return bcStrCopy(pArg4, (void*)128, sub_0000000140F44550(pLocal6->wNameStr));
     }
 }

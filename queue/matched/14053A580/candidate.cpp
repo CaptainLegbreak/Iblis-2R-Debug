@@ -6,9 +6,6 @@ struct Object_1405F3F90;
 struct Object_1409D7940_3;
 struct Object_1409D7940_4;
 struct Object_1409D7940_5;
-struct Object_1409F6BB0;
-struct Object_1409F6D10;
-struct Object_1409FBE30;
 struct UNIT;
 struct Object_14053A580;
 struct Object_14053A580_1;
@@ -38,6 +35,7 @@ int sub_00000001403F2ED0();   // 0x00000001403F2ED0
 int sub_00000001403F3050();   // 0x00000001403F3050
 int sub_00000001403F3070();   // 0x00000001403F3070
 void sub_000000014053A230(void*);   // 0x000000014053A230
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014053D130(void*, int, int, int, int);   // 0x000000014053D130
 void* sub_000000014053D8E0(void*, int);   // 0x000000014053D8E0
 void* sub_000000014053E1F0(void*, int, int);   // 0x000000014053E1F0
@@ -58,20 +56,24 @@ void sub_00000001405F44B0(UNIT*, int, int, int, unsigned int*, int*, int*, int, 
 int sub_00000001405F45D0(void*, void*, void*, void*, int, int);   // 0x00000001405F45D0
 // iblis: differs the object is seen here through a placeholder type of this unit
 void sub_00000001405F4FB0(int, int*, int*);   // 0x00000001405F4FB0
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 void D2COMMON_11013_ConvertMode(void*, Object_1409D7940_3*, Object_1409D7940_4*, Object_1409D7940_5*, void*, int);   // 0x00000001409D7940
 // iblis: differs the caller passes 6 arguments
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_00000001409F4810(void*);   // 0x00000001409F4810
-int sub_00000001409F6BB0(Object_1409F6BB0*);   // 0x00000001409F6BB0
-int sub_00000001409F6D10(Object_1409F6D10*);   // 0x00000001409F6D10
+int sub_00000001409F6BB0(UNIT*);   // 0x00000001409F6BB0
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_00000001409F6D10(UNIT*);   // 0x00000001409F6D10
+// iblis: differs the types here are placeholders, and the code is the same
 int UNITS_GetClientCoordX(UNIT const*);   // 0x00000001409F6E70
 int UNITS_GetClientCoordY(UNIT const*);   // 0x00000001409F6F10
 int UNITS_GetAnimOrSeqMode(UNIT*);   // 0x00000001409F8F20
 void UNITS_GetShiftedFrameMetrics(UNIT*, int*, int*);   // 0x00000001409FB510
-bool sub_00000001409FBE30(Object_1409FBE30*);   // 0x00000001409FBE30
+bool sub_00000001409FBE30(UNIT*);   // 0x00000001409FBE30
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140A82780(unsigned char, unsigned int);   // 0x0000000140A82780
 int sub_0000000140AEEEB0(UNIT*, void*, void*, int, int);   // 0x0000000140AEEEB0
 bool sub_0000000140FFCA80();   // 0x0000000140FFCA80
@@ -91,7 +93,7 @@ int sub_000000014053A580(void* pArg1)
     {
         return 0;
     }
-    if (sub_00000001409F4810(pArg1) || StatsGetState((UNIT*)pArg1, 146))
+    if (sub_00000001409F4810(pArg1) || StatsGetState_1409D1C80((UNIT*)pArg1, 146))
     {
         return 0;
     }
@@ -116,9 +118,9 @@ int sub_000000014053A580(void* pArg1)
     if (nLocal3)
     {
         int nLocal4 = sub_00000001405F11C0((UNIT*)pArg1);
-        int nLocal5 = sub_00000001409F6BB0((Object_1409F6BB0*)pArg1);
+        int nLocal5 = sub_00000001409F6BB0((UNIT*)pArg1);
         int nLocal6 = nLocal5 - nLocal4 / 2;
-        int nLocal7 = sub_00000001409F6D10((Object_1409F6D10*)pArg1);
+        int nLocal7 = sub_00000001409F6D10((UNIT*)pArg1);
         int nLocal8 = nLocal7 - nLocal4 / 2;
         if (!sub_0000000141135660(nLocal6, nLocal8))
         {
@@ -212,7 +214,7 @@ int sub_000000014053A580(void* pArg1)
     }
     Object_14053A580_1* pLocal37 = (Object_14053A580_1*)sub_00000001405F3C50(pLocal36);
     sub_00000001405F4FB0(pLocal37->n01, &nLocal30, &nLocal29);
-    unsigned int nLocal38 = sub_00000001409FBE30((Object_1409FBE30*)pArg1);
+    unsigned int nLocal38 = sub_00000001409FBE30((UNIT*)pArg1);
     int nLocal39 = pLocal37->n02;
     int nLocal40;
     int nLocal41;

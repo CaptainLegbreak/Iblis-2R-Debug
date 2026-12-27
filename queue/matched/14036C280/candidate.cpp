@@ -5,7 +5,6 @@ struct D2DrlgActStrc;
 struct D2Record14005F300Strc;
 struct Object_14036C280;
 struct Object_14090AF00;
-struct Object_140A0A230;
 struct ROOM;
 struct Object_14036C280
 {
@@ -27,13 +26,16 @@ void UIDrawLoadScreen(unsigned char);   // 0x0000000140403F60
 void sub_0000000140404170(int);   // 0x0000000140404170
 void* sub_0000000140412580(void*);   // 0x0000000140412580
 int sub_0000000140412660(int, int, int, int);   // 0x0000000140412660
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001404686D0();   // 0x00000001404686D0
 void sub_000000014053D9E0(unsigned char, unsigned char);   // 0x000000014053D9E0
 void sub_000000014053DC70();   // 0x000000014053DC70
 void* sub_000000014090AD70(unsigned char, unsigned char, int, int, void*, unsigned char, int, void*, void*);   // 0x000000014090AD70
 void sub_000000014090AF00(unsigned char, Object_14090AF00*);   // 0x000000014090AF00
-void sub_0000000140A0A230(unsigned char, Object_140A0A230*, ROOM*, int, int, int);   // 0x0000000140A0A230
+void sub_0000000140A0A230(unsigned char, D2DrlgActStrc*, ROOM*, int, int, int);   // 0x0000000140A0A230
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140A0A420(unsigned char, void*, void*, int, float, int);   // 0x0000000140A0A420
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140A2E750();   // 0x0000000140A2E750
 void DebugTrace(char const*, ...);   // 0x0000000141962F20
 
@@ -48,7 +50,7 @@ void sub_000000014036C280(unsigned char nArg1, unsigned char nArg2, int nArg3, i
     {
         ROOM* pLocal1 = (ROOM*)UnitGetCenterRoom();
         D2DrlgActStrc* pLocal2 = gpGlobal_007A0634;
-        sub_0000000140A0A230(nArg1, (Object_140A0A230*)pLocal2, pLocal1, 5, 0, 1);
+        sub_0000000140A0A230(nArg1, (D2DrlgActStrc*)pLocal2, pLocal1, 5, 0, 1);
     }
     else if (nArg2 == 1 && gpGlobal_007A0634)
     {

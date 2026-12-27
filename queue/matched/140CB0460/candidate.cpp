@@ -9,12 +9,12 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2SkillsTxt;
-struct Object_1401B5340;
-struct Object_140CB0460;
+struct UNIT;
+struct D2GameStrc;
 struct Object_140CB0460_1;
 struct Object_140CB0460_1
 {
-    Object_1401B5340* p00;                  // 0x00
+    UNIT* p00;                          // 0x00
     void* p08;                              // 0x08
     int n10;                                // 0x10
     int n14;                                // 0x14
@@ -25,7 +25,7 @@ struct Object_140CB0460_1
     void* p28;                              // 0x28
     void* _unk0x30[1];
 };
-struct Object_140CB0460
+struct D2GameStrc
 {
     char _unk0x00[0x106];
     unsigned char gameVersion;              // 0x106
@@ -47,12 +47,14 @@ int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
 // iblis: differs its verified types are not declared in this unit
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140BF07A0(void*);   // 0x0000000140BF07A0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140C9D9E0(void*, void*, void*);   // 0x0000000140C9D9E0
 
 // 0x0000000140CB0460
-void sub_0000000140CB0460(Object_140CB0460* ptGame, Object_1401B5340* pArg2, void* pArg3, int nArg4)
+void sub_0000000140CB0460(D2GameStrc* ptGame, UNIT* pArg2, void* pArg3, int nArg4)
 {
     if (!sub_0000000140C9D9E0(ptGame, pArg2, pArg3))
         return;

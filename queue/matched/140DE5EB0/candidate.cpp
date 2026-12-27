@@ -4,8 +4,6 @@
 
 struct D2StatListStrc;
 struct D2UnitStrc;
-struct Object_1401B5340;
-struct Object_1409147C0;
 struct UNIT;
 // iblis: std:c++17
 struct D2GameStrc
@@ -112,7 +110,8 @@ struct D2StateDamageStrc
 };
 
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140E2B880(void*, UNIT*, int, int);   // 0x0000000140E2B880
 void* sub_0000000140BF07A0(D2CurseStrc*);   // 0x0000000140BF07A0
 int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
@@ -120,12 +119,15 @@ void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x000
 // iblis: differs its verified types are not declared in this unit
 void SUNITDMG_ExecuteEvents(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, int nArg4, D2DamageStrc* ptDamage);   // 0x0000000140C1EED0
 void SUNITDMG_ExecuteMissileDamage(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, D2DamageStrc* ptDamage);   // 0x0000000140C1F9A0
+// iblis: differs the types here are placeholders, and the code is the same
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 void SKILLS_RemoveStateAndRefreshPassives(unsigned char, UNIT*, int, D2StatListStrc*);   // 0x0000000140BF1460
 int sub_00000001409160B0_Forward(UNIT*, void*);   // 0x00000001409160B0
-void sub_00000001409147C0(unsigned char, Object_1409147C0*);   // 0x00000001409147C0
+void sub_00000001409147C0(unsigned char, D2StatListStrc*);   // 0x00000001409147C0
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumOverlays(unsigned char);   // 0x0000000140506D40
 void UNITS_SetOverlay(void*, unsigned int, int);   // 0x00000001409FFC40
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140DE5EB0
 int sub_0000000140DE5EB0(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit)
@@ -143,7 +145,7 @@ int sub_0000000140DE5EB0(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit)
         tCurse.nSkillLevel = ptArgs->nSkillLevel;
         tCurse.nState = nState;
         tCurse.nStat = ptArgs->ptSkill->awAuraStat[0];
-        int nStateValue = sub_0000000140AE7590(pAuraCallback->pGame->gameVersion, (Object_1401B5340*)pAuraCallback->pOwner, ptArgs->ptSkill->dwAuraStatCalc[0], ptArgs->nSkillId, ptArgs->nSkillLevel);
+        int nStateValue = sub_0000000140AE7590(pAuraCallback->pGame->gameVersion, (UNIT*)pAuraCallback->pOwner, ptArgs->ptSkill->dwAuraStatCalc[0], ptArgs->nSkillId, ptArgs->nSkillLevel);
         int nReduced = sub_0000000140E2B880(pAuraCallback->pGame, hUnit, tCurse.nStat, nStateValue);
         tCurse.nValue = nReduced;
         hList = sub_0000000140BF07A0(&tCurse);
@@ -153,7 +155,7 @@ int sub_0000000140DE5EB0(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit)
         {
             if (ptArgs->ptSkill->awAuraStat[i] >= 0 && ptArgs->ptSkill->awAuraStat[i] < DataTablesGetNumStats(pAuraCallback->pGame->gameVersion))
             {
-                int nStatValue = sub_0000000140AE7590(pAuraCallback->pGame->gameVersion, (Object_1401B5340*)pAuraCallback->pOwner, ptArgs->ptSkill->dwAuraStatCalc[i], ptArgs->nSkillId, ptArgs->nSkillLevel);
+                int nStatValue = sub_0000000140AE7590(pAuraCallback->pGame->gameVersion, (UNIT*)pAuraCallback->pOwner, ptArgs->ptSkill->dwAuraStatCalc[i], ptArgs->nSkillId, ptArgs->nSkillLevel);
                 int nValue = sub_0000000140E2B880(pAuraCallback->pGame, hUnit, tCurse.nStat, nStatValue);
                 if (nValue)
                     StatListSetStat(pAuraCallback->pGame->gameVersion, hList, ptArgs->ptSkill->awAuraStat[i], nValue, 0);
@@ -170,7 +172,7 @@ int sub_0000000140DE5EB0(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit)
         D2_ASSERT(statList == hList);
         SKILLS_RemoveStateAndRefreshPassives(pAuraCallback->pGame->gameVersion, hUnit, nState, (D2StatListStrc*)statList);
         sub_00000001409160B0_Forward(hUnit, statList);
-        sub_00000001409147C0(pAuraCallback->pGame->gameVersion, (Object_1409147C0*)statList);
+        sub_00000001409147C0(pAuraCallback->pGame->gameVersion, (D2StatListStrc*)statList);
     }
     if (ptArgs->nOverlay > 0 && ptArgs->nOverlay < DataTablesGetNumOverlays(pAuraCallback->pGame->gameVersion))
         UNITS_SetOverlay(hUnit, ptArgs->nOverlay, 0);

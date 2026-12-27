@@ -8,8 +8,6 @@ struct Object_140911120_2;
 struct Object_140911120_3;
 struct Object_140911120_4;
 struct Object_140911120_5;
-struct Object_1409176B0;
-struct Object_140917CF0_1;
 struct UNIT;
 struct Object_140911120_5
 {
@@ -43,40 +41,36 @@ struct Object_140911120
 };
 struct D2StatListExStrc
 {
-    char _unk0x00[0x1C];
-    int n1C;                                // 0x1C
-    char _unk0x20[0x58];
-    D2StatListExStrc* p78;                  // 0x78
-    char _unk0x80[0x10];
-    Object_1409176B0* p90;                  // 0x90
-    Object_1409176B0* p98;                  // 0x98
-};
-struct Object_1409176B0
-{
-    UNIT* p00;                              // 0x00
+    UNIT* hCloth;                       // 0x00
     char _unk0x08[0x14];
-    int n1C;                                // 0x1C
+    int n1C;                            // 0x1C
     char _unk0x20[0x48];
-    Object_1409176B0* p68;                  // 0x68
-    Object_1409176B0* p70;                  // 0x70
-    D2StatListExStrc* p78;                  // 0x78
-    char _unk0x80[0x20];
-    UNIT* pA0;                              // 0xA0
+    D2StatListExStrc* p68;              // 0x68
+    D2StatListExStrc* p70;              // 0x70
+    D2StatListExStrc* p78;              // 0x78
+    char _unk0x80[0x10];
+    D2StatListExStrc* p90;              // 0x90
+    D2StatListExStrc* p98;              // 0x98
+    UNIT* pA0;                          // 0xA0
 };
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
-void sub_00000001409116E0(unsigned char, Object_1409176B0*);   // 0x00000001409116E0
-void* sub_00000001409176B0(Object_1409176B0*);   // 0x00000001409176B0
+void sub_00000001409116E0(unsigned char, D2StatListExStrc*);   // 0x00000001409116E0
+// iblis: differs the types here are placeholders, and the code is the same
+void* sub_00000001409176B0(D2StatListExStrc*);   // 0x00000001409176B0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140918E60(void*, int, void*, void*);   // 0x0000000140918E60
-void sub_0000000140919340(unsigned char, Object_140917CF0_1*, int, int, UNIT*);   // 0x0000000140919340
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140919340(unsigned char, D2StatListExStrc*, int, int, UNIT*);   // 0x0000000140919340
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409226C0(void*);   // 0x00000001409226C0
 void* sub_0000000140922970(void*);   // 0x0000000140922970
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2StatListExStrc* UNITS_GetStatListEx(UNIT*);   // 0x00000001409F4E40
 
 // 0x0000000140911120
-void sub_0000000140911120(UNIT* hUnit, Object_1409176B0* hStats, int nArg3)
+void sub_0000000140911120(UNIT* hUnit, D2StatListExStrc* hStats, int nArg3)
 {
 #line 1581 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
     D2_ASSERT(hUnit && hStats);
@@ -85,7 +79,7 @@ void sub_0000000140911120(UNIT* hUnit, Object_1409176B0* hStats, int nArg3)
         return;
     if (!(pLocal1->n1C & 0x80000000))
         return;
-    Object_1409176B0* pLocal2 = hStats;
+    D2StatListExStrc* pLocal2 = hStats;
     sub_00000001409116E0(UnitGetGameVersion((UNIT const*)hUnit), pLocal2);
     D2StatListExStrc* pLocal3 = pLocal1;
     while (pLocal3)
@@ -104,7 +98,7 @@ void sub_0000000140911120(UNIT* hUnit, Object_1409176B0* hStats, int nArg3)
         pLocal2->p70 = nullptr;
         pLocal1->p98 = pLocal2;
         pLocal2->p78 = pLocal1;
-        pLocal2->p00 = hUnit;
+        pLocal2->hCloth = hUnit;
         return;
     }
     pLocal2->p68 = pLocal1->p90;
@@ -112,7 +106,7 @@ void sub_0000000140911120(UNIT* hUnit, Object_1409176B0* hStats, int nArg3)
         pLocal2->p68->p70 = pLocal2;
     pLocal2->p78 = pLocal1;
     pLocal1->p90 = pLocal2;
-    pLocal2->p00 = hUnit;
+    pLocal2->hCloth = hUnit;
     UNIT* pLocal4 = nullptr;
     if (pLocal2->n1C & 0x80000000)
         pLocal4 = pLocal2->pA0;
@@ -150,7 +144,7 @@ void sub_0000000140911120(UNIT* hUnit, Object_1409176B0* hStats, int nArg3)
         for (Object_140911120_3* pLocal19 = (Object_140911120_3*)sub_0000000140922970(pLocal17); pLocal18 != pLocal19; ++pLocal18)
         {
             Object_140911120_3* pLocal20 = pLocal18;
-            sub_0000000140919340(nLocal5, (Object_140917CF0_1*)pLocal1, pLocal20->n00, pLocal20->n04, pLocal4);
+            sub_0000000140919340(nLocal5, (D2StatListExStrc*)pLocal1, pLocal20->n00, pLocal20->n04, pLocal4);
         }
         return;
     }
@@ -162,6 +156,6 @@ void sub_0000000140911120(UNIT* hUnit, Object_1409176B0* hStats, int nArg3)
         Object_140911120_4* pLocal24 = pLocal22;
         Object_140911120_5* pLocal25 = (Object_140911120_5*)DataTablesGetItemStatCost(nLocal5, pLocal24->n00 >> 16 & 0xFFFF);
         if (pLocal25 && !(pLocal25->an04[0] & gdwBitMasks[2]))
-            sub_0000000140919340(nLocal5, (Object_140917CF0_1*)pLocal1, pLocal24->n00, pLocal24->n04, pLocal4);
+            sub_0000000140919340(nLocal5, (D2StatListExStrc*)pLocal1, pLocal24->n00, pLocal24->n04, pLocal4);
     }
 }

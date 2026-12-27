@@ -6,14 +6,14 @@ struct Object_140C9ED20;
 struct Object_140ED8180;
 struct Object_140ED8180_1;
 struct Object_140ED8180_2;
-struct Object_140ED8180_3;
+struct D2AiCmdStrc;
 struct UNIT;
-struct Object_140ED8180_3
+struct D2AiCmdStrc
 {
     char _unk0x00[0x10];
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
+    int eCmd;                           // 0x10
+    int nX;                             // 0x14
+    int nY;                             // 0x18
 };
 struct Object_140ED8180_2
 {
@@ -42,6 +42,7 @@ struct Object_140ED8180
 };
 
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 void* sub_0000000140CC5540(UNIT*);   // 0x0000000140CC5540
@@ -53,7 +54,8 @@ int sub_0000000140CC88D0(void*, UNIT*, UNIT*, unsigned char, int);   // 0x000000
 void sub_0000000140CC9740(D2GameStrc*, UNIT*, int, UNIT*);   // 0x0000000140CC9740
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 void sub_0000000140CC9B00(UNIT*, int, int, unsigned char);   // 0x0000000140CC9B00
-void* sub_0000000140E8F3A0(void*, void*, void*, void*);   // 0x0000000140E8F3A0
+void* AIUTIL_SelectAiTargetWithCollisionCheck(void*, void*, void*, void*);   // 0x0000000140E8F3A0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140ED8180
 void sub_0000000140ED8180(Object_140C9ED20* pArg1, UNIT* pArg2, Object_140ED8180* pArg3)
@@ -65,12 +67,12 @@ void sub_0000000140ED8180(Object_140C9ED20* pArg1, UNIT* pArg2, Object_140ED8180
     Object_140ED8180_1* pLocal5 = pArg3->p28;
     Object_140ED8180_2* pLocal6 = pArg3->p00;
     unsigned char nLocal7 = pArg3->n38;
-    Object_140ED8180_3* pLocal8 = (Object_140ED8180_3*)sub_0000000140CC5540(pArg2);
+    D2AiCmdStrc* pLocal8 = (D2AiCmdStrc*)sub_0000000140CC5540(pArg2);
     if (pLocal8)
     {
-        if (pLocal8->n10 == 1)
+        if (pLocal8->eCmd == 1)
         {
-            UNIT* pLocal9 = (UNIT*)SUNIT_GetServerUnit(pArg1, pLocal8->n14, pLocal8->n18);
+            UNIT* pLocal9 = (UNIT*)SUNIT_GetServerUnit(pArg1, pLocal8->nX, pLocal8->nY);
             if (pLocal9)
             {
                 pLocal6->n44 = 0;
@@ -80,9 +82,9 @@ void sub_0000000140ED8180(Object_140C9ED20* pArg1, UNIT* pArg2, Object_140ED8180
                 return;
             }
         }
-        if (pLocal8->n10 == 10)
+        if (pLocal8->eCmd == 10)
         {
-            UNIT* pLocal10 = (UNIT*)SUNIT_GetServerUnit(pArg1, pLocal8->n14, pLocal8->n18);
+            UNIT* pLocal10 = (UNIT*)SUNIT_GetServerUnit(pArg1, pLocal8->nX, pLocal8->nY);
             if (pLocal10)
             {
                 pLocal6->n44 = 0;
@@ -104,7 +106,7 @@ void sub_0000000140ED8180(Object_140C9ED20* pArg1, UNIT* pArg2, Object_140ED8180
     if ((nLocal2 != 0 || nLocal1 < 6) && sub_0000000140491090(pLocal4, 100) < pLocal5->an96[(unsigned long long)(unsigned int)nLocal7])
         pLocal6->n44 = 2;
     void* pLocal11;
-    UNIT* pLocal12 = (UNIT*)sub_0000000140E8F3A0(pArg1, pArg2, &pLocal11, nullptr);
+    UNIT* pLocal12 = (UNIT*)AIUTIL_SelectAiTargetWithCollisionCheck(pArg1, pArg2, &pLocal11, nullptr);
     switch (pLocal6->n44)
     {
     case 0:

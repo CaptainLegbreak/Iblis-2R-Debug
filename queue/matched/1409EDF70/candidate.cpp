@@ -1,6 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_1409EDF70;
+struct D2DynamicPathStrc;
 struct Object_1409EDF70_1;
 struct ROOM;
 struct Object_1409EDF70_1
@@ -8,7 +8,7 @@ struct Object_1409EDF70_1
     unsigned short n00;                     // 0x00
     unsigned short n02;                     // 0x02
 };
-struct Object_1409EDF70
+struct D2DynamicPathStrc
 {
     char _unk0x00[0x20];
     ROOM* p20;                              // 0x20
@@ -23,7 +23,7 @@ struct Object_1409EDF70
 int DungeonTestRoomGame(ROOM*, int, int);   // 0x000000014090DEA0
 
 // 0x00000001409EDF70
-void sub_00000001409EDF70(Object_1409EDF70* pArg1)
+void sub_00000001409EDF70(D2DynamicPathStrc* pArg1)
 {
     pArg1->n48 &= -2;
     ROOM* pLocal1 = pArg1->p20;

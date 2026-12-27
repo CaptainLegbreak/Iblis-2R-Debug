@@ -5,7 +5,6 @@ struct D2SeedStrc;
 struct Object_140615980_2;
 struct Object_1409E91D0_1;
 struct Object_1409E91D0_2;
-struct Object_1409E9240;
 struct Object_1409E98A0;
 struct UNIT;
 struct sub_00000001403A9220_Object;
@@ -14,7 +13,6 @@ struct Object_140611610_1;
 struct Object_140611610_2;
 struct Object_140611610_3;
 struct Object_140611610_4;
-struct Object_140611610_5;
 struct Object_140611610
 {
     int n00;                            // 0x00
@@ -47,12 +45,12 @@ struct Object_140611610_4
     char _unk0x00[0x3C];
     unsigned char a3C[1];
 };
-struct Object_140611610_5
+struct UNIT
 {
     char _unk0x00[0x4];
-    int n04;                            // 0x04
+    int nClass;                         // 0x04
     char _unk0x08[0x4];
-    int n0C;                            // 0x0C
+    int dwMode;                         // 0x0C
 };
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
@@ -68,6 +66,7 @@ void sub_00000001403A8BE0(void*, void*);   // 0x00000001403A8BE0
 int sub_00000001403A8D60(unsigned char, int, int);   // 0x00000001403A8D60
 char* sub_00000001403A9220(sub_00000001403A9220_Object*);   // 0x00000001403A9220
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 int UNITMODE_UpdateUnitPath(void*, unsigned char);   // 0x000000014049B6E0
 // iblis: differs the object is seen here through a placeholder type of this unit
 void sub_00000001404B0A10(UNIT*);   // 0x00000001404B0A10
@@ -80,11 +79,13 @@ int sub_0000000140615980(UNIT*, Object_140615980_2*);   // 0x0000000140615980
 void sub_0000000140692120(void*);   // 0x0000000140692120
 void sub_00000001407042E0(UNIT*);   // 0x00000001407042E0
 int sub_00000001409A2640(UNIT*, UNIT*);   // 0x00000001409A2640
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D25A0(void*);   // 0x00000001409D25A0
 void PATH_SetPathTarget(void*, void*);   // 0x00000001409E9160
 void PATH_GetTargetTypeAndGUID(void*, Object_1409E91D0_1*, Object_1409E91D0_2*);   // 0x00000001409E91D0
-void* sub_00000001409E9240(Object_1409E9240*);   // 0x00000001409E9240
+void* sub_00000001409E9240(D2DynamicPathStrc*);   // 0x00000001409E9240
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E98A0(Object_1409E98A0*, float);   // 0x00000001409E98A0
 void sub_00000001409EA070(UNIT*);   // 0x00000001409EA070
 void sub_00000001409EAAD0(void**, int, int, int);   // 0x00000001409EAAD0
@@ -104,7 +105,7 @@ int sub_00000001409FB4E0(UNIT*);   // 0x00000001409FB4E0
 void* sub_0000000140A2E750();   // 0x0000000140A2E750
 
 // 0x0000000140611610
-void sub_0000000140611610(Object_140611610_5* pArg1)
+void sub_0000000140611610(UNIT* pArg1)
 {
     void* pLocal1 = pArg1;
     if (!pArg1)
@@ -115,7 +116,7 @@ void sub_0000000140611610(Object_140611610_5* pArg1)
     {
         return;
     }
-    if (StatsGetState((UNIT*)pLocal1, 1) && !UnitIsDead((UNIT*)pLocal1))
+    if (StatsGetState_1409D1C80((UNIT*)pLocal1, 1) && !UnitIsDead((UNIT*)pLocal1))
     {
         return;
     }
@@ -143,7 +144,7 @@ void sub_0000000140611610(Object_140611610_5* pArg1)
         if (nLocal2 == 1)
         {
             void* pLocal5 = sub_00000001409F41F0((UNIT*)pLocal1);
-            if (pLocal5 && sub_00000001409E9240((Object_1409E9240*)pLocal5))
+            if (pLocal5 && sub_00000001409E9240((D2DynamicPathStrc*)pLocal5))
             {
                     Object_140611610_1 tLocal6;
                 PATH_GetTargetTypeAndGUID(pLocal5, (Object_1409E91D0_1*)(&tLocal6), (Object_1409E91D0_2*)(&tLocal7));
@@ -226,7 +227,7 @@ void sub_0000000140611610(Object_140611610_5* pArg1)
         {
             sub_00000001406155F0((UNIT*)pLocal1);
         }
-        if (!pArg1->n0C && pArg1->n04 == 528 && sub_00000001409F4680(pLocal1))
+        if (!pArg1->dwMode && pArg1->nClass == 528 && sub_00000001409F4680(pLocal1))
         {
             sub_00000001409F46B0(pLocal1, 0);
             tLocal7.n10 = UnitGetGameY((UNIT*)pLocal1);

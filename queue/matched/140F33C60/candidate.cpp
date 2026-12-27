@@ -2,16 +2,16 @@
 
 struct Game;
 struct Object_140F33C60;
-struct Object_140F33C60_1;
+struct D2QuestDataStrc;
 struct ROOM;
 struct UNIT;
 struct Unit;
-struct Object_140F33C60_1
+struct D2QuestDataStrc
 {
     char _unk0x00[0x8];
-    Game* p08;                              // 0x08
+    Game* pGame;                        // 0x08
     char _unk0x10[0x10];
-    unsigned char n20;                      // 0x20
+    unsigned char tState;               // 0x20
 };
 struct Object_140F33C60
 {
@@ -30,14 +30,16 @@ int sub_00000001409A2640(UNIT*, UNIT*);   // 0x00000001409A2640
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void UNITS_ChangeAnimMode(UNIT*, int);   // 0x00000001409F82D0
+// iblis: differs the types here are placeholders, and the code is the same
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 
 // 0x0000000140F33C60
-void sub_0000000140F33C60(Object_140F33C60_1* pArg1, UNIT* pArg2)
+void sub_0000000140F33C60(D2QuestDataStrc* pArg1, UNIT* pArg2)
 {
-    Object_140F33C60* pLocal1 = (Object_140F33C60*)(&pArg1->n20);
+    Object_140F33C60* pLocal1 = (Object_140F33C60*)(&pArg1->tState);
     if (pLocal1->n0C == 2)
     {
         unsigned int nLocal2 = UnitGetMode((UNIT const*)pArg2);
@@ -59,11 +61,11 @@ void sub_0000000140F33C60(Object_140F33C60_1* pArg1, UNIT* pArg2)
                     pLocal1->n10 = 2;
                     UNITS_ChangeAnimMode(pArg2, 2);
                 }
-                EVENT_SetEvent(pArg1->p08, (Unit*)pArg2, 7, pArg1->p08->n170 + 24, 0, 0, 0);
+                EVENT_SetEvent(pArg1->pGame, (Unit*)pArg2, 7, pArg1->pGame->n170 + 24, 0, 0, 0);
                 return;
             }
             pLocal4 = sub_00000001409F4150(pLocal4);
         }
     }
-    EVENT_SetEvent(pArg1->p08, (Unit*)pArg2, 7, pArg1->p08->n170 + 24, 0, 0, 0);
+    EVENT_SetEvent(pArg1->pGame, (Unit*)pArg2, 7, pArg1->pGame->n170 + 24, 0, 0, 0);
 }

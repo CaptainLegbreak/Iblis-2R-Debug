@@ -7,7 +7,6 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2StatListExStrc;
-struct Object_1409F4E90;
 struct UNIT;
 struct Object_14091E1D0
 {
@@ -32,9 +31,9 @@ struct Object_140910DA0_Owner
     int nFlags;                         // 0x1C
     char _unk0x18[0x10];
 };
-struct Object_140910DA0
+struct D2SkillStrc
 {
-    void* p00 = nullptr;                // 0x00
+    void* pSkillsTxt = nullptr;         // 0x00
     Object_140910DA0_Owner t08 = {};    // 0x08
     Object_14091E1D0 t30;               // 0x30
     char a48[0x18] = {};                // 0x48
@@ -53,8 +52,8 @@ struct Object_140910DA0
     void* pB70 = nullptr;               // 0xB70
     void* pB78 = nullptr;               // 0xB78
 
-    Object_140910DA0& operator=(Object_140910DA0&&);   // 0x000000014091EA00
-    ~Object_140910DA0();   // 0x000000014091E590
+    D2SkillStrc& operator=(D2SkillStrc&&); // 0x000000014091EA00
+    ~D2SkillStrc();                     // 0x000000014091E590
 };
 
 extern char g_0000000149E909E0[];   // 0x0000000149E909E0
@@ -66,7 +65,8 @@ unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 D2StatListExStrc* UNITS_GetStatListEx(UNIT*);   // 0x00000001409F4E40
-void sub_00000001409F4E90(Object_1409F4E90*, void*);   // 0x00000001409F4E90
+void sub_00000001409F4E90(UNIT*, void*);   // 0x00000001409F4E90
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140910DA0
 void sub_0000000140910DA0(void* hUnit, int nArg2, void* pArg3, void* pArg4)
@@ -77,8 +77,8 @@ void sub_0000000140910DA0(void* hUnit, int nArg2, void* pArg3, void* pArg4)
     {
         sub_0000000140911060((UNIT*)hUnit);
     }
-    Object_140910DA0* pLocal1 = (Object_140910DA0*)sub_000000014091C620(g_0000000149E909E0);
-    *pLocal1 = Object_140910DA0{};
+    D2SkillStrc* pLocal1 = (D2SkillStrc*)sub_000000014091C620(g_0000000149E909E0);
+    *pLocal1 = D2SkillStrc{};
     pLocal1->t08.nType = UnitGetType((UNIT*)hUnit);
     pLocal1->t08.nId = UnitGetIdEx((UNIT*)hUnit, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp", 0x56F);
     pLocal1->t08.nFlags = nArg2 & 1 | 0x80000000;
@@ -87,5 +87,5 @@ void sub_0000000140910DA0(void* hUnit, int nArg2, void* pArg3, void* pArg4)
     pLocal1->pB78 = pArg4;
 #line 1403 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
     D2_ASSERT_TEXT((unsigned int)((DataTablesGetNumStates(UnitGetGameVersion((UNIT const*)hUnit)) + 31) / 32 << 1) <= (unsigned int)sub_000000014091D2A0(&pLocal1->pdwStateFlags), "uint(FLAG_DWORD_SIZE(DataTablesGetNumStates(UnitGetGameVersion(hUnit))) * 2) <= bcCountOf(ptStats->pdwState)");
-    sub_00000001409F4E90((Object_1409F4E90*)hUnit, pLocal1);
+    sub_00000001409F4E90((UNIT*)hUnit, pLocal1);
 }

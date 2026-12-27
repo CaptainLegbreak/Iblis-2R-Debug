@@ -5,14 +5,14 @@ struct D2ClientStrc;
 struct Object_140C9ED20;
 struct Object_140DA1AE0;
 struct UNIT;
-struct Object_140D9BD00;
+struct D2GameStrc;
 struct Object_140D9BD00_1;
-struct Object_140D9BD00
+struct D2GameStrc
 {
     char _unk0x00[0x101];
-    E8 n101;                            // 0x101
+    E8 nGameType;                       // 0x101
     char _unk0x102[0x4];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140D9BD00_1
 {
@@ -37,13 +37,13 @@ void sub_0000000140CC4520(UNIT*, int*, int*);   // 0x0000000140CC4520
 void sub_0000000140DA1AE0(Object_140DA1AE0*, unsigned char);   // 0x0000000140DA1AE0
 
 // 0x0000000140D9BD00
-void sub_0000000140D9BD00(Object_140D9BD00* pArg1, void* pArg2, void* pArg3)
+void sub_0000000140D9BD00(D2GameStrc* pArg1, void* pArg2, void* pArg3)
 {
     if (!UnitGetQuestEventList((UNIT*)pArg2))
     {
         return;
     }
-    if (pArg1->n101 == (E8)3 && !pArg3)
+    if (pArg1->nGameType == (E8)3 && !pArg3)
     {
         void* pLocal1 = sub_0000000140C83BB0(pArg1);
         if (pLocal1)
@@ -77,7 +77,7 @@ void sub_0000000140D9BD00(Object_140D9BD00* pArg1, void* pArg2, void* pArg3)
     if (MonsterUniqueTestFlag((UNIT*)pArg2, 2))
     {
         int nLocal6 = (short)MonsterGetBossHcIdx((UNIT*)pArg2);
-        switch (sub_0000000140CBE030(pArg1->n106, nLocal6))
+        switch (sub_0000000140CBE030(pArg1->gameVersion, nLocal6))
         {
         case 26:
         case 27:

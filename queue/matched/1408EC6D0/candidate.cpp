@@ -1,7 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Object_140600F40;
-struct Object_1409147C0;
+struct D2StatListStrc;
 struct Object_140915840;
 struct UNIT;
 struct Object_1408EC6D0;
@@ -63,7 +63,8 @@ void* sub_0000000140912DF0(UNIT*, int, int);   // 0x0000000140912DF0
 void sub_0000000140912FC0(UNIT*, UNIT*, int);   // 0x0000000140912FC0
 void* sub_0000000140913120(UNIT*, int*);   // 0x0000000140913120
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
-void sub_00000001409147C0(unsigned char, Object_1409147C0*);   // 0x00000001409147C0
+void sub_00000001409147C0(unsigned char, D2StatListStrc*);   // 0x00000001409147C0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140915840(unsigned char, void*, Object_140915840*);   // 0x0000000140915840
 void sub_0000000140916380(void*, void*);   // 0x0000000140916380
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
@@ -138,5 +139,5 @@ void sub_00000001408EC6D0(unsigned char nArg1, void* pArg2, void* pArg3, void* p
     void* pLocal16 = (void*)8;
     sub_00000001408E3B40(nArg1, pArg10, 0x400, pArg2, pLocal12, nArg11, &nLocal13, &tLocal4, sub_0000000140600F40((Object_140600F40*)pLocal14, &pLocal16), 1);
     sub_0000000140916380(pLocal6, pArg3);
-    sub_00000001409147C0(nArg1, (Object_1409147C0*)pLocal12);
+    sub_00000001409147C0(nArg1, (D2StatListStrc*)pLocal12);
 }

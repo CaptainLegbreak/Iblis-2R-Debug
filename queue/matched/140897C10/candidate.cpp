@@ -3,7 +3,6 @@
 struct D2DynamicPathStrc;
 struct D2SkillStrc;
 struct D2SkillsTxt;
-struct Object_1401B5340;
 struct UNIT;
 struct D2SkillsTxt
 {
@@ -25,16 +24,19 @@ D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x0000000
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* UnitGetEnemy(UNIT*);   // 0x000000014039EF70
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140706510(void*, int, int, int, int);   // 0x0000000140706510
 void* sub_00000001407065A0(void*, int, int, int, int, int, int*);   // 0x00000001407065A0
 int sub_0000000140897B70(void*, int, int);   // 0x0000000140897B70
 void sub_00000001409EAAD0(void*, int, int, int);   // 0x00000001409EAAD0
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140897C10
 int sub_0000000140897C10(UNIT* pArg1, int nArg2, int nArg3)
@@ -48,15 +50,15 @@ int sub_0000000140897C10(UNIT* pArg1, int nArg2, int nArg3)
     D2SkillStrc* pLocal3 = UNITS_GetUsedSkill(pArg1);
     if (!pLocal3)
         return 0;
-    int nLocal4 = sub_0000000140AE7590(nLocal1, (Object_1401B5340*)pArg1, pLocal2->dwAuraRangeCalc, nArg2, nArg3);
+    int nLocal4 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->dwAuraRangeCalc, nArg2, nArg3);
     UNIT* pLocal5 = UnitGetEnemy(pArg1);
     int nLocal6 = 0;
     if (!pLocal5)
         pLocal5 = (UNIT*)sub_00000001407065A0(pArg1, 0, 0, nLocal4, 3, -1, &nLocal6);
     else
         nLocal6 = sub_0000000140706510(pArg1, 0, 0, nLocal4, 3);
-    int nLocal7 = sub_0000000140AE7590(nLocal1, (Object_1401B5340*)pArg1, pLocal2->an190[2], nArg2, nArg3);
-    int nLocal8 = sub_0000000140AE7590(nLocal1, (Object_1401B5340*)pArg1, pLocal2->an190[0], nArg2, nArg3);
+    int nLocal7 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->an190[2], nArg2, nArg3);
+    int nLocal8 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->an190[0], nArg2, nArg3);
     if (nLocal7 > nLocal8)
         nLocal7 = nLocal8;
     nLocal6 = (nLocal6 > nLocal7 ? nLocal6 : nLocal7) < nLocal8 ? nLocal6 > nLocal7 ? nLocal6 : nLocal7 : nLocal8;

@@ -1,7 +1,7 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct Object_140ADBD30;
-struct Object_140C26CB0;
+struct D2DamageInfoStrc;
 struct Object_140C26CB0_1;
 struct UNIT;
 struct Object_140C26CB0_1
@@ -20,12 +20,12 @@ struct Object_140C26CB0_1
     int n58;                                // 0x58
     int n5C;                                // 0x5C
 };
-struct Object_140C26CB0
+struct D2DamageInfoStrc
 {
     char _unk0x00[0x8];
-    Object_140C26CB0_1* p08;                // 0x08
-    UNIT* p10;                              // 0x10
-    UNIT* p18;                              // 0x18
+    Object_140C26CB0_1* ptDifficultyLevel; // 0x08
+    UNIT* hAttacker;                    // 0x10
+    UNIT* hTarget;                      // 0x18
 };
 
 int UnitTestFlag(void*, int);   // 0x00000001409F3900
@@ -33,42 +33,43 @@ int UnitTestFlag(void*, int);   // 0x00000001409F3900
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_0000000140ADBD30(Object_140ADBD30*, UNIT*);   // 0x0000000140ADBD30
 int sub_0000000140ADC020(void*);   // 0x0000000140ADC020
-unsigned int MonsterIsHireable(UNIT*);   // 0x0000000140ADCFD0
+// iblis: differs the types here are placeholders, and the code is the same
+unsigned int MONSTERS_GetHirelingAct(UNIT*);   // 0x0000000140ADCFD0
 
 // 0x0000000140C26CB0
-int sub_0000000140C26CB0(Object_140C26CB0* pArg1)
+int sub_0000000140C26CB0(D2DamageInfoStrc* pArg1)
 {
-    if (pArg1->p10 && pArg1->p18 && pArg1->p10 != pArg1->p18 && pArg1->p08)
+    if (pArg1->hAttacker && pArg1->hTarget && pArg1->hAttacker != pArg1->hTarget && pArg1->ptDifficultyLevel)
     {
-        if (!UnitGetType(pArg1->p10))
+        if (!UnitGetType(pArg1->hAttacker))
         {
-            if (!UnitGetType(pArg1->p18))
-                return pArg1->p08->n2C;
-            else if (MonsterIsHireable(pArg1->p18))
-                return pArg1->p08->n30;
-            else if (sub_0000000140ADC020(pArg1->p18))
-                return pArg1->p08->n34;
+            if (!UnitGetType(pArg1->hTarget))
+                return pArg1->ptDifficultyLevel->n2C;
+            else if (MONSTERS_GetHirelingAct(pArg1->hTarget))
+                return pArg1->ptDifficultyLevel->n30;
+            else if (sub_0000000140ADC020(pArg1->hTarget))
+                return pArg1->ptDifficultyLevel->n34;
         }
-        else if (MonsterIsHireable(pArg1->p10))
+        else if (MONSTERS_GetHirelingAct(pArg1->hAttacker))
         {
-            if (!UnitGetType(pArg1->p18))
-                return pArg1->p08->n40;
-            if (MonsterIsHireable(pArg1->p18))
-                return pArg1->p08->n44;
-            else if (sub_0000000140ADBD30(nullptr, pArg1->p18))
-                return pArg1->p08->n48;
+            if (!UnitGetType(pArg1->hTarget))
+                return pArg1->ptDifficultyLevel->n40;
+            if (MONSTERS_GetHirelingAct(pArg1->hTarget))
+                return pArg1->ptDifficultyLevel->n44;
+            else if (sub_0000000140ADBD30(nullptr, pArg1->hTarget))
+                return pArg1->ptDifficultyLevel->n48;
         }
-        else if (sub_0000000140ADC020(pArg1->p10))
+        else if (sub_0000000140ADC020(pArg1->hAttacker))
         {
-            if (!UnitGetType(pArg1->p18))
-                return pArg1->p08->n50;
-            if (MonsterIsHireable(pArg1->p18))
-                return pArg1->p08->n54;
-            else if (UnitTestFlag(pArg1->p18, 0x80000000))
-                return pArg1->p08->n58;
+            if (!UnitGetType(pArg1->hTarget))
+                return pArg1->ptDifficultyLevel->n50;
+            if (MONSTERS_GetHirelingAct(pArg1->hTarget))
+                return pArg1->ptDifficultyLevel->n54;
+            else if (UnitTestFlag(pArg1->hTarget, 0x80000000))
+                return pArg1->ptDifficultyLevel->n58;
         }
-        else if (UnitTestFlag(pArg1->p10, 0x80000000) && !MonsterIsHireable(pArg1->p10) && !UnitGetType(pArg1->p18))
-            return pArg1->p08->n5C;
+        else if (UnitTestFlag(pArg1->hAttacker, 0x80000000) && !MONSTERS_GetHirelingAct(pArg1->hAttacker) && !UnitGetType(pArg1->hTarget))
+            return pArg1->ptDifficultyLevel->n5C;
     }
     return 100;
 }

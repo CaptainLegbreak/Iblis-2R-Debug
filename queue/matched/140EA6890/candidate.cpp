@@ -2,16 +2,16 @@
 
 struct D2ItemsTxt;
 struct Object_140EA6890;
-struct Object_140EA6890_1;
+struct D2GameStrc;
 struct UNIT;
-struct Object_140EA6890_1
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140EA6890
 {
-    Object_140EA6890_1* p00;                // 0x00
+    D2GameStrc* p00;                    // 0x00
     char _unk0x08[0x8];
     UNIT* p10;                              // 0x10
     void* p18;                              // 0x18
@@ -22,18 +22,20 @@ struct D2ItemsTxt
     int n80;                                // 0x80
 };
 
-D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char, int);   // 0x000000014095E020
+D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 int sub_00000001409A5180(void*, int, int);   // 0x00000001409A5180
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409A52B0(void*, int, int);   // 0x00000001409A52B0
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* sub_0000000140BC9360(void*, void*);   // 0x0000000140BC9360
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140EA6890
 void sub_0000000140EA6890(void* pArg1, Object_140EA6890* pArg2)
 {
     int nLocal1 = UnitGetClassEx(pArg2->p10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q2.cpp", 599);
-    unsigned char nLocal2 = pArg2->p00->n106;
-    D2ItemsTxt* pLocal3 = DATATBLS_GetItemsTxtRecord(nLocal2, nLocal1);
+    unsigned char nLocal2 = pArg2->p00->gameVersion;
+    D2ItemsTxt* pLocal3 = DataTables_GetItemsTxt(nLocal2, nLocal1);
     void* pLocal4 = sub_0000000140BC9360(pArg2->p00, pArg2->p18);
     if (pLocal3->n80 == 0x20706976 && sub_00000001409A5180(pLocal4, 10, 4))
         sub_00000001409A52B0(pLocal4, 10, 4);

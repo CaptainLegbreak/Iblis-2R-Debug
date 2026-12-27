@@ -4,7 +4,6 @@ struct D2HoverTextStrc;
 struct Object_1405FC2A0;
 struct Object_1409F7770;
 struct Object_1409F7770_1;
-struct Object_140B193E0;
 struct Object_140B19410;
 struct Registry_1409A3300;
 struct UNIT;
@@ -29,7 +28,8 @@ int sub_00000001403487C0();   // 0x00000001403487C0
 int sub_00000001403F2ED0();   // 0x00000001403F2ED0
 long long sub_000000014040F3F0(char*);   // 0x000000014040F3F0
 void sub_00000001404D1080(Registry_1409A3300*, void*);   // 0x00000001404D1080
-void sub_00000001405FC2A0(void*, Object_140B193E0*, void*, Object_1405FC2A0*);   // 0x00000001405FC2A0
+void sub_00000001405FC2A0(void*, D2HoverTextStrc*, void*, Object_1405FC2A0*);   // 0x00000001405FC2A0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140600370(void*);   // 0x0000000140600370
 D2HoverTextStrc* UNITS_GetHoverText(UNIT*);   // 0x00000001409F3BB0
 void sub_00000001409F7770(Object_1409F7770*, Object_1409F7770_1*);   // 0x00000001409F7770
@@ -37,6 +37,7 @@ void* sub_0000000140B19410(Object_140B19410*, void*);   // 0x0000000140B19410
 void* sub_0000000140F44550(unsigned short);   // 0x0000000140F44550
 void* sub_000000014107FCD0();   // 0x000000014107FCD0
 bool sub_000000014113BD50(void*, void*, void*, unsigned char);   // 0x000000014113BD50
+// iblis: differs the types here are placeholders, and the code is the same
 bool GetRenderingToHD();   // 0x000000014158F0B0
 int sub_0000000143A6B4B0(char const*);   // 0x0000000143A6B4B0
 
@@ -94,7 +95,7 @@ void sub_00000001405FC7D0(void* pArg1)
                     unsigned char aLocal7[200];
                     sub_00000001404D1080((Registry_1409A3300*)aLocal7, pLocal6);
                     aLocal7[(unsigned int)(sub_0000000140600370(aLocal7) - 1)] = 0;
-                    sub_00000001405FC2A0(pArg1, (Object_140B193E0*)pLocal1, aLocal7, (Object_1405FC2A0*)(&tLocal2));
+                    sub_00000001405FC2A0(pArg1, (D2HoverTextStrc*)pLocal1, aLocal7, (Object_1405FC2A0*)(&tLocal2));
                 }
             }
         }

@@ -4,14 +4,12 @@
 
 struct D2StatListStrc;
 struct D2UnitStrc;
-struct Object_1401B5340;
-struct Object_140914A40;
+struct UNIT;
 struct Object_140915950;
-struct Object_1409176B0;
-struct Object_140C1E5D0;
+struct D2StatListExStrc;
+struct D2DamageStrc;
 struct ROOM;
 struct Room;
-struct UNIT;
 struct D2GameStrc
 {
     char _unk0x000[0x106];
@@ -97,7 +95,8 @@ struct D2DamageStrc
 void SKILLS_RemoveStateAndRefreshPassives(unsigned char, UNIT*, int, D2StatListStrc*);   // 0x0000000140BF1460
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BF7850(UNIT*, int, int);   // 0x0000000140BF7850
 void sub_0000000140C9C9D0(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C9C9D0
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
@@ -105,18 +104,22 @@ ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 unsigned short sub_0000000140C1EC00(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, int nToHit, unsigned char bArg5, int nArg6);   // 0x0000000140C1EC00
 int sub_00000001409D68B0(UNIT*, int, int);   // 0x00000001409D68B0
 int sub_0000000140BF1F90(UNIT*, D2DamageStrc*, int, int);   // 0x0000000140BF1F90
-void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, Object_140C1E5D0*, unsigned char);   // 0x0000000140C1E5D0
+void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, D2DamageStrc*, unsigned char);   // 0x0000000140C1E5D0
+// iblis: differs the types here are placeholders, and the code is the same
 D2DamageStrc* sub_0000000140C22720(UNIT*, UNIT*);   // 0x0000000140C22720
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BC6770(void*, void*, void*, int, unsigned char);   // 0x0000000140BC6770
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
-void sub_0000000140914A40(Object_140914A40*, int);   // 0x0000000140914A40
-void sub_0000000140911120(UNIT*, Object_1409176B0*, int);   // 0x0000000140911120
+void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140911120(UNIT*, D2StatListExStrc*, int);   // 0x0000000140911120
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140915950(Object_140915950*, void*);   // 0x0000000140915950
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 void sub_0000000140E55470(UNIT*, void*, D2SkillsTxt*, int, int);   // 0x0000000140E55470
 
 // 0x0000000140E3E250
@@ -124,7 +127,7 @@ int sub_0000000140E3E250(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, const D
 {
     if (bSpeed)
     {
-        int nAnimRate = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwCalc[2], nSkillId, nSkillLevel);
+        int nAnimRate = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[2], nSkillId, nSkillLevel);
         if (nAnimRate)
         {
             sub_0000000140BF7850(hUnit, nAnimRate, nSkillId);
@@ -143,20 +146,20 @@ int sub_0000000140E3E250(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, const D
             tDamage.tHead.n00 |= ptSkill->dwHitFlags;
             if (ptSkill->dwHitClass)
                 tDamage.tTail.nHitClass = ptSkill->dwHitClass;
-            tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwCalc[0], nSkillId, nSkillLevel);
+            tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[0], nSkillId, nSkillLevel);
             if (ptSkill->n284 > 0)
             {
-                tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwCalc[3], nSkillId, nSkillLevel);
+                tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[3], nSkillId, nSkillLevel);
                 if (tDamage.tTail.n34 > 0)
                     tDamage.tTail.b31 = ptSkill->n284;
             }
             sub_0000000140BF1F90(hUnit, &tDamage, nSkillId, nSkillLevel);
         }
-        sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (Object_140C1E5D0*)&tDamage, nSrcDamage);
+        sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (D2DamageStrc*)&tDamage, nSrcDamage);
         D2DamageStrc* ptExtra = sub_0000000140C22720(hUnit, hTarget);
         if (ptExtra)
         {
-            int nBonus = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwCalc[1], nSkillId, nSkillLevel) << 8;
+            int nBonus = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[1], nSkillId, nSkillLevel) << 8;
             ptExtra->tHead.nPhysicalDamage += nBonus;
             ptExtra->tTail.n1C += nBonus;
             sub_0000000140BC6770(ptGame, hUnit, hTarget, nBonus, 1);
@@ -175,11 +178,11 @@ int sub_0000000140E3E250(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, const D
         hStatList = sub_0000000140914660(4, 0, nUnitType, nUnitId);
         if (!hStatList)
             return 1;
-        sub_0000000140914A40((Object_140914A40*)hStatList, ptSkill->wAuraState);
-        sub_0000000140911120(hUnit, (Object_1409176B0*)hStatList, 1);
+        sub_0000000140914A40((D2StatListStrc*)hStatList, ptSkill->wAuraState);
+        sub_0000000140911120(hUnit, (D2StatListExStrc*)hStatList, 1);
         sub_0000000140915950((Object_140915950*)hStatList, (void*)&SKILLS_RemoveStateAndRefreshPassives);
     }
-    STATES_ToggleState(hUnit, ptSkill->wAuraState, 1);
+    SKILLS_GetPassiveState(hUnit, ptSkill->wAuraState, 1);
     sub_0000000140E55470(hUnit, hStatList, (D2SkillsTxt*)ptSkill, nSkillId, nSkillLevel);
     return 1;
 }

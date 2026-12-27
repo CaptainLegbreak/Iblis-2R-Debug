@@ -1,14 +1,14 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct UNIT;
-struct Object_140C25EF0;
+struct D2MonStatsTxt;
 struct Object_140C25EF0_1;
 struct Object_140C25EF0_2;
 struct Object_140C25EF0_3;
-struct Object_140C25EF0
+struct D2MonStatsTxt
 {
     char _unk0x00[0x50];
-    short n50;                          // 0x50
+    short wMonStatsEx;                  // 0x50
 };
 struct Object_140C25EF0_2
 {
@@ -41,10 +41,10 @@ void SUNITDMG_AddMonTypeDamagePercent(void* pArg1, void* pArg2, Object_140C25EF0
     }
     int nLocal1 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp", 947);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_140C25EF0* pLocal3 = (Object_140C25EF0*)sub_00000001403A85A0(nLocal2, nLocal1);
-    if (pLocal3 && pLocal3->n50 > 0)
+    D2MonStatsTxt* pLocal3 = (D2MonStatsTxt*)sub_00000001403A85A0(nLocal2, nLocal1);
+    if (pLocal3 && pLocal3->wMonStatsEx > 0)
     {
-        int nLocal4 = pLocal3->n50;
+        int nLocal4 = pLocal3->wMonStatsEx;
         Object_140C25EF0_1 tLocal6;
         int nLocal5 = sub_0000000140916770((UNIT*)pArg1, 180, &tLocal6, 128);
         int nLocal7 = 0;

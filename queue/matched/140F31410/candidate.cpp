@@ -9,15 +9,14 @@
 struct D2GameStrc;
 struct D2QuestDataStrc;
 struct Object_140C9B880;
-struct Object_140DA1040;
 struct UNIT;
-struct Object_140F31410;
+struct D2QuestObjectArgStrc;
 struct Object_140F31410_1;
 struct Object_140F31410_2;
-struct Object_140F31410
+struct D2QuestObjectArgStrc
 {
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
+    void* ptGame;                       // 0x00
+    void* hObject;                      // 0x08
     void* p10;                          // 0x10
 };
 struct Object_140F31410_1
@@ -41,17 +40,20 @@ int sub_0000000140A3ED60(void*, int);   // 0x0000000140A3ED60
 void* sub_0000000140C07240(D2GameStrc*, UNIT*, int, int*, void*, int, int);   // 0x0000000140C07240
 UNIT* SUNIT_IterateUnitsOfType(Object_140C9B880*, int, void*, void*);   // 0x0000000140C9B880
 D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc*, int);   // 0x0000000140D9F660
-void* QUESTS_GetGlobalSeed(Object_140DA1040*);   // 0x0000000140DA1040
+void* QUESTS_GetGlobalSeed(D2GameStrc*);   // 0x0000000140DA1040
+// iblis: differs the types here are placeholders, and the code is the same
 int QUESTS_SetObjectSelection(void*);   // 0x0000000140DA12B0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140DFE360(void*);   // 0x0000000140DFE360
 void* OBJMODE_DropFromChestTCWithQuality(void*, int);   // 0x0000000140E81E00
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E82250(void*, void*, int, int);   // 0x0000000140E82250
 int sub_0000000140F37950(void*, void*, void*);   // 0x0000000140F37950
 
 // 0x0000000140F31410
-int sub_0000000140F31410(Object_140F31410* pArg1)
+int sub_0000000140F31410(D2QuestObjectArgStrc* pArg1)
 {
-    if (UnitGetMode((UNIT const*)pArg1->p08))
+    if (UnitGetMode((UNIT const*)pArg1->hObject))
     {
         return 0;
     }
@@ -62,21 +64,21 @@ int sub_0000000140F31410(Object_140F31410* pArg1)
     }
 #line 1207 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q2.cpp"
     D2_ASSERT_TEXT(success, "success");
-    int nLocal2 = sub_0000000140A3ED60(QUESTS_GetGlobalSeed((Object_140DA1040*)pArg1->p00), 5) + 5;
+    int nLocal2 = sub_0000000140A3ED60(QUESTS_GetGlobalSeed((D2GameStrc*)pArg1->ptGame), 5) + 5;
     int nLocal3 = 0;
     for (; nLocal3 < nLocal2; ++nLocal3)
     {
-        sub_0000000140E82250(pArg1->p00, pArg1->p08, 0x20646C67, 2);
+        sub_0000000140E82250(pArg1->ptGame, pArg1->hObject, 0x20646C67, 2);
     }
-    UnitSetTickCount((UNIT*)pArg1->p08, 0x20726271);
-    Object_140F31410_2* pLocal4 = (Object_140F31410_2*)(&((Object_140F31410_1*)QUESTS_GetQuestData((D2GameStrc*)pArg1->p00, 16))->n20);
+    UnitSetTickCount((UNIT*)pArg1->hObject, 0x20726271);
+    Object_140F31410_2* pLocal4 = (Object_140F31410_2*)(&((Object_140F31410_1*)QUESTS_GetQuestData((D2GameStrc*)pArg1->ptGame, 16))->n20);
     pLocal4->n0C = 0;
-    SUNIT_IterateUnitsOfType((Object_140C9B880*)pArg1->p00, 0, pArg1->p10, (void*)sub_0000000140F37950);
+    SUNIT_IterateUnitsOfType((Object_140C9B880*)pArg1->ptGame, 0, pArg1->p10, (void*)sub_0000000140F37950);
     int nLocal5 = 0;
     for (; nLocal5 < pLocal4->n0C; ++nLocal5)
     {
         int nLocal6;
-        if (sub_0000000140C07240((D2GameStrc*)pArg1->p00, (UNIT*)pArg1->p08, 2, &nLocal6, 0, -1, 1))
+        if (sub_0000000140C07240((D2GameStrc*)pArg1->ptGame, (UNIT*)pArg1->hObject, 2, &nLocal6, 0, -1, 1))
         {
             pLocal4->n25 = 1;
             ++pLocal4->n14;
@@ -84,6 +86,6 @@ int sub_0000000140F31410(Object_140F31410* pArg1)
     }
     OBJMODE_DropFromChestTCWithQuality(pArg1, 4);
 #line 1225 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q2.cpp"
-    D2_ASSERT_TEXT(UnitGetMode((UNIT const*)pArg1->p08), "UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL");
+    D2_ASSERT_TEXT(UnitGetMode((UNIT const*)pArg1->hObject), "UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL");
     return 1;
 }

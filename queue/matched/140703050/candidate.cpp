@@ -2,10 +2,9 @@
 // iblis: std:c++17
 
 struct Object_14090BA80;
-struct Object_1409F4150;
+struct UNIT;
 struct ROOM;
 struct Room;
-struct UNIT;
 struct Object_140703050;
 struct Object_140703050
 {
@@ -27,7 +26,8 @@ int PATH_ComputeSquaredDistance(int, int, int, int);   // 0x00000001409EA270
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
-UNIT* sub_00000001409F4150(Object_1409F4150*);   // 0x00000001409F4150
+UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 
 // 0x0000000140703050
@@ -73,7 +73,7 @@ void SKILLS_ScanArea(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5, vo
         void* pLocal7 = sub_000000014090E170((void*)((long long*)pLocal4)[nLocal6]);
         while (pLocal7)
         {
-            void* pLocal8 = sub_00000001409F4150((Object_1409F4150*)pLocal7);
+            void* pLocal8 = sub_00000001409F4150((UNIT*)pLocal7);
             if (pLocal7 == pArg1)
             {
                 goto L_703307;

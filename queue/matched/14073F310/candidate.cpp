@@ -6,7 +6,7 @@ struct D2ClientGlobalsStrc;
 struct D2SkillsTxt;
 struct Object_140740FA0;
 struct Object_140741450;
-struct Object_1407416D0_1;
+struct D2SkillStrc;
 struct Object_140741AD0;
 struct Object_1409D5AE0;
 struct Object_1415DA280;
@@ -17,7 +17,6 @@ struct Object_14073F310;
 struct Object_14073F310_1;
 struct Object_14073F310_2;
 struct Object_14073F310_3;
-struct Object_14073F310_4;
 struct Object_14073F310_5;
 struct Object_14073F310
 {
@@ -44,7 +43,7 @@ struct Object_14073F310_3
 {
     int n00;                            // 0x00
 };
-struct Object_14073F310_4
+struct D2SkillsTxt
 {
     short n00;                          // 0x00
 };
@@ -85,10 +84,12 @@ void* sub_0000000140528FD0(void*, void*);   // 0x0000000140528FD0
 void* sub_000000014052F320(void*);   // 0x000000014052F320
 void sub_0000000140530B20(void*);   // 0x0000000140530B20
 bool sub_0000000140740770(void*, void*, unsigned char);   // 0x0000000140740770
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140740FA0(Object_140740FA0*);   // 0x0000000140740FA0
 void sub_0000000140741020(Object_140741AD0*, int);   // 0x0000000140741020
 bool sub_0000000140741450(Object_140741450*, void*, int);   // 0x0000000140741450
-void sub_00000001407416D0(void*, void*, Object_1407416D0_1*);   // 0x00000001407416D0
+void sub_00000001407416D0(void*, void*, D2SkillStrc*);   // 0x00000001407416D0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140741A80(sub_00000001415FBD30_Object*, int);   // 0x0000000140741A80
 void sub_0000000140741AD0(Object_140741AD0*, int, int);   // 0x0000000140741AD0
 // iblis: differs the caller passes a whole int
@@ -172,7 +173,7 @@ void sub_000000014073F310(Object_14073F310_1* pArg1)
             {
                 pLocal3 = pArg1->nB88 == 1 ? UNITS_GetLeftSkill(pLocal5) : UNITS_GetRightSkill(pLocal5);
             }
-            sub_00000001407416D0(pArg1, pLocal5, (Object_1407416D0_1*)pLocal3);
+            sub_00000001407416D0(pArg1, pLocal5, (D2SkillStrc*)pLocal3);
             if (pLocal3 && SkillsGetLevel((UNIT*)pLocal5, (Object_1409D5AE0*)pLocal3, 1, 0) <= 0)
             {
                 sub_00000001409D4AC0_Forward((UNIT*)pLocal5, sub_00000001409D54B0(pLocal3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectButtonWidget.cpp", 233), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectButtonWidget.cpp", 233);
@@ -193,7 +194,7 @@ void sub_000000014073F310(Object_14073F310_1* pArg1)
         {
             pArg1->nC08 = ((Object_14073F310_3*)sub_00000001407440F0(&tLocal4))->n00;
             sub_0000000140741A80((sub_00000001415FBD30_Object*)pArg1, SKILLS_GetClassIdFromSkillId(nLocal2, pArg1->nC08));
-            Object_14073F310_4* pLocal10 = (Object_14073F310_4*)SKILLS_GetSkillsTxtRecord(nLocal2, pArg1->nC08);
+            D2SkillsTxt* pLocal10 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal2, pArg1->nC08);
             if (pLocal10)
             {
                 Object_14073F310_5* pLocal11 = (Object_14073F310_5*)sub_000000014038E6C0(nLocal2, pLocal10->n00);
@@ -213,7 +214,7 @@ void sub_000000014073F310(Object_14073F310_1* pArg1)
             void* pLocal13 = sub_00000001409D4A50(pLocal12, pArg1->nC08, pArg1->nC0C);
             if (pLocal13)
             {
-                sub_00000001407416D0(pArg1, pLocal12, (Object_1407416D0_1*)pLocal13);
+                sub_00000001407416D0(pArg1, pLocal12, (D2SkillStrc*)pLocal13);
             }
         }
     }

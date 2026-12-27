@@ -4,8 +4,6 @@
 struct D2ClientStrc;
 struct D2DynamicPathStrc;
 struct D2PlayerDataStrc;
-struct Object_1409E9060;
-struct Object_1409E9090;
 struct Object_140C868E0;
 struct Object_140CCAF70;
 struct UNIT;
@@ -37,25 +35,30 @@ int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_000000014041DF40(int);   // 0x000000014041DF40
 void* sub_0000000140547730(void*, void*);   // 0x0000000140547730
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
-int sub_00000001409E9060(Object_1409E9060*);   // 0x00000001409E9060
-int sub_00000001409E9090(Object_1409E9090*);   // 0x00000001409E9090
+int sub_00000001409E9060(D2DynamicPathStrc*);   // 0x00000001409E9060
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_00000001409E9090(D2DynamicPathStrc*);   // 0x00000001409E9090
+// iblis: differs the types here are placeholders, and the code is the same
 D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
-void* sub_00000001409F6420(void*);   // 0x00000001409F6420
-void* sub_00000001409F6480(void*);   // 0x00000001409F6480
+void* UNITS_GetLeftSkill(void*);   // 0x00000001409F6420
+void* UNITS_GetRightSkill(void*);   // 0x00000001409F6480
 void ClientSendUpdateBeltGold(void*, int, int);   // 0x0000000140C76F30
+// iblis: differs the types here are placeholders, and the code is the same
 void ClientSend_SCMD_STATCHANGE_CONTROL_EXP(void*, int, int);   // 0x0000000140C76FB0
 void sub_0000000140C77E70(void*, unsigned short, unsigned short, unsigned short, unsigned char, unsigned char, unsigned short, unsigned short, unsigned char, unsigned char, int);   // 0x0000000140C77E70
 void sub_0000000140C780B0(void*, unsigned short, unsigned short, unsigned short, unsigned short, unsigned short, unsigned char, unsigned char, int);   // 0x0000000140C780B0
 void sub_0000000140C782A0(void*, unsigned short, unsigned short, unsigned short, unsigned char, unsigned char);   // 0x0000000140C782A0
-void* sub_0000000140C84540(void*);   // 0x0000000140C84540
+void* ClientGetPlayerData(void*);   // 0x0000000140C84540
 // iblis: differs the class name of a placeholder constructor is not the function's name
 int sub_0000000140C868E0(Object_140C868E0*);   // 0x0000000140C868E0
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 bool sub_0000000140CCCFA0(UNIT*);   // 0x0000000140CCCFA0
 bool UnitGetPotionManaPercent(void*);   // 0x0000000140CCD0B0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140CCD2B0(void*, void*, int, int, int, int);   // 0x0000000140CCD2B0
 
 // 0x0000000140CCAF70
@@ -70,7 +73,7 @@ int sub_0000000140CCAF70(UNIT* hPlayer, UNIT* hClientUnit, int nArg3)
     D2_ASSERT(hClient);
     if (!hClient)
         return 0;
-    Object_140CCAF70* pLocal1 = (Object_140CCAF70*)sub_0000000140C84540(hClient);
+    Object_140CCAF70* pLocal1 = (Object_140CCAF70*)ClientGetPlayerData(hClient);
     if (!pLocal1)
         return 0;
     int nLocal2 = StatsGetCurrentStat(hPlayer, 6, 0);
@@ -94,7 +97,7 @@ int sub_0000000140CCAF70(UNIT* hPlayer, UNIT* hClientUnit, int nArg3)
         int nLocal10 = pLocal1->n06 << 8;
         int nLocal11 = nLocal3 << 8;
         int nLocal12 = nLocal6 << 8;
-        bLocal7 = sub_0000000140CCD2B0(hPlayer, sub_00000001409F6420(hPlayer), nLocal9, nLocal10, nLocal11, nLocal12) || sub_0000000140CCD2B0(hPlayer, sub_00000001409F6480(hPlayer), nLocal9, nLocal10, nLocal11, nLocal12);
+        bLocal7 = sub_0000000140CCD2B0(hPlayer, UNITS_GetLeftSkill(hPlayer), nLocal9, nLocal10, nLocal11, nLocal12) || sub_0000000140CCD2B0(hPlayer, UNITS_GetRightSkill(hPlayer), nLocal9, nLocal10, nLocal11, nLocal12);
     }
     if (!bLocal7)
         return 0;
@@ -106,9 +109,9 @@ int sub_0000000140CCAF70(UNIT* hPlayer, UNIT* hClientUnit, int nArg3)
     if (pLocal17)
     {
         int nLocal18 = nLocal13;
-        nLocal15 = (unsigned char)(nLocal18 - sub_00000001409E9060((Object_1409E9060*)pLocal17));
+        nLocal15 = (unsigned char)(nLocal18 - sub_00000001409E9060((D2DynamicPathStrc*)pLocal17));
         int nLocal19 = nLocal14;
-        nLocal16 = (unsigned char)(nLocal19 - sub_00000001409E9090((Object_1409E9090*)pLocal17));
+        nLocal16 = (unsigned char)(nLocal19 - sub_00000001409E9090((D2DynamicPathStrc*)pLocal17));
     }
     D2ClientStrc* pLocal20 = UnitGetClient(hPlayer);
     int nLocal21 = pLocal20 ? sub_0000000140C868E0((Object_140C868E0*)pLocal20) : 0;

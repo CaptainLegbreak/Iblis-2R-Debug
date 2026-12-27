@@ -1,7 +1,6 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct D2DataTablesStrc;
-struct Object_14092FC30;
 struct Object_14092FC30_1;
 struct BinField
 {
@@ -11,7 +10,7 @@ struct BinField
     long long nOffset;
     void* pLink;
 };
-struct Object_14092FC30
+struct D2DataTablesStrc
 {
     char _unk0x00[0x14F8];
     unsigned char n14F8;                // 0x14F8
@@ -31,7 +30,7 @@ void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A7
 // 0x000000014092FC30
 int DATATBLS_LoadDifficultyLevelsTxt(unsigned char nArg1)
 {
-    Object_14092FC30* pLocal1 = (Object_14092FC30*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     BinField aLocal3[] = 
     {
         {"ResistPenalty", 2, 0, 0, nullptr},

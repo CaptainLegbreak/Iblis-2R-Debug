@@ -5,7 +5,6 @@ struct D2DynamicPathStrc;
 struct D2InventoryStrc;
 struct Object_140356B90;
 struct Object_14038FF10;
-struct Object_1409E87A0;
 struct UISystem;
 struct UNIT;
 struct sub_000000014035B680_Arg;
@@ -40,11 +39,12 @@ void sub_0000000140356B90(Object_140356B90*);   // 0x0000000140356B90
 int sub_0000000140367E00();   // 0x0000000140367E00
 void sub_000000014036ADF0();   // 0x000000014036ADF0
 bool sub_000000014038FF10(Object_14038FF10*);   // 0x000000014038FF10
-void* sub_0000000140390D80(void*, void*);   // 0x0000000140390D80
+void* Add(void*, void*);   // 0x0000000140390D80
 void sub_000000014039C620(void*);   // 0x000000014039C620
 void* sub_000000014039C750(int, int);   // 0x000000014039C750
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void sub_000000014039E5C0(void*);   // 0x000000014039E5C0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014039E660(UNIT*);   // 0x000000014039E660
 void sub_00000001404035E0(int, unsigned char);   // 0x00000001404035E0
 bool sub_0000000140403640(unsigned char, unsigned char);   // 0x0000000140403640
@@ -60,28 +60,34 @@ void sub_00000001404BDCE0();   // 0x00000001404BDCE0
 void sub_00000001404BDCF0(unsigned short);   // 0x00000001404BDCF0
 unsigned char sub_00000001404BDE70(short);   // 0x00000001404BDE70
 void sub_00000001404BDF30(void*, int);   // 0x00000001404BDF30
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001404BE690(int, int, int);   // 0x00000001404BE690
 bool sub_00000001404BFD10(int, int, int);   // 0x00000001404BFD10
-void sub_00000001404C0B10();   // 0x00000001404C0B10
+void NPCMENU_ResetHandlers();   // 0x00000001404C0B10
 void sub_00000001404C0E50(void*);   // 0x00000001404C0E50
 void sub_00000001404C0FF0(void*);   // 0x00000001404C0FF0
 void sub_00000001405FA470(void*, int);   // 0x00000001405FA470
 void sub_00000001405FA4A0(void*, int);   // 0x00000001405FA4A0
 void sub_00000001405FA4D0(void*, unsigned short, void*);   // 0x00000001405FA4D0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001405FAA80();   // 0x00000001405FAA80
 void sub_00000001405FABC0(void*);   // 0x00000001405FABC0
 void sub_00000001409A54C0(void**, void*, short, int);   // 0x00000001409A54C0
-void sub_00000001409E87A0(Object_1409E87A0*);   // 0x00000001409E87A0
+void sub_00000001409E87A0(D2DynamicPathStrc*);   // 0x00000001409E87A0
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void sub_00000001409F4720(UNIT*, int);   // 0x00000001409F4720
-D2InventoryStrc* UnitGetInventoryEx(UNIT*, char const*, int);   // 0x00000001409F4B40
+D2InventoryStrc* UNITS_GetInventory(UNIT*, char const*, int);   // 0x00000001409F4B40
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* INVENTORYGetHandItem(void*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned short sub_0000000140B00FC0(void*, int);   // 0x0000000140B00FC0
 unsigned short sub_0000000140B01040(void*, int);   // 0x0000000140B01040
-void* sub_000000014158F760(void*);   // 0x000000014158F760
+// iblis: differs the types here are placeholders, and the code is the same
+void* GetPanel(void*);   // 0x000000014158F760
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
 // 0x00000001404B9B70
@@ -94,7 +100,7 @@ void sub_00000001404B9B70(unsigned char nArg1, int nArg2, void* pArg3, unsigned 
     }
     if (sub_0000000140336790())
     {
-        Object_14038FF10* pLocal1 = (Object_14038FF10*)sub_000000014158F760((void*)"UISwitcher");
+        Object_14038FF10* pLocal1 = (Object_14038FF10*)GetPanel((void*)"UISwitcher");
         if (pLocal1 && sub_000000014038FF10(pLocal1))
             return;
     }
@@ -108,12 +114,12 @@ void sub_00000001404B9B70(unsigned char nArg1, int nArg2, void* pArg3, unsigned 
     }
     Object_140356B90 tLocal3;
     void* pLocal4 = sub_0000000140355A80(&tLocal3, sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), sub_000000014035B680_Arg((void*)"OpenPanel", (void*)9));
-    ((UISystem*)sub_0000000140390D80(pLocal4, (void*)"NpcDialogPanel"))->Broadcast();
+    ((UISystem*)Add(pLocal4, (void*)"NpcDialogPanel"))->Broadcast();
     sub_0000000140356B90(&tLocal3);
     sub_000000014039C620((void*)sub_00000001404C0FF0);
     sub_00000001409F4720(pLocal2, 1);
     sub_00000001409A54C0((void**)g_0000000149D5F8D8, pArg3, 96, 0);
-    sub_00000001404C0B10();
+    NPCMENU_ResetHandlers();
     sub_000000014036ADF0();
     if (g_0000000149D5FA56)
     {
@@ -135,7 +141,7 @@ void sub_00000001404B9B70(unsigned char nArg1, int nArg2, void* pArg3, unsigned 
     unsigned char nLocal8 = UnitGetGameVersion((UNIT const*)pLocal2);
     if (MonsterClassTestFlag(nLocal8, nLocal7, 9) && UnitGetClassEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\npcmenu.cpp", 0xD1C) != 537 && UnitGetClassEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\npcmenu.cpp", 0xD1D) != 538 && UnitGetClassEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\npcmenu.cpp", 0xD1E) != 539 && UnitGetClassEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\npcmenu.cpp", 0xD1F) != 527)
         sub_000000014039E5C0(pLocal2);
-    D2InventoryStrc* pLocal9 = UnitGetInventoryEx(UnitGetControl(sub_0000000140367E00()), (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\npcmenu.cpp", 0xD24);
+    D2InventoryStrc* pLocal9 = UNITS_GetInventory(UnitGetControl(sub_0000000140367E00()), (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\npcmenu.cpp", 0xD24);
     if (INVENTORYGetHandItem(pLocal9))
     {
         g_0000000149D5F8C0 = 1;
@@ -164,7 +170,7 @@ void sub_00000001404B9B70(unsigned char nArg1, int nArg2, void* pArg3, unsigned 
         if (UnitGetClassEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\npcmenu.cpp", 0xD42) != 527)
             sub_000000014039E660(pLocal2);
         if (sub_00000001409F41F0(pLocal2))
-            sub_00000001409E87A0((Object_1409E87A0*)sub_00000001409F41F0(pLocal2));
+            sub_00000001409E87A0((D2DynamicPathStrc*)sub_00000001409F41F0(pLocal2));
         if (nLocal6 != 0xFFFF)
         {
             sub_0000000140403640(0, 0);

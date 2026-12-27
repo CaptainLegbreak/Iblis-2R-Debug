@@ -9,11 +9,9 @@ struct VerifySite { const char* szFile; int nLine; const char* szMessage; const 
         return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
 
 struct Element_14048CD30;
-struct Object_1409F7650;
-struct Object_1409F7650_1;
-struct Object_1409F8BB0;
-struct ROOM;
 struct UNIT;
+struct Object_1409F7650_1;
+struct ROOM;
 struct Object_140489440;
 struct Object_140489440_1;
 struct Object_140489440_2;
@@ -66,10 +64,12 @@ int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 int GetCachedSizeX(UNIT*);   // 0x00000001409F6FB0
 int sub_00000001409F7240(UNIT*);   // 0x00000001409F7240
-void UNITS_GetCoords(Object_1409F7650*, Object_1409F7650_1*);   // 0x00000001409F7650
+void UNITS_GetCoords(UNIT*, Object_1409F7650_1*);   // 0x00000001409F7650
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int UNITS_ChangeAnimMode(void*, int);   // 0x00000001409F82D0
-int sub_00000001409F8BB0(Object_1409F8BB0*);   // 0x00000001409F8BB0
+int sub_00000001409F8BB0(UNIT*);   // 0x00000001409F8BB0
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned short COLLISION_CheckMaskWithSizeXY(ROOM*, int, int, int, int, int);   // 0x0000000140A35690
 // iblis: differs the result is used here
 
@@ -110,11 +110,11 @@ void SELECT_SetHoverUnit(unsigned int nArg1, void* pArg2)
     {
     case 2:
     {
-        if (sub_00000001409F8BB0((Object_1409F8BB0*)pArg2) && (UnitGetMode((UNIT const*)pArg2) == 5 || UnitGetMode((UNIT const*)pArg2) == 2))
+        if (sub_00000001409F8BB0((UNIT*)pArg2) && (UnitGetMode((UNIT const*)pArg2) == 5 || UnitGetMode((UNIT const*)pArg2) == 2))
         {
             void* pLocal6 = UnitGetRoom((UNIT*)pArg2);
                 Object_140489440_1 tLocal7;
-            UNITS_GetCoords((Object_1409F7650*)pArg2, (Object_1409F7650_1*)(&tLocal7));
+            UNITS_GetCoords((UNIT*)pArg2, (Object_1409F7650_1*)(&tLocal7));
             int nLocal8 = GetCachedSizeX((UNIT*)pArg2);
             int nLocal9 = sub_00000001409F7240((UNIT*)pArg2);
             if (!COLLISION_CheckMaskWithSizeXY((ROOM*)pLocal6, tLocal7.n00, tLocal7.n04, nLocal8, nLocal9, 0x8180))

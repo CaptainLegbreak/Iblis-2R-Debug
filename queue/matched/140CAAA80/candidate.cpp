@@ -9,13 +9,11 @@
 struct D2GameStrc;
 struct D2MonsterRegionListStrc;
 struct D2MonsterRegionStrc;
-struct Object_140CAB6B0;
 struct Object_140CB4550;
 struct ROOM;
 struct UNIT;
 struct Object_140CAAA80;
 struct Object_140CAAA80_1;
-struct Object_140CAAA80_2;
 struct Object_140CAAA80_3;
 struct Object_140CAAA80_4;
 struct Object_140CAAA80_5;
@@ -38,7 +36,7 @@ struct Object_140CAAA80
     char _unk0x1A5D0[0x4];
     int n1A5D4;                         // 0x1A5D4
 };
-struct Object_140CAAA80_2
+struct D2MonsterRegionStrc
 {
     char _unk0x00[0x2F0];
     unsigned char n2F0;                 // 0x2F0
@@ -87,14 +85,18 @@ struct Object_140CAAA80_9
 #pragma pack(pop)
 
 void* sub_0000000140352640(void*, void*);   // 0x0000000140352640
+// iblis: differs the pointer types here are ours, and the code is the same
 void* bcMax(void*, void*);   // 0x00000001404AA3B0
+// iblis: differs the pointer types here are ours, and the code is the same
 int RoomGetLevelID(void*);   // 0x000000014090C630
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 int sub_0000000140A0D700(unsigned char, int);   // 0x0000000140A0D700
 void MonsterUniqueSetFlag(UNIT*, unsigned short, bool);   // 0x0000000140A80670
 bool sub_0000000140C8F820(D2GameStrc*, int);   // 0x0000000140C8F820
-void sub_0000000140CAB6B0(Object_140CAB6B0*, UNIT*, void*);   // 0x0000000140CAB6B0
+void sub_0000000140CAB6B0(D2GameStrc*, UNIT*, void*);   // 0x0000000140CAB6B0
+// iblis: differs the pointer types here are ours, and the code is the same
 void MONSTERUNIQUE_AssignRandomUMods(void*, void*, int, int, int, void*);   // 0x0000000140CABFA0
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000140CAC910(void*, void*, void*, int, int, int, int, unsigned short);   // 0x0000000140CAC910
 void sub_0000000140CAFF80(void*, void*, void*, void*);   // 0x0000000140CAFF80
 void sub_0000000140CB44F0(void*);   // 0x0000000140CB44F0
@@ -102,8 +104,11 @@ void sub_0000000140CB4550(unsigned char, Object_140CB4550*, void*);   // 0x00000
 void sub_0000000140CB4860(UNIT*, int, int, int, int);   // 0x0000000140CB4860
 void sub_0000000140CB48E0(void*, int, void*);   // 0x0000000140CB48E0
 void sub_0000000140CB53C0(void*, void*, void*);   // 0x0000000140CB53C0
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000140CBB730(void*, void*);   // 0x0000000140CBB730
+// iblis: differs the pointer types here are ours, and the code is the same
 void sub_0000000140CBB780(void*);   // 0x0000000140CBB780
+// iblis: differs the pointer types here are ours, and the code is the same
 void sub_0000000140CBB980(void*);   // 0x0000000140CBB980
 void* sub_0000000140CBBF60(void*, void*);   // 0x0000000140CBBF60
 void* sub_0000000140CBFC40(void*);   // 0x0000000140CBFC40
@@ -118,7 +123,7 @@ bool sub_0000000140CAAA80(Object_140CAAA80* pArg1, int nArg2, int nArg3, short n
     {
         return false;
     }
-    Object_140CAAA80_2* pLocal2 = (Object_140CAAA80_2*)sub_0000000140D89DA0((D2MonsterRegionListStrc*)(&pArg1->a1D8[0]), nLocal1);
+    D2MonsterRegionStrc* pLocal2 = (D2MonsterRegionStrc*)sub_0000000140D89DA0((D2MonsterRegionListStrc*)(&pArg1->a1D8[0]), nLocal1);
     if (!pLocal2)
     {
         return false;
@@ -153,7 +158,7 @@ bool sub_0000000140CAAA80(Object_140CAAA80* pArg1, int nArg2, int nArg3, short n
     MonsterUniqueSetFlag((UNIT*)pLocal13, 512, 1);
     Object_140CAAA80_6 tLocal14;
     sub_0000000140CBB780(&tLocal14);
-    sub_0000000140CAB6B0((Object_140CAB6B0*)pArg1, (UNIT*)pLocal13, &tLocal14);
+    sub_0000000140CAB6B0((D2GameStrc*)pArg1, (UNIT*)pLocal13, &tLocal14);
     sub_0000000140CB4550(pArg1->n106, (Object_140CB4550*)pLocal11, &tLocal14);
     Object_140CAAA80_7 tLocal16;
     void* pLocal15 = &tLocal16;

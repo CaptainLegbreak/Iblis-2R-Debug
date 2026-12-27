@@ -4,22 +4,22 @@ struct D2SeedStrc;
 struct Object_140A3EBC0;
 struct Object_140B000E0;
 struct Object_140B000E0_1;
-struct Object_140B000E0_2;
+struct D2HirelingDataStrc;
 struct UNIT;
-struct Object_140B000E0_2
+struct D2HirelingDataStrc
 {
     int n00;                                // 0x00
-    int n04;                                // 0x04
+    int nLevel;                         // 0x04
     int n08;                                // 0x08
     int n0C;                                // 0x0C
     int n10;                                // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
+    int nCost;                          // 0x14
+    int nExperience;                    // 0x18
     int n1C;                                // 0x1C
     int n20;                                // 0x20
     int n24;                                // 0x24
     int n28;                                // 0x28
-    short n2C;                              // 0x2C
+    short w2C;                          // 0x2C
 };
 struct Object_140B000E0_1
 {
@@ -60,10 +60,11 @@ unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void sub_0000000140A3EBC0(Object_140A3EBC0*);   // 0x0000000140A3EBC0
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
 void* sub_0000000140A8CFB0(unsigned char, int, int, int, void*);   // 0x0000000140A8CFB0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140B007E0(int, int);   // 0x0000000140B007E0
 
 // 0x0000000140B000E0
-int sub_0000000140B000E0(int nArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5, Object_140B000E0_2* pArg6)
+int sub_0000000140B000E0(int nArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5, D2HirelingDataStrc* pArg6)
 {
     Object_140A3EBC0 tLocal1;
     Object_140A3EBC0* pLocal2 = &tLocal1;
@@ -94,17 +95,17 @@ int sub_0000000140B000E0(int nArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5
         nLocal9 = 2;
     nLocal7 = nLocal9 - pLocal4->n1C;
     int nLocal10 = pLocal4->n1C + nLocal7;
-    pArg6->n04 = nLocal10;
+    pArg6->nLevel = nLocal10;
     pArg6->n08 = pLocal4->n28 * nLocal7 + pLocal4->n24;
     pArg6->n08 = pArg6->n08 > 40 ? pArg6->n08 : 40;
     pArg6->n0C = (pLocal4->n38 * nLocal7 >> 3) + pLocal4->n34;
     pArg6->n0C = pArg6->n0C > 10 ? pArg6->n0C : 10;
     pArg6->n10 = (pLocal4->n40 * nLocal7 >> 3) + pLocal4->n3C;
     pArg6->n10 = pArg6->n10 > 10 ? pArg6->n10 : 10;
-    pArg6->n14 = pLocal4->n18 * (nLocal7 * 15 + 100) / 100;
-    pArg6->n14 = pLocal4->n18 > pArg6->n14 ? pLocal4->n18 : pArg6->n14;
-    pArg6->n18 = sub_0000000140B007E0(nLocal10, pLocal4->n20);
-    pArg6->n18 = pArg6->n18 > 0 ? pArg6->n18 : 0;
+    pArg6->nCost = pLocal4->n18 * (nLocal7 * 15 + 100) / 100;
+    pArg6->nCost = pLocal4->n18 > pArg6->nCost ? pLocal4->n18 : pArg6->nCost;
+    pArg6->nExperience = sub_0000000140B007E0(nLocal10, pLocal4->n20);
+    pArg6->nExperience = pArg6->nExperience > 0 ? pArg6->nExperience : 0;
     pArg6->n1C = pLocal4->n30 * nLocal7 + pLocal4->n2C;
     pArg6->n1C = pArg6->n1C > 0 ? pArg6->n1C : 0;
     pArg6->n20 = (pLocal4->n54 * nLocal7 >> 3) + pLocal4->n4C;
@@ -112,6 +113,6 @@ int sub_0000000140B000E0(int nArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5
     pArg6->n24 = (pLocal4->n54 * nLocal7 >> 3) + pLocal4->n50;
     pArg6->n24 = pArg6->n24 > 1 ? pArg6->n24 : 1;
     pArg6->n28 = 1;
-    pArg6->n2C = 0;
+    pArg6->w2C = 0;
     return 1;
 }

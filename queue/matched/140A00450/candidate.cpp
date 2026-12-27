@@ -2,12 +2,13 @@
 // iblis: std:c++17
 
 struct Object_140914E60;
-struct Object_1409176B0;
+struct D2StatListExStrc;
 struct Object_1409FD770;
 struct Object_1409FD770_2;
 struct UNIT;
 
-void sub_0000000140911120(UNIT*, Object_1409176B0*, int);   // 0x0000000140911120
+void sub_0000000140911120(UNIT*, D2StatListExStrc*, int);   // 0x0000000140911120
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
 int sub_0000000140914E60(unsigned char, Object_140914E60*, int, int, unsigned short);   // 0x0000000140914E60
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
@@ -28,5 +29,5 @@ void sub_0000000140A00450(void* pArg1, int nArg2)
     }
     int nLocal4 = nLocal3 * 100 / nLocal2;
     sub_0000000140914E60(UnitGetGameVersion((UNIT const*)pArg1), (Object_140914E60*)pLocal1, 67, nLocal4 - 100, 0);
-    sub_0000000140911120((UNIT*)pArg1, (Object_1409176B0*)pLocal1, 1);
+    sub_0000000140911120((UNIT*)pArg1, (D2StatListExStrc*)pLocal1, 1);
 }

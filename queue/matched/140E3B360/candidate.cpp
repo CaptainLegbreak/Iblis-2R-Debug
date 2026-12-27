@@ -1,7 +1,7 @@
 // A damaging aura's pulse on one enemy: the aura's stats, then its damage.
 #include <cstring>
 
-struct Object_140E3B090;
+struct D2GameStrc;
 struct UNIT;
 struct D2GameStrc
 {
@@ -106,9 +106,11 @@ struct D2HolyFreezeStrc
 };
 
 int sub_0000000140E3A5A0(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit);   // 0x0000000140E3A5A0
-void sub_0000000140E3B090(Object_140E3B090* pArg1, UNIT* hOwner, UNIT* hUnit, int nSkillId, int nSkillLevel, void* pArg6);   // 0x0000000140E3B090
+void sub_0000000140E3B090(D2GameStrc* pArg1, UNIT* hOwner, UNIT* hUnit, int nSkillId, int nSkillLevel, void* pArg6);   // 0x0000000140E3B090
+// iblis: differs the types here are placeholders, and the code is the same
 void SUNITDMG_ExecuteEvents(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, int nArg4, D2DamageStrc* ptDamage);   // 0x0000000140C1EED0
 void SUNITDMG_ExecuteMissileDamage(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, D2DamageStrc* ptDamage);   // 0x0000000140C1F9A0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E3B360
 int sub_0000000140E3B360(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit)
@@ -139,7 +141,7 @@ int sub_0000000140E3B360(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit)
     if (ptAura->ptDamage)
     {
         D2DamageStrc tDamage = *ptAura->ptDamage;
-        sub_0000000140E3B090((Object_140E3B090*)ptGame, hOwner, hUnit, ptAura->nSkillId, ptAura->nSkillLevel, &tDamage);
+        sub_0000000140E3B090((D2GameStrc*)ptGame, hOwner, hUnit, ptAura->nSkillId, ptAura->nSkillLevel, &tDamage);
         SUNITDMG_ExecuteEvents(ptGame, hOwner, hUnit, 1, &tDamage);
         SUNITDMG_ExecuteMissileDamage(ptGame, hOwner, hUnit, &tDamage);
     }

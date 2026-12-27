@@ -1,9 +1,9 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct D2RosterPetStrc;
-struct Object_140510D90;
+struct D2PetTypeTxt;
 struct UNIT;
-struct Object_140510D90
+struct D2PetTypeTxt
 {
     char _unk0x00[0x4];
     unsigned char an04[1];                  // 0x04
@@ -36,7 +36,7 @@ int sub_0000000140510D90(int nArg1)
     {
         int nLocal2 = pLocal1->nType;
         unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)UnitGetControl(sub_0000000140367E00()));
-        Object_140510D90* pLocal4 = (Object_140510D90*)sub_0000000140512730(nLocal3, nLocal2);
+        D2PetTypeTxt* pLocal4 = (D2PetTypeTxt*)sub_0000000140512730(nLocal3, nLocal2);
         if (!pLocal4)
             return 3;
         if (!(pLocal4->an04[0] & gdwBitMasks[4]))

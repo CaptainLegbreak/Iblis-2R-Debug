@@ -4,7 +4,6 @@ struct Object_1405F3B40;
 struct Object_1409D7940_3;
 struct Object_1409D7940_4;
 struct Object_1409D7940_5;
-struct Object_1409FBE30;
 struct UNIT;
 struct Object_1405425B0;
 struct Object_1405425B0_1;
@@ -36,6 +35,7 @@ int sub_00000001403F3050();   // 0x00000001403F3050
 int sub_00000001403F3070();   // 0x00000001403F3070
 int sub_000000014053D130(void*, int, int, int, int);   // 0x000000014053D130
 bool GFX_GetHealthBarColor(void*);   // 0x0000000140542390
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001405F3B40(Object_1405F3B40*, void*, void*, int, int, void*, int, int);   // 0x00000001405F3B40
 // iblis: differs the result is used here
 void D2COMMON_11013_ConvertMode(void*, Object_1409D7940_3*, Object_1409D7940_4*, Object_1409D7940_5*, void*, int);   // 0x00000001409D7940
@@ -47,7 +47,8 @@ int UNITS_GetClientCoordX(UNIT const*);   // 0x00000001409F6E70
 int UNITS_GetClientCoordY(UNIT const*);   // 0x00000001409F6F10
 int UNITS_GetAnimOrSeqMode(UNIT*);   // 0x00000001409F8F20
 void UNITS_GetShiftedFrameMetrics(UNIT*, int*, int*);   // 0x00000001409FB510
-bool sub_00000001409FBE30(Object_1409FBE30*);   // 0x00000001409FBE30
+bool sub_00000001409FBE30(UNIT*);   // 0x00000001409FBE30
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140A82780(unsigned char, unsigned int);   // 0x0000000140A82780
 void sub_0000000141001BE0(void*, int, int, unsigned char);   // 0x0000000141001BE0
 int sub_00000001416CC9D0();   // 0x00000001416CC9D0
@@ -95,7 +96,7 @@ int GFX_GetHealthBarOffset(void* pArg1)
         return 0;
     }
     unsigned char nLocal13 = (unsigned char)GFX_GetHealthBarColor(pArg1);
-    unsigned char nLocal14 = (unsigned char)sub_00000001409FBE30((Object_1409FBE30*)pArg1);
+    unsigned char nLocal14 = (unsigned char)sub_00000001409FBE30((UNIT*)pArg1);
     int nLocal15;
     Object_1405425B0_1 tLocal16;
     UNITS_GetShiftedFrameMetrics((UNIT*)pArg1, &nLocal15, (int*)(&tLocal16));

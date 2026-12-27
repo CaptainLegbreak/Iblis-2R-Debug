@@ -2,10 +2,9 @@
 #include <cstring>
 
 struct MissileParams;
-struct Object_1401B5340;
+struct UNIT;
 struct Object_14057F5D0;
 struct ROOM;
-struct UNIT;
 // iblis: std:c++17
 struct D2GameStrc
 {
@@ -47,18 +46,21 @@ struct D2SeedStrc
 };
 
 unsigned int SEED_RollRandomNumber(D2SeedStrc*);   // 0x00000001403A9280
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int D2GAME_GetXAndYFromTargetUnit(D2GameStrc*, UNIT*, int*, int*);   // 0x0000000140BF4070
 int sub_0000000140E47DC0(UNIT*, int);   // 0x0000000140E47DC0
 int sub_0000000140E4EB80(D2GameStrc*, UNIT*, int, int);   // 0x0000000140E4EB80
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
-UNIT* sub_0000000140DDB8E0(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
+UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 
 // 0x0000000140E49260
 int sub_0000000140E49260(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel)
@@ -76,7 +78,7 @@ int sub_0000000140E49260(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         return 0;
     int nRange = sub_0000000140E4EB80(ptGame, hUnit, nSkillId, nSkillLevel);
     if (!nRange)
-        nRange = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwAuraRangeCalc, nSkillId, nSkillLevel);
+        nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwAuraRangeCalc, nSkillId, nSkillLevel);
     D2MissileStrc tMissile;
     sub_000000014057F5D0((Object_14057F5D0*)&tMissile);
     memset(&tMissile, 0, 152);
@@ -102,7 +104,7 @@ int sub_0000000140E49260(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
             tMissile.n28 = nY + nDY;
             ROOM* hMissileRoom = COLLISION_GetRoomBySubTileCoordinates(hRoom, tMissile.n24, tMissile.n28);
             if (hMissileRoom)
-                sub_0000000140DDB8E0(ptGame, (MissileParams*)&tMissile);
+                MISSILES_CreateMissileFromParams(ptGame, (MissileParams*)&tMissile);
         }
     }
     return 1;

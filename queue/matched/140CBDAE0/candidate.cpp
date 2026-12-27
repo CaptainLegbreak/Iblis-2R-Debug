@@ -7,8 +7,7 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2DataTablesStrc;
-struct Object_140CBDAE0;
-struct Object_140CBDAE0
+struct D2DataTablesStrc
 {
     char _unk0x00[0x1448];
     unsigned char n1448;                // 0x1448
@@ -21,7 +20,7 @@ void* sub_0000000140CBBFD0(void*, void*);   // 0x0000000140CBBFD0
 // 0x0000000140CBDAE0
 void* sub_0000000140CBDAE0(unsigned char nArg1, int nArg2)
 {
-    Object_140CBDAE0* pLocal1 = (Object_140CBDAE0*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 1926 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     D2_ASSERT_TEXT(nArg2 >= 0 && (void*)(long long)nArg2 < sub_0000000140AD1ED0(&pLocal1->n1448), "nIndex >= 0 && size_t(nIndex) < dataTable->uniqueMonsterTbl.size()");
     if ((void*)(long long)nArg2 >= sub_0000000140AD1ED0(&pLocal1->n1448))

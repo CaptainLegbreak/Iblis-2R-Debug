@@ -1,7 +1,6 @@
 // Frenzy's blow at one target; tells whether it hit.
-struct Object_1401B5340;
-struct Object_140C1E5D0;
 struct UNIT;
+struct D2DamageStrc;
 struct D2GameStrc
 {
     char _unk0x000[0x106];
@@ -85,9 +84,11 @@ D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x0000000
 void sub_00000001409F7A00(UNIT*, void*);   // 0x00000001409F7A00
 unsigned short sub_0000000140C1EC00(D2GameStrc*, UNIT*, UNIT*, int, unsigned char, int);   // 0x0000000140C1EC00
 int sub_00000001409D68B0(UNIT*, int, int);   // 0x00000001409D68B0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BF1F90(UNIT*, D2DamageStrc*, int, int);   // 0x0000000140BF1F90
-void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, Object_140C1E5D0*, unsigned char);   // 0x0000000140C1E5D0
+void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, D2DamageStrc*, unsigned char);   // 0x0000000140C1E5D0
+// iblis: differs the types here are placeholders, and the code is the same
 bool Drain(D2GameStrc*, UNIT*, UNIT*, int, unsigned char);   // 0x0000000140C1E780
 
 // 0x0000000140E42770
@@ -107,10 +108,10 @@ int SKILLS_RollFrenzyDamage(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int 
         tDamage.tHead.n00 |= ptSkillsTxt->dwHitFlags;
         if (ptSkillsTxt->dwHitClass)
             tDamage.tTail.nHitClass = ptSkillsTxt->dwHitClass;
-        tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+        tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
         if (ptSkillsTxt->n284 > 0)
         {
-            tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[3], nSkillId, nSkillLevel);
+            tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[3], nSkillId, nSkillLevel);
             if (tDamage.tTail.n34 > 0)
                 tDamage.tTail.b31 = ptSkillsTxt->n284;
         }
@@ -119,7 +120,7 @@ int SKILLS_RollFrenzyDamage(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int 
     unsigned char nSrcDamage = ptSkillsTxt->nSrcDamage;
     if (!nSrcDamage)
         nSrcDamage = 128;
-    sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (Object_140C1E5D0*)&tDamage, nSrcDamage);
+    sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (D2DamageStrc*)&tDamage, nSrcDamage);
     Drain(ptGame, hUnit, hTarget, 0, true);
     return tDamage.tHead.wResultFlags & 1;
 }

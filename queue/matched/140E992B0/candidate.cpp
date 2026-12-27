@@ -12,7 +12,7 @@ struct Object_140E9CE20;
 struct UNIT;
 struct Object_140E992B0;
 struct Object_140E992B0_1;
-struct Object_140E992B0_2;
+struct D2SkillStrc;
 struct Object_140E992B0_3;
 struct Object_140E992B0
 {
@@ -24,7 +24,7 @@ struct Object_140E992B0_1
     char _unk0x00[0x1C4];
     unsigned short a1C4[1];
 };
-struct Object_140E992B0_2
+struct D2SkillStrc
 {
     char _unk0x00[0x38];
     void* p38;                          // 0x38
@@ -57,7 +57,7 @@ void sub_0000000140E992B0(Object_140E992B0_3* pArg1, void* pArg2, Object_140E992
     }
     Object_140E992B0_1* pLocal2 = (Object_140E992B0_1*)pArg3->p28;
     short nLocal3 = (short)pLocal2->a1C4[1];
-    Object_140E992B0_2* hSummonSkill = (Object_140E992B0_2*)sub_00000001409D4A80(pArg2, nLocal3, 0);
+    D2SkillStrc* hSummonSkill = (D2SkillStrc*)sub_00000001409D4A80(pArg2, nLocal3, 0);
 #line 546 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
     D2_ASSERT_TEXT(hSummonSkill, "hSummonSkill");
     if (hSummonSkill)

@@ -3,16 +3,14 @@
 struct D2CoordStrc;
 struct D2DynamicPathStrc;
 struct D2SkillsTxt;
-struct Object_1409E8D60;
 struct ROOM;
 struct UNIT;
-struct Object_1407305F0;
 struct Object_1407305F0_1;
 struct Object_1407305F0_2;
-struct Object_1407305F0
+struct D2SkillsTxt
 {
     char _unk0x00[0x84];
-    unsigned int n84;                   // 0x84
+    unsigned int dwAuraRangeCalc;       // 0x84
 };
 struct Object_1407305F0_1
 {
@@ -29,7 +27,8 @@ int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void UNITSND_PlayPlayerSpeech(void*, unsigned short);   // 0x00000001404B17B0
 int sub_00000001409A27E0(UNIT*, int, int);   // 0x00000001409A27E0
 int sub_00000001409D8330(int, int, int, int, void*, int);   // 0x00000001409D8330
-void* sub_00000001409E8D60(Object_1409E8D60*);   // 0x00000001409E8D60
+void* sub_00000001409E8D60(D2DynamicPathStrc*);   // 0x00000001409E8D60
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E9F90(UNIT*);   // 0x00000001409E9F90
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
@@ -38,6 +37,7 @@ int GetCachedSizeX(UNIT*);   // 0x00000001409F6FB0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_0000000140A35850(void*, int, int, int, int);   // 0x0000000140A35850
 int sub_0000000140A35960(void*, unsigned short, unsigned short, unsigned short*, unsigned short*, int, int);   // 0x0000000140A35960
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* COLLISION_FindFreeSpotWithStep(ROOM*, D2CoordStrc*, int, int, int);   // 0x0000000140A36670
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 int sub_0000000140AE7590(unsigned char, void*, unsigned int, int, int);   // 0x0000000140AE7590
@@ -53,14 +53,14 @@ struct Group_1407305F0_9
 int SKILLS_AdjustTargetPosition(void* pArg1, int nArg2, int nArg3, Object_1407305F0_1* pArg4, Object_1407305F0_2* pArg5)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_1407305F0* pLocal2 = (Object_1407305F0*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
+    D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
     if (!pLocal2)
     {
         return 0;
     }
     int nLocal3 = UnitGetGameX((UNIT*)pArg1);
     int nLocal4 = UnitGetGameY((UNIT*)pArg1);
-    int nLocal5 = sub_0000000140AE7590(nLocal1, pArg1, pLocal2->n84, nArg2, nArg3);
+    int nLocal5 = sub_0000000140AE7590(nLocal1, pArg1, pLocal2->dwAuraRangeCalc, nArg2, nArg3);
     int nLocal6 = sub_00000001409A27E0((UNIT*)pArg1, pArg4->n00, pArg5->n00);
     nLocal6 = nLocal6 > 1 ? nLocal6 : 1;
     int nLocal7;
@@ -95,7 +95,7 @@ int SKILLS_AdjustTargetPosition(void* pArg1, int nArg2, int nArg3, Object_140730
                 unsigned short nLocal16 = *(unsigned short*)((char*)&nLocal13 + 0);
                 unsigned short nLocal17 = *(unsigned short*)((char*)&nLocal14 + 0);
                 int nLocal18 = sub_00000001409E9F90((UNIT*)pArg1);
-                void* pLocal19 = sub_00000001409E8D60((Object_1409E8D60*)pLocal15);
+                void* pLocal19 = sub_00000001409E8D60((D2DynamicPathStrc*)pLocal15);
                 if (sub_0000000140A35960(pLocal19, *(unsigned short*)((char*)&nLocal3 + 0), *(unsigned short*)((char*)&nLocal4 + 0), &nLocal16, &nLocal17, nLocal18, 0))
                 {
                     pArg4->n00 = nLocal13;

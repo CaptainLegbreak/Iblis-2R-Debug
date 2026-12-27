@@ -1,7 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct D2SkillsTxt;
-struct Object_1401B5340;
 struct UNIT;
 struct D2SkillsTxt
 {
@@ -16,7 +15,8 @@ int sub_000000014089F2E0(UNIT*, int);   // 0x000000014089F2E0
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140B01F60(unsigned char, int, int);   // 0x0000000140B01F60
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
@@ -33,8 +33,8 @@ int sub_00000001408A12A0(UNIT* pArg1, int nArg2, int nArg3)
         return 0;
     UNITS_SetUnitFlag40(pArg1, 1);
     int nLocal4 = sub_0000000140B01F60(nLocal1, nLocal3, nArg3);
-    nLocal4 += sub_0000000140AE7590(nLocal1, (Object_1401B5340*)pArg1, pLocal2->an190[0], nArg2, nArg3);
-    int nLocal5 = sub_0000000140AE7590(nLocal1, (Object_1401B5340*)pArg1, pLocal2->an190[1], nArg2, nArg3);
+    nLocal4 += sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->an190[0], nArg2, nArg3);
+    int nLocal5 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->an190[1], nArg2, nArg3);
     sub_0000000140704DD0(pArg1, pArg1, nLocal5, nLocal3, nArg2, nArg3, GetUnitCastId(pArg1), nLocal4);
     return 1;
 }

@@ -2,7 +2,7 @@
 #include "D2Assert.h"
 
 struct Object_140D9F7B0;
-struct Object_140D9F7B0_1;
+struct D2GameStrc;
 struct Object_140D9F7B0_2;
 struct Quest;
 struct Object_140D9F7B0_2
@@ -13,10 +13,10 @@ struct Object_140D9F7B0_2
     int n14;                                // 0x14
     Object_140D9F7B0_2* p18;                // 0x18
 };
-struct Object_140D9F7B0_1
+struct D2GameStrc
 {
     char _unk0x00[0x21E0];
-    Object_140D9F7B0* p21E0;                // 0x21E0
+    Object_140D9F7B0* pQuestControl;    // 0x21E0
 };
 struct Object_140D9F7B0
 {
@@ -29,7 +29,7 @@ struct Object_140D9F7B0
 struct Quest
 {
     char _unk0x00[0x8];
-    Object_140D9F7B0_1* p08;                // 0x08
+    D2GameStrc* p08;                    // 0x08
 };
 
 void* sub_0000000140DA5170(void*);   // 0x0000000140DA5170
@@ -38,7 +38,7 @@ void* sub_0000000141A00380();   // 0x0000000141A00380
 // 0x0000000140D9F7B0
 void QUESTS_CreateTimer(Quest* pArg1, void* pArg2, int nArg3)
 {
-    Object_140D9F7B0* pQuestHead = pArg1->p08->p21E0;
+    Object_140D9F7B0* pQuestHead = pArg1->p08->pQuestControl;
     if (pQuestHead)
     {
 #line 1020 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"

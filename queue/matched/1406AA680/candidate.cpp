@@ -19,7 +19,7 @@ struct Object_1409F4B40;
 struct Object_140A6A180;
 struct Object_140A6A4C0;
 struct Object_140A6A4C0_1;
-struct Object_140A6D250;
+struct D2InventoryStrc;
 struct UNIT;
 struct Object_1406AA680;
 struct Object_1406AA680_1;
@@ -47,7 +47,7 @@ struct Object_1406AA680_3
 };
 
 void* sub_000000014039C750(int, int);   // 0x000000014039C750
-bool ClientTradeInsertItem(UNIT*, Object_140A6D250*, UNIT*, Object_1406AA680_3);   // 0x00000001406A5900
+bool ClientTradeInsertItem(UNIT*, D2InventoryStrc*, UNIT*, Object_1406AA680_3);   // 0x00000001406A5900
 // iblis: differs a struct is passed by value
 void* sub_00000001406B1EB0(void*);   // 0x00000001406B1EB0
 void* sub_00000001406B24A0(void*);   // 0x00000001406B24A0
@@ -87,7 +87,7 @@ void sub_00000001406AA680(void* pArg1, void* pArg2)
 #line 1473 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
         D2_ASSERT_TEXT(item, "item");
 #line 1475 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
-        BC_VERIFY_TEXT(ClientTradeInsertItem((UNIT*)pArg1, (Object_140A6D250*)inventory, (UNIT*)item, *(Object_1406AA680_3*)(&pLocal5->n04)), "ClientTradeInsertItem(player, inventory, item, (*it).tLoc)");
+        BC_VERIFY_TEXT(ClientTradeInsertItem((UNIT*)pArg1, (D2InventoryStrc*)inventory, (UNIT*)item, *(Object_1406AA680_3*)(&pLocal5->n04)), "ClientTradeInsertItem(player, inventory, item, (*it).tLoc)");
         pLocal5 = (Object_1406AA680_2*)sub_00000001406B2710((Object_1406B2710_2*)pArg2, (Object_1406B2710*)pLocal5);
     }
 }

@@ -19,7 +19,7 @@ struct Object_1403735C0_6;
 struct Object_1403735C0_7;
 struct Object_1403735C0_8;
 struct Object_1403735C0_9;
-struct Object_1403735C0_10;
+struct D2LevelsTxt;
 struct Object_1403735C0_11;
 struct Object_1403735C0
 {
@@ -73,10 +73,10 @@ struct Object_1403735C0_9
     int n00;                            // 0x00
     unsigned char n04;                  // 0x04
 };
-struct Object_1403735C0_10
+struct D2LevelsTxt
 {
     char _unk0x00[0xD];
-    unsigned char n0D;                  // 0x0D
+    unsigned char nAct;                 // 0x0D
 };
 struct Object_1403735C0_11
 {
@@ -89,18 +89,18 @@ bool bcIsStrNullOrEmpty(char*);   // 0x0000000140362310
 void* sub_000000014036ABB0(void*, void*);   // 0x000000014036ABB0
 void* sub_0000000140381410(unsigned char*, unsigned char*, int*);   // 0x0000000140381410
 void* sub_0000000140381470(Object_140381470*, void*, Object_140381470_1*);   // 0x0000000140381470
-void* sub_0000000140385710(void*);   // 0x0000000140385710
+void* Member_143516DB0_58(void*);   // 0x0000000140385710
 void sub_00000001403858F0(void*);   // 0x00000001403858F0
 void sub_00000001403871B0(void*);   // 0x00000001403871B0
 void sub_00000001403871D0(void*);   // 0x00000001403871D0
 void sub_00000001403874B0(void*);   // 0x00000001403874B0
 int DataTablesGetNumLevels(unsigned char);   // 0x000000014038E480
-void* sub_0000000140396380(void*);   // 0x0000000140396380
+void* begin(void*);   // 0x0000000140396380
 void* sub_00000001403963A0(void*);   // 0x00000001403963A0
 void* sub_00000001403963C0(void*);   // 0x00000001403963C0
 void* sub_0000000140396460(void*);   // 0x0000000140396460
 void sub_0000000140396740(Object_140396740*);   // 0x0000000140396740
-void* sub_00000001403977C0(void*);   // 0x00000001403977C0
+void* end(void*);   // 0x00000001403977C0
 void* sub_00000001403977E0(Object_1403977E0*);   // 0x00000001403977E0
 void* sub_0000000140397810(void*);   // 0x0000000140397810
 void* sub_00000001403978F0(void*);   // 0x00000001403978F0
@@ -108,7 +108,7 @@ void sub_00000001403982C0(Object_1403982C0*, void*);   // 0x00000001403982C0
 void sub_00000001403987F0(void*, void*);   // 0x00000001403987F0
 void sub_0000000140398920(Object_140398920*, void*);   // 0x0000000140398920
 void sub_0000000140398A90(void*, void*);   // 0x0000000140398A90
-void* sub_000000014039A0F0(void*);   // 0x000000014039A0F0
+void* size(void*);   // 0x000000014039A0F0
 void* sub_000000014039A210(void*);   // 0x000000014039A210
 void* DATATBLS_GetLevelsTxtRecord(unsigned char, int);   // 0x00000001409AF180
 void* sub_00000001409AF830(unsigned char, int);   // 0x00000001409AF830
@@ -118,7 +118,7 @@ void sub_00000001403735C0(void* pArg1)
 {
     sub_0000000140396740((Object_140396740*)pArg1);
     Object_1403735C0 tLocal1;
-    sub_0000000140385710(&tLocal1);
+    Member_143516DB0_58(&tLocal1);
     void* pLocal2 = &((Object_1403735C0_1*)GetGlobalInitParams())->n1512;
     if (!bcIsStrNullOrEmpty((char*)pLocal2))
     {
@@ -188,12 +188,12 @@ void sub_00000001403735C0(void* pArg1)
         while (nLocal26 < DataTablesGetNumLevels(((Object_1403735C0_1*)GetGlobalInitParams())->n9CF))
         {
             Object_1403735C0_11* pLocal28 = (Object_1403735C0_11*)sub_00000001409AF830(((Object_1403735C0_1*)GetGlobalInitParams())->n9CF, nLocal27);
-            Object_1403735C0_10* pLocal29 = (Object_1403735C0_10*)DATATBLS_GetLevelsTxtRecord(((Object_1403735C0_1*)GetGlobalInitParams())->n9CF, nLocal27);
+            D2LevelsTxt* pLocal29 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(((Object_1403735C0_1*)GetGlobalInitParams())->n9CF, nLocal27);
             bool nLocal30 = 1;
-            if (sub_000000014039A0F0(&tLocal1) > (void*)0)
+            if (size(&tLocal1) > (void*)0)
             {
-                int nLocal31 = pLocal29->n0D + 1;
-                nLocal30 = sub_0000000140381410((unsigned char*)sub_0000000140396380(&tLocal1), (unsigned char*)sub_00000001403977C0(&tLocal1), &nLocal31) != sub_00000001403977C0(&tLocal1);
+                int nLocal31 = pLocal29->nAct + 1;
+                nLocal30 = sub_0000000140381410((unsigned char*)begin(&tLocal1), (unsigned char*)end(&tLocal1), &nLocal31) != end(&tLocal1);
             }
             if (nLocal30 && nLocal9)
             {

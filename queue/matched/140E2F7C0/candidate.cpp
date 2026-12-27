@@ -3,12 +3,9 @@
 
 struct D2StatListStrc;
 struct D2UnitStrc;
-struct Object_1401B5340;
-struct Object_140914810;
-struct Object_140914850;
-struct Object_1409F65C0;
-struct Object_140C9ED20;
 struct UNIT;
+struct Object_140914810;
+struct Object_140C9ED20;
 // iblis: std:c++17
 struct D2GameStrc
 {
@@ -88,19 +85,24 @@ int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 int sub_0000000140914810(Object_140914810*);   // 0x0000000140914810
-int sub_0000000140914850(Object_140914850*);   // 0x0000000140914850
-unsigned int MonsterIsHireable(UNIT*);   // 0x0000000140ADCFD0
+int sub_0000000140914850(D2StatListStrc*);   // 0x0000000140914850
+// iblis: differs the types here are placeholders, and the code is the same
+unsigned int MONSTERS_GetHirelingAct(UNIT*);   // 0x0000000140ADCFD0
 int sub_000000014040F460(int, int, int, const char*, int);   // 0x000000014040F460
 // iblis: differs it returns a number, which is used here
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
-void sub_00000001409F65C0(Object_1409F65C0*, int);   // 0x00000001409F65C0
+void sub_00000001409F65C0(UNIT*, int);   // 0x00000001409F65C0
+// iblis: differs the types here are placeholders, and the code is the same
 void SUNITDMG_ExecuteEvents(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, int nArg4, D2DamageStrc* ptDamage);   // 0x0000000140C1EED0
 void SUNITDMG_ExecuteMissileDamage(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, D2DamageStrc* ptDamage);   // 0x0000000140C1F9A0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E2F7C0
 int sub_0000000140E2F7C0(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hTarget, D2DamageStrc* ptEventDamage, int nEventSkill, int nEventLevel, int nEventCast)
@@ -125,37 +127,37 @@ int sub_0000000140E2F7C0(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hTar
         nLevel = 1;
     if (ptSkill->wAuraTargetState < 0 || ptSkill->wAuraTargetState >= DataTablesGetNumStates(ptGame->gameVersion))
         return 0;
-    if (!StatsGetState(hUnit, ptSkill->wAuraTargetState))
+    if (!StatsGetState_1409D1C80(hUnit, ptSkill->wAuraTargetState))
         return 0;
     void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, ptSkill->wAuraTargetState);
     if (!hStatList)
         return 0;
     D2DamageStrc* ptDamage = ptEventDamage;
-    UNIT* hOwner = (UNIT*)SUNIT_GetServerUnit((Object_140C9ED20*)ptGame, sub_0000000140914810((Object_140914810*)hStatList), sub_0000000140914850((Object_140914850*)hStatList));
+    UNIT* hOwner = (UNIT*)SUNIT_GetServerUnit((Object_140C9ED20*)ptGame, sub_0000000140914810((Object_140914810*)hStatList), sub_0000000140914850((D2StatListStrc*)hStatList));
     int nReflected = 0;
     int nBonus = 0;
     if (ptDamage->tHead.nPhysicalDamage > 0)
     {
-        if (UnitGetType(hUnit) == 0 || MonsterIsHireable(hUnit))
+        if (UnitGetType(hUnit) == 0 || MONSTERS_GetHirelingAct(hUnit))
         {
             if (UnitGetType(hTarget) == 0)
             {
 #line 2701 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-                nReflected = sub_000000014040F460(ptDamage->tHead.nPhysicalDamage, sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hOwner, ptSkill->dwCalc[1], nSkillId, nLevel), 100, __FILE__, __LINE__);
+                nReflected = sub_000000014040F460(ptDamage->tHead.nPhysicalDamage, sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hOwner, ptSkill->dwCalc[1], nSkillId, nLevel), 100, __FILE__, __LINE__);
             }
             else
             {
 #line 2705 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-                nReflected = sub_000000014040F460(ptDamage->tHead.nPhysicalDamage, sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hOwner, ptSkill->dwCalc[2], nSkillId, nLevel), 100, __FILE__, __LINE__);
+                nReflected = sub_000000014040F460(ptDamage->tHead.nPhysicalDamage, sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hOwner, ptSkill->dwCalc[2], nSkillId, nLevel), 100, __FILE__, __LINE__);
             }
         }
         else
         {
 #line 2710 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-            nReflected = sub_000000014040F460(ptDamage->tHead.nPhysicalDamage, sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hOwner, ptSkill->dwCalc[0], nSkillId, nLevel), 100, __FILE__, __LINE__);
+            nReflected = sub_000000014040F460(ptDamage->tHead.nPhysicalDamage, sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hOwner, ptSkill->dwCalc[0], nSkillId, nLevel), 100, __FILE__, __LINE__);
         }
     }
-    nBonus = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hOwner, ptSkill->dwCalc[3], nSkillId, nLevel) << 8;
+    nBonus = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hOwner, ptSkill->dwCalc[3], nSkillId, nLevel) << 8;
     int nTotal = nReflected + nBonus;
     if (nTotal <= 0)
         return 0;
@@ -166,9 +168,9 @@ int sub_0000000140E2F7C0(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hTar
     tDamage.tHead.n00 |= ptSkill->dwHitFlags;
     tDamage.tTail.nHitClass = ptSkill->dwHitClass;
     int nOldCastId = GetUnitCastId(hTarget);
-    sub_00000001409F65C0((Object_1409F65C0*)hTarget, nCastId);
+    sub_00000001409F65C0((UNIT*)hTarget, nCastId);
     SUNITDMG_ExecuteEvents(ptGame, hTarget, hUnit, 1, &tDamage);
     SUNITDMG_ExecuteMissileDamage(ptGame, hTarget, hUnit, &tDamage);
-    sub_00000001409F65C0((Object_1409F65C0*)hTarget, nOldCastId);
+    sub_00000001409F65C0((UNIT*)hTarget, nOldCastId);
     return 1;
 }

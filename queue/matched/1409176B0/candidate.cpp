@@ -1,7 +1,7 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_1409176B0;
-struct Object_1409176B0
+struct D2StatListExStrc;
+struct D2StatListExStrc
 {
     char _unk0x00[0x1C];
     int n1C;                                // 0x1C
@@ -12,7 +12,7 @@ struct Object_1409176B0
 };
 
 // 0x00000001409176B0
-void* sub_00000001409176B0(Object_1409176B0* pArg1)
+void* sub_00000001409176B0(D2StatListExStrc* pArg1)
 {
     if ((pArg1->n1C & 0x80000000) != 0)
         return &pArg1->nA8;

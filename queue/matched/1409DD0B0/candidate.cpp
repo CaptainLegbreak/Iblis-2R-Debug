@@ -2,9 +2,8 @@
 
 struct D2StatListStrc;
 struct D2UnitStrc;
-struct Object_140914A40;
 struct Object_140915950;
-struct Object_1409176B0;
+struct D2StatListExStrc;
 struct Object_1409E2C60;
 struct UNIT;
 struct Object_1409DD0B0;
@@ -41,10 +40,12 @@ struct Object_1409DD0B0_5
 };
 
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
-void sub_0000000140911120(UNIT*, Object_1409176B0*, int);   // 0x0000000140911120
+void sub_0000000140911120(UNIT*, D2StatListExStrc*, int);   // 0x0000000140911120
+// iblis: differs the types here are placeholders, and the code is the same
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
-void sub_0000000140914A40(Object_140914A40*, int);   // 0x0000000140914A40
+void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
+// iblis: differs the types here are placeholders, and the code is the same
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
 void sub_0000000140915950(Object_140915950*, void*);   // 0x0000000140915950
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
@@ -91,8 +92,8 @@ bool sub_00000001409DD0B0(void* pArg1, void* pArg2, int nArg3, int nArg4, int nA
             sub_00000001409E49C0(pArg8);
             return *(bool*)&nLocal7;
         }
-        sub_0000000140911120((UNIT*)pArg1, (Object_1409176B0*)pLocal4, 1);
-        sub_0000000140914A40((Object_140914A40*)pLocal4, nArg4);
+        sub_0000000140911120((UNIT*)pArg1, (D2StatListExStrc*)pLocal4, 1);
+        sub_0000000140914A40((D2StatListStrc*)pLocal4, nArg4);
         SKILLS_GetPassiveState(pArg1, nArg4, 1);
         sub_0000000140915950((Object_140915950*)pLocal4, pArg7);
         nLocal1 = 1;

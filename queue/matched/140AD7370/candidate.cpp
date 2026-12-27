@@ -6,14 +6,13 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_140AD6FA0;
+struct D2DynamicPathStrc;
 struct Object_140AD6FA0_2;
 struct Object_140AD91D0;
 struct UNIT;
 struct Object_140AD7370;
 struct Object_140AD7370_1;
 struct Object_140AD7370_2;
-struct Object_140AD7370_3;
 struct Object_140AD7370_4;
 struct Object_140AD7370_5;
 struct Object_140AD7370_6;
@@ -39,7 +38,7 @@ struct Object_140AD7370_2
 {
     int n00;                            // 0x00
 };
-struct Object_140AD7370_3
+struct D2DynamicPathStrc
 {
     char _unk0x00[0x10];
     int n10;                            // 0x10
@@ -78,13 +77,16 @@ int sub_00000001409E8C20(void*);   // 0x00000001409E8C20
 int sub_00000001409E8C70(void*);   // 0x00000001409E8C70
 int sub_0000000140A35850(void*, int, int, int, int);   // 0x0000000140A35850
 void PathStepVisual(UNIT*, float, unsigned char, unsigned char);   // 0x0000000140A65470
-void sub_0000000140AD6FA0(void*, Object_140AD6FA0*, Object_140AD6FA0_2*);   // 0x0000000140AD6FA0
+void sub_0000000140AD6FA0(void*, D2DynamicPathStrc*, Object_140AD6FA0_2*);   // 0x0000000140AD6FA0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140AD91D0(Object_140AD91D0*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*);   // 0x0000000140AD91D0
 bool sub_0000000140AD9960(void*, int);   // 0x0000000140AD9960
+// iblis: differs the types here are placeholders, and the code is the same
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140AD7370
-unsigned char sub_0000000140AD7370(void* pArg1, Object_140AD7370_3* pArg2, unsigned int nArg3, Object_140AD7370* pArg4, Object_140AD7370_2* pArg5)
+unsigned char sub_0000000140AD7370(void* pArg1, D2DynamicPathStrc* pArg2, unsigned int nArg3, Object_140AD7370* pArg4, Object_140AD7370_2* pArg5)
 {
     unsigned char nLocal1 = 0;
     pArg4->n00 = 0;
@@ -113,7 +115,7 @@ unsigned char sub_0000000140AD7370(void* pArg1, Object_140AD7370_3* pArg2, unsig
     int nLocal8 = pArg2->n10;
     ((Object_140AD7370_5*)snapshotCollection)[nLocal5].n04 = nLocal8;
     unsigned char nLocal9 = 1;
-    sub_0000000140AD6FA0(pArg1, (Object_140AD6FA0*)pArg2, (Object_140AD6FA0_2*)(&((Object_140AD7370_5*)snapshotCollection)[nLocal5].n00));
+    sub_0000000140AD6FA0(pArg1, (D2DynamicPathStrc*)pArg2, (Object_140AD6FA0_2*)(&((Object_140AD7370_5*)snapshotCollection)[nLocal5].n00));
     snapshotCollection->n164 = 0;
     unsigned int currentTick = sub_0000000140367DA0();
 #line 1713 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp"

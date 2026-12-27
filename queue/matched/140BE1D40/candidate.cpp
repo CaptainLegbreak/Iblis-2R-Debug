@@ -8,11 +8,10 @@
 
 struct D2PlayerDataStrc;
 struct UNIT;
-struct Object_140BE1D40;
-struct Object_140BE1D40
+struct D2PlayerDataStrc
 {
     char _unk0x00[0xA0];
-    int nA0;                            // 0xA0
+    int nPortalDestLevelId;             // 0xA0
 };
 
 D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
@@ -22,8 +21,8 @@ void PLAYER_SetUniqueIdInPlayerData(void* hPlayer, int nArg2)
 {
 #line 633 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
     D2_ASSERT_TEXT(hPlayer, "hPlayer");
-    Object_140BE1D40* ptPlayerInfo = (Object_140BE1D40*)UnitGetPlayerInfo((UNIT*)hPlayer);
+    D2PlayerDataStrc* ptPlayerInfo = (D2PlayerDataStrc*)UnitGetPlayerInfo((UNIT*)hPlayer);
 #line 636 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
     D2_ASSERT_TEXT(ptPlayerInfo, "ptPlayerInfo");
-    ptPlayerInfo->nA0 = nArg2;
+    ptPlayerInfo->nPortalDestLevelId = nArg2;
 }

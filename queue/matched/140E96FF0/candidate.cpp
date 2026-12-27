@@ -13,7 +13,6 @@ struct Object_140E96FF0_4;
 struct Object_140E96FF0_5;
 struct Object_140E96FF0_6;
 struct Object_140E96FF0_7;
-struct Object_140E96FF0_8;
 struct Object_140E96FF0_9;
 struct Object_140E96FF0
 {
@@ -57,10 +56,10 @@ struct Object_140E96FF0_7
 {
     void* p00;                          // 0x00
 };
-struct Object_140E96FF0_8
+struct UNIT
 {
     char _unk0x00[0x10];
-    Object_140E96FF0_7* p10;            // 0x10
+    Object_140E96FF0_7* uTypeData;      // 0x10
 };
 struct Object_140E96FF0_9
 {
@@ -85,13 +84,15 @@ void* sub_0000000140CC7960(void*);   // 0x0000000140CC7960
 int sub_0000000140E42AB0(D2GameStrc*, UNIT*, int, int);   // 0x0000000140E42AB0
 int AiHasSkill(UNIT*, int);   // 0x0000000140E906A0
 void sub_0000000140E9A290(void*, void*);   // 0x0000000140E9A290
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140E9BC30(void*, void*, void*);   // 0x0000000140E9BC30
 bool sub_0000000140E9CB30(Object_140E9CB30*);   // 0x0000000140E9CB30
 void* sub_0000000140E9CD40(void*);   // 0x0000000140E9CD40
 void sub_0000000140E9D8C0(void*, void*, void*);   // 0x0000000140E9D8C0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E96FF0
-void sub_0000000140E96FF0(Object_140E96FF0_1* pArg1, Object_140E96FF0_8* pArg2)
+void sub_0000000140E96FF0(Object_140E96FF0_1* pArg1, UNIT* pArg2)
 {
     Object_140E96FF0 tLocal1;
     sub_0000000140E9D8C0(&tLocal1, pArg1, pArg2);
@@ -143,7 +144,7 @@ void sub_0000000140E96FF0(Object_140E96FF0_1* pArg1, Object_140E96FF0_8* pArg2)
     }
     if (sub_0000000140E9CB30((Object_140E9CB30*)(&pArg1->n1A640)))
     {
-        Object_140E96FF0_9* pLocal15 = (Object_140E96FF0_9*)pArg2->p10->p00;
+        Object_140E96FF0_9* pLocal15 = (Object_140E96FF0_9*)pArg2->uTypeData->p00;
         short nLocal16 = (short)pLocal15->a1C4[6];
         void* pLocal17 = sub_00000001409D4A80(pArg2, nLocal16, 0);
         if (AiHasSkill((UNIT*)pArg2, nLocal16))

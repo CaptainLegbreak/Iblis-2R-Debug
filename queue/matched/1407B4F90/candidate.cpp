@@ -7,7 +7,6 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2InventoryStrc;
-struct Object_140A6D450;
 struct UNIT;
 
 extern UNIT* item;   // 0x0000000149E8DDE8
@@ -15,13 +14,14 @@ extern int g_0000000149E8DDF8;   // 0x0000000149E8DDF8
 extern D2InventoryStrc* inventory;   // 0x0000000149E8DE08
 void* UnitGetFromId(int, int);   // 0x000000014039C750
 void sub_0000000140481EC0(unsigned char, int);   // 0x0000000140481EC0
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001407B4F90
 void sub_00000001407B4F90(void* pArg1)
 {
     item = (UNIT*)UnitGetFromId(g_0000000149E8DDF8, 4);
 #line 84 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT_TEXT(INVENTORYGetHandItem((Object_140A6D450*)inventory) == item, "INVENTORYGetHandItem(inventory) == item");
+    D2_ASSERT_TEXT(INVENTORYGetHandItem((D2InventoryStrc*)inventory) == item, "INVENTORYGetHandItem(inventory) == item");
     sub_0000000140481EC0(23, g_0000000149E8DDF8);
 }

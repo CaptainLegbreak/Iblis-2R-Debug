@@ -21,19 +21,19 @@ bool sub_00000001403AE2F0(D2AssertSite*, const char*, ...);   // 0x00000001403AE
 struct D2AssertSite;
 struct Object_140B5D0B0;
 struct Object_140B5D0B0_1;
-struct Object_140B5DA40;
+struct D2DrlgLevelStrc;
 struct Object_140B5DA40_1;
 struct Object_140B5DA40_2;
 struct Object_140B5DA40_3;
 struct Object_140B5DA40_4;
-struct Object_140B5DA40
+struct D2DrlgLevelStrc
 {
     char _unk0x00[0x10];
     void* p10;                          // 0x10
     char _unk0x18[0x1B0];
-    Object_140B5DA40_4* p1C8;           // 0x1C8
+    Object_140B5DA40_4* ptDrlg;         // 0x1C8
     char _unk0x1D0[0x28];
-    int n1F8;                           // 0x1F8
+    int nLevelId;                       // 0x1F8
 };
 struct Object_140B5DA40_1
 {
@@ -64,7 +64,7 @@ void DRLGMAZE_ScanReplaceSpecialPreset(void*, Object_140B5D0B0*, Object_140B5D0B
 extern "C" void exit(int);
 
 // 0x0000000140B5DA40
-void DRLGMAZE_PlaceAct2TombStuff(Object_140B5DA40* pArg1)
+void DRLGMAZE_PlaceAct2TombStuff(D2DrlgLevelStrc* pArg1)
 {
     Object_140B5DA40_1* pLocal1 = (Object_140B5DA40_1*)pArg1->p10;
     Object_140B5DA40_2* pLocal2 = 0;
@@ -112,39 +112,39 @@ void DRLGMAZE_PlaceAct2TombStuff(Object_140B5DA40* pArg1)
 #line 1607 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
         D2_ASSERT_TEXT_MESSAGE(false, "0", "sPlaceTombStuff() - Why isn't the first room the preset warp room?");
     }
-    if (pArg1->n1F8 >= 55 && pArg1->n1F8 <= 58)
+    if (pArg1->nLevelId >= 55 && pArg1->nLevelId <= 58)
     {
         DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5DA40_3*)g_0000000145CFA0C0)[nLocal3 + 0]), (Object_140B5D0B0_1*)(&nLocal3));
     }
-    if (pArg1->n1F8 == 57)
+    if (pArg1->nLevelId == 57)
     {
         DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5DA40_3*)g_0000000145CFA0C0 + (nLocal3 + 4)), (Object_140B5D0B0_1*)(&nLocal3));
     }
-    if (pArg1->n1F8 == 59 || pArg1->n1F8 == 61)
+    if (pArg1->nLevelId == 59 || pArg1->nLevelId == 61)
     {
         DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5DA40_3*)g_0000000145CFA0C0 + (nLocal3 + 8)), (Object_140B5D0B0_1*)(&nLocal3));
     }
-    if (pArg1->n1F8 >= 66 && pArg1->n1F8 <= 72 && pArg1->n1F8 != pArg1->p1C8->n120)
+    if (pArg1->nLevelId >= 66 && pArg1->nLevelId <= 72 && pArg1->nLevelId != pArg1->ptDrlg->n120)
     {
         DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5DA40_3*)g_0000000145CFA0C0 + (nLocal3 + 8)), (Object_140B5D0B0_1*)(&nLocal3));
     }
-    if (pArg1->n1F8 == 59)
+    if (pArg1->nLevelId == 59)
     {
         DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5DA40_3*)g_0000000145CFA0C0 + (nLocal3 + 12)), (Object_140B5D0B0_1*)(&nLocal3));
     }
-    if (pArg1->n1F8 == 60)
+    if (pArg1->nLevelId == 60)
     {
         DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5DA40_3*)g_0000000145CFA0C0 + (nLocal3 + 16)), (Object_140B5D0B0_1*)(&nLocal3));
     }
-    if (pArg1->n1F8 == 59 || pArg1->n1F8 == 61)
+    if (pArg1->nLevelId == 59 || pArg1->nLevelId == 61)
     {
         DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5DA40_3*)g_0000000145CFA0C0 + (nLocal3 + 20)), (Object_140B5D0B0_1*)(&nLocal3));
     }
-    if (pArg1->n1F8 == pArg1->p1C8->n120)
+    if (pArg1->nLevelId == pArg1->ptDrlg->n120)
     {
         DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5DA40_3*)g_0000000145CFA0C0 + (nLocal3 + 24)), (Object_140B5D0B0_1*)(&nLocal3));
     }
-    if (pArg1->n1F8 == pArg1->p1C8->n894)
+    if (pArg1->nLevelId == pArg1->ptDrlg->n894)
     {
         DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5DA40_3*)g_0000000145CFA0C0 + (nLocal3 + 28)), (Object_140B5D0B0_1*)(&nLocal3));
     }

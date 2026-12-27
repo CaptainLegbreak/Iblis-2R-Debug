@@ -14,7 +14,6 @@ struct Object_140524260;
 struct Object_140524260_1;
 struct Object_140524260_2;
 struct Object_140524260_3;
-struct Object_140524260_4;
 struct Object_140524260_5;
 struct Object_140524260
 {
@@ -56,7 +55,7 @@ struct Object_140524260_3
 {
     long long _unk0x00[1];
 };
-struct Object_140524260_4
+struct D2DynamicPathStrc
 {
     char _unk0x00[0x254];
     float f254;                         // 0x254
@@ -77,6 +76,7 @@ void sub_00000001404A0260(void*, void*, float, unsigned char);   // 0x0000000140
 void* sub_00000001404ED0E0(void*, void*, void*);   // 0x00000001404ED0E0
 float sub_0000000140508E30(Object_140508E30*);   // 0x0000000140508E30
 void sub_0000000140522B00(void*, void*, void*, void*, void*);   // 0x0000000140522B00
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014052DBB0(void*, void*);   // 0x000000014052DBB0
 void* sub_0000000140531CE0(void*, float);   // 0x0000000140531CE0
 float sub_00000001405352B0(void*);   // 0x00000001405352B0
@@ -132,7 +132,7 @@ void sub_0000000140524260(Object_140524260* pArg1, unsigned int nArg2, unsigned 
         pLocal2->n6D = nLocal6;
         if (nLocal6)
         {
-            Object_140524260_4* path = (Object_140524260_4*)sub_00000001409F41F0((UNIT*)pLocal3);
+            D2DynamicPathStrc* path = (D2DynamicPathStrc*)sub_00000001409F41F0((UNIT*)pLocal3);
 #line 1900 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
             D2_ASSERT_TEXT(path, "path");
             bool nLocal15 = pArg1->f1F8C > path->f254;

@@ -1,8 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_1409F74C0;
-struct ROOM;
 struct UNIT;
+struct ROOM;
 
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
@@ -11,12 +10,14 @@ int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 int GetCachedSizeX(UNIT*);   // 0x00000001409F6FB0
 int sub_00000001409F7240(UNIT*);   // 0x00000001409F7240
-int sub_00000001409F74C0(Object_1409F74C0*);   // 0x00000001409F74C0
+int sub_00000001409F74C0(UNIT*);   // 0x00000001409F74C0
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_00000001409F88D0(void*);   // 0x00000001409F88D0
 void sub_0000000140A35FE0(void*, int, int, int, int);   // 0x0000000140A35FE0
 void sub_0000000140A360B0(ROOM*, int, int, int, int, int);   // 0x0000000140A360B0
 void COLLISION_ResetMaskWithPattern(ROOM*, int, int, int, int);   // 0x0000000140A36170
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001409EA510
 int PATH_RemoveCollisionFootprintForUnit(void* pArg1, int nArg2)
@@ -27,7 +28,7 @@ int PATH_RemoveCollisionFootprintForUnit(void* pArg1, int nArg2)
     {
         if (sub_00000001409F88D0(pArg1) || nArg2)
         {
-            int nLocal1 = sub_00000001409F74C0((Object_1409F74C0*)pArg1);
+            int nLocal1 = sub_00000001409F74C0((UNIT*)pArg1);
             int nLocal2 = sub_00000001409F7240((UNIT*)pArg1);
             int nLocal3 = GetCachedSizeX((UNIT*)pArg1);
             int nLocal4 = UnitGetGameY((UNIT*)pArg1);
@@ -45,7 +46,7 @@ int PATH_RemoveCollisionFootprintForUnit(void* pArg1, int nArg2)
     {
         if ((UnitGetMode((UNIT const*)pArg1) != 17 && UnitGetMode((UNIT const*)pArg1)) || nArg2)
         {
-            int nLocal7 = sub_00000001409F74C0((Object_1409F74C0*)pArg1);
+            int nLocal7 = sub_00000001409F74C0((UNIT*)pArg1);
             int nLocal8 = sub_00000001409E9F90((UNIT*)pArg1);
             int nLocal9 = UnitGetGameY((UNIT*)pArg1);
             int nLocal10 = UnitGetGameX((UNIT*)pArg1);
@@ -62,7 +63,7 @@ int PATH_RemoveCollisionFootprintForUnit(void* pArg1, int nArg2)
     {
         if ((UnitGetMode((UNIT const*)pArg1) != 12 && UnitGetMode((UNIT const*)pArg1)) || nArg2)
         {
-            int nLocal12 = sub_00000001409F74C0((Object_1409F74C0*)pArg1);
+            int nLocal12 = sub_00000001409F74C0((UNIT*)pArg1);
             int nLocal13 = sub_00000001409E9F90((UNIT*)pArg1);
             int nLocal14 = UnitGetGameY((UNIT*)pArg1);
             int nLocal15 = UnitGetGameX((UNIT*)pArg1);
@@ -78,7 +79,7 @@ int PATH_RemoveCollisionFootprintForUnit(void* pArg1, int nArg2)
     case 3:
     default:
     {
-        int nLocal17 = sub_00000001409F74C0((Object_1409F74C0*)pArg1);
+        int nLocal17 = sub_00000001409F74C0((UNIT*)pArg1);
         int nLocal18 = GetCachedSizeX((UNIT*)pArg1);
         int nLocal19 = UnitGetGameY((UNIT*)pArg1);
         int nLocal20 = UnitGetGameX((UNIT*)pArg1);

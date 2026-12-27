@@ -7,7 +7,6 @@ struct Record_1400C5F30;
 struct UNIT;
 struct Object_140629B30;
 struct Object_140629B30_1;
-struct Object_140629B30_2;
 struct Object_140629B30
 {
     char _unk0x00[0x46];
@@ -32,7 +31,7 @@ struct Object_140629B30_1
     int n70;                            // 0x70
     char _unk0x74[0x2C];
 };
-struct Object_140629B30_2
+struct D2SkillsTxt
 {
     char _unk0x00[0x190];
     int a190[1];
@@ -84,7 +83,7 @@ int sub_0000000140629B30(void* pArg1, void* pArg2)
     {
         int nLocal6 = sub_0000000140AF0260((UNIT*)pArg1);
         int nLocal7 = sub_0000000140AF0030((UNIT*)pArg1);
-        Object_140629B30_2* pLocal8 = (Object_140629B30_2*)SKILLS_GetSkillsTxtRecord(nLocal1, nLocal6);
+        D2SkillsTxt* pLocal8 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nLocal6);
         if (!pLocal8)
         {
             return 1;

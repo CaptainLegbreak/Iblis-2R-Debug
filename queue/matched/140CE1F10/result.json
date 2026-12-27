@@ -28,5 +28,29 @@
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-25 13:55:53"
+ "verified": "2026-12-25 13:55:53",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2d-q7x4",
+   "verified": "2026-12-26 23:36:20",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x0000000140CE1F10",
+    "0x0000000140D0F220",
+    "0x0000000140D1AA00",
+    "0x0000000140D28C70",
+    "0x0000000140D29830",
+    "0x0000000140D2E530",
+    "0x0000000140D37C30",
+    "0x0000000140D3C8F0",
+    "0x0000000140D3FB90",
+    "0x0000000140D476A0",
+    "0x0000000140D63110",
+    "0x0000000140D6D220"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

@@ -7,24 +7,16 @@ struct D2SeedStrc;
 struct D2StatListStrc;
 struct D2UnitStrc;
 struct Item_14011C0A0;
-struct Object_14039F370;
+struct UNIT;
 struct Object_14090BC00;
-struct Object_1409E85E0;
 struct Object_1409E86E0;
-struct Object_1409E8740;
-struct Object_1409E88D0;
-struct Object_1409E8B60;
 struct Object_1409E8EF0;
-struct Object_1409F5610;
-struct Object_1409F65C0;
 struct Object_140AF4810;
 struct Object_140AF4850_1;
 struct Object_140AF4F60;
 struct Object_140AF6210;
 struct ROOM;
 struct Record_1400C5F30;
-struct UNIT;
-struct Unit_1400EE480;
 struct Object_14061AB90;
 struct Object_14061AB90_1;
 struct Object_14061AB90_2;
@@ -121,15 +113,18 @@ void sub_000000014039AB00(int, int);   // 0x000000014039AB00
 void* CUNIT_AllocClientUnit(unsigned char, int, int, int, int, int, int);   // 0x000000014039AB60
 void* sub_000000014039B510(int, int, int, int, int);   // 0x000000014039B510
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
-void sub_000000014039F370(Object_14039F370*);   // 0x000000014039F370
+void sub_000000014039F370(UNIT*);   // 0x000000014039F370
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001403A02E0(void*);   // 0x00000001403A02E0
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_000000014040F460(int, int, int, void*, int);   // 0x000000014040F460
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014041DF40(int);   // 0x000000014041DF40
 void* sub_0000000140468A20(UNIT*, int, int, unsigned char, unsigned char, unsigned char, unsigned char);   // 0x0000000140468A20
 bool sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 // iblis: differs the caller takes one byte
-Item_14011C0A0* sub_00000001404AFE40(Unit_1400EE480*, int);   // 0x00000001404AFE40
+Item_14011C0A0* sub_00000001404AFE40(UNIT*, int);   // 0x00000001404AFE40
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140502C70(int*, int*, int*);   // 0x0000000140502C70
 void sub_00000001405F0EB0(void*);   // 0x00000001405F0EB0
 void sub_00000001405F1450(UNIT*, int, int);   // 0x00000001405F1450
@@ -141,18 +136,24 @@ void sub_0000000140631A70(UNIT*, UNIT*);   // 0x0000000140631A70
 int sub_0000000140639780(int, int);   // 0x0000000140639780
 void sub_0000000140692180(void*, void*);   // 0x0000000140692180
 void sub_0000000140704840(void*, void*, void*);   // 0x0000000140704840
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014090BC00(Object_14090BC00*, int, int);   // 0x000000014090BC00
 void sub_0000000140910DA0(void*, int, void*, void*);   // 0x0000000140910DA0
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
 int sub_00000001409A27E0(UNIT*, int, int);   // 0x00000001409A27E0
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 int PATH_CalculatePath(void*, void*, int, int);   // 0x00000001409E7B60
-void sub_00000001409E85E0(Object_1409E85E0*, int, void*, int);   // 0x00000001409E85E0
+void sub_00000001409E85E0(D2DynamicPathStrc*, int, void*, int);   // 0x00000001409E85E0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E86E0(Object_1409E86E0*, int);   // 0x00000001409E86E0
-void sub_00000001409E8740(Object_1409E8740*, int);   // 0x00000001409E8740
-void sub_00000001409E88D0(Object_1409E88D0*, int);   // 0x00000001409E88D0
-void sub_00000001409E8B60(Object_1409E8B60*, unsigned char);   // 0x00000001409E8B60
+void sub_00000001409E8740(D2DynamicPathStrc*, int);   // 0x00000001409E8740
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_00000001409E88D0(UNIT*, int);   // 0x00000001409E88D0
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_00000001409E8B60(D2DynamicPathStrc*, unsigned char);   // 0x00000001409E8B60
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E8EF0(Object_1409E8EF0*, unsigned int, unsigned int);   // 0x00000001409E8EF0
 void PATH_SetPathTarget(void*, void*);   // 0x00000001409E9160
 void sub_00000001409E9CF0(void*, int);   // 0x00000001409E9CF0
@@ -164,9 +165,11 @@ D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void sub_00000001409F47E0(UNIT*, int);   // 0x00000001409F47E0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 void UnitSetSfxData(UNIT*, void*);   // 0x00000001409F53D0
-void sub_00000001409F5610(Object_1409F5610*, int);   // 0x00000001409F5610
+void sub_00000001409F5610(UNIT*, int);   // 0x00000001409F5610
+// iblis: differs the types here are placeholders, and the code is the same
 void UNITS_SetFrameCount(UNIT*, int);   // 0x00000001409F5E80
-void sub_00000001409F65C0(Object_1409F65C0*, int);   // 0x00000001409F65C0
+void sub_00000001409F65C0(UNIT*, int);   // 0x00000001409F65C0
+// iblis: differs the types here are placeholders, and the code is the same
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void sub_00000001409FBB80(D2UnitStrc*, UNIT*);   // 0x00000001409FBB80
@@ -279,7 +282,7 @@ void* sub_000000014061AB90(Object_14061AB90* pArg1, unsigned int nArg2)
     }
     int nLocal10 = 100;
     int nLocal11 = 100;
-    if (pArg1->p08 && pLocal2->a24[0] & ((int*)gdwBitMasks)[3] && StatsGetState((UNIT*)pArg1->p08, 87))
+    if (pArg1->p08 && pLocal2->a24[0] & ((int*)gdwBitMasks)[3] && StatsGetState_1409D1C80((UNIT*)pArg1->p08, 87))
     {
         void* pLocal12 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1->p08, 87);
         if (pLocal12)
@@ -366,7 +369,7 @@ void* sub_000000014061AB90(Object_14061AB90* pArg1, unsigned int nArg2)
     if (pArg1->n00 & 512)
     {
         nLocal17 -= pArg1->n50;
-        sub_00000001409F5610((Object_1409F5610*)pLocal16, pArg1->n50);
+        sub_00000001409F5610((UNIT*)pLocal16, pArg1->n50);
     }
     sub_0000000140AF0330((UNIT*)pLocal16, nLocal17);
     sub_0000000140AF0560((UNIT*)pLocal16, nLocal17);
@@ -387,7 +390,7 @@ void* sub_000000014061AB90(Object_14061AB90* pArg1, unsigned int nArg2)
         sub_000000014039AB00(nLocal20, nLocal19);
         return 0;
     }
-    sub_00000001409E85E0((Object_1409E85E0*)pLocal18, 0, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x227B);
+    sub_00000001409E85E0((D2DynamicPathStrc*)pLocal18, 0, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x227B);
     if (pLocal13)
     {
         PATH_SetPathTarget(pLocal18, pLocal13);
@@ -398,22 +401,22 @@ void* sub_000000014061AB90(Object_14061AB90* pArg1, unsigned int nArg2)
     }
     if (nLocal9)
     {
-        sub_00000001409E85E0((Object_1409E85E0*)pLocal18, nLocal9, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x2286);
+        sub_00000001409E85E0((D2DynamicPathStrc*)pLocal18, nLocal9, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x2286);
         PATH_CalculatePath(pLocal18, pLocal16, 0, 1);
-        sub_00000001409E88D0((Object_1409E88D0*)pLocal18, nLocal10);
+        sub_00000001409E88D0((UNIT*)pLocal18, nLocal10);
     }
     if (pLocal2->n15D)
     {
         sub_00000001409F4060((UNIT*)pLocal16, 1);
     }
     sub_0000000140AF0BC0((UNIT*)pLocal16, (UNIT*)pArg1->p08);
-    sub_00000001409E8740((Object_1409E8740*)pLocal18, pLocal2->nC4);
+    sub_00000001409E8740((D2DynamicPathStrc*)pLocal18, pLocal2->nC4);
     sub_00000001409E86E0((Object_1409E86E0*)pLocal18, pLocal2->nC2 << 8);
     if (pArg1->n00 & 0x2000)
     {
         unsigned char nLocal21 = (unsigned char)sub_0000000140491090(UNITS_GetSeed((UNIT*)pLocal16), 64);
         void* pLocal22 = sub_00000001409F41F0((UNIT*)pLocal16);
-        sub_00000001409E8B60((Object_1409E8B60*)pLocal22, nLocal21);
+        sub_00000001409E8B60((D2DynamicPathStrc*)pLocal22, nLocal21);
     }
     sub_00000001405F0EB0(pLocal16);
     sub_00000001405F2350((UNIT*)pLocal16);
@@ -442,22 +445,22 @@ void* sub_000000014061AB90(Object_14061AB90* pArg1, unsigned int nArg2)
         sub_00000001405F1450((UNIT*)pLocal16, nLocal27, nLocal26);
         sub_00000001405F1790((UNIT*)pLocal16, sub_0000000140369130());
         unsigned char nLocal28 = (unsigned char)(nLocal7 + nLocal8 & 63);
-        sub_00000001409E8B60((Object_1409E8B60*)pLocal18, nLocal28);
+        sub_00000001409E8B60((D2DynamicPathStrc*)pLocal18, nLocal28);
         sub_00000001409E9CF0(pLocal18, 0);
     }
     if (pArg1->n68)
     {
-        sub_00000001409F65C0((Object_1409F65C0*)pLocal16, pArg1->n68);
+        sub_00000001409F65C0((UNIT*)pLocal16, pArg1->n68);
     }
     else
     {
         if (pArg1->p08)
         {
-            sub_00000001409F65C0((Object_1409F65C0*)pLocal16, GetUnitCastId((UNIT*)pArg1->p08));
+            sub_00000001409F65C0((UNIT*)pLocal16, GetUnitCastId((UNIT*)pArg1->p08));
         }
         else
         {
-            sub_00000001409F65C0((Object_1409F65C0*)pLocal16, -1);
+            sub_00000001409F65C0((UNIT*)pLocal16, -1);
         }
     }
     sub_0000000140AF0100((UNIT*)pLocal16, pArg1->n3C);
@@ -474,14 +477,14 @@ void* sub_000000014061AB90(Object_14061AB90* pArg1, unsigned int nArg2)
     {
         if (pLocal2->n158 || pArg1->n6C)
         {
-            sub_000000014039F370((Object_14039F370*)pLocal16);
+            sub_000000014039F370((UNIT*)pLocal16);
             void* pLocal29 = sub_0000000140468A20((UNIT*)pLocal16, 1, pLocal2->n158, 255, pLocal2->n15A, pLocal2->n15B, pLocal2->n15C);
             UnitSetSfxData((UNIT*)pLocal16, pLocal29);
         }
     }
     else
     {
-        sub_000000014039F370((Object_14039F370*)pLocal16);
+        sub_000000014039F370((UNIT*)pLocal16);
     }
     if (pArg1->n60 > 0)
     {
@@ -519,7 +522,7 @@ void* sub_000000014061AB90(Object_14061AB90* pArg1, unsigned int nArg2)
             sub_0000000140601530(nLocal35, (UNIT*)pLocal16, 0, 0, 0);
             if (pArg1->p08)
             {
-                void* pLocal36 = sub_00000001404AFE40((Unit_1400EE480*)pArg1->p08, 314);
+                void* pLocal36 = sub_00000001404AFE40((UNIT*)pArg1->p08, 314);
                 if (pLocal36)
                 {
                     StopByKey_140178AF0(pLocal36);

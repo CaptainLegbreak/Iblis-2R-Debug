@@ -1,7 +1,7 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct Object_140D877A0;
-struct Object_140D877A0_1;
+struct D2GameStrc;
 struct Object_140D877A0_2;
 struct Object_140D877A0_2
 {
@@ -9,10 +9,10 @@ struct Object_140D877A0_2
     char _unk0x02[0xE];
     Object_140D877A0_2* p10;                // 0x10
 };
-struct Object_140D877A0_1
+struct D2GameStrc
 {
     char _unk0x00[0x5670];
-    Object_140D877A0* p5670;                // 0x5670
+    Object_140D877A0* hParty;           // 0x5670
 };
 struct Object_140D877A0
 {
@@ -22,9 +22,9 @@ struct Object_140D877A0
 };
 
 // 0x0000000140D877A0
-int sub_0000000140D877A0(Object_140D877A0_1* pArg1)
+int sub_0000000140D877A0(D2GameStrc* pArg1)
 {
-    Object_140D877A0* pLocal1 = pArg1->p5670;
+    Object_140D877A0* pLocal1 = pArg1->hParty;
     unsigned short nLocal2 = pLocal1->n00;
     if (nLocal2 < 3)
         nLocal2 = 3;

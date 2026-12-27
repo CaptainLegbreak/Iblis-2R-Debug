@@ -5,9 +5,9 @@
 typedef void (*Fn_140E416B0)(void*, void*);
 struct Object_140E416B0;
 struct Object_140E416B0_1;
-struct Object_140E416B0_2;
+struct D2SkillStrc;
 struct UNIT;
-struct Object_140E416B0_2
+struct D2SkillStrc
 {
     char _unk0x00[0x38];
     Fn_140E416B0 p38;                       // 0x38
@@ -32,18 +32,20 @@ struct Object_140E416B0
     void* _unk0x28[2];
 };
 
-int UNITS_GetXPosition(UNIT*);   // 0x0000000140391D20
-int UNITS_GetYPosition(UNIT*);   // 0x0000000140391DF0
-int UNITS_GetUnitId(UNIT*, char const*, int);   // 0x00000001409F3D30
+int UnitGetGameX(UNIT*);   // 0x0000000140391D20
+int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
+int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void sub_00000001409FBB80(void*, void*);   // 0x00000001409FBB80
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140BF2F90(void*, void*);   // 0x0000000140BF2F90
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140CC7990(void*, void*);   // 0x0000000140CC7990
 
 // 0x0000000140E416B0
-int sub_0000000140E416B0(Object_140E416B0_1* pArg1, UNIT* pArg2, unsigned short nArg3, Object_140E416B0_2* pArg4)
+int sub_0000000140E416B0(Object_140E416B0_1* pArg1, UNIT* pArg2, unsigned short nArg3, D2SkillStrc* pArg4)
 {
-    int nLocal1 = UNITS_GetXPosition(pArg2);
-    int nLocal2 = UNITS_GetYPosition(pArg2);
+    int nLocal1 = UnitGetGameX(pArg2);
+    int nLocal2 = UnitGetGameY(pArg2);
     Object_140E416B0 tLocal3;
     memset(&tLocal3, 0, 48);
     tLocal3.n00 = 8;
@@ -59,7 +61,7 @@ int sub_0000000140E416B0(Object_140E416B0_1* pArg1, UNIT* pArg2, unsigned short 
         return 0;
     sub_00000001409FBB80(pLocal4, pArg2);
     void* pLocal5 = &pArg1->n1A668;
-    int nLocal6 = UNITS_GetUnitId(pLocal4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillBar.cpp", 0x572);
+    int nLocal6 = UnitGetIdEx(pLocal4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillBar.cpp", 0x572);
     sub_0000000140CC7990(pLocal5, &nLocal6);
     if (pArg4->p38)
         pArg4->p38(pArg1, pLocal4);

@@ -3,7 +3,7 @@ struct D2ClientStrc;
 struct D2GameStrc;
 struct D2StatListStrc;
 struct D2UnitStrc;
-struct Object_1409D5080;
+struct D2SkillStrc;
 struct UNIT;
 // iblis: std:c++17
 struct D2SkillsTxt
@@ -15,15 +15,18 @@ struct D2SkillsTxt
 };
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 void* sub_00000001409D4A50(void*, int, int);   // 0x00000001409D4A50
 void sub_00000001409D52D0(UNIT*, int, int);   // 0x00000001409D52D0
-void* sub_00000001409F6480(void*);   // 0x00000001409F6480
+void* UNITS_GetRightSkill(void*);   // 0x00000001409F6480
 void sub_00000001409D53C0(UNIT*, int, int);   // 0x00000001409D53C0
-int sub_00000001409D5080(Object_1409D5080*, int*, int*, int*, int*);   // 0x00000001409D5080
+int sub_00000001409D5080(D2SkillStrc*, int*, int*, int*, int*);   // 0x00000001409D5080
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-void sub_0000000140C79430(D2ClientStrc* pClient, unsigned char nUnitType, int nUnitId, int bOn, unsigned short nSkillId, int nOwnerId);   // 0x0000000140C79430
+void D2GAME_PACKETS_SendPacket0x23(D2ClientStrc* pClient, unsigned char nUnitType, int nUnitId, int bOn, unsigned short nSkillId, int nOwnerId);   // 0x0000000140C79430
+// iblis: differs the types here are placeholders, and the code is the same
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 unsigned char UnitGetGameVersion(const UNIT*);   // 0x00000001409F3830
@@ -33,17 +36,19 @@ int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int sub_00000001409160B0_Forward(UNIT*, void*);   // 0x00000001409160B0
 void sub_00000001409147C0(unsigned char, void*);   // 0x00000001409147C0
+// iblis: differs the types here are placeholders, and the code is the same
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 D2GameStrc* SUNIT_GetGameFromUnit(UNIT*);   // 0x0000000140C9CF50
 void sub_0000000140BFBE70(D2GameStrc* ptGame, UNIT* hUnit, unsigned int nSkillId);   // 0x0000000140BFBE70
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140BEF0B0
 void sub_0000000140BEF0B0(UNIT* hUnit, int bOn, unsigned int nSkillId, int nOwnerId)
 {
     if (nSkillId == 5)
         return;
-    if (!bOn && StatsGetState(hUnit, 85))
-        STATES_ToggleState(hUnit, 85, 0);
+    if (!bOn && StatsGetState_1409D1C80(hUnit, 85))
+        SKILLS_GetPassiveState(hUnit, 85, 0);
     void* hSkill = sub_00000001409D4A50(hUnit, nSkillId, nOwnerId);
     if (!hSkill)
         return;
@@ -54,15 +59,15 @@ void sub_0000000140BEF0B0(UNIT* hUnit, int bOn, unsigned int nSkillId, int nOwne
     }
     else
     {
-        hOldSkill = sub_00000001409F6480(hUnit);
+        hOldSkill = UNITS_GetRightSkill(hUnit);
         sub_00000001409D53C0(hUnit, nSkillId, nOwnerId);
     }
     nOwnerId = -1;
-    sub_00000001409D5080((Object_1409D5080*)hSkill, &nOwnerId, nullptr, nullptr, nullptr);
+    sub_00000001409D5080((D2SkillStrc*)hSkill, &nOwnerId, nullptr, nullptr, nullptr);
     if (UnitGetType(hUnit) == 0)
     {
 #line 3989 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp"
-        sub_0000000140C79430(UnitGetClient(hUnit), UnitGetType(hUnit), UnitGetIdEx(hUnit, __FILE__, __LINE__), bOn, (unsigned short)nSkillId, nOwnerId);
+        D2GAME_PACKETS_SendPacket0x23(UnitGetClient(hUnit), UnitGetType(hUnit), UnitGetIdEx(hUnit, __FILE__, __LINE__), bOn, (unsigned short)nSkillId, nOwnerId);
     }
     unsigned char ver = UnitGetGameVersion(hUnit);
     if (!bOn)
@@ -82,7 +87,7 @@ void sub_0000000140BEF0B0(UNIT* hUnit, int bOn, unsigned int nSkillId, int nOwne
                         sub_00000001409160B0_Forward(hUnit, hStatList);
                         sub_00000001409147C0(ver, hStatList);
                     }
-                    STATES_ToggleState(hUnit, ptOldSkillsTxt->wAuraState, 0);
+                    SKILLS_GetPassiveState(hUnit, ptOldSkillsTxt->wAuraState, 0);
                 }
                 EVENT_DeleteEvent(SUNIT_GetGameFromUnit(hUnit), hUnit, 8, -1);
             }

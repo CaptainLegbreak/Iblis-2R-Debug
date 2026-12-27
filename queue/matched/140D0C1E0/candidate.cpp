@@ -9,7 +9,7 @@
 struct D2PlayerDataStrc;
 struct D2UnitStrc;
 struct Object_140C9ED20;
-struct Object_140E03880;
+struct D2GameStrc;
 struct ROOM;
 struct UNIT;
 struct Unit;
@@ -40,7 +40,8 @@ void DUNGEON_ToggleHasPortalFlag(ROOM*, int);   // 0x000000014090DBA0
 D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_0000000140C72660(void*, void*);   // 0x0000000140C72660
-void sub_0000000140C98F80(Object_140E03880*, D2UnitStrc*);   // 0x0000000140C98F80
+void sub_0000000140C98F80(D2GameStrc*, D2UnitStrc*);   // 0x0000000140C98F80
+// iblis: differs the types here are placeholders, and the code is the same
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 void* sub_0000000140C9B580(Object_140C9ED20*, Unit*);   // 0x0000000140C9B580
 
@@ -62,6 +63,6 @@ void sub_0000000140D0C1E0(Object_140D0C1E0_2* pArg1)
     D2_ASSERT_TEXT(other != pLocal4, "other != portal");
     DUNGEON_ToggleHasPortalFlag(UnitGetRoom((UNIT*)pLocal4), 1);
     DUNGEON_ToggleHasPortalFlag(UnitGetRoom((UNIT*)other), 1);
-    sub_0000000140C98F80((Object_140E03880*)pArg1->p00->p00, (D2UnitStrc*)pLocal4);
-    sub_0000000140C98F80((Object_140E03880*)pArg1->p00->p00, (D2UnitStrc*)other);
+    sub_0000000140C98F80((D2GameStrc*)pArg1->p00->p00, (D2UnitStrc*)pLocal4);
+    sub_0000000140C98F80((D2GameStrc*)pArg1->p00->p00, (D2UnitStrc*)other);
 }

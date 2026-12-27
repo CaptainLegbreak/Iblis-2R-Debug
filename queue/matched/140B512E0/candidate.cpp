@@ -31,7 +31,7 @@ struct sub_0000000143EAE510_Object;
 struct Object_140B512E0;
 struct Object_140B512E0_1;
 struct Object_140B512E0_2;
-struct Object_140B512E0_3;
+struct D2DrlgLevelStrc;
 struct Object_140B512E0_4;
 struct Object_140B512E0_5;
 struct Object_140B512E0_6;
@@ -56,7 +56,7 @@ struct Object_140B512E0_2
     unsigned char n00;                  // 0x00
     char _unk0x01[0x27];
 };
-struct Object_140B512E0_3
+struct D2DrlgLevelStrc
 {
     char _unk0x00[0x68];
     int n68;                            // 0x68
@@ -104,7 +104,7 @@ int sub_0000000143EAE510(sub_0000000143EAE510_Object*);   // 0x0000000143EAE510
 int sub_0000000143EAEA60(void**, int, int, int, void**, int);   // 0x0000000143EAEA60
 
 // 0x0000000140B512E0
-void sub_0000000140B512E0(unsigned char nArg1, Object_140B512E0_3* pArg2, int nArg3, void* pArg4, int nArg5, void* pArg6, int nArg7)
+void sub_0000000140B512E0(unsigned char nArg1, D2DrlgLevelStrc* pArg2, int nArg3, void* pArg4, int nArg5, void* pArg6, int nArg7)
 {
     if (!pArg4)
     {

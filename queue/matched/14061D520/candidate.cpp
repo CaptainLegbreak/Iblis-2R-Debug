@@ -2,7 +2,6 @@
 
 struct D2DynamicPathStrc;
 struct Object_14057F5D0;
-struct Object_140A65920;
 struct UNIT;
 struct Object_14061D520;
 struct Object_14061D520
@@ -29,11 +28,14 @@ struct Object_14061D520
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
-int sub_0000000140A65920(Object_140A65920*);   // 0x0000000140A65920
+int sub_0000000140A65920(D2DynamicPathStrc*);   // 0x0000000140A65920
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 void sub_0000000140AF0910(void*);   // 0x0000000140AF0910
@@ -44,7 +46,7 @@ void MISSILE_SpawnFollowUp(void* pArg1, int nArg2, int nArg3, int nArg4)
 {
     Object_14061D520 tLocal1;
     sub_000000014057F5D0((Object_14057F5D0*)(&tLocal1));
-    if (sub_0000000140A65920((Object_140A65920*)sub_00000001409F41F0((UNIT*)pArg1)))
+    if (sub_0000000140A65920((D2DynamicPathStrc*)sub_00000001409F41F0((UNIT*)pArg1)))
     {
         memset(&tLocal1, 0, 152);
         tLocal1.n00 = 5;

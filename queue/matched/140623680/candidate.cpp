@@ -1,6 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_140623570;
+struct D2MissilesTxt;
 struct Record_1400C5F30;
 struct UNIT;
 struct Record_1400C5F30
@@ -12,14 +12,18 @@ struct Record_1400C5F30
 };
 
 void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
+// iblis: differs the types here are placeholders, and the code is the same
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void sub_000000014048E7B0(int, int, int, int);   // 0x000000014048E7B0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140619750(UNIT*);   // 0x0000000140619750
-void sub_000000014061C6E0(void*, float);   // 0x000000014061C6E0
+void MISSILE_CltDoCommon(void*, float);   // 0x000000014061C6E0
 void sub_0000000140622080(void*, void*, int, int);   // 0x0000000140622080
-void sub_0000000140622E40(void*, void*, int, int, int);   // 0x0000000140622E40
+// iblis: differs the types here are placeholders, and the code is the same
+void MISSILE_SpawnPeriodicMissile(void*, void*, int, int, int);   // 0x0000000140622E40
 void sub_00000001406234D0(void*, void*, int, int);   // 0x00000001406234D0
-int sub_0000000140623570(UNIT*, void*, Object_140623570*, int);   // 0x0000000140623570
+int sub_0000000140623570(UNIT*, void*, D2MissilesTxt*, int);   // 0x0000000140623570
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void sub_0000000140AF0910(void*);   // 0x0000000140AF0910
@@ -38,14 +42,14 @@ void sub_0000000140623680(UNIT* pArg1, float fArg2)
     void* pLocal3 = sub_000000014039A770(pArg1);
     if (!pLocal3)
     {
-        sub_000000014061C6E0(pArg1, fArg2);
+        MISSILE_CltDoCommon(pArg1, fArg2);
         return;
     }
     int nLocal4 = sub_0000000140AF0A60(pArg1);
     if (pLocal2->an40[0] > 0 && nLocal4 > 10)
     {
-        int nLocal5 = sub_0000000140623570(pArg1, pLocal3, (Object_140623570*)pLocal2, nLocal4);
-        sub_0000000140622E40(pLocal3, pArg1, pLocal2->an40[0], nLocal4, nLocal5);
+        int nLocal5 = sub_0000000140623570(pArg1, pLocal3, (D2MissilesTxt*)pLocal2, nLocal4);
+        MISSILE_SpawnPeriodicMissile(pLocal3, pArg1, pLocal2->an40[0], nLocal4, nLocal5);
     }
     int nLocal6 = pLocal2->an7C[0] < 1 ? 1 : pLocal2->an7C[0];
     if (pLocal2->an40[1] > 0 && !(nLocal4 % nLocal6))
@@ -64,5 +68,5 @@ void sub_0000000140623680(UNIT* pArg1, float fArg2)
     if (pLocal2->an40[2] > 0 && nLocal4 > 115 && nLocal4 < 315)
         sub_00000001406234D0(pLocal3, pArg1, pLocal2->an40[2], nLocal4);
     sub_0000000140AF0910(pArg1);
-    sub_000000014061C6E0(pArg1, fArg2);
+    MISSILE_CltDoCommon(pArg1, fArg2);
 }

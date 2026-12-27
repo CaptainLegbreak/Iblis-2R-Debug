@@ -5,11 +5,10 @@ struct D2CurseStrc;
 struct D2GameStrc;
 struct D2StatListStrc;
 struct Object_140E2B430;
-struct Object_140E30C70;
 struct UNIT;
 struct Object_140E2B430
 {
-    Object_140E30C70* p00;                  // 0x00
+    D2GameStrc* p00;                    // 0x00
     UNIT* p08;                              // 0x08
     int n10;                                // 0x10
     int n14;                                // 0x14
@@ -49,14 +48,18 @@ unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 bool sub_00000001409F6620(UNIT*, unsigned char, unsigned char, unsigned char, unsigned char);   // 0x00000001409F6620
 void UnitUpdateAnimRateAndVel(void*, void*, int);   // 0x00000001409FA190
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140BF07A0(D2CurseStrc*);   // 0x0000000140BF07A0
 void sub_0000000140BF4940(D2GameStrc*, UNIT*, int, int, int, int, int, UNIT*, short const*, short const*, int);   // 0x0000000140BF4940
 int sub_0000000140BF4DB0(unsigned char, void*, int);   // 0x0000000140BF4DB0
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140E2B880(void*, UNIT*, int, int);   // 0x0000000140E2B880
 void sub_0000000140E30BC0(unsigned char, UNIT*, int, D2StatListStrc*);   // 0x0000000140E30BC0
-int sub_0000000140E30C70(Object_140E30C70*, void*, UNIT*);   // 0x0000000140E30C70
+int sub_0000000140E30C70(D2GameStrc*, void*, UNIT*);   // 0x0000000140E30C70
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E31350(void*, void*, void*, int, int);   // 0x0000000140E31350
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E2B430
 int sub_0000000140E2B430(UNIT* pArg1, Object_140E2B430* pArg2)

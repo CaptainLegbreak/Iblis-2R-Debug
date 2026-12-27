@@ -3,14 +3,13 @@
 
 struct D2DataTablesStrc;
 struct Element_1403A7050;
-struct Object_140A8FF50;
 struct Object_140A8FF50_1;
-struct Object_140A8FF50
+struct D2DataTablesStrc
 {
     char _unk0x00[0xF58];
     unsigned char nF58;                 // 0xF58
     char _unk0xF59[0x17];
-    void* pF70;                         // 0xF70
+    void* hMonsterStatsIdx;             // 0xF70
 };
 struct Object_140A8FF50_1
 {
@@ -38,7 +37,7 @@ void* sub_00000001419D95A0(void*, int, int);   // 0x00000001419D95A0
 // 0x0000000140A8FF50
 void sub_0000000140A8FF50(unsigned char nArg1)
 {
-    Object_140A8FF50* pLocal1 = (Object_140A8FF50*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     unsigned long long nLocal2 = 0;
     for (; (void*)nLocal2 < sub_00000001403A9670(&pLocal1->nF58); ++nLocal2)
     {
@@ -54,7 +53,7 @@ void sub_0000000140A8FF50(unsigned char nArg1)
         {
             if (((Object_140A8FF50_1*)&((Vector_1403A7050*)(&pLocal1->nF58))->operator[]((long long)nLocal6))->n32 != nLocal3)
             {
-                DebugTrace("BaseId/NextInClass chain -- unexpected baseid for monster '%s' (%d)", sub_00000001419D95A0(pLocal1->pF70, ((Object_140A8FF50_1*)&((Vector_1403A7050*)(&pLocal1->nF58))->operator[]((long long)nLocal6))->n00, 0), ((Object_140A8FF50_1*)&((Vector_1403A7050*)(&pLocal1->nF58))->operator[]((long long)nLocal6))->n00);
+                DebugTrace("BaseId/NextInClass chain -- unexpected baseid for monster '%s' (%d)", sub_00000001419D95A0(pLocal1->hMonsterStatsIdx, ((Object_140A8FF50_1*)&((Vector_1403A7050*)(&pLocal1->nF58))->operator[]((long long)nLocal6))->n00, 0), ((Object_140A8FF50_1*)&((Vector_1403A7050*)(&pLocal1->nF58))->operator[]((long long)nLocal6))->n00);
             }
             if ((long long)nLocal6 == nLocal2)
             {
@@ -64,19 +63,19 @@ void sub_0000000140A8FF50(unsigned char nArg1)
             ++nLocal5;
             if (nLocal6 == ((Object_140A8FF50_1*)&((Vector_1403A7050*)(&pLocal1->nF58))->operator[]((long long)nLocal6))->n34)
             {
-                DebugTrace("BaseId/NextInClass chain -- monster '%s' (%d) pointing to itself", sub_00000001419D95A0(pLocal1->pF70, ((Object_140A8FF50_1*)&((Vector_1403A7050*)(&pLocal1->nF58))->operator[]((long long)nLocal6))->n00, 0), ((Object_140A8FF50_1*)&((Vector_1403A7050*)(&pLocal1->nF58))->operator[]((long long)nLocal6))->n00);
+                DebugTrace("BaseId/NextInClass chain -- monster '%s' (%d) pointing to itself", sub_00000001419D95A0(pLocal1->hMonsterStatsIdx, ((Object_140A8FF50_1*)&((Vector_1403A7050*)(&pLocal1->nF58))->operator[]((long long)nLocal6))->n00, 0), ((Object_140A8FF50_1*)&((Vector_1403A7050*)(&pLocal1->nF58))->operator[]((long long)nLocal6))->n00);
                 break;
             }
             nLocal6 = ((Object_140A8FF50_1*)&((Vector_1403A7050*)(&pLocal1->nF58))->operator[]((long long)nLocal6))->n34;
             if (nLocal5 > 255)
             {
-                DebugTrace("BaseId/NextInClass chain exceeded 255 entries at monster '%s' (%d)", sub_00000001419D95A0(pLocal1->pF70, ((Object_140A8FF50_1*)&((Vector_1403A7050*)(&pLocal1->nF58))->operator[]((long long)nLocal6))->n00, 0), ((Object_140A8FF50_1*)&((Vector_1403A7050*)(&pLocal1->nF58))->operator[]((long long)nLocal6))->n00);
+                DebugTrace("BaseId/NextInClass chain exceeded 255 entries at monster '%s' (%d)", sub_00000001419D95A0(pLocal1->hMonsterStatsIdx, ((Object_140A8FF50_1*)&((Vector_1403A7050*)(&pLocal1->nF58))->operator[]((long long)nLocal6))->n00, 0), ((Object_140A8FF50_1*)&((Vector_1403A7050*)(&pLocal1->nF58))->operator[]((long long)nLocal6))->n00);
                 break;
             }
         } while (nLocal6 >= 0);
         if (!nLocal4)
         {
-            DebugTrace("BaseId/NextInClass monster '%s' (%d) not found in chain", sub_00000001419D95A0(pLocal1->pF70, ((Object_140A8FF50_1*)&((Vector_1403A7050*)(&pLocal1->nF58))->operator[](nLocal2))->n00, 0), ((Object_140A8FF50_1*)&((Vector_1403A7050*)(&pLocal1->nF58))->operator[](nLocal2))->n00);
+            DebugTrace("BaseId/NextInClass monster '%s' (%d) not found in chain", sub_00000001419D95A0(pLocal1->hMonsterStatsIdx, ((Object_140A8FF50_1*)&((Vector_1403A7050*)(&pLocal1->nF58))->operator[](nLocal2))->n00, 0), ((Object_140A8FF50_1*)&((Vector_1403A7050*)(&pLocal1->nF58))->operator[](nLocal2))->n00);
         }
         ((Object_140A8FF50_1*)&((Vector_1403A7050*)(&pLocal1->nF58))->operator[](nLocal2))->n85 = *(unsigned char*)((char*)&nLocal5 + 0);
         ((Object_140A8FF50_1*)&((Vector_1403A7050*)(&pLocal1->nF58))->operator[](nLocal2))->n60 = 0x7FFF;

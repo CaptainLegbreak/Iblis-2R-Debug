@@ -24,9 +24,9 @@ struct Object_140B83330_1;
 struct Object_140B83740;
 struct Object_140B42600;
 struct Object_140B42600_1;
-struct Object_140B42600_2;
+struct D2PresetRegionStrc;
 struct Object_140B42600_3;
-struct Object_140B42600_4;
+struct D2PresetFileStrc;
 struct Object_140B42600_5;
 struct Object_140B42600_6;
 struct Object_140B42600_7;
@@ -36,7 +36,7 @@ struct Object_140B42600_10;
 struct Object_140B42600_11;
 struct Object_140B42600_12;
 struct Object_140B42600_13;
-struct Object_140B42600_14;
+struct D2ObjectsTxt;
 struct Object_140B42600_12
 {
     int n00;                            // 0x00
@@ -68,14 +68,14 @@ struct Object_140B42600_1
     char _unk0x38[0x8];
     Object_140B42600_3 a40[1];
 };
-struct Object_140B42600_2
+struct D2PresetRegionStrc
 {
     char _unk0x00[0x4];
     int n04;                            // 0x04
     Object_140B42600_1* p08;            // 0x08
-    Object_140B42600_4* p10;            // 0x10
-    int n18;                            // 0x18
-    int n1C;                            // 0x1C
+    D2PresetFileStrc* ptFile;           // 0x10
+    int nX;                             // 0x18
+    int nY;                             // 0x1C
     int n20;                            // 0x20
     int n24;                            // 0x24
     char _unk0x28[0x40];
@@ -84,7 +84,7 @@ struct Object_140B42600_2
     void* p78;                          // 0x78
     void* p80;                          // 0x80
 };
-struct Object_140B42600_4
+struct D2PresetFileStrc
 {
     char _unk0x00[0x14];
     int n14;                            // 0x14
@@ -141,14 +141,15 @@ struct Object_140B42600_13
     int n20;                            // 0x20
     int n24;                            // 0x24
 };
-struct Object_140B42600_14
+struct D2ObjectsTxt
 {
     char _unk0x00[0x127];
-    unsigned char n127;                 // 0x127
+    unsigned char nOperateFlags;        // 0x127
 };
 
 void sub_00000001409A7A00();   // 0x00000001409A7A00
 void* sub_00000001409A9CD0(void*, void*);   // 0x00000001409A9CD0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409AC000();   // 0x00000001409AC000
 void* sub_00000001409C3C80(Object_1409C3C80*);   // 0x00000001409C3C80
 void* sub_0000000140A2A820(unsigned char, Object_140A2A820_1*, int);   // 0x0000000140A2A820
@@ -157,8 +158,10 @@ int DataTablesGetNumObjects(unsigned char);   // 0x0000000140A82890
 int sub_0000000140B39FB0(unsigned char, void*, unsigned char);   // 0x0000000140B39FB0
 void sub_0000000140B3EEC0(unsigned char, Object_140B3EEC0_1*, void*);   // 0x0000000140B3EEC0
 void sub_0000000140B41330(unsigned char, void*, void*);   // 0x0000000140B41330
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140B42410(Object_140B42410*, int);   // 0x0000000140B42410
 void* sub_0000000140B46E20(void*, void*);   // 0x0000000140B46E20
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140B47040(void*, void*);   // 0x0000000140B47040
 void sub_0000000140B815D0(void*, int, int, void*, int);   // 0x0000000140B815D0
 void* sub_0000000140B818B0(void*, int, int);   // 0x0000000140B818B0
@@ -170,7 +173,7 @@ extern "C" void* memset(void*, int, unsigned long long);
 extern "C" void exit(int);
 
 // 0x0000000140B42600
-void sub_0000000140B42600(unsigned char nArg1, Object_140B42600* pArg2, void* pArg3, void* pArg4, Object_140B42600_2* pArg5, unsigned char nArg6)
+void sub_0000000140B42600(unsigned char nArg1, Object_140B42600* pArg2, void* pArg3, void* pArg4, D2PresetRegionStrc* pArg5, unsigned char nArg6)
 {
     void* pLocal1 = pArg2->p1C8;
     void* pLocal2 = sub_0000000140A2A820(nArg1, (Object_140A2A820_1*)pLocal1, pArg2->n1F8);
@@ -193,7 +196,7 @@ void sub_0000000140B42600(unsigned char nArg1, Object_140B42600* pArg2, void* pA
     {
         return;
     }
-    if ((!pArg5->p10) == false)
+    if ((!pArg5->ptFile) == false)
     {
         sub_00000001409A7A00();
 #line 2024 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
@@ -202,12 +205,12 @@ void sub_0000000140B42600(unsigned char nArg1, Object_140B42600* pArg2, void* pA
         exit(-1);
     }
     void* pLocal8 = &pArg5->p08->a40[pArg5->n04];
-    sub_0000000140B3EEC0(nArg1, (Object_140B3EEC0_1*)(&pArg5->p10), pLocal8);
+    sub_0000000140B3EEC0(nArg1, (Object_140B3EEC0_1*)(&pArg5->ptFile), pLocal8);
     sub_0000000140B41330(nArg1, pArg5, &pArg2->n1E4);
 #line 2032 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
-    BC_VERIFY_TEXT(pArg5->p10->n14 == pArg5->n20, "ptRegion->ptFile->nSizeX == ptRegion->tCoords.nSizeTileX");
+    BC_VERIFY_TEXT(pArg5->ptFile->n14 == pArg5->n20, "ptRegion->ptFile->nSizeX == ptRegion->tCoords.nSizeTileX");
 #line 2033 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
-    BC_VERIFY_TEXT(pArg5->p10->n18 == pArg5->n24, "ptRegion->ptFile->nSizeY == ptRegion->tCoords.nSizeTileY");
+    BC_VERIFY_TEXT(pArg5->ptFile->n18 == pArg5->n24, "ptRegion->ptFile->nSizeY == ptRegion->tCoords.nSizeTileY");
     if (nLocal6)
     {
         void* pLocal9 = sub_0000000141A00380();
@@ -219,7 +222,7 @@ void sub_0000000140B42600(unsigned char nArg1, Object_140B42600* pArg2, void* pA
         void* pLocal12 = sub_0000000141A00380();
         pArg5->p80 = sub_0000000140B46E20(pLocal12, (void*)(long long)nLocal6);
     }
-    Object_140B42600_8* pLocal13 = (Object_140B42600_8*)pArg5->p10;
+    Object_140B42600_8* pLocal13 = (Object_140B42600_8*)pArg5->ptFile;
     Object_140B42600_5 tLocal14;
     sub_00000001409C3C80((Object_1409C3C80*)(&tLocal14));
     Object_140B42600_6 tLocal15;
@@ -303,8 +306,8 @@ void sub_0000000140B42600(unsigned char nArg1, Object_140B42600* pArg2, void* pA
                             sub_00000001409AC000();
                             exit(-1);
                         }
-                        pArg2->a34[pArg2->n200].n00 = nLocal20 + pArg5->n18;
-                        pArg2->a34[pArg2->n200].n04 = nLocal19 + pArg5->n1C;
+                        pArg2->a34[pArg2->n200].n00 = nLocal20 + pArg5->nX;
+                        pArg2->a34[pArg2->n200].n04 = nLocal19 + pArg5->nY;
                         switch (nLocal25)
                         {
                         case 30:
@@ -349,8 +352,8 @@ void sub_0000000140B42600(unsigned char nArg1, Object_140B42600* pArg2, void* pA
         {
             if (pLocal31->n20 == 2 && pLocal31->n04 < DataTablesGetNumObjects(nArg1))
             {
-                Object_140B42600_14* pLocal32 = (Object_140B42600_14*)sub_0000000140A82780(nArg1, pLocal31->n04);
-                if (pLocal32->n127 & 64)
+                D2ObjectsTxt* pLocal32 = (D2ObjectsTxt*)sub_0000000140A82780(nArg1, pLocal31->n04);
+                if (pLocal32->nOperateFlags & 64)
                 {
                     int nLocal33 = nArg6 ? 0 : pLocal31->n08 / 5 / 8;
                     int nLocal34 = nArg6 ? 0 : pLocal31->n24 / 5 / 8;

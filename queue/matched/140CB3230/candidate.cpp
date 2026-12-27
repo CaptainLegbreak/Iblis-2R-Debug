@@ -1,7 +1,7 @@
 // Sets a trap's level, attack rating and damage from the level of the area it is in.
 #include "D2Assert.h"
 
-struct Object_140D8A3C0;
+struct D2GameStrc;
 struct ROOM;
 struct UNIT;
 // iblis: std:c++17
@@ -37,10 +37,12 @@ int RoomGetLevelID(void*);   // 0x000000014090C630
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 GameCreateInfo sub_0000000140C99B60(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140C99B60
 // iblis: differs the assert names this record gameCreateInfo; its type is written out in this unit
-int sub_0000000140D8A3C0(Object_140D8A3C0*, int, unsigned char, int);   // 0x0000000140D8A3C0
+int sub_0000000140D8A3C0(D2GameStrc*, int, unsigned char, int);   // 0x0000000140D8A3C0
+// iblis: differs the types here are placeholders, and the code is the same
 const int& sub_0000000140618580(const int& nFirst, const int& nSecond);   // 0x0000000140618580
 // iblis: differs the smaller of two numbers
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void* sub_0000000140912C50(void*, int);   // 0x0000000140912C50
 int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
@@ -54,7 +56,7 @@ void MONSTERUNIQUE_SetTrapDamage(D2GameStrc* ptGame, UNIT* hUnit, int nUMod, int
     if (nLevelId)
     {
         const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
-        nLevel = sub_0000000140D8A3C0((Object_140D8A3C0*)ptGame, nLevelId, gameCreateInfo.bDifficultyLevel, gameCreateInfo.bVersion != GameVersion::Original);
+        nLevel = sub_0000000140D8A3C0((D2GameStrc*)ptGame, nLevelId, gameCreateInfo.bDifficultyLevel, gameCreateInfo.bVersion != GameVersion::Original);
         nLevel = nLevel > 1 ? nLevel : 1;
     }
     int nToHit = sub_0000000140618580(nLevel + 50, 90);

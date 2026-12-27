@@ -1,7 +1,7 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_1408BD760;
-struct Object_1408BD760
+struct D2ItemsTxt;
+struct D2ItemsTxt
 {
     char _unk0x00[0x80];
     int n80;                                // 0x80
@@ -9,9 +9,10 @@ struct Object_1408BD760
 
 void* sub_00000001404BA630();   // 0x00000001404BA630
 int sub_00000001409A5180(void*, int, int);   // 0x00000001409A5180
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001408BD760
-unsigned char sub_00000001408BD760(void* pArg1, Object_1408BD760* pArg2)
+unsigned char sub_00000001408BD760(void* pArg1, D2ItemsTxt* pArg2)
 {
     if (pArg2->n80 == 0x20737361)
     {

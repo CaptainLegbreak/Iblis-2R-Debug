@@ -13,12 +13,10 @@ struct D2UnitStrc;
 struct Object_14057F5D0;
 struct Object_14061AB90;
 struct Object_1409E8AC0;
-struct Object_140A65920;
 struct ROOM;
 struct Room;
 struct UNIT;
 struct Object_14071AEA0;
-struct Object_14071AEA0_1;
 struct Object_14071AEA0
 {
     int n00;                            // 0x00
@@ -40,7 +38,7 @@ struct Object_14071AEA0
     int _unk0x6C;
     void* _unk0x70[6];
 };
-struct Object_14071AEA0_1
+struct D2SkillsTxt
 {
     char _unk0x00[0x140];
     unsigned short a140[1];
@@ -63,7 +61,8 @@ unsigned char sub_00000001409E8AC0(Object_1409E8AC0*);   // 0x00000001409E8AC0
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
-int sub_0000000140A65920(Object_140A65920*);   // 0x0000000140A65920
+int sub_0000000140A65920(D2DynamicPathStrc*);   // 0x0000000140A65920
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 bool sub_0000000140ADBB00(unsigned char);   // 0x0000000140ADBB00
 void sub_0000000140ADBB40(unsigned char, int*, int*);   // 0x0000000140ADBB40
@@ -77,7 +76,7 @@ void* sub_000000014071AEA0(void* pArg1)
     void* pLocal3 = sub_00000001409F41F0((UNIT*)pArg1);
     void* pLocal1 = 0;
     unsigned char nLocal4 = UnitGetGameVersion((UNIT const*)pArg1);
-    if (pLocal3 && sub_0000000140A65920((Object_140A65920*)pLocal3))
+    if (pLocal3 && sub_0000000140A65920((D2DynamicPathStrc*)pLocal3))
     {
         void* pLocal5 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, 22);
         if (!pLocal5)
@@ -98,7 +97,7 @@ void* sub_000000014071AEA0(void* pArg1)
         {
             nLocal7 = 1;
         }
-        Object_14071AEA0_1* pLocal8 = (Object_14071AEA0_1*)SKILLS_GetSkillsTxtRecord(nLocal4, nLocal6);
+        D2SkillsTxt* pLocal8 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal4, nLocal6);
         if (!pLocal8)
         {
             return pLocal1;

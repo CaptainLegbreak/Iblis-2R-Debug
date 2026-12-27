@@ -3,9 +3,9 @@
 
 struct D2StatListStrc;
 struct D2UnitStrc;
-struct Object_140DE55B0;
+struct D2SkillsTxt;
 struct UNIT;
-struct Object_140DE55B0
+struct D2SkillsTxt
 {
     char _unk0x00[0xA0];
     short nA0;                              // 0xA0
@@ -20,7 +20,7 @@ int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 
 // 0x0000000140DE55B0
-void sub_0000000140DE55B0(D2UnitStrc* pArg1, UNIT* pArg2, Object_140DE55B0* pArg3)
+void sub_0000000140DE55B0(D2UnitStrc* pArg1, UNIT* pArg2, D2SkillsTxt* pArg3)
 {
     D2StatListStrc* pLocal1 = STATLIST_GetStatListFromUnitAndState(pArg1, pArg3->nA0);
     if (pLocal1)

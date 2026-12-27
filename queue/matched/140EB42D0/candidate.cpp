@@ -4,14 +4,11 @@ struct D2GameStrc;
 struct D2SeedStrc;
 struct D2SkillsTxt;
 struct Object_140CC5110_1;
-struct Object_140CC98F0;
-struct Object_140E8FE30;
+struct D2AiFindStrc;
 struct UNIT;
 struct Object_140EB42D0;
 struct Object_140EB42D0_1;
 struct Object_140EB42D0_2;
-struct Object_140EB42D0_3;
-struct Object_140EB42D0_4;
 struct Object_140EB42D0_5;
 struct Object_140EB42D0
 {
@@ -53,12 +50,12 @@ struct Object_140EB42D0_2
     unsigned short a1C4[8];
     unsigned char a1D4[1];
 };
-struct Object_140EB42D0_3
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
-struct Object_140EB42D0_4
+struct D2SkillsTxt
 {
     char _unk0x00[0xA0];
     short nA0;                          // 0xA0
@@ -74,24 +71,29 @@ D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x0000000
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int sub_00000001409FDFC0(UNIT*, UNIT*, int);   // 0x00000001409FDFC0
 void sub_0000000140CC5110(void*, void*, Object_140CC5110_1*);   // 0x0000000140CC5110
 void* sub_0000000140CC5580(UNIT*, int, int);   // 0x0000000140CC5580
 int sub_0000000140CC7D20(D2GameStrc*, UNIT*, unsigned char, int, void*, int, int, unsigned char);   // 0x0000000140CC7D20
-void sub_0000000140CC98F0(Object_140CC98F0*, void*, int);   // 0x0000000140CC98F0
+void sub_0000000140CC98F0(D2GameStrc*, void*, int);   // 0x0000000140CC98F0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140E8E9D0(void*, void*, void*, void*, int);   // 0x0000000140E8E9D0
-int sub_0000000140E8FE30(void*, UNIT*, UNIT*, Object_140E8FE30*);   // 0x0000000140E8FE30
+int sub_0000000140E8FE30(void*, UNIT*, UNIT*, D2AiFindStrc*);   // 0x0000000140E8FE30
+// iblis: differs the types here are placeholders, and the code is the same
 void* AIBAAL_GetUberTarget(void*, void*, void*, void*, void*);   // 0x0000000140EB4F80
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140EB5410(UNIT*, void*);   // 0x0000000140EB5410
 int sub_0000000140EB6B70(void*, void*, void*, void*, int, int, void*);   // 0x0000000140EB6B70
 // iblis: differs the object is seen here through a placeholder type of this unit
 void AIBAAL_MainSkillHandler(void*, void*, void*, void*, int, void*);   // 0x0000000140EB74B0
+// iblis: differs the types here are placeholders, and the code is the same
 void AIBAAL_SpawnUberBaalMinion(void*, void*);   // 0x0000000140EB7D30
 
 // 0x0000000140EB42D0
-void sub_0000000140EB42D0(Object_140EB42D0_3* pArg1, void* pArg2, Object_140EB42D0_1* pArg3)
+void sub_0000000140EB42D0(D2GameStrc* pArg1, void* pArg2, Object_140EB42D0_1* pArg3)
 {
     int nLocal1 = 0;
     int nLocal2 = 0;
@@ -149,8 +151,8 @@ void sub_0000000140EB42D0(Object_140EB42D0_3* pArg1, void* pArg2, Object_140EB42
     Object_140EB42D0_2* pLocal7 = (Object_140EB42D0_2*)pArg3->p28;
     if ((short)pLocal7->a1C4[7] >= 0)
     {
-        Object_140EB42D0_4* pLocal8 = (Object_140EB42D0_4*)SKILLS_GetSkillsTxtRecord(pArg1->n106, (short)pLocal7->a1C4[7]);
-        if (pLocal8 && pLocal8->nA0 >= 0 && !StatsGetState((UNIT*)pArg2, pLocal8->nA0))
+        D2SkillsTxt* pLocal8 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, (short)pLocal7->a1C4[7]);
+        if (pLocal8 && pLocal8->nA0 >= 0 && !StatsGetState_1409D1C80((UNIT*)pArg2, pLocal8->nA0))
         {
             sub_0000000140CC7D20((D2GameStrc*)pArg1, (UNIT*)pArg2, pLocal7->a1D4[7], (short)pLocal7->a1C4[7], 0, 0, 0, 0);
             return;
@@ -182,7 +184,7 @@ void sub_0000000140EB42D0(Object_140EB42D0_3* pArg1, void* pArg2, Object_140EB42
         else
         {
             AIBAAL_MainSkillHandler(pArg1, pArg2, pLocal10, pLocal3, nLocal11, pLocal9);
-            sub_0000000140CC98F0((Object_140CC98F0*)pArg1, pArg2, 25);
+            sub_0000000140CC98F0((D2GameStrc*)pArg1, pArg2, 25);
         }
     }
 }

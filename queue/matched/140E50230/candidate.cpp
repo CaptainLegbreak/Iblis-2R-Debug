@@ -1,6 +1,6 @@
 // One kick of Dragon Talon; the last one can knock back.
-struct Object_140C1E5D0;
-struct Object_140E50170;
+struct D2DamageStrc;
+struct D2SkillsTxt;
 struct UNIT;
 struct D2GameStrc
 {
@@ -73,18 +73,20 @@ struct D2DamageStrc
 
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_00000001409D68B0(UNIT*, int, int);   // 0x00000001409D68B0
-bool sub_0000000140E50170(UNIT*, Object_140E50170*);   // 0x0000000140E50170
+bool sub_0000000140E50170(UNIT*, D2SkillsTxt*);   // 0x0000000140E50170
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned short sub_0000000140C1EC00(D2GameStrc*, UNIT*, UNIT*, int, unsigned char, int);   // 0x0000000140C1EC00
 int sub_0000000140860C00(unsigned char, int, int);   // 0x0000000140860C00
 void sub_0000000140E4FD20(D2GameStrc*, D2DamageStrc*, UNIT*, UNIT*, int, int);   // 0x0000000140E4FD20
-void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, Object_140C1E5D0*, unsigned char);   // 0x0000000140C1E5D0
+void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, D2DamageStrc*, unsigned char);   // 0x0000000140C1E5D0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E50230
 void SKILLS_AllocDragonTalonCombat(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, const D2SkillsTxt* ptSkillsTxt, int nSkillId, int nSkillLevel, int bLast)
 {
     int nToHit = StatsGetCurrentStat(hUnit, 325, 0);
     int nTotalToHit = nToHit + sub_00000001409D68B0(hUnit, nSkillId, nSkillLevel);
-    bool bFlag = sub_0000000140E50170(hUnit, (Object_140E50170*)ptSkillsTxt);
+    bool bFlag = sub_0000000140E50170(hUnit, (D2SkillsTxt*)ptSkillsTxt);
     D2DamageStrc tDamage = {};
     tDamage.tHead.wResultFlags = sub_0000000140C1EC00(ptGame, hUnit, hTarget, nTotalToHit, bFlag, 0);
     if (tDamage.tHead.wResultFlags & 1)
@@ -98,5 +100,5 @@ void SKILLS_AllocDragonTalonCombat(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarge
     unsigned char nSrcDamage = ptSkillsTxt->nSrcDamage;
     if (!nSrcDamage)
         nSrcDamage = 128;
-    sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (Object_140C1E5D0*)&tDamage, nSrcDamage);
+    sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (D2DamageStrc*)&tDamage, nSrcDamage);
 }

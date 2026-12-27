@@ -1,7 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Object_140A66A10;
-struct Object_140A66A10_1;
+struct D2DynamicPathStrc;
 struct Object_140A66A10_2;
 struct Object_140A66A10_3;
 struct Object_140A66A10
@@ -14,10 +14,10 @@ struct Object_140A66A10_3
     unsigned short n02;                 // 0x02
 };
 #pragma pack(push, 1)
-struct Object_140A66A10_1
+struct D2DynamicPathStrc
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
+    int dwPrecisionX;                   // 0x00
+    int dwPrecisionY;                   // 0x04
     char _unk0x08[0x28];
     int n30;                            // 0x30
     char _unk0x34[0x1C];
@@ -43,7 +43,7 @@ struct Group_140A66A10_2
 };
 
 // 0x0000000140A66A10
-int sub_0000000140A66A10(Object_140A66A10_1* pArg1, Object_140A66A10* pArg2)
+int sub_0000000140A66A10(D2DynamicPathStrc* pArg1, Object_140A66A10* pArg2)
 {
     *(Object_140A66A10_2*)&pArg2->p00 = *(Object_140A66A10_2*)&pArg1->p96;
     if (pArg1->n50 == 4)
@@ -54,13 +54,13 @@ int sub_0000000140A66A10(Object_140A66A10_1* pArg1, Object_140A66A10* pArg2)
     Group_140A66A10_2 tGroup2;
     tGroup2.nLocal2 = (pArg1->aC8[nLocal1].n00 << 16) + 0x8000;
     tGroup2.nLocal3 = (pArg1->aC8[nLocal1].n02 << 16) + 0x8000;
-    int nLocal4 = sub_000000014041DF40(tGroup2.nLocal2 - pArg1->n00);
-    int nLocal5 = sub_000000014041DF40(tGroup2.nLocal3 - pArg1->n04);
+    int nLocal4 = sub_000000014041DF40(tGroup2.nLocal2 - pArg1->dwPrecisionX);
+    int nLocal5 = sub_000000014041DF40(tGroup2.nLocal3 - pArg1->dwPrecisionY);
     int nLocal7 = (sub_000000014041DF40(*(int*)((char*)pArg2 + 0))) > sub_000000014041DF40(*(int*)((char*)pArg2 + 4)) ? sub_000000014041DF40(*(int*)((char*)pArg2 + 0)) : sub_000000014041DF40(*(int*)((char*)pArg2 + 4));
     if (nLocal4 <= nLocal7 && nLocal5 <= nLocal7)
     {
-        *(int*)((char*)pArg2 + 0) = tGroup2.nLocal2 - pArg1->n00;
-        *(int*)((char*)pArg2 + 4) = tGroup2.nLocal3 - pArg1->n04;
+        *(int*)((char*)pArg2 + 0) = tGroup2.nLocal2 - pArg1->dwPrecisionX;
+        *(int*)((char*)pArg2 + 4) = tGroup2.nLocal3 - pArg1->dwPrecisionY;
         return 1;
     }
     return 0;

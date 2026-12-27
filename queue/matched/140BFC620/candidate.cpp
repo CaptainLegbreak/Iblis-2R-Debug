@@ -1,6 +1,5 @@
 // Gives back a part of a blow's damage to the one who struck, as a cast of its own.
 struct D2GameStrc;
-struct Object_1409F65C0;
 struct UNIT;
 struct DamageHead
 {
@@ -63,10 +62,13 @@ int sub_0000000140BFC5B0(UNIT* hAttacker, UNIT* hUnit, int nArg3);   // 0x000000
 int sub_000000014040F460(int, int, int, const char*, int);   // 0x000000014040F460
 // iblis: differs it returns a number, which is used here
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
-void sub_00000001409F65C0(Object_1409F65C0*, int);   // 0x00000001409F65C0
+void sub_00000001409F65C0(UNIT*, int);   // 0x00000001409F65C0
+// iblis: differs the types here are placeholders, and the code is the same
 int GameGetNextCastId(void*);   // 0x0000000140B99640
+// iblis: differs the types here are placeholders, and the code is the same
 void SUNITDMG_ExecuteEvents(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, int nArg4, D2DamageStrc* ptDamage);   // 0x0000000140C1EED0
 void SUNITDMG_ExecuteMissileDamage(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, D2DamageStrc* ptDamage);   // 0x0000000140C1F9A0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140BFC620
 void sub_0000000140BFC620(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hUnit, D2DamageStrc* ptDamage, int nArg5)
@@ -80,8 +82,8 @@ void sub_0000000140BFC620(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hUnit, D2Da
     tDamage.tTail.nHitClass = 141;
     tDamage.tHead.wResultFlags = 0x4021;
     int nCastId = GetUnitCastId(hUnit);
-    sub_00000001409F65C0((Object_1409F65C0*)hUnit, GameGetNextCastId(ptGame));
+    sub_00000001409F65C0((UNIT*)hUnit, GameGetNextCastId(ptGame));
     SUNITDMG_ExecuteEvents(ptGame, hUnit, hAttacker, 1, &tDamage);
     SUNITDMG_ExecuteMissileDamage(ptGame, hUnit, hAttacker, &tDamage);
-    sub_00000001409F65C0((Object_1409F65C0*)hUnit, nCastId);
+    sub_00000001409F65C0((UNIT*)hUnit, nCastId);
 }

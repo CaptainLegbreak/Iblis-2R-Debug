@@ -23,7 +23,6 @@ struct Object_143EACD00;
 struct Object_140543590;
 struct Object_140543590_1;
 struct Object_140543590_2;
-struct Object_140543590_3;
 struct Object_140543590_4;
 struct Object_140543590_5;
 struct Object_140543590_6;
@@ -41,7 +40,7 @@ struct Object_140543590_2
 {
     long long _unk0x00[32];
 };
-struct Object_140543590_3
+struct D2HashedFileEntryStrc
 {
     char _unk0x00[0x18];
     void* p18;                          // 0x18
@@ -66,6 +65,7 @@ struct Object_140543590_6
 extern char g_0000000149DC7AD0[];   // 0x0000000149DC7AD0
 D2HashedFileEntryStrc* GFX_FindHashedEntry(D2HashedFileStrc*, char const*);   // 0x000000014053E630
 void* GFX_LoadHashedEntry(void*, void*);   // 0x000000014053E7C0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001405430C0(unsigned char, void*, int, int, Object_1405430C0_4*, void*, void*);   // 0x00000001405430C0
 bool sub_0000000140546760(D2AssertSite*, void* const&);   // 0x0000000140546760
 // iblis: differs the variables are handed on by their address
@@ -89,10 +89,10 @@ void sub_0000000140543590(unsigned char nArg1, void* pArg2, int nArg3, Object_14
     int nLocal3 = pArg4->n00;
     int nLocal4;
     sub_00000001405430C0(nArg1, pArg2, nLocal3, nArg3, (Object_1405430C0_4*)(&nLocal4), &tLocal1, pLocal2);
-    Object_140543590_3* pLocal5 = (Object_140543590_3*)GFX_FindHashedEntry((D2HashedFileStrc*)g_0000000149DC7AD0, (char const*)(&tLocal1));
+    D2HashedFileEntryStrc* pLocal5 = (D2HashedFileEntryStrc*)GFX_FindHashedEntry((D2HashedFileStrc*)g_0000000149DC7AD0, (char const*)(&tLocal1));
     if (!pLocal5)
     {
-        pLocal5 = (Object_140543590_3*)GFX_LoadHashedEntry(g_0000000149DC7AD0, &tLocal1);
+        pLocal5 = (D2HashedFileEntryStrc*)GFX_LoadHashedEntry(g_0000000149DC7AD0, &tLocal1);
         if (!pLocal5)
         {
             Object_140543590_2 tLocal6;

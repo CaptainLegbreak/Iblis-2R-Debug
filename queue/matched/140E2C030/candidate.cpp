@@ -2,7 +2,6 @@
 #include "D2Assert.h"
 #include <cstring>
 
-struct Object_1401B5340;
 struct UNIT;
 // iblis: std:c++17
 struct D2GameStrc
@@ -74,12 +73,14 @@ int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 D2UnitLevelSettingsStrc sub_0000000140C99B60(D2GameStrc*, UNIT*);   // 0x0000000140C99B60
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 int SKILLS_IsDimVisionOrTerrorState(int nState);   // 0x0000000140E31310
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140E313E0(unsigned char, unsigned char, int);   // 0x0000000140E313E0
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BF6D90(D2GameStrc*, int, UNIT*, int, Fn_140BF6D90, void*);   // 0x0000000140BF6D90
 
 // 0x0000000140E2C030
@@ -99,8 +100,8 @@ int sub_0000000140E2C030(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     unsigned char nDifficulty = sub_0000000140C99B60(ptGame, hUnit).nDifficulty;
     UNITS_SetUnitFlag40(hUnit, 1);
     int bAiCurse = SKILLS_IsDimVisionOrTerrorState(ptSkill->wAuraTargetState);
-    int nRange = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwAuraRangeCalc, nSkillId, nSkillLevel);
-    int nLength = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
+    int nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraRangeCalc, nSkillId, nSkillLevel);
+    int nLength = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
     if (bAiCurse)
         nLength = sub_0000000140E313E0(ptGame->gameVersion, nDifficulty, nLength);
     D2CurseAuraStrc tCurse;
@@ -127,7 +128,7 @@ int sub_0000000140E2C030(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
             tCurse.bUpdate = 1;
         tCurse.anStat[i] = ptSkill->wAuraStat[i];
         UNIT* hOwner = UnitGetType(hUnit) == 3 ? SUNIT_GetOwner(ptGame, hUnit) : hUnit;
-        tCurse.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hOwner, ptSkill->dwAuraStatCalc[i], nSkillId, nSkillLevel);
+        tCurse.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hOwner, ptSkill->dwAuraStatCalc[i], nSkillId, nSkillLevel);
     }
     tCurse.nState = ptSkill->wAuraTargetState;
     for (int i = 0; i < 4; ++i)

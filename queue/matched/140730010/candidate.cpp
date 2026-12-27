@@ -11,7 +11,6 @@ struct D2SkillStrc;
 struct Object_140730010;
 struct Object_140730010_1;
 struct Object_140730010_2;
-struct Object_1409E85E0;
 struct Object_1409E8A10;
 struct Object_1409E9450;
 struct Object_1409E9480;
@@ -43,9 +42,11 @@ int sub_0000000140367E00();   // 0x0000000140367E00
 void* sub_000000014038E4C0(unsigned char, int);   // 0x000000014038E4C0
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 UNIT* UnitGetEnemy(UNIT*);   // 0x000000014039EF70
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 int sub_0000000140704960(UNIT*, int*, int*);   // 0x0000000140704960
 void sub_0000000140707A60(void*);   // 0x0000000140707A60
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140707C40(UNIT*, int);   // 0x0000000140707C40
 bool sub_0000000140707D00(UNIT*, D2DynamicPathStrc*);   // 0x0000000140707D00
 int sub_00000001407317A0(void*, void*);   // 0x00000001407317A0
@@ -53,9 +54,11 @@ void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 void SKILLS_SetFlags(D2SkillStrc*, int);   // 0x00000001409D5F20
 int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
-void sub_00000001409E85E0(Object_1409E85E0*, int, void*, int);   // 0x00000001409E85E0
+void sub_00000001409E85E0(D2DynamicPathStrc*, int, void*, int);   // 0x00000001409E85E0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E8A10(Object_1409E8A10*, void**);   // 0x00000001409E8A10
 void sub_00000001409E8EF0(void*, unsigned int, unsigned int);   // 0x00000001409E8EF0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E9450(Object_1409E9450*, int);   // 0x00000001409E9450
 int sub_00000001409E9480(Object_1409E9480*, int);   // 0x00000001409E9480
 int sub_00000001409E9F90(UNIT*);   // 0x00000001409E9F90
@@ -110,12 +113,12 @@ int sub_0000000140730010(UNIT* hUnit, int nArg2, int nArg3)
     {
         Object_140730010* pLocal14 = (Object_140730010*)sub_000000014038E4C0(nLocal13, UnitGetClassEx(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp", 0x54D));
         if (pLocal14)
-            sub_00000001409E85E0((Object_1409E85E0*)pLocal2, pLocal14->n3C << 8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp", 0x550);
+            sub_00000001409E85E0((D2DynamicPathStrc*)pLocal2, pLocal14->n3C << 8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp", 0x550);
     }
     else
     {
         Object_140730010_1* pLocal15 = (Object_140730010_1*)sub_00000001403A85A0(nLocal13, UnitGetClassEx(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp", 0x555));
-        sub_00000001409E85E0((Object_1409E85E0*)pLocal2, pLocal15->n68 << 8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp", 0x556);
+        sub_00000001409E85E0((D2DynamicPathStrc*)pLocal2, pLocal15->n68 << 8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp", 0x556);
     }
     nLocal12 &= -2049;
     sub_00000001409E9450((Object_1409E9450*)pLocal2, nLocal12);

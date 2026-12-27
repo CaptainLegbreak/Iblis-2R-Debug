@@ -4,7 +4,6 @@
 
 struct D2AuraSearchStrc;
 struct D2StatListStrc;
-struct Object_1401B5340;
 struct UNIT;
 struct D2GameStrc
 {
@@ -57,8 +56,10 @@ int SKILLS_AuraCallback_CloakOfShadows(D2AuraSearchStrc*, UNIT*);   // 0x0000000
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140BF07A0(D2CurseStrc*);   // 0x0000000140BF07A0
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
 // iblis: differs its verified types are not declared in this unit
@@ -76,7 +77,7 @@ int sub_0000000140E4A4A0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     D2_ASSERT(ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion));
     if (ptSkill->wAuraState < 0 || ptSkill->wAuraState >= DataTablesGetNumStates(ptGame->gameVersion))
         return 0;
-    if (StatsGetState(hUnit, ptSkill->wAuraState))
+    if (StatsGetState_1409D1C80(hUnit, ptSkill->wAuraState))
         return 0;
     D2CurseStrc tCurse;
     memset(&tCurse, 0, sizeof(tCurse));
@@ -84,9 +85,9 @@ int sub_0000000140E4A4A0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tCurse.hUnit = hUnit;
     tCurse.nSkillId = nSkillId;
     tCurse.nSkillLevel = nSkillLevel;
-    tCurse.nLength = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
+    tCurse.nLength = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
     tCurse.nStat = ptSkill->awPassiveStat[0];
-    tCurse.nValue = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwPassiveCalc[0], nSkillId, nSkillLevel);
+    tCurse.nValue = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwPassiveCalc[0], nSkillId, nSkillLevel);
     tCurse.nState = ptSkill->wAuraState;
     tCurse.pfnRemove = (void*)&SKILLS_RemoveStateAndRefreshPassives;
     void* hStatList = sub_0000000140BF07A0(&tCurse);
@@ -96,7 +97,7 @@ int sub_0000000140E4A4A0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     {
         if (ptSkill->awPassiveStat[i] < 0)
             continue;
-        int nValue = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwPassiveCalc[i], nSkillId, nSkillLevel);
+        int nValue = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwPassiveCalc[i], nSkillId, nSkillLevel);
         if (!nValue)
             continue;
         StatListSetStat(ptGame->gameVersion, hStatList, ptSkill->awPassiveStat[i], nValue, 0);
@@ -119,11 +120,11 @@ int sub_0000000140E4A4A0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         tCloak.anValue[i] = 0;
         if (ptSkill->awAuraStat[i] < 0)
             continue;
-        tCloak.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwAuraStatCalc[i], nSkillId, nSkillLevel);
+        tCloak.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraStatCalc[i], nSkillId, nSkillLevel);
     }
     if (!sub_0000000140BF4C70(ptGame, hUnit, (D2SkillsTxt*)ptSkill, nSkillId, nSkillLevel))
     {
-        int nRange = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwAuraRangeCalc, nSkillId, nSkillLevel);
+        int nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraRangeCalc, nSkillId, nSkillLevel);
 #line 2149 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAss.cpp"
         sub_0000000140BF3D90(ptGame, hUnit, 0, 0, nRange, ptSkill->dwAuraFilter, (void*)&SKILLS_AuraCallback_CloakOfShadows, &tCloak, 1, (void*)__FILE__, __LINE__);
     }

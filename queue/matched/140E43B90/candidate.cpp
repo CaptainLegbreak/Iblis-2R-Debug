@@ -1,10 +1,8 @@
 // The place a leap lands: as near its aim as the leap reaches, or one of two places beside it.
 struct D2DynamicPathStrc;
-struct Object_1401B5340;
-struct Object_1409E8D60;
+struct UNIT;
 struct ROOM;
 struct Room_140263330;
-struct UNIT;
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 // iblis: std:c++17
@@ -30,18 +28,24 @@ D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x0000000
 unsigned char UnitGetGameVersion(const UNIT*);   // 0x00000001409F3830
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409A27E0(void*, int, int);   // 0x00000001409A27E0
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 ROOM* COLLISION_FindFreeSpotWithStep(ROOM*, D2CoordStrc*, int, int, int);   // 0x0000000140A36670
 int GetCachedSizeX(UNIT*);   // 0x00000001409F6FB0
 int sub_0000000140A35850(Room_140263330*, int, int, int, int);   // 0x0000000140A35850
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E9F90(UNIT*);   // 0x00000001409E9F90
 int sub_00000001409D8330(int nX1, int nY1, int nX2, int nY2, ROOM* hRoom, int nMask);   // 0x00000001409D8330
+// iblis: differs the types here are placeholders, and the code is the same
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int sub_0000000140A35960(void*, unsigned short, unsigned short, unsigned short*, unsigned short*, int, int);   // 0x0000000140A35960
-void* sub_00000001409E8D60(Object_1409E8D60*);   // 0x00000001409E8D60
+// iblis: differs the types here are placeholders, and the code is the same
+void* sub_00000001409E8D60(D2DynamicPathStrc*);   // 0x00000001409E8D60
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E43B90
 int sub_0000000140E43B90(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel, int* pnX, int* pnY)
@@ -51,7 +55,7 @@ int sub_0000000140E43B90(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         return 0;
     int nUnitX = UnitGetGameX(hUnit);
     int nUnitY = UnitGetGameY(hUnit);
-    int nRange = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwAuraRangeCalc, nSkillId, nSkillLevel);
+    int nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwAuraRangeCalc, nSkillId, nSkillLevel);
     int nDistance = sub_00000001409A27E0(hUnit, *pnX, *pnY);
     nDistance = D2_MAX(nDistance, 1);
     int nDX;
@@ -85,7 +89,7 @@ int sub_0000000140E43B90(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
                 D2DynamicPathStrc* hPath = sub_00000001409F41F0(hUnit);
                 unsigned short nPathX = (unsigned short)nX;
                 unsigned short nPathY = (unsigned short)nY;
-                if (sub_0000000140A35960(sub_00000001409E8D60((Object_1409E8D60*)hPath), (unsigned short)nUnitX, (unsigned short)nUnitY, &nPathX, &nPathY, sub_00000001409E9F90(hUnit), 0))
+                if (sub_0000000140A35960(sub_00000001409E8D60((D2DynamicPathStrc*)hPath), (unsigned short)nUnitX, (unsigned short)nUnitY, &nPathX, &nPathY, sub_00000001409E9F90(hUnit), 0))
                 {
                     *pnX = nX;
                     *pnY = nY;

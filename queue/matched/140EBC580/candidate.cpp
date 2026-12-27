@@ -3,7 +3,6 @@
 struct D2GameStrc;
 struct D2SeedStrc;
 struct Object_140CC5260_1;
-struct Object_140ECE290;
 struct Object_140ECE4E0;
 struct Object_140ECE4E0_1;
 struct UNIT;
@@ -57,8 +56,11 @@ int sub_0000000140CC9800(D2GameStrc*, UNIT*, int, void*, int, int);   // 0x00000
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 void* sub_0000000140E8E9D0(void*, void*, void*, void*, int);   // 0x0000000140E8E9D0
 void* AIUTIL_SelectAiTargetWithCollisionCheck(void*, void*, void*, void*);   // 0x0000000140E8F3A0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140EB2420(void*, void*, int, void*, int, int);   // 0x0000000140EB2420
-void sub_0000000140ECE290(Object_140ECE290*, UNIT*, void*, void*, void*, int);   // 0x0000000140ECE290
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140ECE290(D2GameStrc*, UNIT*, void*, void*, void*, int);   // 0x0000000140ECE290
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140ECE4E0(Object_140ECE4E0*, UNIT*, UNIT*, Object_140ECE4E0_1*);   // 0x0000000140ECE4E0
 
 // 0x0000000140EBC580
@@ -81,7 +83,7 @@ void sub_0000000140EBC580(void* pArg1, void* pArg2, Object_140EBC580* pArg3)
     tLocal7.n64 = 0;
     if (sub_00000001409F8CE0((UNIT*)pArg2))
     {
-        sub_0000000140ECE290((Object_140ECE290*)pArg1, (UNIT*)pArg2, pArg3, &tLocal7.p30, (void*)sub_0000000140ECE4E0, 1);
+        sub_0000000140ECE290((D2GameStrc*)pArg1, (UNIT*)pArg2, pArg3, &tLocal7.p30, (void*)sub_0000000140ECE4E0, 1);
     }
     else
     {

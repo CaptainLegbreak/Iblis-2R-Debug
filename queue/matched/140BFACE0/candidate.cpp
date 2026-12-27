@@ -1,8 +1,7 @@
 // An attack with the weapon in hand: shoots its missile, or strikes the target with the charge-up skills' damage.
 // iblis: std:c++17
-struct Object_140C1E5D0;
-struct Object_140E4CD60;
-struct Object_140E4CD60_1;
+struct D2DamageStrc;
+struct D2GameStrc;
 struct UNIT;
 struct D2GameStrc
 {
@@ -77,25 +76,34 @@ UNIT* sub_0000000140BE2AC0(UNIT*);   // 0x0000000140BE2AC0
 int ITEMSGetType(void*);   // 0x0000000140A42620
 int COMPOSITIsRangedAttack(void*);   // 0x0000000140AEF070
 int sub_00000001409D9CC0(void*, void*);   // 0x00000001409D9CC0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D9EC0(int nMissile);   // 0x00000001409D9EC0
 UNIT* sub_0000000140BF0E50(D2GameStrc*, int, UNIT*, int, int, int, int, int, int, int, int);   // 0x0000000140BF0E50
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
-UNIT* Validate(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BC5F60(void*, void*);   // 0x0000000140BC5F60
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 short sub_0000000140C1EC00(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, int nToHit, bool bArg5, int nArg6);   // 0x0000000140C1EC00
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
-void sub_0000000140E4CD60(Object_140E4CD60_1*, UNIT*, Object_140E4CD60*);   // 0x0000000140E4CD60
+void sub_0000000140E4CD60(D2GameStrc*, UNIT*, D2DamageStrc*);   // 0x0000000140E4CD60
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C21650(void*, void*, void*, void*, int, unsigned char);   // 0x0000000140C21650
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E4CEF0(D2GameStrc* ptGame, UNIT* hUnit, D2DamageStrc* ptDamage);   // 0x0000000140E4CEF0
-void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, Object_140C1E5D0*, unsigned char);   // 0x0000000140C1E5D0
+void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, D2DamageStrc*, unsigned char);   // 0x0000000140C1E5D0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D3170(UNIT*, int);   // 0x00000001409D3170
 int sub_0000000140BEFE10(D2GameStrc* ptGame, UNIT* hUnit, int nSkillLevel, unsigned char* pbResult);   // 0x0000000140BEFE10
 D2DamageStrc* sub_0000000140C22720(UNIT*, UNIT*);   // 0x0000000140C22720
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E4D0D0(D2GameStrc*, UNIT*, int, D2DamageStrc*);   // 0x0000000140E4D0D0
 void Drain(D2GameStrc*, UNIT*, UNIT*, int, bool);   // 0x0000000140C1E780
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void sub_0000000140BE7B20(D2GameStrc*, UNIT*);   // 0x0000000140BE7B20
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140BFACE0
 int sub_0000000140BFACE0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel)
@@ -111,7 +119,7 @@ int sub_0000000140BFACE0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         sub_0000000140BF0E50(ptGame, nMissile, hUnit, nSkillId, nSkillLevel, GetUnitCastId(hUnit), 0, 0, 0, 0, bArg11);
         return 1;
     }
-    UNIT* hTarget = Validate(ptGame, hUnit);
+    UNIT* hTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
     if (!hTarget)
     {
         sub_0000000140BC5F60(ptGame, hUnit);
@@ -124,10 +132,10 @@ int sub_0000000140BFACE0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     D2DamageStrc tDamage = {};
     tDamage.tHead.wResultFlags = sub_0000000140C1EC00(ptGame, hUnit, hTarget, StatsGetCurrentStat(hUnit, 325, 0), bFlag, 0);
     tDamage.tHead.n00 |= 2;
-    sub_0000000140E4CD60((Object_140E4CD60_1*)ptGame, hUnit, (Object_140E4CD60*)&tDamage);
+    sub_0000000140E4CD60((D2GameStrc*)ptGame, hUnit, (D2DamageStrc*)&tDamage);
     sub_0000000140C21650(ptGame, hUnit, hTarget, &tDamage, 0, 128);
     sub_0000000140E4CEF0(ptGame, hUnit, &tDamage);
-    sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (Object_140C1E5D0*)&tDamage, 128);
+    sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (D2DamageStrc*)&tDamage, 128);
     if (sub_00000001409D3170(hUnit, 39))
     {
         unsigned char bResult = 0;

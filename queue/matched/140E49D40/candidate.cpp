@@ -10,10 +10,11 @@ struct StaticPath{char gap[0x10];int x,y;};
 struct UNIT{int type,classId,id,mode;MissileData* missileData;char gap18[0x20];union{DynamicPath* path;StaticPath* staticPath;};char gap40[0xa8];int ownerType,ownerId;char gapF0[0x34];unsigned flags;unsigned flagsEx,context;char gap130[0x84];unsigned char retailMarker1B4;};
 struct Record_1400C5F30{char gap0[0x30];short srvDmg;char gap32[0x14];short hitSub[4];char gap4e[0x22];int hitParam[3];char gap7c[0x54];unsigned hitFlags;unsigned short resultFlags;char gapd6[0xda];unsigned char trigger,triggerType;};
 Record_1400C5F30* sub_00000001403A81B0(unsigned char,int); // 0x00000001403A81B0
-UNIT* sub_0000000140C99C80(D2GameStrc*,int,int); // 0x0000000140C99C80
+UNIT* SUNIT_GetServerUnit(D2GameStrc*,int,int); // 0x0000000140C99C80
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140399200(D2GameStrc*,UNIT*);
 inline unsigned ClassId(UNIT*u){if(!u)return (unsigned)-1;return u->classId;}
-inline UNIT* SUNIT_GetOwner(D2GameStrc*g,UNIT*u){if(!u)return nullptr;if(!(u->flagsEx&0x400))return nullptr;return sub_0000000140C99C80(g,u->ownerType,u->ownerId);}
+inline UNIT* SUNIT_GetOwner(D2GameStrc*g,UNIT*u){if(!u)return nullptr;if(!(u->flagsEx&0x400))return nullptr;return SUNIT_GetServerUnit(g,u->ownerType,u->ownerId);}
 inline int MISSILE_GetSkill(UNIT*u){if(u&&u->type==3){auto data=u->missileData;if(!data)return 0;return data->skill;}return 0;}
 inline int MISSILE_GetLevel(UNIT*u){if(u&&u->type==3){auto data=u->missileData;if(!data)return 0;return data->level;}return 0;}
 inline int Remaining(UNIT*u){auto data=(u&&u->type==3)?u->missileData:nullptr;if(!data)return 0;return data->totalFrames-(int)ceilf(data->currentFrame/40.0f);}
@@ -28,13 +29,15 @@ inline int GetY(UNIT*u){switch(u->type){case 2:case 4:case 5:return u->staticPat
 
 struct MissileParams{unsigned flags;UNIT*owner;UNIT*origin;UNIT*target;int missileId,x,y,targetX,targetY,gfx,velocity,skillId,skillLevel,loops;char gap48[0x20];int castId;char gap6c[4];unsigned initMode,initArg;char gap78[0x20];};
 static_assert(sizeof(MissileParams)==0x98,"actualparameterextent");
-UNIT* sub_0000000140DDB8E0(D2GameStrc*,MissileParams*); // 0x0000000140DDB8E0
+UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*,MissileParams*); // 0x0000000140DDB8E0
 inline unsigned Context(UNIT*u){if(!u)return (unsigned)-1;return u->context;}
 
 
-struct Record_1401B7560{char gap[0x68];short srvMissileA;char gap6a[0x1a];int auraRange;char gap88[0x108];int calc[4];char gap1a0[0x14c];};
-Record_1401B7560* sub_000000014038E5C0(unsigned char,int); // 0x000000014038E5C0
+struct D2SkillsTxt{char gap[0x68];short awSrvMissile;char gap6a[0x1a];int dwAuraRangeCalc;char gap88[0x108];int calc[4];char gap1a0[0x14c];};
+D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char,int); // 0x000000014038E5C0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AE7590(unsigned char,UNIT*,int,int,int); // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 struct D2DataTablesStrc{char gap[0x1160];int missileCount;};
 struct D2DataTablesSlotStrc{D2DataTablesStrc* pDataTables;void* unused;};
 extern D2DataTablesSlotStrc g_aDataTables[4];
@@ -50,6 +53,7 @@ int sub_0000000140368A20(D2GameStrc*,UNIT*,int*,int*);
 
 int sub_0000000140E4EB80(D2GameStrc*,UNIT*,int,int); // 0x0000000140E4EB80
 int Around(D2GameStrc*,UNIT*,UNIT*,int,int,int,int,int,int); // 0x0000000140E479C0
+// iblis: differs the types here are placeholders, and the code is the same
 // Full SkillAss2550 caller/physicalflow establishes ordinary progressive calc(version throughGame) and CreateMissilesAroundTarget plus actual context ninth; opaque unchanged.
 // 0x0000000140E49D40
-int sub_0000000140E49D40(D2GameStrc*g,UNIT*u,int skill,int level){auto rec=sub_000000014038E5C0(g->version,skill);if(!rec)return 0;int missile=sub_0000000140E47DC0(u,skill);if(missile<0)return 0;int count=sub_0000000140E4EB80(g,u,skill,level);if(count<=0)return 0;int range=sub_0000000140AE7590(g->version,u,rec->auraRange,skill,level);return Around(g,u,u,missile,count,range,skill,level,Context(u));}
+int sub_0000000140E49D40(D2GameStrc*g,UNIT*u,int skill,int level){auto rec=SKILLS_GetSkillsTxtRecord(g->version,skill);if(!rec)return 0;int missile=sub_0000000140E47DC0(u,skill);if(missile<0)return 0;int count=sub_0000000140E4EB80(g,u,skill,level);if(count<=0)return 0;int range=sub_0000000140AE7590(g->version,u,rec->dwAuraRangeCalc,skill,level);return Around(g,u,u,missile,count,range,skill,level,Context(u));}

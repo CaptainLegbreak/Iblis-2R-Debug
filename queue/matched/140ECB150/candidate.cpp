@@ -4,7 +4,6 @@ struct D2GameStrc;
 struct D2SeedStrc;
 struct UNIT;
 struct Object_140ECB150;
-struct Object_140ECB150_1;
 struct Object_140ECB150_2;
 struct Object_140ECB150_3;
 struct Object_140ECB150_4;
@@ -19,10 +18,10 @@ struct Object_140ECB150
     char _unk0x30[0x8];
     unsigned char n38;                  // 0x38
 };
-struct Object_140ECB150_1
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140ECB150_2
 {
@@ -66,9 +65,10 @@ void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 void* sub_0000000140E8E9D0(void*, void*, void*, void*, int);   // 0x0000000140E8E9D0
 bool sub_0000000140ECE3C0(void*, void*, unsigned int);   // 0x0000000140ECE3C0
 int sub_0000000140ECF4B0(void*, void*, void*, void*);   // 0x0000000140ECF4B0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140ECB150
-void sub_0000000140ECB150(Object_140ECB150_1* pArg1, void* pArg2, Object_140ECB150* pArg3)
+void sub_0000000140ECB150(D2GameStrc* pArg1, void* pArg2, Object_140ECB150* pArg3)
 {
     int nLocal1 = pArg3->n24;
     void* pLocal2 = pArg3->p10;
@@ -77,10 +77,10 @@ void sub_0000000140ECB150(Object_140ECB150_1* pArg1, void* pArg2, Object_140ECB1
     Object_140ECB150_2* pLocal5 = (Object_140ECB150_2*)pArg3->p00;
     unsigned char nLocal6 = pArg3->n38;
     int nLocal7 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink2.cpp", 0x1B1A);
-    unsigned char nLocal8 = pArg1->n106;
+    unsigned char nLocal8 = pArg1->gameVersion;
     int nLocal9 = sub_0000000140A8D450(nLocal8, nLocal7, 0, 0);
-    int nLocal10 = sub_0000000140ADECE0(pArg1->n106, 301);
-    unsigned char nLocal11 = pArg1->n106;
+    int nLocal10 = sub_0000000140ADECE0(pArg1->gameVersion, 301);
+    unsigned char nLocal11 = pArg1->gameVersion;
     int nLocal12 = sub_0000000140ADEB60(nLocal11, nLocal10, nLocal9);
     if (pLocal5->n44 < (short)pLocal4->a90[(unsigned int)nLocal6] && sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < (short)pLocal4->a9C[(unsigned int)nLocal6])
     {

@@ -5,7 +5,7 @@ struct D2SeedStrc;
 struct Object_140468D10;
 struct Object_14053F2D0;
 struct Object_14053F2D0_1;
-struct Object_14053F750;
+struct D2SkillStrc;
 struct UNIT;
 struct Object_14053BCA0;
 struct Object_14053BCA0_1;
@@ -84,7 +84,8 @@ int sub_0000000140491100(void*, int);   // 0x0000000140491100
 void sub_000000014053C230(UNIT*, int, int);   // 0x000000014053C230
 int sub_000000014053C910(void*, int);   // 0x000000014053C910
 void sub_000000014053F2D0(Object_14053F2D0_1*, Object_14053F2D0*);   // 0x000000014053F2D0
-int sub_000000014053F750(void*, Object_14053F750*);   // 0x000000014053F750
+int sub_000000014053F750(void*, D2SkillStrc*);   // 0x000000014053F750
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140542F50(UNIT*, int);   // 0x0000000140542F50
 void* sub_0000000140546DB0(void*);   // 0x0000000140546DB0
 int sub_0000000140547540(void*, int);   // 0x0000000140547540
@@ -144,7 +145,7 @@ void sub_000000014053BCA0(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg
     pLocal3->nA8 = sub_0000000140547540(g_0000000149DC7448, 5);
     pLocal3->n00 = nArg3;
     pLocal3->n04 = nArg2;
-    sub_000000014053F750(pArg1, (Object_14053F750*)pLocal3);
+    sub_000000014053F750(pArg1, (D2SkillStrc*)pLocal3);
     switch (nArg3)
     {
     case 2:

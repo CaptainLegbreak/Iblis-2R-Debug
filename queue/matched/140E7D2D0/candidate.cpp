@@ -5,12 +5,11 @@ struct D2ItemsTxt;
 struct D2SeedStrc;
 struct UNIT;
 struct Object_140E7D2D0;
-struct Object_140E7D2D0_1;
 struct Object_140E7D2D0
 {
     unsigned char n00;                  // 0x00
 };
-struct Object_140E7D2D0_1
+struct D2ItemsTxt
 {
     char _unk0x00[0x121];
     unsigned char n121;                 // 0x121
@@ -40,7 +39,7 @@ int ITEMS_ApplyLegacyLowQuality(void* pArg1, void* pArg2)
 {
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
     Object_140E7D2D0* pLocal3 = (Object_140E7D2D0*)sub_000000014095E910(nLocal2);
-    Object_140E7D2D0_1* pLocal4 = (Object_140E7D2D0_1*)DataTables_GetItemsTxt(nLocal2, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemsMagic.cpp", 0x619));
+    D2ItemsTxt* pLocal4 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal2, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemsMagic.cpp", 0x619));
     if (!pLocal3)
     {
         return 0;
@@ -56,7 +55,7 @@ int ITEMS_ApplyLegacyLowQuality(void* pArg1, void* pArg2)
     int nLocal1 = 0;
     if (sub_0000000140A47440((UNIT*)pArg1))
     {
-        pLocal4 = (Object_140E7D2D0_1*)DataTables_GetItemsTxt(nLocal2, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemsMagic.cpp", 0x626));
+        pLocal4 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal2, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemsMagic.cpp", 0x626));
         if (pLocal4)
         {
             unsigned int nLocal8 = pLocal4->n121 / 3;

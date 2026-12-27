@@ -9,7 +9,6 @@ struct ROOM;
 struct UNIT;
 struct Object_140BAD810;
 struct Object_140BAD810_1;
-struct Object_140BAD810_2;
 struct Object_140BAD810_3;
 #pragma pack(push, 1)
 struct Object_140BAD810
@@ -26,10 +25,10 @@ struct Object_140BAD810_1
     unsigned char n06;                  // 0x06
     unsigned char n07;                  // 0x07
 };
-struct Object_140BAD810_2
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140BAD810_3
 {
@@ -78,7 +77,7 @@ extern "C" unsigned long long strlen(const char*);
 extern "C" char* strtok(char*, const char*);
 
 // 0x0000000140BAD810
-int sub_0000000140BAD810(Object_140BAD810_2* pArg1, void* pArg2, void* pArg3)
+int sub_0000000140BAD810(D2GameStrc* pArg1, void* pArg2, void* pArg3)
 {
     int nLocal2 = ((Object_140BAD810*)GetGlobalInitParams())->n1301 == 1;
     unsigned long long nLocal3 = strlen((const char*)pArg3);
@@ -193,9 +192,9 @@ int sub_0000000140BAD810(Object_140BAD810_2* pArg1, void* pArg2, void* pArg3)
         ++nLocal5;
         nLocal17 = sub_0000000143A6B4B0((char const*)nLocal5) - 1;
     }
-    if (nLocal9 >= 0 && nLocal9 < DataTablesGetMonsterCount(pArg1->n106))
+    if (nLocal9 >= 0 && nLocal9 < DataTablesGetMonsterCount(pArg1->gameVersion))
     {
-        Object_140BAD810_3* pLocal18 = (Object_140BAD810_3*)sub_00000001403A85A0(pArg1->n106, (short)(*(unsigned short*)((char*)&nLocal9 + 0)));
+        Object_140BAD810_3* pLocal18 = (Object_140BAD810_3*)sub_00000001403A85A0(pArg1->gameVersion, (short)(*(unsigned short*)((char*)&nLocal9 + 0)));
         if (!pLocal18)
         {
             return 0;

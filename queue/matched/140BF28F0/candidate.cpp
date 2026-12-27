@@ -2,7 +2,6 @@
 #include "D2Assert.h"
 
 struct D2GameStrc;
-struct Object_1409F65C0;
 struct UNIT;
 // iblis: std:c++17
 struct D2SkillsTxt
@@ -31,12 +30,15 @@ unsigned char UnitGetGameVersion(const UNIT*);   // 0x00000001409F3830
 int DataTablesGetNumSkills(unsigned char);   // 0x00000001404D4850
 void sub_00000001409D4EB0(UNIT*, int, int, int, void*, int);   // 0x00000001409D4EB0
 void sub_0000000140BF4550(void*);   // 0x0000000140BF4550
+// iblis: differs the types here are placeholders, and the code is the same
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* sub_00000001409D4A50(void*, int, int);   // 0x00000001409D4A50
 int GameGetNextCastId(void* ptGame);   // 0x0000000140B99640
+// iblis: differs the types here are placeholders, and the code is the same
 D2GameStrc* SUNIT_GetGameFromUnit(UNIT*);   // 0x0000000140C9CF50
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
-void sub_00000001409F65C0(Object_1409F65C0*, int);   // 0x00000001409F65C0
+void sub_00000001409F65C0(UNIT*, int);   // 0x00000001409F65C0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140BF28F0
 void sub_0000000140BF28F0(UNIT* hUnit, int nSkillId, int nLevel, int bRemove)
@@ -60,9 +62,9 @@ void sub_0000000140BF28F0(UNIT* hUnit, int nSkillId, int nLevel, int bRemove)
         {
             int nCastId = GameGetNextCastId(SUNIT_GetGameFromUnit(hUnit));
             int nOldCastId = GetUnitCastId(hUnit);
-            sub_00000001409F65C0((Object_1409F65C0*)hUnit, nCastId);
+            sub_00000001409F65C0((UNIT*)hUnit, nCastId);
             g_00000001499C4DF0[nFunction](SUNIT_GetGameFromUnit(hUnit), hUnit, nSkillId, ptSkill->n40);
-            sub_00000001409F65C0((Object_1409F65C0*)hUnit, nOldCastId);
+            sub_00000001409F65C0((UNIT*)hUnit, nOldCastId);
         }
     }
 }

@@ -9,19 +9,19 @@
 bool sub_0000000140334FE0(D2AssertSite*, const unsigned long long&, const unsigned long long&);   // 0x0000000140334FE0
 // iblis: differs the two values handed on are sizes here
 
-struct Element_140ABCA00
+struct D2SuperUniquesTxt
 {
     char aData[0x3C];
 };
 struct Vector_140ABCA00
 {
-    Element_140ABCA00* m_data;              // 0x00
+    D2SuperUniquesTxt* m_data;          // 0x00
     unsigned long long m_size;              // 0x08
-    Element_140ABCA00& operator[](unsigned long long n);
+    D2SuperUniquesTxt& operator[](unsigned long long n);
 };
 
 // 0x0000000140ABCA00
-Element_140ABCA00& Vector_140ABCA00::operator[](unsigned long long n)
+D2SuperUniquesTxt& Vector_140ABCA00::operator[](unsigned long long n)
 {
 #line 459 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\vector.h"
     D2_ASSERT_ARGS(n < m_size, "n < m_size", "n", sub_0000000140334FE0, n, m_size);

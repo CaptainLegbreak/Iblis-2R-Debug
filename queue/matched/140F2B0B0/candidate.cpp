@@ -5,19 +5,18 @@ struct D2GameStrc;
 struct D2QuestDataStrc;
 struct Object_140F2A310;
 struct Object_140F2B0B0;
-struct Object_140F2B0B0_1;
-struct Object_140F2B0B0_2;
+struct D2QuestArgStrc;
 struct Quest;
 struct ROOM;
 struct UNIT;
-struct Object_140F2B0B0_2
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
+    unsigned char gameVersion;          // 0x106
 };
-struct Object_140F2B0B0_1
+struct D2QuestArgStrc
 {
-    D2GameStrc* p00;                        // 0x00
+    D2GameStrc* ptGame;                 // 0x00
     char _unk0x08[0x8];
     UNIT* p10;                              // 0x10
     void* p18;                              // 0x18
@@ -43,7 +42,7 @@ struct Object_140F2B0B0
 struct Quest
 {
     char _unk0x00[0x8];
-    Object_140F2B0B0_2* p08;                // 0x08
+    D2GameStrc* p08;                    // 0x08
     char _unk0x10[0x1];
     unsigned char active;                   // 0x11
     char _unk0x12[0xE];
@@ -61,25 +60,32 @@ struct Quest
 
 extern void* g_0000000145D7EF80;   // 0x0000000145D7EF80
 int sub_00000001409A5180(void*, int, int);   // 0x00000001409A5180
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* sub_0000000140BC9360(void*, void*);   // 0x0000000140BC9360
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* SUNIT_IterateUnitsOfType(D2GameStrc*, int, void*, int(*)(D2GameStrc*,UNIT*,void*));   // 0x0000000140C9B880
+// iblis: differs the types here are placeholders, and the code is the same
 void QUESTS_CreateTimer(Quest*, void*, int);   // 0x0000000140D9F7B0
 void QUESTS_UnitIterate(D2QuestDataStrc*, int, UNIT*, int(*)(D2GameStrc*,UNIT*,void*), bool);   // 0x0000000140DA0340
-void* sub_0000000140DA1180(void*, unsigned char);   // 0x0000000140DA1180
+void* QUESTS_TriggerFX(void*, unsigned char);   // 0x0000000140DA1180
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140DA1400(void*, void*, int);   // 0x0000000140DA1400
 int sub_0000000140F29F50(void*, void*, void*);   // 0x0000000140F29F50
 int sub_0000000140F29FD0(void*, void*, void*);   // 0x0000000140F29FD0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140F2A310(D2GameStrc*, Object_140F2A310*);   // 0x0000000140F2A310
-int sub_0000000140F2A790(void*, void*, void*);   // 0x0000000140F2A790
+int ACT4Q2_UnitIterate_SetPrimaryGoalDoneForPartyMembers(void*, void*, void*);   // 0x0000000140F2A790
 int sub_0000000140F2A820(void*, void*, void*);   // 0x0000000140F2A820
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140F2ADB0(D2GameStrc*, UNIT*, void*);   // 0x0000000140F2ADB0
 void sub_0000000140F2AF50(void*, void*);   // 0x0000000140F2AF50
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned long long TIME_GetNanoseconds();   // 0x0000000143794D00
 
 // 0x0000000140F2B0B0
-void sub_0000000140F2B0B0(Quest* pArg1, Object_140F2B0B0_1* pArg2)
+void sub_0000000140F2B0B0(Quest* pArg1, D2QuestArgStrc* pArg2)
 {
     Quest* pLocal1 = pArg1;
     Object_140F2B0B0* pLocal2 = (Object_140F2B0B0*)(&pLocal1->n20);
@@ -105,8 +111,8 @@ void sub_0000000140F2B0B0(Quest* pArg1, Object_140F2B0B0_1* pArg2)
         }
         return;
     }
-    if (Byte(pLocal1->p08->n106) == Byte(1))
-        sub_0000000140DA1180(pLocal1->p08, 13);
+    if (Byte(pLocal1->p08->gameVersion) == Byte(1))
+        QUESTS_TriggerFX(pLocal1->p08, 13);
     pLocal2->n14 = 1;
     unsigned char nLocal4 = 0;
     ROOM* pLocal5 = UnitGetRoom(pArg2->p10);
@@ -127,17 +133,17 @@ void sub_0000000140F2B0B0(Quest* pArg1, Object_140F2B0B0_1* pArg2)
             pLocal1->p38 = pLocal6;
             QUESTS_CreateTimer(pLocal1, (void*)sub_0000000140F2A310, 1);
         }
-        if (pLocal1->active && !sub_00000001409A5180(sub_0000000140BC9360(pArg2->p00, pArg2->p18), 26, 0))
+        if (pLocal1->active && !sub_00000001409A5180(sub_0000000140BC9360(pArg2->ptGame, pArg2->p18), 26, 0))
             nLocal4 = 1;
     }
     if (pLocal1->active)
     {
         pLocal2->n20 = 0;
         QUESTS_UnitIterate((D2QuestDataStrc*)pLocal1, 13, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))sub_0000000140F2A820, true);
-        SUNIT_IterateUnitsOfType(pArg2->p00, 0, pArg2->p10, (int(*)(D2GameStrc*,UNIT*,void*))sub_0000000140F2ADB0);
-        SUNIT_IterateUnitsOfType(pArg2->p00, 0, pArg2->p10, (int(*)(D2GameStrc*,UNIT*,void*))sub_0000000140F2A790);
-        SUNIT_IterateUnitsOfType(pArg2->p00, 0, pArg2->p10, (int(*)(D2GameStrc*,UNIT*,void*))sub_0000000140F29F50);
-        SUNIT_IterateUnitsOfType(pArg2->p00, 0, pArg2->p10, (int(*)(D2GameStrc*,UNIT*,void*))sub_0000000140F29FD0);
+        SUNIT_IterateUnitsOfType(pArg2->ptGame, 0, pArg2->p10, (int(*)(D2GameStrc*,UNIT*,void*))sub_0000000140F2ADB0);
+        SUNIT_IterateUnitsOfType(pArg2->ptGame, 0, pArg2->p10, (int(*)(D2GameStrc*,UNIT*,void*))ACT4Q2_UnitIterate_SetPrimaryGoalDoneForPartyMembers);
+        SUNIT_IterateUnitsOfType(pArg2->ptGame, 0, pArg2->p10, (int(*)(D2GameStrc*,UNIT*,void*))sub_0000000140F29F50);
+        SUNIT_IterateUnitsOfType(pArg2->ptGame, 0, pArg2->p10, (int(*)(D2GameStrc*,UNIT*,void*))sub_0000000140F29FD0);
         if (nLocal4)
         {
             for (int nLocal7 = 0; nLocal7 < pLocal2->n20; ++nLocal7)

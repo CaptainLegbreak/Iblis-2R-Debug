@@ -1,6 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_140917570;
+struct D2StatStrc;
 struct Object_140917570_1;
 struct Object_140917570_2;
 struct UNIT;
@@ -20,19 +20,19 @@ struct Object_140917570_1
     char _unk0x15[0x13];
     int n28;                                // 0x28
 };
-struct Object_140917570
+struct D2StatStrc
 {
     char _unk0x00[0x4];
-    int n04;                                // 0x04
+    int nValue;                         // 0x04
 };
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 
 // 0x0000000140917570
-int sub_0000000140917570(Object_140917570_2* pArg1, Object_140917570* pArg2, Object_140917570_1* pArg3)
+int sub_0000000140917570(Object_140917570_2* pArg1, D2StatStrc* pArg2, Object_140917570_1* pArg3)
 {
-    int nLocal1 = pArg2->n04;
+    int nLocal1 = pArg2->nValue;
     if (pArg3 && pArg3->an04[1] & gdwBitMasks[1] && pArg1->n1C & 0x80000000)
     {
         Object_140917570_2* pLocal2 = pArg1;

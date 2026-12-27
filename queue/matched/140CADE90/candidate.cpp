@@ -9,7 +9,7 @@
 struct D2SeedStrc;
 struct Element_140CBB9F0;
 struct Element_140CBBA50;
-struct Object_1409176B0;
+struct D2StatListExStrc;
 struct Object_140A3EBC0;
 struct Object_140CADE50;
 struct UNIT;
@@ -60,7 +60,8 @@ struct Array_140CBB9F0
     void* _unk0x00[1];
 };
 void* sub_0000000140502C70(int*, int*, int*);   // 0x0000000140502C70
-void sub_0000000140911120(UNIT*, Object_1409176B0*, int);   // 0x0000000140911120
+void sub_0000000140911120(UNIT*, D2StatListExStrc*, int);   // 0x0000000140911120
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void* sub_0000000140912C50(void*, int);   // 0x0000000140912C50
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
@@ -153,7 +154,7 @@ void MONSTERUNIQUE_UMod30_AuraEnchanted(void* pArg1, int nArg2, int nArg3)
                 pLocal15 = sub_0000000140914660(0, 0, nLocal17, nLocal16);
                 if (pLocal15)
                 {
-                    sub_0000000140911120((UNIT*)pArg1, (Object_1409176B0*)pLocal15, 1);
+                    sub_0000000140911120((UNIT*)pArg1, (D2StatListExStrc*)pLocal15, 1);
                 }
             }
             if (pLocal15)

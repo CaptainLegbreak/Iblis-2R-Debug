@@ -1,6 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_140AD6FA0;
+struct D2DynamicPathStrc;
 struct Object_140AD6FA0_1;
 struct Object_140AD6FA0_2;
 struct Object_140AD6FA0_1
@@ -19,7 +19,7 @@ struct Object_140AD6FA0_2
     int n20;                                // 0x20
     int n24;                                // 0x24
 };
-struct Object_140AD6FA0
+struct D2DynamicPathStrc
 {
     char _unk0x00[0x10];
     Object_140AD6FA0_1 t10;                 // 0x10
@@ -36,7 +36,7 @@ struct Object_140AD6FA0
 };
 
 // 0x0000000140AD6FA0
-void sub_0000000140AD6FA0(void* pArg1, Object_140AD6FA0* pArg2, Object_140AD6FA0_2* pArg3)
+void sub_0000000140AD6FA0(void* pArg1, D2DynamicPathStrc* pArg2, Object_140AD6FA0_2* pArg3)
 {
     pArg2->t10 = pArg3->t04;
     pArg2->nA0 = pArg3->n10;

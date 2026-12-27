@@ -11,7 +11,6 @@ struct D2SkillStrc;
 struct ROOM;
 struct UNIT;
 struct Object_14072F360;
-struct Object_14072F360_1;
 struct Object_14072F360
 {
     char _unk0x00[0x18];
@@ -24,7 +23,7 @@ struct Object_14072F360
     int n30;                            // 0x30
     unsigned char n34;                  // 0x34
 };
-struct Object_14072F360_1
+struct UNIT
 {
     char _unk0x00[0xB9];
     unsigned char nB9;                  // 0xB9
@@ -41,6 +40,7 @@ UNIT* UnitGetEnemy(void*);   // 0x000000014039EF70
 int sub_0000000140704960(UNIT*, int*, int*);   // 0x0000000140704960
 void sub_0000000140707A60(UNIT*);   // 0x0000000140707A60
 int SKILLS_AdjustTargetPosition(void*, int, int, void*, void*);   // 0x00000001407305F0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140730AF0(UNIT*, int, int, int);   // 0x0000000140730AF0
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 void sub_00000001409D5F20(D2SkillStrc*, int);   // 0x00000001409D5F20
@@ -63,7 +63,7 @@ struct Group_14072F360_7
 };
 
 // 0x000000014072F360
-int sub_000000014072F360(Object_14072F360_1* pArg1, int nArg2, int nArg3)
+int sub_000000014072F360(UNIT* pArg1, int nArg2, int nArg3)
 {
     void* pLocal1 = UNITS_GetUsedSkill((UNIT*)pArg1);
     if (!pLocal1)

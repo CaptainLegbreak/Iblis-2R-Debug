@@ -1,13 +1,10 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct D2DynamicPathStrc;
-struct Object_1409E9E80;
 struct Object_1409E9F30;
-struct Object_140A65620;
 struct ROOM;
 struct UNIT;
 struct Object_140BC6AA0;
-struct Object_140BC6AA0_1;
 struct Object_140BC6AA0_2;
 struct Object_140BC6AA0_3;
 struct Object_140BC6AA0_4;
@@ -56,13 +53,13 @@ struct Object_140BC6AA0
 };
 #pragma pack(pop)
 #pragma pack(push, 1)
-struct Object_140BC6AA0_1
+struct D2DynamicPathStrc
 {
     void* p00;                          // 0x00
-    void* p08;                          // 0x08
+    void* t08;                          // 0x08
     int n10;                            // 0x10
     int n14;                            // 0x14
-    int n18;                            // 0x18
+    int t18;                            // 0x18
     char _unk0x1C[0x14];
     int n30;                            // 0x30
     int n34;                            // 0x34
@@ -114,13 +111,14 @@ struct Object_140BC6AA0_5
     unsigned char n00;                  // 0x00
 };
 
-void sub_00000001409E9E80(Object_1409E9E80*, int);   // 0x00000001409E9E80
+void sub_00000001409E9E80(D2DynamicPathStrc*, int);   // 0x00000001409E9E80
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E9F30(Object_1409E9F30*);   // 0x00000001409E9F30
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
-int sub_0000000140A65620(Object_140A65620*, void*, void*, unsigned int, int);   // 0x0000000140A65620
+int sub_0000000140A65620(D2DynamicPathStrc*, void*, void*, unsigned int, int);   // 0x0000000140A65620
 // iblis: differs the caller passes 4 bytes
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 void* DEBUG_GetUnitFromTypeAndGUID(int, int);   // 0x0000000140BC4CB0
@@ -135,7 +133,7 @@ void sub_0000000140BC6AA0(void* pArg1)
     if (pLocal3)
     {
         Object_140BC6AA0* pLocal4 = (Object_140BC6AA0*)sub_00000001409F41F0((UNIT*)pArg1);
-        Object_140BC6AA0_1* pLocal5 = (Object_140BC6AA0_1*)sub_00000001409F41F0((UNIT*)pLocal3);
+        D2DynamicPathStrc* pLocal5 = (D2DynamicPathStrc*)sub_00000001409F41F0((UNIT*)pLocal3);
         if (pLocal4 && pLocal5)
         {
             int nLocal6 = (unsigned short)(pLocal4->n00 >> 16);
@@ -146,15 +144,15 @@ void sub_0000000140BC6AA0(void* pArg1)
             {
                 return;
             }
-            sub_0000000140A65620((Object_140A65620*)pLocal5, pLocal3, pLocal9, nLocal6, nLocal7);
+            sub_0000000140A65620((D2DynamicPathStrc*)pLocal5, pLocal3, pLocal9, nLocal6, nLocal7);
             *(Object_140BC6AA0_2*)&pLocal5->p00 = *(Object_140BC6AA0_2*)&*(long long*)((char*)pLocal4 + 0);
-            *(Object_140BC6AA0_2*)&pLocal5->p08 = *(Object_140BC6AA0_2*)&pLocal4->p08;
+            *(Object_140BC6AA0_2*)&pLocal5->t08 = *(Object_140BC6AA0_2*)&pLocal4->p08;
             pLocal5->n30 = pLocal4->n30;
             pLocal5->n34 = pLocal4->n34;
             pLocal5->n4C = pLocal4->n4C;
             *(Object_140BC6AA0_3*)&pLocal5->n10 = *(Object_140BC6AA0_3*)&pLocal4->n10;
             *(Object_140BC6AA0_3*)&pLocal5->n14 = *(Object_140BC6AA0_3*)&pLocal4->n14;
-            *(Object_140BC6AA0_3*)&pLocal5->n18 = *(Object_140BC6AA0_3*)&pLocal4->n18;
+            *(Object_140BC6AA0_3*)&pLocal5->t18 = *(Object_140BC6AA0_3*)&pLocal4->n18;
             pLocal5->n78 = pLocal4->n78;
             pLocal5->n7C = pLocal4->n7C;
             pLocal5->n8C = pLocal4->n8C;
@@ -189,7 +187,7 @@ void sub_0000000140BC6AA0(void* pArg1)
             }
             pLocal5->n54 = pLocal4->n54;
             pLocal5->n58 = pLocal4->n58;
-            sub_00000001409E9E80((Object_1409E9E80*)pLocal5, sub_00000001409E9F30((Object_1409E9F30*)pLocal4));
+            sub_00000001409E9E80((D2DynamicPathStrc*)pLocal5, sub_00000001409E9F30((Object_1409E9F30*)pLocal4));
         }
     }
 }

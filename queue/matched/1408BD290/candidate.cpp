@@ -24,12 +24,11 @@ struct Object_14055CFC0;
 struct Object_14055CFC0_1;
 struct Object_14088DBF0;
 struct Object_1409F4B40;
-struct Object_140A6D450;
+struct D2InventoryStrc;
 struct Object_140A74310;
 struct UNIT;
 struct Unk_14010F420_UI;
 struct Object_1408BD290;
-struct Object_1408BD290_1;
 struct Object_1408BD290_2;
 struct Object_1408BD290_3;
 struct Object_1408BD290
@@ -37,7 +36,7 @@ struct Object_1408BD290
     char _unk0x00[0x630];
     unsigned char n630;                 // 0x630
 };
-struct Object_1408BD290_1
+struct D2ItemsTxt
 {
     char _unk0x00[0x80];
     int n80;                            // 0x80
@@ -71,7 +70,8 @@ void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 int sub_00000001409F8DC0(UNIT*, unsigned char, int);   // 0x00000001409F8DC0
 unsigned char sub_0000000140A43D20(UNIT*);   // 0x0000000140A43D20
 int INVENTORY_CanItemBePlaced(Object_140A74310*, UNIT*, int, int, int, UNIT**, int*, unsigned char);   // 0x0000000140A6B9B0
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 namespace UISystem { 
 Unk_14010F420_UI* GetPropertyStore();   // 0x000000014158F860
 }
@@ -87,11 +87,11 @@ bool sub_00000001408BD290(Object_1408BD290* pArg1, Object_1408BD290_2* pArg2)
     void* controlUnit = sub_000000014039CEC0(sub_0000000140367E00());
 #line 729 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp"
     D2_ASSERT_TEXT_MESSAGE_sub_00000001408C1AD0(controlUnit, "controlUnit", "Control unit was nullptr. This is bad as we expect it to exist.");
-    void* pLocal5 = INVENTORYGetHandItem((Object_140A6D450*)UNITS_GetInventory((Object_1409F4B40*)controlUnit, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 730));
+    void* pLocal5 = INVENTORYGetHandItem((D2InventoryStrc*)UNITS_GetInventory((Object_1409F4B40*)controlUnit, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 730));
     int nLocal6 = sub_00000001409F8DC0((UNIT*)activeUnit, pArg1->n630, !sub_000000014036B040());
     int nLocal7 = UnitGetClassEx((UNIT*)pLocal5, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 733);
     unsigned char nLocal8 = UnitGetGameVersion((UNIT const*)pLocal5);
-    Object_1408BD290_1* pLocal9 = (Object_1408BD290_1*)DataTables_GetItemsTxt(nLocal8, nLocal7);
+    D2ItemsTxt* pLocal9 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal8, nLocal7);
     if (pArg1->n630 == 3 && pLocal9 && pLocal9->n80 == 0x20786F62)
     {
     }

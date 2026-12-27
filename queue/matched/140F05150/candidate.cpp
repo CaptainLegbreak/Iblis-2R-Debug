@@ -2,18 +2,18 @@
 
 struct D2SkillsTxt;
 struct Object_140F05150;
-struct Object_140F05150_1;
+struct D2GameStrc;
 struct Object_140F05150_2;
-struct Object_140F05150_3;
+struct D2PetAiParamsStrc;
 struct Object_140F0CD00_1;
-struct Object_140F05150_3
+struct D2PetAiParamsStrc
 {
     char _unk0x00[0x38];
     int n38;                                // 0x38
     char _unk0x3C[0x8];
     int n44;                                // 0x44
     char _unk0x48[0x1C];
-    int n64;                                // 0x64
+    int nLifePercent;                   // 0x64
 };
 struct Object_140F05150_2
 {
@@ -25,10 +25,10 @@ struct Object_140F05150_2
     unsigned int n28;                       // 0x28
     unsigned int n2C;                       // 0x2C
 };
-struct Object_140F05150_1
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140F05150
 {
@@ -54,19 +54,20 @@ struct D2SkillsTxt
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-void sub_0000000140F04050(void*, void*, void*, void*, void*, void*);   // 0x0000000140F04050
+void AIPET_RateSkill(void*, void*, void*, void*, void*, void*);   // 0x0000000140F04050
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140F0AA30(int);   // 0x0000000140F0AA30
 void* sub_0000000140F0B4F0(void*, void*, void*, void*, void*, void*, void*);   // 0x0000000140F0B4F0
 unsigned char sub_0000000140F0CD00(Object_140F0CD00_1*, void*);   // 0x0000000140F0CD00
 
 // 0x0000000140F05150
-void sub_0000000140F05150(Object_140F05150_1* pArg1, void* pArg2, void* pArg3, Object_140F05150_3* pArg4, Object_140F05150_2* pArg5, Object_140F05150* pArg6)
+void sub_0000000140F05150(D2GameStrc* pArg1, void* pArg2, void* pArg3, D2PetAiParamsStrc* pArg4, Object_140F05150_2* pArg5, Object_140F05150* pArg6)
 {
-    D2SkillsTxt* pLocal1 = pArg6->n25 ? nullptr : (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->n106, pArg6->n14);
+    D2SkillsTxt* pLocal1 = pArg6->n25 ? nullptr : (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, pArg6->n14);
     if (pLocal1 && pLocal1->an24[3] & gdwBitMasks[0] && pArg5->p18)
     {
         pArg6->p00 = pArg5->p18;
-        sub_0000000140F04050(pArg1, pArg2, pArg3, pArg4, &pArg5->n28, pArg6);
+        AIPET_RateSkill(pArg1, pArg2, pArg3, pArg4, &pArg5->n28, pArg6);
         if (pArg6->n10 != sub_0000000140F0AA30(0x80000000))
             return;
     }
@@ -90,7 +91,7 @@ void sub_0000000140F05150(Object_140F05150_1* pArg1, void* pArg2, void* pArg3, O
         if (pArg5->p20)
         {
             pArg6->p00 = pArg5->p20;
-            sub_0000000140F04050(pArg1, pArg2, pArg3, pArg4, &pArg5->n28, pArg6);
+            AIPET_RateSkill(pArg1, pArg2, pArg3, pArg4, &pArg5->n28, pArg6);
         }
         break;
     case 4:
@@ -98,14 +99,14 @@ void sub_0000000140F05150(Object_140F05150_1* pArg1, void* pArg2, void* pArg3, O
         if (pArg5->p00)
         {
             pArg6->p00 = pArg5->p00;
-            sub_0000000140F04050(pArg1, pArg2, pArg3, pArg4, &pArg5->n28, pArg6);
+            AIPET_RateSkill(pArg1, pArg2, pArg3, pArg4, &pArg5->n28, pArg6);
         }
         break;
     case 5:
         if (pArg5->p08)
         {
             pArg6->p00 = pArg5->p08;
-            sub_0000000140F04050(pArg1, pArg2, pArg3, pArg4, &pArg5->n28, pArg6);
+            AIPET_RateSkill(pArg1, pArg2, pArg3, pArg4, &pArg5->n28, pArg6);
         }
         break;
     case 7:
@@ -117,12 +118,12 @@ void sub_0000000140F05150(Object_140F05150_1* pArg1, void* pArg2, void* pArg3, O
             break;
         break;
     case 13:
-        if ((pArg4->n64 < 50 || pArg5->n2C > 3) && pArg5->p10 && pArg5->n28 < 4)
+        if ((pArg4->nLifePercent < 50 || pArg5->n2C > 3) && pArg5->p10 && pArg5->n28 < 4)
         {
             Object_140F05150 tLocal4;
             tLocal4 = *pArg6;
             tLocal4.p00 = pArg5->p10;
-            sub_0000000140F04050(pArg1, pArg2, pArg3, pArg4, &pArg5->n28, &tLocal4);
+            AIPET_RateSkill(pArg1, pArg2, pArg3, pArg4, &pArg5->n28, &tLocal4);
             if (tLocal4.n10 > sub_0000000140F0AA30(0x80000000))
             {
                 tLocal4.n10 += sub_0000000140F0AA30(20);
@@ -133,13 +134,13 @@ void sub_0000000140F05150(Object_140F05150_1* pArg1, void* pArg2, void* pArg3, O
         if (pArg5->p00)
         {
             pArg6->p00 = pArg5->p00;
-            sub_0000000140F04050(pArg1, pArg2, pArg3, pArg4, &pArg5->n28, pArg6);
+            AIPET_RateSkill(pArg1, pArg2, pArg3, pArg4, &pArg5->n28, pArg6);
         }
         break;
     case 6:
     case 8:
     case 9:
     case 10:
-        sub_0000000140F04050(pArg1, pArg2, pArg3, pArg4, &pArg5->n28, pArg6);
+        AIPET_RateSkill(pArg1, pArg2, pArg3, pArg4, &pArg5->n28, pArg6);
     }
 }

@@ -11,7 +11,7 @@ struct D2SeedStrc;
 struct Object_140C9ED20;
 struct UNIT;
 struct Object_140EBC170;
-struct Object_140EBC170_1;
+struct D2AiCmdStrc;
 struct Object_140EBC170_2;
 struct Object_140EBC170_3;
 struct Object_140EBC170
@@ -25,12 +25,12 @@ struct Object_140EBC170
     char _unk0x30[0x8];
     unsigned char n38;                  // 0x38
 };
-struct Object_140EBC170_1
+struct D2AiCmdStrc
 {
     char _unk0x00[0x10];
-    int n10;                            // 0x10
-    int n14;                            // 0x14
-    int n18;                            // 0x18
+    int eCmd;                           // 0x10
+    int nX;                             // 0x14
+    int nY;                             // 0x18
 };
 struct Object_140EBC170_3
 {
@@ -64,12 +64,12 @@ void sub_0000000140EBC170(void* pArg1, void* pArg2, Object_140EBC170* pArg3)
     void* pLocal4 = UNITS_GetSeed((UNIT*)pArg2);
     Object_140EBC170_2* pLocal5 = (Object_140EBC170_2*)pArg3->p28;
     unsigned char nLocal6 = pArg3->n38;
-    Object_140EBC170_1* pLocal7 = (Object_140EBC170_1*)sub_0000000140CC5540((UNIT*)pArg2);
+    D2AiCmdStrc* pLocal7 = (D2AiCmdStrc*)sub_0000000140CC5540((UNIT*)pArg2);
     if (pLocal7)
     {
 #line 1071 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink2.cpp"
-        D2_ASSERT_TEXT(pLocal7->n10 == 1, "ptCmd->eCmd == CMD_ATTACK");
-        void* pLocal8 = SUNIT_GetServerUnit((Object_140C9ED20*)pArg1, pLocal7->n14, pLocal7->n18);
+        D2_ASSERT_TEXT(pLocal7->eCmd == 1, "ptCmd->eCmd == CMD_ATTACK");
+        void* pLocal8 = SUNIT_GetServerUnit((Object_140C9ED20*)pArg1, pLocal7->nX, pLocal7->nY);
         if (pLocal8)
         {
             sub_0000000140CC9740((D2GameStrc*)pArg1, (UNIT*)pArg2, 5, (UNIT*)pLocal3);

@@ -8,7 +8,7 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_140B5C030;
+struct D2DrlgLevelStrc;
 struct Object_140B5C030_1;
 struct Object_140B5C030_2;
 struct Object_140B5C030_3;
@@ -31,7 +31,7 @@ struct Object_140B5C030_1
     char _unk0x00[0x4];
     int an04[1];                            // 0x04
 };
-struct Object_140B5C030
+struct D2DrlgLevelStrc
 {
     char _unk0x00[0x8];
     int n08;                                // 0x08
@@ -39,20 +39,23 @@ struct Object_140B5C030
     void* p10;                              // 0x10
     Object_140B5C030_1* p18;                // 0x18
     char _unk0x20[0x1A8];
-    Object_140B5C030_2* p1C8;               // 0x1C8
+    Object_140B5C030_2* ptDrlg;         // 0x1C8
     char _unk0x1D0[0x28];
-    int n1F8;                               // 0x1F8
+    int nLevelId;                       // 0x1F8
 };
 
 void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409A7A00();   // 0x00000001409A7A00
 void sub_00000001409AC000();   // 0x00000001409AC000
 int sub_0000000140B5AEA0(void*);   // 0x0000000140B5AEA0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140B5BBD0(void*, int, int);   // 0x0000000140B5BBD0
 void* sub_0000000140B5BFC0(void*);   // 0x0000000140B5BFC0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140B5C030
-void sub_0000000140B5C030(Object_140B5C030* pArg1)
+void sub_0000000140B5C030(D2DrlgLevelStrc* pArg1)
 {
     if (!pArg1)
     {
@@ -71,10 +74,10 @@ void sub_0000000140B5C030(Object_140B5C030* pArg1)
         exit(-1);
     }
     Object_140B5C030_1* pLocal1 = pArg1->p18;
-    int nLocal2 = pLocal1->an04[(unsigned long long)(unsigned int)pArg1->p1C8->n850];
-    if (pArg1->n1F8 == pArg1->p1C8->n120)
+    int nLocal2 = pLocal1->an04[(unsigned long long)(unsigned int)pArg1->ptDrlg->n850];
+    if (pArg1->nLevelId == pArg1->ptDrlg->n120)
         nLocal2 *= 3;
-    if (pArg1->n1F8 == pArg1->p1C8->n894)
+    if (pArg1->nLevelId == pArg1->ptDrlg->n894)
         nLocal2 <<= 1;
     while (pArg1->n08 < nLocal2)
     {

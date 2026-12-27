@@ -2,32 +2,19 @@
 
 struct Object_1405D1570_1;
 struct UNIT;
-struct Object_1405CF0B0;
-struct Object_1405CF0B0_1;
-struct Object_1405CF0B0
+struct UNIT
 {
     char _unk0x00[0xC];
-    int n0C;                            // 0x0C
+    int dwMode;                         // 0x0C
     char _unk0x10[0x30];
-    void* p40;                          // 0x40
-    char _unk0x48[0xC];
-    int n54;                            // 0x54
-    char _unk0x58[0xC];
-    int n64;                            // 0x64
-    short n68;                          // 0x68
-};
-struct Object_1405CF0B0_1
-{
-    char _unk0x00[0xC];
-    int n0C;                            // 0x0C
-    char _unk0x10[0x30];
-    void* p40;                          // 0x40
-    int n48;                            // 0x48
+    void* hAnimSequence;                // 0x40
+    int dwSeqMode;                      // 0x48
     char _unk0x4C[0x8];
-    int n54;                            // 0x54
+    int dwSeqSpeed;                     // 0x54
     char _unk0x58[0xC];
-    int n64;                            // 0x64
-    short n68;                          // 0x68
+    int dwSeqFrameCount;                // 0x64
+    short wAnimSpeed;                   // 0x68
+    char _unk0x6A[0x6];
 };
 
 extern int g_0000000149969914;   // 0x0000000149969914
@@ -55,18 +42,18 @@ void* DEBUG_GetUnitFromTypeAndGUID(int, int);   // 0x0000000140BC4CB0
 // 0x00000001405CF0B0
 void sub_00000001405CF0B0()
 {
-    Object_1405CF0B0* pLocal1 = (Object_1405CF0B0*)UnitGetControl(sub_0000000140367E00());
+    UNIT* pLocal1 = (UNIT*)UnitGetControl(sub_0000000140367E00());
     if (pLocal1)
     {
-        int nLocal2 = pLocal1->n0C;
+        int nLocal2 = pLocal1->dwMode;
         bool nLocal3 = !nLocal2 || nLocal2 == 1 || nLocal2 == 2 || nLocal2 == 3 || nLocal2 == 5 || nLocal2 == 6;
         if (!nLocal3)
         {
             g_0000000149E808F4 = nLocal2;
-            if (pLocal1->p40)
+            if (pLocal1->hAnimSequence)
             {
                 int nLocal4 = DATATBLS_GetSeqFrameCount((UNIT const*)pLocal1) << 8;
-                int nLocal5 = pLocal1->n54;
+                int nLocal5 = pLocal1->dwSeqSpeed;
                 if (nLocal5 > 0)
                 {
                     g_000000014996991C = (nLocal4 - 1) / nLocal5 + 1;
@@ -74,9 +61,9 @@ void sub_00000001405CF0B0()
             }
             else
             {
-                int nLocal6 = pLocal1->n64;
+                int nLocal6 = pLocal1->dwSeqFrameCount;
                 int nLocal7 = sub_00000001409FDB20((UNIT*)pLocal1) << 8;
-                int nLocal8 = pLocal1->n68;
+                int nLocal8 = pLocal1->wAnimSpeed;
                 if (nLocal8 > 0)
                 {
                     g_000000014996991C = (nLocal6 - nLocal7 - 1) / nLocal8;
@@ -98,10 +85,10 @@ void sub_00000001405CF0B0()
         {
             pLocal11 = 0;
         }
-        Object_1405CF0B0_1* pLocal12 = (Object_1405CF0B0_1*)pLocal11;
+        UNIT* pLocal12 = (UNIT*)pLocal11;
         if (pLocal12)
         {
-            int nLocal13 = pLocal12->n0C;
+            int nLocal13 = pLocal12->dwMode;
             bool nLocal14 = !nLocal13 || nLocal13 == 1 || nLocal13 == 2 || nLocal13 == 3 || nLocal13 == 5 || nLocal13 == 6;
             if (!nLocal3 && nLocal14)
             {
@@ -113,9 +100,9 @@ void sub_00000001405CF0B0()
                 if (!nLocal14)
                 {
                     g_0000000149E808F8 = nLocal13;
-                    int nLocal15 = pLocal12->p40 ? pLocal12->n48 : pLocal12->n64;
+                    int nLocal15 = pLocal12->hAnimSequence ? pLocal12->dwSeqMode : pLocal12->dwSeqFrameCount;
                     int nLocal16 = sub_00000001409FDB20((UNIT*)pLocal12) << 8;
-                    int nLocal17 = pLocal12->p40 ? pLocal12->n54 : pLocal12->n68;
+                    int nLocal17 = pLocal12->hAnimSequence ? pLocal12->dwSeqSpeed : pLocal12->wAnimSpeed;
                     if (nLocal17 > 0)
                     {
                         g_0000000149969920 = (nLocal15 - nLocal16 - 1) / nLocal17 + 1;

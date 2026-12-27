@@ -9,14 +9,10 @@
 enum class E8 : unsigned char {};
 struct D2CoordStrc;
 struct D2GameStrc;
-struct Object_14090DF90;
-struct Object_140C0CA60_1;
-struct Object_140D8A3C0;
 struct ROOM;
 struct Room;
 struct UNIT;
 struct Object_140C08050;
-struct Object_140C08050_1;
 struct Object_140C08050
 {
     int n00;                            // 0x00
@@ -41,29 +37,33 @@ struct Object_140C08050
     int n60;                            // 0x60
     char _unk0x64[0x8C];
 };
-struct Object_140C08050_1
+struct D2GameStrc
 {
     char _unk0x00[0x104];
-    unsigned char n104;                 // 0x104
+    unsigned char bDifficultyLevel;     // 0x104
     char _unk0x105[0x1];
-    E8 n106;                            // 0x106
+    E8 gameVersion;                     // 0x106
     char _unk0x107[0x21];
-    unsigned short n128;                // 0x128
+    unsigned short wVersion;            // 0x128
 };
 
 int RoomGetLevelID(void*);   // 0x000000014090C630
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
-void* sub_000000014090DF90(Object_14090DF90*);   // 0x000000014090DF90
+void* sub_000000014090DF90(ROOM*);   // 0x000000014090DF90
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 UNIT* sub_0000000140C05420(D2GameStrc*, ROOM*, D2CoordStrc*, D2CoordStrc*, unsigned char);   // 0x0000000140C05420
 void* GAME_CreateItemEx(void*, void*, int);   // 0x0000000140C05F20
-int sub_0000000140C0CA60(Object_140C0CA60_1*, void*, int, int, int, int);   // 0x0000000140C0CA60
-int sub_0000000140D8A3C0(Object_140D8A3C0*, int, unsigned char, int);   // 0x0000000140D8A3C0
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140C0CA60(D2GameStrc*, void*, int, int, int, int);   // 0x0000000140C0CA60
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140D8A3C0(D2GameStrc*, int, unsigned char, int);   // 0x0000000140D8A3C0
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x0000000140C08050
-void* sub_0000000140C08050(Object_140C08050_1* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, void* pArg6)
+void* sub_0000000140C08050(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, void* pArg6)
 {
     int nLocal2 = RoomGetLevelID(pArg2);
 #line 2744 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp"
@@ -75,19 +75,19 @@ void* sub_0000000140C08050(Object_140C08050_1* pArg1, void* pArg2, void* pArg3, 
     }
     else
     {
-        nLocal3 = sub_0000000140D8A3C0((Object_140D8A3C0*)pArg1, nLocal2, pArg1->n104, pArg1->n106 != (E8)1);
+        nLocal3 = sub_0000000140D8A3C0((D2GameStrc*)pArg1, nLocal2, pArg1->bDifficultyLevel, pArg1->gameVersion != (E8)1);
         if (nLocal3 > 1)
         {
             --nLocal3;
         }
     }
-    void* pLocal4 = sub_000000014090DF90((Object_14090DF90*)pArg2);
+    void* pLocal4 = sub_000000014090DF90((ROOM*)pArg2);
     int nLocal5 = 0;
     if (pArg6 && UnitGetType((UNIT*)pArg6) == 1)
     {
         nLocal5 = 1;
     }
-    int nLocal6 = sub_0000000140C0CA60((Object_140C0CA60_1*)pArg1, pLocal4, nLocal3, nArg4, nArg5, nLocal5);
+    int nLocal6 = sub_0000000140C0CA60((D2GameStrc*)pArg1, pLocal4, nLocal3, nArg4, nArg5, nLocal5);
     Object_140C08050 tLocal1;
     memcpy(&tLocal1.n10, pArg3, 8);
     tLocal1.p08 = sub_0000000140C05420((D2GameStrc*)pArg1, (ROOM*)pArg2, (D2CoordStrc*)(&tLocal1.n10), (D2CoordStrc*)(&tLocal1), 1);
@@ -97,7 +97,7 @@ void* sub_0000000140C08050(Object_140C08050_1* pArg1, void* pArg2, void* pArg3, 
         tLocal1.p20 = pArg6;
         tLocal1.p28 = pLocal4;
         tLocal1.p30 = pArg1;
-        tLocal1.n5A = pArg1->n128;
+        tLocal1.n5A = pArg1->wVersion;
         tLocal1.n40 = nLocal6;
         tLocal1.n44 = 3;
         tLocal1.n48 = tLocal1.n00;

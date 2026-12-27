@@ -3,7 +3,6 @@
 struct D2DynamicPathStrc;
 struct D2SeedStrc;
 struct D2UnitStrc;
-struct Object_1409E8B60;
 struct Object_1409E9450;
 struct UNIT;
 
@@ -18,7 +17,8 @@ bool sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 // iblis: differs the caller takes one byte
 void sub_00000001406144B0(UNIT*);   // 0x00000001406144B0
 void* sub_000000014061BCA0(void*, int, int, int, int, int, int, int, int);   // 0x000000014061BCA0
-void sub_00000001409E8B60(Object_1409E8B60*, unsigned char);   // 0x00000001409E8B60
+void sub_00000001409E8B60(D2DynamicPathStrc*, unsigned char);   // 0x00000001409E8B60
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E9450(Object_1409E9450*, int);   // 0x00000001409E9450
 void sub_00000001409E9CF0(void*, int);   // 0x00000001409E9CF0
 void sub_00000001409E9FC0(UNIT*, int);   // 0x00000001409E9FC0
@@ -56,7 +56,7 @@ void MONSTER_HandleMonsterEvent(void* pArg1, short nArg2)
         unsigned char nLocal2 = (unsigned char)sub_0000000140491090(UNITS_GetSeed(sub_000000014039CEC0(sub_0000000140367E00())), 64);
         void* pLocal3 = sub_00000001409F41F0((UNIT*)pArg1);
         sub_00000001409E9CF0(pLocal3, 1);
-        sub_00000001409E8B60((Object_1409E8B60*)pLocal3, nLocal2);
+        sub_00000001409E8B60((D2DynamicPathStrc*)pLocal3, nLocal2);
         sub_00000001409E9CF0(pLocal3, 0);
         return;
     }

@@ -18,20 +18,16 @@ struct D2SkillStrc;
 struct D2SkillsTxt;
 struct Object_14049C1C0;
 struct Object_14051F280;
-struct Object_140709030;
 struct Object_1409D4600;
-struct Object_1409D5080;
 struct Object_1409D5AE0;
-struct Object_1409F65C0;
+struct UNIT;
 struct ROOM;
 struct Room;
-struct UNIT;
-struct Object_140709080;
 struct Object_140709080_1;
-struct Object_140709080
+struct D2SkillsTxt
 {
     char _unk0x00[0x24];
-    unsigned char a24[8];
+    unsigned char anFlags[8];
     unsigned char n2C;                  // 0x2C
     char _unk0x2D[0x111];
     short n13E;                         // 0x13E
@@ -46,7 +42,7 @@ struct Object_140709080
     short n17A;                         // 0x17A
     short n17C;                         // 0x17C
     char _unk0x17E[0xB3];
-    unsigned char n231;                 // 0x231
+    unsigned char nSelectProc;          // 0x231
     char _unk0x232[0x9E];
     unsigned char n2D0;                 // 0x2D0
 };
@@ -87,7 +83,8 @@ void sub_00000001407076B0(UNIT*, int);   // 0x00000001407076B0
 int sub_0000000140707E00(UNIT*);   // 0x0000000140707E00
 int sub_0000000140707F50(UNIT*, int);   // 0x0000000140707F50
 void sub_0000000140708CF0(UNIT*, int, int);   // 0x0000000140708CF0
-bool sub_0000000140709030(Object_140709030*);   // 0x0000000140709030
+bool sub_0000000140709030(D2SkillsTxt*);   // 0x0000000140709030
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetSkillMax(unsigned char, int);   // 0x000000014070C560
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 int StatsGetState_1409D1C80(void*, int);   // 0x00000001409D1C80
@@ -95,7 +92,8 @@ int sub_00000001409D4600(void*, Object_1409D4600*);   // 0x00000001409D4600
 void* sub_00000001409D4A50(void*, int, int);   // 0x00000001409D4A50
 void* sub_00000001409D4BD0(UNIT*, int);   // 0x00000001409D4BD0
 void sub_00000001409D4EB0(UNIT*, int, int, int, void*, int);   // 0x00000001409D4EB0
-int sub_00000001409D5080(Object_1409D5080*, int*, int*, int*, int*);   // 0x00000001409D5080
+int sub_00000001409D5080(D2SkillStrc*, int*, int*, int*, int*);   // 0x00000001409D5080
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
 void sub_00000001409D5F20(D2SkillStrc*, int);   // 0x00000001409D5F20
@@ -109,7 +107,8 @@ unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 int sub_00000001409F5900(void*);   // 0x00000001409F5900
 // iblis: differs the result is used here
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
-void sub_00000001409F6540(Object_1409F65C0*, void*, int);   // 0x00000001409F6540
+void sub_00000001409F6540(UNIT*, void*, int);   // 0x00000001409F6540
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_00000001409FE640(UNIT*);   // 0x00000001409FE640
 extern "C" void* memset(void*, int, unsigned long long);
@@ -118,7 +117,7 @@ extern "C" void* memset(void*, int, unsigned long long);
 int SKILLS_StartClientSkill(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_140709080* pLocal2 = (Object_140709080*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
+    D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
     if (!pLocal2)
     {
         return 0;
@@ -129,10 +128,10 @@ int SKILLS_StartClientSkill(void* pArg1, int nArg2, int nArg3, int nArg4, int nA
     }
     int nLocal4;
     int nLocal3;
-    if (pLocal2->n231 && sub_0000000140704960((UNIT*)pArg1, &nLocal3, &nLocal4))
+    if (pLocal2->nSelectProc && sub_0000000140704960((UNIT*)pArg1, &nLocal3, &nLocal4))
     {
         int nLocal5;
-        switch (pLocal2->n231)
+        switch (pLocal2->nSelectProc)
         {
         case 1:
         {
@@ -198,14 +197,14 @@ int SKILLS_StartClientSkill(void* pArg1, int nArg2, int nArg3, int nArg4, int nA
         {
             return 0;
         }
-        sub_00000001409F6540((Object_1409F65C0*)pArg1, pLocal6, sub_000000014036B240());
+        sub_00000001409F6540((UNIT*)pArg1, pLocal6, sub_000000014036B240());
     }
     if (nArg3 != -1)
     {
         int nLocal10;
         int nLocal9;
         int nLocal8;
-        if (sub_00000001409D5080((Object_1409D5080*)pLocal6, &nLocal8, &nLocal9, &nArg4, &nLocal10))
+        if (sub_00000001409D5080((D2SkillStrc*)pLocal6, &nLocal8, &nLocal9, &nArg4, &nLocal10))
         {
             if (!nLocal10)
             {
@@ -242,16 +241,16 @@ int SKILLS_StartClientSkill(void* pArg1, int nArg2, int nArg3, int nArg4, int nA
         D2_ASSERT_TEXT_MESSAGE(SkillsGetLevel((UNIT*)pArg1, (Object_1409D5AE0*)pLocal6, 1, 1) == nArg4, "SkillsGetLevel(hUnit, hSkill, TRUE, true) == nLevel", "Setting the skill level received from server seems to have failed");
     }
     void* pLocal14 = UnitGetEnemy(pArg1);
-    if (pLocal14 && !(pLocal2->a24[3] & ((int*)gdwBitMasks)[2]) && sub_000000014039FDF0((UNIT*)pArg1, (UNIT*)pLocal14, -1))
+    if (pLocal14 && !(pLocal2->anFlags[3] & ((int*)gdwBitMasks)[2]) && sub_000000014039FDF0((UNIT*)pArg1, (UNIT*)pLocal14, -1))
     {
         return 0;
     }
-    if (!(pLocal2->a24[1] & ((int*)gdwBitMasks)[0]))
+    if (!(pLocal2->anFlags[1] & ((int*)gdwBitMasks)[0]))
     {
         void* pLocal15 = UnitGetRoom((UNIT*)pArg1);
         if (DungeonTestRoomTown((Room*)pLocal15))
         {
-            sub_00000001409F6540((Object_1409F65C0*)pArg1, 0, -1);
+            sub_00000001409F6540((UNIT*)pArg1, 0, -1);
             Object_140709080_1 tLocal16;
             memset(&tLocal16, 0, 56);
             sub_000000014049C1C0(7, (UNIT*)pArg1, (Object_14049C1C0*)(&tLocal16), 0, 0);
@@ -286,7 +285,7 @@ int SKILLS_StartClientSkill(void* pArg1, int nArg2, int nArg3, int nArg4, int nA
     }
     else
     {
-        if (!StatsGetState_1409D1C80(pArg1, 12) || !(pLocal2->a24[1] & ((int*)gdwBitMasks)[3]))
+        if (!StatsGetState_1409D1C80(pArg1, 12) || !(pLocal2->anFlags[1] & ((int*)gdwBitMasks)[3]))
         {
             if (!UnitGetType((UNIT*)pArg1))
             {
@@ -311,7 +310,7 @@ int SKILLS_StartClientSkill(void* pArg1, int nArg2, int nArg3, int nArg4, int nA
         nLocal20 = ((int (*)(void*, int, int))((void*)((long long*)g_00000001499776A0)[(long long)pLocal2->n148]))(pArg1, nArg2, nArg4);
         if (!nLocal20)
         {
-            sub_00000001409F6540((Object_1409F65C0*)pArg1, 0, -1);
+            sub_00000001409F6540((UNIT*)pArg1, 0, -1);
             if (!UnitGetType((UNIT*)pArg1))
             {
                 sub_000000014049CD50(pArg1, 1);
@@ -325,7 +324,7 @@ int SKILLS_StartClientSkill(void* pArg1, int nArg2, int nArg3, int nArg4, int nA
             }
         }
     }
-    if (pArg1 == sub_000000014039CEC0(sub_0000000140367E00()) && nLocal20 && sub_0000000140709030((Object_140709030*)pLocal2) && !(pLocal2->a24[4] & ((int*)gdwBitMasks)[5]) && !nArg5)
+    if (pArg1 == sub_000000014039CEC0(sub_0000000140367E00()) && nLocal20 && sub_0000000140709030((D2SkillsTxt*)pLocal2) && !(pLocal2->anFlags[4] & ((int*)gdwBitMasks)[5]) && !nArg5)
     {
         sub_0000000140708CF0((UNIT*)pArg1, nArg2, nArg4);
     }
@@ -334,7 +333,7 @@ int SKILLS_StartClientSkill(void* pArg1, int nArg2, int nArg3, int nArg4, int nA
     {
         sub_00000001404B0730(pArg1, nLocal18, 0);
     }
-    if ((nLocal20 && nLocal21) || !(pLocal2->a24[1] & ((int*)gdwBitMasks)[4]))
+    if ((nLocal20 && nLocal21) || !(pLocal2->anFlags[1] & ((int*)gdwBitMasks)[4]))
     {
         short nLocal22 = (short)pLocal2->n152;
         if (nArg3 != -1 && pLocal2->n17A > 0)
@@ -343,7 +342,7 @@ int SKILLS_StartClientSkill(void* pArg1, int nArg2, int nArg3, int nArg4, int nA
         }
         if (nLocal22 > 0)
         {
-            if (pLocal2->a24[1] & ((int*)gdwBitMasks)[5])
+            if (pLocal2->anFlags[1] & ((int*)gdwBitMasks)[5])
             {
                 int nLocal23 = sub_00000001409FE640((UNIT*)pArg1);
                 int nLocal24 = (unsigned int)(sub_00000001404B0220(pArg1, nLocal23) - 3) < 0 ? 0 : sub_00000001404B0220(pArg1, nLocal23) - 3;
@@ -354,7 +353,7 @@ int SKILLS_StartClientSkill(void* pArg1, int nArg2, int nArg3, int nArg4, int nA
                 sub_0000000140601530(nLocal22, (UNIT*)pArg1, 0, 0, 0);
             }
         }
-        if (pLocal2->a24[1] & ((int*)gdwBitMasks)[6])
+        if (pLocal2->anFlags[1] & ((int*)gdwBitMasks)[6])
         {
             int nLocal25 = sub_00000001404B01C0(pArg1, sub_00000001409FE640((UNIT*)pArg1));
             if (nLocal25)
@@ -371,7 +370,7 @@ int SKILLS_StartClientSkill(void* pArg1, int nArg2, int nArg3, int nArg4, int nA
         }
         if (nLocal22 > 0 && !UnitGetType((UNIT*)pArg1) && UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp", 0x674) == pLocal2->n2C)
         {
-            if (pLocal2->a24[1] & ((int*)gdwBitMasks)[5])
+            if (pLocal2->anFlags[1] & ((int*)gdwBitMasks)[5])
             {
                 int nLocal28 = sub_00000001409FE640((UNIT*)pArg1);
                 int nLocal29 = (unsigned int)(sub_00000001404B0220(pArg1, nLocal28) - 3) < 0 ? 0 : sub_00000001404B0220(pArg1, nLocal28) - 3;

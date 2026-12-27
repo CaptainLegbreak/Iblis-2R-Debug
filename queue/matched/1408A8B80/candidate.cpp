@@ -8,7 +8,6 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2SkillsTxt;
-struct Object_1401B5340;
 struct UNIT;
 struct D2SkillsTxt
 {
@@ -21,11 +20,13 @@ struct D2SkillsTxt
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 void sub_00000001408AABC0(void*, int, int, int, int, int);   // 0x00000001408AABC0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001408AAD50(UNIT*, int, int, int, int);   // 0x00000001408AAD50
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001408A8B80
 int sub_00000001408A8B80(UNIT* pArg1, int nArg2, int nArg3)
@@ -45,7 +46,7 @@ int sub_00000001408A8B80(UNIT* pArg1, int nArg2, int nArg3)
     D2_ASSERT_TEXT(nLocal3 >= -1 && nLocal3 < DataTablesGetNumMissileStats(nLocal1), "nMissile >= -1 && nMissile < DataTablesGetNumMissileStats(ver)");
     if (nLocal3 >= 0 && nLocal3 < DataTablesGetNumMissileStats(nLocal1))
     {
-        int nLocal4 = sub_0000000140AE7590(nLocal1, (Object_1401B5340*)pArg1, pLocal2->an16C[0], nArg2, nArg3);
+        int nLocal4 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->an16C[0], nArg2, nArg3);
         sub_00000001408AABC0(pArg1, nLocal3, nLocal4, nArg2, nArg3, GetUnitCastId(pArg1));
     }
     return 1;

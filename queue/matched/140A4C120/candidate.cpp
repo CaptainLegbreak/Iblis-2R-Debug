@@ -12,10 +12,8 @@ struct Object_140A4C120_1;
 struct Object_140A4C120_2;
 struct Object_140A4C120_3;
 struct Object_140A4C120_4;
-struct Object_140A4C120_5;
 struct Object_140A4C120_6;
 struct Object_140A4C120_7;
-struct Object_140A4C120_8;
 struct Object_140A4C120
 {
     char _unk0x00[0x3A];
@@ -40,11 +38,6 @@ struct Object_140A4C120_3
 {
     Object_140A4C120_4 a00[64];
 };
-struct Object_140A4C120_5
-{
-    char _unk0x00[0x214];
-    short n214;                         // 0x214
-};
 struct Object_140A4C120_7
 {
     int n00;                            // 0x00
@@ -54,7 +47,7 @@ struct Object_140A4C120_6
 {
     Object_140A4C120_7 a00[64];
 };
-struct Object_140A4C120_8
+struct D2SkillsTxt
 {
     char _unk0x00[0x2C];
     char n2C;                           // 0x2C
@@ -230,7 +223,7 @@ int ITEMS_GetRequiredLevel(void* pArg1, void* pArg2)
     for (; nLocal46 < nLocal44; ++nLocal46)
     {
         int nLocal47 = (unsigned short)(tLocal45.a00[nLocal46].n00 & 0xFFFF);
-        Object_140A4C120_5* pLocal48 = (Object_140A4C120_5*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal47);
+        D2SkillsTxt* pLocal48 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal47);
         if (!pLocal48)
         {
             continue;
@@ -243,7 +236,7 @@ int ITEMS_GetRequiredLevel(void* pArg1, void* pArg2)
     for (; nLocal51 < nLocal49; ++nLocal51)
     {
         int nLocal52 = (unsigned short)(tLocal50.a00[nLocal51].n00 & 0xFFFF);
-        Object_140A4C120_8* pLocal53 = (Object_140A4C120_8*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal52);
+        D2SkillsTxt* pLocal53 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal52);
         if (!pLocal53)
         {
             continue;

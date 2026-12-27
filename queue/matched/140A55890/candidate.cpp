@@ -8,20 +8,18 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2ItemsTxt;
-struct Object_140A557E0;
 struct UNIT;
 struct Object_140A55890;
-struct Object_140A55890_1;
 struct Object_140A55890_2;
 struct Object_140A55890
 {
     char n00;                           // 0x00
 };
-struct Object_140A55890_1
+struct D2ItemsTxt
 {
     char _unk0x00[0x13A];
     unsigned char n13A;                 // 0x13A
-    unsigned char n13B;                 // 0x13B
+    unsigned char bQuestDifficulty;     // 0x13B
 };
 struct Object_140A55890_2
 {
@@ -57,14 +55,15 @@ void sub_0000000140A55100(void*, unsigned int, void*, void*, int);   // 0x000000
 void sub_0000000140A554C0(UNIT*, void*);   // 0x0000000140A554C0
 void sub_0000000140A555D0(void*, void*, int);   // 0x0000000140A555D0
 void sub_0000000140A556C0(UNIT*, void*, int);   // 0x0000000140A556C0
-void sub_0000000140A557E0(void*, void*, Object_140A557E0*);   // 0x0000000140A557E0
+void sub_0000000140A557E0(void*, void*, D2ItemsTxt*);   // 0x0000000140A557E0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140A55890
 void sub_0000000140A55890(void* pArg1, void* pArg2, int nArg3, void* pArg4)
 {
     int nLocal1 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x1F2C);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_140A55890_1* ptItemStats = (Object_140A55890_1*)DataTables_GetItemsTxt(nLocal2, nLocal1);
+    D2ItemsTxt* ptItemStats = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 7981 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     D2_ASSERT_TEXT(ptItemStats, "ptItemStats");
     ((Interface_140A55890*)pArg4)->vf0(pArg1);
@@ -112,7 +111,7 @@ void sub_0000000140A55890(void* pArg1, void* pArg2, int nArg3, void* pArg4)
             sub_0000000140A554C0((UNIT*)pArg1, pArg2);
         }
     }
-    if (ptItemStats->n13A && ptItemStats->n13B)
+    if (ptItemStats->n13A && ptItemStats->bQuestDifficulty)
     {
         Object_140A55890_2* ptStatsDesc = (Object_140A55890_2*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 356);
 #line 8032 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
@@ -123,5 +122,5 @@ void sub_0000000140A55890(void* pArg1, void* pArg2, int nArg3, void* pArg4)
         sub_0000000140A55100(pArg2, nLocal11, (void*)(unsigned long long)(unsigned int)ptStatsDesc->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8035u)", 0);
     }
     sub_0000000140A555D0(pArg1, pArg2, nArg3);
-    sub_0000000140A557E0(pArg1, pArg2, (Object_140A557E0*)ptItemStats);
+    sub_0000000140A557E0(pArg1, pArg2, (D2ItemsTxt*)ptItemStats);
 }

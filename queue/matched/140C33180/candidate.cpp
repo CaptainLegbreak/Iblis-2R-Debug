@@ -2,12 +2,12 @@
 
 enum class Byte : unsigned char {};
 struct Object_140C33180;
-struct Object_140C33180_1;
+struct D2GameStrc;
 struct UNIT;
-struct Object_140C33180_1
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140C33180
 {
@@ -36,7 +36,7 @@ int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 bool sub_0000000140AF3C80(unsigned char, int);   // 0x0000000140AF3C80
 
 // 0x0000000140C33180
-void sub_0000000140C33180(Object_140C33180_1* pArg1, UNIT* pArg2, Object_140C33180* pArg3)
+void sub_0000000140C33180(D2GameStrc* pArg1, UNIT* pArg2, Object_140C33180* pArg3)
 {
     if (!pArg2)
         return;
@@ -53,7 +53,7 @@ void sub_0000000140C33180(Object_140C33180_1* pArg1, UNIT* pArg2, Object_140C331
     pArg3->n24 = 0;
     pArg3->n00 &= -1793;
     int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 928);
-    unsigned char nLocal2 = pArg1->n106;
+    unsigned char nLocal2 = pArg1->gameVersion;
     switch (Byte(sub_0000000140AF3C80(nLocal2, nLocal1)))
     {
     case Byte(4):

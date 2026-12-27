@@ -8,7 +8,7 @@
 
 struct D2SkillStrc;
 struct Object_1409F4B40;
-struct Object_140A6D450;
+struct D2InventoryStrc;
 struct UNIT;
 struct Object_14039CB00;
 struct Object_14039CB00_1;
@@ -33,7 +33,8 @@ void* SKILLS_GetSkillsTxtRecordFromSkill(void*);   // 0x00000001409D5A20
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
 // 0x000000014039CB00
@@ -41,7 +42,7 @@ int sub_000000014039CB00(void* pArg1, void* pArg2)
 {
     Object_14039CB00* pLocal1 = (Object_14039CB00*)pArg1;
     pLocal1 || (_wassert(L"ptUnit", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0xAE6), 0);
-    if (INVENTORYGetHandItem((Object_140A6D450*)UNITS_GetInventory((Object_1409F4B40*)pArg1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0xAE8)))
+    if (INVENTORYGetHandItem((D2InventoryStrc*)UNITS_GetInventory((Object_1409F4B40*)pArg1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0xAE8)))
     {
         return 0;
     }

@@ -2,10 +2,8 @@
 
 struct D2DynamicPathStrc;
 struct D2SkillStrc;
-struct Object_1409D6330;
 struct Object_1409E8AC0;
 struct Object_1409E8EF0;
-struct Object_1409F65C0;
 struct UNIT;
 struct Object_140704010;
 struct Object_140704010_1;
@@ -33,7 +31,8 @@ void* sub_0000000140704B10(UNIT*, int);   // 0x0000000140704B10
 int SKILLS_StartClientSkill(void*, int, int, int, int);   // 0x0000000140709080
 void* sub_00000001409D4A50(void*, int, int);   // 0x00000001409D4A50
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
-int sub_00000001409D6330(Object_1409D6330*);   // 0x00000001409D6330
+int sub_00000001409D6330(D2SkillStrc*);   // 0x00000001409D6330
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char sub_00000001409E8AC0(Object_1409E8AC0*);   // 0x00000001409E8AC0
 void sub_00000001409E8B00(void*, unsigned char);   // 0x00000001409E8B00
 void sub_00000001409E8EF0(Object_1409E8EF0*, unsigned int, unsigned int);   // 0x00000001409E8EF0
@@ -42,7 +41,8 @@ int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
-void sub_00000001409F6540(Object_1409F65C0*, void*, int);   // 0x00000001409F6540
+void sub_00000001409F6540(UNIT*, void*, int);   // 0x00000001409F6540
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409F7A00(UNIT*, void*);   // 0x00000001409F7A00
 void sub_00000001409FBA30(UNIT*, int, int);   // 0x00000001409FBA30
 bool sub_00000001409FF520(void*);   // 0x00000001409FF520
@@ -60,16 +60,16 @@ int sub_0000000140704010(void* pArg1, Object_140704010* pArg2)
     if (sub_00000001409FF520(pArg1) && UnitGetType((UNIT*)pArg1) != 1)
     {
         void* pLocal8 = sub_00000001409D4A50(pArg1, 0, -1);
-        int nLocal9 = sub_00000001409D6330((Object_1409D6330*)pLocal8);
+        int nLocal9 = sub_00000001409D6330((D2SkillStrc*)pLocal8);
         pLocal6 = sub_0000000140704B10((UNIT*)pArg1, nLocal4);
         if (pLocal6)
         {
             nLocal4 = sub_00000001409D54B0(pLocal6, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp", 0x91E);
-            if (nLocal9 != sub_00000001409D6330((Object_1409D6330*)pLocal8))
+            if (nLocal9 != sub_00000001409D6330((D2SkillStrc*)pLocal8))
             {
                 nLocal3 = 1;
             }
-            sub_00000001409F6540((Object_1409F65C0*)pArg1, pLocal6, sub_000000014036B240());
+            sub_00000001409F6540((UNIT*)pArg1, pLocal6, sub_000000014036B240());
         }
     }
     void* pLocal10 = sub_00000001409F41F0((UNIT*)pArg1);
@@ -92,7 +92,7 @@ int sub_0000000140704010(void* pArg1, Object_140704010* pArg2)
         void* pLocal15 = sub_0000000140704B10((UNIT*)pArg1, nLocal5);
         if (pLocal14 && pLocal14 == pLocal6 && pLocal14 != pLocal15)
         {
-            sub_00000001409F6540((Object_1409F65C0*)pArg1, pLocal15, sub_000000014036B240());
+            sub_00000001409F6540((UNIT*)pArg1, pLocal15, sub_000000014036B240());
         }
     }
     return nLocal13;

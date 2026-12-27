@@ -7,13 +7,13 @@ struct Object_140CC5260_1;
 struct Object_140EBAAD0;
 struct Object_140EBAAD0_1;
 struct Object_140EBAAD0_2;
-struct Object_140EBAAD0_3;
+struct D2AiCmdStrc;
 struct ROOM;
 struct UNIT;
-struct Object_140EBAAD0_3
+struct D2AiCmdStrc
 {
     char _unk0x00[0x10];
-    int n10;                                // 0x10
+    int eCmd;                           // 0x10
 };
 struct Object_140EBAAD0_2
 {
@@ -54,16 +54,20 @@ struct Object_140CC5260_1
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 void DUNGEON_GetAdjacentRoomsListFromRoom(ROOM*, ROOM***, int*);   // 0x000000014090BA80
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014090E1C0(void*);   // 0x000000014090E1C0
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 void SUNIT_AttachSound(UNIT*, unsigned short, UNIT*);   // 0x0000000140C9A500
-void* sub_0000000140CC44A0(void*);   // 0x0000000140CC44A0
+void* AIGENERAL_GetMinionOwner(void*);   // 0x0000000140CC44A0
 void sub_0000000140CC5110(void*, void*, void*);   // 0x0000000140CC5110
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140CC5260(void*, void*, Object_140CC5260_1*);   // 0x0000000140CC5260
 void* sub_0000000140CC5540(UNIT*);   // 0x0000000140CC5540
 void sub_0000000140CC5640(void*, UNIT*);   // 0x0000000140CC5640
@@ -74,6 +78,7 @@ void sub_0000000140CC9740(D2GameStrc*, UNIT*, int, UNIT*);   // 0x0000000140CC97
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 void sub_0000000140CC9B00(UNIT*, int, int, unsigned char);   // 0x0000000140CC9B00
 int sub_0000000140E904D0(void*, int, int);   // 0x0000000140E904D0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140E90660(void*);   // 0x0000000140E90660
 
 // 0x0000000140EBAAD0
@@ -128,7 +133,7 @@ void sub_0000000140EBAAD0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EBAAD0_1* pA
     UNIT* pLocal14 = pArg3->p10;
     Object_140EBAAD0_2* pLocal15 = pArg3->p28;
     unsigned char nLocal16 = pArg3->n38;
-    Object_140EBAAD0_3* pLocal17 = (Object_140EBAAD0_3*)sub_0000000140CC5540(pArg2);
+    D2AiCmdStrc* pLocal17 = (D2AiCmdStrc*)sub_0000000140CC5540(pArg2);
     if (!pLocal17)
     {
         if (nLocal13 == 0 && sub_0000000140E90660(pArg2))
@@ -136,7 +141,7 @@ void sub_0000000140EBAAD0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EBAAD0_1* pA
             sub_0000000140CC8380(pArg1, pArg2, pLocal14, 0);
             return;
         }
-        if (nLocal12 < 15 && (void*)sub_0000000140CC44A0(pArg2) == (void*)pArg2 && sub_0000000140491090(pLocal1, 100) < pLocal15->an90[(unsigned long long)(unsigned int)nLocal16])
+        if (nLocal12 < 15 && (void*)AIGENERAL_GetMinionOwner(pArg2) == (void*)pArg2 && sub_0000000140491090(pLocal1, 100) < pLocal15->an90[(unsigned long long)(unsigned int)nLocal16])
         {
             Object_140CC5260_1 tLocal18;
             tLocal18.n10 = 1;
@@ -173,7 +178,7 @@ void sub_0000000140EBAAD0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EBAAD0_1* pA
         sub_0000000140CC8380(pArg1, pArg2, pLocal14, 7);
         return;
     }
-    if (pLocal17->n10 == 1)
+    if (pLocal17->eCmd == 1)
     {
         if (nLocal13 != 0)
         {

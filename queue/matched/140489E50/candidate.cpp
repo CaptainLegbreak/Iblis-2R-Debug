@@ -13,8 +13,8 @@ struct DynamicPath_1400EA5E0 {
     int nY;   // 0x0C
 };
 
-struct Unit_1400EA5E0 {
-    int nUnitType;                              // 0x00
+struct UNIT {
+    int eType;                          // 0x00
     unsigned char pad04[0x34];
     union {
         StaticPath_1400EA5E0* pStaticPath;      // 0x38
@@ -22,15 +22,17 @@ struct Unit_1400EA5E0 {
     };
 };
 
-int GetX_1400EA5E0(Unit_1400EA5E0* pUnit);   // 0x00000001409F6E70
+int UNITS_GetClientCoordX(UNIT* pUnit);   // 0x00000001409F6E70
+// iblis: differs the types here are placeholders, and the code is the same
 
-int GetY_1400EA5E0(Unit_1400EA5E0* pUnit);   // 0x00000001409F6F10
+int UNITS_GetClientCoordY(UNIT* pUnit);   // 0x00000001409F6F10
+// iblis: differs the types here are placeholders, and the code is the same
 
 // Returns the squared distance between two units' positions.
 // 0x0000000140489E50
-int sub_0000000140489E50(Unit_1400EA5E0* pUnit1, Unit_1400EA5E0* pUnit2)
+int sub_0000000140489E50(UNIT* pUnit1, UNIT* pUnit2)
 {
-    int nDx = GetX_1400EA5E0(pUnit1) - GetX_1400EA5E0(pUnit2);
-    int nDy = GetY_1400EA5E0(pUnit1) - GetY_1400EA5E0(pUnit2);
+    int nDx = UNITS_GetClientCoordX(pUnit1) - UNITS_GetClientCoordX(pUnit2);
+    int nDy = UNITS_GetClientCoordY(pUnit1) - UNITS_GetClientCoordY(pUnit2);
     return nDx * nDx + nDy * nDy;
 }

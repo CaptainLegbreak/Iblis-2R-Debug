@@ -3,7 +3,6 @@
 #include <cstring>
 
 struct D2InventoryStrc;
-struct Object_1409F3E90;
 struct UNIT;
 // iblis: std:c++17
 #include <string.h>
@@ -23,7 +22,7 @@ struct D2GameStrc
     char _unk0x000[0x106];
     GameVersion gameVersion;                // 0x106
     char _unk0x107[0x21];
-    unsigned short n128;                    // 0x128
+    unsigned short wVersion;            // 0x128
     char _unk0x12A[0x3516];
     unsigned int anUniques[32];             // 0x3640
 };
@@ -106,7 +105,7 @@ struct D2PropertyStrc
 struct D2UniqueItemsTxt
 {
     char _unk0x00[0x30];
-    int n30;                                // 0x30
+    int nCarryOne;                      // 0x30
 };
 struct D2ItemsTxt
 {
@@ -271,7 +270,8 @@ unsigned int UnitGetMode(const UNIT*);   // 0x00000001409F3EF0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 int StatsGetCurrentStat(UNIT*, int, unsigned short = 0);   // 0x0000000140912380
-void sub_00000001409F3E90(Object_1409F3E90*, int);   // 0x00000001409F3E90
+void sub_00000001409F3E90(UNIT*, int);   // 0x00000001409F3E90
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140A3F8B0(UNIT*, int);   // 0x0000000140A3F8B0
 int sub_0000000140A3F7E0(UNIT*);   // 0x0000000140A3F7E0
 int sub_0000000140A40920(UNIT*);   // 0x0000000140A40920
@@ -392,7 +392,7 @@ UNIT* PLRTRADE_CreateCubeOutputs(D2GameStrc* pGame, UNIT* hPlayer, D2RecipeStrc*
                     {
                         nClass = PLRTRADE_RollRandomItemClassOfSameType(pGame, nLevel, ptOutput->nItem);
                     }
-                    sub_00000001409F3E90((Object_1409F3E90 *)hNewItems[ii], nClass);
+                    sub_00000001409F3E90((UNIT *)hNewItems[ii], nClass);
                     D2GAME_InitItemStats(pGame, &hNewItems[ii], 0, 0);
 #line 826 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"
                     if (ITEMSDataTestFlagsDebug(hNewItems[ii], 0x400000, __LINE__, __FILE__))
@@ -486,7 +486,7 @@ UNIT* PLRTRADE_CreateCubeOutputs(D2GameStrc* pGame, UNIT* hPlayer, D2RecipeStrc*
                 memset(&tDrop, 0, sizeof(tDrop));
                 tDrop.hUnit = hPlayer;
                 tDrop.pGame = pGame;
-                tDrop.wItemFormat = pGame->n128;
+                tDrop.wItemFormat = pGame->wVersion;
                 tDrop.nId = nId;
                 tDrop.nSpawnType = 4;
                 tDrop.nX = 0;
@@ -514,7 +514,7 @@ UNIT* PLRTRADE_CreateCubeOutputs(D2GameStrc* pGame, UNIT* hPlayer, D2RecipeStrc*
                 {
                     nUnique = nIndex;
                     D2UniqueItemsTxt* ptUnique = sub_000000014040F100(pGame->gameVersion, nIndex);
-                    if (ptUnique && ptUnique->n30 > 0)
+                    if (ptUnique && ptUnique->nCarryOne > 0)
                     {
 #line 971 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"
                         for (UNIT* hItem = INVENTORY_GetFirstItem(UNITS_GetInventory(hPlayer, __FILE__, __LINE__)); hItem; hItem = ItemGetNextItem(hItem))

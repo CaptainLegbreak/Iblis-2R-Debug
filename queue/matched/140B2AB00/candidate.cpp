@@ -10,9 +10,7 @@
 struct D2DataTablesStrc;
 struct D2StatListStrc;
 struct D2UnitStrc;
-struct Object_140914A40;
 struct Object_140915220;
-struct Object_140915380;
 struct Object_140B2AB00;
 struct UNIT;
 struct Object_140B2AB00
@@ -34,12 +32,15 @@ void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
 void sub_00000001409147C0(unsigned char, void*);   // 0x00000001409147C0
-void sub_0000000140914A40(Object_140914A40*, int);   // 0x0000000140914A40
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
+// iblis: differs the types here are placeholders, and the code is the same
 void StatListAddStat(unsigned char, Object_140915220*, int, int, unsigned short);   // 0x0000000140915220
-void sub_0000000140915380(unsigned char, Object_140915380*);   // 0x0000000140915380
+void sub_0000000140915380(unsigned char, D2StatListStrc*);   // 0x0000000140915380
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409160B0(UNIT*, void*);   // 0x00000001409160B0
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
-D2DataTablesStrc const* DATATBLS_GetDataTables(unsigned char);   // 0x0000000140924590
+D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x0000000140924590
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
@@ -69,7 +70,7 @@ int sub_0000000140B2AB00(UNIT* hUnit, UNIT* pArg2, int nArg3)
     if (!pLocal3)
         return 0;
     int nLocal4 = pLocal3->n30;
-    D2DataTablesStrc* pLocal5 = (D2DataTablesStrc*)DATATBLS_GetDataTables(UnitGetGameVersion((UNIT const*)hUnit));
+    D2DataTablesStrc* pLocal5 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)hUnit));
 #line 199 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemsMagic.cpp"
     D2_ASSERT_TEXT(nLocal4 >= 0 && (unsigned long long)(long long)nLocal4 < (unsigned long long)sub_00000001408B8670(&pLocal5->n1388), "nSet >= 0 && size_t(nSet) < dataTable->setsTbl.size()");
     if (nLocal4 < 0 || (unsigned long long)(long long)nLocal4 >= (unsigned long long)sub_00000001408B8670(&pLocal5->n1388))
@@ -104,10 +105,10 @@ int sub_0000000140B2AB00(UNIT* hUnit, UNIT* pArg2, int nArg3)
         int nLocal11 = UnitGetType(pArg2);
         pLocal7 = (D2StatListStrc*)sub_0000000140914660(0, 0, nLocal11, nLocal10);
         sub_0000000140911120(hUnit, pLocal7, 1);
-        sub_0000000140914A40((Object_140914A40*)pLocal7, nUnitState);
+        sub_0000000140914A40((D2StatListStrc*)pLocal7, nUnitState);
     }
     else if (nArg3 == 0)
-        sub_0000000140915380(nLocal6, (Object_140915380*)pLocal7);
+        sub_0000000140915380(nLocal6, (D2StatListStrc*)pLocal7);
     switch (nArg3)
     {
     case 0:

@@ -6,11 +6,6 @@ struct D2MonsterRegionListStrc;
 struct D2MonsterRegionStrc;
 struct D2SeedStrc;
 struct Game;
-struct Object_14090D750;
-struct Object_14090DF90;
-struct Object_140BCA880;
-struct Object_140BCA880_2;
-struct Object_140D8D420_1;
 struct ROOM;
 struct UNIT;
 struct Unit;
@@ -48,7 +43,8 @@ int sub_0000000140A8ED40(unsigned char);   // 0x0000000140A8ED40
 int sub_0000000140ADD550(unsigned char, ROOM*, int);   // 0x0000000140ADD550
 int sub_0000000140ADEB60(unsigned char, int, int);   // 0x0000000140ADEB60
 int sub_0000000140ADECE0(unsigned char, short);   // 0x0000000140ADECE0
-int sub_0000000140BCA880(Object_140BCA880*, Object_140BCA880_2*, Object_14090DF90*, void**, unsigned char, int);   // 0x0000000140BCA880
+int sub_0000000140BCA880(D2GameStrc*, D2MonsterRegionStrc*, ROOM*, void**, unsigned char, int);   // 0x0000000140BCA880
+// iblis: differs the types here are placeholders, and the code is the same
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 void* sub_0000000140CA3EF0(void*, void*, int, int, int, int, int, unsigned short);   // 0x0000000140CA3EF0
 // iblis: differs the result is used here
@@ -56,7 +52,8 @@ UNIT* GAME_GenerateUniqueMonster(D2GameStrc*, ROOM*, int, int, int, unsigned sho
 UNIT* MONSTERUNIQUE_SpawnRandomUnique(D2GameStrc*, ROOM*, D2CoordStrc*, int, int, unsigned short, unsigned short, int, unsigned short);   // 0x0000000140CA8C80
 void sub_0000000140CA9C10(void*, void*, int);   // 0x0000000140CA9C10
 D2MonsterRegionStrc* sub_0000000140D89DA0(D2MonsterRegionListStrc*, int);   // 0x0000000140D89DA0
-void* sub_0000000140D8D420(Object_140D8D420_1*, Object_14090D750*, int, int, int, unsigned short);   // 0x0000000140D8D420
+void* sub_0000000140D8D420(D2GameStrc*, ROOM*, int, int, int, unsigned short);   // 0x0000000140D8D420
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140D8D6A0(void*, UNIT*, void*, int, unsigned short);   // 0x0000000140D8D6A0
 int sub_0000000140D8D830(unsigned char, int, int);   // 0x0000000140D8D830
 void* sub_0000000140D8DA50(Game*, UNIT*, int, int, int, int, unsigned short);   // 0x0000000140D8DA50
@@ -178,7 +175,7 @@ void* sub_0000000140D8B680(Object_140D8B680* pArg1, void* pArg2, int nArg3, int 
     {
         void* pLocal9 = sub_0000000140D89DA0((D2MonsterRegionListStrc*)(&pArg1->n1D8), sub_000000014090C740(pArg2));
             void* pLocal10;
-        nArg3 = sub_0000000140BCA880((Object_140BCA880*)pArg1, (Object_140BCA880_2*)pLocal9, (Object_14090DF90*)pArg2, &pLocal10, 0, 1);
+        nArg3 = sub_0000000140BCA880((D2GameStrc*)pArg1, (D2MonsterRegionStrc*)pLocal9, (ROOM*)pArg2, &pLocal10, 0, 1);
         if (!pLocal10)
         {
             return 0;
@@ -190,7 +187,7 @@ void* sub_0000000140D8B680(Object_140D8B680* pArg1, void* pArg2, int nArg3, int 
     {
         void* pLocal11 = sub_0000000140D89DA0((D2MonsterRegionListStrc*)(&pArg1->n1D8), sub_000000014090C740(pArg2));
             void* pLocal12;
-        nArg3 = sub_0000000140BCA880((Object_140BCA880*)pArg1, (Object_140BCA880_2*)pLocal11, (Object_14090DF90*)pArg2, &pLocal12, 0, 1);
+        nArg3 = sub_0000000140BCA880((D2GameStrc*)pArg1, (D2MonsterRegionStrc*)pLocal11, (ROOM*)pArg2, &pLocal12, 0, 1);
         if (!pLocal12)
         {
             return 0;
@@ -330,7 +327,7 @@ void* sub_0000000140D8B680(Object_140D8B680* pArg1, void* pArg2, int nArg3, int 
         int nLocal21 = sub_0000000140ADECE0(pArg1->n106, (short)nLocal20);
         unsigned char nLocal22 = pArg1->n106;
         int nLocal23 = sub_0000000140ADD550(nLocal22, (ROOM*)pArg2, nLocal21);
-        sub_0000000140D8D420((Object_140D8D420_1*)pArg1, (Object_14090D750*)pArg2, nLocal23, nArg4, nArg5, nArg7);
+        sub_0000000140D8D420((D2GameStrc*)pArg1, (ROOM*)pArg2, nLocal23, nArg4, nArg5, nArg7);
     }
     }
     return pLocal2;

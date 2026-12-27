@@ -16,7 +16,7 @@ struct Object_140A70680;
 struct Object_140BED6A0;
 struct Object_140BED6C0;
 struct Object_140BED730;
-struct Object_140BED980;
+struct D2ItemPlaceStrc;
 struct Object_140BEDD80;
 struct Object_140BEDD80_1;
 struct Object_140BEE3A0;
@@ -137,7 +137,7 @@ struct Object_140BE7000_19
 
 extern unsigned char g_0000000145D14EA3;   // 0x0000000145D14EA3
 void* sub_0000000140600F40(Object_140600F40*, void*);   // 0x0000000140600F40
-void* sub_00000001407279C0(void*, unsigned char);   // 0x00000001407279C0
+void* Optional_1404B6510(void*, unsigned char);   // 0x00000001407279C0
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void STATLIST_SetUnitStat(void*, int, int, unsigned short);   // 0x0000000140912620
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
@@ -158,7 +158,8 @@ void* sub_0000000140BED730(Object_140BED730*, unsigned long long, void*);   // 0
 void sub_0000000140BED7A0(void*, void*, void*);   // 0x0000000140BED7A0
 void sub_0000000140BED810(void*, void*, void*);   // 0x0000000140BED810
 void* sub_0000000140BED8B0(int*, int*, int*);   // 0x0000000140BED8B0
-void* sub_0000000140BED980(Object_140BED980*, Object_140BED980*, void*);   // 0x0000000140BED980
+void* sub_0000000140BED980(D2ItemPlaceStrc*, D2ItemPlaceStrc*, void*);   // 0x0000000140BED980
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BEDA80(void*, void*, void*);   // 0x0000000140BEDA80
 void sub_0000000140BEDB80(void*, void*, void*);   // 0x0000000140BEDB80
 void sub_0000000140BEDC80(void*, void*, void*);   // 0x0000000140BEDC80
@@ -233,7 +234,7 @@ void* sub_0000000140BE7000(void* pArg1, void* pArg2, void* pArg3, void* pArg4)
     void* pLocal24 = sub_0000000140BED5F0(&tLocal1.n40);
     A16_tLocal25 tLocal25;
     tLocal25.v = tLocal22;
-    sub_0000000140BED980((Object_140BED980*)pLocal24, (Object_140BED980*)pLocal23, &tLocal25.v);
+    sub_0000000140BED980((D2ItemPlaceStrc*)pLocal24, (D2ItemPlaceStrc*)pLocal23, &tLocal25.v);
     int nLocal26 = -1;
     void* pLocal27 = sub_0000000140BED680((D2Record140A1D890Strc*)(&tLocal1));
     void* pLocal28 = sub_0000000140BED5E0(&tLocal1);
@@ -243,7 +244,7 @@ void* sub_0000000140BE7000(void* pArg1, void* pArg2, void* pArg3, void* pArg4)
     void* pLocal32 = 0;
     if (!ITEMMODE_MoveItems((UNIT*)pArg4, 0, (D2ItemSpotStrc*)(&tLocal1.n40), 0, (int*)(&tLocal1), 0, (unsigned long long)pLocal31, 0))
     {
-        sub_00000001407279C0(pArg1, g_0000000145D14EA3);
+        Optional_1404B6510(pArg1, g_0000000145D14EA3);
         return pArg1;
     }
     int nLocal33 = StatsGetCurrentStat((UNIT*)pArg4, 13, 0);

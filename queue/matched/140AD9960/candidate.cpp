@@ -3,7 +3,7 @@
 struct Object_140AD6C90;
 struct Object_140AD6D10;
 struct Object_140AD6DB0;
-struct Object_140AD6FA0;
+struct D2DynamicPathStrc;
 struct Object_140AD6FA0_2;
 struct Object_140AD9960;
 struct Object_140AD9960_1;
@@ -16,7 +16,6 @@ struct Object_140AD9960_7;
 struct Object_140AD9960_8;
 struct Object_140AD9960_9;
 struct Object_140AD9960_10;
-struct Object_140AD9960_11;
 struct Object_140AD9960_12;
 struct Object_140AD9960_13;
 struct Object_140AD9960_14;
@@ -86,7 +85,7 @@ struct Object_140AD9960_7
 };
 struct Object_140AD9960_8
 {
-    Object_140AD9960_11* p00;           // 0x00
+    D2DynamicPathStrc* p00;             // 0x00
 };
 struct Object_140AD9960_9
 {
@@ -96,7 +95,7 @@ struct Object_140AD9960_10
 {
     int n00;                            // 0x00
 };
-struct Object_140AD9960_11
+struct D2DynamicPathStrc
 {
     D2FixedCoord p00;                        // 0x00
     char _unk0x08[0x28];
@@ -152,8 +151,10 @@ void sub_0000000140AD6D10(Object_140AD6D10*, D2Coord, D2Coord);   // 0x000000014
 // iblis: differs the records it takes are written out in this unit
 void sub_0000000140AD6DB0(Object_140AD6DB0*, void*, int, D2Coord);   // 0x0000000140AD6DB0
 // iblis: differs the records it takes are written out in this unit
-void sub_0000000140AD6FA0(void*, Object_140AD6FA0*, Object_140AD6FA0_2*);   // 0x0000000140AD6FA0
+void sub_0000000140AD6FA0(void*, D2DynamicPathStrc*, Object_140AD6FA0_2*);   // 0x0000000140AD6FA0
+// iblis: differs the types here are placeholders, and the code is the same
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140AD9960
 bool sub_0000000140AD9960(Object_140AD9960_1* pArg1, unsigned int nArg2)
@@ -202,7 +203,7 @@ bool sub_0000000140AD9960(Object_140AD9960_1* pArg1, unsigned int nArg2)
         LogWrite("\"PathCorrections\"", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp", 0x70F, "[%u] Reapplying path from tick %u targeting (%lu, %lu). Start changed from (%lu, %lu) to (%lu, %lu)", pArg1->p30->n00, pArg1->p08->p00->a00[pArg1->p00->n00].nTick, pArg1->p08->p00->a00[pArg1->p00->n00].tTarget.wX, (unsigned short)pArg1->p08->p00->a00[pArg1->p00->n00].tTarget.wY, (unsigned short)pArg1->p08->p00->a00[pArg1->p00->n00].tStart.wX, (unsigned short)pArg1->p08->p00->a00[pArg1->p00->n00].tStart.wY, (unsigned short)(pArg1->p18->wX), pArg1->p18->wY);
         sub_0000000140AD6D10((Object_140AD6D10*)(&pArg1->p08->p00->n166), *pArg1->p18, pArg1->p08->p00->a00[pArg1->p00->n00].tStart);
         pArg1->p08->p00->a00[pArg1->p00->n00].tStart = *pArg1->p18;
-        sub_0000000140AD6FA0(pArg1->p68->p00, (Object_140AD6FA0*)(*(long long*)((char*)(&pArg1->p28->p00) + 0)), (Object_140AD6FA0_2*)(&pArg1->p08->p00->a00[pArg1->p00->n00]));
+        sub_0000000140AD6FA0(pArg1->p68->p00, (D2DynamicPathStrc*)(*(long long*)((char*)(&pArg1->p28->p00) + 0)), (Object_140AD6FA0_2*)(&pArg1->p08->p00->a00[pArg1->p00->n00]));
         if (!pArg1->p48->n00)
         {
             unsigned char nLocal7 = 0;

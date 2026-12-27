@@ -1,6 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_140C33380;
+struct D2GameStrc;
 struct Object_140C33380_1;
 struct UNIT;
 struct Object_140C33380_1
@@ -21,22 +21,22 @@ struct Object_140C33380_1
     int n128;                               // 0x128
     int n12C;                               // 0x12C
 };
-struct Object_140C33380
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 bool sub_0000000140AF3C80(unsigned char, int);   // 0x0000000140AF3C80
 
 // 0x0000000140C33380
-void sub_0000000140C33380(Object_140C33380* pArg1, UNIT* pArg2, void* pArg3, Object_140C33380_1* pArg4, int nArg5)
+void sub_0000000140C33380(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, Object_140C33380_1* pArg4, int nArg5)
 {
     if (!pArg2)
         return;
     int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 971);
-    unsigned char nLocal2 = pArg1->n106;
+    unsigned char nLocal2 = pArg1->gameVersion;
     switch (sub_0000000140AF3C80(nLocal2, nLocal1))
     {
     case 0:

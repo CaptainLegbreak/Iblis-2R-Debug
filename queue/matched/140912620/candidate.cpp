@@ -9,7 +9,6 @@
 struct D2StatListExStrc;
 struct Object_1403B12F0;
 struct Object_140914E60;
-struct Object_140917400;
 struct UNIT;
 struct Object_140912620;
 struct Object_140912620
@@ -23,7 +22,8 @@ struct Object_140912620
 void* sub_00000001403B12F0(Object_1403B12F0*);   // 0x00000001403B12F0
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_0000000140914E60(unsigned char, Object_140914E60*, int, int, unsigned short);   // 0x0000000140914E60
-void sub_0000000140917400(unsigned char, Object_140917400*, int);   // 0x0000000140917400
+void sub_0000000140917400(unsigned char, D2StatListExStrc*, int);   // 0x0000000140917400
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140917E30(int, int);   // 0x0000000140917E30
 void sub_00000001409211E0(void*, void*);   // 0x00000001409211E0
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
@@ -48,7 +48,7 @@ void STATLIST_SetUnitStat(void* hUnit, int nArg2, int nArg3, unsigned short nArg
     }
     if (!UnitGetType((UNIT*)hUnit))
     {
-        sub_0000000140917400(nLocal2, (Object_140917400*)UNITS_GetStatListEx((UNIT*)hUnit), ((int)((nArg2 << 16) + (nArg4 & 0xFFFF))));
+        sub_0000000140917400(nLocal2, (D2StatListExStrc*)UNITS_GetStatListEx((UNIT*)hUnit), ((int)((nArg2 << 16) + (nArg4 & 0xFFFF))));
         if (nArg3 > nLocal1)
         {
             Object_140912620 tLocal4;

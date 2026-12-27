@@ -5,8 +5,8 @@ struct Object_140DA0930;
 struct Object_140F12D20;
 struct Object_140F12D20_1;
 struct Object_140F12D20_2;
-struct Object_140F19830;
-struct Object_140F1B2C0;
+struct D2QuestDataStrc;
+struct D2QuestArgStrc;
 struct Object_140F12D20_2
 {
     char _unk0x00[0xC];
@@ -75,28 +75,38 @@ struct Object_140F12D20
 extern char g_00000001499EA880[];   // 0x00000001499EA880
 void sub_0000000140DA0930(Object_140DA0930*);   // 0x0000000140DA0930
 void sub_0000000140F18960(void*, void*);   // 0x0000000140F18960
-void sub_0000000140F18AA0(void*, void*);   // 0x0000000140F18AA0
+// iblis: differs the types here are placeholders, and the code is the same
+void ACT1Q4_Callback11_ScrollMessage(void*, void*);   // 0x0000000140F18AA0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140F19280(void*, void*);   // 0x0000000140F19280
 // iblis: differs this caller does not show the class behind the pointer
-void sub_0000000140F19B50(void*, void*);   // 0x0000000140F19B50
+void ACT1Q4_Callback14_PlayerJoinedGame(void*, void*);   // 0x0000000140F19B50
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140F19E80(void*, void*);   // 0x0000000140F19E80
-int sub_0000000140F19F90(void*, void*);   // 0x0000000140F19F90
+// iblis: differs the types here are placeholders, and the code is the same
+int ACT1Q4_Callback10_PlayerLeavesGame(void*, void*);   // 0x0000000140F19F90
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140F1A030(void*, void*);   // 0x0000000140F1A030
-void sub_0000000140F1A500(void*, void*);   // 0x0000000140F1A500
-void sub_0000000140F1A570(void*, void*);   // 0x0000000140F1A570
+// iblis: differs the types here are placeholders, and the code is the same
+void ACT1Q4_Callback04_ItemPickedUp(void*, void*);   // 0x0000000140F1A500
+void ACT1Q4_Callback06_ResetInifussTree(void*, void*);   // 0x0000000140F1A570
 bool sub_0000000140F1A7A0(void*, short, void*, void*);   // 0x0000000140F1A7A0
-unsigned char sub_0000000140F1AD40(Object_140F19830*);   // 0x0000000140F1AD40
+// iblis: differs the types here are placeholders, and the code is the same
+unsigned char sub_0000000140F1AD40(D2QuestDataStrc*);   // 0x0000000140F1AD40
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140F1AE50(void*, void*);   // 0x0000000140F1AE50
-void sub_0000000140F1B2C0(void*, Object_140F1B2C0*);   // 0x0000000140F1B2C0
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140F1B2C0(void*, D2QuestArgStrc*);   // 0x0000000140F1B2C0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140F12D20
 void sub_0000000140F12D20(Object_140F12D20* pArg1)
 {
     memset(pArg1->ap270, 0, 120);
     pArg1->ap270[3] = (void*)sub_0000000140F1A030;
-    pArg1->ap270[4] = (void*)sub_0000000140F1A500;
-    pArg1->ap270[6] = (void*)sub_0000000140F1A570;
-    pArg1->ap270[14] = (void*)sub_0000000140F19B50;
+    pArg1->ap270[4] = (void*)ACT1Q4_Callback04_ItemPickedUp;
+    pArg1->ap270[6] = (void*)ACT1Q4_Callback06_ResetInifussTree;
+    pArg1->ap270[14] = (void*)ACT1Q4_Callback14_PlayerJoinedGame;
     pArg1->ap270[9] = (void*)sub_0000000140F19E80;
     pArg1->ap270[8] = (void*)sub_0000000140F1B2C0;
     pArg1->p2E8 = g_00000001499EA880;
@@ -107,8 +117,8 @@ void sub_0000000140F12D20(Object_140F12D20* pArg1)
     pArg1->n15 = 6;
     pArg1->p300 = (void*)sub_0000000140F1A7A0;
     pArg1->ap270[0] = (void*)sub_0000000140F19280;
-    pArg1->ap270[11] = (void*)sub_0000000140F18AA0;
-    pArg1->ap270[10] = (void*)sub_0000000140F19F90;
+    pArg1->ap270[11] = (void*)ACT1Q4_Callback11_ScrollMessage;
+    pArg1->ap270[10] = (void*)ACT1Q4_Callback10_PlayerLeavesGame;
     pArg1->ap270[2] = (void*)sub_0000000140F18960;
     pArg1->ap270[13] = (void*)sub_0000000140F1AE50;
     pArg1->p308 = (void*)sub_0000000140F1AD40;

@@ -6,7 +6,7 @@ struct Object_140508DE0;
 struct Object_140508DE0_1;
 struct Object_140ADA410;
 struct Object_140ADA410_1;
-struct Object_140ADA410_2;
+struct D2PathCoordStrc;
 struct Object_140ADA410_3;
 struct Object_140ADA410_4;
 struct Object_140ADA410_5;
@@ -23,7 +23,7 @@ struct Object_140ADA410_1
     void* p10;                          // 0x10
     void* p18;                          // 0x18
 };
-struct Object_140ADA410_2
+struct D2PathCoordStrc
 {
     unsigned short n00;                 // 0x00
     unsigned short n02;                 // 0x02
@@ -62,7 +62,7 @@ struct Group_140ADA410_3
 };
 
 // 0x0000000140ADA410
-void sub_0000000140ADA410(Object_140ADA410_1* pArg1, Object_140ADA410_5* pArg2, Object_140ADA410_2* pArg3)
+void sub_0000000140ADA410(Object_140ADA410_1* pArg1, Object_140ADA410_5* pArg2, D2PathCoordStrc* pArg3)
 {
     if (pArg1->p00->n00 == pArg3->n00 && pArg1->p00->n02 == pArg3->n02)
     {

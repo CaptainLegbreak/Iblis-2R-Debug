@@ -12,12 +12,9 @@ struct D2GameStrc;
 struct D2SkillsTxt;
 struct Game;
 struct Object_1409D5AE0;
-struct Object_140B99640;
-struct Object_140C992A0_2;
 struct Object_140CC00A0_1;
 struct Object_140DCFB20;
 struct Object_140DCFB20_1;
-struct Object_140DCFB20_2;
 struct Object_140E7F4E0;
 struct UNIT;
 struct Unit;
@@ -26,7 +23,6 @@ struct Object_140DD0050_1;
 struct Object_140DD0050_2;
 struct Object_140DD0050_3;
 struct Object_140DD0050_4;
-struct Object_140DD0050_5;
 struct Object_140DD0050_6;
 struct Object_140DD0050
 {
@@ -55,7 +51,7 @@ struct Object_140DD0050_4
     void* _unk0x00[1];
     unsigned char _unk0x08;
 };
-struct Object_140DD0050_5
+struct D2SkillsTxt
 {
     char _unk0x00[0x112];
     char n112;                          // 0x112
@@ -86,19 +82,22 @@ void sub_0000000140A42160(UNIT*, unsigned char*, unsigned char*);   // 0x0000000
 int sub_0000000140A45AB0(unsigned char, int);   // 0x0000000140A45AB0
 int sub_0000000140AE7590(unsigned char, void*, unsigned int, int, int);   // 0x0000000140AE7590
 D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
-int GameGetNextCastId(Object_140B99640*);   // 0x0000000140B99640
+int GameGetNextCastId(D2GameStrc*);   // 0x0000000140B99640
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BBFFF0(void*);   // 0x0000000140BBFFF0
 int sub_0000000140BF38C0(UNIT*, int, int, int, void*, void*, void*);   // 0x0000000140BF38C0
 bool sub_0000000140C63420(void*, UNIT*, UNIT*, unsigned char);   // 0x0000000140C63420
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
-void* sub_0000000140C98E50(int, int, int, int, Object_140C992A0_2*, void*, unsigned short, int, int, void*);   // 0x0000000140C98E50
+void* sub_0000000140C98E50(int, int, int, int, D2GameStrc*, void*, unsigned short, int, int, void*);   // 0x0000000140C98E50
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C9E540(UNIT*, unsigned char, int);   // 0x0000000140C9E540
 void sub_0000000140CC00A0(Object_140CC00A0_1*, void*, void*, int);   // 0x0000000140CC00A0
 void sub_0000000140CC45A0(void*, UNIT*, int, int, int, int);   // 0x0000000140CC45A0
 void sub_0000000140D770D0(void*, void*, void*, int, int);   // 0x0000000140D770D0
 void MonsterRegion_IncSpawnCount(void*, void*, void*, int);   // 0x0000000140D89F60
-int PLRSAVE2_CreateItem(Object_140DCFB20_2*, void*, Object_140DCFB20_1*, Object_140DCFB20*, void*, int);   // 0x0000000140DCFB20
+int PLRSAVE2_CreateItem(D2GameStrc*, void*, Object_140DCFB20_1*, Object_140DCFB20*, void*, int);   // 0x0000000140DCFB20
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140DD4EE0(void*, void*);   // 0x0000000140DD4EE0
 void* sub_0000000140DD58B0(void*, void*, void*);   // 0x0000000140DD58B0
 void sub_0000000140DD61B0(void*);   // 0x0000000140DD61B0
@@ -129,7 +128,7 @@ int sub_0000000140DD0050(Object_140DD0050_1* pArg1, void* pArg2, Object_140DD005
     if (nLocal2)
     {
         void* pLocal3 = 0;
-        if (!PLRSAVE2_CreateItem((Object_140DCFB20_2*)pArg1, pArg2, (Object_140DCFB20_1*)(&pLocal3), (Object_140DCFB20*)(&nLocal1), pArg4, nArg5))
+        if (!PLRSAVE2_CreateItem((D2GameStrc*)pArg1, pArg2, (Object_140DCFB20_1*)(&pLocal3), (Object_140DCFB20*)(&nLocal1), pArg4, nArg5))
         {
             return 23;
         }
@@ -160,7 +159,7 @@ int sub_0000000140DD0050(Object_140DD0050_1* pArg1, void* pArg2, Object_140DD005
                 sub_0000000140DD61B0(&tLocal4);
                 return nLocal12;
             }
-            Object_140DD0050_5* pLocal13 = (Object_140DD0050_5*)SKILLS_GetSkillsTxtRecord((unsigned char)pArg1->n106, 90);
+            D2SkillsTxt* pLocal13 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord((unsigned char)pArg1->n106, 90);
             if (pLocal13->n112 < 0 || pLocal13->n112 >= DataTablesGetNumPetTypes((unsigned char)pArg1->n106))
             {
                 int nLocal14 = 23;
@@ -190,7 +189,7 @@ int sub_0000000140DD0050(Object_140DD0050_1* pArg1, void* pArg2, Object_140DD005
                 sub_0000000140DD61B0(&tLocal4);
                 return nLocal21;
             }
-            void* pLocal22 = sub_0000000140C98E50(1, nLocal9, 0, 0, (Object_140C992A0_2*)pArg1, 0, 1, 1, 0, 0);
+            void* pLocal22 = sub_0000000140C98E50(1, nLocal9, 0, 0, (D2GameStrc*)pArg1, 0, 1, 1, 0, 0);
             if (!pLocal22)
             {
                 int nLocal23 = 23;
@@ -235,7 +234,7 @@ int sub_0000000140DD0050(Object_140DD0050_1* pArg1, void* pArg2, Object_140DD005
             {
                 sub_0000000140BBFFF0(&added);
             }
-            int nLocal37 = GameGetNextCastId((Object_140B99640*)pArg1);
+            int nLocal37 = GameGetNextCastId((D2GameStrc*)pArg1);
             int nLocal38 = SkillsGetLevel((UNIT*)pArg2, (Object_1409D5AE0*)pLocal7, 1, 0);
             void* pLocal39 = pArg1;
             sub_0000000140E32300(pLocal39, pArg2, pLocal22, 90, nLocal38, nLocal37);

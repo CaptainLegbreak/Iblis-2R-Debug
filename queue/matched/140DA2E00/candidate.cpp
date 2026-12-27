@@ -3,12 +3,11 @@
 struct D2ClientStrc;
 struct D2GameStrc;
 struct UNIT;
-struct Object_140DA2E00;
 struct Object_140DA2E00_1;
-struct Object_140DA2E00
+struct D2GameStrc
 {
     char _unk0x00[0x21E0];
-    void* p21E0;                        // 0x21E0
+    void* pQuestControl;                // 0x21E0
 };
 struct Object_140DA2E00_1
 {
@@ -21,9 +20,9 @@ D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 void QUESTS_UpdatePlayerFlags(D2GameStrc*, UNIT*);   // 0x0000000140DA0FE0
 
 // 0x0000000140DA2E00
-int sub_0000000140DA2E00(Object_140DA2E00* pArg1, void* pArg2, void* pArg3)
+int sub_0000000140DA2E00(D2GameStrc* pArg1, void* pArg2, void* pArg3)
 {
-    Object_140DA2E00_1* pLocal1 = (Object_140DA2E00_1*)pArg1->p21E0;
+    Object_140DA2E00_1* pLocal1 = (Object_140DA2E00_1*)pArg1->pQuestControl;
     unsigned char nLocal2 = 137;
     unsigned char nLocal3 = pLocal1->n30;
     QUESTS_UpdatePlayerFlags((D2GameStrc*)pArg1, (UNIT*)pArg2);

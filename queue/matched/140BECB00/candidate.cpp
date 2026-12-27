@@ -25,7 +25,7 @@ struct Object_140BECB00_6;
 struct Object_140BECB00_7;
 struct Object_140BECB00_8;
 struct Object_140BECB00_9;
-struct Object_140BECB00_10;
+struct D2GameStrc;
 struct Object_140BECB00_11;
 struct Object_140BECB00_12;
 struct Object_140BECB00_13;
@@ -59,7 +59,7 @@ struct Object_140BECB00_4
 };
 struct Object_140BECB00_5
 {
-    Object_140BECB00_10* p00;           // 0x00
+    D2GameStrc* p00;                    // 0x00
 };
 struct Object_140BECB00_6
 {
@@ -73,10 +73,10 @@ struct Object_140BECB00_8
 {
     void* _unk0x00[2];
 };
-struct Object_140BECB00_10
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    E8 n106;                            // 0x106
+    E8 gameVersion;                     // 0x106
 };
 struct Object_140BECB00_11
 {
@@ -149,7 +149,7 @@ void sub_0000000140BECB00(Object_140BECB00_4* pArg1, Object_140BECB00* pArg2)
         }
         else
         {
-            int nLocal10 = sub_00000001409F8DC0((UNIT*)pArg1->p18->p00, 0, pArg1->p10->p00->n106 != (E8)1);
+            int nLocal10 = sub_00000001409F8DC0((UNIT*)pArg1->p18->p00, 0, pArg1->p10->p00->gameVersion != (E8)1);
             void* pLocal11 = UNITS_GetInventory((Object_1409F4B40*)pArg1->p18->p00, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 0x42E);
             Object_140BECB00_11 tLocal12;
             Object_140BECB00_12 tLocal13;

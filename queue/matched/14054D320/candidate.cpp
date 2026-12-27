@@ -14,18 +14,15 @@ struct D2UnitStrc;
 struct Object_140355A80;
 struct Object_140356B90;
 struct Object_140552AD0;
-struct Object_140553BE0_2;
+struct D2ItemCellStrc;
 struct Object_1409F4B40;
 struct Object_140A6A120;
-struct Object_140A6E520;
-struct Object_140A6E520_1;
 struct Object_140A71E90;
 struct Object_140A71E90_3;
 struct Object_140A72100_1;
 struct Object_14158E890_2;
 struct UNIT;
 struct Unk_14010F420_UI;
-struct Object_14054D320;
 struct Object_14054D320_1;
 struct Object_14054D320_2;
 struct Object_14054D320_3;
@@ -46,10 +43,10 @@ struct Object_14054D320_17;
 struct Object_14054D320_18;
 struct Object_14054D320_19;
 struct Object_14054D320_20;
-struct Object_14054D320
+struct UNIT
 {
     char _unk0x00[0x4];
-    int n04;                            // 0x04
+    int nClass;                         // 0x04
 };
 struct Object_14054D320_1
 {
@@ -199,7 +196,8 @@ void sub_0000000140552EF0(UNIT*);   // 0x0000000140552EF0
 void sub_0000000140552F90(UNIT*, int);   // 0x0000000140552F90
 void sub_0000000140553070(void*, void*, int);   // 0x0000000140553070
 void sub_0000000140553760();   // 0x0000000140553760
-bool sub_0000000140553BE0(void*, void*, void*, Object_140553BE0_2*);   // 0x0000000140553BE0
+bool sub_0000000140553BE0(void*, void*, void*, D2ItemCellStrc*);   // 0x0000000140553BE0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140559130(int);   // 0x0000000140559130
 void sub_000000014055CD00(void*);   // 0x000000014055CD00
 void* sub_000000014055D020(void*, unsigned char);   // 0x000000014055D020
@@ -227,7 +225,8 @@ int ITEMSGetMaxStack(UNIT*);   // 0x0000000140A46920
 bool sub_0000000140A482B0(UNIT*, void*, int);   // 0x0000000140A482B0
 void* sub_0000000140A6A120(Object_140A6A120*, int, int);   // 0x0000000140A6A120
 void* sub_0000000140A6C8B0(void*, int);   // 0x0000000140A6C8B0
-int sub_0000000140A6E520(void*, void*, void*, void*, Object_140A6E520*, Object_140A6E520_1*);   // 0x0000000140A6E520
+int sub_0000000140A6E520(void*, void*, void*, void*, D2ItemCellStrc*, D2ItemCellStrc*);   // 0x0000000140A6E520
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* INVENTORY_GetFirstItem(D2InventoryStrc const*);   // 0x0000000140A6F520
 int sub_0000000140A70FE0(void*, int, void*, int, int);   // 0x0000000140A70FE0
 bool sub_0000000140A71E90(void*, Object_140A71E90_3*, Object_140A71E90*, void*);   // 0x0000000140A71E90
@@ -245,7 +244,7 @@ Unk_14010F420_UI* GetPropertyStore();   // 0x000000014158F860
 void* sub_000000014054D320(void* pArg1, int nArg2, unsigned char nArg3, int nArg4, unsigned char nArg5)
 {
     void* pLocal1 = 0;
-    Object_14054D320* pLocal2 = (Object_14054D320*)sub_000000014039CEC0(sub_0000000140367E00());
+    UNIT* pLocal2 = (UNIT*)sub_000000014039CEC0(sub_0000000140367E00());
     void* pLocal3 = UNITS_GetInventory((Object_1409F4B40*)pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 325);
     void* pLocal4 = sub_0000000140A6C8B0(pLocal3, nArg2);
     void* pLocal5 = sub_0000000140A6C8B0(pLocal3, sub_000000014054FFA0(nArg2));
@@ -269,7 +268,7 @@ void* sub_000000014054D320(void* pArg1, int nArg2, unsigned char nArg3, int nArg
             if (sub_0000000140A70FE0(pLocal2, nArg2, pArg1, nArg3, 1))
             {
                 int nLocal8 = sub_0000000140A41670((UNIT*)pArg1);
-                if (nLocal8 != 8 && nLocal8 != pLocal2->n04)
+                if (nLocal8 != 8 && nLocal8 != pLocal2->nClass)
                 {
                     UNITSND_PlayPlayerSpeech(pLocal2, 20);
                 }
@@ -336,7 +335,7 @@ void* sub_000000014054D320(void* pArg1, int nArg2, unsigned char nArg3, int nArg
                 if (nArg3)
                 {
                     Object_14054D320_3 tLocal12 = {};
-                    if (!sub_0000000140A6E520(targetUnit, pArg1, pLocal5, 0, (Object_140A6E520*)(&tLocal12), 0))
+                    if (!sub_0000000140A6E520(targetUnit, pArg1, pLocal5, 0, (D2ItemCellStrc*)(&tLocal12), 0))
                     {
                         sub_0000000140601530(3, 0, 0, 0, 0);
                         break;
@@ -380,7 +379,7 @@ void* sub_000000014054D320(void* pArg1, int nArg2, unsigned char nArg3, int nArg
                 if (nArg2 == 8)
                 {
                     Object_14054D320_6 tLocal24 = {};
-                    if (!sub_0000000140553BE0(&tLocal23, pLocal4, 0, nArg3 && !nArg5 ? (Object_140553BE0_2*)(&tLocal24) : 0))
+                    if (!sub_0000000140553BE0(&tLocal23, pLocal4, 0, nArg3 && !nArg5 ? (D2ItemCellStrc*)(&tLocal24) : 0))
                     {
                         sub_0000000140601530(3, 0, 0, 0, 0);
                         sub_000000014055D660(&tLocal23);
@@ -555,13 +554,13 @@ void* sub_000000014054D320(void* pArg1, int nArg2, unsigned char nArg3, int nArg
             sub_000000014055CD00(&tLocal47);
             if (nArg2 == 8)
             {
-                if (!sub_0000000140553BE0(&tLocal47, pLocal4, pArg1, nArg3 && !nArg5 ? (Object_140553BE0_2*)(&tLocal48) : 0))
+                if (!sub_0000000140553BE0(&tLocal47, pLocal4, pArg1, nArg3 && !nArg5 ? (D2ItemCellStrc*)(&tLocal48) : 0))
                 {
                     sub_0000000140601530(3, 0, 0, 0, 0);
                     sub_000000014055D660(&tLocal47);
                     break;
                 }
-                if (nArg3 & !sub_00000001405612A0(&tLocal47) && nArg5 && !sub_0000000140A6E520(targetUnit, pArg1, pLocal4, 0, (Object_140A6E520*)(&tLocal48), 0))
+                if (nArg3 & !sub_00000001405612A0(&tLocal47) && nArg5 && !sub_0000000140A6E520(targetUnit, pArg1, pLocal4, 0, (D2ItemCellStrc*)(&tLocal48), 0))
                 {
                     sub_0000000140601530(3, 0, 0, 0, 0);
                     sub_000000014055D660(&tLocal47);
@@ -596,7 +595,7 @@ void* sub_000000014054D320(void* pArg1, int nArg2, unsigned char nArg3, int nArg
                     }
                     else
                     {
-                        if (!sub_0000000140A6E520(targetUnit, pArg1, pLocal4, 0, (Object_140A6E520*)(&tLocal48), 0))
+                        if (!sub_0000000140A6E520(targetUnit, pArg1, pLocal4, 0, (D2ItemCellStrc*)(&tLocal48), 0))
                         {
                             sub_0000000140601530(3, 0, 0, 0, 0);
                             sub_000000014055D660(&tLocal47);
@@ -691,7 +690,7 @@ void* sub_000000014054D320(void* pArg1, int nArg2, unsigned char nArg3, int nArg
                 if (nArg3)
                 {
                     Object_14054D320_20 tLocal83 = {};
-                    if (!sub_0000000140A6E520(targetUnit, pArg1, pLocal4, pLocal5, (Object_140A6E520*)(&tLocal83), (Object_140A6E520_1*)(&tLocal76)))
+                    if (!sub_0000000140A6E520(targetUnit, pArg1, pLocal4, pLocal5, (D2ItemCellStrc*)(&tLocal83), (D2ItemCellStrc*)(&tLocal76)))
                     {
                         sub_0000000140601530(3, 0, 0, 0, 0);
                         break;

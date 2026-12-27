@@ -9,8 +9,7 @@
 enum class E16 : unsigned short {};
 enum class E8 : unsigned char {};
 struct D2DataTablesStrc;
-struct Object_1408ED270;
-struct Object_1408ED270
+struct D2DataTablesStrc
 {
     char _unk0x00[0x258];
     unsigned char n258;                 // 0x258
@@ -23,7 +22,7 @@ D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x00000001409
 // 0x00000001408ED270
 void* sub_00000001408ED270(unsigned char nArg1, int nArg2)
 {
-    Object_1408ED270* pLocal1 = (Object_1408ED270*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     if (*(E16*)&*(unsigned short*)((char*)&nArg2 + 2) != (E16)1)
     {
         return 0;

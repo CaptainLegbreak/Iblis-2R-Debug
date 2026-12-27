@@ -7,21 +7,20 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Object_1409F4B40;
-struct Object_140A6D450;
-struct Object_140D99D20;
+struct D2InventoryStrc;
+struct D2GameStrc;
 struct ROOM;
 struct UNIT;
 struct Object_140E81460;
-struct Object_140E81460_1;
 struct Object_140E81460_2;
 struct Object_140E81460
 {
     unsigned int n00;                   // 0x00
 };
-struct Object_140E81460_1
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140E81460_2
 {
@@ -31,26 +30,32 @@ struct Object_140E81460_2
 };
 
 void DUNGEON_GetAdjacentRoomsListFromRoom(ROOM*, ROOM***, int*);   // 0x000000014090BA80
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 int sub_00000001409A2640(UNIT*, UNIT*);   // 0x00000001409A2640
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409F46F0(void*);   // 0x00000001409F46F0
 // iblis: differs the result is used here
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_00000001409FE3D0(UNIT*, UNIT*, int);   // 0x00000001409FE3D0
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140A82780(unsigned char, int);   // 0x0000000140A82780
-int sub_0000000140E81360(Object_140D99D20*, void*, UNIT*);   // 0x0000000140E81360
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140E81360(D2GameStrc*, void*, UNIT*);   // 0x0000000140E81360
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E81460
-int sub_0000000140E81460(Object_140E81460_1* pArg1, void* pArg2, int nArg3, int nArg4, unsigned char nArg5)
+int sub_0000000140E81460(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4, unsigned char nArg5)
 {
     void* pLocal1 = 0;
     Object_140E81460 tLocal2;
@@ -74,7 +79,7 @@ int sub_0000000140E81460(Object_140E81460_1* pArg1, void* pArg2, int nArg3, int 
         return 1;
     }
     int nLocal6 = UnitGetClassEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0xB16);
-    unsigned char nLocal7 = pArg1->n106;
+    unsigned char nLocal7 = pArg1->gameVersion;
     Object_140E81460_2* pLocal8 = (Object_140E81460_2*)sub_0000000140A82780(nLocal7, nLocal6);
     if (!pLocal8)
     {
@@ -96,11 +101,11 @@ int sub_0000000140E81460(Object_140E81460_1* pArg1, void* pArg2, int nArg3, int 
         {
             return 1;
         }
-        if (StatsGetState((UNIT*)pArg2, 54) || UnitIsDead((UNIT*)pArg2))
+        if (StatsGetState_1409D1C80((UNIT*)pArg2, 54) || UnitIsDead((UNIT*)pArg2))
         {
             return 1;
         }
-        if (INVENTORYGetHandItem((Object_140A6D450*)UNITS_GetInventory((Object_1409F4B40*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0xB28)) && pLocal8->n15E != 25)
+        if (INVENTORYGetHandItem((D2InventoryStrc*)UNITS_GetInventory((Object_1409F4B40*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0xB28)) && pLocal8->n15E != 25)
         {
             return 1;
         }
@@ -109,10 +114,10 @@ int sub_0000000140E81460(Object_140E81460_1* pArg1, void* pArg2, int nArg3, int 
     {
         return 1;
     }
-    void* pLocal9 = INVENTORYGetHandItem((Object_140A6D450*)UNITS_GetInventory((Object_1409F4B40*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0xB2F));
+    void* pLocal9 = INVENTORYGetHandItem((D2InventoryStrc*)UNITS_GetInventory((Object_1409F4B40*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0xB2F));
     if ((pLocal9 && UnitGetIdEx((UNIT*)pLocal9, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0xB2F) != nArg4) || (!pLocal9 && nArg4 != -1))
     {
         return 1;
     }
-    return sub_0000000140E81360((Object_140D99D20*)pArg1, pArg2, (UNIT*)pLocal3);
+    return sub_0000000140E81360((D2GameStrc*)pArg1, pArg2, (UNIT*)pLocal3);
 }

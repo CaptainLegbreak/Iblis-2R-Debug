@@ -7,11 +7,9 @@ struct Object_140BC19B0;
 struct Object_140C026E0;
 struct Object_140C50350_1;
 struct Object_140C50C20;
-struct Object_140E76220;
+struct UNIT;
 struct ROOM;
 struct Record_1400C5F30;
-struct UNIT;
-struct Object_140C2FB30;
 struct Object_140C2FB30_1;
 struct Object_140C2FB30_2;
 struct Object_140C2FB30_3;
@@ -20,12 +18,12 @@ struct Object_140C2FB30_5;
 struct Object_140C2FB30_6;
 struct Object_140C2FB30_7;
 struct Object_140C2FB30_8;
-struct Object_140C2FB30
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
     char _unk0x107[0x69];
-    int n170;                           // 0x170
+    int nFrame;                         // 0x170
     char _unk0x174[0x1A91C];
     unsigned char n1AA90;               // 0x1AA90
 };
@@ -120,13 +118,14 @@ UNIT* SUNIT_GetOwner(void*, void*);   // 0x0000000140C99D50
 int sub_0000000140C9D9E0(void*, void*, void*);   // 0x0000000140C9D9E0
 void sub_0000000140DDCD50(void*, void*, void*);   // 0x0000000140DDCD50
 void sub_0000000140DEEE70(void*, UNIT*, unsigned char, int, int, int);   // 0x0000000140DEEE70
-int sub_0000000140E76220(void*, int, Object_140E76220*, void*, void*, void*);   // 0x0000000140E76220
+int sub_0000000140E76220(void*, int, UNIT*, void*, void*, void*);   // 0x0000000140E76220
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140C2FB30
-int MISSMODE_SrvDmgHitHandler(Object_140C2FB30* pArg1, void* pArg2, void* pArg3, int nArg4)
+int MISSMODE_SrvDmgHitHandler(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
     int nLocal4 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x1F31);
-    unsigned char nLocal5 = pArg1->n106;
+    unsigned char nLocal5 = pArg1->gameVersion;
     Object_140C2FB30_1* pLocal6 = (Object_140C2FB30_1*)sub_00000001403A81B0(nLocal5, nLocal4);
     void* pLocal7 = SUNIT_GetOwner(pArg1, pArg2);
     int nLocal8 = 2;
@@ -140,7 +139,7 @@ int MISSMODE_SrvDmgHitHandler(Object_140C2FB30* pArg1, void* pArg2, void* pArg3,
     {
         if (pLocal6->n1B0)
         {
-            int nLocal11 = pArg1->n170;
+            int nLocal11 = pArg1->nFrame;
             int nLocal12 = UnitGetType((UNIT*)pArg3);
             int nLocal13 = UnitGetIdEx((UNIT*)pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x1F42);
             int nLocal14 = GetUnitCastId((UNIT*)pArg2);
@@ -181,7 +180,7 @@ int MISSMODE_SrvDmgHitHandler(Object_140C2FB30* pArg1, void* pArg2, void* pArg3,
         sub_0000000140C50350((Object_140C50350_1*)(&tLocal18), sub_0000000140C4FF40(&tLocal19, &pArg1, &pArg2, &pArg3));
         Object_140C2FB30_4 tLocal20;
         DamageList(&tLocal20);
-        sub_0000000140E76220(pArg1, 0, (Object_140E76220*)pArg3, pArg2, 0, &tLocal20);
+        sub_0000000140E76220(pArg1, 0, (UNIT*)pArg3, pArg2, 0, &tLocal20);
         ((DamageCallbackStorage*)(&tLocal20))->DamageCallbackStorage::~DamageCallbackStorage();
         if (pLocal7)
         {
@@ -210,7 +209,7 @@ int MISSMODE_SrvDmgHitHandler(Object_140C2FB30* pArg1, void* pArg2, void* pArg3,
         sub_0000000140C503F0(&tLocal23, sub_0000000140C50040(&tLocal24, &pArg1, &pArg2, &pArg3));
         Object_140C2FB30_7 tLocal25;
         DamageList(&tLocal25);
-        sub_0000000140E76220(pArg1, 0, (Object_140E76220*)pArg3, pArg2, 0, &tLocal25);
+        sub_0000000140E76220(pArg1, 0, (UNIT*)pArg3, pArg2, 0, &tLocal25);
         ((DamageCallbackStorage*)(&tLocal25))->DamageCallbackStorage::~DamageCallbackStorage();
         if (pLocal6->n2E > 0 && pLocal6->n2E < gnMissileHitFuncs)
         {

@@ -2,9 +2,8 @@
 struct D2InventoryStrc;
 struct D2StatListStrc;
 struct D2UnitStrc;
-struct Object_1401B5340;
-struct Object_140C1E5D0;
 struct UNIT;
+struct D2DamageStrc;
 // iblis: std:c++17
 struct D2GameStrc
 {
@@ -92,25 +91,32 @@ struct D2ItemsTxt
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409F6B20(UNIT*);   // 0x00000001409F6B20
 int sub_00000001409FDE50(UNIT*, UNIT*, int, int*);   // 0x00000001409FDE50
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_0000000140A6F0A0(void*, UNIT**);   // 0x0000000140A6F0A0
-D2InventoryStrc* UnitGetInventoryEx(UNIT*, char const*, int);   // 0x00000001409F4B40
-D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char, int);   // 0x000000014095E020
+D2InventoryStrc* UNITS_GetInventory(UNIT*, char const*, int);   // 0x00000001409F4B40
+// iblis: differs the types here are placeholders, and the code is the same
+D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int sub_0000000140916610(void*);   // 0x0000000140916610
 int sub_00000001409166D0(void*);   // 0x00000001409166D0
+// iblis: differs the types here are placeholders, and the code is the same
 int SKILLS_GetMinPhysDamage(unsigned char, void*, int, int, int);   // 0x00000001409D6B20
 int SKILLS_GetMaxPhysDamage(unsigned char, void*, int, int, int);   // 0x00000001409D6D40
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140C22840(UNIT*, int, UNIT*, int, int, int, int, unsigned char);   // 0x0000000140C22840
 int sub_0000000140BF1F90(UNIT*, D2DamageStrc*, int, int);   // 0x0000000140BF1F90
 unsigned short sub_0000000140C1EC00(D2GameStrc*, UNIT*, UNIT*, int, unsigned char, int);   // 0x0000000140C1EC00
 void MONSTERMODE_UpdateModeAttackStats(void*, int);   // 0x0000000140E77240
-void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, Object_140C1E5D0*, unsigned char);   // 0x0000000140C1E5D0
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, D2DamageStrc*, unsigned char);   // 0x0000000140C1E5D0
+// iblis: differs the types here are placeholders, and the code is the same
 bool Drain(D2GameStrc*, UNIT*, UNIT*, int, unsigned char);   // 0x0000000140C1E780
 
 // 0x0000000140E361D0
@@ -130,15 +136,15 @@ int SKILLS_SrvDo150_Smite(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSk
     {
         UNIT* hShield;
 #line 156 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
-        if (!sub_0000000140A6F0A0(UnitGetInventoryEx(hUnit, __FILE__, __LINE__), &hShield))
+        if (!sub_0000000140A6F0A0(UNITS_GetInventory(hUnit, __FILE__, __LINE__), &hShield))
             return 0;
 #line 160 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
-        D2ItemsTxt* ptItemsTxt = DATATBLS_GetItemsTxtRecord(ptGame->gameVersion, UnitGetClassEx(hShield, __FILE__, __LINE__));
+        D2ItemsTxt* ptItemsTxt = DataTables_GetItemsTxt(ptGame->gameVersion, UnitGetClassEx(hShield, __FILE__, __LINE__));
         if (!ptItemsTxt)
             return 0;
         int nMinimum = ptItemsTxt->nMinDamage << 8;
         int nMaximum = ptItemsTxt->nMaxDamage << 8;
-        if (StatsGetState(hUnit, 101))
+        if (StatsGetState_1409D1C80(hUnit, 101))
         {
             void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, 101);
             if (hStatList)
@@ -149,12 +155,12 @@ int SKILLS_SrvDo150_Smite(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSk
                 nMaximum += SKILLS_GetMaxPhysDamage(ptGame->gameVersion, hUnit, nShieldSkill, nShieldLevel, 1);
             }
         }
-        int nPercent = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+        int nPercent = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
         tDamage.tHead.nPhysicalDamage = sub_0000000140C22840(hUnit, 0, hShield, nMinimum, nMaximum, nPercent, 0, 128);
-        int nStunLength = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[1], nSkillId, nSkillLevel);
+        int nStunLength = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[1], nSkillId, nSkillLevel);
         if (ptSkillsTxt->n284 > 0)
         {
-            tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[3], nSkillId, nSkillLevel);
+            tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[3], nSkillId, nSkillLevel);
             if (tDamage.tTail.n34 > 0)
                 tDamage.tTail.b31 = ptSkillsTxt->n284;
         }
@@ -167,7 +173,7 @@ int SKILLS_SrvDo150_Smite(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSk
     else
     {
         MONSTERMODE_UpdateModeAttackStats(hUnit, 5);
-        int nStunLength = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[1], nSkillId, nSkillLevel);
+        int nStunLength = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[1], nSkillId, nSkillLevel);
         tDamage.tTail.n14 = nStunLength;
         tDamage.tHead.wResultFlags = sub_0000000140C1EC00(ptGame, hUnit, hTarget, 0, ptSkillsTxt->an24[5] & gdwBitMasks[0] ? true : false, 0);
     }
@@ -177,7 +183,7 @@ int SKILLS_SrvDo150_Smite(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSk
         tDamage.tHead.n00 |= ptSkillsTxt->dwHitFlags;
     }
     tDamage.tTail.nHitClass = 101;
-    sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (Object_140C1E5D0*)&tDamage, 128);
+    sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (D2DamageStrc*)&tDamage, 128);
     Drain(ptGame, hUnit, hTarget, 0, true);
     return 1;
 }

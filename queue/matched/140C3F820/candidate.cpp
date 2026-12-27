@@ -1,7 +1,6 @@
 // A catapult's spike ball bursts into spikes all around.
-struct Object_1401B5340;
-struct Record_1400C5F30;
 struct UNIT;
+struct Record_1400C5F30;
 // iblis: std:c++17
 struct D2GameStrc
 {
@@ -26,10 +25,12 @@ struct D2SkillsTxt
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int Around(D2GameStrc*, UNIT*, void*, int, int, int, int, int, int);   // 0x0000000140E479C0
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 
@@ -51,7 +52,7 @@ int MISSMODE_SrvHit40_CatapultSpikeBall(D2GameStrc* ptGame, UNIT* hMissile, UNIT
         const D2SkillsTxt* ptSkill = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
         if (!ptSkill)
             return 1;
-        nCount = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hOwner, ptSkill->dwCalc[3], nSkillId, nLevel);
+        nCount = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hOwner, ptSkill->dwCalc[3], nSkillId, nLevel);
         nCount = nCount < 1 ? 1 : nCount;
     }
     int nQuarter = nCount / 4;

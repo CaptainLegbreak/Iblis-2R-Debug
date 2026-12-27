@@ -10,20 +10,19 @@ struct D2PlayerDataStrc;
 struct Object_140C9BA40;
 struct Object_140D7A1C0;
 struct UNIT;
-struct Object_140D773F0;
-struct Object_140D773F0_1;
+struct D2GameStrc;
 struct Object_140D773F0_2;
 struct Object_140D773F0_3;
 struct Object_140D773F0_4;
-struct Object_140D773F0
+struct D2PlayerDataStrc
 {
     char _unk0x00[0x98];
-    void* p98;                          // 0x98
+    void* pPetList;                     // 0x98
 };
-struct Object_140D773F0_1
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140D773F0_2
 {
@@ -58,25 +57,26 @@ int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void sub_0000000140C9BA40(Object_140C9BA40*, void(*)(void*,void*,void*), void*);   // 0x0000000140C9BA40
 void* sub_0000000140D78CD0(unsigned char, void*, int);   // 0x0000000140D78CD0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140D7A1C0(void*, UNIT*, Object_140D7A1C0*);   // 0x0000000140D7A1C0
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x0000000140D773F0
-int sub_0000000140D773F0(Object_140D773F0_1* pArg1, void* pArg2, void* pArg3)
+int sub_0000000140D773F0(D2GameStrc* pArg1, void* pArg2, void* pArg3)
 {
-    Object_140D773F0* ptInfo = (Object_140D773F0*)UnitGetPlayerInfo((UNIT*)pArg2);
+    D2PlayerDataStrc* ptInfo = (D2PlayerDataStrc*)UnitGetPlayerInfo((UNIT*)pArg2);
     void* pLocal2 = 0;
 #line 1088 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
     D2_ASSERT_TEXT(ptInfo, "ptInfo");
-    pLocal2 = ptInfo->p98;
+    pLocal2 = ptInfo->pPetList;
     if (!pLocal2)
     {
         return 0;
     }
     int nLocal3 = 1;
-    for (; nLocal3 < DataTablesGetNumPetTypes(pArg1->n106); ++nLocal3)
+    for (; nLocal3 < DataTablesGetNumPetTypes(pArg1->gameVersion); ++nLocal3)
     {
-        Object_140D773F0_2* pLocal4 = (Object_140D773F0_2*)sub_0000000140D78CD0(pArg1->n106, pLocal2, nLocal3);
+        Object_140D773F0_2* pLocal4 = (Object_140D773F0_2*)sub_0000000140D78CD0(pArg1->gameVersion, pLocal2, nLocal3);
         if (pLocal4)
         {
             Object_140D773F0_3* pLocal5 = (Object_140D773F0_3*)pLocal4->p00;

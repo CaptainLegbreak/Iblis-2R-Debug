@@ -5,11 +5,11 @@ struct Object_140C9BA40;
 struct Object_140D7EB40_2;
 struct ROOM;
 struct UNIT;
-struct Object_140D7E550;
-struct Object_140D7E550
+struct D2GameStrc;
+struct D2GameStrc
 {
     char _unk0x00[0x101];
-    E8 n101;                            // 0x101
+    E8 nGameType;                       // 0x101
 };
 
 int RoomGetLevelID(void*);   // 0x000000014090C630
@@ -32,11 +32,11 @@ struct Frame_140D7E550_2
 };
 
 // 0x0000000140D7E550
-void sub_0000000140D7E550(Object_140D7E550* pArg1, void* pArg2)
+void sub_0000000140D7E550(D2GameStrc* pArg1, void* pArg2)
 {
     Frame_140D7E550_1 tFrame1;
     Frame_140D7E550_2 tFrame2;
-    if (pArg1->n101 == (E8)3)
+    if (pArg1->nGameType == (E8)3)
     {
         return;
     }

@@ -13,11 +13,10 @@ struct D2ItemsTxt;
 struct D2SeedStrc;
 struct Object_140384160;
 struct Object_1409F4B40;
-struct Object_140A6F700;
+struct D2InventoryStrc;
 struct Registry_1409A3300;
 struct UNIT;
 struct Object_1404CE460;
-struct Object_1404CE460_1;
 struct Object_1404CE460_2;
 struct Object_1404CE460_3;
 struct Object_1404CE460_4;
@@ -26,7 +25,7 @@ struct Object_1404CE460_6;
 struct Object_1404CE460_7;
 struct Object_1404CE460_8;
 struct Object_1404CE460_9;
-struct Object_1404CE460_10;
+struct D2MonStatsTxt;
 struct Object_1404CE460_11;
 struct Object_1404CE460_12;
 struct Object_1404CE460_13;
@@ -70,19 +69,19 @@ struct Object_1404CE460
 {
     long long _unk0x00[64];
 };
-struct Object_1404CE460_1
+struct D2ItemsTxt
 {
     char _unk0x00[0x80];
     int n80;                            // 0x80
     char _unk0x84[0x78];
-    unsigned short nFC;                 // 0xFC
+    unsigned short wNameStr;            // 0xFC
     char _unk0xFE[0xA];
     unsigned int n108;                  // 0x108
     char _unk0x10C[0x2];
     unsigned char n10E;                 // 0x10E
     char _unk0x10F[0x2B];
     unsigned char n13A;                 // 0x13A
-    unsigned char n13B;                 // 0x13B
+    unsigned char bQuestDifficulty;     // 0x13B
     char _unk0x13C[0x18];
     unsigned char n154;                 // 0x154
 };
@@ -121,7 +120,7 @@ struct Object_1404CE460_9
 {
     long long _unk0x00[128];
 };
-struct Object_1404CE460_10
+struct D2MonStatsTxt
 {
     char _unk0x00[0x36];
     unsigned short n36;                 // 0x36
@@ -330,7 +329,8 @@ int ITEMSIsA(UNIT*, int);   // 0x0000000140A411A0
 int ITEMSGetType(void*);   // 0x0000000140A42620
 void* sub_0000000140A441D0(UNIT*);   // 0x0000000140A441D0
 unsigned char sub_0000000140A44360(UNIT*);   // 0x0000000140A44360
-int sub_0000000140A6F700(Object_140A6F700*);   // 0x0000000140A6F700
+int sub_0000000140A6F700(D2InventoryStrc*);   // 0x0000000140A6F700
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140ADADD0(void*, void*, ...);   // 0x0000000140ADADD0
 int sub_0000000140AE77B0(unsigned char, void*, void*, unsigned int);   // 0x0000000140AE77B0
 void* sub_0000000140F44550(unsigned short);   // 0x0000000140F44550
@@ -361,14 +361,14 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
     int nLocal5 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\inv.cpp", 154);
     Object_1404CE460_20* pLocal6 = 0;
     unsigned char nLocal7 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_1404CE460_1* ptItemStats = (Object_1404CE460_1*)DataTables_GetItemsTxt(nLocal7, nLocal5);
+    D2ItemsTxt* ptItemStats = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal7, nLocal5);
 #line 161 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\inv.cpp"
     D2_ASSERT_TEXT(ptItemStats, "ptItemStats");
     int nLocal9 = ITEMSGetType(pArg1);
     if (ITEMSDataTestFlagsDebug((UNIT*)pArg1, 0x4000000, 164, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\inv.cpp"))
     {
         char tLocal10[512];
-        sub_00000001403BE0F0(tLocal10, sub_0000000140F44550(ptItemStats->nFC));
+        sub_00000001403BE0F0(tLocal10, sub_0000000140F44550(ptItemStats->wNameStr));
         sub_00000001403BE0F0(aLocal1, sub_00000001404D02D0(tLocal10));
         sub_000000014040D1E0(aLocal1, pLocal4);
         void* pLocal11 = sub_0000000140F44550(sub_0000000140A3FB10((UNIT*)pArg1, 0));
@@ -406,7 +406,7 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
                 D2_ASSERT_TEXT(pPrefix, "pPrefix");
                 if (pPrefix)
                 {
-                    void* pLocal14 = sub_0000000140F44550(ptItemStats->nFC);
+                    void* pLocal14 = sub_0000000140F44550(ptItemStats->wNameStr);
                     void* pLocal15 = sub_0000000140F44550(pPrefix->n20);
                     void* pLocal16 = sub_0000000140F44550(0x6B0);
                     sub_0000000140ADADD0(pArg2, pLocal16, pLocal15, pLocal14, 0);
@@ -458,7 +458,7 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
                         sub_000000014040D210(pArg2, sub_00000001404D0460(sub_0000000140A40920((UNIT*)pArg1)));
                         sub_000000014040D210(pArg2, pLocal4);
                             char tLocal23[512];
-                        sub_00000001403BE0F0(tLocal23, sub_0000000140F44550(ptItemStats->nFC));
+                        sub_00000001403BE0F0(tLocal23, sub_0000000140F44550(ptItemStats->wNameStr));
                         char tLocal24[1024] = {};
                         sub_0000000140F4D040(tLocal24, tLocal22, tLocal23, sub_0000000140F44B20(), 1);
                         sub_000000014040D210(pArg2, tLocal24);
@@ -467,8 +467,8 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
                     {
                         if (ITEMSIsA((UNIT*)pArg1, 40))
                         {
-                            Object_1404CE460_10* pLocal25 = (Object_1404CE460_10*)sub_00000001403A85A0(nLocal7, (short)sub_0000000140A40920((UNIT*)pArg1));
-                            void* pLocal26 = sub_0000000140F44550(ptItemStats->nFC);
+                            D2MonStatsTxt* pLocal25 = (D2MonStatsTxt*)sub_00000001403A85A0(nLocal7, (short)sub_0000000140A40920((UNIT*)pArg1));
+                            void* pLocal26 = sub_0000000140F44550(ptItemStats->wNameStr);
                             void* pLocal27 = sub_0000000140F44550(pLocal25->n36);
                             void* pLocal28 = sub_0000000140F44550(0x6B4);
                             sub_0000000140ADADD0(pArg2, pLocal28, pLocal27, pLocal26, 0);
@@ -476,9 +476,9 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
                         else
                         {
                             void* pLocal29 = UNITS_GetInventory((Object_1409F4B40*)pArg1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\inv.cpp", 276);
-                            if (ITEMSDataTestFlagsDebug((UNIT*)pArg1, 0x800, 277, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\inv.cpp") && pLocal29 && sub_0000000140A6F700((Object_140A6F700*)pLocal29))
+                            if (ITEMSDataTestFlagsDebug((UNIT*)pArg1, 0x800, 277, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\inv.cpp") && pLocal29 && sub_0000000140A6F700((D2InventoryStrc*)pLocal29))
                             {
-                                void* pLocal30 = sub_0000000140F44550(ptItemStats->nFC);
+                                void* pLocal30 = sub_0000000140F44550(ptItemStats->wNameStr);
                                 void* pLocal31 = sub_0000000140F44550(0x6C0);
                                 void* pLocal32 = sub_0000000140F44550(0x6B3);
                                 sub_0000000140ADADD0(pArg2, pLocal32, pLocal31, pLocal30, 0);
@@ -486,7 +486,7 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
                             else
                             {
                                     char tLocal33[512];
-                                sub_00000001403BE0F0(tLocal33, sub_0000000140F44550(ptItemStats->nFC));
+                                sub_00000001403BE0F0(tLocal33, sub_0000000140F44550(ptItemStats->wNameStr));
                                 sub_000000014040D2A0(pArg2, sub_00000001404D02D0(tLocal33));
                             }
                         }
@@ -496,7 +496,7 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
             }
             case 3:
             {
-                void* pLocal34 = sub_0000000140F44550(ptItemStats->nFC);
+                void* pLocal34 = sub_0000000140F44550(ptItemStats->wNameStr);
                 void* pLocal35 = sub_0000000140F44550(0x6BF);
                 void* pLocal36 = sub_0000000140F44550(0x6AF);
                 sub_0000000140ADADD0(pArg2, pLocal36, pLocal35, pLocal34, 0);
@@ -612,17 +612,17 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
                 {
                     aLocal2[0] = 0;
                 }
-                pLocal6 = (Object_1404CE460_20*)((char*)pLocal6 + strlen((const char*)sub_0000000140F44550(ptItemStats->nFC)));
+                pLocal6 = (Object_1404CE460_20*)((char*)pLocal6 + strlen((const char*)sub_0000000140F44550(ptItemStats->wNameStr)));
                 pLocal6 = (Object_1404CE460_20*)(&pLocal6->n03);
                 if (pLocal6 >= (void*)0x400)
                 {
 #line 412 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\inv.cpp"
                     D2_ASSERT_TEXT(pLocal6 < (void*)0x400, "Len < sizeof(pszBuf)");
-                    sub_000000014040D2A0(pArg2, sub_0000000140F44550(ptItemStats->nFC));
+                    sub_000000014040D2A0(pArg2, sub_0000000140F44550(ptItemStats->wNameStr));
                     return;
                 }
                     char tLocal49[512];
-                sub_00000001403BE0F0(tLocal49, sub_0000000140F44550(ptItemStats->nFC));
+                sub_00000001403BE0F0(tLocal49, sub_0000000140F44550(ptItemStats->wNameStr));
                 sub_000000014040D2A0(tLocal12, sub_00000001404D02D0(tLocal49));
                 sub_000000014040D210(tLocal12, pLocal4);
                 char tLocal50[1024] = {};
@@ -642,7 +642,7 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
             case 7:
             {
                     char tLocal52[512];
-                sub_00000001403BE0F0(tLocal52, sub_0000000140F44550(ptItemStats->nFC));
+                sub_00000001403BE0F0(tLocal52, sub_0000000140F44550(ptItemStats->wNameStr));
                 if (sub_0000000140A40920((UNIT*)pArg1) < 0)
                 {
                     sub_000000014040D2A0(pArg2, sub_00000001404D02D0(tLocal52));
@@ -688,7 +688,7 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
                     break;
                 }
                     char tLocal60[512];
-                sub_00000001403BE0F0(tLocal60, sub_0000000140F44550(ptItemStats->nFC));
+                sub_00000001403BE0F0(tLocal60, sub_0000000140F44550(ptItemStats->wNameStr));
                 sub_000000014040D2A0(pArg2, sub_00000001404D02D0(tLocal60));
                 sub_000000014040D210(pArg2, pLocal4);
                 if (pLocal59->n24)
@@ -757,18 +757,18 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
                 {
                     aLocal2[0] = 0;
                 }
-                pLocal6 = (Object_1404CE460_20*)((char*)pLocal6 + strlen((const char*)sub_0000000140F44550(ptItemStats->nFC)));
+                pLocal6 = (Object_1404CE460_20*)((char*)pLocal6 + strlen((const char*)sub_0000000140F44550(ptItemStats->wNameStr)));
                 pLocal6 = (Object_1404CE460_20*)(&pLocal6->n03);
                 if (pLocal6 >= (void*)0x400)
                 {
 #line 574 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\inv.cpp"
                     D2_ASSERT_TEXT(pLocal6 < (void*)0x400, "Len < sizeof(pszBuf)");
-                    sub_000000014040D2A0(pArg2, sub_0000000140F44550(ptItemStats->nFC));
+                    sub_000000014040D2A0(pArg2, sub_0000000140F44550(ptItemStats->wNameStr));
                     return;
                 }
                 if (pLocal64 && !pLocal65)
                 {
-                    void* pLocal69 = sub_0000000140F44550(ptItemStats->nFC);
+                    void* pLocal69 = sub_0000000140F44550(ptItemStats->wNameStr);
                     void* pLocal70 = StrGetStringByKey(Object_140384160((void*)"ItemNameMagicFormatPrefixOnly"));
                     sub_0000000140ADADD0(pArg2, pLocal70, aLocal1, pLocal69, 0);
                 }
@@ -776,13 +776,13 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
                 {
                     if (!pLocal64 && pLocal65)
                     {
-                        void* pLocal71 = sub_0000000140F44550(ptItemStats->nFC);
+                        void* pLocal71 = sub_0000000140F44550(ptItemStats->wNameStr);
                         void* pLocal72 = StrGetStringByKey(Object_140384160((void*)"ItemNameMagicFormatSuffixOnly"));
                         sub_0000000140ADADD0(pArg2, pLocal72, pLocal71, aLocal2, 0);
                     }
                     else
                     {
-                        void* pLocal73 = sub_0000000140F44550(ptItemStats->nFC);
+                        void* pLocal73 = sub_0000000140F44550(ptItemStats->wNameStr);
                         void* pLocal74 = sub_0000000140F44550(0x6B2);
                         sub_0000000140ADADD0(pArg2, pLocal74, aLocal1, pLocal73, aLocal2, 0);
                     }
@@ -797,7 +797,7 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
         else
         {
             char tLocal75[512];
-            sub_00000001403BE0F0(tLocal75, sub_0000000140F44550(ptItemStats->nFC));
+            sub_00000001403BE0F0(tLocal75, sub_0000000140F44550(ptItemStats->wNameStr));
             sub_000000014040D2A0(pArg2, sub_00000001404D02D0(tLocal75));
         }
     }
@@ -822,7 +822,7 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
     }
     if (ptItemStats->n13A)
     {
-        if (ptItemStats->n13B && StatsGetCurrentStat((UNIT*)pArg1, 356, 0) != sub_000000014036AEC0())
+        if (ptItemStats->bQuestDifficulty && StatsGetCurrentStat((UNIT*)pArg1, 356, 0) != sub_000000014036AEC0())
         {
             sub_0000000140406C30((char*)pArg2, 1);
         }

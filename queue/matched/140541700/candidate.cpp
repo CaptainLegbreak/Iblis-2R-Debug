@@ -6,9 +6,8 @@ struct Object_1405F3F90;
 struct Object_1409D7940_3;
 struct Object_1409D7940_4;
 struct Object_1409D7940_5;
-struct Object_1409FBE30;
-struct Object_143EACD00;
 struct UNIT;
+struct Object_143EACD00;
 struct Object_140541700;
 struct Object_140541700_1;
 struct Object_140541700_2;
@@ -55,7 +54,8 @@ void D2COMMON_11013_ConvertMode(void*, Object_1409D7940_3*, Object_1409D7940_4*,
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int UNITS_GetAnimOrSeqMode(UNIT*);   // 0x00000001409F8F20
-bool sub_00000001409FBE30(Object_1409FBE30*);   // 0x00000001409FBE30
+bool sub_00000001409FBE30(UNIT*);   // 0x00000001409FBE30
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AEEEB0(UNIT*, void*, void*, int, int);   // 0x0000000140AEEEB0
 void DebugTrace(char const*, ...);   // 0x0000000141962F20
 void sub_0000000141969E50(void*, ...);   // 0x0000000141969E50
@@ -99,7 +99,7 @@ int sub_0000000140541700(void* pArg1, int nArg2, int nArg3)
     pLocal13 || (_wassert(L"ptCofHeader", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0x7E8), 0);
     int nLocal14 = pLocal13->n02;
     int nLocal15 = 0;
-    unsigned int nLocal16 = sub_00000001409FBE30((Object_1409FBE30*)pArg1);
+    unsigned int nLocal16 = sub_00000001409FBE30((UNIT*)pArg1);
     int nLocal17 = UnitGetType((UNIT*)pArg1);
     int nLocal18 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0x7F0);
     int nLocal19 = UNITS_GetAnimOrSeqMode((UNIT*)pArg1);
@@ -115,7 +115,7 @@ int sub_0000000140541700(void* pArg1, int nArg2, int nArg3)
         nLocal23 < 16 || (_wassert(L"eComponent < NUM_COMPONENTS", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0x7FE), 0);
         __stosb((unsigned char*)(&tLocal20.n10), 0, 96);
         int nLocal24 = nLocal23;
-        if (!sub_00000001405F3B40((Object_1405F3B40*)(&tLocal20.n10), pArg1, 0, sub_00000001409FBE30((Object_1409FBE30*)pArg1), 0, &tLocal20.n04, nLocal24, nArg2))
+        if (!sub_00000001405F3B40((Object_1405F3B40*)(&tLocal20.n10), pArg1, 0, sub_00000001409FBE30((UNIT*)pArg1), 0, &tLocal20.n04, nLocal24, nArg2))
         {
             continue;
         }

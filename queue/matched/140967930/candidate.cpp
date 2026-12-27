@@ -1,8 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct D2DataTablesStrc;
-struct Object_140967930;
-struct Object_140967930
+struct D2DataTablesStrc
 {
     char _unk0x00[0x1380];
     void* p1380;                        // 0x1380
@@ -30,7 +29,7 @@ void sub_00000001419D8B70(void*);   // 0x00000001419D8B70
 // 0x0000000140967930
 void DATATBLS_UnloadSets_SetItemsTxt(unsigned char nArg1)
 {
-    Object_140967930* pLocal1 = (Object_140967930*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     sub_00000001419D8B70(pLocal1->p1380);
     sub_00000001419D8B70(pLocal1->p13A0);
     ((sub_0000000140999280_Vector*)(&pLocal1->n13A8))->sub_0000000140999280();

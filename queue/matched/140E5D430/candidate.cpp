@@ -1,9 +1,8 @@
 // A monster's charge: strikes the target it passes, then remembers the place as far behind it.
 struct D2DynamicPathStrc;
-struct Object_1401B5340;
-struct Object_140C1E5D0;
-struct ROOM;
 struct UNIT;
+struct D2DamageStrc;
+struct ROOM;
 struct D2GameStrc
 {
     char _unk0x000[0x106];
@@ -89,8 +88,10 @@ extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
-UNIT* Validate(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
+UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409F5770(void*);   // 0x00000001409F5770
 int sub_00000001409F57A0(void*);   // 0x00000001409F57A0
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
@@ -98,15 +99,19 @@ int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 short sub_0000000140C1EC00(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, int nToHit, bool bArg5, int nArg6);   // 0x0000000140C1EC00
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D68B0(UNIT*, int, int);   // 0x00000001409D68B0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BF1F90(void*, void*, int, int);   // 0x0000000140BF1F90
-void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, Object_140C1E5D0*, unsigned char);   // 0x0000000140C1E5D0
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, D2DamageStrc*, unsigned char);   // 0x0000000140C1E5D0
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 void sub_0000000140A364D0(void*, int, int, int, int);   // 0x0000000140A364D0
 int sub_00000001409E9F90(UNIT*);   // 0x00000001409E9F90
-void SUNIT_SetUninterruptable(UNIT*, int);   // 0x0000000140C9DDD0
+void SUNIT_EndStun(UNIT*, int);   // 0x0000000140C9DDD0
 void SKILLS_SetFlags(D2SkillStrc*, int);   // 0x00000001409D5F20
 
 // 0x0000000140E5D430
@@ -122,9 +127,9 @@ int sub_0000000140E5D430(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     D2DynamicPathStrc* hPath = sub_00000001409F41F0(hUnit);
     if (!hPath)
         return 0;
-    if (StatsGetState(hUnit, 1))
+    if (StatsGetState_1409D1C80(hUnit, 1))
         return 0;
-    UNIT* hTarget = Validate(ptGame, hUnit);
+    UNIT* hTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
     int nX;
     int nY;
     if (!hTarget)
@@ -153,10 +158,10 @@ int sub_0000000140E5D430(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
             tDamage.tHead.n00 |= ptSkill->dwHitFlags;
             if (ptSkill->dwHitClass)
                 tDamage.tTail.nHitClass = ptSkill->dwHitClass;
-            tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwCalc[0], nSkillId, nSkillLevel);
+            tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[0], nSkillId, nSkillLevel);
             sub_0000000140BF1F90(hUnit, &tDamage, nSkillId, nSkillLevel);
         }
-        sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (Object_140C1E5D0*)&tDamage, 128);
+        sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (D2DamageStrc*)&tDamage, 128);
         ptSkillData->n2C = UnitGetType(hTarget);
 #line 533 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
         ptSkillData->n30 = UnitGetIdEx(hTarget, __FILE__, __LINE__);
@@ -166,7 +171,7 @@ int sub_0000000140E5D430(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         ptSkillData->n30 = -1;
     }
     sub_0000000140A364D0(hRoom, nX, nY, sub_00000001409E9F90(hUnit), 256);
-    SUNIT_SetUninterruptable(hUnit, 1);
+    SUNIT_EndStun(hUnit, 1);
     ptSkillData->nParam1 = nX;
     ptSkillData->n28 = nY;
     SKILLS_SetFlags(hSkill, 128);

@@ -1,6 +1,5 @@
 // Fires the skill's missiles, or the ones of a ranged weapon, or strikes with the weapon.
-struct Object_140DE7020;
-struct Object_1401B5340;
+struct D2SkillsTxt;
 struct UNIT;
 // iblis: std:c++17
 struct D2GameStrc
@@ -36,13 +35,15 @@ struct MissileFunction : MissileFunctionBase
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 bool sub_0000000140DE6AF0(D2GameStrc* ptGame, UNIT* hUnit, const D2SkillsTxt* ptSkillsTxt, int nSkillId, int nSkillLevel, int nCount, int nPercent, int nMissile, bool bSequence, bool bSpread, bool bFirstOnly, MissileFunction pfnMissile);   // 0x0000000140DE6AF0
 int COMPOSITIsRangedAttack(void*);   // 0x0000000140AEF070
 int sub_00000001409D9CC0(UNIT*, int*);   // 0x00000001409D9CC0
 int sub_00000001409D9EC0(int);   // 0x00000001409D9EC0
-unsigned char sub_0000000140DE7020(D2GameStrc*, UNIT*, Object_140DE7020*, int, int, int, int);   // 0x0000000140DE7020
+unsigned char sub_0000000140DE7020(D2GameStrc*, UNIT*, D2SkillsTxt*, int, int, int, int);   // 0x0000000140DE7020
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140DE34B0
 int sub_0000000140DE34B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel)
@@ -51,10 +52,10 @@ int sub_0000000140DE34B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (!ptSkill)
         return 0;
     UNITS_SetUnitFlag40(hUnit, 1);
-    int nCount = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwCalc[4], nSkillId, nSkillLevel);
+    int nCount = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[4], nSkillId, nSkillLevel);
     if (nCount <= 0)
         return 0;
-    int nPercent = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwCalc[5], nSkillId, nSkillLevel);
+    int nPercent = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[5], nSkillId, nSkillLevel);
     if (ptSkill->awSrvMissile[0] > -1 && ptSkill->awSrvMissile[0] < DataTablesGetNumMissileStats(ptGame->gameVersion))
     {
         int nMissile = ptSkill->awSrvMissile[0];
@@ -74,6 +75,6 @@ int sub_0000000140DE34B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     }
     else
     {
-        return sub_0000000140DE7020(ptGame, hUnit, (Object_140DE7020*)ptSkill, nSkillId, nSkillLevel, nCount, nPercent);
+        return sub_0000000140DE7020(ptGame, hUnit, (D2SkillsTxt*)ptSkill, nSkillId, nSkillLevel, nCount, nPercent);
     }
 }

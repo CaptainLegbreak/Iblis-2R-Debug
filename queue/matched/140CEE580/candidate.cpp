@@ -10,7 +10,6 @@
 
 struct D2StatListStrc;
 struct D2UnitStrc;
-struct Object_140914A40;
 struct Object_140CEE580;
 struct Object_140CEE580_1;
 struct UNIT;
@@ -31,16 +30,20 @@ struct Object_140CEE580
 #pragma pack(pop)
 
 void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
+// iblis: differs the types here are placeholders, and the code is the same
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
 void sub_00000001409147C0(unsigned char, void*);   // 0x00000001409147C0
-void sub_0000000140914A40(Object_140914A40*, int);   // 0x0000000140914A40
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
+// iblis: differs the types here are placeholders, and the code is the same
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
 // iblis: differs its verified types are not declared in this unit
 int sub_00000001409160B0(UNIT*, void*);   // 0x00000001409160B0
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void* sub_00000001409FD7D0(void*);   // 0x00000001409FD7D0
+// iblis: differs the types here are placeholders, and the code is the same
 float sub_0000000140B2F1E0(void*, unsigned char);   // 0x0000000140B2F1E0
 
 // 0x0000000140CEE580
@@ -80,7 +83,7 @@ int sub_0000000140CEE580(Object_140CEE580_1* pArg1, D2UnitStrc* pArg2, void* pAr
     {
         if (!portalStatsList)
         {
-            Object_140914A40* newStatList = (Object_140914A40*)sub_0000000140914660(0, 0, 0, UnitGetIdEx((UNIT*)pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1F02));
+            D2StatListStrc* newStatList = (D2StatListStrc*)sub_0000000140914660(0, 0, 0, UnitGetIdEx((UNIT*)pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1F02));
 #line 7939 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
             D2_ASSERT(newStatList);
             sub_0000000140914A40(newStatList, tLocal1.n01);
@@ -96,6 +99,6 @@ int sub_0000000140CEE580(Object_140CEE580_1* pArg1, D2UnitStrc* pArg2, void* pAr
         sub_00000001409160B0((UNIT*)pArg2, portalStatsList);
         sub_00000001409147C0(pArg1->n106, portalStatsList);
     }
-    STATES_ToggleState(pArg2, tLocal1.n01, tLocal1.n05);
+    SKILLS_GetPassiveState(pArg2, tLocal1.n01, tLocal1.n05);
     return 0;
 }

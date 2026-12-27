@@ -15,8 +15,6 @@ bool sub_00000001403A5B70(D2AssertSite*, const char*, ...);   // 0x00000001403A5
 struct D2AssertSite;
 struct D2CoordStrc;
 struct D2DynamicPathStrc;
-struct Object_140A655B0;
-struct Object_140A65620;
 struct ROOM;
 struct UNIT;
 struct Object_14039E770;
@@ -58,12 +56,13 @@ int GetCachedSizeX(UNIT*);   // 0x00000001409F6FB0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* sub_0000000140A2E750();   // 0x0000000140A2E750
 ROOM* COLLISION_FindFreeSpotWithStep(ROOM*, D2CoordStrc*, int, int, int);   // 0x0000000140A36670
-int sub_0000000140A655B0(Object_140A655B0*, void*, void*, unsigned int, int);   // 0x0000000140A655B0
+int sub_0000000140A655B0(D2DynamicPathStrc*, void*, void*, unsigned int, int);   // 0x0000000140A655B0
 // iblis: differs the caller passes 4 bytes
-int sub_0000000140A65620(Object_140A65620*, void*, void*, unsigned int, int);   // 0x0000000140A65620
+int sub_0000000140A65620(D2DynamicPathStrc*, void*, void*, unsigned int, int);   // 0x0000000140A65620
 // iblis: differs the caller passes 4 bytes
 void* sub_000000014107FCD0();   // 0x000000014107FCD0
 bool sub_00000001410A3B40(void*, void*);   // 0x00000001410A3B40
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001416CC970(int);   // 0x00000001416CC970
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
@@ -103,7 +102,7 @@ void sub_000000014039E770(void* pArg1, int nArg2, int nArg3, int nArg4)
             sub_0000000140404170(pLocal7->n0C);
         }
     }
-    int nLocal8 = sub_0000000140A655B0((Object_140A655B0*)pLocal3, pArg1, pLocal2, nArg2, nArg3);
+    int nLocal8 = sub_0000000140A655B0((D2DynamicPathStrc*)pLocal3, pArg1, pLocal2, nArg2, nArg3);
     if (!nLocal8)
     {
         Object_14039E770_1 tLocal9;
@@ -111,7 +110,7 @@ void sub_000000014039E770(void* pArg1, int nArg2, int nArg3, int nArg4)
         tLocal9.n04 = nArg3;
         int nLocal10 = GetCachedSizeX((UNIT*)pArg1);
         COLLISION_FindFreeSpotWithStep((ROOM*)pLocal2, (D2CoordStrc*)(&tLocal9), nLocal10, 0x1C09, 1);
-        nLocal8 = sub_0000000140A65620((Object_140A65620*)pLocal3, pArg1, pLocal2, tLocal9.n00, tLocal9.n04);
+        nLocal8 = sub_0000000140A65620((D2DynamicPathStrc*)pLocal3, pArg1, pLocal2, tLocal9.n00, tLocal9.n04);
     }
     nLocal8 || (_wassert(L"fRet", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 474), 0);
     sub_0000000140412560();

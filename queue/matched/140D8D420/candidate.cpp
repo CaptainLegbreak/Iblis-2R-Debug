@@ -2,14 +2,14 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct D2SeedStrc;
-struct Object_14090D750;
+struct ROOM;
 struct Object_140D8D420;
-struct Object_140D8D420_1;
+struct D2GameStrc;
 struct UNIT;
-struct Object_140D8D420_1
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140D8D420
 {
@@ -20,15 +20,17 @@ struct Object_140D8D420
 
 void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
-void* sub_000000014090D750(Object_14090D750*, int, int);   // 0x000000014090D750
+void* sub_000000014090D750(ROOM*, int, int);   // 0x000000014090D750
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 void* sub_0000000140CA3F90(void*, void*, void*, int, int, int, int, int, unsigned short);   // 0x0000000140CA3F90
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140CA40F0(void*, void*, UNIT*, int, int, int, unsigned short);   // 0x0000000140CA40F0
 
 // 0x0000000140D8D420
-void* sub_0000000140D8D420(Object_140D8D420_1* pArg1, Object_14090D750* pArg2, int nArg3, int nArg4, int nArg5, unsigned short nArg6)
+void* sub_0000000140D8D420(D2GameStrc* pArg1, ROOM* pArg2, int nArg3, int nArg4, int nArg5, unsigned short nArg6)
 {
-    Object_140D8D420* pLocal1 = (Object_140D8D420*)sub_00000001403A85A0(pArg1->n106, nArg3);
+    Object_140D8D420* pLocal1 = (Object_140D8D420*)sub_00000001403A85A0(pArg1->gameVersion, nArg3);
     unsigned char nLocal2 = pLocal1->n65;
     unsigned char nLocal3 = pLocal1->n66;
     if (!nLocal2 || !nLocal3 || nLocal3 < nLocal2)

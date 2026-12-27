@@ -11,7 +11,6 @@ struct D2GameStrc;
 struct D2MonsterRegionListStrc;
 struct D2MonsterRegionStrc;
 struct Object_140C82090_1;
-struct Object_140D8A3A0;
 struct D2GameStrc
 {
     char _unk0x00[0x1D8];
@@ -23,9 +22,11 @@ struct D2GameStrc
 void* sub_0000000140C82050(void*);   // 0x0000000140C82050
 void* sub_0000000140C82090(Object_140C82090_1*);   // 0x0000000140C82090
 bool sub_0000000140C92820(void*, void*, int);   // 0x0000000140C92820
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140C92F70(void*, void*);   // 0x0000000140C92F70
 D2MonsterRegionStrc* sub_0000000140D89DA0(D2MonsterRegionListStrc*, int);   // 0x0000000140D89DA0
-bool sub_0000000140D8A3A0(Object_140D8A3A0*);   // 0x0000000140D8A3A0
+bool sub_0000000140D8A3A0(D2MonsterRegionStrc*);   // 0x0000000140D8A3A0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140C8F820
 bool sub_0000000140C8F820(D2GameStrc* pArg1, int nArg2)
@@ -40,7 +41,7 @@ bool sub_0000000140C8F820(D2GameStrc* pArg1, int nArg2)
     void* pLocal6 = sub_0000000140C82090(pLocal2);
     void* pLocal7 = sub_0000000140C82050(pLocal2);
     bool inArray = sub_0000000140C92820(pLocal7, pLocal6, nLocal5);
-    bool regionIsDesecrated = sub_0000000140D8A3A0((Object_140D8A3A0*)pLocal1);
+    bool regionIsDesecrated = sub_0000000140D8A3A0((D2MonsterRegionStrc*)pLocal1);
 #line 641 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
     D2_ASSERT_MESSAGE(inArray == regionIsDesecrated, "Desecration mismatch between monster region and array");
     if (inArray != regionIsDesecrated)

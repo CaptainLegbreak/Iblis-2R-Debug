@@ -6,17 +6,18 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_140919850;
-struct Object_140919850
+struct D2StatListExStrc;
+struct D2StatListExStrc
 {
     char _unk0x00[0x1C];
     int n1C;                            // 0x1C
 };
 
 void sub_00000001409195B0(unsigned char, void*);   // 0x00000001409195B0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140919850
-void sub_0000000140919850(unsigned char nArg1, Object_140919850* pArg2)
+void sub_0000000140919850(unsigned char nArg1, D2StatListExStrc* pArg2)
 {
     if (!pArg2)
     {

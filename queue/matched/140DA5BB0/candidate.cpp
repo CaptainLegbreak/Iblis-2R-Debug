@@ -16,20 +16,14 @@ struct Object_140384160;
 struct Object_140B9AD40_1;
 struct Object_140BA2940;
 struct Object_140C54930_1;
-struct Object_140C83E40;
-struct Object_140C83E80;
-struct Object_140C84CA0_1;
+struct D2GameStrc;
 struct Object_140C84CA0_2;
-struct Object_140C86120;
 struct Object_140DA8E80;
 struct Object_140DA8F70;
 struct UNIT;
 struct Object_140DA5BB0;
 struct Object_140DA5BB0_1;
-struct Object_140DA5BB0_2;
 struct Object_140DA5BB0_3;
-struct Object_140DA5BB0_4;
-struct Object_140DA5BB0_5;
 struct Object_140DA5BB0_6;
 struct Object_140DA5BB0_7;
 struct Object_140DA5BB0_8;
@@ -55,11 +49,6 @@ struct Object_140DA5BB0
 struct Object_140DA5BB0_1
 {
     unsigned char n00;                  // 0x00
-};
-struct Object_140DA5BB0_2
-{
-    char _unk0x00[0x4E0];
-    int n4E0;                           // 0x4E0
 };
 #pragma pack(push, 1)
 struct Object_140DA5BB0_3
@@ -123,15 +112,17 @@ struct Object_140DA5BB0_3
     char _unk0x462[0x8E];
 };
 #pragma pack(pop)
-struct Object_140DA5BB0_4
+struct D2GameStrc
 {
     char _unk0x00[0x101];
-    unsigned char n101;                 // 0x101
+    unsigned char nGameType;            // 0x101
 };
-struct Object_140DA5BB0_5
+struct D2ClientStrc
 {
-    char _unk0x00[0x4E8];
-    void* p4E8;                         // 0x4E8
+    char _unk0x00[0x4E0];
+    int dwFlags;                        // 0x4E0
+    char _unk0x4E4[0x4];
+    void* n4E8;                         // 0x4E8
 };
 struct Object_140DA5BB0_6
 {
@@ -226,12 +217,16 @@ void sub_0000000140C77BE0(void*);   // 0x0000000140C77BE0
 void* sub_0000000140C82120(void*);   // 0x0000000140C82120
 UNIT* CLIENTS_GetPlayerFromClient(D2ClientStrc*, int);   // 0x0000000140C82910
 int ClientGetState(void*);   // 0x0000000140C83BF0
-void sub_0000000140C83E40(Object_140C83E40*, void**);   // 0x0000000140C83E40
-void sub_0000000140C83E80(Object_140C83E80*, void**);   // 0x0000000140C83E80
+void sub_0000000140C83E40(D2ClientStrc*, void**);   // 0x0000000140C83E40
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140C83E80(D2ClientStrc*, void**);   // 0x0000000140C83E80
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140C84360(int, long long, long long, unsigned char);   // 0x0000000140C84360
 void* ClientOpenFromId(int);   // 0x0000000140C84780
-void* sub_0000000140C84CA0(Object_140C84CA0_1*, int, Object_140C84CA0_2*);   // 0x0000000140C84CA0
-void sub_0000000140C86120(Object_140C86120*, int);   // 0x0000000140C86120
+void* sub_0000000140C84CA0(D2GameStrc*, int, Object_140C84CA0_2*);   // 0x0000000140C84CA0
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140C86120(D2GameStrc*, int);   // 0x0000000140C86120
+// iblis: differs the types here are placeholders, and the code is the same
 void ClientSetState(void*, int);   // 0x0000000140C86E60
 void sub_0000000140C873F0(void*);   // 0x0000000140C873F0
 void* sub_0000000140C8B370(void*);   // 0x0000000140C8B370
@@ -341,8 +336,8 @@ void ProcessSystemMessage(Object_140DA5BB0* pArg1, int nArg2)
         return;
     case 108:
     {
-        Object_140DA5BB0_2* pLocal3 = (Object_140DA5BB0_2*)ClientOpenFromId(nLocal1);
-        if (pLocal3 && ClientGetState(pLocal3) == 1 && !(pLocal3->n4E0 & 8))
+        D2ClientStrc* pLocal3 = (D2ClientStrc*)ClientOpenFromId(nLocal1);
+        if (pLocal3 && ClientGetState(pLocal3) == 1 && !(pLocal3->dwFlags & 8))
         {
             sub_0000000140C84360(nLocal1, (long long)((char*)pArg1 + 3), (unsigned long long)(unsigned int)((unsigned char*)pArg1)[1], *(E8*)&((unsigned char*)pArg1)[2] != E8() ? true : false);
         }
@@ -380,10 +375,10 @@ void ProcessSystemMessage(Object_140DA5BB0* pArg1, int nArg2)
             void* pLocal6 = GAME_IDToHandle(nLocal5);
 #line 216 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\CCmd.cpp"
             D2_ASSERT_TEXT(pLocal6, "handle != HSGAMEDATA::UNUSED_SLOT");
-            Object_140DA5BB0_4* game = (Object_140DA5BB0_4*)GAME_LookupByHandleImpl(pLocal6);
+            D2GameStrc* game = (D2GameStrc*)GAME_LookupByHandleImpl(pLocal6);
 #line 218 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\CCmd.cpp"
             D2_ASSERT_TEXT(game, "game");
-            game->n101 = ((CreatePacket_140DA5BB0*)aCreate)->n360;
+            game->nGameType = ((CreatePacket_140DA5BB0*)aCreate)->n360;
         }
         break;
     }
@@ -391,11 +386,11 @@ void ProcessSystemMessage(Object_140DA5BB0* pArg1, int nArg2)
     {
 #line 226 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\CCmd.cpp"
         D2_ASSERT_TEXT((long long)nArg2 == 13, "sizeof(D2NETCLTHEARTBEAT) == nLen");
-        Object_140DA5BB0_5* pLocal8 = (Object_140DA5BB0_5*)ClientOpenFromId(nLocal1);
+        D2ClientStrc* pLocal8 = (D2ClientStrc*)ClientOpenFromId(nLocal1);
         if (pLocal8)
         {
             sub_0000000140C77BE0(pLocal8);
-            pLocal8->p4E8 = sub_0000000143701610();
+            pLocal8->n4E8 = sub_0000000143701610();
         }
         break;
     }
@@ -507,7 +502,7 @@ void ProcessSystemMessage(Object_140DA5BB0* pArg1, int nArg2)
         FreeBuffer(*(Buffer*)(&tLocal17));
         void* pLocal20 = sub_0000000140DAA680(&tLocal4);
         int nLocal21 = nLocal1;
-        tLocal9.p10 = sub_0000000140C84CA0((Object_140C84CA0_1*)pLocal14, nLocal21, (Object_140C84CA0_2*)pLocal20);
+        tLocal9.p10 = sub_0000000140C84CA0((D2GameStrc*)pLocal14, nLocal21, (Object_140C84CA0_2*)pLocal20);
         if (!tLocal9.p10)
         {
             sub_0000000140DA8E60(&tLocal4);
@@ -555,8 +550,8 @@ void ProcessSystemMessage(Object_140DA5BB0* pArg1, int nArg2)
         {
             void* pLocal25 = 0;
             void* pLocal26 = 0;
-            sub_0000000140C83E40((Object_140C83E40*)pLocal23, &pLocal25);
-            sub_0000000140C83E80((Object_140C83E80*)pLocal23, &pLocal26);
+            sub_0000000140C83E40((D2ClientStrc*)pLocal23, &pLocal25);
+            sub_0000000140C83E80((D2ClientStrc*)pLocal23, &pLocal26);
             Object_140DA5BB0_16 tLocal27 = {};
             tLocal27.n00 = 90;
             tLocal27.n01 = 3;
@@ -566,7 +561,7 @@ void ProcessSystemMessage(Object_140DA5BB0* pArg1, int nArg2)
             tLocal27.p18 = pLocal25;
             sub_0000000140CCBBA0(pGame, &tLocal27);
         }
-        sub_0000000140C86120((Object_140C86120*)pGame, nLocal1);
+        sub_0000000140C86120((D2GameStrc*)pGame, nLocal1);
 #line 418 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\CCmd.cpp"
         D2_ASSERT_TEXT(!ClientOpenFromId(nLocal1), "ClientOpenFromId(nClientId) == nullptr");
     }

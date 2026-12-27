@@ -22,7 +22,7 @@ struct Object_1409F4B40;
 struct Object_140A6A010;
 struct Object_140A6A060;
 struct Object_140A6A120;
-struct Object_140A6D450;
+struct D2InventoryStrc;
 struct Object_140A74310;
 struct Object_14158E890_2;
 struct UNIT;
@@ -32,7 +32,6 @@ struct Object_1404C1060_1;
 struct Object_1404C1060_2;
 struct Object_1404C1060_3;
 struct Object_1404C1060_4;
-struct Object_1404C1060_5;
 struct Object_1404C1060_6;
 struct Object_1404C1060_7;
 struct Object_1404C1060_8;
@@ -75,10 +74,10 @@ struct Object_1404C1060_3
 {
     long long _unk0x00[128];
 };
-struct Object_1404C1060_5
+struct D2ItemsTxt
 {
     char _unk0x00[0x1B5];
-    unsigned char n1B5;                 // 0x1B5
+    unsigned char bBuyStack;            // 0x1B5
 };
 struct Object_1404C1060_6
 {
@@ -331,7 +330,8 @@ void* sub_0000000140A6A010(Object_140A6A010*);   // 0x0000000140A6A010
 void* sub_0000000140A6A060(Object_140A6A060*, int);   // 0x0000000140A6A060
 void* sub_0000000140A6A120(Object_140A6A120*, int, int);   // 0x0000000140A6A120
 int sub_0000000140A6B630(Object_140A74310*, UNIT*, int, void*, void*, unsigned char);   // 0x0000000140A6B630
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140A6D500(Object_140A74310*, UNIT*, UNIT*);   // 0x0000000140A6D500
 void* InventoryFindStackable(void*, void*, void*);   // 0x0000000140A6D7E0
 // iblis: differs structs passed by value are written the way the compiler passes them
@@ -441,7 +441,7 @@ void NPCMENU_SendTradeRequest(unsigned char nArg1, unsigned char nArg2, unsigned
             if (g_0000000149D5F8C8 == 2)
             {
                 void* pLocal27 = UNITS_GetInventory((Object_1409F4B40*)g_0000000149D5F988, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\npcmenu.cpp", 0xDE2);
-                g_0000000149D5F8D0 = INVENTORYGetHandItem((Object_140A6D450*)pLocal27) == pLocal26;
+                g_0000000149D5F8D0 = INVENTORYGetHandItem((D2InventoryStrc*)pLocal27) == pLocal26;
             }
         }
         else
@@ -471,11 +471,11 @@ void NPCMENU_SendTradeRequest(unsigned char nArg1, unsigned char nArg2, unsigned
     if (nLocal2 == sub_0000000140381860(Made_1403837F0(50)))
     {
         unsigned char nLocal31 = g_0000000149D5F968 ? 1 : 0;
-        Object_1404C1060_5* pLocal32 = (Object_1404C1060_5*)DataTables_GetItemsTxt(nArg1, UnitGetClassEx((UNIT*)pLocal26, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\npcmenu.cpp", 0xDFD));
+        D2ItemsTxt* pLocal32 = (D2ItemsTxt*)DataTables_GetItemsTxt(nArg1, UnitGetClassEx((UNIT*)pLocal26, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\npcmenu.cpp", 0xDFD));
         int nSlot33;
         int nX33;
         int nY33;
-        if (nArg3 && pLocal32 && pLocal32->n1B5 && !g_0000000149D5F968 && sub_0000000140A72B50(nArg1, (unsigned char)sub_000000014036AEC0(), (short)g_0000000149D5F8C4, (UNIT*)pLocal26))
+        if (nArg3 && pLocal32 && pLocal32->bBuyStack && !g_0000000149D5F968 && sub_0000000140A72B50(nArg1, (unsigned char)sub_000000014036AEC0(), (short)g_0000000149D5F8C4, (UNIT*)pLocal26))
         {
             nLocal31 |= 2;
         }

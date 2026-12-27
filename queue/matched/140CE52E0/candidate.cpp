@@ -10,13 +10,12 @@
 
 enum class Byte : unsigned char {};
 struct D2GameStrc;
-struct Object_140CCB7C0;
 struct Object_140CE52E0;
 struct Object_140CE52E0_1;
 struct Object_140CE52E0_2;
 struct Object_140CE52E0_3;
 struct Object_140CE52E0_4;
-struct Object_140CE52E0_5;
+struct D2LevelsTxt;
 struct Object_140CE52E0_6;
 struct Object_140CE52E0_7;
 struct Object_140D12DB0_2;
@@ -33,10 +32,10 @@ struct Object_140CE52E0_6
 {
     void* _unk0x00[3];
 };
-struct Object_140CE52E0_5
+struct D2LevelsTxt
 {
     char _unk0x00[0xD];
-    unsigned char n0D;                      // 0x0D
+    unsigned char nAct;                 // 0x0D
 };
 struct Object_140CE52E0_4
 {
@@ -67,22 +66,27 @@ struct Object_140CE52E0
     char _unk0x09[0x7];
 };
 #pragma pack(pop)
-struct Object_140CCB7C0
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 
 int sub_000000014090D370(unsigned char, unsigned char);   // 0x000000014090D370
 int sub_00000001409A5180(void*, int, int);   // 0x00000001409A5180
-void* sub_00000001409AF180(unsigned char, int);   // 0x00000001409AF180
+// iblis: differs the types here are placeholders, and the code is the same
+void* DATATBLS_GetLevelsTxtRecord(unsigned char, int);   // 0x00000001409AF180
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* sub_0000000140A8D100(unsigned char, int);   // 0x0000000140A8D100
 void sub_0000000140B2B330(void*, unsigned short);   // 0x0000000140B2B330
 int WaypointRecordConvertLevelId(unsigned char, int, void*);   // 0x0000000140B2B620
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140BC35A0(void*, void*);   // 0x0000000140BC35A0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140BC9360(void*, void*);   // 0x0000000140BC9360
-void sub_0000000140CCB7C0(Object_140CCB7C0*, UNIT*, int, int);   // 0x0000000140CCB7C0
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140CCB7C0(D2GameStrc*, UNIT*, int, int);   // 0x0000000140CCB7C0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140CFF0C0(void*, void*, void*, void*);   // 0x0000000140CFF0C0
 void* sub_0000000140CFF960(void*, void*, void*, void*);   // 0x0000000140CFF960
 void* sub_0000000140D02030(void*, void*, void*, void*);   // 0x0000000140D02030
@@ -97,7 +101,7 @@ void sub_0000000140D9CF70(D2GameStrc*, UNIT*, void*, int, int);   // 0x000000014
 void* sub_0000000140DF8C70(UNIT*, int, unsigned int);   // 0x0000000140DF8C70
 
 // 0x0000000140CE52E0
-int sub_0000000140CE52E0(Object_140CCB7C0* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
+int sub_0000000140CE52E0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
 {
 #line 6227 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     D2_ASSERT_TEXT((long long)nArg4 == 9, "sizeof(cmd) == len");
@@ -110,7 +114,7 @@ int sub_0000000140CE52E0(Object_140CCB7C0* pArg1, UNIT* pArg2, void* pArg3, int 
         return sub_0000000140D17CC0((Object_140D17CC0_2*)sub_0000000140CFF960(&tLocal3, &pArg1, &pArg2, &tLocal1));
     }
     int nLocal4 = UnitGetClassEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1858);
-    unsigned char nLocal5 = pArg1->n106;
+    unsigned char nLocal5 = pArg1->gameVersion;
     Object_140CE52E0_2* pLocal6 = (Object_140CE52E0_2*)sub_0000000140A8D100(nLocal5, nLocal4);
     if (!pLocal6 || pLocal6->n0C == 0)
     {
@@ -122,8 +126,8 @@ int sub_0000000140CE52E0(Object_140CCB7C0* pArg1, UNIT* pArg2, void* pArg3, int 
         Object_140CE52E0_4 tLocal8;
         return sub_0000000140D2CFC0((Object_140D2CFC0_2*)sub_0000000140D02030(&tLocal8, &pArg1, &pArg2, &tLocal1));
     }
-    Object_140CE52E0_5* pLocal9 = (Object_140CE52E0_5*)sub_00000001409AF180(pArg1->n106, pLocal6->n0C);
-    if (!pLocal9 || Byte(pArg1->n106) == Byte(1) && pLocal9->n0D == 4)
+    D2LevelsTxt* pLocal9 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(pArg1->gameVersion, pLocal6->n0C);
+    if (!pLocal9 || Byte(pArg1->gameVersion) == Byte(1) && pLocal9->nAct == 4)
     {
         Object_140CE52E0_6 tLocal10;
         return sub_0000000140D514F0((Object_140D514F0_2*)sub_0000000140D062E0(&tLocal10, &pArg1, &pArg2, &tLocal1));
@@ -141,13 +145,13 @@ int sub_0000000140CE52E0(Object_140CCB7C0* pArg1, UNIT* pArg2, void* pArg3, int 
     int nLocal15;
     if (pLocal6->n10 && (nLocal15 = pLocal6->n10 - 1, (pLocal14 = sub_0000000140BC9360(pArg1, pArg2), sub_00000001409A5180(pLocal14, nLocal15, 0))))
     {
-        int nLocal16 = sub_000000014090D370(pArg1->n106, pLocal6->n0A);
-        int nLocal17 = sub_000000014090D370(pArg1->n106, pLocal9->n0D);
+        int nLocal16 = sub_000000014090D370(pArg1->gameVersion, pLocal6->n0A);
+        int nLocal17 = sub_000000014090D370(pArg1->gameVersion, pLocal9->nAct);
         UNIT* pLocal18 = pArg2;
-        Object_140CCB7C0* pLocal19 = pArg1;
+        D2GameStrc* pLocal19 = pArg1;
         sub_0000000140D9CF70((D2GameStrc*)pLocal19, pLocal18, pLocal2, nLocal17, nLocal16);
-        int nLocal20 = sub_000000014090D370(pArg1->n106, pLocal9->n0D);
-        unsigned char nLocal21 = pArg1->n106;
+        int nLocal20 = sub_000000014090D370(pArg1->gameVersion, pLocal9->nAct);
+        unsigned char nLocal21 = pArg1->gameVersion;
         short nLocal22;
         if (WaypointRecordConvertLevelId(nLocal21, nLocal20, &nLocal22))
         {

@@ -8,7 +8,7 @@ struct Object_140508DE0_1;
 struct Object_140508E30;
 struct Object_14051F820;
 struct Object_14051F820_2;
-struct Object_14051F820_3;
+struct D2CoordFStrc;
 struct Object_140534B10;
 struct Object_1405E97F0_1;
 struct Object_1405E9840;
@@ -54,7 +54,8 @@ void* sub_00000001404ED230(float*, float*, float*);   // 0x00000001404ED230
 float sub_0000000140508DE0(Object_140508DE0*, Object_140508DE0_1*);   // 0x0000000140508DE0
 float sub_0000000140508E30(Object_140508E30*);   // 0x0000000140508E30
 void* sub_000000014051D4C0();   // 0x000000014051D4C0
-void sub_000000014051F820(Object_14051F820*, void*, Object_14051F820_3*, Object_14051F820_2*);   // 0x000000014051F820
+void sub_000000014051F820(Object_14051F820*, void*, D2CoordFStrc*, Object_14051F820_2*);   // 0x000000014051F820
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140534B10(Object_140534B10*);   // 0x0000000140534B10
 void* sub_0000000140547790(float*, float*);   // 0x0000000140547790
 float sub_00000001405E97A0(void*, int, void*);   // 0x00000001405E97A0
@@ -70,7 +71,7 @@ float sub_00000001405E9990(Object_1405E9990_1* pArg1, void* pArg2, void* pArg3, 
     void* pLocal1 = sub_000000014051D4C0();
     Object_1405E9990 tLocal3;
     void* pLocal2;
-    sub_000000014051F820((Object_14051F820*)pLocal1, pArg2, (Object_14051F820_3*)(&pLocal2), (Object_14051F820_2*)(&tLocal3));
+    sub_000000014051F820((Object_14051F820*)pLocal1, pArg2, (D2CoordFStrc*)(&pLocal2), (Object_14051F820_2*)(&tLocal3));
     void* pLocal4;
     if (nArg5 == 8)
     {

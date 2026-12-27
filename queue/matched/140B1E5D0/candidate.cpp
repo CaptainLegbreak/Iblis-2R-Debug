@@ -9,17 +9,16 @@
 struct D2ItemsTxt;
 struct UNIT;
 struct Object_140B1E5D0;
-struct Object_140B1E5D0_1;
 struct Object_140B1E5D0
 {
     char _unk0x00[0x8];
     int n08;                            // 0x08
     int n0C;                            // 0x0C
 };
-struct Object_140B1E5D0_1
+struct D2ItemsTxt
 {
     char _unk0x00[0x10F];
-    unsigned char n10F;                 // 0x10F
+    unsigned char nMinDamage;           // 0x10F
     char _unk0x110[0x3];
     unsigned char n113;                 // 0x113
 };
@@ -39,20 +38,20 @@ int ITEMMODS_AssignMinDamage(unsigned char nArg1, int nArg2, void* pArg3, void* 
 #line 863 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
     D2_ASSERT_TEXT(ptProperty, "ptProperty");
     int nLocal1 = sub_0000000140B1CBF0((UNIT*)pArg4, ptProperty->n08, ptProperty->n0C);
-    Object_140B1E5D0_1* pLocal2;
+    D2ItemsTxt* pLocal2;
     if (pArg3 && UnitGetType((UNIT*)pArg3) == 4)
     {
-        pLocal2 = (Object_140B1E5D0_1*)DataTables_GetItemsTxt(nArg1, UnitGetClassEx((UNIT*)pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp", 869));
+        pLocal2 = (D2ItemsTxt*)DataTables_GetItemsTxt(nArg1, UnitGetClassEx((UNIT*)pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp", 869));
     }
     else
     {
-        pLocal2 = (Object_140B1E5D0_1*)DataTables_GetItemsTxt(nArg1, UnitGetClassEx((UNIT*)pArg4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp", 871));
+        pLocal2 = (D2ItemsTxt*)DataTables_GetItemsTxt(nArg1, UnitGetClassEx((UNIT*)pArg4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp", 871));
     }
-    if (!ITEMSIsA((UNIT*)pArg4, 45) || pLocal2->n10F || !pLocal2->n113)
+    if (!ITEMSIsA((UNIT*)pArg4, 45) || pLocal2->nMinDamage || !pLocal2->n113)
     {
         sub_0000000140B1D8E0(nArg1, nArg2, pArg3, pArg4, nLocal1, 21, nArg7, 0, nArg8, nArg9, pArg10);
     }
-    if (!ITEMSIsA((UNIT*)pArg4, 45) || pLocal2->n113 || !pLocal2->n10F)
+    if (!ITEMSIsA((UNIT*)pArg4, 45) || pLocal2->n113 || !pLocal2->nMinDamage)
     {
         sub_0000000140B1D8E0(nArg1, nArg2, pArg3, pArg4, nLocal1, 23, nArg7, 0, nArg8, nArg9, pArg10);
     }

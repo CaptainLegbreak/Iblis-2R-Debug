@@ -1,8 +1,8 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_1404A3B60;
+struct D2SkillsTxt;
 struct UNIT;
-struct Object_1404A3B60
+struct D2SkillsTxt
 {
     char _unk0x00[0x24];
     unsigned char an24[1];                  // 0x24
@@ -14,7 +14,7 @@ UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void sub_00000001404A3AF0(void*, int);   // 0x00000001404A3AF0
 int sub_000000014070C7A0(UNIT*, void*);   // 0x000000014070C7A0
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
-void* sub_00000001409D5A20(void*);   // 0x00000001409D5A20
+void* SKILLS_GetSkillsTxtRecordFromSkill(void*);   // 0x00000001409D5A20
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
 // 0x00000001404A3B60
@@ -29,7 +29,7 @@ int sub_00000001404A3B60(UNIT* pArg1, void** pArg2, int* pArg3)
     int nLocal1 = sub_000000014070C7A0(pArg1, *pArg2);
     if (pArg3)
         *pArg3 = nLocal1;
-    Object_1404A3B60* pLocal2 = (Object_1404A3B60*)sub_00000001409D5A20(*pArg2);
+    D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(*pArg2);
     if (!pLocal2)
         return 0;
     switch (nLocal1)

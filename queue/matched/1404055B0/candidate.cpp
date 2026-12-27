@@ -3,7 +3,6 @@
 struct ROOM;
 struct UNIT;
 struct Object_1404055B0;
-struct Object_1404055B0_1;
 struct Object_1404055B0_2;
 struct Object_1404055B0_3;
 struct Object_1404055B0_4;
@@ -19,10 +18,10 @@ struct Object_1404055B0
     char _unk0x128[0x3B];
     unsigned char n163;                 // 0x163
 };
-struct Object_1404055B0_1
+struct UNIT
 {
     char _unk0x00[0xC];
-    int n0C;                            // 0x0C
+    int dwMode;                         // 0x0C
 };
 struct Object_1404055B0_2
 {
@@ -68,9 +67,10 @@ int sub_00000001409F4750(void*);   // 0x00000001409F4750
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int ITEMSGetType(void*);   // 0x0000000140A42620
 void* sub_0000000140A82780(unsigned char, int);   // 0x0000000140A82780
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001404055B0
-void* sub_00000001404055B0(Object_1404055B0_1* pArg1)
+void* sub_00000001404055B0(UNIT* pArg1)
 {
     void* pLocal1 = 0;
     switch (UnitGetType((UNIT*)pArg1))
@@ -112,7 +112,7 @@ void* sub_00000001404055B0(Object_1404055B0_1* pArg1)
         {
             if (pLocal3->nFA)
             {
-                if (pArg1->n0C == 2 || !pArg1->n0C || pArg1->n0C == 6)
+                if (pArg1->dwMode == 2 || !pArg1->dwMode || pArg1->dwMode == 6)
                 {
                     pLocal1 = (void*)"ControllerInteractButton";
                 }

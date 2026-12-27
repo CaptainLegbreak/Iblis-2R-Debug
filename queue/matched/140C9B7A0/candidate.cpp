@@ -6,11 +6,11 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_140C9B7A0;
-struct Object_140C9B7A0
+struct UNIT;
+struct UNIT
 {
     char _unk0x00[0x148];
-    void* p148;                         // 0x148
+    void* pEventList;                   // 0x148
 };
 
 
@@ -23,6 +23,6 @@ void sub_0000000140C9B7A0(void* hUnit, void* pArg2)
     {
         return;
     }
-    Object_140C9B7A0* pLocal1 = (Object_140C9B7A0*)hUnit;
-    pLocal1->p148 = pArg2;
+    UNIT* pLocal1 = (UNIT*)hUnit;
+    pLocal1->pEventList = pArg2;
 }

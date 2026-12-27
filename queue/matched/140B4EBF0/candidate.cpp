@@ -11,11 +11,11 @@
 struct Object_140B4EBF0;
 struct Object_140B4EBF0_1;
 struct Object_140B4EBF0_2;
-struct Object_140B4EBF0_3;
-struct Object_140B4EBF0_3
+struct D2DrlgLevelStrc;
+struct D2DrlgLevelStrc
 {
     char _unk0x00[0x1F8];
-    int n1F8;                               // 0x1F8
+    int nLevelId;                       // 0x1F8
 };
 struct Object_140B4EBF0_2
 {
@@ -29,7 +29,7 @@ struct Object_140B4EBF0_1
     char _unk0x00[0x10];
     unsigned char n10;                      // 0x10
     char _unk0x11[0x87];
-    Object_140B4EBF0_3* p98;                // 0x98
+    D2DrlgLevelStrc* p98;               // 0x98
     char _unk0xA0[0x10];
     Object_140B4EBF0* pB0;                  // 0xB0
 };
@@ -89,7 +89,7 @@ void sub_0000000140B4EBF0(Object_140B4EBF0_1* pArg1, int nArg2, int nArg3, int n
             Object_140B4EBF0_1* pLocal7 = *pLocal5;
             if (pLocal7 == pArg1)
                 continue;
-            if (pLocal7->p98->n1F8 != pArg1->p98->n1F8)
+            if (pLocal7->p98->nLevelId != pArg1->p98->nLevelId)
                 continue;
             sub_0000000140B4EBF0(pLocal7, nArg2, nArg3, nArg4);
         }

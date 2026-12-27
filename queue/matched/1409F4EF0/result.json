@@ -31,5 +31,20 @@
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-24 15:07:18"
+ "verified": "2026-12-24 15:07:18",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2d-q7x4",
+   "verified": "2026-12-26 23:36:19",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x00000001409F4EF0",
+    "0x0000000140A05E70",
+    "0x0000000140A06D30"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

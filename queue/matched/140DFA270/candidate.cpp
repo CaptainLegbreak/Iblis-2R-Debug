@@ -8,14 +8,12 @@
 
 struct Object_14095E090_1;
 struct Object_140D7E850_1;
-struct Object_140DF2770;
+struct D2GameStrc;
 struct UNIT;
 struct Object_140DFA270;
 struct Object_140DFA270_1;
-struct Object_140DFA270_2;
-struct Object_140DFA270_3;
+struct D2ItemsTxt;
 struct Object_140DFA270_4;
-struct Object_140DFA270_5;
 struct Object_140DFA270
 {
     char _unk0x00[0x38];
@@ -33,28 +31,25 @@ struct Object_140DFA270_1
     int n04;                            // 0x04
     unsigned char n08;                  // 0x08
 };
-struct Object_140DFA270_2
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
     char _unk0x107[0x21];
-    unsigned short n128;                // 0x128
-};
-struct Object_140DFA270_3
-{
-    char _unk0x00[0xFE];
-    unsigned short nFE;                 // 0xFE
-    char _unk0x100[0xD];
-    unsigned char n10D;                 // 0x10D
+    unsigned short wVersion;            // 0x128
 };
 struct Object_140DFA270_4
 {
     int n00;                            // 0x00
 };
-struct Object_140DFA270_5
+struct D2ItemsTxt
 {
     char _unk0x00[0x80];
     int n80;                            // 0x80
+    char _unk0x84[0x7A];
+    unsigned short nVersion;            // 0xFE
+    char _unk0x100[0xD];
+    unsigned char n10D;                 // 0x10D
 };
 
 void* sub_000000014068C050(void*);   // 0x000000014068C050
@@ -69,15 +64,17 @@ int ITEMSGetMaxStack(UNIT*);   // 0x0000000140A46920
 void* sub_0000000140ABC6F0(void*, void*);   // 0x0000000140ABC6F0
 void* sub_0000000140D7E850(Object_140D7E850_1*);   // 0x0000000140D7E850
 void* sub_0000000140D7E880(void*, void*, void*);   // 0x0000000140D7E880
-int sub_0000000140DF2770(Object_140DF2770*, UNIT*, int);   // 0x0000000140DF2770
+int sub_0000000140DF2770(D2GameStrc*, UNIT*, int);   // 0x0000000140DF2770
+// iblis: differs the types here are placeholders, and the code is the same
 void* D2GAME_NPC_GenerateStoreItem(void*, int, void*, int, int, int, int);   // 0x0000000140DF98E0
+// iblis: differs the types here are placeholders, and the code is the same
 int SUNITNPC_RollStoreItemQuality(void*, int, int);   // 0x0000000140DFA1F0
 void* sub_0000000140E01680(void*);   // 0x0000000140E01680
 void* sub_0000000143701610();   // 0x0000000143701610
 // iblis: differs the caller takes 8 bytes
 
 // 0x0000000140DFA270
-void D2GAME_NPC_FillStoreInventory(Object_140DFA270_2* pArg1, void* pArg2, void* pArg3)
+void D2GAME_NPC_FillStoreInventory(D2GameStrc* pArg1, void* pArg2, void* pArg3)
 {
     void* pLocal1 = sub_0000000140D7E850((Object_140D7E850_1*)pArg1);
     int nLocal3;
@@ -88,15 +85,15 @@ void D2GAME_NPC_FillStoreInventory(Object_140DFA270_2* pArg1, void* pArg2, void*
     if (pNPCNode)
     {
         int nLocal6 = StatsGetCurrentStat((UNIT*)pArg2, 12, 0);
-        int nLocal7 = sub_0000000140DF2770((Object_140DF2770*)pArg1, (UNIT*)pArg3, nLocal6 + 5);
+        int nLocal7 = sub_0000000140DF2770((D2GameStrc*)pArg1, (UNIT*)pArg3, nLocal6 + 5);
         int nLocal8 = 0;
         for (; (void*)(long long)nLocal8 < sub_0000000140E01680(&pNPCNode->n40); ++nLocal8)
         {
             void* pLocal9 = &pNPCNode->n40;
             unsigned int nLocal10 = ((Object_140DFA270_1*)sub_0000000140ABC6F0(pLocal9, (void*)(long long)nLocal8))->n04;
-            unsigned char nLocal11 = pArg1->n106;
+            unsigned char nLocal11 = pArg1->gameVersion;
             int nLocal13;
-            Object_140DFA270_3* pLocal12 = (Object_140DFA270_3*)DataTablesGetItemStatsByCode(nLocal11, nLocal10, (Object_14095E090_1*)(&nLocal13));
+            D2ItemsTxt* pLocal12 = (D2ItemsTxt*)DataTablesGetItemStatsByCode(nLocal11, nLocal10, (Object_14095E090_1*)(&nLocal13));
             if (pLocal12->n10D > nLocal7)
             {
                 continue;
@@ -114,7 +111,7 @@ void D2GAME_NPC_FillStoreInventory(Object_140DFA270_2* pArg1, void* pArg2, void*
                 int nLocal18 = ((Object_140DFA270_1*)sub_0000000140ABC6F0(pLocal17, (void*)(long long)nLocal8))->n00;
                 nLocal14 = sub_0000000140A3ED30(pLocal1, nLocal18, nLocal16);
             }
-            if (pLocal12->nFE >= 100 && pArg1->n128 < 100)
+            if (pLocal12->nVersion >= 100 && pArg1->wVersion < 100)
             {
                 continue;
             }
@@ -137,10 +134,10 @@ void D2GAME_NPC_FillStoreInventory(Object_140DFA270_2* pArg1, void* pArg2, void*
             }
             void* pLocal24 = &pNPCNode->n40;
             unsigned int nLocal25 = ((Object_140DFA270_1*)sub_0000000140ABC6F0(pLocal24, (void*)(long long)nLocal8))->n04;
-            unsigned char nLocal26 = pArg1->n106;
+            unsigned char nLocal26 = pArg1->gameVersion;
             int nLocal27;
-            pLocal12 = (Object_140DFA270_3*)DataTablesGetItemStatsByCode(nLocal26, nLocal25, (Object_14095E090_1*)(&nLocal27));
-            if (sub_0000000140A45A40(pArg1->n106, nLocal27) == 1)
+            pLocal12 = (D2ItemsTxt*)DataTablesGetItemStatsByCode(nLocal26, nLocal25, (Object_14095E090_1*)(&nLocal27));
+            if (sub_0000000140A45A40(pArg1->gameVersion, nLocal27) == 1)
             {
                 void* pLocal28 = &pNPCNode->n40;
                 if (((Object_140DFA270_1*)sub_0000000140ABC6F0(pLocal28, (void*)(long long)nLocal8))->n08 <= nLocal7)
@@ -178,9 +175,9 @@ void D2GAME_NPC_FillStoreInventory(Object_140DFA270_2* pArg1, void* pArg2, void*
             {
                 void* pLocal38 = &pNPCNode->n58;
                 unsigned int nLocal39 = ((Object_140DFA270_4*)sub_0000000140867EE0(pLocal38, (void*)(long long)nLocal8))->n00;
-                unsigned char nLocal40 = pArg1->n106;
+                unsigned char nLocal40 = pArg1->gameVersion;
                 int nLocal42;
-                Object_140DFA270_5* pLocal41 = (Object_140DFA270_5*)DataTablesGetItemStatsByCode(nLocal40, nLocal39, (Object_14095E090_1*)(&nLocal42));
+                D2ItemsTxt* pLocal41 = (D2ItemsTxt*)DataTablesGetItemStatsByCode(nLocal40, nLocal39, (Object_14095E090_1*)(&nLocal42));
                 if (pLocal41->n80 == 0x20767163 || pLocal41->n80 == 0x20767161)
                 {
                     sub_00000001409127B0(pLocal37, 70, ITEMSGetMaxStack((UNIT*)pLocal37), 0);

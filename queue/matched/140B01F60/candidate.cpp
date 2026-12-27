@@ -3,9 +3,8 @@
 
 struct D2DataTablesStrc;
 struct Element_1403A6FE0;
-struct Object_140B01F60;
 struct Object_140B01F60_1;
-struct Object_140B01F60
+struct D2DataTablesStrc
 {
     char _unk0x00[0x1120];
     unsigned char n1120;                // 0x1120
@@ -29,7 +28,7 @@ D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x00000001409
 // 0x0000000140B01F60
 int sub_0000000140B01F60(unsigned char nArg1, int nArg2, int nArg3)
 {
-    Object_140B01F60* pLocal1 = (Object_140B01F60*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     if (nArg2 < 0 || (void*)(long long)nArg2 >= sub_00000001403A9650(&pLocal1->n1120))
     {
         return 0;

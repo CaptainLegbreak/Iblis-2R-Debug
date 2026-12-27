@@ -8,7 +8,6 @@ struct UNIT;
 struct Object_140EF0DD0;
 struct Object_140EF0DD0_1;
 struct Object_140EF0DD0_2;
-struct Object_140EF0DD0_3;
 struct Object_140EF0DD0_4;
 struct Object_140EF0DD0
 {
@@ -35,10 +34,10 @@ struct Object_140EF0DD0_2
     unsigned short aA2[3];
     unsigned short aA8[1];
 };
-struct Object_140EF0DD0_3
+struct D2GameStrc
 {
     char _unk0x00[0x170];
-    int n170;                           // 0x170
+    int nFrame;                         // 0x170
 };
 struct Object_140EF0DD0_4
 {
@@ -59,7 +58,7 @@ void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 int sub_0000000140EF7D30(void*, UNIT*);   // 0x0000000140EF7D30
 
 // 0x0000000140EF0DD0
-void AITHINK_Fn126_CatapultSpotter(Object_140EF0DD0_3* pArg1, void* pArg2, Object_140EF0DD0* pArg3)
+void AITHINK_Fn126_CatapultSpotter(D2GameStrc* pArg1, void* pArg2, Object_140EF0DD0* pArg3)
 {
     void* pLocal1 = pArg3->p10;
     Object_140EF0DD0_2* pLocal2 = (Object_140EF0DD0_2*)pArg3->p28;
@@ -75,7 +74,7 @@ void AITHINK_Fn126_CatapultSpotter(Object_140EF0DD0_3* pArg1, void* pArg2, Objec
     {
         pLocal5->n4C = 1;
     }
-    int nLocal6 = pLocal5->n4C + (short)pLocal2->a96[(unsigned int)nLocal3] - pArg1->n170;
+    int nLocal6 = pLocal5->n4C + (short)pLocal2->a96[(unsigned int)nLocal3] - pArg1->nFrame;
     if (nLocal6 > 0)
     {
         sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, (short)pLocal2->a96[(unsigned int)nLocal3]);
@@ -101,7 +100,7 @@ void AITHINK_Fn126_CatapultSpotter(Object_140EF0DD0_3* pArg1, void* pArg2, Objec
         if (COLLISION_FindFreeSpot(UnitGetRoom((UNIT*)pArg2), (D2CoordStrc*)(&tLocal8), 2, 0x805, 3))
         {
             sub_0000000140CC7D20((D2GameStrc*)pArg1, (UNIT*)pArg2, 4, ((int*)g_0000000145D7A948)[nLocal7], 0, tLocal8.n00, tLocal8.n04, 0);
-            pLocal5->n4C = pArg1->n170;
+            pLocal5->n4C = pArg1->nFrame;
         }
         else
         {

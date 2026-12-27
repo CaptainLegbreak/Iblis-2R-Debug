@@ -11,7 +11,6 @@ struct Object_140569870_3;
 struct Object_140569870_4;
 struct Object_140569870_5;
 struct Object_140569870_6;
-struct Object_140569870_7;
 struct Object_140569870
 {
     void* _unk0x00[5];
@@ -43,7 +42,7 @@ struct Object_140569870_6
     char _unk0x04[0x4];
     unsigned char n08;                  // 0x08
 };
-struct Object_140569870_7
+struct D2DataTablesStrc
 {
     char _unk0x00[0x2A8];
     void* p2A8;                         // 0x2A8
@@ -55,12 +54,12 @@ struct Array_140572060
     void* _unk0x00[1];
 };
 void* c_str(void*);   // 0x000000014033DC20
-void* sub_00000001404109E0(void*, void*, ...);   // 0x00000001404109E0
+void* Format(void*, void*, ...);   // 0x00000001404109E0
 void sub_000000014056A5C0(Object_14056A5C0*, void*, unsigned char);   // 0x000000014056A5C0
 void sub_000000014056BEC0(void*, void*, void*);   // 0x000000014056BEC0
 void sub_000000014056C070(void*, void*, int, void*);   // 0x000000014056C070
 void* sub_0000000140571040(void*);   // 0x0000000140571040
-void* sub_00000001405715E0(void*);   // 0x00000001405715E0
+void* D2DebugString(void*);   // 0x00000001405715E0
 void sub_00000001405718B0(void*);   // 0x00000001405718B0
 void sub_00000001405718F0(void*);   // 0x00000001405718F0
 void sub_0000000140572210(void*);   // 0x0000000140572210
@@ -77,6 +76,7 @@ bool sub_0000000140577BF0(void*);   // 0x0000000140577BF0
 void sub_0000000140577D10(void*, void*);   // 0x0000000140577D10
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int StatsGetStatsInList(void*, void*, int);   // 0x00000001409156D0
+// iblis: differs the types here are placeholders, and the code is the same
 D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x0000000140924590
 int sub_00000001409F4340(void*);   // 0x00000001409F4340
 // iblis: differs the result is used here
@@ -98,8 +98,8 @@ void sub_0000000140569870(Object_140569870_3* pArg1, void* pArg2, void* pArg3)
         {
             short nLocal4 = (short)sub_0000000140B15DB0(pArg3, (void*)"State#State", nLocal3);
             Object_140569870_1 tLocal5;
-            sub_00000001405715E0(&tLocal5);
-            sub_00000001404109E0(&tLocal5, (void*)"State#StatsList%d", nLocal4);
+            D2DebugString(&tLocal5);
+            Format(&tLocal5, (void*)"State#StatsList%d", nLocal4);
             Object_140569870_2 tLocal6;
             sub_00000001405718B0(&tLocal6);
             sub_000000014056BEC0(c_str(&tLocal5), &tLocal6, pArg3);
@@ -125,8 +125,8 @@ void sub_0000000140569870(Object_140569870_3* pArg1, void* pArg2, void* pArg3)
             if (pLocal12)
             {
                 Object_140569870_4 tLocal13;
-                sub_00000001405715E0(&tLocal13);
-                sub_00000001404109E0(&tLocal13, (void*)"State#StatsList%d", nLocal11);
+                D2DebugString(&tLocal13);
+                Format(&tLocal13, (void*)"State#StatsList%d", nLocal11);
                 unsigned short nLocal14 = 1022;
                 Object_140569870_5 tLocal16;
                 int nLocal15 = StatsGetStatsInList(pLocal12, &tLocal16, 1022);
@@ -140,7 +140,7 @@ void sub_0000000140569870(Object_140569870_3* pArg1, void* pArg2, void* pArg3)
     if (!sub_0000000140577BF0(&tLocal1))
     {
         sub_000000014294DFB0();
-        Object_140569870_7* pLocal19 = (Object_140569870_7*)DataTablesGetInstance(pArg1->n400);
+        D2DataTablesStrc* pLocal19 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->n400);
         void* pLocal20 = &tLocal1;
         void* pLocal21;
         sub_00000001405777C0(pLocal20, &pLocal21);

@@ -13,15 +13,14 @@ struct Object_140C339E0_1;
 struct ROOM;
 struct Record_1400C5F30;
 struct UNIT;
-struct Object_140C30D70;
 struct Object_140C30D70_1;
 struct Object_140C30D70_2;
 struct Object_140C30D70_3;
 struct Object_140C30D70_4;
-struct Object_140C30D70
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140C30D70_1
 {
@@ -45,12 +44,14 @@ struct Object_140C30D70_3
 };
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-extern Object_140C339E0_1 g_00000001499C85B0[];   // 0x00000001499C85B0
+extern Object_140C339E0_1 gtMissileCollision[];   // 0x00000001499C85B0
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_00000001409A2E60(unsigned char, ROOM*, int, int, int(*)(bool,void*,void*), void*, int, int);   // 0x00000001409A2E60
 int sub_00000001409E86B0(D2DynamicPathStrc*);   // 0x00000001409E86B0
 int sub_00000001409E9B00(void*, void*);   // 0x00000001409E9B00
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned short PATH_GetCollidedWithMask(void*);   // 0x00000001409E9C70
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
@@ -64,12 +65,13 @@ int MISSMODE_SrvDmgHitHandler(void*, void*, void*, int);   // 0x0000000140C2FB30
 // iblis: differs the result is used here
 void* sub_0000000140C339E0(D2GameStrc*, UNIT*);   // 0x0000000140C339E0
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140C9B210(void*, UNIT*);   // 0x0000000140C9B210
 
 // 0x0000000140C30D70
-int sub_0000000140C30D70(Object_140C30D70* pArg1, void* pArg2)
+int sub_0000000140C30D70(D2GameStrc* pArg1, void* pArg2)
 {
-    Object_140C30D70_1* pLocal1 = (Object_140C30D70_1*)sub_00000001403A81B0(pArg1->n106, UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x501));
+    Object_140C30D70_1* pLocal1 = (Object_140C30D70_1*)sub_00000001403A81B0(pArg1->gameVersion, UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x501));
     if (!pLocal1)
     {
         return MISSMODE_SrvDmgHitHandler(pArg1, pArg2, 0, 1);
@@ -125,7 +127,7 @@ int sub_0000000140C30D70(Object_140C30D70* pArg1, void* pArg2)
     {
         return 1;
     }
-    if (!((Object_140C30D70_2*)g_00000001499C85B0)[nLocal4].p00)
+    if (!((Object_140C30D70_2*)gtMissileCollision)[nLocal4].p00)
     {
         return 2;
     }
@@ -141,12 +143,12 @@ int sub_0000000140C30D70(Object_140C30D70* pArg1, void* pArg2)
     {
         int nLocal16 = pLocal14->a00[nLocal15].n00;
         int nLocal17 = pLocal14->a00[nLocal15].n02;
-        nLocal7 = (unsigned short)sub_0000000140A355A0(pLocal5, nLocal16, nLocal17, nLocal12, ((Object_140C30D70_2*)g_00000001499C85B0)[nLocal4].n08);
+        nLocal7 = (unsigned short)sub_0000000140A355A0(pLocal5, nLocal16, nLocal17, nLocal12, ((Object_140C30D70_2*)gtMissileCollision)[nLocal4].n08);
         if (!nLocal7)
         {
             continue;
         }
-        void* pLocal18 = sub_00000001409A2E60(pArg1->n106, (ROOM*)pLocal5, nLocal16, nLocal17, (int(*)(bool,void*,void*))((Object_140C30D70_2*)g_00000001499C85B0)[nLocal4].p00, &pLocal8, nLocal12, 448);
+        void* pLocal18 = sub_00000001409A2E60(pArg1->gameVersion, (ROOM*)pLocal5, nLocal16, nLocal17, (int(*)(bool,void*,void*))((Object_140C30D70_2*)gtMissileCollision)[nLocal4].p00, &pLocal8, nLocal12, 448);
         if (pLocal18)
         {
             return MISSMODE_SrvDmgHitHandler(pArg1, pArg2, pLocal18, 0);

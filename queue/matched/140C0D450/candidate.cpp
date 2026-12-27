@@ -11,7 +11,6 @@ struct D2ItemsTxt;
 struct UNIT;
 struct Object_140C0D450;
 struct Object_140C0D450_1;
-struct Object_140C0D450_2;
 struct Object_140C0D450
 {
     char _unk0x00[0x106];
@@ -24,16 +23,16 @@ struct Object_140C0D450_1
     char _unk0x00[0x2C];
     unsigned char a2C[1];
 };
-struct Object_140C0D450_2
+struct D2ItemsTxt
 {
     char _unk0x00[0x13A];
     unsigned char n13A;                 // 0x13A
 };
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-extern int g_0000000149E9FCDC;   // 0x0000000149E9FCDC
+extern int gbAllowSuperUniqueAgain;   // 0x0000000149E9FCDC
 void* sub_000000014040F100(unsigned char, int);   // 0x000000014040F100
-D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char, int);   // 0x000000014095E020
+D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_0000000140A40920(UNIT*);   // 0x0000000140A40920
 int sub_0000000140C09810(void*, void*);   // 0x0000000140C09810
@@ -41,7 +40,7 @@ int sub_0000000140C09810(void*, void*);   // 0x0000000140C09810
 // 0x0000000140C0D450
 int ITEMS_CanUniqueItemBeDropped(Object_140C0D450* ptGame, void* pArg2)
 {
-    if (g_0000000149E9FCDC)
+    if (gbAllowSuperUniqueAgain)
     {
         return 1;
     }
@@ -49,7 +48,7 @@ int ITEMS_CanUniqueItemBeDropped(Object_140C0D450* ptGame, void* pArg2)
     D2_ASSERT_TEXT(ptGame, "ptGame");
     int nLocal1 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 557);
     unsigned char nLocal2 = ptGame->n106;
-    Object_140C0D450_2* pLocal3 = (Object_140C0D450_2*)DATATBLS_GetItemsTxtRecord(nLocal2, nLocal1);
+    D2ItemsTxt* pLocal3 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal2, nLocal1);
     if (!pLocal3)
     {
         return 0;

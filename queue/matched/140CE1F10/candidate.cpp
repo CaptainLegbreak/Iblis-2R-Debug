@@ -7,14 +7,13 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2ClientStrc;
-struct Object_1409176B0;
+struct D2StatListExStrc;
 struct Object_1409F4B40;
 struct Object_140A6A010;
 struct Object_140A6A060;
 struct Object_140A6A120;
-struct Object_140B99950;
+struct D2GameStrc;
 struct Object_140C9ED20;
-struct Object_140CD89C0;
 struct Object_140D0B370;
 struct Object_140D0F5A0_2;
 struct Object_140D25AC0_2;
@@ -34,7 +33,6 @@ struct Object_140CE1F10_8;
 struct Object_140CE1F10_9;
 struct Object_140CE1F10_10;
 struct Object_140CE1F10_11;
-struct Object_140CE1F10_12;
 struct Object_140CE1F10_13;
 struct Object_140CE1F10_14;
 #pragma pack(push, 1)
@@ -88,10 +86,10 @@ struct Object_140CE1F10_11
 {
     void* p00;                          // 0x00
 };
-struct Object_140CE1F10_12
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140CE1F10_13
 {
@@ -104,14 +102,16 @@ struct Object_140CE1F10_14
     void* p10;                          // 0x10
 };
 
-void sub_0000000140911120(UNIT*, Object_1409176B0*, int);   // 0x0000000140911120
+void sub_0000000140911120(UNIT*, D2StatListExStrc*, int);   // 0x0000000140911120
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140912D10(UNIT*, int, int);   // 0x0000000140912D10
 // iblis: differs the caller takes 8 bytes
 void sub_0000000140912FC0(UNIT*, UNIT*, int);   // 0x0000000140912FC0
 void* sub_0000000140913120(UNIT*, int*);   // 0x0000000140913120
 int sub_00000001409160B0_Forward(UNIT*, void*);   // 0x00000001409160B0
 void sub_0000000140916380(void*, void*);   // 0x0000000140916380
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
@@ -122,18 +122,23 @@ unsigned char sub_0000000140A3F330(UNIT*);   // 0x0000000140A3F330
 void sub_0000000140A3FBE0(UNIT*, short, int);   // 0x0000000140A3FBE0
 int ITEMSDataTestFlagsDebug(UNIT*, int, int, void*);   // 0x0000000140A40170
 void ItemSetFlags(UNIT*, int, int);   // 0x0000000140A40250
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char sub_0000000140A43D20(UNIT*);   // 0x0000000140A43D20
 void* ITEMS_GetRunesTxtRecordFromItem(void*);   // 0x0000000140A485B0
 void* sub_0000000140A6A010(Object_140A6A010*);   // 0x0000000140A6A010
 void* sub_0000000140A6A060(Object_140A6A060*, int);   // 0x0000000140A6A060
 void* sub_0000000140A6A120(Object_140A6A120*, int, int);   // 0x0000000140A6A120
 void* sub_0000000140A6B520(void*, UNIT*);   // 0x0000000140A6B520
-void sub_0000000140B99950(Object_140B99950*);   // 0x0000000140B99950
+void sub_0000000140B99950(D2GameStrc*);   // 0x0000000140B99950
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BBFFF0(void*);   // 0x0000000140BBFFF0
 void sub_0000000140C633E0(void*, void*, int, int);   // 0x0000000140C633E0
 int ITEMMODE_PlaceCursorItemInBelt(void*, void*, int, int, unsigned char);   // 0x0000000140C63EA0
+// iblis: differs the types here are placeholders, and the code is the same
 void D2GAME_RechargeItem(void*, void*, void*);   // 0x0000000140C656A0
-bool sub_0000000140C66C50(void*, void*, void*, void*, void*, void*, void*, unsigned char);   // 0x0000000140C66C50
+// iblis: differs the types here are placeholders, and the code is the same
+bool ITEMMODE_MoveItems(void*, void*, void*, void*, void*, void*, void*, unsigned char);   // 0x0000000140C66C50
+// iblis: differs the types here are placeholders, and the code is the same
 bool ITEMMODE_EquipCursorItem(void*, void*, void*, void*, unsigned char);   // 0x0000000140C67340
 void sub_0000000140C7C240(D2ClientStrc*, unsigned char);   // 0x0000000140C7C240
 void sub_0000000140C7D2F0(void*, UNIT*);   // 0x0000000140C7D2F0
@@ -142,7 +147,8 @@ void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 int sub_0000000140CCD490(int);   // 0x0000000140CCD490
 int sub_0000000140CCD530(unsigned int);   // 0x0000000140CCD530
 int sub_0000000140CCD560(unsigned int);   // 0x0000000140CCD560
-int sub_0000000140CD89C0(Object_140CD89C0*, void*, int, int);   // 0x0000000140CD89C0
+int sub_0000000140CD89C0(D2GameStrc*, void*, int, int);   // 0x0000000140CD89C0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140CF7840(void*);   // 0x0000000140CF7840
 void* sub_0000000140CFE9F0(void*, void*, void*, void*);   // 0x0000000140CFE9F0
 void* sub_0000000140D01310(void*, void*, void*);   // 0x0000000140D01310
@@ -161,12 +167,13 @@ int sub_0000000140D61160(Object_140D61160_2*);   // 0x0000000140D61160
 void* sub_0000000140D764F0(void*);   // 0x0000000140D764F0
 void sub_0000000140D76650(void*, void*);   // 0x0000000140D76650
 void sub_0000000140DD98E0(void*, void*, void*, int, int, int, int, int, int);   // 0x0000000140DD98E0
+// iblis: differs the types here are placeholders, and the code is the same
 void* operator new(unsigned long long);   // 0x00000001437D54F0
 
 // 0x0000000140CE1F10
-int sub_0000000140CE1F10(Object_140CE1F10_12* pArg1, void* pArg2, Object_140CE1F10* pArg3, unsigned char nArg4, Object_140CE1F10_11* pArg5, void* pArg6)
+int sub_0000000140CE1F10(D2GameStrc* pArg1, void* pArg2, Object_140CE1F10* pArg3, unsigned char nArg4, Object_140CE1F10_11* pArg5, void* pArg6)
 {
-    int nLocal1 = sub_0000000140CD89C0((Object_140CD89C0*)pArg1, pArg2, pArg3->n01, pArg3->n05);
+    int nLocal1 = sub_0000000140CD89C0((D2GameStrc*)pArg1, pArg2, pArg3->n01, pArg3->n05);
     if (nLocal1 != 3)
     {
         Object_140CE1F10_1 tLocal2;
@@ -198,12 +205,12 @@ int sub_0000000140CE1F10(Object_140CE1F10_12* pArg1, void* pArg2, Object_140CE1F
         Object_140CE1F10_7 tLocal14;
         return sub_0000000140D0F5A0((Object_140D0F5A0_2*)sub_0000000140CFE9F0(&tLocal14, &pArg1, &pArg2, &pArg3));
     }
-    if (UnitIsDead((UNIT*)pArg2) || StatsGetState((UNIT*)pArg2, 54))
+    if (UnitIsDead((UNIT*)pArg2) || StatsGetState_1409D1C80((UNIT*)pArg2, 54))
     {
         Object_140CE1F10_8 tLocal15;
         return sub_0000000140D25AC0((Object_140D25AC0_2*)sub_0000000140D01310(&tLocal15, &pArg1, &pArg2));
     }
-    if (!sub_0000000140C66C50(pArg2, &tLocal12, &tLocal13, &nLocal4, &nLocal3, (void*)1, (void*)1, 0))
+    if (!ITEMMODE_MoveItems(pArg2, &tLocal12, &tLocal13, &nLocal4, &nLocal3, (void*)1, (void*)1, 0))
     {
         Object_140CE1F10_9 tLocal16;
         return sub_0000000140D2DE70((Object_140D2DE70_2*)sub_0000000140D02230(&tLocal16, &pArg1, &pArg2));
@@ -231,7 +238,7 @@ int sub_0000000140CE1F10(Object_140CE1F10_12* pArg1, void* pArg2, Object_140CE1F
             void* rune = SUNIT_GetServerUnit((Object_140C9ED20*)pArg1, 4, pArg3->n01);
             if (!nArg4)
             {
-                sub_0000000140B99950((Object_140B99950*)pArg1);
+                sub_0000000140B99950((D2GameStrc*)pArg1);
             }
             pArg5->p00 = ITEMS_GetRunesTxtRecordFromItem(pLocal20);
             ItemSetFlags((UNIT*)pLocal20, 0x4000000, 0);
@@ -241,7 +248,7 @@ int sub_0000000140CE1F10(Object_140CE1F10_12* pArg1, void* pArg2, Object_140CE1F
             if (pLocal22)
             {
                 void* pLocal23 = sub_0000000140912D10((UNIT*)pLocal20, 171, 64);
-                unsigned char nLocal24 = pArg1->n106;
+                unsigned char nLocal24 = pArg1->gameVersion;
                 pLocal25 = sub_0000000140D0B370((Object_140D0B370*)pLocal22, nLocal24, pLocal23);
             }
             else
@@ -261,7 +268,7 @@ int sub_0000000140CE1F10(Object_140CE1F10_12* pArg1, void* pArg2, Object_140CE1F
             if (pLocal27)
             {
                 void* pLocal28 = sub_0000000140912D10((UNIT*)rune, 0, 64);
-                unsigned char nLocal29 = pArg1->n106;
+                unsigned char nLocal29 = pArg1->gameVersion;
                 pLocal30 = sub_0000000140D0B370((Object_140D0B370*)pLocal27, nLocal29, pLocal28);
             }
             else
@@ -295,7 +302,7 @@ int sub_0000000140CE1F10(Object_140CE1F10_12* pArg1, void* pArg2, Object_140CE1F
             if (pLocal33)
             {
                 void* pLocal34 = sub_0000000140912D10((UNIT*)pLocal20, 171, 64);
-                unsigned char nLocal35 = pArg1->n106;
+                unsigned char nLocal35 = pArg1->gameVersion;
                 pLocal36 = sub_0000000140D0B370((Object_140D0B370*)pLocal33, nLocal35, pLocal34);
             }
             else
@@ -312,7 +319,7 @@ int sub_0000000140CE1F10(Object_140CE1F10_12* pArg1, void* pArg2, Object_140CE1F
             {
                 sub_0000000140916380(pLocal38, pLocal20);
             }
-            sub_0000000140911120((UNIT*)pLocal20, (Object_1409176B0*)originalRunewordStats->p10, 1);
+            sub_0000000140911120((UNIT*)pLocal20, (D2StatListExStrc*)originalRunewordStats->p10, 1);
             if (pLocal38)
             {
                 sub_0000000140912FC0((UNIT*)pLocal38, (UNIT*)pLocal20, nLocal37);

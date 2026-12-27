@@ -2,7 +2,6 @@
 
 struct D2DynamicPathStrc;
 struct D2SkillStrc;
-struct Object_1409E8D60;
 struct ROOM;
 struct UNIT;
 struct Object_14072FA10;
@@ -30,7 +29,9 @@ int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 void sub_00000001409D5F20(D2SkillStrc*, int);   // 0x00000001409D5F20
 int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
 int SKILLS_CheckIfCanLeapTo(UNIT*, UNIT*, int*, int*, unsigned char);   // 0x00000001409D9520
-void* sub_00000001409E8D60(Object_1409E8D60*);   // 0x00000001409E8D60
+// iblis: differs the types here are placeholders, and the code is the same
+void* sub_00000001409E8D60(D2DynamicPathStrc*);   // 0x00000001409E8D60
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E9F90(UNIT*);   // 0x00000001409E9F90
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
@@ -39,6 +40,7 @@ int sub_00000001409F6A00(void*, void*);   // 0x00000001409F6A00
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_00000001409FDE50(UNIT*, UNIT*, int, int*);   // 0x00000001409FDE50
 int sub_0000000140A35960(void*, unsigned short, unsigned short, unsigned short*, unsigned short*, int, int);   // 0x0000000140A35960
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140A364D0(void*, int, int, int, int);   // 0x0000000140A364D0
 
 // one object in the frame
@@ -92,7 +94,7 @@ int sub_000000014072FA10(void* pArg1, int nArg2, int nArg3)
     Group_14072FA10_12 tGroup12;
     tGroup12.nLocal12 = (unsigned short)UnitGetGameY((UNIT*)pArg1);
     tGroup12.nLocal13 = (unsigned short)UnitGetGameX((UNIT*)pArg1);
-    void* pLocal14 = sub_00000001409E8D60((Object_1409E8D60*)pLocal8);
+    void* pLocal14 = sub_00000001409E8D60((D2DynamicPathStrc*)pLocal8);
     if (!sub_0000000140A35960(pLocal14, tGroup12.nLocal13, tGroup12.nLocal12, &nLocal9, &nLocal10, nLocal11, 0))
     {
         return 0;

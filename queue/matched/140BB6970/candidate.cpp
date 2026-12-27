@@ -4,12 +4,11 @@ struct D2GameStrc;
 struct Object_140CAAA80;
 struct ROOM;
 struct UNIT;
-struct Object_140BB6970;
 struct Object_140BB6970_1;
-struct Object_140BB6970
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140BB6970_1
 {
@@ -24,24 +23,25 @@ struct Inner_141321170
 extern char g_0000000145D04FE3[];   // 0x0000000145D04FE3
 void* Allocator_143E5C680(void*);   // 0x0000000140335370
 void* c_str(void*);   // 0x000000014033DC20
-void* sub_0000000140383FB0(void*, void*, void*);   // 0x0000000140383FB0
+void* Object_140383FB0(void*, void*, void*);   // 0x0000000140383FB0
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int DataTablesGetMonsterCount(unsigned char);   // 0x00000001403A8560
-void* sub_00000001404109E0(void*, void*, ...);   // 0x00000001404109E0
+void* Format(void*, void*, ...);   // 0x00000001404109E0
 int RoomGetLevelID(void*);   // 0x000000014090C630
 int sub_000000014090D260(int);   // 0x000000014090D260
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void sub_0000000140BB52B0(void*, void*, void*);   // 0x0000000140BB52B0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140C8F820(D2GameStrc*, int);   // 0x0000000140C8F820
 bool sub_0000000140CAAA80(Object_140CAAA80*, int, int, short, void*);   // 0x0000000140CAAA80
 int sub_0000000143A6B4B0(char const*);   // 0x0000000143A6B4B0
 
 // 0x0000000140BB6970
-int sub_0000000140BB6970(Object_140BB6970* pArg1, void* pArg2, void* pArg3)
+int sub_0000000140BB6970(D2GameStrc* pArg1, void* pArg2, void* pArg3)
 {
     int nLocal1 = sub_0000000143A6B4B0((char const*)pArg3);
-    if (nLocal1 <= -1 || nLocal1 >= DataTablesGetMonsterCount(pArg1->n106))
+    if (nLocal1 <= -1 || nLocal1 >= DataTablesGetMonsterCount(pArg1->gameVersion))
     {
         return 0;
     }
@@ -55,8 +55,8 @@ int sub_0000000140BB6970(Object_140BB6970* pArg1, void* pArg2, void* pArg3)
     {
         unsigned char nLocal5;
         Object_140BB6970_1 tLocal4;
-        sub_0000000140383FB0(&tLocal4, g_0000000145D04FE3, Allocator_143E5C680(&nLocal5));
-        sub_00000001404109E0(&tLocal4, (void*)"%d", nLocal3);
+        Object_140383FB0(&tLocal4, g_0000000145D04FE3, Allocator_143E5C680(&nLocal5));
+        Format(&tLocal4, (void*)"%d", nLocal3);
         sub_0000000140BB52B0(pArg1, pArg2, c_str(&tLocal4));
         ((Inner_141321170*)(&tLocal4))->Inner_141321170::~Inner_141321170();
     }

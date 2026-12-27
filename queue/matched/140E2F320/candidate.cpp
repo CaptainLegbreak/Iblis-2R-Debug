@@ -1,6 +1,5 @@
 // Raises the twelve segments of a bone prison around the target's place.
 struct D2DynamicPathStrc;
-struct Object_1409E8B60;
 struct UNIT;
 // iblis: std:c++17
 struct D2GameStrc
@@ -20,13 +19,15 @@ int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 void sub_0000000140CC45A0(void*, UNIT*, int, int, int, int);   // 0x0000000140CC45A0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-void sub_0000000140CC4750(void*, void*, void*);   // 0x0000000140CC4750
+void AIGENERAL_AllocMinionList(void*, void*, void*);   // 0x0000000140CC4750
 void sub_00000001409FBB80(void*, void*);   // 0x00000001409FBB80
+// iblis: differs the types here are placeholders, and the code is the same
 int PATH_GetDirectionBetweenPoints(int, int, int, int);   // 0x0000000140A65140
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
-void sub_00000001409E8B60(Object_1409E8B60*, unsigned char);   // 0x00000001409E8B60
+void sub_00000001409E8B60(D2DynamicPathStrc*, unsigned char);   // 0x00000001409E8B60
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E2F320
 int sub_0000000140E2F320(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel)
@@ -51,12 +52,12 @@ int sub_0000000140E2F320(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         else
         {
             sub_0000000140CC45A0(ptGame, hWall, UnitGetIdEx(hFirst, __FILE__, __LINE__), UnitGetType(hFirst), 0, 0);
-            sub_0000000140CC4750(ptGame, hFirst, hWall);
+            AIGENERAL_AllocMinionList(ptGame, hFirst, hWall);
         }
         sub_00000001409FBB80(hWall, hUnit);
         unsigned char nDirection = (unsigned char)PATH_GetDirectionBetweenPoints(UnitGetGameX(hWall), UnitGetGameY(hWall), nX, nY);
         D2DynamicPathStrc* hPath = sub_00000001409F41F0(hWall);
-        sub_00000001409E8B60((Object_1409E8B60*)hPath, nDirection);
+        sub_00000001409E8B60((D2DynamicPathStrc*)hPath, nDirection);
     }
     return 1;
 }

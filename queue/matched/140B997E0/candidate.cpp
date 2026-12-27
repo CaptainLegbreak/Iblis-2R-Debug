@@ -2,8 +2,6 @@
 
 struct D2ClientStrc;
 struct Object_140B997E0;
-struct Object_140C83E40;
-struct Object_140C83E80;
 struct UNIT;
 #pragma pack(push, 1)
 struct Object_140B997E0
@@ -25,10 +23,13 @@ void sub_0000000140B99F20(int);   // 0x0000000140B99F20
 void* ClientGetGame(void*);   // 0x0000000140C82120
 UNIT* CLIENTS_GetPlayerFromClient(D2ClientStrc*, int);   // 0x0000000140C82910
 int ClientGetState(void*);   // 0x0000000140C83BF0
-void sub_0000000140C83E40(Object_140C83E40*, void**);   // 0x0000000140C83E40
-void sub_0000000140C83E80(Object_140C83E80*, void**);   // 0x0000000140C83E80
+void sub_0000000140C83E40(D2ClientStrc*, void**);   // 0x0000000140C83E40
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140C83E80(D2ClientStrc*, void**);   // 0x0000000140C83E80
+// iblis: differs the types here are placeholders, and the code is the same
 void* ClientOpenFromId(int);   // 0x0000000140C84780
 void sub_0000000140C86120(void*, int);   // 0x0000000140C86120
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140CCBBA0(void*, void*);   // 0x0000000140CCBBA0
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
@@ -45,8 +46,8 @@ void sub_0000000140B997E0(int nArg1, int nArg2)
         {
             void* pLocal3 = nullptr;
             void* pLocal4 = nullptr;
-            sub_0000000140C83E40((Object_140C83E40*)pLocal1, &pLocal3);
-            sub_0000000140C83E80((Object_140C83E80*)pLocal1, &pLocal4);
+            sub_0000000140C83E40((D2ClientStrc*)pLocal1, &pLocal3);
+            sub_0000000140C83E80((D2ClientStrc*)pLocal1, &pLocal4);
             Object_140B997E0 tLocal5 = {};
             tLocal5.n00 = 90;
             tLocal5.n01 = 3;

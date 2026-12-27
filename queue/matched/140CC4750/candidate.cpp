@@ -3,14 +3,13 @@
 struct D2AiControlStrc;
 struct UNIT;
 struct Object_140CC4750;
-struct Object_140CC4750_1;
 struct Object_140CC4750
 {
     int n00;                            // 0x00
     char _unk0x04[0x4];
     void* p08;                          // 0x08
 };
-struct Object_140CC4750_1
+struct D2AiControlStrc
 {
     char _unk0x00[0x70];
     void* p70;                          // 0x70
@@ -29,7 +28,7 @@ void AIGENERAL_AllocMinionList(void* pArg1, void* pArg2, void* pArg3)
     {
         return;
     }
-    Object_140CC4750_1* pLocal1 = (Object_140CC4750_1*)CMNACCESS_GetMonsterUnk30((UNIT*)pArg2);
+    D2AiControlStrc* pLocal1 = (D2AiControlStrc*)CMNACCESS_GetMonsterUnk30((UNIT*)pArg2);
     Object_140CC4750* pLocal2 = (Object_140CC4750*)sub_0000000140CC6880(sub_0000000141A00380());
     pLocal2->n00 = UnitGetIdEx((UNIT*)pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiGeneral.cpp", 520);
     if (pLocal1->p70)

@@ -2,10 +2,10 @@
 
 struct D2GameStrc;
 struct D2SeedStrc;
-struct Object_140F05760;
-struct Object_140F05760_1;
+struct D2PetGoalStrc;
+struct D2PetAiParamsStrc;
 struct UNIT;
-struct Object_140F05760
+struct D2PetGoalStrc
 {
     char _unk0x00[0x10];
     int n10;                                // 0x10
@@ -16,19 +16,22 @@ struct Object_140F05760
 };
 
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 void* bcMax(void*, void*);   // 0x00000001404AA3B0
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
-bool sub_0000000140F05760(D2GameStrc*, UNIT*, Object_140F05760_1*, Object_140F05760*, Object_140F05760*);   // 0x0000000140F05760
+bool sub_0000000140F05760(D2GameStrc*, UNIT*, D2PetAiParamsStrc*, D2PetGoalStrc*, D2PetGoalStrc*);   // 0x0000000140F05760
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140F0AA30(int);   // 0x0000000140F0AA30
-void* sub_0000000140F0EC00(void*);   // 0x0000000140F0EC00
-void* sub_0000000140F0EF70(void*);   // 0x0000000140F0EF70
+void* begin(void*);   // 0x0000000140F0EC00
+void* end(void*);   // 0x0000000140F0EF70
 
 // 0x0000000140F05C10
-bool sub_0000000140F05C10(D2GameStrc* pArg1, UNIT* pArg2, Object_140F05760_1* pArg3, Object_140F05760* pArg4, void* pArg5)
+bool sub_0000000140F05C10(D2GameStrc* pArg1, UNIT* pArg2, D2PetAiParamsStrc* pArg3, D2PetGoalStrc* pArg4, void* pArg5)
 {
-    Object_140F05760* pLocal1 = nullptr;
+    D2PetGoalStrc* pLocal1 = nullptr;
     int nLocal2 = 0;
-    for (Object_140F05760* pLocal3 = (Object_140F05760*)sub_0000000140F0EC00(pArg5); (void*)pLocal3 != (void*)sub_0000000140F0EF70(pArg5); ++pLocal3)
+    for (D2PetGoalStrc* pLocal3 = (D2PetGoalStrc*)begin(pArg5); (void*)pLocal3 != (void*)end(pArg5); ++pLocal3)
     {
         if (pLocal3->n10 == sub_0000000140F0AA30(0x80000000))
             continue;
@@ -48,7 +51,7 @@ bool sub_0000000140F05C10(D2GameStrc* pArg1, UNIT* pArg2, Object_140F05760_1* pA
     {
         D2SeedStrc* pLocal5 = UNITS_GetSeed(pArg2);
         int nLocal6 = sub_0000000140491090(pLocal5, nLocal2);
-        for (Object_140F05760* pLocal7 = (Object_140F05760*)sub_0000000140F0EC00(pArg5); (void*)pLocal7 != (void*)sub_0000000140F0EF70(pArg5); ++pLocal7)
+        for (D2PetGoalStrc* pLocal7 = (D2PetGoalStrc*)begin(pArg5); (void*)pLocal7 != (void*)end(pArg5); ++pLocal7)
         {
             if (pLocal7->n10 == sub_0000000140F0AA30(0x80000000) || pLocal7->n10 == sub_0000000140F0AA30(0x7FFFFFFF))
                 continue;

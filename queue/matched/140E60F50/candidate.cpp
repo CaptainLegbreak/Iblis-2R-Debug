@@ -3,8 +3,6 @@
 
 struct D2DynamicPathStrc;
 struct D2SkillsTxt;
-struct Object_1409E9060;
-struct Object_1409E9090;
 struct Object_140C9ED20;
 struct ROOM;
 struct Room;
@@ -19,11 +17,14 @@ struct D2GameStrc
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_0000000140BF38C0(UNIT*, int, int, int, void*, void*, void*);   // 0x0000000140BF38C0
-UNIT* Validate(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
-int sub_00000001409E9090(Object_1409E9090*);   // 0x00000001409E9090
+int sub_00000001409E9090(D2DynamicPathStrc*);   // 0x00000001409E9090
+// iblis: differs the types here are placeholders, and the code is the same
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
-int sub_00000001409E9060(Object_1409E9060*);   // 0x00000001409E9060
+int sub_00000001409E9060(D2DynamicPathStrc*);   // 0x00000001409E9060
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 int sub_0000000140CA4480(void*, void*, int, int, UNIT*, int, unsigned short);   // 0x0000000140CA4480
@@ -40,16 +41,16 @@ int sub_0000000140E60F50(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     D2_ASSERT(nMonster >= 0);
     if (nMonster < 0)
         return 0;
-    UNIT* hTarget = Validate(ptGame, hUnit);
+    UNIT* hTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
     if (!hTarget)
     {
         D2DynamicPathStrc* hPath = sub_00000001409F41F0(hUnit);
         if (!hPath)
             return 0;
-        int nTargetType = sub_00000001409E9090((Object_1409E9090*)hPath);
+        int nTargetType = sub_00000001409E9090((D2DynamicPathStrc*)hPath);
         if (nTargetType != 2)
             return 0;
-        UNIT* hObject = (UNIT*)SUNIT_GetServerUnit((Object_140C9ED20*)ptGame, 2, sub_00000001409E9060((Object_1409E9060*)hPath));
+        UNIT* hObject = (UNIT*)SUNIT_GetServerUnit((Object_140C9ED20*)ptGame, 2, sub_00000001409E9060((D2DynamicPathStrc*)hPath));
         if (!hObject)
             return 0;
         hTarget = hObject;

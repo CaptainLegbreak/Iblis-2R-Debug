@@ -3,8 +3,8 @@
 struct Object_14051B7C0;
 struct Object_14051B7C0_1;
 struct Object_14051B7C0_2;
-struct Object_14051B7C0_3;
-struct Object_14051B7C0_3
+struct D2GameStrc;
+struct D2GameStrc
 {
     void* _unk0x00[3];
 };
@@ -31,7 +31,7 @@ void* sub_0000000140519C20(void*, void*);   // 0x0000000140519C20
 void sub_000000014051B300(void*, void*);   // 0x000000014051B300
 
 // 0x000000014051B7C0
-void* sub_000000014051B7C0(Object_14051B7C0* pArg1, Object_14051B7C0_3* pArg2, Object_14051B7C0_2* pArg3)
+void* sub_000000014051B7C0(Object_14051B7C0* pArg1, D2GameStrc* pArg2, Object_14051B7C0_2* pArg3)
 {
     unsigned char nLocal1;
     unsigned char nLocal2;
@@ -43,7 +43,7 @@ void* sub_000000014051B7C0(Object_14051B7C0* pArg1, Object_14051B7C0_3* pArg2, O
     {
         if (pLocal5 == pArg3->p00)
         {
-            Object_14051B7C0_3 tLocal6;
+            D2GameStrc tLocal6;
             sub_0000000140517640(&tLocal6, pLocal5, pLocal3, &pArg1->p08[pArg1->n00]);
             sub_0000000140518D40(&tLocal6);
             Object_14051B7C0_1* pLocal7 = pLocal5->p00;

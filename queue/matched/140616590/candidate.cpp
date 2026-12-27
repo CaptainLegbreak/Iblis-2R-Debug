@@ -4,13 +4,12 @@ struct D2DynamicPathStrc;
 struct Object_140616340_7;
 struct UNIT;
 struct Object_140616590;
-struct Object_140616590_1;
 struct Object_140616590
 {
     unsigned short n00;                 // 0x00
     unsigned short n02;                 // 0x02
 };
-struct Object_140616590_1
+struct D2DynamicPathStrc
 {
     char _unk0x00[0xA0];
     int nA0;                            // 0xA0
@@ -32,7 +31,7 @@ unsigned char sub_0000000140616590(void* pArg1, void* pArg2, int nArg3, unsigned
         tLocal2.n00 = nArg4;
         tLocal2.n02 = nArg5;
         sub_0000000140616340(pArg1, pArg2, (Object_140616340_7*)(&tLocal2));
-        Object_140616590_1* pLocal3 = (Object_140616590_1*)sub_00000001409F41F0((UNIT*)pArg1);
+        D2DynamicPathStrc* pLocal3 = (D2DynamicPathStrc*)sub_00000001409F41F0((UNIT*)pArg1);
         int nLocal4 = sub_00000001409E86B0((D2DynamicPathStrc*)pLocal3);
         nLocal1 = sub_000000014049AE50((UNIT*)pArg1, tLocal2.n00, tLocal2.n02) ? true : false;
         if (!nLocal1 && pLocal3->nA0 != nLocal4)

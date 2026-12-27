@@ -1,14 +1,14 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct Object_140AD4390;
-struct Object_140AD4390_1;
+struct D2DynamicPathStrc;
 struct Object_140AD4390_2;
 struct Object_140AD4390_2
 {
     int n00;                                // 0x00
     char _unk0x04[0x28];
 };
-struct Object_140AD4390_1
+struct D2DynamicPathStrc
 {
     char _unk0x00[0x388];
     Object_140AD4390* p388;                 // 0x388
@@ -25,7 +25,7 @@ struct Object_140AD4390
 int sub_0000000140367DA0();   // 0x0000000140367DA0
 
 // 0x0000000140AD4390
-void sub_0000000140AD4390(Object_140AD4390_1* pArg1)
+void sub_0000000140AD4390(D2DynamicPathStrc* pArg1)
 {
     Object_140AD4390* pLocal1 = pArg1->p388;
     if (!pLocal1 || !pLocal1->n164)

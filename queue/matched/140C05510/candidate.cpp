@@ -9,50 +9,45 @@
 
 struct D2ItemsTxt;
 struct D2SeedStrc;
-struct Object_1409176B0;
+struct D2StatListExStrc;
 struct Object_140C0F6B0;
-struct Object_140C0F6B0_1;
-struct Object_140C0F6B0_2;
+struct D2GameStrc;
+struct D2ItemDropStrc;
 struct UNIT;
 struct Object_140C05510;
-struct Object_140C05510_1;
-struct Object_140C05510_2;
-struct Object_140C05510_3;
-struct Object_140C05510_4;
+struct D2ItemCreateStrc;
 struct Object_140C05510
 {
     void* p00;                          // 0x00
 };
-struct Object_140C05510_1
+struct D2ItemCreateStrc
 {
     char _unk0x00[0x18];
-    int n18;                            // 0x18
+    int nItemLevel;                     // 0x18
     char _unk0x1C[0x48];
     int n64;                            // 0x64
 };
-struct Object_140C05510_2
+struct D2GameStrc
 {
     char _unk0x00[0x104];
-    unsigned char n104;                 // 0x104
+    unsigned char bDifficultyLevel;     // 0x104
     char _unk0x105[0x1];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
-struct Object_140C05510_3
+struct D2ItemsTxt
 {
     char _unk0x00[0xE0];
     int nE0;                            // 0xE0
     char _unk0xE4[0x3C];
     unsigned char n120;                 // 0x120
     unsigned char n121;                 // 0x121
-};
-struct Object_140C05510_4
-{
-    char _unk0x00[0x13A];
+    char _unk0x122[0x18];
     unsigned char n13A;                 // 0x13A
-    unsigned char n13B;                 // 0x13B
+    unsigned char bQuestDifficulty;     // 0x13B
 };
 
-void sub_0000000140911120(UNIT*, Object_1409176B0*, int);   // 0x0000000140911120
+void sub_0000000140911120(UNIT*, D2StatListExStrc*, int);   // 0x0000000140911120
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409127B0(UNIT*, int, int, unsigned short);   // 0x00000001409127B0
 void* sub_0000000140912D10(UNIT*, int, int);   // 0x0000000140912D10
 // iblis: differs the caller takes 8 bytes
@@ -65,6 +60,7 @@ D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int sub_0000000140A20210(void*, int);   // 0x0000000140A20210
 int sub_0000000140A3ED60(void*, int);   // 0x0000000140A3ED60
 void ItemSetFlags(UNIT*, int, int);   // 0x0000000140A40250
+// iblis: differs the types here are placeholders, and the code is the same
 int ITEMSIsA(UNIT*, int);   // 0x0000000140A411A0
 int ITEMSGetType(void*);   // 0x0000000140A42620
 int sub_0000000140A45060(UNIT*);   // 0x0000000140A45060
@@ -77,19 +73,20 @@ void sub_0000000140B1C5C0(UNIT*);   // 0x0000000140B1C5C0
 void sub_0000000140BC3370(UNIT*, int, int);   // 0x0000000140BC3370
 void sub_0000000140C0D0E0(UNIT*);   // 0x0000000140C0D0E0
 void sub_0000000140C0D200(UNIT*);   // 0x0000000140C0D200
-int ITEMMODE_AssignItemQualityAndProperties(Object_140C0F6B0_1*, Object_140C0F6B0*, Object_140C0F6B0_2*);   // 0x0000000140C0F6B0
+int ITEMMODE_AssignItemQualityAndProperties(D2GameStrc*, Object_140C0F6B0*, D2ItemDropStrc*);   // 0x0000000140C0F6B0
+// iblis: differs the types here are placeholders, and the code is the same
 void ITEMS_RollVarInvGfx(void*);   // 0x0000000140C10400
 
 // 0x0000000140C05510
-int D2GAME_InitItemStats(Object_140C05510_2* pArg1, Object_140C05510* pArg2, Object_140C05510_1* pArg3, int nArg4)
+int D2GAME_InitItemStats(D2GameStrc* pArg1, Object_140C05510* pArg2, D2ItemCreateStrc* pArg3, int nArg4)
 {
     if (ITEMSGetType(pArg2->p00) == 4)
     {
         int nLocal1 = 1;
         if (pArg3)
         {
-            int nLocal2 = pArg3->n18;
-            nLocal1 = sub_0000000140A3ED60(UNITS_GetSeed((UNIT*)pArg2->p00), pArg3->n18 * 5) + nLocal2;
+            int nLocal2 = pArg3->nItemLevel;
+            nLocal1 = sub_0000000140A3ED60(UNITS_GetSeed((UNIT*)pArg2->p00), pArg3->nItemLevel * 5) + nLocal2;
             if (nLocal1 <= 0)
             {
                 nLocal1 = 1;
@@ -123,7 +120,7 @@ int D2GAME_InitItemStats(Object_140C05510_2* pArg1, Object_140C05510* pArg2, Obj
         }
         else
         {
-            Object_140C05510_3* ptItemStats = (Object_140C05510_3*)DataTables_GetItemsTxt(pArg1->n106, UnitGetClassEx((UNIT*)pArg2->p00, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0x6D0));
+            D2ItemsTxt* ptItemStats = (D2ItemsTxt*)DataTables_GetItemsTxt(pArg1->gameVersion, UnitGetClassEx((UNIT*)pArg2->p00, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0x6D0));
 #line 1745 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp"
             D2_ASSERT_TEXT(ptItemStats, "ptItemStats");
             unsigned int nLocal7;
@@ -205,17 +202,17 @@ int D2GAME_InitItemStats(Object_140C05510_2* pArg1, Object_140C05510* pArg2, Obj
     int nLocal16 = 1;
     if (nArg4 && pArg3)
     {
-        nLocal16 = ITEMMODE_AssignItemQualityAndProperties((Object_140C0F6B0_1*)pArg1, (Object_140C0F6B0*)pArg2, (Object_140C0F6B0_2*)pArg3);
-        Object_140C05510_4* pLocal17 = (Object_140C05510_4*)DataTables_GetItemsTxt(pArg1->n106, UnitGetClassEx((UNIT*)pArg2->p00, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0x728));
-        if (pLocal17 && pLocal17->n13A && pLocal17->n13B)
+        nLocal16 = ITEMMODE_AssignItemQualityAndProperties((D2GameStrc*)pArg1, (Object_140C0F6B0*)pArg2, (D2ItemDropStrc*)pArg3);
+        D2ItemsTxt* pLocal17 = (D2ItemsTxt*)DataTables_GetItemsTxt(pArg1->gameVersion, UnitGetClassEx((UNIT*)pArg2->p00, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0x728));
+        if (pLocal17 && pLocal17->n13A && pLocal17->bQuestDifficulty)
         {
             void* pLocal18 = sub_0000000140912D10((UNIT*)pArg2->p00, 0, 64);
             if (!pLocal18)
             {
                 pLocal18 = sub_0000000140914660(64, 0, 4, UnitGetIdEx((UNIT*)pArg2->p00, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0x72E));
-                sub_0000000140911120((UNIT*)pArg2->p00, (Object_1409176B0*)pLocal18, 1);
+                sub_0000000140911120((UNIT*)pArg2->p00, (D2StatListExStrc*)pLocal18, 1);
             }
-            StatListSetStat(pArg1->n106, pLocal18, 356, pArg1->n104, 0);
+            StatListSetStat(pArg1->gameVersion, pLocal18, 356, pArg1->bDifficultyLevel, 0);
             ItemSetFlags((UNIT*)pArg2->p00, 16, 1);
         }
     }

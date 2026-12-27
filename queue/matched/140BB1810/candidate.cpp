@@ -1,7 +1,6 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct D2ClientStrc;
-struct Object_140C83E80;
 struct UNIT;
 struct Object_140BB1810;
 #pragma pack(push, 1)
@@ -18,7 +17,8 @@ struct Object_140BB1810
 #pragma pack(pop)
 
 void sub_0000000140C78770(void*, void*);   // 0x0000000140C78770
-void sub_0000000140C83E80(Object_140C83E80*, void**);   // 0x0000000140C83E80
+void sub_0000000140C83E80(D2ClientStrc*, void**);   // 0x0000000140C83E80
+// iblis: differs the types here are placeholders, and the code is the same
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 
 // 0x0000000140BB1810
@@ -29,7 +29,7 @@ int sub_0000000140BB1810(void* pArg1, void* pArg2, void* pArg3)
     tLocal1.n01 = 12;
     tLocal1.n02 = 0;
     tLocal1.n03 = 1;
-    sub_0000000140C83E80((Object_140C83E80*)UnitGetClient((UNIT*)pArg2), (void**)(&tLocal1.n08));
+    sub_0000000140C83E80((D2ClientStrc*)UnitGetClient((UNIT*)pArg2), (void**)(&tLocal1.n08));
     sub_0000000140C78770(UnitGetClient((UNIT*)pArg2), &tLocal1);
     return 1;
 }

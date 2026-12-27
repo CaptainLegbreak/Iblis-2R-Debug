@@ -2,7 +2,6 @@
 
 struct D2AiControlStrc;
 struct Object_14090BDD0;
-struct Object_140E90570;
 struct ROOM;
 struct UNIT;
 
@@ -10,7 +9,8 @@ int sub_000000014090BDD0(Object_14090BDD0*);   // 0x000000014090BDD0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
-int sub_0000000140E90570(Object_140E90570*, unsigned short);   // 0x0000000140E90570
+int sub_0000000140E90570(D2AiControlStrc*, unsigned short);   // 0x0000000140E90570
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140F0AA50(int);   // 0x0000000140F0AA50
 
 // 0x0000000140F026A0
@@ -33,7 +33,7 @@ unsigned char sub_0000000140F026A0(UNIT* pArg1, UNIT* pArg2, unsigned int nArg3,
     *pArg8 = 1;
     if (sub_000000014090BDD0((Object_14090BDD0*)UnitGetRoom(pArg1)))
         return 0;
-    else if (UnitGetType(pArg2) != 1 || sub_0000000140E90570((Object_140E90570*)CMNACCESS_GetMonsterUnk30(pArg2), 8))
+    else if (UnitGetType(pArg2) != 1 || sub_0000000140E90570((D2AiControlStrc*)CMNACCESS_GetMonsterUnk30(pArg2), 8))
         return 0;
     return 1;
 }

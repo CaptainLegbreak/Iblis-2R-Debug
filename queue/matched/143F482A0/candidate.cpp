@@ -9,8 +9,7 @@
 
 struct D2ClientGlobalsStrc;
 struct D2SkillStrc;
-struct Object_1409D5080;
-struct Object_143F482A0;
+struct D2SkillsTxt;
 struct Object_143F482A0_1;
 struct UNIT;
 struct Object_143F482A0_1
@@ -18,7 +17,7 @@ struct Object_143F482A0_1
     char _unk0x00[0x5];
     char c05;                               // 0x05
 };
-struct Object_143F482A0
+struct D2SkillsTxt
 {
     short n00;                              // 0x00
     char _unk0x02[0x22];
@@ -39,8 +38,9 @@ void* sub_000000014038E6C0(unsigned char, int);   // 0x000000014038E6C0
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 bool sub_0000000140742F70(D2AssertSite*, const char*, D2SkillStrc* const&);   // 0x0000000140742F70
 bool sub_00000001407430D0(D2AssertSite*, const char*, D2SkillStrc* const&);   // 0x00000001407430D0
-int sub_00000001409D5080(Object_1409D5080*, int*, int*, int*, int*);   // 0x00000001409D5080
-void* sub_00000001409D5A20(void*);   // 0x00000001409D5A20
+int sub_00000001409D5080(D2SkillStrc*, int*, int*, int*, int*);   // 0x00000001409D5080
+// iblis: differs the types here are placeholders, and the code is the same
+void* SKILLS_GetSkillsTxtRecordFromSkill(void*);   // 0x00000001409D5A20
 int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
 int sub_00000001409D7780(void*);   // 0x00000001409D7780
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
@@ -51,7 +51,7 @@ int sub_0000000143F482A0(D2SkillStrc* pArg1, unsigned char nArg2, int nArg3)
     unsigned char nLocal1 = UnitGetControl(sub_0000000140367E00()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(sub_0000000140367E00())) : GetGlobalInitParams()->n9CF;
     if (!pArg1 || SKILLS_GetFlags(pArg1) & 8)
         return 7;
-    Object_143F482A0* pLocal2 = (Object_143F482A0*)sub_00000001409D5A20(pArg1);
+    D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(pArg1);
     if (!pLocal2)
     {
 #line 713 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillsTreePanel.cpp"
@@ -69,7 +69,7 @@ int sub_0000000143F482A0(D2SkillStrc* pArg1, unsigned char nArg2, int nArg3)
         return 7;
     if (pLocal2->an24[0] & gdwBitMasks[4])
         return 7;
-    if (sub_00000001409D5080((Object_1409D5080*)pArg1, nullptr, nullptr, nullptr, nullptr))
+    if (sub_00000001409D5080((D2SkillStrc*)pArg1, nullptr, nullptr, nullptr, nullptr))
         return 5;
     if (pLocal2->an24[4] & gdwBitMasks[4])
     {

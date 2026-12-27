@@ -2,7 +2,7 @@
 #include "D2Assert.h"
 
 struct D2SeedStrc;
-struct Object_140C241D0_1;
+struct D2DamageStrc;
 struct Object_140C25E40;
 struct Object_140E770C0_1;
 struct UNIT;
@@ -35,27 +35,33 @@ struct Object_140C25E40
 };
 
 void* sub_000000014040F460(int, int, int, void*, int);   // 0x000000014040F460
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140491050(void*, int, int);   // 0x0000000140491050
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_0000000140912590(void*, int, unsigned short);   // 0x0000000140912590
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetAlignment(UNIT*);   // 0x00000001409136A0
-int sub_00000001409D7DD0(void*, void*, void*, int);   // 0x00000001409D7DD0
+int SKILLS_GetWeaponMasteryBonus(void*, void*, void*, int);   // 0x00000001409D7DD0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
-unsigned int MonsterIsHireable(UNIT*);   // 0x0000000140ADCFD0
+unsigned int MONSTERS_GetHirelingAct(UNIT*);   // 0x0000000140ADCFD0
 UNIT* sub_0000000140BE2AC0(UNIT*);   // 0x0000000140BE2AC0
 void sub_0000000140BE2AE0(UNIT*, int);   // 0x0000000140BE2AE0
 void sub_0000000140BE2D50(UNIT*, int);   // 0x0000000140BE2D50
 int sub_0000000140C22840(UNIT*, int, UNIT*, int, int, int, int, unsigned char);   // 0x0000000140C22840
 void* sub_0000000140C23EE0(void*, void*, unsigned char);   // 0x0000000140C23EE0
-int sub_0000000140C241D0(void*, int, void*, void*, Object_140C241D0_1*);   // 0x0000000140C241D0
-int sub_0000000140C24290(void*, int, int, int, int, int);   // 0x0000000140C24290
+int sub_0000000140C241D0(void*, int, void*, void*, D2DamageStrc*);   // 0x0000000140C241D0
+// iblis: differs the types here are placeholders, and the code is the same
+int SUNITDMG_RollDamageValueInRange(void*, int, int, int, int, int);   // 0x0000000140C24290
 int sub_0000000140C24390(void*, int, int, int, int, int, int);   // 0x0000000140C24390
 void sub_0000000140C25DD0(void*, void*, void*);   // 0x0000000140C25DD0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C25E40(UNIT*, void*, Object_140C25E40*);   // 0x0000000140C25E40
-void sub_0000000140C25EF0(void*, void*, void*);   // 0x0000000140C25EF0
-void sub_0000000140C26060(void*, void*);   // 0x0000000140C26060
+void SUNITDMG_AddMonTypeDamagePercent(void*, void*, void*);   // 0x0000000140C25EF0
+// iblis: differs the types here are placeholders, and the code is the same
+void SUNITDMG_ApplyDamageTargetAc(void*, void*);   // 0x0000000140C26060
 void D2GAME_MONSTER_ApplyCriticalDamage(UNIT*, void*, Object_140E770C0_1*);   // 0x0000000140E770C0
 
 // 0x0000000140C21650
@@ -73,10 +79,10 @@ void sub_0000000140C21650(void* pArg1, UNIT* hAttacker, UNIT* hEnemy, Object_140
     pArg4->n00 |= 32;
     if ((nLocal1 == 0 || StatsGetAlignment(hAttacker) == 2) && nLocal2 == 1)
     {
-        sub_0000000140C26060(hAttacker, hEnemy);
+        SUNITDMG_ApplyDamageTargetAc(hAttacker, hEnemy);
         sub_0000000140C25DD0(hAttacker, hEnemy, pArg4);
         sub_0000000140C25E40(hAttacker, hEnemy, pArg4);
-        sub_0000000140C25EF0(hAttacker, hEnemy, pArg4);
+        SUNITDMG_AddMonTypeDamagePercent(hAttacker, hEnemy, pArg4);
     }
     if (!(pArg4->n00 & 1))
     {
@@ -87,7 +93,7 @@ void sub_0000000140C21650(void* pArg1, UNIT* hAttacker, UNIT* hEnemy, Object_140
             UNIT* pLocal4 = sub_0000000140BE2AC0(hAttacker);
             if (pLocal4)
             {
-                int nLocal5 = sub_00000001409D7DD0(hAttacker, pLocal4, nullptr, 2);
+                int nLocal5 = SKILLS_GetWeaponMasteryBonus(hAttacker, pLocal4, nullptr, 2);
                 int nLocal6;
                 if (nLocal5 > 0 && (nLocal6 = sub_0000000140491050(UNITS_GetSeed(hAttacker), 0, 100)) < nLocal5)
                     nLocal3 = 1;
@@ -127,7 +133,7 @@ void sub_0000000140C21650(void* pArg1, UNIT* hAttacker, UNIT* hEnemy, Object_140
         pArg4->n34 = sub_0000000140C24390(hAttacker, 54, 55, 331, 0, 0, pArg4->n34);
         pArg4->n30 = sub_0000000140C24390(hAttacker, 52, 53, 357, 0, 0, pArg4->n30);
     }
-    unsigned int nLocal11 = MonsterIsHireable(hAttacker);
+    unsigned int nLocal11 = MONSTERS_GetHirelingAct(hAttacker);
     if (nLocal1 == 1 && nLocal11 == 0)
     {
         if (!(pArg4->n00 & 4))
@@ -176,7 +182,7 @@ void sub_0000000140C21650(void* pArg1, UNIT* hAttacker, UNIT* hEnemy, Object_140
     int nLocal24 = 0;
     if (nLocal23 > 0)
         nLocal24 = StatsGetCurrentStat(hAttacker, 332, 0);
-    pArg4->n38 = sub_0000000140C24290(hAttacker, nLocal22, nLocal23, nLocal24, nLocal24, pArg4->n38) * nArg6 / 128;
+    pArg4->n38 = SUNITDMG_RollDamageValueInRange(hAttacker, nLocal22, nLocal23, nLocal24, nLocal24, pArg4->n38) * nArg6 / 128;
     if (pArg4->n38 != 0)
     {
         int nLocal25 = StatsGetCurrentStat(hAttacker, 101, 0);
@@ -204,7 +210,7 @@ void sub_0000000140C21650(void* pArg1, UNIT* hAttacker, UNIT* hEnemy, Object_140
         int nLocal32 = pArg4->n12C;
         pArg4->n12C = nLocal32 + nLocal31;
     }
-    int nLocal33 = sub_0000000140C24290(hAttacker, 316, 317, 0, 0, pArg4->n24 * nArg6) / 128;
+    int nLocal33 = SUNITDMG_RollDamageValueInRange(hAttacker, 316, 317, 0, 0, pArg4->n24 * nArg6) / 128;
     int nLocal34 = pArg4->n24;
     pArg4->n24 = nLocal34 + nLocal33;
     if (pArg4->n28 != 0)
@@ -214,7 +220,7 @@ void sub_0000000140C21650(void* pArg1, UNIT* hAttacker, UNIT* hEnemy, Object_140
         pArg4->n28 = nLocal36 + nLocal35;
     }
     if ((nLocal1 == 0 || nLocal11 != 0) && !(pArg4->n04 & 0x20))
-        sub_0000000140C241D0(pArg1, 3, hEnemy, hAttacker, (Object_140C241D0_1*)pArg4);
+        sub_0000000140C241D0(pArg1, 3, hEnemy, hAttacker, (D2DamageStrc*)pArg4);
     if (pArg4->n149 > 0)
     {
         int nLocal37 = (int)sub_000000014040F460(pArg4->n18, pArg4->n14C, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp", 0x4B2);

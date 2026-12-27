@@ -7,10 +7,8 @@ struct D2SkillsTxt;
 struct D2StatListStrc;
 struct D2UnitStrc;
 struct Game;
-struct Object_1401B5340;
-struct Object_140914A40;
-struct Object_140915950;
 struct UNIT;
+struct Object_140915950;
 struct Unit;
 struct D2SkillsTxt
 {
@@ -32,21 +30,25 @@ struct D2SkillStrc
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
+// iblis: differs the types here are placeholders, and the code is the same
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
-void sub_0000000140914A40(Object_140914A40*, int);   // 0x0000000140914A40
+void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
+// iblis: differs the types here are placeholders, and the code is the same
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
 // iblis: differs its verified types are not declared in this unit
 void sub_0000000140915950(Object_140915950*, void*);   // 0x0000000140915950
 void sub_00000001409164B0(void*, int);   // 0x00000001409164B0
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 void sub_0000000140C9C6A0(D2GameStrc*, UNIT*, int);   // 0x0000000140C9C6A0
 void sub_0000000140E229A0(unsigned char, void*, int, void*);   // 0x0000000140E229A0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E22370
 int sub_0000000140E22370(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4)
@@ -59,7 +61,7 @@ int sub_0000000140E22370(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     D2_ASSERT(pSkill);
     if (UnitGetType(pArg2) == 1)
     {
-        int nLocal2 = sub_0000000140AE7590(pArg1->n106, (Object_1401B5340*)pArg2, pLocal1->an190[1], nArg3, nArg4);
+        int nLocal2 = sub_0000000140AE7590(pArg1->n106, (UNIT*)pArg2, pLocal1->an190[1], nArg3, nArg4);
         nLocal2 = nLocal2 < 1 ? 1 : nLocal2;
         pSkill->n28 = pArg1->n170 + nLocal2;
     }
@@ -76,8 +78,8 @@ int sub_0000000140E22370(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4)
         sub_0000000140911120(pArg2, pLocal3, 1);
         StatListSetStat(pArg1->n106, pLocal3, 350, nArg3, 0);
         sub_0000000140915950((Object_140915950*)pLocal3, (void*)sub_0000000140E229A0);
-        sub_0000000140914A40((Object_140914A40*)pLocal3, 12);
-        STATES_ToggleState(pArg2, 12, 1);
+        sub_0000000140914A40((D2StatListStrc*)pLocal3, 12);
+        SKILLS_GetPassiveState(pArg2, 12, 1);
     }
     else
     {

@@ -3,15 +3,15 @@
 enum class Byte : unsigned char {};
 struct Game;
 struct Object_140F27930;
-struct Object_140F27930_1;
+struct D2QuestDataStrc;
 struct UNIT;
 struct Unit;
-struct Object_140F27930_1
+struct D2QuestDataStrc
 {
     char _unk0x00[0x8];
-    Game* p08;                              // 0x08
+    Game* pGame;                        // 0x08
     char _unk0x10[0x10];
-    unsigned char n20;                      // 0x20
+    unsigned char tState;               // 0x20
 };
 struct Object_140F27930
 {
@@ -41,15 +41,18 @@ extern int g_00000001499ECD78[];   // 0x00000001499ECD78
 extern int g_00000001499ECD98[];   // 0x00000001499ECD98
 void UnitSetTickCount(UNIT*, unsigned int);   // 0x00000001409F5480
 void UNITS_ChangeAnimMode(UNIT*, int);   // 0x00000001409F82D0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140A3ED60(void*, int);   // 0x0000000140A3ED60
 void* sub_0000000140C07240(void*, void*, int, void*, void*, int, int);   // 0x0000000140C07240
+// iblis: differs the types here are placeholders, and the code is the same
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
-void* sub_0000000140DA1040(void*);   // 0x0000000140DA1040
+void* QUESTS_GetGlobalSeed(void*);   // 0x0000000140DA1040
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140F27930
-void sub_0000000140F27930(Object_140F27930_1* pArg1, UNIT* pArg2)
+void sub_0000000140F27930(D2QuestDataStrc* pArg1, UNIT* pArg2)
 {
-    Object_140F27930* pLocal1 = (Object_140F27930*)(&pArg1->n20);
+    Object_140F27930* pLocal1 = (Object_140F27930*)(&pArg1->tState);
     if (pLocal1->n04)
         UNITS_ChangeAnimMode(pArg2, 4);
     if (pLocal1->n03)
@@ -62,22 +65,22 @@ void sub_0000000140F27930(Object_140F27930_1* pArg1, UNIT* pArg2)
             switch (pLocal1->n08)
             {
             case 4:
-                nLocal5 = sub_0000000140A3ED60(sub_0000000140DA1040(pArg1->p08), 7);
+                nLocal5 = sub_0000000140A3ED60(QUESTS_GetGlobalSeed(pArg1->pGame), 7);
                 UnitSetTickCount(pArg2, g_00000001499ECD58[nLocal5]);
                 break;
             case 2:
             case 3:
-                nLocal5 = sub_0000000140A3ED60(sub_0000000140DA1040(pArg1->p08), 7);
+                nLocal5 = sub_0000000140A3ED60(QUESTS_GetGlobalSeed(pArg1->pGame), 7);
                 UnitSetTickCount(pArg2, g_00000001499ECD78[nLocal5]);
                 break;
             case 1:
-                nLocal5 = sub_0000000140A3ED60(sub_0000000140DA1040(pArg1->p08), 7);
+                nLocal5 = sub_0000000140A3ED60(QUESTS_GetGlobalSeed(pArg1->pGame), 7);
                 UnitSetTickCount(pArg2, g_00000001499ECD98[nLocal5]);
                 break;
             default:
                 return;
             }
-            if (sub_0000000140C07240(pArg1->p08, pArg2, 2, &nLocal2, nullptr, -1, 0))
+            if (sub_0000000140C07240(pArg1->pGame, pArg2, 2, &nLocal2, nullptr, -1, 0))
                 ++nLocal3;
         }
         if (nLocal3 != 0)
@@ -86,11 +89,11 @@ void sub_0000000140F27930(Object_140F27930_1* pArg1, UNIT* pArg2)
             if (pLocal1->n08 <= 0)
             {
                 pLocal1->n03 = 0;
-                if (Byte(pArg1->p08->n106) != Byte(1))
+                if (Byte(pArg1->pGame->n106) != Byte(1))
                 {
                     int nLocal6 = 11;
                     int* pLocal7 = (int*)g_00000001499ECCC8;
-                    switch (Byte(pArg1->p08->n104))
+                    switch (Byte(pArg1->pGame->n104))
                     {
                     case Byte(1):
                         nLocal6 = 11;
@@ -100,12 +103,12 @@ void sub_0000000140F27930(Object_140F27930_1* pArg1, UNIT* pArg2)
                         nLocal6 = 11;
                         pLocal7 = (int*)g_00000001499ECD28;
                     }
-                    UnitSetTickCount(pArg2, pLocal7[(unsigned long long)(unsigned int)sub_0000000140A3ED60(sub_0000000140DA1040(pArg1->p08), nLocal6)]);
-                    sub_0000000140C07240(pArg1->p08, pArg2, 2, &nLocal2, nullptr, -1, 0);
+                    UnitSetTickCount(pArg2, pLocal7[(unsigned long long)(unsigned int)sub_0000000140A3ED60(QUESTS_GetGlobalSeed(pArg1->pGame), nLocal6)]);
+                    sub_0000000140C07240(pArg1->pGame, pArg2, 2, &nLocal2, nullptr, -1, 0);
                 }
                 return;
             }
-            EVENT_SetEvent(pArg1->p08, (Unit*)pArg2, 7, pArg1->p08->n170 + 20, 0, 0, 0);
+            EVENT_SetEvent(pArg1->pGame, (Unit*)pArg2, 7, pArg1->pGame->n170 + 20, 0, 0, 0);
         }
     }
 }

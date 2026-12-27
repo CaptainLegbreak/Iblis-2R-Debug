@@ -7,10 +7,9 @@ enum
     UNIT_MONSTER = 1,
     TARGET_LISTNO_MAX_REGULAR = 8,
 };
-struct Object_1409F5F90;
+struct UNIT;
 struct Object_140E7F9F0;
 struct Object_140E7F9F0_1;
-struct UNIT;
 struct Object_140E7F9F0_1
 {
     UNIT* hUnit;                            // 0x00
@@ -24,7 +23,8 @@ struct Object_140E7F9F0
 };
 
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-void sub_00000001409F5F90(Object_1409F5F90*, int);   // 0x00000001409F5F90
+void sub_00000001409F5F90(UNIT*, int);   // 0x00000001409F5F90
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetTargetListNo(void*);   // 0x00000001409F5FB0
 // iblis: differs this caller does not show the class behind the pointer
 void sub_0000000140E806E0(void*, void*);   // 0x0000000140E806E0
@@ -60,7 +60,7 @@ void sub_0000000140E7F9F0(Object_140E7F9F0* ptGame, UNIT* hUnit)
 #line 206 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
         D2_ASSERT(hTarget);
         if (hTarget)
-            sub_00000001409F5F90((Object_1409F5F90*)hTarget, 11);
+            sub_00000001409F5F90((UNIT*)hTarget, 11);
         void* pLocal3 = sub_0000000141A00380();
         sub_0000000140E806E0(pLocal3, ptTargetHead);
         ptTargetHead = pLocal2;

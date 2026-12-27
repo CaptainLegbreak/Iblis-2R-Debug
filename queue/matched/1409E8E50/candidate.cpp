@@ -1,16 +1,16 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_1409E8E50;
-struct Object_1409E8E50
+struct D2DynamicPathStrc;
+struct D2DynamicPathStrc
 {
     char _unk0x00[0x48];
     int n48;                                // 0x48
 };
 
 // 0x00000001409E8E50
-void sub_00000001409E8E50(Object_1409E8E50* pArg1, int nArg2)
+void sub_00000001409E8E50(D2DynamicPathStrc* pArg1, int nArg2)
 {
-    Object_1409E8E50* pLocal1 = pArg1;
+    D2DynamicPathStrc* pLocal1 = pArg1;
     int nLocal2;
     if (nArg2 != 0)
     {

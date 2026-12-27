@@ -3,10 +3,10 @@
 struct D2MonsterRegionListStrc;
 struct D2MonsterRegionStrc;
 struct D2SeedStrc;
-struct Object_140ECF9B0;
+struct D2GameStrc;
 struct ROOM;
 struct UNIT;
-struct Object_140ECF9B0
+struct D2GameStrc
 {
     char _unk0x00[0x1D8];
     void* ap1D8[1];                         // 0x1D8
@@ -18,15 +18,16 @@ struct D2MonsterRegionStrc
 };
 
 int sub_000000014065B080(void*, int, int);   // 0x000000014065B080
-int DUNGEON_GetLevelIdFromRoom(ROOM*);   // 0x000000014090C630
+int RoomGetLevelID(ROOM*);   // 0x000000014090C630
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 D2MonsterRegionStrc* sub_0000000140D89DA0(D2MonsterRegionListStrc*, int);   // 0x0000000140D89DA0
 
 // 0x0000000140ECF9B0
-int sub_0000000140ECF9B0(Object_140ECF9B0* pArg1, UNIT* pArg2)
+int sub_0000000140ECF9B0(D2GameStrc* pArg1, UNIT* pArg2)
 {
-    int nLocal1 = DUNGEON_GetLevelIdFromRoom(UnitGetRoom(pArg2));
+    int nLocal1 = RoomGetLevelID(UnitGetRoom(pArg2));
     D2MonsterRegionStrc* pLocal2 = sub_0000000140D89DA0((D2MonsterRegionListStrc*)(&pArg1->ap1D8[0]), nLocal1);
     if (pLocal2->n2D4 < 0)
     {

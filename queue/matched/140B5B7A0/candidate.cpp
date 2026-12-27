@@ -3,7 +3,7 @@
 struct Object_1409A6F10;
 struct Object_1409A6F10_1;
 struct Object_140B5B7A0;
-struct Object_140B5B7A0_1;
+struct D2DrlgLevelStrc;
 struct Object_140B5B7A0_2;
 struct Object_140B5B7A0_3;
 struct Object_140B5B7A0_3
@@ -17,7 +17,7 @@ struct Object_140B5B7A0_2
     char _unk0x00[0x18];
     int n18;                                // 0x18
 };
-struct Object_140B5B7A0_1
+struct D2DrlgLevelStrc
 {
     char _unk0x00[0x10];
     Object_140B5B7A0* p10;                  // 0x10
@@ -33,15 +33,19 @@ struct Object_140B5B7A0
     char _unk0x58[0x10];
     unsigned char n68;                      // 0x68
     char _unk0x69[0x2F];
-    Object_140B5B7A0_1* p98;                // 0x98
+    D2DrlgLevelStrc* p98;               // 0x98
 };
 
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409A6F10(Object_1409A6F10*, Object_1409A6F10_1*);   // 0x00000001409A6F10
 void sub_0000000140A2AFC0(void*, void*, int);   // 0x0000000140A2AFC0
 int sub_0000000140A2B1F0(void*, void*, int, void*, void*);   // 0x0000000140A2B1F0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140B5AEA0(void*);   // 0x0000000140B5AEA0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140B5B190(void*, int);   // 0x0000000140B5B190
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140B5B7A0
 void sub_0000000140B5B7A0(Object_140B5B7A0* pArg1)

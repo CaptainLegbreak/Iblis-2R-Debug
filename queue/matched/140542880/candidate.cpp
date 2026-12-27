@@ -7,9 +7,6 @@ struct Object_1405F45D0_2;
 struct Object_1409D7940_3;
 struct Object_1409D7940_4;
 struct Object_1409D7940_5;
-struct Object_1409F6BB0;
-struct Object_1409F6D10;
-struct Object_1409FBE30;
 struct UNIT;
 struct Object_140542880;
 struct Object_140542880_1;
@@ -33,7 +30,9 @@ void* sub_000000014053D8E0(void*, int);   // 0x000000014053D8E0
 void* sub_000000014053E1F0(void*, int, int);   // 0x000000014053E1F0
 void* sub_000000014053E2E0(UNIT*, int, int);   // 0x000000014053E2E0
 bool GFX_GetHealthBarColor(void*);   // 0x0000000140542390
+// iblis: differs the types here are placeholders, and the code is the same
 void GFX_GetHealthBarOffset(void*);   // 0x00000001405425B0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014054A2F0(UNIT*, int*);   // 0x000000014054A2F0
 int sub_00000001405F0FC0(UNIT*);   // 0x00000001405F0FC0
 int sub_00000001405F1000(UNIT*);   // 0x00000001405F1000
@@ -50,13 +49,16 @@ void D2COMMON_11013_ConvertMode(void*, Object_1409D7940_3*, Object_1409D7940_4*,
 // iblis: differs the caller passes 6 arguments
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
-int sub_00000001409F6BB0(Object_1409F6BB0*);   // 0x00000001409F6BB0
-int sub_00000001409F6D10(Object_1409F6D10*);   // 0x00000001409F6D10
+int sub_00000001409F6BB0(UNIT*);   // 0x00000001409F6BB0
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_00000001409F6D10(UNIT*);   // 0x00000001409F6D10
+// iblis: differs the types here are placeholders, and the code is the same
 int UNITS_GetClientCoordX(UNIT const*);   // 0x00000001409F6E70
 int UNITS_GetClientCoordY(UNIT const*);   // 0x00000001409F6F10
 int UNITS_GetAnimOrSeqMode(UNIT*);   // 0x00000001409F8F20
 void UNITS_GetShiftedFrameMetrics(UNIT*, int*, int*);   // 0x00000001409FB510
-bool sub_00000001409FBE30(Object_1409FBE30*);   // 0x00000001409FBE30
+bool sub_00000001409FBE30(UNIT*);   // 0x00000001409FBE30
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AEEEB0(UNIT*, void*, void*, int, int);   // 0x0000000140AEEEB0
 void sub_0000000141001BE0(void*, int, int, unsigned char);   // 0x0000000141001BE0
 void sub_00000001411353A0(int, int, int, int*, int*);   // 0x00000001411353A0
@@ -83,8 +85,8 @@ int GFX_DrawUnitHealthBar(void* pArg1)
     if (nLocal1)
     {
         int nLocal2 = sub_00000001405F1040((UNIT*)pArg1);
-        int nLocal3 = sub_00000001409F6D10((Object_1409F6D10*)pArg1);
-        int nLocal4 = sub_00000001409F6BB0((Object_1409F6BB0*)pArg1);
+        int nLocal3 = sub_00000001409F6D10((UNIT*)pArg1);
+        int nLocal4 = sub_00000001409F6BB0((UNIT*)pArg1);
         sub_00000001411353A0(nLocal4, nLocal3, nLocal2, &nLocal5, &nLocal6);
         switch (sub_00000001403F2ED0())
         {
@@ -123,7 +125,7 @@ int GFX_DrawUnitHealthBar(void* pArg1)
     int nLocal19 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0xB3A);
     int nLocal20 = UNITS_GetAnimOrSeqMode((UNIT*)pArg1);
     D2COMMON_11013_ConvertMode(pArg1, (Object_1409D7940_3*)(&nLocal18), (Object_1409D7940_4*)(&nLocal19), (Object_1409D7940_5*)(&nLocal20), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0xB3C);
-    unsigned int nLocal21 = sub_00000001409FBE30((Object_1409FBE30*)pArg1);
+    unsigned int nLocal21 = sub_00000001409FBE30((UNIT*)pArg1);
     int nLocal23;
     int nLocal22;
     UNITS_GetShiftedFrameMetrics((UNIT*)pArg1, &nLocal22, &nLocal23);

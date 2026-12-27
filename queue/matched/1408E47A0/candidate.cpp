@@ -8,14 +8,13 @@ struct Object_140600FA0;
 struct Object_1408E2260;
 struct Object_1408E2260_4;
 struct Object_1408EC6D0;
-struct Object_1409147C0;
+struct D2StatListStrc;
 struct Object_140915840;
 struct Object_1409F4B40;
 struct Object_140B1BD20;
 struct UNIT;
 struct Object_1408E47A0;
 struct Object_1408E47A0_1;
-struct Object_1408E47A0_2;
 struct Object_1408E47A0_3;
 struct Object_1408E47A0_4;
 struct Object_1408E47A0_5;
@@ -40,7 +39,7 @@ struct Object_1408E47A0_1
 {
     long long _unk0x00[32];
 };
-struct Object_1408E47A0_2
+struct D2ItemsTxt
 {
     char _unk0x00[0x121];
     unsigned char n121;                 // 0x121
@@ -90,7 +89,8 @@ int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_0000000140912590(UNIT*, int, unsigned short);   // 0x0000000140912590
 void* sub_0000000140912DF0(UNIT*, int, int);   // 0x0000000140912DF0
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
-void sub_00000001409147C0(unsigned char, Object_1409147C0*);   // 0x00000001409147C0
+void sub_00000001409147C0(unsigned char, D2StatListStrc*);   // 0x00000001409147C0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140915840(unsigned char, void*, Object_140915840*);   // 0x0000000140915840
 int StatsGetCurrentMaxDurability(void*);   // 0x0000000140916170
 D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
@@ -177,7 +177,7 @@ void sub_00000001408E47A0(void* pArg1, void* pArg2, int nArg3, int nArg4, int nA
     sub_00000001408E3B40(nLocal5, pArg2, nArg3, pArg1, pLocal4, nArg8, &nLocal14, pArg9, Object_140600FA0(pArg10), 0);
     if (UnitGetType((UNIT*)pArg1) == 4 && !sub_0000000140A406E0(pArg1))
     {
-        Object_1408E47A0_2* pLocal15 = (Object_1408E47A0_2*)DataTables_GetItemsTxt(nLocal5, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\mods.cpp", 0x9A8));
+        D2ItemsTxt* pLocal15 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal5, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\mods.cpp", 0x9A8));
         if (!pLocal15->n122 && pLocal15->n121 && StatsGetCurrentStat((UNIT*)pArg1, 152, 0) <= 0 && !StatsGetCurrentMaxDurability(pArg1))
         {
             void* pLocal16 = sub_0000000140F44550(0x52F8);
@@ -215,7 +215,7 @@ void sub_00000001408E47A0(void* pArg1, void* pArg2, int nArg3, int nArg4, int nA
     }
     sub_000000014033D8E0(&tLocal17, pArg2);
     bcStrCopy(pArg2, (long long)nArg3, c_str(&tLocal17));
-    sub_00000001409147C0(nLocal5, (Object_1409147C0*)pLocal4);
+    sub_00000001409147C0(nLocal5, (D2StatListStrc*)pLocal4);
     FreeBuffer(*(Buffer*)(&tLocal17));
     ((Static_1404AAC00*)pArg10)->Static_1404AAC00::~Static_1404AAC00();
 }

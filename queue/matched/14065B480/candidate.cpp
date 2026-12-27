@@ -1,12 +1,9 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_1409F6BB0;
-struct Object_1409F6D10;
-struct Record_1400C5F30;
 struct UNIT;
+struct Record_1400C5F30;
 struct Object_14065B480;
 struct Object_14065B480_1;
-struct Object_14065B480_2;
 struct Object_14065B480
 {
     char _unk0x00[0xF1];
@@ -19,7 +16,7 @@ struct Object_14065B480_1
     short nCA;                          // 0xCA
     short nCC;                          // 0xCC
 };
-struct Object_14065B480_2
+struct UNIT
 {
     char _unk0x00[0xD4];
     unsigned short nD4;                 // 0xD4
@@ -53,8 +50,10 @@ int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_00000001409F4340(void*);   // 0x00000001409F4340
 // iblis: differs the result is used here
 void sub_00000001409F59F0(void*, int);   // 0x00000001409F59F0
-int sub_00000001409F6BB0(Object_1409F6BB0*);   // 0x00000001409F6BB0
-int sub_00000001409F6D10(Object_1409F6D10*);   // 0x00000001409F6D10
+int sub_00000001409F6BB0(UNIT*);   // 0x00000001409F6BB0
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_00000001409F6D10(UNIT*);   // 0x00000001409F6D10
+// iblis: differs the types here are placeholders, and the code is the same
 int UNITS_GetClientCoordX(UNIT const*);   // 0x00000001409F6E70
 int UNITS_GetClientCoordY(UNIT const*);   // 0x00000001409F6F10
 int UNITS_GetAnimOrSeqMode(UNIT*);   // 0x00000001409F8F20
@@ -73,15 +72,15 @@ void sub_00000001416D4C10(int, int, void*, ...);   // 0x00000001416D4C10
 int sub_0000000142AE5380();   // 0x0000000142AE5380
 
 // 0x000000014065B480
-void sub_000000014065B480(Object_14065B480_2* pArg1, int nArg2, int nArg3)
+void sub_000000014065B480(UNIT* pArg1, int nArg2, int nArg3)
 {
     if (!sub_000000014065B350((UNIT*)pArg1, nArg3))
     {
         return;
     }
     int nLocal1 = sub_00000001416CC9D0();
-    int nLocal2 = sub_00000001409F6BB0((Object_1409F6BB0*)pArg1);
-    int nLocal3 = sub_00000001409F6D10((Object_1409F6D10*)pArg1);
+    int nLocal2 = sub_00000001409F6BB0((UNIT*)pArg1);
+    int nLocal3 = sub_00000001409F6D10((UNIT*)pArg1);
     int nLocal4 = UnitGetType((UNIT*)pArg1);
     int nLocal10;
     int nLocal11;

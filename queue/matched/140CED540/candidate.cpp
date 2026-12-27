@@ -13,7 +13,6 @@ struct D2InventoryStrc;
 struct Object_1409F4B40;
 struct Object_140A6A010;
 struct Object_140A6A120;
-struct Object_140A6D450;
 struct Object_140A71E90;
 struct Object_140A71E90_3;
 struct Object_140A72100_1;
@@ -44,7 +43,7 @@ struct Object_140CED540_6;
 struct Object_140CED540_7;
 struct Object_140CED540_8;
 struct Object_140CED540_9;
-struct Object_140CED540_10;
+struct D2GameStrc;
 struct Object_140CED540_11;
 struct Object_140CED540_12;
 struct Object_140CED540_13;
@@ -145,10 +144,10 @@ struct Object_140CED540_9
 {
     void* _unk0x00[3];
 };
-struct Object_140CED540_10
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    E8 n106;                            // 0x106
+    E8 gameVersion;                     // 0x106
 };
 struct Object_140CED540_11
 {
@@ -385,7 +384,8 @@ void sub_0000000140A42040(void*, void*, void*, void*, int);   // 0x0000000140A42
 unsigned char sub_0000000140A43D20(UNIT*);   // 0x0000000140A43D20
 void* sub_0000000140A6A010(Object_140A6A010*);   // 0x0000000140A6A010
 void* sub_0000000140A6A120(Object_140A6A120*, int, int);   // 0x0000000140A6A120
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* INVENTORY_GetFirstItem(D2InventoryStrc const*);   // 0x0000000140A6F520
 bool sub_0000000140A71E90(void*, Object_140A71E90_3*, Object_140A71E90*, void*);   // 0x0000000140A71E90
 void sub_0000000140A72100(void*, Object_140A72100_1*, void*);   // 0x0000000140A72100
@@ -456,7 +456,7 @@ struct Grid_140CED540 { unsigned short a00[16][16]; };
 struct Rect_140CED540 { int a00[8]; };
 
 // 0x0000000140CED540
-int Handle_CCMD_REARRANGE_INVENTORY(Object_140CED540_10* pArg1, void* pArg2, void* pArg3, int nArg4)
+int Handle_CCMD_REARRANGE_INVENTORY(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 7749 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     D2_ASSERT_TEXT((unsigned long long)(long long)nArg4 >= 7, "len >= __builtin_offsetof(blz::decay_t<decltype(command[0])>,items)");
@@ -466,7 +466,7 @@ int Handle_CCMD_REARRANGE_INVENTORY(Object_140CED540_10* pArg1, void* pArg2, voi
     memcpy(command, pArg3, (long long)nArg4);
 #line 7752 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     D2_ASSERT_TEXT(((unsigned long long)(unsigned int)command->n06 + 1) * 5 + 7 == (long long)nArg4, "(size_t(command->count) + 1) * sizeof(decltype(blz::decay_t<decltype(command[0])>::items[0])) + __builtin_offsetof(blz::decay_t<decltype(command[0])>,items) == len");
-    if (INVENTORYGetHandItem((Object_140A6D450*)UNITS_GetInventory((Object_1409F4B40*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1E4A)) && UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1E4A) == command->n02)
+    if (INVENTORYGetHandItem((D2InventoryStrc*)UNITS_GetInventory((Object_1409F4B40*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1E4A)) && UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1E4A) == command->n02)
     {
         Object_140CED540_1 tLocal3;
         return sub_0000000140D70230((Object_140D70230_2*)sub_0000000140D09CA0(&tLocal3, &pArg1, &pArg2, command));
@@ -532,8 +532,8 @@ int Handle_CCMD_REARRANGE_INVENTORY(Object_140CED540_10* pArg1, void* pArg2, voi
         Object_140CED540_9 tLocal17;
         return sub_0000000140D4F620((Object_140D4F620_2*)sub_0000000140D05F80(&tLocal17, &pArg1, &pArg2, command));
     }
-    tLocal11_n20 = sub_00000001409F8DC0((UNIT*)tLocal11_p08, *(unsigned char*)((char*)&nLocal9 + 0), pArg1->n106 != (E8)1);
-    unsigned char nLocal18 = (unsigned char)pArg1->n106;
+    tLocal11_n20 = sub_00000001409F8DC0((UNIT*)tLocal11_p08, *(unsigned char*)((char*)&nLocal9 + 0), pArg1->gameVersion != (E8)1);
+    unsigned char nLocal18 = (unsigned char)pArg1->gameVersion;
     Triple_140CED540 tLocal19;
     sub_0000000140B0CE20(nLocal18, tLocal11_n20, 0, &tLocal19);
     Object_140CED540_29 tLocal33 = {};

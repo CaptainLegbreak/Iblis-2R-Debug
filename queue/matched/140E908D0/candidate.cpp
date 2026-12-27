@@ -2,10 +2,6 @@
 
 struct D2DynamicPathStrc;
 struct D2GameStrc;
-struct Object_1409E88A0;
-struct Object_1409E9060;
-struct Object_1409E9090;
-struct Object_1409E9240;
 struct Object_1409E96E0;
 struct Object_140E908D0;
 struct UNIT;
@@ -19,19 +15,25 @@ struct Object_140E908D0
     char _unk0x30[0x40];
 };
 
-int sub_00000001409E7B60(void*, void*, int, int);   // 0x00000001409E7B60
-int sub_00000001409E88A0(Object_1409E88A0*);   // 0x00000001409E88A0
+int PATH_CalculatePath(void*, void*, int, int);   // 0x00000001409E7B60
+int sub_00000001409E88A0(D2DynamicPathStrc*);   // 0x00000001409E88A0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E8EF0(void*, unsigned int, unsigned int);   // 0x00000001409E8EF0
-int sub_00000001409E9060(Object_1409E9060*);   // 0x00000001409E9060
-int sub_00000001409E9090(Object_1409E9090*);   // 0x00000001409E9090
-void sub_00000001409E9160(void*, void*);   // 0x00000001409E9160
-void* sub_00000001409E9240(Object_1409E9240*);   // 0x00000001409E9240
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_00000001409E9060(D2DynamicPathStrc*);   // 0x00000001409E9060
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_00000001409E9090(D2DynamicPathStrc*);   // 0x00000001409E9090
+// iblis: differs the types here are placeholders, and the code is the same
+void PATH_SetPathTarget(void*, void*);   // 0x00000001409E9160
+void* sub_00000001409E9240(D2DynamicPathStrc*);   // 0x00000001409E9240
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E9480(void*, int);   // 0x00000001409E9480
 // iblis: differs this caller does not show the class behind the pointer
 int sub_00000001409E96E0(Object_1409E96E0*);   // 0x00000001409E96E0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
-void sub_0000000140C9B0C0(void*, void*);   // 0x0000000140C9B0C0
+void SUNIT_ValidateTargetUnit(void*, void*);   // 0x0000000140C9B0C0
+// iblis: differs the types here are placeholders, and the code is the same
 D2GameStrc* SUNIT_GetGameFromUnit(UNIT*);   // 0x0000000140C9CF50
 int sub_0000000140E8E9D0(void*, void*, void*, void*, int);   // 0x0000000140E8E9D0
 // iblis: differs its result is read at the size this caller uses
@@ -52,17 +54,17 @@ int sub_0000000140E908D0(void* pArg1, UNIT* pArg2, void** pArg3, int* pArg4, voi
     if (!pLocal2)
         return 0;
     int nLocal3 = sub_00000001409E96E0((Object_1409E96E0*)pLocal2);
-    sub_0000000140C9B0C0(pArg1, pArg2);
-    void* pLocal4 = sub_00000001409E9240((Object_1409E9240*)pLocal2);
-    int nLocal5 = sub_00000001409E9060((Object_1409E9060*)pLocal2);
-    int nLocal6 = sub_00000001409E9090((Object_1409E9090*)pLocal2);
-    sub_00000001409E9160(pLocal2, pLocal1);
+    SUNIT_ValidateTargetUnit(pArg1, pArg2);
+    void* pLocal4 = sub_00000001409E9240((D2DynamicPathStrc*)pLocal2);
+    int nLocal5 = sub_00000001409E9060((D2DynamicPathStrc*)pLocal2);
+    int nLocal6 = sub_00000001409E9090((D2DynamicPathStrc*)pLocal2);
+    PATH_SetPathTarget(pLocal2, pLocal1);
     sub_00000001409E9480(pLocal2, 2);
-    sub_00000001409E7B60(pLocal2, pArg2, 0, 1);
-    sub_00000001409E9160(pLocal2, pLocal4);
+    PATH_CalculatePath(pLocal2, pArg2, 0, 1);
+    PATH_SetPathTarget(pLocal2, pLocal4);
     sub_00000001409E8EF0(pLocal2, nLocal5, nLocal6);
     sub_00000001409E9480(pLocal2, nLocal3);
-    if (!sub_00000001409E88A0((Object_1409E88A0*)pLocal2))
+    if (!sub_00000001409E88A0((D2DynamicPathStrc*)pLocal2))
     {
         Object_140E908D0 tLocal7;
         tLocal7.p00 = nullptr;

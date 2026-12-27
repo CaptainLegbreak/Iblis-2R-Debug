@@ -10,10 +10,7 @@
 struct D2SkillsTxt;
 struct D2StatListStrc;
 struct D2UnitStrc;
-struct Object_140914A40;
-struct Object_1409176B0;
-struct Object_1409F4DE0;
-struct Object_1409F65C0;
+struct D2StatListExStrc;
 struct UNIT;
 struct Object_140705C70;
 struct Object_140705C70
@@ -46,19 +43,23 @@ void* sub_000000014061A220(UNIT*, int, int, int, int, int, int, int, int, int); 
 int sub_0000000140704960(UNIT*, int*, int*);   // 0x0000000140704960
 void* sub_0000000140704FD0(UNIT*, int, int, int, int);   // 0x0000000140704FD0
 int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
-void sub_0000000140911120(UNIT*, Object_1409176B0*, int);   // 0x0000000140911120
+void sub_0000000140911120(UNIT*, D2StatListExStrc*, int);   // 0x0000000140911120
+// iblis: differs the types here are placeholders, and the code is the same
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
-void sub_0000000140914A40(Object_140914A40*, int);   // 0x0000000140914A40
+void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
+// iblis: differs the types here are placeholders, and the code is the same
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 int UnitGetDwGameVersion(UNIT*);   // 0x00000001409F4D90
-void sub_00000001409F4DE0(Object_1409F4DE0*, int);   // 0x00000001409F4DE0
+void sub_00000001409F4DE0(UNIT*, int);   // 0x00000001409F4DE0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409F5730(void*, unsigned int, unsigned int);   // 0x00000001409F5730
-void sub_00000001409F65C0(Object_1409F65C0*, int);   // 0x00000001409F65C0
+void sub_00000001409F65C0(UNIT*, int);   // 0x00000001409F65C0
+// iblis: differs the types here are placeholders, and the code is the same
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 void sub_00000001409F7A00(UNIT*, void*);   // 0x00000001409F7A00
 
@@ -99,8 +100,8 @@ void sub_0000000140705C70(void* hUnit, void* pArg2, int nArg3, int nArg4, int nA
         {
             return;
         }
-        sub_0000000140914A40((Object_140914A40*)pLocal3, pLocal2->nA0);
-        sub_0000000140911120((UNIT*)hUnit, (Object_1409176B0*)pLocal3, 1);
+        sub_0000000140914A40((D2StatListStrc*)pLocal3, pLocal2->nA0);
+        sub_0000000140911120((UNIT*)hUnit, (D2StatListExStrc*)pLocal3, 1);
         StatListSetStat(nLocal1, pLocal3, (short)pLocal2->a74[0], nArg7, 0);
     }
     int nLocal7;
@@ -121,7 +122,7 @@ void sub_0000000140705C70(void* hUnit, void* pArg2, int nArg3, int nArg4, int nA
     int nLocal10 = UnitGetDwGameVersion((UNIT*)hUnit);
     if (nArg5 && !nArg6)
     {
-        sub_00000001409F4DE0((Object_1409F4DE0*)hUnit, nArg5);
+        sub_00000001409F4DE0((UNIT*)hUnit, nArg5);
     }
     int nLocal11 = GetUnitCastId((UNIT*)hUnit);
     --nArg7;
@@ -132,7 +133,7 @@ void sub_0000000140705C70(void* hUnit, void* pArg2, int nArg3, int nArg4, int nA
         {
             if (((long long*)g_00000001499778E0)[(long long)(short)pLocal2->a14C[nLocal12]])
             {
-                sub_00000001409F65C0((Object_1409F65C0*)hUnit, sub_000000014036B240());
+                sub_00000001409F65C0((UNIT*)hUnit, sub_000000014036B240());
                 StatListSetStat(nLocal1, pLocal3, (short)pLocal2->a74[0], nLocal12 + 1, 0);
                 ((void (*)(void*, int, int))((void*)((long long*)g_00000001499778E0)[(long long)(short)pLocal2->a14C[nLocal12]]))(hUnit, nArg3, nArg4);
             }
@@ -141,7 +142,7 @@ void sub_0000000140705C70(void* hUnit, void* pArg2, int nArg3, int nArg4, int nA
     }
     if ((short)pLocal2->a14C[nArg7] >= 0 && (short)pLocal2->a14C[nArg7] < g_00000001499778D4)
     {
-        sub_00000001409F65C0((Object_1409F65C0*)hUnit, sub_000000014036B240());
+        sub_00000001409F65C0((UNIT*)hUnit, sub_000000014036B240());
         if (pLocal2->n13E > 0)
         {
             if (pLocal2->a24[0] & ((int*)gdwBitMasks)[1])
@@ -187,7 +188,7 @@ void sub_0000000140705C70(void* hUnit, void* pArg2, int nArg3, int nArg4, int nA
             }
         }
     }
-    sub_00000001409F65C0((Object_1409F65C0*)hUnit, nLocal11);
+    sub_00000001409F65C0((UNIT*)hUnit, nLocal11);
     sub_00000001409F7A00((UNIT*)hUnit, pLocal9);
     if (nLocal6 && !pLocal9)
     {
@@ -195,6 +196,6 @@ void sub_0000000140705C70(void* hUnit, void* pArg2, int nArg3, int nArg4, int nA
     }
     if (nArg5 && !nArg6)
     {
-        sub_00000001409F4DE0((Object_1409F4DE0*)hUnit, nLocal10);
+        sub_00000001409F4DE0((UNIT*)hUnit, nLocal10);
     }
 }

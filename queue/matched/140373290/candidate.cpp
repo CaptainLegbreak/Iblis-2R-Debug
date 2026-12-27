@@ -6,7 +6,6 @@ struct Object_140388C40_2;
 struct Object_140391BE0;
 struct Object_140396180;
 struct UNIT;
-struct Object_140373290;
 struct Object_140373290_1;
 struct Object_140373290_2;
 struct Object_140383FB0
@@ -15,12 +14,12 @@ struct Object_140383FB0
     Object_140383FB0(const Object_140383FB0&);
     void* _unk0x00[35];
 };
-struct Object_140373290
+struct UNIT
 {
     char _unk0x00[0x8];
-    int n08;                            // 0x08
+    int dwId;                           // 0x08
     char _unk0x0C[0x14C];
-    void* p158;                         // 0x158
+    void* pListNext;                    // 0x158
 };
 struct Object_140373290_1
 {
@@ -61,7 +60,7 @@ unsigned char sub_0000000140373290(int nArg1)
         int nLocal8 = 0;
         for (; nLocal8 < 128; ++nLocal8)
         {
-            Object_140373290* pLocal9 = (Object_140373290*)((long long*)pLocal4)[nLocal8];
+            UNIT* pLocal9 = (UNIT*)((long long*)pLocal4)[nLocal8];
             if (pLocal9)
             {
                 while (pLocal9)
@@ -72,11 +71,11 @@ unsigned char sub_0000000140373290(int nArg1)
                     float fLocal12 = sub_0000000140396180((Object_140396180*)(&pLocal11));
                     if (fLocal7 > fLocal12)
                     {
-                        nLocal5 = pLocal9->n08;
+                        nLocal5 = pLocal9->dwId;
                         fLocal7 = fLocal12;
                         nLocal6 = 1;
                     }
-                    pLocal9 = (Object_140373290*)pLocal9->p158;
+                    pLocal9 = (UNIT*)pLocal9->pListNext;
                 }
             }
         }

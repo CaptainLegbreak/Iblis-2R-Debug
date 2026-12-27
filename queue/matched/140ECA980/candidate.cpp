@@ -7,7 +7,6 @@ struct Object_140CC5260_1;
 struct Object_140ECA980;
 struct Object_140ECA980_1;
 struct Object_140ECA980_2;
-struct Object_140ECE290;
 struct UNIT;
 struct Object_140ECA980_2
 {
@@ -62,14 +61,17 @@ struct Object_140CC5260_1
 };
 
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409D4A50(void*, int, int);   // 0x00000001409D4A50
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 bool sub_00000001409F8CE0(void*);   // 0x00000001409F8CE0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140CC5260(void*, void*, Object_140CC5260_1*);   // 0x0000000140CC5260
 int sub_0000000140CC7D20(D2GameStrc*, UNIT*, unsigned char, int, void*, int, int, unsigned char);   // 0x0000000140CC7D20
 int sub_0000000140CC84A0(void*, void*, void*, unsigned char, int);   // 0x0000000140CC84A0
@@ -78,8 +80,11 @@ int sub_0000000140CC9800(D2GameStrc*, UNIT*, int, void*, int, int);   // 0x00000
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 void* sub_0000000140E8E9D0(void*, void*, void*, void*, int);   // 0x0000000140E8E9D0
 int sub_0000000140EB2420(void*, void*, int, void*, int, int);   // 0x0000000140EB2420
-void sub_0000000140ECE290(Object_140ECE290*, UNIT*, void*, void*, void*, int);   // 0x0000000140ECE290
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140ECE290(D2GameStrc*, UNIT*, void*, void*, void*, int);   // 0x0000000140ECE290
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140ECF2D0(void*, void*, void*, void*);   // 0x0000000140ECF2D0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140ECA980
 void sub_0000000140ECA980(D2GameStrc* pArg1, UNIT* pArg2, Object_140ECA980* pArg3)
@@ -98,7 +103,7 @@ void sub_0000000140ECA980(D2GameStrc* pArg1, UNIT* pArg2, Object_140ECA980* pArg
     }
     if (nLocal6 <= 0)
         nLocal6 = 1;
-    if (pLocal4->an1C4[0] >= 0 && nLocal1 < nLocal6 && !StatsGetState(pArg2, 12))
+    if (pLocal4->an1C4[0] >= 0 && nLocal1 < nLocal6 && !StatsGetState_1409D1C80(pArg2, 12))
     {
         Object_140CC5260_1 tLocal8;
         tLocal8.n10 = 1;
@@ -108,8 +113,8 @@ void sub_0000000140ECA980(D2GameStrc* pArg1, UNIT* pArg2, Object_140ECA980* pArg
         sub_0000000140CC7D20(pArg1, pArg2, pLocal4->an1D4[0], pLocal4->an1C4[0], pLocal2, 0, 0, 0);
         return;
     }
-    if (StatsGetState(pArg2, 12))
-        STATES_ToggleState(pArg2, 12, 0);
+    if (StatsGetState_1409D1C80(pArg2, 12))
+        SKILLS_GetPassiveState(pArg2, 12, 0);
     Object_140ECA980_2 tLocal9;
     tLocal9.p00 = nullptr;
     tLocal9.p08 = nullptr;
@@ -122,7 +127,7 @@ void sub_0000000140ECA980(D2GameStrc* pArg1, UNIT* pArg2, Object_140ECA980* pArg
     {
         if (tLocal9.n28 == 0)
             tLocal9.n28 = 1;
-        sub_0000000140ECE290((Object_140ECE290*)pArg1, pArg2, pArg3, &tLocal9, (void*)sub_0000000140ECF2D0, 1);
+        sub_0000000140ECE290((D2GameStrc*)pArg1, pArg2, pArg3, &tLocal9, (void*)sub_0000000140ECF2D0, 1);
     }
     else
         sub_0000000140E8E9D0(pArg1, pArg2, &tLocal9, (void*)sub_0000000140ECF2D0, 1);

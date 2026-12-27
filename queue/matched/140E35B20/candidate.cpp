@@ -2,9 +2,8 @@
 #include "D2Assert.h"
 
 struct D2SkillStrc;
-struct Object_1401B5340;
-struct Object_140C1E5D0;
 struct UNIT;
+struct D2DamageStrc;
 struct D2GameStrc
 {
     char _unk0x000[0x106];
@@ -89,11 +88,12 @@ D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 short sub_0000000140C1EC00(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, int nToHit, bool bArg5, int nArg6);   // 0x0000000140C1EC00
 // iblis: differs the records it takes are written out in this unit
 int sub_00000001409D68B0(UNIT*, int, int);   // 0x00000001409D68B0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the records it takes are written out in this unit
 int sub_0000000140BF1F90(void*, void*, int, int);   // 0x0000000140BF1F90
 // iblis: differs the records it takes are written out in this unit
-void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, Object_140C1E5D0*, unsigned char);   // 0x0000000140C1E5D0
+void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, D2DamageStrc*, unsigned char);   // 0x0000000140C1E5D0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140C22840(UNIT*, int, UNIT*, int, int, int, int, unsigned char);   // 0x0000000140C22840
 
 // 0x0000000140E35B20
@@ -114,11 +114,11 @@ int SKILLS_SrvSt29_Sacrifice(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int 
     tDamage.tHead.wResultFlags = sub_0000000140C1EC00(ptGame, hUnit, hTarget, sub_00000001409D68B0(hUnit, nSkillId, nSkillLevel), ptSkillsTxt->an24[5] & gdwBitMasks[0] ? true : false, 0);
     if (tDamage.tHead.wResultFlags & 1)
     {
-        int nPercent = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+        int nPercent = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
         tDamage.tHead.nPhysicalDamage = sub_0000000140C22840(hUnit, 1, nullptr, 0, 0, nPercent, 0, ptSkillsTxt->nSrcDamage);
         if (ptSkillsTxt->n284 > 0)
         {
-            tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[3], nSkillId, nSkillLevel);
+            tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[3], nSkillId, nSkillLevel);
             if (tDamage.tTail.n34 > 0)
                 tDamage.tTail.b31 = ptSkillsTxt->n284;
         }
@@ -127,6 +127,6 @@ int SKILLS_SrvSt29_Sacrifice(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int 
         tDamage.tHead.wResultFlags |= ptSkillsTxt->wResultFlags;
         tDamage.tHead.n00 |= ptSkillsTxt->nHitFlags;
     }
-    sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (Object_140C1E5D0*)&tDamage, 128);
+    sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (D2DamageStrc*)&tDamage, 128);
     return 1;
 }

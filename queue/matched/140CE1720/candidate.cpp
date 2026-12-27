@@ -9,7 +9,7 @@
 enum class E8 : unsigned char {};
 struct D2ClientStrc;
 struct Object_14090BA80;
-struct Object_1409F4150;
+struct UNIT;
 struct Object_1409F4B40;
 struct Object_140A70680;
 struct Object_140C9ED20;
@@ -27,10 +27,9 @@ struct Object_140D62360_2;
 struct Object_140D6D260_2;
 struct Object_140D709A0_2;
 struct ROOM;
-struct UNIT;
 struct Object_140CE1720;
 struct Object_140CE1720_1;
-struct Object_140CE1720_2;
+struct D2GameStrc;
 struct Object_140CE1720_3;
 struct Object_140CE1720_4;
 struct Object_140CE1720_5;
@@ -58,10 +57,10 @@ struct Object_140CE1720_1
 {
     void* _unk0x00[2];
 };
-struct Object_140CE1720_2
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    E8 n106;                            // 0x106
+    E8 gameVersion;                     // 0x106
 };
 struct Object_140CE1720_3
 {
@@ -120,7 +119,8 @@ int StatsGetState_1409D1C80(void*, int);   // 0x00000001409D1C80
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
-UNIT* sub_00000001409F4150(Object_1409F4150*);   // 0x00000001409F4150
+UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
+// iblis: differs the types here are placeholders, and the code is the same
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_00000001409FF0E0(void*);   // 0x00000001409FF0E0
@@ -160,7 +160,7 @@ int sub_0000000140D709A0(Object_140D709A0_2*);   // 0x0000000140D709A0
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x0000000140CE1720
-int Handle_CCMD_BANKGOLD(Object_140CE1720_2* pArg1, void* pArg2, void* pArg3, int nArg4)
+int Handle_CCMD_BANKGOLD(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 5466 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     D2_ASSERT_TEXT((long long)nArg4 == 17, "len == sizeof(command)");
@@ -174,7 +174,7 @@ int Handle_CCMD_BANKGOLD(Object_140CE1720_2* pArg1, void* pArg2, void* pArg3, in
     for (; nLocal5 < (unsigned int)nLocal3 && !pLocal4; ++nLocal5)
     {
         void* pLocal6 = sub_000000014090E170((void*)((long long*)pLocal2)[nLocal5]);
-        for (; pLocal6 && !pLocal4; pLocal6 = sub_00000001409F4150((Object_1409F4150*)pLocal6))
+        for (; pLocal6 && !pLocal4; pLocal6 = sub_00000001409F4150((UNIT*)pLocal6))
         {
             if (UnitGetType((UNIT*)pLocal6) == 2 && UnitGetClassEx((UNIT*)pLocal6, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1563) == 267 && (unsigned int)sub_00000001409A2640((UNIT*)pLocal6, (UNIT*)pArg2) <= 50)
             {
@@ -190,7 +190,7 @@ int Handle_CCMD_BANKGOLD(Object_140CE1720_2* pArg1, void* pArg2, void* pArg3, in
     void* pLocal8 = pArg2;
     if (tLocal1.n01 != UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x156A))
     {
-        if (pArg1->n106 == (E8)1)
+        if (pArg1->gameVersion == (E8)1)
         {
             Object_140CE1720_3 tLocal9;
             return sub_0000000140D38680((Object_140D38680_2*)sub_0000000140D035A0(&tLocal9, &pArg1, &pArg2));

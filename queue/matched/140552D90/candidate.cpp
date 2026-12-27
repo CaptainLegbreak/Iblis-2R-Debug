@@ -14,9 +14,9 @@ struct VerifySite { const char* szFile; int nLine; const char* szMessage; const 
         return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
 struct D2AssertSite;
-struct Object_1406A5900;
+struct D2ItemSpotStrc;
 struct Object_1409F4B40;
-struct Object_140A6D250;
+struct D2InventoryStrc;
 struct UNIT;
 struct Object_140552D90;
 struct Object_140552D90_1;
@@ -45,7 +45,7 @@ UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 void sub_00000001405536D0(void*, void*);   // 0x00000001405536D0
 bool sub_0000000140558560(D2AssertSite*, const char*);   // 0x0000000140558560
 // iblis: differs the variables are handed on by their address
-bool ClientTradeInsertItem(UNIT*, Object_140A6D250*, UNIT*, Object_140552D90_2);   // 0x00000001406A5900
+bool ClientTradeInsertItem(UNIT*, D2InventoryStrc*, UNIT*, Object_140552D90_2);   // 0x00000001406A5900
 // iblis: differs the records it takes are written out in this unit
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 Object_140552D90_2 sub_0000000140A6A120(int, Object_140552D90);   // 0x0000000140A6A120
@@ -67,7 +67,7 @@ void sub_0000000140552D90(unsigned char nArg1, void* pArg2, void* pArg3, Object_
 #line 1850 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
         if (BC_VERIFY_VALUE_WITH(pArg2, "sourceItem", "\"A source item must be given to swap a grid item\"", sub_0000000140558560, "A source item must be given to swap a grid item"))
         {
-            ClientTradeInsertItem((UNIT*)pLocal1, (Object_140A6D250*)pLocal2, (UNIT*)pArg2, sub_0000000140A6A120(nArg1, Object_140552D90{ (unsigned short)pArg4->n00, (unsigned short)pArg4->n04 }));
+            ClientTradeInsertItem((UNIT*)pLocal1, (D2InventoryStrc*)pLocal2, (UNIT*)pArg2, sub_0000000140A6A120(nArg1, Object_140552D90{ (unsigned short)pArg4->n00, (unsigned short)pArg4->n04 }));
         }
         if (pArg3)
         {

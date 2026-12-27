@@ -2,8 +2,7 @@
 
 struct D2AiControlStrc;
 struct UNIT;
-struct Object_140CC5010;
-struct Object_140CC5010
+struct D2AiControlStrc
 {
     char _unk0x00[0x88];
     unsigned char n88;                  // 0x88
@@ -16,7 +15,7 @@ D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
 // 0x0000000140CC5010
 int sub_0000000140CC5010(void* pArg1)
 {
-    Object_140CC5010* pLocal1 = (Object_140CC5010*)CMNACCESS_GetMonsterUnk30((UNIT*)pArg1);
+    D2AiControlStrc* pLocal1 = (D2AiControlStrc*)CMNACCESS_GetMonsterUnk30((UNIT*)pArg1);
     if (!pLocal1)
     {
         return 0;

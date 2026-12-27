@@ -34,7 +34,7 @@ struct Object_140B3FCE0_6;
 struct Object_140B3FCE0_7;
 struct Object_140B3FCE0_8;
 struct Object_140B3FCE0_9;
-struct Object_140B3FCE0_10;
+struct D2PresetUnitStrc;
 struct Object_140B3FCE0_11;
 struct Object_140B3FCE0_12;
 struct Object_140B3FCE0_13;
@@ -105,10 +105,10 @@ struct Object_140B3FCE0_9
     unsigned char n01;                  // 0x01
     unsigned short n02;                 // 0x02
 };
-struct Object_140B3FCE0_10
+struct D2PresetUnitStrc
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* ptNext;                       // 0x10
     char _unk0x18[0x10];
     int n28;                            // 0x28
 };
@@ -169,7 +169,9 @@ short sub_00000001403A8E10(unsigned char, int);   // 0x00000001403A8E10
 unsigned long long SStrLen(char const*);   // 0x00000001403B7930
 void ReleaseBuffer(Buffer&);   // 0x0000000140427010
 void* sub_000000014049A420(void*);   // 0x000000014049A420
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_000000014049AB90(void*);   // 0x000000014049AB90
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_000000014052F480(void*);   // 0x000000014052F480
 void* sub_0000000140531230(void*, void*);   // 0x0000000140531230
 bool sub_00000001405338E0(Object_1405338E0*);   // 0x00000001405338E0
@@ -177,6 +179,7 @@ Object_140B3FCE0_5 sub_0000000140548540(void*, void*);   // 0x0000000140548540
 // iblis: differs it hands back a struct
 void* sub_0000000140549D10(void*);   // 0x0000000140549D10
 void* sub_000000014054A7C0(void*);   // 0x000000014054A7C0
+// iblis: differs the pointer types here are ours, and the code is the same
 bool sub_000000014054AA80(void*);   // 0x000000014054AA80
 int sub_000000014054AFB0(Object_14054AFB0*);   // 0x000000014054AFB0
 void sub_000000014054BA60(char*);   // 0x000000014054BA60
@@ -489,8 +492,8 @@ void sPresetFileLoadGuts(unsigned char nArg1, Object_140B3FCE0_6* pArg2, void* p
             }
             if (nLocal24 >= 0 && (nLocal23 != 1 || nLocal13 > 4))
             {
-                Object_140B3FCE0_10* pLocal41 = (Object_140B3FCE0_10*)sub_0000000140A2A9E0(nArg1, 0, nLocal23, nLocal24, nLocal25, nLocal38, nLocal39);
-                pLocal41->p10 = pArg2->p98;
+                D2PresetUnitStrc* pLocal41 = (D2PresetUnitStrc*)sub_0000000140A2A9E0(nArg1, 0, nLocal23, nLocal24, nLocal25, nLocal38, nLocal39);
+                pLocal41->ptNext = pArg2->p98;
                 pArg2->p98 = pLocal41;
                 pLocal41->n28 |= nLocal40;
             }

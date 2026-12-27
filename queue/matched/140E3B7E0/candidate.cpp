@@ -4,37 +4,44 @@ struct D2GameStrc;
 struct D2StatListStrc;
 struct D2UnitStrc;
 struct Object_140914810;
-struct Object_140914850;
 struct Object_140C9ED20;
 struct UNIT;
 
 void* sub_000000014040F460(int, int, int, void*, int);   // 0x000000014040F460
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumSkills(unsigned char);   // 0x00000001404D4850
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140912C50(void*, int);   // 0x0000000140912C50
 void sub_00000001409147C0(unsigned char, void*);   // 0x00000001409147C0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140914810(Object_140914810*);   // 0x0000000140914810
-int sub_0000000140914850(Object_140914850*);   // 0x0000000140914850
+int sub_0000000140914850(D2StatListStrc*);   // 0x0000000140914850
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409160B0(UNIT*, void*);   // 0x00000001409160B0
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
 int sub_0000000140916610(void*);   // 0x0000000140916610
 int sub_00000001409166D0(void*);   // 0x00000001409166D0
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
+// iblis: differs the types here are placeholders, and the code is the same
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 D2GameStrc* SUNIT_GetGameFromUnit(UNIT*);   // 0x0000000140C9CF50
 void sub_0000000140C9E540(void*, unsigned char, int);   // 0x0000000140C9E540
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140E78560(void*, int, int, void*, int);   // 0x0000000140E78560
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E7FC10(void*, void*);   // 0x0000000140E7FC10
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E3B7E0
-int sub_0000000140E3B7E0(unsigned char nArg1, UNIT* pArg2, int nArg3, Object_140914850* pArg4)
+int sub_0000000140E3B7E0(unsigned char nArg1, UNIT* pArg2, int nArg3, D2StatListStrc* pArg4)
 {
-    STATES_ToggleState(pArg2, nArg3, 0);
+    SKILLS_GetPassiveState(pArg2, nArg3, 0);
     sub_0000000140C9E540(pArg2, 0, 1);
     sub_0000000140E7FC10(SUNIT_GetGameFromUnit(pArg2), pArg2);
     D2StatListStrc* pLocal1 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, 109);

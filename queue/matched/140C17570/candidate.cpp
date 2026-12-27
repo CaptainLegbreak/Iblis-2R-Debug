@@ -9,25 +9,27 @@
 struct Game;
 struct UNIT;
 struct Unit;
-struct Object_140C17570;
-struct Object_140C17570
+struct D2GameStrc;
+struct D2GameStrc
 {
     char _unk0x00[0x170];
-    int n170;                           // 0x170
+    int nFrame;                         // 0x170
 };
 
 extern char g_0000000145D1BBC0[];   // 0x0000000145D1BBC0
 extern unsigned char g_0000000149EA96A4;   // 0x0000000149EA96A4
 extern int g_0000000149EA96A8;   // 0x0000000149EA96A8
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 bool sub_0000000140C1BF80(int, void*);   // 0x0000000140C1BF80
+// iblis: differs the types here are placeholders, and the code is the same
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 int sub_0000000140CC05C0(void*, void*);   // 0x0000000140CC05C0
 
 // 0x0000000140C17570
-void sub_0000000140C17570(Object_140C17570* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6)
+void sub_0000000140C17570(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6)
 {
     if (g_0000000149EA96A4)
     {
@@ -51,7 +53,7 @@ void sub_0000000140C17570(Object_140C17570* pArg1, void* pArg2, int nArg3, int n
     case 12:
         break;
     default:
-        if (StatsGetState((UNIT*)pArg2, 1) && !UnitIsDead((UNIT*)pArg2))
+        if (StatsGetState_1409D1C80((UNIT*)pArg2, 1) && !UnitIsDead((UNIT*)pArg2))
         {
             return;
         }
@@ -71,7 +73,7 @@ void sub_0000000140C17570(Object_140C17570* pArg1, void* pArg2, int nArg3, int n
         if (nLocal1)
         {
             int nLocal3 = 25;
-            EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, nArg3, pArg1->n170 + 25, 0, 0, 0);
+            EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, nArg3, pArg1->nFrame + 25, 0, 0, 0);
             return;
         }
     }

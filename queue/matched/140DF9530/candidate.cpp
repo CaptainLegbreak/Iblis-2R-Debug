@@ -8,39 +8,39 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 enum class Byte : unsigned char {};
-struct Object_140DF9530;
-struct Object_140DF9530_1;
-struct Object_140DF9530_1
+struct D2HireStatsStrc;
+struct D2GameStrc;
+struct D2GameStrc
 {
     char _unk0x00[0x104];
-    unsigned char n104;                     // 0x104
+    unsigned char bDifficultyLevel;     // 0x104
     char _unk0x105[0x1];
-    unsigned char n106;                     // 0x106
+    unsigned char gameVersion;          // 0x106
 };
-struct Object_140DF9530
+struct D2HireStatsStrc
 {
     char _unk0x00[0x14C];
-    unsigned short n14C;                    // 0x14C
-    unsigned short n14E;                    // 0x14E
+    unsigned short nFirst;              // 0x14C
+    unsigned short nLast;               // 0x14E
 };
 
 void* sub_0000000140A8CEA0(unsigned char, int, int, int);   // 0x0000000140A8CEA0
 
 // 0x0000000140DF9530
-int sub_0000000140DF9530(Object_140DF9530_1* pArg1, short nArg2, int* pArg3, int* pArg4)
+int sub_0000000140DF9530(D2GameStrc* pArg1, short nArg2, int* pArg3, int* pArg4)
 {
-    Object_140DF9530* pLocal1 = nullptr;
-    int nLocal2 = pArg1->n104;
+    D2HireStatsStrc* pLocal1 = nullptr;
+    int nLocal2 = pArg1->bDifficultyLevel;
     int nLocal3 = nArg2;
-    pLocal1 = (Object_140DF9530*)sub_0000000140A8CEA0(pArg1->n106, Byte(pArg1->n106) != Byte(1) ? 1 : 0, nLocal3, nLocal2);
+    pLocal1 = (D2HireStatsStrc*)sub_0000000140A8CEA0(pArg1->gameVersion, Byte(pArg1->gameVersion) != Byte(1) ? 1 : 0, nLocal3, nLocal2);
     if (!pLocal1)
     {
         *pArg3 = 0;
         *pArg4 = 0;
         return -1;
     }
-    *pArg3 = pLocal1->n14C;
-    *pArg4 = pLocal1->n14E;
+    *pArg3 = pLocal1->nFirst;
+    *pArg4 = pLocal1->nLast;
 #line 102 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
     D2_ASSERT_TEXT(*pArg4 - *pArg3 + 1 != -1, "*pEndID - *pStartID + 1 != -1");
     return *pArg4 - *pArg3 + 1;

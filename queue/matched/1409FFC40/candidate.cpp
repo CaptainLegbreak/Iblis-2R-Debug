@@ -8,11 +8,11 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2StatListExStrc;
-struct Object_1409176B0;
 struct UNIT;
 
 int DataTablesGetNumOverlays(unsigned char);   // 0x0000000140506D40
-void sub_0000000140911120(UNIT*, Object_1409176B0*, int);   // 0x0000000140911120
+void sub_0000000140911120(UNIT*, D2StatListExStrc*, int);   // 0x0000000140911120
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140912C50(void*, int);   // 0x0000000140912C50
 void sub_0000000140913780(UNIT*);   // 0x0000000140913780
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
@@ -42,7 +42,7 @@ void UNITS_SetOverlay(void* pArg1, int nArg2, int nArg3)
             return;
         }
         pLocal2 = sub_0000000140914660(128, 0, UnitGetType((UNIT*)pArg1), UnitGetIdEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp", 0x11A5));
-        sub_0000000140911120((UNIT*)pArg1, (Object_1409176B0*)pLocal2, 1);
+        sub_0000000140911120((UNIT*)pArg1, (D2StatListExStrc*)pLocal2, 1);
     }
     sub_0000000140913780((UNIT*)pArg1);
     sub_0000000140916410(UnitGetGameVersion((UNIT const*)pArg1), pLocal2, 178, *(unsigned short*)&nArg2, nArg3);

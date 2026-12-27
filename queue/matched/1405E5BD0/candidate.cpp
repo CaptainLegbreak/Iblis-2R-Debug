@@ -4,7 +4,7 @@ struct Object_14033A3B0;
 struct Object_140391BE0;
 struct Object_14051F820;
 struct Object_14051F820_2;
-struct Object_14051F820_3;
+struct D2CoordFStrc;
 struct Object_14051F970;
 struct Object_14051FA70;
 struct Object_14051FF90;
@@ -72,10 +72,12 @@ bool sub_0000000140336790();   // 0x0000000140336790
 void* ZoneScoped(Object_14033A3B0*, void*, unsigned char);   // 0x000000014033A3B0
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void sub_0000000140368350(void*, void*);   // 0x0000000140368350
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140391BE0(UNIT*, Object_140391BE0*);   // 0x0000000140391BE0
 unsigned int sub_000000014039CF70(UNIT*);   // 0x000000014039CF70
 void* sub_000000014051D4C0();   // 0x000000014051D4C0
-void sub_000000014051F820(Object_14051F820*, void*, Object_14051F820_3*, Object_14051F820_2*);   // 0x000000014051F820
+void sub_000000014051F820(Object_14051F820*, void*, D2CoordFStrc*, Object_14051F820_2*);   // 0x000000014051F820
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014051F970(Object_14051F970*, int);   // 0x000000014051F970
 float sub_000000014051FA70(Object_14051FA70*, UNIT*, unsigned char);   // 0x000000014051FA70
 void* sub_000000014051FF90(Object_14051FF90*, unsigned int);   // 0x000000014051FF90
@@ -90,6 +92,7 @@ void sub_00000001405EA340(void*, void*, void*, void*, void*);   // 0x00000001405
 void* sub_00000001405EDAB0(float*, float*);   // 0x00000001405EDAB0
 void* sub_00000001405EE000(Object_1405EE000*, void*, void*, void*, void*, void*, void*, void*);   // 0x00000001405EE000
 void sub_00000001405EEC60(void*, float);   // 0x00000001405EEC60
+// iblis: differs the types here are placeholders, and the code is the same
 struct TargetingController
 {
     static void LookupSkillTarget(void*, void*, unsigned char, Object_1405E5BD0_3*, Object_1405E5BD0_4*);
@@ -106,7 +109,7 @@ void TargetingController::LookupSkillTarget(void* pArg1, void* pArg2, unsigned c
         int nLocal3 = sub_000000014039CF70((UNIT*)pArg2);
         void* pLocal4;
         Object_1405E5BD0_1 tLocal5;
-        sub_000000014051F820((Object_14051F820*)pLocal2, pArg2, (Object_14051F820_3*)(&pLocal4), (Object_14051F820_2*)(&tLocal5.p28));
+        sub_000000014051F820((Object_14051F820*)pLocal2, pArg2, (D2CoordFStrc*)(&pLocal4), (Object_14051F820_2*)(&tLocal5.p28));
         tLocal5.p08 = sub_00000001405E4FF0((TargetingController*)pArg1, nLocal3);
         Object_1405E5BD0_2* pLocal6 = (Object_1405E5BD0_2*)sub_000000014051FF90((Object_14051FF90*)pLocal2, nLocal3);
         if (pLocal6)

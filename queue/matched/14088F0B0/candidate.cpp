@@ -11,7 +11,6 @@ struct UNIT;
 struct Object_14088F0B0;
 struct Object_14088F0B0_1;
 struct Object_14088F0B0_2;
-struct Object_14088F0B0_3;
 struct Object_140384160
 {
     Object_140384160(void*);   // 0x0000000140384160
@@ -31,22 +30,22 @@ struct Object_14088F0B0_2
     char _unk0x00[0x5C0];
     int n5C0;                           // 0x5C0
 };
-struct Object_14088F0B0_3
+struct D2ItemsTxt
 {
     char _unk0x00[0x80];
     int n80;                            // 0x80
 };
 
-void* sub_0000000140335390(void*, void*);   // 0x0000000140335390
+void* Name_143507760(void*, void*);   // 0x0000000140335390
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* InlineString16(void*);   // 0x0000000140339830
 void* sub_000000014033DA40(void*, void*, ...);   // 0x000000014033DA40
 int sub_0000000140367E00();   // 0x0000000140367E00
 void* sub_0000000140387B90(LootFilterString*, void*);   // 0x0000000140387B90
-void sub_00000001403965F0(void*);   // 0x00000001403965F0
+void clear(void*);   // 0x00000001403965F0
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 unsigned char sub_00000001404032B0(int);   // 0x00000001404032B0
-void* sub_00000001404109E0(void*, void*, ...);   // 0x00000001404109E0
+void* Format(void*, void*, ...);   // 0x00000001404109E0
 void sub_00000001404CE460(void*, void*);   // 0x00000001404CE460
 void* sub_0000000140536350();   // 0x0000000140536350
 int sub_0000000140536D40();   // 0x0000000140536D40
@@ -129,11 +128,11 @@ void* sub_000000014088F0B0(Object_14088F0B0_2* pArg1, void* pArg2)
                 {
                     Object_14088F0B0_1 tLocal8 = {};
                     sub_00000001404CE460(pLocal7, &tLocal8);
-                    sub_00000001404109E0(&tLocal1, StrGetStringByKey(Object_140384160((void*)"ControllerPromptSpellUse")), &tLocal8);
+                    Format(&tLocal1, StrGetStringByKey(Object_140384160((void*)"ControllerPromptSpellUse")), &tLocal8);
                 }
                 else
                 {
-                    sub_00000001403965F0(&tLocal1);
+                    clear(&tLocal1);
                 }
             }
             else
@@ -151,7 +150,7 @@ void* sub_000000014088F0B0(Object_14088F0B0_2* pArg1, void* pArg2)
                         }
                         else
                         {
-                            sub_00000001403965F0(&tLocal1);
+                            clear(&tLocal1);
                         }
                     }
                     else
@@ -178,7 +177,7 @@ void* sub_000000014088F0B0(Object_14088F0B0_2* pArg1, void* pArg2)
                                     {
                                         int nLocal9 = UnitGetClassEx((UNIT*)pLocal4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemWidget.cpp", 777);
                                         unsigned char nLocal10 = UnitGetGameVersion((UNIT const*)pLocal4);
-                                        Object_14088F0B0_3* pLocal11 = (Object_14088F0B0_3*)DataTables_GetItemsTxt(nLocal10, nLocal9);
+                                        D2ItemsTxt* pLocal11 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal10, nLocal9);
                                         if (pLocal11 && pLocal11->n80 == 0x20646B62)
                                         {
                                             pLocal6 = StrGetStringByKey(Object_140384160((void*)"ControllerPromptItemRead"));
@@ -214,7 +213,7 @@ void* sub_000000014088F0B0(Object_14088F0B0_2* pArg1, void* pArg2)
             }
         }
     }
-    sub_0000000140335390(pArg2, &tLocal1);
+    Name_143507760(pArg2, &tLocal1);
     FreeBuffer(*(Buffer*)(&tLocal1));
     return pArg2;
 }

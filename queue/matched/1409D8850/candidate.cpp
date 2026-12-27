@@ -7,13 +7,12 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2SkillsTxt;
-struct Object_1409D8850;
-struct Object_1409D8850
+struct D2SkillsTxt
 {
     char _unk0x00[0x228];
-    short n228;                         // 0x228
-    short n22A;                         // 0x22A
-    short n22C;                         // 0x22C
+    short nManaShift;                   // 0x228
+    short nMana;                        // 0x22A
+    short nLevelMana;                   // 0x22C
 };
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
@@ -21,13 +20,13 @@ D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x0000000
 // 0x00000001409D8850
 int SKILLS_GetShiftedManaCosts(unsigned char nArg1, int nArg2, int nArg3)
 {
-    Object_1409D8850* ptSkill = (Object_1409D8850*)SKILLS_GetSkillsTxtRecord(nArg1, nArg2);
+    D2SkillsTxt* ptSkill = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nArg1, nArg2);
     int nLocal2 = 0;
 #line 4175 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp"
     D2_ASSERT_TEXT(ptSkill, "ptSkill");
-    nLocal2 = ptSkill->n22A;
-    nLocal2 += (nArg3 - 1) * ptSkill->n22C;
-    nLocal2 = nLocal2 << ptSkill->n228 >> 8;
+    nLocal2 = ptSkill->nMana;
+    nLocal2 += (nArg3 - 1) * ptSkill->nLevelMana;
+    nLocal2 = nLocal2 << ptSkill->nManaShift >> 8;
     if (nLocal2 < 0)
     {
         nLocal2 = 0;

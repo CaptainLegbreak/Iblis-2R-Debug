@@ -4,7 +4,6 @@ struct Object_1405F3B40;
 struct Object_1409D7940_3;
 struct Object_1409D7940_4;
 struct Object_1409D7940_5;
-struct Object_1409FBE30;
 struct UNIT;
 struct Object_14053A230;
 struct Object_14053A230_1;
@@ -31,7 +30,8 @@ int sub_00000001405F1080(UNIT*);   // 0x00000001405F1080
 int sub_00000001405F10C0(UNIT*);   // 0x00000001405F10C0
 int sub_00000001405F3B40(Object_1405F3B40*, void*, void*, int, int, void*, int, int);   // 0x00000001405F3B40
 // iblis: differs the result is used here
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 void D2COMMON_11013_ConvertMode(void*, Object_1409D7940_3*, Object_1409D7940_4*, Object_1409D7940_5*, void*, int);   // 0x00000001409D7940
 // iblis: differs the caller passes 6 arguments
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
@@ -42,7 +42,8 @@ int UNITS_GetClientCoordX(UNIT const*);   // 0x00000001409F6E70
 int UNITS_GetClientCoordY(UNIT const*);   // 0x00000001409F6F10
 int UNITS_GetAnimOrSeqMode(UNIT*);   // 0x00000001409F8F20
 void UNITS_GetShiftedFrameMetrics(UNIT*, int*, int*);   // 0x00000001409FB510
-bool sub_00000001409FBE30(Object_1409FBE30*);   // 0x00000001409FBE30
+bool sub_00000001409FBE30(UNIT*);   // 0x00000001409FBE30
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140A82780(unsigned char, unsigned int);   // 0x0000000140A82780
 void sub_0000000141001A90(void*, int, int);   // 0x0000000141001A90
 int sub_00000001416CC9D0();   // 0x00000001416CC9D0
@@ -55,7 +56,7 @@ int sub_000000014053A230(void* pArg1)
     {
         return 0;
     }
-    if (sub_00000001409F4810(pArg1) || StatsGetState((UNIT*)pArg1, 146))
+    if (sub_00000001409F4810(pArg1) || StatsGetState_1409D1C80((UNIT*)pArg1, 146))
     {
         return 0;
     }
@@ -100,7 +101,7 @@ int sub_000000014053A230(void* pArg1)
     {
         return 0;
     }
-    unsigned char nLocal15 = (unsigned char)sub_00000001409FBE30((Object_1409FBE30*)pArg1);
+    unsigned char nLocal15 = (unsigned char)sub_00000001409FBE30((UNIT*)pArg1);
     int nLocal17;
     int nLocal16;
     UNITS_GetShiftedFrameMetrics((UNIT*)pArg1, &nLocal16, &nLocal17);

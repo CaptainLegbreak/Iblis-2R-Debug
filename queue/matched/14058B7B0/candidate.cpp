@@ -13,18 +13,14 @@ struct Object_14058B7B0;
 struct Object_14058B7B0_1;
 struct Object_14058B7B0_2;
 struct Object_14058B7B0_3;
-struct Object_14058B7B0_4;
-struct Object_14058B7B0_5;
+struct D2SkillStrc;
 struct Object_14058B7B0_6;
 struct Object_14058B7B0_7;
 struct Object_14058B7B0_8;
-struct Object_14058B7B0_9;
-struct Object_14058B7B0_10;
 struct Object_14058B7B0_11;
 struct Object_14058B7B0_12;
 struct Object_14058B7B0_13;
 struct Object_14058B7B0_14;
-struct Object_14058B7B0_15;
 struct Object_14058B7B0_16;
 struct Object_14058B7B0_17;
 struct Object_140383FB0
@@ -72,8 +68,8 @@ struct alignas(8) Object_14058B7B0_2
     int n24;                            // 0x24
     int n28;                            // 0x28
     int _unk0x2C;
-    Object_14058B7B0_9* p30;            // 0x30
-    Object_14058B7B0_10* p38;           // 0x38
+    D2SkillStrc* p30;                   // 0x30
+    D2SkillsTxt* p38;                   // 0x38
     Object_14058B7B0_13* p40;           // 0x40
     float f48;                          // 0x48
     float f4C;                          // 0x4C
@@ -83,15 +79,6 @@ struct alignas(8) Object_14058B7B0_2
 struct Object_14058B7B0_3
 {
     int n00;                            // 0x00
-};
-struct Object_14058B7B0_4
-{
-    char _unk0x00[0x24];
-    unsigned char a24[1];
-};
-struct Object_14058B7B0_5
-{
-    Object_14058B7B0_4* p00;            // 0x00
 };
 struct Object_14058B7B0_6
 {
@@ -109,13 +96,15 @@ struct Object_14058B7B0_8
     char _unk0x2D1[0x1];
     unsigned short a2D2[1];
 };
-struct Object_14058B7B0_9
+struct D2SkillStrc
 {
-    Object_14058B7B0_8* p00;            // 0x00
+    Object_14058B7B0_8* pSkillsTxt;     // 0x00
 };
-struct Object_14058B7B0_10
+struct D2SkillsTxt
 {
-    char _unk0x00[0x2C];
+    char _unk0x00[0x24];
+    unsigned char a24[1];               // 0x24
+    char _unk0x25[0x7];
     char n2C;                           // 0x2C
 };
 struct Object_14058B7B0_11
@@ -135,10 +124,10 @@ struct Object_14058B7B0_14
 {
     long long _unk0x00[98];
 };
-struct Object_14058B7B0_15
+struct UNIT
 {
     char _unk0x00[0x4];
-    int n04;                            // 0x04
+    int nClass;                         // 0x04
 };
 struct Object_14058B7B0_16
 {
@@ -326,14 +315,14 @@ void sub_000000014058B7B0()
             void* pLocal17 = sub_000000014039CEC0(sub_0000000140367E00());
             if (!g_0000000149DCE934 && g_0000000149DCE937)
             {
-                Object_14058B7B0_5* pLocal18 = (Object_14058B7B0_5*)sub_00000001409D4A80(pLocal17, ((Object_14058B7B0_3*)sub_0000000140591250(&s_t149DCE8F8, (void*)(long long)g_0000000149DCE8F0))->n00, 0);
-                if (pLocal18->p00->a24[3] & ((int*)gdwBitMasks)[0])
+                D2SkillStrc* pLocal18 = (D2SkillStrc*)sub_00000001409D4A80(pLocal17, ((Object_14058B7B0_3*)sub_0000000140591250(&s_t149DCE8F8, (void*)(long long)g_0000000149DCE8F0))->n00, 0);
+                if (pLocal18->pSkillsTxt->a24[3] & ((int*)gdwBitMasks)[0])
                 {
                     g_0000000149DCE934 = sub_000000014058CDE0(g_0000000149DCE98C, 5, 1);
                 }
                 else
                 {
-                    if (pLocal18->p00->a24[3] & ((int*)gdwBitMasks)[2] || pLocal18->p00->a24[3] & ((int*)gdwBitMasks)[1])
+                    if (pLocal18->pSkillsTxt->a24[3] & ((int*)gdwBitMasks)[2] || pLocal18->pSkillsTxt->a24[3] & ((int*)gdwBitMasks)[1])
                     {
                         if (((Object_14058B7B0_3*)sub_0000000140591250(&s_t149DCE8F8, (void*)(long long)g_0000000149DCE8F0))->n00 == 101)
                         {
@@ -346,7 +335,7 @@ void sub_000000014058B7B0()
                     }
                     else
                     {
-                        if (pLocal18->p00->a24[3] & ((int*)gdwBitMasks)[3])
+                        if (pLocal18->pSkillsTxt->a24[3] & ((int*)gdwBitMasks)[3])
                         {
                             unsigned char nLocal19;
                             sub_000000014036A8A0(Object_140383FB0((void*)"lowqualityitemsonly 1", Allocator_143E5C680(&nLocal19)));
@@ -393,14 +382,14 @@ void sub_000000014058B7B0()
                     STATLIST_SetUnitStat(pLocal17, 1, 100, 0);
                     STATLIST_SetUnitStat(pLocal17, 2, 100, 0);
                     STATLIST_SetUnitStat(pLocal17, 3, 100, 0);
-                    Object_14058B7B0_9* p30;
-                    p30 = (Object_14058B7B0_9*)sub_00000001409D4A80(pLocal17, ((Object_14058B7B0_3*)sub_0000000140591250(&s_t149DCE8F8, (void*)(long long)g_0000000149DCE8F0))->n00, 0);
-                    if (p30->p00->n2D0 == 2)
+                    D2SkillStrc* p30;
+                    p30 = (D2SkillStrc*)sub_00000001409D4A80(pLocal17, ((Object_14058B7B0_3*)sub_0000000140591250(&s_t149DCE8F8, (void*)(long long)g_0000000149DCE8F0))->n00, 0);
+                    if (p30->pSkillsTxt->n2D0 == 2)
                     {
                         int nLocal29 = 0;
                         for (; nLocal29 < 3; ++nLocal29)
                         {
-                            int nLocal30 = (short)p30->p00->a2D2[nLocal29];
+                            int nLocal30 = (short)p30->pSkillsTxt->a2D2[nLocal29];
                             if (nLocal30 > 0)
                             {
                                 switch (nLocal30)
@@ -416,7 +405,7 @@ void sub_000000014058B7B0()
                             }
                         }
                     }
-                    if (p30->p00->a24[0] & ((int*)gdwBitMasks)[3])
+                    if (p30->pSkillsTxt->a24[0] & ((int*)gdwBitMasks)[3])
                     {
                         sub_00000001407567D0(((Object_14058B7B0_3*)sub_0000000140591250(&s_t149DCE8F8, (void*)(long long)g_0000000149DCE8F0))->n00, 1);
                         sub_00000001407567D0(265, 0);
@@ -611,8 +600,8 @@ void sub_000000014058B7B0()
                 int n28;
                 n28 = ((Object_14058B7B0_3*)sub_0000000140591250(&s_t149DCE8F8, (void*)(long long)g_0000000149DCE8F0))->n00;
                 unsigned char nLocal45 = ((Object_14058B7B0*)GetGlobalInitParams())->n9CF;
-                Object_14058B7B0_10* p38;
-                p38 = (Object_14058B7B0_10*)SKILLS_GetSkillsTxtRecord(nLocal45, n28);
+                D2SkillsTxt* p38;
+                p38 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal45, n28);
                 int n1C;
                 n1C = ((Object_14058B7B0_3*)sub_0000000140591250(&s_t149DCE8F8, (void*)(long long)g_0000000149DCE8F0))->n00;
                 unsigned char nLocal46 = ((Object_14058B7B0*)GetGlobalInitParams())->n9CF;
@@ -638,11 +627,11 @@ void sub_000000014058B7B0()
                 g_0000000149DCE933 = 1;
                 void* pLocal50;
                 *(long long*)&s_t149DCE958 = ((Object_14058B7B0_1*)sub_00000001403981F0(&pLocal50))->n00;
-                Object_14058B7B0_15* pLocal51 = (Object_14058B7B0_15*)sub_000000014039CEC0(sub_0000000140367E00());
+                UNIT* pLocal51 = (UNIT*)sub_000000014039CEC0(sub_0000000140367E00());
                 unsigned char nLocal52;
                 sub_000000014036A8A0(Object_140383FB0((void*)"monfreeze 1", Allocator_143E5C680(&nLocal52)));
                 int n20;
-                n20 = pLocal51->n04;
+                n20 = pLocal51->nClass;
                 int nLocal53 = p38->n2C;
                 if (nLocal53 != n20)
                 {

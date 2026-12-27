@@ -1,8 +1,8 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct Object_14090C150;
-struct Object_140EA30D0;
-struct Object_140EA30D0_1;
+struct D2GameStrc;
+struct D2QuestDataStrc;
 struct Object_140EA30D0_2;
 struct Object_140EA30D0_2
 {
@@ -13,14 +13,14 @@ struct Object_140EA30D0_2
     char _unk0x3C[0x10];
     int an4C[1];                            // 0x4C
 };
-struct Object_140EA30D0_1
+struct D2QuestDataStrc
 {
     char _unk0x00[0x8];
-    Object_140EA30D0* p08;                  // 0x08
+    D2GameStrc* pGame;                  // 0x08
     char _unk0x10[0x10];
-    unsigned char n20;                      // 0x20
+    unsigned char tState;               // 0x20
 };
-struct Object_140EA30D0
+struct D2GameStrc
 {
     char _unk0x00[0x190];
     unsigned char n190;                     // 0x190
@@ -29,16 +29,17 @@ struct Object_140EA30D0
 extern int g_00000001499E7D48[];   // 0x00000001499E7D48
 int sub_000000014090C150(Object_14090C150*);   // 0x000000014090C150
 void* sub_0000000140BA3D00(void*, void*);   // 0x0000000140BA3D00
+// iblis: differs the pointer types here are ours, and the code is the same
 
 // 0x0000000140EA30D0
-int sub_0000000140EA30D0(Object_140EA30D0_1* pArg1)
+int sub_0000000140EA30D0(D2QuestDataStrc* pArg1)
 {
-    void* pLocal1 = &pArg1->p08->n190;
+    void* pLocal1 = &pArg1->pGame->n190;
     int nLocal2 = sub_000000014090C150(*(Object_14090C150**)sub_0000000140BA3D00(pLocal1, (void*)1));
     if (nLocal2 != 0)
     {
         int nLocal3 = nLocal2 - 66;
-        Object_140EA30D0_2* pLocal4 = (Object_140EA30D0_2*)(&pArg1->n20);
+        Object_140EA30D0_2* pLocal4 = (Object_140EA30D0_2*)(&pArg1->tState);
         if (!pLocal4->n38)
         {
             pLocal4->n38 = 1;

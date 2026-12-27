@@ -1,5 +1,5 @@
 // Follows the players through the arcane sanctuary: the summoner, the portal and the state of the quest.
-struct Object_140EA9710_1;
+struct D2QuestDataStrc;
 struct Object_140EA9710_2;
 struct ROOM;
 struct UNIT;
@@ -72,7 +72,8 @@ void sub_0000000140E07DF0(UNIT*, unsigned char);   // 0x0000000140E07DF0
 void sub_0000000140B996F0(void*, void*);   // 0x0000000140B996F0
 void UNITS_GetCoords(UNIT*, D2CoordStrc*);   // 0x00000001409F7650
 // iblis: differs the records it takes are written out in this unit
-void sub_0000000140EA9710(Object_140EA9710_1*, void*, ROOM*, Object_140EA9710_2*);   // 0x0000000140EA9710
+void sub_0000000140EA9710(D2QuestDataStrc*, void*, ROOM*, Object_140EA9710_2*);   // 0x0000000140EA9710
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int QUESTS_QuickRemovePlayerGUID(void*, void*);   // 0x0000000140DA0B20
 // iblis: differs the records it takes are written out in this unit
@@ -136,7 +137,7 @@ void ACT2Q4_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2QuestArgStrc*
             {
                 D2CoordStrc tCoords;
                 UNITS_GetCoords(hJournal, &tCoords);
-                sub_0000000140EA9710((Object_140EA9710_1 *)pQuest, hJournal, UnitGetRoom(hJournal), (Object_140EA9710_2 *)&tCoords);
+                sub_0000000140EA9710((D2QuestDataStrc *)pQuest, hJournal, UnitGetRoom(hJournal), (Object_140EA9710_2 *)&tCoords);
             }
         }
         QUESTS_QuickRemovePlayerGUID(pQuest, pArgs);

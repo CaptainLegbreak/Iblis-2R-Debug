@@ -1,7 +1,6 @@
 // The code of 0x0000000140A84DC0 with other addresses and constants; the names are placeholders.
 struct D2DataTablesStrc;
-struct Object_14096E820;
-struct Object_14096E820
+struct D2DataTablesStrc
 {
     char _unk0x00[0x280];
     void* p280;                             // 0x280
@@ -17,7 +16,7 @@ void sub_00000001419D8B70(void*);   // 0x00000001419D8B70
 // 0x000000014096E820
 void sub_000000014096E820(unsigned char nArg1)
 {
-    Object_14096E820* pLocal1 = (Object_14096E820*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     sub_0000000140999220(&pLocal1->n1860);
     sub_00000001409A1470(&pLocal1->n1860);
     sub_00000001419D8B70(pLocal1->p280);

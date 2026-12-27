@@ -31,7 +31,6 @@ struct Object_140D23A60_2;
 struct Object_140D39230_2;
 struct Object_140D49020_2;
 struct Object_140D5D330_2;
-struct Object_140E03880;
 struct ROOM;
 struct UNIT;
 struct Object_140CD17F0_9
@@ -89,26 +88,34 @@ void sub_00000001404B6510(void*);   // 0x00000001404B6510
 bool sub_00000001406011D0(void*);   // 0x00000001406011D0
 void* sub_0000000140601460(void*);   // 0x0000000140601460
 void DUNGEON_GetAdjacentRoomsListFromRoom(ROOM*, ROOM***, int*);   // 0x000000014090BA80
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014090CBB0(ROOM*, int, int);   // 0x000000014090CBB0
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 int sub_00000001409A2640(UNIT*, UNIT*);   // 0x00000001409A2640
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409F46F0(void*);   // 0x00000001409F46F0
 // iblis: differs the result is used here
-D2InventoryStrc* UnitGetInventoryEx(UNIT*, char const*, int);   // 0x00000001409F4B40
+D2InventoryStrc* UNITS_GetInventory(UNIT*, char const*, int);   // 0x00000001409F4B40
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void UNITS_FreeCollisionPath(UNIT*);   // 0x00000001409F8660
 int sub_00000001409FE3D0(UNIT*, UNIT*, int);   // 0x00000001409FE3D0
 UNIT* INVENTORYGetHandItem(void*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 int INVENTORYGetLinkUnitId(Object_140A70680*);   // 0x0000000140A70680
 int sub_0000000140A70880(Object_140A70880*, int, int);   // 0x0000000140A70880
 void sub_0000000140BE7000(void*, void*, void*, void*);   // 0x0000000140BE7000
-void sub_0000000140C7ABA0(D2GameStrc*, int, int, int);   // 0x0000000140C7ABA0
-void sub_0000000140C98F80(Object_140E03880*, D2UnitStrc*);   // 0x0000000140C98F80
+// iblis: differs the types here are placeholders, and the code is the same
+void D2GAME_SendPacket0x8E_CorpseAssign_ToAllPlayers(D2GameStrc*, int, int, int);   // 0x0000000140C7ABA0
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140C98F80(D2GameStrc*, D2UnitStrc*);   // 0x0000000140C98F80
+// iblis: differs the types here are placeholders, and the code is the same
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 void SUNIT_AttachSound(UNIT*, unsigned short, UNIT*);   // 0x0000000140C9A500
 void* sub_0000000140CFF660(void*, void*, void*, void*);   // 0x0000000140CFF660
@@ -128,7 +135,7 @@ int sub_0000000140D23A60(Object_140D23A60_2*);   // 0x0000000140D23A60
 int sub_0000000140D39230(Object_140D39230_2*);   // 0x0000000140D39230
 int sub_0000000140D49020(Object_140D49020_2*);   // 0x0000000140D49020
 int sub_0000000140D5D330(Object_140D5D330_2*);   // 0x0000000140D5D330
-int sub_0000000140D88E00(void*, void*, int);   // 0x0000000140D88E00
+int PLAYERLIST_CheckFlag(void*, void*, int);   // 0x0000000140D88E00
 
 // 0x0000000140CD17F0
 int sub_0000000140CD17F0(Object_140C9ED20* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
@@ -137,7 +144,7 @@ int sub_0000000140CD17F0(Object_140C9ED20* pArg1, UNIT* pArg2, void* pArg3, int 
     D2_ASSERT_TEXT((long long)nArg4 == 9, "len == sizeof(command)");
     Object_140CD17F0 tLocal1;
     memcpy(&tLocal1, pArg3, nArg4);
-    if (UnitIsDead(pArg2) || StatsGetState(pArg2, 54) || INVENTORYGetHandItem(UnitGetInventoryEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xA77)))
+    if (UnitIsDead(pArg2) || StatsGetState_1409D1C80(pArg2, 54) || INVENTORYGetHandItem(UNITS_GetInventory(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xA77)))
     {
         Object_140CD17F0_1 tLocal2;
         return sub_0000000140D49020((Object_140D49020_2*)sub_0000000140D05530(&tLocal2, &pArg1, &pArg2));
@@ -169,14 +176,14 @@ int sub_0000000140CD17F0(Object_140C9ED20* pArg1, UNIT* pArg2, void* pArg3, int 
         Object_140CD17F0_4 tLocal10;
         return sub_0000000140D5D330((Object_140D5D330_2*)sub_0000000140D078B0(&tLocal10, &pArg1, &pArg2, &pLocal5));
     }
-    if (!UnitIsDead(pLocal5) || !StatsGetState(pLocal5, 7))
+    if (!UnitIsDead(pLocal5) || !StatsGetState_1409D1C80(pLocal5, 7))
     {
         Object_140CD17F0_5 tLocal11;
         return sub_0000000140D1B1A0((Object_140D1B1A0_2*)sub_0000000140CFFF30(&tLocal11, &pArg1, &pArg2, &pLocal5));
     }
     if ((unsigned int)sub_00000001409A2640(pArg2, pLocal5) > 8 || sub_00000001409FE3D0(pArg2, pLocal5, 0x804))
         return 4;
-    D2InventoryStrc* pLocal12 = UnitGetInventoryEx(pLocal5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xA92);
+    D2InventoryStrc* pLocal12 = UNITS_GetInventory(pLocal5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xA92);
     int nLocal13 = INVENTORYGetLinkUnitId((Object_140A70680*)pLocal12);
     if (nLocal13 != tLocal1.n05)
     {
@@ -185,7 +192,7 @@ int sub_0000000140CD17F0(Object_140C9ED20* pArg1, UNIT* pArg2, void* pArg3, int 
     }
     void* pLocal15;
     UNIT* pLocal16;
-    if (nLocal13 != UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xA98) && (!(pArg1->n5668 & 0x800) || !(pLocal16 = pArg2, (pLocal15 = SUNIT_GetServerUnit(pArg1, 0, nLocal13), sub_0000000140D88E00(pLocal15, pLocal16, 1)))))
+    if (nLocal13 != UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xA98) && (!(pArg1->n5668 & 0x800) || !(pLocal16 = pArg2, (pLocal15 = SUNIT_GetServerUnit(pArg1, 0, nLocal13), PLAYERLIST_CheckFlag(pLocal15, pLocal16, 1)))))
     {
         Object_140CD17F0_7 tLocal17;
         return sub_0000000140D16010(sub_0000000140CFF660(&tLocal17, &pArg1, &pArg2, &nLocal13));
@@ -207,7 +214,7 @@ int sub_0000000140CD17F0(Object_140C9ED20* pArg1, UNIT* pArg2, void* pArg3, int 
         return nLocal21;
     }
     int nLocal22 = UnitGetIdEx(pLocal5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xAA4);
-    D2InventoryStrc* pLocal23 = UnitGetInventoryEx((UNIT*)SUNIT_GetServerUnit(pArg1, 0, nLocal13), (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xAA4);
+    D2InventoryStrc* pLocal23 = UNITS_GetInventory((UNIT*)SUNIT_GetServerUnit(pArg1, 0, nLocal13), (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xAA4);
     sub_0000000140A70880((Object_140A70880*)pLocal23, nLocal22, 1);
     int nLocal24 = UnitGetIdEx(pLocal5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xAA5);
     ROOM* pLocal25 = UnitGetRoom(pLocal5);
@@ -215,9 +222,9 @@ int sub_0000000140CD17F0(Object_140C9ED20* pArg1, UNIT* pArg2, void* pArg3, int 
     int nLocal26 = UnitGetIdEx(pLocal5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xAA6);
     int nLocal27 = nLocal13;
     Object_140C9ED20* pLocal28 = pArg1;
-    sub_0000000140C7ABA0((D2GameStrc*)pLocal28, nLocal27, nLocal26, 0);
+    D2GAME_SendPacket0x8E_CorpseAssign_ToAllPlayers((D2GameStrc*)pLocal28, nLocal27, nLocal26, 0);
     UNITS_FreeCollisionPath(pLocal5);
-    sub_0000000140C98F80((Object_140E03880*)pArg1, (D2UnitStrc*)pLocal5);
+    sub_0000000140C98F80((D2GameStrc*)pArg1, (D2UnitStrc*)pLocal5);
     SUNIT_AttachSound(pArg2, 100, pArg2);
     int nLocal29 = 0;
     sub_00000001404B6510(&tLocal18);

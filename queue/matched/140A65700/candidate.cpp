@@ -23,7 +23,7 @@ enum
 };
 struct Object_140A65700;
 struct Object_140A66650;
-struct Object_140A67B00;
+struct D2DynamicPathStrc;
 struct ROOM;
 struct Room_140263330;
 struct UNIT;
@@ -49,7 +49,8 @@ struct Object_140A66650
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_0000000140A382D0(ROOM*, int, int, Room_140263330*, int, int, int, int, int);   // 0x0000000140A382D0
 void sub_0000000140A66650(Object_140A66650*, void*, void*);   // 0x0000000140A66650
-void sub_0000000140A67B00(Object_140A67B00*);   // 0x0000000140A67B00
+void sub_0000000140A67B00(D2DynamicPathStrc*);   // 0x0000000140A67B00
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
@@ -68,6 +69,6 @@ int sub_0000000140A65700(Object_140A66650* pArg1, UNIT* hUnit, Room_140263330* p
     tLocal2.n04 = ((nArg5 << 16) + 0x8000 & 0xFFFF0000) + 0x8000;
     sub_0000000140A66650(pLocal1, (void*)*(long long*)&tLocal2, pArg3);
     (void)(COLLISION_GetRoomBySubTileCoordinates((ROOM*)pArg3, nArg4, nArg5) || (_wassert((wchar_t const*)L"DungeonFindRoomGame(hRoomDest, nX, nY)", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Step.cpp", 0x62C), 0));
-    sub_0000000140A67B00((Object_140A67B00*)pLocal1);
+    sub_0000000140A67B00((D2DynamicPathStrc*)pLocal1);
     return 1;
 }

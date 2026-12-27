@@ -3,12 +3,10 @@
 
 struct D2SeedStrc;
 struct Local;
-struct Object_1409176B0;
-struct Object_1409D5E00;
-struct Object_1409F5DC0;
-struct Object_140DF8F60;
-struct Object_140DF8F60_2;
+struct D2StatListExStrc;
+struct D2SkillStrc;
 struct UNIT;
+struct Object_140DF8F60_2;
 // iblis: std:c++17
 struct D2GameStrc
 {
@@ -121,7 +119,9 @@ void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 unsigned int MONSTERS_GetHirelingAct(UNIT*);   // 0x0000000140ADCFD0
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 int DATATBLS_CalculateMonsterStatsByLevel(unsigned char, int, int, int, int, int, void*, int);   // 0x0000000140A8D820
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int sub_000000014040F460(int, int, int, const char*, int);   // 0x000000014040F460
@@ -130,15 +130,19 @@ int sub_0000000140E048A0(int, int);   // 0x0000000140E048A0
 void sub_0000000140ADD320(UNIT*, int, unsigned char);   // 0x0000000140ADD320
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
-void sub_0000000140911120(UNIT*, Object_1409176B0*, int);   // 0x0000000140911120
-void sub_0000000140DF8F60(Object_140DF8F60*, Object_140DF8F60_2*);   // 0x0000000140DF8F60
+void sub_0000000140911120(UNIT*, D2StatListExStrc*, int);   // 0x0000000140911120
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140DF8F60(UNIT*, Object_140DF8F60_2*);   // 0x0000000140DF8F60
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140D7E8D0(void*, short, void*);   // 0x0000000140D7E8D0
 short sub_00000001403A8E10(unsigned char, int);   // 0x00000001403A8E10
 void* sub_0000000140A6A5A0(UNIT*);   // 0x0000000140A6A5A0
-void sub_00000001409F5DC0(Object_1409F5DC0*);   // 0x00000001409F5DC0
+void sub_00000001409F5DC0(UNIT*);   // 0x00000001409F5DC0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BF28F0(UNIT*, int, int, int);   // 0x0000000140BF28F0
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
-void sub_00000001409D5E00(Object_1409D5E00*, int);   // 0x00000001409D5E00
+void sub_00000001409D5E00(D2SkillStrc*, int);   // 0x00000001409D5E00
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140ADBEB0(UNIT*, int);   // 0x0000000140ADBEB0
 void UNITS_SetUnitFlag04(UNIT*, int);   // 0x00000001409F4780
 void sub_00000001409F5AB0(UNIT* hUnit, int bSet);   // 0x00000001409F5AB0
@@ -212,20 +216,20 @@ void MONSTER_InitializeStats(D2GameStrc* ptGame, UNIT* hUnit, D2MonsterLevelOver
     sub_0000000140ADD320(hUnit, gameCreateInfo.bVersion != GameVersion::Original, gameCreateInfo.bDifficultyLevel);
 #line 242 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp"
     void* hStatList = sub_0000000140914660(1, 0, 1, UnitGetIdEx(hUnit, __FILE__, __LINE__));
-    sub_0000000140911120(hUnit, (Object_1409176B0 *)hStatList, 1);
+    sub_0000000140911120(hUnit, (D2StatListExStrc *)hStatList, 1);
     if (ptStats->anFlags[3] & gdwBitMasks[0] || MONSTERS_GetHirelingAct(hUnit))
     {
         if (ptStats->anFlags[1] & gdwBitMasks[1])
         {
             int nRecord;
-            sub_0000000140DF8F60((Object_140DF8F60 *)hUnit, (Object_140DF8F60_2 *)sub_0000000140D7E8D0(ptGame, sub_00000001403A8E10(ptGame->gameVersion, nClassId), &nRecord));
+            sub_0000000140DF8F60((UNIT *)hUnit, (Object_140DF8F60_2 *)sub_0000000140D7E8D0(ptGame, sub_00000001403A8E10(ptGame->gameVersion, nClassId), &nRecord));
         }
         else
         {
             sub_0000000140A6A5A0(hUnit);
         }
     }
-    sub_00000001409F5DC0((Object_1409F5DC0 *)hUnit);
+    sub_00000001409F5DC0((UNIT *)hUnit);
     for (int i = 0; i < 8; ++i)
     {
         if (ptStats->awSkill[i] >= 0 && ptStats->anSkillLevel[i] > 0)
@@ -235,7 +239,7 @@ void MONSTER_InitializeStats(D2GameStrc* ptGame, UNIT* hUnit, D2MonsterLevelOver
             {
                 int nSkillMode = ptStats->anSkillMode[i];
                 void* hSkill = sub_00000001409D4A80(hUnit, ptStats->awSkill[i], 0);
-                sub_00000001409D5E00((Object_1409D5E00*)hSkill, nSkillMode);
+                sub_00000001409D5E00((D2SkillStrc*)hSkill, nSkillMode);
             }
         }
     }

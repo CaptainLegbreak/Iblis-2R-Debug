@@ -8,12 +8,11 @@
 
 struct D2GameStrc;
 struct D2QuestDataStrc;
-struct Object_140F1B450;
 struct Object_140F1B450_1;
-struct Object_140F1B450
+struct D2QuestDataStrc
 {
     char _unk0x00[0x20];
-    unsigned char n20;                  // 0x20
+    unsigned char tState;               // 0x20
 };
 struct Object_140F1B450_1
 {
@@ -26,10 +25,10 @@ D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc*, int);   // 0x0000000140D9F660
 // 0x0000000140F1B450
 int sub_0000000140F1B450(void* pArg1)
 {
-    Object_140F1B450* pQuestInfo = (Object_140F1B450*)QUESTS_GetQuestData((D2GameStrc*)pArg1, 4);
+    D2QuestDataStrc* pQuestInfo = (D2QuestDataStrc*)QUESTS_GetQuestData((D2GameStrc*)pArg1, 4);
     if (pQuestInfo)
     {
-        Object_140F1B450_1* pLocal2 = (Object_140F1B450_1*)(&pQuestInfo->n20);
+        Object_140F1B450_1* pLocal2 = (Object_140F1B450_1*)(&pQuestInfo->tState);
         return pLocal2->n63;
     }
     else

@@ -17,7 +17,7 @@ struct VerifySite
         return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
 
 struct Object_14073FE60;
-struct Object_1409D5080;
+struct D2SkillStrc;
 struct UNIT;
 struct Unk_14010F420_UI;
 struct Object_14073FE60
@@ -35,12 +35,13 @@ UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 bool sub_00000001404035B0(int, unsigned char);   // 0x00000001404035B0
 // iblis: differs the result is used here
 void sub_00000001404035E0(int, unsigned char);   // 0x00000001404035E0
-void sub_0000000140481F00(unsigned char, int, int);   // 0x0000000140481F00
+void MSG_SendTwoDwords(unsigned char, int, int);   // 0x0000000140481F00
 void sub_00000001404DCB70(Unk_14010F420_UI*, unsigned long long, int const&);   // 0x00000001404DCB70
 void* sub_000000014055F4C0(void*, void*);   // 0x000000014055F4C0
 int sub_0000000140741EE0();   // 0x0000000140741EE0
 void* sub_00000001409D4A50(void*, int, int);   // 0x00000001409D4A50
-int sub_00000001409D5080(Object_1409D5080*, int*, int*, int*, int*);   // 0x00000001409D5080
+int sub_00000001409D5080(D2SkillStrc*, int*, int*, int*, int*);   // 0x00000001409D5080
+// iblis: differs the types here are placeholders, and the code is the same
 Unk_14010F420_UI* GetPropertyStore();   // 0x000000014158F860
 
 // 0x000000014073FE60
@@ -53,7 +54,7 @@ void sub_000000014073FE60(Object_14073FE60* pArg1)
         int nLocal1 = pArg1->nC0C;
         int nLocal2 = pArg1->nC08;
         UNIT* pLocal3 = UnitGetControl(sub_0000000140367E00());
-        Object_1409D5080* pLocal4 = (Object_1409D5080*)sub_00000001409D4A50(pLocal3, nLocal2, nLocal1);
+        D2SkillStrc* pLocal4 = (D2SkillStrc*)sub_00000001409D4A50(pLocal3, nLocal2, nLocal1);
         if (!pLocal4)
             return;
         int nLocal5;
@@ -66,7 +67,7 @@ void sub_000000014073FE60(Object_14073FE60* pArg1)
             int nLocal7 = pArg1->nC08;
             if (nLocal6 == 1)
                 nLocal7 |= 0x80000000;
-            sub_0000000140481F00(60, nLocal7, pArg1->nC0C);
+            MSG_SendTwoDwords(60, nLocal7, pArg1->nC0C);
             sub_00000001404035E0(3, 0);
         }
         return;

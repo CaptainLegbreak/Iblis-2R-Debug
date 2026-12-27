@@ -10,11 +10,8 @@
 struct D2SkillsTxt;
 struct D2StatListStrc;
 struct D2UnitStrc;
-struct Object_1409F4DE0;
-struct Object_1409F65C0;
 struct UNIT;
-struct Object_140705780;
-struct Object_140705780
+struct D2SkillsTxt
 {
     char _unk0x00[0xA0];
     short nA0;                          // 0xA0
@@ -41,9 +38,11 @@ void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x000
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetDwGameVersion(UNIT*);   // 0x00000001409F4D90
-void sub_00000001409F4DE0(Object_1409F4DE0*, int);   // 0x00000001409F4DE0
+void sub_00000001409F4DE0(UNIT*, int);   // 0x00000001409F4DE0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409F5730(void*, unsigned int, unsigned int);   // 0x00000001409F5730
-void sub_00000001409F65C0(Object_1409F65C0*, int);   // 0x00000001409F65C0
+void sub_00000001409F65C0(UNIT*, int);   // 0x00000001409F65C0
+// iblis: differs the types here are placeholders, and the code is the same
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 void sub_00000001409F7A00(UNIT*, void*);   // 0x00000001409F7A00
 
@@ -57,7 +56,7 @@ void sub_0000000140705780(void* hUnit, void* pArg2, int nArg3, int nArg4, int nA
         return;
     }
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)hUnit);
-    Object_140705780* pLocal2 = (Object_140705780*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg3);
+    D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg3);
     if (!pLocal2)
     {
         return;
@@ -70,19 +69,19 @@ void sub_0000000140705780(void* hUnit, void* pArg2, int nArg3, int nArg4, int nA
     if (pArg2)
     {
         sub_00000001409F7A00((UNIT*)hUnit, pArg2);
-        sub_00000001409F4DE0((Object_1409F4DE0*)hUnit, nArg7);
+        sub_00000001409F4DE0((UNIT*)hUnit, nArg7);
     }
     else
     {
         if (nArg5 && nArg6)
         {
             sub_00000001409F5730(hUnit, nArg5, nArg6);
-            sub_00000001409F4DE0((Object_1409F4DE0*)hUnit, nArg7);
+            sub_00000001409F4DE0((UNIT*)hUnit, nArg7);
         }
     }
     if (nArg5 && !nArg6)
     {
-        sub_00000001409F4DE0((Object_1409F4DE0*)hUnit, nArg5);
+        sub_00000001409F4DE0((UNIT*)hUnit, nArg5);
     }
     int nLocal8 = -1;
     if (pLocal2->nA0 >= 0 && pLocal2->nA0 < DataTablesGetNumStates(nLocal1))
@@ -105,7 +104,7 @@ void sub_0000000140705780(void* hUnit, void* pArg2, int nArg3, int nArg4, int nA
 #line 2009 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp"
     D2_ASSERT_TEXT(nLocal8 && nLocal8 != -1, "nSkillCastId && nSkillCastId != 0xFFFFFFFFU");
     int nLocal10 = GetUnitCastId((UNIT*)hUnit);
-    sub_00000001409F65C0((Object_1409F65C0*)hUnit, nLocal8);
+    sub_00000001409F65C0((UNIT*)hUnit, nLocal8);
     if ((short)pLocal2->a14C[0] >= 0 && (short)pLocal2->a14C[0] < g_00000001499778D4 && ((long long*)g_00000001499778E0)[(long long)(short)pLocal2->a14C[0]] && ((int (*)(void*, int, int))((void*)((long long*)g_00000001499778E0)[(long long)(short)pLocal2->a14C[0]]))(hUnit, nArg3, nArg4))
     {
         if (pLocal2->n156 > 0)
@@ -129,11 +128,11 @@ void sub_0000000140705780(void* hUnit, void* pArg2, int nArg3, int nArg4, int nA
             }
         }
     }
-    sub_00000001409F65C0((Object_1409F65C0*)hUnit, nLocal10);
+    sub_00000001409F65C0((UNIT*)hUnit, nLocal10);
     sub_00000001409F7A00((UNIT*)hUnit, pLocal7);
     if (nLocal4 && !pLocal7)
     {
         sub_00000001409F5730(hUnit, nLocal5, nLocal6);
     }
-    sub_00000001409F4DE0((Object_1409F4DE0*)hUnit, nLocal3);
+    sub_00000001409F4DE0((UNIT*)hUnit, nLocal3);
 }

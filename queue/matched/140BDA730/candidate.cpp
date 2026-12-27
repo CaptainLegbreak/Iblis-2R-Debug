@@ -9,8 +9,6 @@
 enum class E8 : unsigned char {};
 struct D2GameStrc;
 struct Object_1409F4B40;
-struct Object_140BDA620_1;
-struct Object_140C9B2D0;
 struct Object_140D77610_1;
 struct UNIT;
 struct Object_140BDA730;
@@ -18,7 +16,6 @@ struct Object_140BDA730_1;
 struct Object_140BDA730_2;
 struct Object_140BDA730_3;
 struct Object_140BDA730_4;
-struct Object_140BDA730_5;
 struct Object_140BDA730_6;
 struct Object_140BDA730
 {
@@ -63,10 +60,10 @@ struct Object_140BDA730_4
     int n0E;                            // 0x0E
 };
 #pragma pack(pop)
-struct Object_140BDA730_5
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    E8 n106;                            // 0x106
+    E8 gameVersion;                     // 0x106
 };
 struct Object_140BDA730_6
 {
@@ -82,6 +79,7 @@ struct Object_140BDA730_6
 int sub_0000000140340BA0(void*);   // 0x0000000140340BA0
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
 int DATATBLS_GetMaxLevel(unsigned char, int);   // 0x0000000140924C10
 void sub_00000001409F3A00(void*, int, int);   // 0x00000001409F3A00
@@ -90,21 +88,24 @@ void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 void* sub_0000000140A8CB10(unsigned char, int, int, int);   // 0x0000000140A8CB10
 int sub_0000000140B007E0(int, int);   // 0x0000000140B007E0
 int sub_0000000140BD9DD0(void*, void*, void*, unsigned int, int, int, void*);   // 0x0000000140BD9DD0
-int sub_0000000140BDA620(Object_140BDA620_1*, unsigned short, int);   // 0x0000000140BDA620
+int sub_0000000140BDA620(D2GameStrc*, unsigned short, int);   // 0x0000000140BDA620
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C633E0(void*, void*, int, int);   // 0x0000000140C633E0
 void sub_0000000140C64C70(void*, void*, int);   // 0x0000000140C64C70
-int SUNIT_SetCombatMode(Object_140C9B2D0*, void*, int);   // 0x0000000140C9B2D0
+int SUNIT_SetCombatMode(D2GameStrc*, void*, int);   // 0x0000000140C9B2D0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140D77610(UNIT*, int, int, Object_140D77610_1*);   // 0x0000000140D77610
 void sub_0000000140DEE160(UNIT*, unsigned short, int);   // 0x0000000140DEE160
 void* sub_0000000140DF8450(D2GameStrc*, UNIT*, unsigned short, int, unsigned short, unsigned int, int);   // 0x0000000140DF8450
 void MONSTER_DeleteEvents(void*, void*);   // 0x0000000140E03F00
 void MONSTERAI_UpdateMercStatsAndSkills(void*, void*, void*, int);   // 0x0000000140E06E90
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E07820(D2GameStrc*, UNIT*, int);   // 0x0000000140E07820
 void DebugTrace(char const*, ...);   // 0x0000000141962F20
 void sub_0000000141969E50(void*, ...);   // 0x0000000141969E50
 
 // 0x0000000140BDA730
-int PLRSAVE_ReadLegacyMerc(Object_140BDA730_5* pArg1, void* pArg2, Object_140BDA730_1* pArg3, unsigned int nArg4, int nArg5, Object_140BDA730* pArg6)
+int PLRSAVE_ReadLegacyMerc(D2GameStrc* pArg1, void* pArg2, Object_140BDA730_1* pArg3, unsigned int nArg4, int nArg5, Object_140BDA730* pArg6)
 {
     pArg6->n00 = 0;
     if (nArg4 == 71)
@@ -147,7 +148,7 @@ int PLRSAVE_ReadLegacyMerc(Object_140BDA730_5* pArg1, void* pArg2, Object_140BDA
         pArg3 = (Object_140BDA730_1*)(&pArg3->n12);
         int nLocal5 = pLocal4->n02 & 0x10000;
         int nLocal6 = pLocal4->n0C;
-        Object_140BDA730_6* ptMercStats = (Object_140BDA730_6*)sub_0000000140A8CB10((unsigned char)pArg1->n106, pArg1->n106 != (E8)1, nLocal6, 1);
+        Object_140BDA730_6* ptMercStats = (Object_140BDA730_6*)sub_0000000140A8CB10((unsigned char)pArg1->gameVersion, pArg1->gameVersion != (E8)1, nLocal6, 1);
         if (!ptMercStats)
         {
             DebugTrace("Unable to load merc.");
@@ -155,7 +156,7 @@ int PLRSAVE_ReadLegacyMerc(Object_140BDA730_5* pArg1, void* pArg2, Object_140BDA
         }
         if (nArg4 <= 89)
         {
-            pLocal4->n0E = sub_0000000140BDA620((Object_140BDA620_1*)pArg1, pLocal4->n0C, pLocal4->n0E);
+            pLocal4->n0E = sub_0000000140BDA620((D2GameStrc*)pArg1, pLocal4->n0C, pLocal4->n0E);
         }
         pLocal4->n0A = (unsigned short)(pLocal4->n0A + ptMercStats->n14C);
         if (pLocal4->n0A > ptMercStats->n14E)
@@ -173,7 +174,7 @@ int PLRSAVE_ReadLegacyMerc(Object_140BDA730_5* pArg1, void* pArg2, Object_140BDA
         tLocal3.n20 = pLocal4->n0C;
         sub_0000000140D77610((UNIT*)pArg2, 7, UnitGetIdEx((UNIT*)pLocal8, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0x167C), (Object_140D77610_1*)(&tLocal3.n18));
         tLocal3.n10 = StatsGetCurrentStat((UNIT*)pArg2, 12, 0);
-        int nLocal9 = DATATBLS_GetMaxLevel((unsigned char)pArg1->n106, 0);
+        int nLocal9 = DATATBLS_GetMaxLevel((unsigned char)pArg1->gameVersion, 0);
         int nLocal10 = 1;
         unsigned int nLocal11 = pLocal4->n0E;
         if ((unsigned int)StatsGetCurrentStat((UNIT*)pLocal8, 13, 0) < nLocal11)
@@ -184,7 +185,7 @@ int PLRSAVE_ReadLegacyMerc(Object_140BDA730_5* pArg1, void* pArg2, Object_140BDA
         while (true)
         {
             int nLocal12 = pLocal4->n0C;
-            ptMercStats = (Object_140BDA730_6*)sub_0000000140A8CB10((unsigned char)pArg1->n106, pArg1->n106 != (E8)1, nLocal12, nLocal10);
+            ptMercStats = (Object_140BDA730_6*)sub_0000000140A8CB10((unsigned char)pArg1->gameVersion, pArg1->gameVersion != (E8)1, nLocal12, nLocal10);
 #line 5781 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
             D2_ASSERT_TEXT(ptMercStats, "ptMercStats");
             int nLocal13 = nLocal10 + 1;
@@ -205,7 +206,7 @@ int PLRSAVE_ReadLegacyMerc(Object_140BDA730_5* pArg1, void* pArg2, Object_140BDA
         if (nLocal5)
         {
             sub_00000001409F3A00(pLocal8, 0x10000, 1);
-            SUNIT_SetCombatMode((Object_140C9B2D0*)pArg1, pLocal8, 12);
+            SUNIT_SetCombatMode((D2GameStrc*)pArg1, pLocal8, 12);
             MONSTER_DeleteEvents(pArg1, pLocal8);
         }
         nArg5 -= sub_0000000140340BA0((void*)((char*)pArg3 - (char*)tLocal3.p08));

@@ -10,7 +10,7 @@ struct Object_1404AAC70_1;
 struct Object_14055F7C0;
 struct Object_14088DBF0;
 struct Object_1409F4B40;
-struct Object_140A6D450;
+struct D2InventoryStrc;
 struct Object_140A74310;
 struct UNIT;
 struct Object_1408BC890;
@@ -85,6 +85,7 @@ bool sub_000000014054FFE0(UNIT*, UNIT*);   // 0x000000014054FFE0
 void* sub_0000000140550060(UNIT*, UNIT*);   // 0x0000000140550060
 bool sub_0000000140550150(void*, void*, unsigned char);   // 0x0000000140550150
 void sub_0000000140552D90(unsigned char, void*, void*, void*);   // 0x0000000140552D90
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014055F7C0(Object_14055F7C0*);   // 0x000000014055F7C0
 void* sub_0000000140601530(int, UNIT*, int, int, unsigned char);   // 0x0000000140601530
 int sub_000000014064FEF0(void*);   // 0x000000014064FEF0
@@ -93,6 +94,7 @@ int sub_00000001406509C0(void*);   // 0x00000001406509C0
 bool sub_0000000140746480();   // 0x0000000140746480
 void* sub_000000014088DBF0(Object_14088DBF0*);   // 0x000000014088DBF0
 bool sub_00000001408BD290(void*, void*);   // 0x00000001408BD290
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001408BD5C0(void*, void*, UNIT*, UNIT*);   // 0x00000001408BD5C0
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
@@ -106,7 +108,8 @@ int ITEMSGetMaxStack(UNIT*);   // 0x0000000140A46920
 int ItemsCanStack(UNIT*, UNIT*);   // 0x0000000140A49F20
 int INVENTORY_CanItemBePlaced(Object_140A74310*, UNIT*, int, int, int, UNIT**, int*, unsigned char);   // 0x0000000140A6B9B0
 int INVENTORY_CanItemsBeExchanged(Object_140A74310*, UNIT*, int, int, int, UNIT**, unsigned char, int);   // 0x0000000140A6BD80
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 void* StrGetStringByKey(void*);   // 0x0000000140F44630
 void* sub_00000001415BA5F0();   // 0x00000001415BA5F0
 void sub_00000001415BA7C0(Object_14055F7C0*, void*, int, unsigned char, int*, void*, void*, void*, void*, unsigned char);   // 0x00000001415BA7C0
@@ -117,7 +120,7 @@ void sub_00000001408BC890(Object_1408BC890* pArg1, Object_1408BC890_1* pArg2)
 {
     void* pLocal1 = sub_000000014088DBF0((Object_14088DBF0*)pArg1);
     void* pLocal2 = UNITS_GetInventory((Object_1409F4B40*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 624);
-    void* pLocal3 = INVENTORYGetHandItem((Object_140A6D450*)UNITS_GetInventory((Object_1409F4B40*)sub_000000014039CEC0(sub_0000000140367E00()), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 625));
+    void* pLocal3 = INVENTORYGetHandItem((D2InventoryStrc*)UNITS_GetInventory((Object_1409F4B40*)sub_000000014039CEC0(sub_0000000140367E00()), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 625));
     int nLocal4 = sub_00000001409F8DC0((UNIT*)pLocal1, pArg1->n630, !sub_000000014036B040());
     void* pLocal5 = 0;
     int nLocal6;

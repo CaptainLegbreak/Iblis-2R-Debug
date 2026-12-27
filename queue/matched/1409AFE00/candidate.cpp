@@ -20,7 +20,6 @@ struct VerifySite { const char* szFile; int nLine; const char* szMessage; const 
 struct D2AssertSite;
 struct D2DataTablesStrc;
 struct TerrorZoneLevelGroupTxt;
-struct Object_1409AFE00;
 struct Object_1409AFE00_1;
 struct Object_1409AFE00_2;
 struct Object_1409AFE00_3;
@@ -34,7 +33,7 @@ struct BinField
     long long nOffset;
     void* pLink;
 };
-struct Object_1409AFE00
+struct D2DataTablesStrc
 {
     char _unk0x00[0x1480];
     unsigned char n1480;                // 0x1480
@@ -83,7 +82,7 @@ void* sub_00000001419D8A80(void*, int);   // 0x00000001419D8A80
 // 0x00000001409AFE00
 void sub_00000001409AFE00(unsigned char nArg1)
 {
-    Object_1409AFE00* pLocal1 = (Object_1409AFE00*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     BinField aLocal3[] = 
     {
         {"LevelGroupId", 18, 0, 0, &pLocal1->p1498},

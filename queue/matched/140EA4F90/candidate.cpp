@@ -3,7 +3,6 @@
 
 struct D2GameStrc;
 struct D2QuestDataStrc;
-struct Object_140EA4DF0;
 struct Object_140EA4F90;
 struct ROOM;
 struct UNIT;
@@ -17,21 +16,27 @@ struct D2QuestDataStrc
     char _unk0x00[0x8];
     void* pGame;                            // 0x08
     char _unk0x10[0x10];
-    unsigned char n20;                      // 0x20
+    unsigned char tState;               // 0x20
     char _unk0x21[0x2CF];
-    int n2F0;                               // 0x2F0
+    int nQuestFlag;                     // 0x2F0
 };
 
 void DUNGEON_GetAdjacentRoomsListFromRoom(ROOM*, ROOM***, int*);   // 0x000000014090BA80
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409A5180(void*, int, int);   // 0x00000001409A5180
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409A5220(void*, int, int);   // 0x00000001409A5220
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* sub_0000000140BC9360(void*, void*);   // 0x0000000140BC9360
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned short sub_0000000140C9E490(void*);   // 0x0000000140C9E490
-void sub_0000000140D86FF0(void*, unsigned short, void*, void*);   // 0x0000000140D86FF0
+void PARTY_IteratePartyMembers(void*, unsigned short, void*, void*);   // 0x0000000140D86FF0
 D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc*, int);   // 0x0000000140D9F660
-void sub_0000000140DA0FE0(void*, void*);   // 0x0000000140DA0FE0
-void sub_0000000140EA4DF0(Object_140EA4DF0*, UNIT*, void*);   // 0x0000000140EA4DF0
+void QUESTS_UpdatePlayerFlags(void*, void*);   // 0x0000000140DA0FE0
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140EA4DF0(D2GameStrc*, UNIT*, void*);   // 0x0000000140EA4DF0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140EA4F90
 int sub_0000000140EA4F90(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
@@ -46,7 +51,7 @@ int sub_0000000140EA4F90(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
             D2_ASSERT(pQuestInfo != nullptr);
             return 0;
         }
-        Object_140EA4F90* pLocal2 = (Object_140EA4F90*)(&pQuestInfo->n20);
+        Object_140EA4F90* pLocal2 = (Object_140EA4F90*)(&pQuestInfo->tState);
         int nLocal3 = 0;
         if (pLocal1 == pLocal2->p08)
             nLocal3 = 1;
@@ -68,15 +73,15 @@ int sub_0000000140EA4F90(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
             }
         }
         void* pLocal7 = sub_0000000140BC9360(pArg1, pArg2);
-        if (!sub_00000001409A5180(pLocal7, pQuestInfo->n2F0, 0) && !sub_00000001409A5180(pLocal7, pQuestInfo->n2F0, 1) && nLocal3 != 0)
+        if (!sub_00000001409A5180(pLocal7, pQuestInfo->nQuestFlag, 0) && !sub_00000001409A5180(pLocal7, pQuestInfo->nQuestFlag, 1) && nLocal3 != 0)
         {
-            sub_00000001409A5220(pLocal7, pQuestInfo->n2F0, 13);
-            sub_00000001409A5220(pLocal7, pQuestInfo->n2F0, 1);
+            sub_00000001409A5220(pLocal7, pQuestInfo->nQuestFlag, 13);
+            sub_00000001409A5220(pLocal7, pQuestInfo->nQuestFlag, 1);
             sub_00000001409A5220(pLocal7, 9, 5);
-            sub_0000000140DA0FE0(pQuestInfo->pGame, pArg2);
+            QUESTS_UpdatePlayerFlags(pQuestInfo->pGame, pArg2);
             unsigned short nLocal8 = sub_0000000140C9E490(pArg2);
             if (nLocal8 != 0xFFFF)
-                sub_0000000140D86FF0(pArg1, nLocal8, (void*)sub_0000000140EA4DF0, nullptr);
+                PARTY_IteratePartyMembers(pArg1, nLocal8, (void*)sub_0000000140EA4DF0, nullptr);
         }
     }
     return 0;

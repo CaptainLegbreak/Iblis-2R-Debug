@@ -1,13 +1,16 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_140F165F0;
+struct D2GameStrc;
 struct UNIT;
 
 int sub_00000001409A5180(void*, int, int);   // 0x00000001409A5180
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140BC9360(void*, void*);   // 0x0000000140BC9360
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned short sub_0000000140C9E490(void*);   // 0x0000000140C9E490
 void PARTY_IteratePartyMembers(void*, unsigned short, void*, void*);   // 0x0000000140D86FF0
-void sub_0000000140F165F0(Object_140F165F0*, UNIT*, void*);   // 0x0000000140F165F0
+void sub_0000000140F165F0(D2GameStrc*, UNIT*, void*);   // 0x0000000140F165F0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140F167D0
 int ACT1Q2_UnitIterate_SetPrimaryGoalDoneForPartyMembers(void* pArg1, void* pArg2, void* pArg3)

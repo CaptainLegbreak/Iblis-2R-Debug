@@ -3,12 +3,10 @@
 struct D2DataTablesStrc;
 struct D2ItemsTxt;
 struct Element_14040E610;
-struct Object_140B300D0;
 struct Object_140B300D0_1;
-struct Object_140B300D0_2;
 struct Object_140B300D0_3;
 struct Object_140B300D0_4;
-struct Object_140B300D0
+struct D2DataTablesStrc
 {
     char _unk0x00[0x1300];
     unsigned char n1300;                // 0x1300
@@ -21,7 +19,7 @@ struct Object_140B300D0_1
     int n28;                            // 0x28
     unsigned char n2C;                  // 0x2C
 };
-struct Object_140B300D0_2
+struct D2ItemsTxt
 {
     char _unk0x00[0x13A];
     unsigned char n13A;                 // 0x13A
@@ -76,7 +74,7 @@ struct Group_140B300D0_13
 // 0x0000000140B300D0
 int sub_0000000140B300D0()
 {
-    Object_140B300D0* pLocal1 = (Object_140B300D0*)DataTablesGetInstance(3);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(3);
     sub_0000000140B379E0(g_0000000149E92B10);
     sub_0000000140B390A0(g_0000000149E92B10, sub_0000000140411090(&pLocal1->n13C8));
     int nLocal2 = 0;
@@ -93,7 +91,7 @@ int sub_0000000140B300D0()
         {
             continue;
         }
-        Object_140B300D0_2* pLocal6 = (Object_140B300D0_2*)DataTables_GetItemsTxt(3, nLocal5);
+        D2ItemsTxt* pLocal6 = (D2ItemsTxt*)DataTables_GetItemsTxt(3, nLocal5);
         if (pLocal6->n13A)
         {
             continue;

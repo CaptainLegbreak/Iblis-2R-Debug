@@ -12,7 +12,6 @@ struct Object_1405EF3B0_1;
 struct Object_1405EF3B0_2;
 struct Object_1405EF3B0_3;
 struct Object_1405EF3B0_4;
-struct Object_1405EF3B0_5;
 struct Object_1405EF3B0
 {
     void* _unk0x00[2];
@@ -40,7 +39,7 @@ struct Object_1405EF3B0_4
     unsigned char _unk0x0D;
     unsigned short _unk0x0E;
 };
-struct Object_1405EF3B0_5
+struct UNIT
 {
     char _unk0x00[0xE8];
     int nE8;                            // 0xE8
@@ -77,7 +76,7 @@ int sub_0000000142A47E70(Object_142A47E70*);   // 0x0000000142A47E70
 
 namespace AutoGoldManager {
 // 0x00000001405EF3B0
-unsigned char UnitTestSelect(void* pArg1, void* pArg2, Object_1405EF3B0_5* pArg3)
+unsigned char UnitTestSelect(void* pArg1, void* pArg2, UNIT* pArg3)
 {
     Object_1405EF3B0 tLocal1;
     ZoneScoped((Object_14033A3B0*)(&tLocal1), g_0000000145C400F0, 1);

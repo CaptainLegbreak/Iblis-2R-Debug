@@ -8,7 +8,6 @@ struct Object_140EA8C60;
 struct Object_140EA9110;
 struct Object_140EA9110_1;
 struct Object_140EA9580;
-struct Object_140EAA040;
 struct Object_140EAA0A0;
 struct Object_140EAA0A0_1;
 struct Object_140EA26C0;
@@ -58,7 +57,8 @@ void sub_0000000140EA9110(Object_140EA9110*, Object_140EA9110_1*);   // 0x000000
 void sub_0000000140EA9350(void*, void*);   // 0x0000000140EA9350
 void* sub_0000000140EA9580(D2QuestDataStrc*, Object_140EA9580*);   // 0x0000000140EA9580
 void ACT2Q4_Callback03_ChangedLevel(D2QuestDataStrc*, D2QuestArgStrc*);   // 0x0000000140EA99C0
-bool ACT2Q4_SeqCallback(Object_140EAA040*);   // 0x0000000140EAA040
+bool ACT2Q4_SeqCallback(D2QuestDataStrc*);   // 0x0000000140EAA040
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140EAA0A0(Object_140EAA0A0*, Object_140EAA0A0_1*);   // 0x0000000140EAA0A0
 extern "C" void* memset(void*, int, unsigned long long);
 

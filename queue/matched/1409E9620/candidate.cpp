@@ -1,8 +1,8 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_1409E9620;
+struct D2DynamicPathStrc;
 struct UNIT;
-struct Object_1409E9620
+struct D2DynamicPathStrc
 {
     char _unk0x00[0x40];
     UNIT* p40;                              // 0x40
@@ -15,14 +15,15 @@ struct Object_1409E9620
 };
 
 int sub_00000001409E9480(void*, int);   // 0x00000001409E9480
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409EAE00();   // 0x00000001409EAE00
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
 // 0x00000001409E9620
-int sub_00000001409E9620(Object_1409E9620* pArg1)
+int sub_00000001409E9620(D2DynamicPathStrc* pArg1)
 {
-    Object_1409E9620* pLocal1 = pArg1;
+    D2DynamicPathStrc* pLocal1 = pArg1;
     UNIT* pLocal2 = pLocal1->p40;
     (void)(pLocal2 || (_wassert((wchar_t const*)L"hUnit", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Path.cpp", 0xB10), 0));
     if (pLocal1->n48 & 0x8000)

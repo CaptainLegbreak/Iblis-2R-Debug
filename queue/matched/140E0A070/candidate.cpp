@@ -2,29 +2,31 @@
 
 enum class Byte : unsigned char {};
 struct D2ClientStrc;
-struct Object_140E0A070;
+struct D2GameStrc;
 struct ROOM;
 struct UNIT;
-struct Object_140E0A070
+struct D2GameStrc
 {
     char _unk0x00[0x101];
-    unsigned char n101;                     // 0x101
+    unsigned char nGameType;            // 0x101
 };
 
 void DUNGEON_GetAdjacentRoomsListFromRoom(ROOM*, ROOM***, int*);   // 0x000000014090BA80
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 UNIT* CLIENTS_GetPlayerFromClient(D2ClientStrc*, int);   // 0x0000000140C82910
 void* sub_0000000140C83BB0(void*);   // 0x0000000140C83BB0
 
 // 0x0000000140E0A070
-int sub_0000000140E0A070(Object_140E0A070* pArg1, UNIT* pArg2, UNIT* pArg3)
+int sub_0000000140E0A070(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
 {
-    if (!pArg2 && Byte(pArg1->n101) == Byte(3))
+    if (!pArg2 && Byte(pArg1->nGameType) == Byte(3))
     {
         D2ClientStrc* pLocal1 = (D2ClientStrc*)sub_0000000140C83BB0(pArg1);
         if (pLocal1)

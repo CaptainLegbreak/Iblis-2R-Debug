@@ -1,8 +1,8 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_1408B18E0;
+struct D2ItemsTxt;
 struct UNIT;
-struct Object_1408B18E0
+struct D2ItemsTxt
 {
     char _unk0x00[0x156];
     unsigned char n156;                     // 0x156
@@ -13,7 +13,7 @@ int ITEMSDataTestFlagsDebug(void*, int, int, void*);   // 0x0000000140A40170
 int ITEMSIsA(UNIT*, int);   // 0x0000000140A411A0
 
 // 0x00000001408B18E0
-int sub_00000001408B18E0(UNIT* pArg1, Object_1408B18E0* pArg2, int nArg3)
+int sub_00000001408B18E0(UNIT* pArg1, D2ItemsTxt* pArg2, int nArg3)
 {
     int nLocal1 = 0;
     switch (nArg3)

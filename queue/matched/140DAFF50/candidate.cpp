@@ -7,12 +7,12 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct UNIT;
-struct Object_140DAFF50;
+struct D2GameStrc;
 struct Object_140DAFF50_1;
-struct Object_140DAFF50
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140DAFF50_1
 {
@@ -31,18 +31,19 @@ int DATATBLS_GetLevelThreshold(unsigned char, int, int);   // 0x0000000140924B70
 void* DataTablesGetNumActs(unsigned char);   // 0x00000001409ABEB0
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void sub_0000000140DB09D0(void*, void*, unsigned char);   // 0x0000000140DB09D0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140DAFF50
-void sub_0000000140DAFF50(Object_140DAFF50* pArg1, void* pArg2, unsigned char nArg3)
+void sub_0000000140DAFF50(D2GameStrc* pArg1, void* pArg2, unsigned char nArg3)
 {
 #line 76 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrEval.cpp"
-    D2_ASSERT_TEXT(nArg3 < (int)(long long)DataTablesGetNumActs(pArg1->n106), "bAct < DataTablesGetNumActs(ptGame->gameVersion)");
-    if (nArg3 >= (int)(long long)DataTablesGetNumActs(pArg1->n106))
+    D2_ASSERT_TEXT(nArg3 < (int)(long long)DataTablesGetNumActs(pArg1->gameVersion), "bAct < DataTablesGetNumActs(ptGame->gameVersion)");
+    if (nArg3 >= (int)(long long)DataTablesGetNumActs(pArg1->gameVersion))
     {
-        nArg3 = (unsigned char)((int)(long long)DataTablesGetNumActs(pArg1->n106) - 1);
+        nArg3 = (unsigned char)((int)(long long)DataTablesGetNumActs(pArg1->gameVersion) - 1);
     }
     int nLocal1 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrEval.cpp", 82);
-    unsigned char nLocal2 = pArg1->n106;
+    unsigned char nLocal2 = pArg1->gameVersion;
     Object_140DAFF50_1* pLocal3 = (Object_140DAFF50_1*)sub_000000014038E4C0(nLocal2, nLocal1);
     if (!pLocal3)
     {
@@ -65,7 +66,7 @@ void sub_0000000140DAFF50(Object_140DAFF50* pArg1, void* pArg2, unsigned char nA
     STATLIST_SetUnitStat(pArg2, 11, nLocal6, 0);
     STATLIST_SetUnitStat(pArg2, 12, 1, 0);
     int nLocal7 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrEval.cpp", 109);
-    unsigned char nLocal8 = pArg1->n106;
+    unsigned char nLocal8 = pArg1->gameVersion;
     STATLIST_SetUnitStat(pArg2, 30, DATATBLS_GetLevelThreshold(nLocal8, nLocal7, 1), 0);
     STATLIST_SetUnitStat(pArg2, 68, 100, 0);
     STATLIST_SetUnitStat(pArg2, 67, 100, 0);

@@ -2,8 +2,7 @@
 
 struct D2ItemsTxt;
 struct UNIT;
-struct Object_140A49CD0;
-struct Object_140A49CD0
+struct D2ItemsTxt
 {
     char _unk0x00[0x13A];
     unsigned char n13A;                 // 0x13A
@@ -27,7 +26,7 @@ int sub_0000000140A49CD0(void* pArg1)
         return 0;
     }
     int nLocal1 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x1583);
-    Object_140A49CD0* pLocal2 = (Object_140A49CD0*)DataTables_GetItemsTxt(UnitGetGameVersion((UNIT const*)pArg1), nLocal1);
+    D2ItemsTxt* pLocal2 = (D2ItemsTxt*)DataTables_GetItemsTxt(UnitGetGameVersion((UNIT const*)pArg1), nLocal1);
     if (pLocal2->n13A && sub_0000000140A41D30((UNIT*)pArg1) != 0x2067656C)
     {
         return 0;

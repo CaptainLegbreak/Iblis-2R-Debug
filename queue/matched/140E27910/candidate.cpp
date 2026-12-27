@@ -1,9 +1,7 @@
 // Fend, Zeal and Fury: strikes the target, then turns to the next one while there are blows left.
 struct Object_140C9ED20;
-struct Object_1401B5340;
-struct Object_1409DCB60;
-struct Object_140C1E5D0;
 struct UNIT;
+struct D2DamageStrc;
 struct D2GameStrc
 {
     char _unk0x000[0x106];
@@ -102,13 +100,16 @@ int sub_00000001409FDE50(UNIT*, UNIT*, int, int*);   // 0x00000001409FDE50
 void* SKILLS_FindNextAuraTarget(void*, void*, int, int, int, int, int, void*);   // 0x0000000140BF3790
 unsigned short sub_0000000140C1EC00(D2GameStrc*, UNIT*, UNIT*, int, unsigned char, int);   // 0x0000000140C1EC00
 int sub_00000001409D68B0(UNIT*, int, int);   // 0x00000001409D68B0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BF1F90(UNIT*, D2DamageStrc*, int, int);   // 0x0000000140BF1F90
-void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, Object_140C1E5D0*, unsigned char);   // 0x0000000140C1E5D0
+void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, D2DamageStrc*, unsigned char);   // 0x0000000140C1E5D0
+// iblis: differs the types here are placeholders, and the code is the same
 bool Drain(D2GameStrc*, UNIT*, UNIT*, int, unsigned char);   // 0x0000000140C1E780
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int sub_00000001409DCB60(Object_1409DCB60*, int);   // 0x00000001409DCB60
+int sub_00000001409DCB60(UNIT*, int);   // 0x00000001409DCB60
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140899E90(unsigned char, int);   // 0x0000000140899E90
 void sub_0000000140C9C6A0(D2GameStrc*, UNIT*, int);   // 0x0000000140C9C6A0
 
@@ -136,10 +137,10 @@ int SKILLS_SrvDo013_Fend_Zeal_Fury(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId
     tDamage.tHead.wResultFlags = sub_0000000140C1EC00(ptGame, hUnit, hTarget, sub_00000001409D68B0(hUnit, nSkillId, nSkillLevel), ptSkillsTxt->an24[5] & gdwBitMasks[0] ? true : false, 0);
     if (tDamage.tHead.wResultFlags & 1)
     {
-        tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[1], nSkillId, nSkillLevel);
+        tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[1], nSkillId, nSkillLevel);
         if (ptSkillsTxt->n284 > 0)
         {
-            tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[3], nSkillId, nSkillLevel);
+            tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[3], nSkillId, nSkillLevel);
             if (tDamage.tTail.n34 > 0)
                 tDamage.tTail.b31 = ptSkillsTxt->n284;
             sub_0000000140BF1F90(hUnit, &tDamage, nSkillId, nSkillLevel);
@@ -148,7 +149,7 @@ int SKILLS_SrvDo013_Fend_Zeal_Fury(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId
     unsigned char nSrcDamage = ptSkillsTxt->nSrcDamage;
     if (!nSrcDamage)
         nSrcDamage = 128;
-    sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (Object_140C1E5D0*)&tDamage, nSrcDamage);
+    sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (D2DamageStrc*)&tDamage, nSrcDamage);
     Drain(ptGame, hUnit, hTarget, 0, true);
     hSkill = UNITS_GetUsedSkill(hUnit);
     if (!hSkill)
@@ -163,7 +164,7 @@ int SKILLS_SrvDo013_Fend_Zeal_Fury(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId
         ptSkill->n2C = UnitGetType(hTarget);
 #line 1058 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAma.cpp"
         ptSkill->n30 = UnitGetIdEx(hTarget, __FILE__, __LINE__);
-        int nFrame = sub_00000001409DCB60((Object_1409DCB60*)hUnit, 0);
+        int nFrame = sub_00000001409DCB60((UNIT*)hUnit, 0);
         int nRewind = nFrame * (100 - sub_0000000140899E90(ptGame->gameVersion, nSkillId)) / 100;
         sub_0000000140C9C6A0(ptGame, hUnit, nRewind);
     }

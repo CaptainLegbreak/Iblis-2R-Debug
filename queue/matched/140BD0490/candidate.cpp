@@ -8,14 +8,11 @@
 
 struct D2GameStrc;
 struct D2ItemsTxt;
-struct Object_1409F6C50;
-struct Object_1409F6DB0;
+struct UNIT;
 struct Object_140A6A180;
 struct Object_140BE0F30_1;
-struct UNIT;
 struct Object_140BD0490;
 struct Object_140BD0490_1;
-struct Object_140BD0490_2;
 struct Object_140BD0490_3;
 struct Object_140BD0490_4;
 struct Object_140BD0490_5;
@@ -30,10 +27,10 @@ struct Object_140BD0490_1
 {
     void* p00;                          // 0x00
 };
-struct Object_140BD0490_2
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140BD0490_3
 {
@@ -66,8 +63,10 @@ int StatsGetState_1409D1C80(void*, int);   // 0x00000001409D1C80
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
-void sub_00000001409F6C50(Object_1409F6C50*, int);   // 0x00000001409F6C50
-void sub_00000001409F6DB0(Object_1409F6DB0*, int);   // 0x00000001409F6DB0
+void sub_00000001409F6C50(UNIT*, int);   // 0x00000001409F6C50
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_00000001409F6DB0(UNIT*, int);   // 0x00000001409F6DB0
+// iblis: differs the types here are placeholders, and the code is the same
 int UNITS_ChangeAnimMode(void*, int);   // 0x00000001409F82D0
 unsigned char sub_0000000140A3F330(UNIT*);   // 0x0000000140A3F330
 void sub_0000000140A3F3F0(UNIT*, unsigned char);   // 0x0000000140A3F3F0
@@ -81,9 +80,10 @@ bool sub_0000000140C6BCC0(void*, int);   // 0x0000000140C6BCC0
 bool sub_0000000140C6BD10(UNIT*, UNIT*);   // 0x0000000140C6BD10
 void sub_0000000141969E50(void*, ...);   // 0x0000000141969E50
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140BD0490
-int PLRSAVE_PlacePlayerItem(Object_140BD0490_2* pArg1, void* pArg2, Object_140BD0490_1* pArg3, Object_140BD0490_8* pArg4)
+int PLRSAVE_PlacePlayerItem(D2GameStrc* pArg1, void* pArg2, Object_140BD0490_1* pArg3, Object_140BD0490_8* pArg4)
 {
     if (StatsGetState_1409D1C80(pArg2, 209))
     {
@@ -92,7 +92,7 @@ int PLRSAVE_PlacePlayerItem(Object_140BD0490_2* pArg1, void* pArg2, Object_140BD
         int nLocal2 = UnitGetClassEx((UNIT*)pArg3->p00, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 377);
         if (!sub_0000000140C6BCC0(pArg2, nLocal2))
         {
-            Object_140BD0490_3* pLocal3 = (Object_140BD0490_3*)DataTables_GetItemsTxt(pArg1->n106, nLocal2);
+            Object_140BD0490_3* pLocal3 = (Object_140BD0490_3*)DataTables_GetItemsTxt(pArg1->gameVersion, nLocal2);
             if (!pLocal3 || !pLocal3->n1BD)
             {
                 LogWrite("AdvancedStash", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 383, "Found non stackable item in stash itemClass=%d item=%p", nLocal2, pArg3->p00);
@@ -130,10 +130,10 @@ int PLRSAVE_PlacePlayerItem(Object_140BD0490_2* pArg1, void* pArg2, Object_140BD
     }
     case 1:
     {
-        sub_00000001409F6DB0((Object_1409F6DB0*)pArg3->p00, 0);
+        sub_00000001409F6DB0((UNIT*)pArg3->p00, 0);
         int nLocal7 = sub_0000000140A3F330((UNIT*)pArg3->p00);
         void* pLocal8 = pArg3->p00;
-        sub_00000001409F6C50((Object_1409F6C50*)pLocal8, nLocal7);
+        sub_00000001409F6C50((UNIT*)pLocal8, nLocal7);
         void* pLocal9 = (void*)1;
         int nLocal10 = UnitGetIdEx((UNIT*)pArg3->p00, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 421);
             Object_140BD0490_5 tLocal11;
@@ -148,7 +148,7 @@ int PLRSAVE_PlacePlayerItem(Object_140BD0490_2* pArg1, void* pArg2, Object_140BD
     {
         sub_0000000140A43DE0((UNIT*)pArg3->p00, 255);
         sub_0000000140A3F3F0((UNIT*)pArg3->p00, 0);
-        sub_00000001409F6DB0((Object_1409F6DB0*)pArg3->p00, 0);
+        sub_00000001409F6DB0((UNIT*)pArg3->p00, 0);
         void* pLocal12 = (void*)1;
         int nLocal13 = UnitGetIdEx((UNIT*)pArg3->p00, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 433);
             Object_140BD0490_6 tLocal14;
@@ -163,8 +163,8 @@ int PLRSAVE_PlacePlayerItem(Object_140BD0490_2* pArg1, void* pArg2, Object_140BD
     {
         sub_0000000140A3F3F0((UNIT*)pArg3->p00, 0);
         sub_0000000140A43DE0((UNIT*)pArg3->p00, 255);
-        sub_00000001409F6C50((Object_1409F6C50*)pArg3->p00, 0);
-        sub_00000001409F6DB0((Object_1409F6DB0*)pArg3->p00, 0);
+        sub_00000001409F6C50((UNIT*)pArg3->p00, 0);
+        sub_00000001409F6DB0((UNIT*)pArg3->p00, 0);
         void* pLocal15 = (void*)1;
         int nLocal16 = UnitGetIdEx((UNIT*)pArg3->p00, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 446);
             Object_140BD0490_7 tLocal17;

@@ -1,9 +1,9 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_1409E87A0;
+struct D2DynamicPathStrc;
 struct UNIT;
 #pragma pack(push, 1)
-struct Object_1409E87A0
+struct D2DynamicPathStrc
 {
     char _unk0x00[0x34];
     int n34;                                // 0x34
@@ -24,15 +24,17 @@ struct Object_1409E87A0
 #pragma pack(pop)
 
 extern void* g_0000000145CD1AC8;   // 0x0000000145CD1AC8
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void sub_0000000140AD4390(void*);   // 0x0000000140AD4390
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001409E87A0
-void sub_00000001409E87A0(Object_1409E87A0* pArg1)
+void sub_00000001409E87A0(D2DynamicPathStrc* pArg1)
 {
     if (!pArg1)
         return;
-    Object_1409E87A0* pLocal1 = pArg1;
+    D2DynamicPathStrc* pLocal1 = pArg1;
     pLocal1->n48 &= -33;
     pLocal1->n34 = 0;
     pLocal1->p22C = g_0000000145CD1AC8;

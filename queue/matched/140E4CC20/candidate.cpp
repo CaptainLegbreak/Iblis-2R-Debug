@@ -2,11 +2,11 @@
 #include "D2Assert.h"
 
 struct D2SkillsTxt;
-struct Object_140E4CC20;
+struct D2GameStrc;
 struct ROOM;
 struct Room;
 struct UNIT;
-struct Object_140E4CC20
+struct D2GameStrc
 {
     char _unk0x00[0x106];
     unsigned char gameVersion;              // 0x106
@@ -23,9 +23,10 @@ int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void sub_0000000140E4C960(void*, void*, int, int);   // 0x0000000140E4C960
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E4CC20
-int sub_0000000140E4CC20(Object_140E4CC20* ptGame, UNIT* pArg2, int nArg3, int nArg4)
+int sub_0000000140E4CC20(D2GameStrc* ptGame, UNIT* pArg2, int nArg3, int nArg4)
 {
     D2SkillsTxt* ptSkill = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nArg3);
     if (!ptSkill)

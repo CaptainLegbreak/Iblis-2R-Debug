@@ -2,7 +2,6 @@
 
 struct D2DataTablesStrc;
 struct Object_140AC97F0_1;
-struct Object_140A8CB10;
 struct Object_140A8CB10_1;
 struct Object_140A8CB10_2;
 struct Object_140A8CB10_3;
@@ -10,12 +9,12 @@ struct Object_140A8CB10_1
 {
     long long _unk0x00[128];
 };
-struct Object_140A8CB10
+struct D2DataTablesStrc
 {
     char _unk0x00[0x520];
     unsigned char n520;                 // 0x520
     char _unk0x521[0x17];
-    Object_140A8CB10_1 a538[1];
+    Object_140A8CB10_1 at538[1];
 };
 struct Object_140A8CB10_2
 {
@@ -38,7 +37,7 @@ void* sub_0000000140AC97F0(Object_140AC97F0_1*);   // 0x0000000140AC97F0
 // 0x0000000140A8CB10
 void* sub_0000000140A8CB10(unsigned char nArg1, int nArg2, int nArg3, int nArg4)
 {
-    Object_140A8CB10* pLocal1 = (Object_140A8CB10*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     void* pLocal2 = 0;
     if (nArg3 >= 256)
     {
@@ -55,7 +54,7 @@ void* sub_0000000140A8CB10(unsigned char nArg1, int nArg2, int nArg3, int nArg4)
     }
     unsigned short nLocal4 = *(unsigned short*)((char*)&nLocal3 + 0);
     int nLocal5 = nArg2 != 0;
-    int nLocal6 = ((int*)(&pLocal1->a538[nLocal5]))[nArg3];
+    int nLocal6 = ((int*)(&pLocal1->at538[nLocal5]))[nArg3];
     if (nLocal6 < 0)
     {
         return 0;

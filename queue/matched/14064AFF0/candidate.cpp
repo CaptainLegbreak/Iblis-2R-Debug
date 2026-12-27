@@ -12,10 +12,8 @@ struct D2ClientGlobalsStrc;
 struct Object_1406516E0;
 struct Object_1406516E0_1;
 struct Object_1409F4B40;
-struct Object_1409F6C50;
-struct Object_140A6D250;
-struct Object_140A6D450;
 struct UNIT;
+struct D2InventoryStrc;
 struct Object_14064AFF0;
 struct Object_14064AFF0_1;
 struct Object_14064AFF0_2;
@@ -81,8 +79,10 @@ void sub_0000000140A43DE0(UNIT*, unsigned char);   // 0x0000000140A43DE0
 int sub_0000000140A4A520(void*, void*);   // 0x0000000140A4A520
 int sub_0000000140A4B390(unsigned char, void*, void*, int, void*);   // 0x0000000140A4B390
 void* sub_0000000140A6B520(void*, UNIT*);   // 0x0000000140A6B520
-void sub_0000000140A6D250(Object_140A6D250*, Object_1409F6C50*);   // 0x0000000140A6D250
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void sub_0000000140A6D250(D2InventoryStrc*, UNIT*);   // 0x0000000140A6D250
+// iblis: differs the types here are placeholders, and the code is the same
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 void DebugTrace(char const*, ...);   // 0x0000000141962F20
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
@@ -173,10 +173,10 @@ void sub_000000014064AFF0(Object_14064AFF0* pArg1)
             sub_0000000140651380(pLocal5, tLocal3.n04, tLocal3.n04, tLocal3.n08, 0, tLocal3.n10);
         }
         sub_0000000140A43DE0((UNIT*)pLocal5, 255);
-        sub_0000000140A6D250((Object_140A6D250*)pLocal6, (Object_1409F6C50*)pLocal5);
+        sub_0000000140A6D250((D2InventoryStrc*)pLocal6, (UNIT*)pLocal5);
         if (sub_000000014039CEC0(sub_0000000140367E00()) == pLocal4)
         {
-            sub_0000000140536270((UNIT*)INVENTORYGetHandItem((Object_140A6D450*)pLocal6));
+            sub_0000000140536270((UNIT*)INVENTORYGetHandItem((D2InventoryStrc*)pLocal6));
         }
         sub_0000000140650850((UNIT*)pLocal5);
     }

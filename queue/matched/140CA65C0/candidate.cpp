@@ -2,7 +2,6 @@
 
 struct Object_14090B890;
 struct Object_14090B9F0;
-struct Object_14090DF90;
 struct ROOM;
 struct Object_140CA65C0;
 struct Object_140CA65C0_1;
@@ -40,10 +39,12 @@ struct Object_140CA65C0_4
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 void* DungeonGetRoomFloorTiles(Object_14090B890*, int*);   // 0x000000014090B890
 void* sub_000000014090B9F0(Object_14090B9F0*, void*);   // 0x000000014090B9F0
-void* sub_000000014090DF90(Object_14090DF90*);   // 0x000000014090DF90
+void* sub_000000014090DF90(ROOM*);   // 0x000000014090DF90
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned short COLLISION_CheckMask(ROOM*, int, int, int);   // 0x0000000140A35560
 int sub_0000000140A355A0(void*, int, int, int, int);   // 0x0000000140A355A0
 int sub_0000000143EAE470(void*);   // 0x0000000143EAE470
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140CA65C0
 int MONSTERSPAWN_FindFloorPosition(void* pArg1, void* pArg2, Object_140CA65C0_3* pArg3, Object_140CA65C0_4* pArg4)
@@ -59,7 +60,7 @@ int MONSTERSPAWN_FindFloorPosition(void* pArg1, void* pArg2, Object_140CA65C0_3*
         return 0;
     }
     int nLocal3 = nLocal2;
-    void* pLocal4 = sub_000000014090DF90((Object_14090DF90*)pArg2);
+    void* pLocal4 = sub_000000014090DF90((ROOM*)pArg2);
     int nLocal5 = sub_0000000140491100(pLocal4, nLocal3);
     if (!nLocal5)
     {

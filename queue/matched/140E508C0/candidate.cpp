@@ -1,10 +1,8 @@
 // One kick or claw strike at a target with the charge-up skills' damage, the skill's own and its poison.
-struct Object_1401B5340;
-struct Object_140C1E5D0;
-struct Object_140E4CD60;
-struct Object_140E4CD60_1;
-struct Object_140E50170;
 struct UNIT;
+struct D2DamageStrc;
+struct D2GameStrc;
+struct D2SkillsTxt;
 struct D2GameStrc
 {
     char _unk0x000[0x106];
@@ -79,14 +77,21 @@ struct D2DamageStrc
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_00000001409D68B0(UNIT*, int, int);   // 0x00000001409D68B0
-bool sub_0000000140E50170(UNIT*, Object_140E50170*);   // 0x0000000140E50170
+bool sub_0000000140E50170(UNIT*, D2SkillsTxt*);   // 0x0000000140E50170
+// iblis: differs the types here are placeholders, and the code is the same
 short sub_0000000140C1EC00(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, int nToHit, bool bArg5, int nArg6);   // 0x0000000140C1EC00
-void sub_0000000140E4CD60(Object_140E4CD60_1*, UNIT*, Object_140E4CD60*);   // 0x0000000140E4CD60
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140E4CD60(D2GameStrc*, UNIT*, D2DamageStrc*);   // 0x0000000140E4CD60
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BF1F90(void*, void*, int, int);   // 0x0000000140BF1F90
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C21650(void*, void*, void*, void*, int, unsigned char);   // 0x0000000140C21650
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E4CEF0(D2GameStrc* ptGame, UNIT* hUnit, D2DamageStrc* ptDamage);   // 0x0000000140E4CEF0
-void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, Object_140C1E5D0*, unsigned char);   // 0x0000000140C1E5D0
+void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, D2DamageStrc*, unsigned char);   // 0x0000000140C1E5D0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E508C0
 void sub_0000000140E508C0(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nSkillId, int nSkillLevel)
@@ -97,17 +102,17 @@ void sub_0000000140E508C0(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nS
     D2DamageStrc tDamage = {};
     int nToHit = StatsGetCurrentStat(hUnit, 325, 0);
     int nTotalToHit = nToHit + sub_00000001409D68B0(hUnit, nSkillId, nSkillLevel);
-    bool bFlag = sub_0000000140E50170(hUnit, (Object_140E50170*)ptSkillsTxt);
+    bool bFlag = sub_0000000140E50170(hUnit, (D2SkillsTxt*)ptSkillsTxt);
     tDamage.tHead.wResultFlags = sub_0000000140C1EC00(ptGame, hUnit, hTarget, nTotalToHit, bFlag, 0);
     if (tDamage.tHead.wResultFlags & 1)
     {
         tDamage.tHead.n00 |= 2;
-        sub_0000000140E4CD60((Object_140E4CD60_1*)ptGame, hUnit, (Object_140E4CD60*)&tDamage);
-        int nBonus = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+        sub_0000000140E4CD60((D2GameStrc*)ptGame, hUnit, (D2DamageStrc*)&tDamage);
+        int nBonus = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
         tDamage.tHead.n1C += nBonus;
         if (ptSkillsTxt->n284 > 0)
         {
-            tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[3], nSkillId, nSkillLevel);
+            tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[3], nSkillId, nSkillLevel);
             if (tDamage.tTail.n34 > 0)
                 tDamage.tTail.b31 = ptSkillsTxt->n284;
             sub_0000000140BF1F90(hUnit, &tDamage, nSkillId, nSkillLevel);
@@ -115,5 +120,5 @@ void sub_0000000140E508C0(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nS
         sub_0000000140C21650(ptGame, hUnit, hTarget, &tDamage, 0, ptSkillsTxt->nSrcDamage);
         sub_0000000140E4CEF0(ptGame, hUnit, &tDamage);
     }
-    sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (Object_140C1E5D0*)&tDamage, 128);
+    sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (D2DamageStrc*)&tDamage, 128);
 }

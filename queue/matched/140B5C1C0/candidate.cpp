@@ -9,18 +9,18 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Object_140B5C1C0;
-struct Object_140B5C1C0_1;
-struct Object_140B5C1C0_1
+struct D2DrlgLevelStrc;
+struct D2DrlgLevelStrc
 {
     char _unk0x00[0x50];
-    Object_140B5C1C0_1* p50;                // 0x50
+    D2DrlgLevelStrc* p50;               // 0x50
 };
 struct Object_140B5C1C0
 {
     char _unk0x00[0x8];
     int n08;                                // 0x08
     char _unk0x0C[0x4];
-    Object_140B5C1C0_1* p10;                // 0x10
+    D2DrlgLevelStrc* p10;               // 0x10
 };
 
 void sub_00000001409A7A00();   // 0x00000001409A7A00
@@ -31,12 +31,12 @@ void* sub_0000000140B60C50(void*, void*);   // 0x0000000140B60C50
 void* sub_0000000141A00380();   // 0x0000000141A00380
 
 // 0x0000000140B5C1C0
-void sub_0000000140B5C1C0(Object_140B5C1C0* pArg1, int nArg2, Object_140B5C1C0_1* pArg3)
+void sub_0000000140B5C1C0(Object_140B5C1C0* pArg1, int nArg2, D2DrlgLevelStrc* pArg3)
 {
     void* pLocal1 = sub_0000000141A00380();
     void* pLocal2 = (void*)(long long)pArg1->n08;
-    Object_140B5C1C0_1** pLocal3 = (Object_140B5C1C0_1**)sub_0000000140B60C50(pLocal1, pLocal2);
-    Object_140B5C1C0_1* pLocal4 = pArg1->p10;
+    D2DrlgLevelStrc** pLocal3 = (D2DrlgLevelStrc**)sub_0000000140B60C50(pLocal1, pLocal2);
+    D2DrlgLevelStrc* pLocal4 = pArg1->p10;
     int nLocal5 = pArg1->n08;
     int nLocal6 = 0;
     int nLocal7 = 0;

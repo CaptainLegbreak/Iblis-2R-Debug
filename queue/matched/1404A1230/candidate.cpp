@@ -11,7 +11,6 @@ struct Made_1403837F0;
 struct Object_140520240;
 struct UNIT;
 struct Object_1404A1230;
-struct Object_1404A1230_1;
 struct Object_1404A1230_2;
 struct Made_1403837F0
 {
@@ -24,10 +23,10 @@ struct Object_1404A1230
     char _unk0x00[0x6C];
     unsigned char n6C;                  // 0x6C
 };
-struct Object_1404A1230_1
+struct UNIT
 {
     char _unk0x00[0xC];
-    int n0C;                            // 0x0C
+    int dwMode;                         // 0x0C
 };
 struct Object_1404A1230_2
 {
@@ -55,7 +54,7 @@ bool sub_00000001406A5C40();   // 0x00000001406A5C40
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 
 // 0x00000001404A1230
-void sub_00000001404A1230(Object_1404A1230_1* pArg1)
+void sub_00000001404A1230(UNIT* pArg1)
 {
     if (sub_00000001406A5C40() || ((Object_1404A1230*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n6C)
     {
@@ -64,7 +63,7 @@ void sub_00000001404A1230(Object_1404A1230_1* pArg1)
 #line 580 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
     D2_ASSERT_TEXT((void*)pArg1 == sub_000000014039CEC0(sub_0000000140367E00()), "playerUnit == UnitGetControl()");
 #line 581 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
-    D2_ASSERT_TEXT(pArg1->n0C != 2 && pArg1->n0C != 3 && pArg1->n0C != 6, "playerUnit->playerMode != PMODE_WALK && playerUnit->playerMode != PMODE_RUN && playerUnit->playerMode != PMODE_TOWNWALK");
+    D2_ASSERT_TEXT(pArg1->dwMode != 2 && pArg1->dwMode != 3 && pArg1->dwMode != 6, "playerUnit->playerMode != PMODE_WALK && playerUnit->playerMode != PMODE_RUN && playerUnit->playerMode != PMODE_TOWNWALK");
     void* pLocal1 = sub_000000014051D4C0();
     int nLocal2 = sub_0000000140367E00();
     sub_0000000140520240((Object_140520240*)pLocal1, nLocal2);

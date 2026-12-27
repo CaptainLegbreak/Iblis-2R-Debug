@@ -5,10 +5,10 @@ struct Object_14038FF10;
 struct Object_140533650;
 struct Object_140533780;
 struct Object_140741450;
-struct Object_1409D5080;
+struct D2SkillStrc;
 struct Object_1409D5AE0;
 struct Object_143F48640;
-struct Object_143F48640_1;
+struct D2SkillsTxt;
 struct Object_143F48640_2;
 struct UNIT;
 struct Unk_14010F420_UI;
@@ -17,7 +17,7 @@ struct Object_143F48640_2
     char _unk0x00[0x24];
     unsigned char an24[1];                  // 0x24
 };
-struct Object_143F48640_1
+struct D2SkillsTxt
 {
     short n00;                              // 0x00
     char _unk0x02[0x22];
@@ -30,7 +30,7 @@ struct Object_143F48640
 };
 struct Object_1409D5AE0
 {
-    Object_143F48640_1* p00;                // 0x00
+    D2SkillsTxt* p00;                   // 0x00
 };
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
@@ -48,8 +48,9 @@ bool sub_0000000140741610(int);   // 0x0000000140741610
 int sub_0000000140743640(void*, void*);   // 0x0000000140743640
 void* sub_00000001409D4A50(void*, int, int);   // 0x00000001409D4A50
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
-int sub_00000001409D5080(Object_1409D5080*, int*, int*, int*, int*);   // 0x00000001409D5080
-void* sub_00000001409D5A20(void*);   // 0x00000001409D5A20
+int sub_00000001409D5080(D2SkillStrc*, int*, int*, int*, int*);   // 0x00000001409D5080
+// iblis: differs the types here are placeholders, and the code is the same
+void* SKILLS_GetSkillsTxtRecordFromSkill(void*);   // 0x00000001409D5A20
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
 class UISystem
 {
@@ -98,10 +99,10 @@ bool sub_0000000143F48640(void* pArg1, int* pArg2, int* pArg3, bool* pArg4)
             if (pLocal7 || nLocal11 != -1)
             {
                 int nLocal12 = -1;
-                sub_00000001409D5080((Object_1409D5080*)pLocal7, &nLocal12, nullptr, nullptr, nullptr);
+                sub_00000001409D5080((D2SkillStrc*)pLocal7, &nLocal12, nullptr, nullptr, nullptr);
                 if (!pLocal7)
                     pLocal7 = (Object_1409D5AE0*)sub_00000001409D4A50(pLocal6, nLocal11, nLocal12);
-                Object_143F48640_2* pLocal13 = pLocal7 ? (Object_143F48640_2*)sub_00000001409D5A20(pLocal7) : nullptr;
+                Object_143F48640_2* pLocal13 = pLocal7 ? (Object_143F48640_2*)SKILLS_GetSkillsTxtRecordFromSkill(pLocal7) : nullptr;
                 if (pLocal13)
                     bLocal10 = pLocal13->an24[3] & gdwBitMasks[6] ? true : false;
             }

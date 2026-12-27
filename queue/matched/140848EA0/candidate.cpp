@@ -6,7 +6,6 @@ struct Object_1409D5AE0;
 struct UNIT;
 struct Object_140848EA0;
 struct Object_140848EA0_1;
-struct Object_140848EA0_2;
 struct Object_140848EA0_3;
 struct Object_140848EA0_4;
 struct Object_140384160
@@ -23,7 +22,7 @@ struct Object_140848EA0_1
 {
     long long _unk0x00[256];
 };
-struct Object_140848EA0_2
+struct D2SkillsTxt
 {
     char _unk0x00[0x214];
     short n214;                         // 0x214
@@ -50,6 +49,7 @@ void* sub_000000014040D2D0(void*, void*);   // 0x000000014040D2D0
 int bcSPrintf(void*, void*, void*, ...);   // 0x00000001404D1230
 int DataTablesGetSkillMax(unsigned char, int);   // 0x000000014070C560
 bool sub_000000014084A5E0(unsigned char, void*, void*, void*, int, int, int, int, int, unsigned char);   // 0x000000014084A5E0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014084D660(unsigned char, int);   // 0x000000014084D660
 int sub_000000014084D720(unsigned char, int);   // 0x000000014084D720
 void sub_000000014084FD70(void*, void*);   // 0x000000014084FD70
@@ -72,7 +72,7 @@ void* sub_0000000140848EA0(void* pArg1, void* pArg2, int nArg3, int nArg4, int n
         return pArg1;
     }
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg2);
-    Object_140848EA0_2* pLocal3 = (Object_140848EA0_2*)SKILLS_GetSkillsTxtRecord(nLocal2, nArg3);
+    D2SkillsTxt* pLocal3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal2, nArg3);
     if (!pLocal3)
     {
         unsigned char nLocal4;

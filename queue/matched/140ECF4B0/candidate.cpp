@@ -4,7 +4,6 @@ struct D2GameStrc;
 struct ROOM;
 struct UNIT;
 struct Object_140ECF4B0;
-struct Object_140ECF4B0_1;
 struct Object_140ECF4B0_2;
 struct Object_140ECF4B0
 {
@@ -22,10 +21,10 @@ struct Object_140ECF4B0
     unsigned char n1E;                  // 0x1E
     unsigned char n1F;                  // 0x1F
 };
-struct Object_140ECF4B0_1
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140ECF4B0_2
 {
@@ -45,7 +44,7 @@ int sub_0000000140CC7D20(D2GameStrc*, UNIT*, unsigned char, int, void*, int, int
 int sub_0000000140EB2C20(unsigned char, int, ROOM*, int, int, int);   // 0x0000000140EB2C20
 
 // 0x0000000140ECF4B0
-int sub_0000000140ECF4B0(Object_140ECF4B0_1* pArg1, void* pArg2, void* pArg3, Object_140ECF4B0_2* pArg4)
+int sub_0000000140ECF4B0(D2GameStrc* pArg1, void* pArg2, void* pArg3, Object_140ECF4B0_2* pArg4)
 {
     int nLocal1 = UnitGetGameY((UNIT*)pArg3);
     int nLocal2 = UnitGetGameX((UNIT*)pArg3);
@@ -67,11 +66,11 @@ int sub_0000000140ECF4B0(Object_140ECF4B0_1* pArg1, void* pArg2, void* pArg3, Ob
         sub_0000000140ADBB40(tLocal4.a18[(unsigned int)nLocal3], (int*)(&tLocal4), &tLocal4.n04);
         int nLocal6 = UnitGetGameX((UNIT*)pArg2) + tLocal4.n00 * 3;
         int nLocal7 = UnitGetGameY((UNIT*)pArg2) + tLocal4.n04 * 3;
-        tLocal4.n08 = sub_0000000140ADECE0(pArg1->n106, 298);
+        tLocal4.n08 = sub_0000000140ADECE0(pArg1->gameVersion, 298);
         if ((short)pArg4->a1C4[0] >= 0)
         {
             tLocal4.p10 = UnitGetRoom((UNIT*)pArg2);
-            unsigned char nLocal8 = pArg1->n106;
+            unsigned char nLocal8 = pArg1->gameVersion;
             if (sub_0000000140EB2C20(nLocal8, tLocal4.n08, (ROOM*)tLocal4.p10, nLocal6, nLocal7, 0))
             {
                 sub_0000000140CC7D20((D2GameStrc*)pArg1, (UNIT*)pArg2, pArg4->a1D4[0], (short)pArg4->a1C4[0], 0, nLocal6, nLocal7, 0);

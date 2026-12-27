@@ -3,7 +3,6 @@
 
 struct D2StatListStrc;
 struct D2UnitStrc;
-struct Object_140914A40;
 struct UNIT;
 struct D2UnitStrc
 {
@@ -15,12 +14,14 @@ struct D2UnitStrc
 };
 
 void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
+// iblis: differs the types here are placeholders, and the code is the same
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
-void sub_0000000140914A40(Object_140914A40*, int);   // 0x0000000140914A40
+void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
+// iblis: differs the types here are placeholders, and the code is the same
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
 // iblis: differs its verified types are not declared in this unit
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void UNITS_SetFlag(UNIT*, int, int);   // 0x00000001409F3AA0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
@@ -38,7 +39,7 @@ void sub_0000000140A007E0(D2UnitStrc* hUnit, int nArg2, int nArg3)
     pLocal1->nEC = nArg3;
     if (pLocal1->p88)
     {
-        STATES_ToggleState(hUnit, 98, 1);
+        SKILLS_GetPassiveState(hUnit, 98, 1);
         D2StatListStrc* pLocal2 = STATLIST_GetStatListFromUnitAndState(hUnit, 98);
         if (!pLocal2)
         {
@@ -47,7 +48,7 @@ void sub_0000000140A007E0(D2UnitStrc* hUnit, int nArg2, int nArg3)
             pLocal2 = (D2StatListStrc*)sub_0000000140914660(0, 0, nLocal4, nLocal3);
             if (!pLocal2)
                 return;
-            sub_0000000140914A40((Object_140914A40*)pLocal2, 98);
+            sub_0000000140914A40((D2StatListStrc*)pLocal2, 98);
             sub_0000000140911120(hUnit, pLocal2, 1);
         }
         unsigned char nLocal5 = UnitGetGameVersion((UNIT const*)hUnit);

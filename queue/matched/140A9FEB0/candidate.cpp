@@ -2,7 +2,7 @@
 
 struct D2DataTablesStrc;
 struct Element_1403A7050;
-struct Element_140ABCA00;
+struct D2SuperUniquesTxt;
 struct Object_140A90440;
 struct Object_140A9FEB0;
 struct Object_140A9FEB0_1;
@@ -55,7 +55,7 @@ struct Vector_1403A7050
 };
 struct Vector_140ABCA00
 {
-    Element_140ABCA00& operator[](unsigned long long);   // 0x0000000140ABCA00
+    D2SuperUniquesTxt& operator[](unsigned long long); // 0x0000000140ABCA00
     void* _unk0x00[1];
 };
 D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x0000000140924590
@@ -68,6 +68,7 @@ void* sub_0000000140ABC530(void*, void*);   // 0x0000000140ABC530
 void* sub_0000000140AD1DB0(void*);   // 0x0000000140AD1DB0
 void sub_0000000140AE7EA0(unsigned char, void*, void*, int, int, int, int);   // 0x0000000140AE7EA0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140A9FEB0
 void sub_0000000140A9FEB0(unsigned char nArg1)

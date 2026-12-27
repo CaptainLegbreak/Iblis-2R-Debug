@@ -3,16 +3,16 @@
 struct D2GameStrc;
 struct D2SeedStrc;
 struct Object_140CC07B0;
-struct Object_140CC07B0_1;
+struct D2AiControlStrc;
 struct UNIT;
-struct Object_140CC07B0_1
+struct D2AiControlStrc
 {
     char _unk0x00[0x44];
     int n44;                                // 0x44
 };
 struct Object_140CC07B0
 {
-    Object_140CC07B0_1* p00;                // 0x00
+    D2AiControlStrc* p00;               // 0x00
     char _unk0x08[0x8];
     UNIT* p10;                              // 0x10
     char _unk0x18[0x8];
@@ -20,8 +20,10 @@ struct Object_140CC07B0
 };
 
 void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 void sub_0000000140CC00A0(void*, void*, void*, int);   // 0x0000000140CC00A0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140CC8570(D2GameStrc*, UNIT*, unsigned char);   // 0x0000000140CC8570
 void D2GAME_AICORE_WalkToOwner(void*, void*, UNIT*, unsigned char, unsigned short);   // 0x0000000140CC8830
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
@@ -38,7 +40,7 @@ void sub_0000000140CC07B0(D2GameStrc* pArg1, UNIT* pArg2, Object_140CC07B0* pArg
         sub_0000000140CC9980(pArg1, pArg2, 10);
         return;
     }
-    Object_140CC07B0_1* pLocal3 = pArg3->p00;
+    D2AiControlStrc* pLocal3 = pArg3->p00;
     if (nLocal1 > 10 && pLocal3->n44 == 0)
     {
         pLocal3->n44 = 1;

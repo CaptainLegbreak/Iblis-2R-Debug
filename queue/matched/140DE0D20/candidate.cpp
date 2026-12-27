@@ -4,10 +4,8 @@
 
 struct D2StatListStrc;
 struct D2UnitStrc;
-struct Object_1401B5340;
-struct Object_1409147C0;
-struct Object_140914E60;
 struct UNIT;
+struct Object_140914E60;
 struct UNIT_STATE_NONE;
 // iblis: std:c++17
 struct D2GameStrc
@@ -67,12 +65,15 @@ D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
 int sub_0000000140D78980(UNIT* hUnit, int nPetType, unsigned char bAll);   // 0x0000000140D78980
 int sub_00000001409160B0_Forward(UNIT*, void*);   // 0x00000001409160B0
-void sub_00000001409147C0(unsigned char, Object_1409147C0*);   // 0x00000001409147C0
+void sub_00000001409147C0(unsigned char, D2StatListStrc*);   // 0x00000001409147C0
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 int sub_0000000140BF7DC0(UNIT*, int, int);   // 0x0000000140BF7DC0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140BF07A0(D2CurseStrc*);   // 0x0000000140BF07A0
 int sub_0000000140BF4DB0(unsigned char, void*, int);   // 0x0000000140BF4DB0
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
@@ -83,9 +84,11 @@ void sub_0000000140BF4AA0(D2GameStrc*, UNIT*, int, int, int, int, int, const sho
 void* sub_0000000140A8FA20(void*);   // 0x0000000140A8FA20
 int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
 int sub_0000000140AE79A0(unsigned char, UNIT*, UNIT*, int);   // 0x0000000140AE79A0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140914E60(unsigned char, Object_140914E60*, int, int, unsigned short);   // 0x0000000140914E60
 unsigned short sub_0000000140DEAD10(unsigned int);   // 0x0000000140DEAD10
 void UnitUpdateAnimRateAndVel(void*, void*, int);   // 0x00000001409FA190
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140D771C0(UNIT*, int);   // 0x0000000140D771C0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 int sub_0000000140DE4800(D2GameStrc*, UNIT*, UNIT*, int);   // 0x0000000140DE4800
@@ -116,7 +119,7 @@ int sub_0000000140DE0D20(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
                     if (sub_0000000140D78980(hUnit, nPetType, bAll))
                     {
                         sub_00000001409160B0_Forward(hUnit, hOldList);
-                        sub_00000001409147C0(ptGame->gameVersion, (Object_1409147C0*)hOldList);
+                        sub_00000001409147C0(ptGame->gameVersion, (D2StatListStrc*)hOldList);
                     }
                 }
             }
@@ -137,7 +140,7 @@ int sub_0000000140DE0D20(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tCurse.hUnit = hUnit;
     tCurse.nSkillId = nSkillId;
     tCurse.nSkillLevel = nSkillLevel;
-    tCurse.nLength = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
+    tCurse.nLength = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
     tCurse.nStat = -1;
     tCurse.nValue = 0;
     tCurse.nState = ptSkill->wAuraState;
@@ -180,7 +183,7 @@ int sub_0000000140DE0D20(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         int nBoundType = sub_0000000140D771C0(hUnit, UnitGetIdEx(hTarget, __FILE__, __LINE__));
         StatListSetStat(ptGame->gameVersion, hStatList, 84, nBoundType, 0);
     }
-    int nValue = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwCalc[0], nSkillId, nSkillLevel);
+    int nValue = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[0], nSkillId, nSkillLevel);
     sub_0000000140DE4800(ptGame, hUnit, hTarget, nValue);
     return 1;
 }

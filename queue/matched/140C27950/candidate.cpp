@@ -2,9 +2,9 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct D2SeedStrc;
-struct Object_140C27950;
+struct D2DamageStrc;
 struct UNIT;
-struct Object_140C27950
+struct D2DamageStrc
 {
     char _unk0x00[0x38];
     int n38;                                // 0x38
@@ -13,18 +13,20 @@ struct Object_140C27950
 };
 
 void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014049F0B0(unsigned char, int, int);   // 0x000000014049F0B0
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 
 // 0x0000000140C27950
-int sub_0000000140C27950(UNIT* pArg1, Object_140C27950* pArg2, int nArg3)
+int sub_0000000140C27950(UNIT* pArg1, D2DamageStrc* pArg2, int nArg3)
 {
-    if (StatsGetState(pArg1, 1))
+    if (StatsGetState_1409D1C80(pArg1, 1))
         return 1;
     if (pArg2->n38 != 0 && pArg2->n38 == pArg2->n134)
         return 1;

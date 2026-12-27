@@ -7,10 +7,9 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2DataTablesStrc;
-struct Object_140A8EAC0;
 struct Object_140A8EAC0_1;
 struct Object_140A8EAC0_2;
-struct Object_140A8EAC0
+struct D2DataTablesStrc
 {
     char _unk0x00[0xD78];
     unsigned char nD78;                 // 0xD78
@@ -34,7 +33,7 @@ void* sub_0000000140AD1F30(void*);   // 0x0000000140AD1F30
 // 0x0000000140A8EAC0
 void* sub_0000000140A8EAC0(unsigned char nArg1, unsigned short nArg2, int nArg3)
 {
-    Object_140A8EAC0* pLocal1 = (Object_140A8EAC0*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 1591 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp"
     D2_ASSERT_TEXT((void*)(unsigned long long)(unsigned int)nArg2 < sub_0000000140AD1F30(&pLocal1->nD78), "wIndex < dataTable->treasureClassExTbl.size()");
     if (!nArg2 || (void*)(unsigned long long)(unsigned int)nArg2 >= sub_0000000140AD1F30(&pLocal1->nD78))

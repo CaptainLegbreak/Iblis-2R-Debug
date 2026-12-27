@@ -6,7 +6,6 @@ struct Object_14095E090_1;
 struct Object_1419D8BC0;
 struct Object_1419D9380;
 struct Object_140B55C80;
-struct Object_140B55C80_1;
 struct Object_140B55C80_2;
 struct Object_140B55C80_3;
 struct Object_140B55C80_4;
@@ -18,10 +17,10 @@ struct Object_140B55C80
     unsigned char n06;                  // 0x06
     unsigned char n07;                  // 0x07
 };
-struct Object_140B55C80_1
+struct D2DataTablesStrc
 {
     char _unk0x00[0x1340];
-    void* p1340;                        // 0x1340
+    void* hItemTypesIdx;                // 0x1340
     char _unk0x1348[0x58];
     void* p13A0;                        // 0x13A0
     unsigned char n13A8;                // 0x13A8
@@ -57,6 +56,7 @@ void sub_0000000140B53DD0(void*, void*);   // 0x0000000140B53DD0
 void* sub_0000000140B55AC0(void*);   // 0x0000000140B55AC0
 char* sub_0000000140B55B40(char**, char const*);   // 0x0000000140B55B40
 bool sub_0000000140B55BE0(void*, void*);   // 0x0000000140B55BE0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000141969E50(void*, ...);   // 0x0000000141969E50
 int sub_00000001419D8BC0(Object_1419D8BC0*, unsigned int, int);   // 0x00000001419D8BC0
 int sub_00000001419D9380(Object_1419D9380*, char*, int);   // 0x00000001419D9380
@@ -82,12 +82,12 @@ int sub_0000000140B55C80(unsigned char nArg1, Object_140B55C80* pArg2, void* pAr
         pArg2->n02 = 0xFFFF;
         nLocal3 = 1;
     }
-    Object_140B55C80_1* pLocal4 = (Object_140B55C80_1*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal4 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     if (!nLocal3 && strlen((const char*)pLocal1) <= 4)
     {
         unsigned int nLocal5;
         sub_0000000140B53DD0(pLocal1, &nLocal5);
-        int nLocal6 = sub_00000001419D8BC0((Object_1419D8BC0*)pLocal4->p1340, nLocal5, 0);
+        int nLocal6 = sub_00000001419D8BC0((Object_1419D8BC0*)pLocal4->hItemTypesIdx, nLocal5, 0);
         if (nLocal6 >= 0)
         {
             pArg2->n00 = (unsigned short)(pArg2->n00 | 2);

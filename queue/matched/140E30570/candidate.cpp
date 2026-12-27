@@ -1,5 +1,4 @@
 // Life Tap's hit event: gives the attacker, or its owner, a share of the damage by the skill's second and third calculations.
-struct Object_1401B5340;
 struct UNIT;
 struct D2GameStrc
 {
@@ -63,10 +62,11 @@ struct D2DamageStrc
 };
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-void* sub_0000000140CC44A0(void*);   // 0x0000000140CC44A0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+void* AIGENERAL_GetMinionOwner(void*);   // 0x0000000140CC44A0
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
-bool sub_0000000140E32BB0(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nDamage, int nPercent, int nMaximum, int nTargetLife);   // 0x0000000140E32BB0
+bool D2GAME_EventFunc23(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nDamage, int nPercent, int nMaximum, int nTargetLife);   // 0x0000000140E32BB0
 
 // 0x0000000140E30570
 int sub_0000000140E30570(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hTarget, void* pDamage, int nParam1, int nParam2)
@@ -79,11 +79,11 @@ int sub_0000000140E30570(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hTar
     if (!ptSkillsTxt)
         return 0;
     D2DamageStrc* ptDamage = (D2DamageStrc*)pDamage;
-    UNIT* hOwner = (UNIT*)sub_0000000140CC44A0(hUnit);
+    UNIT* hOwner = (UNIT*)AIGENERAL_GetMinionOwner(hUnit);
     int nPercentCalc = ptSkillsTxt->dwCalc[1];
-    int nPercent = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)(hOwner ? hOwner : hUnit), nPercentCalc, nSkillId, nSkillLevel);
+    int nPercent = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)(hOwner ? hOwner : hUnit), nPercentCalc, nSkillId, nSkillLevel);
     int nMaximumCalc = ptSkillsTxt->dwCalc[2];
-    int nMaximum = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)(hOwner ? hOwner : hUnit), nMaximumCalc, nSkillId, nSkillLevel);
+    int nMaximum = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)(hOwner ? hOwner : hUnit), nMaximumCalc, nSkillId, nSkillLevel);
     int nLife = StatsGetCurrentStat(hTarget, 6, 0);
-    return sub_0000000140E32BB0(ptGame, hUnit, hTarget, ptDamage->tHead.nPhysicalDamage, nPercent, nMaximum, nLife) ? 1 : 0;
+    return D2GAME_EventFunc23(ptGame, hUnit, hTarget, ptDamage->tHead.nPhysicalDamage, nPercent, nMaximum, nLife) ? 1 : 0;
 }

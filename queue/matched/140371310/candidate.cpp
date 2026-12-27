@@ -16,8 +16,7 @@ struct Object_140371310_6;
 struct Object_140371310_7;
 struct Object_140371310_8;
 struct Object_140371310_9;
-struct Object_140371310_10;
-struct Object_140371310_11;
+struct D2SkillListStrc;
 struct Object_140371310_12;
 struct Object_140371310_13;
 struct Object_140371310_14;
@@ -81,16 +80,16 @@ struct Object_140371310_9
     char _unk0x00[0x20];
     unsigned char n20;                  // 0x20
 };
-struct Object_140371310_10
+struct UNIT
 {
     char _unk0x00[0xC];
-    int n0C;                            // 0x0C
+    int dwMode;                         // 0x0C
     char _unk0x10[0x5A];
-    unsigned char n6A;                  // 0x6A
+    unsigned char nActionFrame;         // 0x6A
     char _unk0x6B[0x95];
-    Object_140371310_11* p100;          // 0x100
+    D2SkillListStrc* pMsgFirst;         // 0x100
 };
-struct Object_140371310_11
+struct D2SkillListStrc
 {
     char _unk0x00[0x8];
     void* p08;                          // 0x08
@@ -148,7 +147,7 @@ void* sub_0000000140371310(void* pArg1)
     D2Value1414FAA90Strc(&tLocal7, &tLocal1);
     Object_140371310_7 tLocal8;
     D2Value1414FAA90Strc(&tLocal8, &tLocal1);
-    Object_140371310_10* pLocal9 = (Object_140371310_10*)sub_000000014039CEC0(sub_0000000140367E00());
+    UNIT* pLocal9 = (UNIT*)sub_000000014039CEC0(sub_0000000140367E00());
     if (pLocal9)
     {
         int nLocal10 = UnitGetClassEx((UNIT*)pLocal9, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp", 0x829);
@@ -158,20 +157,20 @@ void* sub_0000000140371310(void* pArg1)
         void* aLocal13[] = { (void*)"EVENTTYPE_NONE", (void*)"EVENTTYPE_ATTACK", (void*)"EVENTTYPE_MISSILE", (void*)"EVENTTYPE_SOUND", (void*)"EVENTTYPE_DOSKILL" };
         void* aLocal14[] = { (void*)"PMODE_DEATH", (void*)"PMODE_NEUTRAL", (void*)"PMODE_WALK", (void*)"PMODE_RUN", (void*)"PMODE_GETHIT", (void*)"PMODE_TOWNNEUTRAL", (void*)"PMODE_TOWNWALK", (void*)"PMODE_ATTACK1", (void*)"PMODE_ATTACK2", (void*)"PMODE_BLOCK", (void*)"PMODE_CAST", (void*)"PMODE_THROW", (void*)"PMODE_KICK", (void*)"PMODE_SKILL1", (void*)"PMODE_SKILL2", (void*)"PMODE_SKILL3", (void*)"PMODE_SKILL4", (void*)"PMODE_DEAD", (void*)"PMODE_SEQUENCE", (void*)"PMODE_KNOCKBACK" };
         void* aLocal15[] = { (void*)"MISSILE_NOCOLLIDE", (void*)"MISSILE_PLAYERKILL", (void*)"MISSILE_MONSTERKILL", (void*)"MISSILE_ALLKILL", (void*)"MISSILE_NOKILL", (void*)"MISSILE_SAFE", (void*)"MISSILE_BARRIERCOLLIDE", (void*)"MISSILE_MISSILEKILL", (void*)"MISSILE_WALLKILL" };
-        sub_0000000140387B90((LootFilterString*)(&tLocal6), aLocal13[(unsigned int)pLocal9->n6A]);
-        sub_0000000140387B90((LootFilterString*)(&tLocal4), aLocal14[pLocal9->n0C]);
-        sub_0000000140387B90((LootFilterString*)(&tLocal5), aLocal15[pLocal9->n0C]);
-        unsigned char nLocal16 = pLocal9->p100 && pLocal9->p100->p08 ? true : false;
-        unsigned char nLocal17 = pLocal9->p100 && pLocal9->p100->p10 ? true : false;
+        sub_0000000140387B90((LootFilterString*)(&tLocal6), aLocal13[(unsigned int)pLocal9->nActionFrame]);
+        sub_0000000140387B90((LootFilterString*)(&tLocal4), aLocal14[pLocal9->dwMode]);
+        sub_0000000140387B90((LootFilterString*)(&tLocal5), aLocal15[pLocal9->dwMode]);
+        unsigned char nLocal16 = pLocal9->pMsgFirst && pLocal9->pMsgFirst->p08 ? true : false;
+        unsigned char nLocal17 = pLocal9->pMsgFirst && pLocal9->pMsgFirst->p10 ? true : false;
         if (nLocal16)
         {
-            int nLocal18 = sub_00000001409D54B0(pLocal9->p100->p08, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp", 0x85E);
+            int nLocal18 = sub_00000001409D54B0(pLocal9->pMsgFirst->p08, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp", 0x85E);
             Object_140371310_12* pLocal19 = (Object_140371310_12*)sub_000000014038E6C0(((Object_140371310_8*)GetGlobalInitParams())->n9CF, nLocal18);
             sub_0000000140387B90((LootFilterString*)(&tLocal7), sub_0000000140F44550(pLocal19->a08[0]));
         }
         if (nLocal17)
         {
-            int nLocal20 = sub_00000001409D54B0(pLocal9->p100->p10, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp", 0x865);
+            int nLocal20 = sub_00000001409D54B0(pLocal9->pMsgFirst->p10, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp", 0x865);
             Object_140371310_13* pLocal21 = (Object_140371310_13*)sub_000000014038E6C0(((Object_140371310_8*)GetGlobalInitParams())->n9CF, nLocal20);
             sub_0000000140387B90((LootFilterString*)(&tLocal8), sub_0000000140F44550(pLocal21->a08[0]));
         }

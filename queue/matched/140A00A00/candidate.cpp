@@ -15,13 +15,13 @@ bool sub_00000001405581D0(D2AssertSite*, const char*, ...);   // 0x0000000140558
 struct D2AssertSite;
 struct D2SkillStrc;
 struct UNIT;
-struct Object_140A00A00;
+struct D2SkillsTxt;
 struct Object_140A00A00_1;
 struct Object_140A00A00_1
 {
     char _unk0x00[0x6];
 };
-struct Object_140A00A00
+struct D2SkillsTxt
 {
     char _unk0x00[0x34];
     char n34;                           // 0x34
@@ -72,7 +72,7 @@ bool sub_0000000140A00A00(void* pArg1, unsigned char nArg2, void* pArg3, void* p
             {
                 return false;
             }
-            Object_140A00A00* pLocal3 = (Object_140A00A00*)SKILLS_GetSkillsTxtRecordFromSkill(pLocal2);
+            D2SkillsTxt* pLocal3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(pLocal2);
             if (!pLocal3)
             {
                 return false;

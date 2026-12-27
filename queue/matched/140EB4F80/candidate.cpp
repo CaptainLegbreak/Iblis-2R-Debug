@@ -8,7 +8,6 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2DynamicPathStrc;
-struct Object_1409E88A0;
 struct Object_1409E9480;
 struct Object_140E80040;
 struct UNIT;
@@ -39,7 +38,8 @@ struct Object_140EB4F80_3
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int PATH_CalculatePath(void*, void*, int, int);   // 0x00000001409E7B60
-int sub_00000001409E88A0(Object_1409E88A0*);   // 0x00000001409E88A0
+int sub_00000001409E88A0(D2DynamicPathStrc*);   // 0x00000001409E88A0
+// iblis: differs the types here are placeholders, and the code is the same
 void PATH_SetPathTarget(void*, void*);   // 0x00000001409E9160
 int sub_00000001409E9480(Object_1409E9480*, int);   // 0x00000001409E9480
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
@@ -50,6 +50,7 @@ int sub_00000001409FDE50(UNIT*, UNIT*, int, int*);   // 0x00000001409FDE50
 void* sub_0000000140E80040(Object_140E80040*);   // 0x0000000140E80040
 int sub_0000000140E904D0(UNIT*, int, int);   // 0x0000000140E904D0
 int AIBAAL_GetUberTargetScore(void*, void*);   // 0x0000000140EB4B10
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140EB4F80
 void* AIBAAL_GetUberTarget(void* pArg1, void* pArg2, Object_140EB4F80_3* pArg3, Object_140EB4F80_2* pArg4, void* pfnCull)
@@ -153,7 +154,7 @@ void* AIBAAL_GetUberTarget(void* pArg1, void* pArg2, Object_140EB4F80_3* pArg3, 
             PATH_SetPathTarget(pLocal20, pLocal1);
             sub_00000001409E9480((Object_1409E9480*)pLocal20, 2);
             PATH_CalculatePath(pLocal20, pArg2, 0, 1);
-            if (!sub_00000001409E88A0((Object_1409E88A0*)pLocal20))
+            if (!sub_00000001409E88A0((D2DynamicPathStrc*)pLocal20))
             {
                 pLocal1 = pLocal15;
                 nLocal2 = nLocal16;

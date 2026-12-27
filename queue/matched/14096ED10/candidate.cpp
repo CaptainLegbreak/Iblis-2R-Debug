@@ -8,10 +8,9 @@
 
 struct D2DataTablesStrc;
 struct Element_14067A820;
-struct Object_14096ED10;
 struct Object_14096ED10_1;
 struct Object_14096ED10_2;
-struct Object_14096ED10
+struct D2DataTablesStrc
 {
     char _unk0x00[0x1348];
     unsigned char n1348;                // 0x1348
@@ -39,7 +38,7 @@ void DebugTrace(char const*, ...);   // 0x0000000141962F20
 // 0x000000014096ED10
 int sub_000000014096ED10(unsigned char nArg1, int nArg2, int nArg3)
 {
-    Object_14096ED10* pLocal1 = (Object_14096ED10*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     if (nArg3 <= 0)
     {
         return 1;

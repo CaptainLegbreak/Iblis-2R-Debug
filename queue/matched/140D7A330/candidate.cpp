@@ -9,24 +9,22 @@
 struct D2GameStrc;
 struct D2PlayerDataStrc;
 struct Object_140C9BA40;
-struct Object_140D78CD0;
+struct D2PlayerPetListStrc;
 struct Object_140D79DD0;
 struct Object_140D79F70_1;
 struct Object_140D7A1C0;
 struct UNIT;
-struct Object_140D7A330;
-struct Object_140D7A330_1;
 struct Object_140D7A330_2;
 struct Object_140D7A330_3;
-struct Object_140D7A330
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
-struct Object_140D7A330_1
+struct D2PlayerDataStrc
 {
     char _unk0x00[0x98];
-    void* p98;                          // 0x98
+    void* pPetList;                     // 0x98
 };
 struct Object_140D7A330_2
 {
@@ -54,7 +52,8 @@ int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void sub_0000000140C9BA40(Object_140C9BA40*, void(*)(void*,void*,void*), void*);   // 0x0000000140C9BA40
 void sub_0000000140D76B10(void*, void*, int, int);   // 0x0000000140D76B10
-void* sub_0000000140D78CD0(unsigned char, Object_140D78CD0*, int);   // 0x0000000140D78CD0
+void* sub_0000000140D78CD0(unsigned char, D2PlayerPetListStrc*, int);   // 0x0000000140D78CD0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140D794D0(D2GameStrc*, UNIT*, int);   // 0x0000000140D794D0
 bool sub_0000000140D79F70(void*, UNIT*, Object_140D79DD0*, UNIT*, int, Object_140D79F70_1*);   // 0x0000000140D79F70
 // iblis: differs the caller passes 4 bytes
@@ -62,31 +61,31 @@ void sub_0000000140D7A1C0(void*, UNIT*, Object_140D7A1C0*);   // 0x0000000140D7A
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x0000000140D7A330
-void sub_0000000140D7A330(Object_140D7A330* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, Object_140D7A330_3* pArg6)
+void sub_0000000140D7A330(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, Object_140D7A330_3* pArg6)
 {
     if (UnitGetType((UNIT*)pArg2))
     {
         return;
     }
-    if (nArg4 <= 0 || nArg4 >= DataTablesGetNumPetTypes(pArg1->n106))
+    if (nArg4 <= 0 || nArg4 >= DataTablesGetNumPetTypes(pArg1->gameVersion))
     {
         return;
     }
     sub_0000000140D794D0((D2GameStrc*)pArg1, (UNIT*)pArg2, nArg4);
     sub_0000000140D76B10(pArg1, pArg2, nArg4, nArg5);
-    Object_140D7A330_1* ptInfo = (Object_140D7A330_1*)UnitGetPlayerInfo((UNIT*)pArg2);
+    D2PlayerDataStrc* ptInfo = (D2PlayerDataStrc*)UnitGetPlayerInfo((UNIT*)pArg2);
 #line 920 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
     D2_ASSERT_TEXT(ptInfo, "ptInfo");
     if (!ptInfo)
     {
         return;
     }
-    void* pLocal2 = ptInfo->p98;
+    void* pLocal2 = ptInfo->pPetList;
     if (!pLocal2)
     {
         return;
     }
-    void* pLocal3 = sub_0000000140D78CD0(pArg1->n106, (Object_140D78CD0*)pLocal2, nArg4);
+    void* pLocal3 = sub_0000000140D78CD0(pArg1->gameVersion, (D2PlayerPetListStrc*)pLocal2, nArg4);
     if (!pLocal3)
     {
         return;

@@ -4,7 +4,6 @@ struct D2SkillsTxt;
 struct Object_1408A3100;
 struct UNIT;
 struct Object_1408A1F70;
-struct Object_1408A1F70_1;
 struct Object_1408A1F70
 {
     Object_1408A1F70() = default; Object_1408A1F70(int);
@@ -13,7 +12,7 @@ struct Object_1408A1F70
     int n08;                            // 0x08
     int _unk0x0C;
 };
-struct Object_1408A1F70_1
+struct D2SkillsTxt
 {
     char _unk0x00[0x112];
     char n112;                          // 0x112
@@ -33,7 +32,7 @@ int sub_0000000140AE7590(unsigned char, void*, unsigned int, int, int);   // 0x0
 int sub_00000001408A1F70(void* pArg1, int nArg2, int nArg3)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_1408A1F70_1* pLocal2 = (Object_1408A1F70_1*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
+    D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
     if (!pLocal2)
     {
         return 0;

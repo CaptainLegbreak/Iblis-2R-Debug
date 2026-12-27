@@ -7,9 +7,8 @@ struct Object_1405FBD60;
 struct Object_1405FBD60_1;
 struct Object_1405FBE70;
 struct Object_1405FCA60;
-struct Object_1409F4150;
-struct ROOM;
 struct UNIT;
+struct ROOM;
 struct Object_1405F9F40;
 struct Object_1405F9F40_1;
 struct Object_1405F9F40_2;
@@ -81,7 +80,8 @@ int sub_00000001409A27E0(UNIT*, int, int);   // 0x00000001409A27E0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
-UNIT* sub_00000001409F4150(Object_1409F4150*);   // 0x00000001409F4150
+UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_0000000140A000F0(UNIT*);   // 0x0000000140A000F0
 int ITEMSGetType(void*);   // 0x0000000140A42620
@@ -123,7 +123,7 @@ void sub_00000001405F9F40(void* pArg1)
                             }
                         }
                     }
-                    pLocal4 = sub_00000001409F4150((Object_1409F4150*)pLocal4);
+                    pLocal4 = sub_00000001409F4150((UNIT*)pLocal4);
                 }
             }
         }

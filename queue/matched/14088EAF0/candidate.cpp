@@ -9,7 +9,6 @@ struct Object_14055F7C0;
 struct Object_140735120;
 struct Object_14088DC80_2;
 struct Object_14088DC80_3;
-struct Object_1408B18E0;
 struct Object_1408F2D70;
 struct Object_1415F27A0_2;
 struct Object_1415F28C0_1;
@@ -117,21 +116,23 @@ void* sub_000000014033D8E0(void*, void*);   // 0x000000014033D8E0
 void* sub_000000014033DA40(void*, void*, ...);   // 0x000000014033DA40
 void* c_str(void*);   // 0x000000014033DC20
 void* sub_000000014033E540(Object_14033E540*, void*, void*);   // 0x000000014033E540
-void* sub_000000014033EFC0(void*);   // 0x000000014033EFC0
+void* size(void*);   // 0x000000014033EFC0
 bool sub_000000014034CF20(void*, void*);   // 0x000000014034CF20
 float sub_0000000140356AD0(void*);   // 0x0000000140356AD0
-void* sub_0000000140363840(void*);   // 0x0000000140363840
+void* length(void*);   // 0x0000000140363840
 bool sub_000000014038FF10(Object_14038FF10*);   // 0x000000014038FF10
 void* substr(void*, void*, void*, void*);   // 0x000000014039A230
+// iblis: differs the types here are placeholders, and the code is the same
 void* String_000000014005D040(void*, void*);   // 0x00000001403B6390
 bool sub_000000014040C970(void*, void*);   // 0x000000014040C970
-void* sub_00000001404109E0(void*, void*, ...);   // 0x00000001404109E0
+void* Format(void*, void*, ...);   // 0x00000001404109E0
 void sub_00000001404CE460(void*, void*);   // 0x00000001404CE460
 void* sub_000000014055F7C0(Object_14055F7C0*);   // 0x000000014055F7C0
 void* sub_0000000140735120(Object_140735120*);   // 0x0000000140735120
 void* sub_000000014088DC80(Object_14088DC80_2*, Object_14088DC80_3*);   // 0x000000014088DC80
 void* sub_0000000140892410(void*);   // 0x0000000140892410
-int sub_00000001408B18E0(UNIT*, Object_1408B18E0*, int);   // 0x00000001408B18E0
+int sub_00000001408B18E0(UNIT*, D2ItemsTxt*, int);   // 0x00000001408B18E0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001408F2D70(Object_1408F2D70*, void*, void*);   // 0x00000001408F2D70
 D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
@@ -171,7 +172,7 @@ unsigned char sub_000000014088EAF0(void* pArg1)
             unsigned char nLocal10;
             String_143E5C680(&tLocal9, &tLocal8, (unsigned long long)Allocator_143E5C680(&nLocal10));
             Object_14088EAF0_4* pLocal11 = (Object_14088EAF0_4*)sub_000000014033E540((Object_14033E540*)(&tLocal9), (void*)"\n", 0);
-            if (pLocal11 != (void*)-1 && pLocal11 != (void*)((char*)sub_000000014033EFC0(&tLocal9) - 1))
+            if (pLocal11 != (void*)-1 && pLocal11 != (void*)((char*)size(&tLocal9) - 1))
             {
                 Object_14088EAF0_3 tLocal12;
                 String_000000014005D040(&tLocal9, substr(&tLocal9, &tLocal12, &pLocal11->n01, (void*)0xFFFFFFFFFFFFFFFFULL));
@@ -182,7 +183,7 @@ unsigned char sub_000000014088EAF0(void* pArg1)
             void* pLocal15 = StrGetStringByKey(Object_140384160((void*)"colorcode"));
             Object_14088EAF0_5 tLocal16;
             String_143E5C680(&tLocal16, pLocal15, (unsigned long long)pLocal13);
-            unsigned long long nLocal17 = (unsigned long long)(&((Object_14088EAF0_6*)sub_000000014033EFC0(&tLocal16))->n01);
+            unsigned long long nLocal17 = (unsigned long long)(&((Object_14088EAF0_6*)size(&tLocal16))->n01);
             sub_000000014033D8E0(&tLocal16, (void*)"%c");
             Object_14088EAF0_7 tLocal18;
             InlineString16(&tLocal18);
@@ -203,13 +204,13 @@ unsigned char sub_000000014088EAF0(void* pArg1)
             {
                 int nLocal25 = sub_0000000140A3F7E0((UNIT*)pLocal5);
                 void* pLocal26 = DataTables_GetItemsTxt(nLocal6, UnitGetClassEx((UNIT*)pLocal5, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemWidget.cpp", 608));
-                int nLocal27 = sub_00000001408B18E0((UNIT*)pLocal5, (Object_1408B18E0*)pLocal26, nLocal25) + 48;
+                int nLocal27 = sub_00000001408B18E0((UNIT*)pLocal5, (D2ItemsTxt*)pLocal26, nLocal25) + 48;
                 void* pLocal28 = c_str(&tLocal16);
-                sub_00000001404109E0(&tLocal18, pLocal28, nLocal27);
+                Format(&tLocal18, pLocal28, nLocal27);
             }
             Object_14088EAF0_11 tLocal29;
             InlineString16(&tLocal29);
-            sub_00000001404109E0(&tLocal29, c_str(&tLocal16), 48);
+            Format(&tLocal29, c_str(&tLocal16), 48);
             Object_14088EAF0_12 tLocal30;
             InlineString16(&tLocal30);
             void* pLocal31 = c_str(&tLocal29);
@@ -221,7 +222,7 @@ unsigned char sub_000000014088EAF0(void* pArg1)
                 Object_14088EAF0_13 tLocal34;
                 sub_00000001415F28C0(&tLocal34, (Object_1415F28C0_1*)(&tLocal7));
                 void* pLocal35 = c_str(&tLocal34);
-                void* pLocal36 = &((Object_14088EAF0_14*)sub_0000000140363840(&tLocal9))->n02;
+                void* pLocal36 = &((Object_14088EAF0_14*)length(&tLocal9))->n02;
                 void* pLocal37 = g_0000000145C83470;
                 sub_000000014033DA40(&tLocal30, (void*)"%s%d.%d.%s", pLocal37, 0, pLocal36, pLocal35);
                 Object_14088EAF0_15 tLocal38;

@@ -4,11 +4,9 @@ struct D2ClientGlobalsStrc;
 struct Object_1406516E0;
 struct Object_1406516E0_1;
 struct Object_1409F4B40;
-struct Object_1409F6C50;
-struct Object_140A6B210;
-struct Object_140A6D250;
-struct Object_140A6D450;
 struct UNIT;
+struct Object_140A6B210;
+struct D2InventoryStrc;
 struct Object_14064E210;
 struct Object_14064E210_1;
 struct Object_14064E210_2;
@@ -56,8 +54,10 @@ void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 int ITEMS_CheckIfFlagIsSet(int, int);   // 0x0000000140A42830
 int sub_0000000140A4B390(unsigned char, void*, void*, int, void*);   // 0x0000000140A4B390
 int sub_0000000140A6B210(Object_140A6B210*, UNIT*, int);   // 0x0000000140A6B210
-void sub_0000000140A6D250(Object_140A6D250*, Object_1409F6C50*);   // 0x0000000140A6D250
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void sub_0000000140A6D250(D2InventoryStrc*, UNIT*);   // 0x0000000140A6D250
+// iblis: differs the types here are placeholders, and the code is the same
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
 // 0x000000014064E210
@@ -89,8 +89,8 @@ void ITEM_HandleItemToSocket(Object_14064E210* pArg1)
         {
             void* pLocal7 = UNITS_GetInventory((Object_1409F4B40*)sub_000000014039CEC0(sub_0000000140367E00()), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xB3A);
             pLocal7 || (_wassert(L"hCtrlInventory", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xB3B), 0);
-            sub_0000000140A6D250((Object_140A6D250*)pLocal7, 0);
-            sub_0000000140536270((UNIT*)INVENTORYGetHandItem((Object_140A6D450*)pLocal7));
+            sub_0000000140A6D250((D2InventoryStrc*)pLocal7, 0);
+            sub_0000000140536270((UNIT*)INVENTORYGetHandItem((D2InventoryStrc*)pLocal7));
         }
         sub_0000000140650F10((UNIT*)pLocal5, (UNIT*)pLocal4, 1, 0);
     }

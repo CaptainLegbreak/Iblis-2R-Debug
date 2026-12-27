@@ -12,7 +12,6 @@ struct Object_140A6CA10;
 struct UNIT;
 struct Object_1409DC410;
 struct Object_1409DC410_1;
-struct Object_1409DC410_2;
 struct Object_1409DC410_3;
 struct Object_1409DC410
 {
@@ -22,11 +21,11 @@ struct Object_1409DC410_1
 {
     int n00;                            // 0x00
 };
-struct Object_1409DC410_2
+struct D2ItemsTxt
 {
     char _unk0x00[0x10F];
-    unsigned char n10F;                 // 0x10F
-    unsigned char n110;                 // 0x110
+    unsigned char nMinDamage;           // 0x10F
+    unsigned char nMaxDamage;           // 0x110
 };
 struct Object_1409DC410_3
 {
@@ -34,6 +33,7 @@ struct Object_1409DC410_3
 };
 
 void* sub_000000014040F460(int, int, int, void*, int);   // 0x000000014040F460
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_0000000140912590(UNIT*, int, unsigned short);   // 0x0000000140912590
 void sub_0000000140912FC0(UNIT*, UNIT*, int);   // 0x0000000140912FC0
@@ -87,7 +87,7 @@ void SKILLS_CalculateKickDamage(void* hUnit, Object_1409DC410* pArg2, Object_140
     {
         sub_0000000140912FC0((UNIT*)hUnit, (UNIT*)pLocal4, 0);
     }
-    Object_1409DC410_2* pLocal6 = 0;
+    D2ItemsTxt* pLocal6 = 0;
     void* pLocal7 = sub_0000000140A6C8B0(pLocal2, 9);
     if (!pLocal7 || UnitGetType((UNIT*)pLocal7) != 4)
     {
@@ -95,13 +95,13 @@ void SKILLS_CalculateKickDamage(void* hUnit, Object_1409DC410* pArg2, Object_140
     }
     int nLocal8 = UnitGetClassEx((UNIT*)pLocal7, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0x1330);
     unsigned char nLocal9 = UnitGetGameVersion((UNIT const*)pLocal7);
-    pLocal6 = (Object_1409DC410_2*)DataTables_GetItemsTxt(nLocal9, nLocal8);
+    pLocal6 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal9, nLocal8);
     if (!pLocal6)
     {
         goto L_9DC821;
     }
-    int nLocal10 = pLocal6->n10F + nLocal1;
-    int nLocal11 = pLocal6->n110 + nLocal1;
+    int nLocal10 = pLocal6->nMinDamage + nLocal1;
+    int nLocal11 = pLocal6->nMaxDamage + nLocal1;
     int nLocal12 = 0;
     int nLocal13 = (short)sub_0000000140A470B0((UNIT*)pLocal7);
     if (nLocal13)

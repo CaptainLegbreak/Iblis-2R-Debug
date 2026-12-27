@@ -9,14 +9,13 @@ struct Object_1403A8960;
 struct Object_14048D020;
 struct Object_1406427E0;
 struct Object_14090BA80;
-struct Object_1409F4150;
+struct UNIT;
 struct Object_142A47E70;
 struct Object_143FC6C10;
 struct Object_143FC7270;
 struct Object_143FC8460;
 struct ROOM;
 struct TargetingController;
-struct UNIT;
 struct Object_143FC4110;
 struct Object_143FC4110_1;
 struct Object_143FC4110_2;
@@ -109,11 +108,13 @@ int sub_00000001409F3980(UNIT*, unsigned int);   // 0x00000001409F3980
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
-UNIT* sub_00000001409F4150(Object_1409F4150*);   // 0x00000001409F4150
+UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int ITEMSGetType(void*);   // 0x0000000140A42620
 void* sub_000000014107FCD0();   // 0x000000014107FCD0
 bool sub_000000014113BD50(void*, void*, void*, unsigned char);   // 0x000000014113BD50
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000142A47E70(Object_142A47E70*);   // 0x0000000142A47E70
 void sub_0000000143FC6260(void*, unsigned char);   // 0x0000000143FC6260
 void sub_0000000143FC6590(void*, unsigned char);   // 0x0000000143FC6590
@@ -225,7 +226,7 @@ void sub_0000000143FC4110(Object_143FC4110* pArg1)
     for (; nLocal35 < (unsigned int)nLocal6; ++nLocal35)
     {
         void* pLocal36 = sub_000000014090E170((void*)((long long*)pLocal5)[nLocal35]);
-        for (; pLocal36; pLocal36 = sub_00000001409F4150((Object_1409F4150*)pLocal36))
+        for (; pLocal36; pLocal36 = sub_00000001409F4150((UNIT*)pLocal36))
         {
             if (!sub_00000001409F3980((UNIT*)pLocal36, 128))
             {

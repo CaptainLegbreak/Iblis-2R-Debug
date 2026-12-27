@@ -1,7 +1,7 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
 
-struct Object_1409F84E0;
+struct UNIT;
 struct Object_1409F84E0_1;
 struct Object_1409F84E0_1
 {
@@ -13,21 +13,22 @@ struct Object_1409F84E0_1
     char _unk0x18[0x8];
     unsigned char n20;                      // 0x20
 };
-struct Object_1409F84E0
+struct UNIT
 {
     char _unk0x00[0x38];
-    Object_1409F84E0_1* p38;                // 0x38
+    Object_1409F84E0_1* pDynamicPath;   // 0x38
 };
 
 void sub_00000001409D1500(void*, void*);   // 0x00000001409D1500
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001409F84E0
-void sub_00000001409F84E0(Object_1409F84E0* pArg1, void* pArg2, int nArg3, int nArg4)
+void sub_00000001409F84E0(UNIT* pArg1, void* pArg2, int nArg3, int nArg4)
 {
-    Object_1409F84E0* ptUnit = pArg1;
+    UNIT* ptUnit = pArg1;
 #line 2121 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(ptUnit);
-    Object_1409F84E0_1* pLocal1 = ptUnit->p38;
+    Object_1409F84E0_1* pLocal1 = ptUnit->pDynamicPath;
     pLocal1->n20 = 0;
     pLocal1->n10 = nArg3;
     pLocal1->n14 = nArg4;

@@ -1,5 +1,5 @@
 // A monster's strike with the skill's own result flags and hit class; a player runs the ordinary attack.
-struct Object_140C1E5D0;
+struct D2DamageStrc;
 struct UNIT;
 struct D2GameStrc
 {
@@ -68,13 +68,17 @@ struct D2DamageStrc
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-UNIT* Validate(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_0000000140E3E880(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel);   // 0x0000000140E3E880
 short sub_0000000140C1EC00(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, int nToHit, bool bArg5, int nArg6);   // 0x0000000140C1EC00
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D68B0(UNIT*, int, int);   // 0x00000001409D68B0
-void sub_0000000140E77240(void*, int);   // 0x0000000140E77240
-void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, Object_140C1E5D0*, unsigned char);   // 0x0000000140C1E5D0
+void MONSTERMODE_UpdateModeAttackStats(void*, int);   // 0x0000000140E77240
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, D2DamageStrc*, unsigned char);   // 0x0000000140C1E5D0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E5C290
 int sub_0000000140E5C290(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel)
@@ -82,7 +86,7 @@ int sub_0000000140E5C290(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     const D2SkillsTxt* ptSkillsTxt = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
     if (!ptSkillsTxt)
         return 0;
-    UNIT* hTarget = Validate(ptGame, hUnit);
+    UNIT* hTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
     if (!hTarget)
         return 0;
     if (UnitGetType(hUnit) == 0)
@@ -99,9 +103,9 @@ int sub_0000000140E5C290(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
             tDamage.tHead.n00 |= ptSkillsTxt->dwHitFlags;
             if (ptSkillsTxt->dwHitClass)
                 tDamage.tTail.nHitClass = ptSkillsTxt->dwHitClass;
-            sub_0000000140E77240(hUnit, 8);
+            MONSTERMODE_UpdateModeAttackStats(hUnit, 8);
         }
-        sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (Object_140C1E5D0*)&tDamage, 128);
+        sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (D2DamageStrc*)&tDamage, 128);
     }
     return 1;
 }

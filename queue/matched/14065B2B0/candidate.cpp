@@ -1,14 +1,14 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct UNIT;
-struct Object_14065B2B0;
-struct Object_14065B2B0
+struct UNIT
 {
     char _unk0x00[0x5C];
-    int n5C;                            // 0x5C
+    int dwSeqFrame;                     // 0x5C
 };
 
 void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 int UNITS_GetEventFrameInfo(void*, int);   // 0x00000001409FB770
 
@@ -16,10 +16,10 @@ int UNITS_GetEventFrameInfo(void*, int);   // 0x00000001409FB770
 int sub_000000014065B2B0(void* pArg1)
 {
     int nLocal1 = 1;
-    Object_14065B2B0* pLocal2 = (Object_14065B2B0*)sub_000000014039A770((UNIT*)pArg1);
+    UNIT* pLocal2 = (UNIT*)sub_000000014039A770((UNIT*)pArg1);
     if (pLocal2 && UnitGetMode((UNIT const*)pLocal2) == 4)
     {
-        int nLocal3 = pLocal2->n5C >> 8;
+        int nLocal3 = pLocal2->dwSeqFrame >> 8;
         int nLocal4 = 0;
         for (; nLocal4 <= nLocal3; ++nLocal4)
         {

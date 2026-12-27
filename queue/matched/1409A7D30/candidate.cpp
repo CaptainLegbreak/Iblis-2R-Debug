@@ -1,7 +1,7 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
 
-struct Object_1409A7D30;
+struct D2DrlgLevelStrc;
 struct Object_1409A7D30_1;
 struct Object_140B3E1D0;
 struct Object_140B3ED50;
@@ -10,10 +10,10 @@ struct Object_1409A7D30_1
     char _unk0x00[0x10];
     Object_1409A7D30_1* p10;                // 0x10
 };
-struct Object_1409A7D30
+struct D2DrlgLevelStrc
 {
     char _unk0x00[0x50];
-    Object_1409A7D30* p50;                  // 0x50
+    D2DrlgLevelStrc* p50;               // 0x50
     char _unk0x58[0x50];
     int nA8;                                // 0xA8
 };
@@ -23,7 +23,7 @@ struct Object_140B3ED50
     char _unk0x04[0x4];
     int n08;                                // 0x08
     char _unk0x0C[0x4];
-    Object_1409A7D30* p10;                  // 0x10
+    D2DrlgLevelStrc* p10;               // 0x10
     char _unk0x18[0x1C];
     unsigned char n34;                      // 0x34
     char _unk0x35[0x18B];
@@ -43,6 +43,7 @@ struct Object_140B3ED50
 void sub_00000001409A9B10(void*, void*);   // 0x00000001409A9B10
 void sub_00000001409A9BA0(void*, void*);   // 0x00000001409A9BA0
 void* sub_00000001409A9CD0(void*, void*);   // 0x00000001409A9CD0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409AC230(void*, void*);   // 0x00000001409AC230
 void* sub_00000001409AC360(void*);   // 0x00000001409AC360
 void sub_0000000140A2ACE0(void*);   // 0x0000000140A2ACE0
@@ -51,6 +52,7 @@ void* sub_0000000140A2E750();   // 0x0000000140A2E750
 void sub_0000000140B3E1D0(Object_140B3E1D0*);   // 0x0000000140B3E1D0
 void sub_0000000140B3ED50(Object_140B3ED50*, int);   // 0x0000000140B3ED50
 void sub_0000000140B5A980(void*, int);   // 0x0000000140B5A980
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140B62260(void*, int);   // 0x0000000140B62260
 // iblis: differs this caller does not show the class behind the pointer
 void* sub_0000000141A00380();   // 0x0000000141A00380
@@ -84,8 +86,8 @@ void sub_00000001409A7D30(unsigned char nArg1, Object_140B3ED50* pArg2, int nArg
     }
     if (pArg2->p10)
     {
-        Object_1409A7D30* pLocal7 = pArg2->p10;
-        Object_1409A7D30* pLocal8 = pArg2->p10;
+        D2DrlgLevelStrc* pLocal7 = pArg2->p10;
+        D2DrlgLevelStrc* pLocal8 = pArg2->p10;
         int nLocal9 = 0;
         while (pLocal7)
         {

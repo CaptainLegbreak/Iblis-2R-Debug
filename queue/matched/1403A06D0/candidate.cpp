@@ -2,17 +2,13 @@
 
 struct D2DynamicPathStrc;
 struct D2SkillStrc;
-struct Object_1409E9E80;
 struct Object_1409E9F30;
 struct Object_1409EB670;
 struct Object_1409EB670_1;
-struct Object_140A65620;
 struct ROOM;
 struct Room;
 struct UNIT;
 struct Object_1403A06D0;
-struct Object_1403A06D0_1;
-struct Object_1403A06D0_2;
 struct Object_1403A06D0_3;
 struct Object_1403A06D0_4;
 struct Object_1403A06D0_5;
@@ -22,57 +18,16 @@ struct Object_1403A06D0
     long long _unk0x00[258];
 };
 #pragma pack(push, 1)
-struct Object_1403A06D0_1
-{
-    unsigned int n00;                   // 0x00
-    unsigned int n04;                   // 0x04
-    void* p08;                          // 0x08
-    int n10;                            // 0x10
-    int n14;                            // 0x14
-    int n18;                            // 0x18
-    char _unk0x1C[0x14];
-    int n30;                            // 0x30
-    int n34;                            // 0x34
-    char _unk0x38[0x14];
-    int n4C;                            // 0x4C
-    int n50;                            // 0x50
-    int n54;                            // 0x54
-    int n58;                            // 0x58
-    char _unk0x5C[0x1C];
-    int n78;                            // 0x78
-    int n7C;                            // 0x7C
-    char _unk0x80[0xC];
-    unsigned char n8C;                  // 0x8C
-    unsigned char n8D;                  // 0x8D
-    void* p8E;                          // 0x8E
-    char _unk0x96[0xA];
-    int nA0;                            // 0xA0
-    int nA4;                            // 0xA4
-    int nA8;                            // 0xA8
-    int nAC;                            // 0xAC
-    int nB0;                            // 0xB0
-    char _unk0xB4[0x9];
-    unsigned char nBD;                  // 0xBD
-    unsigned char nBE;                  // 0xBE
-    unsigned char nBF;                  // 0xBF
-    unsigned char nC0;                  // 0xC0
-    char _unk0xC1[0x3];
-    int nC4;                            // 0xC4
-    unsigned char nC8;                  // 0xC8
-    char _unk0xC9[0x137];
-    int n200;                           // 0x200
-    unsigned char n204;                 // 0x204
-};
 #pragma pack(pop)
 #pragma pack(push, 1)
-struct Object_1403A06D0_2
+struct D2DynamicPathStrc
 {
-    unsigned int n00;                   // 0x00
-    unsigned int n04;                   // 0x04
-    void* p08;                          // 0x08
+    unsigned int dwPrecisionX;          // 0x00
+    unsigned int dwPrecisionY;          // 0x04
+    void* t08;                          // 0x08
     int n10;                            // 0x10
     int n14;                            // 0x14
-    int n18;                            // 0x18
+    int t18;                            // 0x18
     char _unk0x1C[0x14];
     int n30;                            // 0x30
     int n34;                            // 0x34
@@ -133,11 +88,13 @@ void* sub_00000001403A91E0(void*);   // 0x00000001403A91E0
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 void sub_00000001409D5F20(D2SkillStrc*, int);   // 0x00000001409D5F20
 int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
-void sub_00000001409E9E80(Object_1409E9E80*, int);   // 0x00000001409E9E80
+void sub_00000001409E9E80(D2DynamicPathStrc*, int);   // 0x00000001409E9E80
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E9F30(Object_1409E9F30*);   // 0x00000001409E9F30
 void sub_00000001409EA000(UNIT*, int);   // 0x00000001409EA000
 bool sub_00000001409EB670(Object_1409EB670*, Object_1409EB670_1*);   // 0x00000001409EB670
 void sub_00000001409EBE70(void*, void*, void*);   // 0x00000001409EBE70
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
@@ -146,11 +103,12 @@ D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 int sub_00000001409F68C0(UNIT*);   // 0x00000001409F68C0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* sub_0000000140A2E750();   // 0x0000000140A2E750
-int sub_0000000140A65620(Object_140A65620*, void*, void*, unsigned int, int);   // 0x0000000140A65620
+int sub_0000000140A65620(D2DynamicPathStrc*, void*, void*, unsigned int, int);   // 0x0000000140A65620
 // iblis: differs the caller passes 4 bytes
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 void* DEBUG_GetUnitFromTypeAndGUID(int, int);   // 0x0000000140BC4CB0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
@@ -165,8 +123,8 @@ void CUNIT_SyncFromServerUnit(void* pArg1)
     {
         return;
     }
-    Object_1403A06D0_1* pLocal4 = (Object_1403A06D0_1*)sub_00000001409F41F0((UNIT*)pLocal3);
-    Object_1403A06D0_2* pLocal5 = (Object_1403A06D0_2*)sub_00000001409F41F0((UNIT*)pArg1);
+    D2DynamicPathStrc* pLocal4 = (D2DynamicPathStrc*)sub_00000001409F41F0((UNIT*)pLocal3);
+    D2DynamicPathStrc* pLocal5 = (D2DynamicPathStrc*)sub_00000001409F41F0((UNIT*)pArg1);
     void* pLocal6 = UnitGetRoom((UNIT*)pArg1);
     if (!pLocal6)
     {
@@ -179,24 +137,24 @@ void CUNIT_SyncFromServerUnit(void* pArg1)
         sub_00000001409EBE70(pLocal5, pLocal4, &tLocal7);
         LogWrite("UnitSync", 1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0xEED, "%s", sub_00000001403A71A0(&tLocal7));
     }
-    int nLocal8 = (unsigned short)(pLocal4->n00 >> 16);
-    int nLocal9 = (unsigned short)(pLocal4->n04 >> 16);
-    if (nLocal8 != (unsigned short)(pLocal5->n00 >> 16) || nLocal9 != (unsigned short)(pLocal5->n04 >> 16))
+    int nLocal8 = (unsigned short)(pLocal4->dwPrecisionX >> 16);
+    int nLocal9 = (unsigned short)(pLocal4->dwPrecisionY >> 16);
+    if (nLocal8 != (unsigned short)(pLocal5->dwPrecisionX >> 16) || nLocal9 != (unsigned short)(pLocal5->dwPrecisionY >> 16))
     {
         if (!COLLISION_GetRoomBySubTileCoordinates((ROOM*)pLocal6, nLocal8, nLocal9))
         {
             return;
         }
-        sub_0000000140A65620((Object_140A65620*)pLocal5, pArg1, pLocal6, nLocal8, nLocal9);
+        sub_0000000140A65620((D2DynamicPathStrc*)pLocal5, pArg1, pLocal6, nLocal8, nLocal9);
     }
     *(Object_1403A06D0_3*)&*(long long*)((char*)pLocal5 + 0) = *(Object_1403A06D0_3*)&*(long long*)((char*)pLocal4 + 0);
-    *(Object_1403A06D0_3*)&pLocal5->p08 = *(Object_1403A06D0_3*)&pLocal4->p08;
+    *(Object_1403A06D0_3*)&pLocal5->t08 = *(Object_1403A06D0_3*)&pLocal4->t08;
     pLocal5->n30 = pLocal4->n30;
     pLocal5->n34 = pLocal4->n34;
     pLocal5->n4C = pLocal4->n4C;
     *(Object_1403A06D0_4*)&pLocal5->n10 = *(Object_1403A06D0_4*)&pLocal4->n10;
     *(Object_1403A06D0_4*)&pLocal5->n14 = *(Object_1403A06D0_4*)&pLocal4->n14;
-    *(Object_1403A06D0_4*)&pLocal5->n18 = *(Object_1403A06D0_4*)&pLocal4->n18;
+    *(Object_1403A06D0_4*)&pLocal5->t18 = *(Object_1403A06D0_4*)&pLocal4->t18;
     pLocal5->n78 = pLocal4->n78;
     pLocal5->n7C = pLocal4->n7C;
     pLocal5->n8C = pLocal4->n8C;
@@ -240,7 +198,7 @@ void CUNIT_SyncFromServerUnit(void* pArg1)
     }
     pLocal5->n54 = pLocal4->n54;
     pLocal5->n58 = pLocal4->n58;
-    sub_00000001409E9E80((Object_1409E9E80*)pLocal5, sub_00000001409E9F30((Object_1409E9F30*)pLocal4));
+    sub_00000001409E9E80((D2DynamicPathStrc*)pLocal5, sub_00000001409E9F30((Object_1409E9F30*)pLocal4));
     if (UnitGetMode((UNIT const*)pArg1) != UnitGetMode((UNIT const*)pLocal3))
     {
         switch (UnitGetType((UNIT*)pArg1))

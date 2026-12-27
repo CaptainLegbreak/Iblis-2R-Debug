@@ -1,7 +1,7 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct D2PlayerDataStrc;
-struct Object_140BE5C40;
+struct D2GameStrc;
 struct Object_140CCECB0;
 struct Object_140CCECB0_1;
 struct UNIT;
@@ -22,13 +22,15 @@ struct Object_140CCECB0
 D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 void sub_0000000140AE71A0(short, void*, void*, void*);   // 0x0000000140AE71A0
 // iblis: differs this caller does not show the class behind the pointer
-int sub_0000000140BE5C40(Object_140BE5C40*, UNIT*, int, void*, float, unsigned short, unsigned short);   // 0x0000000140BE5C40
+int sub_0000000140BE5C40(D2GameStrc*, UNIT*, int, void*, float, unsigned short, unsigned short);   // 0x0000000140BE5C40
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140CCC230(void*);   // 0x0000000140CCC230
 int sub_0000000140CCE0E0(int, int);   // 0x0000000140CCE0E0
 int sub_0000000140CCE8A0(void*, void*, int, int);   // 0x0000000140CCE8A0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140CCECB0
-int sub_0000000140CCECB0(Object_140BE5C40* pArg1, UNIT* pArg2, Object_140CCECB0* pArg3, int nArg4)
+int sub_0000000140CCECB0(D2GameStrc* pArg1, UNIT* pArg2, Object_140CCECB0* pArg3, int nArg4)
 {
     int nLocal1 = sub_0000000140CCE0E0(nArg4, 7);
     if (nLocal1 != 0)

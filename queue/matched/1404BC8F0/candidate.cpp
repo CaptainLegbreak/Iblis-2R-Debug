@@ -12,7 +12,7 @@ struct Object_1404CA7C0;
 struct Object_1404CA7F0;
 struct Object_1404CA820;
 struct Object_1409F4B40;
-struct Object_140A6D450;
+struct D2InventoryStrc;
 struct UNIT;
 struct Unk_14010F420_UI;
 struct Object_1404BC8F0;
@@ -50,7 +50,7 @@ int sub_00000001404C5AB0(void*, void*);   // 0x00000001404C5AB0
 void* sub_00000001404C5F30(void*, void*, void*);   // 0x00000001404C5F30
 void sub_00000001404CA6D0(Object_1404CA6D0*);   // 0x00000001404CA6D0
 void sub_00000001404CA720(Object_1404CA720*);   // 0x00000001404CA720
-void sub_00000001404CA770(void*);   // 0x00000001404CA770
+void Finish(void*);   // 0x00000001404CA770
 float sub_00000001404CA7C0(Object_1404CA7C0*);   // 0x00000001404CA7C0
 float sub_00000001404CA7F0(Object_1404CA7F0*);   // 0x00000001404CA7F0
 float sub_00000001404CA820(Object_1404CA820*);   // 0x00000001404CA820
@@ -61,9 +61,11 @@ void sub_0000000140699B10();   // 0x0000000140699B10
 void* sub_000000014069F230(void*, void*, int);   // 0x000000014069F230
 void* sub_000000014069F3A0(void*);   // 0x000000014069F3A0
 void sub_000000014069F460(void*, void*, int, int, void*, int);   // 0x000000014069F460
+// iblis: differs the types here are placeholders, and the code is the same
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 int sub_0000000140A3F7E0(UNIT*);   // 0x0000000140A3F7E0
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140F44550(unsigned short);   // 0x0000000140F44550
 namespace UISystem { 
 Unk_14010F420_UI* GetPropertyStore();   // 0x000000014158F860
@@ -132,7 +134,7 @@ void sub_00000001404BC8F0()
         sub_00000001404C2250();
         return;
     }
-    sub_00000001404CA770(sub_00000001404BFBC0());
+    Finish(sub_00000001404BFBC0());
     sub_00000001404CA6D0((Object_1404CA6D0*)sub_00000001404BFBF0());
     sub_00000001404CA720((Object_1404CA720*)sub_00000001404C21C0());
     if (g_0000000149D5F908)
@@ -191,7 +193,7 @@ void sub_00000001404BC8F0()
         !g_0000000149D5F900 || (_wassert(L"UIState.dialogResults == nullptr", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\npcmenu.cpp", 0xFD3), 0);
         if (g_0000000149D5F8C8 == 2)
         {
-            void* pLocal7 = INVENTORYGetHandItem((Object_140A6D450*)pLocal1);
+            void* pLocal7 = INVENTORYGetHandItem((D2InventoryStrc*)pLocal1);
             void* pLocal8 = sub_0000000140536350();
             if (g_0000000149D5F8D0 == 1 && pLocal7 && !pLocal8)
             {

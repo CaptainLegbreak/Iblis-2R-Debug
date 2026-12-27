@@ -3,18 +3,18 @@
 struct D2SkillListStrc;
 struct Object_140F03D20;
 struct Object_140F03D20_1;
-struct Object_140F03D20_2;
-struct Object_140F03D20_3;
+struct D2MonStatsTxt;
+struct D2SkillStrc;
 struct Object_140F0CF80;
 struct UNIT;
-struct Object_140F03D20_3
+struct D2SkillStrc
 {
     char _unk0x00[0x4C];
-    int n4C;                                // 0x4C
+    int nOwnerGUID;                     // 0x4C
     char _unk0x50[0x4];
     int n54;                                // 0x54
 };
-struct Object_140F03D20_2
+struct D2MonStatsTxt
 {
     char _unk0x00[0x1C4];
     short an1C4[1];                         // 0x1C4
@@ -49,7 +49,9 @@ struct Object_140F0CF80
 void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 int DataTablesGetNumSkills(unsigned char);   // 0x00000001404D4850
 void* sub_00000001409D4850(void*);   // 0x00000001409D4850
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409D48C0(void*);   // 0x00000001409D48C0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409D4A50(void*, int, int);   // 0x00000001409D4A50
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
@@ -95,7 +97,7 @@ void sub_0000000140F03D20(UNIT* pArg1, Object_140F03D20* pArg2, void* pArg3)
         {
             int nLocal7 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiPet.cpp", 0x7CF);
             unsigned char nLocal8 = nLocal2;
-            Object_140F03D20_2* pLocal9 = (Object_140F03D20_2*)sub_00000001403A85A0(nLocal8, nLocal7);
+            D2MonStatsTxt* pLocal9 = (D2MonStatsTxt*)sub_00000001403A85A0(nLocal8, nLocal7);
             if (pLocal9->an1C4[nLocal6] > -1 && pLocal9->an1C4[nLocal6] < DataTablesGetNumSkills(nLocal2))
             {
                 void* pLocal10 = sub_00000001409D4A50(pArg1, pLocal9->an1C4[nLocal6], -1);
@@ -109,12 +111,12 @@ void sub_0000000140F03D20(UNIT* pArg1, Object_140F03D20* pArg2, void* pArg3)
         pLocal5 = UNITS_GetSkillList(pArg1);
         if (pLocal5)
         {
-            Object_140F03D20_3* pLocal11 = (Object_140F03D20_3*)sub_00000001409D48C0(pLocal5);
+            D2SkillStrc* pLocal11 = (D2SkillStrc*)sub_00000001409D48C0(pLocal5);
             while (pLocal11)
             {
-                if (pLocal11->n54 == 0 && (pArg2->n18 == 2 || pLocal11->n4C == -1))
+                if (pLocal11->n54 == 0 && (pArg2->n18 == 2 || pLocal11->nOwnerGUID == -1))
                     sub_0000000140F0CF80(pLocal4, pLocal11);
-                pLocal11 = (Object_140F03D20_3*)sub_00000001409D4850(pLocal11);
+                pLocal11 = (D2SkillStrc*)sub_00000001409D4850(pLocal11);
             }
         }
     }

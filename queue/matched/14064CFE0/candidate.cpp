@@ -4,9 +4,8 @@ struct D2ClientGlobalsStrc;
 struct Object_140651570;
 struct Object_140651570_1;
 struct Object_1409F4B40;
-struct Object_1409F6C50;
-struct Object_140A74310;
 struct UNIT;
+struct Object_140A74310;
 struct Object_14064CFE0;
 struct Object_14064CFE0_1;
 struct Object_14064CFE0_2;
@@ -54,7 +53,8 @@ void sub_0000000140650850(UNIT*);   // 0x0000000140650850
 void sub_0000000140651380(void*, unsigned short, unsigned short, int, int, unsigned char);   // 0x0000000140651380
 void* sub_0000000140651570(unsigned char, Object_140651570*, Object_140651570_1*, unsigned short, unsigned short, int);   // 0x0000000140651570
 // iblis: differs the caller passes 6 arguments
-void sub_0000000140652930(unsigned short, unsigned short, unsigned char, UNIT*, Object_1409F6C50*);   // 0x0000000140652930
+void sub_0000000140652930(unsigned short, unsigned short, unsigned char, UNIT*, UNIT*);   // 0x0000000140652930
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140924740(unsigned char, UNIT*, unsigned char*, int);   // 0x0000000140924740
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
@@ -178,7 +178,7 @@ void ITEM_HandleShopItem(Object_14064CFE0* pArg1)
     {
         return;
     }
-    sub_0000000140652930(tLocal3.n04, tLocal3.n06, tLocal3.n10, (UNIT*)pLocal5, (Object_1409F6C50*)pLocal7);
+    sub_0000000140652930(tLocal3.n04, tLocal3.n06, tLocal3.n10, (UNIT*)pLocal5, (UNIT*)pLocal7);
     sub_00000001404BA340();
     sub_0000000140650850((UNIT*)pLocal7);
 }

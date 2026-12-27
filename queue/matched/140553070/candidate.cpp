@@ -16,7 +16,7 @@ struct VerifySite { const char* szFile; int nLine; const char* szMessage; const 
 struct D2AssertSite;
 struct Object_1409F4B40;
 struct Object_140A6A060;
-struct Object_140A6D250;
+struct D2InventoryStrc;
 struct UNIT;
 struct Object_140553070;
 struct Object_140553070_1;
@@ -34,7 +34,7 @@ UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 void sub_00000001405536D0(void*, void*);   // 0x00000001405536D0
 bool sub_0000000140558560(D2AssertSite*, const char*);   // 0x0000000140558560
 // iblis: differs the variables are handed on by their address
-bool ClientTradeInsertItem(UNIT*, Object_140A6D250*, UNIT*, Object_140553070);   // 0x00000001406A5900
+bool ClientTradeInsertItem(UNIT*, D2InventoryStrc*, UNIT*, Object_140553070);   // 0x00000001406A5900
 // iblis: differs a struct is passed by value
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 void* sub_0000000140A6A060(Object_140A6A060*, int);   // 0x0000000140A6A060
@@ -56,7 +56,7 @@ void sub_0000000140553070(void* pArg1, void* pArg2, int nArg3)
         if (BC_VERIFY_VALUE_WITH(pArg1, "sourceItem", "\"A source item must be given to swap a slot item\"", sub_0000000140558560, "A source item must be given to swap a slot item"))
         {
             Object_140553070_1 tLocal3;
-            ClientTradeInsertItem((UNIT*)pLocal1, (Object_140A6D250*)pLocal2, (UNIT*)pArg1, *(Object_140553070*)sub_0000000140A6A060((Object_140A6A060*)(&tLocal3), nArg3));
+            ClientTradeInsertItem((UNIT*)pLocal1, (D2InventoryStrc*)pLocal2, (UNIT*)pArg1, *(Object_140553070*)sub_0000000140A6A060((Object_140A6A060*)(&tLocal3), nArg3));
         }
         if (pArg2)
         {

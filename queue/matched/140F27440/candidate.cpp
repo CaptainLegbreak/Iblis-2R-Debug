@@ -4,7 +4,7 @@
 struct D2QuestDataStrc;
 struct Object_140F27440;
 struct Object_140F27440_1;
-struct Object_140F2AA70;
+struct D2QuestObjectArgStrc;
 struct Object_140F2AC50;
 struct Object_140F2AC50_1;
 struct Object_140F27440_1
@@ -33,6 +33,7 @@ struct Object_140F27440
 
 extern char g_00000001499EC690[];   // 0x00000001499EC690
 bool sub_0000000140F29540(void*, short, void*, void*);   // 0x0000000140F29540
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140F296F0(D2QuestDataStrc*);   // 0x0000000140F296F0
 void sub_0000000140F29A10(void*, void*);   // 0x0000000140F29A10
 // iblis: differs this caller does not show the class behind the pointer
@@ -40,8 +41,10 @@ void sub_0000000140F29C00(void*, void*);   // 0x0000000140F29C00
 // iblis: differs this caller does not show the class behind the pointer
 void sub_0000000140F2A8D0(void*, void*);   // 0x0000000140F2A8D0
 // iblis: differs this caller does not show the class behind the pointer
-void sub_0000000140F2AA70(D2QuestDataStrc*, Object_140F2AA70*);   // 0x0000000140F2AA70
-void sub_0000000140F2ABC0(void*, void*);   // 0x0000000140F2ABC0
+void sub_0000000140F2AA70(D2QuestDataStrc*, D2QuestObjectArgStrc*);   // 0x0000000140F2AA70
+// iblis: differs the types here are placeholders, and the code is the same
+void ACT4Q2_Callback14_PlayerJoinedGame(void*, void*);   // 0x0000000140F2ABC0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140F2AC50(Object_140F2AC50*, Object_140F2AC50_1*);   // 0x0000000140F2AC50
 void sub_0000000140F2B0B0(void*, void*);   // 0x0000000140F2B0B0
 // iblis: differs this caller does not show the class behind the pointer
@@ -56,7 +59,7 @@ void sub_0000000140F27440(Object_140F27440* pArg1)
     pArg1->ap270[2] = (void*)sub_0000000140F2AA70;
     pArg1->ap270[11] = (void*)sub_0000000140F29A10;
     pArg1->ap270[13] = (void*)sub_0000000140F2AC50;
-    pArg1->ap270[14] = (void*)sub_0000000140F2ABC0;
+    pArg1->ap270[14] = (void*)ACT4Q2_Callback14_PlayerJoinedGame;
     pArg1->p2E8 = g_00000001499EC690;
     pArg1->n12 = 1;
     pArg1->n14 = 0;

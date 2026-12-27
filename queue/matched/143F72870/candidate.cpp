@@ -15,8 +15,6 @@ struct UNIT;
 struct Object_143F72870;
 struct Object_143F72870_1;
 struct Object_143F72870_2;
-struct Object_143F72870_3;
-struct Object_143F72870_4;
 struct Object_143F72870_5;
 struct Object_143F72870_6;
 struct Object_143F72870_7;
@@ -43,12 +41,7 @@ struct Object_143F72870_2
     void* p00;                          // 0x00
     unsigned char n08;                  // 0x08
 };
-struct Object_143F72870_3
-{
-    char _unk0x00[0x80];
-    int n80;                            // 0x80
-};
-struct Object_143F72870_4
+struct D2ItemsTxt
 {
     char _unk0x00[0x80];
     int n80;                            // 0x80
@@ -134,7 +127,7 @@ void sub_0000000143F72870(Object_143F72870* pArg1)
             }
             unsigned char nLocal13 = UnitGetGameVersion((UNIT const*)pLocal11);
             int nLocal14 = nLocal12 - 1;
-            Object_143F72870_4* pLocal15 = (Object_143F72870_4*)DataTables_GetItemsTxt(nLocal13, UnitGetClassEx((UNIT*)pLocal11, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\QuantityWidget.cpp", 78));
+            D2ItemsTxt* pLocal15 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal13, UnitGetClassEx((UNIT*)pLocal11, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\QuantityWidget.cpp", 78));
             int nLocal16 = StatsGetCurrentStat((UNIT*)pLocal11, 70, 0);
             if (!sub_0000000140A48C70(pLocal11))
             {
@@ -144,7 +137,7 @@ void sub_0000000143F72870(Object_143F72870* pArg1)
                     void* pLocal18 = sub_0000000140A72430((UNIT*)pLocal17);
                     if (pLocal18 != pLocal11 && !sub_0000000140A43D20((UNIT*)pLocal18))
                     {
-                        Object_143F72870_3* pLocal19 = (Object_143F72870_3*)DataTables_GetItemsTxt(nLocal13, UnitGetClassEx((UNIT*)pLocal18, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\QuantityWidget.cpp", 90));
+                        D2ItemsTxt* pLocal19 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal13, UnitGetClassEx((UNIT*)pLocal18, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\QuantityWidget.cpp", 90));
                         if (pLocal19->n80 == pLocal15->n80)
                         {
                             nLocal16 += StatsGetCurrentStat((UNIT*)pLocal18, 70, 0);

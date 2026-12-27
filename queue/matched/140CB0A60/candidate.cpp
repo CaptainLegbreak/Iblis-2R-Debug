@@ -1,7 +1,7 @@
 // A corpse explodes: takes a part of a full life of its kind as damage to what is around it, half of it fire.
 struct D2SeedStrc;
 struct Local;
-struct Object_140B99640;
+struct D2GameStrc;
 struct UNIT;
 // iblis: std:c++17
 struct D2GameStrc
@@ -102,11 +102,13 @@ struct D2DifficultyLevelsTxt
 
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int GameGetNextCastId(Object_140B99640*);   // 0x0000000140B99640
+int GameGetNextCastId(D2GameStrc*);   // 0x0000000140B99640
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* sub_0000000140BF0E50(D2GameStrc*, int, UNIT*, int, int, int, int, int, int, int, int);   // 0x0000000140BF0E50
 GameCreateInfo sub_0000000140C99B60(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140C99B60
 // iblis: differs the assert names this record gameCreateInfo; its type is written out in this unit
 int DATATBLS_CalculateMonsterStatsByLevel(unsigned char, int, int, int, int, int, void*, int);   // 0x0000000140A8D820
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void* DATATBLS_GetDifficultyLevelsTxtRecord(unsigned char, int);   // 0x0000000140924E60
@@ -122,7 +124,7 @@ void MONSTERUNIQUE_CastCorpseExplode(D2GameStrc* ptGame, UNIT* hUnit, int nUMod,
 {
     int nX = UnitGetGameX(hUnit);
     int nY = UnitGetGameY(hUnit);
-    int nCastId = GameGetNextCastId((Object_140B99640*)ptGame);
+    int nCastId = GameGetNextCastId((D2GameStrc*)ptGame);
     UNIT* hMissile = sub_0000000140BF0E50(ptGame, 117, hUnit, 0, 1, nCastId, 0, 0, nX, nY, 1);
     if (!hMissile)
         return;

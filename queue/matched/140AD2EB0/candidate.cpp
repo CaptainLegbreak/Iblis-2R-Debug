@@ -1,7 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Object_140AD2EB0;
-struct Object_140AD2EB0_1;
+struct D2DynamicPathStrc;
 struct Object_140AD2EB0_2;
 struct Object_140AD2EB0
 {
@@ -15,7 +15,7 @@ struct Object_140AD2EB0_2
     unsigned short n00;                 // 0x00
     unsigned short n02;                 // 0x02
 };
-struct Object_140AD2EB0_1
+struct D2DynamicPathStrc
 {
     void* p00;                          // 0x00
     char _unk0x08[0x2C];
@@ -28,7 +28,7 @@ float sub_0000000141973960(int);   // 0x0000000141973960
 float sub_00000001419739A0(int);   // 0x00000001419739A0
 
 // 0x0000000140AD2EB0
-int PATH_ComputePathBlessedHammer(Object_140AD2EB0_1* pArg1, void* pArg2)
+int PATH_ComputePathBlessedHammer(D2DynamicPathStrc* pArg1, void* pArg2)
 {
     Object_140AD2EB0 tLocal2;
     tLocal2.p10 = pArg1->p00;

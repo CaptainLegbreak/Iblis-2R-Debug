@@ -3,7 +3,6 @@
 struct D2DynamicPathStrc;
 struct D2SeedStrc;
 struct D2SkillsTxt;
-struct Object_1409FBE30;
 struct UNIT;
 struct Object_14072C830;
 struct Object_14072C830
@@ -27,7 +26,8 @@ D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
-bool sub_00000001409FBE30(Object_1409FBE30*);   // 0x00000001409FBE30
+bool sub_00000001409FBE30(UNIT*);   // 0x00000001409FBE30
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AE7590(unsigned char, void*, unsigned int, int, int);   // 0x0000000140AE7590
 
 extern int g_0000000145C82730[];   // 0x0000000145C82730
@@ -59,7 +59,7 @@ int sub_000000014072C830(void* pArg1, int nArg2, int nArg3)
     int nLocal5;
     if (sub_00000001409E86B0((D2DynamicPathStrc*)pLocal4))
     {
-        nLocal5 = sub_00000001409FBE30((Object_1409FBE30*)pArg1) / 8;
+        nLocal5 = sub_00000001409FBE30((UNIT*)pArg1) / 8;
     }
     else
     {

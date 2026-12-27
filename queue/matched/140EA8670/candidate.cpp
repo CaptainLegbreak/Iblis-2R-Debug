@@ -3,13 +3,12 @@
 struct D2ClientStrc;
 struct D2QuestDataStrc;
 struct UNIT;
-struct Object_140EA8670;
 struct Object_140EA8670_1;
 struct Object_140EA8670_2;
-struct Object_140EA8670
+struct D2QuestDataStrc
 {
     char _unk0x00[0x20];
-    unsigned char n20;                  // 0x20
+    unsigned char tState;               // 0x20
 };
 struct Object_140EA8670_1
 {
@@ -31,9 +30,9 @@ D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 unsigned char sub_0000000140EA7690(D2QuestDataStrc*);   // 0x0000000140EA7690
 
 // 0x0000000140EA8670
-void ACT2Q3_StartDarknessForPlayer(Object_140EA8670* pArg1, void* pArg2)
+void ACT2Q3_StartDarknessForPlayer(D2QuestDataStrc* pArg1, void* pArg2)
 {
-    Object_140EA8670_1* pLocal1 = (Object_140EA8670_1*)(&pArg1->n20);
+    Object_140EA8670_1* pLocal1 = (Object_140EA8670_1*)(&pArg1->tState);
     if (!sub_0000000140EA7690((D2QuestDataStrc*)pArg1))
     {
         pLocal1->n03 = 1;

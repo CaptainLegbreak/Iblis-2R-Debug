@@ -1,6 +1,6 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_140A68440;
+struct D2DynamicPathStrc;
 struct Object_140B08390;
 struct Object_140B08390_1;
 struct UNIT;
@@ -34,7 +34,8 @@ struct Object_140A684E0_1
 int sub_000000014041DF40(int);   // 0x000000014041DF40
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_0000000140A65B80(UNIT*, int);   // 0x0000000140A65B80
-int sub_0000000140A68440(Object_140A68440*, UNIT*);   // 0x0000000140A68440
+int sub_0000000140A68440(D2DynamicPathStrc*, UNIT*);   // 0x0000000140A68440
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140B08390(Object_140B08390_1*, Object_140B08390*);   // 0x0000000140B08390
 
 // one object in the frame
@@ -73,7 +74,7 @@ int sub_0000000140A684E0(Object_140A684E0* pArg1, int nArg2)
             }
             return 1;
         }
-        if (sub_0000000140A68440((Object_140A68440*)pArg1, (UNIT*)pLocal1))
+        if (sub_0000000140A68440((D2DynamicPathStrc*)pArg1, (UNIT*)pLocal1))
         {
             return 0;
         }

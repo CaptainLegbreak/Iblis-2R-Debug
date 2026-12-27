@@ -2,17 +2,16 @@
 
 struct D2ClientStrc;
 struct D2CoordStrc;
-struct Object_140B91580_2;
 struct ROOM;
 struct UNIT;
-struct Object_140B91830;
+struct D2GameStrc;
 struct Object_140B91830_1;
-struct Object_140B91830
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
     char _unk0x107[0x31];
-    void* p138;                         // 0x138
+    void* pClientList;                  // 0x138
 };
 struct Object_140B91830_1
 {
@@ -27,20 +26,23 @@ int GetCachedSizeX(UNIT*);   // 0x00000001409F6FB0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 ROOM* COLLISION_FindFreeSpotWithStep(ROOM*, D2CoordStrc*, int, int, int);   // 0x0000000140A36670
 void sub_0000000140B90C40(void*, void*, int);   // 0x0000000140B90C40
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140B90F20(unsigned char, void*, void*);   // 0x0000000140B90F20
 void* sub_0000000140B91170();   // 0x0000000140B91170
-bool sub_0000000140B91580(Object_140B91580_2*);   // 0x0000000140B91580
+bool sub_0000000140B91580(ROOM*);   // 0x0000000140B91580
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140B93940(void*, void*);   // 0x0000000140B93940
 UNIT* CLIENTS_GetPlayerFromClient(D2ClientStrc*, int);   // 0x0000000140C82910
 int PlayerTrackMovement_ValidateMove(void*, void*, void*, int, int, int, int);   // 0x0000000140C9DF60
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140B91830
 void sub_0000000140B91830(void* pArg1, int nArg2)
 {
-    Object_140B91830* pLocal1 = (Object_140B91830*)sub_0000000140B91170();
+    D2GameStrc* pLocal1 = (D2GameStrc*)sub_0000000140B91170();
     if (pLocal1)
     {
-        void* pLocal2 = CLIENTS_GetPlayerFromClient((D2ClientStrc*)pLocal1->p138, 0);
+        void* pLocal2 = CLIENTS_GetPlayerFromClient((D2ClientStrc*)pLocal1->pClientList, 0);
         if (pLocal2)
         {
             sub_0000000140B90C40(pLocal1, (void*)"Searching for the preset...", 2);
@@ -48,7 +50,7 @@ void sub_0000000140B91830(void* pArg1, int nArg2)
             void* pLocal3 = &tLocal4;
             void* pLocal5 = sub_0000000140B93940(pLocal3, (void*)sub_0000000140B91580);
             void* pLocal6 = UnitGetRoom((UNIT*)pLocal2);
-            unsigned char nLocal7 = pLocal1->n106;
+            unsigned char nLocal7 = pLocal1->gameVersion;
             sub_0000000140B90F20(nLocal7, pLocal6, pLocal5);
             if (g_0000000149E92E08)
             {

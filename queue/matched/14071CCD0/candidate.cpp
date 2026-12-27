@@ -2,7 +2,6 @@
 
 struct D2SkillStrc;
 struct D2SkillsTxt;
-struct Object_1401B5340;
 struct UNIT;
 struct D2SkillsTxt
 {
@@ -19,7 +18,8 @@ struct D2SkillStrc
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014071CCD0
 int sub_000000014071CCD0(UNIT* pArg1, int nArg2, int nArg3)
@@ -33,7 +33,7 @@ int sub_000000014071CCD0(UNIT* pArg1, int nArg2, int nArg3)
         return 0;
     pLocal3->n20 = 0;
     D2SkillStrc* pLocal4 = pLocal3;
-    int nLocal5 = sub_0000000140AE7590(nLocal1, (Object_1401B5340*)pArg1, pLocal2->an16C[0], nArg2, nArg3);
+    int nLocal5 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->an16C[0], nArg2, nArg3);
     pLocal4->nParam1 = nLocal5;
     return 1;
 }

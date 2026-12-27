@@ -6,15 +6,14 @@ struct D2PlayerDataStrc;
 struct ROOM;
 struct Room;
 struct UNIT;
-struct Object_140C63960;
 struct Object_140C63960_1;
 struct Object_140C63960_2;
 struct Object_140C63960_3;
 struct Object_140C63960_4;
-struct Object_140C63960
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
     char _unk0x107[0x89];
     unsigned char n190;                 // 0x190
 };
@@ -46,6 +45,7 @@ struct Class_140BA3D00
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 ROOM* sub_000000014090BF60(unsigned char, void*, int, int, void*, void*, int);   // 0x000000014090BF60
+// iblis: differs the types here are placeholders, and the code is the same
 int RoomGetLevelID(void*);   // 0x000000014090C630
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 int sub_000000014090D370(unsigned char, unsigned char);   // 0x000000014090D370
@@ -61,10 +61,10 @@ int D2GAME_CreatePortalObject(D2GameStrc*, UNIT*, ROOM*, int, int, int, UNIT**, 
 int sub_0000000140D9D540(void*, void*, int, void*);   // 0x0000000140D9D540
 
 // 0x0000000140C63960
-bool sub_0000000140C63960(Object_140C63960* pArg1, void* pArg2)
+bool sub_0000000140C63960(D2GameStrc* pArg1, void* pArg2)
 {
     int nLocal1 = RoomGetLevelID(UnitGetRoom((UNIT*)pArg2));
-    unsigned char nLocal2 = pArg1->n106;
+    unsigned char nLocal2 = pArg1->gameVersion;
     Object_140C63960_1* pLocal3 = (Object_140C63960_1*)DATATBLS_GetLevelsTxtRecord(nLocal2, nLocal1);
     if (!pLocal3)
     {
@@ -83,16 +83,16 @@ bool sub_0000000140C63960(Object_140C63960* pArg1, void* pArg2)
         return false;
     }
     int nLocal6 = RoomGetLevelID((ROOM*)pLocal5);
-    unsigned char nLocal7 = pArg1->n106;
+    unsigned char nLocal7 = pArg1->gameVersion;
     unsigned char nLocal8 = sub_00000001409A5C40(nLocal7, nLocal6);
     void* pLocal9 = 0;
-    sub_0000000140D9D540(pArg1, &tLocal4, sub_000000014090D370(pArg1->n106, nLocal8), &pLocal9);
+    sub_0000000140D9D540(pArg1, &tLocal4, sub_000000014090D370(pArg1->gameVersion, nLocal8), &pLocal9);
     if (!pLocal9)
     {
-        int nLocal10 = sub_000000014090D370(pArg1->n106, nLocal8);
+        int nLocal10 = sub_000000014090D370(pArg1->gameVersion, nLocal8);
         void* pLocal11 = &pArg1->n190;
         void* pLocal12 = ((Object_140C63960_3*)((Class_140BA3D00*)pLocal11)->operator[]((void*)(unsigned long long)(unsigned int)nLocal8))->p00;
-        unsigned char nLocal13 = pArg1->n106;
+        unsigned char nLocal13 = pArg1->gameVersion;
         pLocal9 = sub_000000014090BF60(nLocal13, pLocal12, nLocal10, 11, &tLocal4, &tLocal4.n04, 3);
     }
     if (!pLocal9)
@@ -110,7 +110,7 @@ bool sub_0000000140C63960(Object_140C63960* pArg1, void* pArg2)
     }
     void* pLocal15 = 0;
     unsigned char nLocal16 = UnitGetAct((UNIT*)pArg2);
-    unsigned char nLocal17 = pArg1->n106;
+    unsigned char nLocal17 = pArg1->gameVersion;
     int nLocal18 = sub_000000014090D370(nLocal17, nLocal16);
     int nLocal19 = UnitGetGameY((UNIT*)pArg2);
     int nLocal20 = UnitGetGameX((UNIT*)pArg2);

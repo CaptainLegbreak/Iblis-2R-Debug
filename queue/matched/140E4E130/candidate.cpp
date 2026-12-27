@@ -9,21 +9,20 @@
 
 struct D2SkillsTxt;
 struct D2StatListStrc;
-struct Object_1401B5340;
-struct Object_1409D5AE0;
-struct Object_140E4E130;
-struct Object_140E4E130_1;
 struct UNIT;
-struct Object_140E4E130_1
+struct Object_1409D5AE0;
+struct D2GameStrc;
+struct D2DamageStrc;
+struct D2DamageStrc
 {
     char _unk0x00[0x120];
     int n120;                               // 0x120
     int n124;                               // 0x124
 };
-struct Object_140E4E130
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct D2SkillsTxt
 {
@@ -39,10 +38,11 @@ int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short); 
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E4E130
-void sub_0000000140E4E130(Object_140E4E130* pArg1, UNIT* pArg2, D2StatListStrc* pArg3, Object_140E4E130_1* pArg4)
+void sub_0000000140E4E130(D2GameStrc* pArg1, UNIT* pArg2, D2StatListStrc* pArg3, D2DamageStrc* pArg4)
 {
     int nLocal1 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg2), pArg3, 350, 0);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg2);
@@ -64,7 +64,7 @@ void sub_0000000140E4E130(Object_140E4E130* pArg1, UNIT* pArg2, D2StatListStrc* 
     int nLocal8 = STATLIST_GetStatValue(nLocal7, pArg3, nLocal6, 0);
     if (nLocal8 <= 0)
         return;
-    int nLocal9 = sub_0000000140AE7590(pArg1->n106, (Object_1401B5340*)pArg2, pLocal3->an190[0], nLocal1, nLocal4);
+    int nLocal9 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal3->an190[0], nLocal1, nLocal4);
     switch (nLocal8)
     {
     case 1:

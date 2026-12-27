@@ -1,8 +1,7 @@
 // Psychic Hammer: strikes the target; by its kind and level it is thrown back.
 struct D2SeedStrc;
-struct Object_1401B5340;
-struct Object_140ADBD30;
 struct UNIT;
+struct Object_140ADBD30;
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 struct D2GameStrc
@@ -77,17 +76,22 @@ struct D2DamageStrc
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int SKILLS_SrvSt22_PsychicHammer(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel);   // 0x0000000140E48080
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C23530(UNIT* hUnit, int nSkillId, int nSkillLevel, D2DamageStrc* ptDamage);   // 0x0000000140C23530
+// iblis: differs the types here are placeholders, and the code is the same
 void SUNITDMG_ExecuteEvents(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, int nArg4, D2DamageStrc* ptDamage);   // 0x0000000140C1EED0
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-unsigned int MonsterIsHireable(UNIT*);   // 0x0000000140ADCFD0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+unsigned int MONSTERS_GetHirelingAct(UNIT*);   // 0x0000000140ADCFD0
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140ADBD30(Object_140ADBD30*, UNIT*);   // 0x0000000140ADBD30
 bool MonsterUniqueTestFlag(UNIT*, unsigned short);   // 0x0000000140A80620
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 void SUNITDMG_ExecuteMissileDamage(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, D2DamageStrc* ptDamage);   // 0x0000000140C1F9A0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E48170
 int sub_0000000140E48170(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel)
@@ -107,14 +111,14 @@ int sub_0000000140E48170(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     int nTargetLevel = StatsGetCurrentStat(hTarget, 12, 0);
     int nLevel = nSkillLevel + (nOwnLevel - nTargetLevel);
     nLevel = D2_MIN(D2_MAX(nLevel, 1), nSkillLevel);
-    if (UnitGetType(hTarget) == 0 || MonsterIsHireable(hTarget))
-        nChance = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[3], nSkillId, nLevel);
+    if (UnitGetType(hTarget) == 0 || MONSTERS_GetHirelingAct(hTarget))
+        nChance = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[3], nSkillId, nLevel);
     else if (sub_0000000140ADBD30(nullptr, hTarget))
-        nChance = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[2], nSkillId, nLevel);
+        nChance = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[2], nSkillId, nLevel);
     else if (MonsterUniqueTestFlag(hTarget, 8))
-        nChance = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[1], nSkillId, nLevel);
+        nChance = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[1], nSkillId, nLevel);
     else
-        nChance = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nLevel);
+        nChance = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nLevel);
     if (nChance > 0)
     {
         int nRoll = sub_0000000140491090(UNITS_GetSeed(hUnit), 100);

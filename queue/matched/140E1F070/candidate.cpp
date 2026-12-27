@@ -1,9 +1,8 @@
 // Telekinesis: strikes a player or monster, picks up an item or uses an object from afar.
 struct D2SeedStrc;
-struct Object_1401B5340;
+struct UNIT;
 struct ROOM;
 struct Room;
-struct UNIT;
 struct D2GameStrc
 {
     char _unk0x000[0x106];
@@ -76,23 +75,31 @@ struct D2DamageStrc
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-UNIT* Validate(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 int sub_0000000140C9D9E0(void*, void*, void*);   // 0x0000000140C9D9E0
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BF1EA0(void*, void*, int, int);   // 0x0000000140BF1EA0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BF1F90(void*, void*, int, int);   // 0x0000000140BF1F90
+// iblis: differs the types here are placeholders, and the code is the same
 void SUNITDMG_ExecuteEvents(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, int nArg4, D2DamageStrc* ptDamage);   // 0x0000000140C1EED0
 void SUNITDMG_ExecuteMissileDamage(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, D2DamageStrc* ptDamage);   // 0x0000000140C1F9A0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001409DC9F0(UNIT* hUnit);   // 0x00000001409DC9F0
-void sub_0000000140C65B40(UNIT* hUnit, int nItemId, unsigned char nArg3, int nArg4, unsigned char nArg5, unsigned char nArg6);   // 0x0000000140C65B40
+void ITEMMODE_PickUpItem(UNIT* hUnit, int nItemId, unsigned char nArg3, int nArg4, unsigned char nArg5, unsigned char nArg6);   // 0x0000000140C65B40
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 void SUNIT_AttachSound(UNIT*, unsigned short, UNIT*);   // 0x0000000140C9A500
 void sub_0000000140E81460(D2GameStrc* ptGame, UNIT* hUnit, int nObjectId, int nArg4, unsigned char nArg5);   // 0x0000000140E81460
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E1F070
 int sub_0000000140E1F070(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel)
@@ -102,7 +109,7 @@ int sub_0000000140E1F070(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         return 0;
     if (UnitGetType(hUnit) != 0)
         return 0;
-    UNIT* hTarget = Validate(ptGame, hUnit);
+    UNIT* hTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
     if (!hTarget)
         return 0;
     UNITS_SetUnitFlag40(hUnit, 1);
@@ -118,7 +125,7 @@ int sub_0000000140E1F070(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         if (DungeonTestRoomTown((Room*)UnitGetRoom(hUnit)))
             return 0;
         int bKnockback = 0;
-        if (sub_0000000140491090(UNITS_GetSeed(hUnit), 100) < sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwCalc[0], nSkillId, nSkillLevel))
+        if (sub_0000000140491090(UNITS_GetSeed(hUnit), 100) < sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[0], nSkillId, nSkillLevel))
             bKnockback = 1;
         D2DamageStrc tDamage = {};
         sub_0000000140BF1EA0(hUnit, &tDamage, nSkillId, nSkillLevel);
@@ -137,7 +144,7 @@ int sub_0000000140E1F070(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         if (sub_00000001409DC9F0(hTarget))
         {
 #line 678 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillSor.cpp"
-            sub_0000000140C65B40(hUnit, UnitGetIdEx(hTarget, __FILE__, __LINE__), 1, 50, 0, 0);
+            ITEMMODE_PickUpItem(hUnit, UnitGetIdEx(hTarget, __FILE__, __LINE__), 1, 50, 0, 0);
         }
         else
         {

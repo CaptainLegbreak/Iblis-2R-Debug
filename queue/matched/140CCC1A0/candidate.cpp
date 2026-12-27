@@ -1,17 +1,17 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct D2ClientStrc;
-struct Object_140CCC1A0;
+struct D2GameStrc;
 struct UNIT;
-struct Object_140CCC1A0
+struct D2GameStrc
 {
     char _unk0x00[0x170];
-    int n170;                               // 0x170
+    int nFrame;                         // 0x170
 };
 struct D2ClientStrc
 {
     char _unk0x00[0x2B0];
-    Object_140CCC1A0* p2B0;                 // 0x2B0
+    D2GameStrc* ptGame;                 // 0x2B0
     char _unk0x2B8[0x224];
     int n4DC;                               // 0x4DC
 };
@@ -26,7 +26,7 @@ void sub_0000000140CCC1A0(UNIT* pArg1, unsigned short nArg2, unsigned short nArg
     D2ClientStrc* pLocal1 = UnitGetClient(pArg1);
     if (!pLocal1)
         return;
-    if (pLocal1->p2B0->n170 >= pLocal1->n4DC)
+    if (pLocal1->ptGame->nFrame >= pLocal1->n4DC)
     {
         int nLocal2 = 0;
         unsigned char nLocal3 = 0;

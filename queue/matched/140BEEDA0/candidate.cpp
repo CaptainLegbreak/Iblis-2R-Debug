@@ -2,13 +2,13 @@
 
 struct Object_140BEEDA0;
 struct Object_140BEEDA0_1;
-struct Object_140BEEDA0_2;
+struct D2GameStrc;
 struct ROOM;
 struct UNIT;
-struct Object_140BEEDA0_2
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140BEEDA0_1
 {
@@ -37,11 +37,13 @@ struct Object_140BEEDA0
 
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_0000000140AE6180(unsigned char, void*);   // 0x0000000140AE6180
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140C00920(void*);   // 0x0000000140C00920
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000141A00380();   // 0x0000000141A00380
 
 // 0x0000000140BEEDA0
-void* sub_0000000140BEEDA0(Object_140BEEDA0_2* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5)
+void* sub_0000000140BEEDA0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5)
 {
     Object_140BEEDA0 tLocal1 = {};
     tLocal1.n00 = 0x583;
@@ -57,6 +59,6 @@ void* sub_0000000140BEEDA0(Object_140BEEDA0_2* pArg1, UNIT* pArg2, int nArg3, in
     pLocal2->n34 = nArg4;
     pLocal2->n38 = nArg5;
     pLocal2->n3C = nArg3;
-    sub_0000000140AE6180(pArg1->n106, pLocal2);
+    sub_0000000140AE6180(pArg1->gameVersion, pLocal2);
     return pLocal2;
 }

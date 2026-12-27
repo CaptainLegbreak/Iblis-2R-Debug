@@ -11,7 +11,7 @@ struct Object_1406BDF30_3;
 struct Object_1406BDF30_4;
 struct Object_1406BDF30_5;
 struct Object_1406BDF30_6;
-struct Object_1406BDF30_7;
+struct ROOM;
 struct Object_1406BDF30_8;
 struct Object_1406BDF30_9;
 struct Object_1406BDF30_10;
@@ -58,7 +58,7 @@ struct Object_1406BDF30_6
     int _unk0x1C;
     int _unk0x20;
 };
-struct Object_1406BDF30_7
+struct ROOM
 {
     char _unk0x00[0x18];
     void* p18;                          // 0x18
@@ -107,12 +107,12 @@ void sub_00000001406BEB10(void*);   // 0x00000001406BEB10
 void sub_00000001406BEC30(Object_1406BEC30*, void*);   // 0x00000001406BEC30
 void* sub_00000001406BFA90(Object_1406BFA90*);   // 0x00000001406BFA90
 void sub_00000001406BFAC0(void*, void*);   // 0x00000001406BFAC0
-void* sub_00000001406BFB00(void*);   // 0x00000001406BFB00
+void* begin(void*);   // 0x00000001406BFB00
 bool sub_00000001406BFBC0(void*);   // 0x00000001406BFBC0
 void* sub_00000001406BFC00(void*, void*);   // 0x00000001406BFC00
-void* sub_00000001406BFC40(void*);   // 0x00000001406BFC40
+void* end(void*);   // 0x00000001406BFC40
 void* sub_00000001406BFC70(void*, void*, void*);   // 0x00000001406BFC70
-void sub_00000001406BFE40(void*, void*);   // 0x00000001406BFE40
+void insert(void*, void*);   // 0x00000001406BFE40
 void* sub_00000001406C0030(void*);   // 0x00000001406C0030
 void DUNGEON_GetAdjacentRoomsListFromRoom(Object_14090BA80*, void**, int*);   // 0x000000014090BA80
 void sub_00000001409ACBE0(unsigned char, void*, void*);   // 0x00000001409ACBE0
@@ -133,11 +133,11 @@ void sub_00000001406BDF30(void* pArg1)
         sub_00000001406BE9B0(pArg1);
         return;
     }
-    sub_00000001406BFE40(&tLocal3, &pLocal4);
+    insert(&tLocal3, &pLocal4);
     Object_1406BDF30_6 tLocal8;
     while (!sub_00000001406BFBC0(&tLocal3) && sub_00000001406C0030(&tLocal2) < (void*)0x9C4)
     {
-        Object_1406BDF30_7* pLocal5 = (Object_1406BDF30_7*)((Object_1406BDF30_2*)sub_00000001406BFA90((Object_1406BFA90*)(&tLocal3)))->p00;
+        ROOM* pLocal5 = (ROOM*)((Object_1406BDF30_2*)sub_00000001406BFA90((Object_1406BFA90*)(&tLocal3)))->p00;
         ((Object_1406BFDA0*)(&tLocal3))->sub_00000001406BFDA0();
         Object_1406BDF30_3 tLocal6;
         sub_00000001406BE670(&tLocal2, &tLocal6, &pLocal5);
@@ -156,9 +156,9 @@ void sub_00000001406BDF30(void* pArg1)
             void* pLocal14 = sub_00000001406BFC00(&tLocal2, &pLocal15);
             if (sub_00000001406BEA50(pLocal12, pLocal14))
             {
-                if (sub_00000001406BE5E0(sub_00000001406BFB00(&tLocal3), sub_00000001406BFC40(&tLocal3), ((void**)pLocal9 + nLocal11)) == sub_00000001406BFC40(&tLocal3))
+                if (sub_00000001406BE5E0(begin(&tLocal3), end(&tLocal3), ((void**)pLocal9 + nLocal11)) == end(&tLocal3))
                 {
-                    sub_00000001406BFE40(&tLocal3, (void**)pLocal9 + nLocal11);
+                    insert(&tLocal3, (void**)pLocal9 + nLocal11);
                 }
             }
         }

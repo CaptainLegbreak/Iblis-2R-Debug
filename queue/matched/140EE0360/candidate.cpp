@@ -7,18 +7,18 @@ struct Object_140CC81C0;
 struct ROOM;
 struct Room;
 struct UNIT;
-struct Object_140EE0360;
-struct Object_140EE0360_1;
+struct D2AiTickStrc;
+struct D2AiControlStrc;
 struct Object_140EE0360_2;
-struct Object_140EE0360
+struct D2AiTickStrc
 {
-    void* p00;                          // 0x00
+    void* ptAiControl;                  // 0x00
     char _unk0x08[0x20];
-    void* p28;                          // 0x28
+    void* ptStats;                      // 0x28
     char _unk0x30[0x8];
-    unsigned char n38;                  // 0x38
+    unsigned char nDifficulty;          // 0x38
 };
-struct Object_140EE0360_1
+struct D2AiControlStrc
 {
     char _unk0x00[0x4C];
     int n4C;                            // 0x4C
@@ -47,15 +47,16 @@ void sub_0000000140CC9740(D2GameStrc*, UNIT*, int, UNIT*);   // 0x0000000140CC97
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 void sub_0000000140CC9B00(UNIT*, int, int, unsigned char);   // 0x0000000140CC9B00
 void* sub_0000000140E8F560(void*, void*, void*, void*, void*, unsigned char);   // 0x0000000140E8F560
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140E8FF90(UNIT*, UNIT*);   // 0x0000000140E8FF90
 int AIUTIL_HasClearApproachToTarget(void*, void*);   // 0x0000000140E902B0
 int sub_0000000140ED5350(void*, UNIT*, void*, UNIT*, int, void*, int, int);   // 0x0000000140ED5350
 int sub_0000000140ED56E0(void*, void*, void*, int, int, int, unsigned char);   // 0x0000000140ED56E0
 
 // 0x0000000140EE0360
-void sub_0000000140EE0360(void* pArg1, void* pArg2, Object_140EE0360* pArg3)
+void sub_0000000140EE0360(void* pArg1, void* pArg2, D2AiTickStrc* pArg3)
 {
-    Object_140EE0360_1* pLocal1 = (Object_140EE0360_1*)pArg3->p00;
+    D2AiControlStrc* pLocal1 = (D2AiControlStrc*)pArg3->ptAiControl;
     void* pLocal2 = AIGENERAL_GetMinionOwner(pArg2);
     if (!pLocal2)
     {
@@ -75,8 +76,8 @@ void sub_0000000140EE0360(void* pArg1, void* pArg2, Object_140EE0360* pArg3)
     {
         pLocal1->n4C = UnitGetIdEx((UNIT*)pLocal2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp", 0xAB3);
     }
-    Object_140EE0360_2* pLocal3 = (Object_140EE0360_2*)pArg3->p28;
-    unsigned char nLocal4 = pArg3->n38;
+    Object_140EE0360_2* pLocal3 = (Object_140EE0360_2*)pArg3->ptStats;
+    unsigned char nLocal4 = pArg3->nDifficulty;
     int nLocal5 = sub_0000000140E8FF90((UNIT*)pArg2, (UNIT*)pLocal2);
     int nLocal6 = UnitGetMode((UNIT const*)pLocal2);
     if (nLocal5 > 50)

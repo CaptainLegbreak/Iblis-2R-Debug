@@ -10,8 +10,6 @@
 struct D2StatListExStrc;
 struct Object_140916BD0;
 struct Object_140916BD0_1;
-struct Object_1409176B0;
-struct Object_140917CF0_1;
 struct UNIT;
 struct Object_140916BD0_1
 {
@@ -33,8 +31,10 @@ struct D2StatListExStrc
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 void sub_0000000140912FC0(UNIT*, UNIT*, int);   // 0x0000000140912FC0
-void* sub_00000001409176B0(Object_1409176B0*);   // 0x00000001409176B0
-void sub_0000000140919340(unsigned char, Object_140917CF0_1*, int, int, UNIT*);   // 0x0000000140919340
+void* sub_00000001409176B0(D2StatListExStrc*);   // 0x00000001409176B0
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140919340(unsigned char, D2StatListExStrc*, int, int, UNIT*);   // 0x0000000140919340
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409226C0(void*);   // 0x00000001409226C0
 void* sub_0000000140922970(void*);   // 0x0000000140922970
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
@@ -72,7 +72,7 @@ int sub_0000000140916BD0(UNIT* hCloth, UNIT* hDye)
         return 0;
     ptDye->n1C |= 0x40000000;
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)hCloth);
-    void* pLocal2 = sub_00000001409176B0((Object_1409176B0*)ptDye);
+    void* pLocal2 = sub_00000001409176B0((D2StatListExStrc*)ptDye);
     void* pLocal3 = pLocal2;
     Object_140916BD0* pLocal4 = (Object_140916BD0*)sub_00000001409226C0(pLocal3);
     for (Object_140916BD0* pLocal5 = (Object_140916BD0*)sub_0000000140922970(pLocal3); pLocal4 != pLocal5; ++pLocal4)
@@ -80,7 +80,7 @@ int sub_0000000140916BD0(UNIT* hCloth, UNIT* hDye)
         Object_140916BD0* pLocal6 = pLocal4;
         Object_140916BD0_1* pLocal7 = (Object_140916BD0_1*)DataTablesGetItemStatCost(nLocal1, pLocal6->n00 >> 16 & 0xFFFF);
         if (pLocal7 && pLocal7->an04[0] & gdwBitMasks[2])
-            sub_0000000140919340(nLocal1, (Object_140917CF0_1*)ptParent, pLocal6->n00, -pLocal6->n04, hDye);
+            sub_0000000140919340(nLocal1, (D2StatListExStrc*)ptParent, pLocal6->n00, -pLocal6->n04, hDye);
     }
     return 1;
 }

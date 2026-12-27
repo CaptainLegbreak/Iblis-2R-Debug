@@ -13,7 +13,7 @@ struct UNIT;
 struct Object_1407DEBC0
 {
     char _unk0x00[0x4];
-    int n04;                                // 0x04
+    int nClass;                         // 0x04
 };
 struct UNIT
 {
@@ -32,16 +32,18 @@ UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void sub_000000014059D2F0();   // 0x000000014059D2F0
 int GetItemClassFromCode(int);   // 0x000000014059D690
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-D2InventoryStrc* UnitGetInventoryEx(UNIT*, char const*, int);   // 0x00000001409F4B40
+D2InventoryStrc* UNITS_GetInventory(UNIT*, char const*, int);   // 0x00000001409F4B40
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409F8DC0(UNIT*, unsigned char, int);   // 0x00000001409F8DC0
 void* sub_0000000140A6C250(void*, int, int, void*, void*, int, unsigned char);   // 0x0000000140A6C250
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001407DEBC0
 void sub_00000001407DEBC0(void* pArg1)
 {
     sub_000000014059D2F0();
     player = UnitGetControl(sub_0000000140367E00());
-    g_0000000149E8DFE8 = UnitGetInventoryEx(player, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp", 354);
+    g_0000000149E8DFE8 = UNITS_GetInventory(player, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp", 354);
     int nLocal1 = sub_00000001409F8DC0(player, 0, !sub_000000014036B040() ? 1 : 0);
     int nLocal2;
     item = (UNIT*)sub_0000000140A6C250(g_0000000149E8DFE8, 8, 3, &nLocal2, &nLocal2, nLocal1, 0);
@@ -54,5 +56,5 @@ void sub_00000001407DEBC0(void* pArg1)
 #line 362 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp"
     D2_ASSERT(magicItem);
 #line 363 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp"
-    D2_ASSERT_TEXT(magicItem->n04 == GetItemClassFromCode(0x20706163), "magicItem->nClass == ProcessBVTCore::GetItemClassFromCode(MAKECODE('cap '))");
+    D2_ASSERT_TEXT(magicItem->nClass == GetItemClassFromCode(0x20706163), "magicItem->nClass == ProcessBVTCore::GetItemClassFromCode(MAKECODE('cap '))");
 }

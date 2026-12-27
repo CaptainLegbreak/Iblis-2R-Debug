@@ -12,33 +12,25 @@ struct D2ItemDropStrc;
 struct D2ItemsTxt;
 struct D2SeedStrc;
 struct Object_140C0D5F0;
-struct Object_140C0D7B0;
-struct Object_140C0D7B0_1;
-struct Object_140C0E3E0;
 struct Object_140C0E3E0_1;
-struct Object_140C0E740;
-struct Object_140C0ED60;
 struct Object_140C0F3A0;
-struct Object_140C0F3A0_1;
 struct Object_140E79820;
 struct UNIT;
 struct Object_140C0F6B0;
-struct Object_140C0F6B0_1;
-struct Object_140C0F6B0_2;
 struct Object_140C0F6B0_3;
 struct Object_140C0F6B0
 {
     void* p00;                          // 0x00
 };
-struct Object_140C0F6B0_1
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
-struct Object_140C0F6B0_2
+struct D2ItemDropStrc
 {
     char _unk0x00[0x40];
-    int n40;                            // 0x40
+    int nQuality;                       // 0x40
 };
 struct Object_140C0F6B0_3
 {
@@ -81,12 +73,17 @@ int sub_0000000140A48C70(void*);   // 0x0000000140A48C70
 unsigned short sub_0000000140A4A770(UNIT*);   // 0x0000000140A4A770
 void sub_0000000140B1AF00(int, void*, void*, void*, int, int);   // 0x0000000140B1AF00
 int sub_0000000140C0D5F0(UNIT**, Object_140C0D5F0*);   // 0x0000000140C0D5F0
-int sub_0000000140C0D7B0(Object_140C0D7B0*, UNIT*, Object_140C0D7B0_1*);   // 0x0000000140C0D7B0
-void sub_0000000140C0E3E0(Object_140C0E3E0*, UNIT*, Object_140C0E3E0_1*);   // 0x0000000140C0E3E0
-void sub_0000000140C0E740(UNIT*, Object_140C0E740*);   // 0x0000000140C0E740
+int sub_0000000140C0D7B0(D2GameStrc*, UNIT*, D2ItemDropStrc*);   // 0x0000000140C0D7B0
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140C0E3E0(D2GameStrc*, UNIT*, Object_140C0E3E0_1*);   // 0x0000000140C0E3E0
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140C0E740(UNIT*, D2ItemDropStrc*);   // 0x0000000140C0E740
+// iblis: differs the types here are placeholders, and the code is the same
 void ITEMS_AssignSpecialPropertiesForFormat(void*, void*, void*);   // 0x0000000140C0ED00
-int ITEMS_RollItemQuality(UNIT*, Object_140C0ED60*);   // 0x0000000140C0ED60
-void ITEMS_ResetToNormalQuality(void*, Object_140C0F3A0_1*, Object_140C0F3A0*, int);   // 0x0000000140C0F3A0
+int ITEMS_RollItemQuality(UNIT*, D2ItemDropStrc*);   // 0x0000000140C0ED60
+// iblis: differs the types here are placeholders, and the code is the same
+void ITEMS_ResetToNormalQuality(void*, D2ItemDropStrc*, Object_140C0F3A0*, int);   // 0x0000000140C0F3A0
+// iblis: differs the types here are placeholders, and the code is the same
 int ITEMS_ResetToSuperiorQuality(D2GameStrc*, D2ItemDropStrc*, UNIT**, unsigned int*);   // 0x0000000140C0F440
 int sub_0000000140C0F510(void*, D2ItemDropStrc*, UNIT**, int*);   // 0x0000000140C0F510
 int sub_0000000140C0F5E0(void*, D2ItemDropStrc*, UNIT**, int*);   // 0x0000000140C0F5E0
@@ -96,11 +93,12 @@ int D2GAME_RollRareItem(void*, void*);   // 0x0000000140E79560
 int sub_0000000140E79720(void*, void*, void*);   // 0x0000000140E79720
 // iblis: differs the result is used here
 int ITEMS_RollSuperiorItem(UNIT*, D2ItemDropStrc*);   // 0x0000000140E79780
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140E797D0(void*, void*);   // 0x0000000140E797D0
 int sub_0000000140E79820(UNIT*, Object_140E79820*);   // 0x0000000140E79820
 
 // 0x0000000140C0F6B0
-int ITEMMODE_AssignItemQualityAndProperties(Object_140C0F6B0_1* pArg1, Object_140C0F6B0* pArg2, Object_140C0F6B0_2* pArg3)
+int ITEMMODE_AssignItemQualityAndProperties(D2GameStrc* pArg1, Object_140C0F6B0* pArg2, D2ItemDropStrc* pArg3)
 {
 #line 1405 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp"
     D2_ASSERT_TEXT(pArg2->p00 && UnitGetType((UNIT*)pArg2->p00) == 4, "*phItem && UnitGetType(*phItem) == UNIT_ITEM");
@@ -109,7 +107,7 @@ int ITEMMODE_AssignItemQualityAndProperties(Object_140C0F6B0_1* pArg1, Object_14
         return 0;
     }
     int nLocal1 = UnitGetClassEx((UNIT*)pArg2->p00, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0x582);
-    unsigned char nLocal2 = pArg1->n106;
+    unsigned char nLocal2 = pArg1->gameVersion;
     Object_140C0F6B0_3* ptItemStats = (Object_140C0F6B0_3*)DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 1411 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp"
     D2_ASSERT_TEXT(ptItemStats, "ptItemStats");
@@ -126,10 +124,10 @@ int ITEMMODE_AssignItemQualityAndProperties(Object_140C0F6B0_1* pArg1, Object_14
     }
     sub_0000000140A3FF10((UNIT*)pArg2->p00, 0);
     sub_0000000140A400A0((UNIT*)pArg2->p00, 0);
-    int nLocal5 = ITEMS_RollItemQuality((UNIT*)pArg2->p00, (Object_140C0ED60*)pArg3);
-    if (pArg3->n40)
+    int nLocal5 = ITEMS_RollItemQuality((UNIT*)pArg2->p00, (D2ItemDropStrc*)pArg3);
+    if (pArg3->nQuality)
     {
-        nLocal5 = pArg3->n40;
+        nLocal5 = pArg3->nQuality;
     }
     if (g_0000000149E9FCD4)
     {
@@ -216,7 +214,7 @@ int ITEMMODE_AssignItemQualityAndProperties(Object_140C0F6B0_1* pArg1, Object_14
         nLocal6 = PATH_GetPrecisionX((D2DynamicPathStrc const*)ITEMS_GetItemSeed((UNIT*)pArg2->p00));
         if (!sub_0000000140E797D0(pArg2->p00, pArg3))
         {
-            ITEMS_ResetToNormalQuality(pArg1, (Object_140C0F3A0_1*)pArg3, (Object_140C0F3A0*)pArg2, nLocal6);
+            ITEMS_ResetToNormalQuality(pArg1, (D2ItemDropStrc*)pArg3, (Object_140C0F3A0*)pArg2, nLocal6);
         }
         break;
     }
@@ -229,7 +227,7 @@ int ITEMMODE_AssignItemQualityAndProperties(Object_140C0F6B0_1* pArg1, Object_14
         nLocal6 = PATH_GetPrecisionX((D2DynamicPathStrc const*)ITEMS_GetItemSeed((UNIT*)pArg2->p00));
         if (!ITEMS_RollSuperiorItem((UNIT*)pArg2->p00, (D2ItemDropStrc*)pArg3))
         {
-            ITEMS_ResetToNormalQuality(pArg1, (Object_140C0F3A0_1*)pArg3, (Object_140C0F3A0*)pArg2, nLocal6);
+            ITEMS_ResetToNormalQuality(pArg1, (D2ItemDropStrc*)pArg3, (Object_140C0F3A0*)pArg2, nLocal6);
         }
         break;
     }
@@ -240,7 +238,7 @@ int ITEMMODE_AssignItemQualityAndProperties(Object_140C0F6B0_1* pArg1, Object_14
         nLocal6 = PATH_GetPrecisionX((D2DynamicPathStrc const*)ITEMS_GetItemSeed((UNIT*)pArg2->p00));
         if (!D2GAME_RollRareItem(pArg2->p00, pArg3) && !sub_0000000140C0F510(pArg1, (D2ItemDropStrc*)pArg3, (UNIT**)pArg2, &nLocal6) && !ITEMS_ResetToSuperiorQuality((D2GameStrc*)pArg1, (D2ItemDropStrc*)pArg3, (UNIT**)pArg2, (unsigned int*)(&nLocal6)))
         {
-            ITEMS_ResetToNormalQuality(pArg1, (Object_140C0F3A0_1*)pArg3, (Object_140C0F3A0*)pArg2, nLocal6);
+            ITEMS_ResetToNormalQuality(pArg1, (D2ItemDropStrc*)pArg3, (Object_140C0F3A0*)pArg2, nLocal6);
         }
         break;
     }
@@ -249,7 +247,7 @@ int ITEMMODE_AssignItemQualityAndProperties(Object_140C0F6B0_1* pArg1, Object_14
         nLocal6 = PATH_GetPrecisionX((D2DynamicPathStrc const*)ITEMS_GetItemSeed((UNIT*)pArg2->p00));
         if (!sub_0000000140C0D5F0((UNIT**)pArg2, (Object_140C0D5F0*)pArg3) && !ITEMS_ResetToSuperiorQuality((D2GameStrc*)pArg1, (D2ItemDropStrc*)pArg3, (UNIT**)pArg2, (unsigned int*)(&nLocal6)))
         {
-            ITEMS_ResetToNormalQuality(pArg1, (Object_140C0F3A0_1*)pArg3, (Object_140C0F3A0*)pArg2, nLocal6);
+            ITEMS_ResetToNormalQuality(pArg1, (D2ItemDropStrc*)pArg3, (Object_140C0F3A0*)pArg2, nLocal6);
         }
         break;
     }
@@ -257,7 +255,7 @@ int ITEMMODE_AssignItemQualityAndProperties(Object_140C0F6B0_1* pArg1, Object_14
     {
         ITEMS_SetItemRow((UNIT*)pArg2->p00, -1);
         nLocal6 = PATH_GetPrecisionX((D2DynamicPathStrc const*)ITEMS_GetItemSeed((UNIT*)pArg2->p00));
-        if (!sub_0000000140C0D7B0((Object_140C0D7B0*)pArg1, (UNIT*)pArg2->p00, (Object_140C0D7B0_1*)pArg3))
+        if (!sub_0000000140C0D7B0((D2GameStrc*)pArg1, (UNIT*)pArg2->p00, (D2ItemDropStrc*)pArg3))
         {
             if (sub_0000000140A47440((UNIT*)pArg2->p00) && sub_0000000140A4A770((UNIT*)pArg2->p00) >= 1)
             {
@@ -269,7 +267,7 @@ int ITEMMODE_AssignItemQualityAndProperties(Object_140C0F6B0_1* pArg1, Object_14
             }
             if (!sub_0000000140C0F5E0(pArg1, (D2ItemDropStrc*)pArg3, (UNIT**)pArg2, &nLocal6) && !sub_0000000140C0F510(pArg1, (D2ItemDropStrc*)pArg3, (UNIT**)pArg2, &nLocal6) && !ITEMS_ResetToSuperiorQuality((D2GameStrc*)pArg1, (D2ItemDropStrc*)pArg3, (UNIT**)pArg2, (unsigned int*)(&nLocal6)))
             {
-                ITEMS_ResetToNormalQuality(pArg1, (Object_140C0F3A0_1*)pArg3, (Object_140C0F3A0*)pArg2, nLocal6);
+                ITEMS_ResetToNormalQuality(pArg1, (D2ItemDropStrc*)pArg3, (Object_140C0F3A0*)pArg2, nLocal6);
             }
         }
         break;
@@ -281,7 +279,7 @@ int ITEMMODE_AssignItemQualityAndProperties(Object_140C0F6B0_1* pArg1, Object_14
         nLocal6 = PATH_GetPrecisionX((D2DynamicPathStrc const*)ITEMS_GetItemSeed((UNIT*)pArg2->p00));
         if (!sub_0000000140E79820((UNIT*)pArg2->p00, (Object_140E79820*)pArg3))
         {
-            ITEMS_ResetToNormalQuality(pArg1, (Object_140C0F3A0_1*)pArg3, (Object_140C0F3A0*)pArg2, nLocal6);
+            ITEMS_ResetToNormalQuality(pArg1, (D2ItemDropStrc*)pArg3, (Object_140C0F3A0*)pArg2, nLocal6);
         }
         break;
     }
@@ -294,7 +292,7 @@ int ITEMMODE_AssignItemQualityAndProperties(Object_140C0F6B0_1* pArg1, Object_14
         unsigned short nLocal11 = ITEMS_RollTemperedItemAffix(pArg2->p00, 0);
         if (!nLocal10 || !nLocal11)
         {
-            ITEMS_ResetToNormalQuality(pArg1, (Object_140C0F3A0_1*)pArg3, (Object_140C0F3A0*)pArg2, nLocal6);
+            ITEMS_ResetToNormalQuality(pArg1, (D2ItemDropStrc*)pArg3, (Object_140C0F3A0*)pArg2, nLocal6);
             break;
         }
         sub_0000000140A3FF10((UNIT*)pArg2->p00, nLocal10);
@@ -317,7 +315,7 @@ int ITEMMODE_AssignItemQualityAndProperties(Object_140C0F6B0_1* pArg1, Object_14
             }
             if (!sub_0000000140C0F510(pArg1, (D2ItemDropStrc*)pArg3, (UNIT**)pArg2, &nLocal6) && !ITEMS_ResetToSuperiorQuality((D2GameStrc*)pArg1, (D2ItemDropStrc*)pArg3, (UNIT**)pArg2, (unsigned int*)(&nLocal6)))
             {
-                ITEMS_ResetToNormalQuality(pArg1, (Object_140C0F3A0_1*)pArg3, (Object_140C0F3A0*)pArg2, nLocal6);
+                ITEMS_ResetToNormalQuality(pArg1, (D2ItemDropStrc*)pArg3, (Object_140C0F3A0*)pArg2, nLocal6);
             }
         }
         break;
@@ -332,14 +330,14 @@ int ITEMMODE_AssignItemQualityAndProperties(Object_140C0F6B0_1* pArg1, Object_14
     }
     if (sub_0000000140A4A770((UNIT*)pArg2->p00) >= 100)
     {
-        sub_0000000140C0E740((UNIT*)pArg2->p00, (Object_140C0E740*)pArg3);
+        sub_0000000140C0E740((UNIT*)pArg2->p00, (D2ItemDropStrc*)pArg3);
     }
     switch (sub_0000000140A3F7E0((UNIT*)pArg2->p00))
     {
     case 1:
     case 2:
     case 3:
-        sub_0000000140C0E3E0((Object_140C0E3E0*)pArg1, (UNIT*)pArg2->p00, (Object_140C0E3E0_1*)pArg3);
+        sub_0000000140C0E3E0((D2GameStrc*)pArg1, (UNIT*)pArg2->p00, (Object_140C0E3E0_1*)pArg3);
     }
     if (sub_0000000140A4A770((UNIT*)pArg2->p00) >= 100)
     {
@@ -360,7 +358,7 @@ int ITEMMODE_AssignItemQualityAndProperties(Object_140C0F6B0_1* pArg1, Object_14
                 if (nLocal16 > 0)
                 {
                     sub_0000000140A3FA40((UNIT*)pArg2->p00, nLocal16);
-                    void* pLocal17 = sub_000000014095E190(pArg1->n106, nLocal16);
+                    void* pLocal17 = sub_000000014095E190(pArg1->gameVersion, nLocal16);
                     sub_0000000140B1AF00(0, 0, pArg2->p00, pLocal17, 0, 0);
                 }
             }

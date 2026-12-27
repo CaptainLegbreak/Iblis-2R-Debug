@@ -8,8 +8,7 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_140B7FCC0;
-struct Object_140B7FCC0_1;
+struct D2DrlgLevelStrc;
 struct Object_140B7FCC0_2;
 struct Object_140B7FCC0_3;
 struct Object_140B7FCC0_3
@@ -29,24 +28,21 @@ struct Object_140B7FCC0_2
     int nC8;                                // 0xC8
     int nCC;                                // 0xCC
 };
-struct Object_140B7FCC0_1
-{
-    char _unk0x00[0x1F8];
-    int n1F8;                               // 0x1F8
-};
-struct Object_140B7FCC0
+struct D2DrlgLevelStrc
 {
     char _unk0x00[0x48];
-    Object_140B7FCC0_2* p48;                // 0x48
+    Object_140B7FCC0_2* p48;            // 0x48
     char _unk0x50[0x8];
-    unsigned int n58;                       // 0x58
+    unsigned int n58;                   // 0x58
     char _unk0x5C[0xC];
-    int n68;                                // 0x68
-    int n6C;                                // 0x6C
-    int n70;                                // 0x70
-    int n74;                                // 0x74
+    int n68;                            // 0x68
+    int n6C;                            // 0x6C
+    int n70;                            // 0x70
+    int n74;                            // 0x74
     char _unk0x78[0x10];
-    int n88;                                // 0x88
+    int n88;                            // 0x88
+    char _unk0x8C[0x16C];
+    int nLevelId;                       // 0x1F8
 };
 
 int sub_00000001403D26B0(void*);   // 0x00000001403D26B0
@@ -54,16 +50,19 @@ void sub_00000001409A7A00();   // 0x00000001409A7A00
 void sub_00000001409AC000();   // 0x00000001409AC000
 void* sub_00000001409AF830(unsigned char, int);   // 0x00000001409AF830
 void* sub_0000000140A2AAD0(void*, int);   // 0x0000000140A2AAD0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140A2B7F0(void*, void*);   // 0x0000000140A2B7F0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140A2E750();   // 0x0000000140A2E750
 void sub_0000000140B4B610(void*, void*);   // 0x0000000140B4B610
 void* sub_0000000140B4B770(void*);   // 0x0000000140B4B770
 int sub_0000000140B75910(unsigned char, void*, int, int);   // 0x0000000140B75910
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140B7FCC0
-void* sub_0000000140B7FCC0(unsigned char nArg1, Object_140B7FCC0_1* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, long long nArg7, void* pArg8, void* pArg9, int nArg10)
+void* sub_0000000140B7FCC0(unsigned char nArg1, D2DrlgLevelStrc* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, long long nArg7, void* pArg8, void* pArg9, int nArg10)
 {
-    Object_140B7FCC0* pLocal1 = (Object_140B7FCC0*)sub_0000000140A2AAD0(pArg2, 1);
+    D2DrlgLevelStrc* pLocal1 = (D2DrlgLevelStrc*)sub_0000000140A2AAD0(pArg2, 1);
     pLocal1->n68 = nArg3;
     pLocal1->n6C = nArg4;
     pLocal1->n70 = nArg5;
@@ -82,12 +81,12 @@ void* sub_0000000140B7FCC0(unsigned char nArg1, Object_140B7FCC0_1* pArg2, int n
     }
     pLocal2->nA8 = sub_00000001403D26B0(pArg8);
     pLocal2->pB0 = pArg9;
-    Object_140B7FCC0_3* pLocal3 = (Object_140B7FCC0_3*)sub_00000001409AF830(nArg1, pArg2->n1F8);
+    Object_140B7FCC0_3* pLocal3 = (Object_140B7FCC0_3*)sub_00000001409AF830(nArg1, pArg2->nLevelId);
     pLocal2->nC4 = pLocal3->n38;
     pLocal2->nC8 = pLocal3->n3C;
     pLocal2->nCC = sub_0000000140B75910(nArg1, pLocal1, pLocal3->n38, pLocal3->n3C);
     void* pLocal4 = sub_0000000140B4B770(sub_0000000140A2E750());
-    Object_140B7FCC0* pLocal5 = pLocal1;
+    D2DrlgLevelStrc* pLocal5 = pLocal1;
     sub_0000000140B4B610(pLocal4, &pLocal5);
     return pLocal1;
 }

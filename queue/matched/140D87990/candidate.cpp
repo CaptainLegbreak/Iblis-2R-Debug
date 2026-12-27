@@ -2,7 +2,7 @@
 #include "D2Assert.h"
 
 struct Object_140D87990;
-struct Object_140D87990_1;
+struct D2GameStrc;
 struct Object_140D87990_2;
 struct Object_140D87990_2
 {
@@ -10,10 +10,10 @@ struct Object_140D87990_2
     char _unk0x02[0xE];
     Object_140D87990_2* p10;                // 0x10
 };
-struct Object_140D87990_1
+struct D2GameStrc
 {
     char _unk0x00[0x5670];
-    Object_140D87990* p5670;                // 0x5670
+    Object_140D87990* hParty;           // 0x5670
 };
 struct Object_140D87990
 {
@@ -22,9 +22,9 @@ struct Object_140D87990
 };
 
 // 0x0000000140D87990
-void* sub_0000000140D87990(Object_140D87990_1* pArg1, unsigned short nArg2)
+void* sub_0000000140D87990(D2GameStrc* pArg1, unsigned short nArg2)
 {
-    Object_140D87990* ptSystem = pArg1->p5670;
+    Object_140D87990* ptSystem = pArg1->hParty;
     Object_140D87990_2* pLocal1 = nullptr;
 #line 207 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
     D2_ASSERT(ptSystem);

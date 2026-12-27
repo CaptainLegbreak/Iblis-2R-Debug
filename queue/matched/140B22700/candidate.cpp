@@ -11,7 +11,6 @@ struct D2SeedStrc;
 struct D2SkillsTxt;
 struct UNIT;
 struct Object_140B22700;
-struct Object_140B22700_1;
 struct Object_140B22700
 {
     char _unk0x00[0x4];
@@ -19,7 +18,7 @@ struct Object_140B22700
     int n08;                            // 0x08
     int n0C;                            // 0x0C
 };
-struct Object_140B22700_1
+struct D2DataTablesStrc
 {
     char _unk0x00[0x14D0];
     int n14D0;                          // 0x14D0
@@ -110,7 +109,7 @@ int ITEMMODS_PropertyFunc19(unsigned char nArg1, int nArg2, void* pArg3, void* p
     int nLocal10 = sub_0000000140A20210(ITEMS_GetItemSeed((UNIT*)pArg4), ((int)(nLocal1 - nLocal1 / 8)));
     int nLocal11 = nLocal10 + nLocal1 / 8 + 1;
     void* pLocal12 = sItemModsGetStatList((UNIT*)pArg3, (UNIT*)pArg4, nArg10, nArg11);
-    Object_140B22700_1* pLocal13 = (Object_140B22700_1*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal13 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     int nLocal14 = (nLocal2 << pLocal13->n14D0) + (nLocal4 & pLocal13->n14D4);
     nArg9 = (nLocal1 << 8) + (nLocal11 & 255);
     StatListSetStat(nArg1, pLocal12, nArg7, nArg9, *(unsigned short*)((char*)&nLocal14 + 0));

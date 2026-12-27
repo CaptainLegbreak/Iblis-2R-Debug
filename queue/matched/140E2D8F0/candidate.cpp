@@ -4,7 +4,6 @@
 
 struct D2ClientStrc;
 struct D2UnitStrc;
-struct Object_1401B5340;
 struct UNIT;
 struct D2GameStrc
 {
@@ -25,8 +24,8 @@ struct D2SummonStrc
     int nFlags;                             // 0x00
     UNIT* hOwner;                           // 0x08
     unsigned short wMonster;                // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
+    int nMonAI;                         // 0x14
+    int nMonMode;                       // 0x18
     int nX;                                 // 0x1C
     int nY;                                 // 0x20
     int nPetType;                           // 0x24
@@ -40,21 +39,25 @@ int sub_0000000140BF38C0(UNIT*, int, int, int, void*, void*, void*);   // 0x0000
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
-UNIT* Validate(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
+UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140A42160(UNIT*, unsigned char*, unsigned char*);   // 0x0000000140A42160
 UNIT* sub_0000000140BF2F90(D2GameStrc*, D2SummonStrc*);   // 0x0000000140BF2F90
 void sub_0000000140DD9E50(void*, UNIT*);   // 0x0000000140DD9E50
 D2GameStrc* SUNIT_GetGameFromUnit(UNIT*);   // 0x0000000140C9CF50
 void UNITS_FreeCollisionPath(UNIT*);   // 0x00000001409F8660
 void UNITROOM_RemoveUnitFromRoom(D2UnitStrc*);   // 0x0000000140A81840
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140C63420(void*, UNIT*, UNIT*, unsigned char);   // 0x0000000140C63420
 void sub_0000000140BBFFF0(void*);   // 0x0000000140BBFFF0
 void sub_0000000140E32300(void*, void*, void*, int, int, int);   // 0x0000000140E32300
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
-void sub_0000000140C77800(void*, void*);   // 0x0000000140C77800
+void SCMD_SendUnitLifeAndPositionUpdate(void*, void*);   // 0x0000000140C77800
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 void sub_0000000140E7F4E0(D2GameStrc*, UNIT*, int, int);   // 0x0000000140E7F4E0
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetTargetListNo(UNIT*);   // 0x00000001409F5FB0
 
 // 0x0000000140E2D8F0
@@ -82,14 +85,14 @@ int sub_0000000140E2D8F0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tSummon.nFlags = 0;
     tSummon.hOwner = hUnit;
     tSummon.wMonster = (unsigned short)nMonster;
-    tSummon.n14 = 0;
-    tSummon.n18 = nMode;
+    tSummon.nMonAI = 0;
+    tSummon.nMonMode = nMode;
     tSummon.nPetType = nPetType;
     tSummon.nFlags |= 1;
     tSummon.nX = UnitGetGameX(hUnit);
     tSummon.nY = UnitGetGameY(hUnit);
-    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwPetMax, nSkillId, nSkillLevel);
-    UNIT* hItem = Validate(ptGame, hUnit);
+    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwPetMax, nSkillId, nSkillLevel);
+    UNIT* hItem = SUNIT_GetTargetUnit(ptGame, hUnit);
     unsigned char nBodyLoc;
     unsigned char nBodyLoc2;
     sub_0000000140A42160(hItem, &nBodyLoc, &nBodyLoc2);
@@ -107,7 +110,7 @@ int sub_0000000140E2D8F0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (0)
         sub_0000000140BBFFF0(&added);
     sub_0000000140E32300(ptGame, hUnit, hGolem, nSkillId, nSkillLevel, GetUnitCastId(hUnit));
-    sub_0000000140C77800(UnitGetClient(hUnit), hGolem);
+    SCMD_SendUnitLifeAndPositionUpdate(UnitGetClient(hUnit), hGolem);
     sub_0000000140E7F4E0(ptGame, hGolem, 0, UnitGetTargetListNo(hUnit));
     return 1;
 }

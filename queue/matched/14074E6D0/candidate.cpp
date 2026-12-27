@@ -20,7 +20,7 @@ struct Object_14074E6D0_3;
 struct Object_14074F5A0;
 struct Object_14088DBF0;
 struct Object_1409F4B40;
-struct Object_140A6D450;
+struct D2InventoryStrc;
 struct UNIT;
 struct Unk_14010F420_UI;
 struct Widget;
@@ -67,7 +67,7 @@ struct Object_14074F5A0
 struct D2ItemsTxt
 {
     char _unk0x00[0x1B5];
-    unsigned char n1B5;                     // 0x1B5
+    unsigned char bBuyStack;            // 0x1B5
 };
 
 D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
@@ -75,7 +75,7 @@ void* sub_000000014033DC20(void*);   // 0x000000014033DC20
 // iblis: differs the class name of a placeholder constructor is not the function's name
 int UnitGetControlIndex();   // 0x0000000140367E00
 bool sub_000000014036AEC0();   // 0x000000014036AEC0
-bool sub_00000001403975D0(void*);   // 0x00000001403975D0
+bool empty(void*);   // 0x00000001403975D0
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void sub_00000001404035E0(int, unsigned char);   // 0x00000001404035E0
 int sub_00000001404B81F0(void*, void*, int, unsigned char, int, unsigned char);   // 0x00000001404B81F0
@@ -92,7 +92,7 @@ void* GetItemInCursor();   // 0x000000014054CA80
 void* sub_00000001406014D0(void*, void*, int, int);   // 0x00000001406014D0
 void* sub_0000000140699530(void*);   // 0x0000000140699530
 void* sub_0000000140699560(void*);   // 0x0000000140699560
-void* sub_0000000140699710(void*);   // 0x0000000140699710
+void* get(void*);   // 0x0000000140699710
 void* sub_000000014069F740(void*);   // 0x000000014069F740
 void* sub_000000014072BAE0(void*, void*);   // 0x000000014072BAE0
 void sub_000000014074DE30(void*, void*, void*, unsigned char, unsigned char, unsigned char);   // 0x000000014074DE30
@@ -103,12 +103,14 @@ int sub_000000014074F4F0(void*);   // 0x000000014074F4F0
 void sub_000000014074F5A0(Object_14074F5A0*, unsigned char);   // 0x000000014074F5A0
 void* sub_000000014088DBF0(Object_14088DBF0*);   // 0x000000014088DBF0
 void* sub_000000014088DC80(void*, void*);   // 0x000000014088DC80
+// iblis: differs the types here are placeholders, and the code is the same
 D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140A72B50(unsigned char, unsigned char, int, UNIT*);   // 0x0000000140A72B50
 bool sub_000000014158EA50();   // 0x000000014158EA50
 bool GetRenderingToHD();   // 0x000000014158F0B0
@@ -135,7 +137,7 @@ void sub_000000014074E6D0(Object_14074F5A0* pArg1, Object_14074E6D0_1* pArg2)
     Fn_14074E6D0 pLocal7;
     Object_14074E6D0_2 tLocal8;
     int nLocal9;
-    switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
+    switch ((unsigned long long)get(&pArg2->n88))
     {
     case 0xBDF8DAFF2E44666FULL:
         pLocal7 = pArg1->p00->p40;
@@ -145,7 +147,7 @@ void sub_000000014074E6D0(Object_14074F5A0* pArg1, Object_14074E6D0_1* pArg2)
             bLocal4 = sub_000000014074EF90(pArg1, 0);
         break;
     case 0x2D5172CAC7C938CULL:
-        pLocal6 = INVENTORYGetHandItem((Object_140A6D450*)UNITS_GetInventory((Object_1409F4B40*)UnitGetControl(UnitGetControlIndex()), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\VendorPanel.cpp", 524));
+        pLocal6 = INVENTORYGetHandItem((D2InventoryStrc*)UNITS_GetInventory((Object_1409F4B40*)UnitGetControl(UnitGetControlIndex()), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\VendorPanel.cpp", 524));
         if (!pLocal6)
         {
             if (nLocal3 == 0 || nLocal3 == 1)
@@ -195,7 +197,7 @@ void sub_000000014074E6D0(Object_14074F5A0* pArg1, Object_14074E6D0_1* pArg2)
                         D2ItemsTxt* pLocal15 = DataTables_GetItemsTxt(nLocal5, UnitGetClassEx(pLocal14, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\VendorPanel.cpp", 578));
                         int nLocal16;
                         bool bLocal17;
-                        if (pLocal15 && pLocal15->n1B5 && (nLocal16 = (short)sub_00000001404B9340(), (bLocal17 = sub_000000014036AEC0(), sub_0000000140A72B50(nLocal5, bLocal17, nLocal16, pLocal14))) && sub_000000014074F420(pArg1, pLocal14, 1))
+                        if (pLocal15 && pLocal15->bBuyStack && (nLocal16 = (short)sub_00000001404B9340(), (bLocal17 = sub_000000014036AEC0(), sub_0000000140A72B50(nLocal5, bLocal17, nLocal16, pLocal14))) && sub_000000014074F420(pArg1, pLocal14, 1))
                         {
                             Unk_14010F420_UI* pLocal18 = GetPropertyStore();
                             int nLocal19 = 1;
@@ -252,9 +254,9 @@ void sub_000000014074E6D0(Object_14074F5A0* pArg1, Object_14074E6D0_1* pArg2)
                 {
                     bool bLocal26 = sub_000000014158F0F0();
                     bool bLocal27 = GetRenderingToHD();
-                    if (!sub_00000001403975D0(&pArg1->n170) && bLocal27 && !bLocal26)
+                    if (!empty(&pArg1->n170) && bLocal27 && !bLocal26)
                         sub_00000001406014D0(sub_000000014033DC20(&pArg1->n170), nullptr, 0, 0);
-                    else if (!sub_00000001403975D0(&pArg1->n198) && (bLocal26 || !bLocal27))
+                    else if (!empty(&pArg1->n198) && (bLocal26 || !bLocal27))
                         sub_00000001406014D0(sub_000000014033DC20(&pArg1->n198), nullptr, 0, 0);
                     sub_000000014074F5A0(pArg1, 0);
                     sub_00000001404B96A0();

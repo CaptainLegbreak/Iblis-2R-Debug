@@ -17,7 +17,7 @@ struct D2AssertSite;
 struct Object_140A65CD0_1;
 struct ROOM;
 struct UNIT;
-struct Object_1409EE020;
+struct D2DynamicPathStrc;
 struct Object_1409EE020_1;
 struct Object_1409EE020_2;
 struct D2Coord
@@ -25,10 +25,10 @@ struct D2Coord
     unsigned short wX;                  // 0x00
     unsigned short wY;                  // 0x02
 };
-struct Object_1409EE020
+struct D2DynamicPathStrc
 {
-    unsigned int n00;                   // 0x00
-    unsigned int n04;                   // 0x04
+    unsigned int dwPrecisionX;          // 0x00
+    unsigned int dwPrecisionY;          // 0x04
     char _unk0x08[0x8];
     unsigned short n10;                 // 0x10
     unsigned short n12;                 // 0x12
@@ -65,11 +65,11 @@ int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_0000000140A65CD0(Object_140A65CD0_1*, int, int);   // 0x0000000140A65CD0
 
 // 0x00000001409EE020
-int sub_00000001409EE020(Object_1409EE020* pArg1, void* pArg2)
+int sub_00000001409EE020(D2DynamicPathStrc* pArg1, void* pArg2)
 {
     D2Coord tStart;
-    tStart.wX = (unsigned short)(pArg1->n00 >> 16);
-    tStart.wY = (unsigned short)(pArg1->n04 >> 16);
+    tStart.wX = (unsigned short)(pArg1->dwPrecisionX >> 16);
+    tStart.wY = (unsigned short)(pArg1->dwPrecisionY >> 16);
     pArg1->n30 = 0;
     if (pArg1->p70)
     {

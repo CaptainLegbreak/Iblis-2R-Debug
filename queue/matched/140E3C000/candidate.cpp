@@ -1,7 +1,5 @@
 // An aura's strike at one unit it found; counts the ones it hit.
 struct D2GameStrc;
-struct Object_1401B5340;
-struct Object_140E358C0;
 struct UNIT;
 struct D2AuraCallbackStrc
 {
@@ -18,7 +16,8 @@ struct D2AuraHitStrc
     int nHits;                              // 0x0C
 };
 
-int ApplyEffect(Object_140E358C0*, Object_1401B5340*, UNIT*, int, int, int);   // 0x0000000140E358C0
+int ApplyEffect(D2GameStrc*, UNIT*, UNIT*, int, int, int);   // 0x0000000140E358C0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E3C000
 int sub_0000000140E3C000(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit)
@@ -26,7 +25,7 @@ int sub_0000000140E3C000(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit)
     D2AuraHitStrc* ptHit = (D2AuraHitStrc*)pAuraCallback->pArgs;
     D2GameStrc* ptGame = pAuraCallback->pGame;
     UNIT* hOwner = pAuraCallback->pOwner;
-    int nResult = ApplyEffect((Object_140E358C0*)ptGame, (Object_1401B5340*)hOwner, hUnit, ptHit->nSkillId, ptHit->nSkillLevel, 0);
+    int nResult = ApplyEffect((D2GameStrc*)ptGame, (UNIT*)hOwner, hUnit, ptHit->nSkillId, ptHit->nSkillLevel, 0);
     if (nResult)
         ++ptHit->nHits;
     return nResult;

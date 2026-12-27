@@ -8,19 +8,19 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_1409A8770;
-struct Object_1409A8770_1;
-struct Object_1409A8770_1
+struct D2SkillStrc;
+struct D2DrlgStrc;
+struct D2DrlgStrc
 {
     char _unk0x00[0x888];
-    Object_1409A8770* p888;                 // 0x888
+    D2SkillStrc* p888;                  // 0x888
 };
-struct Object_1409A8770
+struct D2SkillStrc
 {
     char _unk0x00[0x24];
     unsigned char n24;                      // 0x24
     char _unk0x25[0x193];
-    Object_1409A8770* p1B8;                 // 0x1B8
+    D2SkillStrc* p1B8;                  // 0x1B8
 };
 
 void sub_00000001409A7A00();   // 0x00000001409A7A00
@@ -28,9 +28,9 @@ void sub_00000001409AC000();   // 0x00000001409AC000
 int sub_0000000140A2B380(void*, void*, int);   // 0x0000000140A2B380
 
 // 0x00000001409A8770
-void sub_00000001409A8770(Object_1409A8770_1* pArg1, Object_1409A8770* pArg2)
+void sub_00000001409A8770(D2DrlgStrc* pArg1, D2SkillStrc* pArg2)
 {
-    Object_1409A8770* pLocal1 = pArg1->p888;
+    D2SkillStrc* pLocal1 = pArg1->p888;
     while (pLocal1)
     {
         if ((pArg2 != pLocal1 && !sub_0000000140A2B380(&pArg2->n24, &pLocal1->n24, -1) ? 0 : 1) == 0)

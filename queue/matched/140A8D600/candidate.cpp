@@ -3,9 +3,8 @@
 struct D2DataTablesStrc;
 struct Element_1403A7050;
 struct Element_140ABC840;
-struct Object_140A8D600;
 struct Object_140A8D600_1;
-struct Object_140A8D600
+struct D2DataTablesStrc
 {
     char _unk0x00[0xF58];
     unsigned char nF58;                 // 0xF58
@@ -35,7 +34,7 @@ void* sub_0000000140AD1EB0(void*);   // 0x0000000140AD1EB0
 // 0x0000000140A8D600
 void* DATATBLS_GetMonSoundsTxtRecordFromMonsterId(unsigned char nArg1, int nArg2)
 {
-    Object_140A8D600* pLocal1 = (Object_140A8D600*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     if ((void*)(long long)nArg2 >= sub_00000001403A9670(&pLocal1->nF58))
     {
         return 0;

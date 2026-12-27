@@ -8,20 +8,18 @@
 
 struct D2ItemsTxt;
 struct D2UnitStrc;
-struct Object_140E03880;
+struct D2GameStrc;
 struct ROOM;
 struct UNIT;
-struct Object_140BAB440;
 struct Object_140BAB440_1;
 struct Object_140BAB440_2;
-struct Object_140BAB440_3;
 struct Object_140BAB440_4;
-struct Object_140BAB440
+struct D2GameStrc
 {
     char _unk0x00[0x104];
-    unsigned char n104;                 // 0x104
+    unsigned char bDifficultyLevel;     // 0x104
     char _unk0x105[0x1];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140BAB440_2
 {
@@ -34,7 +32,7 @@ struct Object_140BAB440_1
     char _unk0x38[0x88];
     Object_140BAB440_2 aC0[1];
 };
-struct Object_140BAB440_3
+struct D2ItemsTxt
 {
     char _unk0x00[0x10D];
     unsigned char n10D;                 // 0x10D
@@ -66,7 +64,8 @@ void* sub_0000000140A8EAC0(unsigned char, unsigned short, int);   // 0x000000014
 int sub_0000000140BB9C60(void*, void*, int);   // 0x0000000140BB9C60
 int sub_0000000140C09330(UNIT*, int);   // 0x0000000140C09330
 void sub_0000000140C0C4D0(void*, void*, void*, unsigned short, int, int, int, void*, void*, int);   // 0x0000000140C0C4D0
-void sub_0000000140C98F80(Object_140E03880*, D2UnitStrc*);   // 0x0000000140C98F80
+void sub_0000000140C98F80(D2GameStrc*, D2UnitStrc*);   // 0x0000000140C98F80
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140CA3EF0(void*, void*, int, int, int, int, int, unsigned short);   // 0x0000000140CA3EF0
 // iblis: differs the result is used here
 void* sub_0000000140F44550(unsigned short);   // 0x0000000140F44550
@@ -79,7 +78,7 @@ extern "C" int fclose(void*);
 extern int g_0000000145D0C6B0[];   // 0x0000000145D0C6B0
 
 // 0x0000000140BAB440
-int sub_0000000140BAB440(Object_140BAB440* pArg1, void* pArg2, void* pArg3)
+int sub_0000000140BAB440(D2GameStrc* pArg1, void* pArg2, void* pArg3)
 {
     short nLocal1 = 0;
     int nLocal2 = 1;
@@ -87,7 +86,7 @@ int sub_0000000140BAB440(Object_140BAB440* pArg1, void* pArg2, void* pArg3)
     unsigned char nLocal4 = 0;
     int nLocal5 = 0;
     int nLocal6 = 0;
-    int nLocal7 = pArg1->n104;
+    int nLocal7 = pArg1->bDifficultyLevel;
     char aLocal12[256] = "TestTreasure.txt";
     char aLocal8[128];
     sub_0000000140366AB0(aLocal8, pArg3);
@@ -196,7 +195,7 @@ int sub_0000000140BAB440(Object_140BAB440* pArg1, void* pArg2, void* pArg3)
         return 0;
     }
     int nLocal17 = RoomGetLevelID(pLocal13);
-    Object_140BAB440_1* ptMonsterStats = (Object_140BAB440_1*)sub_00000001403A85A0(pArg1->n106, nLocal1);
+    Object_140BAB440_1* ptMonsterStats = (Object_140BAB440_1*)sub_00000001403A85A0(pArg1->gameVersion, nLocal1);
 #line 1101 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp"
     D2_ASSERT_TEXT(ptMonsterStats, "ptMonsterStats");
     int nLocal19 = sub_0000000140C09330((UNIT*)pLocal16, nLocal17);
@@ -221,8 +220,8 @@ int sub_0000000140BAB440(Object_140BAB440* pArg1, void* pArg2, void* pArg3)
                 continue;
             }
             int nLocal26 = UnitGetClassEx((UNIT*)pLocal25, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0x479);
-            unsigned char nLocal27 = pArg1->n106;
-            Object_140BAB440_3* ptItemStats = (Object_140BAB440_3*)DataTables_GetItemsTxt(nLocal27, nLocal26);
+            unsigned char nLocal27 = pArg1->gameVersion;
+            D2ItemsTxt* ptItemStats = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal27, nLocal26);
 #line 1146 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp"
             D2_ASSERT_TEXT(ptItemStats, "ptItemStats");
             if (!ptItemStats)
@@ -245,7 +244,7 @@ int sub_0000000140BAB440(Object_140BAB440* pArg1, void* pArg2, void* pArg3)
             }
             int nLocal31 = ptItemStats->n10D;
             char aLocal33[32];
-            void* pLocal32 = sub_0000000140924740(pArg1->n106, (UNIT*)pLocal25, (unsigned char*)aLocal33, 32);
+            void* pLocal32 = sub_0000000140924740(pArg1->gameVersion, (UNIT*)pLocal25, (unsigned char*)aLocal33, 32);
             fprintf(pLocal20, (void*)"%d\t%s\t%d\t%s\t%d\n", nLocal24, pLocal32, nLocal31, g_0000000145D0C6B0 + nLocal29, nLocal30);
         }
         if (nLocal6)
@@ -273,7 +272,7 @@ int sub_0000000140BAB440(Object_140BAB440* pArg1, void* pArg2, void* pArg3)
             for (; nLocal37 < 3; ++nLocal37)
             {
                 unsigned short nLocal38 = ((unsigned short*)(&ptMonsterStats->aC0[nLocal36]))[nLocal37];
-                Object_140BAB440_4* pLocal39 = (Object_140BAB440_4*)sub_0000000140A8EAC0(pArg1->n106, nLocal38, 0);
+                Object_140BAB440_4* pLocal39 = (Object_140BAB440_4*)sub_0000000140A8EAC0(pArg1->gameVersion, nLocal38, 0);
                 if (pLocal39)
                 {
                     fprintf(pLocal20, (void*)"Difficulty %d Index %d Class %s\n", nLocal36, nLocal37, &pLocal39->n50);
@@ -284,7 +283,7 @@ int sub_0000000140BAB440(Object_140BAB440* pArg1, void* pArg2, void* pArg3)
     int nLocal40 = UnitGetIdEx((UNIT*)pLocal16, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0x4BA);
     void* pLocal41 = UnitGetRoom((UNIT*)pLocal16);
     sub_000000014090CBB0((ROOM*)pLocal41, 1, nLocal40);
-    sub_0000000140C98F80((Object_140E03880*)pArg1, (D2UnitStrc*)pLocal16);
+    sub_0000000140C98F80((D2GameStrc*)pArg1, (D2UnitStrc*)pLocal16);
     fclose(pLocal20);
     return 1;
 }

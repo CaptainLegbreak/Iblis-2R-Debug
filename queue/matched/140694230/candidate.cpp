@@ -2,8 +2,6 @@
 
 struct D2DynamicPathStrc;
 struct D2SeedStrc;
-struct Object_1409E9060;
-struct Object_1409E9090;
 struct Object_140A3EBC0;
 struct Record_1400C5F30;
 struct UNIT;
@@ -23,11 +21,15 @@ extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* UnitGetEnemy(UNIT*);   // 0x000000014039EF70
+// iblis: differs the types here are placeholders, and the code is the same
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_000000014061BDA0(UNIT*, int, int, int, int, int, int, int, int);   // 0x000000014061BDA0
-int sub_00000001409E9060(Object_1409E9060*);   // 0x00000001409E9060
-int sub_00000001409E9090(Object_1409E9090*);   // 0x00000001409E9090
+int sub_00000001409E9060(D2DynamicPathStrc*);   // 0x00000001409E9060
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_00000001409E9090(D2DynamicPathStrc*);   // 0x00000001409E9090
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
@@ -66,8 +68,8 @@ void sub_0000000140694230(UNIT* pArg1, int nArg2, int nArg3)
     int nLocal8;
     if (!pLocal6)
     {
-        nLocal7 = sub_00000001409E9060((Object_1409E9060*)pLocal5);
-        nLocal8 = sub_00000001409E9090((Object_1409E9090*)pLocal5);
+        nLocal7 = sub_00000001409E9060((D2DynamicPathStrc*)pLocal5);
+        nLocal8 = sub_00000001409E9090((D2DynamicPathStrc*)pLocal5);
     }
     else
     {

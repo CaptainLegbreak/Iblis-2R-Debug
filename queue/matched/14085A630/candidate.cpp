@@ -6,11 +6,11 @@ struct Object_14085A120;
 struct Object_14085F2F0;
 struct Object_14085FAF0;
 struct UNIT;
-struct Object_14085A630;
+struct D2SkillsTxt;
 struct Object_14085A630_1;
 struct Object_14085A630_2;
 struct Object_14085A630_3;
-struct Object_14085A630
+struct D2SkillsTxt
 {
     char _unk0x00[0x112];
     char n112;                          // 0x112
@@ -55,11 +55,12 @@ void sub_000000014085F930(void*);   // 0x000000014085F930
 void* sub_000000014085FA60(void*);   // 0x000000014085FA60
 void sub_000000014085FAF0(Object_14085FAF0*);   // 0x000000014085FAF0
 void sub_00000001408618D0(void*, void*);   // 0x00000001408618D0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140F44550(unsigned short);   // 0x0000000140F44550
 void* StrGetStringByKey(void*);   // 0x0000000140F44630
 
 // 0x000000014085A630
-void sub_000000014085A630(void* pArg1, void* pArg2, Object_14085A630* pArg3, unsigned short nArg4, unsigned short nArg5, unsigned char nArg6)
+void sub_000000014085A630(void* pArg1, void* pArg2, D2SkillsTxt* pArg3, unsigned short nArg4, unsigned short nArg5, unsigned char nArg6)
 {
     int nLocal1 = pArg3->n112;
     unsigned char nLocal2 = 1;

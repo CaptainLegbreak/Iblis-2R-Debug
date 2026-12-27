@@ -4,28 +4,23 @@ struct D2GameStrc;
 struct D2QuestDataStrc;
 struct Game;
 struct Object_14090BA80;
-struct Object_1409F7650;
-struct Object_1409F7650_1;
-struct Object_140C992A0_2;
-struct Object_140C9B880;
-struct Object_140E10680_2;
-struct ROOM;
 struct UNIT;
+struct Object_1409F7650_1;
+struct Object_140C9B880;
+struct ROOM;
 struct Unit;
-struct Object_140E0AA20;
 struct Object_140E0AA20_1;
 struct Object_140E0AA20_2;
 struct Object_140E0AA20_3;
 struct Object_140E0AA20_4;
-struct Object_140E0AA20_5;
-struct Object_140E0AA20
+struct D2QuestDataStrc
 {
     char _unk0x00[0x8];
-    Object_140E0AA20_5* p08;            // 0x08
+    D2GameStrc* pGame;                  // 0x08
     char _unk0x10[0xC];
-    unsigned char n1C;                  // 0x1C
+    unsigned char nStatusFlags;         // 0x1C
     char _unk0x1D[0x3];
-    unsigned char n20;                  // 0x20
+    unsigned char tState;               // 0x20
 };
 struct Object_140E0AA20_3
 {
@@ -59,10 +54,10 @@ struct Object_140E0AA20_2
     int n00;                            // 0x00
     int n04;                            // 0x04
 };
-struct Object_140E0AA20_5
+struct D2GameStrc
 {
     char _unk0x00[0x170];
-    int n170;                           // 0x170
+    int nFrame;                         // 0x170
 };
 
 void DUNGEON_GetAdjacentRoomsListFromRoom(Object_14090BA80*, void**, int*);   // 0x000000014090BA80
@@ -77,31 +72,35 @@ int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
 // iblis: differs the object is seen here through a placeholder type of this unit
-void UNITS_GetCoords(Object_1409F7650*, Object_1409F7650_1*);   // 0x00000001409F7650
+void UNITS_GetCoords(UNIT*, Object_1409F7650_1*);   // 0x00000001409F7650
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 void* sub_0000000140BC9360(void*, void*);   // 0x0000000140BC9360
 // iblis: differs the object is seen here through a placeholder type of this unit
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
-void* sub_0000000140C98E50(int, int, int, int, Object_140C992A0_2*, void*, unsigned short, int, int, void*);   // 0x0000000140C98E50
+void* sub_0000000140C98E50(int, int, int, int, D2GameStrc*, void*, unsigned short, int, int, void*);   // 0x0000000140C98E50
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* SUNIT_IterateUnitsOfType(Object_140C9B880*, int, void*, void*);   // 0x0000000140C9B880
 D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc*, int);   // 0x0000000140D9F660
 void QUESTS_UnitIterate(D2QuestDataStrc*, int, UNIT*, int(*)(D2GameStrc*,UNIT*,void*), bool);   // 0x0000000140DA0340
 void QUESTS_GetFreePosition(void*, void*, void*, int, int, void*, int, int);   // 0x0000000140DA0C40
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140E0FBD0(void*, void*, void*);   // 0x0000000140E0FBD0
 int sub_0000000140E105D0(void*, void*, void*);   // 0x0000000140E105D0
-int sub_0000000140E10680(Object_140E10680_2*, UNIT*);   // 0x0000000140E10680
+int sub_0000000140E10680(D2QuestDataStrc*, UNIT*);   // 0x0000000140E10680
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140E111A0(void*, void*, void*);   // 0x0000000140E111A0
 int ACT5Q2_UnitIterate_AttachCompletionSound(D2GameStrc*, UNIT*, void*);   // 0x0000000140E11230
 
 // 0x0000000140E0AA20
 void sub_0000000140E0AA20(void* pArg1, void* pArg2, void* pArg3)
 {
-    Object_140E0AA20* pLocal1 = (Object_140E0AA20*)QUESTS_GetQuestData((D2GameStrc*)pArg1, 32);
+    D2QuestDataStrc* pLocal1 = (D2QuestDataStrc*)QUESTS_GetQuestData((D2GameStrc*)pArg1, 32);
     if (pLocal1)
     {
-        Object_140E0AA20_1* pLocal2 = (Object_140E0AA20_1*)(&pLocal1->n20);
-        int nLocal3 = sub_0000000140E10680((Object_140E10680_2*)pLocal1, (UNIT*)pArg3);
+        Object_140E0AA20_1* pLocal2 = (Object_140E0AA20_1*)(&pLocal1->tState);
+        int nLocal3 = sub_0000000140E10680((D2QuestDataStrc*)pLocal1, (UNIT*)pArg3);
         if (nLocal3 >= 0)
         {
             if (pLocal2->a10E[nLocal3] == 1)
@@ -133,7 +132,7 @@ void sub_0000000140E0AA20(void* pArg1, void* pArg2, void* pArg3)
                                 continue;
                             }
                             pLocal5 = UnitGetRoom((UNIT*)pLocal11);
-                            UNITS_GetCoords((Object_1409F7650*)pLocal11, (Object_1409F7650_1*)(&tLocal4));
+                            UNITS_GetCoords((UNIT*)pLocal11, (Object_1409F7650_1*)(&tLocal4));
                             tLocal4.n00 += 2;
                             nLocal7 = 1;
                             break;
@@ -148,21 +147,21 @@ void sub_0000000140E0AA20(void* pArg1, void* pArg2, void* pArg3)
             }
             pLocal2->a10E[nLocal3] = 1;
             void* pLocal12 = COLLISION_GetRoomBySubTileCoordinates((ROOM*)pLocal5, tLocal4.n00, tLocal4.n04);
-            void* pLocal13 = sub_0000000140C98E50(2, 189, tLocal4.n00, tLocal4.n04, (Object_140C992A0_2*)pLocal1->p08, pLocal12, 1, 1, 0, 0);
+            void* pLocal13 = sub_0000000140C98E50(2, 189, tLocal4.n00, tLocal4.n04, (D2GameStrc*)pLocal1->pGame, pLocal12, 1, 1, 0, 0);
             if (!pLocal13)
             {
-                pLocal13 = sub_0000000140C98E50(2, 189, tLocal4.n00 - 2, tLocal4.n04, (Object_140C992A0_2*)pLocal1->p08, pLocal12, 1, 1, 0, 0);
+                pLocal13 = sub_0000000140C98E50(2, 189, tLocal4.n00 - 2, tLocal4.n04, (D2GameStrc*)pLocal1->pGame, pLocal12, 1, 1, 0, 0);
                 if (!pLocal13 && pLocal12)
                 {
                     void* pLocal14 = pLocal12;
                     QUESTS_GetFreePosition(pArg1, pLocal12, &tLocal4, 2, 0x8000, &pLocal14, 17, 100);
                     if (pLocal14)
                     {
-                        pLocal13 = sub_0000000140C98E50(2, 189, tLocal4.n00, tLocal4.n04, (Object_140C992A0_2*)pLocal1->p08, pLocal14, 1, 1, 0, 0);
+                        pLocal13 = sub_0000000140C98E50(2, 189, tLocal4.n00, tLocal4.n04, (D2GameStrc*)pLocal1->pGame, pLocal14, 1, 1, 0, 0);
                     }
                     else
                     {
-                        pLocal13 = sub_0000000140C98E50(2, 189, tLocal4.n00, tLocal4.n04, (Object_140C992A0_2*)pLocal1->p08, pLocal12, 1, 1, 0, 0);
+                        pLocal13 = sub_0000000140C98E50(2, 189, tLocal4.n00, tLocal4.n04, (D2GameStrc*)pLocal1->pGame, pLocal12, 1, 1, 0, 0);
                     }
                 }
             }
@@ -170,7 +169,7 @@ void sub_0000000140E0AA20(void* pArg1, void* pArg2, void* pArg3)
             {
                 pLocal2->aF8[nLocal3] = 1;
                 pLocal2->aEC[nLocal3] = UnitGetIdEx((UNIT*)pLocal13, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q2.cpp", 961);
-                EVENT_SetEvent((Game*)pLocal1->p08, (Unit*)pLocal13, 7, pLocal1->p08->n170 + 25, 0, 0, 0);
+                EVENT_SetEvent((Game*)pLocal1->pGame, (Unit*)pLocal13, 7, pLocal1->pGame->nFrame + 25, 0, 0, 0);
                 DUNGEON_ToggleHasPortalFlag(UnitGetRoom((UNIT*)pLocal13), 0);
             }
             void* pLocal15 = sub_0000000140BC9360(pArg1, pArg2);
@@ -178,7 +177,7 @@ void sub_0000000140E0AA20(void* pArg1, void* pArg2, void* pArg3)
             {
                 if (pLocal2->nAC > 11)
                 {
-                    pLocal1->n1C = 0;
+                    pLocal1->nStatusFlags = 0;
                     QUESTS_UnitIterate((D2QuestDataStrc*)pLocal1, 3, 0, (int(*)(D2GameStrc*,UNIT*,void*))sub_0000000140E0FBD0, 1);
                     if (!sub_00000001409A5180((void**)pLocal15, 36, 0) && !sub_00000001409A5180((void**)pLocal15, 36, 1))
                     {
@@ -216,7 +215,7 @@ void sub_0000000140E0AA20(void* pArg1, void* pArg2, void* pArg3)
             }
             if (pLocal2->nA8 < 5)
             {
-                pLocal1->n1C = 32;
+                pLocal1->nStatusFlags = 32;
                 QUESTS_UnitIterate((D2QuestDataStrc*)pLocal1, 2, 0, (int(*)(D2GameStrc*,UNIT*,void*))sub_0000000140E0FBD0, 1);
             }
             pLocal2->n84 = 0;

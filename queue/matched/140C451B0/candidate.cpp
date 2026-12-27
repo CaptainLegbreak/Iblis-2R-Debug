@@ -1,7 +1,7 @@
 // A hit that fires missiles: one from where it hit, and one at each unit around, as many as its class says.
 #include "D2Assert.h"
 
-struct Object_140BEEDA0_2;
+struct D2GameStrc;
 struct Record_1400C5F30;
 struct UNIT;
 // iblis: std:c++17
@@ -134,6 +134,7 @@ struct D2MissileGroupStrc
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001403361E0(void* pMemory, int nBytes);   // 0x00000001403361E0
 // iblis: differs the records it takes are written out in this unit
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
@@ -142,7 +143,9 @@ int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int sub_0000000140AE7410(unsigned char, void*, void*, int, int, int);   // 0x0000000140AE7410
-void* sub_0000000140BEEDA0(Object_140BEEDA0_2*, UNIT*, int, int, int);   // 0x0000000140BEEDA0
+// iblis: differs the types here are placeholders, and the code is the same
+void* sub_0000000140BEEDA0(D2GameStrc*, UNIT*, int, int, int);   // 0x0000000140BEEDA0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140C9D9E0(void*, void*, void*);   // 0x0000000140C9D9E0
 void sub_0000000140BEEEB0(void*, void*);   // 0x0000000140BEEEB0
 
@@ -185,7 +188,7 @@ int MISSMODE_SrvHit_FireAtUnitsAround(D2GameStrc* ptGame, UNIT* hMissile, UNIT* 
         int nRange = sub_0000000140AE7410(ptGame->gameVersion, hMissile, SUNIT_GetOwner(ptGame, hMissile), ptStats->dwHoming, UnitGetClassEx(hMissile, __FILE__, __LINE__), sub_0000000140AF0030(hMissile));
         int nSubMissile = ptStats->nHitSubMissile[1] >= 0 ? ptStats->nHitSubMissile[1] : ptStats->nHitSubMissile[0];
         tMissile.n20 = nSubMissile;
-        D2UnitListStrc* ptUnits = (D2UnitListStrc*)sub_0000000140BEEDA0((Object_140BEEDA0_2*)ptGame, hMissile, nRange, UnitGetGameX(hMissile), UnitGetGameY(hMissile));
+        D2UnitListStrc* ptUnits = (D2UnitListStrc*)sub_0000000140BEEDA0((D2GameStrc*)ptGame, hMissile, nRange, UnitGetGameX(hMissile), UnitGetGameY(hMissile));
         if (ptUnits)
         {
             int nCount = 0;

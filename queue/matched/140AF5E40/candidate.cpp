@@ -1,7 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct D2DynamicPathStrc;
-struct Object_1409E85E0;
 struct ROOM;
 struct Record_1400C5F30;
 struct UNIT;
@@ -15,13 +14,16 @@ int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_00000001409A2E60(unsigned char, ROOM*, int, int, int(*)(bool,void*,void*), void*, int, int);   // 0x00000001409A2E60
-void sub_00000001409E85E0(Object_1409E85E0*, int, void*, int);   // 0x00000001409E85E0
+void sub_00000001409E85E0(D2DynamicPathStrc*, int, void*, int);   // 0x00000001409E85E0
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned short sub_00000001409E9C70(void*);   // 0x00000001409E9C70
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void UNITS_ChangeAnimMode(UNIT*, int);   // 0x00000001409F82D0
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned short COLLISION_CheckMask(ROOM*, int, int, int);   // 0x0000000140A35560
 int sub_0000000140AF0490(UNIT*);   // 0x0000000140AF0490
 void sub_0000000140AF0560(UNIT*, int);   // 0x0000000140AF0560
@@ -94,7 +96,7 @@ bool sub_0000000140AF5E40(UNIT* pArg1, int nArg2, void* pArg3, void* pArg4)
             sub_0000000140AF0560(pArg1, 0);
         sub_0000000140AF5DE0(pArg1, 0);
         UNITS_ChangeAnimMode(pArg1, 0);
-        sub_00000001409E85E0((Object_1409E85E0*)pLocal2, 0, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp", 0xA07);
+        sub_00000001409E85E0((D2DynamicPathStrc*)pLocal2, 0, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp", 0xA07);
         bool bLocal21 = true;
         sub_0000000140AFD6A0(pArg3);
         return bLocal21;

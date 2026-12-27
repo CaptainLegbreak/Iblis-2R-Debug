@@ -8,22 +8,21 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2SeedStrc;
-struct Object_14090DF90;
+struct ROOM;
 struct Object_140D95480_1;
-struct Object_140D99CE0_1;
+struct D2GameStrc;
 struct Room;
-struct Object_140D8EE70;
-struct Object_140D8EE70_1;
+struct D2LevelsTxt;
 struct Object_140D8EE70_2;
-struct Object_140D8EE70_3;
+struct D2ObjectsTxt;
 struct Object_140D8EE70_4;
 struct Object_140D8EE70_5;
-struct Object_140D8EE70
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
-struct Object_140D8EE70_1
+struct D2LevelsTxt
 {
     char _unk0x00[0xED];
     unsigned char aED[8];
@@ -37,10 +36,10 @@ struct Object_140D8EE70_2
     char _unk0x0C[0x4];
     int n10;                            // 0x10
 };
-struct Object_140D8EE70_3
+struct D2ObjectsTxt
 {
     char _unk0x00[0x127];
-    unsigned char n127;                 // 0x127
+    unsigned char nOperateFlags;        // 0x127
 };
 struct Object_140D8EE70_4
 {
@@ -62,46 +61,49 @@ extern unsigned char g_0000000149EAA300;   // 0x0000000149EAA300
 int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int RoomGetLevelID(void*);   // 0x000000014090C630
 int sub_000000014090C740(void*);   // 0x000000014090C740
-void* sub_000000014090DF90(Object_14090DF90*);   // 0x000000014090DF90
+void* sub_000000014090DF90(ROOM*);   // 0x000000014090DF90
+// iblis: differs the types here are placeholders, and the code is the same
 void* DATATBLS_GetLevelsTxtRecord(unsigned char, int);   // 0x00000001409AF180
 void* sub_0000000140A82780(unsigned char, unsigned int);   // 0x0000000140A82780
 void* sub_0000000140A82820(unsigned char, unsigned int);   // 0x0000000140A82820
 // iblis: differs the caller takes 8 bytes
-int sub_0000000140D95480(Object_140D99CE0_1*, Room*, Object_140D95480_1*);   // 0x0000000140D95480
+int sub_0000000140D95480(D2GameStrc*, Room*, Object_140D95480_1*);   // 0x0000000140D95480
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140D95620(void*, void*);   // 0x0000000140D95620
-void* sub_0000000140D99CE0(Object_140D99CE0_1*, int);   // 0x0000000140D99CE0
+void* sub_0000000140D99CE0(D2GameStrc*, int);   // 0x0000000140D99CE0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140D8EE70
-void sub_0000000140D8EE70(Object_140D8EE70* pArg1, void* pArg2)
+void sub_0000000140D8EE70(D2GameStrc* pArg1, void* pArg2)
 {
     int nLocal1 = RoomGetLevelID(pArg2);
-    unsigned char nLocal2 = pArg1->n106;
-    Object_140D8EE70_1* ptLevelData = (Object_140D8EE70_1*)DATATBLS_GetLevelsTxtRecord(nLocal2, nLocal1);
+    unsigned char nLocal2 = pArg1->gameVersion;
+    D2LevelsTxt* ptLevelData = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(nLocal2, nLocal1);
 #line 2811 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
     D2_ASSERT_TEXT(ptLevelData, "ptLevelData != nullptr");
     if (g_0000000149EAA300)
     {
         sub_0000000140D95620(pArg1, pArg2);
     }
-    if (!sub_0000000140D95480((Object_140D99CE0_1*)pArg1, (Room*)pArg2, (Object_140D95480_1*)ptLevelData))
+    if (!sub_0000000140D95480((D2GameStrc*)pArg1, (Room*)pArg2, (Object_140D95480_1*)ptLevelData))
     {
         return;
     }
-    void* pLocal4 = sub_000000014090DF90((Object_14090DF90*)pArg2);
+    void* pLocal4 = sub_000000014090DF90((ROOM*)pArg2);
     int nLocal5 = 0;
     for (; nLocal5 < 8; ++nLocal5)
     {
         unsigned int nLocal6 = ptLevelData->aED[nLocal5];
         int nLocal7 = sub_0000000140491090((D2SeedStrc*)pLocal4, 100);
         int nLocal8 = sub_000000014090C740(pArg2);
-        Object_140D8EE70_2* pLocal9 = (Object_140D8EE70_2*)sub_0000000140D99CE0((Object_140D99CE0_1*)pArg1, nLocal8);
+        Object_140D8EE70_2* pLocal9 = (Object_140D8EE70_2*)sub_0000000140D99CE0((D2GameStrc*)pArg1, nLocal8);
         if (pLocal9->n08 > 0)
         {
             int nLocal10 = (pLocal9->n04 << 7) / pLocal9->n08;
             if (nLocal10 > 96 && !pLocal9->n10)
             {
-                Object_140D8EE70_3* pLocal11 = (Object_140D8EE70_3*)sub_0000000140A82780(pArg1->n106, nLocal6);
-                if (pLocal11->n127)
+                D2ObjectsTxt* pLocal11 = (D2ObjectsTxt*)sub_0000000140A82780(pArg1->gameVersion, nLocal6);
+                if (pLocal11->nOperateFlags)
                 {
                     nLocal7 = 100;
                 }
@@ -109,7 +111,7 @@ void sub_0000000140D8EE70(Object_140D8EE70* pArg1, void* pArg2)
         }
         if (nLocal6 && nLocal7 <= ptLevelData->aF5[nLocal5])
         {
-            Object_140D8EE70_4* pLocal12 = (Object_140D8EE70_4*)sub_0000000140A82820(pArg1->n106, nLocal6);
+            Object_140D8EE70_4* pLocal12 = (Object_140D8EE70_4*)sub_0000000140A82820(pArg1->gameVersion, nLocal6);
             if (pLocal12)
             {
                 int nLocal13 = sub_0000000140491090((D2SeedStrc*)pLocal4, 100);
@@ -123,7 +125,7 @@ void sub_0000000140D8EE70(Object_140D8EE70* pArg1, void* pArg2)
                         break;
                     }
                     nLocal14 += pLocal12->a28[nLocal15];
-                    Object_140D8EE70_5* pLocal17 = (Object_140D8EE70_5*)sub_0000000140A82780(pArg1->n106, nLocal16);
+                    Object_140D8EE70_5* pLocal17 = (Object_140D8EE70_5*)sub_0000000140A82780(pArg1->gameVersion, nLocal16);
                     if (nLocal13 < nLocal14 && pLocal17->n130 <= g_00000001499D7370)
                     {
                         unsigned int nLocal18 = nLocal16;

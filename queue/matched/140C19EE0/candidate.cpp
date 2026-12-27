@@ -1,9 +1,6 @@
 // A monster starts to die: drops its treasure, tells its area, and does what its kind does then.
 struct D2SeedStrc;
-struct Object_140B99640;
-struct Object_140C18590;
-struct Object_140C9B2D0;
-struct Object_140CAA5B0_1;
+struct D2GameStrc;
 struct ROOM;
 struct UNIT;
 // iblis: std:c++17
@@ -117,8 +114,10 @@ struct D2DifficultyLevelsTxt
 
 GameCreateInfo sub_0000000140C99B60(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140C99B60
 // iblis: differs the assert names this record gameCreateInfo; its type is written out in this unit
-int SUNIT_SetCombatMode(Object_140C9B2D0*, void*, int);   // 0x0000000140C9B2D0
-void MONSTERMODE_CleanupDeath(Object_140C18590*, void*, unsigned char);   // 0x0000000140C18590
+int SUNIT_SetCombatMode(D2GameStrc*, void*, int);   // 0x0000000140C9B2D0
+// iblis: differs the types here are placeholders, and the code is the same
+void MONSTERMODE_CleanupDeath(D2GameStrc*, void*, unsigned char);   // 0x0000000140C18590
+// iblis: differs the types here are placeholders, and the code is the same
 void MONSTERMODE_TryDropTreasure(D2GameStrc* ptGame, D2ModeChangeStrc* ptModeChange, int nArg3);   // 0x0000000140C17DE0
 // iblis: differs the records it takes are written out in this unit
 void MONSTERREGION_RecordMonsterKill(void*, void*);   // 0x0000000140D8A1E0
@@ -132,10 +131,12 @@ short sub_00000001403A8E10(unsigned char, int);   // 0x00000001403A8E10
 int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int GameGetNextCastId(Object_140B99640*);   // 0x0000000140B99640
+int GameGetNextCastId(D2GameStrc*);   // 0x0000000140B99640
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* sub_0000000140BF0E50(D2GameStrc*, int, UNIT*, int, int, int, int, int, int, int, int);   // 0x0000000140BF0E50
 void* DATATBLS_GetDifficultyLevelsTxtRecord(unsigned char, int);   // 0x0000000140924E60
 int DATATBLS_CalculateMonsterStatsByLevel(unsigned char, int, int, int, int, int, void*, int);   // 0x0000000140A8D820
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_000000014040F460(int, int, int, const char*, int);   // 0x000000014040F460
 // iblis: differs it returns a number, which is used here
@@ -150,7 +151,8 @@ int RoomGetLevelID(void*);   // 0x000000014090C630
 float sub_0000000140D8A670(D2GameStrc* ptGame, int nLevelId);   // 0x0000000140D8A670
 bool sub_0000000140CAA4F0(D2GameStrc* ptGame, D2SeedStrc* ptSeed, float fChance);   // 0x0000000140CAA4F0
 // iblis: differs the records it takes are written out in this unit
-unsigned char sub_0000000140CAA5B0(Object_140CAA5B0_1*);   // 0x0000000140CAA5B0
+unsigned char sub_0000000140CAA5B0(D2GameStrc*);   // 0x0000000140CAA5B0
+// iblis: differs the types here are placeholders, and the code is the same
 bool MonsterUniqueTestFlag(UNIT*, unsigned short);   // 0x0000000140A80620
 int sub_0000000140A0D700(unsigned char, int);   // 0x0000000140A0D700
 const int& sub_0000000140502C70(const int& nValue, const int& nLowest, const int& nHighest);   // 0x0000000140502C70
@@ -163,8 +165,8 @@ int MONSTERMODE_StartDeath(D2GameStrc* ptGame, D2ModeChangeStrc* ptModeChange)
 {
     UNIT* hUnit = ptModeChange->hUnit;
     const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
-    SUNIT_SetCombatMode((Object_140C9B2D0*)ptGame, hUnit, 0);
-    MONSTERMODE_CleanupDeath((Object_140C18590*)ptGame, hUnit, ptModeChange->b20);
+    SUNIT_SetCombatMode((D2GameStrc*)ptGame, hUnit, 0);
+    MONSTERMODE_CleanupDeath((D2GameStrc*)ptGame, hUnit, ptModeChange->b20);
     MONSTERMODE_TryDropTreasure(ptGame, ptModeChange, 0);
     MONSTERREGION_RecordMonsterKill(&ptGame->apRegions[0], hUnit);
     ROOM* hRoom = UnitGetRoom(hUnit);
@@ -179,7 +181,7 @@ int MONSTERMODE_StartDeath(D2GameStrc* ptGame, D2ModeChangeStrc* ptModeChange)
         {
             int nX = UnitGetGameX(hUnit);
             int nY = UnitGetGameY(hUnit);
-            int nCastId = GameGetNextCastId((Object_140B99640*)ptGame);
+            int nCastId = GameGetNextCastId((D2GameStrc*)ptGame);
             UNIT* hMissile = sub_0000000140BF0E50(ptGame, 117, hUnit, 0, 1, nCastId, 0, 0, nX, nY, 1);
             if (!hMissile)
                 break;
@@ -216,7 +218,7 @@ int MONSTERMODE_StartDeath(D2GameStrc* ptGame, D2ModeChangeStrc* ptModeChange)
         int nLevelId = RoomGetLevelID(hRoom);
         float fChance = sub_0000000140D8A670(ptGame, nLevelId);
         if (sub_0000000140CAA4F0(ptGame, UNITS_GetSeed(hUnit), fChance))
-            sub_0000000140CAA5B0((Object_140CAA5B0_1*)ptGame);
+            sub_0000000140CAA5B0((D2GameStrc*)ptGame);
     }
     else if (MonsterUniqueTestFlag(hUnit, 0x200))
     {

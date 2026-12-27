@@ -7,10 +7,10 @@ struct Vec2
     float y;                            // 0x04
 };
 struct alignas(8) Wide { Vec2 v; };
-struct Object_1409EDDC0_1
+struct D2DynamicPathStrc
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
+    int dwPrecisionX;                   // 0x00
+    int dwPrecisionY;                   // 0x04
     char _unk0x08[0x40];
     int n48;                            // 0x48
     char _unk0x4C[0x214];
@@ -35,11 +35,11 @@ D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void sub_00000001409EDDC0(void* pArg1, unsigned char nArg2, float fArg3)
 {
     int nType = UnitGetType((UNIT*)pArg1);
-    Object_1409EDDC0_1* pPath = (Object_1409EDDC0_1*)sub_00000001409F41F0((UNIT*)pArg1);
+    D2DynamicPathStrc* pPath = (D2DynamicPathStrc*)sub_00000001409F41F0((UNIT*)pArg1);
     if ((!nType || nType == 1 || nType == 3) && pPath && pPath->n260)
     {
-        pPath->n00 += (int)pPath->v2A8.x;
-        pPath->n04 += (int)pPath->v2A8.y;
+        pPath->dwPrecisionX += (int)pPath->v2A8.x;
+        pPath->dwPrecisionY += (int)pPath->v2A8.y;
         if (nArg2 && pPath->n48 & 32)
         {
             const float fScale = 10485.7598f;

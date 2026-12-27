@@ -5,8 +5,8 @@
 struct D2DataTablesStrc;
 struct D2ItemsTxt;
 struct D2SeedStrc;
-struct Object_140C0D7B0;
-struct Object_140C0D7B0_1;
+struct D2GameStrc;
+struct D2ItemDropStrc;
 struct Object_140C0D7B0_2;
 struct Object_140C0D7B0_3;
 struct Object_140C0D7B0_4;
@@ -45,18 +45,18 @@ struct Object_140C0D7B0_2
     char _unk0x26[0x2];
     int n28;                                // 0x28
 };
-struct Object_140C0D7B0_1
+struct D2ItemDropStrc
 {
-    void* p00;                              // 0x00
+    void* hUnit;                        // 0x00
     char _unk0x08[0x34];
-    int n3C;                                // 0x3C
+    int bForce;                         // 0x3C
     char _unk0x40[0x10];
-    unsigned int n50;                       // 0x50
+    unsigned int nItemIndex;            // 0x50
 };
-struct Object_140C0D7B0
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct D2ItemsTxt
 {
@@ -78,32 +78,38 @@ void* sub_000000014040F100(unsigned char, int);   // 0x000000014040F100
 void* sub_0000000140411090(void*);   // 0x0000000140411090
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void sub_00000001409127B0(void*, int, int, unsigned short);   // 0x00000001409127B0
+// iblis: differs the types here are placeholders, and the code is the same
 int STATLIST_GetUnitBaseStat(UNIT*, int, unsigned short);   // 0x0000000140912920
-D2DataTablesStrc const* DATATBLS_GetDataTables(unsigned char);   // 0x0000000140924590
-D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char, int);   // 0x000000014095E020
+D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x0000000140924590
+D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 void* sub_0000000140999620(void*);   // 0x0000000140999620
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2SeedStrc* ITEMS_GetItemSeed(UNIT*);   // 0x0000000140A3F4C0
-void sub_0000000140A40250(UNIT*, int, int);   // 0x0000000140A40250
+void ItemSetFlags(UNIT*, int, int);   // 0x0000000140A40250
 // iblis: differs the class name of a placeholder constructor is not the function's name
 int sub_0000000140A407B0(UNIT*);   // 0x0000000140A407B0
 // iblis: differs the class name of a placeholder constructor is not the function's name
 void ITEMS_SetItemRow(UNIT*, int);   // 0x0000000140A409E0
 bool sub_0000000140A45150(void*);   // 0x0000000140A45150
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140A45860(UNIT*);   // 0x0000000140A45860
 int sub_0000000140A47440(UNIT*);   // 0x0000000140A47440
 unsigned short sub_0000000140A4A770(UNIT*);   // 0x0000000140A4A770
 int sub_0000000140AE78B0(unsigned char, void*, int);   // 0x0000000140AE78B0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140B1AF00(int, void*, void*, void*, int, int);   // 0x0000000140B1AF00
 bool sub_0000000140B995C0(void*, short, short);   // 0x0000000140B995C0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140C0D3A0(void*, int);   // 0x0000000140C0D3A0
-int sub_0000000140C0D450(void*, void*);   // 0x0000000140C0D450
+// iblis: differs the types here are placeholders, and the code is the same
+int ITEMS_CanUniqueItemBeDropped(void*, void*);   // 0x0000000140C0D450
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140C16730(void*, int, int);   // 0x0000000140C16730
 
 // 0x0000000140C0D7B0
-int sub_0000000140C0D7B0(Object_140C0D7B0* pArg1, UNIT* pArg2, Object_140C0D7B0_1* pArg3)
+int sub_0000000140C0D7B0(D2GameStrc* pArg1, UNIT* pArg2, D2ItemDropStrc* pArg3)
 {
-    D2ItemsTxt* ptItemStats = DATATBLS_GetItemsTxtRecord(pArg1->n106, UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 641));
+    D2ItemsTxt* ptItemStats = DataTables_GetItemsTxt(pArg1->gameVersion, UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 641));
 #line 642 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp"
     D2_ASSERT(ptItemStats);
     if (!ptItemStats)
@@ -117,23 +123,23 @@ int sub_0000000140C0D7B0(Object_140C0D7B0* pArg1, UNIT* pArg2, Object_140C0D7B0_
         sub_00000001409127B0(pArg2, 72, nLocal2 * 5 < 255 ? nLocal2 * 5 : 255, 0);
         sub_00000001409127B0(pArg2, 73, nLocal3 * 5 < 255 ? nLocal3 * 5 : 255, 0);
     }
-    if (pArg3->n3C != 0)
+    if (pArg3->bForce != 0)
     {
-        Object_140C0D7B0_2* ptUnique = (Object_140C0D7B0_2*)sub_000000014040F100(pArg1->n106, pArg3->n50);
+        Object_140C0D7B0_2* ptUnique = (Object_140C0D7B0_2*)sub_000000014040F100(pArg1->gameVersion, pArg3->nItemIndex);
         if (!ptUnique)
             return 0;
-        ITEMS_SetItemRow(pArg2, pArg3->n50);
+        ITEMS_SetItemRow(pArg2, pArg3->nItemIndex);
         if (ptUnique->n28 != ptItemStats->n80)
             return 1;
 #line 674 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp"
         D2_ASSERT(wItemVersion >= ptUnique->wVersion);
-        sub_0000000140A40250(pArg2, 16, 0);
+        ItemSetFlags(pArg2, 16, 0);
         sub_0000000140B1AF00(3, nullptr, pArg2, nullptr, 0, 0);
         return 1;
     }
     else
     {
-        D2DataTablesStrc* pLocal4 = (D2DataTablesStrc*)DATATBLS_GetDataTables(pArg1->n106);
+        D2DataTablesStrc* pLocal4 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->gameVersion);
         Object_140C0D7B0_3* pLocal5 = (Object_140C0D7B0_3*)sub_0000000140999620(&pLocal4->n13C8);
         if (!wItemVersion)
         {
@@ -150,12 +156,12 @@ int sub_0000000140C0D7B0(Object_140C0D7B0* pArg1, UNIT* pArg2, Object_140C0D7B0_
                     continue;
                 if (!(pLocal7->an2C[0] & gdwBitMasks[0]))
                     continue;
-                if (pLocal7->n90 != -1 && !sub_0000000140AE78B0(pArg1->n106, pArg3->p00, pLocal7->n90))
+                if (pLocal7->n90 != -1 && !sub_0000000140AE78B0(pArg1->gameVersion, pArg3->hUnit, pLocal7->n90))
                     continue;
                 if (!sub_0000000140C0D3A0(pArg1, sub_0000000140382210((void*)nLocal6)) || ptItemStats->n13A)
                 {
                     ITEMS_SetItemRow(pArg2, sub_0000000140382210((void*)nLocal6));
-                    sub_0000000140A40250(pArg2, 16, 0);
+                    ItemSetFlags(pArg2, 16, 0);
                     sub_0000000140B1AF00(3, nullptr, pArg2, nullptr, 0, 0);
                     return 1;
                 }
@@ -179,14 +185,14 @@ int sub_0000000140C0D7B0(Object_140C0D7B0* pArg1, UNIT* pArg2, Object_140C0D7B0_
                     continue;
                 if (pLocal12->n38 > sub_0000000140A407B0(pArg2))
                     continue;
-                if (pArg3->n50 > 0 && (long long)(int)(pArg3->n50 - 1) == nLocal11)
+                if (pArg3->nItemIndex > 0 && (long long)(int)(pArg3->nItemIndex - 1) == nLocal11)
                 {
                     nLocal10 = sub_0000000140382210((void*)nLocal11);
                     break;
                 }
                 if (!(pLocal12->an2C[0] & gdwBitMasks[0]))
                     continue;
-                if (pLocal12->n90 != -1 && !sub_0000000140AE78B0(pArg1->n106, pArg3->p00, pLocal12->n90))
+                if (pLocal12->n90 != -1 && !sub_0000000140AE78B0(pArg1->gameVersion, pArg3->hUnit, pLocal12->n90))
                     continue;
                 g_0000000149E9FD00[nLocal8].n00 = sub_0000000140382210((void*)nLocal11);
                 g_0000000149E9FD00[nLocal8].n04 = nLocal9;
@@ -221,15 +227,15 @@ int sub_0000000140C0D7B0(Object_140C0D7B0* pArg1, UNIT* pArg2, Object_140C0D7B0_
             }
             if (ptItemStats->n13A || !sub_0000000140C0D3A0(pArg1, nLocal13))
             {
-                Object_140C0D7B0_5* pLocal16 = (Object_140C0D7B0_5*)sub_000000014040F100(pArg1->n106, nLocal13);
+                Object_140C0D7B0_5* pLocal16 = (Object_140C0D7B0_5*)sub_000000014040F100(pArg1->gameVersion, nLocal13);
                 if (!pLocal16)
                     return 0;
                 if (ptItemStats->n80 != pLocal16->n28)
                     return 0;
                 ITEMS_SetItemRow(pArg2, nLocal13);
-                if (sub_0000000140C0D450(pArg1, pArg2))
+                if (ITEMS_CanUniqueItemBeDropped(pArg1, pArg2))
                 {
-                    sub_0000000140A40250(pArg2, 16, 0);
+                    ItemSetFlags(pArg2, 16, 0);
                     sub_0000000140B1AF00(3, nullptr, pArg2, nullptr, 0, 0);
                     return 1;
                 }

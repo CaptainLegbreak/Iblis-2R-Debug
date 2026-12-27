@@ -1,8 +1,8 @@
 // Lets the charge-up states a unit has act on the damage of its blow.
 struct D2StatListStrc;
 struct D2UnitStrc;
-struct Object_140E4E130;
-struct Object_140E4E130_1;
+struct D2GameStrc;
+struct D2DamageStrc;
 struct UNIT;
 struct D2GameStrc
 {
@@ -87,25 +87,29 @@ struct D2DamageStrc
     ~D2DamageStrc();   // 0x0000000140BC19B0
 };
 
-D2DataTablesStrc const* DATATBLS_GetDataTables(unsigned char);   // 0x0000000140924590
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x0000000140924590
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
 int DataTablesGetNumSkills(unsigned char);   // 0x00000001404D4850
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-void sub_0000000140E4E130(Object_140E4E130*, UNIT*, D2StatListStrc*, Object_140E4E130_1*);   // 0x0000000140E4E130
+void sub_0000000140E4E130(D2GameStrc*, UNIT*, D2StatListStrc*, D2DamageStrc*);   // 0x0000000140E4E130
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E4E440(UNIT* hUnit, void* hStatList, D2DamageStrc* ptDamage);   // 0x0000000140E4E440
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E4E6E0(D2GameStrc* ptGame, UNIT* hUnit, void* hStatList, D2DamageStrc* ptDamage);   // 0x0000000140E4E6E0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E4CEF0
 void sub_0000000140E4CEF0(D2GameStrc* ptGame, UNIT* hUnit, D2DamageStrc* ptDamage)
 {
     if (!ptDamage || !(ptDamage->tHead.wResultFlags & 1))
         return;
-    D2DataTablesStrc* ptDataTables = (D2DataTablesStrc*)DATATBLS_GetDataTables(ptGame->gameVersion);
+    D2DataTablesStrc* ptDataTables = (D2DataTablesStrc*)DataTablesGetInstance(ptGame->gameVersion);
     for (short nState : ptDataTables->tChargeStates)
     {
-        if (!StatsGetState(hUnit, nState))
+        if (!StatsGetState_1409D1C80(hUnit, nState))
             continue;
         void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, nState);
         if (!hStatList)
@@ -119,7 +123,7 @@ void sub_0000000140E4CEF0(D2GameStrc* ptGame, UNIT* hUnit, D2DamageStrc* ptDamag
         switch (ptSkillsTxt->n64)
         {
         case (D2ProgressiveType)2:
-            sub_0000000140E4E130((Object_140E4E130*)ptGame, hUnit, (D2StatListStrc*)hStatList, (Object_140E4E130_1*)ptDamage);
+            sub_0000000140E4E130((D2GameStrc*)ptGame, hUnit, (D2StatListStrc*)hStatList, (D2DamageStrc*)ptDamage);
             break;
         case (D2ProgressiveType)3:
             sub_0000000140E4E440(hUnit, hStatList, ptDamage);

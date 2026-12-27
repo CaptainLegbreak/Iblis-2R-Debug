@@ -16,20 +16,19 @@ struct VerifySite
         static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " #expr, 2 }; \
         return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
 
-struct Object_14090DF90;
-struct Object_140CA4570;
-struct Object_140CA4570_1;
-struct Object_140CA4570_2;
 struct ROOM;
+struct Object_140CA4570;
+struct D2GameStrc;
+struct Object_140CA4570_2;
 struct Object_140CA4570_2
 {
     char _unk0x00[0x3C];
     unsigned char an3C[1];                  // 0x3C
 };
-struct Object_140CA4570_1
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140CA4570
 {
@@ -42,23 +41,26 @@ struct Object_140CA4570
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
-int DUNGEON_GetLevelIdFromRoom(ROOM*);   // 0x000000014090C630
-void* sub_000000014090DF90(Object_14090DF90*);   // 0x000000014090DF90
-void* sub_00000001409AF180(unsigned char, int);   // 0x00000001409AF180
+int RoomGetLevelID(ROOM*);   // 0x000000014090C630
+// iblis: differs the types here are placeholders, and the code is the same
+void* sub_000000014090DF90(ROOM*);   // 0x000000014090DF90
+// iblis: differs the types here are placeholders, and the code is the same
+void* DATATBLS_GetLevelsTxtRecord(unsigned char, int);   // 0x00000001409AF180
 void* sub_0000000140CA3EF0(void*, void*, int, int, int, int, int, unsigned short);   // 0x0000000140CA3EF0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140CA4570
-int sub_0000000140CA4570(Object_140CA4570_1* pArg1, ROOM* pArg2, int nArg3, int nArg4)
+int sub_0000000140CA4570(D2GameStrc* pArg1, ROOM* pArg2, int nArg3, int nArg4)
 {
-    int nLocal1 = DUNGEON_GetLevelIdFromRoom(pArg2);
-    Object_140CA4570* ptLevelData = (Object_140CA4570*)sub_00000001409AF180(pArg1->n106, nLocal1);
+    int nLocal1 = RoomGetLevelID(pArg2);
+    Object_140CA4570* ptLevelData = (Object_140CA4570*)DATATBLS_GetLevelsTxtRecord(pArg1->gameVersion, nLocal1);
     short nLocal2 = -1;
 #line 1457 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterSpawn.cpp"
     BC_VERIFY(ptLevelData->bMonTot);
     if (!ptLevelData->bMonTot)
         return 0;
     int nLocal3 = ptLevelData->bMonTot;
-    void* pLocal4 = sub_000000014090DF90((Object_14090DF90*)pArg2);
+    void* pLocal4 = sub_000000014090DF90((ROOM*)pArg2);
     int nLocal5 = sub_0000000140491100(pLocal4, nLocal3);
     int i = 0;
     for (; i < ptLevelData->bMonTot; ++i)
@@ -67,7 +69,7 @@ int sub_0000000140CA4570(Object_140CA4570_1* pArg1, ROOM* pArg2, int nArg3, int 
         if (nLocal5 >= ptLevelData->bMonTot)
             nLocal5 = 0;
         nLocal2 = ptLevelData->an3E[nLocal5];
-        Object_140CA4570_2* pLocal6 = (Object_140CA4570_2*)sub_00000001403A85A0(pArg1->n106, nLocal2);
+        Object_140CA4570_2* pLocal6 = (Object_140CA4570_2*)sub_00000001403A85A0(pArg1->gameVersion, nLocal2);
         if (pLocal6->an3C[0] & gdwBitMasks[0])
             break;
     }

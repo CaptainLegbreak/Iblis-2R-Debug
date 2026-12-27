@@ -1,11 +1,11 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct UNIT;
-struct Object_140E8F300;
-struct Object_140E8F300
+struct D2MonStatsTxt;
+struct D2MonStatsTxt
 {
     char _unk0x00[0x89];
-    unsigned char n89;                  // 0x89
+    unsigned char nThreat;              // 0x89
 };
 
 void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
@@ -28,12 +28,12 @@ int sub_0000000140E8F300(void* pArg1)
     {
         int nLocal1 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiUtil.cpp", 545);
         unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-        Object_140E8F300* pLocal3 = (Object_140E8F300*)sub_00000001403A85A0(nLocal2, nLocal1);
+        D2MonStatsTxt* pLocal3 = (D2MonStatsTxt*)sub_00000001403A85A0(nLocal2, nLocal1);
         if (!pLocal3)
         {
             return 0;
         }
-        return pLocal3->n89;
+        return pLocal3->nThreat;
     }
     }
     return 0;

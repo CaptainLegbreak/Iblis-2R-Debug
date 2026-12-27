@@ -125,7 +125,7 @@
 //   D2SkillsTxt::dwPassiveCalc at 0xD8 (0x0000000140E36870) and 0x124 (0x140E38DC0)
 //   D2SkillsTxt::awPassiveStat at 0xBA (0x0000000140E2A610) and 0x74 (0x140E50E80)
 //   D2SkillsTxt::dwPassiveCalc at 0xD8 (0x0000000140E36870) and 0x88 (0x140E50E80)
-//   D2DataTablesStrc::tChargeStates at 0x420 (0x0000000140E4CEF0) and 0x468 (0x140E59430)
+//   D2DataTablesStrc::tChargeStates at 0x420 (0x0000000140E4CD60) and 0x468 (0x140E59430)
 //   UNIT::nSeqCurrentFramePrecise at 0x5C (0x140E5D0C0), but that is the name of the member at 0x4C
 //   UNIT::nSeqCurrentFramePrecise at 0x5C (0x140E63800), but that is the name of the member at 0x4C
 //   UNIT::dwFrameCountPrecise at 0x64 (0x140E63800), but that is the name of the member at 0x60
@@ -150,7 +150,6 @@
 //   Object_14355F210::m_stageEnqueued at 0x41 (0x000000014356F710) and 0x49 (0x1435B55F0)
 
 struct A3Q2Data;
-struct ACT;
 struct AFM_StreamRec_FT;
 struct ARCHIVEREC;
 struct AffixArray;
@@ -270,6 +269,7 @@ struct D2AiCmdStrc;
 struct D2AiControlStrc;
 struct D2AiFindStrc;
 struct D2AiFunctionRecordStrc;
+struct D2AiParamStrc;
 struct D2AiPendingListStrc;
 struct D2AiPendingStrc;
 struct D2AiSearchStrc;
@@ -306,7 +306,6 @@ struct D2ButtonWidgetStrc;
 struct D2Callback140AB61E0Strc;
 struct D2CharStatsTxt;
 struct D2ChargeClosureStrc;
-struct D2ChargeStatesStrc;
 struct D2ClientEntryStrc;
 struct D2ClientGlobalsStrc;
 struct D2ClientMessageStrc;
@@ -401,6 +400,7 @@ struct D2HirelingStrc;
 struct D2HirelingTxt;
 struct D2HolyFreezeStrc;
 struct D2HotkeyStrc;
+struct D2HoverTextStrc;
 struct D2InactiveItemStrc;
 struct D2InactiveListStrc;
 struct D2InactiveMonsterStrc;
@@ -417,7 +417,9 @@ struct D2ItemKindStrc;
 struct D2ItemMoverStrc;
 struct D2ItemPlaceStrc;
 struct D2ItemRecordsStrc;
+struct D2ItemSpotStrc;
 struct D2ItemStatCostTxt;
+struct D2ItemStrc;
 struct D2ItemTargetType;
 struct D2ItemTypesTxt;
 struct D2ItemUseTxt;
@@ -528,6 +530,7 @@ struct D2PlatformSessionStrc;
 struct D2PlayerDataStrc;
 struct D2PlayerEntryStrc;
 struct D2PlayerInfoStrc;
+struct D2PlayerPairStrc;
 struct D2PlayerPetEntryStrc;
 struct D2PlayerPetListStrc;
 struct D2Point;
@@ -888,8 +891,6 @@ struct FrameContext;
 struct FrameStats;
 struct Game;
 struct GameInfo;
-struct GameType;
-struct GameVersion;
 struct GlobalInitParams;
 struct GoldenImageTest;
 struct Graphics;
@@ -1085,6 +1086,7 @@ struct Object_140365630;
 struct Object_140365630_1;
 struct Object_1403658D0;
 struct Object_1403658D0_1;
+struct Object_14036A0A0_1;
 struct Object_140381BE0;
 struct Object_1403854E0;
 struct Object_140385960;
@@ -1140,7 +1142,7 @@ struct Object_1404925F0;
 struct Object_140494310_1;
 struct Object_14049A650;
 struct Object_14049A650_2;
-struct Object_1404A1AD0_1;
+struct Object_1404A07E0_1;
 struct Object_1404A3CF0;
 struct Object_1404A3D30;
 struct Object_1404A6E70;
@@ -1158,8 +1160,6 @@ struct Object_1404E6BD0;
 struct Object_1404E9560;
 struct Object_1404E9560_1;
 struct Object_1404EFCB0;
-struct Object_1404F5690;
-struct Object_1404F5690_1;
 struct Object_14050C870;
 struct Object_14050EAE0;
 struct Object_14050EBE0;
@@ -1203,6 +1203,7 @@ struct Object_140605AE0;
 struct Object_140606310;
 struct Object_140606310_1;
 struct Object_14063B980;
+struct Object_14063C3E0_1;
 struct Object_140656C00;
 struct Object_140657D50;
 struct Object_140657D50_1;
@@ -1262,7 +1263,6 @@ struct Object_14074F5A0;
 struct Object_140754450;
 struct Object_1407BC9C0;
 struct Object_140845CF0;
-struct Object_14084E200;
 struct Object_140868F80;
 struct Object_140870920;
 struct Object_140874530;
@@ -1295,11 +1295,8 @@ struct Object_140903950;
 struct Object_14090CBB0;
 struct Object_14090CBB0_1;
 struct Object_14090E210;
-struct Object_14090E3E0;
 struct Object_14090E4D0;
-struct Object_1409176B0;
 struct Object_1409179A0_1;
-struct Object_140917CF0_1;
 struct Object_140925410;
 struct Object_140925410_2;
 struct Object_1409399D0;
@@ -1342,21 +1339,16 @@ struct Object_14099ADB0_1;
 struct Object_14099AEB0;
 struct Object_14099AEB0_1;
 struct Object_1409A1CC0;
-struct Object_1409A66D0;
 struct Object_1409A6E50;
 struct Object_1409A6E50_1;
 struct Object_1409A7C40_1;
-struct Object_1409A7D30;
 struct Object_1409A7D30_1;
-struct Object_1409A8770;
-struct Object_1409A8770_1;
 struct Object_1409AB7D0;
 struct Object_1409AB7D0_1;
 struct Object_1409AB7D0_2;
 struct Object_1409AB950;
 struct Object_1409AB950_1;
 struct Object_1409AB950_2;
-struct Object_1409AD400;
 struct Object_1409ADBD0;
 struct Object_1409ADEA0;
 struct Object_1409CCE50;
@@ -1373,22 +1365,17 @@ struct Object_1409CD430;
 struct Object_1409CD430_1;
 struct Object_1409CD520;
 struct Object_1409CD520_1;
-struct Object_1409D56A0;
 struct Object_1409D5AE0;
+struct Object_1409D8060_2;
 struct Object_1409E8A80;
 struct Object_1409E8D00;
-struct Object_1409E8D60;
 struct Object_1409E8D90;
 struct Object_1409ED760;
 struct Object_1409ED760_1;
 struct Object_1409ED760_2;
-struct Object_1409EDA90;
 struct Object_1409EEBC0;
 struct Object_1409EEBC0_1;
-struct Object_1409F65C0;
 struct Object_1409F7650_1;
-struct Object_1409F84E0;
-struct Object_1409F84E0_1;
 struct Object_1409F9E00;
 struct Object_140A0AB00;
 struct Object_140A0AB30;
@@ -1406,18 +1393,18 @@ struct Object_140A2C2D0;
 struct Object_140A2C570;
 struct Object_140A3EBC0;
 struct Object_140A40AB0;
+struct Object_140A46450_1;
 struct Object_140A65B80;
 struct Object_140A66650;
 struct Object_140A6A120;
 struct Object_140A6A120_1;
-struct Object_140A6A200;
-struct Object_140A6D250;
+struct Object_140A6A870_1;
 struct Object_140A74310;
 struct Object_140A74EC0;
 struct Object_140A8B8E0;
 struct Object_140A8B8E0_1;
+struct Object_140A8CB10_1;
 struct Object_140A94C50_2;
-struct Object_140A99870;
 struct Object_140AC9CE0;
 struct Object_140AC9CE0_1;
 struct Object_140AC9ED0;
@@ -1461,37 +1448,28 @@ struct Object_140B2E5B0_1;
 struct Object_140B2F590_4;
 struct Object_140B2F590_5;
 struct Object_140B395C0;
-struct Object_140B3A0E0;
 struct Object_140B3A1A0_1;
 struct Object_140B3A490_1;
 struct Object_140B3C830;
+struct Object_140B3C930_1;
 struct Object_140B3CC70;
 struct Object_140B3CC70_11;
-struct Object_140B3CC70_13;
+struct Object_140B3DE80_3;
+struct Object_140B3DE80_5;
 struct Object_140B3E1D0;
 struct Object_140B3ED50;
-struct Object_140B41770;
-struct Object_140B41770_1;
 struct Object_140B4CBB0;
 struct Object_140B4CBB0_1;
-struct Object_140B4DF60;
 struct Object_140B4DF60_1;
 struct Object_140B4E100;
-struct Object_140B4E100_1;
 struct Object_140B4E100_2;
 struct Object_140B4E200;
 struct Object_140B4E200_1;
-struct Object_140B4E2E0;
-struct Object_140B4E2E0_1;
-struct Object_140B4EB00;
 struct Object_140B4EB40;
 struct Object_140B4EB40_1;
-struct Object_140B4EDE0_2;
 struct Object_140B4F4D0;
 struct Object_140B59F90;
-struct Object_140B5A040;
-struct Object_140B5AF30;
-struct Object_140B5AF30_1;
+struct Object_140B5AA10_1;
 struct Object_140B61CE0;
 struct Object_140B629A0;
 struct Object_140B62BA0;
@@ -1531,57 +1509,51 @@ struct Object_140B903C0_3;
 struct Object_140B9C9B0;
 struct Object_140BAC910;
 struct Object_140BACC20;
+struct Object_140BB3310_2;
 struct Object_140BBA320;
-struct Object_140BC9360_1;
 struct Object_140BE37B0;
+struct Object_140BE9080_1;
+struct Object_140BE9080_2;
 struct Object_140BF7980;
 struct Object_140C026A0;
 struct Object_140C026E0;
 struct Object_140C04E50;
 struct Object_140C05090;
-struct Object_140C07050_1;
 struct Object_140C1E780;
 struct Object_140C25E40;
-struct Object_140C26940;
 struct Object_140C26940_1;
-struct Object_140C26940_2;
-struct Object_140C293B0;
 struct Object_140C2DC50;
 struct Object_140C2DC50_2;
 struct Object_140C696E0;
 struct Object_140C696E0_1;
-struct Object_140C6B580;
 struct Object_140C6B580_1;
 struct Object_140C6B580_2;
 struct Object_140C6B580_3;
 struct Object_140C6B580_4;
 struct Object_140C6B930;
+struct Object_140C6CF20_1;
 struct Object_140C71EB0;
 struct Object_140C7D800_3;
 struct Object_140C7DB00;
 struct Object_140C80D30;
-struct Object_140C83E10;
 struct Object_140C84610;
 struct Object_140C84CA0_1;
 struct Object_140C86070;
 struct Object_140C86120_1;
 struct Object_140C903A0;
+struct Object_140C95080_1;
 struct Object_140C95120;
 struct Object_140C992A0;
 struct Object_140C9B580;
-struct Object_140C9E3B0;
 struct Object_140C9ED20;
 struct Object_140C9F150_1;
-struct Object_140CA43D0;
 struct Object_140CA80A0;
 struct Object_140CAA350;
 struct Object_140CB4970;
 struct Object_140CC45A0;
-struct Object_140CC47F0;
 struct Object_140CC5260_1;
 struct Object_140CC5440;
 struct Object_140CC5730;
-struct Object_140CCB7C0;
 struct Object_140D77610_1;
 struct Object_140D79DD0;
 struct Object_140D79DD0_1;
@@ -1590,49 +1562,34 @@ struct Object_140D79F70_2;
 struct Object_140D7E850_1;
 struct Object_140D81190;
 struct Object_140D86930;
-struct Object_140D877A0_1;
 struct Object_140D88A10;
 struct Object_140D89300;
+struct Object_140D8A420_1;
 struct Object_140D8CB70;
 struct Object_140D8CB70_2;
 struct Object_140D99310_1;
-struct Object_140D99CE0;
-struct Object_140D99CE0_1;
-struct Object_140D99D20;
-struct Object_140D99D50;
-struct Object_140D99D50_1;
+struct Object_140D9B3D0_1;
 struct Object_140D9CD70_2;
 struct Object_140D9CD70_3;
-struct Object_140D9D600_1;
-struct Object_140D9F7B0_1;
-struct Object_140DA04C0_2;
 struct Object_140DA1980_1;
 struct Object_140DA2C60;
-struct Object_140DADAC0;
-struct Object_140DF2770;
-struct Object_140E03880;
 struct Object_140E11040_1;
-struct Object_140E11A40;
 struct Object_140E13790;
 struct Object_140E154B0_2;
 struct Object_140E15620;
-struct Object_140E15620_1;
 struct Object_140E16610_1;
 struct Object_140E770C0_1;
 struct Object_140E7F300;
 struct Object_140E9D560;
 struct Object_140ECEF90_1;
-struct Object_140ECF9B0;
 struct Object_140EDF9F0;
 struct Object_140EEBC40;
 struct Object_140EEBC40_1;
 struct Object_140EF5820_1;
-struct Object_140F05760;
 struct Object_140F11C10;
 struct Object_140F179C0;
 struct Object_140F17C10;
 struct Object_140F17E20_1;
-struct Object_140F19830;
 struct Object_140F1B570;
 struct Object_140F2A1E0_1;
 struct Object_140F318B0_1;
@@ -1862,7 +1819,6 @@ struct Object_1419C03D0;
 struct Object_1419C3C20;
 struct Object_1419CFBB0;
 struct Object_1419D0710;
-struct Object_1419D8BC0;
 struct Object_1419E54C0;
 struct Object_1419E8F50;
 struct Object_1419E8F80;
@@ -3189,7 +3145,6 @@ struct Vec3f;
 struct Vec4f;
 struct Vec_1436ECCB0;
 struct Vector3Int;
-struct Vector_1403B01F0;
 struct Vector_1405FC7D0;
 struct Vector_140ABCA00;
 struct Vector_142EBF990;
@@ -3479,7 +3434,7 @@ typedef void (*Fn_1409116E0)(bool, void*, int, void*);
 typedef void (*Fn_140D9BF70)(void*, void*);
 typedef bool (*Fn_140DA04C0)(void*, void*, void*, void*, void*);
 typedef void (*Fn_140E0EE20)(void*);
-typedef void (*Fn_140E5E130)(void*, void*);
+typedef void (*Fn_140E416B0)(void*, void*);
 typedef void* (*Fn_1431FCF50)(void*, int);
 typedef void* (*Fn_1431FCF50_1)(void*, int, int, void*);
 typedef void (*Fn_1431FD090)(void*, void*);
@@ -4563,7 +4518,7 @@ struct D2AiCmdStrc
     char _unk0x00[0x10];
     union
     {
-        int eCmd;                                    // +0x10  0x0000000140EDCB10
+        int eCmd;                                    // +0x10  0x0000000140EBAAD0
         int n10;                                     // +0x10  0x0000000140E49E90
     };
     int nX;                                          // +0x14  0x0000000140E49E90
@@ -4579,7 +4534,8 @@ struct D2AiPendingListStrc
 
 struct D2AiControlStrc
 {
-    char _unk0x00[0x8];
+    int n00;                                         // +0x00  0x0000000140EBCAC0
+    char _unk0x04[0x4];
     void* p08;                                       // +0x08  0x0000000140EFF1E0
     char _unk0x10[0x4];
     int nSpecialState;                               // +0x14  0x0000000140CBFC80
@@ -4588,11 +4544,11 @@ struct D2AiControlStrc
     char _unk0x1D[0x3];
     D2AiPendingListStrc tPending;                    // +0x20  0x0000000140CBFC80
     char _unk0x21[0x17];
-    unsigned short n38;                              // +0x38  0x0000000140E91170
+    unsigned short n38;                              // +0x38  0x0000000140E90570
     char _unk0x3A[0xA];
     union
     {
-        int n44;                                     // +0x44  0x0000000140CC43A0
+        int n44;                                     // +0x44  0x0000000140CC07B0
         int nMode;                                   // +0x44  0x0000000140EBFBF0
         int nParam0;                                 // +0x44  0x0000000140EDCB10
         int nRepeats;                                // +0x44  0x0000000140EECFC0
@@ -4611,42 +4567,49 @@ struct D2AiControlStrc
         int nParam2;                                 // +0x4C  0x0000000140EDCB10
     };
     Object_140CC5440* p50;                           // +0x50  0x0000000140CC5440
-    Object_140CC5440* p58;                           // +0x58  0x0000000140CC5440
+    void* p58;                                       // +0x58  0x0000000140CC5180
     union
     {
         void* p60;                                   // +0x60  0x0000000140CC4520
-        D2GameStrc* ptGame;                          // +0x60  0x0000000140CC5900
+        void* ptGame;                                // +0x60  0x0000000140BAE000
     };
-    int n68;                                         // +0x68  0x0000000140CC4520
-    int n6C;                                         // +0x6C  0x0000000140CC4520
+    int n68;                                         // +0x68  0x0000000140CC44A0
+    int n6C;                                         // +0x6C  0x0000000140CC44A0
     union
     {
-        Object_140CC47F0* p70;                       // +0x70  0x0000000140CC47F0
+        void* p70;                                   // +0x70  0x0000000140BAE000
         D2MinionStrc* ptMinions;                     // +0x70  0x0000000140CC5900
         Object_140CC45A0* ptParty;                   // +0x70  0x0000000140CC45A0
     };
     D2MapAIStrc* pMapAi;                             // +0x78  0x0000000140CC5370
     int n80;                                         // +0x80  0x0000000140CC5410
     char _unk0x84[0x4];
-    unsigned char n88;                               // +0x88  0x0000000140CC4DE0
+    unsigned char n88;                               // +0x88  0x0000000140CC4D70
 };
 
 struct D2AiFindStrc
 {
-    bool bFound;                                     // +0x00  0x0000000140EE9B50
-    bool b01;                                        // +0x01  0x0000000140EE9B50
-    bool b02;                                        // +0x02  0x0000000140EE9B50
+    unsigned char bFound;                            // +0x00  0x0000000140E8FE30
+    unsigned char b01;                               // +0x01  0x0000000140E8FE30
+    unsigned char b02;                               // +0x02  0x0000000140E8FE30
     char _unk0x03[0x1];
-    int n04;                                         // +0x04  0x0000000140EE9B50
-    int n08;                                         // +0x08  0x0000000140EE9B50
-    int n0C;                                         // +0x0C  0x0000000140EE9B50
-    int n10;                                         // +0x10  0x0000000140EE9B50
-    int n14;                                         // +0x14  0x0000000140EE9B50
+    int n04;                                         // +0x04  0x0000000140E8FE30
+    int n08;                                         // +0x08  0x0000000140E8FE30
+    int n0C;                                         // +0x0C  0x0000000140E8FE30
+    int n10;                                         // +0x10  0x0000000140E8FE30
+    int n14;                                         // +0x14  0x0000000140E8FE30
 };
 
 struct D2AiFunctionRecordStrc
 {
     int nKind;                                       // +0x00  0x0000000140CBFC80
+};
+
+struct D2AiParamStrc
+{
+    char _unk0x00[0x18];
+    int n18;                                         // +0x18  0x0000000140C18400
+    int n1C;                                         // +0x1C  0x0000000140C18400
 };
 
 struct D2AiPendingStrc
@@ -4885,6 +4848,8 @@ struct D2BeltMoveStrc
 {
     int nItem;                                       // +0x00  0x0000000140CE0350
     unsigned char nFrom;                             // +0x04  0x0000000140CE0350
+    unsigned char n05;                               // +0x05  0x0000000140CF9B00
+    unsigned char n06;                               // +0x06  0x0000000140CFC260
 };
 
 struct D2BeltMovesStrc
@@ -4928,9 +4893,10 @@ struct D2Callback140AB61E0Strc
 struct D2CharStatsTxt
 {
     char _unk0x00[0x36];
-    unsigned char nManaRegen;                        // +0x36  0x0000000140CCD0B0
-    char _unk0x37[0x6];
-    unsigned char nRunSpeed;                         // +0x3D  0x0000000140E37610
+    unsigned char nManaRegen;                        // +0x36  0x0000000140BEA580
+    char _unk0x37[0x5];
+    unsigned char n3C;                               // +0x3C  0x00000001409FD770
+    unsigned char nRunSpeed;                         // +0x3D  0x000000014072CE90
 };
 
 struct D2ChargeClosureStrc
@@ -4946,11 +4912,6 @@ struct D2ChargeClosureStrc
     short* pnState;                                  // +0x40  0x0000000140E54C80
     int* pnSkill;                                    // +0x48  0x0000000140E54C80
     int* pnSkillLevel;                               // +0x50  0x0000000140E54C80
-};
-
-struct D2ChargeStatesStrc
-{
-    char _unk0x00[0x1];                           // size only, from 0x0000000140E4CEF0
 };
 
 struct D2ClientEntryStrc
@@ -5071,15 +5032,20 @@ struct D2HotkeyStrc
     int nItemId;                                     // +0x04  0x0000000140C85800
 };
 
+struct Object_140C7D800_3
+{
+    char _unk0x00[0x9];                           // size only, from 0x0000000140C7D800
+};
+
 struct D2ClientStrc
 {
     union
     {
         int n00;                                     // +0x00  0x0000000140C86120
-        int nId;                                     // +0x00  0x0000000140B9BCF0
+        int nId;                                     // +0x00  0x0000000140B99150
         Object_1404AFE40* p00;                       // +0x00  0x00000001404AFE40
     };
-    // overlapping member at 0x4: int eState; (from 0x0000000140B9BCF0)
+    // overlapping member at 0x4: int eState; (from 0x0000000140B9A750)
     char _unk0x08[0x4];
     union
     {
@@ -5094,7 +5060,7 @@ struct D2ClientStrc
     };
     union
     {
-        unsigned long long nSession;                 // +0x10  0x0000000140B9BCF0
+        void* nSession;                              // +0x10  0x0000000140B99020
         void* p10;                                   // +0x10  0x0000000140BA4880
     };
     union
@@ -5110,7 +5076,7 @@ struct D2ClientStrc
     int n28;                                         // +0x28  0x0000000140B9BCF0
     union
     {
-        unsigned char n2C;                           // +0x2C  0x0000000140BA4880
+        unsigned char n2C;                           // +0x2C  0x0000000140B99150
         char szName[16];                             // +0x2C  0x0000000140B9BCF0
     };
     char _unk0x3C[0x40];
@@ -5124,7 +5090,9 @@ struct D2ClientStrc
         unsigned char an80[1];                       // +0x80  0x0000000140D0C3C0
         unsigned char anAddress[4];                  // +0x80  0x0000000140D15180
     };
-    char _unk0x84[0xCC];
+    int n84;                                         // +0x84  0x0000000140CE7740
+    int n88;                                         // +0x88  0x0000000140DC7590
+    char _unk0x8C[0xC4];
     unsigned char n150;                              // +0x150  0x0000000140E94870
     char _unk0x151[0x1B];
     unsigned char n16C;                              // +0x16C  0x0000000140C86120
@@ -5133,37 +5101,53 @@ struct D2ClientStrc
     int n270;                                        // +0x270  0x0000000140C30350
     char _unk0x274[0x4];
     UNIT* p278;                                      // +0x278  0x0000000140C82910
-    char _unk0x280[0x30];
+    unsigned char n280;                              // +0x280  0x0000000140C84360
+    char _unk0x281[0x1F];
+    int n2A0;                                        // +0x2A0  0x0000000140C82A00
+    int n2A4;                                        // +0x2A4  0x0000000140C82A00
+    char _unk0x2A8[0x8];
     union
     {
-        Object_140C9E3B0* p2B0;                      // +0x2B0  0x0000000140C82790
-        D2GameStrc* ptGame;                          // +0x2B0  0x0000000140C87E80
+        D2GameStrc* p2B0;                            // +0x2B0  0x0000000140C82910
+        void* ptGame;                                // +0x2B0  0x0000000140B99F70
     };
-    char _unk0x2B8[0x8];
+    unsigned char n2B8;                              // +0x2B8  0x0000000140B99150
+    char _unk0x2B9[0x3];
+    int n2BC;                                        // +0x2BC  0x0000000140B9C7E0
     union
     {
         ROOM* hRoom;                                 // +0x2C0  0x0000000140B9BCF0
         void* p2C0;                                  // +0x2C0  0x0000000140C86120
     };
-    char _unk0x2C8[0x10];
+    void* p2C8;                                      // +0x2C8  0x0000000140C83E10
+    char _unk0x2D0[0x8];
     Object_140C86120_1* p2D8;                        // +0x2D8  0x0000000140C86120
-    char _unk0x2E0[0x1FC];
+    char _unk0x2E0[0x8];
+    Object_140C7D800_3 at2E8[1];                     // +0x2E8  0x0000000140C7D800
+    char _unk0x2F1[0x1E7];
+    int n4D8;                                        // +0x4D8  0x0000000140C7D800
     int n4DC;                                        // +0x4DC  0x0000000140C83FD0
     union
     {
         unsigned int dwFlags;                        // +0x4E0  0x0000000140B9BCF0
-        int n4E0;                                    // +0x4E0  0x0000000140C821E0
+        int n4E0;                                    // +0x4E0  0x0000000140C82910
     };
     char _unk0x4E4[0x4];
-    unsigned long long n4E8;                         // +0x4E8  0x0000000140DA6910
+    void* n4E8;                                      // +0x4E8  0x0000000140DA5BB0
     D2HotkeyStrc atHotkeys[16];                      // +0x4F0  0x0000000140C85800
     char _unk0x570[0x38];
     D2ExpStrc atExp[6];                              // +0x5A8  0x0000000140DC8EF0
     char _unk0x608[0x20];
-    D2ClientStrc* pNext;                             // +0x628  0x0000000140B9B0F0
+    void* pNext;                                     // +0x628  0x0000000140B99A50
     char _unk0x630[0x80];
-    unsigned char nVersion;                          // +0x6B0  0x0000000140C85800
-    char _unk0x6B1[0x2C7];
+    unsigned char nVersion;                          // +0x6B0  0x0000000140C833A0
+    char _unk0x6B1[0xB3];
+    unsigned char n764;                              // +0x764  0x0000000140C84800
+    char _unk0x765[0x207];
+    int n96C;                                        // +0x96C  0x0000000140C84800
+    int n970;                                        // +0x970  0x0000000140C84800
+    unsigned char n974;                              // +0x974  0x0000000140C84800
+    char _unk0x975[0x3];
     int n978;                                        // +0x978  0x0000000140C87E80
 };
 
@@ -5281,8 +5265,8 @@ struct D2Coord
 
 struct D2CoordFStrc
 {
-    float fX;                                        // +0x00  0x0000000140F027A0
-    float fY;                                        // +0x04  0x0000000140F027A0
+    float fX;                                        // +0x00  0x000000014051F820
+    float fY;                                        // +0x04  0x000000014051F820
 };
 
 struct D2CoordStrc
@@ -5406,9 +5390,17 @@ struct D2DamageInfoStrc
 struct D2DamageStatTableStrc
 {
     int* pValue;                                     // +0x00  0x0000000140C20A30
-    char _unk0x08[0x1C];
+    int n08;                                         // +0x08  0x0000000140C266D0
+    int n0C;                                         // +0x0C  0x0000000140C266D0
+    char _unk0x10[0x8];
+    int n18;                                         // +0x18  0x0000000140C26940
+    int n1C;                                         // +0x1C  0x0000000140C26940
+    int n20;                                         // +0x20  0x0000000140C26A90
     int bNotFromMonster;                             // +0x24  0x0000000140C20A30
     int bDamage;                                     // +0x28  0x0000000140C20A30
+    char _unk0x2C[0x4];
+    void* p30;                                       // +0x30  0x0000000140C26A90
+    unsigned char n38;                               // +0x38  0x0000000140C26A90
 };
 
 struct DamageHead
@@ -5475,29 +5467,29 @@ struct D2DamageStrc
 {
     union
     {
-        int n00;                                     // +0x00  0x0000000140E51B70
+        int n00;                                     // +0x00  0x0000000140C1E5D0
         DamageHead tHead;                            // +0x00  0x0000000140BBAC50
     };
     // overlapping member at 0x4: unsigned short wResultFlags; (from 0x0000000140BF8340)
     // overlapping member at 0x18: int n18; (from 0x0000000140E71F90)
-    // overlapping member at 0x20: int n20; (from 0x0000000140C23FC0)
+    // overlapping member at 0x20: int n20; (from 0x0000000140C1E5D0)
     // overlapping member at 0x24: int n24; (from 0x0000000140C23FC0)
-    // overlapping member at 0x2C: int n2C; (from 0x0000000140C23FC0)
-    // overlapping member at 0x30: int n30; (from 0x0000000140C23FC0)
-    // overlapping member at 0x34: int n34; (from 0x0000000140C23FC0)
-    // overlapping member at 0x38: int n38; (from 0x0000000140C23FC0)
+    // overlapping member at 0x2C: int n2C; (from 0x0000000140C1E5D0)
+    // overlapping member at 0x30: int n30; (from 0x0000000140C1E5D0)
+    // overlapping member at 0x34: int n34; (from 0x0000000140C1E5D0)
+    // overlapping member at 0x38: int n38; (from 0x0000000140C1E5D0)
     char _unk0x40[0xD8];
     DamageTail tTail;                                // +0x118  0x0000000140BBAC50
-    // overlapping member at 0x120: int n120; (from 0x0000000140DE5BF0)
+    // overlapping member at 0x120: int n120; (from 0x0000000140C1E5D0)
     // overlapping member at 0x124: int n124; (from 0x0000000140DE5BF0)
     // overlapping member at 0x128: int n128; (from 0x0000000140DE5BF0)
-    // overlapping member at 0x130: int n130; (from 0x0000000140DE5BF0)
-    // overlapping member at 0x134: int n134; (from 0x0000000140DE5BF0)
+    // overlapping member at 0x130: int n130; (from 0x0000000140C26940)
+    // overlapping member at 0x134: int n134; (from 0x0000000140C27950)
     // overlapping member at 0x149: unsigned char n149; (from 0x0000000140DE5BF0)
     // overlapping member at 0x14C: int n14C; (from 0x0000000140DE5BF0)
     union
     {
-        unsigned char n158;                          // +0x158  0x0000000140DE7020
+        unsigned char n158;                          // +0x158  0x0000000140C241D0
         DamageList tList;                            // +0x158  0x0000000140C32140
     };
 };
@@ -5551,19 +5543,14 @@ struct D2StateListStrc
     char _unk0x00[0x8];                           // size only, from 0x0000000140D82490
 };
 
+struct Object_140A8CB10_1
+{
+    char _unk0x00[0x400];                           // size only, from 0x0000000140A8CB10
+};
+
 struct Object_140A94C50_2
 {
     char _unk0x00[0x18];                           // size only, from 0x0000000140A94C50
-};
-
-struct Object_140A99870
-{
-    char _unk0x00[0x400];                           // size only, from 0x0000000140A99870
-};
-
-struct Vector_1403B01F0
-{
-    char _unk0x00[0x1];                           // size only, from 0x0000000140D8CA10
 };
 
 struct Vector_140ABCA00
@@ -5573,81 +5560,83 @@ struct Vector_140ABCA00
 
 struct D2DataTablesStrc
 {
-    unsigned char n00;                               // +0x00  0x00000001409267D0
+    unsigned char n00;                               // +0x00  0x00000001409257D0
     char _unk0x01[0x17];
     union
     {
-        Object_1419D8BC0* hPlayerClassCodeIdx;       // +0x18  0x0000000140A27400
+        void* hPlayerClassCodeIdx;                   // +0x18  0x00000001409257D0
         void* p18;                                   // +0x18  0x00000001409267D0
     };
-    unsigned char n20;                               // +0x20  0x00000001409267D0
+    unsigned char n20;                               // +0x20  0x00000001409257D0
     char _unk0x21[0x17];
-    void* p38;                                       // +0x38  0x00000001409267D0
-    unsigned char n40;                               // +0x40  0x00000001409267D0
+    void* p38;                                       // +0x38  0x00000001409257D0
+    unsigned char n40;                               // +0x40  0x00000001409257D0
     char _unk0x41[0x17];
-    void* p58;                                       // +0x58  0x00000001409267D0
-    unsigned char n60;                               // +0x60  0x00000001409267D0
+    void* p58;                                       // +0x58  0x00000001409257D0
+    unsigned char n60;                               // +0x60  0x00000001409257D0
     char _unk0x61[0x17];
-    void* p78;                                       // +0x78  0x00000001409267D0
-    unsigned char n80;                               // +0x80  0x00000001409267D0
+    void* p78;                                       // +0x78  0x00000001409257D0
+    unsigned char n80;                               // +0x80  0x00000001409257D0
     char _unk0x81[0x17];
-    void* p98;                                       // +0x98  0x00000001409267D0
-    unsigned char nA0;                               // +0xA0  0x00000001409267D0
+    void* p98;                                       // +0x98  0x00000001409257D0
+    unsigned char nA0;                               // +0xA0  0x00000001409257D0
     char _unk0xA1[0x17];
-    void* pB8;                                       // +0xB8  0x00000001409267D0
-    unsigned char nC0;                               // +0xC0  0x00000001409267D0
+    void* pB8;                                       // +0xB8  0x00000001409257D0
+    unsigned char nC0;                               // +0xC0  0x00000001409257D0
     char _unk0xC1[0x17];
-    void* pD8;                                       // +0xD8  0x00000001409267D0
-    unsigned char nE0;                               // +0xE0  0x00000001409267D0
+    void* pD8;                                       // +0xD8  0x00000001409257D0
+    unsigned char nE0;                               // +0xE0  0x00000001409257D0
     char _unk0xE1[0x17];
-    void* pF8;                                       // +0xF8  0x00000001409267D0
+    void* pF8;                                       // +0xF8  0x00000001409257D0
     union
     {
         unsigned char n100;                          // +0x100  0x00000001406A1E30
-        Vector_1403B01F0 tActs;                      // +0x100  0x0000000140D8CA10
+        unsigned char tActs;                         // +0x100  0x000000014053D9E0
     };
     char _unk0x101[0x17];
-    unsigned char n118;                              // +0x118  0x00000001409267D0
+    unsigned char n118;                              // +0x118  0x00000001409257D0
     char _unk0x119[0x17];
-    void* p130;                                      // +0x130  0x00000001409267D0
+    void* p130;                                      // +0x130  0x00000001409257D0
     unsigned char n138;                              // +0x138  0x000000014092FA60
     char _unk0x139[0x17];
     unsigned char n150;                              // +0x150  0x000000014092FA60
     char _unk0x151[0x17];
-    unsigned char n168;                              // +0x168  0x00000001409267D0
+    unsigned char n168;                              // +0x168  0x00000001409257D0
     char _unk0x169[0x17];
-    void* p180;                                      // +0x180  0x00000001409267D0
-    unsigned char n188;                              // +0x188  0x0000000140AE7D80
+    void* p180;                                      // +0x180  0x00000001409257D0
+    unsigned char n188;                              // +0x188  0x0000000140AE7410
     char _unk0x189[0x17];
-    unsigned char n1A0;                              // +0x1A0  0x00000001409267D0
+    unsigned char n1A0;                              // +0x1A0  0x00000001409257D0
     char _unk0x1A1[0x17];
-    void* p1B8;                                      // +0x1B8  0x00000001409267D0
-    unsigned char n1C0;                              // +0x1C0  0x00000001409267D0
+    void* p1B8;                                      // +0x1B8  0x00000001409257D0
+    unsigned char n1C0;                              // +0x1C0  0x00000001409257D0
     char _unk0x1C1[0x17];
-    void* p1D8;                                      // +0x1D8  0x00000001409267D0
-    unsigned char n1E0;                              // +0x1E0  0x00000001409267D0
+    void* p1D8;                                      // +0x1D8  0x00000001409257D0
+    unsigned char n1E0;                              // +0x1E0  0x0000000140924AD0
     char _unk0x1E1[0x17];
-    void* p1F8;                                      // +0x1F8  0x00000001409267D0
-    unsigned char n200;                              // +0x200  0x00000001409267D0
+    void* p1F8;                                      // +0x1F8  0x00000001409257D0
+    unsigned char n200;                              // +0x200  0x00000001409257D0
     char _unk0x201[0x17];
-    void* p218;                                      // +0x218  0x00000001409267D0
+    void* p218;                                      // +0x218  0x00000001409257D0
     union
     {
-        void* hItemIdx;                              // +0x220  0x0000000140A27400
+        void* hItemIdx;                              // +0x220  0x0000000140660D60
         void* p220;                                  // +0x220  0x00000001409623F0
     };
     unsigned char n228;                              // +0x228  0x00000001409623F0
     char _unk0x229[0x17];
-    unsigned char n240;                              // +0x240  0x000000014096C3F0
+    unsigned char n240;                              // +0x240  0x00000001408B8430
     char _unk0x241[0x17];
-    unsigned char n258;                              // +0x258  0x000000014096C3F0
+    unsigned char n258;                              // +0x258  0x00000001408ED270
     char _unk0x259[0x17];
     void* p270;                                      // +0x270  0x000000014096C3F0
     void* p278;                                      // +0x278  0x000000014096C3F0
-    char _unk0x280[0x10];
+    void* p280;                                      // +0x280  0x000000014096E820
+    unsigned char n288;                              // +0x288  0x0000000140B3F3D0
+    char _unk0x289[0x7];
     unsigned char n290;                              // +0x290  0x000000014070C680
     char _unk0x291[0x17];
-    void* p2A8;                                      // +0x2A8  0x0000000140931E20
+    void* p2A8;                                      // +0x2A8  0x0000000140569870
     unsigned char n2B0;                              // +0x2B0  0x0000000140931E20
     char _unk0x2B1[0x17];
     union
@@ -5659,7 +5648,7 @@ struct D2DataTablesStrc
     union
     {
         unsigned char n420;                          // +0x420  0x000000014084DAC0
-        D2ChargeStatesStrc tChargeStates;            // +0x420  0x0000000140E4CEF0
+        unsigned char tChargeStates;                 // +0x420  0x0000000140E4CD60
     };
     char _unk0x421[0x17];
     union
@@ -5679,17 +5668,17 @@ struct D2DataTablesStrc
     unsigned char n4C8;                              // +0x4C8  0x00000001411548A0
     char _unk0x4C9[0x2F];
     void* p4F8;                                      // +0x4F8  0x00000001406C0CC0
-    unsigned char n500;                              // +0x500  0x0000000140AE0C90
+    unsigned char n500;                              // +0x500  0x0000000140ADF5E0
     char _unk0x501[0x1F];
-    unsigned char n520;                              // +0x520  0x0000000140A8CCA0
+    unsigned char n520;                              // +0x520  0x0000000140A8CB10
     char _unk0x521[0x17];
-    Object_140A99870 at538[1];                       // +0x538  0x0000000140A99870
+    Object_140A8CB10_1 at538[1];                     // +0x538  0x0000000140A8CB10
     char _unk0x938[0x400];
     unsigned char nD38;                              // +0xD38  0x0000000140A8D180
     char _unk0xD39[0x17];
-    unsigned char nD50;                              // +0xD50  0x00000001409267D0
+    unsigned char nD50;                              // +0xD50  0x00000001409257D0
     char _unk0xD51[0x17];
-    void* pD68;                                      // +0xD68  0x00000001409267D0
+    void* pD68;                                      // +0xD68  0x00000001409257D0
     void* pD70;                                      // +0xD70  0x0000000140A8E7B0
     unsigned char nD78;                              // +0xD78  0x0000000140A8E7B0
     char _unk0xD79[0x17];
@@ -5702,12 +5691,14 @@ struct D2DataTablesStrc
         void* hMonsterStatsIdx;                      // +0xF70  0x0000000140A27400
         void* pF70;                                  // +0xF70  0x0000000140A90440
     };
-    char _unk0xF78[0x20];
+    unsigned char nF78;                              // +0xF78  0x0000000140A8D600
+    char _unk0xF79[0x1F];
     unsigned char nF98;                              // +0xF98  0x00000001403A82B0
-    char _unk0xF99[0x1F];
-    unsigned char nFB8;                              // +0xFB8  0x00000001409267D0
+    char _unk0xF99[0x17];
+    void* pFB0;                                      // +0xFB0  0x0000000140A9CB70
+    unsigned char nFB8;                              // +0xFB8  0x00000001409257D0
     char _unk0xFB9[0x17];
-    void* pFD0;                                      // +0xFD0  0x00000001409267D0
+    void* pFD0;                                      // +0xFD0  0x00000001409257D0
     char _unk0xFD8[0x88];
     unsigned char n1060;                             // +0x1060  0x0000000140A94BD0
     char _unk0x1061[0x17];
@@ -5719,10 +5710,10 @@ struct D2DataTablesStrc
     char _unk0x1121[0x17];
     union
     {
-        void* hMissileStatsIdx;                      // +0x1138  0x0000000140A27400
-        void* p1138;                                 // +0x1138  0x0000000140568D40
+        void* hMissileStatsIdx;                      // +0x1138  0x0000000140568D40
+        void* p1138;                                 // +0x1138  0x0000000140B045E0
     };
-    unsigned char n1140;                             // +0x1140  0x0000000140AC17C0
+    unsigned char n1140;                             // +0x1140  0x0000000140A9E600
     char _unk0x1141[0x17];
     unsigned char n1158;                             // +0x1158  0x0000000140A9F790
     char _unk0x1159[0x17];
@@ -5746,7 +5737,8 @@ struct D2DataTablesStrc
     unsigned char n11F0;                             // +0x11F0  0x000000014092FA60
     char _unk0x11F1[0x17];
     unsigned char n1208;                             // +0x1208  0x000000014092FA60
-    char _unk0x1209[0x1F];
+    char _unk0x1209[0x17];
+    void* p1220;                                     // +0x1220  0x0000000140B2C570
     unsigned char n1228;                             // +0x1228  0x00000001403A86A0
     char _unk0x1229[0x17];
     unsigned char n1240;                             // +0x1240  0x000000014038E4C0
@@ -5754,33 +5746,40 @@ struct D2DataTablesStrc
     unsigned char n1258;                             // +0x1258  0x0000000140506D80
     char _unk0x1259[0x17];
     void* p1270;                                     // +0x1270  0x000000014056A5C0
-    char _unk0x1278[0x30];
-    unsigned char n12A8;                             // +0x12A8  0x0000000140A8F8E0
+    unsigned char n1278;                             // +0x1278  0x00000001408E3B40
+    char _unk0x1279[0x2F];
+    unsigned char n12A8;                             // +0x12A8  0x0000000140A8F8A0
     char _unk0x12A9[0x17];
     unsigned char n12C0;                             // +0x12C0  0x0000000140A8ED80
     char _unk0x12C1[0x17];
     unsigned char n12D8;                             // +0x12D8  0x0000000140512730
-    char _unk0x12D9[0x27];
+    char _unk0x12D9[0x17];
+    void* p12F0;                                     // +0x12F0  0x0000000140932730
+    char _unk0x12F8[0x8];
     unsigned char n1300;                             // +0x1300  0x000000014095E590
     char _unk0x1301[0x17];
     void* p1318;                                     // +0x1318  0x000000014095E520
     unsigned char n1320;                             // +0x1320  0x000000014096CC50
     char _unk0x1321[0x17];
     void* p1338;                                     // +0x1338  0x000000014096CC50
-    void* hItemTypesIdx;                             // +0x1340  0x0000000140A27760
+    void* hItemTypesIdx;                             // +0x1340  0x000000014096D9C0
     unsigned char n1348;                             // +0x1348  0x0000000140680160
     char _unk0x1349[0x17];
     int n1360;                                       // +0x1360  0x00000001409D8430
     char _unk0x1364[0x4];
-    unsigned char n1368;                             // +0x1368  0x00000001409D8430
-    char _unk0x1369[0x1F];
+    unsigned char n1368;                             // +0x1368  0x000000014096D9C0
+    char _unk0x1369[0x17];
+    void* p1380;                                     // +0x1380  0x0000000140967930
     unsigned char n1388;                             // +0x1388  0x0000000140868B80
-    char _unk0x1389[0x1F];
+    char _unk0x1389[0x17];
+    void* p13A0;                                     // +0x13A0  0x0000000140967930
     unsigned char n13A8;                             // +0x13A8  0x000000014040F000
-    char _unk0x13A9[0x1F];
+    char _unk0x13A9[0x17];
+    void* p13C0;                                     // +0x13C0  0x0000000140964C20
     unsigned char n13C8;                             // +0x13C8  0x000000014040F100
-    char _unk0x13C9[0x1F];
-    unsigned char n13E8;                             // +0x13E8  0x0000000140E067E0
+    char _unk0x13C9[0x17];
+    void* p13E0;                                     // +0x13E0  0x0000000140A9CEE0
+    unsigned char n13E8;                             // +0x13E8  0x0000000140A9CEE0
     char _unk0x13E9[0x17];
     void* p1400;                                     // +0x1400  0x000000014096E8C0
     unsigned char n1408;                             // +0x1408  0x00000001408ED390
@@ -5789,13 +5788,19 @@ struct D2DataTablesStrc
     char _unk0x1421[0x17];
     int n1438;                                       // +0x1438  0x0000000140C2EF60
     char _unk0x143C[0x4];
-    void* p1440;                                     // +0x1440  0x0000000140A97830
+    void* p1440;                                     // +0x1440  0x0000000140A8D360
     unsigned char n1448;                             // +0x1448  0x0000000140A97830
     char _unk0x1449[0x17];
     unsigned char n1460;                             // +0x1460  0x000000014065F380
-    char _unk0x1461[0x1F];
+    char _unk0x1461[0x17];
+    union
+    {
+        unsigned char n1478;                         // +0x1478  0x0000000140926B40
+        void* p1478;                                 // +0x1478  0x00000001409B29C0
+    };
     unsigned char n1480;                             // +0x1480  0x00000001409AF0D0
-    char _unk0x1481[0x1F];
+    char _unk0x1481[0x17];
+    void* p1498;                                     // +0x1498  0x00000001409AFE00
     unsigned char n14A0;                             // +0x14A0  0x00000001409AF830
     char _unk0x14A1[0x17];
     unsigned char n14B8;                             // +0x14B8  0x00000001409AF930
@@ -5817,7 +5822,7 @@ struct D2DataTablesStrc
     char _unk0x14E1[0x17];
     unsigned char n14F8;                             // +0x14F8  0x0000000140924E60
     char _unk0x14F9[0x17];
-    unsigned char n1510;                             // +0x1510  0x00000001404C9EF0
+    unsigned char n1510;                             // +0x1510  0x00000001404BFFC0
     char _unk0x1511[0x47];
     unsigned char n1558;                             // +0x1558  0x0000000140B10880
     char _unk0x1559[0x2F];
@@ -5854,9 +5859,9 @@ struct D2DataTablesStrc
     char _unk0x16A1[0x1BF];
     unsigned char n1860;                             // +0x1860  0x0000000140735C00
     char _unk0x1861[0x2F];
-    unsigned char n1890;                             // +0x1890  0x00000001409AFAC0
+    unsigned char n1890;                             // +0x1890  0x00000001409AF050
     char _unk0x1891[0x17];
-    unsigned char n18A8;                             // +0x18A8  0x00000001409B62D0
+    unsigned char n18A8;                             // +0x18A8  0x00000001409B3510
     char _unk0x18A9[0x17];
     unsigned char n18C0;                             // +0x18C0  0x00000001409AFC20
     char _unk0x18C1[0x17];
@@ -5864,9 +5869,9 @@ struct D2DataTablesStrc
     char _unk0x18D9[0x17];
     unsigned char n18F0;                             // +0x18F0  0x00000001409AFD00
     char _unk0x18F1[0x2F];
-    unsigned char n1920;                             // +0x1920  0x00000001409B4700
+    unsigned char n1920;                             // +0x1920  0x00000001409B3F10
     char _unk0x1921[0x17];
-    unsigned char n1938;                             // +0x1938  0x00000001409B58F0
+    unsigned char n1938;                             // +0x1938  0x00000001409B4F50
     char _unk0x1939[0x17];
     Object_140A94C50_2 at1950[1];                    // +0x1950  0x0000000140A94C50
     char _unk0x1968[0x30];
@@ -5888,7 +5893,7 @@ struct D2DataTablesStrc
     char _unk0x1A41[0x17];
     unsigned char n1A58;                             // +0x1A58  0x0000000140B0A7E0
     char _unk0x1A59[0x17];
-    unsigned char n1A70;                             // +0x1A70  0x0000000140B3F690
+    unsigned char n1A70;                             // +0x1A70  0x0000000140B3F3D0
     char _unk0x1A71[0xC47];
     void* p26B8;                                     // +0x26B8  0x000000014092FA60
     unsigned char n26C0;                             // +0x26C0  0x000000014092FA60
@@ -5997,29 +6002,69 @@ struct D2LevelCoordsStrc
 
 struct D2SeedStrc
 {
-    int n00;                                         // +0x00  0x0000000140A3EC10
-    int n04;                                         // +0x04  0x0000000140A3EC10
-    int n08;                                         // +0x08  0x0000000140A3EC10
+    unsigned int n00;                                // +0x00  0x00000001403A9280
+    unsigned int n04;                                // +0x04  0x00000001403A9280
+    int n08;                                         // +0x08  0x00000001403A9280
 };
 
 struct D2DrlgLevelStrc
 {
     int nDrlgType;                                   // +0x00  0x0000000140B69200
-    char _unk0x04[0x14];
+    char _unk0x04[0x4];
+    int n08;                                         // +0x08  0x0000000140B5C030
+    char _unk0x0C[0x4];
     union
     {
+        unsigned char n10;                           // +0x10  0x00000001409AD7F0
+        D2DrlgLevelStrc* p10;                        // +0x10  0x00000001409A8530
+    };
+    union
+    {
+        Object_140B5AA10_1* p18;                     // +0x18  0x0000000140B5AA10
         D2DrlgOutdoorStrc* ptOutdoor;                // +0x18  0x0000000140B63600
         D2DrlgPresetStrc* ptPreset;                  // +0x18  0x0000000140B69200
     };
     char _unk0x20[0x4];
     D2LevelCoordsStrc tCoords;                       // +0x24  0x0000000140B69200
-    char _unk0x34[0x184];
-    D2DrlgLevelStrc* pNextLevel;                     // +0x1B8  0x0000000140B660F0
+    char _unk0x34[0xC];
+    D2DrlgLevelStrc* p40;                            // +0x40  0x00000001409AC930
+    Object_140B3C930_1* p48;                         // +0x48  0x0000000140B3C930
+    D2DrlgLevelStrc* p50;                            // +0x50  0x00000001409A63B0
+    int n58;                                         // +0x58  0x00000001409A63B0
+    char _unk0x5C[0x4];
+    void* p60;                                       // +0x60  0x00000001409AC930
+    unsigned char n68;                               // +0x68  0x00000001409A6FD0
+    char _unk0x69[0x3];
+    int n6C;                                         // +0x6C  0x00000001409A8530
+    int n70;                                         // +0x70  0x00000001409A8530
+    int n74;                                         // +0x74  0x00000001409A8530
+    unsigned char n78;                               // +0x78  0x00000001409AC930
+    char _unk0x79[0x3];
+    int n7C;                                         // +0x7C  0x00000001409AD400
+    Object_140B395C0* p80;                           // +0x80  0x0000000140B395C0
+    int n88;                                         // +0x88  0x0000000140B41E70
+    char _unk0x8C[0x4];
+    Object_140B4F4D0* p90;                           // +0x90  0x0000000140B4F4D0
+    D2DrlgLevelStrc* p98;                            // +0x98  0x00000001409AD530
+    Object_140B3A490_1* pA0;                         // +0xA0  0x0000000140B3A490
+    int nA8;                                         // +0xA8  0x00000001409A7D30
+    char _unk0xAC[0x4];
+    Object_140B4E100* pB0;                           // +0xB0  0x0000000140B4E100
+    unsigned char nB8;                               // +0xB8  0x0000000140B512E0
+    char _unk0xB9[0xFF];
+    D2DrlgLevelStrc* pNextLevel;                     // +0x1B8  0x00000001409AD910
     char _unk0x1C0[0x8];
-    D2DrlgStrc* ptDrlg;                              // +0x1C8  0x0000000140B63600
-    char _unk0x1D0[0x14];
+    void* ptDrlg;                                    // +0x1C8  0x00000001409AD530
+    char _unk0x1D0[0x10];
+    int n1E0;                                        // +0x1E0  0x0000000140B5B190
     D2SeedStrc tSeed;                                // +0x1E4  0x0000000140B63600
-    int nLevelId;                                    // +0x1F8  0x0000000140B63600
+    int nLevelId;                                    // +0x1F8  0x0000000140B3CC70
+    char _unk0x1FC[0xC];
+    int an208[1];                                    // +0x208  0x00000001409A8530
+    char _unk0x20C[0x20];
+    int an22C[1];                                    // +0x22C  0x00000001409A8530
+    char _unk0x230[0x20];
+    int n250;                                        // +0x250  0x00000001409A8530
 };
 
 struct D2DrlgOutdoorStrc
@@ -6051,16 +6096,31 @@ struct D2DrlgRoomStrc
 struct D2DrlgStrc
 {
     D2SeedStrc tSeed;                                // +0x00  0x0000000140B69200
-    char _unk0x0C[0x844];
+    int n0C;                                         // +0x0C  0x00000001409AD7F0
+    char _unk0x10[0x114];
+    unsigned char n124;                              // +0x124  0x00000001409AC930
+    char _unk0x125[0xB];
+    D2DrlgLevelStrc at130[1];                        // +0x130  0x00000001409AC930
+    char _unk0x2F8[0x558];
     union
     {
         unsigned char n850;                          // +0x850  0x0000000140B6C800
-        unsigned char nDifficulty;                   // +0x850  0x0000000140B69200
+        unsigned char nDifficulty;                   // +0x850  0x00000001409A7220
     };
-    char _unk0x851[0x17];
-    D2DrlgLevelStrc* pLevel;                         // +0x868  0x0000000140B660F0
-    char _unk0x870[0x20];
-    unsigned char nAct;                              // +0x890  0x0000000140B69200
+    char _unk0x851[0x7];
+    void* p858;                                      // +0x858  0x0000000140B3E9D0
+    char _unk0x860[0x4];
+    unsigned char n864;                              // +0x864  0x00000001409AC930
+    char _unk0x865[0x3];
+    D2DrlgLevelStrc* pLevel;                         // +0x868  0x00000001409AC930
+    int n870;                                        // +0x870  0x00000001409AE2C0
+    char _unk0x874[0xC];
+    int n880;                                        // +0x880  0x00000001409A66D0
+    char _unk0x884[0x4];
+    Object_140B59F90* p888;                          // +0x888  0x00000001409A66D0
+    unsigned char nAct;                              // +0x890  0x0000000140B5E860
+    char _unk0x891[0x7];
+    void* p898;                                      // +0x898  0x0000000140B3E9D0
 };
 
 struct Object_1409ED760
@@ -6078,11 +6138,6 @@ struct Object_1409ED760_2
     char _unk0x00[0x8];                           // size only, from 0x00000001409ED760
 };
 
-struct Object_1409EDA90
-{
-    char _unk0x00[0x8];                           // size only, from 0x00000001409EDA90
-};
-
 struct Object_140A65B80
 {
     char _unk0x00[0x4];                           // size only, from 0x0000000140A65B80
@@ -6092,56 +6147,113 @@ struct D2DynamicPathStrc
 {
     union
     {
-        unsigned int dwPrecisionX;                   // +0x00  0x00000001409E8C20
+        unsigned int dwPrecisionX;                   // +0x00  0x00000001403A06D0
         unsigned int n00;                            // +0x00  0x00000001409E8340
+        void* p00;                                   // +0x00  0x00000001409EDA10
         Object_1409ED760 t00;                        // +0x00  0x00000001409ED760
     };
-    // overlapping member at 0x4: unsigned int dwPrecisionY; (from 0x00000001409E8C70)
-    Object_1409ED760_1 t08;                          // +0x08  0x00000001409ED760
+    // overlapping member at 0x4: unsigned int dwPrecisionY; (from 0x00000001403A06D0)
+    void* t08;                                       // +0x08  0x00000001403A06D0
     union
     {
-        unsigned short n10;                          // +0x10  0x0000000140A65AC0
+        int n10;                                     // +0x10  0x00000001403A06D0
         Object_140A65B80 t10;                        // +0x10  0x0000000140A65B80
     };
-    // overlapping member at 0x12: unsigned short n12; (from 0x0000000140A65AC0)
-    char _unk0x14[0x4];
-    Object_140A65B80 t18;                            // +0x18  0x0000000140A65B80
+    // overlapping member at 0x12: unsigned short n12; (from 0x00000001409E9090)
+    int n14;                                         // +0x14  0x00000001403A06D0
+    int t18;                                         // +0x18  0x00000001403A06D0
     char _unk0x1C[0x4];
     void* p20;                                       // +0x20  0x00000001409E8340
-    char _unk0x28[0x8];
-    int n30;                                         // +0x30  0x00000001409EAC80
-    int n34;                                         // +0x34  0x00000001409E7A80
-    char _unk0x38[0x10];
-    int n48;                                         // +0x48  0x0000000140A65470
-    int n4C;                                         // +0x4C  0x00000001409EA000
-    int n50;                                         // +0x50  0x0000000140A65470
-    char _unk0x54[0x4];
-    int n58;                                         // +0x58  0x00000001409E82A0
+    void* p28;                                       // +0x28  0x0000000140A664C0
+    int n30;                                         // +0x30  0x00000001403A06D0
+    int n34;                                         // +0x34  0x00000001403A06D0
+    char _unk0x38[0x8];
+    union
+    {
+        UNIT* hUnit;                                 // +0x40  0x0000000140A667B0
+        UNIT* p40;                                   // +0x40  0x00000001409E85E0
+    };
+    int n48;                                         // +0x48  0x00000001409E87A0
+    int n4C;                                         // +0x4C  0x00000001403A06D0
+    int n50;                                         // +0x50  0x00000001403A06D0
+    int n54;                                         // +0x54  0x00000001403A06D0
+    int n58;                                         // +0x58  0x00000001403A06D0
     int n5C;                                         // +0x5C  0x00000001409E9F90
-    char _unk0x60[0x10];
-    void* p70;                                       // +0x70  0x00000001409ED760
-    char _unk0x78[0x8];
-    float f80;                                       // +0x80  0x00000001409ED760
-    char _unk0x84[0x4];
+    int n60;                                         // +0x60  0x00000001409E9280
+    int n64;                                         // +0x64  0x0000000140A667B0
+    unsigned short n68;                              // +0x68  0x00000001409E9C70
+    char _unk0x6A[0x6];
+    void* p70;                                       // +0x70  0x00000001409E9240
+    int n78;                                         // +0x78  0x00000001403A06D0
+    int n7C;                                         // +0x7C  0x00000001403A06D0
+    float f80;                                       // +0x80  0x00000001409E8B60
+    float f84;                                       // +0x84  0x00000001409E8B60
     unsigned char n88;                               // +0x88  0x00000001419E3D30
-    char _unk0x89[0xD];
+    char _unk0x89[0x3];
+    unsigned char n8C;                               // +0x8C  0x00000001403A06D0
+    unsigned char n8D;                               // +0x8D  0x00000001403A06D0
+    union
+    {
+        int n8E;                                     // +0x8E  0x0000000140A67CD0
+        void* p8E;                                   // +0x8E  0x00000001403A06D0
+    };
+    // overlapping member at 0x92: int n92; (from 0x0000000140A67CD0)
     union
     {
         int n96;                                     // +0x96  0x00000001409E7A80
+        void* p96;                                   // +0x96  0x00000001409F6A00
         Object_1409ED760_2 t96;                      // +0x96  0x00000001409ED760
     };
     // overlapping member at 0x9A: int n9A; (from 0x00000001409E7A80)
     char _unk0x9E[0x2];
-    int nA0;                                         // +0xA0  0x00000001406166C0
-    char _unk0xA4[0x8];
-    int nAC;                                         // +0xAC  0x00000001409ED760
-    int nB0;                                         // +0xB0  0x00000001409ED760
-    char _unk0xB4[0xB];
-    unsigned char nBF;                               // +0xBF  0x00000001409E9DD0
-    char _unk0xC0[0x194];
-    float f254;                                      // +0x254  0x00000001409ED760
-    float f258;                                      // +0x258  0x00000001409ED760
-    char _unk0x25C[0x4];
+    int nA0;                                         // +0xA0  0x00000001403A06D0
+    int nA4;                                         // +0xA4  0x00000001403A06D0
+    int nA8;                                         // +0xA8  0x00000001403A06D0
+    int nAC;                                         // +0xAC  0x00000001403A06D0
+    int nB0;                                         // +0xB0  0x00000001403A06D0
+    char _unk0xB4[0x4];
+    int nB8;                                         // +0xB8  0x0000000140A651C0
+    char _unk0xBC[0x1];
+    unsigned char nBD;                               // +0xBD  0x00000001403A06D0
+    unsigned char nBE;                               // +0xBE  0x00000001403A06D0
+    unsigned char nBF;                               // +0xBF  0x00000001403A06D0
+    unsigned char nC0;                               // +0xC0  0x00000001403A06D0
+    char _unk0xC1[0x3];
+    int nC4;                                         // +0xC4  0x00000001403A06D0
+    union
+    {
+        int aC8[1];                                  // +0xC8  0x00000001409EE020
+        unsigned char nC8;                           // +0xC8  0x00000001403A06D0
+    };
+    char _unk0xCC[0x134];
+    int n200;                                        // +0x200  0x00000001403A06D0
+    union
+    {
+        int a204[1];                                 // +0x204  0x0000000140A66B70
+        unsigned char n204;                          // +0x204  0x00000001403A06D0
+    };
+    char _unk0x208[0x24];
+    union
+    {
+        unsigned char n22C;                          // +0x22C  0x0000000140A67F60
+        void* p22C;                                  // +0x22C  0x00000001409E87A0
+    };
+    float f234;                                      // +0x234  0x00000001409E87A0
+    char _unk0x238[0x8];
+    union
+    {
+        unsigned char n240;                          // +0x240  0x0000000140A67F60
+        void* p240;                                  // +0x240  0x00000001409E87A0
+    };
+    void* p248;                                      // +0x248  0x00000001409E87A0
+    char _unk0x250[0x4];
+    float f254;                                      // +0x254  0x0000000140524260
+    float f258;                                      // +0x258  0x00000001409E87A0
+    union
+    {
+        float f25C;                                  // +0x25C  0x00000001409E87A0
+        unsigned char n25C;                          // +0x25C  0x0000000140A67F60
+    };
     unsigned char n260;                              // +0x260  0x00000001409ED760
     char _unk0x261[0x1];
     Object_1409ED760 t262;                           // +0x262  0x00000001409ED760
@@ -6155,11 +6267,11 @@ struct D2DynamicPathStrc
     int n294;                                        // +0x294  0x00000001409ED760
     float f298;                                      // +0x298  0x00000001409ED760
     float f29C;                                      // +0x29C  0x00000001409ED760
-    Object_1409EDA90 t2A0;                           // +0x2A0  0x00000001409EDA90
-    char _unk0x2A8[0x8];
+    void* t2A0;                                      // +0x2A0  0x00000001409EDA10
+    Vec2 v2A8;                                       // +0x2A8  0x00000001409EDDC0
     bool b2B0;                                       // +0x2B0  0x00000001409EDB10
     char _unk0x2B1[0x3];
-    unsigned char n2B4;                              // +0x2B4  0x0000000140CCE9D0
+    unsigned char n2B4;                              // +0x2B4  0x0000000140AD4140
     char _unk0x2B5[0xCC];
     unsigned char n381;                              // +0x381  0x0000000140BE8A00
     char _unk0x382[0x6];
@@ -6217,8 +6329,8 @@ struct D2EventTimerStrc
     int nExpireFrame;                                // +0x14  0x0000000140C957A0
     int an18[1];                                     // +0x18  0x0000000140C94A50
     char _unk0x1C[0xC];
-    D2EventTimerStrc* pNextFreeEventTimer;           // +0x28  0x0000000140C956A0
-    void* pPreviousQueuedTimer;                      // +0x30  0x0000000140C956A0
+    void* pNextFreeEventTimer;                       // +0x28  0x0000000140C95530
+    void* pPreviousQueuedTimer;                      // +0x30  0x0000000140C95530
     D2EventTimerStrc* pNext;                         // +0x38  0x0000000140C94A50
     D2EventTimerStrc* pPrevious;                     // +0x40  0x0000000140C957A0
     void* p48;                                       // +0x48  0x0000000140C94C80
@@ -6241,8 +6353,8 @@ struct D2ExtraDamageStrc
 
 struct D2FieldStrc
 {
-    int nX;                                          // +0x00  0x0000000140B52A90
-    int nY;                                          // +0x04  0x0000000140B52A90
+    int nX;                                          // +0x00  0x0000000140B52830
+    int nY;                                          // +0x04  0x0000000140B52830
 };
 
 struct D2File140B28AD0Strc
@@ -6405,69 +6517,44 @@ struct D2TelemetryQueueStrc
     char _unk0x00[0x28];                           // size only, from 0x0000000140B9C6C0
 };
 
-struct GameType
+struct E8
 {
-    char _unk0x00[0x1];                           // size only, from 0x0000000140C63EA0
+    char _unk0x00[0x1];                           // size only, from 0x0000000140B995C0
 };
 
-struct GameVersion
+struct Object_140D8A420_1
 {
-    char _unk0x00[0x1];                           // size only, from 0x0000000140B97060
+    char _unk0x00[0x8];                           // size only, from 0x0000000140D8A420
 };
 
 struct D2GameStrc
 {
     char _unk0x00[0x4];
     int n04;                                         // +0x04  0x0000000140B97060
-    union
-    {
-        unsigned short nGameId;                      // +0x08  0x0000000140B97060
-        unsigned short nServerId;                    // +0x08  0x0000000140BD6380
-    };
+    short wGameID;                                   // +0x08  0x0000000140B98420
     char szGameName[61];                             // +0x0A  0x0000000140B97060
     char szGamePass[61];                             // +0x47  0x0000000140B97060
     char szGameDesc[126];                            // +0x84  0x0000000140B97060
-    // overlapping member at 0x101: GameType nField101; (from 0x0000000140C63EA0)
-    union
-    {
-        unsigned char n102;                          // +0x102  0x0000000140B97060
-        unsigned char nLevel;                        // +0x102  0x0000000140DCCE10
-    };
-    union
-    {
-        unsigned char n103;                          // +0x103  0x0000000140B97060
-        unsigned char nLevelRange;                   // +0x103  0x0000000140DCCE10
-    };
-    unsigned char bDifficultyLevel;                  // +0x104  0x0000000140C18790
+    // overlapping member at 0x101: E8 nGameType; (from 0x0000000140B995C0)
+    unsigned char nCreatorLevel;                     // +0x102  0x0000000140BD3C20
+    unsigned char nLvlDiff;                          // +0x103  0x0000000140BD3C20
+    unsigned char bDifficultyLevel;                  // +0x104  0x0000000140BA5250
     unsigned char nMaxPlayers;                       // +0x105  0x0000000140B97060
-    GameVersion gameVersion;                         // +0x106  0x0000000140B97060
+    unsigned char gameVersion;                       // +0x106  0x0000000140B912D0
     char _unk0x107[0x1];
-    int nField108;                                   // +0x108  0x0000000140B97060
+    int bIsLadderGame;                               // +0x108  0x0000000140B995C0
     char _unk0x10C[0x4];
     unsigned long long nHostAccountId;               // +0x110  0x0000000140B97060
     long long nCreated;                              // +0x118  0x0000000140B97060
-    int n120;                                        // +0x120  0x0000000140B97060
+    int bTZEnabled;                                  // +0x120  0x0000000140C90050
     int n124;                                        // +0x124  0x0000000140B97060
-    union
-    {
-        unsigned short n128;                         // +0x128  0x0000000140B97060
-        unsigned short nItemFormat;                  // +0x128  0x0000000140C07950
-        unsigned short wItemFormat;                  // +0x128  0x0000000140BB7A50
-    };
+    unsigned short wVersion;                         // +0x128  0x0000000140BAC2A0
     char _unk0x12A[0x2];
-    union
-    {
-        int n12C;                                    // +0x12C  0x0000000140C916C0
-        int nMapSeed;                                // +0x12C  0x0000000140DC8EF0
-    };
-    int n130;                                        // +0x130  0x0000000140B97060
-    int n134;                                        // +0x134  0x0000000140DCCE10
-    union
-    {
-        D2ClientStrc* p138;                          // +0x138  0x0000000140B92200
-        D2ClientStrc* ptClients;                     // +0x138  0x0000000140B9BCF0
-    };
-    char _unk0x140[0x4];
+    int dwSeed;                                      // +0x12C  0x0000000140B96FA0
+    int dwSeedInit;                                  // +0x130  0x0000000140C910D0
+    int dwSeedForced;                                // +0x134  0x0000000140B9AE70
+    void* pClientList;                               // +0x138  0x0000000140B90C40
+    int nNumClients;                                 // +0x140  0x0000000140B96CF0
     int n144;                                        // +0x144  0x0000000140B97060
     int n148;                                        // +0x148  0x0000000140B97060
     int n14C;                                        // +0x14C  0x0000000140B97060
@@ -6478,30 +6565,26 @@ struct D2GameStrc
     unsigned long long n160;                         // +0x160  0x0000000140B97060
     int n168;                                        // +0x168  0x0000000140DA0340
     int n16C;                                        // +0x16C  0x0000000140B97060
-    int nFrame;                                      // +0x170  0x0000000140E410D0
+    int nFrame;                                      // +0x170  0x0000000140B97E90
     char _unk0x174[0x14];
-    void* p188;                                      // +0x188  0x0000000140C95120
+    Object_140C95080_1* hEvents;                     // +0x188  0x0000000140C95080
     union
     {
-        unsigned char n190;                          // +0x190  0x0000000140C916C0
+        unsigned char n190;                          // +0x190  0x0000000140B9B7B0
         D2ActArray tActs;                            // +0x190  0x0000000140B9BCF0
     };
     char _unk0x1B8[0x20];
     union
     {
+        Object_140D8A420_1 a1D8[1];                  // +0x1D8  0x0000000140D8A420
         void* ap1D8[1];                              // +0x1D8  0x0000000140C8F820
         void* apRegions[1];                          // +0x1D8  0x0000000140C19EE0
         D2MonsterRegionStrc* aptMonsterRegions[1];   // +0x1D8  0x0000000140D9A190
         void* aptRegions[1];                         // +0x1D8  0x0000000140D81790
     };
     char _unk0x1E0[0x1FF8];
-    D2WaypointListStrc* ptWaypointList;              // +0x21D8  0x0000000140D99AC0
-    union
-    {
-        Object_140DA04C0_2* p21E0;                   // +0x21E0  0x0000000140DA04C0
-        D2QuestHeadStrc* pQuestHead;                 // +0x21E0  0x0000000140D9C540
-        D2QuestInfoStrc* pQuestInfo;                 // +0x21E0  0x0000000140D9F660
-    };
+    Object_140A3EBC0* pObjectControl;                // +0x21D8  0x0000000140D99310
+    Object_140D9B3D0_1* pQuestControl;               // +0x21E0  0x0000000140D9B3D0
     char _unk0x21E8[0x48];
     UNIT* pPlayerList[128];                          // +0x2230  0x0000000140E153E0
     UNIT* pMonsterList[128];                         // +0x2630  0x0000000140E153E0
@@ -6509,27 +6592,24 @@ struct D2GameStrc
     UNIT* pItemList[128];                            // +0x2E30  0x0000000140E153E0
     UNIT* pMissileList[128];                         // +0x3230  0x0000000140E153E0
     char _unk0x3630[0x8];
-    struct D2UnitStrc* ptMissiles;                   // +0x3638  0x0000000140C9EE00
+    UNIT* pTileList;                                 // +0x3638  0x0000000140C9A0D0
     unsigned int anUniques[32];                      // +0x3640  0x0000000140DB3170
     char _unk0x36C0[0x1FA8];
-    union
-    {
-        unsigned int dwFlags;                        // +0x5668  0x0000000140B97060
-        int n5668;                                   // +0x5668  0x0000000140CE6EF0
-    };
-    char _unk0x566C[0xC];
+    int dwGameFlags;                                 // +0x5668  0x0000000140BD3C20
+    char _unk0x566C[0x4];
+    Object_140D86930* hParty;                        // +0x5670  0x0000000140D86930
     unsigned char abSuperUniques[64];                // +0x5678  0x0000000140CA8180
     char _unk0x56B8[0x4C];
     int an5704[60];                                  // +0x5704  0x0000000140B97060
     int n57F4;                                       // +0x57F4  0x0000000140B97060
-    char _unk0x57F8[0x8];
-    unsigned long long n5800;                        // +0x5800  0x0000000140B97060
+    long long emptySinceTick;                        // +0x57F8  0x0000000140B96CF0
+    void* lastCCmdTimer;                             // +0x5800  0x0000000140CCAB50
     unsigned long long n5808;                        // +0x5808  0x0000000140B97060
-    long long nLastJoinTick;                         // +0x5810  0x0000000140B9BCF0
+    void* qwLastSaveTicks;                           // +0x5810  0x0000000140B99950
     D2TelemetryQueueStrc tEvents;                    // +0x5818  0x0000000140B9C6C0
-    // overlapping member at 0x5830: unsigned char n5830; (from 0x0000000140C8F820)
+    // overlapping member at 0x5830: unsigned char n5830; (from 0x0000000140C76590)
     char _unk0x5840[0x14D90];
-    unsigned int n1A5D0;                             // +0x1A5D0  0x0000000140CA6820
+    unsigned int n1A5D0;                             // +0x1A5D0  0x0000000140BB68B0
     int n1A5D4;                                      // +0x1A5D4  0x0000000140C19EE0
     void* p1A5D8;                                    // +0x1A5D8  0x0000000140B98A60
     union
@@ -6537,16 +6617,17 @@ struct D2GameStrc
         int n1A5E0;                                  // +0x1A5E0  0x0000000140B98DB0
         int nCrashTest;                              // +0x1A5E0  0x0000000140B9A060
     };
-    int n1A5E4;                                      // +0x1A5E4  0x0000000140B97060
-    char _unk0x1A5E8[0x8];
+    int dcloneSpawnState;                            // +0x1A5E4  0x0000000140CA8180
+    int n1A5E8;                                      // +0x1A5E8  0x0000000140B96CF0
+    char _unk0x1A5EC[0x4];
     int n1A5F0;                                      // +0x1A5F0  0x0000000140B97060
     int n1A5F4;                                      // +0x1A5F4  0x0000000140B97060
     int n1A5F8;                                      // +0x1A5F8  0x0000000140B97060
-    int n1A5FC;                                      // +0x1A5FC  0x0000000140B97060
+    int eventFlag136;                                // +0x1A5FC  0x0000000140F10680
     int n1A600;                                      // +0x1A600  0x0000000140B97060
-    int n1A604;                                      // +0x1A604  0x0000000140B97060
-    int n1A608;                                      // +0x1A608  0x0000000140B97060
-    int n1A60C;                                      // +0x1A60C  0x0000000140B97060
+    int uberBossKilled_709;                          // +0x1A604  0x0000000140EB3720
+    int uberBossKilled_705;                          // +0x1A608  0x0000000140EB3720
+    int uberBossKilled_704;                          // +0x1A60C  0x0000000140EB3720
     int anObjectGUIDs[3];                            // +0x1A610  0x0000000140E87AE0
     char _unk0x1A61C[0xC];
     int anObjectModes[3];                            // +0x1A628  0x0000000140E87AE0
@@ -6561,7 +6642,7 @@ struct D2GameStrc
     char _unk0x1A681[0x27];
     int nStartFrame;                                 // +0x1A6A8  0x0000000140E87AE0
     char _unk0x1A6AC[0x3C];
-    int bInMessage;                                  // +0x1A6E8  0x0000000140B97060
+    int bProcessingClientMessage;                    // +0x1A6E8  0x0000000140B99C50
     D2PlatformSessionStrc platformSessions[6];       // +0x1A6EC  0x0000000140B97060
     // overlapping member at 0x1A900: unsigned char n1A900; (from 0x0000000140C6DD00)
     char _unk0x1AA04[0x54];
@@ -6573,7 +6654,7 @@ struct D2GameStrc
     };
     union
     {
-        unsigned char n1AA90;                        // +0x1AA90  0x0000000140BF8DB0
+        unsigned char n1AA90;                        // +0x1AA90  0x0000000140BF3980
         void* p1AA90;                                // +0x1AA90  0x0000000140B9A060
         D2GameListB tListB;                          // +0x1AA90  0x0000000140B97060
     };
@@ -6593,12 +6674,12 @@ struct D2PropertyStrc
     union
     {
         int n08;                                     // +0x08  0x0000000140B1DE90
-        int nMin;                                    // +0x08  0x0000000140DB3170
+        int nMin;                                    // +0x08  0x0000000140B1D740
     };
     union
     {
         int n0C;                                     // +0x0C  0x0000000140B1DE90
-        int nMax;                                    // +0x0C  0x0000000140DB3170
+        int nMax;                                    // +0x0C  0x0000000140B1D740
     };
 };
 
@@ -6639,6 +6720,7 @@ struct D2HashedFileEntryStrc
     char _unk0x08[0x8];
     unsigned int dwName0;                            // +0x10  0x000000014053E630
     unsigned int dwName1;                            // +0x14  0x000000014053E630
+    void* p18;                                       // +0x18  0x0000000140543590
 };
 
 struct D2HashedFileStrc
@@ -6689,23 +6771,21 @@ struct D2HirelingDataStrc
 {
     union
     {
+        int n00;                                     // +0x00  0x0000000140B000E0
         int nClassId;                                // +0x00  0x0000000140DF5990
         int nId;                                     // +0x00  0x0000000140E068B0
     };
-    int nLevel;                                      // +0x04  0x0000000140DF5990
-    int n08;                                         // +0x08  0x0000000140E068B0
-    char _unk0x0C[0x8];
-    union
-    {
-        int n14;                                     // +0x14  0x0000000140E068B0
-        int nCost;                                   // +0x14  0x0000000140DF5990
-    };
-    int nExperience;                                 // +0x18  0x0000000140E068B0
-    int n1C;                                         // +0x1C  0x0000000140E068B0
-    int n20;                                         // +0x20  0x0000000140E068B0
-    int n24;                                         // +0x24  0x0000000140E068B0
-    int n28;                                         // +0x28  0x0000000140E068B0
-    unsigned short w2C;                              // +0x2C  0x0000000140E068B0
+    int nLevel;                                      // +0x04  0x0000000140B000E0
+    int n08;                                         // +0x08  0x0000000140B000E0
+    int n0C;                                         // +0x0C  0x0000000140B000E0
+    int n10;                                         // +0x10  0x0000000140B000E0
+    int nCost;                                       // +0x14  0x0000000140B000E0
+    int nExperience;                                 // +0x18  0x0000000140B000E0
+    int n1C;                                         // +0x1C  0x0000000140B000E0
+    int n20;                                         // +0x20  0x0000000140B000E0
+    int n24;                                         // +0x24  0x0000000140B000E0
+    int n28;                                         // +0x28  0x0000000140B000E0
+    short w2C;                                       // +0x2C  0x0000000140B000E0
 };
 
 struct D2HirelingStrc
@@ -6719,7 +6799,7 @@ struct D2HirelingTxt
 {
     char _unk0x00[0x8];
     int nMonsterClass;                               // +0x08  0x0000000140DF5990
-    unsigned int dwAct;                              // +0x0C  0x0000000140B00630
+    int dwAct;                                       // +0x0C  0x00000001404BF720
     char _unk0x10[0xC];
     int nLevel;                                      // +0x1C  0x0000000140EE10E0
     char _unk0x20[0x58];
@@ -6746,10 +6826,17 @@ struct D2HolyFreezeStrc
     D2DamageStrc* ptDamage;                          // +0x50  0x0000000140E36EA0
 };
 
+struct D2HoverTextStrc
+{
+    char _unk0x00[0x4];
+    int n04;                                         // +0x04  0x0000000140B193E0
+    unsigned char n08;                               // +0x08  0x0000000140B194E0
+};
+
 struct D2InactiveItemStrc
 {
-    char _unk0x00[0x8];
-    int nExpireFrame;                                // +0x08  0x0000000140D833C0
+    D2InactiveItemStrc* p00;                         // +0x00  0x0000000140D81690
+    int nExpireFrame;                                // +0x08  0x0000000140D83370
     char _unk0x0C[0x4];
     unsigned short nSize;                            // +0x10  0x0000000140D833C0
     char acData[1];                                  // +0x12  0x0000000140D833C0
@@ -6766,12 +6853,12 @@ struct D2InactiveMonsterStrc
     int nX;                                          // +0x00  0x0000000140D81790
     int nY;                                          // +0x04  0x0000000140D81790
     int nClassId;                                    // +0x08  0x0000000140D81790
-    int nUnitGUID;                                   // +0x0C  0x0000000140D81790
+    int nUnitGUID;                                   // +0x0C  0x0000000140D812D0
     unsigned int dwFlags;                            // +0x10  0x0000000140D81790
     unsigned int dwFlagsEx;                          // +0x14  0x0000000140D81790
     unsigned int dwTypeFlags;                        // +0x18  0x0000000140D81790
     int nOwnerGUID;                                  // +0x1C  0x0000000140D81790
-    void* pMinionList;                               // +0x20  0x0000000140D81790
+    void* pMinionList;                               // +0x20  0x0000000140D812D0
     char _unk0x28[0x8];
     int nCommand;                                    // +0x30  0x0000000140D81790
     int nRegion;                                     // +0x34  0x0000000140D81790
@@ -6789,7 +6876,7 @@ struct D2InactiveMonsterStrc
     char tComponents[0x10];                          // +0x98  0x0000000140D82490
     int nStat367;                                    // +0xA8  0x0000000140D82490
     char tRoom[0x24];                                // +0xAC  0x0000000140D82490
-    D2InactiveMonsterStrc* pNext;                    // +0xD0  0x0000000140D81790
+    D2InactiveMonsterStrc* pNext;                    // +0xD0  0x0000000140D812D0
 };
 
 struct D2InventoryGridInfoStrc
@@ -6800,13 +6887,24 @@ struct D2InventoryGridInfoStrc
 
 struct D2InventoryStrc
 {
-    int dwDebugMagicTag;                             // +0x00  0x0000000140A6F520
+    int dwDebugMagicTag;                             // +0x00  0x0000000140A6CBA0
     char _unk0x04[0xC];
     union
     {
         unsigned char n10;                           // +0x10  0x0000000140A74600
         UNIT* pFirstItem;                            // +0x10  0x0000000140A6F520
     };
+    char _unk0x18[0x20];
+    int n38;                                         // +0x38  0x0000000140A6CBA0
+    char _unk0x3C[0x4];
+    UNIT* p40;                                       // +0x40  0x0000000140A6D250
+    int n48;                                         // +0x48  0x0000000140A705D0
+    int n4C;                                         // +0x4C  0x0000000140A6F700
+    void* p50;                                       // +0x50  0x0000000140A70A30
+    char _unk0x58[0x10];
+    Object_140A6A870_1* p68;                         // +0x68  0x0000000140A6A870
+    Object_140A6A870_1* p70;                         // +0x70  0x0000000140A6A870
+    int n78;                                         // +0x78  0x0000000140A6A870
 };
 
 struct D2ItemAuraStrc
@@ -6816,12 +6914,13 @@ struct D2ItemAuraStrc
     int nTimer;                                      // +0x08  0x0000000140C61690
     int nSkill;                                      // +0x0C  0x0000000140C61690
     int nCastId;                                     // +0x10  0x0000000140C61690
+    unsigned char n14;                               // +0x14  0x0000000140C72700
 };
 
 struct D2ItemCellStrc
 {
-    unsigned short nX;                               // +0x00  0x0000000140BB7A50
-    unsigned short nY;                               // +0x02  0x0000000140BB7A50
+    unsigned short nX;                               // +0x00  0x0000000140553BE0
+    unsigned short nY;                               // +0x02  0x0000000140553BE0
 };
 
 struct D2ItemCreateStrc
@@ -6830,6 +6929,7 @@ struct D2ItemCreateStrc
     {
         UNIT* hSource;                               // +0x00  0x0000000140C36050
         UNIT* hSpawner;                              // +0x00  0x0000000140C05F20
+        UNIT* p00;                                   // +0x00  0x0000000140C0EB80
     };
     union
     {
@@ -6837,7 +6937,7 @@ struct D2ItemCreateStrc
         void* pSeed;                                 // +0x08  0x0000000140C07950
     };
     D2GameStrc* ptGame;                              // +0x10  0x0000000140C05F20
-    int nItemLevel;                                  // +0x18  0x0000000140C05F20
+    int nItemLevel;                                  // +0x18  0x0000000140C05510
     char _unk0x1C[0x4];
     unsigned int nItemId;                            // +0x20  0x0000000140C05F20
     int nMode;                                       // +0x24  0x0000000140C05F20
@@ -6868,7 +6968,8 @@ struct D2ItemCreateStrc
     int nSeed;                                       // +0x58  0x0000000140C05F20
     int nModSeed;                                    // +0x5C  0x0000000140C05F20
     unsigned char nEarLevel;                         // +0x60  0x0000000140C05F20
-    char _unk0x61[0x7];
+    char _unk0x61[0x3];
+    int n64;                                         // +0x64  0x0000000140C05510
     char szPlayerName[0x40];                         // +0x68  0x0000000140C05F20
     int anPrefixLevels[3];                           // +0xA8  0x0000000140C0E080
     int anSuffixLevels[3];                           // +0xB4  0x0000000140C0E080
@@ -6914,6 +7015,7 @@ struct D2ItemDropStrc
     {
         unsigned int dwFlags;                        // +0xC0  0x0000000140DB3170
         unsigned int dwFlags2;                       // +0xC0  0x0000000140CE5730
+        int nC0;                                     // +0xC0  0x0000000140C0E740
     };
 };
 
@@ -6940,9 +7042,11 @@ struct D2ItemKindStrc
 
 struct D2ItemMoverStrc
 {
-    UNIT* hPlayer;                                   // +0x00  0x0000000140C66C50
+    void* hPlayer;                                   // +0x00  0x0000000140C664A0
     char _unk0x08[0x8];
-    D2GameStrc* ptGame;                              // +0x10  0x0000000140C66C50
+    void* ptGame;                                    // +0x10  0x0000000140C664A0
+    char _unk0x18[0xC];
+    unsigned char n24;                               // +0x24  0x0000000140C664A0
 };
 
 struct D2ItemPlaceStrc
@@ -6973,6 +7077,16 @@ struct D2ItemRecordsStrc
     char _unk0x00[0x1];                           // size only, from 0x0000000140C05F20
 };
 
+struct D2ItemSpotStrc
+{
+    int n00;                                         // +0x00  0x00000001406A5900
+    unsigned char n04;                               // +0x04  0x00000001406A5900
+    char _unk0x05[0x3];
+    unsigned short n08;                              // +0x08  0x00000001406A5900
+    unsigned short n0A;                              // +0x0A  0x00000001406A5900
+    int n0C;                                         // +0x0C  0x00000001406A5900
+};
+
 struct D2ItemStatCostTxt
 {
     char _unk0x00[0x4];
@@ -6998,9 +7112,21 @@ struct D2ItemStatCostTxt
     };
 };
 
+struct D2ItemStrc
+{
+    short n00;                                       // +0x00  0x0000000140B010C0
+    char _unk0x02[0x2];
+    int n04;                                         // +0x04  0x0000000140B010C0
+};
+
 struct D2ItemTargetType
 {
     char _unk0x00[0x1];                           // size only, from 0x0000000140E78860
+};
+
+struct Object_140A46450_1
+{
+    char _unk0x00[0x20];                           // size only, from 0x0000000140A46450
 };
 
 struct D2ItemTypesTxt
@@ -7028,11 +7154,14 @@ struct D2ItemTypesTxt
     unsigned char n20;                               // +0x20  0x000000014065F5E0
     unsigned char n21;                               // +0x21  0x0000000140A462C0
     bool b22;                                        // +0x22  0x0000000140A46390
-    char _unk0x23[0x81];
+    Object_140A46450_1 a23[1];                       // +0x23  0x0000000140A46450
+    char _unk0x43[0x61];
     unsigned char nA4;                               // +0xA4  0x0000000140B2C5D0
     char _unk0xA5[0x2F];
-    unsigned char nD4;                               // +0xD4  0x0000000140B2C6C0
-    char _unk0xD5[0xE];
+    unsigned char nD4;                               // +0xD4  0x000000014053DEB0
+    char _unk0xD5[0x4];
+    unsigned char nD9;                               // +0xD9  0x000000014053F7C0
+    char _unk0xDA[0x9];
     bool bE3;                                        // +0xE3  0x0000000140A423C0
     unsigned char anE4[1];                           // +0xE4  0x0000000140A465C0
     char _unk0xE5[0x1];
@@ -7100,7 +7229,7 @@ struct D2ItemsTxt
     union
     {
         short n98;                                   // +0x98  0x0000000140E692B0
-        short wSpellState;                           // +0x98  0x0000000140E6BBF0
+        short wSpellState;                           // +0x98  0x0000000140E6AA60
     };
     unsigned char n9A;                               // +0x9A  0x0000000140E6B660
     char _unk0x9B[0x3];
@@ -7117,74 +7246,74 @@ struct D2ItemsTxt
     };
     union
     {
-        int dwSpellLenCalc;                          // +0xB0  0x0000000140E6BBF0
+        int dwSpellLenCalc;                          // +0xB0  0x0000000140E6AA60
         int nB0;                                     // +0xB0  0x0000000140E692B0
     };
     char _unk0xB4[0x14];
     int nC8;                                         // +0xC8  0x0000000140A41B50
     int nCC;                                         // +0xCC  0x0000000140A41C40
     char _unk0xD0[0x4];
-    int nD4;                                         // +0xD4  0x0000000140B1B580
-    int nD8;                                         // +0xD8  0x0000000140B1B580
+    int nD4;                                         // +0xD4  0x0000000140A4E250
+    int nD8;                                         // +0xD8  0x0000000140A4E250
     int nDC;                                         // +0xDC  0x0000000140A4DE60
-    int nE0;                                         // +0xE0  0x0000000140BE8E40
-    int nE4;                                         // +0xE4  0x0000000140A46C70
+    int nE0;                                         // +0xE0  0x0000000140A51AA0
+    int nE4;                                         // +0xE4  0x0000000140A45A40
     int nE8;                                         // +0xE8  0x0000000140A4DCE0
-    int nEC;                                         // +0xEC  0x0000000140A4DE60
-    int nF0;                                         // +0xF0  0x0000000140A4DE60
+    int nEC;                                         // +0xEC  0x0000000140A46A20
+    int nF0;                                         // +0xF0  0x0000000140A468B0
     char _unk0xF4[0x4];
     int nF8;                                         // +0xF8  0x0000000140650F10
     short wNameStr;                                  // +0xFC  0x000000014039EFD0
     union
     {
         unsigned short nFE;                          // +0xFE  0x0000000140A97040
-        unsigned short nVersion;                     // +0xFE  0x0000000140C05F20
+        unsigned short nVersion;                     // +0xFE  0x000000014095EF90
     };
     char _unk0x100[0x2];
     unsigned short n102;                             // +0x102  0x0000000140A43BA0
-    int n104;                                        // +0x104  0x0000000140C113E0
-    int n108;                                        // +0x108  0x0000000140E66500
+    int n104;                                        // +0x104  0x0000000140A95370
+    unsigned int n108;                               // +0x108  0x00000001404CE460
     char _unk0x10C[0x1];
     union
     {
         bool b10D;                                   // +0x10D  0x0000000140A42740
         unsigned char n10D;                          // +0x10D  0x0000000140733680
     };
-    char _unk0x10E[0x1];
+    unsigned char n10E;                              // +0x10E  0x00000001404CE460
     union
     {
         unsigned char n10F;                          // +0x10F  0x0000000140855D80
-        unsigned char nMinDamage;                    // +0x10F  0x0000000140E361D0
+        unsigned char nMinDamage;                    // +0x10F  0x00000001408B3450
     };
     union
     {
         unsigned char n110;                          // +0x110  0x0000000140855D80
-        unsigned char nMaxDamage;                    // +0x110  0x0000000140E361D0
+        unsigned char nMaxDamage;                    // +0x110  0x00000001408B3450
     };
-    unsigned char n111;                              // +0x111  0x0000000140C0D200
-    unsigned char n112;                              // +0x112  0x0000000140C0D200
-    unsigned char n113;                              // +0x113  0x0000000140C0D200
-    unsigned char n114;                              // +0x114  0x0000000140C0D200
+    unsigned char n111;                              // +0x111  0x0000000140A51320
+    unsigned char n112;                              // +0x112  0x0000000140A51320
+    unsigned char n113;                              // +0x113  0x0000000140A51320
+    unsigned char n114;                              // +0x114  0x0000000140A51320
     unsigned char n115;                              // +0x115  0x0000000140A43C60
     unsigned short n116;                             // +0x116  0x0000000140A470B0
     unsigned short n118;                             // +0x118  0x0000000140A471C0
-    unsigned short n11A;                             // +0x11A  0x0000000140A42910
-    unsigned short n11C;                             // +0x11C  0x0000000140A42910
+    unsigned short n11A;                             // +0x11A  0x00000001408AF790
+    unsigned short n11C;                             // +0x11C  0x00000001408AF790
     unsigned char n11E;                              // +0x11E  0x0000000140A42040
     unsigned char n11F;                              // +0x11F  0x0000000140A42040
-    char _unk0x120[0x1];
-    unsigned char n121;                              // +0x121  0x0000000140A47440
-    unsigned char n122;                              // +0x122  0x0000000140A47440
+    unsigned char n120;                              // +0x120  0x0000000140C05510
+    unsigned char n121;                              // +0x121  0x00000001408E47A0
+    unsigned char n122;                              // +0x122  0x00000001408E47A0
     char _unk0x123[0x1];
     bool b124;                                       // +0x124  0x0000000140A41F50
     unsigned char n125;                              // +0x125  0x00000001405F5250
     char _unk0x126[0x6];
-    unsigned char n12C;                              // +0x12C  0x0000000140A457A0
+    unsigned char n12C;                              // +0x12C  0x0000000140724A10
     char _unk0x12D[0x1];
     union
     {
         short n12E;                                  // +0x12E  0x0000000140A50050
-        short nGemOffset;                            // +0x12E  0x0000000140C63EA0
+        short nGemOffset;                            // +0x12E  0x0000000140550150
     };
     short n130;                                      // +0x130  0x0000000140A40E20
     char _unk0x132[0x2];
@@ -7196,7 +7325,7 @@ struct D2ItemsTxt
     union
     {
         unsigned char b13B;                          // +0x13B  0x0000000140CE0350
-        unsigned char bQuestDifficulty;              // +0x13B  0x0000000140F262D0
+        unsigned char bQuestDifficulty;              // +0x13B  0x00000001404CE460
         unsigned char n13B;                          // +0x13B  0x0000000140C087C0
     };
     unsigned char n13C;                              // +0x13C  0x00000001405F4780
@@ -7207,7 +7336,7 @@ struct D2ItemsTxt
     unsigned char n142;                              // +0x142  0x0000000140A45060
     union
     {
-        unsigned char bSpawnable;                    // +0x143  0x0000000140BB7A50
+        unsigned char bSpawnable;                    // +0x143  0x0000000140A95370
         unsigned char n143;                          // +0x143  0x0000000140A77670
     };
     unsigned char n144;                              // +0x144  0x0000000140650470
@@ -7221,24 +7350,29 @@ struct D2ItemsTxt
     unsigned char n14D;                              // +0x14D  0x0000000140A48E60
     char _unk0x14E[0x2];
     unsigned char n150;                              // +0x150  0x0000000140E7B110
-    unsigned char n151;                              // +0x151  0x0000000140A50330
-    unsigned char n152;                              // +0x152  0x0000000140A50330
-    char _unk0x153[0x2];
+    unsigned char n151;                              // +0x151  0x0000000140A49020
+    unsigned char n152;                              // +0x152  0x0000000140A49020
+    char _unk0x153[0x1];
+    unsigned char n154;                              // +0x154  0x00000001404CE460
     unsigned char n155;                              // +0x155  0x0000000140A49E00
     unsigned char n156;                              // +0x156  0x0000000140406E30
     char _unk0x157[0x11];
     unsigned char an168[1];                          // +0x168  0x0000000140A77670
     char _unk0x169[0x21];
     unsigned char an18A[1];                          // +0x18A  0x0000000140A77670
-    char _unk0x18B[0x29];
+    char _unk0x18B[0x21];
+    unsigned int n1AC;                               // +0x1AC  0x0000000140DF98E0
+    unsigned int n1B0;                               // +0x1B0  0x0000000140DF98E0
     unsigned char n1B4;                              // +0x1B4  0x0000000140A77670
     union
     {
-        unsigned char bBuyStack;                     // +0x1B5  0x0000000140DF3700
-        unsigned char n1B5;                          // +0x1B5  0x000000014074E6D0
+        unsigned char bBuyStack;                     // +0x1B5  0x00000001404C1060
+        unsigned char n1B5;                          // +0x1B5  0x000000014088FA20
     };
     char _unk0x1B6[0x2];
     int n1B8;                                        // +0x1B8  0x0000000140A72A20
+    char _unk0x1BC[0x1];
+    unsigned char n1BD;                              // +0x1BD  0x0000000140A557E0
 };
 
 struct D2LayerStatStrc
@@ -7293,7 +7427,7 @@ struct D2LevelMonstersStrc
 struct D2LevelsTxt
 {
     char _unk0x00[0xD];
-    unsigned char nAct;                              // +0x0D  0x0000000140D89960
+    unsigned char nAct;                              // +0x0D  0x00000001403735C0
     unsigned char nTeleport;                         // +0x0E  0x0000000140C3FAA0
     char _unk0x0F[0x9];
     short anMonsterLevel[3];                         // +0x18  0x0000000140D89960
@@ -7313,17 +7447,22 @@ struct D2LevelsTxt
     };
     unsigned char n37;                               // +0x37  0x0000000140F027A0
     unsigned char n38;                               // +0x38  0x0000000140D89960
+    char _unk0x39[0xB3];
+    unsigned char nEC;                               // +0xEC  0x0000000140CE7D40
+    unsigned char aED[8];                            // +0xED  0x0000000140D8EE70
+    unsigned char aF5[1];                            // +0xF5  0x0000000140D8EE70
 };
 
 struct D2LinkCollideStrc
 {
     union
     {
+        int n00;                                     // +0x00  0x00000001409EB3D0
         int nMask;                                   // +0x00  0x0000000140C31390
         int nSize;                                   // +0x00  0x0000000140E97DF0
     };
-    int nCollision;                                  // +0x04  0x0000000140C31390
-    int n08;                                         // +0x08  0x0000000140C31390
+    int nCollision;                                  // +0x04  0x00000001409EB3D0
+    int n08;                                         // +0x08  0x00000001409EB3D0
 };
 
 struct D2LinkFiredStrc
@@ -7411,9 +7550,9 @@ struct D2MindBlastStrc
 
 struct D2MinionStrc
 {
-    int nGUID;                                       // +0x00  0x0000000140CC5900
+    int nGUID;                                       // +0x00  0x0000000140CC47F0
     char _unk0x04[0x4];
-    D2MinionStrc* pNext;                             // +0x08  0x0000000140CC5900
+    D2MinionStrc* pNext;                             // +0x08  0x0000000140CC47F0
 };
 
 struct D2MissileCollisionStrc
@@ -7558,23 +7697,27 @@ struct D2MissilesTxt
     char _unk0xB8[0x4];
     union
     {
-        int dwRangeCalc;                             // +0xBC  0x0000000140C36050
+        int dwRangeCalc;                             // +0xBC  0x0000000140623570
         int nBC;                                     // +0xBC  0x0000000140EECFC0
     };
-    unsigned char nVelocity;                         // +0xC0  0x0000000140DDB8E0
-    unsigned char nVelocityPerLevel;                 // +0xC1  0x0000000140DDB8E0
+    unsigned char nVelocity;                         // +0xC0  0x000000014071F750
+    unsigned char nVelocityPerLevel;                 // +0xC1  0x0000000140AF5820
     unsigned char nMaxVelocity;                      // +0xC2  0x0000000140DDB8E0
     char _unk0xC3[0x1];
     short wAcceleration;                             // +0xC4  0x0000000140DDB8E0
     char _unk0xC6[0xA];
     int dwHitFlags;                                  // +0xD0  0x0000000140C374A0
     unsigned short wResultFlags;                     // +0xD4  0x0000000140C374A0
-    char _unk0xD6[0x88];
+    char _unk0xD6[0x87];
+    unsigned char n15D;                              // +0x15D  0x000000014061CD20
     unsigned char nActivate;                         // +0x15E  0x0000000140DDB8E0
-    char _unk0x15F[0x49];
-    unsigned char b1A8;                              // +0x1A8  0x0000000140DDB8E0
-    unsigned char b1A9;                              // +0x1A9  0x0000000140DDB8E0
-    unsigned char b1AA;                              // +0x1AA  0x0000000140DDB8E0
+    unsigned char n15F;                              // +0x15F  0x000000014061CD20
+    char _unk0x160[0x40];
+    unsigned char n1A0;                              // +0x1A0  0x000000014061CD20
+    char _unk0x1A1[0x7];
+    unsigned char b1A8;                              // +0x1A8  0x000000014061CD20
+    unsigned char b1A9;                              // +0x1A9  0x000000014061CD20
+    unsigned char b1AA;                              // +0x1AA  0x000000014061CD20
     unsigned char nCollideType;                      // +0x1AB  0x0000000140C449A0
     unsigned char bSize;                             // +0x1AC  0x0000000140DDB8E0
     char _unk0x1AD[0x1];
@@ -7582,7 +7725,7 @@ struct D2MissilesTxt
     char _unk0x1AF[0x1];
     unsigned char bNextHit;                          // +0x1B0  0x0000000140C39180
     unsigned char nNextDelay;                        // +0x1B1  0x0000000140C39180
-    unsigned char nSize;                             // +0x1B2  0x0000000140E97DF0
+    unsigned char nSize;                             // +0x1B2  0x000000014039DE50
     char _unk0x1B3[0xD];
     int n1C0;                                        // +0x1C0  0x0000000140DDB8E0
     char _unk0x1C4[0x4];
@@ -7596,7 +7739,7 @@ struct D2MissilesTxt
 struct D2ModeChangeStrc
 {
     char _unk0x00[0x8];
-    UNIT* hUnit;                                     // +0x08  0x0000000140C19EE0
+    void* hUnit;                                     // +0x08  0x0000000140C17DE0
     UNIT* hTarget;                                   // +0x10  0x0000000140C18790
     int nX;                                          // +0x18  0x0000000140E973A0
     int nY;                                          // +0x1C  0x0000000140E973A0
@@ -7632,7 +7775,7 @@ struct D2MonStats2Txt
         unsigned char an04[2];                       // +0x04  0x0000000140BF07A0
         unsigned char anFlags[4];                    // +0x04  0x0000000140E048F0
     };
-    char nSizeX;                                     // +0x08  0x0000000140CA6820
+    char nSizeX;                                     // +0x08  0x00000001404ADBD0
     char _unk0x09[0x1];
     union
     {
@@ -7656,9 +7799,12 @@ struct D2TreasureClassesStrc
 
 struct D2MonStatsTxt
 {
-    char _unk0x00[0x36];
+    char _unk0x00[0x2];
+    unsigned char n02;                               // +0x02  0x0000000140568D40
+    char _unk0x03[0x33];
     union
     {
+        unsigned short n36;                          // +0x36  0x000000014039AD60
         unsigned short nNameStr;                     // +0x36  0x0000000140C05F20
         unsigned short wNameStr;                     // +0x36  0x0000000140B9CC40
     };
@@ -7668,21 +7814,23 @@ struct D2MonStatsTxt
         unsigned char an3C[2];                       // +0x3C  0x0000000140BF07A0
         unsigned char anFlags[4];                    // +0x3C  0x0000000140CA6820
     };
-    char _unk0x40[0x10];
-    short wMonStatsEx;                               // +0x50  0x0000000140C32240
+    char _unk0x40[0x8];
+    short n48;                                       // +0x48  0x00000001408C6710
+    char _unk0x4A[0x6];
+    short wMonStatsEx;                               // +0x50  0x0000000140C1E060
     char _unk0x52[0x8];
     short awSpawn[2];                                // +0x5A  0x0000000140CB4B80
     char _unk0x5E[0x6];
     unsigned char nRarity;                           // +0x64  0x0000000140D8A9D0
     char _unk0x65[0x5];
-    short nRunSpeed;                                 // +0x6A  0x0000000140E37610
+    short nRunSpeed;                                 // +0x6A  0x000000014072CE90
     char _unk0x6C[0x4];
     short nMissile1;                                 // +0x70  0x0000000140E97DF0
     short nMissile2;                                 // +0x72  0x0000000140E97DF0
     char _unk0x74[0x13];
-    unsigned char nAlign;                            // +0x87  0x0000000140CA6820
-    char _unk0x88[0x1];
-    unsigned char nThreat;                           // +0x89  0x0000000140EB4B10
+    unsigned char nAlign;                            // +0x87  0x000000014060F900
+    unsigned char n88;                               // +0x88  0x000000014039AD60
+    unsigned char nThreat;                           // +0x89  0x0000000140E8F300
     unsigned char anAIDelay[3];                      // +0x8A  0x0000000140C1A930
     char _unk0x8D[0x3];
     union
@@ -7728,7 +7876,8 @@ struct D2MonStatsTxt
     unsigned char anSkillFlags[4];                   // +0x1C0  0x0000000140DED050
     union
     {
-        short an1C4[1];                              // +0x1C4  0x0000000140E30780
+        unsigned short a1C4[1];                      // +0x1C4  0x0000000140E9D630
+        short an1C4[1];                              // +0x1C4  0x00000001408C6710
         short anSkills[8];                           // +0x1C4  0x0000000140DED050
         short awSkill[8];                            // +0x1C4  0x0000000140C19D00
         short nSkills[8];                            // +0x1C4  0x0000000140E973A0
@@ -7738,7 +7887,8 @@ struct D2MonStatsTxt
         unsigned char anSkillMode[8];                // +0x1D4  0x0000000140C19D00
         char nSkillModes[8];                         // +0x1D4  0x0000000140E973A0
     };
-    char _unk0x1DC[0x10];
+    short an1DC[1];                                  // +0x1DC  0x00000001409D5510
+    char _unk0x1DE[0xE];
     char anSkillLevel[8];                            // +0x1EC  0x0000000140E048F0
     union
     {
@@ -7750,7 +7900,7 @@ struct D2MonStatsTxt
 struct D2MonUModTxt
 {
     char _unk0x00[0x8];
-    unsigned char bChampion;                         // +0x08  0x0000000140CAB7C0
+    unsigned char bChampion;                         // +0x08  0x0000000140CA96B0
     char _unk0x09[0x5];
     short awChampionPick[3];                         // +0x0E  0x0000000140CAB7C0
     short awUniquePick[3];                           // +0x14  0x0000000140CABB80
@@ -7859,50 +8009,46 @@ struct D2RegionMonsterStrc
 {
     union
     {
+        short n00;                                   // +0x00  0x0000000140BCA290
         short nMonsterId;                            // +0x00  0x0000000140D9A190
         short wClassId;                              // +0x00  0x0000000140D8A9D0
     };
     unsigned char nRarity;                           // +0x02  0x0000000140D8A9D0
+    unsigned char n03;                               // +0x03  0x0000000140BCA290
+    char _unk0x04[0x30];
+    unsigned char n34;                               // +0x34  0x0000000140E8DAF0
 };
 
 struct D2MonsterRegionStrc
 {
-    union
-    {
-        unsigned char n00;                           // +0x00  0x0000000140D8DDA0
-        unsigned char nAct;                          // +0x00  0x0000000140D89960
-    };
+    unsigned char nAct;                              // +0x00  0x0000000140D89960
     char _unk0x01[0x3];
     int n04;                                         // +0x04  0x0000000140D8DDA0
-    char _unk0x08[0x4];
+    int n08;                                         // +0x08  0x0000000140D8C5E0
     union
     {
         int n00C;                                    // +0x0C  0x0000000140D89960
         int n0C;                                     // +0x0C  0x0000000140D8DDA0
     };
-    union
-    {
-        unsigned char n10;                           // +0x10  0x0000000140EE1E60
-        unsigned char nMonsters;                     // +0x10  0x0000000140D89960
-    };
-    char _unk0x11[0x1];
+    unsigned char nMonsters;                         // +0x10  0x0000000140BCA880
+    unsigned char n11;                               // +0x11  0x0000000140BCA880
     unsigned char n12;                               // +0x12  0x0000000140D89DC0
     char _unk0x13[0x1];
     union
     {
         D2RegionMonsterStrc atMonsters[13];          // +0x14  0x0000000140D89960
-        unsigned char n14;                           // +0x14  0x0000000140D89DC0
+        unsigned char n14;                           // +0x14  0x0000000140BCA880
     };
     int n2B8;                                        // +0x2B8  0x0000000140D89960
     unsigned char n2BC;                              // +0x2BC  0x0000000140D89960
     unsigned char n2BD;                              // +0x2BD  0x0000000140D89960
     unsigned char n2BE;                              // +0x2BE  0x0000000140D89960
     char _unk0x2BF[0x1];
-    int nLevel;                                      // +0x2C0  0x0000000140D89960
-    char _unk0x2C4[0x4];
+    int nLevel;                                      // +0x2C0  0x0000000140BCA880
+    int n2C4;                                        // +0x2C4  0x0000000140D8DF40
     int n2C8;                                        // +0x2C8  0x0000000140CAB2E0
-    int n2CC;                                        // +0x2CC  0x0000000140D89FE0
-    int n2D0;                                        // +0x2D0  0x0000000140F15410
+    int n2CC;                                        // +0x2CC  0x0000000140D89F60
+    int n2D0;                                        // +0x2D0  0x0000000140D8A1E0
     int n2D4;                                        // +0x2D4  0x0000000140D89960
     unsigned char n2D8;                              // +0x2D8  0x0000000140D89960
     char _unk0x2D9[0x3];
@@ -7911,11 +8057,12 @@ struct D2MonsterRegionStrc
     char _unk0x2E4[0x4];
     D2DesecratedDataStrc tDesecratedData;            // +0x2E8  0x0000000140D89960
     // overlapping member at 0x2EC: int n2EC; (from 0x0000000140C906C0)
-    // overlapping member at 0x2F0: unsigned char n2F0; (from 0x0000000140DAB820)
+    // overlapping member at 0x2F0: unsigned char n2F0; (from 0x0000000140CAAA80)
     // overlapping member at 0x2FC: int n2FC; (from 0x0000000140D8A600)
     // overlapping member at 0x300: int n300; (from 0x0000000140D8A590)
     // overlapping member at 0x304: float f304; (from 0x0000000140D8A670)
     // overlapping member at 0x310: unsigned char n310; (from 0x0000000140D8A750)
+    // overlapping member at 0x9E8: int n9E8; (from 0x0000000140D8A7C0)
 };
 
 struct D2MonsterRowStrc
@@ -7958,8 +8105,18 @@ struct D2NpcMenuRowStrc
 
 struct D2NpcRecordStrc
 {
-    char _unk0x00[0x18];
+    short n00;                                       // +0x00  0x0000000140D7F0C0
+    char _unk0x02[0x2];
+    int n04;                                         // +0x04  0x0000000140D7F0C0
+    char _unk0x08[0x10];
     D2MercenaryListStrc tMercenaries;                // +0x18  0x0000000140DF5990
+    int n30;                                         // +0x30  0x0000000140D7F0C0
+    unsigned char n34;                               // +0x34  0x0000000140D7E9C0
+    unsigned char n35;                               // +0x35  0x0000000140D7F0C0
+    char _unk0x36[0x2];
+    void* p38;                                       // +0x38  0x0000000140D7E9C0
+    char _unk0x40[0x38];
+    unsigned char n78;                               // +0x78  0x0000000140D7F7C0
 };
 
 struct D2NpcTxt
@@ -8108,9 +8265,10 @@ struct D2ObjectsTxt
 {
     char _unk0x00[0x42];
     char szName[0x40];                               // +0x42  0x0000000140C05F20
-    char _unk0x82[0xE];
-    int nSizeX;                                      // +0x90  0x0000000140D90CF0
-    int nSizeY;                                      // +0x94  0x0000000140D90CF0
+    char _unk0x82[0x3];
+    unsigned char a85[11];                           // +0x85  0x0000000140D8FB00
+    int nSizeX;                                      // +0x90  0x0000000140D8FB00
+    int nSizeY;                                      // +0x94  0x0000000140D8FB00
     union
     {
         unsigned int an98[2];                        // +0x98  0x0000000140BF0390
@@ -8119,14 +8277,21 @@ struct D2ObjectsTxt
     };
     char _unk0xB8[0x10];
     unsigned char abHasCollision[8];                 // +0xC8  0x0000000140E856A0
-    char _unk0xD0[0x2E];
+    char _unk0xD0[0x2A];
+    unsigned char nFA;                               // +0xFA  0x00000001405E5630
+    char _unk0xFB[0x1];
+    unsigned char nFC;                               // +0xFC  0x0000000140D90810
+    char _unk0xFD[0x1];
     union
     {
         unsigned char abOperable[2];                 // +0xFE  0x0000000140DA12B0
         unsigned char anHasMode[8];                  // +0xFE  0x0000000140E83FB0
     };
-    char _unk0x106[0x21];
-    unsigned char nOperateFlags;                     // +0x127  0x0000000140DED050
+    char _unk0x106[0x1C];
+    unsigned char n122;                              // +0x122  0x0000000140D8FD50
+    unsigned char n123;                              // +0x123  0x0000000140D8FD50
+    char _unk0x124[0x3];
+    unsigned char nOperateFlags;                     // +0x127  0x0000000140406630
     char _unk0x128[0xC];
     int anParams[8];                                 // +0x134  0x0000000140E867F0
 };
@@ -8201,11 +8366,13 @@ struct D2PathCoordStrc
 {
     union
     {
+        unsigned short n00;                          // +0x00  0x0000000140ADA410
         unsigned short nX;                           // +0x00  0x00000001409EE480
         unsigned short wX;                           // +0x00  0x0000000140AD5DB0
     };
     union
     {
+        unsigned short n02;                          // +0x02  0x0000000140ADA410
         unsigned short nY;                           // +0x02  0x00000001409EE480
         unsigned short wY;                           // +0x02  0x0000000140AD5DB0
     };
@@ -8263,7 +8430,8 @@ struct D2RecentTargetsStrc
 
 struct D2PetAiParamsStrc
 {
-    char _unk0x00[0x8];
+    char _unk0x00[0x4];
+    int n04;                                         // +0x04  0x0000000140F01100
     int nSpeed;                                      // +0x08  0x0000000140F00380
     int nWanderChance;                               // +0x0C  0x0000000140F00380
     int n10;                                         // +0x10  0x0000000140F027A0
@@ -8272,7 +8440,7 @@ struct D2PetAiParamsStrc
     int nBaseScore;                                  // +0x2C  0x0000000140F04050
     int n30;                                         // +0x30  0x0000000140F027A0
     int n34;                                         // +0x34  0x0000000140F027A0
-    int n38;                                         // +0x38  0x0000000140F04050
+    int n38;                                         // +0x38  0x0000000140F03FE0
     union
     {
         int n3C;                                     // +0x3C  0x0000000140F027A0
@@ -8304,8 +8472,15 @@ struct D2PetDebugData
 struct D2PetGoalStrc
 {
     UNIT* hTarget;                                   // +0x00  0x0000000140F01350
-    char _unk0x08[0x1C];
+    char _unk0x08[0x8];
+    int n10;                                         // +0x10  0x0000000140F05C10
+    int n14;                                         // +0x14  0x0000000140F05C10
+    char _unk0x18[0x8];
+    int n20;                                         // +0x20  0x0000000140F05E70
     unsigned char eGoal;                             // +0x24  0x0000000140F01350
+    unsigned char n25;                               // +0x25  0x0000000140F05C10
+    char _unk0x26[0x2];
+    unsigned char n28;                               // +0x28  0x0000000140F0ACC0
 };
 
 struct D2PetHeadStrc
@@ -8317,8 +8492,8 @@ struct D2PetHeadStrc
 struct D2PetInfoStrc
 {
     int nSeed;                                       // +0x00  0x0000000140E068B0
-    int nName;                                       // +0x04  0x0000000140E068B0
-    int nId;                                         // +0x08  0x0000000140E068B0
+    int nName;                                       // +0x04  0x0000000140DF63C0
+    int nId;                                         // +0x08  0x0000000140C23980
 };
 
 struct D2PetSearchStrc
@@ -8371,7 +8546,7 @@ struct D2PetSurroundingsStrc
 struct D2PetTypeTxt
 {
     char _unk0x00[0x4];
-    unsigned char an04[1];                           // +0x04  0x0000000140BFAB80
+    unsigned char an04[1];                           // +0x04  0x0000000140510D90
 };
 
 struct D2PhysicsManager
@@ -8412,6 +8587,11 @@ struct D2PhysicsPartialRagdollSkeleton
     unsigned char n6D0;                              // +0x6D0  0x00000001415524E0
 };
 
+struct Object_140BE9080_2
+{
+    char _unk0x00[0x8];                           // size only, from 0x0000000140BE9080
+};
+
 struct Object_140EDF9F0
 {
     char _unk0x00[0x8];                           // size only, from 0x0000000140EDF9F0
@@ -8422,6 +8602,7 @@ struct D2PlayerDataStrc
     char szName[64];                                 // +0x00  0x0000000140CE5730
     union
     {
+        long long a40[1];                            // +0x40  0x0000000140DC9950
         void* ahQuestRecords[3];                     // +0x40  0x0000000140C6AB60
         void* ap40[1];                               // +0x40  0x0000000140BD45B0
     };
@@ -8431,28 +8612,20 @@ struct D2PlayerDataStrc
     char _unk0x90[0x4];
     int n94;                                         // +0x94  0x0000000140C9D020
     void** pPetList;                                 // +0x98  0x0000000140D76740
-    int nA0;                                         // +0xA0  0x0000000140BE1E70
+    int nPortalDestLevelId;                          // +0xA0  0x0000000140BE1D40
     char _unk0xA4[0x4];
-    void* apA8[1];                                   // +0xA8  0x0000000140BD4920
-    char _unk0xB0[0x14];
-    int nC4;                                         // +0xC4  0x00000001409FE850
-    union
-    {
-        int nC8;                                     // +0xC8  0x00000001409FE900
-        int nLeftSkill;                              // +0xC8  0x0000000140CE9400
-    };
-    int nCC;                                         // +0xCC  0x00000001409FE850
-    union
-    {
-        int nD0;                                     // +0xD0  0x00000001409FE900
-        int nLeftItem;                               // +0xD0  0x0000000140CE9400
-    };
-    int nD4;                                         // +0xD4  0x00000001409FE9B0
-    int nD8;                                         // +0xD8  0x00000001409FEA80
-    int nDC;                                         // +0xDC  0x00000001409FE9B0
-    int nE0;                                         // +0xE0  0x00000001409FEA80
+    long long pPlayerIntro[3];                       // +0xA8  0x0000000140BE31A0
+    int nIntroCount;                                 // +0xC0  0x0000000140BE31A0
+    int nRightSkillId;                               // +0xC4  0x0000000140BD3980
+    int nLeftSkillId;                                // +0xC8  0x0000000140BD3980
+    int nRightSkillItemId;                           // +0xCC  0x0000000140C84FB0
+    int nLeftSkillItemId;                            // +0xD0  0x0000000140C84FB0
+    int nSwitchRightSkillId;                         // +0xD4  0x0000000140DCD920
+    int nSwitchLeftSkillId;                          // +0xD8  0x0000000140DCD920
+    int nSwitchRightSkillItemId;                     // +0xDC  0x0000000140DCD920
+    int nSwitchLeftSkillItemId;                      // +0xE0  0x0000000140DCD920
     char _unk0xE4[0x4];
-    Object_140C7DB00* pE8;                           // +0xE8  0x0000000140C7DC40
+    void* pItemStateList;                            // +0xE8  0x0000000140BE3220
     D2ClientStrc* pClient;                           // +0xF0  0x0000000140C99910
     int nF8;                                         // +0xF8  0x0000000140D7E670
     int nFC;                                         // +0xFC  0x0000000140D7E670
@@ -8460,28 +8633,17 @@ struct D2PlayerDataStrc
     char _unk0x101[0x7];
     unsigned char n108;                              // +0x108  0x0000000140BE1610
     char _unk0x109[0x7];
-    union
-    {
-        unsigned char n110;                          // +0x110  0x0000000140EDF9F0
-        unsigned char nMove;                         // +0x110  0x0000000140C9DF60
-    };
+    unsigned char nPosHistoryIndex;                  // +0x110  0x0000000140BE9080
     char _unk0x111[0x7];
-    unsigned long long nMoveTime;                    // +0x118  0x0000000140C9DF60
+    Object_140BE9080_1* dwLastMoveTick;              // +0x118  0x0000000140BE9080
     union
     {
+        Object_140BE9080_2 a120[1];                  // +0x120  0x0000000140BE9080
         Object_140EDF9F0 at120[1];                   // +0x120  0x0000000140EDF9F0
         D2CoordStrc atMoves[20];                     // +0x120  0x0000000140C9DF60
     };
-    union
-    {
-        int n1C0;                                    // +0x1C0  0x0000000140C9F590
-        int nMoveX;                                  // +0x1C0  0x0000000140C9DF60
-    };
-    union
-    {
-        int n1C4;                                    // +0x1C4  0x0000000140C9F590
-        int nMoveY;                                  // +0x1C4  0x0000000140C9DF60
-    };
+    int dwAntiCheatDestX;                            // +0x1C0  0x0000000140ED5350
+    int dwAntiCheatDestY;                            // +0x1C4  0x0000000140ED5350
     char _unk0x1C8[0x2C];
     int n1F4;                                        // +0x1F4  0x0000000140CCE3E0
     char _unk0x1F8[0xC];
@@ -8518,6 +8680,13 @@ struct D2PlayerInfoStrc
     int nY;                                          // +0x1C4  0x0000000140F00380
 };
 
+struct D2PlayerPairStrc
+{
+    int n00;                                         // +0x00  0x0000000140D78D60
+    char _unk0x04[0x14];
+    unsigned char n18;                               // +0x18  0x0000000140D7CF30
+};
+
 struct D2PlayerPetEntryStrc
 {
     char _unk0x00[0x8];
@@ -8526,7 +8695,12 @@ struct D2PlayerPetEntryStrc
 
 struct D2PlayerPetListStrc
 {
-    D2PlayerPetEntryStrc* pEntries;                  // +0x00  0x0000000140D78350
+    void* pEntries;                                  // +0x00  0x0000000140D76980
+    union
+    {
+        void* p08;                                   // +0x08  0x0000000140D76980
+        D2PlayerPairStrc* ptPools;                   // +0x08  0x0000000140D78D60
+    };
 };
 
 struct D2Point
@@ -8537,18 +8711,31 @@ struct D2Point
 
 struct D2PresetFileStrc
 {
-    char _unk0x00[0x98];
+    char _unk0x00[0x14];
+    int n14;                                         // +0x14  0x0000000140B42600
+    int n18;                                         // +0x18  0x0000000140B42600
+    char _unk0x1C[0x7C];
     D2PresetUnitStrc* ptUnits;                       // +0x98  0x0000000140B41330
 };
 
 struct D2PresetRegionStrc
 {
-    char _unk0x00[0x10];
-    D2PresetFileStrc* ptFile;                        // +0x10  0x0000000140B41330
+    int n00;                                         // +0x00  0x0000000140B3DE80
+    int n04;                                         // +0x04  0x0000000140B3DE80
+    Object_140B3DE80_3* p08;                         // +0x08  0x0000000140B3DE80
+    Object_140B3DE80_5* ptFile;                      // +0x10  0x0000000140B3DE80
     int nX;                                          // +0x18  0x0000000140B41330
     int nY;                                          // +0x1C  0x0000000140B41330
-    char _unk0x20[0x38];
+    int n20;                                         // +0x20  0x0000000140B3DE80
+    int n24;                                         // +0x24  0x0000000140B3DE80
+    char _unk0x28[0x30];
     D2PresetUnitStrc* ptUnits;                       // +0x58  0x0000000140B41330
+    int n60;                                         // +0x60  0x0000000140B3DE80
+    char _unk0x64[0x4];
+    void* p68;                                       // +0x68  0x0000000140B42600
+    void* p70;                                       // +0x70  0x0000000140B42600
+    void* p78;                                       // +0x78  0x0000000140B42600
+    void* p80;                                       // +0x80  0x0000000140B42600
 };
 
 struct D2PresetUnitStrc
@@ -8556,9 +8743,11 @@ struct D2PresetUnitStrc
     char _unk0x00[0x4];
     int nIndex;                                      // +0x04  0x0000000140B41330
     char _unk0x08[0x8];
-    D2PresetUnitStrc* ptNext;                        // +0x10  0x0000000140B41330
+    void* ptNext;                                    // +0x10  0x0000000140B3FCE0
     char _unk0x18[0x8];
     int nUnitType;                                   // +0x20  0x0000000140B41330
+    char _unk0x24[0x4];
+    int n28;                                         // +0x28  0x0000000140B3FCE0
 };
 
 struct D2PulseStrc
@@ -8588,24 +8777,26 @@ struct D2QuestArgStrc
     union
     {
         UNIT* hTarget;                               // +0x10  0x0000000140E11D60
+        void* p10;                                   // +0x10  0x0000000140E12C90
         UNIT* pTarget;                               // +0x10  0x0000000140F2C490
     };
     union
     {
         UNIT* hPlayer;                               // +0x18  0x0000000140D9E110
+        void* p18;                                   // +0x18  0x0000000140E0F720
         UNIT* pPlayer;                               // +0x18  0x0000000140DA0B20
     };
     char _unk0x20[0x8];
     union
     {
         short nNpcId;                                // +0x28  0x0000000140E11D60
-        int nOldLevelId;                             // +0x28  0x0000000140EA99C0
+        int nOldLevelId;                             // +0x28  0x0000000140E0F720
     };
     char _unk0x2C[0x4];
     union
     {
         unsigned short nMessage;                     // +0x30  0x0000000140E11D60
-        int nNewLevelId;                             // +0x30  0x0000000140EA99C0
+        int nNewLevelId;                             // +0x30  0x0000000140E0F720
     };
 };
 
@@ -8643,7 +8834,7 @@ struct D2QuestDataStrc
     unsigned char n13;                               // +0x13  0x0000000140DA0340
     unsigned char fState;                            // +0x14  0x0000000140D9AFE0
     char _unk0x15[0x3];
-    int n18;                                         // +0x18  0x0000000140EA4970
+    int n18;                                         // +0x18  0x0000000140E11700
     unsigned char nStatusFlags;                      // +0x1C  0x0000000140DA04C0
     char _unk0x1D[0x3];
     union
@@ -8651,7 +8842,7 @@ struct D2QuestDataStrc
         unsigned char n20;                           // +0x20  0x0000000140D9AFE0
         Object_140F17C10 tQuest;                     // +0x20  0x0000000140F17C10
         D2Act5Quest3Strc tQuestDataEx;               // +0x20  0x0000000140E0B630
-        char tState[1];                              // +0x20  0x0000000140E0BFA0
+        unsigned char tState;                        // +0x20  0x0000000140E09400
     };
     // overlapping member at 0x21: unsigned char b01; (from 0x0000000140F38710)
     // overlapping member at 0x23: unsigned char n23; (from 0x0000000140F3DE40)
@@ -8668,7 +8859,9 @@ struct D2QuestDataStrc
     // overlapping member at 0x74: int n74; (from 0x0000000140E170D0)
     // overlapping member at 0xC4: unsigned char nC4; (from 0x0000000140D9AFE0)
     // overlapping member at 0xC8: int nC8; (from 0x0000000140E10AE0)
-    char _unk0xD0[0x118];
+    char _unk0xD0[0x4C];
+    int n11C;                                        // +0x11C  0x0000000140E09D50
+    char _unk0x120[0xC8];
     union
     {
         unsigned char n1E8;                          // +0x1E8  0x0000000140E0EE20
@@ -8677,6 +8870,7 @@ struct D2QuestDataStrc
     char _unk0x1E9[0x87];
     union
     {
+        long long a270[1];                           // +0x270  0x0000000140EACAB0
         Fn_140D9BF70 ap270[1];                       // +0x270  0x0000000140D9BF70
         void* apfnCallbacks[15];                     // +0x270  0x0000000140F3A350
     };
@@ -8727,8 +8921,10 @@ struct D2QuestIntroPacketStrc
 
 struct D2QuestItemStrc
 {
-    char _unk0x00[0x4];
+    int n00;                                         // +0x00  0x0000000140C71B40
     unsigned char n13A;                              // +0x04  0x0000000140C6A460
+    char _unk0x05[0x3];
+    unsigned char n08;                               // +0x08  0x0000000140C725C0
 };
 
 struct D2QuestObjectArgStrc
@@ -8739,6 +8935,7 @@ struct D2QuestObjectArgStrc
     {
         UNIT* hPlayer;                               // +0x10  0x0000000140E0BFA0
         ROOM* hRoom;                                 // +0x10  0x0000000140EA1450
+        UNIT* p10;                                   // +0x10  0x0000000140E09400
     };
     char _unk0x18[0x8];
     int nObjectId;                                   // +0x20  0x0000000140DA12B0
@@ -8971,6 +9168,8 @@ struct D2RecentTargetStrc
 {
     char _unk0x00[0x8];
     int nCount;                                      // +0x08  0x0000000140F027A0
+    char _unk0x0C[0x4];
+    unsigned char n10;                               // +0x10  0x0000000140570F70
 };
 
 struct D2RecipeInput
@@ -9007,9 +9206,30 @@ struct D2RecipeOutput
     D2RecipeParam atParams[5];                       // +0x1D  0x0000000140DB3170
 };
 
+struct Object_140BB3310_2
+{
+    char _unk0x00[0x8];                           // size only, from 0x0000000140BB3310
+};
+
 struct D2RecipeStrc
 {
-    char _unk0x00[0x4C];
+    unsigned char n00;                               // +0x00  0x0000000140DB2610
+    unsigned char n01;                               // +0x01  0x0000000140DB2610
+    unsigned char n02;                               // +0x02  0x0000000140DB2610
+    unsigned char n03;                               // +0x03  0x0000000140DB2610
+    int n04;                                         // +0x04  0x0000000140DB2610
+    int n08;                                         // +0x08  0x0000000140DB2610
+    unsigned char n0C;                               // +0x0C  0x0000000140DB2610
+    char _unk0x0D[0x1];
+    unsigned short n0E;                              // +0x0E  0x0000000140DB2610
+    unsigned short n10;                              // +0x10  0x0000000140DB2610
+    unsigned short n12;                              // +0x12  0x0000000140DB2610
+    union
+    {
+        Object_140BB3310_2 a14[1];                   // +0x14  0x0000000140BB3310
+        unsigned char n14;                           // +0x14  0x0000000140BB3B50
+    };
+    char _unk0x1C[0x30];
     D2RecipeOutput atOutputs[3];                     // +0x4C  0x0000000140DB3170
 };
 
@@ -9374,10 +9594,10 @@ struct D2RosterPetStrc
     int nType;                                       // +0x04  0x0000000140510D90
     int n08;                                         // +0x08  0x0000000140511AD0
     int dwOwnerId;                                   // +0x0C  0x0000000140510CD0
-    int n10;                                         // +0x10  0x0000000140511430
+    int n10;                                         // +0x10  0x00000001405112D0
     int n14;                                         // +0x14  0x00000001405113C0
     int n18;                                         // +0x18  0x00000001405113C0
-    int n1C;                                         // +0x1C  0x0000000140511AD0
+    int n1C;                                         // +0x1C  0x00000001405112D0
     int bDead;                                       // +0x20  0x0000000140511530
     union
     {
@@ -9636,7 +9856,7 @@ struct D2ShortStatStrc
 
 struct D2ShrinesTxt
 {
-    unsigned char nCode;                             // +0x00  0x0000000140E856A0
+    unsigned char nCode;                             // +0x00  0x0000000140657920
     char _unk0x01[0xF];
     unsigned char nResetMinutes;                     // +0x10  0x0000000140E856A0
     char _unk0x11[0x3];
@@ -9671,8 +9891,8 @@ struct D2SkillLevelStrc
 struct D2SkillListStrc
 {
     D2SkillStrc* p00;                                // +0x00  0x00000001409D4BD0
-    Object_1404F5690* p08;                           // +0x08  0x00000001404F5690
-    Object_1404F5690_1* p10;                         // +0x10  0x00000001404F5690
+    void* p08;                                       // +0x08  0x0000000140371310
+    void* p10;                                       // +0x10  0x0000000140371310
     void* p18;                                       // +0x18  0x00000001409D4A20
     void* p20;                                       // +0x20  0x00000001409D4B10
 };
@@ -9689,66 +9909,93 @@ struct D2SkillRowStrc
 
 struct D2SkillStrc
 {
-    Object_1404A1AD0_1* pSkillsTxt;                  // +0x00  0x00000001404A1AD0
-    D2SkillStrc* pNextSkill;                         // +0x08  0x00000001409D4BD0
+    D2SkillsTxt* pSkillsTxt;                         // +0x00  0x00000001404A1AD0
+    void* pNextSkill;                                // +0x08  0x00000001409D4850
     int n10;                                         // +0x10  0x00000001409D4BD0
     unsigned int dwFlags;                            // +0x14  0x0000000140914C60
     int n18;                                         // +0x18  0x0000000140731000
-    int n1C;                                         // +0x1C  0x0000000140731000
+    int n1C;                                         // +0x1C  0x000000014053F750
     int n20;                                         // +0x20  0x000000014071C600
     union
     {
-        unsigned char n24;                           // +0x24  0x0000000140E57310
-        int nParam1;                                 // +0x24  0x000000014070F040
+        unsigned char n24;                           // +0x24  0x00000001409A7220
+        int nParam1;                                 // +0x24  0x000000014049D3B0
     };
     int n28;                                         // +0x28  0x000000014070F040
     int n2C;                                         // +0x2C  0x000000014071E120
     int n30;                                         // +0x30  0x0000000140704B10
     unsigned char quantity;                          // +0x34  0x000000014071BD40
     char _unk0x35[0x3];
-    Fn_140E5E130 p38;                                // +0x38  0x0000000140E5E130
+    Fn_140E416B0 p38;                                // +0x38  0x0000000140E416B0
     int n40;                                         // +0x40  0x00000001409D4BD0
-    char _unk0x44[0x8];
+    int n44;                                         // +0x44  0x00000001409D8A20
+    int n48;                                         // +0x48  0x00000001409DE500
     union
     {
         int n4C;                                     // +0x4C  0x00000001409D4BD0
-        int nOwnerGUID;                              // +0x4C  0x0000000140BF2740
+        int nOwnerGUID;                              // +0x4C  0x00000001404D2940
     };
-    int nCharges;                                    // +0x50  0x0000000140BF6530
+    int nCharges;                                    // +0x50  0x00000001409D5080
+    int n54;                                         // +0x54  0x00000001409DDB30
+    char _unk0x58[0x58];
+    D2SkillStrc* pB0;                                // +0xB0  0x000000014053C370
+    char _unk0xB8[0x100];
+    D2SkillStrc* p1B8;                               // +0x1B8  0x00000001409A68D0
+    char _unk0x1C0[0x38];
+    int n1F8;                                        // +0x1F8  0x00000001409A68D0
+};
+
+struct Object_1409D8060_2
+{
+    char _unk0x00[0x6];                           // size only, from 0x00000001409D8060
+};
+
+struct Object_140C6CF20_1
+{
+    char _unk0x00[0x6];                           // size only, from 0x0000000140C6CF20
 };
 
 struct D2SkillsTxt
 {
-    short n00;                                       // +0x00  0x0000000143F48510
-    char _unk0x02[0x22];
+    short n00;                                       // +0x00  0x000000014048AA90
+    unsigned char n02;                               // +0x02  0x00000001404F5CE0
+    char _unk0x03[0x21];
     union
     {
+        unsigned char a24[1];                        // +0x24  0x00000001404A6520
         unsigned char an24[1];                       // +0x24  0x000000014039FB80
-        unsigned char anFlags[8];                    // +0x24  0x0000000140C61690
+        unsigned char anFlags[8];                    // +0x24  0x0000000140709080
     };
     union
     {
         char c2C;                                    // +0x2C  0x00000001404A3090
+        char n2C;                                    // +0x2C  0x000000014058B7B0
         char nCharClass;                             // +0x2C  0x0000000140C61690
     };
     char _unk0x2D[0x3];
-    char c30;                                        // +0x30  0x00000001409D4BD0
-    char c31;                                        // +0x31  0x00000001409D4BD0
+    char c30;                                        // +0x30  0x00000001403A3010
+    char c31;                                        // +0x31  0x000000014071F930
     char c32;                                        // +0x32  0x00000001409FA080
     char _unk0x33[0x1];
     unsigned char n34;                               // +0x34  0x00000001404A7000
     unsigned char n35;                               // +0x35  0x00000001403A2E00
-    unsigned char n36;                               // +0x36  0x000000014089F970
-    char _unk0x37[0x15];
+    unsigned char n36;                               // +0x36  0x00000001403A3010
+    char _unk0x37[0x1];
     union
     {
-        short n4C;                                   // +0x4C  0x0000000140BF25D0
+        Object_1409D8060_2 a38[1];                   // +0x38  0x00000001409D8060
+        Object_140C6CF20_1 at38[1];                  // +0x38  0x0000000140C6CF20
+    };
+    char _unk0x3E[0xE];
+    union
+    {
+        short n4C;                                   // +0x4C  0x0000000140709030
         short nSrvStartFunc;                         // +0x4C  0x0000000140BF5540
         short wSrvStFunc;                            // +0x4C  0x0000000140BF28F0
     };
     union
     {
-        short n4E;                                   // +0x4E  0x000000014070A0A0
+        short n4E;                                   // +0x4E  0x000000014049D6C0
         short wSrvDoFunc;                            // +0x4E  0x0000000140BF59E0
         short wState;                                // +0x4E  0x0000000140BF6530
     };
@@ -9783,8 +10030,8 @@ struct D2SkillsTxt
     };
     union
     {
-        int dwAuraFilter;                            // +0x70  0x0000000140DDFF30
-        int n70;                                     // +0x70  0x0000000140628080
+        int dwAuraFilter;                            // +0x70  0x0000000140628080
+        int n70;                                     // +0x70  0x0000000140C37150
     };
     union
     {
@@ -9794,7 +10041,7 @@ struct D2SkillsTxt
         short wAuraStat[6];                          // +0x74  0x0000000140E2C030
     };
     int dwAuraLenCalc;                               // +0x80  0x000000014070DBC0
-    int dwAuraRangeCalc;                             // +0x84  0x000000014051FA70
+    int dwAuraRangeCalc;                             // +0x84  0x00000001404A0140
     union
     {
         int adwAuraStatCalc[6];                      // +0x88  0x0000000140E2A610
@@ -9803,7 +10050,7 @@ struct D2SkillsTxt
     };
     union
     {
-        short nA0;                                   // +0xA0  0x000000014089C0B0
+        short nA0;                                   // +0xA0  0x0000000140705780
         short nAuraState;                            // +0xA0  0x0000000140C61690
         short wAuraState;                            // +0xA0  0x000000014089DCD0
     };
@@ -9851,7 +10098,7 @@ struct D2SkillsTxt
     };
     union
     {
-        short n110;                                  // +0x110  0x0000000140ADC0E0
+        short n110;                                  // +0x110  0x000000014084A5E0
         short nSummon;                               // +0x110  0x0000000140E74B50
         short nSummonClass;                          // +0x110  0x0000000140F04050
         short wSummon;                               // +0x110  0x0000000140E2D3B0
@@ -9860,6 +10107,7 @@ struct D2SkillsTxt
     {
         char bPetType;                               // +0x112  0x0000000140C352D0
         char c112;                                   // +0x112  0x00000001408A1710
+        char n112;                                   // +0x112  0x000000014085A630
         char nPetType;                               // +0x112  0x0000000140F04050
     };
     union
@@ -9872,7 +10120,7 @@ struct D2SkillsTxt
     {
         int dwPetMax;                                // +0x114  0x0000000140E281C0
         int dwPetMaxCalc;                            // +0x114  0x0000000140DE3EE0
-        int n114;                                    // +0x114  0x0000000140E20ED0
+        unsigned int n114;                           // +0x114  0x0000000140D77830
         int nPetMax;                                 // +0x114  0x0000000140F04050
     };
     union
@@ -9897,21 +10145,29 @@ struct D2SkillsTxt
         short nCltOverlay;                           // +0x13C  0x0000000140E73000
         short nSumOverlay;                           // +0x13C  0x0000000140E2A610
     };
-    char _unk0x13E[0x2];
+    short n13E;                                      // +0x13E  0x0000000140709080
     union
     {
+        unsigned short a140[1];                      // +0x140  0x000000014071AEA0
         short an140[1];                              // +0x140  0x0000000140707000
         unsigned char n140;                          // +0x140  0x00000001408A0FB0
     };
-    char _unk0x142[0x16];
+    char _unk0x142[0x6];
+    short n148;                                      // +0x148  0x0000000140709080
+    char _unk0x14A[0x2];
+    unsigned short a14C[5];                          // +0x14C  0x0000000140705780
+    // overlapping member at 0x152: unsigned short n152; (from 0x0000000140709080)
+    // overlapping member at 0x154: unsigned short n154; (from 0x0000000140709080)
+    short n156;                                      // +0x156  0x0000000140705780
     short an158[1];                                  // +0x158  0x000000014072CE90
-    char _unk0x15A[0x4];
-    short n15E;                                      // +0x15E  0x0000000140E4DE70
-    short n160;                                      // +0x160  0x000000014089B530
+    char _unk0x15A[0x2];
+    short n15C;                                      // +0x15C  0x0000000140709080
+    short n15E;                                      // +0x15E  0x0000000140705780
+    short n160;                                      // +0x160  0x0000000140705780
     union
     {
-        short n162;                                  // +0x162  0x0000000140706DC0
-        short wPrgOverlay;                           // +0x162  0x0000000140E21C20
+        short n162;                                  // +0x162  0x0000000140719730
+        short wPrgOverlay;                           // +0x162  0x0000000140706DC0
     };
     short n164;                                      // +0x164  0x0000000140706DC0
     union
@@ -9923,8 +10179,11 @@ struct D2SkillsTxt
     int an16C[1];                                    // +0x16C  0x0000000140718A80
     char _unk0x170[0x8];
     D2ItemTargetType nItemTarget;                    // +0x178  0x0000000140E78860
-    char _unk0x179[0x7];
-    int dwPeriodicDelayCalc;                         // +0x180  0x0000000140BF8520
+    char _unk0x179[0x1];
+    short n17A;                                      // +0x17A  0x0000000140709080
+    short n17C;                                      // +0x17C  0x0000000140709080
+    char _unk0x17E[0x2];
+    int dwPeriodicDelayCalc;                         // +0x180  0x000000014070A1E0
     char _unk0x184[0x2];
     unsigned short wResultFlags;                     // +0x186  0x0000000140BF8210
     union
@@ -9935,6 +10194,7 @@ struct D2SkillsTxt
     int dwHitClass;                                  // +0x18C  0x0000000140BF85C0
     union
     {
+        int a190[1];                                 // +0x190  0x0000000140624650
         int an190[1];                                // +0x190  0x000000014061E5B0
         int anParams[8];                             // +0x190  0x0000000140E973A0
         int dwCalc[6];                               // +0x190  0x0000000140C39180
@@ -9943,24 +10203,22 @@ struct D2SkillsTxt
     char _unk0x1B0[0x8];
     union
     {
+        int a1B8[1];                                 // +0x1B8  0x00000001403A9410
         int an1B8[1];                                // +0x1B8  0x000000014071D5E0
-        int dwParam[4];                              // +0x1B8  0x0000000140BF0D40
+        int dwParam[4];                              // +0x1B8  0x000000014063A2C0
     };
     char _unk0x1C8[0x42];
     union
     {
+        short n20A;                                  // +0x20A  0x0000000140B22240
         short nItemEffect;                           // +0x20A  0x0000000140E78860
         short wSrvDoFunc2;                           // +0x20A  0x0000000140BF59E0
     };
     char _unk0x20C[0x4];
+    int dwSkillPoints;                               // +0x210  0x0000000140BEFB90
     union
     {
-        int dwSkillPoints;                           // +0x210  0x0000000140BEFB90
-        int n210;                                    // +0x210  0x0000000143F48510
-    };
-    union
-    {
-        short n214;                                  // +0x214  0x00000001409D6410
+        short n214;                                  // +0x214  0x0000000140848EA0
         short nAiRating;                             // +0x214  0x0000000140EECFC0
         short wReqLevel;                             // +0x214  0x0000000140E06E90
     };
@@ -9970,46 +10228,38 @@ struct D2SkillsTxt
     short n21C;                                      // +0x21C  0x00000001409D6750
     short an21E[1];                                  // +0x21E  0x00000001409D64A0
     char _unk0x220[0x4];
-    union
-    {
-        short n224;                                  // +0x224  0x0000000140E1E1B0
-        short nStartMana;                            // +0x224  0x0000000140E4AB00
-    };
-    char _unk0x226[0x2];
+    short nStartMana;                                // +0x224  0x0000000140E1E1B0
+    short n226;                                      // +0x226  0x00000001408501D0
     union
     {
         short n228;                                  // +0x228  0x00000001409D69B0
-        short nManaShift;                            // +0x228  0x0000000140BF6530
+        short nManaShift;                            // +0x228  0x00000001408501D0
     };
     union
     {
         short n22A;                                  // +0x22A  0x00000001409D69B0
-        short nMana;                                 // +0x22A  0x0000000140BF6530
+        short nMana;                                 // +0x22A  0x00000001408501D0
     };
     union
     {
         short n22C;                                  // +0x22C  0x00000001409D69B0
-        short nLevelMana;                            // +0x22C  0x0000000140BF6530
+        short nLevelMana;                            // +0x22C  0x00000001408501D0
     };
     char _unk0x22E[0x1];
-    unsigned char nDecrease;                         // +0x22F  0x0000000140E54C80
+    unsigned char nDecrease;                         // +0x22F  0x0000000140E50170
     unsigned char nAiBonus;                          // +0x230  0x0000000140EB4B10
     union
     {
         unsigned char n231;                          // +0x231  0x00000001405EA7A0
-        unsigned char nSelectProc;                   // +0x231  0x0000000140BF5540
+        unsigned char nSelectProc;                   // +0x231  0x0000000140709080
     };
     char _unk0x232[0x2];
     union
     {
-        int dwCost1Calc;                             // +0x234  0x0000000140BF59E0
-        int n234;                                    // +0x234  0x0000000140703CB0
+        int dwCost1Calc;                             // +0x234  0x0000000140703CB0
+        int n234;                                    // +0x234  0x0000000140EEC0F0
     };
-    union
-    {
-        int dwCost2Calc;                             // +0x238  0x0000000140BF59E0
-        int n238;                                    // +0x238  0x0000000140703CB0
-    };
+    int dwCost2Calc;                                 // +0x238  0x0000000140703CB0
     short n23C;                                      // +0x23C  0x000000014038E6C0
     char _unk0x23E[0x2];
     int n240;                                        // +0x240  0x00000001409D68B0
@@ -10019,14 +10269,14 @@ struct D2SkillsTxt
     union
     {
         unsigned char n24D;                          // +0x24D  0x0000000140E3E880
-        unsigned char nSrcDamage;                    // +0x24D  0x0000000140BF85C0
+        unsigned char nSrcDamage;                    // +0x24D  0x0000000140850440
     };
     char _unk0x24E[0x2];
     int nMinDamage;                                  // +0x250  0x0000000140BFAA20
     char _unk0x254[0x30];
     unsigned char n284;                              // +0x284  0x00000001407054E0
     char _unk0x285[0x4B];
-    unsigned char n2D0;                              // +0x2D0  0x0000000140BEF6F0
+    unsigned char n2D0;                              // +0x2D0  0x0000000140709080
     char _unk0x2D1[0x7];
     union
     {
@@ -10043,20 +10293,23 @@ struct D2SpawnClassStrc
     int nKind;                                       // +0x00  0x0000000140CB4B80
     char _unk0x04[0x4];
     int nClassId;                                    // +0x08  0x0000000140CB4B80
+    char _unk0x0C[0x4];
+    int n10;                                         // +0x10  0x0000000140CB4E70
+    int n14;                                         // +0x14  0x0000000140CB4E70
 };
 
 struct D2SpawnStrc
 {
-    D2GameStrc* ptGame;                              // +0x00  0x0000000140CA5920
+    D2GameStrc* ptGame;                              // +0x00  0x0000000140CA53D0
     void* hRoom;                                     // +0x08  0x0000000140CA5920
     D2RoomCoordListStrc* ptCoordList;                // +0x10  0x0000000140CA6820
-    int nClassId;                                    // +0x18  0x0000000140CA5920
+    int nClassId;                                    // +0x18  0x0000000140CA53D0
     int nMode;                                       // +0x1C  0x0000000140CA6820
     int n20;                                         // +0x20  0x0000000140CA6820
     int nX;                                          // +0x24  0x0000000140CA6820
     int nY;                                          // +0x28  0x0000000140CA6820
     int nSpread;                                     // +0x2C  0x0000000140CA6820
-    unsigned short wFlags;                           // +0x30  0x0000000140CA6190
+    unsigned short wFlags;                           // +0x30  0x0000000140CA53D0
     char _unk0x32[0x6];
     void* p38;                                       // +0x38  0x0000000140CA6820
 };
@@ -10082,8 +10335,9 @@ struct D2StartStrc
 
 struct D2StatEntryStrc
 {
-    int nLayerStat;                                  // +0x00  0x0000000140DAAB80
-    int nValue;                                      // +0x04  0x0000000140DAAB80
+    int nLayerStat;                                  // +0x00  0x00000001409154F0
+    int nValue;                                      // +0x04  0x00000001409154F0
+    unsigned char n08;                               // +0x08  0x00000001409154F0
 };
 
 struct D2StatEx
@@ -10100,27 +10354,36 @@ struct D2StatListExStrc
 {
     union
     {
-        UNIT* hCloth;                                // +0x00  0x00000001409168D0
+        UNIT* hCloth;                                // +0x00  0x0000000140911120
         UNIT* p00;                                   // +0x00  0x0000000140912FC0
     };
-    char _unk0x08[0x14];
+    int n08;                                         // +0x08  0x0000000140915010
+    int n0C;                                         // +0x0C  0x0000000140911CF0
+    int n10;                                         // +0x10  0x0000000140911CF0
+    int n14;                                         // +0x14  0x0000000140911CF0
+    int n18;                                         // +0x18  0x0000000140911CF0
     int n1C;                                         // +0x1C  0x0000000140911060
-    char _unk0x20[0x10];
+    int n20;                                         // +0x20  0x00000001409116E0
+    char _unk0x24[0xC];
     unsigned char n30;                               // +0x30  0x0000000140913260
     char _unk0x31[0x37];
-    D2StatListExStrc* p68;                           // +0x68  0x0000000140917750
-    char _unk0x70[0x8];
+    D2StatListExStrc* p68;                           // +0x68  0x0000000140911120
+    D2StatListExStrc* p70;                           // +0x70  0x0000000140911120
     D2StatListExStrc* p78;                           // +0x78  0x0000000140911120
-    char _unk0x80[0x10];
-    Object_1409176B0* p90;                           // +0x90  0x0000000140911120
-    Object_1409176B0* p98;                           // +0x98  0x0000000140911120
-    char _unk0xA0[0x8];
-    unsigned char nA8;                               // +0xA8  0x0000000140915AD0
+    Fn_1409116E0 p80;                                // +0x80  0x00000001409116E0
+    char _unk0x88[0x8];
+    D2StatListExStrc* p90;                           // +0x90  0x0000000140911120
+    D2StatListExStrc* p98;                           // +0x98  0x0000000140911120
+    UNIT* pA0;                                       // +0xA0  0x0000000140911120
+    unsigned char nA8;                               // +0xA8  0x00000001409145D0
     char _unk0xA9[0x17];
     unsigned char nC0;                               // +0xC0  0x0000000140913260
-    char _unk0xC1[0xA2F];
+    char _unk0xC1[0x17];
+    unsigned char nD8;                               // +0xD8  0x0000000140917CF0
+    char _unk0xD9[0xA17];
     union
     {
+        int aAF0[1];                                 // +0xAF0  0x0000000140913940
         int anAF0[1];                                // +0xAF0  0x0000000140913EA0
         unsigned char nAF0;                          // +0xAF0  0x0000000140913DE0
     };
@@ -10128,8 +10391,15 @@ struct D2StatListExStrc
 
 struct D2StatListStrc
 {
-    char _unk0x00[0x1C];
-    int n1C;                                         // +0x1C  0x00000001409159D0
+    char _unk0x00[0x8];
+    int n08;                                         // +0x08  0x00000001409198D0
+    int n0C;                                         // +0x0C  0x0000000140914850
+    char _unk0x10[0xC];
+    int n1C;                                         // +0x1C  0x00000001409147C0
+    int n20;                                         // +0x20  0x0000000140914A40
+    float f24;                                       // +0x24  0x00000001409149A0
+    char _unk0x28[0x8];
+    unsigned char n30;                               // +0x30  0x0000000140915380
 };
 
 struct D2StatStrc
@@ -10181,12 +10451,14 @@ struct D2StatesTxt
     char _unk0x00[0x10];
     union
     {
+        unsigned char a10[1];                        // +0x10  0x0000000140913940
         unsigned char an10[1];                       // +0x10  0x0000000140BF07A0
         unsigned char anFlags[4];                    // +0x10  0x0000000140DEEFB0
     };
     char _unk0x14[0xA];
     union
     {
+        short n1E;                                   // +0x1E  0x0000000140BF7DC0
         short nGroup;                                // +0x1E  0x0000000140F04050
         short wGroup;                                // +0x1E  0x0000000140DE3020
     };
@@ -10239,24 +10511,38 @@ struct D2SubstGroupStrc
 
 struct D2SubstTxt
 {
-    char _unk0x00[0x130];
+    int n00;                                         // +0x00  0x0000000140DAB820
+    int n04;                                         // +0x04  0x0000000140DADAC0
+    int n08;                                         // +0x08  0x0000000140DADAC0
+    unsigned char n0C;                               // +0x0C  0x0000000140DADAC0
+    char _unk0x0D[0x7];
+    unsigned char n14;                               // +0x14  0x00000001403802C0
+    char _unk0x15[0x7];
+    unsigned char n1C;                               // +0x1C  0x00000001409C09C0
+    char _unk0x1D[0x6F];
+    unsigned char n8C;                               // +0x8C  0x0000000140DADAC0
+    char _unk0x8D[0x3];
+    unsigned char n90;                               // +0x90  0x0000000140C92820
+    char _unk0x91[0x9F];
     int anTrials[5];                                 // +0x130  0x0000000140B77F10
     int anMax[5];                                    // +0x144  0x0000000140B77F10
     D2SubstFileStrc* ptFile;                         // +0x158  0x0000000140B77F10
+    char _unk0x160[0x630];
+    unsigned char n790;                              // +0x790  0x0000000140C92AE0
 };
 
 struct D2SummonStrc
 {
     union
     {
-        int n00;                                     // +0x00  0x0000000140C352D0
+        int n00;                                     // +0x00  0x0000000140E2E670
         int nFlags;                                  // +0x00  0x0000000140BF2F90
     };
     char _unk0x04[0x4];
     union
     {
         UNIT* hOwner;                                // +0x08  0x0000000140BF2F90
-        UNIT* p08;                                   // +0x08  0x0000000140C352D0
+        UNIT* p08;                                   // +0x08  0x0000000140E2E670
     };
     union
     {
@@ -10267,33 +10553,33 @@ struct D2SummonStrc
     char _unk0x12[0x2];
     union
     {
-        int n14;                                     // +0x14  0x0000000140C352D0
+        int n14;                                     // +0x14  0x0000000140E281C0
         int nMonAI;                                  // +0x14  0x0000000140BF2F90
     };
     union
     {
-        int n18;                                     // +0x18  0x0000000140C352D0
+        int n18;                                     // +0x18  0x0000000140E281C0
         int nMonMode;                                // +0x18  0x0000000140BF2F90
     };
     union
     {
-        int n1C;                                     // +0x1C  0x0000000140C352D0
+        int n1C;                                     // +0x1C  0x0000000140E2E670
         int nX;                                      // +0x1C  0x0000000140BF2F90
     };
     union
     {
-        int n20;                                     // +0x20  0x0000000140C352D0
+        int n20;                                     // +0x20  0x0000000140E2E670
         int nY;                                      // +0x20  0x0000000140BF2F90
     };
     union
     {
-        int n24;                                     // +0x24  0x0000000140C352D0
-        int nPetType;                                // +0x24  0x0000000140E281C0
+        int n24;                                     // +0x24  0x0000000140E2E670
+        int nPetType;                                // +0x24  0x0000000140BFC330
     };
     union
     {
         int n28;                                     // +0x28  0x0000000140E2E670
-        int nPetMax;                                 // +0x28  0x0000000140E281C0
+        int nPetMax;                                 // +0x28  0x0000000140BFC330
     };
 };
 
@@ -10305,10 +10591,11 @@ struct D2SuperUniqueTreasureStrc
 struct D2SuperUniquesTxt
 {
     char _unk0x00[0x2];
-    unsigned short nNameStr;                         // +0x02  0x0000000140C05F20
+    short nNameStr;                                  // +0x02  0x00000001405FCB70
     char _unk0x04[0x4];
     union
     {
+        int n08;                                     // +0x08  0x0000000140EF21C0
         int nClassId;                                // +0x08  0x0000000140CA8180
         int nMonster;                                // +0x08  0x0000000140DD0990
     };
@@ -10534,13 +10821,17 @@ struct D2TradeStateStrc
     union
     {
         UNIT* hPlayer;                               // +0x00  0x0000000140C6AB60
-        int nOtherId;                                // +0x00  0x0000000140DB1DB0
+        int nOtherId;                                // +0x00  0x0000000140DB1370
     };
-    // overlapping member at 0x4: int nTradeId; (from 0x0000000140DB1DB0)
-    char _unk0x08[0x8];
-    int nAgreedId;                                   // +0x10  0x0000000140DB1DB0
+    // overlapping member at 0x4: int nTradeId; (from 0x0000000140DB14A0)
+    int n08;                                         // +0x08  0x0000000140DB14A0
+    int n0C;                                         // +0x0C  0x0000000140DB14A0
+    int nAgreedId;                                   // +0x10  0x0000000140DB14A0
     int nKind;                                       // +0x14  0x0000000140DB1DB0
-    char _unk0x18[0x30];
+    unsigned char n18;                               // +0x18  0x0000000140DB14A0
+    char _unk0x19[0x17];
+    unsigned char n30;                               // +0x30  0x0000000140DB14A0
+    char _unk0x31[0x17];
     D2TradeItemsStrc tItems;                         // +0x48  0x0000000140DB1DB0
     D2TradePlacesStrc tPlaces;                       // +0x60  0x0000000140DB1DB0
     char _unk0x78[0x1C0C];
@@ -10571,7 +10862,7 @@ struct D2TreasureClassItemStrc
     unsigned short nItemId;                          // +0x08  0x0000000140C0B140
     unsigned short nParam;                           // +0x0A  0x0000000140C0B140
     unsigned char nFlags;                            // +0x0C  0x0000000140C0B140
-    char _unk0x0D[0x1];
+    unsigned char n0D;                               // +0x0D  0x0000000140C113E0
     unsigned short anChances[6];                     // +0x0E  0x0000000140C0B140
 };
 
@@ -10845,11 +11136,7 @@ struct D2UModWeightStrc
 struct D2UniqueItemsTxt
 {
     char _unk0x00[0x30];
-    union
-    {
-        int n30;                                     // +0x30  0x0000000140DB3170
-        int nCarryOne;                               // +0x30  0x0000000140C6A460
-    };
+    int nCarryOne;                                   // +0x30  0x0000000140A48500
 };
 
 struct D2UnitFilterStrc
@@ -11647,11 +11934,6 @@ struct Dynamic
 {
     void* data;                                      // +0x00  0x00000001437C68D0
     int size;                                        // +0x08  0x00000001437C68D0
-};
-
-struct E8
-{
-    char _unk0x00[0x1];                           // size only, from 0x000000014168DF20
 };
 
 struct EXCEPTION_POINTERS
@@ -15620,15 +15902,6 @@ struct Object_140845CF0
     Repeated_140845CF0 t798;                         // +0x798  0x0000000141067D60
 };
 
-struct Object_14084E200
-{
-    short n00;                                       // +0x00  0x000000014084E200
-    char _unk0x02[0x24B];
-    unsigned char n24D;                              // +0x24D  0x0000000140852560
-    char _unk0x24E[0x36];
-    unsigned char n284;                              // +0x284  0x000000014084E200
-};
-
 struct Object_140870920
 {
     void* p00;                                       // +0x00  0x00000001408709E0
@@ -15949,20 +16222,6 @@ struct Object_1409034F0
     int n40;                                         // +0x40  0x00000001409034F0
 };
 
-struct Object_14090E3E0
-{
-    Object_14090E3E0** p00;                          // +0x00  0x000000014090C2A0
-    char _unk0x08[0x10];
-    void* p18;                                       // +0x18  0x000000014090C2A0
-    char _unk0x20[0x20];
-    int n40;                                         // +0x40  0x000000014090C2A0
-    char _unk0x44[0x10];
-    int n54;                                         // +0x54  0x000000014090C2A0
-    char _unk0x58[0x58];
-    UNIT* pB0;                                       // +0xB0  0x000000014090E3E0
-    Object_14090E3E0* pB8;                           // +0xB8  0x000000014090AF00
-};
-
 struct Object_14090E4D0
 {
     Object_14090E4D0** p00;                          // +0x00  0x000000014090E4D0
@@ -15983,24 +16242,6 @@ struct Object_14090E4D0
     Object_14090E4D0* pB8;                           // +0xB8  0x000000014090E210
 };
 
-struct Object_1409176B0
-{
-    UNIT* p00;                                       // +0x00  0x0000000140911120
-    char _unk0x08[0x14];
-    int n1C;                                         // +0x1C  0x0000000140911120
-    int n20;                                         // +0x20  0x00000001409116E0
-    char _unk0x24[0xC];
-    unsigned char n30;                               // +0x30  0x00000001409176B0
-    char _unk0x31[0x37];
-    Object_1409176B0* p68;                           // +0x68  0x0000000140911120
-    Object_1409176B0* p70;                           // +0x70  0x0000000140911120
-    D2StatListExStrc* p78;                           // +0x78  0x0000000140911120
-    Fn_1409116E0 p80;                                // +0x80  0x00000001409116E0
-    char _unk0x88[0x18];
-    UNIT* pA0;                                       // +0xA0  0x0000000140911120
-    unsigned char nA8;                               // +0xA8  0x0000000140915DB0
-};
-
 struct Object_1409179A0_1
 {
     char _unk0x00[0x4];
@@ -16012,18 +16253,6 @@ struct Object_1409179A0_1
     unsigned char n4F;                               // +0x4F  0x00000001409179A0
     char _unk0x50[0x4];
     unsigned short an54[1];                          // +0x54  0x0000000140915DB0
-};
-
-struct Object_140917CF0_1
-{
-    char _unk0x00[0x8];
-    int n08;                                         // +0x08  0x0000000140919340
-    char _unk0x0C[0x10];
-    int n1C;                                         // +0x1C  0x0000000140919340
-    char _unk0x20[0x58];
-    Object_140917CF0_1* p78;                         // +0x78  0x0000000140919340
-    char _unk0x80[0x58];
-    unsigned char nD8;                               // +0xD8  0x0000000140917CF0
 };
 
 struct Object_1409399D0
@@ -16207,24 +16436,6 @@ struct Object_1409A7C40_1
     void* p898;                                      // +0x898  0x00000001409A5D70
 };
 
-struct Object_1409A8770
-{
-    char _unk0x00[0x24];
-    unsigned char n24;                               // +0x24  0x00000001409A7220
-    char _unk0x25[0x193];
-    Object_1409A8770* p1B8;                          // +0x1B8  0x00000001409A8770
-    char _unk0x1C0[0x38];
-    int n1F8;                                        // +0x1F8  0x00000001409A7220
-};
-
-struct Object_1409A8770_1
-{
-    char _unk0x00[0x850];
-    unsigned char n850;                              // +0x850  0x00000001409A7220
-    char _unk0x851[0x37];
-    Object_1409A8770* p888;                          // +0x888  0x00000001409A8770
-};
-
 struct Object_1409AB7D0
 {
     union
@@ -16261,22 +16472,6 @@ struct Object_1409AB950_2
     int n00;                                         // +0x00  0x00000001409A7420
     char _unk0x04[0x4];
     unsigned char n08;                               // +0x08  0x00000001409AB950
-};
-
-struct Object_1409AD400
-{
-    char _unk0x00[0x50];
-    Object_1409AD400* p50;                           // +0x50  0x0000000140B3A490
-    int n58;                                         // +0x58  0x00000001409AD400
-    char _unk0x5C[0x4];
-    void* p60;                                       // +0x60  0x00000001409AD400
-    int n68;                                         // +0x68  0x0000000140B3A490
-    int n6C;                                         // +0x6C  0x0000000140B3A490
-    char _unk0x70[0xC];
-    int n7C;                                         // +0x7C  0x00000001409AD400
-    Object_140B395C0* p80;                           // +0x80  0x0000000140B395C0
-    char _unk0x88[0x18];
-    Object_140B3A490_1* pA0;                         // +0xA0  0x0000000140B3A490
 };
 
 struct Object_1409ADBD0
@@ -16337,7 +16532,7 @@ struct Object_1409CD520_1
 
 struct Object_1409D5AE0
 {
-    Object_1409D56A0* p00;                           // +0x00  0x00000001409D56A0
+    D2SkillsTxt* p00;                                // +0x00  0x00000001409D56A0
     Object_1409D5AE0* p08;                           // +0x08  0x0000000140E07820
     char _unk0x10[0x14];
     int n24;                                         // +0x24  0x00000001408AA360
@@ -16363,13 +16558,6 @@ struct Object_1409E8D00
     int n08;                                         // +0x08  0x00000001409E8D00
 };
 
-struct Object_1409E8D60
-{
-    void* p00;                                       // +0x00  0x00000001409F7870
-    char _unk0x08[0x18];
-    void* p20;                                       // +0x20  0x00000001409E8D60
-};
-
 struct Object_1409E8D90
 {
     void* p00;                                       // +0x00  0x00000001409F7920
@@ -16381,14 +16569,6 @@ struct Object_1409EEBC0_1
 {
     char _unk0x00[0x38];
     Object_1409EEBC0* p38;                           // +0x38  0x00000001409EEBC0
-};
-
-struct Object_1409F65C0
-{
-    char _unk0x00[0x100];
-    void* p100;                                      // +0x100  0x00000001409F6540
-    char _unk0x108[0x24];
-    int n12C;                                        // +0x12C  0x00000001409F65C0
 };
 
 struct Object_1409F7650_1
@@ -16404,14 +16584,6 @@ struct Object_1409F7650_1
     char _unk0x38[0x10];
     int n48;                                         // +0x48  0x0000000140E11790
     int n4C;                                         // +0x4C  0x0000000140E11790
-};
-
-struct Object_1409F84E0
-{
-    char _unk0x00[0x38];
-    Object_1409F84E0_1* p38;                         // +0x38  0x00000001409F84E0
-    char _unk0x40[0xE4];
-    int n124;                                        // +0x124  0x0000000140C099D0
 };
 
 struct Object_1409F9E00
@@ -16468,7 +16640,7 @@ struct Object_140A2AAD0
     int n00;                                         // +0x00  0x0000000140B5A040
     int n04;                                         // +0x04  0x0000000140A2AAD0
     char _unk0x08[0x8];
-    Object_140B5AF30* ptRoomFirst;                   // +0x10  0x0000000140B5A040
+    D2DrlgLevelStrc* ptRoomFirst;                    // +0x10  0x0000000140B5A040
     char _unk0x18[0xC];
     int n24;                                         // +0x24  0x0000000140B5A040
     int n28;                                         // +0x28  0x0000000140B5A040
@@ -16578,15 +16750,6 @@ struct Object_140A6A120
         Object_140A6A120_1 t08;                      // +0x08  0x0000000140A6A120
     };
     int n0C;                                         // +0x0C  0x0000000140A6A120
-};
-
-struct Object_140A6A200
-{
-    int n00;                                         // +0x00  0x0000000140A6A200
-    int n04;                                         // +0x04  0x0000000140A6A200
-    unsigned short n08;                              // +0x08  0x0000000140A6A200
-    unsigned short n0A;                              // +0x0A  0x0000000140A6A200
-    int n0C;                                         // +0x0C  0x0000000140A6A200
 };
 
 struct Object_140A74310
@@ -16779,16 +16942,6 @@ struct Object_140B2E5B0_1
     long long n08;                                   // +0x08  0x0000000140B2E5B0
 };
 
-struct Object_140B3A0E0
-{
-    char _unk0x00[0x60];
-    void* p60;                                       // +0x60  0x0000000140B3A0E0
-    int n68;                                         // +0x68  0x0000000140B398B0
-    int n6C;                                         // +0x6C  0x0000000140B398B0
-    int n70;                                         // +0x70  0x0000000140B398B0
-    int n74;                                         // +0x74  0x0000000140B398B0
-};
-
 struct Object_140B3C830
 {
     char _unk0x00[0x8];
@@ -16815,7 +16968,7 @@ struct Object_140B3ED50
     char _unk0x04[0x4];
     int n08;                                         // +0x08  0x00000001409A7D30
     char _unk0x0C[0x4];
-    Object_1409A7D30* p10;                           // +0x10  0x00000001409A7D30
+    D2DrlgLevelStrc* p10;                            // +0x10  0x00000001409A7D30
     void** p18;                                      // +0x18  0x0000000140B3ED50
     char _unk0x20[0x14];
     unsigned char n34;                               // +0x34  0x00000001409A7D30
@@ -16833,32 +16986,10 @@ struct Object_140B3ED50
     int* p258;                                       // +0x258  0x00000001409A7D30
 };
 
-struct Object_140B41770
-{
-    char _unk0x00[0x8];
-    int* p08;                                        // +0x08  0x0000000140B41A60
-    Object_140B41770_1* p10;                         // +0x10  0x0000000140B41770
-    int n18;                                         // +0x18  0x0000000140B41A60
-    int n1C;                                         // +0x1C  0x0000000140B41A60
-    int n20;                                         // +0x20  0x0000000140B41A60
-    int n24;                                         // +0x24  0x0000000140B41A60
-};
-
 struct Object_140B4CBB0_1
 {
     Object_140B4CBB0* p00;                           // +0x00  0x0000000140B4CBB0
     long long n08;                                   // +0x08  0x0000000140B4CBB0
-};
-
-struct Object_140B4E100_1
-{
-    char _unk0x00[0x68];
-    int n68;                                         // +0x68  0x0000000140B4E100
-    int n6C;                                         // +0x6C  0x0000000140B4E100
-    char _unk0x70[0x20];
-    Object_140B4F4D0* p90;                           // +0x90  0x0000000140B4F4D0
-    char _unk0x98[0x18];
-    Object_140B4E100* pB0;                           // +0xB0  0x0000000140B4E100
 };
 
 struct Object_140B4E100_2
@@ -16885,30 +17016,6 @@ struct Object_140B4E200_1
     Object_140B4E200* pB0;                           // +0xB0  0x0000000140B4E200
 };
 
-struct Object_140B4E2E0_1
-{
-    char _unk0x00[0x68];
-    int n68;                                         // +0x68  0x0000000140B4E2E0
-    int n6C;                                         // +0x6C  0x0000000140B4E2E0
-    char _unk0x70[0x28];
-    Object_140B4EDE0_2* p98;                         // +0x98  0x0000000140B4EDE0
-    char _unk0xA0[0x10];
-    Object_140B4E2E0* pB0;                           // +0xB0  0x0000000140B4E2E0
-};
-
-struct Object_140B4EB00
-{
-    char _unk0x00[0x68];
-    int n68;                                         // +0x68  0x0000000140B4DF60
-    int n6C;                                         // +0x6C  0x0000000140B4DF60
-    int n70;                                         // +0x70  0x0000000140B4DF60
-    int n74;                                         // +0x74  0x0000000140B4DF60
-    char _unk0x78[0x20];
-    Object_140B4DF60* p98;                           // +0x98  0x0000000140B4DF60
-    char _unk0xA0[0x10];
-    void* pB0;                                       // +0xB0  0x0000000140B4EB00
-};
-
 struct Object_140B4EB40
 {
     int n00;                                         // +0x00  0x0000000140B4DF60
@@ -16930,26 +17037,12 @@ struct Object_140B59F90
     char _unk0x20[0x198];
     Object_140B59F90* p1B8;                          // +0x1B8  0x00000001409A66D0
     char _unk0x1C0[0x8];
-    Object_1409A66D0* p1C8;                          // +0x1C8  0x00000001409A66D0
+    D2DrlgStrc* p1C8;                                // +0x1C8  0x00000001409A66D0
     char _unk0x1D0[0x10];
     int n1E0;                                        // +0x1E0  0x00000001409A66D0
     unsigned char n1E4;                              // +0x1E4  0x00000001409A66D0
     char _unk0x1E5[0x13];
     int n1F8;                                        // +0x1F8  0x00000001409A66D0
-};
-
-struct Object_140B5AF30
-{
-    char _unk0x00[0x48];
-    Object_140B5AF30_1* p48;                         // +0x48  0x0000000140B5AF30
-    Object_140B5AF30* p50;                           // +0x50  0x0000000140B5A040
-    char _unk0x58[0x10];
-    int n68;                                         // +0x68  0x0000000140B5A040
-    int n6C;                                         // +0x6C  0x0000000140B5A040
-    int n70;                                         // +0x70  0x0000000140B5A040
-    int n74;                                         // +0x74  0x0000000140B5A040
-    char _unk0x78[0x20];
-    Object_140B5A040* p98;                           // +0x98  0x0000000140B5A040
 };
 
 struct Object_140B64340_1
@@ -16989,7 +17082,7 @@ struct Object_140B6F540
     int n74;                                         // +0x74  0x0000000140B3CC70
     char _unk0x78[0x18];
     Object_140B3CC70_11* p90;                        // +0x90  0x0000000140B3CC70
-    Object_140B3CC70_13* p98;                        // +0x98  0x0000000140B3CC70
+    D2DrlgLevelStrc* p98;                            // +0x98  0x0000000140B3CC70
 };
 
 struct Object_140B70E20
@@ -17164,14 +17257,6 @@ struct Object_140BBA320
     UNIT* ap2E38[1];                                 // +0x2E38  0x0000000140BAA850
 };
 
-struct Object_140BC9360_1
-{
-    char _unk0x00[0x104];
-    unsigned char n104;                              // +0x104  0x0000000140BC9360
-    char _unk0x105[0x1];
-    unsigned char n106;                              // +0x106  0x0000000140DF68D0
-};
-
 struct Object_140BE37B0
 {
     unsigned char n00;                               // +0x00  0x0000000140BE37B0
@@ -17246,14 +17331,6 @@ struct Object_140C05090
     int n14;                                         // +0x14  0x0000000140C0ABD0
 };
 
-struct Object_140C07050_1
-{
-    char _unk0x00[0x106];
-    unsigned char n106;                              // +0x106  0x0000000140BE34F0
-    char _unk0x107[0x21];
-    short n128;                                      // +0x128  0x0000000140C07050
-};
-
 struct Object_140C25E40
 {
     int n00;                                         // +0x00  0x0000000140C21650
@@ -17282,18 +17359,6 @@ struct Object_140C25E40
     int n14C;                                        // +0x14C  0x0000000140C21650
 };
 
-struct Object_140C26940
-{
-    int* p00;                                        // +0x00  0x0000000140C26A90
-    char _unk0x08[0x10];
-    int n18;                                         // +0x18  0x0000000140C26940
-    int n1C;                                         // +0x1C  0x0000000140C26940
-    int n20;                                         // +0x20  0x0000000140C26A90
-    char _unk0x24[0xC];
-    void* p30;                                       // +0x30  0x0000000140C26A90
-    unsigned char n38;                               // +0x38  0x0000000140C26A90
-};
-
 struct Object_140C26940_1
 {
     void* p00;                                       // +0x00  0x0000000140C26A90
@@ -17301,14 +17366,8 @@ struct Object_140C26940_1
     void* p10;                                       // +0x10  0x0000000140C26A90
     UNIT* p18;                                       // +0x18  0x0000000140C26940
     char _unk0x20[0x8];
-    Object_140C26940_2* p28;                         // +0x28  0x0000000140C26940
+    D2DamageStrc* p28;                               // +0x28  0x0000000140C26940
     int an30[1];                                     // +0x30  0x0000000140C26A90
-};
-
-struct Object_140C293B0
-{
-    char _unk0x00[0x106];
-    unsigned char n106;                              // +0x106  0x0000000140C23980
 };
 
 struct Object_140C2DC50_2
@@ -17386,15 +17445,6 @@ struct Object_140C696E0
     void* p1C78;                                     // +0x1C78  0x0000000140C69D20
 };
 
-struct Object_140C6B580
-{
-    int n00;                                         // +0x00  0x0000000140C6B580
-    int n04;                                         // +0x04  0x0000000140C6B580
-    unsigned short n08;                              // +0x08  0x0000000140C6B580
-    unsigned short n0A;                              // +0x0A  0x0000000140C6B580
-    int n0C;                                         // +0x0C  0x0000000140C6B580
-};
-
 struct Object_140C6B580_2
 {
     char _unk0x00[0x80];                           // size only, from 0x0000000140C6B580
@@ -17413,7 +17463,7 @@ struct Object_140C6B580_4
 struct Object_140C6B580_1
 {
     UNIT* p00;                                       // +0x00  0x0000000140C71EB0
-    Object_140A6D250* p08;                           // +0x08  0x0000000140C71EB0
+    D2InventoryStrc* p08;                            // +0x08  0x0000000140C71EB0
     Object_140C71EB0* p10;                           // +0x10  0x0000000140C71EB0
     char _unk0x18[0x380];
     Object_140C6B580_3 at398[1];                     // +0x398  0x0000000140C6B580
@@ -17456,11 +17506,6 @@ struct Object_140C6B930
     unsigned char n4880;                             // +0x4880  0x0000000140C682F0
 };
 
-struct Object_140C7D800_3
-{
-    char _unk0x00[0x9];                           // size only, from 0x0000000140C7D800
-};
-
 struct Object_140C7DB00
 {
     int n00;                                         // +0x00  0x0000000140C7DC40
@@ -17479,20 +17524,6 @@ struct Object_140C80D30
     int n07;                                         // +0x07  0x0000000140C7A070
     int n0B;                                         // +0x0B  0x0000000140C7A070
     int n0F;                                         // +0x0F  0x0000000140C7A070
-};
-
-struct Object_140C83E10
-{
-    int n00;                                         // +0x00  0x0000000140B9AA40
-    int n04;                                         // +0x04  0x0000000140B9AA40
-    char _unk0x08[0x2B4];
-    int n2BC;                                        // +0x2BC  0x0000000140B9C7E0
-    char _unk0x2C0[0x8];
-    void* p2C8;                                      // +0x2C8  0x0000000140C83E10
-    char _unk0x2D0[0x18];
-    Object_140C7D800_3 at2E8[1];                     // +0x2E8  0x0000000140C7D800
-    char _unk0x2F1[0x1E7];
-    int n4D8;                                        // +0x4D8  0x0000000140C7D800
 };
 
 struct Object_140C84610
@@ -17633,12 +17664,6 @@ struct Object_140C9F150_1
     int n28;                                         // +0x28  0x0000000140C9AB00
 };
 
-struct Object_140CA43D0
-{
-    char _unk0x00[0x106];
-    unsigned char n106;                              // +0x106  0x0000000140CA43D0
-};
-
 struct Object_140CA80A0
 {
     void* p00;                                       // +0x00  0x0000000140CA3EF0
@@ -17690,12 +17715,6 @@ struct Object_140CC5730
     unsigned char n10;                               // +0x10  0x0000000140CC5260
 };
 
-struct Object_140CCB7C0
-{
-    char _unk0x00[0x106];
-    unsigned char n106;                              // +0x106  0x0000000140CCB7C0
-};
-
 struct Object_140D77610_1
 {
     int n00;                                         // +0x00  0x0000000140D77610
@@ -17734,12 +17753,6 @@ struct Object_140D81190
     unsigned char n1A668;                            // +0x1A668  0x0000000140E96DC0
 };
 
-struct Object_140D877A0_1
-{
-    char _unk0x00[0x5670];
-    Object_140D86930* p5670;                         // +0x5670  0x0000000140D86930
-};
-
 struct Object_140D89300
 {
     char _unk0x00[0x4];
@@ -17761,46 +17774,12 @@ struct Object_140D8CB70
     int n28;                                         // +0x28  0x0000000140D8C3A0
 };
 
-struct Object_140D99CE0_1
-{
-    char _unk0x00[0x106];
-    unsigned char gameVersion;                       // +0x106  0x0000000140D95480
-    char _unk0x107[0x89];
-    unsigned char n190;                              // +0x190  0x0000000140D95480
-    char _unk0x191[0x2047];
-    Object_140D99CE0* p21D8;                         // +0x21D8  0x0000000140D99CE0
-};
-
-struct Object_140D99D20
-{
-    char _unk0x00[0x170];
-    int n170;                                        // +0x170  0x0000000140E83090
-    char _unk0x174[0x2064];
-    void* p21D8;                                     // +0x21D8  0x0000000140D99D20
-};
-
-struct Object_140D99D50_1
-{
-    char _unk0x00[0x106];
-    unsigned char n106;                              // +0x106  0x0000000140D93B10
-    char _unk0x107[0x20D1];
-    Object_140D99D50* p21D8;                         // +0x21D8  0x0000000140D99D50
-};
-
 struct Object_140D9CD70_2
 {
     char _unk0x00[0x190];
     unsigned char n190;                              // +0x190  0x0000000140D9CA50
     char _unk0x191[0x204F];
     Object_140D9CD70_3* hsQuestList;                 // +0x21E0  0x0000000140D9CD70
-};
-
-struct Object_140D9D600_1
-{
-    char _unk0x00[0x106];
-    unsigned char n106;                              // +0x106  0x0000000140D9D600
-    char _unk0x107[0xD1];
-    void* ap1D8[1];                                  // +0x1D8  0x0000000140E03160
 };
 
 struct Object_140DA1980_1
@@ -17819,30 +17798,6 @@ struct Object_140DA2C60
     short an02[1];                                   // +0x02  0x0000000140DA2C60
 };
 
-struct Object_140DADAC0
-{
-    int n00;                                         // +0x00  0x0000000140DAB820
-    int n04;                                         // +0x04  0x0000000140DADAC0
-    int n08;                                         // +0x08  0x0000000140DADAC0
-    unsigned char n0C;                               // +0x0C  0x0000000140DADAC0
-    char _unk0x0D[0x7F];
-    unsigned char n8C;                               // +0x8C  0x0000000140DADAC0
-};
-
-struct Object_140DF2770
-{
-    char _unk0x00[0x104];
-    unsigned char n104;                              // +0x104  0x0000000140DF2770
-    char _unk0x105[0x1];
-    unsigned char n106;                              // +0x106  0x0000000140CE6AA0
-};
-
-struct Object_140E03880
-{
-    char _unk0x00[0x106];
-    unsigned char n106;                              // +0x106  0x0000000140D82C70
-};
-
 struct Object_140E11040_1
 {
     D2GameStrc* p00;                                 // +0x00  0x0000000140E09E80
@@ -17851,14 +17806,6 @@ struct Object_140E11040_1
     char _unk0x18[0x10];
     int n28;                                         // +0x28  0x0000000140E09E80
     int n2C;                                         // +0x2C  0x0000000140E09E80
-};
-
-struct Object_140E11A40
-{
-    char _unk0x00[0x8];
-    D2GameStrc* p08;                                 // +0x08  0x0000000140E11A40
-    char _unk0x10[0x10];
-    unsigned char n20;                               // +0x20  0x0000000140E11B00
 };
 
 struct Object_140E13790
@@ -17914,14 +17861,6 @@ struct Object_140E15620
     char _unk0x49[0x3];
     int n4C;                                         // +0x4C  0x0000000140E15620
     int n50;                                         // +0x50  0x0000000140E15620
-};
-
-struct Object_140E15620_1
-{
-    char _unk0x00[0x8];
-    D2GameStrc* p08;                                 // +0x08  0x0000000140E0DCE0
-    char _unk0x10[0x10];
-    unsigned char n20;                               // +0x20  0x0000000140E0DCE0
 };
 
 struct Object_140E16610_1
@@ -17984,14 +17923,6 @@ struct Object_140ECEF90_1
     unsigned char an1D4[1];                          // +0x1D4  0x0000000140EC6800
 };
 
-struct Object_140ECF9B0
-{
-    char _unk0x00[0x170];
-    int n170;                                        // +0x170  0x0000000140ECD810
-    char _unk0x174[0x64];
-    void* ap1D8[1];                                  // +0x1D8  0x0000000140ECF9B0
-};
-
 struct Object_140EF5820_1
 {
     Object_140EEBC40_1* p00;                         // +0x00  0x0000000140EEBC40
@@ -17999,20 +17930,6 @@ struct Object_140EF5820_1
     Object_140EEBC40* p28;                           // +0x28  0x0000000140EEBC40
     char _unk0x30[0x8];
     unsigned char n38;                               // +0x38  0x0000000140EEBC40
-};
-
-struct Object_140F05760
-{
-    UNIT* p00;                                       // +0x00  0x0000000140F05760
-    int n08;                                         // +0x08  0x0000000140F05760
-    int n0C;                                         // +0x0C  0x0000000140F05760
-    int n10;                                         // +0x10  0x0000000140F05C10
-    int n14;                                         // +0x14  0x0000000140F05760
-    char _unk0x18[0x4];
-    int n1C;                                         // +0x1C  0x0000000140F05760
-    int n20;                                         // +0x20  0x0000000140F05760
-    unsigned char n24;                               // +0x24  0x0000000140F05760
-    unsigned char n25;                               // +0x25  0x0000000140F05760
 };
 
 struct Object_140F11C10
@@ -18047,23 +17964,6 @@ struct Object_140F17E20_1
     unsigned char n14;                               // +0x14  0x0000000140F17EE0
     char _unk0x15[0xB];
     unsigned char n20;                               // +0x20  0x0000000140F17E20
-};
-
-struct Object_140F19830
-{
-    char _unk0x00[0x8];
-    void* p08;                                       // +0x08  0x0000000140F19830
-    char _unk0x10[0x1];
-    unsigned char n11;                               // +0x11  0x0000000140F1AD40
-    char _unk0x12[0x2];
-    unsigned char n14;                               // +0x14  0x0000000140F1A030
-    char _unk0x15[0x3];
-    int n18;                                         // +0x18  0x0000000140F1AD40
-    unsigned char n1C;                               // +0x1C  0x0000000140F1A030
-    char _unk0x1D[0x3];
-    unsigned char n20;                               // +0x20  0x0000000140F1A030
-    char _unk0x21[0x2CF];
-    int n2F0;                                        // +0x2F0  0x0000000140F1A030
 };
 
 struct Object_140F1B570
@@ -31096,7 +30996,7 @@ struct QueryInfo
 struct Quest
 {
     char _unk0x00[0x8];
-    Object_140D9F7B0_1* p08;                         // +0x08  0x0000000140D9F7B0
+    D2GameStrc* p08;                                 // +0x08  0x0000000140D9F7B0
     char _unk0x10[0x1];
     unsigned char active;                            // +0x11  0x0000000140E16720
     char _unk0x12[0x1];
@@ -31206,16 +31106,26 @@ struct REStackFrame
 
 struct ROOM
 {
-    char _unk0x00[0x18];
-    void* p18;                                       // +0x18  0x000000014090D6E0
+    ROOM** p00;                                      // +0x00  0x000000014090C2A0
+    char _unk0x08[0x10];
+    Object_14036A0A0_1* p18;                         // +0x18  0x000000014036A0A0
     char _unk0x20[0x8];
     Object_14090CBB0* p28;                           // +0x28  0x000000014090CBB0
-    char _unk0x30[0x18];
+    char _unk0x30[0x10];
+    int n40;                                         // +0x40  0x000000014090C2A0
+    char _unk0x44[0x4];
     Object_14090CBB0_1* p48;                         // +0x48  0x000000014090CBB0
-    char _unk0x50[0x30];
+    char _unk0x50[0x4];
+    int n54;                                         // +0x54  0x000000014090C2A0
+    char _unk0x58[0x10];
+    unsigned char n68;                               // +0x68  0x000000014090CEC0
+    char _unk0x69[0x17];
     unsigned char n80;                               // +0x80  0x000000014090DEA0
-    char _unk0x81[0x37];
-    ROOM* pB8;                                       // +0xB8  0x000000014090BC00
+    char _unk0x81[0x1F];
+    unsigned char nA0;                               // +0xA0  0x000000014090DF90
+    char _unk0xA1[0xF];
+    UNIT* pB0;                                       // +0xB0  0x000000014090E3E0
+    ROOM* pB8;                                       // +0xB8  0x000000014090AF00
 };
 
 struct ROOM_EX
@@ -32658,88 +32568,82 @@ struct UINT128
 
 struct UNIT
 {
-    int eType;                                       // +0x00  0x00000001409F40C0
-    union
-    {
-        int dwClassId;                               // +0x04  0x000000014039D3B0
-        short n04;                                   // +0x04  0x000000014039EFD0
-    };
-    union
-    {
-        int dwUnitId;                                // +0x08  0x00000001409F3D30
-        int n08;                                     // +0x08  0x00000001403A18F0
-    };
-    int dwAnimMode;                                  // +0x0C  0x000000014039CF30
-    D2PlayerDataStrc* uTypeData;                     // +0x10  0x0000000140C9D020
+    int eType;                                       // +0x00  0x000000014039AD60
+    int nClass;                                      // +0x04  0x000000014039AD60
+    int dwId;                                        // +0x08  0x0000000140373290
+    int dwMode;                                      // +0x0C  0x0000000140371310
+    Object_1404A07E0_1* uTypeData;                   // +0x10  0x00000001404A07E0
     unsigned char nAct;                              // +0x18  0x00000001409F3F50
     char _unk0x19[0x7];
-    ACT* pDrlgAct;                                   // +0x20  0x00000001409F3FA0
+    void* pDrlgAct;                                  // +0x20  0x00000001407175D0
     unsigned char n28;                               // +0x28  0x0000000140C98D00
     char _unk0x29[0xB];
-    int dwGameVersion;                               // +0x34  0x00000001409F4D90
-    D2DynamicPathStrc* pDynamicPath;                 // +0x38  0x00000001409F41F0
-    void* hAnimSequence;                             // +0x40  0x000000014070F310
-    unsigned int n48;                                // +0x48  0x00000001409F9040
+    int dwGameVersion;                               // +0x34  0x000000014039AD60
+    D2DynamicPathStrc* pDynamicPath;                 // +0x38  0x00000001404A1040
+    void* hAnimSequence;                             // +0x40  0x00000001405CF0B0
+    int dwSeqMode;                                   // +0x48  0x00000001405CF0B0
     int nSeqCurrentFramePrecise;                     // +0x4C  0x00000001409F5510
     int n50;                                         // +0x50  0x00000001403A10D0
-    unsigned int dwSeqSpeed;                         // +0x54  0x00000001409F5560
+    int dwSeqSpeed;                                  // +0x54  0x00000001405CF0B0
     int n58;                                         // +0x58  0x00000001403A10D0
-    char _unk0x5C[0x4];
-    int n60;                                         // +0x60  0x00000001403A10D0
-    char _unk0x64[0x4];
-    short wAnimSpeed;                                // +0x68  0x00000001409F5680
-    unsigned char nActionFrame;                      // +0x6A  0x00000001409F5C70
+    int dwSeqFrame;                                  // +0x5C  0x00000001404A1460
+    int dwFrameCountPrecise;                         // +0x60  0x000000014071D5E0
+    int dwSeqFrameCount;                             // +0x64  0x00000001404A1460
+    unsigned short wAnimSpeed;                       // +0x68  0x00000001404A1460
+    unsigned char nActionFrame;                      // +0x6A  0x0000000140371310
     char _unk0x6B[0x5];
     UNIT* pUpdateUnit;                               // +0x70  0x00000001409F6000
-    void* pRoomTileData;                             // +0x78  0x00000001409F40C0
+    void* pRoomTileData;                             // +0x78  0x000000014065B130
     char _unk0x80[0x8];
     D2StatListExStrc* pStatListEx;                   // +0x88  0x00000001409F4E40
     unsigned char n90;                               // +0x90  0x00000001404A1040
     char _unk0x91[0x17];
-    void* pUnitSfxData;                              // +0xA8  0x00000001409F53D0
+    void* pUnitSfxData;                              // +0xA8  0x000000014039F370
     char _unk0xB0[0x2];
     union
     {
         short nB2;                                   // +0xB2  0x0000000140DEDC30
         unsigned short nUpdateType;                  // +0xB2  0x0000000140C9A500
     };
-    char _unk0xB4[0x4];
+    int dwSfxLightIndex;                             // +0xB4  0x00000001409E88D0
     UNIT* pB8;                                       // +0xB8  0x0000000140DEDC30
-    // overlapping member at 0xB9: unsigned char nB9; (from 0x000000014049B6E0)
+    // overlapping member at 0xB9: unsigned char nB9; (from 0x00000001403A1070)
     void* pQuestEventList;                           // +0xC0  0x00000001409F4A00
-    unsigned char nC8;                               // +0xC8  0x0000000140D83910
+    bool nC8;                                        // +0xC8  0x0000000140C9D0F0
     char _unk0xC9[0x7];
     void* pD0;                                       // +0xD0  0x00000001409FF2C0
-    // overlapping member at 0xD4: short nD4; (from 0x00000001404A1AD0)
-    // overlapping member at 0xD6: short nD6; (from 0x00000001404A1AD0)
-    D2GameStrc* pGame;                               // +0xD8  0x0000000140C9CF50
-    char _unk0xE0[0x8];
+    // overlapping member at 0xD4: short nD4; (from 0x00000001403A1070)
+    // overlapping member at 0xD6: short nD6; (from 0x00000001403A1070)
+    void* pGame;                                     // +0xD8  0x000000014039AD60
+    Object_14063C3E0_1* pE0;                         // +0xE0  0x000000014063C3E0
     int nE8;                                         // +0xE8  0x000000014039F820
     int nEC;                                         // +0xEC  0x000000014039F820
     char _unk0xF0[0x8];
     void* pHoverText;                                // +0xF8  0x00000001403A0440
-    D2SkillListStrc* pSkills;                        // +0x100  0x00000001409F5D10
+    D2SkillListStrc* pMsgFirst;                      // +0x100  0x0000000140371310
     Object_140C1E780* p108;                          // +0x108  0x0000000140C1E780
     int dwNodeIndex;                                 // +0x110  0x00000001409F5EE0
     char _unk0x114[0x4];
     unsigned int dwTickCount;                        // +0x118  0x00000001409F5430
     char _unk0x11C[0x8];
-    unsigned int dwFlags;                            // +0x124  0x00000001409F3900
-    char _unk0x128[0x4];
-    int n12C;                                        // +0x12C  0x00000001409F65F0
-    int nTargetListNo;                               // +0x130  0x00000001409F5FB0
+    int dwFlags;                                     // +0x124  0x000000014039ECF0
+    int dwFlagEx;                                    // +0x128  0x0000000140659470
+    int dwCastId;                                    // +0x12C  0x00000001409F65C0
+    int nTargetListNo;                               // +0x130  0x00000001409F5F90
     char _unk0x134[0x4];
-    unsigned long long nTimestamp;                   // +0x138  0x00000001406596D0
-    char _unk0x140[0x10];
+    void* pTimer;                                    // +0x138  0x000000014039AD60
+    char _unk0x140[0x8];
+    void* pEventList;                                // +0x148  0x0000000140C9B7A0
     UNIT* pChangeNextUnit;                           // +0x150  0x00000001409F41A0
-    UNIT* p158;                                      // +0x158  0x00000001403A2490
-    UNIT* ptRoomNext;                                // +0x160  0x0000000140A81840
-    char _unk0x168[0x10];
-    int cachedType;                                  // +0x178  0x0000000140656E70
-    int cachedKind;                                  // +0x17C  0x0000000140656E70
-    int width;                                       // +0x180  0x0000000140656E70
-    int height;                                      // +0x184  0x0000000140656E70
-    int field188;                                    // +0x188  0x00000001409F51F0
+    void* pListNext;                                 // +0x158  0x0000000140373290
+    void* ptRoomNext;                                // +0x160  0x00000001409F4150
+    void* p168;                                      // +0x168  0x0000000140DEE4A0
+    char _unk0x170[0x8];
+    int cachedType;                                  // +0x178  0x000000014039AD60
+    int cachedKind;                                  // +0x17C  0x000000014039AD60
+    int sizeX;                                       // +0x180  0x000000014039AD60
+    int sizeY;                                       // +0x184  0x000000014039AD60
+    int field188;                                    // +0x188  0x000000014039AD60
     unsigned char n18C;                              // +0x18C  0x00000001403A10D0
     char _unk0x18D[0x3];
     int n190;                                        // +0x190  0x00000001403A10D0
@@ -32755,7 +32659,7 @@ struct UNIT
     union
     {
         bool b1B4;                                   // +0x1B4  0x0000000140E5C870
-        unsigned char n1B4;                          // +0x1B4  0x0000000140C91210
+        unsigned char n1B4;                          // +0x1B4  0x0000000140C17800
     };
     char _unk0x1B5[0x1];
     unsigned short n1B6;                             // +0x1B6  0x000000014036A0A0

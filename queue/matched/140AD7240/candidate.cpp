@@ -1,18 +1,18 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct UNIT;
-struct Object_140AD7240;
+struct D2DynamicPathStrc;
 struct Object_140AD7240_1;
 struct Object_140AD7240_2;
 struct Object_140AD7240_3;
 struct Object_140AD7240_4;
 #pragma pack(push, 1)
-struct Object_140AD7240
+struct D2DynamicPathStrc
 {
     char _unk0x00[0x10];
     int n10;                            // 0x10
     int n14;                            // 0x14
-    int n18;                            // 0x18
+    int t18;                            // 0x18
     char _unk0x1C[0x14];
     int n30;                            // 0x30
     int n34;                            // 0x34
@@ -64,9 +64,9 @@ void sub_00000001409ED8B0(UNIT*);   // 0x00000001409ED8B0
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x0000000140AD7240
-void sub_0000000140AD7240(void* pArg1, Object_140AD7240* pArg2, Object_140AD7240_1* pArg3)
+void sub_0000000140AD7240(void* pArg1, D2DynamicPathStrc* pArg2, Object_140AD7240_1* pArg3)
 {
-    *(Object_140AD7240_2*)&pArg2->n18 = *(Object_140AD7240_2*)&pArg3->n148;
+    *(Object_140AD7240_2*)&pArg2->t18 = *(Object_140AD7240_2*)&pArg3->n148;
     pArg2->n68 = pArg3->n14C;
     *(Object_140AD7240_2*)&pArg2->n10 = *(Object_140AD7240_2*)&pArg3->n14E;
     *(Object_140AD7240_2*)&pArg2->n14 = *(Object_140AD7240_2*)&pArg3->n152;

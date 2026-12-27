@@ -1,8 +1,6 @@
 // A meteor lands: its damage around the place, and the fires.
-struct Object_1401B5340;
-struct Object_1409F65C0;
-struct Record_1400C5F30;
 struct UNIT;
+struct Record_1400C5F30;
 // iblis: std:c++17
 struct D2GameStrc
 {
@@ -103,13 +101,16 @@ int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void MISSMODE_FillDamageParams(D2GameStrc* ptGame, UNIT* hOwner, UNIT* hMissile, UNIT* hTarget, D2DamageStrc* ptDamage);   // 0x0000000140C32240
 // iblis: differs these are the types its own code uses
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
-void sub_00000001409F65C0(Object_1409F65C0*, int);   // 0x00000001409F65C0
+void sub_00000001409F65C0(UNIT*, int);   // 0x00000001409F65C0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BF3B60(D2GameStrc* ptGame, UNIT* hUnit, int nX, int nY, int nRange, D2DamageStrc* ptDamage, unsigned int dwFilter, D2OptionalAreaStrc tArea);   // 0x0000000140BF3B60
 int MISSILE_GetSkillMissileRange(unsigned char, int, int);   // 0x000000014063A2C0
 void sub_0000000140C3BF40(D2GameStrc*, UNIT*, int, int, int);   // 0x0000000140C3BF40
@@ -134,7 +135,7 @@ int MISSMODE_SrvHit14_MeteorCenter_CatapultMeteor_RoyalStrikeMeteor(D2GameStrc* 
     int nRange = ptMissilesTxt->dwHitPar[0];
     if (nRange <= 0)
     {
-        nRange = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hOwner, ptSkill->dwAuraRangeCalc, nSkillId, nLevel);
+        nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hOwner, ptSkill->dwAuraRangeCalc, nSkillId, nLevel);
         nRange = nRange < 1 ? 1 : nRange;
     }
     D2DamageStrc tDamage = {};
@@ -143,10 +144,10 @@ int MISSMODE_SrvHit14_MeteorCenter_CatapultMeteor_RoyalStrikeMeteor(D2GameStrc* 
     tDamage.tHead.wResultFlags |= ptMissilesTxt->wResultFlags;
     int nResult = 1;
     int nOldCastId = GetUnitCastId(hOwner);
-    sub_00000001409F65C0((Object_1409F65C0*)hOwner, GetUnitCastId(hMissile));
+    sub_00000001409F65C0((UNIT*)hOwner, GetUnitCastId(hMissile));
     if (!sub_0000000140BF3B60(ptGame, hOwner, nX, nY, nRange, &tDamage, 0, g_0000000145D1DE1F))
         nResult |= 2;
-    sub_00000001409F65C0((Object_1409F65C0*)hOwner, nOldCastId);
+    sub_00000001409F65C0((UNIT*)hOwner, nOldCastId);
     if (ptMissilesTxt->awHitSubMissile[0] >= 0)
     {
         int nFireRange = MISSILE_GetSkillMissileRange(ptGame->gameVersion, nSkillId, nLevel);

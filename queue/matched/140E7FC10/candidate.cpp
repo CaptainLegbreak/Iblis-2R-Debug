@@ -6,11 +6,10 @@ enum
     UNIT_PLAYER = 0,
     UNIT_MONSTER = 1,
 };
-struct Object_1409F5F90;
+struct UNIT;
 struct Object_140E7FC10;
 struct Object_140E7FC10_1;
 struct Object_140E7FC10_2;
-struct UNIT;
 struct Object_140E7FC10_2
 {
     char _unk0x00[0x10];
@@ -30,7 +29,8 @@ struct Object_140E7FC10
 };
 
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-void sub_00000001409F5F90(Object_1409F5F90*, int);   // 0x00000001409F5F90
+void sub_00000001409F5F90(UNIT*, int);   // 0x00000001409F5F90
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetTargetListNo(UNIT*);   // 0x00000001409F5FB0
 void sub_0000000140E806E0(void*, void*);   // 0x0000000140E806E0
 void* sub_0000000141A00380();   // 0x0000000141A00380
@@ -100,5 +100,5 @@ void sub_0000000140E7FC10(Object_140E7FC10* ptGame, UNIT* hUnit)
         void* pLocal3 = sub_0000000141A00380();
         sub_0000000140E806E0(pLocal3, ptTarget);
     }
-    sub_00000001409F5F90((Object_1409F5F90*)hUnit, 11);
+    sub_00000001409F5F90((UNIT*)hUnit, 11);
 }

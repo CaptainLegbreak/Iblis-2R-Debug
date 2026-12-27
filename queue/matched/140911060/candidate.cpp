@@ -8,7 +8,6 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2StatListExStrc;
-struct Object_140919850;
 struct UNIT;
 struct D2StatListExStrc
 {
@@ -16,10 +15,12 @@ struct D2StatListExStrc
     int n1C;                                // 0x1C
 };
 
-void sub_0000000140919850(unsigned char, Object_140919850*);   // 0x0000000140919850
+void sub_0000000140919850(unsigned char, D2StatListExStrc*);   // 0x0000000140919850
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2StatListExStrc* UNITS_GetStatListEx(UNIT*);   // 0x00000001409F4E40
 void sub_00000001409F4E90(void*, void*);   // 0x00000001409F4E90
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140911060
 void sub_0000000140911060(UNIT* hUnit)
@@ -31,6 +32,6 @@ void sub_0000000140911060(UNIT* hUnit)
         return;
 #line 1345 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
     D2_ASSERT_TEXT(pLocal1->n1C & 0x80000000, "((((TStats*)ptUnitStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
-    sub_0000000140919850(UnitGetGameVersion((UNIT const*)hUnit), (Object_140919850*)pLocal1);
+    sub_0000000140919850(UnitGetGameVersion((UNIT const*)hUnit), (D2StatListExStrc*)pLocal1);
     sub_00000001409F4E90(hUnit, nullptr);
 }

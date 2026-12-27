@@ -2,11 +2,10 @@
 
 struct D2SkillStrc;
 struct UNIT;
-struct Object_140C18000;
-struct Object_140C18000
+struct UNIT
 {
     char _unk0x00[0xC];
-    int n0C;                            // 0x0C
+    int dwMode;                         // 0x0C
 };
 
 int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
@@ -14,7 +13,7 @@ D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 int sub_0000000140C190E0(UNIT*, int);   // 0x0000000140C190E0
 
 // 0x0000000140C18000
-bool sub_0000000140C18000(Object_140C18000* pArg1)
+bool sub_0000000140C18000(UNIT* pArg1)
 {
     void* pLocal1 = UNITS_GetUsedSkill((UNIT*)pArg1);
     if (pLocal1)
@@ -25,7 +24,7 @@ bool sub_0000000140C18000(Object_140C18000* pArg1)
             return true;
         }
     }
-    if (sub_0000000140C190E0((UNIT*)pArg1, pArg1->n0C))
+    if (sub_0000000140C190E0((UNIT*)pArg1, pArg1->dwMode))
     {
         return true;
     }

@@ -1,7 +1,6 @@
 // Grim Ward's scare: a monster near the ward runs away.
-struct Object_1401B5340;
-struct Object_140C9ED20;
 struct UNIT;
+struct Object_140C9ED20;
 // iblis: std:c++17
 struct D2GameStrc
 {
@@ -20,10 +19,12 @@ int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 int sub_0000000140AF1AE0(void*);   // 0x0000000140AF1AE0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int PATH_ComputeSquaredDistance(int, int, int, int);   // 0x00000001409EA270
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
@@ -48,7 +49,7 @@ int MISSMODE_SrvHit28_GrimWardScare(D2GameStrc* ptGame, UNIT* hMissile, UNIT* hT
     UNIT* hWard = (UNIT*)SUNIT_GetServerUnit((Object_140C9ED20*)ptGame, 3, sub_0000000140AF1AE0(hMissile));
     if (!hWard)
         return 1;
-    int nRange = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hOwner, ptSkill->dwCalc[1], nSkillId, nLevel);
+    int nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hOwner, ptSkill->dwCalc[1], nSkillId, nLevel);
     if (PATH_ComputeSquaredDistance(UnitGetGameX(hWard), UnitGetGameY(hWard), UnitGetGameX(hTarget), UnitGetGameY(hTarget)) >= nRange * nRange)
         return 1;
     int nLength = sub_0000000140860CA0(ptGame->gameVersion, nSkillId);

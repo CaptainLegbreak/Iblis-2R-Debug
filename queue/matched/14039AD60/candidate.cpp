@@ -4,16 +4,13 @@ struct D2ClientEntryStrc;
 struct D2DynamicPathStrc;
 struct D2SeedStrc;
 struct D2UnitStrc;
-struct Element_140ABCA00;
-struct Object_1403A9280;
+struct D2SuperUniquesTxt;
 struct Object_140610C50_2;
-struct Object_14065B130;
-struct Object_14090DF90;
-struct Object_140A3EBC0;
 struct UNIT;
+struct ROOM;
+struct Object_140A3EBC0;
 struct Object_14039AD60;
-struct Object_14039AD60_1;
-struct Object_14039AD60_2;
+struct D2MonStatsTxt;
 struct Object_14039AD60_3;
 struct Object_14039AD60_4;
 struct Object_14039AD60_5;
@@ -37,25 +34,25 @@ struct Object_14039AD60
     char _unk0x2C[0x4];
     int n30;                            // 0x30
 };
-struct Object_14039AD60_1
+struct UNIT
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
+    int eType;                          // 0x00
+    int nClass;                         // 0x04
+    int dwId;                           // 0x08
     char _unk0x0C[0x28];
-    int n34;                            // 0x34
+    int dwGameVersion;                  // 0x34
     char _unk0x38[0xA0];
-    void* pD8;                          // 0xD8
+    void* pGame;                        // 0xD8
     char _unk0xE0[0x58];
-    void* p138;                         // 0x138
+    void* pTimer;                       // 0x138
     char _unk0x140[0x38];
-    int n178;                           // 0x178
-    int n17C;                           // 0x17C
-    int n180;                           // 0x180
-    int n184;                           // 0x184
-    int n188;                           // 0x188
+    int cachedType;                     // 0x178
+    int cachedKind;                     // 0x17C
+    int sizeX;                          // 0x180
+    int sizeY;                          // 0x184
+    int field188;                       // 0x188
 };
-struct Object_14039AD60_2
+struct D2MonStatsTxt
 {
     char _unk0x00[0x36];
     unsigned short n36;                 // 0x36
@@ -114,6 +111,7 @@ void sub_000000014039D300(void*, int);   // 0x000000014039D300
 int sub_00000001403A0330(UNIT*, int);   // 0x00000001403A0330
 void* sub_00000001403A18F0(UNIT*);   // 0x00000001403A18F0
 void CUNIT_ApplyClassEffects(void*, unsigned short);   // 0x00000001403A1EA0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001403A6350(void*, int);   // 0x00000001403A6350
 void* sub_00000001403A6390(void*, void*, unsigned long long);   // 0x00000001403A6390
 unsigned short sub_00000001403A6640(long long);   // 0x00000001403A6640
@@ -124,7 +122,8 @@ void sub_00000001403A8B00(void*, void*);   // 0x00000001403A8B00
 int sub_00000001403A8D60(unsigned char, int, int);   // 0x00000001403A8D60
 void* sub_00000001403A8F70(UNIT*);   // 0x00000001403A8F70
 void* sub_00000001403A91C0(void*);   // 0x00000001403A91C0
-unsigned int SEED_RollRandomNumber(Object_1403A9280*);   // 0x00000001403A9280
+unsigned int SEED_RollRandomNumber(D2SeedStrc*);   // 0x00000001403A9280
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140498FF0(UNIT*, unsigned short);   // 0x0000000140498FF0
 bool sub_0000000140499090();   // 0x0000000140499090
 int sub_00000001404990E0();   // 0x00000001404990E0
@@ -135,12 +134,15 @@ int sub_00000001405114F0_GetPetType(int);   // 0x00000001405114F0
 int sub_0000000140511570(UNIT*);   // 0x0000000140511570
 void sub_000000014053A070(D2UnitStrc*);   // 0x000000014053A070
 void sub_000000014060FBD0(void*, void*, int);   // 0x000000014060FBD0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140610B50(void*);   // 0x0000000140610B50
 void sub_0000000140610C50(UNIT*, void*, int, int, unsigned short, int, Object_140610C50_2*);   // 0x0000000140610C50
 void sub_0000000140614180(void*, int);   // 0x0000000140614180
 void sub_0000000140614200(void*, unsigned short);   // 0x0000000140614200
-void sub_000000014065B130(Object_14065B130*);   // 0x000000014065B130
-void* sub_000000014090DF90(Object_14090DF90*);   // 0x000000014090DF90
+void sub_000000014065B130(UNIT*);   // 0x000000014065B130
+// iblis: differs the types here are placeholders, and the code is the same
+void* sub_000000014090DF90(ROOM*);   // 0x000000014090DF90
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E9DD0(D2DynamicPathStrc*, bool);   // 0x00000001409E9DD0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void sub_00000001409F4310(void*, int);   // 0x00000001409F4310
@@ -159,7 +161,8 @@ void* sub_0000000140A80730(void*);   // 0x0000000140A80730
 int MonsterGetBossHcIdx(UNIT*);   // 0x0000000140A80850
 void MonsterSetBossHcIdx(UNIT*, short);   // 0x0000000140A80890
 void sub_0000000140A80910(void*, unsigned short);   // 0x0000000140A80910
-Element_140ABCA00* DATATBLS_GetSuperUniquesTxtRecord(unsigned char, int);   // 0x0000000140A8ECC0
+D2SuperUniquesTxt* DATATBLS_GetSuperUniquesTxtRecord(unsigned char, int);   // 0x0000000140A8ECC0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140ADD870(UNIT*, unsigned short);   // 0x0000000140ADD870
 
 // 0x000000014039AD60
@@ -172,7 +175,7 @@ void* sub_000000014039AD60(Object_14039AD60* pArg1, void* pArg2, unsigned long l
         if (pLocal2)
         {
             sub_000000014053A070((D2UnitStrc*)pLocal2);
-            sub_000000014065B130((Object_14065B130*)pLocal2);
+            sub_000000014065B130((UNIT*)pLocal2);
             sub_00000001403A0330((UNIT*)pLocal2, pArg1->n30);
             return pLocal2;
         }
@@ -183,13 +186,13 @@ void* sub_000000014039AD60(Object_14039AD60* pArg1, void* pArg2, unsigned long l
     {
         return 0;
     }
-    Object_14039AD60_2* pLocal5 = (Object_14039AD60_2*)sub_00000001403A85A0(nLocal1, nLocal3);
+    D2MonStatsTxt* pLocal5 = (D2MonStatsTxt*)sub_00000001403A85A0(nLocal1, nLocal3);
     if (!pLocal5)
     {
         return 0;
     }
-    Object_14039AD60_1* pLocal6 = (Object_14039AD60_1*)CreateUnit(nLocal1, 1);
-    pLocal6->pD8 = sub_00000001403A6350(g_0000000149D2C6E0, 5);
+    UNIT* pLocal6 = (UNIT*)CreateUnit(nLocal1, 1);
+    pLocal6->pGame = sub_00000001403A6350(g_0000000149D2C6E0, 5);
     void* pLocal7 = pLocal6;
     if (nArg6)
     {
@@ -198,22 +201,22 @@ void* sub_000000014039AD60(Object_14039AD60* pArg1, void* pArg2, unsigned long l
     }
     int nLocal8 = pArg1->n10;
     int nLocal9 = pArg1->n18;
-    pLocal6->n00 = 1;
-    pLocal6->n04 = pArg1->n08;
-    pLocal6->n08 = pArg1->n00;
-    pLocal6->p138 = 0;
-    pLocal6->n188 = 0;
-    pLocal6->n178 = pLocal6->n00;
-    pLocal6->n17C = pLocal6->n04;
-    pLocal6->n180 = sub_00000001409F70C0((UNIT*)pLocal6);
-    pLocal6->n184 = UnitCalculateSizeY((UNIT*)pLocal6);
+    pLocal6->eType = 1;
+    pLocal6->nClass = pArg1->n08;
+    pLocal6->dwId = pArg1->n00;
+    pLocal6->pTimer = 0;
+    pLocal6->field188 = 0;
+    pLocal6->cachedType = pLocal6->eType;
+    pLocal6->cachedKind = pLocal6->nClass;
+    pLocal6->sizeX = sub_00000001409F70C0((UNIT*)pLocal6);
+    pLocal6->sizeY = UnitCalculateSizeY((UNIT*)pLocal6);
     void* pLocal10 = sub_000000014039A910(nLocal8, nLocal9);
     sub_0000000140A3EBC0((Object_140A3EBC0*)UNITS_GetSeed((UNIT*)pLocal6));
     if (pLocal10)
     {
-        pLocal6->n34 = SEED_RollRandomNumber((Object_1403A9280*)sub_000000014090DF90((Object_14090DF90*)pLocal10));
+        pLocal6->dwGameVersion = SEED_RollRandomNumber((D2SeedStrc*)sub_000000014090DF90((ROOM*)pLocal10));
     }
-    int nLocal11 = pLocal6->n34;
+    int nLocal11 = pLocal6->dwGameVersion;
     void* pLocal12 = UNITS_GetSeed((UNIT*)pLocal6);
     sub_0000000140A3EC10((D2SeedStrc*)pLocal12, nLocal11);
     sub_0000000140614200(pLocal7, 0);
@@ -249,7 +252,7 @@ void* sub_000000014039AD60(Object_14039AD60* pArg1, void* pArg2, unsigned long l
     unsigned char nLocal17 = pLocal4->n0E;
     void* pLocal18 = sub_00000001409F41F0((UNIT*)pLocal7);
     sub_00000001409E9DD0((D2DynamicPathStrc*)pLocal18, *(bool*)&nLocal17);
-    sub_000000014065B130((Object_14065B130*)pLocal6);
+    sub_000000014065B130((UNIT*)pLocal6);
     CUNIT_ApplyClassEffects(pLocal7, *(unsigned short*)((char*)&nLocal3 + 0));
     int nLocal19 = 2;
     if (pLocal5->n88 < 8)
@@ -294,10 +297,10 @@ void* sub_000000014039AD60(Object_14039AD60* pArg1, void* pArg2, unsigned long l
     }
     sub_000000014039D250(pLocal7, nLocal19);
     sub_000000014039D300(pLocal7, nLocal19);
-    pLocal6 = (Object_14039AD60_1*)sub_00000001403A18F0((UNIT*)pLocal6);
-    if (sub_00000001405114F0_GetPetType(pLocal6->n08) == 7)
+    pLocal6 = (UNIT*)sub_00000001403A18F0((UNIT*)pLocal6);
+    if (sub_00000001405114F0_GetPetType(pLocal6->dwId) == 7)
     {
-        Object_14039AD60_10* pLocal22 = (Object_14039AD60_10*)sub_0000000140510ED0_GetPetEntry(pLocal6->n08);
+        Object_14039AD60_10* pLocal22 = (Object_14039AD60_10*)sub_0000000140510ED0_GetPetEntry(pLocal6->dwId);
         if (pLocal22)
         {
             Object_14039AD60_9 tLocal23;

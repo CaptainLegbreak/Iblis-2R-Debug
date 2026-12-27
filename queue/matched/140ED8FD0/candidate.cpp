@@ -5,15 +5,15 @@ struct D2SeedStrc;
 struct Object_140C9ED20;
 struct Object_140ED8FD0;
 struct Object_140ED8FD0_1;
-struct Object_140ED8FD0_2;
+struct D2AiCmdStrc;
 struct UNIT;
-struct Object_140ED8FD0_2
+struct D2AiCmdStrc
 {
     char _unk0x00[0x10];
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
-    int n1C;                                // 0x1C
+    int eCmd;                           // 0x10
+    int nX;                             // 0x14
+    int nY;                             // 0x18
+    int nTargetX;                       // 0x1C
 };
 struct Object_140ED8FD0_1
 {
@@ -44,6 +44,7 @@ struct Object_140C9ED20
 };
 
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409A26A0(UNIT*, UNIT*);   // 0x00000001409A26A0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
@@ -65,12 +66,12 @@ void sub_0000000140ED8FD0(Object_140C9ED20* pArg1, UNIT* pArg2, Object_140ED8FD0
     Object_140ED8FD0_1* pLocal5 = pArg3->p28;
     unsigned char nLocal6 = pArg3->n38;
     int nLocal7 = 0;
-    Object_140ED8FD0_2* pLocal8 = (Object_140ED8FD0_2*)sub_0000000140CC5540(pArg2);
+    D2AiCmdStrc* pLocal8 = (D2AiCmdStrc*)sub_0000000140CC5540(pArg2);
     if (pLocal8)
     {
-        if (pLocal8->n10 == 1 && pLocal8->n1C > pArg1->n170)
+        if (pLocal8->eCmd == 1 && pLocal8->nTargetX > pArg1->n170)
         {
-            UNIT* pLocal9 = (UNIT*)SUNIT_GetServerUnit(pArg1, pLocal8->n14, pLocal8->n18);
+            UNIT* pLocal9 = (UNIT*)SUNIT_GetServerUnit(pArg1, pLocal8->nX, pLocal8->nY);
             if (!pLocal9 || UnitIsDead(pLocal9))
                 sub_0000000140CC5640(pArg1, pArg2);
             else

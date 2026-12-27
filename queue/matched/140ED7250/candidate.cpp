@@ -6,7 +6,6 @@ struct UNIT;
 struct Object_140ED7250;
 struct Object_140ED7250_1;
 struct Object_140ED7250_2;
-struct Object_140ED7250_3;
 struct Object_140ED7250_4;
 struct Object_140ED7250
 {
@@ -38,10 +37,10 @@ struct Object_140ED7250_2
     int n48;                            // 0x48
     int n4C;                            // 0x4C
 };
-struct Object_140ED7250_3
+struct D2GameStrc
 {
     char _unk0x00[0x170];
-    int n170;                           // 0x170
+    int nFrame;                         // 0x170
 };
 struct Object_140ED7250_4
 {
@@ -66,7 +65,7 @@ int sub_0000000140EB2420(void*, void*, int, void*, int, int);   // 0x0000000140E
 extern Object_140ED7250_4 g_0000000145D78FF0[];   // 0x0000000145D78FF0
 
 // 0x0000000140ED7250
-void sub_0000000140ED7250(Object_140ED7250_3* pArg1, void* pArg2, Object_140ED7250* pArg3)
+void sub_0000000140ED7250(D2GameStrc* pArg1, void* pArg2, Object_140ED7250* pArg3)
 {
     int nLocal1 = pArg3->n20;
     void* pLocal2 = pArg3->p10;
@@ -77,10 +76,10 @@ void sub_0000000140ED7250(Object_140ED7250_3* pArg1, void* pArg2, Object_140ED72
     {
         sub_0000000140CC7D20((D2GameStrc*)pArg1, (UNIT*)pArg2, pLocal3->a1D4[0], (short)pLocal3->a1C4[0], 0, 0, 0, 0);
         pLocal4->n4C = 0;
-        pLocal4->n44 = pArg1->n170;
+        pLocal4->n44 = pArg1->nFrame;
         return;
     }
-    if (pArg1->n170 < pLocal4->n44)
+    if (pArg1->nFrame < pLocal4->n44)
     {
         sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, 10);
         return;
@@ -118,12 +117,12 @@ void sub_0000000140ED7250(Object_140ED7250_3* pArg1, void* pArg2, Object_140ED72
             ++pLocal4->n48;
             if (pLocal4->n48 > (short)pLocal3->a96[nLocal5])
             {
-                pLocal4->n44 = (short)pLocal3->a9C[nLocal5] + pArg1->n170;
+                pLocal4->n44 = (short)pLocal3->a9C[nLocal5] + pArg1->nFrame;
                 pLocal4->n48 = 0;
             }
             else
             {
-                pLocal4->n44 = (short)pLocal3->a90[nLocal5] + pArg1->n170;
+                pLocal4->n44 = (short)pLocal3->a90[nLocal5] + pArg1->nFrame;
             }
             return;
         }

@@ -8,7 +8,6 @@ struct Object_140508DE0;
 struct Object_140508DE0_1;
 struct UNIT;
 struct Object_1409F6A00;
-struct Object_1409F6A00_1;
 struct Object_1409F6A00
 {
     void* p00;                          // 0x00
@@ -16,7 +15,7 @@ struct Object_1409F6A00
     float f0C;                          // 0x0C
 };
 #pragma pack(push, 1)
-struct Object_1409F6A00_1
+struct D2DynamicPathStrc
 {
     char _unk0x00[0x96];
     void* p96;                          // 0x96
@@ -43,7 +42,7 @@ int sub_00000001409F6A00(void* pArg1, void* pArg2)
             void* pLocal3;
             sub_0000000140391BE0((UNIT*)pArg2, (Object_140391BE0*)(&pLocal3));
             void* pLocal4 = sub_0000000140388C40((Object_140388C40_1*)(&pLocal3), (Object_140388C40_2*)(&pLocal2));
-            Object_1409F6A00_1* pLocal5 = (Object_1409F6A00_1*)sub_00000001409F41F0((UNIT*)pArg2);
+            D2DynamicPathStrc* pLocal5 = (D2DynamicPathStrc*)sub_00000001409F41F0((UNIT*)pArg2);
             Object_1409F6A00 tLocal6;
             tLocal6.p00 = pLocal5->p96;
             tLocal6.f08 = (float)(*(int*)((char*)&tLocal6 + 0));

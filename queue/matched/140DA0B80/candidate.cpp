@@ -1,6 +1,6 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_140BC9360_1;
+struct D2GameStrc;
 struct Object_140DA0860;
 struct UNIT;
 struct sub_0000000140DA0910_Object;
@@ -23,7 +23,8 @@ struct Object_140DA0B80_1
 
 int sub_00000001409A5180(void**, int, int);   // 0x00000001409A5180
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-void* sub_0000000140BC9360(Object_140BC9360_1*, void*);   // 0x0000000140BC9360
+void* sub_0000000140BC9360(D2GameStrc*, void*);   // 0x0000000140BC9360
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140DA0860(Object_140DA0860*, int);   // 0x0000000140DA0860
 int sub_0000000140DA0910(sub_0000000140DA0910_Object*);   // 0x0000000140DA0910
 // iblis: differs the result is used here as int
@@ -31,7 +32,7 @@ int sub_0000000140DA0910(sub_0000000140DA0910_Object*);   // 0x0000000140DA0910
 // 0x0000000140DA0B80
 void QUESTS_RemovePlayerGUID(Object_140DA0B80* pArg1, Object_140DA0B80_1* pArg2)
 {
-    void* pLocal1 = sub_0000000140BC9360((Object_140BC9360_1*)pArg1->p08, pArg2->p18);
+    void* pLocal1 = sub_0000000140BC9360((D2GameStrc*)pArg1->p08, pArg2->p18);
     if (sub_00000001409A5180((void**)pLocal1, pArg1->n2F0, 1) == 1)
     {
         if (!sub_00000001409A5180((void**)pLocal1, pArg1->n2F0, 0))

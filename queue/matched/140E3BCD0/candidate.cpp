@@ -2,7 +2,7 @@
 #include <cstring>
 
 struct D2SeedStrc;
-struct Object_140E3B090;
+struct D2GameStrc;
 struct UNIT;
 // iblis: std:c++17
 enum class GameType : unsigned char
@@ -132,12 +132,15 @@ int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 int sub_0000000140E3A5A0(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit);   // 0x0000000140E3A5A0
-void sub_0000000140E3B090(Object_140E3B090* pArg1, UNIT* hOwner, UNIT* hUnit, int nSkillId, int nSkillLevel, void* pArg6);   // 0x0000000140E3B090
+void sub_0000000140E3B090(D2GameStrc* pArg1, UNIT* hOwner, UNIT* hUnit, int nSkillId, int nSkillLevel, void* pArg6);   // 0x0000000140E3B090
+// iblis: differs the types here are placeholders, and the code is the same
 void SUNITDMG_ExecuteEvents(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, int nArg4, D2DamageStrc* ptDamage);   // 0x0000000140C1EED0
 void SUNITDMG_ExecuteMissileDamage(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, D2DamageStrc* ptDamage);   // 0x0000000140C1F9A0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 
 // 0x0000000140E3BCD0
 int SKILLS_AuraCallback_HolyFreeze(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit)
@@ -178,13 +181,13 @@ int SKILLS_AuraCallback_HolyFreeze(D2AuraCallbackStrc* pAuraCallback, UNIT* hUni
     if (ptFreeze->ptDamage)
     {
         D2DamageStrc tDamage = *ptFreeze->ptDamage;
-        sub_0000000140E3B090((Object_140E3B090*)ptGame, hOwner, hUnit, ptFreeze->nSkillId, ptFreeze->nSkillLevel, &tDamage);
+        sub_0000000140E3B090((D2GameStrc*)ptGame, hOwner, hUnit, ptFreeze->nSkillId, ptFreeze->nSkillLevel, &tDamage);
         SUNITDMG_ExecuteEvents(ptGame, hOwner, hUnit, 1, &tDamage);
         SUNITDMG_ExecuteMissileDamage(ptGame, hOwner, hUnit, &tDamage);
     }
     if (sub_0000000140491090(UNITS_GetSeed(hUnit), 100) < 20)
-        STATES_ToggleState(hUnit, 107, 1);
+        SKILLS_GetPassiveState(hUnit, 107, 1);
     else
-        STATES_ToggleState(hUnit, 107, 0);
+        SKILLS_GetPassiveState(hUnit, 107, 0);
     return 1;
 }

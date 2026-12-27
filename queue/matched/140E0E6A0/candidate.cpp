@@ -2,7 +2,6 @@
 
 struct D2GameStrc;
 struct D2QuestDataStrc;
-struct Object_140E0D7F0;
 struct Object_140E0E6A0;
 struct Object_140E0E6A0
 {
@@ -17,7 +16,9 @@ struct Object_140E0E6A0
 
 D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc*, int);   // 0x0000000140D9F660
 void sub_0000000140E08B50(void*, void*, unsigned short);   // 0x0000000140E08B50
-void sub_0000000140E0D7F0(Object_140E0D7F0*);   // 0x0000000140E0D7F0
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140E0D7F0(D2QuestDataStrc*);   // 0x0000000140E0D7F0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E0E6A0
 void sub_0000000140E0E6A0(void* pArg1, Object_140E0E6A0* pArg2)
@@ -40,7 +41,7 @@ void sub_0000000140E0E6A0(void* pArg1, Object_140E0E6A0* pArg2)
             sub_0000000140E08B50(pArg2->p18, pArg2->p00, nLocal1);
             D2QuestDataStrc* pLocal3 = QUESTS_GetQuestData(pArg2->p00, 31);
             if (pLocal3)
-                sub_0000000140E0D7F0((Object_140E0D7F0*)pLocal3);
+                sub_0000000140E0D7F0((D2QuestDataStrc*)pLocal3);
         }
         break;
     case 514:

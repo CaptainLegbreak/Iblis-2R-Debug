@@ -3,18 +3,6 @@
 enum class Byte : unsigned char {};
 struct D2ItemsTxt;
 struct Object_140D7E850_1;
-struct Object_140DFAFE0;
-struct Object_140DFAFE0_1;
-struct Object_140DFAFE0_1
-{
-    char _unk0x00[0x10D];
-    unsigned char n10D;                     // 0x10D
-};
-struct Object_140DFAFE0
-{
-    char _unk0x00[0x10D];
-    unsigned char n10D;                     // 0x10D
-};
 struct Object_140D7E850_1
 {
     char _unk0x00[0x106];
@@ -23,12 +11,15 @@ struct Object_140D7E850_1
 struct D2ItemsTxt
 {
     char _unk0x00[0x88];
-    int n88;                                // 0x88
-    int n8C;                                // 0x8C
+    int n88;                            // 0x88
+    int n8C;                            // 0x8C
+    char _unk0x90[0x7D];
+    unsigned char n10D;                 // 0x10D
 };
 
-D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char, int);   // 0x000000014095E020
+D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 void* DataTablesGetItemStatsByCode(unsigned char, int, void*);   // 0x000000014095E090
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140A20210(void*, int);   // 0x0000000140A20210
 void* sub_0000000140D7E850(Object_140D7E850_1*);   // 0x0000000140D7E850
 
@@ -37,7 +28,7 @@ int sub_0000000140DFAFE0(Object_140D7E850_1* pArg1, int nArg2, int nArg3, int nA
 {
     if (Byte(pArg1->n106) == Byte(1))
         return nArg2;
-    D2ItemsTxt* pLocal1 = DATATBLS_GetItemsTxtRecord(pArg1->n106, nArg2);
+    D2ItemsTxt* pLocal1 = DataTables_GetItemsTxt(pArg1->n106, nArg2);
     if (!pLocal1)
         return nArg2;
     void* pLocal2 = sub_0000000140D7E850(pArg1);
@@ -46,7 +37,7 @@ int sub_0000000140DFAFE0(Object_140D7E850_1* pArg1, int nArg2, int nArg3, int nA
     if (pLocal1->n88 == 0x20202020 || pLocal1->n88 == 0)
         return nArg2;
     int nLocal5;
-    Object_140DFAFE0* pLocal6 = (Object_140DFAFE0*)DataTablesGetItemStatsByCode(pArg1->n106, nLocal3, &nLocal5);
+    D2ItemsTxt* pLocal6 = (D2ItemsTxt*)DataTablesGetItemStatsByCode(pArg1->n106, nLocal3, &nLocal5);
     if (!pLocal6)
         return nArg2;
     int nLocal7 = pLocal6->n10D;
@@ -59,7 +50,7 @@ int sub_0000000140DFAFE0(Object_140D7E850_1* pArg1, int nArg2, int nArg3, int nA
     if (pLocal1->n8C == 0x20202020 || pLocal1->n8C == 0)
         return nArg2;
     int nLocal10;
-    Object_140DFAFE0_1* pLocal11 = (Object_140DFAFE0_1*)DataTablesGetItemStatsByCode(pArg1->n106, nLocal4, &nLocal10);
+    D2ItemsTxt* pLocal11 = (D2ItemsTxt*)DataTablesGetItemStatsByCode(pArg1->n106, nLocal4, &nLocal10);
     if (!pLocal11)
         return nArg2;
     int nLocal12 = pLocal11->n10D;

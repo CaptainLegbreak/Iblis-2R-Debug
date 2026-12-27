@@ -1,9 +1,8 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct D2ClientStrc;
-struct Object_140C83E10;
 struct UNIT;
-struct Object_140C83E10
+struct D2ClientStrc
 {
     char _unk0x00[0x2BC];
     int n2BC;                               // 0x2BC
@@ -11,12 +10,14 @@ struct Object_140C83E10
 
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 UNIT* CLIENTS_GetPlayerFromClient(D2ClientStrc*, int);   // 0x0000000140C82910
-void* sub_0000000140C83E10(Object_140C83E10*);   // 0x0000000140C83E10
+void* sub_0000000140C83E10(D2ClientStrc*);   // 0x0000000140C83E10
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140CCAF70(void*, void*, int);   // 0x0000000140CCAF70
+// iblis: differs the types here are placeholders, and the code is the same
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
 // 0x0000000140B9C7E0
-void sub_0000000140B9C7E0(void* pArg1, Object_140C83E10* pArg2)
+void sub_0000000140B9C7E0(void* pArg1, D2ClientStrc* pArg2)
 {
     void* pLocal1 = sub_0000000140C83E10(pArg2);
     int nLocal2 = 0;

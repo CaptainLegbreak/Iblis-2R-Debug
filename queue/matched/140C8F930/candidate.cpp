@@ -20,13 +20,12 @@ struct D2MonsterRegionListStrc;
 struct D2MonsterRegionStrc;
 struct Object_140387700;
 struct Object_140A18BF0;
-struct Object_140C8FED0;
+struct D2GameStrc;
 struct Object_140C91880;
 struct Object_140C91880_1;
 struct Object_140C92890;
 struct Object_140C92980;
-struct Object_140C92A70;
-struct Object_140C92AE0;
+struct D2SubstTxt;
 struct Object_140C93370_1;
 struct Object_140C93370_2;
 struct Object_140C941A0_1;
@@ -134,7 +133,8 @@ void sub_0000000140387700(Object_140387700*);   // 0x0000000140387700
 void* sub_0000000140A18BF0(Object_140A18BF0*);   // 0x0000000140A18BF0
 void* D2DesecratedModsStrc(void*);   // 0x0000000140A19250
 void* Array_140A194A0(void*);   // 0x0000000140A194A0
-bool sub_0000000140C8FED0(Object_140C8FED0*, int);   // 0x0000000140C8FED0
+bool sub_0000000140C8FED0(D2GameStrc*, int);   // 0x0000000140C8FED0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140C91880(Object_140C91880*, Object_140C91880_1*);   // 0x0000000140C91880
 bool sub_0000000140C92380(D2AssertSite*, const char*, const void*);   // 0x0000000140C92380
 // iblis: differs the variables are handed on by their address
@@ -142,8 +142,10 @@ bool sub_0000000140C924E0(D2AssertSite*, const char*, const void*);   // 0x00000
 // iblis: differs the variables are handed on by their address
 void* sub_0000000140C92890(Object_140C92890*, void*);   // 0x0000000140C92890
 void* sub_0000000140C92980(Object_140C92980*, void*);   // 0x0000000140C92980
-void* sub_0000000140C92A70(Object_140C92A70*, void*, int);   // 0x0000000140C92A70
-void* sub_0000000140C92AE0(Object_140C92AE0*, void*, int);   // 0x0000000140C92AE0
+void* sub_0000000140C92A70(D2SubstTxt*, void*, int);   // 0x0000000140C92A70
+// iblis: differs the types here are placeholders, and the code is the same
+void* sub_0000000140C92AE0(D2SubstTxt*, void*, int);   // 0x0000000140C92AE0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140C92DE0(void*, void*);   // 0x0000000140C92DE0
 void* sub_0000000140C92FA0(void*, void*);   // 0x0000000140C92FA0
 void sub_0000000140C93320(void*, void*);   // 0x0000000140C93320
@@ -190,7 +192,7 @@ bool sub_0000000140C8F930(Object_140C8F930* pArg1, E8 nArg2, void* pArg3, int nA
     int nLocal7 = nLocal5;
     void* pLocal8 = sub_0000000140C94170(pLocal4);
     void* pLocal9 = sub_0000000140C94130(pLocal4);
-    void* pLocal10 = sub_0000000140C92A70((Object_140C92A70*)pLocal9, pLocal8, nLocal7);
+    void* pLocal10 = sub_0000000140C92A70((D2SubstTxt*)pLocal9, pLocal8, nLocal7);
     if (pLocal10 != sub_0000000140C94170(pLocal4))
     {
         switch (sub_0000000140C91880((Object_140C91880*)pLocal10, (Object_140C91880_1*)(&tLocal2)))
@@ -203,7 +205,7 @@ bool sub_0000000140C8F930(Object_140C8F930* pArg1, E8 nArg2, void* pArg3, int nA
             int nLocal14 = nLocal12;
             void* pLocal15 = sub_0000000140C941A0((Object_140C941A0_1*)pLocal11);
             void* pLocal16 = sub_0000000140C94150(pLocal11);
-            Object_140C8F930_7* pLocal17 = (Object_140C8F930_7*)sub_0000000140C92AE0((Object_140C92AE0*)pLocal16, pLocal15, nLocal14);
+            Object_140C8F930_7* pLocal17 = (Object_140C8F930_7*)sub_0000000140C92AE0((D2SubstTxt*)pLocal16, pLocal15, nLocal14);
             if (pLocal17 != sub_0000000140C941A0((Object_140C941A0_1*)pLocal11))
             {
                 if (pLocal17->n8C == (E8)2)
@@ -256,7 +258,7 @@ bool sub_0000000140C8F930(Object_140C8F930* pArg1, E8 nArg2, void* pArg3, int nA
         }
         }
     }
-    sub_0000000140C8FED0((Object_140C8FED0*)pArg1, nArg4);
+    sub_0000000140C8FED0((D2GameStrc*)pArg1, nArg4);
     int nLocal19 = pArg1->n102 == 255 ? -1 : pArg1->n102;
     sub_0000000140D8A830((Object_140D8A830*)pLocal1, nLocal19, pArg6);
     void* pLocal20 = pLocal3;

@@ -7,20 +7,17 @@ struct D2GameStrc;
 struct D2SkillsTxt;
 struct Object_140BC19B0;
 struct Object_140C1F9A0;
-struct Object_140C1F9A0_1;
 struct UNIT;
-struct Object_140DDE210;
-struct Object_140DDE210_1;
 struct Object_140DDE210_2;
 struct Object_140DDE210_3;
 struct Object_140DDE210_4;
 struct Object_140DDE210_5;
-struct Object_140DDE210
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
-struct Object_140DDE210_1
+struct D2SkillsTxt
 {
     char _unk0x00[0x190];
     int a190[1];
@@ -62,10 +59,11 @@ void* DamageStats(void*);   // 0x0000000140BC1330
 void* DamageList(void*);   // 0x0000000140BC1400
 void sub_0000000140BC19B0(Object_140BC19B0*);   // 0x0000000140BC19B0
 void SUNITDMG_ExecuteEvents(D2GameStrc*, UNIT*, UNIT*, int, D2DamageStrc*);   // 0x0000000140C1EED0
-void SUNITDMG_ExecuteMissileDamage(Object_140C1F9A0_1*, void*, void*, Object_140C1F9A0*);   // 0x0000000140C1F9A0
+void SUNITDMG_ExecuteMissileDamage(D2GameStrc*, void*, void*, Object_140C1F9A0*);   // 0x0000000140C1F9A0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140DDE210
-int sub_0000000140DDE210(Object_140DDE210* pArg1, int nArg2, void* pArg3, void* pArg4, Object_140DDE210_2* pArg5, int nArg6, int nArg7)
+int sub_0000000140DDE210(D2GameStrc* pArg1, int nArg2, void* pArg3, void* pArg4, Object_140DDE210_2* pArg5, int nArg6, int nArg7)
 {
     if (!pArg3 || !pArg4)
     {
@@ -81,13 +79,13 @@ int sub_0000000140DDE210(Object_140DDE210* pArg1, int nArg2, void* pArg3, void* 
     }
     int nLocal1 = nArg6;
     int nLocal2 = nArg7;
-    Object_140DDE210_1* pLocal3 = (Object_140DDE210_1*)SKILLS_GetSkillsTxtRecord(pArg1->n106, nArg6);
+    D2SkillsTxt* pLocal3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg6);
     if (!pLocal3)
     {
         return 0;
     }
     unsigned char nLocal4 = (unsigned char)MonsterUniqueTestFlag((UNIT*)pArg3, 14);
-    float fLocal5 = (float)sub_0000000140AE7590(pArg1->n106, pArg4, nLocal4 ? (unsigned int)pLocal3->a190[1] : (unsigned int)pLocal3->a190[0], nLocal1, nLocal2) / 100.0f;
+    float fLocal5 = (float)sub_0000000140AE7590(pArg1->gameVersion, pArg4, nLocal4 ? (unsigned int)pLocal3->a190[1] : (unsigned int)pLocal3->a190[0], nLocal1, nLocal2) / 100.0f;
     if (1.1920929e-07f >= fLocal5)
     {
         return 0;
@@ -120,7 +118,7 @@ int sub_0000000140DDE210(Object_140DDE210* pArg1, int nArg2, void* pArg3, void* 
             DamageList(&tLocal10.n118);
             tLocal11.n04 = (unsigned short)(tLocal11.n04 | 0x400);
             SUNITDMG_ExecuteEvents((D2GameStrc*)pArg1, (UNIT*)pArg4, (UNIT*)pArg3, 0, (D2DamageStrc*)(&tLocal11));
-            SUNITDMG_ExecuteMissileDamage((Object_140C1F9A0_1*)pArg1, pArg4, pArg3, (Object_140C1F9A0*)(&tLocal11));
+            SUNITDMG_ExecuteMissileDamage((D2GameStrc*)pArg1, pArg4, pArg3, (Object_140C1F9A0*)(&tLocal11));
             sub_0000000140BC19B0((Object_140BC19B0*)(&tLocal11));
         }
     }

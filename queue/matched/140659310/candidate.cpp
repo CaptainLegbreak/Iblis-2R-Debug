@@ -1,15 +1,14 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 
-struct Object_1409FC830;
 struct UNIT;
-struct Object_140659310;
+struct D2ShrinesTxt;
 struct Object_140659310_1;
 struct Object_140659310_2;
 struct Object_140659310_3;
-struct Object_140659310
+struct D2ShrinesTxt
 {
-    unsigned char n00;                  // 0x00
+    unsigned char nCode;                // 0x00
 };
 struct Object_140659310_1
 {
@@ -33,7 +32,8 @@ void* sub_0000000140659250(void*, void*);   // 0x0000000140659250
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_00000001409F8C20(void*);   // 0x00000001409F8C20
-void* sub_00000001409FC830(Object_1409FC830*);   // 0x00000001409FC830
+void* sub_00000001409FC830(UNIT*);   // 0x00000001409FC830
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140A82780(unsigned char, unsigned int);   // 0x0000000140A82780
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
@@ -45,11 +45,11 @@ void sub_0000000140659310(void* pArg1, Object_140659310_2* pArg2)
 {
     int nLocal1 = 0;
     void* pLocal2 = pArg1;
-    Object_140659310* pLocal3 = 0;
+    D2ShrinesTxt* pLocal3 = 0;
     if (sub_00000001409F8C20(pLocal2))
     {
-        pLocal3 = (Object_140659310*)sub_00000001409FC830((Object_1409FC830*)pLocal2);
-        nLocal1 = pLocal3->n00;
+        pLocal3 = (D2ShrinesTxt*)sub_00000001409FC830((UNIT*)pLocal2);
+        nLocal1 = pLocal3->nCode;
     }
     else
     {

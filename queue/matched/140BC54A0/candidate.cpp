@@ -8,7 +8,6 @@ struct UNIT;
 struct Object_140BC54A0;
 struct Object_140BC54A0_1;
 struct Object_140BC54A0_2;
-struct Object_140BC54A0_3;
 struct Object_140BC54A0_4;
 struct Object_140BC54A0_5;
 struct Object_140BC54A0_6;
@@ -29,12 +28,12 @@ struct Object_140BC54A0_2
     char _unk0x0C[0x4];
     int n10;                            // 0x10
 };
-struct Object_140BC54A0_3
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
     char _unk0x107[0x69];
-    int n170;                           // 0x170
+    int nFrame;                         // 0x170
 };
 struct Object_140BC54A0_4
 {
@@ -72,18 +71,18 @@ struct Object_140BC54A0_7
 
 extern char g_0000000145D0CA9B[];   // 0x0000000145D0CA9B
 extern char g_0000000145D0CA9F[];   // 0x0000000145D0CA9F
-void* sub_0000000140339760(void*);   // 0x0000000140339760
+void* String128(void*);   // 0x0000000140339760
 float DestroyRepeated(void*);   // 0x000000014033A5D0
 void* sub_000000014033DA40(void*, void*, ...);   // 0x000000014033DA40
-void* sub_000000014033DC20(void*);   // 0x000000014033DC20
+void* c_str(void*);   // 0x000000014033DC20
 bool bcIsStrNullOrEmpty(char*);   // 0x0000000140362310
 float sub_0000000140386330(void*);   // 0x0000000140386330
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-void* sub_00000001403FBB10(void*);   // 0x00000001403FBB10
-void* sub_00000001404109E0(void*, void*, ...);   // 0x00000001404109E0
+void* Static_1403FBB10(void*);   // 0x00000001403FBB10
+void* Format(void*, void*, ...);   // 0x00000001404109E0
 int DataTablesGetNumSkills(unsigned char);   // 0x00000001404D4850
-void* sub_00000001405715E0(void*);   // 0x00000001405715E0
+void* D2DebugString(void*);   // 0x00000001405715E0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 float sub_0000000140877F30(Object_140877F30*);   // 0x0000000140877F30
 void* sub_00000001408D6900(void*);   // 0x00000001408D6900
@@ -99,12 +98,12 @@ void* sub_0000000140BC8AF0(void*, void*);   // 0x0000000140BC8AF0
 void* sub_0000000140BC8B50(void*, void*);   // 0x0000000140BC8B50
 
 // 0x0000000140BC54A0
-void sub_0000000140BC54A0(Object_140BC54A0_3* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6, int nArg7, void* pArg8, Object_140BC54A0_2* pArg9, int nArg10)
+void sub_0000000140BC54A0(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6, int nArg7, void* pArg8, Object_140BC54A0_2* pArg9, int nArg10)
 {
     Object_140BC54A0 tLocal1;
-    sub_0000000140339760(&tLocal1);
+    String128(&tLocal1);
     Object_140BC54A0_1 tLocal2;
-    sub_0000000140339760(&tLocal2);
+    String128(&tLocal2);
     if (!nArg4)
     {
         DestroyRepeated(&tLocal2);
@@ -129,9 +128,9 @@ void sub_0000000140BC54A0(Object_140BC54A0_3* pArg1, void* pArg2, void* pArg3, i
     void* pLocal9 = (void*)"???";
     int nLocal10 = sub_0000000140BC86C0(pArg9->n10);
     int nLocal11 = sub_0000000140BC86C0(pArg9->n08);
-    if (nLocal10 > 0 && nLocal10 < DataTablesGetNumMissileStats(pArg1->n106))
+    if (nLocal10 > 0 && nLocal10 < DataTablesGetNumMissileStats(pArg1->gameVersion))
     {
-        Object_140BC54A0_4* pLocal12 = (Object_140BC54A0_4*)sub_00000001403A81B0(pArg1->n106, pArg9->n10);
+        Object_140BC54A0_4* pLocal12 = (Object_140BC54A0_4*)sub_00000001403A81B0(pArg1->gameVersion, pArg9->n10);
         if (pLocal12)
         {
             pLocal9 = &pLocal12->n02;
@@ -139,9 +138,9 @@ void sub_0000000140BC54A0(Object_140BC54A0_3* pArg1, void* pArg2, void* pArg3, i
     }
     else
     {
-        if (nLocal11 > -1 && nLocal11 < DataTablesGetNumSkills(pArg1->n106))
+        if (nLocal11 > -1 && nLocal11 < DataTablesGetNumSkills(pArg1->gameVersion))
         {
-            Object_140BC54A0_5* pLocal13 = (Object_140BC54A0_5*)SKILLS_GetSkillsTxtRecord(pArg1->n106, pArg9->n08);
+            Object_140BC54A0_5* pLocal13 = (Object_140BC54A0_5*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, pArg9->n08);
             if (pLocal13)
             {
                 pLocal9 = &pLocal13->n02;
@@ -149,10 +148,10 @@ void sub_0000000140BC54A0(Object_140BC54A0_3* pArg1, void* pArg2, void* pArg3, i
         }
     }
     Object_140BC54A0_6 tLocal14;
-    sub_00000001403FBB10(&tLocal14);
-    void* pLocal15 = sub_000000014033DC20(&tLocal2);
-    void* pLocal16 = sub_000000014033DC20(&tLocal1);
-    sub_00000001404109E0(&tLocal14, (void*)"DAMG: %s -> %s [%s][%s] dmg=%d hp=%d/%d ", pLocal16, pLocal15, pLocal9, pArg8, nArg7, nLocal3, nLocal4);
+    Static_1403FBB10(&tLocal14);
+    void* pLocal15 = c_str(&tLocal2);
+    void* pLocal16 = c_str(&tLocal1);
+    Format(&tLocal14, (void*)"DAMG: %s -> %s [%s][%s] dmg=%d hp=%d/%d ", pLocal16, pLocal15, pLocal9, pArg8, nArg7, nLocal3, nLocal4);
     unsigned char nLocal17 = !bcIsStrNullOrEmpty((char*)pLocal6) ? true : false;
     unsigned char nLocal18 = !bcIsStrNullOrEmpty((char*)pLocal8) ? true : false;
     unsigned char nLocal19 = nArg6 ? true : false;
@@ -173,7 +172,7 @@ void sub_0000000140BC54A0(Object_140BC54A0_3* pArg1, void* pArg2, void* pArg3, i
         }
         sub_000000014033DA40(&tLocal14, (void*)" = %d]", nArg7);
     }
-    sub_0000000140BC71D0((D2GameStrc*)pArg1, (UNIT*)pArg2, sub_000000014033DC20(&tLocal14), 4);
+    sub_0000000140BC71D0((D2GameStrc*)pArg1, (UNIT*)pArg2, c_str(&tLocal14), 4);
     if (sub_0000000140BC5040())
     {
         Object_140BC54A0_7 tLocal20;
@@ -181,7 +180,7 @@ void sub_0000000140BC54A0(Object_140BC54A0_3* pArg1, void* pArg2, void* pArg3, i
         tLocal20.n04 = 6;
         tLocal20.n08 = 0;
         tLocal20.n0C = 6;
-        sub_00000001405715E0(&tLocal20.n10);
+        D2DebugString(&tLocal20.n10);
         sub_00000001408D6900(&tLocal20.n68);
         tLocal20.n98 = 0;
         tLocal20.n9C = 0;
@@ -192,7 +191,7 @@ void sub_0000000140BC54A0(Object_140BC54A0_3* pArg1, void* pArg2, void* pArg3, i
         sub_0000000140BC8B50(&tLocal20.n10, pLocal9);
         sub_0000000140BC8AF0(&tLocal20.n68, pArg8);
         tLocal20.n98 = nArg7;
-        tLocal20.n9C = pArg1->n170;
+        tLocal20.n9C = pArg1->nFrame;
         sub_0000000140BC5050(&tLocal20);
         sub_0000000140877F30((Object_140877F30*)(&tLocal20));
     }

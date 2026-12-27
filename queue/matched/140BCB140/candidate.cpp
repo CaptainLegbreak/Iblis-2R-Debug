@@ -22,12 +22,10 @@ struct Object_1409F4B40;
 struct Object_140A4B3E0_1;
 struct Object_140A6A180;
 struct Object_140C05090;
-struct Object_140E03880;
 struct UNIT;
 struct sub_0000000140A6AC50_Record;
 struct Object_140BCB140;
 struct Object_140BCB140_1;
-struct Object_140BCB140_2;
 struct Object_140BCB140_3;
 struct Object_140BCB140_4;
 struct Object_140BCB140_5;
@@ -45,14 +43,14 @@ struct Object_140BCB140_1
 {
     void* p00;                          // 0x00
 };
-struct Object_140BCB140_2
+struct D2GameStrc
 {
     char _unk0x00[0x101];
-    E8 n101;                            // 0x101
+    E8 nGameType;                       // 0x101
     char _unk0x102[0x4];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
     char _unk0x107[0x1];
-    int n108;                           // 0x108
+    int bIsLadderGame;                  // 0x108
 };
 struct Object_140BCB140_3
 {
@@ -102,15 +100,19 @@ void* sub_0000000140A6AB90(void*, int);   // 0x0000000140A6AB90
 unsigned char sub_0000000140A6AC50(sub_0000000140A6AC50_Record const*);   // 0x0000000140A6AC50
 bool sub_0000000140B990D0();   // 0x0000000140B990D0
 int PLRSAVE_PlacePlayerItem(void*, void*, void*, void*);   // 0x0000000140BD0490
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BD6700(void*, void*, void*, int);   // 0x0000000140BD6700
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140C05090(D2GameStrc*, UNIT*, void*, int, int, Object_140C05090*, int*, int, void*, int);   // 0x0000000140C05090
 void ITEMS_RemoveFromAllPlayers(void*, void*);   // 0x0000000140C08680
 void sub_0000000140C0A320(void*, unsigned int);   // 0x0000000140C0A320
-bool sub_0000000140C66C50(void*, void*, void*, void*, void*, void*, void*, unsigned char);   // 0x0000000140C66C50
+bool ITEMMODE_MoveItems(void*, void*, void*, void*, void*, void*, void*, unsigned char);   // 0x0000000140C66C50
+// iblis: differs the types here are placeholders, and the code is the same
 bool ITEMMODE_EquipCursorItem(void*, void*, void*, void*, unsigned char);   // 0x0000000140C67340
 void sub_0000000140C776C0(void*, unsigned char, int, unsigned short, int, unsigned short);   // 0x0000000140C776C0
 UNIT* CLIENTS_GetPlayerFromClient(D2ClientStrc*, int);   // 0x0000000140C82910
-void sub_0000000140C98F80(Object_140E03880*, D2UnitStrc*);   // 0x0000000140C98F80
+void sub_0000000140C98F80(D2GameStrc*, D2UnitStrc*);   // 0x0000000140C98F80
+// iblis: differs the types here are placeholders, and the code is the same
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 void* AIGENERAL_GetMinionOwner(void*);   // 0x0000000140CC44A0
 void* sub_0000000140DC72E0(D2GameStrc*, UNIT*, int, unsigned char, unsigned char, unsigned char, int*);   // 0x0000000140DC72E0
@@ -120,7 +122,7 @@ void LOGMANAGER_LogWritePrefixedLine(char const*, char const*, ...);   // 0x0000
 extern "C" void abort();
 
 // 0x0000000140BCB140
-int sub_0000000140BCB140(Object_140BCB140_2* pArg1, void* pArg2, int nArg3, Object_140BCB140* pArg4, int nArg5, Object_140BCB140_8* pArg6, Object_140BCB140_1* pArg7)
+int sub_0000000140BCB140(D2GameStrc* pArg1, void* pArg2, int nArg3, Object_140BCB140* pArg4, int nArg5, Object_140BCB140_8* pArg6, Object_140BCB140_1* pArg7)
 {
     void* pLocal1 = pArg4;
     if (pArg4->n00 != 0x4D4A)
@@ -144,7 +146,7 @@ int sub_0000000140BCB140(Object_140BCB140_2* pArg1, void* pArg2, int nArg3, Obje
     {
         int nLocal6 = 0;
         long long nLocal7 = (long long)(nArg5 - sub_0000000140340BA0((void*)((char*)pArg4 - (char*)pLocal1)));
-        unsigned char nLocal8 = pArg1->n106;
+        unsigned char nLocal8 = pArg1->gameVersion;
         Object_140BCB140_3 tLocal9;
         ITEMS_GetCompactItemDataFromBitstream(nLocal8, pArg4, nLocal7, 1, (Object_140A4B3E0_1*)(&tLocal9), nArg3);
         if (tLocal9.n00 == -1)
@@ -196,7 +198,7 @@ int sub_0000000140BCB140(Object_140BCB140_2* pArg1, void* pArg2, int nArg3, Obje
         {
             if (pLocal10)
             {
-                sub_0000000140C98F80((Object_140E03880*)pArg1, (D2UnitStrc*)pLocal10);
+                sub_0000000140C98F80((D2GameStrc*)pArg1, (D2UnitStrc*)pLocal10);
             }
             pLocal10 = 0;
             pLocal17 = 0;
@@ -205,7 +207,7 @@ int sub_0000000140BCB140(Object_140BCB140_2* pArg1, void* pArg2, int nArg3, Obje
         for (; nLocal18 < nLocal16; ++nLocal18)
         {
             long long nLocal19 = (long long)(nArg5 - sub_0000000140340BA0((void*)((char*)pArg4 - (char*)pLocal1)));
-            unsigned char nLocal20 = pArg1->n106;
+            unsigned char nLocal20 = pArg1->gameVersion;
             ITEMS_GetCompactItemDataFromBitstream(nLocal20, pArg4, nLocal19, 1, (Object_140A4B3E0_1*)(&tLocal9), nArg3);
             pLocal10 = sub_0000000140C05090((D2GameStrc*)pArg1, 0, pArg4, nArg5 - sub_0000000140340BA0((void*)((char*)pArg4 - (char*)pLocal1)), 1, (Object_140C05090*)(&tLocal9), &nLocal11, nArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0x14B8);
             if (!pLocal10 && nLocal11 <= 0)
@@ -218,7 +220,7 @@ int sub_0000000140BCB140(Object_140BCB140_2* pArg1, void* pArg2, int nArg3, Obje
             {
                 if (pLocal10)
                 {
-                    sub_0000000140C98F80((Object_140E03880*)pArg1, (D2UnitStrc*)pLocal10);
+                    sub_0000000140C98F80((D2GameStrc*)pArg1, (D2UnitStrc*)pLocal10);
                     pLocal10 = 0;
                 }
                 continue;
@@ -239,7 +241,7 @@ int sub_0000000140BCB140(Object_140BCB140_2* pArg1, void* pArg2, int nArg3, Obje
             }
             else
             {
-                if (pLocal23->n40 && pArg1->n101 == E8() && !pArg1->n108 && sub_0000000140B990D0() == 1)
+                if (pLocal23->n40 && pArg1->nGameType == E8() && !pArg1->bIsLadderGame && sub_0000000140B990D0() == 1)
                 {
                     if (StatsGetState_1409D1C80(pArg2, 186))
                     {
@@ -261,7 +263,7 @@ int sub_0000000140BCB140(Object_140BCB140_2* pArg1, void* pArg2, int nArg3, Obje
                 Object_140BCB140_6 tLocal29;
                 sub_0000000140A6A180((Object_140A6A180*)(&tLocal29), pLocal17);
                 int nLocal30 = UnitGetIdEx((UNIT*)pLocal17, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0x14F2);
-                unsigned char nLocal31 = (unsigned char)sub_0000000140C66C50(pArg2, 0, &tLocal29, 0, &nLocal30, 0, (void*)1, 1);
+                unsigned char nLocal31 = (unsigned char)ITEMMODE_MoveItems(pArg2, 0, &tLocal29, 0, &nLocal30, 0, (void*)1, 1);
                 if (!nLocal31)
                 {
                     abort();

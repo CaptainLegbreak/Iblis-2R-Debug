@@ -25,7 +25,6 @@ struct Object_140660D60_8;
 struct Object_140660D60_9;
 struct Object_140660D60_10;
 struct Object_140660D60_11;
-struct Object_140660D60_12;
 struct Object_140660D60_13;
 struct Object_140660D60_14;
 struct Object_140660D60_15;
@@ -107,10 +106,10 @@ struct Object_140660D60_11
 {
     long long _unk0x00[5];
 };
-struct Object_140660D60_12
+struct D2DataTablesStrc
 {
     char _unk0x00[0x220];
-    void* p220;                         // 0x220
+    void* hItemIdx;                     // 0x220
 };
 struct Object_140660D60_13
 {
@@ -387,8 +386,8 @@ void sub_0000000140660D60(unsigned char nArg1)
                     }
                     unsigned char nLocal36;
                     sub_000000014036A8A0(Object_140383FB0((void*)"sockets 0", Allocator_143E5C680(&nLocal36)));
-                    Object_140660D60_12* pLocal37 = (Object_140660D60_12*)DataTablesGetInstance(nArg1);
-                    FOG_GetStringFromLinkIndex(pLocal37->p220, ((Object_140660D60_6*)g_0000000149E896F0)->n28, aLocal34);
+                    D2DataTablesStrc* pLocal37 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
+                    FOG_GetStringFromLinkIndex(pLocal37->hItemIdx, ((Object_140660D60_6*)g_0000000149E896F0)->n28, aLocal34);
                     Object_140660D60_13 tLocal38;
                     sub_000000014376CC50(&tLocal38, (void*)"spawn %s", aLocal34);
                     sub_000000014036A8A0(Object_1403BE870(&tLocal38));

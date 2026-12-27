@@ -5,7 +5,6 @@ struct D2SkillsTxt;
 struct D2StatListStrc;
 struct D2UnitStrc;
 struct Game;
-struct Object_140914A40;
 struct Object_140915950;
 struct UNIT;
 struct Unit;
@@ -25,12 +24,14 @@ struct Game
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
+// iblis: differs the types here are placeholders, and the code is the same
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
-void sub_0000000140914A40(Object_140914A40*, int);   // 0x0000000140914A40
+void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140915950(Object_140915950*, void*);   // 0x0000000140915950
 void sub_00000001409164B0(void*, int);   // 0x00000001409164B0
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void SKILLS_RemoveStateAndRefreshPassives(unsigned char, UNIT*, int, D2StatListStrc*);   // 0x0000000140BF1460
@@ -57,10 +58,10 @@ int sub_0000000140E59E10(Game* ptGame, void* pArg2, D2UnitStrc* pArg3, int nArg4
     pLocal2 = (D2StatListStrc*)sub_0000000140914660(2, nLocal1, nLocal4, nLocal3);
     if (!pLocal2)
         return 0;
-    sub_0000000140914A40((Object_140914A40*)pLocal2, ptSkill->wAuraTargetState);
+    sub_0000000140914A40((D2StatListStrc*)pLocal2, ptSkill->wAuraTargetState);
     sub_0000000140915950((Object_140915950*)pLocal2, (void*)SKILLS_RemoveStateAndRefreshPassives);
     sub_0000000140911120(pArg3, pLocal2, 1);
-    STATES_ToggleState(pArg3, ptSkill->wAuraTargetState, 1);
+    SKILLS_GetPassiveState(pArg3, ptSkill->wAuraTargetState, 1);
     sub_00000001409164B0(pLocal2, nLocal1);
     EVENT_SetEvent(ptGame, (Unit*)pArg3, 12, nLocal1, 0, 0, 0);
     sub_0000000140E55470(pArg2, pLocal2, ptSkill, nArg5, nArg6);

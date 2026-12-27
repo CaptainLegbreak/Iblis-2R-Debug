@@ -9,7 +9,7 @@
 struct Closure_140D43A00;
 struct D2ClientStrc;
 struct Object_1409F4B40;
-struct Object_140A6D450;
+struct D2InventoryStrc;
 struct Object_140B00C70;
 struct Object_140B00C70_1;
 struct Object_140CE35F0;
@@ -79,7 +79,8 @@ int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140B009F0();   // 0x0000000140B009F0
 void sub_0000000140B00A30(Unk_1401979B0_Cache*);   // 0x0000000140B00A30
 void sub_0000000140B00C70(Object_140B00C70*, Object_140B00C70_1*);   // 0x0000000140B00C70
@@ -107,7 +108,7 @@ int Handle_CCMD_QUEST_DIALOG(void* pArg1, void* pArg2, void* pArg3, int nArg4)
     D2_ASSERT_TEXT((long long)nArg4 == 8, "len == sizeof(command)");
     Object_140CE3B20 tLocal1;
     memcpy(&tLocal1, pArg3, (long long)nArg4);
-    if ((tLocal1.n01 != 2 || tLocal1.n02 != 0x4EC9) && (UnitIsDead((UNIT*)pArg2) || INVENTORYGetHandItem((Object_140A6D450*)UNITS_GetInventory((Object_1409F4B40*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1715)) || StatsGetState_1409D1C80(pArg2, 54)))
+    if ((tLocal1.n01 != 2 || tLocal1.n02 != 0x4EC9) && (UnitIsDead((UNIT*)pArg2) || INVENTORYGetHandItem((D2InventoryStrc*)UNITS_GetInventory((Object_1409F4B40*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1715)) || StatsGetState_1409D1C80(pArg2, 54)))
     {
         Object_140CE3B20_1 tLocal2;
         return sub_0000000140D43A00_Report((Closure_140D43A00*)sub_0000000140D04950(&tLocal2, &pArg1, &pArg2));

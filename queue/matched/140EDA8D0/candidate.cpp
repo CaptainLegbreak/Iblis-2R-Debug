@@ -7,7 +7,6 @@ struct UNIT;
 struct Object_140EDA8D0;
 struct Object_140EDA8D0_1;
 struct Object_140EDA8D0_2;
-struct Object_140EDA8D0_3;
 struct Object_140EDA8D0_4;
 struct Object_140EDA8D0
 {
@@ -37,10 +36,10 @@ struct Object_140EDA8D0_2
     unsigned short a1C4[8];
     unsigned char a1D4[1];
 };
-struct Object_140EDA8D0_3
+struct D2GameStrc
 {
     char _unk0x00[0x170];
-    int n170;                           // 0x170
+    int nFrame;                         // 0x170
 };
 struct Object_140EDA8D0_4
 {
@@ -55,7 +54,7 @@ void* sub_0000000140E8E9D0(void*, void*, void*, void*, int);   // 0x0000000140E8
 int sub_0000000140EDF890(Object_140EDF890*, UNIT*, UNIT*, Object_140EDF890_1*);   // 0x0000000140EDF890
 
 // 0x0000000140EDA8D0
-void sub_0000000140EDA8D0(Object_140EDA8D0_3* pArg1, void* pArg2, Object_140EDA8D0* pArg3)
+void sub_0000000140EDA8D0(D2GameStrc* pArg1, void* pArg2, Object_140EDA8D0* pArg3)
 {
     int nLocal1 = pArg3->n20;
     void* pLocal2 = pArg3->p10;
@@ -71,7 +70,7 @@ void sub_0000000140EDA8D0(Object_140EDA8D0_3* pArg1, void* pArg2, Object_140EDA8
         sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, (short)pLocal3->a96[nLocal5]);
         return;
     }
-    if (pArg1->n170 < pLocal4->n44)
+    if (pArg1->nFrame < pLocal4->n44)
     {
         sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, (short)pLocal3->a96[nLocal5]);
         return;
@@ -82,7 +81,7 @@ void sub_0000000140EDA8D0(Object_140EDA8D0_3* pArg1, void* pArg2, Object_140EDA8
     int nLocal7 = tLocal6.n34;
     if ((short)pLocal3->a1C4[0] >= 0 && nLocal7 < (short)pLocal3->a96[nLocal5])
     {
-        pLocal4->n44 = (short)pLocal3->a9C[nLocal5] + pArg1->n170;
+        pLocal4->n44 = (short)pLocal3->a9C[nLocal5] + pArg1->nFrame;
         ++pLocal4->n48;
         sub_0000000140CC7D20((D2GameStrc*)pArg1, (UNIT*)pArg2, pLocal3->a1D4[0], (short)pLocal3->a1C4[0], pLocal2, 0, 0, 0);
         return;

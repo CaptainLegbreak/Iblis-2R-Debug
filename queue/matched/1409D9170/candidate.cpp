@@ -1,7 +1,7 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct D2SkillsTxt;
-struct Object_1401B5340;
+struct UNIT;
 struct D2SkillsTxt
 {
     char _unk0x00[0xBA];
@@ -11,10 +11,11 @@ struct D2SkillsTxt
 };
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001409D9170
-int sub_00000001409D9170(unsigned char nArg1, Object_1401B5340* pArg2, int nArg3, int nArg4, int nArg5)
+int sub_00000001409D9170(unsigned char nArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5)
 {
     D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nArg1, nArg3);
     if (!pLocal1)

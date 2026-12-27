@@ -2,9 +2,6 @@
 struct D2SeedStrc;
 struct D2StatListStrc;
 struct D2UnitStrc;
-struct Object_1401B5340;
-struct Object_1409147C0;
-struct Object_1409F65C0;
 struct UNIT;
 struct D2GameStrc
 {
@@ -91,25 +88,31 @@ int sub_0000000140DE72D0_ApplyCopiedDamage(WarlockDamageContext const*, UNIT*); 
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
+// iblis: differs the types here are placeholders, and the code is the same
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void sub_0000000140BF1EA0(UNIT*, D2DamageStrc*, int, int);   // 0x0000000140BF1EA0
 int sub_0000000140BF1F90(UNIT*, D2DamageStrc*, int, int);   // 0x0000000140BF1F90
 bool sub_0000000140BF4C70(D2GameStrc*, UNIT*, D2SkillsTxt*, int, int);   // 0x0000000140BF4C70
-void sub_00000001409F65C0(Object_1409F65C0*, int);   // 0x00000001409F65C0
+void sub_00000001409F65C0(UNIT*, int);   // 0x00000001409F65C0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BF3D90(void*, UNIT*, int, int, int, int, void*, void*, int, void*, int);   // 0x0000000140BF3D90
 void UNITS_SetOverlay(void*, unsigned int, int);   // 0x00000001409FFC40
+// iblis: differs the types here are placeholders, and the code is the same
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
 // iblis: differs its verified types are not declared in this unit
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 int sub_00000001409160B0_Forward(UNIT*, void*);   // 0x00000001409160B0
-void sub_00000001409147C0(unsigned char, Object_1409147C0*);   // 0x00000001409147C0
+void sub_00000001409147C0(unsigned char, D2StatListStrc*);   // 0x00000001409147C0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140DDFF30
 int sub_0000000140DDFF30(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hAttacker, D2DamageStrc* ptEventDamage, int nEventSkill, int nEventLevel, int nEventCast)
@@ -137,7 +140,7 @@ int sub_0000000140DDFF30(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hAtt
     const D2SkillsTxt* ptSkill = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
     if (!ptSkill)
         return 0;
-    int nChance = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hOwner, ptSkill->dwCalc[1], nSkillId, nLevel);
+    int nChance = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hOwner, ptSkill->dwCalc[1], nSkillId, nLevel);
     int nRoll = sub_0000000140491090(UNITS_GetSeed(hUnit), 100);
     if (nRoll > nChance)
         return 0;
@@ -150,13 +153,13 @@ int sub_0000000140DDFF30(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hAtt
     tDamage.tHead.n00 |= ptSkill->dwHitFlags | 1;
     if (!sub_0000000140BF4C70(ptGame, hUnit, (D2SkillsTxt*)ptSkill, nSkillId, nLevel))
     {
-        int nRange = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hOwner, ptSkill->dwAuraRangeCalc, nSkillId, nLevel);
-        sub_00000001409F65C0((Object_1409F65C0*)hOwner, nCastId);
+        int nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hOwner, ptSkill->dwAuraRangeCalc, nSkillId, nLevel);
+        sub_00000001409F65C0((UNIT*)hOwner, nCastId);
 #line 3004 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp"
         sub_0000000140BF3D90(ptGame, hOwner, nX, nY, nRange, ptSkill->dwAuraFilter, (void*)&sub_0000000140DE72D0_ApplyCopiedDamage, &tDamage, 0, (void*)__FILE__, __LINE__);
         UNITS_SetOverlay(hUnit, ptSkill->wTargetOverlay, 0);
     }
-    int bWearsOff = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hOwner, ptSkill->dwCalc[2], nSkillId, nLevel);
+    int bWearsOff = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hOwner, ptSkill->dwCalc[2], nSkillId, nLevel);
     if (bWearsOff > 0)
     {
         void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, ptSkill->wAuraTargetState);
@@ -172,7 +175,7 @@ int sub_0000000140DDFF30(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hAtt
             {
                 SKILLS_GetPassiveState(hUnit, ptSkill->wAuraTargetState, 0);
                 sub_00000001409160B0_Forward(hUnit, hStatList);
-                sub_00000001409147C0(ptGame->gameVersion, (Object_1409147C0*)hStatList);
+                sub_00000001409147C0(ptGame->gameVersion, (D2StatListStrc*)hStatList);
                 hStatList = nullptr;
             }
         }

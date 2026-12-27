@@ -2,9 +2,8 @@
 #include <cstring>
 
 struct D2SkillsTxt;
-struct Object_1401B5340;
-struct Object_14057F5D0;
 struct UNIT;
+struct Object_14057F5D0;
 struct Object_14057F5D0
 {
     int n00;                                // 0x00
@@ -37,10 +36,12 @@ UNIT* UnitGetEnemy(UNIT*);   // 0x000000014039EF70
 // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int sub_000000014089F2E0(UNIT*, int);   // 0x000000014089F2E0
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140898990
 int sub_0000000140898990(UNIT* pArg1, int nArg2, int nArg3)
@@ -61,7 +62,7 @@ int sub_0000000140898990(UNIT* pArg1, int nArg2, int nArg3)
     int nLocal8 = nLocal7 - UnitGetGameX(pArg1);
     int nLocal9 = nLocal6 + nLocal6;
     int nLocal10 = nLocal9 - UnitGetGameY(pArg1);
-    int nLocal11 = sub_0000000140AE7590(nLocal1, (Object_1401B5340*)pArg1, pLocal2->an190[0], nArg2, nArg3);
+    int nLocal11 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->an190[0], nArg2, nArg3);
     Object_14057F5D0 tLocal12;
     sub_000000014057F5D0(&tLocal12);
     memset(&tLocal12, 0, 152);

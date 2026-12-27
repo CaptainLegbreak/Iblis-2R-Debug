@@ -15,28 +15,19 @@ enum D2ItemCellStrc : unsigned short;
 struct D2ItemSpotStrc;
 struct D2SeedStrc;
 struct Object_1409F4B40;
-struct Object_1409F6C50;
-struct Object_1409F6DB0;
-struct Object_1409F7650;
+struct UNIT;
 struct Object_1409F7650_1;
-struct Object_1409F84E0;
-struct Object_1409FC4B0;
 struct Object_140A6A010;
 struct Object_140A6A120;
 struct Object_140A6A180;
-struct Object_140A6D450;
-struct Object_140A705D0;
 struct Object_140A70730;
 struct Object_140A71E90;
 struct Object_140A71E90_3;
 struct Object_140A72100_1;
 struct Object_140B10880;
-struct Object_140C09890;
 struct Object_140C83740;
-struct Object_140C992A0_2;
 struct Object_140C9ED20;
 struct ROOM;
-struct UNIT;
 struct Object_140BE5D50;
 struct Object_140BE5D50_1;
 struct Object_140BE5D50_2;
@@ -47,7 +38,6 @@ struct Object_140BE5D50_6;
 struct Object_140BE5D50_7;
 struct Object_140BE5D50_8;
 struct Object_140BE5D50_9;
-struct Object_140BE5D50_10;
 struct Object_140BE5D50_11;
 struct Object_140BE5D50_12;
 struct Object_140BE5D50_13;
@@ -117,10 +107,10 @@ struct Object_140BE5D50_9
 {
     void* _unk0x00[2];
 };
-struct Object_140BE5D50_10
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    E8 n106;                            // 0x106
+    E8 gameVersion;                     // 0x106
 };
 struct Object_140BE5D50_11
 {
@@ -186,16 +176,20 @@ unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void sub_00000001409F4720(UNIT*, int);   // 0x00000001409F4720
 void UNITS_SetUnitFlag04(UNIT*, int);   // 0x00000001409F4780
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
-void sub_00000001409F6C50(Object_1409F6C50*, int);   // 0x00000001409F6C50
-void sub_00000001409F6DB0(Object_1409F6DB0*, int);   // 0x00000001409F6DB0
+void sub_00000001409F6C50(UNIT*, int);   // 0x00000001409F6C50
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_00000001409F6DB0(UNIT*, int);   // 0x00000001409F6DB0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409F7610(void*);   // 0x00000001409F7610
 // iblis: differs structs passed by value are written the way the compiler passes them
-void UNITS_GetCoords(Object_1409F7650*, Object_1409F7650_1*);   // 0x00000001409F7650
+void UNITS_GetCoords(UNIT*, Object_1409F7650_1*);   // 0x00000001409F7650
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int UNITS_ChangeAnimMode(void*, int);   // 0x00000001409F82D0
 int sub_00000001409F8A90(UNIT*);   // 0x00000001409F8A90
 int sub_00000001409F8DC0(UNIT*, unsigned char, int);   // 0x00000001409F8DC0
-void sub_00000001409FC4B0(Object_1409FC4B0*, void*);   // 0x00000001409FC4B0
+void sub_00000001409FC4B0(UNIT*, void*);   // 0x00000001409FC4B0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409FF0E0(void*);   // 0x00000001409FF0E0
 void sub_0000000140A3F3F0(UNIT*, unsigned char);   // 0x0000000140A3F3F0
 void ItemSetFlags(void*, int, int);   // 0x0000000140A40250
@@ -205,10 +199,12 @@ void* sub_0000000140A6A010(Object_140A6A010*);   // 0x0000000140A6A010
 void* sub_0000000140A6A120(Object_140A6A120*, int, int);   // 0x0000000140A6A120
 void* sub_0000000140A6A180(Object_140A6A180*, void*);   // 0x0000000140A6A180
 void* sub_0000000140A6C8B0(void*, int);   // 0x0000000140A6C8B0
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140A6E210(void*, int);   // 0x0000000140A6E210
 UNIT* INVENTORY_GetFirstItem(D2InventoryStrc const*);   // 0x0000000140A6F520
-void sub_0000000140A705D0(Object_140A705D0*, int);   // 0x0000000140A705D0
+void sub_0000000140A705D0(D2InventoryStrc*, int);   // 0x0000000140A705D0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140A70730(Object_140A70730*, int, int, int);   // 0x0000000140A70730
 int sub_0000000140A70BE0(void*);   // 0x0000000140A70BE0
 bool sub_0000000140A71E90(void*, Object_140A71E90_3*, Object_140A71E90*, void*);   // 0x0000000140A71E90
@@ -227,7 +223,8 @@ void sub_0000000140BE9340(void*, UNIT*, void*, int, int);   // 0x0000000140BE934
 // iblis: differs the caller passes 5 arguments
 UNIT* sub_0000000140C05420(D2GameStrc*, ROOM*, D2CoordStrc*, D2CoordStrc*, unsigned char);   // 0x0000000140C05420
 void ITEMS_RemoveFromAllPlayers(void*, void*);   // 0x0000000140C08680
-void sub_0000000140C099D0(Object_140C09890*, void*, Object_1409F84E0*, ROOM*, int, int);   // 0x0000000140C099D0
+void sub_0000000140C099D0(D2GameStrc*, void*, UNIT*, ROOM*, int, int);   // 0x0000000140C099D0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140C664A0(void*, void*, void*, void*, void*, unsigned char);   // 0x0000000140C664A0
 bool ITEMMODE_MoveItems(UNIT*, D2ItemSpotStrc*, D2ItemSpotStrc*, int*, int*, unsigned long long, unsigned long long, bool);   // 0x0000000140C66C50
 bool ITEMMODE_EquipCursorItem(void*, void*, void*, void*, unsigned char);   // 0x0000000140C67340
@@ -237,7 +234,8 @@ void* ClientGetPlayerName(void*);   // 0x0000000140C831A0
 void ClientSetExpLoss(void*, int);   // 0x0000000140C836E0
 int sub_0000000140C83740(Object_140C83740*);   // 0x0000000140C83740
 void sub_0000000140C98D00(UNIT*, D2SeedStrc*);   // 0x0000000140C98D00
-void* sub_0000000140C98E50(int, int, int, int, Object_140C992A0_2*, void*, unsigned short, int, int, void*);   // 0x0000000140C98E50
+void* sub_0000000140C98E50(int, int, int, int, D2GameStrc*, void*, unsigned short, int, int, void*);   // 0x0000000140C98E50
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C99860(UNIT*, void*);   // 0x0000000140C99860
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
@@ -245,7 +243,7 @@ void sub_0000000140DD98E0_PlaceItem(D2GameStrc*, UNIT*, UNIT*, int, int, int, in
 // iblis: differs the caller passes 4 bytes
 
 // 0x0000000140BE5D50
-void* sub_0000000140BE5D50(Object_140BE5D50_10* pArg1, void* pArg2, int nArg3, int nArg4, void* hRoom)
+void* sub_0000000140BE5D50(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4, void* hRoom)
 {
     Object_140BE5D50 tLocal2;
     VectorConstructorIterator((long long)(&tLocal2), 16, 25, (void(*)(void*))sub_0000000140A6A010);
@@ -255,7 +253,7 @@ void* sub_0000000140BE5D50(Object_140BE5D50_10* pArg1, void* pArg2, int nArg3, i
     VectorConstructorIterator((long long)(&tLocal4), 16, 12, (void(*)(void*))sub_0000000140A6A010);
     unsigned long long nLocal5 = 0;
     unsigned long long nLocal6 = 0;
-    void* pLocal7 = INVENTORYGetHandItem((Object_140A6D450*)UNITS_GetInventory((Object_1409F4B40*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 788));
+    void* pLocal7 = INVENTORYGetHandItem((D2InventoryStrc*)UNITS_GetInventory((Object_1409F4B40*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 788));
     Object_140BE5D50_3 tLocal8;
     if (pLocal7)
     {
@@ -293,13 +291,13 @@ void* sub_0000000140BE5D50(Object_140BE5D50_10* pArg1, void* pArg2, int nArg3, i
             }
         }
         int nLocal19 = sub_00000001409F8A90((UNIT*)pLocal14);
-        unsigned char nLocal20 = (unsigned char)pArg1->n106;
+        unsigned char nLocal20 = (unsigned char)pArg1->gameVersion;
         Object_140BE5D50_11 tLocal21;
         sub_0000000140B10880(nLocal20, nLocal19, 0, (Object_140B10880*)(&tLocal21));
         Object_140BE5D50_12 tLocal22;
-        sub_0000000140B10880((unsigned char)pArg1->n106, 2, 0, (Object_140B10880*)(&tLocal22));
-        int nLocal23 = sub_00000001409F8DC0((UNIT*)pArg2, 0, pArg1->n106 != (E8)1);
-        unsigned char nLocal24 = (unsigned char)pArg1->n106;
+        sub_0000000140B10880((unsigned char)pArg1->gameVersion, 2, 0, (Object_140B10880*)(&tLocal22));
+        int nLocal23 = sub_00000001409F8DC0((UNIT*)pArg2, 0, pArg1->gameVersion != (E8)1);
+        unsigned char nLocal24 = (unsigned char)pArg1->gameVersion;
         Object_140BE5D50_13 tLocal25;
         sub_0000000140B0CE20(nLocal24, nLocal23, 0, &tLocal25);
         Object_140BE5D50_14 tLocal26 = {};
@@ -351,13 +349,13 @@ void* sub_0000000140BE5D50(Object_140BE5D50_10* pArg1, void* pArg2, int nArg3, i
         hRoom = COLLISION_GetRoomBySubTileCoordinates((ROOM*)hRoom, nArg3, nArg4);
 #line 848 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp"
         D2_ASSERT_TEXT(hRoom, "hRoom");
-        hDeadBody = sub_0000000140C98E50(0, UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 849), nArg3, nArg4, (Object_140C992A0_2*)pArg1, hRoom, 1, 17, 0, 0);
+        hDeadBody = sub_0000000140C98E50(0, UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 849), nArg3, nArg4, (D2GameStrc*)pArg1, hRoom, 1, 17, 0, 0);
 #line 850 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp"
         D2_ASSERT_TEXT(hDeadBody, "hDeadBody");
         void* pLocal36 = UnitGetClient((UNIT*)pArg2);
         UNITS_SetUnitFlag04((UNIT*)hDeadBody, 0);
         sub_0000000140C99860((UNIT*)hDeadBody, pLocal36);
-        sub_00000001409FC4B0((Object_1409FC4B0*)hDeadBody, ClientGetPlayerName(pLocal36));
+        sub_00000001409FC4B0((UNIT*)hDeadBody, ClientGetPlayerName(pLocal36));
         sub_0000000140C98D00((UNIT*)hDeadBody, (D2SeedStrc*)sub_0000000140BA5230(pArg1));
         UNITS_ChangeAnimMode(hDeadBody, 17);
         SKILLS_GetPassiveState(hDeadBody, 7, 1);
@@ -370,7 +368,7 @@ void* sub_0000000140BE5D50(Object_140BE5D50_10* pArg1, void* pArg2, int nArg3, i
         sub_0000000140A70730((Object_140A70730*)pLocal38, nLocal37, 0, 1);
         int nLocal39 = UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 866);
         void* pLocal40 = UNITS_GetInventory((Object_1409F4B40*)hDeadBody, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 866);
-        sub_0000000140A705D0((Object_140A705D0*)pLocal40, nLocal39);
+        sub_0000000140A705D0((D2InventoryStrc*)pLocal40, nLocal39);
         int nLocal41 = UnitGetIdEx((UNIT*)hDeadBody, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 868);
         int nLocal42 = UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 868);
         D2GAME_SendPacket0x8E_CorpseAssign_ToAllPlayers(pArg1, nLocal42, nLocal41, 1);
@@ -460,20 +458,20 @@ void* sub_0000000140BE5D50(Object_140BE5D50_10* pArg1, void* pArg2, int nArg3, i
         sub_0000000140A43DE0((UNIT*)pLocal72, 255);
         sub_0000000140A3F3F0((UNIT*)pLocal72, 0);
         UNITS_ChangeAnimMode(pLocal72, 3);
-        sub_00000001409F6C50((Object_1409F6C50*)pLocal72, 0);
-        sub_00000001409F6DB0((Object_1409F6DB0*)pLocal72, 0);
+        sub_00000001409F6C50((UNIT*)pLocal72, 0);
+        sub_00000001409F6DB0((UNIT*)pLocal72, 0);
         if (sub_0000000140B97050() && sub_00000001409F3980((UNIT*)pArg2, 0x1000000))
         {
             ITEMS_RemoveFromAllPlayers(pArg1, pLocal72);
             continue;
         }
         void* pLocal73;
-        UNITS_GetCoords((Object_1409F7650*)pArg2, (Object_1409F7650_1*)(&pLocal73));
+        UNITS_GetCoords((UNIT*)pArg2, (Object_1409F7650_1*)(&pLocal73));
         Object_140BE5D50_22 tLocal75;
         void* pLocal74 = sub_0000000140C05420((D2GameStrc*)pArg1, UnitGetRoom((UNIT*)pArg2), (D2CoordStrc*)(&pLocal73), (D2CoordStrc*)(&tLocal75), 1);
         if (pLocal74)
         {
-            sub_0000000140C099D0((Object_140C09890*)pArg1, pArg2, (Object_1409F84E0*)pLocal72, (ROOM*)pLocal74, tLocal75.n00, tLocal75.n04);
+            sub_0000000140C099D0((D2GameStrc*)pArg1, pArg2, (UNIT*)pLocal72, (ROOM*)pLocal74, tLocal75.n00, tLocal75.n04);
         }
         else
         {

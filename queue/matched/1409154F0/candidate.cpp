@@ -8,10 +8,9 @@
 
 struct D2StatListExStrc;
 struct UNIT;
-struct Object_1409154F0;
 struct Object_1409154F0_1;
-struct Object_1409154F0_2;
-struct Object_1409154F0
+struct D2StatEntryStrc;
+struct D2StatListExStrc
 {
     char _unk0x00[0x1C];
     int n1C;                            // 0x1C
@@ -24,10 +23,10 @@ struct Object_1409154F0_1
     int n04;                            // 0x04
     unsigned char n08;                  // 0x08
 };
-struct Object_1409154F0_2
+struct D2StatEntryStrc
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
+    int nLayerStat;                     // 0x00
+    int nValue;                         // 0x04
     unsigned char n08;                  // 0x08
 };
 
@@ -38,7 +37,7 @@ void* sub_0000000140923AA0(void*);   // 0x0000000140923AA0
 D2StatListExStrc* UNITS_GetStatListEx(UNIT*);   // 0x00000001409F4E40
 
 // 0x00000001409154F0
-int sub_00000001409154F0(void* hUnit, Object_1409154F0_2* pArg2, int nArg3)
+int sub_00000001409154F0(void* hUnit, D2StatEntryStrc* pArg2, int nArg3)
 {
 #line 3247 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
     D2_ASSERT_TEXT(hUnit, "hUnit");
@@ -46,7 +45,7 @@ int sub_00000001409154F0(void* hUnit, Object_1409154F0_2* pArg2, int nArg3)
     {
         return 0;
     }
-    Object_1409154F0* pLocal1 = (Object_1409154F0*)UNITS_GetStatListEx((UNIT*)hUnit);
+    D2StatListExStrc* pLocal1 = (D2StatListExStrc*)UNITS_GetStatListEx((UNIT*)hUnit);
     if (!pLocal1)
     {
         return 0;
@@ -64,9 +63,9 @@ int sub_00000001409154F0(void* hUnit, Object_1409154F0_2* pArg2, int nArg3)
     void* pLocal4 = sub_000000014091DC20(pLocal3, pLocal2);
     for (; pLocal3 != pLocal4; pLocal3 = (Object_1409154F0_1*)(&pLocal3->n08))
     {
-        pArg2->n00 = pLocal3->n00;
-        pArg2->n04 = pLocal3->n04;
-        pArg2 = (Object_1409154F0_2*)(&pArg2->n08);
+        pArg2->nLayerStat = pLocal3->n00;
+        pArg2->nValue = pLocal3->n04;
+        pArg2 = (D2StatEntryStrc*)(&pArg2->n08);
     }
     return sub_0000000140382210(pLocal2);
 }

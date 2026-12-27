@@ -20,7 +20,6 @@ struct Object_143FAC1D0_2;
 struct Object_143FAC1D0_3;
 struct Object_143FAC1D0_4;
 struct Object_143FAC1D0_5;
-struct Object_143FAC1D0_6;
 struct Object_143FAC1D0_7;
 struct Object_143FAC1D0_8;
 struct Object_143FAC1D0_9;
@@ -81,10 +80,10 @@ struct Object_143FAC1D0_5
     char _unk0x13B[0x81];
     unsigned char n1BC;                 // 0x1BC
 };
-struct Object_143FAC1D0_6
+struct D2ItemTypesTxt
 {
     char _unk0x00[0xE3];
-    unsigned char nE3;                  // 0xE3
+    unsigned char bE3;                  // 0xE3
 };
 struct Object_143FAC1D0_7
 {
@@ -235,14 +234,15 @@ void* sub_0000000140F44550(unsigned short);   // 0x0000000140F44550
 void* StrGetStringByKey(void*);   // 0x0000000140F44630
 void* sub_0000000140F49E70(void*, void*);   // 0x0000000140F49E70
 void* sub_00000001414B8FD0(void*);   // 0x00000001414B8FD0
-void* sub_00000001414BF590(void*);   // 0x00000001414BF590
+void* ViewAllocator(void*);   // 0x00000001414BF590
 void* sub_00000001414C0AE0(void*, void*, void*);   // 0x00000001414C0AE0
-void sub_00000001414C1C50(void*, void*, void*);   // 0x00000001414C1C50
+void ViewVector(void*, void*, void*);   // 0x00000001414C1C50
 void sub_00000001414C40E0(void*);   // 0x00000001414C40E0
-void sub_00000001414D6BB0(void*, void*);   // 0x00000001414D6BB0
+void push_back(void*, void*);   // 0x00000001414D6BB0
 void* sub_00000001434E50E0(void*);   // 0x00000001434E50E0
 void* sub_00000001434E59C0(void*);   // 0x00000001434E59C0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143FAEC00(Object_143FAEC00*, void*, void*, void*);   // 0x0000000143FAEC00
 void sub_0000000143FAEF30(void*, void*, void*, void*);   // 0x0000000143FAEF30
 void* sub_0000000143FAF780(void*);   // 0x0000000143FAF780
@@ -301,10 +301,10 @@ void sub_0000000143FAC1D0(void* pArg1)
         Object_143FAC1D0_7* UICat = 0;
         if (((int)(pLocal13->n1BC)) >= DataTablesGetNumItemUICategories(nLocal1))
         {
-            Object_143FAC1D0_6* pLocal16 = (Object_143FAC1D0_6*)DATATBLS_GetItemTypesTxtRecord(nLocal1, pLocal13->n12E);
+            D2ItemTypesTxt* pLocal16 = (D2ItemTypesTxt*)DATATBLS_GetItemTypesTxtRecord(nLocal1, pLocal13->n12E);
             if (pLocal16)
             {
-                UICat = (Object_143FAC1D0_7*)sub_000000014095E590(nLocal1, pLocal16->nE3);
+                UICat = (Object_143FAC1D0_7*)sub_000000014095E590(nLocal1, pLocal16->bE3);
                 if (!UICat)
                 {
                     void* pLocal17 = sub_0000000140F44550(pLocal13->nFC);
@@ -338,12 +338,12 @@ void sub_0000000143FAC1D0(void* pArg1)
                     void* pLocal27 = &((Object_143FAC1D0_13*)sub_0000000143FB0750(&tLocal24))->n08;
                     Object_143FAC1D0_14 tLocal28;
                     from_c_str((Object_140384160*)(&tLocal28), sub_0000000140F44550(pLocal13->nFC));
-                    sub_00000001414D6BB0(pLocal27, &tLocal28);
+                    push_back(pLocal27, &tLocal28);
                 }
                 else
                 {
                     unsigned char nLocal30;
-                    void* pLocal29 = sub_00000001414BF590(&nLocal30);
+                    void* pLocal29 = ViewAllocator(&nLocal30);
                     Object_143FAC1D0_15 tLocal31;
                     from_c_str((Object_140384160*)(&tLocal31), sub_0000000140F44550(pLocal13->nFC));
                     Object_143FAC1D0_17 tLocal32;
@@ -352,7 +352,7 @@ void sub_0000000143FAC1D0(void* pArg1)
                     *(Object_143FAC1D0_16*)(&tLocal34) = *(Object_143FAC1D0_16*)sub_00000001414C0AE0(&tLocal32, &tLocal31, (void*)(&tLocal31 + 1));
                     *(Object_143FAC1D0_16*)(&tLocal34.n18) = *(Object_143FAC1D0_16*)(&tLocal34);
                     Object_143FAC1D0_20 tLocal35;
-                    sub_00000001414C1C50(&tLocal35, &tLocal34.n18, pLocal29);
+                    ViewVector(&tLocal35, &tLocal34.n18, pLocal29);
                     void* pLocal36 = &((Object_143FAC1D0_10*)sub_0000000143FB0720(&tLocal20))->n08;
                     void* pLocal37 = sub_00000001414B8FD0(&tLocal35);
                     Object_143FAC1D0_21 tLocal38;

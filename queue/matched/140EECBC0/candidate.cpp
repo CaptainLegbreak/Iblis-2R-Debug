@@ -4,12 +4,12 @@ struct Object_1409D5AE0;
 struct Object_140EECBC0;
 struct Object_140EECBC0_1;
 struct Object_140EECBC0_2;
-struct Object_140EECBC0_3;
+struct D2GameStrc;
 struct UNIT;
-struct Object_140EECBC0_3
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140EECBC0_2
 {
@@ -40,18 +40,19 @@ int sub_00000001409DA400(unsigned char, int, int);   // 0x00000001409DA400
 int sub_00000001409DA550(unsigned char, int);   // 0x00000001409DA550
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
-void* sub_0000000140CC44A0(void*);   // 0x0000000140CC44A0
+void* AIGENERAL_GetMinionOwner(void*);   // 0x0000000140CC44A0
 int sub_0000000140EF5AA0(void*, void*, void*, int);   // 0x0000000140EF5AA0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140EF6350(void*, void*, void*, int, int);   // 0x0000000140EF6350
 
 // 0x0000000140EECBC0
-void sub_0000000140EECBC0(Object_140EECBC0_3* pArg1, UNIT* pArg2, Object_140EECBC0_1* pArg3)
+void sub_0000000140EECBC0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EECBC0_1* pArg3)
 {
     Object_140EECBC0* pLocal1 = pArg3->p00;
     pLocal1->n44 = 0;
     pLocal1->n48 = 0;
     pLocal1->n4C = 1;
-    UNIT* pLocal2 = (UNIT*)sub_0000000140CC44A0(pArg2);
+    UNIT* pLocal2 = (UNIT*)AIGENERAL_GetMinionOwner(pArg2);
     if (!pLocal2 || UnitGetType(pLocal2))
         return;
     Object_1409D5AE0* pLocal3 = (Object_1409D5AE0*)sub_00000001409D4A80(pLocal2, pArg3->p28->anBA[0], 0);
@@ -67,10 +68,10 @@ void sub_0000000140EECBC0(Object_140EECBC0_3* pArg1, UNIT* pArg2, Object_140EECB
     sub_00000001409D53C0(pArg2, 0, -1);
     int nLocal9;
     unsigned char nLocal10;
-    for (int nLocal8 = 0; nLocal8 < sub_00000001409DA550(nLocal10 = pArg1->n106, nLocal9 = UnitGetClassEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink4.cpp", 0xC70)); ++nLocal8)
+    for (int nLocal8 = 0; nLocal8 < sub_00000001409DA550(nLocal10 = pArg1->gameVersion, nLocal9 = UnitGetClassEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink4.cpp", 0xC70)); ++nLocal8)
     {
         int nLocal11 = UnitGetClassEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink4.cpp", 0xC72);
-        unsigned char nLocal12 = pArg1->n106;
+        unsigned char nLocal12 = pArg1->gameVersion;
         nLocal5 = sub_00000001409DA400(nLocal12, nLocal11, nLocal8);
         if (!sub_0000000140EF5AA0(pArg1, pLocal2, pArg2, nLocal5))
             continue;

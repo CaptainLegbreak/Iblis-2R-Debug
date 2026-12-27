@@ -6,7 +6,7 @@ struct D2ClientGlobalsStrc;
 struct Object_140384160;
 struct Object_1407BC9C0;
 struct Object_1408AF210;
-struct Object_140B000E0_2;
+struct D2HirelingDataStrc;
 struct Object_1415D8460_1;
 struct Object_1415E7330;
 struct UNIT;
@@ -113,7 +113,8 @@ void* sub_00000001407BC9C0(Object_1407BC9C0*, int);   // 0x00000001407BC9C0
 int sub_00000001408AF210(Object_1408AF210*);   // 0x00000001408AF210
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int sub_0000000140B000E0(int, UNIT*, int, int, int, Object_140B000E0_2*);   // 0x0000000140B000E0
+int sub_0000000140B000E0(int, UNIT*, int, int, int, D2HirelingDataStrc*);   // 0x0000000140B000E0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140B00630(unsigned char, int, unsigned short);   // 0x0000000140B00630
 void* sub_0000000140F44550(unsigned short);   // 0x0000000140F44550
 bool GetRenderingToHD();   // 0x000000014158F0B0
@@ -124,6 +125,7 @@ void sub_00000001416007D0(Object_1408AF210*, int, unsigned char, unsigned char);
 void* sub_000000014376F6D0(void*, int);   // 0x000000014376F6D0
 void sub_0000000143F8D7B0(void*);   // 0x0000000143F8D7B0
 void sub_0000000143F8DE40(void*, int, void*);   // 0x0000000143F8DE40
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143F8D9F0
 void sub_0000000143F8D9F0(Object_143F8D9F0_5* pArg1)
@@ -161,7 +163,7 @@ void sub_0000000143F8D9F0(Object_143F8D9F0_5* pArg1)
             int nLocal13 = sub_000000014036AEC0();
             int nLocal14 = pArg1->p168->n04;
             Object_143F8D9F0_7 tLocal15;
-            if (!sub_0000000140B000E0(!sub_000000014036B040(), sub_000000014039CEC0(sub_0000000140367E00()), nLocal14, nLocal12, nLocal13, (Object_140B000E0_2*)(&tLocal15)))
+            if (!sub_0000000140B000E0(!sub_000000014036B040(), sub_000000014039CEC0(sub_0000000140367E00()), nLocal14, nLocal12, nLocal13, (D2HirelingDataStrc*)(&tLocal15)))
             {
                 break;
             }

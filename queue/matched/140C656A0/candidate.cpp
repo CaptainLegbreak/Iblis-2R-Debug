@@ -9,14 +9,13 @@
 struct D2ClientStrc;
 struct D2DataTablesStrc;
 struct UNIT;
-struct Object_140C656A0;
+struct D2GameStrc;
 struct Object_140C656A0_1;
 struct Object_140C656A0_2;
-struct Object_140C656A0_3;
-struct Object_140C656A0
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140C656A0_2
 {
@@ -27,7 +26,7 @@ struct Object_140C656A0_1
 {
     Object_140C656A0_2 a00[64];
 };
-struct Object_140C656A0_3
+struct D2DataTablesStrc
 {
     char _unk0x00[0x14D0];
     int n14D0;                          // 0x14D0
@@ -39,10 +38,11 @@ D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x00000001409
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_0000000140B1A8E0(UNIT*, int, int, int);   // 0x0000000140B1A8E0
 void sub_0000000140C7CFC0(void*, void*, unsigned char, int, int, unsigned short);   // 0x0000000140C7CFC0
+// iblis: differs the types here are placeholders, and the code is the same
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 
 // 0x0000000140C656A0
-int D2GAME_RechargeItem(Object_140C656A0* pArg1, void* pArg2, void* pArg3)
+int D2GAME_RechargeItem(D2GameStrc* pArg1, void* pArg2, void* pArg3)
 {
 #line 2509 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
     D2_ASSERT_TEXT(pArg1 && pArg3 && UnitGetType((UNIT*)pArg3) == 4, "ptGame && hItem && UnitGetType(hItem) == UNIT_ITEM");
@@ -58,7 +58,7 @@ int D2GAME_RechargeItem(Object_140C656A0* pArg1, void* pArg2, void* pArg3)
     Object_140C656A0_1 tLocal4;
     int nLocal3 = sub_0000000140916770((UNIT*)pArg3, 204, &tLocal4, 64);
     int nLocal1 = 0;
-    Object_140C656A0_3* pLocal5 = (Object_140C656A0_3*)DataTablesGetInstance(pArg1->n106);
+    D2DataTablesStrc* pLocal5 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->gameVersion);
     int nLocal6 = 0;
     for (; nLocal6 < nLocal3; ++nLocal6)
     {

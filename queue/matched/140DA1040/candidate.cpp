@@ -6,12 +6,12 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_140DA1040;
+struct D2GameStrc;
 struct Object_140DA1040_1;
-struct Object_140DA1040
+struct D2GameStrc
 {
     char _unk0x00[0x21E0];
-    void* p21E0;                        // 0x21E0
+    void* pQuestControl;                // 0x21E0
 };
 struct Object_140DA1040_1
 {
@@ -21,9 +21,9 @@ struct Object_140DA1040_1
 
 
 // 0x0000000140DA1040
-void* QUESTS_GetGlobalSeed(Object_140DA1040* pArg1)
+void* QUESTS_GetGlobalSeed(D2GameStrc* pArg1)
 {
-    Object_140DA1040_1* pQuestHead = (Object_140DA1040_1*)pArg1->p21E0;
+    Object_140DA1040_1* pQuestHead = (Object_140DA1040_1*)pArg1->pQuestControl;
     if (pQuestHead)
     {
         return &pQuestHead->n24;

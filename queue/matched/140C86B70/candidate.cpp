@@ -10,15 +10,15 @@ struct D2ClientStrc;
 struct Object_140C90A60;
 struct ROOM;
 struct UNIT;
-struct Object_140C86B70;
-struct Object_140C86B70
+struct D2ClientStrc
 {
     char _unk0x00[0x2BC];
     int n2BC;                           // 0x2BC
-    void* p2C0;                         // 0x2C0
+    void* hRoom;                        // 0x2C0
 };
 
-int DUNGEON_GetLevelIdFromRoom(ROOM*);   // 0x000000014090C630
+int RoomGetLevelID(ROOM*);   // 0x000000014090C630
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409133C0(UNIT*, void*, void(*)(void*,int,int,void*,short));   // 0x00000001409133C0
 int sub_00000001409F3980(UNIT*, unsigned int);   // 0x00000001409F3980
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
@@ -34,7 +34,7 @@ void sub_0000000140D7E2E0(void*, void*, int, int);   // 0x0000000140D7E2E0
 void sub_0000000140D9BB60(void*, int, int, void*);   // 0x0000000140D9BB60
 
 // 0x0000000140C86B70
-void sub_0000000140C86B70(void* ptGame, Object_140C86B70* ptClient)
+void sub_0000000140C86B70(void* ptGame, D2ClientStrc* ptClient)
 {
 #line 1765 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     D2_ASSERT_TEXT(ptGame, "ptGame");
@@ -45,7 +45,7 @@ void sub_0000000140C86B70(void* ptGame, Object_140C86B70* ptClient)
         return;
     }
     void* pLocal1 = ptClient;
-    void* pLocal2 = ptClient->p2C0;
+    void* pLocal2 = ptClient->hRoom;
     void* pLocal3 = CLIENTS_GetPlayerFromClient((D2ClientStrc*)pLocal1, 0);
     if (!pLocal3 || !pLocal2)
     {
@@ -63,8 +63,8 @@ void sub_0000000140C86B70(void* ptGame, Object_140C86B70* ptClient)
     ++ptClient->n2BC;
     if (pLocal2 != pLocal4)
     {
-        int nLocal5 = DUNGEON_GetLevelIdFromRoom((ROOM*)pLocal2);
-        int nLocal6 = DUNGEON_GetLevelIdFromRoom((ROOM*)pLocal4);
+        int nLocal5 = RoomGetLevelID((ROOM*)pLocal2);
+        int nLocal6 = RoomGetLevelID((ROOM*)pLocal4);
         if (nLocal5 != nLocal6)
         {
             sub_0000000140D9BB60(ptGame, nLocal5, nLocal6, pLocal3);

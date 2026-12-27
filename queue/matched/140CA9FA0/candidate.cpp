@@ -1,7 +1,7 @@
 // In a terror zone: raises a boss's level to the zone's, and gives another monster the zone's modifier.
 struct Object_140ADBD30;
 struct Object_140CAB2E0;
-struct Object_140D8A3C0;
+struct D2GameStrc;
 struct ROOM;
 struct UNIT;
 // iblis: std:c++17
@@ -51,13 +51,15 @@ extern UModFunction gapfnAuraEnchanted[];   // 0x00000001499CFDD0
 bool sub_0000000140A80E70(void*, unsigned char);   // 0x0000000140A80E70
 int sub_0000000140ADBD30(Object_140ADBD30*, UNIT*);   // 0x0000000140ADBD30
 int RoomGetLevelID(void*);   // 0x000000014090C630
-int sub_0000000140D8A3C0(Object_140D8A3C0*, int, unsigned char, int);   // 0x0000000140D8A3C0
+int sub_0000000140D8A3C0(D2GameStrc*, int, unsigned char, int);   // 0x0000000140D8A3C0
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 const int& sub_0000000140502C70(const int& nValue, const int& nLowest, const int& nHighest);   // 0x0000000140502C70
 // iblis: differs it is a clamp on numbers
 bool sub_0000000140E04800(void*, void*);   // 0x0000000140E04800
 void sub_0000000140E04850(void*, void*);   // 0x0000000140E04850
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140D8A7C0(D2GameStrc* ptGame, int nLevelId);   // 0x0000000140D8A7C0
 // iblis: differs the records it takes are written out in this unit
 int DataTablesGetNumMonUniqueMods(unsigned char);   // 0x00000001406962B0
@@ -80,7 +82,7 @@ void MONSTERUNIQUE_ApplyTerrorZone(D2GameStrc* ptGame, UNIT* hUnit, ROOM* hRoom,
     int nLevelId = RoomGetLevelID(hRoom);
     if (bBoss && !bUnique)
     {
-        int nZoneLevel = sub_0000000140D8A3C0((Object_140D8A3C0*)ptGame, nLevelId, ptGame->bDifficultyLevel, (D2DataSet)ptGame->gameVersion != D2DataSet::Classic) + 3;
+        int nZoneLevel = sub_0000000140D8A3C0((D2GameStrc*)ptGame, nLevelId, ptGame->bDifficultyLevel, (D2DataSet)ptGame->gameVersion != D2DataSet::Classic) + 3;
         int nOldLevel = StatsGetCurrentStat(hUnit, 12, 0);
         int nHighest = D2_MAX(nZoneLevel, nOldLevel);
         int nLevel = sub_0000000140502C70(nOldLevel + 3, nOldLevel, nHighest);

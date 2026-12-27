@@ -6,7 +6,7 @@ enum
     UNIT_PLAYER = 0,
     INVALID_BYTE_LINK = 255,
 };
-struct Object_1404A0540;
+struct D2LevelsTxt;
 struct Object_1404A0540_1;
 struct UNIT;
 struct Object_1404A0540_1
@@ -14,10 +14,10 @@ struct Object_1404A0540_1
     int n00;                                // 0x00
     int n04;                                // 0x04
 };
-struct Object_1404A0540
+struct D2LevelsTxt
 {
     char _unk0x00[0xD];
-    unsigned char n0D;                      // 0x0D
+    unsigned char nAct;                 // 0x0D
 };
 struct UNIT
 {
@@ -31,7 +31,8 @@ int sub_000000014050C9A0(int, int);   // 0x000000014050C9A0
 int sub_000000014050CA20();   // 0x000000014050CA20
 int sub_000000014050E060(int);   // 0x000000014050E060
 int sub_00000001409A5180(void*, int, int);   // 0x00000001409A5180
-void* sub_00000001409AF180(unsigned char, int);   // 0x00000001409AF180
+// iblis: differs the types here are placeholders, and the code is the same
+void* DATATBLS_GetLevelsTxtRecord(unsigned char, int);   // 0x00000001409AF180
 void* sub_00000001409AF830(unsigned char, int);   // 0x00000001409AF830
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
@@ -54,8 +55,8 @@ bool sub_00000001404A0540(UNIT* player, UNIT* townPortal)
     unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)player);
 #line 1982 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
     D2_ASSERT(townPortal->portalDestLevelId != INVALID_BYTE_LINK);
-    Object_1404A0540* pLocal4 = (Object_1404A0540*)sub_00000001409AF180(nLocal3, townPortal->portalDestLevelId);
-    if (!pLocal4 || sub_000000014036B040() && pLocal4->n0D == 4)
+    D2LevelsTxt* pLocal4 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(nLocal3, townPortal->portalDestLevelId);
+    if (!pLocal4 || sub_000000014036B040() && pLocal4->nAct == 4)
         return false;
     if (!bLocal2)
     {

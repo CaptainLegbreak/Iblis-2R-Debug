@@ -6,13 +6,12 @@ enum
     AREA_DAMAGE_BONUS_MIN_RADIUS_SQ = 5,
 };
 struct D2SkillsTxt;
-struct Object_1401B5340;
-struct Object_140E3B090;
 struct UNIT;
-struct Object_140E3B090
+struct D2GameStrc;
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct D2SkillsTxt
 {
@@ -27,14 +26,16 @@ int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 float cosf(float);   // 0x00000001403961C0
 float sub_000000014057FE60(float, float, float);   // 0x000000014057FE60
-int sub_00000001409EA270(int, int, int, int);   // 0x00000001409EA270
+int PATH_ComputeSquaredDistance(int, int, int, int);   // 0x00000001409EA270
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
-void sub_0000000140C23FC0(void*, float);   // 0x0000000140C23FC0
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
+void SUNITDMG_ScaleDamage(void*, float);   // 0x0000000140C23FC0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140E3B020(int);   // 0x0000000140E3B020
 
 // 0x0000000140E3B090
-void sub_0000000140E3B090(Object_140E3B090* pArg1, UNIT* attacker, UNIT* target, int nArg4, int nArg5, void* pArg6)
+void sub_0000000140E3B090(D2GameStrc* pArg1, UNIT* attacker, UNIT* target, int nArg4, int nArg5, void* pArg6)
 {
 #line 667 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
     D2_ASSERT(attacker);
@@ -56,8 +57,8 @@ void sub_0000000140E3B090(Object_140E3B090* pArg1, UNIT* attacker, UNIT* target,
     int nLocal4 = UnitGetGameY(attacker);
     int nLocal5 = UnitGetGameX(target);
     int nLocal6 = UnitGetGameY(target);
-    int nLocal7 = sub_00000001409EA270(nLocal3, nLocal4, nLocal5, nLocal6);
-    int nLocal8 = sub_0000000140AE7590(pArg1->n106, (Object_1401B5340*)attacker, skillData->dwAuraRangeCalc, nArg4, nArg5);
+    int nLocal7 = PATH_ComputeSquaredDistance(nLocal3, nLocal4, nLocal5, nLocal6);
+    int nLocal8 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)attacker, skillData->dwAuraRangeCalc, nArg4, nArg5);
     int maxRadiusSq = nLocal8 * nLocal8;
     if (maxRadiusSq <= 5)
     {
@@ -72,5 +73,5 @@ void sub_0000000140E3B090(Object_140E3B090* pArg1, UNIT* attacker, UNIT* target,
         float fLocal11 = (fLocal9 - fLocal10) / ((float)nLocal8 - fLocal10);
         fLocal2 = sub_000000014057FE60(fLocal1, 0.0f, fLocal11);
     }
-    sub_0000000140C23FC0(pArg6, 1.0f + fLocal2);
+    SUNITDMG_ScaleDamage(pArg6, 1.0f + fLocal2);
 }

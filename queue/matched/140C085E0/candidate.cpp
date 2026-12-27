@@ -1,7 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct D2UnitStrc;
-struct Object_140E03880;
+struct D2GameStrc;
 struct UNIT;
 struct Object_140C085E0;
 struct Object_140C085E0
@@ -11,8 +11,10 @@ struct Object_140C085E0
 };
 
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
-void sub_0000000140C98F80(Object_140E03880*, D2UnitStrc*);   // 0x0000000140C98F80
+void sub_0000000140C98F80(D2GameStrc*, D2UnitStrc*);   // 0x0000000140C98F80
+// iblis: differs the types here are placeholders, and the code is the same
 void* SUNIT_GetNextUnitFromList(void*);   // 0x0000000140C99A20
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140C085E0
 void sub_0000000140C085E0(Object_140C085E0* pArg1)
@@ -25,7 +27,7 @@ void sub_0000000140C085E0(Object_140C085E0* pArg1)
         {
             if (UnitGetMode((UNIT const*)pLocal2) != 6)
             {
-                sub_0000000140C98F80((Object_140E03880*)pArg1, (D2UnitStrc*)pLocal2);
+                sub_0000000140C98F80((D2GameStrc*)pArg1, (D2UnitStrc*)pLocal2);
                 pLocal2 = (void*)pArg1->a2E38[nLocal1];
             }
             else

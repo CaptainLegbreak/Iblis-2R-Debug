@@ -3,7 +3,7 @@
 struct D2GameStrc;
 struct D2SearchStrc;
 struct Object_140C9ED20;
-struct Object_140EE0DE0;
+struct D2SkillsTxt;
 struct Object_140EE0DE0_1;
 struct Object_140EE0DE0_2;
 struct Search_140466350;
@@ -11,15 +11,15 @@ struct UNIT;
 struct Object_140EE0DE0_2
 {
     void* p00;                              // 0x00
-    Object_140EE0DE0* p08;                  // 0x08
+    D2SkillsTxt* p08;                   // 0x08
     void* _unk0x10[1];
 };
 struct Object_140EE0DE0_1
 {
     void* p00;                              // 0x00
-    Object_140EE0DE0* p08;                  // 0x08
+    D2SkillsTxt* p08;                   // 0x08
 };
-struct Object_140EE0DE0
+struct D2SkillsTxt
 {
     char _unk0x00[0x24];
     unsigned char an24[1];                  // 0x24
@@ -29,28 +29,31 @@ struct Object_140EE0DE0
 struct D2SearchStrc
 {
     void* p00;                              // 0x00
-    Object_140EE0DE0* p08;                  // 0x08
+    D2SkillsTxt* p08;                   // 0x08
 };
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
-void* sub_0000000140CC44A0(void*);   // 0x0000000140CC44A0
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
+void* AIGENERAL_GetMinionOwner(void*);   // 0x0000000140CC44A0
 void sub_0000000140D77FF0(D2GameStrc*, UNIT*, void(*)(void*,void*,UNIT*,Search_140466350*), D2SearchStrc*, bool);   // 0x0000000140D77FF0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140D87110(Object_140C9ED20*, UNIT*, void(*)(void*,void*,void*), void*);   // 0x0000000140D87110
 void sub_0000000140EE0CE0(void*, void*, void*);   // 0x0000000140EE0CE0
 void sub_0000000140EE0D50(void*, void*, UNIT*, Search_140466350*);   // 0x0000000140EE0D50
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140EE0DA0(void*, UNIT*, D2SearchStrc*);   // 0x0000000140EE0DA0
 void* sub_0000000140EE7610(void*);   // 0x0000000140EE7610
 
 // 0x0000000140EE0DE0
-void* sub_0000000140EE0DE0(Object_140C9ED20* pArg1, UNIT* pArg2, Object_140EE0DE0* pArg3)
+void* sub_0000000140EE0DE0(Object_140C9ED20* pArg1, UNIT* pArg2, D2SkillsTxt* pArg3)
 {
     if (pArg2)
     {
-        UNIT* pLocal1 = (UNIT*)sub_0000000140CC44A0(pArg2);
-        if (pLocal1 && !StatsGetState(pLocal1, pArg3->nA0) && pArg3->an24[3] & gdwBitMasks[2])
+        UNIT* pLocal1 = (UNIT*)AIGENERAL_GetMinionOwner(pArg2);
+        if (pLocal1 && !StatsGetState_1409D1C80(pLocal1, pArg3->nA0) && pArg3->an24[3] & gdwBitMasks[2])
             return pLocal1;
-        if (!StatsGetState(pArg2, pArg3->nA0))
+        if (!StatsGetState_1409D1C80(pArg2, pArg3->nA0))
             return pArg2;
         if (pLocal1)
         {

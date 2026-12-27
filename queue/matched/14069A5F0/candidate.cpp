@@ -6,7 +6,7 @@ struct Object_140384160;
 struct Object_14040DFB0;
 struct Object_14069E5D0;
 struct Object_1409F4B40;
-struct Object_140A6D450;
+struct D2InventoryStrc;
 struct Object_1415B0380_1;
 struct UNIT;
 struct Object_14069A5F0;
@@ -76,12 +76,13 @@ void* c_str(void*);   // 0x000000014033DC20
 int sub_0000000140367E00();   // 0x0000000140367E00
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 void* sub_000000014040DFB0(Object_14040DFB0*);   // 0x000000014040DFB0
-void* sub_00000001404109E0(void*, void*, ...);   // 0x00000001404109E0
+void* Format(void*, void*, ...);   // 0x00000001404109E0
 void* sub_00000001404D5BA0(int, unsigned char);   // 0x00000001404D5BA0
 void* sub_000000014069E3F0(void*, void*);   // 0x000000014069E3F0
 void sub_000000014069E5D0(Object_14069E5D0*, void*, unsigned long long);   // 0x000000014069E5D0
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140F44550(unsigned short);   // 0x0000000140F44550
 void* StrGetStringByKey(Object_140384160);   // 0x0000000140F44630
 // iblis: differs an object is passed by value
@@ -107,7 +108,7 @@ void Draw_14069A5F0(Object_14069A5F0_1* pArg1)
     unsigned long long nLocal2 = strlen((const char*)c_str(&pArg1->n08));
     void* pLocal3 = c_str(&pArg1->n08);
     sub_000000014069E5D0((Object_14069E5D0*)(&tLocal1), pLocal3, nLocal2);
-    if (pArg1->n1D4 && sub_0000000143701630() - pArg1->n1D4 >= pArg1->n1A0 && !INVENTORYGetHandItem((Object_140A6D450*)UNITS_GetInventory((Object_1409F4B40*)sub_000000014039CEC0(sub_0000000140367E00()), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HireablesPanel.cpp", 254)))
+    if (pArg1->n1D4 && sub_0000000143701630() - pArg1->n1D4 >= pArg1->n1A0 && !INVENTORYGetHandItem((D2InventoryStrc*)UNITS_GetInventory((Object_1409F4B40*)sub_000000014039CEC0(sub_0000000140367E00()), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HireablesPanel.cpp", 254)))
     {
         void* pLocal4 = sub_00000001404D5BA0(54, 1);
         if (pLocal4)
@@ -115,7 +116,7 @@ void Draw_14069A5F0(Object_14069A5F0_1* pArg1)
             Group_14069A5F0_5 tGroup5;
 
             InlineString16(&tGroup5.tLocal5);
-            sub_00000001404109E0(&tGroup5.tLocal5, sub_0000000140F44550(0x58A3), pLocal4);
+            Format(&tGroup5.tLocal5, sub_0000000140F44550(0x58A3), pLocal4);
             sub_000000014033D8E0(&tGroup5.tLocal5, StrGetStringByKey(Object_140384160((void*)"newline")));
             sub_000000014033D8E0(&tGroup5.tLocal5, sub_0000000140F44550(0x58A2));
             sub_000000014040DFB0((Object_14040DFB0*)(&tGroup5.tLocal6));

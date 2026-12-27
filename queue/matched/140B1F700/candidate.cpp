@@ -11,18 +11,17 @@ struct D2StatListStrc;
 struct Object_140915220;
 struct UNIT;
 struct Object_140B1F700;
-struct Object_140B1F700_1;
 struct Object_140B1F700
 {
     char _unk0x00[0x8];
     int n08;                            // 0x08
     int n0C;                            // 0x0C
 };
-struct Object_140B1F700_1
+struct D2ItemsTxt
 {
     char _unk0x00[0x10F];
-    unsigned char n10F;                 // 0x10F
-    unsigned char n110;                 // 0x110
+    unsigned char nMinDamage;           // 0x10F
+    unsigned char nMaxDamage;           // 0x110
     char _unk0x111[0x3];
     unsigned char n114;                 // 0x114
 };
@@ -50,21 +49,21 @@ int ITEMMODS_AssignStatPair(unsigned char nArg1, int nArg2, void* pArg3, void* p
     sub_0000000140B1D5A0(nLocal4, &nLocal2);
     if (nArg6 == 21)
     {
-        Object_140B1F700_1* pLocal5;
+        D2ItemsTxt* pLocal5;
         if (pArg3 && UnitGetType((UNIT*)pArg3) == 4)
         {
-            pLocal5 = (Object_140B1F700_1*)DataTables_GetItemsTxt(nArg1, UnitGetClassEx((UNIT*)pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp", 0x449));
+            pLocal5 = (D2ItemsTxt*)DataTables_GetItemsTxt(nArg1, UnitGetClassEx((UNIT*)pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp", 0x449));
         }
         else
         {
-            pLocal5 = (Object_140B1F700_1*)DataTables_GetItemsTxt(nArg1, UnitGetClassEx((UNIT*)pArg4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp", 0x44B));
+            pLocal5 = (D2ItemsTxt*)DataTables_GetItemsTxt(nArg1, UnitGetClassEx((UNIT*)pArg4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp", 0x44B));
         }
-        if (!ITEMSIsA((UNIT*)pArg4, 45) || pLocal5->n110 || !pLocal5->n114)
+        if (!ITEMSIsA((UNIT*)pArg4, 45) || pLocal5->nMaxDamage || !pLocal5->n114)
         {
             sub_0000000140B1D8E0(nArg1, nArg2, pArg3, pArg4, nLocal1, 21, nArg7, 0, nArg8, nArg9, pArg10);
             sub_0000000140B1D8E0(nArg1, nArg2, pArg3, pArg4, nLocal2, 22, nArg7, 0, nArg8, nArg9, pArg10);
         }
-        if (!ITEMSIsA((UNIT*)pArg4, 45) || pLocal5->n114 || !pLocal5->n10F)
+        if (!ITEMSIsA((UNIT*)pArg4, 45) || pLocal5->n114 || !pLocal5->nMinDamage)
         {
             sub_0000000140B1D8E0(nArg1, nArg2, pArg3, pArg4, nLocal1, 23, nArg7, 0, nArg8, nArg9, pArg10);
             sub_0000000140B1D8E0(nArg1, nArg2, pArg3, pArg4, nLocal2, 24, nArg7, 0, nArg8, nArg9, pArg10);

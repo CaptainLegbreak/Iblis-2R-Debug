@@ -7,7 +7,7 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2SeedStrc;
-struct Object_140E79290;
+struct D2ItemCreateStrc;
 struct UNIT;
 struct Object_140E7BDC0;
 struct Object_140E7BDC0
@@ -31,10 +31,12 @@ void sub_0000000140A3FD80(UNIT*, short, int);   // 0x0000000140A3FD80
 void sub_0000000140A3FF10(UNIT*, unsigned short);   // 0x0000000140A3FF10
 void sub_0000000140A400A0(UNIT*, unsigned short);   // 0x0000000140A400A0
 void ItemSetFlags(UNIT*, int, int);   // 0x0000000140A40250
+// iblis: differs the types here are placeholders, and the code is the same
 int ITEMSGetType(void*);   // 0x0000000140A42620
 void sub_0000000140B1AF00(int, void*, void*, void*, int, int);   // 0x0000000140B1AF00
 int sub_0000000140C16730(void*, int, int);   // 0x0000000140C16730
-void sub_0000000140E79290(UNIT*, Object_140E79290*);   // 0x0000000140E79290
+void sub_0000000140E79290(UNIT*, D2ItemCreateStrc*);   // 0x0000000140E79290
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned short ITEMS_RollTemperedItemAffix(void*, int);   // 0x0000000140E79510
 unsigned short sub_0000000140E7B110(UNIT*, int, int, int, int, int, int);   // 0x0000000140E7B110
 // iblis: differs the caller passes 4 bytes
@@ -149,6 +151,6 @@ int ITEMS_RollRareItemNew(void* pArg1, Object_140E7BDC0* pArg2)
             sub_0000000140B1AF00(0, 0, pArg1, pLocal16, 0, 0);
         }
     }
-    sub_0000000140E79290((UNIT*)pArg1, (Object_140E79290*)pArg2);
+    sub_0000000140E79290((UNIT*)pArg1, (D2ItemCreateStrc*)pArg2);
     return 1;
 }

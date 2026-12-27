@@ -2,13 +2,12 @@
 
 struct D2ItemsTxt;
 struct Object_1409F4B40;
-struct Object_140A6F700;
+struct D2InventoryStrc;
 struct UNIT;
-struct Object_140550150;
-struct Object_140550150
+struct D2ItemsTxt
 {
     char _unk0x00[0x12E];
-    short n12E;                         // 0x12E
+    short nGemOffset;                   // 0x12E
 };
 
 int sub_0000000140367E00();   // 0x0000000140367E00
@@ -29,7 +28,8 @@ int sub_0000000140A47F70(UNIT*);   // 0x0000000140A47F70
 unsigned char sub_0000000140A47FA0(UNIT*);   // 0x0000000140A47FA0
 bool sub_0000000140A48100(UNIT*, int);   // 0x0000000140A48100
 unsigned char sub_0000000140A481F0(UNIT*, int, void*);   // 0x0000000140A481F0
-int sub_0000000140A6F700(Object_140A6F700*);   // 0x0000000140A6F700
+int sub_0000000140A6F700(D2InventoryStrc*);   // 0x0000000140A6F700
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140550150
 bool sub_0000000140550150(void* pArg1, void* pArg2, unsigned char nArg3)
@@ -58,17 +58,17 @@ bool sub_0000000140550150(void* pArg1, void* pArg2, unsigned char nArg3)
     {
         return false;
     }
-    if ((unsigned int)sub_0000000140A6F700((Object_140A6F700*)UNITS_GetInventory((Object_1409F4B40*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x417)) >= (unsigned int)sub_0000000140A47920((UNIT*)pArg2))
+    if ((unsigned int)sub_0000000140A6F700((D2InventoryStrc*)UNITS_GetInventory((Object_1409F4B40*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x417)) >= (unsigned int)sub_0000000140A47920((UNIT*)pArg2))
     {
         return false;
     }
     if (sub_0000000140A47FA0((UNIT*)pArg1))
     {
         unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-        Object_140550150* pLocal2 = (Object_140550150*)DataTables_GetItemsTxt(nLocal1, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x421));
+        D2ItemsTxt* pLocal2 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal1, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x421));
         if (pLocal2)
         {
-            int nLocal3 = pLocal2->n12E;
+            int nLocal3 = pLocal2->nGemOffset;
             void* pLocal4 = sub_000000014039CEC0(sub_0000000140367E00());
             if (sub_0000000140554BF0(pArg2) ? sub_0000000140A481F0((UNIT*)pLocal4, nLocal3, 0) : (unsigned char)sub_0000000140A48100((UNIT*)pArg2, nLocal3))
             {

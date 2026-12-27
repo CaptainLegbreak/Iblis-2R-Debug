@@ -4,9 +4,9 @@ struct D2ClientStrc;
 struct D2PlayerDataStrc;
 struct Object_140C9ED20;
 struct Object_140D77E60;
-struct Object_140D77E60_1;
+struct D2PetTypeTxt;
 struct UNIT;
-struct Object_140D77E60_1
+struct D2PetTypeTxt
 {
     char _unk0x00[0x4];
     unsigned char an04[1];                  // 0x04
@@ -34,11 +34,13 @@ unsigned long long sub_0000000140512730(unsigned char, int);   // 0x000000014051
 // iblis: differs eight bytes of the result are used here
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
 D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
-void sub_0000000140C77800(void*, void*);   // 0x0000000140C77800
+void SCMD_SendUnitLifeAndPositionUpdate(void*, void*);   // 0x0000000140C77800
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 void* sub_0000000140D78CD0(unsigned char, void*, int);   // 0x0000000140D78CD0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140D7AB30(void*, void*, void*);   // 0x0000000140D7AB30
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140D77E60
 void sub_0000000140D77E60(Object_140C9ED20* pArg1, UNIT* pArg2)
@@ -54,7 +56,7 @@ void sub_0000000140D77E60(Object_140C9ED20* pArg1, UNIT* pArg2)
         Object_140D77E60** pLocal5 = (Object_140D77E60**)sub_0000000140D78CD0(pArg1->n106, pLocal2, nLocal4);
         if (!pLocal5)
             continue;
-        Object_140D77E60_1* pLocal6 = (Object_140D77E60_1*)sub_0000000140512730(pArg1->n106, nLocal4);
+        D2PetTypeTxt* pLocal6 = (D2PetTypeTxt*)sub_0000000140512730(pArg1->n106, nLocal4);
         if (!pLocal6)
             continue;
         if (!(pLocal6->an04[0] & gdwBitMasks[2]))
@@ -66,7 +68,7 @@ void sub_0000000140D77E60(Object_140C9ED20* pArg1, UNIT* pArg2)
             {
                 void* pLocal8 = SUNIT_GetServerUnit(pArg1, 1, pLocal7->n04);
                 if (pLocal8)
-                    sub_0000000140C77800(pLocal3, pLocal8);
+                    SCMD_SendUnitLifeAndPositionUpdate(pLocal3, pLocal8);
             }
             pLocal7 = pLocal7->p18;
         }

@@ -9,7 +9,6 @@
 
 struct D2StatListExStrc;
 struct Object_1409120C0;
-struct Object_1409176B0;
 struct UNIT;
 struct Object_1409120C0
 {
@@ -19,19 +18,16 @@ struct Object_1409120C0
 struct D2StatListExStrc
 {
     char _unk0x00[0x1C];
-    int n1C;                                // 0x1C
-    char _unk0x20[0x70];
-    Object_1409176B0* p90;                  // 0x90
-};
-struct Object_1409176B0
-{
-    char _unk0x00[0x20];
-    int n20;                                // 0x20
+    int n1C;                            // 0x1C
+    int n20;                            // 0x20
     char _unk0x24[0x44];
-    Object_1409176B0* p68;                  // 0x68
+    D2StatListExStrc* p68;              // 0x68
+    char _unk0x70[0x20];
+    D2StatListExStrc* p90;              // 0x90
 };
 
-void* sub_00000001409176B0(Object_1409176B0*);   // 0x00000001409176B0
+void* sub_00000001409176B0(D2StatListExStrc*);   // 0x00000001409176B0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014091D8F0(void*, void*, void*);   // 0x000000014091D8F0
 void* sub_00000001409226C0(void*);   // 0x00000001409226C0
 void* sub_0000000140922970(void*);   // 0x0000000140922970
@@ -51,7 +47,7 @@ void sub_00000001409120C0(UNIT* unit, int nArg2, void* pArg3)
     if (!(pLocal1->n1C & 0x80000000))
         return;
     int nLocal2 = nArg2 << 16;
-    for (Object_1409176B0* pLocal3 = pLocal1->p90; pLocal3; pLocal3 = pLocal3->p68)
+    for (D2StatListExStrc* pLocal3 = pLocal1->p90; pLocal3; pLocal3 = pLocal3->p68)
     {
         void* pLocal4 = sub_00000001409176B0(pLocal3);
         void* pLocal5 = pLocal4;

@@ -15,15 +15,13 @@ struct Object_140C16F40;
 struct Object_140C18400_1;
 struct Object_140C9BA40;
 struct Object_140C9ED20;
-struct Object_140E03880;
 struct UNIT;
-struct Object_140D78B10;
 struct Object_140D78B10_1;
 struct Object_140D78B10_2;
-struct Object_140D78B10
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140D78B10_1
 {
@@ -44,7 +42,8 @@ void sub_00000001409F45B0(void*, int);   // 0x00000001409F45B0
 void MONSTERMODE_GetModeChangeInfo(void*, int, Object_140C16DB0*);   // 0x0000000140C16DB0
 int D2GAME_ModeChange(Object_140C18400_1*, Object_140C16F40*, int);   // 0x0000000140C16F40
 void sub_0000000140C1F650(D2GameStrc*, UNIT*, UNIT*, int);   // 0x0000000140C1F650
-void sub_0000000140C98F80(Object_140E03880*, D2UnitStrc*);   // 0x0000000140C98F80
+void sub_0000000140C98F80(D2GameStrc*, D2UnitStrc*);   // 0x0000000140C98F80
+// iblis: differs the types here are placeholders, and the code is the same
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 UNIT* SUNIT_GetOwner(void*, void*);   // 0x0000000140C99D50
 void sub_0000000140C9BA40(Object_140C9BA40*, void(*)(void*,void*,void*), void*);   // 0x0000000140C9BA40
@@ -53,7 +52,7 @@ void sub_0000000140D78A80(void*, void*, void*);   // 0x0000000140D78A80
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x0000000140D78B10
-void PLAYERPETS_KillPet(Object_140D78B10* pArg1, int nArg2)
+void PLAYERPETS_KillPet(D2GameStrc* pArg1, int nArg2)
 {
     void* pLocal1 = SUNIT_GetServerUnit((Object_140C9ED20*)pArg1, 1, nArg2);
     if (pLocal1)
@@ -63,13 +62,13 @@ void PLAYERPETS_KillPet(Object_140D78B10* pArg1, int nArg2)
         {
 #line 95 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
             BC_VERIFY_TEXT(!pLocal1, "!hPet");
-            sub_0000000140C98F80((Object_140E03880*)pArg1, (D2UnitStrc*)pLocal1);
+            sub_0000000140C98F80((D2GameStrc*)pArg1, (D2UnitStrc*)pLocal1);
         }
         else
         {
             sub_00000001409F45B0(pLocal1, 1);
             int nLocal2 = UnitGetClassEx((UNIT*)pLocal1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp", 102);
-            unsigned char nLocal3 = pArg1->n106;
+            unsigned char nLocal3 = pArg1->gameVersion;
             if (sub_000000014041E790(nLocal3, nLocal2, 15))
             {
                 sub_0000000140C1F650((D2GameStrc*)pArg1, (UNIT*)pLocal1, 0, 0);

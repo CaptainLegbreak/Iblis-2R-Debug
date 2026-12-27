@@ -1,7 +1,6 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct D2DataTablesStrc;
-struct Object_140969060;
 struct Object_140969060_1;
 struct BinField
 {
@@ -11,7 +10,7 @@ struct BinField
     long long nOffset;
     void* pLink;
 };
-struct Object_140969060
+struct D2DataTablesStrc
 {
     char _unk0x00[0x16A0];
     unsigned char n16A0;                // 0x16A0
@@ -29,7 +28,7 @@ void sub_000000014098B3E0(void*, void*);   // 0x000000014098B3E0
 // 0x0000000140969060
 void DATATBLS_LoadItemRatioTxt(unsigned char nArg1)
 {
-    Object_140969060* pLocal1 = (Object_140969060*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     BinField aLocal3[] = 
     {
         {"Version", 3, 0, 64, nullptr},

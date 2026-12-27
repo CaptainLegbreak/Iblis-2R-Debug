@@ -10,25 +10,23 @@ struct D2ItemTypesTxt;
 struct D2ItemsTxt;
 struct D2SeedStrc;
 struct UNIT;
-struct Object_140C10B30;
-struct Object_140C10B30_1;
-struct Object_140C10B30_2;
+struct D2GameStrc;
 struct Object_140C10B30_3;
-struct Object_140C10B30
+struct D2GameStrc
 {
     char _unk0x00[0x104];
-    unsigned char n104;                 // 0x104
+    unsigned char bDifficultyLevel;     // 0x104
     char _unk0x105[0x1];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
-struct Object_140C10B30_1
+struct D2ItemTypesTxt
 {
     char _unk0x00[0x14];
     unsigned char n14;                  // 0x14
     unsigned char n15;                  // 0x15
     unsigned char n16;                  // 0x16
 };
-struct Object_140C10B30_2
+struct D2ItemsTxt
 {
     char _unk0x00[0x10D];
     unsigned char n10D;                 // 0x10D
@@ -66,17 +64,17 @@ int sub_0000000140C109F0(UNIT*);   // 0x0000000140C109F0
 int ITEMS_GetDiminishedMagicFind(int, int, int);   // 0x0000000140C10AE0
 
 // 0x0000000140C10B30
-int ITEMS_RollDropQuality(Object_140C10B30* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, void* pArg6)
+int ITEMS_RollDropQuality(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, void* pArg6)
 {
     int nLocal1 = 0;
     int nLocal2 = 0;
-    Object_140C10B30_2* pLocal3 = (Object_140C10B30_2*)DataTables_GetItemsTxt(pArg1->n106, nArg5);
+    D2ItemsTxt* pLocal3 = (D2ItemsTxt*)DataTables_GetItemsTxt(pArg1->gameVersion, nArg5);
     if (!pLocal3)
     {
         return 0;
     }
-    int nLocal4 = ITEMS_GetItemTypeFromItemId(pArg1->n106, nArg5);
-    Object_140C10B30_1* pLocal5 = (Object_140C10B30_1*)DATATBLS_GetItemTypesTxtRecord(pArg1->n106, nLocal4);
+    int nLocal4 = ITEMS_GetItemTypeFromItemId(pArg1->gameVersion, nArg5);
+    D2ItemTypesTxt* pLocal5 = (D2ItemTypesTxt*)DATATBLS_GetItemTypesTxtRecord(pArg1->gameVersion, nLocal4);
     if (!pLocal5)
     {
         return 0;
@@ -93,7 +91,7 @@ int ITEMS_RollDropQuality(Object_140C10B30* pArg1, void* pArg2, void* pArg3, int
     {
         return 7;
     }
-    Object_140C10B30_3* ptRatio = (Object_140C10B30_3*)sub_000000014095E9F0(pArg1->n106, nArg5, pArg1->n104, 100);
+    Object_140C10B30_3* ptRatio = (Object_140C10B30_3*)sub_000000014095E9F0(pArg1->gameVersion, nArg5, pArg1->bDifficultyLevel, 100);
 #line 4009 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp"
     D2_ASSERT_TEXT(ptRatio, "ptRatio");
     int nLocal7 = nArg4 - pLocal3->n10D;

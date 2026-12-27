@@ -2,13 +2,13 @@
 
 struct Object_140C9ED20;
 struct UNIT;
-struct Object_140D7AB30;
+struct D2GameStrc;
 struct Object_140D7AB30_1;
 struct Object_140D7AB30_2;
-struct Object_140D7AB30
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140D7AB30_1
 {
@@ -26,17 +26,19 @@ int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 void sub_0000000140D76B60(void*, void*, int, int);   // 0x0000000140D76B60
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140D78CD0(unsigned char, void*, int);   // 0x0000000140D78CD0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140D7AB30
-void sub_0000000140D7AB30(Object_140D7AB30* pArg1, void* pArg2, void* pArg3)
+void sub_0000000140D7AB30(D2GameStrc* pArg1, void* pArg2, void* pArg3)
 {
     Object_140D7AB30_1* pLocal1 = 0;
     void* pLocal2 = 0;
     int nLocal3 = 1;
-    for (; nLocal3 < DataTablesGetNumPetTypes(pArg1->n106); ++nLocal3)
+    for (; nLocal3 < DataTablesGetNumPetTypes(pArg1->gameVersion); ++nLocal3)
     {
-        pLocal1 = (Object_140D7AB30_1*)sub_0000000140D78CD0(pArg1->n106, pArg3, nLocal3);
+        pLocal1 = (Object_140D7AB30_1*)sub_0000000140D78CD0(pArg1->gameVersion, pArg3, nLocal3);
         if (pLocal1)
         {
             switch (nLocal3)

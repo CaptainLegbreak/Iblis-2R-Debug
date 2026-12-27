@@ -2,7 +2,7 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 typedef int (*Fn_14063C3E0)(int, void*, void*, void*, int, int, int);
-struct Object_14063C3E0;
+struct UNIT;
 struct Object_14063C3E0_1;
 struct Object_14063C3E0_1
 {
@@ -15,18 +15,18 @@ struct Object_14063C3E0_1
     char _unk0x20[0x8];
     Object_14063C3E0_1* p28;                // 0x28
 };
-struct Object_14063C3E0
+struct UNIT
 {
     char _unk0x00[0xE0];
     Object_14063C3E0_1* pE0;                // 0xE0
 };
 
 // 0x000000014063C3E0
-int sub_000000014063C3E0(int nArg1, Object_14063C3E0* pArg2, void* pArg3, void* pArg4)
+int sub_000000014063C3E0(int nArg1, UNIT* pArg2, void* pArg3, void* pArg4)
 {
     if (!pArg2)
         return 0;
-    Object_14063C3E0* pLocal1 = pArg2;
+    UNIT* pLocal1 = pArg2;
     int nLocal2 = 0;
     Object_14063C3E0_1* pLocal3 = pLocal1->pE0;
     while (pLocal3)

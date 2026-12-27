@@ -1,19 +1,18 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct UNIT;
-struct Object_140A426B0;
-struct Object_140A426B0
+struct UNIT
 {
-    int n00;                            // 0x00
+    int eType;                          // 0x00
 };
 
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int ITEMSGetType(void*);   // 0x0000000140A42620
 
 // 0x0000000140A426B0
-int sub_0000000140A426B0(Object_140A426B0* pArg1)
+int sub_0000000140A426B0(UNIT* pArg1)
 {
-    if (pArg1->n00 == 4 && ITEMSGetType(pArg1) == 4)
+    if (pArg1->eType == 4 && ITEMSGetType(pArg1) == 4)
     {
         int nLocal1 = StatsGetCurrentStat((UNIT*)pArg1, 14, 0);
         if (nLocal1 < 100)

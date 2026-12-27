@@ -1,10 +1,9 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_1409F7650;
+struct UNIT;
 struct Object_1409F7650_1;
 struct Object_140BE2220;
 struct Object_140C9ED20;
-struct UNIT;
 struct Object_140BE2220
 {
     UNIT* ap00[1];                          // 0x00
@@ -13,8 +12,10 @@ struct Object_140BE2220
 
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-void UNITS_GetCoords(Object_1409F7650*, Object_1409F7650_1*);   // 0x00000001409F7650
+void UNITS_GetCoords(UNIT*, Object_1409F7650_1*);   // 0x00000001409F7650
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409FBB80(void*, void*);   // 0x00000001409FBB80
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140A000F0(UNIT*);   // 0x0000000140A000F0
 void sub_0000000140BC3370(UNIT*, int, int);   // 0x0000000140BC3370
 void sub_0000000140C0A4C0(void*, void*, unsigned int, void*, void*, int);   // 0x0000000140C0A4C0
@@ -36,7 +37,7 @@ int sub_0000000140BE2220(Object_140C9ED20* pArg1, UNIT* pArg2, int nArg3, unsign
     if (nArg4 > 0)
     {
         void* pLocal2;
-        UNITS_GetCoords((Object_1409F7650*)pArg2, (Object_1409F7650_1*)(&pLocal2));
+        UNITS_GetCoords((UNIT*)pArg2, (Object_1409F7650_1*)(&pLocal2));
         unsigned int nLocal3 = nArg4;
         if (nLocal3 > 0x77359400)
             nLocal3 = 0x77359400;

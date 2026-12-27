@@ -14,9 +14,7 @@ struct TargetingController;
 struct UNIT;
 struct Unk_14010F420_UI;
 struct Object_1404A6520;
-struct Object_1404A6520_1;
-struct Object_1404A6520_2;
-struct Object_1404A6520_3;
+struct D2SkillsTxt;
 struct Object_1404A6520_4;
 struct Object_1404A6520_5;
 struct Object_1404A6520
@@ -32,19 +30,14 @@ struct Object_1404A6520
     void* p28;                          // 0x28
     int n30;                            // 0x30
 };
-struct Object_1404A6520_1
+struct D2SkillsTxt
 {
     char _unk0x00[0x24];
-    unsigned char a24[1];
+    unsigned char a24[1];               // 0x24
 };
-struct Object_1404A6520_2
+struct D2SkillStrc
 {
-    char _unk0x00[0x24];
-    unsigned char a24[1];
-};
-struct Object_1404A6520_3
-{
-    Object_1404A6520_2* p00;            // 0x00
+    D2SkillsTxt* pSkillsTxt;            // 0x00
 };
 struct Object_1404A6520_4
 {
@@ -75,6 +68,7 @@ void sub_00000001404A4700(Object_1404A4700*, int);   // 0x00000001404A4700
 void sub_00000001404A4970(Object_1404A4970*, int);   // 0x00000001404A4970
 void sub_00000001404A4E30(Object_1404A3CF0*, int, int);   // 0x00000001404A4E30
 void PLAYER_InteractWithUnit(void*, int, int);   // 0x00000001404A51A0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001404A5CE0(Object_1404A5CE0*);   // 0x00000001404A5CE0
 int sub_00000001404A6270(UNIT*, Object_1404A6270*);   // 0x00000001404A6270
 int sub_00000001404A64A0(unsigned char, void*);   // 0x00000001404A64A0
@@ -129,10 +123,10 @@ void PLAYER_ExecuteCommand(Object_1404A6520* pArg1)
     int nLocal8 = pArg1->n00;
     int nLocal9 = 0;
     int nLocal10 = sub_00000001409D7B90((UNIT*)pArg1->p08, pArg1->p28);
-    Object_1404A6520_1* pLocal11 = 0;
+    D2SkillsTxt* pLocal11 = 0;
     if (pArg1->p28)
     {
-        pLocal11 = (Object_1404A6520_1*)SKILLS_GetSkillsTxtRecordFromSkill(pArg1->p28);
+        pLocal11 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(pArg1->p28);
         pLocal11 || (_wassert(L"ptSkill", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0x9B3), 0);
         if (!pLocal11)
         {
@@ -208,8 +202,8 @@ void PLAYER_ExecuteCommand(Object_1404A6520* pArg1)
             {
                 return;
             }
-            Object_1404A6520_3* pLocal15 = (Object_1404A6520_3*)UNITS_GetUsedSkill((UNIT*)pArg1->p08);
-            if (pLocal15 && pLocal15->p00->a24[5] & ((int*)gdwBitMasks)[2] && sub_00000001409D54B0(pArg1->p28, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0xA15) == sub_00000001409D54B0(pLocal15, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0xA15))
+            D2SkillStrc* pLocal15 = (D2SkillStrc*)UNITS_GetUsedSkill((UNIT*)pArg1->p08);
+            if (pLocal15 && pLocal15->pSkillsTxt->a24[5] & ((int*)gdwBitMasks)[2] && sub_00000001409D54B0(pArg1->p28, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0xA15) == sub_00000001409D54B0(pLocal15, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0xA15))
             {
                 sub_00000001404A3FE0((Object_1404A3FE0*)pArg1, 0);
                 sub_0000000140488F20(pArg1->n30, 0);

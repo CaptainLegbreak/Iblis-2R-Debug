@@ -1,11 +1,10 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_140A667B0;
-struct Object_140A66B70;
+struct D2DynamicPathStrc;
 struct Object_140A66B70_1;
 struct Object_140A66B70_2;
 struct Object_140A66B70_3;
-struct Object_140A66B70
+struct D2DynamicPathStrc
 {
     void* p00;                          // 0x00
     char _unk0x08[0x40];
@@ -41,12 +40,13 @@ struct Object_140A66B70_3
     int n00;                            // 0x00
 };
 
-int sub_0000000140A667B0(Object_140A667B0*, unsigned int, unsigned int);   // 0x0000000140A667B0
+int sub_0000000140A667B0(D2DynamicPathStrc*, unsigned int, unsigned int);   // 0x0000000140A667B0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140B07EC0(int*, int*);   // 0x0000000140B07EC0
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
 // 0x0000000140A66B70
-int sub_0000000140A66B70(Object_140A66B70* pArg1, void* pArg2, Object_140A66B70_2* pArg3, Object_140A66B70_3* pArg4)
+int sub_0000000140A66B70(D2DynamicPathStrc* pArg1, void* pArg2, Object_140A66B70_2* pArg3, Object_140A66B70_3* pArg4)
 {
     pArg1->n200 = 0;
     Object_140A66B70_1 tLocal1;
@@ -68,7 +68,7 @@ int sub_0000000140A66B70(Object_140A66B70* pArg1, void* pArg2, Object_140A66B70_
         tLocal1.n06 = (unsigned short)(tLocal1.n24 >> 16);
         if (tLocal1.n00 != tLocal1.n04 || tLocal1.n02 != tLocal1.n06)
         {
-            if (!sub_0000000140A667B0((Object_140A667B0*)pArg1, *(int*)((char*)&tLocal1 + 4), *(int*)((char*)&tLocal1 + 0)))
+            if (!sub_0000000140A667B0((D2DynamicPathStrc*)pArg1, *(int*)((char*)&tLocal1 + 4), *(int*)((char*)&tLocal1 + 0)))
             {
                 pArg3->n00 = (*(int*)((char*)&tLocal1 + 16) & 0xFFFF0000) + 0x8000;
                 pArg3->n04 = (*(int*)((char*)&tLocal1 + 20) & 0xFFFF0000) + 0x8000;

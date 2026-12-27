@@ -2,7 +2,6 @@
 
 struct D2SkillStrc;
 struct Object_14051F280;
-struct Object_1409F9160;
 struct UNIT;
 struct Object_140731360;
 struct Object_140731360
@@ -33,7 +32,8 @@ int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void UNITS_SetSequenceSpeed(UNIT*, int);   // 0x00000001409F5560
-void sub_00000001409F9160(Object_1409F9160*, int);   // 0x00000001409F9160
+void sub_00000001409F9160(UNIT*, int);   // 0x00000001409F9160
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140731360
 int SKILLSBAR_UpdateLeap(void* pArg1, void* pArg2, int nArg3)
@@ -111,11 +111,11 @@ int SKILLSBAR_UpdateLeap(void* pArg1, void* pArg2, int nArg3)
                     }
                 }
             }
-            sub_00000001409F9160((Object_1409F9160*)pArg1, nLocal10);
+            sub_00000001409F9160((UNIT*)pArg1, nLocal10);
         }
         else
         {
-            sub_00000001409F9160((Object_1409F9160*)pArg1, 10);
+            sub_00000001409F9160((UNIT*)pArg1, 10);
         }
         UNITS_SetSequenceSpeed((UNIT*)pArg1, 0);
         return 0;

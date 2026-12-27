@@ -2,7 +2,7 @@
 
 struct Object_140C16DB0;
 struct Object_140C16F40;
-struct Object_140C17570;
+struct D2GameStrc;
 struct Object_140C18400_1;
 struct UNIT;
 struct Object_140C19960;
@@ -16,7 +16,8 @@ struct Object_140C19960
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void MONSTERMODE_GetModeChangeInfo(void*, int, Object_140C16DB0*);   // 0x0000000140C16DB0
 int D2GAME_ModeChange(Object_140C18400_1*, Object_140C16F40*, int);   // 0x0000000140C16F40
-void sub_0000000140C17570(Object_140C17570*, void*, int, int, int, int);   // 0x0000000140C17570
+void sub_0000000140C17570(D2GameStrc*, void*, int, int, int, int);   // 0x0000000140C17570
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C19500(UNIT*, int);   // 0x0000000140C19500
 UNIT* SUNIT_GetTargetUnit(void*, void*);   // 0x0000000140C9B350
 
@@ -28,5 +29,5 @@ void sub_0000000140C19960(void* pArg1, void* pArg2)
     MONSTERMODE_GetModeChangeInfo(pArg2, 8, (Object_140C16DB0*)(&tLocal1));
     tLocal1.p10 = SUNIT_GetTargetUnit(pArg1, pArg2);
     D2GAME_ModeChange((Object_140C18400_1*)pArg1, (Object_140C16F40*)(&tLocal1), 1);
-    sub_0000000140C17570((Object_140C17570*)pArg1, pArg2, 2, 0, 0, 0);
+    sub_0000000140C17570((D2GameStrc*)pArg1, pArg2, 2, 0, 0, 0);
 }

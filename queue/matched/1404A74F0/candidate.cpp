@@ -3,16 +3,16 @@
 struct D2DynamicPathStrc;
 struct D2SkillStrc;
 struct Object_1404A6E70;
-struct Object_1404A74F0;
+struct D2SkillsTxt;
 struct UNIT;
-struct Object_1404A74F0
+struct D2SkillsTxt
 {
     char _unk0x00[0x24];
     unsigned char an24[1];                  // 0x24
 };
 struct D2SkillStrc
 {
-    Object_1404A74F0* pSkillsTxt;           // 0x00
+    D2SkillsTxt* pSkillsTxt;            // 0x00
 };
 struct Object_1404A6E70
 {
@@ -27,21 +27,25 @@ struct Object_1404A6E70
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 int sub_0000000140381860(int*);   // 0x0000000140381860
 void* sub_00000001403837F0(void*, void*);   // 0x00000001403837F0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014039CB00(void*, void*);   // 0x000000014039CB00
 unsigned int sub_000000014039CF70(UNIT*);   // 0x000000014039CF70
 UNIT* UnitGetEnemy(UNIT*);   // 0x000000014039EF70
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140489010(int);   // 0x0000000140489010
 int sub_000000014049F2D0(UNIT*);   // 0x000000014049F2D0
-void sub_00000001404A6520(void*);   // 0x00000001404A6520
+void PLAYER_ExecuteCommand(void*);   // 0x00000001404A6520
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001404A6E70(Object_1404A6E70*);   // 0x00000001404A6E70
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_00000001409E86B0(D2DynamicPathStrc*);   // 0x00000001409E86B0
-void sub_00000001409E9160(void*, void*);   // 0x00000001409E9160
+void PATH_SetPathTarget(void*, void*);   // 0x00000001409E9160
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
-void* sub_00000001409F6420(void*);   // 0x00000001409F6420
+void* UNITS_GetLeftSkill(void*);   // 0x00000001409F6420
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 void sub_00000001409FD770(void*, int, void*, void*);   // 0x00000001409FD770
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001404A74F0
 int sub_00000001404A74F0(Object_1404A6E70* pArg1)
@@ -52,7 +56,7 @@ int sub_00000001404A74F0(Object_1404A6E70* pArg1)
         sub_0000000140489010(sub_000000014039CF70(pArg1->p08));
     if (!sub_00000001404A6E70(pArg1))
         return 1;
-    pArg1->p28 = sub_00000001409F6420(pArg1->p08);
+    pArg1->p28 = UNITS_GetLeftSkill(pArg1->p08);
     if (sub_000000014039CB00(pArg1->p08, pArg1->p28))
     {
         int nLocal3 = UnitGetClassEx(pArg1->p08, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0xC1F);
@@ -75,13 +79,13 @@ int sub_00000001404A74F0(Object_1404A6E70* pArg1)
             UNIT* pLocal9;
             if (pArg1->p10 != (pLocal9 = UnitGetEnemy(pArg1->p08)) || nLocal1 != 0)
             {
-                sub_00000001409E9160(pLocal7, pArg1->p10);
+                PATH_SetPathTarget(pLocal7, pArg1->p10);
                 pArg1->n00 |= 128;
             }
-            sub_00000001404A6520(pArg1);
+            PLAYER_ExecuteCommand(pArg1);
         }
         else if (pArg1->n00 & 0x20)
-            sub_00000001404A6520(pArg1);
+            PLAYER_ExecuteCommand(pArg1);
         else
         {
             int nLocal10 = sub_000000014049F2D0(pArg1->p08);
@@ -90,7 +94,7 @@ int sub_00000001404A74F0(Object_1404A6E70* pArg1)
             if (nLocal10 == sub_0000000140381860((int*)sub_00000001403837F0(&nLocal12, &nLocal11)))
             {
                 pArg1->n00 |= 128;
-                sub_00000001404A6520(pArg1);
+                PLAYER_ExecuteCommand(pArg1);
             }
         }
     }

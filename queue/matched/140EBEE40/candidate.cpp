@@ -3,7 +3,6 @@
 struct D2CoordStrc;
 struct D2GameStrc;
 struct D2SeedStrc;
-struct Object_140CC98F0;
 struct Object_140ECEB30;
 struct ROOM;
 struct UNIT;
@@ -58,6 +57,7 @@ struct Object_140EBEE40_4
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
@@ -71,7 +71,8 @@ int sub_0000000140CC8C20(D2GameStrc*, UNIT*, UNIT*, int, int);   // 0x0000000140
 void sub_0000000140CC90B0(D2GameStrc*, UNIT*, UNIT*, int, int, int);   // 0x0000000140CC90B0
 void sub_0000000140CC9310(D2GameStrc*, UNIT*, int, int, int);   // 0x0000000140CC9310
 void sub_0000000140CC9740(D2GameStrc*, UNIT*, int, UNIT*);   // 0x0000000140CC9740
-void sub_0000000140CC98F0(Object_140CC98F0*, void*, int);   // 0x0000000140CC98F0
+void sub_0000000140CC98F0(D2GameStrc*, void*, int);   // 0x0000000140CC98F0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140CC9B00(UNIT*, int, int, unsigned char);   // 0x0000000140CC9B00
 void* sub_0000000140E8E9D0(void*, void*, void*, void*, int);   // 0x0000000140E8E9D0
 int sub_0000000140E900A0(UNIT*, int, int);   // 0x0000000140E900A0
@@ -96,14 +97,14 @@ void sub_0000000140EBEE40(void* pArg1, void* pArg2, Object_140EBEE40* pArg3)
             if (sub_0000000140ECE9A0(pArg1, (UNIT*)pArg2))
             {
                 sub_0000000140CC90B0((D2GameStrc*)pArg1, (UNIT*)pArg2, (UNIT*)pArg2, 9, 2, 3);
-                sub_0000000140CC98F0((Object_140CC98F0*)pArg1, pArg2, 12);
+                sub_0000000140CC98F0((D2GameStrc*)pArg1, pArg2, 12);
                 pLocal5->n44 = -1;
                 return;
             }
         }
         else
         {
-            sub_0000000140CC98F0((Object_140CC98F0*)pArg1, pArg2, 12);
+            sub_0000000140CC98F0((D2GameStrc*)pArg1, pArg2, 12);
             return;
         }
     }
@@ -115,7 +116,7 @@ void sub_0000000140EBEE40(void* pArg1, void* pArg2, Object_140EBEE40* pArg3)
             if (sub_0000000140ECE9A0(pArg1, (UNIT*)pArg2))
             {
                 sub_0000000140CC90B0((D2GameStrc*)pArg1, (UNIT*)pArg2, (UNIT*)pArg2, 9, 2, 3);
-                sub_0000000140CC98F0((Object_140CC98F0*)pArg1, pArg2, 12);
+                sub_0000000140CC98F0((D2GameStrc*)pArg1, pArg2, 12);
                 pLocal5->n44 = -1;
                 return;
             }
@@ -131,7 +132,7 @@ void sub_0000000140EBEE40(void* pArg1, void* pArg2, Object_140EBEE40* pArg3)
         sub_0000000140ECE8A0(pArg1, (UNIT*)pArg2);
         pLocal5->n44 = (int)(long long)sub_0000000140490FC0(pLocal3, 8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink2.cpp", 0x912) + 24;
         sub_0000000140CC90B0((D2GameStrc*)pArg1, (UNIT*)pArg2, (UNIT*)pLocal2, 8, 8, 8);
-        sub_0000000140CC98F0((Object_140CC98F0*)pArg1, pArg2, 12);
+        sub_0000000140CC98F0((D2GameStrc*)pArg1, pArg2, 12);
         return;
     }
     Object_140EBEE40_2 tLocal9;
@@ -175,7 +176,7 @@ void sub_0000000140EBEE40(void* pArg1, void* pArg2, Object_140EBEE40* pArg3)
             --pLocal5->n44;
             sub_0000000140CC9B00((UNIT*)pArg2, 7, 0, 0);
             sub_0000000140CC9310((D2GameStrc*)pArg1, (UNIT*)pArg2, pLocal5->n48, pLocal5->n4C, 8);
-            sub_0000000140CC98F0((Object_140CC98F0*)pArg1, pArg2, 12);
+            sub_0000000140CC98F0((D2GameStrc*)pArg1, pArg2, 12);
             return;
         }
         int nLocal18 = nLocal7 + 8;
@@ -218,7 +219,7 @@ void sub_0000000140EBEE40(void* pArg1, void* pArg2, Object_140EBEE40* pArg3)
         pLocal5->n4C = nLocal20;
         sub_0000000140CC9B00((UNIT*)pArg2, 1, 0, 0);
         sub_0000000140CC9310((D2GameStrc*)pArg1, (UNIT*)pArg2, nLocal19, nLocal20, 8);
-        sub_0000000140CC98F0((Object_140CC98F0*)pArg1, pArg2, 12);
+        sub_0000000140CC98F0((D2GameStrc*)pArg1, pArg2, 12);
         --pLocal5->n44;
         return;
     }
@@ -227,14 +228,14 @@ void sub_0000000140EBEE40(void* pArg1, void* pArg2, Object_140EBEE40* pArg3)
         if (sub_0000000140ECE9A0(pArg1, (UNIT*)pArg2))
         {
             sub_0000000140CC90B0((D2GameStrc*)pArg1, (UNIT*)pArg2, (UNIT*)pLocal2, 9, 2, 3);
-            sub_0000000140CC98F0((Object_140CC98F0*)pArg1, pArg2, 12);
+            sub_0000000140CC98F0((D2GameStrc*)pArg1, pArg2, 12);
             pLocal5->n44 = -1;
             return;
         }
         else
         {
             pLocal5->n44 = 8;
-            sub_0000000140CC98F0((Object_140CC98F0*)pArg1, pArg2, 12);
+            sub_0000000140CC98F0((D2GameStrc*)pArg1, pArg2, 12);
         }
     }
     if (nLocal1)
@@ -244,7 +245,7 @@ void sub_0000000140EBEE40(void* pArg1, void* pArg2, Object_140EBEE40* pArg3)
             sub_0000000140CC9740((D2GameStrc*)pArg1, (UNIT*)pArg2, 4, (UNIT*)pLocal2);
             return;
         }
-        sub_0000000140CC98F0((Object_140CC98F0*)pArg1, pArg2, (short)pLocal4->a96[(unsigned int)nLocal6]);
+        sub_0000000140CC98F0((D2GameStrc*)pArg1, pArg2, (short)pLocal4->a96[(unsigned int)nLocal6]);
         return;
     }
     if (nLocal7 == -1 || sub_0000000140491090((D2SeedStrc*)pLocal3, 100) < (short)pLocal4->aA8[(unsigned int)nLocal6])
@@ -258,8 +259,8 @@ void sub_0000000140EBEE40(void* pArg1, void* pArg2, Object_140EBEE40* pArg3)
             sub_0000000140CC8C20((D2GameStrc*)pArg1, (UNIT*)pArg2, (UNIT*)pLocal2, 9, 0);
         }
         pLocal5->n44 = 0;
-        sub_0000000140CC98F0((Object_140CC98F0*)pArg1, pArg2, 12);
+        sub_0000000140CC98F0((D2GameStrc*)pArg1, pArg2, 12);
         return;
     }
-    sub_0000000140CC98F0((Object_140CC98F0*)pArg1, pArg2, (short)pLocal4->a96[(unsigned int)nLocal6]);
+    sub_0000000140CC98F0((D2GameStrc*)pArg1, pArg2, (short)pLocal4->a96[(unsigned int)nLocal6]);
 }

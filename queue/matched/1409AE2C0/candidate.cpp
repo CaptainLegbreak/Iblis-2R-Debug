@@ -1,7 +1,7 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_1409AE2C0;
-struct Object_1409AE2C0
+struct D2DrlgStrc;
+struct D2DrlgStrc
 {
     char _unk0x00[0xC];
     int n0C;                                // 0x0C
@@ -17,7 +17,7 @@ int sub_00000001409A7A30(void*);   // 0x00000001409A7A30
 // iblis: differs the class name of a placeholder constructor is not the function's name
 
 // 0x00000001409AE2C0
-void sub_00000001409AE2C0(Object_1409AE2C0* pArg1)
+void sub_00000001409AE2C0(D2DrlgStrc* pArg1)
 {
     if (sub_00000001409A7A30(pArg1))
     {

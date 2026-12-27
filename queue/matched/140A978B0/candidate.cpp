@@ -7,7 +7,7 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2DataTablesStrc;
-struct Element_140ABCA00;
+struct D2SuperUniquesTxt;
 struct Object_140A978B0;
 struct Object_140A978B0_1;
 struct Object_140A978B0_2;
@@ -52,7 +52,7 @@ struct Object_140ACB100_1
 };
 struct Vector_140ABCA00
 {
-    Element_140ABCA00& operator[](unsigned long long);   // 0x0000000140ABCA00
+    D2SuperUniquesTxt& operator[](unsigned long long); // 0x0000000140ABCA00
     void* _unk0x00[1];
 };
 D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x0000000140924590

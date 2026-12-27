@@ -11,15 +11,12 @@ struct D2GameStrc;
 struct D2SeedStrc;
 struct MissileParams;
 struct Object_14057F5D0;
-struct Object_1409F7650;
-struct Object_1409F7650_1;
-struct Object_140B99640;
-struct ROOM;
 struct UNIT;
+struct Object_1409F7650_1;
+struct ROOM;
 struct Object_140E894A0;
 struct Object_140E894A0_1;
 struct Object_140E894A0_2;
-struct Object_140E894A0_3;
 struct Object_140E894A0
 {
     int n00;                            // 0x00
@@ -80,7 +77,7 @@ struct Object_140E894A0
 };
 struct Object_140E894A0_1
 {
-    Object_140E894A0_3* p00;            // 0x00
+    D2GameStrc* p00;                    // 0x00
     void* p08;                          // 0x08
     void* p10;                          // 0x10
 };
@@ -90,12 +87,12 @@ struct Object_140E894A0_2
     int n04;                            // 0x04
     int n08;                            // 0x08
 };
-struct Object_140E894A0_3
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
     char _unk0x107[0x21];
-    unsigned short n128;                // 0x128
+    unsigned short wVersion;            // 0x128
 };
 
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
@@ -103,15 +100,19 @@ int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014095E120(unsigned char, int);   // 0x000000014095E120
 void sub_00000001409F46B0(void*, int);   // 0x00000001409F46B0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
-void UNITS_GetCoords(Object_1409F7650*, Object_1409F7650_1*);   // 0x00000001409F7650
+void UNITS_GetCoords(UNIT*, Object_1409F7650_1*);   // 0x00000001409F7650
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_0000000140A20210(void*, int);   // 0x0000000140A20210
-int GameGetNextCastId(Object_140B99640*);   // 0x0000000140B99640
+int GameGetNextCastId(D2GameStrc*);   // 0x0000000140B99640
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* sub_0000000140C05420(D2GameStrc*, ROOM*, D2CoordStrc*, D2CoordStrc*, unsigned char);   // 0x0000000140C05420
 void* GAME_CreateItemEx(void*, void*, int);   // 0x0000000140C05F20
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140C09330(UNIT*, int);   // 0x0000000140C09330
 UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 extern "C" void* memset(void*, int, unsigned long long);
@@ -125,10 +126,10 @@ void sub_0000000140E894A0(unsigned char nArg1, Object_140E894A0_1* pArg2, Object
     int nLocal3 = 0;
     for (; nLocal3 < nLocal2; ++nLocal3)
     {
-        int nLocal4 = sub_000000014095E120(pArg2->p00->n106, 0x206D706F);
+        int nLocal4 = sub_000000014095E120(pArg2->p00->gameVersion, 0x206D706F);
 #line 1901 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
         D2_ASSERT_TEXT(nLocal4 != -1, "nItemIndex != -1");
-        UNITS_GetCoords((Object_1409F7650*)pArg2->p10, (Object_1409F7650_1*)(&tLocal1.n20));
+        UNITS_GetCoords((UNIT*)pArg2->p10, (Object_1409F7650_1*)(&tLocal1.n20));
         tLocal1.p28 = UnitGetRoom((UNIT*)pArg2->p10);
         tLocal1.p30 = pArg2->p00;
         tLocal1.p08 = sub_0000000140C05420((D2GameStrc*)tLocal1.p30, (ROOM*)tLocal1.p28, (D2CoordStrc*)(&tLocal1.n20), (D2CoordStrc*)(&tLocal1), 1);
@@ -138,7 +139,7 @@ void sub_0000000140E894A0(unsigned char nArg1, Object_140E894A0_1* pArg2, Object
             tLocal1.pE0 = 0;
             tLocal1.pE8 = 0;
             tLocal1.pF0 = pArg2->p00;
-            tLocal1.n11A = pArg2->p00->n128;
+            tLocal1.n11A = pArg2->p00->wVersion;
             tLocal1.n100 = nLocal4;
             tLocal1.n104 = 3;
             tLocal1.n108 = tLocal1.n00;
@@ -165,7 +166,7 @@ void sub_0000000140E894A0(unsigned char nArg1, Object_140E894A0_1* pArg2, Object
     tLocal1.n1D4 = -6;
     tLocal1.n1D8 = 6;
     tLocal1.n1DC = -6;
-    int nLocal5 = GameGetNextCastId((Object_140B99640*)pArg2->p00);
+    int nLocal5 = GameGetNextCastId((D2GameStrc*)pArg2->p00);
     int nLocal6 = 0;
     for (; nLocal6 < 6; ++nLocal6)
     {

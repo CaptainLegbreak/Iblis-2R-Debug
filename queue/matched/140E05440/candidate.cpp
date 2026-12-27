@@ -1,7 +1,5 @@
 // What a new monster starts from: the game's settings, its level, whether its level is a terror zone, and the bonus for the players.
-struct Object_140C906C0;
-struct Object_140D8A3C0;
-struct Object_140D8A420;
+struct D2GameStrc;
 struct Object_140E041B0_3;
 struct Object_140E041B0_6;
 struct Original;
@@ -73,10 +71,14 @@ GameCreateInfo sub_0000000140C99B60(D2GameStrc* ptGame, UNIT* hUnit);   // 0x000
 int RoomGetLevelID(void*);   // 0x000000014090C630
 unsigned int MONSTERS_GetHirelingAct(UNIT*);   // 0x0000000140ADCFD0
 bool sub_0000000140C8F820(D2GameStrc*, int);   // 0x0000000140C8F820
-unsigned char sub_0000000140C906C0(Object_140C906C0*, int);   // 0x0000000140C906C0
+unsigned char sub_0000000140C906C0(D2GameStrc*, int);   // 0x0000000140C906C0
+// iblis: differs the types here are placeholders, and the code is the same
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
-int MonsterRegion_AdjustMonsterLevel(Object_140D8A420*, int, int);   // 0x0000000140D8A420
-int sub_0000000140D8A3C0(Object_140D8A3C0*, int, unsigned char, int);   // 0x0000000140D8A3C0
+// iblis: differs the types here are placeholders, and the code is the same
+int MonsterRegion_AdjustMonsterLevel(D2GameStrc*, int, int);   // 0x0000000140D8A420
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140D8A3C0(D2GameStrc*, int, unsigned char, int);   // 0x0000000140D8A3C0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140D8A590(D2GameStrc* ptGame, int nLevelId);   // 0x0000000140D8A590
 void MONSTER_GetPlayerCountBonus(Object_140E041B0_6*, Object_140E041B0_3*, void*, void*);   // 0x0000000140E041B0
 
@@ -95,7 +97,7 @@ D2MonsterLevelOverrideStrc MONSTER_GetInitAttributes(D2GameStrc* ptGame, ROOM* h
     if (MONSTERS_GetHirelingAct(hUnit))
         nDifficulty = 0;
     bool bDesecratedLevel = sub_0000000140C8F820(ptGame, nLevelId);
-    if (bDesecratedLevel && !sub_0000000140C906C0((Object_140C906C0*)ptGame, nLevelId))
+    if (bDesecratedLevel && !sub_0000000140C906C0((D2GameStrc*)ptGame, nLevelId))
     {
 #line 350 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp"
         LogWrite("\"Desecrate\"", 3, __FILE__, __LINE__, "sMonsterInitAttributes Could not fix desecrate!");
@@ -107,9 +109,9 @@ D2MonsterLevelOverrideStrc MONSTER_GetInitAttributes(D2GameStrc* ptGame, ROOM* h
     int nLevel = ptStats->awLevel[nDifficulty];
     bool bAreaLevel = gameCreateInfo.bVersion != GameVersion::Original && nDifficulty > 0 && !(ptStats->anFlags[0] & gdwBitMasks[2]) && !(ptStats->anFlags[0] & gdwBitMasks[6]);
     if (bDesecrated && !bAreaLevel)
-        nLevel = MonsterRegion_AdjustMonsterLevel((Object_140D8A420 *)ptGame, nLevelId, nLevel);
+        nLevel = MonsterRegion_AdjustMonsterLevel((D2GameStrc *)ptGame, nLevelId, nLevel);
     else if (bDesecrated || bAreaLevel)
-        nLevel = sub_0000000140D8A3C0((Object_140D8A3C0*)ptGame, nLevelId, gameCreateInfo.bDifficultyLevel, gameCreateInfo.bVersion != GameVersion::Original);
+        nLevel = sub_0000000140D8A3C0((D2GameStrc*)ptGame, nLevelId, gameCreateInfo.bDifficultyLevel, gameCreateInfo.bVersion != GameVersion::Original);
     int nDesecratedLevel = bDesecrated ? sub_0000000140D8A590(ptGame, nLevelId) : 0;
     D2MonsterLevelOverrideStrc tAttributes;
     tAttributes.tSettings = gameCreateInfo;

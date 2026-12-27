@@ -13,36 +13,25 @@ struct Object_1409D7940_4;
 struct Object_1409D7940_5;
 struct Record_1400C5F30;
 struct UNIT;
-struct Object_1409F7CE0;
-struct Object_1409F7CE0_1;
-struct Object_1409F7CE0_2;
 struct Object_1409F7CE0_3;
 struct Object_1409F7CE0_4;
 struct Object_1409F7CE0_5;
-struct Object_1409F7CE0
+struct UNIT
 {
     char _unk0x00[0x4];
-    int n04;                            // 0x04
-    char _unk0x08[0x38];
-    void* p40;                          // 0x40
+    int nClass;                         // 0x04
+    int dwId;                           // 0x08
+    char _unk0x0C[0x34];
+    void* hAnimSequence;                // 0x40
     char _unk0x48[0x4];
-    int n4C;                            // 0x4C
+    int nSeqCurrentFramePrecise;        // 0x4C
     int n50;                            // 0x50
     char _unk0x54[0x8];
-    int n5C;                            // 0x5C
-    int n60;                            // 0x60
-    int n64;                            // 0x64
-    unsigned short n68;                 // 0x68
-};
-struct Object_1409F7CE0_1
-{
-    char _unk0x00[0x8];
-    int n08;                            // 0x08
-};
-struct Object_1409F7CE0_2
-{
-    char _unk0x00[0x8];
-    int n08;                            // 0x08
+    int dwSeqFrame;                     // 0x5C
+    int dwFrameCountPrecise;            // 0x60
+    int dwSeqFrameCount;                // 0x64
+    unsigned short wAnimSpeed;          // 0x68
+    char _unk0x6A[0x6];
 };
 struct Object_1409F7CE0_3
 {
@@ -68,6 +57,7 @@ struct Object_1409F7CE0_5
 
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_000000014040F460(int, int, int, void*, int);   // 0x000000014040F460
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 MonsterData* UnitGetMonsterData(UNIT*);   // 0x0000000140618EF0
 int StatsUnitIsDisguised(void*);   // 0x00000001409D3290
@@ -90,11 +80,11 @@ void* sub_0000000140A82780(unsigned char, unsigned int);   // 0x0000000140A82780
 // 0x00000001409F7CE0
 int sub_00000001409F7CE0(void* pArg1)
 {
-    Object_1409F7CE0* ptUnit = (Object_1409F7CE0*)pArg1;
+    UNIT* ptUnit = (UNIT*)pArg1;
 #line 2410 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT_TEXT(ptUnit, "ptUnit");
     UnitClearActionFrame((UNIT*)pArg1);
-    ptUnit->n5C = sub_00000001409FDB20((UNIT*)pArg1) << 8;
+    ptUnit->dwSeqFrame = sub_00000001409FDB20((UNIT*)pArg1) << 8;
     int nLocal2 = UnitGetType((UNIT*)pArg1);
     int nLocal3 = UnitGetMode((UNIT const*)pArg1);
     int nLocal4 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp", 0x970);
@@ -117,10 +107,10 @@ int sub_00000001409F7CE0(void* pArg1)
         }
         else
         {
-            ptUnit->p40 = 0;
+            ptUnit->hAnimSequence = 0;
             UnitUpdateAnimRateAndVel((UNIT*)pArg1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp", 0x989);
-            Object_1409F7CE0_1* pLocal6 = (Object_1409F7CE0_1*)UnitGetUpdateUnit((UNIT*)pArg1);
-            ptUnit->n64 = pLocal6->n08 << 8;
+            UNIT* pLocal6 = (UNIT*)UnitGetUpdateUnit((UNIT*)pArg1);
+            ptUnit->dwSeqFrameCount = pLocal6->dwId << 8;
         }
         break;
     }
@@ -143,9 +133,9 @@ int sub_00000001409F7CE0(void* pArg1)
         else
         {
             UnitUpdateAnimRateAndVel((UNIT*)pArg1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp", 0x9A2);
-            ptUnit->p40 = 0;
-            Object_1409F7CE0_2* pLocal7 = (Object_1409F7CE0_2*)UnitGetUpdateUnit((UNIT*)pArg1);
-            ptUnit->n64 = pLocal7->n08 << 8;
+            ptUnit->hAnimSequence = 0;
+            UNIT* pLocal7 = (UNIT*)UnitGetUpdateUnit((UNIT*)pArg1);
+            ptUnit->dwSeqFrameCount = pLocal7->dwId << 8;
         }
         break;
     }
@@ -154,13 +144,13 @@ int sub_00000001409F7CE0(void* pArg1)
         int nLocal8 = nLocal3;
 #line 2476 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
         D2_ASSERT_TEXT(nLocal8 < 8, "nNewMode < NUM_OBJECTMODES");
-        Object_1409F7CE0_3* pLocal9 = (Object_1409F7CE0_3*)sub_0000000140A82780(nLocal5, ptUnit->n04);
-        ptUnit->n64 = pLocal9->a98[nLocal8];
+        Object_1409F7CE0_3* pLocal9 = (Object_1409F7CE0_3*)sub_0000000140A82780(nLocal5, ptUnit->nClass);
+        ptUnit->dwSeqFrameCount = pLocal9->a98[nLocal8];
         short nLocal10 = (short)pLocal9->aB8[nLocal8];
-        ptUnit->n5C = pLocal9->aE9[nLocal8] << 8;
+        ptUnit->dwSeqFrame = pLocal9->aE9[nLocal8] << 8;
         if (pLocal9->n133)
         {
-            ptUnit->n68 = (unsigned short)nLocal10;
+            ptUnit->wAnimSpeed = (unsigned short)nLocal10;
         }
         else
         {
@@ -174,7 +164,7 @@ int sub_00000001409F7CE0(void* pArg1)
             {
                 nLocal12 = 0x7FFF;
             }
-            ptUnit->n68 = *(unsigned short*)((char*)&nLocal12 + 0);
+            ptUnit->wAnimSpeed = *(unsigned short*)((char*)&nLocal12 + 0);
         }
         break;
     }
@@ -182,30 +172,30 @@ int sub_00000001409F7CE0(void* pArg1)
         switch (nLocal3)
         {
         case 5:
-            ptUnit->n68 = 256;
-            ptUnit->n64 = 0x1100;
+            ptUnit->wAnimSpeed = 256;
+            ptUnit->dwSeqFrameCount = 0x1100;
             break;
         case 3:
-            ptUnit->n68 = 0;
-            ptUnit->n64 = 0x1100;
-            ptUnit->n5C = 0x1000;
+            ptUnit->wAnimSpeed = 0;
+            ptUnit->dwSeqFrameCount = 0x1100;
+            ptUnit->dwSeqFrame = 0x1000;
         }
         break;
     case 3:
     {
-        Object_1409F7CE0_4* ptStats = (Object_1409F7CE0_4*)sub_00000001403A81B0(nLocal5, ptUnit->n04);
+        Object_1409F7CE0_4* ptStats = (Object_1409F7CE0_4*)sub_00000001403A81B0(nLocal5, ptUnit->nClass);
 #line 2512 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
         D2_ASSERT_TEXT(ptStats, "ptStats");
         if (!ptStats)
         {
             return 0;
         }
-        ptUnit->n68 = (unsigned short)(long long)sub_000000014040F460(256, ptStats->nC6, 0x400, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp", 0x9D5);
-        ptUnit->n64 = ptStats->n1A0 << 8;
+        ptUnit->wAnimSpeed = (unsigned short)(long long)sub_000000014040F460(256, ptStats->nC6, 0x400, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp", 0x9D5);
+        ptUnit->dwSeqFrameCount = ptStats->n1A0 << 8;
     }
     }
-    ptUnit->n60 = ptUnit->n5C;
-    ptUnit->n50 = ptUnit->n4C;
+    ptUnit->dwFrameCountPrecise = ptUnit->dwSeqFrame;
+    ptUnit->n50 = ptUnit->nSeqCurrentFramePrecise;
     UNITS_SetFlag((UNIT*)pArg1, 0x8000000, 0);
     if (UnitGetType((UNIT*)pArg1) == 1)
     {

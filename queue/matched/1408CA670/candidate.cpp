@@ -12,7 +12,6 @@ struct UNIT;
 struct Object_1408CA670;
 struct Object_1408CA670_1;
 struct Object_1408CA670_2;
-struct Object_1408CA670_3;
 struct Object_1408CA670_4;
 struct Object_1408CA670_5;
 struct Object_1408CA670_6;
@@ -27,7 +26,7 @@ struct Object_1408CA670_1
     int n5B8;                           // 0x5B8
     int n5BC;                           // 0x5BC
     char _unk0x5C0[0x40];
-    Object_1408CA670_3* p600;           // 0x600
+    UNIT* p600;                         // 0x600
     char _unk0x608[0x10];
     unsigned char n618;                 // 0x618
 };
@@ -39,12 +38,12 @@ struct Object_1408CA670_2
     int n08;                            // 0x08
     int _unk0x0C;
 };
-struct Object_1408CA670_3
+struct UNIT
 {
     char _unk0x00[0x4];
-    int n04;                            // 0x04
+    int nClass;                         // 0x04
     char _unk0x08[0x8];
-    Object_1408CA670_4* p10;            // 0x10
+    Object_1408CA670_4* uTypeData;      // 0x10
 };
 struct Object_1408CA670_4
 {
@@ -86,12 +85,12 @@ void ItemSetFlags(void*, int, int);   // 0x0000000140A40250
 void sub_00000001408CA670(Object_1408CA670_1* pArg1)
 {
     unsigned char nLocal1 = ((Object_1408CA670*)GetGlobalInitParams())->n9CF;
-    pArg1->p600 = (Object_1408CA670_3*)CreateUnit(nLocal1, 4);
+    pArg1->p600 = (UNIT*)CreateUnit(nLocal1, 4);
     sub_0000000140A3EF00((UNIT*)pArg1->p600);
     Object_1408CA670_2 tLocal2;
     tLocal2.n00 = sub_00000001408CB310((Object_1408CB310*)pArg1);
-    pArg1->p600->n04 = tLocal2.n00;
-    pArg1->p600->p10->nA4 = 0;
+    pArg1->p600->nClass = tLocal2.n00;
+    pArg1->p600->uTypeData->nA4 = 0;
     sub_0000000140910DA0(pArg1->p600, 0, 0, 0);
     ItemSetFlags(pArg1->p600, (int)0x80000000, 1);
     ((Interface_1408CA670*)(&pArg1->n618))->vf1();

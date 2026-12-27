@@ -8,7 +8,6 @@ struct ROOM;
 struct UNIT;
 struct Object_140B91C50;
 struct Object_140B91C50_1;
-struct Object_140B91C50_2;
 struct Object_140B91C50_3;
 struct Object_140B91C50
 {
@@ -34,12 +33,12 @@ struct Object_140B91C50_1
     int n18;                            // 0x18
     int _unk0x1C;
 };
-struct Object_140B91C50_2
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
     char _unk0x107[0x31];
-    void* p138;                         // 0x138
+    void* pClientList;                  // 0x138
 };
 struct Object_140B91C50_3
 {
@@ -48,7 +47,7 @@ struct Object_140B91C50_3
 };
 
 extern void* g_0000000149E92DE0;   // 0x0000000149E92DE0
-bool sub_00000001403624E0(void*, void*);   // 0x00000001403624E0
+bool StartsWith(void*, void*);   // 0x00000001403624E0
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int DataTablesGetMonsterCount(unsigned char);   // 0x00000001403A8560
@@ -69,9 +68,12 @@ void sub_0000000140C9E540(UNIT*, unsigned char, int);   // 0x0000000140C9E540
 void* sub_0000000140CA3EF0(void*, void*, int, int, int, int, int, unsigned short);   // 0x0000000140CA3EF0
 // iblis: differs the result is used here
 void* GAME_GenerateUniqueMonster(void*, void*, int, int, int, unsigned short);   // 0x0000000140CA8180
-void* sub_0000000140CA8C80(void*, void*, void*, int, int, unsigned short, unsigned short, int, unsigned short);   // 0x0000000140CA8C80
+// iblis: differs the types here are placeholders, and the code is the same
+void* MONSTERUNIQUE_SpawnRandomUnique(void*, void*, void*, int, int, unsigned short, unsigned short, int, unsigned short);   // 0x0000000140CA8C80
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140CA9D20(Object_140CAB2E0*, UNIT*, int, int);   // 0x0000000140CA9D20
 void sub_0000000140CC00A0(void*, void*, void*, int);   // 0x0000000140CC00A0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140CC45A0(void*, UNIT*, int, int, int, int);   // 0x0000000140CC45A0
 int sub_0000000143A6B4B0(char const*);   // 0x0000000143A6B4B0
 
@@ -84,11 +86,11 @@ void sub_0000000140B91C50(void* pArg1, int nArg2)
     tLocal1.n24 = 2;
     tLocal1.n28 = 3;
     tLocal1.n2C = 4;
-    Object_140B91C50_2* pLocal2 = (Object_140B91C50_2*)sub_0000000140B91170();
+    D2GameStrc* pLocal2 = (D2GameStrc*)sub_0000000140B91170();
     if (pLocal2)
     {
         Object_140B91C50_1 tLocal3;
-        tLocal3.p10 = CLIENTS_GetPlayerFromClient((D2ClientStrc*)pLocal2->p138, 0);
+        tLocal3.p10 = CLIENTS_GetPlayerFromClient((D2ClientStrc*)pLocal2->pClientList, 0);
         if (tLocal3.p10)
         {
             tLocal1.n08 = UnitGetGameX((UNIT*)tLocal3.p10);
@@ -102,23 +104,23 @@ void sub_0000000140B91C50(void* pArg1, int nArg2)
                 return;
             }
             int nLocal4 = sub_0000000143A6B4B0((char const*)((long long*)pArg1)[0]);
-            if (nLocal4 < 0 || nLocal4 >= DataTablesGetMonsterCount(pLocal2->n106))
+            if (nLocal4 < 0 || nLocal4 >= DataTablesGetMonsterCount(pLocal2->gameVersion))
             {
                 sub_0000000140B90C40(pLocal2, (void*)"Error: Invalid monster id", 1);
                 return;
             }
-            Object_140B91C50_3* pLocal5 = (Object_140B91C50_3*)sub_00000001403A85A0(pLocal2->n106, (short)(*(unsigned short*)((char*)&nLocal4 + 0)));
+            Object_140B91C50_3* pLocal5 = (Object_140B91C50_3*)sub_00000001403A85A0(pLocal2->gameVersion, (short)(*(unsigned short*)((char*)&nLocal4 + 0)));
             if (!pLocal5)
             {
                 sub_0000000140B90C40(pLocal2, (void*)"Error: Monster has no stats", 1);
                 return;
             }
-            unsigned char nLocal6 = (unsigned char)sub_00000001403624E0((void*)((long long*)pArg1)[1], (void*)"unique");
-            unsigned char nLocal7 = (unsigned char)sub_00000001403624E0((void*)((long long*)pArg1)[1], (void*)"super");
-            unsigned char nLocal8 = (unsigned char)sub_00000001403624E0((void*)((long long*)pArg1)[2], (void*)"true");
+            unsigned char nLocal6 = (unsigned char)StartsWith((void*)((long long*)pArg1)[1], (void*)"unique");
+            unsigned char nLocal7 = (unsigned char)StartsWith((void*)((long long*)pArg1)[1], (void*)"super");
+            unsigned char nLocal8 = (unsigned char)StartsWith((void*)((long long*)pArg1)[2], (void*)"true");
             if (nLocal6)
             {
-                g_0000000149E92DE0 = sub_0000000140CA8C80(pLocal2, tLocal1.p00, 0, (short)(*(unsigned short*)((char*)&nLocal4 + 0)), 1, *(unsigned short*)((char*)&tLocal3 + 0), *(unsigned short*)((char*)&tLocal3 + 4), 0, 0);
+                g_0000000149E92DE0 = MONSTERUNIQUE_SpawnRandomUnique(pLocal2, tLocal1.p00, 0, (short)(*(unsigned short*)((char*)&nLocal4 + 0)), 1, *(unsigned short*)((char*)&tLocal3 + 0), *(unsigned short*)((char*)&tLocal3 + 4), 0, 0);
             }
             else
             {

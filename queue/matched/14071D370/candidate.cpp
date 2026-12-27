@@ -7,9 +7,8 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2SkillsTxt;
-struct Object_1401B5340;
-struct Object_14057F5D0;
 struct UNIT;
+struct Object_14057F5D0;
 struct Object_14071D370;
 struct Object_14071D370_1;
 struct Object_14071D370
@@ -43,6 +42,7 @@ int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int sub_0000000140704960(UNIT*, int*, int*);   // 0x0000000140704960
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
@@ -67,7 +67,7 @@ int SKILLSMON_FireVolley(void* pArg1, int nArg2, int nArg3)
         return 0;
     }
     UNITS_SetUnitFlag40((UNIT*)pArg1, 1);
-    int nLocal4 = sub_0000000140AE7590(nLocal1, (Object_1401B5340*)pArg1, pLocal2->a190[0], nArg2, nArg3);
+    int nLocal4 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->a190[0], nArg2, nArg3);
     Object_14071D370_1 tLocal5;
     sub_000000014057F5D0((Object_14057F5D0*)(&tLocal5));
     memset(&tLocal5, 0, 152);

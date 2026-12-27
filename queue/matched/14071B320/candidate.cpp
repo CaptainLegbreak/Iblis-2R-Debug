@@ -3,11 +3,9 @@
 struct D2CoordStrc;
 struct D2DynamicPathStrc;
 struct D2SkillsTxt;
-struct Object_140A65620;
 struct ROOM;
 struct UNIT;
-struct Object_14071B320;
-struct Object_14071B320
+struct D2SkillsTxt
 {
     char _unk0x00[0x140];
     unsigned short a140[1];
@@ -31,7 +29,7 @@ int GetCachedSizeX(UNIT*);   // 0x00000001409F6FB0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void sub_0000000140A364D0(void*, int, int, int, int);   // 0x0000000140A364D0
 ROOM* COLLISION_FindFreeSpotWithStep(ROOM*, D2CoordStrc*, int, int, int);   // 0x0000000140A36670
-int sub_0000000140A65620(Object_140A65620*, void*, void*, unsigned int, int);   // 0x0000000140A65620
+int sub_0000000140A65620(D2DynamicPathStrc*, void*, void*, unsigned int, int);   // 0x0000000140A65620
 // iblis: differs the caller passes 4 bytes
 
 // one object in the frame
@@ -45,7 +43,7 @@ struct Group_14071B320_8
 int sub_000000014071B320(void* pArg1, int nArg2, int nArg3)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_14071B320* pLocal2 = (Object_14071B320*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
+    D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
     if (!pLocal2)
     {
         return 0;
@@ -82,7 +80,7 @@ int sub_000000014071B320(void* pArg1, int nArg2, int nArg3)
     {
         return 0;
     }
-    int nLocal14 = sub_0000000140A65620((Object_140A65620*)pLocal13, pArg1, pLocal12, tGroup8.nLocal8, tGroup8.nLocal9);
+    int nLocal14 = sub_0000000140A65620((D2DynamicPathStrc*)pLocal13, pArg1, pLocal12, tGroup8.nLocal8, tGroup8.nLocal9);
     if (!nLocal14)
     {
         return 0;

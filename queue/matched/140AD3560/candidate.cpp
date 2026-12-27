@@ -7,8 +7,7 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_1409E9060;
-struct Object_1409E9090;
+struct D2DynamicPathStrc;
 struct Object_1409E96E0;
 struct D2Coord
 {
@@ -100,19 +99,23 @@ int const& sub_0000000140618580(int const&, int const&);   // 0x0000000140618580
 int PATH_CalculatePath(void*, void*, int, int);   // 0x00000001409E7B60
 int sub_00000001409E8C20(void*);   // 0x00000001409E8C20
 int sub_00000001409E8C70(void*);   // 0x00000001409E8C70
-int sub_00000001409E9060(Object_1409E9060*);   // 0x00000001409E9060
-int sub_00000001409E9090(Object_1409E9090*);   // 0x00000001409E9090
+int sub_00000001409E9060(D2DynamicPathStrc*);   // 0x00000001409E9060
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_00000001409E9090(D2DynamicPathStrc*);   // 0x00000001409E9090
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E96E0(Object_1409E96E0*);   // 0x00000001409E96E0
 void sub_0000000140AD4B50(D2Vector, D2Coord, D2Coord, D2Coord*, int, int, PathCorrection*, D2Coord*, int*);   // 0x0000000140AD4B50
 // iblis: differs the records it takes are written out in this unit
 void sub_0000000140AD6C90(void*, int, D2Coord, D2Coord, PathState*);   // 0x0000000140AD6C90
 // iblis: differs the records it takes are written out in this unit
 void sub_0000000140AD7040(void*, void*, void*, void*);   // 0x0000000140AD7040
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140AD7240(void*, void*, void*);   // 0x0000000140AD7240
 // iblis: differs the records it takes are written out in this unit
 unsigned char sub_0000000140AD7370(void*, void*, unsigned int, unsigned char*, D2Coord*);   // 0x0000000140AD7370
 // iblis: differs the records it takes are written out in this unit
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x0000000140AD3560
@@ -192,7 +195,7 @@ void sub_0000000140AD3560(void* pArg1, Object_140AD3560* pArg2, PathTrail* pArg3
                 }
             }
         }
-        LogWrite("\"PathCorrections\"", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp", 0x80E, "[%u] Repathing from (%d, %d) to (%d, %d) using correction from tick %u", sub_0000000140367DA0(), sub_00000001409E8C20(pArg2), sub_00000001409E8C70(pArg2), sub_00000001409E9060((Object_1409E9060*)pArg2), sub_00000001409E9090((Object_1409E9090*)pArg2), nArg4);
+        LogWrite("\"PathCorrections\"", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp", 0x80E, "[%u] Repathing from (%d, %d) to (%d, %d) using correction from tick %u", sub_0000000140367DA0(), sub_00000001409E8C20(pArg2), sub_00000001409E8C70(pArg2), sub_00000001409E9060((D2DynamicPathStrc*)pArg2), sub_00000001409E9090((D2DynamicPathStrc*)pArg2), nArg4);
         PATH_CalculatePath(pArg2, pArg1, 0, 1);
         pCollection->t166.nE62 = 1;
         sub_0000000140AD6C90(pArg2->aC8, pArg2->nPathLength - 1, tCurrent, pArg2->tTarget, &pCollection->t166.tE6C);

@@ -1,13 +1,11 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_1409F7650;
+struct UNIT;
 struct Object_1409F7650_1;
-struct Object_140C992A0_2;
+struct D2GameStrc;
 struct Object_140C9B880;
 struct Object_140C9ED20;
-struct Object_140DA1040;
 struct ROOM;
-struct UNIT;
 struct Object_140F3EC10;
 struct Object_140F3EC10_1;
 struct Object_140F3EC10_2;
@@ -37,14 +35,20 @@ struct Object_140F3EC10_3
 
 extern char g_00000001499EF330[];   // 0x00000001499EF330
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
-void UNITS_GetCoords(Object_1409F7650*, Object_1409F7650_1*);   // 0x00000001409F7650
+// iblis: differs the types here are placeholders, and the code is the same
+void UNITS_GetCoords(UNIT*, Object_1409F7650_1*);   // 0x00000001409F7650
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
-void* sub_0000000140C98E50(int, int, int, int, Object_140C992A0_2*, void*, unsigned short, int, int, void*);   // 0x0000000140C98E50
+void* sub_0000000140C98E50(int, int, int, int, D2GameStrc*, void*, unsigned short, int, int, void*);   // 0x0000000140C98E50
+// iblis: differs the types here are placeholders, and the code is the same
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 UNIT* SUNIT_IterateUnitsOfType(Object_140C9B880*, int, void*, void*);   // 0x0000000140C9B880
 void QUESTS_GetFreePosition(void*, void*, void*, int, int, void*, int, int);   // 0x0000000140DA0C40
-void* QUESTS_GetGlobalSeed(Object_140DA1040*);   // 0x0000000140DA1040
+// iblis: differs the types here are placeholders, and the code is the same
+void* QUESTS_GetGlobalSeed(D2GameStrc*);   // 0x0000000140DA1040
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140F3EAD0(void*, void*, void*);   // 0x0000000140F3EAD0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140F3EC10
 bool sub_0000000140F3EC10(void* pArg1, Object_140F3EC10* pArg2)
@@ -58,11 +62,11 @@ bool sub_0000000140F3EC10(void* pArg1, Object_140F3EC10* pArg2)
         void* pLocal2 = SUNIT_GetServerUnit((Object_140C9ED20*)pArg1, 1, pLocal1->n10);
         if (pLocal2)
         {
-            void* pLocal3 = QUESTS_GetGlobalSeed((Object_140DA1040*)pArg1);
+            void* pLocal3 = QUESTS_GetGlobalSeed((D2GameStrc*)pArg1);
             int nLocal4 = sub_0000000140491090(pLocal3, 2);
             void* pLocal5 = UnitGetRoom((UNIT*)pLocal2);
             void* pLocal6;
-            UNITS_GetCoords((Object_1409F7650*)pLocal2, (Object_1409F7650_1*)(&pLocal6));
+            UNITS_GetCoords((UNIT*)pLocal2, (Object_1409F7650_1*)(&pLocal6));
             int nLocal7 = nLocal4;
             for (; (unsigned long long)(long long)nLocal7 < 8; ++nLocal7)
             {
@@ -74,7 +78,7 @@ bool sub_0000000140F3EC10(void* pArg1, Object_140F3EC10* pArg2)
                 QUESTS_GetFreePosition(pArg1, pLocal5, &tLocal8, 3, 0x3F11, &pLocal9, 11, 100);
                 if (pLocal9)
                 {
-                    sub_0000000140C98E50(2, 131, *(int*)((char*)&tLocal8 + 0), *(int*)((char*)&tLocal8 + 4), (Object_140C992A0_2*)pArg1, pLocal9, 1, 0, 0, 0);
+                    sub_0000000140C98E50(2, 131, *(int*)((char*)&tLocal8 + 0), *(int*)((char*)&tLocal8 + 4), (D2GameStrc*)pArg1, pLocal9, 1, 0, 0, 0);
                 }
             }
         }

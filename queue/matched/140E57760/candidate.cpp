@@ -1,8 +1,7 @@
 // Fire Claws: strikes the target with the skill's fire damage.
-struct Object_1401B5340;
-struct Object_140C1E5D0;
-struct Object_140C25E40;
 struct UNIT;
+struct D2DamageStrc;
+struct Object_140C25E40;
 struct D2GameStrc
 {
     char _unk0x000[0x106];
@@ -79,11 +78,14 @@ struct D2DamageStrc
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned short sub_0000000140BF8210(D2GameStrc*, UNIT*, UNIT*, const D2SkillsTxt*, int, int, D2DamageStrc*, int);   // 0x0000000140BF8210
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C21650(void*, UNIT*, UNIT*, Object_140C25E40*, int, unsigned char);   // 0x0000000140C21650
 int sub_0000000140BF1F90(UNIT*, D2DamageStrc*, int, int);   // 0x0000000140BF1F90
-void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, Object_140C1E5D0*, unsigned char);   // 0x0000000140C1E5D0
+void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, D2DamageStrc*, unsigned char);   // 0x0000000140C1E5D0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E57760
 int SKILLS_SrvSt58_FireClaws(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel)
@@ -102,10 +104,10 @@ int SKILLS_SrvSt58_FireClaws(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int 
         tDamage.tHead.n00 |= ptSkillsTxt->dwHitFlags;
         if (ptSkillsTxt->dwHitClass)
             tDamage.tTail.nHitClass = ptSkillsTxt->dwHitClass;
-        tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+        tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
         sub_0000000140C21650(ptGame, hUnit, hTarget, (Object_140C25E40*)&tDamage, 0, ptSkillsTxt->nSrcDamage);
         sub_0000000140BF1F90(hUnit, &tDamage, nSkillId, nSkillLevel);
     }
-    sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (Object_140C1E5D0*)&tDamage, 128);
+    sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (D2DamageStrc*)&tDamage, 128);
     return 1;
 }

@@ -1,9 +1,8 @@
 // Strikes a unit when it stands inside the arc of the swing.
 struct D2GameStrc;
 struct D2SkillsTxt;
-struct Object_1409F7650;
-struct Object_1409F7650_1;
 struct UNIT;
+struct Object_1409F7650_1;
 struct D2AuraCallbackStrc
 {
     D2GameStrc* pGame;                      // 0x00
@@ -29,7 +28,8 @@ struct D2ArcAttackStrc
     unsigned char nSrcDamage = 0;           // 0x2C
 };
 
-void UNITS_GetCoords(Object_1409F7650*, Object_1409F7650_1*);   // 0x00000001409F7650
+void UNITS_GetCoords(UNIT*, Object_1409F7650_1*);   // 0x00000001409F7650
+// iblis: differs the types here are placeholders, and the code is the same
 int PATH_GetDirectionBetweenPoints(int, int, int, int);   // 0x0000000140A65140
 bool sub_0000000140B07AB0(int nDirection, int nFrom, int nTo);   // 0x0000000140B07AB0
 int sub_0000000140E3E250(D2GameStrc*, UNIT*, UNIT*, const D2SkillsTxt*, int, int, int, unsigned char, unsigned char);   // 0x0000000140E3E250
@@ -40,7 +40,7 @@ int sub_0000000140DE63A0(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit)
 {
     D2ArcAttackStrc* ptArc = (D2ArcAttackStrc*)pAuraCallback->pArgs;
     D2CoordStrc tCoord = {};
-    UNITS_GetCoords((Object_1409F7650*)hUnit, (Object_1409F7650_1*)&tCoord);
+    UNITS_GetCoords((UNIT*)hUnit, (Object_1409F7650_1*)&tCoord);
     int nDirection = PATH_GetDirectionBetweenPoints(ptArc->tCoord.nX, ptArc->tCoord.nY, tCoord.nX, tCoord.nY);
     if (!sub_0000000140B07AB0(nDirection, ptArc->nFrom, ptArc->nTo))
         return 0;

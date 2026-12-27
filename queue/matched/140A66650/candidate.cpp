@@ -1,6 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_140A66560;
+struct D2DynamicPathStrc;
 struct Object_140A66650;
 struct ROOM;
 struct Object_140A66650
@@ -18,7 +18,9 @@ struct Object_140A66650
 };
 
 void sub_00000001409D15D0(void*, void*);   // 0x00000001409D15D0
-void sub_0000000140A66560(Object_140A66560*, ROOM*);   // 0x0000000140A66560
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140A66560(D2DynamicPathStrc*, ROOM*);   // 0x0000000140A66560
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 
 // 0x0000000140A66650
@@ -37,5 +39,5 @@ void sub_0000000140A66650(Object_140A66650* pArg1, void* pArg2, void* pArg3)
     pArg1->n08 = nLocal2;
     pArg1->n0C = nLocal3;
     if (pArg1->p40 && pArg1->n48 & 1)
-        sub_0000000140A66560((Object_140A66560*)pArg1, (ROOM*)pArg3);
+        sub_0000000140A66560((D2DynamicPathStrc*)pArg1, (ROOM*)pArg3);
 }

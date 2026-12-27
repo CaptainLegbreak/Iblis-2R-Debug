@@ -1,16 +1,16 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct D2SkillListStrc;
-struct Object_1409D5230;
+struct D2SkillStrc;
 struct UNIT;
-struct Object_1409D5230
+struct D2SkillStrc
 {
     char _unk0x00[0x8];
-    Object_1409D5230* p08;                  // 0x08
+    D2SkillStrc* pNextSkill;            // 0x08
 };
 struct D2SkillListStrc
 {
-    Object_1409D5230* p00;                  // 0x00
+    D2SkillStrc* p00;                   // 0x00
 };
 
 extern char g_0000000149E91180[];   // 0x0000000149E91180
@@ -28,10 +28,10 @@ void sub_00000001409D5230(UNIT* pArg1)
     D2SkillListStrc* pLocal1 = UNITS_GetSkillList(pArg1);
     if (!pLocal1)
         return;
-    Object_1409D5230* pLocal2 = pLocal1->p00;
+    D2SkillStrc* pLocal2 = pLocal1->p00;
     while (pLocal2)
     {
-        Object_1409D5230* pLocal3 = pLocal2->p08;
+        D2SkillStrc* pLocal3 = pLocal2->pNextSkill;
         sub_00000001409E5F20(g_0000000149E91180, pLocal2);
         pLocal2 = pLocal3;
     }

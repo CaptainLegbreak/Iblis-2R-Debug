@@ -20,12 +20,9 @@ struct Object_140489B00;
 struct Object_140489B00_1;
 struct Object_14048D020;
 struct Object_14090BA80;
-struct Object_1409F4150;
-struct Object_1409F8BB0;
+struct UNIT;
 struct ROOM;
 struct TargetingController;
-struct UNIT;
-struct Unit_1400EA5E0;
 struct Object_140489F30;
 struct Object_140489F30_1;
 struct Object_140489F30
@@ -61,11 +58,14 @@ unsigned char sub_00000001404032B0(int);   // 0x00000001404032B0
 void* sub_0000000140488E00(unsigned int);   // 0x0000000140488E00
 bool sub_00000001404892D0();   // 0x00000001404892D0
 void SELECT_SetHoverUnit(int, void*);   // 0x0000000140489440
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140489940(void*, int, int, int, int, UNIT*, int*);   // 0x0000000140489940
 int sub_0000000140489B00(Object_140489B00*, Object_140489B00_1*);   // 0x0000000140489B00
 int SELECT_CheckDoorSideA(void*, void*);   // 0x0000000140489C20
+// iblis: differs the types here are placeholders, and the code is the same
 int SELECT_CheckDoorSideB(void*, void*);   // 0x0000000140489D40
-int sub_0000000140489E50(Unit_1400EA5E0*, Unit_1400EA5E0*);   // 0x0000000140489E50
+int sub_0000000140489E50(UNIT*, UNIT*);   // 0x0000000140489E50
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014048B790(D2AssertSite*, const char*);   // 0x000000014048B790
 // iblis: differs the variables are handed on by their address
 bool sub_000000014048D020(Object_14048D020*);   // 0x000000014048D020
@@ -77,10 +77,12 @@ void* sub_000000014090E170(void*);   // 0x000000014090E170
 void sub_00000001409D1500(int*, int*);   // 0x00000001409D1500
 int StatsGetState_1409D1C80(void*, int);   // 0x00000001409D1C80
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-UNIT* sub_00000001409F4150(Object_1409F4150*);   // 0x00000001409F4150
+UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
-int sub_00000001409F8BB0(Object_1409F8BB0*);   // 0x00000001409F8BB0
+int sub_00000001409F8BB0(UNIT*);   // 0x00000001409F8BB0
+// iblis: differs the types here are placeholders, and the code is the same
 int MONSTERS_IsDead(UNIT*);   // 0x0000000140ADBFD0
 
 // 0x0000000140489F30
@@ -144,7 +146,7 @@ void SelectUpdate(int nArg1)
         void* pLocal18 = sub_000000014090E170((void*)((long long*)pLocal15)[nLocal17]);
         void* pLocal19 = 0;
         int nLocal20 = 0;
-        for (; pLocal18; pLocal18 = sub_00000001409F4150((Object_1409F4150*)pLocal18))
+        for (; pLocal18; pLocal18 = sub_00000001409F4150((UNIT*)pLocal18))
         {
             int nLocal21 = UnitGetType((UNIT*)pLocal18);
             if (nLocal21 == 3)
@@ -234,7 +236,7 @@ void SelectUpdate(int nArg1)
             {
                 if (nLocal21 != 2 && nLocal27 == 2)
                 {
-                    if (sub_00000001409F8BB0((Object_1409F8BB0*)pLocal14))
+                    if (sub_00000001409F8BB0((UNIT*)pLocal14))
                     {
                         if (SELECT_CheckDoorSideA(pLocal18, pLocal14))
                         {
@@ -253,7 +255,7 @@ void SelectUpdate(int nArg1)
                 {
                     if (nLocal21 == 2 && nLocal27 != 2)
                     {
-                        if (sub_00000001409F8BB0((Object_1409F8BB0*)pLocal18))
+                        if (sub_00000001409F8BB0((UNIT*)pLocal18))
                         {
                             if (SELECT_CheckDoorSideB(pLocal18, pLocal14) && nLocal29 < nLocal28)
                             {
@@ -279,7 +281,7 @@ void SelectUpdate(int nArg1)
                         }
                         else
                         {
-                            if (sub_0000000140489E50((Unit_1400EA5E0*)pLocal10, (Unit_1400EA5E0*)pLocal18) < sub_0000000140489E50((Unit_1400EA5E0*)pLocal10, (Unit_1400EA5E0*)pLocal14))
+                            if (sub_0000000140489E50((UNIT*)pLocal10, (UNIT*)pLocal18) < sub_0000000140489E50((UNIT*)pLocal10, (UNIT*)pLocal14))
                             {
                                 pLocal14 = pLocal18;
                             }

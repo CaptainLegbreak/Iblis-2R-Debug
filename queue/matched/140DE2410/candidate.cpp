@@ -4,12 +4,11 @@ struct D2GameStrc;
 struct D2SkillsTxt;
 struct D2StatListStrc;
 struct D2UnitStrc;
-struct Object_1401B5340;
+struct UNIT;
 struct Object_140C9ED20;
 struct Object_140DE2410;
 struct Object_140DE2410_1;
 struct Object_140DE5BF0_1;
-struct UNIT;
 struct Object_140DE2410_1
 {
     UNIT* p00;                              // 0x00
@@ -28,7 +27,7 @@ struct Object_140DE2410
 struct D2SkillsTxt
 {
     char _unk0x00[0x70];
-    int n70;                                // 0x70
+    int dwAuraFilter;                   // 0x70
     char _unk0x74[0x10];
     int dwAuraRangeCalc;                    // 0x84
     char _unk0x88[0x1A];
@@ -50,13 +49,16 @@ int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 void sub_00000001409147C0(unsigned char, void*);   // 0x00000001409147C0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409160B0(UNIT*, void*);   // 0x00000001409160B0
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BF3D90(void*, UNIT*, int, int, int, int, void*, void*, int, void*, int);   // 0x0000000140BF3D90
 bool sub_0000000140BF4C70(D2GameStrc*, UNIT*, D2SkillsTxt*, int, int);   // 0x0000000140BF4C70
 bool sub_0000000140C24140(void*);   // 0x0000000140C24140
+// iblis: differs the types here are placeholders, and the code is the same
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 int sub_0000000140DE5AF0(unsigned char, D2StatListStrc*, int, int);   // 0x0000000140DE5AF0
 int sub_0000000140DE5BF0(Object_140DE5BF0_1*, UNIT*);   // 0x0000000140DE5BF0
@@ -86,7 +88,7 @@ int sub_0000000140DE2410(Object_140C9ED20* pArg1, int nArg2, D2UnitStrc* pArg3, 
         return 0;
     int nLocal7 = STATLIST_GetStatValue(pArg1->n106, pLocal5, 353, 0);
     int nLocal8 = STATLIST_GetStatValue(pArg1->n106, pLocal5, 354, 0);
-    Object_1401B5340* pLocal9 = (Object_1401B5340*)SUNIT_GetServerUnit(pArg1, nLocal7, nLocal8);
+    UNIT* pLocal9 = (UNIT*)SUNIT_GetServerUnit(pArg1, nLocal7, nLocal8);
     if (!pLocal9)
     {
         sub_00000001409160B0((UNIT*)pArg3, pLocal5);
@@ -107,7 +109,7 @@ int sub_0000000140DE2410(Object_140C9ED20* pArg1, int nArg2, D2UnitStrc* pArg3, 
     tLocal11.f18 = (float)sub_0000000140AE7590(pArg1->n106, pLocal9, pLocal4->an190[0], nLocal2, nLocal3) / 1e+02f;
     if (!sub_0000000140BF4C70((D2GameStrc*)pArg1, pArg4, pLocal4, nLocal2, nLocal3))
     {
-        int nLocal12 = pLocal4->n70;
+        int nLocal12 = pLocal4->dwAuraFilter;
         int nLocal13 = UnitGetGameY((UNIT*)pArg3);
         int nLocal14 = UnitGetGameX((UNIT*)pArg3);
         sub_0000000140BF3D90(pArg1, (UNIT*)pLocal9, nLocal14, nLocal13, nLocal10, nLocal12, (void*)sub_0000000140DE5BF0, &tLocal11, 0, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp", 0x8A6);

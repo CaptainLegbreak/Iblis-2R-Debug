@@ -20,7 +20,6 @@ struct D2ItemsTxt;
 struct D2StatListStrc;
 struct D2UnitStrc;
 struct Game;
-struct Object_140914A40;
 struct Object_140915950;
 struct Object_140E6AA60;
 struct UNIT;
@@ -39,34 +38,38 @@ struct Game
 struct D2ItemsTxt
 {
     char _unk0x00[0x98];
-    short n98;                              // 0x98
+    short wSpellState;                  // 0x98
     char _unk0x9A[0x4];
     unsigned char n9E;                      // 0x9E
     char _unk0x9F[0x5];
     int anA4[1];                            // 0xA4
     char _unk0xA8[0x8];
-    int nB0;                                // 0xB0
+    int dwSpellLenCalc;                 // 0xB0
 };
 
 void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
+// iblis: differs the types here are placeholders, and the code is the same
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
-void sub_0000000140914A40(Object_140914A40*, int);   // 0x0000000140914A40
+void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
+// iblis: differs the types here are placeholders, and the code is the same
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
 // iblis: differs its verified types are not declared in this unit
 void sub_0000000140915950(Object_140915950*, void*);   // 0x0000000140915950
 int sub_0000000140916490(void*);   // 0x0000000140916490
 void sub_00000001409164B0(void*, int);   // 0x00000001409164B0
-D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char, int);   // 0x000000014095E020
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
+D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_0000000140AE77B0(unsigned char, void*, void*, int);   // 0x0000000140AE77B0
+// iblis: differs the types here are placeholders, and the code is the same
 void SKILLS_RemoveStateAndRefreshPassives(unsigned char, UNIT*, int, D2StatListStrc*);   // 0x0000000140BF1460
 int sub_0000000140BF7DC0(UNIT*, int, int);   // 0x0000000140BF7DC0
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
@@ -76,15 +79,15 @@ bool sub_0000000140E6AA60(Game* game, D2UnitStrc* pArg2, UNIT* pArg3)
 {
     int nLocal1 = UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp", 541);
     unsigned char nLocal2 = game->gameVersion;
-    D2ItemsTxt* itemStats = DATATBLS_GetItemsTxtRecord(nLocal2, nLocal1);
+    D2ItemsTxt* itemStats = DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 542 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp"
     if (!BC_VERIFIED(itemStats, "itemStats"))
         return false;
-    short spellState = itemStats->n98;
+    short spellState = itemStats->wSpellState;
 #line 545 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp"
     if (!BC_VERIFIED(spellState > 0 && spellState < DataTablesGetNumStates(game->gameVersion), "spellState > 0 && spellState < DataTablesGetNumStates(game->gameVersion)"))
         return false;
-    int frameLength = sub_0000000140AE77B0(game->gameVersion, pArg2, pArg3, itemStats->nB0);
+    int frameLength = sub_0000000140AE77B0(game->gameVersion, pArg2, pArg3, itemStats->dwSpellLenCalc);
 #line 548 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp"
     if (!BC_VERIFIED(frameLength > 0, "frameLength > 0"))
         return false;
@@ -99,8 +102,8 @@ bool sub_0000000140E6AA60(Game* game, D2UnitStrc* pArg2, UNIT* pArg3)
         pLocal4 = (D2StatListStrc*)sub_0000000140914660(2, 0, nLocal6, nLocal5);
         if (pLocal4)
         {
-            sub_0000000140914A40((Object_140914A40*)pLocal4, spellState);
-            STATES_ToggleState(pArg2, spellState, 1);
+            sub_0000000140914A40((D2StatListStrc*)pLocal4, spellState);
+            SKILLS_GetPassiveState(pArg2, spellState, 1);
             sub_0000000140915950((Object_140915950*)pLocal4, (void*)SKILLS_RemoveStateAndRefreshPassives);
             sub_0000000140911120(pArg2, pLocal4, 1);
         }

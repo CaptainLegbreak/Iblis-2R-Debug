@@ -4,7 +4,6 @@ struct D2DataTablesStrc;
 struct Element_14098BA20;
 struct Object_140384160;
 struct Object_14068AD60_1;
-struct Object_140967F10;
 struct Object_140967F10_1;
 struct Object_140967F10_2;
 struct Object_140967F10_3;
@@ -24,10 +23,10 @@ struct Object_140384160
     Object_140384160(const Object_140384160&);
     void* _unk0x00[3];
 };
-struct Object_140967F10
+struct D2DataTablesStrc
 {
     char _unk0x00[0x220];
-    void* p220;                         // 0x220
+    void* hItemIdx;                     // 0x220
     char _unk0x228[0x1378];
     unsigned char n15A0;                // 0x15A0
     char _unk0x15A1[0xB7];
@@ -74,6 +73,7 @@ void sub_000000014096EAA0(unsigned char, void*, void*, int);   // 0x000000014096
 void* sub_000000014097A480(void*, unsigned char, void*, void*);   // 0x000000014097A480
 void sub_000000014098B320(void*, void*);   // 0x000000014098B320
 void* sub_000000014098BBE0(void*, void*);   // 0x000000014098BBE0
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_00000001409A1B10(void*);   // 0x00000001409A1B10
 unsigned short sub_0000000140F449C0(Object_140384160);   // 0x0000000140F449C0
 // iblis: differs an object is passed by value
@@ -82,12 +82,12 @@ int FOG_GetStringFromLinkIndex(void*, int, void*);   // 0x00000001419D8E10
 // 0x0000000140967F10
 void DATATBLS_LoadGemsTxt(unsigned char nArg1)
 {
-    Object_140967F10* pLocal1 = (Object_140967F10*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     BinField aLocal3[] = 
     {
         {"name", 1, 31, 0, nullptr},
         {"letter", 1, 5, 32, nullptr},
-        {"code", 11, 0, 40, &pLocal1->p220},
+        {"code", 11, 0, 40, &pLocal1->hItemIdx},
         {"transform", 4, 0, 47, nullptr},
         {"weaponmod1code", 28, 0, 48, (void*)sub_000000014096EAA0},
         {"weaponmod1param", 28, 0, 52, (void*)sub_000000014096E8C0},
@@ -137,7 +137,7 @@ void DATATBLS_LoadGemsTxt(unsigned char nArg1)
     {
         Object_140967F10_3* pLocal7 = (Object_140967F10_3*)pLocal5;
         char aLocal8[8];
-        FOG_GetStringFromLinkIndex(pLocal1->p220, pLocal7->n28, aLocal8);
+        FOG_GetStringFromLinkIndex(pLocal1->hItemIdx, pLocal7->n28, aLocal8);
         pLocal7->n2C = sub_0000000140F449C0(Object_140384160(aLocal8));
     }
     unsigned long long nLocal9 = 0;

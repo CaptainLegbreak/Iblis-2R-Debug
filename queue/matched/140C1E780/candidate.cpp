@@ -5,7 +5,6 @@ struct D2DamageStrc;
 struct D2GameStrc;
 struct Object_140BC19B0;
 struct Object_140C1E780;
-struct Object_140C241D0_1;
 struct Object_140C2DC50;
 struct Object_140C2DC50_1;
 struct UNIT;
@@ -39,14 +38,19 @@ int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 int sub_00000001409F6B20(UNIT*);   // 0x00000001409F6B20
 int sub_00000001409FDE50(UNIT*, UNIT*, int, int*);   // 0x00000001409FDE50
-void sub_00000001409FFC40(void*, unsigned int, int);   // 0x00000001409FFC40
+void UNITS_SetOverlay(void*, unsigned int, int);   // 0x00000001409FFC40
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BC19B0(Object_140BC19B0*);   // 0x0000000140BC19B0
 int sub_0000000140BF4E40(void*, void*, void*, void*);   // 0x0000000140BF4E40
 void SUNITDMG_ExecuteEvents(D2GameStrc*, UNIT*, UNIT*, int, D2DamageStrc*);   // 0x0000000140C1EED0
 void SUNITDMG_ExecuteMissileDamage(D2GameStrc*, UNIT*, UNIT*, D2DamageStrc*);   // 0x0000000140C1F9A0
+// iblis: differs the types here are placeholders, and the code is the same
 void FreeCombat(D2GameStrc*, UNIT*, UNIT*);   // 0x0000000140C22DB0
-int sub_0000000140C241D0(void*, int, void*, void*, Object_140C241D0_1*);   // 0x0000000140C241D0
-void sub_0000000140C27ED0(void*, void*, void*, void*);   // 0x0000000140C27ED0
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140C241D0(void*, int, void*, void*, D2DamageStrc*);   // 0x0000000140C241D0
+// iblis: differs the types here are placeholders, and the code is the same
+void SUNITDMG_ApplyHitClass(void*, void*, void*, void*);   // 0x0000000140C27ED0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C281F0(void*, UNIT*, UNIT*);   // 0x0000000140C281F0
 void* Damage_14034DCB0(Object_140C2DC50*, Object_140C2DC50_1*);   // 0x0000000140C2DC50
 
@@ -99,14 +103,14 @@ bool Drain(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4, unsigned char
             tLocal3.n00 = 32;
             SUNITDMG_ExecuteEvents(pArg1, pArg2, pArg3, 0, (D2DamageStrc*)(&tLocal3));
             if (tLocal3.n150 > 0)
-                sub_00000001409FFC40(pArg3, tLocal3.n150, 0);
-            sub_0000000140C27ED0(pArg1, pArg2, pArg3, &tLocal3);
+                UNITS_SetOverlay(pArg3, tLocal3.n150, 0);
+            SUNITDMG_ApplyHitClass(pArg1, pArg2, pArg3, &tLocal3);
             if (nArg5)
                 sub_0000000140C281F0(pArg1, pArg2, pArg3);
             bLocal1 = true;
         }
-        sub_0000000140C241D0(pArg1, 7, pArg2, pArg3, (Object_140C241D0_1*)(&tLocal3));
-        sub_0000000140C241D0(pArg1, 3, pArg3, pArg2, (Object_140C241D0_1*)(&tLocal3));
+        sub_0000000140C241D0(pArg1, 7, pArg2, pArg3, (D2DamageStrc*)(&tLocal3));
+        sub_0000000140C241D0(pArg1, 3, pArg3, pArg2, (D2DamageStrc*)(&tLocal3));
         if (tLocal3.n04 & 1)
         {
             if (UnitGetType(pArg2) != 2)

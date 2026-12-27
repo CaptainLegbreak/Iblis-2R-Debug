@@ -1,7 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Object_1409F4B40;
-struct Object_140A6D450;
+struct D2InventoryStrc;
 struct UNIT;
 
 extern int g_0000000149D5F8C8;   // 0x0000000149D5F8C8
@@ -34,7 +34,8 @@ int ITEMSGetType(void*);   // 0x0000000140A42620
 int sub_0000000140A45C20(void*, void*, int, void*, int, int);   // 0x0000000140A45C20
 int sub_0000000140A48CF0(UNIT*);   // 0x0000000140A48CF0
 int sub_0000000140A4A900(void*, UNIT*, int, int, void*, void(*)(void*,void*,void*));   // 0x0000000140A4A900
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000143701630();   // 0x0000000143701630
 
 // 0x00000001404B81F0
@@ -164,7 +165,7 @@ int sub_00000001404B81F0(void* pArg1, void* pArg2, int nArg3, unsigned char nArg
     else
     {
         void* pLocal16 = UNITS_GetInventory((Object_1409F4B40*)sub_000000014039CEC0(sub_0000000140367E00()), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\npcmenu.cpp", 0xED2);
-        if (INVENTORYGetHandItem((Object_140A6D450*)pLocal16))
+        if (INVENTORYGetHandItem((D2InventoryStrc*)pLocal16))
         {
             return 0;
         }

@@ -5,7 +5,7 @@ struct Object_140656E00;
 struct ROOM;
 struct UNIT;
 struct Unit;
-struct Object_140406630;
+struct D2ObjectsTxt;
 struct Object_140406630_1;
 struct Object_140406630_2;
 struct Object_140406630_3;
@@ -17,10 +17,10 @@ struct Object_140384160
     Object_140384160(const Object_140384160&);
     void* _unk0x00[2];
 };
-struct Object_140406630
+struct D2ObjectsTxt
 {
     char _unk0x00[0x127];
-    unsigned char n127;                 // 0x127
+    unsigned char nOperateFlags;        // 0x127
 };
 struct Object_140406630_1
 {
@@ -84,8 +84,8 @@ void sub_0000000140406630(void* pArg1, void* pArg2)
     }
     unsigned short nLocal2 = (unsigned short)UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp", 0x4EC);
     unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pArg2);
-    Object_140406630* pLocal4 = (Object_140406630*)sub_0000000140A82780(UnitGetGameVersion((UNIT const*)pArg2), nLocal2);
-    if (pLocal4->n127 & 4)
+    D2ObjectsTxt* pLocal4 = (D2ObjectsTxt*)sub_0000000140A82780(UnitGetGameVersion((UNIT const*)pArg2), nLocal2);
+    if (pLocal4->nOperateFlags & 4)
     {
         sub_000000014040D2A0(pArg1, sub_0000000140403860(nLocal3, sub_00000001409F4EF0((Unit*)pArg2)));
         if (!sub_0000000140369580())
@@ -121,13 +121,13 @@ void sub_0000000140406630(void* pArg1, void* pArg2)
     }
     else
     {
-        if (pLocal4->n127 & 128)
+        if (pLocal4->nOperateFlags & 128)
         {
             return;
         }
         else
         {
-            if (pLocal4->n127 & 64)
+            if (pLocal4->nOperateFlags & 64)
             {
                 void* pLocal9 = UnitGetRoom((UNIT*)pArg2);
                 if (!pLocal9)

@@ -4,7 +4,6 @@ struct D2GameStrc;
 struct D2PlayerDataStrc;
 struct Object_140BE8E40;
 struct UNIT;
-struct Object_140BE9080;
 struct Object_140BE9080_1;
 struct Object_140BE9080_2;
 struct Object_140BE9080_2
@@ -12,12 +11,12 @@ struct Object_140BE9080_2
     int n00;                            // 0x00
     int n04;                            // 0x04
 };
-struct Object_140BE9080
+struct D2PlayerDataStrc
 {
     char _unk0x00[0x110];
-    unsigned char n110;                 // 0x110
+    unsigned char nPosHistoryIndex;     // 0x110
     char _unk0x111[0x7];
-    Object_140BE9080_1* p118;           // 0x118
+    Object_140BE9080_1* dwLastMoveTick; // 0x118
     Object_140BE9080_2 a120[1];
 };
 struct Object_140BE9080_1
@@ -28,7 +27,8 @@ struct Object_140BE9080_1
 
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 int PATH_ComputeSquaredDistance(int, int, int, int);   // 0x00000001409EA270
 D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
@@ -47,7 +47,7 @@ void* sub_0000000143701610();   // 0x0000000143701610
 int PlayerTrackMovement_SamplePosition(void* pArg1, void* pArg2, int nArg3, int nArg4)
 {
     SUNIT_ValidateTargetUnit(pArg1, pArg2);
-    if (StatsGetState((UNIT*)pArg2, 13))
+    if (StatsGetState_1409D1C80((UNIT*)pArg2, 13))
     {
         sub_0000000140E1DE80((D2GameStrc*)pArg1, (UNIT*)pArg2);
     }
@@ -57,10 +57,10 @@ int PlayerTrackMovement_SamplePosition(void* pArg1, void* pArg2, int nArg3, int 
     }
     int nLocal1 = sub_0000000140C9B210(pArg1, (UNIT*)pArg2);
     void* pLocal2 = sub_0000000143701610();
-    Object_140BE9080* pLocal3 = (Object_140BE9080*)UnitGetPlayerInfo((UNIT*)pArg2);
-    if ((long long)pLocal2 > (long long)(&pLocal3->p118->n19))
+    D2PlayerDataStrc* pLocal3 = (D2PlayerDataStrc*)UnitGetPlayerInfo((UNIT*)pArg2);
+    if ((long long)pLocal2 > (long long)(&pLocal3->dwLastMoveTick->n19))
     {
-        unsigned char nLocal4 = pLocal3->n110;
+        unsigned char nLocal4 = pLocal3->nPosHistoryIndex;
         unsigned char nLocal5;
         if (!nLocal4)
         {
@@ -78,11 +78,11 @@ int PlayerTrackMovement_SamplePosition(void* pArg1, void* pArg2, int nArg3, int 
         {
             pLocal3->a120[(unsigned int)nLocal4].n00 = nLocal6;
             pLocal3->a120[(unsigned int)nLocal4].n04 = nLocal7;
-            pLocal3->p118 = (Object_140BE9080_1*)pLocal2;
-            ++pLocal3->n110;
-            if (pLocal3->n110 >= 20)
+            pLocal3->dwLastMoveTick = (Object_140BE9080_1*)pLocal2;
+            ++pLocal3->nPosHistoryIndex;
+            if (pLocal3->nPosHistoryIndex >= 20)
             {
-                pLocal3->n110 = 0;
+                pLocal3->nPosHistoryIndex = 0;
             }
         }
     }

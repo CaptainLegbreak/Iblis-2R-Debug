@@ -1,9 +1,9 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct Object_140E5C1A0;
-struct Object_140E5C1A0_1;
+struct D2SkillsTxt;
 struct UNIT;
-struct Object_140E5C1A0_1
+struct D2SkillsTxt
 {
     char _unk0x00[0x31];
     char c31;                               // 0x31
@@ -20,11 +20,13 @@ int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetClassEx(void*, void*, int);   // 0x00000001409F3E10
 // iblis: differs the function keeps 3 parameters
 void sub_00000001409F5610(void*, int);   // 0x00000001409F5610
+// iblis: differs the types here are placeholders, and the code is the same
 void UNITS_SetFrameCount(UNIT*, int);   // 0x00000001409F5E80
 void sub_00000001409F9160(void*, int);   // 0x00000001409F9160
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E5C1A0
-void sub_0000000140E5C1A0(Object_140E5C1A0_1* pArg1, UNIT* pArg2)
+void sub_0000000140E5C1A0(D2SkillsTxt* pArg1, UNIT* pArg2)
 {
     if (UnitGetType(pArg2) == 1)
     {

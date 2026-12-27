@@ -1,13 +1,13 @@
 
 struct Record_1400C5F30;
 struct UNIT;
-struct Object_140AF8B90;
+struct D2MissilesTxt;
 struct Object_140AF8B90_1;
 struct Object_140AF8B90_2;
-struct Object_140AF8B90
+struct D2MissilesTxt
 {
     char _unk0x00[0xBC];
-    unsigned int nBC;                   // 0xBC
+    unsigned int dwRangeCalc;           // 0xBC
 };
 struct Object_140AF8B90_1
 {
@@ -37,13 +37,13 @@ int sub_0000000140AF8B90(unsigned char nArg1, void* pArg2, void* pArg3, int nArg
     {
         return 0;
     }
-    Object_140AF8B90* pLocal3 = (Object_140AF8B90*)sub_00000001403A81B0(nArg1, nArg4);
+    D2MissilesTxt* pLocal3 = (D2MissilesTxt*)sub_00000001403A81B0(nArg1, nArg4);
     if (!pLocal3)
     {
         return 0;
     }
     int nLocal4 = sub_0000000140AF0030((UNIT*)pArg2);
-    unsigned int nLocal5 = pLocal3->nBC;
+    unsigned int nLocal5 = pLocal3->dwRangeCalc;
     int nLocal1 = sub_0000000140AE7410(nArg1, 0, pArg3, nLocal5, nArg4, nLocal4);
     int nLocal6 = pLocal2->a5C[1];
     int nLocal7 = 0;

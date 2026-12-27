@@ -4,19 +4,18 @@ struct D2GameStrc;
 struct D2QuestDataStrc;
 struct UNIT;
 struct Object_140E15340;
-struct Object_140E15340_1;
 struct Object_140E15340_2;
 struct Object_140E15340
 {
     char _unk0x00[0x10];
     void* p10;                          // 0x10
 };
-struct Object_140E15340_1
+struct D2QuestDataStrc
 {
     char _unk0x00[0x1C];
-    unsigned char n1C;                  // 0x1C
+    unsigned char nStatusFlags;         // 0x1C
     char _unk0x1D[0x3];
-    unsigned char n20;                  // 0x20
+    unsigned char tState;               // 0x20
 };
 struct Object_140E15340_2
 {
@@ -33,11 +32,11 @@ void ACT5Q5_Callback02_NpcDeactivate(void* pArg1, Object_140E15340* pArg2)
 {
     if ((unsigned short)UnitGetClassEx((UNIT*)pArg2->p10, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q5.cpp", 149) == 515)
     {
-        Object_140E15340_1* pLocal1 = (Object_140E15340_1*)pArg1;
-        Object_140E15340_2* pLocal2 = (Object_140E15340_2*)(&pLocal1->n20);
+        D2QuestDataStrc* pLocal1 = (D2QuestDataStrc*)pArg1;
+        Object_140E15340_2* pLocal2 = (Object_140E15340_2*)(&pLocal1->tState);
         if (pLocal2->n01 == 1)
         {
-            pLocal1->n1C = 0;
+            pLocal1->nStatusFlags = 0;
             QUESTS_UnitIterate((D2QuestDataStrc*)pLocal1, 1, 0, (int(*)(D2GameStrc*,UNIT*,void*))sub_0000000140E15290, 1);
             pLocal2->n01 = 0;
         }

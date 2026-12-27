@@ -3,12 +3,12 @@
 enum class E8 : unsigned char {};
 struct Object_140385240;
 struct Object_1409F4B40;
-struct Object_140B995C0;
+struct D2GameStrc;
 struct Object_140DB13D0_2;
 struct UNIT;
 struct Object_140DB2610;
 struct Object_140DB2610_1;
-struct Object_140DB2610_2;
+struct D2RecipeStrc;
 struct Object_140DB2610_3;
 struct Object_140DB2610_4;
 struct Object_140DB2610_5;
@@ -35,7 +35,7 @@ struct Object_140DB2610_1
     int n08;                            // 0x08
     char _unk0x0C[0x4];
 };
-struct Object_140DB2610_2
+struct D2RecipeStrc
 {
     unsigned char n00;                  // 0x00
     unsigned char n01;                  // 0x01
@@ -113,7 +113,7 @@ struct Object_140DB2610_14
 extern unsigned char g_0000000145D5BB93;   // 0x0000000145D5BB93
 extern int g_0000000149EAA430;   // 0x0000000149EAA430
 void* sub_0000000140385240(Object_140385240*, unsigned char);   // 0x0000000140385240
-void* sub_0000000140444380(void*, void*);   // 0x0000000140444380
+void* Temp_140446210(void*, void*);   // 0x0000000140444380
 void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
@@ -124,7 +124,8 @@ void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 void* sub_0000000140B53F90(unsigned char, int);   // 0x0000000140B53F90
 // iblis: differs the result is used here
 int sub_0000000140B54030(unsigned char);   // 0x0000000140B54030
-bool sub_0000000140B995C0(Object_140B995C0*, short, short);   // 0x0000000140B995C0
+bool sub_0000000140B995C0(D2GameStrc*, short, short);   // 0x0000000140B995C0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140DB13D0(Object_140DB13D0_2*);   // 0x0000000140DB13D0
 int PLRTRADE_CountCubeItems(void*);   // 0x0000000140DB53D0
 int sub_0000000140DB6A40(void*, void*, void*, void*);   // 0x0000000140DB6A40
@@ -146,7 +147,7 @@ void* sub_0000000140DB2610(void* pArg1, Object_140DB2610* pArg2, void* pArg3, vo
     int nLocal5 = 0;
     for (; nLocal5 < nLocal1; ++nLocal5)
     {
-        Object_140DB2610_2* pLocal6 = (Object_140DB2610_2*)sub_0000000140B53F90((unsigned char)pArg2->n106, nLocal5);
+        D2RecipeStrc* pLocal6 = (D2RecipeStrc*)sub_0000000140B53F90((unsigned char)pArg2->n106, nLocal5);
         nLocal4 = nLocal5;
         if (!pLocal6)
         {
@@ -160,7 +161,7 @@ void* sub_0000000140DB2610(void* pArg1, Object_140DB2610* pArg2, void* pArg3, vo
         {
             continue;
         }
-        if (!sub_0000000140B995C0((Object_140B995C0*)pArg2, (short)pLocal6->n10, (short)pLocal6->n12))
+        if (!sub_0000000140B995C0((D2GameStrc*)pArg2, (short)pLocal6->n10, (short)pLocal6->n12))
         {
             continue;
         }
@@ -413,7 +414,7 @@ void* sub_0000000140DB2610(void* pArg1, Object_140DB2610* pArg2, void* pArg3, vo
         memset(pArg4, 0, 48);
         if (sub_0000000140DB6A40(pArg2, UNITS_GetInventory((Object_1409F4B40*)pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp", 0x5D7), pLocal6, pArg4))
         {
-            sub_0000000140444380(pArg1, &nLocal5);
+            Temp_140446210(pArg1, &nLocal5);
             return pArg1;
         }
     }

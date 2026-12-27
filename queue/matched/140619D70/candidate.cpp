@@ -5,13 +5,12 @@ typedef int (*Fn_140619D70)(void*, void*);
 struct D2DynamicPathStrc;
 struct D2SeedStrc;
 struct Object_140619D70;
-struct Object_14063C3E0;
-struct Record_1400C5F30;
 struct UNIT;
+struct Record_1400C5F30;
 struct Object_140619D70
 {
     UNIT* p00;                              // 0x00
-    Object_14063C3E0* p08;                  // 0x08
+    UNIT* p08;                          // 0x08
     void* _unk0x10[1];
 };
 struct Record_1400C5F30
@@ -28,18 +27,22 @@ extern Fn_140619D70 g_0000000149970700[];   // 0x0000000149970700
 extern int g_0000000149970A20;   // 0x0000000149970A20
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001405F1080(UNIT*);   // 0x00000001405F1080
 int sub_00000001405F10C0(UNIT*);   // 0x00000001405F10C0
 int sub_00000001405F1100(UNIT*);   // 0x00000001405F1100
-void sub_00000001405F1200(void*, int, int, int);   // 0x00000001405F1200
+void GFXUTIL_SetMotionVectorA(void*, int, int, int);   // 0x00000001405F1200
 void sub_00000001405F22C0(void*);   // 0x00000001405F22C0
 void sub_00000001405F2350(void*);   // 0x00000001405F2350
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140601530(int, UNIT*, int, int, unsigned char);   // 0x0000000140601530
 void* sub_000000014061BDA0(UNIT*, int, int, int, int, int, int, int, int);   // 0x000000014061BDA0
 void sub_0000000140639F70(void*, void*);   // 0x0000000140639F70
 void* sub_000000014063A120(void*);   // 0x000000014063A120
-int sub_000000014063C3E0(int, Object_14063C3E0*, void*, void*);   // 0x000000014063C3E0
-bool sub_00000001409E8A50(void*);   // 0x00000001409E8A50
+int sub_000000014063C3E0(int, UNIT*, void*, void*);   // 0x000000014063C3E0
+// iblis: differs the types here are placeholders, and the code is the same
+bool PATH_GetDirection(void*);   // 0x00000001409E8A50
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E8B00(void*, unsigned char);   // 0x00000001409E8B00
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
@@ -51,7 +54,7 @@ int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 
 // 0x0000000140619D70
-bool sub_0000000140619D70(UNIT* pArg1, Object_14063C3E0* pArg2, UNIT* pArg3)
+bool sub_0000000140619D70(UNIT* pArg1, UNIT* pArg2, UNIT* pArg3)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     int nLocal2 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x20E7);
@@ -82,7 +85,7 @@ bool sub_0000000140619D70(UNIT* pArg1, Object_14063C3E0* pArg2, UNIT* pArg3)
             int nLocal10 = sub_00000001405F1100(pArg1);
             int nLocal11 = sub_00000001405F10C0(pArg1);
             int nLocal12 = sub_00000001405F1080(pArg1);
-            sub_00000001405F1200(pArg3, nLocal12, nLocal11, nLocal10);
+            GFXUTIL_SetMotionVectorA(pArg3, nLocal12, nLocal11, nLocal10);
             sub_00000001405F22C0(pArg3);
             sub_00000001405F2350(pArg3);
             D2DynamicPathStrc* pLocal13;
@@ -97,7 +100,7 @@ bool sub_0000000140619D70(UNIT* pArg1, Object_14063C3E0* pArg2, UNIT* pArg3)
                 sub_00000001409E8B00(pLocal14, nLocal16);
                 break;
             default:
-                bLocal15 = sub_00000001409E8A50(sub_00000001409F41F0(pArg1));
+                bLocal15 = PATH_GetDirection(sub_00000001409F41F0(pArg1));
                 pLocal13 = sub_00000001409F41F0(pArg3);
                 sub_00000001409E8B00(pLocal13, bLocal15);
             }

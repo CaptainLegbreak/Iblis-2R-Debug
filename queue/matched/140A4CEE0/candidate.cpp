@@ -5,7 +5,6 @@ struct D2SkillsTxt;
 struct UNIT;
 struct Object_140A4CEE0;
 struct Object_140A4CEE0_1;
-struct Object_140A4CEE0_2;
 struct Object_140A4CEE0_3;
 struct Object_140A4CEE0_1
 {
@@ -16,7 +15,7 @@ struct Object_140A4CEE0
 {
     Object_140A4CEE0_1 a00[64];
 };
-struct Object_140A4CEE0_2
+struct D2DataTablesStrc
 {
     char _unk0x00[0x14D0];
     int n14D0;                          // 0x14D0
@@ -42,7 +41,7 @@ int sub_0000000140A4CEE0(void* pArg1, int nArg2)
     Object_140A4CEE0 tLocal2;
     int nLocal1 = sub_0000000140916770((UNIT*)pArg1, 204, &tLocal2, 64);
     int nLocal3 = 0;
-    Object_140A4CEE0_2* pLocal4 = (Object_140A4CEE0_2*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
+    D2DataTablesStrc* pLocal4 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
     int nLocal5 = 0;
     for (; nLocal5 < nLocal1; ++nLocal5)
     {

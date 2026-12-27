@@ -10,11 +10,9 @@ struct D2GameStrc;
 struct D2InventoryStrc;
 struct ItemData;
 struct Object_1409F4B40;
-struct Object_1409F65C0;
-struct Object_140A6CA10;
 struct UNIT;
+struct Object_140A6CA10;
 struct Object_140C62BB0;
-struct Object_140C62BB0_1;
 struct Object_140C62BB0_2;
 struct Object_140C62BB0_3;
 struct Object_140C62BB0_4;
@@ -31,10 +29,10 @@ struct Object_140C62BB0
     int n20;                            // 0x20
     char _unk0x24[0x4];
 };
-struct Object_140C62BB0_1
+struct UNIT
 {
     char _unk0x00[0x8];
-    int n08;                            // 0x08
+    int dwId;                           // 0x08
 };
 struct Object_140C62BB0_2
 {
@@ -67,13 +65,15 @@ void sub_0000000140912FC0(UNIT*, UNIT*, int);   // 0x0000000140912FC0
 void* sub_0000000140913120(UNIT*, int*);   // 0x0000000140913120
 void sub_00000001409143F0(UNIT*);   // 0x00000001409143F0
 void sub_0000000140916380(void*, void*);   // 0x0000000140916380
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409F3980(UNIT*, unsigned int);   // 0x00000001409F3980
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 ItemData* UnitGetItemData(UNIT*);   // 0x00000001409F4C50
-void sub_00000001409F65C0(Object_1409F65C0*, int);   // 0x00000001409F65C0
+void sub_00000001409F65C0(UNIT*, int);   // 0x00000001409F65C0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409FF3C0(UNIT*);   // 0x00000001409FF3C0
 int sub_0000000140A3F7E0(UNIT*);   // 0x0000000140A3F7E0
 int ITEMSDataTestFlagsDebug(UNIT*, int, int, void*);   // 0x0000000140A40170
@@ -89,7 +89,7 @@ int sub_0000000140C94950(void*, void*, int, int);   // 0x0000000140C94950
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 
 // 0x0000000140C62BB0
-void D2GAME_ITEMS_UpdateTransferredProperties(void* pArg1, Object_140C62BB0_1* pArg2, void* hUnit, int nArg4, int nArg5)
+void D2GAME_ITEMS_UpdateTransferredProperties(void* pArg1, UNIT* pArg2, void* hUnit, int nArg4, int nArg5)
 {
 #line 949 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
     D2_ASSERT_TEXT(hUnit, "hUnit");
@@ -103,12 +103,12 @@ void D2GAME_ITEMS_UpdateTransferredProperties(void* pArg1, Object_140C62BB0_1* p
     {
         return;
     }
-    if (!UnitGetType((UNIT*)hUnit) && StatsGetState((UNIT*)hUnit, 7))
+    if (!UnitGetType((UNIT*)hUnit) && StatsGetState_1409D1C80((UNIT*)hUnit, 7))
     {
         return;
     }
     Object_140C62BB0 tLocal1;
-    tLocal1.n00 = pArg2->n08;
+    tLocal1.n00 = pArg2->dwId;
     if (sub_00000001409F3980((UNIT*)hUnit, 0x80000000))
     {
         tLocal1.n20 = sub_0000000140C94950(pArg1, hUnit, 9, tLocal1.n00);
@@ -122,7 +122,7 @@ void D2GAME_ITEMS_UpdateTransferredProperties(void* pArg1, Object_140C62BB0_1* p
         sub_0000000140C94700(pArg1, hUnit, 9, &tLocal2, &tLocal3, &tLocal4);
         if (sub_0000000140561840(&tLocal4))
         {
-            sub_00000001409F65C0((Object_1409F65C0*)pArg2, ((Object_140C62BB0_6*)sub_0000000140562960(&tLocal4))->n00);
+            sub_00000001409F65C0((UNIT*)pArg2, ((Object_140C62BB0_6*)sub_0000000140562960(&tLocal4))->n00);
         }
         sub_000000014055D6A0(&tLocal4);
         sub_000000014055D6A0(&tLocal3);

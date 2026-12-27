@@ -3,7 +3,6 @@
 
 struct D2GameStrc;
 struct D2PetAiParamsStrc;
-struct Object_140F01100;
 struct Object_140F0BDD0;
 struct UNIT;
 struct Object_140EFED00;
@@ -62,10 +61,11 @@ int sub_0000000140CC37F0(UNIT*, UNIT*);   // 0x0000000140CC37F0
 void* AIGENERAL_GetMinionOwner(void*);   // 0x0000000140CC44A0
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 void AIPET_InitDefaultParams(D2GameStrc*, UNIT*, UNIT*, D2PetAiParamsStrc*);   // 0x0000000140EFFB90
-bool sub_0000000140F01100(void*, UNIT*, UNIT*, Object_140F01100*);   // 0x0000000140F01100
+bool sub_0000000140F01100(void*, UNIT*, UNIT*, D2PetAiParamsStrc*);   // 0x0000000140F01100
+// iblis: differs the types here are placeholders, and the code is the same
 Object_140EFED00_3 sub_0000000140F03690(D2GameStrc*, void*, UNIT*, void*, void*, int, void*);   // 0x0000000140F03690
 // iblis: differs it hands back a struct
-void sub_0000000140F0BA90(void*);   // 0x0000000140F0BA90
+void Entries_140F0BA90(void*);   // 0x0000000140F0BA90
 void* sub_0000000140F0BDD0(Object_140F0BDD0*);   // 0x0000000140F0BDD0
 void sub_0000000140F0C180(void*);   // 0x0000000140F0C180
 
@@ -93,7 +93,7 @@ void sub_0000000140EFED00(void* pArg1, void* pArg2, Object_140EFED00_1* pArg3, v
     sub_0000000140F0BDD0((Object_140F0BDD0*)(&tLocal2));
     AIPET_InitDefaultParams((D2GameStrc*)pArg1, (UNIT*)pArg2, (UNIT*)pLocal1, (D2PetAiParamsStrc*)(&tLocal2));
     int nLocal3 = pLocal1 ? sub_0000000140CC37F0((UNIT*)pArg2, (UNIT*)pLocal1) : 0;
-    if (pLocal1 && nLocal3 > tLocal2.n00 && sub_0000000140F01100(pArg1, (UNIT*)pArg2, (UNIT*)pLocal1, (Object_140F01100*)(&tLocal2)))
+    if (pLocal1 && nLocal3 > tLocal2.n00 && sub_0000000140F01100(pArg1, (UNIT*)pArg2, (UNIT*)pLocal1, (D2PetAiParamsStrc*)(&tLocal2)))
     {
         ((IntSettings*)(&tLocal2))->IntSettings::~IntSettings();
         return;
@@ -105,7 +105,7 @@ void sub_0000000140EFED00(void* pArg1, void* pArg2, Object_140EFED00_1* pArg3, v
     if (pLocal1 && (UnitGetMode((UNIT const*)pArg2) == 1 || sub_00000001409F68C0((UNIT*)pArg2)))
     {
         int nLocal4 = 0;
-        sub_0000000140F0BA90(&tLocal2.n220);
+        Entries_140F0BA90(&tLocal2.n220);
         Object_140EFED00_3 tLocal5;
         tLocal5 = sub_0000000140F03690((D2GameStrc*)pArg1, pArg2, (UNIT*)pLocal1, &tLocal2, &tLocal2.n220, 0, 0);
         Object_140EFED00_5 tLocal6;
@@ -113,7 +113,7 @@ void sub_0000000140EFED00(void* pArg1, void* pArg2, Object_140EFED00_1* pArg3, v
         if (tLocal6.n0C <= 0)
         {
             EVENT_DeleteEvent((D2GameStrc*)pArg1, (UNIT*)pArg2, 2, 0);
-            if (sub_0000000140F01100(pArg1, (UNIT*)pArg2, (UNIT*)pLocal1, (Object_140F01100*)(&tLocal2)))
+            if (sub_0000000140F01100(pArg1, (UNIT*)pArg2, (UNIT*)pLocal1, (D2PetAiParamsStrc*)(&tLocal2)))
             {
                 sub_0000000140F0C180(&tLocal2.n220);
                 ((IntSettings*)(&tLocal2))->IntSettings::~IntSettings();

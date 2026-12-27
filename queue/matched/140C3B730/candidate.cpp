@@ -1,12 +1,9 @@
 // Glacial Spike's hit: freezes what is around the place.
-struct Object_1401B5340;
-struct Object_1409F65C0;
-struct Object_140C328E0;
+struct UNIT;
+struct D2GameStrc;
 struct Object_140C328E0_1;
-struct Object_140C32D60;
 struct Object_140C32D60_1;
 struct Record_1400C5F30;
-struct UNIT;
 // iblis: std:c++17
 struct D2GameStrc
 {
@@ -105,14 +102,19 @@ int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int sub_0000000140C328E0(Object_140C328E0* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140C328E0_1* pArg4);   // 0x0000000140C328E0
-void sub_0000000140C32D60(Object_140C32D60*, void*, void*, Object_140C32D60_1*, int);   // 0x0000000140C32D60
+int sub_0000000140C328E0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140C328E0_1* pArg4);   // 0x0000000140C328E0
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140C32D60(D2GameStrc*, void*, void*, Object_140C32D60_1*, int);   // 0x0000000140C32D60
+// iblis: differs the types here are placeholders, and the code is the same
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
-void sub_00000001409F65C0(Object_1409F65C0*, int);   // 0x00000001409F65C0
+void sub_00000001409F65C0(UNIT*, int);   // 0x00000001409F65C0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BF3B60(D2GameStrc* ptGame, UNIT* hUnit, int nX, int nY, int nRange, D2DamageStrc* ptDamage, unsigned int dwFilter, D2OptionalAreaStrc tArea);   // 0x0000000140BF3B60
 
 // 0x0000000140C3B730
@@ -130,18 +132,18 @@ int MISSMODE_SrvHit13_GlacialSpike_HellMeteorDown(D2GameStrc* ptGame, UNIT* hMis
     int nRange = ptMissilesTxt->dwHitPar[0];
     if (nRange <= 0)
     {
-        nRange = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)SUNIT_GetOwner(ptGame, hMissile), ptSkill->dwAuraRangeCalc, nSkillId, nLevel);
+        nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)SUNIT_GetOwner(ptGame, hMissile), ptSkill->dwAuraRangeCalc, nSkillId, nLevel);
         nRange = nRange < 1 ? 1 : nRange;
     }
     int nLength = ptMissilesTxt->dwHitPar[1];
     if (nLength <= 0)
-        nLength = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)SUNIT_GetOwner(ptGame, hMissile), ptSkill->dwAuraLenCalc, nSkillId, nLevel);
+        nLength = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)SUNIT_GetOwner(ptGame, hMissile), ptSkill->dwAuraLenCalc, nSkillId, nLevel);
     int nX = UnitGetGameX(hMissile);
     int nY = UnitGetGameY(hMissile);
     D2DamageStrc tDamage = {};
-    sub_0000000140C328E0((Object_140C328E0*)ptGame, hMissile, hTarget, (Object_140C328E0_1*)&tDamage);
+    sub_0000000140C328E0((D2GameStrc*)ptGame, hMissile, hTarget, (Object_140C328E0_1*)&tDamage);
     if (nLength > 0)
-        sub_0000000140C32D60((Object_140C32D60*)ptGame, hMissile, hTarget, (Object_140C32D60_1*)&tDamage, nLength);
+        sub_0000000140C32D60((D2GameStrc*)ptGame, hMissile, hTarget, (Object_140C32D60_1*)&tDamage, nLength);
     tDamage.tHead.n00 |= ptMissilesTxt->dwHitFlags;
     tDamage.tHead.wResultFlags |= ptMissilesTxt->wResultFlags;
     UNIT* hOwner = SUNIT_GetOwner(ptGame, hMissile);
@@ -149,15 +151,15 @@ int MISSMODE_SrvHit13_GlacialSpike_HellMeteorDown(D2GameStrc* ptGame, UNIT* hMis
     if (hOwner)
     {
         nOldCastId = GetUnitCastId(hOwner);
-        sub_00000001409F65C0((Object_1409F65C0*)hOwner, GetUnitCastId(hMissile));
+        sub_00000001409F65C0((UNIT*)hOwner, GetUnitCastId(hMissile));
     }
     if (!sub_0000000140BF3B60(ptGame, hOwner, nX, nY, nRange, &tDamage, 0, g_0000000145D1DE1F))
     {
         if (hOwner)
-            sub_00000001409F65C0((Object_1409F65C0*)hOwner, nOldCastId);
+            sub_00000001409F65C0((UNIT*)hOwner, nOldCastId);
         return 3;
     }
     if (hOwner)
-        sub_00000001409F65C0((Object_1409F65C0*)hOwner, nOldCastId);
+        sub_00000001409F65C0((UNIT*)hOwner, nOldCastId);
     return 1;
 }

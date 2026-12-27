@@ -3,7 +3,6 @@
 
 struct D2InventoryStrc;
 struct Object_140A6CA10;
-struct Object_140A6D450;
 struct Object_140BE0A10;
 struct UNIT;
 struct Object_140BD2070;
@@ -40,17 +39,18 @@ struct Object_140BD2070_5
 };
 
 int sub_0000000140340BA0(void*);   // 0x0000000140340BA0
-void* sub_0000000140385710(void*);   // 0x0000000140385710
+void* Member_143516DB0_58(void*);   // 0x0000000140385710
 void sub_00000001403871B0(void*);   // 0x00000001403871B0
-void* sub_000000014039A0F0(void*);   // 0x000000014039A0F0
-void* sub_0000000140486430(void*);   // 0x0000000140486430
-void sub_0000000140486560(void*, void*);   // 0x0000000140486560
+void* size(void*);   // 0x000000014039A0F0
+void* data(void*);   // 0x0000000140486430
+void resize(void*, void*);   // 0x0000000140486560
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 unsigned char sub_0000000140A3F330(UNIT*);   // 0x0000000140A3F330
 int sub_0000000140A4B2F0(void*, void*, void*, int, int, int, void*);   // 0x0000000140A4B2F0
 void* sub_0000000140A6C8B0(void*, int);   // 0x0000000140A6C8B0
 void* sub_0000000140A6CA10(Object_140A6CA10*);   // 0x0000000140A6CA10
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* INVENTORY_GetFirstItem(D2InventoryStrc const*);   // 0x0000000140A6F520
 void* sub_0000000140A72320(UNIT*);   // 0x0000000140A72320
 void* sub_0000000140A72430(UNIT*);   // 0x0000000140A72430
@@ -58,14 +58,15 @@ int sub_0000000140A725A0(UNIT*);   // 0x0000000140A725A0
 int sub_0000000140BD1AE0(void*, void*, void*, void*, int, int, int, void*);   // 0x0000000140BD1AE0
 int PLRSAVE_CountInventoryItems(void*);   // 0x0000000140BD1BF0
 void sub_0000000140BD1D10(void*, void*, void*, void*, int);   // 0x0000000140BD1D10
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140BE0A10(Object_140BE0A10*, void*);   // 0x0000000140BE0A10
 
 // 0x0000000140BD2070
 int PLRSAVE_WriteItems(void* pArg1, void* pArg2, void* pArg3, Object_140BD2070_1* pArg4, int nArg5, int nArg6, int nArg7)
 {
     Object_140BD2070 tLocal1;
-    sub_0000000140385710(&tLocal1);
-    sub_0000000140486560(&tLocal1, (void*)16384);
+    Member_143516DB0_58(&tLocal1);
+    resize(&tLocal1, (void*)16384);
     unsigned int nLocal2 = 0;
     void* pLocal3 = pArg4;
     if ((long long)nArg5 < (long long)((char*)(&pArg4->n02) - (char*)pLocal3))
@@ -97,7 +98,7 @@ int PLRSAVE_WriteItems(void* pArg1, void* pArg2, void* pArg3, Object_140BD2070_1
     void* pLocal9 = sub_0000000140A6CA10((Object_140A6CA10*)pArg3);
     void* pLocal10 = sub_0000000140A6C8B0(pArg3, 4);
     void* pLocal11 = sub_0000000140A6C8B0(pArg3, 5);
-    void* pLocal12 = INVENTORYGetHandItem((Object_140A6D450*)pArg3);
+    void* pLocal12 = INVENTORYGetHandItem((D2InventoryStrc*)pArg3);
     Object_140BD2070_2 tLocal13;
     sub_0000000140BE0A10((Object_140BE0A10*)(&tLocal13), nArg6 && !nArg7 ? pArg1 : 0);
     int nLocal16;
@@ -105,8 +106,8 @@ int PLRSAVE_WriteItems(void* pArg1, void* pArg2, void* pArg3, Object_140BD2070_1
     {
         if (pLocal10 == pLocal9)
         {
-            void* pLocal14 = sub_000000014039A0F0(&tLocal1);
-            void* pLocal15 = sub_0000000140486430(&tLocal1);
+            void* pLocal14 = size(&tLocal1);
+            void* pLocal15 = data(&tLocal1);
             nLocal16 = sub_0000000140A4B2F0(pLocal10, pLocal15, pLocal14, 1, 1, 0, &tLocal13);
             if (nLocal16 < 0)
             {
@@ -117,8 +118,8 @@ int PLRSAVE_WriteItems(void* pArg1, void* pArg2, void* pArg3, Object_140BD2070_1
             nLocal2 += nLocal16;
             if (pLocal11)
             {
-                void* pLocal18 = sub_000000014039A0F0(&tLocal1);
-                void* pLocal19 = sub_0000000140486430(&tLocal1);
+                void* pLocal18 = size(&tLocal1);
+                void* pLocal19 = data(&tLocal1);
                 nLocal16 = sub_0000000140A4B2F0(pLocal11, pLocal19, pLocal18, 1, 1, 0, &tLocal13);
                 if (nLocal16 < 0)
                 {
@@ -131,8 +132,8 @@ int PLRSAVE_WriteItems(void* pArg1, void* pArg2, void* pArg3, Object_140BD2070_1
         }
         else
         {
-            void* pLocal21 = sub_000000014039A0F0(&tLocal1);
-            void* pLocal22 = sub_0000000140486430(&tLocal1);
+            void* pLocal21 = size(&tLocal1);
+            void* pLocal22 = data(&tLocal1);
             nLocal16 = sub_0000000140A4B2F0(pLocal11, pLocal22, pLocal21, 1, 1, 0, &tLocal13);
             if (nLocal16 < 0)
             {
@@ -143,8 +144,8 @@ int PLRSAVE_WriteItems(void* pArg1, void* pArg2, void* pArg3, Object_140BD2070_1
             nLocal2 += nLocal16;
             if (pLocal10)
             {
-                void* pLocal24 = sub_000000014039A0F0(&tLocal1);
-                void* pLocal25 = sub_0000000140486430(&tLocal1);
+                void* pLocal24 = size(&tLocal1);
+                void* pLocal25 = data(&tLocal1);
                 nLocal16 = sub_0000000140A4B2F0(pLocal10, pLocal25, pLocal24, 1, 1, 0, &tLocal13);
                 if (nLocal16 < 0)
                 {
@@ -160,8 +161,8 @@ int PLRSAVE_WriteItems(void* pArg1, void* pArg2, void* pArg3, Object_140BD2070_1
     {
         if (pLocal10)
         {
-            void* pLocal27 = sub_000000014039A0F0(&tLocal1);
-            void* pLocal28 = sub_0000000140486430(&tLocal1);
+            void* pLocal27 = size(&tLocal1);
+            void* pLocal28 = data(&tLocal1);
             nLocal16 = sub_0000000140A4B2F0(pLocal10, pLocal28, pLocal27, 1, 1, 0, &tLocal13);
             if (nLocal16 < 0)
             {
@@ -173,8 +174,8 @@ int PLRSAVE_WriteItems(void* pArg1, void* pArg2, void* pArg3, Object_140BD2070_1
         }
         if (pLocal11)
         {
-            void* pLocal30 = sub_000000014039A0F0(&tLocal1);
-            void* pLocal31 = sub_0000000140486430(&tLocal1);
+            void* pLocal30 = size(&tLocal1);
+            void* pLocal31 = data(&tLocal1);
             nLocal16 = sub_0000000140A4B2F0(pLocal11, pLocal31, pLocal30, 1, 1, 0, &tLocal13);
             if (nLocal16 < 0)
             {
@@ -187,8 +188,8 @@ int PLRSAVE_WriteItems(void* pArg1, void* pArg2, void* pArg3, Object_140BD2070_1
     }
     if (pLocal12 && UnitGetType((UNIT*)pLocal12) == 4)
     {
-        void* pLocal33 = sub_000000014039A0F0(&tLocal1);
-        void* pLocal34 = sub_0000000140486430(&tLocal1);
+        void* pLocal33 = size(&tLocal1);
+        void* pLocal34 = data(&tLocal1);
         nLocal16 = sub_0000000140A4B2F0(pLocal12, pLocal34, pLocal33, 1, 1, 0, &tLocal13);
         if (nLocal16 < 0)
         {

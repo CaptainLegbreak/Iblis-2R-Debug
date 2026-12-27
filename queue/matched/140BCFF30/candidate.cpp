@@ -5,8 +5,8 @@
 
 
 typedef struct D2GameStrc D2GameStrc;
-typedef struct Object_1409F6C50 Object_1409F6C50;
-typedef struct Object_1409F6DB0 Object_1409F6DB0;
+typedef struct UNIT UNIT;
+typedef struct UNIT UNIT;
 typedef struct Object_140A6A180 Object_140A6A180;
 typedef struct Object_140BCFD40_1 Object_140BCFD40_1;
 typedef struct UNIT UNIT;
@@ -64,8 +64,10 @@ struct Object_140BCFF30_8
 
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
-void sub_00000001409F6C50(Object_1409F6C50*, int);   // 0x00000001409F6C50
-void sub_00000001409F6DB0(Object_1409F6DB0*, int);   // 0x00000001409F6DB0
+void sub_00000001409F6C50(UNIT*, int);   // 0x00000001409F6C50
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_00000001409F6DB0(UNIT*, int);   // 0x00000001409F6DB0
+// iblis: differs the types here are placeholders, and the code is the same
 int UNITS_ChangeAnimMode(void*, int);   // 0x00000001409F82D0
 void sub_0000000140A3F3F0(UNIT*, unsigned char);   // 0x0000000140A3F3F0
 void sub_0000000140A43DE0(UNIT*, unsigned char);   // 0x0000000140A43DE0
@@ -97,8 +99,8 @@ int PLRSAVE_CreateAndPlaceLegacyPlayerItem(void* pArg1, void* pArg2, Object_140B
     {
     case 0:
     {
-        sub_00000001409F6C50((Object_1409F6C50*)pLocal9, pArg3->n18);
-        sub_00000001409F6DB0((Object_1409F6DB0*)pLocal9, pArg3->n1C);
+        sub_00000001409F6C50((UNIT*)pLocal9, pArg3->n18);
+        sub_00000001409F6DB0((UNIT*)pLocal9, pArg3->n1C);
         sub_0000000140A3F3F0((UNIT*)pLocal9, 0);
         sub_0000000140A43DE0((UNIT*)pLocal9, pArg3->n30);
         void* pLocal12 = (void*)1;
@@ -115,8 +117,8 @@ int PLRSAVE_CreateAndPlaceLegacyPlayerItem(void* pArg1, void* pArg2, Object_140B
     }
     case 1:
     {
-        sub_00000001409F6C50((Object_1409F6C50*)pLocal9, pArg3->n00);
-        sub_00000001409F6DB0((Object_1409F6DB0*)pLocal9, 0);
+        sub_00000001409F6C50((UNIT*)pLocal9, pArg3->n00);
+        sub_00000001409F6DB0((UNIT*)pLocal9, 0);
         sub_0000000140A43DE0((UNIT*)pLocal9, 255);
         sub_0000000140A3F3F0((UNIT*)pLocal9, pArg3->n00);
         void* pLocal15 = (void*)1;
@@ -135,8 +137,8 @@ int PLRSAVE_CreateAndPlaceLegacyPlayerItem(void* pArg1, void* pArg2, Object_140B
     {
         sub_0000000140A43DE0((UNIT*)pLocal9, 255);
         sub_0000000140A3F3F0((UNIT*)pLocal9, 0);
-        sub_00000001409F6DB0((Object_1409F6DB0*)pLocal9, 0);
-        sub_00000001409F6C50((Object_1409F6C50*)pLocal9, pArg3->n18);
+        sub_00000001409F6DB0((UNIT*)pLocal9, 0);
+        sub_00000001409F6C50((UNIT*)pLocal9, pArg3->n18);
         void* pLocal18 = (void*)1;
         int nLocal19 = UnitGetIdEx((UNIT*)pLocal9, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 307);
             Object_140BCFF30_6 tLocal20;
@@ -153,8 +155,8 @@ int PLRSAVE_CreateAndPlaceLegacyPlayerItem(void* pArg1, void* pArg2, Object_140B
     {
         sub_0000000140A3F3F0((UNIT*)pLocal9, 0);
         sub_0000000140A43DE0((UNIT*)pLocal9, 255);
-        sub_00000001409F6C50((Object_1409F6C50*)pLocal9, 0);
-        sub_00000001409F6DB0((Object_1409F6DB0*)pLocal9, 0);
+        sub_00000001409F6C50((UNIT*)pLocal9, 0);
+        sub_00000001409F6DB0((UNIT*)pLocal9, 0);
         void* pLocal21 = (void*)1;
         int nLocal22 = UnitGetIdEx((UNIT*)pLocal9, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 320);
             Object_140BCFF30_7 tLocal23;
@@ -170,8 +172,8 @@ int PLRSAVE_CreateAndPlaceLegacyPlayerItem(void* pArg1, void* pArg2, Object_140B
     case 6:
     {
         UNITS_ChangeAnimMode(pLocal9, 4);
-        sub_00000001409F6C50((Object_1409F6C50*)pLocal9, 0);
-        sub_00000001409F6DB0((Object_1409F6DB0*)pLocal9, 0);
+        sub_00000001409F6C50((UNIT*)pLocal9, 0);
+        sub_00000001409F6DB0((UNIT*)pLocal9, 0);
         sub_0000000140A3F3F0((UNIT*)pLocal9, 0);
         sub_0000000140A43DE0((UNIT*)pLocal9, 255);
         if (pArg4->p00 == 0)

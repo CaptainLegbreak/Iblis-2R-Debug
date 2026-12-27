@@ -7,7 +7,7 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_140917CF0_1;
+struct D2StatListExStrc;
 struct Object_140919340;
 struct UNIT;
 struct Object_140919340
@@ -18,24 +18,27 @@ struct Object_140919340
     unsigned char n4D;                      // 0x4D
     unsigned char n4E;                      // 0x4E
 };
-struct Object_140917CF0_1
+struct D2StatListExStrc
 {
     char _unk0x00[0x8];
     int n08;                                // 0x08
     char _unk0x0C[0x10];
     int n1C;                                // 0x1C
     char _unk0x20[0x58];
-    Object_140917CF0_1* p78;                // 0x78
+    D2StatListExStrc* p78;              // 0x78
 };
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 int sub_0000000140917820(void*, int, int, void*, void*);   // 0x0000000140917820
-void* sub_0000000140917CF0(Object_140917CF0_1*, int, int, UNIT*);   // 0x0000000140917CF0
+// iblis: differs the types here are placeholders, and the code is the same
+void* sub_0000000140917CF0(D2StatListExStrc*, int, int, UNIT*);   // 0x0000000140917CF0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140918E60(void*, int, void*, void*);   // 0x0000000140918E60
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140919340
-void sub_0000000140919340(unsigned char nArg1, Object_140917CF0_1* pArg2, int nArg3, int nArg4, UNIT* pArg5)
+void sub_0000000140919340(unsigned char nArg1, D2StatListExStrc* pArg2, int nArg3, int nArg4, UNIT* pArg5)
 {
     if (nArg4 == 0)
         return;
@@ -47,7 +50,7 @@ void sub_0000000140919340(unsigned char nArg1, Object_140917CF0_1* pArg2, int nA
     if (pArg2->n1C & 0x2000)
         return;
     int nLocal1 = ptData->an04[0] & gdwBitMasks[2];
-    Object_140917CF0_1* pLocal2 = pArg2->n1C & 0x80000000 ? pArg2 : pArg2->p78;
+    D2StatListExStrc* pLocal2 = pArg2->n1C & 0x80000000 ? pArg2 : pArg2->p78;
     while (pLocal2)
     {
 #line 1059 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"

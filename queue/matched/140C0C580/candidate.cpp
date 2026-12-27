@@ -3,15 +3,15 @@
 enum class E8 : unsigned char {};
 struct Object_140A04F50;
 struct UNIT;
-struct Object_140C0C580;
+struct D2GameStrc;
 struct Object_140C0C580_1;
 struct Object_140C0C580_2;
-struct Object_140C0C580
+struct D2GameStrc
 {
     char _unk0x00[0x104];
-    unsigned char n104;                 // 0x104
+    unsigned char bDifficultyLevel;     // 0x104
     char _unk0x105[0x1];
-    E8 n106;                            // 0x106
+    E8 gameVersion;                     // 0x106
 };
 struct Object_140C0C580_1
 {
@@ -34,18 +34,19 @@ void* D2MonsterLevelOverrideStrc(Object_140A04F50*);   // 0x0000000140A04F50
 bool MonsterUniqueTestFlag(UNIT*, unsigned short);   // 0x0000000140A80620
 void* sub_0000000140A8EAC0(unsigned char, unsigned short, int);   // 0x0000000140A8EAC0
 bool sub_0000000140ADC090(void*);   // 0x0000000140ADC090
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140E04800(void*, void*);   // 0x0000000140E04800
 
 // 0x0000000140C0C580
-void* sub_0000000140C0C580(Object_140C0C580* pArg1, void* pArg2, unsigned short nArg3)
+void* sub_0000000140C0C580(D2GameStrc* pArg1, void* pArg2, unsigned short nArg3)
 {
     int nLocal1 = 0;
     if (pArg2 && UnitGetType((UNIT*)pArg2) == 1)
     {
         int nLocal2 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0x1207);
-        unsigned char nLocal3 = (unsigned char)pArg1->n106;
+        unsigned char nLocal3 = (unsigned char)pArg1->gameVersion;
         Object_140C0C580_1* pLocal4 = (Object_140C0C580_1*)sub_00000001403A85A0(nLocal3, nLocal2);
-        bool nLocal5 = pArg1->n106 != (E8)1 && pArg1->n104 > 0 && pLocal4 && !(pLocal4->a3C[0] & ((int*)gdwBitMasks)[2]) && !(pLocal4->a3C[0] & ((int*)gdwBitMasks)[6]);
+        bool nLocal5 = pArg1->gameVersion != (E8)1 && pArg1->bDifficultyLevel > 0 && pLocal4 && !(pLocal4->a3C[0] & ((int*)gdwBitMasks)[2]) && !(pLocal4->a3C[0] & ((int*)gdwBitMasks)[6]);
         if (nLocal5 || sub_0000000140ADC090(pArg2))
         {
             nLocal1 = StatsGetCurrentStat((UNIT*)pArg2, 12, 0);
@@ -60,5 +61,5 @@ void* sub_0000000140C0C580(Object_140C0C580* pArg1, void* pArg2, unsigned short 
             }
         }
     }
-    return sub_0000000140A8EAC0((unsigned char)pArg1->n106, nArg3, nLocal1);
+    return sub_0000000140A8EAC0((unsigned char)pArg1->gameVersion, nArg3, nLocal1);
 }

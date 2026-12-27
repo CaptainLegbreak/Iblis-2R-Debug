@@ -3,16 +3,14 @@
 
 struct D2DynamicPathStrc;
 struct D2SkillsTxt;
-struct Object_1401B5340;
-struct Object_14057F5D0;
-struct Object_1409E8B60;
-struct Record_1400C5F30;
 struct UNIT;
+struct Object_14057F5D0;
+struct Record_1400C5F30;
 struct Object_14057F5D0
 {
     int n00;                                // 0x00
     char _unk0x04[0x4];
-    Object_1401B5340* p08;                  // 0x08
+    UNIT* p08;                          // 0x08
     char _unk0x10[0x10];
     int n20;                                // 0x20
     int n24;                                // 0x24
@@ -43,16 +41,21 @@ D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x0000000
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
+// iblis: differs the types here are placeholders, and the code is the same
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
-bool sub_00000001409E8A50(void*);   // 0x00000001409E8A50
-void sub_00000001409E8B60(Object_1409E8B60*, unsigned char);   // 0x00000001409E8B60
+// iblis: differs the types here are placeholders, and the code is the same
+bool PATH_GetDirection(void*);   // 0x00000001409E8A50
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_00000001409E8B60(D2DynamicPathStrc*, unsigned char);   // 0x00000001409E8B60
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 
@@ -63,7 +66,7 @@ int sub_0000000140628B30(UNIT* pArg1, void* pArg2)
     Record_1400C5F30* pLocal2 = sub_00000001403A81B0(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x10AE));
     if (!pLocal2 || pLocal2->an4E[0] < 0)
         return 1;
-    Object_1401B5340* pLocal3 = (Object_1401B5340*)sub_000000014039A770(pArg1);
+    UNIT* pLocal3 = (UNIT*)sub_000000014039A770(pArg1);
     if (!pLocal3)
         return 1;
     int nLocal4 = sub_0000000140AF0260(pArg1);
@@ -96,9 +99,9 @@ int sub_0000000140628B30(UNIT* pArg1, void* pArg2)
     UNIT* pLocal9 = (UNIT*)sub_000000014061AB90(&tLocal8, 0);
     if (pLocal9)
     {
-        bool bLocal10 = sub_00000001409E8A50(sub_00000001409F41F0(pArg1));
+        bool bLocal10 = PATH_GetDirection(sub_00000001409F41F0(pArg1));
         D2DynamicPathStrc* pLocal11 = sub_00000001409F41F0(pLocal9);
-        sub_00000001409E8B60((Object_1409E8B60*)pLocal11, bLocal10);
+        sub_00000001409E8B60((D2DynamicPathStrc*)pLocal11, bLocal10);
     }
     return 1;
 }

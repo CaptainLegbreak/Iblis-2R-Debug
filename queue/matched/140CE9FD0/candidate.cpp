@@ -19,7 +19,6 @@ struct Object_140D4E320_2;
 struct Object_140D50A60_2;
 struct Object_140D6FAF0_2;
 struct Object_140D71480_2;
-struct Object_140D78200;
 struct UNIT;
 struct Unit;
 struct Object_140CE9FD0;
@@ -37,7 +36,6 @@ struct Object_140CE9FD0_11;
 struct Object_140CE9FD0_12;
 struct Object_140CE9FD0_13;
 struct Object_140CE9FD0_14;
-struct Object_140CE9FD0_15;
 struct Object_140CE9FD0
 {
     int n00;                            // 0x00
@@ -119,19 +117,21 @@ struct Object_140CE9FD0_14
 {
     void* _unk0x00[3];
 };
-struct Object_140CE9FD0_15
+struct D2GameStrc
 {
     char _unk0x00[0x170];
-    int n170;                           // 0x170
+    int nFrame;                         // 0x170
 };
 
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void sub_00000001409F8860(UNIT*, int);   // 0x00000001409F8860
 void ItemSetFlags(UNIT*, int, int);   // 0x0000000140A40250
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140A42910(UNIT*, UNIT*, int, int*, int*, int*, int);   // 0x0000000140A42910
 void* sub_0000000140A6A010(Object_140A6A010*);   // 0x0000000140A6A010
 void* sub_0000000140A6A060(Object_140A6A060*, int);   // 0x0000000140A6A060
-bool sub_0000000140C66C50(void*, void*, void*, void*, void*, void*, void*, unsigned char);   // 0x0000000140C66C50
+bool ITEMMODE_MoveItems(void*, void*, void*, void*, void*, void*, void*, unsigned char);   // 0x0000000140C66C50
+// iblis: differs the types here are placeholders, and the code is the same
 bool ITEMMODE_EquipCursorItem(void*, void*, void*, void*, unsigned char);   // 0x0000000140C67340
 void sub_0000000140C7D2F0(void*, UNIT*);   // 0x0000000140C7D2F0
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
@@ -166,8 +166,10 @@ int sub_0000000140D71480(Object_140D71480_2*);   // 0x0000000140D71480
 void sub_0000000140D755C0(void*);   // 0x0000000140D755C0
 void sub_0000000140D75660(void*);   // 0x0000000140D75660
 void sub_0000000140D756E0(void*);   // 0x0000000140D756E0
-UNIT* sub_0000000140D78200(Object_140D78200*, void*, int, int);   // 0x0000000140D78200
+UNIT* sub_0000000140D78200(D2GameStrc*, void*, int, int);   // 0x0000000140D78200
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140DD98E0(void*, void*, void*, int, int, int, int, int, int);   // 0x0000000140DD98E0
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // one object in the frame
@@ -178,13 +180,13 @@ struct Group_140CE9FD0_15
 };
 
 // 0x0000000140CE9FD0
-int Handle_CCMD_GIVETOHIREABLE(Object_140CE9FD0_15* pArg1, void* pArg2, void* pArg3, int nArg4)
+int Handle_CCMD_GIVETOHIREABLE(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 7222 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     D2_ASSERT_TEXT((long long)nArg4 == 17, "len == sizeof(command)");
     Object_140CE9FD0_1 tLocal2;
     memcpy(&tLocal2, pArg3, (long long)nArg4);
-    void* pLocal3 = sub_0000000140D78200((Object_140D78200*)pArg1, pArg2, 7, 0);
+    void* pLocal3 = sub_0000000140D78200((D2GameStrc*)pArg1, pArg2, 7, 0);
     if (!pLocal3 || UnitGetIdEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1C3A) != tLocal2.n05)
     {
         Object_140CE9FD0_2 tLocal4;
@@ -204,7 +206,7 @@ int Handle_CCMD_GIVETOHIREABLE(Object_140CE9FD0_15* pArg1, void* pArg2, void* pA
         Object_140CE9FD0_3 tLocal8;
         return sub_0000000140D4E320((Object_140D4E320_2*)sub_0000000140D05D50(&tLocal8, &pArg1, &pArg2, &tLocal2));
     }
-    if (!sub_0000000140C66C50(pLocal3, 0, &tLocal1, 0, aLocal5, 0, tLocal1.p10, 0))
+    if (!ITEMMODE_MoveItems(pLocal3, 0, &tLocal1, 0, aLocal5, 0, tLocal1.p10, 0))
     {
         Object_140CE9FD0_4 tLocal9;
         return sub_0000000140D338B0((Object_140D338B0_2*)sub_0000000140D02C50(&tLocal9, &pArg1, &pArg2, &tLocal2));
@@ -212,7 +214,7 @@ int Handle_CCMD_GIVETOHIREABLE(Object_140CE9FD0_15* pArg1, void* pArg2, void* pA
     Object_140CE9FD0_5 tLocal10;
     Object_140CE9FD0_6 tLocal11;
     sub_0000000140CFCAD0(&tLocal10, sub_0000000140D03740(&tLocal11, &pLocal3, &tLocal1, aLocal5, &tLocal1.p10));
-    if (!sub_0000000140C66C50(pArg2, 0, &tLocal1.n30, 0, aLocal6, 0, pLocal7, 0))
+    if (!ITEMMODE_MoveItems(pArg2, 0, &tLocal1.n30, 0, aLocal6, 0, pLocal7, 0))
     {
         Object_140CE9FD0_7 tLocal12;
         tLocal1.n18 = sub_0000000140D50A60((Object_140D50A60_2*)sub_0000000140D061A0(&tLocal12, &pArg1, &pArg2, &tLocal2));
@@ -292,7 +294,7 @@ int Handle_CCMD_GIVETOHIREABLE(Object_140CE9FD0_15* pArg1, void* pArg2, void* pA
     sub_00000001409F8860((UNIT*)pArg2, 1);
     sub_00000001409F8860((UNIT*)pLocal3, 1);
     EVENT_DeleteEvent((D2GameStrc*)pArg1, (UNIT*)pLocal3, 3, 0);
-    EVENT_SetEvent((Game*)pArg1, (Unit*)pLocal3, 3, pArg1->n170 + 1, 0, 0, 0);
+    EVENT_SetEvent((Game*)pArg1, (Unit*)pLocal3, 3, pArg1->nFrame + 1, 0, 0, 0);
     if (pLocal22)
     {
         SUNIT_AttachSound((UNIT*)pLocal3, 94, (UNIT*)pArg2);

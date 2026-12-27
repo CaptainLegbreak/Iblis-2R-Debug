@@ -2,7 +2,7 @@
 
 struct D2ClientGlobalsStrc;
 struct Object_1404FB500;
-struct Object_1404FB500_1;
+struct D2BitBufferStrc;
 struct Object_1404FB500_2;
 struct UNIT;
 struct Object_1404FB500_2
@@ -13,7 +13,7 @@ struct Object_1404FB500_2
     unsigned char n08;                      // 0x08
     unsigned char n09;                      // 0x09
 };
-struct Object_1404FB500_1
+struct D2BitBufferStrc
 {
     void* _unk0x00[5];
 };
@@ -42,13 +42,17 @@ void* sub_000000014039C750(int, int);   // 0x000000014039C750
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 void sub_000000014070C850(void*, int);   // 0x000000014070C850
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014070CE40(void*, void*, int, int, int, unsigned short);   // 0x000000014070CE40
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014070D040(void*, int);   // 0x000000014070D040
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void DebugTrace(char const*, ...);   // 0x0000000141962F20
 void sub_00000001419F3AF0(void*, void*, void*);   // 0x00000001419F3AF0
-int sub_00000001419F3F20(void*, void*, void*, int);   // 0x00000001419F3F20
-int sub_00000001419F3F70(void*, void*, void*, int);   // 0x00000001419F3F70
+// iblis: differs the types here are placeholders, and the code is the same
+int BITMANIP_Read(void*, void*, void*, int);   // 0x00000001419F3F20
+int BITMANIP_ReadSigned(void*, void*, void*, int);   // 0x00000001419F3F70
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
 // 0x00000001404FB500
@@ -63,11 +67,11 @@ void sub_00000001404FB500(Object_1404FB500* pArg1)
     }
     int nLocal3 = pLocal1->n03;
     sub_000000014070C850(pLocal2, nLocal3);
-    Object_1404FB500_1 tLocal4;
-    Object_1404FB500_1* pLocal5 = &tLocal4;
+    D2BitBufferStrc tLocal4;
+    D2BitBufferStrc* pLocal5 = &tLocal4;
     sub_00000001419F3AF0(pLocal5, &pLocal1->n09, (void*)((unsigned long long)(unsigned int)pLocal1->n02 - 9));
     void* pLocal6 = nullptr;
-    int nLocal7 = sub_00000001419F3F20(pLocal5, (void*)9, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x12BE);
+    int nLocal7 = BITMANIP_Read(pLocal5, (void*)9, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x12BE);
     unsigned char nLocal8 = UnitGetControl(sub_0000000140367E00()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(sub_0000000140367E00())) : GetGlobalInitParams()->n9CF;
     while (nLocal7 < 511)
     {
@@ -85,9 +89,9 @@ void sub_00000001404FB500(Object_1404FB500* pArg1)
         }
         short nLocal10 = 0;
         if (pLocal9->n09 > 0)
-            nLocal10 = sub_00000001419F3F70(pLocal5, (void*)(unsigned long long)(unsigned int)pLocal9->n09, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x12D5);
-        pLocal6 = sub_000000014070CE40(pLocal2, pLocal6, nLocal3, nLocal7, pLocal9->n08 < 32 && pLocal9->an04[0] & gdwBitMasks[1] ? sub_00000001419F3F70(pLocal5, (void*)(unsigned long long)(unsigned int)pLocal9->n08, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x12DA) : sub_00000001419F3F20(pLocal5, (void*)(unsigned long long)(unsigned int)pLocal9->n08, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x12DE), nLocal10);
-        nLocal7 = sub_00000001419F3F20(pLocal5, (void*)9, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x12E2);
+            nLocal10 = BITMANIP_ReadSigned(pLocal5, (void*)(unsigned long long)(unsigned int)pLocal9->n09, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x12D5);
+        pLocal6 = sub_000000014070CE40(pLocal2, pLocal6, nLocal3, nLocal7, pLocal9->n08 < 32 && pLocal9->an04[0] & gdwBitMasks[1] ? BITMANIP_ReadSigned(pLocal5, (void*)(unsigned long long)(unsigned int)pLocal9->n08, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x12DA) : BITMANIP_Read(pLocal5, (void*)(unsigned long long)(unsigned int)pLocal9->n08, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x12DE), nLocal10);
+        nLocal7 = BITMANIP_Read(pLocal5, (void*)9, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x12E2);
     }
     sub_000000014070D040(pLocal2, nLocal3);
 }

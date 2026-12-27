@@ -22,5 +22,23 @@
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-25 06:02:36"
+ "verified": "2026-12-25 06:02:36",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2d-q7x4",
+   "verified": "2026-12-26 23:36:20",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x0000000140A6D250",
+    "0x0000000140A7C0E0",
+    "0x0000000140A7C560",
+    "0x0000000140A7D320",
+    "0x0000000140A7DC60",
+    "0x0000000140A7E840"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

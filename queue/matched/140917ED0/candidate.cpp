@@ -11,7 +11,6 @@ struct D2StatListExStrc;
 struct Object_140917650;
 struct Object_140917750;
 struct UNIT;
-struct Object_140917ED0;
 struct Object_140917ED0_1;
 struct Object_140917ED0_2;
 struct Object_140917ED0_3;
@@ -20,9 +19,9 @@ struct Object_140917ED0_5;
 struct Object_140917ED0_6;
 struct Object_140917ED0_7;
 struct Object_140917ED0_8;
-struct Object_140917ED0
+struct D2StatListExStrc
 {
-    void* p00;                          // 0x00
+    void* hCloth;                       // 0x00
     int n08;                            // 0x08
     char _unk0x0C[0x10];
     int n1C;                            // 0x1C
@@ -76,6 +75,7 @@ struct Object_140917ED0_8
 
 void* sub_000000014038E4C0(unsigned char, int);   // 0x000000014038E4C0
 void* sub_000000014040F460(int, int, int, void*, int);   // 0x000000014040F460
+// iblis: differs the types here are placeholders, and the code is the same
 void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int STATLIST_GetUnitBaseStat(UNIT*, int, unsigned short);   // 0x0000000140912920
@@ -90,7 +90,7 @@ int sub_0000000140A0A6C0(void*, int*);   // 0x0000000140A0A6C0
 int sub_0000000140B1ACA0(int, int, int, int*, int*, int*);   // 0x0000000140B1ACA0
 
 // 0x0000000140917ED0
-int sub_0000000140917ED0(Object_140917ED0* pArg1, int nArg2)
+int sub_0000000140917ED0(D2StatListExStrc* pArg1, int nArg2)
 {
 #line 551 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
     D2_ASSERT_TEXT(pArg1->n1C & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
@@ -212,7 +212,7 @@ int sub_0000000140917ED0(Object_140917ED0* pArg1, int nArg2)
         }
         case 4:
         {
-            void* pLocal24 = pArg1->p00;
+            void* pLocal24 = pArg1->hCloth;
             if (!pLocal24)
             {
                 break;
@@ -251,7 +251,7 @@ int sub_0000000140917ED0(Object_140917ED0* pArg1, int nArg2)
         }
         case 5:
         {
-            void* pLocal32 = pArg1->p00;
+            void* pLocal32 = pArg1->hCloth;
             if (!pLocal32)
             {
                 break;

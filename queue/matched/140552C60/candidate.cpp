@@ -14,9 +14,9 @@ struct VerifySite { const char* szFile; int nLine; const char* szMessage; const 
         return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
 struct D2AssertSite;
-struct Object_1406A5900;
+struct D2ItemSpotStrc;
 struct Object_1409F4B40;
-struct Object_140A6D250;
+struct D2InventoryStrc;
 struct UNIT;
 struct Object_140552C60;
 struct Object_140552C60_1;
@@ -45,7 +45,7 @@ UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 void sub_0000000140553B70(UNIT*, void*, int);   // 0x0000000140553B70
 bool sub_00000001405581D0(D2AssertSite*, const char*);   // 0x00000001405581D0
 // iblis: differs the variables are handed on by their address
-bool ClientTradeInsertItem(UNIT*, Object_140A6D250*, UNIT*, Object_140552C60_2);   // 0x00000001406A5900
+bool ClientTradeInsertItem(UNIT*, D2InventoryStrc*, UNIT*, Object_140552C60_2);   // 0x00000001406A5900
 // iblis: differs the records it takes are written out in this unit
 void sub_00000001406A5BA0();   // 0x00000001406A5BA0
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
@@ -60,7 +60,7 @@ void sub_0000000140552C60(void* pArg1, unsigned char nArg2, Object_140552C60_1* 
     if (pLocal1 && BC_VERIFY_VALUE_WITH(pArg1, "item", "\"An item must be given to insert into a grid\"", sub_00000001405581D0, "An item must be given to insert into a grid"))
     {
         void* pLocal2 = UNITS_GetInventory((Object_1409F4B40*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x724);
-        ClientTradeInsertItem((UNIT*)pLocal1, (Object_140A6D250*)pLocal2, (UNIT*)pArg1, sub_0000000140A6A120(nArg2, Object_140552C60{ (unsigned short)pArg3->n00, (unsigned short)pArg3->n04 }));
+        ClientTradeInsertItem((UNIT*)pLocal1, (D2InventoryStrc*)pLocal2, (UNIT*)pArg1, sub_0000000140A6A120(nArg2, Object_140552C60{ (unsigned short)pArg3->n00, (unsigned short)pArg3->n04 }));
         sub_0000000140553B70((UNIT*)pArg1, pLocal2, 0);
         if (nArg2 == 2)
         {

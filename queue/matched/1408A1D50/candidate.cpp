@@ -1,7 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct D2SkillsTxt;
-struct Object_1401B5340;
 struct UNIT;
 struct D2SkillsTxt
 {
@@ -19,9 +18,11 @@ int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 bool sub_00000001408A2DF0(void*, void*, int, int, int, int, unsigned char, unsigned char);   // 0x00000001408A2DF0
 // iblis: differs this caller does not show the class behind the pointer
 int sub_00000001409D9CC0(void*, void*);   // 0x00000001409D9CC0
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int COMPOSITIsRangedAttack(void*);   // 0x0000000140AEF070
 
 // 0x00000001408A1D50
@@ -32,7 +33,7 @@ int sub_00000001408A1D50(UNIT* pArg1, int nArg2, int nArg3)
     if (!pLocal2)
         return 0;
     UNITS_SetUnitFlag40(pArg1, 1);
-    int nLocal3 = sub_0000000140AE7590(nLocal1, (Object_1401B5340*)pArg1, pLocal2->an190[4], nArg2, nArg3);
+    int nLocal3 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->an190[4], nArg2, nArg3);
     if (nLocal3 <= 0)
         return 0;
     if (pLocal2->an140[0] > -1 && pLocal2->an140[0] < DataTablesGetNumMissileStats(nLocal1))

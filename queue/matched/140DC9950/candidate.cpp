@@ -5,7 +5,6 @@ struct UNIT;
 struct Object_140DC9950;
 struct Object_140DC9950_1;
 struct Object_140DC9950_2;
-struct Object_140DC9950_3;
 struct Object_140DC9950_4;
 struct Object_140DC9950
 {
@@ -28,7 +27,7 @@ struct Object_140DC9950_2
     Object_140DC9950_4 a0A[3];
     char _unk0x12A[0x6];
 };
-struct Object_140DC9950_3
+struct D2PlayerDataStrc
 {
     char _unk0x00[0x40];
     long long a40[1];
@@ -47,7 +46,7 @@ int PLRSAVE2_WriteQuestSection(void* pArg1, void* pArg2, Object_140DC9950* pArg3
     {
         return 1;
     }
-    Object_140DC9950_3* pLocal2 = (Object_140DC9950_3*)UnitGetPlayerInfo((UNIT*)pArg2);
+    D2PlayerDataStrc* pLocal2 = (D2PlayerDataStrc*)UnitGetPlayerInfo((UNIT*)pArg2);
     if (!pLocal2)
     {
         return 2;

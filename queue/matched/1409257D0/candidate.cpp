@@ -1,7 +1,6 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct D2DataTablesStrc;
-struct Object_1409257D0;
 struct Object_1409257D0_1;
 struct Object_1409257D0_2;
 struct Object_1409257D0_3;
@@ -26,11 +25,11 @@ struct BinField
     long long nOffset;
     void* pLink;
 };
-struct Object_1409257D0
+struct D2DataTablesStrc
 {
     unsigned char n00;                  // 0x00
     char _unk0x01[0x17];
-    void* p18;                          // 0x18
+    void* hPlayerClassCodeIdx;          // 0x18
     unsigned char n20;                  // 0x20
     char _unk0x21[0x17];
     void* p38;                          // 0x38
@@ -52,7 +51,7 @@ struct Object_1409257D0
     unsigned char nE0;                  // 0xE0
     char _unk0xE1[0x17];
     void* pF8;                          // 0xF8
-    unsigned char n100;                 // 0x100
+    unsigned char tActs;                // 0x100
     char _unk0x101[0x17];
     unsigned char n118;                 // 0x118
     char _unk0x119[0x17];
@@ -195,7 +194,7 @@ void* sub_00000001419D8A80(void*, int);   // 0x00000001419D8A80
 // 0x00000001409257D0
 void DATATBLS_LoadSomeTxts(unsigned char nArg1)
 {
-    Object_1409257D0* pLocal1 = (Object_1409257D0*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     BinField aLocal3[] = 
     {
         {"act", 10, 0, 0, &pLocal1->pF8},
@@ -205,7 +204,7 @@ void DATATBLS_LoadSomeTxts(unsigned char nArg1)
     Object_1409257D0_1 tLocal2;
     sub_00000001409497D0(&pLocal1->nE0, sub_000000014093B600(&tLocal2, nArg1, (void*)"actinfo", aLocal3, (void*)"actcode", (void*)"actcode"));
     sub_0000000140947BB0(&tLocal2);
-    void* pLocal4 = &pLocal1->n100;
+    void* pLocal4 = &pLocal1->tActs;
     ((Object_14095BD80*)pLocal4)->sub_000000014095BD80(sub_000000014095DD80(&pLocal1->nE0));
     BinField aLocal6[] = 
     {
@@ -219,10 +218,10 @@ void DATATBLS_LoadSomeTxts(unsigned char nArg1)
     BinField aLocal8[] = 
     {
         {"Player Class", 1, 47, 0, nullptr},
-        {"code", 10, 0, 48, &pLocal1->p18},
+        {"code", 10, 0, 48, &pLocal1->hPlayerClassCodeIdx},
         {"end", 0, 0, 0, nullptr}
     };
-    pLocal1->p18 = sub_00000001419D8A80((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp", 209);
+    pLocal1->hPlayerClassCodeIdx = sub_00000001419D8A80((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp", 209);
     Object_1409257D0_3 tLocal7;
     sub_0000000140949830(&pLocal1->n00, sub_000000014093B840(&tLocal7, nArg1, (void*)"PlayerClass", aLocal8));
     sub_0000000140947BD0(&tLocal7);

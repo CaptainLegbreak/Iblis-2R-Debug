@@ -1,8 +1,8 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_140A66DD0;
+struct D2DynamicPathStrc;
 struct UNIT;
-struct Object_140A66DD0
+struct D2DynamicPathStrc
 {
     char _unk0x00[0x48];
     int n48;                                // 0x48
@@ -13,7 +13,7 @@ struct Object_140A66DD0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 
 // 0x0000000140A66DD0
-int sub_0000000140A66DD0(Object_140A66DD0* pArg1, UNIT* pArg2)
+int sub_0000000140A66DD0(D2DynamicPathStrc* pArg1, UNIT* pArg2)
 {
     int nLocal1 = 0;
     int nLocal2;

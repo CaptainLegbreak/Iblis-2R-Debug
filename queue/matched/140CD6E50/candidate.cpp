@@ -15,7 +15,7 @@ struct UNIT;
 struct Object_140CD6E50;
 struct Object_140CD6E50_1;
 struct Object_140CD6E50_2;
-struct Object_140CD6E50_3;
+struct D2GameStrc;
 struct Object_140CD6E50_4;
 struct Object_140CD6E50_5;
 #pragma pack(push, 1)
@@ -41,10 +41,10 @@ struct Object_140CD6E50_2
     int n08;                            // 0x08
     int _unk0x0C;
 };
-struct Object_140CD6E50_3
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140CD6E50_4
 {
@@ -68,10 +68,11 @@ int sub_0000000140CCD590(int);   // 0x0000000140CCD590
 void* sub_0000000140D05240(void*, void*, void*, void*, void*);   // 0x0000000140D05240
 int sub_0000000140D47720(Object_140D47720_2*);   // 0x0000000140D47720
 void sub_0000000140DD98E0(void*, void*, void*, int, int, int, int, int, int);   // 0x0000000140DD98E0
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x0000000140CD6E50
-int Handle_CCMD_REMOVEITEMBODY(Object_140CD6E50_3* pArg1, void* pArg2, void* pArg3, int nArg4)
+int Handle_CCMD_REMOVEITEMBODY(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 3794 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     D2_ASSERT_TEXT((long long)nArg4 == 9, "len == sizeof(command)");
@@ -84,7 +85,7 @@ int Handle_CCMD_REMOVEITEMBODY(Object_140CD6E50_3* pArg1, void* pArg2, void* pAr
     Object_140CD6E50_2 tLocal4;
     sub_0000000140A6A010((Object_140A6A010*)(&tLocal4));
     Object_140CD6E50_4 tLocal5 = {};
-    sub_0000000140B10880(pArg1->n106, 2, 0, (Object_140B10880*)(&tLocal5));
+    sub_0000000140B10880(pArg1->gameVersion, 2, 0, (Object_140B10880*)(&tLocal5));
     if (!sub_0000000140C664A0(pArg2, &tLocal3, &tLocal4, aLocal2, (void*)1, 0))
     {
         Object_140CD6E50_5 tLocal6;

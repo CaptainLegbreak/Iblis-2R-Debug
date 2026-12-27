@@ -1,7 +1,7 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct D2ClientStrc;
-struct Object_1409AD400;
+struct D2DrlgLevelStrc;
 struct Object_140C6B6F0;
 struct Object_140C6B6F0_1;
 struct Object_140C6B6F0_2;
@@ -39,24 +39,28 @@ struct Object_140C6B6F0_1
 struct Object_140C6B6F0
 {
     char _unk0x00[0x18];
-    Object_1409AD400* p18;                  // 0x18
+    D2DrlgLevelStrc* p18;               // 0x18
     char _unk0x20[0x60];
     int n80;                                // 0x80
     int n84;                                // 0x84
 };
-struct Object_1409AD400
+struct D2DrlgLevelStrc
 {
     char _unk0x00[0xA0];
     Object_140C6B6F0_3* pA0;                // 0xA0
 };
 
 void DUNGEON_GetAdjacentRoomsListFromRoom(ROOM*, ROOM***, int*);   // 0x000000014090BA80
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409A2420(UNIT*, int, int, int);   // 0x00000001409A2420
-void* sub_00000001409AD400(unsigned char, Object_1409AD400*);   // 0x00000001409AD400
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+void* sub_00000001409AD400(unsigned char, D2DrlgLevelStrc*);   // 0x00000001409AD400
+// iblis: differs the types here are placeholders, and the code is the same
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* sub_0000000140A82780(unsigned char, int);   // 0x0000000140A82780
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumObjects(unsigned char);   // 0x0000000140A82890
 UNIT* CLIENTS_GetPlayerFromClient(D2ClientStrc*, int);   // 0x0000000140C82910
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
@@ -66,7 +70,7 @@ bool sub_0000000140C6B6F0(Object_140C6B6F0_1* pArg1, int nArg2, unsigned int nAr
 {
     Object_140C6B6F0** pLocal1 = nullptr;
     unsigned int nLocal2 = 0;
-    if (UnitGetType(pArg1->p00) || StatsGetState(pArg1->p00, 7))
+    if (UnitGetType(pArg1->p00) || StatsGetState_1409D1C80(pArg1->p00, 7))
         return false;
     D2ClientStrc* pLocal3 = UnitGetClient(pArg1->p00);
     if (!CLIENTS_GetPlayerFromClient(pLocal3, 0) || !UnitGetRoom(CLIENTS_GetPlayerFromClient(pLocal3, 0)))

@@ -14,15 +14,12 @@ struct Object_1409F4B40;
 struct Object_140A40AB0;
 struct Object_140A4B3E0_1;
 struct Object_140A6A180;
-struct Object_140A6A200;
 struct Object_140BE0930;
 struct Object_140C05090;
 struct Object_140C9ED20;
-struct Object_140E03880;
 struct UNIT;
 struct sub_0000000140A6AC50_Record;
 struct Object_140BD8740;
-struct Object_140BD8740_1;
 struct Object_140BD8740_2;
 struct Object_140BD8740_3;
 struct Object_140BD8740_4;
@@ -42,14 +39,14 @@ struct Object_140BD8740
     unsigned short n00;                 // 0x00
     unsigned char n02;                  // 0x02
 };
-struct Object_140BD8740_1
+struct D2GameStrc
 {
     char _unk0x00[0x101];
-    E8 n101;                            // 0x101
+    E8 nGameType;                       // 0x101
     char _unk0x102[0x4];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
     char _unk0x107[0x1];
-    int n108;                           // 0x108
+    int bIsLadderGame;                  // 0x108
 };
 struct Object_140BD8740_2
 {
@@ -158,13 +155,16 @@ bool sub_0000000140A45150(unsigned char*);   // 0x0000000140A45150
 void* ITEMS_GetRunesTxtRecordFromItem(void*);   // 0x0000000140A485B0
 int ITEMS_GetCompactItemDataFromBitstream(unsigned char, void*, long long, int, Object_140A4B3E0_1*, unsigned int);   // 0x0000000140A4B3E0
 void* sub_0000000140A6A180(Object_140A6A180*, void*);   // 0x0000000140A6A180
-bool sub_0000000140A6A200(Object_140A6A200*);   // 0x0000000140A6A200
+bool sub_0000000140A6A200(D2ItemSpotStrc*);   // 0x0000000140A6A200
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140A6AB90(void*, int);   // 0x0000000140A6AB90
 unsigned char sub_0000000140A6AC50(sub_0000000140A6AC50_Record const*);   // 0x0000000140A6AC50
 bool sub_0000000140B990D0();   // 0x0000000140B990D0
 int PLRSAVE_PlacePlayerItem(void*, void*, void*, void*);   // 0x0000000140BD0490
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BD0D80(void*, void*, UNIT*, UNIT*, unsigned int);   // 0x0000000140BD0D80
 int sub_0000000140BD6700(void*, void*, void*, int);   // 0x0000000140BD6700
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BE06F0(void*);   // 0x0000000140BE06F0
 void* sub_0000000140BE0930(Object_140BE0930*);   // 0x0000000140BE0930
 void* sub_0000000140BE0AE0(void*, void*);   // 0x0000000140BE0AE0
@@ -175,7 +175,8 @@ void sub_0000000140C0A320(void*, unsigned int);   // 0x0000000140C0A320
 bool ITEMMODE_MoveItems(UNIT*, D2ItemSpotStrc*, D2ItemSpotStrc*, int*, int*, unsigned long long, unsigned long long, bool);   // 0x0000000140C66C50
 bool ITEMMODE_EquipCursorItem(void*, void*, void*, void*, unsigned char);   // 0x0000000140C67340
 UNIT* CLIENTS_GetPlayerFromClient(D2ClientStrc*, int);   // 0x0000000140C82910
-void sub_0000000140C98F80(Object_140E03880*, D2UnitStrc*);   // 0x0000000140C98F80
+void sub_0000000140C98F80(D2GameStrc*, D2UnitStrc*);   // 0x0000000140C98F80
+// iblis: differs the types here are placeholders, and the code is the same
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 void* AIGENERAL_GetMinionOwner(void*);   // 0x0000000140CC44A0
@@ -188,7 +189,7 @@ int SStrPrintf(char*, unsigned long long, char const*, ...);   // 0x00000001437D
 extern "C" void abort();
 
 // 0x0000000140BD8740
-int PLRSAVE_ReadItems(Object_140BD8740_1* pArg1, void* pArg2, Object_140BD8740* pArg3, unsigned int nArg4, int nArg5, int nArg6, Object_140BD8740_15* pArg7)
+int PLRSAVE_ReadItems(D2GameStrc* pArg1, void* pArg2, Object_140BD8740* pArg3, unsigned int nArg4, int nArg5, int nArg6, Object_140BD8740_15* pArg7)
 {
     void* pLocal1 = pArg3;
     if (pArg3->n00 != 0x4D4A)
@@ -207,14 +208,14 @@ int PLRSAVE_ReadItems(Object_140BD8740_1* pArg1, void* pArg2, Object_140BD8740* 
     {
         int nLocal6 = 0;
         long long nLocal7 = (long long)(nArg5 - sub_0000000140340BA0((void*)((char*)pArg3 - (char*)pLocal1)));
-        unsigned char nLocal8 = pArg1->n106;
+        unsigned char nLocal8 = pArg1->gameVersion;
         Object_140BD8740_2 tLocal9;
         ITEMS_GetCompactItemDataFromBitstream(nLocal8, pArg3, nLocal7, 1, (Object_140A4B3E0_1*)(&tLocal9), nArg4);
         if (tLocal9.n00 == -1)
         {
             return 14;
         }
-        Object_140BD8740_3* pLocal10 = (Object_140BD8740_3*)DataTables_GetItemsTxt(pArg1->n106, tLocal9.n00);
+        Object_140BD8740_3* pLocal10 = (Object_140BD8740_3*)DataTables_GetItemsTxt(pArg1->gameVersion, tLocal9.n00);
         if (false)
         {
             sub_0000000140BE06F0(&pLocal10);
@@ -269,7 +270,7 @@ int PLRSAVE_ReadItems(Object_140BD8740_1* pArg1, void* pArg2, Object_140BD8740* 
         SStrPrintf((char*)aLocal18, 256, "%08X '%s' %s", *(int*)((char*)pLocal10 + 128), aLocal14, aLocal12);
         unsigned char nLocal19 = 0;
         unsigned char nLocal20 = 0;
-        if (sub_0000000140388CA0(pArg1->n106) < sub_0000000140388CA0(3) && nArg4 >= 100 && nArg4 < 104)
+        if (sub_0000000140388CA0(pArg1->gameVersion) < sub_0000000140388CA0(3) && nArg4 >= 100 && nArg4 < 104)
         {
             nLocal19 = 1;
             if (!pLocal10->n143 && (!pLocal10->n11E || !pLocal10->n11F))
@@ -284,7 +285,7 @@ int PLRSAVE_ReadItems(Object_140BD8740_1* pArg1, void* pArg2, Object_140BD8740* 
             return 14;
         }
         pArg3 = (Object_140BD8740*)(&((char*)pArg3)[nLocal22]);
-        if (sub_0000000140388CA0(pArg1->n106) < sub_0000000140388CA0(3) && pLocal21)
+        if (sub_0000000140388CA0(pArg1->gameVersion) < sub_0000000140388CA0(3) && pLocal21)
         {
             Object_140BD8740_4* pLocal23 = (Object_140BD8740_4*)UnitGetItemData((UNIT*)pLocal21);
             if (pLocal23)
@@ -292,7 +293,7 @@ int PLRSAVE_ReadItems(Object_140BD8740_1* pArg1, void* pArg2, Object_140BD8740* 
                 if (pLocal23->n04 == 7)
                 {
                     int nLocal24 = sub_0000000140A40920((UNIT*)pLocal21);
-                    unsigned char nLocal25 = pArg1->n106;
+                    unsigned char nLocal25 = pArg1->gameVersion;
                     Object_140BD8740_5* pLocal26 = (Object_140BD8740_5*)sub_000000014040F100(nLocal25, nLocal24);
                     if (pLocal26 && !sub_0000000140A45150(&pLocal26->n2C))
                     {
@@ -304,7 +305,7 @@ int PLRSAVE_ReadItems(Object_140BD8740_1* pArg1, void* pArg2, Object_140BD8740* 
                     if (pLocal23->n04 == 5)
                     {
                         int nLocal27 = sub_0000000140A40920((UNIT*)pLocal21);
-                        unsigned char nLocal28 = pArg1->n106;
+                        unsigned char nLocal28 = pArg1->gameVersion;
                         Object_140BD8740_6* pLocal29 = (Object_140BD8740_6*)sub_000000014040F000(nLocal28, nLocal27);
                         if (pLocal29 && !sub_0000000140A45150(&pLocal29->n2C))
                         {
@@ -336,7 +337,7 @@ int PLRSAVE_ReadItems(Object_140BD8740_1* pArg1, void* pArg2, Object_140BD8740* 
                 unsigned short nLocal32 = 373;
                 for (; nLocal32 < 426; ++nLocal32)
                 {
-                    if (STATLIST_GetStatValue(pArg1->n106, (D2StatListStrc*)pLocal31, 107, nLocal32) > 0)
+                    if (STATLIST_GetStatValue(pArg1->gameVersion, (D2StatListStrc*)pLocal31, 107, nLocal32) > 0)
                     {
                         nLocal20 = 1;
                         break;
@@ -351,7 +352,7 @@ int PLRSAVE_ReadItems(Object_140BD8740_1* pArg1, void* pArg2, Object_140BD8740* 
             sub_0000000141969520(7, (void*)"[sUnitLoadInventoryFromStreamEx] ITEMSCreateEx", aLocal33);
             if (pLocal21)
             {
-                sub_0000000140C98F80((Object_140E03880*)pArg1, (D2UnitStrc*)pLocal21);
+                sub_0000000140C98F80((D2GameStrc*)pArg1, (D2UnitStrc*)pLocal21);
                 pLocal21 = 0;
             }
             int nLocal34 = tLocal9.n14;
@@ -359,7 +360,7 @@ int PLRSAVE_ReadItems(Object_140BD8740_1* pArg1, void* pArg2, Object_140BD8740* 
             for (; nLocal35 < nLocal34; ++nLocal35)
             {
                 long long nLocal36 = (long long)(nArg5 - sub_0000000140340BA0((void*)((char*)pArg3 - (char*)pLocal1)));
-                unsigned char nLocal37 = pArg1->n106;
+                unsigned char nLocal37 = pArg1->gameVersion;
                 ITEMS_GetCompactItemDataFromBitstream(nLocal37, pArg3, nLocal36, 1, (Object_140A4B3E0_1*)(&tLocal9), nArg4);
                 pLocal21 = sub_0000000140C05090((D2GameStrc*)pArg1, 0, pArg3, nArg5 - sub_0000000140340BA0((void*)((char*)pArg3 - (char*)pLocal1)), 1, (Object_140C05090*)(&tLocal9), &nLocal22, nArg4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0x136F);
                 if (!pLocal21)
@@ -371,7 +372,7 @@ int PLRSAVE_ReadItems(Object_140BD8740_1* pArg1, void* pArg2, Object_140BD8740* 
                 }
                 else
                 {
-                    sub_0000000140C98F80((Object_140E03880*)pArg1, (D2UnitStrc*)pLocal21);
+                    sub_0000000140C98F80((D2GameStrc*)pArg1, (D2UnitStrc*)pLocal21);
                     pLocal21 = 0;
                 }
                 pArg3 = (Object_140BD8740*)(&((char*)pArg3)[nLocal22]);
@@ -433,7 +434,7 @@ int PLRSAVE_ReadItems(Object_140BD8740_1* pArg1, void* pArg2, Object_140BD8740* 
         {
             if (pLocal21)
             {
-                sub_0000000140C98F80((Object_140E03880*)pArg1, (D2UnitStrc*)pLocal21);
+                sub_0000000140C98F80((D2GameStrc*)pArg1, (D2UnitStrc*)pLocal21);
             }
             pLocal21 = 0;
             pLocal59 = 0;
@@ -442,7 +443,7 @@ int PLRSAVE_ReadItems(Object_140BD8740_1* pArg1, void* pArg2, Object_140BD8740* 
         for (; nLocal60 < nLocal58; ++nLocal60)
         {
             long long nLocal61 = (long long)(nArg5 - sub_0000000140340BA0((void*)((char*)pArg3 - (char*)pLocal1)));
-            unsigned char nLocal62 = pArg1->n106;
+            unsigned char nLocal62 = pArg1->gameVersion;
             ITEMS_GetCompactItemDataFromBitstream(nLocal62, pArg3, nLocal61, 1, (Object_140A4B3E0_1*)(&tLocal9), nArg4);
             pLocal21 = sub_0000000140C05090((D2GameStrc*)pArg1, 0, pArg3, nArg5 - sub_0000000140340BA0((void*)((char*)pArg3 - (char*)pLocal1)), 1, (Object_140C05090*)(&tLocal9), &nLocal22, nArg4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0x13D3);
             if (!pLocal21 && nLocal22 <= 0)
@@ -459,7 +460,7 @@ int PLRSAVE_ReadItems(Object_140BD8740_1* pArg1, void* pArg2, Object_140BD8740* 
             {
                 if (pLocal21)
                 {
-                    sub_0000000140C98F80((Object_140E03880*)pArg1, (D2UnitStrc*)pLocal21);
+                    sub_0000000140C98F80((D2GameStrc*)pArg1, (D2UnitStrc*)pLocal21);
                     pLocal21 = 0;
                 }
                 continue;
@@ -488,7 +489,7 @@ int PLRSAVE_ReadItems(Object_140BD8740_1* pArg1, void* pArg2, Object_140BD8740* 
             }
             else
             {
-                if (pLocal65->n40 && pArg1->n101 == E8() && !pArg1->n108 && sub_0000000140B990D0() == 1)
+                if (pLocal65->n40 && pArg1->nGameType == E8() && !pArg1->bIsLadderGame && sub_0000000140B990D0() == 1)
                 {
                     if (StatsGetState_1409D1C80(pArg2, 186))
                     {
@@ -530,7 +531,7 @@ int PLRSAVE_ReadItems(Object_140BD8740_1* pArg1, void* pArg2, Object_140BD8740* 
             Object_140BD8740_10 tLocal75;
             sub_0000000140A6A180((Object_140A6A180*)(&tLocal75), pLocal21);
             void* pLocal76 = (Object_140BD8740_11*)sub_0000000140BE1460(aLocal3) + (nLocal4);
-            if (sub_0000000140A6A200((Object_140A6A200*)(&tLocal75)) && tLocal75.n08 >= 4 && pLocal76 == sub_00000001404D3960((Object_1404D3960*)sub_0000000140BE1460(aLocal3), pLocal76, &tLocal75))
+            if (sub_0000000140A6A200((D2ItemSpotStrc*)(&tLocal75)) && tLocal75.n08 >= 4 && pLocal76 == sub_00000001404D3960((Object_1404D3960*)sub_0000000140BE1460(aLocal3), pLocal76, &tLocal75))
             {
                 int nLocal77 = UnitGetIdEx((UNIT*)pLocal21, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0x143A);
                 ((Object_140BD8740_12*)sub_0000000140BE0AE0(aLocal78, (void*)nLocal4))->n00 = nLocal77;
@@ -549,7 +550,7 @@ int PLRSAVE_ReadItems(Object_140BD8740_1* pArg1, void* pArg2, Object_140BD8740* 
         void* pLocal83 = &((Array_140BE0B40*)aLocal3)->operator[](nLocal81);
         if (!ITEMMODE_EquipCursorItem(pArg2, pLocal83, pLocal82, (void*)1, 0))
         {
-            sub_0000000140C98F80((Object_140E03880*)pArg1, (D2UnitStrc*)SUNIT_GetServerUnit((Object_140C9ED20*)pArg1, 4, ((Object_140BD8740_12*)sub_0000000140BE0AE0(aLocal78, (void*)nLocal81))->n00));
+            sub_0000000140C98F80((D2GameStrc*)pArg1, (D2UnitStrc*)SUNIT_GetServerUnit((Object_140C9ED20*)pArg1, 4, ((Object_140BD8740_12*)sub_0000000140BE0AE0(aLocal78, (void*)nLocal81))->n00));
         }
     }
     if (pArg7)

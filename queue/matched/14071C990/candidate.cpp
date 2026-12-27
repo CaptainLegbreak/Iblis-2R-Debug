@@ -3,10 +3,9 @@
 #include "D2Assert.h"
 
 struct D2SkillsTxt;
-struct Object_1401B5340;
+struct UNIT;
 struct Object_14057F5D0;
 struct Record_1400C5F30;
-struct UNIT;
 struct Object_14057F5D0
 {
     int n00;                                // 0x00
@@ -47,10 +46,12 @@ int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014071C990
 int sub_000000014071C990(UNIT* pArg1, int nArg2, int nArg3)
@@ -78,9 +79,9 @@ int sub_000000014071C990(UNIT* pArg1, int nArg2, int nArg3)
     tLocal3.n24 = UnitGetGameX(pArg1);
     tLocal3.n28 = UnitGetGameY(pArg1);
     tLocal3.n40 = nArg3;
-    tLocal3.n44 = sub_0000000140AE7590(ver, (Object_1401B5340*)pArg1, pLocal1->an190[0], nArg2, nArg3);
+    tLocal3.n44 = sub_0000000140AE7590(ver, (UNIT*)pArg1, pLocal1->an190[0], nArg2, nArg3);
     tLocal3.n38 = pLocal2->an5C[0] << 6;
-    int nLocal4 = sub_0000000140AE7590(ver, (Object_1401B5340*)pArg1, pLocal1->an190[1], nArg2, nArg3);
+    int nLocal4 = sub_0000000140AE7590(ver, (UNIT*)pArg1, pLocal1->an190[1], nArg2, nArg3);
     nLocal4 = nLocal4 < 1 ? 1 : nLocal4;
     for (int nLocal5 = 0; nLocal5 < 16; nLocal5 += 2)
     {

@@ -4,7 +4,6 @@ struct D2HoverTextStrc;
 struct Object_1405FC2A0;
 struct Object_1409F7770;
 struct Object_1409F7770_1;
-struct Object_140B193E0;
 struct Object_140B19410;
 struct Object_140B194B0;
 struct Registry_1409A3300;
@@ -30,7 +29,8 @@ int sub_00000001403487C0();   // 0x00000001403487C0
 int sub_00000001403F2ED0();   // 0x00000001403F2ED0
 long long sub_000000014040F3F0(char*);   // 0x000000014040F3F0
 void sub_00000001404D1080(Registry_1409A3300*, void*);   // 0x00000001404D1080
-void sub_00000001405FC2A0(void*, Object_140B193E0*, void*, Object_1405FC2A0*);   // 0x00000001405FC2A0
+void sub_00000001405FC2A0(void*, D2HoverTextStrc*, void*, Object_1405FC2A0*);   // 0x00000001405FC2A0
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char sub_00000001405FC3E0(void*, void*, int);   // 0x00000001405FC3E0
 int sub_0000000140600370(void*);   // 0x0000000140600370
 D2HoverTextStrc* UNITS_GetHoverText(UNIT*);   // 0x00000001409F3BB0
@@ -40,6 +40,7 @@ bool sub_0000000140B194B0(Object_140B194B0*);   // 0x0000000140B194B0
 void* sub_0000000140F44550(unsigned short);   // 0x0000000140F44550
 void* sub_000000014107FCD0();   // 0x000000014107FCD0
 bool sub_000000014113BD50(void*, void*, void*, unsigned char);   // 0x000000014113BD50
+// iblis: differs the types here are placeholders, and the code is the same
 bool GetRenderingToHD();   // 0x000000014158F0B0
 int sub_0000000143A6B4B0(char const*);   // 0x0000000143A6B4B0
 
@@ -97,7 +98,7 @@ void sub_00000001405FC490(void* pArg1)
                         unsigned char aLocal3[200];
                         sub_00000001404D1080((Registry_1409A3300*)aLocal3, pString);
                         aLocal3[(unsigned int)(sub_0000000140600370(aLocal3) - 1)] = 0;
-                        sub_00000001405FC2A0(pArg1, (Object_140B193E0*)pText, aLocal3, (Object_1405FC2A0*)(&tLocal1));
+                        sub_00000001405FC2A0(pArg1, (D2HoverTextStrc*)pText, aLocal3, (Object_1405FC2A0*)(&tLocal1));
                         return;
                     }
                 }
@@ -109,7 +110,7 @@ void sub_00000001405FC490(void* pArg1)
                 return;
             }
             aLocal4[255] = 0;
-            sub_00000001405FC2A0(pArg1, (Object_140B193E0*)pText, aLocal4, (Object_1405FC2A0*)(&tLocal1));
+            sub_00000001405FC2A0(pArg1, (D2HoverTextStrc*)pText, aLocal4, (Object_1405FC2A0*)(&tLocal1));
         }
     }
 }

@@ -8,7 +8,7 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_1409A68D0;
+struct D2DrlgStrc;
 struct Object_1409A7AA0_1;
 struct Object_140A2B160_1;
 struct Object_140B5D0B0;
@@ -72,7 +72,9 @@ struct Object_140B5E340_5
 extern char g_0000000145CFA8C0[];   // 0x0000000145CFA8C0
 extern char g_0000000145CFA900[];   // 0x0000000145CFA900
 void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
-void* sub_00000001409A68D0(unsigned char, Object_1409A68D0*, int);   // 0x00000001409A68D0
+// iblis: differs the types here are placeholders, and the code is the same
+void* sub_00000001409A68D0(unsigned char, D2DrlgStrc*, int);   // 0x00000001409A68D0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409A7A00();   // 0x00000001409A7A00
 void sub_00000001409A7AA0(Object_1409A7AA0_1*, int*, int*, int*, int*);   // 0x00000001409A7AA0
 void sub_00000001409AC000();   // 0x00000001409AC000
@@ -85,7 +87,7 @@ extern "C" void exit(int);
 // 0x0000000140B5E340
 void DRLGMAZE_PlaceAct1Barracks(unsigned char nArg1, Object_140B5E340* pArg2)
 {
-    Object_140B5E340_1* pLocal1 = (Object_140B5E340_1*)sub_00000001409A68D0(nArg1, (Object_1409A68D0*)pArg2->p1C8, 27);
+    Object_140B5E340_1* pLocal1 = (Object_140B5E340_1*)sub_00000001409A68D0(nArg1, (D2DrlgStrc*)pArg2->p1C8, 27);
     Object_140B5E340_2* pLocal2 = (Object_140B5E340_2*)pLocal1->p18;
     int nLocal3 = pLocal2->n08;
     if (!((long long*)g_0000000145CFA8C0)[nLocal3])

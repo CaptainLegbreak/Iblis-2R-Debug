@@ -25,20 +25,17 @@ struct Object_140391BE0;
 struct Object_140508E30;
 struct Object_14051F820;
 struct Object_14051F820_2;
-struct Object_14051F820_3;
+struct D2CoordFStrc;
 struct Object_14051FF90;
 struct Object_140520030;
 struct Object_1405200D0;
 struct Object_1405E9990_1;
 struct Object_1405EF150_1;
 struct Object_1405EF150_2;
-struct Object_14090B2D0;
-struct Object_1409F7650;
-struct Object_1409F7650_1;
-struct Object_1409F8BB0;
 struct ROOM;
-struct TargetingController;
 struct UNIT;
+struct Object_1409F7650_1;
+struct TargetingController;
 struct Object_1405E6090;
 struct Object_1405E6090_1;
 struct Object_1405E6090_2;
@@ -48,7 +45,6 @@ struct Object_1405E6090_5;
 struct Object_1405E6090_6;
 struct Object_1405E6090_7;
 struct Object_1405E6090_8;
-struct Object_1405E6090_9;
 struct Object_1405E6090
 {
     void* _unk0x00[2];
@@ -105,9 +101,9 @@ struct Object_1405E6090_8
     int n04;                            // 0x04
     float f08;                          // 0x08
 };
-struct Object_1405E6090_9
+struct UNIT
 {
-    int n00;                            // 0x00
+    int eType;                          // 0x00
 };
 
 struct Array_1405EE350
@@ -136,7 +132,8 @@ int sub_00000001403F3050();   // 0x00000001403F3050
 int sub_00000001403F3070();   // 0x00000001403F3070
 float sub_0000000140508E30(Object_140508E30*);   // 0x0000000140508E30
 void* sub_000000014051D4C0();   // 0x000000014051D4C0
-void sub_000000014051F820(Object_14051F820*, void*, Object_14051F820_3*, Object_14051F820_2*);   // 0x000000014051F820
+void sub_000000014051F820(Object_14051F820*, void*, D2CoordFStrc*, Object_14051F820_2*);   // 0x000000014051F820
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014051FF90(Object_14051FF90*, unsigned int);   // 0x000000014051FF90
 int sub_0000000140520030(Object_140520030*, unsigned int);   // 0x0000000140520030
 int sub_00000001405200D0(Object_1405200D0*, unsigned int);   // 0x00000001405200D0
@@ -151,7 +148,8 @@ bool sub_00000001405ED210(D2AssertSite*, const char*);   // 0x00000001405ED210
 // iblis: differs the variables are handed on by their address
 long long sub_00000001405EEF90(char*);   // 0x00000001405EEF90
 void* sub_00000001405EF150(Object_1405EF150_2*, Object_1405EF150_1*, float);   // 0x00000001405EF150
-void* sub_000000014090B2D0(Object_14090B2D0*, void*);   // 0x000000014090B2D0
+void* sub_000000014090B2D0(ROOM*, void*);   // 0x000000014090B2D0
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetState_1409D1C80(void*, int);   // 0x00000001409D1C80
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
@@ -161,10 +159,12 @@ int UNITS_GetClientCoordX(UNIT const*);   // 0x00000001409F6E70
 int UNITS_GetClientCoordY(UNIT const*);   // 0x00000001409F6F10
 int GetCachedSizeX(UNIT*);   // 0x00000001409F6FB0
 int sub_00000001409F7240(UNIT*);   // 0x00000001409F7240
-void UNITS_GetCoords(Object_1409F7650*, Object_1409F7650_1*);   // 0x00000001409F7650
+void UNITS_GetCoords(UNIT*, Object_1409F7650_1*);   // 0x00000001409F7650
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int UNITS_ChangeAnimMode(void*, int);   // 0x00000001409F82D0
-int sub_00000001409F8BB0(Object_1409F8BB0*);   // 0x00000001409F8BB0
+int sub_00000001409F8BB0(UNIT*);   // 0x00000001409F8BB0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409FF940(UNIT*, UNIT*);   // 0x00000001409FF940
 unsigned short COLLISION_CheckMaskWithSizeXY(ROOM*, int, int, int, int, int);   // 0x0000000140A35690
 // iblis: differs the result is used here
@@ -172,11 +172,11 @@ void* sub_000000014107FCD0();   // 0x000000014107FCD0
 bool sub_0000000141422BB0(void*, void*);   // 0x0000000141422BB0
 struct TargetingController
 {
-    static bool UnitTestSelect(Object_1405E6090_3*, void*, Object_1405E6090_9*);
+    static bool UnitTestSelect(Object_1405E6090_3*, void*, UNIT*);
 };
 
 // 0x00000001405E6090
-bool TargetingController::UnitTestSelect(Object_1405E6090_3* pArg1, void* pArg2, Object_1405E6090_9* pArg3)
+bool TargetingController::UnitTestSelect(Object_1405E6090_3* pArg1, void* pArg2, UNIT* pArg3)
 {
     Object_1405E6090 tLocal1;
     ZoneScoped((Object_14033A3B0*)(&tLocal1), g_0000000145C3F898, 1);
@@ -202,7 +202,7 @@ bool TargetingController::UnitTestSelect(Object_1405E6090_3* pArg1, void* pArg2,
     }
     if (nLocal3 == 5)
     {
-        Object_1405E6090_1* pLocal10 = (Object_1405E6090_1*)sub_000000014090B2D0((Object_14090B2D0*)UnitGetRoom((UNIT*)pArg3), pArg3);
+        Object_1405E6090_1* pLocal10 = (Object_1405E6090_1*)sub_000000014090B2D0((ROOM*)UnitGetRoom((UNIT*)pArg3), pArg3);
         if (!pLocal10)
         {
             unsigned char nLocal11 = 0;
@@ -298,7 +298,7 @@ bool TargetingController::UnitTestSelect(Object_1405E6090_3* pArg1, void* pArg2,
             void* pLocal41;
             int nLocal36;
             void* pLocal37;
-            if (fLocal15 == -1.0f && nLocal16 == 2 && ((nLocal36 = UnitGetClassEx((UNIT*)pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp", 601), nLocal36 == 194) || nLocal36 == 195 || nLocal36 == 547) && (pLocal37 = sub_000000014051D4C0(), sub_000000014051F820((Object_14051F820*)pLocal37, pArg2, (Object_14051F820_3*)(&pLocal38), (Object_14051F820_2*)(&pLocal39)), sub_0000000140391BE0((UNIT*)pArg3, (Object_140391BE0*)(&pLocal40)), pLocal41 = sub_00000001405EF150((Object_1405EF150_2*)(&pLocal38), (Object_1405EF150_1*)(&pLocal40), 0.699999988f), pLocal40 = pLocal41, fLocal15 = sub_00000001405E9990((Object_1405E9990_1*)pArg1, pArg2, &pLocal40, nLocal16, 8), nLocal31 != -1))
+            if (fLocal15 == -1.0f && nLocal16 == 2 && ((nLocal36 = UnitGetClassEx((UNIT*)pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp", 601), nLocal36 == 194) || nLocal36 == 195 || nLocal36 == 547) && (pLocal37 = sub_000000014051D4C0(), sub_000000014051F820((Object_14051F820*)pLocal37, pArg2, (D2CoordFStrc*)(&pLocal38), (Object_14051F820_2*)(&pLocal39)), sub_0000000140391BE0((UNIT*)pArg3, (Object_140391BE0*)(&pLocal40)), pLocal41 = sub_00000001405EF150((Object_1405EF150_2*)(&pLocal38), (Object_1405EF150_1*)(&pLocal40), 0.699999988f), pLocal40 = pLocal41, fLocal15 = sub_00000001405E9990((Object_1405E9990_1*)pArg1, pArg2, &pLocal40, nLocal16, 8), nLocal31 != -1))
             {
                 void* pLocal42 = pLocal40;
                 void* pLocal43 = &pArg1->n0C;
@@ -310,7 +310,7 @@ bool TargetingController::UnitTestSelect(Object_1405E6090_3* pArg1, void* pArg2,
     }
     if (fLocal15 != -1.0f)
     {
-        if (nLocal16 == 2 && sub_00000001409F8BB0((Object_1409F8BB0*)pArg3))
+        if (nLocal16 == 2 && sub_00000001409F8BB0((UNIT*)pArg3))
         {
             int nLocal45 = UnitGetMode((UNIT const*)pArg3);
             if (nLocal45 == 4)
@@ -325,7 +325,7 @@ bool TargetingController::UnitTestSelect(Object_1405E6090_3* pArg1, void* pArg2,
                 {
                     void* pLocal47 = UnitGetRoom((UNIT*)pArg3);
                     Object_1405E6090_7 tLocal48;
-                    UNITS_GetCoords((Object_1409F7650*)pArg3, (Object_1409F7650_1*)(&tLocal48));
+                    UNITS_GetCoords((UNIT*)pArg3, (Object_1409F7650_1*)(&tLocal48));
                     int nLocal49 = GetCachedSizeX((UNIT*)pArg3);
                     int nLocal50 = sub_00000001409F7240((UNIT*)pArg3);
                     if (!COLLISION_CheckMaskWithSizeXY((ROOM*)pLocal47, tLocal48.n00, tLocal48.n04, nLocal49, nLocal50, 0x8180))
@@ -352,7 +352,7 @@ bool TargetingController::UnitTestSelect(Object_1405E6090_3* pArg1, void* pArg2,
             int nLocal57 = UnitGetIdEx((UNIT*)pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp", 673);
             void* pLocal58 = &pArg1->nC20;
             ((Object_1405E6090_8*)&((Array_1405EE2F0*)pLocal58)->operator[]((long long)nLocal16))->n00 = nLocal57;
-            int nLocal59 = pArg3->n00;
+            int nLocal59 = pArg3->eType;
             void* pLocal60 = &pArg1->nC20;
             ((Object_1405E6090_8*)&((Array_1405EE2F0*)pLocal60)->operator[]((long long)nLocal16))->n04 = nLocal59;
             void* pLocal61 = &pArg1->nC20;

@@ -8,29 +8,26 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_1409A8530;
-struct Object_1409A8530_1;
-struct Object_1409A8530_1
+struct D2DrlgLevelStrc;
+struct D2DrlgLevelStrc
 {
     char _unk0x00[0x10];
-    Object_1409A8530* p10;                  // 0x10
-    char _unk0x18[0x1F0];
-    int an208[1];                           // 0x208
-    char _unk0x20C[0x20];
-    int an22C[1];                           // 0x22C
-    char _unk0x230[0x20];
-    int n250;                               // 0x250
-};
-struct Object_1409A8530
-{
-    char _unk0x00[0x50];
-    Object_1409A8530* p50;                  // 0x50
-    int n58;                                // 0x58
+    D2DrlgLevelStrc* p10;               // 0x10
+    char _unk0x18[0x38];
+    D2DrlgLevelStrc* p50;               // 0x50
+    int n58;                            // 0x58
     char _unk0x5C[0xC];
-    int n68;                                // 0x68
-    int n6C;                                // 0x6C
-    int n70;                                // 0x70
-    int n74;                                // 0x74
+    int n68;                            // 0x68
+    int n6C;                            // 0x6C
+    int n70;                            // 0x70
+    int n74;                            // 0x74
+    char _unk0x78[0x190];
+    int an208[1];                       // 0x208
+    char _unk0x20C[0x20];
+    int an22C[1];                       // 0x22C
+    char _unk0x230[0x20];
+    int n250;                           // 0x250
+    char _unk0x254[0x4];
 };
 
 void sub_00000001409A7A00();   // 0x00000001409A7A00
@@ -39,9 +36,9 @@ void sub_00000001409D1630(int*, int*);   // 0x00000001409D1630
 int sub_0000000140B39FB0(unsigned char, void*, unsigned char);   // 0x0000000140B39FB0
 
 // 0x00000001409A8530
-void sub_00000001409A8530(unsigned char nArg1, Object_1409A8530_1* pArg2)
+void sub_00000001409A8530(unsigned char nArg1, D2DrlgLevelStrc* pArg2)
 {
-    Object_1409A8530* pLocal1 = pArg2->p10;
+    D2DrlgLevelStrc* pLocal1 = pArg2->p10;
     int nLocal2 = 0;
     if (!pLocal1)
     {

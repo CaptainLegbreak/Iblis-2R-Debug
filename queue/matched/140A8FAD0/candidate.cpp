@@ -10,7 +10,6 @@
 struct D2DataTablesStrc;
 struct Element_1403A7050;
 struct Object_140A8FAD0;
-struct Object_140A8FAD0_1;
 struct Object_140A8FAD0_2;
 struct Object_140A8FAD0
 {
@@ -22,7 +21,7 @@ struct Object_140A8FAD0
     short n6C;                          // 0x6C
     unsigned short n6E;                 // 0x6E
 };
-struct Object_140A8FAD0_1
+struct D2DataTablesStrc
 {
     char _unk0x00[0xF58];
     unsigned char nF58;                 // 0xF58
@@ -45,7 +44,7 @@ void* sub_0000000140B537C0(void*, int, int, int, void*, unsigned char);   // 0x0
 // 0x0000000140A8FAD0
 void sub_0000000140A8FAD0(unsigned char nArg1, unsigned long long nArg2)
 {
-    Object_140A8FAD0_1* pLocal1 = (Object_140A8FAD0_1*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     unsigned long long nLocal2 = 0;
     for (; nLocal2 < nArg2; ++nLocal2)
     {

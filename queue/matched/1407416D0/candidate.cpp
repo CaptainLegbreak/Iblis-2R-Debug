@@ -8,7 +8,7 @@ struct Object_140A6CA10;
 struct Object_142A47E70;
 struct UNIT;
 struct Object_1407416D0;
-struct Object_1407416D0_1;
+struct D2SkillStrc;
 struct Object_1407416D0_2;
 struct Object_1407416D0_3;
 struct Object_1407416D0_4;
@@ -30,9 +30,9 @@ struct Object_1407416D0
     Object_1407416D0_3 a38[2];
     Object_1407416D0_2 a44[1];
 };
-struct Object_1407416D0_1
+struct D2SkillStrc
 {
-    Object_1407416D0* p00;              // 0x00
+    Object_1407416D0* pSkillsTxt;       // 0x00
 };
 struct Object_1407416D0_4
 {
@@ -59,16 +59,16 @@ bool GetRenderingToHD();   // 0x000000014158F0B0
 int sub_0000000142A47E70(Object_142A47E70*);   // 0x0000000142A47E70
 
 // 0x00000001407416D0
-void sub_00000001407416D0(void* pArg1, void* pArg2, Object_1407416D0_1* pArg3)
+void sub_00000001407416D0(void* pArg1, void* pArg2, D2SkillStrc* pArg3)
 {
-    if (!pArg3 || (pArg3->p00->n34 != 2 && pArg3->p00->n34 != 3))
+    if (!pArg3 || (pArg3->pSkillsTxt->n34 != 2 && pArg3->pSkillsTxt->n34 != 3))
     {
         return;
     }
     int nLocal1 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectButtonWidget.cpp", 72);
     int nLocal2 = 0;
-    unsigned char nLocal3 = pArg3->p00->a24[2] & ((int*)gdwBitMasks)[0] ? true : false;
-    bool nLocal4 = (short)((unsigned short*)(&pArg3->p00->a44[0]))[0] > 0 || (short)((unsigned short*)(&pArg3->p00->a38[0]))[0] > 0;
+    unsigned char nLocal3 = pArg3->pSkillsTxt->a24[2] & ((int*)gdwBitMasks)[0] ? true : false;
+    bool nLocal4 = (short)((unsigned short*)(&pArg3->pSkillsTxt->a44[0]))[0] > 0 || (short)((unsigned short*)(&pArg3->pSkillsTxt->a38[0]))[0] > 0;
     if (((GetRenderingToHD() && sub_0000000142A47E70((Object_142A47E70*)sub_00000001404522B0())) || nLocal1 == 2 || nLocal1 == 4) && !nLocal3 && nLocal4 && sub_00000001409D8560(pArg2, pArg3))
     {
         void* pLocal5 = UNITS_GetInventory((Object_1409F4B40*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectButtonWidget.cpp", 85);
@@ -80,7 +80,7 @@ void sub_00000001407416D0(void* pArg1, void* pArg2, Object_1407416D0_1* pArg3)
             {
                 pLocal7 = sub_0000000140A6C8B0(pLocal5, 4);
             }
-            if (pLocal6 && pLocal7 && (pArg3->p00->n34 == 2 || pArg3->p00->n34 == 3))
+            if (pLocal6 && pLocal7 && (pArg3->pSkillsTxt->n34 == 2 || pArg3->pSkillsTxt->n34 == 3))
             {
                 if (sub_0000000140A45EE0((UNIT*)pLocal6) && sub_0000000140A45FC0(pLocal7))
                 {
@@ -94,7 +94,7 @@ void sub_00000001407416D0(void* pArg1, void* pArg2, Object_1407416D0_1* pArg3)
                     }
                 }
             }
-            if (!nLocal2 && pArg3->p00->n34 == 2)
+            if (!nLocal2 && pArg3->pSkillsTxt->n34 == 2)
             {
                 Object_1407416D0_4 tLocal8 = {};
                 switch (nLocal1)

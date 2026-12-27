@@ -1,13 +1,13 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Object_140C2E660;
-struct Object_140C2E660_1;
+struct D2StatesTxt;
 struct Object_140C2E660
 {
     unsigned char n00;                  // 0x00
     unsigned char n01;                  // 0x01
 };
-struct Object_140C2E660_1
+struct D2StatesTxt
 {
     char _unk0x00[0x10];
     unsigned char a10[1];
@@ -23,7 +23,7 @@ bool sub_0000000140C2E660(Object_140C2E660* pArg1, int nArg2)
     {
         return false;
     }
-    Object_140C2E660_1* pLocal1 = (Object_140C2E660_1*)sub_000000014070C680(pArg1->n01, nArg2);
+    D2StatesTxt* pLocal1 = (D2StatesTxt*)sub_000000014070C680(pArg1->n01, nArg2);
     if (!pLocal1 || !(pLocal1->a10[5] & ((int*)gdwBitMasks)[2]))
     {
         return false;

@@ -3,12 +3,10 @@
 struct D2SeedStrc;
 struct D2SkillStrc;
 struct D2SkillsTxt;
-struct Object_1409F5610;
 struct UNIT;
-struct Object_140615230;
 struct Object_140615230_1;
 struct Object_140615230_2;
-struct Object_140615230
+struct D2SkillsTxt
 {
     char _unk0x00[0x4E];
     short n4E;                          // 0x4E
@@ -32,7 +30,8 @@ void* sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 // iblis: differs the caller takes 8 bytes
 int sub_000000014049B6E0(UNIT*, unsigned char);   // 0x000000014049B6E0
 int sub_0000000140703380(UNIT*);   // 0x0000000140703380
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 void sub_00000001409D5F20(D2SkillStrc*, int);   // 0x00000001409D5F20
 int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
@@ -42,7 +41,8 @@ int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_00000001409F44C0(UNIT*);   // 0x00000001409F44C0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int UNITS_GetCurrentSequenceFrame(UNIT const*);   // 0x00000001409F55C0
-void sub_00000001409F5610(Object_1409F5610*, int);   // 0x00000001409F5610
+void sub_00000001409F5610(UNIT*, int);   // 0x00000001409F5610
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetActionFrame(UNIT*);   // 0x00000001409F5CC0
 // iblis: differs the caller takes 4 bytes
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
@@ -64,7 +64,7 @@ void MONSTER_UpdateFrame(void* pArg1)
     }
     unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pArg1);
     int nLocal4 = sub_00000001409D54B0(pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Monster.cpp", 0x418);
-    Object_140615230* pLocal5 = (Object_140615230*)SKILLS_GetSkillsTxtRecord(nLocal3, nLocal4);
+    D2SkillsTxt* pLocal5 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal3, nLocal4);
     if (!pLocal5)
     {
         return;
@@ -98,7 +98,7 @@ void MONSTER_UpdateFrame(void* pArg1)
         sub_0000000140703380((UNIT*)pLocal1);
         if (UNITS_GetCurrentSequenceFrame((UNIT const*)pLocal1) > pLocal9->n109)
         {
-            sub_00000001409F5610((Object_1409F5610*)pLocal1, pLocal9->n10A);
+            sub_00000001409F5610((UNIT*)pLocal1, pLocal9->n10A);
         }
         break;
     }
@@ -106,7 +106,7 @@ void MONSTER_UpdateFrame(void* pArg1)
         sub_0000000140703380((UNIT*)pLocal1);
         if (UNITS_GetCurrentSequenceFrame((UNIT const*)pLocal1) >= 12)
         {
-            sub_00000001409F5610((Object_1409F5610*)pLocal1, 8);
+            sub_00000001409F5610((UNIT*)pLocal1, 8);
         }
         break;
     case 152:
@@ -116,7 +116,7 @@ void MONSTER_UpdateFrame(void* pArg1)
         {
             break;
         }
-        if (StatsGetState((UNIT*)pLocal1, 12))
+        if (StatsGetState_1409D1C80((UNIT*)pLocal1, 12))
         {
             int nLocal11 = UNITS_GetCurrentSequenceFrame((UNIT const*)pLocal1);
             if (nLocal11 >= pLocal10->n109)
@@ -126,7 +126,7 @@ void MONSTER_UpdateFrame(void* pArg1)
             if (nLocal11 >= pLocal10->n10A)
             {
                 int nLocal12 = pLocal10->n10A;
-                sub_00000001409F5610((Object_1409F5610*)pLocal1, nLocal12 + (int)(long long)sub_0000000140491090(UNITS_GetSeed((UNIT*)pLocal1), 4) - 4);
+                sub_00000001409F5610((UNIT*)pLocal1, nLocal12 + (int)(long long)sub_0000000140491090(UNITS_GetSeed((UNIT*)pLocal1), 4) - 4);
             }
         }
     }

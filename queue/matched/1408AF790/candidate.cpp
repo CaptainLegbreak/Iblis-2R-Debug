@@ -36,15 +36,11 @@ struct D2AssertSite;
 struct D2ItemsTxt;
 struct Object_140384160;
 struct Object_140600FA0;
-struct Object_1408B18E0;
 struct Object_1408B1A40;
-struct Object_1408B2210;
-struct Object_1408B2310;
 struct Object_1408B3210_3;
-struct Object_1408B3450_1;
 struct Object_1408B4150;
 struct Object_1409F4B40;
-struct Object_140A6D450;
+struct D2InventoryStrc;
 struct UNIT;
 struct Object_1408AF790;
 struct Object_1408AF790_1;
@@ -57,7 +53,6 @@ struct Object_1408AF790_7;
 struct Object_1408AF790_8;
 struct Object_1408AF790_9;
 struct Object_1408AF790_10;
-struct Object_1408AF790_11;
 struct Object_1408AF790_12;
 struct Object_1408AF790_13;
 struct Object_1408AF790_14;
@@ -128,7 +123,7 @@ struct Object_1408AF790_10
 {
     void* _unk0x00[128];
 };
-struct Object_1408AF790_11
+struct D2ItemsTxt
 {
     char _unk0x00[0x11A];
     unsigned short n11A;                // 0x11A
@@ -176,7 +171,7 @@ struct Static_1404AAC00
     ~Static_1404AAC00();   // 0x00000001404B6510
     void* _unk0x00[1];
 };
-void* sub_0000000140335390(void*, void*);   // 0x0000000140335390
+void* Name_143507760(void*, void*);   // 0x0000000140335390
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 bool sub_0000000140336790();   // 0x0000000140336790
 void* InlineString16(void*);   // 0x0000000140339830
@@ -185,21 +180,26 @@ void* sub_0000000140406C30(char*, int);   // 0x0000000140406C30
 void* sub_000000014040D210(void*, void*);   // 0x000000014040D210
 void* sub_000000014040D2A0(void*, void*);   // 0x000000014040D2A0
 void* sub_000000014040F460(int, int, int, void*, int);   // 0x000000014040F460
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001404C72F0(char(&)[0x400], char const*, ...);   // 0x00000001404C72F0
 void sub_00000001404CE460(void*, void*);   // 0x00000001404CE460
 bool sub_0000000140558090(D2AssertSite*, const char*, const void*);   // 0x0000000140558090
 // iblis: differs the variables are handed on by their address
-int sub_00000001408B18E0(UNIT*, Object_1408B18E0*, int);   // 0x00000001408B18E0
+int sub_00000001408B18E0(UNIT*, D2ItemsTxt*, int);   // 0x00000001408B18E0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001408B1A40(UNIT*, void*, Object_1408B1A40*, Object_140600FA0);   // 0x00000001408B1A40
 // iblis: differs an object is passed by value
 void sub_00000001408B2010(UNIT*, void*, void*);   // 0x00000001408B2010
 void sub_00000001408B2150(void*, int);   // 0x00000001408B2150
-void sub_00000001408B2210(unsigned char*, Object_1408B2210*, int);   // 0x00000001408B2210
-void sub_00000001408B2310(unsigned char*, Object_1408B2310*, int);   // 0x00000001408B2310
+void sub_00000001408B2210(unsigned char*, D2ItemsTxt*, int);   // 0x00000001408B2210
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_00000001408B2310(unsigned char*, D2ItemsTxt*, int);   // 0x00000001408B2310
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001408B2410(int);   // 0x00000001408B2410
 void sub_00000001408B2870(unsigned char, void*, void*, void*);   // 0x00000001408B2870
 void sub_00000001408B3210(UNIT*, void*, Object_1408B3210_3*);   // 0x00000001408B3210
-void sub_00000001408B3450(unsigned char, UNIT*, void*, Object_1408B3450_1*);   // 0x00000001408B3450
+void sub_00000001408B3450(unsigned char, UNIT*, void*, D2ItemsTxt*);   // 0x00000001408B3450
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001408B36A0(void*, void*, void*, void*);   // 0x00000001408B36A0
 void sub_00000001408B3B30(void*, UNIT*, void*, void*);   // 0x00000001408B3B30
 void sub_00000001408B3D90(UNIT*, void*, void*);   // 0x00000001408B3D90
@@ -236,7 +236,8 @@ int sub_0000000140A42910(UNIT*, UNIT*, int, int*, int*, int*, int);   // 0x00000
 int sub_0000000140A42F60(void*, void*);   // 0x0000000140A42F60
 int sub_0000000140A45FC0(void*);   // 0x0000000140A45FC0
 int sub_0000000140A47350(UNIT*);   // 0x0000000140A47350
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140B108F0(unsigned char, int);   // 0x0000000140B108F0
 // iblis: differs the caller takes 4 bytes
 void* sub_0000000140F44550(unsigned short);   // 0x0000000140F44550
@@ -257,8 +258,8 @@ void* sub_00000001408AF790(void* pArg1, void* wearer, void* requirementsUnit, vo
     void* pLocal2 = UNITS_GetInventory((Object_1409F4B40*)wearer, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp", 0x65A);
     int nLocal3 = UnitGetClassEx((UNIT*)selectedItem, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp", 0x65B);
     unsigned char nLocal4 = UnitGetGameVersion((UNIT const*)selectedItem);
-    Object_1408AF790_11* pLocal5 = (Object_1408AF790_11*)DataTables_GetItemsTxt(nLocal4, nLocal3);
-    if (pLocal2 && !INVENTORYGetHandItem((Object_140A6D450*)pLocal2) && pLocal5)
+    D2ItemsTxt* pLocal5 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal4, nLocal3);
+    if (pLocal2 && !INVENTORYGetHandItem((D2InventoryStrc*)pLocal2) && pLocal5)
     {
         int nLocal6 = 0;
         int nLocal7 = 0;
@@ -313,7 +314,7 @@ void* sub_00000001408AF790(void* pArg1, void* wearer, void* requirementsUnit, vo
             }
             sub_00000001404CE460(selectedItem, &tLocal17);
             sub_000000014033D8E0(&tLocal1, &tLocal17);
-            sub_0000000140335390(pArg1, &tLocal1);
+            Name_143507760(pArg1, &tLocal1);
             FreeBuffer(*(Buffer*)(&tLocal1));
             ((Static_1404AAC00*)pArg9)->Static_1404AAC00::~Static_1404AAC00();
             return pArg1;
@@ -396,7 +397,7 @@ void* sub_00000001408AF790(void* pArg1, void* wearer, void* requirementsUnit, vo
                 {
                     nLocal9 = 1;
                 }
-                sub_00000001408B2310((unsigned char*)(&tLocal36), (Object_1408B2310*)pLocal5, nLocal34);
+                sub_00000001408B2310((unsigned char*)(&tLocal36), (D2ItemsTxt*)pLocal5, nLocal34);
             }
             if (pLocal5->n11A > 0)
             {
@@ -404,7 +405,7 @@ void* sub_00000001408AF790(void* pArg1, void* wearer, void* requirementsUnit, vo
                 {
                     nLocal8 = 1;
                 }
-                sub_00000001408B2210((unsigned char*)(&tLocal37), (Object_1408B2210*)pLocal5, nLocal33);
+                sub_00000001408B2210((unsigned char*)(&tLocal37), (D2ItemsTxt*)pLocal5, nLocal33);
             }
             if (ITEMSIsA((UNIT*)selectedItem, 45))
             {
@@ -418,7 +419,7 @@ void* sub_00000001408AF790(void* pArg1, void* wearer, void* requirementsUnit, vo
             {
                 if (UnitGetClassEx((UNIT*)requirementsUnit, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp", 0x70A) == 3 && (!sub_0000000140A41570((UNIT*)selectedItem) || sub_0000000140A41670((UNIT*)selectedItem) == 3))
                 {
-                    sub_00000001408B3450(nLocal4, (UNIT*)selectedItem, &tLocal40, (Object_1408B3450_1*)pLocal5);
+                    sub_00000001408B3450(nLocal4, (UNIT*)selectedItem, &tLocal40, (D2ItemsTxt*)pLocal5);
                 }
                 sub_00000001408B3210((UNIT*)selectedItem, &tLocal41, (Object_1408B3210_3*)pLocal5);
             }
@@ -426,7 +427,7 @@ void* sub_00000001408AF790(void* pArg1, void* wearer, void* requirementsUnit, vo
             {
                 if (ITEMSIsA((UNIT*)selectedItem, 15) && UnitGetClassEx((UNIT*)requirementsUnit, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp", 0x711) == 6)
                 {
-                    sub_00000001408B3450(nLocal4, (UNIT*)selectedItem, &tLocal40, (Object_1408B3450_1*)pLocal5);
+                    sub_00000001408B3450(nLocal4, (UNIT*)selectedItem, &tLocal40, (D2ItemsTxt*)pLocal5);
                 }
             }
             if (ITEMSIsA((UNIT*)selectedItem, 50) && sub_00000001409162B0((UNIT*)selectedItem) > 0)
@@ -441,7 +442,7 @@ void* sub_00000001408AF790(void* pArg1, void* wearer, void* requirementsUnit, vo
                 }
             }
         }
-        nLocal6 = sub_00000001408B18E0((UNIT*)selectedItem, (Object_1408B18E0*)pLocal5, nLocal13);
+        nLocal6 = sub_00000001408B18E0((UNIT*)selectedItem, (D2ItemsTxt*)pLocal5, nLocal13);
         if (ITEMSDataTestFlagsDebug((UNIT*)selectedItem, 0x10000000, 0x726, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp"))
         {
             sub_00000001408B4B10(&tLocal1.n30, selectedItem, wearer);
@@ -511,7 +512,7 @@ void* sub_00000001408AF790(void* pArg1, void* wearer, void* requirementsUnit, vo
         sub_000000014033D8E0(&tLocal1, sub_0000000140406C30((char*)(&tLocal30), 4));
         sub_000000014033D8E0(&tLocal1, sub_0000000140406C30((char*)(&tLocal17), nLocal6));
     }
-    sub_0000000140335390(pArg1, &tLocal1);
+    Name_143507760(pArg1, &tLocal1);
     FreeBuffer(*(Buffer*)(&tLocal1));
     ((Static_1404AAC00*)pArg9)->Static_1404AAC00::~Static_1404AAC00();
     return pArg1;

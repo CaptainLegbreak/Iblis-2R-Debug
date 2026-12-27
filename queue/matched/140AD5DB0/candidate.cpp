@@ -11,7 +11,6 @@
 struct D2AxisVectorStrc;
 struct D2PathInfoStrc;
 struct Object_140AD5DB0;
-struct Object_140AD5DB0_2;
 struct Object_140AD5DB0_4;
 struct Object_140AD5DB0_6;
 struct Object_140AD5DB0_7;
@@ -47,10 +46,10 @@ struct Object_140AD5DB0
     unsigned short n250;                // 0x250
 };
 #pragma pack(pop)
-struct Object_140AD5DB0_2
+struct D2PathInfoStrc
 {
     char _unk0x00[0x38];
-    void* p38;                          // 0x38
+    void* ptPath;                       // 0x38
 };
 struct Object_140AD5DB0_4
 {
@@ -99,9 +98,9 @@ extern "C" float cosf(float);
 extern "C" float atan2f(float, float);
 
 // 0x0000000140AD5DB0
-int sub_0000000140AD5DB0(Object_140AD5DB0_2* pArg1)
+int sub_0000000140AD5DB0(D2PathInfoStrc* pArg1)
 {
-    Object_140AD5DB0* pPath = (Object_140AD5DB0*)pArg1->p38;
+    Object_140AD5DB0* pPath = (Object_140AD5DB0*)pArg1->ptPath;
     pPath->n30 = 0;
     pPath->n34 = 0;
     if (sub_0000000140AD95B0(pPath->t22C, g_0000000145CEB4A8))

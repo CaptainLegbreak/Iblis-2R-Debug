@@ -2,7 +2,6 @@
 
 struct D2DataTablesStrc;
 struct Object_1409B62D0;
-struct Object_1409B2A20;
 struct Object_1409B2A20_1;
 struct BinField
 {
@@ -12,7 +11,7 @@ struct BinField
     long long nOffset;
     void* pLink;
 };
-struct Object_1409B2A20
+struct D2DataTablesStrc
 {
     char _unk0x00[0x14A0];
     unsigned char n14A0;                // 0x14A0
@@ -78,7 +77,7 @@ void DATATBLS_LoadLevelDefsBin(unsigned char nArg1)
         {"LOSDraw", 2, 0, 152, nullptr},
         {"end", 0, 0, 0, nullptr}
     };
-    Object_1409B2A20* pLocal1 = (Object_1409B2A20*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     Object_1409B2A20_1 tLocal2;
     sub_00000001409C4920(&pLocal1->n14A0, sub_00000001409BB960(&tLocal2, nArg1, (void*)"Levels", aLocal3, (void*)"leveldefs", (void*)"leveldefs"));
     sub_0000000140947C10(&tLocal2);

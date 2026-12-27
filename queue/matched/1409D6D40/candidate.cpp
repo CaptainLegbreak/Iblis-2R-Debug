@@ -1,9 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct D2SkillsTxt;
-struct Object_1401B5340;
-struct Object_1409F4B40;
 struct UNIT;
+struct Object_1409F4B40;
 struct Object_1409D6D40;
 struct Object_1409D6D40
 {
@@ -22,6 +21,7 @@ struct Object_1409D6D40
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* sub_000000014040F460(int, int, int, void*, int);   // 0x000000014040F460
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_00000001409161B0(void*, int);   // 0x00000001409161B0
 int sub_00000001409DF880(int, int*);   // 0x00000001409DF880
@@ -68,7 +68,7 @@ int SKILLS_GetMaxPhysDamage(unsigned char nArg1, void* pArg2, int nArg3, int nAr
     nLocal2 += pLocal1->n254 + sub_00000001409DF880(nArg4, (int*)(&pLocal1->n26C));
     if (pLocal1->n280 != -1)
     {
-        int nLocal5 = sub_0000000140AE7590(nArg1, (Object_1401B5340*)pArg2, pLocal1->n280, nArg3, nArg4);
+        int nLocal5 = sub_0000000140AE7590(nArg1, (UNIT*)pArg2, pLocal1->n280, nArg3, nArg4);
         if (nLocal5)
         {
             nLocal2 += (int)(long long)sub_000000014040F460(nLocal2, nLocal5, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0xCD3);

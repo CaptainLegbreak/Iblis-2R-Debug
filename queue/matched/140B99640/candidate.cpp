@@ -1,7 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_140B99640;
-struct Object_140B99640
+struct D2GameStrc;
+struct D2GameStrc
 {
     char _unk0x00[0x16C];
     int n16C;                           // 0x16C
@@ -9,7 +9,7 @@ struct Object_140B99640
 
 
 // 0x0000000140B99640
-int GameGetNextCastId(Object_140B99640* pArg1)
+int GameGetNextCastId(D2GameStrc* pArg1)
 {
     if (!pArg1)
     {

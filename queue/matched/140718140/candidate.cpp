@@ -4,10 +4,9 @@
 
 struct D2SeedStrc;
 struct D2SkillsTxt;
-struct Object_1401B5340;
+struct UNIT;
 struct Object_14057F5D0;
 struct Object_140718140;
-struct UNIT;
 struct Object_140718140
 {
     UNIT* p00;                              // 0x00
@@ -34,7 +33,7 @@ struct Object_14057F5D0
 struct UNIT
 {
     char _unk0x00[0x40];
-    void* p40;                              // 0x40
+    void* hAnimSequence;                // 0x40
 };
 struct D2SkillsTxt
 {
@@ -48,19 +47,25 @@ int sub_0000000140367E00();   // 0x0000000140367E00
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int sub_0000000140704960(UNIT*, int*, int*);   // 0x0000000140704960
 void sub_0000000140718050(UNIT*, int);   // 0x0000000140718050
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int UNITS_GetCurrentSequenceFrame(UNIT const*);   // 0x00000001409F55C0
 void sub_00000001409F5610(void*, int);   // 0x00000001409F5610
+// iblis: differs the types here are placeholders, and the code is the same
 void UNITS_SetFrameCount(UNIT*, int);   // 0x00000001409F5E80
 void sub_00000001409F9160(void*, int);   // 0x00000001409F9160
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140718140
 void* sub_0000000140718140(UNIT* pArg1, int nArg2, int nArg3)
@@ -83,7 +88,7 @@ void* sub_0000000140718140(UNIT* pArg1, int nArg2, int nArg3)
         return nullptr;
     if (nLocal2 >= 0 && sub_0000000140491090(UNITS_GetSeed(pArg1), 2))
         nMissile = nLocal2;
-    int nLocal5 = sub_0000000140AE7590(ver, (Object_1401B5340*)pArg1, pLocal1->an190[0], nArg2, nArg3);
+    int nLocal5 = sub_0000000140AE7590(ver, (UNIT*)pArg1, pLocal1->an190[0], nArg2, nArg3);
     nLocal5 = nLocal5 < 1 ? 1 : nLocal5;
     Object_14057F5D0 tLocal6;
     sub_000000014057F5D0(&tLocal6);
@@ -100,10 +105,10 @@ void* sub_0000000140718140(UNIT* pArg1, int nArg2, int nArg3)
     UNIT* pLocal7 = (UNIT*)sub_000000014061AB90(&tLocal6, 0);
     if (pLocal7)
         sub_0000000140718050(pLocal7, nLocal5);
-    if (UnitGetControl(sub_0000000140367E00()) != pArg1 && StatsGetState(pArg1, 12))
+    if (UnitGetControl(sub_0000000140367E00()) != pArg1 && StatsGetState_1409D1C80(pArg1, 12))
     {
         Object_140718140 tLocal8;
-        if ((tLocal8.p00 = pArg1)->p40)
+        if ((tLocal8.p00 = pArg1)->hAnimSequence)
         {
             sub_00000001409F9160(pArg1, 8);
             UNITS_SetFrameCount(pArg1, 5);

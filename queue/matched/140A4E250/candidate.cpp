@@ -9,7 +9,6 @@
 struct D2ItemsTxt;
 struct Object_140A5FE00;
 struct UNIT;
-struct Object_140A4E250;
 struct Object_140A4E250_1;
 struct Object_140A4E250_2;
 struct Object_140A4E250_3;
@@ -18,7 +17,7 @@ struct Object_140A4E250_5;
 struct Object_140A4E250_6;
 struct Object_140A4E250_7;
 struct Object_140A4E250_8;
-struct Object_140A4E250
+struct D2ItemsTxt
 {
     char _unk0x00[0xD4];
     int nD4;                            // 0xD4
@@ -80,6 +79,7 @@ void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 void* sub_000000014040F000(unsigned char, int);   // 0x000000014040F000
 void* sub_000000014040F100(unsigned char, int);   // 0x000000014040F100
 void* sub_000000014040F460(int, int, int, void*, int);   // 0x000000014040F460
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int STATLIST_GetUnitBaseStat(UNIT*, int, unsigned short);   // 0x0000000140912920
 void* sub_0000000140913120(UNIT*, int*);   // 0x0000000140913120
@@ -116,8 +116,10 @@ int sub_0000000140A48C70(void*);   // 0x0000000140A48C70
 unsigned short sub_0000000140A4A770(UNIT*);   // 0x0000000140A4A770
 int sub_0000000140A4AF40(void*);   // 0x0000000140A4AF40
 void sub_0000000140A4CBA0(void*, void*, void*, void*, int);   // 0x0000000140A4CBA0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140A4CEE0(void*, int);   // 0x0000000140A4CEE0
 void sub_0000000140A4D110(void*, void*, void*, void*, int);   // 0x0000000140A4D110
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140A4DCE0(UNIT*, int*, int*, int*);   // 0x0000000140A4DCE0
 int sub_0000000140A4DE60(UNIT*, int);   // 0x0000000140A4DE60
 void sub_0000000140A5F750(void*, void*);   // 0x0000000140A5F750
@@ -146,7 +148,7 @@ int sub_0000000140A4E250(void* pArg1, void* pArg2, int nArg3, void* pArg4, int n
     }
     int nLocal7 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0xCF9);
     unsigned char nLocal8 = UnitGetGameVersion((UNIT const*)pArg2);
-    Object_140A4E250* pLocal2 = (Object_140A4E250*)DataTables_GetItemsTxt(nLocal8, nLocal7);
+    D2ItemsTxt* pLocal2 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal8, nLocal7);
     int nLocal9 = StatsGetCurrentStat((UNIT*)pArg2, 70, 0);
     if (nLocal9 <= 0)
     {
@@ -171,7 +173,7 @@ int sub_0000000140A4E250(void* pArg1, void* pArg2, int nArg3, void* pArg4, int n
             unsigned char nLocal12 = UnitGetGameVersion((UNIT const*)pArg2);
             int nLocal13 = sub_000000014095E120(nLocal12, nLocal11);
             unsigned char nLocal14 = UnitGetGameVersion((UNIT const*)pArg2);
-            pLocal2 = (Object_140A4E250*)DataTables_GetItemsTxt(nLocal14, nLocal13);
+            pLocal2 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal14, nLocal13);
             return pLocal2->nDC;
         }
     }

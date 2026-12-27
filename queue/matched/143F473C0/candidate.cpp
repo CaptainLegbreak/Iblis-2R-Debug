@@ -12,7 +12,7 @@ struct Object_14069E570;
 struct Object_14069E570_1;
 struct Object_1408F6D80;
 struct Object_1408F6DB0;
-struct Object_1409D5080;
+struct D2SkillStrc;
 struct Object_1409D5AE0;
 struct Object_1415B0BC0;
 struct Object_1415B16D0;
@@ -36,11 +36,7 @@ struct Object_143F473C0_9;
 struct Object_143F473C0_10;
 struct Object_143F473C0_11;
 struct Object_143F473C0_12;
-struct Object_143F473C0_13;
 struct Object_143F473C0_14;
-struct Object_143F473C0_15;
-struct Object_143F473C0_16;
-struct Object_143F473C0_17;
 struct Object_143F473C0
 {
     char _unk0x00[0x7D0];
@@ -120,28 +116,21 @@ struct Object_143F473C0_12
     float f08;                          // 0x08
     float f0C;                          // 0x0C
 };
-struct Object_143F473C0_13
-{
-    short n00;                          // 0x00
-    char _unk0x02[0x20E];
-    unsigned int n210;                  // 0x210
-};
 struct Object_143F473C0_14
 {
     void* _unk0x00[2];
 };
-struct Object_143F473C0_15
+struct D2SkillStrc
+{
+    D2SkillsTxt* pSkillsTxt;            // 0x00
+};
+struct D2SkillsTxt
 {
     short n00;                          // 0x00
-};
-struct Object_143F473C0_16
-{
-    Object_143F473C0_15* p00;           // 0x00
-};
-struct Object_143F473C0_17
-{
-    char _unk0x00[0x24];
-    unsigned char a24[1];
+    char _unk0x02[0x22];
+    unsigned char a24[1];               // 0x24
+    char _unk0x25[0x1EB];
+    unsigned int dwSkillPoints;         // 0x210
 };
 struct Interface_143F473C0
 {
@@ -242,7 +231,8 @@ int STATLIST_GetUnitBaseStat(UNIT*, int, unsigned short);   // 0x000000014091292
 int StatsGetState_1409D1C80(void*, int);   // 0x00000001409D1C80
 void* sub_00000001409D4A50(void*, int, int);   // 0x00000001409D4A50
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
-int sub_00000001409D5080(Object_1409D5080*, int*, int*, int*, int*);   // 0x00000001409D5080
+int sub_00000001409D5080(D2SkillStrc*, int*, int*, int*, int*);   // 0x00000001409D5080
+// iblis: differs the types here are placeholders, and the code is the same
 void* SKILLS_GetSkillsTxtRecordFromSkill(void*);   // 0x00000001409D5A20
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
 int sub_00000001409D64A0(UNIT*, int);   // 0x00000001409D64A0
@@ -423,11 +413,11 @@ void sub_0000000143F473C0(Object_143F473C0* pArg1)
                             sub_00000001408F6D80((Object_1408F6D80*)pLocal32, *(Object_143F473C0_2*)(&pArg1->n7F0));
                         }
                     }
-                    Object_143F473C0_13* pLocal38 = (Object_143F473C0_13*)SKILLS_GetSkillsTxtRecord(nLocal30, nLocal33);
+                    D2SkillsTxt* pLocal38 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal30, nLocal33);
                     if (nLocal15 > 0)
                     {
                         unsigned char nLocal39 = 1;
-                        if (sub_00000001409D64A0((UNIT*)pLocal1, nLocal33) && nLocal35 < DataTablesGetSkillMax(nLocal30, pLocal38->n00) && sub_00000001409D6750((UNIT*)pLocal1, nLocal33) && nLocal15 >= (pLocal38->n210 != -1 ? sub_0000000140AE7590(nLocal30, pLocal1, pLocal38->n210, nLocal33, nLocal35) : 1))
+                        if (sub_00000001409D64A0((UNIT*)pLocal1, nLocal33) && nLocal35 < DataTablesGetSkillMax(nLocal30, pLocal38->n00) && sub_00000001409D6750((UNIT*)pLocal1, nLocal33) && nLocal15 >= (pLocal38->dwSkillPoints != -1 ? sub_0000000140AE7590(nLocal30, pLocal1, pLocal38->dwSkillPoints, nLocal33, nLocal35) : 1))
                         {
                             nLocal39 = 0;
                             sub_00000001415DAB10((D2ButtonWidgetStrc*)pLocal32);
@@ -463,18 +453,18 @@ void sub_0000000143F473C0(Object_143F473C0* pArg1)
                             *(Object_143F473C0_2*)(&((Object_143F473C0_3*)sub_000000014069E520((Object_14069E520*)pLocal40))->n08) = *(Object_143F473C0_2*)(&pArg1->n7D0);
                         }
                     }
-                    Object_143F473C0_16* pLocal43 = (Object_143F473C0_16*)sub_00000001409D4A80(pLocal1, nLocal33, 0);
+                    D2SkillStrc* pLocal43 = (D2SkillStrc*)sub_00000001409D4A80(pLocal1, nLocal33, 0);
                     if (pLocal43 && sub_0000000140336790())
                     {
-                        int nLocal44 = pLocal43->p00->n00;
+                        int nLocal44 = pLocal43->pSkillsTxt->n00;
                         void* pLocal45 = UISystem::GetPropertyStore();
                         int nLocal46 = sub_0000000140743640(pLocal45, (void*)0x7D8F57E3857C067DULL);
                         bool nLocal47 = nLocal46 == 1;
                         if (nLocal44 != -1)
                         {
                             int nLocal48 = -1;
-                            sub_00000001409D5080((Object_1409D5080*)pLocal43, &nLocal48, 0, 0, 0);
-                            Object_143F473C0_17* pLocal49 = (Object_143F473C0_17*)SKILLS_GetSkillsTxtRecordFromSkill(pLocal43);
+                            sub_00000001409D5080((D2SkillStrc*)pLocal43, &nLocal48, 0, 0, 0);
+                            D2SkillsTxt* pLocal49 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(pLocal43);
                             if (pLocal49)
                             {
                                 nLocal47 = pLocal49->a24[3] & ((int*)gdwBitMasks)[6] ? true : false;

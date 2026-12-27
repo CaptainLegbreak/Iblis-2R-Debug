@@ -3,7 +3,6 @@
 struct D2SkillsTxt;
 struct D2StatListStrc;
 struct D2UnitStrc;
-struct Object_1401B5340;
 struct UNIT;
 struct D2SkillsTxt
 {
@@ -14,9 +13,11 @@ struct D2SkillsTxt
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001409DA1E0
 int sub_00000001409DA1E0(UNIT* pArg1, int nArg2, int nArg3)
@@ -25,12 +26,12 @@ int sub_00000001409DA1E0(UNIT* pArg1, int nArg2, int nArg3)
     D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
     if (!pLocal2)
         return 0;
-    if (!StatsGetState(pArg1, 42))
+    if (!StatsGetState_1409D1C80(pArg1, 42))
         return 0;
     D2StatListStrc* pLocal3 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, 42);
     if (!pLocal3)
         return 0;
     int nLocal4 = STATLIST_GetStatValue(nLocal1, pLocal3, 25, 0);
-    int nLocal5 = sub_0000000140AE7590(nLocal1, (Object_1401B5340*)pArg1, pLocal2->an190[0], nArg2, nArg3);
+    int nLocal5 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->an190[0], nArg2, nArg3);
     return nLocal4 * nLocal5 / 8;
 }

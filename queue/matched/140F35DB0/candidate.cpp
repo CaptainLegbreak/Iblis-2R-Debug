@@ -2,13 +2,11 @@
 
 enum class E8 : unsigned char {};
 struct D2GameStrc;
-struct Object_140C08760;
 struct ROOM;
 struct UNIT;
 struct Object_140F35DB0;
 struct Object_140F35DB0_1;
 struct Object_140F35DB0_2;
-struct Object_140F35DB0_3;
 struct Object_140F35DB0
 {
     unsigned char n00;                  // 0x00
@@ -16,7 +14,7 @@ struct Object_140F35DB0
 struct Object_140F35DB0_1
 {
     char _unk0x00[0x8];
-    Object_140F35DB0_3* p08;            // 0x08
+    D2GameStrc* p08;                    // 0x08
     char _unk0x10[0x1];
     unsigned char n11;                  // 0x11
     char _unk0x12[0x2];
@@ -33,19 +31,20 @@ struct Object_140F35DB0_2
     char _unk0x05[0x3];
     int n08;                            // 0x08
 };
-struct Object_140F35DB0_3
+struct D2GameStrc
 {
     char _unk0x00[0x101];
-    E8 n101;                            // 0x101
+    E8 nGameType;                       // 0x101
     char _unk0x102[0x4];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 
 int RoomGetLevelID(void*);   // 0x000000014090C630
 int sub_00000001409A5180(void**, int, int);   // 0x00000001409A5180
 unsigned char sub_00000001409A5C40(unsigned char, int);   // 0x00000001409A5C40
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
-void* sub_0000000140C08760(Object_140C08760*, void*, int);   // 0x0000000140C08760
+void* sub_0000000140C08760(D2GameStrc*, void*, int);   // 0x0000000140C08760
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned short sub_0000000140C9E490(void*);   // 0x0000000140C9E490
 void PARTY_IteratePartyMembers(void*, unsigned short, void*, void*);   // 0x0000000140D86FF0
 void sub_0000000140F35D40(D2GameStrc*, void*, void*);   // 0x0000000140F35D40
@@ -71,7 +70,7 @@ bool ACT3Q1_StatusFilterCallback(Object_140F35DB0_1* pArg1, void* pArg2, void* p
         return true;
     }
     pArg5->n00 = 0;
-    void* pLocal1 = sub_0000000140C08760((Object_140C08760*)pArg1->p08, pArg2, 0x20626262);
+    void* pLocal1 = sub_0000000140C08760((D2GameStrc*)pArg1->p08, pArg2, 0x20626262);
     if (pLocal1)
     {
         pArg5->n00 = 2;
@@ -98,7 +97,7 @@ bool ACT3Q1_StatusFilterCallback(Object_140F35DB0_1* pArg1, void* pArg2, void* p
         pArg5->n00 = 1;
         if (pLocal2->n02 == 1 && !pLocal2->n08)
         {
-            if (pArg1->p08->n101 == (E8)3)
+            if (pArg1->p08->nGameType == (E8)3)
             {
                 pArg5->n00 = 8;
             }
@@ -116,7 +115,7 @@ bool ACT3Q1_StatusFilterCallback(Object_140F35DB0_1* pArg1, void* pArg2, void* p
         if (pLocal4)
         {
             int nLocal5 = RoomGetLevelID(pLocal4);
-            unsigned char nLocal6 = pArg1->p08->n106;
+            unsigned char nLocal6 = pArg1->p08->gameVersion;
             if (sub_00000001409A5C40(nLocal6, nLocal5) == 2 && pLocal2->n08)
             {
                 pArg5->n00 = 1;

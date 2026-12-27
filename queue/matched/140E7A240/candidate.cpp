@@ -3,16 +3,14 @@
 struct D2SeedStrc;
 struct D2SkillsTxt;
 struct Element_140E7EF00;
-struct Object_1409176B0;
-struct Object_140B996A0;
+struct D2StatListExStrc;
+struct D2GameStrc;
 struct Object_140E7ED40;
 struct Object_140E7EE60;
 struct Object_140E7EF60;
 struct Object_140E7F280;
 struct UNIT;
 struct Object_140E7A240;
-struct Object_140E7A240_1;
-struct Object_140E7A240_2;
 struct Object_140E7A240_3;
 struct Object_140E7A240_4;
 struct Object_140E7A240_5;
@@ -21,12 +19,12 @@ struct Object_140E7A240
 {
     void* _unk0x00[44];
 };
-struct Object_140E7A240_1
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
-struct Object_140E7A240_2
+struct D2SkillsTxt
 {
     short n00;                          // 0x00
     char _unk0x02[0x212];
@@ -59,7 +57,9 @@ D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x0000000
 void sub_0000000140398420(void*, void*);   // 0x0000000140398420
 void* sub_000000014050A820(void*);   // 0x000000014050A820
 void* sub_0000000140597370(void*, void*);   // 0x0000000140597370
-void sub_0000000140911120(UNIT*, Object_1409176B0*, int);   // 0x0000000140911120
+// iblis: differs the pointer types here are ours, and the code is the same
+void sub_0000000140911120(UNIT*, D2StatListExStrc*, int);   // 0x0000000140911120
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000140912DF0(UNIT*, int, int);   // 0x0000000140912DF0
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
@@ -69,7 +69,8 @@ D2SeedStrc* ITEMS_GetItemSeed(UNIT*);   // 0x0000000140A3F4C0
 int sub_0000000140A3F7E0(UNIT*);   // 0x0000000140A3F7E0
 int ITEMSIsA(UNIT*, int);   // 0x0000000140A411A0
 unsigned short sub_0000000140A4A770(UNIT*);   // 0x0000000140A4A770
-bool sub_0000000140B996A0(Object_140B996A0*);   // 0x0000000140B996A0
+bool sub_0000000140B996A0(D2GameStrc*);   // 0x0000000140B996A0
+// iblis: differs the pointer types here are ours, and the code is the same
 void sub_0000000140E7ED40(Object_140E7ED40*);   // 0x0000000140E7ED40
 void* sub_0000000140E7EE60(Object_140E7EE60*);   // 0x0000000140E7EE60
 void sub_0000000140E7EEE0(void*);   // 0x0000000140E7EEE0
@@ -77,7 +78,7 @@ void* sub_0000000140E7EF60(Object_140E7EF60*);   // 0x0000000140E7EF60
 bool sub_0000000140E7F280(Object_140E7F280*);   // 0x0000000140E7F280
 
 // 0x0000000140E7A240
-void ITEMS_AssignModernStaffMods(Object_140E7A240_1* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6)
+void ITEMS_AssignModernStaffMods(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6)
 {
     int aLocal1[4];
     aLocal1[0] = -1;
@@ -170,13 +171,13 @@ void ITEMS_AssignModernStaffMods(Object_140E7A240_1* pArg1, void* pArg2, int nAr
         }
         Object_140E7A240 tLocal9;
         sub_0000000140E7EE60((Object_140E7EE60*)(&tLocal9));
-        if (sub_0000000140B996A0((Object_140B996A0*)pArg1))
+        if (sub_0000000140B996A0((D2GameStrc*)pArg1))
         {
             sub_0000000140E7ED40((Object_140E7ED40*)(&tLocal9));
             int nLocal10 = nArg4;
             for (; nLocal10 < nArg4 + nArg5; ++nLocal10)
             {
-                Object_140E7A240_2* pLocal11 = (Object_140E7A240_2*)SKILLS_GetSkillsTxtRecord(pArg1->n106, nLocal10);
+                D2SkillsTxt* pLocal11 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal10);
                 if (!pLocal11)
                 {
                     sub_0000000140E7EEE0(&tLocal9);
@@ -243,7 +244,7 @@ void ITEMS_AssignModernStaffMods(Object_140E7A240_1* pArg1, void* pArg2, int nAr
         int nLocal36 = 6;
         while (nLocal36 > 0)
         {
-            if (sub_0000000140B996A0((Object_140B996A0*)pArg1))
+            if (sub_0000000140B996A0((D2GameStrc*)pArg1))
             {
                 if (!sub_0000000140E7F280((Object_140E7F280*)(&tLocal9)))
                 {
@@ -269,7 +270,7 @@ void ITEMS_AssignModernStaffMods(Object_140E7A240_1* pArg1, void* pArg2, int nAr
             {
                 nLocal6 = nArg4 + sub_0000000140A3ED60(ITEMS_GetItemSeed((UNIT*)pArg2), 5) + (nLocal7 - 1) * 5;
             }
-            Object_140E7A240_4* pLocal45 = (Object_140E7A240_4*)SKILLS_GetSkillsTxtRecord(pArg1->n106, nLocal6);
+            Object_140E7A240_4* pLocal45 = (Object_140E7A240_4*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal6);
             if (pLocal45 && (short)((unsigned short*)(&pLocal45->a38[0]))[0] > 0 && !ITEMSIsA((UNIT*)pArg2, (short)((unsigned short*)(&pLocal45->a38[0]))[0]))
             {
                 --nLocal36;
@@ -308,11 +309,11 @@ void ITEMS_AssignModernStaffMods(Object_140E7A240_1* pArg1, void* pArg2, int nAr
         if (!pLocal48)
         {
             pLocal48 = sub_0000000140914660(64, 0, 4, UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemsMagic.cpp", 312));
-            sub_0000000140911120((UNIT*)pArg2, (Object_1409176B0*)pLocal48, 1);
+            sub_0000000140911120((UNIT*)pArg2, (D2StatListExStrc*)pLocal48, 1);
         }
         if (pLocal48)
         {
-            StatListSetStat(pArg1->n106, pLocal48, 107, nLocal46, *(unsigned short*)((char*)&nLocal6 + 0));
+            StatListSetStat(pArg1->gameVersion, pLocal48, 107, nLocal46, *(unsigned short*)((char*)&nLocal6 + 0));
         }
         sub_0000000140E7EEE0(&tLocal9);
     }

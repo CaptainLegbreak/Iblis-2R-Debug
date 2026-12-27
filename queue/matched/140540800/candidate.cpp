@@ -7,9 +7,6 @@ struct Object_1405F4080;
 struct Object_1409D7940_3;
 struct Object_1409D7940_4;
 struct Object_1409D7940_5;
-struct Object_1409F6BB0;
-struct Object_1409F6D10;
-struct Object_1409FBE30;
 struct UNIT;
 struct Object_140540800;
 struct Object_140540800_1;
@@ -40,6 +37,7 @@ extern int g_00000001499557E0;   // 0x00000001499557E0
 int sub_0000000140367E00();   // 0x0000000140367E00
 int sub_000000014036A030();   // 0x000000014036A030
 void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 int sub_000000014039D3B0(UNIT*);   // 0x000000014039D3B0
 void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
@@ -67,6 +65,7 @@ int sub_00000001405F4780(UNIT*, unsigned char, int*, int);   // 0x00000001405F47
 void* sub_00000001405F4AB0(UNIT*, unsigned char, void*);   // 0x00000001405F4AB0
 void sub_00000001405F4FB0(int, int*, int*);   // 0x00000001405F4FB0
 void sub_000000014065B480(void*, int, int);   // 0x000000014065B480
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetState_1409D1C80(void*, int);   // 0x00000001409D1C80
 int sub_00000001409D3120(void*);   // 0x00000001409D3120
 void D2COMMON_11013_ConvertMode(void*, Object_1409D7940_3*, Object_1409D7940_4*, Object_1409D7940_5*, void*, int);   // 0x00000001409D7940
@@ -75,14 +74,18 @@ unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_00000001409F5AE0(void*);   // 0x00000001409F5AE0
-int sub_00000001409F6BB0(Object_1409F6BB0*);   // 0x00000001409F6BB0
-int sub_00000001409F6D10(Object_1409F6D10*);   // 0x00000001409F6D10
+int sub_00000001409F6BB0(UNIT*);   // 0x00000001409F6BB0
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_00000001409F6D10(UNIT*);   // 0x00000001409F6D10
+// iblis: differs the types here are placeholders, and the code is the same
 int UNITS_GetAnimOrSeqMode(UNIT*);   // 0x00000001409F8F20
 void UNITS_GetShiftedFrameMetrics(UNIT*, int*, int*);   // 0x00000001409FB510
-bool sub_00000001409FBE30(Object_1409FBE30*);   // 0x00000001409FBE30
+bool sub_00000001409FBE30(UNIT*);   // 0x00000001409FBE30
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140A82780(unsigned char, unsigned int);   // 0x0000000140A82780
 int sub_0000000140AEEEB0(UNIT*, void*, void*, int, int);   // 0x0000000140AEEEB0
 void sub_0000000141000DC0(void*, int, int, int, int, int, void*);   // 0x0000000141000DC0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001410016E0(void*, int, int, int, int, void*);   // 0x00000001410016E0
 int sub_00000001416CC960();   // 0x00000001416CC960
 void sub_00000001416CC970(int);   // 0x00000001416CC970
@@ -178,7 +181,7 @@ int sub_0000000140540800(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5
         pLocal18 = PalShiftGetMonsterTable(pArg1);
     }
     int nLocal26 = sub_000000014039D3B0((UNIT*)pArg1);
-    unsigned int nLocal27 = sub_00000001409FBE30((Object_1409FBE30*)pArg1);
+    unsigned int nLocal27 = sub_00000001409FBE30((UNIT*)pArg1);
     int nLocal28 = pLocal25->n02;
     int nLocal30;
     int nLocal29;
@@ -254,8 +257,8 @@ int sub_0000000140540800(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5
             }
             if (nLocal11 && nLocal33)
             {
-                int nLocal45 = sub_00000001409F6BB0((Object_1409F6BB0*)pArg1);
-                int nLocal46 = sub_00000001409F6D10((Object_1409F6D10*)pArg1);
+                int nLocal45 = sub_00000001409F6BB0((UNIT*)pArg1);
+                int nLocal46 = sub_00000001409F6D10((UNIT*)pArg1);
                 sub_0000000141000DC0(&tLocal42, nLocal45, nLocal46, nArg2, nLocal43, nLocal12, pLocal38);
             }
             else
@@ -288,8 +291,8 @@ int sub_0000000140540800(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5
             {
                 if (nLocal11 && nLocal33)
                 {
-                    int nLocal49 = sub_00000001409F6BB0((Object_1409F6BB0*)pArg1);
-                    int nLocal50 = sub_00000001409F6D10((Object_1409F6D10*)pArg1);
+                    int nLocal49 = sub_00000001409F6BB0((UNIT*)pArg1);
+                    int nLocal50 = sub_00000001409F6D10((UNIT*)pArg1);
                     sub_0000000141000DC0(&tLocal42, nLocal49, nLocal50, nArg2, 5, nLocal12, pLocal38);
                 }
                 else

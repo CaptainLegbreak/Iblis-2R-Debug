@@ -3,15 +3,14 @@
 
 struct D2ItemsTxt;
 struct D2SeedStrc;
-struct Object_140E79290;
+struct D2ItemCreateStrc;
 struct UNIT;
 struct Object_140E7D6F0;
-struct Object_140E7D6F0_1;
 struct Object_140E7D6F0
 {
     unsigned char n00;                  // 0x00
 };
-struct Object_140E7D6F0_1
+struct D2ItemsTxt
 {
     char _unk0x00[0x121];
     unsigned char n121;                 // 0x121
@@ -34,7 +33,8 @@ void ITEMS_SetItemRow(UNIT*, int);   // 0x0000000140A409E0
 int ITEMSIsA(UNIT*, int);   // 0x0000000140A411A0
 int sub_0000000140A42290(UNIT*);   // 0x0000000140A42290
 int sub_0000000140A47440(UNIT*);   // 0x0000000140A47440
-void sub_0000000140E79290(UNIT*, Object_140E79290*);   // 0x0000000140E79290
+void sub_0000000140E79290(UNIT*, D2ItemCreateStrc*);   // 0x0000000140E79290
+// iblis: differs the types here are placeholders, and the code is the same
 int SKILLITEM_PercentWithMinimum(int, int, int);   // 0x0000000140E79E80
 
 // 0x0000000140E7D6F0
@@ -58,7 +58,7 @@ int ITEMS_ApplyLowQuality(void* pArg1, void* pArg2)
     int nLocal1 = 0;
     if (sub_0000000140A47440((UNIT*)pArg1))
     {
-        Object_140E7D6F0_1* pLocal8 = (Object_140E7D6F0_1*)DataTables_GetItemsTxt(nLocal2, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemsMagic.cpp", 0x667));
+        D2ItemsTxt* pLocal8 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal2, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemsMagic.cpp", 0x667));
         if (pLocal8)
         {
             unsigned int nLocal9 = SKILLITEM_PercentWithMinimum(pLocal8->n121, 33, 1);
@@ -105,6 +105,6 @@ int ITEMS_ApplyLowQuality(void* pArg1, void* pArg2)
             nLocal1 = 1;
         }
     }
-    sub_0000000140E79290((UNIT*)pArg1, (Object_140E79290*)pArg2);
+    sub_0000000140E79290((UNIT*)pArg1, (D2ItemCreateStrc*)pArg2);
     return nLocal1;
 }

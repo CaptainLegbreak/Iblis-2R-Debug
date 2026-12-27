@@ -5,7 +5,7 @@ struct D2DataTablesStrc;
 struct D2DynamicPathStrc;
 struct D2ItemsTxt;
 struct D2SeedStrc;
-struct Object_140E7CBE0;
+struct D2GameStrc;
 struct Object_140E7CBE0_1;
 struct Object_140E7CBE0_2;
 struct UNIT;
@@ -31,10 +31,10 @@ struct Object_140E7CBE0_1
     Object_140E7CBE0_2* ap130[1];           // 0x130
     char _unk0x138[0x28];
 };
-struct Object_140E7CBE0
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct D2ItemsTxt
 {
@@ -52,35 +52,39 @@ int sub_0000000140382210(void*);   // 0x0000000140382210
 void* sub_00000001408B8670(void*);   // 0x00000001408B8670
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void sub_00000001409127B0(void*, int, int, unsigned short);   // 0x00000001409127B0
+// iblis: differs the types here are placeholders, and the code is the same
 int STATLIST_GetUnitBaseStat(UNIT*, int, unsigned short);   // 0x0000000140912920
-D2DataTablesStrc const* DATATBLS_GetDataTables(unsigned char);   // 0x0000000140924590
-D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char, int);   // 0x000000014095E020
+D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x0000000140924590
+D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_0000000140A20210(void*, int);   // 0x0000000140A20210
 int PATH_GetPrecisionX(D2DynamicPathStrc const*);   // 0x0000000140A3EBF0
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
 D2SeedStrc* ITEMS_GetItemSeed(UNIT*);   // 0x0000000140A3F4C0
-void sub_0000000140A40250(UNIT*, int, int);   // 0x0000000140A40250
+void ItemSetFlags(UNIT*, int, int);   // 0x0000000140A40250
 // iblis: differs the class name of a placeholder constructor is not the function's name
 void ITEMS_SetItemRow(UNIT*, int);   // 0x0000000140A409E0
 bool sub_0000000140A45150(void*);   // 0x0000000140A45150
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned short sub_0000000140A4A770(UNIT*);   // 0x0000000140A4A770
 int sub_0000000140AE78B0(unsigned char, void*, int);   // 0x0000000140AE78B0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140B1AF00(int, void*, void*, void*, int, int);   // 0x0000000140B1AF00
 bool sub_0000000140B995C0(void*, short, short);   // 0x0000000140B995C0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140E7F260(void*);   // 0x0000000140E7F260
 
 // 0x0000000140E7CBE0
-int sub_0000000140E7CBE0(Object_140E7CBE0* pArg1, UNIT* pArg2, void** pArg3)
+int sub_0000000140E7CBE0(D2GameStrc* pArg1, UNIT* pArg2, void** pArg3)
 {
     int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemsMagic.cpp", 0x563);
-    unsigned char nLocal2 = pArg1->n106;
-    D2ItemsTxt* ptItemStats = DATATBLS_GetItemsTxtRecord(nLocal2, nLocal1);
+    unsigned char nLocal2 = pArg1->gameVersion;
+    D2ItemsTxt* ptItemStats = DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 1380 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemsMagic.cpp"
     D2_ASSERT(ptItemStats);
     if (!ptItemStats)
         return 0;
-    D2DataTablesStrc* pLocal3 = (D2DataTablesStrc*)DATATBLS_GetDataTables(pArg1->n106);
+    D2DataTablesStrc* pLocal3 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->gameVersion);
     int nLocal4 = PATH_GetPrecisionX((D2DynamicPathStrc const*)ITEMS_GetItemSeed(pArg2));
     unsigned short nLocal5 = sub_0000000140A4A770(pArg2);
     int nLocal6 = 2;
@@ -119,7 +123,7 @@ int sub_0000000140E7CBE0(Object_140E7CBE0* pArg1, UNIT* pArg2, void** pArg3)
                 continue;
             if (!(pLocal20->an2C[0] & gdwBitMasks[0]))
                 continue;
-            if (pLocal20->n90 != -1 && !sub_0000000140AE78B0(pArg1->n106, *pArg3, pLocal20->n90))
+            if (pLocal20->n90 != -1 && !sub_0000000140AE78B0(pArg1->gameVersion, *pArg3, pLocal20->n90))
                 continue;
             nLocal16 = pLocal20->n00;
             break;
@@ -128,7 +132,7 @@ int sub_0000000140E7CBE0(Object_140E7CBE0* pArg1, UNIT* pArg2, void** pArg3)
     if (nLocal16 != -1)
     {
         ITEMS_SetItemRow(pArg2, nLocal16);
-        sub_0000000140A40250(pArg2, 16, 0);
+        ItemSetFlags(pArg2, 16, 0);
         sub_0000000140B1AF00(4, nullptr, pArg2, nullptr, 0, 0);
         return 1;
     }

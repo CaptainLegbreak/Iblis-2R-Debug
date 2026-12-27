@@ -1,7 +1,6 @@
 // Shiver armor's event: chills and hurts the one that struck the unit in melee.
 #include "D2Assert.h"
 
-struct Object_1409F65C0;
 struct UNIT;
 struct D2GameStrc
 {
@@ -79,12 +78,16 @@ enum UNITEVENT
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_0000000140BF1F90(void*, void*, int, int);   // 0x0000000140BF1F90
+// iblis: differs the types here are placeholders, and the code is the same
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
-void sub_00000001409F65C0(Object_1409F65C0*, int);   // 0x00000001409F65C0
+void sub_00000001409F65C0(UNIT*, int);   // 0x00000001409F65C0
+// iblis: differs the types here are placeholders, and the code is the same
 void SUNITDMG_ExecuteEvents(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, int nArg4, D2DamageStrc* ptDamage);   // 0x0000000140C1EED0
 void SUNITDMG_ExecuteMissileDamage(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, D2DamageStrc* ptDamage);   // 0x0000000140C1F9A0
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumOverlays(unsigned char);   // 0x0000000140506D40
-void sub_00000001409FFC40(void*, unsigned int, int);   // 0x00000001409FFC40
+void UNITS_SetOverlay(void*, unsigned int, int);   // 0x00000001409FFC40
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E21930
 int sub_0000000140E21930(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hTarget, void* pDamage, int nParam1, int nParam2, int nParam3)
@@ -111,11 +114,11 @@ int sub_0000000140E21930(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hTar
     tDamage.tTail.b30 = true;
     tDamage.tHead.wResultFlags = 0x4021;
     int nOldCastId = GetUnitCastId(hUnit);
-    sub_00000001409F65C0((Object_1409F65C0*)hUnit, nCastId);
+    sub_00000001409F65C0((UNIT*)hUnit, nCastId);
     SUNITDMG_ExecuteEvents(ptGame, hUnit, hTarget, 1, &tDamage);
     SUNITDMG_ExecuteMissileDamage(ptGame, hUnit, hTarget, &tDamage);
-    sub_00000001409F65C0((Object_1409F65C0*)hUnit, nOldCastId);
+    sub_00000001409F65C0((UNIT*)hUnit, nOldCastId);
     if (ptSkillsTxt->anOverlay[0] >= 0 && ptSkillsTxt->anOverlay[0] < DataTablesGetNumOverlays(ptGame->gameVersion))
-        sub_00000001409FFC40(hTarget, ptSkillsTxt->anOverlay[0], 0);
+        UNITS_SetOverlay(hTarget, ptSkillsTxt->anOverlay[0], 0);
     return 1;
 }

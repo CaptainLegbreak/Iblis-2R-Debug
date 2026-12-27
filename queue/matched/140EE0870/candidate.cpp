@@ -7,18 +7,18 @@ struct Object_140C9ED20;
 struct ROOM;
 struct Room;
 struct UNIT;
-struct Object_140EE0870;
-struct Object_140EE0870_1;
+struct D2AiTickStrc;
+struct D2AiControlStrc;
 struct Object_140EE0870_2;
-struct Object_140EE0870
+struct D2AiTickStrc
 {
-    void* p00;                          // 0x00
+    void* ptAiControl;                  // 0x00
     char _unk0x08[0x20];
-    void* p28;                          // 0x28
+    void* ptStats;                      // 0x28
     char _unk0x30[0x8];
-    unsigned char n38;                  // 0x38
+    unsigned char nDifficulty;          // 0x38
 };
-struct Object_140EE0870_1
+struct D2AiControlStrc
 {
     char _unk0x00[0x4C];
     int n4C;                            // 0x4C
@@ -48,17 +48,19 @@ int sub_0000000140CC84A0(void*, void*, void*, unsigned char, int);   // 0x000000
 int sub_0000000140CC86D0(D2GameStrc*, UNIT*, void*, unsigned char);   // 0x0000000140CC86D0
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 void* AIUTIL_SelectAiTargetWithCollisionCheck(void*, void*, void*, void*);   // 0x0000000140E8F3A0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140E8F560(void*, void*, void*, void*, void*, unsigned char);   // 0x0000000140E8F560
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140E8FF90(UNIT*, UNIT*);   // 0x0000000140E8FF90
 int sub_0000000140ED5350(void*, UNIT*, void*, UNIT*, int, void*, int, int);   // 0x0000000140ED5350
 int sub_0000000140ED56E0(void*, void*, void*, int, int, int, unsigned char);   // 0x0000000140ED56E0
 
 // 0x0000000140EE0870
-void sub_0000000140EE0870(void* pArg1, void* pArg2, Object_140EE0870* pArg3)
+void sub_0000000140EE0870(void* pArg1, void* pArg2, D2AiTickStrc* pArg3)
 {
-    Object_140EE0870_2* pLocal1 = (Object_140EE0870_2*)pArg3->p28;
-    unsigned char nLocal2 = pArg3->n38;
-    Object_140EE0870_1* pLocal3 = (Object_140EE0870_1*)pArg3->p00;
+    Object_140EE0870_2* pLocal1 = (Object_140EE0870_2*)pArg3->ptStats;
+    unsigned char nLocal2 = pArg3->nDifficulty;
+    D2AiControlStrc* pLocal3 = (D2AiControlStrc*)pArg3->ptAiControl;
     void* pLocal4 = AIGENERAL_GetMinionOwner(pArg2);
     if (!pLocal4)
     {

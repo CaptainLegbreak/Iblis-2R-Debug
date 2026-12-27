@@ -12,7 +12,7 @@ struct Object_14033A3B0;
 struct Object_140390C10;
 struct Object_14090D430;
 struct Object_14090DC40_1;
-struct Object_1409AC930_1;
+struct D2DrlgStrc;
 struct ROOM;
 struct UNIT;
 struct Object_1403708C0;
@@ -107,7 +107,8 @@ void DungeonRemovePastLevels(unsigned char, void*);   // 0x000000014090C530
 void* sub_000000014090D430(Object_14090D430*);   // 0x000000014090D430
 void DungeonAnimateTiles(Object_14090DC40_1*, float);   // 0x000000014090DC40
 void* sub_00000001409A2380(void*, int);   // 0x00000001409A2380
-void DrlgTilingUpdate(unsigned char, Object_1409AC930_1*);   // 0x00000001409AC930
+void DrlgTilingUpdate(unsigned char, D2DrlgStrc*);   // 0x00000001409AC930
+// iblis: differs the types here are placeholders, and the code is the same
 int EnvironmentProcess(unsigned char, void*, ROOM*, float);   // 0x0000000140A09C40
 void* sub_0000000140A2E750();   // 0x0000000140A2E750
 void* sub_0000000143E312C0();   // 0x0000000143E312C0
@@ -199,7 +200,7 @@ unsigned char sProcessClientGame(unsigned int nArg1)
         sub_000000014039C260();
     }
     void* pLocal22 = sub_000000014090D430((Object_14090D430*)gpGlobal_007A0634);
-    DrlgTilingUpdate(((Object_1403708C0_5*)GetGlobalInitParams())->n9CF, (Object_1409AC930_1*)pLocal22);
+    DrlgTilingUpdate(((Object_1403708C0_5*)GetGlobalInitParams())->n9CF, (D2DrlgStrc*)pLocal22);
     AutoMapUpdate();
     Object_1403708C0_6* pLocal23 = (Object_1403708C0_6*)(&((Object_1403708C0_1*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n14);
     ++pLocal23->n00;

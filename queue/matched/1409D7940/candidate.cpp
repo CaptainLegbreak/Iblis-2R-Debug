@@ -3,13 +3,12 @@
 struct D2DataTablesStrc;
 struct Object_140420460;
 struct UNIT;
-struct Object_1409D7940;
 struct Object_1409D7940_1;
 struct Object_1409D7940_2;
 struct Object_1409D7940_3;
 struct Object_1409D7940_4;
 struct Object_1409D7940_5;
-struct Object_1409D7940
+struct D2DataTablesStrc
 {
     char _unk0x00[0x468];
     unsigned char n468;                 // 0x468
@@ -42,7 +41,8 @@ void* sub_0000000140420460(Object_140420460*);   // 0x0000000140420460
 void* sub_000000014070C680(unsigned char, int);   // 0x000000014070C680
 void* begin(void*);   // 0x000000014070C780
 D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x0000000140924590
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D7840(unsigned char, int, int);   // 0x00000001409D7840
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int sub_00000001409F3980(UNIT*, unsigned int);   // 0x00000001409F3980
@@ -59,14 +59,14 @@ void D2COMMON_11013_ConvertMode(void* pArg1, Object_1409D7940_3* pArg2, Object_1
         return;
     }
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_1409D7940* pLocal2 = (Object_1409D7940*)DataTablesGetInstance(nLocal1);
+    D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal1);
     void* pLocal3 = &pLocal2->n468;
     Object_1409D7940_1* pLocal4 = (Object_1409D7940_1*)begin(pLocal3);
     void* pLocal5 = sub_0000000140420460((Object_140420460*)pLocal3);
     for (; pLocal4 != pLocal5; pLocal4 = (Object_1409D7940_1*)(&pLocal4->n02))
     {
         short nLocal6 = (short)pLocal4->n00;
-        if (!StatsGetState((UNIT*)pArg1, nLocal6))
+        if (!StatsGetState_1409D1C80((UNIT*)pArg1, nLocal6))
         {
             continue;
         }

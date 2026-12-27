@@ -8,8 +8,7 @@
 
 struct D2StatListExStrc;
 struct UNIT;
-struct Object_1409145D0;
-struct Object_1409145D0
+struct D2StatListExStrc
 {
     char _unk0x00[0xA8];
     unsigned char nA8;                  // 0xA8
@@ -28,7 +27,7 @@ int sub_00000001409145D0(void* hUnit)
     {
         return 0;
     }
-    Object_1409145D0* pLocal1 = (Object_1409145D0*)UNITS_GetStatListEx((UNIT*)hUnit);
+    D2StatListExStrc* pLocal1 = (D2StatListExStrc*)UNITS_GetStatListEx((UNIT*)hUnit);
     if (!pLocal1)
     {
         return 0;

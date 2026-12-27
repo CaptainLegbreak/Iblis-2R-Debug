@@ -11,8 +11,7 @@ struct Object_1404863D0;
 struct Object_140C83F60;
 struct Object_140C83FA0;
 struct Object_140C9ED20;
-struct Object_140DB8080;
-struct Object_140DB8080_1;
+struct D2TradeStateStrc;
 struct Object_140DBAA90_2;
 struct Object_140DC2BB0;
 struct Object_140DC2BB0_1;
@@ -30,7 +29,6 @@ struct Object_140DB14A0_3;
 struct Object_140DB14A0_4;
 struct Object_140DB14A0_5;
 struct Object_140DB14A0_6;
-struct Object_140DB14A0_7;
 struct Object_140DB14A0_8;
 struct Object_140DB14A0_9;
 struct Object_140DB14A0_10;
@@ -81,13 +79,13 @@ struct Object_140DB14A0_6
 {
     void* _unk0x00[2];
 };
-struct Object_140DB14A0_7
+struct D2TradeStateStrc
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
+    int nOtherId;                       // 0x00
+    int nTradeId;                       // 0x04
     int n08;                            // 0x08
     int n0C;                            // 0x0C
-    int n10;                            // 0x10
+    int nAgreedId;                      // 0x10
     char _unk0x14[0x4];
     unsigned char n18;                  // 0x18
     char _unk0x19[0x17];
@@ -122,7 +120,8 @@ struct Object_140DB14A0_10
 #pragma pack(pop)
 
 void sub_00000001404863D0(Object_1404863D0*);   // 0x00000001404863D0
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void sub_0000000140C83F60(Object_140C83F60*, void**);   // 0x0000000140C83F60
 void* sub_0000000140C83FA0(Object_140C83FA0*);   // 0x0000000140C83FA0
@@ -131,9 +130,12 @@ D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 void sub_0000000140DB7CE0(void*, void*, int);   // 0x0000000140DB7CE0
 int sub_0000000140DB7D40(void*, void*, void*, void*, unsigned char);   // 0x0000000140DB7D40
-unsigned char sub_0000000140DB8080(void*, void*, UNIT*, Object_140DB8080*, UNIT*, Object_140DB8080_1*);   // 0x0000000140DB8080
+// iblis: differs the types here are placeholders, and the code is the same
+unsigned char sub_0000000140DB8080(void*, void*, UNIT*, D2TradeStateStrc*, UNIT*, D2TradeStateStrc*);   // 0x0000000140DB8080
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char sub_0000000140DBAA90(void*, void*, void*, Object_140DBAA90_2*);   // 0x0000000140DBAA90
 bool sub_0000000140DBB010(void*, void*, void*, void*);   // 0x0000000140DBB010
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140DBB3B0(void*, void*, void*);   // 0x0000000140DBB3B0
 // iblis: differs the result is used here
 void sub_0000000140DC1D20(void*, void*);   // 0x0000000140DC1D20
@@ -172,11 +174,11 @@ int sub_0000000140DB14A0(void* pArg1, void* pArg2, void* pArg3, int nArg4)
         return nLocal1;
     }
     unsigned char nLocal16 = pLocal15->n0D;
-    Object_140DB14A0_7* pLocal17 = 0;
+    D2TradeStateStrc* pLocal17 = 0;
     sub_0000000140C83F60((Object_140C83F60*)hClient, (void**)(&pLocal17));
     Object_140DB14A0_2 tLocal19 = {};
     void* pLocal18 = SUNIT_GetServerUnit((Object_140C9ED20*)pArg1, 0, pLocal15->n09);
-    if (pLocal18 && !StatsGetState((UNIT*)pLocal18, 186) && !StatsGetState((UNIT*)pLocal18, 7) && pLocal18 != pArg2)
+    if (pLocal18 && !StatsGetState_1409D1C80((UNIT*)pLocal18, 186) && !StatsGetState_1409D1C80((UNIT*)pLocal18, 7) && pLocal18 != pArg2)
     {
         tLocal19.p00 = UnitGetClient((UNIT*)pLocal18);
         if (tLocal19.p00)
@@ -209,14 +211,14 @@ int sub_0000000140DB14A0(void* pArg1, void* pArg2, void* pArg3, int nArg4)
     {
         int nLocal25 = UnitGetIdEx((UNIT*)tLocal19.p08, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp", 0xC5B);
         pLocal17->n08 = nLocal25;
-        pLocal17->n00 = pLocal15->n01;
-        pLocal17->n04 = 1;
-        pLocal17->n10 = 0;
+        pLocal17->nOtherId = pLocal15->n01;
+        pLocal17->nTradeId = 1;
+        pLocal17->nAgreedId = 0;
     }
     Object_140DB14A0_9 tLocal28;
     if (sub_0000000140DC3CC0((Object_140DC3CC0_2*)(&tLocal23)) && sub_0000000140DC4030((Object_140DC4030*)(&tLocal22)))
     {
-        ++pLocal17->n04;
+        ++pLocal17->nTradeId;
         ++tLocal19.p10->n04;
         pLocal17->n0C = pLocal15->n05;
         sub_0000000140DC2720(&pLocal17->n18, &pLocal17->n30);
@@ -238,7 +240,7 @@ int sub_0000000140DB14A0(void* pArg1, void* pArg2, void* pArg3, int nArg4)
             sub_0000000140DC3340(&tLocal13);
             return nLocal3;
         }
-        if (!sub_0000000140DB8080(pArg1, hClient, (UNIT*)pArg2, (Object_140DB8080*)pLocal17, (UNIT*)tLocal19.p08, (Object_140DB8080_1*)tLocal19.p10) || !sub_0000000140DB8080(pArg1, tLocal19.p00, (UNIT*)tLocal19.p08, (Object_140DB8080*)tLocal19.p10, (UNIT*)pArg2, (Object_140DB8080_1*)pLocal17))
+        if (!sub_0000000140DB8080(pArg1, hClient, (UNIT*)pArg2, (D2TradeStateStrc*)pLocal17, (UNIT*)tLocal19.p08, (D2TradeStateStrc*)tLocal19.p10) || !sub_0000000140DB8080(pArg1, tLocal19.p00, (UNIT*)tLocal19.p08, (D2TradeStateStrc*)tLocal19.p10, (UNIT*)pArg2, (D2TradeStateStrc*)pLocal17))
         {
             int nLocal4 = sub_0000000140DB7D40(pArg1, pArg2, hClient, pLocal17, 0);
             sub_0000000140DC3340(&tLocal13);
@@ -248,19 +250,19 @@ int sub_0000000140DB14A0(void* pArg1, void* pArg2, void* pArg3, int nArg4)
         sub_0000000140DC3340(&tLocal13);
         return nLocal5;
     }
-    pLocal17->n00 = pLocal15->n01;
+    pLocal17->nOtherId = pLocal15->n01;
     if (!sub_0000000140DC4320((Object_140DC4320_1*)(&tLocal24)))
     {
-        sub_0000000140DB7CE0(pArg1, hClient, pLocal17->n00);
+        sub_0000000140DB7CE0(pArg1, hClient, pLocal17->nOtherId);
         int nLocal6 = 0;
         sub_0000000140DC3340(&tLocal13);
         return nLocal6;
     }
     int nLocal29 = UnitGetIdEx((UNIT*)tLocal19.p08, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp", 0xC96);
     pLocal17->n08 = nLocal29;
-    pLocal17->n00 = pLocal15->n01;
-    pLocal17->n04 = 1;
-    pLocal17->n10 = 0;
+    pLocal17->nOtherId = pLocal15->n01;
+    pLocal17->nTradeId = 1;
+    pLocal17->nAgreedId = 0;
     pLocal17->n0C = pLocal15->n05;
     sub_0000000140C8E9F0(&pLocal17->n30);
     sub_0000000140C8E9F0(&pLocal17->n18);
@@ -281,7 +283,7 @@ int sub_0000000140DB14A0(void* pArg1, void* pArg2, void* pArg3, int nArg4)
         sub_0000000140DC3340(&tLocal13);
         return nLocal7;
     }
-    if (!sub_0000000140DB8080(pArg1, tLocal19.p00, (UNIT*)tLocal19.p08, (Object_140DB8080*)tLocal19.p10, (UNIT*)pArg2, (Object_140DB8080_1*)pLocal17))
+    if (!sub_0000000140DB8080(pArg1, tLocal19.p00, (UNIT*)tLocal19.p08, (D2TradeStateStrc*)tLocal19.p10, (UNIT*)pArg2, (D2TradeStateStrc*)pLocal17))
     {
         int nLocal8 = sub_0000000140DB7D40(pArg1, pArg2, hClient, pLocal17, 0);
         sub_0000000140DC3340(&tLocal13);

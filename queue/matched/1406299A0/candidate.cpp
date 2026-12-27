@@ -1,7 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct D2DynamicPathStrc;
-struct Object_1409E8B60;
 struct Record_1400C5F30;
 struct UNIT;
 struct Record_1400C5F30
@@ -12,8 +11,10 @@ struct Record_1400C5F30
 
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_000000014061BDA0(UNIT*, int, int, int, int, int, int, int, int);   // 0x000000014061BDA0
-bool sub_00000001409E8A50(void*);   // 0x00000001409E8A50
-void sub_00000001409E8B60(Object_1409E8B60*, unsigned char);   // 0x00000001409E8B60
+bool PATH_GetDirection(void*);   // 0x00000001409E8A50
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_00000001409E8B60(D2DynamicPathStrc*, unsigned char);   // 0x00000001409E8B60
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E9CF0(void*, int);   // 0x00000001409E9CF0
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
@@ -41,7 +42,7 @@ int sub_00000001406299A0(UNIT* pArg1, void* pArg2)
     {
         D2DynamicPathStrc* pLocal8 = sub_00000001409F41F0(pArg1);
         D2DynamicPathStrc* pLocal9 = sub_00000001409F41F0(pLocal7);
-        sub_00000001409E8B60((Object_1409E8B60*)pLocal9, sub_00000001409E8A50(pLocal8));
+        sub_00000001409E8B60((D2DynamicPathStrc*)pLocal9, PATH_GetDirection(pLocal8));
         sub_00000001409E9CF0(pLocal9, 0);
         sub_0000000140AF27A0(pArg1, pLocal7);
     }

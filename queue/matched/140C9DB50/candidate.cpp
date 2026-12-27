@@ -3,14 +3,13 @@
 struct D2SkillsTxt;
 struct Object_140C9ED20;
 struct UNIT;
-struct Object_140C9DB50;
-struct Object_140C9DB50_1;
-struct Object_140C9DB50
+struct D2GameStrc;
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
-struct Object_140C9DB50_1
+struct D2SkillsTxt
 {
     char _unk0x00[0x24];
     unsigned char a24[1];
@@ -23,9 +22,10 @@ int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 unsigned short sub_0000000140C9E490(void*);   // 0x0000000140C9E490
 void sub_0000000140CC4520(void*, void*, void*);   // 0x0000000140CC4520
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140C9DB50
-int SUNIT_CanAllyBeTargetedBySkill(Object_140C9DB50* pArg1, void* pArg2, void* pArg3, int nArg4)
+int SUNIT_CanAllyBeTargetedBySkill(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
     if (!pArg2 || !pArg3)
     {
@@ -40,7 +40,7 @@ int SUNIT_CanAllyBeTargetedBySkill(Object_140C9DB50* pArg1, void* pArg2, void* p
     {
         return 0;
     }
-    Object_140C9DB50_1* pLocal2 = (Object_140C9DB50_1*)SKILLS_GetSkillsTxtRecord(pArg1->n106, nArg4);
+    D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg4);
     if (!pLocal2 || !(pLocal2->a24[3] & ((int*)gdwBitMasks)[2]))
     {
         return 0;

@@ -18,15 +18,11 @@ struct Object_140A40AB0;
 struct Object_140BD61D0;
 struct UNIT;
 struct Object_140BD6700;
-struct Object_140BD6700_1;
 struct Object_140BD6700_2;
 struct Object_140BD6700_3;
 struct Object_140BD6700_4;
 struct Object_140BD6700_5;
 struct Object_140BD6700_6;
-struct Object_140BD6700_7;
-struct Object_140BD6700_8;
-struct Object_140BD6700_9;
 struct Object_140BD6700_10;
 struct Object_140BD6700_11;
 struct Object_140BD6700
@@ -40,10 +36,10 @@ struct Object_140BD6700
     char _unk0x12A[0x46];
     int n170;                           // 0x170
 };
-struct Object_140BD6700_1
+struct D2ItemsTxt
 {
     char _unk0x00[0xFE];
-    unsigned short nFE;                 // 0xFE
+    unsigned short nVersion;            // 0xFE
 };
 struct Object_140BD6700_2
 {
@@ -70,18 +66,12 @@ struct Object_140BD6700_5
     Object_140BD6700_5() = default; Object_140BD6700_5(int);
     Object_140BD6700_6 a00[128];
 };
-struct Object_140BD6700_7
-{
-    char _unk0x00[0x14D0];
-    int n14D0;                          // 0x14D0
-    int n14D4;                          // 0x14D4
-};
-struct Object_140BD6700_8
+struct D2SkillsTxt
 {
     char _unk0x00[0x20A];
     short n20A;                         // 0x20A
 };
-struct Object_140BD6700_9
+struct D2DataTablesStrc
 {
     char _unk0x00[0x14D0];
     int n14D0;                          // 0x14D0
@@ -212,7 +202,7 @@ int sub_0000000140BD6700(Object_140BD6700* pArg1, void* pArg2, void* pArg3, unsi
         {
             int nLocal10 = UnitGetClassEx((UNIT*)pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0xFDA);
             unsigned char nLocal11 = pArg1->n106;
-            Object_140BD6700_1* pLocal12 = (Object_140BD6700_1*)DataTables_GetItemsTxt(nLocal11, nLocal10);
+            D2ItemsTxt* pLocal12 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal11, nLocal10);
             if (!pLocal12)
             {
                 nLocal1 = 1;
@@ -220,7 +210,7 @@ int sub_0000000140BD6700(Object_140BD6700* pArg1, void* pArg2, void* pArg3, unsi
             }
             else
             {
-                if (pLocal12->nFE >= 100)
+                if (pLocal12->nVersion >= 100)
                 {
                     nLocal1 = 1;
                     nLocal3 = 0xFE1;
@@ -657,11 +647,11 @@ int sub_0000000140BD6700(Object_140BD6700* pArg1, void* pArg2, void* pArg3, unsi
                         nLocal1 = 1;
                         nLocal3 = 0x1148;
                     }
-                    Object_140BD6700_7* pLocal44 = (Object_140BD6700_7*)DataTablesGetInstance(pArg1->n106);
+                    D2DataTablesStrc* pLocal44 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->n106);
                     int nLocal45 = (unsigned short)(tLocal39.a00[nLocal41].n00 & 0xFFFF);
                     int nLocal46 = nLocal45 >> pLocal44->n14D0;
                     int nLocal47 = nLocal45 & pLocal44->n14D4;
-                    Object_140BD6700_8* pLocal48 = (Object_140BD6700_8*)SKILLS_GetSkillsTxtRecord(pArg1->n106, nLocal46);
+                    D2SkillsTxt* pLocal48 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->n106, nLocal46);
                     if (!pLocal48 || pLocal48->n20A <= 0)
                     {
                         nLocal1 = 1;
@@ -686,7 +676,7 @@ int sub_0000000140BD6700(Object_140BD6700* pArg1, void* pArg2, void* pArg3, unsi
                         nLocal1 = 1;
                         nLocal3 = 0x1163;
                     }
-                    Object_140BD6700_9* pLocal49 = (Object_140BD6700_9*)DataTablesGetInstance(pArg1->n106);
+                    D2DataTablesStrc* pLocal49 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->n106);
                     int nLocal50 = (unsigned short)(tLocal39.a00[nLocal41].n00 & 0xFFFF);
                     int nLocal51 = nLocal50 >> pLocal49->n14D0;
                     int nLocal52 = nLocal50 & pLocal49->n14D4;

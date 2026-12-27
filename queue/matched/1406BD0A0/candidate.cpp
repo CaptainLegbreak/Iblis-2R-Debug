@@ -17,10 +17,8 @@ struct D2AssertSite;
 struct Object_14041E4B0;
 struct Object_1406BDE90;
 struct Object_1406BDEC0;
-struct Object_1409F6BB0;
-struct Object_1409F6D10;
-struct Object_1416D62F0_1;
 struct UNIT;
+struct Object_1416D62F0_1;
 struct Object_1406BD0A0;
 struct Object_1406BD0A0_1;
 struct Object_1406BD0A0_2;
@@ -101,14 +99,17 @@ int sub_000000014041E4B0(Object_14041E4B0*);   // 0x000000014041E4B0
 int sub_000000014041E520(void*);   // 0x000000014041E520
 void sub_00000001406BDE90(Object_1406BDE90*, int, int);   // 0x00000001406BDE90
 void sub_00000001406BDEC0(Object_1406BDEC0*, int, int);   // 0x00000001406BDEC0
-int sub_00000001409F6BB0(Object_1409F6BB0*);   // 0x00000001409F6BB0
-int sub_00000001409F6D10(Object_1409F6D10*);   // 0x00000001409F6D10
+int sub_00000001409F6BB0(UNIT*);   // 0x00000001409F6BB0
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_00000001409F6D10(UNIT*);   // 0x00000001409F6D10
+// iblis: differs the types here are placeholders, and the code is the same
 int UNITS_GetClientCoordX(UNIT const*);   // 0x00000001409F6E70
 int UNITS_GetClientCoordY(UNIT const*);   // 0x00000001409F6F10
 void* sub_000000014107FCD0();   // 0x000000014107FCD0
 void sub_00000001411353A0(int, int, int, int*, int*);   // 0x00000001411353A0
 int sub_0000000141135660(int, int);   // 0x0000000141135660
 bool sub_000000014113BD50(void*, void*, void*, unsigned char);   // 0x000000014113BD50
+// iblis: differs the types here are placeholders, and the code is the same
 float GetScale_14019F160();   // 0x000000014158F060
 bool GetRenderingToHD();   // 0x000000014158F0B0
 Size_1406BD0A0 sub_000000014158F130();   // 0x000000014158F130
@@ -149,8 +150,8 @@ bool sub_00000001406BD0A0(void* pArg1, Object_1406BD0A0_1* pArg2, Object_1406BD0
     }
     if (sub_00000001416CC9D0())
     {
-        int nLocal7 = sub_00000001409F6BB0((Object_1409F6BB0*)pArg1);
-        int nLocal8 = sub_00000001409F6D10((Object_1409F6D10*)pArg1);
+        int nLocal7 = sub_00000001409F6BB0((UNIT*)pArg1);
+        int nLocal8 = sub_00000001409F6D10((UNIT*)pArg1);
         if (!sub_0000000141135660(nLocal7, nLocal8))
         {
             return false;

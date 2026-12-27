@@ -2,7 +2,6 @@
 
 struct D2DynamicPathStrc;
 struct Object_1404AE240;
-struct Object_1409E9280;
 struct Object_1409E96E0;
 struct Object_1409E97B0;
 struct ROOM;
@@ -25,7 +24,9 @@ struct Object_1404AE240
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void sub_0000000140611CB0(int, UNIT*, void*, int);   // 0x0000000140611CB0
-int sub_00000001409E9280(Object_1409E9280*);   // 0x00000001409E9280
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_00000001409E9280(D2DynamicPathStrc*);   // 0x00000001409E9280
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E96E0(Object_1409E96E0*);   // 0x00000001409E96E0
 bool sub_00000001409E97B0(Object_1409E97B0*);   // 0x00000001409E97B0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
@@ -50,7 +51,7 @@ int sub_00000001404AE240(UNIT* pArg1, UNIT* pArg2, unsigned char nArg3, int nArg
     if (nLocal4 < nLocal2)
         nLocal5 = 1;
     D2DynamicPathStrc* pLocal7 = sub_00000001409F41F0(pArg1);
-    int nLocal8 = sub_00000001409E9280((Object_1409E9280*)pLocal7);
+    int nLocal8 = sub_00000001409E9280((D2DynamicPathStrc*)pLocal7);
     ROOM* pLocal9 = UnitGetRoom(pArg1);
     if ((unsigned short)sub_0000000140A355A0(pLocal9, nLocal1 + nLocal6, nLocal2 + nLocal5, 1, nLocal8))
         return 0;

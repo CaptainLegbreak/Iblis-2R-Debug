@@ -2,9 +2,8 @@
 
 struct D2SeedStrc;
 struct D2SkillsTxt;
-struct Object_1401B5340;
-struct Record_1400C5F30;
 struct UNIT;
+struct Record_1400C5F30;
 struct Record_1400C5F30
 {
     char _unk0x00[0x40];
@@ -18,17 +17,20 @@ struct D2SkillsTxt
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
+// iblis: differs the types here are placeholders, and the code is the same
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void sub_0000000140619750(UNIT*);   // 0x0000000140619750
-void sub_000000014061C6E0(void*, float);   // 0x000000014061C6E0
+void MISSILE_CltDoCommon(void*, float);   // 0x000000014061C6E0
 void* sub_000000014061EB60(void*, int, int, int);   // 0x000000014061EB60
 // iblis: differs this caller does not show the class behind the pointer
 void sub_000000014061ED90(void*);   // 0x000000014061ED90
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014063A140(void*, int, int);   // 0x000000014063A140
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 void sub_0000000140AF0910(void*);   // 0x0000000140AF0910
@@ -58,7 +60,7 @@ void sub_000000014061F820(UNIT* pArg1, float fArg2)
         sub_0000000140619750(pArg1);
         return;
     }
-    Object_1401B5340* pLocal9 = (Object_1401B5340*)sub_000000014039A770(pArg1);
+    UNIT* pLocal9 = (UNIT*)sub_000000014039A770(pArg1);
     int nLocal10 = sub_0000000140AF0030(pArg1);
     int nLocal11 = sub_0000000140AE7590(nLocal1, pLocal9, pLocal8->an190[0], nLocal7, nLocal10);
     int nLocal12 = sub_0000000140AE7590(nLocal1, pLocal9, pLocal8->an190[1], nLocal7, nLocal10);
@@ -71,5 +73,5 @@ void sub_000000014061F820(UNIT* pArg1, float fArg2)
     if (pLocal13)
         sub_000000014061ED90(pLocal13);
     sub_0000000140AF0910(pArg1);
-    sub_000000014061C6E0(pArg1, fArg2);
+    MISSILE_CltDoCommon(pArg1, fArg2);
 }

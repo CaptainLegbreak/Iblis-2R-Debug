@@ -2,8 +2,8 @@
 
 struct D2StatStrc;
 struct D2StatsArrayStrc;
-struct Object_140915010;
-struct Object_140915010
+struct D2StatListExStrc;
+struct D2StatListExStrc
 {
     char _unk0x00[0x8];
     int n08;                                // 0x08
@@ -22,14 +22,16 @@ D2StatStrc* STATLIST_FindStat(D2StatsArrayStrc*, int);   // 0x0000000140917230
 void* sub_0000000140917280(void*, int);   // 0x0000000140917280
 void* sub_0000000140917300(void*, void*);   // 0x0000000140917300
 void sub_0000000140917400(unsigned char, void*, int);   // 0x0000000140917400
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140919340(unsigned char, void*, int, int, void*);   // 0x0000000140919340
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140915010
-int sub_0000000140915010(unsigned char nArg1, Object_140915010* pArg2, int nArg3, int nArg4, unsigned short nArg5, void* pArg6)
+int sub_0000000140915010(unsigned char nArg1, D2StatListExStrc* pArg2, int nArg3, int nArg4, unsigned short nArg5, void* pArg6)
 {
     if (!pArg2)
         return 0;
-    Object_140915010* pLocal1 = pArg2;
+    D2StatListExStrc* pLocal1 = pArg2;
     int nLocal2 = (nArg3 << 16) + (nArg5 & 0xFFFF);
     D2StatStrc* pLocal3 = STATLIST_FindStat((D2StatsArrayStrc*)(&pLocal1->n30), nLocal2);
     if (!pLocal3)

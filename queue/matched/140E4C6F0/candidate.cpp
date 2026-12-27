@@ -1,5 +1,4 @@
 // Damages every unit in the skill's range.
-struct Object_1401B5340;
 struct UNIT;
 struct D2GameStrc
 {
@@ -67,13 +66,17 @@ struct D2DamageStrc
 };
 
 int sub_0000000140E4EAE0(void*, UNIT*);   // 0x0000000140E4EAE0
+// iblis: differs the types here are placeholders, and the code is the same
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 int sub_0000000140E4EB80(D2GameStrc*, UNIT*, int, int);   // 0x0000000140E4EB80
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BF1EA0(void*, void*, int, int);   // 0x0000000140BF1EA0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BF1F90(void*, void*, int, int);   // 0x0000000140BF1F90
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140BF4C70(D2GameStrc*, UNIT*, D2SkillsTxt*, int, int);   // 0x0000000140BF4C70
 void sub_0000000140BF3D90(void*, UNIT*, int, int, int, int, void*, void*, int, void*, int);   // 0x0000000140BF3D90
 
@@ -87,7 +90,7 @@ int SKILLS_SrvDo053_ApplyAreaDamage(D2GameStrc* ptGame, UNIT* hUnit, int nSkillI
         return 0;
     int nRange = sub_0000000140E4EB80(ptGame, hUnit, nSkillId, nSkillLevel);
     if (!nRange)
-        nRange = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwAuraRangeCalc, nSkillId, nSkillLevel);
+        nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwAuraRangeCalc, nSkillId, nSkillLevel);
     D2DamageStrc tDamage = {};
     tDamage.tHead.n00 = 2;
     sub_0000000140BF1EA0(hUnit, &tDamage, nSkillId, nSkillLevel);

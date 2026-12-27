@@ -15,7 +15,7 @@ struct Object_140DCA3B0_1;
 struct Object_140DCA3B0_2;
 struct Object_140DCA3B0_3;
 struct Object_140DCA3B0_4;
-struct Object_140DCA3B0_5;
+struct D2GameStrc;
 struct Object_140DCA3B0_6;
 struct Object_140DCA3B0
 {
@@ -39,10 +39,10 @@ struct Object_140DCA3B0_3
 {
     Object_140DCA3B0_4 a00[512];
 };
-struct Object_140DCA3B0_5
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140DCA3B0_6
 {
@@ -53,14 +53,16 @@ struct Object_140DCA3B0_6
 
 void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 int StatsGetStatsInList(void*, void*, int);   // 0x00000001409156D0
+// iblis: differs the types here are placeholders, and the code is the same
 D2StatListExStrc* UNITS_GetStatListEx(UNIT*);   // 0x00000001409F4E40
 void DebugTrace(char const*, ...);   // 0x0000000141962F20
 void sub_00000001419F3AF0(Object_1419F3AF0*, void*, long long);   // 0x00000001419F3AF0
 void* sub_00000001419F3B90(Object_1419F3B90*);   // 0x00000001419F3B90
 void BitBufferPushInt(void*, int, void*, void*, int);   // 0x00000001419F3BD0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140DCA3B0
-int PLRSAVE2_WritePlayerStats(Object_140DCA3B0_5* pArg1, void* pArg2, Object_140DCA3B0* pArg3, unsigned long long nArg4)
+int PLRSAVE2_WritePlayerStats(D2GameStrc* pArg1, void* pArg2, Object_140DCA3B0* pArg3, unsigned long long nArg4)
 {
     Object_140DCA3B0_1* pLocal1 = (Object_140DCA3B0_1*)pArg3->p00;
     if ((void*)(&pLocal1->n02) > (void*)nArg4)
@@ -85,7 +87,7 @@ int PLRSAVE2_WritePlayerStats(Object_140DCA3B0_5* pArg1, void* pArg2, Object_140
                 int nLocal8 = tLocal6.a00[nLocal7].n00 >> 16 & 0xFFFF;
                 unsigned short nLocal9 = (unsigned short)(tLocal6.a00[nLocal7].n00 & 0xFFFF);
                 int nLocal10 = tLocal6.a00[nLocal7].n04;
-                Object_140DCA3B0_6* pLocal11 = (Object_140DCA3B0_6*)DataTablesGetItemStatCost(pArg1->n106, nLocal8);
+                Object_140DCA3B0_6* pLocal11 = (Object_140DCA3B0_6*)DataTablesGetItemStatCost(pArg1->gameVersion, nLocal8);
                 if (!pLocal11)
                 {
                     continue;

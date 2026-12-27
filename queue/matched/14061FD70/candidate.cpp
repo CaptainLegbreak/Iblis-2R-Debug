@@ -3,7 +3,6 @@
 
 struct D2DynamicPathStrc;
 struct Object_14057F5D0;
-struct Object_1409E9240;
 struct Record_1400C5F30;
 struct UNIT;
 struct Object_14057F5D0
@@ -36,17 +35,22 @@ struct Record_1400C5F30
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* UnitGetEnemy(UNIT*);   // 0x000000014039EF70
+// iblis: differs the types here are placeholders, and the code is the same
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void sub_0000000140619750(UNIT*);   // 0x0000000140619750
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
-void sub_000000014061C6E0(void*, float);   // 0x000000014061C6E0
+// iblis: differs the types here are placeholders, and the code is the same
+void MISSILE_CltDoCommon(void*, float);   // 0x000000014061C6E0
 int sub_00000001409A26A0(UNIT*, UNIT*);   // 0x00000001409A26A0
-int sub_00000001409E7B60(void*, void*, int, int);   // 0x00000001409E7B60
+int PATH_CalculatePath(void*, void*, int, int);   // 0x00000001409E7B60
 int sub_00000001409E86B0(D2DynamicPathStrc*);   // 0x00000001409E86B0
 void sub_00000001409E8EF0(void*, unsigned int, unsigned int);   // 0x00000001409E8EF0
-void* sub_00000001409E9240(Object_1409E9240*);   // 0x00000001409E9240
+// iblis: differs the types here are placeholders, and the code is the same
+void* sub_00000001409E9240(D2DynamicPathStrc*);   // 0x00000001409E9240
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
@@ -85,10 +89,10 @@ void sub_000000014061FD70(UNIT* pArg1, float fArg2)
         sub_0000000140AF1920(pArg1, nLocal4 - 1);
     if (!sub_00000001409E86B0(sub_00000001409F41F0(pArg1)))
     {
-        sub_000000014061C6E0(pArg1, fArg2);
+        MISSILE_CltDoCommon(pArg1, fArg2);
         return;
     }
-    UNIT* pLocal5 = (UNIT*)sub_00000001409E9240((Object_1409E9240*)sub_00000001409F41F0(pArg1));
+    UNIT* pLocal5 = (UNIT*)sub_00000001409E9240((D2DynamicPathStrc*)sub_00000001409F41F0(pArg1));
     if (!pLocal5)
         pLocal5 = UnitGetEnemy(pLocal3);
     int nLocal6 = pLocal2->an7C[2];
@@ -116,7 +120,7 @@ void sub_000000014061FD70(UNIT* pArg1, float fArg2)
         int nLocal16 = UnitGetGameX(pArg1) + nLocal13;
         D2DynamicPathStrc* pLocal17 = sub_00000001409F41F0(pArg1);
         sub_00000001409E8EF0(pLocal17, nLocal16, nLocal15);
-        sub_00000001409E7B60(sub_00000001409F41F0(pArg1), pArg1, 0, 1);
+        PATH_CalculatePath(sub_00000001409F41F0(pArg1), pArg1, 0, 1);
     }
     if (pLocal2->an40[0] > 0)
     {
@@ -142,5 +146,5 @@ void sub_000000014061FD70(UNIT* pArg1, float fArg2)
         }
     }
     sub_0000000140AF0910(pArg1);
-    sub_000000014061C6E0(pArg1, fArg2);
+    MISSILE_CltDoCommon(pArg1, fArg2);
 }

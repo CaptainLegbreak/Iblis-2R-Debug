@@ -9,7 +9,6 @@ struct UNIT;
 struct Unit;
 struct Object_140BB8F40;
 struct Object_140BB8F40_1;
-struct Object_140BB8F40_2;
 struct Object_140BB8F40
 {
     void* p00;                          // 0x00
@@ -21,12 +20,12 @@ struct Object_140BB8F40_1
 {
     long long _unk0x00[10];
 };
-struct Object_140BB8F40_2
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
     char _unk0x107[0x69];
-    int n170;                           // 0x170
+    int nFrame;                         // 0x170
 };
 
 extern int g_0000000149E9D6F8;   // 0x0000000149E9D6F8
@@ -46,6 +45,7 @@ void sub_0000000140C9E540(UNIT*, unsigned char, int);   // 0x0000000140C9E540
 void* sub_0000000140CA3EF0(void*, void*, int, int, int, int, int, unsigned short);   // 0x0000000140CA3EF0
 // iblis: differs the result is used here
 void sub_0000000140CC00A0(void*, void*, void*, int);   // 0x0000000140CC00A0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140CC45A0(void*, UNIT*, int, int, int, int);   // 0x0000000140CC45A0
 void sub_0000000140CCB9F0(void*, void*, void*, int);   // 0x0000000140CCB9F0
 int sub_0000000143A6B4B0(char const*);   // 0x0000000143A6B4B0
@@ -60,7 +60,7 @@ struct Group_140BB8F40_13
 };
 
 // 0x0000000140BB8F40
-int sub_0000000140BB8F40(Object_140BB8F40_2* pArg1, void* pArg2, void* pArg3)
+int sub_0000000140BB8F40(D2GameStrc* pArg1, void* pArg2, void* pArg3)
 {
     void* pLocal1 = (void*)"Usage: MSpawn=\"Monster Name\",Amount,AI";
     void* pLocal2 = (void*)"Error: Unknown Monster Name: ";
@@ -83,7 +83,7 @@ int sub_0000000140BB8F40(Object_140BB8F40_2* pArg1, void* pArg2, void* pArg3)
     }
     else
     {
-        nLocal8 = (short)sub_0000000140BB8720(pArg1->n106, pLocal7);
+        nLocal8 = (short)sub_0000000140BB8720(pArg1->gameVersion, pLocal7);
     }
     if (nLocal8 == -1 && nLocal8 >= 0 && nLocal8 < 751)
     {
@@ -109,7 +109,7 @@ int sub_0000000140BB8F40(Object_140BB8F40_2* pArg1, void* pArg2, void* pArg3)
         Group_140BB8F40_13 tGroup13;
         tGroup13.nLocal13 = g_0000000149E9D6F8;
         tGroup13.nLocal14 = g_0000000149E9D6FC;
-        tLocal5.p10 = sub_00000001403A85A0(pArg1->n106, (short)(*(unsigned short*)((char*)&nLocal8 + 0)));
+        tLocal5.p10 = sub_00000001403A85A0(pArg1->gameVersion, (short)(*(unsigned short*)((char*)&nLocal8 + 0)));
         if (!tLocal5.p10)
         {
             sub_0000000140CCB9F0(pArg1, pLocal4, (void*)strlen((const char*)pLocal4), 1);
@@ -133,7 +133,7 @@ int sub_0000000140BB8F40(Object_140BB8F40_2* pArg1, void* pArg2, void* pArg3)
             }
             sub_0000000140CC00A0(pArg1, pLocal15, CMNACCESS_GetMonsterUnk30((UNIT*)pLocal15), nLocal11);
             EVENT_DeleteEvent((D2GameStrc*)pArg1, (UNIT*)pLocal15, 2, 0);
-            EVENT_SetEvent((Game*)pArg1, (Unit*)pLocal15, 2, pArg1->n170 + 15, 0, 0, 0);
+            EVENT_SetEvent((Game*)pArg1, (Unit*)pLocal15, 2, pArg1->nFrame + 15, 0, 0, 0);
         }
         else
         {

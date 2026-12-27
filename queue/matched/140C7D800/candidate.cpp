@@ -6,7 +6,7 @@ struct Object_140C7D800;
 struct Object_140C7D800_1;
 struct Object_140C7D800_2;
 struct Object_140C7D800_3;
-struct Object_140C83E10;
+struct D2ClientStrc;
 struct Object_140C7D800_3
 {
     char _unk0x00[0x9];
@@ -29,7 +29,7 @@ struct Object_140C7D800
     int n00;                                // 0x00
     unsigned char an04[1];                  // 0x04
 };
-struct Object_140C83E10
+struct D2ClientStrc
 {
     char _unk0x00[0x2E8];
     Object_140C7D800_3 at2E8[1];            // 0x2E8
@@ -37,12 +37,13 @@ struct Object_140C83E10
     int n4D8;                               // 0x4D8
 };
 
-void* sub_0000000140C83E10(Object_140C83E10*);   // 0x0000000140C83E10
+void* sub_0000000140C83E10(D2ClientStrc*);   // 0x0000000140C83E10
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140C7D800
-void sub_0000000140C7D800(Object_140C83E10* pArg1)
+void sub_0000000140C7D800(D2ClientStrc* pArg1)
 {
-    Object_140C83E10* ptClient = pArg1;
+    D2ClientStrc* ptClient = pArg1;
 #line 3582 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
     D2_ASSERT(ptClient);
     int nLocal1 = ptClient->n4D8;

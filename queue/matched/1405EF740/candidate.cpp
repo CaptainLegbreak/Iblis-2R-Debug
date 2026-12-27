@@ -4,16 +4,14 @@ struct D2DynamicPathStrc;
 struct D2SettingStrc;
 struct Object_14033A3B0;
 struct Object_140391BE0;
-struct Object_1404A13E0_1;
+struct UNIT;
 struct Object_1409E9F30;
 struct Object_1409F4B40;
-struct Object_140A6D450;
+struct D2InventoryStrc;
 struct Object_142A47E70;
-struct UNIT;
 struct Object_1405EF740;
 struct Object_1405EF740_1;
 struct Object_1405EF740_2;
-struct Object_1405EF740_3;
 struct Object_1405EF740_4;
 struct Object_1405EF740_5;
 struct Object_1405EF740
@@ -35,7 +33,7 @@ struct Object_1405EF740_2
     int n08;                            // 0x08
     unsigned char n0C;                  // 0x0C
 };
-struct Object_1405EF740_3
+struct UNIT
 {
     char _unk0x00[0xE8];
     int nE8;                            // 0xE8
@@ -59,7 +57,8 @@ void* sub_000000014039C750(int, int);   // 0x000000014039C750
 D2SettingStrc* sub_00000001404528A0();   // 0x00000001404528A0
 int sub_000000014049F820(void*, int, int, int, unsigned short);   // 0x000000014049F820
 // iblis: differs the caller passes 2 bytes
-bool sub_00000001404A13E0(Object_1404A13E0_1*);   // 0x00000001404A13E0
+bool sub_00000001404A13E0(UNIT*);   // 0x00000001404A13E0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001405F04F0(void*, void*);   // 0x00000001405F04F0
 void* sub_00000001405F0540(void*);   // 0x00000001405F0540
 void* sub_00000001405F0560(void*);   // 0x00000001405F0560
@@ -74,7 +73,8 @@ int sub_00000001409F3980(UNIT*, unsigned int);   // 0x00000001409F3980
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 int sub_0000000140A000F0(UNIT*);   // 0x0000000140A000F0
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000142A47E70(Object_142A47E70*);   // 0x0000000142A47E70
 
 namespace AutoGoldManager {
@@ -86,8 +86,8 @@ void UpdateAutoGold(Object_1405EF740_1* pArg1, void* pArg2, unsigned int nArg3)
     int nLocal2 = sub_0000000140A000F0((UNIT*)pArg2);
     int nLocal3 = StatsGetCurrentStat((UNIT*)pArg2, 14, 0);
     void* pLocal4 = sub_00000001409F41F0((UNIT*)pArg2);
-    bool nLocal5 = pLocal4 && sub_00000001409E9F30((Object_1409E9F30*)pLocal4) && sub_00000001404A13E0((Object_1404A13E0_1*)pArg2);
-    if (sub_0000000142A47E70((Object_142A47E70*)sub_00000001404528A0()) && nLocal3 < nLocal2 && nLocal5 && !INVENTORYGetHandItem((Object_140A6D450*)UNITS_GetInventory((Object_1409F4B40*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AutoGoldManager.cpp", 109)))
+    bool nLocal5 = pLocal4 && sub_00000001409E9F30((Object_1409E9F30*)pLocal4) && sub_00000001404A13E0((UNIT*)pArg2);
+    if (sub_0000000142A47E70((Object_142A47E70*)sub_00000001404528A0()) && nLocal3 < nLocal2 && nLocal5 && !INVENTORYGetHandItem((D2InventoryStrc*)UNITS_GetInventory((Object_1409F4B40*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AutoGoldManager.cpp", 109)))
     {
         unsigned char nLocal6 = 0;
         sub_00000001405F0BF0(&pArg1->n00);
@@ -102,7 +102,7 @@ void UpdateAutoGold(Object_1405EF740_1* pArg1, void* pArg2, unsigned int nArg3)
             int nLocal12 = pLocal11->n0C ? pArg1->n20 : pArg1->n24;
             if (!nLocal6 && nArg3 > (unsigned int)(pLocal11->n08 + nLocal12))
             {
-                Object_1405EF740_3* pLocal13 = (Object_1405EF740_3*)sub_000000014039C750(pLocal11->n00, 4);
+                UNIT* pLocal13 = (UNIT*)sub_000000014039C750(pLocal11->n00, 4);
                 if (pLocal13 && (!sub_00000001409F3980((UNIT*)pLocal13, 0x400) || pLocal13->nE8))
                 {
                     Object_1405EF740_4 tLocal14;

@@ -1,5 +1,5 @@
 // A fire head's hit gives its owner life.
-struct Object_140C328E0;
+struct D2GameStrc;
 struct Object_140C328E0_1;
 struct Record_1400C5F30;
 struct UNIT;
@@ -76,10 +76,13 @@ struct D2DamageStrc
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
-int sub_0000000140C328E0(Object_140C328E0* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140C328E0_1* pArg4);   // 0x0000000140C328E0
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140C328E0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140C328E0_1* pArg4);   // 0x0000000140C328E0
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140C3E9F0
 int MISSMODE_SrvHit31_FireHead(D2GameStrc* ptGame, UNIT* hMissile, UNIT* hTarget)
@@ -92,7 +95,7 @@ int MISSMODE_SrvHit31_FireHead(D2GameStrc* ptGame, UNIT* hMissile, UNIT* hTarget
     if (!hOwner || !hTarget)
         return 1;
     D2DamageStrc tDamage = {};
-    int nDamage = sub_0000000140C328E0((Object_140C328E0*)ptGame, hMissile, hTarget, (Object_140C328E0_1*)&tDamage);
+    int nDamage = sub_0000000140C328E0((D2GameStrc*)ptGame, hMissile, hTarget, (Object_140C328E0_1*)&tDamage);
     nDamage = nDamage < 0 ? 0 : nDamage;
     int nMaxLife = StatsGetCurrentMaxHP(hOwner);
     int nLife = StatsGetCurrentStat(hOwner, 6, 0) + nDamage;

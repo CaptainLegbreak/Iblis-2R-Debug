@@ -4,9 +4,8 @@
 struct D2ClientStrc;
 struct D2GameStrc;
 struct UNIT;
-struct Object_140DEE4A0;
 struct Object_140DEE4A0_1;
-struct Object_140DEE4A0
+struct UNIT
 {
     char _unk0x00[0x168];
     void* p168;                         // 0x168
@@ -52,7 +51,7 @@ D2GameStrc* SUNIT_GetGameFromUnit(UNIT*);   // 0x0000000140C9CF50
 int sub_0000000140C9D9E0(void*, void*, void*);   // 0x0000000140C9D9E0
 
 // 0x0000000140DEE4A0
-void SUNITMSG_SendQueuedMessages(Object_140DEE4A0* pArg1, void* pArg2)
+void SUNITMSG_SendQueuedMessages(UNIT* pArg1, void* pArg2)
 {
     if (!pArg1->p168)
     {

@@ -2,10 +2,10 @@
 
 struct Object_140F395A0_1;
 struct Object_140F397B0;
-struct Object_140F397B0_1;
+struct D2GameStrc;
 struct ROOM;
 struct UNIT;
-struct Object_140F397B0_1
+struct D2GameStrc
 {
     char _unk0x00[0x190];
     unsigned char n190;                     // 0x190
@@ -32,16 +32,21 @@ struct Object_140F395A0_1
 };
 
 void DUNGEON_GetAdjacentRoomsListFromRoom(ROOM*, ROOM***, int*);   // 0x000000014090BA80
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_000000014090BC00(void*, int, int);   // 0x000000014090BC00
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000140BA3D00(void*, void*);   // 0x0000000140BA3D00
+// iblis: differs the pointer types here are ours, and the code is the same
 void sub_0000000140F395A0(void*, void*, Object_140F395A0_1*);   // 0x0000000140F395A0
 void ACT3Q3_Callback08_MonsterKilled(void*, void*);   // 0x0000000140F39660
+// iblis: differs the pointer types here are ours, and the code is the same
 
 // 0x0000000140F397B0
-bool sub_0000000140F397B0(Object_140F397B0_1* pArg1, Object_140F397B0* pArg2)
+bool sub_0000000140F397B0(D2GameStrc* pArg1, Object_140F397B0* pArg2)
 {
     Object_140F395A0_1* pLocal1 = (Object_140F395A0_1*)(&pArg2->n20);
     pLocal1->n05 = 0;

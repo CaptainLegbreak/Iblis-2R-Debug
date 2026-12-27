@@ -2,7 +2,6 @@
 #include "D2Assert.h"
 #include <cstring>
 
-struct Object_1401B5340;
 struct UNIT;
 // iblis: std:c++17
 struct D2GameStrc
@@ -72,7 +71,8 @@ D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x0000000
 int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D2420(unsigned char, int);   // 0x00000001409D2420
 D2UnitLevelSettingsStrc sub_0000000140C99B60(D2GameStrc*, UNIT*);   // 0x0000000140C99B60
 int sub_0000000140E313E0(unsigned char, unsigned char, int);   // 0x0000000140E313E0
@@ -95,8 +95,8 @@ int sub_0000000140E2EDC0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (ptSkill->wAuraTargetState < 0 || ptSkill->wAuraTargetState >= DataTablesGetNumStates(ptGame->gameVersion))
         return 0;
     UNITS_SetUnitFlag40(hUnit, 1);
-    int nRange = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwAuraRangeCalc, nSkillId, nSkillLevel);
-    int nLength = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
+    int nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraRangeCalc, nSkillId, nSkillLevel);
+    int nLength = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
     int nState = ptSkill->wAuraTargetState;
     if (sub_00000001409D2420(ptGame->gameVersion, nState))
     {
@@ -123,9 +123,9 @@ int sub_0000000140E2EDC0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         if (ptItemStatCostTxt->an04[1] & gdwBitMasks[0])
             tCurse.bUpdate = 1;
         tCurse.anStat[i] = ptSkill->wAuraStat[i];
-        tCurse.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwAuraStatCalc[i], nSkillId, nSkillLevel);
+        tCurse.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraStatCalc[i], nSkillId, nSkillLevel);
     }
     tCurse.nState = nState;
-    tCurse.nChance = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwCalc[0], nSkillId, nSkillLevel);
+    tCurse.nChance = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[0], nSkillId, nSkillLevel);
     return sub_0000000140BF6D90(ptGame, ptSkill->dwAuraFilter, hUnit, nRange, (Fn_140BF6D90)&SKILLS_AuraCallback_ApplyConfuse, &tCurse);
 }

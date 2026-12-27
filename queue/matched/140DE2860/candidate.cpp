@@ -1,5 +1,4 @@
 // Strikes everything in the skill's range around the unit or, for a missile, around it for its owner.
-struct Object_1401B5340;
 struct UNIT;
 struct D2GameStrc
 {
@@ -85,15 +84,20 @@ struct D2SkillAreaDamageStrc
     ~D2SkillAreaDamageStrc();   // 0x0000000140DEB5B0
 };
 int sub_0000000140DE5EB0(void*, UNIT*);   // 0x0000000140DE5EB0
+// iblis: differs the types here are placeholders, and the code is the same
 
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
+// iblis: differs the types here are placeholders, and the code is the same
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void sub_0000000140BF1EA0(void*, void*, int, int);   // 0x0000000140BF1EA0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BF1F90(void*, void*, int, int);   // 0x0000000140BF1F90
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumOverlays(unsigned char);   // 0x0000000140506D40
 bool sub_0000000140BF4C70(D2GameStrc*, UNIT*, D2SkillsTxt*, int, int);   // 0x0000000140BF4C70
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BF3EF0(void*, UNIT*, void*, int, int, void*, void*, int, void*, int);   // 0x0000000140BF3EF0
 
 // 0x0000000140DE2860
@@ -126,7 +130,7 @@ int sub_0000000140DE2860(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tArea.tDamage.tHead.wResultFlags = ptSkillsTxt->wResultFlags | 0x4000 | 1;
     if (!sub_0000000140BF4C70(ptGame, hOwner, (D2SkillsTxt*)ptSkillsTxt, nSkillId, nSkillLevel))
     {
-        int nRange = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hOwner, ptSkillsTxt->dwAuraRangeCalc, nSkillId, nSkillLevel);
+        int nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hOwner, ptSkillsTxt->dwAuraRangeCalc, nSkillId, nSkillLevel);
 #line 2349 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp"
         sub_0000000140BF3EF0(ptGame, hUnit, hOwner, nRange, ptSkillsTxt->dwAuraFilter, (void*)&sub_0000000140DE5EB0, &tArea, 0, (void*)__FILE__, __LINE__);
     }

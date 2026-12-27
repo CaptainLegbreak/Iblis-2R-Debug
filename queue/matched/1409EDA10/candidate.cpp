@@ -2,15 +2,14 @@
 
 struct D2DynamicPathStrc;
 struct UNIT;
-struct Object_1409EDA10;
 struct Object_1409EDA10_1;
-struct Object_1409EDA10
+struct D2DynamicPathStrc
 {
     void* p00;                          // 0x00
     char _unk0x08[0x258];
     unsigned char n260;                 // 0x260
     char _unk0x261[0x3F];
-    void* p2A0;                         // 0x2A0
+    void* t2A0;                         // 0x2A0
 };
 struct Object_1409EDA10_1
 {
@@ -24,9 +23,9 @@ D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void sub_00000001409EDA10(void* pArg1)
 {
     int nLocal1 = UnitGetType((UNIT*)pArg1);
-    Object_1409EDA10* pLocal2 = (Object_1409EDA10*)sub_00000001409F41F0((UNIT*)pArg1);
+    D2DynamicPathStrc* pLocal2 = (D2DynamicPathStrc*)sub_00000001409F41F0((UNIT*)pArg1);
     if ((!nLocal1 || nLocal1 == 1 || nLocal1 == 3) && pLocal2 && pLocal2->n260)
     {
-        *(Object_1409EDA10_1*)&pLocal2->p2A0 = *(Object_1409EDA10_1*)&pLocal2->p00;
+        *(Object_1409EDA10_1*)&pLocal2->t2A0 = *(Object_1409EDA10_1*)&pLocal2->p00;
     }
 }

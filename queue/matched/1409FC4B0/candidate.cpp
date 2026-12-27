@@ -11,31 +11,31 @@ enum
 {
     UNIT_PLAYER = 0,
 };
-struct Object_1409FC4B0;
+struct UNIT;
 struct Object_1409FC4B0_1;
 struct Object_1409FC4B0_1
 {
     unsigned char n00;                      // 0x00
 };
-struct Object_1409FC4B0
+struct UNIT
 {
     int eType;                              // 0x00
     char _unk0x04[0xC];
-    Object_1409FC4B0_1* p10;                // 0x10
+    Object_1409FC4B0_1* uTypeData;      // 0x10
 };
 
 void sub_000000014037ECD0(void*, void*);   // 0x000000014037ECD0
 
 // 0x00000001409FC4B0
-void sub_00000001409FC4B0(Object_1409FC4B0* pArg1, void* pArg2)
+void sub_00000001409FC4B0(UNIT* pArg1, void* pArg2)
 {
-    Object_1409FC4B0* ptUnit = pArg1;
+    UNIT* ptUnit = pArg1;
 #line 4635 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(ptUnit);
 #line 4637 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
-    D2_ASSERT_TEXT(ptUnit->p10, "ptUnit->uTypeData.ptPlrInfo");
+    D2_ASSERT_TEXT(ptUnit->uTypeData, "ptUnit->uTypeData.ptPlrInfo");
 #line 4638 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
     D2_ASSERT(ptUnit->eType == UNIT_PLAYER);
-    Object_1409FC4B0_1* pLocal1 = ptUnit->p10;
+    Object_1409FC4B0_1* pLocal1 = ptUnit->uTypeData;
     sub_000000014037ECD0(&pLocal1->n00, pArg2);
 }

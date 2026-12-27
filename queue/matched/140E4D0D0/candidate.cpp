@@ -5,10 +5,9 @@ struct D2SeedStrc;
 struct D2StatListStrc;
 struct D2UnitStrc;
 struct Object_1409D5AE0;
-struct Object_1409F65C0;
+struct UNIT;
 struct Object_140A3EC50;
 struct Object_140A3EC90;
-struct UNIT;
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 // iblis: std:c++17
@@ -118,12 +117,15 @@ extern SkillFunction g_00000001499C46A0[];   // 0x00000001499C46A0
 extern const int g_0000000145D1694C;   // 0x0000000145D1694C
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-UNIT* Validate(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
-D2DataTablesStrc const* DATATBLS_GetDataTables(unsigned char);   // 0x0000000140924590
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x0000000140924590
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
@@ -132,11 +134,15 @@ void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
 void sub_0000000140A3EC90(Object_140A3EC90*, int*, int*);   // 0x0000000140A3EC90
 unsigned int SEED_RollRandomNumber(D2SeedStrc* ptSeed);   // 0x00000001403A9280
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140A3EC50(Object_140A3EC50*, int, int);   // 0x0000000140A3EC50
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int StatListSetStat(GameVersion, StatListHandle, int, int, unsigned short);   // 0x0000000140914E10
-void sub_00000001409F65C0(Object_1409F65C0*, int);   // 0x00000001409F65C0
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_00000001409F65C0(UNIT*, int);   // 0x00000001409F65C0
+// iblis: differs the types here are placeholders, and the code is the same
 int GameGetNextCastId(void* ptGame);   // 0x0000000140B99640
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 void sub_0000000140DEEBB0(UNIT*, UNIT*, unsigned short, unsigned short, int, int, unsigned char);   // 0x0000000140DEEBB0
 void sub_00000001409D2750(UNIT* hUnit);   // 0x00000001409D2750
@@ -146,7 +152,7 @@ void sub_0000000140E4D0D0(D2GameStrc* ptGame, UNIT* hUnit, int nUsedSkillId, D2D
 {
     if (!ptDamage || !(ptDamage->tHead.wResultFlags & 1))
         return;
-    UNIT* hTarget = Validate(ptGame, hUnit);
+    UNIT* hTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
     if (!hTarget)
         return;
     bool bKept = false;
@@ -154,13 +160,13 @@ void sub_0000000140E4D0D0(D2GameStrc* ptGame, UNIT* hUnit, int nUsedSkillId, D2D
     int nKeepChance = StatsGetCurrentStat(hUnit, 200, 0);
     if (nKeepChance)
         bKeep = sub_0000000140491090(UNITS_GetSeed(hUnit), 100) < nKeepChance;
-    D2DataTablesStrc* ptDataTables = (D2DataTablesStrc*)DATATBLS_GetDataTables(ptGame->gameVersion);
+    D2DataTablesStrc* ptDataTables = (D2DataTablesStrc*)DataTablesGetInstance(ptGame->gameVersion);
     for (short nState : ptDataTables->tChargeStates)
     {
         int nCharges = 0;
         int bUsed = 1;
         const D2SkillsTxt* ptSkill = nullptr;
-        if (!StatsGetState(hUnit, nState))
+        if (!StatsGetState_1409D1C80(hUnit, nState))
             continue;
         void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, nState);
         if (!hStatList)
@@ -198,7 +204,7 @@ void sub_0000000140E4D0D0(D2GameStrc* ptGame, UNIT* hUnit, int nUsedSkillId, D2D
                     StatListSetStat((GameVersion)ptGame->gameVersion, (StatListHandle)hStatList, ptSkill->wAuraStat[0], i + 1, 0);
                     if (g_00000001499C46A0[ptSkill->awProgressiveFunc[i]])
                     {
-                        sub_00000001409F65C0((Object_1409F65C0*)hUnit, GameGetNextCastId(ptGame));
+                        sub_00000001409F65C0((UNIT*)hUnit, GameGetNextCastId(ptGame));
                         if (g_00000001499C46A0[ptSkill->awProgressiveFunc[i]](ptGame, hUnit, nSkillId, nSkillLevel))
                             bUsed = 1;
                         if (UnitIsDead(hUnit))
@@ -213,14 +219,14 @@ void sub_0000000140E4D0D0(D2GameStrc* ptGame, UNIT* hUnit, int nUsedSkillId, D2D
         {
             if (ptSkill->awProgressiveFunc[nCharges - 1] > 0 && ptSkill->awProgressiveFunc[nCharges - 1] < g_0000000145D1694C && g_00000001499C46A0[ptSkill->awProgressiveFunc[nCharges - 1]])
             {
-                sub_00000001409F65C0((Object_1409F65C0*)hUnit, GameGetNextCastId(ptGame));
+                sub_00000001409F65C0((UNIT*)hUnit, GameGetNextCastId(ptGame));
                 if (g_00000001499C46A0[ptSkill->awProgressiveFunc[nCharges - 1]](ptGame, hUnit, nSkillId, nSkillLevel))
                     bUsed = 1;
             }
             if (bUsed)
                 sub_0000000140DEEBB0(hUnit, hTarget, (unsigned short)nSkillId, (unsigned short)nSkillLevel, (int)nRandom, 0, (unsigned char)nCharges);
         }
-        sub_00000001409F65C0((Object_1409F65C0*)hUnit, nOldCastId);
+        sub_00000001409F65C0((UNIT*)hUnit, nOldCastId);
     }
     if (!UnitIsDead(hUnit) && !bKept)
         sub_00000001409D2750(hUnit);

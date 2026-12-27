@@ -9,9 +9,8 @@
 
 struct D2DynamicPathStrc;
 struct D2SkillsTxt;
-struct Object_1401B5340;
-struct Record_1400C5F30;
 struct UNIT;
+struct Record_1400C5F30;
 struct D2SkillsTxt
 {
     char _unk0x00[0x140];
@@ -34,6 +33,7 @@ int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int sub_0000000140704960(UNIT*, int*, int*);   // 0x0000000140704960
 void* sub_0000000140705260(UNIT*, int, int, int, int);   // 0x0000000140705260
 int sub_00000001409A27E0(void*, int, int);   // 0x00000001409A27E0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E8B00(void*, unsigned char);   // 0x00000001409E8B00
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void sub_00000001409F4060(UNIT*, int);   // 0x00000001409F4060
@@ -41,7 +41,9 @@ D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 void sub_00000001409F9A70(UNIT*, int);   // 0x00000001409F9A70
 bool sub_00000001409FBE30(void*);   // 0x00000001409FBE30
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140AF0330(UNIT*, int);   // 0x0000000140AF0330
 int sub_0000000140AF0490(UNIT*);   // 0x0000000140AF0490
 void sub_0000000140AF0560(UNIT*, int);   // 0x0000000140AF0560
@@ -98,7 +100,7 @@ int sub_00000001408A8E10(UNIT* pArg1, int nArg2, int nArg3)
         UNIT* pLocal20 = (UNIT*)sub_0000000140705260(pArg1, nMissile, nArg2, nArg3, GetUnitCastId(pArg1));
         if (!pLocal20)
             return 0;
-        int nLocal21 = sub_0000000140AE7590(ver, (Object_1401B5340*)pArg1, pLocal1->an190[0], nArg2, nArg3);
+        int nLocal21 = sub_0000000140AE7590(ver, (UNIT*)pArg1, pLocal1->an190[0], nArg2, nArg3);
         if (nLocal21 > 0)
             sub_00000001409F9A70(pLocal20, nLocal21);
         int nLocal22 = sub_0000000140AF0490(pLocal20);

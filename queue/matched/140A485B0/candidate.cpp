@@ -10,10 +10,9 @@ struct D2InventoryStrc;
 struct D2ItemsTxt;
 struct Object_1409F4B40;
 struct UNIT;
-struct Object_140A485B0;
 struct Object_140A485B0_1;
 struct Object_140A485B0_2;
-struct Object_140A485B0
+struct D2ItemsTxt
 {
     char _unk0x00[0x13A];
     unsigned char n13A;                 // 0x13A
@@ -68,7 +67,7 @@ void* ITEMS_GetRunesTxtRecordFromItem(void* pArg1)
     {
         int nLocal1 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x11B3);
         unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-        Object_140A485B0* pLocal3 = (Object_140A485B0*)DataTables_GetItemsTxt(nLocal2, nLocal1);
+        D2ItemsTxt* pLocal3 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal2, nLocal1);
         if (pLocal3->n13A)
         {
             return 0;

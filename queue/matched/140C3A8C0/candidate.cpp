@@ -1,10 +1,8 @@
 // Immolation Arrow's hit: the fires on the ground, and the damage around the place.
-struct Object_1401B5340;
-struct Object_1409F65C0;
-struct Object_140C328E0;
+struct UNIT;
+struct D2GameStrc;
 struct Object_140C328E0_1;
 struct Record_1400C5F30;
-struct UNIT;
 // iblis: std:c++17
 struct D2GameStrc
 {
@@ -107,13 +105,19 @@ int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
+// iblis: differs the types here are placeholders, and the code is the same
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AE7410(unsigned char, void*, void*, int, int, int);   // 0x0000000140AE7410
+// iblis: differs the types here are placeholders, and the code is the same
 void MISSMODE_CreateImmolationArrowHitSubmissiles(D2GameStrc* ptGame, UNIT* hMissile, int nRange, int nMissile, int nFrames);   // 0x0000000140C33640
-int sub_0000000140C328E0(Object_140C328E0* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140C328E0_1* pArg4);   // 0x0000000140C328E0
+int sub_0000000140C328E0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140C328E0_1* pArg4);   // 0x0000000140C328E0
+// iblis: differs the types here are placeholders, and the code is the same
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
-void sub_00000001409F65C0(Object_1409F65C0*, int);   // 0x00000001409F65C0
+void sub_00000001409F65C0(UNIT*, int);   // 0x00000001409F65C0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BF3B60(D2GameStrc* ptGame, UNIT* hUnit, int nX, int nY, int nRange, D2DamageStrc* ptDamage, unsigned int dwFilter, D2OptionalAreaStrc tArea);   // 0x0000000140BF3B60
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
@@ -138,7 +142,7 @@ int MISSMODE_SrvHit09_ImmolationArrow(D2GameStrc* ptGame, UNIT* hMissile, UNIT* 
         int nFireRange = ptMissilesTxt->dwHitPar[0];
         if (nFireRange <= 0)
         {
-            nFireRange = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hOwner, ptSkill->dwCalc[0], nSkillId, nLevel);
+            nFireRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hOwner, ptSkill->dwCalc[0], nSkillId, nLevel);
             nFireRange = nFireRange < 1 ? 1 : nFireRange;
         }
 #line 3597 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
@@ -148,16 +152,16 @@ int MISSMODE_SrvHit09_ImmolationArrow(D2GameStrc* ptGame, UNIT* hMissile, UNIT* 
     int nRange = ptMissilesTxt->dwHitPar[1];
     if (nRange <= 0)
     {
-        nRange = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hOwner, ptSkill->dwCalc[1], nSkillId, nLevel);
+        nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hOwner, ptSkill->dwCalc[1], nSkillId, nLevel);
         nRange = nRange < 1 ? 1 : nRange;
     }
     D2DamageStrc tDamage = {};
-    sub_0000000140C328E0((Object_140C328E0*)ptGame, hMissile, hTarget, (Object_140C328E0_1*)&tDamage);
+    sub_0000000140C328E0((D2GameStrc*)ptGame, hMissile, hTarget, (Object_140C328E0_1*)&tDamage);
     tDamage.tHead.n00 |= ptMissilesTxt->dwHitFlags;
     tDamage.tHead.wResultFlags |= ptMissilesTxt->wResultFlags;
     int nOldCastId = GetUnitCastId(hOwner);
-    sub_00000001409F65C0((Object_1409F65C0*)hOwner, GetUnitCastId(hMissile));
+    sub_00000001409F65C0((UNIT*)hOwner, GetUnitCastId(hMissile));
     sub_0000000140BF3B60(ptGame, hOwner, UnitGetGameX(hMissile), UnitGetGameY(hMissile), nRange, &tDamage, 0, g_0000000145D1DE1F);
-    sub_00000001409F65C0((Object_1409F65C0*)hOwner, nOldCastId);
+    sub_00000001409F65C0((UNIT*)hOwner, nOldCastId);
     return 3;
 }

@@ -3,15 +3,14 @@
 struct Object_1404AE0A0;
 struct UNIT;
 struct Object_1404AD780;
-struct Object_1404AD780_1;
 struct Object_1404AD780
 {
     int n00;                            // 0x00
 };
-struct Object_1404AD780_1
+struct UNIT
 {
     char _unk0x00[0x4];
-    int n04;                            // 0x04
+    int nClass;                         // 0x04
 };
 
 int sub_0000000140367E00();   // 0x0000000140367E00
@@ -34,7 +33,7 @@ void* sub_0000000140614100(void*);   // 0x0000000140614100
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 
 // 0x00000001404AD780
-void sub_00000001404AD780(Object_1404AD780_1* pArg1)
+void sub_00000001404AD780(UNIT* pArg1)
 {
     void* pLocal1 = pArg1;
     Object_1404AD780* pLocal2 = (Object_1404AD780*)sub_0000000140614100(pLocal1);
@@ -66,7 +65,7 @@ void sub_00000001404AD780(Object_1404AD780_1* pArg1)
         sub_00000001404AE700((UNIT*)pLocal1);
         return;
     }
-    int nLocal5 = pArg1->n04;
+    int nLocal5 = pArg1->nClass;
     unsigned char nLocal6 = UnitGetGameVersion((UNIT const*)pArg1);
     if (sub_000000014041E790(nLocal6, nLocal5, 22))
     {

@@ -6,18 +6,15 @@ struct D2SkillsTxt;
 struct D2StatListStrc;
 struct D2UnitStrc;
 struct Object_1409D4600;
-struct Object_140BE7FC0;
+struct D2GameStrc;
 struct UNIT;
-struct Object_140BE81C0;
 struct Object_140BE81C0_1;
-struct Object_140BE81C0_2;
-struct Object_140BE81C0_3;
-struct Object_140BE81C0
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
     char _unk0x107[0x69];
-    int n170;                           // 0x170
+    int nFrame;                         // 0x170
 };
 struct Object_140BE81C0_1
 {
@@ -25,36 +22,39 @@ struct Object_140BE81C0_1
     unsigned char a24[18];
     unsigned char n36;                  // 0x36
 };
-struct Object_140BE81C0_2
+struct D2SkillsTxt
 {
     char _unk0x00[0x24];
     unsigned char a24[1];
 };
-struct Object_140BE81C0_3
+struct D2SkillStrc
 {
     char _unk0x00[0x24];
-    int n24;                            // 0x24
+    int nParam1;                        // 0x24
 };
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_00000001403A9410(unsigned char, int);   // 0x00000001403A9410
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D4600(void*, Object_1409D4600*);   // 0x00000001409D4600
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
-int PLRMODE_IsEndAnimDue(Object_140BE7FC0*, void*);   // 0x0000000140BE7FC0
+int PLRMODE_IsEndAnimDue(D2GameStrc*, void*);   // 0x0000000140BE7FC0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BE8010(void*, UNIT*, int, unsigned char);   // 0x0000000140BE8010
 int sub_0000000140C94950(void*, void*, int, int);   // 0x0000000140C94950
 
 // 0x0000000140BE81C0
-int sub_0000000140BE81C0(Object_140BE81C0* pArg1, void* pArg2, int nArg3, void* pArg4, int nArg5)
+int sub_0000000140BE81C0(D2GameStrc* pArg1, void* pArg2, int nArg3, void* pArg4, int nArg5)
 {
-    unsigned char nLocal1 = StatsGetState((UNIT*)pArg2, 54) ? true : false;
+    unsigned char nLocal1 = StatsGetState_1409D1C80((UNIT*)pArg2, 54) ? true : false;
     if (!nLocal1)
     {
         if (nArg3 == 17 || !nArg3)
@@ -66,20 +66,20 @@ int sub_0000000140BE81C0(Object_140BE81C0* pArg1, void* pArg2, int nArg3, void* 
             return 0;
         }
     }
-    Object_140BE81C0_3* pLocal2 = (Object_140BE81C0_3*)UNITS_GetUsedSkill((UNIT*)pArg2);
+    D2SkillStrc* pLocal2 = (D2SkillStrc*)UNITS_GetUsedSkill((UNIT*)pArg2);
     if (!pLocal2 || (pArg4 && nArg3 != sub_00000001409D4600(pArg2, (Object_1409D4600*)pArg4)))
     {
         return 1;
     }
     int nLocal3 = sub_00000001409D54B0(pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 162);
-    Object_140BE81C0_1* pLocal4 = (Object_140BE81C0_1*)SKILLS_GetSkillsTxtRecord(pArg1->n106, nLocal3);
+    Object_140BE81C0_1* pLocal4 = (Object_140BE81C0_1*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal3);
     if (!pLocal4)
     {
         return 1;
     }
     if (pLocal4->a24[0] & ((int*)gdwBitMasks)[4])
     {
-        bool nLocal5 = nArg5 || sub_00000001403A9410(pArg1->n106, nLocal3) == 2;
+        bool nLocal5 = nArg5 || sub_00000001403A9410(pArg1->gameVersion, nLocal3) == 2;
         return sub_0000000140BE8010(pArg1, (UNIT*)pArg2, nArg3, (unsigned char)nLocal5);
     }
     int nLocal6 = -1;
@@ -87,14 +87,14 @@ int sub_0000000140BE81C0(Object_140BE81C0* pArg1, void* pArg2, int nArg3, void* 
     if (pArg4)
     {
         nLocal6 = sub_00000001409D54B0(pArg4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 184);
-        Object_140BE81C0_2* pLocal8 = (Object_140BE81C0_2*)SKILLS_GetSkillsTxtRecord(pArg1->n106, nLocal6);
+        D2SkillsTxt* pLocal8 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal6);
         if (!pLocal8)
         {
             return 1;
         }
         nLocal7 = pLocal8->a24[0] & ((int*)gdwBitMasks)[4] ? true : false;
     }
-    int nLocal9 = PLRMODE_IsEndAnimDue((Object_140BE7FC0*)pArg1, pArg2);
+    int nLocal9 = PLRMODE_IsEndAnimDue((D2GameStrc*)pArg1, pArg2);
     if (pLocal4->n36 > 0)
     {
         if (!(pLocal4->a24[3] & ((int*)gdwBitMasks)[7]))
@@ -111,7 +111,7 @@ int sub_0000000140BE81C0(Object_140BE81C0* pArg1, void* pArg2, int nArg3, void* 
                 }
                 else
                 {
-                    if (nLocal6 == 266 && pArg1->n170 < pLocal2->n24)
+                    if (nLocal6 == 266 && pArg1->nFrame < pLocal2->nParam1)
                     {
                         return 4;
                     }
@@ -130,7 +130,7 @@ int sub_0000000140BE81C0(Object_140BE81C0* pArg1, void* pArg2, int nArg3, void* 
                 }
                 else
                 {
-                    nLocal9 = nLocal10 - pArg1->n170 + 1;
+                    nLocal9 = nLocal10 - pArg1->nFrame + 1;
                 }
             }
         }
@@ -172,17 +172,17 @@ int sub_0000000140BE81C0(Object_140BE81C0* pArg1, void* pArg2, int nArg3, void* 
     default:
     {
         bool nLocal12 = !(pLocal4->a24[3] & ((int*)gdwBitMasks)[7]) || nLocal1;
-        if (!nLocal12 && StatsGetState((UNIT*)pArg2, 140))
+        if (!nLocal12 && StatsGetState_1409D1C80((UNIT*)pArg2, 140))
         {
             void* pLocal13 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, 140);
-            int nLocal14 = STATLIST_GetStatValue(pArg1->n106, (D2StatListStrc*)pLocal13, 164, 0);
+            int nLocal14 = STATLIST_GetStatValue(pArg1->gameVersion, (D2StatListStrc*)pLocal13, 164, 0);
             int nLocal15 = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg2), 100);
             nLocal12 = nLocal14 > nLocal15;
         }
-        if (!nLocal12 && StatsGetState((UNIT*)pArg2, 42))
+        if (!nLocal12 && StatsGetState_1409D1C80((UNIT*)pArg2, 42))
         {
             void* pLocal16 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, 42);
-            int nLocal17 = STATLIST_GetStatValue(pArg1->n106, (D2StatListStrc*)pLocal16, 164, 0);
+            int nLocal17 = STATLIST_GetStatValue(pArg1->gameVersion, (D2StatListStrc*)pLocal16, 164, 0);
             int nLocal18 = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg2), 100);
             nLocal12 = nLocal17 > nLocal18;
         }

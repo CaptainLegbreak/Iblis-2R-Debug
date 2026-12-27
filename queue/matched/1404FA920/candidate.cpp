@@ -9,8 +9,7 @@ struct VerifySite { const char* szFile; int nLine; const char* szMessage; const 
         return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
 
 struct Object_1409F4B40;
-struct Object_140A6A870;
-struct Object_140A705D0;
+struct D2InventoryStrc;
 struct Object_140A70680;
 struct UNIT;
 struct Object_1404FA920;
@@ -32,9 +31,11 @@ void* sub_000000014039C750(int, int);   // 0x000000014039C750
 int StatsGetState_1409D1C80(void*, int);   // 0x00000001409D1C80
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
-void* sub_0000000140A6A870(Object_140A6A870*, int, int, unsigned char, unsigned char, unsigned char);   // 0x0000000140A6A870
+void* sub_0000000140A6A870(D2InventoryStrc*, int, int, unsigned char, unsigned char, unsigned char);   // 0x0000000140A6A870
+// iblis: differs the types here are placeholders, and the code is the same
 int INVENTORYGetNumSharedStashProxies(void*);   // 0x0000000140A6AC70
-void sub_0000000140A705D0(Object_140A705D0*, int);   // 0x0000000140A705D0
+void sub_0000000140A705D0(D2InventoryStrc*, int);   // 0x0000000140A705D0
+// iblis: differs the types here are placeholders, and the code is the same
 int INVENTORYGetLinkUnitId(Object_140A70680*);   // 0x0000000140A70680
 
 // 0x00000001404FA920
@@ -69,7 +70,7 @@ void Handle_SCMD_UNITLINKSHAREDSTASH(void* pArg1)
     int nLocal7 = pLocal1->n13;
     int nLocal8 = UnitGetIdEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x116C);
     void* pLocal9 = UNITS_GetInventory((Object_1409F4B40*)pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x116C);
-    void* pLocal10 = sub_0000000140A6A870((Object_140A6A870*)pLocal9, nLocal8, nLocal7, nLocal6, 1, nLocal4);
+    void* pLocal10 = sub_0000000140A6A870((D2InventoryStrc*)pLocal9, nLocal8, nLocal7, nLocal6, 1, nLocal4);
 #line 4461 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
     if (!BC_VERIFY_VALUE(pLocal10, "stashData"))
     {
@@ -80,6 +81,6 @@ void Handle_SCMD_UNITLINKSHAREDSTASH(void* pArg1)
     {
         int nLocal11 = UnitGetIdEx((UNIT*)pLocal2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1171);
         void* pLocal12 = UNITS_GetInventory((Object_1409F4B40*)pLocal3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1171);
-        sub_0000000140A705D0((Object_140A705D0*)pLocal12, nLocal11);
+        sub_0000000140A705D0((D2InventoryStrc*)pLocal12, nLocal11);
     }
 }

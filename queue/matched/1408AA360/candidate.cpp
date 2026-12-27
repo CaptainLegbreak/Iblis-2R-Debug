@@ -7,11 +7,10 @@ enum
 };
 struct D2SeedStrc;
 struct D2SkillsTxt;
-struct Object_1401B5340;
+struct UNIT;
 struct Object_1409D5AE0;
 struct ROOM;
 struct Record_1400C5F30;
-struct UNIT;
 struct Object_1409D5AE0
 {
     char _unk0x00[0x24];
@@ -39,10 +38,14 @@ int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001406198A0(void*, void*, int);   // 0x00000001406198A0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001408AAD50(UNIT*, int, int, int, int);   // 0x00000001408AAD50
 int sub_00000001408AAE60(unsigned char, void*, void*);   // 0x00000001408AAE60
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409A27E0(void*, int, int);   // 0x00000001409A27E0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409A2E60(unsigned char, ROOM*, int, int, int(*)(bool,void*,void*), void*, int, int);   // 0x00000001409A2E60
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 void sub_00000001409D4EB0(UNIT*, int, int, int, void*, int);   // 0x00000001409D4EB0
@@ -53,7 +56,8 @@ int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001408AA360
 int sub_00000001408AA360(UNIT* hUnit, int nArg2, int nArg3)
@@ -85,10 +89,10 @@ int sub_00000001408AA360(UNIT* hUnit, int nArg2, int nArg3)
     D2SkillsTxt* pLocal8 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal7, nArg2);
     if (!pLocal8)
         return 0;
-    int nLocal9 = sub_0000000140AE7590(nLocal7, (Object_1401B5340*)hUnit, pLocal8->an16C[1], nArg2, nArg3);
+    int nLocal9 = sub_0000000140AE7590(nLocal7, (UNIT*)hUnit, pLocal8->an16C[1], nArg2, nArg3);
     if (nLocal3 >= nLocal9)
         nLocal6 = 1;
-    int nLocal10 = sub_0000000140AE7590(nLocal7, (Object_1401B5340*)hUnit, pLocal8->an16C[1], nArg2, nArg3);
+    int nLocal10 = sub_0000000140AE7590(nLocal7, (UNIT*)hUnit, pLocal8->an16C[1], nArg2, nArg3);
     if (sub_00000001409A27E0(hUnit, nLocal4, nLocal5) >= nLocal10)
         nLocal6 = 1;
     int nLocal11 = -1;

@@ -9,15 +9,7 @@
 
 struct D2StatListExStrc;
 struct Object_140911E50;
-struct Object_140911E50_1;
 struct UNIT;
-struct Object_140911E50_1
-{
-    char _unk0x00[0x20];
-    int n20;                                // 0x20
-    char _unk0x24[0x44];
-    Object_140911E50_1* p68;                // 0x68
-};
 struct Object_140911E50
 {
     void* _unk0x00[3];
@@ -25,9 +17,12 @@ struct Object_140911E50
 struct D2StatListExStrc
 {
     char _unk0x00[0x1C];
-    int n1C;                                // 0x1C
-    char _unk0x20[0x70];
-    Object_140911E50_1* p90;                // 0x90
+    int n1C;                            // 0x1C
+    int n20;                            // 0x20
+    char _unk0x24[0x44];
+    D2StatListExStrc* p68;              // 0x68
+    char _unk0x70[0x20];
+    D2StatListExStrc* p90;              // 0x90
 };
 
 void* sub_000000014091E0D0(void*, void*);   // 0x000000014091E0D0
@@ -58,7 +53,7 @@ void* sub_0000000140911E50(void* pArg1, UNIT* unit, int nArg3)
         sub_000000014091E4D0(&tLocal1);
         return pArg1;
     }
-    for (Object_140911E50_1* pLocal3 = pLocal2->p90; pLocal3; pLocal3 = pLocal3->p68)
+    for (D2StatListExStrc* pLocal3 = pLocal2->p90; pLocal3; pLocal3 = pLocal3->p68)
     {
         if (pLocal3->n20 == nArg3)
             sub_00000001409235C0(&tLocal1, &pLocal3);

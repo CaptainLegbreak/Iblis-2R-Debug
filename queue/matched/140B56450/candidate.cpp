@@ -8,7 +8,6 @@ struct Object_1419D8BC0;
 struct Object_1419D9380;
 struct Object_140B56450;
 struct Object_140B56450_1;
-struct Object_140B56450_2;
 struct Object_140B56450_3;
 struct Object_140B56450_4;
 struct Object_140B56450_5;
@@ -35,10 +34,10 @@ struct Object_140B56450_1
     unsigned short n00;                 // 0x00
     unsigned short _unk0x02;
 };
-struct Object_140B56450_2
+struct D2DataTablesStrc
 {
     char _unk0x00[0x1340];
-    void* p1340;                        // 0x1340
+    void* hItemTypesIdx;                // 0x1340
     char _unk0x1348[0x58];
     void* p13A0;                        // 0x13A0
     unsigned char n13A8;                // 0x13A8
@@ -161,12 +160,12 @@ int sub_0000000140B56450(unsigned char nArg1, Object_140B56450* pArg2, void* pAr
             nLocal3 = 1;
         }
     }
-    Object_140B56450_2* pLocal7 = (Object_140B56450_2*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal7 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     if (!nLocal3 && strlen((const char*)pLocal1) <= 4)
     {
         unsigned int nLocal8;
         sub_0000000140B53DD0(pLocal1, &nLocal8);
-        int nLocal9 = sub_00000001419D8BC0((Object_1419D8BC0*)pLocal7->p1340, nLocal8, 0);
+        int nLocal9 = sub_00000001419D8BC0((Object_1419D8BC0*)pLocal7->hItemTypesIdx, nLocal8, 0);
         if (nLocal9 >= 0)
         {
             pArg2->n0D = 253;

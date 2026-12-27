@@ -5,7 +5,6 @@ struct D2GameStrc;
 struct MissileParams;
 struct Object_14057F5D0;
 struct Object_140AE6180;
-struct Object_140B99640;
 struct ROOM;
 struct UNIT;
 struct Object_140E88FF0;
@@ -74,7 +73,8 @@ int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_0000000140AE6180(unsigned char, Object_140AE6180*);   // 0x0000000140AE6180
-int GameGetNextCastId(Object_140B99640*);   // 0x0000000140B99640
+int GameGetNextCastId(D2GameStrc*);   // 0x0000000140B99640
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 int OBJMODE_IsLivingPlayerOrMonster(unsigned char, void*, void*);   // 0x0000000140E882C0
 extern "C" void* memset(void*, int, unsigned long long);
@@ -121,7 +121,7 @@ void D2GAME_SHRINES_Storm(unsigned char nArg1, Object_140E88FF0* pArg2, Object_1
             }
         }
     }
-    int nLocal11 = GameGetNextCastId((Object_140B99640*)pArg2->p00);
+    int nLocal11 = GameGetNextCastId((D2GameStrc*)pArg2->p00);
     int nLocal12 = 1;
     for (; nLocal12 < 5; ++nLocal12)
     {

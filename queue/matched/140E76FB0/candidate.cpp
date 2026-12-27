@@ -1,5 +1,5 @@
 struct UNIT;
-struct Object_140C1E5D0;
+struct D2DamageStrc;
 struct Member_140BC1330
 {
     Member_140BC1330();   // 0x0000000140BC1330
@@ -28,7 +28,8 @@ struct D2DamageStrc_140E76FB0
 UNIT* SUNIT_GetTargetUnit(void* pArg1, void* pArg2);   // 0x0000000140C9B350
 unsigned short sub_0000000140E76EC0(void* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5);   // 0x0000000140E76EC0
 // iblis: differs the call passes a fifth zero argument
-void sub_0000000140C1E5D0(void* pArg1, UNIT* hAttacker, UNIT* hEnemy, Object_140C1E5D0* pArg4, unsigned char nArg5);   // 0x0000000140C1E5D0
+void sub_0000000140C1E5D0(void* pArg1, UNIT* hAttacker, UNIT* hEnemy, D2DamageStrc* pArg4, unsigned char nArg5);   // 0x0000000140C1E5D0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E76FB0
 void MONSTERMODE_AllocateTargetCombat(UNIT* pUnit, void* pGame)
@@ -38,5 +39,5 @@ void MONSTERMODE_AllocateTargetCombat(UNIT* pUnit, void* pGame)
         return;
     D2DamageStrc_140E76FB0 tDamage = {};
     tDamage.tHeader.wResultFlags = sub_0000000140E76EC0(pGame, pUnit, pTarget, 0, 0);
-    sub_0000000140C1E5D0(pGame, pUnit, pTarget, (Object_140C1E5D0*)&tDamage, 0x80);
+    sub_0000000140C1E5D0(pGame, pUnit, pTarget, (D2DamageStrc*)&tDamage, 0x80);
 }

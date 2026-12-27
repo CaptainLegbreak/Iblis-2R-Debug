@@ -14,9 +14,10 @@ struct VerifySite { const char* szFile; int nLine; const char* szMessage; const 
         return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
 struct D2AssertSite;
-struct Object_1403A9280;
+struct D2SeedStrc;
 
-unsigned int SEED_RollRandomNumber(Object_1403A9280*);   // 0x00000001403A9280
+unsigned int SEED_RollRandomNumber(D2SeedStrc*);   // 0x00000001403A9280
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140490840(D2AssertSite*, const char*);   // 0x0000000140490840
 // iblis: differs the variables are handed on by their address
 
@@ -25,7 +26,7 @@ unsigned int sub_0000000140490FC0(void* pArg1, int nArg2, void* pArg3, int nArg4
 {
     if (!(nArg2 & nArg2 - 1))
     {
-        return (SEED_RollRandomNumber((Object_1403A9280*)pArg1) & nArg2 - 1);
+        return (SEED_RollRandomNumber((D2SeedStrc*)pArg1) & nArg2 - 1);
     }
     else
     {

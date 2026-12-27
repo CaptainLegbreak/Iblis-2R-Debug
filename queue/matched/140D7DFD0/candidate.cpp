@@ -6,7 +6,7 @@ struct D2SeedStrc;
 struct Object_140387770;
 struct Object_14095E090_1;
 struct Object_140A3EBC0;
-struct Object_140D7EA20;
+struct D2GameStrc;
 struct Object_140D7EA20_1;
 struct Object_140D7F660;
 struct Object_140DF8EE0;
@@ -83,7 +83,8 @@ void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
 void* sub_0000000140A8D100(unsigned char, int);   // 0x0000000140A8D100
 void sub_0000000140ABA3D0(void*);   // 0x0000000140ABA3D0
 void* sub_0000000140BA5230(void*);   // 0x0000000140BA5230
-void sub_0000000140D7EA20(Object_140D7EA20*, Object_140D7EA20_1*, void*, int);   // 0x0000000140D7EA20
+void sub_0000000140D7EA20(D2GameStrc*, Object_140D7EA20_1*, void*, int);   // 0x0000000140D7EA20
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140D7F660(Object_140D7F660*, void*);   // 0x0000000140D7F660
 void sub_0000000140D7FA10(void*);   // 0x0000000140D7FA10
 void sub_0000000140D7FAB0(void*);   // 0x0000000140D7FAB0
@@ -127,7 +128,7 @@ void GAME_InitMonsterData(Object_140D7DFD0* pArg1)
             {
                 int nLocal7 = pLocal6->n18;
                 void* pLocal8 = (void*)DATATBLS_GetItemsTable(pArg1->n106);
-                sub_0000000140D7EA20((Object_140D7EA20*)pArg1, (Object_140D7EA20_1*)pLocal5, pLocal8, nLocal7);
+                sub_0000000140D7EA20((D2GameStrc*)pArg1, (Object_140D7EA20_1*)pLocal5, pLocal8, nLocal7);
             }
         }
     }

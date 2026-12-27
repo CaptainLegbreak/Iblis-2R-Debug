@@ -7,15 +7,14 @@ struct Object_140388C40_2;
 struct Object_140391BE0;
 struct Object_140508E30;
 struct Object_1409D5AE0;
-struct Object_1409E85E0;
 struct Object_1409E8EF0;
 struct Object_1409E9450;
 struct Object_1409E9480;
 struct UNIT;
 struct Object_1409D98F0;
 struct Object_1409D98F0_1;
-struct Object_1409D98F0_2;
-struct Object_1409D98F0_3;
+struct D2MonStatsTxt;
+struct D2CharStatsTxt;
 struct Object_1409D98F0_4;
 struct Object_1409D98F0
 {
@@ -30,15 +29,15 @@ struct Object_1409D98F0_1
     char _unk0x02[0x18E];
     int a190[1];
 };
-struct Object_1409D98F0_2
+struct D2MonStatsTxt
 {
     char _unk0x00[0x6A];
-    short n6A;                          // 0x6A
+    short nRunSpeed;                    // 0x6A
 };
-struct Object_1409D98F0_3
+struct D2CharStatsTxt
 {
     char _unk0x00[0x3D];
-    unsigned char n3D;                  // 0x3D
+    unsigned char nRunSpeed;            // 0x3D
 };
 struct Object_1409D98F0_4
 {
@@ -56,9 +55,11 @@ int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
 void sub_00000001409D5F20(D2SkillStrc*, int);   // 0x00000001409D5F20
 int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
-void sub_00000001409E85E0(Object_1409E85E0*, int, void*, int);   // 0x00000001409E85E0
+void sub_00000001409E85E0(D2DynamicPathStrc*, int, void*, int);   // 0x00000001409E85E0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E8EF0(Object_1409E8EF0*, unsigned int, unsigned int);   // 0x00000001409E8EF0
 void PATH_SetFootprintCollisionMask(D2DynamicPathStrc*, int);   // 0x00000001409E92C0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E9450(Object_1409E9450*, int);   // 0x00000001409E9450
 int sub_00000001409E9480(Object_1409E9480*, int);   // 0x00000001409E9480
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
@@ -106,17 +107,17 @@ bool sub_00000001409D98F0(void* pArg1, void* pArg2)
     int nLocal10;
     if (UnitGetType((UNIT*)pArg1) == 1)
     {
-        Object_1409D98F0_2* pLocal9 = (Object_1409D98F0_2*)sub_00000001403A85A0(nLocal5, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0x116B));
+        D2MonStatsTxt* pLocal9 = (D2MonStatsTxt*)sub_00000001403A85A0(nLocal5, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0x116B));
         if (!pLocal9)
         {
             return false;
         }
-        nLocal10 = (int)((float)pLocal9->n6A * ((float)nLocal8 / 100.0f)) << 8;
+        nLocal10 = (int)((float)pLocal9->nRunSpeed * ((float)nLocal8 / 100.0f)) << 8;
     }
     else
     {
-        Object_1409D98F0_3* pLocal11 = (Object_1409D98F0_3*)sub_000000014038E4C0(nLocal5, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0x1174));
-        nLocal10 = (int)((float)pLocal11->n3D * ((float)nLocal8 / 100.0f)) << 8;
+        D2CharStatsTxt* pLocal11 = (D2CharStatsTxt*)sub_000000014038E4C0(nLocal5, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0x1174));
+        nLocal10 = (int)((float)pLocal11->nRunSpeed * ((float)nLocal8 / 100.0f)) << 8;
         int nLocal12 = sub_0000000140860CA0(nLocal5, sub_00000001409D54B0(pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0x1177));
         if (nLocal12 > 0)
         {
@@ -134,7 +135,7 @@ bool sub_00000001409D98F0(void* pArg1, void* pArg2)
         }
     }
     sub_00000001409D5F20((D2SkillStrc*)pArg2, SKILLS_GetFlags((D2SkillStrc*)pArg2) & 0xFFFFEFFF);
-    sub_00000001409E85E0((Object_1409E85E0*)pLocal1, nLocal10, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0x118B);
+    sub_00000001409E85E0((D2DynamicPathStrc*)pLocal1, nLocal10, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0x118B);
     sub_00000001409D5F20((D2SkillStrc*)pArg2, SKILLS_GetFlags((D2SkillStrc*)pArg2) | 0x1000);
     return true;
 }

@@ -2,14 +2,13 @@
 
 struct D2SkillsTxt;
 struct UNIT;
-struct Object_140EF5AA0;
-struct Object_140EF5AA0_1;
-struct Object_140EF5AA0
+struct D2GameStrc;
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
-struct Object_140EF5AA0_1
+struct D2SkillsTxt
 {
     char _unk0x00[0x110];
     short n110;                         // 0x110
@@ -23,9 +22,9 @@ int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_0000000140D771C0(UNIT*, int);   // 0x0000000140D771C0
 
 // 0x0000000140EF5AA0
-int sub_0000000140EF5AA0(Object_140EF5AA0* pArg1, void* pArg2, void* pArg3, int nArg4)
+int sub_0000000140EF5AA0(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
-    Object_140EF5AA0_1* pLocal1 = (Object_140EF5AA0_1*)SKILLS_GetSkillsTxtRecord(pArg1->n106, nArg4);
+    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg4);
     if (!pLocal1)
     {
         return 0;
@@ -39,7 +38,7 @@ int sub_0000000140EF5AA0(Object_140EF5AA0* pArg1, void* pArg2, void* pArg3, int 
         return 0;
     }
     int nLocal2 = pLocal1->n112;
-    if (nLocal2 < 0 || nLocal2 >= DataTablesGetNumPetTypes(pArg1->n106))
+    if (nLocal2 < 0 || nLocal2 >= DataTablesGetNumPetTypes(pArg1->gameVersion))
     {
         return 1;
     }

@@ -1,10 +1,9 @@
 // A linked missile that hits every unit on its link, once in so many frames.
 #include "D2Assert.h"
 
-struct Object_1409F65C0;
-struct Object_140C30D70;
-struct Record_1400C5F30;
 struct UNIT;
+struct D2GameStrc;
+struct Record_1400C5F30;
 // iblis: std:c++17
 struct D2GameStrc
 {
@@ -95,15 +94,18 @@ struct D2UnitCallStrc
 
 bool sub_0000000140AF4A70(UNIT* hMissile);   // 0x0000000140AF4A70
 // iblis: differs the records it takes are written out in this unit
-int sub_0000000140C30D70(Object_140C30D70*, void*);   // 0x0000000140C30D70
+int sub_0000000140C30D70(D2GameStrc*, void*);   // 0x0000000140C30D70
+// iblis: differs the types here are placeholders, and the code is the same
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AF0A60(UNIT*);   // 0x0000000140AF0A60
 void MISSMODE_FillDamageParams(D2GameStrc* ptGame, UNIT* hOwner, UNIT* hMissile, UNIT* hTarget, D2DamageStrc* ptDamage);   // 0x0000000140C32240
 // iblis: differs these are the types its own code uses
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
-void sub_00000001409F65C0(Object_1409F65C0*, int);   // 0x00000001409F65C0
+void sub_00000001409F65C0(UNIT*, int);   // 0x00000001409F65C0
+// iblis: differs the types here are placeholders, and the code is the same
 void MISSMODE_ForEachUnitOnMissileLink(D2GameStrc* ptGame, UNIT* hMissile, UNIT* hExcept, const D2UnitCallStrc& tCall);   // 0x0000000140C31390
 // iblis: differs the records it takes are written out in this unit
 
@@ -115,7 +117,7 @@ int MISSMODE_SrvDo_DamageUnitsOnLink(D2GameStrc* ptGame, UNIT* hMissile, int nDe
     if (nDelay <= 0)
         return 2;
     if (!sub_0000000140AF4A70(hMissile))
-        return sub_0000000140C30D70((Object_140C30D70*)ptGame, hMissile);
+        return sub_0000000140C30D70((D2GameStrc*)ptGame, hMissile);
 #line 2559 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
     D2MissilesTxt* ptMissilesTxt = (D2MissilesTxt*)sub_00000001403A81B0(ptGame->gameVersion, UnitGetClassEx(hMissile, __FILE__, __LINE__));
     if (!ptMissilesTxt)
@@ -132,12 +134,12 @@ int MISSMODE_SrvDo_DamageUnitsOnLink(D2GameStrc* ptGame, UNIT* hMissile, int nDe
         if (hOwner)
         {
             nOldCastId = GetUnitCastId(hOwner);
-            sub_00000001409F65C0((Object_1409F65C0*)hOwner, GetUnitCastId(hMissile));
+            sub_00000001409F65C0((UNIT*)hOwner, GetUnitCastId(hMissile));
         }
         D2LinkHitStrc tHit(ptGame, hMissile, tDamage);
         MISSMODE_ForEachUnitOnMissileLink(ptGame, hMissile, nullptr, tHit);
         if (hOwner)
-            sub_00000001409F65C0((Object_1409F65C0*)hOwner, nOldCastId);
+            sub_00000001409F65C0((UNIT*)hOwner, nOldCastId);
     }
-    return sub_0000000140C30D70((Object_140C30D70*)ptGame, hMissile);
+    return sub_0000000140C30D70((D2GameStrc*)ptGame, hMissile);
 }

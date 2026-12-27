@@ -7,8 +7,8 @@ bool sub_000000014037A990(D2AssertSite*, const char*, ...);   // 0x000000014037A
         static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
         return sub_000000014037A990(&site, message); }() && (__debugbreak(), 0))))
 
-struct Object_143F84A40;
-struct Object_143F84A40
+struct D2MonStatsTxt;
+struct D2MonStatsTxt
 {
     char _unk0x00[0x36];
     short n36;                              // 0x36
@@ -20,7 +20,7 @@ void* sub_0000000140F44550(unsigned short);   // 0x0000000140F44550
 // 0x0000000143F84A40
 void* sub_0000000143F84A40(void* pArg1, unsigned char nArg2, int nArg3)
 {
-    Object_143F84A40* ptMonster = (Object_143F84A40*)sub_00000001403A85A0(nArg2, nArg3);
+    D2MonStatsTxt* ptMonster = (D2MonStatsTxt*)sub_00000001403A85A0(nArg2, nArg3);
 #line 743 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HirelingInventoryPanel.cpp"
     D2_ASSERT_MESSAGE(ptMonster, "No monster stats for hireable!");
     if (ptMonster)

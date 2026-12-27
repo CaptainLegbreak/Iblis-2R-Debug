@@ -10,20 +10,19 @@ enum class E8 : unsigned char {};
 struct Object_14095E090_1;
 struct Object_1409F4B40;
 struct Object_140A74310;
-struct Object_140C07050_1;
+struct D2GameStrc;
 struct Object_140D7E850_1;
 struct UNIT;
-struct Object_140DF98E0;
-struct Object_140DF98E0_1;
+struct D2ItemsTxt;
 struct Object_140DF98E0_2;
-struct Object_140DF98E0
+struct D2GameStrc
 {
     char _unk0x00[0x104];
-    unsigned char n104;                 // 0x104
+    unsigned char bDifficultyLevel;     // 0x104
     char _unk0x105[0x1];
-    E8 n106;                            // 0x106
+    E8 gameVersion;                     // 0x106
 };
-struct Object_140DF98E0_1
+struct D2ItemsTxt
 {
     char _unk0x00[0x88];
     unsigned int n88;                   // 0x88
@@ -53,46 +52,49 @@ unsigned char sub_0000000140A3F330(UNIT*);   // 0x0000000140A3F330
 void sub_0000000140A3F3F0(UNIT*, unsigned char);   // 0x0000000140A3F3F0
 int sub_0000000140A3F7E0(UNIT*);   // 0x0000000140A3F7E0
 void ItemSetFlags(UNIT*, int, int);   // 0x0000000140A40250
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140A40920(UNIT*);   // 0x0000000140A40920
 int sub_0000000140A41D30(UNIT*);   // 0x0000000140A41D30
 unsigned char sub_0000000140A43D20(UNIT*);   // 0x0000000140A43D20
 int sub_0000000140A4B040(void*, void*, int);   // 0x0000000140A4B040
 int sub_0000000140A6B630(Object_140A74310*, UNIT*, int, void*, void*, unsigned char);   // 0x0000000140A6B630
 int INVENTORY_PlaceItemAtInventoryPage(void*, void*, int, int, int, int, unsigned char);   // 0x0000000140A6C1A0
-void* sub_0000000140C07050(UNIT*, int, Object_140C07050_1*, int, int, int, int, int, int, int, int);   // 0x0000000140C07050
+void* sub_0000000140C07050(UNIT*, int, D2GameStrc*, int, int, int, int, int, int, int, int);   // 0x0000000140C07050
+// iblis: differs the types here are placeholders, and the code is the same
 void ITEMS_RemoveFromAllPlayers(void*, void*);   // 0x0000000140C08680
 void* sub_0000000140D7E850(Object_140D7E850_1*);   // 0x0000000140D7E850
 void sub_0000000140DD98E0(void*, void*, void*, int, int, int, int, int, int);   // 0x0000000140DD98E0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140DF5870(void*, UNIT*, UNIT*);   // 0x0000000140DF5870
 bool sub_0000000140DF98C0(void*);   // 0x0000000140DF98C0
 int sub_0000000143776CB0(char*, char*);   // 0x0000000143776CB0
 
 // 0x0000000140DF98E0
-void* D2GAME_NPC_GenerateStoreItem(void* hNPC, unsigned int nArg2, Object_140DF98E0* ptGame, int nArg4, int nArg5, int nArg6, int nArg7)
+void* D2GAME_NPC_GenerateStoreItem(void* hNPC, unsigned int nArg2, D2GameStrc* ptGame, int nArg4, int nArg5, int nArg6, int nArg7)
 {
 #line 227 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
     D2_ASSERT_TEXT(ptGame, "ptGame");
 #line 228 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
     D2_ASSERT_TEXT(hNPC, "hNPC");
     int nLocal2;
-    Object_140DF98E0_1* pLocal1 = (Object_140DF98E0_1*)DataTablesGetItemStatsByCode((unsigned char)ptGame->n106, nArg2, (Object_14095E090_1*)(&nLocal2));
+    D2ItemsTxt* pLocal1 = (D2ItemsTxt*)DataTablesGetItemStatsByCode((unsigned char)ptGame->gameVersion, nArg2, (Object_14095E090_1*)(&nLocal2));
     unsigned int nLocal3 = nArg2;
-    if (ptGame->n104 > 0 && nArg7 > 25)
+    if (ptGame->bDifficultyLevel > 0 && nArg7 > 25)
     {
-        if (ptGame->n104 == 1)
+        if (ptGame->bDifficultyLevel == 1)
         {
             void* pLocal4 = sub_0000000140D7E850((Object_140D7E850_1*)ptGame);
             unsigned int nLocal5 = sub_0000000140A20210(pLocal4, 0x186A0);
             if (nLocal5 < (unsigned int)((nArg6 << 6) + 0xFA0) && pLocal1->n88 && pLocal1->n88 != 0x20202020)
             {
-                DataTablesGetItemStatsByCode((unsigned char)ptGame->n106, pLocal1->n88, (Object_14095E090_1*)(&nLocal2));
+                DataTablesGetItemStatsByCode((unsigned char)ptGame->gameVersion, pLocal1->n88, (Object_14095E090_1*)(&nLocal2));
                 nLocal3 = pLocal1->n88;
             }
             else
             {
                 if (pLocal1->n1AC != 0x20787878)
                 {
-                    DataTablesGetItemStatsByCode((unsigned char)ptGame->n106, pLocal1->n1AC, (Object_14095E090_1*)(&nLocal2));
+                    DataTablesGetItemStatsByCode((unsigned char)ptGame->gameVersion, pLocal1->n1AC, (Object_14095E090_1*)(&nLocal2));
                     nLocal3 = pLocal1->n1AC;
                 }
             }
@@ -101,22 +103,22 @@ void* D2GAME_NPC_GenerateStoreItem(void* hNPC, unsigned int nArg2, Object_140DF9
         {
             void* pLocal6 = sub_0000000140D7E850((Object_140D7E850_1*)ptGame);
             unsigned int nLocal7 = sub_0000000140A20210(pLocal6, 0x186A0);
-            if (ptGame->n106 != (E8)1 && nLocal7 < (unsigned int)((nArg6 << 4) + 1000) && pLocal1->n8C && pLocal1->n8C != 0x20202020)
+            if (ptGame->gameVersion != (E8)1 && nLocal7 < (unsigned int)((nArg6 << 4) + 1000) && pLocal1->n8C && pLocal1->n8C != 0x20202020)
             {
-                DataTablesGetItemStatsByCode((unsigned char)ptGame->n106, pLocal1->n8C, (Object_14095E090_1*)(&nLocal2));
+                DataTablesGetItemStatsByCode((unsigned char)ptGame->gameVersion, pLocal1->n8C, (Object_14095E090_1*)(&nLocal2));
                 nLocal3 = pLocal1->n8C;
             }
             else
             {
                 if (nLocal7 < (unsigned int)((nArg6 << 7) + 0x1388) && pLocal1->n88 != 0x20202020 && pLocal1->n88)
                 {
-                    DataTablesGetItemStatsByCode((unsigned char)ptGame->n106, pLocal1->n88, (Object_14095E090_1*)(&nLocal2));
+                    DataTablesGetItemStatsByCode((unsigned char)ptGame->gameVersion, pLocal1->n88, (Object_14095E090_1*)(&nLocal2));
                     nLocal3 = pLocal1->n88;
                 }
             }
             if (pLocal1->n1B0 != 0x20787878)
             {
-                DataTablesGetItemStatsByCode((unsigned char)ptGame->n106, pLocal1->n1B0, (Object_14095E090_1*)(&nLocal2));
+                DataTablesGetItemStatsByCode((unsigned char)ptGame->gameVersion, pLocal1->n1B0, (Object_14095E090_1*)(&nLocal2));
                 nLocal3 = pLocal1->n1B0;
             }
         }
@@ -130,11 +132,11 @@ void* D2GAME_NPC_GenerateStoreItem(void* hNPC, unsigned int nArg2, Object_140DF9
         do
         {
             nLocal11 = 1;
-            pLocal8 = sub_0000000140C07050((UNIT*)hNPC, nLocal2, (Object_140C07050_1*)ptGame, 4, nArg5, 0, 1, nArg6, 0, 0, 0);
+            pLocal8 = sub_0000000140C07050((UNIT*)hNPC, nLocal2, (D2GameStrc*)ptGame, 4, nArg5, 0, 1, nArg6, 0, 0, 0);
             unsigned char nLocal13;
             Object_140DF98E0_2* pLocal14;
             int nLocal12;
-            if (sub_0000000140A3F7E0((UNIT*)pLocal8) == 1 && (nLocal12 = sub_0000000140A40920((UNIT*)pLocal8), nLocal13 = (unsigned char)ptGame->n106, pLocal14 = (Object_140DF98E0_2*)sub_000000014095E940(nLocal13, nLocal12), !sub_0000000143776CB0((char*)(&pLocal14->n00), (char*)"Cracked")))
+            if (sub_0000000140A3F7E0((UNIT*)pLocal8) == 1 && (nLocal12 = sub_0000000140A40920((UNIT*)pLocal8), nLocal13 = (unsigned char)ptGame->gameVersion, pLocal14 = (Object_140DF98E0_2*)sub_000000014095E940(nLocal13, nLocal12), !sub_0000000143776CB0((char*)(&pLocal14->n00), (char*)"Cracked")))
             {
                 ITEMS_RemoveFromAllPlayers(ptGame, pLocal8);
                 pLocal8 = 0;
@@ -167,7 +169,7 @@ void* D2GAME_NPC_GenerateStoreItem(void* hNPC, unsigned int nArg2, Object_140DF9
             return 0;
         }
         sub_0000000140DF5870(ptGame, (UNIT*)pLocal8, 0);
-        int nLocal16 = sub_00000001409F8DC0((UNIT*)hNPC, nLocal15, ptGame->n106 != (E8)1);
+        int nLocal16 = sub_00000001409F8DC0((UNIT*)hNPC, nLocal15, ptGame->gameVersion != (E8)1);
         void* pLocal17 = UNITS_GetInventory((Object_1409F4B40*)hNPC, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp", 327);
         int nLocal19;
         int nLocal18;
@@ -175,7 +177,7 @@ void* D2GAME_NPC_GenerateStoreItem(void* hNPC, unsigned int nArg2, Object_140DF9
         {
             void* pLocal21;
             int nLocal20;
-            if (nLocal15 == 1 && (nLocal20 = sub_00000001409F8DC0((UNIT*)hNPC, 2, ptGame->n106 != (E8)1), pLocal21 = UNITS_GetInventory((Object_1409F4B40*)hNPC, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp", 329), sub_0000000140A6B630((Object_140A74310*)pLocal21, (UNIT*)pLocal8, nLocal20, &nLocal18, &nLocal19, 2)))
+            if (nLocal15 == 1 && (nLocal20 = sub_00000001409F8DC0((UNIT*)hNPC, 2, ptGame->gameVersion != (E8)1), pLocal21 = UNITS_GetInventory((Object_1409F4B40*)hNPC, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp", 329), sub_0000000140A6B630((Object_140A74310*)pLocal21, (UNIT*)pLocal8, nLocal20, &nLocal18, &nLocal19, 2)))
             {
                 nLocal15 = 2;
             }
@@ -187,7 +189,7 @@ void* D2GAME_NPC_GenerateStoreItem(void* hNPC, unsigned int nArg2, Object_140DF9
         }
         UNITS_ChangeAnimMode(pLocal8, 0);
         sub_0000000140A3F3F0((UNIT*)pLocal8, 0);
-        int nLocal22 = sub_00000001409F8DC0((UNIT*)hNPC, nLocal15, ptGame->n106 != (E8)1);
+        int nLocal22 = sub_00000001409F8DC0((UNIT*)hNPC, nLocal15, ptGame->gameVersion != (E8)1);
         int nLocal23 = nLocal19;
         int nLocal24 = nLocal18;
         void* pLocal25 = UNITS_GetInventory((Object_1409F4B40*)hNPC, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp", 339);

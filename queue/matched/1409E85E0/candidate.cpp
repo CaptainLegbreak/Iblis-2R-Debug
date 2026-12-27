@@ -1,9 +1,9 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct D2SkillStrc;
-struct Object_1409E85E0;
+struct D2DynamicPathStrc;
 struct UNIT;
-struct Object_1409E85E0
+struct D2DynamicPathStrc
 {
     char _unk0x00[0x40];
     UNIT* p40;                              // 0x40
@@ -20,14 +20,14 @@ D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 void DebugTrace(char const*, ...);   // 0x0000000141962F20
 
 // 0x00000001409E85E0
-void sub_00000001409E85E0(Object_1409E85E0* pArg1, int nArg2, void* pArg3, int nArg4)
+void sub_00000001409E85E0(D2DynamicPathStrc* pArg1, int nArg2, void* pArg3, int nArg4)
 {
     if (!pArg1)
     {
         DebugTrace((char const*)"PathSetVelocity passed nullptr hPath from FILE:%s  LINE:%d", pArg3, nArg4);
         return;
     }
-    Object_1409E85E0* pLocal1 = pArg1;
+    D2DynamicPathStrc* pLocal1 = pArg1;
     UNIT* pLocal2 = pLocal1->p40;
     if (pLocal2)
     {

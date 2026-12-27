@@ -19,26 +19,22 @@ bool sub_00000001405831B0(D2AssertSite*, const char*, ...);   // 0x0000000140583
         return sub_00000001405831B0(&site, message); }() && (__debugbreak(), 0))))
 
 struct D2AssertSite;
-struct Object_1409176B0;
-struct Object_1409195B0;
-struct Object_1409195B0_1;
+struct D2StatListExStrc;
 struct Object_1409195B0_2;
-struct Object_1409195B0
+struct D2StatListExStrc
 {
     char _unk0x00[0x1C];
     int n1C;                            // 0x1C
     char _unk0x20[0x10];
     unsigned char n30;                  // 0x30
-};
-struct Object_1409195B0_1
-{
-    char _unk0x00[0x90];
+    char _unk0x31[0x5F];
     void* p90;                          // 0x90
     void* p98;                          // 0x98
     char _unk0xA0[0x8];
     unsigned char nA8;                  // 0xA8
     char _unk0xA9[0x17];
     unsigned char nC0;                  // 0xC0
+    char _unk0xC1[0x7];
 };
 struct Object_1409195B0_2
 {
@@ -54,21 +50,23 @@ struct Object_1409195B0_2
 extern char g_0000000149E90940[];   // 0x0000000149E90940
 extern char g_0000000149E909E0[];   // 0x0000000149E909E0
 void sub_000000014059C2D0(void*);   // 0x000000014059C2D0
-void sub_00000001409116E0(unsigned char, Object_1409176B0*);   // 0x00000001409116E0
+void sub_00000001409116E0(unsigned char, D2StatListExStrc*);   // 0x00000001409116E0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140921060(void*, void*);   // 0x0000000140921060
 void sub_00000001409210A0(void*, void*);   // 0x00000001409210A0
 bool sub_00000001409212C0(void*);   // 0x00000001409212C0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140921300(void*);   // 0x0000000140921300
 void sub_0000000140922720(void*);   // 0x0000000140922720
 
 // 0x00000001409195B0
-void sub_00000001409195B0(unsigned char nArg1, Object_1409195B0* pArg2)
+void sub_00000001409195B0(unsigned char nArg1, D2StatListExStrc* pArg2)
 {
-    sub_00000001409116E0(nArg1, (Object_1409176B0*)pArg2);
+    sub_00000001409116E0(nArg1, (D2StatListExStrc*)pArg2);
     sub_0000000140922720(&pArg2->n30);
     if (pArg2->n1C & 0x80000000)
     {
-        Object_1409195B0_1* pLocal1 = (Object_1409195B0_1*)pArg2;
+        D2StatListExStrc* pLocal1 = (D2StatListExStrc*)pArg2;
         Object_1409195B0_2* pLocal2 = (Object_1409195B0_2*)pLocal1->p90;
         while (pLocal2)
         {
@@ -81,7 +79,7 @@ void sub_00000001409195B0(unsigned char nArg1, Object_1409195B0* pArg2)
                 {
                     pLocal1->p90 = pLocal3;
                 }
-                sub_00000001409195B0(nArg1, (Object_1409195B0*)pLocal2);
+                sub_00000001409195B0(nArg1, (D2StatListExStrc*)pLocal2);
                 pLocal3 = pLocal1->p90;
             }
             else
@@ -103,7 +101,7 @@ void sub_00000001409195B0(unsigned char nArg1, Object_1409195B0* pArg2)
                 {
                     pLocal1->p98 = pLocal4;
                 }
-                sub_00000001409195B0(nArg1, (Object_1409195B0*)pLocal2);
+                sub_00000001409195B0(nArg1, (D2StatListExStrc*)pLocal2);
                 pLocal4 = pLocal1->p98;
             }
             else

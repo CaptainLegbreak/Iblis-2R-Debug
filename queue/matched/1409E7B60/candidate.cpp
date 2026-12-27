@@ -1,13 +1,9 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 
-struct Object_1409E9E80;
-struct Object_1409EDF70;
-struct Object_1409EEA80;
+struct D2DynamicPathStrc;
 struct Object_1409EEBC0_1;
 struct Object_1409EEE00;
-struct Object_140AD42C0;
-struct Object_140AD4390_1;
 struct ROOM;
 struct UNIT;
 struct Object_1409E7B60;
@@ -84,12 +80,16 @@ extern unsigned short g_0000000145CCF426;   // 0x0000000145CCF426
 extern char g_0000000145CD2920[];   // 0x0000000145CD2920
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-void sub_00000001409E9E80(Object_1409E9E80*, int);   // 0x00000001409E9E80
+void sub_00000001409E9E80(D2DynamicPathStrc*, int);   // 0x00000001409E9E80
+// iblis: differs the types here are placeholders, and the code is the same
 void PATH_AddCollisionFootprintForUnit(void*);   // 0x00000001409EA330
 int PATH_RemoveCollisionFootprintForUnit(void*, int);   // 0x00000001409EA510
-void sub_00000001409EDF70(Object_1409EDF70*);   // 0x00000001409EDF70
+void sub_00000001409EDF70(D2DynamicPathStrc*);   // 0x00000001409EDF70
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409EE480(void*);   // 0x00000001409EE480
-int sub_00000001409EEA80(Object_1409EEA80*, void*);   // 0x00000001409EEA80
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_00000001409EEA80(D2DynamicPathStrc*, void*);   // 0x00000001409EEA80
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char sub_00000001409EECD0(Object_1409EEBC0_1*);   // 0x00000001409EECD0
 int sub_00000001409EEE00(UNIT*, Object_1409EEE00*);   // 0x00000001409EEE00
 void sub_00000001409EEF40(void*, void*);   // 0x00000001409EEF40
@@ -97,9 +97,12 @@ int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int GetCachedSizeX(UNIT*);   // 0x00000001409F6FB0
 int sub_0000000140A35850(void*, int, int, int, int);   // 0x0000000140A35850
 int sub_0000000140A65CD0(void*, int, int);   // 0x0000000140A65CD0
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
-void sub_0000000140AD42C0(Object_140AD42C0*);   // 0x0000000140AD42C0
-void sub_0000000140AD4390(Object_140AD4390_1*);   // 0x0000000140AD4390
+void sub_0000000140AD42C0(D2DynamicPathStrc*);   // 0x0000000140AD42C0
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140AD4390(D2DynamicPathStrc*);   // 0x0000000140AD4390
+// iblis: differs the types here are placeholders, and the code is the same
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
 // 0x00000001409E7B60
@@ -118,7 +121,7 @@ int PATH_CalculatePath(void* pArg1, void* pArg2, int nArg3, int nArg4)
     bMissile = pLocal1->n50 == 17;
     if (pLocal1->n48 & 0x40000)
     {
-        int nLocal3 = sub_00000001409EEA80((Object_1409EEA80*)pLocal1, pArg2);
+        int nLocal3 = sub_00000001409EEA80((D2DynamicPathStrc*)pLocal1, pArg2);
         return nLocal3;
     }
     pLocal1->n68 = 0;
@@ -230,7 +233,7 @@ int PATH_CalculatePath(void* pArg1, void* pArg2, int nArg3, int nArg4)
     {
         goto L_9E822B;
     }
-    sub_00000001409EDF70((Object_1409EDF70*)pLocal1);
+    sub_00000001409EDF70((D2DynamicPathStrc*)pLocal1);
     pLocal1->n4C = 0;
     pLocal1->n14 = pLocal1->n10;
     pLocal1->n16 = pLocal1->n12;
@@ -243,17 +246,17 @@ int PATH_CalculatePath(void* pArg1, void* pArg2, int nArg3, int nArg4)
     pLocal1->n34 ? pLocal1->n48 |= 32 : pLocal1->n48 &= 0xFFFFFFDF;
     if (!UnitGetType((UNIT*)pArg2) && pLocal1->n48 & 16)
     {
-        sub_0000000140AD42C0((Object_140AD42C0*)pLocal1);
+        sub_0000000140AD42C0((D2DynamicPathStrc*)pLocal1);
     }
     return pLocal1->n34;
 L_9E822B:;
     pLocal1->n30 = 0;
     pLocal1->n34 = 0;
     pLocal1->n381 = 0;
-    sub_00000001409E9E80((Object_1409E9E80*)pArg1, 0);
+    sub_00000001409E9E80((D2DynamicPathStrc*)pArg1, 0);
     if (!UnitGetType((UNIT*)pArg2) && pLocal1->n48 & 16)
     {
-        sub_0000000140AD4390((Object_140AD4390_1*)pLocal1);
+        sub_0000000140AD4390((D2DynamicPathStrc*)pLocal1);
     }
     return 0;
 }

@@ -13,7 +13,6 @@ struct Object_1403558F0;
 struct Object_1409CCB00_1;
 struct Object_140B3EEC0_1;
 struct Streamer;
-struct Object_1409B4F50;
 struct Object_1409B4F50_1;
 struct Object_1409B4F50_2;
 struct Object_1409B4F50_3;
@@ -34,7 +33,7 @@ struct BinField
     long long nOffset;
     void* pLink;
 };
-struct Object_1409B4F50
+struct D2DataTablesStrc
 {
     char _unk0x00[0x18D8];
     unsigned char n18D8;                // 0x18D8
@@ -157,7 +156,7 @@ void DATATBLS_LoadLvlSubTxt(unsigned char nArg1)
         {"Max4", 2, 0, 340, nullptr},
         {"end", 0, 0, 0, nullptr}
     };
-    Object_1409B4F50* pLocal1 = (Object_1409B4F50*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     Object_1409B4F50_1 tLocal2;
     sub_00000001409C4B60(&pLocal1->n18D8, sub_00000001409BCB10(&tLocal2, nArg1, (void*)"LvlSub", aLocal3));
     sub_0000000140948010(&tLocal2);

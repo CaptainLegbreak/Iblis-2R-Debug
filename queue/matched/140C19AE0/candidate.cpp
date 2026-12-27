@@ -1,12 +1,8 @@
 // Hurts the players next to a dying monster.
 struct D2GameStrc;
-struct Object_1409F4150;
-struct Object_1409F65C0;
-struct Object_140B99640;
-struct Object_140C1F9A0;
-struct Object_140C1F9A0_1;
-struct ROOM;
 struct UNIT;
+struct Object_140C1F9A0;
+struct ROOM;
 // iblis: std:c++17
 struct DamageHead
 {
@@ -72,14 +68,20 @@ unsigned int UnitGetMode(const UNIT*);   // 0x00000001409F3EF0
 int sub_00000001409A26A0(UNIT*, UNIT*);   // 0x00000001409A26A0
 int sub_00000001409FE3D0(UNIT*, UNIT*, int);   // 0x00000001409FE3D0
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
-void sub_00000001409F65C0(Object_1409F65C0*, int);   // 0x00000001409F65C0
-int GameGetNextCastId(Object_140B99640*);   // 0x0000000140B99640
-void sub_0000000140C20A30(void*, void*, void*, void*);   // 0x0000000140C20A30
+void sub_00000001409F65C0(UNIT*, int);   // 0x00000001409F65C0
+// iblis: differs the types here are placeholders, and the code is the same
+int GameGetNextCastId(D2GameStrc*);   // 0x0000000140B99640
+// iblis: differs the types here are placeholders, and the code is the same
+void SUNITDMG_CalculateTotalDamage(void*, void*, void*, void*);   // 0x0000000140C20A30
+// iblis: differs the types here are placeholders, and the code is the same
 void SUNITDMG_ExecuteEvents(D2GameStrc*, UNIT*, UNIT*, int, D2DamageStrc*);   // 0x0000000140C1EED0
-void SUNITDMG_ExecuteMissileDamage(Object_140C1F9A0_1*, void*, void*, Object_140C1F9A0*);   // 0x0000000140C1F9A0
-UNIT* sub_00000001409F4150(Object_1409F4150*);   // 0x00000001409F4150
+void SUNITDMG_ExecuteMissileDamage(D2GameStrc*, void*, void*, Object_140C1F9A0*);   // 0x0000000140C1F9A0
+// iblis: differs the types here are placeholders, and the code is the same
+UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140C19AE0
 void MONSTERMODE_ApplyDeathAreaDamage(D2GameStrc* ptGame, UNIT* hUnit)
@@ -93,15 +95,15 @@ void MONSTERMODE_ApplyDeathAreaDamage(D2GameStrc* ptGame, UNIT* hUnit)
             D2DamageStrc tDamage = {};
             tDamage.tHead.nPhysicalDamage = StatsGetCurrentStat(hTarget, 6, 0) >> 5;
             tDamage.tHead.wResultFlags = 1;
-            if (!StatsGetState(hTarget, 54))
+            if (!StatsGetState_1409D1C80(hTarget, 54))
                 tDamage.tHead.wResultFlags |= 4;
             int nOldCastId = GetUnitCastId(hUnit);
-            sub_00000001409F65C0((Object_1409F65C0*)hUnit, GameGetNextCastId((Object_140B99640*)ptGame));
-            sub_0000000140C20A30(ptGame, hUnit, hTarget, &tDamage);
+            sub_00000001409F65C0((UNIT*)hUnit, GameGetNextCastId((D2GameStrc*)ptGame));
+            SUNITDMG_CalculateTotalDamage(ptGame, hUnit, hTarget, &tDamage);
             SUNITDMG_ExecuteEvents(ptGame, hUnit, hTarget, 1, &tDamage);
-            SUNITDMG_ExecuteMissileDamage((Object_140C1F9A0_1*)ptGame, hUnit, hTarget, (Object_140C1F9A0*)&tDamage);
-            sub_00000001409F65C0((Object_1409F65C0*)hUnit, nOldCastId);
+            SUNITDMG_ExecuteMissileDamage((D2GameStrc*)ptGame, hUnit, hTarget, (Object_140C1F9A0*)&tDamage);
+            sub_00000001409F65C0((UNIT*)hUnit, nOldCastId);
         }
-        hTarget = sub_00000001409F4150((Object_1409F4150*)hTarget);
+        hTarget = sub_00000001409F4150((UNIT*)hTarget);
     }
 }

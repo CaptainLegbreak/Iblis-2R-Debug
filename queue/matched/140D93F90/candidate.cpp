@@ -3,7 +3,6 @@
 
 struct D2GameStrc;
 struct Object_140D93F90;
-struct Object_140D99D20;
 struct ROOM;
 struct UNIT;
 struct Object_140D93F90
@@ -17,13 +16,16 @@ struct Object_140D93F90
 
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 void* sub_000000014090B9F0(void*, void*);   // 0x000000014090B9F0
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned short COLLISION_CheckMaskWithSizeXY(ROOM*, int, int, int, int, int);   // 0x0000000140A35690
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140C98E50(int, int, int, int, D2GameStrc*, UNIT*, unsigned short, int, int, void*);   // 0x0000000140C98E50
 // iblis: differs the result is used here
-void* sub_0000000140D99D20(Object_140D99D20*, void*);   // 0x0000000140D99D20
+void* sub_0000000140D99D20(D2GameStrc*, void*);   // 0x0000000140D99D20
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140D93F90
-int sub_0000000140D93F90(Object_140D99D20* ptGame, int nArg2, int nArg3, int nArg4, ROOM* hRoom)
+int sub_0000000140D93F90(D2GameStrc* ptGame, int nArg2, int nArg3, int nArg4, ROOM* hRoom)
 {
     int nLocal1 = 0;
     int nLocal2 = 0;

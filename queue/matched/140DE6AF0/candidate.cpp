@@ -1,5 +1,4 @@
 // Fires the skill's missiles, spread to both sides of the way to the target, and hands each to the caller's function.
-struct Object_1401B5340;
 struct UNIT;
 struct D2GameStrc
 {
@@ -35,6 +34,7 @@ struct D2StatEx
 };
 
 bool sub_0000000140A003D0(void*);   // 0x0000000140A003D0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140BF66B0(D2GameStrc* ptGame, UNIT* hUnit, int nMissile, int nSkillLevel, int* pnX, int* pnY);   // 0x0000000140BF66B0
 // iblis: differs the call passes the place's y as well
 int D2GAME_GetXAndYFromTargetUnit(D2GameStrc*, UNIT*, int*, int*);   // 0x0000000140BF4070
@@ -42,8 +42,11 @@ int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void sub_00000001409DCC90(int*, int*);   // 0x00000001409DCC90
 void sub_00000001409DCD40(void*, void*);   // 0x00000001409DCD40
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int GameGetNextCastId(void*);   // 0x0000000140B99640
+// iblis: differs the types here are placeholders, and the code is the same
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 UNIT* sub_0000000140BF1240(D2GameStrc*, int, UNIT*, int, int, int, int, int, int, int, int);   // 0x0000000140BF1240
 UNIT* sub_0000000140BF0E50(D2GameStrc*, int, UNIT*, int, int, int, int, int, int, int, int);   // 0x0000000140BF0E50
@@ -51,6 +54,7 @@ void sub_0000000140AF6290(void* hMissile, int nIndex, D2MissileParam tValue);   
 // iblis: differs the value is a union of four bytes
 void* sub_0000000140912480(UNIT*, int, unsigned short);   // 0x0000000140912480
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140AF8240(UNIT*, int);   // 0x0000000140AF8240
 
 // 0x0000000140DE6AF0
@@ -67,7 +71,7 @@ bool sub_0000000140DE6AF0(D2GameStrc* ptGame, UNIT* hUnit, const D2SkillsTxt* pt
     sub_00000001409DCC90(&nDX, &nDY);
     sub_00000001409DCD40(&nDX, &nDY);
     int nSide = -1;
-    int nValue = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+    int nValue = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
     bool bNewCast = ptSkillsTxt->dwParam[11] != 0 ? true : false;
     for (int i = 0; i < nCount; ++i)
     {

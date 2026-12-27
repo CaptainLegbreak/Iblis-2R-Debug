@@ -1,11 +1,11 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 enum class E8 : unsigned char {};
-struct Object_140B97CE0;
-struct Object_140B97CE0
+struct D2GameStrc;
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    E8 n106;                            // 0x106
+    E8 gameVersion;                     // 0x106
 };
 
 extern void* g_0000000149E93050[];   // 0x0000000149E93050
@@ -23,12 +23,12 @@ int sub_0000000140B97CE0()
         {
             continue;
         }
-        Object_140B97CE0* pLocal4 = (Object_140B97CE0*)GAME_LookupByHandleImpl(pLocal3);
+        D2GameStrc* pLocal4 = (D2GameStrc*)GAME_LookupByHandleImpl(pLocal3);
         if (!pLocal4)
         {
             continue;
         }
-        if (pLocal4->n106 != (E8)1)
+        if (pLocal4->gameVersion != (E8)1)
         {
             ++nLocal1;
         }

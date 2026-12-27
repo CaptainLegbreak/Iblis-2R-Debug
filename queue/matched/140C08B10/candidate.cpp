@@ -12,7 +12,7 @@ struct D2ItemsTable;
 struct Object_140C0C860;
 struct Object_140C0C980;
 struct Object_140C08B10;
-struct Object_140C08B10_1;
+struct D2GameStrc;
 struct Object_140C08B10_2;
 struct Object_140C08B10_3;
 struct Object_140C08B10_4;
@@ -21,10 +21,10 @@ struct Object_140C08B10
 {
     int n00;                            // 0x00
 };
-struct Object_140C08B10_1
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    E8 n106;                            // 0x106
+    E8 gameVersion;                     // 0x106
 };
 struct Object_140C08B10_2
 {
@@ -49,17 +49,17 @@ struct Object_140C08B10_5
 
 int sub_0000000140382210(void*);   // 0x0000000140382210
 D2ItemsTable const* DATATBLS_GetItemsTable(unsigned char);   // 0x000000014095DFF0
-void* sub_00000001409994E0(void*);   // 0x00000001409994E0
+void* data(void*);   // 0x00000001409994E0
 int sub_0000000140A20210(void*, int);   // 0x0000000140A20210
 void sub_0000000140C0C860(Object_140C0C860*, void*, int, int*);   // 0x0000000140C0C860
 void* sub_0000000140C0C910(void*, int, int);   // 0x0000000140C0C910
 int sub_0000000140C0C980(unsigned char, void*, Object_140C0C980*, int, int, int);   // 0x0000000140C0C980
 
 // 0x0000000140C08B10
-int sub_0000000140C08B10(Object_140C08B10_1* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5)
+int sub_0000000140C08B10(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5)
 {
-    Object_140C08B10_2* pLocal2 = (Object_140C08B10_2*)DATATBLS_GetItemsTable((unsigned char)pArg1->n106);
-    void* pLocal3 = (void*)((long long)((char*)pLocal2->p20 - (char*)sub_00000001409994E0(&pLocal2->n00)) / 448);
+    Object_140C08B10_2* pLocal2 = (Object_140C08B10_2*)DATATBLS_GetItemsTable((unsigned char)pArg1->gameVersion);
+    void* pLocal3 = (void*)((long long)((char*)pLocal2->p20 - (char*)data(&pLocal2->n00)) / 448);
     unsigned long long nLocal4 = (long long)((char*)pLocal2->p28 - (char*)pLocal2->p20) / 448;
     int nLocal5 = 0;
     void* ptItemStats = pLocal2->p20;
@@ -74,11 +74,11 @@ int sub_0000000140C08B10(Object_140C08B10_1* pArg1, void* pArg2, int nArg3, int 
     for (; nLocal7 < nLocal4; ++nLocal7)
     {
         Object_140C08B10_4* pLocal8 = (Object_140C08B10_4*)(&((Object_140C08B10_3*)ptItemStats)[nLocal7]);
-        if (!sub_0000000140C0C980((unsigned char)pArg1->n106, pArg2, (Object_140C0C980*)pLocal8, nArg3, nArg4, nArg5))
+        if (!sub_0000000140C0C980((unsigned char)pArg1->gameVersion, pArg2, (Object_140C0C980*)pLocal8, nArg3, nArg4, nArg5))
         {
             continue;
         }
-        if (pArg1->n106 == (E8)1 && pLocal8->nFE >= 100)
+        if (pArg1->gameVersion == (E8)1 && pLocal8->nFE >= 100)
         {
             continue;
         }

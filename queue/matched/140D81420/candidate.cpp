@@ -7,18 +7,17 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Object_14090BC00;
-struct Object_1409F4150;
+struct UNIT;
 struct Object_140D83FA0;
 struct ROOM;
-struct UNIT;
-struct Object_140D81420;
+struct D2GameStrc;
 struct Object_140D81420_1;
 struct Object_140D81420_2;
 struct Object_140D81420_3;
-struct Object_140D81420
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
     char _unk0x107[0x89];
     unsigned char n190;                 // 0x190
 };
@@ -52,13 +51,14 @@ void* sub_000000014090E170(void*);   // 0x000000014090E170
 unsigned char sub_00000001409A5C40(unsigned char, int);   // 0x00000001409A5C40
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
-UNIT* sub_00000001409F4150(Object_1409F4150*);   // 0x00000001409F4150
+UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 void* sub_0000000140D83FA0(Object_140D83FA0*, int, int, int, int);   // 0x0000000140D83FA0
 
 // 0x0000000140D81420
-int sub_0000000140D81420(Object_140D81420* ptGame, void* hRoomNear, int nArg3, int nArg4, short nArg5)
+int sub_0000000140D81420(D2GameStrc* ptGame, void* hRoomNear, int nArg3, int nArg4, short nArg5)
 {
 #line 1935 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitInactive.cpp"
     D2_ASSERT_TEXT(ptGame, "ptGame");
@@ -68,7 +68,7 @@ int sub_0000000140D81420(Object_140D81420* ptGame, void* hRoomNear, int nArg3, i
     D2_ASSERT_TEXT(nArg3 && nArg4, "nGameX && nGameY");
     void* pLocal1 = COLLISION_GetRoomBySubTileCoordinates((ROOM*)hRoomNear, nArg3, nArg4);
     int nLocal2 = RoomGetLevelID(hRoomNear);
-    unsigned char nLocal3 = ptGame->n106;
+    unsigned char nLocal3 = ptGame->gameVersion;
     int nLocal4 = sub_00000001409A5C40(nLocal3, nLocal2);
     if (!pLocal1)
     {
@@ -84,7 +84,7 @@ int sub_0000000140D81420(Object_140D81420* ptGame, void* hRoomNear, int nArg3, i
             {
                 return 1;
             }
-            pLocal6 = sub_00000001409F4150((Object_1409F4150*)pLocal6);
+            pLocal6 = sub_00000001409F4150((UNIT*)pLocal6);
         }
     }
     Object_140D81420_2* pLocal7 = (Object_140D81420_2*)sub_0000000140D83FA0((Object_140D83FA0*)ptGame, nLocal4, nArg3, nArg4, 0);

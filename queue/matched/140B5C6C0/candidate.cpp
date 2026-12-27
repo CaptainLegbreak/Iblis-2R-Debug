@@ -7,7 +7,7 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_140B5AF30;
+struct D2DrlgLevelStrc;
 struct Object_140B5C6C0;
 struct Object_140B5C6C0
 {
@@ -20,9 +20,11 @@ struct Object_140B5C6C0
 
 extern char g_0000000145CF99E0[];   // 0x0000000145CF99E0
 void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409A7A00();   // 0x00000001409A7A00
 void sub_00000001409AC000();   // 0x00000001409AC000
-void* sub_0000000140B5AF30(Object_140B5AF30*, int, int, int);   // 0x0000000140B5AF30
+void* sub_0000000140B5AF30(D2DrlgLevelStrc*, int, int, int);   // 0x0000000140B5AF30
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140B5BBD0(void*, int, int);   // 0x0000000140B5BBD0
 extern "C" void exit(int);
 
@@ -57,9 +59,9 @@ void DRLGMAZE_PlaceAct2TombPrev_Act5BaalPrev(Object_140B5C6C0* pArg1)
     switch (pArg1->n1E0)
     {
     case 17:
-        sub_0000000140B5AF30((Object_140B5AF30*)pLocal1, ((int*)((void**)g_0000000145CF99E0 + nLocal2))[0], -1, 0);
+        sub_0000000140B5AF30((D2DrlgLevelStrc*)pLocal1, ((int*)((void**)g_0000000145CF99E0 + nLocal2))[0], -1, 0);
         return;
     case 34:
-        sub_0000000140B5AF30((Object_140B5AF30*)pLocal1, ((int*)((void**)g_0000000145CF99E0 + nLocal2))[1], -1, 0);
+        sub_0000000140B5AF30((D2DrlgLevelStrc*)pLocal1, ((int*)((void**)g_0000000145CF99E0 + nLocal2))[1], -1, 0);
     }
 }

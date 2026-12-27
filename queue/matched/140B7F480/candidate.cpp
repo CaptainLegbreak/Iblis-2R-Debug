@@ -4,14 +4,13 @@ struct Object_140B6F4B0;
 struct Object_140B75830;
 struct Object_140B81950;
 struct Object_140B82960;
-struct Object_140B8DBC0;
-struct Object_140B7F480;
+struct D2DrlgLevelStrc;
 struct Object_140B7F480_1;
 struct Object_140B7F480_2;
 struct Object_140B7F480_3;
 struct Object_140B7F480_5;
 struct Object_140B7F480_6;
-struct Object_140B7F480
+struct D2DrlgLevelStrc
 {
     char _unk0x00[0x48];
     void* p48;                          // 0x48
@@ -73,11 +72,12 @@ void sub_0000000140B815D0(void*, int, int, void*, int);   // 0x0000000140B815D0
 void* sub_0000000140B818B0(void*, int, int);   // 0x0000000140B818B0
 void sub_0000000140B81950(Object_140B81950*, void*, int);   // 0x0000000140B81950
 void sub_0000000140B82960(Object_140B82960*, int, int);   // 0x0000000140B82960
-void sub_0000000140B8DBC0(void*, Object_140B8DBC0*);   // 0x0000000140B8DBC0
+void sub_0000000140B8DBC0(void*, D2DrlgLevelStrc*);   // 0x0000000140B8DBC0
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x0000000140B7F480
-void sub_0000000140B7F480(unsigned char nArg1, Object_140B7F480* pArg2)
+void sub_0000000140B7F480(unsigned char nArg1, D2DrlgLevelStrc* pArg2)
 {
     Object_140B7F480_1* pLocal1 = (Object_140B7F480_1*)pArg2->p98;
     int nLocal2 = pLocal1->n1F8;
@@ -106,7 +106,7 @@ void sub_0000000140B7F480(unsigned char nArg1, Object_140B7F480* pArg2)
     }
     if (!nLocal3)
     {
-        sub_0000000140B8DBC0(pLocal1, (Object_140B8DBC0*)pArg2);
+        sub_0000000140B8DBC0(pLocal1, (D2DrlgLevelStrc*)pArg2);
     }
     sub_0000000140B6F4B0((Object_140B6F4B0*)pArg2);
     Object_140B7F480_3 tLocal14;

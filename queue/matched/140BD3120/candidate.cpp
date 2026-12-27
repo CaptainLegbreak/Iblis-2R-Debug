@@ -14,7 +14,7 @@ bool sub_000000014037A990(D2AssertSite*, const char*, ...);   // 0x000000014037A
 
 struct D2AssertSite;
 struct Object_1409F4B40;
-struct Object_140A70A30;
+struct D2InventoryStrc;
 struct Object_140C9ED20;
 struct UNIT;
 struct Object_140BD3120;
@@ -37,7 +37,8 @@ struct Object_140BD3120_1
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
-void* sub_0000000140A70A30(Object_140A70A30*);   // 0x0000000140A70A30
+void* sub_0000000140A70A30(D2InventoryStrc*);   // 0x0000000140A70A30
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140A728E0(void*);   // 0x0000000140A728E0
 int sub_0000000140BD30A0(void*, UNIT*, void*, int, int, int);   // 0x0000000140BD30A0
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
@@ -51,7 +52,7 @@ int PLRSAVE_WriteCorpseSection(void* pArg1, void* pArg2, Object_140BD3120* pArg3
     void* pLocal2 = 0;
     unsigned short nLocal3 = 0;
     void* pLocal4 = UNITS_GetInventory((Object_1409F4B40*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0x9D5);
-    void* pLocal5 = sub_0000000140A70A30((Object_140A70A30*)pLocal4);
+    void* pLocal5 = sub_0000000140A70A30((D2InventoryStrc*)pLocal4);
     if (pLocal5)
     {
         int nLocal6 = sub_0000000140A728E0(pLocal5);

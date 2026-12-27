@@ -1,6 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_140EC7DE0;
+struct D2AiControlStrc;
 struct Object_140EC7DE0_1;
 struct Object_140EC7DE0_2;
 struct UNIT;
@@ -13,13 +13,13 @@ struct Object_140EC7DE0_2
 };
 struct Object_140EC7DE0_1
 {
-    Object_140EC7DE0* p00;                  // 0x00
+    D2AiControlStrc* p00;               // 0x00
     char _unk0x08[0x8];
     void* p10;                              // 0x10
     char _unk0x18[0x10];
     Object_140EC7DE0_2* p28;                // 0x28
 };
-struct Object_140EC7DE0
+struct D2AiControlStrc
 {
     int n00;                                // 0x00
     char _unk0x04[0x48];
@@ -27,15 +27,17 @@ struct Object_140EC7DE0
 };
 
 void sub_0000000140CC00A0(void*, void*, void*, int);   // 0x0000000140CC00A0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140CC7D20(void*, void*, unsigned char, int, void*, int, int, unsigned char);   // 0x0000000140CC7D20
 // iblis: differs this caller does not show the class behind the pointer
 void sub_0000000140CC98F0(void*, void*, int);   // 0x0000000140CC98F0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140ECE8A0(void*, UNIT*);   // 0x0000000140ECE8A0
 
 // 0x0000000140EC7DE0
 void sub_0000000140EC7DE0(void* pArg1, UNIT* pArg2, Object_140EC7DE0_1* pArg3)
 {
-    Object_140EC7DE0* pLocal1 = pArg3->p00;
+    D2AiControlStrc* pLocal1 = pArg3->p00;
     Object_140EC7DE0_2* pLocal2 = pArg3->p28;
     if (pLocal1->n00 == 10 || pLocal1->n00 == 11)
     {

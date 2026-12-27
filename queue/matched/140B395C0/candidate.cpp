@@ -8,7 +8,7 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_1409AD400;
+struct D2DrlgLevelStrc;
 struct Object_140B395C0;
 struct Object_140B395C0_1;
 struct Object_140B395C0_1
@@ -18,12 +18,12 @@ struct Object_140B395C0_1
 };
 struct Object_140B395C0
 {
-    Object_1409AD400* p00;                  // 0x00
+    D2DrlgLevelStrc* p00;               // 0x00
     Object_140B395C0* p08;                  // 0x08
     char _unk0x10[0x10];
     Object_140B395C0_1* p20;                // 0x20
 };
-struct Object_1409AD400
+struct D2DrlgLevelStrc
 {
     char _unk0x00[0x60];
     void* p60;                              // 0x60
@@ -33,13 +33,14 @@ struct Object_1409AD400
 
 void sub_00000001409A7A00();   // 0x00000001409A7A00
 void sub_00000001409AC000();   // 0x00000001409AC000
-void* sub_00000001409AD400(unsigned char, Object_1409AD400*);   // 0x00000001409AD400
+void* sub_00000001409AD400(unsigned char, D2DrlgLevelStrc*);   // 0x00000001409AD400
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140B395C0
-void* sub_0000000140B395C0(unsigned char nArg1, Object_1409AD400* pArg2, int nArg3, int* pArg4, Object_140B395C0_1** pArg5)
+void* sub_0000000140B395C0(unsigned char nArg1, D2DrlgLevelStrc* pArg2, int nArg3, int* pArg4, Object_140B395C0_1** pArg5)
 {
     sub_00000001409AD400(nArg1, pArg2);
-    Object_1409AD400* pLocal1 = pArg2;
+    D2DrlgLevelStrc* pLocal1 = pArg2;
     Object_140B395C0* pLocal2 = pLocal1->p80;
     while (pLocal2 && pLocal2->p20->n2C != nArg3)
     {
@@ -47,7 +48,7 @@ void* sub_0000000140B395C0(unsigned char nArg1, Object_1409AD400* pArg2, int nAr
     }
     if (pLocal2)
     {
-        Object_1409AD400* pLocal3 = pLocal2->p00;
+        D2DrlgLevelStrc* pLocal3 = pLocal2->p00;
         Object_140B395C0* pLocal4 = pLocal3->p80;
         while (pLocal4 && pLocal4->p00 != pLocal1)
         {

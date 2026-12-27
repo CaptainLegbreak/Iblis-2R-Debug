@@ -8,7 +8,7 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_140B4EB00;
+struct D2DrlgLevelStrc;
 struct Object_140B6F300;
 struct Object_140B6F540;
 struct Object_140B7F950;
@@ -49,12 +49,15 @@ struct Object_140B6F540
 void sub_00000001409A7A00();   // 0x00000001409A7A00
 void sub_00000001409AC000();   // 0x00000001409AC000
 void sub_0000000140B4D7F0(void*, void*);   // 0x0000000140B4D7F0
-void sub_0000000140B4DF60(Object_140B4EB00*);   // 0x0000000140B4DF60
+void sub_0000000140B4DF60(D2DrlgLevelStrc*);   // 0x0000000140B4DF60
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140B6EE30(void*, void*, int, int, int);   // 0x0000000140B6EE30
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140B6F0C0(void*, void*, void*, int, int);   // 0x0000000140B6F0C0
 // iblis: differs this caller does not show the class behind the pointer
 void sub_0000000140B6F300(unsigned char, Object_140B6F300*, void*, void*, int, int, int);   // 0x0000000140B6F300
 void sub_0000000140B6F4B0(void*);   // 0x0000000140B6F4B0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140B6F540(Object_140B6F540*);   // 0x0000000140B6F540
 
 // 0x0000000140B7F950
@@ -101,5 +104,5 @@ void sub_0000000140B7F950(unsigned char nArg1, Object_140B6F540* pArg2)
     sub_0000000140B4D7F0(pLocal6, (void*)(long long)pLocal3->n14);
     void* pLocal7 = &pLocal4->n40;
     sub_0000000140B4D7F0(pLocal7, (void*)(long long)pLocal3->n18);
-    sub_0000000140B4DF60((Object_140B4EB00*)pArg2);
+    sub_0000000140B4DF60((D2DrlgLevelStrc*)pArg2);
 }

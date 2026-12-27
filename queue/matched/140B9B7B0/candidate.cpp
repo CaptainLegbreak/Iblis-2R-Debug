@@ -11,12 +11,12 @@ struct VerifySite { const char* szFile; int nLine; const char* szMessage; const 
 struct Object_14090C5E0;
 struct Object_14090DE40;
 struct Object_14090DE70;
-struct Object_140B9B7B0;
+struct D2GameStrc;
 struct Object_140B9B7B0_1;
-struct Object_140B9B7B0
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
     char _unk0x107[0x89];
     unsigned char n190;                 // 0x190
 };
@@ -39,12 +39,12 @@ void GAME_ActivateRoom(void*, void*);   // 0x0000000140B99740
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
 // 0x0000000140B9B7B0
-void sub_0000000140B9B7B0(Object_140B9B7B0* pArg1)
+void sub_0000000140B9B7B0(D2GameStrc* pArg1)
 {
 #line 1958 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Game.cpp"
     BC_VERIFY_TEXT(pArg1, "ptGame");
     int nLocal1 = 0;
-    for (; nLocal1 < (int)(long long)DataTablesGetNumActs(pArg1->n106); ++nLocal1)
+    for (; nLocal1 < (int)(long long)DataTablesGetNumActs(pArg1->gameVersion); ++nLocal1)
     {
         void* pLocal2 = &pArg1->n190;
         if (!((Object_140B9B7B0_1*)((Class_140BA3D00*)pLocal2)->operator[]((void*)(long long)nLocal1))->p00)

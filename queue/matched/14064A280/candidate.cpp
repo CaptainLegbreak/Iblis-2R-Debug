@@ -2,9 +2,8 @@
 
 struct D2InventoryStrc;
 struct D2UnitStrc;
-struct Object_1409F84E0;
-struct ROOM;
 struct UNIT;
+struct ROOM;
 struct UNIT
 {
     char _unk0x00[0xC];
@@ -23,11 +22,13 @@ void sub_00000001409F4720(UNIT*, int);   // 0x00000001409F4720
 void UNITS_SetUnitFlag04(UNIT*, int);   // 0x00000001409F4780
 void sub_00000001409F47E0(UNIT*, int);   // 0x00000001409F47E0
 void sub_00000001409F4840(void*, int);   // 0x00000001409F4840
-D2InventoryStrc* UnitGetInventoryEx(UNIT*, char const*, int);   // 0x00000001409F4B40
-void sub_00000001409F84E0(Object_1409F84E0*, void*, int, int);   // 0x00000001409F84E0
+D2InventoryStrc* UNITS_GetInventory(UNIT*, char const*, int);   // 0x00000001409F4B40
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_00000001409F84E0(UNIT*, void*, int, int);   // 0x00000001409F84E0
+// iblis: differs the types here are placeholders, and the code is the same
 void UNITS_BlockCollisionPath(UNIT*, ROOM*, int, int);   // 0x00000001409F85B0
 void UNITS_FreeCollisionPath(UNIT*);   // 0x00000001409F8660
-void sub_0000000140A40250(UNIT*, int, int);   // 0x0000000140A40250
+void ItemSetFlags(UNIT*, int, int);   // 0x0000000140A40250
 // iblis: differs the class name of a placeholder constructor is not the function's name
 int sub_0000000140A47350(UNIT*);   // 0x0000000140A47350
 void* sub_0000000140A6A5A0(UNIT*);   // 0x0000000140A6A5A0
@@ -48,7 +49,7 @@ void sub_000000014064A280(UNIT* pArg1, ROOM* pArg2, int nArg3, int nArg4, int nA
     switch ((unsigned int)pArg1->dwAnimMode)
     {
     case 5:
-        sub_00000001409F84E0((Object_1409F84E0*)pArg1, pArg2, nArg3, nArg4);
+        sub_00000001409F84E0((UNIT*)pArg1, pArg2, nArg3, nArg4);
         UNITS_BlockCollisionPath(pArg1, pArg2, nArg3, nArg4);
         sub_0000000140A81540(pArg1, pArg2);
         sub_00000001409F4720(pArg1, 0);
@@ -56,7 +57,7 @@ void sub_000000014064A280(UNIT* pArg1, ROOM* pArg2, int nArg3, int nArg4, int nA
         sub_00000001406528A0(pArg1);
         break;
     case 3:
-        sub_00000001409F84E0((Object_1409F84E0*)pArg1, pArg2, nArg3, nArg4);
+        sub_00000001409F84E0((UNIT*)pArg1, pArg2, nArg3, nArg4);
         UNITS_BlockCollisionPath(pArg1, pArg2, nArg3, nArg4);
         sub_0000000140A81540(pArg1, pArg2);
         sub_00000001409F4720(pArg1, 1);
@@ -80,11 +81,11 @@ void sub_000000014064A280(UNIT* pArg1, ROOM* pArg2, int nArg3, int nArg4, int nA
     sub_00000001409F4840(pArg1, 1);
     if (nArg6 != 0)
     {
-        sub_0000000140A40250(pArg1, 16, 1);
+        ItemSetFlags(pArg1, 16, 1);
         sub_0000000140910DA0(pArg1, 0, nullptr, nullptr);
         void* pLocal1 = sub_0000000140914660(64, 0, 4, UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 836));
         sub_0000000140911120(pArg1, pLocal1, 1);
-        if (sub_0000000140A47350(pArg1) && !UnitGetInventoryEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 841))
+        if (sub_0000000140A47350(pArg1) && !UNITS_GetInventory(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 841))
             sub_0000000140A6A5A0(pArg1);
     }
 }

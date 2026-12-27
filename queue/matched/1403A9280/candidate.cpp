@@ -1,7 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_1403A9280;
-struct Object_1403A9280
+struct D2SeedStrc;
+struct D2SeedStrc
 {
     unsigned int n00;                   // 0x00
     unsigned int n04;                   // 0x04
@@ -10,7 +10,7 @@ struct Object_1403A9280
 
 
 // 0x00000001403A9280
-unsigned int SEED_RollRandomNumber(Object_1403A9280* pArg1)
+unsigned int SEED_RollRandomNumber(D2SeedStrc* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)pArg1->n00 * 0x6AC690C5 + (unsigned long long)pArg1->n04);
     pArg1->n04 = *(int*)((char*)&pLocal1 + 4);

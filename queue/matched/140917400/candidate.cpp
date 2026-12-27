@@ -7,10 +7,10 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Object_1403977E0;
-struct Object_140917400;
+struct D2StatListExStrc;
 struct Object_140917400_1;
 struct Object_140917400_2;
-struct Object_140917400
+struct D2StatListExStrc
 {
     char _unk0x00[0x1C];
     int n1C;                            // 0x1C
@@ -35,7 +35,7 @@ void* sub_000000014091DBC0(void*, void*);   // 0x000000014091DBC0
 void* sub_0000000140922B20(int**, int*, int*);   // 0x0000000140922B20
 
 // 0x0000000140917400
-void sub_0000000140917400(unsigned char nArg1, Object_140917400* pArg2, int nArg3)
+void sub_0000000140917400(unsigned char nArg1, D2StatListExStrc* pArg2, int nArg3)
 {
 #line 227 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
     D2_ASSERT_TEXT(pArg2->n1C & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");

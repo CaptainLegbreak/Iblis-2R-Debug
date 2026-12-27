@@ -6,23 +6,22 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_140D99D20;
+struct D2GameStrc;
 struct ROOM;
 struct UNIT;
-struct Object_140D90B10;
-struct Object_140D90B10_1;
+struct D2ObjectsTxt;
 struct Object_140D90B10_2;
-struct Object_140D90B10
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
-struct Object_140D90B10_1
+struct D2ObjectsTxt
 {
     char _unk0x00[0x85];
     unsigned char a85[11];
-    int n90;                            // 0x90
-    int n94;                            // 0x94
+    int nSizeX;                         // 0x90
+    int nSizeY;                         // 0x94
 };
 struct Object_140D90B10_2
 {
@@ -33,27 +32,31 @@ struct Object_140D90B10_2
 };
 
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 void* DUNGEON_GetRoomCoordinates(void*, void*);   // 0x000000014090B9F0
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void sub_00000001409F4720(UNIT*, int);   // 0x00000001409F4720
 void* sub_0000000140A82780(unsigned char, int);   // 0x0000000140A82780
-void* sub_0000000140D93F90(Object_140D99D20*, int, int, int, ROOM*);   // 0x0000000140D93F90
+// iblis: differs the types here are placeholders, and the code is the same
+void* sub_0000000140D93F90(D2GameStrc*, int, int, int, ROOM*);   // 0x0000000140D93F90
 // iblis: differs the caller takes 8 bytes
-void* sub_0000000140D99D20(Object_140D99D20*, void*);   // 0x0000000140D99D20
+void* sub_0000000140D99D20(D2GameStrc*, void*);   // 0x0000000140D99D20
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140D90B10
-void* sub_0000000140D90B10(Object_140D90B10* ptGame, void* pArg2, unsigned char nArg3, int nArg4, unsigned short nArg5)
+void* sub_0000000140D90B10(D2GameStrc* ptGame, void* pArg2, unsigned char nArg3, int nArg4, unsigned short nArg5)
 {
 #line 1931 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
     D2_ASSERT_TEXT(ptGame, "ptGame");
 #line 1933 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
     D2_ASSERT_TEXT(nArg3 <= 128, "bDensity <= 128");
-    Object_140D90B10_1* pLocal2 = (Object_140D90B10_1*)sub_0000000140A82780(ptGame->n106, nArg4);
-    int nLocal3 = pLocal2->n90;
-    int nLocal4 = pLocal2->n94;
+    D2ObjectsTxt* pLocal2 = (D2ObjectsTxt*)sub_0000000140A82780(ptGame->gameVersion, nArg4);
+    int nLocal3 = pLocal2->nSizeX;
+    int nLocal4 = pLocal2->nSizeY;
     Object_140D90B10_2 tLocal5;
     DUNGEON_GetRoomCoordinates(pArg2, &tLocal5);
-    unsigned int nLocal6 = sub_0000000140491090(sub_0000000140D99D20((Object_140D99D20*)ptGame, pArg2), 100);
+    unsigned int nLocal6 = sub_0000000140491090(sub_0000000140D99D20((D2GameStrc*)ptGame, pArg2), 100);
     if (nLocal6 > (unsigned int)nArg5)
     {
         return 0;
@@ -62,7 +65,7 @@ void* sub_0000000140D90B10(Object_140D90B10* ptGame, void* pArg2, unsigned char 
     void* pLocal1 = 0;
     while (nLocal7 > 0)
     {
-        pLocal1 = sub_0000000140D93F90((Object_140D99D20*)ptGame, nArg4, nLocal3, nLocal4, (ROOM*)pArg2);
+        pLocal1 = sub_0000000140D93F90((D2GameStrc*)ptGame, nArg4, nLocal3, nLocal4, (ROOM*)pArg2);
         if (pLocal1)
         {
             sub_00000001409F4720((UNIT*)pLocal1, pLocal2->a85[UnitGetMode((UNIT const*)pLocal1)]);

@@ -1,7 +1,7 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
 
-struct Object_14048A6E0;
+struct D2SkillsTxt;
 struct Object_14048A6E0_1;
 struct Object_140AE6180;
 struct UNIT;
@@ -18,7 +18,7 @@ struct Object_14048A6E0_1
     int _unk0x2C;
     void* _unk0x30[6];
 };
-struct Object_14048A6E0
+struct D2SkillsTxt
 {
     char _unk0x00[0x24];
     unsigned char an24[1];                  // 0x24
@@ -40,9 +40,10 @@ int sub_0000000140367E00();   // 0x0000000140367E00
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
-int sub_000000014039D460(void*, int, int, int, int);   // 0x000000014039D460
+int CUNIT_IsUnitSelectable(void*, int, int, int, int);   // 0x000000014039D460
 void* UnitGetCenterRoom();   // 0x000000014039E720
 int sub_000000014048A660(unsigned char, void*, void*);   // 0x000000014048A660
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014048CC60(void*);   // 0x000000014048CC60
 void sub_000000014048CD00(void*);   // 0x000000014048CD00
 void* sub_000000014048D3C0(void*);   // 0x000000014048D3C0
@@ -50,6 +51,7 @@ void* sub_000000014048D3C0(void*);   // 0x000000014048D3C0
 void* sub_000000014048D490(void*);   // 0x000000014048D490
 // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 int sub_00000001409A27E0(void*, int, int);   // 0x00000001409A27E0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
@@ -58,7 +60,7 @@ int sub_0000000140A45AB0(unsigned char, int);   // 0x0000000140A45AB0
 int sub_0000000140AE6180(unsigned char, Object_140AE6180*);   // 0x0000000140AE6180
 
 // 0x000000014048A6E0
-void* sub_000000014048A6E0(unsigned char nArg1, void* pArg2, UNIT* pArg3, int* pArg4, int* pArg5, Object_14048A6E0* pArg6)
+void* sub_000000014048A6E0(unsigned char nArg1, void* pArg2, UNIT* pArg3, int* pArg4, int* pArg5, D2SkillsTxt* pArg6)
 {
     if (pArg3 && pArg6->an24[3] & gdwBitMasks[0] && UnitIsDead(pArg3))
         return pArg3;
@@ -105,7 +107,7 @@ void* sub_000000014048A6E0(unsigned char nArg1, void* pArg2, UNIT* pArg3, int* p
     {
         UNIT* pLocal10 = *pLocal8;
         int nLocal11 = sub_00000001409A27E0(pLocal10, *pArg4, *pArg5);
-        if (sub_000000014039D460(pLocal10, 0, 0, -1, nLocal3) && nLocal11 < nLocal6)
+        if (CUNIT_IsUnitSelectable(pLocal10, 0, 0, -1, nLocal3) && nLocal11 < nLocal6)
         {
             pArg3 = pLocal10;
             nLocal6 = nLocal11;

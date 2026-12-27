@@ -6,7 +6,6 @@ struct Object_140569C70;
 struct Object_140569C70_1;
 struct Object_140569C70_2;
 struct Object_140569C70_3;
-struct Object_140569C70_4;
 struct Object_140569C70_5;
 struct Object_140569C70
 {
@@ -31,7 +30,7 @@ struct Object_140569C70_3
     int n00;                            // 0x00
     unsigned char n04;                  // 0x04
 };
-struct Object_140569C70_4
+struct D2DataTablesStrc
 {
     char _unk0x00[0x2A8];
     void* p2A8;                         // 0x2A8
@@ -62,13 +61,14 @@ bool sub_0000000140B15C00(void*, void*, int);   // 0x0000000140B15C00
 unsigned short sub_0000000140B15DB0(void*, void*, int);   // 0x0000000140B15DB0
 int sub_0000000140B15E90(void*, void*, int);   // 0x0000000140B15E90
 void* sub_00000001419D95A0(void*, int, int);   // 0x00000001419D95A0
-float sub_000000014294E2D0(void*, ...);   // 0x000000014294E2D0
+float Text(void*, ...);   // 0x000000014294E2D0
 void sub_000000014295CBA0(int, void*, unsigned char);   // 0x000000014295CBA0
 void sub_000000014295CC70();   // 0x000000014295CC70
 void sub_000000014295D0A0(int, float);   // 0x000000014295D0A0
 void sub_0000000142995CA0(int, int);   // 0x0000000142995CA0
 void sub_0000000142995E00(int);   // 0x0000000142995E00
 bool sub_00000001439BA440(void*, unsigned char);   // 0x00000001439BA440
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001439BA750(Object_1439BA750*, void*);   // 0x00000001439BA750
 
 // 0x0000000140569C70
@@ -78,11 +78,11 @@ void sub_0000000140569C70(Object_140569C70* pArg1, void* pArg2, void* pArg3)
     sub_00000001439BA440(pLocal1, 1);
     sub_000000014295CBA0(3, 0, 0);
     sub_000000014295D0A0(0, 220.0f);
-    sub_000000014294E2D0((void*)"State");
+    Text((void*)"State");
     sub_000000014295CC70();
-    sub_000000014294E2D0((void*)"Server");
+    Text((void*)"Server");
     sub_000000014295CC70();
-    sub_000000014294E2D0((void*)"Client");
+    Text((void*)"Client");
     sub_000000014295CC70();
     Object_140569C70_1 tLocal2;
     sub_0000000140571870(&tLocal2);
@@ -118,7 +118,7 @@ void sub_0000000140569C70(Object_140569C70* pArg1, void* pArg2, void* pArg3)
             }
         }
     }
-    Object_140569C70_4* pLocal13 = (Object_140569C70_4*)DataTablesGetInstance(pArg1->n400);
+    D2DataTablesStrc* pLocal13 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->n400);
     void* pLocal14 = &tLocal2;
     void* pLocal15;
     sub_0000000140577740(pLocal14, &pLocal15);
@@ -142,16 +142,16 @@ void sub_0000000140569C70(Object_140569C70* pArg1, void* pArg2, void* pArg3)
         }
         if (pLocal19->f04 > 1.1920929e-07f)
         {
-            sub_000000014294E2D0((void*)"%s (%.2f)", pLocal20, (double)pLocal19->f04);
+            Text((void*)"%s (%.2f)", pLocal20, (double)pLocal19->f04);
         }
         else
         {
-            sub_000000014294E2D0((void*)"%s", pLocal20);
+            Text((void*)"%s", pLocal20);
         }
         sub_000000014295CC70();
-        sub_000000014294E2D0((void*)"%s", pLocal19->n00 ? (void*)"On" : (void*)"Off");
+        Text((void*)"%s", pLocal19->n00 ? (void*)"On" : (void*)"Off");
         sub_000000014295CC70();
-        sub_000000014294E2D0((void*)"%s", pLocal19->n01 ? (void*)"On" : (void*)"Off");
+        Text((void*)"%s", pLocal19->n01 ? (void*)"On" : (void*)"Off");
         sub_000000014295CC70();
         if (nLocal22)
         {

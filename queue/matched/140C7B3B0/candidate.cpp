@@ -16,7 +16,6 @@ struct Object_140C7B3B0;
 struct Object_140C7B3B0_1;
 struct Object_140C7B3B0_2;
 struct Object_140C7B3B0_3;
-struct Object_140C7B3B0_4;
 struct Object_140C7B3B0_5;
 struct Object_140C7B3B0_6;
 struct Object_140C7B3B0_7;
@@ -50,7 +49,7 @@ struct Object_140C7B3B0_3
     int n04;                            // 0x04
     unsigned char n08;                  // 0x08
 };
-struct Object_140C7B3B0_4
+struct UNIT
 {
     char _unk0x00[0xE8];
     int nE8;                            // 0xE8
@@ -112,7 +111,7 @@ void* sub_00000001419F3B90(Object_1419F3B90*);   // 0x00000001419F3B90
 void BitBufferPushInt(Object_1419F3BD0*, int, unsigned long long, void*, int);   // 0x00000001419F3BD0
 
 // 0x0000000140C7B3B0
-void SCMD_SendMonsterAssign(void* pArg1, Object_140C7B3B0_4* pArg2)
+void SCMD_SendMonsterAssign(void* pArg1, UNIT* pArg2)
 {
     if (!pArg2 || UnitGetType((UNIT*)pArg2) != 1)
     {

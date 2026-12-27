@@ -6,7 +6,7 @@ struct D2UnitStrc;
 struct Game;
 struct Object_140C9ED20;
 struct Object_140D81190;
-struct Object_140E11A40;
+struct D2QuestDataStrc;
 struct Object_140E11B00;
 struct ROOM;
 struct UNIT;
@@ -30,12 +30,12 @@ struct D2MonsterModeEvent
 {
     void* _unk0x00[6];
 };
-struct Object_140E11A40
+struct D2QuestDataStrc
 {
     char _unk0x00[0x8];
-    Object_140C9ED20* p08;                  // 0x08
+    Object_140C9ED20* pGame;            // 0x08
     char _unk0x10[0x10];
-    unsigned char n20;                      // 0x20
+    unsigned char tState;               // 0x20
 };
 struct Object_140C9ED20
 {
@@ -48,27 +48,31 @@ int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void UNITS_FreeCollisionPath(UNIT*);   // 0x00000001409F8660
 void UNITROOM_RemoveUnitFromRoom(D2UnitStrc*);   // 0x0000000140A81840
-void sub_0000000140C16DB0(UNIT*, int, D2MonsterModeEvent*);   // 0x0000000140C16DB0
+// iblis: differs the types here are placeholders, and the code is the same
+void MONSTERMODE_GetModeChangeInfo(UNIT*, int, D2MonsterModeEvent*);   // 0x0000000140C16DB0
+// iblis: differs the types here are placeholders, and the code is the same
 void D2GAME_ModeChange(D2GameStrc*, D2MonsterModeEvent*, int);   // 0x0000000140C16F40
+// iblis: differs the types here are placeholders, and the code is the same
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 void sub_0000000140D81190(Object_140D81190*, unsigned short, unsigned short, unsigned char);   // 0x0000000140D81190
 void sub_0000000140E07DF0(UNIT*, unsigned char);   // 0x0000000140E07DF0
-void sub_0000000140E11A40(Object_140E11A40*, UNIT*);   // 0x0000000140E11A40
+void sub_0000000140E11A40(D2QuestDataStrc*, UNIT*);   // 0x0000000140E11A40
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E11B00
-void sub_0000000140E11B00(Object_140E11A40* pArg1)
+void sub_0000000140E11B00(D2QuestDataStrc* pArg1)
 {
-    Object_140E11B00* pLocal1 = (Object_140E11B00*)(&pArg1->n20);
+    Object_140E11B00* pLocal1 = (Object_140E11B00*)(&pArg1->tState);
     if (pLocal1->n91 && pLocal1->n84 != 2)
     {
-        UNIT* pLocal2 = (UNIT*)SUNIT_GetServerUnit(pArg1->p08, 1, pLocal1->n94);
+        UNIT* pLocal2 = (UNIT*)SUNIT_GetServerUnit(pArg1->pGame, 1, pLocal1->n94);
         if (pLocal2)
         {
             sub_0000000140E07DF0(pLocal2, 1);
             D2MonsterModeEvent tLocal3;
-            sub_0000000140C16DB0(pLocal2, 12, &tLocal3);
-            D2GAME_ModeChange((D2GameStrc*)pArg1->p08, &tLocal3, 1);
+            MONSTERMODE_GetModeChangeInfo(pLocal2, 12, &tLocal3);
+            D2GAME_ModeChange((D2GameStrc*)pArg1->pGame, &tLocal3, 1);
             int nLocal4 = pLocal1->n94;
             int nLocal5 = UnitGetType(pLocal2);
             ROOM* pLocal6 = UnitGetRoom(pLocal2);
@@ -77,21 +81,21 @@ void sub_0000000140E11B00(Object_140E11A40* pArg1)
             UNITROOM_RemoveUnitFromRoom((D2UnitStrc*)pLocal2);
         }
         else
-            sub_0000000140D81190((Object_140D81190*)pArg1->p08, 1, 512, 4);
+            sub_0000000140D81190((Object_140D81190*)pArg1->pGame, 1, 512, 4);
         pLocal1->n91 = 0;
     }
     if (pLocal1->n93)
     {
-        UNIT* pLocal7 = (UNIT*)SUNIT_GetServerUnit(pArg1->p08, 1, pLocal1->n9C);
+        UNIT* pLocal7 = (UNIT*)SUNIT_GetServerUnit(pArg1->pGame, 1, pLocal1->n9C);
         if (pLocal7)
         {
             sub_0000000140E11A40(pArg1, pLocal7);
-            Unit* pLocal8 = (Unit*)SUNIT_GetServerUnit(pArg1->p08, 2, pLocal1->n11C);
+            Unit* pLocal8 = (Unit*)SUNIT_GetServerUnit(pArg1->pGame, 2, pLocal1->n11C);
             if (pLocal8)
-                EVENT_SetEvent((Game*)pArg1->p08, pLocal8, 7, pArg1->p08->n170 + 1, 0, 0, 0);
+                EVENT_SetEvent((Game*)pArg1->pGame, pLocal8, 7, pArg1->pGame->n170 + 1, 0, 0, 0);
         }
         else
-            sub_0000000140D81190((Object_140D81190*)pArg1->p08, 1, 514, 4);
+            sub_0000000140D81190((Object_140D81190*)pArg1->pGame, 1, 514, 4);
         pLocal1->n93 = 0;
     }
     if (pLocal1->n88 == 0)

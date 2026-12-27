@@ -22,17 +22,18 @@ enum
 };
 struct D2StatListStrc;
 struct D2UnitStrc;
-struct Object_140914A40;
 struct UNIT;
 
 void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
+// iblis: differs the types here are placeholders, and the code is the same
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
-void sub_0000000140914A40(Object_140914A40*, int);   // 0x0000000140914A40
+void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
+// iblis: differs the types here are placeholders, and the code is the same
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
 // iblis: differs its verified types are not declared in this unit
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 void sub_00000001409D1D40(void*, int, int);   // 0x00000001409D1D40
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitTestFlag(void*, int);   // 0x00000001409F3900
@@ -63,9 +64,9 @@ void sub_0000000140C9E540(UNIT* pArg1, unsigned char nArg2, int nArg3)
         BC_VERIFY(hList);
         if (hList)
         {
-            sub_0000000140914A40((Object_140914A40*)hList, 105);
+            sub_0000000140914A40((D2StatListStrc*)hList, 105);
             sub_0000000140911120(pArg1, hList, 1);
-            STATES_ToggleState(pArg1, 105, 1);
+            SKILLS_GetPassiveState(pArg1, 105, 1);
         }
     }
     else

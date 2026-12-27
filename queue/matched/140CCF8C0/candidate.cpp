@@ -10,7 +10,7 @@ struct UNIT;
 struct Object_140CCF8C0;
 struct Object_140CCF8C0_1;
 struct Object_140CCF8C0_2;
-struct Object_140CCF8C0_3;
+struct D2SkillsTxt;
 struct Object_140CCF8C0_4;
 struct Object_140CCF8C0_5;
 struct Object_140CCF8C0
@@ -25,7 +25,7 @@ struct Object_140CCF8C0_2
 {
     int n00;                            // 0x00
 };
-struct Object_140CCF8C0_3
+struct D2SkillsTxt
 {
     char _unk0x00[0x24];
     unsigned char a24[1];
@@ -40,7 +40,8 @@ struct Object_140CCF8C0_5
 };
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D4600(void*, Object_1409D4600*);   // 0x00000001409D4600
 void* sub_00000001409D4A50(void*, int, int);   // 0x00000001409D4A50
 int sub_00000001409D56A0(UNIT*, Object_1409D5AE0*);   // 0x00000001409D56A0
@@ -57,6 +58,7 @@ int ClientGetState(void*);   // 0x0000000140C83BF0
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140CCE110(unsigned int);   // 0x0000000140CCE110
 int sub_0000000140CCE200(D2GameStrc*, void*, int, int, int);   // 0x0000000140CCE200
 
@@ -82,7 +84,7 @@ int sub_0000000140CCF8C0(void* pArg1, void* pArg2, Object_140CCF8C0* pArg3, Obje
         return 1;
     }
     void* pLocal1 = SUNIT_GetServerUnit((Object_140C9ED20*)pArg1, pArg5->n00, pArg4->n00);
-    if (pLocal1 && StatsGetState((UNIT*)pLocal1, 143))
+    if (pLocal1 && StatsGetState_1409D1C80((UNIT*)pLocal1, 143))
     {
         void* pLocal2 = SUNIT_GetOwner((D2GameStrc*)pArg1, (UNIT*)pLocal1);
         if (pLocal2)
@@ -103,7 +105,7 @@ int sub_0000000140CCF8C0(void* pArg1, void* pArg2, Object_140CCF8C0* pArg3, Obje
         return nLocal3;
     }
     int nLocal4 = sub_00000001409D56A0((UNIT*)pArg2, (Object_1409D5AE0*)pArg3->p00);
-    Object_140CCF8C0_3* pLocal5 = (Object_140CCF8C0_3*)SKILLS_GetSkillsTxtRecordFromSkill(pArg3->p00);
+    D2SkillsTxt* pLocal5 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(pArg3->p00);
     if (!pLocal5)
     {
         return 2;

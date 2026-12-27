@@ -2,7 +2,7 @@
 
 struct D2GameStrc;
 struct D2SeedStrc;
-struct Object_140EF06D0;
+struct D2AiTickStrc;
 struct Object_140EF06D0_1;
 struct ROOM;
 struct UNIT;
@@ -17,44 +17,47 @@ struct Object_140EF06D0_1
     char _unk0x9E[0x4];
     short anA2[1];                          // 0xA2
 };
-struct Object_140EF06D0
+struct D2AiTickStrc
 {
-    void* p00;                              // 0x00
+    void* ptAiControl;                  // 0x00
     char _unk0x08[0x20];
-    Object_140EF06D0_1* p28;                // 0x28
+    Object_140EF06D0_1* ptStats;        // 0x28
     char _unk0x30[0x8];
-    unsigned char n38;                      // 0x38
+    unsigned char nDifficulty;          // 0x38
 };
 
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409A26A0(UNIT*, UNIT*);   // 0x00000001409A26A0
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
-int sub_0000000140C9DF60(void*, void*, void*, int, int, int, int);   // 0x0000000140C9DF60
+int PlayerTrackMovement_ValidateMove(void*, void*, void*, int, int, int, int);   // 0x0000000140C9DF60
 // iblis: differs the class name of a placeholder constructor is not the function's name
-void* sub_0000000140CC44A0(void*);   // 0x0000000140CC44A0
+void* AIGENERAL_GetMinionOwner(void*);   // 0x0000000140CC44A0
 void* sub_0000000140CC81C0(void*, void*, void*, void*, void*, int, unsigned char);   // 0x0000000140CC81C0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140CC88D0(void*, UNIT*, UNIT*, unsigned char, int);   // 0x0000000140CC88D0
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 int sub_0000000140ED5350(void*, void*, void*, void*, int, void*, int, int);   // 0x0000000140ED5350
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140ED56E0(void*, void*, void*, int, int, int, unsigned char);   // 0x0000000140ED56E0
 
 // 0x0000000140EF06D0
-void sub_0000000140EF06D0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF06D0* pArg3)
+void sub_0000000140EF06D0(D2GameStrc* pArg1, UNIT* pArg2, D2AiTickStrc* pArg3)
 {
-    UNIT* pLocal1 = (UNIT*)sub_0000000140CC44A0(pArg2);
+    UNIT* pLocal1 = (UNIT*)AIGENERAL_GetMinionOwner(pArg2);
     if (!pLocal1)
     {
         sub_0000000140CC9980(pArg1, pArg2, 10);
         return;
     }
-    void* pLocal2 = pArg3->p00;
+    void* pLocal2 = pArg3->ptAiControl;
     D2SeedStrc* pLocal3 = UNITS_GetSeed(pArg2);
-    Object_140EF06D0_1* pLocal4 = pArg3->p28;
-    unsigned char nLocal5 = pArg3->n38;
+    Object_140EF06D0_1* pLocal4 = pArg3->ptStats;
+    unsigned char nLocal5 = pArg3->nDifficulty;
     int nLocal6;
     int nLocal7;
     UNIT* pLocal8 = (UNIT*)sub_0000000140CC81C0(pArg1, pArg2, pLocal2, &nLocal6, &nLocal7, 24, nLocal5);
@@ -69,7 +72,7 @@ void sub_0000000140EF06D0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF06D0* pArg
     ROOM* pLocal10;
     int nLocal11;
     int nLocal12;
-    if (nLocal9 > pLocal4->an9C[(unsigned long long)(unsigned int)nLocal5] && (nLocal12 = UnitGetGameY(pLocal1), (nLocal11 = UnitGetGameX(pLocal1), (pLocal10 = UnitGetRoom(pLocal1), sub_0000000140C9DF60(pArg1, pArg2, pLocal10, nLocal11, nLocal12, 0, 0)))))
+    if (nLocal9 > pLocal4->an9C[(unsigned long long)(unsigned int)nLocal5] && (nLocal12 = UnitGetGameY(pLocal1), (nLocal11 = UnitGetGameX(pLocal1), (pLocal10 = UnitGetRoom(pLocal1), PlayerTrackMovement_ValidateMove(pArg1, pArg2, pLocal10, nLocal11, nLocal12, 0, 0)))))
     {
         sub_0000000140CC9980(pArg1, pArg2, 25);
         return;

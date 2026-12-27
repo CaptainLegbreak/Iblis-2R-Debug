@@ -5,15 +5,14 @@ struct D2UnitStrc;
 struct Object_140656C00;
 struct Object_14088DBF0;
 struct Object_1409F4B40;
-struct Object_140A6D450;
+struct D2InventoryStrc;
 struct UNIT;
-struct Object_140724A10;
 struct Object_140724A10_1;
 struct Object_140724A10_2;
 struct Object_140724A10_3;
 struct Object_140724A10_4;
 struct Object_140724A10_5;
-struct Object_140724A10
+struct D2ItemsTxt
 {
     char _unk0x00[0x12C];
     unsigned char n12C;                 // 0x12C
@@ -50,6 +49,7 @@ int sub_0000000140368D00();   // 0x0000000140368D00
 bool sub_000000014039CF30(int);   // 0x000000014039CF30
 unsigned char sub_00000001404032B0(int);   // 0x00000001404032B0
 void sub_0000000140482AE0(unsigned char, int, int, int, int, int, int, int, int, void*, void*, void*);   // 0x0000000140482AE0
+// iblis: differs the types here are placeholders, and the code is the same
 void UNITSND_PlayPlayerSpeech(void*, unsigned short);   // 0x00000001404B17B0
 void UNITSND_PlayEventSound(int, unsigned char, unsigned short);   // 0x00000001404B2240
 int sub_00000001405111B0(UNIT*, int, int);   // 0x00000001405111B0
@@ -75,7 +75,8 @@ void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 int sub_00000001409F7610(void*);   // 0x00000001409F7610
 // iblis: differs structs passed by value are written the way the compiler passes them
 int ITEMSIsA(UNIT*, int);   // 0x0000000140A411A0
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140A6E210(void*, int);   // 0x0000000140A6E210
 
 // 0x0000000140724A10
@@ -87,7 +88,7 @@ void sub_0000000140724A10(void* pArg1, int nArg2, unsigned char nArg3)
         return;
     }
     void* pLocal2 = UNITS_GetInventory((Object_1409F4B40*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 624);
-    if (INVENTORYGetHandItem((Object_140A6D450*)pLocal2))
+    if (INVENTORYGetHandItem((D2InventoryStrc*)pLocal2))
     {
         return;
     }
@@ -117,7 +118,7 @@ void sub_0000000140724A10(void* pArg1, int nArg2, unsigned char nArg3)
     {
         int nLocal6 = UnitGetClassEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 657);
         unsigned char nLocal7 = UnitGetGameVersion((UNIT const*)pLocal3);
-        Object_140724A10* pLocal8 = (Object_140724A10*)DataTables_GetItemsTxt(nLocal7, nLocal6);
+        D2ItemsTxt* pLocal8 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal7, nLocal6);
         if (!pLocal8 || !pLocal8->n12C)
         {
             UNITSND_PlayPlayerSpeech(pLocal1, 21);

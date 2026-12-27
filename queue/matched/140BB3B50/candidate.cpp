@@ -10,24 +10,17 @@ struct D2CoordStrc;
 struct D2GameStrc;
 struct D2ItemSpotStrc;
 struct D2ItemsTable;
-struct Object_1409F6C50;
-struct Object_1409F6DB0;
-struct Object_1409F7650;
+struct UNIT;
 struct Object_1409F7650_1;
-struct Object_1409F84E0;
 struct Object_140A6A180;
 struct Object_140BAD3B0_1;
 struct Object_140BBA490;
-struct Object_140BBA490_2;
-struct Object_140C09890;
 struct ROOM;
-struct UNIT;
 struct Object_140BB3B50;
-struct Object_140BB3B50_1;
 struct Object_140BB3B50_2;
 struct Object_140BB3B50_3;
 struct Object_140BB3B50_4;
-struct Object_140BB3B50_5;
+struct D2RecipeStrc;
 struct Object_140BB3B50_6;
 struct Object_140BB3B50_7;
 struct Object_140BB3B50_8;
@@ -40,10 +33,10 @@ struct Object_140BB3B50
     int n00;                            // 0x00
     int n04;                            // 0x04
 };
-struct Object_140BB3B50_1
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140BB3B50_2
 {
@@ -62,7 +55,7 @@ struct Object_140BB3B50_4
 {
     long long _unk0x00[32];
 };
-struct Object_140BB3B50_5
+struct D2RecipeStrc
 {
     char _unk0x00[0x14];
     unsigned char n14;                  // 0x14
@@ -117,9 +110,12 @@ int sub_0000000140547870(void*, void*, ...);   // 0x0000000140547870
 D2ItemsTable const* DATATBLS_GetItemsTable(unsigned char);   // 0x000000014095DFF0
 void* sub_00000001409A1B90(void*);   // 0x00000001409A1B90
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-void sub_00000001409F6C50(Object_1409F6C50*, int);   // 0x00000001409F6C50
-void sub_00000001409F6DB0(Object_1409F6DB0*, int);   // 0x00000001409F6DB0
-void UNITS_GetCoords(Object_1409F7650*, Object_1409F7650_1*);   // 0x00000001409F7650
+void sub_00000001409F6C50(UNIT*, int);   // 0x00000001409F6C50
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_00000001409F6DB0(UNIT*, int);   // 0x00000001409F6DB0
+// iblis: differs the types here are placeholders, and the code is the same
+void UNITS_GetCoords(UNIT*, Object_1409F7650_1*);   // 0x00000001409F7650
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int UNITS_ChangeAnimMode(void*, int);   // 0x00000001409F82D0
 void sub_0000000140A3F3F0(UNIT*, unsigned char);   // 0x0000000140A3F3F0
@@ -132,17 +128,20 @@ void* sub_0000000140B53F90(unsigned char, int);   // 0x0000000140B53F90
 int sub_0000000140B54030(unsigned char);   // 0x0000000140B54030
 void sub_0000000140BAD3B0(ROOM*, Object_140BAD3B0_1*, int, int, ROOM**);   // 0x0000000140BAD3B0
 void sub_0000000140BB82C0(void*, void*);   // 0x0000000140BB82C0
-int sub_0000000140BBA490(Object_140BBA490_2*, void*, Object_140BBA490*, int);   // 0x0000000140BBA490
+int sub_0000000140BBA490(D2GameStrc*, void*, Object_140BBA490*, int);   // 0x0000000140BBA490
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BBFFF0(void*);   // 0x0000000140BBFFF0
 UNIT* sub_0000000140C05420(D2GameStrc*, ROOM*, D2CoordStrc*, D2CoordStrc*, unsigned char);   // 0x0000000140C05420
-void sub_0000000140C099D0(Object_140C09890*, void*, Object_1409F84E0*, ROOM*, int, int);   // 0x0000000140C099D0
+void sub_0000000140C099D0(D2GameStrc*, void*, UNIT*, ROOM*, int, int);   // 0x0000000140C099D0
+// iblis: differs the types here are placeholders, and the code is the same
 bool ITEMMODE_MoveItems(UNIT*, D2ItemSpotStrc*, D2ItemSpotStrc*, int*, int*, unsigned long long, unsigned long long, bool);   // 0x0000000140C66C50
-void* sub_0000000140DB3170(void*, void*, void*, void*);   // 0x0000000140DB3170
+void* PLRTRADE_CreateCubeOutputs(void*, void*, void*, void*);   // 0x0000000140DB3170
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" char* strchr(const char*, int);
 int sub_0000000143A6B4B0(char const*);   // 0x0000000143A6B4B0
 
 // 0x0000000140BB3B50
-int sub_0000000140BB3B50(Object_140BB3B50_1* pArg1, void* pArg2, unsigned long long nArg3)
+int sub_0000000140BB3B50(D2GameStrc* pArg1, void* pArg2, unsigned long long nArg3)
 {
     void* pLocal1 = UnitGetRoom((UNIT*)pArg2);
     Object_140BB3B50 tLocal2;
@@ -163,9 +162,9 @@ int sub_0000000140BB3B50(Object_140BB3B50_1* pArg1, void* pArg2, unsigned long l
         return 0;
     }
     int nLocal4 = sub_0000000143A6B4B0((char const*)nArg3);
-    if (nLocal4 >= sub_0000000140B54030(pArg1->n106))
+    if (nLocal4 >= sub_0000000140B54030(pArg1->gameVersion))
     {
-        nLocal4 = sub_0000000140B54030(pArg1->n106) - 1;
+        nLocal4 = sub_0000000140B54030(pArg1->gameVersion) - 1;
     }
     int nLocal5 = 1;
     nArg3 = (unsigned long long)strchr((const char*)nArg3, 44);
@@ -174,12 +173,12 @@ int sub_0000000140BB3B50(Object_140BB3B50_1* pArg1, void* pArg2, unsigned long l
         ++nArg3;
         nLocal5 = sub_0000000143A6B4B0((char const*)nArg3);
     }
-    Object_140BB3B50_5* pLocal6 = (Object_140BB3B50_5*)sub_0000000140B53F90(pArg1->n106, nLocal4);
+    D2RecipeStrc* pLocal6 = (D2RecipeStrc*)sub_0000000140B53F90(pArg1->gameVersion, nLocal4);
     if (!pLocal6)
     {
         return 0;
     }
-    if (!sub_0000000140BBA490((Object_140BBA490_2*)pArg1, pArg2, (Object_140BBA490*)pLocal6, nLocal4))
+    if (!sub_0000000140BBA490((D2GameStrc*)pArg1, pArg2, (Object_140BBA490*)pLocal6, nLocal4))
     {
         return 0;
     }
@@ -203,7 +202,7 @@ int sub_0000000140BB3B50(Object_140BB3B50_1* pArg1, void* pArg2, unsigned long l
         }
         if (pLocal8->n0D == 255)
         {
-            Object_140BB3B50_7* pLocal10 = (Object_140BB3B50_7*)DATATBLS_GetItemsTable(pArg1->n106);
+            Object_140BB3B50_7* pLocal10 = (Object_140BB3B50_7*)DATATBLS_GetItemsTable(pArg1->gameVersion);
             Object_140BB3B50_6* pLocal11 = (Object_140BB3B50_6*)(&pLocal6->n14);
             int nLocal12 = 0;
             if (pLocal11->n00 & 1)
@@ -222,7 +221,7 @@ int sub_0000000140BB3B50(Object_140BB3B50_1* pArg1, void* pArg2, unsigned long l
                     {
                         int nLocal14 = pLocal11->n02;
                         int nLocal15 = sub_0000000140382210((void*)nLocal13);
-                        unsigned char nLocal16 = pArg1->n106;
+                        unsigned char nLocal16 = pArg1->gameVersion;
                         if (!sub_0000000140A40E20(nLocal16, nLocal15, nLocal14))
                         {
                             continue;
@@ -244,7 +243,7 @@ int sub_0000000140BB3B50(Object_140BB3B50_1* pArg1, void* pArg2, unsigned long l
     nLocal7 = 0;
     for (; nLocal7 < nLocal5; ++nLocal7)
     {
-        void* pLocal19 = sub_0000000140DB3170(pArg1, pArg2, pLocal6, &tLocal18);
+        void* pLocal19 = PLRTRADE_CreateCubeOutputs(pArg1, pArg2, pLocal6, &tLocal18);
         if (!pLocal19)
         {
             continue;
@@ -262,14 +261,14 @@ int sub_0000000140BB3B50(Object_140BB3B50_1* pArg1, void* pArg2, unsigned long l
         sub_0000000140A43DE0((UNIT*)pLocal19, 255);
         sub_0000000140A3F3F0((UNIT*)pLocal19, 0);
         UNITS_ChangeAnimMode(pLocal19, 3);
-        sub_00000001409F6C50((Object_1409F6C50*)pLocal19, 0);
-        sub_00000001409F6DB0((Object_1409F6DB0*)pLocal19, 0);
+        sub_00000001409F6C50((UNIT*)pLocal19, 0);
+        sub_00000001409F6DB0((UNIT*)pLocal19, 0);
         void* pLocal23;
-        UNITS_GetCoords((Object_1409F7650*)pArg2, (Object_1409F7650_1*)(&pLocal23));
+        UNITS_GetCoords((UNIT*)pArg2, (Object_1409F7650_1*)(&pLocal23));
         void* pLocal24 = UnitGetRoom((UNIT*)pArg2);
         Object_140BB3B50_12 tLocal26;
         void* pLocal25 = sub_0000000140C05420((D2GameStrc*)pArg1, (ROOM*)pLocal24, (D2CoordStrc*)(&pLocal23), (D2CoordStrc*)(&tLocal26), 1);
-        sub_0000000140C099D0((Object_140C09890*)pArg1, pArg2, (Object_1409F84E0*)pLocal19, (ROOM*)pLocal25, tLocal26.n00, tLocal26.n04);
+        sub_0000000140C099D0((D2GameStrc*)pArg1, pArg2, (UNIT*)pLocal19, (ROOM*)pLocal25, tLocal26.n00, tLocal26.n04);
     }
     return 1;
 }

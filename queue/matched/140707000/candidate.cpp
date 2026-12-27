@@ -2,10 +2,9 @@
 #include <cstring>
 
 struct D2SkillsTxt;
-struct Object_1401B5340;
+struct UNIT;
 struct Object_14057F5D0;
 struct Object_140707000;
-struct UNIT;
 struct Object_140707000
 {
     UNIT* p00;                              // 0x00
@@ -32,7 +31,7 @@ struct Object_14057F5D0
 struct UNIT
 {
     char _unk0x00[0x40];
-    void* p40;                              // 0x40
+    void* hAnimSequence;                // 0x40
 };
 struct D2SkillsTxt
 {
@@ -47,15 +46,20 @@ D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x0000000
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int sub_0000000140704960(UNIT*, int*, int*);   // 0x0000000140704960
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UNITS_GetCurrentSequenceFrame(UNIT const*);   // 0x00000001409F55C0
 void sub_00000001409F5610(void*, int);   // 0x00000001409F5610
+// iblis: differs the types here are placeholders, and the code is the same
 void UNITS_SetFrameCount(UNIT*, int);   // 0x00000001409F5E80
 void sub_00000001409F9160(void*, int);   // 0x00000001409F9160
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140707000
 int sub_0000000140707000(UNIT* pArg1, int nArg2, int nArg3)
@@ -71,7 +75,7 @@ int sub_0000000140707000(UNIT* pArg1, int nArg2, int nArg3)
         int nLocal5;
         if (!sub_0000000140704960(pArg1, &nLocal5, &nLocal4))
             return 0;
-        int nLocal6 = sub_0000000140AE7590(nLocal1, (Object_1401B5340*)pArg1, pLocal2->an190[0], nArg2, nArg3);
+        int nLocal6 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->an190[0], nArg2, nArg3);
         nLocal6 = nLocal6 < 1 ? 1 : nLocal6;
         Object_14057F5D0 tLocal7;
         sub_000000014057F5D0(&tLocal7);
@@ -87,10 +91,10 @@ int sub_0000000140707000(UNIT* pArg1, int nArg2, int nArg3)
         tLocal7.n5C = nLocal6;
         sub_000000014061AB90(&tLocal7, 0);
     }
-    if (UnitGetControl(sub_0000000140367E00()) != pArg1 && StatsGetState(pArg1, 216))
+    if (UnitGetControl(sub_0000000140367E00()) != pArg1 && StatsGetState_1409D1C80(pArg1, 216))
     {
         Object_140707000 tLocal8;
-        if ((tLocal8.p00 = pArg1)->p40)
+        if ((tLocal8.p00 = pArg1)->hAnimSequence)
         {
             sub_00000001409F9160(pArg1, 8);
             UNITS_SetFrameCount(pArg1, 7);

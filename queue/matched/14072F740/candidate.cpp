@@ -2,16 +2,14 @@
 
 struct D2SkillStrc;
 struct Object_1407210D0;
-struct Object_1407316C0_2;
 struct UNIT;
-struct Object_14072F740;
 struct Object_14072F740_1;
-struct Object_14072F740_2;
-struct Object_14072F740
+struct D2SkillsTxt;
+struct D2SkillStrc
 {
-    Object_14072F740_2* p00;            // 0x00
+    D2SkillsTxt* pSkillsTxt;            // 0x00
     char _unk0x08[0x1C];
-    int n24;                            // 0x24
+    int nParam1;                        // 0x24
     int n28;                            // 0x28
 };
 struct Object_14072F740_1
@@ -21,7 +19,7 @@ struct Object_14072F740_1
     int n0C;                            // 0x0C
     void* _unk0x10[1];
 };
-struct Object_14072F740_2
+struct D2SkillsTxt
 {
     short n00;                          // 0x00
 };
@@ -36,7 +34,8 @@ int sub_0000000140730BD0(UNIT*, void*);   // 0x0000000140730BD0
 void sub_0000000140730C20(void*, void*);   // 0x0000000140730C20
 void sub_00000001407311C0(UNIT*, int, int);   // 0x00000001407311C0
 int SKILLSBAR_UpdateLeap(void*, void*, int);   // 0x0000000140731360
-void sub_00000001407316C0(void*, Object_1407316C0_2*);   // 0x00000001407316C0
+void sub_00000001407316C0(void*, D2SkillStrc*);   // 0x00000001407316C0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 void sub_00000001409D5F20(D2SkillStrc*, int);   // 0x00000001409D5F20
 int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
@@ -45,11 +44,12 @@ int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void UNITS_SetSequenceSpeed(UNIT*, int);   // 0x00000001409F5560
 void* sub_0000000140A2E750();   // 0x0000000140A2E750
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014072F740
 int sub_000000014072F740(void* pArg1, int nArg2, int nArg3)
 {
-    Object_14072F740* pLocal1 = (Object_14072F740*)sub_00000001409D4A80(pArg1, nArg2, 0);
+    D2SkillStrc* pLocal1 = (D2SkillStrc*)sub_00000001409D4A80(pArg1, nArg2, 0);
     if (!pLocal1)
     {
         return 0;
@@ -61,7 +61,7 @@ int sub_000000014072F740(void* pArg1, int nArg2, int nArg3)
         nLocal3 = SKILLSBAR_UpdateLeap(pArg1, pLocal1, 1) ? true : false;
         if (nLocal3)
         {
-            sub_00000001407316C0(pArg1, (Object_1407316C0_2*)pLocal1);
+            sub_00000001407316C0(pArg1, (D2SkillStrc*)pLocal1);
         }
         else
         {
@@ -78,7 +78,7 @@ int sub_000000014072F740(void* pArg1, int nArg2, int nArg3)
             UNITS_SetSequenceSpeed((UNIT*)pArg1, 1);
             GFXUTIL_SetMotionVectorA(pArg1, 0, 0, 0);
             LogWrite("SkillsBar", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp", 955, "sBarDoLeap, Restoring anim state due to early abort flag");
-            sub_00000001407316C0(pArg1, (Object_1407316C0_2*)pLocal1);
+            sub_00000001407316C0(pArg1, (D2SkillStrc*)pLocal1);
         }
         unsigned char nLocal4 = UnitGetGameVersion((UNIT const*)pArg1);
         bool nLocal5 = UnitGetType((UNIT*)pArg1) == 1;
@@ -87,7 +87,7 @@ int sub_000000014072F740(void* pArg1, int nArg2, int nArg3)
         {
             return 1;
         }
-        sub_00000001407311C0((UNIT*)pArg1, pLocal1->n24, pLocal1->n28);
+        sub_00000001407311C0((UNIT*)pArg1, pLocal1->nParam1, pLocal1->n28);
         sub_00000001409D5F20((D2SkillStrc*)pLocal1, 0);
         return 1;
     }
@@ -98,7 +98,7 @@ int sub_000000014072F740(void* pArg1, int nArg2, int nArg3)
         Object_14072F740_1 tLocal7;
         sub_00000001407210D0((Object_1407210D0*)(&tLocal7));
         tLocal7.p00 = pArg1;
-        tLocal7.n08 = pLocal1->p00->n00;
+        tLocal7.n08 = pLocal1->pSkillsTxt->n00;
         tLocal7.n0C = 1;
         void* pLocal8 = sub_0000000140721DF0(sub_0000000140A2E750());
         sub_0000000140721CC0(pLocal8, &tLocal7);

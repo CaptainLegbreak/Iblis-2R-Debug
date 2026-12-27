@@ -7,7 +7,6 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2GameStrc;
-struct Object_140BE24C0;
 struct UNIT;
 struct Object_140E041B0;
 struct Object_140E041B0_1;
@@ -70,7 +69,8 @@ int RoomGetLevelID(void*);   // 0x000000014090C630
 void* DATATBLS_GetDifficultyLevelsTxtRecord(unsigned char, int);   // 0x0000000140924E60
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 unsigned char sub_0000000140ADC090(UNIT*);   // 0x0000000140ADC090
-int sub_0000000140BE24C0(Object_140BE24C0*);   // 0x0000000140BE24C0
+int sub_0000000140BE24C0(D2GameStrc*);   // 0x0000000140BE24C0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140C1DDE0(UNIT*);   // 0x0000000140C1DDE0
 void* sub_0000000140C99B60(void*, void*, void*);   // 0x0000000140C99B60
 // iblis: differs structs passed by value are written the way the compiler passes them
@@ -101,7 +101,7 @@ void MONSTER_GetPlayerCountBonus(Object_140E041B0_6* pArg1, Object_140E041B0_3* 
     }
     if (!tLocal1.p08->n87)
     {
-        int nLocal2 = sub_0000000140BE24C0((Object_140BE24C0*)pArg1);
+        int nLocal2 = sub_0000000140BE24C0((D2GameStrc*)pArg1);
         if (sub_0000000140ADC090((UNIT*)pArg4))
         {
             tLocal1.n00 = sub_0000000140D8A600((D2GameStrc*)pArg1, RoomGetLevelID(pArg3));

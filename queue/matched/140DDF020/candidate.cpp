@@ -1,5 +1,4 @@
 // Blood Oath: the warlock's pets take a part of the damage it would take.
-struct Object_1401B5340;
 struct UNIT;
 struct D2GameStrc
 {
@@ -84,14 +83,17 @@ void sub_0000000140DE4630(D2GameStrc*, UNIT*, UNIT*, void*);   // 0x0000000140DE
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
 int sub_0000000140D78400(UNIT*, int, unsigned char);   // 0x0000000140D78400
 int sub_0000000140D78350_GetPetTotal(UNIT*);   // 0x0000000140D78350
 void* sub_0000000140502C70(void*, void*, void*);   // 0x0000000140502C70
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014040F460(int, int, int, const char*, int);   // 0x000000014040F460
 // iblis: differs it returns a number, which is used here
 void* bcMax(void*, void*);   // 0x00000001404AA3B0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BC5D20(void*, void*, void*, int, void*);   // 0x0000000140BC5D20
 void sub_0000000140D780D0(D2GameStrc*, UNIT*, void*, void*, int, unsigned char);   // 0x0000000140D780D0
 void sub_0000000140D77FF0(D2GameStrc*, UNIT*, void*, void*, bool);   // 0x0000000140D77FF0
@@ -114,7 +116,7 @@ int sub_0000000140DDF020(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hAtt
     const D2SkillsTxt* ptSkill = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
     if (!ptSkill)
         return 0;
-    int nMaximum = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwCalc[1], nSkillId, nLevel);
+    int nMaximum = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[1], nSkillId, nLevel);
     if (nMaximum <= 0)
         return 0;
     int nPetType = ptSkill->bPetType;
@@ -123,7 +125,7 @@ int sub_0000000140DDF020(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hAtt
     int nPets = bPetType ? sub_0000000140D78400(hUnit, nPetType, bAll) : sub_0000000140D78350_GetPetTotal(hUnit);
     if (nPets <= 0)
         return 0;
-    int nPercent = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwCalc[0], nSkillId, nLevel);
+    int nPercent = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[0], nSkillId, nLevel);
     if (nPercent <= 0)
         return 0;
     int nMost = 100;

@@ -13,7 +13,6 @@ struct Object_14061AB90;
 struct ROOM;
 struct UNIT;
 struct Object_14072F020;
-struct Object_14072F020_1;
 struct Object_14072F020_2;
 struct Object_14072F020_3;
 struct Object_14072F020
@@ -21,7 +20,7 @@ struct Object_14072F020
     int n00;                            // 0x00
     int n04;                            // 0x04
 };
-struct Object_14072F020_1
+struct D2SkillsTxt
 {
     char _unk0x00[0x140];
     unsigned short a140[1];
@@ -69,7 +68,7 @@ extern "C" void* memset(void*, int, unsigned long long);
 int sub_000000014072F020(void* pArg1, int nArg2, int nArg3)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_14072F020_1* pLocal2 = (Object_14072F020_1*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
+    D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
     if (!pLocal2)
     {
         return 0;

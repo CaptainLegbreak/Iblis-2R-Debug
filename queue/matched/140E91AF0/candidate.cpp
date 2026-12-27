@@ -8,18 +8,18 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Object_14090BA80;
-struct Object_14090DCB0;
-struct Object_1409F4150;
 struct ROOM;
-struct Room;
 struct UNIT;
+struct Room;
 
 void DUNGEON_GetAdjacentRoomsListFromRoom(Object_14090BA80*, void**, int*);   // 0x000000014090BA80
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
-void sub_000000014090DCB0(Object_14090DCB0*, void**, void**);   // 0x000000014090DCB0
+void sub_000000014090DCB0(ROOM*, void**, void**);   // 0x000000014090DCB0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-UNIT* sub_00000001409F4150(Object_1409F4150*);   // 0x00000001409F4150
+UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 
@@ -57,7 +57,7 @@ void* AIUTIL_FindTargetInAdjacentActiveRooms(void* pArg1, void* pArg2, void* pAr
         }
         void* pLocal6;
         void* pLocal5;
-        sub_000000014090DCB0((Object_14090DCB0*)((long long*)pLocal2)[nLocal4], &pLocal5, &pLocal6);
+        sub_000000014090DCB0((ROOM*)((long long*)pLocal2)[nLocal4], &pLocal5, &pLocal6);
         if (!pLocal6)
         {
             continue;
@@ -70,7 +70,7 @@ void* AIUTIL_FindTargetInAdjacentActiveRooms(void* pArg1, void* pArg2, void* pAr
             {
                 return pLocal8;
             }
-            pLocal7 = sub_00000001409F4150((Object_1409F4150*)pLocal7);
+            pLocal7 = sub_00000001409F4150((UNIT*)pLocal7);
         }
     }
     return 0;

@@ -13,7 +13,6 @@ struct D2Record1403C3FE0Strc;
 struct Object_140384160;
 struct Object_140641E80;
 struct Object_1406426B0;
-struct Object_1409FC590;
 struct UNIT;
 struct Object_143FAB5A0;
 struct Object_140384160
@@ -54,7 +53,8 @@ bool sub_000000014046D870(const Text_140335510&, const Text_140335510&);   // 0x
 void** sub_0000000140479AF0(D2Record1403C3FE0Strc*);   // 0x0000000140479AF0
 void* sub_0000000140641E80(Object_140641E80*, void*);   // 0x0000000140641E80
 void* sub_00000001406426B0(Object_1406426B0*);   // 0x00000001406426B0
-void* sub_00000001409FC590(Object_1409FC590*);   // 0x00000001409FC590
+void* sub_00000001409FC590(UNIT*);   // 0x00000001409FC590
+// iblis: differs the types here are placeholders, and the code is the same
 void* StrGetStringByKey(Object_140384160);   // 0x0000000140F44630
 // iblis: differs an object is passed by value
 
@@ -76,6 +76,6 @@ void sub_0000000143FAB5A0(Object_143FAB5A0* pArg1, void* pArg2)
     void* player = sub_000000014039CEC0(sub_0000000140367E00());
 #line 82 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterViewModel.cpp"
     D2_ASSERT_TEXT(player, "player");
-    void* pLocal3 = sub_00000001409FC590((Object_1409FC590*)player);
+    void* pLocal3 = sub_00000001409FC590((UNIT*)player);
     sub_000000014046D870((const char*)pLocal3, pArg1->p08 ? Text_140335510(*(Text_140335510*)sub_0000000140479AF0((D2Record1403C3FE0Strc*)pArg1->p08)) : Text_140335510(g_00000001489D78EF));
 }

@@ -31,13 +31,12 @@ struct Object_140420350;
 struct Object_14050B300;
 struct Object_14050BD80;
 struct Object_14090BA80;
-struct Object_1409F4150;
+struct UNIT;
 struct Object_141002300;
 struct Object_1415B6B30;
 struct Object_1415B6B30_1;
 struct Object_1415B7510;
 struct ROOM;
-struct UNIT;
 struct Object_140411890;
 struct Object_140411890;
 struct Object_140411890_2;
@@ -144,6 +143,7 @@ struct Vector_1403C02D0
 extern D2DrlgActStrc* gpGlobal_007A0634;   // 0x0000000149D2BA98
 extern char g_0000000149D3B338[];   // 0x0000000149D3B338
 extern char g_0000000149D3B350[];   // 0x0000000149D3B350
+// iblis: differs the types here are placeholders, and the code is the same
 extern int* g_0000000149D3D4B8;   // 0x0000000149D3D4B8
 extern int g_0000000149D3D4E8;   // 0x0000000149D3D4E8
 extern unsigned int g_0000000149D3D4F8;   // 0x0000000149D3D4F8
@@ -182,7 +182,8 @@ unsigned short sub_000000014050B300(Object_14050B300*);   // 0x000000014050B300
 int sub_000000014050BD80(Object_14050BD80*);   // 0x000000014050BD80
 void DUNGEON_GetAdjacentRoomsListFromRoom(Object_14090BA80*, void**, int*);   // 0x000000014090BA80
 void* sub_000000014090E170(void*);   // 0x000000014090E170
-UNIT* sub_00000001409F4150(Object_1409F4150*);   // 0x00000001409F4150
+UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int PrismGetFrameCount();   // 0x0000000140FFEE10
 void sub_0000000141002300(Object_141002300*, unsigned char);   // 0x0000000141002300
@@ -244,7 +245,7 @@ void sub_0000000140411890(void* pArg1, Object_140411890_2* pArg2, Object_1404118
     {
         void* pLocal12 = pLocal10->p00;
         void* pLocal13 = sub_000000014090E170(pLocal12);
-        for (; pLocal13; pLocal13 = sub_00000001409F4150((Object_1409F4150*)pLocal13))
+        for (; pLocal13; pLocal13 = sub_00000001409F4150((UNIT*)pLocal13))
         {
             sub_0000000140416E80((UNIT*)pLocal13, (Object_140416E80_1*)(&tLocal4));
         }

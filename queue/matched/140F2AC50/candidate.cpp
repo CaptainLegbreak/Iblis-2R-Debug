@@ -3,15 +3,15 @@
 enum class Byte : unsigned char {};
 struct Object_140F2AC50;
 struct Object_140F2AC50_1;
-struct Object_140F2AC50_2;
-struct Object_140F2AC50_2
+struct D2GameStrc;
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140F2AC50_1
 {
-    Object_140F2AC50_2* p00;                // 0x00
+    D2GameStrc* p00;                    // 0x00
     char _unk0x08[0x10];
     void* p18;                              // 0x18
 };
@@ -25,15 +25,17 @@ struct Object_140F2AC50
 };
 
 int sub_00000001409A5180(void*, int, int);   // 0x00000001409A5180
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409A52B0(void*, int, int);   // 0x00000001409A52B0
 void* sub_0000000140BC9360(void*, void*);   // 0x0000000140BC9360
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140F2AC50
 void sub_0000000140F2AC50(Object_140F2AC50* pArg1, Object_140F2AC50_1* pArg2)
 {
     Object_140F2AC50* pLocal1 = pArg1;
     void* pLocal2 = sub_0000000140BC9360(pArg2->p00, pArg2->p18);
-    if (Byte(pArg2->p00->n106) != Byte(1) && sub_00000001409A5180(pLocal2, 26, 9) && !sub_00000001409A5180(pLocal2, 28, 0))
+    if (Byte(pArg2->p00->gameVersion) != Byte(1) && sub_00000001409A5180(pLocal2, 26, 9) && !sub_00000001409A5180(pLocal2, 28, 0))
         sub_00000001409A52B0(pLocal2, 26, 9);
     if (sub_00000001409A5180(pLocal2, pLocal1->n2F0, 0) || sub_00000001409A5180(pLocal2, pLocal1->n2F0, 15))
         return;

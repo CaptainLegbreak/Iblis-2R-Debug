@@ -2,7 +2,7 @@
 
 struct Object_140508DE0;
 struct Object_140508DE0_1;
-struct Object_140AD4140;
+struct D2DynamicPathStrc;
 struct Object_140AD4140_1;
 struct Object_140AD4140_2;
 struct Object_140AD4140_3;
@@ -10,7 +10,7 @@ struct Object_140AD4140_4;
 struct Object_140AD4140_5;
 struct Object_140AD4140_6;
 #pragma pack(push, 1)
-struct Object_140AD4140
+struct D2DynamicPathStrc
 {
     char _unk0x00[0x30];
     int n30;                            // 0x30
@@ -57,7 +57,7 @@ int sub_00000001409E8C70(void*);   // 0x00000001409E8C70
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x0000000140AD4140
-bool sub_0000000140AD4140(Object_140AD4140* pArg1)
+bool sub_0000000140AD4140(D2DynamicPathStrc* pArg1)
 {
     Object_140AD4140_3* pLocal1 = (Object_140AD4140_3*)(&pArg1->n2B4);
     Object_140AD4140_1 tLocal2;

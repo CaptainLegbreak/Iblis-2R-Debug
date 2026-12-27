@@ -6,12 +6,10 @@
 struct D2DynamicPathStrc;
 struct D2SeedStrc;
 struct D2SkillsTxt;
-struct Object_1401B5340;
+struct UNIT;
 struct Object_14057F5D0;
-struct Object_1409E8B60;
 struct ROOM;
 struct Room;
-struct UNIT;
 struct Object_14057F5D0
 {
     int n00;                                // 0x00
@@ -36,18 +34,22 @@ D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x0000000
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int sub_000000014089F2E0(UNIT*, int);   // 0x000000014089F2E0
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
-void PATH_SetDirection(Object_1409E8B60*, unsigned char);   // 0x00000001409E8B60
+void PATH_SetDirection(D2DynamicPathStrc*, unsigned char);   // 0x00000001409E8B60
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2DynamicPathStrc* UnitGetPath(UNIT*);   // 0x00000001409F41F0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014072D890
 int sub_000000014072D890(UNIT* pArg1, int nArg2, int nArg3)
@@ -64,10 +66,10 @@ int sub_000000014072D890(UNIT* pArg1, int nArg2, int nArg3)
     D2_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ver));
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ver))
         return 0;
-    int nLocal3 = sub_0000000140AE7590(ver, (Object_1401B5340*)pArg1, pLocal2->dwAuraRangeCalc, nArg2, nArg3);
+    int nLocal3 = sub_0000000140AE7590(ver, (UNIT*)pArg1, pLocal2->dwAuraRangeCalc, nArg2, nArg3);
     if (nLocal3 <= 0)
         return 0;
-    int nLocal4 = sub_0000000140AE7590(ver, (Object_1401B5340*)pArg1, pLocal2->dwAuraRangeCalc, nArg2, 1);
+    int nLocal4 = sub_0000000140AE7590(ver, (UNIT*)pArg1, pLocal2->dwAuraRangeCalc, nArg2, 1);
     if (nLocal4 <= 0)
         return 0;
     int nLocal5 = nLocal3 * nLocal3;
@@ -95,7 +97,7 @@ int sub_000000014072D890(UNIT* pArg1, int nArg2, int nArg3)
             tLocal11.n28 = nLocal14 + nLocal10 + 2;
             UNIT* pLocal15 = (UNIT*)sub_000000014061AB90(&tLocal11, 0);
             if (pLocal15)
-                PATH_SetDirection((Object_1409E8B60*)UnitGetPath(pLocal15), sub_0000000140491090(UNITS_GetSeed(pArg1), 64));
+                PATH_SetDirection((D2DynamicPathStrc*)UnitGetPath(pLocal15), sub_0000000140491090(UNITS_GetSeed(pArg1), 64));
         }
     }
     return 1;

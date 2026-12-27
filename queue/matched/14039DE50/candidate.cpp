@@ -11,10 +11,9 @@ struct UNIT;
 struct Object_14039DE50;
 struct Object_14039DE50_1;
 struct Object_14039DE50_2;
-struct Object_14039DE50_3;
+struct D2MissilesTxt;
 struct Object_14039DE50_4;
 struct Object_14039DE50_5;
-struct Object_14039DE50_6;
 struct Object_14039DE50_7;
 struct Object_14039DE50
 {
@@ -44,10 +43,10 @@ struct Object_14039DE50_2
     int n08;                            // 0x08
     int n0C;                            // 0x0C
 };
-struct Object_14039DE50_3
+struct D2MissilesTxt
 {
     char _unk0x00[0x1B2];
-    unsigned char n1B2;                 // 0x1B2
+    unsigned char nSize;                // 0x1B2
 };
 struct Object_14039DE50_4
 {
@@ -63,10 +62,10 @@ struct Object_14039DE50_5
     char _unk0x122[0x27];
     unsigned char n149;                 // 0x149
 };
-struct Object_14039DE50_6
+struct UNIT
 {
     char _unk0x00[0xC];
-    int n0C;                            // 0x0C
+    int dwMode;                         // 0x0C
 };
 struct Object_14039DE50_7
 {
@@ -105,7 +104,7 @@ bool sub_0000000143EAB610(Object_143EAB610*, void*);   // 0x0000000143EAB610
 // 0x000000014039DE50
 int sub_000000014039DE50(void* pArg1, int nArg2, int nArg3)
 {
-    Object_14039DE50_6* pLocal1 = (Object_14039DE50_6*)pArg1;
+    UNIT* pLocal1 = (UNIT*)pArg1;
     pLocal1 || (_wassert(L"ptUnit", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0x9A2), 0);
     int nLocal2 = UnitGetType((UNIT*)pArg1);
     int nLocal3 = UNITS_GetAnimOrSeqMode((UNIT*)pArg1);
@@ -143,7 +142,7 @@ int sub_000000014039DE50(void* pArg1, int nArg2, int nArg3)
         return sub_000000014039DD20((UNIT*)pLocal1, nArg2, nArg3);
     case 3:
     {
-        Object_14039DE50_3* pLocal10 = (Object_14039DE50_3*)sub_00000001403A81B0(nLocal5, UnitGetClassEx((UNIT*)pLocal1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0x9CE));
+        D2MissilesTxt* pLocal10 = (D2MissilesTxt*)sub_00000001403A81B0(nLocal5, UnitGetClassEx((UNIT*)pLocal1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0x9CE));
         if (!pLocal10)
         {
             return 0;
@@ -151,7 +150,7 @@ int sub_000000014039DE50(void* pArg1, int nArg2, int nArg3)
         int nLocal11 = UnitGetGameX((UNIT*)pLocal1);
         int nLocal12 = UnitGetGameY((UNIT*)pLocal1);
         sub_00000001409D1500(&nLocal11, &nLocal12);
-        int nLocal13 = pLocal10->n1B2 << 4;
+        int nLocal13 = pLocal10->nSize << 4;
         tLocal8.n10 = nLocal11 - nLocal13;
         tLocal8.n14 = nLocal12 - nLocal13;
         tLocal8.n18 = nLocal11 + nLocal13;
@@ -193,7 +192,7 @@ int sub_000000014039DE50(void* pArg1, int nArg2, int nArg3)
         {
             if (pLocal16->nFA)
             {
-                if (pLocal1->n0C == 2 || pLocal1->n0C == 4 || pLocal1->n0C == 5)
+                if (pLocal1->dwMode == 2 || pLocal1->dwMode == 4 || pLocal1->dwMode == 5)
                 {
                     return sub_00000001403A2840((UNIT*)pLocal1, (Object_1403A2840*)pLocal16, nArg2, nArg3);
                 }

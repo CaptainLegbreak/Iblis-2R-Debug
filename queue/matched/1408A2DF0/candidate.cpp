@@ -1,13 +1,13 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_1408A2DF0;
+struct D2SkillsTxt;
 struct Object_1408A2DF0_1;
 struct UNIT;
 struct Object_1408A2DF0_1
 {
     int n00;                                // 0x00
 };
-struct Object_1408A2DF0
+struct D2SkillsTxt
 {
     char _unk0x00[0x1B8];
     int an1B8[1];                           // 0x1B8
@@ -20,15 +20,18 @@ void* sub_000000014061A220(void*, int, int, int, int, int, int, int, int, int); 
 // iblis: differs this caller does not show the class behind the pointer
 int sub_0000000140704960(UNIT*, int*, int*);   // 0x0000000140704960
 bool sub_0000000140704AA0(void*, int, int, void*, void*);   // 0x0000000140704AA0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001407050B0(int, void*, int, int, int, int, int, int, int);   // 0x00000001407050B0
 void sub_00000001409DCC90(int*, int*);   // 0x00000001409DCC90
 void sub_00000001409DCD40(void*, void*);   // 0x00000001409DCD40
+// iblis: differs the types here are placeholders, and the code is the same
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 bool sub_0000000140A003D0(void*);   // 0x0000000140A003D0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140AF6290(void*, int, int);   // 0x0000000140AF6290
 
 // 0x00000001408A2DF0
-bool sub_00000001408A2DF0(UNIT* pArg1, Object_1408A2DF0* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, unsigned char nArg7, unsigned char nArg8)
+bool sub_00000001408A2DF0(UNIT* pArg1, D2SkillsTxt* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, unsigned char nArg7, unsigned char nArg8)
 {
     int nLocal1 = 0;
     int nLocal2 = 0;

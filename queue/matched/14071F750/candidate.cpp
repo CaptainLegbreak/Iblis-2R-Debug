@@ -5,7 +5,7 @@ struct Object_14057F5D0;
 struct Record_1400C5F30;
 struct UNIT;
 struct Object_14071F750;
-struct Object_14071F750_1;
+struct D2MissilesTxt;
 struct Object_14071F750
 {
     int n00;                            // 0x00
@@ -23,10 +23,10 @@ struct Object_14071F750
     int n40;                            // 0x40
     char _unk0x44[0x5C];
 };
-struct Object_14071F750_1
+struct D2MissilesTxt
 {
     char _unk0x00[0xC0];
-    unsigned char nC0;                  // 0xC0
+    unsigned char nVelocity;            // 0xC0
 };
 
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
@@ -61,18 +61,18 @@ void* sub_000000014071F750(void* pArg1, int nArg2, void* pArg3, int nArg4, int n
     tLocal2.n3C = nArg6;
     tLocal2.n40 = nArg7;
     unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_14071F750_1* pLocal4 = (Object_14071F750_1*)sub_00000001403A81B0(nLocal3, nArg2);
+    D2MissilesTxt* pLocal4 = (D2MissilesTxt*)sub_00000001403A81B0(nLocal3, nArg2);
     if (!pLocal4)
     {
         return 0;
     }
     if (nArg8)
     {
-        tLocal2.n38 = ((int)(pLocal4->nC0)) + ((int*)pArg3)[sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), 5)];
+        tLocal2.n38 = ((int)(pLocal4->nVelocity)) + ((int*)pArg3)[sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), 5)];
     }
     else
     {
-        tLocal2.n38 = pLocal4->nC0;
+        tLocal2.n38 = pLocal4->nVelocity;
     }
     void* pLocal1 = sub_000000014061AB90(&tLocal2, nArg9);
     if (!pLocal1)

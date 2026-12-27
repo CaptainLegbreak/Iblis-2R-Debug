@@ -7,15 +7,13 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2InventoryStrc;
-struct Object_1409F6C50;
-struct Object_1409F6DB0;
+struct UNIT;
 struct Object_140A73880;
 struct Object_140A73930;
 struct Object_140A74310;
 struct Object_140A74310_1;
 struct Object_140A74310_3;
 struct Object_140A747A0_1;
-struct UNIT;
 struct Object_140A74910;
 struct Object_140A74910_1;
 struct Object_140A74910_2;
@@ -46,8 +44,10 @@ extern char g_00000001499A4C38[];   // 0x00000001499A4C38
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-void sub_00000001409F6C50(Object_1409F6C50*, int);   // 0x00000001409F6C50
-void sub_00000001409F6DB0(Object_1409F6DB0*, int);   // 0x00000001409F6DB0
+void sub_00000001409F6C50(UNIT*, int);   // 0x00000001409F6C50
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_00000001409F6DB0(UNIT*, int);   // 0x00000001409F6DB0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140A40C90(UNIT*, int);   // 0x0000000140A40C90
 void sub_0000000140A42040(void*, void*, void*, void*, int);   // 0x0000000140A42040
 // iblis: differs the object is seen here through a placeholder type of this unit
@@ -139,8 +139,8 @@ int sub_0000000140A74910(void* hInventory, void* pArg2, int nArg3, int nArg4, in
     sub_0000000140A73930((Object_140A73930*)pLocal5, nArg3, nArg4, nLocal3, nLocal4, pArg2);
     pInvData->n18 = (unsigned char)(nArg5 + 1);
     ++pLocal1->n4C;
-    sub_00000001409F6C50((Object_1409F6C50*)pArg2, nArg3);
-    sub_00000001409F6DB0((Object_1409F6DB0*)pArg2, nArg4);
+    sub_00000001409F6C50((UNIT*)pArg2, nArg3);
+    sub_00000001409F6DB0((UNIT*)pArg2, nArg4);
     if (pLocal1->p08 && !UnitGetType((UNIT*)pLocal1->p08))
     {
         sub_0000000140A40C90((UNIT*)pArg2, UnitGetIdEx((UNIT*)pLocal1->p08, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp", 879));

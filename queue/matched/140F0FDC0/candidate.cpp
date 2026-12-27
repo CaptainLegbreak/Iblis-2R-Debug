@@ -2,13 +2,12 @@
 
 struct D2GameStrc;
 struct D2QuestDataStrc;
-struct Object_1409F7650;
+struct UNIT;
 struct Object_1409F7650_1;
 struct Object_140C9ED20;
 struct Object_140F0FDC0;
 struct Object_140F11C10;
 struct ROOM;
-struct UNIT;
 struct Object_140F0FDC0
 {
     char _unk0x00[0x51];
@@ -43,13 +42,14 @@ struct Object_140F11C10
 struct D2QuestDataStrc
 {
     char _unk0x00[0x20];
-    unsigned char n20;                      // 0x20
+    unsigned char tState;               // 0x20
 };
 
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-void UNITS_GetCoords(Object_1409F7650*, Object_1409F7650_1*);   // 0x00000001409F7650
+void UNITS_GetCoords(UNIT*, Object_1409F7650_1*);   // 0x00000001409F7650
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 void* sub_0000000140C98E50(int, int, int, int, D2GameStrc*, UNIT*, unsigned short, int, int, void*);   // 0x0000000140C98E50
@@ -64,7 +64,7 @@ void sub_0000000140F0FDC0(D2GameStrc* pArg1, void* pArg2)
     D2QuestDataStrc* pLocal1 = QUESTS_GetQuestData(pArg1, 4);
     if (!pLocal1)
         return;
-    Object_140F0FDC0* pLocal2 = (Object_140F0FDC0*)(&pLocal1->n20);
+    Object_140F0FDC0* pLocal2 = (Object_140F0FDC0*)(&pLocal1->tState);
     pLocal2->n99 = 1;
     pLocal2->n52 = 1;
     if (pLocal2->n74 == 1)
@@ -81,7 +81,7 @@ void sub_0000000140F0FDC0(D2GameStrc* pArg1, void* pArg2)
             sub_0000000140F11C10(&tLocal4);
             if (pLocal2->n51 == 1)
             {
-                Object_1409F7650* pLocal5 = (Object_1409F7650*)SUNIT_GetServerUnit((Object_140C9ED20*)pArg1, 1, pLocal2->n6C);
+                UNIT* pLocal5 = (UNIT*)SUNIT_GetServerUnit((Object_140C9ED20*)pArg1, 1, pLocal2->n6C);
                 if (pLocal5)
                 {
                     Object_1409F7650_1 tLocal6;

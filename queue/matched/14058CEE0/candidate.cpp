@@ -5,7 +5,7 @@ struct Object_140391BE0;
 struct UNIT;
 struct Object_14058CEE0;
 struct Object_14058CEE0_1;
-struct Object_14058CEE0_2;
+struct D2SkillStrc;
 struct Object_140383FB0
 {
     Object_140383FB0(void*, void*);   // 0x0000000140383FB0
@@ -23,9 +23,9 @@ struct Object_14058CEE0_1
     unsigned char a24[238];
     char n112;                          // 0x112
 };
-struct Object_14058CEE0_2
+struct D2SkillStrc
 {
-    Object_14058CEE0_1* p00;            // 0x00
+    Object_14058CEE0_1* pSkillsTxt;     // 0x00
 };
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
@@ -51,7 +51,7 @@ extern "C" int rand();
 int sub_000000014058CEE0(int nArg1, void* pArg2)
 {
     void* pLocal2 = sub_000000014039CEC0(sub_0000000140367E00());
-    Object_14058CEE0_2* pLocal3 = (Object_14058CEE0_2*)sub_00000001409D4A80(pLocal2, nArg1, 0);
+    D2SkillStrc* pLocal3 = (D2SkillStrc*)sub_00000001409D4A80(pLocal2, nArg1, 0);
     if (pLocal2 && !sub_0000000140391EC0((UNIT*)pLocal2) && !sub_00000001409F44C0((UNIT*)pLocal2))
     {
         Object_14058CEE0 tLocal4;
@@ -62,13 +62,13 @@ int sub_000000014058CEE0(int nArg1, void* pArg2)
         }
         else
         {
-            if (pLocal3->p00->a24[3] & ((int*)gdwBitMasks)[0] && sub_00000001407566D0(1, 5))
+            if (pLocal3->pSkillsTxt->a24[3] & ((int*)gdwBitMasks)[0] && sub_00000001407566D0(1, 5))
             {
                 sub_0000000140756110(1, 5, 1);
             }
             else
             {
-                if ((pLocal3->p00->a24[3] & ((int*)gdwBitMasks)[2] || pLocal3->p00->a24[3] & ((int*)gdwBitMasks)[1]) && sub_00000001407566D0(1, 271))
+                if ((pLocal3->pSkillsTxt->a24[3] & ((int*)gdwBitMasks)[2] || pLocal3->pSkillsTxt->a24[3] & ((int*)gdwBitMasks)[1]) && sub_00000001407566D0(1, 271))
                 {
                     if (nArg1 == 381)
                     {
@@ -90,9 +90,9 @@ int sub_000000014058CEE0(int nArg1, void* pArg2)
                 }
                 else
                 {
-                    if ((pLocal3->p00->a24[2] & ((int*)gdwBitMasks)[4] && sub_00000001407566D0(1, 5)) || nArg1 == 88)
+                    if ((pLocal3->pSkillsTxt->a24[2] & ((int*)gdwBitMasks)[4] && sub_00000001407566D0(1, 5)) || nArg1 == 88)
                     {
-                        if (pLocal3->p00->a24[0] & ((int*)gdwBitMasks)[2] || pLocal3->p00->a24[0] & ((int*)gdwBitMasks)[3])
+                        if (pLocal3->pSkillsTxt->a24[0] & ((int*)gdwBitMasks)[2] || pLocal3->pSkillsTxt->a24[0] & ((int*)gdwBitMasks)[3])
                         {
                             int nLocal5 = sub_00000001409D6050((UNIT*)pLocal2, pLocal3);
                             if (nLocal5 > 0)
@@ -111,7 +111,7 @@ int sub_000000014058CEE0(int nArg1, void* pArg2)
                     }
                     else
                     {
-                        if (pLocal3->p00->a24[3] & ((int*)gdwBitMasks)[3] && sub_00000001407566D0(4, 39))
+                        if (pLocal3->pSkillsTxt->a24[3] & ((int*)gdwBitMasks)[3] && sub_00000001407566D0(4, 39))
                         {
                             sub_0000000140756110(4, 39, 1);
                         }
@@ -133,7 +133,7 @@ int sub_000000014058CEE0(int nArg1, void* pArg2)
                 }
             }
         }
-        if (pLocal3->p00->n112 == 17 || nArg1 == 62 || nArg1 == 53)
+        if (pLocal3->pSkillsTxt->n112 == 17 || nArg1 == 62 || nArg1 == 53)
         {
             unsigned char nLocal9;
             sub_000000014036A8A0(Object_140383FB0((void*)"monfreeze 0", Allocator_143E5C680(&nLocal9)));

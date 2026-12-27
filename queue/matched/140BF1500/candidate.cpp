@@ -3,10 +3,9 @@
 
 typedef void (*Fn_140BF1500)(void*, void*, int, int);
 struct D2SkillsTxt;
-struct Object_1409F65C0;
+struct UNIT;
 struct Object_140BF1500;
 struct Object_140BF1500_1;
-struct UNIT;
 struct Object_140BF1500_1
 {
     char _unk0x00[0x36];
@@ -27,7 +26,8 @@ extern Fn_140BF1500 g_00000001499C46A0[];   // 0x00000001499C46A0
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 void* sub_000000014070C680(unsigned char, int);   // 0x000000014070C680
-void sub_00000001409F65C0(Object_1409F65C0*, int);   // 0x00000001409F65C0
+void sub_00000001409F65C0(UNIT*, int);   // 0x00000001409F65C0
+// iblis: differs the types here are placeholders, and the code is the same
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 
 // 0x0000000140BF1500
@@ -51,8 +51,8 @@ void sub_0000000140BF1500(Object_140BF1500* pArg1, UNIT* pArg2, int nArg3, int n
     if (g_00000001499C46A0[pLocal5->n36])
     {
         int nLocal6 = GetUnitCastId(pArg2);
-        sub_00000001409F65C0((Object_1409F65C0*)pArg2, nLocal3);
+        sub_00000001409F65C0((UNIT*)pArg2, nLocal3);
         g_00000001499C46A0[pLocal5->n36](pArg1, pArg2, nLocal1, nLocal2);
-        sub_00000001409F65C0((Object_1409F65C0*)pArg2, nLocal6);
+        sub_00000001409F65C0((UNIT*)pArg2, nLocal6);
     }
 }

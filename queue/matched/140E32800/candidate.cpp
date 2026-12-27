@@ -5,7 +5,6 @@
 struct ROOM;
 struct Room;
 struct UNIT;
-struct Object_1401B5340;
 struct Object_140E7F720;
 struct D2GameStrc
 {
@@ -39,10 +38,14 @@ int sub_0000000140BF38C0(UNIT*, int, int, int, void*, void*, void*);   // 0x0000
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140BF2F90(void*, void*);   // 0x0000000140BF2F90
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E2A610(void*, void*, void*, int, int, int, int);   // 0x0000000140E2A610
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140CA9D20(D2GameStrc* ptGame, UNIT* hUnit, int nEventType, int nArg4);   // 0x0000000140CA9D20
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E7F720(Object_140E7F720*, UNIT*, int, int);   // 0x0000000140E7F720
 
 // 0x0000000140E32800
@@ -75,7 +78,7 @@ UNIT* sub_0000000140E32800(D2GameStrc* ptGame, UNIT* hUnit, int nX, int nY, int 
     tSummon.nPetType = nPetType;
     tSummon.nX = nX;
     tSummon.nY = nY;
-    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwPetMax, nSkillId, nSkillLevel);
+    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwPetMax, nSkillId, nSkillLevel);
     UNIT* hPet = (UNIT*)sub_0000000140BF2F90(ptGame, &tSummon);
     if (!hPet)
         return nullptr;

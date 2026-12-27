@@ -3,9 +3,8 @@
 #include "D2Assert.h"
 
 struct D2SkillsTxt;
-struct Object_1401B5340;
-struct Object_14057F5D0;
 struct UNIT;
+struct Object_14057F5D0;
 struct Object_14057F5D0
 {
     int n00;                                // 0x00
@@ -35,17 +34,22 @@ int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int sub_0000000140704960(UNIT*, int*, int*);   // 0x0000000140704960
 void sub_0000000140718050(UNIT*, int);   // 0x0000000140718050
 int sub_000000014089F2E0(UNIT*, int);   // 0x000000014089F2E0
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409DCC90(int*, int*);   // 0x00000001409DCC90
 void sub_00000001409DCD40(void*, void*);   // 0x00000001409DCD40
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void UNITS_SetFrameCount(UNIT*, int);   // 0x00000001409F5E80
 void sub_00000001409F9160(void*, int);   // 0x00000001409F9160
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AF0490(UNIT*);   // 0x0000000140AF0490
 
 // 0x00000001408A9B90
@@ -64,14 +68,14 @@ int sub_00000001408A9B90(UNIT* pArg1, int nArg2, int nArg3)
     int nLocal3;
     if (!sub_0000000140704960(pArg1, &nLocal3, &nLocal2))
         return 0;
-    int nLocal4 = sub_0000000140AE7590(ver, (Object_1401B5340*)pArg1, pLocal1->an190[0], nArg2, nArg3);
+    int nLocal4 = sub_0000000140AE7590(ver, (UNIT*)pArg1, pLocal1->an190[0], nArg2, nArg3);
     int nLocal5 = nLocal3 - UnitGetGameX(pArg1);
     int nLocal6 = nLocal2 - UnitGetGameY(pArg1);
     sub_00000001409DCC90(&nLocal5, &nLocal6);
     sub_00000001409DCD40(&nLocal5, &nLocal6);
     nLocal3 -= nLocal5 * nLocal4 / 2;
     nLocal2 -= nLocal6 * nLocal4 / 2;
-    int nLocal7 = sub_0000000140AE7590(ver, (Object_1401B5340*)pArg1, pLocal1->an190[1], nArg2, nArg3);
+    int nLocal7 = sub_0000000140AE7590(ver, (UNIT*)pArg1, pLocal1->an190[1], nArg2, nArg3);
     Object_14057F5D0 tLocal8;
     sub_000000014057F5D0(&tLocal8);
     memset(&tLocal8, 0, 152);
@@ -92,7 +96,7 @@ int sub_00000001408A9B90(UNIT* pArg1, int nArg2, int nArg3)
         nLocal3 += nLocal5;
         nLocal2 += nLocal6;
     }
-    if (StatsGetState(pArg1, 12))
+    if (StatsGetState_1409D1C80(pArg1, 12))
     {
         sub_00000001409F9160(pArg1, 8);
         UNITS_SetFrameCount(pArg1, 6);

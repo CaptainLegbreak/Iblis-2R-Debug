@@ -1,6 +1,5 @@
 // Sets the unit's animation rate from the skill's first calculation, or on its second pass from the second one.
 struct D2SkillStrc;
-struct Object_1401B5340;
 struct UNIT;
 struct D2GameStrc
 {
@@ -20,7 +19,9 @@ D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
 void SKILLS_SetFlags(D2SkillStrc*, int);   // 0x00000001409D5F20
 void sub_00000001409F9160(void*, int);   // 0x00000001409F9160
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E5DD10
 int sub_0000000140E5DD10(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel)
@@ -35,9 +36,9 @@ int sub_0000000140E5DD10(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (nFlags & 2)
     {
         SKILLS_SetFlags(hSkill, 0);
-        sub_00000001409F9160(hUnit, sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[1], nSkillId, nSkillLevel));
+        sub_00000001409F9160(hUnit, sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[1], nSkillId, nSkillLevel));
         return 1;
     }
-    sub_00000001409F9160(hUnit, sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel));
+    sub_00000001409F9160(hUnit, sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel));
     return 1;
 }

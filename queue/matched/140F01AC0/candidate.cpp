@@ -9,11 +9,10 @@ struct UNIT;
 struct Object_140F01AC0;
 struct Object_140F01AC0_1;
 struct Object_140F01AC0_2;
-struct Object_140F01AC0_3;
+struct D2GameStrc;
 struct Object_140F01AC0_4;
 struct Object_140F01AC0_5;
-struct Object_140F01AC0_6;
-struct Object_140F01AC0_7;
+struct D2StatesTxt;
 struct Object_140F01AC0_8;
 struct Object_140F01AC0_9;
 struct Object_140F01AC0_10;
@@ -39,10 +38,10 @@ struct Object_140F01AC0_2
     unsigned char n24;                  // 0x24
     unsigned char n25;                  // 0x25
 };
-struct Object_140F01AC0_3
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140F01AC0_4
 {
@@ -59,12 +58,7 @@ struct Object_140F01AC0_5
     unsigned char n4C;                  // 0x4C
     unsigned char n4D;                  // 0x4D
 };
-struct Object_140F01AC0_6
-{
-    char _unk0x00[0x1E];
-    short n1E;                          // 0x1E
-};
-struct Object_140F01AC0_7
+struct D2StatesTxt
 {
     char _unk0x00[0x1E];
     short n1E;                          // 0x1E
@@ -116,7 +110,9 @@ int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 void* sub_000000014070C680(unsigned char, int);   // 0x000000014070C680
 void sub_0000000140D87110(Object_140C9ED20*, UNIT*, void(*)(void*,void*,void*), void*);   // 0x0000000140D87110
 void* sub_0000000140DECED0(void*);   // 0x0000000140DECED0
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000140DECF40(void*);   // 0x0000000140DECF40
+// iblis: differs the pointer types here are ours, and the code is the same
 void sub_0000000140F016C0(void*, void*, void*);   // 0x0000000140F016C0
 void* sub_0000000140F0AB60(Object_140F0AB60*, void*);   // 0x0000000140F0AB60
 bool sub_0000000140F0AFF0(void*, void*, void*);   // 0x0000000140F0AFF0
@@ -125,15 +121,18 @@ void* sub_0000000140F0BAC0(void*);   // 0x0000000140F0BAC0
 void* sub_0000000140F0C0B0(Object_140F0C0B0*, void*);   // 0x0000000140F0C0B0
 void sub_0000000140F0C1A0(void*);   // 0x0000000140F0C1A0
 void* sub_0000000140F0EC00(void*);   // 0x0000000140F0EC00
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000140F0EC40(void*);   // 0x0000000140F0EC40
+// iblis: differs the pointer types here are ours, and the code is the same
 bool sub_0000000140F0EEA0(void*);   // 0x0000000140F0EEA0
 void* sub_0000000140F0EF70(void*);   // 0x0000000140F0EF70
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000140F0EFB0(Object_140F0EFB0_1*);   // 0x0000000140F0EFB0
 void sub_0000000140F0F450(void*, void*);   // 0x0000000140F0F450
 void* sub_0000000140F0F8C0(void*);   // 0x0000000140F0F8C0
 
 // 0x0000000140F01AC0
-void sub_0000000140F01AC0(Object_140F01AC0_3* pArg1, void* pArg2, void* pArg3, void* pArg4)
+void sub_0000000140F01AC0(D2GameStrc* pArg1, void* pArg2, void* pArg3, void* pArg4)
 {
     Object_140F01AC0 tLocal1;
     sub_0000000140F0BAC0(&tLocal1);
@@ -149,12 +148,12 @@ void sub_0000000140F01AC0(Object_140F01AC0_3* pArg1, void* pArg2, void* pArg3, v
         if (pLocal8->n24 == 1 && !pLocal8->n25)
         {
             pLocal8->p00 = 0;
-            Object_140F01AC0_4* pLocal9 = (Object_140F01AC0_4*)SKILLS_GetSkillsTxtRecord(pArg1->n106, pLocal8->n14);
-            if (!pLocal9 || pLocal9->nA0 < 0 || pLocal9->nA0 >= DataTablesGetNumStates(pArg1->n106))
+            Object_140F01AC0_4* pLocal9 = (Object_140F01AC0_4*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, pLocal8->n14);
+            if (!pLocal9 || pLocal9->nA0 < 0 || pLocal9->nA0 >= DataTablesGetNumStates(pArg1->gameVersion))
             {
                 continue;
             }
-            Object_140F01AC0_6* pLocal10 = (Object_140F01AC0_6*)sub_000000014070C680(pArg1->n106, pLocal9->nA0);
+            D2StatesTxt* pLocal10 = (D2StatesTxt*)sub_000000014070C680(pArg1->gameVersion, pLocal9->nA0);
             if (!pLocal10)
             {
                 continue;
@@ -191,9 +190,9 @@ void sub_0000000140F01AC0(Object_140F01AC0_3* pArg1, void* pArg2, void* pArg3, v
     if (nLocal2)
     {
         int nLocal14 = 0;
-        for (; nLocal14 < DataTablesGetNumStates(pArg1->n106); ++nLocal14)
+        for (; nLocal14 < DataTablesGetNumStates(pArg1->gameVersion); ++nLocal14)
         {
-            Object_140F01AC0_7* pLocal15 = (Object_140F01AC0_7*)sub_000000014070C680(pArg1->n106, nLocal14);
+            D2StatesTxt* pLocal15 = (D2StatesTxt*)sub_000000014070C680(pArg1->gameVersion, nLocal14);
             if (!pLocal15 || !pLocal15->n1E)
             {
                 continue;

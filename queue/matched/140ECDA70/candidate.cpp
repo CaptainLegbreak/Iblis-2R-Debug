@@ -1,13 +1,11 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct D2GameStrc;
-struct Object_1409F7650;
+struct UNIT;
 struct Object_1409F7650_1;
 struct Object_140ECDA70;
 struct Object_140ECDA70_1;
 struct Object_140ECDA70_2;
-struct Object_140ECF9B0;
-struct UNIT;
 struct Object_140ECDA70_2
 {
     char _unk0x00[0x44];
@@ -34,7 +32,7 @@ struct Object_140ECDA70
 {
     Object_140ECDA70_2* p00;                // 0x00
     char _unk0x08[0x8];
-    Object_1409F7650* p10;                  // 0x10
+    UNIT* p10;                          // 0x10
     char _unk0x18[0x8];
     int n20;                                // 0x20
     char _unk0x24[0x4];
@@ -47,24 +45,26 @@ struct Object_1409F7650_1
     int _unk0x00;
     int n04;                                // 0x04
 };
-struct Object_140ECF9B0
+struct D2GameStrc
 {
     char _unk0x00[0x170];
-    int n170;                               // 0x170
+    int nFrame;                         // 0x170
 };
 
 int sub_000000014041DF40(int);   // 0x000000014041DF40
-void UNITS_GetCoords(Object_1409F7650*, Object_1409F7650_1*);   // 0x00000001409F7650
+void UNITS_GetCoords(UNIT*, Object_1409F7650_1*);   // 0x00000001409F7650
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140CC7D20(D2GameStrc*, UNIT*, unsigned char, int, void*, int, int, unsigned char);   // 0x0000000140CC7D20
 void sub_0000000140CC9740(D2GameStrc*, UNIT*, int, UNIT*);   // 0x0000000140CC9740
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
-int sub_0000000140ECF9B0(Object_140ECF9B0*, UNIT*);   // 0x0000000140ECF9B0
+int sub_0000000140ECF9B0(D2GameStrc*, UNIT*);   // 0x0000000140ECF9B0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140ECDA70
-void sub_0000000140ECDA70(Object_140ECF9B0* pArg1, Object_1409F7650* pArg2, Object_140ECDA70* pArg3)
+void sub_0000000140ECDA70(D2GameStrc* pArg1, UNIT* pArg2, Object_140ECDA70* pArg3)
 {
     int nLocal1 = pArg3->n20;
-    Object_1409F7650* pLocal2 = pArg3->p10;
+    UNIT* pLocal2 = pArg3->p10;
     Object_140ECDA70_1* pLocal3 = pArg3->p28;
     Object_140ECDA70_2* pLocal4 = pArg3->p00;
     unsigned char nLocal5 = pArg3->n38;
@@ -74,15 +74,15 @@ void sub_0000000140ECDA70(Object_140ECF9B0* pArg1, Object_1409F7650* pArg2, Obje
         UNITS_GetCoords(pArg2, &tLocal6);
         Object_1409F7650_1 tLocal7;
         UNITS_GetCoords(pLocal2, &tLocal7);
-        if (sub_000000014041DF40(tLocal6.n04 - tLocal7.n04) <= 2 && pArg1->n170 > pLocal4->n44)
+        if (sub_000000014041DF40(tLocal6.n04 - tLocal7.n04) <= 2 && pArg1->nFrame > pLocal4->n44)
         {
-            pLocal4->n44 = pLocal3->an9C[(unsigned long long)(unsigned int)nLocal5] + pArg1->n170;
+            pLocal4->n44 = pLocal3->an9C[(unsigned long long)(unsigned int)nLocal5] + pArg1->nFrame;
             switch (sub_0000000140ECF9B0(pArg1, (UNIT*)pArg2))
             {
             case 1:
                 if (pLocal3->an1C4[0] >= 0)
                 {
-                    pLocal4->n4C = pLocal3->anA2[(unsigned long long)(unsigned int)nLocal5] + pArg1->n170;
+                    pLocal4->n4C = pLocal3->anA2[(unsigned long long)(unsigned int)nLocal5] + pArg1->nFrame;
                     sub_0000000140CC7D20((D2GameStrc*)pArg1, (UNIT*)pArg2, pLocal3->an1D4[0], pLocal3->an1C4[0], pLocal2, 0, 0, 0);
                     return;
                 }

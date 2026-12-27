@@ -3,17 +3,15 @@
 struct Object_1403A2840;
 struct Object_1403A2920_1;
 struct Object_1403A8960;
-struct Object_1405EF3B0_5;
+struct UNIT;
 struct Object_1409D7940_3;
 struct Object_1409D7940_4;
 struct Object_1409D7940_5;
 struct Object_143EAB610;
-struct UNIT;
 struct Object_14039D460;
 struct Object_14039D460_1;
 struct Object_14039D460_2;
 struct Object_14039D460_3;
-struct Object_14039D460_4;
 struct alignas(8) Object_14039D460
 {
     unsigned int n00;                   // 0x00
@@ -58,10 +56,10 @@ struct Object_14039D460_3
     char _unk0x00[0xEC];
     unsigned char nEC;                  // 0xEC
 };
-struct Object_14039D460_4
+struct UNIT
 {
     char _unk0x00[0xC];
-    int n0C;                            // 0x0C
+    int dwMode;                         // 0x0C
 };
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
@@ -84,8 +82,10 @@ void* sub_000000014051D4C0();   // 0x000000014051D4C0
 int GFX_HitTestUnitGfx(void*, int, int, int, int);   // 0x000000014053CE30
 namespace TargetingController { 
 bool UnitTestSelect(void*, void*, void*);   // 0x00000001405E6090
+// iblis: differs the types here are placeholders, and the code is the same
 }
-unsigned char UnitTestSelect(void*, void*, Object_1405EF3B0_5*);   // 0x00000001405EF3B0
+unsigned char UnitTestSelect(void*, void*, UNIT*);   // 0x00000001405EF3B0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001405F4C30(UNIT*, unsigned char);   // 0x00000001405F4C30
 void D2COMMON_11013_ConvertMode(void*, Object_1409D7940_3*, Object_1409D7940_4*, Object_1409D7940_5*, void*, int);   // 0x00000001409D7940
 // iblis: differs the caller passes 6 arguments
@@ -154,7 +154,7 @@ int CUNIT_IsUnitSelectable(void* pArg1, int nArg2, int nArg3, int nArg4, int nAr
     if (nLocal3 == 4 && ITEMSGetType(pArg1) == 4)
     {
         tLocal5.p28 = sub_00000001403A8960((Object_1403A8960*)sub_000000014051D4C0());
-        if (!UnitTestSelect(tLocal5.p28, pLocal1, (Object_1405EF3B0_5*)pArg1))
+        if (!UnitTestSelect(tLocal5.p28, pLocal1, (UNIT*)pArg1))
         {
             return 0;
         }
@@ -171,7 +171,7 @@ int CUNIT_IsUnitSelectable(void* pArg1, int nArg2, int nArg3, int nArg4, int nAr
     {
         if (!nArg4)
         {
-            Object_14039D460_4* pLocal6 = (Object_14039D460_4*)pArg1;
+            UNIT* pLocal6 = (UNIT*)pArg1;
             pLocal6 || (_wassert(L"ptUnit", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0x8FD), 0);
             int nLocal7 = UNITS_GetAnimOrSeqMode((UNIT*)pArg1);
             int nLocal8 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0x900);
@@ -252,7 +252,7 @@ int CUNIT_IsUnitSelectable(void* pArg1, int nArg2, int nArg3, int nArg4, int nAr
                 pLocal9 || (_wassert(L"ptObjectData", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0x958), 0);
                 if (pLocal9->nFA)
                 {
-                    if (pLocal6->n0C == 2 || pLocal6->n0C == 4 || pLocal6->n0C == 5)
+                    if (pLocal6->dwMode == 2 || pLocal6->dwMode == 4 || pLocal6->dwMode == 5)
                     {
                         return sub_00000001403A2840((UNIT*)pLocal6, (Object_1403A2840*)pLocal9, nArg2, nArg3);
                     }

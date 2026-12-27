@@ -5,7 +5,6 @@ struct D2DynamicPathStrc;
 struct D2GameStrc;
 struct MissileParams;
 struct Object_14057F5D0;
-struct Object_140A65920;
 struct UNIT;
 struct D2MissileStrc
 {
@@ -33,9 +32,11 @@ struct D2MissileStrc
 };
 
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
-int sub_0000000140A65920(Object_140A65920*);   // 0x0000000140A65920
+int sub_0000000140A65920(D2DynamicPathStrc*);   // 0x0000000140A65920
+// iblis: differs the types here are placeholders, and the code is the same
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
@@ -48,7 +49,7 @@ void MISSMODE_CreatePlagueJavelin_PoisonJavelin_PoisonTrapHitSubmissiles(D2GameS
 {
     D2MissileStrc tMissile;
     sub_000000014057F5D0((Object_14057F5D0*)&tMissile);
-    if (sub_0000000140A65920((Object_140A65920*)sub_00000001409F41F0(hMissile)))
+    if (sub_0000000140A65920((D2DynamicPathStrc*)sub_00000001409F41F0(hMissile)))
     {
         memset(&tMissile, 0, 152);
         tMissile.nFlags = 5;

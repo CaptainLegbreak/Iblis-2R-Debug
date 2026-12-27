@@ -1,10 +1,10 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_140C26940;
+struct D2DamageStatTableStrc;
 struct Object_140C26940_1;
-struct Object_140C26940_2;
+struct D2DamageStrc;
 struct UNIT;
-struct Object_140C26940_2
+struct D2DamageStrc
 {
     char _unk0x00[0x130];
     int n130;                               // 0x130
@@ -14,9 +14,9 @@ struct Object_140C26940_1
     char _unk0x00[0x18];
     UNIT* p18;                              // 0x18
     char _unk0x20[0x8];
-    Object_140C26940_2* p28;                // 0x28
+    D2DamageStrc* p28;                  // 0x28
 };
-struct Object_140C26940
+struct D2DamageStatTableStrc
 {
     char _unk0x00[0x18];
     int n18;                                // 0x18
@@ -24,10 +24,11 @@ struct Object_140C26940
 };
 
 void* sub_000000014040F460(int, int, int, void*, int);   // 0x000000014040F460
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 
 // 0x0000000140C26940
-int sub_0000000140C26940(Object_140C26940_1* pArg1, Object_140C26940* pArg2, int nArg3)
+int sub_0000000140C26940(Object_140C26940_1* pArg1, D2DamageStatTableStrc* pArg2, int nArg3)
 {
     if (pArg2->n18 == -1)
         return nArg3;

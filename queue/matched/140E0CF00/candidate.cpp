@@ -9,7 +9,7 @@ struct Object_140E0CF00_2;
 struct Object_140E11410;
 struct Object_140E12BD0;
 struct Object_140E12BD0_1;
-struct Object_140E12C90;
+struct D2QuestArgStrc;
 struct Object_140E12F50;
 struct Object_140E13790;
 struct Object_140E0CF00_2
@@ -49,13 +49,19 @@ extern char g_00000001499DDBB0[];   // 0x00000001499DDBB0
 void sub_0000000140DA0930(Object_140DA0930*);   // 0x0000000140DA0930
 void sub_0000000140E11410(D2QuestDataStrc*, Object_140E11410*);   // 0x0000000140E11410
 void sub_0000000140E11700(void*);   // 0x0000000140E11700
-void sub_0000000140E11D60(void*, void*);   // 0x0000000140E11D60
+// iblis: differs the types here are placeholders, and the code is the same
+void ACT5Q3_Callback11_ScrollMessage(void*, void*);   // 0x0000000140E11D60
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E127E0(void*, void*);   // 0x0000000140E127E0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E12BD0(Object_140E12BD0*, Object_140E12BD0_1*);   // 0x0000000140E12BD0
-void sub_0000000140E12C90(D2QuestDataStrc*, Object_140E12C90*);   // 0x0000000140E12C90
+void sub_0000000140E12C90(D2QuestDataStrc*, D2QuestArgStrc*);   // 0x0000000140E12C90
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140E12F50(Object_140E12F50*, short, void*, void*);   // 0x0000000140E12F50
-void sub_0000000140E130E0(void*, void*);   // 0x0000000140E130E0
-void sub_0000000140E13410(void*, void*);   // 0x0000000140E13410
+void ACT5Q3_Callback13_PlayerStartedGame(void*, void*);   // 0x0000000140E130E0
+// iblis: differs the types here are placeholders, and the code is the same
+void ACT5Q3_Callback14_PlayerJoinedGame(void*, void*);   // 0x0000000140E13410
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140E13840(Object_140E13790*, void*, void*, void*, unsigned char*);   // 0x0000000140E13840
 
 // 0x0000000140E0CF00
@@ -66,9 +72,9 @@ void sub_0000000140E0CF00(Object_140E0CF00* pArg1)
     pArg1->ap270[3] = (void*)sub_0000000140E12C90;
     pArg1->ap270[0] = (void*)sub_0000000140E127E0;
     pArg1->ap270[2] = (void*)sub_0000000140E11410;
-    pArg1->ap270[11] = (void*)sub_0000000140E11D60;
-    pArg1->ap270[13] = (void*)sub_0000000140E130E0;
-    pArg1->ap270[14] = (void*)sub_0000000140E13410;
+    pArg1->ap270[11] = (void*)ACT5Q3_Callback11_ScrollMessage;
+    pArg1->ap270[13] = (void*)ACT5Q3_Callback13_PlayerStartedGame;
+    pArg1->ap270[14] = (void*)ACT5Q3_Callback14_PlayerJoinedGame;
     pArg1->p2E8 = g_00000001499DDBB0;
     pArg1->n12 = 1;
     pArg1->n14 = 0;

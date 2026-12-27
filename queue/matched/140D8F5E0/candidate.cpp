@@ -9,13 +9,10 @@
 
 struct D2SeedStrc;
 struct Object_1409F3B40;
-struct Object_1409F3DB0;
-struct Object_1409FF260;
-struct Object_1409FF8A0;
-struct Object_140D99D20;
 struct UNIT;
+struct Object_1409FF260;
+struct D2GameStrc;
 struct Object_140D8F5E0;
-struct Object_140D8F5E0_1;
 struct Object_140D8F5E0_2;
 struct Object_140D8F5E0
 {
@@ -27,10 +24,10 @@ struct Object_140D8F5E0
     char _unk0xFE[0x5E];
     unsigned char n15C;                 // 0x15C
 };
-struct Object_140D8F5E0_1
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140D8F5E0_2
 {
@@ -46,7 +43,8 @@ struct Object_140D8F5E0_2
 extern char g_00000001499D73C0[];   // 0x00000001499D73C0
 int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 void sub_00000001409F3B40(Object_1409F3B40*, void*);   // 0x00000001409F3B40
-void sub_00000001409F3DB0(Object_1409F3DB0*, int);   // 0x00000001409F3DB0
+void sub_00000001409F3DB0(UNIT*, int);   // 0x00000001409F3DB0
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void sub_00000001409F4720(UNIT*, int);   // 0x00000001409F4720
@@ -58,18 +56,20 @@ int sub_00000001409F56D0(void*);   // 0x00000001409F56D0
 // iblis: differs the result is used here
 int UNITS_ChangeAnimMode(void*, int);   // 0x00000001409F82D0
 void sub_00000001409FF260(Object_1409FF260*, void*);   // 0x00000001409FF260
-void* sub_00000001409FF8A0(Object_1409FF8A0*);   // 0x00000001409FF8A0
+void* sub_00000001409FF8A0(UNIT*);   // 0x00000001409FF8A0
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumObjects(unsigned char);   // 0x0000000140A82890
 void sub_0000000140C94D70(void*, UNIT*);   // 0x0000000140C94D70
 void D2GAME_SetSparkChest(void*, unsigned char);   // 0x0000000140C9D080
 void* sub_0000000140D93A20(void*);   // 0x0000000140D93A20
-void* sub_0000000140D99D20(Object_140D99D20*, void*);   // 0x0000000140D99D20
+void* sub_0000000140D99D20(D2GameStrc*, void*);   // 0x0000000140D99D20
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140D8F5E0
-void OBJECTS_InitHandler(Object_140D8F5E0_1* pArg1, void* pArg2, int nArg3, void* pArg4, int nArg5, int nArg6)
+void OBJECTS_InitHandler(D2GameStrc* pArg1, void* pArg2, int nArg3, void* pArg4, int nArg5, int nArg6)
 {
-    Object_140D8F5E0* pLocal1 = (Object_140D8F5E0*)sub_00000001409FF8A0((Object_1409FF8A0*)pArg2);
-    sub_00000001409F3DB0((Object_1409F3DB0*)pArg2, nArg3);
+    Object_140D8F5E0* pLocal1 = (Object_140D8F5E0*)sub_00000001409FF8A0((UNIT*)pArg2);
+    sub_00000001409F3DB0((UNIT*)pArg2, nArg3);
     D2GAME_SetSparkChest(pArg2, 0);
     sub_00000001409F47E0((UNIT*)pArg2, 0);
     sub_00000001409F3B40((Object_1409F3B40*)pArg2, 0);
@@ -92,10 +92,10 @@ void OBJECTS_InitHandler(Object_140D8F5E0_1* pArg1, void* pArg2, int nArg3, void
     unsigned short nLocal3 = (unsigned short)UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp", 560);
     sub_0000000140C94D70(pArg1, (UNIT*)pArg2);
 #line 566 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-    D2_ASSERT_TEXT(nLocal3 < DataTablesGetNumObjects(pArg1->n106), "wClass < DataTablesGetNumObjects(ptGame->gameVersion)");
+    D2_ASSERT_TEXT(nLocal3 < DataTablesGetNumObjects(pArg1->gameVersion), "wClass < DataTablesGetNumObjects(ptGame->gameVersion)");
 #line 568 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
     D2_ASSERT_TEXT((unsigned long long)(unsigned int)pLocal1->n15C < 81, "ptTypeData->bInitFunction < sizeof(sgInitTable) / sizeof(PTOBJECTINIT)");
-    void* pLocal4 = sub_0000000140D99D20((Object_140D99D20*)pArg1, pArg4);
+    void* pLocal4 = sub_0000000140D99D20((D2GameStrc*)pArg1, pArg4);
     if ((unsigned long long)(unsigned int)pLocal1->n15C < 81 && ((long long*)g_00000001499D73C0)[(unsigned int)pLocal1->n15C])
     {
         Object_140D8F5E0_2 tLocal5;

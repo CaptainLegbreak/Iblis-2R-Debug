@@ -3,10 +3,9 @@
 
 struct D2ClientStrc;
 struct D2GameStrc;
-struct Element_140ABCA00;
+struct D2SuperUniquesTxt;
 struct Object_140BC18A0;
 struct Object_140BC1B40;
-struct Object_140C0C580;
 struct ROOM;
 struct UNIT;
 struct Object_140BB6B80;
@@ -127,7 +126,8 @@ int sub_0000000140A41D30(UNIT*);   // 0x0000000140A41D30
 void MonsterUniqueSetFlag(UNIT*, unsigned short, bool);   // 0x0000000140A80670
 void MonsterSetBossHcIdx(UNIT*, short);   // 0x0000000140A80890
 void UNITROOM_RemoveUnitFromRoom(UNIT*);   // 0x0000000140A81840
-Element_140ABCA00* DATATBLS_GetSuperUniquesTxtRecord(unsigned char, int);   // 0x0000000140A8ECC0
+D2SuperUniquesTxt* DATATBLS_GetSuperUniquesTxtRecord(unsigned char, int);   // 0x0000000140A8ECC0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BC0280(void*, void*);   // 0x0000000140BC0280
 void sub_0000000140BC0680(void*, void*);   // 0x0000000140BC0680
 void sub_0000000140BC0950(void*, void*, void*);   // 0x0000000140BC0950
@@ -138,7 +138,8 @@ void sub_0000000140BC4B20(void*, void*);   // 0x0000000140BC4B20
 void ITEMS_RemoveFromAllPlayers(void*, void*);   // 0x0000000140C08680
 int sub_0000000140C09330(UNIT*, int);   // 0x0000000140C09330
 void sub_0000000140C0C4D0(void*, void*, void*, unsigned short, int, int, int, void*, void*, int);   // 0x0000000140C0C4D0
-void* sub_0000000140C0C580(Object_140C0C580*, void*, unsigned short);   // 0x0000000140C0C580
+void* sub_0000000140C0C580(D2GameStrc*, void*, unsigned short);   // 0x0000000140C0C580
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned short MonsterGetTreasureClassIndex(D2GameStrc*, UNIT*, int, unsigned char);   // 0x0000000140C179E0
 int sub_0000000140C82180(int*);   // 0x0000000140C82180
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
@@ -423,7 +424,7 @@ int TreasureRoller(Object_140BB6B80* pArg1, void* pArg2, void* pArg3)
     {
         nLocal38 = ((unsigned short*)(&pLocal27->aC0[nLocal12]))[3];
     }
-    void* pLocal39 = sub_0000000140C0C580((Object_140C0C580*)pArg1, pLocal34, nLocal38);
+    void* pLocal39 = sub_0000000140C0C580((D2GameStrc*)pArg1, pLocal34, nLocal38);
     if (!pLocal39)
     {
         int nLocal1 = 0;

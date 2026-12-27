@@ -6,7 +6,7 @@ struct Object_14095EF90;
 struct Object_14095EF90_1;
 struct Object_14095EF90_2;
 struct Object_14095EF90_3;
-struct Object_14095EF90_4;
+struct D2ItemsTxt;
 struct Object_14095EF90_5;
 struct BinField
 {
@@ -54,10 +54,10 @@ struct Object_14095EF90_3
 {
     void* _unk0x00[3];
 };
-struct Object_14095EF90_4
+struct D2ItemsTxt
 {
     char _unk0x00[0xFE];
-    unsigned short nFE;                 // 0xFE
+    unsigned short nVersion;            // 0xFE
 };
 struct Object_14095EF90_5
 {
@@ -78,7 +78,9 @@ void sub_000000014097E110(Object_1405CE7C0_1*, void*);   // 0x000000014097E110
 void* sub_0000000140982870(void*, void*, unsigned long long);   // 0x0000000140982870
 void* sub_000000014098B7F0(void*, void*);   // 0x000000014098B7F0
 void* sub_000000014098BBE0(void*, void*);   // 0x000000014098BBE0
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_00000001409994E0(void*);   // 0x00000001409994E0
+// iblis: differs the pointer types here are ours, and the code is the same
 void sub_000000014099E940(void*, void*);   // 0x000000014099E940
 void* sub_00000001409A1B90(void*);   // 0x00000001409A1B90
 bool sub_0000000140AE7E10(unsigned char, void*, void*, int, int, int, int);   // 0x0000000140AE7E10
@@ -333,8 +335,8 @@ void sub_000000014095EF90(unsigned char nArg1)
     for (; (void*)nLocal16 < sub_00000001409A1B90(&pLocal1->n15A0); ++nLocal16)
     {
         void* pLocal17 = &pLocal1->n15A0;
-        Object_14095EF90_4* pLocal18 = (Object_14095EF90_4*)sub_000000014098BBE0(pLocal17, (void*)nLocal16);
-        if (!pLocal18->nFE)
+        D2ItemsTxt* pLocal18 = (D2ItemsTxt*)sub_000000014098BBE0(pLocal17, (void*)nLocal16);
+        if (!pLocal18->nVersion)
         {
             void* pLocal19 = &pLocal1->n15D0;
             void* pLocal20 = (void*)(long long)nLocal15;

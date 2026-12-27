@@ -2,15 +2,13 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 typedef void (*Fn_1409116E0)(bool, void*, int, void*);
-struct Object_1409116E0;
-struct Object_1409116E0_1;
+struct D2StatListExStrc;
 struct Object_1409116E0_2;
 struct Object_1409116E0_3;
 struct Object_1409116E0_4;
 struct Object_1409116E0_5;
 struct Object_1409116E0_6;
 struct Object_1409116E0_7;
-struct Object_1409176B0;
 struct Object_1409116E0_7
 {
     int n00;                                // 0x00
@@ -41,49 +39,41 @@ struct Object_1409116E0_2
     int n00;                                // 0x00
     char _unk0x04[0x4];
 };
-struct Object_1409116E0_1
+struct D2StatListExStrc
 {
-    char _unk0x00[0x68];
-    Object_1409176B0* p68;                  // 0x68
-};
-struct Object_1409116E0
-{
-    char _unk0x00[0x1C];
-    int n1C;                                // 0x1C
-    char _unk0x20[0x70];
-    Object_1409176B0* p90;                  // 0x90
-    Object_1409176B0* p98;                  // 0x98
-};
-struct Object_1409176B0
-{
-    void* p00;                              // 0x00
+    void* hCloth;                       // 0x00
     char _unk0x08[0x14];
-    int n1C;                                // 0x1C
-    int n20;                                // 0x20
+    int n1C;                            // 0x1C
+    int n20;                            // 0x20
     char _unk0x24[0x44];
-    Object_1409176B0* p68;                  // 0x68
-    Object_1409116E0_1* p70;                // 0x70
-    Object_1409116E0* p78;                  // 0x78
-    Fn_1409116E0 p80;                       // 0x80
-    char _unk0x88[0x18];
-    void* pA0;                              // 0xA0
+    D2StatListExStrc* p68;              // 0x68
+    D2StatListExStrc* p70;              // 0x70
+    D2StatListExStrc* p78;              // 0x78
+    Fn_1409116E0 p80;                   // 0x80
+    char _unk0x88[0x8];
+    D2StatListExStrc* p90;              // 0x90
+    D2StatListExStrc* p98;              // 0x98
+    void* pA0;                          // 0xA0
 };
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
-void* sub_00000001409176B0(Object_1409176B0*);   // 0x00000001409176B0
+void* sub_00000001409176B0(D2StatListExStrc*);   // 0x00000001409176B0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140918E60(void*, int, void*, void*);   // 0x0000000140918E60
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140919340(unsigned char, void*, int, int, void*);   // 0x0000000140919340
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409226C0(void*);   // 0x00000001409226C0
 void* sub_0000000140922970(void*);   // 0x0000000140922970
 
 // 0x00000001409116E0
-void sub_00000001409116E0(unsigned char nArg1, Object_1409176B0* pArg2)
+void sub_00000001409116E0(unsigned char nArg1, D2StatListExStrc* pArg2)
 {
     if (!pArg2)
         return;
-    Object_1409176B0* pLocal1 = pArg2;
-    Object_1409116E0* pLocal2 = pLocal1->p78;
+    D2StatListExStrc* pLocal1 = pArg2;
+    D2StatListExStrc* pLocal2 = pLocal1->p78;
     if (pLocal2)
     {
         if (pLocal2->n1C & 0x80000000)
@@ -101,8 +91,8 @@ void sub_00000001409116E0(unsigned char nArg1, Object_1409176B0* pArg2)
         pLocal1->p68->p70 = pLocal1->p70;
     pLocal1->p68 = nullptr;
     pLocal1->p70 = nullptr;
-    void* pLocal3 = pLocal1->p00;
-    pLocal1->p00 = nullptr;
+    void* pLocal3 = pLocal1->hCloth;
+    pLocal1->hCloth = nullptr;
     if (pLocal1->n1C & 0x2000)
         return;
     void* pLocal4 = nullptr;

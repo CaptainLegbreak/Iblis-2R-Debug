@@ -11,15 +11,13 @@ struct D2SkillsTxt;
 struct MissileParams;
 struct Object_14057F5D0;
 struct UNIT;
-struct Object_140E1E600;
-struct Object_140E1E600_1;
 struct Object_140E1E600_2;
-struct Object_140E1E600
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
-struct Object_140E1E600_1
+struct D2SkillsTxt
 {
     char _unk0x00[0x190];
     int a190[1];
@@ -57,22 +55,22 @@ int sub_0000000140E47DC0(UNIT*, int);   // 0x0000000140E47DC0
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x0000000140E1E600
-int SKILLS_SrvDo017_ChargedBolt_BoltSentry(Object_140E1E600* pArg1, void* pArg2, int nArg3, int nArg4)
+int SKILLS_SrvDo017_ChargedBolt_BoltSentry(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4)
 {
     UNITS_SetUnitFlag40((UNIT*)pArg2, 1);
-    Object_140E1E600_1* pLocal1 = (Object_140E1E600_1*)SKILLS_GetSkillsTxtRecord(pArg1->n106, nArg3);
+    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg3);
     if (!pLocal1)
     {
         return 0;
     }
     int nLocal2 = sub_0000000140E47DC0((UNIT*)pArg2, nArg3);
 #line 356 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillSor.cpp"
-    D2_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumMissileStats(pArg1->n106), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
-    if (nLocal2 < 0 || nLocal2 >= DataTablesGetNumMissileStats(pArg1->n106))
+    D2_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
+    if (nLocal2 < 0 || nLocal2 >= DataTablesGetNumMissileStats(pArg1->gameVersion))
     {
         return 0;
     }
-    int nLocal3 = sub_0000000140AE7590(pArg1->n106, pArg2, pLocal1->a190[0], nArg3, nArg4);
+    int nLocal3 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal1->a190[0], nArg3, nArg4);
     Object_140E1E600_2 tLocal4;
     sub_000000014057F5D0((Object_14057F5D0*)(&tLocal4));
     memset(&tLocal4, 0, 152);

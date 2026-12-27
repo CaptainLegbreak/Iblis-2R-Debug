@@ -7,13 +7,12 @@ struct ROOM;
 struct Room;
 struct UNIT;
 struct Unit;
-struct Object_140EE8670;
 struct Object_140EE8670_1;
 struct Object_140EE8670_2;
-struct Object_140EE8670
+struct D2GameStrc
 {
     char _unk0x00[0x170];
-    int n170;                           // 0x170
+    int nFrame;                         // 0x170
 };
 struct Object_140EE8670_1
 {
@@ -35,20 +34,22 @@ D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140CC00A0(void*, void*, void*, int);   // 0x0000000140CC00A0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140CC7E70(D2GameStrc*, UNIT*, void*, int, int*, void*, unsigned char);   // 0x0000000140CC7E70
 int sub_0000000140CC8BA0(void*, void*, void*, unsigned short);   // 0x0000000140CC8BA0
 void sub_0000000140CC9740(D2GameStrc*, UNIT*, int, UNIT*);   // 0x0000000140CC9740
 
 // 0x0000000140EE8670
-void D2GAME_AI_SpecialState12(Object_140EE8670* pArg1, void* pArg2, Object_140EE8670_1* pArg3)
+void D2GAME_AI_SpecialState12(D2GameStrc* pArg1, void* pArg2, Object_140EE8670_1* pArg3)
 {
     void* pLocal1 = SUNIT_GetTargetUnit((D2GameStrc*)pArg1, (UNIT*)pArg2);
     if (!pLocal1 || DungeonTestRoomTown((Room*)UnitGetRoom((UNIT*)pLocal1)))
     {
         sub_0000000140CC00A0(pArg1, pArg2, CMNACCESS_GetMonsterUnk30((UNIT*)pArg2), 0);
         EVENT_DeleteEvent((D2GameStrc*)pArg1, (UNIT*)pArg2, 2, 0);
-        EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 2, pArg1->n170 + 1, 0, 0, 0);
+        EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 2, pArg1->nFrame + 1, 0, 0, 0);
         return;
     }
     Object_140EE8670_2* pLocal2 = (Object_140EE8670_2*)pArg3->p00;

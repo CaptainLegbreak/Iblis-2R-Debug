@@ -8,9 +8,7 @@
 
 struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
-struct Object_1409E9060;
 struct Object_1409E9450;
-struct Object_140AD4420_2;
 struct Room;
 struct UNIT;
 struct Object_1404F4F10;
@@ -59,6 +57,7 @@ void* sub_000000014039C750(int, int);   // 0x000000014039C750
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 void sub_000000014039E770(void*, int, int, int);   // 0x000000014039E770
 float sub_000000014049CF60(void*, unsigned short, unsigned short, int, int, int);   // 0x000000014049CF60
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001404A2A70(UNIT*, unsigned int*, UNIT*, int*, int*);   // 0x00000001404A2A70
 void sub_00000001404A2B40(void*, int, UNIT*, int, int);   // 0x00000001404A2B40
 bool SCMD_GetUnitActNo(void*);   // 0x00000001404F2830
@@ -66,7 +65,7 @@ bool SCMD_GetUnitActNo(void*);   // 0x00000001404F2830
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 void sub_00000001409E82A0(UNIT*);   // 0x00000001409E82A0
 int sub_00000001409E8CC0(void*);   // 0x00000001409E8CC0
-void sub_00000001409E8F50(Object_1409E9060*, int, int, int, int);   // 0x00000001409E8F50
+void sub_00000001409E8F50(D2DynamicPathStrc*, int, int, int, int);   // 0x00000001409E8F50
 // iblis: differs the caller passes a whole int
 // iblis: differs the caller passes 2 bytes
 void PATH_SetFootprintCollisionMask(void*, int);   // 0x00000001409E92C0
@@ -75,7 +74,8 @@ int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void UNITS_SetDrlgAct(UNIT*, unsigned char, D2DrlgActStrc*);   // 0x00000001409F3FF0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
-int sub_0000000140AD4420(Object_140AD4420_2*);   // 0x0000000140AD4420
+int sub_0000000140AD4420(D2DynamicPathStrc*);   // 0x0000000140AD4420
+// iblis: differs the types here are placeholders, and the code is the same
 int MONSTERS_IsDead(UNIT*);   // 0x0000000140ADBFD0
 
 // 0x00000001404F4F10
@@ -130,7 +130,7 @@ void Handle_SCMD_WARP_XY(void* pArg1)
     int nLocal15 = 0;
     int nLocal16 = 0;
     unsigned char nLocal17 = 0;
-    if (pLocal7 == sub_000000014039CEC0(sub_0000000140367E00()) && (unsigned int)sub_0000000140AD4420((Object_140AD4420_2*)sub_00000001409F41F0((UNIT*)pLocal7)) > (unsigned int)sub_000000014036AD40())
+    if (pLocal7 == sub_000000014039CEC0(sub_0000000140367E00()) && (unsigned int)sub_0000000140AD4420((D2DynamicPathStrc*)sub_00000001409F41F0((UNIT*)pLocal7)) > (unsigned int)sub_000000014036AD40())
     {
         nLocal17 = (unsigned char)sub_00000001404A2A70((UNIT*)pLocal7, &nLocal13, (UNIT*)pLocal14, &nLocal15, &nLocal16);
     }
@@ -139,7 +139,7 @@ void Handle_SCMD_WARP_XY(void* pArg1)
         void* pLocal18 = sub_00000001409F41F0((UNIT*)pLocal7);
         int nLocal19 = UnitGetGameX((UNIT*)pLocal7);
         int nLocal20 = UnitGetGameY((UNIT*)pLocal7);
-        sub_00000001409E8F50((Object_1409E9060*)pLocal18, nLocal19, nLocal20, (unsigned short)nLocal3, nLocal4);
+        sub_00000001409E8F50((D2DynamicPathStrc*)pLocal18, nLocal19, nLocal20, (unsigned short)nLocal3, nLocal4);
     }
     sub_000000014039E770(pLocal7, nLocal3, nLocal4, nLocal5);
     sub_000000014049CF60(pLocal7, nLocal3, nLocal4, 0, 0, 0);

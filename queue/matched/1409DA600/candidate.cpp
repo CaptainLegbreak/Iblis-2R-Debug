@@ -2,16 +2,15 @@
 
 struct D2SkillsTxt;
 struct D2UnitStrc;
-struct Object_1401B5340;
+struct UNIT;
 struct Object_1409D5AE0;
 struct Record_1400C5F30;
-struct UNIT;
 struct Object_1409DA600;
 struct Object_1409DA600_1;
 struct Object_1409DA600_2;
 struct Object_1409DA600_3;
 struct Object_1409DA600_4;
-struct Object_1409DA600_5;
+struct D2MissilesTxt;
 struct Object_1409DA600_6;
 struct Object_1409DA600_7;
 struct Object_1409DA600
@@ -53,10 +52,10 @@ struct Object_1409DA600_4
     char _unk0x00[0x38];
     unsigned short a38[1];
 };
-struct Object_1409DA600_5
+struct D2MissilesTxt
 {
     char _unk0x00[0xBC];
-    unsigned int nBC;                   // 0xBC
+    unsigned int dwRangeCalc;           // 0xBC
 };
 struct Object_1409DA600_6
 {
@@ -95,7 +94,8 @@ int SKILLS_GetElementalLength(unsigned char, void*, int, int, int);   // 0x00000
 // iblis: differs the caller passes 5 arguments
 int sub_00000001409D73D0(unsigned char, void*, int, int, int, int);   // 0x00000001409D73D0
 int sub_00000001409D7520(unsigned char, void*, int, int, int, int);   // 0x00000001409D7520
-int sub_00000001409D9170(unsigned char, Object_1401B5340*, int, int, int);   // 0x00000001409D9170
+int sub_00000001409D9170(unsigned char, UNIT*, int, int, int);   // 0x00000001409D9170
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D9330(int, int, int);   // 0x00000001409D9330
 int sub_00000001409D93A0(unsigned char, int, int);   // 0x00000001409D93A0
 int sub_00000001409D9420(unsigned char, int, int);   // 0x00000001409D9420
@@ -271,17 +271,17 @@ int sub_00000001409DA600(unsigned char nArg1, void* pArg2, unsigned char nArg3, 
     }
     case 23:
     {
-        nLocal2 = sub_00000001409D9170(nArg1, (Object_1401B5340*)pArg2, nArg4, nArg5, 0);
+        nLocal2 = sub_00000001409D9170(nArg1, (UNIT*)pArg2, nArg4, nArg5, 0);
         break;
     }
     case 24:
     {
-        nLocal2 = sub_00000001409D9170(nArg1, (Object_1401B5340*)pArg2, nArg4, nArg5, 1);
+        nLocal2 = sub_00000001409D9170(nArg1, (UNIT*)pArg2, nArg4, nArg5, 1);
         break;
     }
     case 25:
     {
-        nLocal2 = sub_00000001409D9170(nArg1, (Object_1401B5340*)pArg2, nArg4, nArg5, 2);
+        nLocal2 = sub_00000001409D9170(nArg1, (UNIT*)pArg2, nArg4, nArg5, 2);
         break;
     }
     case 26:
@@ -371,13 +371,13 @@ int sub_00000001409DA600(unsigned char nArg1, void* pArg2, unsigned char nArg3, 
             break;
         }
         int nLocal14 = (short)pLocal13->a38[nLocal12];
-        Object_1409DA600_5* pLocal15 = (Object_1409DA600_5*)sub_00000001403A81B0(nArg1, nLocal14);
+        D2MissilesTxt* pLocal15 = (D2MissilesTxt*)sub_00000001403A81B0(nArg1, nLocal14);
         if (!pLocal15)
         {
             nLocal2 = 0;
             break;
         }
-        nLocal2 = sub_0000000140AE7410(nArg1, 0, pArg2, pLocal15->nBC, nLocal14, nArg5 - 1);
+        nLocal2 = sub_0000000140AE7410(nArg1, 0, pArg2, pLocal15->dwRangeCalc, nLocal14, nArg5 - 1);
         break;
     }
     case 38:
@@ -627,12 +627,12 @@ int sub_00000001409DA600(unsigned char nArg1, void* pArg2, unsigned char nArg3, 
     }
     case 78:
     {
-        nLocal2 = sub_00000001409D9170(nArg1, (Object_1401B5340*)pArg2, nArg4, nArg5, 3);
+        nLocal2 = sub_00000001409D9170(nArg1, (UNIT*)pArg2, nArg4, nArg5, 3);
         break;
     }
     case 79:
     {
-        nLocal2 = sub_00000001409D9170(nArg1, (Object_1401B5340*)pArg2, nArg4, nArg5, 4);
+        nLocal2 = sub_00000001409D9170(nArg1, (UNIT*)pArg2, nArg4, nArg5, 4);
         break;
     }
     case 80:
@@ -732,7 +732,7 @@ int sub_00000001409DA600(unsigned char nArg1, void* pArg2, unsigned char nArg3, 
     }
     case 99:
     {
-        nLocal2 = sub_00000001409D9170(nArg1, (Object_1401B5340*)pArg2, nArg4, nArg5, 6);
+        nLocal2 = sub_00000001409D9170(nArg1, (UNIT*)pArg2, nArg4, nArg5, 6);
         break;
     }
     case 100:

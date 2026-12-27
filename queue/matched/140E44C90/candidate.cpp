@@ -2,7 +2,6 @@
 #include "D2Assert.h"
 
 struct Game;
-struct Object_1401B5340;
 struct UNIT;
 struct D2GameStrc
 {
@@ -76,7 +75,8 @@ struct D2DamageStrc
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
-bool sub_0000000140E44A30(Game*, Object_1401B5340*, int, int, int);   // 0x0000000140E44A30
+bool sub_0000000140E44A30(Game*, UNIT*, int, int, int);   // 0x0000000140E44A30
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E44C90
 bool sub_0000000140E44C90(D2GameStrc* ptGame, UNIT* unit, UNIT* target, int nSkillId, int nSkillLevel, D2DamageStrc* ptDamage)
@@ -92,7 +92,7 @@ bool sub_0000000140E44C90(D2GameStrc* ptGame, UNIT* unit, UNIT* target, int nSki
         D2_ASSERT(target);
         if (!target)
             return false;
-        if (sub_0000000140E44A30((Game*)ptGame, (Object_1401B5340*)target, skillData->wAuraTargetState, nSkillId, nSkillLevel))
+        if (sub_0000000140E44A30((Game*)ptGame, (UNIT*)target, skillData->wAuraTargetState, nSkillId, nSkillLevel))
             return true;
     }
     if (skillData->wAuraState > 0 && skillData->wAuraState < DataTablesGetNumStates(ptGame->gameVersion))
@@ -101,7 +101,7 @@ bool sub_0000000140E44C90(D2GameStrc* ptGame, UNIT* unit, UNIT* target, int nSki
         D2_ASSERT(unit);
         if (!unit)
             return false;
-        if (sub_0000000140E44A30((Game*)ptGame, (Object_1401B5340*)unit, skillData->wAuraState, nSkillId, nSkillLevel))
+        if (sub_0000000140E44A30((Game*)ptGame, (UNIT*)unit, skillData->wAuraState, nSkillId, nSkillLevel))
             return true;
     }
     return false;

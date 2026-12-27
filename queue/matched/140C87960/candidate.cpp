@@ -1,7 +1,7 @@
 // Writes what the character list shows of a character: class, looks, colours, level, state and guild, as one short text.
 #include <cstring>
 
-struct Object_140C832C0;
+struct D2ClientStrc;
 struct Object_140C83480;
 struct Object_140C83610;
 struct Object_140C83610_2;
@@ -9,7 +9,6 @@ struct Object_140C83610_3;
 struct UNIT;
 // iblis: std:c++17
 #include <string.h>
-struct D2ClientStrc;
 struct D2GameStrc
 {
     char _unk0x000[0x106];
@@ -26,7 +25,8 @@ void sub_0000000140C87760(UNIT*, unsigned char*, int);   // 0x0000000140C87760
 // iblis: differs the records it takes are written out in this unit
 void sub_0000000140C87800(UNIT*, unsigned char*, int);   // 0x0000000140C87800
 // iblis: differs the records it takes are written out in this unit
-unsigned short sub_0000000140C832C0(Object_140C832C0*);   // 0x0000000140C832C0
+unsigned short sub_0000000140C832C0(D2ClientStrc*);   // 0x0000000140C832C0
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned int UnitGetMode(const UNIT*);   // 0x00000001409F3EF0
 int ClientTestFlag(D2ClientStrc*, unsigned short);   // 0x0000000140C83360
 // iblis: differs the records it takes are written out in this unit
@@ -64,7 +64,7 @@ void CLIENTS_FillCharacterPreviewInfo(D2ClientStrc* ptClient, unsigned char* pDa
     int nOffset = 23;
     pData[nOffset] = nLevel > 0 && nLevel <= 99 ? nLevel : 1;
     nOffset += sizeof(unsigned char);
-    unsigned short nSaveFlags = sub_0000000140C832C0((Object_140C832C0*)ptClient);
+    unsigned short nSaveFlags = sub_0000000140C832C0((D2ClientStrc*)ptClient);
     if ((UnitGetMode(hPlayer) == 17 || UnitGetMode(hPlayer) == 0) && ClientTestFlag(ptClient, 4))
         nSaveFlags |= 8;
     else

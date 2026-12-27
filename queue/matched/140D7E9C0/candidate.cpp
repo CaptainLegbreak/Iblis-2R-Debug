@@ -1,7 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_140D7E9C0;
-struct Object_140D7E9C0
+struct D2NpcRecordStrc;
+struct D2NpcRecordStrc
 {
     char _unk0x00[0x34];
     unsigned char n34;                  // 0x34
@@ -11,9 +11,10 @@ struct Object_140D7E9C0
 
 void* sub_0000000140D7EB00(void*, void*);   // 0x0000000140D7EB00
 void sub_0000000140DF8F60(void*, void*);   // 0x0000000140DF8F60
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140D7E9C0
-void sub_0000000140D7E9C0(void* pArg1, Object_140D7E9C0* pArg2, void* pArg3)
+void sub_0000000140D7E9C0(void* pArg1, D2NpcRecordStrc* pArg2, void* pArg3)
 {
     sub_0000000140D7EB00(pArg1, pArg2);
     pArg2->n34 = 0;

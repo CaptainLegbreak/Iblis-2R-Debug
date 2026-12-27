@@ -2,8 +2,7 @@
 
 struct D2SkillListStrc;
 struct UNIT;
-struct Object_1409D4B80;
-struct Object_1409D4B80
+struct D2SkillListStrc
 {
     char _unk0x00[0x20];
     void* p20;                          // 0x20
@@ -18,7 +17,7 @@ void* sub_00000001409D4B80(void* pArg1)
     {
         return 0;
     }
-    Object_1409D4B80* pLocal1 = (Object_1409D4B80*)UNITS_GetSkillList((UNIT*)pArg1);
+    D2SkillListStrc* pLocal1 = (D2SkillListStrc*)UNITS_GetSkillList((UNIT*)pArg1);
     if (!pLocal1)
     {
         return 0;

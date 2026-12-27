@@ -1,13 +1,13 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_140A679E0;
+struct D2DynamicPathStrc;
 struct Object_140A679E0_1;
 struct Object_140A679E0_2;
 #pragma pack(push, 1)
-struct Object_140A679E0
+struct D2DynamicPathStrc
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
+    int dwPrecisionX;                   // 0x00
+    int dwPrecisionY;                   // 0x04
     char _unk0x08[0x28];
     int n30;                            // 0x30
     char _unk0x34[0x62];
@@ -37,14 +37,15 @@ struct Object_140A679E0_2
 };
 
 int sub_0000000140A66A10(void*, void*);   // 0x0000000140A66A10
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140A679E0
-int sub_0000000140A679E0(Object_140A679E0* pArg1, Object_140A679E0_1* pArg2, unsigned char nArg3)
+int sub_0000000140A679E0(D2DynamicPathStrc* pArg1, Object_140A679E0_1* pArg2, unsigned char nArg3)
 {
     if (!pArg1->n96 && !pArg1->n9A)
     {
-        pArg2->n00 = (pArg1->n00 & 0xFFFF0000) + 0x8000;
-        pArg2->n04 = (pArg1->n04 & 0xFFFF0000) + 0x8000;
+        pArg2->n00 = (pArg1->dwPrecisionX & 0xFFFF0000) + 0x8000;
+        pArg2->n04 = (pArg1->dwPrecisionY & 0xFFFF0000) + 0x8000;
         return 0;
     }
     Object_140A679E0_2 tLocal1;

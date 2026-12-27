@@ -6,9 +6,9 @@ enum
     UNIT_MONSTER = 1,
 };
 struct Object_1409D5510;
-struct Object_1409D5510_1;
+struct D2MonStatsTxt;
 struct UNIT;
-struct Object_1409D5510_1
+struct D2MonStatsTxt
 {
     char _unk0x00[0x1C4];
     short an1C4[1];                         // 0x1C4
@@ -51,7 +51,7 @@ int sub_00000001409D5510(UNIT* hUnit, Object_1409D5510** hSkill)
         int nLocal4 = (*pLocal1)->n00;
         if (nLocal4 == 199)
             return 0;
-        Object_1409D5510_1* pLocal5 = (Object_1409D5510_1*)DATATBLS_GetMonStatsTxtRecord(UnitGetGameVersion((UNIT const*)hUnit), nLocal2);
+        D2MonStatsTxt* pLocal5 = (D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(UnitGetGameVersion((UNIT const*)hUnit), nLocal2);
         for (int nLocal6 = 0; nLocal6 < 8; ++nLocal6)
         {
             if (pLocal5->an1C4[nLocal6] == nLocal4)

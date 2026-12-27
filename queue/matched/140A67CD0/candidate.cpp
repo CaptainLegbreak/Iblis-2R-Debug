@@ -9,7 +9,7 @@ struct Object_14040E800_2;
 struct Object_140A35960;
 struct Object_140A35960_1;
 struct Object_140A67CD0;
-struct Object_140A67CD0_1;
+struct D2DynamicPathStrc;
 struct Object_140A67CD0_2;
 struct Object_140A67CD0_3;
 struct Object_140A67CD0_4;
@@ -21,7 +21,7 @@ struct Object_140A67CD0
     float f04;                          // 0x04
 };
 #pragma pack(push, 1)
-struct Object_140A67CD0_1
+struct D2DynamicPathStrc
 {
     char _unk0x00[0x20];
     void* p20;                          // 0x20
@@ -81,7 +81,7 @@ void* sub_0000000140B085C0(unsigned int);   // 0x0000000140B085C0
 int sub_0000000140B08610(void*);   // 0x0000000140B08610
 
 // 0x0000000140A67CD0
-bool sub_0000000140A67CD0(Object_140A67CD0_1* pArg1)
+bool sub_0000000140A67CD0(D2DynamicPathStrc* pArg1)
 {
     float fLocal1 = 0.785398185f;
     Object_140A67CD0 tLocal2;

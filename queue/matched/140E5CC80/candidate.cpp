@@ -1,5 +1,4 @@
 // Heals the unit by a percentage of its life, the skill's first calculation.
-struct Object_1401B5340;
 struct UNIT;
 struct D2GameStrc
 {
@@ -18,12 +17,14 @@ D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x0000000
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 void UNITS_GetShiftedFrameMetrics(UNIT*, int*, int*);   // 0x00000001409FB510
 void UNITS_SetSequenceSpeed(UNIT*, int);   // 0x00000001409F5560
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
 int sub_000000014040F460(int, int, int, const char*, int);   // 0x000000014040F460
 // iblis: differs it returns a number, which is added here
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E5CC80
 int sub_0000000140E5CC80(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel)
@@ -37,7 +38,7 @@ int sub_0000000140E5CC80(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     UNITS_GetShiftedFrameMetrics(hUnit, &nFrames, &nSpeed);
     if (nFrames <= 0)
         UNITS_SetSequenceSpeed(hUnit, 0);
-    int nPercent = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+    int nPercent = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
     if (nPercent <= 0)
         return 1;
     int nLife = StatsGetCurrentStat(hUnit, 6, 0);

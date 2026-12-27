@@ -2,9 +2,8 @@
 #include <cstring>
 
 struct D2SkillsTxt;
-struct Object_1401B5340;
-struct Object_14057F5D0;
 struct UNIT;
+struct Object_14057F5D0;
 struct Object_14057F5D0
 {
     int n00;                                // 0x00
@@ -30,10 +29,13 @@ struct D2SkillsTxt
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140704960(UNIT*, int*, int*);   // 0x0000000140704960
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140AF10C0(void*, unsigned int);   // 0x0000000140AF10C0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140AF12B0(UNIT*, unsigned int);   // 0x0000000140AF12B0
 
 // 0x000000014089E210
@@ -53,7 +55,7 @@ int sub_000000014089E210(UNIT* pArg1, int nArg2, int nArg3)
     int nLocal6 = pLocal2->an140[1];
     if (nLocal6 < 0)
         return 0;
-    int nLocal7 = sub_0000000140AE7590(nLocal1, (Object_1401B5340*)pArg1, pLocal2->dwAuraRangeCalc, nArg2, nArg3);
+    int nLocal7 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->dwAuraRangeCalc, nArg2, nArg3);
     Object_14057F5D0 tLocal8;
     sub_000000014057F5D0(&tLocal8);
     memset(&tLocal8, 0, 152);

@@ -10,7 +10,7 @@
 
 struct Object_140A2B640;
 struct Object_140A2B640_1;
-struct Object_140B5AB20;
+struct D2DrlgLevelStrc;
 struct Object_140B5AB20_1;
 struct Object_140B5AB20_2;
 struct Object_140B5AB20_3;
@@ -33,7 +33,7 @@ struct Object_140B5AB20_1
     int n08;                                // 0x08
     int n0C;                                // 0x0C
 };
-struct Object_140B5AB20
+struct D2DrlgLevelStrc
 {
     char _unk0x00[0x68];
     unsigned char n68;                      // 0x68
@@ -58,9 +58,10 @@ void sub_00000001409AC000();   // 0x00000001409AC000
 int sub_0000000140A2B380(void*, void*, int);   // 0x0000000140A2B380
 bool sub_0000000140A2B640(Object_140A2B640*, Object_140A2B640_1*);   // 0x0000000140A2B640
 int sub_0000000140A2B760(void*, void*, void*, int);   // 0x0000000140A2B760
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140B5AB20
-int sub_0000000140B5AB20(Object_140B5AB20* pArg1, Object_140B5AB20_2* pArg2, int nArg3)
+int sub_0000000140B5AB20(D2DrlgLevelStrc* pArg1, Object_140B5AB20_2* pArg2, int nArg3)
 {
     Object_140A2B640_1* pLocal1 = (Object_140A2B640_1*)(&pArg1->n68);
     Object_140B5AB20_1* pLocal2 = (Object_140B5AB20_1*)(&pArg2->n68);

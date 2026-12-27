@@ -4,7 +4,6 @@ struct D2ClientStrc;
 struct Item_14011C0A0;
 struct Object_1404AFE40;
 struct UNIT;
-struct Unit_1400EE480;
 struct Object_1404AFE40
 {
     void* p00;                              // 0x00
@@ -24,7 +23,7 @@ bool AllOf(void*, int);   // 0x0000000140602360
 int sub_00000001406C3410();   // 0x00000001406C3410
 
 // 0x00000001404AFE40
-Item_14011C0A0* sub_00000001404AFE40(Unit_1400EE480* pArg1, int nArg2)
+Item_14011C0A0* sub_00000001404AFE40(UNIT* pArg1, int nArg2)
 {
     if (!sub_00000001406C3410())
         return nullptr;

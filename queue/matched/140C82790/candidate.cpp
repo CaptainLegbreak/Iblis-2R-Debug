@@ -8,27 +8,30 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2ClientStrc;
-struct Object_140C9E3B0;
+struct D2GameStrc;
 struct ROOM;
 struct UNIT;
 struct D2ClientStrc
 {
     char _unk0x00[0x2B0];
-    Object_140C9E3B0* p2B0;                 // 0x2B0
+    D2GameStrc* ptGame;                 // 0x2B0
     char _unk0x2B8[0x8];
     ROOM* hRoom;                            // 0x2C0
 };
 
 void DUNGEON_GetAdjacentRoomsListFromRoom(ROOM*, ROOM***, int*);   // 0x000000014090BA80
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* CLIENTS_GetPlayerFromClient(D2ClientStrc*, int);   // 0x0000000140C82910
-void* sub_0000000140C9E3B0(Object_140C9E3B0*, UNIT*);   // 0x0000000140C9E3B0
-void sub_0000000140DED050(void*, void*, void*);   // 0x0000000140DED050
+void* sub_0000000140C9E3B0(D2GameStrc*, UNIT*);   // 0x0000000140C9E3B0
+// iblis: differs the types here are placeholders, and the code is the same
+void SUNITMSG_SendUnitToClient(void*, void*, void*);   // 0x0000000140DED050
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140C82790
 void sub_0000000140C82790(D2ClientStrc* pArg1, UNIT* pArg2)
 {
     D2ClientStrc* ptClient = pArg1;
-    Object_140C9E3B0* pLocal1 = ptClient->p2B0;
+    D2GameStrc* pLocal1 = ptClient->ptGame;
 #line 1990 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     D2_ASSERT(ptClient);
     UNIT* pLocal2 = CLIENTS_GetPlayerFromClient(pArg1, 0);
@@ -52,5 +55,5 @@ void sub_0000000140C82790(D2ClientStrc* pArg1, UNIT* pArg2)
     }
     if (nLocal6 < nLocal5)
         return;
-    sub_0000000140DED050(pLocal1, pArg2, pArg1);
+    SUNITMSG_SendUnitToClient(pLocal1, pArg2, pArg1);
 }

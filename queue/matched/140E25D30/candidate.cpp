@@ -3,9 +3,8 @@
 
 struct D2SeedStrc;
 struct D2SkillStrc;
-struct Object_1401B5340;
-struct Object_140C1E5D0;
 struct UNIT;
+struct D2DamageStrc;
 struct D2GameStrc
 {
     char _unk0x000[0x106];
@@ -82,14 +81,18 @@ struct D2DamageStrc
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
-UNIT* Validate(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 short sub_0000000140C1EC00(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, int nToHit, bool bArg5, int nArg6);   // 0x0000000140C1EC00
-int sub_00000001409D6F60(unsigned char, void*, int, int, int);   // 0x00000001409D6F60
-int sub_00000001409D70E0(unsigned char, void*, int, int, int);   // 0x00000001409D70E0
+// iblis: differs the types here are placeholders, and the code is the same
+int SKILLS_GetMinElemDamage(unsigned char, void*, int, int, int);   // 0x00000001409D6F60
+int SKILLS_GetMaxElemDamage(unsigned char, void*, int, int, int);   // 0x00000001409D70E0
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
-void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, Object_140C1E5D0*, unsigned char);   // 0x0000000140C1E5D0
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, D2DamageStrc*, unsigned char);   // 0x0000000140C1E5D0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E25D30
 int sub_0000000140E25D30(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel)
@@ -104,20 +107,20 @@ int sub_0000000140E25D30(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     D2_ASSERT(hSkill);
     if (!hSkill)
         return 0;
-    UNIT* hTarget = Validate(ptGame, hUnit);
+    UNIT* hTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
     if (!hTarget)
         return 1;
     D2DamageStrc tDamage = {};
     tDamage.tHead.wResultFlags = sub_0000000140C1EC00(ptGame, hUnit, hTarget, 0, ptSkill->an24[5] & gdwBitMasks[0] ? true : false, 0);
     if (tDamage.tHead.wResultFlags & 1)
     {
-        int nMinimum = sub_00000001409D6F60(ptGame->gameVersion, hUnit, nSkillId, nSkillLevel, 1);
-        int nMaximum = sub_00000001409D70E0(ptGame->gameVersion, hUnit, nSkillId, nSkillLevel, 1);
+        int nMinimum = SKILLS_GetMinElemDamage(ptGame->gameVersion, hUnit, nSkillId, nSkillLevel, 1);
+        int nMaximum = SKILLS_GetMaxElemDamage(ptGame->gameVersion, hUnit, nSkillId, nSkillLevel, 1);
         tDamage.tHead.n2C = sub_0000000140491100(UNITS_GetSeed(hUnit), nMaximum - nMinimum) + nMinimum;
-        tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwCalc[0], nSkillId, nSkillLevel);
+        tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[0], nSkillId, nSkillLevel);
         if (ptSkill->n284 > 0)
         {
-            tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwCalc[3], nSkillId, nSkillLevel);
+            tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[3], nSkillId, nSkillLevel);
             if (tDamage.tTail.n34 > 0)
                 tDamage.tTail.b31 = ptSkill->n284;
         }
@@ -125,6 +128,6 @@ int sub_0000000140E25D30(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     unsigned char nSrcDamage = ptSkill->nSrcDamage;
     if (!nSrcDamage)
         nSrcDamage = 128;
-    sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (Object_140C1E5D0*)&tDamage, nSrcDamage);
+    sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (D2DamageStrc*)&tDamage, nSrcDamage);
     return 1;
 }

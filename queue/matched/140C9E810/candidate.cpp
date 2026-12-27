@@ -2,14 +2,15 @@
 
 struct D2DynamicPathStrc;
 struct Object_1409E9F30;
-struct Object_140BE7C70;
 struct UNIT;
 
 int sub_00000001409E9F30(Object_1409E9F30*);   // 0x00000001409E9F30
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
-unsigned char sub_0000000140BE7C70(Object_140BE7C70*);   // 0x0000000140BE7C70
+unsigned char sub_0000000140BE7C70(UNIT*);   // 0x0000000140BE7C70
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140C18000(void*);   // 0x0000000140C18000
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140C9E810
 bool sub_0000000140C9E810(void* pArg1)
@@ -20,7 +21,7 @@ bool sub_0000000140C9E810(void* pArg1)
     {
     case 0:
     {
-        nLocal1 = sub_0000000140BE7C70((Object_140BE7C70*)pArg1);
+        nLocal1 = sub_0000000140BE7C70((UNIT*)pArg1);
         break;
     }
     case 1:

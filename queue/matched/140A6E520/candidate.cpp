@@ -10,8 +10,7 @@ struct Object_140A72100_1;
 struct Object_140A721C0_1;
 struct Object_140A74310;
 struct UNIT;
-struct Object_140A6E520;
-struct Object_140A6E520_1;
+struct D2ItemCellStrc;
 struct Object_140A6E520_2;
 struct Object_140A6E520_3;
 struct Object_140A6E520_4;
@@ -20,15 +19,10 @@ struct Object_140A6E520_6;
 struct Object_140A6E520_7;
 struct Object_140A6E520_8;
 struct Object_140A6E520_9;
-struct Object_140A6E520
+struct D2ItemCellStrc
 {
-    unsigned short n00;                 // 0x00
-    unsigned short n02;                 // 0x02
-};
-struct Object_140A6E520_1
-{
-    unsigned short n00;                 // 0x00
-    unsigned short n02;                 // 0x02
+    unsigned short nX;                  // 0x00
+    unsigned short nY;                  // 0x02
 };
 struct Object_140A6E520_2
 {
@@ -91,14 +85,14 @@ void* sub_0000000140A72320(UNIT*);   // 0x0000000140A72320
 void sub_0000000140B0CE20(unsigned char, int, int, void*);   // 0x0000000140B0CE20
 
 // 0x0000000140A6E520
-int sub_0000000140A6E520(void* pArg1, void* pArg2, void* pArg3, void* pArg4, Object_140A6E520* pArg5, Object_140A6E520_1* pArg6)
+int sub_0000000140A6E520(void* pArg1, void* pArg2, void* pArg3, void* pArg4, D2ItemCellStrc* pArg5, D2ItemCellStrc* pArg6)
 {
     if (!pArg5)
     {
         return 0;
     }
-    pArg5->n00 = 0;
-    pArg5->n02 = 0;
+    pArg5->nX = 0;
+    pArg5->nY = 0;
     if (!pArg1 || !pArg2 || !pArg3)
     {
         return 0;
@@ -114,8 +108,8 @@ int sub_0000000140A6E520(void* pArg1, void* pArg2, void* pArg3, void* pArg4, Obj
     bool nLocal1 = pArg4 && pArg6;
     if (nLocal1)
     {
-        pArg6->n00 = 0;
-        pArg6->n02 = 0;
+        pArg6->nX = 0;
+        pArg6->nY = 0;
     }
     Object_140A6E520_2 tLocal2;
     tLocal2.p10 = UNITS_GetInventory((Object_1409F4B40*)pArg1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp", 0xC50);
@@ -162,8 +156,8 @@ int sub_0000000140A6E520(void* pArg1, void* pArg2, void* pArg3, void* pArg4, Obj
                 }
             }
             sub_0000000140A72100(pArg3, (Object_140A72100_1*)(&tLocal2), &tLocal11);
-            pArg5->n00 = tLocal2.n08;
-            pArg5->n02 = tLocal2.n0A;
+            pArg5->nX = tLocal2.n08;
+            pArg5->nY = tLocal2.n0A;
             if (nLocal1)
             {
                 Object_140A6E520_9 tLocal17 = {};
@@ -181,16 +175,16 @@ int sub_0000000140A6E520(void* pArg1, void* pArg2, void* pArg3, void* pArg4, Obj
                         return 0;
                     }
                 }
-                pArg6->n00 = tLocal2.n20;
-                pArg6->n02 = tLocal2.n22;
+                pArg6->nX = tLocal2.n20;
+                pArg6->nY = tLocal2.n22;
             }
             break;
         }
     }
     else
     {
-        pArg5->n00 = *(unsigned short*)((char*)&tLocal4 + 0);
-        pArg5->n02 = *(unsigned short*)((char*)&tLocal4 + 2);
+        pArg5->nX = *(unsigned short*)((char*)&tLocal4 + 0);
+        pArg5->nY = *(unsigned short*)((char*)&tLocal4 + 2);
     }
     return 1;
 }

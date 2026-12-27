@@ -7,15 +7,14 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct UNIT;
-struct Object_1404A07E0;
 struct Object_1404A07E0_1;
 struct Object_1404A07E0_2;
 struct Object_1404A07E0_3;
 struct Object_1404A07E0_4;
-struct Object_1404A07E0
+struct UNIT
 {
     char _unk0x00[0x10];
-    Object_1404A07E0_1* p10;            // 0x10
+    Object_1404A07E0_1* uTypeData;      // 0x10
 };
 struct Object_1404A07E0_1
 {
@@ -44,13 +43,13 @@ int sub_0000000140367DA0();   // 0x0000000140367DA0
 void sub_0000000140912830(UNIT*, int, int, unsigned short);   // 0x0000000140912830
 
 // 0x00000001404A07E0
-bool sub_00000001404A07E0(Object_1404A07E0* hUnit, int nArg2)
+bool sub_00000001404A07E0(UNIT* hUnit, int nArg2)
 {
 #line 3662 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
     D2_ASSERT_TEXT(hUnit, "hUnit");
 #line 3663 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
-    D2_ASSERT_TEXT(hUnit->p10, "hUnit->uTypeData.ptPlrInfo");
-    Object_1404A07E0_2* snapshotCollection = (Object_1404A07E0_2*)hUnit->p10->p218;
+    D2_ASSERT_TEXT(hUnit->uTypeData, "hUnit->uTypeData.ptPlrInfo");
+    Object_1404A07E0_2* snapshotCollection = (Object_1404A07E0_2*)hUnit->uTypeData->p218;
 #line 3666 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
     D2_ASSERT_TEXT(snapshotCollection, "snapshotCollection");
     bool nLocal2 = (unsigned int)sub_0000000140367DA0() >= snapshotCollection->nC4;

@@ -13,9 +13,8 @@ struct Object_140A6A010;
 struct Object_140A6A060;
 struct Object_140A6A120;
 struct Object_140A6A180;
-struct Object_140A6D450;
-struct Object_140A6E520;
-struct Object_140A6E520_1;
+struct D2InventoryStrc;
+struct D2ItemCellStrc;
 struct Object_140A74310;
 struct Object_140C9ED20;
 struct Object_140D11490_2;
@@ -69,7 +68,7 @@ struct Object_140CDECC0_22;
 struct Object_140CDECC0_23;
 struct Object_140CDECC0_24;
 struct Object_140CDECC0_25;
-struct Object_140CDECC0_26;
+struct D2GameStrc;
 struct Object_140CDECC0_27;
 struct Object_140CDECC0_28;
 struct Object_140CDECC0_29;
@@ -201,10 +200,10 @@ struct Object_140CDECC0_25
 {
     void* _unk0x00[3];
 };
-struct Object_140CDECC0_26
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    E8 n106;                            // 0x106
+    E8 gameVersion;                     // 0x106
 };
 struct Object_140CDECC0_27
 {
@@ -279,8 +278,10 @@ void* sub_0000000140A6A060(Object_140A6A060*, int);   // 0x0000000140A6A060
 void* sub_0000000140A6A120(Object_140A6A120*, int, int);   // 0x0000000140A6A120
 void* sub_0000000140A6A180(Object_140A6A180*, void*);   // 0x0000000140A6A180
 int sub_0000000140A6B630(Object_140A74310*, UNIT*, int, void*, void*, unsigned char);   // 0x0000000140A6B630
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
-int sub_0000000140A6E520(void*, void*, void*, void*, Object_140A6E520*, Object_140A6E520_1*);   // 0x0000000140A6E520
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140A6E520(void*, void*, void*, void*, D2ItemCellStrc*, D2ItemCellStrc*);   // 0x0000000140A6E520
+// iblis: differs the types here are placeholders, and the code is the same
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 int sub_0000000140CCD490(int);   // 0x0000000140CCD490
 int sub_0000000140CCD4C0(unsigned int, unsigned int);   // 0x0000000140CCD4C0
@@ -339,7 +340,7 @@ int sub_0000000140D72780(Object_140D72780_2*);   // 0x0000000140D72780
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x0000000140CDECC0
-int Handle_CCMD_QUICKDISPLACEITEMS(Object_140CDECC0_26* pArg1, void* pArg2, void* pArg3, int nArg4)
+int Handle_CCMD_QUICKDISPLACEITEMS(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 4997 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     D2_ASSERT_TEXT((unsigned long long)(long long)nArg4 <= 0x719 && (unsigned long long)(long long)nArg4 >= 25, "len <= sizeof(command) && len >= __builtin_offsetof(QuickDisplaceItems,displacedItems)");
@@ -347,7 +348,7 @@ int Handle_CCMD_QUICKDISPLACEITEMS(Object_140CDECC0_26* pArg1, void* pArg2, void
     memcpy(&tLocal2, pArg3, (long long)nArg4);
 #line 4999 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     D2_ASSERT_TEXT((long long)nArg4 == ((unsigned long long)(unsigned int)tLocal2.n18 + 1) * 7 + 25, "len == __builtin_offsetof(QuickDisplaceItems,displacedItems) + (size_t(command->nPlace) + 1) * sizeof(command->displacedItems[0])");
-    if (INVENTORYGetHandItem((Object_140A6D450*)UNITS_GetInventory((Object_1409F4B40*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1389)))
+    if (INVENTORYGetHandItem((D2InventoryStrc*)UNITS_GetInventory((Object_1409F4B40*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1389)))
     {
         Object_140CDECC0_1 tLocal3;
         return sub_0000000140D665B0((Object_140D665B0_2*)sub_0000000140D08A40(&tLocal3, &pArg1, &pArg2, &tLocal2));
@@ -471,7 +472,7 @@ int Handle_CCMD_QUICKDISPLACEITEMS(Object_140CDECC0_26* pArg1, void* pArg2, void
             Object_140CDECC0_22 tLocal54;
             int nLocal52;
             int nLocal45;
-        if (!sub_0000000140A6E520(pLocal5, pLocal16, pLocal17, 0, (Object_140A6E520*)(&nLocal45), 0) || (nLocal46 = sub_0000000140CCD490(tLocal2.n09), nLocal47 = nLocal45, nLocal48 = sub_0000000140CCD530(tLocal2.n16), pLocal49 = sub_0000000140A6A120((Object_140A6A120*)(&tLocal50), nLocal48, nLocal47), nLocal51 = nLocal46, nLocal52 = sub_0000000140CCD530(tLocal2.n16), pLocal53 = sub_0000000140A6A120((Object_140A6A120*)(&tLocal54), nLocal52, nLocal51), ((Class_140A6A550*)pLocal53)->operator!=(pLocal49)))
+        if (!sub_0000000140A6E520(pLocal5, pLocal16, pLocal17, 0, (D2ItemCellStrc*)(&nLocal45), 0) || (nLocal46 = sub_0000000140CCD490(tLocal2.n09), nLocal47 = nLocal45, nLocal48 = sub_0000000140CCD530(tLocal2.n16), pLocal49 = sub_0000000140A6A120((Object_140A6A120*)(&tLocal50), nLocal48, nLocal47), nLocal51 = nLocal46, nLocal52 = sub_0000000140CCD530(tLocal2.n16), pLocal53 = sub_0000000140A6A120((Object_140A6A120*)(&tLocal54), nLocal52, nLocal51), ((Class_140A6A550*)pLocal53)->operator!=(pLocal49)))
         {
                 Object_140CDECC0_23 tLocal55;
             return sub_0000000140D58D90((Object_140D58D90_2*)sub_0000000140D07080(&tLocal55, &pArg1, &pArg2, &tLocal2));
@@ -491,7 +492,7 @@ int Handle_CCMD_QUICKDISPLACEITEMS(Object_140CDECC0_26* pArg1, void* pArg2, void
                 Object_140CDECC0_25 tLocal57;
             return sub_0000000140D11490((Object_140D11490_2*)sub_0000000140CFEE20(&tLocal57, &pArg1, &pArg2, &tLocal2));
         }
-        int nLocal58 = sub_00000001409F8DC0((UNIT*)pLocal5, tLocal2.n16, pArg1->n106 != (E8)1);
+        int nLocal58 = sub_00000001409F8DC0((UNIT*)pLocal5, tLocal2.n16, pArg1->gameVersion != (E8)1);
         void* pLocal59 = UNITS_GetInventory((Object_1409F4B40*)pLocal5, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x13D3);
             int nLocal62;
             void* pLocal66;

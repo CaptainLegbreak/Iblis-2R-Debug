@@ -1,13 +1,12 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct D2GameStrc;
-struct Object_1409F7650;
+struct UNIT;
 struct Object_1409F7650_1;
 struct Object_140C9ED20;
 struct ROOM;
-struct UNIT;
 struct Object_140F1C910;
-struct Object_140F1C910_1;
+struct D2QuestDataStrc;
 struct Object_140F1C910_2;
 struct Object_140F1C910
 {
@@ -19,10 +18,10 @@ struct Object_140F1C910
     unsigned char n118;                 // 0x118
     unsigned char n119;                 // 0x119
 };
-struct Object_140F1C910_1
+struct D2QuestDataStrc
 {
     char _unk0x00[0x8];
-    void* p08;                          // 0x08
+    void* pGame;                        // 0x08
 };
 struct Object_140F1C910_2
 {
@@ -32,7 +31,8 @@ struct Object_140F1C910_2
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void DUNGEON_ToggleHasPortalFlag(ROOM*, int);   // 0x000000014090DBA0
-void UNITS_GetCoords(Object_1409F7650*, Object_1409F7650_1*);   // 0x00000001409F7650
+void UNITS_GetCoords(UNIT*, Object_1409F7650_1*);   // 0x00000001409F7650
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 void sub_0000000140AF1B20(void*, int);   // 0x0000000140AF1B20
@@ -43,7 +43,7 @@ void* sub_0000000140CA3EF0(void*, void*, int, int, int, int, int, unsigned short
 // iblis: differs the result is used here
 
 // 0x0000000140F1C910
-void ACT1Q5_SpawnTowerChestMissiles(Object_140F1C910_1* pArg1, Object_140F1C910* pArg2)
+void ACT1Q5_SpawnTowerChestMissiles(D2QuestDataStrc* pArg1, Object_140F1C910* pArg2)
 {
     if (!pArg2->n118 || pArg2->n119)
     {
@@ -53,7 +53,7 @@ void ACT1Q5_SpawnTowerChestMissiles(Object_140F1C910_1* pArg1, Object_140F1C910*
     int nLocal2 = 0;
     for (; nLocal2 < pArg2->n88; ++nLocal2)
     {
-        void* pLocal3 = SUNIT_GetServerUnit((Object_140C9ED20*)pArg1->p08, 2, pArg2->a68[nLocal2]);
+        void* pLocal3 = SUNIT_GetServerUnit((Object_140C9ED20*)pArg1->pGame, 2, pArg2->a68[nLocal2]);
         if (pLocal3)
         {
             Object_140F1C910_2 tLocal4;
@@ -63,15 +63,15 @@ void ACT1Q5_SpawnTowerChestMissiles(Object_140F1C910_1* pArg1, Object_140F1C910*
                 void* pLocal5 = COLLISION_GetRoomBySubTileCoordinates(UnitGetRoom((UNIT*)pLocal3), *(int*)((char*)&tLocal4 + 0), *(int*)((char*)&tLocal4 + 4));
                 if (pLocal5)
                 {
-                    pLocal1 = sub_0000000140CA3EF0(pArg1->p08, pLocal5, *(int*)((char*)&tLocal4 + 0), *(int*)((char*)&tLocal4 + 4), 326, 12, -1, 8);
+                    pLocal1 = sub_0000000140CA3EF0(pArg1->pGame, pLocal5, *(int*)((char*)&tLocal4 + 0), *(int*)((char*)&tLocal4 + 4), 326, 12, -1, 8);
                 }
                 if (!pLocal1)
                 {
-                    UNITS_GetCoords((Object_1409F7650*)pLocal3, (Object_1409F7650_1*)(&tLocal4));
+                    UNITS_GetCoords((UNIT*)pLocal3, (Object_1409F7650_1*)(&tLocal4));
                     *(int*)((char*)&tLocal4 + 0) += 5;
                     *(int*)((char*)&tLocal4 + 4) += 5;
                     pLocal5 = COLLISION_GetRoomBySubTileCoordinates(UnitGetRoom((UNIT*)pLocal3), *(int*)((char*)&tLocal4 + 0), *(int*)((char*)&tLocal4 + 4));
-                    pLocal1 = sub_0000000140CA3EF0(pArg1->p08, pLocal5, *(int*)((char*)&tLocal4 + 0), *(int*)((char*)&tLocal4 + 4), 326, 12, -1, 8);
+                    pLocal1 = sub_0000000140CA3EF0(pArg1->pGame, pLocal5, *(int*)((char*)&tLocal4 + 0), *(int*)((char*)&tLocal4 + 4), 326, 12, -1, 8);
                 }
             }
             if (pLocal1)
@@ -79,7 +79,7 @@ void ACT1Q5_SpawnTowerChestMissiles(Object_140F1C910_1* pArg1, Object_140F1C910*
                 pArg2->n119 = 1;
                 int nLocal6 = UnitGetGameY((UNIT*)pLocal3);
                 int nLocal7 = UnitGetGameX((UNIT*)pLocal3);
-                void* pLocal8 = pArg1->p08;
+                void* pLocal8 = pArg1->pGame;
                 void* pLocal9 = sub_0000000140BF10E0((D2GameStrc*)pLocal8, (UNIT*)pLocal1, 0, 1, -1, 332, nLocal7, nLocal6);
                 if (pLocal9)
                 {

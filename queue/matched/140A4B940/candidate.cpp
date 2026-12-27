@@ -8,10 +8,9 @@
 
 struct D2DataTablesStrc;
 struct Object_140A5F5E0;
-struct Object_140A4B940;
 struct Object_140A4B940_1;
 struct Object_140A4B940_2;
-struct Object_140A4B940
+struct D2DataTablesStrc
 {
     char _unk0x00[0x240];
     unsigned char n240;                 // 0x240
@@ -47,7 +46,7 @@ unsigned char sub_0000000140A4B940(unsigned char nArg1, ItemModifier nArg2, int 
     {
         return 0;
     }
-    Object_140A4B940* pLocal1 = (Object_140A4B940*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     int nLocal2 = nArg2.nCode;
 #line 9074 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     D2_ASSERT_TEXT(nLocal2 >= 0 && (void*)(long long)nLocal2 < sub_00000001408B8650(&pLocal1->n240), "idx >= 0 && size_t(idx) < dataTable->magicPropCodeTbl.size()");

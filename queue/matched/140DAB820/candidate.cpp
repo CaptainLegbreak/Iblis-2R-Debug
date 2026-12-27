@@ -6,7 +6,7 @@ struct D2MonsterRegionStrc;
 struct Object_140C941A0_1;
 struct Object_140DAB820;
 struct Object_140DAB820_1;
-struct Object_140DADAC0;
+struct D2SubstTxt;
 struct Object_140DAB820_1
 {
     int n00;                                // 0x00
@@ -30,7 +30,7 @@ struct Object_140DAB820
     int n1A5D0;                             // 0x1A5D0
     int n1A5D4;                             // 0x1A5D4
 };
-struct Object_140DADAC0
+struct D2SubstTxt
 {
     int n00;                                // 0x00
     char _unk0x04[0x8C];
@@ -51,10 +51,13 @@ void* sub_0000000140C94170(void*);   // 0x0000000140C94170
 void* sub_0000000140C941A0(Object_140C941A0_1*);   // 0x0000000140C941A0
 D2MonsterRegionStrc* sub_0000000140D89DA0(D2MonsterRegionListStrc*, int);   // 0x0000000140D89DA0
 int sub_0000000140D8A3C0(void*, int, unsigned char, int);   // 0x0000000140D8A3C0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140DAD0B0(void*, void*);   // 0x0000000140DAD0B0
 void* sub_0000000140DAD220(void*, void*);   // 0x0000000140DAD220
-void sub_0000000140DADAC0(void**, Object_140DADAC0*, int);   // 0x0000000140DADAC0
+void sub_0000000140DADAC0(void**, D2SubstTxt*, int);   // 0x0000000140DADAC0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140DAE210(void*, void*);   // 0x0000000140DAE210
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140DAB820
 void sub_0000000140DAB820(Object_140DAB820* pArg1, void* pArg2, int nArg3, int nArg4)
@@ -68,10 +71,10 @@ void sub_0000000140DAB820(Object_140DAB820* pArg1, void* pArg2, int nArg3, int n
     bool bLocal5 = nArg4 == 1;
     int nLocal6 = 0;
     void* pLocal7 = &pArg1->n5830;
-    Object_140DADAC0* pLocal8 = (Object_140DADAC0*)sub_0000000140C94130(pLocal7);
-    for (Object_140DADAC0* pLocal9 = (Object_140DADAC0*)sub_0000000140C94170(pLocal7); pLocal8 != pLocal9; ++pLocal8)
+    D2SubstTxt* pLocal8 = (D2SubstTxt*)sub_0000000140C94130(pLocal7);
+    for (D2SubstTxt* pLocal9 = (D2SubstTxt*)sub_0000000140C94170(pLocal7); pLocal8 != pLocal9; ++pLocal8)
     {
-        Object_140DADAC0* pLocal10 = pLocal8;
+        D2SubstTxt* pLocal10 = pLocal8;
         sub_0000000140DADAC0(&pLocal1, pLocal10, nLocal3);
         if (nLocal4 == pLocal10->n00 && !bLocal5)
         {
@@ -93,7 +96,7 @@ void sub_0000000140DAB820(Object_140DAB820* pArg1, void* pArg2, int nArg3, int n
     for (Object_140DAB820_1* pLocal14 = (Object_140DAB820_1*)sub_0000000140C941A0(pLocal12); pLocal13 != pLocal14; ++pLocal13)
     {
         Object_140DAB820_1* pLocal15 = pLocal13;
-        sub_0000000140DADAC0(&pLocal1, (Object_140DADAC0*)(&pLocal15->n00), nLocal3);
+        sub_0000000140DADAC0(&pLocal1, (D2SubstTxt*)(&pLocal15->n00), nLocal3);
         if (nLocal4 == pLocal15->n00 && bLocal5 == true)
             sub_0000000140DAE210(&pLocal2, &pLocal15->n90);
         ++nLocal6;

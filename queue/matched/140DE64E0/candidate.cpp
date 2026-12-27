@@ -6,16 +6,15 @@ struct D2SkillsTxt;
 struct D2StatListStrc;
 struct D2UnitStrc;
 struct Game;
-struct Object_1401B5340;
+struct UNIT;
 struct Object_140BC19B0;
 struct Object_140DE64E0;
 struct Object_140DE64E0_1;
-struct UNIT;
 struct Unit;
 struct Object_140DE64E0_1
 {
     Game* p00;                              // 0x00
-    Object_1401B5340* p08;                  // 0x08
+    UNIT* p08;                          // 0x08
     char _unk0x10[0x8];
     Object_140DE64E0* p18;                  // 0x18
 };
@@ -50,16 +49,21 @@ int DataTablesGetNumOverlays(unsigned char);   // 0x0000000140506D40
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
 void sub_00000001409164B0(void*, int);   // 0x00000001409164B0
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
-void sub_00000001409FFC40(void*, unsigned int, int);   // 0x00000001409FFC40
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
+void UNITS_SetOverlay(void*, unsigned int, int);   // 0x00000001409FFC40
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BC19B0(Object_140BC19B0*);   // 0x0000000140BC19B0
 void SUNITDMG_ExecuteEvents(D2GameStrc*, UNIT*, UNIT*, int, D2DamageStrc*);   // 0x0000000140C1EED0
 void SUNITDMG_ExecuteMissileDamage(D2GameStrc*, UNIT*, UNIT*, D2DamageStrc*);   // 0x0000000140C1F9A0
+// iblis: differs the types here are placeholders, and the code is the same
 void Damage_14034DCB0(D2DamageStrc*, D2DamageStrc const*);   // 0x0000000140C2DC50
+// iblis: differs the types here are placeholders, and the code is the same
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
-void* sub_0000000140DECED0(void*);   // 0x0000000140DECED0
-void* sub_0000000140DECF40(void*);   // 0x0000000140DECF40
+void* begin(void*);   // 0x0000000140DECED0
+void* end(void*);   // 0x0000000140DECF40
 
 // 0x0000000140DE64E0
 int sub_0000000140DE64E0(Object_140DE64E0_1* pArg1, UNIT* pArg2)
@@ -69,11 +73,11 @@ int sub_0000000140DE64E0(Object_140DE64E0_1* pArg1, UNIT* pArg2)
     Object_140DE64E0* pLocal1 = pArg1->p18;
     unsigned char nLocal2 = 0;
     void* pLocal3 = &pLocal1->n188;
-    int* pLocal4 = (int*)sub_0000000140DECED0(pLocal3);
-    for (int* pLocal5 = (int*)sub_0000000140DECF40(pLocal3); pLocal4 != pLocal5; ++pLocal4)
+    int* pLocal4 = (int*)begin(pLocal3);
+    for (int* pLocal5 = (int*)end(pLocal3); pLocal4 != pLocal5; ++pLocal4)
     {
         int* pLocal6 = pLocal4;
-        if (StatsGetState(pArg2, *pLocal6))
+        if (StatsGetState_1409D1C80(pArg2, *pLocal6))
         {
             nLocal2 = 1;
             D2StatListStrc* pLocal7 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, *pLocal6);
@@ -99,7 +103,7 @@ int sub_0000000140DE64E0(Object_140DE64E0_1* pArg1, UNIT* pArg2)
         SUNITDMG_ExecuteEvents((D2GameStrc*)pArg1->p00, (UNIT*)pArg1->p08, pArg2, 1, &tLocal13);
         SUNITDMG_ExecuteMissileDamage((D2GameStrc*)pArg1->p00, (UNIT*)pArg1->p08, pArg2, &tLocal13);
         if (pLocal1->n180 > 0 && pLocal1->n180 <= DataTablesGetNumOverlays(pArg1->p00->n106))
-            sub_00000001409FFC40(pArg2, pLocal1->n180, 0);
+            UNITS_SetOverlay(pArg2, pLocal1->n180, 0);
         sub_0000000140BC19B0((Object_140BC19B0*)(&tLocal13));
     }
     return 1;

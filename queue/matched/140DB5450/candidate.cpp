@@ -10,8 +10,6 @@ struct Object_140DB5450;
 struct Object_140DB5450_1;
 struct Object_140DB5450_2;
 struct Object_140DB5450_3;
-struct Object_140DB5450_4;
-struct Object_140DB5450_5;
 struct Object_140DB5450_6;
 struct Object_140DB5450_7;
 struct Object_140DB5450_8;
@@ -28,10 +26,6 @@ struct Object_140DB5450_18;
 struct Object_140DB5450_19;
 struct Object_140DB5450_20;
 struct Object_140DB5450_21;
-struct Object_140DB5450_22;
-struct Object_140DB5450_23;
-struct Object_140DB5450_24;
-struct Object_140DB5450_25;
 struct Object_140DB5450_1
 {
     char _unk0x00[8];
@@ -60,21 +54,6 @@ struct Object_140DB5450_3
     unsigned char n104;                 // 0x104
     char _unk0x105[0x1];
     E8 n106;                            // 0x106
-};
-struct Object_140DB5450_4
-{
-    char _unk0x00[0x84];
-    int n84;                            // 0x84
-    unsigned int n88;                   // 0x88
-    unsigned int n8C;                   // 0x8C
-    char _unk0x90[0xAA];
-    unsigned char n13A;                 // 0x13A
-    unsigned char n13B;                 // 0x13B
-};
-struct Object_140DB5450_5
-{
-    char _unk0x00[0x80];
-    int n80;                            // 0x80
 };
 struct Object_140DB5450_6
 {
@@ -161,25 +140,18 @@ struct Object_140DB5450_21
     char _unk0x00[0x220];
     void* p220;                         // 0x220
 };
-struct Object_140DB5450_22
+struct D2ItemsTxt
 {
-    char _unk0x00[0xFE];
-    unsigned short nFE;                 // 0xFE
-};
-struct Object_140DB5450_23
-{
-    char _unk0x00[0xFE];
-    unsigned short nFE;                 // 0xFE
-};
-struct Object_140DB5450_24
-{
-    char _unk0x00[0xFE];
-    unsigned short nFE;                 // 0xFE
-};
-struct Object_140DB5450_25
-{
-    char _unk0x00[0xFE];
-    unsigned short nFE;                 // 0xFE
+    char _unk0x00[0x80];
+    int n80;                            // 0x80
+    int n84;                            // 0x84
+    unsigned int n88;                   // 0x88
+    unsigned int n8C;                   // 0x8C
+    char _unk0x90[0x6E];
+    unsigned short nVersion;            // 0xFE
+    char _unk0x100[0x3A];
+    unsigned char n13A;                 // 0x13A
+    unsigned char bQuestDifficulty;     // 0x13B
 };
 
 void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
@@ -228,10 +200,10 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
     {
         nLocal4 = 1;
     }
-    Object_140DB5450_5* pLocal5 = 0;
+    D2ItemsTxt* pLocal5 = 0;
     if (pLocal1->n00 & 1 && pLocal1->n02 != 0xFFFF)
     {
-        pLocal5 = (Object_140DB5450_5*)DataTables_GetItemsTxt((unsigned char)pArg1->n106, pLocal1->n02);
+        pLocal5 = (D2ItemsTxt*)DataTables_GetItemsTxt((unsigned char)pArg1->n106, pLocal1->n02);
     }
     int nLocal6 = 0;
     void* pLocal7 = INVENTORY_GetFirstItem((D2InventoryStrc const*)pArg2);
@@ -250,7 +222,7 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
         ++nLocal6;
         int nLocal9 = UnitGetClassEx((UNIT*)pLocal8, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp", 125);
         unsigned char nLocal10 = (unsigned char)pArg1->n106;
-        Object_140DB5450_4* pLocal11 = (Object_140DB5450_4*)DataTables_GetItemsTxt(nLocal10, nLocal9);
+        D2ItemsTxt* pLocal11 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal10, nLocal9);
         if (!pLocal11)
         {
             continue;
@@ -386,7 +358,7 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
         {
             continue;
         }
-        if (pArg3->n03 == 28 && pLocal11->n13A && pLocal11->n13B && StatsGetCurrentStat((UNIT*)pLocal8, 356, 0) != pArg1->n104)
+        if (pArg3->n03 == 28 && pLocal11->n13A && pLocal11->bQuestDifficulty && StatsGetCurrentStat((UNIT*)pLocal8, 356, 0) != pArg1->n104)
         {
             continue;
         }
@@ -657,8 +629,8 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
                             int nLocal43 = sub_00000001419D8BC0((Object_1419D8BC0*)pLocal42, nLocal41, 0);
                             if (nLocal43 >= 0)
                             {
-                                Object_140DB5450_22* pLocal44 = (Object_140DB5450_22*)DataTables_GetItemsTxt((unsigned char)pArg1->n106, nLocal43);
-                                if (pLocal44 && (pArg1->n106 != (E8)1 || pLocal44->nFE < 100))
+                                D2ItemsTxt* pLocal44 = (D2ItemsTxt*)DataTables_GetItemsTxt((unsigned char)pArg1->n106, nLocal43);
+                                if (pLocal44 && (pArg1->n106 != (E8)1 || pLocal44->nVersion < 100))
                                 {
                                     ((Object_140DB5450_19*)pArg5)[nLocal40].n08 = nLocal43;
                                 }
@@ -674,8 +646,8 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
                             int nLocal47 = sub_00000001419D8BC0((Object_1419D8BC0*)pLocal46, nLocal45, 0);
                             if (nLocal47 >= 0)
                             {
-                                Object_140DB5450_23* pLocal48 = (Object_140DB5450_23*)DataTables_GetItemsTxt((unsigned char)pArg1->n106, nLocal47);
-                                if (pLocal48 && (pArg1->n106 != (E8)1 || pLocal48->nFE < 100))
+                                D2ItemsTxt* pLocal48 = (D2ItemsTxt*)DataTables_GetItemsTxt((unsigned char)pArg1->n106, nLocal47);
+                                if (pLocal48 && (pArg1->n106 != (E8)1 || pLocal48->nVersion < 100))
                                 {
                                     ((Object_140DB5450_19*)pArg5)[nLocal40].n08 = nLocal47;
                                 }
@@ -698,8 +670,8 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
                                 int nLocal51 = sub_00000001419D8BC0((Object_1419D8BC0*)pLocal50, nLocal49, 0);
                                 if (nLocal51 >= 0)
                                 {
-                                    Object_140DB5450_24* pLocal52 = (Object_140DB5450_24*)DataTables_GetItemsTxt((unsigned char)pArg1->n106, nLocal51);
-                                    if (pLocal52 && (pArg1->n106 != (E8)1 || pLocal52->nFE < 100))
+                                    D2ItemsTxt* pLocal52 = (D2ItemsTxt*)DataTables_GetItemsTxt((unsigned char)pArg1->n106, nLocal51);
+                                    if (pLocal52 && (pArg1->n106 != (E8)1 || pLocal52->nVersion < 100))
                                     {
                                         ((Object_140DB5450_19*)pArg5)[nLocal40].n08 = nLocal51;
                                     }
@@ -715,8 +687,8 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
                                 int nLocal55 = sub_00000001419D8BC0((Object_1419D8BC0*)pLocal54, nLocal53, 0);
                                 if (nLocal55 >= 0)
                                 {
-                                    Object_140DB5450_25* pLocal56 = (Object_140DB5450_25*)DataTables_GetItemsTxt((unsigned char)pArg1->n106, nLocal55);
-                                    if (pLocal56 && (pArg1->n106 != (E8)1 || pLocal56->nFE < 100))
+                                    D2ItemsTxt* pLocal56 = (D2ItemsTxt*)DataTables_GetItemsTxt((unsigned char)pArg1->n106, nLocal55);
+                                    if (pLocal56 && (pArg1->n106 != (E8)1 || pLocal56->nVersion < 100))
                                     {
                                         ((Object_140DB5450_19*)pArg5)[nLocal40].n08 = nLocal55;
                                     }

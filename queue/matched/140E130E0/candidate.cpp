@@ -2,8 +2,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct D2PlayerDataStrc;
-struct Object_140BC9360_1;
-struct Object_140C08760;
+struct D2GameStrc;
 struct Object_140E1D750;
 struct UNIT;
 struct Object_140E130E0;
@@ -52,9 +51,11 @@ struct Object_140E130E0_3
 
 int sub_00000001409A5180(void**, int, int);   // 0x00000001409A5180
 D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
-void* sub_0000000140BC9360(Object_140BC9360_1*, void*);   // 0x0000000140BC9360
-void* sub_0000000140C08760(Object_140C08760*, void*, int);   // 0x0000000140C08760
-void sub_0000000140D9FA30(void*, void*, int, Value_140E130E0);   // 0x0000000140D9FA30
+void* sub_0000000140BC9360(D2GameStrc*, void*);   // 0x0000000140BC9360
+// iblis: differs the types here are placeholders, and the code is the same
+void* sub_0000000140C08760(D2GameStrc*, void*, int);   // 0x0000000140C08760
+// iblis: differs the types here are placeholders, and the code is the same
+void QUESTS_DeleteItem(void*, void*, int, Value_140E130E0);   // 0x0000000140D9FA30
 // iblis: differs the object is seen here through a placeholder type of this unit
 Value_140E130E0 sub_0000000140E1D750(const unsigned char&);   // 0x0000000140E1D750
 // iblis: differs the object is seen here through a placeholder type of this unit
@@ -67,20 +68,20 @@ void ACT5Q3_Callback13_PlayerStartedGame(void* pArg1, Object_140E130E0_1* pArg2)
     {
         if (sub_00000001409A5180((void**)(*(((Object_140E130E0*)UnitGetPlayerInfo((UNIT*)pArg2->p18))->a40 + nLocal1)), 37, 0) || sub_00000001409A5180((void**)(*(((Object_140E130E0*)UnitGetPlayerInfo((UNIT*)pArg2->p18))->a40 + nLocal1)), 37, 1))
         {
-            sub_0000000140D9FA30(pArg2->p00, pArg2->p18, 0x20656369, sub_0000000140E1D750((unsigned char)nLocal1));
+            QUESTS_DeleteItem(pArg2->p00, pArg2->p18, 0x20656369, sub_0000000140E1D750((unsigned char)nLocal1));
         }
         if (!sub_00000001409A5180((void**)(*(((Object_140E130E0*)UnitGetPlayerInfo((UNIT*)pArg2->p18))->a40 + nLocal1)), 37, 8) || sub_00000001409A5180((void**)(*(((Object_140E130E0*)UnitGetPlayerInfo((UNIT*)pArg2->p18))->a40 + nLocal1)), 37, 7))
         {
-            sub_0000000140D9FA30(pArg2->p00, pArg2->p18, 0x20327274, sub_0000000140E1D750((unsigned char)nLocal1));
+            QUESTS_DeleteItem(pArg2->p00, pArg2->p18, 0x20327274, sub_0000000140E1D750((unsigned char)nLocal1));
         }
     }
     Object_140E130E0_2* pLocal14 = (Object_140E130E0_2*)pArg1;
     Object_140E130E0_3* pLocal15 = (Object_140E130E0_3*)(&pLocal14->n20);
-    if (sub_0000000140C08760((Object_140C08760*)pLocal14->p08, pArg2->p18, 0x20656369))
+    if (sub_0000000140C08760((D2GameStrc*)pLocal14->p08, pArg2->p18, 0x20656369))
     {
         pLocal15->nD8 = 1;
     }
-    void* pLocal16 = sub_0000000140BC9360((Object_140BC9360_1*)pArg2->p00, pArg2->p18);
+    void* pLocal16 = sub_0000000140BC9360((D2GameStrc*)pArg2->p00, pArg2->p18);
     if (sub_00000001409A5180((void**)pLocal16, pLocal14->n2F0, 0) || sub_00000001409A5180((void**)pLocal16, pLocal14->n2F0, 15))
     {
         pLocal15->n84 = 2;

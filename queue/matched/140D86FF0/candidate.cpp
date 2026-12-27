@@ -15,7 +15,7 @@ struct VerifySite { const char* szFile; int nLine; const char* szMessage; const 
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Object_140C9ED20;
-struct Object_140D87990_1;
+struct D2GameStrc;
 struct Object_140D86FF0;
 struct Object_140D86FF0_1;
 struct Object_140D86FF0
@@ -31,12 +31,13 @@ struct Object_140D86FF0_1
 };
 
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
-void* sub_0000000140D87990(Object_140D87990_1*, unsigned short);   // 0x0000000140D87990
+void* sub_0000000140D87990(D2GameStrc*, unsigned short);   // 0x0000000140D87990
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140D86FF0
 void PARTY_IteratePartyMembers(void* pArg1, unsigned short nArg2, void* pArg3, void* pArg4)
 {
-    Object_140D86FF0* pLocal1 = (Object_140D86FF0*)sub_0000000140D87990((Object_140D87990_1*)pArg1, nArg2);
+    Object_140D86FF0* pLocal1 = (Object_140D86FF0*)sub_0000000140D87990((D2GameStrc*)pArg1, nArg2);
     if (!pLocal1)
     {
         return;

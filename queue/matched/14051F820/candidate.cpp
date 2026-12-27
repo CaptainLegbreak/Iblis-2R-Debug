@@ -7,7 +7,7 @@ struct UNIT;
 struct Object_14051F820;
 struct Object_14051F820_1;
 struct Object_14051F820_2;
-struct Object_14051F820_3;
+struct D2CoordFStrc;
 struct Object_14051F820
 {
     char _unk0x00[0x1950];
@@ -25,10 +25,10 @@ struct Object_14051F820_2
     float f00;                          // 0x00
     float f04;                          // 0x04
 };
-struct Object_14051F820_3
+struct D2CoordFStrc
 {
-    float f00;                          // 0x00
-    float f04;                          // 0x04
+    float fX;                           // 0x00
+    float fY;                           // 0x04
 };
 
 struct Array_1405319C0
@@ -39,12 +39,13 @@ struct Array_1405319C0
 void sub_0000000140391BE0(UNIT*, Object_140391BE0*);   // 0x0000000140391BE0
 unsigned int sub_000000014039CF70(UNIT*);   // 0x000000014039CF70
 void sub_0000000140522B00(void*, void*, void*, void*, void*);   // 0x0000000140522B00
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140534B10(Object_140534B10*);   // 0x0000000140534B10
 void sub_00000001409FC010(void*, void*);   // 0x00000001409FC010
 // iblis: differs the object is seen here through a placeholder type of this unit
 
 // 0x000000014051F820
-void sub_000000014051F820(Object_14051F820* pArg1, void* pArg2, Object_14051F820_3* pArg3, Object_14051F820_2* pArg4)
+void sub_000000014051F820(Object_14051F820* pArg1, void* pArg2, D2CoordFStrc* pArg3, Object_14051F820_2* pArg4)
 {
     int nLocal1 = 0;
     int nLocal2 = 0;
@@ -55,8 +56,8 @@ void sub_000000014051F820(Object_14051F820* pArg1, void* pArg2, Object_14051F820
     if (pLocal5->f04 != 0.0f && pLocal5->f08 != 0.0f)
     {
         sub_0000000140522B00(pArg1, pArg2, &pLocal5->n0C, &nLocal1, &nLocal2);
-        pArg4->f00 = (float)nLocal1 - pArg3->f00;
-        pArg4->f04 = (float)nLocal2 - pArg3->f04;
+        pArg4->f00 = (float)nLocal1 - pArg3->fX;
+        pArg4->f04 = (float)nLocal2 - pArg3->fY;
         void* pLocal6 = sub_0000000140534B10((Object_140534B10*)pArg4);
         *(long long*)((char*)pArg4 + 0) = (long long)pLocal6;
         return;

@@ -8,7 +8,7 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2SkillsTxt;
-struct Object_1401B5340;
+struct UNIT;
 struct D2SkillsTxt
 {
     char _unk0x00[0x24];
@@ -20,10 +20,12 @@ struct D2SkillsTxt
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* sub_0000000140502C70(void*, void*, void*);   // 0x0000000140502C70
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001409DCF00
-int sub_00000001409DCF00(unsigned char nArg1, Object_1401B5340* pArg2, int nArg3, int nArg4, short* pArg5, int nArg6)
+int sub_00000001409DCF00(unsigned char nArg1, UNIT* pArg2, int nArg3, int nArg4, short* pArg5, int nArg6)
 {
     if (!pArg5 || nArg6 <= 0)
         return -1;

@@ -2,7 +2,7 @@
 
 struct Object_140AD4420;
 struct Object_140AD4420_1;
-struct Object_140AD4420_2;
+struct D2DynamicPathStrc;
 struct Object_140AD4420
 {
     char _unk0x00[0x8];
@@ -14,7 +14,7 @@ struct Object_140AD4420_1
     char _unk0x00[0x160];
     int n160;                           // 0x160
 };
-struct Object_140AD4420_2
+struct D2DynamicPathStrc
 {
     char _unk0x00[0x388];
     void* p388;                         // 0x388
@@ -22,7 +22,7 @@ struct Object_140AD4420_2
 
 
 // 0x0000000140AD4420
-int sub_0000000140AD4420(Object_140AD4420_2* pArg1)
+int sub_0000000140AD4420(D2DynamicPathStrc* pArg1)
 {
     Object_140AD4420_1* pLocal1 = (Object_140AD4420_1*)pArg1->p388;
     if (!pLocal1)

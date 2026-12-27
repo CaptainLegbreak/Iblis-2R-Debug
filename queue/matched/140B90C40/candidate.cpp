@@ -2,7 +2,7 @@
 
 struct Object_140C78580;
 struct Object_140B90C40;
-struct Object_140B90C40_1;
+struct D2GameStrc;
 struct Object_140B90C40
 {
     unsigned char n00;                  // 0x00
@@ -16,17 +16,17 @@ struct Object_140B90C40
     unsigned char n47;                  // 0x47
     char _unk0x48[0xFF];
 };
-struct Object_140B90C40_1
+struct D2GameStrc
 {
     char _unk0x00[0x138];
-    void* p138;                         // 0x138
+    void* pClientList;                  // 0x138
 };
 
 void sub_0000000140C78580(void*, Object_140C78580*);   // 0x0000000140C78580
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x0000000140B90C40
-void sub_0000000140B90C40(Object_140B90C40_1* pArg1, void* pArg2, int nArg3)
+void sub_0000000140B90C40(D2GameStrc* pArg1, void* pArg2, int nArg3)
 {
     Object_140B90C40 tLocal1 = {};
     tLocal1.n00 = 38;
@@ -36,6 +36,6 @@ void sub_0000000140B90C40(Object_140B90C40_1* pArg1, void* pArg2, int nArg3)
     tLocal1.a0A[0] = 0;
     tLocal1.n02 = 0;
     memcpy(&tLocal1.n47, pArg2, 256);
-    void* pLocal2 = pArg1->p138;
+    void* pLocal2 = pArg1->pClientList;
     sub_0000000140C78580(pLocal2, (Object_140C78580*)(&tLocal1));
 }

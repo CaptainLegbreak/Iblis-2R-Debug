@@ -14,8 +14,8 @@ bool sub_0000000140341060(D2AssertSite*, const char*, ...);   // 0x0000000140341
         return sub_0000000140341060(&site, message); }() && (__debugbreak(), 0))))
 
 struct D2AssertSite;
-struct Object_1409D4920;
-struct Object_1409D4920
+struct D2SkillListStrc;
+struct D2SkillListStrc
 {
     char _unk0x00[0x8];
     void* p08;                          // 0x08
@@ -23,7 +23,7 @@ struct Object_1409D4920
 
 
 // 0x00000001409D4920
-void* sub_00000001409D4920(Object_1409D4920* skillInfo)
+void* sub_00000001409D4920(D2SkillListStrc* skillInfo)
 {
 #line 791 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp"
     D2_ASSERT_TEXT_MESSAGE(skillInfo, "skillInfo", "[SkillsGetLeft] nullptr skillInfo!");

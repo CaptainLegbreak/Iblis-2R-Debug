@@ -15,7 +15,7 @@ struct Object_140890D60;
 struct Object_1408BC890;
 struct Object_1408BC890_1;
 struct Object_1409F4B40;
-struct Object_140A6D450;
+struct D2InventoryStrc;
 struct Object_14158E890_2;
 struct UNIT;
 struct Unk_14010F420_UI;
@@ -191,7 +191,8 @@ int sub_00000001409F7610(void*);   // 0x00000001409F7610
 unsigned char sub_0000000140A43D20(UNIT*);   // 0x0000000140A43D20
 int sub_0000000140A45C20(void*, void*, int, void*, int, int);   // 0x0000000140A45C20
 int sub_0000000140A48CF0(UNIT*);   // 0x0000000140A48CF0
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140A72C10(void*, unsigned char, unsigned char, void*, void*, unsigned char, unsigned char, unsigned char);   // 0x0000000140A72C10
 namespace UISystem { 
 void Broadcast(Object_14158E890_2*);   // 0x000000014158E890
@@ -211,7 +212,7 @@ void sub_00000001408BAD80(Object_1408BAD80* pArg1, void* pArg2)
     }
     void* pLocal1 = sub_000000014088DBF0((Object_14088DBF0*)pArg1);
     void* pLocal2 = UNITS_GetInventory((Object_1409F4B40*)sub_000000014039CEC0(sub_0000000140367E00()), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 386);
-    void* pLocal3 = INVENTORYGetHandItem((Object_140A6D450*)pLocal2);
+    void* pLocal3 = INVENTORYGetHandItem((D2InventoryStrc*)pLocal2);
     bool nLocal4 = pLocal1 == sub_000000014039CEC0(sub_0000000140367E00());
     bool nLocal5 = nLocal4 || sub_00000001405526A0((UNIT*)pLocal1);
     if (sub_0000000140536D40() == 5)

@@ -9,9 +9,8 @@ struct Object_1404AAC00;
 struct Object_1404AAC70;
 struct Object_1404AAC70_1;
 struct Object_14055F7C0;
-struct Object_1409FC590;
-struct Registry_1409A3300;
 struct UNIT;
+struct Registry_1409A3300;
 struct Object_1405F9360;
 struct Object_1405F9360_1;
 struct Object_1405F9360_2;
@@ -193,7 +192,8 @@ int sub_000000014050BE00(int);   // 0x000000014050BE00
 unsigned char sub_00000001405FC3E0(void*, void*, int);   // 0x00000001405FC3E0
 void sub_00000001405FCFA0(UNIT*, void*, int);   // 0x00000001405FCFA0
 void* sub_00000001408FF9F0();   // 0x00000001408FF9F0
-void* sub_00000001409FC590(Object_1409FC590*);   // 0x00000001409FC590
+void* sub_00000001409FC590(UNIT*);   // 0x00000001409FC590
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001415BA5F0();   // 0x00000001415BA5F0
 void sub_00000001415BA7C0(Object_14055F7C0*, void*, int, unsigned char, int*, void*, void*, void*, void*, unsigned char);   // 0x00000001415BA7C0
 // iblis: differs the caller passes 1 byte
@@ -220,7 +220,7 @@ void sub_00000001405F9360(Object_1405F9360* pArg1)
     {
         if (pLocal1)
         {
-            sub_000000014037ECD0(&tLocal3.n28, sub_00000001409FC590((Object_1409FC590*)pLocal1));
+            sub_000000014037ECD0(&tLocal3.n28, sub_00000001409FC590((UNIT*)pLocal1));
         }
         else
         {

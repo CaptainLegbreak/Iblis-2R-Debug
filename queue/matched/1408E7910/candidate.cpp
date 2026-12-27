@@ -35,7 +35,6 @@ struct Object_1408E7910_1;
 struct Object_1408E7910_2;
 struct Object_1408E7910_3;
 struct Object_1408E7910_4;
-struct Object_1408E7910_5;
 struct Object_1408E7910_6;
 struct Object_1408E7910_7;
 struct Object_1408E7910_8;
@@ -43,10 +42,8 @@ struct Object_1408E7910_9;
 struct Object_1408E7910_10;
 struct Object_1408E7910_11;
 struct Object_1408E7910_12;
-struct Object_1408E7910_13;
 struct Object_1408E7910_14;
 struct Object_1408E7910_15;
-struct Object_1408E7910_16;
 struct Object_1408E7910_17;
 struct Object_140384160
 {
@@ -100,12 +97,6 @@ struct Object_1408E7910_4
 {
     long long _unk0x00[5];
 };
-struct Object_1408E7910_5
-{
-    char _unk0x00[0x14D0];
-    int n14D0;                          // 0x14D0
-    int n14D4;                          // 0x14D4
-};
 struct Object_1408E7910_6
 {
     char _unk0x00[0x128];
@@ -136,7 +127,7 @@ struct Object_1408E7910_12
 {
     long long _unk0x00[5];
 };
-struct Object_1408E7910_13
+struct D2DataTablesStrc
 {
     char _unk0x00[0x14D0];
     int n14D0;                          // 0x14D0
@@ -151,7 +142,7 @@ struct Object_1408E7910_15
     char _unk0x00[0x5C];
     unsigned short n5C;                 // 0x5C
 };
-struct Object_1408E7910_16
+struct D2SkillsTxt
 {
     char _unk0x00[0x2C];
     char n2C;                           // 0x2C
@@ -176,6 +167,7 @@ void* c_str(void*);   // 0x000000014033DC20
 bool bcIsStrNullOrEmpty(char*);   // 0x0000000140362310
 int sub_0000000140362420(void*, void*, void*, ...);   // 0x0000000140362420
 void* sub_0000000140363840(void*);   // 0x0000000140363840
+// iblis: differs the pointer types here are ours, and the code is the same
 int sub_0000000140367E00();   // 0x0000000140367E00
 void* sub_000000014038E4C0(unsigned char, int);   // 0x000000014038E4C0
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
@@ -184,6 +176,7 @@ void* sub_0000000140396240(void*);   // 0x0000000140396240
 void* sub_0000000140397710(void*);   // 0x0000000140397710
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 void* sub_00000001403B8000(void*);   // 0x00000001403B8000
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_00000001403BE0C0(void*, void*);   // 0x00000001403BE0C0
 void* sub_00000001403C2FA0(long long*, long long, long long);   // 0x00000001403C2FA0
 void* sub_000000014040D1B0(void*, void*);   // 0x000000014040D1B0
@@ -496,7 +489,7 @@ bool sub_00000001408E7910(void* pArg1, Object_1408E7910* pArg2, int nArg3, int n
     }
     case 15:
     {
-        Object_1408E7910_5* pLocal24 = (Object_1408E7910_5*)DataTablesGetInstance(nLocal5);
+        D2DataTablesStrc* pLocal24 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal5);
         int nLocal25 = nArg5 >> pLocal24->n14D0;
         int nLocal26 = nArg5 & pLocal24->n14D4;
         int nLocal27 = sub_0000000140B1C740(nLocal5, nArg4, 99, nLocal25);
@@ -667,7 +660,7 @@ bool sub_00000001408E7910(void* pArg1, Object_1408E7910* pArg2, int nArg3, int n
     }
     case 24:
     {
-        Object_1408E7910_13* pLocal79 = (Object_1408E7910_13*)DataTablesGetInstance(nLocal5);
+        D2DataTablesStrc* pLocal79 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal5);
         int nLocal80 = nArg5 >> pLocal79->n14D0;
         int nLocal81 = nArg5 & pLocal79->n14D4;
         int nLocal82 = nArg3 & 255;
@@ -753,7 +746,7 @@ bool sub_00000001408E7910(void* pArg1, Object_1408E7910* pArg2, int nArg3, int n
         {
             break;
         }
-        Object_1408E7910_16* pLocal94 = (Object_1408E7910_16*)SKILLS_GetSkillsTxtRecord(nLocal5, nLocal92);
+        D2SkillsTxt* pLocal94 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal5, nLocal92);
         if (!pLocal94)
         {
             break;

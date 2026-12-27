@@ -1,11 +1,10 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_1409F7650;
+struct UNIT;
 struct Object_1409F7650_1;
 struct Object_140F10800;
 struct ROOM;
 struct Room;
-struct UNIT;
 struct Object_140F10800
 {
     char _unk0x00[0x1AAD8];
@@ -21,12 +20,14 @@ bool sub_000000014074B420(int);   // 0x000000014074B420
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 void UnitSetObjectInteractType(void*, unsigned char);   // 0x00000001409F4F80
 // iblis: differs this caller does not show the class behind the pointer
-void UNITS_GetCoords(Object_1409F7650*, Object_1409F7650_1*);   // 0x00000001409F7650
+void UNITS_GetCoords(UNIT*, Object_1409F7650_1*);   // 0x00000001409F7650
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int D2GAME_CreatePortalObject(void*, void*, void*, int, int, int, void*, int, int, int);   // 0x0000000140BF0390
 // iblis: differs this caller does not show the class behind the pointer
 void SUNIT_AttachSound(UNIT*, unsigned short, UNIT*);   // 0x0000000140C9A500
-void sub_0000000140DA0C40(void*, void*, void*, int, int, void*, int, int);   // 0x0000000140DA0C40
+void QUESTS_GetFreePosition(void*, void*, void*, int, int, void*, int, int);   // 0x0000000140DA0C40
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140F235A0(void*, void*);   // 0x0000000140F235A0
 
 // 0x0000000140F10800
@@ -40,8 +41,8 @@ int ApplyQuest(Object_140F10800* pArg1, UNIT* pArg2, int nArg3, int nArg4, int n
             return 0;
         void* pLocal3 = nullptr;
         Object_1409F7650_1 tLocal4;
-        UNITS_GetCoords((Object_1409F7650*)pArg2, &tLocal4);
-        sub_0000000140DA0C40(pArg1, pLocal1, &tLocal4, 3, 0x400, &pLocal3, 5, 100);
+        UNITS_GetCoords((UNIT*)pArg2, &tLocal4);
+        QUESTS_GetFreePosition(pArg1, pLocal1, &tLocal4, 3, 0x400, &pLocal3, 5, 100);
         void* pLocal5;
         if (pLocal3 && D2GAME_CreatePortalObject(pArg1, pArg2, pLocal3, tLocal4.n00, tLocal4.n04, nArg4, &pLocal5, 60, 0, 1))
         {

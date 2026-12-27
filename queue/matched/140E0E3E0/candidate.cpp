@@ -6,15 +6,14 @@ struct D2QuestDataStrc;
 struct Object_140B3B9F0;
 struct Object_140C9ED20;
 struct UNIT;
-struct Object_140E0E3E0;
 struct Object_140E0E3E0_1;
 struct Object_140E0E3E0_2;
-struct Object_140E0E3E0
+struct D2QuestDataStrc
 {
     char _unk0x00[0x8];
-    void* p08;                          // 0x08
+    void* pGame;                        // 0x08
     char _unk0x10[0x10];
-    unsigned char n20;                  // 0x20
+    unsigned char tState;               // 0x20
 };
 struct Object_140E0E3E0_1
 {
@@ -42,16 +41,16 @@ D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc*, int);   // 0x0000000140D9F660
 // 0x0000000140E0E3E0
 void sub_0000000140E0E3E0(void* pArg1, void* pArg2, void* pArg3)
 {
-    Object_140E0E3E0* pLocal1 = (Object_140E0E3E0*)QUESTS_GetQuestData((D2GameStrc*)pArg1, 33);
+    D2QuestDataStrc* pLocal1 = (D2QuestDataStrc*)QUESTS_GetQuestData((D2GameStrc*)pArg1, 33);
     if (pLocal1)
     {
-        Object_140E0E3E0_1* pLocal2 = (Object_140E0E3E0_1*)(&pLocal1->n20);
+        Object_140E0E3E0_1* pLocal2 = (Object_140E0E3E0_1*)(&pLocal1->tState);
         if (pArg3)
         {
             pLocal2->p108 = (Object_140E0E3E0_2*)sub_0000000140B3B9F0((Object_140B3B9F0*)pArg3);
             if (pLocal2->n91)
             {
-                void* pLocal3 = SUNIT_GetServerUnit((Object_140C9ED20*)pLocal1->p08, 1, pLocal2->n94);
+                void* pLocal3 = SUNIT_GetServerUnit((Object_140C9ED20*)pLocal1->pGame, 1, pLocal2->n94);
                 if (pLocal3 && pLocal2->p108 && pLocal2->p108->p08 && !pLocal2->n118)
                 {
                     void* pLocal4 = AIGENERAL_GetMapAiFromUnit((UNIT*)pLocal3);

@@ -3,7 +3,6 @@
 
 struct D2DynamicPathStrc;
 struct Object_14057F5D0;
-struct Object_1409E8B60;
 struct Record_1400C5F30;
 struct UNIT;
 struct Object_14057F5D0
@@ -27,11 +26,15 @@ struct Record_1400C5F30
 };
 
 void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
+// iblis: differs the types here are placeholders, and the code is the same
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
-bool sub_00000001409E8A50(void*);   // 0x00000001409E8A50
-void sub_00000001409E8B60(Object_1409E8B60*, unsigned char);   // 0x00000001409E8B60
+// iblis: differs the types here are placeholders, and the code is the same
+bool PATH_GetDirection(void*);   // 0x00000001409E8A50
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_00000001409E8B60(D2DynamicPathStrc*, unsigned char);   // 0x00000001409E8B60
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
@@ -61,9 +64,9 @@ int sub_000000014062AD30(UNIT* pArg1, void* pArg2)
     UNIT* pLocal5 = (UNIT*)sub_000000014061AB90(&tLocal4, 0);
     if (pLocal5)
     {
-        bool bLocal6 = sub_00000001409E8A50(sub_00000001409F41F0(pArg1));
+        bool bLocal6 = PATH_GetDirection(sub_00000001409F41F0(pArg1));
         D2DynamicPathStrc* pLocal7 = sub_00000001409F41F0(pLocal5);
-        sub_00000001409E8B60((Object_1409E8B60*)pLocal7, bLocal6);
+        sub_00000001409E8B60((D2DynamicPathStrc*)pLocal7, bLocal6);
     }
     return 1;
 }

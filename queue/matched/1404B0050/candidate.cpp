@@ -5,7 +5,6 @@ struct D2Record1407BC900Strc;
 struct Object_1404B0050;
 struct Object_1404B0050_1;
 struct UNIT;
-struct Unit_1400EE480;
 struct Object_1404B0050_1
 {
     void* p00;                              // 0x00
@@ -32,20 +31,24 @@ struct D2ClientStrc
 };
 
 int sub_00000001404B2EF0(void*);   // 0x00000001404B2EF0
-void* sub_00000001404B3060(void*);   // 0x00000001404B3060
+// iblis: differs the types here are placeholders, and the code is the same
+void* UNITSND_GetMonSoundsRecord(void*);   // 0x00000001404B3060
 D2ClientStrc* SUNIT_GetClientFromPlayer(UNIT*);   // 0x00000001404B3660
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001404B5DA0(void*, void*, void*);   // 0x00000001404B5DA0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001404B5F10(void*);   // 0x00000001404B5F10
 void** sub_00000001404B5F30(D2Record1407BC900Strc*);   // 0x00000001404B5F30
 void* sub_00000001404B6080(void*, void*);   // 0x00000001404B6080
-void sub_0000000140601B50(void*, Unit_1400EE480*, int);   // 0x0000000140601B50
+void sub_0000000140601B50(void*, UNIT*, int);   // 0x0000000140601B50
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001404B0050
 void sub_00000001404B0050(UNIT* pArg1)
 {
     if (sub_00000001404B2EF0(pArg1) == 1)
     {
-        Object_1404B0050* pLocal1 = (Object_1404B0050*)sub_00000001404B3060(pArg1);
+        Object_1404B0050* pLocal1 = (Object_1404B0050*)UNITSND_GetMonSoundsRecord(pArg1);
         if (!pLocal1)
             return;
         Object_1404B0050_1* pLocal2 = nullptr;
@@ -64,7 +67,7 @@ void sub_00000001404B0050(UNIT* pArg1)
             void* pLocal9 = sub_00000001404B5F30(&tLocal5);
             void* pLocal10 = sub_00000001404B5F10(&tLocal5);
             if (sub_00000001404B5DA0(pLocal10, pLocal9, pLocal8))
-                sub_0000000140601B50(pLocal4, (Unit_1400EE480*)pArg1, 1);
+                sub_0000000140601B50(pLocal4, (UNIT*)pArg1, 1);
         }
     }
 }

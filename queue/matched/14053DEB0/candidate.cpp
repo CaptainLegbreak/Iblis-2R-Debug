@@ -1,14 +1,13 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_14053F750;
+struct D2SkillStrc;
 struct Object_1405F3B40;
-struct Object_1409FBE30;
 struct UNIT;
 struct Object_14053DEB0;
 struct Object_14053DEB0_1;
 struct Object_14053DEB0_2;
 struct Object_14053DEB0_3;
-struct Object_14053DEB0_4;
+struct D2ItemTypesTxt;
 struct Object_14053DEB0
 {
     char _unk0x00[0x440];
@@ -42,7 +41,7 @@ struct Object_14053DEB0_3
 {
     void* _unk0x00[2];
 };
-struct Object_14053DEB0_4
+struct D2ItemTypesTxt
 {
     char _unk0x00[0xD4];
     unsigned char nD4;                  // 0xD4
@@ -50,11 +49,13 @@ struct Object_14053DEB0_4
 
 void* sub_000000014039D1F0(void*);   // 0x000000014039D1F0
 void* sub_00000001403A86A0(unsigned char, int);   // 0x00000001403A86A0
-int sub_000000014053F750(void*, Object_14053F750*);   // 0x000000014053F750
+int sub_000000014053F750(void*, D2SkillStrc*);   // 0x000000014053F750
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001405F3B40(Object_1405F3B40*, void*, void*, int, int, void*, int, int);   // 0x00000001405F3B40
 // iblis: differs the result is used here
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-bool sub_00000001409FBE30(Object_1409FBE30*);   // 0x00000001409FBE30
+bool sub_00000001409FBE30(UNIT*);   // 0x00000001409FBE30
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001410016E0(void*, int, int, int, int, void*);   // 0x00000001410016E0
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
@@ -103,7 +104,7 @@ void sub_000000014053DEB0(void* pArg1, int nArg2, int nArg3, int nArg4)
                 int nLocal5 = pLocal2->n18 >> 8;
                 int nLocal6 = pLocal2->n04;
                 unsigned char nLocal7 = UnitGetGameVersion((UNIT const*)pArg1);
-                Object_14053DEB0_4* pLocal8 = (Object_14053DEB0_4*)sub_00000001403A86A0(nLocal7, nLocal6);
+                D2ItemTypesTxt* pLocal8 = (D2ItemTypesTxt*)sub_00000001403A86A0(nLocal7, nLocal6);
                 if (!pLocal8)
                 {
                     return;
@@ -111,11 +112,11 @@ void sub_000000014053DEB0(void* pArg1, int nArg2, int nArg3, int nArg4)
                 Object_14053DEB0_2 tLocal9 = {};
                 tLocal9.n18 = nArg2;
                 Object_14053DEB0_3 tLocal10;
-                if (!sub_00000001405F3B40((Object_1405F3B40*)(&tLocal9), 0, 0, sub_00000001409FBE30((Object_1409FBE30*)pArg1), nLocal5, &tLocal10, 1, -1))
+                if (!sub_00000001405F3B40((Object_1405F3B40*)(&tLocal9), 0, 0, sub_00000001409FBE30((UNIT*)pArg1), nLocal5, &tLocal10, 1, -1))
                 {
                     return;
                 }
-                if (sub_000000014053F750(pArg1, (Object_14053F750*)pLocal2) && nLocal5 < pLocal2->n1C >> 8)
+                if (sub_000000014053F750(pArg1, (D2SkillStrc*)pLocal2) && nLocal5 < pLocal2->n1C >> 8)
                 {
                     int nLocal11 = -128;
                     sub_00000001410016E0(&tLocal9, nArg3 + pLocal2->n20, nArg4 + pLocal2->n24, nLocal11, pLocal8->nD4, 0);

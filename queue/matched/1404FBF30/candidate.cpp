@@ -5,8 +5,8 @@ struct D2ClientGlobalsStrc;
 struct Object_14033A3B0;
 struct Object_14039AD60;
 struct Object_14039AD60_7;
-struct Object_140914A40;
-struct Object_1409176B0;
+struct D2StatListStrc;
+struct D2StatListExStrc;
 struct Object_1419F3AF0;
 struct UNIT;
 struct Object_1404FBF30;
@@ -108,11 +108,13 @@ unsigned char sub_0000000140506FA0(unsigned char);   // 0x0000000140506FA0
 int sub_0000000140507130(int);   // 0x0000000140507130
 int sub_00000001405111B0(UNIT*, int, int);   // 0x00000001405111B0
 void sub_000000014053DD30(void*);   // 0x000000014053DD30
-void sub_0000000140911120(UNIT*, Object_1409176B0*, int);   // 0x0000000140911120
+void sub_0000000140911120(UNIT*, D2StatListExStrc*, int);   // 0x0000000140911120
+// iblis: differs the types here are placeholders, and the code is the same
 void STATLIST_SetUnitStat(void*, int, int, unsigned short);   // 0x0000000140912620
 void* sub_0000000140912DF0(UNIT*, int, int);   // 0x0000000140912DF0
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
-void sub_0000000140914A40(Object_140914A40*, int);   // 0x0000000140914A40
+void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
+// iblis: differs the types here are placeholders, and the code is the same
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
@@ -282,8 +284,8 @@ void sSCmd_NewMonsterEx(void* pArg1)
                     int nLocal39 = UnitGetIdEx((UNIT*)pLocal32, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1443);
                     int nLocal40 = UnitGetType((UNIT*)pLocal32);
                     pLocal34 = sub_0000000140914660(64, 0, nLocal40, nLocal39);
-                    sub_0000000140914A40((Object_140914A40*)pLocal34, 0);
-                    sub_0000000140911120((UNIT*)pLocal32, (Object_1409176B0*)pLocal34, 1);
+                    sub_0000000140914A40((D2StatListStrc*)pLocal34, 0);
+                    sub_0000000140911120((UNIT*)pLocal32, (D2StatListExStrc*)pLocal34, 1);
                 }
             }
             if (pLocal34)

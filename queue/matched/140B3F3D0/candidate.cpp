@@ -2,7 +2,6 @@
 
 struct D2DataTablesStrc;
 struct Element_140B492A0;
-struct Object_140B3F3D0;
 struct Object_140B3F3D0_1;
 struct Object_140B3F3D0_2;
 struct Object_140B3F3D0_3;
@@ -15,7 +14,7 @@ struct BinField
     long long nOffset;
     void* pLink;
 };
-struct Object_140B3F3D0
+struct D2DataTablesStrc
 {
     char _unk0x00[0x288];
     unsigned char n288;                 // 0x288
@@ -66,7 +65,7 @@ void* sub_0000000140B4DBB0(void*);   // 0x0000000140B4DBB0
 // 0x0000000140B3F3D0
 void sub_0000000140B3F3D0(unsigned char nArg1)
 {
-    Object_140B3F3D0* pLocal1 = (Object_140B3F3D0*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     BinField aLocal3[] = 
     {
         {"Index", 8, 0, 0, nullptr},

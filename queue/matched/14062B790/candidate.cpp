@@ -1,15 +1,17 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct D2DynamicPathStrc;
-struct Object_1409E8B60;
 struct UNIT;
 
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014061BCA0(void*, int, int, int, int, int, int, int, int);   // 0x000000014061BCA0
-bool sub_00000001409E8A50(void*);   // 0x00000001409E8A50
-void sub_00000001409E8B60(Object_1409E8B60*, unsigned char);   // 0x00000001409E8B60
+bool PATH_GetDirection(void*);   // 0x00000001409E8A50
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_00000001409E8B60(D2DynamicPathStrc*, unsigned char);   // 0x00000001409E8B60
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
@@ -59,7 +61,7 @@ int sub_000000014062B790(UNIT* pArg1, void* pArg2)
     {
         D2DynamicPathStrc* pLocal11 = sub_00000001409F41F0(pArg1);
         D2DynamicPathStrc* pLocal12 = sub_00000001409F41F0(pLocal10);
-        sub_00000001409E8B60((Object_1409E8B60*)pLocal12, sub_00000001409E8A50(pLocal11));
+        sub_00000001409E8B60((D2DynamicPathStrc*)pLocal12, PATH_GetDirection(pLocal11));
         sub_00000001409F9A70(pLocal10, 128);
     }
     return 1;

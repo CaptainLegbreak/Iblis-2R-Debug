@@ -6,14 +6,13 @@ struct Object_140508DE0;
 struct Object_140508DE0_1;
 struct Object_140534B10;
 struct UNIT;
-struct Object_140AF4BF0;
 struct Object_140AF4BF0_1;
 struct Object_140AF4BF0_2;
 struct Object_140AF4BF0_3;
 struct Object_140AF4BF0_4;
-struct Object_140AF4BF0
+struct UNIT
 {
-    int n00;                            // 0x00
+    int eType;                          // 0x00
 };
 struct Object_140AF4BF0_1
 {
@@ -53,11 +52,13 @@ void* sub_0000000140388C40(void*, void*);   // 0x0000000140388C40
 void sub_0000000140391BE0(UNIT*, Object_140391BE0*);   // 0x0000000140391BE0
 float cosf(float);   // 0x00000001403961C0
 void* sub_000000014040F460(int, int, int, void*, int);   // 0x000000014040F460
+// iblis: differs the types here are placeholders, and the code is the same
 float sub_0000000140508DE0(Object_140508DE0*, Object_140508DE0_1*);   // 0x0000000140508DE0
 float sub_0000000140508E30(void*);   // 0x0000000140508E30
 // iblis: differs the object is seen here through a placeholder type of this unit
 void* sub_0000000140534B10(Object_140534B10*);   // 0x0000000140534B10
 void* sub_000000014060CC40(void*, float);   // 0x000000014060CC40
+// iblis: differs the types here are placeholders, and the code is the same
 float sub_0000000140739980(float);   // 0x0000000140739980
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
@@ -65,9 +66,9 @@ int sub_00000001409F68C0(UNIT*);   // 0x00000001409F68C0
 int sub_0000000140B01F60(unsigned char, int, int);   // 0x0000000140B01F60
 
 // 0x0000000140AF4BF0
-bool sub_0000000140AF4BF0(Object_140AF4BF0* pArg1, void* pArg2, int nArg3, int nArg4, Object_140AF4BF0_2* pArg5, Object_140AF4BF0_3* pArg6)
+bool sub_0000000140AF4BF0(UNIT* pArg1, void* pArg2, int nArg3, int nArg4, Object_140AF4BF0_2* pArg5, Object_140AF4BF0_3* pArg6)
 {
-    if (pArg1 && pArg2 && !pArg1->n00)
+    if (pArg1 && pArg2 && !pArg1->eType)
     {
         Object_140AF4BF0_1 tLocal1;
         sub_0000000140391BE0((UNIT*)pArg2, (Object_140391BE0*)(&tLocal1.f20));

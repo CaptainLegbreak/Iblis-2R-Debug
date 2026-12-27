@@ -14,13 +14,10 @@ struct D2UnitStrc;
 struct Object_140C16DB0;
 struct Object_140C16F40;
 struct Object_140C18400_1;
-struct Object_140C27950;
+struct D2DamageStrc;
 struct Object_140C27F40;
-struct Object_140E76F10;
-struct Object_140E76F10_1;
 struct UNIT;
 struct Object_140C1F9A0;
-struct Object_140C1F9A0_1;
 struct Object_140C1F9A0_2;
 struct Object_140C1F9A0_3;
 struct Object_140C1F9A0_4;
@@ -37,14 +34,14 @@ struct Object_140C1F9A0
     unsigned int n140;                  // 0x140
     int n144;                           // 0x144
 };
-struct Object_140C1F9A0_1
+struct D2GameStrc
 {
     char _unk0x00[0x104];
-    unsigned char n104;                 // 0x104
+    unsigned char bDifficultyLevel;     // 0x104
     char _unk0x105[0x1];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
     char _unk0x107[0x69];
-    int n170;                           // 0x170
+    int nFrame;                         // 0x170
 };
 struct Object_140C1F9A0_2
 {
@@ -91,10 +88,12 @@ int sub_000000014049F0B0(unsigned char, int, int);   // 0x000000014049F0B0
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
 void* DATATBLS_GetDifficultyLevelsTxtRecord(unsigned char, int);   // 0x0000000140924E60
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 void sub_00000001409D5F20(D2SkillStrc*, int);   // 0x00000001409D5F20
 int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
@@ -107,23 +106,30 @@ void UnitSetNodeIndex(UNIT*, int);   // 0x00000001409F5F30
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 bool sub_00000001409FF140(UNIT*);   // 0x00000001409FF140
 int PLRMODE_ChangeModeToCoords(void*, void*, void*, int, int, int, int, int);   // 0x0000000140BE5600
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BE5800(void*, void*, void*, int, int, int, int, int);   // 0x0000000140BE5800
+// iblis: differs the types here are placeholders, and the code is the same
 void MONSTERMODE_GetModeChangeInfo(void*, int, Object_140C16DB0*);   // 0x0000000140C16DB0
 int D2GAME_ModeChange(Object_140C18400_1*, Object_140C16F40*, int);   // 0x0000000140C16F40
 void sub_0000000140C1F650(D2GameStrc*, UNIT*, UNIT*, int);   // 0x0000000140C1F650
-int sub_0000000140C27950(UNIT*, Object_140C27950*, int);   // 0x0000000140C27950
+int sub_0000000140C27950(UNIT*, D2DamageStrc*, int);   // 0x0000000140C27950
+// iblis: differs the types here are placeholders, and the code is the same
 void SUNITDMG_SetHitClassIfUnset(void*, void*, void*, Object_140C27F40*);   // 0x0000000140C27F40
-void sub_0000000140C27FB0(void*, void*, void*, void*);   // 0x0000000140C27FB0
+void SUNITDMG_SendHit(void*, void*, void*, void*);   // 0x0000000140C27FB0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140C94950(void*, void*, int, int);   // 0x0000000140C94950
 void SUNIT_AttachSound(UNIT*, unsigned short, UNIT*);   // 0x0000000140C9A500
 int sub_0000000140C9D890(D2GameStrc*, UNIT*, UNIT*);   // 0x0000000140C9D890
 void MONSTERUNIQUE_ExecuteUModDamagedCallbacks(void*, void*);   // 0x0000000140CA9E80
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E03BC0(void*, int);   // 0x0000000140E03BC0
 bool MONSTERMODE_GetHpPercent128(void*);   // 0x0000000140E76D40
-void sub_0000000140E76F10(Object_140E76F10_1*, void*, UNIT*, Object_140E76F10*);   // 0x0000000140E76F10
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140E76F10(D2GameStrc*, void*, UNIT*, D2DamageStrc*);   // 0x0000000140E76F10
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140C1F9A0
-void SUNITDMG_ExecuteMissileDamage(Object_140C1F9A0_1* pArg1, void* pArg2, void* pArg3, Object_140C1F9A0* pArg4)
+void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pArg1, void* pArg2, void* pArg3, Object_140C1F9A0* pArg4)
 {
     if (!sub_0000000140C9D890((D2GameStrc*)pArg1, (UNIT*)pArg2, (UNIT*)pArg3) && !(pArg4->n00 & 0x1000))
     {
@@ -138,8 +144,8 @@ void SUNITDMG_ExecuteMissileDamage(Object_140C1F9A0_1* pArg1, void* pArg2, void*
         SUNITDMG_SetHitClassIfUnset(pArg1, pArg2, pArg3, (Object_140C27F40*)pArg4);
         UnitSetNodeIndex((UNIT*)pArg3, pArg4->n144);
     }
-    sub_0000000140C27FB0(pArg1, pArg2, pArg3, pArg4);
-    if (StatsGetState((UNIT*)pArg3, 54))
+    SUNITDMG_SendHit(pArg1, pArg2, pArg3, pArg4);
+    if (StatsGetState_1409D1C80((UNIT*)pArg3, 54))
     {
         if (pArg4->n04 & 2)
         {
@@ -159,7 +165,7 @@ void SUNITDMG_ExecuteMissileDamage(Object_140C1F9A0_1* pArg1, void* pArg2, void*
         if (pArg4->n04 & 8 || pArg4->n04 & 64)
         {
             int nLocal2 = UnitGetClassEx((UNIT*)pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp", 0xA73);
-            unsigned char nLocal3 = pArg1->n106;
+            unsigned char nLocal3 = pArg1->gameVersion;
             if (!sub_000000014049F0B0(nLocal3, nLocal2, 13))
             {
                 pArg4->n04 = (unsigned short)(pArg4->n04 & 0xFFFFFFF7);
@@ -167,7 +173,7 @@ void SUNITDMG_ExecuteMissileDamage(Object_140C1F9A0_1* pArg1, void* pArg2, void*
                 pArg4->n04 = (unsigned short)(pArg4->n04 | 4);
             }
         }
-        sub_0000000140E76F10((Object_140E76F10_1*)pArg1, pArg2, (UNIT*)pArg3, (Object_140E76F10*)pArg4);
+        sub_0000000140E76F10((D2GameStrc*)pArg1, pArg2, (UNIT*)pArg3, (D2DamageStrc*)pArg4);
         if (pArg4->n04 & 2)
         {
             sub_0000000140C1F650((D2GameStrc*)pArg1, (UNIT*)pArg3, (UNIT*)pArg2, 1);
@@ -219,7 +225,7 @@ void SUNITDMG_ExecuteMissileDamage(Object_140C1F9A0_1* pArg1, void* pArg2, void*
                             else
                             {
                                 int nLocal6 = UnitGetClassEx((UNIT*)pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp", 0xAA6);
-                                unsigned char nLocal7 = pArg1->n106;
+                                unsigned char nLocal7 = pArg1->gameVersion;
                                 if (!sub_000000014049F0B0(nLocal7, nLocal6, 6))
                                 {
                                     nLocal5 = 0;
@@ -242,7 +248,7 @@ void SUNITDMG_ExecuteMissileDamage(Object_140C1F9A0_1* pArg1, void* pArg2, void*
                         if (pArg4->n04 & 4)
                         {
                             void* pLocal9 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg3, 21);
-                            if (!pLocal9 && sub_0000000140C27950((UNIT*)pArg3, (Object_140C27950*)pArg4, pArg4->n144))
+                            if (!pLocal9 && sub_0000000140C27950((UNIT*)pArg3, (D2DamageStrc*)pArg4, pArg4->n144))
                             {
                                 sub_00000001409F5860(pArg3, 1);
                                 sub_0000000140E03BC0(pArg3, 19);
@@ -287,12 +293,12 @@ void SUNITDMG_ExecuteMissileDamage(Object_140C1F9A0_1* pArg1, void* pArg2, void*
     {
         int nLocal13 = StatsGetCurrentStat((UNIT*)pArg3, 183, 0);
         int nLocal14 = 10;
-        Object_140C1F9A0_5* pLocal15 = (Object_140C1F9A0_5*)DATATBLS_GetDifficultyLevelsTxtRecord(pArg1->n106, pArg1->n104);
+        Object_140C1F9A0_5* pLocal15 = (Object_140C1F9A0_5*)DATATBLS_GetDifficultyLevelsTxtRecord(pArg1->gameVersion, pArg1->bDifficultyLevel);
         if (pLocal15)
         {
             nLocal14 = !UnitGetType((UNIT*)pArg2) ? pLocal15->n38 : pLocal15->n3C;
         }
-        unsigned char nLocal16 = !sub_00000001409FF140((UNIT*)pArg3) && pArg1->n170 >= nLocal13 + nLocal14 ? true : false;
+        unsigned char nLocal16 = !sub_00000001409FF140((UNIT*)pArg3) && pArg1->nFrame >= nLocal13 + nLocal14 ? true : false;
         if (pArg4->n04 & 128 || pArg4->n04 & 256 || pArg4->n04 & 512)
         {
             int nLocal17 = 0;
@@ -319,12 +325,12 @@ void SUNITDMG_ExecuteMissileDamage(Object_140C1F9A0_1* pArg1, void* pArg2, void*
             D2_ASSERT_TEXT(hList, "hList");
             if (hList)
             {
-                int nLocal21 = STATLIST_GetStatValue(pArg1->n106, (D2StatListStrc*)hList, 350, 0);
+                int nLocal21 = STATLIST_GetStatValue(pArg1->gameVersion, (D2StatListStrc*)hList, 350, 0);
                 void* pLocal22 = sub_00000001409D4A80(pArg3, nLocal21, 0);
                 if (pLocal22)
                 {
                     bool nLocal23 = 0;
-                    nLocal19 = nLocal19 && sub_00000001403A9410(pArg1->n106, nLocal21) != 1;
+                    nLocal19 = nLocal19 && sub_00000001403A9410(pArg1->gameVersion, nLocal21) != 1;
                     if (nLocal19)
                     {
                         int nLocal24 = SKILLS_GetFlags((D2SkillStrc*)pLocal22);
@@ -339,7 +345,7 @@ void SUNITDMG_ExecuteMissileDamage(Object_140C1F9A0_1* pArg1, void* pArg2, void*
                     }
                     if (!nLocal23)
                     {
-                        Object_140C1F9A0_6* pLocal27 = (Object_140C1F9A0_6*)SKILLS_GetSkillsTxtRecord(pArg1->n106, nLocal21);
+                        Object_140C1F9A0_6* pLocal27 = (Object_140C1F9A0_6*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal21);
                         if (pLocal27 && pLocal27->n152 > 0)
                         {
                             SUNIT_AttachSound((UNIT*)pArg3, 12, (UNIT*)pArg3);
@@ -357,12 +363,12 @@ void SUNITDMG_ExecuteMissileDamage(Object_140C1F9A0_1* pArg1, void* pArg2, void*
             {
                 int nLocal30 = StatsGetCurrentStat((UNIT*)pArg3, 95, 0);
                 int nLocal31 = StatsGetCurrentStat((UNIT*)pArg3, 102, 0);
-                int nLocal32 = pArg1->n170 - nLocal30;
+                int nLocal32 = pArg1->nFrame - nLocal30;
                 int nLocal33 = nLocal31 / 8 + 15;
                 if (nLocal32 > nLocal33)
                 {
                     PLRMODE_ChangeModeToCoords(pArg1, pArg3, 0, 9, 0, 0, 0, 0);
-                    STATLIST_SetUnitStat((UNIT*)pArg3, 95, pArg1->n170, 0);
+                    STATLIST_SetUnitStat((UNIT*)pArg3, 95, pArg1->nFrame, 0);
                 }
             }
             break;
@@ -416,7 +422,7 @@ void SUNITDMG_ExecuteMissileDamage(Object_140C1F9A0_1* pArg1, void* pArg2, void*
             else
             {
                 void* pLocal41 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg3, 21);
-                bool nLocal42 = nLocal16 && (pLocal41 || !sub_0000000140C27950((UNIT*)pArg3, (Object_140C27950*)pArg4, pArg4->n144));
+                bool nLocal42 = nLocal16 && (pLocal41 || !sub_0000000140C27950((UNIT*)pArg3, (D2DamageStrc*)pArg4, pArg4->n144));
                 if (nLocal42)
                 {
                     PLRMODE_ChangeModeToCoords(pArg1, pArg3, 0, 4, pArg4->n134, 0, 0, 0);

@@ -7,7 +7,7 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Object_140914E60;
-struct Object_140916320;
+struct D2StatStrc;
 struct UNIT;
 struct Object_1409D8CF0;
 struct Object_1409D8CF0_1;
@@ -23,13 +23,16 @@ struct Object_1409D8CF0
 
 int sub_0000000140914E60(unsigned char, Object_140914E60*, int, int, unsigned short);   // 0x0000000140914E60
 int StatsGetStatsInList(void*, void*, int);   // 0x00000001409156D0
-int sub_0000000140916320(unsigned char, void*, Object_140916320*);   // 0x0000000140916320
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140916320(unsigned char, void*, D2StatStrc*);   // 0x0000000140916320
+// iblis: differs the types here are placeholders, and the code is the same
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 int UNITS_AnimModeAllowsAnimSpeed(void*, int, int, int);   // 0x00000001409F9F50
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001409D8CF0
 int sub_00000001409D8CF0(void* pArg1, void* pArg2, int nArg3)
@@ -50,7 +53,7 @@ int sub_00000001409D8CF0(void* pArg1, void* pArg2, int nArg3)
     for (; nLocal8 < nLocal5; ++nLocal8)
     {
         int nLocal9 = tLocal6.a00[nLocal8].n00 >> 16 & 0xFFFF;
-        int nLocal10 = sub_0000000140916320(nLocal7, pArg2, (Object_140916320*)(&tLocal6.a00[nLocal8]));
+        int nLocal10 = sub_0000000140916320(nLocal7, pArg2, (D2StatStrc*)(&tLocal6.a00[nLocal8]));
         if (nLocal10 <= nArg3)
         {
             unsigned short nLocal11 = (unsigned short)(tLocal6.a00[nLocal8].n00 & 0xFFFF);

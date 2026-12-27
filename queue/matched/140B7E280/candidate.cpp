@@ -21,7 +21,7 @@ struct Object_140B7E280_6;
 struct Object_140B7E280_7;
 struct Object_140B7E280_8;
 struct Object_140B7E280_9;
-struct Object_140B7E280_10;
+struct D2PathInfoStrc;
 struct Object_140B7E280_7
 {
     unsigned short n00;                 // 0x00
@@ -109,10 +109,10 @@ struct Object_140B7E280_8
     char _unk0x0C[0x24];
     Object_140B7E280_9 a30[1];
 };
-struct Object_140B7E280_10
+struct D2PathInfoStrc
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
+    int tStart;                         // 0x00
+    int tTarget;                        // 0x04
 };
 
 extern char g_0000000145CFF170[];   // 0x0000000145CFF170
@@ -122,11 +122,12 @@ extern char g_0000000145CFF260[];   // 0x0000000145CFF260
 int sub_0000000140B7D6F0(int, int);   // 0x0000000140B7D6F0
 int sub_0000000140B7DB70(unsigned int, unsigned int);   // 0x0000000140B7DB70
 int sub_0000000140B7DBD0(void*, void*);   // 0x0000000140B7DBD0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140B7E130(void*, void*);   // 0x0000000140B7E130
 void sub_0000000140B7E180(Object_140B7E180_5*, Object_140B7E180_1*, Object_140B7E180_7*, int, Object_140B7E180*, int);   // 0x0000000140B7E180
 
 // 0x0000000140B7E280
-int sub_0000000140B7E280(Object_140B7E280_10* pArg1, int nArg2, Object_140B7E280_4* pArg3, Object_140B7E280_2* pArg4, Object_140B7E280_3* pArg5, int nArg6, int nArg7)
+int sub_0000000140B7E280(D2PathInfoStrc* pArg1, int nArg2, Object_140B7E280_4* pArg3, Object_140B7E280_2* pArg4, Object_140B7E280_3* pArg5, int nArg6, int nArg7)
 {
     Object_140B7E280_1 tLocal2;
     tLocal2.n360 = 0;
@@ -250,9 +251,9 @@ int sub_0000000140B7E280(Object_140B7E280_10* pArg1, int nArg2, Object_140B7E280
         pArg5->n00 = pArg4->n00;
         return 0;
     }
-    int nLocal6 = sub_0000000140B7D6F0(tLocal2.a390[tLocal2.n364 - 1], pArg1->n04);
-    int nLocal7 = sub_0000000140B7D6F0(tLocal2.a30[tLocal2.n04 - 1], pArg1->n04);
-    int nLocal8 = sub_0000000140B7D6F0(pArg1->n00, pArg1->n04);
+    int nLocal6 = sub_0000000140B7D6F0(tLocal2.a390[tLocal2.n364 - 1], pArg1->tTarget);
+    int nLocal7 = sub_0000000140B7D6F0(tLocal2.a30[tLocal2.n04 - 1], pArg1->tTarget);
+    int nLocal8 = sub_0000000140B7D6F0(pArg1->tStart, pArg1->tTarget);
     if (nLocal7 <= nLocal6)
     {
         if (nLocal8 < nLocal7)

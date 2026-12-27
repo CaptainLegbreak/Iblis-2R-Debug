@@ -6,7 +6,6 @@
 struct D2DynamicPathStrc;
 struct D2SkillsTxt;
 struct Object_14057F5D0;
-struct Object_1409E8B60;
 struct UNIT;
 struct Object_14057F5D0
 {
@@ -36,15 +35,19 @@ D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x0000000
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* UnitGetEnemy(UNIT*);   // 0x000000014039EF70
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014041DF40(int);   // 0x000000014041DF40
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
-void sub_00000001409E8B60(Object_1409E8B60*, unsigned char);   // 0x00000001409E8B60
+void sub_00000001409E8B60(D2DynamicPathStrc*, unsigned char);   // 0x00000001409E8B60
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 bool sub_00000001409FBDE0(void*, int, int);   // 0x00000001409FBDE0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014071BFC0
 int sub_000000014071BFC0(UNIT* pArg1, int nArg2, int nArg3)
@@ -108,7 +111,7 @@ int sub_000000014071BFC0(UNIT* pArg1, int nArg2, int nArg3)
     bool bLocal11 = sub_00000001409FBDE0(pArg1, nLocal7, nLocal8);
     bLocal11 = g_0000000145C7FFC0[bLocal11 & 0x3F];
     bLocal11 = g_0000000145C8000C[bLocal11 & 3];
-    sub_00000001409E8B60((Object_1409E8B60*)sub_00000001409F41F0(pArg1), bLocal11);
+    sub_00000001409E8B60((D2DynamicPathStrc*)sub_00000001409F41F0(pArg1), bLocal11);
     sub_000000014061AB90(&tLocal10, 0);
     return 1;
 }

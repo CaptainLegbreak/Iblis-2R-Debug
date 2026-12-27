@@ -4,9 +4,8 @@
 
 struct D2StatListStrc;
 struct D2UnitStrc;
-struct Object_1401B5340;
-struct Object_140E03880;
 struct UNIT;
+struct D2GameStrc;
 // iblis: std:c++17
 struct D2GameStrc
 {
@@ -52,20 +51,25 @@ D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x0000000
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
-void* sub_0000000140BF3790(void*, void*, int, int, int, int, int, void*);   // 0x0000000140BF3790
+void* SKILLS_FindNextAuraTarget(void*, void*, int, int, int, int, int, void*);   // 0x0000000140BF3790
 int sub_0000000140E24D30(unsigned char nVersion, int nSkillId);   // 0x0000000140E24D30
 void* sub_0000000140E22FA0(void*, UNIT*, UNIT*, int, int, int, int);   // 0x0000000140E22FA0
-void sub_0000000140C2FB30(void*, void*, void*, int);   // 0x0000000140C2FB30
-void sub_0000000140C98F80(Object_140E03880*, D2UnitStrc*);   // 0x0000000140C98F80
+void MISSMODE_SrvDmgHitHandler(void*, void*, void*, int);   // 0x0000000140C2FB30
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140C98F80(D2GameStrc*, D2UnitStrc*);   // 0x0000000140C98F80
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140DEEBB0(UNIT*, UNIT*, unsigned short, unsigned short, int, int, unsigned char);   // 0x0000000140DEEBB0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140BF07A0(D2CurseStrc*);   // 0x0000000140BF07A0
 int StatListSetStat(GameVersion, StatListHandle, int, int, unsigned short);   // 0x0000000140914E10
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BF4DB0(unsigned char, void*, int);   // 0x0000000140BF4DB0
 
 // 0x0000000140E20910
@@ -87,7 +91,7 @@ int sub_0000000140E20910(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (!hSkill)
         return 0;
     D2SkillBoltStrc* ptSkillData = (D2SkillBoltStrc*)hSkill;
-    if (StatsGetState(hUnit, ptSkill->wAuraState) && !ptSkillData->b28)
+    if (StatsGetState_1409D1C80(hUnit, ptSkill->wAuraState) && !ptSkillData->b28)
     {
         int nUsedSkillCastId = GetUnitCastId(hUnit);
         void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, ptSkill->wAuraState);
@@ -97,14 +101,14 @@ int sub_0000000140E20910(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
 #line 1261 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillSor.cpp"
             D2_ASSERT(nUsedSkillCastId);
         }
-        UNIT* hTarget = (UNIT*)sub_0000000140BF3790(ptGame, hUnit, 0, 0, sub_0000000140E24D30(ptGame->gameVersion, nSkillId), 3, ptSkillData->n30, nullptr);
+        UNIT* hTarget = (UNIT*)SKILLS_FindNextAuraTarget(ptGame, hUnit, 0, 0, sub_0000000140E24D30(ptGame->gameVersion, nSkillId), 3, ptSkillData->n30, nullptr);
         if (hTarget)
         {
             UNIT* hMissile = (UNIT*)sub_0000000140E22FA0(ptGame, hUnit, hTarget, nMissile, nSkillId, nSkillLevel, nUsedSkillCastId);
             if (hMissile)
             {
-                sub_0000000140C2FB30(ptGame, hMissile, hTarget, 1);
-                sub_0000000140C98F80((Object_140E03880*)ptGame, (D2UnitStrc*)hMissile);
+                MISSMODE_SrvDmgHitHandler(ptGame, hMissile, hTarget, 1);
+                sub_0000000140C98F80((D2GameStrc*)ptGame, (D2UnitStrc*)hMissile);
                 sub_0000000140DEEBB0(hUnit, hTarget, (unsigned short)nSkillId, (unsigned short)nSkillLevel, 0, 0, 0);
             }
 #line 1279 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillSor.cpp"
@@ -123,7 +127,7 @@ int sub_0000000140E20910(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         tCurse.hUnit = hUnit;
         tCurse.nSkillId = nSkillId;
         tCurse.nSkillLevel = nSkillLevel;
-        tCurse.nLength = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
+        tCurse.nLength = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
         tCurse.nStat = -1;
         tCurse.nValue = 0;
         tCurse.nState = ptSkill->wAuraState;

@@ -3,8 +3,8 @@ struct D2InventoryStrc;
 struct D2SeedStrc;
 struct Object_140A6CA10;
 struct Object_140C25E40;
-struct Object_140E4CD60;
-struct Object_140E4CD60_1;
+struct D2DamageStrc;
+struct D2GameStrc;
 struct UNIT;
 // iblis: std:c++17
 struct D2GameStrc
@@ -71,16 +71,19 @@ struct D2DamageStrc
     ~D2DamageStrc();   // 0x0000000140BC19B0
 };
 
-void sub_0000000140E4CD60(Object_140E4CD60_1*, UNIT*, Object_140E4CD60*);   // 0x0000000140E4CD60
-int sub_00000001409D6B20(unsigned char, void*, int, int, int);   // 0x00000001409D6B20
-int sub_00000001409D6D40(unsigned char, void*, int, int, int);   // 0x00000001409D6D40
+void sub_0000000140E4CD60(D2GameStrc*, UNIT*, D2DamageStrc*);   // 0x0000000140E4CD60
+// iblis: differs the types here are placeholders, and the code is the same
+int SKILLS_GetMinPhysDamage(unsigned char, void*, int, int, int);   // 0x00000001409D6B20
+int SKILLS_GetMaxPhysDamage(unsigned char, void*, int, int, int);   // 0x00000001409D6D40
 int sub_000000014040F460(int, int, int, const char*, int);   // 0x000000014040F460
 // iblis: differs it returns a number, which is used here
-void sub_00000001409DC410(UNIT* hUnit, int* pnMinimum, int* pnMaximum, int* pnPercent);   // 0x00000001409DC410
+void SKILLS_CalculateKickDamage(UNIT* hUnit, int* pnMinimum, int* pnMaximum, int* pnPercent);   // 0x00000001409DC410
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int sub_0000000140BF1F90(UNIT*, D2DamageStrc*, int, int);   // 0x0000000140BF1F90
-D2InventoryStrc* UnitGetInventoryEx(UNIT*, char const*, int);   // 0x00000001409F4B40
+D2InventoryStrc* UNITS_GetInventory(UNIT*, char const*, int);   // 0x00000001409F4B40
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140A6CA10(Object_140A6CA10*);   // 0x0000000140A6CA10
 unsigned char sub_0000000140A3F330(UNIT*);   // 0x0000000140A3F330
 void* sub_0000000140A6C8B0(void*, int);   // 0x0000000140A6C8B0
@@ -94,10 +97,10 @@ void sub_0000000140E4CEF0(D2GameStrc* ptGame, UNIT* hUnit, D2DamageStrc* ptDamag
 // 0x0000000140E4FD20
 void sub_0000000140E4FD20(D2GameStrc* ptGame, D2DamageStrc* ptDamage, UNIT* hUnit, UNIT* hTarget, int nSkillId, int nSkillLevel)
 {
-    sub_0000000140E4CD60((Object_140E4CD60_1*)ptGame, hUnit, (Object_140E4CD60*)ptDamage);
+    sub_0000000140E4CD60((D2GameStrc*)ptGame, hUnit, (D2DamageStrc*)ptDamage);
     ptDamage->tHead.n00 |= 3;
-    int nSkillMinimum = sub_00000001409D6B20(ptGame->gameVersion, hUnit, nSkillId, nSkillLevel, 0);
-    int nSkillMaximum = sub_00000001409D6D40(ptGame->gameVersion, hUnit, nSkillId, nSkillLevel, 0);
+    int nSkillMinimum = SKILLS_GetMinPhysDamage(ptGame->gameVersion, hUnit, nSkillId, nSkillLevel, 0);
+    int nSkillMaximum = SKILLS_GetMaxPhysDamage(ptGame->gameVersion, hUnit, nSkillId, nSkillLevel, 0);
     int nPercent = ptDamage->tHead.n1C;
 #line 1347 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAss.cpp"
     nSkillMinimum += sub_000000014040F460(nSkillMinimum, nPercent, 100, __FILE__, __LINE__);
@@ -105,7 +108,7 @@ void sub_0000000140E4FD20(D2GameStrc* ptGame, D2DamageStrc* ptDamage, UNIT* hUni
     int nMinimum = 0;
     int nMaximum = 0;
     int nKickPercent = nPercent;
-    sub_00000001409DC410(hUnit, &nMinimum, &nMaximum, &nKickPercent);
+    SKILLS_CalculateKickDamage(hUnit, &nMinimum, &nMaximum, &nKickPercent);
     nMinimum <<= 8;
     nMaximum <<= 8;
 #line 1355 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAss.cpp"
@@ -117,7 +120,7 @@ void sub_0000000140E4FD20(D2GameStrc* ptGame, D2DamageStrc* ptDamage, UNIT* hUni
     ptDamage->tHead.nPhysicalDamage += nDamage;
     sub_0000000140BF1F90(hUnit, ptDamage, nSkillId, nSkillLevel);
 #line 1367 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAss.cpp"
-    D2InventoryStrc* hInventory = (D2InventoryStrc*)UnitGetInventoryEx(hUnit, __FILE__, __LINE__);
+    D2InventoryStrc* hInventory = (D2InventoryStrc*)UNITS_GetInventory(hUnit, __FILE__, __LINE__);
     if (!hInventory)
         return;
     UNIT* hWeapon = (UNIT*)sub_0000000140A6CA10((Object_140A6CA10*)hInventory);

@@ -13,16 +13,13 @@ struct Object_1403A8960;
 struct Object_140520030;
 struct Object_140703D90;
 struct Object_1409D5AE0;
-struct Object_1409E87A0;
 struct Object_1409F4B40;
-struct Object_1409F8BB0;
+struct UNIT;
 struct Object_140A6CA10;
-struct Object_140A6D450;
+struct D2InventoryStrc;
 struct Object_140A70680;
 struct Object_140A74310;
-struct Object_140AD4390_1;
 struct Object_142A47E70;
-struct UNIT;
 struct Object_14049C2F0;
 struct Object_14049C2F0_1;
 struct Object_14049C2F0_2;
@@ -81,7 +78,8 @@ void* sub_00000001409D4A50(void*, int, int);   // 0x00000001409D4A50
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
-void sub_00000001409E87A0(Object_1409E87A0*);   // 0x00000001409E87A0
+void sub_00000001409E87A0(D2DynamicPathStrc*);   // 0x00000001409E87A0
+// iblis: differs the types here are placeholders, and the code is the same
 void PATH_SetPathTarget(void*, void*);   // 0x00000001409E9160
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
@@ -92,18 +90,21 @@ int sub_00000001409F4750(void*);   // 0x00000001409F4750
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 unsigned long long UNITS_GetTimestamp(UNIT const*);   // 0x00000001409F5140
 void sub_00000001409F5190_SetTimestamp(UNIT*, unsigned long long);   // 0x00000001409F5190
-int sub_00000001409F8BB0(Object_1409F8BB0*);   // 0x00000001409F8BB0
+int sub_00000001409F8BB0(UNIT*);   // 0x00000001409F8BB0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409F8DC0(UNIT*, unsigned char, int);   // 0x00000001409F8DC0
 void sub_00000001409FBA30(UNIT*, int, int);   // 0x00000001409FBA30
 int sub_0000000140A41D30(UNIT*);   // 0x0000000140A41D30
 int ITEMSGetType(void*);   // 0x0000000140A42620
 int sub_0000000140A6B630(Object_140A74310*, UNIT*, int, void*, void*, unsigned char);   // 0x0000000140A6B630
 void* sub_0000000140A6CA10(Object_140A6CA10*);   // 0x0000000140A6CA10
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 int INVENTORYGetLinkUnitId(Object_140A70680*);   // 0x0000000140A70680
 void* sub_0000000140A71480(void*);   // 0x0000000140A71480
 void* sub_0000000140A82780(unsigned char, unsigned int);   // 0x0000000140A82780
-void sub_0000000140AD4390(Object_140AD4390_1*);   // 0x0000000140AD4390
+void sub_0000000140AD4390(D2DynamicPathStrc*);   // 0x0000000140AD4390
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001419FC520(int);   // 0x00000001419FC520
 int sub_0000000142A47E70(Object_142A47E70*);   // 0x0000000142A47E70
 int sub_0000000143701630();   // 0x0000000143701630
@@ -190,7 +191,7 @@ void UNITMODE_InteractWithUnit(unsigned short nArg1, int nArg2)
             tLocal9.n20 = SkillsGetLevel((UNIT*)pLocal1, (Object_1409D5AE0*)sub_00000001409D4A50(pLocal1, tLocal9.n00, tLocal9.n08), 1, 0);
             sub_0000000140703D90((UNIT*)pLocal1, (Object_140703D90*)(&tLocal9));
         }
-        if (sub_00000001409F8BB0((Object_1409F8BB0*)pLocal2) && UnitGetMode((UNIT const*)pLocal2) == 5)
+        if (sub_00000001409F8BB0((UNIT*)pLocal2) && UnitGetMode((UNIT const*)pLocal2) == 5)
         {
             int nLocal15 = 65;
                 int nLocal16;
@@ -198,7 +199,7 @@ void UNITMODE_InteractWithUnit(unsigned short nArg1, int nArg2)
         }
         else
         {
-            void* pLocal17 = INVENTORYGetHandItem((Object_140A6D450*)UNITS_GetInventory((Object_1409F4B40*)sub_000000014039CEC0(sub_0000000140367E00()), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp", 663));
+            void* pLocal17 = INVENTORYGetHandItem((D2InventoryStrc*)UNITS_GetInventory((Object_1409F4B40*)sub_000000014039CEC0(sub_0000000140367E00()), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp", 663));
                 int nLocal18;
             if (pLocal17)
             {
@@ -303,8 +304,8 @@ void UNITMODE_InteractWithUnit(unsigned short nArg1, int nArg2)
     if (nLocal3)
     {
         void* pLocal51 = sub_00000001409F41F0((UNIT*)pLocal1);
-        sub_00000001409E87A0((Object_1409E87A0*)pLocal51);
-        sub_0000000140AD4390((Object_140AD4390_1*)pLocal51);
+        sub_00000001409E87A0((D2DynamicPathStrc*)pLocal51);
+        sub_0000000140AD4390((D2DynamicPathStrc*)pLocal51);
     }
     if (!nArg1 && pLocal2 != pLocal1 && sub_000000014050CFE0(nArg2))
     {

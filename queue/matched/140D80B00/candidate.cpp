@@ -10,19 +10,15 @@ struct D2GameStrc;
 struct Game;
 struct Object_140618580;
 struct Object_140618580_1;
-struct Object_1409FC8D0;
-struct Object_140C9E8B0_1;
+struct UNIT;
 struct Object_140C9ED20;
 struct Object_140D83190;
-struct Object_140D83700;
+struct D2InactiveItemStrc;
 struct Object_140D8FA10;
 struct ROOM;
-struct UNIT;
 struct Unit;
 struct Object_140D80B00;
 struct Object_140D80B00_1;
-struct Object_140D80B00_2;
-struct Object_140D80B00_3;
 struct Object_140D80B00_4;
 struct Object_140D80B00_5;
 struct Object_140D80B00
@@ -47,17 +43,17 @@ struct Object_140D80B00_1
     char _unk0x29[0x3];
     unsigned int n2C;                   // 0x2C
 };
-struct Object_140D80B00_2
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
     char _unk0x107[0x69];
-    int n170;                           // 0x170
+    int nFrame;                         // 0x170
 };
-struct Object_140D80B00_3
+struct UNIT
 {
     char _unk0x00[0x4];
-    unsigned int n04;                   // 0x04
+    unsigned int nClass;                // 0x04
     char _unk0x08[0xC0];
     unsigned char nC8;                  // 0xC8
 };
@@ -79,31 +75,33 @@ void UnitSetObjectInteractType(UNIT*, unsigned char);   // 0x00000001409F4F80
 void UnitSetTickCount(UNIT*, unsigned int);   // 0x00000001409F5480
 int UNITS_ChangeAnimMode(void*, int);   // 0x00000001409F82D0
 int sub_00000001409F8C20(void*);   // 0x00000001409F8C20
-void sub_00000001409FC8D0(Object_1409FC8D0*, void*);   // 0x00000001409FC8D0
+void sub_00000001409FC8D0(UNIT*, void*);   // 0x00000001409FC8D0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140A82780(unsigned char, unsigned int);   // 0x0000000140A82780
 void* sub_0000000140A828D0(unsigned char, unsigned int);   // 0x0000000140A828D0
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 void sub_0000000140C9D2A0(Game*, UNIT*, ROOM*, int, int);   // 0x0000000140C9D2A0
-void* SUNIT_CreatePresetUnit(Object_140C9E8B0_1*, void*, int, int, int, int, int, int, unsigned short);   // 0x0000000140C9E8B0
+void* SUNIT_CreatePresetUnit(D2GameStrc*, void*, int, int, int, int, int, int, unsigned short);   // 0x0000000140C9E8B0
 // iblis: differs the caller passes 4 bytes
 void SUNITINACTIVE_RestoreInactiveMonsters(D2GameStrc*, ROOM*);   // 0x0000000140D81790
 void sub_0000000140D83190(Object_140D83190*, ROOM*, void**, void**);   // 0x0000000140D83190
-void sub_0000000140D83700(void*, void*, Object_140D83700*);   // 0x0000000140D83700
+void sub_0000000140D83700(void*, void*, D2InactiveItemStrc*);   // 0x0000000140D83700
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140D85D10(void*, void*);   // 0x0000000140D85D10
 bool sub_0000000140D8FA10(Object_140D8FA10*);   // 0x0000000140D8FA10
 // iblis: differs the caller takes one byte
 void* sub_0000000141A00380();   // 0x0000000141A00380
 
 // 0x0000000140D80B00
-void SUNITINACTIVE_RestoreInactiveUnits(Object_140D80B00_2* pArg1, void* pArg2)
+void SUNITINACTIVE_RestoreInactiveUnits(D2GameStrc* pArg1, void* pArg2)
 {
     SUNITINACTIVE_RestoreInactiveMonsters((D2GameStrc*)pArg1, (ROOM*)pArg2);
     Object_140D80B00* pLocal1 = 0;
     Object_140D80B00_1* pLocal2 = 0;
     void* pLocal3 = 0;
     sub_0000000140D83190((Object_140D83190*)pArg1, (ROOM*)pArg2, (void**)(&pLocal1), &pLocal3);
-    sub_0000000140D83700(pArg1, pArg2, (Object_140D83700*)pLocal3);
+    sub_0000000140D83700(pArg1, pArg2, (D2InactiveItemStrc*)pLocal3);
     while (pLocal1)
     {
         pLocal2 = (Object_140D80B00_1*)pLocal1;
@@ -135,7 +133,7 @@ void SUNITINACTIVE_RestoreInactiveUnits(Object_140D80B00_2* pArg1, void* pArg2)
         }
         if (nLocal4 != 1)
         {
-            hUnit = SUNIT_CreatePresetUnit((Object_140C9E8B0_1*)pArg1, pArg2, nLocal4, pLocal2->n0C, pLocal2->n00, pLocal2->n04, nLocal5, pLocal2->n18, 0);
+            hUnit = SUNIT_CreatePresetUnit((D2GameStrc*)pArg1, pArg2, nLocal4, pLocal2->n0C, pLocal2->n00, pLocal2->n04, nLocal5, pLocal2->n18, 0);
         }
         switch (nLocal4)
         {
@@ -143,21 +141,21 @@ void SUNITINACTIVE_RestoreInactiveUnits(Object_140D80B00_2* pArg1, void* pArg2)
         {
 #line 389 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitInactive.cpp"
             D2_ASSERT_TEXT(hUnit, "hUnit");
-            Object_140D80B00_3* pLocal8 = (Object_140D80B00_3*)hUnit;
-            Object_140D80B00_4* pLocal9 = (Object_140D80B00_4*)sub_0000000140A82780(pArg1->n106, pLocal8->n04);
+            UNIT* pLocal8 = (UNIT*)hUnit;
+            Object_140D80B00_4* pLocal9 = (Object_140D80B00_4*)sub_0000000140A82780(pArg1->gameVersion, pLocal8->nClass);
             if (sub_00000001409F8C20(hUnit) && pLocal2->n14)
             {
                 int nLocal10 = pLocal2->n24 | *(unsigned short*)((char*)pLocal2 + 32) << 16;
                 if (nLocal10 > 0)
                 {
-                    if (nLocal10 <= pArg1->n170)
+                    if (nLocal10 <= pArg1->nFrame)
                     {
-                        nLocal10 = pArg1->n170 + 1;
+                        nLocal10 = pArg1->nFrame + 1;
                     }
                     EVENT_SetEvent((Game*)pArg1, (Unit*)hUnit, 5, nLocal10, 0, 0, 0);
                 }
                 UnitSetObjectInteractType((UNIT*)hUnit, pLocal2->n28);
-                sub_00000001409FC8D0((Object_1409FC8D0*)hUnit, sub_0000000140A828D0(pArg1->n106, pLocal2->n28));
+                sub_00000001409FC8D0((UNIT*)hUnit, sub_0000000140A828D0(pArg1->gameVersion, pLocal2->n28));
                 break;
             }
             if (pLocal9->n127 & 32)
@@ -169,16 +167,16 @@ void SUNITINACTIVE_RestoreInactiveUnits(Object_140D80B00_2* pArg1, void* pArg2)
 #line 416 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitInactive.cpp"
                     D2_ASSERT_TEXT(nFrameDelta, "nFrameDelta");
                         unsigned char nLocal16;
-                    if (pLocal2->n14 < pArg1->n170 + nFrameDelta)
+                    if (pLocal2->n14 < pArg1->nFrame + nFrameDelta)
                     {
-                        int nLocal13 = (pArg1->n170 - pLocal2->n14) / nFrameDelta;
+                        int nLocal13 = (pArg1->nFrame - pLocal2->n14) / nFrameDelta;
                         int nLocal14 = 1;
                         nLocal16 = (unsigned char)(pLocal2->n28 + ((Object_140D80B00_5*)sub_0000000140618580((Object_140618580*)(&nLocal13), (Object_140618580_1*)(&nLocal14)))->n00);
                         if (nLocal16 > nLocal11)
                         {
                             nLocal16 = nLocal11;
                         }
-                        if (nLocal16 > sub_0000000140D8FA10((Object_140D8FA10*)sub_0000000140A82780(pArg1->n106, pLocal8->n04)) / 2)
+                        if (nLocal16 > sub_0000000140D8FA10((Object_140D8FA10*)sub_0000000140A82780(pArg1->gameVersion, pLocal8->nClass)) / 2)
                         {
                             UNITS_ChangeAnimMode(pLocal8, 0);
                         }
@@ -204,7 +202,7 @@ void SUNITINACTIVE_RestoreInactiveUnits(Object_140D80B00_2* pArg1, void* pArg2)
                         int nLocal17 = 0;
                         for (; nLocal17 < nLocal11 - nLocal16; ++nLocal17)
                         {
-                            EVENT_SetEvent((Game*)pArg1, (Unit*)hUnit, 2, nFrameDelta * (nLocal17 + 1) + pArg1->n170, 0, 0, 0);
+                            EVENT_SetEvent((Game*)pArg1, (Unit*)hUnit, 2, nFrameDelta * (nLocal17 + 1) + pArg1->nFrame, 0, 0, 0);
                         }
                     }
                 }

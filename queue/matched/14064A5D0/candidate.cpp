@@ -1,11 +1,10 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct UNIT;
-struct Object_14064A5D0;
-struct Object_14064A5D0
+struct UNIT
 {
     char _unk0x00[0xC];
-    int n0C;                            // 0x0C
+    int dwMode;                         // 0x0C
 };
 
 float sub_0000000140369130();   // 0x0000000140369130
@@ -17,15 +16,15 @@ int sub_00000001409FB4E0(UNIT*);   // 0x00000001409FB4E0
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
 // 0x000000014064A5D0
-void ITEM_UpdateItemAnim(Object_14064A5D0* pArg1)
+void ITEM_UpdateItemAnim(UNIT* pArg1)
 {
     pArg1 || (_wassert(L"ptUnit", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 876), 0);
-    switch ((unsigned int)pArg1->n0C)
+    switch ((unsigned int)pArg1->dwMode)
     {
     case 5:
         if (sub_00000001409FB4E0((UNIT*)pArg1))
         {
-            pArg1->n0C = 3;
+            pArg1->dwMode = 3;
             sub_000000014053BCA0(pArg1, 70, 6, 8, 0, 0, 8);
         }
         else

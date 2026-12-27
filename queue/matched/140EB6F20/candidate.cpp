@@ -2,14 +2,13 @@
 
 struct D2SeedStrc;
 struct D2UnitStrc;
-struct Object_140CC98F0;
+struct D2GameStrc;
 struct Object_140EB9970;
 struct Object_140EB9970_1;
 struct ROOM;
 struct UNIT;
 struct Object_140EB6F20;
 struct Object_140EB6F20_1;
-struct Object_140EB6F20_2;
 struct Object_140EB6F20_3;
 struct Object_140EB6F20_4;
 struct Object_140EB6F20_5;
@@ -28,10 +27,10 @@ struct Object_140EB6F20_1
 {
     void* _unk0x00[6];
 };
-struct Object_140EB6F20_2
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140EB6F20_3
 {
@@ -74,6 +73,7 @@ ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void sub_00000001409FBB80(D2UnitStrc*, UNIT*);   // 0x00000001409FBB80
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 void MONSTERS_GetMinionSpawnInfo(void*, void*, void*, void*, void*, int, void*);   // 0x0000000140ADC300
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140ADECE0(unsigned char, short);   // 0x0000000140ADECE0
 void* sub_0000000140C99B60(void*, void*, void*);   // 0x0000000140C99B60
 // iblis: differs structs passed by value are written the way the compiler passes them
@@ -85,14 +85,15 @@ void* sub_0000000140CA3EF0(void*, void*, int, int, int, int, int, unsigned short
 void sub_0000000140CC45A0(void*, UNIT*, int, int, int, int);   // 0x0000000140CC45A0
 void AIGENERAL_AllocMinionList(void*, void*, void*);   // 0x0000000140CC4750
 void sub_0000000140CC47F0(void*, void*);   // 0x0000000140CC47F0
-void sub_0000000140CC98F0(Object_140CC98F0*, void*, int);   // 0x0000000140CC98F0
+void sub_0000000140CC98F0(D2GameStrc*, void*, int);   // 0x0000000140CC98F0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140EB6EC0(UNIT*, UNIT*, int*);   // 0x0000000140EB6EC0
 void* sub_0000000140EB90E0(void*, Object_140EB9970);   // 0x0000000140EB90E0
 // iblis: differs an object is passed by value
 void sub_0000000140EB9630(void*, void*, void*, void*, void*);   // 0x0000000140EB9630
 
 // 0x0000000140EB6F20
-bool AIBAAL_SummonClone(Object_140EB6F20_2* pArg1, void* pArg2, Object_140EB6F20_6* pArg3)
+bool AIBAAL_SummonClone(D2GameStrc* pArg1, void* pArg2, Object_140EB6F20_6* pArg3)
 {
     int nLocal1 = 0;
     void* pLocal2 = &nLocal1;
@@ -112,7 +113,7 @@ bool AIBAAL_SummonClone(Object_140EB6F20_2* pArg1, void* pArg2, Object_140EB6F20
     {
         return false;
     }
-    int nLocal9 = sub_0000000140ADECE0(pArg1->n106, 570);
+    int nLocal9 = sub_0000000140ADECE0(pArg1->gameVersion, 570);
     int nLocal10 = 1;
     Object_140EB6F20_5 tLocal12;
     Object_140EB6F20_4 tLocal11;
@@ -142,7 +143,7 @@ bool AIBAAL_SummonClone(Object_140EB6F20_2* pArg1, void* pArg2, Object_140EB6F20
         {
             sub_00000001409F45B0(pLocal27, 1);
             sub_00000001409F4550(pLocal27, 1);
-            sub_0000000140CC98F0((Object_140CC98F0*)pArg1, pLocal27, 15);
+            sub_0000000140CC98F0((D2GameStrc*)pArg1, pLocal27, 15);
             int nLocal28 = UnitGetType((UNIT*)pArg2);
             int nLocal29 = UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiBaal.cpp", 0x45E);
             void* pLocal30 = pArg2;

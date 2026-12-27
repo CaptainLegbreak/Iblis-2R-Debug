@@ -7,7 +7,6 @@ struct Object_1409E98A0;
 struct UNIT;
 struct Object_1404A1460;
 struct Object_1404A1460_1;
-struct Object_1404A1460_2;
 struct Object_1404A1460
 {
     void* _unk0x00[2];
@@ -18,15 +17,15 @@ struct Object_1404A1460_1
     int n04;                            // 0x04
     int n08;                            // 0x08
 };
-struct Object_1404A1460_2
+struct UNIT
 {
     char _unk0x00[0xC];
-    unsigned int n0C;                   // 0x0C
+    unsigned int dwMode;                // 0x0C
     char _unk0x10[0x4C];
-    int n5C;                            // 0x5C
+    int dwSeqFrame;                     // 0x5C
     char _unk0x60[0x4];
-    int n64;                            // 0x64
-    unsigned short n68;                 // 0x68
+    int dwSeqFrameCount;                // 0x64
+    unsigned short wAnimSpeed;          // 0x68
 };
 
 extern unsigned char g_0000000149947544;   // 0x0000000149947544
@@ -74,13 +73,13 @@ int sub_00000001409FB4E0(UNIT*);   // 0x00000001409FB4E0
 extern char g_0000000145BFC8D0[];   // 0x0000000145BFC8D0
 
 // 0x00000001404A1460
-void UnitProcessPlayerModeSimulation(Object_1404A1460_2* pArg1)
+void UnitProcessPlayerModeSimulation(UNIT* pArg1)
 {
     Object_1404A1460 tLocal1;
     tracy::ZoneScoped(&tLocal1, g_0000000145BFC8D0, 1);
     int nLocal2 = 0;
     void* pLocal3 = sub_00000001409F41F0((UNIT*)pArg1);
-    if (((Object_1404A1460_1*)g_0000000149956C70)[pArg1->n0C].n00 == 1)
+    if (((Object_1404A1460_1*)g_0000000149956C70)[pArg1->dwMode].n00 == 1)
     {
         nLocal2 = sub_000000014049B6E0((UNIT*)pArg1, !sub_0000000140336790() ? true : false);
         if ((void*)pArg1 == sub_000000014039CEC0(sub_0000000140367E00()))
@@ -90,7 +89,7 @@ void UnitProcessPlayerModeSimulation(Object_1404A1460_2* pArg1)
         sub_00000001404B0E40(pArg1);
     }
     int nLocal4 = 1;
-    if (((Object_1404A1460_1*)g_0000000149956C70)[pArg1->n0C].n00 == 2)
+    if (((Object_1404A1460_1*)g_0000000149956C70)[pArg1->dwMode].n00 == 2)
     {
         void* pLocal5 = UNITS_GetUsedSkill((UNIT*)pArg1);
         if (pLocal5)
@@ -119,7 +118,7 @@ void UnitProcessPlayerModeSimulation(Object_1404A1460_2* pArg1)
             }
         }
     }
-    switch (((Object_1404A1460_1*)g_0000000149956C70)[pArg1->n0C].n04)
+    switch (((Object_1404A1460_1*)g_0000000149956C70)[pArg1->dwMode].n04)
     {
     case 0:
         sub_00000001409F91E0((UNIT*)pArg1, sub_0000000140369130());
@@ -133,8 +132,8 @@ void UnitProcessPlayerModeSimulation(Object_1404A1460_2* pArg1)
     case 2:
         if (sub_00000001409FB4E0((UNIT*)pArg1))
         {
-            pArg1->n5C = pArg1->n64 - 256;
-            pArg1->n68 = 0;
+            pArg1->dwSeqFrame = pArg1->dwSeqFrameCount - 256;
+            pArg1->wAnimSpeed = 0;
         }
         else
         {
@@ -142,10 +141,10 @@ void UnitProcessPlayerModeSimulation(Object_1404A1460_2* pArg1)
         }
         break;
     case 3:
-        pArg1->n5C = 256;
-        pArg1->n68 = 0;
+        pArg1->dwSeqFrame = 256;
+        pArg1->wAnimSpeed = 0;
     }
-    if (g_0000000149947544 && ((Object_1404A1460_1*)g_0000000149956C70)[pArg1->n0C].n00 == 2)
+    if (g_0000000149947544 && ((Object_1404A1460_1*)g_0000000149956C70)[pArg1->dwMode].n00 == 2)
     {
         void* pLocal8 = UNITS_GetUsedSkill((UNIT*)pArg1);
         if (pLocal8)
@@ -157,12 +156,12 @@ void UnitProcessPlayerModeSimulation(Object_1404A1460_2* pArg1)
             }
         }
     }
-    if (pArg1->n0C == 18 && sub_00000001409F54E0(pArg1))
+    if (pArg1->dwMode == 18 && sub_00000001409F54E0(pArg1))
     {
         sub_000000014053CA60(pArg1, 0);
     }
     int nLocal10 = 0;
-    switch (((Object_1404A1460_1*)g_0000000149956C70)[pArg1->n0C].n08)
+    switch (((Object_1404A1460_1*)g_0000000149956C70)[pArg1->dwMode].n08)
     {
     case 1:
     {

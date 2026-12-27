@@ -6,8 +6,8 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_1409D5FC0;
-struct Object_1409D5FC0
+struct D2SkillsTxt;
+struct D2SkillsTxt
 {
     char _unk0x00[0x1B8];
     int a1B8[1];
@@ -24,7 +24,7 @@ int sub_00000001409D5FC0(void* pArg1, int nArg2)
     {
         return 0;
     }
-    Object_1409D5FC0* pLocal1 = (Object_1409D5FC0*)SKILLS_GetSkillsTxtRecordFromSkill(pArg1);
+    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(pArg1);
     if (!pLocal1)
     {
         return 0;

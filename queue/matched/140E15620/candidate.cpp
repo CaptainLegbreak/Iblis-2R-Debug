@@ -4,12 +4,12 @@ struct D2GameStrc;
 struct Object_140C9ED20;
 struct Object_140D81190;
 struct Object_140E15620;
-struct Object_140E15620_1;
+struct D2QuestDataStrc;
 struct UNIT;
-struct Object_140E15620_1
+struct D2QuestDataStrc
 {
     char _unk0x00[0x8];
-    Object_140C9ED20* p08;                  // 0x08
+    Object_140C9ED20* pGame;            // 0x08
 };
 struct Object_140E15620
 {
@@ -33,12 +33,13 @@ struct Object_140E15620
 };
 
 void UNITS_ChangeAnimMode(UNIT*, int);   // 0x00000001409F82D0
+// iblis: differs the types here are placeholders, and the code is the same
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 void sub_0000000140D81190(Object_140D81190*, unsigned short, unsigned short, unsigned char);   // 0x0000000140D81190
 bool sub_0000000140E153E0(D2GameStrc*, unsigned int);   // 0x0000000140E153E0
 
 // 0x0000000140E15620
-void sub_0000000140E15620(D2GameStrc* pArg1, Object_140E15620_1* pArg2, Object_140E15620* pArg3)
+void sub_0000000140E15620(D2GameStrc* pArg1, D2QuestDataStrc* pArg2, Object_140E15620* pArg3)
 {
     int nLocal1 = 0;
     for (; nLocal1 < 3; ++nLocal1)
@@ -60,7 +61,7 @@ void sub_0000000140E15620(D2GameStrc* pArg1, Object_140E15620_1* pArg2, Object_1
     for (; nLocal1 < 3; ++nLocal1)
     {
         pArg3->an3C[nLocal1] = 0;
-        UNIT* pLocal2 = (UNIT*)SUNIT_GetServerUnit(pArg2->p08, 2, pArg3->an14[nLocal1]);
+        UNIT* pLocal2 = (UNIT*)SUNIT_GetServerUnit(pArg2->pGame, 2, pArg3->an14[nLocal1]);
         if (pLocal2)
             UNITS_ChangeAnimMode(pLocal2, 0);
         pArg3->an30[nLocal1] = 0;

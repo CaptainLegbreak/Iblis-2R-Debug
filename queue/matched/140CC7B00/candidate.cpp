@@ -10,13 +10,12 @@ struct D2ClientStrc;
 struct D2HoverTextStrc;
 struct Game;
 struct Object_1409F3B40;
-struct Object_140B193E0;
 struct UNIT;
 struct Unit;
 struct Object_140CC7B00;
 struct Object_140CC7B00_1;
 struct Object_140CC7B00_2;
-struct Object_140CC7B00_3;
+struct D2GameStrc;
 struct Object_140CC7B00_1
 {
     unsigned char n00;                  // 0x00
@@ -39,10 +38,10 @@ struct Object_140CC7B00_2
 {
     long long _unk0x00[2];
 };
-struct Object_140CC7B00_3
+struct D2GameStrc
 {
     char _unk0x00[0x170];
-    int n170;                           // 0x170
+    int nFrame;                         // 0x170
 };
 
 int sub_0000000140367BA0(void*, void*, ...);   // 0x0000000140367BA0
@@ -52,14 +51,15 @@ int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void sub_00000001409F48D0(void*, int);   // 0x00000001409F48D0
 void* sub_0000000140B19280(void*, int);   // 0x0000000140B19280
 void sub_0000000140B19370(void*);   // 0x0000000140B19370
-int sub_0000000140B193E0(Object_140B193E0*);   // 0x0000000140B193E0
+int sub_0000000140B193E0(D2HoverTextStrc*);   // 0x0000000140B193E0
+// iblis: differs the types here are placeholders, and the code is the same
 void D2GAME_PACKETS_SendPacket0x27(void*, void*);   // 0x0000000140C787E0
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x0000000140CC7B00
-void sub_0000000140CC7B00(Object_140CC7B00_3* pArg1, void* pArg2, void* pArg3, unsigned short nArg4, int nArg5)
+void sub_0000000140CC7B00(D2GameStrc* pArg1, void* pArg2, void* pArg3, unsigned short nArg4, int nArg5)
 {
     if (nArg4 <= 0 || nArg4 > 0xFFFF)
     {
@@ -88,11 +88,11 @@ void sub_0000000140CC7B00(Object_140CC7B00_3* pArg1, void* pArg2, void* pArg3, u
     {
         sub_0000000140B19370(pLocal4);
     }
-    pLocal4 = sub_0000000140B19280(&tLocal3, pArg1->n170);
+    pLocal4 = sub_0000000140B19280(&tLocal3, pArg1->nFrame);
     if (pLocal4)
     {
         sub_00000001409F3B40((Object_1409F3B40*)pArg2, pLocal4);
         sub_00000001409F48D0(pArg2, 1);
-        EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 6, sub_0000000140B193E0((Object_140B193E0*)pLocal4), 0, 0, 0);
+        EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 6, sub_0000000140B193E0((D2HoverTextStrc*)pLocal4), 0, 0, 0);
     }
 }

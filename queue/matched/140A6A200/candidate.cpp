@@ -1,7 +1,7 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_140A6A200;
-struct Object_140A6A200
+struct D2ItemSpotStrc;
+struct D2ItemSpotStrc
 {
     int n00;                                // 0x00
     int n04;                                // 0x04
@@ -11,7 +11,7 @@ struct Object_140A6A200
 };
 
 // 0x0000000140A6A200
-bool sub_0000000140A6A200(Object_140A6A200* pArg1)
+bool sub_0000000140A6A200(D2ItemSpotStrc* pArg1)
 {
     if (pArg1->n00 == 4)
         return pArg1->n04 == 255 && pArg1->n0C == 0 && !pArg1->n0A && !pArg1->n08;

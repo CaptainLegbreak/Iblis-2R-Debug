@@ -1,6 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_140C328E0;
+struct D2GameStrc;
 struct Object_140C328E0_1;
 struct UNIT;
 struct Object_140C328E0_1
@@ -26,31 +26,33 @@ struct Object_140C328E0_1
     int n128;                               // 0x128
     int n12C;                               // 0x12C
 };
-struct Object_140C328E0
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_0000000140ADBBB0(void*);   // 0x0000000140ADBBB0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140ADBC60(UNIT*);   // 0x0000000140ADBC60
 bool sub_0000000140AF3C80(unsigned char, int);   // 0x0000000140AF3C80
-int sub_0000000140C31E50(void*, int, int, int);   // 0x0000000140C31E50
+int MISSMODE_RollDamageValue(void*, int, int, int);   // 0x0000000140C31E50
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140C328E0
-int sub_0000000140C328E0(Object_140C328E0* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140C328E0_1* pArg4)
+int sub_0000000140C328E0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140C328E0_1* pArg4)
 {
     if (!pArg2)
         return 0;
     int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 682);
-    unsigned char nLocal2 = pArg1->n106;
+    unsigned char nLocal2 = pArg1->gameVersion;
     int nLocal3;
     switch (sub_0000000140AF3C80(nLocal2, nLocal1))
     {
     case 0:
-        pArg4->n18 = sub_0000000140C31E50(pArg2, 21, 22, -1);
+        pArg4->n18 = MISSMODE_RollDamageValue(pArg2, 21, 22, -1);
         if (pArg3)
         {
             int nLocal4 = StatsGetCurrentStat(pArg2, 25, 0);
@@ -68,20 +70,20 @@ int sub_0000000140C328E0(Object_140C328E0* pArg1, UNIT* pArg2, UNIT* pArg3, Obje
         }
         return pArg4->n18;
     case 1:
-        pArg4->n20 = sub_0000000140C31E50(pArg2, 48, 49, 329);
+        pArg4->n20 = MISSMODE_RollDamageValue(pArg2, 48, 49, 329);
         return pArg4->n20;
     case 2:
-        pArg4->n2C = sub_0000000140C31E50(pArg2, 50, 51, 330);
+        pArg4->n2C = MISSMODE_RollDamageValue(pArg2, 50, 51, 330);
         return pArg4->n2C;
     case 3:
-        pArg4->n30 = sub_0000000140C31E50(pArg2, 52, 53, 357);
+        pArg4->n30 = MISSMODE_RollDamageValue(pArg2, 52, 53, 357);
         return pArg4->n30;
     case 4:
-        pArg4->n34 = sub_0000000140C31E50(pArg2, 54, 55, 331);
+        pArg4->n34 = MISSMODE_RollDamageValue(pArg2, 54, 55, 331);
         pArg4->n118 = StatsGetCurrentStat(pArg2, 56, 0);
         return pArg4->n34;
     case 5:
-        pArg4->n38 = sub_0000000140C31E50(pArg2, 57, 58, 332);
+        pArg4->n38 = MISSMODE_RollDamageValue(pArg2, 57, 58, 332);
         pArg4->n3C = StatsGetCurrentStat(pArg2, 59, 0);
         nLocal3 = StatsGetCurrentStat(pArg2, 326, 0);
         if (nLocal3 > 1)
@@ -100,11 +102,11 @@ int sub_0000000140C328E0(Object_140C328E0* pArg1, UNIT* pArg2, UNIT* pArg3, Obje
         pArg4->n12C = StatsGetCurrentStat(pArg2, 66, 0);
         return 0;
     case 11:
-        pArg4->n24 = sub_0000000140C31E50(pArg2, 316, 317, 329);
+        pArg4->n24 = MISSMODE_RollDamageValue(pArg2, 316, 317, 329);
         pArg4->n28 = StatsGetCurrentStat(pArg2, 315, 0);
         return pArg4->n24 * 25;
     case 12:
-        pArg4->n34 = sub_0000000140C31E50(pArg2, 54, 55, 331);
+        pArg4->n34 = MISSMODE_RollDamageValue(pArg2, 54, 55, 331);
         pArg4->n11C = StatsGetCurrentStat(pArg2, 56, 0);
         return pArg4->n34;
     }

@@ -8,7 +8,7 @@
 
 struct Object_140385240;
 struct Object_140E9BE00;
-struct Object_140E9D8C0;
+struct UNIT;
 struct Object_140E9DA30;
 struct Object_140E9DA30_1;
 struct Object_140E9DA30_2;
@@ -39,13 +39,14 @@ void* sub_0000000140E9BC00(void*, void*);   // 0x0000000140E9BC00
 void* sub_0000000140E9BD00(void*);   // 0x0000000140E9BD00
 void* sub_0000000140E9BE00(Object_140E9BE00*, void*);   // 0x0000000140E9BE00
 void sub_0000000140E9BE70(void*, unsigned char);   // 0x0000000140E9BE70
-void* sub_0000000140E9D8C0(Object_140385240*, void*, Object_140E9D8C0*);   // 0x0000000140E9D8C0
+void* sub_0000000140E9D8C0(Object_140385240*, void*, UNIT*);   // 0x0000000140E9D8C0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E9DA30
 void* GAME_ProcessColossalAI(void* pArg1, Object_140E9DA30_2* pArg2, void* pArg3)
 {
     Object_140E9DA30 tLocal1;
-    sub_0000000140E9D8C0((Object_140385240*)(&tLocal1), pArg2, (Object_140E9D8C0*)pArg3);
+    sub_0000000140E9D8C0((Object_140385240*)(&tLocal1), pArg2, (UNIT*)pArg3);
 #line 319 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
     D2_ASSERT_TEXT(sub_00000001406A37A0(&tLocal1), "candidateIndexOpt");
     if (sub_00000001406A37A0(&tLocal1))

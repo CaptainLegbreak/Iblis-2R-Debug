@@ -8,22 +8,13 @@
 
 struct Buffer;
 struct Object_140384160;
-struct Object_14084D7D0;
-struct Object_1408501D0;
-struct Object_1408503A0;
-struct Object_140858070;
-struct Object_140858680;
-struct Object_140858760;
-struct Object_140858850;
+struct D2SkillsTxt;
 struct Object_1408594D0;
-struct Object_1408597A0_1;
 struct Object_140859B80;
-struct Object_14085A630;
 struct Record_1400C5F30;
 struct UNIT;
 struct Object_14084A5E0;
 struct Object_14084A5E0_1;
-struct Object_14084A5E0_2;
 struct Object_14084A5E0_3;
 struct Object_14084A5E0_4;
 struct Object_14084A5E0_5;
@@ -62,7 +53,7 @@ struct Object_14084A5E0_1
     // iblis: differs a destructor
     long long _unk0x00[5];
 };
-struct Object_14084A5E0_2
+struct D2SkillsTxt
 {
     char _unk0x00[0x110];
     short n110;                         // 0x110
@@ -173,18 +164,25 @@ void sub_000000014084F9E0(void*, unsigned short, int, int, unsigned char, unsign
 void sub_000000014084FB30(void*, unsigned short, unsigned short, unsigned short, int, unsigned char);   // 0x000000014084FB30
 void sub_000000014084FC30(void*, unsigned short, int);   // 0x000000014084FC30
 void sub_000000014084FF70(void*, unsigned short, int);   // 0x000000014084FF70
-void SKILLDESC_AppendManaCost(void*, unsigned short, Object_1408501D0*, int, int, int);   // 0x00000001408501D0
-void sub_00000001408503A0(unsigned char, void*, void*, int, Object_1408503A0*, int);   // 0x00000001408503A0
+void SKILLDESC_AppendManaCost(void*, unsigned short, D2SkillsTxt*, int, int, int);   // 0x00000001408501D0
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_00000001408503A0(unsigned char, void*, void*, int, D2SkillsTxt*, int);   // 0x00000001408503A0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140857D80(unsigned char, void*, unsigned short, int, int, int);   // 0x0000000140857D80
 void sub_0000000140857F40(void*, int, int, int, unsigned short);   // 0x0000000140857F40
-void sub_0000000140858070(unsigned char, void*, void*, int, Object_140858070*, int, unsigned short);   // 0x0000000140858070
+void sub_0000000140858070(unsigned char, void*, void*, int, D2SkillsTxt*, int, unsigned short);   // 0x0000000140858070
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140858130(unsigned char, UNIT*, void*, int, void*, int, int, unsigned short);   // 0x0000000140858130
 void sub_00000001408581F0(unsigned char, void*, void*, int, void*, int, int, int);   // 0x00000001408581F0
 void SKILLDESC_AddToHit(UNIT*, void*, int, void*, int);   // 0x00000001408583C0
-void sub_0000000140858560(unsigned char, UNIT*, void*, int, Object_14084D7D0*, int, int);   // 0x0000000140858560
-void sub_0000000140858680(unsigned char, void*, void*, int, Object_140858680*, int);   // 0x0000000140858680
-void sub_0000000140858760(unsigned char, void*, void*, int, Object_140858760*, int);   // 0x0000000140858760
-void sub_0000000140858850(unsigned char, void*, void*, int, Object_140858850*, int);   // 0x0000000140858850
+void sub_0000000140858560(unsigned char, UNIT*, void*, int, D2SkillsTxt*, int, int);   // 0x0000000140858560
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140858680(unsigned char, void*, void*, int, D2SkillsTxt*, int);   // 0x0000000140858680
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140858760(unsigned char, void*, void*, int, D2SkillsTxt*, int);   // 0x0000000140858760
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140858850(unsigned char, void*, void*, int, D2SkillsTxt*, int);   // 0x0000000140858850
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140858920(void*, unsigned short, unsigned short, int, unsigned char, unsigned char);   // 0x0000000140858920
 void sub_0000000140858B10(void*, unsigned short, unsigned short, int, int, unsigned char, unsigned char);   // 0x0000000140858B10
 void sub_0000000140858D10(void*, unsigned short, unsigned short, int, int, unsigned char);   // 0x0000000140858D10
@@ -194,12 +192,15 @@ void sub_0000000140859220(void*, unsigned short, unsigned short, int, int);   //
 void sub_0000000140859410(void*, unsigned short, int);   // 0x0000000140859410
 void SKILLDESC_AddSummonDamage(void*, void*, int, Object_1408594D0*, int, int);   // 0x00000001408594D0
 // iblis: differs the caller passes 6 arguments
-void sub_00000001408597A0(UNIT*, void*, int, Object_1408597A0_1*, unsigned short, int, int, int);   // 0x00000001408597A0
+void sub_00000001408597A0(UNIT*, void*, int, D2SkillsTxt*, unsigned short, int, int, int);   // 0x00000001408597A0
+// iblis: differs the types here are placeholders, and the code is the same
 void* SKILLDESC_AddNextLevelParam(unsigned char, void*, int, int);   // 0x0000000140859960
-void sub_0000000140859A00(unsigned char, void*, void*, int, Object_140858070*, int);   // 0x0000000140859A00
+void sub_0000000140859A00(unsigned char, void*, void*, int, D2SkillsTxt*, int);   // 0x0000000140859A00
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140859B80(void*, void*, int, Object_140859B80*, unsigned short, int);   // 0x0000000140859B80
 void* sub_0000000140859FB0(void*, void*, int, unsigned short);   // 0x0000000140859FB0
-void sub_000000014085A630(void*, void*, Object_14085A630*, unsigned short, unsigned short, unsigned char);   // 0x000000014085A630
+void sub_000000014085A630(void*, void*, D2SkillsTxt*, unsigned short, unsigned short, unsigned char);   // 0x000000014085A630
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014085F430(void*, void*, void*, int);   // 0x000000014085F430
 void sub_000000014085F480(void*, void*, void*, int, int);   // 0x000000014085F480
 void sub_000000014085F4E0(void*, void*, int, int);   // 0x000000014085F4E0
@@ -213,7 +214,7 @@ void* StrGetStringByKey(Object_140384160);   // 0x0000000140F44630
 // iblis: differs an object is passed by value
 
 // 0x000000014084A5E0
-bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, Object_14084A5E0_2* pArg4, int nArg5, int nArg6, int nArg7, int nArg8, int nArg9, unsigned char nArg10)
+bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2SkillsTxt* pArg4, int nArg5, int nArg6, int nArg7, int nArg8, int nArg9, unsigned char nArg10)
 {
     if (!pArg4)
     {
@@ -234,7 +235,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, Object_
     switch ((int)pLocal1->a3E[nArg8])
     {
     case 1:
-        SKILLDESC_AppendManaCost(pArg3, nLocal4, (Object_1408501D0*)pArg4, nArg6, nLocal2, nArg7);
+        SKILLDESC_AppendManaCost(pArg3, nLocal4, (D2SkillsTxt*)pArg4, nArg6, nLocal2, nArg7);
         break;
     case 2:
 #line 3580 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
@@ -297,7 +298,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, Object_
         {
             sub_000000014040D240(pArg3, sub_0000000140F44550(nLocal5));
         }
-        sub_0000000140858070(nArg1, pArg2, pArg3, nArg5, (Object_140858070*)pArg4, nArg6, 0);
+        sub_0000000140858070(nArg1, pArg2, pArg3, nArg5, (D2SkillsTxt*)pArg4, nArg6, 0);
         break;
     case 11:
         if (nLocal4 != 0x1506)
@@ -308,7 +309,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, Object_
         {
             sub_000000014040D240(pArg3, sub_0000000140F44550(nLocal5));
         }
-        sub_00000001408503A0(nArg1, pArg2, pArg3, nArg5, (Object_1408503A0*)pArg4, nArg6);
+        sub_00000001408503A0(nArg1, pArg2, pArg3, nArg5, (D2SkillsTxt*)pArg4, nArg6);
         break;
     case 12:
         if (nLocal5 != 0x1506)
@@ -341,7 +342,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, Object_
         {
             sub_000000014040D240(pArg3, sub_0000000140F44550(nLocal5));
         }
-        sub_0000000140858760(nArg1, pArg2, pArg3, nArg5, (Object_140858760*)pArg4, nArg6);
+        sub_0000000140858760(nArg1, pArg2, pArg3, nArg5, (D2SkillsTxt*)pArg4, nArg6);
         break;
     case 15:
 #line 3676 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
@@ -400,7 +401,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, Object_
     case 22:
 #line 3726 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
         D2_ASSERT_TEXT((short)pLocal1->a38[0] >= 0, "skillDesc->wDescMissile[0] >= 0");
-        sub_0000000140858560(nArg1, (UNIT*)pArg2, pArg3, nArg5, (Object_14084D7D0*)pArg4, (short)pLocal1->a38[0], nArg6);
+        sub_0000000140858560(nArg1, (UNIT*)pArg2, pArg3, nArg5, (D2SkillsTxt*)pArg4, (short)pLocal1->a38[0], nArg6);
         break;
     case 23:
     {
@@ -425,7 +426,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, Object_
         }
 #line 3748 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
         D2_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        sub_0000000140858070(nArg1, pArg2, pArg3, nArg5, (Object_140858070*)pArg4, nArg6, nLocal4);
+        sub_0000000140858070(nArg1, pArg2, pArg3, nArg5, (D2SkillsTxt*)pArg4, nArg6, nLocal4);
         break;
     case 25:
 #line 3752 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
@@ -454,7 +455,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, Object_
         {
             sub_000000014040D240(pArg3, sub_0000000140F44550(nLocal5));
         }
-        sub_0000000140858850(nArg1, pArg2, pArg3, nArg5, (Object_140858850*)pArg4, nArg6);
+        sub_0000000140858850(nArg1, pArg2, pArg3, nArg5, (D2SkillsTxt*)pArg4, nArg6);
         break;
     case 27:
         if (nLocal4 != 0x1506)
@@ -465,7 +466,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, Object_
         {
             sub_000000014040D240(pArg3, sub_0000000140F44550(nLocal5));
         }
-        sub_0000000140858680(nArg1, pArg2, pArg3, nArg5, (Object_140858680*)pArg4, nArg6);
+        sub_0000000140858680(nArg1, pArg2, pArg3, nArg5, (D2SkillsTxt*)pArg4, nArg6);
         break;
     case 28:
     {
@@ -625,7 +626,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, Object_
         {
             return false;
         }
-        sub_00000001408597A0((UNIT*)pArg2, pArg3, nArg5, (Object_1408597A0_1*)pArg4, nLocal4, pArg4->n110, nLocal2, nLocal3);
+        sub_00000001408597A0((UNIT*)pArg2, pArg3, nArg5, (D2SkillsTxt*)pArg4, nLocal4, pArg4->n110, nLocal2, nLocal3);
         break;
     }
     case 42:
@@ -674,7 +675,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, Object_
         sub_000000014084F9E0(pArg3, nLocal4, nLocal2, nLocal3, 0, 0);
         break;
     case 48:
-        sub_0000000140859A00(nArg1, pArg2, pArg3, nArg5, (Object_140858070*)pArg4, nArg6);
+        sub_0000000140859A00(nArg1, pArg2, pArg3, nArg5, (D2SkillsTxt*)pArg4, nArg6);
         break;
     case 49:
     {
@@ -905,7 +906,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, Object_
     case 78:
 #line 4193 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
         D2_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        sub_000000014085A630(pArg3, pArg2, (Object_14085A630*)pArg4, nLocal4, nLocal5, nArg10);
+        sub_000000014085A630(pArg3, pArg2, (D2SkillsTxt*)pArg4, nLocal4, nLocal5, nArg10);
         break;
     case 79:
     {

@@ -10,14 +10,11 @@
 struct D2DamageStrc;
 struct D2GameStrc;
 struct D2SeedStrc;
-struct Object_1409F65C0;
-struct Object_140B99640;
+struct UNIT;
 struct Object_140BC19B0;
 struct Object_140C1F9A0;
-struct Object_140C1F9A0_1;
 struct ROOM;
 struct Room;
-struct UNIT;
 struct Object_140F43D80;
 struct Object_140F43D80_1;
 struct Object_140F43D80_2;
@@ -81,16 +78,19 @@ int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int StatsGetState_1409D1C80(void*, int);   // 0x00000001409D1C80
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
-void sub_00000001409F65C0(Object_1409F65C0*, int);   // 0x00000001409F65C0
+void sub_00000001409F65C0(UNIT*, int);   // 0x00000001409F65C0
+// iblis: differs the types here are placeholders, and the code is the same
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_00000001409FE3D0(UNIT*, UNIT*, int);   // 0x00000001409FE3D0
-int GameGetNextCastId(Object_140B99640*);   // 0x0000000140B99640
+int GameGetNextCastId(D2GameStrc*);   // 0x0000000140B99640
+// iblis: differs the types here are placeholders, and the code is the same
 void* DamageStats(void*);   // 0x0000000140BC1330
 void* DamageList(void*);   // 0x0000000140BC1400
 void sub_0000000140BC19B0(Object_140BC19B0*);   // 0x0000000140BC19B0
 void SUNITDMG_ExecuteEvents(D2GameStrc*, UNIT*, UNIT*, int, D2DamageStrc*);   // 0x0000000140C1EED0
-void SUNITDMG_ExecuteMissileDamage(Object_140C1F9A0_1*, void*, void*, Object_140C1F9A0*);   // 0x0000000140C1F9A0
+void SUNITDMG_ExecuteMissileDamage(D2GameStrc*, void*, void*, Object_140C1F9A0*);   // 0x0000000140C1F9A0
+// iblis: differs the types here are placeholders, and the code is the same
 void SUNITDMG_CalculateTotalDamage(D2GameStrc*, UNIT*, UNIT*, D2DamageStrc*);   // 0x0000000140C20A30
 int sub_0000000140F44190(UNIT*, unsigned int, int);   // 0x0000000140F44190
 
@@ -165,11 +165,11 @@ void OBJEVAL_ApplyTrapObjectDamage(void* pArg1, void* pArg2, void* hEnemy, int n
             tLocal1.n3C = (unsigned short)(tLocal1.n3C | 4);
         }
         tLocal1.n1C = GetUnitCastId((UNIT*)pArg2);
-        sub_00000001409F65C0((Object_1409F65C0*)pArg2, GameGetNextCastId((Object_140B99640*)pArg1));
+        sub_00000001409F65C0((UNIT*)pArg2, GameGetNextCastId((D2GameStrc*)pArg1));
         SUNITDMG_CalculateTotalDamage((D2GameStrc*)pArg1, (UNIT*)pArg2, (UNIT*)hEnemy, (D2DamageStrc*)(&tLocal1.n38));
         SUNITDMG_ExecuteEvents((D2GameStrc*)pArg1, (UNIT*)pArg2, (UNIT*)hEnemy, 0, (D2DamageStrc*)(&tLocal1.n38));
-        SUNITDMG_ExecuteMissileDamage((Object_140C1F9A0_1*)pArg1, pArg2, hEnemy, (Object_140C1F9A0*)(&tLocal1.n38));
-        sub_00000001409F65C0((Object_1409F65C0*)pArg2, tLocal1.n1C);
+        SUNITDMG_ExecuteMissileDamage((D2GameStrc*)pArg1, pArg2, hEnemy, (Object_140C1F9A0*)(&tLocal1.n38));
+        sub_00000001409F65C0((UNIT*)pArg2, tLocal1.n1C);
         sub_0000000140BC19B0((Object_140BC19B0*)(&tLocal1.n38));
     }
 }

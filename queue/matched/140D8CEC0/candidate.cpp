@@ -1,6 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_14090DF90;
+struct ROOM;
 struct Object_140D8CB70;
 struct Object_140D8CEC0;
 struct Object_140D8CEC0
@@ -16,14 +16,19 @@ struct Object_140D8CB70
 };
 
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014090D6E0(void*, int, int);   // 0x000000014090D6E0
-void* sub_000000014090DF90(Object_14090DF90*);   // 0x000000014090DF90
+// iblis: differs the types here are placeholders, and the code is the same
+void* sub_000000014090DF90(ROOM*);   // 0x000000014090DF90
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140CA3EF0(void*, void*, int, int, int, int, int, unsigned short);   // 0x0000000140CA3EF0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140CA3F90(void*, void*, void*, int, int, int, int, int, unsigned short);   // 0x0000000140CA3F90
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140D8CB70(void*, Object_140D8CB70*, int*, int*, int*, int*);   // 0x0000000140D8CB70
 
 // 0x0000000140D8CEC0
-int sub_0000000140D8CEC0(void* pArg1, Object_14090DF90* pArg2, Object_140D8CB70* pArg3, int nArg4, Object_140D8CEC0* pArg5, int* pArg6, int* pArg7)
+int sub_0000000140D8CEC0(void* pArg1, ROOM* pArg2, Object_140D8CB70* pArg3, int nArg4, Object_140D8CEC0* pArg5, int* pArg6, int* pArg7)
 {
     int nLocal1;
     int nLocal2;

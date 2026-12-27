@@ -3,8 +3,8 @@
 
 struct Object_140B010C0;
 struct Object_140B010C0_1;
-struct Object_140B010C0_2;
-struct Object_140B010C0_2
+struct D2ItemStrc;
+struct D2ItemStrc
 {
     short n00;                              // 0x00
     char _unk0x02[0x2];
@@ -42,7 +42,7 @@ void sub_0000000140B010C0(Object_140B010C0* pArg1)
     Object_140B010C0_1* pLocal1 = pTextHead->p08;
     void* pLocal2 = sub_0000000141A00380();
     void* pLocal3 = (void*)(unsigned long long)(unsigned int)pTextHead->n00;
-    Object_140B010C0_2* pLocal4 = (Object_140B010C0_2*)sub_0000000140B01B20(pLocal2, pLocal3);
+    D2ItemStrc* pLocal4 = (D2ItemStrc*)sub_0000000140B01B20(pLocal2, pLocal3);
     int nLocal5 = 0;
     while (pLocal1)
     {

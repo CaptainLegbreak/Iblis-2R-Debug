@@ -9,7 +9,6 @@
 struct D2DrlgActStrc;
 struct Object_14090BA80;
 struct Object_14090C990;
-struct Object_14090C990_1;
 struct ROOM;
 struct Room;
 struct UNIT;
@@ -47,7 +46,8 @@ int sub_0000000140367E00();   // 0x0000000140367E00
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 void sub_000000014039E770(void*, int, int, int);   // 0x000000014039E770
 void DUNGEON_GetAdjacentRoomsListFromRoom(Object_14090BA80*, void**, int*);   // 0x000000014090BA80
-void sub_000000014090C990(unsigned char, Object_14090C990*, int, int, int, Object_14090C990_1*);   // 0x000000014090C990
+void sub_000000014090C990(unsigned char, Object_14090C990*, int, int, int, ROOM*);   // 0x000000014090C990
+// iblis: differs the types here are placeholders, and the code is the same
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
@@ -79,7 +79,7 @@ void sub_000000014036A370()
             int nLocal13 = sub_0000000140A2A010(pLocal10->p18);
             void* pLocal14 = gpGlobal_007A0634;
             unsigned char nLocal15 = UnitGetGameVersion((UNIT const*)pLocal1);
-            sub_000000014090C990(nLocal15, (Object_14090C990*)pLocal14, nLocal13, nLocal11, nLocal12, (Object_14090C990_1*)pLocal10);
+            sub_000000014090C990(nLocal15, (Object_14090C990*)pLocal14, nLocal13, nLocal11, nLocal12, (ROOM*)pLocal10);
         }
     }
 }

@@ -4,40 +4,36 @@
 typedef bool (*Fn_140E11700)(void*);
 struct D2GameStrc;
 struct D2QuestDataStrc;
-struct Object_140E11700;
-struct Object_140E11700
-{
-    char _unk0x00[0x8];
-    D2GameStrc* p08;                        // 0x08
-    char _unk0x10[0x1];
-    unsigned char n11;                      // 0x11
-    char _unk0x12[0x2];
-    unsigned char n14;                      // 0x14
-    char _unk0x15[0x3];
-    int n18;                                // 0x18
-};
 struct D2QuestDataStrc
 {
-    char _unk0x00[0x308];
-    Fn_140E11700 p308;                      // 0x308
+    char _unk0x00[0x8];
+    D2GameStrc* pGame;                  // 0x08
+    char _unk0x10[0x1];
+    unsigned char bNotIntro;            // 0x11
+    char _unk0x12[0x2];
+    unsigned char fState;               // 0x14
+    char _unk0x15[0x3];
+    int n18;                            // 0x18
+    char _unk0x1C[0x2EC];
+    Fn_140E11700 p308;                  // 0x308
 };
 
 D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc*, int);   // 0x0000000140D9F660
 
 // 0x0000000140E11700
-unsigned char sub_0000000140E11700(Object_140E11700* pArg1)
+unsigned char sub_0000000140E11700(D2QuestDataStrc* pArg1)
 {
-    if (pArg1->n14 >= 5 || !pArg1->n11)
+    if (pArg1->fState >= 5 || !pArg1->bNotIntro)
     {
-        D2QuestDataStrc* pLocal1 = QUESTS_GetQuestData(pArg1->p08, pArg1->n18);
+        D2QuestDataStrc* pLocal1 = QUESTS_GetQuestData(pArg1->pGame, pArg1->n18);
         if (pLocal1)
             return pLocal1->p308(pLocal1);
         return 0;
     }
     else
     {
-        if (!pArg1->n14)
-            pArg1->n14 = 1;
+        if (!pArg1->fState)
+            pArg1->fState = 1;
         return 1;
     }
 }

@@ -9,9 +9,9 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2SeedStrc;
-struct Object_1409A66D0;
+struct D2DrlgStrc;
 struct Object_140B59F90;
-struct Object_1409A66D0
+struct D2DrlgStrc
 {
     char _unk0x00[0x880];
     int n880;                               // 0x880
@@ -25,7 +25,7 @@ struct Object_140B59F90
     char _unk0x08[0x1B0];
     Object_140B59F90* p1B8;                 // 0x1B8
     char _unk0x1C0[0x8];
-    Object_1409A66D0* p1C8;                 // 0x1C8
+    D2DrlgStrc* p1C8;                   // 0x1C8
     char _unk0x1D0[0x10];
     int n1E0;                               // 0x1E0
     unsigned char n1E4;                     // 0x1E4
@@ -39,15 +39,18 @@ int sub_00000001409A5BA0(unsigned char, int);   // 0x00000001409A5BA0
 int sub_00000001409A7380(unsigned char, int);   // 0x00000001409A7380
 void sub_00000001409A7A00();   // 0x00000001409A7A00
 int sub_00000001409A7A30(void*);   // 0x00000001409A7A30
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409A9C20(void*);   // 0x00000001409A9C20
 void sub_00000001409AC000();   // 0x00000001409AC000
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
 void sub_0000000140B3E890(unsigned char, void*);   // 0x0000000140B3E890
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140B59F90(unsigned char, Object_140B59F90*);   // 0x0000000140B59F90
 void sub_0000000140B61C40(void*);   // 0x0000000140B61C40
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001409A66D0
-void* sub_00000001409A66D0(unsigned char nArg1, Object_1409A66D0* pArg2, int nArg3)
+void* sub_00000001409A66D0(unsigned char nArg1, D2DrlgStrc* pArg2, int nArg3)
 {
     if (!pArg2)
     {

@@ -2,9 +2,8 @@
 #include "D2Assert.h"
 #include <cstring>
 
-struct Object_1401B5340;
-struct Object_140E7F4E0;
 struct UNIT;
+struct Object_140E7F4E0;
 struct D2GameStrc
 {
     char _unk0x000[0x106];
@@ -17,8 +16,8 @@ struct D2SummonStrc
     int nFlags;                             // 0x00
     UNIT* hOwner;                           // 0x08
     unsigned short wMonster;                // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
+    int nMonAI;                         // 0x14
+    int nMonMode;                       // 0x18
     int nX;                                 // 0x1C
     int nY;                                 // 0x20
     int nPetType;                           // 0x24
@@ -38,7 +37,8 @@ D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x0000000
 int sub_0000000140BF38C0(UNIT*, int, int, int, void*, void*, void*);   // 0x0000000140BF38C0
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* sub_0000000140BF2F90(D2GameStrc*, D2SummonStrc*);   // 0x0000000140BF2F90
 void sub_0000000140E7F4E0(Object_140E7F4E0*, UNIT*, int, int);   // 0x0000000140E7F4E0
 int UnitGetTargetListNo(UNIT*);   // 0x00000001409F5FB0
@@ -72,15 +72,15 @@ int sub_0000000140E59A80(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tSummon.nFlags = 0;
     tSummon.hOwner = hUnit;
     tSummon.wMonster = nMonster;
-    tSummon.n14 = 0;
-    tSummon.n18 = nMode;
+    tSummon.nMonAI = 0;
+    tSummon.nMonMode = nMode;
     tSummon.nPetType = nPetType;
-    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwPetMax, nSkillId, nSkillLevel);
+    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwPetMax, nSkillId, nSkillLevel);
     UNIT* hPet = (UNIT*)sub_0000000140BF2F90(ptGame, &tSummon);
     if (!hPet)
         return 0;
     sub_0000000140E7F4E0((Object_140E7F4E0*)ptGame, hPet, 0, UnitGetTargetListNo(hUnit));
-    int nLevel = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwCalc[1], nSkillId, nSkillLevel);
+    int nLevel = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[1], nSkillId, nSkillLevel);
     nLevel = nLevel < 1 ? 1 : nLevel;
     sub_0000000140E2B150(ptGame, hUnit, hPet, nLevel, nSkillLevel);
     sub_0000000140E2A610(ptGame, hUnit, hPet, nSkillId, nSkillLevel, GetUnitCastId(hUnit), 0);

@@ -12,12 +12,10 @@ struct Buffer;
 struct D2ClientGlobalsStrc;
 struct D2PlayerDataStrc;
 struct Object_140384160;
-struct Object_140C83260;
-struct Object_140C83290;
+struct D2ClientStrc;
 struct Object_140C837A0;
 struct Object_140C83A00;
-struct Object_140C992A0_2;
-struct Object_140DCBA30;
+struct D2GameStrc;
 struct Object_140DCBCC0;
 struct Object_1437AA940;
 struct UNIT;
@@ -28,14 +26,12 @@ struct Object_140DCD920_3;
 struct Object_140DCD920_4;
 struct Object_140DCD920_5;
 struct Object_140DCD920_6;
-struct Object_140DCD920_7;
 struct Object_140DCD920_8;
 struct Object_140DCD920_9;
 struct Object_140DCD920_10;
 struct Object_140DCD920_11;
 struct Object_140DCD920_11;
 struct Object_140DCD920_13;
-struct Object_140DCD920_14;
 struct Object_140DCD920_15;
 struct Object_140DCD920_16;
 struct Object_140DCD920_17;
@@ -117,21 +113,21 @@ struct Object_140DCD920_6
 {
     void* _unk0x00[2];
 };
-struct Object_140DCD920_7
+struct D2GameStrc
 {
     char _unk0x00[0x101];
-    E8 n101;                            // 0x101
-    unsigned char n102;                 // 0x102
-    unsigned char n103;                 // 0x103
-    unsigned char n104;                 // 0x104
+    E8 nGameType;                       // 0x101
+    unsigned char nCreatorLevel;        // 0x102
+    unsigned char nLvlDiff;             // 0x103
+    unsigned char bDifficultyLevel;     // 0x104
     char _unk0x105[0x1];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
     char _unk0x107[0x25];
-    int n12C;                           // 0x12C
+    int dwSeed;                         // 0x12C
     char _unk0x130[0x4];
-    int n134;                           // 0x134
+    int dwSeedForced;                   // 0x134
     char _unk0x138[0x5530];
-    int n5668;                          // 0x5668
+    int dwGameFlags;                    // 0x5668
 };
 struct Object_140DCD920_8
 {
@@ -158,17 +154,17 @@ struct Object_140DCD920_13
     char _unk0x00[0xB24];
     unsigned char nB24;                 // 0xB24
 };
-struct Object_140DCD920_14
+struct D2PlayerDataStrc
 {
     char _unk0x00[0xC4];
-    int nC4;                            // 0xC4
-    int nC8;                            // 0xC8
-    int nCC;                            // 0xCC
-    int nD0;                            // 0xD0
-    int nD4;                            // 0xD4
-    int nD8;                            // 0xD8
-    int nDC;                            // 0xDC
-    int nE0;                            // 0xE0
+    int nRightSkillId;                  // 0xC4
+    int nLeftSkillId;                   // 0xC8
+    int nRightSkillItemId;              // 0xCC
+    int nLeftSkillItemId;               // 0xD0
+    int nSwitchRightSkillId;            // 0xD4
+    int nSwitchLeftSkillId;             // 0xD8
+    int nSwitchRightSkillItemId;        // 0xDC
+    int nSwitchLeftSkillItemId;         // 0xE0
 };
 struct Object_140DCD920_15
 {
@@ -201,34 +197,39 @@ void* DataTablesGetNumActs(unsigned char);   // 0x00000001409ABEB0
 D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 bool sub_0000000140C54D30(void*, unsigned char);   // 0x0000000140C54D30
 void* sub_0000000140C82120(void*);   // 0x0000000140C82120
-void sub_0000000140C83260(Object_140C83260*, int);   // 0x0000000140C83260
-void sub_0000000140C83290(Object_140C83290*, unsigned short);   // 0x0000000140C83290
+void sub_0000000140C83260(D2ClientStrc*, int);   // 0x0000000140C83260
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140C83290(D2ClientStrc*, unsigned short);   // 0x0000000140C83290
+// iblis: differs the types here are placeholders, and the code is the same
 void ClientSetGuildColorAndEmblem(void*, unsigned char, unsigned char, unsigned char);   // 0x0000000140C83680
 void sub_0000000140C837A0(Object_140C837A0*, unsigned char);   // 0x0000000140C837A0
 void ClientSetAct(void*, unsigned char);   // 0x0000000140C83830
 void sub_0000000140C83A00(Object_140C83A00*, int, unsigned int, int, int);   // 0x0000000140C83A00
 void ClientSetCharacterCreateTime(void*, void*);   // 0x0000000140C87090
-void* sub_0000000140C98E50(int, int, int, int, Object_140C992A0_2*, void*, unsigned short, int, int, void*);   // 0x0000000140C98E50
-int sub_0000000140DCBA30(Object_140DCBA30*, unsigned short, unsigned char, void*, unsigned char, unsigned char);   // 0x0000000140DCBA30
+void* sub_0000000140C98E50(int, int, int, int, D2GameStrc*, void*, unsigned short, int, int, void*);   // 0x0000000140C98E50
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140DCBA30(D2GameStrc*, unsigned short, unsigned char, void*, unsigned char, unsigned char);   // 0x0000000140DCBA30
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140DCBCC0(Object_140DCBCC0*, int*, int*, int*);   // 0x0000000140DCBCC0
 int PLRSAVE2_InitPlayerFromClient(void*, void*, void*);   // 0x0000000140DCBD80
 void SUNITMSG_SendUnitToClient(void*, void*, void*);   // 0x0000000140DED050
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140F54040(void*);   // 0x0000000140F54040
 int ComputeSaveDataHash(void*, int);   // 0x00000001419F4350
 void* sub_00000001437AA940(Object_1437AA940*);   // 0x00000001437AA940
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 extern "C" void* memset(void*, int, unsigned long long);
-int sub_0000000143AAECE0(int);   // 0x0000000143AAECE0
+int abs(int);   // 0x0000000143AAECE0
 void* sub_0000000143AB2EA0(void*, void*);   // 0x0000000143AB2EA0
 extern "C" char* strncpy(char*, const char*, unsigned long long);
 
 // 0x0000000140DCD920
-int sub_0000000140DCD920(Object_140DCD920_7* pArg1, Object_140DCD920_9* pArg2, Object_140DCD920* pArg3, void* pArg4, Object_140DCD920_1* pArg5, Object_140DCD920_8* pArg6, Object_140DCD920_15* pArg7, Object_140DCD920_16* pArg8, void* pArg9)
+int sub_0000000140DCD920(D2GameStrc* pArg1, Object_140DCD920_9* pArg2, Object_140DCD920* pArg3, void* pArg4, Object_140DCD920_1* pArg5, Object_140DCD920_8* pArg6, Object_140DCD920_15* pArg7, Object_140DCD920_16* pArg8, void* pArg9)
 {
     Object_140DCD920_3* pLocal3 = (Object_140DCD920_3*)pArg3->p00;
     void* pLocal4 = sub_0000000140503460(pLocal3, pArg4);
     pArg5->p00 = 0;
-    sub_0000000140C83290((Object_140C83290*)pArg2, 0);
+    sub_0000000140C83290((D2ClientStrc*)pArg2, 0);
     if (pLocal4 < (void*)403)
     {
         return 4;
@@ -252,7 +253,7 @@ int sub_0000000140DCD920(Object_140DCD920_7* pArg1, Object_140DCD920_9* pArg2, O
     {
         return 7;
     }
-    int nLocal1 = sub_0000000140DCBA30((Object_140DCBA30*)pArg1, *(unsigned short*)((char*)&tLocal5 + 20), sub_0000000140506FA0(tLocal5.nF8), pArg2, tLocal5.n18, tLocal5.nF7);
+    int nLocal1 = sub_0000000140DCBA30((D2GameStrc*)pArg1, *(unsigned short*)((char*)&tLocal5 + 20), sub_0000000140506FA0(tLocal5.nF8), pArg2, tLocal5.n18, tLocal5.nF7);
     if (nLocal1)
     {
         return nLocal1;
@@ -283,26 +284,26 @@ int sub_0000000140DCD920(Object_140DCD920_7* pArg1, Object_140DCD920_9* pArg2, O
     }
     unsigned char nLocal12 = (unsigned char)(tLocal5.n14 & 1);
     tLocal5.n14 &= 0xFFFFFFFE;
-    if (tLocal5.n14 & 64 && !(pArg1->n5668 & 0x200000))
+    if (tLocal5.n14 & 64 && !(pArg1->dwGameFlags & 0x200000))
     {
         pArg6->n00 = tLocal5.n14 & 64 ? true : false;
         tLocal5.n14 &= 0xFFFFFFBF;
     }
-    if (nLocal12 && pArg1->n103 != 255 && pArg1->n102 != 255 && sub_0000000143AAECE0(1 - pArg1->n102) > pArg1->n103)
+    if (nLocal12 && pArg1->nLvlDiff != 255 && pArg1->nCreatorLevel != 255 && abs(1 - pArg1->nCreatorLevel) > pArg1->nLvlDiff)
     {
         return 4;
     }
-    if (!nLocal12 && pArg1->n103 != 255 && pArg1->n102 != 255 && sub_0000000143AAECE0(tLocal5.n1B - pArg1->n102) > pArg1->n103)
+    if (!nLocal12 && pArg1->nLvlDiff != 255 && pArg1->nCreatorLevel != 255 && abs(tLocal5.n1B - pArg1->nCreatorLevel) > pArg1->nLvlDiff)
     {
         return 4;
     }
-    sub_0000000140C83260((Object_140C83260*)pArg2, tLocal5.n18);
+    sub_0000000140C83260((D2ClientStrc*)pArg2, tLocal5.n18);
     strncpy((char*)(&pArg2->n2C), (const char*)(&tLocal5.n12B), 61);
-    sub_0000000140C83290((Object_140C83290*)pArg2, *(unsigned short*)((char*)&tLocal5 + 20));
+    sub_0000000140C83290((D2ClientStrc*)pArg2, *(unsigned short*)((char*)&tLocal5 + 20));
     sub_0000000140C837A0((Object_140C837A0*)pArg2, (unsigned char)(tLocal5.n10 & 1));
-    int nLocal13 = tLocal5.a98[(unsigned int)pArg1->n104] & 128;
-    int nLocal14 = tLocal5.a98[(unsigned int)pArg1->n104] & 127;
-    if (nLocal14 >= (int)(long long)DataTablesGetNumActs(pArg1->n106))
+    int nLocal13 = tLocal5.a98[(unsigned int)pArg1->bDifficultyLevel] & 128;
+    int nLocal14 = tLocal5.a98[(unsigned int)pArg1->bDifficultyLevel] & 127;
+    if (nLocal14 >= (int)(long long)DataTablesGetNumActs(pArg1->gameVersion))
     {
         nLocal14 = 0;
     }
@@ -322,11 +323,11 @@ int sub_0000000140DCD920(Object_140DCD920_7* pArg1, Object_140DCD920_9* pArg2, O
         tLocal16 = *(Object_140DCD920_11*)(&tLocal5.p1A0);
         void* pLocal17 = sub_00000001437AA940((Object_1437AA940*)(&tLocal16));
         ClientSetCharacterCreateTime(pArg2, pLocal17);
-        if (pArg1->n101 == (E8)3 && !pArg1->n134 && nLocal13 && !((Object_140DCD920_13*)GetGlobalInitParams())->nB24)
+        if (pArg1->nGameType == (E8)3 && !pArg1->dwSeedForced && nLocal13 && !((Object_140DCD920_13*)GetGlobalInitParams())->nB24)
         {
-            pArg1->n12C = tLocal5.n9B;
+            pArg1->dwSeed = tLocal5.n9B;
         }
-        pArg5->p00 = sub_0000000140C98E50(0, tLocal5.n18, 0, 0, (Object_140C992A0_2*)pArg1, 0, 0, 0, 0, 0);
+        pArg5->p00 = sub_0000000140C98E50(0, tLocal5.n18, 0, 0, (D2GameStrc*)pArg1, 0, 0, 0, 0, 0);
         PLRSAVE2_InitPlayerFromClient(pArg1, pArg5->p00, pArg2);
         void* pLocal18 = pArg5->p00;
         void* pLocal19 = sub_0000000140C82120(pArg2);
@@ -340,21 +341,21 @@ int sub_0000000140DCD920(Object_140DCD920_7* pArg1, Object_140DCD920_9* pArg2, O
             sub_0000000140DCBCC0((Object_140DCBCC0*)(&tLocal5.a28[nLocal20]), &nLocal21, &nLocal22, &nLocal23);
             sub_0000000140C83A00((Object_140C83A00*)pArg2, nLocal20, nLocal21, nLocal22, nLocal23);
         }
-        Object_140DCD920_14* ptInfo = (Object_140DCD920_14*)UnitGetPlayerInfo((UNIT*)pArg5->p00);
+        D2PlayerDataStrc* ptInfo = (D2PlayerDataStrc*)UnitGetPlayerInfo((UNIT*)pArg5->p00);
 #line 3284 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp"
         D2_ASSERT_TEXT(ptInfo, "ptInfo");
         sub_0000000140DCBCC0((Object_140DCBCC0*)(&tLocal5.n68), &nLocal21, &nLocal22, &nLocal23);
-        ptInfo->nC8 = nLocal21;
-        ptInfo->nD0 = nLocal23;
+        ptInfo->nLeftSkillId = nLocal21;
+        ptInfo->nLeftSkillItemId = nLocal23;
         sub_0000000140DCBCC0((Object_140DCBCC0*)(&tLocal5.n6C), &nLocal21, &nLocal22, &nLocal23);
-        ptInfo->nC4 = nLocal21;
-        ptInfo->nCC = nLocal23;
+        ptInfo->nRightSkillId = nLocal21;
+        ptInfo->nRightSkillItemId = nLocal23;
         sub_0000000140DCBCC0((Object_140DCBCC0*)(&tLocal5.n70), &nLocal21, &nLocal22, &nLocal23);
-        ptInfo->nD8 = nLocal21;
-        ptInfo->nE0 = nLocal23;
+        ptInfo->nSwitchLeftSkillId = nLocal21;
+        ptInfo->nSwitchLeftSkillItemId = nLocal23;
         sub_0000000140DCBCC0((Object_140DCBCC0*)(&tLocal5.n74), &nLocal21, &nLocal22, &nLocal23);
-        ptInfo->nD4 = nLocal21;
-        ptInfo->nDC = nLocal23;
+        ptInfo->nSwitchRightSkillId = nLocal21;
+        ptInfo->nSwitchRightSkillItemId = nLocal23;
     }
     pArg7->n00 = tLocal5.n19;
     pArg8->n00 = tLocal5.n1A;

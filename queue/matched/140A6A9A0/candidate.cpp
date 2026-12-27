@@ -1,8 +1,8 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct Object_140A6A9A0;
-struct Object_140A6A9A0_1;
-struct Object_140A6A9A0_1
+struct D2InventoryStrc;
+struct D2InventoryStrc
 {
     char _unk0x00[0x68];
     Object_140A6A9A0* p68;                  // 0x68
@@ -22,7 +22,7 @@ void sub_0000000140A7AE70(void*, void*);   // 0x0000000140A7AE70
 void* sub_0000000141A00380();   // 0x0000000141A00380
 
 // 0x0000000140A6A9A0
-int sub_0000000140A6A9A0(Object_140A6A9A0_1* pArg1, int nArg2)
+int sub_0000000140A6A9A0(D2InventoryStrc* pArg1, int nArg2)
 {
     Object_140A6A9A0* pLocal1 = (Object_140A6A9A0*)sub_0000000140A6AB50(pArg1);
     Object_140A6A9A0* pLocal2 = pLocal1;

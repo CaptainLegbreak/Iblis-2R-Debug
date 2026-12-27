@@ -1,12 +1,12 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct D2SkillsTxt;
-struct Object_140BE7DA0;
+struct D2GameStrc;
 struct UNIT;
-struct Object_140BE7DA0
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct D2SkillsTxt
 {
@@ -21,14 +21,16 @@ struct UNIT
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 int sub_0000000140BE8010(void*, void*, int, unsigned char);   // 0x0000000140BE8010
 // iblis: differs this caller does not show the class behind the pointer
 int sub_0000000140BE81C0(void*, void*, int, void*, int);   // 0x0000000140BE81C0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140BE7DA0
-int sub_0000000140BE7DA0(Object_140BE7DA0* pArg1, UNIT* pArg2, int nArg3, void* pArg4, int nArg5)
+int sub_0000000140BE7DA0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, void* pArg4, int nArg5)
 {
     if (nArg5 != 0 && nArg3 != 1 && nArg3 != 5)
         return 1;
@@ -36,7 +38,7 @@ int sub_0000000140BE7DA0(Object_140BE7DA0* pArg1, UNIT* pArg2, int nArg3, void* 
     if (pArg4)
     {
         int nLocal2 = sub_00000001409D54B0(pArg4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 324);
-        D2SkillsTxt* pLocal3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->n106, nLocal2);
+        D2SkillsTxt* pLocal3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal2);
         if (!pLocal3)
             return 1;
         nLocal1 = pLocal3->an24[0] & gdwBitMasks[4] ? true : false;
@@ -48,7 +50,7 @@ int sub_0000000140BE7DA0(Object_140BE7DA0* pArg1, UNIT* pArg2, int nArg3, void* 
             return 0;
         return 1;
     case 17:
-        if (nArg5 != 0 && !StatsGetState(pArg2, 7))
+        if (nArg5 != 0 && !StatsGetState_1409D1C80(pArg2, 7))
             return 0;
         return 1;
     case 2:

@@ -3,13 +3,13 @@
 struct Object_140E710E0;
 struct Object_140E710E0_1;
 struct Object_140E710E0_2;
-struct Object_140E710E0_3;
+struct D2GameStrc;
 struct ROOM;
 struct UNIT;
-struct Object_140E710E0_3
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140E710E0_2
 {
@@ -41,17 +41,18 @@ struct Object_140E710E0
 
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-void* sub_000000014048CC30(void*);   // 0x000000014048CC30
+void* D2RoomSearchStrc(void*);   // 0x000000014048CC30
 void sub_000000014048CD00(void*);   // 0x000000014048CD00
-void* sub_000000014048D3C0(void*);   // 0x000000014048D3C0
-void* sub_000000014048D490(void*);   // 0x000000014048D490
+void* begin(void*);   // 0x000000014048D3C0
+void* end(void*);   // 0x000000014048D490
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_00000001409FF570(UNIT*);   // 0x00000001409FF570
 int sub_0000000140AE6180(unsigned char, void*);   // 0x0000000140AE6180
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140C9D9E0(void*, void*, void*);   // 0x0000000140C9D9E0
 
 // 0x0000000140E710E0
-void* sub_0000000140E710E0(Object_140E710E0_3* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
+void* sub_0000000140E710E0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
 {
     ROOM* pLocal1 = UnitGetRoom(pArg2);
     int nLocal2 = UnitGetGameX(pArg2);
@@ -63,7 +64,7 @@ void* sub_0000000140E710E0(Object_140E710E0_3* pArg1, UNIT* pArg2, void* pArg3, 
     tLocal4.n24 = nLocal3;
     tLocal4.n28 = nArg4;
     Object_140E710E0_1 tLocal5;
-    sub_000000014048CC30(&tLocal5);
+    D2RoomSearchStrc(&tLocal5);
     Object_140E710E0_2 tLocal6 = {};
     tLocal6.p00 = pLocal1;
     tLocal6.p08 = nullptr;
@@ -72,10 +73,10 @@ void* sub_0000000140E710E0(Object_140E710E0_3* pArg1, UNIT* pArg2, void* pArg3, 
     tLocal6.n1C = nLocal2;
     tLocal6.n20 = nLocal3;
     tLocal6.n24 = nArg4;
-    sub_0000000140AE6180(pArg1->n106, &tLocal5);
+    sub_0000000140AE6180(pArg1->gameVersion, &tLocal5);
     Object_140E710E0_1* pLocal7 = &tLocal5;
-    UNIT** pLocal8 = (UNIT**)sub_000000014048D3C0(pLocal7);
-    for (UNIT** pLocal9 = (UNIT**)sub_000000014048D490(pLocal7); pLocal8 != pLocal9; ++pLocal8)
+    UNIT** pLocal8 = (UNIT**)begin(pLocal7);
+    for (UNIT** pLocal9 = (UNIT**)end(pLocal7); pLocal8 != pLocal9; ++pLocal8)
     {
         UNIT* pLocal10 = *pLocal8;
         if (sub_00000001409FF570(pLocal10) && sub_0000000140C9D9E0(pArg1, pArg2, pLocal10))

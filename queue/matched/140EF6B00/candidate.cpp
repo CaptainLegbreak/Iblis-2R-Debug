@@ -5,24 +5,24 @@ struct D2SeedStrc;
 struct Game;
 struct Object_140C9ED20;
 struct Object_140EF6B00;
-struct Object_140EF6B00_1;
-struct Object_140EF6B00_2;
+struct D2AiTickStrc;
+struct D2AiControlStrc;
 struct ROOM;
 struct Room;
 struct UNIT;
 struct Unit;
-struct Object_140EF6B00_2
+struct D2AiControlStrc
 {
     char _unk0x00[0x4C];
     int n4C;                                // 0x4C
 };
-struct Object_140EF6B00_1
+struct D2AiTickStrc
 {
-    Object_140EF6B00_2* p00;                // 0x00
+    D2AiControlStrc* ptAiControl;       // 0x00
     char _unk0x08[0x20];
-    Object_140EF6B00* p28;                  // 0x28
+    Object_140EF6B00* ptStats;          // 0x28
     char _unk0x30[0x8];
-    unsigned char n38;                      // 0x38
+    unsigned char nDifficulty;          // 0x38
 };
 struct Object_140EF6B00
 {
@@ -53,6 +53,7 @@ struct Object_140C9ED20
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 int sub_00000001409A26A0(UNIT*, UNIT*);   // 0x00000001409A26A0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
@@ -61,29 +62,33 @@ D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
-void* sub_0000000140CC44A0(void*);   // 0x0000000140CC44A0
+void* AIGENERAL_GetMinionOwner(void*);   // 0x0000000140CC44A0
 int sub_0000000140CC7D20(D2GameStrc*, UNIT*, unsigned char, int, void*, int, int, unsigned char);   // 0x0000000140CC7D20
 void* sub_0000000140CC81C0(void*, void*, void*, void*, void*, int, unsigned char);   // 0x0000000140CC81C0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140CC8570(D2GameStrc*, UNIT*, unsigned char);   // 0x0000000140CC8570
 int sub_0000000140CC8C20(D2GameStrc*, UNIT*, UNIT*, int, int);   // 0x0000000140CC8C20
 int sub_0000000140CC8CD0(D2GameStrc*, UNIT*, UNIT*);   // 0x0000000140CC8CD0
 void sub_0000000140CC9740(D2GameStrc*, UNIT*, int, UNIT*);   // 0x0000000140CC9740
 void sub_0000000140CC98F0(void*, void*, int);   // 0x0000000140CC98F0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 void sub_0000000140CC9B00(UNIT*, int, int, unsigned char);   // 0x0000000140CC9B00
 void* sub_0000000140E8F560(void*, void*, void*, void*, void*, unsigned char);   // 0x0000000140E8F560
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140E8FF90(UNIT*, UNIT*);   // 0x0000000140E8FF90
-int sub_0000000140E902B0(void*, void*);   // 0x0000000140E902B0
+int AIUTIL_HasClearApproachToTarget(void*, void*);   // 0x0000000140E902B0
 int sub_0000000140ED5350(void*, void*, void*, void*, int, void*, int, int);   // 0x0000000140ED5350
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140ED56E0(void*, void*, void*, int, int, int, unsigned char);   // 0x0000000140ED56E0
 
 // 0x0000000140EF6B00
-void sub_0000000140EF6B00(Object_140C9ED20* pArg1, UNIT* pArg2, Object_140EF6B00_1* pArg3)
+void sub_0000000140EF6B00(Object_140C9ED20* pArg1, UNIT* pArg2, D2AiTickStrc* pArg3)
 {
-    Object_140EF6B00* pLocal1 = pArg3->p28;
-    Object_140EF6B00_2* pLocal2 = pArg3->p00;
-    unsigned char nLocal3 = pArg3->n38;
-    UNIT* pLocal4 = (UNIT*)sub_0000000140CC44A0(pArg2);
+    Object_140EF6B00* pLocal1 = pArg3->ptStats;
+    D2AiControlStrc* pLocal2 = pArg3->ptAiControl;
+    unsigned char nLocal3 = pArg3->nDifficulty;
+    UNIT* pLocal4 = (UNIT*)AIGENERAL_GetMinionOwner(pArg2);
     if (!pLocal4)
     {
         if (pLocal2->n4C != 0)
@@ -119,12 +124,12 @@ void sub_0000000140EF6B00(Object_140C9ED20* pArg1, UNIT* pArg2, Object_140EF6B00
     int nLocal13;
     int nLocal14;
     UNIT* pLocal15 = (UNIT*)sub_0000000140E8F560(pArg1, pLocal4, pLocal2, &nLocal13, &nLocal14, nLocal3);
-    if (pLocal12 && !sub_0000000140E902B0(pArg2, pLocal12))
+    if (pLocal12 && !AIUTIL_HasClearApproachToTarget(pArg2, pLocal12))
         pLocal12 = nullptr;
     if (!pLocal12 && pLocal15)
     {
         nLocal11 = sub_0000000140E8FF90(pArg2, pLocal15);
-        if (nLocal11 < nLocal9 && !sub_0000000140E902B0(pArg2, pLocal15))
+        if (nLocal11 < nLocal9 && !AIUTIL_HasClearApproachToTarget(pArg2, pLocal15))
             pLocal12 = pLocal15;
     }
     int nLocal16 = 100;

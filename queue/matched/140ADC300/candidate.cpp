@@ -9,8 +9,6 @@
 
 struct D2DynamicPathStrc;
 struct D2SeedStrc;
-struct Object_1409E9060;
-struct Object_1409E9090;
 struct ROOM;
 struct UNIT;
 struct Object_140ADC300;
@@ -41,8 +39,10 @@ int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
 int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 // iblis: differs the caller takes 8 bytes
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
-int sub_00000001409E9060(Object_1409E9060*);   // 0x00000001409E9060
-int sub_00000001409E9090(Object_1409E9090*);   // 0x00000001409E9090
+int sub_00000001409E9060(D2DynamicPathStrc*);   // 0x00000001409E9060
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_00000001409E9090(D2DynamicPathStrc*);   // 0x00000001409E9090
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
@@ -90,8 +90,8 @@ void MONSTERS_GetMinionSpawnInfo(void* pArg1, Object_140ADC300* pArg2, Object_14
     {
         pArg2->n00 = sub_0000000140ADECE0(UnitGetGameVersion((UNIT const*)pArg1), 6);
         void* pLocal12 = sub_00000001409F41F0((UNIT*)pArg1);
-        pArg3->n00 = sub_00000001409E9060((Object_1409E9060*)pLocal12);
-        pArg4->n00 = sub_00000001409E9090((Object_1409E9090*)pLocal12);
+        pArg3->n00 = sub_00000001409E9060((D2DynamicPathStrc*)pLocal12);
+        pArg4->n00 = sub_00000001409E9090((D2DynamicPathStrc*)pLocal12);
         pArg5->n00 = 8;
         break;
     }
@@ -146,8 +146,8 @@ void MONSTERS_GetMinionSpawnInfo(void* pArg1, Object_140ADC300* pArg2, Object_14
         unsigned char nLocal27 = UnitGetGameVersion((UNIT const*)pArg1);
         pArg2->n00 = sub_0000000140ADEB60(nLocal27, nLocal26, nLocal25);
         void* pLocal28 = sub_00000001409F41F0((UNIT*)pArg1);
-        pArg3->n00 = sub_00000001409E9060((Object_1409E9060*)pLocal28);
-        pArg4->n00 = sub_00000001409E9090((Object_1409E9090*)pLocal28);
+        pArg3->n00 = sub_00000001409E9060((D2DynamicPathStrc*)pLocal28);
+        pArg4->n00 = sub_00000001409E9090((D2DynamicPathStrc*)pLocal28);
         pArg5->n00 = 1;
         break;
     }

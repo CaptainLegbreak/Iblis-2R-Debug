@@ -2,7 +2,7 @@
 
 enum class Byte : unsigned char {};
 struct D2SeedStrc;
-struct Object_140C0E3E0;
+struct D2GameStrc;
 struct Object_140C0E3E0_1;
 struct UNIT;
 struct Object_140C0E3E0_1
@@ -12,10 +12,10 @@ struct Object_140C0E3E0_1
     char _unk0x58[0x68];
     int nC0;                                // 0xC0
 };
-struct Object_140C0E3E0
+struct D2GameStrc
 {
     char _unk0x00[0x104];
-    unsigned char n104;                     // 0x104
+    unsigned char bDifficultyLevel;     // 0x104
 };
 
 extern int g_0000000149E9FCE0;   // 0x0000000149E9FCE0
@@ -23,7 +23,7 @@ int sub_0000000140A3ED60(void*, int);   // 0x0000000140A3ED60
 D2SeedStrc* ITEMS_GetItemSeed(UNIT*);   // 0x0000000140A3F4C0
 int sub_0000000140A3F650(UNIT*);   // 0x0000000140A3F650
 int sub_0000000140A3F7E0(UNIT*);   // 0x0000000140A3F7E0
-void sub_0000000140A40250(UNIT*, int, int);   // 0x0000000140A40250
+void ItemSetFlags(UNIT*, int, int);   // 0x0000000140A40250
 // iblis: differs the class name of a placeholder constructor is not the function's name
 int ITEMSIsA(UNIT*, int);   // 0x0000000140A411A0
 int sub_0000000140A45060(UNIT*);   // 0x0000000140A45060
@@ -35,14 +35,14 @@ void sub_0000000140A479B0(void*, int);   // 0x0000000140A479B0
 unsigned short sub_0000000140A4A770(UNIT*);   // 0x0000000140A4A770
 
 // 0x0000000140C0E3E0
-void sub_0000000140C0E3E0(Object_140C0E3E0* pArg1, UNIT* pArg2, Object_140C0E3E0_1* pArg3)
+void sub_0000000140C0E3E0(D2GameStrc* pArg1, UNIT* pArg2, Object_140C0E3E0_1* pArg3)
 {
     if (sub_0000000140A3F7E0(pArg2) < 2)
         return;
     if (sub_0000000140A47350(pArg2) && !sub_0000000140A45060(pArg2) && sub_0000000140A476E0(pArg2))
     {
         int nLocal1 = sub_0000000140A476E0(pArg2);
-        switch (Byte(pArg1->n104))
+        switch (Byte(pArg1->bDifficultyLevel))
         {
         case Byte(0):
             nLocal1 = nLocal1 < 3 ? nLocal1 : 3;
@@ -61,7 +61,7 @@ void sub_0000000140C0E3E0(Object_140C0E3E0* pArg1, UNIT* pArg2, Object_140C0E3E0
         if (g_0000000149E9FCE0 != 0)
         {
             sub_0000000140A3ED60(ITEMS_GetItemSeed(pArg2), 100);
-            sub_0000000140A40250(pArg2, 0x800, 1);
+            ItemSetFlags(pArg2, 0x800, 1);
             if (sub_0000000140A4A770(pArg2) >= 1)
                 nLocal2 = (unsigned int)sub_0000000140A3F650(pArg2) % nLocal1 + 1;
             else
@@ -83,7 +83,7 @@ void sub_0000000140C0E3E0(Object_140C0E3E0* pArg1, UNIT* pArg2, Object_140C0E3E0
             nLocal3 = 0;
         if (pArg3->n54 & 0x800 || nLocal3 < 33)
         {
-            sub_0000000140A40250(pArg2, 0x800, 1);
+            ItemSetFlags(pArg2, 0x800, 1);
             if (sub_0000000140A4A770(pArg2) >= 1)
                 nLocal2 = (unsigned int)sub_0000000140A3F650(pArg2) % nLocal1 + 1;
             else

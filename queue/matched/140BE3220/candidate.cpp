@@ -1,11 +1,11 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_140BE3220;
+struct D2PlayerDataStrc;
 struct Object_140BE3220_1;
-struct Object_140BE3220
+struct D2PlayerDataStrc
 {
     char _unk0x00[0xE8];
-    void* pE8;                          // 0xE8
+    void* pItemStateList;               // 0xE8
 };
 struct Object_140BE3220_1
 {
@@ -17,9 +17,9 @@ void sub_0000000140BE4CB0(void*, void*);   // 0x0000000140BE4CB0
 void* sub_0000000141A00380();   // 0x0000000141A00380
 
 // 0x0000000140BE3220
-void sub_0000000140BE3220(void* pArg1, Object_140BE3220* pArg2)
+void sub_0000000140BE3220(void* pArg1, D2PlayerDataStrc* pArg2)
 {
-    Object_140BE3220_1* pLocal1 = (Object_140BE3220_1*)pArg2->pE8;
+    Object_140BE3220_1* pLocal1 = (Object_140BE3220_1*)pArg2->pItemStateList;
     void* pLocal2 = 0;
     while (pLocal1)
     {
@@ -28,5 +28,5 @@ void sub_0000000140BE3220(void* pArg1, Object_140BE3220* pArg2)
         sub_0000000140BE4CB0(pLocal3, pLocal1);
         pLocal1 = (Object_140BE3220_1*)pLocal2;
     }
-    pArg2->pE8 = 0;
+    pArg2->pItemStateList = 0;
 }

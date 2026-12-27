@@ -1,16 +1,17 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_14053F750;
-struct Object_14053F750
+struct D2SkillStrc;
+struct D2SkillStrc
 {
     char _unk0x00[0x1C];
     int n1C;                            // 0x1C
 };
 
 int sub_00000001405F4E80(void*, void*);   // 0x00000001405F4E80
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014053F750
-int sub_000000014053F750(void* pArg1, Object_14053F750* pArg2)
+int sub_000000014053F750(void* pArg1, D2SkillStrc* pArg2)
 {
     if (!pArg1 || !pArg2)
     {

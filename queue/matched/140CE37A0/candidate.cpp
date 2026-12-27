@@ -11,13 +11,10 @@ struct D2ClientStrc;
 struct D2GameStrc;
 struct Game;
 struct Object_1409F4B40;
-struct Object_140A6D450;
+struct D2InventoryStrc;
 struct Object_140B00C70;
 struct Object_140B00C70_1;
-struct Object_140BC9360_1;
 struct Object_140D51830_2;
-struct Object_140D9CCB0;
-struct Object_140DF7DA0;
 struct UNIT;
 struct Unit;
 struct Unk_1401979B0_Cache;
@@ -25,7 +22,6 @@ struct Object_140CE37A0;
 struct Object_140CE37A0_1;
 struct Object_140CE37A0_2;
 struct Object_140CE37A0_3;
-struct Object_140CE37A0_4;
 #pragma pack(push, 1)
 struct Object_140CE37A0
 {
@@ -53,10 +49,10 @@ struct Object_140CE37A0_3
     char _unk0x07[0x21];
 };
 #pragma pack(pop)
-struct Object_140CE37A0_4
+struct D2GameStrc
 {
     char _unk0x00[0x170];
-    int n170;                           // 0x170
+    int nFrame;                         // 0x170
 };
 
 int sub_00000001409A2640(UNIT*, UNIT*);   // 0x00000001409A2640
@@ -66,11 +62,13 @@ bool UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140B009F0();   // 0x0000000140B009F0
 void sub_0000000140B00A30(Unk_1401979B0_Cache*);   // 0x0000000140B00A30
 void sub_0000000140B00C70(Object_140B00C70*, Object_140B00C70_1*);   // 0x0000000140B00C70
-void* sub_0000000140BC9360(Object_140BC9360_1*, void*);   // 0x0000000140BC9360
+void* sub_0000000140BC9360(D2GameStrc*, void*);   // 0x0000000140BC9360
+// iblis: differs the types here are placeholders, and the code is the same
 void D2GAME_PACKETS_SendPacket0x27(void*, void*);   // 0x0000000140C787E0
 void D2GAME_SendPacket0x28(void*, unsigned char, unsigned char, int, void*, unsigned char);   // 0x0000000140C79760
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
@@ -82,20 +80,22 @@ int sub_0000000140D51830(Object_140D51830_2*);   // 0x0000000140D51830
 int sub_0000000140D6C280_Report(Closure_140D6C280*);   // 0x0000000140D6C280
 void sub_0000000140D7E670(void*, UNIT*, UNIT*, unsigned char);   // 0x0000000140D7E670
 void sub_0000000140D9BC30(void*, void*, void*, void*);   // 0x0000000140D9BC30
-void sub_0000000140D9CCB0(Object_140D9CCB0*, void*);   // 0x0000000140D9CCB0
-void sub_0000000140DF7DA0(Object_140DF7DA0*, void*, void*);   // 0x0000000140DF7DA0
+void sub_0000000140D9CCB0(D2GameStrc*, void*);   // 0x0000000140D9CCB0
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140DF7DA0(D2GameStrc*, void*, void*);   // 0x0000000140DF7DA0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140DF8C70(UNIT*, int, unsigned int);   // 0x0000000140DF8C70
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x0000000140CE37A0
-int Handle_CCMD_GET_QUEST_DIALOG(Object_140CE37A0_4* pArg1, void* pArg2, void* pArg3, int nArg4)
+int Handle_CCMD_GET_QUEST_DIALOG(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 5867 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     D2_ASSERT_TEXT((long long)nArg4 == 5, "len == sizeof(command)");
     Object_140CE37A0 tLocal1;
     memcpy(&tLocal1, pArg3, (long long)nArg4);
-    if (UnitIsDead((UNIT*)pArg2) || INVENTORYGetHandItem((Object_140A6D450*)UNITS_GetInventory((Object_1409F4B40*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x16EE)) || StatsGetState_1409D1C80(pArg2, 54))
+    if (UnitIsDead((UNIT*)pArg2) || INVENTORYGetHandItem((D2InventoryStrc*)UNITS_GetInventory((Object_1409F4B40*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x16EE)) || StatsGetState_1409D1C80(pArg2, 54))
     {
         Object_140CE37A0_1 tLocal2;
         return sub_0000000140D6C280_Report((Closure_140D6C280*)sub_0000000140D09520(&tLocal2, &pArg1, &pArg2, &tLocal1));
@@ -123,14 +123,14 @@ int Handle_CCMD_GET_QUEST_DIALOG(Object_140CE37A0_4* pArg1, void* pArg2, void* p
     sub_0000000140B00C70((Object_140B00C70*)pLocal5, (Object_140B00C70_1*)(&tLocal8.n06));
     sub_0000000140B00A30((Unk_1401979B0_Cache*)pLocal5);
     EVENT_DeleteEvent((D2GameStrc*)pArg1, (UNIT*)pLocal3, 2, 0);
-    EVENT_SetEvent((Game*)pArg1, (Unit*)pLocal3, 2, pArg1->n170 + 1, 0, 0, 0);
+    EVENT_SetEvent((Game*)pArg1, (Unit*)pLocal3, 2, pArg1->nFrame + 1, 0, 0, 0);
     D2GAME_PACKETS_SendPacket0x27(UnitGetClient((UNIT*)pArg2), &tLocal8);
     void* pLocal9 = UnitGetClient((UNIT*)pArg2);
     void* pLocal10 = pArg1;
-    sub_0000000140D9CCB0((Object_140D9CCB0*)pLocal10, pLocal9);
-    void* pLocal11 = sub_0000000140BC9360((Object_140BC9360_1*)pArg1, pArg2);
+    sub_0000000140D9CCB0((D2GameStrc*)pLocal10, pLocal9);
+    void* pLocal11 = sub_0000000140BC9360((D2GameStrc*)pArg1, pArg2);
     void* pLocal12 = UnitGetClient((UNIT*)pArg2);
     D2GAME_SendPacket0x28(pLocal12, 40, 1, tLocal1.n01, pLocal11, 0);
-    sub_0000000140DF7DA0((Object_140DF7DA0*)pArg1, pArg2, pLocal3);
+    sub_0000000140DF7DA0((D2GameStrc*)pArg1, pArg2, pLocal3);
     return 0;
 }

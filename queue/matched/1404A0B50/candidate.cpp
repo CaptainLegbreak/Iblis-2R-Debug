@@ -7,16 +7,15 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct UNIT;
-struct Object_1404A0B50;
 struct Object_1404A0B50_1;
 struct Object_1404A0B50_2;
 struct Object_1404A0B50_3;
 struct Object_1404A0B50_4;
 struct Object_1404A0B50_5;
-struct Object_1404A0B50
+struct UNIT
 {
     char _unk0x00[0x10];
-    Object_1404A0B50_1* p10;            // 0x10
+    Object_1404A0B50_1* uTypeData;      // 0x10
 };
 struct Object_1404A0B50_1
 {
@@ -44,17 +43,19 @@ struct Object_1404A0B50_5
 };
 
 void* bcMax(void*, void*);   // 0x00000001404AA3B0
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001404A0B50
-void sub_00000001404A0B50(Object_1404A0B50* hUnit, unsigned int nArg2)
+void sub_00000001404A0B50(UNIT* hUnit, unsigned int nArg2)
 {
 #line 3732 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
     D2_ASSERT_TEXT(hUnit, "hUnit");
 #line 3733 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
-    D2_ASSERT_TEXT(hUnit->p10, "hUnit->uTypeData.ptPlrInfo");
-    Object_1404A0B50_2* snapshotCollection = (Object_1404A0B50_2*)hUnit->p10->p218;
+    D2_ASSERT_TEXT(hUnit->uTypeData, "hUnit->uTypeData.ptPlrInfo");
+    Object_1404A0B50_2* snapshotCollection = (Object_1404A0B50_2*)hUnit->uTypeData->p218;
 #line 3736 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
     D2_ASSERT_TEXT(snapshotCollection, "snapshotCollection");
     int nLocal2 = StatsGetCurrentStat((UNIT*)hUnit, 8, 0);

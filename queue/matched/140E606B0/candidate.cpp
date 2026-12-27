@@ -3,9 +3,8 @@
 #include <cstring>
 
 struct MissileParams;
-struct Object_1401B5340;
-struct Object_14057F5D0;
 struct UNIT;
+struct Object_14057F5D0;
 struct D2GameStrc
 {
     char _unk0x000[0x106];
@@ -43,12 +42,13 @@ struct D2MissileStrc
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int D2GAME_GetXAndYFromTargetUnit(D2GameStrc*, UNIT*, int*, int*);   // 0x0000000140BF4070
-UNIT* sub_0000000140DDB8E0(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
+UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 
 // 0x0000000140E606B0
 int sub_0000000140E606B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel)
@@ -62,7 +62,7 @@ int sub_0000000140E606B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ptGame->gameVersion))
         return 0;
     UNITS_SetUnitFlag40(hUnit, 1);
-    int nCount = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwCalc[0], nSkillId, nSkillLevel);
+    int nCount = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[0], nSkillId, nSkillLevel);
     D2MissileStrc tMissile;
     sub_000000014057F5D0((Object_14057F5D0*)&tMissile);
     memset(&tMissile, 0, 152);
@@ -78,7 +78,7 @@ int sub_0000000140E606B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     for (int i = 0; i < nCount; ++i)
     {
         tMissile.n74 = i;
-        sub_0000000140DDB8E0(ptGame, (MissileParams*)&tMissile);
+        MISSILES_CreateMissileFromParams(ptGame, (MissileParams*)&tMissile);
     }
     return 1;
 }

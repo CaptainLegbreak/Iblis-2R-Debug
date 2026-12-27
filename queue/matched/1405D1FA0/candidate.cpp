@@ -11,7 +11,6 @@ struct Object_1405D1FA0_3;
 struct Object_1405D1FA0_4;
 struct Object_1405D1FA0_5;
 struct Object_1405D1FA0_6;
-struct Object_1405D1FA0_7;
 struct Object_1405D1FA0_8;
 struct Object_1405D1FA0_9;
 struct Object_1405D1FA0_10;
@@ -69,10 +68,10 @@ struct Object_1405D1FA0_6
     int n08;                            // 0x08
     int n0C;                            // 0x0C
 };
-struct Object_1405D1FA0_7
+struct UNIT
 {
     char _unk0x00[0xD8];
-    void* pD8;                          // 0xD8
+    void* pGame;                        // 0xD8
 };
 struct Object_1405D1FA0_8
 {
@@ -308,10 +307,10 @@ void sub_00000001405D1FA0()
     {
         pLocal22 = 0;
     }
-    Object_1405D1FA0_7* pLocal23 = (Object_1405D1FA0_7*)pLocal22;
+    UNIT* pLocal23 = (UNIT*)pLocal22;
     if (pLocal23)
     {
-        Object_1405D1FA0_8* pLocal24 = (Object_1405D1FA0_8*)pLocal23->pD8;
+        Object_1405D1FA0_8* pLocal24 = (Object_1405D1FA0_8*)pLocal23->pGame;
         void* pLocal25 = &pLocal24->n1AA90;
         void* pLocal26 = pLocal25;
         Object_1405D1FA0_9* pLocal27 = (Object_1405D1FA0_9*)sub_00000001405DDAA0(pLocal26);

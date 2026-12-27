@@ -11,8 +11,7 @@ struct D2InventoryStrc;
 struct Object_14055B990;
 struct Object_1409F4B40;
 struct Object_140A6A120;
-struct Object_140A6E520;
-struct Object_140A6E520_1;
+struct D2ItemCellStrc;
 struct Object_140A71E90;
 struct Object_140A71E90_3;
 struct Object_140A72100_1;
@@ -22,7 +21,6 @@ struct Object_140B10880;
 struct UNIT;
 struct Object_140553BE0;
 struct Object_140553BE0_1;
-struct Object_140553BE0_2;
 struct alignas(8) Object_140553BE0
 {
     unsigned short n00;                 // 0x00
@@ -95,10 +93,10 @@ struct Object_140553BE0_1
 {
     long long _unk0x00[32];
 };
-struct Object_140553BE0_2
+struct D2ItemCellStrc
 {
-    unsigned short n00;                 // 0x00
-    unsigned short n02;                 // 0x02
+    unsigned short nX;                  // 0x00
+    unsigned short nY;                  // 0x02
 };
 
 int sub_0000000140367E00();   // 0x0000000140367E00
@@ -120,7 +118,8 @@ unsigned char sub_0000000140A43D20(UNIT*);   // 0x0000000140A43D20
 void* sub_0000000140A6A120(Object_140A6A120*, int, int);   // 0x0000000140A6A120
 int sub_0000000140A6B630(Object_140A74310*, UNIT*, int, void*, void*, unsigned char);   // 0x0000000140A6B630
 void* sub_0000000140A6E210(void*, int);   // 0x0000000140A6E210
-int sub_0000000140A6E520(void*, void*, void*, void*, Object_140A6E520*, Object_140A6E520_1*);   // 0x0000000140A6E520
+int sub_0000000140A6E520(void*, void*, void*, void*, D2ItemCellStrc*, D2ItemCellStrc*);   // 0x0000000140A6E520
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* INVENTORY_GetFirstItem(D2InventoryStrc const*);   // 0x0000000140A6F520
 bool sub_0000000140A71E90(void*, Object_140A71E90_3*, Object_140A71E90*, void*);   // 0x0000000140A71E90
 void sub_0000000140A72100(void*, Object_140A72100_1*, void*);   // 0x0000000140A72100
@@ -130,7 +129,7 @@ void sub_0000000140B0CE20(unsigned char, int, int, void*);   // 0x0000000140B0CE
 void sub_0000000140B10880(unsigned char, int, int, Object_140B10880*);   // 0x0000000140B10880
 
 // 0x0000000140553BE0
-bool sub_0000000140553BE0(void* toRemove, void* pArg2, void* pArg3, Object_140553BE0_2* pArg4)
+bool sub_0000000140553BE0(void* toRemove, void* pArg2, void* pArg3, D2ItemCellStrc* pArg4)
 {
 #line 1985 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
     D2_ASSERT_TEXT(toRemove, "toRemove");
@@ -151,7 +150,7 @@ bool sub_0000000140553BE0(void* toRemove, void* pArg2, void* pArg3, Object_14055
     {
         if (pArg3)
         {
-            if (!sub_0000000140A6E520(pLocal1, pArg3, pArg2, 0, (Object_140A6E520*)pArg4, 0))
+            if (!sub_0000000140A6E520(pLocal1, pArg3, pArg2, 0, (D2ItemCellStrc*)pArg4, 0))
             {
                 return false;
             }
@@ -165,8 +164,8 @@ bool sub_0000000140553BE0(void* toRemove, void* pArg2, void* pArg3, Object_14055
             {
                 return false;
             }
-            pArg4->n00 = tLocal2.n00;
-            pArg4->n02 = tLocal2.n04;
+            pArg4->nX = tLocal2.n00;
+            pArg4->nY = tLocal2.n04;
         }
         sub_0000000140A72100(pArg2, (Object_140A72100_1*)sub_0000000140A6A120((Object_140A6A120*)(&tLocal2.n58), 0, *(int*)((char*)pArg4 + 0)), &tLocal5);
     }

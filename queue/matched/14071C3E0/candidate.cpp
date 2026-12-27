@@ -2,7 +2,6 @@
 #include "D2Assert.h"
 
 struct D2SkillsTxt;
-struct Object_1401B5340;
 struct UNIT;
 struct D2SkillsTxt
 {
@@ -16,12 +15,14 @@ struct D2SkillsTxt
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void sub_000000014061A630(void*, int, int, int, int, int, int, int, int, int);   // 0x000000014061A630
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int sub_0000000140704960(UNIT*, int*, int*);   // 0x0000000140704960
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014071C3E0
 int sub_000000014071C3E0(UNIT* pArg1, int nArg2, int nArg3)
@@ -40,9 +41,9 @@ int sub_000000014071C3E0(UNIT* pArg1, int nArg2, int nArg3)
     int nLocal3;
     if (!sub_0000000140704960(pArg1, &nLocal2, &nLocal3))
         return 0;
-    int nLocal4 = sub_0000000140AE7590(ver, (Object_1401B5340*)pArg1, pLocal1->dwAuraRangeCalc, nArg2, nArg3) - 6;
+    int nLocal4 = sub_0000000140AE7590(ver, (UNIT*)pArg1, pLocal1->dwAuraRangeCalc, nArg2, nArg3) - 6;
     nLocal4 = nLocal4 < 1 ? 1 : nLocal4;
-    int nLocal5 = sub_0000000140AE7590(ver, (Object_1401B5340*)pArg1, pLocal1->an16C[0], nArg2, nArg3);
+    int nLocal5 = sub_0000000140AE7590(ver, (UNIT*)pArg1, pLocal1->an16C[0], nArg2, nArg3);
     int nLocal6 = GetUnitCastId(pArg1);
     int nLocal7 = nLocal3;
     int nLocal8 = nLocal2;

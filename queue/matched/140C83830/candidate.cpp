@@ -1,6 +1,6 @@
 #include "D2Assert.h"
 
-struct Game_140C83830
+struct D2GameStrc
 {
     char _unk0x00[0x106];
     unsigned char gameVersion;              // 0x106
@@ -22,7 +22,7 @@ void ClientSetAct(void* pArg1, unsigned char bAct)
     Client_140C83830* ptClient = (Client_140C83830*)pArg1;
 #line 1946 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     D2_ASSERT(ptClient);
-    Game_140C83830* ptGame = (Game_140C83830*)sub_0000000140C82120(ptClient);
+    D2GameStrc* ptGame = (D2GameStrc*)sub_0000000140C82120(ptClient);
 #line 1950 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     D2_ASSERT(ptGame);
 #line 1953 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"

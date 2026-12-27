@@ -16,7 +16,6 @@ struct Unit;
 struct Object_140AF6500;
 struct Object_140AF6500;
 struct Object_140AF6500_2;
-struct Object_140AF6500_3;
 struct Object_140AF6500_4;
 struct Object_140AF6500
 {
@@ -34,10 +33,10 @@ struct Object_140AF6500_2
     char _unk0x158[0x5E];
     short n1B6;                         // 0x1B6
 };
-struct Object_140AF6500_3
+struct D2SkillsTxt
 {
     char _unk0x00[0x24D];
-    unsigned char n24D;                 // 0x24D
+    unsigned char nSrcDamage;           // 0x24D
     char _unk0x24E[0x36];
     unsigned char n284;                 // 0x284
 };
@@ -80,6 +79,7 @@ extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_000000014040F460(int, int, int, void*, int);   // 0x000000014040F460
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_00000001409D6A30(void*, int);   // 0x00000001409D6A30
 int SKILLS_GetMinPhysDamage(unsigned char, void*, int, int, int);   // 0x00000001409D6B20
@@ -152,7 +152,7 @@ void MISSILE_GetSpecialParamValue(Object_140AF6500_4* pArg1, void* pArg2, void* 
                 nLocal5 = ptStats->n1B6;
             }
         }
-        Object_140AF6500_3* ptSkill = (Object_140AF6500_3*)SKILLS_GetSkillsTxtRecord(nLocal2, nLocal5);
+        D2SkillsTxt* ptSkill = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal2, nLocal5);
 #line 2703 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp"
         D2_ASSERT_TEXT(ptSkill, "ptSkill");
         if (!ptSkill)
@@ -160,7 +160,7 @@ void MISSILE_GetSpecialParamValue(Object_140AF6500_4* pArg1, void* pArg2, void* 
             return;
         }
         nLocal7 = 0;
-        nLocal8 = ptSkill->n24D;
+        nLocal8 = ptSkill->nSrcDamage;
         if (ptStats->n155 == 255)
         {
             nLocal8 = 0;

@@ -5,7 +5,7 @@ enum
 {
     UNIT_PLAYER = 0,
 };
-struct Object_140D86A10_1;
+struct D2GameStrc;
 struct Object_140D86CF0;
 struct Object_140D86CF0_1;
 struct UNIT;
@@ -24,17 +24,20 @@ struct Object_140D86CF0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void sub_0000000140C7A9D0(void*, void*);   // 0x0000000140C7A9D0
-void sub_0000000140D86A10(Object_140D86A10_1*, unsigned short);   // 0x0000000140D86A10
-int sub_0000000140D86EC0(void*, unsigned short);   // 0x0000000140D86EC0
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140D86A10(D2GameStrc*, unsigned short);   // 0x0000000140D86A10
+// iblis: differs the types here are placeholders, and the code is the same
+int PARTY_GetPartyMemberCount(void*, unsigned short);   // 0x0000000140D86EC0
 unsigned short sub_0000000140D87620(void*, void*);   // 0x0000000140D87620
 // iblis: differs this caller does not show the class behind the pointer
 void* sub_0000000140D87990(void*, unsigned short);   // 0x0000000140D87990
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140D88240(void*, void*);   // 0x0000000140D88240
 void sub_0000000140F24710(void*, void*);   // 0x0000000140F24710
 void* sub_0000000141A00380();   // 0x0000000141A00380
 
 // 0x0000000140D86CF0
-void sub_0000000140D86CF0(Object_140D86A10_1* pArg1, UNIT* hPlayer)
+void sub_0000000140D86CF0(D2GameStrc* pArg1, UNIT* hPlayer)
 {
     Object_140D86CF0* pLocal1 = nullptr;
     Object_140D86CF0* pLocal2 = nullptr;
@@ -70,6 +73,6 @@ void sub_0000000140D86CF0(Object_140D86A10_1* pArg1, UNIT* hPlayer)
             pLocal1 = pLocal1->p08;
         }
     }
-    if (sub_0000000140D86EC0(pArg1, nLocal4) <= 1)
+    if (PARTY_GetPartyMemberCount(pArg1, nLocal4) <= 1)
         sub_0000000140D86A10(pArg1, nLocal4);
 }

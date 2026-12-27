@@ -1,22 +1,24 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_14049D6C0;
+struct D2SkillsTxt;
 struct UNIT;
-struct Object_14049D6C0
+struct D2SkillsTxt
 {
     char _unk0x00[0x4E];
     short n4E;                              // 0x4E
 };
 
 int sub_00000001404A0140(void*, void*, void*, void*);   // 0x00000001404A0140
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409A2640(UNIT*, UNIT*);   // 0x00000001409A2640
-void* sub_00000001409D5A20(void*);   // 0x00000001409D5A20
+void* SKILLS_GetSkillsTxtRecordFromSkill(void*);   // 0x00000001409D5A20
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-void* sub_00000001409F6420(void*);   // 0x00000001409F6420
-void* sub_00000001409F6480(void*);   // 0x00000001409F6480
+void* UNITS_GetLeftSkill(void*);   // 0x00000001409F6420
+void* UNITS_GetRightSkill(void*);   // 0x00000001409F6480
 int sub_00000001409F6A00(void*, void*);   // 0x00000001409F6A00
 int sub_00000001409FDE50(UNIT*, UNIT*, int, int*);   // 0x00000001409FDE50
 int sub_00000001409FE3D0(void*, void*, int);   // 0x00000001409FE3D0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409FF940(UNIT*, UNIT*);   // 0x00000001409FF940
 
 // 0x000000014049D6C0
@@ -26,14 +28,14 @@ int sub_000000014049D6C0(UNIT* pArg1, UNIT* pArg2, int nArg3)
     switch (nArg3)
     {
     case 6:
-        pLocal1 = sub_00000001409F6420(pArg1);
+        pLocal1 = UNITS_GetLeftSkill(pArg1);
         break;
     case 13:
-        pLocal1 = sub_00000001409F6480(pArg1);
+        pLocal1 = UNITS_GetRightSkill(pArg1);
     }
     if (pLocal1)
     {
-        Object_14049D6C0* pLocal2 = (Object_14049D6C0*)sub_00000001409D5A20(pLocal1);
+        D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(pLocal1);
         if (pLocal2 && pLocal2->n4E == 19)
         {
             int nLocal3;

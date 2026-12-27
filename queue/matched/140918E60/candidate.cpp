@@ -8,10 +8,9 @@
 
 struct Object_1409179A0;
 struct Object_1409179A0_1;
-struct Object_140917ED0;
+struct D2StatListExStrc;
 struct UNIT;
 struct Object_140918E60;
-struct Object_140918E60_1;
 struct Object_140918E60_2;
 struct Object_140918E60_2
 {
@@ -29,9 +28,9 @@ struct Object_140918E60
     unsigned short a5A[64];
     Object_140918E60_2 aDA[1];
 };
-struct Object_140918E60_1
+struct D2StatListExStrc
 {
-    void* p00;                          // 0x00
+    void* hCloth;                       // 0x00
     int n08;                            // 0x08
     char _unk0x0C[0x94];
     void* pA0;                          // 0xA0
@@ -41,14 +40,15 @@ void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_00000001409176F0(void*, int, void*);   // 0x00000001409176F0
 void sub_00000001409179A0(Object_1409179A0*, int, int, Object_1409179A0_1*, void*);   // 0x00000001409179A0
-int sub_0000000140917ED0(Object_140917ED0*, int);   // 0x0000000140917ED0
+int sub_0000000140917ED0(D2StatListExStrc*, int);   // 0x0000000140917ED0
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 
 // 0x0000000140918E60
-int sub_0000000140918E60(Object_140918E60_1* pArg1, int nArg2, Object_140918E60* pArg3, void* pArg4)
+int sub_0000000140918E60(D2StatListExStrc* pArg1, int nArg2, Object_140918E60* pArg3, void* pArg4)
 {
-    int nLocal1 = sub_0000000140917ED0((Object_140917ED0*)pArg1, nArg2);
+    int nLocal1 = sub_0000000140917ED0((D2StatListExStrc*)pArg1, nArg2);
     if (!pArg3->n4D)
     {
         sub_00000001409179A0((Object_1409179A0*)pArg1, nArg2, nLocal1, (Object_1409179A0_1*)pArg3, pArg4);
@@ -105,7 +105,7 @@ int sub_0000000140918E60(Object_140918E60_1* pArg1, int nArg2, Object_140918E60*
             case 4:
             case 5:
             {
-                void* pLocal10 = pArg1->p00;
+                void* pLocal10 = pArg1->hCloth;
                 if (!pLocal10)
                 {
                     break;

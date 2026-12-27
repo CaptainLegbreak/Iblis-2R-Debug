@@ -17,17 +17,17 @@ struct VerifySite
         return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
 
 struct D2ItemsTxt;
-struct Object_140E6BD50;
+struct D2GameStrc;
 struct Object_140E6BD50_1;
 struct UNIT;
 struct Object_140E6BD50_1
 {
     short n00;                              // 0x00
 };
-struct Object_140E6BD50
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct D2ItemsTxt
 {
@@ -36,17 +36,17 @@ struct D2ItemsTxt
 };
 
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
-D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char, int);   // 0x000000014095E020
+D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 bool sub_0000000140E6BBF0(void*, void*, void*);   // 0x0000000140E6BBF0
 // iblis: differs this caller does not show the class behind the pointer
 
 // 0x0000000140E6BD50
-bool sub_0000000140E6BD50(Object_140E6BD50* pArg1, void* pArg2, UNIT* pArg3)
+bool sub_0000000140E6BD50(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3)
 {
     int nLocal1 = UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp", 834);
-    unsigned char nLocal2 = pArg1->n106;
-    D2ItemsTxt* itemStats = DATATBLS_GetItemsTxtRecord(nLocal2, nLocal1);
+    unsigned char nLocal2 = pArg1->gameVersion;
+    D2ItemsTxt* itemStats = DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 835 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp"
     if (!BC_VERIFIED(itemStats, "itemStats"))
         return false;
@@ -59,7 +59,7 @@ bool sub_0000000140E6BD50(Object_140E6BD50* pArg1, void* pArg2, UNIT* pArg3)
         if (pLocal7->n00 < 0)
             continue;
 #line 843 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp"
-        if (BC_VERIFIED(pLocal7->n00 > 0 && pLocal7->n00 < DataTablesGetNumStates(pArg1->n106), "state > 0 && state < DataTablesGetNumStates(game->gameVersion)"))
+        if (BC_VERIFIED(pLocal7->n00 > 0 && pLocal7->n00 < DataTablesGetNumStates(pArg1->gameVersion), "state > 0 && state < DataTablesGetNumStates(game->gameVersion)"))
             nLocal3 = 1;
     }
     return sub_0000000140E6BBF0(pArg1, pArg2, pArg3) || nLocal3;

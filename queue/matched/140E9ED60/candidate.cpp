@@ -10,7 +10,6 @@
 struct D2DynamicPathStrc;
 struct D2SkillStrc;
 struct Object_1409D5AE0;
-struct Object_1409E88A0;
 struct UNIT;
 
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
@@ -18,7 +17,8 @@ int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
 int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
-int sub_00000001409E88A0(Object_1409E88A0*);   // 0x00000001409E88A0
+int sub_00000001409E88A0(D2DynamicPathStrc*);   // 0x00000001409E88A0
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
@@ -26,6 +26,7 @@ int sub_00000001409F5770(void*);   // 0x00000001409F5770
 int sub_00000001409F57A0(void*);   // 0x00000001409F57A0
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 void sub_0000000140C767F0(void*, unsigned char, int, unsigned short, unsigned short, unsigned short, unsigned short, int, unsigned short, unsigned char, int);   // 0x0000000140C767F0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C76980(void*, unsigned char, int, unsigned char, int, unsigned short, unsigned short, unsigned short, unsigned short, unsigned char, int);   // 0x0000000140C76980
 void SCMD_SendUnitActionAtPosition(void*, unsigned char, int, unsigned short, unsigned short, int, unsigned short, unsigned short, unsigned short, unsigned char, int);   // 0x0000000140C78F60
 void SCMD_SendSkillUseOnUnit(void*, unsigned char, int, unsigned char, int, unsigned short, unsigned short, unsigned short, unsigned short, unsigned char, int);   // 0x0000000140C79040
@@ -50,7 +51,7 @@ void sub_0000000140E9ED60(void* pArg1, void* pArg2, void* pArg3)
     {
         return;
     }
-    bool nLocal7 = SKILLS_GetFlags((D2SkillStrc*)pLocal4) & 1 && sub_00000001409E88A0((Object_1409E88A0*)hPath) > 0;
+    bool nLocal7 = SKILLS_GetFlags((D2SkillStrc*)pLocal4) & 1 && sub_00000001409E88A0((D2DynamicPathStrc*)hPath) > 0;
     if (pArg3 && sub_0000000140C82BB0(pArg3, pArg2))
     {
         if (nLocal7)

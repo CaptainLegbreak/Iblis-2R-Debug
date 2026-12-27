@@ -4,13 +4,7 @@ enum class Byte : unsigned char {};
 struct D2SkillStrc;
 struct D2SkillsTxt;
 struct Object_1404A7100;
-struct Object_1404A7100_1;
 struct UNIT;
-struct Object_1404A7100_1
-{
-    char _unk0x00[0x24];
-    unsigned char an24[1];                  // 0x24
-};
 struct Object_1404A7100
 {
     int n00;                                // 0x00
@@ -22,12 +16,14 @@ struct Object_1404A7100
 };
 struct D2SkillStrc
 {
-    Object_1404A7100_1* pSkillsTxt;         // 0x00
+    D2SkillsTxt* pSkillsTxt;            // 0x00
 };
 struct D2SkillsTxt
 {
-    char _unk0x00[0x34];
-    unsigned char n34;                      // 0x34
+    char _unk0x00[0x24];
+    unsigned char an24[1];              // 0x24
+    char _unk0x25[0xF];
+    unsigned char n34;                  // 0x34
 };
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
@@ -35,7 +31,7 @@ D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x0000000
 int sub_000000014039CB00(void*, void*);   // 0x000000014039CB00
 unsigned int sub_000000014039CF70(UNIT*);   // 0x000000014039CF70
 void sub_0000000140489010(int);   // 0x0000000140489010
-void sub_00000001404A6520(void*);   // 0x00000001404A6520
+void PLAYER_ExecuteCommand(void*);   // 0x00000001404A6520
 // iblis: differs the class name of a placeholder constructor is not the function's name
 int sub_00000001404A6E70(void*);   // 0x00000001404A6E70
 // iblis: differs the result is used here
@@ -64,7 +60,7 @@ int sub_00000001404A7100(Object_1404A7100* pArg1, void* pArg2)
             if (!(pArg1->n00 & 0x40))
                 pArg1->n00 |= 128;
         }
-        sub_00000001404A6520(pArg1);
+        PLAYER_ExecuteCommand(pArg1);
         return 1;
     }
     return 1;

@@ -1,7 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_140DB8080;
-struct Object_140DB8080_1;
+struct D2TradeStateStrc;
 struct Object_140DB8080_2;
 struct Object_140DB8080_3;
 struct Object_140DB8080_4;
@@ -37,25 +36,18 @@ struct Object_140DB8080_2
 {
     void* _unk0x00[3];
 };
-struct Object_140DB8080_1
+struct D2TradeStateStrc
 {
-    int n00;                                // 0x00
-    int n04;                                // 0x04
+    int nOtherId;                       // 0x00
+    int nTradeId;                       // 0x04
     char _unk0x08[0x4];
-    int n0C;                                // 0x0C
-    int n10;                                // 0x10
+    int n0C;                            // 0x0C
+    int nAgreedId;                      // 0x10
     char _unk0x14[0x4];
-    unsigned char n18;                      // 0x18
+    unsigned char n18;                  // 0x18
     char _unk0x19[0x17];
-    unsigned char n30;                      // 0x30
-};
-struct Object_140DB8080
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    char _unk0x08[0x4];
-    int n0C;                                // 0x0C
-    int n10;                                // 0x10
+    unsigned char n30;                  // 0x30
+    char _unk0x31[0x3];
 };
 
 void sub_00000001404B6510(void*);   // 0x00000001404B6510
@@ -63,24 +55,26 @@ bool sub_00000001406011D0(void*);   // 0x00000001406011D0
 void* sub_0000000140601460(void*);   // 0x0000000140601460
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-void sub_0000000140C7C710(void*, void*, void*);   // 0x0000000140C7C710
+void SCMD_SendRawPacket(void*, void*, void*);   // 0x0000000140C7C710
 void sub_0000000140C8E9F0(void*);   // 0x0000000140C8E9F0
 void* sub_0000000140DB70E0(void*, void*, void*, void*, void*, void*);   // 0x0000000140DB70E0
 void* sub_0000000140DC07A0(void*, void*);   // 0x0000000140DC07A0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140DC19C0(void*, void*, void*, void*);   // 0x0000000140DC19C0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140DC2F60(void*, void*);   // 0x0000000140DC2F60
 void* sub_0000000140DC3280(void*, void*);   // 0x0000000140DC3280
 void* sub_0000000140DC5190(void*);   // 0x0000000140DC5190
 void* sub_0000000140DC5230(void*);   // 0x0000000140DC5230
 
 // 0x0000000140DB8080
-unsigned char sub_0000000140DB8080(void* pArg1, void* pArg2, UNIT* pArg3, Object_140DB8080* pArg4, UNIT* pArg5, Object_140DB8080_1* pArg6)
+unsigned char sub_0000000140DB8080(void* pArg1, void* pArg2, UNIT* pArg3, D2TradeStateStrc* pArg4, UNIT* pArg5, D2TradeStateStrc* pArg6)
 {
-    int nLocal1 = pArg4->n00;
-    int nLocal2 = pArg4->n04;
+    int nLocal1 = pArg4->nOtherId;
+    int nLocal2 = pArg4->nTradeId;
     if (nLocal1 == 0)
     {
-        nLocal1 = pArg6->n00;
+        nLocal1 = pArg6->nOtherId;
         nLocal2 = 0;
     }
     Object_140DB8080_2 tLocal3;
@@ -114,15 +108,15 @@ unsigned char sub_0000000140DB8080(void* pArg1, void* pArg2, UNIT* pArg3, Object
     tLocal17.n01 = 1;
     tLocal17.n02 = nLocal1;
     tLocal17.n06 = nLocal2;
-    tLocal17.n13 = pArg4->n10 != 0 && pArg4->n10 == pArg4->n04 ? 1 : 0;
+    tLocal17.n13 = pArg4->nAgreedId != 0 && pArg4->nAgreedId == pArg4->nTradeId ? 1 : 0;
     tLocal17.n0A = pArg4->n0C;
     tLocal17.n0E = UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp", 0x7D2);
     tLocal17.n12 = UnitGetType(pArg3);
-    tLocal17.n20 = pArg6->n10 != 0 && pArg6->n10 == pArg6->n04 ? 1 : 0;
+    tLocal17.n20 = pArg6->nAgreedId != 0 && pArg6->nAgreedId == pArg6->nTradeId ? 1 : 0;
     tLocal17.n17 = pArg6->n0C;
     tLocal17.n1B = UnitGetIdEx(pArg5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp", 0x7D7);
     tLocal17.n1F = UnitGetType(pArg5);
-    sub_0000000140C7C710(pArg2, &tLocal17, (void*)36);
+    SCMD_SendRawPacket(pArg2, &tLocal17, (void*)36);
     unsigned char nLocal18 = 1;
     sub_00000001404B6510(&tLocal9);
     return nLocal18;

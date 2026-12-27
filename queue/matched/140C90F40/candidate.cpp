@@ -8,12 +8,12 @@
 
 struct Object_14090C5E0;
 struct UNIT;
-struct Object_140C90F40;
+struct D2GameStrc;
 struct Object_140C90F40_1;
-struct Object_140C90F40
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
     char _unk0x107[0x89];
     unsigned char n190;                 // 0x190
 };
@@ -38,12 +38,12 @@ void sub_0000000140A81D50(void*);   // 0x0000000140A81D50
 void sub_0000000140C99E80(void*, UNIT*);   // 0x0000000140C99E80
 
 // 0x0000000140C90F40
-void LEVEL_UpdateQueuedUnitsInAllActs(Object_140C90F40* ptGame)
+void LEVEL_UpdateQueuedUnitsInAllActs(D2GameStrc* ptGame)
 {
 #line 572 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
     D2_ASSERT_TEXT(ptGame, "ptGame");
     int nLocal1 = 0;
-    for (; nLocal1 < (int)(long long)DataTablesGetNumActs(ptGame->n106); ++nLocal1)
+    for (; nLocal1 < (int)(long long)DataTablesGetNumActs(ptGame->gameVersion); ++nLocal1)
     {
         void* pLocal2 = &ptGame->n190;
         if (!((Object_140C90F40_1*)((Class_140BA3D00*)pLocal2)->operator[]((void*)(long long)nLocal1))->p00)

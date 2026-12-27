@@ -1,9 +1,9 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_1409FC8D0;
+struct UNIT;
 struct Object_140D91B50;
 struct Object_140D91B50_1;
-struct Object_140D91B50_2;
+struct D2GameStrc;
 struct Object_140D91B50_3;
 struct ROOM;
 struct Object_140D91B50_3
@@ -11,10 +11,10 @@ struct Object_140D91B50_3
     char _unk0x00[0x18];
     unsigned int n18;                       // 0x18
 };
-struct Object_140D91B50_2
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140D91B50_1
 {
@@ -23,8 +23,8 @@ struct Object_140D91B50_1
 };
 struct Object_140D91B50
 {
-    Object_140D91B50_2* p00;                // 0x00
-    Object_1409FC8D0* p08;                  // 0x08
+    D2GameStrc* p00;                    // 0x00
+    UNIT* p08;                          // 0x08
     ROOM* p10;                              // 0x10
     void* p18;                              // 0x18
     Object_140D91B50_1* p20;                // 0x20
@@ -32,12 +32,16 @@ struct Object_140D91B50
 
 extern unsigned char g_0000000149EAA301;   // 0x0000000149EAA301
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
-int DUNGEON_GetLevelIdFromRoom(ROOM*);   // 0x000000014090C630
+int RoomGetLevelID(ROOM*);   // 0x000000014090C630
+// iblis: differs the types here are placeholders, and the code is the same
 void UnitSetObjectInteractType(void*, unsigned char);   // 0x00000001409F4F80
 // iblis: differs this caller does not show the class behind the pointer
-void sub_00000001409FC8D0(Object_1409FC8D0*, void*);   // 0x00000001409FC8D0
+void sub_00000001409FC8D0(UNIT*, void*);   // 0x00000001409FC8D0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140A828D0(unsigned char, int);   // 0x0000000140A828D0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140A82970(unsigned char);   // 0x0000000140A82970
 int sub_0000000140D93B10(void*, unsigned char, unsigned int, void*);   // 0x0000000140D93B10
 // iblis: differs this caller does not show the class behind the pointer
@@ -47,7 +51,7 @@ void sub_0000000140D91B50(Object_140D91B50* pArg1)
 {
     int nLocal1 = 2;
     int nLocal2 = pArg1->p20->an134[0];
-    int nLocal3 = DUNGEON_GetLevelIdFromRoom(pArg1->p10);
+    int nLocal3 = RoomGetLevelID(pArg1->p10);
     if (nLocal2 != 0)
     {
         int nLocal4;
@@ -71,13 +75,13 @@ void sub_0000000140D91B50(Object_140D91B50* pArg1)
     else
     {
         int nLocal5 = 8;
-        unsigned int nLocal6 = DUNGEON_GetLevelIdFromRoom(pArg1->p10);
+        unsigned int nLocal6 = RoomGetLevelID(pArg1->p10);
         while (nLocal5 > 0)
         {
-            int nLocal7 = sub_0000000140A82970(pArg1->p00->n106) - 1;
+            int nLocal7 = sub_0000000140A82970(pArg1->p00->gameVersion) - 1;
             void* pLocal8 = pArg1->p18;
             nLocal1 = sub_0000000140491100(pLocal8, nLocal7) + 1;
-            Object_140D91B50_3* pLocal9 = (Object_140D91B50_3*)sub_0000000140A828D0(pArg1->p00->n106, nLocal1);
+            Object_140D91B50_3* pLocal9 = (Object_140D91B50_3*)sub_0000000140A828D0(pArg1->p00->gameVersion, nLocal1);
             if (nLocal6 >= pLocal9->n18)
                 break;
             --nLocal5;
@@ -92,7 +96,7 @@ void sub_0000000140D91B50(Object_140D91B50* pArg1)
     else if (nLocal1 == 16)
         nLocal1 = 18;
     UnitSetObjectInteractType(pArg1->p08, (unsigned char)nLocal1);
-    void* pLocal10 = sub_0000000140A828D0(pArg1->p00->n106, nLocal1);
-    Object_1409FC8D0* pLocal11 = pArg1->p08;
+    void* pLocal10 = sub_0000000140A828D0(pArg1->p00->gameVersion, nLocal1);
+    UNIT* pLocal11 = pArg1->p08;
     sub_00000001409FC8D0(pLocal11, pLocal10);
 }

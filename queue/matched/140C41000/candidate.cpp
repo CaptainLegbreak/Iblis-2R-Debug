@@ -1,8 +1,6 @@
 // Armageddon's rock lands: its damage around the place, and the fire it leaves.
-struct Object_1401B5340;
-struct Object_1409F65C0;
-struct Record_1400C5F30;
 struct UNIT;
+struct Record_1400C5F30;
 // iblis: std:c++17
 struct D2GameStrc
 {
@@ -101,6 +99,7 @@ extern const NullOptStrc g_0000000145D1DE1F;   // 0x0000000145D1DE1F
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
@@ -108,9 +107,11 @@ int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void MISSMODE_FillDamageParams(D2GameStrc* ptGame, UNIT* hOwner, UNIT* hMissile, UNIT* hTarget, D2DamageStrc* ptDamage);   // 0x0000000140C32240
 // iblis: differs these are the types its own code uses
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
-void sub_00000001409F65C0(Object_1409F65C0*, int);   // 0x00000001409F65C0
+void sub_00000001409F65C0(UNIT*, int);   // 0x00000001409F65C0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BF3B60(D2GameStrc* ptGame, UNIT* hUnit, int nX, int nY, int nRange, D2DamageStrc* ptDamage, unsigned int dwFilter, D2OptionalAreaStrc tArea);   // 0x0000000140BF3B60
 void* sub_0000000140BF10E0(D2GameStrc*, UNIT*, int, int, int, int, int, int);   // 0x0000000140BF10E0
 
@@ -136,15 +137,15 @@ int MISSMODE_SrvHit56_ArmageddonControl(D2GameStrc* ptGame, UNIT* hMissile, UNIT
         const D2SkillsTxt* ptSkill = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
         if (!ptSkill)
             return 1;
-        nRange = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hOwner, ptSkill->dwAuraRangeCalc, nSkillId, nLevel);
+        nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hOwner, ptSkill->dwAuraRangeCalc, nSkillId, nLevel);
         nRange = nRange < 1 ? 1 : nRange;
     }
     tDamage.tHead.n00 |= ptMissilesTxt->dwHitFlags;
     tDamage.tHead.wResultFlags |= ptMissilesTxt->wResultFlags;
     int nOldCastId = GetUnitCastId(hOwner);
-    sub_00000001409F65C0((Object_1409F65C0*)hOwner, GetUnitCastId(hMissile));
+    sub_00000001409F65C0((UNIT*)hOwner, GetUnitCastId(hMissile));
     sub_0000000140BF3B60(ptGame, hOwner, nX, nY, nRange, &tDamage, 0, g_0000000145D1DE1F);
-    sub_00000001409F65C0((Object_1409F65C0*)hOwner, nOldCastId);
+    sub_00000001409F65C0((UNIT*)hOwner, nOldCastId);
     if (ptMissilesTxt->awHitSubMissile[0] >= 0)
         sub_0000000140BF10E0(ptGame, hOwner, nSkillId, nLevel, GetUnitCastId(hMissile), ptMissilesTxt->awHitSubMissile[0], nX, nY);
     return 1;

@@ -7,7 +7,6 @@ struct Element_1404C8AC0;
 struct Object_1404CD060;
 struct UNIT;
 struct Object_1404BFFC0;
-struct Object_1404BFFC0_1;
 struct Object_1404BFFC0_2;
 struct Object_1404BFFC0_3;
 struct Object_1404BFFC0_4;
@@ -16,7 +15,7 @@ struct Object_1404BFFC0
     char _unk0x00[0x9CF];
     unsigned char n9CF;                 // 0x9CF
 };
-struct Object_1404BFFC0_1
+struct D2DataTablesStrc
 {
     char _unk0x00[0x1510];
     unsigned char n1510;                // 0x1510
@@ -72,7 +71,7 @@ unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void sub_00000001404BFFC0(int nArg1)
 {
     unsigned char nLocal1 = sub_000000014039CEC0(sub_0000000140367E00()) ? UnitGetGameVersion((UNIT const*)sub_000000014039CEC0(sub_0000000140367E00())) : ((Object_1404BFFC0*)GetGlobalInitParams())->n9CF;
-    Object_1404BFFC0_1* pLocal2 = (Object_1404BFFC0_1*)DataTablesGetInstance(nLocal1);
+    D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal1);
     int nLocal3 = -1;
     int nLocal4 = 0;
     for (; nLocal4 < sub_00000001404CE180(g_0000000149D5F768); ++nLocal4)

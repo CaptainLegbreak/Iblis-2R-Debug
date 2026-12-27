@@ -4,11 +4,9 @@ struct Object_1405F3B40;
 struct Object_1409D7940_3;
 struct Object_1409D7940_4;
 struct Object_1409D7940_5;
-struct Object_1409FBE30;
-struct Object_140A426B0;
+struct UNIT;
 struct Object_143EACD00;
 struct Record_1400C5F30;
-struct UNIT;
 struct Object_14053B0F0;
 struct Object_14053B0F0_1;
 struct Object_14053B0F0_2;
@@ -62,9 +60,12 @@ int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_00000001409F5AE0(void*);   // 0x00000001409F5AE0
 int UNITS_GetAnimOrSeqMode(UNIT*);   // 0x00000001409F8F20
 void UNITS_GetShiftedFrameMetrics(UNIT*, int*, int*);   // 0x00000001409FB510
-bool sub_00000001409FBE30(Object_1409FBE30*);   // 0x00000001409FBE30
-int sub_0000000140A426B0(Object_140A426B0*);   // 0x0000000140A426B0
+bool sub_00000001409FBE30(UNIT*);   // 0x00000001409FBE30
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140A426B0(UNIT*);   // 0x0000000140A426B0
+// iblis: differs the types here are placeholders, and the code is the same
 void* ITEMS_GetColor(void*, void*, void*, int);   // 0x0000000140A49020
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140A82780(unsigned char, unsigned int);   // 0x0000000140A82780
 bool sub_0000000140FFCA80();   // 0x0000000140FFCA80
 int sub_00000001410016E0(void*, int, int, int, int, void*);   // 0x00000001410016E0
@@ -124,7 +125,7 @@ int sub_000000014053B0F0(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5
         sub_0000000140490D60(&nLocal1);
         return nLocal15;
     }
-    unsigned char nLocal16 = (unsigned char)sub_00000001409FBE30((Object_1409FBE30*)pArg1);
+    unsigned char nLocal16 = (unsigned char)sub_00000001409FBE30((UNIT*)pArg1);
     int nLocal18;
     int nLocal17;
     UNITS_GetShiftedFrameMetrics((UNIT*)pArg1, &nLocal17, &nLocal18);
@@ -135,7 +136,7 @@ int sub_000000014053B0F0(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5
         pLocal20 = sub_00000001416D3EA0(nLocal19 - 1);
     }
     int nLocal21 = nLocal16;
-    switch (sub_0000000140A426B0((Object_140A426B0*)pArg1))
+    switch (sub_0000000140A426B0((UNIT*)pArg1))
     {
     case 0:
     {

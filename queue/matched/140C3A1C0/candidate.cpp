@@ -1,10 +1,8 @@
 // Holy Bolt's hit: heals the owner's side, hits the kinds of unit its parameters name.
 struct D2SeedStrc;
-struct Object_1401B5340;
-struct Object_140C9DA60;
-struct Object_140C9DB50;
-struct Record_1400C5F30;
 struct UNIT;
+struct D2GameStrc;
+struct Record_1400C5F30;
 // iblis: std:c++17
 struct D2GameStrc
 {
@@ -33,17 +31,24 @@ int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
-int sub_0000000140C9DA60(Object_140C9DA60*, UNIT*, UNIT*, int);   // 0x0000000140C9DA60
-int SUNIT_CanAllyBeTargetedBySkill(Object_140C9DB50*, void*, void*, int);   // 0x0000000140C9DB50
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140C9DA60(D2GameStrc*, UNIT*, UNIT*, int);   // 0x0000000140C9DA60
+// iblis: differs the types here are placeholders, and the code is the same
+int SUNIT_CanAllyBeTargetedBySkill(D2GameStrc*, void*, void*, int);   // 0x0000000140C9DB50
+// iblis: differs the types here are placeholders, and the code is the same
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int MISSMODE_RollDamageValue(void*, int, int, int);   // 0x0000000140C31E50
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 void UNITS_SetOverlay(void*, unsigned int, int);   // 0x00000001409FFC40
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_0000000140ADBC60(UNIT*);   // 0x0000000140ADBC60
 int sub_0000000140ADBBB0(UNIT*);   // 0x0000000140ADBBB0
@@ -60,13 +65,13 @@ int MISSMODE_SrvHit07_HolyBolt_FistOfTheHeavenBolt(D2GameStrc* ptGame, UNIT* hMi
     int nSkillId = sub_0000000140AF0260(hMissile);
     int nLevel = sub_0000000140AF0030(hMissile);
     UNIT* hOwner = SUNIT_GetOwner(ptGame, hMissile);
-    if (ptMissilesTxt->dwHitPar[0] && hOwner && (sub_0000000140C9DA60((Object_140C9DA60*)ptGame, hOwner, hTarget, nSkillId) || SUNIT_CanAllyBeTargetedBySkill((Object_140C9DB50*)ptGame, hOwner, hTarget, nSkillId)))
+    if (ptMissilesTxt->dwHitPar[0] && hOwner && (sub_0000000140C9DA60((D2GameStrc*)ptGame, hOwner, hTarget, nSkillId) || SUNIT_CanAllyBeTargetedBySkill((D2GameStrc*)ptGame, hOwner, hTarget, nSkillId)))
     {
         const D2SkillsTxt* ptSkill = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
         if (!ptSkill)
             return 1;
-        int nMinimum = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hOwner, ptSkill->dwMinCalc[0], nSkillId, nLevel) << 8;
-        int nMaximum = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hOwner, ptSkill->dwMinCalc[1], nSkillId, nLevel) << 8;
+        int nMinimum = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hOwner, ptSkill->dwMinCalc[0], nSkillId, nLevel) << 8;
+        int nMaximum = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hOwner, ptSkill->dwMinCalc[1], nSkillId, nLevel) << 8;
         int nHealing = sub_0000000140491100(UNITS_GetSeed(hMissile), nMaximum - nMinimum) + nMinimum;
         if (nHealing <= 0)
             nHealing = MISSMODE_RollDamageValue(hMissile, 21, 22, -1);

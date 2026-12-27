@@ -7,7 +7,7 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Object_140C317D0;
-struct Object_140C317D0_1;
+struct D2GameStrc;
 struct UNIT;
 struct Object_140C31AD0;
 struct Object_140C31AD0
@@ -19,7 +19,8 @@ struct Object_140C31AD0
 };
 
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int sub_0000000140C317D0(Object_140C317D0_1*, UNIT*, void*, UNIT*, Object_140C317D0*);   // 0x0000000140C317D0
+int sub_0000000140C317D0(D2GameStrc*, UNIT*, void*, UNIT*, Object_140C317D0*);   // 0x0000000140C317D0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140C31AD0
 int sub_0000000140C31AD0(unsigned char nArg1, void* pArg2, void* pArg3)
@@ -39,7 +40,7 @@ int sub_0000000140C31AD0(unsigned char nArg1, void* pArg2, void* pArg3)
     default:
         return 0;
     }
-    if (!sub_0000000140C317D0((Object_140C317D0_1*)pLocal1->p00, (UNIT*)pLocal1->p08, pLocal1->p10, (UNIT*)pArg2, (Object_140C317D0*)pLocal1->p18))
+    if (!sub_0000000140C317D0((D2GameStrc*)pLocal1->p00, (UNIT*)pLocal1->p08, pLocal1->p10, (UNIT*)pArg2, (Object_140C317D0*)pLocal1->p18))
     {
         return 0;
     }

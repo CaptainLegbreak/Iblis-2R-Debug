@@ -2,8 +2,6 @@
 
 struct D2DynamicPathStrc;
 struct D2PlayerDataStrc;
-struct Object_1409E9060;
-struct Object_1409E9090;
 struct Object_1409EA830;
 struct Object_1409EA860;
 struct ROOM;
@@ -12,16 +10,19 @@ struct UNIT;
 struct D2PlayerDataStrc
 {
     char _unk0x00[0x1C0];
-    int n1C0;                               // 0x1C0
-    int n1C4;                               // 0x1C4
+    int dwAntiCheatDestX;               // 0x1C0
+    int dwAntiCheatDestY;               // 0x1C4
 };
 
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 int sub_000000014090D6E0(void*, int, int);   // 0x000000014090D6E0
-int sub_00000001409E9060(Object_1409E9060*);   // 0x00000001409E9060
-int sub_00000001409E9090(Object_1409E9090*);   // 0x00000001409E9090
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_00000001409E9060(D2DynamicPathStrc*);   // 0x00000001409E9060
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_00000001409E9090(D2DynamicPathStrc*);   // 0x00000001409E9090
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409EA830(Object_1409EA830*);   // 0x00000001409EA830
 int sub_00000001409EA860(Object_1409EA860*);   // 0x00000001409EA860
 D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
@@ -56,8 +57,8 @@ int sub_0000000140ED5350(void* pArg1, UNIT* pArg2, void* pArg3, UNIT* pArg4, int
         int nLocal10 = UnitGetGameX(pArg2);
         ROOM* pLocal11 = UnitGetRoom(pArg2);
         int nLocal12 = sub_000000014090D6E0(pLocal11, nLocal10, nLocal9);
-        int nLocal13 = sub_00000001409E9060((Object_1409E9060*)pLocal1);
-        int nLocal14 = sub_00000001409E9090((Object_1409E9090*)pLocal1);
+        int nLocal13 = sub_00000001409E9060((D2DynamicPathStrc*)pLocal1);
+        int nLocal14 = sub_00000001409E9090((D2DynamicPathStrc*)pLocal1);
         int nLocal15 = sub_00000001409EA830((Object_1409EA830*)pLocal1);
         int nLocal16 = sub_00000001409EA860((Object_1409EA860*)pLocal1);
         bool bLocal17 = sub_0000000140C9E810(pArg4);
@@ -72,7 +73,7 @@ int sub_0000000140ED5350(void* pArg1, UNIT* pArg2, void* pArg3, UNIT* pArg4, int
             nLocal18 = 1;
         if (nLocal2 > 50)
             nLocal18 = 3;
-        if ((unsigned int)sub_0000000140E900A0(pArg2, pLocal4->n1C0, pLocal4->n1C4) < 28 && (nLocal18 == 1 && nLocal2 < 30 || nLocal18 == 2))
+        if ((unsigned int)sub_0000000140E900A0(pArg2, pLocal4->dwAntiCheatDestX, pLocal4->dwAntiCheatDestY) < 28 && (nLocal18 == 1 && nLocal2 < 30 || nLocal18 == 2))
             nLocal18 = 4;
         if (nArg7 != 0 && nLocal18 == 2)
             return 0;

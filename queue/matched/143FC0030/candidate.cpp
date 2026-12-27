@@ -16,7 +16,7 @@ struct Object_14041E610;
 struct Object_1406427E0;
 struct Object_140728670;
 struct Object_14090BA80;
-struct Object_1409F4150;
+struct UNIT;
 struct Object_1437ABD90;
 struct Object_143FBF9C0;
 struct Object_143FC2900;
@@ -25,7 +25,6 @@ struct Object_143FC2AB0_1;
 struct Object_143FC2D40_1;
 struct Object_143FC2D80;
 struct ROOM;
-struct UNIT;
 struct Object_143FC0030;
 struct Object_143FC0030_1;
 struct Object_143FC0030_2;
@@ -156,6 +155,7 @@ void* sub_0000000140642760();   // 0x0000000140642760
 bool sub_00000001406427E0(Object_1406427E0*, void*);   // 0x00000001406427E0
 void sub_00000001406BCED0(int*, int*);   // 0x00000001406BCED0
 bool sub_00000001406BD0A0(void*, void*, void*, int, int, unsigned char);   // 0x00000001406BD0A0
+// iblis: differs the pointer types here are ours, and the code is the same
 bool sub_00000001406BD760(unsigned char);   // 0x00000001406BD760
 void sub_0000000140728670(Object_140728670*, void*);   // 0x0000000140728670
 void DUNGEON_GetAdjacentRoomsListFromRoom(Object_14090BA80*, void**, int*);   // 0x000000014090BA80
@@ -163,7 +163,8 @@ void* sub_000000014090E170(void*);   // 0x000000014090E170
 int sub_00000001409F3980(UNIT*, unsigned int);   // 0x00000001409F3980
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-UNIT* sub_00000001409F4150(Object_1409F4150*);   // 0x00000001409F4150
+UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
+// iblis: differs the pointer types here are ours, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* sub_0000000140AFD6F0(void*, void*);   // 0x0000000140AFD6F0
 void sub_0000000140FAEBB0(void*, void*);   // 0x0000000140FAEBB0
@@ -177,11 +178,13 @@ void sub_00000001437ABD90(Object_1437ABD90*, long long);   // 0x00000001437ABD90
 bool sub_0000000143FBF860(void*, Object_143FBF9C0*, unsigned char);   // 0x0000000143FBF860
 bool sub_0000000143FBFAC0(void*, Object_14041E610*, int, int, unsigned char);   // 0x0000000143FBFAC0
 bool sub_0000000143FBFC40(void*, void*, int, int, int, int, int);   // 0x0000000143FBFC40
+// iblis: differs the pointer types here are ours, and the code is the same
 void sub_0000000143FC11F0(void*, void*);   // 0x0000000143FC11F0
 void sub_0000000143FC26D0(void*, void*, unsigned char);   // 0x0000000143FC26D0
 void* sub_0000000143FC2900(Object_143FC2900*);   // 0x0000000143FC2900
 bool sub_0000000143FC2AB0(Object_143FC2AB0*, Object_143FC2AB0_1*);   // 0x0000000143FC2AB0
 void* sub_0000000143FC2B30(void*, void*);   // 0x0000000143FC2B30
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000143FC2D80(Object_143FC2D80*);   // 0x0000000143FC2D80
 void* sub_0000000143FC30F0(void*);   // 0x0000000143FC30F0
 void sub_0000000143FC3110(void*);   // 0x0000000143FC3110
@@ -224,7 +227,7 @@ void sub_0000000143FC0030(Object_143FC0030* pArg1)
         for (; nLocal12 < (unsigned int)nLocal4; ++nLocal12)
         {
             void* pLocal13 = sub_000000014090E170((void*)((long long*)pLocal3)[nLocal12]);
-            for (; pLocal13; pLocal13 = sub_00000001409F4150((Object_1409F4150*)pLocal13))
+            for (; pLocal13; pLocal13 = sub_00000001409F4150((UNIT*)pLocal13))
             {
                 if (!sub_00000001409F3980((UNIT*)pLocal13, 128))
                 {
@@ -361,7 +364,7 @@ void sub_0000000143FC0030(Object_143FC0030* pArg1)
     for (; nLocal61 < (unsigned int)nLocal4; ++nLocal61)
     {
         void* pLocal62 = sub_000000014090E170((void*)((long long*)pLocal3)[nLocal61]);
-        for (; pLocal62; pLocal62 = sub_00000001409F4150((Object_1409F4150*)pLocal62))
+        for (; pLocal62; pLocal62 = sub_00000001409F4150((UNIT*)pLocal62))
         {
             if (!sub_00000001409F3980((UNIT*)pLocal62, 128))
             {

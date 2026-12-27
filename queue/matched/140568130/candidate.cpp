@@ -1,7 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Object_140568D40_4;
-struct Object_140568D40_5;
+struct UNIT;
 struct Object_140571D30;
 struct Object_140568130;
 struct Object_140568130
@@ -35,11 +35,12 @@ extern char g_0000000145C301D2[];   // 0x0000000145C301D2
 extern char g_0000000145C301D3[];   // 0x0000000145C301D3
 extern char g_0000000145C301D7[];   // 0x0000000145C301D7
 extern int g_0000000149DCCDB4;   // 0x0000000149DCCDB4
-void* sub_0000000140335370(void*);   // 0x0000000140335370
-void sub_00000001403353E0(void*, void const*, unsigned long long);   // 0x00000001403353E0
+void* Allocator_143E5C680(void*);   // 0x0000000140335370
+void String_143E5C680(void*, void const*, unsigned long long);   // 0x00000001403353E0
 unsigned char sub_000000014036B020();   // 0x000000014036B020
 bool sub_000000014036B090();   // 0x000000014036B090
-void sub_0000000140568D40(Object_140568D40_4*, Object_140568D40_5*);   // 0x0000000140568D40
+void sub_0000000140568D40(Object_140568D40_4*, UNIT*);   // 0x0000000140568D40
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014056C450(int);   // 0x000000014056C450
 void* sub_0000000140571D30(Object_140571D30*);   // 0x0000000140571D30
 
@@ -55,13 +56,13 @@ void* sub_0000000140568130(Object_140568130* pArg1, int nArg2, int nArg3, int nA
     pArg1->n18 = 0;
     void* pLocal1 = &pArg1->n20;
     unsigned char nLocal2;
-    sub_00000001403353E0(pLocal1, g_0000000145C301D2, (unsigned long long)sub_0000000140335370(&nLocal2));
+    String_143E5C680(pLocal1, g_0000000145C301D2, (unsigned long long)Allocator_143E5C680(&nLocal2));
     void* pLocal3 = &pArg1->n48;
     unsigned char nLocal4;
-    sub_00000001403353E0(pLocal3, g_0000000145C301D3, (unsigned long long)sub_0000000140335370(&nLocal4));
+    String_143E5C680(pLocal3, g_0000000145C301D3, (unsigned long long)Allocator_143E5C680(&nLocal4));
     void* pLocal5 = &pArg1->n70;
     unsigned char nLocal6;
-    sub_00000001403353E0(pLocal5, g_0000000145C301D7, (unsigned long long)sub_0000000140335370(&nLocal6));
+    String_143E5C680(pLocal5, g_0000000145C301D7, (unsigned long long)Allocator_143E5C680(&nLocal6));
     sub_0000000140571D30((Object_140571D30*)(&pArg1->n98));
     sub_0000000140571D30((Object_140571D30*)(&pArg1->n1B8));
     sub_0000000140571D30((Object_140571D30*)(&pArg1->n2D8));

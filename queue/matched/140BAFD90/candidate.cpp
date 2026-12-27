@@ -14,18 +14,14 @@ enum D2ItemCellStrc : unsigned short;
 struct D2ItemCreateStrc;
 struct D2ItemsTable;
 struct Object_1409F4B40;
-struct Object_1409F7650;
+struct UNIT;
 struct Object_1409F7650_1;
-struct Object_1409F84E0;
 struct Object_140A6A010;
 struct Object_140A6A120;
 struct Object_140A74310;
-struct Object_140C09890;
 struct ROOM;
 struct Registry_1409A3300;
-struct UNIT;
 struct Object_140BAFD90;
-struct Object_140BAFD90_1;
 struct Object_140BAFD90_2;
 struct Object_140BAFD90_3;
 struct Object_140BAFD90_4;
@@ -41,12 +37,12 @@ struct Object_140BAFD90
 {
     int n00;                            // 0x00
 };
-struct Object_140BAFD90_1
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    E8 n106;                            // 0x106
+    E8 gameVersion;                     // 0x106
     char _unk0x107[0x21];
-    unsigned short n128;                // 0x128
+    unsigned short wVersion;            // 0x128
 };
 struct Object_140BAFD90_2
 {
@@ -140,7 +136,8 @@ void* sub_00000001409A1B90(void*);   // 0x00000001409A1B90
 void UNITS_SetFlag(UNIT*, int, int);   // 0x00000001409F3AA0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
-void UNITS_GetCoords(Object_1409F7650*, Object_1409F7650_1*);   // 0x00000001409F7650
+void UNITS_GetCoords(UNIT*, Object_1409F7650_1*);   // 0x00000001409F7650
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void sub_00000001409F8860(UNIT*, int);   // 0x00000001409F8860
 int sub_00000001409F8DC0(UNIT*, unsigned char, int);   // 0x00000001409F8DC0
@@ -159,7 +156,8 @@ void sub_0000000140C092D0(int);   // 0x0000000140C092D0
 int sub_0000000140C092F0();   // 0x0000000140C092F0
 void sub_0000000140C09300(int);   // 0x0000000140C09300
 int sub_0000000140C09320();   // 0x0000000140C09320
-void sub_0000000140C099D0(Object_140C09890*, void*, Object_1409F84E0*, ROOM*, int, int);   // 0x0000000140C099D0
+void sub_0000000140C099D0(D2GameStrc*, void*, UNIT*, ROOM*, int, int);   // 0x0000000140C099D0
+// iblis: differs the types here are placeholders, and the code is the same
 bool ITEMMODE_PickUpItem(UNIT*, int, bool, unsigned int, bool, bool);   // 0x0000000140C65B40
 bool sub_0000000140C664A0(void*, void*, void*, void*, void*, unsigned char);   // 0x0000000140C664A0
 void sub_0000000140DD98E0_PlaceItem(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, int);   // 0x0000000140DD98E0
@@ -167,6 +165,7 @@ void sub_0000000140DD98E0_PlaceItem(D2GameStrc*, UNIT*, UNIT*, int, int, int, in
 // iblis: differs the caller passes 4 bytes
 int sub_0000000143776CB0(char*, char*);   // 0x0000000143776CB0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" void* memset(void*, int, unsigned long long);
 int sub_0000000143A6B4B0(char const*);   // 0x0000000143A6B4B0
 int sub_0000000143A6B4E0(void*);   // 0x0000000143A6B4E0
@@ -177,7 +176,7 @@ extern "C" int isalpha(int);
 extern "C" int isdigit(int);
 
 // 0x0000000140BAFD90
-int sub_0000000140BAFD90(Object_140BAFD90_1* pArg1, void* pArg2, void* pArg3)
+int sub_0000000140BAFD90(D2GameStrc* pArg1, void* pArg2, void* pArg3)
 {
     char aLocal1[128];
     sub_0000000140366AB0(aLocal1, pArg3);
@@ -355,7 +354,7 @@ int sub_0000000140BAFD90(Object_140BAFD90_1* pArg1, void* pArg2, void* pArg3)
     {
         nLocal2 = 1;
     }
-    Object_140BAFD90_2* pLocal21 = (Object_140BAFD90_2*)DATATBLS_GetItemsTable((unsigned char)pArg1->n106);
+    Object_140BAFD90_2* pLocal21 = (Object_140BAFD90_2*)DATATBLS_GetItemsTable((unsigned char)pArg1->gameVersion);
     void* pLocal22 = data(&pLocal21->n00);
     unsigned long long nLocal23 = strlen((const char*)pLocal11);
     unsigned long long nLocal24 = 0;
@@ -386,7 +385,7 @@ int sub_0000000140BAFD90(Object_140BAFD90_1* pArg1, void* pArg2, void* pArg3)
             for (; nLocal28 < nLocal2; ++nLocal28)
             {
                 void* pLocal29;
-                UNITS_GetCoords((Object_1409F7650*)pArg2, (Object_1409F7650_1*)(&pLocal29));
+                UNITS_GetCoords((UNIT*)pArg2, (Object_1409F7650_1*)(&pLocal29));
                 Object_140BAFD90_6 tLocal31;
                 void* pLocal30 = sub_0000000140C05420((D2GameStrc*)pArg1, UnitGetRoom((UNIT*)pArg2), (D2CoordStrc*)(&pLocal29), (D2CoordStrc*)(&tLocal31), 1);
                 if (pLocal30)
@@ -395,7 +394,7 @@ int sub_0000000140BAFD90(Object_140BAFD90_1* pArg1, void* pArg2, void* pArg3)
                     memset(&tLocal32, 0, 200);
                     tLocal32.p00 = pArg2;
                     tLocal32.p10 = pArg1;
-                    tLocal32.n3A = pArg1->n128;
+                    tLocal32.n3A = pArg1->wVersion;
                     tLocal32.n20 = sub_00000001403D26B0((void*)nLocal27);
                     tLocal32.n24 = 3;
                     tLocal32.n28 = tLocal31.n00;
@@ -455,10 +454,10 @@ int sub_0000000140BAFD90(Object_140BAFD90_1* pArg1, void* pArg2, void* pArg3)
                                 STATLIST_SetUnitStat(pLocal38, 70, nLocal3, 0);
                             }
                         }
-                        sub_0000000140C099D0((Object_140C09890*)pArg1, 0, (Object_1409F84E0*)pLocal38, (ROOM*)pLocal30, tLocal31.n00, tLocal31.n04);
+                        sub_0000000140C099D0((D2GameStrc*)pArg1, 0, (UNIT*)pLocal38, (ROOM*)pLocal30, tLocal31.n00, tLocal31.n04);
                         if (nLocal8 >= 0)
                         {
-                            int nLocal39 = sub_00000001409F8DC0((UNIT*)pArg2, *(unsigned char*)((char*)&nLocal8 + 0), pArg1->n106 != (E8)1);
+                            int nLocal39 = sub_00000001409F8DC0((UNIT*)pArg2, *(unsigned char*)((char*)&nLocal8 + 0), pArg1->gameVersion != (E8)1);
                             void* pLocal40 = UNITS_GetInventory((Object_1409F4B40*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0xFF3);
                             Object_140BAFD90_8 tLocal41;
                             Object_140BAFD90_9 tLocal42;

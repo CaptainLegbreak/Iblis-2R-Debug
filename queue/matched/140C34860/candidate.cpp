@@ -1,5 +1,5 @@
 // Fires the missile's child missile: with each few levels it reaches further and its frames come closer.
-struct Object_140C30D70;
+struct D2GameStrc;
 struct Record_1400C5F30;
 struct UNIT;
 // iblis: std:c++17
@@ -22,7 +22,8 @@ Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A8
 int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 UNIT* sub_0000000140C345A0(D2GameStrc*, UNIT*, int, int, int, int);   // 0x0000000140C345A0
-int sub_0000000140C30D70(Object_140C30D70*, void*);   // 0x0000000140C30D70
+int sub_0000000140C30D70(D2GameStrc*, void*);   // 0x0000000140C30D70
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140C34860
 int MISSMODE_SrvDo_ChildMissileByLevel(D2GameStrc* ptGame, UNIT* hMissile)
@@ -36,5 +37,5 @@ int MISSMODE_SrvDo_ChildMissileByLevel(D2GameStrc* ptGame, UNIT* hMissile)
     int nRange = ptMissilesTxt->dwPar[0] + (nLevel / nDivisor < 2 ? 2 : nLevel / nDivisor);
     int nFrames = ptMissilesTxt->dwPar[1] - nLevel / nDivisor < 3 ? 3 : ptMissilesTxt->dwPar[1] - nLevel / nDivisor;
     sub_0000000140C345A0(ptGame, hMissile, nRange, nFrames, ptMissilesTxt->awSubMissile[0], 5);
-    return sub_0000000140C30D70((Object_140C30D70*)ptGame, hMissile);
+    return sub_0000000140C30D70((D2GameStrc*)ptGame, hMissile);
 }

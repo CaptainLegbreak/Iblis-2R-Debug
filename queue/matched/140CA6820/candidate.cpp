@@ -1,10 +1,8 @@
 // Makes a common monster of a class near a place, in the room or the part of it that is asked for.
 struct D2SeedStrc;
 struct Object_14090B9F0;
-struct Object_14090D750;
-struct Object_14090DF90;
-struct Object_140C992A0_2;
 struct ROOM;
+struct D2GameStrc;
 struct UNIT;
 // iblis: std:c++17
 struct D2GameStrc
@@ -53,8 +51,8 @@ struct D2RoomCoordsStrc
     int nY;                                 // 0x04
     int nWidth;                             // 0x08
     int nHeight;                            // 0x0C
-    int n10;                                // 0x10
-    int n14;                                // 0x14
+    int nTileX;                         // 0x10
+    int nTileY;                         // 0x14
     int n18;                                // 0x18
     int n1C;                                // 0x1C
 };
@@ -95,7 +93,8 @@ void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
 void* sub_000000014090B9F0(Object_14090B9F0*, void*);   // 0x000000014090B9F0
 void sub_00000001409D1630(int*, int*);   // 0x00000001409D1630
-void* sub_000000014090DF90(Object_14090DF90*);   // 0x000000014090DF90
+void* sub_000000014090DF90(ROOM*);   // 0x000000014090DF90
+// iblis: differs the types here are placeholders, and the code is the same
 void MONSTERSPAWN_FindFloorPosition(D2GameStrc* ptGame, ROOM* hRoom, int* pnX, int* pnY);   // 0x0000000140CA65C0
 // iblis: differs the records it takes are written out in this unit
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
@@ -108,10 +107,12 @@ int sub_000000014090D6E0(ROOM*, int, int);   // 0x000000014090D6E0
 int sub_0000000140EB2C20(unsigned char, int, ROOM*, int, int, int);   // 0x0000000140EB2C20
 unsigned short COLLISION_CheckMaskWithSize(void* hRoom, int nX, int nY, int nSize, int nMask);   // 0x0000000140A355A0
 // iblis: differs it gives the mask it found
-void* sub_0000000140C98E50(int, int, int, int, Object_140C992A0_2*, void*, unsigned short, int, int, void*);   // 0x0000000140C98E50
+void* sub_0000000140C98E50(int, int, int, int, D2GameStrc*, void*, unsigned short, int, int, void*);   // 0x0000000140C98E50
+// iblis: differs the types here are placeholders, and the code is the same
 void MonsterRegion_IncSpawnCount(void** ptRegions, ROOM* hRoom, UNIT* hUnit, int bNoCount);   // 0x0000000140D89F60
 // iblis: differs the records it takes are written out in this unit
-void* sub_000000014090D750(Object_14090D750*, int, int);   // 0x000000014090D750
+void* sub_000000014090D750(ROOM*, int, int);   // 0x000000014090D750
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140CA3CE0(UNIT*, void*);   // 0x0000000140CA3CE0
 void sub_0000000140C9E540(UNIT*, unsigned char, int);   // 0x0000000140C9E540
 void sub_00000001409F4550(void*, int);   // 0x00000001409F4550
@@ -181,7 +182,7 @@ UNIT* D2GAME_SpawnNormalMonster(D2SpawnStrc* ptSpawn)
         nIndex = ptSpawn->ptCoordList->nIndex;
         bIndex = 1;
     }
-    D2SeedStrc* ptSeed = (D2SeedStrc*)sub_000000014090DF90((Object_14090DF90*)hRoom);
+    D2SeedStrc* ptSeed = (D2SeedStrc*)sub_000000014090DF90((ROOM*)hRoom);
     if (!ptSeed)
         return nullptr;
     int nRadius;
@@ -305,7 +306,7 @@ UNIT* D2GAME_SpawnNormalMonster(D2SpawnStrc* ptSpawn)
         tMonster.p08 = ptSpawn->p38;
         D2UnitCreateStrc tCreate = {};
         tCreate.ptMonster = &tMonster;
-        UNIT* hUnit = (UNIT*)sub_0000000140C98E50(1, ptSpawn->nClassId, nFoundX, nFoundY, (Object_140C992A0_2 *)ptSpawn->ptGame, (UNIT*)hRoom, wUnitFlags, ptSpawn->nMode, ptSpawn->n20, &tCreate);
+        UNIT* hUnit = (UNIT*)sub_0000000140C98E50(1, ptSpawn->nClassId, nFoundX, nFoundY, (D2GameStrc *)ptSpawn->ptGame, (UNIT*)hRoom, wUnitFlags, ptSpawn->nMode, ptSpawn->n20, &tCreate);
         if (hUnit)
         {
             int bNoCount = wFlags & 8;
@@ -316,7 +317,7 @@ UNIT* D2GAME_SpawnNormalMonster(D2SpawnStrc* ptSpawn)
             if (ptSpawn->ptCoordList)
                 ptCoordList = ptSpawn->ptCoordList;
             else
-                ptCoordList = sub_000000014090D750((Object_14090D750*)hRoom, nFoundX, nFoundY);
+                ptCoordList = sub_000000014090D750((ROOM*)hRoom, nFoundX, nFoundY);
             sub_0000000140CA3CE0(hUnit, ptCoordList);
             switch (ptMonsterStats->nAlign)
             {

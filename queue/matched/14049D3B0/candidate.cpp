@@ -3,11 +3,10 @@
 struct D2DynamicPathStrc;
 struct D2SkillStrc;
 struct UNIT;
-struct Object_14049D3B0;
-struct Object_14049D3B0
+struct D2SkillStrc
 {
     char _unk0x00[0x24];
-    int n24;                            // 0x24
+    int nParam1;                        // 0x24
 };
 
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
@@ -50,9 +49,9 @@ void sub_000000014049D3B0(int nArg1, void* pArg2, int nArg3, int nArg4)
     case 18:
     case 45:
     {
-        Object_14049D3B0* pLocal1 = (Object_14049D3B0*)UNITS_GetUsedSkill((UNIT*)pArg2);
+        D2SkillStrc* pLocal1 = (D2SkillStrc*)UNITS_GetUsedSkill((UNIT*)pArg2);
         int nLocal2 = sub_00000001409D54B0(pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp", 778);
-        if (nLocal2 == 266 && pLocal1 && pLocal1->n24 > 1)
+        if (nLocal2 == 266 && pLocal1 && pLocal1->nParam1 > 1)
         {
             break;
         }

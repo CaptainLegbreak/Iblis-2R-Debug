@@ -3,13 +3,13 @@
 struct D2GameStrc;
 struct D2SeedStrc;
 struct UNIT;
-struct Object_140C1E060;
+struct D2MonStatsTxt;
 struct Object_140C1E060_1;
 struct Object_140C1E060_2;
-struct Object_140C1E060
+struct D2MonStatsTxt
 {
     char _unk0x00[0x50];
-    short n50;                          // 0x50
+    short wMonStatsEx;                  // 0x50
 };
 struct Object_140C1E060_2
 {
@@ -23,6 +23,7 @@ struct Object_140C1E060_1
 
 void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 void* sub_000000014040F460(int, int, int, void*, int);   // 0x000000014040F460
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_0000000140912590(UNIT*, int, unsigned short);   // 0x0000000140912590
@@ -83,10 +84,10 @@ int SUNITDMG_IsHitSuccessful(void* pArg1, void* pArg2, int nArg3, int nArg4)
         {
             int nLocal11 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp", 0xCFE);
             unsigned char nLocal12 = UnitGetGameVersion((UNIT const*)pArg2);
-            Object_140C1E060* pLocal13 = (Object_140C1E060*)sub_00000001403A85A0(nLocal12, nLocal11);
-            if (pLocal13 && pLocal13->n50 > 0)
+            D2MonStatsTxt* pLocal13 = (D2MonStatsTxt*)sub_00000001403A85A0(nLocal12, nLocal11);
+            if (pLocal13 && pLocal13->wMonStatsEx > 0)
             {
-                int nLocal14 = pLocal13->n50;
+                int nLocal14 = pLocal13->wMonStatsEx;
                 Object_140C1E060_1 tLocal16;
                 int nLocal15 = sub_0000000140916770((UNIT*)pArg1, 179, &tLocal16, 128);
                 int nLocal17 = 0;

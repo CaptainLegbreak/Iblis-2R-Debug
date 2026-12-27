@@ -6,14 +6,11 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_140C08B10_1;
-struct Object_140C08D80;
-struct Object_140C0CA60_1;
-struct Object_140C0CCF0;
-struct Object_140C0CCF0
+struct D2GameStrc;
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 
 extern unsigned char g_0000000149E9FCD4;   // 0x0000000149E9FCD4
@@ -22,15 +19,18 @@ extern unsigned char g_0000000149E9FCD6;   // 0x0000000149E9FCD6
 extern unsigned char g_0000000149E9FCD7;   // 0x0000000149E9FCD7
 int sub_000000014095E120(unsigned char, int);   // 0x000000014095E120
 int sub_0000000140A45A40(unsigned char, int);   // 0x0000000140A45A40
-int sub_0000000140C08B10(Object_140C08B10_1*, void*, int, int, int);   // 0x0000000140C08B10
-int sub_0000000140C08D80(Object_140C08D80*, void*, int, int, int);   // 0x0000000140C08D80
-int sub_0000000140C0CA60(Object_140C0CA60_1*, void*, int, int, int, int);   // 0x0000000140C0CA60
+int sub_0000000140C08B10(D2GameStrc*, void*, int, int, int);   // 0x0000000140C08B10
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140C08D80(D2GameStrc*, void*, int, int, int);   // 0x0000000140C08D80
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140C0CA60(D2GameStrc*, void*, int, int, int, int);   // 0x0000000140C0CA60
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140C16730(void*, int, int);   // 0x0000000140C16730
 
 // 0x0000000140C0CCF0
-int ITEMS_SelectRandomDropItemId(Object_140C0CCF0* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6)
+int ITEMS_SelectRandomDropItemId(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6)
 {
-    static int s_t149E9FCEC = sub_000000014095E120(pArg1->n106, 0x20646C67);
+    static int s_t149E9FCEC = sub_000000014095E120(pArg1->gameVersion, 0x20646C67);
 #line 378 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp"
     D2_ASSERT_TEXT(s_t149E9FCEC != -1, "snGoldIndex != -1");
     int nItemIndex = s_t149E9FCEC;
@@ -56,20 +56,20 @@ int ITEMS_SelectRandomDropItemId(Object_140C0CCF0* pArg1, void* pArg2, int nArg3
             {
             case 0:
             {
-                nItemIndex = sub_0000000140C08B10((Object_140C08B10_1*)pArg1, pArg2, nArg3, nArg4, nArg5);
+                nItemIndex = sub_0000000140C08B10((D2GameStrc*)pArg1, pArg2, nArg3, nArg4, nArg5);
                 break;
             }
             case 1:
             {
-                nItemIndex = sub_0000000140C08D80((Object_140C08D80*)pArg1, pArg2, nArg3, nArg4, nArg5);
+                nItemIndex = sub_0000000140C08D80((D2GameStrc*)pArg1, pArg2, nArg3, nArg4, nArg5);
                 break;
             }
             case 2:
             {
-                nItemIndex = sub_0000000140C0CA60((Object_140C0CA60_1*)pArg1, pArg2, nArg3, nArg4, nArg5, nArg6);
+                nItemIndex = sub_0000000140C0CA60((D2GameStrc*)pArg1, pArg2, nArg3, nArg4, nArg5, nArg6);
             }
             }
-            if (sub_0000000140A45A40(pArg1->n106, nItemIndex))
+            if (sub_0000000140A45A40(pArg1->gameVersion, nItemIndex))
             {
                 break;
             }
@@ -86,19 +86,19 @@ int ITEMS_SelectRandomDropItemId(Object_140C0CCF0* pArg1, void* pArg2, int nArg3
         {
             if (nLocal8 >= nLocal2 && nLocal8 < nLocal5)
             {
-                nItemIndex = sub_0000000140C08B10((Object_140C08B10_1*)pArg1, pArg2, nArg3, nArg4, nArg5);
+                nItemIndex = sub_0000000140C08B10((D2GameStrc*)pArg1, pArg2, nArg3, nArg4, nArg5);
             }
             else
             {
                 if (nLocal8 >= nLocal5 && nLocal8 < nLocal6)
                 {
-                    nItemIndex = sub_0000000140C08D80((Object_140C08D80*)pArg1, pArg2, nArg3, nArg4, nArg5);
+                    nItemIndex = sub_0000000140C08D80((D2GameStrc*)pArg1, pArg2, nArg3, nArg4, nArg5);
                 }
                 else
                 {
                     if (nLocal8 >= nLocal6 && nLocal8 < 100)
                     {
-                        nItemIndex = sub_0000000140C0CA60((Object_140C0CA60_1*)pArg1, pArg2, nArg3, nArg4, nArg5, nArg6);
+                        nItemIndex = sub_0000000140C0CA60((D2GameStrc*)pArg1, pArg2, nArg3, nArg4, nArg5, nArg6);
                     }
                     else
                     {

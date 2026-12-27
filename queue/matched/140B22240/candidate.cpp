@@ -12,7 +12,6 @@ struct Property;
 struct UNIT;
 struct Unit;
 struct Object_140B22240;
-struct Object_140B22240_1;
 struct Object_140B22240
 {
     char _unk0x00[0x4];
@@ -20,7 +19,7 @@ struct Object_140B22240
     int n08;                            // 0x08
     int n0C;                            // 0x0C
 };
-struct Object_140B22240_1
+struct D2SkillsTxt
 {
     char _unk0x00[0x20A];
     short n20A;                         // 0x20A
@@ -57,7 +56,7 @@ int ITEMMODS_PropertyFunc11(unsigned char nArg1, int nArg2, void* pArg3, void* p
     int nLocal3 = sub_0000000140A407B0((UNIT*)pArg4);
     int nLocal4 = ptProperty->n0C;
     int nLocal5 = sub_0000000140B1C740(nArg1, nLocal4, nLocal3, nLocal1);
-    Object_140B22240_1* pLocal6 = (Object_140B22240_1*)SKILLS_GetSkillsTxtRecord(nArg1, nLocal1);
+    D2SkillsTxt* pLocal6 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nArg1, nLocal1);
 #line 2926 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
     D2_ASSERT_TEXT(pLocal6 && pLocal6->n20A, "ptSkill && ptSkill->nItemEffect != 0");
     int nLocal7 = (nLocal1 << 6) + (nLocal5 & 63);

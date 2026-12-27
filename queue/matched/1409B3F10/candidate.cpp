@@ -3,7 +3,6 @@
 
 struct D2DataTablesStrc;
 struct Object_140B3EEC0_1;
-struct Object_1409B3F10;
 struct Object_1409B3F10_1;
 struct Object_1409B3F10_2;
 struct Object_1409B3F10_3;
@@ -16,7 +15,7 @@ struct BinField
     long long nOffset;
     void* pLink;
 };
-struct Object_1409B3F10
+struct D2DataTablesStrc
 {
     char _unk0x00[0x14B8];
     unsigned char n14B8;                // 0x14B8
@@ -90,7 +89,7 @@ void sub_00000001409B3F10(unsigned char nArg1, unsigned char nArg2)
         {"Dt1Mask", 2, 0, 424, nullptr},
         {"end", 0, 0, 0, nullptr}
     };
-    Object_1409B3F10* pLocal1 = (Object_1409B3F10*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     Object_1409B3F10_1 tLocal2;
     sub_00000001409C4A40(&pLocal1->n14B8, sub_00000001409BC100(&tLocal2, nArg1, (void*)"LvlPrest", aLocal3));
     sub_0000000140947C70(&tLocal2);

@@ -21,7 +21,7 @@ struct Object_140618580_1;
 struct Object_140741AD0;
 struct Object_140741C40;
 struct Object_140744860;
-struct Object_1409D5080;
+struct D2SkillStrc;
 struct Object_1415D8460_1;
 struct ROOM;
 struct Room;
@@ -31,7 +31,7 @@ struct Object_140740770;
 struct Object_140740770_1;
 struct Object_140740770_2;
 struct Object_140740770_3;
-struct Object_140740770_4;
+struct D2SkillsTxt;
 struct Object_140740770_1;
 struct Object_140740770_6;
 struct Object_140740770_7;
@@ -80,7 +80,7 @@ struct Object_140740770_3
 {
     int n00;                            // 0x00
 };
-struct Object_140740770_4
+struct D2SkillsTxt
 {
     short n00;                          // 0x00
     char _unk0x02[0x22];
@@ -154,7 +154,8 @@ bool sub_00000001407430D0(D2AssertSite*, const char*, const void*);   // 0x00000
 void sub_0000000140744860(Object_140744860*, Object_140740770_1);   // 0x0000000140744860
 // iblis: differs a struct is passed by value
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
-int sub_00000001409D5080(Object_1409D5080*, int*, int*, int*, int*);   // 0x00000001409D5080
+int sub_00000001409D5080(D2SkillStrc*, int*, int*, int*, int*);   // 0x00000001409D5080
+// iblis: differs the types here are placeholders, and the code is the same
 void* SKILLS_GetSkillsTxtRecordFromSkill(void*);   // 0x00000001409D5A20
 int SKILLS_GetClassIdFromSkillId(unsigned char, int);   // 0x00000001409D7680
 int sub_00000001409D7780(void*);   // 0x00000001409D7780
@@ -180,7 +181,7 @@ bool sub_0000000140740770(Object_140740770* pArg1, void* pArg2, unsigned char nA
         sub_0000000140741C40((Object_140741C40*)pArg1);
         return false;
     }
-    Object_140740770_4* pLocal5 = (Object_140740770_4*)SKILLS_GetSkillsTxtRecordFromSkill(pArg2);
+    D2SkillsTxt* pLocal5 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(pArg2);
     if (!pLocal5)
     {
 #line 547 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectButtonWidget.cpp"
@@ -238,7 +239,7 @@ bool sub_0000000140740770(Object_140740770* pArg1, void* pArg2, unsigned char nA
         }
     }
     int nLocal11 = -1;
-    if (!sub_00000001409D5080((Object_1409D5080*)pArg2, &nLocal11, 0, 0, &pArg1->nC10))
+    if (!sub_00000001409D5080((D2SkillStrc*)pArg2, &nLocal11, 0, 0, &pArg1->nC10))
     {
         pArg1->nC10 = sub_00000001409D7780(pArg2);
     }

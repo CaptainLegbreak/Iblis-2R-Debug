@@ -1,8 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct D2DataTablesStrc;
-struct Object_14096CD40;
-struct Object_14096CD40
+struct D2DataTablesStrc
 {
     char _unk0x00[0x1320];
     unsigned char n1320;                // 0x1320
@@ -18,7 +17,7 @@ void sub_00000001419D8B70(void*);   // 0x00000001419D8B70
 // 0x000000014096CD40
 void sub_000000014096CD40(unsigned char nArg1)
 {
-    Object_14096CD40* pLocal1 = (Object_14096CD40*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     sub_0000000140998DA0(&pLocal1->n1320);
     sub_00000001409A0570(&pLocal1->n1320);
     sub_00000001419D8B70(pLocal1->p1338);

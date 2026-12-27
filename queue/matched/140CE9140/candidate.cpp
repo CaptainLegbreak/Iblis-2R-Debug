@@ -6,7 +6,7 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_140BC9360_1;
+struct D2GameStrc;
 struct Object_140D23120_2;
 struct Object_140D247A0_2;
 struct Object_140D582D0_2;
@@ -36,7 +36,8 @@ struct Object_140CE9140_3
 
 int sub_00000001409A5180(void**, int, int);   // 0x00000001409A5180
 void sub_00000001409A5220(void**, int, int);   // 0x00000001409A5220
-void* sub_0000000140BC9360(Object_140BC9360_1*, void*);   // 0x0000000140BC9360
+void* sub_0000000140BC9360(D2GameStrc*, void*);   // 0x0000000140BC9360
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140D00D20(void*, void*, void*, void*);   // 0x0000000140D00D20
 void* sub_0000000140D00FE0(void*, void*, void*, void*);   // 0x0000000140D00FE0
 void* sub_0000000140D06F40(void*, void*, void*, void*);   // 0x0000000140D06F40
@@ -57,16 +58,16 @@ int Handle_CCMD_QUESTCOMPLETESEEN(void* pArg1, void* pArg2, void* pArg3, int nAr
         Object_140CE9140_1 tLocal2;
         return sub_0000000140D582D0((Object_140D582D0_2*)sub_0000000140D06F40(&tLocal2, &pArg1, &pArg2, &tLocal1));
     }
-    if (sub_00000001409A5180((void**)sub_0000000140BC9360((Object_140BC9360_1*)pArg1, pArg2), tLocal1.n01, 12))
+    if (sub_00000001409A5180((void**)sub_0000000140BC9360((D2GameStrc*)pArg1, pArg2), tLocal1.n01, 12))
     {
         Object_140CE9140_2 tLocal4;
         return sub_0000000140D247A0((Object_140D247A0_2*)sub_0000000140D00FE0(&tLocal4, &pArg1, &pArg2, &tLocal1));
     }
-    if (!sub_00000001409A5180((void**)sub_0000000140BC9360((Object_140BC9360_1*)pArg1, pArg2), tLocal1.n01, 0))
+    if (!sub_00000001409A5180((void**)sub_0000000140BC9360((D2GameStrc*)pArg1, pArg2), tLocal1.n01, 0))
     {
         Object_140CE9140_3 tLocal6;
         return sub_0000000140D23120((Object_140D23120_2*)sub_0000000140D00D20(&tLocal6, &pArg1, &pArg2, &tLocal1));
     }
-    sub_00000001409A5220((void**)sub_0000000140BC9360((Object_140BC9360_1*)pArg1, pArg2), tLocal1.n01, 12);
+    sub_00000001409A5220((void**)sub_0000000140BC9360((D2GameStrc*)pArg1, pArg2), tLocal1.n01, 12);
     return 0;
 }

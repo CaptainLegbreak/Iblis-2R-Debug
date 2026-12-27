@@ -4,7 +4,7 @@
 
 struct D2SeedStrc;
 struct Local;
-struct Object_140915380;
+struct D2StatListStrc;
 struct Original;
 struct UNIT;
 // iblis: std:c++17
@@ -76,7 +76,8 @@ void* sub_0000000140C1DDE0(UNIT*);   // 0x0000000140C1DDE0
 void sub_0000000140BF2BC0(UNIT* hMonster, int nMode, D2ExtraDamageStrc* ptExtra);   // 0x0000000140BF2BC0
 // iblis: differs the records it takes are written out in this unit
 void* sub_0000000140912C50(void*, int);   // 0x0000000140912C50
-void sub_0000000140915380(unsigned char, Object_140915380*);   // 0x0000000140915380
+void sub_0000000140915380(unsigned char, D2StatListStrc*);   // 0x0000000140915380
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(const UNIT*);   // 0x00000001409F3830
 D2GameStrc* SUNIT_GetGameFromUnit(UNIT*);   // 0x0000000140C9CF50
 GameCreateInfo sub_0000000140C99B60(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140C99B60
@@ -85,6 +86,7 @@ int sub_00000001409136A0(UNIT*);   // 0x00000001409136A0
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_0000000140E77F60(unsigned char nDifficulty, int nPlayers);   // 0x0000000140E77F60
 int DATATBLS_CalculateMonsterStatsByLevel(unsigned char, int, int, int, int, int, void*, int);   // 0x0000000140A8D820
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
 int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
@@ -106,7 +108,7 @@ void MONSTERMODE_UpdateModeAttackStats(UNIT* hMonster, int nMode)
     void* hStatList = sub_0000000140912C50(hMonster, 1);
     if (!hStatList)
         return;
-    sub_0000000140915380(UnitGetGameVersion(hMonster), (Object_140915380*)hStatList);
+    sub_0000000140915380(UnitGetGameVersion(hMonster), (D2StatListStrc*)hStatList);
     D2GameStrc* ptGame = SUNIT_GetGameFromUnit(hMonster);
     const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hMonster);
     int nDifficulty = gameCreateInfo.bDifficultyLevel;

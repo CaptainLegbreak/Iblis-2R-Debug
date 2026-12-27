@@ -1,9 +1,9 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct Object_140C696E0;
-struct Object_140C69D20;
+struct D2ItemSpotStrc;
 struct UNIT;
-struct Object_140C69D20
+struct D2ItemSpotStrc
 {
     int n00;                                // 0x00
     int n04;                                // 0x04
@@ -42,10 +42,11 @@ bool sub_0000000140C696E0(Object_140C696E0*, int);   // 0x0000000140C696E0
 bool sub_0000000140C698C0(void*, void*);   // 0x0000000140C698C0
 // iblis: differs this caller does not show the class behind the pointer
 bool sub_0000000140C69BC0(void*, void*, void*, void*, void*);   // 0x0000000140C69BC0
+// iblis: differs the types here are placeholders, and the code is the same
 void LOGMANAGER_LogWritePrefixedLine(char const*, char const*, ...);   // 0x0000000141962FC0
 
 // 0x0000000140C69D20
-bool sub_0000000140C69D20(Object_140C696E0* pArg1, UNIT* pArg2, Object_140C69D20* pArg3)
+bool sub_0000000140C69D20(Object_140C696E0* pArg1, UNIT* pArg2, D2ItemSpotStrc* pArg3)
 {
     if (pArg3->n00 == 4)
         return !pArg1->p1C78;

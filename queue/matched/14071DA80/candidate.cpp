@@ -3,9 +3,8 @@
 #include "D2Assert.h"
 
 struct D2SkillsTxt;
-struct Object_1401B5340;
-struct Object_14057F5D0;
 struct UNIT;
+struct Object_14057F5D0;
 struct Object_14057F5D0
 {
     int n00;                                // 0x00
@@ -34,11 +33,13 @@ int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int sub_0000000140704960(UNIT*, int*, int*);   // 0x0000000140704960
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014071DA80
 int sub_000000014071DA80(UNIT* pArg1, int nArg2, int nArg3)
@@ -94,7 +95,7 @@ int sub_000000014071DA80(UNIT* pArg1, int nArg2, int nArg3)
     }
     else if (nLocal6 < 0 && nLocal7 == 0)
         nLocal10 = -nLocal8;
-    int nLocal11 = sub_0000000140AE7590(ver, (Object_1401B5340*)pArg1, pLocal1->an190[0], nArg2, nArg3);
+    int nLocal11 = sub_0000000140AE7590(ver, (UNIT*)pArg1, pLocal1->an190[0], nArg2, nArg3);
     nLocal6 -= nLocal9 * (nLocal11 / 2);
     nLocal7 -= nLocal10 * (nLocal11 / 2);
     Object_14057F5D0 tLocal12;

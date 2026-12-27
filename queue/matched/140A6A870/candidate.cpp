@@ -16,7 +16,7 @@ struct VerifySite
         static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
         return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
 
-struct Object_140A6A870;
+struct D2InventoryStrc;
 struct Object_140A6A870_1;
 struct Object_140A6A870_1
 {
@@ -29,7 +29,7 @@ struct Object_140A6A870_1
     int _unk0x0C;
     Object_140A6A870_1* p10;                // 0x10
 };
-struct Object_140A6A870
+struct D2InventoryStrc
 {
     char _unk0x00[0x68];
     Object_140A6A870_1* p68;                // 0x68
@@ -42,7 +42,7 @@ void* sub_0000000140A7B0A0(void*);   // 0x0000000140A7B0A0
 void* sub_0000000141A00380();   // 0x0000000141A00380
 
 // 0x0000000140A6A870
-void* sub_0000000140A6A870(Object_140A6A870* pArg1, int nArg2, int nArg3, unsigned char nArg4, unsigned char nArg5, unsigned char nArg6)
+void* sub_0000000140A6A870(D2InventoryStrc* pArg1, int nArg2, int nArg3, unsigned char nArg4, unsigned char nArg5, unsigned char nArg6)
 {
     void* stash = sub_0000000140A6AB90(pArg1, nArg2);
 #line 923 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"

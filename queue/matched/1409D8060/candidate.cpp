@@ -3,7 +3,7 @@
 struct D2SkillStrc;
 struct UNIT;
 struct Object_1409D8060;
-struct Object_1409D8060_1;
+struct D2SkillsTxt;
 struct Object_1409D8060_2;
 struct Object_1409D8060_3;
 struct Object_1409D8060_4;
@@ -15,7 +15,7 @@ struct Object_1409D8060_2
 {
     char _unk0x00[0x6];
 };
-struct Object_1409D8060_1
+struct D2SkillsTxt
 {
     char _unk0x00[0x34];
     char n34;                           // 0x34
@@ -59,7 +59,7 @@ int sub_00000001409D8060(void* pArg1, void* pArg2, void* pArg3, int nArg4, Objec
     {
         return 0;
     }
-    Object_1409D8060_1* pLocal1 = (Object_1409D8060_1*)SKILLS_GetSkillsTxtRecordFromSkill(pArg3);
+    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(pArg3);
     if (!pLocal1)
     {
         return 0;

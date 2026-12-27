@@ -7,9 +7,9 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Object_140472C10;
-struct Object_140C84800;
+struct D2ClientStrc;
 struct Object_140C84800_1;
-struct Object_140C84800
+struct D2ClientStrc
 {
     char _unk0x00[0x764];
     unsigned char n764;                 // 0x764
@@ -24,12 +24,14 @@ struct Object_140C84800_1
 };
 
 extern char g_0000000149EA98E0[];   // 0x0000000149EA98E0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140472C10(Object_140472C10*, void*, void*);   // 0x0000000140472C10
 int ClientGetID(void*);   // 0x0000000140C82180
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x0000000140C84800
-void ClientSetQueuedPacketData(Object_140C84800* ptClient, void* pArg2, int nArg3, int nArg4)
+void ClientSetQueuedPacketData(D2ClientStrc* ptClient, void* pArg2, int nArg3, int nArg4)
 {
 #line 262 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     D2_ASSERT_TEXT(ptClient, "ptClient");

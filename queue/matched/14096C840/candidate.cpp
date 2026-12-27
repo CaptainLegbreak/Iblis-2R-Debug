@@ -20,7 +20,6 @@ struct D2AssertSite;
 struct D2DataTablesStrc;
 struct Object_1409998F0_1;
 struct Object_1419D8AB0;
-struct Object_14096C840;
 struct Object_14096C840_1;
 struct Object_14096C840_2;
 struct Object_14096C840_3;
@@ -33,7 +32,7 @@ struct BinField
     long long nOffset;
     void* pLink;
 };
-struct Object_14096C840
+struct D2DataTablesStrc
 {
     char _unk0x00[0x1300];
     unsigned char n1300;                // 0x1300
@@ -83,7 +82,7 @@ void sub_00000001419D9570(void*, void*);   // 0x00000001419D9570
 // 0x000000014096C840
 void sub_000000014096C840(unsigned char nArg1)
 {
-    Object_14096C840* pLocal1 = (Object_14096C840*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     BinField aLocal3[] = 
     {
         {"Name", 19, 5, 0, &pLocal1->p1318},

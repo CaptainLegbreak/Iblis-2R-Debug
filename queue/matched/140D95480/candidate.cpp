@@ -3,7 +3,7 @@
 
 struct Object_140D95480;
 struct Object_140D95480_1;
-struct Object_140D99CE0_1;
+struct D2GameStrc;
 struct Room;
 struct Object_140D95480_1
 {
@@ -17,7 +17,7 @@ struct Object_140D95480
     int n04;                                // 0x04
     int n08;                                // 0x08
 };
-struct Object_140D99CE0_1
+struct D2GameStrc
 {
     char _unk0x00[0x106];
     unsigned char gameVersion;              // 0x106
@@ -30,13 +30,17 @@ int sub_000000014090C740(void*);   // 0x000000014090C740
 int sub_000000014090C7A0(void*);   // 0x000000014090C7A0
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 int sub_000000014090D3B0(void*);   // 0x000000014090D3B0
-int sub_000000014090D4E0(unsigned char, void*, int);   // 0x000000014090D4E0
+int DUNGEON_GetNumberOfPopulatedRoomsInLevel(unsigned char, void*, int);   // 0x000000014090D4E0
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000140BA3D00(void*, void*);   // 0x0000000140BA3D00
+// iblis: differs the pointer types here are ours, and the code is the same
 int sub_0000000140D95230(void*, void*, void*, int);   // 0x0000000140D95230
-void* sub_0000000140D99CE0(Object_140D99CE0_1*, int);   // 0x0000000140D99CE0
+// iblis: differs the pointer types here are ours, and the code is the same
+void* sub_0000000140D99CE0(D2GameStrc*, int);   // 0x0000000140D99CE0
+// iblis: differs the pointer types here are ours, and the code is the same
 
 // 0x0000000140D95480
-int sub_0000000140D95480(Object_140D99CE0_1* ptGame, Room* pArg2, Object_140D95480_1* pArg3)
+int sub_0000000140D95480(D2GameStrc* ptGame, Room* pArg2, Object_140D95480_1* pArg3)
 {
     if (sub_000000014090C7A0(pArg2))
         return 0;
@@ -57,7 +61,7 @@ int sub_0000000140D95480(Object_140D99CE0_1* ptGame, Room* pArg2, Object_140D954
         void* pLocal2 = &ptGame->n190;
         void* pLocal3 = *(void**)sub_0000000140BA3D00(pLocal2, (void*)(unsigned long long)(unsigned int)pLocal1->n00);
         unsigned char nLocal4 = ptGame->gameVersion;
-        pLocal1->n08 = sub_000000014090D4E0(nLocal4, pLocal3, eLevelId);
+        pLocal1->n08 = DUNGEON_GetNumberOfPopulatedRoomsInLevel(nLocal4, pLocal3, eLevelId);
     }
     ++pLocal1->n04;
     if (pArg3->n178 != 0 && sub_0000000140D95230(ptGame, pArg2, pLocal1, pArg3->n178) == 1)

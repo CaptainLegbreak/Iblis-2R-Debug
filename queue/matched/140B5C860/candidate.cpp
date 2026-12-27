@@ -7,7 +7,7 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_140B5B080;
+struct D2DrlgLevelStrc;
 struct Object_140B5C860;
 struct Object_140B5C860
 {
@@ -18,9 +18,11 @@ struct Object_140B5C860
 };
 
 void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409A7A00();   // 0x00000001409A7A00
 void sub_00000001409AC000();   // 0x00000001409AC000
-void* sub_0000000140B5B080(Object_140B5B080*, int);   // 0x0000000140B5B080
+void* sub_0000000140B5B080(D2DrlgLevelStrc*, int);   // 0x0000000140B5B080
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140B5BBD0(void*, int, int);   // 0x0000000140B5BBD0
 extern "C" void* memset(void*, int, unsigned long long);
 extern "C" void exit(int);
@@ -89,8 +91,8 @@ void sub_0000000140B5C860(Object_140B5C860* pArg1)
     {
         if (aLocal5[nLocal4])
         {
-            sub_0000000140B5B080((Object_140B5B080*)aLocal5[nLocal4], (nLocal4 / 15 + nLocal2) % 4);
+            sub_0000000140B5B080((D2DrlgLevelStrc*)aLocal5[nLocal4], (nLocal4 / 15 + nLocal2) % 4);
         }
     }
-    sub_0000000140B5B080((Object_140B5B080*)pLocal1, 4);
+    sub_0000000140B5B080((D2DrlgLevelStrc*)pLocal1, 4);
 }

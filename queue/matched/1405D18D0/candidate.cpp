@@ -6,12 +6,11 @@ struct Object_1403D46C0;
 struct Object_1405D9480;
 struct Object_1405DA930;
 struct Object_140914A00;
-struct Object_140916320;
+struct D2StatStrc;
 struct UNIT;
 struct Object_1405D18D0;
 struct Object_1405D18D0_1;
 struct Object_1405D18D0_2;
-struct Object_1405D18D0_3;
 struct Object_1405D18D0_4;
 struct Object_1405D18D0_5;
 struct Object_1405D18D0_6;
@@ -54,10 +53,10 @@ struct Object_1405D18D0_2
     int n28;                            // 0x28
     int n2C;                            // 0x2C
 };
-struct Object_1405D18D0_3
+struct UNIT
 {
     char _unk0x00[0xD8];
-    void* pD8;                          // 0xD8
+    void* pGame;                        // 0xD8
 };
 struct Object_1405D18D0_4
 {
@@ -127,8 +126,11 @@ void sub_00000001405DE490(void*, void*);   // 0x00000001405DE490
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int sub_0000000140914A00(Object_140914A00*);   // 0x0000000140914A00
 int StatsGetStatsInList(void*, void*, int);   // 0x00000001409156D0
-int sub_0000000140916320(unsigned char, void*, Object_140916320*);   // 0x0000000140916320
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140916320(unsigned char, void*, D2StatStrc*);   // 0x0000000140916320
+// iblis: differs the types here are placeholders, and the code is the same
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void* DEBUG_GetUnitFromTypeAndGUID(int, int);   // 0x0000000140BC4CB0
@@ -141,7 +143,7 @@ void sub_00000001405D18D0(unsigned char nArg1)
     void* pLocal1 = sub_000000014039CEC0(sub_0000000140367E00());
     if (pLocal1)
     {
-        if (StatsGetState((UNIT*)pLocal1, 121))
+        if (StatsGetState_1409D1C80((UNIT*)pLocal1, 121))
         {
             void* pLocal2 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pLocal1, 121);
             int nLocal3 = sub_0000000140914A00((Object_140914A00*)pLocal2);
@@ -149,7 +151,7 @@ void sub_00000001405D18D0(unsigned char nArg1)
             g_0000000149969930 = nLocal3;
         }
         Object_1405D18D0_2 tLocal12;
-        if (StatsGetState((UNIT*)pLocal1, 185))
+        if (StatsGetState_1409D1C80((UNIT*)pLocal1, 185))
         {
             void* pLocal4 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pLocal1, 185);
             Object_1405D18D0 tLocal6;
@@ -159,7 +161,7 @@ void sub_00000001405D18D0(unsigned char nArg1)
             {
                 unsigned short nLocal8 = (unsigned short)(tLocal6.a00[nLocal7].n00 & 0xFFFF);
                 int nLocal9 = nLocal8;
-                int nLocal10 = sub_0000000140916320(nArg1, pLocal4, (Object_140916320*)(&tLocal6.a00[nLocal7]));
+                int nLocal10 = sub_0000000140916320(nArg1, pLocal4, (D2StatStrc*)(&tLocal6.a00[nLocal7]));
                 int nLocal11 = (nLocal10 - sub_0000000140367DA0()) / 40;
                 sub_00000001405D9480((Object_1405D9480*)(&tLocal12));
                 tLocal12.n00 = 1;
@@ -180,18 +182,18 @@ void sub_00000001405D18D0(unsigned char nArg1)
         {
             pLocal16 = 0;
         }
-        Object_1405D18D0_3* pLocal17 = (Object_1405D18D0_3*)pLocal16;
+        UNIT* pLocal17 = (UNIT*)pLocal16;
         if (pLocal17)
         {
-            Object_1405D18D0_4* pLocal18 = (Object_1405D18D0_4*)pLocal17->pD8;
-            if (StatsGetState((UNIT*)pLocal17, 121))
+            Object_1405D18D0_4* pLocal18 = (Object_1405D18D0_4*)pLocal17->pGame;
+            if (StatsGetState_1409D1C80((UNIT*)pLocal17, 121))
             {
                 void* pLocal19 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pLocal17, 121);
                 int nLocal20 = sub_0000000140914A00((Object_140914A00*)pLocal19) - pLocal18->n170;
                 *(unsigned char*)g_0000000149969928 = 0;
                 g_0000000149969934 = nLocal20;
             }
-            if (StatsGetState((UNIT*)pLocal17, 185))
+            if (StatsGetState_1409D1C80((UNIT*)pLocal17, 185))
             {
                 void* pLocal21 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pLocal17, 185);
                 Object_1405D18D0_5 tLocal23;
@@ -201,7 +203,7 @@ void sub_00000001405D18D0(unsigned char nArg1)
                 {
                     unsigned short nLocal25 = (unsigned short)(tLocal23.a00[nLocal24].n00 & 0xFFFF);
                     int nLocal26 = nLocal25;
-                    int nLocal27 = sub_0000000140916320(nArg1, pLocal21, (Object_140916320*)(&tLocal23.a00[nLocal24])) - pLocal18->n170;
+                    int nLocal27 = sub_0000000140916320(nArg1, pLocal21, (D2StatStrc*)(&tLocal23.a00[nLocal24])) - pLocal18->n170;
                     unsigned char nLocal28 = 0;
                     void* pLocal29 = &s_t149E80900;
                     Object_1405D18D0_7* pLocal30 = (Object_1405D18D0_7*)sub_00000001405DDA80(pLocal29);

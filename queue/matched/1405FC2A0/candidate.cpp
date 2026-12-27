@@ -3,7 +3,7 @@
 struct Object_1405FBD60;
 struct Object_1405FBD60_1;
 struct Object_1405FC2A0;
-struct Object_140B193E0;
+struct D2HoverTextStrc;
 struct Object_1405FC2A0
 {
     int n00;                                // 0x00
@@ -27,16 +27,20 @@ extern int g_0000000149E81604;   // 0x0000000149E81604
 extern int g_0000000149E8161C;   // 0x0000000149E8161C
 void* sub_00000001405FB8A0(void*, int);   // 0x00000001405FB8A0
 void TEXT_FreeTextBox(void*);   // 0x00000001405FB9C0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001405FBD60(Object_1405FBD60*, Object_1405FBD60_1*);   // 0x00000001405FBD60
 void TEXT_AdjustTextPos(void*, void*);   // 0x00000001405FBEC0
+// iblis: differs the types here are placeholders, and the code is the same
 bool TEXT_PlaceHoverRect(void*, int);   // 0x00000001405FBF10
 void sub_00000001409F3B40(void*, void*);   // 0x00000001409F3B40
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140B19370(void*);   // 0x0000000140B19370
-int sub_0000000140B193E0(Object_140B193E0*);   // 0x0000000140B193E0
+int sub_0000000140B193E0(D2HoverTextStrc*);   // 0x0000000140B193E0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001416D0C20(int);   // 0x00000001416D0C20
 
 // 0x00000001405FC2A0
-void sub_00000001405FC2A0(void* pArg1, Object_140B193E0* pArg2, void* pArg3, Object_1405FC2A0* pArg4)
+void sub_00000001405FC2A0(void* pArg1, D2HoverTextStrc* pArg2, void* pArg3, Object_1405FC2A0* pArg4)
 {
     if ((unsigned int)g_0000000149E81604 > sub_0000000140B193E0(pArg2))
     {

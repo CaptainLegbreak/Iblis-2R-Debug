@@ -1,6 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_140BF3980;
+struct D2GameStrc;
 struct Object_140BF3980_1;
 struct UNIT;
 struct Object_140BF3980_1
@@ -10,24 +10,26 @@ struct Object_140BF3980_1
     UNIT* p08;                              // 0x08
     int n10;                                // 0x10
 };
-struct Object_140BF3980
+struct D2GameStrc
 {
     char _unk0x00[0x170];
-    int n170;                               // 0x170
+    int nFrame;                         // 0x170
     char _unk0x174[0x1A91C];
     unsigned char n1AA90;                   // 0x1AA90
 };
 
 int sub_00000001409A1EA0(void*, int, int, int, ...);   // 0x00000001409A1EA0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409A20F0(void*, int, int, int, int, int, int, int, int);   // 0x00000001409A20F0
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void sub_0000000140C040C0(void*);   // 0x0000000140C040C0
 
 // 0x0000000140BF3980
-void sub_0000000140BF3980(Object_140BF3980* pArg1, Object_140BF3980_1* pArg2, UNIT* pArg3, void* pArg4)
+void sub_0000000140BF3980(D2GameStrc* pArg1, Object_140BF3980_1* pArg2, UNIT* pArg3, void* pArg4)
 {
-    int nLocal1 = pArg1->n170;
+    int nLocal1 = pArg1->nFrame;
     int nLocal2 = UnitGetType(pArg3);
     int nLocal3 = UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp", 638);
     int nLocal4 = pArg2->n00;
@@ -46,7 +48,7 @@ void sub_0000000140BF3980(Object_140BF3980* pArg1, Object_140BF3980_1* pArg2, UN
         else
             nLocal7 = 6;
         int nLocal8 = pArg2->n04;
-        int nLocal9 = pArg1->n170;
+        int nLocal9 = pArg1->nFrame;
         int nLocal10 = UnitGetType(pArg3);
         int nLocal11 = UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp", 643);
         int nLocal12 = pArg2->n00;

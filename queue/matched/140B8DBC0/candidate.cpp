@@ -10,10 +10,10 @@
 struct Object_140B82960;
 struct Object_140B8E070;
 struct Object_140B8E070_1;
-struct Object_140B8DBC0;
+struct D2DrlgLevelStrc;
 struct Object_140B8DBC0_1;
 struct Object_140B8DBC0_2;
-struct Object_140B8DBC0
+struct D2DrlgLevelStrc
 {
     char _unk0x00[0x48];
     void* p48;                          // 0x48
@@ -36,10 +36,11 @@ void sub_00000001409AC000();   // 0x00000001409AC000
 void sub_0000000140B82960(Object_140B82960*, int, int);   // 0x0000000140B82960
 void sub_0000000140B8E070(Object_140B8E070_1*, Object_140B8E070*);   // 0x0000000140B8E070
 void sub_0000000140B8E1B0(void*);   // 0x0000000140B8E1B0
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" void exit(int);
 
 // 0x0000000140B8DBC0
-void sub_0000000140B8DBC0(void* pArg1, Object_140B8DBC0* pArg2)
+void sub_0000000140B8DBC0(void* pArg1, D2DrlgLevelStrc* pArg2)
 {
     Object_140B8DBC0_2* pLocal1 = (Object_140B8DBC0_2*)pArg2->p48;
     if (!pLocal1)

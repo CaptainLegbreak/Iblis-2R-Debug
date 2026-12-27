@@ -9,12 +9,11 @@
 struct D2SeedStrc;
 struct D2SkillsTxt;
 struct UNIT;
-struct Object_140719CA0;
 struct Object_140719CA0_1;
-struct Object_140719CA0
+struct D2SkillsTxt
 {
     char _unk0x00[0x16C];
-    int a16C[1];
+    int an16C[1];
 };
 struct Object_140719CA0_1
 {
@@ -39,7 +38,7 @@ int sub_0000000140AE7590(unsigned char, void*, unsigned int, int, int);   // 0x0
 int sub_0000000140719CA0(void* pArg1, int nArg2, int nArg3)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_140719CA0* pLocal2 = (Object_140719CA0*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
+    D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
     if (!pLocal2)
     {
         return 0;
@@ -56,17 +55,17 @@ int sub_0000000140719CA0(void* pArg1, int nArg2, int nArg3)
     {
         return 0;
     }
-    int nLocal5 = sub_0000000140AE7590(nLocal1, pArg1, pLocal2->a16C[0], nArg2, nArg3);
+    int nLocal5 = sub_0000000140AE7590(nLocal1, pArg1, pLocal2->an16C[0], nArg2, nArg3);
     if (nLocal5 <= 0)
     {
         return 0;
     }
-    int nLocal6 = sub_0000000140AE7590(nLocal1, pArg1, pLocal2->a16C[1], nArg2, nArg3);
+    int nLocal6 = sub_0000000140AE7590(nLocal1, pArg1, pLocal2->an16C[1], nArg2, nArg3);
     if (nLocal6 <= 0)
     {
         return 0;
     }
-    int nLocal7 = sub_0000000140AE7590(nLocal1, pArg1, pLocal2->a16C[2], nArg2, nArg3);
+    int nLocal7 = sub_0000000140AE7590(nLocal1, pArg1, pLocal2->an16C[2], nArg2, nArg3);
     if (nLocal7 <= 0)
     {
         return 0;

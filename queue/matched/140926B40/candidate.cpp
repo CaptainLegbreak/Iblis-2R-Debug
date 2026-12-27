@@ -1,7 +1,6 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct D2DataTablesStrc;
-struct Object_140926B40;
 struct Object_140926B40_1;
 struct BinField
 {
@@ -11,10 +10,10 @@ struct BinField
     long long nOffset;
     void* pLink;
 };
-struct Object_140926B40
+struct D2DataTablesStrc
 {
     char _unk0x00[0x100];
-    unsigned char n100;                 // 0x100
+    unsigned char tActs;                // 0x100
     char _unk0x101[0x1377];
     unsigned char n1478;                // 0x1478
 };
@@ -31,7 +30,7 @@ void sub_0000000140949710(void*, void*);   // 0x0000000140949710
 // 0x0000000140926B40
 void sub_0000000140926B40(unsigned char nArg1)
 {
-    Object_140926B40* pLocal1 = (Object_140926B40*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     BinField aLocal3[] = 
     {
         {"town", 21, 0, 0, &pLocal1->n1478},
@@ -57,6 +56,6 @@ void sub_0000000140926B40(unsigned char nArg1)
         {"end", 0, 0, 0, nullptr}
     };
     Object_140926B40_1 tLocal2;
-    sub_0000000140949710(&pLocal1->n100, sub_000000014093B0A0(&tLocal2, nArg1, (void*)"actinfo", aLocal3));
+    sub_0000000140949710(&pLocal1->tActs, sub_000000014093B0A0(&tLocal2, nArg1, (void*)"actinfo", aLocal3));
     sub_0000000140947B50(&tLocal2);
 }

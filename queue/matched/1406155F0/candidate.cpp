@@ -2,7 +2,6 @@
 
 struct D2DynamicPathStrc;
 struct Object_1406155F0;
-struct Object_1409E9620;
 struct UNIT;
 struct Object_1406155F0
 {
@@ -16,16 +15,22 @@ struct UNIT
 };
 
 UNIT* UnitGetEnemy(UNIT*);   // 0x000000014039EF70
-void sub_00000001403A01F0(void*, int);   // 0x00000001403A01F0
+// iblis: differs the types here are placeholders, and the code is the same
+void CUNIT_SetPathTargetToTargetUnit(void*, int);   // 0x00000001403A01F0
 void sub_00000001403A02E0(void*);   // 0x00000001403A02E0
 void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 short sub_00000001403A8E10(unsigned char, unsigned int);   // 0x00000001403A8E10
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
 bool sub_000000014049CD50(void*, int);   // 0x000000014049CD50
-void sub_0000000140614440(void*);   // 0x0000000140614440
+// iblis: differs the types here are placeholders, and the code is the same
+void MONSTER_OwnerMissileHit(void*);   // 0x0000000140614440
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001406144B0(UNIT*);   // 0x00000001406144B0
-int sub_00000001409E9620(Object_1409E9620*);   // 0x00000001409E9620
+int sub_00000001409E9620(D2DynamicPathStrc*);   // 0x00000001409E9620
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E9E80(void*, int);   // 0x00000001409E9E80
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int sub_00000001409F3980(UNIT*, unsigned int);   // 0x00000001409F3980
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
@@ -34,6 +39,7 @@ D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int sub_00000001409F4340(void*);   // 0x00000001409F4340
 // iblis: differs the result is used here
 void sub_0000000140A658C0(void*);   // 0x0000000140A658C0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001406155F0
 void sub_00000001406155F0(UNIT* pArg1)
@@ -54,12 +60,12 @@ void sub_00000001406155F0(UNIT* pArg1)
             return;
         sub_0000000140A658C0(pLocal4);
         sub_00000001409E9E80(pLocal4, 0);
-        sub_00000001409E9620((Object_1409E9620*)pLocal4);
+        sub_00000001409E9620((D2DynamicPathStrc*)pLocal4);
         sub_000000014049CD50(pArg1, 3);
         return;
     }
     if (UnitGetEnemy(pArg1))
-        sub_00000001403A01F0(pArg1, 0);
+        CUNIT_SetPathTargetToTargetUnit(pArg1, 0);
     Object_1406155F0* pLocal5 = (Object_1406155F0*)sub_00000001403A85A0(nLocal2, nLocal3);
     if (!pLocal5)
         return;
@@ -110,7 +116,7 @@ void sub_00000001406155F0(UNIT* pArg1)
             }
             if (nLocal3 == 497)
             {
-                sub_0000000140614440(pArg1);
+                MONSTER_OwnerMissileHit(pArg1);
                 sub_00000001406144B0(pArg1);
             }
             break;

@@ -1,0 +1,43 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include <cstdlib>
+#include "D2Assert.h"
+
+// The report alone: the condition is tested by the statement around it.
+#define D2_ASSERT_FAIL(text) \
+    ((void)(([](...) -> bool { \
+        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
+        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
+
+struct Object_140B3A0E0;
+struct Object_140B3A0E0
+{
+    char _unk0x00[0x60];
+    void* p60;                              // 0x60
+};
+
+void sub_00000001409A7A00();   // 0x00000001409A7A00
+void sub_00000001409AC000();   // 0x00000001409AC000
+void* sub_00000001409AD400(unsigned char, void*);   // 0x00000001409AD400
+
+// 0x0000000140B3A0E0
+void* sub_0000000140B3A0E0(unsigned char nArg1, Object_140B3A0E0* pArg2)
+{
+    if (!pArg2)
+    {
+        sub_00000001409A7A00();
+#line 159 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgWarp.cpp"
+        D2_ASSERT_FAIL("ptRoom");
+        sub_00000001409AC000();
+        exit(-1);
+    }
+    sub_00000001409AD400(nArg1, pArg2);
+    if (!pArg2->p60)
+    {
+        sub_00000001409A7A00();
+#line 163 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgWarp.cpp"
+        D2_ASSERT_FAIL("ptRoom->hRoom");
+        sub_00000001409AC000();
+        exit(-1);
+    }
+    return pArg2->p60;
+}

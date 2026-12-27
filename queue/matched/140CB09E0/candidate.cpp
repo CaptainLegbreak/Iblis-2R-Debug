@@ -3,18 +3,18 @@
 struct Game;
 struct UNIT;
 struct Unit;
-struct Object_140CB09E0;
-struct Object_140CB09E0
+struct D2GameStrc;
+struct D2GameStrc
 {
     char _unk0x00[0x170];
-    int n170;                           // 0x170
+    int nFrame;                         // 0x170
 };
 
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 
 // 0x0000000140CB09E0
-void MONSTERUNIQUE_FireEnchantedModeChange(Object_140CB09E0* pArg1, void* pArg2, int nArg3, int nArg4)
+void MONSTERUNIQUE_FireEnchantedModeChange(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4)
 {
     if (!nArg4)
     {
@@ -22,6 +22,6 @@ void MONSTERUNIQUE_FireEnchantedModeChange(Object_140CB09E0* pArg1, void* pArg2,
     }
     if (!UnitGetMode((UNIT const*)pArg2))
     {
-        EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 7, pArg1->n170 + 4, nArg3, 0, 0);
+        EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 7, pArg1->nFrame + 4, nArg3, 0, 0);
     }
 }

@@ -1,6 +1,5 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_1409F4150;
 struct UNIT;
 struct Object_140415990;
 struct Object_140415990_1;
@@ -18,6 +17,7 @@ struct Object_140415990_1
 extern bool g_0000000149D3B2D4;   // 0x0000000149D3B2D4
 void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
 void AUTOMAP_AddUnitAutomapCell(void*, int, void*);   // 0x0000000140413EE0
+// iblis: differs the types here are placeholders, and the code is the same
 int RoomGetLevelID(void*);   // 0x000000014090C630
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 unsigned char sub_00000001409A5C40(unsigned char, int);   // 0x00000001409A5C40
@@ -25,7 +25,8 @@ unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
-UNIT* sub_00000001409F4150(Object_1409F4150*);   // 0x00000001409F4150
+UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409F59C0(void*);   // 0x00000001409F59C0
 // iblis: differs the result is used here
 int sub_00000001409F5A20(void*);   // 0x00000001409F5A20
@@ -92,6 +93,6 @@ void AUTOMAP_RevealRoomObjects(void* pArg1, void* pArg2)
             }
             }
         }
-        pLocal1 = sub_00000001409F4150((Object_1409F4150*)pLocal1);
+        pLocal1 = sub_00000001409F4150((UNIT*)pLocal1);
     }
 }

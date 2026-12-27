@@ -4,7 +4,6 @@ struct D2GameStrc;
 struct D2QuestDataStrc;
 struct Object_140E09E80;
 struct Object_140E09E80_1;
-struct Object_140E11040;
 struct Object_140E11040_1;
 struct UNIT;
 struct Object_140E09E80_1
@@ -36,7 +35,7 @@ struct D2QuestDataStrc
     char _unk0x15[0x7];
     unsigned char nStatusFlags;             // 0x1C
     char _unk0x1D[0x3];
-    unsigned char n20;                      // 0x20
+    unsigned char tState;               // 0x20
 };
 struct Object_140E11040_1
 {
@@ -49,14 +48,16 @@ struct Object_140E11040_1
 D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc*, int);   // 0x0000000140D9F660
 void QUESTS_UnitIterate(D2QuestDataStrc*, int, UNIT*, int(*)(D2GameStrc*,UNIT*,void*), bool);   // 0x0000000140DA0340
 void QUESTS_StateDebug(D2QuestDataStrc*, int, char const*, int);   // 0x0000000140DA06A0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140E0FBD0(void*, void*, void*);   // 0x0000000140E0FBD0
-int sub_0000000140E11040(Object_140E11040*, Object_140E11040_1*, int);   // 0x0000000140E11040
+int sub_0000000140E11040(D2QuestDataStrc*, Object_140E11040_1*, int);   // 0x0000000140E11040
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E09E80
 void sub_0000000140E09E80(Object_140E11040_1* pArg1)
 {
     D2QuestDataStrc* pLocal1 = QUESTS_GetQuestData(pArg1->p00, 32);
-    Object_140E09E80* pLocal2 = (Object_140E09E80*)(&pLocal1->n20);
+    Object_140E09E80* pLocal2 = (Object_140E09E80*)(&pLocal1->tState);
     if (pLocal1->bNotIntro)
     {
         if (pLocal1->fState < 2)
@@ -77,7 +78,7 @@ void sub_0000000140E09E80(Object_140E11040_1* pArg1)
                 }
                 pLocal2->at8C[nLocal3].n00 = pArg1->n28;
                 pLocal2->at8C[nLocal3].n04 = pArg1->n2C;
-                int nLocal5 = sub_0000000140E11040((Object_140E11040*)pLocal1, pArg1, nLocal3);
+                int nLocal5 = sub_0000000140E11040((D2QuestDataStrc*)pLocal1, pArg1, nLocal3);
                 int nLocal6 = pLocal2->nA4;
                 pLocal2->nA4 = nLocal6 + nLocal5;
                 pLocal2->an86[nLocal3] = 1;

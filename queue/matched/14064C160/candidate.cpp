@@ -4,12 +4,10 @@ struct D2ClientGlobalsStrc;
 struct Object_1406516E0;
 struct Object_1406516E0_1;
 struct Object_1409F4B40;
-struct Object_1409F6C50;
+struct UNIT;
 struct Object_140A6B210;
 struct Object_140A6C5F0_1;
-struct Object_140A6D250;
-struct Object_140A6D450;
-struct UNIT;
+struct D2InventoryStrc;
 struct Object_14064C160;
 struct Object_14064C160_1;
 struct Object_14064C160_2;
@@ -75,8 +73,10 @@ void* sub_0000000140A6B520(void*, UNIT*);   // 0x0000000140A6B520
 void sub_0000000140A6C5E0(void*, int);   // 0x0000000140A6C5E0
 void sub_0000000140A6C5F0(void*, void*, Object_140A6C5F0_1*, int);   // 0x0000000140A6C5F0
 void* sub_0000000140A6C8B0(void*, int);   // 0x0000000140A6C8B0
-void sub_0000000140A6D250(Object_140A6D250*, Object_1409F6C50*);   // 0x0000000140A6D250
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void sub_0000000140A6D250(D2InventoryStrc*, UNIT*);   // 0x0000000140A6D250
+// iblis: differs the types here are placeholders, and the code is the same
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 void INVENTORY_UpdateWeaponGUIDOnInsert(void*, void*);   // 0x0000000140A70130
 void INVENTORY_UpdateWeaponGUIDOnRemoval(void*, UNIT*);   // 0x0000000140A70340
 void DebugTrace(char const*, ...);   // 0x0000000141962F20
@@ -154,8 +154,8 @@ void ITEM_HandleIndirectSwapBodyItem(Object_14064C160* pArg1)
             }
             sub_0000000140651380(pLocal8, 0, 0, 4, 0, tLocal3.n10);
             sub_0000000140A3F3F0((UNIT*)pLocal8, 0);
-            sub_0000000140A6D250((Object_140A6D250*)pLocal7, (Object_1409F6C50*)pLocal8);
-            sub_0000000140536270((UNIT*)INVENTORYGetHandItem((Object_140A6D450*)pLocal7));
+            sub_0000000140A6D250((D2InventoryStrc*)pLocal7, (UNIT*)pLocal8);
+            sub_0000000140536270((UNIT*)INVENTORYGetHandItem((D2InventoryStrc*)pLocal7));
         }
         sub_0000000140650850((UNIT*)pLocal8);
     }

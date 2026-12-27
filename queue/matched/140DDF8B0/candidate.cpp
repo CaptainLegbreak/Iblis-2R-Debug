@@ -1,6 +1,4 @@
 // Strikes the event's target with the damage of the skill's first calculation, under the event's cast id.
-struct Object_1401B5340;
-struct Object_1409F65C0;
 struct UNIT;
 struct D2GameStrc
 {
@@ -64,11 +62,14 @@ struct D2DamageStrc
 
 int sub_00000001409F4750(void*);   // 0x00000001409F4750
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
-void sub_00000001409F65C0(Object_1409F65C0*, int);   // 0x00000001409F65C0
+void sub_00000001409F65C0(UNIT*, int);   // 0x00000001409F65C0
+// iblis: differs the types here are placeholders, and the code is the same
 void SUNITDMG_ExecuteEvents(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, int nArg4, D2DamageStrc* ptDamage);   // 0x0000000140C1EED0
 void SUNITDMG_ExecuteMissileDamage(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, D2DamageStrc* ptDamage);   // 0x0000000140C1F9A0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140DDF8B0
 int sub_0000000140DDF8B0(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hTarget, int nArg5, int nParam1, int nParam2, int nParam3)
@@ -86,11 +87,11 @@ int sub_0000000140DDF8B0(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hTar
     D2DamageStrc tDamage = {};
     tDamage.tHead.nPhysicalDamage = 0;
     tDamage.tHead.wResultFlags = 0x24;
-    tDamage.tTail.n14 = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+    tDamage.tTail.n14 = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
     int nOldCastId = GetUnitCastId(hTarget);
-    sub_00000001409F65C0((Object_1409F65C0*)hTarget, nCastId);
+    sub_00000001409F65C0((UNIT*)hTarget, nCastId);
     SUNITDMG_ExecuteEvents(ptGame, hUnit, hTarget, 1, &tDamage);
     SUNITDMG_ExecuteMissileDamage(ptGame, hUnit, hTarget, &tDamage);
-    sub_00000001409F65C0((Object_1409F65C0*)hTarget, nOldCastId);
+    sub_00000001409F65C0((UNIT*)hTarget, nOldCastId);
     return 1;
 }

@@ -5,7 +5,7 @@ struct Object_140850AA0;
 struct Object_140850AA0_1;
 struct Object_140850AA0_2;
 struct Object_140850AA0_3;
-struct Object_140850AA0_4;
+struct D2SkillsTxt;
 struct Object_140850AA0
 {
     int _unk0x00[3];
@@ -22,7 +22,7 @@ struct Object_140850AA0_3
 {
     int n00;                            // 0x00
 };
-struct Object_140850AA0_4
+struct D2SkillsTxt
 {
     char _unk0x00[0x24];
     unsigned char a24[1];
@@ -97,7 +97,7 @@ void SKILLDESC_GetElementalDamage(void* pArg1, Object_140850AA0_1* pArg2, Object
     }
     if (pArg6)
     {
-        Object_140850AA0_4* pLocal11 = (Object_140850AA0_4*)SKILLS_GetSkillsTxtRecordFromSkill(pArg6);
+        D2SkillsTxt* pLocal11 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(pArg6);
         if (pLocal11 && pLocal11->a24[0] & ((int*)gdwBitMasks)[3])
         {
             sub_000000014084DD60((UNIT*)pArg1, (int*)pArg2, (int*)pArg3, (int*)pArg4);

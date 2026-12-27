@@ -22,7 +22,6 @@ struct Object_140735120;
 struct Object_1407352C0;
 struct Object_140735330;
 struct Object_140735370;
-struct Object_1408B18E0;
 struct Object_1415F27A0_2;
 struct Object_1415F28C0_1;
 struct UNIT;
@@ -148,7 +147,7 @@ struct Object_140732E40_20
 extern void* g_0000000145C83470;   // 0x0000000145C83470
 extern char g_0000000149E8D888[];   // 0x0000000149E8D888
 void* Allocator_143E5C680(void*);   // 0x0000000140335370
-void* sub_0000000140335390(void*, void*);   // 0x0000000140335390
+void* Name_143507760(void*, void*);   // 0x0000000140335390
 void* String_143E5C680(void*, void const*, unsigned long long);   // 0x00000001403353E0
 // iblis: differs the result is used here
 void FreeBuffer(Buffer&);   // 0x0000000140335510
@@ -157,15 +156,16 @@ void* sub_000000014033D8E0(void*, void*);   // 0x000000014033D8E0
 void* sub_000000014033DA40(void*, void*, ...);   // 0x000000014033DA40
 void* c_str(void*);   // 0x000000014033DC20
 void* sub_000000014033E540(Object_14033E540*, void*, void*);   // 0x000000014033E540
-void* sub_000000014033EFC0(void*);   // 0x000000014033EFC0
+void* size(void*);   // 0x000000014033EFC0
 bool sub_000000014034CF20(void*, void*);   // 0x000000014034CF20
-void* sub_0000000140363840(void*);   // 0x0000000140363840
+void* length(void*);   // 0x0000000140363840
 int sub_0000000140367E00();   // 0x0000000140367E00
 void* sub_000000014037A820(void*, void*);   // 0x000000014037A820
 void* substr(void*, void*, void*, void*);   // 0x000000014039A230
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 void* String_000000014005D040(void*, void*);   // 0x00000001403B6390
-void* sub_00000001404109E0(void*, void*, ...);   // 0x00000001404109E0
+void* Format(void*, void*, ...);   // 0x00000001404109E0
 void* sub_00000001404AAC00(Object_1404AAC00*);   // 0x00000001404AAC00
 void* sub_00000001404AAC70(Object_1404AAC70*, Object_1404AAC70_1*);   // 0x00000001404AAC70
 void sub_00000001404CE460(void*, void*);   // 0x00000001404CE460
@@ -175,7 +175,8 @@ void sub_00000001407352C0(Object_1407352C0*);   // 0x00000001407352C0
 bool sub_0000000140735330(Object_140735330*);   // 0x0000000140735330
 void* sub_0000000140735370(Object_140735370*);   // 0x0000000140735370
 long long sub_0000000140736020(char*);   // 0x0000000140736020
-int sub_00000001408B18E0(UNIT*, Object_1408B18E0*, int);   // 0x00000001408B18E0
+int sub_00000001408B18E0(UNIT*, D2ItemsTxt*, int);   // 0x00000001408B18E0
+// iblis: differs the types here are placeholders, and the code is the same
 D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
@@ -228,7 +229,7 @@ void sub_0000000140732E40(unsigned char nArg1, int nArg2)
     unsigned char nLocal8;
     String_143E5C680(&tLocal7, &tLocal6.n440, (unsigned long long)Allocator_143E5C680(&nLocal8));
     Object_140732E40_4* pLocal9 = (Object_140732E40_4*)sub_000000014033E540((Object_14033E540*)(&tLocal7), (void*)"\n", 0);
-    if (pLocal9 != (void*)-1 && pLocal9 != (void*)((char*)sub_000000014033EFC0(&tLocal7) - 1))
+    if (pLocal9 != (void*)-1 && pLocal9 != (void*)((char*)size(&tLocal7) - 1))
     {
         Object_140732E40_3 tLocal10;
         String_000000014005D040(&tLocal7, substr(&tLocal7, &tLocal10, &pLocal9->n01, (void*)0xFFFFFFFFFFFFFFFFULL));
@@ -239,7 +240,7 @@ void sub_0000000140732E40(unsigned char nArg1, int nArg2)
     void* pLocal13 = StrGetStringByKey(Object_140384160((void*)"colorcode"));
     Object_140732E40_5 tLocal14;
     String_143E5C680(&tLocal14, pLocal13, (unsigned long long)pLocal11);
-    unsigned long long nLocal15 = (unsigned long long)(&((Object_140732E40_6*)sub_000000014033EFC0(&tLocal14))->n01);
+    unsigned long long nLocal15 = (unsigned long long)(&((Object_140732E40_6*)size(&tLocal14))->n01);
     sub_000000014033D8E0(&tLocal14, (void*)"%c");
     Object_140732E40_7 tLocal16;
     InlineString16(&tLocal16);
@@ -261,19 +262,19 @@ void sub_0000000140732E40(unsigned char nArg1, int nArg2)
         int nLocal23 = sub_0000000140A3F7E0((UNIT*)sub_0000000140736020((char*)(&tLocal4)));
         void* pLocal24 = DataTables_GetItemsTxt(nLocal5, UnitGetClassEx((UNIT*)sub_0000000140736020((char*)(&tLocal4)), "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ChronicleCommon.cpp", 70));
         void* pLocal25 = (void*)sub_0000000140736020((char*)(&tLocal4));
-        int nLocal26 = sub_00000001408B18E0((UNIT*)pLocal25, (Object_1408B18E0*)pLocal24, nLocal23) + 48;
+        int nLocal26 = sub_00000001408B18E0((UNIT*)pLocal25, (D2ItemsTxt*)pLocal24, nLocal23) + 48;
         void* pLocal27 = c_str(&tLocal14);
-        sub_00000001404109E0(&tLocal16, pLocal27, nLocal26);
+        Format(&tLocal16, pLocal27, nLocal26);
     }
     Object_140732E40_11 tLocal28;
     InlineString16(&tLocal28);
-    sub_00000001404109E0(&tLocal28, c_str(&tLocal14), 48);
+    Format(&tLocal28, c_str(&tLocal14), 48);
     void* pLocal29 = (void*)": ";
     unsigned char nLocal31;
     void* pLocal30 = String_143E5C680(&tLocal6, pLocal29, (unsigned long long)Allocator_143E5C680(&nLocal31));
     void* pLocal32 = StrGetStringByKey(Object_140384160((void*)"ChronicleItemFoundPrefix"));
     Object_140732E40_12 tLocal33;
-    sub_0000000140335390(&tLocal33, sub_000000014037A820(pLocal32, pLocal30));
+    Name_143507760(&tLocal33, sub_000000014037A820(pLocal32, pLocal30));
     FreeBuffer(*(Buffer*)(&tLocal6));
     Object_140732E40_13 tLocal34;
     InlineString16(&tLocal34);
@@ -285,7 +286,7 @@ void sub_0000000140732E40(unsigned char nArg1, int nArg2)
     Object_140732E40_14 tLocal39;
     sub_00000001415F28C0(&tLocal39, (Object_1415F28C0_1*)(&tLocal6.n30));
     void* pLocal40 = c_str(&tLocal39);
-    void* pLocal41 = &((Object_140732E40_15*)sub_0000000140363840(&tLocal7))->n02;
+    void* pLocal41 = &((Object_140732E40_15*)length(&tLocal7))->n02;
     void* pLocal42 = g_0000000145C83470;
     sub_000000014033DA40(&tLocal34, (void*)"%s%d.%d.%s", pLocal42, 0, pLocal41, pLocal40);
     void* pLocal43 = sub_00000001415BA5F0();

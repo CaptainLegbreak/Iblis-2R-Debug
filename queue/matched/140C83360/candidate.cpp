@@ -1,15 +1,15 @@
 // Written from the disassembly by a translator (chat 2d-8osc).
 
-struct Object_140C83360;
-struct Object_140C83360
+struct D2ClientStrc;
+struct D2ClientStrc
 {
     char _unk0x00[0xE];
-    unsigned short n0E;                     // 0x0E
+    unsigned short nCharFlags;          // 0x0E
 };
 
 // 0x0000000140C83360
-int ClientTestFlag(Object_140C83360* pArg1, unsigned short nArg2)
+int ClientTestFlag(D2ClientStrc* pArg1, unsigned short nArg2)
 {
-    Object_140C83360* pLocal1 = pArg1;
-    return pLocal1->n0E & nArg2;
+    D2ClientStrc* pLocal1 = pArg1;
+    return pLocal1->nCharFlags & nArg2;
 }

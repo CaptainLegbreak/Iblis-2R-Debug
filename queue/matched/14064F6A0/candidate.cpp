@@ -4,10 +4,8 @@ struct D2ClientGlobalsStrc;
 struct Object_1406516E0;
 struct Object_1406516E0_1;
 struct Object_1409F4B40;
-struct Object_1409F6C50;
-struct Object_140A6D250;
-struct Object_140A6D450;
 struct UNIT;
+struct D2InventoryStrc;
 struct Object_14064F6A0;
 struct Object_14064F6A0_1;
 struct Object_14064F6A0_2;
@@ -42,11 +40,14 @@ void sub_0000000140536270(UNIT*);   // 0x0000000140536270
 void* sUnitItemAddNewUnitEx(unsigned char, Object_1406516E0*, Object_1406516E0_1*, unsigned short, unsigned short, int, int);   // 0x00000001406516E0
 // iblis: differs the caller passes 4 bytes
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 int sub_0000000140A4B390(unsigned char, void*, void*, int, void*);   // 0x0000000140A4B390
-void sub_0000000140A6D250(Object_140A6D250*, Object_1409F6C50*);   // 0x0000000140A6D250
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void sub_0000000140A6D250(D2InventoryStrc*, UNIT*);   // 0x0000000140A6D250
+// iblis: differs the types here are placeholders, and the code is the same
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
 // 0x000000014064F6A0
@@ -67,6 +68,6 @@ void sub_000000014064F6A0(Object_14064F6A0* pArg1)
     pLocal5 || (_wassert(L"hNewItem", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xD1E), 0);
     STATLIST_SetUnitStat((UNIT*)pLocal5, 70, 1, 0);
     void* pLocal6 = UNITS_GetInventory((Object_1409F4B40*)pLocal4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xD22);
-    sub_0000000140A6D250((Object_140A6D250*)pLocal6, (Object_1409F6C50*)pLocal5);
-    sub_0000000140536270((UNIT*)INVENTORYGetHandItem((Object_140A6D450*)pLocal6));
+    sub_0000000140A6D250((D2InventoryStrc*)pLocal6, (UNIT*)pLocal5);
+    sub_0000000140536270((UNIT*)INVENTORYGetHandItem((D2InventoryStrc*)pLocal6));
 }

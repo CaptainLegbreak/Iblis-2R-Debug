@@ -16,7 +16,6 @@ struct Object_140C18400_1;
 struct Object_140C9BA40;
 struct Object_140C9ED20;
 struct Object_140D79090;
-struct Object_140E03880;
 struct ROOM;
 struct UNIT;
 struct Object_140D79100;
@@ -25,7 +24,7 @@ struct Object_140D79100_2;
 struct Object_140D79100_3;
 struct Object_140D79100_4;
 struct Object_140D79100_3;
-struct Object_140D79100_6;
+struct D2PetInfoStrc;
 struct Object_140D79100_7;
 struct Object_140D79100
 {
@@ -65,10 +64,10 @@ struct Object_140D79100_4
     void* _unk0x00[1];
     int _unk0x08;
 };
-struct Object_140D79100_6
+struct D2PetInfoStrc
 {
     char _unk0x00[0x8];
-    int n08;                            // 0x08
+    int nId;                            // 0x08
 };
 struct Object_140D79100_7
 {
@@ -84,7 +83,8 @@ void MONSTERMODE_GetModeChangeInfo(void*, int, Object_140C16DB0*);   // 0x000000
 int D2GAME_ModeChange(Object_140C18400_1*, Object_140C16F40*, int);   // 0x0000000140C16F40
 void sub_0000000140C7CD70(void*, unsigned short, int);   // 0x0000000140C7CD70
 // iblis: differs the object is seen here through a placeholder type of this unit
-void sub_0000000140C98F80(Object_140E03880*, D2UnitStrc*);   // 0x0000000140C98F80
+void sub_0000000140C98F80(D2GameStrc*, D2UnitStrc*);   // 0x0000000140C98F80
+// iblis: differs the types here are placeholders, and the code is the same
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 void* sub_0000000140C99B60(void*, void*, void*);   // 0x0000000140C99B60
 // iblis: differs structs passed by value are written the way the compiler passes them
@@ -95,6 +95,7 @@ void sub_0000000140C9BA40(Object_140C9BA40*, void(*)(void*,void*,void*), void*);
 void* sub_0000000140D772D0(UNIT*, int);   // 0x0000000140D772D0
 void sub_0000000140D78A80(void*, void*, void*);   // 0x0000000140D78A80
 void PLAYERPETS_KillPet(void*, int);   // 0x0000000140D78B10
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140D79090(Object_140D79090*);   // 0x0000000140D79090
 void sub_0000000140D7C2D0(void*, void*);   // 0x0000000140D7C2D0
 void* sub_0000000141A00380();   // 0x0000000141A00380
@@ -121,7 +122,7 @@ void PLAYERPETS_ClearPetList(void* pArg1, void* pArg2, Object_140D79100* pArg3, 
                 sub_000000014090CBB0((ROOM*)pLocal6, 1, nLocal5);
                 if (!nArg5)
                 {
-                    sub_0000000140C98F80((Object_140E03880*)pArg1, (D2UnitStrc*)pLocal3);
+                    sub_0000000140C98F80((D2GameStrc*)pArg1, (D2UnitStrc*)pLocal3);
                 }
                 else
                 {
@@ -135,11 +136,11 @@ void PLAYERPETS_ClearPetList(void* pArg1, void* pArg2, Object_140D79100* pArg3, 
                             tLocal4.p10 = SUNIT_GetOwner((D2GameStrc*)pArg1, (UNIT*)pLocal3);
                             D2GAME_ModeChange((Object_140C18400_1*)pArg1, (Object_140C16F40*)(&tLocal4), 1);
                         }
-                        Object_140D79100_6* pLocal7 = (Object_140D79100_6*)sub_0000000140D772D0((UNIT*)pArg2, UnitGetIdEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp", 305));
+                        D2PetInfoStrc* pLocal7 = (D2PetInfoStrc*)sub_0000000140D772D0((UNIT*)pArg2, UnitGetIdEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp", 305));
                         Object_140D79100_3 tLocal9;
                         Object_140D79100_4 tLocal8;
                         tLocal9 = *(Object_140D79100_3*)sub_0000000140C99B60(&tLocal8, pArg1, pLocal3);
-                        int nLocal10 = sub_0000000140B00680(pLocal3, tLocal9.n01 != (E8)1, pLocal7->n08);
+                        int nLocal10 = sub_0000000140B00680(pLocal3, tLocal9.n01 != (E8)1, pLocal7->nId);
                         unsigned short nLocal11 = pLocal1->n0C;
                         void* pLocal12 = UnitGetClient((UNIT*)pArg2);
                         sub_0000000140C7CD70(pLocal12, nLocal11, nLocal10);

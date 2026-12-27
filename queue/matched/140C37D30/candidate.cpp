@@ -1,8 +1,7 @@
 // A regeneration aura's missile: on its first frame its owner gets life and mana.
-struct Object_1401B5340;
-struct Object_140C30D70;
-struct Record_1400C5F30;
 struct UNIT;
+struct D2GameStrc;
+struct Record_1400C5F30;
 // iblis: std:c++17
 struct D2GameStrc
 {
@@ -29,18 +28,23 @@ int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
-int sub_0000000140C30D70(Object_140C30D70*, void*);   // 0x0000000140C30D70
+int sub_0000000140C30D70(D2GameStrc*, void*);   // 0x0000000140C30D70
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 int sub_0000000140AF0A60(UNIT*);   // 0x0000000140AF0A60
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
 int sub_000000014040F460(int, int, int, const char*, int);   // 0x000000014040F460
 // iblis: differs it returns a number, which is used here
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumOverlays(unsigned char);   // 0x0000000140506D40
 void UNITS_SetOverlay(void*, unsigned int, int);   // 0x00000001409FFC40
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140916110(UNIT*);   // 0x0000000140916110
 
 // 0x0000000140C37D30
@@ -56,12 +60,12 @@ int MISSMODE_SrvDo_RegenerateLifeAndMana(D2GameStrc* ptGame, UNIT* hMissile)
         return 2;
     UNIT* hOwner = SUNIT_GetOwner(ptGame, hMissile);
     if (!hOwner || UnitIsDead(hOwner))
-        return sub_0000000140C30D70((Object_140C30D70*)ptGame, hMissile);
+        return sub_0000000140C30D70((D2GameStrc*)ptGame, hMissile);
     int nLevel = sub_0000000140AF0030(hMissile);
     int nFrame = sub_0000000140AF0A60(hMissile);
     if (nFrame == ptMissilesTxt->dwPar[0])
     {
-        int nPercentLife = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hOwner, ptSkill->dwMinCalc[0], nSkillId, nLevel);
+        int nPercentLife = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hOwner, ptSkill->dwMinCalc[0], nSkillId, nLevel);
         if (nPercentLife > 0)
         {
             int nLife = StatsGetCurrentStat(hOwner, 6, 0) >> 8;
@@ -77,7 +81,7 @@ int MISSMODE_SrvDo_RegenerateLifeAndMana(D2GameStrc* ptGame, UNIT* hMissile)
                     UNITS_SetOverlay(hOwner, ptMissilesTxt->wHitOverlay, 0);
             }
         }
-        int nPercentMana = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hOwner, ptSkill->dwMinCalc[1], nSkillId, nLevel);
+        int nPercentMana = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hOwner, ptSkill->dwMinCalc[1], nSkillId, nLevel);
         if (nPercentMana > 0)
         {
             int nMana = StatsGetCurrentStat(hOwner, 8, 0) >> 8;
@@ -94,5 +98,5 @@ int MISSMODE_SrvDo_RegenerateLifeAndMana(D2GameStrc* ptGame, UNIT* hMissile)
             }
         }
     }
-    return sub_0000000140C30D70((Object_140C30D70*)ptGame, hMissile);
+    return sub_0000000140C30D70((D2GameStrc*)ptGame, hMissile);
 }

@@ -4,7 +4,6 @@ struct D2DynamicPathStrc;
 struct D2SeedStrc;
 struct Object_14057F5D0;
 struct Object_14061AB90;
-struct Object_1409E8B60;
 struct UNIT;
 struct Object_14062C9F0;
 struct Object_14062C9F0_1;
@@ -57,6 +56,7 @@ extern char g_0000000145C59C70[];   // 0x0000000145C59C70
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014048E7B0(int, unsigned int, int, int);   // 0x000000014048E7B0
 void* sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 // iblis: differs the caller takes 8 bytes
@@ -66,7 +66,8 @@ void sub_00000001405F1270(UNIT*, int, int, int, int);   // 0x00000001405F1270
 void* sub_000000014061AB90(Object_14061AB90*, unsigned int);   // 0x000000014061AB90
 void* sub_000000014061BCA0(void*, int, int, int, int, int, int, int, int);   // 0x000000014061BCA0
 void MISSILE_CltDoCommon(void*, float);   // 0x000000014061C6E0
-void sub_00000001409E8B60(Object_1409E8B60*, unsigned char);   // 0x00000001409E8B60
+void sub_00000001409E8B60(D2DynamicPathStrc*, unsigned char);   // 0x00000001409E8B60
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E9CF0(void*, int);   // 0x00000001409E9CF0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
@@ -113,7 +114,7 @@ void MISSILE_CltDoSpreadSpawn(void* pArg1, float fArg2)
         {
             unsigned char nLocal13 = pLocal5->n08;
             void* pLocal14 = sub_00000001409F41F0((UNIT*)pLocal12);
-            sub_00000001409E8B60((Object_1409E8B60*)pLocal14, nLocal13);
+            sub_00000001409E8B60((D2DynamicPathStrc*)pLocal14, nLocal13);
             sub_0000000140AF0330((UNIT*)pLocal12, nLocal1);
             sub_0000000140AF0560((UNIT*)pLocal12, nLocal1);
         }
@@ -139,7 +140,7 @@ void MISSILE_CltDoSpreadSpawn(void* pArg1, float fArg2)
             GFXUTIL_SetMotionVectorA(pLocal16, 0, 0, 70);
             sub_00000001405F1270((UNIT*)pLocal16, 0, 0, -1, 1);
             void* pLocal17 = sub_00000001409F41F0((UNIT*)pLocal16);
-            sub_00000001409E8B60((Object_1409E8B60*)pLocal17, 21);
+            sub_00000001409E8B60((D2DynamicPathStrc*)pLocal17, 21);
             sub_00000001409E9CF0(pLocal17, 0);
         }
     }

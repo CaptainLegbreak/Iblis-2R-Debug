@@ -1,9 +1,8 @@
 // Dragon Flight: first goes to the target, then kicks it and lets the charges go.
-struct Object_1401B5340;
-struct Object_140C1E5D0;
-struct Object_140E50170;
-struct ROOM;
 struct UNIT;
+struct D2DamageStrc;
+struct D2SkillsTxt;
+struct ROOM;
 // iblis: std:c++17
 struct D2GameStrc
 {
@@ -98,21 +97,28 @@ struct D2LevelsTxt
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 int D2GAME_GetXAndYFromTargetUnit(D2GameStrc*, UNIT*, int*, int*);   // 0x0000000140BF4070
 void* DATATBLS_GetLevelsTxtRecord(unsigned char, int);   // 0x00000001409AF180
-int DUNGEON_GetLevelIdFromRoom(ROOM*);   // 0x000000014090C630
+int RoomGetLevelID(ROOM*);   // 0x000000014090C630
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409FE570(UNIT*, int, int, int);   // 0x00000001409FE570
 int PlayerTrackMovement_ValidateMove(void*, void*, void*, int, int, int, int);   // 0x0000000140C9DF60
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_00000001409D68B0(UNIT*, int, int);   // 0x00000001409D68B0
-bool sub_0000000140E50170(UNIT*, Object_140E50170*);   // 0x0000000140E50170
+bool sub_0000000140E50170(UNIT*, D2SkillsTxt*);   // 0x0000000140E50170
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned short sub_0000000140C1EC00(D2GameStrc*, UNIT*, UNIT*, int, unsigned char, int);   // 0x0000000140C1EC00
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E4FD20(D2GameStrc*, D2DamageStrc*, UNIT*, UNIT*, int, int);   // 0x0000000140E4FD20
-void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, Object_140C1E5D0*, unsigned char);   // 0x0000000140C1E5D0
+void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, D2DamageStrc*, unsigned char);   // 0x0000000140C1E5D0
+// iblis: differs the types here are placeholders, and the code is the same
 D2DamageStrc* SUNITDMG_GetDamageFromUnits(UNIT*, UNIT*);   // 0x0000000140C22720
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E4D0D0(D2GameStrc*, UNIT*, int, D2DamageStrc*);   // 0x0000000140E4D0D0
 bool Drain(D2GameStrc*, UNIT*, UNIT*, int, unsigned char);   // 0x0000000140C1E780
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
@@ -139,7 +145,7 @@ int sub_0000000140E4BE80(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         int nY;
         if (!D2GAME_GetXAndYFromTargetUnit(ptGame, hUnit, &nX, &nY))
             return 0;
-        D2LevelsTxt* ptLevelsTxt = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(ptGame->gameVersion, DUNGEON_GetLevelIdFromRoom(hRoom));
+        D2LevelsTxt* ptLevelsTxt = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(ptGame->gameVersion, RoomGetLevelID(hRoom));
         if (!ptLevelsTxt || !ptLevelsTxt->nTeleport)
             return 0;
         if (ptLevelsTxt->nTeleport == 2 && sub_00000001409FE570(hUnit, nX, nY, 0x804))
@@ -151,17 +157,17 @@ int sub_0000000140E4BE80(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         D2DamageStrc tDamage = {};
         int nToHit = StatsGetCurrentStat(hUnit, 325, 0);
         int nTotalToHit = nToHit + sub_00000001409D68B0(hUnit, nSkillId, nSkillLevel);
-        bool bFlag = sub_0000000140E50170(hUnit, (Object_140E50170*)ptSkillsTxt);
+        bool bFlag = sub_0000000140E50170(hUnit, (D2SkillsTxt*)ptSkillsTxt);
         tDamage.tHead.wResultFlags = sub_0000000140C1EC00(ptGame, hUnit, hTarget, nTotalToHit, bFlag, 0);
         if (tDamage.tHead.wResultFlags & 1)
         {
-            tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+            tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
             sub_0000000140E4FD20(ptGame, &tDamage, hUnit, hTarget, nSkillId, nSkillLevel);
         }
         unsigned char nSrcDamage = ptSkillsTxt->nSrcDamage;
         if (!nSrcDamage)
             nSrcDamage = 128;
-        sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (Object_140C1E5D0*)&tDamage, nSrcDamage);
+        sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (D2DamageStrc*)&tDamage, nSrcDamage);
         D2DamageStrc* ptDone = SUNITDMG_GetDamageFromUnits(hUnit, hTarget);
         sub_0000000140E4D0D0(ptGame, hUnit, nSkillId, ptDone);
         Drain(ptGame, hUnit, hTarget, 0, true);

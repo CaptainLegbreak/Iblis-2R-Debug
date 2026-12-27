@@ -4,7 +4,6 @@ struct D2DataTablesStrc;
 struct Object_140B32C30;
 struct Object_140B303F0;
 struct Object_140B303F0_1;
-struct Object_140B303F0_2;
 struct Object_140B303F0_3;
 struct Object_140B303F0_4;
 struct Object_140B303F0
@@ -16,7 +15,7 @@ struct Object_140B303F0_1
     char _unk0x00[0x44];
     unsigned char n44;                  // 0x44
 };
-struct Object_140B303F0_2
+struct D2DataTablesStrc
 {
     char _unk0x00[0x1320];
     unsigned char n1320;                // 0x1320
@@ -76,7 +75,7 @@ int sub_0000000140B303F0()
             sub_0000000140B33380(g_0000000149E92B40, &pLocal5);
         }
     }
-    Object_140B303F0_2* pLocal6 = (Object_140B303F0_2*)DataTablesGetInstance(3);
+    D2DataTablesStrc* pLocal6 = (D2DataTablesStrc*)DataTablesGetInstance(3);
     sub_0000000140B37920(g_0000000149E92B58);
     sub_0000000140B38F20(g_0000000149E92B58, sub_00000001409A1AD0(&pLocal6->n1320));
     int nLocal7 = 0;

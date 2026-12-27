@@ -2,11 +2,10 @@
 
 typedef void (*Fn_140DB0280)(void*, int, void*, short, short);
 struct D2ClientStrc;
-struct Object_1409FC590;
+struct UNIT;
 struct Object_140DB0280;
 struct Object_140DB0280_1;
 struct Object_140DB0280_2;
-struct UNIT;
 struct Object_140DB0280_2
 {
     char _unk0x00[0x40];
@@ -37,18 +36,25 @@ struct Object_140DB0280
 void* sub_000000014038E4C0(unsigned char, int);   // 0x000000014038E4C0
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the pointer types here are ours, and the code is the same
 void sub_0000000140912830(UNIT*, int, int, unsigned short);   // 0x0000000140912830
 int STATLIST_GetUnitBaseStat(UNIT*, int, unsigned short);   // 0x0000000140912920
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
 int sub_0000000140916110(UNIT*);   // 0x0000000140916110
 int STATLIST_GetMaxStaminaFromUnit(UNIT*);   // 0x0000000140916140
-int sub_0000000140924B70(unsigned char, int, int);   // 0x0000000140924B70
-int sub_0000000140924CB0(unsigned char, int, unsigned int);   // 0x0000000140924CB0
+int DATATBLS_GetLevelThreshold(unsigned char, int, int);   // 0x0000000140924B70
+// iblis: differs the pointer types here are ours, and the code is the same
+int DATATBLS_GetCurrentLevelFromExp(unsigned char, int, unsigned int);   // 0x0000000140924CB0
+// iblis: differs the pointer types here are ours, and the code is the same
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
-void* sub_00000001409FC590(Object_1409FC590*);   // 0x00000001409FC590
+void* sub_00000001409FC590(UNIT*);   // 0x00000001409FC590
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000140BA3EF0(void*);   // 0x0000000140BA3EF0
+// iblis: differs the pointer types here are ours, and the code is the same
 void sub_0000000140C64C90(void*, void*);   // 0x0000000140C64C90
-void sub_0000000140C65320(void*, void*, int);   // 0x0000000140C65320
+// iblis: differs the pointer types here are ours, and the code is the same
+void D2GAME_UpdatePlayerItems(void*, void*, int);   // 0x0000000140C65320
+// iblis: differs the pointer types here are ours, and the code is the same
 UNIT* CLIENTS_GetPlayerFromClient(D2ClientStrc*, int);   // 0x0000000140C82910
 D2ClientStrc* CLIENTS_GetNext(D2ClientStrc*);   // 0x0000000140C83BD0
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
@@ -62,9 +68,9 @@ void sub_0000000140DB0280(Object_140DB0280* pArg1, UNIT* pArg2)
     int nLocal2 = STATLIST_GetUnitBaseStat(pArg2, 12, 0);
     int nLocal3 = StatsGetCurrentStat(pArg2, 13, 0);
     unsigned char nLocal4 = pArg1->n106;
-    int nLocal5 = sub_0000000140924CB0(nLocal4, nLocal1, nLocal3);
+    int nLocal5 = DATATBLS_GetCurrentLevelFromExp(nLocal4, nLocal1, nLocal3);
     STATLIST_SetUnitStat(pArg2, 12, nLocal5, 0);
-    STATLIST_SetUnitStat(pArg2, 30, sub_0000000140924B70(pArg1->n106, nLocal1, nLocal5), 0);
+    STATLIST_SetUnitStat(pArg2, 30, DATATBLS_GetLevelThreshold(pArg1->n106, nLocal1, nLocal5), 0);
     int nLocal6 = nLocal5 - nLocal2;
     if (nLocal6 <= 0)
         return;
@@ -98,10 +104,10 @@ void sub_0000000140DB0280(Object_140DB0280* pArg1, UNIT* pArg2)
     SUNIT_AttachSound(pArg2, 2, pArg2);
     sub_0000000140DB0AF0(pArg1, pArg2);
     sub_0000000140C64C90(pArg1, pArg2);
-    sub_0000000140C65320(pArg1, pArg2, 1);
+    D2GAME_UpdatePlayerItems(pArg1, pArg2, 1);
     Object_140DB0280_2** pLocal17 = (Object_140DB0280_2**)sub_0000000140BA3EF0(&pArg1->n1AAB0);
     Fn_140DB0280 pLocal18 = (*pLocal17)->p40;
-    void* pLocal19 = sub_00000001409FC590((Object_1409FC590*)pArg2);
+    void* pLocal19 = sub_00000001409FC590((UNIT*)pArg2);
     int nLocal20 = pArg1->n08;
     pLocal18(pLocal17, nLocal20, pLocal19, (short)nLocal1, (short)nLocal5);
 }

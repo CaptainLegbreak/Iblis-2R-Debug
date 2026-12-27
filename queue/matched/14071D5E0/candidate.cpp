@@ -3,12 +3,9 @@
 struct D2DynamicPathStrc;
 struct D2SkillStrc;
 struct D2SkillsTxt;
-struct Object_1401B5340;
-struct Object_1407210D0;
-struct Object_1409E85E0;
-struct Object_1409E9240;
-struct Object_1409E9480;
 struct UNIT;
+struct Object_1407210D0;
+struct Object_1409E9480;
 struct Object_1407210D0
 {
     UNIT* p00;                              // 0x00
@@ -19,7 +16,7 @@ struct Object_1407210D0
 struct UNIT
 {
     char _unk0x00[0x60];
-    int n60;                                // 0x60
+    int dwFrameCountPrecise;            // 0x60
 };
 struct D2SkillsTxt
 {
@@ -35,6 +32,7 @@ struct D2SkillStrc
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* sub_000000014040F460(int, int, int, void*, int);   // 0x000000014040F460
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140707D00(UNIT*, D2DynamicPathStrc*);   // 0x0000000140707D00
 void* sub_00000001407210D0(Object_1407210D0*);   // 0x00000001407210D0
 void sub_0000000140721CC0(void*, void*);   // 0x0000000140721CC0
@@ -43,17 +41,21 @@ int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_00000001409A2640(UNIT*, UNIT*);   // 0x00000001409A2640
 void SKILLS_SetFlags(D2SkillStrc*, int);   // 0x00000001409D5F20
 int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
-void sub_00000001409E85E0(Object_1409E85E0*, int, void*, int);   // 0x00000001409E85E0
-void* sub_00000001409E9240(Object_1409E9240*);   // 0x00000001409E9240
+void sub_00000001409E85E0(D2DynamicPathStrc*, int, void*, int);   // 0x00000001409E85E0
+// iblis: differs the types here are placeholders, and the code is the same
+void* sub_00000001409E9240(D2DynamicPathStrc*);   // 0x00000001409E9240
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E9480(Object_1409E9480*, int);   // 0x00000001409E9480
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void UNITS_SetFrameCount(UNIT*, int);   // 0x00000001409F5E80
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 void sub_00000001409F9160(void*, int);   // 0x00000001409F9160
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001409FB8D0(void*, int);   // 0x00000001409FB8D0
 void* sub_0000000140A2E750();   // 0x0000000140A2E750
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014071D5E0
 int sub_000000014071D5E0(UNIT* pArg1, int nArg2, int nArg3)
@@ -65,13 +67,13 @@ int sub_000000014071D5E0(UNIT* pArg1, int nArg2, int nArg3)
     D2SkillStrc* pLocal3 = UNITS_GetUsedSkill(pArg1);
     if (!pLocal3)
         return 0;
-    int nLocal4 = pArg1->n60 >> 8;
+    int nLocal4 = pArg1->dwFrameCountPrecise >> 8;
     if (nLocal4 > pLocal2->an1B8[3])
         return 0;
     D2DynamicPathStrc* pLocal5 = sub_00000001409F41F0(pArg1);
     if (!pLocal5)
         return 0;
-    UNIT* pLocal6 = (UNIT*)sub_00000001409E9240((Object_1409E9240*)pLocal5);
+    UNIT* pLocal6 = (UNIT*)sub_00000001409E9240((D2DynamicPathStrc*)pLocal5);
     int nLocal7;
     if (pLocal6 && (nLocal7 = sub_00000001409A2640(pLocal6, pArg1)) <= 1)
     {
@@ -104,11 +106,11 @@ int sub_000000014071D5E0(UNIT* pArg1, int nArg2, int nArg3)
     }
     if (sub_00000001409FB8D0(pArg1, pLocal2->an1B8[2]))
     {
-        int nLocal13 = sub_0000000140AE7590(nLocal1, (Object_1401B5340*)pArg1, pLocal2->an190[0], nArg2, nArg3) << 8;
+        int nLocal13 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->an190[0], nArg2, nArg3) << 8;
         nLocal13 = nLocal13 > 256 ? nLocal13 : 256;
         int nLocal14 = StatsGetCurrentStat(pArg1, 67, 0);
         nLocal13 = (int)sub_000000014040F460(nLocal13, nLocal14, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsMon.cpp", 0x4CC);
-        sub_00000001409E85E0((Object_1409E85E0*)pLocal5, nLocal13, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsMon.cpp", 0x4CD);
+        sub_00000001409E85E0((D2DynamicPathStrc*)pLocal5, nLocal13, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsMon.cpp", 0x4CD);
         sub_00000001409E9480((Object_1409E9480*)pLocal5, 1);
         sub_0000000140707D00(pArg1, pLocal5);
         SKILLS_SetFlags(pLocal3, 1);

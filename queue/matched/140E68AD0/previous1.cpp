@@ -1,0 +1,77 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2Assert.h"
+
+struct D2DataTablesStrc;
+struct D2SeedStrc;
+struct D2SkillsTxt;
+struct Object_140E68AD0;
+struct Object_140E68AD0_1;
+struct UNIT;
+struct Object_140E68AD0_1
+{
+    char _unk0x00[0x4];
+    unsigned short n04;                     // 0x04
+};
+struct Object_140E68AD0
+{
+    char _unk0x00[0x106];
+    unsigned char n106;                     // 0x106
+};
+struct D2DataTablesStrc
+{
+    char _unk0x00[0x14D0];
+    int n14D0;                              // 0x14D0
+    int n14D4;                              // 0x14D4
+};
+
+D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
+int sub_0000000140491100(void*, int);   // 0x0000000140491100
+int sub_0000000140912590(void*, int, unsigned short);   // 0x0000000140912590
+D2DataTablesStrc const* DATATBLS_GetDataTables(unsigned char);   // 0x0000000140924590
+void UNITS_SetFlag(UNIT*, int, int);   // 0x00000001409F3AA0
+D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
+int sub_00000001409F5770(void*);   // 0x00000001409F5770
+int sub_00000001409F57A0(void*);   // 0x00000001409F57A0
+void sub_0000000140BC6210(void*, void*, void*, void*, int, void*, int, unsigned char);   // 0x0000000140BC6210
+int sub_0000000140E78560(void*, int, int, void*, int);   // 0x0000000140E78560
+int sub_0000000140E786F0(void*, int, int, int, int, int);   // 0x0000000140E786F0
+
+// 0x0000000140E68AD0
+int sub_0000000140E68AD0(Object_140E68AD0* pArg1, int nArg2, UNIT* pArg3, void* pArg4, Object_140E68AD0_1* ptData, int nArg6)
+{
+    if (!pArg3)
+        return 0;
+    int nLocal1 = sub_0000000140912590(pArg3, (unsigned int)nArg6 >> 16 & 0xFFFF, (unsigned short)(nArg6 & 0xFFFF));
+    if (nLocal1 <= 0)
+        return 0;
+    D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DATATBLS_GetDataTables(pArg1->n106);
+    int nLocal3 = (unsigned short)(nArg6 & 0xFFFF);
+    int nLocal4 = nLocal3 >> pLocal2->n14D0;
+    int nLocal5 = nLocal3 & pLocal2->n14D4;
+#line 2088 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp"
+    D2_ASSERT(ptData);
+    if (!ptData)
+        return 0;
+    Object_140E68AD0_1* pLocal6 = ptData;
+    if (!(pLocal6->n04 & 4))
+        return 0;
+    int nLocal7 = sub_0000000140491100(UNITS_GetSeed(pArg3), 100);
+    unsigned char nLocal8 = nLocal7 >= nLocal1 ? true : false;
+    sub_0000000140BC6210(pArg1, pArg3, pArg4, (void*)"OnGetHit", nLocal7, (void*)"<", nLocal1, !nLocal8 ? true : false);
+    if (nLocal8)
+        return 0;
+    D2SkillsTxt* pLocal9 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->n106, nLocal4);
+    if (!pLocal9)
+        return 0;
+    UNITS_SetFlag(pArg3, 0x10000000, 1);
+    if (!pArg4)
+    {
+        int nLocal10 = sub_00000001409F57A0(pArg3);
+        int nLocal11 = sub_00000001409F5770(pArg3);
+        sub_0000000140E786F0(pArg3, nLocal4, nLocal5, nLocal11, nLocal10, 0);
+    }
+    else
+        sub_0000000140E78560(pArg3, nLocal4, nLocal5, pArg4, 0);
+    UNITS_SetFlag(pArg3, 0x10000000, 0);
+    return 1;
+}

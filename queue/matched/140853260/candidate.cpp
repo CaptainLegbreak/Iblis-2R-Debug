@@ -1,11 +1,9 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct LootFilterString;
-struct Object_14084E200;
-struct Object_140852C30;
-struct Object_140853260;
+struct D2SkillsTxt;
 struct Object_140853260_1;
-struct Object_140853260
+struct D2SkillsTxt
 {
     short n00;                          // 0x00
 };
@@ -17,15 +15,16 @@ struct Object_140853260_1
 
 void* sub_000000014038E6C0(unsigned char, int);   // 0x000000014038E6C0
 void sub_0000000140852360(unsigned char, void*, void*, void*, void*, int, int, void*, int, void*);   // 0x0000000140852360
-void sub_0000000140852560(unsigned char, void*, void*, Object_14084E200*, int, void*, int, int, LootFilterString*, LootFilterString*, int*, int*, unsigned char);   // 0x0000000140852560
-void sub_0000000140852C30(unsigned char, void*, void*, Object_140852C30*, int, LootFilterString*, void*, int*, void*);   // 0x0000000140852C30
+void sub_0000000140852560(unsigned char, void*, void*, D2SkillsTxt*, int, void*, int, int, LootFilterString*, LootFilterString*, int*, int*, unsigned char);   // 0x0000000140852560
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140852C30(unsigned char, void*, void*, D2SkillsTxt*, int, LootFilterString*, void*, int*, void*);   // 0x0000000140852C30
 // iblis: differs the caller passes 9 arguments
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 bool sub_00000001409FF520(void*);   // 0x00000001409FF520
 int sub_0000000140AE76A0(unsigned char, void*, unsigned int, int, int);   // 0x0000000140AE76A0
 
 // 0x0000000140853260
-void sub_0000000140853260(unsigned char nArg1, void* pArg2, void* pArg3, Object_140853260* pArg4, int nArg5, void* pArg6, void* pArg7, void* pArg8, void* pArg9)
+void sub_0000000140853260(unsigned char nArg1, void* pArg2, void* pArg3, D2SkillsTxt* pArg4, int nArg5, void* pArg6, void* pArg7, void* pArg8, void* pArg9)
 {
     if (!pArg3 || !pArg4)
     {
@@ -44,8 +43,8 @@ void sub_0000000140853260(unsigned char nArg1, void* pArg2, void* pArg3, Object_
         int nLocal5 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x70A);
         unsigned int nLocal6 = pLocal1->a14[1];
         int nLocal7 = sub_0000000140AE76A0(nArg1, pArg2, nLocal6, nLocal5, nArg5);
-        sub_0000000140852560(nArg1, pArg2, pArg3, (Object_14084E200*)pArg4, nArg5, (void*)sub_0000000140852360, nLocal4, nLocal7, (LootFilterString*)pArg6, (LootFilterString*)pArg7, (int*)pArg8, (int*)pArg9, 0);
+        sub_0000000140852560(nArg1, pArg2, pArg3, (D2SkillsTxt*)pArg4, nArg5, (void*)sub_0000000140852360, nLocal4, nLocal7, (LootFilterString*)pArg6, (LootFilterString*)pArg7, (int*)pArg8, (int*)pArg9, 0);
         return;
     }
-    sub_0000000140852C30(nArg1, pArg2, pArg3, (Object_140852C30*)pArg4, nArg5, (LootFilterString*)pArg6, pArg7, (int*)pArg8, pArg9);
+    sub_0000000140852C30(nArg1, pArg2, pArg3, (D2SkillsTxt*)pArg4, nArg5, (LootFilterString*)pArg6, pArg7, (int*)pArg8, pArg9);
 }

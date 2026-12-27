@@ -14,7 +14,7 @@ struct Object_140B3CC70_1;
 struct Object_140B3CC70_10;
 struct Object_140B3CC70_11;
 struct Object_140B3CC70_12;
-struct Object_140B3CC70_13;
+struct D2DrlgLevelStrc;
 struct Object_140B3CC70_2;
 struct Object_140B3CC70_3;
 struct Object_140B3CC70_4;
@@ -23,16 +23,14 @@ struct Object_140B3CC70_6;
 struct Object_140B3CC70_7;
 struct Object_140B3CC70_8;
 struct Object_140B3CC70_9;
-struct Object_140B4EB00;
-struct Object_140B50F60;
 struct Object_140B6F300;
 struct Object_140B6F540;
 struct Object_140B830A0;
 struct Object_140B83740;
-struct Object_140B3CC70_13
+struct D2DrlgLevelStrc
 {
     char _unk0x00[0x1F8];
-    int n1F8;                               // 0x1F8
+    int nLevelId;                       // 0x1F8
 };
 struct Object_140B3CC70_12
 {
@@ -133,23 +131,30 @@ struct Object_140B6F540
     int n74;                                // 0x74
     char _unk0x78[0x18];
     Object_140B3CC70_11* p90;               // 0x90
-    Object_140B3CC70_13* p98;               // 0x98
+    D2DrlgLevelStrc* p98;               // 0x98
 };
 
 void sub_00000001409A7A00();   // 0x00000001409A7A00
 void sub_00000001409AC000();   // 0x00000001409AC000
 void* sub_00000001409C3C80(Object_1409C3C80*);   // 0x00000001409C3C80
-void sub_0000000140B42220(void*);   // 0x0000000140B42220
+void DRLGPRESET_FindTombStoneTiles(void*);   // 0x0000000140B42220
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140B4D7F0(void*, void*);   // 0x0000000140B4D7F0
 void sub_0000000140B4DD00(void*, void*, void*, void*);   // 0x0000000140B4DD00
-void sub_0000000140B4DF60(Object_140B4EB00*);   // 0x0000000140B4DF60
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140B4DF60(D2DrlgLevelStrc*);   // 0x0000000140B4DF60
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140B50BC0(void*, void*, void*, int, int, int);   // 0x0000000140B50BC0
-void sub_0000000140B50F60(unsigned char, Object_140B50F60*, int, void*, int, void*, int, void*);   // 0x0000000140B50F60
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140B50F60(unsigned char, D2DrlgLevelStrc*, int, void*, int, void*, int, void*);   // 0x0000000140B50F60
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140B6EE30(void*, void*, int, int, int);   // 0x0000000140B6EE30
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140B6F0C0(void*, void*, void*, int, int);   // 0x0000000140B6F0C0
 // iblis: differs this caller does not show the class behind the pointer
 void sub_0000000140B6F300(unsigned char, Object_140B6F300*, void*, void*, int, int, int);   // 0x0000000140B6F300
 void sub_0000000140B6F4B0(void*);   // 0x0000000140B6F4B0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140B6F540(Object_140B6F540*);   // 0x0000000140B6F540
 void sub_0000000140B830A0(Object_140B830A0*, int, int, void*, int*);   // 0x0000000140B830A0
 void sub_0000000140B83740(Object_140B83740*);   // 0x0000000140B83740
@@ -266,7 +271,7 @@ void sub_0000000140B3CC70(unsigned char nArg1, Object_140B6F540* pArg2)
     if (nLocal12 != 0)
         sub_0000000140B6F300(nArg1, (Object_140B6F300*)pArg2, &tLocal15, &tLocal14, 0, nLocal6, nLocal7);
     if (nLocal3 != 0)
-        sub_0000000140B50F60(nArg1, (Object_140B50F60*)pArg2, pLocal1->p08->p08->n20, pLocal1->at18, nLocal20, pLocal1->at158, nLocal21, &pLocal1->n1A8);
+        sub_0000000140B50F60(nArg1, (D2DrlgLevelStrc*)pArg2, pLocal1->p08->p08->n20, pLocal1->at18, nLocal20, pLocal1->at158, nLocal21, &pLocal1->n1A8);
     if (!pArg2->p90)
     {
         sub_00000001409A7A00();
@@ -286,12 +291,12 @@ void sub_0000000140B3CC70(unsigned char nArg1, Object_140B6F540* pArg2)
     if (pLocal1->p08->p08->n0C != 0)
         sub_0000000140B4DD00(pArg2, &pLocal1->atB8[0], &pLocal1->at158[0], &pLocal1->at18[0]);
     else
-        sub_0000000140B4DF60((Object_140B4EB00*)pArg2);
+        sub_0000000140B4DF60((D2DrlgLevelStrc*)pArg2);
     if (nLocal12 != 0)
     {
         sub_0000000140B83740((Object_140B83740*)(&tLocal14));
         sub_0000000140B83740((Object_140B83740*)(&tLocal15));
     }
-    if (pArg2->p98->n1F8 == 17)
-        sub_0000000140B42220(pArg2);
+    if (pArg2->p98->nLevelId == 17)
+        DRLGPRESET_FindTombStoneTiles(pArg2);
 }

@@ -2,7 +2,7 @@
 
 struct D2MapAIStrc;
 struct Object_140D844C0;
-struct Object_140D844C0_1;
+struct D2GameStrc;
 struct Object_140D844C0_2;
 struct Object_140D844C0_3;
 struct Object_140D844C0_4;
@@ -31,10 +31,10 @@ struct Object_140D844C0_2
     int n14;                                // 0x14
     int n18;                                // 0x18
 };
-struct Object_140D844C0_1
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140D844C0
 {
@@ -50,19 +50,22 @@ struct UNIT
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 short sub_00000001403A8E10(unsigned char, unsigned int);   // 0x00000001403A8E10
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
 bool sub_00000001405F7F20(void*, unsigned char);   // 0x00000001405F7F20
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140B3BAC0(void**, void**);   // 0x0000000140B3BAC0
 int sub_0000000140CC4420(void*, int);   // 0x0000000140CC4420
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140CC51D0(void*, void*, int, int);   // 0x0000000140CC51D0
 D2MapAIStrc** AIGENERAL_GetMapAiFromUnit(UNIT*);   // 0x0000000140CC5370
 
 // 0x0000000140D844C0
-void sub_0000000140D844C0(Object_140D844C0_1* pArg1, UNIT* pArg2, Object_140D844C0_3* pArg3)
+void sub_0000000140D844C0(D2GameStrc* pArg1, UNIT* pArg2, Object_140D844C0_3* pArg3)
 {
     short nLocal1 = pArg2->n04;
     UNIT* pLocal2 = pArg2;
-    Object_140D844C0* pLocal3 = (Object_140D844C0*)sub_00000001403A85A0(pArg1->n106, nLocal1);
+    Object_140D844C0* pLocal3 = (Object_140D844C0*)sub_00000001403A85A0(pArg1->gameVersion, nLocal1);
     if (pLocal3->an3C[1] & gdwBitMasks[1] || pLocal3->an3C[1] & gdwBitMasks[0] || pLocal3->an3C[1] & gdwBitMasks[2])
     {
         Object_140D844C0_2* pLocal4 = (Object_140D844C0_2*)sub_0000000140CC51D0(pArg1, pLocal2, 7, 0);
@@ -86,7 +89,7 @@ void sub_0000000140D844C0(Object_140D844C0_1* pArg1, UNIT* pArg2, Object_140D844
         }
     }
     int nLocal8 = sub_00000001403A8EA0(pLocal2);
-    unsigned char nLocal9 = pArg1->n106;
+    unsigned char nLocal9 = pArg1->gameVersion;
     short nLocal10 = sub_00000001403A8E10(nLocal9, nLocal8);
     if (nLocal10 == 68)
         pArg3->n54 = sub_0000000140CC4420(pLocal2, 3);

@@ -3,13 +3,13 @@
 struct Object_140BE2E20;
 struct Object_140BE2E20_1;
 struct UNIT;
-struct Object_140BE18C0;
+struct D2GameStrc;
 struct Object_140BE18C0_1;
 struct Object_140BE18C0_2;
-struct Object_140BE18C0
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140BE18C0_2
 {
@@ -36,12 +36,12 @@ struct Frame_140BE18C0_1
 };
 
 // 0x0000000140BE18C0
-void PLAYER_CreateStartItemsFromCharStatsTxt(void* pArg1, Object_140BE18C0* pArg2, unsigned char nArg3)
+void PLAYER_CreateStartItemsFromCharStatsTxt(void* pArg1, D2GameStrc* pArg2, unsigned char nArg3)
 {
     Frame_140BE18C0_1 tFrame1;
     tFrame1.nLocal1 = nArg3;
     tFrame1.nLocal2 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp", 300);
-    tFrame1.nLocal3 = pArg2->n106;
+    tFrame1.nLocal3 = pArg2->gameVersion;
     tFrame1.pLocal4 = (Object_140BE18C0_1*)sub_000000014038E4C0(tFrame1.nLocal3, tFrame1.nLocal2);
     if (!tFrame1.pLocal4)
     {

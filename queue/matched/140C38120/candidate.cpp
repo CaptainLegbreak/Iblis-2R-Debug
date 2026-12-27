@@ -2,11 +2,10 @@
 #include <cstring>
 
 struct MissileParams;
-struct Object_1401B5340;
-struct Object_14057F5D0;
-struct Object_140C30D70;
-struct Record_1400C5F30;
 struct UNIT;
+struct Object_14057F5D0;
+struct D2GameStrc;
+struct Record_1400C5F30;
 // iblis: std:c++17
 struct D2GameStrc
 {
@@ -59,18 +58,23 @@ int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
-int sub_0000000140C30D70(Object_140C30D70*, void*);   // 0x0000000140C30D70
+int sub_0000000140C30D70(D2GameStrc*, void*);   // 0x0000000140C30D70
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 int sub_0000000140AF0A60(UNIT*);   // 0x0000000140AF0A60
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_0000000140916110(UNIT*);   // 0x0000000140916110
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014040F460(int, int, int, const char*, int);   // 0x000000014040F460
 // iblis: differs it returns a number, which is used here
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumOverlays(unsigned char);   // 0x0000000140506D40
 void UNITS_SetOverlay(void*, unsigned int, int);   // 0x00000001409FFC40
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
@@ -88,7 +92,7 @@ int MISSMODE_SrvDo_RegenerateManaAndFire(D2GameStrc* ptGame, UNIT* hMissile)
         return 2;
     UNIT* hOwner = SUNIT_GetOwner(ptGame, hMissile);
     if (!hOwner || UnitIsDead(hOwner))
-        return sub_0000000140C30D70((Object_140C30D70*)ptGame, hMissile);
+        return sub_0000000140C30D70((D2GameStrc*)ptGame, hMissile);
     int nLevel = sub_0000000140AF0030(hMissile);
     int nFrame = sub_0000000140AF0A60(hMissile);
     if (nFrame == ptMissilesTxt->dwPar[0])
@@ -97,7 +101,7 @@ int MISSMODE_SrvDo_RegenerateManaAndFire(D2GameStrc* ptGame, UNIT* hMissile)
         int nMaxMana = sub_0000000140916110(hOwner) >> 8;
         if (nMana < nMaxMana)
         {
-            int nPercentMana = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hOwner, ptSkill->dwMinCalc[1], nSkillId, nLevel);
+            int nPercentMana = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hOwner, ptSkill->dwMinCalc[1], nSkillId, nLevel);
 #line 2804 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
     nMana += sub_000000014040F460(nMaxMana, nPercentMana, 100, __FILE__, __LINE__);
             nMana = nMana < nMaxMana ? nMana : nMaxMana;
@@ -121,5 +125,5 @@ int MISSMODE_SrvDo_RegenerateManaAndFire(D2GameStrc* ptGame, UNIT* hMissile)
         tMissile.n68 = GetUnitCastId(hMissile);
         MISSILES_CreateMissileFromParams(ptGame, (MissileParams*)&tMissile);
     }
-    return sub_0000000140C30D70((Object_140C30D70*)ptGame, hMissile);
+    return sub_0000000140C30D70((D2GameStrc*)ptGame, hMissile);
 }

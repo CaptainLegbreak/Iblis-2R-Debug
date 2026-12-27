@@ -1,20 +1,22 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct D2ClientStrc;
-struct Object_140B929E0;
+struct D2GameStrc;
 struct ROOM;
 struct UNIT;
-struct Object_140B929E0
+struct D2GameStrc
 {
     char _unk0x00[0x138];
-    D2ClientStrc* p138;                     // 0x138
+    D2ClientStrc* pClientList;          // 0x138
 };
 
 extern void* g_0000000149E92DE0;   // 0x0000000149E92DE0
 void DUNGEON_GetAdjacentRoomsListFromRoom(ROOM*, ROOM***, int*);   // 0x000000014090BA80
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* sub_0000000140B91170();   // 0x0000000140B91170
 void sub_0000000140B996F0(void*, void*);   // 0x0000000140B996F0
@@ -23,10 +25,10 @@ UNIT* CLIENTS_GetPlayerFromClient(D2ClientStrc*, int);   // 0x0000000140C82910
 // 0x0000000140B929E0
 void sub_0000000140B929E0(void* pArg1, int nArg2)
 {
-    Object_140B929E0* pLocal1 = (Object_140B929E0*)sub_0000000140B91170();
+    D2GameStrc* pLocal1 = (D2GameStrc*)sub_0000000140B91170();
     if (pLocal1)
     {
-        UNIT* pLocal2 = CLIENTS_GetPlayerFromClient(pLocal1->p138, 0);
+        UNIT* pLocal2 = CLIENTS_GetPlayerFromClient(pLocal1->pClientList, 0);
         if (pLocal2)
         {
             ROOM* pLocal3 = UnitGetRoom(pLocal2);

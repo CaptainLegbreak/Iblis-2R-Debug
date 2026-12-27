@@ -4,7 +4,6 @@ struct D2DataTablesStrc;
 struct Object_1419D9380;
 struct Object_14096EAA0;
 struct Object_14096EAA0_1;
-struct Object_14096EAA0_2;
 struct Object_14096EAA0_3;
 struct Object_14096EAA0
 {
@@ -14,7 +13,7 @@ struct Object_14096EAA0_1
 {
     int n00;                            // 0x00
 };
-struct Object_14096EAA0_2
+struct D2DataTablesStrc
 {
     char _unk0x00[0x270];
     void* p270;                         // 0x270
@@ -39,7 +38,7 @@ void sub_000000014096EAA0(unsigned char nArg1, void* pArg2, void* pArg3, int nAr
     {
         return;
     }
-    Object_14096EAA0_2* pLocal1 = (Object_14096EAA0_2*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     void* pLocal2 = pArg3;
     pLocal2 = &((char*)pLocal2)[nArg4];
     Object_14096EAA0* pLocal3 = (Object_14096EAA0*)pLocal2;

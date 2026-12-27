@@ -26,7 +26,7 @@ struct Object_14074C8C0_1;
 struct Object_14074C8C0_1;
 struct Object_14074C8C0_3;
 struct Object_14074C8C0_4;
-struct Object_14074C8C0_5;
+struct D2MonStatsTxt;
 struct Object_14074C8C0_6;
 struct Object_14074C8C0_7;
 struct Object_14074C8C0_8;
@@ -57,7 +57,7 @@ struct Object_14074C8C0_4
 {
     long long _unk0x00[5];
 };
-struct Object_14074C8C0_5
+struct D2MonStatsTxt
 {
     char _unk0x00[0x36];
     unsigned short n36;                 // 0x36
@@ -211,7 +211,7 @@ void sub_000000014074C8C0(Object_14074C8C0_9* pArg1)
             sub_0000000140699A10((Object_140699A10*)pLocal15, &tLocal16);
             FreeBuffer(*(Buffer*)(&tLocal16));
         }
-        Object_14074C8C0_5* pLocal19 = (Object_14074C8C0_5*)sub_00000001403A85A0(nLocal14, UnitGetClassEx((UNIT*)pLocal13, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\VendorPanel.cpp", 119));
+        D2MonStatsTxt* pLocal19 = (D2MonStatsTxt*)sub_00000001403A85A0(nLocal14, UnitGetClassEx((UNIT*)pLocal13, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\VendorPanel.cpp", 119));
         void* pLocal20 = pLocal19 ? (void*)sub_0000000140F44550(pLocal19->n36) : (void*)g_0000000145C89486;
         void* pLocal21 = sub_00000001406994F0(pArg1, (void*)"title");
         if (pLocal21)

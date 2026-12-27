@@ -2,11 +2,10 @@
 
 struct D2SeedStrc;
 struct Object_14057F5D0;
-struct Object_1409F5610;
+struct UNIT;
 struct Object_140A3EC50;
 struct Object_140AF7E30_1;
 struct Object_140AF7FD0_1;
-struct UNIT;
 struct Object_140706980;
 struct Object_140706980_1;
 struct Object_140706980_2;
@@ -80,9 +79,12 @@ void* sub_000000014039C750(int, int);   // 0x000000014039C750
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
-void sub_00000001409F5610(Object_1409F5610*, int);   // 0x00000001409F5610
+void sub_00000001409F5610(UNIT*, int);   // 0x00000001409F5610
+// iblis: differs the types here are placeholders, and the code is the same
 int UNITS_GetFrameCount(UNIT const*);   // 0x00000001409F5E30
 void sub_00000001409FBCC0(void*, int, int);   // 0x00000001409FBCC0
 void sub_0000000140A3EC50(Object_140A3EC50*, int, int);   // 0x0000000140A3EC50
@@ -150,9 +152,9 @@ void* sub_0000000140706980(void* pArg1, int nArg2, int nArg3, Object_140706980_1
         int nLocal5 = UNITS_GetFrameCount((UNIT const*)pLocal1);
         void* pLocal6 = UNITS_GetSeed((UNIT*)pLocal1);
         int nLocal7 = sub_0000000140491100(pLocal6, nLocal5);
-        sub_00000001409F5610((Object_1409F5610*)pLocal1, nLocal7);
+        sub_00000001409F5610((UNIT*)pLocal1, nLocal7);
     }
-    sub_00000001409F5610((Object_1409F5610*)pLocal1, nArg5);
+    sub_00000001409F5610((UNIT*)pLocal1, nArg5);
     sub_0000000140AF7E30((UNIT*)pLocal1, (Object_140AF7E30_1*)(&pArg4->n34));
     sub_0000000140AF7FD0((UNIT*)pLocal1, (Object_140AF7FD0_1*)(&pArg4->n38));
     int nLocal8 = pArg4->n48;

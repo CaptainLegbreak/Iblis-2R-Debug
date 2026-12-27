@@ -1,5 +1,4 @@
 // Fists of Fire's kind of strike: ends the charges, then burns what is around the target.
-struct Object_1401B5340;
 struct UNIT;
 // iblis: std:c++17
 struct D2GameStrc
@@ -66,7 +65,7 @@ struct D2DamageStrc
     DamagePair t13C;                        // 0x13C
     int nHitClass;                          // 0x144
     bool b148;                              // 0x148
-    unsigned char b149;                     // 0x149
+    unsigned char n149;                 // 0x149
     int n14C;                               // 0x14C
     int n150;                               // 0x150
     DamageList tList;                       // 0x158
@@ -88,12 +87,15 @@ extern const NullOptStrc g_0000000145D6CE73;   // 0x0000000145D6CE73
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 D2DamageStrc* sub_0000000140C22720(UNIT*, UNIT*);   // 0x0000000140C22720
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E4D0D0(D2GameStrc*, UNIT*, int, D2DamageStrc*);   // 0x0000000140E4D0D0
 bool Drain(D2GameStrc*, UNIT*, UNIT*, int, unsigned char);   // 0x0000000140C1E780
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_000000014040F460(int, int, int, const char*, int);   // 0x000000014040F460
 // iblis: differs it returns a number, which is used here
@@ -120,12 +122,12 @@ int sub_0000000140E4B7E0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (UnitIsDead(hUnit))
         return 1;
     D2DamageStrc tDamage = {};
-    int nPercent = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+    int nPercent = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
     int nFirePercent = nPercent + StatsGetCurrentStat(hUnit, 329, 0);
 #line 2628 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAss.cpp"
     tDamage.n20 = sub_000000014040F460(tDone.nPhysicalDamage, nFirePercent, 100, __FILE__, __LINE__);
     tDamage.wResultFlags = 9;
-    int nRange = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwAuraRangeCalc, nSkillId, nSkillLevel);
+    int nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwAuraRangeCalc, nSkillId, nSkillLevel);
     sub_0000000140BF3B60(ptGame, hUnit, UnitGetGameX(hTarget), UnitGetGameY(hTarget), nRange, &tDamage, 0, g_0000000145D6CE73);
     return 1;
 }

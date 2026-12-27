@@ -28,11 +28,8 @@ struct Object_140BAE000_8;
 struct Object_140BAE000_9;
 struct Object_140BAE000_10;
 struct Object_140BAE000_11;
-struct Object_140BAE000_12;
 struct Object_140BAE000_13;
-struct Object_140BAE000_14;
 struct Object_140BAE000_15;
-struct Object_140BAE000_16;
 struct Object_140BAE000_17;
 struct Object_140339790
 {
@@ -102,10 +99,10 @@ struct Object_140BAE000_11
 {
     long long _unk0x00[5];
 };
-struct Object_140BAE000_12
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140BAE000_13
 {
@@ -113,23 +110,16 @@ struct Object_140BAE000_13
     unsigned char a3C[22];
     short n52;                          // 0x52
 };
-struct Object_140BAE000_14
-{
-    char _unk0x00[0x60];
-    void* p60;                          // 0x60
-    char _unk0x68[0x8];
-    void* p70;                          // 0x70
-};
 struct Object_140BAE000_15
 {
     int n00;                            // 0x00
     char _unk0x04[0x4];
     void* p08;                          // 0x08
 };
-struct Object_140BAE000_16
+struct D2AiControlStrc
 {
     char _unk0x00[0x60];
-    void* p60;                          // 0x60
+    void* ptGame;                       // 0x60
     char _unk0x68[0x8];
     void* p70;                          // 0x70
 };
@@ -152,7 +142,7 @@ void String_143E5C680(void*, void const*, unsigned long long);   // 0x0000000140
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* InlineString16(void*);   // 0x0000000140339830
 void* c_str(void*);   // 0x000000014033DC20
-void* sub_0000000140363840(void*);   // 0x0000000140363840
+void* length(void*);   // 0x0000000140363840
 void* sub_0000000140387B90(LootFilterString*, void*);   // 0x0000000140387B90
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
@@ -173,6 +163,7 @@ void* sub_0000000140AD1FB0(void*, int);   // 0x0000000140AD1FB0
 D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
 void sub_0000000140BAD3B0(ROOM*, Object_140BAD3B0_1*, int, int, ROOM**);   // 0x0000000140BAD3B0
 void sub_0000000140BAF070(void*, void*, void*);   // 0x0000000140BAF070
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BAF290(UNIT*, Object_140BC1490);   // 0x0000000140BAF290
 // iblis: differs an object is passed by value
 int sub_0000000140BAF3F0(Object_140339790);   // 0x0000000140BAF3F0
@@ -198,7 +189,7 @@ extern "C" unsigned long long strlen(const char*);
 extern "C" char* strtok(char*, const char*);
 
 // 0x0000000140BAE000
-int sub_0000000140BAE000(Object_140BAE000_12* pArg1, void* pArg2, void* pArg3)
+int sub_0000000140BAE000(D2GameStrc* pArg1, void* pArg2, void* pArg3)
 {
     Object_140BAE000 tLocal10;
     sub_0000000140BC15B0(&tLocal10);
@@ -334,11 +325,11 @@ int sub_0000000140BAE000(Object_140BAE000_12* pArg1, void* pArg2, void* pArg3)
     }
     else
     {
-        pLocal33 = (char*)pLocal33 + (long long)sub_0000000140363840(&tLocal31);
+        pLocal33 = (char*)pLocal33 + (long long)length(&tLocal31);
         void* pLocal34 = sub_0000000140BC4480(&tLocal29, (void*)";:", pLocal33);
         if (pLocal34 == (void*)-1)
         {
-            pLocal34 = sub_0000000140363840(&tLocal29);
+            pLocal34 = length(&tLocal29);
         }
         Object_140BAE000_6 tLocal35;
         nLocal20 = sub_0000000143A6B4B0((char const*)c_str(substr((Object_14039A230*)(&tLocal29), &tLocal35, (unsigned long long)pLocal33, (void*)((char*)pLocal34 - (char*)pLocal33))));
@@ -356,11 +347,11 @@ int sub_0000000140BAE000(Object_140BAE000_12* pArg1, void* pArg2, void* pArg3)
     }
     else
     {
-        pLocal38 = (char*)pLocal38 + (long long)sub_0000000140363840(&tLocal36);
+        pLocal38 = (char*)pLocal38 + (long long)length(&tLocal36);
         void* pLocal40 = sub_0000000140BC4480(&tLocal29, (void*)";:", pLocal38);
         if (pLocal40 == (void*)-1)
         {
-            pLocal40 = sub_0000000140363840(&tLocal29);
+            pLocal40 = length(&tLocal29);
         }
         Object_140BAE000_8 tLocal41;
         nLocal39 = sub_0000000143A6B4B0((char const*)c_str(substr((Object_14039A230*)(&tLocal29), &tLocal41, (unsigned long long)pLocal38, (void*)((char*)pLocal40 - (char*)pLocal38)))) - 1;
@@ -378,20 +369,20 @@ int sub_0000000140BAE000(Object_140BAE000_12* pArg1, void* pArg2, void* pArg3)
     }
     else
     {
-        pLocal45 = (char*)pLocal45 + (long long)sub_0000000140363840(&tLocal42);
+        pLocal45 = (char*)pLocal45 + (long long)length(&tLocal42);
         void* pLocal46 = sub_0000000140BC4480(&tLocal29, (void*)";:", pLocal45);
         if (pLocal46 == (void*)-1)
         {
-            pLocal46 = sub_0000000140363840(&tLocal29);
+            pLocal46 = length(&tLocal29);
         }
         Object_140BAE000_11 tLocal47;
         String_000000014005D040(&tLocal44, substr((Object_14039A230*)(&tLocal29), &tLocal47, (unsigned long long)pLocal45, (void*)((char*)pLocal46 - (char*)pLocal45)));
         FreeBuffer(*(Buffer*)(&tLocal47));
     }
     int nLocal48 = sub_0000000140BAF3F0(Object_140339790(&tLocal44));
-    if (nLocal20 >= 0 && nLocal20 < DataTablesGetMonsterCount(pArg1->n106))
+    if (nLocal20 >= 0 && nLocal20 < DataTablesGetMonsterCount(pArg1->gameVersion))
     {
-        Object_140BAE000_13* pLocal49 = (Object_140BAE000_13*)sub_00000001403A85A0(pArg1->n106, (short)(*(unsigned short*)((char*)&nLocal20 + 0)));
+        Object_140BAE000_13* pLocal49 = (Object_140BAE000_13*)sub_00000001403A85A0(pArg1->gameVersion, (short)(*(unsigned short*)((char*)&nLocal20 + 0)));
         if (!pLocal49)
         {
             int nLocal7 = 0;
@@ -435,11 +426,11 @@ int sub_0000000140BAE000(Object_140BAE000_12* pArg1, void* pArg2, void* pArg3)
                         sub_0000000140CC0620(pArg1, pLocal50, nLocal48);
                         sub_0000000140BAF070(pArg1, pArg3, &tLocal10);
                         sub_0000000140BAF290((UNIT*)pLocal50, Object_140BC1490(&tLocal10));
-                        Object_140BAE000_14* pLocal56 = (Object_140BAE000_14*)CMNACCESS_GetMonsterUnk30((UNIT*)pLocal50);
+                        D2AiControlStrc* pLocal56 = (D2AiControlStrc*)CMNACCESS_GetMonsterUnk30((UNIT*)pLocal50);
                         Object_140BAE000_15* pLocal57 = (Object_140BAE000_15*)pLocal56->p70;
                         while (pLocal57)
                         {
-                            void* pLocal58 = SUNIT_GetServerUnit((Object_140C9ED20*)pLocal56->p60, 1, pLocal57->n00);
+                            void* pLocal58 = SUNIT_GetServerUnit((Object_140C9ED20*)pLocal56->ptGame, 1, pLocal57->n00);
                             if (pLocal58)
                             {
                                 sub_0000000140CC0620(pArg1, pLocal58, nLocal48);
@@ -469,11 +460,11 @@ int sub_0000000140BAE000(Object_140BAE000_12* pArg1, void* pArg2, void* pArg3)
                     {
                         sub_0000000140CC0620(pArg1, pLocal50, nLocal48);
                         sub_0000000140BAF290((UNIT*)pLocal50, Object_140BC1490(&tLocal10));
-                        Object_140BAE000_16* pLocal61 = (Object_140BAE000_16*)CMNACCESS_GetMonsterUnk30((UNIT*)pLocal50);
+                        D2AiControlStrc* pLocal61 = (D2AiControlStrc*)CMNACCESS_GetMonsterUnk30((UNIT*)pLocal50);
                         Object_140BAE000_17* pLocal62 = (Object_140BAE000_17*)pLocal61->p70;
                         while (pLocal62)
                         {
-                            void* pLocal63 = SUNIT_GetServerUnit((Object_140C9ED20*)pLocal61->p60, 1, pLocal62->n00);
+                            void* pLocal63 = SUNIT_GetServerUnit((Object_140C9ED20*)pLocal61->ptGame, 1, pLocal62->n00);
                             if (pLocal63)
                             {
                                 sub_0000000140CC0620(pArg1, pLocal63, nLocal48);

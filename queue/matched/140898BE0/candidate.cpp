@@ -5,10 +5,9 @@
 struct D2DynamicPathStrc;
 struct D2SkillStrc;
 struct D2SkillsTxt;
-struct Object_1401B5340;
+struct UNIT;
 struct Object_14057F5D0;
 struct Object_1407210D0;
-struct UNIT;
 struct Object_1407210D0
 {
     UNIT* p00;                              // 0x00
@@ -57,6 +56,7 @@ void* sub_000000014039C750(int, int);   // 0x000000014039C750
 // iblis: differs the class name of a placeholder constructor is not the function's name
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int sub_0000000140704960(UNIT*, int*, int*);   // 0x0000000140704960
 void* sub_00000001407065A0(void*, int, int, int, int, int, int*);   // 0x00000001407065A0
@@ -66,6 +66,7 @@ void sub_0000000140721CC0(void*, void*);   // 0x0000000140721CC0
 void* sub_0000000140721DF0(void*);   // 0x0000000140721DF0
 int sub_0000000140899EF0(unsigned char, int);   // 0x0000000140899EF0
 void sub_00000001409EAAD0(void*, int, int, int);   // 0x00000001409EAAD0
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
@@ -74,7 +75,8 @@ D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 void sub_00000001409F7A00(UNIT*, void*);   // 0x00000001409F7A00
 int sub_00000001409FE6F0(UNIT*);   // 0x00000001409FE6F0
 void* sub_0000000140A2E750();   // 0x0000000140A2E750
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140898BE0
 int sub_0000000140898BE0(UNIT* pArg1, int nArg2, int nArg3)
@@ -89,7 +91,7 @@ int sub_0000000140898BE0(UNIT* pArg1, int nArg2, int nArg3)
     D2SkillStrc* pLocal3 = pLocal2;
     if (pLocal3->nParam1 <= 0)
         return 0;
-    int nLocal4 = sub_0000000140AE7590(ver, (Object_1401B5340*)pArg1, pLocal1->dwAuraRangeCalc, nArg2, nArg3);
+    int nLocal4 = sub_0000000140AE7590(ver, (UNIT*)pArg1, pLocal1->dwAuraRangeCalc, nArg2, nArg3);
     int nLocal5 = pLocal3->n30;
     UNIT* pLocal6 = (UNIT*)sub_000000014039C750(nLocal5, pLocal3->n2C);
     if (!pLocal6)

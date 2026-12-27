@@ -2,18 +2,18 @@
 #include <cstring>
 
 struct Object_140C07050;
-struct Object_140C07050_1;
+struct D2GameStrc;
 struct UNIT;
-struct Object_140C07050_1
+struct D2GameStrc
 {
     char _unk0x00[0x128];
-    short n128;                             // 0x128
+    short wVersion;                     // 0x128
 };
 struct Object_140C07050
 {
     UNIT* p00;                              // 0x00
     void* p08;                              // 0x08
-    Object_140C07050_1* p10;                // 0x10
+    D2GameStrc* p10;                    // 0x10
     int n18;                                // 0x18
     char _unk0x1C[0x4];
     int n20;                                // 0x20
@@ -33,12 +33,14 @@ struct Object_140C07050
     char _unk0xC4[0xC];
 };
 
-void sub_0000000140A40250(UNIT*, int, int);   // 0x0000000140A40250
-void* sub_0000000140C05F20(void*, void*, int);   // 0x0000000140C05F20
+void ItemSetFlags(UNIT*, int, int);   // 0x0000000140A40250
+// iblis: differs the types here are placeholders, and the code is the same
+void* GAME_CreateItemEx(void*, void*, int);   // 0x0000000140C05F20
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140C09330(UNIT*, int);   // 0x0000000140C09330
 
 // 0x0000000140C07050
-void* sub_0000000140C07050(UNIT* pArg1, int nArg2, Object_140C07050_1* pArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8, int nArg9, int nArg10, int nArg11)
+void* sub_0000000140C07050(UNIT* pArg1, int nArg2, D2GameStrc* pArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8, int nArg9, int nArg10, int nArg11)
 {
     if (nArg8 <= 0)
         nArg8 = 1;
@@ -47,7 +49,7 @@ void* sub_0000000140C07050(UNIT* pArg1, int nArg2, Object_140C07050_1* pArg3, in
     tLocal1.p00 = pArg1;
     tLocal1.p08 = nullptr;
     tLocal1.p10 = pArg3;
-    tLocal1.n3A = pArg3->n128;
+    tLocal1.n3A = pArg3->wVersion;
     tLocal1.n20 = nArg2;
     tLocal1.n24 = nArg4;
     tLocal1.n28 = 0;
@@ -65,8 +67,8 @@ void* sub_0000000140C07050(UNIT* pArg1, int nArg2, Object_140C07050_1* pArg3, in
         tLocal1.n18 = nArg8;
     if (tLocal1.n18 <= 0)
         tLocal1.n18 = 1;
-    UNIT* pLocal2 = (UNIT*)sub_0000000140C05F20(pArg3, &tLocal1, nArg9);
+    UNIT* pLocal2 = (UNIT*)GAME_CreateItemEx(pArg3, &tLocal1, nArg9);
     if (pLocal2)
-        sub_0000000140A40250(pLocal2, 16, 1);
+        ItemSetFlags(pLocal2, 16, 1);
     return pLocal2;
 }

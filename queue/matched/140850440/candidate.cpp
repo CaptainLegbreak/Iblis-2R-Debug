@@ -2,15 +2,15 @@
 
 struct D2InventoryStrc;
 struct D2ItemsTxt;
-struct Object_140850440;
+struct D2SkillsTxt;
 struct Object_140A6CA10;
 struct UNIT;
-struct Object_140850440
+struct D2SkillsTxt
 {
     char _unk0x00[0x24];
     unsigned char an24[1];                  // 0x24
     char _unk0x25[0x228];
-    unsigned char n24D;                     // 0x24D
+    unsigned char nSrcDamage;           // 0x24D
 };
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
@@ -18,16 +18,18 @@ int sub_000000014084DAC0();   // 0x000000014084DAC0
 unsigned long long StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 // iblis: differs eight bytes of the result are used here
 int sub_0000000140912590(void*, int, unsigned short);   // 0x0000000140912590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140916460(void*, void*, int);   // 0x0000000140916460
 // iblis: differs the result is used here
-D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char, int);   // 0x000000014095E020
+D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 int sub_00000001409D2890(void*);   // 0x00000001409D2890
 int sub_00000001409D2AC0(void*);   // 0x00000001409D2AC0
-void* sub_00000001409D5A20(void*);   // 0x00000001409D5A20
-int sub_00000001409D7DD0(void*, void*, void*, int);   // 0x00000001409D7DD0
+void* SKILLS_GetSkillsTxtRecordFromSkill(void*);   // 0x00000001409D5A20
+int SKILLS_GetWeaponMasteryBonus(void*, void*, void*, int);   // 0x00000001409D7DD0
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
-D2InventoryStrc* UnitGetInventoryEx(UNIT*, char const*, int);   // 0x00000001409F4B40
+D2InventoryStrc* UNITS_GetInventory(UNIT*, char const*, int);   // 0x00000001409F4B40
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned short sub_0000000140A470B0(UNIT*);   // 0x0000000140A470B0
 unsigned short sub_0000000140A471C0(UNIT*);   // 0x0000000140A471C0
 void* sub_0000000140A6CA10(Object_140A6CA10*);   // 0x0000000140A6CA10
@@ -38,10 +40,10 @@ void sub_0000000140850440(UNIT* pArg1, int* pArg2, int* pArg3, int* pArg4, int n
 {
     if (!pArg7)
         return;
-    Object_140850440* pLocal1 = (Object_140850440*)sub_00000001409D5A20(pArg7);
+    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(pArg7);
     if (!pLocal1)
         return;
-    D2InventoryStrc* pLocal2 = UnitGetInventoryEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 935);
+    D2InventoryStrc* pLocal2 = UNITS_GetInventory(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 935);
     if (!pLocal2)
         return;
     if (!pArg9)
@@ -49,7 +51,7 @@ void sub_0000000140850440(UNIT* pArg1, int* pArg2, int* pArg3, int* pArg4, int n
     unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pArg1);
     D2ItemsTxt* pLocal4 = nullptr;
     if (pArg9)
-        pLocal4 = DATATBLS_GetItemsTxtRecord(nLocal3, UnitGetClassEx(pArg9, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 950));
+        pLocal4 = DataTables_GetItemsTxt(nLocal3, UnitGetClassEx(pArg9, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 950));
     int nLocal5 = 0;
     int nLocal6 = 0;
     if (pArg9)
@@ -84,7 +86,7 @@ void sub_0000000140850440(UNIT* pArg1, int* pArg2, int* pArg3, int* pArg4, int n
     nLocal5 += nLocal8;
     nLocal6 += nLocal9;
     if (nArg8 == 0)
-        nArg8 = pLocal1->n24D;
+        nArg8 = pLocal1->nSrcDamage;
     if (nArg8 != 128)
     {
         nLocal5 = nLocal5 * nArg8 / 128;
@@ -96,7 +98,7 @@ void sub_0000000140850440(UNIT* pArg1, int* pArg2, int* pArg3, int* pArg4, int n
         *pArg3 += nLocal6 < 2 ? 2 : nLocal6;
     }
     nArg5 = nArg5 + (int)StatsGetCurrentStat(pArg1, 25, 0);
-    nArg5 += sub_00000001409D7DD0(pArg1, pArg9, pArg7, 1);
+    nArg5 += SKILLS_GetWeaponMasteryBonus(pArg1, pArg9, pArg7, 1);
     int nLocal10 = StatsGetCurrentStat(pArg1, 18, 0);
     int nLocal11 = StatsGetCurrentStat(pArg1, 17, 0);
     if (pLocal1->an24[0] & gdwBitMasks[3])

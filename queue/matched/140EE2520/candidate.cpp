@@ -10,14 +10,14 @@ struct D2DynamicPathStrc;
 struct D2GameStrc;
 struct D2SeedStrc;
 struct UNIT;
-struct Object_140EE2520;
-struct Object_140EE2520
+struct D2AiCmdStrc;
+struct D2AiCmdStrc
 {
     char _unk0x00[0x14];
-    int n14;                            // 0x14
-    int n18;                            // 0x18
-    int n1C;                            // 0x1C
-    int n20;                            // 0x20
+    int nX;                             // 0x14
+    int nY;                             // 0x18
+    int nTargetX;                       // 0x1C
+    int nTargetY;                       // 0x20
 };
 
 extern int g_000000014A890E7C;   // 0x000000014A890E7C
@@ -38,50 +38,50 @@ int sub_0000000140E900A0(UNIT*, int, int);   // 0x0000000140E900A0
 // 0x0000000140EE2520
 bool sub_0000000140EE2520(void* pArg1, void* pArg2, void* pArg3)
 {
-    Object_140EE2520* pLocal1 = (Object_140EE2520*)sub_0000000140CC5580((UNIT*)pArg2, 4, 0);
-    if (pLocal1 && pLocal1->n1C > 0)
+    D2AiCmdStrc* pLocal1 = (D2AiCmdStrc*)sub_0000000140CC5580((UNIT*)pArg2, 4, 0);
+    if (pLocal1 && pLocal1->nTargetX > 0)
     {
-        if (pLocal1->n14 && pLocal1->n18 && (unsigned int)sub_0000000140E900A0((UNIT*)pArg2, pLocal1->n14, pLocal1->n18) > 3)
+        if (pLocal1->nX && pLocal1->nY && (unsigned int)sub_0000000140E900A0((UNIT*)pArg2, pLocal1->nX, pLocal1->nY) > 3)
         {
             if (!(g_000000014A890E7C % 4))
             {
                 sub_0000000140CC9B00((UNIT*)pArg2, 5, 0, 0);
-                sub_0000000140CC9410((D2GameStrc*)pArg1, (UNIT*)pArg2, pLocal1->n14, pLocal1->n18);
+                sub_0000000140CC9410((D2GameStrc*)pArg1, (UNIT*)pArg2, pLocal1->nX, pLocal1->nY);
             }
             else
             {
                 sub_0000000140CC9B00((UNIT*)pArg2, 1, 0, 0);
-                sub_0000000140CC9410((D2GameStrc*)pArg1, (UNIT*)pArg2, pLocal1->n14, pLocal1->n18);
+                sub_0000000140CC9410((D2GameStrc*)pArg1, (UNIT*)pArg2, pLocal1->nX, pLocal1->nY);
             }
             ++g_000000014A890E7C;
-            --pLocal1->n1C;
+            --pLocal1->nTargetX;
             return true;
         }
-        sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, pLocal1->n20);
-        --pLocal1->n1C;
+        sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, pLocal1->nTargetY);
+        --pLocal1->nTargetX;
         return true;
     }
-    pLocal1 = (Object_140EE2520*)sub_0000000140CC5580((UNIT*)pArg2, 5, 0);
-    if (pLocal1 && pLocal1->n14)
+    pLocal1 = (D2AiCmdStrc*)sub_0000000140CC5580((UNIT*)pArg2, 5, 0);
+    if (pLocal1 && pLocal1->nX)
     {
-        int nLocal2 = pLocal1->n14;
+        int nLocal2 = pLocal1->nX;
         if (nLocal2 != 8 && nLocal2 != 9 && nLocal2 != 10 && nLocal2 != 11)
         {
-            pLocal1->n14 = 0;
+            pLocal1->nX = 0;
             sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, 50);
             return true;
         }
-        int nLocal3 = sub_0000000140E900A0((UNIT*)pArg2, pLocal1->n18, pLocal1->n1C);
+        int nLocal3 = sub_0000000140E900A0((UNIT*)pArg2, pLocal1->nY, pLocal1->nTargetX);
         if (nLocal3 > 0)
         {
-            if (pLocal1->n20 > 0)
+            if (pLocal1->nTargetY > 0)
             {
                 sub_0000000140CC9B00((UNIT*)pArg2, 7, 0, 0);
-                if (!sub_0000000140CC9410((D2GameStrc*)pArg1, (UNIT*)pArg2, pLocal1->n18, pLocal1->n1C))
+                if (!sub_0000000140CC9410((D2GameStrc*)pArg1, (UNIT*)pArg2, pLocal1->nY, pLocal1->nTargetX))
                 {
                     sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, 25);
                 }
-                --pLocal1->n20;
+                --pLocal1->nTargetY;
                 return true;
             }
             else
@@ -90,7 +90,7 @@ bool sub_0000000140EE2520(void* pArg1, void* pArg2, void* pArg3)
                 {
 #line 4649 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp"
                     D2_ASSERT_TEXT(nLocal3 > 1, "nCurrentDist > 1");
-                    pLocal1->n14 = 0;
+                    pLocal1->nX = 0;
                 }
             }
         }
@@ -108,37 +108,37 @@ bool sub_0000000140EE2520(void* pArg1, void* pArg2, void* pArg3)
         }
         if (UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp", 0x123F) == 405)
         {
-            if (pLocal1->n14 == 8)
+            if (pLocal1->nX == 8)
             {
                 sub_00000001409E8B00(sub_00000001409F41F0((UNIT*)pArg2), 52);
             }
-            if (pLocal1->n14 == 9)
+            if (pLocal1->nX == 9)
             {
                 sub_00000001409E8B00(sub_00000001409F41F0((UNIT*)pArg2), 48);
             }
         }
         if (UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp", 0x124C) == 511 && sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg2), 100) > 4)
         {
-            pLocal1->n14 = 0;
+            pLocal1->nX = 0;
             sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, 50);
             return true;
         }
-        if (pLocal1->n14)
+        if (pLocal1->nX)
         {
-            if (UnitGetMode((UNIT const*)pArg2) == pLocal1->n14)
+            if (UnitGetMode((UNIT const*)pArg2) == pLocal1->nX)
             {
                 sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, 50);
             }
             else
             {
-                sub_0000000140CC9740((D2GameStrc*)pArg1, (UNIT*)pArg2, pLocal1->n14, (UNIT*)pArg2);
-                pLocal1->n14 = 0;
+                sub_0000000140CC9740((D2GameStrc*)pArg1, (UNIT*)pArg2, pLocal1->nX, (UNIT*)pArg2);
+                pLocal1->nX = 0;
             }
             return true;
         }
         if (UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp", 0x1261) == 178 && sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg2), 100) < 66)
         {
-            pLocal1->n14 = 8;
+            pLocal1->nX = 8;
         }
     }
     return false;

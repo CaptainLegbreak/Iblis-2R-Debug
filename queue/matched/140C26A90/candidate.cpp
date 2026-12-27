@@ -1,10 +1,10 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_140C26940;
+struct D2DamageStatTableStrc;
 struct Object_140C26940_1;
-struct Object_140C26940
+struct D2DamageStatTableStrc
 {
-    int* p00;                               // 0x00
+    int* pValue;                        // 0x00
     char _unk0x08[0x18];
     int n20;                                // 0x20
     char _unk0x24[0xC];
@@ -23,17 +23,19 @@ struct Object_140C26940_1
 };
 
 void* sub_000000014040F460(int, int, int, void*, int);   // 0x000000014040F460
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BC54A0(void*, void*, void*, int, int, int, int, void*, void*, int);   // 0x0000000140BC54A0
 // iblis: differs this caller does not show the class behind the pointer
 void sub_0000000140BC5D20(void*, void*, void*, int, void*);   // 0x0000000140BC5D20
 int sub_0000000140C266D0(void*, void*);   // 0x0000000140C266D0
 // iblis: differs this caller does not show the class behind the pointer
-int sub_0000000140C26940(Object_140C26940_1*, Object_140C26940*, int);   // 0x0000000140C26940
+int sub_0000000140C26940(Object_140C26940_1*, D2DamageStatTableStrc*, int);   // 0x0000000140C26940
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140C26A90
-int sub_0000000140C26A90(Object_140C26940_1* pArg1, Object_140C26940* pArg2, int nArg3)
+int sub_0000000140C26A90(Object_140C26940_1* pArg1, D2DamageStatTableStrc* pArg2, int nArg3)
 {
-    int* pLocal1 = pArg2->p00;
+    int* pLocal1 = pArg2->pValue;
     int nLocal2 = *pLocal1;
     if (nLocal2 <= 0)
     {

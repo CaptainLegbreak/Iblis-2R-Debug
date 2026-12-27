@@ -8,7 +8,7 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_140B3C930;
+struct D2DrlgLevelStrc;
 struct Object_140B3C930_1;
 struct Object_140B3C930_2;
 struct Object_140B3C930_3;
@@ -48,7 +48,7 @@ struct Object_140B3C930_2
     int n1C;                                // 0x1C
     int n20;                                // 0x20
 };
-struct Object_140B3C930
+struct D2DrlgLevelStrc
 {
     char _unk0x00[0x48];
     Object_140B3C930_1* p48;                // 0x48
@@ -78,13 +78,16 @@ struct Object_140B3C930_1
 
 void sub_00000001409A7A00();   // 0x00000001409A7A00
 void sub_00000001409AC000();   // 0x00000001409AC000
-void sub_0000000140B41FD0(void*);   // 0x0000000140B41FD0
+void DRLGPRESET_MovePresetUnitsToRoom(void*);   // 0x0000000140B41FD0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140B81950(void*, void*, int);   // 0x0000000140B81950
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140B81D10(Object_140B81D10*, void*, int);   // 0x0000000140B81D10
 void sub_0000000140B82D20(void*, void*, void*, int);   // 0x0000000140B82D20
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140B3C930
-void sub_0000000140B3C930(Object_140B3C930* pArg1)
+void sub_0000000140B3C930(D2DrlgLevelStrc* pArg1)
 {
     if (!pArg1)
     {
@@ -132,5 +135,5 @@ void sub_0000000140B3C930(Object_140B3C930* pArg1)
         sub_0000000140B81950(&pLocal1->at158[nLocal8], (void*)132, 0);
     }
     sub_0000000140B81950(&pLocal1->n1A8, (void*)132, 0);
-    sub_0000000140B41FD0(pArg1);
+    DRLGPRESET_MovePresetUnitsToRoom(pArg1);
 }

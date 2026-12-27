@@ -3,7 +3,7 @@
 
 struct Game;
 struct Object_140D919D0;
-struct Object_140D99D20;
+struct D2GameStrc;
 struct Unit;
 struct Object_140D919D0
 {
@@ -18,11 +18,13 @@ struct Game
 };
 
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
-void* sub_0000000140D99D20(Object_140D99D20*, void*);   // 0x0000000140D99D20
+void* sub_0000000140D99D20(D2GameStrc*, void*);   // 0x0000000140D99D20
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140D919D0
 void sub_0000000140D919D0(Object_140D919D0* pArg1)
 {
-    EVENT_SetEvent(pArg1->p00, pArg1->p08, 8, pArg1->p00->n170 + (int)sub_0000000140491090(sub_0000000140D99D20((Object_140D99D20*)pArg1->p00, pArg1->p10), 250) + 25, 0, 0, 0);
+    EVENT_SetEvent(pArg1->p00, pArg1->p08, 8, pArg1->p00->n170 + (int)sub_0000000140491090(sub_0000000140D99D20((D2GameStrc*)pArg1->p00, pArg1->p10), 250) + 25, 0, 0, 0);
 }

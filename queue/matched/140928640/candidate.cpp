@@ -1,7 +1,6 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct D2DataTablesStrc;
-struct Object_140928640;
 struct Object_140928640_1;
 struct BinField
 {
@@ -11,7 +10,7 @@ struct BinField
     long long nOffset;
     void* pLink;
 };
-struct Object_140928640
+struct D2DataTablesStrc
 {
     char _unk0x00[0x14E0];
     unsigned char n14E0;                // 0x14E0
@@ -29,7 +28,7 @@ void sub_00000001409498F0(void*, void*);   // 0x00000001409498F0
 // 0x0000000140928640
 void DATATBLS_LoadExperienceTxt(unsigned char nArg1)
 {
-    Object_140928640* pLocal1 = (Object_140928640*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     BinField aLocal3[] = 
     {
         {"Amazon", 2, 0, 0, nullptr},

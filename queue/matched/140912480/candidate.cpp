@@ -4,13 +4,13 @@
 struct D2StatListExStrc;
 struct D2StatStrc;
 struct D2StatsArrayStrc;
-struct Object_1409176B0;
 struct UNIT;
 
 void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 // iblis: differs its verified types are not declared in this unit
 D2StatStrc* STATLIST_FindStat(D2StatsArrayStrc*, int);   // 0x0000000140917230
-void* sub_00000001409176B0(Object_1409176B0*);   // 0x00000001409176B0
+void* sub_00000001409176B0(D2StatListExStrc*);   // 0x00000001409176B0
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2StatListExStrc* UNITS_GetStatListEx(UNIT*);   // 0x00000001409F4E40
 
@@ -30,7 +30,7 @@ void* sub_0000000140912480(UNIT* unit, int nArg2, unsigned short nArg3)
     D2_ASSERT(ptData);
     if (!ptData)
         return nullptr;
-    D2StatsArrayStrc* pLocal3 = (D2StatsArrayStrc*)sub_00000001409176B0((Object_1409176B0*)pLocal2);
+    D2StatsArrayStrc* pLocal3 = (D2StatsArrayStrc*)sub_00000001409176B0((D2StatListExStrc*)pLocal2);
     D2StatStrc* pLocal4 = STATLIST_FindStat(pLocal3, (nArg2 << 16) + (nArg3 & 0xFFFF));
     return pLocal4;
 }

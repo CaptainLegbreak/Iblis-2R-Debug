@@ -7,8 +7,8 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_140D78D60;
-struct Object_140D78D60_1;
+struct D2PlayerPetListStrc;
+struct D2PlayerPairStrc;
 struct Object_140D78D60_2;
 struct Object_140D78D60_3;
 struct Object_140D78D60_4;
@@ -29,15 +29,15 @@ struct Object_140D78D60_2
     char _unk0x00[0x8];
     int n08;                                // 0x08
 };
-struct Object_140D78D60_1
+struct D2PlayerPairStrc
 {
     int n00;                                // 0x00
     char _unk0x04[0x14];
 };
-struct Object_140D78D60
+struct D2PlayerPetListStrc
 {
     char _unk0x00[0x8];
-    Object_140D78D60_1* ptPools;            // 0x08
+    D2PlayerPairStrc* ptPools;          // 0x08
 };
 
 unsigned long long sub_0000000140512730(unsigned char, int);   // 0x0000000140512730
@@ -45,14 +45,17 @@ unsigned long long sub_0000000140512730(unsigned char, int);   // 0x000000014051
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
 int sub_0000000140925240(unsigned char);   // 0x0000000140925240
 void* sub_0000000140D78CD0(unsigned char, void*, int);   // 0x0000000140D78CD0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140D7C970(void*, void*);   // 0x0000000140D7C970
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140D7CF30(void*, void*, int);   // 0x0000000140D7CF30
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140D7CFA0(void*, void*);   // 0x0000000140D7CFA0
 void* sub_0000000140D7D070(void*, void*);   // 0x0000000140D7D070
 void* sub_0000000141A00380();   // 0x0000000141A00380
 
 // 0x0000000140D78D60
-void sub_0000000140D78D60(unsigned char nArg1, Object_140D78D60* ptList)
+void sub_0000000140D78D60(unsigned char nArg1, D2PlayerPetListStrc* ptList)
 {
     unsigned int nLocal1 = sub_0000000140925240(nArg1);
     if (nLocal1 == 0)
@@ -60,10 +63,10 @@ void sub_0000000140D78D60(unsigned char nArg1, Object_140D78D60* ptList)
 #line 147 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
     D2_ASSERT(!ptList->ptPools);
     void* pLocal2 = sub_0000000141A00380();
-    ptList->ptPools = (Object_140D78D60_1*)sub_0000000140D7C970(pLocal2, (void*)(unsigned long long)nLocal1);
+    ptList->ptPools = (D2PlayerPairStrc*)sub_0000000140D7C970(pLocal2, (void*)(unsigned long long)nLocal1);
     for (unsigned int nLocal3 = 0; nLocal3 < nLocal1; ++nLocal3)
     {
-        Object_140D78D60_1* pLocal4 = &ptList->ptPools[(unsigned long long)nLocal3];
+        D2PlayerPairStrc* pLocal4 = &ptList->ptPools[(unsigned long long)nLocal3];
         pLocal4->n00 = 0;
     }
     for (int nLocal5 = 0; nLocal5 < DataTablesGetNumPetTypes(nArg1); ++nLocal5)
@@ -78,7 +81,7 @@ void sub_0000000140D78D60(unsigned char nArg1, Object_140D78D60* ptList)
         int nLocal9 = *(int*)sub_0000000140D7D070(&nLocal8, &nLocal7);
         int nLocal10 = nLocal9;
         void* pLocal11 = sub_0000000140D7CFA0(ptList->ptPools, (void*)(unsigned long long)nLocal1);
-        Object_140D78D60_1* pLocal12 = ptList->ptPools;
+        D2PlayerPairStrc* pLocal12 = ptList->ptPools;
         Object_140D78D60_3* pLocal13 = (Object_140D78D60_3*)sub_0000000140D7CF30(pLocal12, pLocal11, nLocal10);
 #line 178 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
         D2_ASSERT_TEXT(pLocal13 && (void*)pLocal13 != (void*)sub_0000000140D7CFA0(ptList->ptPools, (void*)(unsigned long long)nLocal1), "pool && pool != blz::next(ptList->ptPools, numPools)");

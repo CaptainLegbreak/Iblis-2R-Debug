@@ -2,9 +2,8 @@
 #include <cstring>
 
 struct D2SkillsTxt;
-struct Object_1401B5340;
-struct Object_14057F5D0;
 struct UNIT;
+struct Object_14057F5D0;
 struct Object_14057F5D0
 {
     int n00;                                // 0x00
@@ -33,14 +32,17 @@ int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 UNIT* UnitGetEnemy(UNIT*);   // 0x000000014039EF70
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 void* sub_00000001407065A0(void*, int, int, int, int, int, int*);   // 0x00000001407065A0
 int sub_000000014089F2E0(UNIT*, int);   // 0x000000014089F2E0
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140AF1CA0(void*, int);   // 0x0000000140AF1CA0
 
 // 0x00000001408993F0
@@ -58,14 +60,14 @@ int sub_00000001408993F0(UNIT* pArg1, int nArg2, int nArg3)
     UNIT* pLocal4 = UnitGetEnemy(pArg1);
     if (!pLocal4)
         return 0;
-    int nLocal5 = sub_0000000140AE7590(nLocal1, (Object_1401B5340*)pArg1, pLocal2->an190[0], nArg2, nArg3);
+    int nLocal5 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->an190[0], nArg2, nArg3);
     int nLocal6 = UnitGetIdEx(pLocal4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAma.cpp", 667);
     int nLocal7 = UnitGetGameY(pLocal4);
     int nLocal8 = UnitGetGameX(pLocal4);
     UNIT* pLocal9 = (UNIT*)sub_00000001407065A0(pArg1, nLocal8, nLocal7, nLocal5, 3, nLocal6, nullptr);
     if (!pLocal9)
         return 0;
-    int nLocal10 = sub_0000000140AE7590(nLocal1, (Object_1401B5340*)pArg1, pLocal2->an190[1], nArg2, nArg3);
+    int nLocal10 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->an190[1], nArg2, nArg3);
     Object_14057F5D0 tLocal11;
     sub_000000014057F5D0(&tLocal11);
     memset(&tLocal11, 0, 152);

@@ -4,10 +4,8 @@ struct D2ClientGlobalsStrc;
 struct Object_140651570;
 struct Object_140651570_1;
 struct Object_1409F4B40;
-struct Object_1409F6C50;
-struct Object_140A6D250;
-struct Object_140A6D450;
 struct UNIT;
+struct D2InventoryStrc;
 struct Object_14064B780;
 struct Object_14064B780_1;
 struct Object_14064B780_2;
@@ -49,8 +47,10 @@ unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 int ITEMS_CheckIfFlagIsSet(int, int);   // 0x0000000140A42830
 int sub_0000000140A4B390(unsigned char, void*, void*, int, void*);   // 0x0000000140A4B390
-void sub_0000000140A6D250(Object_140A6D250*, Object_1409F6C50*);   // 0x0000000140A6D250
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void sub_0000000140A6D250(D2InventoryStrc*, UNIT*);   // 0x0000000140A6D250
+// iblis: differs the types here are placeholders, and the code is the same
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
 // 0x000000014064B780
@@ -65,11 +65,11 @@ void ITEM_HandleDropToGround(Object_14064B780* pArg1)
     if (pLocal5)
     {
         void* pLocal6 = UNITS_GetInventory((Object_1409F4B40*)pLocal4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 1019);
-        void* pLocal7 = INVENTORYGetHandItem((Object_140A6D450*)pLocal6);
+        void* pLocal7 = INVENTORYGetHandItem((D2InventoryStrc*)pLocal6);
         if (pLocal7 && pLocal7 == pLocal5)
         {
-            sub_0000000140A6D250((Object_140A6D250*)pLocal6, 0);
-            sub_0000000140536270((UNIT*)INVENTORYGetHandItem((Object_140A6D450*)pLocal6));
+            sub_0000000140A6D250((D2InventoryStrc*)pLocal6, 0);
+            sub_0000000140536270((UNIT*)INVENTORYGetHandItem((D2InventoryStrc*)pLocal6));
         }
         if (ITEMS_CheckIfFlagIsSet(tLocal3.n0C, 1))
         {

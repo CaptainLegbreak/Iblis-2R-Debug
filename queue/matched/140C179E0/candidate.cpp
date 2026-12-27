@@ -2,7 +2,7 @@
 #include "D2Assert.h"
 
 struct D2AssertSite;
-struct Element_140ABCA00;
+struct D2SuperUniquesTxt;
 struct UNIT;
 // iblis: std:c++17
 struct D2GameStrc
@@ -44,7 +44,8 @@ void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 int sub_0000000140CA9F40(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140CA9F40
 // iblis: differs the records it takes are written out in this unit
-Element_140ABCA00* DATATBLS_GetSuperUniquesTxtRecord(unsigned char, int);   // 0x0000000140A8ECC0
+D2SuperUniquesTxt* DATATBLS_GetSuperUniquesTxtRecord(unsigned char, int);   // 0x0000000140A8ECC0
+// iblis: differs the types here are placeholders, and the code is the same
 bool MonsterUniqueTestFlag(UNIT*, unsigned short);   // 0x0000000140A80620
 
 // 0x0000000140C179E0

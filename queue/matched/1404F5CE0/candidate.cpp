@@ -5,7 +5,6 @@ struct D2SkillsTxt;
 struct Object_14049C1C0;
 struct UNIT;
 struct Object_1404F5CE0;
-struct Object_1404F5CE0_1;
 #pragma pack(push, 1)
 struct Object_1404F5CE0
 {
@@ -16,7 +15,7 @@ struct Object_1404F5CE0
     unsigned int n08;                   // 0x08
 };
 #pragma pack(pop)
-struct Object_1404F5CE0_1
+struct D2SkillsTxt
 {
     char _unk0x00[0x2];
     unsigned char n02;                  // 0x02
@@ -41,6 +40,7 @@ unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 bool sub_00000001409FF520(void*);   // 0x00000001409FF520
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001404F5CE0
 void Handle_SCMD_FORCESTOPSKILL(void* pArg1)
@@ -53,7 +53,7 @@ void Handle_SCMD_FORCESTOPSKILL(void* pArg1)
     pLocal2 = UnitGetFromId(nLocal3, pLocal1->n01);
     if (pLocal2)
     {
-        Object_1404F5CE0_1* pLocal6 = (Object_1404F5CE0_1*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pLocal2), nLocal4);
+        D2SkillsTxt* pLocal6 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pLocal2), nLocal4);
         if (!pLocal6)
         {
             return;

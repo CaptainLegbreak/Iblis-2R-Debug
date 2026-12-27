@@ -7,12 +7,12 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2SeedStrc;
-struct Object_140BCA290;
+struct D2RegionMonsterStrc;
 struct Object_140BCA290_1;
 struct Object_140BCA290_2;
 struct Object_140BCA290_3;
 struct Object_140BCA290_4;
-struct Object_140BCA290
+struct D2RegionMonsterStrc
 {
     short n00;                          // 0x00
     char _unk0x02[0x1];
@@ -44,7 +44,7 @@ int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 extern "C" int memcmp(const void*, const void*, unsigned long long);
 
 // 0x0000000140BCA290
-void sub_0000000140BCA290(unsigned char nArg1, void* hRand, Object_140BCA290* ptMonsterNode, int nArg4)
+void sub_0000000140BCA290(unsigned char nArg1, void* hRand, D2RegionMonsterStrc* ptMonsterNode, int nArg4)
 {
 #line 111 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterChoose.cpp"
     D2_ASSERT_TEXT(hRand, "hRand");

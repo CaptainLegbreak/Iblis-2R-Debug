@@ -1,9 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 
-struct Object_140C99A20;
-struct Object_140C9CD50;
 struct UNIT;
+struct Object_140C9CD50;
 struct Object_140B98550;
 struct Object_140B98550_1;
 struct Object_140B98550
@@ -18,7 +17,8 @@ struct Object_140B98550_1
 
 void* GAME_LookupByHandleImpl(void*);   // 0x0000000140B99FF0
 void* GAME_IDToHandle(unsigned short);   // 0x0000000140B9A6A0
-void* sub_0000000140C99A20(Object_140C99A20*);   // 0x0000000140C99A20
+void* sub_0000000140C99A20(UNIT*);   // 0x0000000140C99A20
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C9CD50(UNIT*, Object_140C9CD50*);   // 0x0000000140C9CD50
 
 // 0x0000000140B98550
@@ -36,7 +36,7 @@ int sub_0000000140B98550(unsigned short nArg1, void* pArg2, int nArg3)
             while (pLocal5 && nLocal1 < nArg3)
             {
                 sub_0000000140C9CD50((UNIT*)pLocal5, (Object_140C9CD50*)(&((Object_140B98550_1*)pArg2)[nLocal1++]));
-                pLocal5 = sub_0000000140C99A20((Object_140C99A20*)pLocal5);
+                pLocal5 = sub_0000000140C99A20((UNIT*)pLocal5);
             }
         }
     }

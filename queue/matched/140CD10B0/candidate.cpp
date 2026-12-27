@@ -7,8 +7,7 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Object_14090BA80;
-struct Object_140BE7DA0;
-struct Object_140C9A170_1;
+struct D2GameStrc;
 struct Object_140D0FD70_2;
 struct Object_140D45E00_2;
 struct Object_140D46470_2;
@@ -53,8 +52,10 @@ int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
 // iblis: differs the object is seen here through a placeholder type of this unit
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
-int sub_0000000140BE7DA0(Object_140BE7DA0*, UNIT*, int, void*, int);   // 0x0000000140BE7DA0
-void sub_0000000140C9A170(Object_140C9A170_1*, void*, void*);   // 0x0000000140C9A170
+int sub_0000000140BE7DA0(D2GameStrc*, UNIT*, int, void*, int);   // 0x0000000140BE7DA0
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140C9A170(D2GameStrc*, void*, void*);   // 0x0000000140C9A170
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140CFEB50(void*, void*, void*, void*);   // 0x0000000140CFEB50
 void* sub_0000000140D04D70(void*, void*, void*, void*);   // 0x0000000140D04D70
 void* sub_0000000140D04E30(void*, void*, void*, void*);   // 0x0000000140D04E30
@@ -72,7 +73,7 @@ int Handle_CCMD_OPERATE_WARP(void* pArg1, void* pArg2, void* pArg3, int nArg4)
     D2_ASSERT_TEXT((long long)nArg4 == 5, "len == sizeof(command)");
     Object_140CD10B0 tLocal1;
     memcpy(&tLocal1, pArg3, (long long)nArg4);
-    if (sub_0000000140BE7DA0((Object_140BE7DA0*)pArg1, (UNIT*)pArg2, 2, 0, 0))
+    if (sub_0000000140BE7DA0((D2GameStrc*)pArg1, (UNIT*)pArg2, 2, 0, 0))
     {
         Object_140CD10B0_1 tLocal2;
         return sub_0000000140D0FD70((Object_140D0FD70_2*)sub_0000000140CFEB50(&tLocal2, &pArg1, &pArg2, &tLocal1));
@@ -112,6 +113,6 @@ int Handle_CCMD_OPERATE_WARP(void* pArg1, void* pArg2, void* pArg3, int nArg4)
     {
         return 4;
     }
-    sub_0000000140C9A170((Object_140C9A170_1*)pArg1, pArg2, pLocal5);
+    sub_0000000140C9A170((D2GameStrc*)pArg1, pArg2, pLocal5);
     return 0;
 }

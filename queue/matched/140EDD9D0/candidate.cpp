@@ -4,7 +4,7 @@ struct D2GameStrc;
 struct D2SeedStrc;
 struct Object_140EDD9D0;
 struct Object_140EDD9D0_1;
-struct Object_140EDD9D0_2;
+struct D2AiCmdStrc;
 struct Object_140EDD9D0_3;
 struct Object_140EDD9D0_4;
 struct UNIT;
@@ -24,11 +24,11 @@ struct Object_140EDD9D0_3
     int _unk0x1C;
     void* _unk0x20[2];
 };
-struct Object_140EDD9D0_2
+struct D2AiCmdStrc
 {
     char _unk0x00[0x14];
-    int n14;                                // 0x14
-    int n18;                                // 0x18
+    int nX;                             // 0x14
+    int nY;                             // 0x18
 };
 struct Object_140EDD9D0_1
 {
@@ -53,7 +53,9 @@ struct Object_140EDD9D0
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
@@ -81,7 +83,7 @@ void sub_0000000140EDD9D0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDD9D0* pArg
     int nLocal3 = pArg3->n24;
     Object_140EDD9D0_1* pLocal4 = pArg3->p28;
     unsigned char nLocal5 = pArg3->n38;
-    Object_140EDD9D0_2* pLocal6 = (Object_140EDD9D0_2*)AIGENERAL_GetAiCommandFromParam(pArg2, 7, 0);
+    D2AiCmdStrc* pLocal6 = (D2AiCmdStrc*)AIGENERAL_GetAiCommandFromParam(pArg2, 7, 0);
     if (!pLocal6)
     {
         Object_140EDD9D0_3 tLocal7;
@@ -89,30 +91,30 @@ void sub_0000000140EDD9D0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDD9D0* pArg
         tLocal7.n14 = UnitGetGameX(pArg2);
         tLocal7.n18 = UnitGetGameY(pArg2);
         sub_0000000140CC5110(pArg1, pArg2, &tLocal7);
-        pLocal6 = (Object_140EDD9D0_2*)AIGENERAL_GetAiCommandFromParam(pArg2, 7, 0);
+        pLocal6 = (D2AiCmdStrc*)AIGENERAL_GetAiCommandFromParam(pArg2, 7, 0);
     }
     int nLocal8 = 0;
     Object_140EDD9D0_4* pLocal9 = pArg3->p00;
     if (pLocal6)
     {
-        nLocal8 = sub_0000000140E901B0(pLocal1, pLocal6->n14, pLocal6->n18);
+        nLocal8 = sub_0000000140E901B0(pLocal1, pLocal6->nX, pLocal6->nY);
         if (nLocal2 > 45)
         {
             sub_0000000140CC9980(pArg1, pArg2, 5);
             return;
         }
-        if (nLocal8 >= 50 || (unsigned int)sub_0000000140E901B0(pArg2, pLocal6->n14, pLocal6->n18) > 50)
+        if (nLocal8 >= 50 || (unsigned int)sub_0000000140E901B0(pArg2, pLocal6->nX, pLocal6->nY) > 50)
         {
             pLocal9->n4C = 1;
             sub_0000000140CC9B00(pArg2, 7, 100, 0);
-            if (sub_0000000140CC8DA0(pArg1, pArg2, pLocal6->n14, pLocal6->n18))
+            if (sub_0000000140CC8DA0(pArg1, pArg2, pLocal6->nX, pLocal6->nY))
                 return;
             EVENT_DeleteEvent(pArg1, pArg2, 2, 0);
         }
-        if (pLocal9->n4C != 0 && (unsigned int)sub_0000000140E901B0(pArg2, pLocal6->n14, pLocal6->n18) > 5)
+        if (pLocal9->n4C != 0 && (unsigned int)sub_0000000140E901B0(pArg2, pLocal6->nX, pLocal6->nY) > 5)
         {
             sub_0000000140CC9B00(pArg2, 7, 100, 0);
-            if (sub_0000000140CC8DA0(pArg1, pArg2, pLocal6->n14, pLocal6->n18))
+            if (sub_0000000140CC8DA0(pArg1, pArg2, pLocal6->nX, pLocal6->nY))
                 return;
             EVENT_DeleteEvent(pArg1, pArg2, 2, 0);
         }

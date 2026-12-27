@@ -15,14 +15,12 @@ struct Object_140396180;
 struct Object_140508DE0;
 struct Object_140508DE0_1;
 struct Object_140508E30;
-struct Object_1409E88A0;
 struct Object_1409E8EF0;
 struct Object_1409E9480;
 struct Object_1409EAED0;
 struct UNIT;
 struct Object_140BE8BA0;
 struct Object_140BE8BA0_1;
-struct Object_140BE8BA0_2;
 struct Object_140BE8BA0_3;
 struct Object_140BE8BA0_4;
 struct Object_140BE8BA0_5;
@@ -40,7 +38,7 @@ struct Object_140BE8BA0_3
 {
     int _unk0x00[1];
 };
-struct Object_140BE8BA0_2
+struct D2DynamicPathStrc
 {
     char _unk0x00[0xC8];
     Object_140BE8BA0_3 aC8[1];
@@ -57,7 +55,8 @@ struct Object_140BE8BA0_5
 void* sub_0000000140388C40(Object_140388C40_1*, Object_140388C40_2*);   // 0x0000000140388C40
 float sub_0000000140508DE0(Object_140508DE0*, Object_140508DE0_1*);   // 0x0000000140508DE0
 float sub_0000000140508E30(Object_140508E30*);   // 0x0000000140508E30
-int sub_00000001409E88A0(Object_1409E88A0*);   // 0x00000001409E88A0
+int sub_00000001409E88A0(D2DynamicPathStrc*);   // 0x00000001409E88A0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E8CC0(void*);   // 0x00000001409E8CC0
 void sub_00000001409E8EF0(Object_1409E8EF0*, unsigned int, unsigned int);   // 0x00000001409E8EF0
 int sub_00000001409E9480(Object_1409E9480*, int);   // 0x00000001409E9480
@@ -82,7 +81,7 @@ void sub_0000000140BE8BA0(void* ptGame, void* pArg2, int nArg3, void* pArg4, flo
     Object_140BE8BA0_1 tLocal4;
     void* pLocal3;
     unsigned char nLocal2 = (unsigned char)sub_0000000140AD4470((UNIT*)pArg2, *(int*)((char*)&tLocal1 + 0), (Object_140396180*)pArg4, (Object_140396180*)(&pLocal3), (void**)(&tLocal4));
-    Object_140BE8BA0_2* pLocal5 = (Object_140BE8BA0_2*)sub_00000001409F41F0((UNIT*)pArg2);
+    D2DynamicPathStrc* pLocal5 = (D2DynamicPathStrc*)sub_00000001409F41F0((UNIT*)pArg2);
     sub_00000001409E8EF0((Object_1409E8EF0*)pLocal5, (int)tLocal4.f00, (int)tLocal4.f04);
     if (nLocal2)
     {
@@ -99,7 +98,7 @@ void sub_0000000140BE8BA0(void* ptGame, void* pArg2, int nArg3, void* pArg4, flo
     if (pLocal6 && !nLocal2)
     {
         int nLocal7 = sub_00000001409E8CC0(pLocal5);
-        Object_140BE8BA0_5* pLocal8 = (Object_140BE8BA0_5*)(sub_00000001409E88A0((Object_1409E88A0*)pLocal5) > 0 ? (void*)(&pLocal5->aC8[sub_00000001409E88A0((Object_1409E88A0*)pLocal5) - 1]) : (void*)(&nLocal7));
+        Object_140BE8BA0_5* pLocal8 = (Object_140BE8BA0_5*)(sub_00000001409E88A0((D2DynamicPathStrc*)pLocal5) > 0 ? (void*)(&pLocal5->aC8[sub_00000001409E88A0((D2DynamicPathStrc*)pLocal5) - 1]) : (void*)(&nLocal7));
         Object_140BE8BA0_4 tLocal9;
         tLocal9.n00 = pLocal8->n00;
         void* pLocal10 = sub_0000000140B085C0(tLocal9.n00);

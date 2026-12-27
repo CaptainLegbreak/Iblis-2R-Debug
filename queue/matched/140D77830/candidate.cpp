@@ -11,32 +11,30 @@
 struct D2PlayerDataStrc;
 struct D2SkillListStrc;
 struct D2SkillsTxt;
-struct Object_1409D4850;
+struct D2SkillStrc;
 struct Object_1409D5AE0;
-struct Object_140D78CD0;
+struct D2PlayerPetListStrc;
 struct Object_140D79840_1;
 struct UNIT;
-struct Object_140D77830;
 struct Object_140D77830_1;
-struct Object_140D77830_2;
-struct Object_140D77830_3;
+struct D2GameStrc;
 struct Object_140D77830_4;
 struct Object_140D77830_5;
-struct Object_140D77830
+struct D2PlayerDataStrc
 {
     char _unk0x00[0x98];
-    void* p98;                          // 0x98
+    void* pPetList;                     // 0x98
 };
 struct Object_140D77830_1
 {
     long long _unk0x00[14];
 };
-struct Object_140D77830_2
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
-struct Object_140D77830_3
+struct D2SkillsTxt
 {
     char _unk0x00[0x112];
     char n112;                          // 0x112
@@ -68,7 +66,8 @@ D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x0000000
 void* sub_0000000140512730(unsigned char, int);   // 0x0000000140512730
 // iblis: differs the caller takes 8 bytes
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
-void* sub_00000001409D4850(Object_1409D4850*);   // 0x00000001409D4850
+void* sub_00000001409D4850(D2SkillStrc*);   // 0x00000001409D4850
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409D48C0(void**);   // 0x00000001409D48C0
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
@@ -76,7 +75,8 @@ D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2SkillListStrc* UNITS_GetSkillList(UNIT*);   // 0x00000001409F5D10
 int sub_0000000140AE7590(unsigned char, void*, unsigned int, int, int);   // 0x0000000140AE7590
-void* sub_0000000140D78CD0(unsigned char, Object_140D78CD0*, int);   // 0x0000000140D78CD0
+void* sub_0000000140D78CD0(unsigned char, D2PlayerPetListStrc*, int);   // 0x0000000140D78CD0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140D79840(void*, void*, Object_140D79840_1*);   // 0x0000000140D79840
 void sub_0000000140D79B50(void*, void*, int, int);   // 0x0000000140D79B50
 void sub_0000000140D7D0F0(void*, std::initializer_list<int>, void*);   // 0x0000000140D7D0F0
@@ -84,18 +84,18 @@ void sub_0000000140D7D0F0(void*, std::initializer_list<int>, void*);   // 0x0000
 void sub_0000000140D7D2F0(void*);   // 0x0000000140D7D2F0
 
 // 0x0000000140D77830
-void sub_0000000140D77830(Object_140D77830_2* pArg1, void* pArg2)
+void sub_0000000140D77830(D2GameStrc* pArg1, void* pArg2)
 {
     if (!pArg2 || UnitGetType((UNIT*)pArg2))
     {
         return;
     }
-    Object_140D77830* pLocal1 = (Object_140D77830*)UnitGetPlayerInfo((UNIT*)pArg2);
+    D2PlayerDataStrc* pLocal1 = (D2PlayerDataStrc*)UnitGetPlayerInfo((UNIT*)pArg2);
     if (!pLocal1)
     {
         return;
     }
-    void* pLocal2 = pLocal1->p98;
+    void* pLocal2 = pLocal1->pPetList;
     if (!pLocal2)
     {
         return;
@@ -111,24 +111,24 @@ void sub_0000000140D77830(Object_140D77830_2* pArg1, void* pArg2)
     unsigned char nLocal5;
     sub_0000000140D7D0F0(&tLocal4, std::initializer_list<int>{ 0 }, sub_0000000140383E60(&nLocal5));
     int nLocal6 = 0;
-    ((Object_140958DA0*)(&tLocal4))->sub_0000000140ACE690((long long)DataTablesGetNumPetTypes(pArg1->n106), &nLocal6);
+    ((Object_140958DA0*)(&tLocal4))->sub_0000000140ACE690((long long)DataTablesGetNumPetTypes(pArg1->gameVersion), &nLocal6);
     void* pLocal7 = sub_00000001409D48C0((void**)hSkillInfo);
     while (pLocal7)
     {
-        void* pLocal8 = sub_00000001409D4850((Object_1409D4850*)pLocal7);
+        void* pLocal8 = sub_00000001409D4850((D2SkillStrc*)pLocal7);
         int nLocal9 = sub_00000001409D54B0(pLocal7, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp", 0x4B1);
         int nLocal10 = SkillsGetLevel((UNIT*)pArg2, (Object_1409D5AE0*)pLocal7, 1, 0);
         pLocal7 = pLocal8;
-        Object_140D77830_3* pLocal11 = (Object_140D77830_3*)SKILLS_GetSkillsTxtRecord(pArg1->n106, nLocal9);
+        D2SkillsTxt* pLocal11 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal9);
         if (!pLocal11 || pLocal11->n114 == -1)
         {
             continue;
         }
-        if (pLocal11->n112 <= 0 || pLocal11->n112 >= DataTablesGetNumPetTypes(pArg1->n106))
+        if (pLocal11->n112 <= 0 || pLocal11->n112 >= DataTablesGetNumPetTypes(pArg1->gameVersion))
         {
             continue;
         }
-        int nLocal12 = sub_0000000140AE7590(pArg1->n106, pArg2, pLocal11->n114, nLocal9, nLocal10);
+        int nLocal12 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal11->n114, nLocal9, nLocal10);
         nLocal12 = nLocal12 < 1 ? 1 : nLocal12;
         if (nLocal12 > ((Object_140D77830_4*)((Class_140597370*)(&tLocal4))->operator[]((void*)(unsigned long long)(unsigned int)(unsigned char)pLocal11->n112))->n00)
         {
@@ -137,13 +137,13 @@ void sub_0000000140D77830(Object_140D77830_2* pArg1, void* pArg2)
         }
     }
     int nLocal13 = 0;
-    for (; nLocal13 < DataTablesGetNumPetTypes(pArg1->n106); ++nLocal13)
+    for (; nLocal13 < DataTablesGetNumPetTypes(pArg1->gameVersion); ++nLocal13)
     {
         if (((Object_140D77830_4*)((Class_140597370*)(&tLocal4))->operator[]((void*)(long long)nLocal13))->n00 > 0)
         {
             continue;
         }
-        Object_140D77830_5* pLocal14 = (Object_140D77830_5*)sub_0000000140512730(pArg1->n106, nLocal13);
+        Object_140D77830_5* pLocal14 = (Object_140D77830_5*)sub_0000000140512730(pArg1->gameVersion, nLocal13);
         if (!pLocal14)
         {
             continue;
@@ -151,10 +151,10 @@ void sub_0000000140D77830(Object_140D77830_2* pArg1, void* pArg2)
         sub_0000000140D79B50(pArg1, pArg2, nLocal13, pLocal14->n0E);
     }
     int nLocal15 = 0;
-    for (; nLocal15 < DataTablesGetNumPetTypes(pArg1->n106); ++nLocal15)
+    for (; nLocal15 < DataTablesGetNumPetTypes(pArg1->gameVersion); ++nLocal15)
     {
         int nLocal16 = nLocal15;
-        void* pLocal17 = sub_0000000140D78CD0(pArg1->n106, (Object_140D78CD0*)pLocal2, nLocal16);
+        void* pLocal17 = sub_0000000140D78CD0(pArg1->gameVersion, (D2PlayerPetListStrc*)pLocal2, nLocal16);
         sub_0000000140D79840(pArg1, pArg2, (Object_140D79840_1*)pLocal17);
     }
     sub_0000000140D7D2F0(&tLocal4);

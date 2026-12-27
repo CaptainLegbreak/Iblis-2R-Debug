@@ -2,10 +2,9 @@
 
 struct D2PlayerDataStrc;
 struct Object_140C83480;
-struct Object_140C83E80;
+struct D2ClientStrc;
 struct UNIT;
 struct Object_140C78B70;
-struct Object_140C78B70_1;
 struct Object_140C78B70_2;
 struct Object_140C78B70_3;
 #pragma pack(push, 1)
@@ -29,7 +28,7 @@ struct Object_140C78B70
     char _unk0x60[0x100];
 };
 #pragma pack(pop)
-struct Object_140C78B70_1
+struct D2ClientStrc
 {
     char _unk0x00[0x20];
     void* p20;                          // 0x20
@@ -55,20 +54,21 @@ void D2GAME_PACKETS_SendPacket(void*, long long, long long);   // 0x0000000140C7
 unsigned short sub_0000000140C83480(Object_140C83480*);   // 0x0000000140C83480
 void* ClientGetGuildTag(void*, void*);   // 0x0000000140C834F0
 void ClientGetGuildName(void*, void*);   // 0x0000000140C83590
-void sub_0000000140C83E80(Object_140C83E80*, void**);   // 0x0000000140C83E80
+void sub_0000000140C83E80(D2ClientStrc*, void**);   // 0x0000000140C83E80
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned short sub_0000000140C9E490(void*);   // 0x0000000140C9E490
 void sub_0000000140D784D0(void*, UNIT*);   // 0x0000000140D784D0
 extern "C" void* memset(void*, int, unsigned long long);
 extern "C" unsigned long long strlen(const char*);
 
 // 0x0000000140C78B70
-void ClientSend_SCMD_NEWCLIENT(void* pArg1, void* pArg2, Object_140C78B70_1* pArg3)
+void ClientSend_SCMD_NEWCLIENT(void* pArg1, void* pArg2, D2ClientStrc* pArg3)
 {
     Object_140C78B70_2* pLocal1 = (Object_140C78B70_2*)UnitGetPlayerInfo((UNIT*)pArg2);
     Object_140C78B70 tLocal2;
     memset(&tLocal2, 0, 351);
     tLocal2.n00 = 91;
-    sub_0000000140C83E80((Object_140C83E80*)pArg3, (void**)(&tLocal2.n03));
+    sub_0000000140C83E80((D2ClientStrc*)pArg3, (void**)(&tLocal2.n03));
     tLocal2.n0B = UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0x68C);
     tLocal2.n0F = (unsigned char)UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0x68D);
     tLocal2.n4D = (unsigned short)StatsGetCurrentStat((UNIT*)pArg2, 12, 0);

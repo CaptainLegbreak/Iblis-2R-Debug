@@ -3,7 +3,7 @@
 
 struct Object_140D9F8A0;
 struct Object_140D9F8A0_1;
-struct Object_140D9F8A0_2;
+struct D2GameStrc;
 struct Object_140D9F8A0_3;
 struct Object_140D9F8A0_3
 {
@@ -12,15 +12,15 @@ struct Object_140D9F8A0_3
     char _unk0x10[0x8];
     Object_140D9F8A0_3* p18;                // 0x18
 };
-struct Object_140D9F8A0_2
+struct D2GameStrc
 {
     char _unk0x00[0x21E0];
-    Object_140D9F8A0* p21E0;                // 0x21E0
+    Object_140D9F8A0* pQuestControl;    // 0x21E0
 };
 struct Object_140D9F8A0_1
 {
     char _unk0x00[0x8];
-    Object_140D9F8A0_2* p08;                // 0x08
+    D2GameStrc* p08;                    // 0x08
 };
 struct Object_140D9F8A0
 {
@@ -30,14 +30,14 @@ struct Object_140D9F8A0
     Object_140D9F8A0_3* p18;                // 0x18
 };
 
-void sub_0000000140D9F9E0(void*, void*, void*, int);   // 0x0000000140D9F9E0
-void sub_0000000140DA4F70(void*, void*);   // 0x0000000140DA4F70
+void QUESTS_DebugOutput(void*, void*, void*, int);   // 0x0000000140D9F9E0
+void Free(void*, void*);   // 0x0000000140DA4F70
 void* sub_0000000141A00380();   // 0x0000000141A00380
 
 // 0x0000000140D9F8A0
 void sub_0000000140D9F8A0(Object_140D9F8A0_1* pArg1, void* pArg2)
 {
-    Object_140D9F8A0* pQuestHead = pArg1->p08->p21E0;
+    Object_140D9F8A0* pQuestHead = pArg1->p08->pQuestControl;
     if (pQuestHead)
     {
 #line 1041 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
@@ -53,12 +53,12 @@ void sub_0000000140D9F8A0(Object_140D9F8A0_1* pArg1, void* pArg2)
                 else
                     pLocal2->p18 = pLocal1->p18;
                 void* pLocal3 = sub_0000000141A00380();
-                sub_0000000140DA4F70(pLocal3, pLocal1);
+                Free(pLocal3, pLocal1);
                 return;
             }
             pLocal2 = pLocal1;
             pLocal1 = pLocal1->p18;
         }
-        sub_0000000140D9F9E0(pArg1->p08, (void*)"Error in timer usage", (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp", 0x427);
+        QUESTS_DebugOutput(pArg1->p08, (void*)"Error in timer usage", (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp", 0x427);
     }
 }

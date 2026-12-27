@@ -5,7 +5,6 @@ struct Object_1404B3D30;
 struct Object_1404B3D30_1;
 struct Object_1404B5F50;
 struct UNIT;
-struct Unit_1400EE480;
 struct Object_1404B3D30_1
 {
     void* p00;                              // 0x00
@@ -52,20 +51,23 @@ struct D2ClientStrc
 };
 
 int sub_00000001404B2EF0(void*);   // 0x00000001404B2EF0
-void* sub_00000001404B3060(void*);   // 0x00000001404B3060
+// iblis: differs the types here are placeholders, and the code is the same
+void* UNITSND_GetMonSoundsRecord(void*);   // 0x00000001404B3060
 D2ClientStrc* SUNIT_GetClientFromPlayer(UNIT*);   // 0x00000001404B3660
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001404B5E10(void*, void*, void*);   // 0x00000001404B5E10
 void* sub_00000001404B5F20(void*);   // 0x00000001404B5F20
 void* sub_00000001404B5F50(Object_1404B5F50*);   // 0x00000001404B5F50
 void* sub_00000001404B6170(void*, void*);   // 0x00000001404B6170
-void sub_0000000140601B50(void*, Unit_1400EE480*, int);   // 0x0000000140601B50
+void sub_0000000140601B50(void*, UNIT*, int);   // 0x0000000140601B50
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001404B3D30
 void sub_00000001404B3D30(UNIT* pArg1)
 {
     if (sub_00000001404B2EF0(pArg1) != 1)
         return;
-    Object_1404B3D30* pLocal1 = (Object_1404B3D30*)sub_00000001404B3060(pArg1);
+    Object_1404B3D30* pLocal1 = (Object_1404B3D30*)UNITSND_GetMonSoundsRecord(pArg1);
     if (!pLocal1)
         return;
     Object_1404B3D30_1* pLocal2 = nullptr;
@@ -91,6 +93,6 @@ void sub_00000001404B3D30(UNIT* pArg1)
         void* pLocal9 = sub_00000001404B5F50(&tLocal5);
         void* pLocal10 = sub_00000001404B5F20(&tLocal5);
         if (sub_00000001404B5E10(pLocal10, pLocal9, pLocal8))
-            sub_0000000140601B50(pLocal4, (Unit_1400EE480*)pArg1, 1);
+            sub_0000000140601B50(pLocal4, (UNIT*)pArg1, 1);
     }
 }

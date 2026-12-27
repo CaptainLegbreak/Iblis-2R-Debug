@@ -2,16 +2,16 @@
 
 enum class Byte : unsigned char {};
 struct Object_140F3A070;
-struct Object_140F3A070_1;
-struct Object_140F3A070_1
+struct D2GameStrc;
+struct D2GameStrc
 {
     char _unk0x00[0x101];
-    unsigned char n101;                     // 0x101
+    unsigned char nGameType;            // 0x101
 };
 struct Object_140F3A070
 {
     char _unk0x00[0x8];
-    Object_140F3A070_1* p08;                // 0x08
+    D2GameStrc* p08;                    // 0x08
     char _unk0x10[0x1];
     unsigned char n11;                      // 0x11
     char _unk0x12[0x1];
@@ -19,7 +19,9 @@ struct Object_140F3A070
 };
 
 int sub_00000001409A5180(void*, int, int);   // 0x00000001409A5180
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140C08760(void*, void*, int);   // 0x0000000140C08760
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140F3A070
 bool sub_0000000140F3A070(Object_140F3A070* pArg1, void* pArg2, void* pArg3, void* pArg4, unsigned char* pArg5)
@@ -65,7 +67,7 @@ bool sub_0000000140F3A070(Object_140F3A070* pArg1, void* pArg2, void* pArg3, voi
         return true;
     if (pArg1->n13 >= 6)
     {
-        if (Byte(pArg1->p08->n101) == Byte(3))
+        if (Byte(pArg1->p08->nGameType) == Byte(3))
             *pArg5 = 6;
         else
             *pArg5 = 7;

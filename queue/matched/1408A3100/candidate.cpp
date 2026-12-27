@@ -3,12 +3,11 @@
 
 struct D2SeedStrc;
 struct D2SkillsTxt;
-struct Object_1401B5340;
+struct UNIT;
 struct Object_14057F5D0;
 struct Object_1408A3100;
 struct Object_1408A3100_1;
 struct Record_1400C5F30;
-struct UNIT;
 struct Object_1408A3100_1
 {
     char _unk0x00[0x4];
@@ -59,10 +58,12 @@ int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
 void* sub_000000014040F460(int, int, int, void*, int);   // 0x000000014040F460
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned long long sub_0000000140491090(void*, int);   // 0x0000000140491090
 // iblis: differs eight bytes of the result are used here
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
@@ -70,7 +71,8 @@ unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140AF7D60(UNIT*);   // 0x0000000140AF7D60
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
@@ -117,11 +119,11 @@ void sub_00000001408A3100(UNIT* pArg1, UNIT* pArg2, Object_1408A3100* pArg3)
     tLocal13.n40 = nLocal5;
     tLocal13.n20 = nLocal11;
     if (pLocal12->an04[1] & gdwBitMasks[2])
-        tLocal13.n60 = sub_0000000140AE7590(nLocal9, (Object_1401B5340*)pArg1, pLocal10->an16C[0], nLocal4, nLocal5);
+        tLocal13.n60 = sub_0000000140AE7590(nLocal9, (UNIT*)pArg1, pLocal10->an16C[0], nLocal4, nLocal5);
     else if (pLocal12->an04[1] & gdwBitMasks[3])
-        tLocal13.n60 = sub_0000000140AE7590(nLocal9, (Object_1401B5340*)pArg1, pLocal10->an16C[2], nLocal4, nLocal5);
+        tLocal13.n60 = sub_0000000140AE7590(nLocal9, (UNIT*)pArg1, pLocal10->an16C[2], nLocal4, nLocal5);
     else
-        tLocal13.n60 = sub_0000000140AE7590(nLocal9, (Object_1401B5340*)pArg1, pLocal10->an16C[1], nLocal4, nLocal5);
+        tLocal13.n60 = sub_0000000140AE7590(nLocal9, (UNIT*)pArg1, pLocal10->an16C[1], nLocal4, nLocal5);
     UNIT* pLocal14 = nullptr;
     pLocal14 = (UNIT*)sub_000000014061AB90(&tLocal13, 0);
     if (!pLocal14)

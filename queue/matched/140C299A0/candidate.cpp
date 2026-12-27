@@ -1,13 +1,14 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Object_140914810;
-struct Object_140914850;
+struct D2StatListStrc;
 struct Object_140C9ED20;
 struct UNIT;
 
 void* sub_0000000140912C50(void*, int);   // 0x0000000140912C50
 int sub_0000000140914810(Object_140914810*);   // 0x0000000140914810
-int sub_0000000140914850(Object_140914850*);   // 0x0000000140914850
+int sub_0000000140914850(D2StatListStrc*);   // 0x0000000140914850
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D2CA0(void*);   // 0x00000001409D2CA0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
@@ -38,7 +39,7 @@ void* SUNITDMG_GetExperienceOwner(void* pArg1, void* pArg2, void* pArg3)
     if (pLocal2)
     {
         int nLocal3 = sub_0000000140914810((Object_140914810*)pLocal2);
-        int nLocal4 = sub_0000000140914850((Object_140914850*)pLocal2);
+        int nLocal4 = sub_0000000140914850((D2StatListStrc*)pLocal2);
         pLocal1 = SUNIT_GetServerUnit((Object_140C9ED20*)pArg1, nLocal3, nLocal4);
     }
     if (!pLocal1 || UnitGetType((UNIT*)pLocal1))

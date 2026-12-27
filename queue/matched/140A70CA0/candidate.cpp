@@ -11,12 +11,11 @@ struct D2ItemsTxt;
 struct Object_1409F4B40;
 struct Object_140AEF0E0;
 struct UNIT;
-struct Object_140A70CA0;
 struct Object_140A70CA0_1;
-struct Object_140A70CA0
+struct D2ItemsTxt
 {
     char _unk0x00[0x12E];
-    short n12E;                         // 0x12E
+    short nGemOffset;                   // 0x12E
 };
 struct Object_140A70CA0_1
 {
@@ -32,6 +31,7 @@ void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 unsigned char sub_0000000140A3F330(UNIT*);   // 0x0000000140A3F330
 int sub_0000000140A41060(unsigned char, int, int);   // 0x0000000140A41060
 void* ITEMS_GetColor(void*, void*, void*, int);   // 0x0000000140A49020
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* INVENTORY_GetFirstItem(D2InventoryStrc const*);   // 0x0000000140A6F520
 void* sub_0000000140A72320(UNIT*);   // 0x0000000140A72320
 void* sub_0000000140A72430(UNIT*);   // 0x0000000140A72430
@@ -56,13 +56,13 @@ void sub_0000000140A70CA0(void* pArg1, void* pArg2, void* pArg3)
         {
             int nLocal4 = UnitGetClassEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp", 0x133E);
             unsigned char nLocal5 = UnitGetGameVersion((UNIT const*)pArg1);
-            Object_140A70CA0* ptItemStats = (Object_140A70CA0*)DataTables_GetItemsTxt(nLocal5, nLocal4);
+            D2ItemsTxt* ptItemStats = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal5, nLocal4);
 #line 4927 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
             D2_ASSERT_TEXT(ptItemStats, "ptItemStats");
             unsigned char nLocal7 = sub_0000000140A3F330((UNIT*)pLocal3);
             if (nLocal7 == 1 || nLocal7 == 4 || nLocal7 == 5)
             {
-                int nLocal8 = ptItemStats->n12E;
+                int nLocal8 = ptItemStats->nGemOffset;
                 unsigned char nLocal9 = UnitGetGameVersion((UNIT const*)pArg1);
                 if (!sub_0000000140A41060(nLocal9, nLocal8, 76))
                 {

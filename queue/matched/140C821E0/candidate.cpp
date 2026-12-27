@@ -6,7 +6,6 @@ struct D2CoordStrc;
 struct D2GameStrc;
 struct D2InventoryStrc;
 struct Object_140A70880;
-struct Object_140A70A30;
 struct Object_140C821E0;
 struct Object_140C9ED20;
 struct ROOM;
@@ -36,36 +35,46 @@ struct Object_140C9ED20
 struct D2ClientStrc
 {
     char _unk0x00[0x4E0];
-    int n4E0;                               // 0x4E0
+    int dwFlags;                        // 0x4E0
 };
 
 void* sub_000000014090B9F0(void*, void*);   // 0x000000014090B9F0
+// iblis: differs the pointer types here are ours, and the code is the same
 ROOM* sub_000000014090BF60(unsigned char, void*, int, int, void*, void*, int);   // 0x000000014090BF60
+// iblis: differs the pointer types here are ours, and the code is the same
 int sub_000000014090C590(void*);   // 0x000000014090C590
-int DUNGEON_GetLevelIdFromRoom(ROOM*);   // 0x000000014090C630
+int RoomGetLevelID(ROOM*);   // 0x000000014090C630
+// iblis: differs the pointer types here are ours, and the code is the same
 int sub_000000014090D370(unsigned char, unsigned char);   // 0x000000014090D370
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-D2InventoryStrc* UnitGetInventoryEx(UNIT*, char const*, int);   // 0x00000001409F4B40
+D2InventoryStrc* UNITS_GetInventory(UNIT*, char const*, int);   // 0x00000001409F4B40
+// iblis: differs the pointer types here are ours, and the code is the same
 int GetCachedSizeX(UNIT*);   // 0x00000001409F6FB0
 int sub_0000000140A70880(Object_140A70880*, int, int);   // 0x0000000140A70880
-void* sub_0000000140A70A30(Object_140A70A30*);   // 0x0000000140A70A30
+void* sub_0000000140A70A30(D2InventoryStrc*);   // 0x0000000140A70A30
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000140A72870(void*);   // 0x0000000140A72870
+// iblis: differs the pointer types here are ours, and the code is the same
 int sub_0000000140A728E0(void*);   // 0x0000000140A728E0
 unsigned short sub_0000000140A72950(void*);   // 0x0000000140A72950
+// iblis: differs the pointer types here are ours, and the code is the same
 int sub_0000000140A729C0(void*);   // 0x0000000140A729C0
 void* sub_0000000140BA3D00(void*, void*);   // 0x0000000140BA3D00
+// iblis: differs the pointer types here are ours, and the code is the same
 void PLAYER_PlaceCorpse(D2GameStrc*, ROOM*, int, D2CoordStrc*);   // 0x0000000140BE2040
 void sub_0000000140C76C30(void*, unsigned char, unsigned char, int, unsigned short, unsigned short, int, int);   // 0x0000000140C76C30
 void sub_0000000140C77B20(D2ClientStrc*, int);   // 0x0000000140C77B20
 void sub_0000000140C78EA0(void*, int, unsigned short, unsigned short);   // 0x0000000140C78EA0
 bool sub_0000000140C837D0(void*);   // 0x0000000140C837D0
 // iblis: differs the class name of a placeholder constructor is not the function's name
-void sub_0000000140C86D70(void*, void*);   // 0x0000000140C86D70
+void ClientSetRoom(void*, void*);   // 0x0000000140C86D70
 // iblis: differs the class name of a placeholder constructor is not the function's name
 void sub_0000000140C98890(void*, int, int, void*, void*, int);   // 0x0000000140C98890
+// iblis: differs the pointer types here are ours, and the code is the same
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 void* sub_0000000140DF8450(void*, void*, unsigned short, int, unsigned short, unsigned int, int);   // 0x0000000140DF8450
+// iblis: differs the pointer types here are ours, and the code is the same
 void sub_0000000140DF88A0(void*, void*);   // 0x0000000140DF88A0
 
 // 0x0000000140C821E0
@@ -96,21 +105,21 @@ void sub_0000000140C821E0(D2ClientStrc* hClient, UNIT* hUnit, Object_140C9ED20* 
         D2_ASSERT(hRoom);
         Object_140C821E0 tLocal11;
         sub_000000014090B9F0(hRoom, &tLocal11);
-        sub_0000000140C78EA0(hClient, DUNGEON_GetLevelIdFromRoom(hRoom), tLocal11.n10, tLocal11.n14);
+        sub_0000000140C78EA0(hClient, RoomGetLevelID(hRoom), tLocal11.n10, tLocal11.n14);
     }
     else
     {
         nLocal3 = nArg5;
         nLocal4 = nArg6;
     }
-    sub_0000000140C86D70(hClient, hRoom);
+    ClientSetRoom(hClient, hRoom);
     sub_0000000140C98890(hUnit, nLocal3, nLocal4, ptGame, hRoom, 0);
-    pLocal2->n4E0 &= -2;
+    pLocal2->dwFlags &= -2;
     int nLocal12 = UnitGetIdEx(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp", 481);
     unsigned char nLocal13 = UnitGetType(hUnit);
     sub_0000000140C76C30(hClient, 21, nLocal13, nLocal12, (unsigned short)nLocal3, (unsigned short)nLocal4, 1, 0);
     sub_0000000140C77B20(hClient, ptGame->n1D0);
-    void* pLocal14 = sub_0000000140A70A30((Object_140A70A30*)UnitGetInventoryEx(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp", 488));
+    void* pLocal14 = sub_0000000140A70A30((D2InventoryStrc*)UNITS_GetInventory(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp", 488));
     while (pLocal14)
     {
         int nLocal15 = sub_0000000140A728E0(pLocal14);
@@ -118,7 +127,7 @@ void sub_0000000140C821E0(D2ClientStrc* hClient, UNIT* hUnit, Object_140C9ED20* 
         {
             unsigned short nLocal16 = sub_0000000140A72950(pLocal14);
             pLocal14 = sub_0000000140A72870(pLocal14);
-            sub_0000000140A70880((Object_140A70880*)UnitGetInventoryEx(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp", 500), nLocal15, 0);
+            sub_0000000140A70880((Object_140A70880*)UNITS_GetInventory(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp", 500), nLocal15, 0);
             if (nLocal15 != 0 && nLocal16)
                 sub_0000000140DF8450(ptGame, hUnit, nLocal16, nLocal15, 0xFFFF, 0, 0);
             continue;

@@ -2,7 +2,6 @@
 #include <cstring>
 
 struct D2SeedStrc;
-struct Object_1401B5340;
 struct UNIT;
 struct D2GameStrc
 {
@@ -40,15 +39,19 @@ struct D2CurseAreaStrc
 };
 extern const int g_0000000145D6F008[];   // 0x0000000145D6F008
 int sub_0000000140E2B430(void*, void*);   // 0x0000000140E2B430
+// iblis: differs the types here are placeholders, and the code is the same
 
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D94A0(unsigned char, int, int);   // 0x00000001409D94A0
 int sub_0000000140BF6D90(D2GameStrc* ptGame, unsigned int dwFilter, UNIT* hUnit, int nRange, void* pfnCallback, void* pArgs);   // 0x0000000140BF6D90
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E62BA0
 int sub_0000000140E62BA0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel)
@@ -61,8 +64,8 @@ int sub_0000000140E62BA0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (ptSkill->wAuraTargetState < 0 || ptSkill->wAuraTargetState >= DataTablesGetNumStates(ptGame->gameVersion))
         return 0;
     UNITS_SetUnitFlag40(hUnit, 1);
-    int nRange = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwAuraRangeCalc, nSkillId, nSkillLevel);
-    int nLength = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
+    int nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraRangeCalc, nSkillId, nSkillLevel);
+    int nLength = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
     D2CurseAreaStrc tCurse;
     memset(&tCurse, 0, sizeof(tCurse));
     tCurse.ptGame = ptGame;

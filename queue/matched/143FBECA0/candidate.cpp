@@ -10,12 +10,12 @@
 struct Object_1409F4B40;
 struct UNIT;
 struct Object_143FBECA0;
-struct Object_143FBECA0_1;
+struct D2MonStatsTxt;
 struct Object_143FBECA0
 {
     int n00;                            // 0x00
 };
-struct Object_143FBECA0_1
+struct D2MonStatsTxt
 {
     char _unk0x00[0x36];
     unsigned short n36;                 // 0x36
@@ -27,6 +27,7 @@ bool sub_000000014036B040();   // 0x000000014036B040
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 unsigned short sub_0000000140488EF0(int);   // 0x0000000140488EF0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001404D02D0(void*);   // 0x00000001404D02D0
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
@@ -60,7 +61,7 @@ int sub_0000000143FBECA0(int nArg1, void* pArg2)
         }
     }
     short nLocal7 = (short)sub_0000000140488EF0(nLocal3);
-    Object_143FBECA0_1* statsTable = (Object_143FBECA0_1*)sub_00000001403A85A0(UnitGetGameVersion((UNIT const*)pLocal4), nLocal7);
+    D2MonStatsTxt* statsTable = (D2MonStatsTxt*)sub_00000001403A85A0(UnitGetGameVersion((UNIT const*)pLocal4), nLocal7);
 #line 143 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\char.cpp"
     D2_ASSERT_TEXT(statsTable, "statsTable");
     if (nLocal5)

@@ -2,7 +2,7 @@
 
 struct D2SeedStrc;
 struct Object_1409F4B40;
-struct Object_140A6D450;
+struct D2InventoryStrc;
 struct UNIT;
 
 extern int g_0000000149D5F8E8;   // 0x0000000149D5F8E8
@@ -37,7 +37,8 @@ int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000143701630();   // 0x0000000143701630
 
 // 0x00000001404B7D40
@@ -82,7 +83,7 @@ void sub_00000001404B7D40()
     if (g_0000000149D5F8F8)
     {
         void* pLocal2 = UNITS_GetInventory((Object_1409F4B40*)sub_000000014039CEC0(sub_0000000140367E00()), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\npcmenu.cpp", 0x95F);
-        void* pLocal3 = INVENTORYGetHandItem((Object_140A6D450*)pLocal2);
+        void* pLocal3 = INVENTORYGetHandItem((D2InventoryStrc*)pLocal2);
         void* pLocal4 = sub_0000000140536350();
         if (pLocal3 || pLocal4)
         {

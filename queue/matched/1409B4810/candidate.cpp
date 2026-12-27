@@ -1,7 +1,6 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct D2DataTablesStrc;
-struct Object_1409B4810;
 struct Object_1409B4810_1;
 struct BinField
 {
@@ -11,7 +10,7 @@ struct BinField
     long long nOffset;
     void* pLink;
 };
-struct Object_1409B4810
+struct D2DataTablesStrc
 {
     char _unk0x00[0x1890];
     unsigned char n1890;                // 0x1890
@@ -48,7 +47,7 @@ void sub_00000001409B4810(unsigned char nArg1)
         {"UniqueId", 2, 0, 40, nullptr},
         {"end", 0, 0, 0, nullptr}
     };
-    Object_1409B4810* pLocal1 = (Object_1409B4810*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     Object_1409B4810_1 tLocal2;
     sub_00000001409C4BC0(&pLocal1->n1890, sub_00000001409BCB80(&tLocal2, nArg1, (void*)"LvlWarp", aLocal3));
     sub_00000001409483D0(&tLocal2);

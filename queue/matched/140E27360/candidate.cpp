@@ -6,11 +6,10 @@ struct D2GameStrc;
 struct D2SkillStrc;
 struct D2SkillsTxt;
 struct MissileParams;
-struct Object_1401B5340;
+struct UNIT;
 struct Object_14057F5D0;
 struct Object_140C9ED20;
 struct Object_140E27360;
-struct UNIT;
 struct Object_140E27360
 {
     char _unk0x00[0x8];
@@ -42,7 +41,7 @@ struct Object_14057F5D0
 struct D2SkillsTxt
 {
     char _unk0x00[0x68];
-    short an68[1];                          // 0x68
+    short awSrvMissile[1];              // 0x68
     char _unk0x6A[0x1A];
     int dwAuraRangeCalc;                    // 0x84
     char _unk0x88[0x108];
@@ -64,7 +63,7 @@ struct D2SkillStrc
 struct UNIT
 {
     char _unk0x00[0x70];
-    Object_140E27360* p70;                  // 0x70
+    Object_140E27360* pUpdateUnit;      // 0x70
 };
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
@@ -80,12 +79,13 @@ int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 void sub_00000001409F7A00(UNIT*, void*);   // 0x00000001409F7A00
 int sub_00000001409FE6F0(UNIT*);   // 0x00000001409FE6F0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
-void* sub_0000000140BF3790(void*, void*, int, int, int, int, int, void*);   // 0x0000000140BF3790
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
+void* SKILLS_FindNextAuraTarget(void*, void*, int, int, int, int, int, void*);   // 0x0000000140BF3790
 int D2GAME_GetXAndYFromTargetUnit(D2GameStrc*, UNIT*, int*, int*);   // 0x0000000140BF4070
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 void sub_0000000140C9C6A0(D2GameStrc*, UNIT*, int);   // 0x0000000140C9C6A0
-UNIT* sub_0000000140DDB8E0(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
+UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 
 // 0x0000000140E27360
 int sub_0000000140E27360(Object_140C9ED20* ptGame, UNIT* pArg2, int nArg3, int nArg4)
@@ -97,27 +97,27 @@ int sub_0000000140E27360(Object_140C9ED20* ptGame, UNIT* pArg2, int nArg3, int n
     if (!pLocal2)
         return 0;
     D2SkillStrc* pLocal3 = pLocal2;
-    int nLocal4 = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)pArg2, pLocal1->dwAuraRangeCalc, nArg3, nArg4);
+    int nLocal4 = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)pArg2, pLocal1->dwAuraRangeCalc, nArg3, nArg4);
     if (pLocal3->nParam1 <= 0)
         return 0;
     int nLocal5 = pLocal3->n30;
     UNIT* pLocal6 = (UNIT*)SUNIT_GetServerUnit(ptGame, pLocal3->n2C, nLocal5);
     if (!pLocal6)
-        pLocal6 = (UNIT*)sub_0000000140BF3790(ptGame, pArg2, 0, 0, nLocal4, 3, nLocal5, nullptr);
+        pLocal6 = (UNIT*)SKILLS_FindNextAuraTarget(ptGame, pArg2, 0, 0, nLocal4, 3, nLocal5, nullptr);
     if (pLocal6)
         sub_00000001409F7A00(pArg2, pLocal6);
     int nLocal7 = 0;
     int nLocal8 = 0;
     if (!D2GAME_GetXAndYFromTargetUnit((D2GameStrc*)ptGame, pArg2, &nLocal7, &nLocal8))
         return 1;
-    int nMissile = pLocal1->an68[0];
-    if (sub_00000001409FE6F0(pArg2) != 1 && pLocal1->an68[1] >= 0)
-        nMissile = pLocal1->an68[1];
+    int nMissile = pLocal1->awSrvMissile[0];
+    if (sub_00000001409FE6F0(pArg2) != 1 && pLocal1->awSrvMissile[1] >= 0)
+        nMissile = pLocal1->awSrvMissile[1];
 #line 898 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAma.cpp"
     D2_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion));
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ptGame->gameVersion))
         return 0;
-    int nLocal9 = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)pArg2, pLocal1->an190[1], nArg3, nArg4);
+    int nLocal9 = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)pArg2, pLocal1->an190[1], nArg3, nArg4);
     Object_14057F5D0 tLocal10;
     sub_000000014057F5D0(&tLocal10);
     memset(&tLocal10, 0, 152);
@@ -138,7 +138,7 @@ int sub_0000000140E27360(Object_140C9ED20* ptGame, UNIT* pArg2, int nArg3, int n
         tLocal10.n00 |= 0x1000;
         tLocal10.n58 = nLocal11;
     }
-    sub_0000000140DDB8E0((D2GameStrc*)ptGame, (MissileParams*)(&tLocal10));
+    MISSILES_CreateMissileFromParams((D2GameStrc*)ptGame, (MissileParams*)(&tLocal10));
     --pLocal3->nParam1;
     if (pLocal3->nParam1 <= 0)
         return 0;
@@ -146,13 +146,13 @@ int sub_0000000140E27360(Object_140C9ED20* ptGame, UNIT* pArg2, int nArg3, int n
         nLocal5 = UnitGetIdEx(pLocal6, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAma.cpp", 941);
     else
         nLocal5 = -1;
-    pLocal6 = (UNIT*)sub_0000000140BF3790(ptGame, pArg2, 0, 0, nLocal4, 3, nLocal5, nullptr);
+    pLocal6 = (UNIT*)SKILLS_FindNextAuraTarget(ptGame, pArg2, 0, 0, nLocal4, 3, nLocal5, nullptr);
     if (pLocal6)
     {
         pLocal3->n2C = UnitGetType(pLocal6);
         pLocal3->n30 = UnitGetIdEx(pLocal6, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAma.cpp", 952);
         unsigned int nLocal12 = 0;
-        Object_140E27360* pLocal13 = pArg2->p70;
+        Object_140E27360* pLocal13 = pArg2->pUpdateUnit;
         nLocal12 = 0;
         for (; nLocal12 < pLocal13->n08; ++nLocal12)
         {

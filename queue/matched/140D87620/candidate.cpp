@@ -10,12 +10,12 @@ struct Object_140A70680;
 struct Object_140D87620;
 struct Object_140D87620_1;
 struct Object_140D87620_2;
-struct Object_140D87620_3;
+struct D2GameStrc;
 struct UNIT;
-struct Object_140D87620_3
+struct D2GameStrc
 {
     char _unk0x00[0x5670];
-    Object_140D87620* p5670;                // 0x5670
+    Object_140D87620* hParty;           // 0x5670
 };
 struct Object_140D87620_2
 {
@@ -38,25 +38,26 @@ struct Object_140D87620
 
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-D2InventoryStrc* UnitGetInventoryEx(UNIT*, char const*, int);   // 0x00000001409F4B40
+D2InventoryStrc* UNITS_GetInventory(UNIT*, char const*, int);   // 0x00000001409F4B40
+// iblis: differs the types here are placeholders, and the code is the same
 int INVENTORYGetLinkUnitId(Object_140A70680*);   // 0x0000000140A70680
 
 // 0x0000000140D87620
-unsigned short sub_0000000140D87620(Object_140D87620_3* ptGame, UNIT* hPlayer)
+unsigned short sub_0000000140D87620(D2GameStrc* ptGame, UNIT* hPlayer)
 {
     Object_140D87620* pLocal1 = nullptr;
     D2InventoryStrc* pLocal2 = nullptr;
     Object_140D87620_1* pLocal3 = nullptr;
     Object_140D87620_2* pLocal4 = nullptr;
     int nLocal5 = UnitGetIdEx(hPlayer, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp", 630);
-    pLocal2 = UnitGetInventoryEx(hPlayer, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp", 633);
+    pLocal2 = UNITS_GetInventory(hPlayer, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp", 633);
     if (pLocal2)
         nLocal5 = INVENTORYGetLinkUnitId((Object_140A70680*)pLocal2);
 #line 638 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
     D2_ASSERT(UnitGetType(hPlayer) == UNIT_PLAYER);
 #line 639 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
     D2_ASSERT(ptGame);
-    pLocal1 = ptGame->p5670;
+    pLocal1 = ptGame->hParty;
     if (!pLocal1)
         return 0xFFFF;
     pLocal4 = pLocal1->p08;

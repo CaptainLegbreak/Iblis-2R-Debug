@@ -4,7 +4,7 @@ struct D2DynamicPathStrc;
 struct D2GameStrc;
 struct Object_140EE18C0;
 struct Object_140EE18C0_1;
-struct Object_140EE18C0_2;
+struct D2PetInfoStrc;
 struct Object_140EE18C0_3;
 struct UNIT;
 struct Object_140EE18C0_3
@@ -12,10 +12,10 @@ struct Object_140EE18C0_3
     char _unk0x00[0xE];
     bool b0E;                               // 0x0E
 };
-struct Object_140EE18C0_2
+struct D2PetInfoStrc
 {
     char _unk0x00[0x8];
-    int n08;                                // 0x08
+    int nId;                            // 0x08
 };
 struct Object_140EE18C0_1
 {
@@ -31,6 +31,7 @@ struct Object_140EE18C0
 };
 
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned long long StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 // iblis: differs eight bytes of the result are used here
 void sub_00000001409E9DD0(D2DynamicPathStrc*, bool);   // 0x00000001409E9DD0
@@ -44,8 +45,10 @@ int sub_0000000140CC88D0(void*, UNIT*, UNIT*, unsigned char, int);   // 0x000000
 int sub_0000000140CC8C70(D2GameStrc*, UNIT*, UNIT*, unsigned short);   // 0x0000000140CC8C70
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 void* sub_0000000140D772D0(void*, int);   // 0x0000000140D772D0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140E8FF90(UNIT*, UNIT*);   // 0x0000000140E8FF90
-void sub_0000000140EE10E0(void*, void*, short, int, void*, void*, void*);   // 0x0000000140EE10E0
+void AITHINK_HirelingFight(void*, void*, short, int, void*, void*, void*);   // 0x0000000140EE10E0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140EE18C0
 void sub_0000000140EE18C0(D2GameStrc* pArg1, UNIT* pArg2, unsigned short nArg3, UNIT* pArg4, UNIT* pArg5, void* pArg6, Object_140EE18C0* pArg7, short* pArg8)
@@ -63,13 +66,13 @@ void sub_0000000140EE18C0(D2GameStrc* pArg1, UNIT* pArg2, unsigned short nArg3, 
     else
         nLocal4 = 98;
     int nLocal5 = sub_0000000140E8FF90(pArg2, pArg5);
-    Object_140EE18C0_2* pLocal6 = (Object_140EE18C0_2*)sub_0000000140D772D0(pArg4, UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp", 0xD1B));
+    D2PetInfoStrc* pLocal6 = (D2PetInfoStrc*)sub_0000000140D772D0(pArg4, UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp", 0xD1B));
     if (!pLocal6)
     {
         sub_0000000140CC9980(pArg1, pArg2, nLocal3);
         return;
     }
-    int nLocal7 = pLocal6->n08;
+    int nLocal7 = pLocal6->nId;
     int nLocal8 = 0;
     if (sub_0000000140491090(pArg6, 100) < nLocal4)
     {
@@ -91,7 +94,7 @@ void sub_0000000140EE18C0(D2GameStrc* pArg1, UNIT* pArg2, unsigned short nArg3, 
         }
         if (nLocal8 != 0)
         {
-            sub_0000000140EE10E0(pArg1, pArg2, nArg3, nLocal7, pArg5, pArg6, pArg8);
+            AITHINK_HirelingFight(pArg1, pArg2, nArg3, nLocal7, pArg5, pArg6, pArg8);
             return;
         }
         sub_0000000140CC9980(pArg1, pArg2, nLocal3);
@@ -101,7 +104,7 @@ void sub_0000000140EE18C0(D2GameStrc* pArg1, UNIT* pArg2, unsigned short nArg3, 
     {
         if (nLocal8 != 0)
         {
-            sub_0000000140EE10E0(pArg1, pArg2, nArg3, nLocal7, pArg5, pArg6, pArg8);
+            AITHINK_HirelingFight(pArg1, pArg2, nArg3, nLocal7, pArg5, pArg6, pArg8);
             return;
         }
         sub_0000000140CC9980(pArg1, pArg2, nLocal3);

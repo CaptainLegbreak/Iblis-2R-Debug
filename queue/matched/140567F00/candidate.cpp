@@ -1,9 +1,8 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct Object_140568D40_4;
-struct Object_140568D40_5;
-struct Object_140571D30;
 struct UNIT;
+struct Object_140571D30;
 struct Object_140568D40_4
 {
     int n00;                                // 0x00
@@ -35,10 +34,11 @@ extern char g_0000000145C30172[];   // 0x0000000145C30172
 extern char g_0000000145C30173[];   // 0x0000000145C30173
 extern char g_0000000145C3017B[];   // 0x0000000145C3017B
 extern int g_0000000149DCCDB4;   // 0x0000000149DCCDB4
-void* sub_0000000140335370(void*);   // 0x0000000140335370
+void* Allocator_143E5C680(void*);   // 0x0000000140335370
 void sub_00000001403353E0(void*, void const*, unsigned long long);   // 0x00000001403353E0
 // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
-void sub_0000000140568D40(Object_140568D40_4*, Object_140568D40_5*);   // 0x0000000140568D40
+void sub_0000000140568D40(Object_140568D40_4*, UNIT*);   // 0x0000000140568D40
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014056C450(int);   // 0x000000014056C450
 void* sub_0000000140571D30(Object_140571D30*);   // 0x0000000140571D30
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
@@ -60,13 +60,13 @@ void* sub_0000000140567F00(Object_140568D40_4* pArg1, UNIT* pArg2)
     pArg1->n18 = 0;
     void* pLocal1 = &pArg1->n20;
     unsigned char nLocal2;
-    sub_00000001403353E0(pLocal1, (void const*)g_0000000145C30172, (unsigned long long)sub_0000000140335370(&nLocal2));
+    sub_00000001403353E0(pLocal1, (void const*)g_0000000145C30172, (unsigned long long)Allocator_143E5C680(&nLocal2));
     void* pLocal3 = &pArg1->n48;
     unsigned char nLocal4;
-    sub_00000001403353E0(pLocal3, (void const*)g_0000000145C30173, (unsigned long long)sub_0000000140335370(&nLocal4));
+    sub_00000001403353E0(pLocal3, (void const*)g_0000000145C30173, (unsigned long long)Allocator_143E5C680(&nLocal4));
     void* pLocal5 = &pArg1->n70;
     unsigned char nLocal6;
-    sub_00000001403353E0(pLocal5, (void const*)g_0000000145C3017B, (unsigned long long)sub_0000000140335370(&nLocal6));
+    sub_00000001403353E0(pLocal5, (void const*)g_0000000145C3017B, (unsigned long long)Allocator_143E5C680(&nLocal6));
     sub_0000000140571D30((Object_140571D30*)(&pArg1->n98));
     sub_0000000140571D30((Object_140571D30*)(&pArg1->n1B8));
     sub_0000000140571D30((Object_140571D30*)(&pArg1->n2D8));
@@ -82,6 +82,6 @@ void* sub_0000000140567F00(Object_140568D40_4* pArg1, UNIT* pArg2)
     pArg1->n14 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\UnitInspector.cpp", 504);
     pArg1->n18 = sub_00000001409F4340(pArg2) ? true : false;
     pArg1->n400 = UnitGetGameVersion((UNIT const*)pArg2);
-    sub_0000000140568D40(pArg1, (Object_140568D40_5*)pArg2);
+    sub_0000000140568D40(pArg1, (UNIT*)pArg2);
     return pArg1;
 }

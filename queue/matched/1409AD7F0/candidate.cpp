@@ -8,29 +8,25 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_1409AD7F0;
-struct Object_1409AD7F0_1;
-struct Object_1409AD7F0_2;
-struct Object_1409AD7F0_2
-{
-    char _unk0x00[0x1C8];
-    Object_1409AD7F0_1* p1C8;               // 0x1C8
-};
-struct Object_1409AD7F0_1
+struct D2DrlgLevelStrc;
+struct D2DrlgStrc;
+struct D2DrlgStrc
 {
     char _unk0x00[0xC];
     int n0C;                                // 0x0C
     char _unk0x10[0x114];
     unsigned char n124;                     // 0x124
 };
-struct Object_1409AD7F0
+struct D2DrlgLevelStrc
 {
     char _unk0x00[0x10];
-    unsigned char n10;                      // 0x10
+    unsigned char n10;                  // 0x10
     char _unk0x11[0x47];
-    int n58;                                // 0x58
+    int n58;                            // 0x58
     char _unk0x5C[0x3C];
-    Object_1409AD7F0_2* p98;                // 0x98
+    D2DrlgLevelStrc* p98;               // 0x98
+    char _unk0xA0[0x128];
+    D2DrlgStrc* ptDrlg;                 // 0x1C8
 };
 
 void sub_00000001409A6BA0(void*, void*);   // 0x00000001409A6BA0
@@ -46,7 +42,7 @@ void sub_0000000140B6ED10(unsigned char, void*);   // 0x0000000140B6ED10
 // iblis: differs this caller does not show the class behind the pointer
 
 // 0x00000001409AD7F0
-void sub_00000001409AD7F0(unsigned char nArg1, Object_1409AD7F0* pArg2)
+void sub_00000001409AD7F0(unsigned char nArg1, D2DrlgLevelStrc* pArg2)
 {
     if ((!(pArg2->n58 & 0x100000) ? 1 : 0) == 0)
     {
@@ -56,7 +52,7 @@ void sub_00000001409AD7F0(unsigned char nArg1, Object_1409AD7F0* pArg2)
         sub_00000001409AC000();
         exit(-1);
     }
-    Object_1409AD7F0_1* pLocal1 = pArg2->p98->p1C8;
+    D2DrlgStrc* pLocal1 = pArg2->p98->ptDrlg;
     if (sub_00000001409AF010(&pArg2->n10))
         sub_0000000140A2BA70(nArg1, pArg2);
     sub_0000000140B6ED10(nArg1, pArg2);

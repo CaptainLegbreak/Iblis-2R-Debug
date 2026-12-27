@@ -26,8 +26,7 @@ struct Object_140A95050_1;
 struct Object_1419D9380;
 struct Object_140A958E0;
 struct Object_140A958E0_1;
-struct Object_140A958E0_2;
-struct Object_140A958E0_3;
+struct D2ItemsTxt;
 struct Object_140A958E0_4;
 struct Object_140A958E0_5;
 struct Object_140A958E0_6;
@@ -48,12 +47,12 @@ struct Object_140A958E0_1
     char _unk0x0D[0x1];
     unsigned short a0E[1];
 };
-struct Object_140A958E0_2
+struct D2ItemsTxt
 {
     char _unk0x00[0xFE];
-    unsigned short nFE;                 // 0xFE
+    unsigned short nVersion;            // 0xFE
 };
-struct Object_140A958E0_3
+struct D2DataTablesStrc
 {
     char _unk0x00[0xD70];
     void* pD70;                         // 0xD70
@@ -138,20 +137,20 @@ void* sub_0000000140A958E0(unsigned char nArg1, Object_140A958E0_9* pArg2, void*
         unsigned int nLocal4;
         sub_0000000140A8C950(pArg3, &nLocal4);
         Object_140A958E0 tLocal6;
-        Object_140A958E0_2* pLocal5 = (Object_140A958E0_2*)DataTablesGetItemStatsByCode(nArg1, nLocal4, (Object_14095E090_1*)(&tLocal6));
+        D2ItemsTxt* pLocal5 = (D2ItemsTxt*)DataTablesGetItemStatsByCode(nArg1, nLocal4, (Object_14095E090_1*)(&tLocal6));
         if (pLocal5)
         {
             pLocal1 = (Object_140A958E0_1*)sub_0000000140A94F90((Object_140A94F90_1*)pArg2);
             pLocal1->n08 = tLocal6.n00;
-            if (pLocal5->nFE >= 100)
+            if (pLocal5->nVersion >= 100)
             {
                 pLocal1->n0C = (unsigned char)(pLocal1->n0C | 16);
             }
-            sub_0000000140A95050((Object_140A95050_1*)pArg2, (Object_140A95050*)pLocal1, nArg4, pLocal5->nFE >= 100);
+            sub_0000000140A95050((Object_140A95050_1*)pArg2, (Object_140A95050*)pLocal1, nArg4, pLocal5->nVersion >= 100);
             nLocal3 = 1;
         }
     }
-    Object_140A958E0_3* pLocal7 = (Object_140A958E0_3*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal7 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     if (!nLocal3)
     {
         int nLocal8 = sub_00000001419D9380((Object_1419D9380*)pLocal7->pD70, (char*)pArg3, 0);

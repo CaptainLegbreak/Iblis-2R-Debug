@@ -5,7 +5,6 @@ struct D2GameStrc;
 struct D2QuestDataStrc;
 struct UNIT;
 struct Object_140E18630;
-struct Object_140E18630_1;
 struct Object_140E18630_2;
 #pragma pack(push, 1)
 struct Object_140E18630
@@ -16,10 +15,10 @@ struct Object_140E18630
     char _unk0x0F[0x1];
 };
 #pragma pack(pop)
-struct Object_140E18630_1
+struct D2QuestDataStrc
 {
     char _unk0x00[0x20];
-    unsigned char n20;                  // 0x20
+    unsigned char tState;               // 0x20
 };
 struct Object_140E18630_2
 {
@@ -40,8 +39,8 @@ void ACT5Q6_SendZooMonsterId(void* pArg1, void* pArg2)
     memset(&tLocal2, 0, 15);
     tLocal2.n00 = 80;
     tLocal2.n01 = 36;
-    Object_140E18630_1* pLocal3 = (Object_140E18630_1*)QUESTS_GetQuestData((D2GameStrc*)pArg1, 36);
-    Object_140E18630_2* pLocal4 = (Object_140E18630_2*)(&pLocal3->n20);
+    D2QuestDataStrc* pLocal3 = (D2QuestDataStrc*)QUESTS_GetQuestData((D2GameStrc*)pArg1, 36);
+    Object_140E18630_2* pLocal4 = (Object_140E18630_2*)(&pLocal3->tState);
     tLocal2.a03[0] = pLocal4->nAC;
     sub_0000000140C79BB0(pLocal1, &tLocal2);
 }

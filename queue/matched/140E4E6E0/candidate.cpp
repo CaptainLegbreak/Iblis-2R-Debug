@@ -9,22 +9,21 @@
 
 struct D2SkillsTxt;
 struct D2StatListStrc;
-struct Object_1401B5340;
+struct UNIT;
 struct Object_1409D5AE0;
 struct Object_140BF7980;
-struct Object_140E4E6E0;
+struct D2GameStrc;
 struct Object_140E4E6E0_1;
-struct UNIT;
 struct Object_140E4E6E0_1
 {
     int n00;                                // 0x00
     int _unk0x04;
     void* _unk0x08[1];
 };
-struct Object_140E4E6E0
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct D2SkillsTxt
 {
@@ -48,22 +47,24 @@ struct Object_140BF7980
 
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* sub_000000014040F460(int, int, int, void*, int);   // 0x000000014040F460
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
 int sub_0000000140860CA0(unsigned char, int);   // 0x0000000140860CA0
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BF1F90(void*, void*, int, int);   // 0x0000000140BF1F90
 // iblis: differs this caller does not show the class behind the pointer
 void sub_0000000140BF7980(UNIT*, Object_140BF7980*, int, int, int, int*, int*);   // 0x0000000140BF7980
 
 // 0x0000000140E4E6E0
-void sub_0000000140E4E6E0(Object_140E4E6E0* pArg1, UNIT* pArg2, D2StatListStrc* pArg3, Object_140BF7980* pArg4)
+void sub_0000000140E4E6E0(D2GameStrc* pArg1, UNIT* pArg2, D2StatListStrc* pArg3, Object_140BF7980* pArg4)
 {
     int nLocal1 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg2), pArg3, 350, 0);
-    D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->n106, nLocal1);
+    D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal1);
     if (!pLocal2)
         return;
     int nLocal3 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg2), pArg3, 351, 0);
@@ -73,8 +74,8 @@ void sub_0000000140E4E6E0(Object_140E4E6E0* pArg1, UNIT* pArg2, D2StatListStrc* 
     if (nLocal3 <= 0)
         return;
 #line 507 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAss.cpp"
-    D2_ASSERT_TEXT(pLocal2->an74[0] >= 0 && pLocal2->an74[0] < DataTablesGetNumStats(pArg1->n106), "ptSkill->wAuraStat[0] >= 0 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ptGame->gameVersion)");
-    if (pLocal2->an74[0] < 0 || pLocal2->an74[0] >= DataTablesGetNumStats(pArg1->n106))
+    D2_ASSERT_TEXT(pLocal2->an74[0] >= 0 && pLocal2->an74[0] < DataTablesGetNumStats(pArg1->gameVersion), "ptSkill->wAuraStat[0] >= 0 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ptGame->gameVersion)");
+    if (pLocal2->an74[0] < 0 || pLocal2->an74[0] >= DataTablesGetNumStats(pArg1->gameVersion))
         return;
     int nLocal5 = pLocal2->an74[0];
     unsigned char nLocal6 = UnitGetGameVersion((UNIT const*)pArg2);
@@ -90,7 +91,7 @@ void sub_0000000140E4E6E0(Object_140E4E6E0* pArg1, UNIT* pArg2, D2StatListStrc* 
         }
         else
         {
-            int nLocal9 = sub_0000000140860CA0(pArg1->n106, nLocal1);
+            int nLocal9 = sub_0000000140860CA0(pArg1->gameVersion, nLocal1);
             if (nLocal9 != 0)
             {
                 pArg4->n11C = pArg4->n118 / nLocal9 + pArg4->n11C;
@@ -99,7 +100,7 @@ void sub_0000000140E4E6E0(Object_140E4E6E0* pArg1, UNIT* pArg2, D2StatListStrc* 
         }
     }
     pArg4->n04 |= 0x4000;
-    int nLocal10 = sub_0000000140AE7590(pArg1->n106, (Object_1401B5340*)pArg2, pLocal2->an190[0], nLocal1, nLocal3);
+    int nLocal10 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal2->an190[0], nLocal1, nLocal3);
     if (nLocal10 > 0)
     {
         nLocal10 = nLocal10 < 100 ? nLocal10 : 100;

@@ -1,9 +1,8 @@
 // A fire golem explodes, by its skill's numbers at its owner's level.
-struct Object_1401B5340;
-struct Object_1409D5AE0;
-struct Object_140B99640;
-struct Object_1419D9380;
 struct UNIT;
+struct Object_1409D5AE0;
+struct D2GameStrc;
+struct Object_1419D9380;
 // iblis: std:c++17
 struct D2GameStrc
 {
@@ -87,7 +86,8 @@ int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x0000000140924590
 int sub_00000001419D9380(Object_1419D9380*, char*, int);   // 0x00000001419D9380
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int GameGetNextCastId(Object_140B99640*);   // 0x0000000140B99640
+int GameGetNextCastId(D2GameStrc*);   // 0x0000000140B99640
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* sub_0000000140BF0E50(D2GameStrc*, int, UNIT*, int, int, int, int, int, int, int, int);   // 0x0000000140BF0E50
 void* AIGENERAL_GetMinionOwner(void*);   // 0x0000000140CC44A0
 void* sub_00000001409D4A50(void*, int, int);   // 0x00000001409D4A50
@@ -107,7 +107,7 @@ void MONSTERUNIQUE_CastCorpseExplode2(D2GameStrc* ptGame, UNIT* hUnit, int nUMod
     int nMissileId = 117;
     if (ptSkill && ptSkill->awSrvMissile[0] > 0)
         nMissileId = ptSkill->awSrvMissile[0];
-    int nCastId = GameGetNextCastId((Object_140B99640*)ptGame);
+    int nCastId = GameGetNextCastId((D2GameStrc*)ptGame);
     UNIT* hMissile = sub_0000000140BF0E50(ptGame, nMissileId, hUnit, 0, 1, nCastId, 0, 0, nX, nY, 1);
     if (!hMissile)
         return;
@@ -121,9 +121,9 @@ void MONSTERUNIQUE_CastCorpseExplode2(D2GameStrc* ptGame, UNIT* hUnit, int nUMod
         {
             void* hSkill = sub_00000001409D4A50(hOwner, nSkillId, -1);
             int nLevel = SkillsGetLevel(hOwner, (Object_1409D5AE0*)hSkill, 1, 0);
-            nPhysical = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwCalc[1], nSkillId, nLevel);
-            nFire = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwCalc[2], nSkillId, nLevel);
-            nRange = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwCalc[3], nSkillId, nLevel);
+            nPhysical = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[1], nSkillId, nLevel);
+            nFire = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[2], nSkillId, nLevel);
+            nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[3], nSkillId, nLevel);
         }
     }
     D2DamageStrc tDamage = {};

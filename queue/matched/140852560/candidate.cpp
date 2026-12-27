@@ -1,7 +1,7 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct LootFilterString;
-struct Object_14084E200;
+struct D2SkillsTxt;
 struct Object_140852560;
 struct Object_140852560_1;
 struct Object_140852560_2;
@@ -17,20 +17,23 @@ struct Object_140852560
 {
     char _unk0x00[0x20];
 };
-struct Object_14084E200
+struct D2SkillsTxt
 {
     char _unk0x00[0x24D];
-    unsigned char n24D;                     // 0x24D
+    unsigned char nSrcDamage;           // 0x24D
 };
 
 void* sub_0000000140387B90(LootFilterString*, void*);   // 0x0000000140387B90
-void sub_000000014084E200(unsigned char, void*, Object_14084E200*, int, int*, int*, int*);   // 0x000000014084E200
-int sub_000000014084E870(void*, int, int, unsigned char);   // 0x000000014084E870
+void sub_000000014084E200(unsigned char, void*, D2SkillsTxt*, int, int*, int*, int*);   // 0x000000014084E200
+// iblis: differs the types here are placeholders, and the code is the same
+int SKILLDESC_FormatValueOrRange(void*, int, int, unsigned char);   // 0x000000014084E870
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140851D60(unsigned char, void*, void*, void*, void*, void*, void*, void*, void*, void*, int, int);   // 0x0000000140851D60
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140852510(int, int, void*);   // 0x0000000140852510
 
 // 0x0000000140852560
-void sub_0000000140852560(unsigned char nArg1, void* pArg2, void* pArg3, Object_14084E200* pArg4, int nArg5, void* pArg6, int nArg7, int nArg8, LootFilterString* pArg9, LootFilterString* pArg10, int* pArg11, int* pArg12, unsigned char nArg13)
+void sub_0000000140852560(unsigned char nArg1, void* pArg2, void* pArg3, D2SkillsTxt* pArg4, int nArg5, void* pArg6, int nArg7, int nArg8, LootFilterString* pArg9, LootFilterString* pArg10, int* pArg11, int* pArg12, unsigned char nArg13)
 {
     if (!pArg3 || !pArg4 || !pArg6)
         return;
@@ -41,7 +44,7 @@ void sub_0000000140852560(unsigned char nArg1, void* pArg2, void* pArg3, Object_
     if (nArg13)
         sub_000000014084E200(nArg1, pArg2, pArg4, nArg5, &nLocal1, &nLocal2, pArg11);
     *pArg12 = *pArg11;
-    int nLocal3 = pArg4->n24D;
+    int nLocal3 = pArg4->nSrcDamage;
     int nLocal4 = 0;
     int nLocal5 = 0;
     int nLocal6 = 0;
@@ -72,9 +75,9 @@ void sub_0000000140852560(unsigned char nArg1, void* pArg2, void* pArg3, Object_
         return;
     }
     Object_140852560_1 tLocal9;
-    sub_000000014084E870(&tLocal9, nLocal4, nLocal5, 0);
+    SKILLDESC_FormatValueOrRange(&tLocal9, nLocal4, nLocal5, 0);
     sub_0000000140387B90(pArg9, &tLocal9);
     Object_140852560_2 tLocal10;
-    sub_000000014084E870(&tLocal10, nLocal6, nLocal7, 0);
+    SKILLDESC_FormatValueOrRange(&tLocal10, nLocal6, nLocal7, 0);
     sub_0000000140387B90(pArg10, &tLocal10);
 }

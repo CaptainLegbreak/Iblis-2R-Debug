@@ -10,7 +10,6 @@ struct D2ClientStrc;
 struct D2InventoryStrc;
 struct Object_1409F4B40;
 struct Object_140A6A180;
-struct Object_140A6D450;
 struct UNIT;
 struct Object_140C646C0;
 struct Object_140C646C0
@@ -30,15 +29,19 @@ int ITEMSIsA(UNIT*, int);   // 0x0000000140A411A0
 unsigned char sub_0000000140A43D20(UNIT*);   // 0x0000000140A43D20
 void sub_0000000140A44100(UNIT*, unsigned char);   // 0x0000000140A44100
 void* sub_0000000140A6A180(Object_140A6A180*, void*);   // 0x0000000140A6A180
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* INVENTORY_GetFirstItem(D2InventoryStrc const*);   // 0x0000000140A6F520
 void* sub_0000000140A72320(UNIT*);   // 0x0000000140A72320
 void* sub_0000000140A72430(UNIT*);   // 0x0000000140A72430
 void ITEMS_RemoveFromAllPlayers(void*, void*);   // 0x0000000140C08680
-bool sub_0000000140C66C50(void*, void*, void*, void*, void*, void*, void*, unsigned char);   // 0x0000000140C66C50
+bool ITEMMODE_MoveItems(void*, void*, void*, void*, void*, void*, void*, unsigned char);   // 0x0000000140C66C50
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C7CFC0(void*, void*, unsigned char, int, int, unsigned short);   // 0x0000000140C7CFC0
+// iblis: differs the types here are placeholders, and the code is the same
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 void sub_0000000140DD98E0(void*, void*, void*, int, int, int, int, int, int);   // 0x0000000140DD98E0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140C646C0
 int D2GAME_DoKeyCheck(void* ptGame, void* hUnit)
@@ -48,7 +51,7 @@ int D2GAME_DoKeyCheck(void* ptGame, void* hUnit)
 #line 2238 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
     D2_ASSERT_TEXT(hUnit, "hUnit");
     void* pLocal1 = UNITS_GetInventory((Object_1409F4B40*)hUnit, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x8C0);
-    if (INVENTORYGetHandItem((Object_140A6D450*)pLocal1))
+    if (INVENTORYGetHandItem((D2InventoryStrc*)pLocal1))
     {
         return 0;
     }
@@ -62,7 +65,7 @@ int D2GAME_DoKeyCheck(void* ptGame, void* hUnit)
             Object_140C646C0 tLocal5;
             sub_0000000140A6A180((Object_140A6A180*)(&tLocal5), pLocal3);
             int nLocal6 = UnitGetIdEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x8CE);
-            if (sub_0000000140C66C50(hUnit, nLocal4 > 0 ? &tLocal5 : 0, nLocal4 > 0 ? 0 : &tLocal5, nLocal4 > 0 ? &nLocal6 : 0, nLocal4 > 0 ? 0 : &nLocal6, nLocal4 > 0 ? (void*)1 : 0, nLocal4 <= 0 ? (void*)1 : 0, 0))
+            if (ITEMMODE_MoveItems(hUnit, nLocal4 > 0 ? &tLocal5 : 0, nLocal4 > 0 ? 0 : &tLocal5, nLocal4 > 0 ? &nLocal6 : 0, nLocal4 > 0 ? 0 : &nLocal6, nLocal4 > 0 ? (void*)1 : 0, nLocal4 <= 0 ? (void*)1 : 0, 0))
             {
                 if (nLocal4 > 0)
                 {

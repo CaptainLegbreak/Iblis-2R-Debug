@@ -5,13 +5,13 @@ struct Object_140C16F40;
 struct Object_140C18400_1;
 struct ROOM;
 struct UNIT;
-struct Object_140E04420;
+struct D2GameStrc;
 struct Object_140E04420_1;
 struct Object_140E04420_2;
-struct Object_140E04420
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
     char _unk0x107[0x89];
     unsigned char n190;                 // 0x190
 };
@@ -30,6 +30,7 @@ struct Class_140BA3D00
     void* _unk0x00[1];
 };
 void* DUNGEON_GetRoomFromAct(void*);   // 0x000000014090C5E0
+// iblis: differs the types here are placeholders, and the code is the same
 int RoomGetLevelID(void*);   // 0x000000014090C630
 void* sub_000000014090DF40(void*);   // 0x000000014090DF40
 void* sub_000000014090E170(void*);   // 0x000000014090E170
@@ -44,9 +45,9 @@ void MONSTERMODE_GetModeChangeInfo(void*, int, Object_140C16DB0*);   // 0x000000
 int D2GAME_ModeChange(Object_140C18400_1*, Object_140C16F40*, int);   // 0x0000000140C16F40
 
 // 0x0000000140E04420
-void MONSTER_ResetMonsterModesInLevel(Object_140E04420* pArg1, short nArg2, short nArg3, int nArg4)
+void MONSTER_ResetMonsterModesInLevel(D2GameStrc* pArg1, short nArg2, short nArg3, int nArg4)
 {
-    unsigned char nLocal1 = sub_00000001409A5C40(pArg1->n106, nArg4);
+    unsigned char nLocal1 = sub_00000001409A5C40(pArg1->gameVersion, nArg4);
     void* pLocal2 = &pArg1->n190;
     if (!((Object_140E04420_1*)((Class_140BA3D00*)pLocal2)->operator[]((void*)(unsigned long long)(unsigned int)nLocal1))->p00)
     {

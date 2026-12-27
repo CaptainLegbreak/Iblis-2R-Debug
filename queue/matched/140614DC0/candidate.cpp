@@ -3,8 +3,6 @@
 
 struct D2DynamicPathStrc;
 struct Object_14057F5D0;
-struct Object_1409E9060;
-struct Object_1409E9090;
 struct UNIT;
 struct Object_14057F5D0
 {
@@ -29,12 +27,15 @@ int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* UnitGetEnemy(UNIT*);   // 0x000000014039EF70
 // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
-void sub_0000000140614440(void*);   // 0x0000000140614440
+void MONSTER_OwnerMissileHit(void*);   // 0x0000000140614440
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001406144B0(UNIT*);   // 0x00000001406144B0
-void sub_0000000140614B80(void*, int, int, int);   // 0x0000000140614B80
+void MONSTER_SpawnQuillRatMissiles(void*, int, int, int);   // 0x0000000140614B80
 void* sub_000000014061A220(UNIT*, int, int, int, int, int, int, int, int, int);   // 0x000000014061A220
-int sub_00000001409E9060(Object_1409E9060*);   // 0x00000001409E9060
-int sub_00000001409E9090(Object_1409E9090*);   // 0x00000001409E9090
+int sub_00000001409E9060(D2DynamicPathStrc*);   // 0x00000001409E9060
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_00000001409E9090(D2DynamicPathStrc*);   // 0x00000001409E9090
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
@@ -73,8 +74,8 @@ void sub_0000000140614DC0(UNIT* pArg1)
         D2DynamicPathStrc* pLocal4 = sub_00000001409F41F0(pArg1);
         if (!pLocal4)
             return;
-        tLocal2.n2C = sub_00000001409E9060((Object_1409E9060*)pLocal4);
-        tLocal2.n30 = sub_00000001409E9090((Object_1409E9090*)pLocal4);
+        tLocal2.n2C = sub_00000001409E9060((D2DynamicPathStrc*)pLocal4);
+        tLocal2.n30 = sub_00000001409E9090((D2DynamicPathStrc*)pLocal4);
     }
     else
     {
@@ -88,8 +89,8 @@ void sub_0000000140614DC0(UNIT* pArg1)
     }
     else if (nLocal1 == 406)
     {
-        sub_0000000140614440(pArg1);
+        MONSTER_OwnerMissileHit(pArg1);
         sub_00000001406144B0(pArg1);
     }
-    sub_0000000140614B80(pArg1, nLocal1, tLocal2.n2C, tLocal2.n30);
+    MONSTER_SpawnQuillRatMissiles(pArg1, nLocal1, tLocal2.n2C, tLocal2.n30);
 }

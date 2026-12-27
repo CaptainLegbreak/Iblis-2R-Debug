@@ -3,8 +3,6 @@
 
 struct D2StatListStrc;
 struct D2UnitStrc;
-struct Object_1401B5340;
-struct Object_1409147C0;
 struct UNIT;
 // iblis: std:c++17
 struct D2GameStrc
@@ -89,13 +87,15 @@ struct D2ShieldedStrc
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-unsigned int MonsterIsHireable(UNIT*);   // 0x0000000140ADCFD0
+unsigned int MONSTERS_GetHirelingAct(UNIT*);   // 0x0000000140ADCFD0
 int sub_000000014040F460(int, int, int, const char*, int);   // 0x000000014040F460
 // iblis: differs it returns a number, which is used here
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumOverlays(unsigned char);   // 0x0000000140506D40
 unsigned char sub_00000001409FBDE0(void*, int, int);   // 0x00000001409FBDE0
 // iblis: differs it gives a direction, not a truth value
@@ -104,8 +104,10 @@ int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 unsigned char sub_0000000140ADBB00(unsigned char);   // 0x0000000140ADBB00
 // iblis: differs it gives a direction, not a truth value
 void UNITS_SetOverlay(void*, unsigned int, int);   // 0x00000001409FFC40
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409160B0_Forward(UNIT*, void*);   // 0x00000001409160B0
-void sub_00000001409147C0(unsigned char, Object_1409147C0*);   // 0x00000001409147C0
+void sub_00000001409147C0(unsigned char, D2StatListStrc*);   // 0x00000001409147C0
+// iblis: differs the types here are placeholders, and the code is the same
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 
 // 0x0000000140E21C20
@@ -143,15 +145,15 @@ int sub_0000000140E21C20(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hAtt
     void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, ptSkill->wAuraState);
     if (!hStatList)
         return 0;
-    int nPercent = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwCalc[0], nSkillId, nLevel);
+    int nPercent = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[0], nSkillId, nLevel);
     if (nPercent <= 0)
         return 0;
     int nMana = StatsGetCurrentStat(hUnit, 8, 0);
-    int nManaPerDamage = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwCalc[1], nSkillId, nLevel);
+    int nManaPerDamage = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[1], nSkillId, nLevel);
     if (nManaPerDamage <= 0)
         nManaPerDamage = 1;
     int bByMonster = 1;
-    if (hAttacker && (UnitGetType(hAttacker) != 1 || MonsterIsHireable(hAttacker)))
+    if (hAttacker && (UnitGetType(hAttacker) != 1 || MONSTERS_GetHirelingAct(hAttacker)))
         bByMonster = 0;
     int nTaken = 0;
     int nManaUsed = 0;
@@ -190,7 +192,7 @@ int sub_0000000140E21C20(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hAtt
         if (hStatList)
         {
             sub_00000001409160B0_Forward(hUnit, hStatList);
-            sub_00000001409147C0(ptGame->gameVersion, (Object_1409147C0*)hStatList);
+            sub_00000001409147C0(ptGame->gameVersion, (D2StatListStrc*)hStatList);
         }
         else
         {

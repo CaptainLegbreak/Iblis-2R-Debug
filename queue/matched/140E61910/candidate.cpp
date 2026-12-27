@@ -1,7 +1,6 @@
 // The mosquito demon drinks from its target: damage, mana and stamina drain, and life for itself; again while it has bites left.
 struct Object_140C9ED20;
 struct D2SeedStrc;
-struct Object_1401B5340;
 struct UNIT;
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -100,15 +99,20 @@ void sub_0000000140BF1EA0(UNIT*, D2DamageStrc*, int, int);   // 0x0000000140BF1E
 int sub_0000000140BF1F90(UNIT*, D2DamageStrc*, int, int);   // 0x0000000140BF1F90
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 int SKILLS_GetElementalLength(unsigned char, UNIT*, int, int, int);   // 0x00000001409D7240
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_000000014040F460(int, int, int, const char*, int);   // 0x000000014040F460
 // iblis: differs it returns a number, which is used here
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 void SUNITDMG_ExecuteEvents(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, int nArg4, D2DamageStrc* ptDamage);   // 0x0000000140C1EED0
 void SUNITDMG_ExecuteMissileDamage(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, D2DamageStrc* ptDamage);   // 0x0000000140C1F9A0
+// iblis: differs the types here are placeholders, and the code is the same
 void UNITS_SetAnimationFrame(void*, int);   // 0x00000001409F9160
+// iblis: differs the types here are placeholders, and the code is the same
 void UNITS_SetFrameCount(UNIT*, int);   // 0x00000001409F5E80
 int UNITS_GetFrameCount(const UNIT*);   // 0x00000001409F5E30
 
@@ -141,7 +145,7 @@ int SKILLS_SrvDo107_Mosquito(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int 
     tDamage.tTail.n0C = (sub_0000000140491100(ptSeed, nMaximum - nMinimum) + nMinimum) << 8;
     tDamage.tTail.n10 = (sub_0000000140491100(ptSeed, nMaximum - nMinimum) + nMinimum) << 8;
     tDamage.tHead.wResultFlags = 1;
-    int nPercent = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[2], nSkillId, nSkillLevel);
+    int nPercent = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[2], nSkillId, nSkillLevel);
 #line 2230 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
     int nLife = StatsGetCurrentStat(hUnit, 6, 0) + sub_000000014040F460(tDamage.tHead.nPhysicalDamage, nPercent, 100, __FILE__, __LINE__);
     int nMaxLife = StatsGetCurrentMaxHP(hUnit);

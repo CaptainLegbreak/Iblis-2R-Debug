@@ -15,7 +15,7 @@ struct Object_14096C480;
 struct Object_14096C480_1;
 struct Object_14096C480_2;
 struct Object_14096C480_3;
-struct Object_14096C480_4;
+struct D2ItemsTxt;
 struct Object_14096C480_5;
 struct Object_14096C480_6;
 struct BinField
@@ -48,7 +48,7 @@ struct Object_14096C480_3
     int n04;                            // 0x04
     int n08;                            // 0x08
 };
-struct Object_14096C480_4
+struct D2ItemsTxt
 {
     char _unk0x00[0x10D];
     unsigned char n10D;                 // 0x10D
@@ -103,7 +103,7 @@ void DATATBLS_LoadGambleTxt(unsigned char nArg1)
         {
             Object_14096C480_3* pLocal8 = (Object_14096C480_3*)pLocal6;
             int nLocal10;
-            Object_14096C480_4* ptItemStats = (Object_14096C480_4*)DataTablesGetItemStatsByCode(nArg1, pLocal8->n00, (Object_14095E090_1*)(&nLocal10));
+            D2ItemsTxt* ptItemStats = (D2ItemsTxt*)DataTablesGetItemStatsByCode(nArg1, pLocal8->n00, (Object_14095E090_1*)(&nLocal10));
 #line 1932 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ItemTbls.cpp"
             D2_ASSERT_TEXT(ptItemStats, "ptItemStats != nullptr");
             pLocal8->n04 = ptItemStats->n10D;

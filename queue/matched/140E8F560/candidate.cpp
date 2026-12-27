@@ -10,8 +10,7 @@
 struct Object_14090BDD0;
 struct Object_140C9ED20;
 struct Object_140E80040;
-struct Object_140E90570;
-struct Object_140E905A0;
+struct D2AiControlStrc;
 struct ROOM;
 struct Room;
 struct UNIT;
@@ -82,8 +81,10 @@ void* sub_0000000140C1DDE0(UNIT*);   // 0x0000000140C1DDE0
 void* sub_0000000140E80040(Object_140E80040*);   // 0x0000000140E80040
 void* sub_0000000140E8E9D0(void*, void*, void*, void*, int);   // 0x0000000140E8E9D0
 int sub_0000000140E904D0(UNIT*, int, int);   // 0x0000000140E904D0
-int sub_0000000140E90570(Object_140E90570*, unsigned short);   // 0x0000000140E90570
-void sub_0000000140E905A0(Object_140E905A0*, unsigned short, int);   // 0x0000000140E905A0
+int sub_0000000140E90570(D2AiControlStrc*, unsigned short);   // 0x0000000140E90570
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140E905A0(D2AiControlStrc*, unsigned short, int);   // 0x0000000140E905A0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140E908D0(void*, UNIT*, void**, int*, void*, int);   // 0x0000000140E908D0
 int sub_0000000140E90B70(Object_140C9ED20*, UNIT*, int, int, UNIT**, int*);   // 0x0000000140E90B70
 void* sub_0000000140E94340(UNIT*);   // 0x0000000140E94340
@@ -98,7 +99,7 @@ void* sub_0000000140E8F560(void* pArg1, void* pArg2, void* pArg3, Object_140E8F5
     }
     Object_140E8F560* pLocal2 = 0;
     int nLocal3 = 0;
-    int nLocal4 = sub_0000000140E90570((Object_140E90570*)pArg3, 64);
+    int nLocal4 = sub_0000000140E90570((D2AiControlStrc*)pArg3, 64);
     if (!nLocal4)
     {
         if (sub_000000014090BDD0((Object_14090BDD0*)pLocal1))
@@ -107,7 +108,7 @@ void* sub_0000000140E8F560(void* pArg1, void* pArg2, void* pArg3, Object_140E8F5
         }
         else
         {
-            nLocal4 = !sub_0000000140E90570((Object_140E90570*)pArg3, 8);
+            nLocal4 = !sub_0000000140E90570((D2AiControlStrc*)pArg3, 8);
             if (UnitGetType((UNIT*)pArg2) == 1)
             {
                 pLocal2 = (Object_140E8F560*)sub_0000000140E94340((UNIT*)pArg2);
@@ -121,7 +122,7 @@ void* sub_0000000140E8F560(void* pArg1, void* pArg2, void* pArg3, Object_140E8F5
     }
     else
     {
-        sub_0000000140E905A0((Object_140E905A0*)pArg3, 64, 0);
+        sub_0000000140E905A0((D2AiControlStrc*)pArg3, 64, 0);
     }
     void* pLocal5 = 0;
     int nLocal7;
@@ -262,7 +263,7 @@ void* sub_0000000140E8F560(void* pArg1, void* pArg2, void* pArg3, Object_140E8F5
     }
     if (sub_00000001409136A0((UNIT*)pArg2) != 2)
     {
-        sub_0000000140E905A0((Object_140E905A0*)pArg3, 8, 1);
+        sub_0000000140E905A0((D2AiControlStrc*)pArg3, 8, 1);
         if (pLocal2)
         {
             pLocal2->n24 = !nLocal3;

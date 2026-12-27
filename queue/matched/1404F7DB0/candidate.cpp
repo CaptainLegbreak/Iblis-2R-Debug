@@ -9,16 +9,13 @@
 struct D2DynamicPathStrc;
 struct Object_140388C40_1;
 struct Object_140388C40_2;
-struct Object_1404A13E0_1;
+struct UNIT;
 struct Object_140508DE0;
 struct Object_140508DE0_1;
 struct Object_140508E30;
-struct Object_1409E88A0;
 struct Object_1409E9F30;
 struct Object_140AD3560;
-struct Object_140AD4420_2;
 struct PathTrail;
-struct UNIT;
 struct Object_1404F7DB0;
 struct Object_1404F7DB0_1;
 struct Object_1404F7DB0_2;
@@ -90,19 +87,22 @@ void* sub_0000000140388C40(Object_140388C40_1*, Object_140388C40_2*);   // 0x000
 void UnitsForceSyncToServerState();   // 0x000000014039BD40
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 void sub_000000014039E770(void*, int, int, int);   // 0x000000014039E770
-bool sub_00000001404A13E0(Object_1404A13E0_1*);   // 0x00000001404A13E0
+bool sub_00000001404A13E0(UNIT*);   // 0x00000001404A13E0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001404A2A70(UNIT*, unsigned int*, UNIT*, int*, int*);   // 0x00000001404A2A70
 void sub_00000001404A2B40(void*, int, UNIT*, int, int);   // 0x00000001404A2B40
 void sub_0000000140501E10(void*);   // 0x0000000140501E10
 float sub_0000000140508DE0(Object_140508DE0*, Object_140508DE0_1*);   // 0x0000000140508DE0
 float sub_0000000140508E30(Object_140508E30*);   // 0x0000000140508E30
-int sub_00000001409E88A0(Object_1409E88A0*);   // 0x00000001409E88A0
+int sub_00000001409E88A0(D2DynamicPathStrc*);   // 0x00000001409E88A0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E8CC0(void*);   // 0x00000001409E8CC0
 int sub_00000001409E9F30(Object_1409E9F30*);   // 0x00000001409E9F30
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void sub_0000000140AD3560(void*, Object_140AD3560*, PathTrail*, int, unsigned char);   // 0x0000000140AD3560
-int sub_0000000140AD4420(Object_140AD4420_2*);   // 0x0000000140AD4420
+int sub_0000000140AD4420(D2DynamicPathStrc*);   // 0x0000000140AD4420
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140B085C0(unsigned int);   // 0x0000000140B085C0
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
@@ -140,7 +140,7 @@ void Handle_SCMD_CORRECT_PATH(void* pArg1)
     if (*(int*)((char*)snapshotCollection + ((long long)nLocal9 * 44) + 8) == sub_000000014036AD40())
     {
         unsigned int nLocal12 = sub_00000001409E8CC0(pLocal7);
-        Object_1404F7DB0_5* pLocal13 = (Object_1404F7DB0_5*)(sub_00000001404A13E0((Object_1404A13E0_1*)pLocal6) && sub_00000001409E88A0((Object_1409E88A0*)pLocal7) > 0 ? (void*)(&pLocal7->aC8[sub_00000001409E88A0((Object_1409E88A0*)pLocal7) - 1]) : (void*)(&nLocal12));
+        Object_1404F7DB0_5* pLocal13 = (Object_1404F7DB0_5*)(sub_00000001404A13E0((UNIT*)pLocal6) && sub_00000001409E88A0((D2DynamicPathStrc*)pLocal7) > 0 ? (void*)(&pLocal7->aC8[sub_00000001409E88A0((D2DynamicPathStrc*)pLocal7) - 1]) : (void*)(&nLocal12));
         unsigned int nLocal14 = pLocal13->n00;
         unsigned int nLocal15 = ((Object_1404F7DB0_6*)snapshotCollection)[nLocal9].n04;
         Object_1404F7DB0_8* pLocal16 = (Object_1404F7DB0_8*)(nLocal4 > 0 ? (void*)((char*)&tLocal1 + 4 + (long long)(nLocal4 - 1) * 4) : (void*)(&tLocal1));
@@ -177,7 +177,7 @@ void Handle_SCMD_CORRECT_PATH(void* pArg1)
             int nLocal32 = 0;
             int nLocal33 = 0;
             unsigned char nLocal34 = 0;
-            if ((unsigned int)sub_0000000140AD4420((Object_140AD4420_2*)pLocal7) > (unsigned int)sub_000000014036AD40())
+            if ((unsigned int)sub_0000000140AD4420((D2DynamicPathStrc*)pLocal7) > (unsigned int)sub_000000014036AD40())
             {
                 nLocal34 = (unsigned char)sub_00000001404A2A70((UNIT*)pLocal6, &nLocal30, (UNIT*)pLocal31, &nLocal32, &nLocal33);
             }
@@ -192,7 +192,7 @@ void Handle_SCMD_CORRECT_PATH(void* pArg1)
         }
         if (nLocal4 > 0)
         {
-            sub_0000000140AD3560(pLocal6, (Object_140AD3560*)pLocal7, (PathTrail*)(&tLocal1), sub_000000014036AD40(), sub_00000001404A13E0((Object_1404A13E0_1*)pLocal6) && sub_00000001409E9F30((Object_1409E9F30*)pLocal7) ? true : false);
+            sub_0000000140AD3560(pLocal6, (Object_140AD3560*)pLocal7, (PathTrail*)(&tLocal1), sub_000000014036AD40(), sub_00000001404A13E0((UNIT*)pLocal6) && sub_00000001409E9F30((Object_1409E9F30*)pLocal7) ? true : false);
         }
     }
 }

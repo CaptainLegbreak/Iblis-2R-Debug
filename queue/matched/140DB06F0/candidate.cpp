@@ -1,6 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_140DB06F0;
+struct D2GameStrc;
 struct Object_140DB06F0_1;
 struct UNIT;
 struct Object_140DB06F0_1
@@ -11,10 +11,10 @@ struct Object_140DB06F0_1
     unsigned char n32;                      // 0x32
     unsigned char n33;                      // 0x33
 };
-struct Object_140DB06F0
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 
 void* sub_000000014038E4C0(unsigned char, int);   // 0x000000014038E4C0
@@ -29,12 +29,12 @@ void sub_0000000140DB0D20(void*, int);   // 0x0000000140DB0D20
 // iblis: differs this caller does not show the class behind the pointer
 
 // 0x0000000140DB06F0
-void sub_0000000140DB06F0(Object_140DB06F0* pArg1, UNIT* pArg2)
+void sub_0000000140DB06F0(D2GameStrc* pArg1, UNIT* pArg2)
 {
     if (!pArg2 || UnitGetType(pArg2))
         return;
     int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrEval.cpp", 323);
-    unsigned char nLocal2 = pArg1->n106;
+    unsigned char nLocal2 = pArg1->gameVersion;
     Object_140DB06F0_1* pLocal3 = (Object_140DB06F0_1*)sub_000000014038E4C0(nLocal2, nLocal1);
     if (!pLocal3)
         return;

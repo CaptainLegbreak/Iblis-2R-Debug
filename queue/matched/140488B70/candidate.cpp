@@ -19,9 +19,8 @@ struct Object_140489B00_1;
 struct Object_14048D3E0;
 struct Object_14048D4C0;
 struct Object_14090BA80;
-struct Object_1409F4150;
-struct ROOM;
 struct UNIT;
+struct ROOM;
 struct Object_140488B70;
 struct Object_140488B70
 {
@@ -48,7 +47,8 @@ void* sub_000000014048D4C0(Object_14048D4C0*, void*, void*);   // 0x000000014048
 void sub_000000014048D5D0(void*, void*);   // 0x000000014048D5D0
 void DUNGEON_GetAdjacentRoomsListFromRoom(Object_14090BA80*, void**, int*);   // 0x000000014090BA80
 void* sub_000000014090E170(void*);   // 0x000000014090E170
-UNIT* sub_00000001409F4150(Object_1409F4150*);   // 0x00000001409F4150
+UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 
 // 0x0000000140488B70
@@ -80,7 +80,7 @@ void sub_0000000140488B70(void* pArg1)
         void* pLocal8 = sub_000000014090E170((void*)((long long*)pLocal5)[nLocal7]);
         void* pLocal9 = 0;
         int nLocal10 = 0;
-        for (; pLocal8; pLocal8 = sub_00000001409F4150((Object_1409F4150*)pLocal8))
+        for (; pLocal8; pLocal8 = sub_00000001409F4150((UNIT*)pLocal8))
         {
             if (pLocal9 == pLocal8)
             {

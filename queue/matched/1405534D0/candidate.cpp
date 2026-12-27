@@ -15,7 +15,7 @@ struct VerifySite { const char* szFile; int nLine; const char* szMessage; const 
 
 struct D2AssertSite;
 struct Object_1409F4B40;
-struct Object_140A6D250;
+struct D2InventoryStrc;
 struct UNIT;
 struct Object_1405534D0;
 struct Object_1405534D0_1;
@@ -38,7 +38,7 @@ UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 void sub_0000000140553B70(UNIT*, void*, int);   // 0x0000000140553B70
 bool sub_0000000140558300(D2AssertSite*, const char*);   // 0x0000000140558300
 // iblis: differs the variables are handed on by their address
-bool ClientTradeInsertItem(UNIT*, Object_140A6D250*, UNIT*, Object_1405534D0);   // 0x00000001406A5900
+bool ClientTradeInsertItem(UNIT*, D2InventoryStrc*, UNIT*, Object_1405534D0);   // 0x00000001406A5900
 // iblis: differs a struct is passed by value
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 
@@ -51,7 +51,7 @@ void sub_00000001405534D0(void* pArg1, int nArg2)
     {
         void* pLocal2 = UNITS_GetInventory((Object_1409F4B40*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x789);
         Object_1405534D0_1 tLocal3;
-        ClientTradeInsertItem((UNIT*)pLocal1, (Object_140A6D250*)pLocal2, (UNIT*)pArg1, *(Object_1405534D0*)&((sub_0000000140A6A0C0_Record*)(&tLocal3))->sub_0000000140A6A0C0_Record::sub_0000000140A6A0C0_Record((short)(*(unsigned short*)&nArg2)));
+        ClientTradeInsertItem((UNIT*)pLocal1, (D2InventoryStrc*)pLocal2, (UNIT*)pArg1, *(Object_1405534D0*)&((sub_0000000140A6A0C0_Record*)(&tLocal3))->sub_0000000140A6A0C0_Record::sub_0000000140A6A0C0_Record((short)(*(unsigned short*)&nArg2)));
         sub_0000000140553B70((UNIT*)pArg1, pLocal2, 2);
     }
 }

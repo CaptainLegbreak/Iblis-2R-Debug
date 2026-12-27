@@ -1,7 +1,7 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct Object_140AD6E80;
-struct Object_140AD6E80_1;
+struct D2DynamicPathStrc;
 struct Object_140AD6E80_2;
 struct Object_140AD6E80_3;
 struct UNIT;
@@ -23,7 +23,7 @@ struct Object_140AD6E80_2
     int n24;                                // 0x24
     int n28;                                // 0x28
 };
-struct Object_140AD6E80_1
+struct D2DynamicPathStrc
 {
     char _unk0x00[0x10];
     Object_140AD6E80_3 t10;                 // 0x10
@@ -52,7 +52,7 @@ int sub_00000001409E8C70(void*);   // 0x00000001409E8C70
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 
 // 0x0000000140AD6E80
-void sub_0000000140AD6E80(Object_140AD6E80_1* pArg1, Object_140AD6E80_2* pArg2)
+void sub_0000000140AD6E80(D2DynamicPathStrc* pArg1, Object_140AD6E80_2* pArg2)
 {
     Object_140AD6E80 tLocal1;
     tLocal1.n00 = sub_00000001409E8C20(pArg1);

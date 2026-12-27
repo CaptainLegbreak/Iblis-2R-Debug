@@ -9,7 +9,6 @@
 struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
 struct Object_14090BC00;
-struct Object_140A65690;
 struct ROOM;
 struct UNIT;
 struct Object_14049CF60;
@@ -40,7 +39,7 @@ int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 int UNITS_GetClientCoordX(UNIT const*);   // 0x00000001409F6E70
 int UNITS_GetClientCoordY(UNIT const*);   // 0x00000001409F6F10
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
-int sub_0000000140A65690(Object_140A65690*, void*, void*, int, int);   // 0x0000000140A65690
+int sub_0000000140A65690(D2DynamicPathStrc*, void*, void*, int, int);   // 0x0000000140A65690
 // iblis: differs the caller passes a whole int
 // iblis: differs the caller passes 4 bytes
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
@@ -161,6 +160,6 @@ void sub_000000014049CF60(void* pArg1, unsigned short nArg2, unsigned short nArg
             return;
         }
         void* pLocal14 = sub_00000001409F41F0((UNIT*)pArg1);
-        sub_0000000140A65690((Object_140A65690*)pLocal14, pArg1, pLocal13, (unsigned short)nArg2, nArg3);
+        sub_0000000140A65690((D2DynamicPathStrc*)pLocal14, pArg1, pLocal13, (unsigned short)nArg2, nArg3);
     }
 }

@@ -30,7 +30,6 @@ struct Object_140741AD0;
 struct Object_140744820;
 struct Object_1408F6D80;
 struct Object_1408F6D80_1;
-struct Object_1409D4850;
 struct Object_140FC3610;
 struct Object_140FC3610_1;
 struct Object_1415B00B0;
@@ -373,6 +372,7 @@ void* c_str(void*);   // 0x000000014033DC20
 void* sub_0000000140355A80(Object_140355A80*, Object_140355A80_3*, Object_140355A80_4*);   // 0x0000000140355A80
 void sub_0000000140356B90(Object_140356B90*);   // 0x0000000140356B90
 void* sub_000000014035B680_Arg(void*, void*, void*);   // 0x000000014035B680
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000140366710(void*, void*);   // 0x0000000140366710
 void* sub_0000000140367000(void*);   // 0x0000000140367000
 // iblis: differs the result is used here
@@ -386,6 +386,7 @@ void sub_0000000140593E60(void*, void*);   // 0x0000000140593E60
 void* sub_00000001406994F0(void*, void*);   // 0x00000001406994F0
 void* sub_0000000140699950(void*);   // 0x0000000140699950
 void* sub_000000014069D660(void*, void*);   // 0x000000014069D660
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_000000014069E4D0(void*, void*);   // 0x000000014069E4D0
 void* sub_00000001406A3090(void*);   // 0x00000001406A3090
 void* sub_00000001406A3D90(Object_1406A3D90*);   // 0x00000001406A3D90
@@ -394,13 +395,15 @@ void* sub_0000000140727640(void*, void*, void*);   // 0x0000000140727640
 void* sub_000000014072BAA0(void*, void*);   // 0x000000014072BAA0
 void* sub_000000014072C340(void*, void*);   // 0x000000014072C340
 bool sub_0000000140740770(void*, void*, unsigned char);   // 0x0000000140740770
+// iblis: differs the pointer types here are ours, and the code is the same
 void sub_0000000140741020(Object_140741AD0*, int);   // 0x0000000140741020
 bool sub_0000000140741450(Object_140741450*, void*, int);   // 0x0000000140741450
 bool sub_0000000140741610(int);   // 0x0000000140741610
 int sub_0000000140743640(void*, void*);   // 0x0000000140743640
 void* sub_0000000140744820(Object_140744820*, void*);   // 0x0000000140744820
 void sub_00000001408F6D80(Object_1408F6D80*, Object_1408F6D80_1*);   // 0x00000001408F6D80
-void* sub_00000001409D4850(Object_1409D4850*);   // 0x00000001409D4850
+void* sub_00000001409D4850(D2SkillStrc*);   // 0x00000001409D4850
+// iblis: differs the pointer types here are ours, and the code is the same
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 int sub_00000001409DA400(unsigned char, int, int);   // 0x00000001409DA400
 int sub_00000001409DA550(unsigned char, int);   // 0x00000001409DA550
@@ -439,6 +442,7 @@ void* sub_0000000143F4B200(void*);   // 0x0000000143F4B200
 void* sub_0000000143F4B240(void*);   // 0x0000000143F4B240
 void sub_0000000143F4B280(void*);   // 0x0000000143F4B280
 void sub_0000000143F4B2B0(void*);   // 0x0000000143F4B2B0
+// iblis: differs the pointer types here are ours, and the code is the same
 void sub_0000000143F4B2E0(void*, void*, Object_143F4B2E0_1*, Object_143F4B2E0_3*);   // 0x0000000143F4B2E0
 void* sub_0000000143F4B6D0(void*, void*, void*);   // 0x0000000143F4B6D0
 void sub_0000000143F4BA00(Object_143F4BA00*, unsigned char);   // 0x0000000143F4BA00
@@ -636,7 +640,7 @@ void sub_0000000143F45D90(Object_143F45D90* pArg1)
             sub_0000000143F4BE10(pLocal53);
         }
         void* pLocal54 = UNITS_GetStartSkill((UNIT*)pLocal1);
-        for (; pLocal54; pLocal54 = sub_00000001409D4850((Object_1409D4850*)pLocal54))
+        for (; pLocal54; pLocal54 = sub_00000001409D4850((D2SkillStrc*)pLocal54))
         {
             int nLocal55 = sub_0000000143F482A0((D2SkillStrc*)pLocal54, nLocal49 == 1 ? true : false, nLocal47);
             if (nLocal55 > 0 && nLocal55 < 7 && sub_0000000140741610(sub_00000001409D54B0(pLocal54, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillsTreePanel.cpp", 451)))

@@ -1,7 +1,7 @@
 // Sets a hireling's stats and skills for a level, from the table of hirelings.
 #include "D2Assert.h"
 
-struct Object_140D78200;
+struct D2GameStrc;
 struct UNIT;
 // iblis: std:c++17
 enum class D2DataSet : unsigned char
@@ -70,11 +70,13 @@ struct D2PetInfoStrc
 };
 
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-UNIT* sub_0000000140D78200(Object_140D78200*, void*, int, int);   // 0x0000000140D78200
+UNIT* sub_0000000140D78200(D2GameStrc*, void*, int, int);   // 0x0000000140D78200
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void sub_0000000140CC7B00(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, unsigned short wSound, int nArg5);   // 0x0000000140CC7B00
 // iblis: differs the records it takes are written out in this unit
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140D772D0(UNIT*, int);   // 0x0000000140D772D0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 void* sub_0000000140A8CB10(unsigned char, int, int, int);   // 0x0000000140A8CB10
@@ -98,7 +100,7 @@ void MONSTERAI_UpdateMercStatsAndSkills(D2GameStrc* ptGame, UNIT* hPlayer, UNIT*
     if (hMerc)
         hUnit = hMerc;
     else
-        hUnit = sub_0000000140D78200((Object_140D78200 *)ptGame, hPlayer, 7, 0);
+        hUnit = sub_0000000140D78200((D2GameStrc *)ptGame, hPlayer, 7, 0);
     if (!hUnit)
         return;
     int nPlayerLevel = StatsGetCurrentStat(hPlayer, 12, 0);

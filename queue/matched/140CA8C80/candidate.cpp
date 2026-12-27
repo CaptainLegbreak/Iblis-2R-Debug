@@ -1,5 +1,5 @@
 // Makes a random unique monster of a class with its group.
-struct Object_140CAB6B0;
+struct D2GameStrc;
 struct ROOM;
 struct UNIT;
 // iblis: std:c++17
@@ -43,7 +43,8 @@ struct D2UModWeightsStrc
 void* sub_0000000140CAC910(void*, void*, void*, int, int, int, int, unsigned short);   // 0x0000000140CAC910
 GameCreateInfo sub_0000000140C99B60(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140C99B60
 // iblis: differs the assert names this record gameCreateInfo; its type is written out in this unit
-void sub_0000000140CAB6B0(Object_140CAB6B0*, UNIT*, void*);   // 0x0000000140CAB6B0
+void sub_0000000140CAB6B0(D2GameStrc*, UNIT*, void*);   // 0x0000000140CAB6B0
+// iblis: differs the types here are placeholders, and the code is the same
 void MONSTERUNIQUE_AssignRandomUMods(D2GameStrc* ptGame, UNIT* hUnit, int nArg3, int nMinimum, int nMaximum, D2UModWeightsStrc tWeights);   // 0x0000000140CABFA0
 // iblis: differs it takes the weights by value
 void sub_0000000140CACBA0(D2GameStrc* ptGame, ROOM* hRoom, D2CoordStrc* ptCoord, UNIT* hUnit, int nMinGroup, int nMaxGroup, unsigned short wFlags);   // 0x0000000140CACBA0
@@ -58,7 +59,7 @@ UNIT* MONSTERUNIQUE_SpawnRandomUnique(D2GameStrc* ptGame, ROOM* hRoom, D2CoordSt
         return nullptr;
     const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
     D2UModWeightsStrc tWeights;
-    sub_0000000140CAB6B0((Object_140CAB6B0*)ptGame, hUnit, &tWeights);
+    sub_0000000140CAB6B0((D2GameStrc*)ptGame, hUnit, &tWeights);
     MONSTERUNIQUE_AssignRandomUMods(ptGame, hUnit, nArg5, gameCreateInfo.bDifficultyLevel + 1, gameCreateInfo.bDifficultyLevel + 1, tWeights);
     sub_0000000140CACBA0(ptGame, hRoom, ptCoord, hUnit, 3, 6, wFlags);
     sub_0000000140CAFF80(ptGame, hRoom, ptCoord, hUnit);

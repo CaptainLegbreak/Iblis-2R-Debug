@@ -1,8 +1,8 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_14084D7D0;
+struct D2SkillsTxt;
 struct UNIT;
-struct Object_14084D7D0
+struct D2SkillsTxt
 {
     char _unk0x00[0x284];
     unsigned char n284;                     // 0x284
@@ -11,11 +11,12 @@ struct Object_14084D7D0
 int sub_0000000140367E00();   // 0x0000000140367E00
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void* sub_000000014040F460(int, int, int, void*, int);   // 0x000000014040F460
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(void*, int, unsigned short);   // 0x0000000140912380
 // iblis: differs the function keeps parameters of other sizes
 
 // 0x000000014084D7D0
-void sub_000000014084D7D0(Object_14084D7D0* pArg1, int* pArg2, int* pArg3)
+void sub_000000014084D7D0(D2SkillsTxt* pArg1, int* pArg2, int* pArg3)
 {
     if (!pArg1 || pArg1->n284 != 1)
         return;

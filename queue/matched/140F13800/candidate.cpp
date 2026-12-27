@@ -10,13 +10,12 @@ struct D2ClientStrc;
 struct D2GameStrc;
 struct D2QuestDataStrc;
 struct UNIT;
-struct Object_140F13800;
 struct Object_140F13800_1;
 struct Object_140F13800_2;
-struct Object_140F13800
+struct D2QuestDataStrc
 {
     char _unk0x00[0x20];
-    unsigned char n20;                  // 0x20
+    unsigned char tState;               // 0x20
 };
 struct Object_140F13800_1
 {
@@ -37,17 +36,18 @@ void sub_0000000140C79BB0(void*, void*);   // 0x0000000140C79BB0
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc*, int);   // 0x0000000140D9F660
 void ACT1Q4_SetMonolithOrder(void*);   // 0x0000000140F1A5F0
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x0000000140F13800
 void sub_0000000140F13800(void* pArg1, void* pArg2)
 {
-    Object_140F13800* pLocal1 = (Object_140F13800*)QUESTS_GetQuestData((D2GameStrc*)pArg1, 4);
+    D2QuestDataStrc* pLocal1 = (D2QuestDataStrc*)QUESTS_GetQuestData((D2GameStrc*)pArg1, 4);
     if (!pLocal1)
     {
         return;
     }
-    Object_140F13800_1* pLocal2 = (Object_140F13800_1*)(&pLocal1->n20);
+    Object_140F13800_1* pLocal2 = (Object_140F13800_1*)(&pLocal1->tState);
     if (!pLocal2->n4A)
     {
         pLocal2->n4A = 1;

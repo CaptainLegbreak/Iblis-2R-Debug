@@ -5,15 +5,10 @@ struct D2MonsterRegionListStrc;
 struct D2MonsterRegionStrc;
 struct D2SeedStrc;
 struct Object_14090D790;
-struct Object_14090DF90;
-struct Object_140BCA770;
-struct Object_140BCA880;
-struct Object_140BCA880_2;
-struct Object_140D8DDA0;
 struct ROOM;
+struct Object_140BCA770;
 struct UNIT;
 struct Object_140D8C5E0;
-struct Object_140D8C5E0_1;
 struct Object_140D8C5E0_2;
 struct Object_140D8C5E0_3;
 struct Object_140D8C5E0_3;
@@ -25,7 +20,7 @@ struct Object_140D8C5E0
     char _unk0x107[0xD1];
     unsigned char n1D8;                 // 0x1D8
 };
-struct Object_140D8C5E0_1
+struct D2MonsterRegionStrc
 {
     char _unk0x00[0x8];
     int n08;                            // 0x08
@@ -64,19 +59,22 @@ void* sub_000000014090D790(Object_14090D790*);   // 0x000000014090D790
 void sub_00000001409D1630(int*, int*);   // 0x00000001409D1630
 void* sub_0000000140BA5230(void*);   // 0x0000000140BA5230
 long long sub_0000000140BCA730(void*);   // 0x0000000140BCA730
-int sub_0000000140BCA770(Object_140BCA770*, Object_14090DF90*);   // 0x0000000140BCA770
-int sub_0000000140BCA880(Object_140BCA880*, Object_140BCA880_2*, Object_14090DF90*, void**, unsigned char, int);   // 0x0000000140BCA880
+int sub_0000000140BCA770(Object_140BCA770*, ROOM*);   // 0x0000000140BCA770
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140BCA880(D2GameStrc*, D2MonsterRegionStrc*, ROOM*, void**, unsigned char, int);   // 0x0000000140BCA880
+// iblis: differs the types here are placeholders, and the code is the same
 D2MonsterRegionStrc* sub_0000000140D89DA0(D2MonsterRegionListStrc*, int);   // 0x0000000140D89DA0
 void* sub_0000000140D8D1B0(D2GameStrc*, UNIT*, void*, int, unsigned char, unsigned char);   // 0x0000000140D8D1B0
 int sub_0000000140D8D5F0(void*, void*, int, void*);   // 0x0000000140D8D5F0
 int sub_0000000140D8D780(void*, void*, void*, int);   // 0x0000000140D8D780
-int sub_0000000140D8DDA0(Object_140D8DDA0*, ROOM*);   // 0x0000000140D8DDA0
+int sub_0000000140D8DDA0(D2GameStrc*, ROOM*);   // 0x0000000140D8DDA0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140D8DEF0(unsigned char, int);   // 0x0000000140D8DEF0
 
 // 0x0000000140D8C5E0
 void sub_0000000140D8C5E0(Object_140D8C5E0* pArg1, void* pArg2)
 {
-    if (!sub_0000000140D8DDA0((Object_140D8DDA0*)pArg1, (ROOM*)pArg2))
+    if (!sub_0000000140D8DDA0((D2GameStrc*)pArg1, (ROOM*)pArg2))
     {
         return;
     }
@@ -85,7 +83,7 @@ void sub_0000000140D8C5E0(Object_140D8C5E0* pArg1, void* pArg2)
     {
         return;
     }
-    Object_140D8C5E0_1* pLocal2 = (Object_140D8C5E0_1*)sub_0000000140D89DA0((D2MonsterRegionListStrc*)(&pArg1->n1D8), sub_000000014090C740(pArg2));
+    D2MonsterRegionStrc* pLocal2 = (D2MonsterRegionStrc*)sub_0000000140D89DA0((D2MonsterRegionListStrc*)(&pArg1->n1D8), sub_000000014090C740(pArg2));
     pLocal2->n2B8 = pLocal2->n2B8 > 0x2710 ? 0x2710 : pLocal2->n2B8;
     int nLocal3 = 0;
     for (; pLocal1; pLocal1 = (Object_140D8C5E0_2*)pLocal1->p30)
@@ -117,12 +115,12 @@ void sub_0000000140D8C5E0(Object_140D8C5E0* pArg1, void* pArg2)
                 continue;
             }
             Object_140D8C5E0_5* pLocal9;
-            int nLocal8 = sub_0000000140BCA880((Object_140BCA880*)pArg1, (Object_140BCA880_2*)pLocal2, (Object_14090DF90*)pArg2, (void**)(&pLocal9), 20, 0);
+            int nLocal8 = sub_0000000140BCA880((D2GameStrc*)pArg1, (D2MonsterRegionStrc*)pLocal2, (ROOM*)pArg2, (void**)(&pLocal9), 20, 0);
             if (!pLocal9)
             {
                 return;
             }
-            int nLocal10 = sub_0000000140BCA770((Object_140BCA770*)pLocal2, (Object_14090DF90*)pArg2);
+            int nLocal10 = sub_0000000140BCA770((Object_140BCA770*)pLocal2, (ROOM*)pArg2);
             if (nLocal10 == 1)
             {
                 nLocal10 = 2;
@@ -132,7 +130,7 @@ void sub_0000000140D8C5E0(Object_140D8C5E0* pArg1, void* pArg2)
             {
             case 0:
             {
-                nLocal8 = sub_0000000140BCA880((Object_140BCA880*)pArg1, (Object_140BCA880_2*)pLocal2, (Object_14090DF90*)pArg2, (void**)(&pLocal9), 0, 1);
+                nLocal8 = sub_0000000140BCA880((D2GameStrc*)pArg1, (D2MonsterRegionStrc*)pLocal2, (ROOM*)pArg2, (void**)(&pLocal9), 0, 1);
                 nLocal11 = sub_0000000140D8D780(pArg1, pArg2, pLocal1, nLocal8);
                 break;
             }

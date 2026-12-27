@@ -2,15 +2,15 @@
 
 struct Object_140D81690;
 struct Object_140D81690_1;
-struct Object_140D81690_2;
-struct Object_140D81690_2
+struct D2InactiveItemStrc;
+struct D2InactiveItemStrc
 {
-    Object_140D81690_2* p00;                // 0x00
+    D2InactiveItemStrc* p00;            // 0x00
 };
 struct Object_140D81690_1
 {
     char _unk0x00[0x8];
-    Object_140D81690_2* p08;                // 0x08
+    D2InactiveItemStrc* p08;            // 0x08
     char _unk0x10[0x10];
     Object_140D81690_1* p20;                // 0x20
 };
@@ -21,6 +21,7 @@ struct Object_140D81690
 };
 
 int sub_0000000140D83370(void*, void*);   // 0x0000000140D83370
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140D85E30(void*, void*);   // 0x0000000140D85E30
 void* sub_0000000140D86240(void*, void*);   // 0x0000000140D86240
 void* sub_0000000141A00380();   // 0x0000000141A00380
@@ -32,11 +33,11 @@ void sub_0000000140D81690(Object_140D81690* pArg1, int nArg2)
     Object_140D81690_1* pLocal2 = *(Object_140D81690_1**)sub_0000000140D86240(pLocal1, (void*)(long long)nArg2);
     while (pLocal2)
     {
-        Object_140D81690_2* pLocal3 = nullptr;
-        Object_140D81690_2* pLocal4 = pLocal2->p08;
+        D2InactiveItemStrc* pLocal3 = nullptr;
+        D2InactiveItemStrc* pLocal4 = pLocal2->p08;
         while (pLocal4)
         {
-            Object_140D81690_2* pLocal5 = pLocal4->p00;
+            D2InactiveItemStrc* pLocal5 = pLocal4->p00;
             if (!sub_0000000140D83370(pArg1, pLocal4))
             {
                 if (pLocal3)

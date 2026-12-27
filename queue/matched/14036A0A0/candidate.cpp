@@ -7,11 +7,10 @@ enum
 };
 struct D2DrlgActStrc;
 struct D2Record14005F300Strc;
-struct Object_14036A0A0;
+struct ROOM;
 struct Object_14036A0A0_1;
 struct Object_14036A0A0_2;
 struct Object_14090C8E0;
-struct Object_14090C8E0_1;
 struct UNIT;
 struct Object_14036A0A0_2
 {
@@ -28,7 +27,7 @@ struct Object_14036A0A0_1
     char _unk0x70[0x28];
     Object_14036A0A0_2* p98;                // 0x98
 };
-struct Object_14036A0A0
+struct ROOM
 {
     char _unk0x00[0x18];
     Object_14036A0A0_1* p18;                // 0x18
@@ -44,13 +43,16 @@ struct UNIT
 extern D2DrlgActStrc* gpGlobal_007A0634;   // 0x0000000149D2BA98
 int sub_0000000140367E00();   // 0x0000000140367E00
 void* sub_0000000140388120(void*, void*);   // 0x0000000140388120
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001403902F0(void*, void*);   // 0x00000001403902F0
 void** sub_0000000140390BF0(D2Record14005F300Strc*);   // 0x0000000140390BF0
 void* sub_000000014039A110(void*);   // 0x000000014039A110
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void sub_000000014039E770(void*, int, int, int);   // 0x000000014039E770
 void* sub_000000014090BC00(void*, int, int);   // 0x000000014090BC00
-void sub_000000014090C8E0(unsigned char, Object_14090C8E0*, int, int, int, Object_14090C8E0_1*);   // 0x000000014090C8E0
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_000000014090C8E0(unsigned char, Object_14090C8E0*, int, int, int, ROOM*);   // 0x000000014090C8E0
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void* sub_0000000140A2E750();   // 0x0000000140A2E750
 
@@ -67,7 +69,7 @@ void sub_000000014036A0A0(UNIT* ptLocalPortal)
     int nLocal4 = nLocal2 / 5;
     unsigned char nLocal5 = UnitGetGameVersion((UNIT const*)ptLocalPortal);
     sub_000000014090C8E0(nLocal5, (Object_14090C8E0*)gpGlobal_007A0634, ptLocalPortal->portalDestLevelId, nLocal3, nLocal4, nullptr);
-    Object_14036A0A0* destRoom = (Object_14036A0A0*)sub_000000014090BC00(gpGlobal_007A0634, nLocal1, nLocal2);
+    ROOM* destRoom = (ROOM*)sub_000000014090BC00(gpGlobal_007A0634, nLocal1, nLocal2);
 #line 3084 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp"
     D2_ASSERT(destRoom);
     Object_14036A0A0_1* drlgDestRoom = destRoom->p18;

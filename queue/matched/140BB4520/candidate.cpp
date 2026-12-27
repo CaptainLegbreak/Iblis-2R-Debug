@@ -3,7 +3,6 @@
 struct D2StatListStrc;
 struct D2UnitStrc;
 struct Game;
-struct Object_140914A40;
 struct Object_140915950;
 struct UNIT;
 struct Unit;
@@ -16,12 +15,15 @@ struct Game
 };
 
 void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
+// iblis: differs the types here are placeholders, and the code is the same
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
-void sub_0000000140914A40(Object_140914A40*, int);   // 0x0000000140914A40
+void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140914E60(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E60
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140915950(Object_140915950*, void*);   // 0x0000000140915950
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 void sub_00000001409D1D40(void*, int, int);   // 0x00000001409D1D40
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
@@ -41,10 +43,10 @@ int sub_0000000140BB4520(Game* pArg1, D2UnitStrc* pArg2, void* pArg3)
         int nLocal5 = UnitGetType((UNIT*)pArg2);
         pLocal3 = (D2StatListStrc*)sub_0000000140914660(2, nLocal2, nLocal5, nLocal4);
         sub_0000000140915950((Object_140915950*)pLocal3, (void*)SKILLS_RemoveStateAndRefreshPassives);
-        sub_0000000140914A40((Object_140914A40*)pLocal3, 164);
+        sub_0000000140914A40((D2StatListStrc*)pLocal3, 164);
         sub_0000000140911120(pArg2, pLocal3, 1);
     }
-    STATES_ToggleState(pArg2, 164, 1);
+    SKILLS_GetPassiveState(pArg2, 164, 1);
     sub_00000001409D1D40(pArg2, 164, 1);
     EVENT_SetEvent(pArg1, (Unit*)pArg2, 12, nLocal2, 0, 0, 0);
     sub_0000000140914E60(pArg1->n106, pLocal3, 127, nLocal1, 0);

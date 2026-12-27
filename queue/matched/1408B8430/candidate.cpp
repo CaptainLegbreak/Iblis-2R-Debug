@@ -8,8 +8,7 @@
 enum class Hi : unsigned short { None };
 struct Code { unsigned short lo; Hi hi; };
 struct D2DataTablesStrc;
-struct Object_1408B8430;
-struct Object_1408B8430
+struct D2DataTablesStrc
 {
     char _unk0x00[0x240];
     unsigned char n240;                 // 0x240
@@ -26,7 +25,7 @@ void* sub_00000001408B8430(unsigned char nArg1, int nArg2)
     {
         return 0;
     }
-    Object_1408B8430* pLocal1 = (Object_1408B8430*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     int nLocal2 = (short)(*(unsigned short*)&nArg2);
 #line 1658 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     D2_ASSERT_TEXT(nLocal2 >= 0 && (void*)(long long)nLocal2 < sub_00000001408B8650(&pLocal1->n240), "idx >= 0 && size_t(idx) < dataTable->magicPropCodeTbl.size()");

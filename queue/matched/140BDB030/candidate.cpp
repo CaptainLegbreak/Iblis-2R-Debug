@@ -3,22 +3,18 @@
 enum class E8 : unsigned char {};
 struct D2ClientStrc;
 struct D2PlayerDataStrc;
-struct Object_140BD3980_1;
+struct D2GameStrc;
 struct Object_140BD3980_3;
 struct Object_140BD47A0;
 struct Object_140BD4A90;
 struct Object_140BD4A90_1;
-struct Object_140BD4A90_2;
 struct Object_140BDA730;
 struct Object_140BDA730_1;
-struct Object_140BDA730_5;
 struct Object_140BDAE60;
 struct Object_140C83770;
 struct UNIT;
 struct Object_140BDB030;
 struct Object_140BDB030_1;
-struct Object_140BDB030_2;
-struct Object_140BDB030_3;
 struct Object_140BDB030
 {
     void* p00;                          // 0x00
@@ -28,16 +24,16 @@ struct Object_140BDB030_1
     int n00;                            // 0x00
     int n04;                            // 0x04
 };
-struct Object_140BDB030_2
+struct D2PlayerDataStrc
 {
     char _unk0x00[0xC4];
-    unsigned int nC4;                   // 0xC4
-    unsigned int nC8;                   // 0xC8
+    unsigned int nRightSkillId;         // 0xC4
+    unsigned int nLeftSkillId;          // 0xC8
 };
-struct Object_140BDB030_3
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    E8 n106;                            // 0x106
+    E8 gameVersion;                     // 0x106
 };
 
 bool sub_0000000140336860();   // 0x0000000140336860
@@ -52,19 +48,23 @@ int sub_0000000140A000F0(UNIT*);   // 0x0000000140A000F0
 void sub_0000000140BC3370(UNIT*, int, int);   // 0x0000000140BC3370
 void sub_0000000140BD3960(void*, void*, void*, void*, int, int);   // 0x0000000140BD3960
 // iblis: differs the caller passes 6 arguments
-int PLRSAVE_CreateNewPlayer(Object_140BD3980_1*, void*, Object_140BD3980_3*, void*, int, int);   // 0x0000000140BD3980
+int PLRSAVE_CreateNewPlayer(D2GameStrc*, void*, Object_140BD3980_3*, void*, int, int);   // 0x0000000140BD3980
+// iblis: differs the types here are placeholders, and the code is the same
 int PLRSAVE_ReadLegacyHeader(void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*);   // 0x0000000140BD3C20
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BD45B0(UNIT*, void*, int, int*, unsigned char);   // 0x0000000140BD45B0
 int D2GAME_SAVE_ReadWaypointData(void*, void*, int, Object_140BD47A0*);   // 0x0000000140BD47A0
 int sub_0000000140BD4920(UNIT*, void*, int, int*);   // 0x0000000140BD4920
 int sub_0000000140BD4A60(void*, void*, void*, int, int, int*);   // 0x0000000140BD4A60
 // iblis: differs the caller passes 4 bytes
-int PLRSAVE_ReadLegacyStats(Object_140BD4A90_2*, void*, Object_140BD4A90_1*, int, int, Object_140BD4A90*);   // 0x0000000140BD4A90
+int PLRSAVE_ReadLegacyStats(D2GameStrc*, void*, Object_140BD4A90_1*, int, int, Object_140BD4A90*);   // 0x0000000140BD4A90
 // iblis: differs the caller passes 4 bytes
 int PLRSAVE_ReadLegacySkills(void*, void*, void*, void*, int, int, void*);   // 0x0000000140BD4CF0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BD9DD0(void*, void*, void*, unsigned int, int, int, void*);   // 0x0000000140BD9DD0
 int sub_0000000140BDA230(void*, void*, unsigned short*, unsigned int, int, int*);   // 0x0000000140BDA230
-int PLRSAVE_ReadLegacyMerc(Object_140BDA730_5*, void*, Object_140BDA730_1*, unsigned int, int, Object_140BDA730*);   // 0x0000000140BDA730
+int PLRSAVE_ReadLegacyMerc(D2GameStrc*, void*, Object_140BDA730_1*, unsigned int, int, Object_140BDA730*);   // 0x0000000140BDA730
+// iblis: differs the types here are placeholders, and the code is the same
 int PLRSAVE_ReadHotkeySection(void*, void*, void*, unsigned int, int, Object_140BDAE60*);   // 0x0000000140BDAE60
 // iblis: differs the caller passes 4 bytes
 void sub_0000000140BEF0B0(UNIT*, int, unsigned int, int);   // 0x0000000140BEF0B0
@@ -72,9 +72,10 @@ void sub_0000000140C7CDC0(D2ClientStrc*);   // 0x0000000140C7CDC0
 bool sub_0000000140C83770(Object_140C83770*);   // 0x0000000140C83770
 int sub_0000000140DC6EB0(void*, void*);   // 0x0000000140DC6EB0
 int sub_0000000140DC7590(void*, void*, void*);   // 0x0000000140DC7590
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140BDB030
-int D2GAME_SAVE_ProcessSaveFile(Object_140BDB030_3* pArg1, void* pArg2, void* pArg3, int nArg4, Object_140BDB030* pArg5, void* pArg6, int nArg7, int nArg8)
+int D2GAME_SAVE_ProcessSaveFile(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4, Object_140BDB030* pArg5, void* pArg6, int nArg7, int nArg8)
 {
     void* pLocal1 = 0;
     void* pLocal2 = pArg3;
@@ -98,7 +99,7 @@ int D2GAME_SAVE_ProcessSaveFile(Object_140BDB030_3* pArg1, void* pArg2, void* pA
     }
     if (nLocal5)
     {
-        tLocal4.n00 = PLRSAVE_CreateNewPlayer((Object_140BD3980_1*)pArg1, pArg2, (Object_140BD3980_3*)pArg5, pArg6, nArg7, nArg8);
+        tLocal4.n00 = PLRSAVE_CreateNewPlayer((D2GameStrc*)pArg1, pArg2, (Object_140BD3980_3*)pArg5, pArg6, nArg7, nArg8);
         pLocal1 = pArg5->p00;
         return tLocal4.n00;
     }
@@ -127,7 +128,7 @@ int D2GAME_SAVE_ProcessSaveFile(Object_140BDB030_3* pArg1, void* pArg2, void* pA
     }
     nArg4 -= tLocal4.n04;
     pLocal2 = &((char*)pLocal2)[tLocal4.n04];
-    tLocal4.n00 = PLRSAVE_ReadLegacyStats((Object_140BD4A90_2*)pArg1, pLocal1, (Object_140BD4A90_1*)pLocal2, 16, nLocal6, (Object_140BD4A90*)(&tLocal4.n04));
+    tLocal4.n00 = PLRSAVE_ReadLegacyStats((D2GameStrc*)pArg1, pLocal1, (Object_140BD4A90_1*)pLocal2, 16, nLocal6, (Object_140BD4A90*)(&tLocal4.n04));
     if (tLocal4.n00)
     {
         return tLocal4.n00;
@@ -160,10 +161,10 @@ int D2GAME_SAVE_ProcessSaveFile(Object_140BDB030_3* pArg1, void* pArg2, void* pA
     {
         sub_0000000140BEF0B0((UNIT*)pLocal1, 0, nLocal10, -1);
     }
-    Object_140BDB030_2* pLocal15 = (Object_140BDB030_2*)UnitGetPlayerInfo((UNIT*)pLocal1);
-    pLocal15->nC8 = nLocal9;
-    pLocal15->nC4 = nLocal10;
-    if (sub_0000000140336860() && pArg1->n106 != (E8)1)
+    D2PlayerDataStrc* pLocal15 = (D2PlayerDataStrc*)UnitGetPlayerInfo((UNIT*)pLocal1);
+    pLocal15->nLeftSkillId = nLocal9;
+    pLocal15->nRightSkillId = nLocal10;
+    if (sub_0000000140336860() && pArg1->gameVersion != (E8)1)
     {
         tLocal4.n00 = sub_0000000140DC7590(pArg1, pArg2, pLocal1);
         if (tLocal4.n00)
@@ -193,7 +194,7 @@ int D2GAME_SAVE_ProcessSaveFile(Object_140BDB030_3* pArg1, void* pArg2, void* pA
     }
     nArg4 -= tLocal4.n04;
     pLocal2 = &((char*)pLocal2)[tLocal4.n04];
-    tLocal4.n00 = PLRSAVE_ReadLegacyMerc((Object_140BDA730_5*)pArg1, pLocal1, (Object_140BDA730_1*)pLocal2, nLocal6, nArg4, (Object_140BDA730*)(&tLocal4.n04));
+    tLocal4.n00 = PLRSAVE_ReadLegacyMerc((D2GameStrc*)pArg1, pLocal1, (Object_140BDA730_1*)pLocal2, nLocal6, nArg4, (Object_140BDA730*)(&tLocal4.n04));
     if (tLocal4.n00)
     {
         goto L_BDB7D6;
@@ -218,7 +219,7 @@ L_BDB7D6:;
     STATLIST_SetUnitStat(pLocal1, 69, 100, 0);
     int nLocal16 = STATLIST_GetUnitBaseStat((UNIT*)pLocal1, 12, 0);
     int nLocal17 = UnitGetClassEx((UNIT*)pLocal1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0x17CC);
-    unsigned char nLocal18 = (unsigned char)pArg1->n106;
+    unsigned char nLocal18 = (unsigned char)pArg1->gameVersion;
     int nLocal19 = DATATBLS_GetLevelThreshold(nLocal18, nLocal17, nLocal16);
     STATLIST_SetUnitStat(pLocal1, 30, nLocal19, 0);
     if (sub_0000000140C83770((Object_140C83770*)pArg2))

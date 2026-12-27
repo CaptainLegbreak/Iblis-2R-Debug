@@ -2,7 +2,7 @@
 #include "D2Assert.h"
 
 struct Object_140BC19B0;
-struct Object_140C1E5D0;
+struct D2DamageStrc;
 struct UNIT;
 struct D2GameStrc
 {
@@ -27,7 +27,7 @@ struct D2SkillsTxt
     short awA4[4];                          // 0xA4
     short awAC[4];                          // 0xAC
     char _unk0xB4[0x199];
-    unsigned char n24D;                     // 0x24D
+    unsigned char nSrcDamage;           // 0x24D
 };
 struct DamageHead
 {
@@ -51,28 +51,34 @@ struct D2DamageStrc
 {
     DamageHead tHead;                       // 0x00
     DamageStats tStats;                     // 0x40
-    int an118[16];                          // 0x118
+    int tTail[16];                      // 0x118
     DamageList tList;                       // 0x158
 
     ~D2DamageStrc();   // 0x0000000140BC19B0
 };
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-UNIT* Validate(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
 int sub_00000001409D68B0(UNIT*, int, int);   // 0x00000001409D68B0
 short sub_0000000140C1EC00(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, int nToHit, bool bArg5, int nArg6);   // 0x0000000140C1EC00
-void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, Object_140C1E5D0*, unsigned char);   // 0x0000000140C1E5D0
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, D2DamageStrc*, unsigned char);   // 0x0000000140C1E5D0
+// iblis: differs the types here are placeholders, and the code is the same
 D2DamageStrc* sub_0000000140C22720(UNIT* pUnit, UNIT* pTarget);   // 0x0000000140C22720
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E4DA40(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel, int nState, int nStat);   // 0x0000000140E4DA40
+// iblis: differs the types here are placeholders, and the code is the same
 void Drain(D2GameStrc*, UNIT*, UNIT*, int, bool);   // 0x0000000140C1E780
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E48580
 int sub_0000000140E48580(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel)
 {
-    UNIT* hTarget = Validate(ptGame, hUnit);
+    UNIT* hTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
     if (!hTarget)
         return 0;
     const D2SkillsTxt* ptSkill = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
@@ -88,10 +94,10 @@ int sub_0000000140E48580(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         return 0;
     D2DamageStrc tDamage = {};
     tDamage.tHead.wResultFlags = sub_0000000140C1EC00(ptGame, hUnit, hTarget, sub_00000001409D68B0(hUnit, nSkillId, nSkillLevel), ptSkill->an24[5] & gdwBitMasks[0] ? true : false, 0);
-    unsigned char nSrcDamage = ptSkill->n24D;
+    unsigned char nSrcDamage = ptSkill->nSrcDamage;
     if (!nSrcDamage)
         nSrcDamage = 128;
-    sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (Object_140C1E5D0*)&tDamage, nSrcDamage);
+    sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (D2DamageStrc*)&tDamage, nSrcDamage);
     D2DamageStrc* ptResult = sub_0000000140C22720(hUnit, hTarget);
     if (ptResult && (ptResult->tHead.wResultFlags & 1))
         sub_0000000140E4DA40(ptGame, hUnit, nSkillId, nSkillLevel, ptSkill->wAuraState, ptSkill->wAuraStat[0]);

@@ -9,13 +9,12 @@
 
 struct D2ClientStrc;
 struct Object_14090BA80;
-struct Object_1409F4150;
+struct UNIT;
 struct Object_140D0DA20_2;
 struct Object_140D11150_2;
 struct Object_140D3FFB0_2;
 struct Object_140D51170_2;
 struct Object_140D68360_2;
-struct UNIT;
 struct Object_140CE8630;
 struct Object_140CE8630_1;
 struct Object_140CE8630_2;
@@ -56,12 +55,14 @@ int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void DUNGEON_GetAdjacentRoomsListFromRoom(Object_14090BA80*, void**, int*);   // 0x000000014090BA80
 void* sub_000000014090E170(void*);   // 0x000000014090E170
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D2F20(void*);   // 0x00000001409D2F20
 int sub_00000001409D2F70(void*);   // 0x00000001409D2F70
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-UNIT* sub_00000001409F4150(Object_1409F4150*);   // 0x00000001409F4150
+UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 void sub_0000000140C76C30(void*, unsigned char, unsigned char, int, unsigned short, unsigned short, int, int);   // 0x0000000140C76C30
 void* ClientGetRoom(void*);   // 0x0000000140C86E00
@@ -102,7 +103,7 @@ int Handle_CCMD_UNITREMOVEDBYCLIENT(void* pArg1, void* pArg2, void* pArg3, int n
         for (; nLocal7 < (unsigned int)nLocal6 && !pLocal4; ++nLocal7)
         {
             void* pLocal8 = sub_000000014090E170((void*)((long long*)pLocal5)[nLocal7]);
-            for (; pLocal8 && !pLocal4; pLocal8 = sub_00000001409F4150((Object_1409F4150*)pLocal8))
+            for (; pLocal8 && !pLocal4; pLocal8 = sub_00000001409F4150((UNIT*)pLocal8))
             {
                 if (UnitGetType((UNIT*)pLocal8) == tLocal1.n01 && UnitGetIdEx((UNIT*)pLocal8, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1AF2) == tLocal1.n05)
                 {
@@ -123,7 +124,7 @@ int Handle_CCMD_UNITREMOVEDBYCLIENT(void* pArg1, void* pArg2, void* pArg3, int n
     switch (UnitGetType((UNIT*)pLocal4))
     {
     case 0:
-        if (StatsGetState((UNIT*)pLocal4, 186) || StatsGetState((UNIT*)pLocal4, 7))
+        if (StatsGetState_1409D1C80((UNIT*)pLocal4, 186) || StatsGetState_1409D1C80((UNIT*)pLocal4, 7))
         {
             Object_140CE8630_3 tLocal10;
             return sub_0000000140D51170((Object_140D51170_2*)sub_0000000140D06280(&tLocal10, &pArg1, &pArg2, &tLocal1));

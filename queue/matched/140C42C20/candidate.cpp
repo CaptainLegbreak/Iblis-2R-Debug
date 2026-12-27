@@ -5,13 +5,13 @@ enum
 {
     UNIT_MISSILE = 3,
 };
-struct Object_140C42C20;
+struct D2GameStrc;
 struct Record_1400C5F30;
 struct UNIT;
-struct Object_140C42C20
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Record_1400C5F30
 {
@@ -23,21 +23,24 @@ struct Record_1400C5F30
 
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_000000014040F460(int, int, int, void*, int);   // 0x000000014040F460
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_0000000140ADBBB0(void*);   // 0x0000000140ADBBB0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140ADBC60(UNIT*);   // 0x0000000140ADBC60
 int sub_0000000140C328E0(void*, void*, void*, void*);   // 0x0000000140C328E0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C32E40(void*, void*, void*, void*, int);   // 0x0000000140C32E40
 // iblis: differs this caller does not show the class behind the pointer
 
 // 0x0000000140C42C20
-void sub_0000000140C42C20(Object_140C42C20* pArg1, UNIT* hMissile, UNIT* pArg3, void* pArg4)
+void sub_0000000140C42C20(D2GameStrc* pArg1, UNIT* hMissile, UNIT* pArg3, void* pArg4)
 {
 #line 6392 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
     D2_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
     int nLocal1 = UnitGetClassEx(hMissile, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x18F9);
-    unsigned char nLocal2 = pArg1->n106;
+    unsigned char nLocal2 = pArg1->gameVersion;
     Record_1400C5F30* pLocal3 = sub_00000001403A81B0(nLocal2, nLocal1);
     if (!pLocal3)
         return;

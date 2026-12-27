@@ -21,17 +21,13 @@ struct D2ItemsTxt;
 struct Object_140384160;
 struct Object_140600FA0;
 struct Object_1408B1A40;
-struct Object_1408B2210;
-struct Object_1408B2310;
 struct Object_1408B3210_3;
-struct Object_1408B3450_1;
 struct Object_1409F4B40;
 struct UNIT;
 struct Object_1408B5030;
 struct Object_1408B5030_1;
 struct Object_1408B5030_2;
 struct Object_1408B5030_3;
-struct Object_1408B5030_4;
 struct Object_1408B5030_5;
 struct Object_1408B5030_6;
 struct Object_140384160
@@ -68,7 +64,7 @@ struct Object_1408B5030_3
     char _unk0x10[0x120];
     long long a130[1];
 };
-struct Object_1408B5030_4
+struct D2ItemsTxt
 {
     char _unk0x00[0x11A];
     unsigned short n11A;                // 0x11A
@@ -110,12 +106,15 @@ void sub_00000001408B1A40(UNIT*, void*, Object_1408B1A40*, Object_140600FA0);   
 // iblis: differs an object is passed by value
 void sub_00000001408B2010(UNIT*, void*, void*);   // 0x00000001408B2010
 void sub_00000001408B2150(void*, int);   // 0x00000001408B2150
-void sub_00000001408B2210(unsigned char*, Object_1408B2210*, int);   // 0x00000001408B2210
-void sub_00000001408B2310(unsigned char*, Object_1408B2310*, int);   // 0x00000001408B2310
+void sub_00000001408B2210(unsigned char*, D2ItemsTxt*, int);   // 0x00000001408B2210
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_00000001408B2310(unsigned char*, D2ItemsTxt*, int);   // 0x00000001408B2310
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001408B2410(int);   // 0x00000001408B2410
 void sub_00000001408B2870(unsigned char, void*, void*, void*);   // 0x00000001408B2870
 void sub_00000001408B3210(UNIT*, void*, Object_1408B3210_3*);   // 0x00000001408B3210
-void sub_00000001408B3450(unsigned char, UNIT*, void*, Object_1408B3450_1*);   // 0x00000001408B3450
+void sub_00000001408B3450(unsigned char, UNIT*, void*, D2ItemsTxt*);   // 0x00000001408B3450
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001408B36A0(void*, void*, void*, void*);   // 0x00000001408B36A0
 void sub_00000001408B3B30(void*, UNIT*, void*, void*);   // 0x00000001408B3B30
 void* sub_00000001408B3EC0(void*, void*, void*);   // 0x00000001408B3EC0
@@ -211,7 +210,7 @@ void* sub_00000001408B5030(void* pArg1, void* pArg2, void* pArg3, void* pArg4, v
     }
     int nLocal26 = UnitGetClassEx((UNIT*)pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp", 0x536);
     unsigned char nLocal27 = UnitGetGameVersion((UNIT const*)pArg3);
-    Object_1408B5030_4* pLocal28 = (Object_1408B5030_4*)DataTables_GetItemsTxt(nLocal27, nLocal26);
+    D2ItemsTxt* pLocal28 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal27, nLocal26);
     if (pLocal28)
     {
         Object_1408B5030_2* pLocal29 = (Object_1408B5030_2*)sub_000000014040F000(nLocal27, sub_0000000140A40920((UNIT*)pArg3));
@@ -283,7 +282,7 @@ void* sub_00000001408B5030(void* pArg1, void* pArg2, void* pArg3, void* pArg4, v
                 {
                     nLocal3 = 1;
                 }
-                sub_00000001408B2210((unsigned char*)aLocal11, (Object_1408B2210*)pLocal28, nLocal39);
+                sub_00000001408B2210((unsigned char*)aLocal11, (D2ItemsTxt*)pLocal28, nLocal39);
             }
             if (pLocal28->n11C > 0)
             {
@@ -291,7 +290,7 @@ void* sub_00000001408B5030(void* pArg1, void* pArg2, void* pArg3, void* pArg4, v
                 {
                     nLocal4 = 1;
                 }
-                sub_00000001408B2310((unsigned char*)aLocal12, (Object_1408B2310*)pLocal28, nLocal40);
+                sub_00000001408B2310((unsigned char*)aLocal12, (D2ItemsTxt*)pLocal28, nLocal40);
             }
         }
         sub_000000014040D2A0(&tLocal42, sub_0000000140406C30((char*)aLocal10, nLocal31 ? 0 : nLocal2));
@@ -326,7 +325,7 @@ void* sub_00000001408B5030(void* pArg1, void* pArg2, void* pArg3, void* pArg4, v
         {
             if (!UnitGetType((UNIT*)pLocal25) && UnitGetClassEx((UNIT*)pLocal25, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp", 0x5B4) == 3 && (!sub_0000000140A41570((UNIT*)pArg3) || sub_0000000140A41670((UNIT*)pArg3) == 3))
             {
-                sub_00000001408B3450(nLocal27, (UNIT*)pArg3, aLocal15, (Object_1408B3450_1*)pLocal28);
+                sub_00000001408B3450(nLocal27, (UNIT*)pArg3, aLocal15, (D2ItemsTxt*)pLocal28);
                 sub_0000000140406C30((char*)aLocal15, 0);
                 sub_000000014040D210(&tLocal42, aLocal15);
             }

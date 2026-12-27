@@ -7,10 +7,9 @@ enum
     TARGET_LISTNO_NULL = 11,
     TARGET_LISTNO_MAX_REGULAR = 8,
 };
-struct Object_1409F5F90;
+struct UNIT;
 struct Object_140E7F300;
 struct Object_140E7F300_1;
-struct UNIT;
 struct Object_140E7F300_1
 {
     UNIT* p00;                              // 0x00
@@ -25,8 +24,10 @@ struct Object_140E7F300
 };
 
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-void sub_00000001409F5F90(Object_1409F5F90*, int);   // 0x00000001409F5F90
+void sub_00000001409F5F90(UNIT*, int);   // 0x00000001409F5F90
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetTargetListNo(void*);   // 0x00000001409F5FB0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140E80730(void*);   // 0x0000000140E80730
 void* sub_0000000141A00380();   // 0x0000000141A00380
 
@@ -61,5 +62,5 @@ void sub_0000000140E7F300(Object_140E7F300* ptGame, UNIT* hUnit, int nArg3)
     pLocal2->p00 = hUnit;
     pLocal2->n08 = nArg3;
     *pLocal1 = pLocal2;
-    sub_00000001409F5F90((Object_1409F5F90*)hUnit, nListNo);
+    sub_00000001409F5F90((UNIT*)hUnit, nListNo);
 }

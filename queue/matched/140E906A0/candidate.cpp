@@ -1,8 +1,8 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_140E906A0;
+struct D2MonStatsTxt;
 struct UNIT;
-struct Object_140E906A0
+struct D2MonStatsTxt
 {
     char _unk0x00[0x1C4];
     short an1C4[1];                         // 0x1C4
@@ -21,7 +21,7 @@ int AiHasSkill(UNIT* pArg1, int nArg2)
         return 0;
     int nLocal1 = UnitGetClassEx(pArg1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiUtil.cpp", 0x6C7);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_140E906A0* pLocal3 = (Object_140E906A0*)sub_00000001403A85A0(nLocal2, nLocal1);
+    D2MonStatsTxt* pLocal3 = (D2MonStatsTxt*)sub_00000001403A85A0(nLocal2, nLocal1);
     if (!pLocal3)
         return 0;
     for (int nLocal4 = 0; nLocal4 < 8; ++nLocal4)

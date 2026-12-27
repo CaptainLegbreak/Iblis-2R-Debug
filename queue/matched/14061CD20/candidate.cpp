@@ -9,8 +9,8 @@
 struct D2DynamicPathStrc;
 struct Record_1400C5F30;
 struct UNIT;
-struct Object_14061CD20;
-struct Object_14061CD20
+struct D2MissilesTxt;
+struct D2MissilesTxt
 {
     char _unk0x00[0x15D];
     unsigned char n15D;                 // 0x15D
@@ -19,9 +19,9 @@ struct Object_14061CD20
     char _unk0x160[0x40];
     unsigned char n1A0;                 // 0x1A0
     char _unk0x1A1[0x7];
-    unsigned char n1A8;                 // 0x1A8
-    unsigned char n1A9;                 // 0x1A9
-    unsigned char n1AA;                 // 0x1AA
+    unsigned char b1A8;                 // 0x1A8
+    unsigned char b1A9;                 // 0x1A9
+    unsigned char b1AA;                 // 0x1AA
 };
 
 Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
@@ -44,7 +44,7 @@ int sub_0000000140AF15F0(UNIT*);   // 0x0000000140AF15F0
 void sub_000000014061CD20(void* pArg1, float fArg2)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_14061CD20* ptStats = (Object_14061CD20*)sub_00000001403A81B0(nLocal1, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x1FCD));
+    D2MissilesTxt* ptStats = (D2MissilesTxt*)sub_00000001403A81B0(nLocal1, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x1FCD));
 #line 8142 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp"
     D2_ASSERT_TEXT(ptStats, "ptStats");
     if (!ptStats)
@@ -71,15 +71,15 @@ void sub_000000014061CD20(void* pArg1, float fArg2)
         }
         else
         {
-            if (ptStats->n1A8)
+            if (ptStats->b1A8)
             {
-                if (MISSILE_GetFramesLeft((UNIT*)pArg1) <= ptStats->n1A0 - ptStats->n1AA + 1)
+                if (MISSILE_GetFramesLeft((UNIT*)pArg1) <= ptStats->n1A0 - ptStats->b1AA + 1)
                 {
                     sub_00000001409F9880((UNIT*)pArg1, fArg2);
                 }
                 else
                 {
-                    sub_00000001409F9960((UNIT*)pArg1, ptStats->n1A9, ptStats->n1AA, fArg2);
+                    sub_00000001409F9960((UNIT*)pArg1, ptStats->b1A9, ptStats->b1AA, fArg2);
                 }
             }
             else

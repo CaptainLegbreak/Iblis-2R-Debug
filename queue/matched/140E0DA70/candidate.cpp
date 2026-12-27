@@ -1,11 +1,11 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_140E0DA70;
+struct D2QuestDataStrc;
 struct Object_140E0DA70_1;
-struct Object_140E0DA70
+struct D2QuestDataStrc
 {
     char _unk0x00[0x20];
-    unsigned char n20;                  // 0x20
+    unsigned char tState;               // 0x20
 };
 struct Object_140E0DA70_1
 {
@@ -18,9 +18,9 @@ struct Object_140E0DA70_1
 
 
 // 0x0000000140E0DA70
-unsigned int sub_0000000140E0DA70(Object_140E0DA70* pArg1)
+unsigned int sub_0000000140E0DA70(D2QuestDataStrc* pArg1)
 {
-    Object_140E0DA70_1* pLocal1 = (Object_140E0DA70_1*)(&pArg1->n20);
+    Object_140E0DA70_1* pLocal1 = (Object_140E0DA70_1*)(&pArg1->tState);
     int nLocal2 = 0;
     int nLocal3 = 0;
     for (; nLocal3 < 3; ++nLocal3)

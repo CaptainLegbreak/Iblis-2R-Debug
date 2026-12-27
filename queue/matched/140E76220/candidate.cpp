@@ -2,7 +2,7 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 typedef int (*Fn_140E76220)(void*, int, void*, void*, void*, int, int, int, void*);
-struct Object_140E76220;
+struct UNIT;
 struct Object_140E76220_1;
 struct Object_140E76220_2;
 struct Object_140E76220_2
@@ -25,24 +25,25 @@ struct Object_140E76220_1
     Object_140E76220_2* p28;                // 0x28
     Object_140E76220_1* p30;                // 0x30
 };
-struct Object_140E76220
+struct UNIT
 {
     char _unk0x00[0xE0];
     Object_140E76220_1* pE0;                // 0xE0
 };
 
-void* sub_0000000140C027B0(void*);   // 0x0000000140C027B0
+void* D2EventTargetStrc(void*);   // 0x0000000140C027B0
 void sub_0000000140E767C0(void*, void*);   // 0x0000000140E767C0
 bool sub_0000000140E76950(void*);   // 0x0000000140E76950
 int sub_0000000140E76B00(void*, void*, int, void*, void*, void*, int, int, int, void*, void*);   // 0x0000000140E76B00
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000141A00380();   // 0x0000000141A00380
 
 // 0x0000000140E76220
-int sub_0000000140E76220(void* pArg1, int nArg2, Object_140E76220* pArg3, void* pArg4, void* pArg5, void* pArg6)
+int sub_0000000140E76220(void* pArg1, int nArg2, UNIT* pArg3, void* pArg4, void* pArg5, void* pArg6)
 {
     if (!pArg3)
         return 0;
-    Object_140E76220* pLocal1 = pArg3;
+    UNIT* pLocal1 = pArg3;
     int nLocal2 = 0;
     Object_140E76220_1* pLocal3 = pLocal1->pE0;
     while (pLocal3)
@@ -53,7 +54,7 @@ int sub_0000000140E76220(void* pArg1, int nArg2, Object_140E76220* pArg3, void* 
             unsigned char nLocal5 = (unsigned char)(pLocal3->n02 & 1);
             pLocal3->n02 |= 1;
             void* pLocal6;
-            sub_0000000140C027B0(&pLocal6);
+            D2EventTargetStrc(&pLocal6);
             pLocal6 = pLocal3->p18;
             if (sub_0000000140E76950(pArg6))
                 nLocal2 = sub_0000000140E76B00(pArg6, pArg1, nArg2, pArg3, pArg4, pArg5, pLocal3->n0C, pLocal3->n10, pLocal3->n14, &pLocal6, pLocal3->p20);

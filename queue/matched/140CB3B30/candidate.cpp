@@ -1,7 +1,7 @@
 // A suicide minion blows up, with fire, with cold or plainly, as its class says.
 struct D2SeedStrc;
 struct Local;
-struct Object_140B99640;
+struct D2GameStrc;
 struct UNIT;
 // iblis: std:c++17
 struct D2GameStrc
@@ -106,10 +106,12 @@ int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 GameCreateInfo sub_0000000140C99B60(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140C99B60
 // iblis: differs the assert names this record gameCreateInfo; its type is written out in this unit
 int DATATBLS_CalculateMonsterStatsByLevel(unsigned char, int, int, int, int, int, void*, int);   // 0x0000000140A8D820
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
-int GameGetNextCastId(Object_140B99640*);   // 0x0000000140B99640
+int GameGetNextCastId(D2GameStrc*);   // 0x0000000140B99640
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* sub_0000000140BF0E50(D2GameStrc*, int, UNIT*, int, int, int, int, int, int, int, int);   // 0x0000000140BF0E50
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
@@ -136,7 +138,7 @@ void MONSTERUNIQUE_CastSuicideExplodeMissile(D2GameStrc* ptGame, UNIT* hUnit, in
     D2DamageStrc tDamage = {};
     tDamage.tHead.nPhysicalDamage = nDamage;
     tDamage.tHead.wResultFlags |= 8;
-    int nCastId = GameGetNextCastId((Object_140B99640*)ptGame);
+    int nCastId = GameGetNextCastId((D2GameStrc*)ptGame);
     if (nKind == 1)
     {
         tDamage.tHead.n20 = nDamage;

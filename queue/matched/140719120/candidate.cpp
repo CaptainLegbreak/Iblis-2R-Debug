@@ -9,9 +9,8 @@
 struct D2SkillsTxt;
 struct Object_14057F5D0;
 struct UNIT;
-struct Object_140719120;
 struct Object_140719120_1;
-struct Object_140719120
+struct D2SkillsTxt
 {
     char _unk0x00[0x190];
     int a190[1];
@@ -39,6 +38,7 @@ int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* UnitGetEnemy(void*);   // 0x000000014039EF70
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int sub_0000000140704960(UNIT*, int*, int*);   // 0x0000000140704960
 int sub_000000014089F2E0(UNIT*, int);   // 0x000000014089F2E0
@@ -52,7 +52,7 @@ extern "C" void* memset(void*, int, unsigned long long);
 int sub_0000000140719120(void* pArg1, int nArg2, int nArg3)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_140719120* pLocal2 = (Object_140719120*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
+    D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
     if (!pLocal2)
     {
         return 0;

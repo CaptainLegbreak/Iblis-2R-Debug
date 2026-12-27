@@ -2,21 +2,17 @@
 
 struct D2DynamicPathStrc;
 struct Object_140384160;
-struct Object_1404055B0_1;
+struct UNIT;
 struct Object_14040D670;
 struct Object_14040D940;
 struct Object_14040DFB0;
-struct Object_14090B2D0;
-struct Object_14090C6D0;
-struct Object_1409F6BB0;
-struct Object_1409F6D10;
-struct Object_1409FFBD0;
 struct ROOM;
-struct UNIT;
+struct Object_14090C6D0;
+struct Object_1409FFBD0;
 struct Object_1404043D0;
 struct Object_1404043D0_1;
 struct Object_1404043D0_2;
-struct Object_1404043D0_3;
+struct D2MonStatsTxt;
 struct Object_1404043D0_4;
 struct Object_1404043D0_5;
 struct Object_1404043D0_6;
@@ -48,7 +44,7 @@ struct Object_1404043D0_2
 {
     long long _unk0x00[1];
 };
-struct Object_1404043D0_3
+struct D2MonStatsTxt
 {
     char _unk0x00[0x36];
     unsigned short n36;                 // 0x36
@@ -154,7 +150,8 @@ int sub_00000001403F2ED0();   // 0x00000001403F2ED0
 int sub_00000001403F3050();   // 0x00000001403F3050
 int sub_00000001403F3070();   // 0x00000001403F3070
 unsigned char sub_00000001404032B0(int);   // 0x00000001404032B0
-void* sub_00000001404055B0(Object_1404055B0_1*);   // 0x00000001404055B0
+void* sub_00000001404055B0(UNIT*);   // 0x00000001404055B0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140406630(void*, void*);   // 0x0000000140406630
 void sub_00000001404070A0(UNIT*, void*, int, int*);   // 0x00000001404070A0
 void sub_0000000140407630();   // 0x0000000140407630
@@ -173,7 +170,8 @@ void* sub_0000000140411120(void*);   // 0x0000000140411120
 bool sub_00000001404BA380(int*);   // 0x00000001404BA380
 void* sub_00000001404D02D0(void*);   // 0x00000001404D02D0
 bool sub_00000001405F9E30();   // 0x00000001405F9E30
-void* sub_000000014090B2D0(Object_14090B2D0*, void*);   // 0x000000014090B2D0
+void* sub_000000014090B2D0(ROOM*, void*);   // 0x000000014090B2D0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014090C6D0(unsigned char, Object_14090C6D0*, int);   // 0x000000014090C6D0
 int sub_00000001409A26A0(UNIT*, UNIT*);   // 0x00000001409A26A0
 void* DATATBLS_GetLevelsTxtRecord(unsigned char, int);   // 0x00000001409AF180
@@ -186,8 +184,10 @@ unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int sub_00000001409F5900(void*);   // 0x00000001409F5900
 // iblis: differs the result is used here
-int sub_00000001409F6BB0(Object_1409F6BB0*);   // 0x00000001409F6BB0
-int sub_00000001409F6D10(Object_1409F6D10*);   // 0x00000001409F6D10
+int sub_00000001409F6BB0(UNIT*);   // 0x00000001409F6BB0
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_00000001409F6D10(UNIT*);   // 0x00000001409F6D10
+// iblis: differs the types here are placeholders, and the code is the same
 int UNITS_GetClientCoordX(UNIT const*);   // 0x00000001409F6E70
 int UNITS_GetClientCoordY(UNIT const*);   // 0x00000001409F6F10
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
@@ -263,8 +263,8 @@ void sub_00000001404043D0(void* pArg1)
         }
         if (sub_00000001416CC9D0())
         {
-            int nLocal18 = sub_00000001409F6BB0((Object_1409F6BB0*)pArg1);
-            int nLocal19 = sub_00000001409F6D10((Object_1409F6D10*)pArg1);
+            int nLocal18 = sub_00000001409F6BB0((UNIT*)pArg1);
+            int nLocal19 = sub_00000001409F6D10((UNIT*)pArg1);
             if (!sub_0000000141135660(nLocal18, nLocal19))
             {
                 sub_000000014040E2F0(&tLocal17);
@@ -315,7 +315,7 @@ void sub_00000001404043D0(void* pArg1)
             {
                 int nLocal25 = (short)UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp", 991);
                 unsigned char nLocal26 = UnitGetGameVersion((UNIT const*)pArg1);
-                Object_1404043D0_3* pLocal27 = (Object_1404043D0_3*)sub_00000001403A85A0(nLocal26, nLocal25);
+                D2MonStatsTxt* pLocal27 = (D2MonStatsTxt*)sub_00000001403A85A0(nLocal26, nLocal25);
                 if (pLocal27)
                 {
                     sub_0000000140ADD870((UNIT*)pArg1, pLocal27->n36);
@@ -389,7 +389,7 @@ void sub_00000001404043D0(void* pArg1)
             {
                 break;
             }
-            Object_1404043D0_7* pLocal37 = (Object_1404043D0_7*)sub_000000014090B2D0((Object_14090B2D0*)pLocal33, pArg1);
+            Object_1404043D0_7* pLocal37 = (Object_1404043D0_7*)sub_000000014090B2D0((ROOM*)pLocal33, pArg1);
             if (!pLocal37)
             {
                 break;
@@ -420,7 +420,7 @@ void sub_00000001404043D0(void* pArg1)
             void* pLocal42 = 0;
             if (sub_0000000140336790() && GetRenderingToHD())
             {
-                pLocal42 = sub_00000001404055B0((Object_1404055B0_1*)pArg1);
+                pLocal42 = sub_00000001404055B0((UNIT*)pArg1);
             }
             if (pLocal42)
             {

@@ -8,17 +8,13 @@
 
 struct Object_1409D5AE0;
 struct UNIT;
-struct Object_1409D58B0;
-struct Object_1409D58B0_1;
+struct D2SkillStrc;
 struct Object_1409D58B0_2;
-struct Object_1409D58B0
+struct D2SkillStrc
 {
-    char _unk0x00[0x50];
-    int n50;                            // 0x50
-};
-struct Object_1409D58B0_1
-{
-    void* p00;                          // 0x00
+    void* pSkillsTxt;                   // 0x00
+    char _unk0x08[0x48];
+    int nCharges;                       // 0x50
 };
 struct Object_1409D58B0_2
 {
@@ -36,19 +32,19 @@ int SkillsGetItemId(void*);   // 0x00000001409D51D0
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
 
 // 0x00000001409D58B0
-bool sub_00000001409D58B0(void* pArg1, Object_1409D58B0_1* pArg2, int nArg3, int nArg4)
+bool sub_00000001409D58B0(void* pArg1, D2SkillStrc* pArg2, int nArg3, int nArg4)
 {
     int nLocal1 = SkillsGetItemId(pArg2);
     if (nLocal1 != -1)
     {
-        Object_1409D58B0* pLocal2 = (Object_1409D58B0*)pArg2;
-        if (pLocal2->n50 <= 0)
+        D2SkillStrc* pLocal2 = (D2SkillStrc*)pArg2;
+        if (pLocal2->nCharges <= 0)
         {
             return false;
         }
         return true;
     }
-    Object_1409D58B0_2* ptData = (Object_1409D58B0_2*)pArg2->p00;
+    Object_1409D58B0_2* ptData = (Object_1409D58B0_2*)pArg2->pSkillsTxt;
     int nLocal4 = SkillsGetLevel((UNIT*)pArg1, (Object_1409D5AE0*)pArg2, 1, 0) - 1;
 #line 2444 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp"
     D2_ASSERT_TEXT(ptData, "ptData");

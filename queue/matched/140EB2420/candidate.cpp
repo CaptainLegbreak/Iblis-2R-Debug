@@ -5,12 +5,12 @@ struct D2SkillsTxt;
 struct ROOM;
 struct Room;
 struct UNIT;
-struct Object_140EB2420;
+struct D2GameStrc;
 struct Object_140EB2420_1;
-struct Object_140EB2420
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140EB2420_1
 {
@@ -45,9 +45,9 @@ struct Group_140EB2420_11
 };
 
 // 0x0000000140EB2420
-int sub_0000000140EB2420(Object_140EB2420* pArg1, void* pArg2, int nArg3, void* pArg4, int nArg5, int nArg6)
+int sub_0000000140EB2420(D2GameStrc* pArg1, void* pArg2, int nArg3, void* pArg4, int nArg5, int nArg6)
 {
-    Object_140EB2420_1* pLocal1 = (Object_140EB2420_1*)SKILLS_GetSkillsTxtRecord(pArg1->n106, nArg3);
+    Object_140EB2420_1* pLocal1 = (Object_140EB2420_1*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg3);
     if (!pLocal1)
     {
         return 0;

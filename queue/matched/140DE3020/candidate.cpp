@@ -1,6 +1,5 @@
 // A pulse of damage around the unit; the units it strikes lose the skill's states.
 struct Object_140DE64E0_1;
-struct Object_1401B5340;
 struct UNIT;
 struct D2GameStrc
 {
@@ -111,7 +110,8 @@ void* sub_000000014070C680(unsigned char, int);   // 0x000000014070C680
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 void sub_0000000140BF1EA0(UNIT*, D2DamageStrc*, int, int);   // 0x0000000140BF1EA0
 int sub_0000000140BF1F90(UNIT*, D2DamageStrc*, int, int);   // 0x0000000140BF1F90
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140BF4C70(D2GameStrc*, UNIT*, D2SkillsTxt*, int, int);   // 0x0000000140BF4C70
 void sub_0000000140BF3D90(void*, UNIT*, int, int, int, int, void*, void*, int, void*, int);   // 0x0000000140BF3D90
 
@@ -129,8 +129,8 @@ int sub_0000000140DE3020(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     D2PurgeStrc tPurge = {};
     sub_0000000140BF1EA0(hUnit, &tPurge.tDamage, nSkillId, nSkillLevel);
     sub_0000000140BF1F90(hUnit, &tPurge.tDamage, nSkillId, nSkillLevel);
-    tPurge.tDamage.tTail.n08 += sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwCalc[0], nSkillId, nSkillLevel);
-    tPurge.tDamage.tTail.n0C += sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwCalc[1], nSkillId, nSkillLevel);
+    tPurge.tDamage.tTail.n08 += sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[0], nSkillId, nSkillLevel);
+    tPurge.tDamage.tTail.n0C += sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[1], nSkillId, nSkillLevel);
     tPurge.tDamage.tHead.wResultFlags |= ptSkill->wResultFlags | 1;
     tPurge.tDamage.tHead.n00 |= ptSkill->dwHitFlags;
     tPurge.tDamage.tHead.n00 |= 32;
@@ -156,7 +156,7 @@ int sub_0000000140DE3020(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tPurge.nOverlay = ptSkill->wTargetOverlay;
     if (!sub_0000000140BF4C70(ptGame, hUnit, (D2SkillsTxt*)ptSkill, nSkillId, nSkillLevel))
     {
-        int nRange = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwAuraRangeCalc, nSkillId, nSkillLevel);
+        int nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraRangeCalc, nSkillId, nSkillLevel);
 #line 2601 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp"
         sub_0000000140BF3D90(ptGame, hUnit, 0, 0, nRange, ptSkill->dwAuraFilter, (void*)&sub_0000000140DE64E0, &tPurge, 0, (void*)__FILE__, __LINE__);
     }

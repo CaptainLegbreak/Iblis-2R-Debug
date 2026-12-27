@@ -9,7 +9,7 @@
 
 struct Object_140B3D720;
 struct Object_140B3D720_3;
-struct Object_140B7FCC0_1;
+struct D2DrlgLevelStrc;
 struct Object_140B64610;
 struct Object_140B64610_1;
 struct Object_140B64610_2;
@@ -65,7 +65,9 @@ void sub_00000001409AC000();   // 0x00000001409AC000
 void* sub_0000000140B3D720(unsigned char, Object_140B3D720*, int, Object_140B3D720_3*, void*);   // 0x0000000140B3D720
 void* sub_0000000140B3DA00(unsigned char, void*, void*, void*, unsigned char);   // 0x0000000140B3DA00
 void sub_0000000140B3E390(void*, int);   // 0x0000000140B3E390
-void* sub_0000000140B7FCC0(unsigned char, Object_140B7FCC0_1*, int, int, int, int, long long, void*, void*, int);   // 0x0000000140B7FCC0
+// iblis: differs the types here are placeholders, and the code is the same
+void* sub_0000000140B7FCC0(unsigned char, D2DrlgLevelStrc*, int, int, int, int, long long, void*, void*, int);   // 0x0000000140B7FCC0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140B818B0(void*, int, int);   // 0x0000000140B818B0
 extern "C" void exit(int);
 
@@ -206,7 +208,7 @@ void sub_0000000140B64610(unsigned char nArg1, Object_140B64610* pArg2)
                 {
                     void* pLocal20 = sub_0000000140B818B0(&pLocal1->n80, nLocal8, nLocal6);
                     void* pLocal21 = pLocal20;
-                    sub_0000000140B7FCC0(nArg1, (Object_140B7FCC0_1*)pArg2, nLocal7, nLocal5, nLocal9, nLocal10, (long long)pLocal12, pLocal14, pLocal21, nLocal4);
+                    sub_0000000140B7FCC0(nArg1, (D2DrlgLevelStrc*)pArg2, nLocal7, nLocal5, nLocal9, nLocal10, (long long)pLocal12, pLocal14, pLocal21, nLocal4);
                 }
             }
         }

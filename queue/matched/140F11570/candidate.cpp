@@ -9,7 +9,6 @@ struct D2GameStrc;
 struct D2QuestDataStrc;
 struct Object_140F11570;
 struct Object_140F11570_1;
-struct Object_140F19830;
 struct UNIT;
 struct Object_140F11570_1
 {
@@ -43,26 +42,34 @@ struct D2QuestDataStrc
     char _unk0x15[0x7];
     unsigned char nStatusFlags;             // 0x1C
     char _unk0x1D[0x3];
-    unsigned char n20;                      // 0x20
+    unsigned char tState;               // 0x20
     char _unk0x21[0x24F];
     void* ap270[1];                         // 0x270
 };
 
 int sub_00000001409A5180(void*, int, int);   // 0x00000001409A5180
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void UnitSetTickCount(UNIT*, unsigned int);   // 0x00000001409F5480
 void UNITS_ChangeAnimMode(UNIT*, int);   // 0x00000001409F82D0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140BC9360(void*, void*);   // 0x0000000140BC9360
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140C07240(void*, void*, int, void*, void*, int, int);   // 0x0000000140C07240
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140C08760(void*, void*, int);   // 0x0000000140C08760
+// iblis: differs the types here are placeholders, and the code is the same
 void SUNIT_AttachSound(UNIT*, unsigned short, UNIT*);   // 0x0000000140C9A500
 D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc*, int);   // 0x0000000140D9F660
 void QUESTS_UnitIterate(D2QuestDataStrc*, int, UNIT*, int(*)(D2GameStrc*,UNIT*,void*), bool);   // 0x0000000140DA0340
 void QUESTS_StateDebug(D2QuestDataStrc*, int, char const*, int);   // 0x0000000140DA06A0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140F18310(D2GameStrc*, UNIT*, void*);   // 0x0000000140F18310
-void sub_0000000140F19830(Object_140F19830*);   // 0x0000000140F19830
+void sub_0000000140F19830(D2QuestDataStrc*);   // 0x0000000140F19830
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140F19E80(void*, void*);   // 0x0000000140F19E80
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140F11570
 int sub_0000000140F11570(Object_140F11570* pObjectParam)
@@ -85,9 +92,9 @@ int sub_0000000140F11570(Object_140F11570* pObjectParam)
     UNIT* pLocal4 = (UNIT*)sub_0000000140C07240(pObjectParam->p00, pObjectParam->hObject, 2, &nLocal3, nullptr, -1, 0);
     if (!pLocal4)
         return 0;
-    Object_140F11570_1* pLocal5 = (Object_140F11570_1*)(&pLocal1->n20);
+    Object_140F11570_1* pLocal5 = (Object_140F11570_1*)(&pLocal1->tState);
     SUNIT_AttachSound(pObjectParam->p10, 52, nullptr);
-    sub_0000000140F19830((Object_140F19830*)pLocal1);
+    sub_0000000140F19830((D2QuestDataStrc*)pLocal1);
     QUESTS_StateDebug(pLocal1, 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp", 0x680);
     pLocal1->ap270[9] = (void*)sub_0000000140F19E80;
     pLocal1->nStatusFlags = 0;

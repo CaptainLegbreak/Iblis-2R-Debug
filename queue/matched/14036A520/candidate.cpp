@@ -6,9 +6,8 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_1409F7650;
-struct Object_1409F7650_1;
 struct UNIT;
+struct Object_1409F7650_1;
 struct Object_14036A520;
 struct Object_14036A520
 {
@@ -34,7 +33,8 @@ int sub_0000000140367E00();   // 0x0000000140367E00
 void sub_000000014036A0A0(UNIT*);   // 0x000000014036A0A0
 void* sub_000000014039C750(int, int);   // 0x000000014039C750
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
-void UNITS_GetCoords(Object_1409F7650*, Object_1409F7650_1*);   // 0x00000001409F7650
+void UNITS_GetCoords(UNIT*, Object_1409F7650_1*);   // 0x00000001409F7650
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014036A520
 void sub_000000014036A520(int nArg1)
@@ -47,6 +47,6 @@ void sub_000000014036A520(int nArg1)
     int nLocal3 = ((Object_14036A520*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n0C;
     ((Object_14036A520*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n70 = nLocal3;
     ((Object_14036A520*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n7C = nArg1;
-    UNITS_GetCoords((Object_1409F7650*)pLocal1, (Object_1409F7650_1*)(&((Object_14036A520*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n74));
+    UNITS_GetCoords((UNIT*)pLocal1, (Object_1409F7650_1*)(&((Object_14036A520*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n74));
     sub_000000014036A0A0((UNIT*)tpOperateUnit);
 }

@@ -6,10 +6,10 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_1409FD9B0;
-struct Object_1409FD9B0
+struct UNIT;
+struct UNIT
 {
-    int n00;                            // 0x00
+    int eType;                          // 0x00
 };
 
 void* PlayerGetChronicleData(void*);   // 0x00000001409FD7D0
@@ -17,11 +17,11 @@ void* PlayerGetChronicleData(void*);   // 0x00000001409FD7D0
 void sub_0000000140B2EC20(void*, unsigned char, int);   // 0x0000000140B2EC20
 
 // 0x00000001409FD9B0
-void sub_00000001409FD9B0(Object_1409FD9B0* pArg1, unsigned char nArg2, int nArg3)
+void sub_00000001409FD9B0(UNIT* pArg1, unsigned char nArg2, int nArg3)
 {
 #line 2322 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
-    D2_ASSERT_TEXT(!pArg1->n00, "playerUnit->eType == UNIT_PLAYER");
-    if (pArg1->n00)
+    D2_ASSERT_TEXT(!pArg1->eType, "playerUnit->eType == UNIT_PLAYER");
+    if (pArg1->eType)
     {
         return;
     }

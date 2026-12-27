@@ -2,9 +2,7 @@
 #include "D2Assert.h"
 
 struct D2SkillListStrc;
-struct Object_1409DDC60;
-struct Object_1409DDC60_1;
-struct Object_1409DDC60_2;
+struct D2SkillStrc;
 struct Object_1409DDC60_3;
 struct UNIT;
 struct Object_1409DDC60_3
@@ -13,39 +11,27 @@ struct Object_1409DDC60_3
     char _unk0x08[0x44];
     int n4C;                                // 0x4C
 };
-struct Object_1409DDC60_2
+struct D2SkillStrc
 {
-    short* p00;                             // 0x00
-    char _unk0x08[0x44];
-    int n4C;                                // 0x4C
-};
-struct Object_1409DDC60_1
-{
-    short* p00;                             // 0x00
-    char _unk0x08[0x44];
-    int n4C;                                // 0x4C
-};
-struct Object_1409DDC60
-{
-    short* p00;                             // 0x00
-    Object_1409DDC60* p08;                  // 0x08
+    short* pSkillsTxt;                  // 0x00
+    D2SkillStrc* pNextSkill;            // 0x08
     char _unk0x10[0x30];
-    int n40;                                // 0x40
+    int n40;                            // 0x40
     char _unk0x44[0x8];
-    int n4C;                                // 0x4C
+    int nOwnerGUID;                     // 0x4C
 };
 struct D2SkillListStrc
 {
-    Object_1409DDC60* p00;                  // 0x00
-    Object_1409DDC60_1* p08;                // 0x08
-    Object_1409DDC60_2* p10;                // 0x10
+    D2SkillStrc* p00;                   // 0x00
+    D2SkillStrc* p08;                   // 0x08
+    D2SkillStrc* p10;                   // 0x10
     Object_1409DDC60_3* p18;                // 0x18
 };
 
 extern char g_0000000149E91180[];   // 0x0000000149E91180
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 int sub_00000001409D40C0(unsigned char, int);   // 0x00000001409D40C0
-void sub_00000001409D4120(void*, int, unsigned char);   // 0x00000001409D4120
+void SKILLS_RefreshSkill(void*, int, unsigned char);   // 0x00000001409D4120
 void sub_00000001409D52D0(UNIT*, int, int);   // 0x00000001409D52D0
 void sub_00000001409D53C0(UNIT*, int, int);   // 0x00000001409D53C0
 void sub_00000001409E5F20(void*, void*);   // 0x00000001409E5F20
@@ -75,7 +61,7 @@ void sSkillsRemoveSkill(UNIT* hUnit, int nArg2, int nArg3, void* pArg4, int nArg
         D2_ASSERT(ptInfo);
         return;
     }
-    Object_1409DDC60* ptSkill = ptInfo->p00;
+    D2SkillStrc* ptSkill = ptInfo->p00;
     if (!ptSkill)
     {
         int nLocal3 = UnitGetClassEx(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 902);
@@ -87,25 +73,25 @@ void sSkillsRemoveSkill(UNIT* hUnit, int nArg2, int nArg3, void* pArg4, int nArg
     }
     int nLocal5 = sub_00000001409D40C0(UnitGetGameVersion((UNIT const*)hUnit), nArg2);
     if (nLocal5 != 0)
-        STATES_ToggleState(hUnit, nLocal5, 0);
-    Object_1409DDC60_1* pLocal6 = ptInfo->p08;
-    int nLocal7 = pLocal6 ? *pLocal6->p00 : 0;
-    if (pLocal6 && nArg2 == nLocal7 && pLocal6->n4C == -1)
+        SKILLS_GetPassiveState(hUnit, nLocal5, 0);
+    D2SkillStrc* pLocal6 = ptInfo->p08;
+    int nLocal7 = pLocal6 ? *pLocal6->pSkillsTxt : 0;
+    if (pLocal6 && nArg2 == nLocal7 && pLocal6->nOwnerGUID == -1)
         sub_00000001409D52D0(hUnit, 0, -1);
-    Object_1409DDC60_2* pLocal8 = ptInfo->p10;
-    int nLocal9 = pLocal8 ? *pLocal8->p00 : 0;
-    if (pLocal8 && nArg2 == nLocal9 && pLocal8->n4C == -1)
+    D2SkillStrc* pLocal8 = ptInfo->p10;
+    int nLocal9 = pLocal8 ? *pLocal8->pSkillsTxt : 0;
+    if (pLocal8 && nArg2 == nLocal9 && pLocal8->nOwnerGUID == -1)
         sub_00000001409D53C0(hUnit, 0, -1);
     Object_1409DDC60_3* pLocal10 = ptInfo->p18;
     if (pLocal10 && nArg2 == *pLocal10->p00 && pLocal10->n4C == -1)
         ptInfo->p18 = nullptr;
-    Object_1409DDC60* pLocal11 = nullptr;
+    D2SkillStrc* pLocal11 = nullptr;
     while (ptSkill)
     {
-        if (*ptSkill->p00 == nArg2 && ptSkill->n4C == -1)
+        if (*ptSkill->pSkillsTxt == nArg2 && ptSkill->nOwnerGUID == -1)
             break;
         pLocal11 = ptSkill;
-        ptSkill = ptSkill->p08;
+        ptSkill = ptSkill->pNextSkill;
     }
     if (ptSkill)
     {
@@ -114,11 +100,11 @@ void sSkillsRemoveSkill(UNIT* hUnit, int nArg2, int nArg3, void* pArg4, int nArg
         if (nArg3 == 0 || ptSkill->n40 <= 0)
         {
             if (pLocal11)
-                pLocal11->p08 = ptSkill->p08;
+                pLocal11->pNextSkill = ptSkill->pNextSkill;
             else
-                ptInfo->p00 = ptSkill->p08;
+                ptInfo->p00 = ptSkill->pNextSkill;
             sub_00000001409E5F20(g_0000000149E91180, ptSkill);
         }
     }
-    sub_00000001409D4120(hUnit, nArg2, 0);
+    SKILLS_RefreshSkill(hUnit, nArg2, 0);
 }

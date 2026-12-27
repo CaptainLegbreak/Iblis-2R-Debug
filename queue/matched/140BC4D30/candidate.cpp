@@ -6,9 +6,9 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_140BC4D30;
+struct D2GameStrc;
 struct Object_140BC4D30_1;
-struct Object_140BC4D30
+struct D2GameStrc
 {
     char _unk0x00[0x190];
     unsigned char n190;                 // 0x190
@@ -28,7 +28,7 @@ void* sub_0000000140B9AAF0();   // 0x0000000140B9AAF0
 // 0x0000000140BC4D30
 void* sub_0000000140BC4D30(int nArg1)
 {
-    Object_140BC4D30* ptGame = (Object_140BC4D30*)sub_0000000140B9AAF0();
+    D2GameStrc* ptGame = (D2GameStrc*)sub_0000000140B9AAF0();
 #line 106 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\Debug.cpp"
     D2_ASSERT_TEXT(ptGame, "ptGame");
     void* pLocal3 = &ptGame->n190;

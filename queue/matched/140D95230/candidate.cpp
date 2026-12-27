@@ -7,7 +7,7 @@ struct Object_140D95230;
 struct Object_140D95230_1;
 struct Object_140D95230_2;
 struct Object_140D95230_3;
-struct Object_140D99D20;
+struct D2GameStrc;
 struct Object_140D95230_3
 {
     int n00;                                // 0x00
@@ -33,12 +33,15 @@ struct Object_140D95230
 
 extern Object_140D95230_3 g_00000001499D7810[];   // 0x00000001499D7810
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 void* sub_000000014090B9F0(void*, void*);   // 0x000000014090B9F0
-void* sub_0000000140D99D20(Object_140D99D20*, void*);   // 0x0000000140D99D20
+// iblis: differs the types here are placeholders, and the code is the same
+void* sub_0000000140D99D20(D2GameStrc*, void*);   // 0x0000000140D99D20
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140D95230
-int sub_0000000140D95230(Object_140D99D20* pArg1, void* pArg2, Object_140D95230* pArg3, int nArg4)
+int sub_0000000140D95230(D2GameStrc* pArg1, void* pArg2, Object_140D95230* pArg3, int nArg4)
 {
     if (pArg3->n08 >= pArg3->n0C * 10)
     {

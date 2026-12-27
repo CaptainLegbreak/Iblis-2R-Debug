@@ -2,11 +2,11 @@
 
 struct ROOM;
 struct UNIT;
-struct Object_140F289C0;
-struct Object_140F289C0
+struct D2GameStrc;
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 
 int RoomGetLevelID(void*);   // 0x000000014090C630
@@ -19,7 +19,7 @@ void* sub_0000000140BC9360(void*, void*);   // 0x0000000140BC9360
 // iblis: differs the object is seen here through a placeholder type of this unit
 
 // 0x0000000140F289C0
-void ACT4Q1_UnitIterate_SetPrimaryGoalDone(Object_140F289C0* pArg1, void* pArg2, void* pArg3)
+void ACT4Q1_UnitIterate_SetPrimaryGoalDone(D2GameStrc* pArg1, void* pArg2, void* pArg3)
 {
     void* pLocal1 = sub_0000000140BC9360(pArg1, pArg2);
     if (sub_00000001409A5180((void**)pLocal1, 25, 0) == 1 || sub_00000001409A5180((void**)pLocal1, 25, 1))
@@ -32,7 +32,7 @@ void ACT4Q1_UnitIterate_SetPrimaryGoalDone(Object_140F289C0* pArg1, void* pArg2,
         return;
     }
     int nLocal3 = RoomGetLevelID((ROOM*)pLocal2);
-    if (!nLocal3 || sub_00000001409A5C40(pArg1->n106, nLocal3) != 3)
+    if (!nLocal3 || sub_00000001409A5C40(pArg1->gameVersion, nLocal3) != 3)
     {
         return;
     }

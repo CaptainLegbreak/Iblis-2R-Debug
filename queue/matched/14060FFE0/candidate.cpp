@@ -2,9 +2,8 @@
 
 struct D2DynamicPathStrc;
 struct D2SeedStrc;
-struct Object_1409FBE30;
-struct ROOM;
 struct UNIT;
+struct ROOM;
 struct Object_14060FFE0;
 struct Object_14060FFE0
 {
@@ -30,7 +29,8 @@ unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
-bool sub_00000001409FBE30(Object_1409FBE30*);   // 0x00000001409FBE30
+bool sub_00000001409FBE30(UNIT*);   // 0x00000001409FBE30
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned short COLLISION_CheckMask(ROOM*, int, int, int);   // 0x0000000140A35560
 
 extern int g_0000000145C54518[];   // 0x0000000145C54518
@@ -66,7 +66,7 @@ void sub_000000014060FFE0(void* pArg1, int nArg2, int nArg3)
         int nLocal8;
         if (sub_00000001409E86B0((D2DynamicPathStrc*)pLocal7))
         {
-            nLocal8 = sub_00000001409FBE30((Object_1409FBE30*)pArg1) >> 3;
+            nLocal8 = sub_00000001409FBE30((UNIT*)pArg1) >> 3;
             nLocal8 = nLocal8 + sub_0000000140491090((D2SeedStrc*)pLocal1, 7) - 3;
             nLocal8 &= 7;
         }

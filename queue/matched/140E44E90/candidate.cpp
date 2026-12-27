@@ -3,10 +3,9 @@
 
 struct D2StatListStrc;
 struct D2UnitStrc;
-struct Object_1401B5340;
-struct Object_140C1E5D0;
-struct Object_140E448C0;
 struct UNIT;
+struct D2DamageStrc;
+struct D2SkillStrc;
 struct D2GameStrc
 {
     char _unk0x000[0x106];
@@ -87,20 +86,26 @@ struct D2DamageStrc
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
-void* sub_0000000140E448C0(D2GameStrc*, UNIT*, Object_140E448C0*);   // 0x0000000140E448C0
+void* sub_0000000140E448C0(D2GameStrc*, UNIT*, D2SkillStrc*);   // 0x0000000140E448C0
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned short sub_0000000140C1EC00(D2GameStrc*, UNIT*, UNIT*, int, unsigned char, int);   // 0x0000000140C1EC00
 int sub_00000001409D68B0(UNIT*, int, int);   // 0x00000001409D68B0
 int UNITS_GetHitClass(void*);   // 0x00000001409FE640
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BF1F90(UNIT*, D2DamageStrc*, int, int);   // 0x0000000140BF1F90
-void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, Object_140C1E5D0*, unsigned char);   // 0x0000000140C1E5D0
+void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, D2DamageStrc*, unsigned char);   // 0x0000000140C1E5D0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140E44C90(D2GameStrc*, UNIT*, UNIT*, int, int, D2DamageStrc*);   // 0x0000000140E44C90
 bool Drain(D2GameStrc*, UNIT*, UNIT*, int, unsigned char);   // 0x0000000140C1E780
 int DataTablesGetNumOverlays(unsigned char);   // 0x0000000140506D40
 void UNITS_SetOverlay(void*, unsigned int, int);   // 0x00000001409FFC40
+// iblis: differs the types here are placeholders, and the code is the same
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int sub_00000001409160B0_Forward(UNIT*, void*);   // 0x00000001409160B0
 void sub_00000001409147C0(unsigned char, void*);   // 0x00000001409147C0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E44E90
 int SKILLS_ApplyLeapAttackDamage(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel)
@@ -113,7 +118,7 @@ int SKILLS_ApplyLeapAttackDamage(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, 
     D2_ASSERT(hSkill);
     if (!hSkill)
         return 0;
-    UNIT* hTarget = (UNIT*)sub_0000000140E448C0(ptGame, hUnit, (Object_140E448C0*)hSkill);
+    UNIT* hTarget = (UNIT*)sub_0000000140E448C0(ptGame, hUnit, (D2SkillStrc*)hSkill);
     if (!hTarget)
         return 0;
     D2DamageStrc tDamage = {};
@@ -123,10 +128,10 @@ int SKILLS_ApplyLeapAttackDamage(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, 
         tDamage.tHead.wResultFlags |= 8;
         tDamage.tTail.nHitClass = UNITS_GetHitClass(hUnit);
         tDamage.tHead.n00 |= 32;
-        tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+        tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
         if (ptSkillsTxt->n284 > 0)
         {
-            tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[3], nSkillId, nSkillLevel);
+            tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[3], nSkillId, nSkillLevel);
             if (tDamage.tTail.n34 > 0)
                 tDamage.tTail.b31 = ptSkillsTxt->n284;
         }
@@ -134,7 +139,7 @@ int SKILLS_ApplyLeapAttackDamage(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, 
         unsigned char nSrcDamage = ptSkillsTxt->nSrcDamage;
         if (!nSrcDamage)
             nSrcDamage = 128;
-        sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (Object_140C1E5D0*)&tDamage, nSrcDamage);
+        sub_0000000140C1E5D0(ptGame, hUnit, hTarget, (D2DamageStrc*)&tDamage, nSrcDamage);
         sub_0000000140E44C90(ptGame, hUnit, hTarget, nSkillId, nSkillLevel, &tDamage);
         Drain(ptGame, hUnit, hTarget, 0, true);
         if (ptSkillsTxt->wTargetOverlay > 0 && ptSkillsTxt->wTargetOverlay <= DataTablesGetNumOverlays(ptGame->gameVersion))

@@ -8,14 +8,10 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2DynamicPathStrc;
-struct Object_140A66A10_1;
-struct Object_140A66B70;
 struct Object_140A66B70_3;
-struct Object_140A66DD0;
 struct UNIT;
 struct Object_140A66E60;
 struct Object_140A66E60_1;
-struct Object_140A66E60_6;
 struct D2Coord
 {
     unsigned short wX;                  // 0x00
@@ -69,11 +65,11 @@ struct Object_140A66E60_1
 {
     int n00;                            // 0x00
 };
-struct Object_140A66E60_6
+struct UNIT
 {
-    int n00;                            // 0x00
+    int eType;                          // 0x00
     char _unk0x04[0x4];
-    int n08;                            // 0x08
+    int dwId;                           // 0x08
 };
 
 extern unsigned char g_0000000149947545;   // 0x0000000149947545
@@ -93,23 +89,26 @@ int PATH_ComputeSquaredDistance(int, int, int, int);   // 0x00000001409EA270
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int sub_0000000140A65B80(UNIT*, int);   // 0x0000000140A65B80
-int sub_0000000140A66A10(Object_140A66A10_1*, D2FixedCoord*);   // 0x0000000140A66A10
+int sub_0000000140A66A10(D2DynamicPathStrc*, D2FixedCoord*);   // 0x0000000140A66A10
 // iblis: differs the records it takes are written out in this unit
-int sub_0000000140A66B70(Object_140A66B70*, D2FixedCoord, D2FixedCoord*, Object_140A66B70_3*);   // 0x0000000140A66B70
+int sub_0000000140A66B70(D2DynamicPathStrc*, D2FixedCoord, D2FixedCoord*, Object_140A66B70_3*);   // 0x0000000140A66B70
 // iblis: differs the records it takes are written out in this unit
-int sub_0000000140A66DD0(Object_140A66DD0*, UNIT*);   // 0x0000000140A66DD0
+int sub_0000000140A66DD0(D2DynamicPathStrc*, UNIT*);   // 0x0000000140A66DD0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AD31A0(D2Coord, D2Coord, D2Coord*, int, float*);   // 0x0000000140AD31A0
 // iblis: differs the records it takes are written out in this unit
 void sub_0000000140AD4140(void*);   // 0x0000000140AD4140
+// iblis: differs the types here are placeholders, and the code is the same
 D2Vector sub_0000000140B085C0(D2Coord);   // 0x0000000140B085C0
 // iblis: differs the records it takes are written out in this unit
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x0000000140A66E60
 int sub_0000000140A66E60(Object_140A66E60* pArg1, D2FixedCoord* pArg2, Object_140A66E60_1* pArg3)
 {
-    Object_140A66E60_6* pLocal1 = (Object_140A66E60_6*)pArg1->p40;
+    UNIT* pLocal1 = (UNIT*)pArg1->p40;
     pArg1->n68 = 0;
     pArg3->n00 = 0;
     int nLocal2 = pArg1->n48 & 0x40000;
@@ -122,7 +121,7 @@ int sub_0000000140A66E60(Object_140A66E60* pArg1, D2FixedCoord* pArg2, Object_14
         return 0;
     }
     D2FixedCoord tDelta;
-    int nLocal3 = sub_0000000140A66A10((Object_140A66A10_1*)pArg1, &tDelta);
+    int nLocal3 = sub_0000000140A66A10((D2DynamicPathStrc*)pArg1, &tDelta);
     D2FixedCoord tPosition = pArg1->tPosition;
     D2FixedCoord tNext;
     tNext.nX = tPosition.nX + tDelta.nX;
@@ -146,13 +145,13 @@ int sub_0000000140A66E60(Object_140A66E60* pArg1, D2FixedCoord* pArg2, Object_14
                 --pArg1->nBC;
             }
         }
-        if (sub_0000000140A66B70((Object_140A66B70*)pArg1, tDelta, pArg2, (Object_140A66B70_3*)pArg3))
+        if (sub_0000000140A66B70((D2DynamicPathStrc*)pArg1, tDelta, pArg2, (Object_140A66B70_3*)pArg3))
         {
-            if (sub_0000000140A66DD0((Object_140A66DD0*)pArg1, (UNIT*)pLocal1))
+            if (sub_0000000140A66DD0((D2DynamicPathStrc*)pArg1, (UNIT*)pLocal1))
             {
                 pArg1->tPosition = *pArg2;
                 unsigned char nLocal6 = 0;
-                bool nLocal7 = g_0000000149947545 && pLocal1->n00 == 1 && pArg1->nB8 >= 0 && pArg1->n380 > 0;
+                bool nLocal7 = g_0000000149947545 && pLocal1->eType == 1 && pArg1->nB8 >= 0 && pArg1->n380 > 0;
                 if (nLocal7)
                 {
                     D2Coord tSuggested = pArg1->a2B8[pArg1->n380 - 1];
@@ -186,11 +185,11 @@ int sub_0000000140A66E60(Object_140A66E60* pArg1, D2FixedCoord* pArg2, Object_14
                     D2Vector tStepVector = sub_0000000140B085C0(tStep);
                     if (!nType)
                     {
-                                                LogWrite("Path", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Step.cpp", 663, "Repathing %s player %lu from coordinate (%d, %d) to target coordinate (%lu, %lu)", pArg1->n48 & 16 ? (void*)"client" : (void*)"server", pLocal1->n08, sub_00000001409E8C20(pArg1), sub_00000001409E8C70(pArg1), tLast.wX, tLast.wY);
+                                                LogWrite("Path", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Step.cpp", 663, "Repathing %s player %lu from coordinate (%d, %d) to target coordinate (%lu, %lu)", pArg1->n48 & 16 ? (void*)"client" : (void*)"server", pLocal1->dwId, sub_00000001409E8C20(pArg1), sub_00000001409E8C70(pArg1), tLast.wX, tLast.wY);
                         int nLocal11 = 4;
                         if (!pArg1->p70 || PATH_ComputeSquaredDistance(tLast.wX, tLast.wY, UnitGetGameX((UNIT*)pArg1->p70), (unsigned int)UnitGetGameY((UNIT*)pArg1->p70) <= 4))
                         {
-                            LogWrite("Path", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Step.cpp", 676, "Using existing path as suggestion when repathing %s player %lu", pArg1->n48 & 16 ? (void*)"client" : (void*)"server", pLocal1->n08);
+                            LogWrite("Path", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Step.cpp", 676, "Using existing path as suggestion when repathing %s player %lu", pArg1->n48 & 16 ? (void*)"client" : (void*)"server", pLocal1->dwId);
                             D2Coord nLocal12 = sub_00000001409E8CC0(pArg1);
                             pArg1->n2B4 = nLocal12;
                             int newPathLength = pArg1->n34 - pArg1->n30;
@@ -211,7 +210,7 @@ int sub_0000000140A66E60(Object_140A66E60* pArg1, D2FixedCoord* pArg2, Object_14
                         D2Vector tNewWay = sub_0000000140388C40(tNewVector, tCurrentVector);
                         if (-1.1920929e-07f > sub_0000000140508DE0(tNewWay, tOldWay))
                         {
-                            LogWrite("Path", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Step.cpp", 708, "Invalidating new repath results for %s player %lu, because they move the player backward", pArg1->n48 & 16 ? (void*)"client" : (void*)"server", pLocal1->n08);
+                            LogWrite("Path", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Step.cpp", 708, "Invalidating new repath results for %s player %lu, because they move the player backward", pArg1->n48 & 16 ? (void*)"client" : (void*)"server", pLocal1->dwId);
                             bValid = 0;
                         }
                         else
@@ -221,7 +220,7 @@ int sub_0000000140A66E60(Object_140A66E60* pArg1, D2FixedCoord* pArg2, Object_14
                             float fLocal18 = 2.0f;
                             if (fDeviation > 2.0f)
                             {
-                                LogWrite("Path", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Step.cpp", 727, "Invalidating new repath results for %s player %lu, because the immediate path deviates too much", pArg1->n48 & 16 ? (void*)"client" : (void*)"server", pLocal1->n08);
+                                LogWrite("Path", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Step.cpp", 727, "Invalidating new repath results for %s player %lu, because the immediate path deviates too much", pArg1->n48 & 16 ? (void*)"client" : (void*)"server", pLocal1->dwId);
                                 bValid = 0;
                             }
                         }

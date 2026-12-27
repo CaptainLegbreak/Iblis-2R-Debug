@@ -3,15 +3,15 @@
 struct D2ClientStrc;
 struct UNIT;
 struct Object_140BB8C10;
-struct Object_140BB8C10_1;
+struct D2GameStrc;
 struct Object_140BB8C10
 {
     long long _unk0x00[10];
 };
-struct Object_140BB8C10_1
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 
 void* sub_00000001409D4BD0(UNIT*, int);   // 0x00000001409D4BD0
@@ -27,7 +27,7 @@ extern "C" unsigned long long strlen(const char*);
 extern "C" char* strtok(char*, const char*);
 
 // 0x0000000140BB8C10
-int sub_0000000140BB8C10(Object_140BB8C10_1* pArg1, void* pArg2, void* pArg3)
+int sub_0000000140BB8C10(D2GameStrc* pArg1, void* pArg2, void* pArg3)
 {
     void* pLocal1 = (void*)"Usage: Sadd=\"Skill Name\"[,Level]";
     void* pLocal2 = (void*)"Error: Unknown Skill Name: ";
@@ -49,7 +49,7 @@ int sub_0000000140BB8C10(Object_140BB8C10_1* pArg1, void* pArg2, void* pArg3)
     {
         nLocal6 = sub_0000000143A6B4B0((char const*)pLocal5);
     }
-    int nLocal7 = sub_0000000140BB85A0(pArg1->n106, pLocal4);
+    int nLocal7 = sub_0000000140BB85A0(pArg1->gameVersion, pLocal4);
     if (nLocal7 != -1)
     {
         sub_00000001409D4BD0((UNIT*)pArg2, nLocal7);

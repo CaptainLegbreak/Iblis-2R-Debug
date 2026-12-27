@@ -9,27 +9,27 @@ struct Object_1409DE080_2;
 struct UNIT;
 struct Object_1409DE080_2
 {
-    D2SkillsTxt* p00;                       // 0x00
-    Object_1409DE080_2* p08;                // 0x08
+    D2SkillsTxt* pSkillsTxt;            // 0x00
+    Object_1409DE080_2* pNextSkill;     // 0x08
     int n10;                                // 0x10
     char _unk0x14[0x2C];
     int n40;                                // 0x40
     char _unk0x44[0x8];
-    int n4C;                                // 0x4C
-    int n50;                                // 0x50
+    int nOwnerGUID;                     // 0x4C
+    int nCharges;                       // 0x50
     int n54;                                // 0x54
 };
 struct Object_1409DE080_1
 {
-    short* p00;                             // 0x00
+    short* pSkillsTxt;                  // 0x00
     char _unk0x08[0x44];
-    int n4C;                                // 0x4C
+    int nOwnerGUID;                     // 0x4C
 };
 struct Object_1409DE080
 {
-    short* p00;                             // 0x00
+    short* pSkillsTxt;                  // 0x00
     char _unk0x08[0x44];
-    int n4C;                                // 0x4C
+    int nOwnerGUID;                     // 0x4C
 };
 struct D2SkillsTxt
 {
@@ -73,11 +73,11 @@ void sub_00000001409DE080(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int nArg
     {
         Object_1409DE080* pLocal3 = pLocal2->p08;
         Object_1409DE080_1* pLocal4 = pLocal2->p10;
-        int nLocal5 = *pLocal3->p00;
-        int nLocal6 = *pLocal4->p00;
-        if (nArg3 == nLocal5 && pLocal3->n4C == nArg2)
+        int nLocal5 = *pLocal3->pSkillsTxt;
+        int nLocal6 = *pLocal4->pSkillsTxt;
+        if (nArg3 == nLocal5 && pLocal3->nOwnerGUID == nArg2)
             sub_00000001409D52D0(pArg1, 0, -1);
-        if (nArg3 == nLocal6 && pLocal4->n4C == nArg2)
+        if (nArg3 == nLocal6 && pLocal4->nOwnerGUID == nArg2)
             sub_00000001409D53C0(pArg1, 0, -1);
         if (pLocal2->p18 && nArg3 == sub_00000001409D54B0(pLocal2->p18, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0x4E5))
             pLocal2->p18 = nullptr;
@@ -85,17 +85,17 @@ void sub_00000001409DE080(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int nArg
         Object_1409DE080_2* pLocal8 = nullptr;
         while (pLocal7)
         {
-            if (pLocal7->n4C == nArg2 && pLocal7->p00 == pLocal1)
+            if (pLocal7->nOwnerGUID == nArg2 && pLocal7->pSkillsTxt == pLocal1)
             {
                 if (pLocal8)
-                    pLocal8->p08 = pLocal7->p08;
+                    pLocal8->pNextSkill = pLocal7->pNextSkill;
                 else
-                    pLocal2->p00 = pLocal7->p08;
+                    pLocal2->p00 = pLocal7->pNextSkill;
                 sub_00000001409E5F20(g_0000000149E91180, pLocal7);
                 return;
             }
             pLocal8 = pLocal7;
-            pLocal7 = pLocal7->p08;
+            pLocal7 = pLocal7->pNextSkill;
         }
         return;
     }
@@ -103,19 +103,19 @@ void sub_00000001409DE080(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int nArg
     Object_1409DE080_2* pLocal10 = nullptr;
     while (pLocal9)
     {
-        if (pLocal9->n4C == nArg2 && pLocal9->p00 == pLocal1)
+        if (pLocal9->nOwnerGUID == nArg2 && pLocal9->pSkillsTxt == pLocal1)
         {
             pLocal9->n54 = 1;
             pLocal9->n40 = nArg4;
-            pLocal9->n50 = nArg5;
+            pLocal9->nCharges = nArg5;
             return;
         }
         pLocal10 = pLocal9;
-        pLocal9 = pLocal9->p08;
+        pLocal9 = pLocal9->pNextSkill;
     }
     Object_1409DE080_2* pLocal11 = (Object_1409DE080_2*)sub_00000001409E2E40(g_0000000149E91180);
     sub_00000001403361E0(pLocal11, (void*)88);
-    pLocal11->p00 = pLocal1;
+    pLocal11->pSkillsTxt = pLocal1;
     switch (Byte(pLocal1->c30))
     {
     case Byte(7):
@@ -130,12 +130,12 @@ void sub_00000001409DE080(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int nArg
     }
     pLocal11->n54 = 1;
     pLocal11->n40 = nArg4;
-    pLocal11->n50 = nArg5;
-    pLocal11->n4C = nArg2;
-    pLocal11->p08 = nullptr;
+    pLocal11->nCharges = nArg5;
+    pLocal11->nOwnerGUID = nArg2;
+    pLocal11->pNextSkill = nullptr;
     if (pLocal10)
     {
-        pLocal10->p08 = pLocal11;
+        pLocal10->pNextSkill = pLocal11;
         return;
     }
     pLocal2->p00 = pLocal11;

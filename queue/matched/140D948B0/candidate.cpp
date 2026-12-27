@@ -3,7 +3,6 @@
 
 struct D2CoordStrc;
 struct D2GameStrc;
-struct Object_140D99D20;
 struct ROOM;
 struct UNIT;
 struct D2CoordStrc
@@ -14,13 +13,17 @@ struct D2CoordStrc
 };
 
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 void UNITS_GetCoords(UNIT*, D2CoordStrc*);   // 0x00000001409F7650
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void sub_0000000140C98E50(int, int, int, int, D2GameStrc*, UNIT*, unsigned short, int, int, void*);   // 0x0000000140C98E50
-void* sub_0000000140D99D20(Object_140D99D20*, void*);   // 0x0000000140D99D20
+// iblis: differs the types here are placeholders, and the code is the same
+void* sub_0000000140D99D20(D2GameStrc*, void*);   // 0x0000000140D99D20
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140D948B0
-void sub_0000000140D948B0(Object_140D99D20* pArg1, UNIT* pArg2)
+void sub_0000000140D948B0(D2GameStrc* pArg1, UNIT* pArg2)
 {
     ROOM* hRoom = UnitGetRoom(pArg2);
     unsigned int nLocal1 = sub_0000000140491090(sub_0000000140D99D20(pArg1, hRoom), 100);

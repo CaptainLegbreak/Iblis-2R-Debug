@@ -11,7 +11,6 @@ struct D2SeedStrc;
 struct D2SkillsTxt;
 struct UNIT;
 struct Object_140B1F0E0;
-struct Object_140B1F0E0_1;
 struct Object_140B1F0E0
 {
     char _unk0x00[0x4];
@@ -19,7 +18,7 @@ struct Object_140B1F0E0
     int n08;                            // 0x08
     int n0C;                            // 0x0C
 };
-struct Object_140B1F0E0_1
+struct D2DataTablesStrc
 {
     char _unk0x00[0x14D0];
     int n14D0;                          // 0x14D0
@@ -106,7 +105,7 @@ int ITEMMODS_AssignChargedSkill(unsigned char nArg1, int nArg2, void* pArg3, voi
     int nLocal8 = sub_0000000140A20210(ITEMS_GetItemSeed((UNIT*)pArg4), (int)(nLocal6 - nLocal6 / 8));
     int nLocal9 = nLocal8 + nLocal6 / 8 + 1;
     void* pLocal10 = sItemModsGetStatList((UNIT*)pArg3, (UNIT*)pArg4, nArg8, nArg9);
-    Object_140B1F0E0_1* pLocal11 = (Object_140B1F0E0_1*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal11 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     int nLocal12 = (nLocal1 << pLocal11->n14D0) + (nLocal3 & pLocal11->n14D4);
     int nLocal13 = (nLocal6 << 8) + (nLocal9 & 255);
     StatListSetStat(nArg1, pLocal10, nArg6, nLocal13, *(unsigned short*)((char*)&nLocal12 + 0));

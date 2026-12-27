@@ -2,7 +2,6 @@
 
 struct D2SkillListStrc;
 struct D2UnitStrc;
-struct Object_1409D4970;
 struct Object_1409F4B40;
 struct UNIT;
 
@@ -17,7 +16,9 @@ void* sub_00000001406014D0(void*, void*, int, int);   // 0x00000001406014D0
 void* sub_0000000140601530(int, UNIT*, int, int, unsigned char);   // 0x0000000140601530
 void sub_0000000140650900(D2UnitStrc*);   // 0x0000000140650900
 void* sub_00000001409D4920(void*);   // 0x00000001409D4920
-void* sub_00000001409D4970(Object_1409D4970*);   // 0x00000001409D4970
+// iblis: differs the types here are placeholders, and the code is the same
+void* sub_00000001409D4970(D2SkillListStrc*);   // 0x00000001409D4970
+// iblis: differs the types here are placeholders, and the code is the same
 int SkillsGetItemId(void*);   // 0x00000001409D51D0
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
@@ -47,7 +48,7 @@ void sub_00000001404CFFE0(unsigned char nArg1)
         void* pLocal6 = sub_0000000140A6C8B0(pLocal2, 11);
         void* pLocal7 = sub_0000000140A6C8B0(pLocal2, 12);
         void* pLocal8 = sub_00000001409D4920(pLocal3);
-        void* pLocal9 = sub_00000001409D4970((Object_1409D4970*)pLocal3);
+        void* pLocal9 = sub_00000001409D4970((D2SkillListStrc*)pLocal3);
         if (sub_00000001404032B0(22))
         {
             sub_00000001405531B0((UNIT*)pLocal5, (UNIT*)pLocal7, (UNIT*)pLocal4, (UNIT*)pLocal6);

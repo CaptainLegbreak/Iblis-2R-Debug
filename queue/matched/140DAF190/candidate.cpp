@@ -1,8 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_140C99A20;
-struct ROOM;
 struct UNIT;
+struct ROOM;
 struct Object_140DAF190;
 struct Object_140DAF190_1;
 struct Object_140DAF190_2;
@@ -48,7 +47,8 @@ ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void sub_0000000140B157D0(void*, void*, unsigned char, int);   // 0x0000000140B157D0
 void sub_0000000140B15820(void*, void*, unsigned short, int);   // 0x0000000140B15820
 void sub_0000000140B15870(void*, void*, int, int);   // 0x0000000140B15870
-void* sub_0000000140C99A20(Object_140C99A20*);   // 0x0000000140C99A20
+void* sub_0000000140C99A20(UNIT*);   // 0x0000000140C99A20
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140DAF190
 void sub_0000000140DAF190(Object_140DAF190_1* pArg1, void* pArg2, Object_140DAF190_5* pArg3)
@@ -68,7 +68,7 @@ void sub_0000000140DAF190(Object_140DAF190_1* pArg1, void* pArg2, Object_140DAF1
             {
                 nLocal6 = (short)RoomGetLevelID(pLocal7);
             }
-            pLocal2 = sub_0000000140C99A20((Object_140C99A20*)pLocal2);
+            pLocal2 = sub_0000000140C99A20((UNIT*)pLocal2);
             if (pArg1->p00->n00 < 6 && pArg1->p00->n00 != nLocal5)
             {
                 continue;

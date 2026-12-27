@@ -5,7 +5,7 @@ struct Classic;
 struct D2InventoryStrc;
 struct D2PlayerInfoStrc;
 struct D2SkillStrc;
-struct Object_140C82C40;
+struct D2ClientStrc;
 struct UNIT;
 // iblis: std:c++17
 enum class GameVersion : unsigned char
@@ -47,7 +47,8 @@ const char* GetSysErrorEnumName(int);   // 0x0000000140C87550
 
 int ClientGetClassId(void*);   // 0x0000000140C83200
 void* ClientGetPlayerName(void*);   // 0x0000000140C831A0
-void sub_0000000140C82C40(Object_140C82C40*, UNIT*);   // 0x0000000140C82C40
+void sub_0000000140C82C40(D2ClientStrc*, UNIT*);   // 0x0000000140C82C40
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BCAF90(D2GameStrc*, D2ClientStrc*, UNIT**, void*, int, int);   // 0x0000000140BCAF90
 // iblis: differs the records it takes are written out in this unit
 int ClientTestFlag(D2ClientStrc*, unsigned short);   // 0x0000000140C83360
@@ -113,14 +114,14 @@ int sub_0000000140C85800_AddPlayerToGame(D2ClientStrc* hClient, D2GameStrc* ptGa
     {
         eError = 24;
         LOGMANAGER_LogWritePrefixedLine(&g_0000000145D2A929, "[PLAYER CREATE]  ClientAddPlayerToGame()  Error Creating:%s  Error:%d=%s", ClientGetPlayerName(hClient), eError, GetSysErrorEnumName(eError));
-        sub_0000000140C82C40((Object_140C82C40 *)hClient, nullptr);
+        sub_0000000140C82C40((D2ClientStrc *)hClient, nullptr);
         return eError;
     }
     eError = sub_0000000140BCAF90(ptGame, hClient, &hPlayer, pSave, nSaveSize, nFlags);
     if (eError)
     {
         LOGMANAGER_LogWritePrefixedLine(&g_0000000145D2A92A, "[PLAYER LOAD]  ClientAddPlayerToGame()  Error Loading:%s  Error:%d=%s", ClientGetPlayerName(hClient), eError, GetSysErrorEnumName(eError));
-        sub_0000000140C82C40((Object_140C82C40 *)hClient, nullptr);
+        sub_0000000140C82C40((D2ClientStrc *)hClient, nullptr);
         return eError;
     }
     switch (hClient->nVersion)
@@ -128,44 +129,44 @@ int sub_0000000140C85800_AddPlayerToGame(D2ClientStrc* hClient, D2GameStrc* ptGa
     case 1:
         if (ptGame->gameVersion != GameVersion::Classic)
         {
-            sub_0000000140C82C40((Object_140C82C40 *)hClient, nullptr);
+            sub_0000000140C82C40((D2ClientStrc *)hClient, nullptr);
             return 33;
         }
         break;
     case 2:
         if (ptGame->gameVersion != GameVersion::Expansion)
         {
-            sub_0000000140C82C40((Object_140C82C40 *)hClient, nullptr);
+            sub_0000000140C82C40((D2ClientStrc *)hClient, nullptr);
             return 24;
         }
         break;
     case 3:
         if (ptGame->gameVersion != GameVersion::Warlock)
         {
-            sub_0000000140C82C40((Object_140C82C40 *)hClient, nullptr);
+            sub_0000000140C82C40((D2ClientStrc *)hClient, nullptr);
             return 32;
         }
         break;
     default:
-        sub_0000000140C82C40((Object_140C82C40 *)hClient, nullptr);
+        sub_0000000140C82C40((D2ClientStrc *)hClient, nullptr);
         return 34;
     }
     if (ClientTestFlag(hClient, 4))
     {
         if (ClientTestFlag(hClient, 8))
         {
-            sub_0000000140C82C40((Object_140C82C40 *)hClient, nullptr);
+            sub_0000000140C82C40((D2ClientStrc *)hClient, nullptr);
             return 21;
         }
         if (!(ptGame->dwFlags & 0x800))
         {
-            sub_0000000140C82C40((Object_140C82C40 *)hClient, nullptr);
+            sub_0000000140C82C40((D2ClientStrc *)hClient, nullptr);
             return 20;
         }
     }
     else if (ptGame->dwFlags & 0x800)
     {
-        sub_0000000140C82C40((Object_140C82C40 *)hClient, nullptr);
+        sub_0000000140C82C40((D2ClientStrc *)hClient, nullptr);
         return 19;
     }
     ClientSend_SCMD_UNITCTRL(hClient, hPlayer);

@@ -9,26 +9,24 @@
 struct D2CoordStrc;
 struct D2GameStrc;
 struct D2ItemCreateStrc;
-struct Object_1409F7650;
+struct UNIT;
 struct Object_1409F7650_1;
 struct Object_140BB99A0;
 struct Object_140BB99A0_1;
 struct Object_140BB9E20;
 struct ROOM;
-struct UNIT;
-struct Object_140BAC5C0;
 struct Object_140BAC5C0_1;
 struct Object_140BAC5C0_2;
 struct Object_140BAC5C0_3;
 struct Object_140BAC5C0_4;
 struct Object_140BAC5C0_5;
 struct Object_140BAC5C0_6;
-struct Object_140BAC5C0
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
     char _unk0x107[0x21];
-    unsigned short n128;                // 0x128
+    unsigned short wVersion;            // 0x128
 };
 struct Object_140BAC5C0_1
 {
@@ -82,7 +80,8 @@ void* sub_000000014068A280(void*);   // 0x000000014068A280
 void* sub_000000014068C090(void*);   // 0x000000014068C090
 void* sub_000000014095E160(unsigned char);   // 0x000000014095E160
 void UNITS_SetFlag(UNIT*, int, int);   // 0x00000001409F3AA0
-void UNITS_GetCoords(Object_1409F7650*, Object_1409F7650_1*);   // 0x00000001409F7650
+void UNITS_GetCoords(UNIT*, Object_1409F7650_1*);   // 0x00000001409F7650
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_0000000140BB99A0(void*, Object_140BB99A0*, Object_140BB99A0_1*);   // 0x0000000140BB99A0
 int sub_0000000140BB9E20(unsigned char, Object_140BB9E20*);   // 0x0000000140BB9E20
@@ -92,7 +91,7 @@ void sub_0000000141969BE0(int, void*, int, void*, ...);   // 0x0000000141969BE0
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x0000000140BAC5C0
-int sub_0000000140BAC5C0(Object_140BAC5C0* pArg1, void* pArg2, void* pArg3)
+int sub_0000000140BAC5C0(D2GameStrc* pArg1, void* pArg2, void* pArg3)
 {
     int nLocal1 = 0;
     int nLocal2 = 0;
@@ -101,7 +100,7 @@ int sub_0000000140BAC5C0(Object_140BAC5C0* pArg1, void* pArg2, void* pArg3)
         nLocal1 = 0;
         nLocal2 = 0x7FFFFFFF;
     }
-    Object_140BAC5C0_1* ptTableDesc = (Object_140BAC5C0_1*)sub_000000014095E160(pArg1->n106);
+    Object_140BAC5C0_1* ptTableDesc = (Object_140BAC5C0_1*)sub_000000014095E160(pArg1->gameVersion);
 #line 1588 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp"
     D2_ASSERT_TEXT(ptTableDesc, "ptTableDesc");
     unsigned long long nLocal4 = (long long)((char*)(&((Object_140BAC5C0_2*)sub_000000014068A280(&ptTableDesc->n00))[(long long)sub_000000014068C090(ptTableDesc)].n00) - (char*)ptTableDesc->p20) / 140;
@@ -111,11 +110,11 @@ int sub_0000000140BAC5C0(Object_140BAC5C0* pArg1, void* pArg2, void* pArg3)
         Object_140BAC5C0_4* pLocal6 = (Object_140BAC5C0_4*)((Object_140BAC5C0_3*)ptTableDesc->p20 + (nLocal5));
         if (pLocal6 && pLocal6->n54)
         {
-            int nLocal7 = sub_0000000140BB9E20(pArg1->n106, (Object_140BB9E20*)pLocal6);
+            int nLocal7 = sub_0000000140BB9E20(pArg1->gameVersion, (Object_140BB9E20*)pLocal6);
             if (nLocal7 != -1)
             {
                 void* pLocal8;
-                UNITS_GetCoords((Object_1409F7650*)pArg2, (Object_1409F7650_1*)(&pLocal8));
+                UNITS_GetCoords((UNIT*)pArg2, (Object_1409F7650_1*)(&pLocal8));
                 Object_140BAC5C0_5 tLocal10;
                 void* pLocal9 = sub_0000000140C05420((D2GameStrc*)pArg1, UnitGetRoom((UNIT*)pArg2), (D2CoordStrc*)(&pLocal8), (D2CoordStrc*)(&tLocal10), 1);
                 if (pLocal9)
@@ -124,7 +123,7 @@ int sub_0000000140BAC5C0(Object_140BAC5C0* pArg1, void* pArg2, void* pArg3)
                     memset(&tLocal11, 0, 200);
                     tLocal11.p00 = pArg2;
                     tLocal11.p10 = pArg1;
-                    tLocal11.n3A = pArg1->n128;
+                    tLocal11.n3A = pArg1->wVersion;
                     tLocal11.n20 = nLocal7;
                     tLocal11.n24 = 3;
                     tLocal11.n28 = tLocal10.n00;

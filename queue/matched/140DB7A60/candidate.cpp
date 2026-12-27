@@ -9,7 +9,6 @@
 struct D2InventoryStrc;
 struct Object_1409F4B40;
 struct Object_140A6A180;
-struct Object_140A6D450;
 struct UNIT;
 struct Object_140DB7A60;
 struct Object_140DB7A60
@@ -27,10 +26,12 @@ struct Object_140DB7A60
 
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 void* sub_0000000140A6A180(Object_140A6A180*, void*);   // 0x0000000140A6A180
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* INVENTORY_GetFirstItem(D2InventoryStrc const*);   // 0x0000000140A6F520
 void* sub_0000000140A72320(UNIT*);   // 0x0000000140A72320
 void sub_0000000140DD98E0(void*, void*, void*, int, int, int, int, int, int);   // 0x0000000140DD98E0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140DB7A60
 void sub_0000000140DB7A60(void* pArg1, void* pArg2)
@@ -63,7 +64,7 @@ void sub_0000000140DB7A60(void* pArg1, void* pArg2)
         }
         sub_0000000140DD98E0(pArg1, pArg2, pLocal2, 1, nLocal3, tLocal4.n00, tLocal4.n04, tLocal4.n0C, tLocal4.n08);
     }
-    void* pLocal5 = INVENTORYGetHandItem((Object_140A6D450*)inv);
+    void* pLocal5 = INVENTORYGetHandItem((D2InventoryStrc*)inv);
     if (pLocal5)
     {
         sub_0000000140A6A180((Object_140A6A180*)(&tLocal4.n10), pLocal5);

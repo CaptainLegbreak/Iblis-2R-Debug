@@ -2,7 +2,6 @@
 
 struct D2SkillStrc;
 struct D2SkillsTxt;
-struct Object_1401B5340;
 struct UNIT;
 struct D2SkillsTxt
 {
@@ -17,7 +16,8 @@ unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 void sub_00000001409F9160(void*, int);   // 0x00000001409F9160
 // iblis: differs the class name of a placeholder constructor is not the function's name
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014071BC20
 int sub_000000014071BC20(UNIT* pArg1, int nArg2, int nArg3)
@@ -33,9 +33,9 @@ int sub_000000014071BC20(UNIT* pArg1, int nArg2, int nArg3)
     if (nLocal4 & 2)
     {
         SKILLS_SetFlags(pLocal3, 0);
-        sub_00000001409F9160(pArg1, sub_0000000140AE7590(nLocal1, (Object_1401B5340*)pArg1, pLocal2->an190[1], nArg2, nArg3));
+        sub_00000001409F9160(pArg1, sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->an190[1], nArg2, nArg3));
         return 1;
     }
-    sub_00000001409F9160(pArg1, sub_0000000140AE7590(nLocal1, (Object_1401B5340*)pArg1, pLocal2->an190[0], nArg2, nArg3));
+    sub_00000001409F9160(pArg1, sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->an190[0], nArg2, nArg3));
     return 1;
 }

@@ -1,12 +1,12 @@
-struct Element_140ABCA00
+struct D2SuperUniquesTxt
 {
     char aData[0x3C];
 };
 struct Vector_140ABCA00
 {
-    Element_140ABCA00* m_data;          // 0x00
+    D2SuperUniquesTxt* m_data;          // 0x00
     unsigned long long m_size;          // 0x08
-    Element_140ABCA00& operator[](unsigned long long n);   // 0x0000000140ABCA00
+    D2SuperUniquesTxt& operator[](unsigned long long n); // 0x0000000140ABCA00
 };
 struct D2DataTablesStrc
 {
@@ -18,7 +18,7 @@ D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x00000001409
 void* sub_0000000140AD1F90(void*);   // 0x0000000140AD1F90
 
 // 0x0000000140A8ECC0
-Element_140ABCA00* DATATBLS_GetSuperUniquesTxtRecord(unsigned char nArg1, int nArg2)
+D2SuperUniquesTxt* DATATBLS_GetSuperUniquesTxtRecord(unsigned char nArg1, int nArg2)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     if ((unsigned long long)(long long)nArg2 >= (unsigned long long)sub_0000000140AD1F90(&pLocal1->n1078))

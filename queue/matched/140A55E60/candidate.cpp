@@ -10,7 +10,6 @@
 struct D2ItemsTxt;
 struct D2StatListStrc;
 struct Object_1409156D0_2;
-struct Object_140A557E0;
 struct UNIT;
 struct Object_140A55E60;
 struct Object_140A55E60_1;
@@ -154,7 +153,8 @@ void sub_0000000140A55350(void*, void*);   // 0x0000000140A55350
 void sub_0000000140A554C0(UNIT*, void*);   // 0x0000000140A554C0
 void sub_0000000140A555D0(void*, void*, int);   // 0x0000000140A555D0
 void sub_0000000140A556C0(UNIT*, void*, int);   // 0x0000000140A556C0
-void sub_0000000140A557E0(void*, void*, Object_140A557E0*);   // 0x0000000140A557E0
+void sub_0000000140A557E0(void*, void*, D2ItemsTxt*);   // 0x0000000140A557E0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140A55E60
 void ITEMS_SerializeItemComplete(void* pArg1, void* pArg2, int nArg3, int nArg4, void* pArg5)
@@ -623,6 +623,6 @@ void ITEMS_SerializeItemComplete(void* pArg1, void* pArg2, int nArg3, int nArg4,
         }
         sub_0000000140A55350(pArg1, pArg2);
     }
-    Object_140A557E0* record = (Object_140A557E0*)DataTables_GetItemsTxt(UnitGetGameVersion((UNIT const*)pArg1), UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x213E));
+    D2ItemsTxt* record = (D2ItemsTxt*)DataTables_GetItemsTxt(UnitGetGameVersion((UNIT const*)pArg1), UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x213E));
     sub_0000000140A557E0(pArg1, pArg2, record);
 }

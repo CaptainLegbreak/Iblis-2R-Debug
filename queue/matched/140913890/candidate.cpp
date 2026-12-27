@@ -2,7 +2,7 @@
 #include "D2Assert.h"
 
 struct D2StatListExStrc;
-struct Object_140915380;
+struct D2StatListStrc;
 struct UNIT;
 struct D2StatListExStrc
 {
@@ -11,7 +11,8 @@ struct D2StatListExStrc
 };
 
 void* sub_0000000140912C50(void*, int);   // 0x0000000140912C50
-void sub_0000000140915380(unsigned char, Object_140915380*);   // 0x0000000140915380
+void sub_0000000140915380(unsigned char, D2StatListStrc*);   // 0x0000000140915380
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2StatListExStrc* UNITS_GetStatListEx(UNIT*);   // 0x00000001409F4E40
 
@@ -26,7 +27,7 @@ void sub_0000000140913890(UNIT* hUnit)
     if (!pLocal1)
         return;
     pLocal1->n1C &= -257;
-    Object_140915380* pLocal2 = (Object_140915380*)sub_0000000140912C50(hUnit, 128);
+    D2StatListStrc* pLocal2 = (D2StatListStrc*)sub_0000000140912C50(hUnit, 128);
     if (!pLocal2)
         return;
     sub_0000000140915380(UnitGetGameVersion((UNIT const*)hUnit), pLocal2);

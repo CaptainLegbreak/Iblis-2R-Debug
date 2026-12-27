@@ -9,9 +9,9 @@ struct Object_1409A8240_2
     char _unk0x00[0x10];
     Object_1409A8240* p10;                  // 0x10
     char _unk0x18[0x1B0];
-    Object_140A2A820_1* p1C8;               // 0x1C8
+    Object_140A2A820_1* ptDrlg;         // 0x1C8
     char _unk0x1D0[0x28];
-    int n1F8;                               // 0x1F8
+    int nLevelId;                       // 0x1F8
 };
 struct Object_1409A8240_1
 {
@@ -34,9 +34,11 @@ struct Object_1409A8240
 };
 
 void* sub_00000001409A68D0(unsigned char, void*, int);   // 0x00000001409A68D0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409AC840(void*);   // 0x00000001409AC840
 void* sub_0000000140A2A820(unsigned char, Object_140A2A820_1*, int);   // 0x0000000140A2A820
 void sub_0000000140A2AF40(void*);   // 0x0000000140A2AF40
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001409A8240
 int sub_00000001409A8240(unsigned char nArg1, Object_1409A8240_1* pArg2)
@@ -58,7 +60,7 @@ int sub_00000001409A8240(unsigned char nArg1, Object_1409A8240_1* pArg2)
             pLocal1 = pLocal5->p10;
             if (pLocal1)
             {
-                int* pLocal6 = (int*)sub_0000000140A2A820(nArg1, pLocal5->p1C8, pLocal5->n1F8);
+                int* pLocal6 = (int*)sub_0000000140A2A820(nArg1, pLocal5->ptDrlg, pLocal5->nLevelId);
                 int nLocal7 = 0;
                 for (int nLocal8 = 0; nLocal8 < 8; ++nLocal8)
                 {

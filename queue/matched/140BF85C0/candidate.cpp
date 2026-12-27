@@ -1,11 +1,10 @@
 // An item's or skill's event: damage around the unit by the skill of the event.
 #include "D2Assert.h"
 
-struct Object_1401B5340;
-struct Object_140C25E40;
-struct Object_140E4CD60;
-struct Object_140E4CD60_1;
 struct UNIT;
+struct Object_140C25E40;
+struct D2DamageStrc;
+struct D2GameStrc;
 struct D2GameStrc
 {
     char _unk0x000[0x106];
@@ -97,14 +96,17 @@ extern const NullOptStrc g_0000000145D1685D;   // 0x0000000145D1685D
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
-void sub_0000000140E4CD60(Object_140E4CD60_1*, UNIT*, Object_140E4CD60*);   // 0x0000000140E4CD60
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140E4CD60(D2GameStrc*, UNIT*, D2DamageStrc*);   // 0x0000000140E4CD60
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C21650(void*, UNIT*, UNIT*, Object_140C25E40*, int, unsigned char);   // 0x0000000140C21650
 void sub_0000000140E4CEF0(D2GameStrc*, UNIT*, D2DamageStrc*);   // 0x0000000140E4CEF0
 void sub_0000000140BF1EA0(UNIT*, D2DamageStrc*, int, int);   // 0x0000000140BF1EA0
 int sub_0000000140BF1F90(UNIT*, D2DamageStrc*, int, int);   // 0x0000000140BF1F90
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BF3B60(D2GameStrc* ptGame, UNIT* hUnit, int nX, int nY, int nRange, D2DamageStrc* ptDamage, unsigned int dwFilter, D2OptionalAreaStrc tArea);   // 0x0000000140BF3B60
 
 // 0x0000000140BF85C0
@@ -137,7 +139,7 @@ int sub_0000000140BF85C0(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hTar
     if (nEvent == 5)
     {
         UNIT* hAttacked = SUNIT_GetTargetUnit(ptGame, hUnit);
-        sub_0000000140E4CD60((Object_140E4CD60_1*)ptGame, hUnit, (Object_140E4CD60*)&tDamage);
+        sub_0000000140E4CD60((D2GameStrc*)ptGame, hUnit, (D2DamageStrc*)&tDamage);
         sub_0000000140C21650(ptGame, hUnit, hAttacked, (Object_140C25E40*)&tDamage, 0, ptSkill->nSrcDamage);
         sub_0000000140E4CEF0(ptGame, hUnit, &tDamage);
     }
@@ -149,7 +151,7 @@ int sub_0000000140BF85C0(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hTar
     }
     int nX = UnitGetGameX(hUnit);
     int nY = UnitGetGameY(hUnit);
-    int nRange = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwAuraRangeCalc, nSkillId, nLevel);
+    int nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraRangeCalc, nSkillId, nLevel);
     sub_0000000140BF3B60(ptGame, hUnit, nX, nY, nRange, &tDamage, 0, g_0000000145D1685D);
     return 1;
 }

@@ -1,6 +1,6 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_140CC9D60;
+struct D2GameStrc;
 struct Object_140CC9D60_1;
 struct ROOM;
 struct UNIT;
@@ -19,7 +19,8 @@ struct Object_140CC8240_1
 };
 
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
-void* sub_0000000140CC9D60(Object_140CC9D60*, void*, UNIT*, Object_140CC9D60_1*);   // 0x0000000140CC9D60
+void* sub_0000000140CC9D60(D2GameStrc*, void*, UNIT*, Object_140CC9D60_1*);   // 0x0000000140CC9D60
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140E8E9D0(void*, void*, void*, void*, int);   // 0x0000000140E8E9D0
 
 // 0x0000000140CC8240

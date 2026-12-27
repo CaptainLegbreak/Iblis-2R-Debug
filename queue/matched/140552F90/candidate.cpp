@@ -20,7 +20,7 @@ struct VerifySiteMessage
 struct Object_1406A5900_Arg4;
 struct Object_1409F4B40;
 struct Object_140A6A060;
-struct Object_140A6D250;
+struct D2InventoryStrc;
 struct UNIT;
 struct Object_1406A5900_Arg4
 {
@@ -34,7 +34,7 @@ struct Object_140A6A060
 int UnitGetControlIndex();   // 0x0000000140367E00
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void sub_0000000140553B70(UNIT*, void*, int);   // 0x0000000140553B70
-bool ClientTradeInsertItem(UNIT*, Object_140A6D250*, UNIT*, Object_1406A5900_Arg4);   // 0x00000001406A5900
+bool ClientTradeInsertItem(UNIT*, D2InventoryStrc*, UNIT*, Object_1406A5900_Arg4);   // 0x00000001406A5900
 // iblis: differs the caller makes a copy of the object: it is passed by value
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 void* sub_0000000140A6A060(Object_140A6A060*, int);   // 0x0000000140A6A060
@@ -48,7 +48,7 @@ void sub_0000000140552F90(UNIT* item, int nArg2)
 #line 1879 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
         if (BC_VERIFIED_MESSAGE(item, "item", "An item must be given to insert into a slot"))
         {
-            Object_140A6D250* pLocal2 = (Object_140A6D250*)UNITS_GetInventory((Object_1409F4B40*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x759);
+            D2InventoryStrc* pLocal2 = (D2InventoryStrc*)UNITS_GetInventory((Object_1409F4B40*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x759);
             Object_140A6A060 tLocal3;
             ClientTradeInsertItem(pLocal1, pLocal2, item, *(Object_1406A5900_Arg4*)sub_0000000140A6A060(&tLocal3, nArg2));
             sub_0000000140553B70(item, pLocal2, 1);

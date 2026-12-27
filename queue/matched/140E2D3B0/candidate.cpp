@@ -3,11 +3,10 @@
 
 struct D2ClientStrc;
 struct D2UnitStrc;
-struct Object_1401B5340;
-struct Object_140CAB2E0;
-struct Object_140E03880;
-struct ROOM;
 struct UNIT;
+struct Object_140CAB2E0;
+struct D2GameStrc;
+struct ROOM;
 // iblis: std:c++17
 struct D2GameStrc
 {
@@ -31,8 +30,8 @@ struct D2SummonStrc
     int nFlags;                             // 0x00
     UNIT* hOwner;                           // 0x08
     unsigned short wMonster;                // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
+    int nMonAI;                         // 0x14
+    int nMonMode;                       // 0x18
     int nX;                                 // 0x1C
     int nY;                                 // 0x20
     int nPetType;                           // 0x24
@@ -47,26 +46,32 @@ extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetMonsterCount(unsigned char);   // 0x00000001403A8560
-UNIT* Validate(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 bool sub_0000000140BEF530(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId);   // 0x0000000140BEF530
 int sub_0000000140C9D9E0(void*, void*, void*);   // 0x0000000140C9D9E0
 int sub_00000001409FF570(UNIT*);   // 0x00000001409FF570
 int sub_00000001409D7C20(void*, int);   // 0x00000001409D7C20
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* sub_0000000140BF2F90(D2GameStrc*, D2SummonStrc*);   // 0x0000000140BF2F90
 void sub_0000000140E32300(void*, void*, void*, int, int, int);   // 0x0000000140E32300
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 void sub_0000000140CA9A90(Object_140CAB2E0*, UNIT*, UNIT*);   // 0x0000000140CA9A90
 void sub_0000000140BF7F10(void*);   // 0x0000000140BF7F10
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014090CBB0(ROOM*, int, int);   // 0x000000014090CBB0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
-void sub_0000000140C98F80(Object_140E03880*, D2UnitStrc*);   // 0x0000000140C98F80
-void sub_0000000140C77800(void*, void*);   // 0x0000000140C77800
+void sub_0000000140C98F80(D2GameStrc*, D2UnitStrc*);   // 0x0000000140C98F80
+// iblis: differs the types here are placeholders, and the code is the same
+void SCMD_SendUnitLifeAndPositionUpdate(void*, void*);   // 0x0000000140C77800
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 void sub_0000000140E7F4E0(D2GameStrc*, UNIT*, int, int);   // 0x0000000140E7F4E0
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetTargetListNo(UNIT*);   // 0x00000001409F5FB0
 
 // 0x0000000140E2D3B0
@@ -81,7 +86,7 @@ int sub_0000000140E2D3B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (ptSkill->wSummon < 0 || ptSkill->wSummon >= DataTablesGetMonsterCount(ptGame->gameVersion))
         return 0;
     bool bCorpse = (ptSkill->an24[2] & gdwBitMasks[4]) && (ptSkill->an24[3] & gdwBitMasks[0]);
-    UNIT* hTarget = Validate(ptGame, hUnit);
+    UNIT* hTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
     if (bCorpse)
     {
         if (!hTarget)
@@ -111,10 +116,10 @@ int sub_0000000140E2D3B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tSummon.nFlags = 0;
     tSummon.hOwner = hUnit;
     tSummon.wMonster = ptSkill->wSummon;
-    tSummon.n14 = 0;
-    tSummon.n18 = bSummonMode;
+    tSummon.nMonAI = 0;
+    tSummon.nMonMode = bSummonMode;
     tSummon.nPetType = nPetType;
-    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwPetMax, nSkillId, nSkillLevel);
+    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwPetMax, nSkillId, nSkillLevel);
     UNIT* hGolem = (UNIT*)sub_0000000140BF2F90(ptGame, &tSummon);
     if (!hGolem)
         return 0;
@@ -126,9 +131,9 @@ int sub_0000000140E2D3B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
             sub_0000000140BF7F10(hTarget);
 #line 1972 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
         sub_000000014090CBB0(UnitGetRoom(hTarget), UnitGetType(hTarget), UnitGetIdEx(hTarget, __FILE__, __LINE__));
-        sub_0000000140C98F80((Object_140E03880*)ptGame, (D2UnitStrc*)hTarget);
+        sub_0000000140C98F80((D2GameStrc*)ptGame, (D2UnitStrc*)hTarget);
     }
-    sub_0000000140C77800(UnitGetClient(hUnit), hGolem);
+    SCMD_SendUnitLifeAndPositionUpdate(UnitGetClient(hUnit), hGolem);
     sub_0000000140E7F4E0(ptGame, hGolem, 0, UnitGetTargetListNo(hUnit));
     return 1;
 }

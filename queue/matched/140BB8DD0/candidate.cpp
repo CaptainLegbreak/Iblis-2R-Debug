@@ -3,15 +3,15 @@
 struct D2ClientStrc;
 struct UNIT;
 struct Object_140BB8DD0;
-struct Object_140BB8DD0_1;
+struct D2GameStrc;
 struct Object_140BB8DD0
 {
     long long _unk0x00[10];
 };
-struct Object_140BB8DD0_1
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 
 void sub_00000001409D4EB0(UNIT*, int, int, int, void*, int);   // 0x00000001409D4EB0
@@ -25,7 +25,7 @@ extern "C" unsigned long long strlen(const char*);
 extern "C" char* strtok(char*, const char*);
 
 // 0x0000000140BB8DD0
-int sub_0000000140BB8DD0(Object_140BB8DD0_1* pArg1, void* pArg2, void* pArg3)
+int sub_0000000140BB8DD0(D2GameStrc* pArg1, void* pArg2, void* pArg3)
 {
     void* pLocal1 = (void*)"Usage: Sdel=\"Skill Name\"";
     void* pLocal2 = (void*)"Error: Unknown Skill Name: ";
@@ -37,7 +37,7 @@ int sub_0000000140BB8DD0(Object_140BB8DD0_1* pArg1, void* pArg2, void* pArg3)
         sub_0000000140CCB9F0(pArg1, pLocal1, (void*)strlen((const char*)pLocal1), 0);
         return 0;
     }
-    int nLocal5 = sub_0000000140BB85A0(pArg1->n106, pLocal4);
+    int nLocal5 = sub_0000000140BB85A0(pArg1->gameVersion, pLocal4);
     if (nLocal5 != -1)
     {
         sub_00000001409D4EB0((UNIT*)pArg2, nLocal5, 0, 1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrCheats.h", 338);

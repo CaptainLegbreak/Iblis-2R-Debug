@@ -10,7 +10,6 @@ struct Object_140A4D110_3;
 struct Object_140A4D110_4;
 struct Object_140A4D110_5;
 struct Object_140A4D110_6;
-struct Object_140A4D110_7;
 struct Object_140A4D110_8;
 struct Object_140A4D110_9;
 struct Object_140A4D110_10;
@@ -51,7 +50,7 @@ struct Object_140A4D110_6
 {
     int n00;                            // 0x00
 };
-struct Object_140A4D110_7
+struct D2DataTablesStrc
 {
     char _unk0x00[0x14D0];
     int n14D0;                          // 0x14D0
@@ -82,6 +81,7 @@ D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x0000000
 void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 int sub_0000000140912A20(void*, int, unsigned short);   // 0x0000000140912A20
 int sub_00000001409154F0(void*, void*, int);   // 0x00000001409154F0
+// iblis: differs the types here are placeholders, and the code is the same
 D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x0000000140924590
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int sub_0000000140B1ACA0(int, int, int, int*, int*, int*);   // 0x0000000140B1ACA0
@@ -94,7 +94,7 @@ void sub_0000000140A4D110(void* pArg1, Object_140A4D110_3* pArg2, Object_140A4D1
     unsigned int nLocal3 = 0;
     Object_140A4D110 tLocal5;
     int nLocal4 = sub_00000001409154F0(pArg1, &tLocal5, 511);
-    Object_140A4D110_7* pLocal6 = (Object_140A4D110_7*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
+    D2DataTablesStrc* pLocal6 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
     int nLocal7 = 0;
     for (; nLocal7 < nLocal4; ++nLocal7)
     {

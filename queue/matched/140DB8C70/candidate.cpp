@@ -9,8 +9,7 @@ struct Object_140DB8C70_4;
 struct Object_140DB8C70_5;
 struct Object_140DB8C70_6;
 struct Object_140DB8C70_7;
-struct Object_140DB8C70_8;
-struct Object_140DB8C70_9;
+struct D2TradeStateStrc;
 struct Object_140DB8C70_10;
 struct Object_140DB8C70_11;
 struct Object_140DB8C70_12;
@@ -53,12 +52,7 @@ struct Object_140DB8C70_7
 {
     void* _unk0x00[146];
 };
-struct Object_140DB8C70_8
-{
-    char _unk0x00[0xC];
-    int n0C;                            // 0x0C
-};
-struct Object_140DB8C70_9
+struct D2TradeStateStrc
 {
     char _unk0x00[0xC];
     int n0C;                            // 0x0C
@@ -104,15 +98,17 @@ struct Object_140DB8C70_19
     void* _unk0x00[4];
 };
 
-void* sub_0000000140539C20(void*);   // 0x0000000140539C20
+void* GetData(void*);   // 0x0000000140539C20
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_0000000140A000F0(UNIT*);   // 0x0000000140A000F0
 void sub_0000000140BC3240(UNIT*, int, int);   // 0x0000000140BC3240
 void* sub_0000000140BC4250(void*);   // 0x0000000140BC4250
 void* sub_0000000140BC4BE0(void*);   // 0x0000000140BC4BE0
-bool sub_0000000140C66C50(void*, void*, void*, void*, void*, void*, void*, unsigned char);   // 0x0000000140C66C50
+bool ITEMMODE_MoveItems(void*, void*, void*, void*, void*, void*, void*, unsigned char);   // 0x0000000140C66C50
+// iblis: differs the types here are placeholders, and the code is the same
 bool ITEMMODE_EquipCursorItem(void*, void*, void*, void*, unsigned char);   // 0x0000000140C67340
 bool sub_0000000140DB83F0(void*, void*, void*, void*, void*, void*);   // 0x0000000140DB83F0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140DB8870(void*, void*);   // 0x0000000140DB8870
 bool sub_0000000140DB8910(UNIT*, int*);   // 0x0000000140DB8910
 void sub_0000000140DC12A0(void*, void*);   // 0x0000000140DC12A0
@@ -137,7 +133,7 @@ void sub_0000000140DC48F0(void*);   // 0x0000000140DC48F0
 void sub_0000000140DC4950(void*);   // 0x0000000140DC4950
 
 // 0x0000000140DB8C70
-bool sub_0000000140DB8C70(void* pArg1, void* pArg2, void* pArg3, Object_140DB8C70_8* pArg4, void*, void* pArg6, Object_140DB8C70_9* pArg7)
+bool sub_0000000140DB8C70(void* pArg1, void* pArg2, void* pArg3, D2TradeStateStrc* pArg4, void*, void* pArg6, D2TradeStateStrc* pArg7)
 {
     Object_140DB8C70 tLocal1;
     sub_0000000140DC3250(&tLocal1);
@@ -244,10 +240,10 @@ bool sub_0000000140DB8C70(void* pArg1, void* pArg2, void* pArg3, Object_140DB8C7
         return *(bool*)&nLocal22;
     }
     void* pLocal23 = sub_0000000140BC4BE0(&tLocal1);
-    void* pLocal24 = sub_0000000140539C20(&tLocal5);
+    void* pLocal24 = GetData(&tLocal5);
     void* pLocal25 = sub_0000000140BC4250(&tLocal1);
     void* pLocal26 = pArg3;
-    if (!sub_0000000140C66C50(pLocal26, pLocal25, 0, pLocal24, 0, pLocal23, 0, 0))
+    if (!ITEMMODE_MoveItems(pLocal26, pLocal25, 0, pLocal24, 0, pLocal23, 0, 0))
     {
         unsigned char nLocal27 = 0;
         sub_0000000140DC3500(&tLocal8);
@@ -261,10 +257,10 @@ bool sub_0000000140DB8C70(void* pArg1, void* pArg2, void* pArg3, Object_140DB8C7
         return *(bool*)&nLocal27;
     }
     void* pLocal28 = sub_0000000140BC4BE0(&tLocal2);
-    void* pLocal29 = sub_0000000140539C20(&tLocal6);
+    void* pLocal29 = GetData(&tLocal6);
     void* pLocal30 = sub_0000000140BC4250(&tLocal2);
     void* pLocal31 = pArg6;
-    if (!sub_0000000140C66C50(pLocal31, pLocal30, 0, pLocal29, 0, pLocal28, 0, 0))
+    if (!ITEMMODE_MoveItems(pLocal31, pLocal30, 0, pLocal29, 0, pLocal28, 0, 0))
     {
         unsigned char nLocal32 = 0;
         sub_0000000140DC3500(&tLocal8);
@@ -278,10 +274,10 @@ bool sub_0000000140DB8C70(void* pArg1, void* pArg2, void* pArg3, Object_140DB8C7
         return *(bool*)&nLocal32;
     }
     void* pLocal33 = sub_0000000140BC4BE0(&tLocal1);
-    void* pLocal34 = sub_0000000140539C20(&tLocal5);
+    void* pLocal34 = GetData(&tLocal5);
     void* pLocal35 = sub_0000000140BC4250(&tLocal1);
     void* pLocal36 = pArg3;
-    if (!sub_0000000140C66C50(pLocal36, 0, pLocal35, 0, pLocal34, 0, pLocal33, 0))
+    if (!ITEMMODE_MoveItems(pLocal36, 0, pLocal35, 0, pLocal34, 0, pLocal33, 0))
     {
         unsigned char nLocal37 = 0;
         sub_0000000140DC3500(&tLocal8);
@@ -298,10 +294,10 @@ bool sub_0000000140DB8C70(void* pArg1, void* pArg2, void* pArg3, Object_140DB8C7
     Object_140DB8C70_12 tLocal38;
     sub_0000000140DC13E0(&tLocal38, sub_0000000140DC2E70(&tLocal39, &pArg3, &tLocal1, &tLocal5));
     void* pLocal40 = sub_0000000140BC4BE0(&tLocal2);
-    void* pLocal41 = sub_0000000140539C20(&tLocal6);
+    void* pLocal41 = GetData(&tLocal6);
     void* pLocal42 = sub_0000000140BC4250(&tLocal2);
     void* pLocal43 = pArg6;
-    if (!sub_0000000140C66C50(pLocal43, 0, pLocal42, 0, pLocal41, 0, pLocal40, 0))
+    if (!ITEMMODE_MoveItems(pLocal43, 0, pLocal42, 0, pLocal41, 0, pLocal40, 0))
     {
         unsigned char nLocal44 = 0;
         sub_0000000140DC34C0(&tLocal38);
@@ -319,7 +315,7 @@ bool sub_0000000140DB8C70(void* pArg1, void* pArg2, void* pArg3, Object_140DB8C7
     Object_140DB8C70_14 tLocal45;
     sub_0000000140DC12A0(&tLocal45, sub_0000000140DC2830(&tLocal46, &pArg6, &tLocal2, &tLocal6));
     void* pLocal47 = sub_0000000140BC4BE0(&tLocal3);
-    void* pLocal48 = sub_0000000140539C20(&tLocal7);
+    void* pLocal48 = GetData(&tLocal7);
     void* pLocal49 = sub_0000000140BC4250(&tLocal3);
     void* pLocal50 = pArg3;
     if (!ITEMMODE_EquipCursorItem(pLocal50, pLocal49, pLocal48, pLocal47, 0))
@@ -341,7 +337,7 @@ bool sub_0000000140DB8C70(void* pArg1, void* pArg2, void* pArg3, Object_140DB8C7
     Object_140DB8C70_17 tLocal53;
     sub_0000000140DC1320(&tLocal52, sub_0000000140DC2C90(&tLocal53, &pArg3, &tLocal3, &tLocal7));
     void* pLocal54 = sub_0000000140BC4BE0(&tLocal4);
-    void* pLocal55 = sub_0000000140539C20(&tLocal8);
+    void* pLocal55 = GetData(&tLocal8);
     void* pLocal56 = sub_0000000140BC4250(&tLocal4);
     void* pLocal57 = pArg6;
     if (!ITEMMODE_EquipCursorItem(pLocal57, pLocal56, pLocal55, pLocal54, 0))

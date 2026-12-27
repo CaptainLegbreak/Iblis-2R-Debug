@@ -7,29 +7,18 @@ struct D2UnitStrc;
 struct Game;
 struct Object_140618580;
 struct Object_140618580_1;
-struct Object_1409149A0;
-struct Object_140914A40;
 struct Object_140915950;
-struct Object_1409176B0;
+struct D2StatListExStrc;
 struct Object_140ADBD30;
 struct UNIT;
 struct Unit;
 struct Object_140C247A0;
-struct Object_140C247A0_1;
 struct Object_140C247A0_2;
 struct Object_140C247A0_3;
-struct Object_140C247A0_4;
 struct Object_140C247A0
 {
     char _unk0x00[0x68];
     short n68;                          // 0x68
-};
-struct Object_140C247A0_1
-{
-    char _unk0x00[0x104];
-    unsigned char n104;                 // 0x104
-    char _unk0x105[0x1];
-    unsigned char n106;                 // 0x106
 };
 struct Object_140C247A0_2
 {
@@ -40,20 +29,27 @@ struct Object_140C247A0_3
     char _unk0x00[0x4C];
     unsigned char n4C;                  // 0x4C
 };
-struct Object_140C247A0_4
+struct D2GameStrc
 {
-    char _unk0x00[0x170];
-    int n170;                           // 0x170
+    char _unk0x00[0x104];
+    unsigned char bDifficultyLevel;     // 0x104
+    char _unk0x105[0x1];
+    unsigned char gameVersion;          // 0x106
+    char _unk0x107[0x69];
+    int nFrame;                         // 0x170
 };
 
 void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 void* sub_0000000140618580(Object_140618580*, Object_140618580_1*);   // 0x0000000140618580
-void sub_0000000140911120(UNIT*, Object_1409176B0*, int);   // 0x0000000140911120
+void sub_0000000140911120(UNIT*, D2StatListExStrc*, int);   // 0x0000000140911120
+// iblis: differs the types here are placeholders, and the code is the same
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
-void sub_00000001409149A0(Object_1409149A0*, int);   // 0x00000001409149A0
-void sub_0000000140914A40(Object_140914A40*, int);   // 0x0000000140914A40
+void sub_00000001409149A0(D2StatListStrc*, int);   // 0x00000001409149A0
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140915950(Object_140915950*, void*);   // 0x0000000140915950
 void* DATATBLS_GetDifficultyLevelsTxtRecord(unsigned char, int);   // 0x0000000140924E60
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
@@ -95,8 +91,8 @@ void SUNITDMG_ApplyStun(void* pArg1, void* pArg2, int nArg3)
         }
         if (MONSTERS_GetHirelingAct((UNIT*)pArg2))
         {
-            Object_140C247A0_1* pLocal4 = (Object_140C247A0_1*)SUNIT_GetGameFromUnit((UNIT*)pArg2);
-            Object_140C247A0_3* pLocal5 = (Object_140C247A0_3*)DATATBLS_GetDifficultyLevelsTxtRecord(pLocal4->n106, pLocal4->n104);
+            D2GameStrc* pLocal4 = (D2GameStrc*)SUNIT_GetGameFromUnit((UNIT*)pArg2);
+            Object_140C247A0_3* pLocal5 = (Object_140C247A0_3*)DATATBLS_GetDifficultyLevelsTxtRecord(pLocal4->gameVersion, pLocal4->bDifficultyLevel);
             nArg3 = ((Object_140C247A0_2*)sub_0000000140618580((Object_140618580*)(&nArg3), (Object_140618580_1*)(&pLocal5->n4C)))->n00;
         }
     }
@@ -109,20 +105,20 @@ void SUNITDMG_ApplyStun(void* pArg1, void* pArg2, int nArg3)
         nArg3 = 250;
     }
     void* pLocal6 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, 21);
-    Object_140C247A0_4* pLocal7 = (Object_140C247A0_4*)SUNIT_GetGameFromUnit((UNIT*)pArg1);
-    int nLocal8 = pLocal7->n170 + nArg3;
+    D2GameStrc* pLocal7 = (D2GameStrc*)SUNIT_GetGameFromUnit((UNIT*)pArg1);
+    int nLocal8 = pLocal7->nFrame + nArg3;
     if (!pLocal6)
     {
         int nLocal9 = UnitGetIdEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp", 293);
         int nLocal10 = UnitGetType((UNIT*)pArg1);
         pLocal6 = sub_0000000140914660(2, nLocal8, nLocal10, nLocal9);
         EVENT_SetEvent((Game*)pLocal7, (Unit*)pArg2, 12, nLocal8, 0, 0, 0);
-        sub_0000000140914A40((Object_140914A40*)pLocal6, 21);
+        sub_0000000140914A40((D2StatListStrc*)pLocal6, 21);
         sub_0000000140915950((Object_140915950*)pLocal6, (void*)SKILLS_RemoveStateAndRefreshPassives);
-        sub_0000000140911120((UNIT*)pArg2, (Object_1409176B0*)pLocal6, 1);
+        sub_0000000140911120((UNIT*)pArg2, (D2StatListExStrc*)pLocal6, 1);
         SKILLS_GetPassiveState(pArg2, 21, 1);
         return;
     }
-    sub_00000001409149A0((Object_1409149A0*)pLocal6, nLocal8);
+    sub_00000001409149A0((D2StatListStrc*)pLocal6, nLocal8);
     EVENT_SetEvent((Game*)pLocal7, (Unit*)pArg2, 12, nLocal8, 0, 0, 0);
 }

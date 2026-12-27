@@ -11,8 +11,8 @@
 struct Object_1409A7220;
 struct Object_1409A7220_1;
 struct Object_1409A7220_2;
-struct Object_1409A8770;
-struct Object_1409A8770_1;
+struct D2SkillStrc;
+struct D2DrlgStrc;
 struct Object_1409A7220_2
 {
     char _unk0x00[0x24];
@@ -37,36 +37,37 @@ struct Object_1409A7220
     int n08;                                // 0x08
     int n0C;                                // 0x0C
 };
-struct Object_1409A8770
+struct D2SkillStrc
 {
     char _unk0x00[0x24];
     unsigned char n24;                      // 0x24
     char _unk0x25[0x1D3];
     int n1F8;                               // 0x1F8
 };
-struct Object_1409A8770_1
+struct D2DrlgStrc
 {
     char _unk0x00[0x850];
-    unsigned char n850;                     // 0x850
+    unsigned char nDifficulty;          // 0x850
 };
 
 void* sub_00000001409A68D0(unsigned char, void*, int);   // 0x00000001409A68D0
 // iblis: differs the class name of a placeholder constructor is not the function's name
 void sub_00000001409A7A00();   // 0x00000001409A7A00
-void sub_00000001409A8770(Object_1409A8770_1*, Object_1409A8770*);   // 0x00000001409A8770
+void sub_00000001409A8770(D2DrlgStrc*, D2SkillStrc*);   // 0x00000001409A8770
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409AC000();   // 0x00000001409AC000
 void* sub_00000001409AF830(unsigned char, int);   // 0x00000001409AF830
 
 // 0x00000001409A7220
-void sub_00000001409A7220(unsigned char nArg1, Object_1409A8770_1* pArg2, Object_1409A8770* pArg3)
+void sub_00000001409A7220(unsigned char nArg1, D2DrlgStrc* pArg2, D2SkillStrc* pArg3)
 {
     Object_1409A7220* pLocal1 = (Object_1409A7220*)(&pArg3->n24);
     Object_1409A7220_1* pLocal2 = (Object_1409A7220_1*)sub_00000001409AF830(nArg1, pArg3->n1F8);
     int nLocal3 = pLocal2->n2C;
     int nLocal4 = 0;
     int nLocal5 = 0;
-    pLocal1->n08 = pLocal2->an0C[(unsigned long long)(unsigned int)pArg2->n850];
-    pLocal1->n0C = pLocal2->an18[(unsigned long long)(unsigned int)pArg2->n850];
+    pLocal1->n08 = pLocal2->an0C[(unsigned long long)(unsigned int)pArg2->nDifficulty];
+    pLocal1->n0C = pLocal2->an18[(unsigned long long)(unsigned int)pArg2->nDifficulty];
     if (nLocal3 != 0)
     {
         if (!pArg2)

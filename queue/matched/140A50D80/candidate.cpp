@@ -8,26 +8,21 @@
 
 struct D2ItemsTxt;
 struct D2SeedStrc;
-struct Object_1409176B0;
+struct D2StatListExStrc;
 struct Object_14095E090_1;
-struct Object_1409F3E90;
-struct Object_1409F4DE0;
-struct Object_1409F6C50;
-struct Object_1409F6DB0;
-struct Object_140A50C70;
 struct UNIT;
+struct Object_140A50C70;
 struct Object_140A50D80;
-struct Object_140A50D80_1;
 struct Object_140A50D80_2;
 struct Object_140A50D80
 {
     char n00;                           // 0x00
 };
-struct Object_140A50D80_1
+struct D2ItemsTxt
 {
     char _unk0x00[0x13A];
     unsigned char n13A;                 // 0x13A
-    unsigned char n13B;                 // 0x13B
+    unsigned char bQuestDifficulty;     // 0x13B
 };
 struct Object_140A50D80_2
 {
@@ -38,7 +33,8 @@ struct Object_140A50D80_2
 };
 
 void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
-void sub_0000000140911120(UNIT*, Object_1409176B0*, int);   // 0x0000000140911120
+void sub_0000000140911120(UNIT*, D2StatListExStrc*, int);   // 0x0000000140911120
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140912D10(UNIT*, int, int);   // 0x0000000140912D10
 // iblis: differs the caller takes 8 bytes
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
@@ -49,12 +45,17 @@ int sub_000000014095E120(unsigned char, int);   // 0x000000014095E120
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
-void sub_00000001409F3E90(Object_1409F3E90*, int);   // 0x00000001409F3E90
+void sub_00000001409F3E90(UNIT*, int);   // 0x00000001409F3E90
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
-void sub_00000001409F4DE0(Object_1409F4DE0*, int);   // 0x00000001409F4DE0
-void sub_00000001409F6C50(Object_1409F6C50*, int);   // 0x00000001409F6C50
-void sub_00000001409F6DB0(Object_1409F6DB0*, int);   // 0x00000001409F6DB0
+void sub_00000001409F4DE0(UNIT*, int);   // 0x00000001409F4DE0
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_00000001409F6C50(UNIT*, int);   // 0x00000001409F6C50
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_00000001409F6DB0(UNIT*, int);   // 0x00000001409F6DB0
+// iblis: differs the types here are placeholders, and the code is the same
 void UNITS_ChangeAnimMode(UNIT*, int);   // 0x00000001409F82D0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
 void sub_0000000140A3F3F0(UNIT*, unsigned char);   // 0x0000000140A3F3F0
 void sub_0000000140A3F8B0(UNIT*, int);   // 0x0000000140A3F8B0
@@ -83,14 +84,14 @@ int sub_0000000140A50D80(void* pArg1, void* pArg2, int nArg3, unsigned int nArg4
     int nLocal2 = sub_0000000140A50780(pArg2, (void*)3);
     if (nLocal2 == 3 || nLocal2 == 5)
     {
-        sub_00000001409F6C50((Object_1409F6C50*)pArg1, sub_0000000140A50780(pArg2, (void*)16));
-        sub_00000001409F6DB0((Object_1409F6DB0*)pArg1, sub_0000000140A50780(pArg2, (void*)16));
+        sub_00000001409F6C50((UNIT*)pArg1, sub_0000000140A50780(pArg2, (void*)16));
+        sub_00000001409F6DB0((UNIT*)pArg1, sub_0000000140A50780(pArg2, (void*)16));
     }
     else
     {
         sub_0000000140A3F3F0((UNIT*)pArg1, (unsigned char)sub_0000000140A50780(pArg2, (void*)4));
-        sub_00000001409F6C50((Object_1409F6C50*)pArg1, sub_0000000140A50780(pArg2, (void*)4));
-        sub_00000001409F6DB0((Object_1409F6DB0*)pArg1, sub_0000000140A50780(pArg2, (void*)4));
+        sub_00000001409F6C50((UNIT*)pArg1, sub_0000000140A50780(pArg2, (void*)4));
+        sub_00000001409F6DB0((UNIT*)pArg1, sub_0000000140A50780(pArg2, (void*)4));
         sub_0000000140A43DE0((UNIT*)pArg1, (unsigned char)(sub_0000000140A50780(pArg2, (void*)3) - 1));
     }
     UNITS_ChangeAnimMode((UNIT*)pArg1, nLocal2);
@@ -118,7 +119,7 @@ int sub_0000000140A50D80(void* pArg1, void* pArg2, int nArg3, unsigned int nArg4
         {
             nLocal5 = sub_0000000140A4BCA0(pArg2);
         }
-        sub_00000001409F3E90((Object_1409F3E90*)pArg1, sub_000000014095E120(UnitGetGameVersion((UNIT const*)pArg1), nLocal5));
+        sub_00000001409F3E90((UNIT*)pArg1, sub_000000014095E120(UnitGetGameVersion((UNIT const*)pArg1), nLocal5));
         if (ITEMSIsA((UNIT*)pArg1, 4))
         {
             sub_0000000140A50B30((UNIT*)pArg1, pArg2);
@@ -142,12 +143,12 @@ int sub_0000000140A50D80(void* pArg1, void* pArg2, int nArg3, unsigned int nArg4
     if (nArg4 > 92)
     {
         int nLocal8;
-        Object_140A50D80_1* pLocal7 = (Object_140A50D80_1*)DataTablesGetItemStatsByCode(nLocal6, sub_0000000140A41D30((UNIT*)pArg1), (Object_14095E090_1*)(&nLocal8));
+        D2ItemsTxt* pLocal7 = (D2ItemsTxt*)DataTablesGetItemStatsByCode(nLocal6, sub_0000000140A41D30((UNIT*)pArg1), (Object_14095E090_1*)(&nLocal8));
         if (!pLocal7)
         {
             return -1;
         }
-        if (pLocal7->n13A && pLocal7->n13B)
+        if (pLocal7->n13A && pLocal7->bQuestDifficulty)
         {
             Object_140A50D80_2* ptStatsDesc = (Object_140A50D80_2*)DataTablesGetItemStatCost(nLocal6, 356);
 #line 6392 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
@@ -158,13 +159,13 @@ int sub_0000000140A50D80(void* pArg1, void* pArg2, int nArg3, unsigned int nArg4
             if (!pLocal11)
             {
                 pLocal11 = sub_0000000140914660(64, 0, 4, UnitGetIdEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x1900));
-                sub_0000000140911120((UNIT*)pArg1, (Object_1409176B0*)pLocal11, 1);
+                sub_0000000140911120((UNIT*)pArg1, (D2StatListExStrc*)pLocal11, 1);
             }
             StatListSetStat(nLocal6, pLocal11, 356, nLocal10, 0);
         }
     }
     sub_0000000140A507C0((UNIT*)pArg1, pArg2, nArg3, nArg4, &nLocal1);
-    sub_00000001409F4DE0((Object_1409F4DE0*)pArg1, 0);
+    sub_00000001409F4DE0((UNIT*)pArg1, 0);
     sub_0000000140A3EC10(UNITS_GetSeed((UNIT*)pArg1), 0);
     sub_0000000140A40850((UNIT*)pArg1, 1);
     sub_0000000140A3F8B0((UNIT*)pArg1, 2);

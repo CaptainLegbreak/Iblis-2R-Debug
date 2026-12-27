@@ -14,10 +14,8 @@ struct VerifySite { const char* szFile; int nLine; const char* szMessage; const 
         return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
 struct D2AssertSite;
-struct Object_1409F6C50;
-struct Object_140A6D250;
-struct Object_140A6D450;
 struct UNIT;
+struct D2InventoryStrc;
 
 int sub_0000000140367E00();   // 0x0000000140367E00
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
@@ -26,8 +24,10 @@ bool sub_000000014040C4B0(D2AssertSite*, const char*);   // 0x000000014040C4B0
 void sub_0000000140536270(UNIT*);   // 0x0000000140536270
 void ITEM_RefreshUnitEquipment(void*);   // 0x0000000140650770
 int UNITS_ChangeAnimMode(void*, int);   // 0x00000001409F82D0
-void sub_0000000140A6D250(Object_140A6D250*, Object_1409F6C50*);   // 0x0000000140A6D250
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
+void sub_0000000140A6D250(D2InventoryStrc*, UNIT*);   // 0x0000000140A6D250
+// iblis: differs the types here are placeholders, and the code is the same
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001405536D0
 void sub_00000001405536D0(void* pArg1, void* pArg2)
@@ -35,8 +35,8 @@ void sub_00000001405536D0(void* pArg1, void* pArg2)
 #line 1961 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
     if (BC_VERIFY_VALUE_WITH(pArg2, "item", "\"An item must be given to move to the hand\"", sub_000000014040C4B0, "An item must be given to move to the hand"))
     {
-        sub_0000000140A6D250((Object_140A6D250*)pArg1, (Object_1409F6C50*)pArg2);
-        sub_0000000140536270((UNIT*)INVENTORYGetHandItem((Object_140A6D450*)pArg1));
+        sub_0000000140A6D250((D2InventoryStrc*)pArg1, (UNIT*)pArg2);
+        sub_0000000140536270((UNIT*)INVENTORYGetHandItem((D2InventoryStrc*)pArg1));
         UNITS_ChangeAnimMode(pArg2, 4);
     }
     ITEM_RefreshUnitEquipment(sub_000000014039CEC0(sub_0000000140367E00()));

@@ -1,6 +1,5 @@
 // Strikes a target that can be hit with a stat's value as physical damage.
 struct D2GameStrc;
-struct Object_1409F65C0;
 struct UNIT;
 struct DamageHead
 {
@@ -50,11 +49,15 @@ struct D2DamageStrc
 
 int sub_00000001409F4750(void*);   // 0x00000001409F4750
 int sub_0000000140912590(void*, int, unsigned short);   // 0x0000000140912590
+// iblis: differs the types here are placeholders, and the code is the same
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
-void sub_00000001409F65C0(Object_1409F65C0*, int);   // 0x00000001409F65C0
-int sub_0000000140B99640(void*);   // 0x0000000140B99640
+void sub_00000001409F65C0(UNIT*, int);   // 0x00000001409F65C0
+// iblis: differs the types here are placeholders, and the code is the same
+int GameGetNextCastId(void*);   // 0x0000000140B99640
+// iblis: differs the types here are placeholders, and the code is the same
 void SUNITDMG_ExecuteEvents(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, int nArg4, D2DamageStrc* ptDamage);   // 0x0000000140C1EED0
 void SUNITDMG_ExecuteMissileDamage(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, D2DamageStrc* ptDamage);   // 0x0000000140C1F9A0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E66890
 int sub_0000000140E66890(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hTarget, int nArg5, unsigned int dwStatKey)
@@ -71,9 +74,9 @@ int sub_0000000140E66890(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hTar
     tDamage.tTail.nHitClass = 141;
     tDamage.tHead.wResultFlags |= 0x4021;
     int nCastId = GetUnitCastId(hUnit);
-    sub_00000001409F65C0((Object_1409F65C0*)hUnit, sub_0000000140B99640(ptGame));
+    sub_00000001409F65C0((UNIT*)hUnit, GameGetNextCastId(ptGame));
     SUNITDMG_ExecuteEvents(ptGame, hUnit, hTarget, 1, &tDamage);
     SUNITDMG_ExecuteMissileDamage(ptGame, hUnit, hTarget, &tDamage);
-    sub_00000001409F65C0((Object_1409F65C0*)hUnit, nCastId);
+    sub_00000001409F65C0((UNIT*)hUnit, nCastId);
     return 1;
 }

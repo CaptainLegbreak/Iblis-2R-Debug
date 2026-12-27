@@ -3,9 +3,8 @@
 struct D2GameStrc;
 struct D2QuestDataStrc;
 struct Object_140F28B90;
-struct Object_140F28B90_1;
 struct UNIT;
-struct Object_140F28B90_1
+struct D2GameStrc
 {
     char _unk0x00[0x190];
     unsigned char n190;                     // 0x190
@@ -28,19 +27,23 @@ struct D2QuestDataStrc
     char _unk0x15[0x7];
     unsigned char nStatusFlags;             // 0x1C
     char _unk0x1D[0x3];
-    unsigned char n20;                      // 0x20
+    unsigned char tState;               // 0x20
 };
 
 void* sub_000000014090BC00(void*, int, int);   // 0x000000014090BC00
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000140BA3D00(void*, void*);   // 0x0000000140BA3D00
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000140CA3EF0(void*, void*, int, int, int, int, int, unsigned short);   // 0x0000000140CA3EF0
+// iblis: differs the pointer types here are ours, and the code is the same
 void QUESTS_UnitIterate(D2QuestDataStrc*, int, UNIT*, int(*)(D2GameStrc*,UNIT*,void*), bool);   // 0x0000000140DA0340
 int sub_0000000140F282F0(void*, void*, void*);   // 0x0000000140F282F0
+// iblis: differs the pointer types here are ours, and the code is the same
 
 // 0x0000000140F28B90
-bool sub_0000000140F28B90(Object_140F28B90_1* pArg1, D2QuestDataStrc* pArg2)
+bool sub_0000000140F28B90(D2GameStrc* pArg1, D2QuestDataStrc* pArg2)
 {
-    Object_140F28B90* pLocal1 = (Object_140F28B90*)(&pArg2->n20);
+    Object_140F28B90* pLocal1 = (Object_140F28B90*)(&pArg2->tState);
     if (pArg2->fState == 4 && pArg2->n13 != 4 && pArg2->n13 != 13)
     {
         pArg2->nStatusFlags = 0;

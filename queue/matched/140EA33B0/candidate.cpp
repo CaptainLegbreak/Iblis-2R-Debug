@@ -1,7 +1,6 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct D2GameStrc;
-struct Object_140D9DFB0;
 struct UNIT;
 struct Object_140EA33B0;
 struct Object_140EA33B0_1;
@@ -33,8 +32,10 @@ struct Object_140EA33B0_2
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void* sub_0000000140CA3EF0(void*, void*, int, int, int, int, int, unsigned short);   // 0x0000000140CA3EF0
 // iblis: differs the result is used here
-int sub_0000000140D9DFB0(Object_140D9DFB0*, int, int);   // 0x0000000140D9DFB0
+int sub_0000000140D9DFB0(D2GameStrc*, int, int);   // 0x0000000140D9DFB0
+// iblis: differs the types here are placeholders, and the code is the same
 void QUESTS_GetFreePosition(void*, void*, void*, int, int, void*, int, int);   // 0x0000000140DA0C40
+// iblis: differs the types here are placeholders, and the code is the same
 bool ACT2Q6_IsJerhynTalkDone(D2GameStrc*);   // 0x0000000140EA3290
 
 // one object in the frame
@@ -53,7 +54,7 @@ void sub_0000000140EA33B0(Object_140EA33B0* pArg1, Object_140EA33B0_2* pArg2)
     {
         return;
     }
-    if (!sub_0000000140D9DFB0((Object_140D9DFB0*)pArg1->p08, 8, 13) && !sub_0000000140D9DFB0((Object_140D9DFB0*)pArg1->p08, 12, 13) && !ACT2Q6_IsJerhynTalkDone((D2GameStrc*)pArg1->p08))
+    if (!sub_0000000140D9DFB0((D2GameStrc*)pArg1->p08, 8, 13) && !sub_0000000140D9DFB0((D2GameStrc*)pArg1->p08, 12, 13) && !ACT2Q6_IsJerhynTalkDone((D2GameStrc*)pArg1->p08))
     {
         nLocal1 = 1;
     }

@@ -14,16 +14,17 @@ enum
 };
 typedef int (*Fn_140CCAB50)(void*, void*, void*, int);
 struct D2PlayerDataStrc;
-struct Object_140CCAB50;
+struct D2GameStrc;
 struct UNIT;
-struct Object_140CCAB50
+struct D2GameStrc
 {
     char _unk0x00[0x5800];
-    void* p5800;                            // 0x5800
+    void* lastCCmdTimer;                // 0x5800
 };
 
 extern Fn_140CCAB50 g_0000000145D32450[];   // 0x0000000145D32450
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
@@ -32,7 +33,7 @@ void sub_0000000141969E50(void*, ...);   // 0x0000000141969E50
 unsigned long long TIME_GetNanoseconds();   // 0x0000000143794D00
 
 // 0x0000000140CCAB50
-int sub_0000000140CCAB50(Object_140CCAB50* pArg1, UNIT* pArg2, unsigned char* pArg3, int nArg4)
+int sub_0000000140CCAB50(D2GameStrc* pArg1, UNIT* pArg2, unsigned char* pArg3, int nArg4)
 {
     int nLocal1 = 3;
     int nLocal2 = 1;
@@ -76,7 +77,7 @@ int sub_0000000140CCAB50(Object_140CCAB50* pArg1, UNIT* pArg2, unsigned char* pA
             sub_0000000141969E50((void*)"Ignored a message: %d!\n", bCmd);
         break;
     default:
-        nLocal2 = !UnitIsDead(pArg2) && !StatsGetState(pArg2, 54) ? 0 : 1;
+        nLocal2 = !UnitIsDead(pArg2) && !StatsGetState_1409D1C80(pArg2, 54) ? 0 : 1;
         if (nLocal2 != 0 && bCmd != 38)
             sub_0000000141969E50((void*)"Ignored a message: %d!\n", bCmd);
     }
@@ -86,7 +87,7 @@ int sub_0000000140CCAB50(Object_140CCAB50* pArg1, UNIT* pArg2, unsigned char* pA
     if (nLocal2 == 0)
     {
         void* pLocal5 = (void*)TIME_GetNanoseconds();
-        pArg1->p5800 = pLocal5;
+        pArg1->lastCCmdTimer = pLocal5;
         nLocal1 = g_0000000145D32450[(unsigned long long)(unsigned int)bCmd](pArg1, pArg2, pArg3, nArg4);
     }
     else

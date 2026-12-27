@@ -1,9 +1,9 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_14048AA90;
+struct D2SkillsTxt;
 struct ROOM;
 struct UNIT;
-struct Object_14048AA90
+struct D2SkillsTxt
 {
     short n00;                              // 0x00
     char _unk0x02[0x22];
@@ -30,7 +30,7 @@ unsigned char sub_00000001409FBAB0(UNIT*);   // 0x00000001409FBAB0
 int sub_0000000140A355A0(void*, int, int, int, int);   // 0x0000000140A355A0
 
 // 0x000000014048AA90
-void* sub_000000014048AA90(unsigned char nArg1, UNIT* pArg2, Object_14048AA90* pArg3)
+void* sub_000000014048AA90(unsigned char nArg1, UNIT* pArg2, D2SkillsTxt* pArg3)
 {
     int nLocal1 = sub_00000001409FBAB0(pArg2) >> 3;
     ROOM* pLocal2 = UnitGetRoom(pArg2);

@@ -9,12 +9,10 @@
 enum class E8 : unsigned char {};
 struct D2ClientStrc;
 struct D2GameStrc;
-struct Object_140D78200;
 struct UNIT;
 struct Object_140DF63C0;
-struct Object_140DF63C0_1;
 struct Object_140DF63C0_2;
-struct Object_140DF63C0_3;
+struct D2PetInfoStrc;
 struct Object_140DF63C0_4;
 struct Object_140DF63C0
 {
@@ -36,21 +34,21 @@ struct Object_140DF63C0
     int n48;                            // 0x48
     int n4C;                            // 0x4C
 };
-struct Object_140DF63C0_1
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    E8 n106;                            // 0x106
+    E8 gameVersion;                     // 0x106
 };
 struct Object_140DF63C0_2
 {
     char _unk0x00[0x4];
     unsigned char n04;                  // 0x04
 };
-struct Object_140DF63C0_3
+struct D2PetInfoStrc
 {
     char _unk0x00[0x4];
-    int n04;                            // 0x04
-    int n08;                            // 0x08
+    int nName;                          // 0x04
+    int nId;                            // 0x08
 };
 struct Object_140DF63C0_4
 {
@@ -59,18 +57,22 @@ struct Object_140DF63C0_4
 
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
 void sub_00000001409F3A00(void*, int, int);   // 0x00000001409F3A00
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void UNITS_ChangeAnimMode(UNIT*, int);   // 0x00000001409F82D0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140A8D100(unsigned char, int);   // 0x0000000140A8D100
 int sub_0000000140B00680(void*, int, int);   // 0x0000000140B00680
 void sub_0000000140C79870(void*, unsigned char, unsigned char, int, int, unsigned char);   // 0x0000000140C79870
 void sub_0000000140C7CD70(void*, unsigned short, int);   // 0x0000000140C7CD70
+// iblis: differs the types here are placeholders, and the code is the same
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 void* sub_0000000140D772D0(UNIT*, int);   // 0x0000000140D772D0
-UNIT* sub_0000000140D78200(Object_140D78200*, void*, int, int);   // 0x0000000140D78200
+UNIT* sub_0000000140D78200(D2GameStrc*, void*, int, int);   // 0x0000000140D78200
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140DFAD30(void*, UNIT*, int);   // 0x0000000140DFAD30
 void sub_0000000140DFB6D0(D2GameStrc*, UNIT*, UNIT*);   // 0x0000000140DFB6D0
 void sub_0000000140DFE360(void*);   // 0x0000000140DFE360
@@ -80,7 +82,7 @@ void sub_0000000140DFF1C0(void*);   // 0x0000000140DFF1C0
 void sub_0000000140E008B0(void*);   // 0x0000000140E008B0
 
 // 0x0000000140DF63C0
-int sub_0000000140DF63C0(Object_140DF63C0_1* pArg1, void* pArg2, void* pArg3, int nArg4, unsigned int nArg5)
+int sub_0000000140DF63C0(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4, unsigned int nArg5)
 {
     Object_140DF63C0 tLocal1;
     void* pLocal2;
@@ -91,14 +93,14 @@ int sub_0000000140DF63C0(Object_140DF63C0_1* pArg1, void* pArg2, void* pArg3, in
         sub_0000000140DFF1C0(&tLocal1);
         return tLocal1.n10;
     }
-    if (pArg1->n106 == (E8)1)
+    if (pArg1->gameVersion == (E8)1)
     {
         tLocal1.n14 = 1;
         sub_0000000140DFF1C0(&tLocal1);
         return tLocal1.n14;
     }
     tLocal1.n18 = UnitGetClassEx((UNIT*)pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp", 0x53B);
-    unsigned char nLocal3 = (unsigned char)pArg1->n106;
+    unsigned char nLocal3 = (unsigned char)pArg1->gameVersion;
     Object_140DF63C0_2* pLocal4 = (Object_140DF63C0_2*)sub_0000000140A8D100(nLocal3, tLocal1.n18);
     if (!pLocal4 || !pLocal4->n04)
     {
@@ -106,13 +108,13 @@ int sub_0000000140DF63C0(Object_140DF63C0_1* pArg1, void* pArg2, void* pArg3, in
         sub_0000000140DFF1C0(&tLocal1);
         return tLocal1.n1C;
     }
-    if (sub_0000000140D78200((Object_140D78200*)pArg1, pArg2, 7, 0))
+    if (sub_0000000140D78200((D2GameStrc*)pArg1, pArg2, 7, 0))
     {
         tLocal1.n20 = 1;
         sub_0000000140DFF1C0(&tLocal1);
         return tLocal1.n20;
     }
-    void* pLocal5 = sub_0000000140D78200((Object_140D78200*)pArg1, pArg2, 7, 1);
+    void* pLocal5 = sub_0000000140D78200((D2GameStrc*)pArg1, pArg2, 7, 1);
     if (!pLocal5)
     {
         tLocal1.n24 = 1;
@@ -121,14 +123,14 @@ int sub_0000000140DF63C0(Object_140DF63C0_1* pArg1, void* pArg2, void* pArg3, in
     }
     tLocal1.n28 = UnitGetIdEx((UNIT*)pLocal5, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp", 0x542);
     void* pLocal6 = pArg2;
-    Object_140DF63C0_3* pLocal7 = (Object_140DF63C0_3*)sub_0000000140D772D0((UNIT*)pLocal6, tLocal1.n28);
-    if (!pLocal7 || pLocal7->n04 != nArg4)
+    D2PetInfoStrc* pLocal7 = (D2PetInfoStrc*)sub_0000000140D772D0((UNIT*)pLocal6, tLocal1.n28);
+    if (!pLocal7 || pLocal7->nName != nArg4)
     {
         tLocal1.n2C = 1;
         sub_0000000140DFF1C0(&tLocal1);
         return tLocal1.n2C;
     }
-    if (!nArg5 || nArg5 > 0x7FFFFFFF || (tLocal1.n34 = nArg5, tLocal1.n30 = pLocal7->n08, tLocal1.n34 != sub_0000000140B00680(pLocal5, pArg1->n106 != (E8)1, tLocal1.n30)))
+    if (!nArg5 || nArg5 > 0x7FFFFFFF || (tLocal1.n34 = nArg5, tLocal1.n30 = pLocal7->nId, tLocal1.n34 != sub_0000000140B00680(pLocal5, pArg1->gameVersion != (E8)1, tLocal1.n30)))
     {
         tLocal1.n38 = 1;
         sub_0000000140DFF1C0(&tLocal1);

@@ -4,7 +4,7 @@
 struct Object_140C98E50;
 struct Object_140C98E50_1;
 struct Object_140C992A0;
-struct Object_140C992A0_2;
+struct D2GameStrc;
 struct sub_0000000140CA1B90_Arg;
 struct sub_0000000140CA1B90_Arg
 {
@@ -35,14 +35,15 @@ struct Object_140C992A0
     void* p28;                              // 0x28
 };
 
-void* sub_0000000140C992A0(Object_140C992A0_2*, Object_140C992A0*, sub_0000000140CA1B90_Arg);   // 0x0000000140C992A0
+void* sub_0000000140C992A0(D2GameStrc*, Object_140C992A0*, sub_0000000140CA1B90_Arg);   // 0x0000000140C992A0
 // iblis: differs the caller makes a copy of the object: it is passed by value
 void* sub_0000000140CA13B0(void*, void*);   // 0x0000000140CA13B0
 void* sub_0000000140CA1C60(void*);   // 0x0000000140CA1C60
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140CA1D70(void*);   // 0x0000000140CA1D70
 
 // 0x0000000140C98E50
-void* sub_0000000140C98E50(int nArg1, int nArg2, int nArg3, int nArg4, Object_140C992A0_2* pArg5, void* pArg6, unsigned short nArg7, int nArg8, int nArg9, void* pArg10)
+void* sub_0000000140C98E50(int nArg1, int nArg2, int nArg3, int nArg4, D2GameStrc* pArg5, void* pArg6, unsigned short nArg7, int nArg8, int nArg9, void* pArg10)
 {
     Object_140C992A0 tLocal1;
     sub_0000000140CA1C60(&tLocal1);

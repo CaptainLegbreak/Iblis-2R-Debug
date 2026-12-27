@@ -22,10 +22,10 @@ enum
     UNIT_PLAYER = 0,
     UNIT_MONSTER = 1,
 };
-struct Object_140A667B0;
+struct D2DynamicPathStrc;
 struct ROOM;
 struct UNIT;
-struct Object_140A667B0
+struct D2DynamicPathStrc
 {
     char _unk0x00[0x20];
     ROOM* p20;                              // 0x20
@@ -44,9 +44,10 @@ int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 unsigned short sub_0000000140A37FB0(void*, int, int, int, int, int, int, int);   // 0x0000000140A37FB0
 unsigned short sub_0000000140A38080(ROOM*, int, int, int, int, int, int, int);   // 0x0000000140A38080
 void sub_0000000140A381F0(void*, int, int, void*, int, int, int, int);   // 0x0000000140A381F0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140A667B0
-int sub_0000000140A667B0(Object_140A667B0* ptPath, unsigned int nArg2, unsigned int nArg3)
+int sub_0000000140A667B0(D2DynamicPathStrc* ptPath, unsigned int nArg2, unsigned int nArg3)
 {
     if (ptPath->n48 & 4)
     {

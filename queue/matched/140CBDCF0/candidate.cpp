@@ -12,12 +12,12 @@ enum
     UNIT_MONSTER = 1,
 };
 struct D2DataTablesStrc;
-struct Object_140CBDCF0;
+struct D2MonStatsTxt;
 struct UNIT;
-struct Object_140CBDCF0
+struct D2MonStatsTxt
 {
     char _unk0x00[0x50];
-    short n50;                              // 0x50
+    short wMonStatsEx;                  // 0x50
 };
 struct D2DataTablesStrc
 {
@@ -33,20 +33,20 @@ extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 void* sub_0000000140867EE0(void*, void*);   // 0x0000000140867EE0
 void* sub_00000001408ED550(void*);   // 0x00000001408ED550
-D2DataTablesStrc const* DATATBLS_GetDataTables(unsigned char);   // 0x0000000140924590
+D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x0000000140924590
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 
 // 0x0000000140CBDCF0
 int sub_0000000140CBDCF0(unsigned char nArg1, UNIT* hUnit, int nArg3)
 {
-    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DATATBLS_GetDataTables(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 2006 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     D2_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
     if (!hUnit || UnitGetType(hUnit) != 1)
         return 0;
-    Object_140CBDCF0* pLocal2 = (Object_140CBDCF0*)sub_00000001403A85A0(nArg1, UnitGetClassEx(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h", 0x7DB));
-    if (!pLocal2 || pLocal2->n50 < 0 || (unsigned long long)(long long)pLocal2->n50 >= (unsigned long long)sub_00000001408ED550(&pLocal1->n1408))
+    D2MonStatsTxt* pLocal2 = (D2MonStatsTxt*)sub_00000001403A85A0(nArg1, UnitGetClassEx(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h", 0x7DB));
+    if (!pLocal2 || pLocal2->wMonStatsEx < 0 || (unsigned long long)(long long)pLocal2->wMonStatsEx >= (unsigned long long)sub_00000001408ED550(&pLocal1->n1408))
         return 0;
 #line 2017 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     D2_ASSERT_TEXT(nArg3 >= 0 && (unsigned long long)(long long)nArg3 < (unsigned long long)sub_00000001408ED550(&pLocal1->n1408), "nType >= 0 && size_t(nType) < dataTable->monsterTypeTbl.size()");
@@ -54,5 +54,5 @@ int sub_0000000140CBDCF0(unsigned char nArg1, UNIT* hUnit, int nArg3)
         return 0;
     void* pLocal3 = &pLocal1->n1420;
     int* pLocal4 = (int*)sub_0000000140867EE0(pLocal3, (void*)(long long)(nArg3 * pLocal1->n1438));
-    return pLocal4[pLocal2->n50 >> 5] & gdwBitMasks[pLocal2->n50 & 0x1F];
+    return pLocal4[pLocal2->wMonStatsEx >> 5] & gdwBitMasks[pLocal2->wMonStatsEx & 0x1F];
 }

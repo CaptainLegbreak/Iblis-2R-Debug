@@ -17,7 +17,7 @@ struct Reported
 
 struct D2AssertSite;
 struct Object_1405F3B40;
-struct Object_1409FBE30;
+struct UNIT;
 struct Object_143EACD00;
 struct Object_1405F4E80;
 struct Object_1405F4E80_1;
@@ -49,7 +49,8 @@ bool sub_00000001405F78C0(D2AssertSite*, const char*, const void*);   // 0x00000
 // iblis: differs the variables are handed on by their address
 bool sub_00000001405F7A20(D2AssertSite*, const char*, const void*);   // 0x00000001405F7A20
 // iblis: differs the variables are handed on by their address
-bool sub_00000001409FBE30(Object_1409FBE30*);   // 0x00000001409FBE30
+bool sub_00000001409FBE30(UNIT*);   // 0x00000001409FBE30
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000143E928B0(Object_143EACD00*, int, int);   // 0x0000000143E928B0
 void* sub_0000000143E93F90(void*);   // 0x0000000143E93F90
 
@@ -60,7 +61,7 @@ int sub_00000001405F4E80(void* pArg1, Object_1405F4E80_1* pArg2)
     tLocal1.n18 = pArg2->n04;
     int nLocal2;
 #line 1752 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp"
-    BC_ASSERT_HAND((sub_00000001405F3B40((Object_1405F3B40*)(&tLocal1), 0, 0, sub_00000001409FBE30((Object_1409FBE30*)pArg1), 0, &nLocal2, 1, -1) || false), (&c0 = *(Reported* const*)(&pArg2)), "false", "\"GFXUTILGetOverlayAnimLength: Could not init cel context for overlay.\"", sub_00000001405F7A20, "GFXUTILGetOverlayAnimLength: Could not init cel context for overlay.", &c0->n04);
+    BC_ASSERT_HAND((sub_00000001405F3B40((Object_1405F3B40*)(&tLocal1), 0, 0, sub_00000001409FBE30((UNIT*)pArg1), 0, &nLocal2, 1, -1) || false), (&c0 = *(Reported* const*)(&pArg2)), "false", "\"GFXUTILGetOverlayAnimLength: Could not init cel context for overlay.\"", sub_00000001405F7A20, "GFXUTILGetOverlayAnimLength: Could not init cel context for overlay.", &c0->n04);
     Object_1405F4E80_2* pLocal3 = (Object_1405F4E80_2*)sub_0000000143E93F90(&tLocal1);
     if (pLocal3)
     {

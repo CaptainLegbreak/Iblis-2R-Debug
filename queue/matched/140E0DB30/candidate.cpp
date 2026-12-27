@@ -2,15 +2,15 @@
 
 struct Game;
 struct Object_140E0DB30;
-struct Object_140E0DB30_1;
+struct D2QuestDataStrc;
 struct UNIT;
 struct Unit;
-struct Object_140E0DB30_1
+struct D2QuestDataStrc
 {
     char _unk0x00[0x8];
-    Game* p08;                              // 0x08
+    Game* pGame;                        // 0x08
     char _unk0x10[0x10];
-    unsigned char n20;                      // 0x20
+    unsigned char tState;               // 0x20
 };
 struct Object_140E0DB30
 {
@@ -32,13 +32,14 @@ struct Game
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void UNITS_ChangeAnimMode(UNIT*, int);   // 0x00000001409F82D0
+// iblis: differs the types here are placeholders, and the code is the same
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 
 // 0x0000000140E0DB30
-void sub_0000000140E0DB30(Object_140E0DB30_1* pArg1, UNIT* pArg2)
+void sub_0000000140E0DB30(D2QuestDataStrc* pArg1, UNIT* pArg2)
 {
     int nLocal1 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q2.cpp", 0x416);
-    Object_140E0DB30* pLocal2 = (Object_140E0DB30*)(&pArg1->n20);
+    Object_140E0DB30* pLocal2 = (Object_140E0DB30*)(&pArg1->tState);
     unsigned char nLocal3 = 0;
     int nLocal4 = 0;
     for (; nLocal4 < 3; ++nLocal4)
@@ -67,5 +68,5 @@ void sub_0000000140E0DB30(Object_140E0DB30_1* pArg1, UNIT* pArg2)
     case 3:
         UNITS_ChangeAnimMode(pArg2, 4);
     }
-    EVENT_SetEvent(pArg1->p08, (Unit*)pArg2, 7, pArg1->p08->n170 + 25, 0, 0, 0);
+    EVENT_SetEvent(pArg1->pGame, (Unit*)pArg2, 7, pArg1->pGame->n170 + 25, 0, 0, 0);
 }

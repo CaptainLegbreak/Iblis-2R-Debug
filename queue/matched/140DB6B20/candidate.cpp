@@ -7,15 +7,15 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2ItemsTable;
-struct Object_140DB6B20;
+struct D2GameStrc;
 struct Object_140DB6B20_1;
 struct Object_140DB6B20_2;
-struct Object_140DB6B20
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
     char _unk0x107[0x21];
-    unsigned short n128;                // 0x128
+    unsigned short wVersion;            // 0x128
 };
 struct Object_140DB6B20_1
 {
@@ -44,9 +44,9 @@ int sub_0000000140A40E20(unsigned char, int, int);   // 0x0000000140A40E20
 void* sub_0000000140BA5230(void*);   // 0x0000000140BA5230
 
 // 0x0000000140DB6B20
-int PLRTRADE_RollRandomItemClassOfSameType(Object_140DB6B20* pArg1, int nArg2, int nArg3)
+int PLRTRADE_RollRandomItemClassOfSameType(D2GameStrc* pArg1, int nArg2, int nArg3)
 {
-    Object_140DB6B20_1* ptItemStats = (Object_140DB6B20_1*)DATATBLS_GetItemsTable(pArg1->n106);
+    Object_140DB6B20_1* ptItemStats = (Object_140DB6B20_1*)DATATBLS_GetItemsTable(pArg1->gameVersion);
 #line 653 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"
     D2_ASSERT_TEXT(ptItemStats, "ptItemStats");
     int nLocal4 = sub_0000000140382210(sub_00000001409A1B90(&ptItemStats->n00));
@@ -59,7 +59,7 @@ int PLRTRADE_RollRandomItemClassOfSameType(Object_140DB6B20* pArg1, int nArg2, i
     while ((void*)nLocal2 != pLocal7 && nLocal8 < 256)
     {
         int nLocal9 = sub_0000000140382210((void*)nLocal2);
-        unsigned char nLocal10 = pArg1->n106;
+        unsigned char nLocal10 = pArg1->gameVersion;
         if (sub_0000000140A40E20(nLocal10, nLocal9, nArg3))
         {
             void* pLocal11 = ptItemStats;
@@ -68,7 +68,7 @@ int PLRTRADE_RollRandomItemClassOfSameType(Object_140DB6B20* pArg1, int nArg2, i
             {
                 goto L_DB6CFB;
             }
-            if (pLocal12->nFE >= 100 && pArg1->n128 < 100)
+            if (pLocal12->nFE >= 100 && pArg1->wVersion < 100)
             {
                 goto L_DB6CFB;
             }

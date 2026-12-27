@@ -4,7 +4,6 @@
 struct D2StatStrc;
 struct D2StatsArrayStrc;
 struct Object_140917820;
-struct Object_140917820_1;
 struct Object_140917820_2;
 struct Object_140917820
 {
@@ -17,10 +16,10 @@ struct Object_140917820
     void* pB70;                         // 0xB70
     void* pB78;                         // 0xB78
 };
-struct Object_140917820_1
+struct D2StatStrc
 {
     char _unk0x00[0x4];
-    int n04;                            // 0x04
+    int nValue;                         // 0x04
 };
 struct Object_140917820_2
 {
@@ -39,18 +38,18 @@ void* sub_0000000140917300(void*, void*);   // 0x0000000140917300
 // 0x0000000140917820
 int sub_0000000140917820(Object_140917820* pArg1, int nArg2, int nArg3, Object_140917820_2* pArg4, void* pArg5)
 {
-    Object_140917820_1* pLocal1 = (Object_140917820_1*)STATLIST_FindStat((D2StatsArrayStrc*)(&pArg1->nA8), nArg2);
+    D2StatStrc* pLocal1 = (D2StatStrc*)STATLIST_FindStat((D2StatsArrayStrc*)(&pArg1->nA8), nArg2);
     if (!pLocal1)
     {
-        pLocal1 = (Object_140917820_1*)sub_0000000140917280(&pArg1->nA8, nArg2);
+        pLocal1 = (D2StatStrc*)sub_0000000140917280(&pArg1->nA8, nArg2);
     }
-    int nLocal2 = pLocal1->n04;
-    int nLocal4 = pLocal1->n04 += nArg3;
+    int nLocal2 = pLocal1->nValue;
+    int nLocal4 = pLocal1->nValue += nArg3;
     if (nLocal4 > 0 && pArg4->n4F)
     {
         pArg1->n1C |= 0x20000000;
     }
-    if (!pLocal1->n04 && !pArg4->n4C)
+    if (!pLocal1->nValue && !pArg4->n4C)
     {
         sub_0000000140917300(&pArg1->nA8, pLocal1);
     }

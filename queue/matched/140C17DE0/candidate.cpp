@@ -15,17 +15,17 @@ bool sub_00000001403AE420(D2AssertSite*, const char*, ...);   // 0x00000001403AE
 struct D2AssertSite;
 struct ROOM;
 struct UNIT;
-struct Object_140C17DE0;
-struct Object_140C17DE0_1;
-struct Object_140C17DE0
+struct D2ModeChangeStrc;
+struct D2GameStrc;
+struct D2ModeChangeStrc
 {
     char _unk0x00[0x8];
-    void* p08;                          // 0x08
+    void* hUnit;                        // 0x08
 };
-struct Object_140C17DE0_1
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
@@ -37,11 +37,12 @@ int sub_00000001409F4580(void*);   // 0x00000001409F4580
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 unsigned short COLLISION_CheckMask(ROOM*, int, int, int);   // 0x0000000140A35560
 void MONSTERMODE_DropTreasure(void*, void*, int, void*);   // 0x0000000140C18790
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140C17DE0
-void MONSTERMODE_TryDropTreasure(Object_140C17DE0_1* pArg1, Object_140C17DE0* pArg2, int nArg3)
+void MONSTERMODE_TryDropTreasure(D2GameStrc* pArg1, D2ModeChangeStrc* pArg2, int nArg3)
 {
-    void* hUnit = pArg2->p08;
+    void* hUnit = pArg2->hUnit;
 #line 532 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
     D2_ASSERT_TEXT(hUnit, "hUnit");
     if (sub_00000001409F4580(hUnit))
@@ -61,7 +62,7 @@ void MONSTERMODE_TryDropTreasure(Object_140C17DE0_1* pArg1, Object_140C17DE0* pA
 #line 551 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
     D2_ASSERT_TEXT(hRoom, "hRoom");
     int nLocal6 = (short)UnitGetClassEx((UNIT*)hUnit, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp", 555);
-    unsigned char nLocal7 = pArg1->n106;
+    unsigned char nLocal7 = pArg1->gameVersion;
     void* ptMonsterStats = sub_00000001403A85A0(nLocal7, nLocal6);
 #line 556 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
     D2_ASSERT_TEXT(ptMonsterStats, "ptMonsterStats");

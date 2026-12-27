@@ -1,7 +1,6 @@
 // Strafe's start: counts the shots between the skill's third and first calculations and remembers the first target.
 #include "D2Assert.h"
 
-struct Object_1401B5340;
 struct UNIT;
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -32,13 +31,16 @@ struct D2SkillStrc
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 int sub_0000000140E24D90(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel);   // 0x0000000140E24D90
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
-UNIT* Validate(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
-void* sub_0000000140BF3790(void*, void*, int, int, int, int, int, void*);   // 0x0000000140BF3790
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
+UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
+void* SKILLS_FindNextAuraTarget(void*, void*, int, int, int, int, int, void*);   // 0x0000000140BF3790
 int sub_0000000140BF36D0(void*, void*, int, int, int, int);   // 0x0000000140BF36D0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 void sub_0000000140BF6B00(void*, void*, bool);   // 0x0000000140BF6B00
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E25570
 int sub_0000000140E25570(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel)
@@ -53,15 +55,15 @@ int sub_0000000140E25570(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         return 0;
     if (!sub_0000000140E24D90(ptGame, hUnit, nSkillId, nSkillLevel))
         return 0;
-    int nRange = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwAuraRangeCalc, nSkillId, nSkillLevel);
-    UNIT* hTarget = Validate(ptGame, hUnit);
+    int nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwAuraRangeCalc, nSkillId, nSkillLevel);
+    UNIT* hTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
     int nCount = 0;
     if (!hTarget)
-        hTarget = (UNIT*)sub_0000000140BF3790(ptGame, hUnit, 0, 0, nRange, 3, -1, &nCount);
+        hTarget = (UNIT*)SKILLS_FindNextAuraTarget(ptGame, hUnit, 0, 0, nRange, 3, -1, &nCount);
     else
         nCount = sub_0000000140BF36D0(ptGame, hUnit, 0, 0, nRange, 3);
-    int nMinimum = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[2], nSkillId, nSkillLevel);
-    int nMaximum = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+    int nMinimum = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[2], nSkillId, nSkillLevel);
+    int nMaximum = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
     if (nMinimum > nMaximum)
         nMinimum = nMaximum;
     nCount = D2_MIN(D2_MAX(nCount, nMinimum), nMaximum);

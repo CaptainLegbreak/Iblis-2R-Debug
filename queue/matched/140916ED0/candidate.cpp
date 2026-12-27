@@ -3,14 +3,14 @@
 
 struct D2StatListExStrc;
 struct Object_140916ED0;
-struct Object_1409176B0;
 struct UNIT;
 struct Object_140916ED0
 {
     char _unk0x00[0x8];
 };
 
-void* sub_00000001409176B0(Object_1409176B0*);   // 0x00000001409176B0
+void* sub_00000001409176B0(D2StatListExStrc*);   // 0x00000001409176B0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014091E3F0(void*);   // 0x000000014091E3F0
 void sub_0000000140920D40(void*, void*);   // 0x0000000140920D40
 void* sub_00000001409226C0(void*);   // 0x00000001409226C0
@@ -33,7 +33,7 @@ void sub_0000000140916ED0(UNIT* unit, void* pArg2)
         sub_000000014091E3F0(pArg2);
         return;
     }
-    void* pLocal2 = sub_00000001409176B0((Object_1409176B0*)pLocal1);
+    void* pLocal2 = sub_00000001409176B0((D2StatListExStrc*)pLocal1);
     if (!pLocal2)
     {
         sub_000000014091E3F0(pArg2);

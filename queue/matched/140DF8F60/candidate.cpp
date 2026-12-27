@@ -7,10 +7,9 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct UNIT;
-struct Object_140DF8F60;
 struct Object_140DF8F60_1;
 struct Object_140DF8F60_2;
-struct Object_140DF8F60
+struct UNIT
 {
     char _unk0x00[0x90];
     unsigned char n90;                  // 0x90
@@ -33,9 +32,10 @@ int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* sub_0000000140A04A10(void*);   // 0x0000000140A04A10
 void* sub_0000000140A04A20(void*);   // 0x0000000140A04A20
 void sub_0000000140DFE250(void*, void*);   // 0x0000000140DFE250
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140DF8F60
-void sub_0000000140DF8F60(Object_140DF8F60* unit, Object_140DF8F60_2* proxy)
+void sub_0000000140DF8F60(UNIT* unit, Object_140DF8F60_2* proxy)
 {
 #line 49 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
     D2_ASSERT_TEXT(unit, "unit");

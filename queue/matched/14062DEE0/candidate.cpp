@@ -2,14 +2,15 @@
 
 struct D2DynamicPathStrc;
 struct D2SeedStrc;
-struct Object_1409E8B60;
 struct UNIT;
 
 unsigned long long sub_0000000140491090(void*, int);   // 0x0000000140491090
 // iblis: differs eight bytes of the result are used here
 void* sub_000000014061BDA0(UNIT*, int, int, int, int, int, int, int, int);   // 0x000000014061BDA0
-bool sub_00000001409E8A50(void*);   // 0x00000001409E8A50
-void sub_00000001409E8B60(Object_1409E8B60*, unsigned char);   // 0x00000001409E8B60
+bool PATH_GetDirection(void*);   // 0x00000001409E8A50
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_00000001409E8B60(D2DynamicPathStrc*, unsigned char);   // 0x00000001409E8B60
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E9CF0(void*, int);   // 0x00000001409E9CF0
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
@@ -34,7 +35,7 @@ int sub_000000014062DEE0(UNIT* pArg1, void* pArg2)
     {
         D2DynamicPathStrc* pLocal8 = sub_00000001409F41F0(pArg1);
         D2DynamicPathStrc* pLocal9 = sub_00000001409F41F0(pLocal7);
-        sub_00000001409E8B60((Object_1409E8B60*)pLocal9, sub_00000001409E8A50(pLocal8));
+        sub_00000001409E8B60((D2DynamicPathStrc*)pLocal9, PATH_GetDirection(pLocal8));
         sub_00000001409E9CF0(pLocal9, 0);
     }
     return 1;

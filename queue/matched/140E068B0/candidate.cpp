@@ -2,9 +2,7 @@
 struct D2ClientStrc;
 struct D2UnitStrc;
 struct Object_140CAB2E0;
-struct Object_140D76B60_1;
-struct Object_140D78200;
-struct Object_140E03880;
+struct D2GameStrc;
 struct Object_140E7F4E0;
 struct ROOM;
 struct UNIT;
@@ -34,7 +32,7 @@ struct D2HirelingDataStrc
     int n08;                                // 0x08
     int n0C;                                // 0x0C
     int n10;                                // 0x10
-    int n14;                                // 0x14
+    int nCost;                          // 0x14
     int nExperience;                        // 0x18
     int n1C;                                // 0x1C
     int n20;                                // 0x20
@@ -57,15 +55,18 @@ void sub_00000001409F4550(void*, int);   // 0x00000001409F4550
 void sub_0000000140C9E540(UNIT*, unsigned char, int);   // 0x0000000140C9E540
 void sub_0000000140E7F4E0(Object_140E7F4E0*, UNIT*, int, int);   // 0x0000000140E7F4E0
 int UnitGetTargetListNo(UNIT*);   // 0x00000001409F5FB0
-UNIT* sub_0000000140D78200(Object_140D78200*, void*, int, int);   // 0x0000000140D78200
+UNIT* sub_0000000140D78200(D2GameStrc*, void*, int, int);   // 0x0000000140D78200
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C7CD70(D2ClientStrc*, unsigned short, int);   // 0x0000000140C7CD70
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 void sub_0000000140CC45A0(void*, UNIT*, int, int, int, int);   // 0x0000000140CC45A0
-void sub_0000000140D76B60(Object_140D76B60_1*, void*, int, int);   // 0x0000000140D76B60
+void sub_0000000140D76B60(D2GameStrc*, void*, int, int);   // 0x0000000140D76B60
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 void sub_000000014090CBB0(ROOM*, int, int);   // 0x000000014090CBB0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
-void sub_0000000140C98F80(Object_140E03880*, D2UnitStrc*);   // 0x0000000140C98F80
+void sub_0000000140C98F80(D2GameStrc*, D2UnitStrc*);   // 0x0000000140C98F80
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140B00630(unsigned char, int, unsigned short);   // 0x0000000140B00630
 int sub_0000000140B000E0(int bExpansion, UNIT* hPlayer, int nSeed, int nClass, int nDifficulty, D2HirelingDataStrc* ptHireling);   // 0x0000000140B000E0
 // iblis: differs the records it takes are written out in this unit
@@ -74,6 +75,7 @@ void sub_0000000140D77160(D2GameStrc* ptGame, UNIT* hPlayer, UNIT* hPet, int nPe
 void sub_00000001409F3A00(void*, int, int);   // 0x00000001409F3A00
 void* sub_0000000140A8CB10(unsigned char, int, int, int);   // 0x0000000140A8CB10
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 void MONSTERAI_UpdateMercStatsAndSkills(D2GameStrc* ptGame, UNIT* hPlayer, UNIT* hMerc, int nLevel);   // 0x0000000140E06E90
 // iblis: differs the records it takes are written out in this unit
 void sub_0000000140E07820(D2GameStrc*, UNIT*, int);   // 0x0000000140E07820
@@ -97,16 +99,16 @@ void MONSTERAI_AssignHireling(D2GameStrc* ptGame, UNIT* hPlayer, UNIT* hMerc, un
     sub_0000000140C9E540(hMerc, 2, 0);
     if (!bKeepTarget)
         sub_0000000140E7F4E0((Object_140E7F4E0 *)ptGame, hMerc, 0, UnitGetTargetListNo(hPlayer));
-    UNIT* hOldMerc = sub_0000000140D78200((Object_140D78200 *)ptGame, hPlayer, 7, 1);
+    UNIT* hOldMerc = sub_0000000140D78200((D2GameStrc *)ptGame, hPlayer, 7, 1);
     if (hOldMerc)
     {
         sub_0000000140C7CD70(UnitGetClient(hPlayer), 0xFFFF, 0);
         sub_0000000140CC45A0(ptGame, hOldMerc, -1, 1, 0, 0);
 #line 90 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterAI.cpp"
-        sub_0000000140D76B60((Object_140D76B60_1 *)ptGame, hPlayer, UnitGetIdEx(hOldMerc, __FILE__, __LINE__), 0);
+        sub_0000000140D76B60((D2GameStrc *)ptGame, hPlayer, UnitGetIdEx(hOldMerc, __FILE__, __LINE__), 0);
 #line 91 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterAI.cpp"
         sub_000000014090CBB0(UnitGetRoom(hOldMerc), 1, UnitGetIdEx(hOldMerc, __FILE__, __LINE__));
-        sub_0000000140C98F80((Object_140E03880*)ptGame, (D2UnitStrc*)hOldMerc);
+        sub_0000000140C98F80((D2GameStrc*)ptGame, (D2UnitStrc*)hOldMerc);
     }
     D2PetInfoStrc tPetInfo;
     tPetInfo.nSeed = ptHireling->nSeed;
@@ -126,7 +128,7 @@ void MONSTERAI_AssignHireling(D2GameStrc* ptGame, UNIT* hPlayer, UNIT* hMerc, un
         int nLevel = tHireling.nLevel;
         int n84 = tHireling.n08;
         int n88 = tHireling.n1C;
-        int n8C = tHireling.n14;
+        int n8C = tHireling.nCost;
         int n90 = tHireling.n20;
         int n94 = tHireling.n24;
         int n98 = tHireling.n28;

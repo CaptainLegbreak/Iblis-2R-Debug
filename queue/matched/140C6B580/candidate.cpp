@@ -1,6 +1,6 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_140C6B580;
+struct D2ItemSpotStrc;
 struct Object_140C6B580_1;
 struct Object_140C6B580_2;
 struct Object_140C6B580_3;
@@ -37,7 +37,7 @@ struct Object_140C6B580_1
     char _unk0x1C70[0x8];
     unsigned char n1C78;                    // 0x1C78
 };
-struct Object_140C6B580
+struct D2ItemSpotStrc
 {
     int n00;                                // 0x00
     int n04;                                // 0x04
@@ -47,7 +47,7 @@ struct Object_140C6B580
 };
 
 // 0x0000000140C6B580
-void* sub_0000000140C6B580(Object_140C6B580_1* pArg1, Object_140C6B580* pArg2)
+void* sub_0000000140C6B580(Object_140C6B580_1* pArg1, D2ItemSpotStrc* pArg2)
 {
     void* pLocal1 = nullptr;
     if (pArg2->n00 == 4)

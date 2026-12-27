@@ -7,8 +7,7 @@ struct Object_140EA24C0;
 struct Object_140EA24C0_1;
 struct Object_140EA24C0_2;
 struct Object_140EA8060;
-struct Object_140EA8420;
-struct Object_140EA8700;
+struct D2QuestArgStrc;
 struct Object_140EA8700_1;
 struct Object_140EA24C0_2
 {
@@ -46,12 +45,17 @@ struct Object_140EA24C0
 extern char g_00000001499E6D70[];   // 0x00000001499E6D70
 void sub_0000000140DA0930(Object_140DA0930*);   // 0x0000000140DA0930
 void* sub_0000000140EA7930(void*, void*);   // 0x0000000140EA7930
-int sub_0000000140EA7C50(void*, void*);   // 0x0000000140EA7C50
+// iblis: differs the types here are placeholders, and the code is the same
+int ACT2Q3_Callback10_PlayerLeavesGame(void*, void*);   // 0x0000000140EA7C50
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char sub_0000000140EA8060(Object_140EA8060*, short, void*, void*);   // 0x0000000140EA8060
 void sub_0000000140EA8280(void*, void*);   // 0x0000000140EA8280
-void sub_0000000140EA8420(D2QuestDataStrc*, Object_140EA8420*);   // 0x0000000140EA8420
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_0000000140EA8420(D2QuestDataStrc*, D2QuestArgStrc*);   // 0x0000000140EA8420
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140EA85F0(void*);   // 0x0000000140EA85F0
-void sub_0000000140EA8700(Object_140EA8700*, Object_140EA8700_1*);   // 0x0000000140EA8700
+void sub_0000000140EA8700(D2QuestDataStrc*, Object_140EA8700_1*);   // 0x0000000140EA8700
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140EA24C0
 void sub_0000000140EA24C0(Object_140EA24C0* pArg1)
@@ -60,7 +64,7 @@ void sub_0000000140EA24C0(Object_140EA24C0* pArg1)
     pArg1->ap270[0] = (void*)sub_0000000140EA8280;
     pArg1->ap270[11] = (void*)sub_0000000140EA7930;
     pArg1->ap270[3] = (void*)sub_0000000140EA8420;
-    pArg1->ap270[10] = (void*)sub_0000000140EA7C50;
+    pArg1->ap270[10] = (void*)ACT2Q3_Callback10_PlayerLeavesGame;
     pArg1->ap270[13] = (void*)sub_0000000140EA8700;
     pArg1->p2E8 = g_00000001499E6D70;
     pArg1->n12 = 1;

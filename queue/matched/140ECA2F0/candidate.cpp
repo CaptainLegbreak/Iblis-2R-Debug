@@ -4,7 +4,6 @@
 struct D2DynamicPathStrc;
 struct D2GameStrc;
 struct D2SeedStrc;
-struct Object_1409E8B60;
 struct Object_140ECA2F0;
 struct Object_140ECA2F0_1;
 struct Object_140ECA2F0_2;
@@ -48,11 +47,14 @@ int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_000000014041DF40(int);   // 0x000000014041DF40
 int sub_0000000140491090(void*, int);   // 0x0000000140491090
-void sub_00000001409E8B60(Object_1409E8B60*, unsigned char);   // 0x00000001409E8B60
+// iblis: differs the types here are placeholders, and the code is the same
+void sub_00000001409E8B60(D2DynamicPathStrc*, unsigned char);   // 0x00000001409E8B60
+// iblis: differs the types here are placeholders, and the code is the same
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 void sub_00000001409F7A00(UNIT*, void*);   // 0x00000001409F7A00
 bool sub_00000001409FBDE0(void*, int, int);   // 0x00000001409FBDE0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140CC7D20(D2GameStrc*, UNIT*, unsigned char, int, void*, int, int, unsigned char);   // 0x0000000140CC7D20
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 
@@ -85,7 +87,7 @@ void sub_0000000140ECA2F0(D2GameStrc* pArg1, UNIT* pArg2, Object_140ECA2F0* pArg
     bool bLocal13 = sub_00000001409FBDE0(pArg2, nLocal11, nLocal12);
     bLocal13 = g_0000000145D78350[(unsigned long long)bLocal13];
     bLocal13 = g_0000000145D7839C[(unsigned long long)bLocal13];
-    sub_00000001409E8B60((Object_1409E8B60*)sub_00000001409F41F0(pArg2), bLocal13);
+    sub_00000001409E8B60((D2DynamicPathStrc*)sub_00000001409F41F0(pArg2), bLocal13);
     if ((sub_000000014041DF40(nLocal7 - nLocal9) < 6 || sub_000000014041DF40(nLocal8 - nLocal10) < 6) && pLocal4->an1C4[0] >= 0 && nLocal1 < pLocal4->an90[(unsigned long long)(unsigned int)nLocal6] && sub_0000000140491090(pLocal3, 100) < pLocal4->an96[(unsigned long long)(unsigned int)nLocal6])
     {
         sub_0000000140CC7D20(pArg1, pArg2, pLocal4->an1D4[0], pLocal4->an1C4[0], pLocal2, 0, 0, 0);

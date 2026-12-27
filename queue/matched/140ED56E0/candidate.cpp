@@ -5,10 +5,8 @@ struct D2DynamicPathStrc;
 struct D2GameStrc;
 struct D2PlayerDataStrc;
 struct D2SeedStrc;
-struct Object_140D77FF0_1;
 struct ROOM;
 struct UNIT;
-struct Object_140ED56E0;
 struct Object_140ED56E0_1;
 struct Object_140ED56E0_2;
 struct Object_140ED56E0_1
@@ -16,10 +14,10 @@ struct Object_140ED56E0_1
     int n00;                            // 0x00
     int n04;                            // 0x04
 };
-struct Object_140ED56E0
+struct D2PlayerDataStrc
 {
     char _unk0x00[0x110];
-    unsigned char n110;                 // 0x110
+    unsigned char nPosHistoryIndex;     // 0x110
     char _unk0x111[0xF];
     Object_140ED56E0_1 a120[1];
 };
@@ -58,8 +56,10 @@ int sub_0000000140CC8DA0(D2GameStrc*, UNIT*, int, int);   // 0x0000000140CC8DA0
 int sub_0000000140CC8E00(D2GameStrc*, UNIT*, int, int);   // 0x0000000140CC8E00
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 void sub_0000000140CC9B00(UNIT*, int, int, unsigned char);   // 0x0000000140CC9B00
-void sub_0000000140D77FF0(Object_140D77FF0_1*, void*, void*, void*, unsigned char);   // 0x0000000140D77FF0
-int sub_0000000140E8EEB0(void*, void*, void*);   // 0x0000000140E8EEB0
+void sub_0000000140D77FF0(D2GameStrc*, void*, void*, void*, unsigned char);   // 0x0000000140D77FF0
+// iblis: differs the types here are placeholders, and the code is the same
+int AIUTIL_TeleportToUnit(void*, void*, void*);   // 0x0000000140E8EEB0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E8F190(UNIT*, int*, int*);   // 0x0000000140E8F190
 int sub_0000000140E8FF90(UNIT*, UNIT*);   // 0x0000000140E8FF90
 int sub_0000000140E900A0(UNIT*, int, int);   // 0x0000000140E900A0
@@ -71,7 +71,7 @@ int sub_0000000140ED56E0(void* pArg1, void* pArg2, void* pArg3, int nArg4, int n
     void* pLocal1 = UNITS_GetSeed((UNIT*)pArg3);
     void* pLocal2 = sub_00000001409F41F0((UNIT*)pArg2);
     int nLocal3 = UnitGetMode((UNIT const*)pArg2);
-    Object_140ED56E0* pLocal4 = (Object_140ED56E0*)UnitGetPlayerInfo((UNIT*)pArg2);
+    D2PlayerDataStrc* pLocal4 = (D2PlayerDataStrc*)UnitGetPlayerInfo((UNIT*)pArg2);
     int nLocal6;
     int nLocal5;
     sub_0000000140E8F190((UNIT*)pArg2, &nLocal5, &nLocal6);
@@ -170,7 +170,7 @@ int sub_0000000140ED56E0(void* pArg1, void* pArg2, void* pArg3, int nArg4, int n
         {
             nLocal22 = sub_0000000140491090((D2SeedStrc*)pLocal1, 40) + 40;
         }
-        unsigned char nLocal23 = pLocal4->n110;
+        unsigned char nLocal23 = pLocal4->nPosHistoryIndex;
         void* pLocal24 = MONSTER_GetAiParam((UNIT*)pArg3);
         int nLocal25 = 0;
         int nLocal26 = 0;
@@ -273,13 +273,13 @@ int sub_0000000140ED56E0(void* pArg1, void* pArg2, void* pArg3, int nArg4, int n
         sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg3, 15);
         return 1;
     case 3:
-        return sub_0000000140E8EEB0(pArg1, pArg2, pArg3);
+        return AIUTIL_TeleportToUnit(pArg1, pArg2, pArg3);
         break;
     case 4:
         Object_140ED56E0_2 tLocal30;
         tLocal30.p00 = pArg3;
         tLocal30.n10 = 0;
-        sub_0000000140D77FF0((Object_140D77FF0_1*)pArg1, pArg2, (void*)sub_0000000140EDF970, &tLocal30, 0);
+        sub_0000000140D77FF0((D2GameStrc*)pArg1, pArg2, (void*)sub_0000000140EDF970, &tLocal30, 0);
         if (tLocal30.n10 >= 1)
         {
             EVENT_DeleteEvent((D2GameStrc*)pArg1, (UNIT*)pArg3, 2, 0);

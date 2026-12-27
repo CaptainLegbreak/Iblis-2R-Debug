@@ -11,7 +11,6 @@ struct Object_1408E3220_3;
 struct Object_140B1BCE0;
 struct UNIT;
 struct Object_1408E3B40;
-struct Object_1408E3B40_1;
 struct Object_1408E3B40_2;
 struct Object_1408E3B40_3;
 struct Object_1408E3B40_4;
@@ -35,7 +34,7 @@ struct Object_1408E3B40
 {
     void* _unk0x00[36];
 };
-struct Object_1408E3B40_1
+struct D2DataTablesStrc
 {
     char _unk0x00[0x1278];
     unsigned char n1278;                // 0x1278
@@ -110,7 +109,7 @@ void sub_00000001408E3B40(unsigned char nArg1, void* pArg2, int nArg3, void* pAr
     void* pLocal2 = StrGetStringByKey(Object_140384160((void*)"newline"));
     void* pLocal3 = StrGetStringByKey(Object_140384160((void*)"space"));
     void* pLocal4 = StrGetStringByKey(Object_140384160((void*)"KeyComma"));
-    Object_1408E3B40_1* pLocal5 = (Object_1408E3B40_1*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal5 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     bool nLocal6 = pArg8 && sub_00000001406011D0(pArg9);
     void* pLocal7 = &pLocal5->n1278;
     Object_1408E3B40_2* pLocal8 = (Object_1408E3B40_2*)begin(pLocal7);

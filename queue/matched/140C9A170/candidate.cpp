@@ -12,7 +12,7 @@ struct Object_14090B1B0;
 struct ROOM;
 struct UNIT;
 struct Object_140C9A170;
-struct Object_140C9A170_1;
+struct D2GameStrc;
 struct Object_140C9A170_2;
 struct Object_140C9A170
 {
@@ -24,10 +24,10 @@ struct Object_140C9A170
     int n10;                            // 0x10
     int n14;                            // 0x14
 };
-struct Object_140C9A170_1
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140C9A170_2
 {
@@ -39,22 +39,26 @@ struct Object_140C9A170_2
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014090B1B0(unsigned char, Object_14090B1B0*, int, void**);   // 0x000000014090B1B0
-int DUNGEON_GetLevelIdFromRoom(ROOM*);   // 0x000000014090C630
+int RoomGetLevelID(ROOM*);   // 0x000000014090C630
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int GetCachedSizeX(UNIT*);   // 0x00000001409F6FB0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_00000001409F8B50(void*);   // 0x00000001409F8B50
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* COLLISION_FindFreeSpotWithStep(ROOM*, D2CoordStrc*, int, int, int);   // 0x0000000140A36670
 int PLRMODE_ChangeModeToCoords(void*, void*, void*, int, int, int, int, int);   // 0x0000000140BE5600
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C75460(void*, unsigned char, unsigned char, int, unsigned char, unsigned short, unsigned short, unsigned char, unsigned char);   // 0x0000000140C75460
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 int PlayerTrackMovement_ValidateMove(void*, void*, void*, int, int, int, int);   // 0x0000000140C9DF60
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140D9D490(void*, void*, int, int);   // 0x0000000140D9D490
 
 // 0x0000000140C9A170
-void sub_0000000140C9A170(Object_140C9A170_1* ptGame, void* hTarget, void* pArg3)
+void sub_0000000140C9A170(D2GameStrc* ptGame, void* hTarget, void* pArg3)
 {
 #line 300 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
     D2_ASSERT_TEXT(ptGame, "ptGame");
@@ -63,7 +67,7 @@ void sub_0000000140C9A170(Object_140C9A170_1* ptGame, void* hTarget, void* pArg3
     void* pLocal1 = UnitGetRoom((UNIT*)pArg3);
     Object_140C9A170 tLocal2;
     tLocal2.n08 = UnitGetClassEx((UNIT*)pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp", 307);
-    unsigned char nLocal3 = ptGame->n106;
+    unsigned char nLocal3 = ptGame->gameVersion;
     Object_140C9A170_2* pLocal5;
     void* pLocal4 = sub_000000014090B1B0(nLocal3, (Object_14090B1B0*)pLocal1, tLocal2.n08, (void**)(&pLocal5));
     if (!pLocal4)
@@ -80,8 +84,8 @@ void sub_0000000140C9A170(Object_140C9A170_1* ptGame, void* hTarget, void* pArg3
     {
         return;
     }
-    tLocal2.n0C = DUNGEON_GetLevelIdFromRoom((ROOM*)pLocal1);
-    int nLocal8 = DUNGEON_GetLevelIdFromRoom((ROOM*)pLocal7);
+    tLocal2.n0C = RoomGetLevelID((ROOM*)pLocal1);
+    int nLocal8 = RoomGetLevelID((ROOM*)pLocal7);
     if ((nLocal8 == 73 || nLocal8 == 128 || nLocal8 == 132 || nLocal8 == 118 || nLocal8 == 100) && sub_0000000140D9D490(ptGame, hTarget, tLocal2.n0C, nLocal8))
     {
         return;

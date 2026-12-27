@@ -7,10 +7,10 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2StatListExStrc;
-struct Object_1409176B0;
 struct UNIT;
 
-void sub_00000001409116E0(unsigned char, Object_1409176B0*);   // 0x00000001409116E0
+void sub_00000001409116E0(unsigned char, D2StatListExStrc*);   // 0x00000001409116E0
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2StatListExStrc* UNITS_GetStatListEx(UNIT*);   // 0x00000001409F4E40
 
@@ -28,5 +28,5 @@ void sub_0000000140916380(void* pArg1, void* hDye)
     {
         return;
     }
-    sub_00000001409116E0(UnitGetGameVersion((UNIT const*)hDye), (Object_1409176B0*)pLocal1);
+    sub_00000001409116E0(UnitGetGameVersion((UNIT const*)hDye), (D2StatListExStrc*)pLocal1);
 }

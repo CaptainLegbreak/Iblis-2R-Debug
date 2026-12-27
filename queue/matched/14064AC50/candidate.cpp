@@ -12,7 +12,6 @@ struct D2ClientGlobalsStrc;
 struct Object_1406516E0;
 struct Object_1406516E0_1;
 struct Object_1409F4B40;
-struct Object_1409F6C50;
 struct UNIT;
 struct Object_14064AC50;
 struct Object_14064AC50_1;
@@ -59,7 +58,8 @@ void sub_0000000140651380(void*, unsigned short, unsigned short, int, int, unsig
 void* sUnitItemAddNewUnitEx(unsigned char, Object_1406516E0*, Object_1406516E0_1*, unsigned short, unsigned short, int, int);   // 0x00000001406516E0
 // iblis: differs the caller passes 4 bytes
 void sub_0000000140651D90(UNIT*);   // 0x0000000140651D90
-void sub_0000000140652930(unsigned short, unsigned short, unsigned char, UNIT*, Object_1409F6C50*);   // 0x0000000140652930
+void sub_0000000140652930(unsigned short, unsigned short, unsigned char, UNIT*, UNIT*);   // 0x0000000140652930
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
@@ -123,7 +123,7 @@ void sub_000000014064AC50(Object_14064AC50* pArg1)
         tLocal3.n10 != 255 || (_wassert(L"tInfo.bPage != INV_NO_PAGE", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x4C5), 0);
         return;
     }
-    sub_0000000140652930(tLocal3.n04, tLocal3.n06, tLocal3.n10, (UNIT*)pLocal4, (Object_1409F6C50*)pLocal5);
+    sub_0000000140652930(tLocal3.n04, tLocal3.n06, tLocal3.n10, (UNIT*)pLocal4, (UNIT*)pLocal5);
     if (sub_0000000140A4A520(pLocal5, pLocal4))
     {
         sub_0000000140651D90((UNIT*)pLocal4);

@@ -11,18 +11,14 @@ enum class E8 : unsigned char {};
 struct D2ClientStrc;
 struct D2PlayerDataStrc;
 struct D2SkillListStrc;
-struct Object_1409D4970;
 struct Object_1409F4B40;
-struct Object_140A6D450;
-struct Object_140C82C40;
+struct D2InventoryStrc;
 struct Object_140D81190;
-struct Object_140E09300;
-struct Object_140E94870;
+struct D2GameStrc;
 struct UNIT;
 struct Object_140C84FB0;
 struct Object_140C84FB0_1;
 struct Object_140C84FB0_2;
-struct Object_140C84FB0_3;
 struct Object_140C84FB0_2
 {
     short n00;                          // 0x00
@@ -50,13 +46,13 @@ struct Object_140C84FB0_1
     char _unk0x1AA59[0x1F];
     unsigned char n1AA78;               // 0x1AA78
 };
-struct Object_140C84FB0_3
+struct D2PlayerDataStrc
 {
     char _unk0x00[0xC4];
-    unsigned int nC4;                   // 0xC4
-    unsigned int nC8;                   // 0xC8
-    int nCC;                            // 0xCC
-    int nD0;                            // 0xD0
+    unsigned int nRightSkillId;         // 0xC4
+    unsigned int nLeftSkillId;          // 0xC8
+    int nRightSkillItemId;              // 0xCC
+    int nLeftSkillItemId;               // 0xD0
 };
 
 extern char g_0000000145D2A923[];   // 0x0000000145D2A923
@@ -65,7 +61,9 @@ bool STATLIST_GetUnitBaseStat(UNIT*, int, unsigned short);   // 0x00000001409129
 // iblis: differs the caller takes one byte
 void sub_00000001409133C0(UNIT*, void*, void(*)(void*,int,int,void*,short));   // 0x00000001409133C0
 void* sub_00000001409D4920(void*);   // 0x00000001409D4920
-void* sub_00000001409D4970(Object_1409D4970*);   // 0x00000001409D4970
+// iblis: differs the types here are placeholders, and the code is the same
+void* sub_00000001409D4970(D2SkillListStrc*);   // 0x00000001409D4970
+// iblis: differs the types here are placeholders, and the code is the same
 int SkillsGetItemId(void*);   // 0x00000001409D51D0
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 bool sub_00000001409D5A90(void*, void*);   // 0x00000001409D5A90
@@ -80,8 +78,9 @@ D2SkillListStrc* UNITS_GetSkillList(UNIT*);   // 0x00000001409F5D10
 unsigned int UnitGetPortalFlags(UNIT*);   // 0x00000001409FC6E0
 void* DesecrateGetCurrentScheduledZone(void*);   // 0x0000000140A0CEC0
 void* sub_0000000140A6C8B0(void*, int);   // 0x0000000140A6C8B0
-void* INVENTORYGetHandItem(Object_140A6D450*);   // 0x0000000140A6D450
-void sub_0000000140BA72B0(void*);   // 0x0000000140BA72B0
+void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
+// iblis: differs the types here are placeholders, and the code is the same
+void clear(void*);   // 0x0000000140BA72B0
 int sub_0000000140BCAED0(void*, void*, void*, void**);   // 0x0000000140BCAED0
 void sub_0000000140BE1990(UNIT*, D2ClientStrc*);   // 0x0000000140BE1990
 void sub_0000000140BEF0B0(UNIT*, int, unsigned int, int);   // 0x0000000140BEF0B0
@@ -93,22 +92,26 @@ void D2GAME_PACKETS_SendPacket0x7B(unsigned char, void*, unsigned char, int, int
 void sub_0000000140C7CA20(void*, void*, void*, int);   // 0x0000000140C7CA20
 void sub_0000000140C7D360(void*, void*, void*);   // 0x0000000140C7D360
 UNIT* CLIENTS_GetPlayerFromClient(D2ClientStrc*, int);   // 0x0000000140C82910
-void sub_0000000140C82C40(Object_140C82C40*, UNIT*);   // 0x0000000140C82C40
+void sub_0000000140C82C40(D2ClientStrc*, UNIT*);   // 0x0000000140C82C40
+// iblis: differs the types here are placeholders, and the code is the same
 void* ClientGetPlayerName(void*);   // 0x0000000140C831A0
 D2ClientStrc* CLIENTS_GetNext(D2ClientStrc*);   // 0x0000000140C83BD0
 void ClientClearSaveData(void*);   // 0x0000000140C84260
 void ClientSend_SCMD_UNITCTRL(void*, void*);   // 0x0000000140C874F0
 void* sub_0000000140C87550(int);   // 0x0000000140C87550
 void sub_0000000140C900A0(void*, void*, unsigned char);   // 0x0000000140C900A0
+// iblis: differs the types here are placeholders, and the code is the same
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 void D2GAME_UpdateAttribute(UNIT*, int, int, UNIT*, unsigned short);   // 0x0000000140CCAEA0
 int sub_0000000140CCAF70(UNIT*, UNIT*, int);   // 0x0000000140CCAF70
 int sub_0000000140D9B350(void*);   // 0x0000000140D9B350
 void sub_0000000140DD9710(void*, void*);   // 0x0000000140DD9710
-void sub_0000000140E09300(Object_140E09300*, UNIT*);   // 0x0000000140E09300
+void sub_0000000140E09300(D2GameStrc*, UNIT*);   // 0x0000000140E09300
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E94520(UNIT*);   // 0x0000000140E94520
 int sub_0000000140E94630(UNIT*, void*);   // 0x0000000140E94630
-void sub_0000000140E94870(Object_140E94870*, D2ClientStrc*, UNIT*);   // 0x0000000140E94870
+void sub_0000000140E94870(D2GameStrc*, D2ClientStrc*, UNIT*);   // 0x0000000140E94870
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E96DC0(Object_140D81190*);   // 0x0000000140E96DC0
 void LOGMANAGER_LogWritePrefixedLine(char const*, char const*, ...);   // 0x0000000141962FC0
 
@@ -123,17 +126,17 @@ int ClientAddPlayerToGame(void* pArg1, Object_140C84FB0_1* ptGame)
     D2_ASSERT_TEXT(ptClient, "ptClient");
     ptClient->n4E0 |= 1;
     int nLocal4 = sub_0000000140D9B350(ptGame);
-    sub_0000000140BA72B0(&ptGame->n1AA78);
+    clear(&ptGame->n1AA78);
     int nLocal1 = sub_0000000140BCAED0(ptGame, pArg1, ClientGetPlayerName(pArg1), &pLocal2);
     ClientClearSaveData(pArg1);
     if (nLocal1)
     {
-        sub_0000000140BA72B0(&ptGame->n1AA78);
+        clear(&ptGame->n1AA78);
         LOGMANAGER_LogWritePrefixedLine((char const*)g_0000000145D2A923, "[PLAYER LOAD]  ClientAddPlayerToGame()  Error Loading:%s  Error:%d=%s", ClientGetPlayerName(pArg1), nLocal1, sub_0000000140C87550(nLocal1));
-        sub_0000000140C82C40((Object_140C82C40*)pArg1, 0);
+        sub_0000000140C82C40((D2ClientStrc*)pArg1, 0);
         return nLocal1;
     }
-    sub_0000000140BA72B0(&ptGame->n1AA78);
+    clear(&ptGame->n1AA78);
     void* pLocal7 = pLocal2;
     void* pLocal8 = UnitGetClient((UNIT*)pLocal2);
     for (; pLocal8; pLocal8 = CLIENTS_GetNext((D2ClientStrc*)pLocal8))
@@ -171,7 +174,7 @@ int ClientAddPlayerToGame(void* pArg1, Object_140C84FB0_1* ptGame)
         {
             sub_0000000140C7CA20(pArg1, pLocal2, pLocal13, 0);
         }
-        void* pLocal14 = INVENTORYGetHandItem((Object_140A6D450*)UNITS_GetInventory((Object_1409F4B40*)pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp", 669));
+        void* pLocal14 = INVENTORYGetHandItem((D2InventoryStrc*)UNITS_GetInventory((Object_1409F4B40*)pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp", 669));
         if (pLocal14)
         {
             sub_0000000140C7D360(pArg1, pLocal2, pLocal14);
@@ -186,7 +189,7 @@ int ClientAddPlayerToGame(void* pArg1, Object_140C84FB0_1* ptGame)
             D2GAME_PACKETS_SendPacket0x7B((unsigned char)ptGame->n106, pArg1, *(unsigned char*)((char*)&nLocal15 + 0), ptClient->a4F0[nLocal15].n00, ptClient->a4F0[nLocal15].n02, ptClient->a4F0[nLocal15].n04);
         }
     }
-    Object_140C84FB0_3* pLocal16 = (Object_140C84FB0_3*)UnitGetPlayerInfo((UNIT*)pLocal2);
+    D2PlayerDataStrc* pLocal16 = (D2PlayerDataStrc*)UnitGetPlayerInfo((UNIT*)pLocal2);
     if (pLocal16)
     {
         void* pLocal17 = sub_00000001409D4920(UNITS_GetSkillList((UNIT*)pLocal2));
@@ -200,7 +203,7 @@ int ClientAddPlayerToGame(void* pArg1, Object_140C84FB0_1* ptGame)
         {
             D2GAME_PACKETS_SendPacket0x23(pArg1, ((unsigned char)UnitGetType((UNIT*)pLocal2)), UnitGetIdEx((UNIT*)pLocal2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp", 691), 1, ((unsigned short)sub_00000001409D54B0(pLocal17, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp", 691)), SkillsGetItemId(pLocal17));
         }
-        void* pLocal24 = sub_00000001409D4970((Object_1409D4970*)UNITS_GetSkillList((UNIT*)pLocal2));
+        void* pLocal24 = sub_00000001409D4970((D2SkillListStrc*)UNITS_GetSkillList((UNIT*)pLocal2));
         int nLocal25;
         void* pLocal26;
         if (!sub_00000001409D5A90(pLocal2, pLocal24) || (nLocal25 = sub_00000001409D54B0(pLocal24, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp", 694), pLocal26 = pLocal2, !sub_0000000140BEF420((UNIT*)pLocal26, 0, nLocal25)))
@@ -217,22 +220,22 @@ int ClientAddPlayerToGame(void* pArg1, Object_140C84FB0_1* ptGame)
     sub_0000000140DD9710(ptGame, pLocal2);
     if (ptGame->n106 != (E8)1)
     {
-        sub_0000000140E09300((Object_140E09300*)ptGame, (UNIT*)pLocal2);
+        sub_0000000140E09300((D2GameStrc*)ptGame, (UNIT*)pLocal2);
     }
     if (ptClient->n84)
     {
         sub_0000000140E94520((UNIT*)pLocal2);
     }
-    sub_0000000140E94870((Object_140E94870*)ptGame, (D2ClientStrc*)ptClient, (UNIT*)pLocal2);
+    sub_0000000140E94870((D2GameStrc*)ptGame, (D2ClientStrc*)ptClient, (UNIT*)pLocal2);
     if (sub_0000000140E94630((UNIT*)pLocal2, &ptGame->n1AA58))
     {
-        if (pLocal16->nC8)
+        if (pLocal16->nLeftSkillId)
         {
-            sub_0000000140BEF0B0((UNIT*)pLocal2, 1, pLocal16->nC8, pLocal16->nD0);
+            sub_0000000140BEF0B0((UNIT*)pLocal2, 1, pLocal16->nLeftSkillId, pLocal16->nLeftSkillItemId);
         }
-        if (pLocal16->nC4)
+        if (pLocal16->nRightSkillId)
         {
-            sub_0000000140BEF0B0((UNIT*)pLocal2, 0, pLocal16->nC4, pLocal16->nCC);
+            sub_0000000140BEF0B0((UNIT*)pLocal2, 0, pLocal16->nRightSkillId, pLocal16->nRightSkillItemId);
         }
     }
     return 0;

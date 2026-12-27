@@ -4,13 +4,13 @@
 struct Object_140BF45A0;
 struct Object_140BF45A0_1;
 struct Object_140BF45A0_2;
-struct Object_140BF45A0_3;
+struct D2GameStrc;
 struct ROOM;
 struct UNIT;
-struct Object_140BF45A0_3
+struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
+    unsigned char gameVersion;          // 0x106
 };
 struct Object_140BF45A0_2
 {
@@ -41,15 +41,19 @@ struct Object_140BF45A0
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014048CC30(void*);   // 0x000000014048CC30
+// iblis: differs the pointer types here are ours, and the code is the same
 void sub_000000014048CD00(void*);   // 0x000000014048CD00
 void* sub_000000014059BAA0(void*, void*);   // 0x000000014059BAA0
+// iblis: differs the pointer types here are ours, and the code is the same
 bool sub_000000014068AC30(void*);   // 0x000000014068AC30
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_0000000140AE6180(unsigned char, void*);   // 0x0000000140AE6180
+// iblis: differs the pointer types here are ours, and the code is the same
 int sub_0000000140BFC4D0(unsigned char, void*, void*);   // 0x0000000140BFC4D0
+// iblis: differs the pointer types here are ours, and the code is the same
 
 // 0x0000000140BF45A0
-void* sub_0000000140BF45A0(Object_140BF45A0_3* pArg1, void* hUnit, UNIT* hTarget, int nArg4, int nSkillLevel)
+void* sub_0000000140BF45A0(D2GameStrc* pArg1, void* hUnit, UNIT* hTarget, int nArg4, int nSkillLevel)
 {
 #line 5252 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp"
     D2_ASSERT(hUnit && nSkillLevel > 0);
@@ -77,7 +81,7 @@ void* sub_0000000140BF45A0(Object_140BF45A0_3* pArg1, void* hUnit, UNIT* hTarget
     tLocal6.n1C = nLocal2;
     tLocal6.n20 = nLocal3;
     tLocal6.n24 = nLocal1;
-    sub_0000000140AE6180(pArg1->n106, &tLocal5);
+    sub_0000000140AE6180(pArg1->gameVersion, &tLocal5);
     void* pLocal7 = nullptr;
     if (!sub_000000014068AC30(&tLocal5))
         pLocal7 = *(void**)sub_000000014059BAA0(&tLocal5, nullptr);

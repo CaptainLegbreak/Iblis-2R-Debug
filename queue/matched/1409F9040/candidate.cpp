@@ -2,14 +2,13 @@
 #include "D2Assert.h"
 
 struct D2AnimSeqTxt;
-struct Object_140A00530;
 struct UNIT;
 struct UNIT
 {
     char _unk0x00[0x40];
     D2AnimSeqTxt* hAnimSequence;            // 0x40
-    unsigned int n48;                       // 0x48
-    int n4C;                                // 0x4C
+    unsigned int dwSeqMode;             // 0x48
+    int nSeqCurrentFramePrecise;        // 0x4C
     int n50;                                // 0x50
     int dwSeqSpeed;                         // 0x54
     char _unk0x58[0xC];
@@ -17,7 +16,8 @@ struct UNIT
 };
 
 void sub_00000001409F3A00(void*, int, int);   // 0x00000001409F3A00
-int sub_0000000140A00530(Object_140A00530*, int);   // 0x0000000140A00530
+int sub_0000000140A00530(UNIT*, int);   // 0x0000000140A00530
+// iblis: differs the types here are placeholders, and the code is the same
 D2AnimSeqTxt const* DATATBLS_GetMonSeqTxtRecordFromUnit(UNIT const*);   // 0x0000000140B18B40
 unsigned int DATATBLS_GetSeqFramePointsCount(UNIT const*);   // 0x0000000140B18B80
 unsigned int DATATBLS_GetSeqFrameCount(UNIT const*);   // 0x0000000140B18BC0
@@ -35,11 +35,11 @@ void sub_00000001409F9040(UNIT* hUnit)
     D2_ASSERT(ptUnit->hAnimSequence);
     if (!ptUnit->hAnimSequence)
         return;
-    ptUnit->n48 = DATATBLS_GetSeqFramePointsCount((UNIT const*)hUnit);
-    ptUnit->n4C = 0;
+    ptUnit->dwSeqMode = DATATBLS_GetSeqFramePointsCount((UNIT const*)hUnit);
+    ptUnit->nSeqCurrentFramePrecise = 0;
     ptUnit->n50 = 0;
     ptUnit->dwSeqSpeed = 256;
     ptUnit->dwFrameCountPrecise = DATATBLS_GetSeqFrameCount((UNIT const*)hUnit) << 8;
-    sub_0000000140A00530((Object_140A00530*)ptUnit, 0);
+    sub_0000000140A00530((UNIT*)ptUnit, 0);
     sub_00000001409F3A00(hUnit, 0x4000, 1);
 }

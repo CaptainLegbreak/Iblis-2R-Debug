@@ -9,7 +9,6 @@ struct Object_140A0D9D0_1;
 struct Object_140BC19F0;
 struct Object_140BC19F0_1;
 struct Object_140C8F930;
-struct Object_140C8FED0;
 struct Object_140C903A0;
 struct Object_140BB52B0;
 struct Object_140BB52B0_1;
@@ -144,7 +143,8 @@ bool sub_0000000140BC4500(void*);   // 0x0000000140BC4500
 void* sub_0000000140BC4C00(void*);   // 0x0000000140BC4C00
 bool sub_0000000140C8F820(D2GameStrc*, int);   // 0x0000000140C8F820
 bool sub_0000000140C8F930(Object_140C8F930*, E8, void*, int, int, void*);   // 0x0000000140C8F930
-bool sub_0000000140C8FED0(Object_140C8FED0*, int);   // 0x0000000140C8FED0
+bool sub_0000000140C8FED0(D2GameStrc*, int);   // 0x0000000140C8FED0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C903A0(Object_140C903A0*);   // 0x0000000140C903A0
 void sub_0000000140CCBC20(void*);   // 0x0000000140CCBC20
 int sub_0000000143A6B4B0(char const*);   // 0x0000000143A6B4B0
@@ -277,7 +277,7 @@ int sub_0000000140BB52B0(Object_140BB52B0* pArg1, void* pArg2, void* pArg3)
         }
         else
         {
-            nLocal11 = (unsigned char)sub_0000000140C8FED0((Object_140C8FED0*)pArg1, nLocal4);
+            nLocal11 = (unsigned char)sub_0000000140C8FED0((D2GameStrc*)pArg1, nLocal4);
             sub_0000000140C903A0((Object_140C903A0*)pArg1);
         }
         sub_0000000140CCBC20(pArg1);

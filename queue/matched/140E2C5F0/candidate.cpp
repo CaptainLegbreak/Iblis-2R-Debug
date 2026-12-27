@@ -3,11 +3,10 @@
 #include <cstring>
 
 struct D2UnitStrc;
-struct Object_1401B5340;
-struct Object_140E03880;
+struct UNIT;
+struct D2GameStrc;
 struct Object_140E7F4E0;
 struct ROOM;
-struct UNIT;
 // iblis: std:c++17
 struct D2GameStrc
 {
@@ -21,8 +20,8 @@ struct D2SummonStrc
     int nFlags;                             // 0x00
     UNIT* hOwner;                           // 0x08
     unsigned short wMonster;                // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
+    int nMonAI;                         // 0x14
+    int nMonMode;                       // 0x18
     int nX;                                 // 0x1C
     int nY;                                 // 0x20
     int nPetType;                           // 0x24
@@ -47,7 +46,9 @@ struct D2MonStats2Txt
 };
 
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 int SkillsCheckRaisableCorpse(void*, int);   // 0x00000001409D7C20
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E31090(D2GameStrc*, UNIT*, int, int);   // 0x0000000140E31090
 D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_0000000140BF38C0(UNIT*, int, int, int, void*, void*, void*);   // 0x0000000140BF38C0
@@ -62,8 +63,10 @@ void sub_0000000140BF7F10(UNIT*);   // 0x0000000140BF7F10
 void DUNGEON_AllocDrlgDelete(ROOM*, int, int);   // 0x000000014090CBB0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
-void sub_0000000140C98F80(Object_140E03880*, D2UnitStrc*);   // 0x0000000140C98F80
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, int, int, int);   // 0x0000000140AE7590
+void sub_0000000140C98F80(D2GameStrc*, D2UnitStrc*);   // 0x0000000140C98F80
+// iblis: differs the types here are placeholders, and the code is the same
+int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* sub_0000000140BF2F90(D2GameStrc*, D2SummonStrc*);   // 0x0000000140BF2F90
 int sub_0000000140E2B150(D2GameStrc*, UNIT*, UNIT*, int, int);   // 0x0000000140E2B150
 void sub_0000000140E320D0(D2GameStrc*, UNIT*, UNIT*, int, int, int);   // 0x0000000140E320D0
@@ -107,18 +110,18 @@ int sub_0000000140E2C5F0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         sub_0000000140BF7F10(hCorpse);
 #line 1653 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
     DUNGEON_AllocDrlgDelete(UnitGetRoom(hCorpse), UnitGetType(hCorpse), UnitGetIdEx(hCorpse, __FILE__, __LINE__));
-    sub_0000000140C98F80((Object_140E03880*)ptGame, (D2UnitStrc*)hCorpse);
+    sub_0000000140C98F80((D2GameStrc*)ptGame, (D2UnitStrc*)hCorpse);
     D2SummonStrc tSummon;
     memset(&tSummon, 0, sizeof(tSummon));
     tSummon.nFlags = 1;
     tSummon.hOwner = hUnit;
     tSummon.wMonster = nMonster;
-    tSummon.n14 = 0;
-    tSummon.n18 = nMode;
+    tSummon.nMonAI = 0;
+    tSummon.nMonMode = nMode;
     tSummon.nX = nX;
     tSummon.nY = nY;
     tSummon.nPetType = nType;
-    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, (Object_1401B5340*)hUnit, ptSkill->dwPetMax, nSkillId, nSkillLevel);
+    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwPetMax, nSkillId, nSkillLevel);
     UNIT* hPet = (UNIT*)sub_0000000140BF2F90(ptGame, &tSummon);
     if (!hPet)
         return 0;
