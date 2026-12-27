@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143519E40",
+ "target": "SMemZeroSecure",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143519E40"
+ ],
+ "imports": {},
+ "source_sha256": "d97e29105717ddea957f3839f41f192155d609f674aeeca269253873a19ed48c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:39:45",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

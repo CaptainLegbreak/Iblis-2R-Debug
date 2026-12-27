@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014351BE50",
+ "target": "SkipRoot",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014351BE50"
+ ],
+ "imports": {},
+ "source_sha256": "954b11c294880d1c26b6fa517fa2b3e238b1cad4b07df902c4b7d8dd5afc0872",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:39:46",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

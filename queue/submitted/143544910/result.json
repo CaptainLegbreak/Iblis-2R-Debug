@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143544910",
+ "target": "bcString::Data",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143544910"
+ ],
+ "imports": {},
+ "source_sha256": "09dc6105e9c2298a6fe40c0ee9f0058aa0cdd7b8a877f3d571101b01e01cd94d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:39:54",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

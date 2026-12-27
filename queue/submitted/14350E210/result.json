@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014350E210",
+ "target": "PkwareCompress",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014350E210"
+ ],
+ "imports": {},
+ "source_sha256": "18b2e565633e5b1d3c4851d5de2da20d22cece5b4480daf645cc5d1397d79855",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:39:43",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

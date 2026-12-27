@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436132D0",
+ "target": "cas::DynamicStorage::GetSegment",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436132D0"
+ ],
+ "imports": {},
+ "source_sha256": "559e57e7a64f5ecfc09c255d2101c7f25c2dd1cf0448557cc36eda5f174aadea",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:40:03",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

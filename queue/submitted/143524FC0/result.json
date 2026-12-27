@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143524FC0",
+ "target": "DecodeDataBytes",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143524FC0"
+ ],
+ "imports": {},
+ "source_sha256": "fa60b3051e47f56aef2ed34062eb629f5a591a02cd109208a2b67129dc08f037",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:39:51",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

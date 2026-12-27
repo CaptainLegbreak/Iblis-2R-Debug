@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143524630",
+ "target": "InvMod",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143524630"
+ ],
+ "imports": {},
+ "source_sha256": "c3bd6df03b5f59d9f94dcfaba4ff56a7cde64401d65f5a9e83a27e1a9916f339",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:39:50",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

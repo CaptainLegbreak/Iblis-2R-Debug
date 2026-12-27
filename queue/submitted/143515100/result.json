@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143515100",
+ "target": "CHuffmanEncoder::EncodeSymbol",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143515100"
+ ],
+ "imports": {},
+ "source_sha256": "0b531d01ad6f57ceb1a7f1bb194769af143dccab90435e8aeab8a1406fdc26ae",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:39:44",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

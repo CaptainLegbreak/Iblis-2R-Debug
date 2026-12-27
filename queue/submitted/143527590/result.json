@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143527590",
+ "target": "BigBuffer::IsUsed",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143527590"
+ ],
+ "imports": {},
+ "source_sha256": "d1ec3d4b3465fd9f56723f764c0b7dff1da0c5585541b5cbd4535cc9ee30dadf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:39:51",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

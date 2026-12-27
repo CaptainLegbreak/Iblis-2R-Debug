@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014351A8E0",
+ "target": "IORefcount::Acquire",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014351A8E0"
+ ],
+ "imports": {},
+ "source_sha256": "07b9d57300ed8eb9f9e061734866cd59e9788b569ec53f3859097bf053bd5c47",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:39:45",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

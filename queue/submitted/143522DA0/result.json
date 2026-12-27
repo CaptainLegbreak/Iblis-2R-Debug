@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143522DA0",
+ "target": "LowBitPos",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143522DA0"
+ ],
+ "imports": {},
+ "source_sha256": "6209d5de3d7f2eb611b6e115e7fd00ec481ea912d2ffa11b0728077e7dd43765",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:39:49",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

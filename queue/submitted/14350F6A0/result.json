@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014350F6A0",
+ "target": "BuffersOverlap",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014350F6A0"
+ ],
+ "imports": {},
+ "source_sha256": "4b90182683e8228075f39503b1649a8665c6316b14b910f9c06dd45db672ee49",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:39:44",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143524E30",
+ "target": "Xor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143524E30"
+ ],
+ "imports": {},
+ "source_sha256": "90fb446efaa82c951d1b3021284d6fa8087e508e8d39e39dd931fc949299ebda",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:39:50",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

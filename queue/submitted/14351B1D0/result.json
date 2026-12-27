@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014351B1D0",
+ "target": "IOWin32FileUnit::SetFileSize",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014351B1D0"
+ ],
+ "imports": {},
+ "source_sha256": "897473ec59920b340a0e1c3e73734d41b01948993a5a9d6bb36d46c8d74e1290",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:39:45",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001435227F0",
+ "target": "HighBitPos",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001435227F0"
+ ],
+ "imports": {},
+ "source_sha256": "485f75d6d4edb1d3c5c08508beb9e2b2aa4a8f036f6ebc2fdc143a2dfa0f8454",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:39:48",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

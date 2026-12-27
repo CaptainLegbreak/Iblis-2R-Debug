@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143528F20",
+ "target": "BigNum::FromBinary",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143528F20"
+ ],
+ "imports": {},
+ "source_sha256": "899a24c43bc8a49554dab408842070ba33a9e17e6275dfad52e783e13639e67b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:39:52",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

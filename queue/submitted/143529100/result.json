@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143529100",
+ "target": "BigNum::ToBinaryBuffer",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143529100"
+ ],
+ "imports": {},
+ "source_sha256": "d783fbc4ac6c78d9f5ec5f8c2b39f69aab8b3d52ce4932ef0f5996d2e2907d1d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:39:52",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

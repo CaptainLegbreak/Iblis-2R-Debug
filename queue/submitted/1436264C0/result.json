@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001436264C0",
+ "target": "bcAtomicFlagTestAndSet",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001436264C0"
+ ],
+ "imports": {},
+ "source_sha256": "61470b0e396e8ecefb9ef32abca9887deb4f36e8ca77cb293bceff981726692b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:40:05",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

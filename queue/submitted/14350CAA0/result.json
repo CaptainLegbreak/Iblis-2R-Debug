@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014350CAA0",
+ "target": "CHuffman::BuildTree",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014350CAA0"
+ ],
+ "imports": {},
+ "source_sha256": "0062392b8804cf90dfa8cbff4e94ef766a64462e601a264ea0ae74c206f4cdb1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:39:43",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

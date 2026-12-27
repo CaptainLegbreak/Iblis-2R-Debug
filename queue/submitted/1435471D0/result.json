@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001435471D0",
+ "target": "bcString::Size",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001435471D0"
+ ],
+ "imports": {},
+ "source_sha256": "97010827eeadfa00f01c540e7ab629445274f35e3e4c7ec84fb19c399095892e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:39:54",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

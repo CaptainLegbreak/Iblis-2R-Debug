@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014350F120",
+ "target": "bz_internal_error",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014350F120"
+ ],
+ "imports": {},
+ "source_sha256": "2990d8d511438a68790257ce2dc35fd8410b4af64b9b1aac8db17c85566dbd6c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:39:43",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

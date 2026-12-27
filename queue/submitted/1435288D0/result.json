@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001435288D0",
+ "target": "BigBuffer::Trim",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001435288D0"
+ ],
+ "imports": {},
+ "source_sha256": "5d95fd621c5bed030654f80b1f87359bb1cbcf9a7cc4a0bfcda9c62b2bacf82d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:39:52",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

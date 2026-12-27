@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143529E60",
+ "target": "Private::Load",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143529E60"
+ ],
+ "imports": {},
+ "source_sha256": "4bd3113e5bdd37de6f3294601f4fe4c2596c26a5f93dae158037252030119aaf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:39:52",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

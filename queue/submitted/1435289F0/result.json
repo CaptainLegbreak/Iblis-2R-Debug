@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001435289F0",
+ "target": "Crypt::RSA::Process",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001435289F0",
+  "0x0000000145B4DB40",
+  "0x0000000145B4DB58"
+ ],
+ "imports": {},
+ "source_sha256": "692286486a7f26913f67b0fb21031785dc405ce8fad38bbfe6d0f22855e19e49",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:39:52",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

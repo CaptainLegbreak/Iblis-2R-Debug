@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014351AAC0",
+ "target": "IOCursorUnit::Seek",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014351AAC0"
+ ],
+ "imports": {},
+ "source_sha256": "177f6420ab89c3721bde0553bcc2adca1036589eece396104c5e7c0d3c140ebf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:39:45",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

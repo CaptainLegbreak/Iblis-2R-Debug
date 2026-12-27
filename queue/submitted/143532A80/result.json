@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143532A80",
+ "target": "bcString::Allocator",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143532A80"
+ ],
+ "imports": {},
+ "source_sha256": "e14159c1760543937b426c943e27901e88a6e836e23cfe10fe46ef6bc93123cc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:39:53",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

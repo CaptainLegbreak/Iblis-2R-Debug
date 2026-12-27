@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014351D2B0",
+ "target": "IOStreamUnit::GetFileSize",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014351D2B0"
+ ],
+ "imports": {},
+ "source_sha256": "8624d76d1fbb6af314aab496ae545223f0bdd63351a0c6e6bfb42a2ce2d7a11d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:39:46",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

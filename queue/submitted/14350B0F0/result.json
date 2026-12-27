@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014350B0F0",
+ "target": "Signature::HasMagic",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014350B0F0"
+ ],
+ "imports": {},
+ "source_sha256": "319b64957f971f971499c9e67f31c67f3371b62929dbad3a5076f9277a06331a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:39:43",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}
