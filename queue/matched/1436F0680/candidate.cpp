@@ -8,15 +8,15 @@ extern "C" __declspec(dllimport) void DestroyCursor(void*);
 // 0x00000001436F0680
 void sub_00000001436F0680(void* pArg1)
 {
-    void* pLocal1 = pArg1;
-    void* pLocal2 = pLocal1;
+    void* cursor = pArg1;
+    void* pLocal2 = cursor;
     void** pLocal3 = (void**)sub_00000001436FF670(pLocal2);
     for (void** pLocal4 = (void**)sub_00000001436FF850(pLocal2); pLocal3 != pLocal4; ++pLocal3)
     {
-        void* pLocal5 = *pLocal3;
-        DestroyCursor(pLocal5);
+        void* image = *pLocal3;
+        DestroyCursor(image);
     }
-    void* pLocal6 = pLocal1;
+    void* pLocal6 = cursor;
     void* pLocal7;
     if (pLocal6)
     {

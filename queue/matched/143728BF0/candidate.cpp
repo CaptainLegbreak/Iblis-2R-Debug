@@ -16,10 +16,10 @@ struct Object_143728BF0
 void* sub_0000000143728560(void*, int);   // 0x0000000143728560
 
 // 0x0000000143728BF0
-void* sub_0000000143728BF0(void* pArg1, int nArg2, Object_143728BF0_1* pArg3)
+void* sub_0000000143728BF0(void* pArg1, int hashval, Object_143728BF0_1* key)
 {
-    Object_143728BF0* pLocal1 = (Object_143728BF0*)sub_0000000143728560(pArg1, nArg2);
-    pLocal1->n00 = nArg2;
-    pLocal1->t28 = *pArg3;
-    return pLocal1;
+    Object_143728BF0* ptr = (Object_143728BF0*)sub_0000000143728560(pArg1, hashval);
+    ptr->n00 = hashval;
+    ptr->t28 = *key;
+    return ptr;
 }

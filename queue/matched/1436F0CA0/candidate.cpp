@@ -3,9 +3,9 @@
 extern "C" __declspec(dllimport) unsigned short GetKeyState(int);
 
 // 0x00000001436F0CA0
-int sub_00000001436F0CA0(int nArg1)
+int sub_00000001436F0CA0(int button)
 {
-    switch (nArg1)
+    switch (button)
     {
     case 1:
         return (short)GetKeyState(1) & 0x8000 ? 1 : 0;

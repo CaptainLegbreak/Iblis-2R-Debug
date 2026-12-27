@@ -19,23 +19,23 @@ void* sub_00000001436FE890(void*);   // 0x00000001436FE890
 // iblis: differs the result is used here
 
 // 0x00000001436F4DD0
-void sub_00000001436F4DD0(void* pArg1, void* pArg2, void* pArg3)
+void sub_00000001436F4DD0(void* window, void* wparam, void* pArg3)
 {
-    switch ((long long)pArg2)
+    switch ((long long)wparam)
     {
     case 6:
-        Object_1436F4DD0 tLocal1;
-        __stosb((unsigned char*)(&tLocal1), 0, 24);
-        tLocal1.n00 = tLocal1.n00 & 0xC0000000 | 160;
-        tLocal1.n08 = 160;
-        sub_00000001436F0FF0(sub_00000001436FE890(pArg1), 9, &tLocal1, 0, 0, 0);
-        __stosb((unsigned char*)(&tLocal1.n18), 0, 24);
-        tLocal1.n18 = tLocal1.n18 & 0xC0000000 | 161;
-        tLocal1.n20 = 161;
-        sub_00000001436F0FF0(sub_00000001436FE890(pArg1), 9, &tLocal1.n18, 0, 0, 0);
-        sub_00000001436F0FF0(sub_00000001436FE890(pArg1), 3, (void*)8, 0, 0, 0);
+        Object_1436F4DD0 args;
+        __stosb((unsigned char*)(&args), 0, 24);
+        args.n00 = args.n00 & 0xC0000000 | 160;
+        args.n08 = 160;
+        sub_00000001436F0FF0(sub_00000001436FE890(window), 9, &args, 0, 0, 0);
+        __stosb((unsigned char*)(&args.n18), 0, 24);
+        args.n18 = args.n18 & 0xC0000000 | 161;
+        args.n20 = 161;
+        sub_00000001436F0FF0(sub_00000001436FE890(window), 9, &args.n18, 0, 0, 0);
+        sub_00000001436F0FF0(sub_00000001436FE890(window), 3, (void*)8, 0, 0, 0);
         return;
     case 8:
-        sub_00000001436F0FF0(sub_00000001436FE890(pArg1), 3, (void*)9, 0, 0, 0);
+        sub_00000001436F0FF0(sub_00000001436FE890(window), 3, (void*)9, 0, 0, 0);
     }
 }

@@ -35,12 +35,12 @@ bool sub_00000001437038B0(int nArg1, void* pArg2)
         sub_00000001437D6850(87);
         return false;
     }
-    for (unsigned int nLocal1 = 0; (unsigned long long)nLocal1 < 8; ++nLocal1)
+    for (unsigned int i = 0; (unsigned long long)i < 8; ++i)
     {
-        if (!g_000000014B085EC0[(unsigned long long)nLocal1].p08 || g_000000014B085EC0[(unsigned long long)nLocal1].n00 == nArg1)
+        if (!g_000000014B085EC0[(unsigned long long)i].p08 || g_000000014B085EC0[(unsigned long long)i].n00 == nArg1)
         {
-            g_000000014B085EC0[(unsigned long long)nLocal1].n00 = nArg1;
-            g_000000014B085EC0[(unsigned long long)nLocal1].p08 = pArg2;
+            g_000000014B085EC0[(unsigned long long)i].n00 = nArg1;
+            g_000000014B085EC0[(unsigned long long)i].p08 = pArg2;
             return true;
         }
     }

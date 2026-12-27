@@ -5,11 +5,11 @@ extern void* g_000000014B085C40;   // 0x000000014B085C40
 extern void* g_000000014B085C48;   // 0x000000014B085C48
 
 // 0x00000001436F2820
-void sub_00000001436F2820(void* pArg1, void** pArg2)
+void sub_00000001436F2820(void* window, void** pArg2)
 {
     if (g_0000000149AE62F8 != 1)
     {
-        g_000000014B085C48 = pArg1;
+        g_000000014B085C48 = window;
         g_000000014B085C40 = *pArg2;
     }
 }

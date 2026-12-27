@@ -21,17 +21,17 @@ extern "C" __declspec(dllimport) int AdjustWindowRectEx(void*, int, int, int);
 extern "C" __declspec(dllimport) void SetRectEmpty(void*);
 
 // 0x00000001436F2640
-int sub_00000001436F2640(Object_1436F2640_1* pArg1, int nArg2, int nArg3, int nArg4)
+int sub_00000001436F2640(Object_1436F2640_1* prc, int dwStyle, int fMenu, int dwExStyle)
 {
-    Object_1436F2640 tLocal1;
-    SetRectEmpty(&tLocal1);
-    int nLocal2 = AdjustWindowRectEx(&tLocal1, nArg2, nArg3, nArg4);
-    if (nLocal2 != 0)
+    Object_1436F2640 rc;
+    SetRectEmpty(&rc);
+    int fRc = AdjustWindowRectEx(&rc, dwStyle, fMenu, dwExStyle);
+    if (fRc != 0)
     {
-        pArg1->n00 -= tLocal1.n00;
-        pArg1->n04 -= tLocal1.n04;
-        pArg1->n08 -= tLocal1.n08;
-        pArg1->n0C -= tLocal1.n0C;
+        prc->n00 -= rc.n00;
+        prc->n04 -= rc.n04;
+        prc->n08 -= rc.n08;
+        prc->n0C -= rc.n0C;
     }
-    return nLocal2;
+    return fRc;
 }

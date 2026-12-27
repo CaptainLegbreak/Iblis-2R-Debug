@@ -2,11 +2,12 @@
 
 
 void sub_0000000143700410(void*, void*, int, int);   // 0x0000000143700410
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000143701250();   // 0x0000000143701250
 
 // 0x0000000143700000
-void sub_0000000143700000(void* pArg1, void* pArg2, int nArg3, int nArg4)
+void sub_0000000143700000(void* bytes, void* alignment, int flags, int traceFramesToSkip)
 {
     sub_0000000143701250();
-    sub_0000000143700410(pArg1, pArg2, nArg3, nArg4 + 1);
+    sub_0000000143700410(bytes, alignment, flags, traceFramesToSkip + 1);
 }

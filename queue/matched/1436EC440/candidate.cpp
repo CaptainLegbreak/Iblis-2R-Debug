@@ -21,14 +21,14 @@ void* sub_00000001436FEB50(void*);   // 0x00000001436FEB50
 // 0x00000001436EC440
 void* sub_00000001436EC440(void* pArg1)
 {
-    void* aLocal1[2] = { sub_00000001436FEB50(pArg1) };
-    void* pLocal2 = GetDC(0);
+    void* data[2] = { sub_00000001436FEB50(pArg1) };
+    void* dc = GetDC(0);
     Object_1436EC440 tLocal4 = {};
-    bool nLocal3 = sub_00000001436F2720(pLocal2, 0, sub_00000001436FC880(&tLocal4), aLocal1) != 0;
+    bool nLocal3 = sub_00000001436F2720(dc, 0, sub_00000001436FC880(&tLocal4), data) != 0;
 #line 633 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Os\\src\\W32\\Input.cpp"
     if (!BC_VERIFY_VALUE(!nLocal3, "!completed"))
     {
         return (void*)0xFFFFFFFFFFFFFFFFULL;
     }
-    return (void*)(*(long long*)((char*)&aLocal1 + 8));
+    return (void*)(*(long long*)((char*)&data + 8));
 }

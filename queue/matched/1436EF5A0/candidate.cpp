@@ -31,13 +31,13 @@ struct Frame_1436EF5A0_1
 };
 
 // 0x00000001436EF5A0
-void* sub_00000001436EF5A0(void* pArg1, void* pArg2, void* pArg3)
+void* sub_00000001436EF5A0(void* pArg1, void* pArg2, void* rect)
 {
     Frame_1436EF5A0_1 tFrame1;
-    tFrame1.nLocal1 = lroundf(sub_00000001436FEAF0(pArg3));
-    tFrame1.nLocal2 = lroundf(sub_00000001436FEB30(pArg3));
-    tFrame1.nLocal3 = lroundf(sub_00000001436FEA80(pArg3));
-    tFrame1.nLocal4 = lroundf(sub_00000001436FEAC0(pArg3));
+    tFrame1.nLocal1 = lroundf(sub_00000001436FEAF0(rect));
+    tFrame1.nLocal2 = lroundf(sub_00000001436FEB30(rect));
+    tFrame1.nLocal3 = lroundf(sub_00000001436FEA80(rect));
+    tFrame1.nLocal4 = lroundf(sub_00000001436FEAC0(rect));
     ScreenToClient(sub_0000000140340ED0(pArg1), &tFrame1.nLocal1);
     ScreenToClient(sub_0000000140340ED0(pArg1), &tFrame1.nLocal3);
     tFrame1.pLocal5 = ((Object_1436EF5A0*)sub_0000000140539230((Object_140539230*)(&tFrame1.pLocal6), tFrame1.nLocal1, tFrame1.nLocal2))->p00;

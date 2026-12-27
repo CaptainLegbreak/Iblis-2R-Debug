@@ -50,20 +50,20 @@ float sub_00000001436FEAF0(void*);   // 0x00000001436FEAF0
 float sub_00000001436FEB30(void*);   // 0x00000001436FEB30
 
 // 0x00000001436EEA70
-void sub_00000001436EEA70(void* pArg1, void* pArg2)
+void sub_00000001436EEA70(void* pArg1, void* frame)
 {
-    Object_1436EEA70 tLocal1;
-    tLocal1.n00 = (int)sub_00000001436FEAF0(pArg2);
-    tLocal1.n04 = (int)sub_00000001436FEB30(pArg2);
-    tLocal1.n08 = (int)sub_00000001436FEA80(pArg2);
-    tLocal1.n0C = (int)sub_00000001436FEAC0(pArg2);
+    Object_1436EEA70 rect;
+    rect.n00 = (int)sub_00000001436FEAF0(frame);
+    rect.n04 = (int)sub_00000001436FEB30(frame);
+    rect.n08 = (int)sub_00000001436FEA80(frame);
+    rect.n0C = (int)sub_00000001436FEAC0(frame);
     int nLocal2 = GetWindowLongW(sub_0000000140340ED0(pArg1), -16);
-    int nLocal3 = GetWindowLongW(sub_0000000140340ED0(pArg1), -20);
-    bool nLocal4 = GetMenu(sub_0000000140340ED0(pArg1)) != 0;
-    AdjustWindowRectEx(&tLocal1, nLocal2, nLocal4, nLocal3);
-    Rect_1436FBA50 tLocal9{ Vec_1436F0A00{ (float)tLocal1.n00, (float)tLocal1.n04 }, Vec_1436F0A00{ (float)tLocal1.n08, (float)tLocal1.n0C } };
-    *(Rect_1436FBA50*)pArg2 = tLocal9;
+    int exstyle = GetWindowLongW(sub_0000000140340ED0(pArg1), -20);
+    bool hasMenu = GetMenu(sub_0000000140340ED0(pArg1)) != 0;
+    AdjustWindowRectEx(&rect, nLocal2, hasMenu, exstyle);
+    Rect_1436FBA50 tLocal9{ Vec_1436F0A00{ (float)rect.n00, (float)rect.n04 }, Vec_1436F0A00{ (float)rect.n08, (float)rect.n0C } };
+    *(Rect_1436FBA50*)frame = tLocal9;
     Object_1436EEA70_3 tLocal10;
-    tLocal10 = *(Object_1436EEA70_3*)pArg2;
+    tLocal10 = *(Object_1436EEA70_3*)frame;
     sub_00000001436EE9B0(pArg1, &tLocal10);
 }

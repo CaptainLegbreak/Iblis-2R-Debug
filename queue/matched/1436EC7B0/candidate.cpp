@@ -55,18 +55,18 @@ struct Owner_1436EC7B0
 // 0x00000001436EC7B0
 Ret_1436EC7B0 Owner_1436EC7B0::sub_00000001436EC7B0()
 {
-    Object_1436EC7B0 tLocal1 = {};
+    Object_1436EC7B0 info = {};
     Object_1436EC7B0_2 tLocal3 = {};
-    tLocal1.n00 = 104;
-    if (!GetMonitorInfoW(sub_00000001436FEB50(this), &tLocal1))
+    info.n00 = 104;
+    if (!GetMonitorInfoW(sub_00000001436FEB50(this), &info))
     {
         return {};
     }
-    Object_1436EC7B0_1 tLocal2 = {};
-    tLocal2.n44 = 220;
-    if (!EnumDisplaySettingsW(&tLocal3, -1, &tLocal2))
+    Object_1436EC7B0_1 devmode = {};
+    devmode.n44 = 220;
+    if (!EnumDisplaySettingsW(&tLocal3, -1, &devmode))
     {
         return {};
     }
-    return { this, (int)tLocal2.nAC, (int)tLocal2.nB0, (int)tLocal2.nA8, (int)tLocal2.nB8 };
+    return { this, (int)devmode.nAC, (int)devmode.nB0, (int)devmode.nA8, (int)devmode.nB8 };
 }

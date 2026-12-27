@@ -37,55 +37,55 @@ extern "C" __declspec(dllimport) int OpenClipboard(void*);
 extern "C" __declspec(dllimport) void SetClipboardData(int, void*);
 
 // 0x0000000143712550
-int sub_0000000143712550(void* pArg1)
+int sub_0000000143712550(void* string)
 {
-    int nLocal1 = MultiByteToWideChar(0xFDE9, 0, pArg1, -1, nullptr, 0);
-    if (nLocal1 == 0)
+    int length = MultiByteToWideChar(0xFDE9, 0, string, -1, nullptr, 0);
+    if (length == 0)
         return 0;
-    void* pLocal2 = GlobalAlloc(0x2042, (void*)((long long)nLocal1 << 1));
-    if (!pLocal2)
+    void* globalObjectHandle = GlobalAlloc(0x2042, (void*)((long long)length << 1));
+    if (!globalObjectHandle)
     {
         sub_0000000143712770((void*)"GlobalAlloc");
         return 0;
     }
     void* pLocal3;
-    Object_143712550 tLocal4;
-    sub_0000000143712B00(&tLocal4, sub_0000000143712D70(&pLocal3, &pLocal2));
-    void* pLocal5 = GlobalLock(pLocal2);
-    if (!pLocal5)
+    Object_143712550 onFailure;
+    sub_0000000143712B00(&onFailure, sub_0000000143712D70(&pLocal3, &globalObjectHandle));
+    void* globalString = GlobalLock(globalObjectHandle);
+    if (!globalString)
     {
         sub_0000000143712770((void*)"GlobalLock");
         int nLocal6 = 0;
-        sub_00000001437130C0(&tLocal4);
+        sub_00000001437130C0(&onFailure);
         return nLocal6;
     }
-    Object_143712550_1 tLocal7;
+    Object_143712550_1 _scopeGuard5;
     void* pLocal8;
-    sub_0000000143712AC0(&tLocal7, sub_0000000143712D40(&pLocal8, &pLocal2));
-    MultiByteToWideChar(0xFDE9, 0, pArg1, -1, pLocal5, nLocal1);
-    sub_0000000143713080(&tLocal7);
+    sub_0000000143712AC0(&_scopeGuard5, sub_0000000143712D40(&pLocal8, &globalObjectHandle));
+    MultiByteToWideChar(0xFDE9, 0, string, -1, globalString, length);
+    sub_0000000143713080(&_scopeGuard5);
     if (!OpenClipboard(sub_0000000140340ED0(sub_00000001436F0730())))
     {
         sub_0000000143712770((void*)"OpenClipboard");
         int nLocal9 = 0;
-        sub_00000001437130C0(&tLocal4);
+        sub_00000001437130C0(&onFailure);
         return nLocal9;
     }
     Object_143712550_2 tLocal10 = {};
-    short nLocal11;
-    sub_0000000143712C00(&nLocal11, &tLocal10);
+    short _scopeGuard6;
+    sub_0000000143712C00(&_scopeGuard6, &tLocal10);
     if (!EmptyClipboard())
     {
         sub_0000000143712770((void*)"EmptyClipboard");
         int nLocal12 = 0;
-        sub_00000001437131C0(&nLocal11);
-        sub_00000001437130C0(&tLocal4);
+        sub_00000001437131C0(&_scopeGuard6);
+        sub_00000001437130C0(&onFailure);
         return nLocal12;
     }
-    SetClipboardData(13, pLocal2);
-    sub_00000001437133D0(&tLocal4);
+    SetClipboardData(13, globalObjectHandle);
+    sub_00000001437133D0(&onFailure);
     int nLocal13 = 1;
-    sub_00000001437131C0(&nLocal11);
-    sub_00000001437130C0(&tLocal4);
+    sub_00000001437131C0(&_scopeGuard6);
+    sub_00000001437130C0(&onFailure);
     return nLocal13;
 }

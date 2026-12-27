@@ -3,27 +3,27 @@
 enum class Byte : unsigned char {};
 
 // 0x0000000143714370
-void sub_0000000143714370(unsigned char* pArg1)
+void sub_0000000143714370(unsigned char* path)
 {
-    unsigned char* pLocal1 = pArg1;
-    unsigned char* pLocal2 = pArg1;
+    unsigned char* p = path;
+    unsigned char* q = path;
     for (;;)
     {
-        unsigned char nLocal3 = *pLocal1;
-        ++pLocal1;
-        unsigned char nLocal4 = nLocal3;
-        switch (Byte(nLocal4))
+        unsigned char nLocal3 = *p;
+        ++p;
+        unsigned char c = nLocal3;
+        switch (Byte(c))
         {
         case Byte(0):
-            *pLocal2 = 0;
+            *q = 0;
             return;
         default:
-            *pLocal2 = nLocal4;
-            ++pLocal2;
+            *q = c;
+            ++q;
             break;
         case Byte(92):
-            *pLocal2 = 47;
-            ++pLocal2;
+            *q = 47;
+            ++q;
         }
     }
 }

@@ -3,14 +3,14 @@
 extern unsigned char g_000000014826D420[];   // 0x000000014826D420
 
 // 0x000000014377F1D0
-void sub_000000014377F1D0(unsigned char* pArg1, int nArg2)
+void sub_000000014377F1D0(unsigned char* dst, int n)
 {
-    pArg1[0] = g_000000014826D420[(unsigned long long)((unsigned int)nArg2 >> 28 & 0xF)];
-    pArg1[1] = g_000000014826D420[(unsigned long long)((unsigned int)nArg2 >> 24 & 0xF)];
-    pArg1[2] = g_000000014826D420[(unsigned long long)((unsigned int)nArg2 >> 20 & 0xF)];
-    pArg1[3] = g_000000014826D420[(unsigned long long)((unsigned int)nArg2 >> 16 & 0xF)];
-    pArg1[4] = g_000000014826D420[(unsigned long long)((unsigned int)nArg2 >> 12 & 0xF)];
-    pArg1[5] = g_000000014826D420[(unsigned long long)((unsigned int)nArg2 >> 8 & 0xF)];
-    pArg1[6] = g_000000014826D420[(unsigned long long)((unsigned int)nArg2 >> 4 & 0xF)];
-    pArg1[7] = g_000000014826D420[(unsigned long long)((unsigned int)nArg2 >> 0 & 0xF)];
+    dst[0] = g_000000014826D420[(unsigned long long)((unsigned int)n >> 28 & 0xF)];
+    dst[1] = g_000000014826D420[(unsigned long long)((unsigned int)n >> 24 & 0xF)];
+    dst[2] = g_000000014826D420[(unsigned long long)((unsigned int)n >> 20 & 0xF)];
+    dst[3] = g_000000014826D420[(unsigned long long)((unsigned int)n >> 16 & 0xF)];
+    dst[4] = g_000000014826D420[(unsigned long long)((unsigned int)n >> 12 & 0xF)];
+    dst[5] = g_000000014826D420[(unsigned long long)((unsigned int)n >> 8 & 0xF)];
+    dst[6] = g_000000014826D420[(unsigned long long)((unsigned int)n >> 4 & 0xF)];
+    dst[7] = g_000000014826D420[(unsigned long long)((unsigned int)n >> 0 & 0xF)];
 }

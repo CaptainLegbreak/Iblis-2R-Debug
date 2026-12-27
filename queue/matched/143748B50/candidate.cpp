@@ -9,12 +9,12 @@ struct Object_143748B50
 
 
 // 0x0000000143748B50
-bool sub_0000000143748B50(unsigned char nArg1, Object_143748B50* pArg2)
+bool sub_0000000143748B50(unsigned char nArg1, Object_143748B50* state)
 {
     if (!(nArg1 & 128))
     {
-        ((Bits32_0_24*)&pArg2->n00)->b = nArg1;
-        pArg2->n00 &= 0xCFFFFFFF;
+        ((Bits32_0_24*)&state->n00)->b = nArg1;
+        state->n00 &= 0xCFFFFFFF;
     }
     else
     {
@@ -24,15 +24,15 @@ bool sub_0000000143748B50(unsigned char nArg1, Object_143748B50* pArg2)
             {
                 return false;
             }
-            ((Bits32_0_24*)&pArg2->n00)->b = nArg1 & 31;
-            pArg2->n00 = pArg2->n00 & 0xCFFFFFFF | 0x10000000;
+            ((Bits32_0_24*)&state->n00)->b = nArg1 & 31;
+            state->n00 = state->n00 & 0xCFFFFFFF | 0x10000000;
         }
         else
         {
             if ((nArg1 & 240) == 224)
             {
-                ((Bits32_0_24*)&pArg2->n00)->b = nArg1 & 15;
-                pArg2->n00 = pArg2->n00 & 0xCFFFFFFF | 0x20000000;
+                ((Bits32_0_24*)&state->n00)->b = nArg1 & 15;
+                state->n00 = state->n00 & 0xCFFFFFFF | 0x20000000;
             }
             else
             {
@@ -42,8 +42,8 @@ bool sub_0000000143748B50(unsigned char nArg1, Object_143748B50* pArg2)
                     {
                         return false;
                     }
-                    ((Bits32_0_24*)&pArg2->n00)->b = nArg1 & 7;
-                    pArg2->n00 |= 0x30000000;
+                    ((Bits32_0_24*)&state->n00)->b = nArg1 & 7;
+                    state->n00 |= 0x30000000;
                 }
                 else
                 {

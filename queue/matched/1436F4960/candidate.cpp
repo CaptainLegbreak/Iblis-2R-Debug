@@ -9,28 +9,30 @@ struct Object_1436F4960
 
 extern int g_000000014B085C24;   // 0x000000014B085C24
 int sub_00000001436F2DD0(int, void*, void*);   // 0x00000001436F2DD0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001436F34F0(void*);   // 0x00000001436F34F0
 int sub_00000001436F47D0(void*, int, int, int);   // 0x00000001436F47D0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001436FE890(void*);   // 0x00000001436FE890
 // iblis: differs the result is used here
 extern "C" __declspec(dllimport) void ReleaseCapture();
 
 // 0x00000001436F4960
-unsigned char sub_00000001436F4960(void* pArg1, int nArg2, void* pArg3, int* pArg4)
+unsigned char sub_00000001436F4960(void* window, int message, void* wparam, int* retVal)
 {
-    int nLocal1;
-    if (!sub_00000001436F2DD0(nArg2, pArg3, &nLocal1))
+    int button;
+    if (!sub_00000001436F2DD0(message, wparam, &button))
         return 0;
-    g_000000014B085C24 &= ~nLocal1;
+    g_000000014B085C24 &= ~button;
     if (g_000000014B085C24 == 0)
     {
-        Object_1436F4960* pLocal2 = (Object_1436F4960*)sub_00000001436F34F0(sub_00000001436FE890(pArg1));
-        pLocal2->nBF = 1;
+        Object_1436F4960* windowData = (Object_1436F4960*)sub_00000001436F34F0(sub_00000001436FE890(window));
+        windowData->nBF = 1;
         ReleaseCapture();
-        pLocal2->nBF = 0;
+        windowData->nBF = 0;
     }
-    int nLocal3 = sub_00000001436F47D0(pArg1, nArg2, nLocal1, 14);
-    if (pArg4)
-        *pArg4 = nLocal3;
+    int value = sub_00000001436F47D0(window, message, button, 14);
+    if (retVal)
+        *retVal = value;
     return 1;
 }

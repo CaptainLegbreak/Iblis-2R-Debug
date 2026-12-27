@@ -8,7 +8,7 @@ long long sub_00000001437015A0();   // 0x00000001437015A0
 unsigned long long sub_0000000143701690()
 {
     static double s_t14B085EA8 = 1000000000.0 / (double)(unsigned long long)sub_00000001437015A0();
-    void* pLocal1;
-    QueryPerformanceCounter(&pLocal1);
-    return (unsigned long long)((double)(unsigned long long)pLocal1 * s_t14B085EA8);
+    void* currTime;
+    QueryPerformanceCounter(&currTime);
+    return (unsigned long long)((double)(unsigned long long)currTime * s_t14B085EA8);
 }

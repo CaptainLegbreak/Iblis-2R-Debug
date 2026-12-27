@@ -31,6 +31,7 @@ void* sub_00000001406011B0(void*);   // 0x00000001406011B0
 void* sub_00000001416EE7B0(void*, void*, void*);   // 0x00000001416EE7B0
 void* sub_00000001416F28F0(void*);   // 0x00000001416F28F0
 int sub_00000001436E93B0(void*, void*, void*, int);   // 0x00000001436E93B0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001436E9670(void*, void*, void*, int);   // 0x00000001436E9670
 int sub_00000001436E9930(void*, void*, void*, int);   // 0x00000001436E9930
 int sub_00000001436E9BF0(void*, void*, void*, int);   // 0x00000001436E9BF0
@@ -38,22 +39,22 @@ void* sub_00000001436EB610(void*, void*);   // 0x00000001436EB610
 void* sub_00000001436EB640(void*, void*);   // 0x00000001436EB640
 
 // 0x00000001436EB090
-int sub_00000001436EB090(long long nArg1, long long nArg2, short* pArg3, long long nArg4, long long* pArg5, long long* pArg6, unsigned int* pArg7, int nArg8)
+int sub_00000001436EB090(long long in, long long n, short* out, long long size, long long* produced, long long* consumed, unsigned int* state, int options)
 {
-    if (sub_00000001404E3220(nArg8, sub_00000001404E41B0(2, 8)) == 8)
+    if (sub_00000001404E3220(options, sub_00000001404E41B0(2, 8)) == 8)
     {
-        if (nArg4 == 0)
+        if (size == 0)
         {
-            if (pArg5)
-                *pArg5 = 0;
-            if (pArg6)
-                *pArg6 = 0;
-            return *pArg7 >> 26 & 3 ? 1 : 2;
+            if (produced)
+                *produced = 0;
+            if (consumed)
+                *consumed = 0;
+            return *state >> 26 & 3 ? 1 : 2;
         }
-        --nArg4;
+        --size;
     }
-    long long nLocal1 = 0;
-    long long nLocal2 = 0;
+    long long lengthIn = 0;
+    long long lengthOut = 0;
     Object_1436EB090 tLocal3;
     Object_1436EB090_1 tLocal4;
     Object_1436EB090_2 tLocal5;
@@ -62,45 +63,45 @@ int sub_00000001436EB090(long long nArg1, long long nArg2, short* pArg3, long lo
     void* pLocal8;
     void* pLocal9;
     void* pLocal10;
-    int nLocal11;
-    switch (sub_00000001404E3210(sub_00000001404E3220(nArg8, sub_00000001404E41B0(4, 2))))
+    int result;
+    switch (sub_00000001404E3210(sub_00000001404E3220(options, sub_00000001404E41B0(4, 2))))
     {
     case 0:
     default:
-        sub_00000001405E4320(&tLocal6, (void*)nArg1, (void*)(nArg1 + nArg2));
-        sub_00000001416EE7B0(&tLocal5, pArg3, &pArg3[nArg4]);
-        nLocal11 = sub_00000001436E9BF0(&tLocal6, &tLocal5, pArg7, nArg8);
-        nLocal1 = (long long)sub_00000001405E48A0(&tLocal6) - nArg1;
-        nLocal2 = (short*)sub_00000001416F28F0(&tLocal5) - pArg3;
+        sub_00000001405E4320(&tLocal6, (void*)in, (void*)(in + n));
+        sub_00000001416EE7B0(&tLocal5, out, &out[size]);
+        result = sub_00000001436E9BF0(&tLocal6, &tLocal5, state, options);
+        lengthIn = (long long)sub_00000001405E48A0(&tLocal6) - in;
+        lengthOut = (short*)sub_00000001416F28F0(&tLocal5) - out;
         break;
     case 4:
-        sub_00000001405FE8A0(&pLocal10, (void*)nArg1);
-        sub_00000001416EE7B0(&tLocal4, pArg3, &pArg3[nArg4]);
-        nLocal11 = sub_00000001436E9670(&pLocal10, &tLocal4, pArg7, nArg8);
-        nLocal1 = (long long)sub_00000001406011B0(&pLocal10) - nArg1;
-        nLocal2 = (short*)sub_00000001416F28F0(&tLocal4) - pArg3;
+        sub_00000001405FE8A0(&pLocal10, (void*)in);
+        sub_00000001416EE7B0(&tLocal4, out, &out[size]);
+        result = sub_00000001436E9670(&pLocal10, &tLocal4, state, options);
+        lengthIn = (long long)sub_00000001406011B0(&pLocal10) - in;
+        lengthOut = (short*)sub_00000001416F28F0(&tLocal4) - out;
         break;
     case 2:
-        sub_00000001405E4320(&tLocal3, (void*)nArg1, (void*)(nArg1 + nArg2));
-        sub_00000001436EB610(&pLocal8, &nLocal2);
-        nLocal11 = sub_00000001436E9930(&tLocal3, &pLocal8, pArg7, nArg8);
-        nLocal1 = (long long)sub_00000001405E48A0(&tLocal3) - nArg1;
+        sub_00000001405E4320(&tLocal3, (void*)in, (void*)(in + n));
+        sub_00000001436EB610(&pLocal8, &lengthOut);
+        result = sub_00000001436E9930(&tLocal3, &pLocal8, state, options);
+        lengthIn = (long long)sub_00000001405E48A0(&tLocal3) - in;
         break;
     case 6:
-        sub_00000001405FE8A0(&pLocal9, (void*)nArg1);
-        sub_00000001436EB640(&pLocal7, &nLocal2);
-        nLocal11 = sub_00000001436E93B0(&pLocal9, &pLocal7, pArg7, nArg8);
-        nLocal1 = (long long)sub_00000001406011B0(&pLocal9) - nArg1;
+        sub_00000001405FE8A0(&pLocal9, (void*)in);
+        sub_00000001436EB640(&pLocal7, &lengthOut);
+        result = sub_00000001436E93B0(&pLocal9, &pLocal7, state, options);
+        lengthIn = (long long)sub_00000001406011B0(&pLocal9) - in;
     }
-    if (sub_00000001404E3220(nArg8, 8) == 8)
+    if (sub_00000001404E3220(options, 8) == 8)
     {
-        if (sub_00000001404E3220(nArg8, 2) != 2)
-            pArg3[nLocal2] = 0;
-        ++nLocal2;
+        if (sub_00000001404E3220(options, 2) != 2)
+            out[lengthOut] = 0;
+        ++lengthOut;
     }
-    if (pArg5)
-        *pArg5 = nLocal2;
-    if (pArg6)
-        *pArg6 = nLocal1;
-    return nLocal11;
+    if (produced)
+        *produced = lengthOut;
+    if (consumed)
+        *consumed = lengthIn;
+    return result;
 }

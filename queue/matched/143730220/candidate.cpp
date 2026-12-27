@@ -8,9 +8,9 @@ struct Object_143730220
 };
 
 // 0x0000000143730220
-void sub_0000000143730220(Object_143730220* pArg1)
+void sub_0000000143730220(Object_143730220* value)
 {
-    Object_143730220* pLocal1 = pArg1;
+    Object_143730220* pLocal1 = value;
     void* pLocal2;
     if (pLocal1)
     {

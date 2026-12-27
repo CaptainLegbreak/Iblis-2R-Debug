@@ -22,33 +22,33 @@ extern void* s_MaxCpuSpeed;   // 0x000000014B085F90
 // 0x0000000143706EF0
 int sub_0000000143706EF0()
 {
-    int nLocal1 = 0;
-    void* pLocal2 = 0;
-    pLocal2 = LoadLibraryW((void*)L"powrprof.dll");
-    if (!pLocal2)
+    int hasPowerProf = 0;
+    void* hModule = 0;
+    hModule = LoadLibraryW((void*)L"powrprof.dll");
+    if (!hModule)
     {
         goto L_3706FC4;
     }
-    void* pLocal3 = GetProcAddress(pLocal2, (void*)"CallNtPowerInformation");
-    if (!pLocal3)
+    void* pCallNtPowerInformation = GetProcAddress(hModule, (void*)"CallNtPowerInformation");
+    if (!pCallNtPowerInformation)
     {
         goto L_3706FC4;
     }
-    Object_143706EF0 tLocal4;
-    switch (((int (*)(int, int, int, void*, int))pLocal3)(11, 0, 0, &tLocal4.a00[0], 96))
+    Object_143706EF0 info;
+    switch (((int (*)(int, int, int, void*, int))pCallNtPowerInformation)(11, 0, 0, &info.a00[0], 96))
     {
     case 1:
         break;
     case 0:
     {
-        s_MaxCpuSpeed = (void*)((unsigned long long)tLocal4.a00[0].n04 * 0xF4240);
-        nLocal1 = 1;
+        s_MaxCpuSpeed = (void*)((unsigned long long)info.a00[0].n04 * 0xF4240);
+        hasPowerProf = 1;
     }
     }
 L_3706FC4:;
-    if (pLocal2)
+    if (hModule)
     {
-        FreeLibrary(pLocal2);
+        FreeLibrary(hModule);
     }
-    return nLocal1;
+    return hasPowerProf;
 }

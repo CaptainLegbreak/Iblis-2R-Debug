@@ -28,18 +28,18 @@ int sub_00000001436FEB10(void*);   // 0x00000001436FEB10
 void sub_0000000143B641E0(void*, void*);   // 0x0000000143B641E0
 
 // 0x000000014371AF70
-void sub_000000014371AF70(Object_14371AF70_1* pArg1)
+void sub_000000014371AF70(Object_14371AF70_1* rect)
 {
     if (!g_000000014B08610C)
         return;
-    Object_14371AF70 tLocal1;
-    tLocal1.n00 = 0;
-    tLocal1.n04 = 128;
-    tLocal1.n08 = pArg1->n00;
-    tLocal1.n0C = pArg1->n04;
-    tLocal1.n10 = sub_00000001436FEAE0(pArg1);
-    tLocal1.n14 = sub_00000001436FEB10(pArg1);
-    tLocal1.n18 = sub_00000001436FEA60(pArg1);
-    tLocal1.n1C = sub_00000001436FEAA0(pArg1);
-    sub_0000000143B641E0(g_000000014B086110, &tLocal1);
+    Object_14371AF70 candForm;
+    candForm.n00 = 0;
+    candForm.n04 = 128;
+    candForm.n08 = rect->n00;
+    candForm.n0C = rect->n04;
+    candForm.n10 = sub_00000001436FEAE0(rect);
+    candForm.n14 = sub_00000001436FEB10(rect);
+    candForm.n18 = sub_00000001436FEA60(rect);
+    candForm.n1C = sub_00000001436FEAA0(rect);
+    sub_0000000143B641E0(g_000000014B086110, &candForm);
 }

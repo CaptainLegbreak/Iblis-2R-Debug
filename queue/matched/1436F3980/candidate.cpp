@@ -29,44 +29,44 @@ void* sub_00000001436FE890(void*);   // 0x00000001436FE890
 // iblis: differs the result is used here
 
 // 0x00000001436F3980
-unsigned char sub_00000001436F3980(void* pArg1, Object_1436F3980* pArg2, int nArg3)
+unsigned char sub_00000001436F3980(void* window, Object_1436F3980* currentSize, int basis)
 {
-    Object_1436F3980_1* pLocal1 = (Object_1436F3980_1*)sub_00000001436F34F0(sub_00000001436FE890(pArg1));
-    unsigned char nLocal2 = 0;
-    if (pArg2->n00 < pLocal1->n6C)
+    Object_1436F3980_1* windowData = (Object_1436F3980_1*)sub_00000001436F34F0(sub_00000001436FE890(window));
+    unsigned char changed = 0;
+    if (currentSize->n00 < windowData->n6C)
     {
-        pArg2->n00 = pLocal1->n6C;
-        nLocal2 = 1;
+        currentSize->n00 = windowData->n6C;
+        changed = 1;
     }
-    if (pArg2->n04 < pLocal1->n70)
+    if (currentSize->n04 < windowData->n70)
     {
-        pArg2->n04 = pLocal1->n70;
-        nLocal2 = 1;
+        currentSize->n04 = windowData->n70;
+        changed = 1;
     }
-    float fLocal3 = (float)pArg2->n00 / (float)pArg2->n04;
-    float fLocal4 = ((Object_1436F3980_2*)sub_0000000140539080(&fLocal3, &pLocal1->n74, &pLocal1->n78))->f00;
-    float fLocal5 = 0.00100000005f;
-    if (0.00100000005f >= sub_0000000140421070(fLocal3 - fLocal4))
+    float requestedRatio = (float)currentSize->n00 / (float)currentSize->n04;
+    float fLocal4 = ((Object_1436F3980_2*)sub_0000000140539080(&requestedRatio, &windowData->n74, &windowData->n78))->f00;
+    float epsilon = 0.00100000005f;
+    if (0.00100000005f >= sub_0000000140421070(requestedRatio - fLocal4))
     {
-        return (unsigned char)nLocal2;
+        return (unsigned char)changed;
     }
-    switch (nArg3)
+    switch (basis)
     {
     case 0:
-        if (fLocal3 > fLocal4)
+        if (requestedRatio > fLocal4)
         {
-            pArg2->n00 = (int)((float)pArg2->n04 * fLocal4);
+            currentSize->n00 = (int)((float)currentSize->n04 * fLocal4);
         }
         else
         {
-            pArg2->n04 = (int)((float)pArg2->n00 / fLocal4);
+            currentSize->n04 = (int)((float)currentSize->n00 / fLocal4);
         }
         break;
     case 2:
-        pArg2->n00 = (int)((float)pArg2->n04 * fLocal4);
+        currentSize->n00 = (int)((float)currentSize->n04 * fLocal4);
         break;
     case 1:
-        pArg2->n04 = (int)((float)pArg2->n00 / fLocal4);
+        currentSize->n04 = (int)((float)currentSize->n00 / fLocal4);
     }
     return 1;
 }

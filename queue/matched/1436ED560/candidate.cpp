@@ -4,7 +4,7 @@ void* sub_0000000140340ED0(void*);   // 0x0000000140340ED0
 extern "C" __declspec(dllimport) void ShowWindow(void*, int);
 
 // 0x00000001436ED560
-void sub_00000001436ED560(void* pArg1, unsigned char nArg2)
+void sub_00000001436ED560(void* pArg1, unsigned char activate)
 {
-    ShowWindow(sub_0000000140340ED0(pArg1), nArg2 ? 5 : 8);
+    ShowWindow(sub_0000000140340ED0(pArg1), activate ? 5 : 8);
 }

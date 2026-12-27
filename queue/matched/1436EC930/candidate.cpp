@@ -52,12 +52,12 @@ struct Dc_1436EC930
 // 0x00000001436EC930
 Ret_1436EC930 Owner_1436EC930::sub_00000001436EC930()
 {
-    Dc_1436EC930 pLocal1(sub_00000001436FEB50(this));
-    if (sub_00000001436F9280(&pLocal1, 0))
+    Dc_1436EC930 edid(sub_00000001436FEB50(this));
+    if (sub_00000001436F9280(&edid, 0))
     {
         return {};
     }
-    Ret_1436EC930 tLocal2 = { this };
-    sub_000000014372A000((Object_14372A000*)sub_00000001436FCA30(&pLocal1), (Object_14372A000_3*)(&tLocal2.n08), (Object_14372A000_4*)(&tLocal2.n0C), (Object_14372A000_5*)(&tLocal2.n14));
-    return tLocal2;
+    Ret_1436EC930 mode = { this };
+    sub_000000014372A000((Object_14372A000*)sub_00000001436FCA30(&edid), (Object_14372A000_3*)(&mode.n08), (Object_14372A000_4*)(&mode.n0C), (Object_14372A000_5*)(&mode.n14));
+    return mode;
 }

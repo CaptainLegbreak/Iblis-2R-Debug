@@ -8,17 +8,18 @@ struct Object_1436EB6B0
 };
 
 void sub_00000001436EAEF0(void*, void*, void*);   // 0x00000001436EAEF0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001436EB750(void*, void*);   // 0x00000001436EB750
 void* sub_00000001436EB970(void*, void*);   // 0x00000001436EB970
 void sub_00000001436EBBE0(void*);   // 0x00000001436EBBE0
 
 // 0x00000001436EB6B0
-void* sub_00000001436EB6B0(Object_1436EB6B0* pArg1, long long nArg2, void* pArg3, void* pArg4)
+void* sub_00000001436EB6B0(Object_1436EB6B0* pArg1, long long n, void* value, void* alloc)
 {
-    sub_00000001436EB750(pArg1, pArg4);
+    sub_00000001436EB750(pArg1, alloc);
     sub_00000001436EBBE0(pArg1);
-    short* pLocal1 = (short*)sub_00000001436EB970(pArg1, (void*)nArg2);
-    sub_00000001436EAEF0(pLocal1, &pLocal1[nArg2], pArg3);
-    pArg1->n08 = nArg2;
+    short* elements = (short*)sub_00000001436EB970(pArg1, (void*)n);
+    sub_00000001436EAEF0(elements, &elements[n], value);
+    pArg1->n08 = n;
     return pArg1;
 }

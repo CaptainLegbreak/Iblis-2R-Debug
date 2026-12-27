@@ -6,7 +6,7 @@ void sub_0000000143728750(void*, void*, int, void*);   // 0x0000000143728750
 void* operator new(unsigned long long);   // 0x00000001437D54F0
 
 // 0x0000000143728C50
-void* sub_0000000143728C50(void* pArg1, int nArg2)
+void* sub_0000000143728C50(void* pArg1, int location)
 {
     void* pLocal1 = operator new(56);
     void* pLocal2;
@@ -17,8 +17,8 @@ void* sub_0000000143728C50(void* pArg1, int nArg2)
     }
     else
         pLocal2 = nullptr;
-    void* pLocal3 = pLocal2;
-    if (nArg2 != 0)
-        sub_0000000143728750(pArg1, pLocal3, nArg2, nullptr);
-    return pLocal3;
+    void* ptr = pLocal2;
+    if (location != 0)
+        sub_0000000143728750(pArg1, ptr, location, nullptr);
+    return ptr;
 }

@@ -16,7 +16,7 @@ struct Object_143701B20
 void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
 
 // 0x0000000143701B20
-void sub_0000000143701B20(Object_143701B20** pArg1, int nArg2)
+void sub_0000000143701B20(Object_143701B20** pArg1, int seconds)
 {
     if (!pArg1)
     {
@@ -25,5 +25,5 @@ void sub_0000000143701B20(Object_143701B20** pArg1, int nArg2)
         sub_00000001437D6850(87);
         return;
     }
-    *pArg1 = &(*pArg1)[(unsigned long long)(unsigned int)nArg2];
+    *pArg1 = &(*pArg1)[(unsigned long long)(unsigned int)seconds];
 }

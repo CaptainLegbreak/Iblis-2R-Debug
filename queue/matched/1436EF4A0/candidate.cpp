@@ -14,11 +14,11 @@ void* sub_0000000140539230(Object_140539230*, int, int);   // 0x0000000140539230
 extern "C" long lroundf(float);
 
 // 0x00000001436EF4A0
-void* sub_00000001436EF4A0(void* pArg1, void* pArg2, Object_1436EF4A0 tArg3)
+void* sub_00000001436EF4A0(void* pArg1, void* pArg2, Object_1436EF4A0 point)
 {
-    int nLocal1 = lroundf(tArg3.f00);
-    int nLocal2 = lroundf(tArg3.f04);
-    ScreenToClient(sub_0000000140340ED0(pArg1), &nLocal1);
-    sub_0000000140539230((Object_140539230*)pArg2, nLocal1, nLocal2);
+    int pt = lroundf(point.f00);
+    int nLocal2 = lroundf(point.f04);
+    ScreenToClient(sub_0000000140340ED0(pArg1), &pt);
+    sub_0000000140539230((Object_140539230*)pArg2, pt, nLocal2);
     return pArg2;
 }

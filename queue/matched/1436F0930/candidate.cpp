@@ -12,12 +12,12 @@ void sub_00000001436F2820(void*, void**);   // 0x00000001436F2820
 // 0x00000001436F0930
 void* sub_00000001436F0930(void* pArg1)
 {
-    void* pLocal1 = g_000000014B085C30;
-    int nLocal2;
-    GetCursorPos(&nLocal2);
-    ScreenToClient(pLocal1, &nLocal2);
-    sub_00000001436F2820(pLocal1, (void**)(&nLocal2));
+    void* hWnd = g_000000014B085C30;
+    int pt;
+    GetCursorPos(&pt);
+    ScreenToClient(hWnd, &pt);
+    sub_00000001436F2820(hWnd, (void**)(&pt));
     int nLocal3;
-    sub_0000000140539230((Object_140539230*)pArg1, nLocal2, nLocal3);
+    sub_0000000140539230((Object_140539230*)pArg1, pt, nLocal3);
     return pArg1;
 }

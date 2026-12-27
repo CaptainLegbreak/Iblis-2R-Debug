@@ -11,7 +11,7 @@ struct Object_14372B3C0
 
 
 // 0x000000014372B3C0
-bool sub_000000014372B3C0(void* pArg1, Object_14372B3C0* pArg2)
+bool sub_000000014372B3C0(void* pArg1, Object_14372B3C0* descriptor)
 {
-    return !pArg2->n00 && !pArg2->n02 && !pArg2->n04 && pArg2->n03 == 252;
+    return !descriptor->n00 && !descriptor->n02 && !descriptor->n04 && descriptor->n03 == 252;
 }

@@ -14,10 +14,10 @@ struct Object_1437078F0
 };
 
 // 0x00000001437078F0
-void* sub_00000001437078F0(Object_1437078F0_1* pArg1)
+void* sub_00000001437078F0(Object_1437078F0_1* ft)
 {
-    Object_1437078F0 tLocal1;
-    tLocal1.n00 = pArg1->n00;
-    tLocal1.n04 = pArg1->n04;
-    return (void*)(*(unsigned long long*)&tLocal1 / 0x989680 - 0x2B6109100);
+    Object_1437078F0 ull;
+    ull.n00 = ft->n00;
+    ull.n04 = ft->n04;
+    return (void*)(*(unsigned long long*)&ull / 0x989680 - 0x2B6109100);
 }

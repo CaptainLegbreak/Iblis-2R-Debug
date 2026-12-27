@@ -15,8 +15,8 @@ extern "C" __declspec(dllimport) void GetSystemInfo(void*);
 // 0x0000000143707090
 int sub_0000000143707090()
 {
-    Object_143707090 tLocal1;
-    memset(&tLocal1, 0, 48);
-    GetSystemInfo(&tLocal1);
-    return tLocal1.n20 != 0 ? tLocal1.n20 : 1;
+    Object_143707090 si;
+    memset(&si, 0, 48);
+    GetSystemInfo(&si);
+    return si.n20 != 0 ? si.n20 : 1;
 }

@@ -3,7 +3,7 @@
 extern "C" __declspec(dllimport) int MapVirtualKeyW(int, int);
 
 // 0x00000001436F0DE0
-int sub_00000001436F0DE0(int nArg1)
+int sub_00000001436F0DE0(int key)
 {
-    return (unsigned short)((unsigned long long)(unsigned int)MapVirtualKeyW(nArg1, 2) & 0xFFFF);
+    return (unsigned short)((unsigned long long)(unsigned int)MapVirtualKeyW(key, 2) & 0xFFFF);
 }

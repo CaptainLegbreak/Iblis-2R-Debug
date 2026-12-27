@@ -13,17 +13,18 @@ struct Object_1436ED5D0
 void* sub_0000000140340ED0(void*);   // 0x0000000140340ED0
 void* sub_0000000140539230(Object_140539230*, int, int);   // 0x0000000140539230
 void* sub_00000001436FB9A0(void*, void*, void*);   // 0x00000001436FB9A0
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" __declspec(dllimport) void GetClientRect(void*, void*);
 
 // 0x00000001436ED5D0
 void* sub_00000001436ED5D0(void* pArg1, void* pArg2)
 {
-    Object_1436ED5D0 tLocal1;
-    GetClientRect(sub_0000000140340ED0(pArg1), &tLocal1);
+    Object_1436ED5D0 bounds;
+    GetClientRect(sub_0000000140340ED0(pArg1), &bounds);
     void* pLocal2;
-    void* pLocal3 = *(void**)sub_0000000140539230((Object_140539230*)(&pLocal2), tLocal1.n00, tLocal1.n04);
+    void* pLocal3 = *(void**)sub_0000000140539230((Object_140539230*)(&pLocal2), bounds.n00, bounds.n04);
     void* pLocal4;
-    void* pLocal5 = *(void**)sub_0000000140539230((Object_140539230*)(&pLocal4), tLocal1.n08, tLocal1.n0C);
+    void* pLocal5 = *(void**)sub_0000000140539230((Object_140539230*)(&pLocal4), bounds.n08, bounds.n0C);
     sub_00000001436FB9A0(pArg2, pLocal3, pLocal5);
     return pArg2;
 }

@@ -14,23 +14,23 @@ struct Object_143703FE0
 
 extern void* g_0000000149AE7080[];   // 0x0000000149AE7080
 int SStrCmpI(void*, void*);   // 0x0000000140335800
-void* common_fsopen(void*, void*, void*);   // 0x00000001403358A0
+void* SStrCopySafe(void*, void*, void*);   // 0x00000001403358A0
 // iblis: differs the function keeps parameters of other sizes
 bool sub_0000000143703F80(void*);   // 0x0000000143703F80
 void* sub_00000001437054F0(void*, int);   // 0x00000001437054F0
 
 // 0x0000000143703FE0
-bool sub_0000000143703FE0(long long nArg1)
+bool sub_0000000143703FE0(long long filename)
 {
-    if (sub_0000000143703F80((void*)nArg1))
+    if (sub_0000000143703F80((void*)filename))
         return false;
-    Object_143703FE0* pLocal1 = (Object_143703FE0*)sub_00000001437054F0((void*)nArg1, 46);
-    void* pLocal2 = pLocal1 ? (void*)((long long)(&pLocal1->n01) - nArg1) : (void*)260;
-    Object_143703FE0_1 tLocal3;
-    common_fsopen(&tLocal3, (void*)nArg1, pLocal2 < (void*)260 ? pLocal2 : (void*)260);
-    for (long long nLocal4 = 0; (unsigned long long)nLocal4 < 22; ++nLocal4)
+    Object_143703FE0* ext = (Object_143703FE0*)sub_00000001437054F0((void*)filename, 46);
+    void* chars = ext ? (void*)((long long)(&ext->n01) - filename) : (void*)260;
+    Object_143703FE0_1 filenameNoExt;
+    SStrCopySafe(&filenameNoExt, (void*)filename, chars < (void*)260 ? chars : (void*)260);
+    for (long long i = 0; (unsigned long long)i < 22; ++i)
     {
-        if (!SStrCmpI(g_0000000149AE7080[nLocal4], &tLocal3))
+        if (!SStrCmpI(g_0000000149AE7080[i], &filenameNoExt))
             return false;
     }
     return true;

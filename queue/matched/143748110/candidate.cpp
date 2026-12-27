@@ -9,7 +9,9 @@ struct Object_143748110
 };
 
 void sub_0000000143748270(void*, int, void*);   // 0x0000000143748270
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000143748470(void*, unsigned char, void*);   // 0x0000000143748470
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143749350(Object_143749350*, void*, void*);   // 0x0000000143749350
 
 struct Result_143748110
@@ -19,20 +21,20 @@ struct Result_143748110
 };
 
 // 0x0000000143748110
-void* sub_0000000143748110(void* pArg1, unsigned char nArg2, Object_143748110* pArg3)
+void* sub_0000000143748110(void* pArg1, unsigned char in, Object_143748110* state)
 {
-    if (!(pArg3->n00 >> 24 & 3))
+    if (!(state->n00 >> 24 & 3))
     {
-        Result_143748110 tLocal1;
-        sub_0000000143748470(&tLocal1, nArg2, pArg3);
-        if (tLocal1.nError)
+        Result_143748110 result;
+        sub_0000000143748470(&result, in, state);
+        if (result.nError)
         {
             unsigned short nLocal2 = 0;
-            sub_0000000143749350((Object_143749350*)pArg1, &tLocal1, &nLocal2);
+            sub_0000000143749350((Object_143749350*)pArg1, &result, &nLocal2);
             return pArg1;
         }
-        ((Bits32_0_24*)&pArg3->n00)->b = tLocal1.nValue;
+        ((Bits32_0_24*)&state->n00)->b = result.nValue;
     }
-    sub_0000000143748270(pArg1, pArg3->n00 & 0xFFFFFF, pArg3);
+    sub_0000000143748270(pArg1, state->n00 & 0xFFFFFF, state);
     return pArg1;
 }

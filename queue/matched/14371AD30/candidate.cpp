@@ -9,15 +9,15 @@ void sub_0000000143B641B0(void*, void*);   // 0x0000000143B641B0
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
 
 // 0x000000014371AD30
-void sub_000000014371AD30(unsigned char nArg1)
+void sub_000000014371AD30(unsigned char enabled)
 {
-    if (nArg1 == g_000000014B08610C)
+    if (enabled == g_000000014B08610C)
     {
         return;
     }
-    void* pLocal1 = sub_0000000140340ED0(sub_00000001436F0730());
+    void* window = sub_0000000140340ED0(sub_00000001436F0730());
     void* pLocal2;
-    if (nArg1)
+    if (enabled)
     {
         pLocal2 = g_000000014B086110;
     }
@@ -25,6 +25,6 @@ void sub_000000014371AD30(unsigned char nArg1)
     {
         pLocal2 = 0;
     }
-    sub_0000000143B641B0(pLocal1, pLocal2);
-    g_000000014B08610C = nArg1;
+    sub_0000000143B641B0(window, pLocal2);
+    g_000000014B08610C = enabled;
 }

@@ -8,11 +8,11 @@ struct Object_1436FE120
 };
 
 // 0x00000001436FE120
-int sub_00000001436FE120(void* pArg1, void* pArg2, void* pArg3, void* pArg4, Object_1436FE120* pArg5)
+int sub_00000001436FE120(void* pArg1, void* hMonitor, void* pArg3, void* pArg4, Object_1436FE120* dwData)
 {
-    Object_1436FE120* pLocal1 = pArg5;
-    if (pArg2 == pLocal1->p00)
+    Object_1436FE120* data = dwData;
+    if (hMonitor == data->p00)
         return 0;
-    ++pLocal1->n08;
+    ++data->n08;
     return 1;
 }

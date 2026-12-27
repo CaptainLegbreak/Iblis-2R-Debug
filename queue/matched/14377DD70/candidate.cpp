@@ -9,13 +9,13 @@ struct Object_14377DD70
 void* sub_00000001437D3060(void*, void*, double);   // 0x00000001437D3060
 
 // 0x000000014377DD70
-void* sub_000000014377DD70(void* pArg1, void* pArg2, double fArg3)
+void* sub_000000014377DD70(void* dst, void* len, double n)
 {
-    void* pLocal1 = sub_00000001437D3060(pArg1, pArg2, fArg3);
-    if (pArg2 > (void*)0)
+    void* length = sub_00000001437D3060(dst, len, n);
+    if (len > (void*)0)
     {
-        void* pLocal2 = pArg1;
-        ((Object_14377DD70*)((char*)pLocal2 + (pLocal1 < pArg2 ? (long long)pLocal1 : 0)))->n00 = 0;
+        void* pLocal2 = dst;
+        ((Object_14377DD70*)((char*)pLocal2 + (length < len ? (long long)length : 0)))->n00 = 0;
     }
-    return pLocal1;
+    return length;
 }

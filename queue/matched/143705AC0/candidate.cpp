@@ -12,15 +12,15 @@ extern "C" __declspec(dllimport) void* OpenProcess(int, int, int);
 extern "C" __declspec(dllimport) void WideCharToMultiByte(int, int, void*, int, void*, int, void*, void*);
 
 // 0x0000000143705AC0
-bool sub_0000000143705AC0(int nArg1, void* pArg2, void* pArg3)
+bool sub_0000000143705AC0(int pid, void* name, void* nameSize)
 {
-    void* pLocal1 = OpenProcess(0x410, 0, nArg1);
-    if (!pLocal1)
+    void* procHandle = OpenProcess(0x410, 0, pid);
+    if (!procHandle)
         return false;
-    int nLocal2 = 0x400;
-    Object_143705AC0 tLocal3 = {};
-    int nLocal4 = sub_0000000143A44FFB(pLocal1, &tLocal3, 0x400);
-    WideCharToMultiByte(0xFDE9, 0, &tLocal3, -1, pArg2, (int)pArg3, nullptr, nullptr);
-    CloseHandle(pLocal1);
-    return nLocal4 != 0;
+    int c_procNameBufferCharCount = 0x400;
+    Object_143705AC0 procName = {};
+    int length = sub_0000000143A44FFB(procHandle, &procName, 0x400);
+    WideCharToMultiByte(0xFDE9, 0, &procName, -1, name, (int)nameSize, nullptr, nullptr);
+    CloseHandle(procHandle);
+    return length != 0;
 }

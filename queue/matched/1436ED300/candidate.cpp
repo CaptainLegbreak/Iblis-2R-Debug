@@ -15,17 +15,17 @@ void sub_00000001436F3700(void*, unsigned char);   // 0x00000001436F3700
 extern "C" __declspec(dllimport) void ClipCursor(int);
 
 // 0x00000001436ED300
-void sub_00000001436ED300(void* pArg1, unsigned char nArg2)
+void sub_00000001436ED300(void* pArg1, unsigned char confine)
 {
-    Object_1436ED300* pLocal1 = (Object_1436ED300*)sub_00000001436F34F0(pArg1);
-    void* pLocal2 = sub_0000000140340ED0(pArg1);
-    if (nArg2)
+    Object_1436ED300* windowData = (Object_1436ED300*)sub_00000001436F34F0(pArg1);
+    void* handle = sub_0000000140340ED0(pArg1);
+    if (confine)
     {
-        pLocal1->nBC = 1;
+        windowData->nBC = 1;
         if (sub_00000001436ED8C0(pArg1) && !g_000000014B085C23)
-            sub_00000001436F3700(pLocal2, 1);
+            sub_00000001436F3700(handle, 1);
         return;
     }
     ClipCursor(0);
-    pLocal1->nBC = 0;
+    windowData->nBC = 0;
 }

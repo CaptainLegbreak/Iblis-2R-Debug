@@ -20,23 +20,24 @@ struct Object_143727B60
 };
 
 void* sub_00000001436FCB90(void*, void*, void*);   // 0x00000001436FCB90
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001437289A0(Object_1437289A0*, void*);   // 0x00000001437289A0
 void* sub_0000000143728A10(void*, void*);   // 0x0000000143728A10
 
 // 0x0000000143727B60
-bool sub_0000000143727B60(Object_1437289A0* pArg1, Object_1437289A0* pArg2)
+bool sub_0000000143727B60(Object_1437289A0* pArg1, Object_1437289A0* r)
 {
     void* pLocal1;
     void* pLocal2 = sub_0000000143728A10(pArg1, &pLocal1);
     void* pLocal3;
-    void* pLocal4 = sub_0000000143728A10(pArg2, &pLocal3);
-    Object_143727B60 tLocal5;
-    sub_00000001436FCB90(&tLocal5, pLocal4, pLocal2);
+    void* pLocal4 = sub_0000000143728A10(r, &pLocal3);
+    Object_143727B60 v1;
+    sub_00000001436FCB90(&v1, pLocal4, pLocal2);
     void* pLocal6;
-    void* pLocal7 = sub_00000001437289A0(pArg2, &pLocal6);
+    void* pLocal7 = sub_00000001437289A0(r, &pLocal6);
     Object_143727B60_1 tLocal8;
     void* pLocal9 = sub_00000001437289A0(pArg1, &tLocal8);
-    Object_143727B60_2 tLocal10;
-    sub_00000001436FCB90(&tLocal10, pLocal9, pLocal7);
-    return tLocal5.f00 >= 0.0f && tLocal5.f04 >= 0.0f && tLocal10.f00 >= 0.0f && tLocal10.f04 >= 0.0f;
+    Object_143727B60_2 v2;
+    sub_00000001436FCB90(&v2, pLocal9, pLocal7);
+    return v1.f00 >= 0.0f && v1.f04 >= 0.0f && v2.f00 >= 0.0f && v2.f04 >= 0.0f;
 }

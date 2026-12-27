@@ -11,9 +11,9 @@ struct Object_1436FCC00
 };
 
 // 0x00000001436FCC00
-void sub_00000001436FCC00(void* pArg1, void* pArg2, void* pArg3, void* pArg4, Object_1436FCC00* pArg5)
+void sub_00000001436FCC00(void* pArg1, void* hMonitor, void* hdc, void* lpRect, Object_1436FCC00* lParam)
 {
-    Object_1436FCC00* pLocal1 = pArg5;
-    pLocal1->n10 = 1;
-    pLocal1->p00(pArg2, pArg3, pArg4, pLocal1->p08);
+    Object_1436FCC00* data = lParam;
+    data->n10 = 1;
+    data->p00(hMonitor, hdc, lpRect, data->p08);
 }

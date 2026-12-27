@@ -48,10 +48,10 @@ void* sub_00000001436FBAC0(void*, void*, void*);   // 0x00000001436FBAC0
 void* sub_00000001436FEC40(void*);   // 0x00000001436FEC40
 
 // 0x00000001436EF510
-void* sub_00000001436EF510(void* pArg1, Object_1436EF510_3* pArg2, void* pArg3)
+void* sub_00000001436EF510(void* pArg1, Object_1436EF510_3* pArg2, void* size)
 {
     Object_1436EF510_2 tLocal1;
-    *(Object_1436EF510*)(&tLocal1.n10) = *(Object_1436EF510*)sub_00000001436FBAC0(&tLocal1.n20, ((Object_1436EF510_1*)sub_00000001436FEC40(&tLocal1))->p00, pArg3);
+    *(Object_1436EF510*)(&tLocal1.n10) = *(Object_1436EF510*)sub_00000001436FBAC0(&tLocal1.n20, ((Object_1436EF510_1*)sub_00000001436FEC40(&tLocal1))->p00, size);
     *(Object_1436EF510_5*)&pArg2->p00 = *(Object_1436EF510_5*)&((Object_1436EF510_4*)sub_00000001436EF5A0(pArg1, &tLocal1.n30, &tLocal1.n10))->p08;
     return pArg2;
 }

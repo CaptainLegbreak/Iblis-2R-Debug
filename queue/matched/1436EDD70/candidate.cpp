@@ -40,35 +40,35 @@ void sub_00000001436F3FD0(void*, unsigned char);   // 0x00000001436F3FD0
 void* sub_00000001436FFF80(void*);   // 0x00000001436FFF80
 
 // 0x00000001436EDD70
-void sub_00000001436EDD70(void* pArg1, Object_1436EDD70* pArg2, unsigned int nArg3)
+void sub_00000001436EDD70(void* pArg1, Object_1436EDD70* cursor, unsigned int timeOffsetMS)
 {
-    void* pLocal1 = sub_0000000140340ED0(pArg1);
-    Object_1436EDD70_1* pLocal2 = (Object_1436EDD70_1*)sub_00000001436F34F0(pArg1);
-    if (!pArg2 || !sub_00000001436FFF80(&pArg2->n00))
+    void* handle = sub_0000000140340ED0(pArg1);
+    Object_1436EDD70_1* windowData = (Object_1436EDD70_1*)sub_00000001436F34F0(pArg1);
+    if (!cursor || !sub_00000001436FFF80(&cursor->n00))
     {
-        pArg2 = (Object_1436EDD70*)g_000000014B085BD8;
+        cursor = (Object_1436EDD70*)g_000000014B085BD8;
     }
-    if (!pLocal2->p98)
+    if (!windowData->p98)
     {
-        pLocal2->p98 = CreateTimerQueue();
+        windowData->p98 = CreateTimerQueue();
     }
     else
     {
-        if (pLocal2->pA0)
+        if (windowData->pA0)
         {
-            DeleteTimerQueueTimer(pLocal2->p98, pLocal2->pA0, 0);
-            pLocal2->pA0 = 0;
+            DeleteTimerQueueTimer(windowData->p98, windowData->pA0, 0);
+            windowData->pA0 = 0;
         }
     }
-    Object_1436EDD70_2* pLocal3 = (Object_1436EDD70_2*)pArg2;
-    pLocal2->pA8 = pArg2;
-    if (pLocal3->n18 != -1)
+    Object_1436EDD70_2* impl = (Object_1436EDD70_2*)cursor;
+    windowData->pA8 = cursor;
+    if (impl->n18 != -1)
     {
-        pLocal2->pB0 = (void*)((unsigned long long)(nArg3 / (unsigned int)pLocal3->n18) % (unsigned long long)sub_00000001436FFF80(pLocal3));
-        CreateTimerQueueTimer(&pLocal2->pA0, pLocal2->p98, (void*)sub_00000001436F3FD0, pLocal1, pLocal3->n18 - nArg3 % (unsigned int)pLocal3->n18, pLocal3->n18, 32);
+        windowData->pB0 = (void*)((unsigned long long)(timeOffsetMS / (unsigned int)impl->n18) % (unsigned long long)sub_00000001436FFF80(impl));
+        CreateTimerQueueTimer(&windowData->pA0, windowData->p98, (void*)sub_00000001436F3FD0, handle, impl->n18 - timeOffsetMS % (unsigned int)impl->n18, impl->n18, 32);
     }
-    Object_1436EDD70_3 tLocal4;
-    if (GetCursorPos(&tLocal4) && SendMessageW(pLocal1, 132, 0, (unsigned long long)(unsigned int)((unsigned short)((long long)tLocal4.n00 & 0xFFFF) | (unsigned short)((long long)tLocal4.n04 & 0xFFFF) << 16)) == (void*)1)
+    Object_1436EDD70_3 pos;
+    if (GetCursorPos(&pos) && SendMessageW(handle, 132, 0, (unsigned long long)(unsigned int)((unsigned short)((long long)pos.n00 & 0xFFFF) | (unsigned short)((long long)pos.n04 & 0xFFFF) << 16)) == (void*)1)
     {
         sub_00000001436F3630(pArg1);
     }

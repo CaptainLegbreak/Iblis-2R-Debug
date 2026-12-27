@@ -44,56 +44,56 @@ void* sub_00000001436FEB50(void*);   // 0x00000001436FEB50
 void sub_00000001436FFB00(void*, void*);   // 0x00000001436FFB00
 
 // 0x00000001436F3240
-bool sub_00000001436F3240(void* pArg1, void* pArg2, Object_1436F3240_1* pArg3)
+bool sub_00000001436F3240(void* pDisplay, void* availableDisplayModes, Object_1436F3240_1* filter)
 {
     Object_1436F3240 tLocal1;
     __stosb((unsigned char*)(&tLocal1.n100), 0, 40);
     __stosb((unsigned char*)(&tLocal1.n128), 0, 64);
     tLocal1.n100 = 104;
-    if (!GetMonitorInfoW(sub_00000001436FEB50(pArg1), &tLocal1.n100))
+    if (!GetMonitorInfoW(sub_00000001436FEB50(pDisplay), &tLocal1.n100))
     {
         return false;
     }
     __stosb((unsigned char*)(&tLocal1.n20), 0, 220);
     tLocal1.n64 = 220;
-    int nLocal2 = 0;
-    for (; EnumDisplaySettingsExW(&tLocal1.n128, nLocal2, &tLocal1.n20, 0); ++nLocal2)
+    int n = 0;
+    for (; EnumDisplaySettingsExW(&tLocal1.n128, n, &tLocal1.n20, 0); ++n)
     {
-        int nLocal3 = 0x5C0000;
+        int mask = 0x5C0000;
         if ((tLocal1.n68 & 0x5C0000) != 0x5C0000)
         {
             continue;
         }
-        bool nLocal4 = 1;
-        if (pArg3)
+        bool wanted = 1;
+        if (filter)
         {
-            if (nLocal4 && pArg3->n08)
+            if (wanted && filter->n08)
             {
-                nLocal4 = tLocal1.nCC == pArg3->n08;
+                wanted = tLocal1.nCC == filter->n08;
             }
-            if (nLocal4 && pArg3->n0C)
+            if (wanted && filter->n0C)
             {
-                nLocal4 = tLocal1.nD0 == pArg3->n0C;
+                wanted = tLocal1.nD0 == filter->n0C;
             }
-            if (nLocal4 && pArg3->n10)
+            if (wanted && filter->n10)
             {
-                nLocal4 = tLocal1.nC8 == pArg3->n10;
+                wanted = tLocal1.nC8 == filter->n10;
             }
-            if (nLocal4 && pArg3->n14)
+            if (wanted && filter->n14)
             {
-                nLocal4 = tLocal1.nD8 == pArg3->n14;
+                wanted = tLocal1.nD8 == filter->n14;
             }
         }
-        if (nLocal4)
+        if (wanted)
         {
-            tLocal1.p00 = pArg1;
+            tLocal1.p00 = pDisplay;
             tLocal1.n08 = tLocal1.nCC;
             tLocal1.n0C = tLocal1.nD0;
             tLocal1.n10 = tLocal1.nC8;
             tLocal1.n14 = tLocal1.nD8;
-            sub_00000001436FFB00(pArg2, &tLocal1);
+            sub_00000001436FFB00(availableDisplayModes, &tLocal1);
         }
     }
-    sub_00000001436F3000(pArg2);
+    sub_00000001436F3000(availableDisplayModes);
     return true;
 }

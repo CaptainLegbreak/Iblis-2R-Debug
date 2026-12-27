@@ -26,6 +26,7 @@ struct Object_1436ED040
 };
 
 void sub_00000001436F28F0(void*, void*);   // 0x00000001436F28F0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001436F9370(void*, void*);   // 0x00000001436F9370
 void sub_00000001436FC410(void*);   // 0x00000001436FC410
 void* sub_00000001436FCA30(void*);   // 0x00000001436FCA30
@@ -35,36 +36,36 @@ void* sub_0000000143729C80(Object_143729C80_2*, void*, long long);   // 0x000000
 // 0x00000001436ED040
 void* sub_00000001436ED040(void* pArg1)
 {
-    Object_1436ED040 tLocal1;
-    sub_00000001436F28F0(&tLocal1, sub_00000001436FEB50(pArg1));
-    if (sub_00000001436F9370(&tLocal1, 0))
+    Object_1436ED040 edid;
+    sub_00000001436F28F0(&edid, sub_00000001436FEB50(pArg1));
+    if (sub_00000001436F9370(&edid, 0))
     {
-        tLocal1.p08 = sub_0000000143729C80((Object_143729C80_2*)sub_00000001436FCA30(&tLocal1), 0, 0);
-        if (tLocal1.p08)
+        edid.p08 = sub_0000000143729C80((Object_143729C80_2*)sub_00000001436FCA30(&edid), 0, 0);
+        if (edid.p08)
         {
-            tLocal1.n10 = (unsigned long long)((char*)tLocal1.p08 - 1);
-            sub_00000001436FC410(&tLocal1);
-            return (void*)tLocal1.n10;
+            edid.n10 = (unsigned long long)((char*)edid.p08 - 1);
+            sub_00000001436FC410(&edid);
+            return (void*)edid.n10;
         }
     }
-    __stosb((unsigned char*)(&tLocal1.n30), 0, 40);
-    __stosb((unsigned char*)(&tLocal1.n58), 0, 64);
-    tLocal1.n30 = 104;
-    if (!GetMonitorInfoW(sub_00000001436FEB50(pArg1), &tLocal1.n30))
+    __stosb((unsigned char*)(&edid.n30), 0, 40);
+    __stosb((unsigned char*)(&edid.n58), 0, 64);
+    edid.n30 = 104;
+    if (!GetMonitorInfoW(sub_00000001436FEB50(pArg1), &edid.n30))
     {
-        tLocal1.p18 = 0;
-        sub_00000001436FC410(&tLocal1);
-        return tLocal1.p18;
+        edid.p18 = 0;
+        sub_00000001436FC410(&edid);
+        return edid.p18;
     }
-    tLocal1.nA0 = 840;
-    __stosb((unsigned char*)(&tLocal1.nA4), 0, 836);
-    if (!EnumDisplayDevicesW(&tLocal1.n58, 0, &tLocal1.nA0, 0))
+    edid.nA0 = 840;
+    __stosb((unsigned char*)(&edid.nA4), 0, 836);
+    if (!EnumDisplayDevicesW(&edid.n58, 0, &edid.nA0, 0))
     {
-        tLocal1.p20 = 0;
-        sub_00000001436FC410(&tLocal1);
-        return tLocal1.p20;
+        edid.p20 = 0;
+        sub_00000001436FC410(&edid);
+        return edid.p20;
     }
-    tLocal1.p28 = (void*)(long long)(WideCharToMultiByte(0xFDE9, 0, &tLocal1.nE4, -1, 0, 0, 0, 0) - 1);
-    sub_00000001436FC410(&tLocal1);
-    return tLocal1.p28;
+    edid.p28 = (void*)(long long)(WideCharToMultiByte(0xFDE9, 0, &edid.nE4, -1, 0, 0, 0, 0) - 1);
+    sub_00000001436FC410(&edid);
+    return edid.p28;
 }

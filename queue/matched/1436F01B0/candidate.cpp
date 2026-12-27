@@ -6,8 +6,8 @@ extern "C" __declspec(dllimport) void __stdcall SendMessageW(void*, int, void*, 
 void* sub_00000001436FEB60(void*);   // 0x00000001436FEB60
 
 // 0x00000001436F01B0
-void sub_00000001436F01B0(void* pArg1, float fArg2)
+void sub_00000001436F01B0(void* pArg1, float value)
 {
-    void* pLocal1 = GetDlgItem(sub_00000001436FEB60(pArg1), 1000);
-    SendMessageW(pLocal1, 0x402, (void*)(unsigned long long)(100.0f * fArg2), 0);
+    void* progress = GetDlgItem(sub_00000001436FEB60(pArg1), 1000);
+    SendMessageW(progress, 0x402, (void*)(unsigned long long)(100.0f * value), 0);
 }

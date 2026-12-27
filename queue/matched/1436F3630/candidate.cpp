@@ -27,20 +27,20 @@ void* sub_00000001436FC760(void*, void*);   // 0x00000001436FC760
 void* sub_00000001436FFF80(void*);   // 0x00000001436FFF80
 
 // 0x00000001436F3630
-void sub_00000001436F3630(void* pArg1)
+void sub_00000001436F3630(void* window)
 {
-    Object_1436F3630* pLocal1 = (Object_1436F3630*)sub_00000001436F34F0(pArg1);
-    Object_1436F3630_2* pLocal2 = (Object_1436F3630_2*)pLocal1->pA8;
-    void* pLocal3 = g_000000014B085BD8;
+    Object_1436F3630* windowData = (Object_1436F3630*)sub_00000001436F34F0(window);
+    Object_1436F3630_2* pLocal2 = (Object_1436F3630_2*)windowData->pA8;
+    void* noneImpl = g_000000014B085BD8;
     void* pLocal5;
-    if (pLocal1->nBD)
+    if (windowData->nBD)
     {
         void* pLocal4 = pLocal2;
-        pLocal5 = ((Object_1436F3630_1*)sub_00000001436FC760(pLocal4, (void*)(pLocal1->nB0 % (unsigned long long)sub_00000001436FFF80(&pLocal2->n00))))->p00;
+        pLocal5 = ((Object_1436F3630_1*)sub_00000001436FC760(pLocal4, (void*)(windowData->nB0 % (unsigned long long)sub_00000001436FFF80(&pLocal2->n00))))->p00;
     }
     else
     {
-        void* pLocal6 = pLocal3;
+        void* pLocal6 = noneImpl;
         pLocal5 = ((Object_1436F3630_1*)sub_00000001436FC760(pLocal6, 0))->p00;
     }
     SetCursor(pLocal5);

@@ -13,10 +13,10 @@ extern "C" __declspec(dllimport) int GetTimeZoneInformation(void*);
 // 0x0000000143701960
 int sub_0000000143701960()
 {
-    Object_143701960 tLocal1;
-    int nLocal2 = GetTimeZoneInformation(&tLocal1);
-    if (nLocal2 != -1)
-        return tLocal1.nA8 != 0 ? 1 : 0;
+    Object_143701960 tzi;
+    int result = GetTimeZoneInformation(&tzi);
+    if (result != -1)
+        return tzi.nA8 != 0 ? 1 : 0;
     else
         return 0;
 }

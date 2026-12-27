@@ -10,8 +10,8 @@ bool sub_000000014371B060()
 {
     if (!g_000000014B08610C)
         return false;
-    int nLocal1;
-    if (!sub_0000000143B641C8(g_000000014B086110, &nLocal1, nullptr))
+    int conversion;
+    if (!sub_0000000143B641C8(g_000000014B086110, &conversion, nullptr))
         return false;
-    return (nLocal1 & 1) != 0;
+    return (conversion & 1) != 0;
 }

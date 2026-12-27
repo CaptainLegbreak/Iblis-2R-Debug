@@ -26,30 +26,30 @@ struct Object_143701CC0
 };
 
 // 0x0000000143701CC0
-int sub_0000000143701CC0(Object_143701CC0* pArg1, Object_143701CC0_1* pArg2)
+int sub_0000000143701CC0(Object_143701CC0* sysTime1, Object_143701CC0_1* sysTime2)
 {
-    int nLocal1 = pArg1->n00 - pArg2->n00;
-    if (nLocal1 == 0)
+    int compare = sysTime1->n00 - sysTime2->n00;
+    if (compare == 0)
     {
-        nLocal1 = pArg1->n02 - pArg2->n02;
-        if (nLocal1 == 0)
+        compare = sysTime1->n02 - sysTime2->n02;
+        if (compare == 0)
         {
-            nLocal1 = pArg1->n06 - pArg2->n06;
-            if (nLocal1 == 0)
+            compare = sysTime1->n06 - sysTime2->n06;
+            if (compare == 0)
             {
-                nLocal1 = pArg1->n08 - pArg2->n08;
-                if (nLocal1 == 0)
+                compare = sysTime1->n08 - sysTime2->n08;
+                if (compare == 0)
                 {
-                    nLocal1 = pArg1->n0A - pArg2->n0A;
-                    if (nLocal1 == 0)
+                    compare = sysTime1->n0A - sysTime2->n0A;
+                    if (compare == 0)
                     {
-                        nLocal1 = pArg1->n0C - pArg2->n0C;
-                        if (nLocal1 == 0)
-                            nLocal1 = pArg1->n0E - pArg2->n0E;
+                        compare = sysTime1->n0C - sysTime2->n0C;
+                        if (compare == 0)
+                            compare = sysTime1->n0E - sysTime2->n0E;
                     }
                 }
             }
         }
     }
-    return nLocal1;
+    return compare;
 }

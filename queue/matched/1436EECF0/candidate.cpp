@@ -18,11 +18,11 @@ struct Object_1436EECF0
 void* sub_00000001436F34F0(void*);   // 0x00000001436F34F0
 
 // 0x00000001436EECF0
-void sub_00000001436EECF0(void* pArg1, void* pArg2)
+void sub_00000001436EECF0(void* pArg1, void* size)
 {
     Object_1436EECF0 tLocal1;
-    tLocal1.n00 = (int)pArg2;
-    tLocal1.n04 = *(int*)((char*)&pArg2 + 4);
+    tLocal1.n00 = (int)size;
+    tLocal1.n04 = *(int*)((char*)&size + 4);
     long long nLocal2 = *(long long*)&tLocal1;
     ((Object_1436EECF0_1*)sub_00000001436F34F0(pArg1))->n6C = nLocal2;
 }

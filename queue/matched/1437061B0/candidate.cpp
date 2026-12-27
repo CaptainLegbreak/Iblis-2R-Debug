@@ -31,26 +31,26 @@ struct Object_1437061B0_2
 
 
 // 0x00000001437061B0
-bool sub_00000001437061B0(void* pArg1, void* pArg2)
+bool sub_00000001437061B0(void* path, void* commandLine)
 {
-    Object_1437061B0 tLocal1;
-    if (pArg1)
+    Object_1437061B0 wpath;
+    if (path)
     {
-        MultiByteToWideChar(0xFDE9, 0, pArg1, -1, &tLocal1, 260);
+        MultiByteToWideChar(0xFDE9, 0, path, -1, &wpath, 260);
     }
-    Object_1437061B0_1 tLocal2;
-    if (pArg2)
+    Object_1437061B0_1 wcommandLine;
+    if (commandLine)
     {
-        MultiByteToWideChar(0xFDE9, 0, pArg2, -1, &tLocal2, 0x400);
+        MultiByteToWideChar(0xFDE9, 0, commandLine, -1, &wcommandLine, 0x400);
     }
-    Object_1437061B0_2 tLocal3;
-    tLocal3.n20 = 104;
-    __stosb((unsigned char*)(&tLocal3.n28), 0, 96);
-    if (!CreateProcessW(pArg1 ? &tLocal1 : 0, pArg2 ? &tLocal2 : 0, 0, 0, 0, 0, 0, 0, &tLocal3.n20, &tLocal3))
+    Object_1437061B0_2 processInfo;
+    processInfo.n20 = 104;
+    __stosb((unsigned char*)(&processInfo.n28), 0, 96);
+    if (!CreateProcessW(path ? &wpath : 0, commandLine ? &wcommandLine : 0, 0, 0, 0, 0, 0, 0, &processInfo.n20, &processInfo))
     {
         return false;
     }
-    CloseHandle(tLocal3.p00);
-    CloseHandle(tLocal3.p08);
+    CloseHandle(processInfo.p00);
+    CloseHandle(processInfo.p08);
     return true;
 }

@@ -30,36 +30,36 @@ extern "C" __declspec(dllimport) void GetPhysicalCursorPos(void*);
 extern "C" __declspec(dllimport) void TrackMouseEvent(void*);
 
 // 0x00000001436F5A10
-int sub_00000001436F5A10(void* pArg1, void* pArg2)
+int sub_00000001436F5A10(void* window, void* pArg2)
 {
     if (!g_000000014B085C21)
     {
-        Object_1436F5A10 tLocal1 = {};
-        tLocal1.n00 = 24;
-        tLocal1.p08 = pArg1;
-        tLocal1.n04 = 2;
-        TrackMouseEvent(&tLocal1);
+        Object_1436F5A10 tme = {};
+        tme.n00 = 24;
+        tme.p08 = window;
+        tme.n04 = 2;
+        TrackMouseEvent(&tme);
         g_000000014B085C21 = 1;
-        sub_00000001436F0FF0(sub_00000001436FE890(pArg1), 16, nullptr, nullptr, nullptr, nullptr);
+        sub_00000001436F0FF0(sub_00000001436FE890(window), 16, nullptr, nullptr, nullptr, nullptr);
     }
     void* pLocal2;
     void* pLocal3;
     void* pLocal4;
-    Object_1436F5A10_1 tLocal5;
+    Object_1436F5A10_1 pt;
     switch (g_0000000149AE62F8)
     {
     case 1:
-        GetPhysicalCursorPos(&tLocal5);
-        if (tLocal5.n00 == g_000000014B085C50 && tLocal5.n04 == g_000000014B085C54)
+        GetPhysicalCursorPos(&pt);
+        if (pt.n00 == g_000000014B085C50 && pt.n04 == g_000000014B085C54)
             break;
-        pLocal4 = (void*)(long long)(tLocal5.n04 - g_000000014B085C54);
-        pLocal3 = (void*)(long long)(tLocal5.n00 - g_000000014B085C50);
-        pLocal2 = sub_00000001436FE890(pArg1);
+        pLocal4 = (void*)(long long)(pt.n04 - g_000000014B085C54);
+        pLocal3 = (void*)(long long)(pt.n00 - g_000000014B085C50);
+        pLocal2 = sub_00000001436FE890(window);
         sub_00000001436F0FF0(pLocal2, 13, nullptr, pLocal3, pLocal4, nullptr);
-        sub_00000001436F2D40(pArg1);
+        sub_00000001436F2D40(window);
         break;
     case 0:
-        sub_00000001436F2860(pArg1);
+        sub_00000001436F2860(window);
         break;
     case 2:
         break;

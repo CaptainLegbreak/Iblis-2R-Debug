@@ -5,8 +5,8 @@ void* sub_00000001437005A0(void*, void*, void*, int, int, unsigned char);   // 0
 void sub_0000000143701250();   // 0x0000000143701250
 
 // 0x00000001437000B0
-void* sub_00000001437000B0(void* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5)
+void* sub_00000001437000B0(void* ptr, void* bytes, void* alignment, int flags, int traceFramesToSkip)
 {
     sub_0000000143701250();
-    return sub_00000001437005A0(pArg1, pArg2, pArg3, nArg4, nArg5 + 1, 0);
+    return sub_00000001437005A0(ptr, bytes, alignment, flags, traceFramesToSkip + 1, 0);
 }

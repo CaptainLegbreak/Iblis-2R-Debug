@@ -3,10 +3,10 @@
 extern unsigned char g_000000014826D420[];   // 0x000000014826D420
 
 // 0x000000014377EE60
-void sub_000000014377EE60(unsigned char* pArg1, short nArg2)
+void sub_000000014377EE60(unsigned char* dst, short n)
 {
-    pArg1[0] = g_000000014826D420[nArg2 >> 12 & 0xF];
-    pArg1[1] = g_000000014826D420[nArg2 >> 8 & 0xF];
-    pArg1[2] = g_000000014826D420[nArg2 >> 4 & 0xF];
-    pArg1[3] = g_000000014826D420[nArg2 >> 0 & 0xF];
+    dst[0] = g_000000014826D420[n >> 12 & 0xF];
+    dst[1] = g_000000014826D420[n >> 8 & 0xF];
+    dst[2] = g_000000014826D420[n >> 4 & 0xF];
+    dst[3] = g_000000014826D420[n >> 0 & 0xF];
 }

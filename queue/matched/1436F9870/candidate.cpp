@@ -13,67 +13,67 @@ void sub_00000001436FAB50(void*, void*, unsigned char);   // 0x00000001436FAB50
 void sub_00000001436FB540(void*, void*);   // 0x00000001436FB540
 
 // 0x00000001436F9870
-void sub_00000001436F9870(Object_1436F9870* pArg1, Object_1436F9870* pArg2, long long nArg3, unsigned char nArg4)
+void sub_00000001436F9870(Object_1436F9870* first, Object_1436F9870* last, long long limit, unsigned char comp)
 {
-    int nLocal1 = 32;
-    while (pArg2 - pArg1 > 32 && nArg3 > 0)
+    int InsertionSortThreshold = 32;
+    while (last - first > 32 && limit > 0)
     {
-        Object_1436F9870* pLocal2 = pArg1;
-        Object_1436F9870* pLocal3 = (Object_1436F9870*)((char*)pArg2 - 24);
-        Object_1436F9870* pLocal4 = pLocal2;
-        Object_1436F9870* pLocal5 = pLocal3;
-        Object_1436F9870* pLocal6 = pLocal2;
-        Object_1436F9870* pLocal7 = pLocal3;
-        void* pLocal8 = sub_00000001436F9F80(pArg1, pArg2, nArg4);
-        sub_00000001436FB540(pLocal8, pLocal3);
+        Object_1436F9870* l = first;
+        Object_1436F9870* r = (Object_1436F9870*)((char*)last - 24);
+        Object_1436F9870* i = l;
+        Object_1436F9870* j = r;
+        Object_1436F9870* p = l;
+        Object_1436F9870* q = r;
+        void* pivot = sub_00000001436F9F80(first, last, comp);
+        sub_00000001436FB540(pivot, r);
         for (;;)
         {
-            if (sub_00000001436F97D0(nArg4, pLocal4, pLocal3))
+            if (sub_00000001436F97D0(comp, i, r))
             {
-                ++pLocal4;
+                ++i;
                 continue;
             }
             do
             {
-                --pLocal5;
-            } while (sub_00000001436F97D0(nArg4, pLocal3, pLocal5) && pLocal5 != pLocal2);
-            if (pLocal4 >= pLocal5)
+                --j;
+            } while (sub_00000001436F97D0(comp, r, j) && j != l);
+            if (i >= j)
                 break;
-            sub_00000001436FB540(pLocal4, pLocal5);
-            if (!sub_00000001436F97D0(nArg4, pLocal4, pLocal3) && !sub_00000001436F97D0(nArg4, pLocal3, pLocal4))
+            sub_00000001436FB540(i, j);
+            if (!sub_00000001436F97D0(comp, i, r) && !sub_00000001436F97D0(comp, r, i))
             {
-                Object_1436F9870* pLocal9 = pLocal6;
-                ++pLocal6;
-                sub_00000001436FB540(pLocal9, pLocal4);
+                Object_1436F9870* pLocal9 = p;
+                ++p;
+                sub_00000001436FB540(pLocal9, i);
             }
-            if (!sub_00000001436F97D0(nArg4, pLocal3, pLocal5) && !sub_00000001436F97D0(nArg4, pLocal5, pLocal3))
+            if (!sub_00000001436F97D0(comp, r, j) && !sub_00000001436F97D0(comp, j, r))
             {
-                --pLocal7;
-                sub_00000001436FB540(pLocal5, pLocal7);
+                --q;
+                sub_00000001436FB540(j, q);
             }
-            ++pLocal4;
+            ++i;
         }
-        sub_00000001436FB540(pLocal4, pLocal3);
-        pLocal5 = (Object_1436F9870*)((char*)pLocal4 - 24);
-        ++pLocal4;
-        for (Object_1436F9870* pLocal10 = pLocal2; pLocal10 + 1 < pLocal6; ++pLocal10, --pLocal5)
+        sub_00000001436FB540(i, r);
+        j = (Object_1436F9870*)((char*)i - 24);
+        ++i;
+        for (Object_1436F9870* pLocal10 = l; pLocal10 + 1 < p; ++pLocal10, --j)
         {
-            sub_00000001436FB540(pLocal10, pLocal5);
+            sub_00000001436FB540(pLocal10, j);
         }
-        for (Object_1436F9870* pLocal11 = (Object_1436F9870*)((char*)pLocal3 - 24); pLocal11 > pLocal7; --pLocal11, ++pLocal4)
+        for (Object_1436F9870* pLocal11 = (Object_1436F9870*)((char*)r - 24); pLocal11 > q; --pLocal11, ++i)
         {
-            sub_00000001436FB540(pLocal4, pLocal11);
+            sub_00000001436FB540(i, pLocal11);
         }
-        nArg3 >>= 1;
-        sub_00000001436F9870(pLocal2, pLocal5 + 1, nArg3, nArg4);
-        pArg1 = pLocal4;
-        pArg2 = pLocal3 + 1;
+        limit >>= 1;
+        sub_00000001436F9870(l, j + 1, limit, comp);
+        first = i;
+        last = r + 1;
     }
-    if (pArg2 - pArg1 > 32)
+    if (last - first > 32)
     {
-        sub_00000001436FAB50(pArg1, pArg2, nArg4);
+        sub_00000001436FAB50(first, last, comp);
         return;
     }
-    if (pArg2 > pArg1)
-        sub_00000001436F9D30(pArg1, pArg2, nArg4);
+    if (last > first)
+        sub_00000001436F9D30(first, last, comp);
 }

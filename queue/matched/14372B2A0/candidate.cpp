@@ -8,16 +8,17 @@ struct Object_14372B2A0
 };
 
 bool sub_000000014372B3C0(void*, void*);   // 0x000000014372B3C0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014372B2A0
-void* sub_000000014372B2A0(Object_14372B2A0* pArg1, void* pArg2, unsigned char nArg3)
+void* sub_000000014372B2A0(Object_14372B2A0* first, void* last, unsigned char pred)
 {
-    for (; pArg1 != pArg2; pArg1 = (Object_14372B2A0*)(&pArg1->n12))
+    for (; first != last; first = (Object_14372B2A0*)(&first->n12))
     {
-        if (sub_000000014372B3C0(&nArg3, pArg1))
+        if (sub_000000014372B3C0(&pred, first))
         {
             break;
         }
     }
-    return pArg1;
+    return first;
 }

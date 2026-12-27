@@ -21,32 +21,32 @@ void sub_0000000143777CD0(Object_143777CD0* pArg1)
     }
     if (pArg1->p18)
     {
-        unsigned long long nLocal1 = (unsigned long long)pArg1->p18;
-        if (!(char)((unsigned char*)((void*)nLocal1))[0])
+        unsigned long long name = (unsigned long long)pArg1->p18;
+        if (!(char)((unsigned char*)((void*)name))[0])
         {
-            ++nLocal1;
-            if (!(char)((unsigned char*)((void*)nLocal1))[0])
+            ++name;
+            if (!(char)((unsigned char*)((void*)name))[0])
             {
                 sub_000000014377EC80((Object_14377EC80*)pArg1, (void*)"... = ");
             }
             else
             {
                 sub_000000014377EC80((Object_14377EC80*)pArg1, (void*)"[");
-                sub_000000014377EC80((Object_14377EC80*)pArg1, (void*)nLocal1);
+                sub_000000014377EC80((Object_14377EC80*)pArg1, (void*)name);
                 sub_000000014377EC80((Object_14377EC80*)pArg1, (void*)"] = ...\n... = ");
             }
         }
         else
         {
-            if ((char)((unsigned char*)((void*)nLocal1))[0] != 34)
+            if ((char)((unsigned char*)((void*)name))[0] != 34)
             {
-                sub_000000014377EC80((Object_14377EC80*)pArg1, (void*)nLocal1);
+                sub_000000014377EC80((Object_14377EC80*)pArg1, (void*)name);
                 sub_000000014377EC80((Object_14377EC80*)pArg1, (void*)" = ");
             }
         }
-        if ((char)((unsigned char*)((void*)nLocal1))[0])
+        if ((char)((unsigned char*)((void*)name))[0])
         {
-            pArg1->p18 = (char*)(void*)nLocal1 + strlen((const char*)nLocal1) + 1;
+            pArg1->p18 = (char*)(void*)name + strlen((const char*)name) + 1;
         }
     }
 }

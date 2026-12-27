@@ -10,8 +10,8 @@ struct Object_143727D80
 void sub_0000000143729490(void*, void*);   // 0x0000000143729490
 
 // 0x0000000143727D80
-void sub_0000000143727D80(Object_143727D80* pArg1, void* pArg2)
+void sub_0000000143727D80(Object_143727D80* pArg1, void* ptr)
 {
-    sub_0000000143729490(pArg1, pArg2);
-    pArg1->Slot0(pArg2);
+    sub_0000000143729490(pArg1, ptr);
+    pArg1->Slot0(ptr);
 }

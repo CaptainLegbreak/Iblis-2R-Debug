@@ -6,16 +6,16 @@ void* sub_0000000143704370(void*);   // 0x0000000143704370
 int SStrPrintf(char*, unsigned long long, char const*, ...);   // 0x00000001437DCF20
 
 // 0x0000000143704400
-int sub_0000000143704400(long long nArg1, long long nArg2, long long nArg3, char* pArg4)
+int sub_0000000143704400(long long destPath, long long destPathLength, long long sourcePath, char* newExtension)
 {
-    long long nLocal1 = (long long)sub_0000000143704370((void*)nArg3);
-    long long nLocal2 = nLocal1 - nArg3;
-    bool bLocal3 = pArg4[0] != 0;
-    if (nArg3 == nArg1)
+    long long oldExtension = (long long)sub_0000000143704370((void*)sourcePath);
+    long long pathLengthWithoutExtension = oldExtension - sourcePath;
+    bool hasNewExtension = newExtension[0] != 0;
+    if (sourcePath == destPath)
     {
-        char* pLocal4 = pArg4;
-        return SStrPrintf((char*)nLocal1, nArg2 - nLocal2, (char const*)"%s%s", bLocal3 ? (void*)"." : g_000000014824A80D, pLocal4);
+        char* pLocal4 = newExtension;
+        return SStrPrintf((char*)oldExtension, destPathLength - pathLengthWithoutExtension, (char const*)"%s%s", hasNewExtension ? (void*)"." : g_000000014824A80D, pLocal4);
     }
-    char* pLocal5 = pArg4;
-    return SStrPrintf((char*)nArg1, nArg2, (char const*)"%.*s%s%s", (int)nLocal2, nArg3, bLocal3 ? (void*)"." : g_000000014824A80E, pLocal5);
+    char* pLocal5 = newExtension;
+    return SStrPrintf((char*)destPath, destPathLength, (char const*)"%.*s%s%s", (int)pathLengthWithoutExtension, sourcePath, hasNewExtension ? (void*)"." : g_000000014824A80E, pLocal5);
 }

@@ -8,7 +8,7 @@ struct Object_14372B440
 };
 
 // 0x000000014372B440
-bool sub_000000014372B440(Object_14372B440** pArg1, unsigned short* pArg2)
+bool sub_000000014372B440(Object_14372B440** pArg1, unsigned short* t)
 {
-    return *pArg2 == (*pArg1)->an26[0];
+    return *t == (*pArg1)->an26[0];
 }

@@ -4,8 +4,8 @@ void sub_0000000143703760(void*, void*);   // 0x0000000143703760
 void sub_0000000143703B80(void*);   // 0x0000000143703B80
 
 // 0x0000000143703790
-void sub_0000000143703790(void* pArg1, void* pArg2)
+void sub_0000000143703790(void* buffer, void* chars)
 {
-    sub_0000000143703760(pArg1, pArg2);
-    sub_0000000143703B80(pArg1);
+    sub_0000000143703760(buffer, chars);
+    sub_0000000143703B80(buffer);
 }

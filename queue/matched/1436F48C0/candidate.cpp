@@ -2,20 +2,22 @@
 
 extern int g_000000014B085C24;   // 0x000000014B085C24
 int sub_00000001436F2DD0(int, void*, void*);   // 0x00000001436F2DD0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001436F47D0(void*, int, int, int);   // 0x00000001436F47D0
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" __declspec(dllimport) void SetCapture(void*);
 
 // 0x00000001436F48C0
-unsigned char sub_00000001436F48C0(void* pArg1, int nArg2, void* pArg3, int* pArg4)
+unsigned char sub_00000001436F48C0(void* window, int message, void* wparam, int* retVal)
 {
-    int nLocal1;
-    if (!sub_00000001436F2DD0(nArg2, pArg3, &nLocal1))
+    int button;
+    if (!sub_00000001436F2DD0(message, wparam, &button))
         return 0;
     if (g_000000014B085C24 == 0)
-        SetCapture(pArg1);
-    g_000000014B085C24 |= nLocal1;
-    int nLocal2 = sub_00000001436F47D0(pArg1, nArg2, nLocal1, 10);
-    if (pArg4)
-        *pArg4 = nLocal2;
+        SetCapture(window);
+    g_000000014B085C24 |= button;
+    int value = sub_00000001436F47D0(window, message, button, 10);
+    if (retVal)
+        *retVal = value;
     return 1;
 }

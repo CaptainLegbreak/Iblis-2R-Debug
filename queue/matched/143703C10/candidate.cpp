@@ -6,13 +6,13 @@ void* sub_00000001437035F0(void*);   // 0x00000001437035F0
 void sub_0000000143703B80(void*);   // 0x0000000143703B80
 
 // 0x0000000143703C10
-void sub_0000000143703C10(long long nArg1)
+void sub_0000000143703C10(long long buffer)
 {
-    unsigned long long nLocal1 = SStrLen((char const*)nArg1);
-    unsigned long long nLocal2 = (unsigned long long)sub_00000001437035F0((void*)nArg1);
-    if (nLocal1 <= nLocal2)
+    unsigned long long length = SStrLen((char const*)buffer);
+    unsigned long long rootchars = (unsigned long long)sub_00000001437035F0((void*)buffer);
+    if (length <= rootchars)
         return;
-    if (*(char*)((char*)(nArg1 + nLocal1) - 1) == 92 || *(char*)((char*)(nArg1 + nLocal1) - 1) == 47)
-        *(char*)((char*)(nArg1 + nLocal1) - 1) = 0;
-    sub_0000000143703B80((void*)nArg1);
+    if (*(char*)((char*)(buffer + length) - 1) == 92 || *(char*)((char*)(buffer + length) - 1) == 47)
+        *(char*)((char*)(buffer + length) - 1) = 0;
+    sub_0000000143703B80((void*)buffer);
 }

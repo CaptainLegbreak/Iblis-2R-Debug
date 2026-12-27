@@ -18,15 +18,16 @@ struct Object_140539230
 void* sub_0000000140539230(Object_140539230*, int, int);   // 0x0000000140539230
 void* sub_00000001436F3590(void*);   // 0x00000001436F3590
 void* sub_00000001436FB9A0(void*, void*, void*);   // 0x00000001436FB9A0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001436ED720
 void* sub_00000001436ED720(void* pArg1, void* pArg2)
 {
-    Object_1436ED720* pLocal1 = (Object_1436ED720*)sub_00000001436F3590(pArg1);
+    Object_1436ED720* windowData = (Object_1436ED720*)sub_00000001436F3590(pArg1);
     void* pLocal2;
-    void* pLocal3 = *(void**)sub_0000000140539230((Object_140539230*)(&pLocal2), pLocal1->n4C, pLocal1->n50);
+    void* pLocal3 = *(void**)sub_0000000140539230((Object_140539230*)(&pLocal2), windowData->n4C, windowData->n50);
     Object_140539230 tLocal4;
-    void* pLocal5 = *(void**)sub_0000000140539230(&tLocal4, pLocal1->n54, pLocal1->n58);
+    void* pLocal5 = *(void**)sub_0000000140539230(&tLocal4, windowData->n54, windowData->n58);
     sub_00000001436FB9A0(pArg2, pLocal3, pLocal5);
     return pArg2;
 }

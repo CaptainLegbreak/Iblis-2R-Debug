@@ -14,8 +14,8 @@ extern "C" __declspec(dllimport) void* GetCurrentProcess();
 // 0x0000000143706030
 void* sub_0000000143706030()
 {
-    Object_143706030 tLocal1;
-    if (!sub_0000000143A44FF5(GetCurrentProcess(), &tLocal1, 72))
+    Object_143706030 counters;
+    if (!sub_0000000143A44FF5(GetCurrentProcess(), &counters, 72))
         return nullptr;
-    return tLocal1.p38;
+    return counters.p38;
 }

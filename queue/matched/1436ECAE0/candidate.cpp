@@ -31,7 +31,7 @@ struct Window_1436ECAE0
 // 0x00000001436ECAE0
 Rect_1436FBA50 Window_1436ECAE0::sub_00000001436ECAE0()
 {
-    int aLocal1[10] = { 40 };
-    GetMonitorInfoW(sub_00000001436FEB50(this), aLocal1);
-    return Rect_1436FBA50{ Vec_1436F0A00{ (float)*(int*)((char*)&aLocal1 + 20), (float)*(int*)((char*)&aLocal1 + 24) }, Vec_1436F0A00{ (float)*(int*)((char*)&aLocal1 + 28), (float)*(int*)((char*)&aLocal1 + 32) } };
+    int info[10] = { 40 };
+    GetMonitorInfoW(sub_00000001436FEB50(this), info);
+    return Rect_1436FBA50{ Vec_1436F0A00{ (float)*(int*)((char*)&info + 20), (float)*(int*)((char*)&info + 24) }, Vec_1436F0A00{ (float)*(int*)((char*)&info + 28), (float)*(int*)((char*)&info + 32) } };
 }

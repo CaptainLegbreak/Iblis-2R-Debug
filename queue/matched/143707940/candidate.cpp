@@ -3,9 +3,9 @@
 
 
 // 0x0000000143707940
-long long sub_0000000143707940(void* pArg1)
+long long sub_0000000143707940(void* f)
 {
-    long long nLocal1 = (unsigned long long)(unsigned int)(*(int*)&pArg1);
-    nLocal1 |= (unsigned long long)(unsigned int)(*(int*)((char*)&pArg1 + 4)) << 32;
-    return nLocal1 / 0x2710;
+    long long out = (unsigned long long)(unsigned int)(*(int*)&f);
+    out |= (unsigned long long)(unsigned int)(*(int*)((char*)&f + 4)) << 32;
+    return out / 0x2710;
 }

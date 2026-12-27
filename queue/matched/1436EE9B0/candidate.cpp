@@ -12,15 +12,15 @@ float sub_00000001436FEBE0(Object_1436FEBE0*);   // 0x00000001436FEBE0
 extern "C" long lroundf(float);
 
 // 0x00000001436EE9B0
-void sub_00000001436EE9B0(void* pArg1, void* pArg2)
+void sub_00000001436EE9B0(void* pArg1, void* frame)
 {
     if (!sub_00000001436ED9C0(pArg1))
     {
-        void* pLocal1 = sub_0000000140340ED0(pArg1);
-        int nLocal2 = lroundf(sub_00000001436FE960(pArg2));
-        int nLocal3 = lroundf(sub_00000001436FEBE0((Object_1436FEBE0*)pArg2));
-        int nLocal4 = lroundf(sub_00000001436FEB30(pArg2));
-        int nLocal5 = lroundf(sub_00000001436FEAF0(pArg2));
-        MoveWindow(pLocal1, nLocal5, nLocal4, nLocal3, nLocal2, 1);
+        void* handle = sub_0000000140340ED0(pArg1);
+        int nLocal2 = lroundf(sub_00000001436FE960(frame));
+        int nLocal3 = lroundf(sub_00000001436FEBE0((Object_1436FEBE0*)frame));
+        int nLocal4 = lroundf(sub_00000001436FEB30(frame));
+        int nLocal5 = lroundf(sub_00000001436FEAF0(frame));
+        MoveWindow(handle, nLocal5, nLocal4, nLocal3, nLocal2, 1);
     }
 }

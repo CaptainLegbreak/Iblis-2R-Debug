@@ -34,100 +34,101 @@ void sub_0000000143707040(void*);   // 0x0000000143707040
 // iblis: differs the object is seen here through a placeholder type of this unit
 int sub_0000000143707090();   // 0x0000000143707090
 int sub_00000001437070E0(void*);   // 0x00000001437070E0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000143707420(Object_143707420_1*);   // 0x0000000143707420
 int sub_0000000143708C80(void*, void*, void*);   // 0x0000000143708C80
 
 // 0x00000001437055F0
-int sub_00000001437055F0(Object_1437055F0* pArg1)
+int sub_00000001437055F0(Object_1437055F0* vendorID)
 {
     if (*(int*)g_000000014B085F70)
     {
-        pArg1->n00 = g_000000014B085F74;
+        vendorID->n00 = g_000000014B085F74;
         return g_000000014B085F78;
     }
     *(int*)g_000000014B085F70 = 1;
-    int nLocal1 = 0;
+    int features = 0;
     g_000000014B085F7C = 1;
     g_000000014B085F80 = 1;
     g_000000014B085F84 = sub_0000000143707090();
     g_000000014B085F88 = 0;
-    Object_1437055F0_1 tLocal2;
-    if (sub_00000001437070E0(&tLocal2))
+    Object_1437055F0_1 featuresRec;
+    if (sub_00000001437070E0(&featuresRec))
     {
-        if (tLocal2.n20 & 16)
+        if (featuresRec.n20 & 16)
         {
-            nLocal1 |= 1;
+            features |= 1;
         }
-        if (tLocal2.n20 & 0x800000)
+        if (featuresRec.n20 & 0x800000)
         {
-            nLocal1 |= 2;
+            features |= 2;
         }
-        if (tLocal2.n20 & 0x2000000)
+        if (featuresRec.n20 & 0x2000000)
         {
-            nLocal1 |= 4;
+            features |= 4;
         }
-        if (tLocal2.a38[1] & 0x80000000)
+        if (featuresRec.a38[1] & 0x80000000)
         {
-            nLocal1 |= 8;
+            features |= 8;
         }
-        if (tLocal2.n20 & 0x4000000)
+        if (featuresRec.n20 & 0x4000000)
         {
-            nLocal1 |= 16;
-            if (tLocal2.n1C & 512)
+            features |= 16;
+            if (featuresRec.n1C & 512)
             {
-                nLocal1 |= 128;
+                features |= 128;
             }
-            if (tLocal2.n1C & 0x80000)
+            if (featuresRec.n1C & 0x80000)
             {
-                nLocal1 |= 256;
+                features |= 256;
             }
-            if (tLocal2.n1C & 0x10000000)
+            if (featuresRec.n1C & 0x10000000)
             {
-                nLocal1 |= 512;
+                features |= 512;
             }
         }
-        if (!sub_0000000143708C80(&tLocal2.n04, (void*)"GenuineIntel", (void*)12))
+        if (!sub_0000000143708C80(&featuresRec.n04, (void*)"GenuineIntel", (void*)12))
         {
             g_000000014B085F74 = 1;
-            int nLocal3 = (tLocal2.n14 >> 8 & 15) + (tLocal2.n14 >> 20 & 255);
-            unsigned int nLocal4 = ((tLocal2.n14 >> 16 & 15) << 4) + (tLocal2.n14 >> 4 & 15);
-            if (nLocal3 == 6)
+            int family = (featuresRec.n14 >> 8 & 15) + (featuresRec.n14 >> 20 & 255);
+            unsigned int model = ((featuresRec.n14 >> 16 & 15) << 4) + (featuresRec.n14 >> 4 & 15);
+            if (family == 6)
             {
-                if (nLocal4 >= 58)
+                if (model >= 58)
                 {
                     g_000000014B085F88 = 2;
                 }
                 else
                 {
-                    if (nLocal4 >= 42)
+                    if (model >= 42)
                     {
                         g_000000014B085F88 = 1;
                     }
                 }
             }
-            if (tLocal2.n00 >= 4)
+            if (featuresRec.n00 >= 4)
             {
-                g_000000014B085F80 = (unsigned int)g_000000014B085F84 / ((tLocal2.n24 >> 14 & 0xFFF) + 1);
+                g_000000014B085F80 = (unsigned int)g_000000014B085F84 / ((featuresRec.n24 >> 14 & 0xFFF) + 1);
             }
         }
         else
         {
-            if (!sub_0000000143708C80(&tLocal2.n04, (void*)"AuthenticAMD", (void*)12))
+            if (!sub_0000000143708C80(&featuresRec.n04, (void*)"AuthenticAMD", (void*)12))
             {
                 g_000000014B085F74 = 2;
-                if ((unsigned int)(tLocal2.n74 & 255) > 0)
+                if ((unsigned int)(featuresRec.n74 & 255) > 0)
                 {
-                    g_000000014B085F80 = (unsigned char)(tLocal2.n74 & 255) + 1;
+                    g_000000014B085F80 = (unsigned char)(featuresRec.n74 & 255) + 1;
                 }
             }
             else
             {
-                if (!sub_0000000143708C80(&tLocal2.n04, (void*)"CyrixInstead", (void*)12))
+                if (!sub_0000000143708C80(&featuresRec.n04, (void*)"CyrixInstead", (void*)12))
                 {
                 }
                 else
                 {
-                    sub_0000000143708C80(&tLocal2.n04, (void*)"CentaurHauls", (void*)12);
+                    sub_0000000143708C80(&featuresRec.n04, (void*)"CentaurHauls", (void*)12);
                 }
             }
         }
@@ -136,13 +137,13 @@ int sub_00000001437055F0(Object_1437055F0* pArg1)
     {
         g_000000014B085F74 = 3;
     }
-    g_000000014B085F78 = nLocal1 | 0x80000000;
+    g_000000014B085F78 = features | 0x80000000;
     if ((unsigned int)g_000000014B085F80 > 1)
     {
-        nLocal1 |= 64;
+        features |= 64;
     }
-    sub_0000000143707420((Object_143707420_1*)(&tLocal2));
-    sub_0000000143707040(&tLocal2);
-    pArg1->n00 = g_000000014B085F74;
+    sub_0000000143707420((Object_143707420_1*)(&featuresRec));
+    sub_0000000143707040(&featuresRec);
+    vendorID->n00 = g_000000014B085F74;
     return g_000000014B085F78;
 }

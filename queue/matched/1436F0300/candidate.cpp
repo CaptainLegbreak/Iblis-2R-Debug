@@ -38,13 +38,13 @@ void sub_00000001436F0300()
 {
     if ((short)GetKeyState(144) != (short)g_000000014B085C80)
     {
-        Object_1436F0300_1 aLocal1[2] = {};
-        aLocal1[0].n00 = 1;
-        aLocal1[0].n08 = 144;
-        aLocal1[1].n00 = 1;
-        aLocal1[1].n08 = 144;
-        aLocal1[1].n0C = 2;
-        SendInput(2, aLocal1, 40);
+        Object_1436F0300_1 events[2] = {};
+        events[0].n00 = 1;
+        events[0].n08 = 144;
+        events[1].n00 = 1;
+        events[1].n08 = 144;
+        events[1].n0C = 2;
+        SendInput(2, events, 40);
     }
     if (g_000000014B085C20 && g_000000014B085C2C != g_000000014B085C28)
     {

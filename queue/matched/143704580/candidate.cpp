@@ -10,13 +10,13 @@ extern "C" __declspec(dllimport) int SHGetFolderPathW(int, int, int, int, void*)
 extern "C" __declspec(dllimport) int WideCharToMultiByte(int, int, void*, int, void*, int, void*, void*);
 
 // 0x0000000143704580
-bool sub_0000000143704580(unsigned char* pArg1, int nArg2)
+bool sub_0000000143704580(unsigned char* buffer, int chars)
 {
-    if (nArg2 == 0)
+    if (chars == 0)
         return false;
-    pArg1[0] = 0;
-    Object_143704580 tLocal1;
-    if (SHGetFolderPathW(0, 5, 0, 0, &tLocal1) < 0)
+    buffer[0] = 0;
+    Object_143704580 wpath;
+    if (SHGetFolderPathW(0, 5, 0, 0, &wpath) < 0)
         return false;
-    return WideCharToMultiByte(0xFDE9, 0, &tLocal1, -1, pArg1, nArg2, nullptr, nullptr) != 0;
+    return WideCharToMultiByte(0xFDE9, 0, &wpath, -1, buffer, chars, nullptr, nullptr) != 0;
 }

@@ -24,50 +24,50 @@ extern void* g_000000014B085FC0;   // 0x000000014B085FC0
 long long sub_0000000143707940(void*);   // 0x0000000143707940
 
 // 0x00000001437063E0
-void sub_00000001437063E0(Object_1437063E0_2* pArg1, Object_1437063E0* pArg2, Object_1437063E0_1* pArg3)
+void sub_00000001437063E0(Object_1437063E0_2* idleTime, Object_1437063E0* userTime, Object_1437063E0_1* systemTime)
 {
     if (!g_000000014B085FC0)
     {
-        void* pLocal1 = LoadLibraryW((void*)L"kernel32.dll");
-        if (!pLocal1)
+        void* kernel = LoadLibraryW((void*)L"kernel32.dll");
+        if (!kernel)
         {
             goto L_37064C2;
         }
-        g_000000014B085FC0 = GetProcAddress(pLocal1, (void*)"GetSystemTimes");
+        g_000000014B085FC0 = GetProcAddress(kernel, (void*)"GetSystemTimes");
         if (!g_000000014B085FC0)
         {
-            FreeLibrary(pLocal1);
+            FreeLibrary(kernel);
             goto L_37064C2;
         }
     }
-    void* pLocal3;
-    void* pLocal4;
-    void* pLocal2;
-    ((void (*)(void*, void*, void*))g_000000014B085FC0)(&pLocal2, &pLocal3, &pLocal4);
-    if (pArg2)
+    void* ftSystem;
+    void* ftUser;
+    void* ftIdle;
+    ((void (*)(void*, void*, void*))g_000000014B085FC0)(&ftIdle, &ftSystem, &ftUser);
+    if (userTime)
     {
-        pArg2->p00 = (void*)sub_0000000143707940(pLocal4);
+        userTime->p00 = (void*)sub_0000000143707940(ftUser);
     }
-    if (pArg3)
+    if (systemTime)
     {
-        pArg3->p00 = (void*)sub_0000000143707940(pLocal3);
+        systemTime->p00 = (void*)sub_0000000143707940(ftSystem);
     }
-    if (pArg1)
+    if (idleTime)
     {
-        pArg1->p00 = (void*)sub_0000000143707940(pLocal2);
+        idleTime->p00 = (void*)sub_0000000143707940(ftIdle);
     }
     return;
 L_37064C2:;
-    if (pArg2)
+    if (userTime)
     {
-        pArg2->p00 = 0;
+        userTime->p00 = 0;
     }
-    if (pArg3)
+    if (systemTime)
     {
-        pArg3->p00 = 0;
+        systemTime->p00 = 0;
     }
-    if (pArg1)
+    if (idleTime)
     {
-        pArg1->p00 = 0;
+        idleTime->p00 = 0;
     }
 }

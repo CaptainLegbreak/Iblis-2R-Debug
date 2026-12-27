@@ -17,16 +17,16 @@ extern "C" __declspec(dllimport) int MultiByteToWideChar(int, int, void*, int, v
 extern "C" __declspec(dllimport) int WideCharToMultiByte(int, int, void*, int, void*, int, void*, void*);
 
 // 0x0000000143704100
-bool sub_0000000143704100(void* path, void* pArg2, void* pArg3)
+bool sub_0000000143704100(void* path, void* buffer, void* size)
 {
 #line 466 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Os\\src\\Microsoft\\Path.cpp"
     D2_ASSERT(path != nullptr);
-    Object_143704100 tLocal1;
-    if (!MultiByteToWideChar(0xFDE9, 0, path, -1, &tLocal1, 260))
+    Object_143704100 wpath;
+    if (!MultiByteToWideChar(0xFDE9, 0, path, -1, &wpath, 260))
         return false;
-    Object_143704100_1 tLocal2;
-    unsigned int nLocal3 = GetFullPathNameW(&tLocal1, 260, &tLocal2, 0);
-    if (nLocal3 == 0 || (unsigned long long)nLocal3 >= 260)
+    Object_143704100_1 wbuffer;
+    unsigned int count = GetFullPathNameW(&wpath, 260, &wbuffer, 0);
+    if (count == 0 || (unsigned long long)count >= 260)
         return false;
-    return WideCharToMultiByte(0xFDE9, 0, &tLocal2, -1, pArg2, (int)pArg3, nullptr, nullptr) != 0;
+    return WideCharToMultiByte(0xFDE9, 0, &wbuffer, -1, buffer, (int)size, nullptr, nullptr) != 0;
 }

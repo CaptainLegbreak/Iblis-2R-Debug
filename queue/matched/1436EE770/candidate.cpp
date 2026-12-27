@@ -25,8 +25,8 @@ void* sub_00000001436EE770(void* pArg1, void* pArg2, void* pArg3)
 {
 #line 1395 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Os\\src\\W32\\Input.cpp"
     D2_ASSERT_TEXT(sub_00000001436F92D0(pArg3, nullptr), "proc != nullptr");
-    Object_1436EE770* pLocal1 = (Object_1436EE770*)sub_00000001436F34F0(pArg1);
-    sub_00000001436FB030(pArg2, &pLocal1->n00, sub_00000001416CF160(pArg3));
+    Object_1436EE770* windowData = (Object_1436EE770*)sub_00000001436F34F0(pArg1);
+    sub_00000001436FB030(pArg2, &windowData->n00, sub_00000001416CF160(pArg3));
     sub_00000001416CF900(pArg3);
     return pArg2;
 }

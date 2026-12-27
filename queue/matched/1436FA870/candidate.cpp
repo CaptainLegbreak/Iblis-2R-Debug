@@ -9,16 +9,16 @@ struct Object_1436FA870
 bool sub_00000001436F93F0(void*, void*, void*);   // 0x00000001436F93F0
 
 // 0x00000001436FA870
-void* sub_00000001436FA870(Object_1436FA870* pArg1, Object_1436FA870* pArg2, unsigned char nArg3)
+void* sub_00000001436FA870(Object_1436FA870* first, Object_1436FA870* last, unsigned char pred)
 {
-    if (pArg1 == pArg2)
-        return pArg2;
-    Object_1436FA870* pLocal1 = pArg1;
-    ++pLocal1;
-    for (; pLocal1 != pArg2; ++pArg1, ++pLocal1)
+    if (first == last)
+        return last;
+    Object_1436FA870* next = first;
+    ++next;
+    for (; next != last; ++first, ++next)
     {
-        if (sub_00000001436F93F0(&nArg3, pArg1, pLocal1))
-            return pArg1;
+        if (sub_00000001436F93F0(&pred, first, next))
+            return first;
     }
-    return pArg2;
+    return last;
 }

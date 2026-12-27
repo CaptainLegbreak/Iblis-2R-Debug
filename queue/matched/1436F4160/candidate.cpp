@@ -105,66 +105,66 @@ void* sub_00000001436FEB90(Object_1436FEB90_1*, Object_1436FEB90*);   // 0x00000
 int sub_00000001436FEBC0(Object_1436FEBC0*);   // 0x00000001436FEBC0
 
 // 0x00000001436F4160
-void* sub_00000001436F4160(void* pArg1, Object_1436F4160_4 tArg2)
+void* sub_00000001436F4160(void* image, Object_1436F4160_4 hotspot)
 {
-    Object_1436F4160 tLocal2;
-    tLocal2.nC8 = 40;
-    tLocal2.nCC = ((Object_1436F4160_1*)sub_00000001436FEB90((Object_1436FEB90_1*)pArg1, (Object_1436FEB90*)(&tLocal2.nB0)))->n00;
-    tLocal2.nD0 = ((Object_1436F4160_1*)sub_00000001436FEB90((Object_1436FEB90_1*)pArg1, (Object_1436FEB90*)(&tLocal2.n20)))->n04;
-    tLocal2.nD4 = 1;
-    tLocal2.nD6 = 32;
-    tLocal2.nD8 = 0;
-    int nLocal3 = sub_00000001436FEBC0((Object_1436FEBC0*)pArg1);
-    tLocal2.nDC = nLocal3 * ((Object_1436F4160_1*)sub_00000001436FEB90((Object_1436FEB90_1*)pArg1, (Object_1436FEB90*)(&tLocal2.n28)))->n04;
-    tLocal2.nE0 = 0;
-    tLocal2.nE4 = 0;
-    tLocal2.nE8 = 0;
-    tLocal2.nEC = 0;
-    void* pLocal4 = CreateCompatibleDC(0);
-    sub_00000001436FB280(&tLocal2.nA0, sub_00000001436FB750(&tLocal2.n30, &pLocal4));
-    unsigned long long nLocal6;
-    void* pLocal5 = CreateDIBSection(pLocal4, &tLocal2.nC8, 0, &nLocal6, 0, 0);
-    int nLocal7 = 0;
-    for (; nLocal7 < ((Object_1436F4160_1*)sub_00000001436FEB90((Object_1436FEB90_1*)pArg1, (Object_1436FEB90*)(&tLocal2.n38)))->n04; ++nLocal7)
+    Object_1436F4160 info;
+    info.nC8 = 40;
+    info.nCC = ((Object_1436F4160_1*)sub_00000001436FEB90((Object_1436FEB90_1*)image, (Object_1436FEB90*)(&info.nB0)))->n00;
+    info.nD0 = ((Object_1436F4160_1*)sub_00000001436FEB90((Object_1436FEB90_1*)image, (Object_1436FEB90*)(&info.n20)))->n04;
+    info.nD4 = 1;
+    info.nD6 = 32;
+    info.nD8 = 0;
+    int nLocal3 = sub_00000001436FEBC0((Object_1436FEBC0*)image);
+    info.nDC = nLocal3 * ((Object_1436F4160_1*)sub_00000001436FEB90((Object_1436FEB90_1*)image, (Object_1436FEB90*)(&info.n28)))->n04;
+    info.nE0 = 0;
+    info.nE4 = 0;
+    info.nE8 = 0;
+    info.nEC = 0;
+    void* dc = CreateCompatibleDC(0);
+    sub_00000001436FB280(&info.nA0, sub_00000001436FB750(&info.n30, &dc));
+    unsigned long long out;
+    void* bitmap = CreateDIBSection(dc, &info.nC8, 0, &out, 0, 0);
+    int y = 0;
+    for (; y < ((Object_1436F4160_1*)sub_00000001436FEB90((Object_1436FEB90_1*)image, (Object_1436FEB90*)(&info.n38)))->n04; ++y)
     {
-        void* pLocal8 = sub_00000001436FEB70(pArg1);
-        int nLocal9 = ((Object_1436F4160_1*)sub_00000001436FEB90((Object_1436FEB90_1*)pArg1, (Object_1436FEB90*)(&tLocal2.n40)))->n04 - 1 - nLocal7;
-        Object_1436F4160_3* pLocal10 = (Object_1436F4160_3*)(&((char*)pLocal8)[(unsigned int)(nLocal9 * sub_00000001436FEBC0((Object_1436FEBC0*)pArg1))]);
-        int nLocal11 = 0;
-        for (; nLocal11 < ((Object_1436F4160_1*)sub_00000001436FEB90((Object_1436FEB90_1*)pArg1, (Object_1436FEB90*)(&tLocal2.n48)))->n00; ++nLocal11)
+        void* pLocal8 = sub_00000001436FEB70(image);
+        int nLocal9 = ((Object_1436F4160_1*)sub_00000001436FEB90((Object_1436FEB90_1*)image, (Object_1436FEB90*)(&info.n40)))->n04 - 1 - y;
+        Object_1436F4160_3* in = (Object_1436F4160_3*)(&((char*)pLocal8)[(unsigned int)(nLocal9 * sub_00000001436FEBC0((Object_1436FEBC0*)image))]);
+        int x = 0;
+        for (; x < ((Object_1436F4160_1*)sub_00000001436FEB90((Object_1436FEB90_1*)image, (Object_1436FEB90*)(&info.n48)))->n00; ++x)
         {
-            ((Object_1436F4160_2*)nLocal6)->n00 = ((unsigned char*)pLocal10)[2];
-            ++nLocal6;
-            ((Object_1436F4160_2*)nLocal6)->n00 = ((unsigned char*)pLocal10)[1];
-            ++nLocal6;
-            ((Object_1436F4160_2*)nLocal6)->n00 = ((unsigned char*)pLocal10)[0];
-            ++nLocal6;
-            ((Object_1436F4160_2*)nLocal6)->n00 = ((unsigned char*)pLocal10)[3];
-            ++nLocal6;
-            pLocal10 = (Object_1436F4160_3*)(&pLocal10->n04);
+            ((Object_1436F4160_2*)out)->n00 = ((unsigned char*)in)[2];
+            ++out;
+            ((Object_1436F4160_2*)out)->n00 = ((unsigned char*)in)[1];
+            ++out;
+            ((Object_1436F4160_2*)out)->n00 = ((unsigned char*)in)[0];
+            ++out;
+            ((Object_1436F4160_2*)out)->n00 = ((unsigned char*)in)[3];
+            ++out;
+            in = (Object_1436F4160_3*)(&in->n04);
         }
     }
-    sub_00000001436FB380(&tLocal2.n90, sub_00000001436FB900(&tLocal2.n50, &pLocal5));
-    int nLocal12 = ((Object_1436F4160_1*)sub_00000001436FEB90((Object_1436FEB90_1*)pArg1, (Object_1436FEB90*)(&tLocal2.n58)))->n04;
-    int nLocal13 = ((Object_1436F4160_1*)sub_00000001436FEB90((Object_1436FEB90_1*)pArg1, (Object_1436FEB90*)(&tLocal2.n60)))->n00;
-    void* pLocal14 = CreateBitmap(nLocal13, nLocal12, 1, 1, 0);
-    sub_00000001436FB2C0(&tLocal2.n80, sub_00000001436FB780(&tLocal2.n68, &pLocal14));
-    void* pLocal15 = SelectObject(pLocal4, pLocal14);
-    tLocal2.nB8 = 0;
-    tLocal2.nBC = 0;
-    tLocal2.nC0 = ((Object_1436F4160_1*)sub_00000001436FEB90((Object_1436FEB90_1*)pArg1, (Object_1436FEB90*)(&tLocal2.n70)))->n00;
-    tLocal2.nC4 = ((Object_1436F4160_1*)sub_00000001436FEB90((Object_1436FEB90_1*)pArg1, (Object_1436FEB90*)(&tLocal2.n78)))->n04;
-    void* pLocal16 = GetStockObject(4);
-    FillRect(pLocal4, &tLocal2.nB8, pLocal16);
-    SelectObject(pLocal4, pLocal15);
-    tLocal2.n00 = 0;
-    tLocal2.n04 = tArg2.n00;
-    tLocal2.n08 = tArg2.n04;
-    tLocal2.p10 = pLocal14;
-    tLocal2.p18 = pLocal5;
-    void* pLocal1 = CreateIconIndirect(&tLocal2);
-    sub_00000001436FC310(&tLocal2.n80);
-    sub_00000001436FC3D0(&tLocal2.n90);
-    sub_00000001436FC2D0(&tLocal2.nA0);
+    sub_00000001436FB380(&info.n90, sub_00000001436FB900(&info.n50, &bitmap));
+    int nLocal12 = ((Object_1436F4160_1*)sub_00000001436FEB90((Object_1436FEB90_1*)image, (Object_1436FEB90*)(&info.n58)))->n04;
+    int nLocal13 = ((Object_1436F4160_1*)sub_00000001436FEB90((Object_1436FEB90_1*)image, (Object_1436FEB90*)(&info.n60)))->n00;
+    void* mask = CreateBitmap(nLocal13, nLocal12, 1, 1, 0);
+    sub_00000001436FB2C0(&info.n80, sub_00000001436FB780(&info.n68, &mask));
+    void* old = SelectObject(dc, mask);
+    info.nB8 = 0;
+    info.nBC = 0;
+    info.nC0 = ((Object_1436F4160_1*)sub_00000001436FEB90((Object_1436FEB90_1*)image, (Object_1436FEB90*)(&info.n70)))->n00;
+    info.nC4 = ((Object_1436F4160_1*)sub_00000001436FEB90((Object_1436FEB90_1*)image, (Object_1436FEB90*)(&info.n78)))->n04;
+    void* brush = GetStockObject(4);
+    FillRect(dc, &info.nB8, brush);
+    SelectObject(dc, old);
+    info.n00 = 0;
+    info.n04 = hotspot.n00;
+    info.n08 = hotspot.n04;
+    info.p10 = mask;
+    info.p18 = bitmap;
+    void* pLocal1 = CreateIconIndirect(&info);
+    sub_00000001436FC310(&info.n80);
+    sub_00000001436FC3D0(&info.n90);
+    sub_00000001436FC2D0(&info.nA0);
     return pLocal1;
 }

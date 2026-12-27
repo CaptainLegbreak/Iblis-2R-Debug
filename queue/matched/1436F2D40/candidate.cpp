@@ -15,11 +15,11 @@ extern "C" __declspec(dllimport) void GetWindowRect(void*, void*);
 extern "C" __declspec(dllimport) void SetPhysicalCursorPos(int, int);
 
 // 0x00000001436F2D40
-void sub_00000001436F2D40(void* pArg1)
+void sub_00000001436F2D40(void* window)
 {
-    Object_1436F2D40 tLocal1;
-    GetWindowRect(pArg1, &tLocal1);
-    g_000000014B085C50 = (tLocal1.n08 - tLocal1.n00) / 2 + tLocal1.n00;
-    g_000000014B085C54 = (tLocal1.n0C - tLocal1.n04) / 2 + tLocal1.n04;
+    Object_1436F2D40 r;
+    GetWindowRect(window, &r);
+    g_000000014B085C50 = (r.n08 - r.n00) / 2 + r.n00;
+    g_000000014B085C54 = (r.n0C - r.n04) / 2 + r.n04;
     SetPhysicalCursorPos(g_000000014B085C50, g_000000014B085C54);
 }

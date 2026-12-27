@@ -9,17 +9,17 @@ struct Object_14377FDA0
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x000000014377FDA0
-void* sub_000000014377FDA0(void* pArg1, unsigned long long nArg2, void* pArg3, void* pArg4)
+void* sub_000000014377FDA0(void* dst, unsigned long long len, void* src, void* n)
 {
-    if (nArg2 > 0)
+    if (len > 0)
     {
-        --nArg2;
-        if ((void*)nArg2 > pArg4)
+        --len;
+        if ((void*)len > n)
         {
-            nArg2 = (unsigned long long)pArg4;
+            len = (unsigned long long)n;
         }
-        memcpy(pArg1, pArg3, nArg2);
-        ((Object_14377FDA0*)((char*)pArg1 + nArg2))->n00 = 0;
+        memcpy(dst, src, len);
+        ((Object_14377FDA0*)((char*)dst + len))->n00 = 0;
     }
-    return pArg4;
+    return n;
 }

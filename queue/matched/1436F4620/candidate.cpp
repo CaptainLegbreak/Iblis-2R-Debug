@@ -15,23 +15,23 @@ extern "C" __declspec(dllimport) int CallNextHookEx(void*, int, void*, void*);
 extern "C" __declspec(dllimport) unsigned short GetAsyncKeyState(int);
 
 // 0x00000001436F4620
-int sub_00000001436F4620(int nArg1, void* pArg2, Object_1436F4620* pArg3)
+int sub_00000001436F4620(int nCode, void* wParam, Object_1436F4620* lParam)
 {
-    Object_1436F4620* pLocal1 = pArg3;
-    if (nArg1 == 0)
+    Object_1436F4620* p = lParam;
+    if (nCode == 0)
     {
-        int nLocal2 = (short)GetAsyncKeyState(17);
-        if ((g_000000014B085C82 || g_000000014B085C83) && (pLocal1->n00 == 91 || pLocal1->n00 == 92))
+        int bControlKeyDown = (short)GetAsyncKeyState(17);
+        if ((g_000000014B085C82 || g_000000014B085C83) && (p->n00 == 91 || p->n00 == 92))
             return 1;
         if (g_000000014B085C82)
         {
-            if (pLocal1->n00 == 27 && nLocal2 != 0)
+            if (p->n00 == 27 && bControlKeyDown != 0)
                 return 1;
-            if (pLocal1->n00 == 9 && pLocal1->n08 & 0x20)
+            if (p->n00 == 9 && p->n08 & 0x20)
                 return 1;
-            if (pLocal1->n00 == 27 && pLocal1->n08 & 0x20)
+            if (p->n00 == 27 && p->n08 & 0x20)
                 return 1;
         }
     }
-    return CallNextHookEx(g_000000014B085C88, nArg1, pArg2, pArg3);
+    return CallNextHookEx(g_000000014B085C88, nCode, wParam, lParam);
 }

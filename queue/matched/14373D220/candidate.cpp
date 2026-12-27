@@ -52,26 +52,26 @@ public:
 // 0x000000014373D220
 unsigned int sub_000000014373D220(void* pArg1, int nArg2, int nArg3)
 {
-    unsigned int nLocal1;
+    unsigned int p;
     switch (nArg2)
     {
     case 0:
     {
 #line 47 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\stdext\\10.9\\src\\stream.cpp"
         D2_ASSERT_TEXT(nArg3 >= 0, "offset >= 0");
-        nLocal1 = nArg3;
+        p = nArg3;
         break;
     }
     case 1:
     {
-        nLocal1 = ((Interface_14373D220*)pArg1)->vf1() + nArg3;
+        p = ((Interface_14373D220*)pArg1)->vf1() + nArg3;
         break;
     }
     case 2:
     {
 #line 56 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\stdext\\10.9\\src\\stream.cpp"
         D2_ASSERT_TEXT(nArg3 <= 0, "offset <= 0");
-        nLocal1 = ((Interface_14373D220*)pArg1)->vf3() + nArg3;
+        p = ((Interface_14373D220*)pArg1)->vf3() + nArg3;
         break;
     }
     default:
@@ -79,10 +79,10 @@ unsigned int sub_000000014373D220(void* pArg1, int nArg2, int nArg3)
         D2_ASSERT_TEXT(0, "false");
         __assume(0);
     }
-    if ((unsigned int)((Interface_14373D220*)pArg1)->vf3() < nLocal1)
+    if ((unsigned int)((Interface_14373D220*)pArg1)->vf3() < p)
     {
         throw stdext::seek_stream_error("Illegal attempt to seek outside of stream bounds");
     }
-    ((Interface_14373D220*)pArg1)->vf2(nLocal1);
-    return nLocal1;
+    ((Interface_14373D220*)pArg1)->vf2(p);
+    return p;
 }

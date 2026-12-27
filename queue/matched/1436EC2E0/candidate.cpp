@@ -11,9 +11,9 @@ void* sub_00000001436FC860(void*);   // 0x00000001436FC860
 extern "C" __declspec(dllimport) void* GetDC(int);
 
 // 0x00000001436EC2E0
-bool sub_00000001436EC2E0(void* pArg1)
+bool sub_00000001436EC2E0(void* cb)
 {
-    void* pLocal1 = GetDC(0);
+    void* dc = GetDC(0);
     Object_1436EC2E0 tLocal2 = {};
-    return sub_00000001436F2720(pLocal1, nullptr, sub_00000001436FC860(&tLocal2), pArg1) != 0;
+    return sub_00000001436F2720(dc, nullptr, sub_00000001436FC860(&tLocal2), cb) != 0;
 }

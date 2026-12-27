@@ -17,11 +17,11 @@ void* sub_00000001436FE890(void*);   // 0x00000001436FE890
 extern "C" __declspec(dllimport) void SystemParametersInfoW(int, int, void*, int);
 
 // 0x00000001436F4A30
-void sub_00000001436F4A30(void* pArg1, unsigned char nArg2)
+void sub_00000001436F4A30(void* window, unsigned char newState)
 {
-    if (g_000000014B085C20 == nArg2)
+    if (g_000000014B085C20 == newState)
         return;
-    g_000000014B085C20 = nArg2;
+    g_000000014B085C20 = newState;
     g_000000014B085C24 = 0;
     int nLocal1 = 0;
     sub_0000000140DD5050(sub_00000001436FAEA0(g_000000014B085C60), sub_00000001436FAF70(g_000000014B085C60), &nLocal1);
@@ -30,6 +30,6 @@ void sub_00000001436F4A30(void* pArg1, unsigned char nArg2)
     else
         SystemParametersInfoW(113, 0, (void*)(long long)g_000000014B085C28, 0);
     if (!g_000000014B085C23)
-        sub_00000001436F3700(pArg1, nArg2);
-    sub_00000001436F0FF0(sub_00000001436FE890(pArg1), 7, (void*)(long long)(g_000000014B085C20 ? 1 : 0), nullptr, nullptr, nullptr);
+        sub_00000001436F3700(window, newState);
+    sub_00000001436F0FF0(sub_00000001436FE890(window), 7, (void*)(long long)(g_000000014B085C20 ? 1 : 0), nullptr, nullptr, nullptr);
 }

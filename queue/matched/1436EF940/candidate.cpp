@@ -44,38 +44,38 @@ void sub_00000001436F40D0(void*, int, void*, void*);   // 0x00000001436F40D0
 void* sub_00000001436F4130(int*);   // 0x00000001436F4130
 
 // 0x00000001436EF940
-void* sub_00000001436EF940(void* pArg1)
+void* sub_00000001436EF940(void* owner)
 {
-    int nLocal1 = 200;
-    int nLocal2 = 600;
-    int nLocal3 = 16;
-    int nLocal4 = 20;
-    Object_1436EF940 tLocal5;
-    tLocal5.n20 = 504;
-    SystemParametersInfoW(41, tLocal5.n20, &tLocal5.n20, 0);
-    void* pLocal6 = CreateFontIndirectW(&tLocal5.n1B8);
+    int StartingWindowHeightPixels = 200;
+    int WindowWidthPixels = 600;
+    int MarginSizePixels = 16;
+    int ProgressBarHeightPixels = 20;
+    Object_1436EF940 frame;
+    frame.n20 = 504;
+    SystemParametersInfoW(41, frame.n20, &frame.n20, 0);
+    void* hDlgFont = CreateFontIndirectW(&frame.n1B8);
     Object_1436EF940_1 tLocal7;
-    tLocal7 = *(Object_1436EF940_1*)(&tLocal5.n1B8);
-    int nLocal8 = (int)(long long)sub_00000001436F4130((int*)(&tLocal7));
-    Object_1436EF940_3 tLocal9;
-    tLocal9.n00 = 8;
-    tLocal9.n04 = 255;
-    InitCommonControlsEx(&tLocal9);
-    unsigned short nLocal10 = 0x8002;
-    void* pLocal11 = CreateWindowExW(0, (void*)32770, (void*)L"Please wait...", 0xC00B80, (int)0x80000000, (int)0x80000000, 600, 200, sub_0000000140340ED0(pArg1), 0, 0, 0);
-    void* pLocal12 = SetWindowLongPtrW(pLocal11, 8, (void*)sub_00000001436F40D0);
-    SetWindowLongPtrW(pLocal11, 16, pLocal12);
-    SendMessageW(pLocal11, 48, pLocal6, 0);
-    GetClientRect(pLocal11, &tLocal5.n10);
-    void* pLocal13 = CreateWindowExW(0, (void*)L"msctls_progress32", 0, 0x50000001, 16, 16, tLocal5.n18 - 32, 20, pLocal11, (void*)1000, 0, 0);
-    GetClientRect(pLocal13, &tLocal5);
-    MapWindowPoints(pLocal13, pLocal11, &tLocal5, 2);
-    tLocal5.n04 = tLocal5.n0C + 16;
-    tLocal5.n0C = tLocal5.n04 + nLocal8;
-    void* pLocal14 = CreateWindowExW(0, (void*)L"STATIC", 0, 0x5000008C, tLocal5.n00, tLocal5.n04, tLocal5.n08 - tLocal5.n00, tLocal5.n0C - tLocal5.n04, pLocal11, (void*)1001, 0, 0);
-    SendMessageW(pLocal14, 48, pLocal6, 0);
-    int nLocal15 = 200 - tLocal5.n1C;
-    int nLocal16 = nLocal15 + nLocal8 + 68;
-    SetWindowPos(pLocal11, 0, 0, 0, 600, nLocal16, 6);
-    return pLocal11;
+    tLocal7 = *(Object_1436EF940_1*)(&frame.n1B8);
+    int fontHeightPixels = (int)(long long)sub_00000001436F4130((int*)(&tLocal7));
+    Object_1436EF940_3 init;
+    init.n00 = 8;
+    init.n04 = 255;
+    InitCommonControlsEx(&init);
+    unsigned short DIALOG_CLASS = 0x8002;
+    void* dlg = CreateWindowExW(0, (void*)32770, (void*)L"Please wait...", 0xC00B80, (int)0x80000000, (int)0x80000000, 600, 200, sub_0000000140340ED0(owner), 0, 0, 0);
+    void* proc = SetWindowLongPtrW(dlg, 8, (void*)sub_00000001436F40D0);
+    SetWindowLongPtrW(dlg, 16, proc);
+    SendMessageW(dlg, 48, hDlgFont, 0);
+    GetClientRect(dlg, &frame.n10);
+    void* progress = CreateWindowExW(0, (void*)L"msctls_progress32", 0, 0x50000001, 16, 16, frame.n18 - 32, 20, dlg, (void*)1000, 0, 0);
+    GetClientRect(progress, &frame);
+    MapWindowPoints(progress, dlg, &frame, 2);
+    frame.n04 = frame.n0C + 16;
+    frame.n0C = frame.n04 + fontHeightPixels;
+    void* status = CreateWindowExW(0, (void*)L"STATIC", 0, 0x5000008C, frame.n00, frame.n04, frame.n08 - frame.n00, frame.n0C - frame.n04, dlg, (void*)1001, 0, 0);
+    SendMessageW(status, 48, hDlgFont, 0);
+    int heightDiff = 200 - frame.n1C;
+    int newHeightPixels = heightDiff + fontHeightPixels + 68;
+    SetWindowPos(dlg, 0, 0, 0, 600, newHeightPixels, 6);
+    return dlg;
 }

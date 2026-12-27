@@ -4,7 +4,7 @@ int SStrCmpI(void*, void*);   // 0x0000000140335800
 void* sub_0000000143704310(void*);   // 0x0000000143704310
 
 // 0x00000001437043B0
-bool sub_00000001437043B0(void* pArg1, void* pArg2)
+bool sub_00000001437043B0(void* path, void* extension)
 {
-    return !SStrCmpI(sub_0000000143704310(pArg1), pArg2);
+    return !SStrCmpI(sub_0000000143704310(path), extension);
 }

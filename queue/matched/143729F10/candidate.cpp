@@ -24,18 +24,18 @@ struct Object_143729F10
 };
 
 // 0x0000000143729F10
-unsigned char sub_0000000143729F10(Object_143729F10* pArg1, int* pArg2, int* pArg3)
+unsigned char sub_0000000143729F10(Object_143729F10* edid, int* width, int* height)
 {
-    if (pArg1->at36[0].n00 || pArg1->at36[0].n02 || pArg1->at36[0].n04)
+    if (edid->at36[0].n00 || edid->at36[0].n02 || edid->at36[0].n04)
     {
-        Object_143729F10_1* pLocal1 = &pArg1->at36[0];
-        *pArg2 = (pLocal1->n0E & 0xF0) << 4 | pLocal1->n0C;
-        *pArg3 = (pLocal1->n0E & 0xF) << 8 | pLocal1->n0D;
+        Object_143729F10_1* dtd = &edid->at36[0];
+        *width = (dtd->n0E & 0xF0) << 4 | dtd->n0C;
+        *height = (dtd->n0E & 0xF) << 8 | dtd->n0D;
     }
     else
     {
-        *pArg2 = pArg1->n15 * 10;
-        *pArg3 = pArg1->n16 * 10;
+        *width = edid->n15 * 10;
+        *height = edid->n16 * 10;
     }
     return 1;
 }

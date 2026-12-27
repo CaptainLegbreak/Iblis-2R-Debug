@@ -20,18 +20,18 @@ struct Object_1436F2720_1
 void* sub_00000001436FC840(void*);   // 0x00000001436FC840
 
 // 0x00000001436F2720
-int sub_00000001436F2720(void* pArg1, void* pArg2, void* pArg3, void* pArg4)
+int sub_00000001436F2720(void* hdc, void* lprcClip, void* lpfnEnum, void* dwData)
 {
-    Object_1436F2720_1 tLocal4 = {};
-    int nLocal1 = 5;
-    int nLocal2 = 0;
-    Object_1436F2720 tLocal3;
-    tLocal3.p00 = pArg3;
-    tLocal3.p08 = pArg4;
-    tLocal3.n10 = 0;
+    Object_1436F2720_1 cb = {};
+    int retries = 5;
+    int finished = 0;
+    Object_1436F2720 data;
+    data.p00 = lpfnEnum;
+    data.p08 = dwData;
+    data.n10 = 0;
     do
     {
-        nLocal2 = EnumDisplayMonitors(pArg1, pArg2, sub_00000001436FC840(&tLocal4), &tLocal3);
-    } while (nLocal2 && !tLocal3.n10 && (--nLocal1, nLocal1));
-    return nLocal2;
+        finished = EnumDisplayMonitors(hdc, lprcClip, sub_00000001436FC840(&cb), &data);
+    } while (finished && !data.n10 && (--retries, retries));
+    return finished;
 }

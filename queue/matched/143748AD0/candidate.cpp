@@ -9,9 +9,9 @@ public:
 };
 
 // 0x0000000143748AD0
-void* sub_0000000143748AD0(void* pArg1, int nArg2, void* pArg3)
+void* sub_0000000143748AD0(void* pArg1, int in, void* pArg3)
 {
-    if (!stdext::utf32_is_valid(nArg2))
+    if (!stdext::utf32_is_valid(in))
     {
         int nLocal1 = 3;
         int nLocal2 = 0;
@@ -19,6 +19,6 @@ void* sub_0000000143748AD0(void* pArg1, int nArg2, void* pArg3)
         return pArg1;
     }
     int nLocal3 = 0;
-    sub_0000000143749470(pArg1, &nLocal3, &nArg2);
+    sub_0000000143749470(pArg1, &nLocal3, &in);
     return pArg1;
 }

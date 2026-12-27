@@ -3,7 +3,7 @@
 extern "C" __declspec(dllimport) unsigned short GetKeyState(int);
 
 // 0x00000001436F0B60
-int sub_00000001436F0B60(int nArg1)
+int sub_00000001436F0B60(int key)
 {
-    return (short)GetKeyState(nArg1) & 1 ? 1 : 0;
+    return (short)GetKeyState(key) & 1 ? 1 : 0;
 }

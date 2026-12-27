@@ -12,11 +12,11 @@ void* bcStrCopy(void*, void*, void*);   // 0x0000000143776A30
 // iblis: differs the function keeps parameters of other sizes
 
 // 0x000000014377EC80
-void sub_000000014377EC80(Object_14377EC80* pArg1, void* pArg2)
+void sub_000000014377EC80(Object_14377EC80* pArg1, void* str)
 {
     if (pArg1->n10 < pArg1->n08)
     {
-        long long nLocal1 = (long long)bcStrCopy((void*)(pArg1->n00 + pArg1->n10), (void*)(pArg1->n08 - pArg1->n10), pArg2);
+        long long nLocal1 = (long long)bcStrCopy((void*)(pArg1->n00 + pArg1->n10), (void*)(pArg1->n08 - pArg1->n10), str);
         unsigned long long nLocal2 = pArg1->n10;
         pArg1->n10 = nLocal2 + nLocal1;
         if (pArg1->n10 >= pArg1->n08)

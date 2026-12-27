@@ -13,15 +13,15 @@ extern Object_1437038B0 g_000000014B085EC0[];   // 0x000000014B085EC0
 void sub_0000000143704990(void*, void*, void*);   // 0x0000000143704990
 
 // 0x0000000143703820
-bool sub_0000000143703820(int nArg1, void* pArg2, void* pArg3)
+bool sub_0000000143703820(int moduleId, void* buffer, void* chars)
 {
-    ((unsigned char*)pArg2)[0] = 0;
-    unsigned int nLocal1 = 0;
-    for (; (unsigned long long)nLocal1 < 8; ++nLocal1)
+    ((unsigned char*)buffer)[0] = 0;
+    unsigned int i = 0;
+    for (; (unsigned long long)i < 8; ++i)
     {
-        if (((Object_143703820*)g_000000014B085EC0)[nLocal1].n00 == nArg1)
+        if (((Object_143703820*)g_000000014B085EC0)[i].n00 == moduleId)
         {
-            sub_0000000143704990(((Object_143703820*)g_000000014B085EC0)[nLocal1].p08, pArg2, pArg3);
+            sub_0000000143704990(((Object_143703820*)g_000000014B085EC0)[i].p08, buffer, chars);
             return true;
         }
     }

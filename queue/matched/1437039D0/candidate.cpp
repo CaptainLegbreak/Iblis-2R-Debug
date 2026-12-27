@@ -12,15 +12,15 @@ struct Object_1437039D0
 extern Object_1437038B0 g_000000014B085EC0[];   // 0x000000014B085EC0
 
 // 0x00000001437039D0
-void sub_00000001437039D0(int nArg1)
+void sub_00000001437039D0(int moduleId)
 {
-    unsigned int nLocal1 = 0;
-    for (; (unsigned long long)nLocal1 < 8; ++nLocal1)
+    unsigned int i = 0;
+    for (; (unsigned long long)i < 8; ++i)
     {
-        if (((Object_1437039D0*)g_000000014B085EC0)[nLocal1].n00 == nArg1)
+        if (((Object_1437039D0*)g_000000014B085EC0)[i].n00 == moduleId)
         {
-            ((Object_1437039D0*)g_000000014B085EC0)[nLocal1].n00 = 0;
-            ((Object_1437039D0*)g_000000014B085EC0)[nLocal1].p08 = 0;
+            ((Object_1437039D0*)g_000000014B085EC0)[i].n00 = 0;
+            ((Object_1437039D0*)g_000000014B085EC0)[i].p08 = 0;
             break;
         }
     }

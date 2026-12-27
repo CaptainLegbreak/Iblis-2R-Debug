@@ -12,12 +12,12 @@ void* sub_0000000143727120(void*, int);   // 0x0000000143727120
 void sub_0000000143727CE0(void*, int, void*);   // 0x0000000143727CE0
 
 // 0x0000000143726630
-void sub_0000000143726630(Object_143726630* pArg1, int nArg2, int nArg3)
+void sub_0000000143726630(Object_143726630* pArg1, int modifiers, int key)
 {
-    Object_143726630* pLocal1 = pArg1;
-    int nLocal2 = sub_00000001437269A0(nArg2, nArg3);
-    void* pLocal3 = &pLocal1->n08;
+    Object_143726630* pimpl = pArg1;
+    int hash = sub_00000001437269A0(modifiers, key);
+    void* pLocal3 = &pimpl->n08;
     int nLocal4;
-    sub_0000000143727120(&nLocal4, nLocal2);
-    sub_0000000143727CE0(pLocal3, nLocal2, &nLocal4);
+    sub_0000000143727120(&nLocal4, hash);
+    sub_0000000143727CE0(pLocal3, hash, &nLocal4);
 }

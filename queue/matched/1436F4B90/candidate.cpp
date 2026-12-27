@@ -13,8 +13,8 @@ extern "C" __declspec(dllimport) void GetLocaleInfoW(int, int, void*, int);
 // 0x00000001436F4B90
 void sub_00000001436F4B90()
 {
-    unsigned short nLocal1 = (unsigned short)((long long)GetKeyboardLayout(0) & 0xFFFF);
-    Object_1436F4B90 tLocal2;
-    GetLocaleInfoW(nLocal1, 0x1004, &tLocal2, 7);
-    sub_0000000143A6B2F0(&tLocal2);
+    unsigned short languageID = (unsigned short)((long long)GetKeyboardLayout(0) & 0xFFFF);
+    Object_1436F4B90 szLCData;
+    GetLocaleInfoW(languageID, 0x1004, &szLCData, 7);
+    sub_0000000143A6B2F0(&szLCData);
 }

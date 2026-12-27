@@ -2,25 +2,26 @@
 
 void* bcStrCat(void*, void*, void*);   // 0x0000000143776B80
 void sub_00000001437791E0(void*, void*, int);   // 0x00000001437791E0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014377E190(void*, void*, void*, void*);   // 0x000000014377E190
 void* sub_000000014377E870(void*, void*, void*, void*, void*);   // 0x000000014377E870
 
 // 0x00000001437785E0
-void* sub_00000001437785E0(long long nArg1, long long nArg2, unsigned int nArg3)
+void* sub_00000001437785E0(long long dst, long long dstLen, unsigned int value)
 {
-    unsigned int nLocal1 = nArg3;
-    long long nLocal2 = (long long)sub_000000014377E870(&nArg1, (void*)nArg2, &nArg3, (void*)" (", &nLocal1);
-    if (nArg3 >> 31)
+    unsigned int nLocal1 = value;
+    long long len = (long long)sub_000000014377E870(&dst, (void*)dstLen, &value, (void*)" (", &nLocal1);
+    if (value >> 31)
     {
-        unsigned int nLocal3 = nArg3;
+        unsigned int nLocal3 = value;
         long long nLocal4;
-        if ((unsigned long long)nLocal2 < nArg2)
-            nLocal4 = nArg2 - nLocal2;
+        if ((unsigned long long)len < dstLen)
+            nLocal4 = dstLen - len;
         else
             nLocal4 = 0;
-        long long nLocal5 = nArg1 + nLocal2;
-        nLocal2 += (long long)sub_000000014377E190(&nLocal5, (void*)nLocal4, (void*)", ", &nLocal3);
+        long long nLocal5 = dst + len;
+        len += (long long)sub_000000014377E190(&nLocal5, (void*)nLocal4, (void*)", ", &nLocal3);
     }
-    sub_00000001437791E0((void*)nArg1, (void*)nArg2, nArg3);
-    return bcStrCat((void*)nArg1, (void*)nArg2, (void*)")");
+    sub_00000001437791E0((void*)dst, (void*)dstLen, value);
+    return bcStrCat((void*)dst, (void*)dstLen, (void*)")");
 }

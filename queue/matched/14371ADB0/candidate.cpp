@@ -6,16 +6,16 @@ void sub_0000000143B641C8(void*, void*, void*);   // 0x0000000143B641C8
 void sub_0000000143B641CE(void*, int, int);   // 0x0000000143B641CE
 
 // 0x000000014371ADB0
-void sub_000000014371ADB0(unsigned char nArg1)
+void sub_000000014371ADB0(unsigned char active)
 {
     if (!g_000000014B08610C)
         return;
-    int nLocal1 = 0;
-    int nLocal2;
-    sub_0000000143B641C8(g_000000014B086110, &nLocal1, &nLocal2);
-    if (nArg1)
-        nLocal1 |= 1;
+    int conversionStatus = 0;
+    int junk;
+    sub_0000000143B641C8(g_000000014B086110, &conversionStatus, &junk);
+    if (active)
+        conversionStatus |= 1;
     else
-        nLocal1 &= -2;
-    sub_0000000143B641CE(g_000000014B086110, nLocal1, nLocal2);
+        conversionStatus &= -2;
+    sub_0000000143B641CE(g_000000014B086110, conversionStatus, junk);
 }

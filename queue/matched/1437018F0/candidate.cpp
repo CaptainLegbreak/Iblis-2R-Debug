@@ -12,12 +12,12 @@ struct Object_1437018F0
 // 0x00000001437018F0
 int sub_00000001437018F0()
 {
-    int nLocal1 = 0;
-    Object_1437018F0 tLocal3;
-    int nLocal2 = GetTimeZoneInformation(&tLocal3);
-    if (nLocal2 != -1)
+    int bias = 0;
+    Object_1437018F0 tzi;
+    int result = GetTimeZoneInformation(&tzi);
+    if (result != -1)
     {
-        nLocal1 = tLocal3.n00 * -1;
+        bias = tzi.n00 * -1;
     }
-    return nLocal1;
+    return bias;
 }

@@ -19,13 +19,13 @@ struct Object_143714A10_2
 
 
 // 0x0000000143714A10
-void sub_0000000143714A10(Object_143714A10* pArg1, void* pArg2, Object_143714A10_1* pArg3, Object_143714A10_2* pArg4)
+void sub_0000000143714A10(Object_143714A10* first, void* pArg2, Object_143714A10_1* pArg3, Object_143714A10_2* pArg4)
 {
-    for (; pArg1 != pArg2; pArg1 = (Object_143714A10*)(&pArg1->n02))
+    for (; first != pArg2; first = (Object_143714A10*)(&first->n02))
     {
-        if (pArg1->n00 == pArg3->n00)
+        if (first->n00 == pArg3->n00)
         {
-            pArg1->n00 = pArg4->n00;
+            first->n00 = pArg4->n00;
         }
     }
 }

@@ -6,7 +6,7 @@ void* sub_0000000143704250(char* buf)
 {
 #line 285 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Os\\src\\Microsoft\\Path.cpp"
     D2_ASSERT(buf != nullptr);
-    char* pLocal1 = buf;
+    char* found = buf;
     for (;;)
     {
         int nLocal2 = *buf;
@@ -14,10 +14,10 @@ void* sub_0000000143704250(char* buf)
         switch (nLocal2)
         {
         case 0:
-            return pLocal1;
+            return found;
         case 47:
         case 92:
-            pLocal1 = buf;
+            found = buf;
         }
     }
 }

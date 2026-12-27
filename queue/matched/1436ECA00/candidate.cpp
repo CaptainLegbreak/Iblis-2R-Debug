@@ -19,7 +19,7 @@ struct Object_1436ECA00_1
 };
 
 
-void sub_00000001436FBA50(void*, void*, void*);   // 0x00000001436FBA50
+void Rect_1436FBA50(void*, void*, void*);   // 0x00000001436FBA50
 void* sub_00000001436FEB50(void*);   // 0x00000001436FEB50
 
 struct R_Vec_1436F0A00
@@ -30,14 +30,14 @@ struct R_Vec_1436F0A00
 // 0x00000001436ECA00
 void* sub_00000001436ECA00(void* pArg1, void* pArg2)
 {
-    Object_1436ECA00 tLocal1;
-    tLocal1.n00 = 40;
-    __stosb((unsigned char*)(&tLocal1.n04), 0, 36);
-    GetMonitorInfoW(sub_00000001436FEB50(pArg1), &tLocal1);
+    Object_1436ECA00 info;
+    info.n00 = 40;
+    __stosb((unsigned char*)(&info.n04), 0, 36);
+    GetMonitorInfoW(sub_00000001436FEB50(pArg1), &info);
 
-    void* pLocal2 = ((Object_1436ECA00_1*)&(const R_Vec_1436F0A00&)R_Vec_1436F0A00{ (float)tLocal1.n04, (float)tLocal1.n08 })->p00;
+    void* pLocal2 = ((Object_1436ECA00_1*)&(const R_Vec_1436F0A00&)R_Vec_1436F0A00{ (float)info.n04, (float)info.n08 })->p00;
 
-    void* pLocal4 = ((Object_1436ECA00_1*)&(const R_Vec_1436F0A00&)R_Vec_1436F0A00{ (float)tLocal1.n0C, (float)tLocal1.n10 })->p00;
-    sub_00000001436FBA50(pArg2, pLocal2, pLocal4);
+    void* pLocal4 = ((Object_1436ECA00_1*)&(const R_Vec_1436F0A00&)R_Vec_1436F0A00{ (float)info.n0C, (float)info.n10 })->p00;
+    Rect_1436FBA50(pArg2, pLocal2, pLocal4);
     return pArg2;
 }

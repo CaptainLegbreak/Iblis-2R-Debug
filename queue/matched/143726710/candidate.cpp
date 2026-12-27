@@ -19,28 +19,29 @@ int sub_00000001437269A0(int, int);   // 0x00000001437269A0
 int sub_00000001437269C0(int, int);   // 0x00000001437269C0
 void* sub_0000000143727120(void*, int);   // 0x0000000143727120
 void* sub_0000000143728DC0(void*, int, void*);   // 0x0000000143728DC0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143726710
-unsigned char sub_0000000143726710(Object_143726710* pArg1, int nArg2, int nArg3, int* pArg4, int* pArg5)
+unsigned char sub_0000000143726710(Object_143726710* pArg1, int modifiers, int key, int* command, int* flags)
 {
-    Object_143726710* pLocal1 = pArg1;
-    int nLocal2 = sub_00000001436F0DE0(nArg3);
-    int nLocal3 = sub_00000001437269C0(nArg2, nLocal2);
-    void* pLocal4 = &pLocal1->n08;
+    Object_143726710* pimpl = pArg1;
+    int ch = sub_00000001436F0DE0(key);
+    int hash = sub_00000001437269C0(modifiers, ch);
+    void* pLocal4 = &pimpl->n08;
     int nLocal5;
-    sub_0000000143727120(&nLocal5, nLocal3);
-    Object_143726710_1* pLocal6 = (Object_143726710_1*)sub_0000000143728DC0(pLocal4, nLocal3, &nLocal5);
-    if (!pLocal6)
+    sub_0000000143727120(&nLocal5, hash);
+    Object_143726710_1* data = (Object_143726710_1*)sub_0000000143728DC0(pLocal4, hash, &nLocal5);
+    if (!data)
     {
-        nLocal3 = sub_00000001437269A0(nArg2, nArg3);
-        void* pLocal7 = &pLocal1->n08;
+        hash = sub_00000001437269A0(modifiers, key);
+        void* pLocal7 = &pimpl->n08;
         int nLocal8;
-        sub_0000000143727120(&nLocal8, nLocal3);
-        pLocal6 = (Object_143726710_1*)sub_0000000143728DC0(pLocal7, nLocal3, &nLocal8);
-        if (!pLocal6)
+        sub_0000000143727120(&nLocal8, hash);
+        data = (Object_143726710_1*)sub_0000000143728DC0(pLocal7, hash, &nLocal8);
+        if (!data)
             return 0;
     }
-    *pArg4 = pLocal6->n30;
-    *pArg5 = pLocal6->n34;
+    *command = data->n30;
+    *flags = data->n34;
     return 1;
 }

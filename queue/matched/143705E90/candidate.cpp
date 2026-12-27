@@ -27,17 +27,17 @@ struct Object_143705E90
 extern "C" __declspec(dllimport) int GlobalMemoryStatusEx(void*);
 
 // 0x0000000143705E90
-int sub_0000000143705E90(Object_143705E90_1* pArg1)
+int sub_0000000143705E90(Object_143705E90_1* memStatus)
 {
-    Object_143705E90 tLocal1;
-    tLocal1.n00 = 64;
-    if (!GlobalMemoryStatusEx(&tLocal1))
+    Object_143705E90 osMemStatus;
+    osMemStatus.n00 = 64;
+    if (!GlobalMemoryStatusEx(&osMemStatus))
         return 0;
-    pArg1->p00 = tLocal1.p08;
-    pArg1->p08 = tLocal1.p10;
-    pArg1->p20 = tLocal1.p28;
-    pArg1->p28 = tLocal1.p30;
-    pArg1->p10 = tLocal1.p18;
-    pArg1->p18 = tLocal1.p20;
+    memStatus->p00 = osMemStatus.p08;
+    memStatus->p08 = osMemStatus.p10;
+    memStatus->p20 = osMemStatus.p28;
+    memStatus->p28 = osMemStatus.p30;
+    memStatus->p10 = osMemStatus.p18;
+    memStatus->p18 = osMemStatus.p20;
     return 1;
 }

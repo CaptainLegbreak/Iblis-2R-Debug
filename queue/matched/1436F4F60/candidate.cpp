@@ -6,7 +6,7 @@ void* sub_00000001436FE890(void*);   // 0x00000001436FE890
 // iblis: differs the result is used here
 
 // 0x00000001436F4F60
-void sub_00000001436F4F60(void* pArg1, void* pArg2, void* pArg3)
+void sub_00000001436F4F60(void* window, void* pArg2, void* pArg3)
 {
-    sub_00000001436F0FF0(sub_00000001436FE890(pArg1), 3, (void*)1, 0, 0, 0);
+    sub_00000001436F0FF0(sub_00000001436FE890(window), 3, (void*)1, 0, 0, 0);
 }

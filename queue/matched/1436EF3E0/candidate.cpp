@@ -59,12 +59,12 @@ struct Group_1436EF3E0_5
 };
 
 // 0x00000001436EF3E0
-void* sub_00000001436EF3E0(void* pArg1, void* pArg2, void* pArg3)
+void* sub_00000001436EF3E0(void* pArg1, void* pArg2, void* vector)
 {
     void* pLocal2;
     void* pLocal1 = ((Object_1436EF3E0*)sub_00000001436FEC40(&pLocal2))->p00;
     Object_1436EF3E0_2 tLocal4;
-    void* pLocal3 = ((Object_1436EF3E0_1*)sub_00000001436FBB40((Object_1436FBB40*)(&tLocal4), (Object_1436FBB40_1*)(&pArg3)))->p00;
+    void* pLocal3 = ((Object_1436EF3E0_1*)sub_00000001436FBB40((Object_1436FBB40*)(&tLocal4), (Object_1436FBB40_1*)(&vector)))->p00;
     Group_1436EF3E0_5 tGroup5;
 
     *(Object_1436EF3E0_3*)(&tLocal4.n10) = *(Object_1436EF3E0_3*)sub_00000001436FBAC0(&tGroup5.tLocal5, pLocal1, pLocal3);

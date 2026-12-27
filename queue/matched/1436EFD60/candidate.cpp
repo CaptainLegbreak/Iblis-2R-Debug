@@ -7,7 +7,7 @@ extern "C" __declspec(dllimport) int GetWindowLongW(void*, int);
 // 0x00000001436EFD60
 bool sub_00000001436EFD60(void* pArg1)
 {
-    void* pLocal1 = GetDlgItem(sub_00000001436FEB60(pArg1), 1000);
-    int nLocal2 = GetWindowLongW(pLocal1, -16);
-    return (nLocal2 & 8) != 0;
+    void* progress = GetDlgItem(sub_00000001436FEB60(pArg1), 1000);
+    int style = GetWindowLongW(progress, -16);
+    return (style & 8) != 0;
 }

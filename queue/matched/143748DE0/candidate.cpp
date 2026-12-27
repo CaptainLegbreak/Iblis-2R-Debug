@@ -9,13 +9,13 @@ struct Object_143748DE0
 
 
 // 0x0000000143748DE0
-bool sub_0000000143748DE0(unsigned char nArg1, Object_143748DE0* pArg2)
+bool sub_0000000143748DE0(unsigned char nArg1, Object_143748DE0* state)
 {
     if ((nArg1 & 192) != 128)
     {
         return false;
     }
-    ((Bits32_0_24*)&pArg2->n00)->b = (pArg2->n00 & 0xFFFFFF) << 6;
-    ((Bits32_0_24*)&pArg2->n00)->b = pArg2->n00 & 0xFFFFFF | nArg1 & 63;
+    ((Bits32_0_24*)&state->n00)->b = (state->n00 & 0xFFFFFF) << 6;
+    ((Bits32_0_24*)&state->n00)->b = state->n00 & 0xFFFFFF | nArg1 & 63;
     return true;
 }

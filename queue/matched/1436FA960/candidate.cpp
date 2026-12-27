@@ -18,26 +18,26 @@ void* sub_00000001436FAD00(void*);   // 0x00000001436FAD00
 bool sub_00000001436FDFE0(void*, Object_1436FDFE0*, Object_1436FDFE0_1*);   // 0x00000001436FDFE0
 
 // 0x00000001436FA960
-void sub_00000001436FA960(void* pArg1, unsigned long long nArg2, long long nArg3, void* pArg4, void* pArg5)
+void sub_00000001436FA960(void* heap, unsigned long long pos, long long end, void* value, void* comp)
 {
-    void* pLocal2 = (void*)nArg2;
-    long long nLocal3 = nArg2 * 2 + 2;
-    while (nLocal3 < nArg3)
+    void* top = (void*)pos;
+    long long child = pos * 2 + 2;
+    while (child < end)
     {
-        if (sub_00000001436FDFE0(&pArg5, (Object_1436FDFE0*)(&((Object_1436FA960*)pArg1)[nLocal3]), (Object_1436FDFE0_1*)(&((Object_1436FA960*)pArg1)[(nLocal3 - 1)])))
+        if (sub_00000001436FDFE0(&comp, (Object_1436FDFE0*)(&((Object_1436FA960*)heap)[child]), (Object_1436FDFE0_1*)(&((Object_1436FA960*)heap)[(child - 1)])))
         {
-            --nLocal3;
+            --child;
         }
-        *(Object_1436FA960_1*)((Object_1436FA960*)pArg1 + (nArg2)) = *(Object_1436FA960_1*)sub_00000001436FAD00(&((Object_1436FA960*)pArg1)[nLocal3]);
-        nArg2 = (unsigned long long)nLocal3;
-        nLocal3 = nArg2 * 2 + 2;
+        *(Object_1436FA960_1*)((Object_1436FA960*)heap + (pos)) = *(Object_1436FA960_1*)sub_00000001436FAD00(&((Object_1436FA960*)heap)[child]);
+        pos = (unsigned long long)child;
+        child = pos * 2 + 2;
     }
-    if (nLocal3 == nArg3)
+    if (child == end)
     {
-        *(Object_1436FA960_1*)((Object_1436FA960*)pArg1 + (nArg2)) = *(Object_1436FA960_1*)sub_00000001436FAD00(&((Object_1436FA960*)pArg1)[(nLocal3 - 1)]);
-        nArg2 = nLocal3 - 1;
+        *(Object_1436FA960_1*)((Object_1436FA960*)heap + (pos)) = *(Object_1436FA960_1*)sub_00000001436FAD00(&((Object_1436FA960*)heap)[(child - 1)]);
+        pos = child - 1;
     }
-    unsigned char nLocal1 = *(unsigned char*)&pArg5;
-    void* pLocal4 = sub_00000001436FAD00(pArg4);
-    sub_00000001436FA140(pArg1, pLocal2, (void*)nArg2, pLocal4, nLocal1);
+    unsigned char nLocal1 = *(unsigned char*)&comp;
+    void* pLocal4 = sub_00000001436FAD00(value);
+    sub_00000001436FA140(heap, top, (void*)pos, pLocal4, nLocal1);
 }

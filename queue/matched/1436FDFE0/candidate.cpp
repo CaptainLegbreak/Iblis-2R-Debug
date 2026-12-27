@@ -20,19 +20,19 @@ struct Object_1436FDFE0
 };
 
 // 0x00000001436FDFE0
-bool sub_00000001436FDFE0(void* pArg1, Object_1436FDFE0* pArg2, Object_1436FDFE0_1* pArg3)
+bool sub_00000001436FDFE0(void* pArg1, Object_1436FDFE0* lhs, Object_1436FDFE0_1* rhs)
 {
-    if (pArg2->p00 < pArg3->p00)
+    if (lhs->p00 < rhs->p00)
         return true;
-    if (pArg2->p00 > pArg3->p00)
+    if (lhs->p00 > rhs->p00)
         return false;
-    if (pArg2->n08 < pArg3->n08)
+    if (lhs->n08 < rhs->n08)
         return true;
-    if (pArg2->n08 > pArg3->n08)
+    if (lhs->n08 > rhs->n08)
         return false;
-    if (pArg2->n0C < pArg3->n0C)
+    if (lhs->n0C < rhs->n0C)
         return true;
-    if (pArg2->n0C > pArg3->n0C)
+    if (lhs->n0C > rhs->n0C)
         return false;
-    return pArg2->n14 < pArg3->n14;
+    return lhs->n14 < rhs->n14;
 }

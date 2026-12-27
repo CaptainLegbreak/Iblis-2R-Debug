@@ -36,45 +36,45 @@ bool sub_00000001436EDB50(void*);   // 0x00000001436EDB50
 void* sub_00000001436F34F0(void*);   // 0x00000001436F34F0
 
 // 0x00000001436EF020
-void sub_00000001436EF020(void* pArg1, unsigned char nArg2)
+void sub_00000001436EF020(void* pArg1, unsigned char show)
 {
-    Object_1436EF020* pLocal1 = (Object_1436EF020*)sub_00000001436F34F0(pArg1);
-    void* pLocal2 = sub_0000000140340ED0(pArg1);
-    if (sub_00000001436EDB50(pArg1) == nArg2)
+    Object_1436EF020* windowData = (Object_1436EF020*)sub_00000001436F34F0(pArg1);
+    void* handle = sub_0000000140340ED0(pArg1);
+    if (sub_00000001436EDB50(pArg1) == show)
     {
         return;
     }
-    if (!pLocal1->n7C)
+    if (!windowData->n7C)
     {
-        Object_1436EF020_1 tLocal3;
-        GetClientRect(pLocal2, &tLocal3.n10);
-        tLocal3.n00 = tLocal3.n10;
-        tLocal3.n04 = tLocal3.n14;
-        tLocal3.n08 = tLocal3.n18;
-        tLocal3.n0C = tLocal3.n1C;
-        ClientToScreen(sub_0000000140340ED0(pArg1), &tLocal3);
-        ClientToScreen(sub_0000000140340ED0(pArg1), &tLocal3.n08);
-        tLocal3.n10 = tLocal3.n00;
-        tLocal3.n14 = tLocal3.n04;
-        tLocal3.n18 = tLocal3.n08;
-        tLocal3.n1C = tLocal3.n0C;
-        pLocal1->nBB = 1;
-        int nLocal4 = GetWindowLongW(pLocal2, -16);
-        nLocal4 &= 0x7F30FFFF;
-        nLocal4 |= nArg2 ? 0xCF0000 : (int)0x80000000;
-        int nLocal5 = GetWindowLongW(pLocal2, -20);
-        nLocal5 &= 0xFFFFFCFF;
-        nLocal5 |= nArg2 ? 768 : 0;
-        SetWindowLongW(pLocal2, -16, nLocal4);
-        SetWindowLongW(pLocal2, -20, nLocal5);
-        pLocal1->nBB = 0;
-        bool nLocal6 = GetMenu(pLocal2) != 0;
-        AdjustWindowRectEx(&tLocal3.n10, nLocal4, nLocal6, nLocal5);
-        SetWindowPos(pLocal2, 0, tLocal3.n10, tLocal3.n14, tLocal3.n18 - tLocal3.n10, tLocal3.n1C - tLocal3.n14, 564);
+        Object_1436EF020_1 lt;
+        GetClientRect(handle, &lt.n10);
+        lt.n00 = lt.n10;
+        lt.n04 = lt.n14;
+        lt.n08 = lt.n18;
+        lt.n0C = lt.n1C;
+        ClientToScreen(sub_0000000140340ED0(pArg1), &lt);
+        ClientToScreen(sub_0000000140340ED0(pArg1), &lt.n08);
+        lt.n10 = lt.n00;
+        lt.n14 = lt.n04;
+        lt.n18 = lt.n08;
+        lt.n1C = lt.n0C;
+        windowData->nBB = 1;
+        int style = GetWindowLongW(handle, -16);
+        style &= 0x7F30FFFF;
+        style |= show ? 0xCF0000 : (int)0x80000000;
+        int exStyle = GetWindowLongW(handle, -20);
+        exStyle &= 0xFFFFFCFF;
+        exStyle |= show ? 768 : 0;
+        SetWindowLongW(handle, -16, style);
+        SetWindowLongW(handle, -20, exStyle);
+        windowData->nBB = 0;
+        bool hasMenu = GetMenu(handle) != 0;
+        AdjustWindowRectEx(&lt.n10, style, hasMenu, exStyle);
+        SetWindowPos(handle, 0, lt.n10, lt.n14, lt.n18 - lt.n10, lt.n1C - lt.n14, 564);
         return;
     }
-    pLocal1->n28 &= 0x7F30FFFF;
-    pLocal1->n28 |= nArg2 ? 0xCF0000 : (int)0x80000000;
-    pLocal1->n2C &= 0xFFFFFCFF;
-    pLocal1->n2C |= nArg2 ? 768 : 0;
+    windowData->n28 &= 0x7F30FFFF;
+    windowData->n28 |= show ? 0xCF0000 : (int)0x80000000;
+    windowData->n2C &= 0xFFFFFCFF;
+    windowData->n2C |= show ? 768 : 0;
 }

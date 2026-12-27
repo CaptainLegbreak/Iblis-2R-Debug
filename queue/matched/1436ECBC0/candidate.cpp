@@ -16,9 +16,9 @@ void* sub_00000001436FEB50(void*);   // 0x00000001436FEB50
 // 0x00000001436ECBC0
 bool sub_00000001436ECBC0(void* pArg1)
 {
-    Object_1436ECBC0 tLocal1;
-    tLocal1.n00 = 40;
-    __stosb((unsigned char*)(&tLocal1.n04), 0, 36);
-    GetMonitorInfoW(sub_00000001436FEB50(pArg1), &tLocal1);
-    return (tLocal1.n24 & 1) != 0;
+    Object_1436ECBC0 info;
+    info.n00 = 40;
+    __stosb((unsigned char*)(&info.n04), 0, 36);
+    GetMonitorInfoW(sub_00000001436FEB50(pArg1), &info);
+    return (info.n24 & 1) != 0;
 }

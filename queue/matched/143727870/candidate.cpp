@@ -30,30 +30,30 @@ float sub_00000001436FEB30(void*);   // 0x00000001436FEB30
 float sub_00000001436FEBE0(Object_1436FEBE0*);   // 0x00000001436FEBE0
 
 // 0x0000000143727870
-void* sub_0000000143727870(void* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143727870(void* pArg1, void* src, void* tgt)
 {
     float fLocal1;
-    if (sub_00000001436FEBE0((Object_1436FEBE0*)pArg2) < sub_00000001436FEBE0((Object_1436FEBE0*)pArg3))
+    if (sub_00000001436FEBE0((Object_1436FEBE0*)src) < sub_00000001436FEBE0((Object_1436FEBE0*)tgt))
     {
-        fLocal1 = sub_00000001436FEBE0((Object_1436FEBE0*)pArg2);
+        fLocal1 = sub_00000001436FEBE0((Object_1436FEBE0*)src);
     }
     else
     {
-        fLocal1 = sub_00000001436FEBE0((Object_1436FEBE0*)pArg3);
+        fLocal1 = sub_00000001436FEBE0((Object_1436FEBE0*)tgt);
     }
-    Object_143727870 tLocal2;
-    Vec_1436ECCB0(&tLocal2, fLocal1, sub_00000001436FE960(pArg2) < sub_00000001436FE960(pArg3) ? sub_00000001436FE960(pArg2) : sub_00000001436FE960(pArg3));
-    float fLocal3 = sub_00000001436FEA80(pArg3) - tLocal2.f00;
-    float fLocal4 = sub_00000001436FEAF0(pArg3);
-    float fLocal5 = sub_00000001436FEAF0(pArg2);
+    Object_143727870 size;
+    Vec_1436ECCB0(&size, fLocal1, sub_00000001436FE960(src) < sub_00000001436FE960(tgt) ? sub_00000001436FE960(src) : sub_00000001436FE960(tgt));
+    float fLocal3 = sub_00000001436FEA80(tgt) - size.f00;
+    float fLocal4 = sub_00000001436FEAF0(tgt);
+    float fLocal5 = sub_00000001436FEAF0(src);
     float fLocal6 = ((Object_143727870_1*)sub_0000000140539080(&fLocal5, &fLocal4, &fLocal3))->f00;
-    float fLocal7 = sub_00000001436FEAC0(pArg3) - tLocal2.f04;
-    float fLocal8 = sub_00000001436FEB30(pArg3);
-    float fLocal9 = sub_00000001436FEB30(pArg2);
+    float fLocal7 = sub_00000001436FEAC0(tgt) - size.f04;
+    float fLocal8 = sub_00000001436FEB30(tgt);
+    float fLocal9 = sub_00000001436FEB30(src);
     float fLocal10 = ((Object_143727870_1*)sub_0000000140539080(&fLocal9, &fLocal8, &fLocal7))->f00;
     void* pLocal12;
     void* pLocal11 = ((Object_143727870_2*)Vec_1436F0A00(&pLocal12, fLocal6, fLocal10))->p00;
-    void* pLocal13 = (void*)(*(long long*)((char*)&tLocal2 + 0));
+    void* pLocal13 = (void*)(*(long long*)((char*)&size + 0));
     sub_00000001436FBAC0(pArg1, pLocal11, pLocal13);
     return pArg1;
 }

@@ -81,36 +81,36 @@ struct Modes_1436EC520
 // 0x00000001436EC520
 Ret_1436EC520 Owner_1436EC520::sub_00000001436EC520()
 {
-    Object_1436EC520 tLocal1 = {};
+    Object_1436EC520 info = {};
     Object_1436EC520_2 tLocal3 = {};
-    tLocal1.n00 = 104;
-    if (!GetMonitorInfoW(sub_00000001436FEB50(this), &tLocal1))
+    info.n00 = 104;
+    if (!GetMonitorInfoW(sub_00000001436FEB50(this), &info))
     {
         return {};
     }
-    Object_1436EC520_1 tLocal2 = {};
-    tLocal2.n44 = 220;
-    if (!EnumDisplaySettingsW(&tLocal3, -1, &tLocal2))
+    Object_1436EC520_1 devmode = {};
+    devmode.n44 = 220;
+    if (!EnumDisplaySettingsW(&tLocal3, -1, &devmode))
     {
         return {};
     }
-    Ret_1436EC520 tLocal4 = { this, (int)tLocal2.nAC, (int)tLocal2.nB0, (int)tLocal2.nA8, (int)tLocal2.nB8 };
-    Modes_1436EC520 tLocal5;
-    if (!sub_00000001436F3240(this, &tLocal5, 0))
+    Ret_1436EC520 currentMode = { this, (int)devmode.nAC, (int)devmode.nB0, (int)devmode.nA8, (int)devmode.nB8 };
+    Modes_1436EC520 availableDisplayModes;
+    if (!sub_00000001436F3240(this, &availableDisplayModes, 0))
     {
         return {};
     }
-    if (sub_00000001436F2F90((Object_1436F2F90*)(&tLocal4)))
+    if (sub_00000001436F2F90((Object_1436F2F90*)(&currentMode)))
     {
-        Ret_1436EC520 tLocal6 = tLocal4;
-        ++tLocal6.n14;
-        void* pLocal7 = sub_00000001436FF880(&tLocal5);
-        void* pLocal8 = sub_00000001436FF690(&tLocal5);
-        void* pLocal9 = sub_00000001436FB150(pLocal8, pLocal7, &tLocal6);
-        if (pLocal9 != sub_00000001436FF880(&tLocal5))
+        Ret_1436EC520 dupMode = currentMode;
+        ++dupMode.n14;
+        void* pLocal7 = sub_00000001436FF880(&availableDisplayModes);
+        void* pLocal8 = sub_00000001436FF690(&availableDisplayModes);
+        void* it = sub_00000001436FB150(pLocal8, pLocal7, &dupMode);
+        if (it != sub_00000001436FF880(&availableDisplayModes))
         {
-            return tLocal6;
+            return dupMode;
         }
     }
-    return tLocal4;
+    return currentMode;
 }

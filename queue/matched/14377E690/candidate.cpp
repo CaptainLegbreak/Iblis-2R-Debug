@@ -9,7 +9,7 @@ struct Object_14377E690
 void* sub_000000014377BAE0(void*, void*, void*, void*, void*);   // 0x000000014377BAE0
 
 // 0x000000014377E690
-void* sub_000000014377E690(Object_14377E690* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5)
+void* sub_000000014377E690(Object_14377E690* dst, void* len, void* pArg3, void* pArg4, void* pArg5)
 {
-    return sub_000000014377BAE0(pArg1->p00, pArg2, pArg3, pArg4, pArg5);
+    return sub_000000014377BAE0(dst->p00, len, pArg3, pArg4, pArg5);
 }

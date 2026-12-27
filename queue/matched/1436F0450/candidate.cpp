@@ -42,7 +42,9 @@ void* sub_0000000140539230(Object_140539230*, int, int);   // 0x0000000140539230
 // iblis: differs structs passed by value are written the way the compiler passes them
 void* sub_00000001436FB460(void*);   // 0x00000001436FB460
 void sub_00000001436FC0A0(void*, void*);   // 0x00000001436FC0A0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001436FC1A0(void*);   // 0x00000001436FC1A0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001436FC470(void*);   // 0x00000001436FC470
 void* sub_00000001436FF670(void*);   // 0x00000001436FF670
 void sub_00000001436FF6B0(void*);   // 0x00000001436FF6B0
@@ -82,37 +84,37 @@ void* sub_00000001436F4160(void*, Point_140539230);   // 0x00000001436F4160
 // iblis: differs its class is passed by value
 
 // 0x00000001436F0450
-void* sub_00000001436F0450(void* pArg1, unsigned int nArg2, void* pArg3, int nArg4, Offset_1436F0450 tArg5)
+void* sub_00000001436F0450(void* imageArray, unsigned int numImages, void* pArg3, int fps, Offset_1436F0450 hotspot)
 {
-    Frames_1436FC1A0 tLocal3;
-    sub_00000001436FFCB0(&tLocal3, (void*)(unsigned long long)nArg2);
-    unsigned int nLocal4 = 0;
-    for (; nLocal4 < nArg2; ++nLocal4)
+    Frames_1436FC1A0 cursorImages;
+    sub_00000001436FFCB0(&cursorImages, (void*)(unsigned long long)numImages);
+    unsigned int n = 0;
+    for (; n < numImages; ++n)
     {
-        void* pLocal5 = &((Object_1436F0450_1*)pArg1)[nLocal4].n00;
-        void* pLocal8 = sub_00000001436F4160(pLocal5, { (int)tArg5.f00, (int)tArg5.f04 });
-        if (pLocal8)
+        void* image = &((Object_1436F0450_1*)imageArray)[n].n00;
+        void* cursor = sub_00000001436F4160(image, { (int)hotspot.f00, (int)hotspot.f04 });
+        if (cursor)
         {
-            sub_00000001436FF9D0(&tLocal3, &pLocal8);
+            sub_00000001436FF9D0(&cursorImages, &cursor);
         }
         else
         {
-            void* pLocal9 = &tLocal3;
+            void* pLocal9 = &cursorImages;
             Object_1436F0450_3* pLocal10 = (Object_1436F0450_3*)sub_00000001436FF670(pLocal9);
             void* pLocal11 = sub_00000001436FF850(pLocal9);
             for (; pLocal10 != pLocal11; pLocal10 = (Object_1436F0450_3*)(&pLocal10->n08))
             {
-                void* pLocal12 = pLocal10->p00;
-                DestroyCursor(pLocal12);
+                void* cursorImage = pLocal10->p00;
+                DestroyCursor(cursorImage);
             }
-            sub_00000001436FF6B0(&tLocal3);
+            sub_00000001436FF6B0(&cursorImages);
             break;
         }
     }
-    void* pLocal13 = 0;
-    if (!sub_00000001436FF7B0(&tLocal3))
+    void* result = 0;
+    if (!sub_00000001436FF7B0(&cursorImages))
     {
-        pLocal13 = new Cursor_1436F0450{ (Frames_1436FC1A0&&)*(Frames_1436FC1A0*)sub_00000001436FB460(&tLocal3), 1000 / (unsigned int)nArg4 };
+        result = new Cursor_1436F0450{ (Frames_1436FC1A0&&)*(Frames_1436FC1A0*)sub_00000001436FB460(&cursorImages), 1000 / (unsigned int)fps };
     }
-    return pLocal13;
+    return result;
 }

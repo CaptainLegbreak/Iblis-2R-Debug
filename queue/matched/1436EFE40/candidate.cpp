@@ -37,37 +37,37 @@ void* sub_00000001436F4130(int*);   // 0x00000001436F4130
 void* sub_00000001436FEB60(void*);   // 0x00000001436FEB60
 
 // 0x00000001436EFE40
-void sub_00000001436EFE40(void* pArg1, void* pArg2)
+void sub_00000001436EFE40(void* pArg1, void* text)
 {
-    void* pLocal1 = GetDlgItem(sub_00000001436FEB60(pArg1), 1001);
-    int nLocal2 = MultiByteToWideChar(0xFDE9, 0, pArg2, -1, 0, 0);
-    void* pLocal3 = _alloca((long long)nLocal2 << 1);
-    MultiByteToWideChar(0xFDE9, 0, pArg2, -1, pLocal3, nLocal2);
-    SetWindowTextW(pLocal1, pLocal3);
-    int nLocal4 = 1;
-    unsigned int nLocal5 = 0;
-    for (; (char)((unsigned char*)pArg2)[nLocal5]; ++nLocal5)
+    void* status = GetDlgItem(sub_00000001436FEB60(pArg1), 1001);
+    int requiredChars = MultiByteToWideChar(0xFDE9, 0, text, -1, 0, 0);
+    void* utf16Text = _alloca((long long)requiredChars << 1);
+    MultiByteToWideChar(0xFDE9, 0, text, -1, utf16Text, requiredChars);
+    SetWindowTextW(status, utf16Text);
+    int lineCount = 1;
+    unsigned int currIdx = 0;
+    for (; (char)((unsigned char*)text)[currIdx]; ++currIdx)
     {
-        if ((char)((unsigned char*)pArg2)[nLocal5] == 10)
+        if ((char)((unsigned char*)text)[currIdx] == 10)
         {
-            ++nLocal4;
+            ++lineCount;
         }
     }
-    void* pLocal6 = SendMessageW(pLocal1, 49, 0, 0);
+    void* pLocal6 = SendMessageW(status, 49, 0, 0);
     Object_1436EFE40 tLocal7;
     GetObjectW(pLocal6, 92, &tLocal7);
     Object_1436EFE40_1 tLocal8;
     tLocal8 = *(Object_1436EFE40_1*)(&tLocal7);
     int nLocal9 = (int)(long long)sub_00000001436F4130((int*)(&tLocal8));
-    int nLocal10 = nLocal4 * nLocal9;
-    Object_1436EFE40_3 tLocal11;
-    GetWindowRect(pLocal1, &tLocal11);
-    int nLocal12 = nLocal10 - (tLocal11.n0C - tLocal11.n04);
-    if (!nLocal12)
+    int textHeightPixels = lineCount * nLocal9;
+    Object_1436EFE40_3 statusRect;
+    GetWindowRect(status, &statusRect);
+    int textHeightDiff = textHeightPixels - (statusRect.n0C - statusRect.n04);
+    if (!textHeightDiff)
     {
         return;
     }
-    SetWindowPos(pLocal1, 0, 0, 0, tLocal11.n08 - tLocal11.n00, nLocal10, 6);
-    GetWindowRect(sub_00000001436FEB60(pArg1), &tLocal11.n10);
-    SetWindowPos(sub_00000001436FEB60(pArg1), 0, 0, 0, tLocal11.n18 - tLocal11.n10, tLocal11.n1C - tLocal11.n14 + nLocal12, 6);
+    SetWindowPos(status, 0, 0, 0, statusRect.n08 - statusRect.n00, textHeightPixels, 6);
+    GetWindowRect(sub_00000001436FEB60(pArg1), &statusRect.n10);
+    SetWindowPos(sub_00000001436FEB60(pArg1), 0, 0, 0, statusRect.n18 - statusRect.n10, statusRect.n1C - statusRect.n14 + textHeightDiff, 6);
 }

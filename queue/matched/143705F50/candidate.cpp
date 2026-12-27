@@ -17,9 +17,9 @@ struct Object_143705F50
 // 0x0000000143705F50
 void* sub_0000000143705F50()
 {
-    Object_143705F50 tLocal1;
-    tLocal1.n00 = 64;
-    __stosb((unsigned char*)(&tLocal1.n04), 0, 60);
-    GlobalMemoryStatusEx(&tLocal1);
-    return (void*)((char*)tLocal1.p28 - (char*)tLocal1.p30);
+    Object_143705F50 memEx;
+    memEx.n00 = 64;
+    __stosb((unsigned char*)(&memEx.n04), 0, 60);
+    GlobalMemoryStatusEx(&memEx);
+    return (void*)((char*)memEx.p28 - (char*)memEx.p30);
 }

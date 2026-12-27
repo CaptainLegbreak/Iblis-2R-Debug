@@ -17,30 +17,30 @@ unsigned long long SStrLen(char const*);   // 0x00000001403B7930
 void* sub_00000001405E4700(void*, int);   // 0x00000001405E4700
 
 // 0x00000001437035F0
-void* sub_00000001437035F0(Object_1437035F0* pArg1)
+void* sub_00000001437035F0(Object_1437035F0* path)
 {
-    void* pLocal1 = (void*)SStrLen((char const*)pArg1);
-    if (pLocal1 < (void*)2)
+    void* length = (void*)SStrLen((char const*)path);
+    if (length < (void*)2)
         return nullptr;
-    if (pArg1->ac00[1] == 58)
+    if (path->ac00[1] == 58)
     {
-        if (pArg1->ac00[2] == 92 || pArg1->ac00[2] == 47)
+        if (path->ac00[2] == 92 || path->ac00[2] == 47)
             return (void*)3;
         else
             return (void*)2;
     }
-    if ((pArg1->ac00[0] == 92 || pArg1->ac00[0] == 47) && pArg1->ac00[0] == pArg1->ac00[1])
+    if ((path->ac00[0] == 92 || path->ac00[0] == 47) && path->ac00[0] == path->ac00[1])
     {
-        Object_1437035F0_1* pLocal2 = (Object_1437035F0_1*)(&pArg1->n01);
-        for (int nLocal3 = 0; nLocal3 < 2; ++nLocal3)
+        Object_1437035F0_1* curr = (Object_1437035F0_1*)(&path->n01);
+        for (int loop = 0; loop < 2; ++loop)
         {
-            if (pLocal2)
-                pLocal2 = (Object_1437035F0_1*)sub_00000001405E4700(&pLocal2->n01, pArg1->ac00[0]);
+            if (curr)
+                curr = (Object_1437035F0_1*)sub_00000001405E4700(&curr->n01, path->ac00[0]);
         }
-        if (pLocal2)
-            return (void*)((long long)(&pLocal2->n01) - (long long)pArg1);
+        if (curr)
+            return (void*)((long long)(&curr->n01) - (long long)path);
         else
-            return pLocal1;
+            return length;
     }
     return nullptr;
 }

@@ -15,16 +15,16 @@ void* bcStrCat(void*, void*, void*);   // 0x0000000143776B80
 void* sub_000000014377EC50(void*, int);   // 0x000000014377EC50
 
 // 0x000000014377DE10
-void* sub_000000014377DE10(Object_14377DE10* pArg1, void* pArg2, void* pArg3, void* pArg4)
+void* sub_000000014377DE10(Object_14377DE10* dst, void* dstLen, void* value, void* valueStrLen)
 {
-    if (pArg2 > nullptr)
-        bcStrCopy(pArg1, pArg2, (void*)"\"");
-    if (pArg2 > (void*)1)
+    if (dstLen > nullptr)
+        bcStrCopy(dst, dstLen, (void*)"\"");
+    if (dstLen > (void*)1)
     {
-        int nLocal1 = sub_00000001404E41B0(8, 1);
-        if (pArg4 == (void*)-1)
-            sub_000000014377EC50(&nLocal1, 4);
-        sub_000000014160D0D0(pArg3, pArg4, &pArg1->n01, (char*)pArg2 - 1, nullptr, nLocal1);
+        int options = sub_00000001404E41B0(8, 1);
+        if (valueStrLen == (void*)-1)
+            sub_000000014377EC50(&options, 4);
+        sub_000000014160D0D0(value, valueStrLen, &dst->n01, (char*)dstLen - 1, nullptr, options);
     }
-    return bcStrCat(pArg1, pArg2, (void*)"\"");
+    return bcStrCat(dst, dstLen, (void*)"\"");
 }

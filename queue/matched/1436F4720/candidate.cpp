@@ -14,8 +14,8 @@ extern "C" __declspec(dllimport) void UnhookWindowsHookEx(void*);
 // 0x00000001436F4720
 void sub_00000001436F4720()
 {
-    bool bLocal1 = g_000000014B085C82 || g_000000014B085C83;
-    if (bLocal1)
+    bool enable = g_000000014B085C82 || g_000000014B085C83;
+    if (enable)
     {
         if (!g_000000014B085C88)
             g_000000014B085C88 = SetWindowsHookExW(13, (void*)sub_00000001436F4620, GetModuleHandleW(0), 0);

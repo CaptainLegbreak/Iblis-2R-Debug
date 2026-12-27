@@ -9,14 +9,14 @@ struct Object_1436FDA00
 };
 
 // 0x00000001436FDA00
-int sub_00000001436FDA00(void* pArg1, void* pArg2, void* pArg3, void* pArg4, Object_1436FDA00* pArg5)
+int sub_00000001436FDA00(void* pArg1, void* hMonitor, void* pArg3, void* pArg4, Object_1436FDA00* dwData)
 {
-    Object_1436FDA00* pLocal1 = pArg5;
-    if (pLocal1->n08 == pLocal1->n10)
+    Object_1436FDA00* data = dwData;
+    if (data->n08 == data->n10)
     {
-        pLocal1->p00 = pArg2;
+        data->p00 = hMonitor;
         return 0;
     }
-    ++pLocal1->n08;
+    ++data->n08;
     return 1;
 }

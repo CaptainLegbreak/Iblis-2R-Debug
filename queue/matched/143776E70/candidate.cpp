@@ -12,36 +12,37 @@ struct Object_143776E70_1
 };
 
 bool bcToHexChar(int, unsigned char);   // 0x0000000143776E00
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143776E70
-long long sub_0000000143776E70(void* pArg1, unsigned long long nArg2, void* pArg3, unsigned long long nArg4)
+long long sub_0000000143776E70(void* dst, unsigned long long dstLen, void* src, unsigned long long srcLen)
 {
-    long long nLocal1 = nArg4 << 1;
-    if (!pArg1 || !nArg2)
+    long long expectedLen = srcLen << 1;
+    if (!dst || !dstLen)
     {
-        return nLocal1;
+        return expectedLen;
     }
-    unsigned long long nLocal2 = (unsigned long long)pArg1;
-    void* pLocal3 = (char*)pArg1 + nArg2 + -1;
-    unsigned long long nLocal4 = 0;
-    for (; (void*)nLocal2 < pLocal3 && nLocal4 < nArg4; ++nLocal4)
+    unsigned long long p = (unsigned long long)dst;
+    void* dstEnd = (char*)dst + dstLen + -1;
+    unsigned long long i = 0;
+    for (; (void*)p < dstEnd && i < srcLen; ++i)
     {
-        if ((long long)((char*)pLocal3 - nLocal2) < 2)
+        if ((long long)((char*)dstEnd - p) < 2)
         {
             break;
         }
-        ((Object_143776E70*)nLocal2)->n00 = (unsigned char)bcToHexChar((((Object_143776E70_1*)((char*)pArg3 + nLocal4))->n00 & 240) >> 4, 0);
-        ++nLocal2;
-        ((Object_143776E70*)nLocal2)->n00 = (unsigned char)bcToHexChar(((Object_143776E70_1*)((char*)pArg3 + nLocal4))->n00 & 15, 0);
-        ++nLocal2;
+        ((Object_143776E70*)p)->n00 = (unsigned char)bcToHexChar((((Object_143776E70_1*)((char*)src + i))->n00 & 240) >> 4, 0);
+        ++p;
+        ((Object_143776E70*)p)->n00 = (unsigned char)bcToHexChar(((Object_143776E70_1*)((char*)src + i))->n00 & 15, 0);
+        ++p;
     }
-    if ((void*)nLocal2 != (char*)pArg1 + nLocal1)
+    if ((void*)p != (char*)dst + expectedLen)
     {
-        ((unsigned char*)pArg1)[0] = 0;
+        ((unsigned char*)dst)[0] = 0;
     }
     else
     {
-        ((Object_143776E70*)nLocal2)->n00 = 0;
+        ((Object_143776E70*)p)->n00 = 0;
     }
-    return nLocal1;
+    return expectedLen;
 }

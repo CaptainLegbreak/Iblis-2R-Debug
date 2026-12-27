@@ -26,13 +26,13 @@ int sub_00000001436FEAE0(void*);   // 0x00000001436FEAE0
 int sub_00000001436FEB10(void*);   // 0x00000001436FEB10
 
 // 0x00000001436EEC40
-void sub_00000001436EEC40(void* pArg1, void* pArg2)
+void sub_00000001436EEC40(void* pArg1, void* bounds)
 {
     Object_1436EEC40 tLocal1;
-    tLocal1.n00 = sub_00000001436FEAE0(pArg2);
-    tLocal1.n04 = sub_00000001436FEB10(pArg2);
-    tLocal1.n08 = sub_00000001436FEA60(pArg2);
-    tLocal1.n0C = sub_00000001436FEAA0(pArg2);
+    tLocal1.n00 = sub_00000001436FEAE0(bounds);
+    tLocal1.n04 = sub_00000001436FEB10(bounds);
+    tLocal1.n08 = sub_00000001436FEA60(bounds);
+    tLocal1.n0C = sub_00000001436FEAA0(bounds);
     ((Object_1436EEC40_1*)sub_00000001436F34F0(pArg1))->t4C = tLocal1;
     if (sub_00000001436ED990(pArg1))
         sub_00000001436ED300(pArg1, 1);

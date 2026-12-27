@@ -44,42 +44,42 @@ extern "C" __declspec(dllimport) void GetProcessTimes(void*, void*, void*, void*
 extern "C" __declspec(dllimport) void* OpenProcess(int, int, int);
 
 // 0x0000000143705950
-int sub_0000000143705950(int nArg1)
+int sub_0000000143705950(int pid)
 {
-    void* pLocal1 = sub_0000000143A45001(2, 0);
-    if (pLocal1 == (void*)-1)
+    void* hSnapShot = sub_0000000143A45001(2, 0);
+    if (hSnapShot == (void*)-1)
         return 0;
-    int nLocal2 = 0;
-    Object_143705950 tLocal3;
-    tLocal3.n00 = 568;
-    if (sub_0000000143A45007(pLocal1, &tLocal3))
+    int parentPID = 0;
+    Object_143705950 procEntry;
+    procEntry.n00 = 568;
+    if (sub_0000000143A45007(hSnapShot, &procEntry))
     {
         do
         {
-            if (nArg1 == tLocal3.n08)
+            if (pid == procEntry.n08)
             {
-                nLocal2 = tLocal3.n20;
+                parentPID = procEntry.n20;
                 break;
             }
-        } while (sub_0000000143A4500D(pLocal1, &tLocal3));
+        } while (sub_0000000143A4500D(hSnapShot, &procEntry));
     }
-    CloseHandle(pLocal1);
-    void* pLocal4 = OpenProcess(0x410, 0, nLocal2);
-    if (!pLocal4)
+    CloseHandle(hSnapShot);
+    void* parentHandle = OpenProcess(0x410, 0, parentPID);
+    if (!parentHandle)
         return 0;
-    Object_143705950_1 tLocal5;
-    void* pLocal6;
-    GetProcessTimes(GetCurrentProcess(), &tLocal5, &pLocal6, &pLocal6, &pLocal6);
-    Object_143705950_2 tLocal7;
-    GetProcessTimes(pLocal4, &tLocal7, &pLocal6, &pLocal6, &pLocal6);
-    Object_143705950_3 tLocal8;
-    tLocal8.n00 = tLocal5.n00;
-    tLocal8.n04 = tLocal5.n04;
-    Object_143705950_4 tLocal9;
-    tLocal9.n00 = tLocal7.n00;
-    tLocal9.n04 = tLocal7.n04;
-    if (*(unsigned long long*)&tLocal9 > *(unsigned long long*)&tLocal8)
-        nLocal2 = 0;
-    CloseHandle(pLocal4);
-    return nLocal2;
+    Object_143705950_1 myTime;
+    void* dummyTime;
+    GetProcessTimes(GetCurrentProcess(), &myTime, &dummyTime, &dummyTime, &dummyTime);
+    Object_143705950_2 parentTime;
+    GetProcessTimes(parentHandle, &parentTime, &dummyTime, &dummyTime, &dummyTime);
+    Object_143705950_3 mySimpleTime;
+    mySimpleTime.n00 = myTime.n00;
+    mySimpleTime.n04 = myTime.n04;
+    Object_143705950_4 parentSimpleTime;
+    parentSimpleTime.n00 = parentTime.n00;
+    parentSimpleTime.n04 = parentTime.n04;
+    if (*(unsigned long long*)&parentSimpleTime > *(unsigned long long*)&mySimpleTime)
+        parentPID = 0;
+    CloseHandle(parentHandle);
+    return parentPID;
 }

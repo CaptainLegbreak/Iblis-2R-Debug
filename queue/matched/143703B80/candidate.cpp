@@ -11,19 +11,19 @@ void* sub_00000001437035F0(Object_1437035F0*);   // 0x00000001437035F0
 void* sub_00000001437042F0(void*);   // 0x00000001437042F0
 
 // 0x0000000143703B80
-void sub_0000000143703B80(void* pArg1)
+void sub_0000000143703B80(void* buffer)
 {
-    void* pLocal1 = sub_00000001437042F0(pArg1);
-    if (pLocal1 == pArg1)
+    void* filename = sub_00000001437042F0(buffer);
+    if (filename == buffer)
     {
-        ((unsigned char*)pLocal1)[0] = 0;
+        ((unsigned char*)filename)[0] = 0;
         return;
     }
-    unsigned long long nLocal2 = (unsigned long long)sub_00000001437035F0((Object_1437035F0*)pArg1);
-    if (pLocal1 < (char*)pArg1 + nLocal2)
+    unsigned long long rootchars = (unsigned long long)sub_00000001437035F0((Object_1437035F0*)buffer);
+    if (filename < (char*)buffer + rootchars)
     {
-        ((Object_143703B80*)((char*)pArg1 + nLocal2))->n00 = 0;
+        ((Object_143703B80*)((char*)buffer + rootchars))->n00 = 0;
         return;
     }
-    ((unsigned char*)pLocal1)[0] = 0;
+    ((unsigned char*)filename)[0] = 0;
 }

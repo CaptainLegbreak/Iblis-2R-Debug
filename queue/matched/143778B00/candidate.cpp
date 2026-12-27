@@ -4,21 +4,21 @@ void* sub_00000001436FF570(char);   // 0x00000001436FF570
 bool sub_000000014377FE40(char);   // 0x000000014377FE40
 
 // 0x0000000143778B00
-void* sub_0000000143778B00(unsigned char* pArg1, unsigned char* pArg2)
+void* sub_0000000143778B00(unsigned char* dst, unsigned char* dstEnd)
 {
-    unsigned char* pLocal1 = pArg2;
-    while (pLocal1 > pArg1 && sub_000000014377FE40(pLocal1[-1]))
+    unsigned char* truncateEnd = dstEnd;
+    while (truncateEnd > dst && sub_000000014377FE40(truncateEnd[-1]))
     {
-        --pLocal1;
+        --truncateEnd;
     }
-    if (pLocal1 > pArg1)
+    if (truncateEnd > dst)
     {
-        long long nLocal2 = (long long)sub_00000001436FF570(pLocal1[-1]);
-        if ((unsigned long long)nLocal2 > 1)
+        long long sequenceLength = (long long)sub_00000001436FF570(truncateEnd[-1]);
+        if ((unsigned long long)sequenceLength > 1)
         {
-            --pLocal1;
-            if ((unsigned long long)((long long)pLocal1 + nLocal2) > (unsigned long long)pArg2)
-                return (void*)((long long)pArg2 - (long long)pLocal1);
+            --truncateEnd;
+            if ((unsigned long long)((long long)truncateEnd + sequenceLength) > (unsigned long long)dstEnd)
+                return (void*)((long long)dstEnd - (long long)truncateEnd);
         }
     }
     return nullptr;

@@ -8,8 +8,8 @@ struct Object_14372ACF0
 };
 
 // 0x000000014372ACF0
-unsigned short sub_000000014372ACF0(Object_14372ACF0* pArg1)
+unsigned short sub_000000014372ACF0(Object_14372ACF0* edid)
 {
-    unsigned short nLocal1 = (unsigned short)(pArg1->n08 << 8 | pArg1->n08 >> 8);
-    return nLocal1;
+    unsigned short manufacturer_id = (unsigned short)(edid->n08 << 8 | edid->n08 >> 8);
+    return manufacturer_id;
 }

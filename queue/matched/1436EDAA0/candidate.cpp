@@ -6,6 +6,6 @@ extern "C" __declspec(dllimport) int GetWindowLongW(void*, int);
 // 0x00000001436EDAA0
 bool sub_00000001436EDAA0(void* pArg1)
 {
-    int nLocal1 = GetWindowLongW(sub_0000000140340ED0(pArg1), -16);
-    return (nLocal1 & 0x40000) != 0;
+    int style = GetWindowLongW(sub_0000000140340ED0(pArg1), -16);
+    return (style & 0x40000) != 0;
 }

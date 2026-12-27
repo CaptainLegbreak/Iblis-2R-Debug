@@ -1,7 +1,7 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 // 0x00000001437478E0
-bool sub_00000001437478E0(void** pArg1)
+bool sub_00000001437478E0(void** file)
 {
-    return *pArg1 != (void*)-1;
+    return *file != (void*)-1;
 }

@@ -9,15 +9,15 @@ struct Object_143747640
 void sub_00000001437476C0(void*, void*);   // 0x00000001437476C0
 
 // 0x0000000143747640
-void* sub_0000000143747640(Object_143747640* pArg1, long long nArg2, short nArg3)
+void* sub_0000000143747640(Object_143747640* s, long long n, short c)
 {
-    Object_143747640* pLocal1 = pArg1;
-    while (nArg2 != 0)
+    Object_143747640* result = s;
+    while (n != 0)
     {
-        Object_143747640* pLocal2 = pArg1;
-        sub_00000001437476C0(pLocal2, &nArg3);
-        ++pArg1;
-        --nArg2;
+        Object_143747640* pLocal2 = s;
+        sub_00000001437476C0(pLocal2, &c);
+        ++s;
+        --n;
     }
-    return pLocal1;
+    return result;
 }

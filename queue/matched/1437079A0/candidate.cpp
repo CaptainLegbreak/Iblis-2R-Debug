@@ -10,8 +10,8 @@ struct Object_1437079A0
 
 
 // 0x00000001437079A0
-void sub_00000001437079A0(int nArg1)
+void sub_00000001437079A0(int cpuIndex)
 {
-    unsigned int nLocal1 = 1 << nArg1;
-    SetThreadAffinityMask(GetCurrentThread(), &((Object_1437079A0*)((unsigned long long)nLocal1))->n00);
+    unsigned int dwThreadAffinityMask = 1 << cpuIndex;
+    SetThreadAffinityMask(GetCurrentThread(), &((Object_1437079A0*)((unsigned long long)dwThreadAffinityMask))->n00);
 }

@@ -31,18 +31,18 @@ void* sub_0000000143701500(void*);   // 0x0000000143701500
 void* sub_0000000143701560(void*);   // 0x0000000143701560
 
 // 0x0000000143701BD0
-void sub_0000000143701BD0(Object_143701BD0_1* pArg1, long long nArg2)
+void sub_0000000143701BD0(Object_143701BD0_1* sysTime, long long deltaSeconds)
 {
     long long nLocal1 = (long long)sub_0000000143701560(nullptr);
-    long long nLocal2 = nArg2;
-    nArg2 = nLocal2 + nLocal1;
-    Object_143701BD0* pLocal3 = (Object_143701BD0*)sub_0000000143701500(&nArg2);
-    pArg1->n00 = (short)(pLocal3->n14 + 0x76C);
-    pArg1->n02 = (short)(pLocal3->n10 + 1);
-    pArg1->n04 = pLocal3->n18;
-    pArg1->n06 = pLocal3->n0C;
-    pArg1->n08 = pLocal3->n08;
-    pArg1->n0A = pLocal3->n04;
-    pArg1->n0C = (short)pLocal3->n00;
-    pArg1->n0E = (short)(pLocal3->n00 * 1000);
+    long long nLocal2 = deltaSeconds;
+    deltaSeconds = nLocal2 + nLocal1;
+    Object_143701BD0* t = (Object_143701BD0*)sub_0000000143701500(&deltaSeconds);
+    sysTime->n00 = (short)(t->n14 + 0x76C);
+    sysTime->n02 = (short)(t->n10 + 1);
+    sysTime->n04 = t->n18;
+    sysTime->n06 = t->n0C;
+    sysTime->n08 = t->n08;
+    sysTime->n0A = t->n04;
+    sysTime->n0C = (short)t->n00;
+    sysTime->n0E = (short)(t->n00 * 1000);
 }

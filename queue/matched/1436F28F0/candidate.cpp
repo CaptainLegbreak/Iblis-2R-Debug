@@ -58,92 +58,92 @@ void* sub_00000001436FCA30(void*);   // 0x00000001436FCA30
 bool sub_0000000143729BB0(Object_143729BB0*);   // 0x0000000143729BB0
 
 // 0x00000001436F28F0
-void* sub_00000001436F28F0(void* pArg1, void* pArg2)
+void* sub_00000001436F28F0(void* pArg1, void* monitor)
 {
-    Object_1436F28F0 tLocal1;
-    tLocal1.n48 = 104;
-    if (!GetMonitorInfoW(pArg2, &tLocal1.n48))
+    Object_1436F28F0 devIfc;
+    devIfc.n48 = 104;
+    if (!GetMonitorInfoW(monitor, &devIfc.n48))
     {
         sub_00000001436F9180(pArg1, 0);
         return pArg1;
     }
-    tLocal1.nB8 = 840;
-    __stosb((unsigned char*)(&tLocal1.nBC), 0, 836);
-    if (!EnumDisplayDevicesW(&tLocal1.n70, 0, &tLocal1.nB8, 1))
+    devIfc.nB8 = 840;
+    __stosb((unsigned char*)(&devIfc.nBC), 0, 836);
+    if (!EnumDisplayDevicesW(&devIfc.n70, 0, &devIfc.nB8, 1))
     {
         sub_00000001436F9180(pArg1, 0);
         return pArg1;
     }
-    void* pLocal2 = SetupDiCreateDeviceInfoList(0, 0);
-    if (pLocal2 == (void*)-1)
+    void* devInfo = SetupDiCreateDeviceInfoList(0, 0);
+    if (devInfo == (void*)-1)
     {
         sub_00000001436F9180(pArg1, 0);
         return pArg1;
     }
-    Object_1436F28F0_1 tLocal3;
+    Object_1436F28F0_1 scope_guard_0;
     void* pLocal4;
-    sub_00000001436FB340(&tLocal3, sub_00000001436FB8D0(&pLocal4, &pLocal2));
-    tLocal1.n00 = 32;
-    __stosb((unsigned char*)(&tLocal1.n04), 0, 28);
-    if (!SetupDiOpenDeviceInterfaceW(pLocal2, &tLocal1.n200, 0, &tLocal1))
+    sub_00000001436FB340(&scope_guard_0, sub_00000001436FB8D0(&pLocal4, &devInfo));
+    devIfc.n00 = 32;
+    __stosb((unsigned char*)(&devIfc.n04), 0, 28);
+    if (!SetupDiOpenDeviceInterfaceW(devInfo, &devIfc.n200, 0, &devIfc))
     {
         sub_00000001436F9180(pArg1, 0);
-        sub_00000001436FC390(&tLocal3);
+        sub_00000001436FC390(&scope_guard_0);
         return pArg1;
     }
-    tLocal1.n20 = 32;
-    __stosb((unsigned char*)(&tLocal1.n24), 0, 28);
-    if (!SetupDiGetDeviceInterfaceDetailW(pLocal2, &tLocal1, 0, 0, 0, &tLocal1.n20) && GetLastError() != 122)
+    devIfc.n20 = 32;
+    __stosb((unsigned char*)(&devIfc.n24), 0, 28);
+    if (!SetupDiGetDeviceInterfaceDetailW(devInfo, &devIfc, 0, 0, 0, &devIfc.n20) && GetLastError() != 122)
     {
         sub_00000001436F9180(pArg1, 0);
-        sub_00000001436FC390(&tLocal3);
+        sub_00000001436FC390(&scope_guard_0);
         return pArg1;
     }
-    void* pLocal5 = SetupDiOpenDevRegKey(pLocal2, &tLocal1.n20, 1, 0, 1, 0x20019);
-    if (pLocal5 == (void*)-1)
+    void* key = SetupDiOpenDevRegKey(devInfo, &devIfc.n20, 1, 0, 1, 0x20019);
+    if (key == (void*)-1)
     {
         sub_00000001436F9180(pArg1, 0);
-        sub_00000001436FC390(&tLocal3);
+        sub_00000001436FC390(&scope_guard_0);
         return pArg1;
     }
-    Object_1436F28F0_2 tLocal6;
+    Object_1436F28F0_2 scope_guard_1;
     void* pLocal7;
-    sub_00000001436FB300(&tLocal6, sub_00000001436FB7F0(&pLocal7, &pLocal5));
-    unsigned int nLocal8;
-    if (RegQueryValueExW(pLocal5, (void*)L"EDID", 0, 0, 0, &nLocal8))
+    sub_00000001436FB300(&scope_guard_1, sub_00000001436FB7F0(&pLocal7, &key));
+    unsigned int edidSize;
+    if (RegQueryValueExW(key, (void*)L"EDID", 0, 0, 0, &edidSize))
     {
         sub_00000001436F9180(pArg1, 0);
-        sub_00000001436FC350(&tLocal6);
-        sub_00000001436FC390(&tLocal3);
+        sub_00000001436FC350(&scope_guard_1);
+        sub_00000001436FC390(&scope_guard_0);
         return pArg1;
     }
-    void* pLocal9;
-    sub_00000001404909C0(&pLocal9, (void*)(unsigned long long)nLocal8);
-    void* pLocal10 = sub_0000000140491150(&pLocal9);
-    void* pLocal11 = pLocal5;
-    if (RegQueryValueExW(pLocal11, (void*)L"EDID", 0, 0, pLocal10, &nLocal8))
+    void* edidBuffer;
+    sub_00000001404909C0(&edidBuffer, (void*)(unsigned long long)edidSize);
+    void* pLocal10 = sub_0000000140491150(&edidBuffer);
+    void* pLocal11 = key;
+    if (RegQueryValueExW(pLocal11, (void*)L"EDID", 0, 0, pLocal10, &edidSize))
     {
         sub_00000001436F9180(pArg1, 0);
-        sub_0000000140490CA0(&pLocal9);
-        sub_00000001436FC350(&tLocal6);
-        sub_00000001436FC390(&tLocal3);
+        sub_0000000140490CA0(&edidBuffer);
+        sub_00000001436FC350(&scope_guard_1);
+        sub_00000001436FC390(&scope_guard_0);
         return pArg1;
     }
-    void* pLocal12;
-    sub_00000001436F91B0(&pLocal12, sub_0000000140491190(&pLocal9));
-    if (!sub_0000000143729BB0((Object_143729BB0*)sub_00000001436FCA30(&pLocal12)))
+    void* edid;
+    sub_00000001436F91B0(&edid, sub_0000000140491190(&edidBuffer));
+    if (!sub_0000000143729BB0((Object_143729BB0*)sub_00000001436FCA30(&edid)))
     {
         sub_00000001436F9180(pArg1, 0);
-        sub_00000001436FC410(&pLocal12);
-        sub_0000000140490CA0(&pLocal9);
-        sub_00000001436FC350(&tLocal6);
-        sub_00000001436FC390(&tLocal3);
+        sub_00000001436FC410(&edid);
+        sub_0000000140490CA0(&edidBuffer);
+        sub_00000001436FC350(&scope_guard_1);
+        sub_00000001436FC390(&scope_guard_0);
         return pArg1;
     }
-    sub_00000001436FC050(pArg1, &pLocal12);
-    sub_00000001436FC410(&pLocal12);
-    sub_0000000140490CA0(&pLocal9);
-    sub_00000001436FC350(&tLocal6);
-    sub_00000001436FC390(&tLocal3);
+    sub_00000001436FC050(pArg1, &edid);
+    sub_00000001436FC410(&edid);
+    sub_0000000140490CA0(&edidBuffer);
+    sub_00000001436FC350(&scope_guard_1);
+    sub_00000001436FC390(&scope_guard_0);
     return pArg1;
 }

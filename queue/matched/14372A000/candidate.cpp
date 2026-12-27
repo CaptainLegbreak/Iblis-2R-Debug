@@ -78,24 +78,24 @@ void* sub_000000014372B320(void*);   // 0x000000014372B320
 void* sub_000000014372B390(void*, void*);   // 0x000000014372B390
 
 // 0x000000014372A000
-bool sub_000000014372A000(Object_14372A000* pArg1, Object_14372A000_3* pArg2, Object_14372A000_4* pArg3, Object_14372A000_5* pArg4)
+bool sub_000000014372A000(Object_14372A000* edid, Object_14372A000_3* width, Object_14372A000_4* height, Object_14372A000_5* refresh)
 {
-    if (pArg1->a36[0].n00 || pArg1->a36[0].n02 || pArg1->a36[0].n04)
+    if (edid->a36[0].n00 || edid->a36[0].n02 || edid->a36[0].n04)
     {
-        Object_14372A000_2* pLocal1 = (Object_14372A000_2*)(&pArg1->a36[0]);
-        int nLocal2 = (pLocal1->n04 & 240) << 4 | pLocal1->n02;
-        int nLocal3 = (pLocal1->n07 & 240) << 4 | pLocal1->n05;
-        pArg2->n00 = nLocal2 - (pLocal1->n0F << 1);
-        pArg3->n00 = nLocal3 - (pLocal1->n10 << 1);
-        int nLocal4 = (pLocal1->n04 & 15) << 8 | pLocal1->n03;
-        int nLocal5 = (pLocal1->n07 & 15) << 8 | pLocal1->n06;
-        int nLocal6 = nLocal2 + nLocal4;
-        int nLocal7 = nLocal3 + nLocal5;
-        int nLocal8 = nLocal6 * nLocal7 - nLocal4;
-        pArg4->n00 = (unsigned int)(pLocal1->n00 * 0x2710) / (unsigned int)nLocal8;
+        Object_14372A000_2* dtd = (Object_14372A000_2*)(&edid->a36[0]);
+        int hactive = (dtd->n04 & 240) << 4 | dtd->n02;
+        int vactive = (dtd->n07 & 240) << 4 | dtd->n05;
+        width->n00 = hactive - (dtd->n0F << 1);
+        height->n00 = vactive - (dtd->n10 << 1);
+        int hblank = (dtd->n04 & 15) << 8 | dtd->n03;
+        int vblank = (dtd->n07 & 15) << 8 | dtd->n06;
+        int htotal = hactive + hblank;
+        int vtotal = vactive + vblank;
+        int total = htotal * vtotal - hblank;
+        refresh->n00 = (unsigned int)(dtd->n00 * 0x2710) / (unsigned int)total;
         return true;
     }
-    Entry16_2_4_4_4 aLocal12[] = 
+    Entry16_2_4_4_4 dmt_timings[] = 
     {
         {0x1931, 640, 400, 85},
         {0x4031, 640, 480, 60},
@@ -144,41 +144,41 @@ bool sub_000000014372A000(Object_14372A000* pArg1, Object_14372A000_3* pArg2, Ob
         {0x4FD1, 0x780, 0x5A0, 75}
     };
     Object_14372A000_7 tLocal10;
-    void* pLocal9 = ((Object_14372A000_6*)sub_000000014372B390(&tLocal10, pArg1))->p00;
-    void* pLocal11 = &aLocal12[(long long)sub_000000014372B320(aLocal12)];
-    Object_14372A000_8* pLocal13 = (Object_14372A000_8*)sub_000000014372B230(aLocal12, pLocal11, pLocal9);
-    if (pLocal13 != (void*)(&aLocal12[(long long)sub_000000014372B320(aLocal12)]))
+    void* pLocal9 = ((Object_14372A000_6*)sub_000000014372B390(&tLocal10, edid))->p00;
+    void* pLocal11 = &dmt_timings[(long long)sub_000000014372B320(dmt_timings)];
+    Object_14372A000_8* i = (Object_14372A000_8*)sub_000000014372B230(dmt_timings, pLocal11, pLocal9);
+    if (i != (void*)(&dmt_timings[(long long)sub_000000014372B320(dmt_timings)]))
     {
-        pArg2->n00 = pLocal13->n04;
-        pArg3->n00 = pLocal13->n08;
-        pArg4->n00 = pLocal13->n0C;
+        width->n00 = i->n04;
+        height->n00 = i->n08;
+        refresh->n00 = i->n0C;
         return true;
     }
-    if (pArg1->a26[0] & 255)
+    if (edid->a26[0] & 255)
     {
-        pArg2->n00 = (pArg1->a26[0] & 255) * 8 + 248;
-        switch (pArg1->a26[0] >> 14)
+        width->n00 = (edid->a26[0] & 255) * 8 + 248;
+        switch (edid->a26[0] >> 14)
         {
         case 0:
-            if (sub_0000000143729C50((Object_143729C50*)pArg1) < 259)
+            if (sub_0000000143729C50((Object_143729C50*)edid) < 259)
             {
-                pArg3->n00 = pArg2->n00;
+                height->n00 = width->n00;
             }
             else
             {
-                pArg3->n00 = (unsigned int)(pArg2->n00 * 10) / 16;
+                height->n00 = (unsigned int)(width->n00 * 10) / 16;
             }
             break;
         case 1:
-            pArg3->n00 = (unsigned int)(pArg2->n00 * 3) / 4;
+            height->n00 = (unsigned int)(width->n00 * 3) / 4;
             break;
         case 2:
-            pArg3->n00 = (unsigned int)(pArg2->n00 << 2) / 5;
+            height->n00 = (unsigned int)(width->n00 << 2) / 5;
             break;
         case 3:
-            pArg3->n00 = (unsigned int)(pArg2->n00 * 9) / 16;
+            height->n00 = (unsigned int)(width->n00 * 9) / 16;
         }
-        pArg4->n00 = (pArg1->a26[0] >> 8 & 63) + 60;
+        refresh->n00 = (edid->a26[0] >> 8 & 63) + 60;
         return true;
     }
     return false;

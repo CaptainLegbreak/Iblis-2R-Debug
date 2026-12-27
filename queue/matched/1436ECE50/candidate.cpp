@@ -40,34 +40,34 @@ struct DisplayDevice
 };
 
 // 0x00000001436ECE50
-unsigned char sub_00000001436ECE50(void* pArg1, void* pArg2, long long nArg3)
+unsigned char sub_00000001436ECE50(void* pArg1, void* buffer, long long size)
 {
-    void* pLocal1;
-    sub_00000001436F28F0(&pLocal1, sub_00000001436FEB50(pArg1));
-    if (sub_00000001436F9370(&pLocal1, 0) && sub_0000000143729C80((Object_143729C80_2*)sub_00000001436FCA30(&pLocal1), pArg2, nArg3))
+    void* edid;
+    sub_00000001436F28F0(&edid, sub_00000001436FEB50(pArg1));
+    if (sub_00000001436F9370(&edid, 0) && sub_0000000143729C80((Object_143729C80_2*)sub_00000001436FCA30(&edid), buffer, size))
     {
         unsigned char nLocal2 = 1;
-        ((Dc_1436EC930*)(&pLocal1))->Dc_1436EC930::~Dc_1436EC930();
+        ((Dc_1436EC930*)(&edid))->Dc_1436EC930::~Dc_1436EC930();
         return (unsigned char)nLocal2;
     }
-    Object_1436ECE50 tLocal3;
-    __stosb((unsigned char*)(&tLocal3), 0, 40);
-    __stosb((unsigned char*)(&tLocal3.n28), 0, 64);
-    tLocal3.n00 = 104;
-    if (!GetMonitorInfoW(sub_00000001436FEB50(pArg1), &tLocal3))
+    Object_1436ECE50 info;
+    __stosb((unsigned char*)(&info), 0, 40);
+    __stosb((unsigned char*)(&info.n28), 0, 64);
+    info.n00 = 104;
+    if (!GetMonitorInfoW(sub_00000001436FEB50(pArg1), &info))
     {
         unsigned char nLocal4 = 0;
-        ((Dc_1436EC930*)(&pLocal1))->Dc_1436EC930::~Dc_1436EC930();
+        ((Dc_1436EC930*)(&edid))->Dc_1436EC930::~Dc_1436EC930();
         return (unsigned char)nLocal4;
     }
     DisplayDevice tDevice = { sizeof(DisplayDevice) };
-    if (!EnumDisplayDevicesW(&tLocal3.n28, 0, &tDevice, 0))
+    if (!EnumDisplayDevicesW(&info.n28, 0, &tDevice, 0))
     {
         unsigned char nLocal6 = 0;
-        ((Dc_1436EC930*)(&pLocal1))->Dc_1436EC930::~Dc_1436EC930();
+        ((Dc_1436EC930*)(&edid))->Dc_1436EC930::~Dc_1436EC930();
         return (unsigned char)nLocal6;
     }
-    bool nLocal7 = WideCharToMultiByte(0xFDE9, 0, tDevice.DeviceString, -1, pArg2, *(int*)&nArg3, 0, 0) != 0;
-    ((Dc_1436EC930*)(&pLocal1))->Dc_1436EC930::~Dc_1436EC930();
+    bool nLocal7 = WideCharToMultiByte(0xFDE9, 0, tDevice.DeviceString, -1, buffer, *(int*)&size, 0, 0) != 0;
+    ((Dc_1436EC930*)(&edid))->Dc_1436EC930::~Dc_1436EC930();
     return (unsigned char)nLocal7;
 }

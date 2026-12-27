@@ -10,11 +10,11 @@ struct Object_143729DE0
 extern unsigned char g_0000000148269C80[];   // 0x0000000148269C80
 
 // 0x0000000143729DE0
-unsigned char sub_0000000143729DE0(Object_143729DE0* pArg1, unsigned char* pArg2)
+unsigned char sub_0000000143729DE0(Object_143729DE0* edid, unsigned char* product_code)
 {
-    pArg2[0] = g_0000000148269C80[pArg1->n0A >> 12 & 0xF];
-    pArg2[1] = g_0000000148269C80[pArg1->n0A >> 8 & 0xF];
-    pArg2[2] = g_0000000148269C80[pArg1->n0A >> 4 & 0xF];
-    pArg2[3] = g_0000000148269C80[pArg1->n0A >> 0 & 0xF];
+    product_code[0] = g_0000000148269C80[edid->n0A >> 12 & 0xF];
+    product_code[1] = g_0000000148269C80[edid->n0A >> 8 & 0xF];
+    product_code[2] = g_0000000148269C80[edid->n0A >> 4 & 0xF];
+    product_code[3] = g_0000000148269C80[edid->n0A >> 0 & 0xF];
     return 1;
 }
