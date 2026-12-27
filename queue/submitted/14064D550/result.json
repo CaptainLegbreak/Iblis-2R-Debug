@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014064D550",
+ "target": "ITEM_HandlePutInBelt",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140389CE0",
+  "0x0000000140391D20",
+  "0x000000014064D550"
+ ],
+ "imports": {},
+ "source_sha256": "d81979f1750e999afef2cdd1fb09af1110acd1d2b55daa561a5b55d75d9639fa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:29:09",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

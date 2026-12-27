@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140801EF0",
+ "target": "UnitsAreWithinRangeOfHavingLeapt",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140389360",
+  "0x0000000140389CE0",
+  "0x0000000140391D20",
+  "0x0000000140391DF0",
+  "0x0000000140801EF0"
+ ],
+ "imports": {},
+ "source_sha256": "a5690412487892f3f4bf5ddc501a600a17532cfb5ad1f679fa8648d7692a7ab3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:29:29",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

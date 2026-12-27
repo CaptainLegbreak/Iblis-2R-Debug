@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014062F210",
+ "target": "MISSILE_CltDoBaalStormMissile",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140389360",
+  "0x0000000140389CE0",
+  "0x0000000140391D20",
+  "0x0000000140391DF0",
+  "0x00000001403A9280",
+  "0x0000000140491090",
+  "0x000000014062F210"
+ ],
+ "imports": {},
+ "source_sha256": "6459885b3c24fb09eac43ce80e6e99d3c064981191d9c50fa81e0d6e0ad9223e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:29:07",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}
