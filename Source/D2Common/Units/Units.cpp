@@ -6145,7 +6145,7 @@ void* sub_0000000140A04780(void* pArg1)
 void* D2PlayerDataStrc_Alloc(void* pArg1)
 {
     Object_140A04810_1* pLocal2 = (Object_140A04810_1*)((IAllocator*)sub_0000000141A00430());
-    void* pLocal4 = sub_0000000140335550((void*)640, ((void* (*)(void*, int, int))(pLocal2->p00->p08))(pLocal2, 640, 16));
+    void* pLocal4 = sub_0000000140335550((void*)640, ((void* (*)(void*, int, int))pLocal2->p00->p08)(pLocal2, 640, 16));
     __stosb((unsigned char*)pLocal4, 0, 640);
     void* pLocal1 = sub_0000000140A05080((Object_140A05080*)pLocal4);
     return pLocal1;
@@ -6384,7 +6384,7 @@ void* sub_0000000140A09570(void* pObject, unsigned int nFlags)
     sub_0000000140A05380(pObject);
     if (nFlags & 1)
     {
-        operator delete(pObject, 0x280);
+        sub_00000001437D55F0(pObject, 0x280);
     }
 
     return pObject;

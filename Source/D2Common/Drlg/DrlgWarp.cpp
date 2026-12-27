@@ -48,10 +48,7 @@ struct Object_140B3A690;
 struct Object_140B3A9A0_1;
 struct VerifySite;
 
-enum
-{
-    LEVEL_ID_NONE = 0,
-};
+enum { LEVEL_ID_NONE = 0 };
 
 struct Object_140B395C0
 {

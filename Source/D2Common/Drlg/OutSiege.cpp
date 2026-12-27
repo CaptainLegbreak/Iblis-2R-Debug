@@ -82,10 +82,7 @@ struct VerifySite;
 
 using U64=unsigned long long;
 using StoredCallback=void(*)();
-enum
-{
-    LEVEL_ID_ACT5_BARRICADE_1 = 111,
-};
+enum { LEVEL_ID_ACT5_BARRICADE_1 = 111 };
 
 struct Context{Level*level;int*dimensions;Grid*grid0,*grid2;int target,best,start;StoredCallback unused30,unused38,testBorder,presetId,alter,blank,spawn;};
 struct Coord{int x,y,width,height;};

@@ -2553,7 +2553,7 @@ bool sub_0000000140AF4BF0(UNIT* pArg1, void* pArg2, int nArg3, int nArg4, Object
                 return false;
             }
             float fLocal9 = -tLocal1.f10;
-            tLocal1.f1C = (fLocal9 + cosf(tLocal1.f14)) / (2.0f * tLocal1.f18);
+            tLocal1.f1C = (fLocal9 + sub_00000001403961C0(tLocal1.f14)) / (2.0f * tLocal1.f18);
             pArg5->n00 = (int)(tLocal1.f20 + tLocal1.f00 * tLocal1.f1C);
             pArg6->n00 = (int)(tLocal1.f24 + tLocal1.f04 * tLocal1.f1C);
             return true;
@@ -4111,7 +4111,7 @@ void sub_0000000140AFFDA0(Object_140AFFDA0* pArg1, void* pArg2)
 void sub_0000000140AFFE40(void* pArg1, void* pArg2)
 {
     Object_140AFFE40_1* pLocal1 = (Object_140AFFE40_1*)sub_00000001436E8960();
-    ((void (*)(void*, void*, int))(pLocal1->p00->p08))(pLocal1, (void*)((long long)pArg2 * 0x98), 16);
+    ((void (*)(void*, void*, int))pLocal1->p00->p08)(pLocal1, (void*)((long long)pArg2 * 0x98), 16);
 }
 
 // 0x0000000140AFFEA0

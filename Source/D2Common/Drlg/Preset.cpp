@@ -3588,7 +3588,7 @@ static void DRLGPRESET_FindTombStoneTiles(DRLG_ROOM* pArg1)
         return;
     }
     void* pLocal3 = sub_0000000141A00380();
-    pLocal1->p1D8 = sub_00000001409A9CD0((const char*)pLocal3, (unsigned long long)((void*)12));
+    pLocal1->p1D8 = ((void*(*)(void*, void*))sub_00000001409A9CD0)(pLocal3, (void*)12);
     int nLocal4 = 0;
     for (; nLocal4 < pArg1->tCoords.nSizeTileY; ++nLocal4)
     {
@@ -3809,8 +3809,8 @@ static void sub_0000000140B432A0(Object_140B432A0* pArg1, int nArg2, Object_140B
     tLocal1.n08 = pArg3->n08 + 2;
     tLocal1.n0C = pArg3->n0C + 2;
     void* pLocal2 = &pArg1->p90->n20;
-    Object_140B432A0_4* pLocal3 = (Object_140B432A0_4*)begin(pLocal2);
-    for (Object_140B432A0_4* pLocal4 = (Object_140B432A0_4*)end(pLocal2); pLocal3 != pLocal4; ++pLocal3)
+    Object_140B432A0_4* pLocal3 = (Object_140B432A0_4*)sub_0000000140B4C780(pLocal2);
+    for (Object_140B432A0_4* pLocal4 = (Object_140B432A0_4*)sub_0000000140B4C9B0(pLocal2); pLocal3 != pLocal4; ++pLocal3)
     {
         Object_140B432A0_4* pLocal5 = pLocal3;
         int nLocal6;
@@ -3879,7 +3879,7 @@ void* sub_0000000140B46D40(void* pArg1)
 // 0x0000000140B46DD0
 void sub_0000000140B46DD0(Object_140B46DD0_1* pArg1, void* pArg2)
 {
-    ((void (*)(void*, void*, int))(pArg1->p00->p08))(pArg1, (void*)((long long)pArg2 * 16), 4);
+    ((void (*)(void*, void*, int))pArg1->p00->p08)(pArg1, (void*)((long long)pArg2 * 16), 4);
 }
 
 // 0x0000000140B46E20
@@ -3892,7 +3892,7 @@ D2ItemStrc* sub_0000000140B46E20(const char* szName, unsigned long long nCount)
 // 0x0000000140B46EE0
 void sub_0000000140B46EE0(Object_140B46EE0_1* pArg1, void* pArg2)
 {
-    ((void (*)(void*, void*, int))(pArg1->p00->p08))(pArg1, (void*)((long long)pArg2 * 12), 4);
+    ((void (*)(void*, void*, int))pArg1->p00->p08)(pArg1, (void*)((long long)pArg2 * 12), 4);
 }
 
 // 0x0000000140B46F30
@@ -3939,7 +3939,7 @@ int sub_0000000140B47AB0(void* pArg1)
 // 0x0000000140B47CD0
 void* sub_0000000140B47CD0(void* pArg1, void* pArg2, void* pArg3)
 {
-    return bcStrNCopy(pArg1, (unsigned long long)((void*)4), pArg2, pArg3);
+    return ((void*(*)(void*, void*, void*, void*))bcStrNCopy)(pArg1, (void*)4, pArg2, pArg3);
 }
 
 // 0x0000000140B48790

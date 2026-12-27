@@ -245,6 +245,7 @@ struct Object_140B839C0
 };
 
 extern Fn_g_00000001499BDFA0 g_00000001499BDFA0[];   // 0x00000001499BDFA0
+// iblis: differs this file reads it as another type
 
 
 

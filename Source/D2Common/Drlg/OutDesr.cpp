@@ -141,6 +141,7 @@ struct Row_1402B9DA0
 
 extern Object_140B879F0 g_0000000145CFFF00[];   // 0x0000000145CFFF00
 extern const Row_1402B9DA0 g_0000000145D002B0[9];   // 0x0000000145D002B0
+// iblis: differs this file reads it as another type
 
 
 

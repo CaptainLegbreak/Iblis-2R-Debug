@@ -120,7 +120,9 @@ struct Object_1409ADF60
 
 extern char g_0000000145CCB570[];   // 0x0000000145CCB570
 extern Fn_1409ADBD0 g_0000000149996A20[];   // 0x0000000149996A20
+// iblis: differs this file reads it as another type
 extern Fn_1409AE020 g_0000000149996A40[];   // 0x0000000149996A40
+// iblis: differs this file reads it as another type
 extern int g_0000000149E90FC8;   // 0x0000000149E90FC8
 extern int g_0000000149E90FCC;   // 0x0000000149E90FCC
 extern int g_0000000149E90FD0;   // 0x0000000149E90FD0

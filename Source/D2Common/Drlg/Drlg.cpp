@@ -1011,7 +1011,7 @@ void DRLGANIM_InitCache(DRLG* pArg1, Object_140B6F8B0* ptTile)
         return;
     }
     Object_1409A6500_1 tLocal3;
-    int nSize = sub_0000000143EAEA60((void**)(&ptDrlg->aptTiles), 0, nLocal2, nLocal1, (void**)(&tLocal3), 40);
+    int nSize = sub_0000000143EAEA60(&ptDrlg->aptTiles, 0, nLocal2, nLocal1, &tLocal3, 40);
 #line 1245 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"
     D2_ASSERT(nSize);
     void* pLocal4 = nullptr;

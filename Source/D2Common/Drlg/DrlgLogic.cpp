@@ -740,8 +740,8 @@ static void sub_0000000140B4EF00(DRLG_ROOM* pArg1)
 static void sub_0000000140B4F140(DRLG_ROOM* pArg1, void* pArg2)
 {
     void* pLocal1 = &((Object_140B4F140*)pArg1->ptDrlgTiles)->n20;
-    Object_140B4F140_2* pLocal2 = (Object_140B4F140_2*)begin(pLocal1);
-    for (Object_140B4F140_2* pLocal3 = (Object_140B4F140_2*)end(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    Object_140B4F140_2* pLocal2 = (Object_140B4F140_2*)sub_0000000140B4C780(pLocal1);
+    for (Object_140B4F140_2* pLocal3 = (Object_140B4F140_2*)sub_0000000140B4C9B0(pLocal1); pLocal2 != pLocal3; ++pLocal2)
     {
         Object_140B4F140_2* pLocal4 = pLocal2;
         if (pLocal4->n18 & 4 && !(pLocal4->n18 & 0x1C000))
@@ -768,8 +768,8 @@ static int sub_0000000140B4F200(Object_140B4F200* pArg1)
 static void sub_0000000140B4F270(DRLG_ROOM* pArg1, void* pArg2)
 {
     void* pLocal1 = &((Object_140B4F270*)pArg1->ptDrlgTiles)->n20;
-    Object_140B4F270_2* pLocal2 = (Object_140B4F270_2*)begin(pLocal1);
-    for (Object_140B4F270_2* pLocal3 = (Object_140B4F270_2*)end(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    Object_140B4F270_2* pLocal2 = (Object_140B4F270_2*)sub_0000000140B4C780(pLocal1);
+    for (Object_140B4F270_2* pLocal3 = (Object_140B4F270_2*)sub_0000000140B4C9B0(pLocal1); pLocal2 != pLocal3; ++pLocal2)
     {
         Object_140B4F270_2* pLocal4 = pLocal2;
         if (sub_0000000140B4F200((Object_140B4F200*)pLocal4))
@@ -811,8 +811,8 @@ static void sub_0000000140B4F270(DRLG_ROOM* pArg1, void* pArg2)
 static void sub_0000000140B4F4D0(DRLG_ROOM* pArg1)
 {
     void* pLocal1 = &((Object_140B4F4D0*)pArg1->ptDrlgTiles)->n20;
-    Object_140B4E100_2_in4F4D0* pLocal2 = (Object_140B4E100_2_in4F4D0*)begin(pLocal1);
-    for (Object_140B4E100_2_in4F4D0* pLocal3 = (Object_140B4E100_2_in4F4D0*)end(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    Object_140B4E100_2_in4F4D0* pLocal2 = (Object_140B4E100_2_in4F4D0*)sub_0000000140B4C780(pLocal1);
+    for (Object_140B4E100_2_in4F4D0* pLocal3 = (Object_140B4E100_2_in4F4D0*)sub_0000000140B4C9B0(pLocal1); pLocal2 != pLocal3; ++pLocal2)
     {
         Object_140B4E100_2_in4F4D0* pLocal4 = pLocal2;
         int nLocal5 = pLocal4->n08 + pArg1->tCoords.nBackCornerTileX;

@@ -7,7 +7,8 @@
 #include "D2R/ItemData.h"
 
 enum class GameVersion : unsigned char { Invalid = 0 };
-enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE };
+enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
+enum class E8 : unsigned char {};
 
 struct Buffer;
 struct D2AssertSite;
@@ -675,12 +676,12 @@ void* sub_0000000140B4B790(void*);   // 0x0000000140B4B790
 void* sub_0000000140B4C720(void*);   // 0x0000000140B4C720
 void* sub_0000000140B4C740(void*);   // 0x0000000140B4C740
 void* sub_0000000140B4C760(void*);   // 0x0000000140B4C760
-void* begin(void*);   // 0x0000000140B4C780
+void* sub_0000000140B4C780(void*);   // 0x0000000140B4C780
 void sub_0000000140B4C820(void*);   // 0x0000000140B4C820
 void* sub_0000000140B4C940(void*);   // 0x0000000140B4C940
 void* sub_0000000140B4C960(void*);   // 0x0000000140B4C960
 void* sub_0000000140B4C990(void*);   // 0x0000000140B4C990
-void* end(void*);   // 0x0000000140B4C9B0
+void* sub_0000000140B4C9B0(void*);   // 0x0000000140B4C9B0
 void sub_0000000140B4D7F0(void*, void*);   // 0x0000000140B4D7F0
 void sub_0000000140B4DA40(void*, void*, void*);   // 0x0000000140B4DA40
 void* sub_0000000140B4DB60(void*);   // 0x0000000140B4DB60
@@ -742,4 +743,4 @@ int sub_0000000143EAE470(void*);   // 0x0000000143EAE470
 int sub_0000000143EAE510(sub_0000000143EAE510_Object*);   // 0x0000000143EAE510
 int sub_0000000143EAE560(void*);   // 0x0000000143EAE560
 void* sub_0000000143EAE7B0(void*, void*);   // 0x0000000143EAE7B0
-int sub_0000000143EAEA60(void**, int, int, int, void**, int);   // 0x0000000143EAEA60
+int sub_0000000143EAEA60(void*, int, int, int, void*, int);   // 0x0000000143EAEA60

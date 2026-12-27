@@ -1038,7 +1038,7 @@ void DRLGOUTPLACE_SetBlankBorderGridCells(DRLG_LEVEL* ptLevel)
                 unsigned long long nCellFlags = ((unsigned long long(*)(D2DrlgGridStrc*, int, int))GridGetVal)(&ptOutdoor->tGrid, nX, nY);
                 if (nCellFlags & 1)
                     break;
-                sub_0000000140B815D0(&ptOutdoor->tGrid, nX, nY, (void*)256, 0);
+                ((void(*)(D2DrlgGridStrc*, int, int, int, int))sub_0000000140B815D0)(&ptOutdoor->tGrid, nX, nY, 256, 0);
             }
         }
     }

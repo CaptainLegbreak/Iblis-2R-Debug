@@ -65,14 +65,8 @@ struct Object_140A2C880_2;
 struct Object_140A2D5F0;
 struct VerifySite;
 
-enum
-{
-    LEVEL_ID_NONE = 0,
-};
-enum
-{
-    LEVEL_VIS_MAX = 8,
-};
+enum { LEVEL_ID_NONE = 0 };
+enum { LEVEL_VIS_MAX = 8 };
 
 struct Object_140A29E70_1
 {

@@ -946,8 +946,8 @@ void DRLGOUTDOORS_SpawnAct12Waypoint(unsigned char nVersion, D2DrlgLevelStrc* pt
                         --nX;
                     if (nY == nHeight - 1)
                         --nY;
-                    sub_0000000140B815D0(&ptOutdoor->tFlagGrid, nX, nY, (void*)0x20000, 0);
-                    sub_0000000140B815D0(&ptOutdoor->tCellGrid, nX, nY, (void*)0x800, 0);
+                    ((void(*)(D2DrlgGridStrc*, int, int, int, int))sub_0000000140B815D0)(&ptOutdoor->tFlagGrid, nX, nY, 0x20000, 0);
+                    ((void(*)(D2DrlgGridStrc*, int, int, int, int))sub_0000000140B815D0)(&ptOutdoor->tCellGrid, nX, nY, 0x800, 0);
                     return;
                 }
             }
@@ -982,8 +982,8 @@ void DRLGOUTDOORS_SpawnAct12Waypoint(unsigned char nVersion, D2DrlgLevelStrc* pt
         int nY = atPoints[ii].nY + 1;
         if (sub_0000000140B62500((Object_140B62500_1*)((D2DrlgLevelStrc_in63600*)ptLevel), nX, nY))
         {
-            sub_0000000140B815D0(&ptOutdoor->tFlagGrid, nX, nY, (void*)0x10000, 0);
-            sub_0000000140B815D0(&ptOutdoor->tCellGrid, nX, nY, (void*)0x800, 0);
+            ((void(*)(D2DrlgGridStrc*, int, int, int, int))sub_0000000140B815D0)(&ptOutdoor->tFlagGrid, nX, nY, 0x10000, 0);
+            ((void(*)(D2DrlgGridStrc*, int, int, int, int))sub_0000000140B815D0)(&ptOutdoor->tCellGrid, nX, nY, 0x800, 0);
             return;
         }
     }

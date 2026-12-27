@@ -17,6 +17,19 @@ def check(job):
     import match
     path, vas = job
     img, out = Image(settings()['image']), []
+    real, done = match.compile_unit, {}
+
+    def once(src, obj, *more, **kw):        # the file is compiled once for all of its functions here
+        if os.path.abspath(src) not in done:
+            r = real(src, obj, *more, **kw)
+            if not r[0]:
+                return r
+            shutil.copy(obj, obj + '.once')
+            done[os.path.abspath(src)] = r
+            return r
+        shutil.copy(obj + '.once', obj)
+        return done[os.path.abspath(src)]
+    match.compile_unit = once
     with tempfile.TemporaryDirectory(dir=WORK) as d:
         p = os.path.join(d, 'unit.cpp')
         shutil.copy(path, p)
@@ -26,6 +39,7 @@ def check(job):
             except SystemExit as e:
                 res = dict(status='ERROR', problems=[str(e)])
             out.append((path, va, res['status'], (res.get('problems') or [''])[0]))
+    match.compile_unit = real
     return out
 
 
@@ -58,7 +72,7 @@ def main():
         vas = file_functions(p)
         if not vas:
             die('%s has no functions' % p)
-        jobs += [(p, vas[i:i + 10]) for i in range(0, len(vas), 10)]
+        jobs += [(p, vas[i:i + 60]) for i in range(0, len(vas), 60)]
     bad, n = 0, 0
     with Pool(os.cpu_count()) as pool:
         for out in pool.imap(check_inline if headers else check, jobs):

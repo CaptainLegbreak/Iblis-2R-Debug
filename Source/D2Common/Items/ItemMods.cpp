@@ -134,18 +134,9 @@ struct Unit;
 
 enum class Prop : unsigned short { None };
 enum class E16 : unsigned short {};
-enum class E8 : unsigned char {};
 enum class Byte : unsigned char {};
-enum
-{
-    MAX_MAGICITEM_PROPERTIES = 3,
-};
-enum
-{
-    nNumGemProperties = 3,
-    MAX_GEMITEM_PROPERTIES = 3
-};
-typedef StatList* StatListHandle;
+enum { MAX_MAGICITEM_PROPERTIES = 3 };
+enum { nNumGemProperties = 3, MAX_GEMITEM_PROPERTIES = 3 };
 
 typedef void (*Fn_140B203E0)(bool, int, void*, void*, void*, int, int, int, int, void*);
 typedef int (*Fn_140B24000)(bool, int, void*, void*, void*, int, short, short, int, int, int, void*);
@@ -912,6 +903,7 @@ extern int g_00000001499B718C;   // 0x00000001499B718C
 extern Object_140B203E0 g_00000001499B51E0[];   // 0x00000001499B51E0
 extern int g_0000000149E92AF0;   // 0x0000000149E92AF0
 extern Fn_140B24000 g_00000001499B50B0[];   // 0x00000001499B50B0
+// iblis: differs this file reads it as another type
 extern int g_00000001499B51D8;   // 0x00000001499B51D8
 
 
@@ -2461,22 +2453,22 @@ static int ItemModsAddProperty(GameVersion ver, int nUnused, UNIT* hUnit, UNIT* 
     ItemStatCostTxt* ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost((unsigned char)ver, nStat));
     if (!ptStat)
         return 0;
-    StatListHandle hList = ((StatListHandle(*)(UNIT*, UNIT*, int, int))ITEMMODS_GetOrCreateStatList)(hUnit, hItem, nState, nFlags);
+    StatList* hList = ((StatList*)ITEMMODS_GetOrCreateStatList(hUnit, hItem, nState, nFlags));
 #line 2302 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
     D2_ASSERT(hList);
     if (!hList)
         return 0;
     if (bSet)
     {
-        ((int(*)(GameVersion, StatListHandle, int, int, unsigned short))StatListSetStat)(ver, hList, nStat, nValue << ptStat->nValShift, nParam);
-        if (nStat == 58 && !((int(*)(GameVersion, StatListHandle, int, unsigned short))STATLIST_GetStatValue)(ver, hList, 326, 0))
-            ((int(*)(GameVersion, StatListHandle, int, int, unsigned short))StatListSetStat)(ver, hList, 326, 1, 0);
+        StatListSetStat((unsigned char)ver, hList, nStat, nValue << ptStat->nValShift, nParam);
+        if (nStat == 58 && !STATLIST_GetStatValue((unsigned char)ver, (D2StatListStrc*)hList, 326, 0))
+            StatListSetStat((unsigned char)ver, hList, 326, 1, 0);
     }
     else
     {
-        ((void(*)(GameVersion, StatListHandle, int, int, unsigned short))StatListAddStat)(ver, hList, nStat, nValue << ptStat->nValShift, nParam);
+        StatListAddStat((unsigned char)ver, hList, nStat, nValue << ptStat->nValShift, nParam);
         if (nStat == 58)
-            ((void(*)(GameVersion, StatListHandle, int, int, unsigned short))StatListAddStat)(ver, hList, 326, 1, 0);
+            StatListAddStat((unsigned char)ver, hList, 326, 1, 0);
     }
     return nValue;
 }

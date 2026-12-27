@@ -187,3 +187,14 @@
 - 0x1409FF7D0: the third argument is set by an if/else before the call. `cond ? 1 : 0` as the argument only matched as C++14.
 - An explicit `(void*)` on an int argument changes when it is loaded: give the parameter its real type.
 - Not in the files, with sources of their own: 0x1409E4110 (std heap sort), 0x140A05230, 0x140A095C0, 0x140A5FCA0. 0x1409E6360 is in CmnAccess.h.
+
+## All of D2Common as real files (27 Dec 2026)
+
+- 76 files, 3,966 functions, all equal to Debug from their file. 85 more of the module's functions are class members, templates or compiler-made and keep their single
+  sources; one of them is in CmnAccess.h. 466 functions of the module have no known file yet. Optimized matches: 1,156 from the files, 901 from single sources.
+- What a C++14 or C source had to imitate, in its natural C++17 form:
+  - `Fn p = obj->vtbl->p20; void* a = x; p(obj, a);` is `obj->vtbl->p20(obj, x)`. For the allocator's Free the argument is a temporary: `p20(obj, a = x)`.
+  - `f(cond ? a : b, other)` that saves `other` first was an if/else into a local before the call (0x140A704A0, 0x1409FF7D0).
+  - 0x140A71B00 is a plain switch. 0x140A68390 really has gotos.
+  - `&base()[size()]` is `base() + size()` (0x1409AFDA0). 0x140B537C0 passes a buffer and its size as size_t.
+- `tools/file_check.py` compiles a file once per batch now; a broken function is still reported.

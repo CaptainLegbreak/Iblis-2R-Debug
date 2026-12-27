@@ -7,7 +7,8 @@
 #include "D2R/ItemData.h"
 
 enum class GameVersion : unsigned char { Invalid = 0 };
-enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE };
+enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
+enum class E8 : unsigned char {};
 
 struct ACT;
 struct Coords;
@@ -588,7 +589,7 @@ void* sub_0000000140385C00(Object_140385C00*);   // 0x0000000140385C00
 void* sub_0000000140387010(void*);   // 0x0000000140387010
 void* sub_0000000140388C40(void*, void*);   // 0x0000000140388C40
 int UnitIsInTown(UNIT*);   // 0x0000000140391EC0
-float cosf(float);   // 0x00000001403961C0
+float sub_00000001403961C0(float);   // 0x00000001403961C0
 void* UnitGetFromId(int, int);   // 0x000000014039C750
 void* sub_000000014039C7B0(int, int);   // 0x000000014039C7B0
 int sub_00000001403A66D0(int);   // 0x00000001403A66D0
@@ -869,6 +870,6 @@ void* sub_0000000141A00380();   // 0x0000000141A00380
 void* sub_0000000141A00430();   // 0x0000000141A00430
 void* sub_00000001436E8960();   // 0x00000001436E8960
 void* sub_000000014379ECC0(void*, void*, int, int, int, int);   // 0x000000014379ECC0
-void operator delete(void*, unsigned long long);   // 0x00000001437D55F0
+void sub_00000001437D55F0(void*, unsigned long long);   // 0x00000001437D55F0
 void LogWrite(const char*, int, const char*, int, const char*, ...);   // 0x00000001437D6450
 void sub_00000001456DAEA0(void*);   // 0x00000001456DAEA0

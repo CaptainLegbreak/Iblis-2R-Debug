@@ -43,7 +43,6 @@ struct Code;
 struct D2AssertSite;
 struct D2InventoryStrc;
 struct D2ItemTypesTxt;
-struct D2ItemTypesTxt_in42250;
 struct D2ItemsTxt;
 struct D2SkillsTxt;
 struct D2StatListExStrc;
@@ -197,7 +196,6 @@ struct Object_140A5F3F0;
 struct Object_140A5F5E0;
 struct Object_140A5F6C0;
 struct Object_140A5FC50;
-struct Object_140A5FC50_in482B0;
 struct Object_140A5FE00;
 struct Object_140A60F90;
 struct Object_140A60F90_1;
@@ -220,15 +218,8 @@ struct VerifySite;
 enum class Byte : unsigned char {};
 enum class ItemModifierParam : unsigned short { None = 0 };
 enum class Hi : unsigned short { None };
-enum class E8 : unsigned char {};
-enum
-{
-    NUM_ICLASSES = 9,
-};
-enum
-{
-    ITEM_FLAG_IDENTIFIED = 16,
-};
+enum { NUM_ICLASSES = 9 };
+enum { ITEM_FLAG_IDENTIFIED = 16 };
 
 typedef void (*Fn_140A4A900)(void*, void*, void*);
 struct Code { unsigned short lo; Hi hi; };
@@ -237,38 +228,6 @@ struct Object_140A46450_1
     char _unk0x00[0x20];
 };
 struct D2ItemTypesTxt
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
-    unsigned char n09;                      // 0x09
-    unsigned char n0A;                      // 0x0A
-    unsigned char n0B;                      // 0x0B
-    char _unk0x0C[0x4];
-    unsigned char nThrowable;               // 0x10
-    unsigned char n11;                      // 0x11
-    unsigned char n12;                      // 0x12
-    unsigned char n13;                      // 0x13
-    unsigned char n14;                      // 0x14
-    unsigned char n15;                      // 0x15
-    unsigned char n16;                      // 0x16
-    unsigned char n17;                      // 0x17
-    unsigned char an18[1];                  // 0x18
-    char _unk0x19[0x2];
-    unsigned char n1B;                      // 0x1B
-    unsigned char n1C;                      // 0x1C
-    char _unk0x1D[0x2];
-    unsigned char n1F;                      // 0x1F
-    unsigned char n20;                      // 0x20
-    unsigned char n21;                      // 0x21
-    unsigned char b22;                      // 0x22
-    Object_140A46450_1 a23[1];              // 0x23
-    char _unk0x43[0xA0];
-    bool bE3;                               // 0xE3
-    unsigned char anE4[1];                  // 0xE4
-    char _unk0xE5[0x1];
-    unsigned char nE6;                      // 0xE6
-};
-struct D2ItemTypesTxt_in42250
 {
     char _unk0x00[0x8];
     unsigned char n08;                      // 0x08
@@ -1149,10 +1108,6 @@ struct Object_140A5FC50
     void* p00;                              // 0x00
     void* p08;                              // 0x08
 };
-struct Object_140A5FC50_in482B0
-{
-    void* _unk0x00[2];
-};
 struct Object_140A5FE00
 {
     unsigned char n00;                      // 0x00
@@ -1233,6 +1188,7 @@ extern long long g_0000000149E92070;   // 0x0000000149E92070
 
 int sub_0000000140A4A900(void* pArg1, UNIT* hPlayer, int nArg3, int nArg4, void* pArg5, Fn_140A4A900 pArg6);   // 0x0000000140A4A900
 unsigned int sub_0000000140A5F730(char (&)[8]);   // 0x0000000140A5F730
+// iblis: differs the caller's types
 
 static unsigned char sub_0000000140A4BC00(void* pArg1);
 static int sub_0000000140A4BCA0(void* pArg1);
@@ -2243,7 +2199,7 @@ void sub_0000000140A42160(UNIT* hItem, unsigned char* pArg2, unsigned char* pArg
 // 0x0000000140A42250
 int sub_0000000140A42250_GetItemTypeThrowable(unsigned char nDataFlag, int nItemType)
 {
-    D2ItemTypesTxt_in42250* pItemTypesTxtRecord = ((D2ItemTypesTxt_in42250*)DATATBLS_GetItemTypesTxtRecord(nDataFlag, nItemType));
+    D2ItemTypesTxt* pItemTypesTxtRecord = DATATBLS_GetItemTypesTxtRecord(nDataFlag, nItemType);
     if (!pItemTypesTxtRecord)
     {
         return 0;
@@ -4160,9 +4116,9 @@ bool sub_0000000140A482B0(UNIT* pArg1, void* pArg2, int nArg3)
         sub_0000000140A5FD20(&tLocal8);
         if (nLocal6 == nArg3)
             ((int(*)(void*, void*))sub_0000000140A50050)(pLocal7, &tLocal8);
-        Object_140A5FC50_in482B0 tLocal9;
+        Object_140A5FC50 tLocal9;
         Object_140A482B0_2 tLocal10;
-        tLocal10 = *(Object_140A482B0_2*)((void*(*)(Object_140A5FC50_in482B0*, void**, void*))sub_0000000140A5FC50)(&tLocal9, &pLocal7, &tLocal8);
+        tLocal10 = *(Object_140A482B0_2*)sub_0000000140A5FC50(&tLocal9, &pLocal7, &tLocal8);
         Object_140A482B0_2 tLocal11;
         tLocal11 = tLocal10;
         void* pLocal12 = sub_0000000140A64DB0(&tLocal1);
@@ -4437,7 +4393,7 @@ void* ITEMS_GetColor(void* pArg1, void* pArg2, Object_140A49020_5* pArg3, int nA
         {
             Object_140A49020* pLocal1 = (Object_140A49020*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
             void* pLocal2 = &pLocal1->n4B0;
-            Object_140A49020_1* pLocal3 = (Object_140A49020_1*)begin(pLocal2);
+            Object_140A49020_1* pLocal3 = (Object_140A49020_1*)sub_000000014070C780(pLocal2);
             void* pLocal4 = sub_0000000140420460((Object_140420460*)pLocal2);
             for (; pLocal3 != pLocal4; pLocal3 = (Object_140A49020_1*)(&pLocal3->n02))
             {
@@ -4990,7 +4946,7 @@ int ITEMS_GetWeaponAttackSpeed(void* hControlUnit, void* pArg2)
     void* pLocal8 = UnitGetInventoryEx((UNIT*)((Object_1409F4B40*)hControlUnit), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x1732);
     int nLocal9 = UnitGetType((UNIT*)hControlUnit);
     int nLocal10 = UnitGetClassEx((UNIT*)hControlUnit, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x172F);
-    D2Common_10884_COMPOSIT_unk((UNIT*)hControlUnit, nLocal10, 7, nLocal9, (D2InventoryStrc*)pLocal8, (char*)(&tLocal7), (int*)pLocal6, &nLocal4, 0, 0, (unsigned char)(*(bool*)&nLocal5));
+    ((void(*)(UNIT*, int, int, int, D2InventoryStrc*, char*, int*, void*, int, int, bool))D2Common_10884_COMPOSIT_unk)((UNIT*)hControlUnit, nLocal10, 7, nLocal9, (D2InventoryStrc*)pLocal8, (char*)(&tLocal7), (int*)pLocal6, &nLocal4, 0, 0, *(bool*)&nLocal5);
     if (!sub_0000000140B53100(UnitGetGameVersion((UNIT const*)pArg2), &tLocal7, &nLength, &nLocal2, &nLocal3))
     {
         return 45;
@@ -5314,7 +5270,7 @@ static void sub_0000000140A4BD10(void* pArg1, int nArg2)
     if (g_0000000145CDC970[nArg2].n00 != -1)
     {
         sub_0000000140A4BD10(pArg1, g_0000000145CDC970[nArg2].n00);
-        BitBufferPushInt(pArg1, g_0000000145CDC970[g_0000000145CDC970[nArg2].n00].n02 == nArg2 ? 1 : 0, (unsigned long long)((void*)1), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 154);
+        ((void(*)(void*, int, void*, void*, int))BitBufferPushInt)(pArg1, g_0000000145CDC970[g_0000000145CDC970[nArg2].n00].n02 == nArg2 ? 1 : 0, (void*)1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 154);
     }
 }
 
@@ -7451,7 +7407,7 @@ static int ITEMS_DecodeItemBitstreamComplete(void* pArg1, void* pArg2, int nArg3
         int nLocal51 = 0;
         if (nArg6 > 84 && ItemGetQuality((UNIT*)pArg1) == 5)
         {
-            nLocal50 = sub_0000000140382210((unsigned long long)((void*)5));
+            nLocal50 = ((int(*)(void*))sub_0000000140382210)((void*)5);
             nLocal51 = ITEMS_ReadBits(pArg2, (void*)5);
         }
         if (nLocal23)

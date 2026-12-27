@@ -7,7 +7,8 @@
 #include "D2R/ItemData.h"
 
 enum class GameVersion : unsigned char { Invalid = 0 };
-enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE };
+enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
+enum class E8 : unsigned char {};
 
 struct Code;
 struct D2AssertSite;
@@ -411,7 +412,7 @@ D2ItemTypesTxt* DATATBLS_GetItemTypesTxtRecord(unsigned char, int);   // 0x00000
 int DataTablesGetNumPlayerClass(unsigned char);   // 0x0000000140680250
 void* sub_000000014068A280(void*);   // 0x000000014068A280
 int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
-void* begin(void*);   // 0x000000014070C780
+void* sub_000000014070C780(void*);   // 0x000000014070C780
 void* sub_0000000140727890(void*, void*, void*);   // 0x0000000140727890
 bool sub_000000014082B430(D2AssertSite*, const char*, ...);   // 0x000000014082B430
 void* sub_0000000140867EE0(void*, void*);   // 0x0000000140867EE0
@@ -537,7 +538,7 @@ void* sub_0000000140A8D180(unsigned char, int);   // 0x0000000140A8D180
 unsigned int MonsterIsHireable(UNIT*);   // 0x0000000140ADCFD0
 void sub_0000000140ADD070(UNIT*, int*, int*);   // 0x0000000140ADD070
 int sub_0000000140AED7D0(void*, int, int);   // 0x0000000140AED7D0
-void D2Common_10884_COMPOSIT_unk(UNIT*, int, int, int, D2InventoryStrc*, char*, int*, void*, int, int, unsigned char);   // 0x0000000140AED840
+void D2Common_10884_COMPOSIT_unk(UNIT*, int, int, int, D2InventoryStrc*, char*, unsigned long long, void*, int, int, unsigned char);   // 0x0000000140AED840
 int sub_0000000140B1CD10(void*, int, int);   // 0x0000000140B1CD10
 int ITEMMODS_GetSetItemsCountFromMask(int);   // 0x0000000140B20620
 bool sub_0000000140B26C50(void*, void*, void*);   // 0x0000000140B26C50
