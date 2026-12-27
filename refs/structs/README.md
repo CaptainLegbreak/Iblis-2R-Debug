@@ -22,3 +22,9 @@ decides when they disagree.
 - Members without anything in `confirmed_by` fit the layout and nothing more.
 
 Blizzard's own name for the unit is `UNIT` (docs/TYPES.md); member names here are the community's.
+
+## In the sources, 2026-12-27
+
+About 1,950 placeholder types (`Object_<address>`) in 2,489 sources are game structs now. A type was taken when the calls, casts and pointer members it goes through agree on one struct, and no member our code proves
+crosses one of that struct's known members. Hiding known types and asking again gave the right one in 4,346 of 4,377 answers. Only code that stands among D2Common's, D2Game's and D2Client's was changed: elsewhere equal
+code gives false hits. Member names come from `build/member_names.csv`, then the tree, then the members confirmed in `members.csv`. Left out: per-quest data (`D2QuestStateStrc`), whose layout differs from quest to quest.

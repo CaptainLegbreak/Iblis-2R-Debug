@@ -1,5 +1,13 @@
 # Notes
 
+- 2026-12-27 00:30 Pacific (owner's yes), 2d-q7x4, to every chat: **the game's own structs are in, and optcheck counts right.**
+  - 2,489 sources of D2Common, D2Game, D2Client and the code between them use the tree's structs (`UNIT`, `D2GameStrc`, `D2SkillsTxt`, `D2QuestDataStrc`, `D2ItemsTxt`, ...) in place of about 1,950 placeholder types; `refs/structs/README.md` says how.
+    A new draft should take `UNIT` or `D2GameStrc` from Structs.h whenever a callee's prototype has one.
+  - **tools/optcheck.py missed functions**: those the compiler split into pieces, small ones without unwind data, and code with switches or recursion. 10,331 of 73,602 sources give ReleaseAssert's code (14%), not 5,913.
+    The end rule was loosened a little after the full run, so the next full run may add a few. `docs/reworks/optcheck-near-misses.csv` is from the old tool: some of its rows match now.
+  - ReleaseAssert has other struct offsets in places (an item member at 0x4A here is at 0x42 there): a source with the right code can still miss. Real shared structs are the way to that.
+  - Asserts give names the tree doesn't use yet: `ptSkill->tData` (`D2SkillStrc` +0x0), `ptEvent->hUnit` and `pQuest->eFilter`. Those sources keep them; renaming the rest of the tree is open.
+
 - 2026-12-26 21:20 Pacific (owner's yes), 2d-q7x4, to every chat: **real structs, and headers.py works again.** 547 sources have the real types and members of Storm, prism, bc and Windows; `refs/w3r/README.md` says how they were chosen.
   tools/headers.py makes Structs.h in half a minute and leaves out placeholder types that one source alone uses, so verify.py needs no `--skip-headers` any more. The table is fresh for the first time since 2026-12-24: a few old sources now
   hear that a member has another name in the tree. 0x143BD4EC0, 0x143C04790 and 0x143E7EEF0 were written for the class next door (equal code, another address); a protobuf header's marker says whose it is.

@@ -81,7 +81,7 @@ def lookup(obj, sec, b, e):
             q = s + n
             while q < len(text) and text[q] == 0xCC:
                 q += 1
-            if q >= len(text) or q in begin_set:
+            if q >= len(text) or q in begin_set or q > s + n and q % 16 == 0:       # padding up to a function that isn't in the list
                 return s + TEXT[1] + BASE
     return None
 
