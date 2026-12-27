@@ -4,10 +4,11 @@
   optcheck.py --image d2r91923-assert.exe [VA ...]     default: every verified function; the image is remembered
 
 Compiles each source as the ReleaseAssert program was built (/O2, no link-time code generation, the same asserts) and looks its
-code up among that program's functions, addresses masked. FOUND says the source is right for the optimized game too. NOT FOUND is
+code up among that program's functions, everything but the addresses the linker fills in. Functions the compiler described in several
+pieces, and small ones without unwind data, count like the others. FOUND says the source is right for the optimized game too. NOT FOUND is
 no error: most often the optimizer placed something differently, or the function was inlined everywhere and isn't there. Nothing
 waits for this check; results go to build/optcheck.json."""
-import argparse, hashlib, json, os, pickle, shutil, struct, sys
+import argparse, collections, json, os, pickle, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 import common, capstone
@@ -29,34 +30,87 @@ md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
 md.detail = True
 
 
-def masked(code):
-    c = bytearray(code)
-    for x in md.disasm(bytes(code), 0):
-        o = x.address
-        if x.disp_offset and x.disp_size == 4 and (code[o + x.modrm_offset] & 0xC7) == 5:
-            c[o + x.disp_offset:o + x.disp_offset + 4] = b'\0' * 4
-        elif x.bytes[0] in (0xE8, 0xE9) and x.size == 5 or x.size == 6 and x.bytes[0] == 0x0F and 0x80 <= x.bytes[1] < 0x90:
-            if not 0 <= x.operands[0].imm < len(code):
-                c[o + x.size - 4:o + x.size] = b'\0' * 4
-    return hashlib.sha1(bytes(c)).hexdigest()
 
 
-cache = os.path.expanduser('~/.cache/iblis-2r/optcheck-%s.pkl' % sha256(image)[:12])
-if os.path.exists(cache):
-    known = pickle.load(open(cache, 'rb'))
-else:
-    print('reading %s (once, a few minutes)' % image)
-    img, known = Image(image), {}
+def starts(img):
+    """where the program's functions begin: those with unwind data (a piece that continues another one is none), and in the gaps
+    between them the small ones that need none"""
     img.unwind(0)
-    for b, (_, e, u) in img._pdata.items():
-        if img.chain_parent(u) is None:
-            known.setdefault((e - b, masked(img.read(b, e - b))), b + BASE)
+    out = {b for b, (_, _, u) in img._pdata.items() if img.chain_parent(u) is None}
+    at = TEXT[1]
+    for b, e in sorted((b, e) for b, (_, e, _) in img._pdata.items()):
+        if b > at:
+            gap, i = img.read(at, b - at), 0
+            while i < len(gap):
+                if gap[i] == 0xCC:
+                    i += 1
+                    continue
+                end = next((x.address + x.size for x in md.disasm(gap[i:i + 4096], i) if x.mnemonic in ('ret', 'jmp')
+                            and (x.address + x.size >= len(gap) or gap[x.address + x.size] == 0xCC or (x.address + x.size) % 16 == 0)), None)
+                if end is None:
+                    break
+                out.add(at + i)
+                i = end
+        at = max(at, e)
+    return sorted(out)
+
+
+def lookup(obj, sec, b, e):
+    """the program's function that is this one in every byte the linker doesn't fill in, with nothing left over behind it"""
+    code, own = bytearray(sec['data'][b:e]), bytearray(b'\1') * (e - b)
+    for off, _, kind in sec['relocs']:
+        if b <= off < e:
+            k = off - b
+            own[k:k + common.REL_SIZE.get(kind, 4)] = bytes(common.REL_SIZE.get(kind, 4))
+    n = len(code)
+    while n and code[n - 1] == 0xCC and own[n - 1]:
+        n -= 1
+    runs, i = [], 0             # the stretches between the linker's slots
+    while i < n:
+        if own[i]:
+            j = own.find(0, i, n)
+            j = n if j < 0 else j
+            runs.append((i, bytes(code[i:j])))
+            i = j
+        else:
+            i += 1
+    if not runs:
+        return None
+    for s in (first[bytes(code[:4])] if n >= 4 and all(own[:4]) else begins):
+        if all(text.startswith(r, s + i) for i, r in runs):
+            q = s + n
+            while q < len(text) and text[q] == 0xCC:
+                q += 1
+            if q >= len(text) or q in begin_set:
+                return s + TEXT[1] + BASE
+    return None
+
+
+img = Image(image)
+TEXT = next(x for x in img.secs if x[0] == '.text')
+cache = os.path.expanduser('~/.cache/iblis-2r/optstarts-%s.pkl' % IMAGE[:12])
+if os.path.exists(cache):
+    begins = pickle.load(open(cache, 'rb'))
+else:
+    print('reading %s (once, a minute)' % image)
+    begins = [x - TEXT[1] for x in starts(img)]
     os.makedirs(os.path.dirname(cache), exist_ok=True)
-    pickle.dump(known, open(cache, 'wb'))
+    pickle.dump(begins, open(cache, 'wb'))
+text = img.d[TEXT[3]:TEXT[3] + min(TEXT[2], TEXT[4])]
+begin_set, first = set(begins), collections.defaultdict(list)
+for x in begins:
+    first[text[x:x + 4]].append(x)
 common.flags = lambda: list(FLAGS)
 vas = [va_key(v) for v in a.va] or sorted(va_key(v) for v in os.listdir(os.path.join(Q, 'matched')))
 out_path = os.path.join(ROOT, 'build', 'optcheck.json')
 found = json.load(open(out_path))['found'] if os.path.exists(out_path) else {}
+
+
+def save():
+    json.dump(dict(note='verified functions whose source, compiled as ReleaseAssert was, gives code that program has (tools/optcheck.py)', image=sha256(image), found=dict(sorted(found.items()))),
+              open(out_path, 'w'), indent=1)
+
+
 d = os.path.join(WORK, '_opt')
 n = 0
 for i in range(0, len(vas), 30):
@@ -74,8 +128,7 @@ for i in range(0, len(vas), 30):
             for sym in obj.functions():
                 if undecorate_base(sym['name']).split('::')[-1] == name.split('::')[-1]:
                     sec, b, e = obj.function_extent(sym)
-                    code = bytes(sec['data'][b:e]).rstrip(b'\xcc')
-                    hit = known.get((len(code), masked(code)))
+                    hit = lookup(obj, sec, b, e)
                     break
         found.pop(v, None)
         if hit:
@@ -83,6 +136,5 @@ for i in range(0, len(vas), 30):
             n += 1
         if a.va:
             print('%s %s' % (v, 'FOUND at %s' % va_key(hit) if hit else 'NOT FOUND'))
-json.dump(dict(note='verified functions whose source, compiled as ReleaseAssert was, gives code that program has (tools/optcheck.py)', image=sha256(image), found=dict(sorted(found.items()))),
-          open(out_path, 'w'), indent=1)
+save()
 print('%d of %d also give the optimized code' % (n, len(vas)))
