@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014370A6D0",
+ "target": "OsControllerUpdateControllerMap",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014370A6D0"
+ ],
+ "imports": {},
+ "source_sha256": "f7b80bd10178075735d42bf6bced7817e13c69a25f3577eb7f6a09354d905185",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 17:29:41",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}
