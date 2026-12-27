@@ -17,21 +17,22 @@ struct Object_1437939D0
 
 bool sub_000000014033AD30(int*);   // 0x000000014033AD30
 int bcCreateProcess(void*, void*, void*, void*, void*, void*, void*, unsigned char, void*);   // 0x0000000143792DB0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000143794630(void*, void*);   // 0x0000000143794630
 bool sub_0000000143794C70(unsigned char, unsigned char);   // 0x0000000143794C70
 
 // 0x00000001437939D0
-int sub_00000001437939D0(void* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6, unsigned char nArg7, void* pArg8)
+int sub_00000001437939D0(void* p, void* cmd, void* envp, void* in, void* out, void* err, unsigned char flags, void* workingDir)
 {
-    Object_1437939D0 tLocal1;
-    int nLocal2 = sub_0000000143794630(&tLocal1, (void*)"ComSpec");
-    if (!sub_000000014033AD30(&nLocal2))
-        return nLocal2;
-    Object_1437939D0_1 tLocal3;
-    tLocal3.p00 = &tLocal1;
-    tLocal3.p08 = (void*)"/c";
-    tLocal3.p10 = pArg2;
-    tLocal3.p18 = nullptr;
-    int nLocal4 = bcCreateProcess(pArg1, &tLocal1, &tLocal3, pArg3, pArg4, pArg5, pArg6, sub_0000000143794C70(nArg7, 16), pArg8);
+    Object_1437939D0 path;
+    int envResult = sub_0000000143794630(&path, (void*)"ComSpec");
+    if (!sub_000000014033AD30(&envResult))
+        return envResult;
+    Object_1437939D0_1 argv;
+    argv.p00 = &path;
+    argv.p08 = (void*)"/c";
+    argv.p10 = cmd;
+    argv.p18 = nullptr;
+    int nLocal4 = bcCreateProcess(p, &path, &argv, envp, in, out, err, sub_0000000143794C70(flags, 16), workingDir);
     return nLocal4;
 }

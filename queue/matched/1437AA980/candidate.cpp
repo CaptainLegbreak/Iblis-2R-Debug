@@ -9,11 +9,11 @@ struct Object_1437AA980
 };
 
 // 0x00000001437AA980
-void* sub_00000001437AA980(Object_1437AA980* pArg1, unsigned long long nArg2)
+void* sub_00000001437AA980(Object_1437AA980* pArg1, unsigned long long systemTime)
 {
-    Object_1437AA980 tLocal1 = {};
-    tLocal1.n08 = (int)(nArg2 % 0x3B9ACA00);
-    tLocal1.n00 = nArg2 / 0x3B9ACA00;
-    *pArg1 = tLocal1;
+    Object_1437AA980 ts = {};
+    ts.n08 = (int)(systemTime % 0x3B9ACA00);
+    ts.n00 = systemTime / 0x3B9ACA00;
+    *pArg1 = ts;
     return pArg1;
 }

@@ -20,7 +20,7 @@ struct Object_143781120_1
 extern void* g_000000014B086D80[];   // 0x000000014B086D80
 
 // 0x0000000143781120
-void sub_0000000143781120(Object_143781120* pArg1, Object_143781120_1* pArg2)
+void sub_0000000143781120(Object_143781120* record, Object_143781120_1* detail)
 {
-    ((void (*)(void*, void*, void*, void*, int, void*))((void*)((long long*)g_000000014B086D80)[0]))(pArg1->p18, pArg1->p20, pArg2->p00, pArg1->p00, pArg1->n08, &pArg1->n0C);
+    ((void (*)(void*, void*, void*, void*, int, void*))((void*)((long long*)g_000000014B086D80)[0]))(record->p18, record->p20, detail->p00, record->p00, record->n08, &record->n0C);
 }

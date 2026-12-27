@@ -35,36 +35,36 @@ void* sub_00000001437A3890(void*, void*);   // 0x00000001437A3890
 void sub_00000001437A3910(void*);   // 0x00000001437A3910
 
 // 0x00000001437A2970
-unsigned char sub_00000001437A2970(Object_1437A2970_2* pArg1)
+unsigned char sub_00000001437A2970(Object_1437A2970_2* speed)
 {
-    void* pLocal1 = (void*)1000000;
-    void* pLocal2 = LoadLibraryW((void*)L"powrprof.dll");
-    if (!pLocal2)
+    void* HZ_IN_MHZ = (void*)1000000;
+    void* hModule = LoadLibraryW((void*)L"powrprof.dll");
+    if (!hModule)
     {
         return 0;
     }
     void* pLocal4;
-    Object_1437A2970 tLocal3;
-    sub_00000001437A3800(&tLocal3, sub_00000001437A3890(&pLocal4, &pLocal2));
-    void* pLocal5 = GetProcAddress(pLocal2, (void*)"CallNtPowerInformation");
-    if (!pLocal5)
+    Object_1437A2970 _scopeGuard0;
+    sub_00000001437A3800(&_scopeGuard0, sub_00000001437A3890(&pLocal4, &hModule));
+    void* pCallNtPowerInformation = GetProcAddress(hModule, (void*)"CallNtPowerInformation");
+    if (!pCallNtPowerInformation)
     {
         unsigned char nLocal6 = 0;
-        sub_00000001437A3910(&tLocal3);
+        sub_00000001437A3910(&_scopeGuard0);
         return (unsigned char)nLocal6;
     }
-    Object_1437A2970_1 tLocal7 = {};
-    GetSystemInfo(&tLocal7);
-    void* pLocal8 = _alloca((unsigned long long)tLocal7.n20 * 24);
-    int nLocal9 = ((int (*)(int, int, int, void*, int))pLocal5)(11, 0, 0, pLocal8, (int)((unsigned long long)tLocal7.n20 * 24));
-    if (nLocal9)
+    Object_1437A2970_1 si = {};
+    GetSystemInfo(&si);
+    void* pLocal8 = _alloca((unsigned long long)si.n20 * 24);
+    int errorStatus = ((int (*)(int, int, int, void*, int))pCallNtPowerInformation)(11, 0, 0, pLocal8, (int)((unsigned long long)si.n20 * 24));
+    if (errorStatus)
     {
         unsigned char nLocal10 = 0;
-        sub_00000001437A3910(&tLocal3);
+        sub_00000001437A3910(&_scopeGuard0);
         return (unsigned char)nLocal10;
     }
-    pArg1->p00 = (void*)((unsigned long long)((Object_1437A2970_3*)pLocal8)[0].n04 * 0xF4240);
+    speed->p00 = (void*)((unsigned long long)((Object_1437A2970_3*)pLocal8)[0].n04 * 0xF4240);
     unsigned char nLocal11 = 1;
-    sub_00000001437A3910(&tLocal3);
+    sub_00000001437A3910(&_scopeGuard0);
     return (unsigned char)nLocal11;
 }

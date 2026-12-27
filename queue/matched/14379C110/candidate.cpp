@@ -73,25 +73,25 @@ void* sub_0000000142CE08E0(Object_142CE08E0_1*, void*);   // 0x0000000142CE08E0
 float sub_000000014379C070(float, float, float, float, float, float, float, float, float);   // 0x000000014379C070
 
 // 0x000000014379C110
-void* bcAdjoint(void* pArg1, Object_14379C110* pArg2)
+void* bcAdjoint(void* pArg1, Object_14379C110* m)
 {
-    __m128 nLocal1 = pArg2->n00;
+    __m128 nLocal1 = m->n00;
     Object_14379C110_2 tLocal2;
-    Object_14379C110_3 tLocal3;
-    *(Object_14379C110_1*)(&tLocal3) = *(Object_14379C110_1*)sub_0000000142CE08E0((Object_142CE08E0_1*)(&tLocal2), &nLocal1);
-    __m128 nLocal4 = pArg2->n10;
+    Object_14379C110_3 x;
+    *(Object_14379C110_1*)(&x) = *(Object_14379C110_1*)sub_0000000142CE08E0((Object_142CE08E0_1*)(&tLocal2), &nLocal1);
+    __m128 nLocal4 = m->n10;
     Object_14379C110_4 tLocal5;
-    *(Object_14379C110_1*)(&tLocal3.f30) = *(Object_14379C110_1*)sub_0000000142CE08E0((Object_142CE08E0_1*)(&tLocal5), &nLocal4);
-    __m128 nLocal6 = pArg2->n20;
+    *(Object_14379C110_1*)(&x.f30) = *(Object_14379C110_1*)sub_0000000142CE08E0((Object_142CE08E0_1*)(&tLocal5), &nLocal4);
+    __m128 nLocal6 = m->n20;
     Object_14379C110_5 tLocal7;
-    *(Object_14379C110_1*)(&tLocal3.f20) = *(Object_14379C110_1*)sub_0000000142CE08E0((Object_142CE08E0_1*)(&tLocal7), &nLocal6);
-    __m128 nLocal8 = pArg2->n30;
+    *(Object_14379C110_1*)(&x.f20) = *(Object_14379C110_1*)sub_0000000142CE08E0((Object_142CE08E0_1*)(&tLocal7), &nLocal6);
+    __m128 nLocal8 = m->n30;
     Object_14379C110_6 tLocal9;
-    *(Object_14379C110_1*)(&tLocal3.f10) = *(Object_14379C110_1*)sub_0000000142CE08E0((Object_142CE08E0_1*)(&tLocal9), &nLocal8);
+    *(Object_14379C110_1*)(&x.f10) = *(Object_14379C110_1*)sub_0000000142CE08E0((Object_142CE08E0_1*)(&tLocal9), &nLocal8);
     Entry32_16_16 aLocal10[] = 
     {
-        {bcVecSet(sub_000000014379C070(tLocal3.f34, tLocal3.f38, tLocal3.f3C, tLocal3.f24, tLocal3.f28, tLocal3.f2C, tLocal3.f14, tLocal3.f18, tLocal3.f1C), -sub_000000014379C070(tLocal3.f04, tLocal3.f08, tLocal3.f0C, tLocal3.f24, tLocal3.f28, tLocal3.f2C, tLocal3.f14, tLocal3.f18, tLocal3.f1C), sub_000000014379C070(tLocal3.f04, tLocal3.f08, tLocal3.f0C, tLocal3.f34, tLocal3.f38, tLocal3.f3C, tLocal3.f14, tLocal3.f18, tLocal3.f1C), -sub_000000014379C070(tLocal3.f04, tLocal3.f08, tLocal3.f0C, tLocal3.f34, tLocal3.f38, tLocal3.f3C, tLocal3.f24, tLocal3.f28, tLocal3.f2C)), bcVecSet(-sub_000000014379C070(tLocal3.f30, tLocal3.f38, tLocal3.f3C, tLocal3.f20, tLocal3.f28, tLocal3.f2C, tLocal3.f10, tLocal3.f18, tLocal3.f1C), sub_000000014379C070(tLocal3.f00, tLocal3.f08, tLocal3.f0C, tLocal3.f20, tLocal3.f28, tLocal3.f2C, tLocal3.f10, tLocal3.f18, tLocal3.f1C), -sub_000000014379C070(tLocal3.f00, tLocal3.f08, tLocal3.f0C, tLocal3.f30, tLocal3.f38, tLocal3.f3C, tLocal3.f10, tLocal3.f18, tLocal3.f1C), sub_000000014379C070(tLocal3.f00, tLocal3.f08, tLocal3.f0C, tLocal3.f30, tLocal3.f38, tLocal3.f3C, tLocal3.f20, tLocal3.f28, tLocal3.f2C))},
-        {bcVecSet(sub_000000014379C070(tLocal3.f30, tLocal3.f34, tLocal3.f3C, tLocal3.f20, tLocal3.f24, tLocal3.f2C, tLocal3.f10, tLocal3.f14, tLocal3.f1C), -sub_000000014379C070(tLocal3.f00, tLocal3.f04, tLocal3.f0C, tLocal3.f20, tLocal3.f24, tLocal3.f2C, tLocal3.f10, tLocal3.f14, tLocal3.f1C), sub_000000014379C070(tLocal3.f00, tLocal3.f04, tLocal3.f0C, tLocal3.f30, tLocal3.f34, tLocal3.f3C, tLocal3.f10, tLocal3.f14, tLocal3.f1C), -sub_000000014379C070(tLocal3.f00, tLocal3.f04, tLocal3.f0C, tLocal3.f30, tLocal3.f34, tLocal3.f3C, tLocal3.f20, tLocal3.f24, tLocal3.f2C)), bcVecSet(-sub_000000014379C070(tLocal3.f30, tLocal3.f34, tLocal3.f38, tLocal3.f20, tLocal3.f24, tLocal3.f28, tLocal3.f10, tLocal3.f14, tLocal3.f18), sub_000000014379C070(tLocal3.f00, tLocal3.f04, tLocal3.f08, tLocal3.f20, tLocal3.f24, tLocal3.f28, tLocal3.f10, tLocal3.f14, tLocal3.f18), -sub_000000014379C070(tLocal3.f00, tLocal3.f04, tLocal3.f08, tLocal3.f30, tLocal3.f34, tLocal3.f38, tLocal3.f10, tLocal3.f14, tLocal3.f18), sub_000000014379C070(tLocal3.f00, tLocal3.f04, tLocal3.f08, tLocal3.f30, tLocal3.f34, tLocal3.f38, tLocal3.f20, tLocal3.f24, tLocal3.f28))}
+        {bcVecSet(sub_000000014379C070(x.f34, x.f38, x.f3C, x.f24, x.f28, x.f2C, x.f14, x.f18, x.f1C), -sub_000000014379C070(x.f04, x.f08, x.f0C, x.f24, x.f28, x.f2C, x.f14, x.f18, x.f1C), sub_000000014379C070(x.f04, x.f08, x.f0C, x.f34, x.f38, x.f3C, x.f14, x.f18, x.f1C), -sub_000000014379C070(x.f04, x.f08, x.f0C, x.f34, x.f38, x.f3C, x.f24, x.f28, x.f2C)), bcVecSet(-sub_000000014379C070(x.f30, x.f38, x.f3C, x.f20, x.f28, x.f2C, x.f10, x.f18, x.f1C), sub_000000014379C070(x.f00, x.f08, x.f0C, x.f20, x.f28, x.f2C, x.f10, x.f18, x.f1C), -sub_000000014379C070(x.f00, x.f08, x.f0C, x.f30, x.f38, x.f3C, x.f10, x.f18, x.f1C), sub_000000014379C070(x.f00, x.f08, x.f0C, x.f30, x.f38, x.f3C, x.f20, x.f28, x.f2C))},
+        {bcVecSet(sub_000000014379C070(x.f30, x.f34, x.f3C, x.f20, x.f24, x.f2C, x.f10, x.f14, x.f1C), -sub_000000014379C070(x.f00, x.f04, x.f0C, x.f20, x.f24, x.f2C, x.f10, x.f14, x.f1C), sub_000000014379C070(x.f00, x.f04, x.f0C, x.f30, x.f34, x.f3C, x.f10, x.f14, x.f1C), -sub_000000014379C070(x.f00, x.f04, x.f0C, x.f30, x.f34, x.f3C, x.f20, x.f24, x.f2C)), bcVecSet(-sub_000000014379C070(x.f30, x.f34, x.f38, x.f20, x.f24, x.f28, x.f10, x.f14, x.f18), sub_000000014379C070(x.f00, x.f04, x.f08, x.f20, x.f24, x.f28, x.f10, x.f14, x.f18), -sub_000000014379C070(x.f00, x.f04, x.f08, x.f30, x.f34, x.f38, x.f10, x.f14, x.f18), sub_000000014379C070(x.f00, x.f04, x.f08, x.f30, x.f34, x.f38, x.f20, x.f24, x.f28))}
     };
     *(Object_14379C110_7*)pArg1 = *(Object_14379C110_7*)aLocal10;
     return pArg1;

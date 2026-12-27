@@ -34,11 +34,11 @@ void* Object_1437A1A50::sub_00000001437A1A50()
         D2_ASSERT(m_freeCount == m_blockSize / m_objectSize);
 #line 83 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\src\\object_pool.cpp"
         D2_ASSERT_TEXT((unsigned long long)this->m_blockSize + (long long)this->p28 == (unsigned long long)this, "(m_allocation + m_blockSize) == (char*)this");
-        Object_1437A1A50_1* pLocal1 = this->p28;
-        for (unsigned int nLocal2 = 0; nLocal2 < this->m_freeCount - 1; ++nLocal2, pLocal1 = (Object_1437A1A50_1*)((long long)pLocal1 + (unsigned long long)this->m_objectSize))
+        Object_1437A1A50_1* address = this->p28;
+        for (unsigned int i = 0; i < this->m_freeCount - 1; ++i, address = (Object_1437A1A50_1*)((long long)address + (unsigned long long)this->m_objectSize))
         {
-            Object_1437A1A50_1* pLocal3 = pLocal1;
-            pLocal3->p00 = (Object_1437A1A50_1*)((long long)pLocal1 + (unsigned long long)this->m_objectSize);
+            Object_1437A1A50_1* pLocal3 = address;
+            pLocal3->p00 = (Object_1437A1A50_1*)((long long)address + (unsigned long long)this->m_objectSize);
         }
         this->p10 = this->p28;
     }

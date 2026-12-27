@@ -22,47 +22,47 @@ struct Object_143798610_1
 
 
 // 0x0000000143798610
-void* sub_0000000143798610(void* pArg1, unsigned long long nArg2, int nArg3)
+void* sub_0000000143798610(void* pArg1, unsigned long long t_, int tzOffset)
 {
-    int nLocal1 = (int)(nArg2 % 0x3B9ACA00);
-    int nLocal2 = (int)(nArg2 / 0x3B9ACA00);
-    nLocal2 += nArg3 * 60;
-    int nLocal3 = nLocal2 / 0x15180;
-    int nLocal4 = nLocal2 % 0x15180;
-    if (nLocal4 < 0)
+    int nsec = (int)(t_ % 0x3B9ACA00);
+    int nLocal2 = (int)(t_ / 0x3B9ACA00);
+    nLocal2 += tzOffset * 60;
+    int days = nLocal2 / 0x15180;
+    int daySecs = nLocal2 % 0x15180;
+    if (daySecs < 0)
     {
-        nLocal4 += 0x15180;
-        --nLocal3;
+        daySecs += 0x15180;
+        --days;
     }
-    int nLocal5 = nLocal4 % 60;
-    int nLocal6 = nLocal4 % 0xE10 / 60;
-    int nLocal7 = nLocal4 / 0xE10;
-    int nLocal8 = nLocal3 + 0xAFA6C;
-    int nLocal9 = (nLocal8 >= 0 ? nLocal8 : nLocal8 - 0x23AB0) / 0x23AB1;
-    int nLocal10 = nLocal8 - nLocal9 * 0x23AB1;
-    int nLocal11 = nLocal10 - nLocal10 / 0x5B4;
-    int nLocal12 = nLocal11 + nLocal10 / 0x8EAC;
-    int nLocal13 = (nLocal12 - nLocal10 / 0x23AB0) / 365;
-    int nLocal14 = nLocal13 * 365;
-    int nLocal15 = nLocal14 + nLocal13 / 4;
-    int nLocal16 = nLocal10 - (nLocal15 - nLocal13 / 100);
-    int nLocal17 = (nLocal16 * 5 + 2) / 153;
-    int nLocal18 = nLocal16 - (nLocal17 * 153 + 2) / 5 + 1;
-    int nLocal19 = nLocal17 + (nLocal17 < 10 ? 3 : -9) - 1;
-    int nLocal20 = nLocal13 + nLocal9 * 400 + (nLocal19 <= 1);
-    int nLocal21 = (nLocal3 + 4) % 7;
-    int nLocal22 = nLocal16 >= 306 ? nLocal16 - 306 : nLocal16 + (!(nLocal20 % 4) && (nLocal20 % 100 || !(nLocal20 % 400))) + 59;
+    int sec = daySecs % 60;
+    int nLocal6 = daySecs % 0xE10 / 60;
+    int hour = daySecs / 0xE10;
+    int z = days + 0xAFA6C;
+    int era = (z >= 0 ? z : z - 0x23AB0) / 0x23AB1;
+    int doe = z - era * 0x23AB1;
+    int nLocal11 = doe - doe / 0x5B4;
+    int nLocal12 = nLocal11 + doe / 0x8EAC;
+    int yoe = (nLocal12 - doe / 0x23AB0) / 365;
+    int nLocal14 = yoe * 365;
+    int nLocal15 = nLocal14 + yoe / 4;
+    int doy = doe - (nLocal15 - yoe / 100);
+    int mp = (doy * 5 + 2) / 153;
+    int d = doy - (mp * 153 + 2) / 5 + 1;
+    int m = mp + (mp < 10 ? 3 : -9) - 1;
+    int y = yoe + era * 400 + (m <= 1);
+    int weekDay = (days + 4) % 7;
+    int yearDay = doy >= 306 ? doy - 306 : doy + (!(y % 4) && (y % 100 || !(y % 400))) + 59;
     Object_143798610 tLocal23;
-    tLocal23.n00 = nLocal1;
-    tLocal23.n04 = nLocal5;
+    tLocal23.n00 = nsec;
+    tLocal23.n04 = sec;
     tLocal23.n08 = nLocal6;
-    tLocal23.n0C = nLocal7;
-    tLocal23.n10 = nLocal18;
-    tLocal23.n14 = nLocal19;
-    tLocal23.n18 = nLocal20 - 0x76C;
-    tLocal23.n1C = nLocal21;
-    tLocal23.n20 = nLocal22;
-    tLocal23.n24 = nArg3;
+    tLocal23.n0C = hour;
+    tLocal23.n10 = d;
+    tLocal23.n14 = m;
+    tLocal23.n18 = y - 0x76C;
+    tLocal23.n1C = weekDay;
+    tLocal23.n20 = yearDay;
+    tLocal23.n24 = tzOffset;
     *(Object_143798610_1*)pArg1 = *(Object_143798610_1*)(&tLocal23);
     return pArg1;
 }

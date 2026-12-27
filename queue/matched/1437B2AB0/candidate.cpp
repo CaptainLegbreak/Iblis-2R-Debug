@@ -29,84 +29,84 @@ float sub_00000001437BDF40(Object_1437BDF40*, Object_1437BDF40_4*);   // 0x00000
 float sub_00000001437BEFA0(int);   // 0x00000001437BEFA0
 
 // 0x00000001437B2AB0
-float sub_00000001437B2AB0(Object_1437B2AB0* pArg1, Object_1437B2AB0_1* pArg2, Object_1437B2AB0_2* pArg3)
+float sub_00000001437B2AB0(Object_1437B2AB0* s, Object_1437B2AB0_1* end, Object_1437B2AB0_2* rangeError)
 {
-    void* pLocal2 = pArg1;
-    unsigned char nLocal3 = 0;
-    alignas(2) unsigned short nLocal4 = pArg1->n00;
-    pArg1 = (Object_1437B2AB0*)(&pArg1->n02);
-    unsigned short nLocal5 = nLocal4;
-    while (sub_00000001405E4840(nLocal5))
+    void* initial = s;
+    unsigned char negate = 0;
+    alignas(2) unsigned short nLocal4 = s->n00;
+    s = (Object_1437B2AB0*)(&s->n02);
+    unsigned short c = nLocal4;
+    while (sub_00000001405E4840(c))
     {
-        alignas(2) unsigned short nLocal6 = pArg1->n00;
-        pArg1 = (Object_1437B2AB0*)(&pArg1->n02);
-        nLocal5 = nLocal6;
+        alignas(2) unsigned short nLocal6 = s->n00;
+        s = (Object_1437B2AB0*)(&s->n02);
+        c = nLocal6;
     }
-    if (nLocal5 == 45)
+    if (c == 45)
     {
-        nLocal3 = 1;
+        negate = 1;
     }
-    if (nLocal5 == 45 || nLocal5 == 43)
+    if (c == 45 || c == 43)
     {
-        alignas(2) unsigned short nLocal7 = pArg1->n00;
-        pArg1 = (Object_1437B2AB0*)(&pArg1->n02);
-        nLocal5 = nLocal7;
+        alignas(2) unsigned short nLocal7 = s->n00;
+        s = (Object_1437B2AB0*)(&s->n02);
+        c = nLocal7;
     }
-    if (nLocal5 == 105 || nLocal5 == 73)
+    if (c == 105 || c == 73)
     {
-        if (sub_00000001404CC470(((unsigned short*)pArg1)[0]) == 110 && sub_00000001404CC470(((unsigned short*)pArg1)[1]) == 102)
+        if (sub_00000001404CC470(((unsigned short*)s)[0]) == 110 && sub_00000001404CC470(((unsigned short*)s)[1]) == 102)
         {
-            pArg1 = (Object_1437B2AB0*)(&pArg1->n04);
-            if (sub_00000001404CC470(((unsigned short*)pArg1)[0]) == 105 && sub_00000001404CC470(((unsigned short*)pArg1)[1]) == 110 && sub_00000001404CC470(((unsigned short*)pArg1)[2]) == 105 && sub_00000001404CC470(((unsigned short*)pArg1)[3]) == 116 && sub_00000001404CC470(((unsigned short*)pArg1)[4]) == 121)
+            s = (Object_1437B2AB0*)(&s->n04);
+            if (sub_00000001404CC470(((unsigned short*)s)[0]) == 105 && sub_00000001404CC470(((unsigned short*)s)[1]) == 110 && sub_00000001404CC470(((unsigned short*)s)[2]) == 105 && sub_00000001404CC470(((unsigned short*)s)[3]) == 116 && sub_00000001404CC470(((unsigned short*)s)[4]) == 121)
             {
-                pArg1 = (Object_1437B2AB0*)(&pArg1->n0A);
+                s = (Object_1437B2AB0*)(&s->n0A);
             }
-            if (pArg2)
+            if (end)
             {
-                pArg2->p00 = (char*)pArg1 - 2;
+                end->p00 = (char*)s - 2;
             }
-            if (pArg3)
+            if (rangeError)
             {
-                pArg3->n00 = 0;
+                rangeError->n00 = 0;
             }
             float fLocal1 = sub_00000001437BEFA0(0x7F800000);
-            return nLocal3 ? -fLocal1 : fLocal1;
+            return negate ? -fLocal1 : fLocal1;
         }
     }
     else
     {
-        if (nLocal5 == 110 || nLocal5 == 78)
+        if (c == 110 || c == 78)
         {
-            if (sub_00000001404CC470(((unsigned short*)pArg1)[0]) == 97 && sub_00000001404CC470(((unsigned short*)pArg1)[1]) == 110)
+            if (sub_00000001404CC470(((unsigned short*)s)[0]) == 97 && sub_00000001404CC470(((unsigned short*)s)[1]) == 110)
             {
-                pArg1 = (Object_1437B2AB0*)(&pArg1->n04);
-                alignas(2) unsigned short nLocal8 = pArg1->n00;
-                pArg1 = (Object_1437B2AB0*)(&pArg1->n02);
-                nLocal5 = nLocal8;
-                if (nLocal5 == 40)
+                s = (Object_1437B2AB0*)(&s->n04);
+                alignas(2) unsigned short nLocal8 = s->n00;
+                s = (Object_1437B2AB0*)(&s->n02);
+                c = nLocal8;
+                if (c == 40)
                 {
                     do
                     {
-                        alignas(2) unsigned short nLocal9 = pArg1->n00;
-                        pArg1 = (Object_1437B2AB0*)(&pArg1->n02);
-                        nLocal5 = nLocal9;
-                    } while (nLocal5 != 41);
+                        alignas(2) unsigned short nLocal9 = s->n00;
+                        s = (Object_1437B2AB0*)(&s->n02);
+                        c = nLocal9;
+                    } while (c != 41);
                 }
                 return sub_00000001437BEFA0(0x7FC00000);
             }
         }
         else
         {
-            if (nLocal5 == 48 && (((unsigned short*)pArg1)[0] == 120 || ((unsigned short*)pArg1)[0] == 88))
+            if (c == 48 && (((unsigned short*)s)[0] == 120 || ((unsigned short*)s)[0] == 88))
             {
             }
         }
     }
-    float fLocal10 = sub_00000001437BDF40((Object_1437BDF40*)pLocal2, (Object_1437BDF40_4*)pArg2);
-    if (pArg3)
+    float result = sub_00000001437BDF40((Object_1437BDF40*)initial, (Object_1437BDF40_4*)end);
+    if (rangeError)
     {
         float fLocal11 = sub_00000001437BEFA0(0x7F800000);
-        pArg3->n00 = fLocal10 == fLocal11 || fLocal10 == -fLocal11 ? 1 : 0;
+        rangeError->n00 = result == fLocal11 || result == -fLocal11 ? 1 : 0;
     }
-    return fLocal10;
+    return result;
 }

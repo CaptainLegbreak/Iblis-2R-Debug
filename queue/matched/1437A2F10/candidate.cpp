@@ -59,76 +59,76 @@ struct Record_1437A2F10
 };
 
 // 0x00000001437A2F10
-void sub_00000001437A2F10(Object_1437A2F10_1* pArg1)
+void sub_00000001437A2F10(Object_1437A2F10_1* info)
 {
-    Object_1437A2F10 tLocal1;
-    tLocal1.n00 = 0;
-    if (!GetLogicalProcessorInformationEx(3, 0, &tLocal1) && GetLastError() == 122)
+    Object_1437A2F10 returnLength;
+    returnLength.n00 = 0;
+    if (!GetLogicalProcessorInformationEx(3, 0, &returnLength) && GetLastError() == 122)
     {
-        tLocal1.p10 = _alloca((unsigned long long)tLocal1.n00);
-        if (GetLogicalProcessorInformationEx(3, tLocal1.p10, &tLocal1))
+        returnLength.p10 = _alloca((unsigned long long)returnLength.n00);
+        if (GetLogicalProcessorInformationEx(3, returnLength.p10, &returnLength))
         {
-            pArg1->n00 = 0;
-            while ((unsigned long long)tLocal1.n00 >= 8)
+            info->n00 = 0;
+            while ((unsigned long long)returnLength.n00 >= 8)
             {
-                tLocal1.p18 = (Object_1437A2F10_2*)tLocal1.p10;
-                if (tLocal1.p18->n04 > tLocal1.n00)
+                returnLength.p18 = (Object_1437A2F10_2*)returnLength.p10;
+                if (returnLength.p18->n04 > returnLength.n00)
                 {
                     break;
                 }
-                if ((unsigned long long)tLocal1.p18->n04 >= 48)
+                if ((unsigned long long)returnLength.p18->n04 >= 48)
                 {
-                    ++pArg1->n00;
+                    ++info->n00;
                 }
-                tLocal1.p10 = &((char*)tLocal1.p10)[tLocal1.p18->n04];
-                tLocal1.n00 -= tLocal1.p18->n04;
+                returnLength.p10 = &((char*)returnLength.p10)[returnLength.p18->n04];
+                returnLength.n00 -= returnLength.p18->n04;
             }
         }
     }
-    tLocal1.n00 = 0;
-    if (!GetLogicalProcessorInformationEx(0, 0, &tLocal1) && GetLastError() == 122)
+    returnLength.n00 = 0;
+    if (!GetLogicalProcessorInformationEx(0, 0, &returnLength) && GetLastError() == 122)
     {
-        tLocal1.p20 = _alloca((unsigned long long)tLocal1.n00);
-        if (GetLogicalProcessorInformationEx(0, tLocal1.p20, &tLocal1))
+        returnLength.p20 = _alloca((unsigned long long)returnLength.n00);
+        if (GetLogicalProcessorInformationEx(0, returnLength.p20, &returnLength))
         {
-            pArg1->n04 = 0;
-            pArg1->n08 = 0;
-            while ((unsigned long long)tLocal1.n00 >= 8)
+            info->n04 = 0;
+            info->n08 = 0;
+            while ((unsigned long long)returnLength.n00 >= 8)
             {
-                tLocal1.p08 = (Object_1437A2F10_3*)tLocal1.p20;
-                if (tLocal1.p08->n04 > tLocal1.n00)
+                returnLength.p08 = (Object_1437A2F10_3*)returnLength.p20;
+                if (returnLength.p08->n04 > returnLength.n00)
                 {
                     break;
                 }
-                if ((unsigned long long)tLocal1.p08->n04 >= 48)
+                if ((unsigned long long)returnLength.p08->n04 >= 48)
                 {
-                    ++pArg1->n04;
-                    tLocal1.n04 = 0;
-                    for (; tLocal1.n04 < (unsigned int)tLocal1.p08->n1E; ++tLocal1.n04)
+                    ++info->n04;
+                    returnLength.n04 = 0;
+                    for (; returnLength.n04 < (unsigned int)returnLength.p08->n1E; ++returnLength.n04)
                     {
-                        if ((unsigned long long)tLocal1.p08->n04 >= (unsigned long long)((long long)(int)offsetof(Record_1437A2F10, t08.a18[tLocal1.n04]) + 16))
+                        if ((unsigned long long)returnLength.p08->n04 >= (unsigned long long)((long long)(int)offsetof(Record_1437A2F10, t08.a18[returnLength.n04]) + 16))
                         {
-                            tLocal1.n28 = sub_00000001437A1F60(tLocal1.p08->a20[tLocal1.n04].p00);
-                            tLocal1.n2C = pArg1->n08;
-                            pArg1->n08 = tLocal1.n2C + tLocal1.n28;
+                            returnLength.n28 = sub_00000001437A1F60(returnLength.p08->a20[returnLength.n04].p00);
+                            returnLength.n2C = info->n08;
+                            info->n08 = returnLength.n2C + returnLength.n28;
                         }
                     }
                 }
-                tLocal1.p20 = &((char*)tLocal1.p20)[tLocal1.p08->n04];
-                tLocal1.n00 -= tLocal1.p08->n04;
+                returnLength.p20 = &((char*)returnLength.p20)[returnLength.p08->n04];
+                returnLength.n00 -= returnLength.p08->n04;
             }
         }
     }
-    if (!pArg1->n00)
+    if (!info->n00)
     {
-        pArg1->n00 = 1;
+        info->n00 = 1;
     }
-    if (!pArg1->n04)
+    if (!info->n04)
     {
-        pArg1->n04 = 1;
+        info->n04 = 1;
     }
-    if (!pArg1->n08)
+    if (!info->n08)
     {
-        pArg1->n08 = 1;
+        info->n08 = 1;
     }
 }

@@ -66,67 +66,67 @@ void sub_000000014378E3C0(Object_14378E3C0_2*, unsigned long long, Object_14378E
 unsigned char sub_00000001437AE550(Object_1437AE550*, void*);   // 0x00000001437AE550
 
 // 0x00000001437AE860
-bool _bcPollFileWatcher(Object_1437AE860* pArg1, Object_1437AE860_5* pArg2, void* pArg3, void* pArg4)
+bool _bcPollFileWatcher(Object_1437AE860* watcher, Object_1437AE860_5* event, void* path, void* timeout)
 {
-    Object_1437AE860_1* pLocal1 = (Object_1437AE860_1*)pArg1->p00;
-    if (!pLocal1)
+    Object_1437AE860_1* w = (Object_1437AE860_1*)watcher->p00;
+    if (!w)
     {
         return false;
     }
-    if (pLocal1->n650)
+    if (w->n650)
     {
         return false;
     }
-    if (!pLocal1->n651)
+    if (!w->n651)
     {
-        void* pLocal2 = sub_0000000140396220(pArg4);
-        unsigned int nLocal3 = *(int*)((char*)&pLocal2 + 0);
-        if ((void*)(unsigned long long)nLocal3 != pLocal2)
+        void* ms = sub_0000000140396220(timeout);
+        unsigned int dwMs = *(int*)((char*)&ms + 0);
+        if ((void*)(unsigned long long)dwMs != ms)
         {
-            nLocal3 = 0xFFFFFFFF;
+            dwMs = 0xFFFFFFFF;
         }
         int nLocal4;
-        if ((!nLocal3 || !WaitForSingleObject(pLocal1->p658, nLocal3)) && GetOverlappedResult(pLocal1->p658, &pLocal1->n668, &nLocal4, 0))
+        if ((!dwMs || !WaitForSingleObject(w->p658, dwMs)) && GetOverlappedResult(w->p658, &w->n668, &nLocal4, 0))
         {
-            pLocal1->p688 = &pLocal1->a690[0];
+            w->p688 = &w->a690[0];
         }
         else
         {
             return false;
         }
-        pLocal1->n651 = 1;
+        w->n651 = 1;
     }
-    while (pLocal1->p688)
+    while (w->p688)
     {
-        Object_1437AE860_2* pLocal5 = (Object_1437AE860_2*)pLocal1->p688;
-        pLocal1->p688 = !pLocal5->n00 ? 0 : &((char*)pLocal5)[pLocal5->n00];
-        unsigned long long nLocal6 = (unsigned long long)pLocal5->n08 / 2;
-        void* pLocal7 = _alloca(nLocal6 + 1);
-        WideCharToMultiByte(0xFDE9, 0, &pLocal5->n0C, *(int*)((char*)&nLocal6 + 0), pLocal7, *(int*)((char*)&nLocal6 + 0), 0, 0);
-        ((Object_1437AE860_4*)((char*)pLocal7 + nLocal6))->n00 = 0;
-        if (!sub_00000001437AE550((Object_1437AE550*)pLocal1, pLocal7))
+        Object_1437AE860_2* info = (Object_1437AE860_2*)w->p688;
+        w->p688 = !info->n00 ? 0 : &((char*)info)[info->n00];
+        unsigned long long pathLen = (unsigned long long)info->n08 / 2;
+        void* mbPath = _alloca(pathLen + 1);
+        WideCharToMultiByte(0xFDE9, 0, &info->n0C, *(int*)((char*)&pathLen + 0), mbPath, *(int*)((char*)&pathLen + 0), 0, 0);
+        ((Object_1437AE860_4*)((char*)mbPath + pathLen))->n00 = 0;
+        if (!sub_00000001437AE550((Object_1437AE550*)w, mbPath))
         {
             continue;
         }
-        sub_000000014378E3C0((Object_14378E3C0_2*)pArg3, 780, (Object_14378E3C0_3*)pLocal7);
-        switch (pLocal5->n04)
+        sub_000000014378E3C0((Object_14378E3C0_2*)path, 780, (Object_14378E3C0_3*)mbPath);
+        switch (info->n04)
         {
         case 1:
         case 5:
-            pArg2->n00 = 0;
+            event->n00 = 0;
             return true;
         case 3:
-            pArg2->n00 = 1;
+            event->n00 = 1;
             return true;
         case 2:
         case 4:
-            pArg2->n00 = 2;
+            event->n00 = 2;
             return true;
         }
     }
-    pLocal1->n651 = 0;
+    w->n651 = 0;
     Object_1437AE860_6 tLocal8 = {};
-    *(Object_1437AE860_6*)(&pLocal1->n668) = tLocal8;
-    ReadDirectoryChangesW(pLocal1->p658, pLocal1->a690, 0x1000, pLocal1->n618 != 0, 27, 0, &pLocal1->n668, 0);
+    *(Object_1437AE860_6*)(&w->n668) = tLocal8;
+    ReadDirectoryChangesW(w->p658, w->a690, 0x1000, w->n618 != 0, 27, 0, &w->n668, 0);
     return false;
 }

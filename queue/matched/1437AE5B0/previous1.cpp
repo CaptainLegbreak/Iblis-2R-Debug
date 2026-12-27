@@ -1,0 +1,69 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2Assert.h"
+
+// An assert whose text uses names this unit does not have: the text is given beside the condition.
+#define D2_ASSERT_TEXT(expr, text) \
+    ((void)((expr) || ([](...) -> bool { \
+        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
+        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
+
+struct Object_1437AE5B0;
+struct Object_1437AE5B0_1;
+struct Object_1437AE5B0_1
+{
+    void* _unk0x00[4];
+};
+struct Object_1437AE5B0
+{
+    char _unk0x00[0x618];
+    unsigned char n618;                     // 0x618
+    char _unk0x619[0x37];
+    unsigned char n650;                     // 0x650
+    char _unk0x651[0x7];
+    void* p658;                             // 0x658
+    void* p660;                             // 0x660
+    Object_1437AE5B0_1 t668;                // 0x668
+    char _unk0x688[0x8];
+    unsigned char an690[1];                 // 0x690
+};
+
+extern long long g_000000014826FE00;   // 0x000000014826FE00
+extern int g_000000014826FEB8;   // 0x000000014826FEB8
+bool sub_0000000140388CF0(long long, long long);   // 0x0000000140388CF0
+void* sub_0000000140396220(void*);   // 0x0000000140396220
+int bcWin32Result(int);   // 0x00000001432C7A90
+void sub_00000001437AEBD0(void*, void*);   // 0x00000001437AEBD0
+extern "C" __declspec(dllimport) int GetLastError();
+extern "C" __declspec(dllimport) void GetQueuedCompletionStatus(void*, void*, void*, void*, int);
+extern "C" __declspec(dllimport) int ReadDirectoryChangesW(void*, void*, int, int, int, void*, void*, void*);
+
+// 0x00000001437AE5B0
+int sub_00000001437AE5B0(Object_1437AE5B0* pArg1, void* pArg2)
+{
+#line 180 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\src\\file_watch.win32.h"
+    D2_ASSERT_TEXT(sub_0000000140388CF0((long long)pArg2, g_000000014826FE00), "timeout >= bcDuration_Zero");
+    long long nLocal1 = (long long)sub_0000000140396220(pArg2);
+    unsigned int nLocal2 = (unsigned int)nLocal1;
+    if ((unsigned long long)nLocal2 != nLocal1)
+        nLocal2 = 0xFFFFFFFF;
+    void* pLocal3;
+    void* pLocal4;
+    int nLocal5;
+    GetQueuedCompletionStatus(pArg1->p660, &nLocal5, &pLocal3, &pLocal4, nLocal2);
+    if (pLocal4)
+    {
+        sub_00000001437AEBD0(pArg1, &pArg1->an690[0]);
+        Object_1437AE5B0_1 tLocal6 = {};
+        pArg1->t668 = tLocal6;
+        if (!pArg1->n650)
+        {
+            void* pLocal7 = &pArg1->t668;
+            if (!ReadDirectoryChangesW(pArg1->p658, pArg1->an690, 0x1000, pArg1->n618 ? 1 : 0, 27, nullptr, pLocal7, nullptr))
+            {
+                int nLocal8 = bcWin32Result(GetLastError());
+                return nLocal8;
+            }
+        }
+    }
+    return g_000000014826FEB8;
+}

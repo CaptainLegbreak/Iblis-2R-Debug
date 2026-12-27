@@ -3,40 +3,40 @@
 void* bcStrCat(void*, void*, void*);   // 0x0000000143776B80
 
 // 0x000000014378E8F0
-void* sub_000000014378E8F0(unsigned char* pArg1, void* pArg2, char* pArg3, char* pArg4)
+void* sub_000000014378E8F0(unsigned char* dst, void* dstLen, char* root, char* path)
 {
-    char* pLocal1 = pArg3;
-    char* pLocal2 = pArg3;
-    while (*pLocal1)
+    char* p = root;
+    char* sep = root;
+    while (*p)
     {
-        if (*pLocal1 == 47 || *pLocal1 == 92)
-            pLocal2 = pLocal1;
-        ++pLocal1;
+        if (*p == 47 || *p == 92)
+            sep = p;
+        ++p;
     }
-    char* pLocal3 = pArg3;
-    char* pLocal4 = pArg4;
-    while (*pLocal3 && *pLocal4 && pLocal3 != pLocal2)
+    char* c = root;
+    char* s = path;
+    while (*c && *s && c != sep)
     {
-        if (*pLocal3 != *pLocal4)
+        if (*c != *s)
             break;
-        ++pLocal3;
-        ++pLocal4;
+        ++c;
+        ++s;
     }
-    if (pLocal3[0] == 47 || pLocal3[0] == 92)
-        ++pLocal3;
-    if (pLocal4[0] == 47 || pLocal4[0] == 92)
-        ++pLocal4;
-    int nLocal5 = 0;
-    while (*pLocal3)
+    if (c[0] == 47 || c[0] == 92)
+        ++c;
+    if (s[0] == 47 || s[0] == 92)
+        ++s;
+    int depth = 0;
+    while (*c)
     {
-        if (*pLocal3 == 47 || *pLocal3 == 92)
-            ++nLocal5;
-        ++pLocal3;
+        if (*c == 47 || *c == 92)
+            ++depth;
+        ++c;
     }
-    pArg1[0] = 0;
-    for (int nLocal6 = 0; nLocal6 < nLocal5; ++nLocal6)
+    dst[0] = 0;
+    for (int i = 0; i < depth; ++i)
     {
-        bcStrCat(pArg1, pArg2, (void*)"../");
+        bcStrCat(dst, dstLen, (void*)"../");
     }
-    return bcStrCat(pArg1, pArg2, pLocal4);
+    return bcStrCat(dst, dstLen, s);
 }

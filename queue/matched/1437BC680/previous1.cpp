@@ -1,0 +1,35 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+int sub_00000001437B1E20(char);   // 0x00000001437B1E20
+
+// 0x00000001437BC680
+bool sub_00000001437BC680(unsigned char nArg1, unsigned char* pArg2, void** pArg3, int nArg4, unsigned char nArg5, unsigned char* pArg6)
+{
+    char cLocal1 = 0;
+    for (;;)
+    {
+        unsigned int nLocal2 = sub_00000001437B1E20(nArg1);
+        if (nLocal2 >= nArg4)
+            break;
+        char cLocal3 = cLocal1;
+        cLocal1 = (char)((unsigned char)cLocal1 * nArg4 + nLocal2);
+        if (cLocal1 < cLocal3)
+            *pArg6 = 1;
+        unsigned char nLocal4 = *pArg2;
+        ++pArg2;
+        nArg1 = nLocal4;
+    }
+    if (pArg3)
+        *pArg3 = (char*)pArg2 - 1;
+    if (*pArg6)
+    {
+        char cLocal5 = cLocal1;
+        if (nArg5)
+            cLocal1 = -128;
+        else
+            cLocal1 = 127;
+        if (cLocal5 == cLocal1)
+            *pArg6 = 0;
+    }
+    return *(bool*)&cLocal1;
+}

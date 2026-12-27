@@ -30,14 +30,14 @@ void* _bcObjectPoolListLink(void*);   // 0x00000001437A17E0
 }
 
 // 0x000000014379EDE0
-void* sub_000000014379EDE0(Object_14379EDE0* pArg1, Object_14379EDE0_1* pArg2)
+void* sub_000000014379EDE0(Object_14379EDE0* pArg1, Object_14379EDE0_1* other)
 {
-    pArg1->p00 = pArg2->p00;
-    pArg1->n08 = pArg2->n08;
-    pArg1->n0C = pArg2->n0C;
-    pArg1->n10 = pArg2->n10;
+    pArg1->p00 = other->p00;
+    pArg1->n08 = other->n08;
+    pArg1->n0C = other->n0C;
+    pArg1->n10 = other->n10;
     _bcObjectPoolListLink::_bcObjectPoolListLink(&pArg1->n18);
     _bcObjectPoolListLink::_bcObjectPoolListLink(&pArg1->n28);
-    sub_000000014379FE20((Object_14379FE20_2*)pArg1, (Object_14379FE20*)sub_00000001437A1520(pArg2));
+    sub_000000014379FE20((Object_14379FE20_2*)pArg1, (Object_14379FE20*)sub_00000001437A1520(other));
     return pArg1;
 }

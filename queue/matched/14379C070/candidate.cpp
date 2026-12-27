@@ -3,7 +3,7 @@
 
 
 // 0x000000014379C070
-float sub_000000014379C070(float fArg1, float fArg2, float fArg3, float fArg4, float fArg5, float fArg6, float fArg7, float fArg8, float fArg9)
+float sub_000000014379C070(float fArg1, float b, float c, float d, float e, float f, float g, float h, float i)
 {
-    return fArg1 * fArg5 * fArg9 + fArg2 * fArg6 * fArg7 + fArg3 * fArg4 * fArg8 - fArg3 * fArg5 * fArg7 - fArg2 * fArg4 * fArg9 - fArg1 * fArg6 * fArg8;
+    return fArg1 * e * i + b * f * g + c * d * h - c * e * g - b * d * i - fArg1 * f * h;
 }

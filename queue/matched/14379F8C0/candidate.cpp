@@ -47,107 +47,109 @@ struct Object_14379F8C0
 };
 
 void sub_000000014379F840(void*, void*);   // 0x000000014379F840
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001437A01D0(void*);   // 0x00000001437A01D0
 void sub_00000001437A1620(void*, void*);   // 0x00000001437A1620
 bool sub_00000001437A1C80(void*);   // 0x00000001437A1C80
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001437A1D30(void*, int);   // 0x00000001437A1D30
 int sub_00000001437A1DF0(int, int);   // 0x00000001437A1DF0
 
 // 0x000000014379F8C0
 void sub_000000014379F8C0(Object_14379F8C0_1* pArg1)
 {
-    int nLocal1 = 0;
+    int newCount = 0;
     Object_14379F8C0* pLocal2 = (Object_14379F8C0*)(&pArg1->n38);
     Object_14379F8C0* pLocal3 = pLocal2;
     for (Object_14379F8C0* pLocal4 = pLocal2 + 8; pLocal3 != pLocal4; ++pLocal3)
     {
-        Object_14379F8C0* pLocal5 = pLocal3;
-        if (pLocal5->p00)
+        Object_14379F8C0* allocation = pLocal3;
+        if (allocation->p00)
         {
-            Object_14379F8C0_2* pLocal6 = (Object_14379F8C0_2*)sub_00000001437A1D30(pLocal5->p00, pArg1->n08 * pArg1->n0C);
+            Object_14379F8C0_2* pLocal6 = (Object_14379F8C0_2*)sub_00000001437A1D30(allocation->p00, pArg1->n08 * pArg1->n0C);
             if (sub_00000001437A1C80(pLocal6))
-                pLocal5->p00 = nullptr;
+                allocation->p00 = nullptr;
             else
             {
                 pLocal6->n24 = 1;
-                ++nLocal1;
+                ++newCount;
             }
         }
     }
     sub_00000001437A1620(&pArg1->n38, &pArg1->p78);
-    int nLocal7 = 0;
-    for (unsigned int nLocal8 = 0; nLocal8 < pArg1->n80; ++nLocal8)
+    int oldCount = 0;
+    for (unsigned int i = 0; i < pArg1->n80; ++i)
     {
-        Object_14379F8C0_3* pLocal9 = (Object_14379F8C0_3*)sub_00000001437A1D30(pArg1->p78[(unsigned long long)nLocal8], pArg1->n08 * pArg1->n0C);
+        Object_14379F8C0_3* pLocal9 = (Object_14379F8C0_3*)sub_00000001437A1D30(pArg1->p78[(unsigned long long)i], pArg1->n08 * pArg1->n0C);
         if (sub_00000001437A1C80(pLocal9))
         {
             pLocal9->n24 = 0;
-            pArg1->p78[(unsigned long long)nLocal8] = nullptr;
+            pArg1->p78[(unsigned long long)i] = nullptr;
         }
         else
-            ++nLocal7;
+            ++oldCount;
     }
-    unsigned int nLocal10 = sub_00000001437A1DF0(nLocal7 + nLocal1, 8);
-    void** pLocal11 = (void**)pArg1->p00->Slot1((void*)((unsigned long long)nLocal10 << 3), 16);
-    void** pLocal12 = pLocal11;
-    void** pLocal13 = pArg1->p78;
-    void** pLocal14 = &pArg1->p78[(unsigned long long)pArg1->n80];
-    void** pLocal15 = (void**)(&pArg1->n38);
-    void** pLocal16 = (void**)(&pArg1->p78);
-    while (pLocal15 != pLocal16 && !*pLocal15)
+    unsigned int newCapacity = sub_00000001437A1DF0(oldCount + newCount, 8);
+    void** newAllocation = (void**)pArg1->p00->Slot1((void*)((unsigned long long)newCapacity << 3), 16);
+    void** writeCursor = newAllocation;
+    void** sortedCursor = pArg1->p78;
+    void** sortedCursorEnd = &pArg1->p78[(unsigned long long)pArg1->n80];
+    void** scratchCursor = (void**)(&pArg1->n38);
+    void** scratchCursorEnd = (void**)(&pArg1->p78);
+    while (scratchCursor != scratchCursorEnd && !*scratchCursor)
     {
-        ++pLocal15;
+        ++scratchCursor;
     }
-    while (pLocal13 != pLocal14 || pLocal15 != pLocal16)
+    while (sortedCursor != sortedCursorEnd || scratchCursor != scratchCursorEnd)
     {
-        while (pLocal13 != pLocal14 && !*pLocal13)
+        while (sortedCursor != sortedCursorEnd && !*sortedCursor)
         {
-            ++pLocal13;
+            ++sortedCursor;
         }
-        if (pLocal15 != pLocal16 && pLocal13 != pLocal14)
+        if (scratchCursor != scratchCursorEnd && sortedCursor != sortedCursorEnd)
         {
-            if (*pLocal15 < *pLocal13)
+            if (*scratchCursor < *sortedCursor)
             {
-                *pLocal12 = *pLocal15;
-                *pLocal15 = nullptr;
-                ++pLocal15;
+                *writeCursor = *scratchCursor;
+                *scratchCursor = nullptr;
+                ++scratchCursor;
             }
             else
             {
-                *pLocal12 = *pLocal13;
-                ++pLocal13;
+                *writeCursor = *sortedCursor;
+                ++sortedCursor;
             }
-            ++pLocal12;
+            ++writeCursor;
         }
-        else if (pLocal15 == pLocal16)
+        else if (scratchCursor == scratchCursorEnd)
         {
-            while (pLocal13 < pLocal14)
+            while (sortedCursor < sortedCursorEnd)
             {
-                *pLocal12 = *pLocal13;
-                ++pLocal13;
-                ++pLocal12;
-                while (pLocal13 != pLocal14 && !*pLocal13)
+                *writeCursor = *sortedCursor;
+                ++sortedCursor;
+                ++writeCursor;
+                while (sortedCursor != sortedCursorEnd && !*sortedCursor)
                 {
-                    ++pLocal13;
+                    ++sortedCursor;
                 }
             }
         }
-        else if (pLocal13 == pLocal14)
+        else if (sortedCursor == sortedCursorEnd)
         {
-            while (pLocal15 < pLocal16)
+            while (scratchCursor < scratchCursorEnd)
             {
-                *pLocal12 = *pLocal15;
-                *pLocal15 = nullptr;
-                ++pLocal15;
-                ++pLocal12;
+                *writeCursor = *scratchCursor;
+                *scratchCursor = nullptr;
+                ++scratchCursor;
+                ++writeCursor;
             }
         }
     }
     if (pArg1->p78)
         pArg1->p00->Slot4(pArg1->p78);
-    pArg1->p78 = pLocal11;
-    pArg1->n80 = nLocal1 + nLocal7;
-    pArg1->n84 = nLocal10;
+    pArg1->p78 = newAllocation;
+    pArg1->n80 = newCount + oldCount;
+    pArg1->n84 = newCapacity;
     while (pArg1->n90 > pArg1->n94)
     {
         void* pLocal17 = sub_00000001437A01D0(&pArg1->n28);

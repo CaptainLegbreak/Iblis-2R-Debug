@@ -25,14 +25,15 @@ struct Object_14379ECC0
 };
 
 void* sub_00000001437A17E0(void*);   // 0x00000001437A17E0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014379ECC0
-void* sub_000000014379ECC0(Object_14379ECC0* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6)
+void* sub_000000014379ECC0(Object_14379ECC0* pArg1, void* allocator, int objectSize, int objectAlignment, int objectsPerBlock, int maxEmptyBlocks)
 {
-    pArg1->p00 = pArg2;
-    pArg1->n08 = nArg3;
-    pArg1->n0C = nArg5;
-    pArg1->n10 = nArg4;
+    pArg1->p00 = allocator;
+    pArg1->n08 = objectSize;
+    pArg1->n0C = objectsPerBlock;
+    pArg1->n10 = objectAlignment;
     sub_00000001437A17E0(&pArg1->n18);
     sub_00000001437A17E0(&pArg1->n28);
     __stosb((unsigned char*)(&pArg1->n38), 0, 64);
@@ -42,6 +43,6 @@ void* sub_000000014379ECC0(Object_14379ECC0* pArg1, void* pArg2, int nArg3, int 
     pArg1->n88 = 0;
     pArg1->n8C = 0;
     pArg1->n90 = 0;
-    pArg1->n94 = nArg6;
+    pArg1->n94 = maxEmptyBlocks;
     return pArg1;
 }

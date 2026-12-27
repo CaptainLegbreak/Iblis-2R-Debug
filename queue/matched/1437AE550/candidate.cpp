@@ -7,13 +7,13 @@ struct Object_1437AE550
     char ac30C[1];                          // 0x30C
 };
 
-bool sub_00000001403624E0(void*, void*);   // 0x00000001403624E0
+bool StartsWith(void*, void*);   // 0x00000001403624E0
 void* sub_000000014378F040(void*);   // 0x000000014378F040
 
 // 0x00000001437AE550
-unsigned char sub_00000001437AE550(Object_1437AE550* pArg1, void* pArg2)
+unsigned char sub_00000001437AE550(Object_1437AE550* watcher, void* path)
 {
-    if (!pArg1->ac30C[0])
+    if (!watcher->ac30C[0])
         return 1;
-    return sub_00000001403624E0(pArg1->ac30C, sub_000000014378F040(pArg2));
+    return StartsWith(watcher->ac30C, sub_000000014378F040(path));
 }

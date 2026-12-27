@@ -22,85 +22,85 @@ float sub_00000001437B0700(void*, void*);   // 0x00000001437B0700
 float sub_00000001437BEFA0(int);   // 0x00000001437BEFA0
 
 // 0x00000001437B25F0
-float sub_00000001437B25F0(unsigned long long nArg1, Object_1437B25F0_1* pArg2, Object_1437B25F0_2* pArg3)
+float sub_00000001437B25F0(unsigned long long s, Object_1437B25F0_1* end, Object_1437B25F0_2* rangeError)
 {
-    void* pLocal1 = (void*)nArg1;
-    unsigned char nLocal2 = 0;
-    unsigned char nLocal3 = ((Object_1437B25F0*)nArg1)->n00;
-    ++nArg1;
-    char nLocal4 = (char)nLocal3;
-    while (sub_00000001405E4840(nLocal4))
+    void* initial = (void*)s;
+    unsigned char negate = 0;
+    unsigned char nLocal3 = ((Object_1437B25F0*)s)->n00;
+    ++s;
+    char c = (char)nLocal3;
+    while (sub_00000001405E4840(c))
     {
-        unsigned char nLocal5 = ((Object_1437B25F0*)nArg1)->n00;
-        ++nArg1;
-        nLocal4 = (char)nLocal5;
+        unsigned char nLocal5 = ((Object_1437B25F0*)s)->n00;
+        ++s;
+        c = (char)nLocal5;
     }
-    if (nLocal4 == 45)
+    if (c == 45)
     {
-        nLocal2 = 1;
+        negate = 1;
     }
-    if (nLocal4 == 45 || nLocal4 == 43)
+    if (c == 45 || c == 43)
     {
-        unsigned char nLocal6 = ((Object_1437B25F0*)nArg1)->n00;
-        ++nArg1;
-        nLocal4 = (char)nLocal6;
+        unsigned char nLocal6 = ((Object_1437B25F0*)s)->n00;
+        ++s;
+        c = (char)nLocal6;
     }
-    if (nLocal4 == 105 || nLocal4 == 73)
+    if (c == 105 || c == 73)
     {
-        if (sub_00000001404CC470((char)((unsigned char*)((void*)nArg1))[0]) == 110 && sub_00000001404CC470((char)((unsigned char*)((void*)nArg1))[1]) == 102)
+        if (sub_00000001404CC470((char)((unsigned char*)((void*)s))[0]) == 110 && sub_00000001404CC470((char)((unsigned char*)((void*)s))[1]) == 102)
         {
-            nArg1 += 2;
-            if (sub_00000001404CC470((char)((unsigned char*)((void*)nArg1))[0]) == 105 && sub_00000001404CC470((char)((unsigned char*)((void*)nArg1))[1]) == 110 && sub_00000001404CC470((char)((unsigned char*)((void*)nArg1))[2]) == 105 && sub_00000001404CC470((char)((unsigned char*)((void*)nArg1))[3]) == 116 && sub_00000001404CC470((char)((unsigned char*)((void*)nArg1))[4]) == 121)
+            s += 2;
+            if (sub_00000001404CC470((char)((unsigned char*)((void*)s))[0]) == 105 && sub_00000001404CC470((char)((unsigned char*)((void*)s))[1]) == 110 && sub_00000001404CC470((char)((unsigned char*)((void*)s))[2]) == 105 && sub_00000001404CC470((char)((unsigned char*)((void*)s))[3]) == 116 && sub_00000001404CC470((char)((unsigned char*)((void*)s))[4]) == 121)
             {
-                nArg1 += 5;
+                s += 5;
             }
-            if (pArg2)
+            if (end)
             {
-                pArg2->n00 = nArg1 - 1;
+                end->n00 = s - 1;
             }
-            if (pArg3)
+            if (rangeError)
             {
-                pArg3->n00 = 0;
+                rangeError->n00 = 0;
             }
             float fLocal7 = sub_00000001437BEFA0(0x7F800000);
-            return nLocal2 ? -fLocal7 : fLocal7;
+            return negate ? -fLocal7 : fLocal7;
         }
     }
     else
     {
-        if (nLocal4 == 110 || nLocal4 == 78)
+        if (c == 110 || c == 78)
         {
-            if (sub_00000001404CC470((char)((unsigned char*)((void*)nArg1))[0]) == 97 && sub_00000001404CC470((char)((unsigned char*)((void*)nArg1))[1]) == 110)
+            if (sub_00000001404CC470((char)((unsigned char*)((void*)s))[0]) == 97 && sub_00000001404CC470((char)((unsigned char*)((void*)s))[1]) == 110)
             {
-                nArg1 += 2;
-                unsigned char nLocal8 = ((Object_1437B25F0*)nArg1)->n00;
-                ++nArg1;
-                nLocal4 = (char)nLocal8;
-                if (nLocal4 == 40)
+                s += 2;
+                unsigned char nLocal8 = ((Object_1437B25F0*)s)->n00;
+                ++s;
+                c = (char)nLocal8;
+                if (c == 40)
                 {
                     do
                     {
-                        unsigned char nLocal9 = ((Object_1437B25F0*)nArg1)->n00;
-                        ++nArg1;
-                        nLocal4 = (char)nLocal9;
-                    } while (nLocal4 != 41);
+                        unsigned char nLocal9 = ((Object_1437B25F0*)s)->n00;
+                        ++s;
+                        c = (char)nLocal9;
+                    } while (c != 41);
                 }
                 return sub_00000001437BEFA0(0x7FC00000);
             }
         }
         else
         {
-            if (nLocal4 == 48 && (char)((unsigned char*)((void*)nArg1))[0] != 120)
+            if (c == 48 && (char)((unsigned char*)((void*)s))[0] != 120)
             {
-                if ((char)((unsigned char*)((void*)nArg1))[0]) {}
+                if ((char)((unsigned char*)((void*)s))[0]) {}
             }
         }
     }
-    float fLocal10 = sub_00000001437B0700(pLocal1, pArg2);
-    if (pArg3)
+    float result = sub_00000001437B0700(initial, end);
+    if (rangeError)
     {
         float fLocal11 = sub_00000001437BEFA0(0x7F800000);
-        pArg3->n00 = fLocal10 == fLocal11 || fLocal10 == -fLocal11 ? 1 : 0;
+        rangeError->n00 = result == fLocal11 || result == -fLocal11 ? 1 : 0;
     }
-    return fLocal10;
+    return result;
 }

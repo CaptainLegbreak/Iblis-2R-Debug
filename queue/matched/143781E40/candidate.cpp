@@ -65,43 +65,43 @@ unsigned long long sub_000000014378F9C0(sub_000000014378F9C0_Thread const*);   /
 unsigned long long sub_000000014378F9F0();   // 0x000000014378F9F0
 
 // 0x0000000143781E40
-void* sub_0000000143781E40(void* pArg1, void* pArg2)
+void* sub_0000000143781E40(void* pArg1, void* t)
 {
-    Object_143781E40 tLocal1;
-    sub_0000000143730870(&tLocal1);
-    unsigned int nLocal2 = (unsigned int)sub_000000014378F9C0((sub_000000014378F9C0_Thread const*)pArg2);
-    if ((unsigned long long)nLocal2 == sub_000000014378F9F0())
+    Object_143781E40 f;
+    sub_0000000143730870(&f);
+    unsigned int id = (unsigned int)sub_000000014378F9C0((sub_000000014378F9C0_Thread const*)t);
+    if ((unsigned long long)id == sub_000000014378F9F0())
     {
         Object_143781E40_2 tLocal3;
-        *(Object_143781E40_1*)(&tLocal1.n58) = *(Object_143781E40_1*)sub_0000000143782040((Object_143782040*)(&tLocal3));
-        *(Object_143781E40_1*)pArg1 = *(Object_143781E40_1*)(&tLocal1.n58);
+        *(Object_143781E40_1*)(&f.n58) = *(Object_143781E40_1*)sub_0000000143782040((Object_143782040*)(&tLocal3));
+        *(Object_143781E40_1*)pArg1 = *(Object_143781E40_1*)(&f.n58);
         return pArg1;
     }
-    void* pLocal4 = OpenThread(72, 0, nLocal2);
-    if (!pLocal4)
+    void* h = OpenThread(72, 0, id);
+    if (!h)
     {
-        *(Object_143781E40_1*)pArg1 = *(Object_143781E40_1*)(&tLocal1);
+        *(Object_143781E40_1*)pArg1 = *(Object_143781E40_1*)(&f);
         return pArg1;
     }
-    SuspendThread(pLocal4);
-    Object_143781E40_3 tLocal5;
-    tLocal5.n30 = 0x100003;
-    if (GetThreadContext(pLocal4, &tLocal5))
+    SuspendThread(h);
+    Object_143781E40_3 context;
+    context.n30 = 0x100003;
+    if (GetThreadContext(h, &context))
     {
-        tLocal1.p30 = 0;
-        tLocal1.p00 = tLocal5.pF8;
-        tLocal1.p10 = tLocal5.p98;
-        tLocal1.p08 = tLocal5.pA0;
-        tLocal1.p18 = (void*)0xFFFFFFFFFFFFFFF0ULL;
-        tLocal1.p20 = 0;
-        ((void (*)(void*, int, void*, int, void*))((void*)(*(long long*)g_0000000149AEE7A0)))(pLocal4, 0, &tLocal1.n28, 48, 0);
-        if (tLocal1.p30)
+        f.p30 = 0;
+        f.p00 = context.pF8;
+        f.p10 = context.p98;
+        f.p08 = context.pA0;
+        f.p18 = (void*)0xFFFFFFFFFFFFFFF0ULL;
+        f.p20 = 0;
+        ((void (*)(void*, int, void*, int, void*))((void*)(*(long long*)g_0000000149AEE7A0)))(h, 0, &f.n28, 48, 0);
+        if (f.p30)
         {
-            tLocal1.p18 = tLocal1.p30->p08;
+            f.p18 = f.p30->p08;
         }
     }
-    ResumeThread(pLocal4);
-    CloseHandle(pLocal4);
-    *(Object_143781E40_1*)pArg1 = *(Object_143781E40_1*)(&tLocal1);
+    ResumeThread(h);
+    CloseHandle(h);
+    *(Object_143781E40_1*)pArg1 = *(Object_143781E40_1*)(&f);
     return pArg1;
 }

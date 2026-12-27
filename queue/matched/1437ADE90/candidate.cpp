@@ -3,9 +3,9 @@
 extern "C" __declspec(dllimport) int WaitForSingleObject(void*, int);
 
 // 0x00000001437ADE90
-bool sub_00000001437ADE90(void** pArg1)
+bool sub_00000001437ADE90(void** sem_)
 {
-    void* pLocal1 = *pArg1;
-    int nLocal2 = WaitForSingleObject(pLocal1, 0);
-    return nLocal2 == 0;
+    void* sem = *sem_;
+    int result = WaitForSingleObject(sem, 0);
+    return result == 0;
 }

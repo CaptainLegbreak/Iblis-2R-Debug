@@ -3,9 +3,9 @@
 void* sub_0000000143794D50();   // 0x0000000143794D50
 
 // 0x0000000143794D70
-void* sub_0000000143794D70(unsigned long long nArg1)
+void* sub_0000000143794D70(unsigned long long x)
 {
-    long long nLocal1 = (long long)sub_0000000143794D50();
-    long long nLocal2 = nArg1 / nLocal1 * 0x3B9ACA00;
-    return (void*)(nLocal2 + nArg1 % nLocal1 * 0x3B9ACA00 / nLocal1);
+    long long freq = (long long)sub_0000000143794D50();
+    long long nLocal2 = x / freq * 0x3B9ACA00;
+    return (void*)(nLocal2 + x % freq * 0x3B9ACA00 / freq);
 }

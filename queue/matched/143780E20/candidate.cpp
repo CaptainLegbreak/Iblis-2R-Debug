@@ -11,19 +11,19 @@ void sub_0000000143781080(void*, void*, int);   // 0x0000000143781080
 unsigned char sub_00000001437D0C60(void*, void*, void*, void*, int, void*);   // 0x00000001437D0C60
 
 // 0x0000000143780E20
-unsigned char sub_0000000143780E20(void* pArg1, void* pArg2, void* pArg3, void* pArg4, int nArg5, Object_143780E20* pArg6)
+unsigned char sub_0000000143780E20(void* title, void* message, void* details, void* file, int line, Object_143780E20* ignoreAlways)
 {
-    if (pArg6 && pArg6->n00)
+    if (ignoreAlways && ignoreAlways->n00)
     {
         return 0;
     }
-    sub_0000000143781080(pArg2, pArg4, nArg5);
+    sub_0000000143781080(message, file, line);
     if (g_000000014BD2D38C)
     {
         return 0;
     }
     g_000000014BD2D38C = 1;
-    unsigned char nLocal1 = sub_00000001437D0C60(pArg1, pArg2, pArg3, pArg4, nArg5, pArg6);
+    unsigned char result = sub_00000001437D0C60(title, message, details, file, line, ignoreAlways);
     g_000000014BD2D38C = 0;
-    return (unsigned char)nLocal1;
+    return (unsigned char)result;
 }

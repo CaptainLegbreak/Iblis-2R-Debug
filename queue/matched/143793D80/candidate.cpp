@@ -2,17 +2,17 @@
 #include <cstring>
 
 // 0x0000000143793D80
-void* sub_0000000143793D80(void** pArg1)
+void* sub_0000000143793D80(void** arr)
 {
-    long long nLocal1 = 1;
-    void** pLocal2 = pArg1;
-    while (*pLocal2)
+    long long len = 1;
+    void** p = arr;
+    while (*p)
     {
-        if (pLocal2 != pArg1)
-            ++nLocal1;
-        void* pLocal3 = *pLocal2;
-        ++pLocal2;
-        nLocal1 = nLocal1 + strlen((const char*)pLocal3);
+        if (p != arr)
+            ++len;
+        void* pLocal3 = *p;
+        ++p;
+        len = len + strlen((const char*)pLocal3);
     }
-    return (void*)nLocal1;
+    return (void*)len;
 }

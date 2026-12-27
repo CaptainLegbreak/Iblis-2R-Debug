@@ -25,38 +25,38 @@ bool sub_00000001437BC8E0(int, int*, void**, int, unsigned char, unsigned char*,
 // iblis: differs the caller passes 7 arguments
 
 // 0x00000001437B52B0
-unsigned char sub_00000001437B52B0(Object_1437B52B0* pArg1, void* pArg2, int nArg3, Object_1437B52B0_1* pArg4)
+unsigned char sub_00000001437B52B0(Object_1437B52B0* s, void* end, int nArg3, Object_1437B52B0_1* outRangeError)
 {
 #line 151 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\src\\scan.cpp"
     D2_ASSERT_TEXT((!nArg3 || (nArg3 >= 2 && nArg3 <= 36)), "base == 0 || (base >= 2 && base <= 36)");
-    unsigned char nLocal1 = 0;
-    int nLocal2 = pArg1->n00;
-    pArg1 = (Object_1437B52B0*)(&pArg1->n04);
-    int nLocal3 = nLocal2;
-    while (sub_00000001405E4840(nLocal3))
+    unsigned char negate = 0;
+    int nLocal2 = s->n00;
+    s = (Object_1437B52B0*)(&s->n04);
+    int c = nLocal2;
+    while (sub_00000001405E4840(c))
     {
-        int nLocal4 = pArg1->n00;
-        pArg1 = (Object_1437B52B0*)(&pArg1->n04);
-        nLocal3 = nLocal4;
+        int nLocal4 = s->n00;
+        s = (Object_1437B52B0*)(&s->n04);
+        c = nLocal4;
     }
-    if (nLocal3 == 45)
+    if (c == 45)
     {
-        nLocal1 = 1;
+        negate = 1;
     }
-    if (nLocal3 == 45 || nLocal3 == 43)
+    if (c == 45 || c == 43)
     {
-        int nLocal5 = pArg1->n00;
-        pArg1 = (Object_1437B52B0*)(&pArg1->n04);
-        nLocal3 = nLocal5;
+        int nLocal5 = s->n00;
+        s = (Object_1437B52B0*)(&s->n04);
+        c = nLocal5;
     }
     if (!nArg3)
     {
-        if (nLocal3 == 48)
+        if (c == 48)
         {
-            if (((int*)pArg1)[0] == 120 || ((int*)pArg1)[0] == 88)
+            if (((int*)s)[0] == 120 || ((int*)s)[0] == 88)
             {
-                nLocal3 = ((int*)pArg1)[1];
-                pArg1 = (Object_1437B52B0*)(&pArg1->n08);
+                c = ((int*)s)[1];
+                s = (Object_1437B52B0*)(&s->n08);
                 nArg3 = 16;
             }
             else
@@ -71,22 +71,22 @@ unsigned char sub_00000001437B52B0(Object_1437B52B0* pArg1, void* pArg2, int nAr
     }
     else
     {
-        if (nArg3 == 16 && nLocal3 == 48 && (((int*)pArg1)[0] == 120 || ((int*)pArg1)[0] == 88))
+        if (nArg3 == 16 && c == 48 && (((int*)s)[0] == 120 || ((int*)s)[0] == 88))
         {
-            nLocal3 = ((int*)pArg1)[1];
-            pArg1 = (Object_1437B52B0*)(&pArg1->n08);
+            c = ((int*)s)[1];
+            s = (Object_1437B52B0*)(&s->n08);
         }
     }
-    unsigned char nLocal6 = 0;
+    unsigned char rangeError = 0;
     unsigned char nLocal8;
-    unsigned char nLocal7 = (unsigned char)sub_00000001437BC8E0(nLocal3, (int*)pArg1, (void**)pArg2, nArg3, nLocal1, &nLocal6, nLocal8);
-    if (pArg4)
+    unsigned char result = (unsigned char)sub_00000001437BC8E0(c, (int*)s, (void**)end, nArg3, negate, &rangeError, nLocal8);
+    if (outRangeError)
     {
-        pArg4->n00 = nLocal6;
+        outRangeError->n00 = rangeError;
     }
-    if (nLocal1 && !nLocal6)
+    if (negate && !rangeError)
     {
-        nLocal7 = (unsigned char)(-(char)nLocal7);
+        result = (unsigned char)(-(char)result);
     }
-    return (unsigned char)nLocal7;
+    return (unsigned char)result;
 }

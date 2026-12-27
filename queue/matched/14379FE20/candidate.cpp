@@ -50,9 +50,9 @@ struct Object_14379FE20
 };
 
 // 0x000000014379FE20
-void sub_000000014379FE20(Object_14379FE20_2* pArg1, Object_14379FE20* pArg2)
+void sub_000000014379FE20(Object_14379FE20_2* pArg1, Object_14379FE20* other)
 {
-    if ((void*)pArg2->p18 == (void*)(&pArg2->p18))
+    if ((void*)other->p18 == (void*)(&other->p18))
     {
         Object_14379FE20_1* pLocal1 = (Object_14379FE20_1*)(&pArg1->p18);
         pArg1->p20 = pLocal1;
@@ -60,15 +60,15 @@ void sub_000000014379FE20(Object_14379FE20_2* pArg1, Object_14379FE20* pArg2)
     }
     else
     {
-        pArg1->p18 = pArg2->p18;
-        pArg1->p20 = pArg2->p20;
+        pArg1->p18 = other->p18;
+        pArg1->p20 = other->p20;
         pArg1->p18->p08 = &pArg1->p18;
         pArg1->p20->p00 = &pArg1->p18;
-        Object_14379FE20_1* pLocal2 = (Object_14379FE20_1*)(&pArg2->p18);
-        pArg2->p20 = pLocal2;
-        pArg2->p18 = pLocal2;
+        Object_14379FE20_1* pLocal2 = (Object_14379FE20_1*)(&other->p18);
+        other->p20 = pLocal2;
+        other->p18 = pLocal2;
     }
-    if ((void*)pArg2->p28 == (void*)(&pArg2->p28))
+    if ((void*)other->p28 == (void*)(&other->p28))
     {
         Object_14379FE20_3* pLocal3 = (Object_14379FE20_3*)(&pArg1->p28);
         pArg1->p30 = pLocal3;
@@ -76,31 +76,31 @@ void sub_000000014379FE20(Object_14379FE20_2* pArg1, Object_14379FE20* pArg2)
     }
     else
     {
-        pArg1->p28 = pArg2->p28;
-        pArg1->p30 = pArg2->p30;
+        pArg1->p28 = other->p28;
+        pArg1->p30 = other->p30;
         pArg1->p28->p08 = &pArg1->p28;
         pArg1->p30->p00 = &pArg1->p28;
-        Object_14379FE20_3* pLocal4 = (Object_14379FE20_3*)(&pArg2->p28);
-        pArg2->p30 = pLocal4;
-        pArg2->p28 = pLocal4;
+        Object_14379FE20_3* pLocal4 = (Object_14379FE20_3*)(&other->p28);
+        other->p30 = pLocal4;
+        other->p28 = pLocal4;
     }
-    pArg1->n94 = pArg2->n94;
-    for (unsigned int nLocal5 = 0; nLocal5 < 8; ++nLocal5)
+    pArg1->n94 = other->n94;
+    for (unsigned int i = 0; i < 8; ++i)
     {
-        pArg1->ap38[(unsigned long long)nLocal5] = pArg2->ap38[(unsigned long long)nLocal5];
-        pArg2->ap38[(unsigned long long)nLocal5] = nullptr;
+        pArg1->ap38[(unsigned long long)i] = other->ap38[(unsigned long long)i];
+        other->ap38[(unsigned long long)i] = nullptr;
     }
-    pArg1->p78 = pArg2->p78;
-    pArg1->n80 = pArg2->n80;
-    pArg1->n84 = pArg2->n84;
-    pArg1->n88 = pArg2->n88;
-    pArg1->n8C = pArg2->n8C;
-    pArg1->n90 = pArg2->n90;
-    pArg2->p78 = nullptr;
-    pArg2->n80 = 0;
-    pArg2->n84 = 0;
-    pArg2->n94 = 0;
-    pArg2->n88 = 0;
-    pArg2->n8C = 0;
-    pArg2->n90 = 0;
+    pArg1->p78 = other->p78;
+    pArg1->n80 = other->n80;
+    pArg1->n84 = other->n84;
+    pArg1->n88 = other->n88;
+    pArg1->n8C = other->n8C;
+    pArg1->n90 = other->n90;
+    other->p78 = nullptr;
+    other->n80 = 0;
+    other->n84 = 0;
+    other->n94 = 0;
+    other->n88 = 0;
+    other->n8C = 0;
+    other->n90 = 0;
 }

@@ -3,33 +3,33 @@
 int sub_00000001437B1F70(unsigned int);   // 0x00000001437B1F70
 
 // 0x00000001437BDC90
-void* sub_00000001437BDC90(int nArg1, int* pArg2, void** pArg3, int nArg4, unsigned char nArg5, unsigned char* pArg6)
+void* sub_00000001437BDC90(int c, int* s, void** end, int base, unsigned char negate, unsigned char* rangeError)
 {
-    long long nLocal1 = 0;
+    long long result = 0;
     for (;;)
     {
-        unsigned int nLocal2 = sub_00000001437B1F70(nArg1);
-        if (nLocal2 >= nArg4)
+        unsigned int digit = sub_00000001437B1F70(c);
+        if (digit >= base)
             break;
-        long long nLocal3 = nLocal1;
-        nLocal1 = nLocal1 * (unsigned long long)(unsigned int)nArg4 + (unsigned long long)nLocal2;
-        if (nLocal1 < nLocal3)
-            *pArg6 = 1;
-        int nLocal4 = *pArg2;
-        ++pArg2;
-        nArg1 = nLocal4;
+        long long nLocal3 = result;
+        result = result * (unsigned long long)(unsigned int)base + (unsigned long long)digit;
+        if (result < nLocal3)
+            *rangeError = 1;
+        int nLocal4 = *s;
+        ++s;
+        c = nLocal4;
     }
-    if (pArg3)
-        *pArg3 = (char*)pArg2 - 4;
-    if (*pArg6)
+    if (end)
+        *end = (char*)s - 4;
+    if (*rangeError)
     {
-        long long nLocal5 = nLocal1;
-        if (nArg5)
-            nLocal1 = (long long)0x8000000000000000;
+        long long nLocal5 = result;
+        if (negate)
+            result = (long long)0x8000000000000000;
         else
-            nLocal1 = 0x7FFFFFFFFFFFFFFF;
-        if (nLocal5 == nLocal1)
-            *pArg6 = 0;
+            result = 0x7FFFFFFFFFFFFFFF;
+        if (nLocal5 == result)
+            *rangeError = 0;
     }
-    return (void*)nLocal1;
+    return (void*)result;
 }

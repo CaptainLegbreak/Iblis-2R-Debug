@@ -15,13 +15,13 @@ void sub_00000001437AE820(void*);   // 0x00000001437AE820
 extern "C" __declspec(dllimport) void CloseHandle(void*);
 
 // 0x00000001437AE7A0
-void sub_00000001437AE7A0(Object_1437AE7A0* pArg1, unsigned char nArg2)
+void sub_00000001437AE7A0(Object_1437AE7A0* watcher, unsigned char reclaim)
 {
-    if (pArg1->p658 != (void*)-1)
-        CloseHandle(pArg1->p658);
-    if (pArg1->p660)
-        CloseHandle(pArg1->p660);
-    pArg1->n650 = 1;
-    if (nArg2)
-        sub_00000001437AE820(pArg1);
+    if (watcher->p658 != (void*)-1)
+        CloseHandle(watcher->p658);
+    if (watcher->p660)
+        CloseHandle(watcher->p660);
+    watcher->n650 = 1;
+    if (reclaim)
+        sub_00000001437AE820(watcher);
 }

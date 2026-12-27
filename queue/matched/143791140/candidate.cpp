@@ -29,61 +29,61 @@ int bcInternalResult(int);   // 0x00000001437C57A0
 extern "C" unsigned long long strlen(const char*);
 
 // 0x0000000143791140
-int sub_0000000143791140(Object_143791140* pArg1, void* pArg2, int nArg3, int nArg4)
+int sub_0000000143791140(Object_143791140* pArg1, void* pArg2, int mode, int openFlags)
 {
 #line 210 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\src\\file.win32.cpp"
     D2_ASSERT_TEXT(pArg1->p00 == (void*)-1, "file.handle == INVALID_HANDLE_VALUE");
-    int nLocal1 = 0;
-    int nLocal2 = 7;
-    int nLocal3 = 0;
-    switch ((unsigned int)nArg3)
+    int dwDesiredAccess = 0;
+    int dwShareMode = 7;
+    int dwCreationDisposition = 0;
+    switch ((unsigned int)mode)
     {
     case 0:
     {
-        nLocal1 = 0x40000000;
-        nLocal3 = 4;
+        dwDesiredAccess = 0x40000000;
+        dwCreationDisposition = 4;
         break;
     }
     case 1:
     {
-        nLocal1 = -0x40000000;
-        nLocal3 = 4;
+        dwDesiredAccess = -0x40000000;
+        dwCreationDisposition = 4;
         break;
     }
     case 2:
     {
-        nLocal1 = (int)0x80000000;
-        nLocal3 = 3;
+        dwDesiredAccess = (int)0x80000000;
+        dwCreationDisposition = 3;
         break;
     }
     case 3:
     {
-        nLocal1 = -0x40000000;
-        nLocal3 = 3;
+        dwDesiredAccess = -0x40000000;
+        dwCreationDisposition = 3;
         break;
     }
     case 4:
     {
-        nLocal1 = 0x40000000;
-        nLocal3 = 2;
+        dwDesiredAccess = 0x40000000;
+        dwCreationDisposition = 2;
         break;
     }
     case 5:
     {
-        nLocal1 = -0x40000000;
-        nLocal3 = 2;
+        dwDesiredAccess = -0x40000000;
+        dwCreationDisposition = 2;
         break;
     }
     case 6:
     {
-        nLocal1 = 0x40000000;
-        nLocal3 = 4;
+        dwDesiredAccess = 0x40000000;
+        dwCreationDisposition = 4;
         break;
     }
     case 7:
     {
-        nLocal1 = -0x40000000;
-        nLocal3 = 4;
+        dwDesiredAccess = -0x40000000;
+        dwCreationDisposition = 4;
         break;
     }
     default:
@@ -92,30 +92,30 @@ int sub_0000000143791140(Object_143791140* pArg1, void* pArg2, int nArg3, int nA
         return nLocal4;
     }
     }
-    int nLocal5 = 128;
-    if (sub_0000000143792570(sub_0000000143792580(nArg4, 2)))
+    int dwFlagsAndAttributes = 128;
+    if (sub_0000000143792570(sub_0000000143792580(openFlags, 2)))
     {
-        nLocal5 |= 0x20000000;
+        dwFlagsAndAttributes |= 0x20000000;
     }
-    if (sub_0000000143792570(sub_0000000143792580(nArg4, 4)))
+    if (sub_0000000143792570(sub_0000000143792580(openFlags, 4)))
     {
-        nLocal5 |= 0x10000000;
+        dwFlagsAndAttributes |= 0x10000000;
     }
     else
     {
-        if (sub_0000000143792570(sub_0000000143792580(nArg4, 8)))
+        if (sub_0000000143792570(sub_0000000143792580(openFlags, 8)))
         {
-            nLocal5 |= 0x8000000;
+            dwFlagsAndAttributes |= 0x8000000;
         }
     }
     Object_143791140_1 tLocal6 = {};
-    pArg1->p00 = CreateFileW(sub_0000000143792820(&tLocal6, _alloca(strlen((const char*)pArg2) * 2 + 2), pArg2), nLocal1, nLocal2, 0, nLocal3, nLocal5, 0);
+    pArg1->p00 = CreateFileW(sub_0000000143792820(&tLocal6, _alloca(strlen((const char*)pArg2) * 2 + 2), pArg2), dwDesiredAccess, dwShareMode, 0, dwCreationDisposition, dwFlagsAndAttributes, 0);
     if (pArg1->p00 == (void*)-1)
     {
         int nLocal7 = bcWin32Result(GetLastError());
         return nLocal7;
     }
-    if (nArg3 == 6 || nArg3 == 7)
+    if (mode == 6 || mode == 7)
     {
         SetFilePointer(pArg1->p00, 0, 0, 2);
     }

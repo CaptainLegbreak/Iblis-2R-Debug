@@ -13,93 +13,93 @@ void* sub_00000001437BF7D0(unsigned long long);   // 0x00000001437BF7D0
 int sub_00000001437BFA90(void*);   // 0x00000001437BFA90
 
 // 0x00000001437C0500
-int sub_00000001437C0500(Object_1437C0500* pArg1, unsigned char nArg2, unsigned char* pArg3)
+int sub_00000001437C0500(Object_1437C0500* v, unsigned char sign, unsigned char* result)
 {
-    int nLocal1 = 0;
-    if (nArg2)
+    int index = 0;
+    if (sign)
     {
-        pArg3[nLocal1] = 45;
-        ++nLocal1;
+        result[index] = 45;
+        ++index;
     }
-    unsigned long long nLocal2 = pArg1->n00;
-    unsigned int nLocal3 = sub_00000001437BFA90((void*)nLocal2);
-    unsigned int nLocal4 = 0;
-    if (nLocal2 >> 32)
+    unsigned long long output = v->n00;
+    unsigned int olength = sub_00000001437BFA90((void*)output);
+    unsigned int i = 0;
+    if (output >> 32)
     {
-        unsigned long long nLocal5 = (unsigned long long)sub_00000001437BF7D0(nLocal2);
-        unsigned int nLocal6 = (int)nLocal2 - (int)nLocal5 * 0x5F5E100;
-        nLocal2 = nLocal5;
+        unsigned long long q = (unsigned long long)sub_00000001437BF7D0(output);
+        unsigned int nLocal6 = (int)output - (int)q * 0x5F5E100;
+        output = q;
         unsigned int nLocal7 = nLocal6 % 0x2710;
         nLocal6 /= 0x2710;
-        unsigned int nLocal8 = nLocal6 % 0x2710;
+        unsigned int d = nLocal6 % 0x2710;
         unsigned int nLocal9 = nLocal7 % 100 << 1;
         unsigned int nLocal10 = nLocal7 / 100 << 1;
-        unsigned int nLocal11 = nLocal8 % 100 << 1;
-        unsigned int nLocal12 = nLocal8 / 100 << 1;
-        memcpy((void*)((long long)pArg3 + (long long)nLocal1 + (unsigned long long)nLocal3 - (unsigned long long)nLocal4 - 1), (const void*)((long long)"00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899" + (unsigned long long)nLocal9), 2);
-        memcpy((void*)((long long)pArg3 + (long long)nLocal1 + (unsigned long long)nLocal3 - (unsigned long long)nLocal4 - 3), (const void*)((long long)"00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899" + (unsigned long long)nLocal10), 2);
-        memcpy((void*)((long long)pArg3 + (long long)nLocal1 + (unsigned long long)nLocal3 - (unsigned long long)nLocal4 - 5), (const void*)((long long)"00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899" + (unsigned long long)nLocal11), 2);
-        memcpy((void*)((long long)pArg3 + (long long)nLocal1 + (unsigned long long)nLocal3 - (unsigned long long)nLocal4 - 7), (const void*)((long long)"00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899" + (unsigned long long)nLocal12), 2);
-        nLocal4 += 8;
+        unsigned int d0 = d % 100 << 1;
+        unsigned int d1 = d / 100 << 1;
+        memcpy((void*)((long long)result + (long long)index + (unsigned long long)olength - (unsigned long long)i - 1), (const void*)((long long)"00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899" + (unsigned long long)nLocal9), 2);
+        memcpy((void*)((long long)result + (long long)index + (unsigned long long)olength - (unsigned long long)i - 3), (const void*)((long long)"00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899" + (unsigned long long)nLocal10), 2);
+        memcpy((void*)((long long)result + (long long)index + (unsigned long long)olength - (unsigned long long)i - 5), (const void*)((long long)"00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899" + (unsigned long long)d0), 2);
+        memcpy((void*)((long long)result + (long long)index + (unsigned long long)olength - (unsigned long long)i - 7), (const void*)((long long)"00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899" + (unsigned long long)d1), 2);
+        i += 8;
     }
-    unsigned int nLocal13 = (unsigned int)nLocal2;
+    unsigned int nLocal13 = (unsigned int)output;
     while (nLocal13 >= 0x2710)
     {
         unsigned int nLocal14 = nLocal13 % 0x2710;
         nLocal13 /= 0x2710;
         unsigned int nLocal15 = nLocal14 % 100 << 1;
         unsigned int nLocal16 = nLocal14 / 100 << 1;
-        memcpy((void*)((long long)pArg3 + (long long)nLocal1 + (unsigned long long)nLocal3 - (unsigned long long)nLocal4 - 1), (const void*)((long long)"00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899" + (unsigned long long)nLocal15), 2);
-        memcpy((void*)((long long)pArg3 + (long long)nLocal1 + (unsigned long long)nLocal3 - (unsigned long long)nLocal4 - 3), (const void*)((long long)"00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899" + (unsigned long long)nLocal16), 2);
-        nLocal4 += 4;
+        memcpy((void*)((long long)result + (long long)index + (unsigned long long)olength - (unsigned long long)i - 1), (const void*)((long long)"00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899" + (unsigned long long)nLocal15), 2);
+        memcpy((void*)((long long)result + (long long)index + (unsigned long long)olength - (unsigned long long)i - 3), (const void*)((long long)"00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899" + (unsigned long long)nLocal16), 2);
+        i += 4;
     }
     if (nLocal13 >= 100)
     {
         unsigned int nLocal17 = nLocal13 % 100 << 1;
         nLocal13 /= 100;
-        memcpy((void*)((long long)pArg3 + (long long)nLocal1 + (unsigned long long)nLocal3 - (unsigned long long)nLocal4 - 1), (const void*)((long long)"00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899" + (unsigned long long)nLocal17), 2);
-        nLocal4 += 2;
+        memcpy((void*)((long long)result + (long long)index + (unsigned long long)olength - (unsigned long long)i - 1), (const void*)((long long)"00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899" + (unsigned long long)nLocal17), 2);
+        i += 2;
     }
     if (nLocal13 >= 10)
     {
         unsigned int nLocal18 = nLocal13 << 1;
-        pArg3[(unsigned long long)(nLocal1 + nLocal3 - nLocal4)] = g_0000000148270940[(unsigned long long)(nLocal18 + 1)];
-        pArg3[nLocal1] = g_0000000148270940[(unsigned long long)nLocal18];
+        result[(unsigned long long)(index + olength - i)] = g_0000000148270940[(unsigned long long)(nLocal18 + 1)];
+        result[index] = g_0000000148270940[(unsigned long long)nLocal18];
     }
     else
-        pArg3[nLocal1] = (unsigned char)(nLocal13 + 48);
-    if (nLocal3 > 1)
+        result[index] = (unsigned char)(nLocal13 + 48);
+    if (olength > 1)
     {
-        pArg3[nLocal1 + 1] = 46;
-        nLocal1 = nLocal1 + nLocal3 + 1;
+        result[index + 1] = 46;
+        index = index + olength + 1;
     }
     else
-        ++nLocal1;
-    pArg3[nLocal1] = 101;
-    ++nLocal1;
-    int nLocal19 = pArg1->n08 + nLocal3 - 1;
-    if (nLocal19 < 0)
+        ++index;
+    result[index] = 101;
+    ++index;
+    int exp = v->n08 + olength - 1;
+    if (exp < 0)
     {
-        pArg3[nLocal1] = 45;
-        ++nLocal1;
-        nLocal19 = -nLocal19;
+        result[index] = 45;
+        ++index;
+        exp = -exp;
     }
-    if (nLocal19 >= 100)
+    if (exp >= 100)
     {
-        int nLocal20 = nLocal19 % 10;
-        memcpy((void*)((long long)pArg3 + (long long)nLocal1), (const void*)((long long)"00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899" + (long long)(nLocal19 / 10 << 1)), 2);
-        pArg3[nLocal1 + 2] = (unsigned char)(nLocal20 + 48);
-        nLocal1 += 3;
+        int nLocal20 = exp % 10;
+        memcpy((void*)((long long)result + (long long)index), (const void*)((long long)"00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899" + (long long)(exp / 10 << 1)), 2);
+        result[index + 2] = (unsigned char)(nLocal20 + 48);
+        index += 3;
     }
-    else if (nLocal19 >= 10)
+    else if (exp >= 10)
     {
-        memcpy((void*)((long long)pArg3 + (long long)nLocal1), (const void*)((long long)"00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899" + (long long)(nLocal19 << 1)), 2);
-        nLocal1 += 2;
+        memcpy((void*)((long long)result + (long long)index), (const void*)((long long)"00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899" + (long long)(exp << 1)), 2);
+        index += 2;
     }
     else
     {
-        pArg3[nLocal1] = (unsigned char)(nLocal19 + 48);
-        ++nLocal1;
+        result[index] = (unsigned char)(exp + 48);
+        ++index;
     }
-    return nLocal1;
+    return index;
 }

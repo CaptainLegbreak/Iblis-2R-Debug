@@ -33,19 +33,19 @@ void* sub_00000001437AF930(void*, void*, void*);   // 0x00000001437AF930
 extern "C" unsigned long long strlen(const char*);
 
 // 0x00000001437AEDD0
-bool sub_00000001437AEDD0(Object_1437AEDD0* pArg1)
+bool sub_00000001437AEDD0(Object_1437AEDD0* watcher)
 {
     Object_1437AEDD0_1 tLocal1 = {};
-    pArg1->p658 = CreateFileW(sub_00000001437AF930(&tLocal1, _alloca(strlen((const char*)pArg1) * 2 + 2), pArg1), 1, 7, 0, 3, 0x42000000, 0);
-    if (pArg1->p658 == (void*)-1)
+    watcher->p658 = CreateFileW(sub_00000001437AF930(&tLocal1, _alloca(strlen((const char*)watcher) * 2 + 2), watcher), 1, 7, 0, 3, 0x42000000, 0);
+    if (watcher->p658 == (void*)-1)
     {
         return false;
     }
     Object_1437AEDD0_2 tLocal2 = {};
-    *(Object_1437AEDD0_2*)(&pArg1->n668) = tLocal2;
-    if (!ReadDirectoryChangesW(pArg1->p658, &pArg1->n690, 0x1000, pArg1->n618 != 0, 27, 0, &pArg1->n668, 0))
+    *(Object_1437AEDD0_2*)(&watcher->n668) = tLocal2;
+    if (!ReadDirectoryChangesW(watcher->p658, &watcher->n690, 0x1000, watcher->n618 != 0, 27, 0, &watcher->n668, 0))
     {
-        sub_00000001437AE7A0((Object_1437AE7A0*)pArg1, 0);
+        sub_00000001437AE7A0((Object_1437AE7A0*)watcher, 0);
         return false;
     }
     return true;

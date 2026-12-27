@@ -10,8 +10,8 @@ struct Object_1437AE820
 void sub_00000001437AF480(void*, void*);   // 0x00000001437AF480
 
 // 0x00000001437AE820
-void sub_00000001437AE820(Object_1437AE820* pArg1)
+void sub_00000001437AE820(Object_1437AE820* watcher)
 {
-    void* pLocal1 = pArg1->p648;
-    sub_00000001437AF480(pLocal1, pArg1);
+    void* pLocal1 = watcher->p648;
+    sub_00000001437AF480(pLocal1, watcher);
 }

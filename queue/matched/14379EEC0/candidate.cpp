@@ -18,27 +18,30 @@ struct Object_14379EEC0
 };
 
 void* sub_000000014379F630(void*);   // 0x000000014379F630
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001437A0130(void*);   // 0x00000001437A0130
 void* sub_00000001437A0180(void*);   // 0x00000001437A0180
 void sub_00000001437A0220(void*, void*);   // 0x00000001437A0220
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001437A1A50(void*);   // 0x00000001437A1A50
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014379EEC0
 void* sub_000000014379EEC0(Object_14379EEC0_1* pArg1)
 {
-    Object_14379EEC0* pLocal1 = (Object_14379EEC0*)sub_00000001437A0180(&pArg1->n18);
-    if (pLocal1)
+    Object_14379EEC0* block = (Object_14379EEC0*)sub_00000001437A0180(&pArg1->n18);
+    if (block)
     {
-        if (pLocal1->n20 == 1)
-            sub_00000001437A0130(&pLocal1->n00);
+        if (block->n20 == 1)
+            sub_00000001437A0130(&block->n00);
     }
     else
     {
-        pLocal1 = (Object_14379EEC0*)sub_000000014379F630(pArg1);
-        if (pLocal1->n20 != 1)
-            sub_00000001437A0220(&pArg1->n18, &pLocal1->n00);
+        block = (Object_14379EEC0*)sub_000000014379F630(pArg1);
+        if (block->n20 != 1)
+            sub_00000001437A0220(&pArg1->n18, &block->n00);
     }
     ++pArg1->n88;
     --pArg1->n8C;
-    return sub_00000001437A1A50(pLocal1);
+    return sub_00000001437A1A50(block);
 }

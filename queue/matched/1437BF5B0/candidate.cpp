@@ -2,20 +2,20 @@
 #include <cstring>
 
 // 0x00000001437BF5B0
-int sub_00000001437BF5B0(unsigned char* pArg1, unsigned char nArg2, unsigned char nArg3, unsigned char nArg4)
+int sub_00000001437BF5B0(unsigned char* result, unsigned char sign, unsigned char exponent, unsigned char mantissa)
 {
-    if (nArg2)
-        pArg1[0] = 45;
-    if (nArg4)
+    if (sign)
+        result[0] = 45;
+    if (mantissa)
     {
-        memcpy((void*)((long long)pArg1 + (unsigned long long)(unsigned int)nArg2), (const void*)"nan", 3);
-        return nArg2 + 3;
+        memcpy((void*)((long long)result + (unsigned long long)(unsigned int)sign), (const void*)"nan", 3);
+        return sign + 3;
     }
-    if (nArg3)
+    if (exponent)
     {
-        memcpy((void*)((long long)pArg1 + (unsigned long long)(unsigned int)nArg2), (const void*)"inf", 3);
-        return nArg2 + 3;
+        memcpy((void*)((long long)result + (unsigned long long)(unsigned int)sign), (const void*)"inf", 3);
+        return sign + 3;
     }
-    memcpy((void*)((long long)pArg1 + (unsigned long long)(unsigned int)nArg2), (const void*)"0e0", 3);
-    return nArg2 + 3;
+    memcpy((void*)((long long)result + (unsigned long long)(unsigned int)sign), (const void*)"0e0", 3);
+    return sign + 3;
 }

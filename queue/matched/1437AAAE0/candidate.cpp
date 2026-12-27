@@ -18,27 +18,27 @@ void* sub_00000001437ABA90(void*, void*);   // 0x00000001437ABA90
 void* sub_00000001437ABAC0(void*, void*);   // 0x00000001437ABAC0
 
 // 0x00000001437AAAE0
-void* sub_00000001437AAAE0(void* pArg1, void* pArg2, long long nArg3)
+void* sub_00000001437AAAE0(void* dst, void* dstLen, long long value)
 {
-    long long nLocal1 = nArg3;
-    long long nLocal2 = nLocal1 < 0 ? 0 - nLocal1 : nLocal1;
-    if (nLocal2 == 0)
-        return sub_000000014054BAC0(pArg1, pArg2, (void*)"0s");
-    if ((unsigned long long)nLocal2 < 1000)
+    long long i = value;
+    long long n = i < 0 ? 0 - i : i;
+    if (n == 0)
+        return sub_000000014054BAC0(dst, dstLen, (void*)"0s");
+    if ((unsigned long long)n < 1000)
     {
         void* pLocal3;
-        return sub_00000001437AB330(&pArg1, pArg2, sub_00000001437ABA30(&pLocal3, (void*)nArg3), (void*)"ns");
+        return sub_00000001437AB330(&dst, dstLen, sub_00000001437ABA30(&pLocal3, (void*)value), (void*)"ns");
     }
-    if ((unsigned long long)nLocal2 < 0xF4240)
+    if ((unsigned long long)n < 0xF4240)
     {
         void* pLocal4;
-        return sub_00000001437AB3D0(&pArg1, pArg2, sub_00000001437ABA90(&pLocal4, (void*)nArg3), (void*)"us");
+        return sub_00000001437AB3D0(&dst, dstLen, sub_00000001437ABA90(&pLocal4, (void*)value), (void*)"us");
     }
-    if ((unsigned long long)nLocal2 < 0x3B9ACA00)
+    if ((unsigned long long)n < 0x3B9ACA00)
     {
         void* pLocal5;
-        return sub_00000001437AB420(&pArg1, pArg2, sub_00000001437ABAC0(&pLocal5, (void*)nArg3), (void*)"ms");
+        return sub_00000001437AB420(&dst, dstLen, sub_00000001437ABAC0(&pLocal5, (void*)value), (void*)"ms");
     }
     Object_1437AAAE0 tLocal6;
-    return sub_00000001437AB380(&pArg1, pArg2, sub_00000001437ABA60(&tLocal6, (void*)nArg3), (void*)"s");
+    return sub_00000001437AB380(&dst, dstLen, sub_00000001437ABA60(&tLocal6, (void*)value), (void*)"s");
 }

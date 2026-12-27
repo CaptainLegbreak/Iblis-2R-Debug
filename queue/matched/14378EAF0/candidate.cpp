@@ -4,53 +4,53 @@ void* bcStrCat(void*, void*, void*);   // 0x0000000143776B80
 bool sub_000000014378F0D0(char*, char*);   // 0x000000014378F0D0
 
 // 0x000000014378EAF0
-void* sub_000000014378EAF0(unsigned char* pArg1, void* pArg2, char* pArg3, char* pArg4)
+void* sub_000000014378EAF0(unsigned char* dst, void* dstLen, char* root, char* path)
 {
-    char* pLocal1 = pArg3;
-    char* pLocal2 = pArg4;
-    char* pLocal3 = pLocal1;
-    char* pLocal4 = pLocal2;
+    char* c = root;
+    char* s = path;
+    char* sepC = c;
+    char* sepS = s;
     for (;;)
     {
-        if (sub_000000014378F0D0(pLocal1, pLocal2))
+        if (sub_000000014378F0D0(c, s))
         {
-            pLocal3 = pLocal1;
-            pLocal4 = pLocal2;
+            sepC = c;
+            sepS = s;
         }
-        else if (*pLocal1 != *pLocal2)
+        else if (*c != *s)
             break;
-        if (!*pLocal1 || !*pLocal2)
+        if (!*c || !*s)
             break;
-        ++pLocal1;
-        ++pLocal2;
+        ++c;
+        ++s;
     }
-    pLocal1 = pLocal3;
-    pLocal2 = pLocal4;
-    if ((*pLocal2 == 47 || *pLocal2 == 92) && pLocal1 != pArg3)
-        ++pLocal2;
-    if (*pLocal1 == 47 || *pLocal1 == 92)
-        ++pLocal1;
-    int nLocal5 = 0;
-    if (*pLocal1)
+    c = sepC;
+    s = sepS;
+    if ((*s == 47 || *s == 92) && c != root)
+        ++s;
+    if (*c == 47 || *c == 92)
+        ++c;
+    int depth = 0;
+    if (*c)
     {
-        unsigned char nLocal6 = 0;
-        while (*pLocal1)
+        unsigned char cIsSep = 0;
+        while (*c)
         {
-            nLocal6 = 0;
-            if (*pLocal1 == 47 || *pLocal1 == 92)
+            cIsSep = 0;
+            if (*c == 47 || *c == 92)
             {
-                nLocal6 = 1;
-                ++nLocal5;
+                cIsSep = 1;
+                ++depth;
             }
-            ++pLocal1;
+            ++c;
         }
-        if (!nLocal6)
-            ++nLocal5;
+        if (!cIsSep)
+            ++depth;
     }
-    pArg1[0] = 0;
-    for (int nLocal7 = 0; nLocal7 < nLocal5; ++nLocal7)
+    dst[0] = 0;
+    for (int i = 0; i < depth; ++i)
     {
-        bcStrCat(pArg1, pArg2, (void*)"../");
+        bcStrCat(dst, dstLen, (void*)"../");
     }
-    return bcStrCat(pArg1, pArg2, pLocal2);
+    return bcStrCat(dst, dstLen, s);
 }

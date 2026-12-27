@@ -18,23 +18,23 @@ void sub_00000001437996F0(Object_1437996F0*, unsigned char);   // 0x000000014379
 void sub_0000000143799960(void*, char*);   // 0x0000000143799960
 
 // 0x0000000143799840
-void sub_0000000143799840(void* pArg1, int nArg2, int nArg3)
+void sub_0000000143799840(void* pArg1, int n, int pad)
 {
-    Object_143799840 tLocal1;
-    tLocal1.p00 = &tLocal1.n27;
-    unsigned long long nLocal2 = (unsigned long long)tLocal1.p00;
-    ((Object_143799840_1*)nLocal2)->n00 = 0;
+    Object_143799840 end;
+    end.p00 = &end.n27;
+    unsigned long long s = (unsigned long long)end.p00;
+    ((Object_143799840_1*)s)->n00 = 0;
     do
     {
-        unsigned char nLocal3 = (unsigned char)(nArg2 % 10 + 48);
-        --nLocal2;
-        ((Object_143799840_1*)nLocal2)->n00 = nLocal3;
-        nArg2 = nArg2 / 10;
-    } while (nArg2);
-    int nLocal4 = (int)(long long)((char*)tLocal1.p00 - nLocal2);
-    for (; nLocal4 < nArg3; ++nLocal4)
+        unsigned char c = (unsigned char)(n % 10 + 48);
+        --s;
+        ((Object_143799840_1*)s)->n00 = c;
+        n = n / 10;
+    } while (n);
+    int i = (int)(long long)((char*)end.p00 - s);
+    for (; i < pad; ++i)
     {
         sub_00000001437996F0((Object_1437996F0*)pArg1, 48);
     }
-    sub_0000000143799960(pArg1, (char*)nLocal2);
+    sub_0000000143799960(pArg1, (char*)s);
 }

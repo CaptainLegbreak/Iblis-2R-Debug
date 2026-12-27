@@ -15,17 +15,17 @@ extern "C" __declspec(dllimport) int GetLastError();
 extern "C" __declspec(dllimport) int WideCharToMultiByte(int, int, void*, int, void*, int, void*, void*);
 
 // 0x0000000143790ED0
-int sub_0000000143790ED0(void** pArg1, void* pArg2, void* pArg3)
+int sub_0000000143790ED0(void** file, void* dst, void* dstLen)
 {
-    Object_143790ED0 tLocal1;
-    unsigned int nLocal2 = sub_0000000141966340(&tLocal1) - 1;
-    unsigned int nLocal3 = GetFinalPathNameByHandleW(*pArg1, &tLocal1, nLocal2, 8);
-    if (nLocal3 == 0 || nLocal3 > nLocal2)
+    Object_143790ED0 path;
+    unsigned int dwPathLen = sub_0000000141966340(&path) - 1;
+    unsigned int result = GetFinalPathNameByHandleW(*file, &path, dwPathLen, 8);
+    if (result == 0 || result > dwPathLen)
     {
         int nLocal4 = bcWin32Result(GetLastError());
         return nLocal4;
     }
-    if (pArg3 <= nullptr || !WideCharToMultiByte(0xFDE9, 0, &tLocal1, -1, pArg2, (int)pArg3, nullptr, nullptr))
+    if (dstLen <= nullptr || !WideCharToMultiByte(0xFDE9, 0, &path, -1, dst, (int)dstLen, nullptr, nullptr))
     {
         int nLocal5 = bcInternalResult(1);
         return nLocal5;

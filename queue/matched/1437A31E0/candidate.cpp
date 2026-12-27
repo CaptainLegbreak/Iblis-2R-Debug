@@ -23,24 +23,26 @@ struct Object_1437A31E0_1
 void sub_00000001437A20A0(void*);   // 0x00000001437A20A0
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
 void sub_00000001437A2CF0(void*);   // 0x00000001437A2CF0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001437A2F10(void*);   // 0x00000001437A2F10
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001437A31E0
 void* sub_00000001437A31E0(void* pArg1)
 {
-    Object_1437A31E0 tLocal1 = {};
-    tLocal1.n18 = 1;
-    tLocal1.n1C = 2;
-    tLocal1.n00 = 1;
-    tLocal1.n04 = 1;
-    tLocal1.n08 = 1;
-    tLocal1.a2B[0] = 63;
-    tLocal1.a6B[0] = 63;
-    tLocal1.p10 = 0;
-    sub_00000001437A20A0(&tLocal1);
-    tLocal1.n20 = 1;
-    sub_00000001437A2CF0(&tLocal1);
-    sub_00000001437A2F10(&tLocal1);
-    *(Object_1437A31E0_1*)pArg1 = *(Object_1437A31E0_1*)(&tLocal1);
+    Object_1437A31E0 info = {};
+    info.n18 = 1;
+    info.n1C = 2;
+    info.n00 = 1;
+    info.n04 = 1;
+    info.n08 = 1;
+    info.a2B[0] = 63;
+    info.a6B[0] = 63;
+    info.p10 = 0;
+    sub_00000001437A20A0(&info);
+    info.n20 = 1;
+    sub_00000001437A2CF0(&info);
+    sub_00000001437A2F10(&info);
+    *(Object_1437A31E0_1*)pArg1 = *(Object_1437A31E0_1*)(&info);
     return pArg1;
 }

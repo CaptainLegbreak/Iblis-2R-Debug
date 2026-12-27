@@ -24,37 +24,43 @@ struct Object_1437C2130
 
 void* bcFromSeconds(void*);   // 0x000000014057FE30
 void sub_00000001437C2C00(void*, int, unsigned char);   // 0x00000001437C2C00
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001437C2C70(void*, void*, unsigned char);   // 0x00000001437C2C70
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001437C2CE0(void*, unsigned char, unsigned char);   // 0x00000001437C2CE0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001437C2D50(void*);   // 0x00000001437C2D50
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001437C2D90(void*);   // 0x00000001437C2D90
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001437C2DD0(void*);   // 0x00000001437C2DD0
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" __declspec(dllimport) int GetSystemPowerStatus(void*);
 
 // 0x00000001437C2130
-void sub_00000001437C2130(Object_1437C2130_1* pArg1)
+void sub_00000001437C2130(Object_1437C2130_1* status)
 {
-    Object_1437C2130 tLocal1;
-    if (!GetSystemPowerStatus(&tLocal1))
+    Object_1437C2130 pwrStatus;
+    if (!GetSystemPowerStatus(&pwrStatus))
     {
-        sub_00000001437C2DD0(&pArg1->n00);
-        sub_00000001437C2DD0(&pArg1->n02);
-        sub_00000001437C2D50(&pArg1->n04);
-        sub_00000001437C2D90(&pArg1->n10);
+        sub_00000001437C2DD0(&status->n00);
+        sub_00000001437C2DD0(&status->n02);
+        sub_00000001437C2D50(&status->n04);
+        sub_00000001437C2D90(&status->n10);
         return;
     }
-    Object_1437C2130_1* pLocal2 = pArg1;
-    sub_00000001437C2CE0(pLocal2, tLocal1.n00 ? true : false, tLocal1.n00 != 255 ? true : false);
-    void* pLocal3 = &pArg1->n02;
-    sub_00000001437C2CE0(pLocal3, tLocal1.n01 != 128 ? true : false, tLocal1.n01 != 255 ? true : false);
-    void* pLocal4 = &pArg1->n04;
-    sub_00000001437C2C00(pLocal4, tLocal1.n02, tLocal1.n02 != 255 ? true : false);
-    void* pLocal5 = &pArg1->n10;
+    Object_1437C2130_1* pLocal2 = status;
+    sub_00000001437C2CE0(pLocal2, pwrStatus.n00 ? true : false, pwrStatus.n00 != 255 ? true : false);
+    void* pLocal3 = &status->n02;
+    sub_00000001437C2CE0(pLocal3, pwrStatus.n01 != 128 ? true : false, pwrStatus.n01 != 255 ? true : false);
+    void* pLocal4 = &status->n04;
+    sub_00000001437C2C00(pLocal4, pwrStatus.n02, pwrStatus.n02 != 255 ? true : false);
+    void* pLocal5 = &status->n10;
     unsigned char nLocal6;
-    if (tLocal1.n04 != -1)
+    if (pwrStatus.n04 != -1)
         nLocal6 = 1;
     else
         nLocal6 = 0;
-    void* pLocal7 = bcFromSeconds((void*)(unsigned long long)tLocal1.n04);
+    void* pLocal7 = bcFromSeconds((void*)(unsigned long long)pwrStatus.n04);
     sub_00000001437C2C70(pLocal5, pLocal7, nLocal6);
 }

@@ -39,15 +39,18 @@ struct Object_1437AE2F0
 };
 
 void sub_0000000140940CE0(void*, void*, void*);   // 0x0000000140940CE0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001419B0410(void*, void*);   // 0x00000001419B0410
 void sub_00000001419B0520(void*, void*);   // 0x00000001419B0520
-void* sub_0000000142B129F0(void*, void*);   // 0x0000000142B129F0
+void* bcStringCopy(void*, void*);   // 0x0000000142B129F0
 int sub_0000000142F387F0(void*);   // 0x0000000142F387F0
 bool sub_000000014378E300(char*);   // 0x000000014378E300
 bool sub_00000001437906D0(void*);   // 0x00000001437906D0
 bool sub_00000001437975D0(void*);   // 0x00000001437975D0
 bool sub_00000001437AEDD0(void*);   // 0x00000001437AEDD0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001437AF4F0(void*);   // 0x00000001437AF4F0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001437AF5C0(void*, void*);   // 0x00000001437AF5C0
 void* sub_00000001437AF610(void*, void*, void*);   // 0x00000001437AF610
 void sub_00000001437AF7E0(void*);   // 0x00000001437AF7E0
@@ -55,49 +58,49 @@ void* sub_00000001437AF870(void*, void*);   // 0x00000001437AF870
 void sub_00000001437AFA20(void*);   // 0x00000001437AFA20
 
 // 0x00000001437AE2F0
-bool sub_00000001437AE2F0(Object_1437AE2F0_1** pArg1, void* pArg2, void* pArg3, unsigned char nArg4)
+bool sub_00000001437AE2F0(Object_1437AE2F0_1** watcher_, void* allocator, void* path, unsigned char recursive)
 {
-    Object_1437AE2F0 tLocal1;
-    tLocal1.p00 = (Object_1437AE2F0_1*)sub_00000001437AF4F0(pArg2);
+    Object_1437AE2F0 watcher;
+    watcher.p00 = (Object_1437AE2F0_1*)sub_00000001437AF4F0(allocator);
     Object_1437AE2F0_2 tLocal2;
-    Object_1437AE2F0_3 tLocal3;
-    sub_00000001437AF5C0(&tLocal3, sub_00000001437AF610(&tLocal2, pArg2, &tLocal1));
-    if (sub_000000014378E300((char*)pArg3))
-        sub_00000001419B0520(tLocal1.p00, pArg3);
+    Object_1437AE2F0_3 guard;
+    sub_00000001437AF5C0(&guard, sub_00000001437AF610(&tLocal2, allocator, &watcher));
+    if (sub_000000014378E300((char*)path))
+        sub_00000001419B0520(watcher.p00, path);
     else
     {
-        Object_1437AE2F0_4 tLocal4;
-        tLocal1.n0C = sub_0000000142F387F0(&tLocal4);
-        sub_0000000140940CE0(tLocal1.p00, &tLocal4, pArg3);
+        Object_1437AE2F0_4 curDir;
+        watcher.n0C = sub_0000000142F387F0(&curDir);
+        sub_0000000140940CE0(watcher.p00, &curDir, path);
     }
-    if (sub_00000001437906D0(tLocal1.p00))
+    if (sub_00000001437906D0(watcher.p00))
     {
-        sub_0000000142B129F0(tLocal1.p00->an30C, tLocal1.p00);
-        sub_00000001419B0410(tLocal1.p00, tLocal1.p00);
-        tLocal1.p00->n618 = 0;
+        bcStringCopy(watcher.p00->an30C, watcher.p00);
+        sub_00000001419B0410(watcher.p00, watcher.p00);
+        watcher.p00->n618 = 0;
     }
-    else if (sub_00000001437975D0(tLocal1.p00))
+    else if (sub_00000001437975D0(watcher.p00))
     {
-        tLocal1.p00->an30C[0] = 0;
-        tLocal1.p00->n618 = nArg4;
+        watcher.p00->an30C[0] = 0;
+        watcher.p00->n618 = recursive;
     }
     else
     {
-        tLocal1.b08 = false;
-        sub_00000001437AF7E0(&tLocal3);
-        return tLocal1.b08;
+        watcher.b08 = false;
+        sub_00000001437AF7E0(&guard);
+        return watcher.b08;
     }
-    tLocal1.p00->p648 = pArg2;
-    sub_00000001437AF870(&tLocal1.p00->n620, nullptr);
-    if (!sub_00000001437AEDD0(tLocal1.p00))
+    watcher.p00->p648 = allocator;
+    sub_00000001437AF870(&watcher.p00->n620, nullptr);
+    if (!sub_00000001437AEDD0(watcher.p00))
     {
-        tLocal1.b09 = false;
-        sub_00000001437AF7E0(&tLocal3);
-        return tLocal1.b09;
+        watcher.b09 = false;
+        sub_00000001437AF7E0(&guard);
+        return watcher.b09;
     }
-    *pArg1 = tLocal1.p00;
-    sub_00000001437AFA20(&tLocal3);
-    tLocal1.b0A = true;
-    sub_00000001437AF7E0(&tLocal3);
-    return tLocal1.b0A;
+    *watcher_ = watcher.p00;
+    sub_00000001437AFA20(&guard);
+    watcher.b0A = true;
+    sub_00000001437AF7E0(&guard);
+    return watcher.b0A;
 }

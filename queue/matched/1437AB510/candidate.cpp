@@ -4,16 +4,16 @@
 void* sub_00000001437AAA10(void*, void*, void*, void*);   // 0x00000001437AAA10
 
 // 0x00000001437AB510
-void* sub_00000001437AB510(void* pArg1, void* pArg2, void* pArg3)
+void* sub_00000001437AB510(void* dst, void* len, void* duration)
 {
-    bool nLocal1 = (long long)pArg3 < 0;
-    void* pLocal2 = nLocal1 ? (void*)(0 - (long long)pArg3) : (void*)pArg3;
-    unsigned long long nLocal3 = (unsigned long long)pLocal2 % 1 + 1;
-    pLocal2 = pLocal2;
-    void* pLocal4 = nLocal1 ? (void*)(0 - (long long)pLocal2) : (void*)pLocal2;
-    while (!(nLocal3 % 10))
+    bool negative = (long long)duration < 0;
+    void* n = negative ? (void*)(0 - (long long)duration) : (void*)duration;
+    unsigned long long f = (unsigned long long)n % 1 + 1;
+    n = n;
+    void* i = negative ? (void*)(0 - (long long)n) : (void*)n;
+    while (!(f % 10))
     {
-        nLocal3 = nLocal3 / 10;
+        f = f / 10;
     }
-    return sub_00000001437AAA10(pArg1, pArg2, pLocal4, (void*)nLocal3);
+    return sub_00000001437AAA10(dst, len, i, (void*)f);
 }

@@ -25,16 +25,16 @@ bool sub_00000001437C29B0(Object_1437C29B0_1* pArg1)
     void* pLocal2 = (void*)std::end(list38);
     for (; pLocal1 != pLocal2; pLocal1 = (Object_1437C29B0*)(&pLocal1->n08))
     {
-        void* pLocal3 = pLocal1->p00;
-        if (GetProcAddress(pArg1->p00, pLocal3))
+        void* name = pLocal1->p00;
+        if (GetProcAddress(pArg1->p00, name))
         {
             return true;
         }
     }
-    void* pLocal4;
-    if (!RegOpenKeyExW((void*)0xFFFFFFFF80000001ULL, (void*)L"Software\\Wine", 0, 0x20019, &pLocal4))
+    void* key;
+    if (!RegOpenKeyExW((void*)0xFFFFFFFF80000001ULL, (void*)L"Software\\Wine", 0, 0x20019, &key))
     {
-        RegCloseKey(pLocal4);
+        RegCloseKey(key);
         return true;
     }
     return false;

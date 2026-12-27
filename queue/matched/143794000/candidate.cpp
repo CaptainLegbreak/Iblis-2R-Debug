@@ -4,18 +4,18 @@
 void sub_0000000143791430(void**);   // 0x0000000143791430
 
 // 0x0000000143794000
-void sub_0000000143794000(void* pArg1, void* pArg2, void* pArg3)
+void sub_0000000143794000(void* in, void* out, void* err)
 {
-    if (pArg1)
+    if (in)
     {
-        sub_0000000143791430((void**)pArg1);
+        sub_0000000143791430((void**)in);
     }
-    if (pArg2)
+    if (out)
     {
-        sub_0000000143791430((void**)pArg2);
+        sub_0000000143791430((void**)out);
     }
-    if (pArg3)
+    if (err)
     {
-        sub_0000000143791430((void**)pArg3);
+        sub_0000000143791430((void**)err);
     }
 }

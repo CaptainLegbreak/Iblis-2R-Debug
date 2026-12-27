@@ -12,26 +12,26 @@ extern long long g_0000000149AEEF90;   // 0x0000000149AEEF90
 void* sub_0000000143796260(unsigned long long, int);   // 0x0000000143796260
 
 // 0x00000001437959B0
-void sub_00000001437959B0(long long* pArg1, long long* pArg2, Object_1437959B0* pArg3, long long nArg4)
+void sub_00000001437959B0(long long* h1, long long* h2, Object_1437959B0* data, long long nblocks)
 {
-    Object_1437959B0* pLocal1 = pArg3;
-    for (long long nLocal2 = 0; nLocal2 < nArg4; ++nLocal2)
+    Object_1437959B0* blocks = data;
+    for (long long i = 0; i < nblocks; ++i)
     {
-        long long nLocal3 = pLocal1->an00[nLocal2 << 1];
-        long long nLocal4 = pLocal1->an08[nLocal2 << 1];
-        nLocal3 *= g_0000000149AEEF88;
-        nLocal3 = (long long)sub_0000000143796260(nLocal3, 31);
-        nLocal3 *= g_0000000149AEEF90;
-        *pArg1 ^= nLocal3;
-        *pArg1 = (long long)sub_0000000143796260(*pArg1, 27);
-        *pArg1 += *pArg2;
-        *pArg1 = *pArg1 * 5 + 0x52DCE729;
-        nLocal4 *= g_0000000149AEEF90;
-        nLocal4 = (long long)sub_0000000143796260(nLocal4, 33);
-        nLocal4 *= g_0000000149AEEF88;
-        *pArg2 ^= nLocal4;
-        *pArg2 = (long long)sub_0000000143796260(*pArg2, 31);
-        *pArg2 += *pArg1;
-        *pArg2 = *pArg2 * 5 + 0x38495AB5;
+        long long k1 = blocks->an00[i << 1];
+        long long k2 = blocks->an08[i << 1];
+        k1 *= g_0000000149AEEF88;
+        k1 = (long long)sub_0000000143796260(k1, 31);
+        k1 *= g_0000000149AEEF90;
+        *h1 ^= k1;
+        *h1 = (long long)sub_0000000143796260(*h1, 27);
+        *h1 += *h2;
+        *h1 = *h1 * 5 + 0x52DCE729;
+        k2 *= g_0000000149AEEF90;
+        k2 = (long long)sub_0000000143796260(k2, 33);
+        k2 *= g_0000000149AEEF88;
+        *h2 ^= k2;
+        *h2 = (long long)sub_0000000143796260(*h2, 31);
+        *h2 += *h1;
+        *h2 = *h2 * 5 + 0x38495AB5;
     }
 }

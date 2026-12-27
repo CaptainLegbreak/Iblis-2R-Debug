@@ -9,25 +9,25 @@ struct Object_1437C0AD0
 
 
 // 0x00000001437C0AD0
-bool sub_00000001437C0AD0(void* pArg1, int nArg2, Object_1437C0AD0* pArg3)
+bool sub_00000001437C0AD0(void* ieeeMantissa, int ieeeExponent, Object_1437C0AD0* v)
 {
-    unsigned long long nLocal1 = (long long)pArg1 | 0x10000000000000LL;
-    int nLocal2 = nArg2 - 0x433;
-    if (nLocal2 > 0)
+    unsigned long long nLocal1 = (long long)ieeeMantissa | 0x10000000000000LL;
+    int e2 = ieeeExponent - 0x433;
+    if (e2 > 0)
     {
         return false;
     }
-    if (nLocal2 < -52)
+    if (e2 < -52)
     {
         return false;
     }
-    unsigned long long nLocal3 = (1ULL << -nLocal2) - 1;
-    void* pLocal4 = (void*)(nLocal1 & nLocal3);
-    if (pLocal4)
+    unsigned long long mask = (1ULL << -e2) - 1;
+    void* fraction = (void*)(nLocal1 & mask);
+    if (fraction)
     {
         return false;
     }
-    pArg3->p00 = (void*)(nLocal1 >> -nLocal2);
-    pArg3->n08 = 0;
+    v->p00 = (void*)(nLocal1 >> -e2);
+    v->n08 = 0;
     return true;
 }

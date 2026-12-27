@@ -19,40 +19,41 @@ struct Object_1437B6480_1
 
 bool bcIsWhitespace(int);   // 0x00000001405E4840
 unsigned short sub_00000001437BCB40(unsigned char, void*, void*, int, unsigned char, void*, unsigned char);   // 0x00000001437BCB40
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001437B6480
-unsigned short sub_00000001437B6480(unsigned long long nArg1, void* pArg2, int nArg3, Object_1437B6480_1* pArg4)
+unsigned short sub_00000001437B6480(unsigned long long s, void* end, int nArg3, Object_1437B6480_1* outRangeError)
 {
 #line 151 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\src\\scan.cpp"
     D2_ASSERT_TEXT((!nArg3 || (nArg3 >= 2 && nArg3 <= 36)), "base == 0 || (base >= 2 && base <= 36)");
-    unsigned char nLocal1 = 0;
-    unsigned char nLocal2 = ((Object_1437B6480*)nArg1)->n00;
-    ++nArg1;
-    char nLocal3 = (char)nLocal2;
-    while (bcIsWhitespace(nLocal3))
+    unsigned char negate = 0;
+    unsigned char nLocal2 = ((Object_1437B6480*)s)->n00;
+    ++s;
+    char c = (char)nLocal2;
+    while (bcIsWhitespace(c))
     {
-        unsigned char nLocal4 = ((Object_1437B6480*)nArg1)->n00;
-        ++nArg1;
-        nLocal3 = (char)nLocal4;
+        unsigned char nLocal4 = ((Object_1437B6480*)s)->n00;
+        ++s;
+        c = (char)nLocal4;
     }
-    if (nLocal3 == 45)
+    if (c == 45)
     {
-        nLocal1 = 1;
+        negate = 1;
     }
-    if (nLocal3 == 45 || nLocal3 == 43)
+    if (c == 45 || c == 43)
     {
-        unsigned char nLocal5 = ((Object_1437B6480*)nArg1)->n00;
-        ++nArg1;
-        nLocal3 = (char)nLocal5;
+        unsigned char nLocal5 = ((Object_1437B6480*)s)->n00;
+        ++s;
+        c = (char)nLocal5;
     }
     if (!nArg3)
     {
-        if (nLocal3 == 48)
+        if (c == 48)
         {
-            if ((char)((unsigned char*)((void*)nArg1))[0] == 120 || (char)((unsigned char*)((void*)nArg1))[0] == 88)
+            if ((char)((unsigned char*)((void*)s))[0] == 120 || (char)((unsigned char*)((void*)s))[0] == 88)
             {
-                nLocal3 = (char)((unsigned char*)((void*)nArg1))[1];
-                nArg1 += 2;
+                c = (char)((unsigned char*)((void*)s))[1];
+                s += 2;
                 nArg3 = 16;
             }
             else
@@ -67,22 +68,22 @@ unsigned short sub_00000001437B6480(unsigned long long nArg1, void* pArg2, int n
     }
     else
     {
-        if (nArg3 == 16 && nLocal3 == 48 && ((char)((unsigned char*)((void*)nArg1))[0] == 120 || (char)((unsigned char*)((void*)nArg1))[0] == 88))
+        if (nArg3 == 16 && c == 48 && ((char)((unsigned char*)((void*)s))[0] == 120 || (char)((unsigned char*)((void*)s))[0] == 88))
         {
-            nLocal3 = (char)((unsigned char*)((void*)nArg1))[1];
-            nArg1 += 2;
+            c = (char)((unsigned char*)((void*)s))[1];
+            s += 2;
         }
     }
-    unsigned char nLocal6 = 0;
+    unsigned char rangeError = 0;
     unsigned char nLocal8;
-    unsigned short nLocal7 = sub_00000001437BCB40((unsigned char)nLocal3, (void*)nArg1, pArg2, nArg3, nLocal1, &nLocal6, nLocal8);
-    if (pArg4)
+    unsigned short result = sub_00000001437BCB40((unsigned char)c, (void*)s, end, nArg3, negate, &rangeError, nLocal8);
+    if (outRangeError)
     {
-        pArg4->n00 = nLocal6;
+        outRangeError->n00 = rangeError;
     }
-    if (nLocal1 && !nLocal6)
+    if (negate && !rangeError)
     {
-        nLocal7 = (unsigned short)(-(short)nLocal7);
+        result = (unsigned short)(-(short)result);
     }
-    return (unsigned short)nLocal7;
+    return (unsigned short)result;
 }

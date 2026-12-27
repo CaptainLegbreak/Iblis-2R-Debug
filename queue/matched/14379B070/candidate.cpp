@@ -18,14 +18,14 @@ __m128 bcVecSet(float, float, float, float);   // 0x00000001408A7690
 extern "C" float tanf(float);
 
 // 0x000000014379B070
-void* sub_000000014379B070(void* pArg1, float fArg2, float fArg3, float fArg4)
+void* sub_000000014379B070(void* pArg1, float fovy, float aspectRatio, float znear)
 {
-    float fLocal1 = 1.0f / tanf(fArg2 * 0.5f);
-    float fLocal2 = fLocal1 / fArg3;
+    float fLocal1 = 1.0f / tanf(fovy * 0.5f);
+    float w = fLocal1 / aspectRatio;
     Entry32_16_16 aLocal3[] = 
     {
-        {bcVecSet(fLocal2, 0.0f, 0.0f, 0.0f), bcVecSet(0.0f, fLocal1, 0.0f, 0.0f)},
-        {bcVecSet(0.0f, 0.0f, 0.0f, 1.0f), bcVecSet(0.0f, 0.0f, fArg4, 0.0f)}
+        {bcVecSet(w, 0.0f, 0.0f, 0.0f), bcVecSet(0.0f, fLocal1, 0.0f, 0.0f)},
+        {bcVecSet(0.0f, 0.0f, 0.0f, 1.0f), bcVecSet(0.0f, 0.0f, znear, 0.0f)}
     };
     *(Object_14379B070*)pArg1 = *(Object_14379B070*)aLocal3;
     return pArg1;

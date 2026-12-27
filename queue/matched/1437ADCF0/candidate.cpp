@@ -3,7 +3,7 @@
 
 
 // 0x00000001437ADCF0
-void* sub_00000001437ADCF0(void* pArg1)
+void* sub_00000001437ADCF0(void* n)
 {
-    return (void*)((unsigned long long)((long long)pArg1 * 4 + 2) / 3);
+    return (void*)((unsigned long long)((long long)n * 4 + 2) / 3);
 }

@@ -17,43 +17,43 @@ bool sub_00000001437A4D20(unsigned short);   // 0x00000001437A4D20
 bool sub_00000001437A4D60(unsigned short);   // 0x00000001437A4D60
 
 // 0x00000001437A4400
-int sub_00000001437A4400(unsigned short nArg1, Object_1437A4400_1* pArg2, Object_1437A4400* pArg3)
+int sub_00000001437A4400(unsigned short in, Object_1437A4400_1* out, Object_1437A4400* state)
 {
-    switch (pArg3->n00 >> 26 & 3)
+    switch (state->n00 >> 26 & 3)
     {
     case 0:
-        if (!sub_00000001437A4D20(nArg1))
+        if (!sub_00000001437A4D20(in))
         {
-            if (sub_00000001437A4CB0(nArg1))
+            if (sub_00000001437A4CB0(in))
             {
                 return 3;
             }
-            pArg2->n00 = nArg1;
+            out->n00 = in;
             return 0;
         }
-        if (sub_00000001437A4D60(nArg1))
+        if (sub_00000001437A4D60(in))
         {
             return 3;
         }
-        ((Bits32_0_24*)&pArg3->n00)->b = (nArg1 & 1023) + 64;
-        pArg3->n00 = pArg3->n00 & 0xF3FFFFFF | 0x4000000;
-        pArg3->n00 = pArg3->n00 & 0xCFFFFFFF | 0x10000000;
+        ((Bits32_0_24*)&state->n00)->b = (in & 1023) + 64;
+        state->n00 = state->n00 & 0xF3FFFFFF | 0x4000000;
+        state->n00 = state->n00 & 0xCFFFFFFF | 0x10000000;
         return 1;
     case 1:
     {
-        pArg3->n00 &= 0xF3FFFFFF;
-        pArg3->n00 &= 0xCFFFFFFF;
-        if (!sub_00000001437A4D60(nArg1))
+        state->n00 &= 0xF3FFFFFF;
+        state->n00 &= 0xCFFFFFFF;
+        if (!sub_00000001437A4D60(in))
         {
             return 3;
         }
-        int nLocal1 = (pArg3->n00 & 0xFFFFFF) << 10 | nArg1 & 1023;
+        int nLocal1 = (state->n00 & 0xFFFFFF) << 10 | in & 1023;
         if (sub_00000001437A4CB0(nLocal1))
         {
             return 3;
         }
-        ((Bits32_0_24*)&pArg3->n00)->b = nLocal1;
-        pArg2->n00 = nLocal1;
+        ((Bits32_0_24*)&state->n00)->b = nLocal1;
+        out->n00 = nLocal1;
         return 0;
     }
     default:

@@ -17,14 +17,15 @@ struct Object_143793820_1
 };
 
 void bcDetachProcess(void*);   // 0x00000001437938C0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143793820
-int bcWaitForProcess(Object_143793820_1* pArg1)
+int bcWaitForProcess(Object_143793820_1* p)
 {
-    Object_143793820 tLocal1;
-    tLocal1.n00 = -1;
-    WaitForSingleObject(pArg1->p08, -1);
-    GetExitCodeProcess(pArg1->p08, &tLocal1);
-    bcDetachProcess(pArg1);
-    return tLocal1.n00;
+    Object_143793820 dwExitCode;
+    dwExitCode.n00 = -1;
+    WaitForSingleObject(p->p08, -1);
+    GetExitCodeProcess(p->p08, &dwExitCode);
+    bcDetachProcess(p);
+    return dwExitCode.n00;
 }

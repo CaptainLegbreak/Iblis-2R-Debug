@@ -17,42 +17,42 @@ struct Object_1437A3D00_1
 bool sub_00000001437A4DA0(unsigned int);   // 0x00000001437A4DA0
 
 // 0x00000001437A3D00
-int sub_00000001437A3D00(unsigned int nArg1, Object_1437A3D00_1* pArg2, Object_1437A3D00* pArg3)
+int sub_00000001437A3D00(unsigned int in, Object_1437A3D00_1* out, Object_1437A3D00* state)
 {
-    if (!(pArg3->n00 >> 24 & 3))
+    if (!(state->n00 >> 24 & 3))
     {
-        if (nArg1 < 128)
+        if (in < 128)
         {
-            pArg2->n00 = *(unsigned char*)&nArg1;
+            out->n00 = *(unsigned char*)&in;
             return 0;
         }
-        if (!sub_00000001437A4DA0(nArg1))
+        if (!sub_00000001437A4DA0(in))
         {
             return 3;
         }
-        ((Bits32_0_24*)&pArg3->n00)->b = nArg1;
-        pArg3->n00 = pArg3->n00 & 0xFCFFFFFF | 0x1000000;
-        ((Bits32_28_2*)&pArg3->n00)->b = nArg1 < 0x800 ? 1 : (nArg1 < 0x10000 ? 2 : 3);
-        switch (pArg3->n00 >> 28 & 3)
+        ((Bits32_0_24*)&state->n00)->b = in;
+        state->n00 = state->n00 & 0xFCFFFFFF | 0x1000000;
+        ((Bits32_28_2*)&state->n00)->b = in < 0x800 ? 1 : (in < 0x10000 ? 2 : 3);
+        switch (state->n00 >> 28 & 3)
         {
         case 1:
-            pArg2->n00 = (unsigned char)((pArg3->n00 & 0xFFFFFF) >> 6 | 192);
+            out->n00 = (unsigned char)((state->n00 & 0xFFFFFF) >> 6 | 192);
             return 2;
         case 2:
-            pArg2->n00 = (unsigned char)((pArg3->n00 & 0xFFFFFF) >> 12 | 224);
+            out->n00 = (unsigned char)((state->n00 & 0xFFFFFF) >> 12 | 224);
             return 2;
         case 3:
-            pArg2->n00 = (unsigned char)((pArg3->n00 & 0xFFFFFF) >> 18 | 240);
+            out->n00 = (unsigned char)((state->n00 & 0xFFFFFF) >> 18 | 240);
             return 2;
         }
     }
-    if ((((Bits32_28_2*)&pArg3->n00)->b = (pArg3->n00 >> 28 & 3) - 1))
+    if ((((Bits32_28_2*)&state->n00)->b = (state->n00 >> 28 & 3) - 1))
     {
-        ((Bits32_24_2*)&pArg3->n00)->b = (pArg3->n00 >> 24 & 3) + 1;
-        pArg2->n00 = (unsigned char)((pArg3->n00 & 0xFFFFFF) >> (pArg3->n00 >> 28 & 3) * 6 & 63 | 128);
+        ((Bits32_24_2*)&state->n00)->b = (state->n00 >> 24 & 3) + 1;
+        out->n00 = (unsigned char)((state->n00 & 0xFFFFFF) >> (state->n00 >> 28 & 3) * 6 & 63 | 128);
         return 2;
     }
-    pArg3->n00 &= 0xFCFFFFFF;
-    pArg2->n00 = (unsigned char)(pArg3->n00 & 0xFFFFFF & 63 | 128);
+    state->n00 &= 0xFCFFFFFF;
+    out->n00 = (unsigned char)(state->n00 & 0xFFFFFF & 63 | 128);
     return 0;
 }

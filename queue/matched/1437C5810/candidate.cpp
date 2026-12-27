@@ -3,9 +3,9 @@
 
 
 // 0x00000001437C5810
-int sub_00000001437C5810(int nArg1)
+int sub_00000001437C5810(int n)
 {
-    switch (nArg1)
+    switch (n)
     {
     case 5:
         return 13;

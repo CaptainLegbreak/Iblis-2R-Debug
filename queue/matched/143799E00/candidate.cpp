@@ -45,13 +45,13 @@ float bcGetW(__m128);   // 0x0000000141802A90
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
 
 // 0x0000000143799E00
-void* bcMtx44_Transform(void* pArg1, Object_143799E00_3* pArg2, Object_143799E00* pArg3, Object_143799E00_1* pArg4)
+void* bcMtx44_Transform(void* pArg1, Object_143799E00_3* t, Object_143799E00* r, Object_143799E00_1* s)
 {
-    float fLocal2 = bcGetX(pArg3->n00);
-    float fLocal4 = bcGetY(pArg3->n00);
-    float fLocal6 = bcGetZ(pArg3->n00);
-    float fLocal8 = bcGetW(pArg3->n00);
-    Mtx_143799E00 tM = { sub_0000000141123820(bcGetX(pArg4->n00), bcVecSet(1.0f - 2.0f * fLocal4 * fLocal4 - 2.0f * fLocal6 * fLocal6, 2.0f * fLocal2 * fLocal4 + 2.0f * fLocal8 * fLocal6, 2.0f * fLocal2 * fLocal6 - 2.0f * fLocal8 * fLocal4, 0.0f)), sub_0000000141123820(bcGetY(pArg4->n00), bcVecSet(2.0f * fLocal2 * fLocal4 - 2.0f * fLocal8 * fLocal6, 1.0f - 2.0f * fLocal2 * fLocal2 - 2.0f * fLocal6 * fLocal6, 2.0f * fLocal4 * fLocal6 + 2.0f * fLocal8 * fLocal2, 0.0f)), sub_0000000141123820(bcGetZ(pArg4->n00), bcVecSet(2.0f * fLocal2 * fLocal6 + 2.0f * fLocal8 * fLocal4, 2.0f * fLocal4 * fLocal6 - 2.0f * fLocal8 * fLocal2, 1.0f - 2.0f * fLocal2 * fLocal2 - 2.0f * fLocal4 * fLocal4, 0.0f)), bcSetW(pArg2->n00, 1.0f) };
+    float qx = bcGetX(r->n00);
+    float qy = bcGetY(r->n00);
+    float qz = bcGetZ(r->n00);
+    float qw = bcGetW(r->n00);
+    Mtx_143799E00 tM = { sub_0000000141123820(bcGetX(s->n00), bcVecSet(1.0f - 2.0f * qy * qy - 2.0f * qz * qz, 2.0f * qx * qy + 2.0f * qw * qz, 2.0f * qx * qz - 2.0f * qw * qy, 0.0f)), sub_0000000141123820(bcGetY(s->n00), bcVecSet(2.0f * qx * qy - 2.0f * qw * qz, 1.0f - 2.0f * qx * qx - 2.0f * qz * qz, 2.0f * qy * qz + 2.0f * qw * qx, 0.0f)), sub_0000000141123820(bcGetZ(s->n00), bcVecSet(2.0f * qx * qz + 2.0f * qw * qy, 2.0f * qy * qz - 2.0f * qw * qx, 1.0f - 2.0f * qx * qx - 2.0f * qy * qy, 0.0f)), bcSetW(t->n00, 1.0f) };
     *(Mtx_143799E00*)pArg1 = tM;
     return pArg1;
 }

@@ -12,72 +12,76 @@ struct Object_143799A90
 };
 
 float bcGetY(void*);   // 0x000000014046D1F0
+// iblis: differs the types here are placeholders, and the code is the same
 float bcGetX(void*);   // 0x00000001406EA8B0
+// iblis: differs the types here are placeholders, and the code is the same
 float bcGetZ(void*);   // 0x00000001406EA8E0
+// iblis: differs the types here are placeholders, and the code is the same
 __m128 bcVecSet(float, float, float, float);   // 0x00000001408A7690
 __m128 sub_00000001418037B0(void*);   // 0x00000001418037B0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143799A90
-__m128 sub_0000000143799A90(Object_143799A90* pArg1)
+__m128 sub_0000000143799A90(Object_143799A90* m)
 {
-    __m128 nLocal1 = pArg1->n00;
-    float fLocal2 = bcGetX(&nLocal1);
-    __m128 nLocal3 = pArg1->n00;
-    float fLocal4 = bcGetY(&nLocal3);
-    __m128 nLocal5 = pArg1->n00;
-    float fLocal6 = bcGetZ(&nLocal5);
-    __m128 nLocal7 = pArg1->n10;
-    float fLocal8 = bcGetX(&nLocal7);
-    __m128 nLocal9 = pArg1->n10;
-    float fLocal10 = bcGetY(&nLocal9);
-    __m128 nLocal11 = pArg1->n10;
-    float fLocal12 = bcGetZ(&nLocal11);
-    __m128 nLocal13 = pArg1->n20;
-    float fLocal14 = bcGetX(&nLocal13);
-    __m128 nLocal15 = pArg1->n20;
-    float fLocal16 = bcGetY(&nLocal15);
-    __m128 nLocal17 = pArg1->n20;
-    float fLocal18 = bcGetZ(&nLocal17);
-    float fLocal19 = fLocal2 + fLocal10 + fLocal18 + 1.0f;
-    float fLocal20;
-    float fLocal21;
-    float fLocal22;
-    float fLocal23;
-    if (fLocal19 >= 1.0f)
+    __m128 nLocal1 = m->n00;
+    float xx = bcGetX(&nLocal1);
+    __m128 nLocal3 = m->n00;
+    float xy = bcGetY(&nLocal3);
+    __m128 nLocal5 = m->n00;
+    float xz = bcGetZ(&nLocal5);
+    __m128 nLocal7 = m->n10;
+    float yx = bcGetX(&nLocal7);
+    __m128 nLocal9 = m->n10;
+    float yy = bcGetY(&nLocal9);
+    __m128 nLocal11 = m->n10;
+    float yz = bcGetZ(&nLocal11);
+    __m128 nLocal13 = m->n20;
+    float zx = bcGetX(&nLocal13);
+    __m128 nLocal15 = m->n20;
+    float zy = bcGetY(&nLocal15);
+    __m128 nLocal17 = m->n20;
+    float zz = bcGetZ(&nLocal17);
+    float trace = xx + yy + zz + 1.0f;
+    float w;
+    float x;
+    float y;
+    float z;
+    if (trace >= 1.0f)
     {
-        fLocal20 = fLocal19;
-        fLocal21 = fLocal12 - fLocal16;
-        fLocal22 = fLocal14 - fLocal6;
-        fLocal23 = fLocal4 - fLocal8;
+        w = trace;
+        x = yz - zy;
+        y = zx - xz;
+        z = xy - yx;
     }
     else
     {
-        if (fLocal2 > fLocal10 && fLocal2 > fLocal18)
+        if (xx > yy && xx > zz)
         {
-            fLocal21 = fLocal2 - fLocal10 - fLocal18 + 1.0f;
-            fLocal22 = fLocal8 + fLocal4;
-            fLocal23 = fLocal14 + fLocal6;
-            fLocal20 = fLocal12 - fLocal16;
+            x = xx - yy - zz + 1.0f;
+            y = yx + xy;
+            z = zx + xz;
+            w = yz - zy;
         }
         else
         {
-            if (fLocal10 > fLocal18)
+            if (yy > zz)
             {
-                fLocal22 = fLocal10 - fLocal18 - fLocal2 + 1.0f;
-                fLocal23 = fLocal16 + fLocal12;
-                fLocal21 = fLocal4 + fLocal8;
-                fLocal20 = fLocal14 - fLocal6;
+                y = yy - zz - xx + 1.0f;
+                z = zy + yz;
+                x = xy + yx;
+                w = zx - xz;
             }
             else
             {
-                fLocal23 = fLocal18 - fLocal2 - fLocal10 + 1.0f;
-                fLocal21 = fLocal6 + fLocal14;
-                fLocal22 = fLocal12 + fLocal16;
-                fLocal20 = fLocal4 - fLocal8;
+                z = zz - xx - yy + 1.0f;
+                x = xz + zx;
+                y = yz + zy;
+                w = xy - yx;
             }
         }
     }
-    __m128 nLocal24 = bcVecSet(fLocal21, fLocal22, fLocal23, fLocal20);
+    __m128 nLocal24 = bcVecSet(x, y, z, w);
     __m128 nLocal25 = nLocal24;
     __m128 nLocal26 = sub_00000001418037B0(&nLocal25);
     return nLocal26;

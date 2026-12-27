@@ -11,16 +11,16 @@ public:
 extern "C" __declspec(dllimport) void* GetTickCount64();
 
 // 0x0000000143794DD0
-int sub_0000000143794DD0(unsigned long long* pArg1)
+int sub_0000000143794DD0(unsigned long long* bootTime)
 {
     if (g_000000014B086E00 == 0)
     {
-        void* pLocal1 = GetTickCount64();
+        void* millisecondsSinceBoot = GetTickCount64();
         unsigned long long nLocal2 = blz::GetSystemTime();
         g_000000014B086E00 = nLocal2;
-        long long nLocal3 = (long long)sub_00000001403622E0(pLocal1);
+        long long nLocal3 = (long long)sub_00000001403622E0(millisecondsSinceBoot);
         g_000000014B086E00 -= nLocal3;
     }
-    *pArg1 = g_000000014B086E00;
+    *bootTime = g_000000014B086E00;
     return g_000000014826FEB8;
 }

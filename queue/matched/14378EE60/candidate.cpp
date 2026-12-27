@@ -3,10 +3,11 @@
 
 void* bcGetExtension(char*);   // 0x000000014378ED70
 void* sub_000000014378F1A0(void*, void*, void*, void*, void*);   // 0x000000014378F1A0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014378EE60
-void* sub_000000014378EE60(void* pArg1, void* pArg2, void* pArg3, void* pArg4)
+void* sub_000000014378EE60(void* dst, void* dstLen, void* src, void* ext)
 {
-    void* pLocal1 = bcGetExtension((char*)pArg3);
-    return sub_000000014378F1A0(pArg1, pArg2, pArg3, (void*)((char*)pLocal1 - (char*)pArg3), pArg4);
+    void* oldExt = bcGetExtension((char*)src);
+    return sub_000000014378F1A0(dst, dstLen, src, (void*)((char*)oldExt - (char*)src), ext);
 }

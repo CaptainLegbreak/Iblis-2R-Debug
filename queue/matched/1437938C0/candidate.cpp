@@ -12,11 +12,11 @@ struct Object_1437938C0
 
 
 // 0x00000001437938C0
-void bcDetachProcess(Object_1437938C0* pArg1)
+void bcDetachProcess(Object_1437938C0* p)
 {
-    pArg1->n00 = 0;
-    CloseHandle(pArg1->p08);
-    CloseHandle(pArg1->p10);
-    pArg1->p08 = 0;
-    pArg1->p10 = 0;
+    p->n00 = 0;
+    CloseHandle(p->p08);
+    CloseHandle(p->p10);
+    p->p08 = 0;
+    p->p10 = 0;
 }

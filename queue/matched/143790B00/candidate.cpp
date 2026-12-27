@@ -51,48 +51,48 @@ void* sub_00000001437AA8D0(void*);   // 0x00000001437AA8D0
 extern "C" unsigned long long strlen(const char*);
 
 // 0x0000000143790B00
-int sub_0000000143790B00(void* pArg1, Object_143790B00_2* pArg2)
+int sub_0000000143790B00(void* pArg1, Object_143790B00_2* outAttributes)
 {
-    Object_143790B00_1 tLocal2 = {};
+    Object_143790B00_1 attrData = {};
     Object_143790B00 tLocal1 = {};
-    if (!GetFileAttributesExW(sub_0000000143792940(&tLocal1, _alloca(strlen((const char*)pArg1) * 2 + 2), pArg1), 0, &tLocal2))
+    if (!GetFileAttributesExW(sub_0000000143792940(&tLocal1, _alloca(strlen((const char*)pArg1) * 2 + 2), pArg1), 0, &attrData))
     {
         int nLocal3 = bcWin32Result(GetLastError());
         return nLocal3;
     }
-    pArg2->n00 = 0;
-    if ((tLocal2.n00 & 2) == 2)
+    outAttributes->n00 = 0;
+    if ((attrData.n00 & 2) == 2)
     {
-        sub_00000001437929E0(&pArg2->n00, 2);
+        sub_00000001437929E0(&outAttributes->n00, 2);
     }
-    if ((tLocal2.n00 & 1) == 1)
+    if ((attrData.n00 & 1) == 1)
     {
-        sub_00000001437929E0(&pArg2->n00, 4);
+        sub_00000001437929E0(&outAttributes->n00, 4);
     }
-    if ((tLocal2.n00 & 16) == 16)
+    if ((attrData.n00 & 16) == 16)
     {
-        sub_00000001437929E0(&pArg2->n00, 1);
-        pArg2->p08 = 0;
+        sub_00000001437929E0(&outAttributes->n00, 1);
+        outAttributes->p08 = 0;
     }
     else
     {
-        Object_143790B00_3 tLocal4;
-        tLocal4.n04 = tLocal2.n1C;
-        tLocal4.n00 = tLocal2.n20;
-        pArg2->p08 = (void*)(*(long long*)((char*)&tLocal4 + 0));
+        Object_143790B00_3 size;
+        size.n04 = attrData.n1C;
+        size.n00 = attrData.n20;
+        outAttributes->p08 = (void*)(*(long long*)((char*)&size + 0));
     }
-    Object_143790B00_4 tLocal5;
-    tLocal5.n04 = tLocal2.n08;
-    tLocal5.n00 = tLocal2.n04;
-    void* pLocal6 = sub_00000001437AA8D0((void*)(*(long long*)((char*)&tLocal5 + 0)));
-    pArg2->p10 = pLocal6;
-    tLocal5.n04 = tLocal2.n10;
-    tLocal5.n00 = tLocal2.n0C;
-    void* pLocal7 = sub_00000001437AA8D0((void*)(*(long long*)((char*)&tLocal5 + 0)));
-    pArg2->p18 = pLocal7;
-    tLocal5.n04 = tLocal2.n18;
-    tLocal5.n00 = tLocal2.n14;
-    void* pLocal8 = sub_00000001437AA8D0((void*)(*(long long*)((char*)&tLocal5 + 0)));
-    pArg2->p20 = pLocal8;
+    Object_143790B00_4 i;
+    i.n04 = attrData.n08;
+    i.n00 = attrData.n04;
+    void* pLocal6 = sub_00000001437AA8D0((void*)(*(long long*)((char*)&i + 0)));
+    outAttributes->p10 = pLocal6;
+    i.n04 = attrData.n10;
+    i.n00 = attrData.n0C;
+    void* pLocal7 = sub_00000001437AA8D0((void*)(*(long long*)((char*)&i + 0)));
+    outAttributes->p18 = pLocal7;
+    i.n04 = attrData.n18;
+    i.n00 = attrData.n14;
+    void* pLocal8 = sub_00000001437AA8D0((void*)(*(long long*)((char*)&i + 0)));
+    outAttributes->p20 = pLocal8;
     return g_000000014826FEB8;
 }

@@ -4,7 +4,7 @@
 int sub_00000001437BF7F0(void*);   // 0x00000001437BF7F0
 
 // 0x00000001437BF880
-bool sub_00000001437BF880(void* pArg1, unsigned int nArg2)
+bool sub_00000001437BF880(void* value, unsigned int p)
 {
-    return (unsigned int)sub_00000001437BF7F0(pArg1) >= nArg2;
+    return (unsigned int)sub_00000001437BF7F0(value) >= p;
 }

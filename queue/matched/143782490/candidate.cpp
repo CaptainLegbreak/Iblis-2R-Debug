@@ -15,11 +15,11 @@ extern "C" __declspec(dllimport) void* OpenThread(int, int, int);
 extern "C" __declspec(dllimport) int SuspendThread(void*);
 
 // 0x0000000143782490
-bool sub_0000000143782490(Object_143782490* pArg1, void* pArg2)
+bool sub_0000000143782490(Object_143782490* context, void* threadId)
 {
-    int nLocal1 = 74;
-    pArg1->p4D0 = OpenThread(74, 0, (int)pArg2);
-    pArg1->b4D8 = pArg1->p4D0 && SuspendThread(pArg1->p4D0) != -1;
-    pArg1->n30 = 0x100003;
-    return pArg1->b4D8 && GetThreadContext(pArg1->p4D0, pArg1);
+    int access = 74;
+    context->p4D0 = OpenThread(74, 0, (int)threadId);
+    context->b4D8 = context->p4D0 && SuspendThread(context->p4D0) != -1;
+    context->n30 = 0x100003;
+    return context->b4D8 && GetThreadContext(context->p4D0, context);
 }

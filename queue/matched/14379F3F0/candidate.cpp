@@ -33,41 +33,46 @@ struct Object_1437A1C00
 void sub_000000014379F8C0(Object_14379F8C0_1*);   // 0x000000014379F8C0
 void sub_00000001437A0130(void*);   // 0x00000001437A0130
 void sub_00000001437A0220(void*, void*);   // 0x00000001437A0220
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001437A1C00(Object_1437A1C00*);   // 0x00000001437A1C00
 void sub_00000001437A1C20(void*, void*);   // 0x00000001437A1C20
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001437A1C80(void*);   // 0x00000001437A1C80
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001437A1CD0(void*, int, void*);   // 0x00000001437A1CD0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001437A1D30(void*, int);   // 0x00000001437A1D30
 void* sub_00000001437A1D50(void*, void*, void*);   // 0x00000001437A1D50
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014379F3F0
-void* sub_000000014379F3F0(Object_14379F8C0_1* pArg1, void* pArg2)
+void* sub_000000014379F3F0(Object_14379F8C0_1* pArg1, void* address)
 {
-    Object_1437A1C00* pLocal1 = nullptr;
+    Object_1437A1C00* block = nullptr;
     Object_14379F3F0* pLocal2 = (Object_14379F3F0*)(&pArg1->n38);
     Object_14379F3F0* pLocal3 = pLocal2;
     for (Object_14379F3F0* pLocal4 = pLocal2 + 8; pLocal3 != pLocal4; ++pLocal3)
     {
-        Object_14379F3F0* pLocal5 = pLocal3;
-        if (pLocal5->p00 && sub_00000001437A1CD0(pLocal5->p00, pArg1->n08 * pArg1->n0C, pArg2))
+        Object_14379F3F0* allocation = pLocal3;
+        if (allocation->p00 && sub_00000001437A1CD0(allocation->p00, pArg1->n08 * pArg1->n0C, address))
         {
-            pLocal1 = (Object_1437A1C00*)sub_00000001437A1D30(pLocal5->p00, pArg1->n08 * pArg1->n0C);
-            if (pLocal1->n20 == sub_00000001437A1C00(pLocal1) - 1)
-                pLocal5->p00 = nullptr;
+            block = (Object_1437A1C00*)sub_00000001437A1D30(allocation->p00, pArg1->n08 * pArg1->n0C);
+            if (block->n20 == sub_00000001437A1C00(block) - 1)
+                allocation->p00 = nullptr;
         }
     }
-    if (!pLocal1)
+    if (!block)
     {
-        void** pLocal6 = (void**)sub_00000001437A1D50(pArg1->p78, &pArg1->p78[(unsigned long long)pArg1->n80], pArg2);
-        if (pLocal6 == &pArg1->p78[(unsigned long long)pArg1->n80] || !sub_00000001437A1CD0(*pLocal6, pArg1->n08 * pArg1->n0C, pArg2))
-            --pLocal6;
-        pLocal1 = (Object_1437A1C00*)sub_00000001437A1D30(*pLocal6, pArg1->n08 * pArg1->n0C);
+        void** it = (void**)sub_00000001437A1D50(pArg1->p78, &pArg1->p78[(unsigned long long)pArg1->n80], address);
+        if (it == &pArg1->p78[(unsigned long long)pArg1->n80] || !sub_00000001437A1CD0(*it, pArg1->n08 * pArg1->n0C, address))
+            --it;
+        block = (Object_1437A1C00*)sub_00000001437A1D30(*it, pArg1->n08 * pArg1->n0C);
     }
-    sub_00000001437A1C20(pLocal1, pArg2);
-    if (!sub_00000001437A1C80(pLocal1))
-        return pLocal1;
-    sub_00000001437A0130(&pLocal1->n00);
-    sub_00000001437A0220(&pArg1->n28, &pLocal1->n00);
+    sub_00000001437A1C20(block, address);
+    if (!sub_00000001437A1C80(block))
+        return block;
+    sub_00000001437A0130(&block->n00);
+    sub_00000001437A0220(&pArg1->n28, &block->n00);
     ++pArg1->n90;
     if (pArg1->n90 > pArg1->n94)
         sub_000000014379F8C0(pArg1);

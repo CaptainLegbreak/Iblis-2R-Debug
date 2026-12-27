@@ -23,19 +23,19 @@ void* bcStrCopy(Registry_1409A3300*, void*, void*);   // 0x0000000143776A30
 // iblis: differs the result is used here
 
 // 0x0000000143793E10
-void sub_0000000143793E10(unsigned long long nArg1, unsigned long long nArg2, unsigned char nArg3, void* pArg4)
+void sub_0000000143793E10(unsigned long long nArg1, unsigned long long dstLen, unsigned char sep, void* arr)
 {
-    void* pLocal1 = (void*)(nArg1 + nArg2);
-    Object_143793E10* pLocal2 = (Object_143793E10*)pArg4;
-    while (pLocal2->p00)
+    void* pLocal1 = (void*)(nArg1 + dstLen);
+    Object_143793E10* p = (Object_143793E10*)arr;
+    while (p->p00)
     {
-        if (pLocal2 != pArg4)
+        if (p != arr)
         {
-            ((Object_143793E10_1*)nArg1)->n00 = nArg3;
+            ((Object_143793E10_1*)nArg1)->n00 = sep;
             ++nArg1;
         }
-        void* pLocal3 = pLocal2->p00;
-        pLocal2 = (Object_143793E10*)(&pLocal2->n08);
+        void* pLocal3 = p->p00;
+        p = (Object_143793E10*)(&p->n08);
         nArg1 += (unsigned long long)bcStrCopy((Registry_1409A3300*)nArg1, (char*)pLocal1 - nArg1, pLocal3);
     }
 #line 167 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\src\\process.win32.cpp"

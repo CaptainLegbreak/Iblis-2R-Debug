@@ -3,33 +3,33 @@
 int sub_00000001437B1F70(unsigned int);   // 0x00000001437B1F70
 
 // 0x00000001437BC8E0
-bool sub_00000001437BC8E0(int nArg1, int* pArg2, void** pArg3, int nArg4, unsigned char nArg5, unsigned char* pArg6)
+bool sub_00000001437BC8E0(int c, int* s, void** end, int base, unsigned char negate, unsigned char* rangeError)
 {
     char cLocal1 = 0;
     for (;;)
     {
-        unsigned int nLocal2 = sub_00000001437B1F70(nArg1);
-        if (nLocal2 >= nArg4)
+        unsigned int digit = sub_00000001437B1F70(c);
+        if (digit >= base)
             break;
         char cLocal3 = cLocal1;
-        cLocal1 = (char)((unsigned char)cLocal1 * nArg4 + nLocal2);
+        cLocal1 = (char)((unsigned char)cLocal1 * base + digit);
         if (cLocal1 < cLocal3)
-            *pArg6 = 1;
-        int nLocal4 = *pArg2;
-        ++pArg2;
-        nArg1 = nLocal4;
+            *rangeError = 1;
+        int nLocal4 = *s;
+        ++s;
+        c = nLocal4;
     }
-    if (pArg3)
-        *pArg3 = (char*)pArg2 - 4;
-    if (*pArg6)
+    if (end)
+        *end = (char*)s - 4;
+    if (*rangeError)
     {
         char cLocal5 = cLocal1;
-        if (nArg5)
+        if (negate)
             cLocal1 = -128;
         else
             cLocal1 = 127;
         if (cLocal5 == cLocal1)
-            *pArg6 = 0;
+            *rangeError = 0;
     }
     return *(bool*)&cLocal1;
 }

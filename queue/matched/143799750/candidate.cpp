@@ -10,12 +10,13 @@ struct Object_143799750
 };
 
 void* sub_0000000143798CE0(void*, void*, void*, void*);   // 0x0000000143798CE0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143799750
-void sub_0000000143799750(Object_143799750* pArg1, void* pArg2)
+void sub_0000000143799750(Object_143799750* pArg1, void* fmt)
 {
     void* pLocal1 = pArg1->p18;
-    void* pLocal2 = pArg2;
+    void* pLocal2 = fmt;
     long long nLocal3 = (long long)sub_0000000143798CE0((void*)(pArg1->n00 + pArg1->n10), pArg1->n08 > pArg1->n10 ? (void*)(pArg1->n08 - pArg1->n10) : nullptr, pLocal2, pLocal1);
     unsigned long long nLocal4 = pArg1->n10;
     pArg1->n10 = nLocal4 + nLocal3;

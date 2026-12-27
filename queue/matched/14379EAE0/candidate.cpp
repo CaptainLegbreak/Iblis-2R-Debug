@@ -3,7 +3,7 @@
 void* sub_000000014377FF80(void*, void*, float);   // 0x000000014377FF80
 
 // 0x000000014379EAE0
-void* sub_000000014379EAE0(void* pArg1, void* pArg2, float* pArg3, void* pArg4)
+void* sub_000000014379EAE0(void* dst, void* len, float* item, void* pArg4)
 {
-    return sub_000000014377FF80(pArg1, pArg2, *pArg3);
+    return sub_000000014377FF80(dst, len, *item);
 }

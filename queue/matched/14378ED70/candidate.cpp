@@ -1,23 +1,23 @@
 // Written from the disassembly by a translator (chat 2d-8osc).
 
 // 0x000000014378ED70
-void* bcGetExtension(char* pArg1)
+void* bcGetExtension(char* path)
 {
-    char* pLocal1 = pArg1;
+    char* p = path;
     char* pLocal2 = nullptr;
-    unsigned char nLocal3 = 1;
-    while (*pLocal1)
+    unsigned char leading = 1;
+    while (*p)
     {
-        if (*pLocal1 == 47 || *pLocal1 == 92)
+        if (*p == 47 || *p == 92)
         {
             pLocal2 = nullptr;
-            nLocal3 = 1;
+            leading = 1;
         }
-        else if (*pLocal1 == 46 && !nLocal3)
-            pLocal2 = pLocal1;
+        else if (*p == 46 && !leading)
+            pLocal2 = p;
         else
-            nLocal3 = 0;
-        ++pLocal1;
+            leading = 0;
+        ++p;
     }
-    return pLocal2 ? pLocal2 : pLocal1;
+    return pLocal2 ? pLocal2 : p;
 }

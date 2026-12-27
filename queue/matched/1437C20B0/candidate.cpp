@@ -5,13 +5,13 @@ int sub_00000001437C2890(int, int);   // 0x00000001437C2890
 extern "C" __declspec(dllimport) void SetThreadExecutionState(int);
 
 // 0x00000001437C20B0
-int sub_00000001437C20B0(int nArg1)
+int sub_00000001437C20B0(int stateMask)
 {
-    int nLocal1 = 0x80000000;
-    if (sub_00000001437C2880(sub_00000001437C2890(nArg1, 1)))
-        nLocal1 |= 2;
-    if (sub_00000001437C2880(sub_00000001437C2890(nArg1, 2)))
-        nLocal1 |= 1;
-    SetThreadExecutionState(nLocal1);
-    return nArg1;
+    int state = 0x80000000;
+    if (sub_00000001437C2880(sub_00000001437C2890(stateMask, 1)))
+        state |= 2;
+    if (sub_00000001437C2880(sub_00000001437C2890(stateMask, 2)))
+        state |= 1;
+    SetThreadExecutionState(state);
+    return stateMask;
 }

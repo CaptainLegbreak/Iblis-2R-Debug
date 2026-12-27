@@ -15,18 +15,18 @@ extern "C" __declspec(dllimport) int GetLastError();
 extern "C" __declspec(dllimport) int ReadFile(void*, void*, int, void*, void*);
 
 // 0x00000001437918A0
-int sub_00000001437918A0(void** pArg1, void* pArg2, int nArg3, unsigned long long nArg4, int* pArg5)
+int sub_00000001437918A0(void** file, void* dst, int bytesToRead, unsigned long long offset, int* bytesRead)
 {
-    Object_1437918A0 tLocal1 = {};
-    tLocal1.n10 = (int)nArg4;
-    tLocal1.n14 = (int)(nArg4 >> 32);
-    int nLocal2;
-    if (!ReadFile(*pArg1, pArg2, nArg3, &nLocal2, &tLocal1) && GetLastError() != 38)
+    Object_1437918A0 o = {};
+    o.n10 = (int)offset;
+    o.n14 = (int)(offset >> 32);
+    int dwBytesRead;
+    if (!ReadFile(*file, dst, bytesToRead, &dwBytesRead, &o) && GetLastError() != 38)
     {
-        *pArg5 = 0;
+        *bytesRead = 0;
         int nLocal3 = bcWin32Result(GetLastError());
         return nLocal3;
     }
-    *pArg5 = nLocal2;
+    *bytesRead = dwBytesRead;
     return g_000000014826FEB8;
 }

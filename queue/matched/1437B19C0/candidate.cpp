@@ -5,29 +5,29 @@ void sub_0000000140BBFFF0(void*);   // 0x0000000140BBFFF0
 int sub_00000001437B1F70(unsigned int);   // 0x00000001437B1F70
 
 // 0x00000001437B19C0
-int sub_00000001437B19C0(int nArg1, int* pArg2, void** pArg3, unsigned int nArg4, void* pArg5, unsigned char* pArg6)
+int sub_00000001437B19C0(int nArg1, int* s, void** end, unsigned int base, void* negate, unsigned char* rangeError)
 {
     if (0)
-        sub_0000000140BBFFF0(&pArg5);
-    unsigned short nLocal1 = 0;
-    unsigned short nLocal2 = (unsigned short)(0xFFFF / (unsigned short)nArg4);
-    unsigned int nLocal3 = (unsigned int)0xFFFF % nArg4;
+        sub_0000000140BBFFF0(&negate);
+    unsigned short result = 0;
+    unsigned short accLimit = (unsigned short)(0xFFFF / (unsigned short)base);
+    unsigned int digitLimit = (unsigned int)0xFFFF % base;
     for (;;)
     {
-        unsigned int nLocal4 = sub_00000001437B1F70(nArg1);
-        if (nLocal4 >= nArg4)
+        unsigned int digit = sub_00000001437B1F70(nArg1);
+        if (digit >= base)
             break;
-        if (nLocal1 < nLocal2 || nLocal1 == nLocal2 && nLocal4 <= nLocal3)
-            nLocal1 = (unsigned short)(nLocal1 * nArg4 + nLocal4);
+        if (result < accLimit || result == accLimit && digit <= digitLimit)
+            result = (unsigned short)(result * base + digit);
         else
-            *pArg6 = 1;
-        int nLocal5 = *pArg2;
-        ++pArg2;
+            *rangeError = 1;
+        int nLocal5 = *s;
+        ++s;
         nArg1 = nLocal5;
     }
-    if (pArg3)
-        *pArg3 = (char*)pArg2 - 4;
-    if (*pArg6)
-        nLocal1 = 0xFFFF;
-    return nLocal1;
+    if (end)
+        *end = (char*)s - 4;
+    if (*rangeError)
+        result = 0xFFFF;
+    return result;
 }

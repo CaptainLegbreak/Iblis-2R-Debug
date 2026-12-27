@@ -57,236 +57,238 @@ struct Object_1437A20A0
 };
 
 void sub_00000001437A1F80(int, int, void*, void*, void*, void*);   // 0x00000001437A1F80
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001437A2030(int);   // 0x00000001437A2030
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001437A2050(int, int, void*, void*, void*, void*);   // 0x00000001437A2050
 bool sub_00000001437A3A60();   // 0x00000001437A3A60
 
 // 0x00000001437A20A0
-void sub_00000001437A20A0(Object_1437A20A0* pArg1)
+void sub_00000001437A20A0(Object_1437A20A0* info)
 {
-    unsigned int nLocal1;
-    sub_00000001437A2050(0, 0, &nLocal1, pArg1->a2B, &pArg1->n33, &pArg1->n2F);
-    pArg1->a2B[12] = 0;
-    bool nLocal2 = 0;
-    bool nLocal3 = 0;
-    int nLocal4;
-    int nLocal5;
-    int nLocal6;
-    int nLocal7;
-    if (nLocal1 > 1)
+    unsigned int standardMax;
+    sub_00000001437A2050(0, 0, &standardMax, info->a2B, &info->n33, &info->n2F);
+    info->a2B[12] = 0;
+    bool ymm_enabled = 0;
+    bool zmm_enabled = 0;
+    int eax;
+    int ebx;
+    int ecx;
+    int edx;
+    if (standardMax > 1)
     {
-        sub_00000001437A1F80(1, 0, &nLocal4, &nLocal5, &nLocal6, &nLocal7);
-        if (nLocal7 & 0x2000000)
+        sub_00000001437A1F80(1, 0, &eax, &ebx, &ecx, &edx);
+        if (edx & 0x2000000)
         {
-            ((Bits8_1_1*)&pArg1->n20)->b = 1;
+            ((Bits8_1_1*)&info->n20)->b = 1;
         }
-        if (nLocal7 & 0x4000000)
+        if (edx & 0x4000000)
         {
-            ((Bits8_2_1*)&pArg1->n20)->b = 1;
+            ((Bits8_2_1*)&info->n20)->b = 1;
         }
-        if (nLocal6 & 1)
+        if (ecx & 1)
         {
-            ((Bits8_3_1*)&pArg1->n20)->b = 1;
+            ((Bits8_3_1*)&info->n20)->b = 1;
         }
-        if (nLocal6 & 512)
+        if (ecx & 512)
         {
-            ((Bits8_4_1*)&pArg1->n20)->b = 1;
+            ((Bits8_4_1*)&info->n20)->b = 1;
         }
-        if (nLocal6 & 0x80000)
+        if (ecx & 0x80000)
         {
-            ((Bits8_5_1*)&pArg1->n20)->b = 1;
+            ((Bits8_5_1*)&info->n20)->b = 1;
         }
-        if (nLocal6 & 0x100000)
+        if (ecx & 0x100000)
         {
-            ((Bits8_6_1*)&pArg1->n20)->b = 1;
+            ((Bits8_6_1*)&info->n20)->b = 1;
         }
-        if (nLocal6 & 0x2000)
+        if (ecx & 0x2000)
         {
-            ((Bits8_0_1*)&pArg1->n25)->b = 1;
+            ((Bits8_0_1*)&info->n25)->b = 1;
         }
-        if (nLocal6 & 0x400000)
+        if (ecx & 0x400000)
         {
-            ((Bits8_0_1*)&pArg1->n23)->b = 1;
+            ((Bits8_0_1*)&info->n23)->b = 1;
         }
-        if (nLocal6 & 0x800000)
+        if (ecx & 0x800000)
         {
-            ((Bits8_1_1*)&pArg1->n23)->b = 1;
+            ((Bits8_1_1*)&info->n23)->b = 1;
         }
-        if (nLocal6 & 0x20000000)
+        if (ecx & 0x20000000)
         {
-            ((Bits8_6_1*)&pArg1->n23)->b = 1;
+            ((Bits8_6_1*)&info->n23)->b = 1;
         }
-        if (nLocal6 & 0x2000000)
+        if (ecx & 0x2000000)
         {
-            ((Bits8_0_1*)&pArg1->n24)->b = 1;
+            ((Bits8_0_1*)&info->n24)->b = 1;
         }
-        if (nLocal6 & 2)
+        if (ecx & 2)
         {
-            ((Bits8_1_1*)&pArg1->n24)->b = 1;
+            ((Bits8_1_1*)&info->n24)->b = 1;
         }
-        if (nLocal6 & 0x40000000)
+        if (ecx & 0x40000000)
         {
             unsigned char nLocal8 = (unsigned char)sub_00000001437A3A60();
-            ((Bits8_6_1*)&pArg1->n24)->b = nLocal8;
+            ((Bits8_6_1*)&info->n24)->b = nLocal8;
         }
-        if (nLocal6 & 0x80000000)
+        if (ecx & 0x80000000)
         {
-            ((Bits8_0_1*)&pArg1->n2A)->b = 1;
+            ((Bits8_0_1*)&info->n2A)->b = 1;
         }
-        if (nLocal6 & 0x8000000)
+        if (ecx & 0x8000000)
         {
-            void* pLocal9 = sub_00000001437A2030(0);
-            nLocal2 = ((long long)pLocal9 & 6) == 6;
-            nLocal3 = ((long long)pLocal9 & 230) == 230;
+            void* xcr0_feature_mask = sub_00000001437A2030(0);
+            ymm_enabled = ((long long)xcr0_feature_mask & 6) == 6;
+            zmm_enabled = ((long long)xcr0_feature_mask & 230) == 230;
         }
-        if (nLocal2 && nLocal6 & 0x10000000)
+        if (ymm_enabled && ecx & 0x10000000)
         {
-            ((Bits8_7_1*)&pArg1->n20)->b = 1;
-            if (nLocal6 & 0x1000)
+            ((Bits8_7_1*)&info->n20)->b = 1;
+            if (ecx & 0x1000)
             {
-                ((Bits8_7_1*)&pArg1->n23)->b = 1;
+                ((Bits8_7_1*)&info->n23)->b = 1;
             }
         }
     }
-    if (nLocal1 >= 7)
+    if (standardMax >= 7)
     {
-        sub_00000001437A1F80(7, 0, &nLocal4, &nLocal5, &nLocal6, &nLocal7);
-        if (nLocal5 & 8)
+        sub_00000001437A1F80(7, 0, &eax, &ebx, &ecx, &edx);
+        if (ebx & 8)
         {
-            ((Bits8_2_1*)&pArg1->n23)->b = 1;
+            ((Bits8_2_1*)&info->n23)->b = 1;
         }
-        if (nLocal5 & 256)
+        if (ebx & 256)
         {
-            ((Bits8_3_1*)&pArg1->n23)->b = 1;
+            ((Bits8_3_1*)&info->n23)->b = 1;
         }
-        if (nLocal5 & 0x80000)
+        if (ebx & 0x80000)
         {
-            ((Bits8_5_1*)&pArg1->n23)->b = 1;
+            ((Bits8_5_1*)&info->n23)->b = 1;
         }
-        if (nLocal5 & 0x40000)
+        if (ebx & 0x40000)
         {
-            ((Bits8_7_1*)&pArg1->n24)->b = 1;
+            ((Bits8_7_1*)&info->n24)->b = 1;
         }
-        if (nLocal5 & 0x20000000)
+        if (ebx & 0x20000000)
         {
-            ((Bits8_2_1*)&pArg1->n24)->b = 1;
+            ((Bits8_2_1*)&info->n24)->b = 1;
         }
-        if (nLocal6 & 256)
+        if (ecx & 256)
         {
-            ((Bits8_3_1*)&pArg1->n24)->b = 1;
+            ((Bits8_3_1*)&info->n24)->b = 1;
         }
-        if (nLocal2)
+        if (ymm_enabled)
         {
-            if (nLocal5 & 32)
+            if (ebx & 32)
             {
-                ((Bits8_0_1*)&pArg1->n21)->b = 1;
+                ((Bits8_0_1*)&info->n21)->b = 1;
             }
-            if (nLocal6 & 512)
+            if (ecx & 512)
             {
-                ((Bits8_4_1*)&pArg1->n24)->b = 1;
+                ((Bits8_4_1*)&info->n24)->b = 1;
             }
-            if (nLocal6 & 0x400)
+            if (ecx & 0x400)
             {
-                ((Bits8_5_1*)&pArg1->n24)->b = 1;
+                ((Bits8_5_1*)&info->n24)->b = 1;
             }
-            if (nLocal3)
+            if (zmm_enabled)
             {
-                if (nLocal5 & 0x10000)
+                if (ebx & 0x10000)
                 {
-                    ((Bits8_1_1*)&pArg1->n21)->b = 1;
+                    ((Bits8_1_1*)&info->n21)->b = 1;
                 }
-                if (nLocal5 & 0x20000)
+                if (ebx & 0x20000)
                 {
-                    ((Bits8_2_1*)&pArg1->n21)->b = 1;
+                    ((Bits8_2_1*)&info->n21)->b = 1;
                 }
-                if (nLocal5 & 0x200000)
+                if (ebx & 0x200000)
                 {
-                    ((Bits8_3_1*)&pArg1->n21)->b = 1;
+                    ((Bits8_3_1*)&info->n21)->b = 1;
                 }
-                if (nLocal5 & 0x4000000)
+                if (ebx & 0x4000000)
                 {
-                    ((Bits8_4_1*)&pArg1->n21)->b = 1;
+                    ((Bits8_4_1*)&info->n21)->b = 1;
                 }
-                if (nLocal5 & 0x8000000)
+                if (ebx & 0x8000000)
                 {
-                    ((Bits8_5_1*)&pArg1->n21)->b = 1;
+                    ((Bits8_5_1*)&info->n21)->b = 1;
                 }
-                if (nLocal5 & 0x10000000)
+                if (ebx & 0x10000000)
                 {
-                    ((Bits8_6_1*)&pArg1->n21)->b = 1;
+                    ((Bits8_6_1*)&info->n21)->b = 1;
                 }
-                if (nLocal5 & 0x40000000)
+                if (ebx & 0x40000000)
                 {
-                    ((Bits8_7_1*)&pArg1->n21)->b = 1;
+                    ((Bits8_7_1*)&info->n21)->b = 1;
                 }
-                if (nLocal5 & 0x80000000)
+                if (ebx & 0x80000000)
                 {
-                    ((Bits8_0_1*)&pArg1->n22)->b = 1;
+                    ((Bits8_0_1*)&info->n22)->b = 1;
                 }
-                if (nLocal6 & 2)
+                if (ecx & 2)
                 {
-                    ((Bits8_1_1*)&pArg1->n22)->b = 1;
+                    ((Bits8_1_1*)&info->n22)->b = 1;
                 }
-                if (nLocal6 & 64)
+                if (ecx & 64)
                 {
-                    ((Bits8_2_1*)&pArg1->n22)->b = 1;
+                    ((Bits8_2_1*)&info->n22)->b = 1;
                 }
-                if (nLocal6 & 0x800)
+                if (ecx & 0x800)
                 {
-                    ((Bits8_3_1*)&pArg1->n22)->b = 1;
+                    ((Bits8_3_1*)&info->n22)->b = 1;
                 }
-                if (nLocal6 & 0x1000)
+                if (ecx & 0x1000)
                 {
-                    ((Bits8_4_1*)&pArg1->n22)->b = 1;
+                    ((Bits8_4_1*)&info->n22)->b = 1;
                 }
-                if (nLocal6 & 0x4000)
+                if (ecx & 0x4000)
                 {
-                    ((Bits8_5_1*)&pArg1->n22)->b = 1;
+                    ((Bits8_5_1*)&info->n22)->b = 1;
                 }
-                if (nLocal7 & 4)
+                if (edx & 4)
                 {
-                    ((Bits8_6_1*)&pArg1->n22)->b = 1;
+                    ((Bits8_6_1*)&info->n22)->b = 1;
                 }
-                if (nLocal7 & 8)
+                if (edx & 8)
                 {
-                    ((Bits8_7_1*)&pArg1->n22)->b = 1;
+                    ((Bits8_7_1*)&info->n22)->b = 1;
                 }
             }
         }
     }
-    if (nLocal1 >= 22)
+    if (standardMax >= 22)
     {
-        sub_00000001437A1F80(22, 0, &nLocal4, &nLocal5, &nLocal6, &nLocal7);
-        pArg1->p10 = (void*)(unsigned long long)(unsigned int)(nLocal5 * 0xF4240);
+        sub_00000001437A1F80(22, 0, &eax, &ebx, &ecx, &edx);
+        info->p10 = (void*)(unsigned long long)(unsigned int)(ebx * 0xF4240);
     }
-    unsigned int nLocal10;
-    sub_00000001437A1F80((int)0x80000000, 0, &nLocal10, &nLocal5, &nLocal6, &nLocal7);
-    if (nLocal10 >= 0x80000001)
+    unsigned int extendedMax;
+    sub_00000001437A1F80((int)0x80000000, 0, &extendedMax, &ebx, &ecx, &edx);
+    if (extendedMax >= 0x80000001)
     {
-        sub_00000001437A1F80(-0x7FFFFFFF, 0, &nLocal4, &nLocal5, &nLocal6, &nLocal7);
-        if (nLocal6 & 1)
+        sub_00000001437A1F80(-0x7FFFFFFF, 0, &eax, &ebx, &ecx, &edx);
+        if (ecx & 1)
         {
-            ((Bits8_1_1*)&pArg1->n25)->b = 1;
+            ((Bits8_1_1*)&info->n25)->b = 1;
         }
-        if (nLocal6 & 32)
+        if (ecx & 32)
         {
-            ((Bits8_4_1*)&pArg1->n23)->b = 1;
+            ((Bits8_4_1*)&info->n23)->b = 1;
         }
-        if (nLocal6 & 256)
+        if (ecx & 256)
         {
-            ((Bits8_2_1*)&pArg1->n25)->b = 1;
+            ((Bits8_2_1*)&info->n25)->b = 1;
         }
     }
-    if (nLocal10 >= 0x80000004)
+    if (extendedMax >= 0x80000004)
     {
-        sub_00000001437A2050(-0x7FFFFFFE, 0, pArg1->a6B, &pArg1->n6F, &pArg1->n73, &pArg1->n77);
-        sub_00000001437A2050(-0x7FFFFFFD, 0, &pArg1->n7B, &pArg1->n7F, &pArg1->n83, &pArg1->n87);
-        sub_00000001437A2050(-0x7FFFFFFC, 0, &pArg1->n8B, &pArg1->n8F, &pArg1->n93, &pArg1->n97);
-        pArg1->a6B[48] = 0;
+        sub_00000001437A2050(-0x7FFFFFFE, 0, info->a6B, &info->n6F, &info->n73, &info->n77);
+        sub_00000001437A2050(-0x7FFFFFFD, 0, &info->n7B, &info->n7F, &info->n83, &info->n87);
+        sub_00000001437A2050(-0x7FFFFFFC, 0, &info->n8B, &info->n8F, &info->n93, &info->n97);
+        info->a6B[48] = 0;
     }
-    if (((Bits8_0_1*)&pArg1->n2A)->b)
+    if (((Bits8_0_1*)&info->n2A)->b)
     {
-        sub_00000001437A2050(0x40000000, 0, &nLocal4, pArg1->aAB, &pArg1->nAF, &pArg1->nB3);
-        pArg1->aAB[12] = 0;
+        sub_00000001437A2050(0x40000000, 0, &eax, info->aAB, &info->nAF, &info->nB3);
+        info->aAB[12] = 0;
     }
 }

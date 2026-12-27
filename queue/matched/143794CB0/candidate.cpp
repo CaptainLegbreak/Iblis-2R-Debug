@@ -21,11 +21,11 @@ void* sub_00000001437AA8D0(void*);   // 0x00000001437AA8D0
 // 0x0000000143794CB0
 unsigned long long sub_0000000143794CB0()
 {
-    Object_143794CB0 tLocal1;
-    g_0000000149AEEF30(&tLocal1);
-    Object_143794CB0_1 tLocal2;
-    tLocal2.n04 = tLocal1.n04;
-    tLocal2.n00 = tLocal1.n00;
-    void* pLocal3 = sub_00000001437AA8D0((void*)*(long long*)&tLocal2);
+    Object_143794CB0 ft;
+    g_0000000149AEEF30(&ft);
+    Object_143794CB0_1 i;
+    i.n04 = ft.n04;
+    i.n00 = ft.n00;
+    void* pLocal3 = sub_00000001437AA8D0((void*)*(long long*)&i);
     return (unsigned long long)pLocal3;
 }

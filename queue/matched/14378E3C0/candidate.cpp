@@ -31,108 +31,108 @@ struct Object_14378E3C0_4
 int sub_00000001404CC470(int);   // 0x00000001404CC470
 
 // 0x000000014378E3C0
-void sub_000000014378E3C0(Object_14378E3C0_2* pArg1, unsigned long long nArg2, Object_14378E3C0_3* pArg3)
+void sub_000000014378E3C0(Object_14378E3C0_2* dst, unsigned long long dstLen, Object_14378E3C0_3* path)
 {
-    void* pLocal1 = (char*)pArg1 + nArg2 + -1;
-    unsigned long long nLocal2 = (unsigned long long)pArg3;
-    unsigned long long nLocal3 = (unsigned long long)pArg1;
-    void* pLocal4 = (void*)nLocal2;
-    unsigned int nLocal5 = 0;
-    unsigned int nLocal6 = 0;
+    void* dstEnd = (char*)dst + dstLen + -1;
+    unsigned long long p = (unsigned long long)path;
+    unsigned long long q = (unsigned long long)dst;
+    void* elemStart = (void*)p;
+    unsigned int depth = 0;
+    unsigned int parentDepth = 0;
     for (;;)
     {
-        int nLocal7 = ((Object_14378E3C0*)nLocal2)->n00;
-        ++nLocal2;
-        int nLocal8 = nLocal7;
-        if (nLocal8 == 47 || nLocal8 == 92 || !nLocal8)
+        int nLocal7 = ((Object_14378E3C0*)p)->n00;
+        ++p;
+        int c = nLocal7;
+        if (c == 47 || c == 92 || !c)
         {
-            unsigned long long nLocal9 = nLocal2 - 1;
-            void* pLocal10 = (void*)(nLocal9 - (long long)pLocal4);
-            unsigned char nLocal11 = 0;
-            if (pLocal10 == (void*)1 && (char)((unsigned char*)pLocal4)[0] == 46)
+            unsigned long long elemEnd = p - 1;
+            void* elemLen = (void*)(elemEnd - (long long)elemStart);
+            unsigned char parent = 0;
+            if (elemLen == (void*)1 && (char)((unsigned char*)elemStart)[0] == 46)
             {
-                pLocal10 = 0;
+                elemLen = 0;
             }
             else
             {
-                if (pLocal10 == (void*)2 && (char)((unsigned char*)pLocal4)[0] == 46 && (char)((unsigned char*)pLocal4)[1] == 46)
+                if (elemLen == (void*)2 && (char)((unsigned char*)elemStart)[0] == 46 && (char)((unsigned char*)elemStart)[1] == 46)
                 {
-                    if (nLocal5 > 0)
+                    if (depth > 0)
                     {
-                        pLocal10 = 0;
-                        while ((void*)nLocal3 > pArg1)
+                        elemLen = 0;
+                        while ((void*)q > dst)
                         {
-                            --nLocal3;
-                            if (((Object_14378E3C0_1*)nLocal3)->n00 == 47)
+                            --q;
+                            if (((Object_14378E3C0_1*)q)->n00 == 47)
                             {
                                 break;
                             }
                         }
-                        --nLocal5;
+                        --depth;
                     }
-                    nLocal11 = 1;
+                    parent = 1;
                 }
             }
-            if (pLocal10 > (void*)0 || (void*)nLocal3 == pArg1 || ((void*)nLocal3 == &pArg1->n01 && (char)((unsigned char*)pArg1)[0] == 47) || !nLocal8)
+            if (elemLen > (void*)0 || (void*)q == dst || ((void*)q == &dst->n01 && (char)((unsigned char*)dst)[0] == 47) || !c)
             {
-                if (pLocal4 == pArg3 && (void*)nLocal9 == pArg3 && nLocal8)
+                if (elemStart == path && (void*)elemEnd == path && c)
                 {
-                    if ((void*)nLocal3 < pLocal1)
+                    if ((void*)q < dstEnd)
                     {
-                        ((Object_14378E3C0_1*)nLocal3)->n00 = 47;
-                        ++nLocal3;
+                        ((Object_14378E3C0_1*)q)->n00 = 47;
+                        ++q;
                     }
                 }
                 else
                 {
-                    if (pLocal4 == &pArg3->n01 && (void*)nLocal9 == &pArg3->n01 && (void*)nLocal3 == &pArg1->n01 && (char)((unsigned char*)pArg1)[0] == 47 && nLocal8)
+                    if (elemStart == &path->n01 && (void*)elemEnd == &path->n01 && (void*)q == &dst->n01 && (char)((unsigned char*)dst)[0] == 47 && c)
                     {
-                        if ((void*)nLocal3 < pLocal1)
+                        if ((void*)q < dstEnd)
                         {
-                            ((Object_14378E3C0_1*)nLocal3)->n00 = 47;
-                            ++nLocal3;
+                            ((Object_14378E3C0_1*)q)->n00 = 47;
+                            ++q;
                         }
                     }
                     else
                     {
-                        if ((nLocal5 > 0 || nLocal6 > 0) && (void*)nLocal3 < pLocal1)
+                        if ((depth > 0 || parentDepth > 0) && (void*)q < dstEnd)
                         {
-                            ((Object_14378E3C0_1*)nLocal3)->n00 = 47;
-                            ++nLocal3;
+                            ((Object_14378E3C0_1*)q)->n00 = 47;
+                            ++q;
                         }
-                        unsigned long long nLocal12 = 0;
-                        for (; (void*)nLocal12 < pLocal10; ++nLocal12)
+                        unsigned long long i = 0;
+                        for (; (void*)i < elemLen; ++i)
                         {
-                            if ((void*)nLocal3 < pLocal1)
+                            if ((void*)q < dstEnd)
                             {
-                                ((Object_14378E3C0_1*)nLocal3)->n00 = (char)((Object_14378E3C0_4*)((char*)pLocal4 + nLocal12))->n00;
-                                ++nLocal3;
+                                ((Object_14378E3C0_1*)q)->n00 = (char)((Object_14378E3C0_4*)((char*)elemStart + i))->n00;
+                                ++q;
                             }
                         }
-                        if (pLocal10)
+                        if (elemLen)
                         {
-                            if (nLocal11)
+                            if (parent)
                             {
-                                ++nLocal6;
+                                ++parentDepth;
                             }
                             else
                             {
-                                ++nLocal5;
+                                ++depth;
                             }
                         }
                     }
                 }
             }
-            pLocal4 = (void*)nLocal2;
+            elemStart = (void*)p;
         }
-        if (!nLocal8)
+        if (!c)
         {
             break;
         }
     }
-    ((Object_14378E3C0_1*)nLocal3)->n00 = 0;
-    if ((char)((unsigned char*)pArg1)[0] && (char)((unsigned char*)pArg1)[1] == 58 && (char)((unsigned char*)pArg1)[2] == 47)
+    ((Object_14378E3C0_1*)q)->n00 = 0;
+    if ((char)((unsigned char*)dst)[0] && (char)((unsigned char*)dst)[1] == 58 && (char)((unsigned char*)dst)[2] == 47)
     {
-        ((unsigned char*)pArg1)[0] = (unsigned char)sub_00000001404CC470((char)((unsigned char*)pArg1)[0]);
+        ((unsigned char*)dst)[0] = (unsigned char)sub_00000001404CC470((char)((unsigned char*)dst)[0]);
     }
 }

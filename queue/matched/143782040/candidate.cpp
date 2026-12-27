@@ -30,24 +30,25 @@ struct Object_143782040
 
 void* sub_0000000143730870(void*);   // 0x0000000143730870
 void* sub_0000000143782120(void*);   // 0x0000000143782120
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143782820();   // 0x0000000143782820
 extern "C" __declspec(dllimport) void RtlCaptureContext(void*);
 
 // 0x0000000143782040
 void* sub_0000000143782040(Object_143782040* pArg1)
 {
-    Object_143782040 tLocal1;
-    sub_0000000143730870(&tLocal1);
-    Object_143782040_1 tLocal2;
-    tLocal2.n30 = 0x100003;
-    RtlCaptureContext(&tLocal2);
-    tLocal1.p00 = tLocal2.pF8;
-    tLocal1.p10 = tLocal2.p98;
-    tLocal1.p08 = tLocal2.pA0;
-    tLocal1.p18 = ((Object_143782040_2*)sub_0000000143782820())->p08;
-    tLocal1.p20 = nullptr;
-    sub_0000000143782120(&tLocal1);
-    sub_0000000143782120(&tLocal1);
-    *pArg1 = tLocal1;
+    Object_143782040 f;
+    sub_0000000143730870(&f);
+    Object_143782040_1 context;
+    context.n30 = 0x100003;
+    RtlCaptureContext(&context);
+    f.p00 = context.pF8;
+    f.p10 = context.p98;
+    f.p08 = context.pA0;
+    f.p18 = ((Object_143782040_2*)sub_0000000143782820())->p08;
+    f.p20 = nullptr;
+    sub_0000000143782120(&f);
+    sub_0000000143782120(&f);
+    *pArg1 = f;
     return pArg1;
 }

@@ -9,12 +9,12 @@ struct Object_1437C1850
 
 
 // 0x00000001437C1850
-void sub_00000001437C1850(Object_1437C1850* pArg1)
+void sub_00000001437C1850(Object_1437C1850* library)
 {
-    void* pLocal1 = pArg1->p00;
-    if (pLocal1)
+    void* hModule = library->p00;
+    if (hModule)
     {
-        FreeLibrary(pLocal1);
+        FreeLibrary(hModule);
     }
-    pArg1->p00 = 0;
+    library->p00 = 0;
 }

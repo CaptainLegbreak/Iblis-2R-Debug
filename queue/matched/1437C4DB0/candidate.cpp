@@ -20,61 +20,61 @@ struct Object_1437C4DB0_2
 void* sub_00000001437C55B0(unsigned char*, long long, Object_1437C55B0**, unsigned char*);   // 0x00000001437C55B0
 
 // 0x00000001437C4DB0
-void* sub_00000001437C4DB0(void* pArg1, void* pArg2, Object_1437C4DB0* pArg3, Object_1437C4DB0_1* pArg4)
+void* sub_00000001437C4DB0(void* src, void* len, Object_1437C4DB0* n, Object_1437C4DB0_1* clamped)
 {
-    void* pLocal1 = 0;
-    void* pLocal2 = (void*)0xFFFFFFFFFFFFFFFFULL;
-    void* pLocal3 = (void*)0x7FFFFFFFFFFFFFFFULL;
-    void* pLocal4 = (void*)0x8000000000000000ULL;
-    void* pLocal5 = 0;
-    void* pLocal6 = (void*)0xFFFFFFFFFFFFFFFFULL;
-    pArg3->p00 = 0;
-    pArg4->n00 = 0;
-    unsigned long long nLocal7 = 0;
-    while ((void*)nLocal7 < pArg2 && ((Object_1437C4DB0_2*)((char*)pArg1 + nLocal7))->n00 <= 32)
+    void* ulo = 0;
+    void* uhi = (void*)0xFFFFFFFFFFFFFFFFULL;
+    void* shi = (void*)0x7FFFFFFFFFFFFFFFULL;
+    void* slo = (void*)0x8000000000000000ULL;
+    void* lo = 0;
+    void* hi = (void*)0xFFFFFFFFFFFFFFFFULL;
+    n->p00 = 0;
+    clamped->n00 = 0;
+    unsigned long long i = 0;
+    while ((void*)i < len && ((Object_1437C4DB0_2*)((char*)src + i))->n00 <= 32)
     {
-        ++nLocal7;
+        ++i;
     }
-    if ((void*)nLocal7 >= pArg2)
-    {
-        return 0;
-    }
-    bool nLocal8 = ((Object_1437C4DB0_2*)((char*)pArg1 + nLocal7))->n00 == 45;
-    nLocal7 += (long long)(int)(nLocal8 || ((Object_1437C4DB0_2*)((char*)pArg1 + nLocal7))->n00 == 43);
-    void* pLocal9;
-    unsigned char nLocal10;
-    pArg2 = sub_00000001437C55B0((unsigned char*)((char*)pArg1 + nLocal7), (long long)((char*)pArg2 - nLocal7), (Object_1437C55B0**)(&pLocal9), &nLocal10);
-    if (!pArg2)
+    if ((void*)i >= len)
     {
         return 0;
     }
-    if (nLocal8)
+    bool negative = ((Object_1437C4DB0_2*)((char*)src + i))->n00 == 45;
+    i += (long long)(int)(negative || ((Object_1437C4DB0_2*)((char*)src + i))->n00 == 43);
+    void* u;
+    unsigned char overflow;
+    len = sub_00000001437C55B0((unsigned char*)((char*)src + i), (long long)((char*)len - i), (Object_1437C55B0**)(&u), &overflow);
+    if (!len)
+    {
+        return 0;
+    }
+    if (negative)
     {
         void* pLocal11;
-        if (!nLocal10 && pLocal9 <= (void*)0)
+        if (!overflow && u <= (void*)0)
         {
-            pLocal11 = (void*)(0 - (long long)pLocal9);
+            pLocal11 = (void*)(0 - (long long)u);
         }
         else
         {
-            pArg4->n00 = 1;
+            clamped->n00 = 1;
             pLocal11 = 0;
         }
-        pArg3->p00 = pLocal11;
+        n->p00 = pLocal11;
     }
     else
     {
         void* pLocal12;
-        if (!nLocal10 && pLocal9 <= (void*)-1)
+        if (!overflow && u <= (void*)-1)
         {
-            pLocal12 = pLocal9;
+            pLocal12 = u;
         }
         else
         {
-            pArg4->n00 = 1;
+            clamped->n00 = 1;
             pLocal12 = (void*)0xFFFFFFFFFFFFFFFFULL;
         }
-        pArg3->p00 = pLocal12;
+        n->p00 = pLocal12;
     }
-    return (char*)pArg2 + nLocal7;
+    return (char*)len + i;
 }

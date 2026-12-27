@@ -43,44 +43,44 @@ void sub_000000014378E3C0(Object_14378E3C0_2*, unsigned long long, Object_14378E
 unsigned char sub_00000001437AE550(Object_1437AE550*, void*);   // 0x00000001437AE550
 
 // 0x00000001437AEBD0
-void sub_00000001437AEBD0(Object_1437AEBD0_4* pArg1, Object_1437AEBD0* pArg2)
+void sub_00000001437AEBD0(Object_1437AEBD0_4* watcher, Object_1437AEBD0* fileInfo)
 {
-    unsigned int nLocal1 = 0;
+    unsigned int offset = 0;
     do
     {
-        pArg2 = (Object_1437AEBD0*)(&((char*)pArg2)[nLocal1]);
-        nLocal1 = pArg2->n00;
-        unsigned long long nLocal2 = (unsigned long long)pArg2->n08 / 2;
-        void* pLocal3 = _alloca(nLocal2 + 1);
-        WideCharToMultiByte(0xFDE9, 128, &pArg2->n0C, *(int*)((char*)&nLocal2 + 0), pLocal3, *(int*)((char*)&nLocal2 + 0), 0, 0);
-        ((Object_1437AEBD0_2*)((char*)pLocal3 + nLocal2))->n00 = 0;
-        if (!sub_00000001437AE550((Object_1437AE550*)pArg1, pLocal3))
+        fileInfo = (Object_1437AEBD0*)(&((char*)fileInfo)[offset]);
+        offset = fileInfo->n00;
+        unsigned long long pathLen = (unsigned long long)fileInfo->n08 / 2;
+        void* mbPath = _alloca(pathLen + 1);
+        WideCharToMultiByte(0xFDE9, 128, &fileInfo->n0C, *(int*)((char*)&pathLen + 0), mbPath, *(int*)((char*)&pathLen + 0), 0, 0);
+        ((Object_1437AEBD0_2*)((char*)mbPath + pathLen))->n00 = 0;
+        if (!sub_00000001437AE550((Object_1437AE550*)watcher, mbPath))
         {
             continue;
         }
-        Object_1437AEBD0_3 tLocal4;
-        sub_000000014378E3C0((Object_14378E3C0_2*)(&tLocal4), 780, (Object_14378E3C0_3*)pLocal3);
-        switch (pArg2->n04)
+        Object_1437AEBD0_3 normalized;
+        sub_000000014378E3C0((Object_14378E3C0_2*)(&normalized), 780, (Object_14378E3C0_3*)mbPath);
+        switch (fileInfo->n04)
         {
         case 1:
         case 5:
         {
-            void* pLocal5 = &pArg1->n620;
-            sub_00000001419F8210(pLocal5, 0, &tLocal4);
+            void* pLocal5 = &watcher->n620;
+            sub_00000001419F8210(pLocal5, 0, &normalized);
             break;
         }
         case 3:
         {
-            void* pLocal6 = &pArg1->n620;
-            sub_00000001419F8210(pLocal6, 1, &tLocal4);
+            void* pLocal6 = &watcher->n620;
+            sub_00000001419F8210(pLocal6, 1, &normalized);
             break;
         }
         case 2:
         case 4:
         {
-            void* pLocal7 = &pArg1->n620;
-            sub_00000001419F8210(pLocal7, 2, &tLocal4);
+            void* pLocal7 = &watcher->n620;
+            sub_00000001419F8210(pLocal7, 2, &normalized);
         }
         }
-    } while (nLocal1 && !pArg1->n650);
+    } while (offset && !watcher->n650);
 }

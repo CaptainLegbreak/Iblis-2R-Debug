@@ -59,34 +59,34 @@ bool sub_00000001437C29B0(void*);   // 0x00000001437C29B0
 // 0x00000001437C22F0
 void* sub_00000001437C22F0(void* pArg1)
 {
-    Object_1437C22F0 tLocal1;
-    __stosb((unsigned char*)(&tLocal1.nA0), 0, 284);
-    tLocal1.nA0 = 284;
+    Object_1437C22F0 version;
+    __stosb((unsigned char*)(&version.nA0), 0, 284);
+    version.nA0 = 284;
     void* pLocal2 = GetModuleHandleW((void*)L"ntdll.dll");
     void* pLocal3 = GetProcAddress(pLocal2, (void*)"RtlGetVersion");
     if (pLocal3)
     {
-        ((void (*)(void*))pLocal3)(&tLocal1.nA0);
+        ((void (*)(void*))pLocal3)(&version.nA0);
     }
     else
     {
-        GetVersionExW(&tLocal1.nA0);
+        GetVersionExW(&version.nA0);
     }
 #line 39 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\src\\system.win32.cpp"
-    D2_ASSERT_TEXT(tLocal1.nB0 == 2, "osvi.dwPlatformId == VER_PLATFORM_WIN32_NT");
-    bcOsVersion::bcOsVersion(&tLocal1);
-    tLocal1.n00 = sub_0000000140FB6790();
-    tLocal1.n04 = tLocal1.nA4;
-    tLocal1.n08 = tLocal1.nA8;
-    tLocal1.n0C = tLocal1.n1B4;
-    tLocal1.n10 = tLocal1.nAC;
+    D2_ASSERT_TEXT(version.nB0 == 2, "osvi.dwPlatformId == VER_PLATFORM_WIN32_NT");
+    bcOsVersion::bcOsVersion(&version);
+    version.n00 = sub_0000000140FB6790();
+    version.n04 = version.nA4;
+    version.n08 = version.nA8;
+    version.n0C = version.n1B4;
+    version.n10 = version.nAC;
     if (true)
     {
-        WideCharToMultiByte(0xFDE9, 0, &tLocal1.nB4, -1, &tLocal1.n16, 128, 0, 0);
+        WideCharToMultiByte(0xFDE9, 0, &version.nB4, -1, &version.n16, 128, 0, 0);
     }
-    tLocal1.n14 = tLocal1.n1BA != 1;
+    version.n14 = version.n1BA != 1;
     Object_1437C22F0_1 tLocal4;
-    tLocal1.n15 = (unsigned char)sub_00000001437C29B0(sub_00000001437C27C0(&tLocal4, &pLocal2));
-    *(Object_1437C22F0_2*)pArg1 = *(Object_1437C22F0_2*)(&tLocal1);
+    version.n15 = (unsigned char)sub_00000001437C29B0(sub_00000001437C27C0(&tLocal4, &pLocal2));
+    *(Object_1437C22F0_2*)pArg1 = *(Object_1437C22F0_2*)(&version);
     return pArg1;
 }

@@ -3,16 +3,16 @@
 void* sub_00000001437AAA10(void*, void*, void*, void*);   // 0x00000001437AAA10
 
 // 0x00000001437AB790
-void* sub_00000001437AB790(void* pArg1, void* pArg2, unsigned long long nArg3)
+void* sub_00000001437AB790(void* dst, void* len, unsigned long long duration)
 {
-    bool bLocal1 = (long long)nArg3 < 0;
-    unsigned long long nLocal2 = bLocal1 ? 0 - nArg3 : nArg3;
-    unsigned long long nLocal3 = nLocal2 % 1000 + 1000;
-    nLocal2 /= 1000;
-    unsigned long long nLocal4 = bLocal1 ? 0 - nLocal2 : nLocal2;
-    while (!(nLocal3 % 10))
+    bool negative = (long long)duration < 0;
+    unsigned long long n = negative ? 0 - duration : duration;
+    unsigned long long f = n % 1000 + 1000;
+    n /= 1000;
+    unsigned long long i = negative ? 0 - n : n;
+    while (!(f % 10))
     {
-        nLocal3 /= 10;
+        f /= 10;
     }
-    return sub_00000001437AAA10(pArg1, pArg2, (void*)nLocal4, (void*)nLocal3);
+    return sub_00000001437AAA10(dst, len, (void*)i, (void*)f);
 }

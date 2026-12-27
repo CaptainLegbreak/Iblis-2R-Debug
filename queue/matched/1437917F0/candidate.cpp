@@ -6,26 +6,26 @@ extern "C" __declspec(dllimport) int GetLastError();
 extern "C" __declspec(dllimport) int ReadFile(void*, void*, int, void*, void*);
 
 // 0x00000001437917F0
-int bcReadFile(void** pArg1, void* pArg2, int nArg3, int* pArg4)
+int bcReadFile(void** file, void* dst, int bytesToRead, int* bytesRead)
 {
-    int nLocal1;
-    if (!ReadFile(*pArg1, pArg2, nArg3, &nLocal1, nullptr))
+    int dwBytesRead;
+    if (!ReadFile(*file, dst, bytesToRead, &dwBytesRead, nullptr))
     {
-        *pArg4 = 0;
-        int nLocal2 = GetLastError();
+        *bytesRead = 0;
+        int lastError = GetLastError();
         int nLocal3;
-        if (nLocal2 == 109)
+        if (lastError == 109)
         {
             int nLocal4 = g_000000014826FEB8;
             nLocal3 = nLocal4;
         }
         else
         {
-            int nLocal5 = bcWin32Result(nLocal2);
+            int nLocal5 = bcWin32Result(lastError);
             nLocal3 = nLocal5;
         }
         return nLocal3;
     }
-    *pArg4 = nLocal1;
+    *bytesRead = dwBytesRead;
     return g_000000014826FEB8;
 }

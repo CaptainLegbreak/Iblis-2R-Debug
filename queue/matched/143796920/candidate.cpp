@@ -13,17 +13,17 @@ void* sub_0000000140396220(void*);   // 0x0000000140396220
 extern "C" __declspec(dllimport) int SleepConditionVariableSRW(void*, void*, int, int);
 
 // 0x0000000143796920
-unsigned char sub_0000000143796920(void* pArg1, void* pArg2, void* pArg3)
+unsigned char sub_0000000143796920(void* cond_, void* lock, void* pArg3)
 {
 #line 49 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\src\\condition_variable.win32.cpp"
     D2_ASSERT_TEXT(sub_0000000140388CF0((long long)pArg3, g_000000014826EB50), "dt >= bcDuration_Zero");
-    long long nLocal1 = (long long)sub_0000000140396220(pArg3);
-    unsigned int nLocal2 = (unsigned int)nLocal1;
-    if ((unsigned long long)nLocal2 != nLocal1)
-        nLocal2 = 0xFFFFFFFF;
-    void* pLocal3 = pArg1;
-    void* pLocal4 = pArg2;
-    if (SleepConditionVariableSRW(pLocal3, pLocal4, nLocal2, 0))
+    long long ms = (long long)sub_0000000140396220(pArg3);
+    unsigned int dwMs = (unsigned int)ms;
+    if ((unsigned long long)dwMs != ms)
+        dwMs = 0xFFFFFFFF;
+    void* cond = cond_;
+    void* srw = lock;
+    if (SleepConditionVariableSRW(cond, srw, dwMs, 0))
         return 1;
     return 0;
 }

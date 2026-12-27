@@ -38,37 +38,37 @@ extern "C" __declspec(dllimport) int GetFileInformationByHandleEx(void*, int, vo
 extern "C" __declspec(dllimport) int GetLastError();
 
 // 0x0000000143790CF0
-int sub_0000000143790CF0(void** pArg1, Object_143790CF0_2* pArg2)
+int sub_0000000143790CF0(void** file, Object_143790CF0_2* outAttributes)
 {
-    Object_143790CF0 tLocal1 = {};
-    if (!GetFileInformationByHandleEx(*pArg1, 0, &tLocal1, 40))
+    Object_143790CF0 basicInfo = {};
+    if (!GetFileInformationByHandleEx(*file, 0, &basicInfo, 40))
     {
         int nLocal2 = bcWin32Result(GetLastError());
         return nLocal2;
     }
-    Object_143790CF0_1 tLocal3 = {};
-    if (!GetFileInformationByHandleEx(*pArg1, 1, &tLocal3, 24))
+    Object_143790CF0_1 standardInfo = {};
+    if (!GetFileInformationByHandleEx(*file, 1, &standardInfo, 24))
     {
         int nLocal4 = bcWin32Result(GetLastError());
         return nLocal4;
     }
-    pArg2->n00 = 0;
-    if ((tLocal1.n20 & 2) == 2)
-        sub_00000001437929E0(&pArg2->n00, 2);
-    if ((tLocal1.n20 & 1) == 1)
-        sub_00000001437929E0(&pArg2->n00, 4);
-    if (tLocal3.n15 == 1)
+    outAttributes->n00 = 0;
+    if ((basicInfo.n20 & 2) == 2)
+        sub_00000001437929E0(&outAttributes->n00, 2);
+    if ((basicInfo.n20 & 1) == 1)
+        sub_00000001437929E0(&outAttributes->n00, 4);
+    if (standardInfo.n15 == 1)
     {
-        sub_00000001437929E0(&pArg2->n00, 1);
-        pArg2->p08 = nullptr;
+        sub_00000001437929E0(&outAttributes->n00, 1);
+        outAttributes->p08 = nullptr;
     }
     else
-        pArg2->p08 = tLocal3.p08;
-    void* pLocal5 = sub_00000001437AA8D0(tLocal1.p00);
-    pArg2->p10 = pLocal5;
-    void* pLocal6 = sub_00000001437AA8D0(tLocal1.p08);
-    pArg2->p18 = pLocal6;
-    void* pLocal7 = sub_00000001437AA8D0(tLocal1.p10);
-    pArg2->p20 = pLocal7;
+        outAttributes->p08 = standardInfo.p08;
+    void* pLocal5 = sub_00000001437AA8D0(basicInfo.p00);
+    outAttributes->p10 = pLocal5;
+    void* pLocal6 = sub_00000001437AA8D0(basicInfo.p08);
+    outAttributes->p18 = pLocal6;
+    void* pLocal7 = sub_00000001437AA8D0(basicInfo.p10);
+    outAttributes->p20 = pLocal7;
     return g_000000014826FEB8;
 }

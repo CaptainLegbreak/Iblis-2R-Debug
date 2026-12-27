@@ -3,9 +3,9 @@
 extern "C" __declspec(dllimport) void SleepConditionVariableSRW(void*, void*, int, int);
 
 // 0x00000001437968D0
-void sub_00000001437968D0(void* pArg1, void* pArg2)
+void sub_00000001437968D0(void* cond_, void* lock)
 {
-    void* pLocal1 = pArg1;
-    void* pLocal2 = pArg2;
-    SleepConditionVariableSRW(pLocal1, pLocal2, -1, 0);
+    void* cond = cond_;
+    void* srw = lock;
+    SleepConditionVariableSRW(cond, srw, -1, 0);
 }

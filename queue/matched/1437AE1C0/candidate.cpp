@@ -14,17 +14,17 @@ bool sub_00000001437AE2F0(void*, void*, void*, unsigned char);   // 0x0000000143
 // iblis: differs this caller does not show the class behind the pointer
 
 // 0x00000001437AE1C0
-bool sub_00000001437AE1C0(Object_1437AE1C0** pArg1, void* pArg2, void* pArg3, void* pArg4, unsigned char nArg5)
+bool sub_00000001437AE1C0(Object_1437AE1C0** watcher_, void* allocator, void* path, void* callback, unsigned char recursive)
 {
-    if (sub_00000001437AE2F0(pArg1, pArg2, pArg3, nArg5))
+    if (sub_00000001437AE2F0(watcher_, allocator, path, recursive))
     {
-        Object_1437AE1C0* pLocal1 = *pArg1;
-        sub_00000001419F7AB0(&pLocal1->n620, sub_00000001419F6840(pArg4));
+        Object_1437AE1C0* watcher = *watcher_;
+        sub_00000001419F7AB0(&watcher->n620, sub_00000001419F6840(callback));
         bool bLocal2 = true;
-        sub_00000001403D4E20(pArg4);
+        sub_00000001403D4E20(callback);
         return bLocal2;
     }
     bool bLocal3 = false;
-    sub_00000001403D4E20(pArg4);
+    sub_00000001403D4E20(callback);
     return bLocal3;
 }

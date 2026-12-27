@@ -6,20 +6,20 @@ extern "C" __declspec(dllimport) int GetLastError();
 extern "C" __declspec(dllimport) void* OpenProcess(int, int, int);
 
 // 0x0000000143793940
-unsigned char sub_0000000143793940(int nArg1)
+unsigned char sub_0000000143793940(int pid)
 {
-    if (nArg1 == 0)
+    if (pid == 0)
         return 1;
-    unsigned char nLocal1 = 0;
-    void* pLocal2 = OpenProcess(0x1000, 0, nArg1);
-    if (pLocal2)
+    unsigned char isActive = 0;
+    void* hProcess = OpenProcess(0x1000, 0, pid);
+    if (hProcess)
     {
-        int nLocal3 = 0;
-        if (!GetExitCodeProcess(pLocal2, &nLocal3) || nLocal3 == 259)
-            nLocal1 = 1;
-        CloseHandle(pLocal2);
+        int exitCode = 0;
+        if (!GetExitCodeProcess(hProcess, &exitCode) || exitCode == 259)
+            isActive = 1;
+        CloseHandle(hProcess);
     }
     else if (GetLastError() == 5)
-        nLocal1 = 1;
-    return nLocal1;
+        isActive = 1;
+    return isActive;
 }

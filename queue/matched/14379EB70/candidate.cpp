@@ -29,9 +29,9 @@ __m128 sub_0000000141123820(float, __m128);   // 0x0000000141123820
 // iblis: differs a struct is passed by value
 
 // 0x000000014379EB70
-void* sub_000000014379EB70(void* pArg1, float fArg2, Object_14379EB70_1* pArg3)
+void* sub_000000014379EB70(void* pArg1, float fArg2, Object_14379EB70_1* b)
 {
-    Object_14379EB70 tLocal1 = { sub_0000000141123820(fArg2, pArg3->n00), sub_0000000141123820(fArg2, pArg3->n10), sub_0000000141123820(fArg2, pArg3->n20), sub_0000000141123820(fArg2, pArg3->n30) };
+    Object_14379EB70 tLocal1 = { sub_0000000141123820(fArg2, b->n00), sub_0000000141123820(fArg2, b->n10), sub_0000000141123820(fArg2, b->n20), sub_0000000141123820(fArg2, b->n30) };
     *(Object_14379EB70_2*)pArg1 = *(Object_14379EB70_2*)(&tLocal1);
     return pArg1;
 }

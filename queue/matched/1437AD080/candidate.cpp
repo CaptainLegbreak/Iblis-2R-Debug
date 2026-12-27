@@ -17,46 +17,46 @@ extern unsigned char g_000000014826FA80[];   // 0x000000014826FA80
 void* sub_00000001437ADCF0(void*);   // 0x00000001437ADCF0
 
 // 0x00000001437AD080
-bool sub_00000001437AD080(unsigned char* pArg1, unsigned long long* pArg2, Object_1437AD080_1* pArg3, Object_1437AD080* pArg4)
+bool sub_00000001437AD080(unsigned char* dst, unsigned long long* dstSize, Object_1437AD080_1* src_, Object_1437AD080* srcSize)
 {
-    if (*pArg2 < (unsigned long long)sub_00000001437ADCF0(pArg4))
+    if (*dstSize < (unsigned long long)sub_00000001437ADCF0(srcSize))
         return false;
-    unsigned char* pLocal1 = pArg1;
-    Object_1437AD080_1* pLocal2 = pArg3;
-    while (pArg4 >= (Object_1437AD080*)3)
+    unsigned char* base = dst;
+    Object_1437AD080_1* pLocal2 = src_;
+    while (srcSize >= (Object_1437AD080*)3)
     {
         unsigned int nLocal3 = pLocal2->n00 << 16 | pLocal2->n01 << 8 | pLocal2->n02;
-        *pArg1 = g_000000014826FA80[(unsigned long long)(nLocal3 >> 18 & 0x3F)];
-        ++pArg1;
-        *pArg1 = g_000000014826FA80[(unsigned long long)(nLocal3 >> 12 & 0x3F)];
-        ++pArg1;
-        *pArg1 = g_000000014826FA80[(unsigned long long)(nLocal3 >> 6 & 0x3F)];
-        ++pArg1;
-        *pArg1 = g_000000014826FA80[(unsigned long long)(nLocal3 & 0x3F)];
-        ++pArg1;
+        *dst = g_000000014826FA80[(unsigned long long)(nLocal3 >> 18 & 0x3F)];
+        ++dst;
+        *dst = g_000000014826FA80[(unsigned long long)(nLocal3 >> 12 & 0x3F)];
+        ++dst;
+        *dst = g_000000014826FA80[(unsigned long long)(nLocal3 >> 6 & 0x3F)];
+        ++dst;
+        *dst = g_000000014826FA80[(unsigned long long)(nLocal3 & 0x3F)];
+        ++dst;
         ++pLocal2;
-        --pArg4;
+        --srcSize;
     }
     unsigned int nLocal4;
     unsigned int nLocal5;
-    switch ((unsigned long long)pArg4)
+    switch ((unsigned long long)srcSize)
     {
     case 1:
         nLocal4 = pLocal2->n00 << 16;
-        *pArg1 = g_000000014826FA80[(unsigned long long)(nLocal4 >> 18 & 0x3F)];
-        ++pArg1;
-        *pArg1 = g_000000014826FA80[(unsigned long long)(nLocal4 >> 12 & 0x3F)];
-        ++pArg1;
+        *dst = g_000000014826FA80[(unsigned long long)(nLocal4 >> 18 & 0x3F)];
+        ++dst;
+        *dst = g_000000014826FA80[(unsigned long long)(nLocal4 >> 12 & 0x3F)];
+        ++dst;
         break;
     case 2:
         nLocal5 = pLocal2->n00 << 16 | pLocal2->n01 << 8;
-        *pArg1 = g_000000014826FA80[(unsigned long long)(nLocal5 >> 18 & 0x3F)];
-        ++pArg1;
-        *pArg1 = g_000000014826FA80[(unsigned long long)(nLocal5 >> 12 & 0x3F)];
-        ++pArg1;
-        *pArg1 = g_000000014826FA80[(unsigned long long)(nLocal5 >> 6 & 0x3F)];
-        ++pArg1;
+        *dst = g_000000014826FA80[(unsigned long long)(nLocal5 >> 18 & 0x3F)];
+        ++dst;
+        *dst = g_000000014826FA80[(unsigned long long)(nLocal5 >> 12 & 0x3F)];
+        ++dst;
+        *dst = g_000000014826FA80[(unsigned long long)(nLocal5 >> 6 & 0x3F)];
+        ++dst;
     }
-    *pArg2 = (long long)pArg1 - (long long)pLocal1;
+    *dstSize = (long long)dst - (long long)base;
     return true;
 }

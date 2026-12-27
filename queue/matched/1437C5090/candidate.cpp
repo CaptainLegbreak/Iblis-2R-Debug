@@ -3,21 +3,21 @@
 int sub_00000001437C3150(unsigned char);   // 0x00000001437C3150
 
 // 0x00000001437C5090
-void* sub_00000001437C5090(unsigned char* pArg1, long long nArg2, unsigned char* pArg3, unsigned char* pArg4)
+void* sub_00000001437C5090(unsigned char* src, long long len, unsigned char* n, unsigned char* overflow)
 {
-    unsigned char nLocal1 = 0;
-    *pArg4 = 0;
-    unsigned char* pLocal2 = pArg1;
-    for (unsigned char* pLocal3 = (unsigned char*)((long long)pLocal2 + nArg2); pLocal2 < pLocal3; ++pLocal2)
+    unsigned char u = 0;
+    *overflow = 0;
+    unsigned char* s = src;
+    for (unsigned char* e = (unsigned char*)((long long)s + len); s < e; ++s)
     {
-        unsigned char nLocal4 = sub_00000001437C3150(*pLocal2);
-        if (nLocal4 >= 10)
+        unsigned char d = sub_00000001437C3150(*s);
+        if (d >= 10)
             break;
-        nLocal4 += nLocal1 * 10;
-        if (nLocal4 < nLocal1)
-            *pArg4 = 1;
-        nLocal1 = nLocal4;
+        d += u * 10;
+        if (d < u)
+            *overflow = 1;
+        u = d;
     }
-    *pArg3 = nLocal1;
-    return (void*)((long long)pLocal2 - (long long)pArg1);
+    *n = u;
+    return (void*)((long long)s - (long long)src);
 }

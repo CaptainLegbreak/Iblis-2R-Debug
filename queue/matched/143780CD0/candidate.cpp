@@ -23,21 +23,21 @@ struct Object_143780CD0_1
 bool sub_0000000143780BC0(void*, void*);   // 0x0000000143780BC0
 
 // 0x0000000143780CD0
-unsigned char sub_0000000143780CD0(void* pArg1, void* pArg2, void* pArg3, void* pArg4, int nArg5, Object_143780CD0_1* pArg6)
+unsigned char sub_0000000143780CD0(void* title, void* message, void* details, void* file, int line, Object_143780CD0_1* ignoreAlways)
 {
-    Object_143780CD0 tLocal1;
-    tLocal1.p00 = pArg4;
-    tLocal1.n08 = nArg5;
-    tLocal1.n0C = !pArg6 ? (unsigned char)0 : (unsigned char)pArg6->n00;
-    tLocal1.p10 = (void*)"";
-    tLocal1.p18 = pArg1;
-    tLocal1.p20 = pArg2;
-    tLocal1.n28 = 0;
-    void* pLocal2 = pArg3;
-    unsigned char nLocal3 = (unsigned char)sub_0000000143780BC0(&tLocal1, &pLocal2);
-    if (pArg6)
+    Object_143780CD0 record;
+    record.p00 = file;
+    record.n08 = line;
+    record.n0C = !ignoreAlways ? (unsigned char)0 : (unsigned char)ignoreAlways->n00;
+    record.p10 = (void*)"";
+    record.p18 = title;
+    record.p20 = message;
+    record.n28 = 0;
+    void* pLocal2 = details;
+    unsigned char result = (unsigned char)sub_0000000143780BC0(&record, &pLocal2);
+    if (ignoreAlways)
     {
-        pArg6->n00 = tLocal1.n0C;
+        ignoreAlways->n00 = record.n0C;
     }
-    return (unsigned char)nLocal3;
+    return (unsigned char)result;
 }

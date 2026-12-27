@@ -23,18 +23,18 @@ void* bcStrCopy(Registry_1409A3300*, long long, void*);   // 0x0000000143776A30
 void* bcStrNCopy(void*, unsigned long long, void*, void*);   // 0x0000000143776AD0
 
 // 0x000000014378F1A0
-void* sub_000000014378F1A0(void* pArg1, unsigned long long nArg2, void* pArg3, void* pArg4, void* pArg5)
+void* sub_000000014378F1A0(void* dst, unsigned long long dstLen, void* src, void* srcLen, void* ext)
 {
-    unsigned long long nLocal1 = (unsigned long long)pArg5;
-    while (nLocal1 && ((Object_14378F1A0*)nLocal1)->n00 == 46)
+    unsigned long long e = (unsigned long long)ext;
+    while (e && ((Object_14378F1A0*)e)->n00 == 46)
     {
-        ++nLocal1;
+        ++e;
     }
-    unsigned long long nLocal2 = (unsigned long long)bcStrNCopy(pArg1, nArg2, pArg3, pArg4);
-    if (((Object_14378F1A0*)nLocal1)->n00 && nArg2 > nLocal2 + 2)
+    unsigned long long len = (unsigned long long)bcStrNCopy(dst, dstLen, src, srcLen);
+    if (((Object_14378F1A0*)e)->n00 && dstLen > len + 2)
     {
-        ((Object_14378F1A0_2*)((char*)pArg1 + nLocal2))->n00 = 46;
-        ++nLocal2;
-        return bcStrCopy((Registry_1409A3300*)((char*)pArg1 + nLocal2), nArg2 - nLocal2, (void*)nLocal1);
+        ((Object_14378F1A0_2*)((char*)dst + len))->n00 = 46;
+        ++len;
+        return bcStrCopy((Registry_1409A3300*)((char*)dst + len), dstLen - len, (void*)e);
     }
 }

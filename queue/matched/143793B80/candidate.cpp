@@ -23,55 +23,55 @@ struct Object_143793B80_2
 
 
 // 0x0000000143793B80
-void sub_0000000143793B80(Object_143793B80_1* pArg1, void* pArg2, void* pArg3)
+void sub_0000000143793B80(Object_143793B80_1* dst, void* dstLen, void* arr)
 {
-    void* pLocal1 = _alloca((long long)pArg2 << 1);
-    Object_143793B80* pLocal2 = (Object_143793B80*)pArg3;
-    for (; pLocal2->p00; pLocal2 = (Object_143793B80*)(&pLocal2->n08))
+    void* wideArg = _alloca((long long)dstLen << 1);
+    Object_143793B80* p = (Object_143793B80*)arr;
+    for (; p->p00; p = (Object_143793B80*)(&p->n08))
     {
-        if (pLocal2 != pArg3)
+        if (p != arr)
         {
-            pArg1->n00 = 32;
-            pArg1 = (Object_143793B80_1*)(&pArg1->n02);
+            dst->n00 = 32;
+            dst = (Object_143793B80_1*)(&dst->n02);
         }
-        pArg1->n00 = 34;
-        pArg1 = (Object_143793B80_1*)(&pArg1->n02);
-        MultiByteToWideChar(0xFDE9, 0, pLocal2->p00, -1, pLocal1, *(int*)&pArg2);
-        int nLocal3 = 0;
-        Object_143793B80_2* pLocal4 = (Object_143793B80_2*)pLocal1;
-        for (; pLocal4->n00; pLocal4 = (Object_143793B80_2*)(&pLocal4->n02))
+        dst->n00 = 34;
+        dst = (Object_143793B80_1*)(&dst->n02);
+        MultiByteToWideChar(0xFDE9, 0, p->p00, -1, wideArg, *(int*)&dstLen);
+        int consecutiveSlashes = 0;
+        Object_143793B80_2* c = (Object_143793B80_2*)wideArg;
+        for (; c->n00; c = (Object_143793B80_2*)(&c->n02))
         {
-            if (pLocal4->n00 == 34)
+            if (c->n00 == 34)
             {
-                nLocal3 += 2;
-                while ((--nLocal3, nLocal3))
+                consecutiveSlashes += 2;
+                while ((--consecutiveSlashes, consecutiveSlashes))
                 {
-                    pArg1->n00 = 92;
-                    pArg1 = (Object_143793B80_1*)(&pArg1->n02);
+                    dst->n00 = 92;
+                    dst = (Object_143793B80_1*)(&dst->n02);
                 }
             }
             else
             {
-                if (pLocal4->n00 == 92)
+                if (c->n00 == 92)
                 {
-                    ++nLocal3;
+                    ++consecutiveSlashes;
                 }
                 else
                 {
-                    nLocal3 = 0;
+                    consecutiveSlashes = 0;
                 }
             }
-            pArg1->n00 = pLocal4->n00;
-            pArg1 = (Object_143793B80_1*)(&pArg1->n02);
+            dst->n00 = c->n00;
+            dst = (Object_143793B80_1*)(&dst->n02);
         }
         int nLocal5;
-        while ((nLocal5 = nLocal3, --nLocal3, nLocal5))
+        while ((nLocal5 = consecutiveSlashes, --consecutiveSlashes, nLocal5))
         {
-            pArg1->n00 = 92;
-            pArg1 = (Object_143793B80_1*)(&pArg1->n02);
+            dst->n00 = 92;
+            dst = (Object_143793B80_1*)(&dst->n02);
         }
-        pArg1->n00 = 34;
-        pArg1 = (Object_143793B80_1*)(&pArg1->n02);
+        dst->n00 = 34;
+        dst = (Object_143793B80_1*)(&dst->n02);
     }
-    pArg1->n00 = 0;
+    dst->n00 = 0;
 }

@@ -11,11 +11,11 @@ void* sub_000000014377E410(void*, void*, void*, void*);   // 0x000000014377E410
 void sub_0000000143780B60(void*);   // 0x0000000143780B60
 
 // 0x0000000143780860
-void* sub_0000000143780860(Object_143780860* pArg1, void* pArg2, int nArg3)
+void* sub_0000000143780860(Object_143780860* dst, void* len, int f)
 {
-    int nLocal1 = nArg3;
-    void* pLocal2 = sub_000000014377E410(&pArg1, pArg2, (void*)"0x", &nLocal1);
-    if (pArg2 > (void*)2)
-        sub_0000000143780B60(&pArg1->n02);
-    return pLocal2;
+    int nLocal1 = f;
+    void* n = sub_000000014377E410(&dst, len, (void*)"0x", &nLocal1);
+    if (len > (void*)2)
+        sub_0000000143780B60(&dst->n02);
+    return n;
 }

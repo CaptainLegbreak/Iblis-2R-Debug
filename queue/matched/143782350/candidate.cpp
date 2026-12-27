@@ -18,25 +18,25 @@ extern "C" __declspec(dllimport) void* RtlLookupFunctionEntry(void*, void*, int)
 extern "C" __declspec(dllimport) void RtlVirtualUnwind(int, void*, void*, void*, void*, void*, void*, void*);
 
 // 0x0000000143782350
-void* _bcWalkStack(Object_143782350* pArg1)
+void* _bcWalkStack(Object_143782350* context)
 {
-    void** pLocal1 = (void**)(&pArg1->nF8);
-    void*** pLocal2 = (void***)(&pArg1->n98);
-    if (!*pLocal1)
+    void** instr = (void**)(&context->nF8);
+    void*** stack = (void***)(&context->n98);
+    if (!*instr)
         return nullptr;
-    void* pLocal3 = *pLocal1;
-    void* pLocal4;
-    void* pLocal5 = RtlLookupFunctionEntry(*pLocal1, &pLocal4, 0);
-    if (pLocal5)
+    void* prevInstr = *instr;
+    void* imageBase;
+    void* entry = RtlLookupFunctionEntry(*instr, &imageBase, 0);
+    if (entry)
     {
-        Object_143782350_1 tLocal6;
-        void* pLocal7;
-        RtlVirtualUnwind(0, pLocal4, *pLocal1, pLocal5, pArg1, &tLocal6, &pLocal7, nullptr);
+        Object_143782350_1 handlerData;
+        void* establisherFrame;
+        RtlVirtualUnwind(0, imageBase, *instr, entry, context, &handlerData, &establisherFrame, nullptr);
     }
     else
     {
-        *pLocal1 = **pLocal2;
-        ++*pLocal2;
+        *instr = **stack;
+        ++*stack;
     }
-    return pLocal3;
+    return prevInstr;
 }

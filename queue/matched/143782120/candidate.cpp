@@ -37,38 +37,38 @@ struct Object_143782120_3
 
 
 // 0x0000000143782120
-void* sub_0000000143782120(Object_143782120* pArg1)
+void* sub_0000000143782120(Object_143782120* f)
 {
-    void* pLocal1 = pArg1->p00;
-    if (!pLocal1)
+    void* instruction = f->p00;
+    if (!instruction)
     {
         return 0;
     }
-    if ((unsigned long long)pArg1->p10 % 8 || pArg1->p10 >= (void*)pArg1->n18)
+    if ((unsigned long long)f->p10 % 8 || f->p10 >= (void*)f->n18)
     {
         return 0;
     }
-    Object_143782120_1 tLocal2 = {};
-    tLocal2.n30 = 0x100001;
-    tLocal2.pF8 = pLocal1;
-    tLocal2.p98 = (Object_143782120_3*)pArg1->p10;
-    tLocal2.pA0 = pArg1->p08;
-    void* pLocal4;
-    void* pLocal3 = RtlLookupFunctionEntry(tLocal2.pF8, &pLocal4, 0);
-    if (pLocal3)
+    Object_143782120_1 context = {};
+    context.n30 = 0x100001;
+    context.pF8 = instruction;
+    context.p98 = (Object_143782120_3*)f->p10;
+    context.pA0 = f->p08;
+    void* imageBase;
+    void* entry = RtlLookupFunctionEntry(context.pF8, &imageBase, 0);
+    if (entry)
     {
-        void* pLocal6;
-        Object_143782120_2 tLocal5;
-        RtlVirtualUnwind(0, pLocal4, tLocal2.pF8, pLocal3, &tLocal2, &tLocal5, &pLocal6, 0);
+        void* establisherFrame;
+        Object_143782120_2 handlerData;
+        RtlVirtualUnwind(0, imageBase, context.pF8, entry, &context, &handlerData, &establisherFrame, 0);
     }
     else
     {
-        tLocal2.pF8 = tLocal2.p98->p00;
-        tLocal2.p98 = (Object_143782120_3*)(&tLocal2.p98->n08);
+        context.pF8 = context.p98->p00;
+        context.p98 = (Object_143782120_3*)(&context.p98->n08);
     }
-    pArg1->p00 = tLocal2.pF8;
-    pArg1->p10 = tLocal2.p98;
-    pArg1->p08 = tLocal2.pA0;
-    pArg1->p20 = 0;
-    return pLocal1;
+    f->p00 = context.pF8;
+    f->p10 = context.p98;
+    f->p08 = context.pA0;
+    f->p20 = 0;
+    return instruction;
 }

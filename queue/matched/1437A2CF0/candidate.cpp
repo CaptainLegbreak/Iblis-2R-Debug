@@ -32,79 +32,79 @@ bool sub_00000001437A2AF0(void*, unsigned long long, Object_1437A2AF0_1*);   // 
 int sub_00000001437A3B10(int);   // 0x00000001437A3B10
 
 // 0x00000001437A2CF0
-void sub_00000001437A2CF0(Object_1437A2CF0* pArg1)
+void sub_00000001437A2CF0(Object_1437A2CF0* info)
 {
-    pArg1->n1C = 0;
-    void* pLocal1 = 0;
+    info->n1C = 0;
+    void* ptrIsWow64Process2 = 0;
     void* pLocal2 = GetModuleHandleW((void*)L"kernel32.dll");
-    pLocal1 = GetProcAddress(pLocal2, (void*)"IsWow64Process2");
-    unsigned short nLocal3 = 0;
-    unsigned short nLocal4 = 0;
-    if (pLocal1 && ((int (*)(void*, void*, void*))pLocal1)(GetCurrentProcess(), &nLocal3, &nLocal4))
+    ptrIsWow64Process2 = GetProcAddress(pLocal2, (void*)"IsWow64Process2");
+    unsigned short processMachine = 0;
+    unsigned short nativeMachine = 0;
+    if (ptrIsWow64Process2 && ((int (*)(void*, void*, void*))ptrIsWow64Process2)(GetCurrentProcess(), &processMachine, &nativeMachine))
     {
-        if (nLocal4 == 332)
+        if (nativeMachine == 332)
         {
-            pArg1->n1C = 1;
+            info->n1C = 1;
         }
         else
         {
-            if (nLocal4 == 0x8664)
+            if (nativeMachine == 0x8664)
             {
-                pArg1->n1C = 2;
+                info->n1C = 2;
             }
             else
             {
-                if (nLocal4 == 452)
+                if (nativeMachine == 452)
                 {
-                    pArg1->n1C = 3;
+                    info->n1C = 3;
                 }
                 else
                 {
-                    if (nLocal4 == 0xAA64)
+                    if (nativeMachine == 0xAA64)
                     {
-                        pArg1->n1C = 4;
+                        info->n1C = 4;
                     }
                 }
             }
         }
     }
-    if (!pArg1->n1C)
+    if (!info->n1C)
     {
-        Object_1437A2CF0_1 tLocal5;
-        GetNativeSystemInfo(&tLocal5);
-        if (!tLocal5.n00)
+        Object_1437A2CF0_1 sysinfo;
+        GetNativeSystemInfo(&sysinfo);
+        if (!sysinfo.n00)
         {
-            pArg1->n1C = 1;
+            info->n1C = 1;
         }
         else
         {
-            if (tLocal5.n00 == 9)
+            if (sysinfo.n00 == 9)
             {
-                pArg1->n1C = 2;
+                info->n1C = 2;
             }
             else
             {
-                if (tLocal5.n00 == 5)
+                if (sysinfo.n00 == 5)
                 {
-                    pArg1->n1C = 3;
+                    info->n1C = 3;
                 }
                 else
                 {
-                    if (tLocal5.n00 == 12)
+                    if (sysinfo.n00 == 12)
                     {
-                        pArg1->n1C = 4;
+                        info->n1C = 4;
                     }
                 }
             }
         }
     }
-    pArg1->n18 = sub_00000001437A3B10(pArg1->n1C);
-    if (!pArg1->p10)
+    info->n18 = sub_00000001437A3B10(info->n1C);
+    if (!info->p10)
     {
-        sub_00000001437A2AF0(&pArg1->n6B, (unsigned long long)(unsigned int)sub_000000014358B3A0(&pArg1->n6B), (Object_1437A2AF0_1*)(&pArg1->p10));
+        sub_00000001437A2AF0(&info->n6B, (unsigned long long)(unsigned int)sub_000000014358B3A0(&info->n6B), (Object_1437A2AF0_1*)(&info->p10));
     }
-    if (!pArg1->p10)
+    if (!info->p10)
     {
-        sub_00000001437A2970((Object_1437A2970_2*)(&pArg1->p10));
+        sub_00000001437A2970((Object_1437A2970_2*)(&info->p10));
     }
 }

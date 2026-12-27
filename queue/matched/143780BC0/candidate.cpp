@@ -5,10 +5,10 @@ extern void* g_0000000149AEE740;   // 0x0000000149AEE740
 void sub_0000000141A0DEF0(int);   // 0x0000000141A0DEF0
 
 // 0x0000000143780BC0
-bool sub_0000000143780BC0(void* pArg1, void* pArg2)
+bool sub_0000000143780BC0(void* record, void* detail)
 {
-    void* pLocal1 = g_0000000149AEE740;
+    void* handler = g_0000000149AEE740;
     sub_0000000141A0DEF0(2);
-    void* pLocal2 = pLocal1;
-    return ((bool (*)(void*, void*))pLocal2)(pArg1, pArg2);
+    void* pLocal2 = handler;
+    return ((bool (*)(void*, void*))pLocal2)(record, detail);
 }

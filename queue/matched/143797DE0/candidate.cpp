@@ -3,7 +3,7 @@
 
 
 // 0x0000000143797DE0
-bool sub_0000000143797DE0(void* pArg1)
+bool sub_0000000143797DE0(void* s)
 {
-    return (char)((unsigned char*)pArg1)[0] == 46 && (!(char)((unsigned char*)pArg1)[1] || ((char)((unsigned char*)pArg1)[1] == 46 && !(char)((unsigned char*)pArg1)[2]));
+    return (char)((unsigned char*)s)[0] == 46 && (!(char)((unsigned char*)s)[1] || ((char)((unsigned char*)s)[1] == 46 && !(char)((unsigned char*)s)[2]));
 }

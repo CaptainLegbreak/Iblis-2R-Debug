@@ -16,7 +16,7 @@ extern void* g_000000014826F140;   // 0x000000014826F140
 void sub_000000014379E5F0(void*, void*, void*, void*, void*, void*, void*);   // 0x000000014379E5F0
 
 // 0x000000014379BC90
-void sub_000000014379BC90(void* pArg1, void* pArg2, Object_14379BC90* pArg3)
+void sub_000000014379BC90(void* dst, void* dstLen, Object_14379BC90* v)
 {
-    sub_000000014379E5F0(pArg1, pArg2, g_000000014826F140, &pArg3->n00, &pArg3->n04, &pArg3->n08, &pArg3->n0C);
+    sub_000000014379E5F0(dst, dstLen, g_000000014826F140, &v->n00, &v->n04, &v->n08, &v->n0C);
 }

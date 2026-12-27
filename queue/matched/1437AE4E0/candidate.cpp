@@ -8,13 +8,14 @@ struct Object_1437AE4E0
 };
 
 void sub_00000001437AE7A0(void*, unsigned char);   // 0x00000001437AE7A0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001437AE4E0
-void sub_00000001437AE4E0(Object_1437AE4E0** pArg1)
+void sub_00000001437AE4E0(Object_1437AE4E0** watcher_)
 {
-    Object_1437AE4E0* pLocal1 = *pArg1;
-    if (!pLocal1)
+    Object_1437AE4E0* watcher = *watcher_;
+    if (!watcher)
         return;
-    sub_00000001437AE7A0(pLocal1, !pLocal1->n651 ? true : false);
-    *pArg1 = nullptr;
+    sub_00000001437AE7A0(watcher, !watcher->n651 ? true : false);
+    *watcher_ = nullptr;
 }

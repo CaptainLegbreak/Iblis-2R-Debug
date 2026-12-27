@@ -14,25 +14,26 @@ struct Object_1437A8530
 };
 
 void* sub_00000001437A6CA0(void*, void*, void*);   // 0x00000001437A6CA0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001437A8530
-void* sub_00000001437A8530(Object_1437A8530* pArg1, void* pArg2, long long nArg3)
+void* sub_00000001437A8530(Object_1437A8530* b, void* length, long long i)
 {
     void* pLocal1;
-    if (nArg3 < 0)
+    if (i < 0)
     {
-        long long nLocal2 = 0 - nArg3;
+        long long nLocal2 = 0 - i;
         void* pLocal3;
-        if (pArg2 > nullptr)
+        if (length > nullptr)
         {
-            pArg1->an00[0] = 45;
-            pLocal3 = (char*)pArg2 - 1;
+            b->an00[0] = 45;
+            pLocal3 = (char*)length - 1;
         }
         else
             pLocal3 = nullptr;
-        pLocal1 = &((Object_1437A8530_1*)sub_00000001437A6CA0(&pArg1->n01, pLocal3, (void*)nLocal2))->n01;
+        pLocal1 = &((Object_1437A8530_1*)sub_00000001437A6CA0(&b->n01, pLocal3, (void*)nLocal2))->n01;
     }
     else
-        pLocal1 = sub_00000001437A6CA0(pArg1, pArg2, (void*)nArg3);
+        pLocal1 = sub_00000001437A6CA0(b, length, (void*)i);
     return pLocal1;
 }

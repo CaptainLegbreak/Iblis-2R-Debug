@@ -16,10 +16,10 @@ struct Object_1437A1C20_1
 
 
 // 0x00000001437A1C20
-void sub_00000001437A1C20(Object_1437A1C20_1* pArg1, void* pArg2)
+void sub_00000001437A1C20(Object_1437A1C20_1* pArg1, void* address)
 {
-    Object_1437A1C20* pLocal1 = (Object_1437A1C20*)pArg2;
-    pLocal1->p00 = pArg1->p10;
-    pArg1->p10 = pLocal1;
+    Object_1437A1C20* link = (Object_1437A1C20*)address;
+    link->p00 = pArg1->p10;
+    pArg1->p10 = link;
     ++pArg1->n20;
 }

@@ -14,17 +14,17 @@ struct Object_14378F040_1
 
 
 // 0x000000014378F040
-void* sub_000000014378F040(void* pArg1)
+void* sub_000000014378F040(void* path)
 {
-    unsigned long long nLocal1 = (unsigned long long)pArg1;
-    Object_14378F040_1* pLocal2 = 0;
-    while (((Object_14378F040*)nLocal1)->n00)
+    unsigned long long p = (unsigned long long)path;
+    Object_14378F040_1* sep = 0;
+    while (((Object_14378F040*)p)->n00)
     {
-        if (((Object_14378F040*)nLocal1)->n00 == 47 || ((Object_14378F040*)nLocal1)->n00 == 92)
+        if (((Object_14378F040*)p)->n00 == 47 || ((Object_14378F040*)p)->n00 == 92)
         {
-            pLocal2 = (Object_14378F040_1*)nLocal1;
+            sep = (Object_14378F040_1*)p;
         }
-        ++nLocal1;
+        ++p;
     }
-    return pLocal2 ? &pLocal2->n01 : pArg1;
+    return sep ? &sep->n01 : path;
 }

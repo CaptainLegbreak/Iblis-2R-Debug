@@ -16,18 +16,18 @@ extern char g_0000000149AEEF30[];   // 0x0000000149AEEF30
 extern long long g_000000014BD248D0;   // 0x000000014BD248D0
 
 // 0x0000000143794EE0
-void sub_0000000143794EE0(Object_143794EE0* pArg1)
+void sub_0000000143794EE0(Object_143794EE0* lpSystemTimeAsFileTime)
 {
-    void* pLocal1 = GetProcAddress(GetModuleHandleW((void*)L"kernel32.dll"), (void*)"GetSystemTimePreciseAsFileTime");
-    if (pLocal1)
+    void* function = GetProcAddress(GetModuleHandleW((void*)L"kernel32.dll"), (void*)"GetSystemTimePreciseAsFileTime");
+    if (function)
     {
-        ((void (*)(void*))pLocal1)(pArg1);
-        if (pArg1->n04 || pArg1->n00)
+        ((void (*)(void*))function)(lpSystemTimeAsFileTime);
+        if (lpSystemTimeAsFileTime->n04 || lpSystemTimeAsFileTime->n00)
         {
-            *(long long*)g_0000000149AEEF30 = (long long)pLocal1;
+            *(long long*)g_0000000149AEEF30 = (long long)function;
             return;
         }
     }
     *(long long*)g_0000000149AEEF30 = g_000000014BD248D0;
-    GetSystemTimeAsFileTime(pArg1);
+    GetSystemTimeAsFileTime(lpSystemTimeAsFileTime);
 }

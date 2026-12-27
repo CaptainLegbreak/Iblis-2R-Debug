@@ -33,32 +33,33 @@ bool sub_0000000140388CF0(long long, long long);   // 0x0000000140388CF0
 void* sub_0000000140396220(void*);   // 0x0000000140396220
 int bcWin32Result(int);   // 0x00000001432C7A90
 void sub_00000001437AEBD0(void*, void*);   // 0x00000001437AEBD0
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" __declspec(dllimport) int GetLastError();
 extern "C" __declspec(dllimport) void GetQueuedCompletionStatus(void*, void*, void*, void*, int);
 extern "C" __declspec(dllimport) int ReadDirectoryChangesW(void*, void*, int, int, int, void*, void*, void*);
 
 // 0x00000001437AE5B0
-int sub_00000001437AE5B0(Object_1437AE5B0* pArg1, void* pArg2)
+int sub_00000001437AE5B0(Object_1437AE5B0* watcher, void* pArg2)
 {
 #line 180 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\src\\file_watch.win32.h"
     D2_ASSERT_TEXT(sub_0000000140388CF0((long long)pArg2, g_000000014826FE00), "timeout >= bcDuration_Zero");
-    long long nLocal1 = (long long)sub_0000000140396220(pArg2);
-    unsigned int nLocal2 = (unsigned int)nLocal1;
-    if ((unsigned long long)nLocal2 != nLocal1)
-        nLocal2 = 0xFFFFFFFF;
-    void* pLocal3;
-    void* pLocal4;
-    int nLocal5;
-    GetQueuedCompletionStatus(pArg1->p660, &nLocal5, &pLocal3, &pLocal4, nLocal2);
-    if (pLocal4)
+    long long ms = (long long)sub_0000000140396220(pArg2);
+    unsigned int dwMs = (unsigned int)ms;
+    if ((unsigned long long)dwMs != ms)
+        dwMs = 0xFFFFFFFF;
+    void* key;
+    void* overlapped;
+    int bytes;
+    GetQueuedCompletionStatus(watcher->p660, &bytes, &key, &overlapped, dwMs);
+    if (overlapped)
     {
-        sub_00000001437AEBD0(pArg1, &pArg1->an690[0]);
+        sub_00000001437AEBD0(watcher, &watcher->an690[0]);
         Object_1437AE5B0_1 tLocal6 = {};
-        pArg1->t668 = tLocal6;
-        if (!pArg1->n650)
+        watcher->t668 = tLocal6;
+        if (!watcher->n650)
         {
-            void* pLocal7 = &pArg1->t668;
-            if (!ReadDirectoryChangesW(pArg1->p658, pArg1->an690, 0x1000, pArg1->n618 ? 1 : 0, 27, nullptr, pLocal7, nullptr))
+            void* pLocal7 = &watcher->t668;
+            if (!ReadDirectoryChangesW(watcher->p658, watcher->an690, 0x1000, watcher->n618 ? 1 : 0, 27, nullptr, pLocal7, nullptr))
             {
                 int nLocal8 = bcWin32Result(GetLastError());
                 return nLocal8;

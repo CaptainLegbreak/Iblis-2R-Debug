@@ -30,44 +30,45 @@ int sub_00000001437BF5B0(unsigned char*, unsigned char, unsigned char, unsigned 
 void* sub_00000001437BF690(double);   // 0x00000001437BF690
 void* sub_00000001437BF790(unsigned long long);   // 0x00000001437BF790
 void* sub_00000001437BFC40(void*, void*, int);   // 0x00000001437BFC40
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001437C0500(Object_1437C0500*, unsigned char, unsigned char*);   // 0x00000001437C0500
 bool sub_00000001437C0AD0(void*, int, Object_1437C0AD0*);   // 0x00000001437C0AD0
 
 // 0x00000001437BF1F0
-int sub_00000001437BF1F0(double fArg1, void* pArg2)
+int sub_00000001437BF1F0(double f, void* result)
 {
-    void* pLocal1 = sub_00000001437BF690(fArg1);
-    unsigned char nLocal2 = (unsigned long long)pLocal1 >> 63 & 1 ? true : false;
-    void* pLocal3 = (void*)((long long)pLocal1 & 0xFFFFFFFFFFFFFLL);
-    int nLocal4 = (int)((unsigned long long)pLocal1 >> 52 & 0x7FF);
-    if (nLocal4 == 0x7FF || (!nLocal4 && !pLocal3))
+    void* bits = sub_00000001437BF690(f);
+    unsigned char ieeeSign = (unsigned long long)bits >> 63 & 1 ? true : false;
+    void* ieeeMantissa = (void*)((long long)bits & 0xFFFFFFFFFFFFFLL);
+    int ieeeExponent = (int)((unsigned long long)bits >> 52 & 0x7FF);
+    if (ieeeExponent == 0x7FF || (!ieeeExponent && !ieeeMantissa))
     {
-        return sub_00000001437BF5B0((unsigned char*)pArg2, nLocal2, nLocal4 ? true : false, pLocal3 ? true : false);
+        return sub_00000001437BF5B0((unsigned char*)result, ieeeSign, ieeeExponent ? true : false, ieeeMantissa ? true : false);
     }
-    Object_1437BF1F0 tLocal6;
-    unsigned char nLocal5 = (unsigned char)sub_00000001437C0AD0(pLocal3, nLocal4, (Object_1437C0AD0*)(&tLocal6));
-    if (nLocal5)
+    Object_1437BF1F0 v;
+    unsigned char isSmallInt = (unsigned char)sub_00000001437C0AD0(ieeeMantissa, ieeeExponent, (Object_1437C0AD0*)(&v));
+    if (isSmallInt)
     {
         for (;;)
         {
-            void* pLocal7 = sub_00000001437BF790((unsigned long long)tLocal6.p00);
-            int nLocal8 = *(int*)((char*)&tLocal6 + 0) - *(int*)((char*)&pLocal7 + 0) * 10;
-            if (nLocal8)
+            void* q = sub_00000001437BF790((unsigned long long)v.p00);
+            int r = *(int*)((char*)&v + 0) - *(int*)((char*)&q + 0) * 10;
+            if (r)
             {
                 break;
             }
-            tLocal6.p00 = pLocal7;
-            ++tLocal6.n08;
+            v.p00 = q;
+            ++v.n08;
         }
     }
     else
     {
         Object_1437BF1F0_2 tLocal9;
         Object_1437BF1F0_1 tLocal10;
-        tLocal10 = *(Object_1437BF1F0_1*)sub_00000001437BFC40(&tLocal9, pLocal3, nLocal4);
-        *(Object_1437BF1F0_1*)(&tLocal6) = tLocal10;
+        tLocal10 = *(Object_1437BF1F0_1*)sub_00000001437BFC40(&tLocal9, ieeeMantissa, ieeeExponent);
+        *(Object_1437BF1F0_1*)(&v) = tLocal10;
     }
     Object_1437BF1F0_4 tLocal11;
-    *(Object_1437BF1F0_1*)(&tLocal11) = *(Object_1437BF1F0_1*)(&tLocal6);
-    return sub_00000001437C0500((Object_1437C0500*)(&tLocal11), nLocal2, (unsigned char*)pArg2);
+    *(Object_1437BF1F0_1*)(&tLocal11) = *(Object_1437BF1F0_1*)(&v);
+    return sub_00000001437C0500((Object_1437C0500*)(&tLocal11), ieeeSign, (unsigned char*)result);
 }

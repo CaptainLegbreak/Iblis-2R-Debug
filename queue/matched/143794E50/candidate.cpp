@@ -25,21 +25,21 @@ extern "C" __declspec(dllimport) void* GetCurrentProcess();
 extern "C" __declspec(dllimport) int GetProcessTimes(void*, void*, void*, void*, void*);
 
 // 0x0000000143794E50
-int sub_0000000143794E50(void** pArg1)
+int sub_0000000143794E50(void** systime)
 {
-    Object_143794E50 tLocal1;
-    void* pLocal2;
-    void* pLocal3;
-    Object_143794E50_1 tLocal4;
-    if (!GetProcessTimes(GetCurrentProcess(), &tLocal4, &tLocal1, &pLocal2, &pLocal3))
+    Object_143794E50 exitTime;
+    void* kernelTime;
+    void* userTime;
+    Object_143794E50_1 creationTime;
+    if (!GetProcessTimes(GetCurrentProcess(), &creationTime, &exitTime, &kernelTime, &userTime))
     {
         int nLocal5 = bcInternalResult(3);
         return nLocal5;
     }
-    Object_143794E50_2 tLocal6;
-    tLocal6.n04 = tLocal4.n04;
-    tLocal6.n00 = tLocal4.n00;
-    void* pLocal7 = sub_00000001437AA8D0((void*)*(long long*)&tLocal6);
-    *pArg1 = pLocal7;
+    Object_143794E50_2 i;
+    i.n04 = creationTime.n04;
+    i.n00 = creationTime.n00;
+    void* pLocal7 = sub_00000001437AA8D0((void*)*(long long*)&i);
+    *systime = pLocal7;
     return g_000000014826FEB8;
 }

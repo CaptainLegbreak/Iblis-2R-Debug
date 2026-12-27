@@ -15,7 +15,7 @@ struct Object_14379BAC0
 void sub_000000014379E8F0(void*, void*, void*, void*, void*, void*, void*);   // 0x000000014379E8F0
 
 // 0x000000014379BAC0
-void sub_000000014379BAC0(void* pArg1, void* pArg2, Object_14379BAC0* pArg3)
+void sub_000000014379BAC0(void* dst, void* dstLen, Object_14379BAC0* v)
 {
-    sub_000000014379E8F0(pArg1, pArg2, (void*)"bcMtx44{ .cx = {}, .cy = {}, .cz = {}, .cw = {} }", &pArg3->n00, &pArg3->n10, &pArg3->n20, &pArg3->n30);
+    sub_000000014379E8F0(dst, dstLen, (void*)"bcMtx44{ .cx = {}, .cy = {}, .cz = {}, .cw = {} }", &v->n00, &v->n10, &v->n20, &v->n30);
 }

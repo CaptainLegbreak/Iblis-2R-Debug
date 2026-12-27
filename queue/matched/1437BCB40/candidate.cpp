@@ -19,45 +19,45 @@ struct Object_1437BCB40_2
 int sub_00000001437B1E20(char);   // 0x00000001437B1E20
 
 // 0x00000001437BCB40
-int sub_00000001437BCB40(unsigned char nArg1, unsigned long long nArg2, Object_1437BCB40_2* pArg3, unsigned int nArg4, unsigned char nArg5, Object_1437BCB40* pArg6)
+int sub_00000001437BCB40(unsigned char c, unsigned long long s, Object_1437BCB40_2* end, unsigned int base, unsigned char negate, Object_1437BCB40* rangeError)
 {
-    short nLocal1 = 0;
+    short result = 0;
     for (;;)
     {
-        unsigned int nLocal2 = sub_00000001437B1E20((char)nArg1);
-        if (nLocal2 >= nArg4)
+        unsigned int digit = sub_00000001437B1E20((char)c);
+        if (digit >= base)
         {
             break;
         }
-        short nLocal3 = nLocal1;
-        nLocal1 = (short)((unsigned short)nLocal1 * nArg4 + nLocal2);
-        if (nLocal1 < nLocal3)
+        short nLocal3 = result;
+        result = (short)((unsigned short)result * base + digit);
+        if (result < nLocal3)
         {
-            pArg6->n00 = 1;
+            rangeError->n00 = 1;
         }
-        unsigned char nLocal4 = ((Object_1437BCB40_1*)nArg2)->n00;
-        ++nArg2;
-        nArg1 = nLocal4;
+        unsigned char nLocal4 = ((Object_1437BCB40_1*)s)->n00;
+        ++s;
+        c = nLocal4;
     }
-    if (pArg3)
+    if (end)
     {
-        pArg3->n00 = nArg2 - 1;
+        end->n00 = s - 1;
     }
-    if (pArg6->n00)
+    if (rangeError->n00)
     {
-        short nLocal5 = nLocal1;
-        if (nArg5)
+        short nLocal5 = result;
+        if (negate)
         {
-            nLocal1 = -0x8000;
+            result = -0x8000;
         }
         else
         {
-            nLocal1 = 0x7FFF;
+            result = 0x7FFF;
         }
-        if (nLocal5 == nLocal1)
+        if (nLocal5 == result)
         {
-            pArg6->n00 = 0;
+            rangeError->n00 = 0;
         }
     }
-    return (unsigned short)nLocal1;
+    return (unsigned short)result;
 }

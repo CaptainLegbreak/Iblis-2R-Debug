@@ -27,9 +27,9 @@ struct Object_14379F840
 };
 
 // 0x000000014379F840
-void sub_000000014379F840(Object_14379F840_1* pArg1, Object_14379F840* pArg2)
+void sub_000000014379F840(Object_14379F840_1* pArg1, Object_14379F840* block)
 {
-    void* pLocal1 = pArg2->p28;
-    pArg1->p00->Slot4(pLocal1);
+    void* allocation = block->p28;
+    pArg1->p00->Slot4(allocation);
     pArg1->n8C -= pArg1->n0C;
 }

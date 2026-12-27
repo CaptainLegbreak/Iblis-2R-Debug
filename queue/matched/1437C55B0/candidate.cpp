@@ -9,21 +9,21 @@ struct Object_1437C55B0
 void* sub_00000001437C31D0(char);   // 0x00000001437C31D0
 
 // 0x00000001437C55B0
-void* sub_00000001437C55B0(unsigned char* pArg1, long long nArg2, Object_1437C55B0** pArg3, unsigned char* pArg4)
+void* sub_00000001437C55B0(unsigned char* src, long long len, Object_1437C55B0** n, unsigned char* overflow)
 {
-    Object_1437C55B0* pLocal1 = nullptr;
-    *pArg4 = 0;
-    unsigned char* pLocal2 = pArg1;
-    for (unsigned char* pLocal3 = (unsigned char*)((long long)pLocal2 + nArg2); pLocal2 < pLocal3; ++pLocal2)
+    Object_1437C55B0* u = nullptr;
+    *overflow = 0;
+    unsigned char* s = src;
+    for (unsigned char* e = (unsigned char*)((long long)s + len); s < e; ++s)
     {
-        Object_1437C55B0* pLocal4 = (Object_1437C55B0*)sub_00000001437C31D0(*pLocal2);
-        if (pLocal4 >= (Object_1437C55B0*)10)
+        Object_1437C55B0* d = (Object_1437C55B0*)sub_00000001437C31D0(*s);
+        if (d >= (Object_1437C55B0*)10)
             break;
-        pLocal4 = &pLocal4[(long long)pLocal1];
-        if (pLocal4 < pLocal1)
-            *pArg4 = 1;
-        pLocal1 = pLocal4;
+        d = &d[(long long)u];
+        if (d < u)
+            *overflow = 1;
+        u = d;
     }
-    *pArg3 = pLocal1;
-    return (void*)((long long)pLocal2 - (long long)pArg1);
+    *n = u;
+    return (void*)((long long)s - (long long)src);
 }

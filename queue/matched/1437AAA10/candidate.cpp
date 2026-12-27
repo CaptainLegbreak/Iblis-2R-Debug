@@ -17,17 +17,17 @@ void* sub_00000001437AB470(void*, void*, void*);   // 0x00000001437AB470
 void* sub_00000001437AB4B0(void*, void*, void*, void*, void*);   // 0x00000001437AB4B0
 
 // 0x00000001437AAA10
-void* sub_00000001437AAA10(void* pArg1, void* pArg2, void* pArg3, void* pArg4)
+void* sub_00000001437AAA10(void* dst, void* len, void* i, void* f)
 {
     void* pLocal1;
-    if (pArg4 > (void*)1)
+    if (f > (void*)1)
     {
         Object_1437AAA10 tLocal2;
-        void* pLocal3 = &((Object_1437AAA10_1*)sub_00000001437AB2D0(&tLocal2, &pArg4))->n01;
+        void* pLocal3 = &((Object_1437AAA10_1*)sub_00000001437AB2D0(&tLocal2, &f))->n01;
         unsigned char nLocal4 = 46;
-        pLocal1 = sub_00000001437AB4B0(&pArg1, pArg2, &pArg3, &nLocal4, &pLocal3);
+        pLocal1 = sub_00000001437AB4B0(&dst, len, &i, &nLocal4, &pLocal3);
     }
     else
-        pLocal1 = sub_00000001437AB470(&pArg1, pArg2, &pArg3);
+        pLocal1 = sub_00000001437AB470(&dst, len, &i);
     return pLocal1;
 }

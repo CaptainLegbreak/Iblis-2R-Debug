@@ -3,8 +3,8 @@
 extern "C" __declspec(dllimport) int TryEnterCriticalSection(void*);
 
 // 0x0000000143795530
-bool sub_0000000143795530(void* pArg1)
+bool sub_0000000143795530(void* m)
 {
-    void* pLocal1 = pArg1;
-    return TryEnterCriticalSection(pLocal1) != 0;
+    void* cs = m;
+    return TryEnterCriticalSection(cs) != 0;
 }

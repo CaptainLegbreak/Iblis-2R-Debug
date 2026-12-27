@@ -2,9 +2,9 @@
 #include <cstring>
 
 // 0x00000001437BF690
-void* sub_00000001437BF690(double dArg1)
+void* sub_00000001437BF690(double d)
 {
-    void* pLocal1 = nullptr;
-    memcpy(&pLocal1, (const void*)(&dArg1), 8);
-    return pLocal1;
+    void* bits = nullptr;
+    memcpy(&bits, (const void*)(&d), 8);
+    return bits;
 }

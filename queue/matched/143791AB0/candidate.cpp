@@ -12,9 +12,9 @@ extern int g_000000014826FEB8;   // 0x000000014826FEB8
 int bcWin32Result(int);   // 0x00000001432C7A90
 
 // 0x0000000143791AB0
-int sub_0000000143791AB0(Object_143791AB0* pArg1)
+int sub_0000000143791AB0(Object_143791AB0* file)
 {
-    if (!FlushFileBuffers(pArg1->p00))
+    if (!FlushFileBuffers(file->p00))
     {
         int nLocal1 = bcWin32Result(GetLastError());
         return nLocal1;

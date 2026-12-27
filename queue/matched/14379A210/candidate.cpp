@@ -16,14 +16,16 @@ struct Object_14379A210_1
 };
 
 __m128 sub_000000014046D2F0(void*);   // 0x000000014046D2F0
+// iblis: differs the types here are placeholders, and the code is the same
 void* bcMtx44_LH_View(void*, void*, void*, void*);   // 0x000000014379A310
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014379A210
-void* sub_000000014379A210(void* pArg1, void* pArg2, void* pArg3, void* pArg4)
+void* sub_000000014379A210(void* pArg1, void* pos, void* forward, void* up)
 {
-    __m128 nLocal1 = sub_000000014046D2F0(pArg4);
-    __m128 nLocal2 = sub_000000014046D2F0(pArg3);
-    __m128 nLocal3 = sub_000000014046D2F0(pArg2);
+    __m128 nLocal1 = sub_000000014046D2F0(up);
+    __m128 nLocal2 = sub_000000014046D2F0(forward);
+    __m128 nLocal3 = sub_000000014046D2F0(pos);
     __m128 nLocal4 = nLocal1;
     __m128 nLocal5 = nLocal2;
     __m128 nLocal6 = nLocal3;

@@ -4,8 +4,8 @@ void* sub_00000001437B0620(void*, void*, void*, void*, void*, void*, void*);   /
 int sub_00000001437B06E0(int);   // 0x00000001437B06E0
 
 // 0x00000001437AFB70
-void* sub_00000001437AFB70(void* pArg1, void* pArg2, int nArg3)
+void* sub_00000001437AFB70(void* dst, void* len, int result)
 {
-    int nLocal1 = sub_00000001437B06E0(nArg3);
-    return sub_00000001437B0620(&pArg1, pArg2, (void*)"{ 0x", &nLocal1, (void*)", \"", &nArg3, (void*)"\" }");
+    int nLocal1 = sub_00000001437B06E0(result);
+    return sub_00000001437B0620(&dst, len, (void*)"{ 0x", &nLocal1, (void*)", \"", &result, (void*)"\" }");
 }

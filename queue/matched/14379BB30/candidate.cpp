@@ -13,7 +13,7 @@ struct Object_14379BB30
 void sub_000000014379E7F0(void*, void*, void*, void*, void*, void*);   // 0x000000014379E7F0
 
 // 0x000000014379BB30
-void sub_000000014379BB30(void* pArg1, void* pArg2, Object_14379BB30* pArg3)
+void sub_000000014379BB30(void* dst, void* dstLen, Object_14379BB30* v)
 {
-    sub_000000014379E7F0(pArg1, pArg2, (void*)"bcPQSTransform{ .p = {}, .q = {}, .s = {} }", &pArg3->n00, &pArg3->n10, &pArg3->n20);
+    sub_000000014379E7F0(dst, dstLen, (void*)"bcPQSTransform{ .p = {}, .q = {}, .s = {} }", &v->n00, &v->n10, &v->n20);
 }

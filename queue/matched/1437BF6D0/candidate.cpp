@@ -1,7 +1,7 @@
 #include <intrin.h>
 
 // 0x00000001437BF6D0
-unsigned long long sub_00000001437BF6D0(unsigned long long nArg1, unsigned long long nArg2, unsigned long long* pArg3)
+unsigned long long sub_00000001437BF6D0(unsigned long long a, unsigned long long b, unsigned long long* productHi)
 {
-    return _umul128(nArg1, nArg2, pArg3);
+    return _umul128(a, b, productHi);
 }

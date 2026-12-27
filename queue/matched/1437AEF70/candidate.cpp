@@ -14,37 +14,38 @@ void sub_00000001403D4E20(void*);   // 0x00000001403D4E20
 void* sub_00000001419F6840(void*);   // 0x00000001419F6840
 void sub_00000001419F7AB0(void*, void*);   // 0x00000001419F7AB0
 int sub_00000001437AE5B0(void*, void*);   // 0x00000001437AE5B0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001437AE820(Object_1437AE820*);   // 0x00000001437AE820
 void* sub_00000001437AF870(void*, void*);   // 0x00000001437AF870
 bool sub_00000001437AF8A0(void*);   // 0x00000001437AF8A0
 int bcInternalResult(int);   // 0x00000001437C57A0
 
 // 0x00000001437AEF70
-int sub_00000001437AEF70(Object_1437AE820** pArg1, void* pArg2, void* pArg3)
+int sub_00000001437AEF70(Object_1437AE820** watcher_, void* callback, void* timeout)
 {
-    Object_1437AE820* pLocal1 = *pArg1;
-    if (!pLocal1)
+    Object_1437AE820* watcher = *watcher_;
+    if (!watcher)
     {
         int nLocal2 = bcInternalResult(2);
         int nLocal3 = nLocal2;
-        sub_00000001403D4E20(pArg2);
+        sub_00000001403D4E20(callback);
         return nLocal3;
     }
-    if (sub_00000001437AF8A0(&pLocal1->n620))
+    if (sub_00000001437AF8A0(&watcher->n620))
     {
         int nLocal4 = bcInternalResult(2);
         int nLocal5 = nLocal4;
-        sub_00000001403D4E20(pArg2);
+        sub_00000001403D4E20(callback);
         return nLocal5;
     }
-    sub_00000001419F7AB0(&pLocal1->n620, sub_00000001419F6840(pArg2));
-    pLocal1->n651 = 1;
-    int nLocal6 = sub_00000001437AE5B0(pLocal1, pArg3);
-    pLocal1->n651 = 0;
-    sub_00000001437AF870(&pLocal1->n620, nullptr);
-    if (pLocal1->n650)
-        sub_00000001437AE820(pLocal1);
-    int nLocal7 = nLocal6;
-    sub_00000001403D4E20(pArg2);
+    sub_00000001419F7AB0(&watcher->n620, sub_00000001419F6840(callback));
+    watcher->n651 = 1;
+    int result = sub_00000001437AE5B0(watcher, timeout);
+    watcher->n651 = 0;
+    sub_00000001437AF870(&watcher->n620, nullptr);
+    if (watcher->n650)
+        sub_00000001437AE820(watcher);
+    int nLocal7 = result;
+    sub_00000001403D4E20(callback);
     return nLocal7;
 }

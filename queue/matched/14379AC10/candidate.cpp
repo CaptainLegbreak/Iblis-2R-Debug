@@ -12,11 +12,11 @@ struct Object_14379AC10
 __m128 bcVecSet(float, float, float, float);   // 0x00000001408A7690
 
 // 0x000000014379AC10
-void* bcMtx44_RH_Ortho(void* pArg1, float fArg2, float fArg3, float fArg4, float fArg5, float fArg6, float fArg7)
+void* bcMtx44_RH_Ortho(void* pArg1, float minx, float maxx, float miny, float maxy, float znear, float zfar)
 {
-    float fLocal1 = fArg3 - fArg2;
-    float fLocal2 = fArg5 - fArg4;
-    __m128 aLocal3[] = { bcVecSet(2.0f / fLocal1, 0.0f, 0.0f, 0.0f), bcVecSet(0.0f, 2.0f / fLocal2, 0.0f, 0.0f), bcVecSet(0.0f, 0.0f, 1.0f / (fArg6 - fArg7), 0.0f), bcVecSet(-(fArg2 + fArg3) / fLocal1, -(fArg4 + fArg5) / fLocal2, fArg6 / (fArg6 - fArg7), 1.0f) };
+    float w = maxx - minx;
+    float fLocal2 = maxy - miny;
+    __m128 aLocal3[] = { bcVecSet(2.0f / w, 0.0f, 0.0f, 0.0f), bcVecSet(0.0f, 2.0f / fLocal2, 0.0f, 0.0f), bcVecSet(0.0f, 0.0f, 1.0f / (znear - zfar), 0.0f), bcVecSet(-(minx + maxx) / w, -(miny + maxy) / fLocal2, znear / (znear - zfar), 1.0f) };
     *(Object_14379AC10*)pArg1 = *(Object_14379AC10*)aLocal3;
     return pArg1;
 }

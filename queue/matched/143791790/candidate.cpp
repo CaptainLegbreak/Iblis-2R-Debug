@@ -6,10 +6,10 @@ extern "C" __declspec(dllimport) int GetLastError();
 extern "C" __declspec(dllimport) int SetFilePointerEx(void*, void*, int, int);
 
 // 0x0000000143791790
-int sub_0000000143791790(void** pArg1, void* pArg2)
+int sub_0000000143791790(void** file, void* offset)
 {
-    void* pLocal1 = pArg2;
-    if (!SetFilePointerEx(*pArg1, pLocal1, 0, 0))
+    void* liDistanceToMove = offset;
+    if (!SetFilePointerEx(*file, liDistanceToMove, 0, 0))
     {
         int nLocal2 = bcWin32Result(GetLastError());
         return nLocal2;

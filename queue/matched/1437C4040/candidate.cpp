@@ -19,61 +19,61 @@ struct Object_1437C4040_2
 void* sub_00000001437C52B0(unsigned char*, long long, unsigned int*, unsigned char*);   // 0x00000001437C52B0
 
 // 0x00000001437C4040
-void* sub_00000001437C4040(void* pArg1, void* pArg2, Object_1437C4040* pArg3, Object_1437C4040_1* pArg4)
+void* sub_00000001437C4040(void* src, void* len, Object_1437C4040* n, Object_1437C4040_1* clamped)
 {
-    int nLocal1 = 0;
-    int nLocal2 = -1;
-    int nLocal3 = 0x7FFFFFFF;
-    int nLocal4 = (int)0x80000000;
-    int nLocal5 = 0;
-    int nLocal6 = -1;
-    pArg3->n00 = 0;
-    pArg4->n00 = 0;
-    unsigned long long nLocal7 = 0;
-    while ((void*)nLocal7 < pArg2 && ((Object_1437C4040_2*)((char*)pArg1 + nLocal7))->n00 <= 32)
+    int ulo = 0;
+    int uhi = -1;
+    int shi = 0x7FFFFFFF;
+    int slo = (int)0x80000000;
+    int lo = 0;
+    int hi = -1;
+    n->n00 = 0;
+    clamped->n00 = 0;
+    unsigned long long i = 0;
+    while ((void*)i < len && ((Object_1437C4040_2*)((char*)src + i))->n00 <= 32)
     {
-        ++nLocal7;
+        ++i;
     }
-    if ((void*)nLocal7 >= pArg2)
-    {
-        return 0;
-    }
-    bool nLocal8 = ((Object_1437C4040_2*)((char*)pArg1 + nLocal7))->n00 == 45;
-    nLocal7 += (long long)(int)(nLocal8 || ((Object_1437C4040_2*)((char*)pArg1 + nLocal7))->n00 == 43);
-    unsigned char nLocal10;
-    unsigned int nLocal9;
-    pArg2 = sub_00000001437C52B0((unsigned char*)((char*)pArg1 + nLocal7), (long long)((char*)pArg2 - nLocal7), &nLocal9, &nLocal10);
-    if (!pArg2)
+    if ((void*)i >= len)
     {
         return 0;
     }
-    if (nLocal8)
+    bool negative = ((Object_1437C4040_2*)((char*)src + i))->n00 == 45;
+    i += (long long)(int)(negative || ((Object_1437C4040_2*)((char*)src + i))->n00 == 43);
+    unsigned char overflow;
+    unsigned int u;
+    len = sub_00000001437C52B0((unsigned char*)((char*)src + i), (long long)((char*)len - i), &u, &overflow);
+    if (!len)
+    {
+        return 0;
+    }
+    if (negative)
     {
         unsigned int nLocal11;
-        if (!nLocal10 && nLocal9 <= 0)
+        if (!overflow && u <= 0)
         {
-            nLocal11 = 0 - nLocal9;
+            nLocal11 = 0 - u;
         }
         else
         {
-            pArg4->n00 = 1;
+            clamped->n00 = 1;
             nLocal11 = 0;
         }
-        pArg3->n00 = nLocal11;
+        n->n00 = nLocal11;
     }
     else
     {
         unsigned int nLocal12;
-        if (!nLocal10 && nLocal9 <= 0xFFFFFFFF)
+        if (!overflow && u <= 0xFFFFFFFF)
         {
-            nLocal12 = nLocal9;
+            nLocal12 = u;
         }
         else
         {
-            pArg4->n00 = 1;
+            clamped->n00 = 1;
             nLocal12 = 0xFFFFFFFF;
         }
-        pArg3->n00 = nLocal12;
+        n->n00 = nLocal12;
     }
-    return (char*)pArg2 + nLocal7;
+    return (char*)len + i;
 }
