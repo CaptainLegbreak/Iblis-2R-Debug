@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014536A1D0",
+ "target": "OsTlsGetValue",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014536A1D0"
+ ],
+ "imports": {},
+ "source_sha256": "8d217ed8d283727a082a9cba3e7798eb3099bb3438ad19a16c82b6b65f90f6ab",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:07:22",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

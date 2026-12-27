@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437E99C0",
+ "target": "sGetLogicalAddress",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437E99C0"
+ ],
+ "imports": {},
+ "source_sha256": "69764604e0a585f6fa7ae1534c98bf0a7b582456d652106bfb0632de17bed303",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:07:10",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

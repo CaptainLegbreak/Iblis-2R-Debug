@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437C62F0",
+ "target": "bcString::Assign",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437C62F0"
+ ],
+ "imports": {},
+ "source_sha256": "2c254576c51e428c09f0d229862e3b7886c40c95de862faf1d19d1bd7355f0d4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 20:06:59",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

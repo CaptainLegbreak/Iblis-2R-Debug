@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437D9790",
+ "target": "MakeDirectory",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437D9790"
+ ],
+ "imports": {},
+ "source_sha256": "e8a53a1ccceff92bdd9d62ad711c641a07a5e7ea71f776687f50bba478bf894e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:07:04",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

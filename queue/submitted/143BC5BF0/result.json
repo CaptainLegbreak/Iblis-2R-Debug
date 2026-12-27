@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143BC5BF0",
+ "target": "google::protobuf::StartupProtobufLibrary",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BC5BF0"
+ ],
+ "imports": {},
+ "source_sha256": "ade41946a9f2433cf13be26ee176ad99e57dbeaf92cf5c19ed427a6f3ce39d11",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:07:14",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

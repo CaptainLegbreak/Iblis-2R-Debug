@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437DF640",
+ "target": "SortUppercaseEquivalent",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437DF640"
+ ],
+ "imports": {},
+ "source_sha256": "e6d6a3de4f8f1d32a3964a0120bef2582c3e7a6cb6b6ed914ea17dd9a93cca0e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 20:07:06",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

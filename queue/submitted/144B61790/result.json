@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144B61790",
+ "target": "bgs::protocol::account::v1::GameSessionInfo::MergePartialFromCodedStream",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144B61790"
+ ],
+ "imports": {},
+ "source_sha256": "855c5d747d8a93c2179be60aff1cf4a905f0958b15fd626e1de761adb524c52e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:07:20",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

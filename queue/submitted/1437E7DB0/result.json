@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437E7DB0",
+ "target": "CDbgHelpDll::Load",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437E7DB0"
+ ],
+ "imports": {},
+ "source_sha256": "eb10dd01ba0ca88d0a170ef427612d75c7cc569d88a5504a3731504677040266",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:07:09",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143BCD580",
+ "target": "google::protobuf::io::CodedInputStream::Advance",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCD580"
+ ],
+ "imports": {},
+ "source_sha256": "4b8781dd3903bb12f57cea4c2cfc1c429a4f3070cc7ba2da970aaead11755a66",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:07:14",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

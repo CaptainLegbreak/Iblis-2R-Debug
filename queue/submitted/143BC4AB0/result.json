@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143BC4AB0",
+ "target": "google::protobuf::internal::RepeatedPtrFieldBase::Reserve",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BC4AB0"
+ ],
+ "imports": {},
+ "source_sha256": "65bc3ae0f552ba58a99231859023d867c782bf6bad45950030af1641c78613b3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:07:14",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

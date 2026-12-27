@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001459EF290",
+ "target": "SBigSquare",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001459EF290"
+ ],
+ "imports": {},
+ "source_sha256": "cc86166f94151ff8ffb0ab76cbc3ad2c888024453b778fb68e63ecaf3a37d02d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:07:24",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

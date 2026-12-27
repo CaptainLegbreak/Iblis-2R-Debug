@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143BC6A10",
+ "target": "google::protobuf::internal::FunctionClosure0::Run",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BC6A10"
+ ],
+ "imports": {},
+ "source_sha256": "4e4c70aa0b1a727140e8c1d70668648149b9251019737369f23fb787e74218c2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:07:14",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

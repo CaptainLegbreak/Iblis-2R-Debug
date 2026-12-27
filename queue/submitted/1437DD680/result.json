@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437DD680",
+ "target": "SStrToFloat",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437DD680",
+  "0x00000001437E1A80"
+ ],
+ "imports": {},
+ "source_sha256": "a1e5c8eee6abfcbb063e669b13bd13736dbc06b38eb882aec2ba5a5166e029ef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:07:06",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

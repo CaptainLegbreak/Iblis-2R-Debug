@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437DA240",
+ "target": "SErrDisplayErrorV",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437DA240"
+ ],
+ "imports": {},
+ "source_sha256": "bbafb1d77e850d586b8cd27945f6cc52b836e4ee06210b8fd682c297ab51cf1f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:07:05",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437E8E00",
+ "target": "sLogComputerName",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437E8E00"
+ ],
+ "imports": {},
+ "source_sha256": "4e827dff658a500492a015353b0f03eb0c7159ab75b638ec987ec056a2f073cb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 20:07:10",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014530B0B0",
+ "target": "tact::VFSOverlayImpl::AttachmentIterator::GetInfo",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014530B0B0"
+ ],
+ "imports": {},
+ "source_sha256": "6eea91c30b01f15175f1237f682027f7199ff0bf59998e20668b425abbadcac2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 20:07:21",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437AAA10",
+ "target": "_bcDecimalToString",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437AAA10"
+ ],
+ "imports": {},
+ "source_sha256": "c7e5b54902d1844f84679bbbf975f6628b3c2e9a06e6ef3aec00a770bc1b3971",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:06:56",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

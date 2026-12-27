@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437ACDA0",
+ "target": "bcEncodeBase64",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437ACDA0"
+ ],
+ "imports": {},
+ "source_sha256": "8a4d2773bc7e71598e2877decea6839daef7f58615f2b6a1611291d6a93aa261",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:06:57",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437D00C0",
+ "target": "_bcGetTitleWideString",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437D00C0"
+ ],
+ "imports": {},
+ "source_sha256": "0cc96aaf95f2e8e7d99aeb91c3187350d01d3e7da51baf7946882e3afd1969fd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:07:00",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

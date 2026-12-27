@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437DF4D0",
+ "target": "StripUppercaseAccent",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437DF4D0"
+ ],
+ "imports": {},
+ "source_sha256": "45539550204bc58a25a36f4e45807585f08c3e4c078035f2798c412d77071841",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:07:06",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

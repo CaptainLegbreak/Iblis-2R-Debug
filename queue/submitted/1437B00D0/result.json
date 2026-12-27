@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437B00D0",
+ "target": "bcPosixErrorToString",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437B00D0"
+ ],
+ "imports": {},
+ "source_sha256": "793af0c362b29f76040e22c0d1a1b8443c360163d30d9418b3634ccf7913f9e2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:06:58",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

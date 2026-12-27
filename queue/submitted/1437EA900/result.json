@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437EA900",
+ "target": "sLogDbgHelpStackTrace",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437EA900"
+ ],
+ "imports": {},
+ "source_sha256": "3cf8021c4a6d55e5bb9189c73af7cc4868d90cfc818c7d28afb59478765bea52",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 20:07:11",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

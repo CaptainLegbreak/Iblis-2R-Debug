@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000144BB5830",
+ "target": "google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000144BB5830"
+ ],
+ "imports": {},
+ "source_sha256": "4c32a0c0427576ef3b9ab6c813a5765776ab360af8953c167584816701aff145",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:07:21",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437C2070",
+ "target": "bcIsRemoteDesktopSession",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437C2070"
+ ],
+ "imports": {},
+ "source_sha256": "0ca13b1f3f6128d2c77eab1b45242e421c13bd8cd3dc1caef742d3f80b7caa34",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:06:59",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

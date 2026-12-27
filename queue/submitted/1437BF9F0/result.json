@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437BF9F0",
+ "target": "mulShiftAll",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437BF9F0"
+ ],
+ "imports": {},
+ "source_sha256": "b4424c2d9606fb462bc7c94e05235be69065ec6c513a1e9e536d3f33656a164f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:06:59",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

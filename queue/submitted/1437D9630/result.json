@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437D9630",
+ "target": "UndecorateObjectName",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437D9630"
+ ],
+ "imports": {},
+ "source_sha256": "d7ea0c21a3b6b1606e764bcbdf424686c006ac1b59872fca3b90dd48f8fe3774",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:07:04",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

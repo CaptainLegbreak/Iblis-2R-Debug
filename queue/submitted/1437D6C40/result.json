@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437D6C40",
+ "target": "SErrClearFrameEx",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437D6C40"
+ ],
+ "imports": {},
+ "source_sha256": "2b98d54457f9ab4c2508fef1ad0586c58eb6611a0f522a2564f19b50fe135dcd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:07:03",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

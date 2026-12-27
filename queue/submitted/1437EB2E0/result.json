@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437EB2E0",
+ "target": "sUnwindThreadStackTrace",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437EB2E0",
+  "0x0000000145B4E98F"
+ ],
+ "imports": {},
+ "source_sha256": "68a008914b26ac2d7c3797a214c2222efb7bda643e78890a45de8aad26800202",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:07:11",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437EB870",
+ "target": "sLogContextRegisters",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437EB870"
+ ],
+ "imports": {},
+ "source_sha256": "4a28a982aa1b308d9cad5945d414d8dcc53d4be468ef04195ce13a7563712f01",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 20:07:12",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437EA280",
+ "target": "sSymInitialize",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437EA280"
+ ],
+ "imports": {},
+ "source_sha256": "78e8e51d5f878ba7c030e75e48286d1e4cd2b1f6a6b78929baf665eb07e1b1e4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:07:11",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

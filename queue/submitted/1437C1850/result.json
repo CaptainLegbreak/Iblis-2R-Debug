@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437C1850",
+ "target": "bcFreeLibrary",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437C1850"
+ ],
+ "imports": {},
+ "source_sha256": "cfdbfd3589e49a695b8bd18ab76bdca837224fa16a474813f9fc27d9e732bb14",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:06:59",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

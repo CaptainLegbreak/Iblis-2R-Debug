@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437EB430",
+ "target": "sLogManualStackTrace",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437EB430"
+ ],
+ "imports": {},
+ "source_sha256": "703b8b1b3938da2e3b40cef4ca4f104840678c3f7da2bc45f7c5dff684e69271",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 20:07:11",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

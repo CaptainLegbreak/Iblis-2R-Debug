@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143BCE1B0",
+ "target": "google::protobuf::io::CodedOutputStream::WriteVarint32ToArray",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143BCE1B0"
+ ],
+ "imports": {},
+ "source_sha256": "6a520d7c9a1b10e096eda188dbbe98b5188a9098517387f65a1f8070625d7f9a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:07:14",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

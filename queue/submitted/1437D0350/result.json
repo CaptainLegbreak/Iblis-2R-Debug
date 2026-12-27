@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437D0350",
+ "target": "_bcHideMainWindowEnumThreadWndProc",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437D0350"
+ ],
+ "imports": {},
+ "source_sha256": "923b6ffc2db7702b245bd5030293a9f39bb531598798e48105e8155cd7fed0ef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:07:01",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

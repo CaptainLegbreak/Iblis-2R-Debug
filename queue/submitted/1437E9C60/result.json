@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437E9C60",
+ "target": "sDbgHelpGetStackFrameInfo",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437E9C60"
+ ],
+ "imports": {},
+ "source_sha256": "cb1140e670b7d86591e94c764b7f8c4939be56a008c1ed10a86d3718b3f1f602",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 20:07:11",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}
