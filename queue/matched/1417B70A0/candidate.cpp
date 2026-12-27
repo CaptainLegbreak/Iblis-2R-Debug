@@ -30,13 +30,18 @@ void* sub_0000000141079F10(void*, int);   // 0x0000000141079F10
 void* sub_00000001413D2300(void*);   // 0x00000001413D2300
 void sub_00000001417BE3D0(void*, void*);   // 0x00000001417BE3D0
 
+extern Object_1417B70A0 g_0000000145FE0AB0;   // 0x0000000145FE0AB0
+// iblis: differs the types here are placeholders, and the code is the same
+extern Object_1417B70A0 g_0000000145FE0AC0;   // 0x0000000145FE0AC0
+extern Object_1417B70A0_2 g_0000000145FE0B00;   // 0x0000000145FE0B00
+
 // 0x00000001417B70A0
 void* sub_00000001417B70A0(Object_1417B70A0_3* pArg1, int nArg2)
 {
     Object_1417B70A0_1 tLocal1;
-    *(Object_1417B70A0*)(&tLocal1) = *(Object_1417B70A0*)(void*)"";
-    *(Object_1417B70A0_2*)(&tLocal1.n0C) = *(Object_1417B70A0_2*)(void*)"";
-    *(Object_1417B70A0*)(&tLocal1.n1C) = *(Object_1417B70A0*)(void*)"";
+    *(Object_1417B70A0*)(&tLocal1) = g_0000000145FE0AB0;
+    *(Object_1417B70A0_2*)(&tLocal1.n0C) = g_0000000145FE0B00;
+    *(Object_1417B70A0*)(&tLocal1.n1C) = g_0000000145FE0AC0;
     void* pLocal2 = &pArg1->n48;
     sub_00000001417BE3D0(pLocal2, &tLocal1);
     sub_0000000141079F10(pArg1, nArg2);

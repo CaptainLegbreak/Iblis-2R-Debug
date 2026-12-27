@@ -322,8 +322,8 @@ extern char g_000000014AFC6518[];   // 0x000000014AFC6518
 void* ZoneScoped(Object_14033A3B0*, void*, unsigned char);   // 0x000000014033A3B0
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void* sub_0000000140388AC0(float, Object_140388AC0_1*);   // 0x0000000140388AC0
-void sub_00000001403965F0(void*);   // 0x00000001403965F0
-bool sub_00000001403975D0(void*);   // 0x00000001403975D0
+void clear(void*);   // 0x00000001403965F0
+bool empty(void*);   // 0x00000001403975D0
 void* sub_000000014041CDC0(Object_14041CDC0_1*, Object_14041CDC0_2*);   // 0x000000014041CDC0
 int bcAlignUp(int, int);   // 0x00000001410173A0
 void* sub_0000000141024AF0(Object_141024AF0*);   // 0x0000000141024AF0
@@ -385,6 +385,7 @@ void Render_1431219F0(Object_1431219F0_2*, void*);   // 0x00000001431219F0
 void Render_14312CC80(Object_14312CC80_2*, void*);   // 0x000000014312CC80
 namespace SMAAPass { 
 void Render(void*, void*, void*);   // 0x0000000143132CE0
+// iblis: differs the types here are placeholders, and the code is the same
 }
 void Render_143138A10(Object_143138A10_2*, Object_143138A10_1*);   // 0x0000000143138A10
 void sub_0000000143154940(Object_143154940_9*, Object_143154940*, Object_143154940_2*, Object_143154940_5*, Object_143154940_4*, Object_143154940_6*, Object_143154940_7*, void*, unsigned char, float, unsigned char, void*, void*);   // 0x0000000143154940
@@ -394,6 +395,9 @@ void sub_00000001431F7CE0(void*, void*, void*, void*, void*);   // 0x00000001431
 // iblis: differs plain pointers are enough here
 int sub_00000001433C83C0(unsigned char, int);   // 0x00000001433C83C0
 int sub_00000001433C8410(unsigned char, int, int);   // 0x00000001433C8410
+
+extern char g_000000014797B448[];   // 0x000000014797B448
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000142CB99D0
 void sub_0000000142CB99D0(Object_142CB99D0_1* pArg1, Object_142CB99D0_8* pArg2)
@@ -538,7 +542,7 @@ void sub_0000000142CB99D0(Object_142CB99D0_1* pArg1, Object_142CB99D0_8* pArg2)
             sub_00000001430C1AF0(pLocal76, pArg2, 9);
             void* pLocal77 = pArg2->p00;
             void* pLocal78 = ((Object_142CB99D0_22*)sub_0000000142CC6010(&pArg1->p00->n15660))->p00;
-            sub_0000000142EF6380((Object_142EF6380*)pLocal77, pLocal78, (void*)"");
+            sub_0000000142EF6380((Object_142EF6380*)pLocal77, pLocal78, g_000000014797B448);
             void* pLocal79 = &pArg1->p00->n15660;
             sub_00000001430C1AF0(pLocal79, pArg2, 1);
         }
@@ -551,14 +555,14 @@ void sub_0000000142CB99D0(Object_142CB99D0_1* pArg1, Object_142CB99D0_8* pArg2)
     void* pLocal82 = &pArg1->p00->n1FBD8;
     Render_143138A10((Object_143138A10_2*)pLocal82, (Object_143138A10_1*)pArg2);
     sub_0000000142C9F520((Object_142C9F520*)(&pLocal73));
-    if (!sub_00000001403975D0(&pArg1->p00->n138FB8))
+    if (!empty(&pArg1->p00->n138FB8))
     {
         void* pLocal83 = sub_0000000142CC2F00((Object_142CC2F00*)(&pArg1->p00->n00));
         void* pLocal84 = &pArg1->p00->n138FB8;
         void* pLocal85 = &pArg1->p00->n138FE0;
         void* pLocal86 = pArg1->p00->p2E40;
         sub_00000001431F7CE0(pArg2, pLocal86, pLocal85, pLocal84, pLocal83);
-        sub_00000001403965F0(&pArg1->p00->n138FB8);
+        clear(&pArg1->p00->n138FB8);
     }
     E8 nLocal87 = (E8)pLocal2->n120;
     if (nLocal87 >= (E8)2)

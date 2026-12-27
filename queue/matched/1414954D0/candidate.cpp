@@ -122,6 +122,7 @@ void* sub_00000001403888E0(void*);   // 0x00000001403888E0
 void* sub_000000014038C1A0(void*, Object_14038C1A0*);   // 0x000000014038C1A0
 long long sub_000000014038F990(char*);   // 0x000000014038F990
 bool sub_00000001403975D0(void*);   // 0x00000001403975D0
+// iblis: differs the types here are placeholders, and the code is the same
 long long sub_000000014040F3F0(char*);   // 0x000000014040F3F0
 bool sub_00000001404B5980(void*, void*);   // 0x00000001404B5980
 void sub_00000001404B6510(void*);   // 0x00000001404B6510
@@ -130,15 +131,22 @@ bool sub_00000001404B6780(void*);   // 0x00000001404B6780
 void* sub_00000001404B67A0(void*);   // 0x00000001404B67A0
 void* sub_00000001404B7D20(void*);   // 0x00000001404B7D20
 void* sub_000000014052EE80(void*);   // 0x000000014052EE80
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001405715E0(void*);   // 0x00000001405715E0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140583090(void*, void*, void*);   // 0x0000000140583090
 int sub_000000014066A710(void*);   // 0x000000014066A710
 void* sub_00000001406E6670(void*);   // 0x00000001406E6670
 float bcGetX(void*);   // 0x00000001406EA8B0
+// iblis: differs the types here are placeholders, and the code is the same
 float bcGetZ(void*);   // 0x00000001406EA8E0
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140F67B60(void*, void*);   // 0x0000000140F67B60
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000141027E40(void*, void*, void*);   // 0x0000000141027E40
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014105E7A0(void*, int);   // 0x000000014105E7A0
 void sub_0000000141066AE0(void*);   // 0x0000000141066AE0
 void* sub_000000014107FCD0();   // 0x000000014107FCD0
@@ -149,6 +157,7 @@ unsigned char sub_00000001411AD9E0(Object_1411AD9E0*, unsigned int, void*);   //
 unsigned char sub_00000001411ADB00(Object_1411ADB00*, unsigned int, unsigned char*);   // 0x00000001411ADB00
 void* sub_000000014128DD90(void*, int);   // 0x000000014128DD90
 void* sub_0000000141384520(void*);   // 0x0000000141384520
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014149AA40(Object_14149AA40*, void*, Object_14149AA40_1*, int*, void*, void**, void**, int*);   // 0x000000014149AA40
 void sub_000000014149AF60(void*);   // 0x000000014149AF60
 void sub_000000014149B380(Object_14149B380*, void*);   // 0x000000014149B380
@@ -164,6 +173,9 @@ void* sub_00000001417D0030(int);   // 0x00000001417D0030
 int sub_00000001430019C0(Object_1430019C0*, void*);   // 0x00000001430019C0
 void* sub_0000000143001A60(void*, Object_143001A60*, int);   // 0x0000000143001A60
 
+extern Object_1414954D0_1 g_000000014826EF50;   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x00000001414954D0
 void sub_00000001414954D0(void* pArg1, int nArg2)
 {
@@ -178,7 +190,7 @@ void sub_00000001414954D0(void* pArg1, int nArg2)
     int nLocal6;
     if (nLocal2)
     {
-        *(Object_1414954D0_1*)(&tLocal4.n20) = *(Object_1414954D0_1*)(void*)"";
+        *(Object_1414954D0_1*)(&tLocal4.n20) = g_000000014826EF50;
         nLocal6 = nArg2;
     }
     else
@@ -221,7 +233,7 @@ void sub_00000001414954D0(void* pArg1, int nArg2)
         void* pLocal23 = (void*)sub_000000014038F990((char*)sub_000000014107FCD0());
         void* pLocal24;
         sub_00000001410A5710(pLocal23, &pLocal24, (UNIT*)pLocal22, 0);
-        nLocal21 = StatsGetState((UNIT*)pLocal22, 219) ? true : false;
+        nLocal21 = StatsGetState_1409D1C80((UNIT*)pLocal22, 219) ? true : false;
         sub_00000001405715E0(&tLocal4.n60);
         void* pLocal25 = sub_00000001406E6670(pArg1);
         sub_00000001411AD9E0((Object_1411AD9E0*)pLocal25, 0, &tLocal4.n60);

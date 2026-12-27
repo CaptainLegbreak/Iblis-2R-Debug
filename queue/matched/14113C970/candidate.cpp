@@ -231,11 +231,16 @@ void* c_str(void*);   // 0x000000014033DC20
 void* sub_0000000140672C60(void*, int);   // 0x0000000140672C60
 void* sub_0000000140672CD0(void*, int);   // 0x0000000140672CD0
 bool sub_000000014067AF70(void*);   // 0x000000014067AF70
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014067B010(void*);   // 0x000000014067B010
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001406806C0(void*);   // 0x00000001406806C0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140680A10(Object_140680A10*);   // 0x0000000140680A10
 void* sub_0000000140689B60(void*);   // 0x0000000140689B60
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014068AEE0(void*);   // 0x000000014068AEE0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014095E250(unsigned char, int);   // 0x000000014095E250
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
@@ -246,12 +251,17 @@ void* sub_000000014102CF90();   // 0x000000014102CF90
 void* sub_000000014102E430(void*, unsigned char);   // 0x000000014102E430
 void* sub_000000014102E460(void*, unsigned char);   // 0x000000014102E460
 void* sub_000000014105E880(void*, int);   // 0x000000014105E880
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014105EBC0(void*, int);   // 0x000000014105EBC0
 void* sub_000000014106B440(void*);   // 0x000000014106B440
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014106F540(void*);   // 0x000000014106F540
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014106FAB0(Object_14106FAB0_1*, void*);   // 0x000000014106FAB0
 void* sub_00000001410EEA60(void*, int);   // 0x00000001410EEA60
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014110FCC0(void*);   // 0x000000014110FCC0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000141119B50(void*);   // 0x0000000141119B50
 void* sub_0000000141119BC0(void*);   // 0x0000000141119BC0
 bool sub_0000000141133560(Object_141133560*, int);   // 0x0000000141133560
@@ -285,7 +295,9 @@ void* sub_000000014128E540(void*, int);   // 0x000000014128E540
 void* sub_000000014128E620(void*, int);   // 0x000000014128E620
 int sub_00000001413883A0(int);   // 0x00000001413883A0
 int sub_00000001413A2C50(int, int);   // 0x00000001413A2C50
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001413ADA80(void*, void*);   // 0x00000001413ADA80
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001413ADBF0(void*);   // 0x00000001413ADBF0
 int sub_00000001413AE450(Object_1413AE450*);   // 0x00000001413AE450
 void* sub_00000001413AF190();   // 0x00000001413AF190
@@ -319,6 +331,10 @@ unsigned char sub_0000000142FD98B0(Object_142FD98B0*, void*, int);   // 0x000000
 void sub_0000000142FD9D60(Object_142FD9D60*, unsigned char);   // 0x0000000142FD9D60
 char const* bcStrStr(void*, void*);   // 0x00000001437767A0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern Object_14113C970_17 g_0000000145E49358;   // 0x0000000145E49358
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014113C970
 bool sub_000000014113C970(void* pArg1, unsigned char nArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6, void* pArg7, int nArg8)
@@ -534,9 +550,9 @@ bool sub_000000014113C970(void* pArg1, unsigned char nArg2, void* pArg3, void* p
     if ((nArg2 == 6 || nArg2 == 5) && pLocal29 && sub_000000014113E770((UNIT*)pLocal29))
     {
         Object_14113C970_18* pLocal55 = (Object_14113C970_18*)sub_0000000141238CF0(pLocal4, nLocal3);
-        *(Object_14113C970_17*)(&pLocal55->n18) = *(Object_14113C970_17*)(void*)"";
-        *(Object_14113C970_17*)(&pLocal55->n0C) = *(Object_14113C970_17*)(void*)"";
-        *(Object_14113C970_17*)pLocal55 = *(Object_14113C970_17*)(void*)"";
+        *(Object_14113C970_17*)(&pLocal55->n18) = g_0000000145E49358;
+        *(Object_14113C970_17*)(&pLocal55->n0C) = g_0000000145E49358;
+        *(Object_14113C970_17*)pLocal55 = g_0000000145E49358;
         if (!pArg6 && !nLocal27)
         {
             int nLocal56 = sub_0000000140A48A40((UNIT*)pLocal29);

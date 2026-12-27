@@ -60,16 +60,20 @@ extern char g_00000001479BEAA8[];   // 0x00000001479BEAA8
 extern char g_00000001479BEAC0[];   // 0x00000001479BEAC0
 namespace tracy { 
 float ZoneScoped(void*, void*, unsigned char);   // 0x000000014033A3B0
+// iblis: differs the types here are placeholders, and the code is the same
 }
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void sub_0000000142B7DBD0(void*, void*, void*, void*, void*, void*, void*);   // 0x0000000142B7DBD0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001430AE360(Object_1430AE360_2*, void*);   // 0x00000001430AE360
+
+extern char g_00000001479BEAD8[];   // 0x00000001479BEAD8
 
 // 0x0000000142CAF700
 void sub_0000000142CAF700(Object_142CAF700_1* pArg1, Object_142CAF700_4* pArg2)
 {
     Object_142CAF700 tLocal1;
-    tracy::ZoneScoped(&tLocal1, (void*)"", 1);
+    tracy::ZoneScoped(&tLocal1, g_00000001479BEAD8, 1);
     void* pLocal2 = &pArg1->p00->a8F10[pArg1->p00->n93F4];
     void* pLocal3 = pArg2->p18;
     Object_142CAF700_9* pLocal4 = (Object_142CAF700_9*)sub_00000001430AE360((Object_1430AE360_2*)pArg2, g_00000001479BEA90);

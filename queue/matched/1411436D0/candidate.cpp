@@ -242,12 +242,17 @@ void* sub_000000014039C750(int, int);   // 0x000000014039C750
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 void* Class_143502400_0(void*, void*);   // 0x0000000140426320
 void* sub_0000000140675A40(void*, void*);   // 0x0000000140675A40
+// iblis: differs the types here are placeholders, and the code is the same
 void* Object_140675AB0(void*, void*);   // 0x0000000140675AB0
 void* sub_000000014067B010(void*);   // 0x000000014067B010
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001406806C0(void*);   // 0x00000001406806C0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140680A10(Object_140680A10*);   // 0x0000000140680A10
 void* sub_0000000140689B60(void*);   // 0x0000000140689B60
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014068AEE0(void*);   // 0x000000014068AEE0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014095E250(unsigned char, int);   // 0x000000014095E250
 void D2COMMON_11013_ConvertMode(void*, Object_1409D7940_3*, Object_1409D7940_4*, Object_1409D7940_5*, void*, int);   // 0x00000001409D7940
 // iblis: differs the caller passes 6 arguments
@@ -260,12 +265,14 @@ void sub_000000014101E560(void*);   // 0x000000014101E560
 void* sub_0000000141059330(void*, int);   // 0x0000000141059330
 void* sub_000000014105ACF0(void*, int);   // 0x000000014105ACF0
 void* sub_000000014105E880(void*, int);   // 0x000000014105E880
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014105EBC0(void*, int);   // 0x000000014105EBC0
 void* sub_0000000141062FF0(void*, void*);   // 0x0000000141062FF0
 void sub_0000000141066930(void*);   // 0x0000000141066930
 bool sub_000000014106B280(void*);   // 0x000000014106B280
 bool sub_000000014106B380(void*);   // 0x000000014106B380
 void* sub_000000014106B440(void*);   // 0x000000014106B440
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014106F4D0(void*);   // 0x000000014106F4D0
 bool sub_000000014106F770(Object_14106F770*);   // 0x000000014106F770
 void sub_0000000141092B90(void*);   // 0x0000000141092B90
@@ -280,7 +287,9 @@ bool sub_0000000141154280(Object_141154280*, void*);   // 0x0000000141154280
 void sub_0000000141195400(void*, void*);   // 0x0000000141195400
 void sub_0000000141199B80(void*, void*, void*);   // 0x0000000141199B80
 void* sub_000000014119C960(void*, void*);   // 0x000000014119C960
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014119DBC0(void*, void*);   // 0x000000014119DBC0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001411D9C50(void*);   // 0x00000001411D9C50
 void sub_000000014121A180(void*);   // 0x000000014121A180
 void sub_000000014121A190(void*);   // 0x000000014121A190
@@ -304,6 +313,7 @@ void* sub_000000014128E540(void*, int);   // 0x000000014128E540
 void* sub_000000014128E820(void*, int);   // 0x000000014128E820
 void* sub_00000001412A1E80(Object_1412A1E80*, void*, Object_1412A1E80_1*);   // 0x00000001412A1E80
 void* sub_00000001412AECA0(void*, void*);   // 0x00000001412AECA0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001412C4780(void*);   // 0x00000001412C4780
 void* sub_0000000141381830(void*, void*);   // 0x0000000141381830
 bool sub_0000000141383910(void*);   // 0x0000000141383910
@@ -322,12 +332,14 @@ void sub_00000001413AF4D0(Object_1413AF4D0_1*, int, int);   // 0x00000001413AF4D
 void* sub_0000000141400400(void*);   // 0x0000000141400400
 void sub_0000000141440DF0(Object_141440DF0*, void*);   // 0x0000000141440DF0
 void sub_0000000141446B90(void*, void*, void*, float);   // 0x0000000141446B90
+// iblis: differs the types here are placeholders, and the code is the same
 namespace EntitySystem { 
 void* GetInstance();   // 0x00000001416F7130
 }
 void* sub_00000001416F7360(void*);   // 0x00000001416F7360
 namespace UnitDefinition { 
 void PlaceInstance(void*, void*, void*, void*, void*, void*, void*, void*, unsigned char);   // 0x00000001417B0500
+// iblis: differs the types here are placeholders, and the code is the same
 }
 void* sub_0000000142A4DF50(void*, void*, int, void*);   // 0x0000000142A4DF50
 void* sub_0000000142DA02D0(void*, void*);   // 0x0000000142DA02D0
@@ -336,6 +348,8 @@ void sub_0000000142E8B950(int, void*, float, unsigned char, float);   // 0x00000
 void* sub_0000000142FC49E0(Object_142FC49E0*, void*);   // 0x0000000142FC49E0
 
 namespace UnitTranslationLayer { void* ProcessUnitCreation(void* pArg1, void* pArg2, Object_1411436D0_2* pArg3, unsigned char nArg4); }
+extern char g_0000000145E6B678[];   // 0x0000000145E6B678
+
 // 0x00000001411436D0
 void* UnitTranslationLayer::ProcessUnitCreation(void* pArg1, void* pArg2, Object_1411436D0_2* pArg3, unsigned char nArg4)
 {
@@ -453,7 +467,7 @@ void* UnitTranslationLayer::ProcessUnitCreation(void* pArg1, void* pArg2, Object
         sub_0000000141440DF0((Object_141440DF0*)pLocal37, &tLocal6);
     }
     Object_1411436D0_10 tLocal38;
-    ZoneScoped((Object_14033A3B0*)(&tLocal38), (void*)"", 1);
+    ZoneScoped((Object_14033A3B0*)(&tLocal38), g_0000000145E6B678, 1);
     void* pLocal39 = sub_00000001406806C0(sub_000000014067B010(&tLocal6));
     Object_1411436D0_11* pLocal40 = (Object_1411436D0_11*)sub_0000000140689B60(pLocal39);
     void* pLocal41 = sub_000000014068AEE0(pLocal39);

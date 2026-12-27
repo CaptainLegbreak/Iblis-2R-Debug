@@ -146,7 +146,9 @@ void* c_str(void*);   // 0x000000014033DC20
 void FreeBuffer(Buffer&);   // 0x0000000140366EE0
 void* Object_140675A40(void*, void*);   // 0x0000000140675A40
 bool sub_000000014067AF70(void*);   // 0x000000014067AF70
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014067B010(void*);   // 0x000000014067B010
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140680A10(Object_140680A10*);   // 0x0000000140680A10
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void* sub_0000000141068730(void*, void*);   // 0x0000000141068730
@@ -173,6 +175,11 @@ struct UnitTranslationLayer
     static void* BeginCreateUnitInstance(Object_141142B90_22*, void*, void*, Object_1411445B0_16, Object_1411445B0_12, Object_141142B90_2*, int, Object_1411445B0_10, unsigned char, void*);   // 0x0000000141142B90
     // iblis: differs a struct is passed by value
 };
+
+extern Object_1411445B0_16 g_0000000145E49358;   // 0x0000000145E49358
+// iblis: differs the types here are placeholders, and the code is the same
+extern Object_1411445B0_12 g_0000000145E49368;   // 0x0000000145E49368
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001411445B0
 void* sub_00000001411445B0(void* pArg1, void* pArg2, Object_1411445B0_6* pArg3, void* pArg4, Object_1411445B0_1* pArg5, unsigned char nArg6)
@@ -212,13 +219,13 @@ void* sub_00000001411445B0(void* pArg1, void* pArg2, Object_1411445B0_6* pArg3, 
         tLocal15 = xTmp203;
         int nLocal16 = UnitGetType((UNIT*)pArg5);
         Object_1411445B0_12 tLocal17;
-        tLocal17 = *(Object_1411445B0_12*)(void*)"";
+        tLocal17 = g_0000000145E49368;
         Object_1411445B0_12 tLocal18;
         tLocal18 = tLocal17;
         Object_1411445B0_12 tLocal19;
         tLocal19 = tLocal18;
         Object_1411445B0_16 tLocal20;
-        tLocal20 = *(Object_1411445B0_16*)(void*)"";
+        tLocal20 = g_0000000145E49358;
         Object_1411445B0_16 tLocal21;
         tLocal21 = tLocal20;
         Object_1411445B0_16 tLocal22;

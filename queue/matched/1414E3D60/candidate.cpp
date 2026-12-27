@@ -66,8 +66,12 @@ void* sub_000000014110A000(Object_14110A000*, float, float, float);   // 0x00000
 __m128 sub_0000000141110BF0(Object_141110BF0*, Object_141110BF0_1*);   // 0x0000000141110BF0
 __m128 sub_00000001414DCC20(void*, void*);   // 0x00000001414DCC20
 __m128 sub_00000001414DD6D0(void*, void*);   // 0x00000001414DD6D0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001414E4940(void*, Object_1414E4940*, Object_1414E4940_5*, void*);   // 0x00000001414E4940
 unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
+
+extern char g_000000014826EF50[];   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001414E3D60
 void sub_00000001414E3D60(void* pArg1, Object_1414E3D60* pArg2, Object_1414E3D60_1* pArg3)
@@ -112,19 +116,19 @@ void sub_00000001414E3D60(void* pArg1, Object_1414E3D60* pArg2, Object_1414E3D60
     Object_1414E3D60_5 tLocal35;
     tLocal35 = *(Object_1414E3D60_5*)sub_00000001414E4940(&tLocal34, (Object_1414E4940*)(&nLocal33), (Object_1414E4940_5*)(&nLocal32), &tLocal29);
     void* pLocal36 = sub_0000000142B78350();
-    sub_00000001410CA410(pLocal36, (void*)"", &tLocal35, 0);
+    sub_00000001410CA410(pLocal36, g_000000014826EF50, &tLocal35, 0);
     __m128 nLocal37 = nLocal22;
     __m128 nLocal38 = nLocal10;
     Object_1414E3D60_8 tLocal39;
     Object_1414E3D60_5 tLocal40;
     tLocal40 = *(Object_1414E3D60_5*)sub_00000001414E4940(&tLocal39, (Object_1414E4940*)(&nLocal38), (Object_1414E4940_5*)(&nLocal37), &tLocal30);
     void* pLocal41 = sub_0000000142B78350();
-    sub_00000001410CA410(pLocal41, (void*)"", &tLocal40, 0);
+    sub_00000001410CA410(pLocal41, g_000000014826EF50, &tLocal40, 0);
     __m128 nLocal42 = nLocal28;
     __m128 nLocal43 = nLocal10;
     Object_1414E3D60_5 tLocal45;
     Object_1414E3D60_10 tLocal44;
     tLocal45 = *(Object_1414E3D60_5*)sub_00000001414E4940(&tLocal44, (Object_1414E4940*)(&nLocal43), (Object_1414E4940_5*)(&nLocal42), &tLocal31);
     void* pLocal46 = sub_0000000142B78350();
-    sub_00000001410CA410(pLocal46, (void*)"", &tLocal45, 0);
+    sub_00000001410CA410(pLocal46, g_000000014826EF50, &tLocal45, 0);
 }

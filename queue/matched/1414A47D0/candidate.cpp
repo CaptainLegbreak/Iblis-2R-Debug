@@ -193,7 +193,7 @@ void sub_00000001414A47D0()
 #line 48 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Physics\\src\\popcorn_sim_interfaces\\linear_physics_explosion_node.h"
     D2_ASSERT_TEXT(simMapper, "simMapper != nullptr");
     void* pLocal36;
-    sub_00000001414C1E40((Object_1414C1E40*)(&pLocal36), (unsigned short*)"v");
+    sub_00000001414C1E40((Object_1414C1E40*)(&pLocal36), (unsigned short*)L"vvLinearWorldPhysicsExplosion_SI");
     void* pLocal37;
     sub_00000001414C1DC0((Object_1414C1DC0*)(&pLocal37), (Object_1414C1DC0_1*)"vfx/Library/vvTemplates/vvTemplates.pkfx");
     bool nLocal38 = !sub_0000000141A69040(simMapper, &pLocal37, &pLocal36, &tLocal5);

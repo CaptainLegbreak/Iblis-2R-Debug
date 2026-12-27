@@ -171,8 +171,12 @@ void sub_00000001418D70C0(Object_1418D70C0*, Arg_1418D70C0*);   // 0x00000001418
 void sub_00000001418DB810(Object_1418DB810_15*, Object_1418DB810_2*);   // 0x00000001418DB810
 void* sub_0000000141943C10(Object_141943C10*, Object_141943C10_1*, int);   // 0x0000000141943C10
 void sub_0000000141943F60(void*, void*);   // 0x0000000141943F60
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000141944C00(Object_141944C00*, Object_141944C00_3*);   // 0x0000000141944C00
 void sub_0000000141946300(Object_141946300*, void*);   // 0x0000000141946300
+
+extern Object_141942650_8 g_000000014826EEC0;   // 0x000000014826EEC0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000141942650
 void sub_0000000141942650(Object_141942650_2* pArg1, Object_141942650_1* pArg2, void* pArg3, void* pArg4, Object_141942650* pArg5)
@@ -203,8 +207,8 @@ void sub_0000000141942650(Object_141942650_2* pArg1, Object_141942650_1* pArg2, 
     *(Object_141942650_6*)(&tLocal10.n60) = *(Object_141942650_6*)pArg3;
     sub_00000001418D70C0((Object_1418D70C0*)(&tLocal9), (Arg_1418D70C0*)pArg4);
     sub_00000001418D7000((Object_1418D7000*)(&tLocal10), (Arg_1418D7000*)pArg5);
-    *(Object_141942650_8*)(&tLocal10.n20) = *(Object_141942650_8*)(void*)"";
-    *(Object_141942650_8*)(&tLocal10.n40) = *(Object_141942650_8*)(void*)"";
+    *(Object_141942650_8*)(&tLocal10.n20) = g_000000014826EEC0;
+    *(Object_141942650_8*)(&tLocal10.n40) = g_000000014826EEC0;
     tLocal10.n6C = 0;
     Object_141942650_9 tLocal11;
     sub_00000001418DB810((Object_1418DB810_15*)(&tLocal11), (Object_1418DB810_2*)(&tLocal9));

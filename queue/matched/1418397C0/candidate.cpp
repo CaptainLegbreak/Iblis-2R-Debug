@@ -99,6 +99,7 @@ struct Object_1418397C0_6
 extern __m128 g_0000000145FF0D20;   // 0x0000000145FF0D20
 __m128 sub_0000000141110BB0(Object_141110BB0*, Object_141110BB0_1*);   // 0x0000000141110BB0
 __m128 sub_00000001413D5490(void*);   // 0x00000001413D5490
+// iblis: differs the types here are placeholders, and the code is the same
 __m128 sub_00000001414E75F0(Object_1414E75F0*, Object_1414E75F0_1*);   // 0x00000001414E75F0
 __m128 sub_0000000141837620(Object_141837620*, Object_141837620_1*);   // 0x0000000141837620
 void* sub_0000000141839220(Object_141839220_1*, void*, Object_141839220_2*);   // 0x0000000141839220
@@ -107,8 +108,14 @@ void* sub_0000000141848820(Object_141848820*);   // 0x0000000141848820
 void* sub_0000000141848B90(void*, int);   // 0x0000000141848B90
 void sub_000000014184BD40(Object_14184BD40*);   // 0x000000014184BD40
 void sub_000000014187BAA0(void*, void*, void*);   // 0x000000014187BAA0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001418D6FA0(void*, void*);   // 0x00000001418D6FA0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001418DB810(void*, void*);   // 0x00000001418DB810
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern Object_1418397C0_5 g_000000014826EEC0;   // 0x000000014826EEC0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001418397C0
 void sub_00000001418397C0(Object_1418397C0* pArg1, Object_1418397C0_1* pArg2, Object_1418397C0_3* pArg3, void* pArg4, Object_1418397C0_2* pArg5)
@@ -150,6 +157,6 @@ void sub_00000001418397C0(Object_1418397C0* pArg1, Object_1418397C0_1* pArg2, Ob
     *(Object_1418397C0_5*)(&tLocal14.n20) = *(Object_1418397C0_5*)sub_0000000141839220((Object_141839220_1*)pArg1, &tLocal15, (Object_141839220_2*)pArg2);
     sub_00000001418D6FA0(&tLocal14.n40, &tLocal14);
     *(Object_1418397C0_5*)(&tLocal14.n60) = *(Object_1418397C0_5*)pArg4;
-    *(Object_1418397C0_5*)(&tLocal14.n80) = *(Object_1418397C0_5*)(void*)"";
+    *(Object_1418397C0_5*)(&tLocal14.n80) = g_000000014826EEC0;
     sub_00000001418DB810(pArg3, &tLocal14.n20);
 }

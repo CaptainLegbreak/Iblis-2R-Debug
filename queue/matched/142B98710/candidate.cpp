@@ -122,7 +122,7 @@ void sub_0000000142B98710()
 #line 39 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Render\\src\\popcorn_sim_interfaces\\sim_animated_model_instance_node.h"
     D2_ASSERT_TEXT(simMapper, "simMapper != nullptr");
     void* pLocal16;
-    sub_00000001414C1E40((Object_1414C1E40*)(&pLocal16), (unsigned short*)"v");
+    sub_00000001414C1E40((Object_1414C1E40*)(&pLocal16), (unsigned short*)L"vvCreateAnimatedModelInstance_SI");
     void* pLocal17;
     sub_00000001414C1DC0((Object_1414C1DC0*)(&pLocal17), (Object_1414C1DC0_1*)"vfx/Library/vvTemplates/vvTemplates.pkfx");
     bool nLocal18 = !sub_0000000141A69040(simMapper, &pLocal17, &pLocal16, &tLocal5.n20);

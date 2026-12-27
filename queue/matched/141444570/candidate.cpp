@@ -122,8 +122,10 @@ void* sub_0000000141119B50(void*);   // 0x0000000141119B50
 void* sub_00000001412AEBD0(void*, void*);   // 0x00000001412AEBD0
 void sub_00000001412C77D0(void*);   // 0x00000001412C77D0
 void* sub_0000000141384520(void*);   // 0x0000000141384520
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000141384540(void*);   // 0x0000000141384540
 void* sub_0000000141384750(void*);   // 0x0000000141384750
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001413AE720(void*);   // 0x00000001413AE720
 void sub_000000014143C830(void*, void*);   // 0x000000014143C830
 void* sub_000000014143DE40(void*);   // 0x000000014143DE40
@@ -148,10 +150,15 @@ float sub_0000000142EB5540(Object_142EB5540*);   // 0x0000000142EB5540
 void* sub_0000000142FC26B0(void*, int);   // 0x0000000142FC26B0
 void* GetAnimation(AnimationAsset*, void*);   // 0x0000000142FFABC0
 void sub_0000000143002200(void*, void*, void*, void*, float);   // 0x0000000143002200
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143005E30(void***);   // 0x0000000143005E30
 float sub_0000000143005E60(Object_143005E60**);   // 0x0000000143005E60
 bool sub_0000000143006080(void*, void*, void*, float, void*);   // 0x0000000143006080
+// iblis: differs the types here are placeholders, and the code is the same
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern Object_141444570_6 g_0000000145EC6CE8;   // 0x0000000145EC6CE8
 
 // 0x0000000141444570
 void sub_0000000141444570(Object_141444570* pArg1, void* pArg2, void* pArg3, int nArg4, Object_141444570_15* pArg5, float fArg6)
@@ -195,11 +202,11 @@ void sub_0000000141444570(Object_141444570* pArg1, void* pArg2, void* pArg3, int
                     sub_000000014143F470(pLocal11, &pLocal12);
                     void* pLocal13 = sub_000000014144F0F0(sub_000000014143DE40(&pLocal12));
                     Object_141444570_6 tLocal14;
-                    tLocal14 = *(Object_141444570_6*)(void*)"";
+                    tLocal14 = g_0000000145EC6CE8;
                     Object_141444570_6 tLocal15;
-                    tLocal15 = *(Object_141444570_6*)(void*)"";
+                    tLocal15 = g_0000000145EC6CE8;
                     Object_141444570_6 tLocal16;
-                    tLocal16 = *(Object_141444570_6*)(void*)"";
+                    tLocal16 = g_0000000145EC6CE8;
                     unsigned char nLocal17 = (unsigned char)sub_0000000143006080(pLocal10, pLocal13, pArg5, 0.0f, &tLocal14);
                     sub_0000000143006080(pLocal10, pLocal13, pArg5, sub_0000000143005E60((Object_143005E60**)pLocal10) * 0.5f, &tLocal15);
                     sub_0000000143006080(pLocal10, pLocal13, pArg5, sub_0000000143005E60((Object_143005E60**)pLocal10), &tLocal16);
@@ -226,9 +233,9 @@ void sub_0000000141444570(Object_141444570* pArg1, void* pArg2, void* pArg3, int
                     if (nLocal22 == (nLocal24 = sub_000000014073A940(&fLocal23)))
                     {
                         Object_141444570_6 tLocal25;
-                        tLocal25 = *(Object_141444570_6*)(void*)"";
+                        tLocal25 = g_0000000145EC6CE8;
                         Object_141444570_6 tLocal26;
-                        tLocal26 = *(Object_141444570_6*)(void*)"";
+                        tLocal26 = g_0000000145EC6CE8;
                         sub_0000000143006080(pLocal10, pLocal13, pArg5, sub_0000000143005E60((Object_143005E60**)pLocal10) * 0.0500000007f, &tLocal25);
                         sub_0000000143006080(pLocal10, pLocal13, pArg5, sub_0000000143005E60((Object_143005E60**)pLocal10) * 0.949999988f, &tLocal26);
                         float fLocal27 = sub_00000001414453F0(pArg1, &tLocal25);

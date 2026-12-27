@@ -93,7 +93,10 @@ struct Object_1419216C0_4
 extern __m128 g_0000000146000E30;   // 0x0000000146000E30
 extern __m128 g_0000000146000E80;   // 0x0000000146000E80
 void* sub_00000001404ED230(void*, void*, void*);   // 0x00000001404ED230
+// iblis: differs the types here are placeholders, and the code is the same
 __m128 sub_0000000141123A60(float);   // 0x0000000141123A60
+
+extern Object_1419216C0_4 g_000000014826EF10;   // 0x000000014826EF10
 
 // 0x00000001419216C0
 void sub_00000001419216C0(Object_1419216C0_2* pArg1, Object_1419216C0* pArg2)
@@ -124,18 +127,18 @@ void sub_00000001419216C0(Object_1419216C0_2* pArg1, Object_1419216C0* pArg2)
         pArg1->n2FD = 0;
     }
     pArg1->n2FE = 1;
-    *(Object_1419216C0_4*)(&pArg1->nA0) = *(Object_1419216C0_4*)(void*)"";
-    *(Object_1419216C0_4*)(&pArg1->nE0) = *(Object_1419216C0_4*)(void*)"";
-    *(Object_1419216C0_4*)(&pArg1->n120) = *(Object_1419216C0_4*)(void*)"";
-    *(Object_1419216C0_4*)(&pArg1->n160) = *(Object_1419216C0_4*)(void*)"";
+    *(Object_1419216C0_4*)(&pArg1->nA0) = g_000000014826EF10;
+    *(Object_1419216C0_4*)(&pArg1->nE0) = g_000000014826EF10;
+    *(Object_1419216C0_4*)(&pArg1->n120) = g_000000014826EF10;
+    *(Object_1419216C0_4*)(&pArg1->n160) = g_000000014826EF10;
     pArg1->n1A0 = g_0000000146000E30;
     pArg1->n1B0 = g_0000000146000E30;
     pArg1->n1C0 = g_0000000146000E30;
     pArg1->n1D0 = g_0000000146000E30;
     pArg1->n1E0 = g_0000000146000E30;
     pArg1->n1F0 = g_0000000146000E30;
-    *(Object_1419216C0_4*)(&pArg1->n200) = *(Object_1419216C0_4*)(void*)"";
-    *(Object_1419216C0_4*)(&pArg1->n240) = *(Object_1419216C0_4*)(void*)"";
+    *(Object_1419216C0_4*)(&pArg1->n200) = g_000000014826EF10;
+    *(Object_1419216C0_4*)(&pArg1->n240) = g_000000014826EF10;
     pArg1->f284 = 0.0f;
     pArg1->f280 = 0.0f;
     __m128 nLocal3 = sub_0000000141123A60(pArg2->f74);

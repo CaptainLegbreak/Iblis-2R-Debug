@@ -123,9 +123,11 @@ void* c_str(void*);   // 0x000000014033DC20
 bool bcIsStrNullOrEmpty(char*);   // 0x0000000140362310
 long long sub_000000014040F3F0(char*);   // 0x000000014040F3F0
 void* sub_00000001404B6580(void*, void*);   // 0x00000001404B6580
+// iblis: differs the types here are placeholders, and the code is the same
 void* D2DebugString(void*);   // 0x00000001405715E0
 int sub_000000014066A710(void*);   // 0x000000014066A710
 void* sub_000000014067B010(void*);   // 0x000000014067B010
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001406E6670(void*);   // 0x00000001406E6670
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
@@ -146,6 +148,7 @@ void* sub_000000014128E060(void*, int);   // 0x000000014128E060
 void* sub_000000014128E130(void*, int);   // 0x000000014128E130
 void sub_00000001412D09B0(void*, void*);   // 0x00000001412D09B0
 void* sub_0000000141384520(void*);   // 0x0000000141384520
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001413AD730(void*);   // 0x00000001413AD730
 void* sub_00000001413AE350(Object_1413AE350_1*, Object_1413AE350*);   // 0x00000001413AE350
 void* Make(void*, void*);   // 0x00000001413ED410
@@ -171,6 +174,10 @@ void sub_000000014300BCA0(void*, Object_1414961E0_5, Object_1414961E0_5);   // 0
 void sub_000000014300BF80(Object_14300C1B0*, int, void*, Object_14300BF80_2*, unsigned char, unsigned char, unsigned char);   // 0x000000014300BF80
 Object_1414961E0_3 sub_00000001437999C0(void*);   // 0x00000001437999C0
 // iblis: differs it hands back a struct
+
+extern Object_1414961E0_3 g_0000000145F007D8;   // 0x0000000145F007D8
+extern Object_1414961E0_1 g_000000014826EF50;   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001414961E0
 void sub_00000001414961E0(void* pArg1, int nArg2)
@@ -222,7 +229,7 @@ void sub_00000001414961E0(void* pArg1, int nArg2)
         int nLocal19;
         if (nLocal6)
         {
-            *(Object_1414961E0_1*)&tLocal18 = *(Object_1414961E0_1*)(void*)"";
+            *(Object_1414961E0_1*)&tLocal18 = g_000000014826EF50;
             nLocal19 = nArg2;
         }
         else
@@ -231,7 +238,7 @@ void sub_00000001414961E0(void* pArg1, int nArg2)
             nLocal19 = sub_000000014066A710((void*)"");
         }
         char aLocal20[64];
-        *(Object_1414961E0_1*)aLocal20 = *(Object_1414961E0_1*)(void*)"";
+        *(Object_1414961E0_1*)aLocal20 = g_000000014826EF50;
         if (!bcIsStrNullOrEmpty((char*)c_str(aLocal10)))
         {
             Object_1414961E0_2* pLocal21 = (Object_1414961E0_2*)sub_000000014105E7A0(pLocal1, nArg2);
@@ -255,7 +262,7 @@ void sub_00000001414961E0(void* pArg1, int nArg2)
                     }
                     else
                     {
-                        tLocal30 = *(Object_1414961E0_3*)(void*)"";
+                        tLocal30 = g_0000000145F007D8;
                     }
                     void* pLocal31 = sub_0000000141384520(&pLocal21->n00);
                     char aLocal32[64];

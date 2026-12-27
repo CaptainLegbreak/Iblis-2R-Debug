@@ -461,7 +461,7 @@ void* c_str(void*);   // 0x000000014033DC20
 void* Format(void*, void*, ...);   // 0x00000001404109E0
 int sub_0000000141023070(int, int);   // 0x0000000141023070
 void* sub_0000000141024AF0(Object_141024AF0*);   // 0x0000000141024AF0
-void* Object_142B6DD10(void*, void*);   // 0x0000000142B6DD10
+void* ShaderPtr_142B6DD10(void*, void*);   // 0x0000000142B6DD10
 void sub_0000000142B95430(Object_142B95430_2*, Object_142B95430*);   // 0x0000000142B95430
 void* sub_0000000142BC15C0(void*, void*);   // 0x0000000142BC15C0
 void* sub_0000000142BC2D90(void*, unsigned char);   // 0x0000000142BC2D90
@@ -474,6 +474,7 @@ void* sub_0000000142CC0070(Object_142CC0070*, void*, float, int);   // 0x0000000
 int sub_0000000142CC4D60(int, int);   // 0x0000000142CC4D60
 void* sub_0000000142CE9660(void*);   // 0x0000000142CE9660
 void* sub_0000000142E777C0(void*, void*, void*, void*, void*, int, void*, void*);   // 0x0000000142E777C0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000142F03E60(RenderGraph*, int, unsigned char);   // 0x0000000142F03E60
 void sub_0000000143022700(Object_143022700*, unsigned char, void*, void*);   // 0x0000000143022700
 void sub_00000001430C0550(void*, void*, void*, int, unsigned char, unsigned char, void*, void*, unsigned char, void*, void*, unsigned char, unsigned char);   // 0x00000001430C0550
@@ -483,6 +484,9 @@ void sub_00000001430C08D0(void*, void*, void*, int, int, unsigned char, unsigned
 // iblis: differs structs passed by value are written the way the compiler passes them
 void* sub_00000001430C0D50(void*, void*, Object_142B91210_77, int, int, unsigned char, unsigned char, void*, void*, void*);   // 0x00000001430C0D50
 // iblis: differs a struct is passed by value
+
+extern Object_142B91210_6 g_000000014797B448;   // 0x000000014797B448
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000142B91210
 void sub_0000000142B91210(Object_142B91210_1* pArg1)
@@ -550,7 +554,7 @@ void sub_0000000142B91210(Object_142B91210_1* pArg1)
     tLocal46 = *(Object_142B91210_6*)(&tLocal45);
     sub_00000001430C08D0(pLocal34, pLocal44, pLocal43, nLocal39, nLocal38, 1, 41, 8, &pArg1->n15DB0, (void*)"Main Color Copy/Mips", pLocal37, &tLocal46, 1, 0);
     Object_142B91210_20 tLocal47;
-    *(Object_142B91210_6*)(&tLocal47) = *(Object_142B91210_6*)(void*)"";
+    *(Object_142B91210_6*)(&tLocal47) = g_000000014797B448;
     void* pLocal48 = &pArg1->n12A80;
     Object_142B91210_21 tLocal50;
     void* pLocal49 = &tLocal50;
@@ -775,7 +779,7 @@ void sub_0000000142B91210(Object_142B91210_1* pArg1)
     void* pLocal202 = sub_0000000142CE9660(&pArg1->n11A00);
     Object_142B91210_73 tLocal204;
     void* pLocal203 = &tLocal204;
-    void* pLocal205 = Object_142B6DD10(pLocal203, &pArg1->n139450);
+    void* pLocal205 = ShaderPtr_142B6DD10(pLocal203, &pArg1->n139450);
     void* pLocal206 = pArg1->p2E40->p10;
     Object_142B91210_74 tLocal207;
     sub_0000000142CA1FE0((Object_142CA1FE0*)(&pArg1->n139468), (Object_142CA1FE0_1*)sub_0000000142E777C0(&tLocal207, pLocal206, &pArg1->n00, pLocal205, pArg1->a131D0, 3, pLocal202, (void*)"Depth Mips"));

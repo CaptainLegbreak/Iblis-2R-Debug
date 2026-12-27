@@ -511,11 +511,14 @@ void* sub_0000000142CC95A0(Object_142CC95A0*, Object_142B8C8D0_4);   // 0x000000
 bool sub_0000000142D57370();   // 0x0000000142D57370
 unsigned long long sub_0000000142F021D0(Object_142F021D0*, void*, void*);   // 0x0000000142F021D0
 void sub_0000000142F022E0(void*);   // 0x0000000142F022E0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000142F02A90(Object_142F02A90*, void*);   // 0x0000000142F02A90
 void sub_0000000142F02F60(Object_142F02F60*);   // 0x0000000142F02F60
 void sub_0000000142F03F30(Object_142F03F30_1*, void*);   // 0x0000000142F03F30
 
 namespace Renderer { void PrepareGraph(Object_142B8C8D0_1* pArg1); }
+extern char g_00000001479BD710[];   // 0x00000001479BD710
+
 // 0x0000000142B8C8D0
 void Renderer::PrepareGraph(Object_142B8C8D0_1* pArg1)
 {
@@ -665,7 +668,7 @@ void Renderer::PrepareGraph(Object_142B8C8D0_1* pArg1)
         sub_0000000142C93290(&tLocal88);
         void* pLocal89 = sub_0000000142CC6030((Object_142CC6030*)(&tLocal88), 8);
         void* pLocal90 = sub_0000000142CC6030((Object_142CC6030*)pLocal89, 16);
-        void* pLocal91 = sub_0000000142BE7100(pLocal90, (void*)"");
+        void* pLocal91 = sub_0000000142BE7100(pLocal90, g_00000001479BD710);
         Object_142B8C8D0_4 tLocal92;
         tLocal92 = *(Object_142B8C8D0_4*)g_00000001479BE800;
         void* pLocal93 = sub_0000000142CC94F0((Object_142CC94F0*)pLocal91, tLocal92);
@@ -732,7 +735,7 @@ void Renderer::PrepareGraph(Object_142B8C8D0_1* pArg1)
         Object_142B8C8D0_4 tLocal135;
         tLocal135 = *(Object_142B8C8D0_4*)g_0000000147980A18;
         void* pLocal136 = sub_0000000142CC5DF0((Object_142CC5DF0*)pLocal134, tLocal135);
-        void* pLocal137 = sub_0000000142BD9960(pLocal136, (Object_142BD9960*)"");
+        void* pLocal137 = sub_0000000142BD9960(pLocal136, (Object_142BD9960*)g_00000001479BD710);
         Object_142B8C8D0_4 tLocal138;
         tLocal138 = *(Object_142B8C8D0_4*)g_00000001479BEA90;
         void* pLocal139 = sub_0000000142CC5E50((Object_142CC5E50*)pLocal137, tLocal138);

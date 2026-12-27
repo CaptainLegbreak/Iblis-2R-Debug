@@ -362,6 +362,7 @@ bool dmGTZ(__m128);   // 0x00000001418046C0
 bool dmLTZ(__m128);   // 0x0000000141804E80
 // iblis: differs a struct is passed by value
 __m128 sub_00000001418061D0(void*, void*);   // 0x00000001418061D0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014182FBA0(void*);   // 0x000000014182FBA0
 int sub_000000014182FBC0(void*);   // 0x000000014182FBC0
 int sub_000000014182FBE0(void*);   // 0x000000014182FBE0
@@ -380,6 +381,10 @@ __m128 sub_000000014193F8B0(__m128, __m128);   // 0x000000014193F8B0
 __m128 sub_000000014193F8F0(__m128, __m128);   // 0x000000014193F8F0
 // iblis: differs a struct is passed by value
 __m128 sub_000000014193F980(void*, void*);   // 0x000000014193F980
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern char g_0000000146001E70[];   // 0x0000000146001E70
+extern Object_141936810_12 g_000000014826EF10;   // 0x000000014826EF10
 
 // 0x0000000141936810
 void sub_0000000141936810(Object_141936810_1* pArg1, Object_141936810* pArg2)
@@ -677,7 +682,7 @@ void sub_0000000141936810(Object_141936810_1* pArg1, Object_141936810* pArg2)
                 __m128 nLocal150 = sub_00000001414DCC20(nLocal133, nLocal71);
                 __m128 nLocal151 = sub_0000000141110BB0(nLocal132, nLocal150);
                 __m128 nLocal152 = sub_00000001413D5490(nLocal151);
-                Object_141936810_33* pLocal153 = (Object_141936810_33*)(pLocal79->n22 ? (void*)"" : (void*)"");
+                Object_141936810_33* pLocal153 = (Object_141936810_33*)(pLocal79->n22 ? g_0000000146001E70 : (void*)"");
                 __m128 nLocal154 = pLocal153->n00;
                 __m128 nLocal155 = sub_00000001414E76C0(nLocal154, nLocal133, nLocal152);
                 pLocal80->n50 = nLocal155;
@@ -763,7 +768,7 @@ void sub_0000000141936810(Object_141936810_1* pArg1, Object_141936810* pArg2)
             }
             else
             {
-                *(Object_141936810_12*)(&pLocal72->n80) = *(Object_141936810_12*)(void*)"";
+                *(Object_141936810_12*)(&pLocal72->n80) = g_000000014826EF10;
             }
             if (nLocal5)
             {

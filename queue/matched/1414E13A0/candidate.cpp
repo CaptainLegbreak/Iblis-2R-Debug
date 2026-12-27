@@ -63,6 +63,9 @@ extern "C" float sinf(float);
 extern "C" float cosf(float);
 extern "C" float acosf(float);
 
+extern char g_000000014826EF50[];   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x00000001414E13A0
 void sub_00000001414E13A0(void* pArg1, void* pArg2, Object_1414E13A0_1* pArg3, float fArg4, double fArg5, float fArg6, void* pArg7)
 {
@@ -137,13 +140,13 @@ void sub_00000001414E13A0(void* pArg1, void* pArg2, Object_1414E13A0_1* pArg3, f
         __m128 nLocal33 = nLocal18;
         Object_1414E13A0_2 tLocal34 = sub_00000001414E4AA0((Object_1414E4AA0*)(&nLocal33), (Object_1414E4AA0_5*)(&nLocal32), (Object_1414E4AA0_8*)(&nLocal31), pArg7);
         void* pLocal35 = sub_0000000142B78350();
-        sub_00000001414E6780(pLocal35, (void*)"", &tLocal34, 0);
+        sub_00000001414E6780(pLocal35, g_000000014826EF50, &tLocal34, 0);
         __m128 nLocal36 = nLocal30;
         __m128 nLocal37 = nLocal21;
         __m128 nLocal38 = nLocal27;
         Object_1414E13A0_2 tLocal39 = sub_00000001414E4AA0((Object_1414E4AA0*)(&nLocal38), (Object_1414E4AA0_5*)(&nLocal37), (Object_1414E4AA0_8*)(&nLocal36), pArg7);
         void* pLocal40 = sub_0000000142B78350();
-        sub_00000001414E6780(pLocal40, (void*)"", &tLocal39, 0);
+        sub_00000001414E6780(pLocal40, g_000000014826EF50, &tLocal39, 0);
         nLocal18 = nLocal27;
         nLocal21 = nLocal30;
     }
@@ -207,13 +210,13 @@ void sub_00000001414E13A0(void* pArg1, void* pArg2, Object_1414E13A0_1* pArg3, f
             __m128 nLocal70 = nLocal18;
             Object_1414E13A0_2 tLocal71 = sub_00000001414E4AA0((Object_1414E4AA0*)(&nLocal70), (Object_1414E4AA0_5*)(&nLocal69), (Object_1414E4AA0_8*)(&nLocal68), pArg7);
             void* pLocal72 = sub_0000000142B78350();
-            sub_00000001414E6780(pLocal72, (void*)"", &tLocal71, 0);
+            sub_00000001414E6780(pLocal72, g_000000014826EF50, &tLocal71, 0);
             __m128 nLocal73 = nLocal67;
             __m128 nLocal74 = nLocal21;
             __m128 nLocal75 = nLocal64;
             Object_1414E13A0_2 tLocal76 = sub_00000001414E4AA0((Object_1414E4AA0*)(&nLocal75), (Object_1414E4AA0_5*)(&nLocal74), (Object_1414E4AA0_8*)(&nLocal73), pArg7);
             void* pLocal77 = sub_0000000142B78350();
-            sub_00000001414E6780(pLocal77, (void*)"", &tLocal76, 0);
+            sub_00000001414E6780(pLocal77, g_000000014826EF50, &tLocal76, 0);
             nLocal18 = nLocal64;
             nLocal21 = nLocal67;
         }
@@ -280,13 +283,13 @@ void sub_00000001414E13A0(void* pArg1, void* pArg2, Object_1414E13A0_1* pArg3, f
             __m128 nLocal105 = nLocal18;
             Object_1414E13A0_2 tLocal106 = sub_00000001414E4AA0((Object_1414E4AA0*)(&nLocal105), (Object_1414E4AA0_5*)(&nLocal104), (Object_1414E4AA0_8*)(&nLocal103), pArg7);
             void* pLocal107 = sub_0000000142B78350();
-            sub_00000001414E6780(pLocal107, (void*)"", &tLocal106, 0);
+            sub_00000001414E6780(pLocal107, g_000000014826EF50, &tLocal106, 0);
             __m128 nLocal108 = nLocal102;
             __m128 nLocal109 = nLocal21;
             __m128 nLocal110 = nLocal99;
             Object_1414E13A0_2 tLocal111 = sub_00000001414E4AA0((Object_1414E4AA0*)(&nLocal110), (Object_1414E4AA0_5*)(&nLocal109), (Object_1414E4AA0_8*)(&nLocal108), pArg7);
             void* pLocal112 = sub_0000000142B78350();
-            sub_00000001414E6780(pLocal112, (void*)"", &tLocal111, 0);
+            sub_00000001414E6780(pLocal112, g_000000014826EF50, &tLocal111, 0);
             nLocal18 = nLocal99;
             nLocal21 = nLocal102;
         }

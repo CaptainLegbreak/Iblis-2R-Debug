@@ -27,6 +27,9 @@ unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
 extern "C" float sinf(float);
 extern "C" float cosf(float);
 
+extern char g_000000014826EF50[];   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x00000001414DE920
 void sub_00000001414DE920(void* pArg1, void* pArg2, float fArg3, void* pArg4)
 {
@@ -56,7 +59,7 @@ void sub_00000001414DE920(void* pArg1, void* pArg2, float fArg3, void* pArg4)
         Object_1414DE920 tLocal18;
         tLocal18 = *(Object_1414DE920*)sub_00000001414E4940(&tLocal17, (Object_1414E4940*)(&nLocal16), (Object_1414E4940_5*)(&nLocal15), pArg4);
         void* pLocal19 = sub_0000000142B78350();
-        sub_00000001410CA410(pLocal19, (void*)"", &tLocal18, 0);
+        sub_00000001410CA410(pLocal19, g_000000014826EF50, &tLocal18, 0);
         nLocal7 = nLocal12;
     }
 }

@@ -28,19 +28,22 @@ struct Element_1411C4850
     ~Element_1411C4850();   // 0x00000001412CE2C0
     void* _unk0x00[1];
 };
-void* sub_00000001405715E0(void*);   // 0x00000001405715E0
+void* D2DebugString(void*);   // 0x00000001405715E0
 void* sub_0000000141079F10(void*, int);   // 0x0000000141079F10
 void* sub_00000001413D24C0(Object_1413D24C0*);   // 0x00000001413D24C0
 void* sub_00000001413F5D70(void*, void*);   // 0x00000001413F5D70
+
+extern Object_14122FFF0_2 g_0000000145E49358;   // 0x0000000145E49358
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014122FFF0
 void* sub_000000014122FFF0(Object_14122FFF0* pArg1, int nArg2)
 {
     void* pLocal1 = &pArg1->n48;
     Object_14122FFF0_1 tLocal2;
-    sub_00000001405715E0(&tLocal2);
+    D2DebugString(&tLocal2);
     tLocal2.n58 = -1;
-    *(Object_14122FFF0_2*)(&tLocal2.n5C) = *(Object_14122FFF0_2*)(void*)"";
+    *(Object_14122FFF0_2*)(&tLocal2.n5C) = g_0000000145E49358;
     tLocal2.n68 = 1;
     sub_00000001413F5D70(pLocal1, &tLocal2);
     ((Element_1411C4850*)(&tLocal2))->Element_1411C4850::~Element_1411C4850();

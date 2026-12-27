@@ -75,17 +75,26 @@ struct SharedRef_140679190
 };
 __m128 sub_000000014046D1B0(void*, void*);   // 0x000000014046D1B0
 __m128 sub_000000014046D2F0(void*);   // 0x000000014046D2F0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014067B010(void*);   // 0x000000014067B010
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001406806C0(void*);   // 0x00000001406806C0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140689B60(void*);   // 0x0000000140689B60
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014068AEE0(void*);   // 0x000000014068AEE0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001406E6670(void*);   // 0x00000001406E6670
 void** sub_00000001406E8540(D2Record141374A40Strc*);   // 0x00000001406E8540
 bool sub_00000001410495A0(void*, void*);   // 0x00000001410495A0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014105E810(void*, int);   // 0x000000014105E810
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000141066AE0(void*);   // 0x0000000141066AE0
 __m128 sub_0000000141123820(float, void*);   // 0x0000000141123820
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char sub_00000001411AD8B0(Object_1411AD8B0*, unsigned int, Object_1411AD8B0_2*);   // 0x00000001411AD8B0
 unsigned char sub_00000001411ADB00(Object_1411ADB00*, unsigned int, unsigned char*);   // 0x00000001411ADB00
 void sub_0000000141238640(Registry_1407B78F0*, unsigned int);   // 0x0000000141238640
@@ -93,7 +102,9 @@ void* sub_000000014124E8D0(void*, int);   // 0x000000014124E8D0
 void* sub_000000014128D860(void*, int);   // 0x000000014128D860
 void sub_00000001412CE900(Object_1412CE900*);   // 0x00000001412CE900
 void* sub_00000001413ED410(void*, void*);   // 0x00000001413ED410
+// iblis: differs the types here are placeholders, and the code is the same
 __m128 sub_0000000141450650(void*, void*);   // 0x0000000141450650
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char sub_00000001414995F0(Object_1414995F0*, unsigned int, int*);   // 0x00000001414995F0
 unsigned char sub_0000000141499710(Object_141499710*, unsigned int, float*);   // 0x0000000141499710
 void* sub_000000014149D1E0();   // 0x000000014149D1E0
@@ -110,6 +121,9 @@ void* GetInstance();   // 0x00000001416F7130
 }
 void* sub_00000001416F7360(void*);   // 0x00000001416F7360
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern Object_141558230_6 g_0000000145F6D4B0;   // 0x0000000145F6D4B0
 
 // 0x0000000141558230
 void sub_0000000141558230(void* pArg1, int nArg2)
@@ -161,7 +175,7 @@ void sub_0000000141558230(void* pArg1, int nArg2)
                         void* pLocal16 = sub_00000001406E6670(pArg1);
                         sub_0000000141499710((Object_141499710*)pLocal16, 3, &fLocal15);
                         Object_141558230_6 tLocal17;
-                        tLocal17 = *(Object_141558230_6*)(void*)"";
+                        tLocal17 = g_0000000145F6D4B0;
                         void* pLocal18 = sub_00000001406E6670(pArg1);
                         sub_00000001411AD8B0((Object_1411AD8B0*)pLocal18, 4, (Object_1411AD8B0_2*)(&tLocal17));
                         __m128 nLocal19 = sub_000000014046D2F0(&tLocal17);

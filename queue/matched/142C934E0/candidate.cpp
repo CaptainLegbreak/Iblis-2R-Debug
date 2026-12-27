@@ -66,6 +66,11 @@ struct Object_142C934E0_2
 __m128 bcVecSet(float, float, float, float);   // 0x00000001408A7690
 void sub_0000000142C8A660(void*);   // 0x0000000142C8A660
 
+extern Object_142C934E0_2 g_000000014797B3A8;   // 0x000000014797B3A8
+// iblis: differs the types here are placeholders, and the code is the same
+extern Object_142C934E0_1 g_000000014826EF50;   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x0000000142C934E0
 void* sub_0000000142C934E0(Object_142C934E0* pArg1)
 {
@@ -74,11 +79,11 @@ void* sub_0000000142C934E0(Object_142C934E0* pArg1)
     pArg1->f08 = 1.0f;
     pArg1->f0C = 0.0f;
     pArg1->n10 = 0;
-    *(Object_142C934E0_1*)(&pArg1->n20) = *(Object_142C934E0_1*)(void*)"";
-    *(Object_142C934E0_1*)(&pArg1->n60) = *(Object_142C934E0_1*)(void*)"";
-    *(Object_142C934E0_1*)(&pArg1->nA0) = *(Object_142C934E0_1*)(void*)"";
-    *(Object_142C934E0_1*)(&pArg1->nE0) = *(Object_142C934E0_1*)(void*)"";
-    *(Object_142C934E0_1*)(&pArg1->n120) = *(Object_142C934E0_1*)(void*)"";
+    *(Object_142C934E0_1*)(&pArg1->n20) = g_000000014826EF50;
+    *(Object_142C934E0_1*)(&pArg1->n60) = g_000000014826EF50;
+    *(Object_142C934E0_1*)(&pArg1->nA0) = g_000000014826EF50;
+    *(Object_142C934E0_1*)(&pArg1->nE0) = g_000000014826EF50;
+    *(Object_142C934E0_1*)(&pArg1->n120) = g_000000014826EF50;
     pArg1->n160 = 3;
     pArg1->f164 = 50.0f;
     pArg1->f168 = 300.0f;
@@ -88,7 +93,7 @@ void* sub_0000000142C934E0(Object_142C934E0* pArg1)
     pArg1->f178 = 0.0f;
     pArg1->f17C = 0.0f;
     pArg1->f180 = 0.0f;
-    *(Object_142C934E0_2*)(&pArg1->n184) = *(Object_142C934E0_2*)(void*)"";
+    *(Object_142C934E0_2*)(&pArg1->n184) = g_000000014797B3A8;
     pArg1->n190 = 1;
     pArg1->f194 = 0.0f;
     pArg1->n1A0 = bcVecSet(0.5f, 0.0f, 0.0f, 0.0f);

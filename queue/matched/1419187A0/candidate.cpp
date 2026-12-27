@@ -80,6 +80,9 @@ struct Object_1419187A0_4
 extern char g_00000001460008B4[];   // 0x00000001460008B4
 extern __m128 g_0000000146000A90;   // 0x0000000146000A90
 void* sub_00000001404ED230(void*, void*, void*);   // 0x00000001404ED230
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern Object_1419187A0_4 g_000000014826EF10;   // 0x000000014826EF10
 
 // 0x00000001419187A0
 void sub_00000001419187A0(Object_1419187A0_2* pArg1, Object_1419187A0* pArg2)
@@ -114,8 +117,8 @@ void sub_00000001419187A0(Object_1419187A0_2* pArg1, Object_1419187A0* pArg2)
     pArg1->f260 = 0.0f;
     pArg1->nC0 = g_0000000146000A90;
     pArg1->nD0 = g_0000000146000A90;
-    *(Object_1419187A0_4*)(&pArg1->n160) = *(Object_1419187A0_4*)(void*)"";
-    *(Object_1419187A0_4*)(&pArg1->n1A0) = *(Object_1419187A0_4*)(void*)"";
+    *(Object_1419187A0_4*)(&pArg1->n160) = g_000000014826EF10;
+    *(Object_1419187A0_4*)(&pArg1->n1A0) = g_000000014826EF10;
     pArg1->f2A0 = pArg2->f70;
     pArg1->f2A4 = pArg2->f74;
 }

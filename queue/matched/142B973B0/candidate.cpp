@@ -192,7 +192,7 @@ void sub_0000000142B973B0()
 #line 129 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Render\\src\\popcorn_sim_interfaces\\sim_light_handle_node.h"
     D2_ASSERT_TEXT(simMapper, "simMapper != nullptr");
     void* pLocal36;
-    sub_00000001414C1E40((Object_1414C1E40*)(&pLocal36), (unsigned short*)"v");
+    sub_00000001414C1E40((Object_1414C1E40*)(&pLocal36), (unsigned short*)L"vvUpdateTeleportLight_SI");
     void* pLocal37;
     sub_00000001414C1DC0((Object_1414C1DC0*)(&pLocal37), (Object_1414C1DC0_1*)"vfx/Library/vvTemplates/vvTemplates.pkfx");
     bool nLocal38 = !sub_0000000141A69040(simMapper, &pLocal37, &pLocal36, &tLocal5);

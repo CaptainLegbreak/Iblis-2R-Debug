@@ -448,6 +448,7 @@ void sub_00000001417DD340(void*, __m128);   // 0x00000001417DD340
 unsigned char sub_00000001417DE890(Object_1417DE890*, Object_1417DE890_3*);   // 0x00000001417DE890
 void sub_00000001417DFE90(Object_1417DFE90*, float);   // 0x00000001417DFE90
 void sub_00000001417E0320(void*, void*, unsigned short, float);   // 0x00000001417E0320
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001417E11D0(void*, unsigned char);   // 0x00000001417E11D0
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
 void sub_00000001417ECC40(Object_1417ECC40*);   // 0x00000001417ECC40
@@ -516,6 +517,9 @@ float sub_000000014188C3E0(Object_14188C3E0*);   // 0x000000014188C3E0
 // iblis: differs the result is taken as a float
 extern "C" float expf(float);
 extern "C" float powf(float, float);
+
+extern Object_1417D7940_6 g_000000014826EEE0;   // 0x000000014826EEE0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001417D7940
 void sub_00000001417D7940(Object_1417D7940* pArg1, Object_1417D7940_1* pArg2)
@@ -645,7 +649,7 @@ void sub_00000001417D7940(Object_1417D7940* pArg1, Object_1417D7940_1* pArg2)
             }
             else
             {
-                *(Object_1417D7940_6*)(&tLocal3_p58->n30) = *(Object_1417D7940_6*)(void*)"";
+                *(Object_1417D7940_6*)(&tLocal3_p58->n30) = g_000000014826EEE0;
             }
         }
     }

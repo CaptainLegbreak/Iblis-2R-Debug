@@ -292,6 +292,7 @@ bool bcIsFinite3(Object_1414E7260*);   // 0x00000001414E7260
 void* sub_00000001417D4D50(int, int, void*, int, void*);   // 0x00000001417D4D50
 void sub_00000001417D7830(Object_1417D7830_1*, void*);   // 0x00000001417D7830
 void sub_00000001417DD340(void*, void*);   // 0x00000001417DD340
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000141801E10(Object_141801E10*);   // 0x0000000141801E10
 void sub_0000000141801E50(void*);   // 0x0000000141801E50
 void sub_0000000141801E90(Object_141801E90_1*, Object_141801E90_4*, void*);   // 0x0000000141801E90
@@ -309,6 +310,9 @@ Object_1417D58B0_4 sub_00000001418052F0(Object_1418052F0*);   // 0x0000000141805
 // iblis: differs it hands back a struct
 Object_1417D58B0_3 sub_0000000141805B20(void*, void*);   // 0x0000000141805B20
 // iblis: differs it hands back a struct
+
+extern Object_1417D58B0_4 g_000000014826EF50;   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001417D58B0
 void sub_00000001417D58B0(Object_1417D58B0_1* pArg1, Object_1417D58B0* pArg2)
@@ -502,7 +506,7 @@ void sub_00000001417D58B0(Object_1417D58B0_1* pArg1, Object_1417D58B0* pArg2)
         *((__m128*)pArg1->p118 + nLocal28) = nLocal29;
         *((__m128*)pArg1->p120 + nLocal28) = g_0000000145FEB050;
         *((__m128*)pArg1->p128 + nLocal28) = g_0000000145FEB050;
-        *(Object_1417D58B0_4*)((Object_1417D58B0_5*)pArg1->p138 + nLocal28) = *(Object_1417D58B0_4*)(void*)"";
+        *(Object_1417D58B0_4*)((Object_1417D58B0_5*)pArg1->p138 + nLocal28) = g_000000014826EF50;
         *((__m128*)pArg1->p130 + nLocal28) = g_0000000145FEB050;
         *((__m128*)pArg1->p190 + nLocal28) = *((__m128*)pArg1->p00 + nLocal28);
         *((__m128*)pArg1->p198 + nLocal28) = g_0000000145FEB050;
@@ -515,7 +519,7 @@ void sub_00000001417D58B0(Object_1417D58B0_1* pArg1, Object_1417D58B0* pArg2)
         *((__m128*)pArg1->p118 + nLocal30) = g_0000000145FEB050;
         *((__m128*)pArg1->p120 + nLocal30) = g_0000000145FEB050;
         *((__m128*)pArg1->p128 + nLocal30) = g_0000000145FEB050;
-        *(Object_1417D58B0_4*)((Object_1417D58B0_5*)pArg1->p138 + nLocal30) = *(Object_1417D58B0_4*)(void*)"";
+        *(Object_1417D58B0_4*)((Object_1417D58B0_5*)pArg1->p138 + nLocal30) = g_000000014826EF50;
         *((__m128*)pArg1->p130 + nLocal30) = g_0000000145FEB070;
         *((__m128*)pArg1->p190 + nLocal30) = g_0000000145FEB050;
         *((__m128*)pArg1->p198 + nLocal30) = g_0000000145FEB070;
@@ -551,7 +555,7 @@ void sub_00000001417D58B0(Object_1417D58B0_1* pArg1, Object_1417D58B0* pArg2)
             __m128 nLocal44 = ((Object_1417D58B0_8*)pArg1->p160)[nLocal32].n20;
             __m128 nLocal45 = sub_0000000141123440((Object_141123440*)(&nLocal44), (Object_141123440_1*)(&nLocal43));
             ((Object_1417D58B0_8*)pArg1->p160)[nLocal32].n20 = nLocal45;
-            *(Object_1417D58B0_4*)((Object_1417D58B0_9*)pArg1->p168 + nLocal32) = *(Object_1417D58B0_4*)(void*)"";
+            *(Object_1417D58B0_4*)((Object_1417D58B0_9*)pArg1->p168 + nLocal32) = g_000000014826EF50;
             *(Object_1417D58B0_4*)((Object_1417D58B0_11*)pArg1->p170 + nLocal32) = sub_00000001418052F0((Object_1418052F0*)&(const Object_1417D58B0_3&)sub_0000000141805B20((Object_1417D58B0_8*)pArg1->p160 + nLocal32, (Object_1417D58B0_10*)pArg1->pC0 + nLocal32));
         }
     }

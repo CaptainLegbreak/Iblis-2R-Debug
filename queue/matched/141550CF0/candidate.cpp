@@ -328,16 +328,20 @@ extern __m128 g_0000000145F6C120;   // 0x0000000145F6C120
 extern __m128 g_0000000145F6C130;   // 0x0000000145F6C130
 extern __m128 g_0000000145F6C1E0;   // 0x0000000145F6C1E0
 bool sub_00000001403624E0(void*, void*);   // 0x00000001403624E0
+// iblis: differs the types here are placeholders, and the code is the same
 void** sub_00000001406E8540(D2Record141374A40Strc*);   // 0x00000001406E8540
 void* sub_00000001410EEA60(void*, int);   // 0x00000001410EEA60
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000141109EC0(Object_141109EC0*);   // 0x0000000141109EC0
 bool sub_000000014119CF40(void*, void*);   // 0x000000014119CF40
 void* sub_000000014124E790(void*, int);   // 0x000000014124E790
 void* sub_00000001412D01E0(void*, void*);   // 0x00000001412D01E0
 void* sub_0000000141384520(void*);   // 0x0000000141384520
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001414CBFB0(Object_1414CBFB0*);   // 0x00000001414CBFB0
 void* sub_0000000141517200(void*, int);   // 0x0000000141517200
 void* sub_000000014154A390(void*, void*);   // 0x000000014154A390
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014154AC60(void*);   // 0x000000014154AC60
 void* sub_000000014154ACA0(void*);   // 0x000000014154ACA0
 Object_141550CF0_14 bcTranspose34(Object_14154B610*);   // 0x000000014154B610
@@ -375,14 +379,19 @@ void* sub_0000000142F66B40(Object_142F66B40*);   // 0x0000000142F66B40
 void sub_0000000142F672A0(Object_142F672A0*, void*);   // 0x0000000142F672A0
 namespace SkeletonInstance { 
 void ComputeSelfWorldPose(void*, float, float, unsigned char);   // 0x0000000143001150
+// iblis: differs the types here are placeholders, and the code is the same
 }
 void* sub_0000000143001B40(void*, void*, int);   // 0x0000000143001B40
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000143001CB0(Object_143001CB0_2*, int);   // 0x0000000143001CB0
 void* sub_0000000143001D10(Object_143001D10*, int);   // 0x0000000143001D10
 void* sub_000000014301F710(void*);   // 0x000000014301F710
 void sub_000000014301F770(Object_14301F770*, void*, int);   // 0x000000014301F770
 void sub_000000014301F7C0(Object_14301F7C0*, void*, int);   // 0x000000014301F7C0
 __m128 sub_0000000143799A90(Object_143799A90*);   // 0x0000000143799A90
+
+extern char g_000000014826EF50[];   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000141550CF0
 bool Object_141550CF0::sub_0000000141550CF0(void* pArg2, int nArg3)
@@ -453,16 +462,16 @@ bool Object_141550CF0::sub_0000000141550CF0(void* pArg2, int nArg3)
         __m128 nLocal29 = g_0000000145F6C130;
         ((Object_141550CF0_6*)&((Array_1415551A0*)(&tLocal13))->operator[]((long long)nLocal17))->n20 = nLocal29;
     }
-    Object_141550CF0_14 tLocal30 = bcTranspose34((Object_14154B610*)"");
+    Object_141550CF0_14 tLocal30 = bcTranspose34((Object_14154B610*)g_000000014826EF50);
     void* pLocal31 = &this->n390;
     sub_0000000141557E90(pLocal31, (void*)(long long)nLocal9, &tLocal30);
     void* pLocal32 = &this->n6D0;
-    ((Object_141557FB0*)pLocal32)->sub_0000000141557FB0((long long)nLocal9, (void*)"");
+    ((Object_141557FB0*)pLocal32)->sub_0000000141557FB0((long long)nLocal9, g_000000014826EF50);
     void* pLocal33 = sub_0000000142F66B40((Object_142F66B40*)this->p10);
     void* pLocal34 = ((Object_141550CF0_16*)sub_000000014154A390(pLocal33, 0))->p00;
     void* pLocal35 = sub_0000000141556920(&this->n390);
     sub_000000014301F770((Object_14301F770*)pLocal34, pLocal35, nLocal9);
-    Object_141550CF0_14 tLocal36 = bcTranspose34((Object_14154B610*)"");
+    Object_141550CF0_14 tLocal36 = bcTranspose34((Object_14154B610*)g_000000014826EF50);
     void* pLocal37 = &this->n530;
     sub_0000000141557E90(pLocal37, (void*)(long long)nLocal9, &tLocal36);
     void* pLocal38 = sub_0000000141556920(&this->n530);

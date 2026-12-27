@@ -94,14 +94,21 @@ __m128 bcNormalize3(void*);   // 0x00000001414E73F0
 __m128 sub_00000001414E75F0(Object_1414E75F0*, Object_1414E75F0_1*);   // 0x00000001414E75F0
 __m128 sub_00000001418041C0(Object_1418041C0*);   // 0x00000001418041C0
 bool dmGT(void*, void*);   // 0x0000000141804650
+// iblis: differs the types here are placeholders, and the code is the same
 bool dmLE(void*, void*);   // 0x0000000141804DA0
+// iblis: differs the types here are placeholders, and the code is the same
 bool dmLT(void*, void*);   // 0x0000000141804E10
+// iblis: differs the types here are placeholders, and the code is the same
 __m128 sub_0000000141837620(Object_141837620*, Object_141837620_1*);   // 0x0000000141837620
 void* sub_0000000141847F90(void*);   // 0x0000000141847F90
 void sub_000000014184BD40(Object_14184BD40*);   // 0x000000014184BD40
 void sub_000000014184C5F0(Object_14184C5F0*, void*, int, Object_14184C5F0_1*);   // 0x000000014184C5F0
 void sub_00000001418D7060(Object_1418D7060*, void*);   // 0x00000001418D7060
 void sub_00000001418DB810(void*, void*);   // 0x00000001418DB810
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern Object_1418EC600_4 g_000000014826EEC0;   // 0x000000014826EEC0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001418EC600
 void sub_00000001418EC600(Object_1418EC600_9* pArg1, Object_1418EC600_7* pArg2, Object_1418EC600_8* pArg3, Object_1418EC600* pArg4)
@@ -118,9 +125,9 @@ void sub_00000001418EC600(Object_1418EC600_9* pArg1, Object_1418EC600_7* pArg2, 
     Object_1418EC600_3 tLocal6;
     sub_000000014184C5F0((Object_14184C5F0*)(&tLocal6), &nLocal2, 1, (Object_14184C5F0_1*)(&nLocal5));
     Object_1418EC600_4 tLocal7;
-    tLocal7 = *(Object_1418EC600_4*)(void*)"";
+    tLocal7 = g_000000014826EEC0;
     Object_1418EC600_4 tLocal8;
-    tLocal8 = *(Object_1418EC600_4*)(void*)"";
+    tLocal8 = g_000000014826EEC0;
     sub_00000001418DB810(&tLocal4.n10, &tLocal3);
     __m128 nLocal9 = sub_0000000141123A60(0.032808397f);
     __m128 nLocal10 = nLocal9;

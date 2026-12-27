@@ -44,6 +44,10 @@ struct Object_1414C2E60_1
 extern __m128 g_0000000145F47440;   // 0x0000000145F47440
 void* sub_000000014046CCD0(Object_14046CCD0*);   // 0x000000014046CCD0
 __m128 bcNegate(void*);   // 0x00000001413D5870
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern Object_1414C2E60_1 g_000000014826EEC0;   // 0x000000014826EEC0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001414C2E60
 void* sub_00000001414C2E60(Object_1414C2E60* pArg1)
@@ -74,6 +78,6 @@ void* sub_00000001414C2E60(Object_1414C2E60* pArg1)
     pArg1->n43 = 0;
     pArg1->f44 = 1.0f;
     pArg1->n48 = 0;
-    *(Object_1414C2E60_1*)(&pArg1->n50) = *(Object_1414C2E60_1*)(void*)"";
+    *(Object_1414C2E60_1*)(&pArg1->n50) = g_000000014826EEC0;
     return pArg1;
 }

@@ -150,7 +150,7 @@ void sub_0000000142B98E00()
 #line 47 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Render\\src\\popcorn_sim_interfaces\\sim_vfx_attenuation_node.h"
     D2_ASSERT_TEXT(simMapper, "simMapper != nullptr");
     void* pLocal20;
-    sub_00000001414C1E40((Object_1414C1E40*)(&pLocal20), (unsigned short*)"v");
+    sub_00000001414C1E40((Object_1414C1E40*)(&pLocal20), (unsigned short*)L"vvGetVfxAttenuation_SI");
     void* pLocal21;
     sub_00000001414C1DC0((Object_1414C1DC0*)(&pLocal21), (Object_1414C1DC0_1*)"vfx/Library/vvTemplates/vvTemplates.pkfx");
     bool nLocal22 = !sub_0000000141A69040(simMapper, &pLocal21, &pLocal20, &tLocal5.n18);

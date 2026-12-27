@@ -41,8 +41,14 @@ struct Object_141882160_6
 };
 
 __m128 sub_0000000141110BB0(void*, void*);   // 0x0000000141110BB0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000141873DB0(void*, float, void*);   // 0x0000000141873DB0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014188BE20(void*, void*, void*, float);   // 0x000000014188BE20
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern char g_000000014826EF50[];   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000141882160
 void sub_0000000141882160(Object_141882160_1* pArg1, Object_141882160* pArg2, float fArg3, Object_141882160_5* pArg4)
@@ -52,7 +58,7 @@ void sub_0000000141882160(Object_141882160_1* pArg1, Object_141882160* pArg2, fl
     float fLocal1 = 0.400000006f * pArg2->f50 * pArg1->f10 * pArg1->f10;
     Object_141882160_3 tLocal2;
     Object_141882160_2 tLocal3;
-    tLocal3 = *(Object_141882160_2*)sub_0000000141873DB0(&tLocal2, fLocal1, (void*)"");
+    tLocal3 = *(Object_141882160_2*)sub_0000000141873DB0(&tLocal2, fLocal1, g_000000014826EF50);
     *(Object_141882160_2*)pArg2 = tLocal3;
     float fLocal4 = pArg2->f50;
     __m128 nLocal5 = pArg4->n00;

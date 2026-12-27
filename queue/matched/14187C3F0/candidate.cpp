@@ -93,6 +93,7 @@ __m128 sub_0000000141123440(Object_141123440*, Object_141123440_1*);   // 0x0000
 __m128 sub_0000000141123480(Object_141123480*, Object_141123480_1*);   // 0x0000000141123480
 void* sub_00000001414E6A20(Object_1414E6A20*);   // 0x00000001414E6A20
 bool dmLT(void*, void*);   // 0x0000000141804E10
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000141824A10(Object_141824A10*);   // 0x0000000141824A10
 int sub_000000014182FCA0(Object_14182FCA0*);   // 0x000000014182FCA0
 void* sub_0000000141847F90(void*);   // 0x0000000141847F90
@@ -100,8 +101,14 @@ void sub_000000014184BD40(Object_14184BD40*);   // 0x000000014184BD40
 void sub_000000014184C5F0(Object_14184C5F0*, void*, int, Object_14184C5F0_1*);   // 0x000000014184C5F0
 void sub_00000001418781C0(Object_1418781C0*, Object_1418781C0_3*, int);   // 0x00000001418781C0
 void sub_00000001418790B0(void*, void*, void*, unsigned short);   // 0x00000001418790B0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001418D70C0(void*, void*);   // 0x00000001418D70C0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001418DB810(void*, void*);   // 0x00000001418DB810
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern Object_14187C3F0_8 g_000000014826EEC0;   // 0x000000014826EEC0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014187C3F0
 bool sub_000000014187C3F0(void* pArg1, void* pArg2, Object_14187C3F0_1* pArg3, Object_14187C3F0_2* pArg4, unsigned short nArg5)
@@ -145,9 +152,9 @@ bool sub_000000014187C3F0(void* pArg1, void* pArg2, Object_14187C3F0_1* pArg3, O
         Object_14187C3F0_7 tLocal20;
         sub_000000014184C5F0((Object_14184C5F0*)(&tLocal20), pArg2, pArg3->n00, (Object_14184C5F0_1*)(&nLocal19));
         Object_14187C3F0_8 tLocal21;
-        tLocal21 = *(Object_14187C3F0_8*)(void*)"";
+        tLocal21 = g_000000014826EEC0;
         Object_14187C3F0_8 tLocal22;
-        tLocal22 = *(Object_14187C3F0_8*)(void*)"";
+        tLocal22 = g_000000014826EEC0;
         tLocal16.n0C = 0;
         sub_000000014184BD40((Object_14184BD40*)(&tLocal16));
         sub_00000001418DB810(&tLocal16.n10, &tLocal18);

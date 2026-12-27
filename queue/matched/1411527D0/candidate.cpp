@@ -122,6 +122,7 @@ Object_1411527D0_3 sub_000000014046D230(void*);   // 0x000000014046D230
 // iblis: differs it hands back a struct
 __m128 sub_000000014046D2F0(Vector3_14046D2F0 const*);   // 0x000000014046D2F0
 void* sub_000000014067B010(void*);   // 0x000000014067B010
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140680A10(Object_140680A10*);   // 0x0000000140680A10
 void** sub_00000001406E8540(D2Record141374A40Strc*);   // 0x00000001406E8540
 float sub_00000001406EA920(Object_1406EA920*);   // 0x00000001406EA920
@@ -130,6 +131,7 @@ int sub_0000000140AF4AB0(UNIT*, void*);   // 0x0000000140AF4AB0
 Object_1411527D0_3 sub_000000014101FBF0(Object_14101FBF0_1*, Object_14101FBF0_2*);   // 0x000000014101FBF0
 // iblis: differs it hands back a struct
 bool sub_0000000141049200(void*, void*);   // 0x0000000141049200
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001410CA130(Object_1410CA130*, void*, void*, int);   // 0x00000001410CA130
 void sub_00000001410CA410(void*, void*, void*, int);   // 0x00000001410CA410
 void* sub_000000014113DD30(void*, void*, Object_14113DD30_2*, unsigned char, unsigned char);   // 0x000000014113DD30
@@ -141,6 +143,9 @@ Object_1411527D0_3 sub_00000001413D58D0(void*, void*);   // 0x00000001413D58D0
 Object_1411527D0_3 sub_0000000141420670(void*, void*, unsigned char);   // 0x0000000141420670
 // iblis: differs it hands back a struct
 unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
+
+extern Object_1411527D0_3 g_0000000145E49358;   // 0x0000000145E49358
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001411527D0
 void sub_00000001411527D0(void* pArg1, void* pArg2, int nArg3, Object_1411527D0_6* pArg4)
@@ -195,7 +200,7 @@ void sub_00000001411527D0(void* pArg1, void* pArg2, int nArg3, Object_1411527D0_
     tLocal11.f08 = sub_00000001413D5470(pLocal10->n00, 2);
     void* pLocal12 = &tLocal11;
     Object_1411527D0_9 tLocal13;
-    *(Object_1411527D0_3*)(&tLocal13) = *(Object_1411527D0_3*)(void*)"";
+    *(Object_1411527D0_3*)(&tLocal13) = g_0000000145E49358;
     *(Object_1411527D0_3*)(&tLocal13.n0C) = sub_000000014101FBF0((Object_14101FBF0_1*)(&tLocal8), (Object_14101FBF0_2*)pLocal12);
     Object_1411527D0_10 tLocal14;
     tLocal14.f00 = 1.0f;

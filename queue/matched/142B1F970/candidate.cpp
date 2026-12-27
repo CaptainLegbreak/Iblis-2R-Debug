@@ -131,6 +131,7 @@ void* sub_0000000140450A00(void*);   // 0x0000000140450A00
 void* sub_0000000140450BA0(void*);   // 0x0000000140450BA0
 bool sub_0000000140479A30(Object_140479C60*);   // 0x0000000140479A30
 void* sub_00000001404B6580(void*, void*);   // 0x00000001404B6580
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140549820(void*, void*);   // 0x0000000140549820
 int sub_00000001408FD230(void*);   // 0x00000001408FD230
 void sub_0000000140DAA4F0(void*, void*);   // 0x0000000140DAA4F0
@@ -149,11 +150,13 @@ void sub_0000000142B5B560(void*, void*);   // 0x0000000142B5B560
 unsigned char sub_000000014378F650(void*);   // 0x000000014378F650
 
 namespace ResourceManager {
+extern char g_0000000147935DF8[];   // 0x0000000147935DF8
+
 // 0x0000000142B1F970
 void Initialize()
 {
     Object_142B1F970 tLocal1;
-    ZoneScoped((Object_14033A3B0*)(&tLocal1), (void*)"", 1);
+    ZoneScoped((Object_14033A3B0*)(&tLocal1), g_0000000147935DF8, 1);
     sub_000000014378F650(g_000000014AFC3650);
     sub_0000000142B5B1A0(g_000000014AFC3660, (void*)(unsigned long long)(unsigned int)sub_0000000142B44EE0((Object_142B44EE0*)g_000000014AFC36A0));
     Object_142B1F970_1 tLocal2;

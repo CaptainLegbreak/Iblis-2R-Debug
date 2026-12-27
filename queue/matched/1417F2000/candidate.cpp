@@ -167,6 +167,7 @@ __m128 sub_00000001414E7560(Object_1414E7560*);   // 0x00000001414E7560
 __m128 sub_00000001414E7590(Object_1414E7590*);   // 0x00000001414E7590
 __m128 sub_00000001414E75C0(Object_1414E75C0*);   // 0x00000001414E75C0
 void sub_00000001417DD340(void*, void*);   // 0x00000001417DD340
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000141801700(Object_141801700*, Object_141801700_1*);   // 0x0000000141801700
 Object_1417F2000_6 sub_0000000141802F80(Object_141802F80_3*);   // 0x0000000141802F80
 // iblis: differs it hands back a struct
@@ -181,6 +182,11 @@ Object_1417F2000_6 sub_00000001418052F0(Object_1418052F0*);   // 0x0000000141805
 // iblis: differs it hands back a struct
 Object_1417F2000_1 sub_0000000141805B20(void*, void*);   // 0x0000000141805B20
 // iblis: differs it hands back a struct
+
+extern Object_1417F2000_1 g_000000014826EEE0;   // 0x000000014826EEE0
+// iblis: differs the types here are placeholders, and the code is the same
+extern Object_1417F2000_6 g_000000014826EF50;   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001417F2000
 void sub_00000001417F2000(Object_1417F2000_2* pArg1, Object_1417F2000* pArg2, void* pArg3)
@@ -227,7 +233,7 @@ void sub_00000001417F2000(Object_1417F2000_2* pArg1, Object_1417F2000* pArg2, vo
             __m128 nLocal19 = ((Object_1417F2000_5*)pArg1->p160)[nLocal7].n20;
             __m128 nLocal20 = sub_0000000141123440((Object_141123440*)(&nLocal19), (Object_141123440_1*)(&nLocal18));
             ((Object_1417F2000_5*)pArg1->p160)[nLocal7].n20 = nLocal20;
-            *(Object_1417F2000_6*)((Object_1417F2000_7*)pArg1->p168 + nLocal7) = *(Object_1417F2000_6*)(void*)"";
+            *(Object_1417F2000_6*)((Object_1417F2000_7*)pArg1->p168 + nLocal7) = g_000000014826EF50;
             *(Object_1417F2000_6*)((Object_1417F2000_9*)pArg1->p170 + nLocal7) = sub_00000001418052F0((Object_1418052F0*)&(const Object_1417F2000_1&)sub_0000000141805B20((Object_1417F2000_5*)pArg1->p160 + nLocal7, (Object_1417F2000_8*)pArg1->pC0 + nLocal7));
         }
     }
@@ -266,7 +272,7 @@ void sub_00000001417F2000(Object_1417F2000_2* pArg1, Object_1417F2000* pArg2, vo
         }
         else
         {
-            *(Object_1417F2000_1*)pLocal26 = *(Object_1417F2000_1*)(void*)"";
+            *(Object_1417F2000_1*)pLocal26 = g_000000014826EEE0;
         }
         *(Object_1417F2000_1*)(&pLocal26->n30) = *(Object_1417F2000_1*)pLocal26;
     }

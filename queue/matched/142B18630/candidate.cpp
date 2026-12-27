@@ -28,7 +28,10 @@ struct Object_142B18630_2
 
 void** sub_00000001406E8540(D2Record141374A40Strc*);   // 0x00000001406E8540
 void sub_00000001410CA130(void*, void*, void*, int);   // 0x00000001410CA130
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
+
+extern Object_142B18630 g_0000000147913AA8;   // 0x0000000147913AA8
 
 // 0x0000000142B18630
 void sub_0000000142B18630(void* pArg1, void* pArg2, Object_142B18630_1* pArg3)
@@ -37,7 +40,7 @@ void sub_0000000142B18630(void* pArg1, void* pArg2, Object_142B18630_1* pArg3)
     *(Object_142B18630*)(&tLocal1) = *(Object_142B18630*)(&pArg3->n48);
     *(Object_142B18630*)(&tLocal1.n0C) = *(Object_142B18630*)(&pArg3->n54);
     Object_142B18630 tLocal2;
-    tLocal2 = *(Object_142B18630*)(void*)"";
+    tLocal2 = g_0000000147913AA8;
     void* pLocal3 = sub_0000000142B78350();
     void* pLocal4 = sub_00000001406E8540((D2Record141374A40Strc*)pArg2);
     sub_00000001410CA130(pLocal3, pLocal4, &tLocal1, 0);

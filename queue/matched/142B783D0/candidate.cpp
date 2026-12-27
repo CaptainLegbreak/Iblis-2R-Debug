@@ -801,10 +801,12 @@ void* sub_0000000142C92310(void*);   // 0x0000000142C92310
 void* sub_0000000142C92340(Object_142C92340*, Object_142C92340_1*);   // 0x0000000142C92340
 void* sub_0000000142C95950(Object_142C95950*, int, int);   // 0x0000000142C95950
 void sub_0000000142C99CD0(void*);   // 0x0000000142C99CD0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000142C9CF60(void*);   // 0x0000000142C9CF60
 void sub_0000000142C9E2C0(void*);   // 0x0000000142C9E2C0
 void sub_0000000142C9EC40(Object_142C9EC40*);   // 0x0000000142C9EC40
 void* sub_0000000142CA1610(void*, void*);   // 0x0000000142CA1610
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000142CA19E0(void*, void*);   // 0x0000000142CA19E0
 void sub_0000000142CC2220(Object_142CC2220*, void*);   // 0x0000000142CC2220
 void* sub_0000000142CC2F00(Object_142CC2F00*);   // 0x0000000142CC2F00
@@ -872,6 +874,7 @@ bool sub_00000001430B42D0(Object_1430B42D0*, Object_1430B42D0_2*, int, int, int,
 void sub_00000001430B4E70(Context_1430B4E70*);   // 0x00000001430B4E70
 namespace ComputeTask { 
 void Create(void*, void*, void*);   // 0x00000001430D1210
+// iblis: differs the types here are placeholders, and the code is the same
 }
 void sub_000000014310E530(DeviceResources*, Graphics*, ShadersA*, ShadersB*, void*, void*);   // 0x000000014310E530
 void sub_000000014311A110(Object_14311A110*, Object_14311A110_1*);   // 0x000000014311A110
@@ -891,6 +894,8 @@ void sub_00000001441F6930(void*, void*);   // 0x00000001441F6930
 void sub_00000001441F87B0(void*);   // 0x00000001441F87B0
 
 namespace Renderer { void Initialize(Object_142B783D0_1* pArg1, void* pArg2, Object_142B783D0_3* pArg3); }
+extern char g_000000014797B3D0[];   // 0x000000014797B3D0
+
 // 0x0000000142B783D0
 void Renderer::Initialize(Object_142B783D0_1* pArg1, void* pArg2, Object_142B783D0_3* pArg3)
 {
@@ -1113,7 +1118,7 @@ void Renderer::Initialize(Object_142B783D0_1* pArg1, void* pArg2, Object_142B783
     pLocal84->f18 = 40000.0f;
     sub_0000000142CC2220((Object_142CC2220*)pLocal84, pLocal29);
     void* pLocal87 = sub_0000000141235490(pLocal29, nLocal83);
-    sub_000000014106FAB0((Object_14106FAB0_1*)pLocal87, (void*)&(const Object_142B783D0_35&)sub_00000001413D5630((Object_1413D5630*)&(const Object_142B783D0_42&)sub_0000000141078270((Object_141078270_1*)&(const Object_142B783D0_42&)sub_0000000140534BF0((void*)"", sub_0000000140535100(33.625f)), (Object_141078270_2*)&(const Object_142B783D0_42&)sub_0000000140534BF0((void*)"", sub_0000000140535100(60.0f)))));
+    sub_000000014106FAB0((Object_14106FAB0_1*)pLocal87, (void*)&(const Object_142B783D0_35&)sub_00000001413D5630((Object_1413D5630*)&(const Object_142B783D0_42&)sub_0000000141078270((Object_141078270_1*)&(const Object_142B783D0_42&)sub_0000000140534BF0((void*)"", sub_0000000140535100(33.625f)), (Object_141078270_2*)&(const Object_142B783D0_42&)sub_0000000140534BF0(g_000000014797B3D0, sub_0000000140535100(60.0f)))));
     void* pLocal88 = sub_00000001419EB2F0();
     sub_00000001419EB5E0((Object_1419EB5E0*)pLocal88, (void*)"UpdateBiome", (void*)BiomeSystem::OnUpdateBiome);
     void* pLocal89 = sub_00000001419EB2F0();

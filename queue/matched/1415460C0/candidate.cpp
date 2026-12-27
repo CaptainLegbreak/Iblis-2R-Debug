@@ -84,8 +84,10 @@ __m128 sub_000000014046D1B0(__m128, __m128);   // 0x000000014046D1B0
 // iblis: differs a struct is passed by value
 void sub_00000001406D30F0(void*, void*, void*, int);   // 0x00000001406D30F0
 bool sub_000000014106B340(void*);   // 0x000000014106B340
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001410CA410(void*, void*, void*, int);   // 0x00000001410CA410
 void* sub_0000000141384520(void*);   // 0x0000000141384520
+// iblis: differs the types here are placeholders, and the code is the same
 Object_1415460C0_3 sub_00000001413D5780(Object_1413D5780_1*, Object_1413D5780*);   // 0x00000001413D5780
 // iblis: differs it hands back a struct
 Object_1415460C0_7 sub_00000001413D58D0(void*, void*);   // 0x00000001413D58D0
@@ -96,6 +98,9 @@ void* sub_00000001417D5310(Object_1417D5310_1*, int);   // 0x00000001417D5310
 unsigned short sub_00000001417D5340(Object_1417D5340*, int);   // 0x00000001417D5340
 unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
 int sub_0000000143001CB0(Object_143001CB0_2*, int);   // 0x0000000143001CB0
+
+extern char g_000000014826EF50[];   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001415460C0
 void sub_00000001415460C0(Object_1415460C0* pArg1, Object_1415460C0_1* pArg2)
@@ -150,7 +155,7 @@ void sub_00000001415460C0(Object_1415460C0* pArg1, Object_1415460C0_1* pArg2)
                         tLocal28.f1C = 1.0f;
                         tLocal28.f20 = 0.0f;
                         void* pLocal29 = sub_0000000142B78350();
-                        sub_00000001410CA410(pLocal29, (void*)"", &tLocal28, 0);
+                        sub_00000001410CA410(pLocal29, g_000000014826EF50, &tLocal28, 0);
                     }
                 }
             }

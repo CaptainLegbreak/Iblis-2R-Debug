@@ -99,12 +99,14 @@ void sub_0000000142D34550(void*, void*);   // 0x0000000142D34550
 void sub_0000000142D34D60(void*, void*, void*);   // 0x0000000142D34D60
 void* sub_0000000142D3C7D0(void**, Object_142D3C7D0*, Object_142D3C7D0_1*);   // 0x0000000142D3C7D0
 
+extern Object_142D09F60 g_00000001479C3DA0;   // 0x00000001479C3DA0
+
 // 0x0000000142D09F60
 void sub_0000000142D09F60(Object_142D09F60_2* pArg1, void* pArg2, Object_142D09F60_9* pArg3)
 {
     float fLocal1 = sub_00000001419EA980();
     Object_142D09F60 tLocal2;
-    tLocal2 = *(Object_142D09F60*)(void*)"";
+    tLocal2 = g_00000001479C3DA0;
     float fLocal3 = sub_00000001405EF1F0(pArg1->f00) + sub_00000001405EF1F0(pArg1->f08);
     float fLocal4 = fLocal1 * (0.25f * bcGetX(g_000000014AFCC020));
     fLocal4 += fLocal3 * 6.28318548f;

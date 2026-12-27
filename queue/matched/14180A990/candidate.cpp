@@ -433,13 +433,14 @@ __m128 sub_00000001414E75C0(__m128);   // 0x00000001414E75C0
 // iblis: differs a struct is passed by value
 __m128 sub_00000001414E75F0(Object_1414E75F0*, __m128);   // 0x00000001414E75F0
 // iblis: differs a struct is passed by value
-void* sub_0000000141800270(void*, float, float, float, float);   // 0x0000000141800270
+void* bcColor4(void*, float, float, float, float);   // 0x0000000141800270
 void* sub_0000000141802610(Object_141802610*, Object_141802610_1*);   // 0x0000000141802610
 void* sub_00000001418026F0(Object_1418026F0*, Object_1418026F0_1*);   // 0x00000001418026F0
 Object_14180A990_1 sub_0000000141803630(Object_141803630*, Object_141803630_1*);   // 0x0000000141803630
 // iblis: differs it hands back a struct
 void sub_000000014180CA10(Object_14180CA10_2*, void*, void*, Object_14180CA10_1*);   // 0x000000014180CA10
 void sub_0000000141814F40(void*, void*, void*, void*, void*);   // 0x0000000141814F40
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000141824070(Object_141824070*);   // 0x0000000141824070
 void sub_0000000141824A90(Object_141824A90*);   // 0x0000000141824A90
 void* sub_0000000141824E90(void*, int);   // 0x0000000141824E90
@@ -460,9 +461,13 @@ float sub_00000001418372F0(__m128, __m128);   // 0x00000001418372F0
 // iblis: differs a struct is passed by value
 void* sub_00000001418390A0(Object_1418390A0*, void*, Object_1418390A0_1*);   // 0x00000001418390A0
 void sub_000000014188C6E0(void*, void*, void*);   // 0x000000014188C6E0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000141896210(Object_141896210*, Object_141896210_2*, void*);   // 0x0000000141896210
 void sub_00000001418B0130(Object_1418B0130_4*, void*);   // 0x00000001418B0130
 __m128 sub_0000000143799A90(Object_143799A90*);   // 0x0000000143799A90
+
+extern Object_14180A990_1 g_000000014826EEC0;   // 0x000000014826EEC0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014180A990
 void sub_000000014180A990(Object_14180A990_6* pArg1, Object_14180A990* pArg2)
@@ -478,7 +483,7 @@ void sub_000000014180A990(Object_14180A990_6* pArg1, Object_14180A990* pArg2)
     Object_14180A990_2 tLocal3;
     if (pArg2->n34)
     {
-        *(Object_14180A990_1*)(&tLocal3.nA0) = *(Object_14180A990_1*)(void*)"";
+        *(Object_14180A990_1*)(&tLocal3.nA0) = g_000000014826EEC0;
         void* pLocal4 = pArg2;
         Object_14180A990_4 tLocal5;
         tLocal3.nA0 = ((Object_14180A990_3*)sub_0000000141802610((Object_141802610*)pLocal4, (Object_141802610_1*)(&tLocal5)))->n00;
@@ -486,7 +491,7 @@ void sub_000000014180A990(Object_14180A990_6* pArg1, Object_14180A990* pArg2)
         __m128 nLocal7;
         sub_00000001418026F0((Object_1418026F0*)pLocal6, (Object_1418026F0_1*)(&nLocal7));
         Object_14180A990_5 tLocal8;
-        sub_0000000141800270(&tLocal8, 0.400000006f, 0.400000006f, 0.800000012f, 0.5f);
+        bcColor4(&tLocal8, 0.400000006f, 0.400000006f, 0.800000012f, 0.5f);
         ((Interface_14180A990*)pArg2->p28)->vf10(&tLocal3.nA0, nLocal7, &tLocal8);
         ++nLocal2;
         if (nLocal2 > pArg2->n30)
@@ -885,7 +890,7 @@ void sub_000000014180A990(Object_14180A990_6* pArg1, Object_14180A990* pArg2)
             tLocal3.n90 = nLocal82;
             *(Object_14180A990_1*)(&tLocal3.n80) = sub_0000000141803630((Object_141803630*)pLocal21, (Object_141803630_1*)(&tLocal3.n80));
             Object_14180A990_27 tLocal83;
-            ((Interface_14180A990*)pArg2->p28)->vf5(&tLocal3.n80, nLocal80, 1.0f, sub_0000000141800270(&tLocal83, 0.0f, 1.0f, 0.0f, 0.5f));
+            ((Interface_14180A990*)pArg2->p28)->vf5(&tLocal3.n80, nLocal80, 1.0f, bcColor4(&tLocal83, 0.0f, 1.0f, 0.0f, 0.5f));
             ++nLocal2;
             if (nLocal2 > pArg2->n30)
             {

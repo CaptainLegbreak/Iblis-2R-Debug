@@ -316,11 +316,16 @@ void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
 void* sub_000000014054A2F0(UNIT*, int*);   // 0x000000014054A2F0
 void* sub_0000000140672C60(void*, int);   // 0x0000000140672C60
 bool sub_000000014067AF70(void*);   // 0x000000014067AF70
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014067B010(void*);   // 0x000000014067B010
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001406806C0(void*);   // 0x00000001406806C0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140680A10(Object_140680A10*);   // 0x0000000140680A10
 void* sub_0000000140689B60(void*);   // 0x0000000140689B60
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014068AEE0(void*);   // 0x000000014068AEE0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001406E0F70(void*, int);   // 0x00000001406E0F70
 bool bcIsZeroSafe(float);   // 0x0000000140732870
 D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x0000000140924590
@@ -337,7 +342,9 @@ void* sub_0000000140BC8B50(void*, void*);   // 0x0000000140BC8B50
 void* sub_000000014102CF90();   // 0x000000014102CF90
 void* sub_000000014102D4E0(void*, Object_14102D4E0*);   // 0x000000014102D4E0
 bool sub_00000001410495A0(void*, void*);   // 0x00000001410495A0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014105E810(void*, int);   // 0x000000014105E810
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014105EA50(void*, int);   // 0x000000014105EA50
 void* sub_000000014105EC30(void*, int);   // 0x000000014105EC30
 void* sub_0000000141064CA0(Object_141064CA0*);   // 0x0000000141064CA0
@@ -371,6 +378,7 @@ void* sub_000000014128E5B0(void*, int);   // 0x000000014128E5B0
 void sub_00000001412A2A20(void*, void*, void*);   // 0x00000001412A2A20
 bool sub_00000001412D38F0(void*, void*);   // 0x00000001412D38F0
 void* sub_0000000141384750(void*);   // 0x0000000141384750
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char sub_000000014139EE10(Object_14139EE10*);   // 0x000000014139EE10
 void sub_00000001413AB830(int, void*, unsigned char);   // 0x00000001413AB830
 void* sub_00000001413AD7B0(Object_1413AD7B0*, void*);   // 0x00000001413AD7B0
@@ -406,11 +414,15 @@ bool sub_0000000142FC4AC0(void*, int, void*, void*, float, float, unsigned char)
 void* GetAnimation(AnimationAsset*, void*);   // 0x0000000142FFABC0
 void* sub_0000000143005E30(void***);   // 0x0000000143005E30
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 struct Layer_141147910
 {
     void* ReinstanceUnit(void*, void*, Object_140675AB0, Object_141147910_3);   // 0x0000000141141D30
 };
+extern Object_141147910_30 g_0000000145E49358;   // 0x0000000145E49358
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x0000000141147910
 void sub_0000000141147910(void* pArg1, void* pArg2, Object_141147910_12* unit, void* pArg4, long long nArg5, int nArg6, double fArg7)
 {
@@ -700,7 +712,7 @@ void sub_0000000141147910(void* pArg1, void* pArg2, Object_141147910_12* unit, v
         else
         {
             Object_141147910_30 tLocal88;
-            tLocal88 = *(Object_141147910_30*)(void*)"";
+            tLocal88 = g_0000000145E49358;
             pLocal86 = &tLocal88;
         }
         NameRef tLocal89;

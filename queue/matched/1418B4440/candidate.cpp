@@ -157,6 +157,7 @@ __m128 sub_0000000141110BF0(Object_141110BF0*, Object_141110BF0_1*);   // 0x0000
 __m128 sub_0000000141123480(Object_141123480*, Object_141123480_1*);   // 0x0000000141123480
 __m128 sub_0000000141123A60(float);   // 0x0000000141123A60
 __m128 sub_00000001413D5490(void*);   // 0x00000001413D5490
+// iblis: differs the types here are placeholders, and the code is the same
 __m128 sub_00000001414DCC20(__m128, __m128);   // 0x00000001414DCC20
 // iblis: differs a struct is passed by value
 bool bcIsFinite3(__m128);   // 0x00000001414E7260
@@ -166,6 +167,7 @@ void* sub_00000001418016B0(Object_1418016B0*, Object_1418016B0_1*);   // 0x00000
 bool bcIsFinite4(__m128);   // 0x00000001418031A0
 // iblis: differs a struct is passed by value
 __m128 sub_00000001418037B0(void*);   // 0x00000001418037B0
+// iblis: differs the types here are placeholders, and the code is the same
 bool dmGT(__m128, __m128);   // 0x0000000141804650
 // iblis: differs a struct is passed by value
 Object_1418B4440_6 sub_0000000141805A50(Object_141805A50*);   // 0x0000000141805A50
@@ -180,8 +182,12 @@ Object_1418B4440_6 operator<<(Left_1418B4440_14185A1A0&, Right_1418B4440_14185A1
 void sub_0000000141866820(Object_141866820_1*, Object_141866820_7*);   // 0x0000000141866820
 __m128 sub_00000001418B74A0(Object_1418B74A0_1*, Object_1418B74A0*);   // 0x00000001418B74A0
 void sub_0000000141936810(void*, void*);   // 0x0000000141936810
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014193A050(void*, void*);   // 0x000000014193A050
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014193C7C0(Object_14193C7C0_1*, Object_14193C7C0*, Object_14193C7C0_10*);   // 0x000000014193C7C0
+
+extern Object_1418B4440_6 g_000000014826EF10;   // 0x000000014826EF10
 
 // 0x00000001418B4440
 void sub_00000001418B4440(Object_1418B4440_1* pArg1)
@@ -214,7 +220,7 @@ void sub_00000001418B4440(Object_1418B4440_1* pArg1)
         ((Object_1418B4440_4*)pArg1->pA8)[nLocal2].n10 = pLocal4->n60;
         if (pLocal4->n1AC == 2)
         {
-            *(Object_1418B4440_6*)((Object_1418B4440_7*)pArg1->pB8 + nLocal2) = *(Object_1418B4440_6*)(void*)"";
+            *(Object_1418B4440_6*)((Object_1418B4440_7*)pArg1->pB8 + nLocal2) = g_000000014826EF10;
             ((Object_1418B4440_8*)pArg1->pB0)[nLocal2].n00 = g_0000000145FF85D0;
             ((Object_1418B4440_8*)pArg1->pB0)[nLocal2].n10 = g_0000000145FF85D0;
             continue;

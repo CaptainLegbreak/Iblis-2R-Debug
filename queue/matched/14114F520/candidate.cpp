@@ -189,11 +189,18 @@ struct SharedRef_141066C60
     void* _unk0x00[1];
 };
 void* sub_000000014067B010(void*);   // 0x000000014067B010
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014106B440(void*);   // 0x000000014106B440
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014106F540(void*);   // 0x000000014106F540
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014119E830(void*, void*, void*);   // 0x000000014119E830
 // iblis: differs what a check hands on is known by its address here
 void* sub_00000001413ADA80(void*, void*);   // 0x00000001413ADA80
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern Object_14114F520_7 g_0000000145E49358;   // 0x0000000145E49358
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014114F520
 void sub_000000014114F520(Object_14114F520_6* pArg1, void* pArg2, int nArg3, void* pArg4, Object_14114F520_9* pArg5, int nArg6, void* pArg7, Object_14114F520_5* pArg8, void* pArg9, Object_14114F520_13* pArg10, void* pArg11, Object_14114F520* pArg12)
@@ -299,7 +306,7 @@ void sub_000000014114F520(Object_14114F520_6* pArg1, void* pArg2, int nArg3, voi
     }
     if (nLocal1)
     {
-        tLocal12 = *(Object_14114F520_7*)(void*)"";
+        tLocal12 = g_0000000145E49358;
     }
     sub_000000014106FAB0((Object_14106FAB0_1*)pArg7, (void*)&(const Object_14114F520_15&)sub_00000001408A73E0((Object_1408A73E0_2*)(&tLocal12), (Object_1408A73E0_1*)(&tLocal15), (Object_1408A73E0*)(&tLocal17)));
     if (nLocal10 || bcGetX(bcLenSquared3(sub_00000001406EA9F0(sub_000000014046D2F0(&tLocal12), nLocal9))) > 0.5f)

@@ -166,6 +166,7 @@ void FreeBuffer(Buffer&);   // 0x0000000140366EE0
 int sub_000000014054A400(UNIT*);   // 0x000000014054A400
 void* Object_140675AB0(void*, void*);   // 0x0000000140675AB0
 void* sub_000000014067B010(void*);   // 0x000000014067B010
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140680A10(Object_140680A10*);   // 0x0000000140680A10
 void D2COMMON_11013_ConvertMode(void*, Object_1409D7940_3*, Object_1409D7940_4*, Object_1409D7940_5*, void*, int);   // 0x00000001409D7940
 // iblis: differs the caller passes 6 arguments
@@ -173,6 +174,7 @@ int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 bool sub_00000001410495A0(void*, void*);   // 0x00000001410495A0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014105EC30(void*, int);   // 0x000000014105EC30
 void* sub_000000014106F6C0(void*);   // 0x000000014106F6C0
 void sub_00000001410934B0(void*);   // 0x00000001410934B0
@@ -186,6 +188,7 @@ void* sub_0000000141142A70(UnitTranslationLayer*, void*, void*, Object_14113EC30
 // iblis: differs a struct is passed by value
 void* sub_0000000141146510(void*, void*, UNIT*);   // 0x0000000141146510
 void sub_00000001411471E0(void*, void*, void*, void*, int, int);   // 0x00000001411471E0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001411476C0(void*, void*, UNIT*, void*, unsigned char);   // 0x00000001411476C0
 void sub_00000001411497E0(void*, UNIT*, void*);   // 0x00000001411497E0
 void sub_0000000141149B60(void*, Object_141149B60_10*, void*);   // 0x0000000141149B60
@@ -249,6 +252,11 @@ struct Bytes_96
 {
     char a00[96];
 };
+extern Object_14113EC30_14 g_0000000145E49358;   // 0x0000000145E49358
+// iblis: differs the types here are placeholders, and the code is the same
+extern Object_14113EC30_9 g_0000000145E49368;   // 0x0000000145E49368
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x000000014113EC30
 void UnitTranslationLayer::ProcessUnitMessages(Object_14113EC30* pArg1)
 {
@@ -306,7 +314,7 @@ void UnitTranslationLayer::ProcessUnitMessages(Object_14113EC30* pArg1)
             int nLocal22 = sub_000000014054A400((UNIT*)pLocal8->p10);
             void* pLocal23 = pLocal8->p10;
                 Object_14113EC30_9 tLocal24;
-            tLocal24 = *(Object_14113EC30_9*)(void*)"";
+            tLocal24 = g_0000000145E49368;
                 Object_14113EC30_9 tLocal25;
             tLocal25 = tLocal24;
                 Object_14113EC30_9 tLocal26;
@@ -314,7 +322,7 @@ void UnitTranslationLayer::ProcessUnitMessages(Object_14113EC30* pArg1)
                 Object_14113EC30_9 tLocal27;
             tLocal27 = tLocal26;
                 Object_14113EC30_14 tLocal28;
-            tLocal28 = *(Object_14113EC30_14*)(void*)"";
+            tLocal28 = g_0000000145E49358;
                 Object_14113EC30_14 tLocal29;
             tLocal29 = tLocal28;
                 Object_14113EC30_14 tLocal30;

@@ -289,11 +289,13 @@ void* sub_00000001419855E0();   // 0x00000001419855E0
 void* sub_0000000141985900(Streamer*, void*, void*, int);   // 0x0000000141985900
 
 namespace UnitTranslationLayer { void ProcessLevelInstantiated(Object_14114BDF0_2* pArg1, Object_14114BDF0_6* pArg2); }
+extern char g_0000000145E6DA30[];   // 0x0000000145E6DA30
+
 // 0x000000014114BDF0
 void UnitTranslationLayer::ProcessLevelInstantiated(Object_14114BDF0_2* pArg1, Object_14114BDF0_6* pArg2)
 {
     Object_14114BDF0 tLocal1;
-    ZoneScoped((Object_14033A3B0*)(&tLocal1), (void*)"", 1);
+    ZoneScoped((Object_14033A3B0*)(&tLocal1), g_0000000145E6DA30, 1);
     unsigned char nLocal2 = 0;
     Object_14114BDF0_1 tLocal3;
     sub_00000001411AFA70(&tLocal3, Object_1403558F0(g_00000001499FC210), 1);

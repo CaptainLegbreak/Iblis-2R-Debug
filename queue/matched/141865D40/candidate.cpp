@@ -162,6 +162,8 @@ void* sub_0000000141876F20(Object_141876F20_1*, Object_141876F20*);   // 0x00000
 __m128 sub_0000000141877D80(Object_141877D80*);   // 0x0000000141877D80
 extern "C" float sqrtf(float);
 
+extern Object_141865D40_1 g_000000014826EF10;   // 0x000000014826EF10
+
 // 0x0000000141865D40
 void sub_0000000141865D40(Object_141865D40* pArg1, Object_141865D40_3* pArg2)
 {
@@ -169,7 +171,7 @@ void sub_0000000141865D40(Object_141865D40* pArg1, Object_141865D40_3* pArg2)
 #line 327 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\Domino\\9e4db11\\source\\dynamics\\body.cpp"
     D2_ASSERT_TEXT((!pArg1->n1AC || pArg1->n1AC == 1), "m_bodyType == dm_dynamicBody || m_bodyType == dm_kinematicBody");
     Object_141865D40_1 tLocal1;
-    tLocal1 = *(Object_141865D40_1*)(void*)"";
+    tLocal1 = g_000000014826EF10;
     __m128 nLocal2 = g_0000000145FF4710;
     float fLocal3 = 0.0f;
     int nLocal4 = pArg1->n158;
@@ -244,8 +246,8 @@ void sub_0000000141865D40(Object_141865D40* pArg1, Object_141865D40_3* pArg2)
     }
     else
     {
-        tLocal1 = *(Object_141865D40_1*)(void*)"";
-        tLocal36 = *(Object_141865D40_1*)(void*)"";
+        tLocal1 = g_000000014826EF10;
+        tLocal36 = g_000000014826EF10;
     }
     if (!pArg1->n1AC)
     {
@@ -273,8 +275,8 @@ void sub_0000000141865D40(Object_141865D40* pArg1, Object_141865D40_3* pArg2)
     {
         pArg1->f164 = 0.0f;
         pArg1->f168 = 0.0f;
-        *(Object_141865D40_1*)(&pArg1->nB0) = *(Object_141865D40_1*)(void*)"";
-        *(Object_141865D40_1*)(&pArg1->nF0) = *(Object_141865D40_1*)(void*)"";
+        *(Object_141865D40_1*)(&pArg1->nB0) = g_000000014826EF10;
+        *(Object_141865D40_1*)(&pArg1->nF0) = g_000000014826EF10;
     }
     __m128 nLocal41 = pArg1->n70;
     __m128 nLocal42 = nLocal2;

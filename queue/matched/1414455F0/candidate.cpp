@@ -66,14 +66,19 @@ unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
 extern "C" float sinf(float);
 extern "C" float cosf(float);
 
+extern Object_1414455F0 g_0000000145EC6CE8;   // 0x0000000145EC6CE8
+extern Object_1414455F0 g_0000000145EC6D60;   // 0x0000000145EC6D60
+extern char g_000000014826EF50[];   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x00000001414455F0
 void sub_00000001414455F0(Object_1414455F0_1* pArg1, void* pArg2)
 {
     Object_1414455F0 tLocal1 = sub_00000001413D58D0(pArg2, &pArg1->n110);
     Object_1414455F0 tLocal2;
-    tLocal2 = *(Object_1414455F0*)(void*)"";
+    tLocal2 = g_0000000145EC6CE8;
     Object_1414455F0 tLocal3;
-    tLocal3 = *(Object_1414455F0*)(void*)"";
+    tLocal3 = g_0000000145EC6D60;
     switch (pArg1->n00)
     {
     case 0:
@@ -107,5 +112,5 @@ void sub_00000001414455F0(Object_1414455F0_1* pArg1, void* pArg2)
     *(Object_1414455F0*)(&tLocal9) = tLocal1;
     *(Object_1414455F0*)(&tLocal9.n0C) = sub_000000014106B7E0(&tLocal1, &tLocal2);
     void* pLocal10 = sub_0000000142B78350();
-    sub_00000001410CA410(pLocal10, (void*)"", &tLocal9, 0);
+    sub_00000001410CA410(pLocal10, g_000000014826EF50, &tLocal9, 0);
 }

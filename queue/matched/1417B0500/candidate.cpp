@@ -251,6 +251,7 @@ void* Object_140675A40(void*, void*);   // 0x0000000140675A40
 void* sub_000000014067B010(void*);   // 0x000000014067B010
 // iblis: differs called as a plain function here
 void* sub_00000001406806C0(void*);   // 0x00000001406806C0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140680A10(Object_140680A10*);   // 0x0000000140680A10
 void* begin(void*);   // 0x0000000140689B60
 void* end(void*);   // 0x000000014068AEE0
@@ -261,11 +262,13 @@ void sub_0000000140948F80(void*);   // 0x0000000140948F80
 void* sub_0000000141024840(void*);   // 0x0000000141024840
 void* sub_000000014105ECA0(void*, int);   // 0x000000014105ECA0
 void* sub_000000014106F540(void*);   // 0x000000014106F540
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014106FAB0(Object_14106FAB0_1*, void*);   // 0x000000014106FAB0
 __m128 sub_0000000141123AD0(Object_141123AD0_1*, Object_141123AD0*);   // 0x0000000141123AD0
 void* Object_1411999E0(void*, void*, void*);   // 0x0000000141199A50
 // iblis: differs the source it comes from calls it so
 void* sub_000000014119C960(void*, void*);   // 0x000000014119C960
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000141238640(Registry_1407B78F0*, unsigned int);   // 0x0000000141238640
 void* sub_000000014128D520(void*, int);   // 0x000000014128D520
 void* sub_000000014128D860(void*, int);   // 0x000000014128D860
@@ -300,6 +303,8 @@ __m128 sub_0000000143799A90(Object_143799A90*);   // 0x0000000143799A90
 namespace UnitDefinition { void* PlaceInstance(Object_1417B0500_1* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6, void* pArg7, void* pArg8, unsigned char nArg9); }
 bool sub_00000001415847B0(void*, void*, void*);   // 0x00000001415847B0
 // iblis: differs what a check hands on is known by its address here
+
+extern Object_1417B0500_14 g_0000000145FE0AC0;   // 0x0000000145FE0AC0
 
 // 0x00000001417B0500
 void* UnitDefinition::PlaceInstance(Object_1417B0500_1* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6, void* pArg7, void* pArg8, unsigned char nArg9)
@@ -358,7 +363,7 @@ void* UnitDefinition::PlaceInstance(Object_1417B0500_1* pArg1, void* pArg2, void
     tLocal26 = *(Object_1417B0500_14*)pArg8;
     if (sub_00000001412D39F0((Object_1412D39F0*)pArg8, (Object_1412D39F0_1*)""))
     {
-        tLocal26 = *(Object_1417B0500_14*)(void*)"";
+        tLocal26 = g_0000000145FE0AC0;
         void* pLocal27 = &pArg1->n08;
         Object_1417B0500_16* pLocal28 = (Object_1417B0500_16*)sub_0000000141775190(pLocal27, pArg1->n18C);
         if (pLocal28)

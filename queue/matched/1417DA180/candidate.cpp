@@ -295,9 +295,11 @@ bool bcIsFinite3(Object_1414E7260*);   // 0x00000001414E7260
 void* sub_0000000141549DD0(Object_141549DD0*);   // 0x0000000141549DD0
 __m128 sub_00000001415566D0(Object_1415566D0*, Object_1415566D0_1*);   // 0x00000001415566D0
 void sub_00000001417DD340(void*, void*);   // 0x00000001417DD340
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char sub_00000001417DE890(Object_1417DE890*, Object_1417DE890_3*);   // 0x00000001417DE890
 void sub_00000001417DFE90(Object_1417DFE90*, float);   // 0x00000001417DFE90
 void sub_00000001417E0320(void*, void*, unsigned short, float);   // 0x00000001417E0320
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001417E11D0(void*, unsigned char);   // 0x00000001417E11D0
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
 void sub_00000001417ECC40(Object_1417ECC40*);   // 0x00000001417ECC40
@@ -333,6 +335,11 @@ Object_1417DA180_3 sub_0000000141805B20(void*, void*);   // 0x0000000141805B20
 // iblis: differs it hands back a struct
 extern "C" float expf(float);
 extern "C" float powf(float, float);
+
+extern Object_1417DA180_3 g_000000014826EEE0;   // 0x000000014826EEE0
+// iblis: differs the types here are placeholders, and the code is the same
+extern Object_1417DA180_8 g_000000014826EF50;   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001417DA180
 int sub_00000001417DA180(Object_1417DA180* pArg1, Object_1417DA180_1* pArg2)
@@ -407,8 +414,8 @@ int sub_00000001417DA180(Object_1417DA180* pArg1, Object_1417DA180_1* pArg2)
     {
         *(Object_1417DA180_3*)(&((Object_1417DA180_6*)pArg1->p158)[nLocal37]) = *(Object_1417DA180_3*)((Object_1417DA180_5*)pArg1->pC0 + nLocal37);
         *(Object_1417DA180_3*)(&((Object_1417DA180_7*)pArg1->p160)[nLocal37]) = *(Object_1417DA180_3*)((Object_1417DA180_6*)pArg1->p158 + nLocal37);
-        *(Object_1417DA180_8*)((Object_1417DA180_9*)pArg1->p168 + nLocal37) = *(Object_1417DA180_8*)(void*)"";
-        *(Object_1417DA180_8*)((Object_1417DA180_10*)pArg1->p170 + nLocal37) = *(Object_1417DA180_8*)(void*)"";
+        *(Object_1417DA180_8*)((Object_1417DA180_9*)pArg1->p168 + nLocal37) = g_000000014826EF50;
+        *(Object_1417DA180_8*)((Object_1417DA180_10*)pArg1->p170 + nLocal37) = g_000000014826EF50;
     }
     int nLocal38 = 0;
     for (; nLocal38 < pArg1->nF6; ++nLocal38)
@@ -442,7 +449,7 @@ int sub_00000001417DA180(Object_1417DA180* pArg1, Object_1417DA180_1* pArg2)
         }
         else
         {
-            *(Object_1417DA180_3*)pLocal42 = *(Object_1417DA180_3*)(void*)"";
+            *(Object_1417DA180_3*)pLocal42 = g_000000014826EEE0;
         }
         *(Object_1417DA180_3*)(&pLocal42->n30) = *(Object_1417DA180_3*)pLocal42;
     }
@@ -543,7 +550,7 @@ int sub_00000001417DA180(Object_1417DA180* pArg1, Object_1417DA180_1* pArg2)
             }
             else
             {
-                *(Object_1417DA180_3*)(&pLocal76->n30) = *(Object_1417DA180_3*)(void*)"";
+                *(Object_1417DA180_3*)(&pLocal76->n30) = g_000000014826EEE0;
             }
         }
         int nLocal79 = pArg1->nE2;

@@ -44,6 +44,8 @@ bool sub_0000000140546570(D2AssertSite*, const void*);   // 0x0000000140546570
 void DebugTrace(char const*, ...);   // 0x0000000141962F20
 int SStrPrintf(char*, unsigned long long, char const*, ...);   // 0x00000001437DCF20
 
+extern int g_00000001460165A0[];   // 0x00000001460165A0
+
 // 0x00000001419F3BD0
 void BitBufferPushInt(Object_1419F3BD0* pArg1, int nArg2, unsigned long long nArg3, void* pArg4, int nArg5)
 {
@@ -75,7 +77,7 @@ void BitBufferPushInt(Object_1419F3BD0* pArg1, int nArg2, unsigned long long nAr
         {
             nLocal2 = nArg3;
         }
-        int nLocal3 = nArg2 & ((int*)((void*)""))[nLocal2];
+        int nLocal3 = nArg2 & g_00000001460165A0[nLocal2];
         nLocal3 <<= (long long)pArg1->p18;
         ((Object_1419F3BD0_2*)pArg1->n00)->n00 = (unsigned char)(((Object_1419F3BD0_2*)pArg1->n00)->n00 | nLocal3);
         pArg1->p18 = (void*)((long long)pArg1->p18 + nLocal2);

@@ -62,11 +62,13 @@ __m128 sub_0000000141123870(__m128, __m128);   // 0x0000000141123870
 Pair_141430B20 sub_0000000141435390(void*);   // 0x0000000141435390
 // iblis: differs it gives two ints back
 
+extern Object_141430B20 g_0000000145EC3C58;   // 0x0000000145EC3C58
+
 // 0x0000000141430B20
 Pair_141430B20 sub_0000000141430B20(Object_141430B20_4* pArg1, Object_141430B20_5 tArg2, unsigned char nArg3)
 {
     Object_141430B20 tLocal1;
-    tLocal1 = *(Object_141430B20*)(void*)"";
+    tLocal1 = g_0000000145EC3C58;
     if (nArg3)
     {
         Object_141430B20_2 tLocal2;

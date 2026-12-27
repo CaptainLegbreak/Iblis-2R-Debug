@@ -169,12 +169,20 @@ void* sub_0000000141123730(void*, __m128);   // 0x0000000141123730
 int sub_00000001413AE200(Object_1413AE200*);   // 0x00000001413AE200
 unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
 
+extern Object_1413906D0_1 g_0000000145E206C8;   // 0x0000000145E206C8
+extern Object_1413906D0_1 g_0000000145E20718;   // 0x0000000145E20718
+extern Object_1413906D0_1 g_0000000145E20768;   // 0x0000000145E20768
+extern Object_1413906D0_1 g_0000000145E207A0;   // 0x0000000145E207A0
+extern Object_1413906D0_1 g_0000000145E20828;   // 0x0000000145E20828
+extern char g_000000014826EF50[];   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x00000001413906D0
 void sub_00000001413906D0(Object_1413906D0_6* pArg1, int nArg2, void* pArg3, Object_1413906D0_4* pArg4)
 {
     Object_1413906D0 tLocal1;
     tLocal1.f00 = 0.0500000007f;
-    *(Object_1413906D0_1*)(&tLocal1.n04) = *(Object_1413906D0_1*)(void*)"";
+    *(Object_1413906D0_1*)(&tLocal1.n04) = g_0000000145E206C8;
     Object_1413906D0_5 tLocal3;
     Object_1413906D0_3 tLocal2;
     *(Object_1413906D0_2*)(&tLocal3) = *(Object_1413906D0_2*)sub_0000000141123730(&tLocal2, pArg4->n00);
@@ -185,7 +193,7 @@ void sub_00000001413906D0(Object_1413906D0_6* pArg1, int nArg2, void* pArg3, Obj
     void* pLocal7 = sub_0000000141018330(pLocal6, nLocal5);
     Object_1413906D0_7 tLocal8;
     *(Object_1413906D0_2*)(&tLocal8.n30) = *(Object_1413906D0_2*)sub_00000001406E8540((D2Record141374A40Strc*)pLocal7);
-    *(Object_1413906D0_1*)(&tLocal1.n04) = *(Object_1413906D0_1*)(void*)"";
+    *(Object_1413906D0_1*)(&tLocal1.n04) = g_0000000145E20718;
     Object_1413906D0_8 tLocal9;
     *(Object_1413906D0_2*)(&tLocal9) = *(Object_1413906D0_2*)sub_0000000141123730(&tLocal2.n40, pArg4->n20);
     Object_1413906D0_10 tLocal11;
@@ -193,7 +201,7 @@ void sub_00000001413906D0(Object_1413906D0_6* pArg1, int nArg2, void* pArg3, Obj
     *(Object_1413906D0_2*)(&tLocal11) = *(Object_1413906D0_2*)sub_0000000141027E40(&tLocal10, &tLocal8.n30, (Object_141027E40_1*)(&tLocal9));
     void* pLocal12 = sub_0000000142B78350();
     sub_00000001406D30F0(pLocal12, &tLocal11, &tLocal1, 1);
-    *(Object_1413906D0_1*)(&tLocal1.n04) = *(Object_1413906D0_1*)(void*)"";
+    *(Object_1413906D0_1*)(&tLocal1.n04) = g_0000000145E20768;
     Object_1413906D0_11 tLocal13;
     *(Object_1413906D0_2*)(&tLocal13) = *(Object_1413906D0_2*)sub_0000000141123730(&tLocal10.n40, pArg4->n10);
     Object_1413906D0_13 tLocal15;
@@ -201,7 +209,7 @@ void sub_00000001413906D0(Object_1413906D0_6* pArg1, int nArg2, void* pArg3, Obj
     *(Object_1413906D0_2*)(&tLocal15) = *(Object_1413906D0_2*)sub_0000000141027E40(&tLocal14, &tLocal8.n30, (Object_141027E40_1*)(&tLocal13));
     void* pLocal16 = sub_0000000142B78350();
     sub_00000001406D30F0(pLocal16, &tLocal15, &tLocal1, 1);
-    *(Object_1413906D0_1*)(&tLocal1.n04) = *(Object_1413906D0_1*)(void*)"";
+    *(Object_1413906D0_1*)(&tLocal1.n04) = g_0000000145E207A0;
     Object_1413906D0_14 tLocal17;
     Object_1413906D0_2 tLocal18;
     tLocal18 = *(Object_1413906D0_2*)sub_0000000141027E40(&tLocal17, &tLocal8.n30, (Object_141027E40_1*)sub_0000000141024840(pArg3));
@@ -224,7 +232,7 @@ void sub_00000001413906D0(Object_1413906D0_6* pArg1, int nArg2, void* pArg3, Obj
     Object_1413906D0_1 tLocal28;
     tLocal28 = *(Object_1413906D0_1*)sub_000000014046D230((Object_14046D230_2*)(&tLocal23.n10), tLocal26.n70);
     *(Object_1413906D0_1*)(&tLocal8.n0C) = tLocal28;
-    *(Object_1413906D0_1*)(&tLocal8.n18) = *(Object_1413906D0_1*)(void*)"";
+    *(Object_1413906D0_1*)(&tLocal8.n18) = g_0000000145E20828;
     void* pLocal29 = sub_0000000142B78350();
-    sub_00000001410CA410(pLocal29, (void*)"", &tLocal8, 0);
+    sub_00000001410CA410(pLocal29, g_000000014826EF50, &tLocal8, 0);
 }

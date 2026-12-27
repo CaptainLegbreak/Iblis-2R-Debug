@@ -99,8 +99,12 @@ struct Object_1418618D0_4
 
 extern __m128 g_0000000145FF4710;   // 0x0000000145FF4710
 __m128 sub_00000001418037B0(void*);   // 0x00000001418037B0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014182FC60(void*);   // 0x000000014182FC60
 int sub_0000000141833380(void*, void*);   // 0x0000000141833380
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern Object_1418618D0_3 g_000000014826EF10;   // 0x000000014826EF10
 
 // 0x00000001418618D0
 void sub_00000001418618D0(Object_1418618D0_1* pArg1, Object_1418618D0_4* pArg2, Object_1418618D0* pArg3)
@@ -159,8 +163,8 @@ void sub_00000001418618D0(Object_1418618D0_1* pArg1, Object_1418618D0_4* pArg2, 
     pArg1->n190 = 0;
     pArg1->f17C = 0.0f;
     pArg1->n70 = g_0000000145FF4710;
-    *(Object_1418618D0_3*)(&pArg1->nB0) = *(Object_1418618D0_3*)(void*)"";
-    *(Object_1418618D0_3*)(&pArg1->nF0) = *(Object_1418618D0_3*)(void*)"";
+    *(Object_1418618D0_3*)(&pArg1->nB0) = g_000000014826EF10;
+    *(Object_1418618D0_3*)(&pArg1->nF0) = g_000000014826EF10;
     if (!pArg1->n1AC)
     {
         pArg1->f164 = 1.0f;

@@ -286,6 +286,9 @@ float sub_00000001418EB7B0(Object_1418EB7B0*);   // 0x00000001418EB7B0
 void* sub_00000001418EEB30(Object_1418EEB30*, Object_1418EEB30_2*, Object_1418EEB30_1*);   // 0x00000001418EEB30
 extern "C" float sinf(float);
 
+extern Object_14183BD70_5 g_000000014826EEC0;   // 0x000000014826EEC0
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x000000014183BD70
 float sub_000000014183BD70(Object_14183BD70* pArg1, Object_14183BD70_1* pArg2, Object_14183BD70_3* pArg3)
 {
@@ -399,7 +402,7 @@ float sub_000000014183BD70(Object_14183BD70* pArg1, Object_14183BD70_1* pArg2, O
             sub_00000001418D7060((Object_1418D7060*)(&tLocal5.n130), pLocal35);
             sub_00000001418D6FA0((Object_1418D6FA0*)(&tLocal5.n150), (Arg_1418D6FA0*)(&tLocal5.n30));
             *(Object_14183BD70_5*)(&tLocal5.n170) = *(Object_14183BD70_5*)(&tLocal5.n10);
-            *(Object_14183BD70_5*)(&tLocal5.n190) = *(Object_14183BD70_5*)(void*)"";
+            *(Object_14183BD70_5*)(&tLocal5.n190) = g_000000014826EEC0;
             sub_00000001418DB810((Object_1418DB810_15*)(&tLocal5.n250), (Object_1418DB810_2*)(&tLocal5.n130));
             if (dmGT(tLocal5.n290, g_0000000145FF1C60))
             {
@@ -489,7 +492,7 @@ float sub_000000014183BD70(Object_14183BD70* pArg1, Object_14183BD70_1* pArg2, O
                 sub_00000001418D7060((Object_1418D7060*)(&tLocal5.n1C0), pLocal64);
                 sub_00000001418D6FA0((Object_1418D6FA0*)(&tLocal5.n1E0), (Arg_1418D6FA0*)(&tLocal5.n50));
                 *(Object_14183BD70_5*)(&tLocal5.n200) = *(Object_14183BD70_5*)(&tLocal5.n10);
-                *(Object_14183BD70_5*)(&tLocal5.n220) = *(Object_14183BD70_5*)(void*)"";
+                *(Object_14183BD70_5*)(&tLocal5.n220) = g_000000014826EEC0;
                 sub_00000001418DB810((Object_1418DB810_15*)(&tLocal5.n2B0), (Object_1418DB810_2*)(&tLocal5.n1C0));
                 if (dmGT(tLocal5.n2F0, g_0000000145FF1C60))
                 {

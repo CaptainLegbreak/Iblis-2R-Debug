@@ -103,12 +103,14 @@ struct Class_143001A60
 };
 bool bcIsStrNullOrEmpty(char*);   // 0x0000000140362310
 void sub_00000001403965F0(void*);   // 0x00000001403965F0
+// iblis: differs the types here are placeholders, and the code is the same
 float bcAbs(float);   // 0x000000014041B140
 float bcGetY(__m128);   // 0x000000014046D1F0
 // iblis: differs a struct is passed by value
 Object_14147FDC0_3 sub_000000014046D230(void*);   // 0x000000014046D230
 // iblis: differs it hands back a struct
 __m128 sub_000000014046D2F0(void*);   // 0x000000014046D2F0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140BC8B20(void*, void*);   // 0x0000000140BC8B20
 void* sub_0000000140BC8B50(void*, void*);   // 0x0000000140BC8B50
 Object_14147FDC0 sub_0000000141027E40(void*, Object_141027E40_1*);   // 0x0000000141027E40
@@ -121,11 +123,14 @@ bool sub_0000000141133560(Object_141133560*, int);   // 0x0000000141133560
 bool sub_000000014119DC20(void*, void*);   // 0x000000014119DC20
 void* sub_000000014124E790(void*, int);   // 0x000000014124E790
 void* sub_0000000141384520(void*);   // 0x0000000141384520
+// iblis: differs the types here are placeholders, and the code is the same
 __m128 sub_00000001413D5590(void*, void*, float);   // 0x00000001413D5590
+// iblis: differs the types here are placeholders, and the code is the same
 Object_14147FDC0_3 sub_00000001413D58D0(void*, void*);   // 0x00000001413D58D0
 // iblis: differs it hands back a struct
 int sub_000000014147F2E0(int);   // 0x000000014147F2E0
 int sub_0000000141480710(int, int, int, void*, void*, void*);   // 0x0000000141480710
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014148BA40(void*);   // 0x000000014148BA40
 void* sub_000000014148ECC0(void*, int);   // 0x000000014148ECC0
 __m128 bcSetW(__m128, float);   // 0x0000000141492D90
@@ -144,6 +149,9 @@ Object_14147FDC0 bcInverse44(void*);   // 0x000000014379B630
 // iblis: differs it hands back a struct
 bool sub_000000014402E890(void*, void*, E8, E8);   // 0x000000014402E890
 
+extern Object_14147FDC0 g_000000014826EF50;   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x000000014147FDC0
 bool sub_000000014147FDC0(int nArg1, int nArg2, int nArg3, int nArg4, Object_14147FDC0_10* pArg5, int nArg6, void* pArg7, void* pArg8)
 {
@@ -154,7 +162,7 @@ bool sub_000000014147FDC0(int nArg1, int nArg2, int nArg3, int nArg4, Object_141
     int nLocal5 = sub_0000000141480710(nArg1, nArg2, nArg3, pArg5, pLocal2, pLocal3);
     void* pLocal6 = 0;
     Object_14147FDC0 tLocal7;
-    tLocal7 = *(Object_14147FDC0*)(void*)"";
+    tLocal7 = g_000000014826EF50;
     Object_14147FDC0_2* pLocal8 = (Object_14147FDC0_2*)sub_00000001417D00F0(nArg2, 0);
     __m128 nLocal9 = pLocal8->n10;
     __m128 nLocal10 = pLocal8->n00;

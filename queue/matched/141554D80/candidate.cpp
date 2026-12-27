@@ -26,14 +26,18 @@ struct Object_141554D80_1
 };
 
 void sub_0000000141554CD0(void*);   // 0x0000000141554CD0
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern Object_141554D80_1 g_000000014826EEC0;   // 0x000000014826EEC0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000141554D80
 void* sub_0000000141554D80(Object_141554D80* pArg1)
 {
     sub_0000000141554CD0(pArg1);
     pArg1->n00 = 7;
-    *(Object_141554D80_1*)(&pArg1->n20) = *(Object_141554D80_1*)(void*)"";
-    *(Object_141554D80_1*)(&pArg1->n40) = *(Object_141554D80_1*)(void*)"";
+    *(Object_141554D80_1*)(&pArg1->n20) = g_000000014826EEC0;
+    *(Object_141554D80_1*)(&pArg1->n40) = g_000000014826EEC0;
     pArg1->f60 = 0.0f;
     pArg1->f64 = 0.0f;
     pArg1->f68 = 0.785398185f;

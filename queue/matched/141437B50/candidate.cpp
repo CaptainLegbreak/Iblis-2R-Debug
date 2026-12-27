@@ -116,13 +116,16 @@ extern float g_000000014AAC3DF8;   // 0x000000014AAC3DF8
 extern float g_000000014AAC3E30;   // 0x000000014AAC3E30
 long long sub_000000014040F3F0(char*);   // 0x000000014040F3F0
 bool sub_000000014067AF70(void*);   // 0x000000014067AF70
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014067B010(void*);   // 0x000000014067B010
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001406D30F0(void*, void*, void*, int);   // 0x00000001406D30F0
 void* sub_00000001408A75A0(Object_1408A75A0_1*, void*, void*);   // 0x00000001408A75A0
 void* sub_000000014107FCD0();   // 0x000000014107FCD0
 void* sub_000000014113DD30(void*, void*, Object_14113DD30_2*, unsigned char, unsigned char);   // 0x000000014113DD30
 void* sub_000000014128DD90(void*, int);   // 0x000000014128DD90
 void* sub_00000001413ED410(void*, void*);   // 0x00000001413ED410
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000141438110(Object_141438110*);   // 0x0000000141438110
 void sub_0000000141438F90(float, float, void*, void*);   // 0x0000000141438F90
 void sub_000000014143A900(void*, void*, void*, int);   // 0x000000014143A900
@@ -134,6 +137,9 @@ void* GetInstance();   // 0x00000001416F7130
 void* sub_00000001416F7360(void*);   // 0x00000001416F7360
 void* sub_00000001417D0030(int);   // 0x00000001417D0030
 unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
+
+extern Object_141437B50_4 g_0000000145EC52D8;   // 0x0000000145EC52D8
+extern Object_141437B50_4 g_0000000145EC52F8;   // 0x0000000145EC52F8
 
 // 0x0000000141437B50
 void sub_0000000141437B50(void* pArg1, int nArg2)
@@ -207,8 +213,8 @@ void sub_0000000141437B50(void* pArg1, int nArg2)
         tLocal11.f68 = 1.0f;
         *(Object_141437B50_4*)(&tLocal11.n94) = *(Object_141437B50_4*)(&tLocal11.f60);
         tLocal11.f90 = g_0000000149A03D34;
-        *(Object_141437B50_4*)(&tLocal11.nA0) = *(Object_141437B50_4*)(void*)"";
-        *(Object_141437B50_4*)(&tLocal11.nAC) = *(Object_141437B50_4*)(void*)"";
+        *(Object_141437B50_4*)(&tLocal11.nA0) = g_0000000145EC52F8;
+        *(Object_141437B50_4*)(&tLocal11.nAC) = g_0000000145EC52D8;
         void* pLocal21 = sub_0000000142B78350();
         sub_000000014143A900(pLocal21, pLocal20, &tLocal11.f90, 1);
         ((SharedRef_140679190*)(&tLocal5))->SharedRef_140679190::~SharedRef_140679190();

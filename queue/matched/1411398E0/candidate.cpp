@@ -164,8 +164,11 @@ int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void* sub_000000014102CF90();   // 0x000000014102CF90
 void* sub_000000014102D180(void*, int, int);   // 0x000000014102D180
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014106B440(void*);   // 0x000000014106B440
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014106F540(void*);   // 0x000000014106F540
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014106F770(Object_14106F770*);   // 0x000000014106F770
 void* sub_0000000141119D50();   // 0x0000000141119D50
 void* sub_00000001411A2960(void*, void*, Object_1411A2960*);   // 0x00000001411A2960
@@ -181,8 +184,11 @@ void* sub_00000001413E41E0(void*);   // 0x00000001413E41E0
 bool sub_00000001419E3D30(void*);   // 0x00000001419E3D30
 void sub_00000001419E48F0();   // 0x00000001419E48F0
 float sub_000000014294E2D0(void*, ...);   // 0x000000014294E2D0
+// iblis: differs the types here are placeholders, and the code is the same
 float sub_000000014294E920(void*, ...);   // 0x000000014294E920
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014294F280(void*, bool*);   // 0x000000014294F280
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000142952520(void*, void*, float, float, void*, float);   // 0x0000000142952520
 unsigned char sub_0000000142959540(void*);   // 0x0000000142959540
 void sub_0000000142959A60();   // 0x0000000142959A60
@@ -197,6 +203,12 @@ bool sub_000000014299D4B0(Object_14299D4B0*, void*, float);   // 0x000000014299D
 bool sub_000000014299D540(Object_14299D540*, void*, unsigned long long);   // 0x000000014299D540
 void* sub_000000014376CC50(void*, void*, ...);   // 0x000000014376CC50
 void* sub_000000014378F040(void*);   // 0x000000014378F040
+
+extern Object_1411398E0_5 g_0000000145E206C8;   // 0x0000000145E206C8
+extern Object_1411398E0_5 g_0000000145E20718;   // 0x0000000145E20718
+extern Object_1411398E0_5 g_0000000145E20768;   // 0x0000000145E20768
+extern Object_1411398E0_5 g_0000000145E207A0;   // 0x0000000145E207A0
+extern Object_1411398E0_5 g_0000000145E20828;   // 0x0000000145E20828
 
 // 0x00000001411398E0
 void sub_00000001411398E0(Object_1411398E0_17* pArg1)
@@ -232,31 +244,31 @@ void sub_00000001411398E0(Object_1411398E0_17* pArg1)
         {
             Object_1411398E0_7 tLocal8 = {};
             Object_1411398E0_5 tLocal7;
-            tLocal7 = *(Object_1411398E0_5*)(void*)"";
+            tLocal7 = g_0000000145E206C8;
             Object_1411398E0_8 tLocal9;
             sub_0000000142995D60(0, sub_00000001411A2960(&tLocal8, &tLocal9, (Object_1411A2960*)(&tLocal7)));
             sub_000000014294E920((void*)"Original Release Position (world)");
             sub_0000000142995E00(1);
             Object_1411398E0_5 tLocal10;
-            tLocal10 = *(Object_1411398E0_5*)(void*)"";
+            tLocal10 = g_0000000145E20718;
             Object_1411398E0_10 tLocal11;
             sub_0000000142995D60(0, sub_00000001411A2960(&tLocal8, &tLocal11, (Object_1411A2960*)(&tLocal10)));
             sub_000000014294E920((void*)"Original Release Position (local)");
             sub_0000000142995E00(1);
             Object_1411398E0_5 tLocal12;
-            tLocal12 = *(Object_1411398E0_5*)(void*)"";
+            tLocal12 = g_0000000145E20768;
             Object_1411398E0_12 tLocal13;
             sub_0000000142995D60(0, sub_00000001411A2960(&tLocal8, &tLocal13, (Object_1411A2960*)(&tLocal12)));
             sub_000000014294E920((void*)"Target Position (local)");
             sub_0000000142995E00(1);
             Object_1411398E0_5 tLocal14;
-            tLocal14 = *(Object_1411398E0_5*)(void*)"";
+            tLocal14 = g_0000000145E207A0;
             Object_1411398E0_14 tLocal15;
             sub_0000000142995D60(0, sub_00000001411A2960(&tLocal8, &tLocal15, (Object_1411A2960*)(&tLocal14)));
             sub_000000014294E920((void*)"Current Position (local)");
             sub_0000000142995E00(1);
             Object_1411398E0_5 tLocal16;
-            tLocal16 = *(Object_1411398E0_5*)(void*)"";
+            tLocal16 = g_0000000145E20828;
             Object_1411398E0_16 tLocal17;
             sub_0000000142995D60(0, sub_00000001411A2960(&tLocal8, &tLocal17, (Object_1411A2960*)(&tLocal16)));
             sub_000000014294E920((void*)"Interpolation Vector");

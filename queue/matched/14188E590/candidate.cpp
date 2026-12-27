@@ -41,6 +41,7 @@ extern __m128 g_0000000145FF6200;   // 0x0000000145FF6200
 float bcGetY(__m128);   // 0x000000014046D1F0
 // iblis: differs a struct is passed by value
 float bcGetX(void*);   // 0x00000001406EA8B0
+// iblis: differs the types here are placeholders, and the code is the same
 float bcGetZ(__m128);   // 0x00000001406EA8E0
 // iblis: differs a struct is passed by value
 __m128 sub_0000000141110BB0(Object_141110BB0*, Object_141110BB0_1*);   // 0x0000000141110BB0
@@ -50,9 +51,13 @@ __m128 sub_0000000141123480(Object_141123480*, Object_141123480_1*);   // 0x0000
 __m128 sub_0000000141450650(Object_141450650_1*, Object_141450650*);   // 0x0000000141450650
 __m128 sub_00000001414DCC20(void*, void*);   // 0x00000001414DCC20
 __m128 sub_00000001414DD200(void*);   // 0x00000001414DD200
+// iblis: differs the types here are placeholders, and the code is the same
 __m128 sub_00000001414DD6D0(Object_1414DD6D0*, Object_1414DD6D0_1*);   // 0x00000001414DD6D0
 void* sub_000000014188C4A0(void*, float, float, float);   // 0x000000014188C4A0
 __m128 sub_0000000143799A90(Object_143799A90*);   // 0x0000000143799A90
+
+extern Object_14188E590 g_000000014826EF50;   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014188E590
 void sub_000000014188E590(Object_14188E590_4* pArg1, void* pArg2, int nArg3)
@@ -69,7 +74,7 @@ void sub_000000014188E590(Object_14188E590_4* pArg1, void* pArg2, int nArg3)
     __m128 nLocal10 = g_0000000145FF6160;
     __m128 nLocal11 = g_0000000145FF6160;
     Object_14188E590 tLocal12;
-    tLocal12 = *(Object_14188E590*)(void*)"";
+    tLocal12 = g_000000014826EF50;
     while (fLocal1 > fLocal5)
     {
         float fLocal13 = 0.5f * fLocal1;

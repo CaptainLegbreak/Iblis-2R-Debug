@@ -280,6 +280,8 @@ void sub_00000001419216C0(Object_1419216C0_2*, Object_1419216C0*);   // 0x000000
 void sub_000000014192B4D0(Object_14192B4D0*, Object_14192B4D0_1*);   // 0x000000014192B4D0
 void sub_000000014192E750(Object_14192E750_2*, Object_14192E750_1*);   // 0x000000014192E750
 
+extern Object_141894140_3 g_000000014826EF10;   // 0x000000014826EF10
+
 // 0x0000000141894140
 bool sub_0000000141894140(Object_141894140* pArg1, Object_141894140_4* pArg2, Object_141894140_1* pArg3)
 {
@@ -288,8 +290,8 @@ bool sub_0000000141894140(Object_141894140* pArg1, Object_141894140_4* pArg2, Ob
     int nLocal2 = pArg3->n0C;
     pArg1->aB0[0].n00 = nLocal1;
     pArg1->aB0[1].n00 = nLocal2;
-    *(Object_141894140_3*)(&pArg1->n10) = *(Object_141894140_3*)(void*)"";
-    *(Object_141894140_3*)(&pArg1->n50) = *(Object_141894140_3*)(void*)"";
+    *(Object_141894140_3*)(&pArg1->n10) = g_000000014826EF10;
+    *(Object_141894140_3*)(&pArg1->n50) = g_000000014826EF10;
     pArg1->f90 = 0.0f;
     pArg1->f94 = 0.0f;
     pArg1->nD2 = pArg3->n15;

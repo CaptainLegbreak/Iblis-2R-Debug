@@ -44,11 +44,13 @@ int sub_00000001415A7360(sub_00000001415A7360_Node*);   // 0x00000001415A7360
 bool sub_00000001415B2E10(D2AssertSite*, const char*, const void*);   // 0x00000001415B2E10
 // iblis: differs the variables are handed on by their address
 
+extern char g_0000000145FA14C8[];   // 0x0000000145FA14C8
+
 // 0x00000001415B21C0
 void CopyFields(void* pArg1, void* pArg2, void* pArg3)
 {
     Object_1415B21C0 tLocal1;
-    ZoneScoped((Object_14033A3B0*)(&tLocal1), (void*)"", 1);
+    ZoneScoped((Object_14033A3B0*)(&tLocal1), g_0000000145FA14C8, 1);
     int nLocal2 = 0;
     for (; nLocal2 < sub_00000001415A7360((sub_00000001415A7360_Node*)pArg3); ++nLocal2)
     {

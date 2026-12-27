@@ -72,6 +72,9 @@ void* sub_00000001418250F0(Object_1418250F0*, int);   // 0x00000001418250F0
 void sub_0000000141839730(Object_141839730*, Object_141839730_1*);   // 0x0000000141839730
 void sub_0000000141839F10(Object_141839F10*, Object_141839F10_1*, int);   // 0x0000000141839F10
 void sub_0000000141865D40(void*, void*);   // 0x0000000141865D40
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern Object_141862930_1 g_000000014826EF10;   // 0x000000014826EF10
 
 // 0x0000000141862930
 void sub_0000000141862930(Object_141862930* pArg1, Object_141862930_2* pArg2, char nArg3)
@@ -85,8 +88,8 @@ void sub_0000000141862930(Object_141862930* pArg1, Object_141862930_2* pArg2, ch
     {
         pArg1->f164 = 0.0f;
         pArg1->f168 = 0.0f;
-        *(Object_141862930_1*)(&pArg1->nB0) = *(Object_141862930_1*)(void*)"";
-        *(Object_141862930_1*)(&pArg1->nF0) = *(Object_141862930_1*)(void*)"";
+        *(Object_141862930_1*)(&pArg1->nB0) = g_000000014826EF10;
+        *(Object_141862930_1*)(&pArg1->nF0) = g_000000014826EF10;
         pArg1->n30 = g_0000000145FF4710;
         pArg1->n40 = g_0000000145FF4710;
         pArg1->n1AE = 0;

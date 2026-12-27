@@ -251,10 +251,14 @@ void* sub_00000001418B7480(void*);   // 0x00000001418B7480
 __m128 sub_00000001418B74A0(__m128, __m128);   // 0x00000001418B74A0
 // iblis: differs a struct is passed by value
 void sub_0000000141936810(void*, void*);   // 0x0000000141936810
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014193A050(void*, void*);   // 0x000000014193A050
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014193C520(Object_14193C520*);   // 0x000000014193C520
 bool sub_000000014193C7C0(Object_14193C7C0_1*, Object_14193C7C0*, __m128);   // 0x000000014193C7C0
 // iblis: differs a struct is passed by value
+
+extern Object_1418B2730_6 g_000000014826EF10;   // 0x000000014826EF10
 
 // 0x00000001418B2730
 void sub_00000001418B2730(Object_1418B2730_1* pArg1)
@@ -294,14 +298,14 @@ void sub_00000001418B2730(Object_1418B2730_1* pArg1)
         {
             ((Object_1418B2730_5*)pArg1->pB0)[nLocal8].n00 = g_0000000145FF85D0;
             ((Object_1418B2730_5*)pArg1->pB0)[nLocal8].n10 = g_0000000145FF85D0;
-            *(Object_1418B2730_6*)((Object_1418B2730_7*)pArg1->pB8 + nLocal8) = *(Object_1418B2730_6*)(void*)"";
+            *(Object_1418B2730_6*)((Object_1418B2730_7*)pArg1->pB8 + nLocal8) = g_000000014826EF10;
             continue;
         }
         if (pLocal10->n1AC == 1)
         {
             ((Object_1418B2730_5*)pArg1->pB0)[nLocal8].n00 = pLocal10->n30;
             ((Object_1418B2730_5*)pArg1->pB0)[nLocal8].n10 = pLocal10->n40;
-            *(Object_1418B2730_6*)((Object_1418B2730_7*)pArg1->pB8 + nLocal8) = *(Object_1418B2730_6*)(void*)"";
+            *(Object_1418B2730_6*)((Object_1418B2730_7*)pArg1->pB8 + nLocal8) = g_000000014826EF10;
             pLocal10->n80 = nLocal11;
             pLocal10->n90 = nLocal12;
             continue;

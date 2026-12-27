@@ -125,7 +125,9 @@ void* c_str(void*);   // 0x000000014033DC20
 void* Format(void*, void*, ...);   // 0x00000001404109E0
 void* sub_0000000140672BF0(void*, int);   // 0x0000000140672BF0
 bool sub_000000014067AF70(void*);   // 0x000000014067AF70
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014067B010(void*);   // 0x000000014067B010
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140680A10(Object_140680A10*);   // 0x0000000140680A10
 void* sub_0000000140689AD0(void*);   // 0x0000000140689AD0
 void* sub_000000014068AE50(void*);   // 0x000000014068AE50
@@ -154,6 +156,9 @@ void* sub_00000001416F7360(void*);   // 0x00000001416F7360
 
 struct String_141145420 { long long a00[6]; };
 struct Element_141145420 { long long a00[12]; unsigned long long p60; long long a68; };
+extern Object_141145420_8 g_000000014826EF50;   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x0000000141145420
 bool sub_0000000141145420(void* pArg1, void* pArg2, void* pArg3, Object_141145420_1* pArg4, unsigned int nArg5)
 {
@@ -239,7 +244,7 @@ bool sub_0000000141145420(void* pArg1, void* pArg2, void* pArg3, Object_14114542
                 String_141145420 tName;
                 sub_00000001412A7F20(&tName, g_0000000145E1781A, Allocator_143E5C680(&nLocal24));
                 Format(&tName, c_str(&tBase), nLocal23);
-                sub_000000014113C970(pArg1, 13, Object_140675AB0(&tLocal22), Object_140675AB0(pArg3), c_str(&tName), 0, *(Object_141145420_8*)(void*)"", nLocal23);
+                sub_000000014113C970(pArg1, 13, Object_140675AB0(&tLocal22), Object_140675AB0(pArg3), c_str(&tName), 0, g_000000014826EF50, nLocal23);
                 sub_00000001412C57C0(&tName);
                 ((SharedRef_140679190*)(&tLocal22))->SharedRef_140679190::~SharedRef_140679190();
             }

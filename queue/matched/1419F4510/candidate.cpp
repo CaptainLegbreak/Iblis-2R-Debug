@@ -24,6 +24,8 @@ struct Object_1419F4510_1
 extern char g_00000001460165C8[];   // 0x00000001460165C8
 void DebugTrace(char const*, ...);   // 0x0000000141962F20
 
+extern int g_00000001460165A0[];   // 0x00000001460165A0
+
 // 0x00000001419F4510
 int BITMANIP_ReadBits(Object_1419F4510* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
@@ -48,7 +50,7 @@ int BITMANIP_ReadBits(Object_1419F4510* pArg1, void* pArg2, void* pArg3, int nAr
         }
         unsigned int nLocal6 = ((Object_1419F4510_1*)pArg1->n00)->n00 & ((unsigned char*)g_00000001460165C8)[pArg1->n18];
         nLocal6 = nLocal6 >> pArg1->n18;
-        nLocal6 &= ((int*)((void*)""))[nLocal5];
+        nLocal6 &= g_00000001460165A0[nLocal5];
         nLocal2 += nLocal6 << (long long)pLocal3;
         pLocal4 = (char*)pLocal4 - nLocal5;
         pLocal3 = (char*)pLocal3 + nLocal5;

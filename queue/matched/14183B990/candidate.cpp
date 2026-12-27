@@ -88,16 +88,26 @@ __m128 sub_0000000141110BF0(Object_141110BF0*, Object_141110BF0_1*);   // 0x0000
 __m128 sub_0000000141123A60(float);   // 0x0000000141123A60
 __m128 sub_00000001414DCC20(void*, void*);   // 0x00000001414DCC20
 bool dmGTZ(void*);   // 0x00000001418046C0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001418376D0(void*, void*);   // 0x00000001418376D0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000141839220(void*, void*, void*);   // 0x0000000141839220
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000141847F90(void*);   // 0x0000000141847F90
 float sub_0000000141848820(void*);   // 0x0000000141848820
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014184BD40(Object_14184BD40*);   // 0x000000014184BD40
 bool dmAll_EQ3(void*, void*);   // 0x000000014184C640
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001418636C0(void*, void*, void*, void*, unsigned char);   // 0x00000001418636C0
 // iblis: differs the object is seen here through a placeholder type of this unit
 void sub_00000001418D6FA0(void*, void*);   // 0x00000001418D6FA0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001418DB810(void*, void*);   // 0x00000001418DB810
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern Object_14183B990_6 g_000000014826EEC0;   // 0x000000014826EEC0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014183B990
 void sub_000000014183B990(Object_14183B990_1* pArg1, Object_14183B990_2* pArg2, Object_14183B990* pArg3, Object_14183B990_4* pArg4, float fArg5)
@@ -145,7 +155,7 @@ void sub_000000014183B990(Object_14183B990_1* pArg1, Object_14183B990_2* pArg2, 
     *(Object_14183B990_6*)(&tLocal9.n40) = *(Object_14183B990_6*)sub_0000000141839220(pArg1, &tLocal9.nD0, pArg2);
     sub_00000001418D6FA0(&tLocal9.n60, &tLocal9);
     *(Object_14183B990_6*)(&tLocal9.n80) = *(Object_14183B990_6*)(&pLocal4->n10);
-    *(Object_14183B990_6*)(&tLocal9.nA0) = *(Object_14183B990_6*)(void*)"";
+    *(Object_14183B990_6*)(&tLocal9.nA0) = g_000000014826EEC0;
     sub_00000001418DB810(&tLocal9.nF0, &tLocal9.n40);
     __m128 nLocal13 = tLocal9.n130;
     if (dmGTZ(&nLocal13))

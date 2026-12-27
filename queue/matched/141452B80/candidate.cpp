@@ -62,11 +62,14 @@ float sub_0000000142E6F0E0(float);   // 0x0000000142E6F0E0
 extern "C" float atanf(float);
 extern "C" float tanf(float);
 
+extern Object_141452B80 g_0000000145ECC118;   // 0x0000000145ECC118
+extern char g_0000000145ECC138[];   // 0x0000000145ECC138
+
 // 0x0000000141452B80
 void* sub_0000000141452B80(void* pArg1, void* pArg2, void* pArg3)
 {
     Object_141452B80 tLocal1;
-    tLocal1 = *(Object_141452B80*)(void*)"";
+    tLocal1 = g_0000000145ECC118;
     if (pArg3)
     {
         int nLocal2 = sub_00000001416CC840();
@@ -94,7 +97,7 @@ void* sub_0000000141452B80(void* pArg1, void* pArg2, void* pArg3)
         Object_141452B80 tLocal17 = sub_000000014143FC70((Object_14143FC70_2*)(&tLocal16));
         sub_0000000141457400((Object_141457400*)(&tLocal1), (Object_141457400_1*)&(const Object_141452B80&)sub_000000014046CED0((Object_14046CED0_1*)&(const Object_141452B80&)sub_000000014046CED0((Object_14046CED0_1*)(&tLocal17), fLocal14), g_000000014AAC3E90));
         sub_00000001408A61C0((Object_1408A61C0*)(&tLocal1), (Object_1408A61C0_1*)&(const Object_141452B80&)sub_000000014046CED0((Object_14046CED0_1*)(&tLocal17), (1.0f - fLocal7) * 7.25f));
-        sub_00000001408A61C0((Object_1408A61C0*)(&tLocal1), (Object_1408A61C0_1*)&(const Object_141452B80&)sub_000000014046CED0((Object_14046CED0_1*)&(const Object_141452B80&)sub_000000014046CED0((Object_14046CED0_1*)&(const Object_141452B80&)sub_0000000140534DF0((Object_140534DF0*)(&tLocal9), (Object_140534880_2*)""), fLocal13), g_000000014AAC3E8C));
+        sub_00000001408A61C0((Object_1408A61C0*)(&tLocal1), (Object_1408A61C0_1*)&(const Object_141452B80&)sub_000000014046CED0((Object_14046CED0_1*)&(const Object_141452B80&)sub_000000014046CED0((Object_14046CED0_1*)&(const Object_141452B80&)sub_0000000140534DF0((Object_140534DF0*)(&tLocal9), (Object_140534880_2*)g_0000000145ECC138), fLocal13), g_000000014AAC3E8C));
     }
     *(Object_141452B80*)pArg2 = tLocal1;
     return pArg2;

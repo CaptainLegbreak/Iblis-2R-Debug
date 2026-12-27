@@ -20,13 +20,16 @@ struct Object_141549D30_1
 };
 
 
+extern Object_141549D30_1 g_000000014826EEE0;   // 0x000000014826EEE0
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x0000000141549D30
 void* sub_0000000141549D30(Object_141549D30* pArg1)
 {
     pArg1->f00 = 0.0166666675f;
     pArg1->f04 = 3.0f;
     pArg1->n08 = 90;
-    *(Object_141549D30_1*)(&pArg1->n10) = *(Object_141549D30_1*)(void*)"";
+    *(Object_141549D30_1*)(&pArg1->n10) = g_000000014826EEE0;
     pArg1->p40 = 0;
     pArg1->n4C = 0;
     pArg1->n48 = 0;

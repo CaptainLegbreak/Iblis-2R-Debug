@@ -43,17 +43,20 @@ struct Object_141824F90
 extern Object_14181A3D0** g_0000000149A25A08;   // 0x0000000149A25A08
 bool sub_0000000141832550(Object_141832550*, int);   // 0x0000000141832550
 
+extern Object_14186C730_1 g_000000014826EF50;   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x000000014186C730
 void* sub_000000014186C730(void* pArg1, Object_14186C730 tArg2)
 {
     if (tArg2.n06 >= 0x800)
     {
-        *(Object_14186C730_1*)pArg1 = *(Object_14186C730_1*)(void*)"";
+        *(Object_14186C730_1*)pArg1 = g_000000014826EF50;
         return pArg1;
     }
     if (!((long long*)g_0000000149A25A08)[(unsigned int)tArg2.n06] || tArg2.n00 == -1)
     {
-        *(Object_14186C730_1*)pArg1 = *(Object_14186C730_1*)(void*)"";
+        *(Object_14186C730_1*)pArg1 = g_000000014826EF50;
         return pArg1;
     }
     void* pLocal1 = (void*)(((long long*)g_0000000149A25A08)[(unsigned int)tArg2.n06] + 0x5F8);
@@ -61,7 +64,7 @@ void* sub_000000014186C730(void* pArg1, Object_14186C730 tArg2)
     {
 #line 2300 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\Domino\\9e4db11\\source\\dynamics\\body.cpp"
         D2_ASSERT_TEXT(false, "false");
-        *(Object_14186C730_1*)pArg1 = *(Object_14186C730_1*)(void*)"";
+        *(Object_14186C730_1*)pArg1 = g_000000014826EF50;
         return pArg1;
     }
     void* pLocal2;
@@ -69,7 +72,7 @@ void* sub_000000014186C730(void* pArg1, Object_14186C730 tArg2)
     {
 #line 2300 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\Domino\\9e4db11\\source\\dynamics\\body.cpp"
         D2_ASSERT_TEXT(false, "false");
-        *(Object_14186C730_1*)pArg1 = *(Object_14186C730_1*)(void*)"";
+        *(Object_14186C730_1*)pArg1 = g_000000014826EF50;
         return pArg1;
     }
     Object_14186C730_3* pLocal3 = (Object_14186C730_3*)((long long*)g_0000000149A25A08)[(unsigned int)tArg2.n06];

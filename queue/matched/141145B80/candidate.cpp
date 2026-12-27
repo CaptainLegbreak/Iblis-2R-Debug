@@ -162,10 +162,15 @@ struct SharedRef_140679190
 };
 void* c_str(void*);   // 0x000000014033DC20
 bool sub_00000001403975D0(void*);   // 0x00000001403975D0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
+// iblis: differs the types here are placeholders, and the code is the same
 __m128 sub_000000014046D2F0(void*);   // 0x000000014046D2F0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001405715E0(void*);   // 0x00000001405715E0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014067B010(void*);   // 0x000000014067B010
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140680A10(Object_140680A10*);   // 0x0000000140680A10
 void* sub_00000001406E0F70(void*, int);   // 0x00000001406E0F70
 void* sub_00000001406E6670(void*);   // 0x00000001406E6670
@@ -174,14 +179,19 @@ unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void* sub_0000000141024840(void*);   // 0x0000000141024840
 void* sub_0000000141027D10(void*, Object_141027D10*);   // 0x0000000141027D10
 void* sub_0000000141027E40(void*, void*, void*);   // 0x0000000141027E40
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000141049200(void*, void*);   // 0x0000000141049200
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014105E7A0(void*, int);   // 0x000000014105E7A0
 void sub_0000000141066AE0(void*);   // 0x0000000141066AE0
 void sub_0000000141066BE0(void*);   // 0x0000000141066BE0
 void* sub_000000014106B440(void*);   // 0x000000014106B440
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014106F540(void*);   // 0x000000014106F540
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014106FAB0(Object_14106FAB0_1*, void*);   // 0x000000014106FAB0
 void* sub_00000001410EEA60(void*, int);   // 0x00000001410EEA60
+// iblis: differs the types here are placeholders, and the code is the same
 __m128 sub_0000000141123AD0(Object_141123AD0_1*, Object_141123AD0*);   // 0x0000000141123AD0
 void* sub_000000014113DD30(void*, void*, Object_14113DD30_2*, unsigned char, unsigned char);   // 0x000000014113DD30
 unsigned char sub_00000001411AD8B0(Object_1411AD8B0*, unsigned int, Object_1411AD8B0_2*);   // 0x00000001411AD8B0
@@ -191,10 +201,13 @@ void sub_000000014126FC10(void*, int);   // 0x000000014126FC10
 void* sub_000000014128DB90(void*, int);   // 0x000000014128DB90
 void sub_00000001412A0B40(void*, void*, void*, void*, void*);   // 0x00000001412A0B40
 void* sub_00000001412B22D0(void*, void*);   // 0x00000001412B22D0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001413841D0(void*);   // 0x00000001413841D0
 void* sub_0000000141384520(void*);   // 0x0000000141384520
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000141394A90(Object_141394A90_1*, unsigned char, void*, float, void*);   // 0x0000000141394A90
 void* sub_00000001413ADA80(void*, void*);   // 0x00000001413ADA80
+// iblis: differs the types here are placeholders, and the code is the same
 float sub_00000001413AE410(void*);   // 0x00000001413AE410
 namespace EntitySystem { 
 void* GetInstance();   // 0x00000001416F7130
@@ -208,7 +221,12 @@ int sub_00000001430019C0(Object_1430019C0*, void*);   // 0x00000001430019C0
 void* sub_0000000143001A60(void*, Object_143001A60*, int);   // 0x0000000143001A60
 void* bcInverse44(Object_14379B630_2*, void*);   // 0x000000014379B630
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014402E330(Object_14402E330*, Object_14402E330_1*);   // 0x000000014402E330
+
+extern Object_141145B80_3 g_0000000145E49358;   // 0x0000000145E49358
+// iblis: differs the types here are placeholders, and the code is the same
+extern Object_141145B80_3 g_0000000145E49678;   // 0x0000000145E49678
 
 // 0x0000000141145B80
 void sub_0000000141145B80(void* pArg1, void* pArg2, int nArg3, void* pArg4)
@@ -235,14 +253,14 @@ void sub_0000000141145B80(void* pArg1, void* pArg2, int nArg3, void* pArg4)
             Object_141145B80_2* pLocal9 = (Object_141145B80_2*)sub_00000001417D0030(sub_0000000140680A10((Object_140680A10*)sub_000000014067B010(&tLocal4)));
             __m128 nLocal10 = pLocal9->n30;
             Object_141145B80_3 tLocal11;
-            tLocal11 = *(Object_141145B80_3*)(void*)"";
+            tLocal11 = g_0000000145E49678;
             unsigned char nLocal12 = 0;
             Object_141145B80_5 tLocal13;
             sub_00000001412A0B40(&tLocal13, &pLocal1, &tLocal4, &nLocal10, &tLocal11);
             if ((!nLocal7 && (nLocal8 == 7 || nLocal8 == 8)) || (nLocal7 == 1 && (nLocal8 == 4 || nLocal8 == 5)))
             {
                 Object_141145B80_6 tLocal14;
-                *(Object_141145B80_3*)(&tLocal14) = *(Object_141145B80_3*)(void*)"";
+                *(Object_141145B80_3*)(&tLocal14) = g_0000000145E49358;
                 nLocal12 = (unsigned char)sub_0000000141394A90((Object_141394A90_1*)(&tLocal13), 1, 0, 0.0f, &tLocal14);
             }
             if (!nLocal12)
@@ -263,7 +281,7 @@ void sub_0000000141145B80(void* pArg1, void* pArg2, int nArg3, void* pArg4)
                         void* pLocal22 = sub_00000001406E6670(&tLocal20);
                         sub_00000001411AD9E0((Object_1411AD9E0*)pLocal22, 0, &tLocal21);
                         Object_141145B80_3 tLocal23;
-                        tLocal23 = *(Object_141145B80_3*)(void*)"";
+                        tLocal23 = g_0000000145E49358;
                         void* pLocal24 = sub_00000001406E6670(&tLocal20);
                         sub_00000001411AD8B0((Object_1411AD8B0*)pLocal24, 1, (Object_1411AD8B0_2*)(&tLocal23));
                         unsigned char nLocal25 = 0;

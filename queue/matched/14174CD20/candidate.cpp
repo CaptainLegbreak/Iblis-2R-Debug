@@ -59,12 +59,14 @@ void sub_00000001412CE900(Object_1412CE900*);   // 0x00000001412CE900
 void sub_00000001413D41A0(void*);   // 0x00000001413D41A0
 void sub_0000000141798670(void*, void*);   // 0x0000000141798670
 
+extern Object_14174CD20_1 g_0000000145FD0C58;   // 0x0000000145FD0C58
+
 // 0x000000014174CD20
 void sub_000000014174CD20(Object_14174CD20_4* pArg1, int nArg2)
 {
     Object_14174CD20 tLocal1;
     __stosb((unsigned char*)(&tLocal1), 0, 4);
-    *(Object_14174CD20_1*)(&tLocal1.n04) = *(Object_14174CD20_1*)(void*)"";
+    *(Object_14174CD20_1*)(&tLocal1.n04) = g_0000000145FD0C58;
     sub_00000001403841B0((Object_1403841B0*)(&tLocal1.n10));
     tLocal1.n20 = 0;
     tLocal1.n21 = 0;

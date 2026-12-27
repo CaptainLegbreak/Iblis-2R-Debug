@@ -80,10 +80,13 @@ struct Object_141394A90_11
 };
 
 __m128 sub_000000014046D2F0(void*);   // 0x000000014046D2F0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014067B010(void*);   // 0x000000014067B010
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140680A10(Object_140680A10*);   // 0x0000000140680A10
 void* sub_000000014105E7A0(void*, int);   // 0x000000014105E7A0
 bool sub_000000014106B340(void*);   // 0x000000014106B340
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001410784E0(void*);   // 0x00000001410784E0
 void* sub_000000014107A060(void*);   // 0x000000014107A060
 __m128 sub_0000000141110BF0(Object_141110BF0*, Object_141110BF0_1*);   // 0x0000000141110BF0
@@ -92,11 +95,15 @@ bool sub_0000000141254830(void*, int);   // 0x0000000141254830
 void* sub_000000014128CA60(void*, int);   // 0x000000014128CA60
 void* sub_000000014128D190(void*, int);   // 0x000000014128D190
 void* sub_0000000141384520(void*);   // 0x0000000141384520
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001413ADC00(void*, Object_1413ADC00*);   // 0x00000001413ADC00
 void* sub_00000001417D0030(int);   // 0x00000001417D0030
 bool GetBoneTransformAtTime(AnimationController*, void*, int, float, void*);   // 0x0000000142EB5F40
 void* sub_0000000143001A60(void*, Object_143001A60*, int);   // 0x0000000143001A60
 bool sub_0000000143001D80(Object_143001D80*, int);   // 0x0000000143001D80
+
+extern Object_141394A90_3 g_000000014826EF50;   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000141394A90
 bool sub_0000000141394A90(Object_141394A90_1* pArg1, unsigned char nArg2, void* pArg3, float fArg4, void* pArg5)
@@ -123,7 +130,7 @@ bool sub_0000000141394A90(Object_141394A90_1* pArg1, unsigned char nArg2, void* 
             {
                 void* pLocal11 = sub_00000001417D0030(nLocal7);
                 Object_141394A90_3 tLocal12;
-                tLocal12 = *(Object_141394A90_3*)(void*)"";
+                tLocal12 = g_000000014826EF50;
                 void* pLocal13 = pArg1->p00->p00;
                 Object_141394A90_5* pLocal14 = (Object_141394A90_5*)sub_000000014105E7A0(pLocal13, nLocal7);
                 if (pLocal14 && sub_000000014106B340(&pLocal14->n00))

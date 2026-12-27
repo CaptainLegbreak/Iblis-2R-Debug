@@ -29,11 +29,14 @@ void* sub_00000001417D3C10(void*);   // 0x00000001417D3C10
 void* sub_00000001417D4700(void*, void*);   // 0x00000001417D4700
 void sub_00000001417D4940(void*, void*, void*);   // 0x00000001417D4940
 
+extern Object_1417D0910 g_000000014826EF50;   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x00000001417D0910
 void* sub_00000001417D0910(void* pArg1, void* pArg2, unsigned char nArg3)
 {
     Object_1417D0910 tLocal1;
-    tLocal1 = *(Object_1417D0910*)(void*)"";
+    tLocal1 = g_000000014826EF50;
     void* pLocal2 = pArg1;
     Object_1417D0910_2 tLocal3;
     sub_00000001417D4940(pLocal2, &tLocal3, &nArg3);

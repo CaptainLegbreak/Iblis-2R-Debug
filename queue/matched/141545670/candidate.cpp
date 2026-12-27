@@ -119,6 +119,7 @@ void* sub_0000000140347B60(void*);   // 0x0000000140347B60
 void* sub_0000000140348280(void*);   // 0x0000000140348280
 void* sub_00000001404ED230(float*, float*, float*);   // 0x00000001404ED230
 void* sub_0000000141384520(void*);   // 0x0000000141384520
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000141545E60(Object_141545E60*);   // 0x0000000141545E60
 void* sub_0000000141545F10(Object_141545F10*);   // 0x0000000141545F10
 void sub_0000000141548D40(void*);   // 0x0000000141548D40
@@ -133,9 +134,13 @@ void sub_00000001417D51F0(void*, void*);   // 0x00000001417D51F0
 void* sub_00000001417D5310(Object_1417D5310_1*, int);   // 0x00000001417D5310
 unsigned short sub_00000001417D5340(Object_1417D5340*, int);   // 0x00000001417D5340
 void* sub_0000000142F67500(void*, int);   // 0x0000000142F67500
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 namespace D2PhysicsCloth {
+extern Object_141545670_5 g_000000014826EF50;   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x0000000141545670
 void Step_141545670(Object_141545670_4* pArg1, float fArg2)
 {
@@ -179,7 +184,7 @@ void Step_141545670(Object_141545670_4* pArg1, float fArg2)
             }
             else
             {
-                *(Object_141545670_5*)((Object_141545670_6*)pLocal13 + nLocal16) = *(Object_141545670_5*)(void*)"";
+                *(Object_141545670_5*)((Object_141545670_6*)pLocal13 + nLocal16) = g_000000014826EF50;
             }
         }
         void* pLocal19 = pArg1->p2A8;

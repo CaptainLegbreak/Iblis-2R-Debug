@@ -112,7 +112,9 @@ __m128 bcNormalize3(void*);   // 0x00000001414E73F0
 __m128 bcSplat(Object_1418004F0*, Object_1418004F0_1*);   // 0x00000001418004F0
 __m128 sub_00000001418041C0(Object_1418041C0*);   // 0x00000001418041C0
 bool dmEQZ(void*);   // 0x0000000141804430
+// iblis: differs the types here are placeholders, and the code is the same
 bool dmGEZ(void*);   // 0x00000001418045E0
+// iblis: differs the types here are placeholders, and the code is the same
 bool dmGT(void*, void*);   // 0x0000000141804650
 // iblis: differs the object is seen here through a placeholder type of this unit
 bool dmGTZ(void*);   // 0x00000001418046C0
@@ -129,6 +131,9 @@ void* sub_000000014188B270(Object_14188B270*);   // 0x000000014188B270
 void* sub_000000014188B2F0(Object_14188B2F0*);   // 0x000000014188B2F0
 bool sub_00000001418DC940(void*, void*);   // 0x00000001418DC940
 // iblis: differs the object is seen here through a placeholder type of this unit
+
+extern Object_1418ED460_5 g_000000014826EEC0;   // 0x000000014826EEC0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001418ED460
 unsigned char sub_00000001418ED460(Object_1418ED460_1* pArg1, Object_1418ED460_2* pArg2, Object_1418ED460* pArg3, Object_1418ED460_3* pArg4)
@@ -267,7 +272,7 @@ unsigned char sub_00000001418ED460(Object_1418ED460_1* pArg1, Object_1418ED460_2
         {
             __m128 nLocal56 = nLocal55;
             sub_000000014184C5F0((Object_14184C5F0*)(&tLocal47.n60), &pArg3->n00, 1, (Object_14184C5F0_1*)(&nLocal56));
-            *(Object_1418ED460_5*)(&tLocal47.nA0) = *(Object_1418ED460_5*)(void*)"";
+            *(Object_1418ED460_5*)(&tLocal47.nA0) = g_000000014826EEC0;
         }
         else
         {

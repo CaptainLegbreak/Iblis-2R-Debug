@@ -26,19 +26,22 @@ struct Object_14177F080_1
     void* _unk0x00[8];
 };
 
-void* sub_000000014052EE80(void*);   // 0x000000014052EE80
-void* sub_00000001405715E0(void*);   // 0x00000001405715E0
+void* Class_1435009C0_0(void*);   // 0x000000014052EE80
+void* D2DebugString(void*);   // 0x00000001405715E0
 void* sub_0000000141063080(void*);   // 0x0000000141063080
 void* sub_0000000141063100(void*);   // 0x0000000141063100
+
+extern Object_14177F080_1 g_000000014826EF50;   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014177F080
 void* sub_000000014177F080(Object_14177F080* pArg1)
 {
-    sub_000000014052EE80(&pArg1->n08);
-    sub_00000001405715E0(&pArg1->nC0);
-    sub_00000001405715E0(&pArg1->n118);
-    *(Object_14177F080_1*)(&pArg1->n170) = *(Object_14177F080_1*)(void*)"";
-    sub_000000014052EE80(&pArg1->n1B0);
+    Class_1435009C0_0(&pArg1->n08);
+    D2DebugString(&pArg1->nC0);
+    D2DebugString(&pArg1->n118);
+    *(Object_14177F080_1*)(&pArg1->n170) = g_000000014826EF50;
+    Class_1435009C0_0(&pArg1->n1B0);
     sub_0000000141063080(&pArg1->n268);
     sub_0000000141063100(&pArg1->n278);
     pArg1->n288 = 0;

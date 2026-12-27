@@ -77,17 +77,24 @@ __m128 sub_0000000141123A60(float);   // 0x0000000141123A60
 bool bcIsFinite3(Object_1414E7260*);   // 0x00000001414E7260
 __m128 sub_0000000141802A30(Object_141802A30_1*, Object_141802A30*, Object_141802A30_2*);   // 0x0000000141802A30
 __m128 sub_0000000141804070(void*);   // 0x0000000141804070
+// iblis: differs the types here are placeholders, and the code is the same
 __m128 sub_00000001418061D0(void*, void*);   // 0x00000001418061D0
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" float sqrtf(float);
+
+extern Object_141801E90 g_000000014826EEE0;   // 0x000000014826EEE0
+// iblis: differs the types here are placeholders, and the code is the same
+extern Object_141801E90_2 g_000000014826EF50;   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000141801E90
 void sub_0000000141801E90(Object_141801E90_1* pArg1, Object_141801E90_4* pArg2, void* pArg3)
 {
-    *(Object_141801E90*)(&pArg1->n20) = *(Object_141801E90*)(void*)"";
-    *(Object_141801E90*)(&pArg1->n50) = *(Object_141801E90*)(void*)"";
-    *(Object_141801E90_2*)(&pArg1->n80) = *(Object_141801E90_2*)(void*)"";
-    *(Object_141801E90_2*)(&pArg1->nC0) = *(Object_141801E90_2*)(void*)"";
-    *(Object_141801E90_2*)(&pArg1->n100) = *(Object_141801E90_2*)(void*)"";
+    *(Object_141801E90*)(&pArg1->n20) = g_000000014826EEE0;
+    *(Object_141801E90*)(&pArg1->n50) = g_000000014826EEE0;
+    *(Object_141801E90_2*)(&pArg1->n80) = g_000000014826EF50;
+    *(Object_141801E90_2*)(&pArg1->nC0) = g_000000014826EF50;
+    *(Object_141801E90_2*)(&pArg1->n100) = g_000000014826EF50;
     *(Object_141801E90_3*)pArg1 = *(Object_141801E90_3*)pArg2;
     __m128 nLocal1 = pArg2->n20;
 #line 171 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\Domino\\9e4db11\\source\\addons\\cloth.cpp"

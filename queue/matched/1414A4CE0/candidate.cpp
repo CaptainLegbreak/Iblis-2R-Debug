@@ -176,7 +176,7 @@ void sub_00000001414A4CE0()
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Physics\\src\\popcorn_sim_interfaces\\radial_physics_explosion_node.h"
     D2_ASSERT_TEXT(simMapper, "simMapper != nullptr");
     void* pLocal28;
-    sub_00000001414C1E40((Object_1414C1E40*)(&pLocal28), (unsigned short*)"v");
+    sub_00000001414C1E40((Object_1414C1E40*)(&pLocal28), (unsigned short*)L"vvRadialWorldPhysicsExplosion_SI");
     void* pLocal29;
     sub_00000001414C1DC0((Object_1414C1DC0*)(&pLocal29), (Object_1414C1DC0_1*)"vfx/Library/vvTemplates/vvTemplates.pkfx");
     bool nLocal30 = !sub_0000000141A69040(simMapper, &pLocal29, &pLocal28, &tLocal5);

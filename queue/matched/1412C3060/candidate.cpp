@@ -13,11 +13,14 @@ struct Object_1412C3060_1
 };
 
 void sub_00000001412A3B10(void*, int);   // 0x00000001412A3B10
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern Object_1412C3060 g_0000000145E394B8;   // 0x0000000145E394B8
 
 // 0x00000001412C3060
 void* Element_1411C7340(Object_1412C3060_1* pArg1)
 {
     sub_00000001412A3B10(pArg1, 2);
-    *(Object_1412C3060*)(&pArg1->n4C) = *(Object_1412C3060*)(void*)"";
+    *(Object_1412C3060*)(&pArg1->n4C) = g_0000000145E394B8;
     return pArg1;
 }

@@ -44,9 +44,13 @@ void* sub_00000001414E4AA0(void*, void*, void*, void*, void*);   // 0x0000000141
 // iblis: differs the object is seen here through a placeholder type of this unit
 void sub_00000001414E6780(void*, void*, void*, int);   // 0x00000001414E6780
 void sub_00000001414E7780(void*, void*, void*);   // 0x00000001414E7780
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
 extern "C" float sinf(float);
 extern "C" float cosf(float);
+
+extern char g_000000014826EF50[];   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001414DEB80
 void sub_00000001414DEB80(void* pArg1, Object_1414DEB80_1* pArg2, Object_1414DEB80* pArg3, float fArg4, float fArg5, void* pArg6)
@@ -136,7 +140,7 @@ void sub_00000001414DEB80(void* pArg1, Object_1414DEB80_1* pArg2, Object_1414DEB
         Object_1414DEB80_2 tLocal78;
         tLocal78 = *(Object_1414DEB80_2*)sub_00000001414E4AA0(&tLocal77, &nLocal76, &nLocal75, &nLocal74, pArg6);
         void* pLocal79 = sub_0000000142B78350();
-        sub_00000001414E6780(pLocal79, (void*)"", &tLocal78, 0);
+        sub_00000001414E6780(pLocal79, g_000000014826EF50, &tLocal78, 0);
         if (nLocal34 > 0)
         {
             __m128 nLocal80 = nLocal73;
@@ -146,7 +150,7 @@ void sub_00000001414DEB80(void* pArg1, Object_1414DEB80_1* pArg2, Object_1414DEB
             Object_1414DEB80_5 tLocal83;
             tLocal84 = *(Object_1414DEB80_2*)sub_00000001414E4AA0(&tLocal83, &nLocal82, &nLocal81, &nLocal80, pArg6);
             void* pLocal85 = sub_0000000142B78350();
-            sub_00000001414E6780(pLocal85, (void*)"", &tLocal84, 0);
+            sub_00000001414E6780(pLocal85, g_000000014826EF50, &tLocal84, 0);
         }
         nLocal32 = nLocal73;
     }

@@ -131,6 +131,7 @@ Object_141451F80_2 sub_000000014046CED0(Object_14046CED0_1*, float);   // 0x0000
 void* sub_000000014051D4C0();   // 0x000000014051D4C0
 void* sub_00000001405EDAB0(float*, float*);   // 0x00000001405EDAB0
 bool sub_00000001406E5890(void*, void*);   // 0x00000001406E5890
+// iblis: differs the types here are placeholders, and the code is the same
 float sub_00000001406EA920(Object_1406EA920*);   // 0x00000001406EA920
 void* sub_0000000141019810(Object_141019810*, void*);   // 0x0000000141019810
 Object_141451F80_2 sub_000000014101FBF0(Object_14101FBF0_1*, Object_14101FBF0_2*);   // 0x000000014101FBF0
@@ -183,6 +184,10 @@ float sub_0000000142E6F0E0(float);   // 0x0000000142E6F0E0
 float sub_0000000142E6F540(Object_142E6F540*, float);   // 0x0000000142E6F540
 void sub_0000000142E6F760(Object_142E6F760*, float);   // 0x0000000142E6F760
 
+extern Object_141451F80_2 g_0000000145ECC118;   // 0x0000000145ECC118
+extern char g_000000014826EF50[];   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x0000000141451F80
 void sub_0000000141451F80(Object_141451F80* pArg1, float fArg2)
 {
@@ -208,9 +213,9 @@ void sub_0000000141451F80(Object_141451F80* pArg1, float fArg2)
         sub_0000000141453030(pArg1, (Object_1403F5630*)pLocal2);
         void* pLocal7 = sub_00000001416F73F0(EntitySystem::GetInstance());
         Object_141451F80_2 tLocal8;
-        tLocal8 = *(Object_141451F80_2*)(void*)"";
+        tLocal8 = g_0000000145ECC118;
         Object_141451F80_2 tLocal9;
-        tLocal9 = *(Object_141451F80_2*)(void*)"";
+        tLocal9 = g_0000000145ECC118;
         void* pLocal10;
         sub_0000000141019810((Object_141019810*)pLocal7, &pLocal10);
 #line 242 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Prism\\src\\Translation\\camera_translation.cpp"
@@ -227,7 +232,7 @@ void sub_0000000141451F80(Object_141451F80* pArg1, float fArg2)
             if (sub_0000000140336790() && sub_0000000141457970((Object_141457970*)sub_000000014051D4C0()) && !sub_000000014158F0F0())
             {
                 Object_141451F80_2 tLocal17;
-                tLocal17 = *(Object_141451F80_2*)(void*)"";
+                tLocal17 = g_0000000145ECC118;
                 Object_141451F80_9 tLocal19;
                 unsigned char nLocal18 = (unsigned char)sub_0000000141458840((Object_141458840*)sub_0000000141457A10((Object_141457A10*)pLocal2, &tLocal19));
                 ((Result_141456A20*)(&tLocal19))->Result_141456A20::~Result_141456A20();
@@ -238,7 +243,7 @@ void sub_0000000141451F80(Object_141451F80* pArg1, float fArg2)
                     ((Result_141456A20*)(&tLocal20))->Result_141456A20::~Result_141456A20();
                 }
                 Object_141451F80_2 tLocal21;
-                tLocal21 = *(Object_141451F80_2*)(void*)"";
+                tLocal21 = g_0000000145ECC118;
                 float fLocal22 = sub_00000001406EA920((Object_1406EA920*)&(const Object_141451F80_2&)sub_000000014101FBF0((Object_14101FBF0_1*)(&tLocal9), (Object_14101FBF0_2*)(&tLocal17)));
                 if (fLocal22 > sub_0000000141457930((Object_141457930*)sub_000000014051D4C0()) || 1.1920929e-07f > fLocal22)
                 {
@@ -291,6 +296,6 @@ void sub_0000000141451F80(Object_141451F80* pArg1, float fArg2)
         tLocal30.n8C = sub_0000000141119AD0(pLocal2);
         tLocal30.f90 = sub_0000000141119C00((Object_141119C00*)pLocal2);
         void* pLocal32 = sub_0000000142B78350();
-        sub_00000001410CA2A0(pLocal32, (void*)"", &tLocal30, 0);
+        sub_00000001410CA2A0(pLocal32, g_000000014826EF50, &tLocal30, 0);
     }
 }

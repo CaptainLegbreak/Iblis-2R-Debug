@@ -77,15 +77,23 @@ struct SharedRef_140679190
     void* _unk0x00[1];
 };
 void* sub_0000000140675AB0(void*, void*);   // 0x0000000140675AB0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014067B010(void*);   // 0x000000014067B010
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140680A10(Object_140680A10*);   // 0x0000000140680A10
 bool sub_00000001410495A0(void*, void*);   // 0x00000001410495A0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001410630C0(void*, void*);   // 0x00000001410630C0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014113C970(void*, unsigned char, void*, void*, void*, void*, void*, int);   // 0x000000014113C970
 void* sub_000000014113DB50(Object_14113DB50_1*, void*, void*, unsigned char, unsigned char);   // 0x000000014113DB50
 void* sub_000000014113E6F0(int);   // 0x000000014113E6F0
 void* sub_00000001411445B0(void*, void*, void*, void*, void*, unsigned char);   // 0x00000001411445B0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001413ADB90();   // 0x00000001413ADB90
+
+extern Object_14138BA70_8 g_000000014826EF50;   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014138BA70
 void sub_000000014138BA70(Object_14138BA70* pArg1, unsigned char nArg2, Object_14138BA70_2* pArg3)
@@ -113,7 +121,7 @@ void sub_000000014138BA70(Object_14138BA70* pArg1, unsigned char nArg2, Object_1
     }
     void* pLocal7 = pArg1->p00;
     Object_14138BA70_8 tLocal8;
-    tLocal8 = *(Object_14138BA70_8*)(void*)"";
+    tLocal8 = g_000000014826EF50;
     Object_14138BA70_8 tLocal9;
     tLocal9 = tLocal8;
     Object_14138BA70_8 tLocal10;
