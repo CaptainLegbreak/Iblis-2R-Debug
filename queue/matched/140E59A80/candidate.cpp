@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // Summons the druid's animal beside the ones he has, with its life and stats.
 #include "D2Assert.h"
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 struct Object_140E7F4E0;
@@ -33,7 +35,6 @@ struct D2SkillsTxt
     int dwCalc[6];                          // 0x190
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_0000000140BF38C0(UNIT*, int, int, int, void*, void*, void*);   // 0x0000000140BF38C0
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
@@ -75,12 +76,12 @@ int sub_0000000140E59A80(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tSummon.nMonAI = 0;
     tSummon.nMonMode = nMode;
     tSummon.nPetType = nPetType;
-    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwPetMax, nSkillId, nSkillLevel);
+    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwPetMax, nSkillId, nSkillLevel);
     UNIT* hPet = (UNIT*)sub_0000000140BF2F90(ptGame, &tSummon);
     if (!hPet)
         return 0;
     sub_0000000140E7F4E0((Object_140E7F4E0*)ptGame, hPet, 0, UnitGetTargetListNo(hUnit));
-    int nLevel = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[1], nSkillId, nSkillLevel);
+    int nLevel = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwCalc[1], nSkillId, nSkillLevel);
     nLevel = nLevel < 1 ? 1 : nLevel;
     sub_0000000140E2B150(ptGame, hUnit, hPet, nLevel, nSkillLevel);
     sub_0000000140E2A610(ptGame, hUnit, hPet, nSkillId, nSkillLevel, GetUnitCastId(hUnit), 0);

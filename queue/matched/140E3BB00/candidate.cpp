@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2ClientGlobalsStrc;
 struct D2SeedStrc;
@@ -23,11 +27,7 @@ struct D2SkillsTxt
 
 D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 bool bcIsStrNullOrEmpty(char*);   // 0x0000000140362310
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409136A0(UNIT*);   // 0x00000001409136A0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 bool sub_00000001409F6620(void*, unsigned char, unsigned char, unsigned char, unsigned char);   // 0x00000001409F6620
 // iblis: differs the types here are placeholders, and the code is the same
@@ -50,7 +50,7 @@ int sub_0000000140E3BB00(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4,
     if (!sub_00000001409F6620(pArg3, 1, 1, 1, 1))
         return 0;
     int nLocal2 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal1->an190[0], nArg4, nArg5);
-    if (nArg7 != 0 && sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg2), 100) >= nLocal2)
+    if (nArg7 != 0 && sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 100) >= nLocal2)
         return 0;
     return 1;
 }

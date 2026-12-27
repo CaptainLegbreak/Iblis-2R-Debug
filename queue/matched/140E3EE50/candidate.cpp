@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // An assert whose text uses names this unit does not have: the text is given beside the condition.
 #define D2_ASSERT_TEXT(expr, text) \
@@ -65,16 +67,12 @@ struct D2GameStrc
     int nFrame;                         // 0x170
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 void sub_00000001409F7A00(UNIT*, void*);   // 0x00000001409F7A00
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
-D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
 void* sub_0000000140BEEB80(void*, UNIT*, int, void*);   // 0x0000000140BEEB80
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
@@ -103,7 +101,7 @@ int sub_0000000140E3EE50(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
         pLocal2 = (UNIT*)sub_0000000140BEEB80(pArg1, pArg2, 20, (void*)sub_0000000140E42E50);
     if (!pLocal2)
         return 0;
-    int nLocal3 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal1->dwAuraLenCalc, nArg3, nArg4);
+    int nLocal3 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal1->dwAuraLenCalc, nArg3, nArg4);
     Object_140E3EE50 tLocal4;
     memset(&tLocal4, 0, 112);
     tLocal4.p00 = pArg1;
@@ -123,13 +121,13 @@ int sub_0000000140E3EE50(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
             tLocal7.an00[nLocal5] = -1;
             break;
         }
-        Object_140E3EE50_3* pLocal8 = (Object_140E3EE50_3*)DataTablesGetItemStatCost(pArg1->gameVersion, pLocal1->an74[nLocal5]);
+        Object_140E3EE50_3* pLocal8 = (Object_140E3EE50_3*)((void*)DataTablesGetItemStatCost(pArg1->gameVersion, pLocal1->an74[nLocal5]));
         if (!pLocal8)
             break;
         if (pLocal8->an04[1] & gdwBitMasks[0])
             tLocal4.n14 = 1;
         tLocal7.an00[nLocal5] = pLocal1->an74[nLocal5];
-        tLocal6.an00[nLocal5] = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal1->an88[nLocal5], nArg3, nArg4);
+        tLocal6.an00[nLocal5] = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal1->an88[nLocal5], nArg3, nArg4);
     }
     tLocal6.n18 = pLocal1->nA2;
     sub_0000000140E2B430(pLocal2, &tLocal4);

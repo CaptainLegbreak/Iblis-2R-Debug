@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Creates the skill's object at the spot the unit aims at.
+#include "D2Common/CmnAccess.h"
+
 struct D2SkillsTxt;
 struct UNIT;
 struct D2GameStrc
@@ -9,7 +12,6 @@ struct D2GameStrc
     int dwGameFrame;                        // 0x170
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 int D2GAME_GetXAndYFromTargetUnit(D2GameStrc*, UNIT*, int*, int*);   // 0x0000000140BF4070
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0

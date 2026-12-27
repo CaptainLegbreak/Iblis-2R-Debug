@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Dragon Tail's start: kicks the target with the skill's damage and the kick's chance to hit.
+#include "D2Common/CmnAccess.h"
+
 struct D2DamageStrc;
 struct D2SkillsTxt;
 struct UNIT;
@@ -63,7 +66,6 @@ struct D2DamageStrc
     ~D2DamageStrc();   // 0x0000000140BC19B0
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void sub_0000000140BF7850(void*, int, int);   // 0x0000000140BF7850
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001408A0F50(unsigned char, int);   // 0x00000001408A0F50

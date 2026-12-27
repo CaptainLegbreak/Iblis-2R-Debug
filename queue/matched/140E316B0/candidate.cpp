@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnRand.h"
 
 struct D2GameStrc;
 struct D2SeedStrc;
@@ -41,12 +43,11 @@ struct Object_140E316B0
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;                 // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                        // 0x170
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
 int StatsGetAlignment(UNIT*);   // 0x00000001409136A0
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
@@ -58,17 +59,22 @@ bool sub_00000001409F6620(void*, unsigned char, unsigned char, unsigned char, un
 // iblis: differs this caller does not show the class behind the pointer
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 void UnitUpdateAnimRateAndVel(void*, void*, int);   // 0x00000001409FA190
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140BF07A0(void*);   // 0x0000000140BF07A0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BF4DB0(unsigned char, void*, int);   // 0x0000000140BF4DB0
 int sub_0000000140BF7DC0(UNIT*, int, int);   // 0x0000000140BF7DC0
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 int sub_0000000140C9DA20(void*, void*, void*);   // 0x0000000140C9DA20
 void sub_0000000140C9E540(void*, unsigned char, int);   // 0x0000000140C9E540
-int sub_0000000140E08080(void*, int, int);   // 0x0000000140E08080
+// iblis: differs the types here are placeholders, and the code is the same
+int MONSTERAI_SetTargetOverride(void*, int, int);   // 0x0000000140E08080
 int sub_0000000140E2B880(void*, UNIT*, int, int);   // 0x0000000140E2B880
 void sub_0000000140E31580(void*, void*);   // 0x0000000140E31580
-void sub_0000000140E31620(unsigned char, void*, int, void*);   // 0x0000000140E31620
+// iblis: differs the types here are placeholders, and the code is the same
+void SKILLS_CurseStateCallback_ResetAlignment(unsigned char, void*, int, void*);   // 0x0000000140E31620
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E7F720(void*, void*, int, int);   // 0x0000000140E7F720
 // iblis: differs this caller does not show the class behind the pointer
 
@@ -78,7 +84,7 @@ int sub_0000000140E316B0(UNIT* pArg1, Object_140E316B0* pArg2)
     Object_140E316B0* pLocal1 = pArg2;
     if (UnitIsDead(pArg1))
         return 0;
-    unsigned char nLocal2 = pLocal1->p00->nDataSet;
+    unsigned char nLocal2 = pLocal1->p00->gameVersion;
     unsigned char nLocal3 = UnitGetType(pArg1) == 1 && sub_0000000140C9DA20(pLocal1->p00, pLocal1->p08, pArg1) && sub_00000001409F6620(pArg1, 1, 1, 1, 1) ? true : false;
     unsigned char nLocal4 = pLocal1->an28[0] > -1 && pLocal1->an28[0] < DataTablesGetNumStats(nLocal2) ? true : false;
     if (!nLocal3 && !nLocal4)
@@ -93,7 +99,7 @@ int sub_0000000140E316B0(UNIT* pArg1, Object_140E316B0* pArg2)
     tLocal5.n18 = pLocal1->n24;
     tLocal5.n1C = -1;
     tLocal5.n24 = pLocal1->n58;
-    tLocal5.p28 = (void*)sub_0000000140E31620;
+    tLocal5.p28 = (void*)SKILLS_CurseStateCallback_ResetAlignment;
     D2StatListStrc* pLocal6 = (D2StatListStrc*)sub_0000000140BF07A0(&tLocal5);
     if (!pLocal6)
         return 0;
@@ -120,14 +126,14 @@ int sub_0000000140E316B0(UNIT* pArg1, Object_140E316B0* pArg2)
         {
             nLocal10 = nLocal7;
             int nLocal13 = pLocal1->n5C;
-            int nLocal14 = sub_0000000140491090(UNITS_GetSeed(tLocal5.p00), 100) + 1;
+            int nLocal14 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(tLocal5.p00)), 100) + 1;
             if (nLocal13 >= nLocal14)
             {
                 bLocal11 = true;
                 StatListSetStat(nLocal2, pLocal6, 84, 1, 0);
                 sub_0000000140C9E540(pArg1, 1, 1);
                 sub_0000000140E7F720(pLocal1->p00, pArg1, 0, 9);
-                sub_0000000140E08080(pArg1, 3, 0);
+                MONSTERAI_SetTargetOverride(pArg1, 3, 0);
                 sub_0000000140E31580(pLocal1->p00, pArg1);
             }
             StatListSetStat(nLocal2, pLocal6, 84, nLocal10, 1);
@@ -135,7 +141,7 @@ int sub_0000000140E316B0(UNIT* pArg1, Object_140E316B0* pArg2)
         if (bLocal11)
         {
             EVENT_DeleteEvent(pLocal1->p00, pArg1, 10, 0);
-            EVENT_SetEvent((Game*)pLocal1->p00, (Unit*)pArg1, 10, pLocal1->p00->dwGameFrame + pLocal1->n24, 0, 0, 0);
+            EVENT_SetEvent((Game*)pLocal1->p00, (Unit*)pArg1, 10, pLocal1->p00->nFrame + pLocal1->n24, 0, 0, 0);
         }
     }
     return 1;

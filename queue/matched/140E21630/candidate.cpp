@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Frozen armor's event: freezes the one that hurt the unit in melee for the time of the skill's first calculation.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 struct D2GameStrc
@@ -77,8 +79,6 @@ enum UNITEVENT
     UNITEVENT_ATTACKEDINMELEE = 3
 };
 
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
@@ -116,11 +116,11 @@ int sub_0000000140E21630(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hTar
         nLevel = 1;
     D2DamageStrc tDamage = {};
     tDamage.tHead.wResultFlags |= 0x20;
-    tDamage.tTail.n04 = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nLevel);
+    tDamage.tTail.n04 = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nLevel);
     int nOldCastId = GetUnitCastId(hUnit);
-    sub_00000001409F65C0((UNIT*)hUnit, nCastId);
+    sub_00000001409F65C0(hUnit, nCastId);
     SUNITDMG_ExecuteEvents(ptGame, hUnit, hTarget, 1, &tDamage);
-    sub_00000001409F65C0((UNIT*)hUnit, nOldCastId);
+    sub_00000001409F65C0(hUnit, nOldCastId);
     if (ptSkillsTxt->anOverlay[0] >= 0 && ptSkillsTxt->anOverlay[0] < DataTablesGetNumOverlays(ptGame->gameVersion))
         UNITS_SetOverlay(hTarget, ptSkillsTxt->anOverlay[0], 0);
     return 1;

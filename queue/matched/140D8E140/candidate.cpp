@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2DataTablesStrc;
 struct D2MonsterRegionListStrc;
@@ -48,7 +51,6 @@ struct Vector_1403B01F0
     Element_1403B01F0& operator[](unsigned long long);   // 0x00000001403B01F0
     void* _unk0x00[1];
 };
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 void* sub_000000014090DF90(ROOM*);   // 0x000000014090DF90
 // iblis: differs the types here are placeholders, and the code is the same
 D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x0000000140924590
@@ -76,6 +78,6 @@ void sub_0000000140D8E140(D2GameStrc* pArg1, void* pArg2, int nArg3, D2LevelsTxt
         {
             return;
         }
-        sub_0000000140D8DF40((D2GameStrc*)pArg1, pArg2, (D2MonsterRegionStrc*)pLocal5, (D2LevelsTxt*)pArg4);
+        sub_0000000140D8DF40(pArg1, pArg2, (D2MonsterRegionStrc*)pLocal5, pArg4);
     }
 }

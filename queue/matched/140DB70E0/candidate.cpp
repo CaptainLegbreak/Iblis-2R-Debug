@@ -1,6 +1,7 @@
 // iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -93,10 +94,8 @@ struct Buffer_140C8B960
     void* _unk0x00[1];
 };
 extern unsigned char g_0000000145D5BB93;   // 0x0000000145D5BB93
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_0000000140600F40(Object_140600F40*, void*);   // 0x0000000140600F40
-void* sub_00000001407279C0(void*, unsigned char);   // 0x00000001407279C0
+void* Optional_1404B6510(void*, unsigned char);   // 0x00000001407279C0
 void sub_0000000140A44100(UNIT*, unsigned char);   // 0x0000000140A44100
 void sub_0000000140C8B430(void*);   // 0x0000000140C8B430
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
@@ -135,7 +134,7 @@ void* sub_0000000140DB70E0(void* pArg1, void* pArg2, void* pArg3, void* pArg4, v
     void* pLocal12;
     if (sub_0000000140DC0640((Object_140DC0640*)pLocal8, pLocal7, pLocal6) || (pLocal9 = pLocal4->p00, pLocal10 = pLocal9, pLocal11 = sub_0000000140DC1E30(pArg6), pLocal12 = sub_0000000140DC19A0(pArg6), sub_0000000140DC0640((Object_140DC0640*)pLocal12, pLocal11, pLocal10)))
     {
-        sub_00000001407279C0(pArg1, g_0000000145D5BB93);
+        Optional_1404B6510(pArg1, g_0000000145D5BB93);
         ((Buffer_140C8B960*)(&tLocal2))->Buffer_140C8B960::~Buffer_140C8B960();
         ((Buffer_140C8B960*)(&tLocal1))->Buffer_140C8B960::~Buffer_140C8B960();
         ((Buffer_140C8B960*)pArg5)->Buffer_140C8B960::~Buffer_140C8B960();

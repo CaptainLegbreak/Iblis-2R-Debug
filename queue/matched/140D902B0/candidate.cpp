@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnRand.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -55,12 +57,10 @@ extern char g_00000001499D7398[];   // 0x00000001499D7398
 extern char g_00000001499D7648[];   // 0x00000001499D7648
 // iblis: differs the types here are placeholders, and the code is the same
 extern int g_00000001499D771C;   // 0x00000001499D771C
-void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
-// iblis: differs the types here are placeholders, and the code is the same
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 void* sub_00000001404AA3B0(int*, int*);   // 0x00000001404AA3B0
 void* sub_000000014090B9F0(Object_14090B9F0*, void*);   // 0x000000014090B9F0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140A82780(unsigned char, unsigned int);   // 0x0000000140A82780
 void* sub_0000000140C98E50(int, int, int, int, D2GameStrc*, void*, unsigned short, int, int, void*);   // 0x0000000140C98E50
 // iblis: differs the types here are placeholders, and the code is the same
@@ -82,7 +82,7 @@ void* sub_0000000140D902B0(D2GameStrc* pArg1, void* hRoom, unsigned char nArg3, 
     D2ObjectsTxt* pLocal2 = (D2ObjectsTxt*)sub_0000000140A82780(pArg1->gameVersion, nArg4);
 #line 2291 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
     D2_ASSERT_TEXT(nArg3 <= 128, "bDensity <= 128");
-    void* pLocal3 = sub_0000000140D99D20((D2GameStrc*)pArg1, hRoom);
+    void* pLocal3 = sub_0000000140D99D20(pArg1, hRoom);
     Object_140D902B0_1 tLocal4;
     tLocal4.n08 = sub_0000000140491090((D2SeedStrc*)pLocal3, 100);
     if (tLocal4.n08 > (unsigned int)nArg5)
@@ -114,7 +114,7 @@ void* sub_0000000140D902B0(D2GameStrc* pArg1, void* hRoom, unsigned char nArg3, 
             }
 #line 2338 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
             D2_ASSERT_TEXT(hRoom, "hRoom");
-            pLocal1 = sub_0000000140C98E50(2, nLocal8, tGroup9.nLocal9, tGroup9.nLocal10, (D2GameStrc*)pArg1, hRoom, 1, 0, 0, 0);
+            pLocal1 = sub_0000000140C98E50(2, nLocal8, tGroup9.nLocal9, tGroup9.nLocal10, pArg1, hRoom, 1, 0, 0, 0);
             int nLocal11 = 1;
             int nLocal12 = 1;
             pLocal1 = 0;
@@ -127,7 +127,7 @@ void* sub_0000000140D902B0(D2GameStrc* pArg1, void* hRoom, unsigned char nArg3, 
                 tLocal4.n14 = ((Object_140D902B0_3*)sub_00000001404AA3B0(&tLocal4.n10, &tLocal4.n0C))->n00;
                 while (!nLocal12 && nLocal13 < tLocal4.n14)
                 {
-                    int nLocal14 = (int)(long long)sub_0000000140490FC0(pLocal3, 8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp", 0x932);
+                    int nLocal14 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)pLocal3, 8, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"), 0x932));
                     tGroup9.nLocal9 += ((int*)g_00000001499D7378)[nLocal14] * pLocal2->n122;
                     tGroup9.nLocal10 += ((int*)g_00000001499D7398)[nLocal14] * pLocal2->n123;
                     tLocal4.n00 = tGroup9.nLocal9;
@@ -139,7 +139,7 @@ void* sub_0000000140D902B0(D2GameStrc* pArg1, void* hRoom, unsigned char nArg3, 
                 {
 #line 2369 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
                     D2_ASSERT_TEXT(hRoom, "hRoom");
-                    pLocal1 = sub_0000000140C98E50(2, nLocal8, tGroup9.nLocal9, tGroup9.nLocal10, (D2GameStrc*)pArg1, hRoom, 1, 0, 0, 0);
+                    pLocal1 = sub_0000000140C98E50(2, nLocal8, tGroup9.nLocal9, tGroup9.nLocal10, pArg1, hRoom, 1, 0, 0, 0);
                     if (pLocal1)
                     {
                         ++nLocal5;

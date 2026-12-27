@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Picks the missile of a skill by the charges its state holds (1 to 3); the first one when it doesn't use charges.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2StatListStrc;
 struct D2UnitStrc;
@@ -16,9 +18,6 @@ struct D2SkillsTxt
     short wAuraState;                       // 0xA0
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-unsigned char UnitGetGameVersion(const UNIT*);   // 0x00000001409F3830
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30

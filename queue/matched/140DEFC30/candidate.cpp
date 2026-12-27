@@ -4,12 +4,12 @@
 
 struct D2ClientStrc;
 // iblis: std:c++17
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 struct UNIT;
 int StatsTestStateChanged(UNIT*, int);   // 0x00000001409D1EC0
 extern unsigned int g_00000001460164C0[];   // 0x00000001460164C0
 // iblis: differs the records it takes are written out in this unit
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 #define MAX_STATE_BLOCKS 16
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -49,24 +49,16 @@ struct D2StatePacketStrc
 void* sub_00000001409D1B70(UNIT*);   // 0x00000001409D1B70
 // iblis: differs the records it takes are written out in this unit
 int DataTablesGetNumStateBlocks(unsigned char);   // 0x00000001409D4040
-unsigned char UnitGetGameVersion(UNIT*);   // 0x00000001409F3830
-// iblis: differs the records it takes are written out in this unit
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 int BITMANIP_GetLowestSetBit(unsigned int);   // 0x00000001419F4450
-// iblis: differs the records it takes are written out in this unit
-D2StatesTxt* sub_000000014070C680(unsigned char, int);   // 0x000000014070C680
-// iblis: differs the records it takes are written out in this unit
+// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetState_1409D1C80(void*, int);   // 0x00000001409D1C80
 void* STATLIST_GetStatListFromUnitAndState(UNIT*, int);   // 0x0000000140911C30
 // iblis: differs the records it takes are written out in this unit
 int StatsGetStatsInList(void*, D2StatEx*, int);   // 0x00000001409156D0
 // iblis: differs the records it takes are written out in this unit
 void BITMANIP_Initialize(D2BitBufferStrc*, void*, unsigned long long);   // 0x00000001419F3AF0
-// iblis: differs the records it takes are written out in this unit
-D2ItemStatCostTxt* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
-// iblis: differs the records it takes are written out in this unit
-void DebugTrace(const char*, ...);   // 0x0000000141962F20
+// iblis: differs the types here are placeholders, and the code is the same
 void BitBufferPushInt(D2BitBufferStrc*, int, int, const char*, int);   // 0x00000001419F3BD0
 // iblis: differs the records it takes are written out in this unit
 unsigned long long BITMANIP_GetSize(D2BitBufferStrc*);   // 0x00000001419F3B90
@@ -105,7 +97,7 @@ void UnitSendStatesChangeEx(UNIT* hUnit, D2ClientStrc* hClient)
             int state = flag + nFirst;
 #line 574 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
             D2_ASSERT(StatsTestStateChanged(hUnit, state));
-            D2StatesTxt* ptStatesTxt = sub_000000014070C680(UnitGetGameVersion(hUnit), state);
+            D2StatesTxt* ptStatesTxt = ((D2StatesTxt*)sub_000000014070C680(UnitGetGameVersion(hUnit), state));
             if (!ptStatesTxt)
             {
                 flag = BITMANIP_GetLowestSetBit(adwStates[block]);
@@ -138,7 +130,7 @@ void UnitSendStatesChangeEx(UNIT* hUnit, D2ClientStrc* hClient)
                             int nStat = atStats[i].nLayerStat >> 16 & 0xFFFF;
                             unsigned short wParam = atStats[i].nLayerStat & 0xFFFF;
                             int nValue = atStats[i].nValue;
-                            D2ItemStatCostTxt* ptStat = DataTablesGetItemStatCost(UnitGetGameVersion(hUnit), nStat);
+                            D2ItemStatCostTxt* ptStat = ((D2ItemStatCostTxt*)DataTablesGetItemStatCost(UnitGetGameVersion(hUnit), nStat));
                             if (!ptStat)
                                 continue;
                             if (ptStat->bSendBits <= 0)

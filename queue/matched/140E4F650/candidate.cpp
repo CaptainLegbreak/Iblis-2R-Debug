@@ -1,6 +1,7 @@
+// iblis: std:c++17
 // Fires missiles from one place in a ring, every nSkip-th of 64 directions, on curving ways.
 #include <cstring>
-#include "D2R/Seed.h"
+#include "D2Common/CmnRand.h"
 
 struct MissileParams;
 struct Object_14057F5D0;
@@ -35,7 +36,6 @@ struct D2MissileStrc
 
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
-unsigned int SEED_RollRandomNumber(D2SeedStrc*);   // 0x00000001403A9280
 UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 
 // 0x0000000140E4F650

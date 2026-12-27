@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // A charge-up attack's server function: hits the target and, when the blow lands, adds a charge to the skill's state.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct Object_140BC19B0;
 struct D2DamageStrc;
@@ -57,10 +59,8 @@ struct D2DamageStrc
     ~D2DamageStrc();   // 0x0000000140BC19B0
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
 // iblis: differs the types here are placeholders, and the code is the same
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
 int sub_00000001409D68B0(UNIT*, int, int);   // 0x00000001409D68B0

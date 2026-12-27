@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct UNIT;
@@ -23,7 +26,6 @@ struct Object_140D91ED0_2
     unsigned short a18[1];
 };
 
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int sub_000000014065B080(void*, int, int);   // 0x000000014065B080
 int RoomGetLevelID(void*);   // 0x000000014090C630
 void* DATATBLS_GetLevelsTxtRecord(unsigned char, int);   // 0x00000001409AF180

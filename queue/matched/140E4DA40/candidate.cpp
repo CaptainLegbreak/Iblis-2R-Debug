@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // An assert whose text uses names this unit does not have: the text is given beside the condition.
 #define D2_ASSERT_TEXT(expr, text) \
@@ -32,7 +34,6 @@ struct Game
     int n170;                               // 0x170
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
 void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
 // iblis: differs this caller does not show the class behind the pointer
@@ -48,7 +49,6 @@ int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short); 
 void sub_00000001409164B0(void*, int);   // 0x00000001409164B0
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 void sub_00000001409D1D40(void*, int, int);   // 0x00000001409D1D40
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
@@ -67,8 +67,8 @@ int sub_0000000140E4DA40(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nAr
     D2StatListStrc* pLocal5 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, nArg5);
     if (!pLocal5)
     {
-        int nLocal6 = UnitGetIdEx((UNIT*)pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAss.cpp", 181);
-        int nLocal7 = UnitGetType((UNIT*)pArg2);
+        int nLocal6 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAss.cpp", 181);
+        int nLocal7 = UnitGetType(pArg2);
         pLocal5 = (D2StatListStrc*)sub_0000000140914660(2, nLocal4, nLocal7, nLocal6);
         if (!pLocal5)
             return 0;

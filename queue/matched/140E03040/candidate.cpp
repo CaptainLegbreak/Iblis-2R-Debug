@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct D2MonsterModeEvent;
@@ -26,10 +29,7 @@ struct Object_140E03040_2
     void* _unk0x20[2];
 };
 
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 void sub_00000001409E85E0(D2DynamicPathStrc*, int, void*, int);   // 0x00000001409E85E0
-// iblis: differs the types here are placeholders, and the code is the same
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void UnitUpdateAnimRateAndVel(void*, void*, int);   // 0x00000001409FA190
@@ -44,7 +44,7 @@ int sub_0000000140E03040(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4)
     int nLocal1 = UnitGetMode((UNIT const*)pArg2);
     int nLocal2 = (short)UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp", 518);
     unsigned char nLocal3 = pArg1->gameVersion;
-    Object_140E03040_1* pLocal4 = (Object_140E03040_1*)sub_00000001403A85A0(nLocal3, nLocal2);
+    Object_140E03040_1* pLocal4 = (Object_140E03040_1*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal3, nLocal2));
     int nLocal5 = pLocal4->n68 << 8;
     void* pLocal6 = sub_00000001409F41F0((UNIT*)pArg2);
     sub_00000001409E85E0((D2DynamicPathStrc*)pLocal6, nLocal5, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp", 519);

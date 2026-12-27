@@ -1,10 +1,12 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct D2GameStrc;
 struct UNIT;
 
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int RoomGetLevelID(void*);   // 0x000000014090C630
 void UnitSetObjectInteractType(UNIT*, unsigned char);   // 0x00000001409F4F80
 void sub_00000001409F5700(void*, int);   // 0x00000001409F5700

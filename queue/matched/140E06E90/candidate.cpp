@@ -1,5 +1,6 @@
 // Sets a hireling's stats and skills for a level, from the table of hirelings.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct UNIT;
@@ -69,7 +70,6 @@ struct D2PetInfoStrc
     int nId;                                // 0x08
 };
 
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 UNIT* sub_0000000140D78200(D2GameStrc*, void*, int, int);   // 0x0000000140D78200
 // iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
@@ -84,7 +84,6 @@ int DATATBLS_GetMaxLevel(unsigned char, int);   // 0x0000000140924C10
 int sub_0000000140B007E0(int, int);   // 0x0000000140B007E0
 int STATLIST_GetUnitBaseStat(UNIT*, int, unsigned short);   // 0x0000000140912920
 int DataTablesGetNumSkills(unsigned char);   // 0x00000001404D4850
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void sub_0000000140BF28F0(UNIT*, int, int, int);   // 0x0000000140BF28F0
 
 // 0x0000000140E06E90

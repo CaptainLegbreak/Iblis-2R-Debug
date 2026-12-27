@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct UNIT;
@@ -10,15 +13,11 @@ struct D2SkillsTxt
     int an88[1];                            // 0x88
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
-// iblis: differs its verified types are not declared in this unit
 int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
 // iblis: differs its verified types are not declared in this unit
 int sub_0000000140914E60(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E60
 // iblis: differs the types here are placeholders, and the code is the same
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void UnitUpdateAnimRateAndVel(void*, void*, int);   // 0x00000001409FA190
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
@@ -41,10 +40,10 @@ void sub_0000000140E55470(UNIT* pArg1, void* pArg2, D2SkillsTxt* pArg3, int nArg
         int nLocal3 = pArg3->an74[nLocal2];
         if (nLocal3 < 0 || nLocal3 >= DataTablesGetNumStats(nLocal1))
             continue;
-        void* pLocal4 = DataTablesGetItemStatCost(nLocal1, nLocal3);
+        void* pLocal4 = ((void*)DataTablesGetItemStatCost(nLocal1, nLocal3));
         if (!pLocal4)
             continue;
-        int nLocal5 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pArg3->an88[nLocal2], nArg4, nArg5);
+        int nLocal5 = sub_0000000140AE7590(nLocal1, pArg1, pArg3->an88[nLocal2], nArg4, nArg5);
         if (nLocal5 == 0)
             continue;
         sub_0000000140914E60(nLocal1, pArg2, nLocal3, nLocal5, 0);

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct D2SkillsTxt;
@@ -18,10 +21,8 @@ struct D2GameStrc
     int nFrame;                         // 0x170
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 void sub_00000001409F3A00(void*, int, int);   // 0x00000001409F3A00
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
@@ -53,7 +54,7 @@ void sub_0000000140E325F0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4
     MONSTERAI_ClearTargetOverride(pArg3);
     sub_00000001409F3A00(pArg3, 0x80000000, 1);
     SKILLS_GetPassiveState(pArg3, 96, 1);
-    int nLocal4 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal1->a190[1], nArg4, nArg5);
+    int nLocal4 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal1->a190[1], nArg4, nArg5);
     if (nLocal4 > 0)
     {
         sub_0000000140CA9D20(pArg1, pArg3, 21, 0);

@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -51,11 +53,9 @@ struct Object_140DCA3B0_6
     unsigned char n0B;                  // 0x0B
 };
 
-void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 int StatsGetStatsInList(void*, void*, int);   // 0x00000001409156D0
 // iblis: differs the types here are placeholders, and the code is the same
 D2StatListExStrc* UNITS_GetStatListEx(UNIT*);   // 0x00000001409F4E40
-void DebugTrace(char const*, ...);   // 0x0000000141962F20
 void sub_00000001419F3AF0(Object_1419F3AF0*, void*, long long);   // 0x00000001419F3AF0
 void* sub_00000001419F3B90(Object_1419F3B90*);   // 0x00000001419F3B90
 void BitBufferPushInt(void*, int, void*, void*, int);   // 0x00000001419F3BD0
@@ -87,7 +87,7 @@ int PLRSAVE2_WritePlayerStats(D2GameStrc* pArg1, void* pArg2, Object_140DCA3B0* 
                 int nLocal8 = tLocal6.a00[nLocal7].n00 >> 16 & 0xFFFF;
                 unsigned short nLocal9 = (unsigned short)(tLocal6.a00[nLocal7].n00 & 0xFFFF);
                 int nLocal10 = tLocal6.a00[nLocal7].n04;
-                Object_140DCA3B0_6* pLocal11 = (Object_140DCA3B0_6*)DataTablesGetItemStatCost(pArg1->gameVersion, nLocal8);
+                Object_140DCA3B0_6* pLocal11 = (Object_140DCA3B0_6*)((void*)DataTablesGetItemStatCost(pArg1->gameVersion, nLocal8));
                 if (!pLocal11)
                 {
                     continue;

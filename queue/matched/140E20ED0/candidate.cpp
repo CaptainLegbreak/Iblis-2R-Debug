@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2AiControlStrc;
 struct D2GameStrc;
@@ -43,18 +45,15 @@ struct D2GameStrc
 
 extern int g_0000000145D697F8[];   // 0x0000000145D697F8
 extern int g_0000000145D69808[];   // 0x0000000145D69808
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 int StatsGetAlignment(UNIT*);   // 0x00000001409136A0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 unsigned int MONSTERS_GetHirelingAct(UNIT*);   // 0x0000000140ADCFD0
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
-D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
 void sub_0000000140BF28F0(void*, int, int, int);   // 0x0000000140BF28F0
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140BF2F90(void*, void*);   // 0x0000000140BF2F90
@@ -99,7 +98,7 @@ int sub_0000000140E20ED0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
         if (pLocal7)
             pArg2 = pLocal7;
     }
-    int nLocal8 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal1->a190[0], nArg3, nArg4) + pArg1->nFrame;
+    int nLocal8 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal1->a190[0], nArg3, nArg4) + pArg1->nFrame;
     Object_140E20ED0 tLocal9;
     memset(&tLocal9, 0, 48);
     tLocal9.n00 |= 1;
@@ -107,7 +106,7 @@ int sub_0000000140E20ED0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     tLocal9.n14 = 0;
     tLocal9.n18 = nLocal2;
     tLocal9.n24 = nLocal3;
-    tLocal9.n28 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal1->n114, nArg3, nArg4);
+    tLocal9.n28 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal1->n114, nArg3, nArg4);
     int nLocal10 = 0;
     for (int nLocal11 = 0; nLocal11 < 3; ++nLocal11)
     {

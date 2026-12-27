@@ -1,4 +1,6 @@
 // Fills a room with small groups of two kinds of monsters (403 and 404), beginning at the object that brings them.
+#include "D2Common/CmnRand.h"
+
 struct D2ObjectsTxt;
 struct D2SeedStrc;
 struct ROOM;
@@ -47,9 +49,6 @@ D2SeedStrc* OBJRGN_GetObjectControlFromGame(D2GameStrc*, ROOM*);   // 0x00000001
 unsigned int sub_0000000140491100(D2SeedStrc*, int);   // 0x0000000140491100
 // iblis: differs the records it takes are written out in this unit
 int OBJECTS_CanPlaceObjectWithClearance(ROOM*, D2RoomCoordsStrc*, D2CoordStrc*, int, int);   // 0x0000000140D93CE0
-// iblis: differs the records it takes are written out in this unit
-int sub_0000000140490FC0(D2SeedStrc*, int, const char*, int);   // 0x0000000140490FC0
-// iblis: differs the records it takes are written out in this unit
 UNIT* D2GAME_SpawnMonster(D2GameStrc*, ROOM*, int, int, int, int, int, unsigned short);   // 0x0000000140CA3EF0
 // iblis: differs the records it takes are written out in this unit
 void UNITS_ChangeAnimMode(UNIT*, int);   // 0x00000001409F82D0
@@ -85,7 +84,7 @@ void OBJECTS_InitFunction_SpawnMonsterGroups(D2ObjectInitStrc* pObjectParam)
             if (OBJECTS_CanPlaceObjectWithClearance(pObjectParam->hRoom, &tRoom, &tPosition, 3, 3) == 1)
             {
 #line 1285 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-                nRoll = sub_0000000140490FC0(pObjectParam->pSeed, 2, __FILE__, __LINE__);
+                nRoll = ((int)sub_0000000140490FC0(pObjectParam->pSeed, 2, __FILE__, __LINE__));
                 nMonsterId = 403;
                 if (nRoll)
                     nMonsterId = 404;
@@ -106,7 +105,7 @@ void OBJECTS_InitFunction_SpawnMonsterGroups(D2ObjectInitStrc* pObjectParam)
                     while (!bPlaced && nTries < nMaxTries)
                     {
 #line 1311 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-                        int nDirection = sub_0000000140490FC0(pSeed, 8, __FILE__, __LINE__);
+                        int nDirection = ((int)sub_0000000140490FC0(pSeed, 8, __FILE__, __LINE__));
                         tSpot.nX += g_00000001499D7378[nDirection] * 2 * (nMinStep + sub_0000000140491100(pSeed, nStepRange));
                         tSpot.nY += g_00000001499D7398[nDirection] * 2 * (nMinStep + sub_0000000140491100(pSeed, nStepRange));
                         tPosition.nX = tSpot.nX;
@@ -117,7 +116,7 @@ void OBJECTS_InitFunction_SpawnMonsterGroups(D2ObjectInitStrc* pObjectParam)
                     if (bPlaced)
                     {
 #line 1323 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-                        nRoll = sub_0000000140490FC0(pObjectParam->pSeed, 2, __FILE__, __LINE__);
+                        nRoll = ((int)sub_0000000140490FC0(pObjectParam->pSeed, 2, __FILE__, __LINE__));
                         nMonsterId = 403;
                         if (nRoll)
                             nMonsterId = 404;

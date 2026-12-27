@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // An aura's pulse: its state and stats for the unit itself, then for the units around it; the mana is paid when it reached one.
 #include "D2Assert.h"
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 struct D2GameStrc
@@ -45,12 +47,10 @@ struct D2AuraCallbackStrc;
 typedef int (*AuraCallback)(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit);
 int sub_0000000140E3A5A0(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit);   // 0x0000000140E3A5A0
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int SKILLS_GetManaCosts(unsigned char, int, int);   // 0x00000001409D69B0
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int sub_0000000140BF8520(D2GameStrc*, UNIT*, const D2SkillsTxt*, int, int);   // 0x0000000140BF8520
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
@@ -87,7 +87,7 @@ int SKILLS_SrvDo065_BasicAura(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int
             if (nStat < 0)
                 break;
             tPulse.anStat[i] = nStat;
-            tPulse.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraStatCalc[i], nSkillId, nSkillLevel);
+            tPulse.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwAuraStatCalc[i], nSkillId, nSkillLevel);
         }
     }
 #line 552 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
@@ -101,7 +101,7 @@ int SKILLS_SrvDo065_BasicAura(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int
             for (int i = 0; i < 14; ++i)
             {
                 int nStat = ptSkill->awPassiveStat[i];
-                int nValue = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwPassiveCalc[i], nSkillId, nSkillLevel);
+                int nValue = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwPassiveCalc[i], nSkillId, nSkillLevel);
                 if (nValue && nStat > 0 && nStat < DataTablesGetNumStats(ptGame->gameVersion))
                     StatListSetStat(ptGame->gameVersion, tPulse.hStatList, nStat, nValue, 0);
             }
@@ -112,7 +112,7 @@ int SKILLS_SrvDo065_BasicAura(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int
     if (ptSkill->wAuraTargetState < 0 || ptSkill->wAuraTargetState >= DataTablesGetNumStates(ptGame->gameVersion))
         return 1;
     tPulse.nState = ptSkill->wAuraTargetState;
-    int nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraRangeCalc, nSkillId, nSkillLevel);
+    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwAuraRangeCalc, nSkillId, nSkillLevel);
     if (!sub_0000000140BF4C70(ptGame, hUnit, (D2SkillsTxt*)ptSkill, nSkillId, nSkillLevel))
 #line 582 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
         sub_0000000140BF3D90(ptGame, hUnit, 0, 0, nRange, ptSkill->dwAuraFilter, (void*)&sub_0000000140E3A5A0, &tPulse, 1, (void*)__FILE__, __LINE__);

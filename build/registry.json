@@ -13977,7 +13977,7 @@
 "0x0000000146016440": {
 "name": "gdwBitMasks",
 "proto": "unsigned int[]",
-"source": "declarations in 222 unit(s)",
+"source": "declarations in 179 unit(s)",
 "text": "extern unsigned int gdwBitMasks[];"
 },
 "0x00000001460164C0": {
@@ -267810,7 +267810,7 @@
 "name": "PLRSAVE2_InitPlayerFromClient",
 "proto": "int(void*,void*,void*)",
 "source": "declarations in 3 unit(s)",
-"text": "int sub_0000000140DCBD80(void*, void*, void*);"
+"text": "int PLRSAVE2_InitPlayerFromClient(void*, void*, void*);"
 },
 "0x0000000140DCBE00": {
 "name": "sub_0000000140DCBE00",
@@ -270018,7 +270018,7 @@
 "name": "data",
 "proto": "void*(void*)",
 "source": "declarations in 4 unit(s)",
-"text": "void* sub_0000000140E00F20(void*);"
+"text": "void* data(void*);"
 },
 "0x0000000140E00F90": {
 "name": "sub_0000000140E00F90",
@@ -270036,7 +270036,7 @@
 "name": "empty",
 "proto": "bool(void*)",
 "source": "declarations in 3 unit(s)",
-"text": "bool sub_0000000140E01080(void*);"
+"text": "bool empty(void*);"
 },
 "0x0000000140E01220": {
 "name": "push_back",

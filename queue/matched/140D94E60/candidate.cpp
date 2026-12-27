@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnRand.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -38,8 +40,6 @@ struct Object_140D94E60_3
 
 extern int g_00000001499D7804;   // 0x00000001499D7804
 extern char g_00000001499D7880[];   // 0x00000001499D7880
-void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
-// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140A82780(unsigned char, unsigned int);   // 0x0000000140A82780
 void* sub_0000000140C98E50(int, int, int, int, D2GameStrc*, void*, unsigned short, int, int, void*);   // 0x0000000140C98E50
 // iblis: differs the types here are placeholders, and the code is the same
@@ -53,8 +53,8 @@ void OBJECTS_SpawnArmorStandOrWeaponRack(D2GameStrc* pArg1, void* hRoom, D2RoomC
 {
     if (nArg4 < g_00000001499D7804)
     {
-        void* pLocal1 = sub_0000000140D99D20((D2GameStrc*)pArg1, hRoom);
-        int nLocal2 = (int)(long long)sub_0000000140490FC0(pLocal1, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp", 0xA14);
+        void* pLocal1 = sub_0000000140D99D20(pArg1, hRoom);
+        int nLocal2 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)pLocal1, 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"), 0xA14));
         D2ObjectsTxt* pLocal3 = (D2ObjectsTxt*)sub_0000000140A82780(pArg1->gameVersion, ((int*)((void**)g_00000001499D7880 + nArg4))[nLocal2]);
         unsigned int nLocal4 = pArg3->nX + pArg3->nWidth - pLocal3->nSizeX;
         unsigned int nLocal5 = pArg3->nY + pArg3->nHeight - pLocal3->nSizeY;
@@ -67,11 +67,11 @@ void OBJECTS_SpawnArmorStandOrWeaponRack(D2GameStrc* pArg1, void* hRoom, D2RoomC
             {
                 tLocal8.n00 = nLocal7;
                 tLocal8.n04 = nLocal6;
-                if (sub_0000000140D93CE0((ROOM*)hRoom, (D2RoomCoordsStrc*)pArg3, (D2CoordStrc*)(&tLocal8), pLocal3->nSizeX, pLocal3->nSizeY) == 1)
+                if (sub_0000000140D93CE0((ROOM*)hRoom, pArg3, (D2CoordStrc*)(&tLocal8), pLocal3->nSizeX, pLocal3->nSizeY) == 1)
                 {
 #line 2601 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
                     D2_ASSERT_TEXT(hRoom, "hRoom");
-                    sub_0000000140C98E50(2, ((int*)((void**)g_00000001499D7880 + nArg4))[nLocal2], tLocal8.n00, tLocal8.n04, (D2GameStrc*)pArg1, hRoom, 1, 0, 0, 0);
+                    sub_0000000140C98E50(2, ((int*)((void**)g_00000001499D7880 + nArg4))[nLocal2], tLocal8.n00, tLocal8.n04, pArg1, hRoom, 1, 0, 0, 0);
                 }
             }
         }
@@ -83,11 +83,11 @@ void OBJECTS_SpawnArmorStandOrWeaponRack(D2GameStrc* pArg1, void* hRoom, D2RoomC
             {
                 tLocal8.n00 = nLocal9;
                 tLocal8.n04 = nLocal10;
-                if (sub_0000000140D93CE0((ROOM*)hRoom, (D2RoomCoordsStrc*)pArg3, (D2CoordStrc*)(&tLocal8), pLocal3->nSizeX, pLocal3->nSizeY) == 1)
+                if (sub_0000000140D93CE0((ROOM*)hRoom, pArg3, (D2CoordStrc*)(&tLocal8), pLocal3->nSizeX, pLocal3->nSizeY) == 1)
                 {
 #line 2621 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
                     D2_ASSERT_TEXT(hRoom, "hRoom");
-                    sub_0000000140C98E50(2, ((int*)((void**)g_00000001499D7880 + nArg4))[nLocal2], tLocal8.n00, tLocal8.n04, (D2GameStrc*)pArg1, hRoom, 1, 0, 0, 0);
+                    sub_0000000140C98E50(2, ((int*)((void**)g_00000001499D7880 + nArg4))[nLocal2], tLocal8.n00, tLocal8.n04, pArg1, hRoom, 1, 0, 0, 0);
                 }
             }
         }

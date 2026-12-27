@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct D2GameStrc;
@@ -17,12 +19,10 @@ struct D2SkillsTxt
     short nStartMana;                   // 0x224
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
 // iblis: differs the types here are placeholders, and the code is the same
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_0000000140E22370(void*, void*, int, int, int);   // 0x0000000140E22370
 // iblis: differs the types here are placeholders, and the code is the same
 

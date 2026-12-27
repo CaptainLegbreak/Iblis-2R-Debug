@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnRand.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -31,7 +33,6 @@ struct D2ObjectsTxt
     int nSizeY;                         // 0x94
 };
 
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 void* sub_0000000140A82780(unsigned char, unsigned int);   // 0x0000000140A82780
 void* sub_0000000140C98E50(int, int, int, int, D2GameStrc*, void*, unsigned short, int, int, void*);   // 0x0000000140C98E50
 // iblis: differs the types here are placeholders, and the code is the same
@@ -54,7 +55,7 @@ int OBJECTS_SpawnBarrel(D2GameStrc* pArg1, void* hRoom, D2RoomCoordsStrc* pArg3)
     unsigned int nLocal2 = pArg3->nY + pArg3->nHeight + 1;
     int nLocal3 = 0;
     D2ObjectsTxt* pLocal4 = (D2ObjectsTxt*)sub_0000000140A82780(pArg1->gameVersion, 7);
-    void* pLocal5 = sub_0000000140D99D20((D2GameStrc*)pArg1, hRoom);
+    void* pLocal5 = sub_0000000140D99D20(pArg1, hRoom);
     unsigned int nLocal6 = pArg3->nX;
     for (; nLocal6 < nLocal1; nLocal6 += 2)
     {
@@ -73,11 +74,11 @@ int OBJECTS_SpawnBarrel(D2GameStrc* pArg1, void* hRoom, D2RoomCoordsStrc* pArg3)
             {
                 nLocal10 = 11;
             }
-            if (sub_0000000140D93E60((ROOM*)hRoom, (D2RoomCoordsStrc*)pArg3, (D2CoordStrc*)(&tGroup8.nLocal8), pLocal4->nSizeX, pLocal4->nSizeY) == 1)
+            if (sub_0000000140D93E60((ROOM*)hRoom, pArg3, (D2CoordStrc*)(&tGroup8.nLocal8), pLocal4->nSizeX, pLocal4->nSizeY) == 1)
             {
 #line 2463 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
                 D2_ASSERT_TEXT(hRoom, "hRoom");
-                sub_0000000140C98E50(2, nLocal10, tGroup8.nLocal8, tGroup8.nLocal9, (D2GameStrc*)pArg1, hRoom, 1, 0, 0, 0);
+                sub_0000000140C98E50(2, nLocal10, tGroup8.nLocal8, tGroup8.nLocal9, pArg1, hRoom, 1, 0, 0, 0);
                 ++nLocal3;
                 if (nLocal3 >= 32)
                 {

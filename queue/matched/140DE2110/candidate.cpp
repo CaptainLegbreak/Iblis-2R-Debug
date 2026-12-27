@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct D2SkillsTxt;
@@ -32,7 +35,6 @@ struct D2SkillsTxt
     int a190[1];                        // 0x190
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
@@ -63,10 +65,10 @@ int sub_0000000140DE2110(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     tLocal3.n08 = 0;
     tLocal3.n0C = 0;
     tLocal3.p10 = nullptr;
-    tLocal3.n00 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal2->a190[2], nArg3, nArg4);
+    tLocal3.n00 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal2->a190[2], nArg3, nArg4);
     tLocal3.n04 = nArg3;
     tLocal3.n08 = nArg4;
-    tLocal3.n0C = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal2->dwAuraLenCalc, nArg3, nArg4);
+    tLocal3.n0C = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal2->dwAuraLenCalc, nArg3, nArg4);
     tLocal3.p10 = pLocal2;
     sub_0000000140DE56F0(pArg1, pArg2, pLocal1, &tLocal3);
     --tLocal3.n00;
@@ -76,7 +78,7 @@ int sub_0000000140DE2110(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
         int nLocal5;
         if (!D2GAME_GetXAndYFromTargetUnit(pArg1, pArg2, &nLocal4, &nLocal5))
             return 0;
-        int nLocal6 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal2->dwAuraRangeCalc, nArg3, nArg4);
+        int nLocal6 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal2->dwAuraRangeCalc, nArg3, nArg4);
         sub_0000000140BF3D90(pArg1, pArg2, nLocal4, nLocal5, nLocal6, pLocal2->dwAuraFilter, (void*)sub_0000000140DE5A10, &tLocal3, 0, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp", 0x7DE);
     }
     return 1;

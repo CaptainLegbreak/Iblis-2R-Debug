@@ -1,5 +1,6 @@
 // Scatters objects of one kind over a room in groups: barrels, urns, baskets and the like.
 #include "D2Assert.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct ROOM;
@@ -59,8 +60,7 @@ D2ObjectsTxt* sub_0000000140A82780(unsigned char, int);   // 0x0000000140A82780
 void DUNGEON_GetRoomCoordinates(ROOM*, D2RoomCoordsStrc*);   // 0x000000014090B9F0
 // iblis: differs the records it takes are written out in this unit
 D2SeedStrc* OBJRGN_GetObjectControlFromGame(D2GameStrc*, ROOM*);   // 0x0000000140D99D20
-// iblis: differs the records it takes are written out in this unit
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned int sub_0000000140491100(D2SeedStrc*, int);   // 0x0000000140491100
 // iblis: differs the records it takes are written out in this unit
 int OBJECTS_CanPlaceObjectWithClearance(ROOM*, D2RoomCoordsStrc*, D2CoordStrc*, int, int);   // 0x0000000140D93CE0

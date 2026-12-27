@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Shiver armor's event: chills and hurts the one that struck the unit in melee.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 struct D2GameStrc
@@ -75,8 +77,6 @@ enum UNITEVENT
     UNITEVENT_ATTACKEDINMELEE = 3
 };
 
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_0000000140BF1F90(void*, void*, int, int);   // 0x0000000140BF1F90
 // iblis: differs the types here are placeholders, and the code is the same
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
@@ -114,10 +114,10 @@ int sub_0000000140E21930(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hTar
     tDamage.tTail.b30 = true;
     tDamage.tHead.wResultFlags = 0x4021;
     int nOldCastId = GetUnitCastId(hUnit);
-    sub_00000001409F65C0((UNIT*)hUnit, nCastId);
+    sub_00000001409F65C0(hUnit, nCastId);
     SUNITDMG_ExecuteEvents(ptGame, hUnit, hTarget, 1, &tDamage);
     SUNITDMG_ExecuteMissileDamage(ptGame, hUnit, hTarget, &tDamage);
-    sub_00000001409F65C0((UNIT*)hUnit, nOldCastId);
+    sub_00000001409F65C0(hUnit, nOldCastId);
     if (ptSkillsTxt->anOverlay[0] >= 0 && ptSkillsTxt->anOverlay[0] < DataTablesGetNumOverlays(ptGame->gameVersion))
         UNITS_SetOverlay(hTarget, ptSkillsTxt->anOverlay[0], 0);
     return 1;

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct D2SearchStrc;
@@ -44,7 +47,6 @@ struct D2SkillsTxt
     int a190[1];                        // 0x190
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
@@ -68,7 +70,7 @@ int sub_0000000140DE1700(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg3);
     if (!pLocal2)
         return 0;
-    int nLocal3 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal2->a190[0], nArg3, nArg4);
+    int nLocal3 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal2->a190[0], nArg3, nArg4);
     D2SearchStrc tLocal4;
     tLocal4.p00 = nullptr;
     tLocal4.p08 = nullptr;
@@ -86,7 +88,7 @@ int sub_0000000140DE1700(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
         tLocal5.p08 = nullptr;
         tLocal5.n10 = nArg3;
         tLocal5.n14 = nArg4;
-        tLocal5.n18 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal2->dwAuraLenCalc, nArg3, nArg4);
+        tLocal5.n18 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal2->dwAuraLenCalc, nArg3, nArg4);
         tLocal5.n1C = -1;
         tLocal5.n20 = 0;
         tLocal5.n24 = pLocal2->nA0;

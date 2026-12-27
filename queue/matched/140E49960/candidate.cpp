@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2DamageStrc;
 struct D2GameStrc;
@@ -23,11 +27,7 @@ struct D2SkillStrc
     int nParam1;                            // 0x24
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
@@ -79,13 +79,13 @@ int sub_0000000140E49960(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
         int nLocal8 = nArg4 + (nLocal6 - nLocal7);
         nLocal8 = (nLocal8 > 1 ? nLocal8 : 1) < nArg4 ? nLocal8 > 1 ? nLocal8 : 1 : nArg4;
         if (!UnitGetType(pLocal3) || MONSTERS_GetHirelingAct(pLocal3))
-            nLocal5 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal1->a190[3], nArg3, nLocal8);
+            nLocal5 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal1->a190[3], nArg3, nLocal8);
         else if (sub_0000000140ADBD30(nullptr, pLocal3))
-            nLocal5 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal1->a190[2], nArg3, nLocal8);
+            nLocal5 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal1->a190[2], nArg3, nLocal8);
         else if (MonsterUniqueTestFlag(pLocal3, 8))
-            nLocal5 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal1->a190[1], nArg3, nLocal8);
+            nLocal5 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal1->a190[1], nArg3, nLocal8);
         int nLocal9;
-        if (nLocal5 > 0 && (nLocal9 = sub_0000000140491090(UNITS_GetSeed(pArg2), 100)) < nLocal5)
+        if (nLocal5 > 0 && (nLocal9 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 100)) < nLocal5)
             nLocal4 = 1;
         UNITS_SetUnitFlag40(pArg2, 1);
     }

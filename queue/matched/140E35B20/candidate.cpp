@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Sacrifice: hits the target of the skill for more damage, and with poison when the skill has some; what the strike costs is worked out with the damage.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillStrc;
 struct UNIT;
@@ -80,8 +82,6 @@ struct D2DamageStrc
     ~D2DamageStrc();   // 0x0000000140BC19B0
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
 // iblis: differs the records it takes are written out in this unit
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
@@ -114,11 +114,11 @@ int SKILLS_SrvSt29_Sacrifice(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int 
     tDamage.tHead.wResultFlags = sub_0000000140C1EC00(ptGame, hUnit, hTarget, sub_00000001409D68B0(hUnit, nSkillId, nSkillLevel), ptSkillsTxt->an24[5] & gdwBitMasks[0] ? true : false, 0);
     if (tDamage.tHead.wResultFlags & 1)
     {
-        int nPercent = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+        int nPercent = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
         tDamage.tHead.nPhysicalDamage = sub_0000000140C22840(hUnit, 1, nullptr, 0, 0, nPercent, 0, ptSkillsTxt->nSrcDamage);
         if (ptSkillsTxt->n284 > 0)
         {
-            tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[3], nSkillId, nSkillLevel);
+            tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwCalc[3], nSkillId, nSkillLevel);
             if (tDamage.tTail.n34 > 0)
                 tDamage.tTail.b31 = ptSkillsTxt->n284;
         }

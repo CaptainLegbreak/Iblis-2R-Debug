@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // The rest of a charge-up's end: takes the skill's cost from the charges, and removes the state or starts its time again.
+#include "D2Common/CmnAccess.h"
+
 struct Game;
 struct UNIT;
 struct Object_1409147C0;
@@ -34,7 +37,6 @@ struct D2ChargeClosureStrc
 };
 
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_00000001409160B0_Forward(UNIT*, void*);   // 0x00000001409160B0
 void sub_00000001409147C0(unsigned char, Object_1409147C0*);   // 0x00000001409147C0
 // iblis: differs the types here are placeholders, and the code is the same

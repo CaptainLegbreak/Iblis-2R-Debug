@@ -4,7 +4,6 @@
 
 struct D2ClientStrc;
 // iblis: std:c++17
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 struct UNIT;
 extern unsigned int g_00000001460164C0[];   // 0x00000001460164C0
 // iblis: differs the records it takes are written out in this unit
@@ -38,6 +37,7 @@ int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
 #include <cmath>
+#include "D2Common/CmnAccess.h"
 #define MAX_STATES 511
 #define MAX_STATS 511
 #define STATE_ONVAL_BUF_SIZE 244
@@ -77,22 +77,15 @@ struct D2StateStatsStrc
 void* sub_00000001409D1B40(UNIT*);   // 0x00000001409D1B40
 // iblis: differs the records it takes are written out in this unit
 int DataTablesGetNumStateBlocks(unsigned char);   // 0x00000001409D4040
-unsigned char UnitGetGameVersion(UNIT*);   // 0x00000001409F3830
-// iblis: differs the records it takes are written out in this unit
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 void BITMANIP_Initialize(D2BitBufferStrc*, void*, unsigned long long);   // 0x00000001419F3AF0
 // iblis: differs the records it takes are written out in this unit
 int BITMANIP_GetLowestSetBit(unsigned int);   // 0x00000001419F4450
-// iblis: differs the records it takes are written out in this unit
-D2StatesTxt* sub_000000014070C680(unsigned char, int);   // 0x000000014070C680
-// iblis: differs the records it takes are written out in this unit
+// iblis: differs the types here are placeholders, and the code is the same
 void* STATLIST_GetStatListFromUnitAndState(UNIT*, int);   // 0x0000000140911C30
 // iblis: differs the records it takes are written out in this unit
 int StatsGetStatsInList(void*, D2StatEx*, int);   // 0x00000001409156D0
-// iblis: differs the records it takes are written out in this unit
-D2ItemStatCostTxt* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
-// iblis: differs the records it takes are written out in this unit
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned long long BITMANIP_GetSize(D2BitBufferStrc*);   // 0x00000001419F3B90
 // iblis: differs the records it takes are written out in this unit
 void BitBufferPushInt(D2BitBufferStrc*, int, int, const char*, int);   // 0x00000001419F3BD0
@@ -143,7 +136,7 @@ void UnitSendStates(UNIT* hUnit, D2ClientStrc* hClient)
                 size_t nBits = 18;
                 tStats.clear();
                 int state = flag + nFirst;
-                D2StatesTxt* ptStatesTxt = sub_000000014070C680(UnitGetGameVersion(hUnit), state);
+                D2StatesTxt* ptStatesTxt = ((D2StatesTxt*)sub_000000014070C680(UnitGetGameVersion(hUnit), state));
                 if (!ptStatesTxt || ptStatesTxt->anFlags[0] & gdwBitMasks[0])
                 {
                     (&adwStates[block])[flag >> 5] &= g_00000001460164C0[flag & 31];
@@ -165,7 +158,7 @@ void UnitSendStates(UNIT* hUnit, D2ClientStrc* hClient)
                             int nStat = atStats[i].nLayerStat >> 16 & 0xFFFF;
                             unsigned short wParam = atStats[i].nLayerStat & 0xFFFF;
                             int nValue = atStats[i].nValue;
-                            D2ItemStatCostTxt* ptStat = DataTablesGetItemStatCost(UnitGetGameVersion(hUnit), nStat);
+                            D2ItemStatCostTxt* ptStat = ((D2ItemStatCostTxt*)DataTablesGetItemStatCost(UnitGetGameVersion(hUnit), nStat));
                             if (!ptStat)
                                 continue;
                             if (ptStat->bSendBits <= 0)

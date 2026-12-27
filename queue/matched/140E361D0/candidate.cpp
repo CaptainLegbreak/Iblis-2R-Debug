@@ -1,4 +1,6 @@
 // Smite: a blow with the shield, which always hits when a player gives it.
+#include "D2Common/CmnAccess.h"
+
 struct D2InventoryStrc;
 struct D2StatListStrc;
 struct D2UnitStrc;
@@ -88,18 +90,14 @@ struct D2ItemsTxt
     unsigned char nMaxDamage;               // 0x110
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409F6B20(UNIT*);   // 0x00000001409F6B20
 int sub_00000001409FDE50(UNIT*, UNIT*, int, int*);   // 0x00000001409FDE50
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_0000000140A6F0A0(void*, UNIT**);   // 0x0000000140A6F0A0
 D2InventoryStrc* UNITS_GetInventory(UNIT*, char const*, int);   // 0x00000001409F4B40
 // iblis: differs the types here are placeholders, and the code is the same
 D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
 // iblis: differs the types here are placeholders, and the code is the same
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
@@ -155,12 +153,12 @@ int SKILLS_SrvDo150_Smite(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSk
                 nMaximum += SKILLS_GetMaxPhysDamage(ptGame->gameVersion, hUnit, nShieldSkill, nShieldLevel, 1);
             }
         }
-        int nPercent = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+        int nPercent = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
         tDamage.tHead.nPhysicalDamage = sub_0000000140C22840(hUnit, 0, hShield, nMinimum, nMaximum, nPercent, 0, 128);
-        int nStunLength = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[1], nSkillId, nSkillLevel);
+        int nStunLength = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwCalc[1], nSkillId, nSkillLevel);
         if (ptSkillsTxt->n284 > 0)
         {
-            tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[3], nSkillId, nSkillLevel);
+            tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwCalc[3], nSkillId, nSkillLevel);
             if (tDamage.tTail.n34 > 0)
                 tDamage.tTail.b31 = ptSkillsTxt->n284;
         }
@@ -173,7 +171,7 @@ int SKILLS_SrvDo150_Smite(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSk
     else
     {
         MONSTERMODE_UpdateModeAttackStats(hUnit, 5);
-        int nStunLength = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[1], nSkillId, nSkillLevel);
+        int nStunLength = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwCalc[1], nSkillId, nSkillLevel);
         tDamage.tTail.n14 = nStunLength;
         tDamage.tHead.wResultFlags = sub_0000000140C1EC00(ptGame, hUnit, hTarget, 0, ptSkillsTxt->an24[5] & gdwBitMasks[0] ? true : false, 0);
     }

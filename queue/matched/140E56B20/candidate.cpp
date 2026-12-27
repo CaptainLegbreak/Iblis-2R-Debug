@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Rabies's strike: bites the target with the skill's poison and remembers whether it hit.
+#include "D2Common/CmnAccess.h"
+
 struct D2SkillStrc;
 struct UNIT;
 struct D2DamageStrc;
@@ -81,8 +84,6 @@ struct D2SkillHitStrc
     bool bHit;                              // 0x24
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
 // iblis: differs the types here are placeholders, and the code is the same
@@ -115,11 +116,11 @@ int sub_0000000140E56B20(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     {
         if (ptSkillsTxt->n284 > 0)
         {
-            tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[3], nSkillId, nSkillLevel);
+            tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwCalc[3], nSkillId, nSkillLevel);
             if (tDamage.tTail.n34 > 0)
                 tDamage.tTail.b31 = ptSkillsTxt->n284;
         }
-        tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+        tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
     }
     unsigned char nSrcDamage = ptSkillsTxt->nSrcDamage;
     if (!nSrcDamage)

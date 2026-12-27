@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 enum class E8 : unsigned char {};
 struct Object_140385240;
@@ -114,12 +117,10 @@ extern unsigned char g_0000000145D5BB93;   // 0x0000000145D5BB93
 extern int g_0000000149EAA430;   // 0x0000000149EAA430
 void* sub_0000000140385240(Object_140385240*, unsigned char);   // 0x0000000140385240
 void* Temp_140446210(void*, void*);   // 0x0000000140444380
-void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int STATLIST_GetUnitBaseStat(UNIT*, int, unsigned short);   // 0x0000000140912920
 int sub_0000000140912A20(void*, int, unsigned short);   // 0x0000000140912A20
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 void* sub_0000000140B53F90(unsigned char, int);   // 0x0000000140B53F90
 // iblis: differs the result is used here
@@ -200,7 +201,7 @@ void* sub_0000000140DB2610(void* pArg1, Object_140DB2610* pArg2, void* pArg3, vo
             if (pLocal6->n04 >= 0 && pLocal6->n04 <= DataTablesGetNumStats((unsigned char)pArg2->n106))
             {
                 int nLocal7 = pLocal6->n08;
-                Object_140DB2610_3* pLocal8 = (Object_140DB2610_3*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04);
+                Object_140DB2610_3* pLocal8 = (Object_140DB2610_3*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
                 if (!pLocal8)
                 {
                     continue;
@@ -218,7 +219,7 @@ void* sub_0000000140DB2610(void* pArg1, Object_140DB2610* pArg2, void* pArg3, vo
             if (pLocal6->n04 >= 0 && pLocal6->n04 <= DataTablesGetNumStats((unsigned char)pArg2->n106))
             {
                 int nLocal9 = pLocal6->n08;
-                Object_140DB2610_4* pLocal10 = (Object_140DB2610_4*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04);
+                Object_140DB2610_4* pLocal10 = (Object_140DB2610_4*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
                 if (!pLocal10)
                 {
                     continue;
@@ -236,7 +237,7 @@ void* sub_0000000140DB2610(void* pArg1, Object_140DB2610* pArg2, void* pArg3, vo
             if (pLocal6->n04 >= 0 && pLocal6->n04 <= DataTablesGetNumStats((unsigned char)pArg2->n106))
             {
                 int nLocal11 = pLocal6->n08;
-                Object_140DB2610_5* pLocal12 = (Object_140DB2610_5*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04);
+                Object_140DB2610_5* pLocal12 = (Object_140DB2610_5*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
                 if (!pLocal12)
                 {
                     continue;
@@ -254,7 +255,7 @@ void* sub_0000000140DB2610(void* pArg1, Object_140DB2610* pArg2, void* pArg3, vo
             if (pLocal6->n04 >= 0 && pLocal6->n04 <= DataTablesGetNumStats((unsigned char)pArg2->n106))
             {
                 int nLocal13 = pLocal6->n08;
-                Object_140DB2610_6* pLocal14 = (Object_140DB2610_6*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04);
+                Object_140DB2610_6* pLocal14 = (Object_140DB2610_6*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
                 if (!pLocal14)
                 {
                     continue;
@@ -272,7 +273,7 @@ void* sub_0000000140DB2610(void* pArg1, Object_140DB2610* pArg2, void* pArg3, vo
             if (pLocal6->n04 >= 0 && pLocal6->n04 <= DataTablesGetNumStats((unsigned char)pArg2->n106))
             {
                 int nLocal15 = pLocal6->n08;
-                Object_140DB2610_7* pLocal16 = (Object_140DB2610_7*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04);
+                Object_140DB2610_7* pLocal16 = (Object_140DB2610_7*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
                 if (!pLocal16)
                 {
                     continue;
@@ -290,7 +291,7 @@ void* sub_0000000140DB2610(void* pArg1, Object_140DB2610* pArg2, void* pArg3, vo
             if (pLocal6->n04 >= 0 && pLocal6->n04 <= DataTablesGetNumStats((unsigned char)pArg2->n106))
             {
                 int nLocal17 = pLocal6->n08;
-                Object_140DB2610_8* pLocal18 = (Object_140DB2610_8*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04);
+                Object_140DB2610_8* pLocal18 = (Object_140DB2610_8*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
                 if (!pLocal18)
                 {
                     continue;
@@ -308,7 +309,7 @@ void* sub_0000000140DB2610(void* pArg1, Object_140DB2610* pArg2, void* pArg3, vo
             if (pLocal6->n04 >= 0 && pLocal6->n04 <= DataTablesGetNumStats((unsigned char)pArg2->n106))
             {
                 int nLocal19 = pLocal6->n08;
-                Object_140DB2610_9* pLocal20 = (Object_140DB2610_9*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04);
+                Object_140DB2610_9* pLocal20 = (Object_140DB2610_9*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
                 if (!pLocal20)
                 {
                     continue;
@@ -326,7 +327,7 @@ void* sub_0000000140DB2610(void* pArg1, Object_140DB2610* pArg2, void* pArg3, vo
             if (pLocal6->n04 >= 0 && pLocal6->n04 <= DataTablesGetNumStats((unsigned char)pArg2->n106))
             {
                 int nLocal21 = pLocal6->n08;
-                Object_140DB2610_10* pLocal22 = (Object_140DB2610_10*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04);
+                Object_140DB2610_10* pLocal22 = (Object_140DB2610_10*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
                 if (!pLocal22)
                 {
                     continue;
@@ -344,7 +345,7 @@ void* sub_0000000140DB2610(void* pArg1, Object_140DB2610* pArg2, void* pArg3, vo
             if (pLocal6->n04 >= 0 && pLocal6->n04 <= DataTablesGetNumStats((unsigned char)pArg2->n106))
             {
                 int nLocal23 = pLocal6->n08;
-                Object_140DB2610_11* pLocal24 = (Object_140DB2610_11*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04);
+                Object_140DB2610_11* pLocal24 = (Object_140DB2610_11*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
                 if (!pLocal24)
                 {
                     continue;
@@ -362,7 +363,7 @@ void* sub_0000000140DB2610(void* pArg1, Object_140DB2610* pArg2, void* pArg3, vo
             if (pLocal6->n04 >= 0 && pLocal6->n04 <= DataTablesGetNumStats((unsigned char)pArg2->n106))
             {
                 int nLocal25 = pLocal6->n08;
-                Object_140DB2610_12* pLocal26 = (Object_140DB2610_12*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04);
+                Object_140DB2610_12* pLocal26 = (Object_140DB2610_12*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
                 if (!pLocal26)
                 {
                     continue;
@@ -380,7 +381,7 @@ void* sub_0000000140DB2610(void* pArg1, Object_140DB2610* pArg2, void* pArg3, vo
             if (pLocal6->n04 >= 0 && pLocal6->n04 <= DataTablesGetNumStats((unsigned char)pArg2->n106))
             {
                 int nLocal27 = pLocal6->n08;
-                Object_140DB2610_13* pLocal28 = (Object_140DB2610_13*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04);
+                Object_140DB2610_13* pLocal28 = (Object_140DB2610_13*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
                 if (!pLocal28)
                 {
                     continue;
@@ -398,7 +399,7 @@ void* sub_0000000140DB2610(void* pArg1, Object_140DB2610* pArg2, void* pArg3, vo
             if (pLocal6->n04 >= 0 && pLocal6->n04 <= DataTablesGetNumStats((unsigned char)pArg2->n106))
             {
                 int nLocal29 = pLocal6->n08;
-                Object_140DB2610_14* pLocal30 = (Object_140DB2610_14*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04);
+                Object_140DB2610_14* pLocal30 = (Object_140DB2610_14*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
                 if (!pLocal30)
                 {
                     continue;

@@ -1,5 +1,6 @@
 // Tells a client that a unit is there, and all it has to know about it.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2ClientStrc;
 struct D2DynamicPathStrc;
@@ -12,7 +13,6 @@ struct D2CoordStrc
     int nX;                                 // 0x00
     int nY;                                 // 0x04
 };
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 struct D2GameStrc
 {
     char _unk0x000[0x106];
@@ -55,7 +55,6 @@ struct D2MonStatsTxt
     short anSkills[8];                      // 0x1C4
 };
 
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 void UNITS_GetCoords(UNIT*, D2CoordStrc*);   // 0x00000001409F7650
 // iblis: differs the records it takes are written out in this unit
 UNIT* CLIENTS_GetPlayerFromClient(D2ClientStrc*, int);   // 0x0000000140C82910
@@ -87,12 +86,12 @@ int sub_0000000140C9D7B0(UNIT*);   // 0x0000000140C9D7B0
 int sub_00000001409D2F70(UNIT*);   // 0x00000001409D2F70
 // iblis: differs the records it takes are written out in this unit
 void SCMD_SendMonsterAssign(D2ClientStrc*, UNIT*);   // 0x0000000140C7B3B0
+// iblis: differs the types here are placeholders, and the code is the same
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
 // iblis: differs the records it takes are written out in this unit
 void sub_0000000140C7CD10(D2ClientStrc*, int, unsigned short);   // 0x0000000140C7CD10
 unsigned short sub_0000000140CC5410(UNIT*);   // 0x0000000140CC5410
-// iblis: differs the records it takes are written out in this unit
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumSkills(unsigned char);   // 0x00000001404D4850
 void* SKILLS_GetHighestLevelSkillFromUnitAndId(UNIT*, int, unsigned char);   // 0x00000001409D4A80
 // iblis: differs the records it takes are written out in this unit
@@ -138,8 +137,7 @@ void sub_0000000140CCAE30(D2GameStrc*, UNIT*, D2ClientStrc*);   // 0x0000000140C
 void SUNITMSG_SendHoverText(UNIT*, D2ClientStrc*);   // 0x0000000140DEDE30
 // iblis: differs the records it takes are written out in this unit
 void MONSTERMSG_SendMonsterModeUpdate(D2GameStrc*, UNIT*, D2ClientStrc*);   // 0x0000000140E9DEE0
-// iblis: differs the records it takes are written out in this unit
-int sub_000000014041E790(unsigned char, int, int);   // 0x000000014041E790
+// iblis: differs the types here are placeholders, and the code is the same
 int MONSTERS_GetHirelingAct(UNIT*);   // 0x0000000140ADCFD0
 // iblis: differs the records it takes are written out in this unit
 void ITEMMODE_SendGroundItemToClient(UNIT*, D2ClientStrc*);   // 0x0000000140C62AE0
@@ -224,7 +222,7 @@ void SUNITMSG_SendUnitToClient(D2GameStrc* ptGame, UNIT* hUnit, D2ClientStrc* hC
         if ((short)ptUnit->nClassId == 528)
             sub_0000000140C7CD10(hClient, ptUnit->dwId, sub_0000000140CC5410(hUnit));
 #line 261 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
-        D2MonStatsTxt* ptMonStatsTxt = (D2MonStatsTxt*)sub_00000001403A85A0(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__));
+        D2MonStatsTxt* ptMonStatsTxt = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__)));
         if (ptMonStatsTxt)
         {
             for (int i = 0; i < 8; ++i)
@@ -293,7 +291,7 @@ void SUNITMSG_SendUnitToClient(D2GameStrc* ptGame, UNIT* hUnit, D2ClientStrc* hC
     case 1:
         MONSTERMSG_SendMonsterModeUpdate(ptGame, hUnit, hClient);
 #line 345 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
-        if (!sub_000000014041E790(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__), 9) && UNITS_GetInventory(hUnit, __FILE__, __LINE__) && !MONSTERS_GetHirelingAct(hUnit))
+        if (!MonsterClassTestFlag(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__), 9) && UNITS_GetInventory(hUnit, __FILE__, __LINE__) && !MONSTERS_GetHirelingAct(hUnit))
             sub_0000000140BE1990(hUnit, hClient);
         break;
     case 4:

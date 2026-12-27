@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -42,9 +44,6 @@ struct Object_140E1E600_2
     char _unk0x78[0x28];
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
@@ -86,13 +85,13 @@ int SKILLS_SrvDo017_ChargedBolt_BoltSentry(D2GameStrc* pArg1, void* pArg2, int n
     for (; nLocal5 < nLocal3; ++nLocal5)
     {
         tLocal4.n74 = nLocal5;
-        if (D2GAME_GetXAndYFromTargetUnit((D2GameStrc*)pArg1, (UNIT*)pArg2, &tLocal4.n2C, &tLocal4.n30))
+        if (D2GAME_GetXAndYFromTargetUnit(pArg1, (UNIT*)pArg2, &tLocal4.n2C, &tLocal4.n30))
         {
 #line 379 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillSor.cpp"
             D2_ASSERT_TEXT(tLocal4.n2C && tLocal4.n30, "tMissile.nDX && tMissile.nDY");
             if (tLocal4.n2C && tLocal4.n30)
             {
-                MISSILES_CreateMissileFromParams((D2GameStrc*)pArg1, (MissileParams*)(&tLocal4));
+                MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal4));
             }
         }
     }

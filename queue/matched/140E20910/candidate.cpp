@@ -1,6 +1,7 @@
 // Thunder Storm: puts the storm's state on the unit, then each time shoots the next bolt at a target near.
 #include "D2Assert.h"
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2StatListStrc;
 struct D2UnitStrc;
@@ -47,7 +48,6 @@ struct D2SkillBoltStrc
     int n30;                                // 0x30
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
@@ -108,7 +108,7 @@ int sub_0000000140E20910(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
             if (hMissile)
             {
                 MISSMODE_SrvDmgHitHandler(ptGame, hMissile, hTarget, 1);
-                sub_0000000140C98F80((D2GameStrc*)ptGame, (D2UnitStrc*)hMissile);
+                sub_0000000140C98F80(ptGame, (D2UnitStrc*)hMissile);
                 sub_0000000140DEEBB0(hUnit, hTarget, (unsigned short)nSkillId, (unsigned short)nSkillLevel, 0, 0, 0);
             }
 #line 1279 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillSor.cpp"
@@ -127,7 +127,7 @@ int sub_0000000140E20910(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         tCurse.hUnit = hUnit;
         tCurse.nSkillId = nSkillId;
         tCurse.nSkillLevel = nSkillLevel;
-        tCurse.nLength = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
+        tCurse.nLength = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
         tCurse.nStat = -1;
         tCurse.nValue = 0;
         tCurse.nState = ptSkill->wAuraState;

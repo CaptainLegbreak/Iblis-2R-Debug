@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Binds a monster to its new owner when that may be.
+#include "D2Common/CmnAccess.h"
+
 struct D2SkillsTxt;
 struct UNIT;
 struct D2GameStrc
@@ -9,7 +12,6 @@ struct D2GameStrc
     int dwGameFrame;                        // 0x170
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 unsigned char sub_0000000140DE3C20(UNIT*, UNIT*, D2SkillsTxt*);   // 0x0000000140DE3C20
 // iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140DE3EE0(void* ptGame, void* hUnit, void* hTarget, int nSkillId, int nSkillLevel, int nCastId, unsigned char bArg7);   // 0x0000000140DE3EE0

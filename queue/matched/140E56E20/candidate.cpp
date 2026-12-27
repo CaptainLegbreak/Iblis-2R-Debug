@@ -1,5 +1,6 @@
 // Feral Rage's strike: a hit that landed adds one charge to the state, up to the skill's second calculation.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillStrc;
 struct D2StatListStrc;
@@ -37,7 +38,6 @@ struct D2SkillHitStrc
     unsigned char bHit;                     // 0x24
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
@@ -50,7 +50,6 @@ int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140
 // iblis: differs the types here are placeholders, and the code is the same
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
 void sub_0000000140915950(Object_140915950*, void*);   // 0x0000000140915950
@@ -86,7 +85,7 @@ int sub_0000000140E56E20(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     D2SkillHitStrc* ptSkillData = (D2SkillHitStrc*)UNITS_GetUsedSkill(hUnit);
     if (!ptSkillData || !ptSkillData->bHit)
         return 1;
-    int nLength = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
+    int nLength = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
     int nExpireFrame = ptGame->nFrame + nLength;
     void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, ptSkill->wAuraState);
     if (!hStatList)
@@ -103,7 +102,7 @@ int sub_0000000140E56E20(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     sub_00000001409164B0(hStatList, nExpireFrame);
     EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 12, nExpireFrame, 0, 0, 0);
     sub_00000001409D1D40(hUnit, ptSkill->wAuraState, 1);
-    int nMaximum = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[1], nSkillId, nSkillLevel);
+    int nMaximum = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwCalc[1], nSkillId, nSkillLevel);
     int nCharges = D2_MIN(nMaximum, STATLIST_GetStatValue(ptGame->gameVersion, (D2StatListStrc*)hStatList, 169, 0) + 1);
     StatListSetStat((GameVersion)ptGame->gameVersion, (StatListHandle)hStatList, 169, nCharges, 0);
     StatListSetStat((GameVersion)ptGame->gameVersion, (StatListHandle)hStatList, 350, nSkillId, 0);

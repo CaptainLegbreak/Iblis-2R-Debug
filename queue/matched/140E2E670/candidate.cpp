@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // An assert whose text uses names this unit does not have: the text is given beside the condition.
 #define D2_ASSERT_TEXT(expr, text) \
@@ -65,14 +67,10 @@ struct D2SkillsTxt
     int a190[1];                        // 0x190
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
@@ -131,7 +129,7 @@ int sub_0000000140E2E670(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     tLocal10.n1C = nLocal2;
     tLocal10.n20 = nLocal1;
     tLocal10.n24 = (unsigned char)cLocal9;
-    tLocal10.n28 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal7->n114, nArg3, nArg4);
+    tLocal10.n28 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal7->n114, nArg3, nArg4);
     UNIT* pLocal11 = sub_0000000140BF2F90(pArg1, &tLocal10);
     if (!pLocal11)
         return 0;
@@ -145,7 +143,7 @@ int sub_0000000140E2E670(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     nLocal1 = UnitGetGameY(pLocal11);
     if (!pLocal6 || DungeonTestRoomTown((Room*)pLocal6))
         return 0;
-    int nLocal14 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal7->a190[1], nArg3, nArg4) / 2;
+    int nLocal14 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal7->a190[1], nArg3, nArg4) / 2;
     if (nLocal14 <= 1)
         return 1;
 #line 2302 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"

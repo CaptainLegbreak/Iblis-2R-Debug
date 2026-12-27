@@ -2,6 +2,7 @@
 // iblis: std:c++17
 #include "D2Assert.h"
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 struct D2GameStrc
@@ -35,7 +36,6 @@ struct D2CurseStrc
     void* pfnRemove;                        // 0x28
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 int sub_0000000140E47DC0(UNIT*, int);   // 0x0000000140E47DC0
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
@@ -62,7 +62,7 @@ int sub_0000000140E4C320(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     int nMissile = sub_0000000140E47DC0(hUnit, nSkillId);
     if (nMissile <= 0)
         return 0;
-    int nTime = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
+    int nTime = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
 #line 2995 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAss.cpp"
     D2_ASSERT(nTime > 0);
     if (nTime <= 0)
@@ -78,7 +78,7 @@ int sub_0000000140E4C320(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tCurse.hUnit = hUnit;
     tCurse.nSkillId = nSkillId;
     tCurse.nSkillLevel = nSkillLevel;
-    tCurse.nLength = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
+    tCurse.nLength = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
     tCurse.nStat = -1;
     tCurse.nState = ptSkill->wAuraState;
     void* hStatList = sub_0000000140BF07A0(&tCurse);

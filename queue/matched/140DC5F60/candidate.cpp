@@ -1,6 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 
+#include "Fog/NarrowCast.h"
+
 enum class E8 : unsigned char {};
 struct D2GameStrc;
 struct Object_140C9ED20;
@@ -62,7 +64,6 @@ struct Object_140DC5F60_6
 };
 
 int sub_0000000140340BA0(void*);   // 0x0000000140340BA0
-int sub_0000000140382210(void*);   // 0x0000000140382210
 int sub_00000001403D26B0(void*);   // 0x00000001403D26B0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_0000000140DC6EB0(void*, void*);   // 0x0000000140DC6EB0
@@ -146,7 +147,7 @@ int sub_0000000140DC5F60(D2GameStrc* pArg1, void* pArg2, void* pArg3, Object_140
         {
             goto L_DC676B;
         }
-        nLocal1 = PLRSAVE2_WriteSaveHeader((D2GameStrc*)pArg1, (UNIT*)pArg2, tLocal5.p20, (unsigned char**)(&tLocal4), (unsigned char*)tLocal4.p10);
+        nLocal1 = PLRSAVE2_WriteSaveHeader(pArg1, (UNIT*)pArg2, tLocal5.p20, (unsigned char**)(&tLocal4), (unsigned char*)tLocal4.p10);
         if (nLocal1)
         {
             goto L_DC676B;
@@ -161,17 +162,17 @@ int sub_0000000140DC5F60(D2GameStrc* pArg1, void* pArg2, void* pArg3, Object_140
         {
             goto L_DC676B;
         }
-        nLocal1 = PLRSAVE2_WritePlrIntroSection((D2GameStrc*)pArg1, (UNIT*)pArg2, (unsigned char**)(&tLocal4), (unsigned char*)tLocal4.p10);
+        nLocal1 = PLRSAVE2_WritePlrIntroSection(pArg1, (UNIT*)pArg2, (unsigned char**)(&tLocal4), (unsigned char*)tLocal4.p10);
         if (nLocal1)
         {
             goto L_DC676B;
         }
-        nLocal1 = sub_0000000140DC9D30((D2GameStrc*)pArg1, pArg2, (Object_140DC9D30*)(&tLocal4), (unsigned long long)tLocal4.p10);
+        nLocal1 = sub_0000000140DC9D30(pArg1, pArg2, (Object_140DC9D30*)(&tLocal4), (unsigned long long)tLocal4.p10);
         if (nLocal1)
         {
             goto L_DC676B;
         }
-        nLocal1 = PLRSAVE2_WriteSkillSection((D2GameStrc*)pArg1, pArg2, (Object_140DCA6B0*)(&tLocal4), (unsigned long long)tLocal4.p10);
+        nLocal1 = PLRSAVE2_WriteSkillSection(pArg1, pArg2, (Object_140DCA6B0*)(&tLocal4), (unsigned long long)tLocal4.p10);
         if (nLocal1)
         {
             goto L_DC676B;
@@ -190,12 +191,12 @@ int sub_0000000140DC5F60(D2GameStrc* pArg1, void* pArg2, void* pArg3, Object_140
         }
         if (pArg1->gameVersion != (E8)1)
         {
-            nLocal1 = sub_0000000140DCAC80((D2GameStrc*)pArg1, (UNIT*)pArg2, (short**)(&tLocal5), tLocal5.p18, nArg6, 1, tLocal4.n08 + nLocal11);
+            nLocal1 = sub_0000000140DCAC80(pArg1, (UNIT*)pArg2, (short**)(&tLocal5), tLocal5.p18, nArg6, 1, tLocal4.n08 + nLocal11);
             if (nLocal1)
             {
                 goto L_DC676B;
             }
-            nLocal1 = PLRSAVE2_WriteIronGolemSection((D2GameStrc*)pArg1, pArg2, (Object_140DCAD70*)(&tLocal5), tLocal5.p18, nArg6, 1, nLocal11);
+            nLocal1 = PLRSAVE2_WriteIronGolemSection(pArg1, pArg2, (Object_140DCAD70*)(&tLocal5), tLocal5.p18, nArg6, 1, nLocal11);
             if (nLocal1)
             {
                 goto L_DC676B;
@@ -203,7 +204,7 @@ int sub_0000000140DC5F60(D2GameStrc* pArg1, void* pArg2, void* pArg3, Object_140
         }
         if (pArg1->gameVersion == (E8)3)
         {
-            nLocal1 = sub_0000000140DCB610_WritePet((D2GameStrc*)pArg1, (UNIT*)pArg2, (unsigned char**)(&tLocal5), (unsigned char*)tLocal5.p18);
+            nLocal1 = sub_0000000140DCB610_WritePet(pArg1, (UNIT*)pArg2, (unsigned char**)(&tLocal5), (unsigned char*)tLocal5.p18);
             if (nLocal1)
             {
                 goto L_DC676B;
@@ -231,12 +232,12 @@ int sub_0000000140DC5F60(D2GameStrc* pArg1, void* pArg2, void* pArg3, Object_140
         }
         if (pArg1->gameVersion != (E8)1)
         {
-            nLocal1 = sub_0000000140DCAC80((D2GameStrc*)pArg1, (UNIT*)pArg2, (short**)(&tLocal4), tLocal4.p10, nArg6, 0, tLocal4.n08 + nLocal11);
+            nLocal1 = sub_0000000140DCAC80(pArg1, (UNIT*)pArg2, (short**)(&tLocal4), tLocal4.p10, nArg6, 0, tLocal4.n08 + nLocal11);
             if (nLocal1)
             {
                 goto L_DC676B;
             }
-            nLocal1 = PLRSAVE2_WriteIronGolemSection((D2GameStrc*)pArg1, pArg2, (Object_140DCAD70*)(&tLocal4), tLocal4.p10, nArg6, 0, nLocal11);
+            nLocal1 = PLRSAVE2_WriteIronGolemSection(pArg1, pArg2, (Object_140DCAD70*)(&tLocal4), tLocal4.p10, nArg6, 0, nLocal11);
             if (nLocal1)
             {
                 goto L_DC676B;
@@ -244,17 +245,17 @@ int sub_0000000140DC5F60(D2GameStrc* pArg1, void* pArg2, void* pArg3, Object_140
         }
         if (pArg1->gameVersion == (E8)3)
         {
-            nLocal1 = sub_0000000140DCB610_WritePet((D2GameStrc*)pArg1, (UNIT*)pArg2, (unsigned char**)(&tLocal4), (unsigned char*)tLocal4.p10);
+            nLocal1 = sub_0000000140DCB610_WritePet(pArg1, (UNIT*)pArg2, (unsigned char**)(&tLocal4), (unsigned char*)tLocal4.p10);
             if (nLocal1)
             {
                 goto L_DC676B;
             }
         }
         pLocal3 = (void*)((char*)tLocal4.p00 - (char*)pArg3);
-        pArg4->n00 = sub_0000000140382210(pLocal3);
+        pArg4->n00 = sub_0000000140382210((unsigned long long)pLocal3);
         pLocal2 = (Object_140DC5F60_6*)pArg3;
         pLocal2->n08 = sub_00000001403D26B0(pLocal3);
-        pLocal2->n0C = ComputeSaveDataHash(pArg3, sub_0000000140382210(pLocal3));
+        pLocal2->n0C = ComputeSaveDataHash(pArg3, sub_0000000140382210((unsigned long long)pLocal3));
         return 0;
     }
 L_DC676B:;

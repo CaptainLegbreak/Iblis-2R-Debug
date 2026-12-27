@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Puts the skill's state and stats on the event's target; one of them also spreads it as an aura.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 struct D2GameStrc
@@ -35,9 +37,7 @@ struct D2CurseStrc
     void* pfnRemove;                        // 0x28
 };
 
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
@@ -64,7 +64,7 @@ int sub_0000000140DDF420(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hTar
     const D2SkillsTxt* ptSkillsTxt = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
     if (!ptSkillsTxt)
         return 0;
-    int nLength = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+    int nLength = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
     if (nLength <= 0)
         return 0;
     if (ptSkillsTxt->wAuraTargetState < 0 || ptSkillsTxt->wAuraTargetState >= DataTablesGetNumStates(ptGame->gameVersion))
@@ -87,7 +87,7 @@ int sub_0000000140DDF420(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hTar
     StatListSetStat((GameVersion)ptGame->gameVersion, (StatListHandle)hStatList, 350, nSkillId, 0);
     StatListSetStat((GameVersion)ptGame->gameVersion, (StatListHandle)hStatList, 351, nSkillLevel, 0);
     StatListSetStat((GameVersion)ptGame->gameVersion, (StatListHandle)hStatList, 202, nCastId, 0);
-    int nValue = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[2], nSkillId, nSkillLevel);
+    int nValue = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwCalc[2], nSkillId, nSkillLevel);
     if (nValue > 0)
         StatListSetStat((GameVersion)ptGame->gameVersion, (StatListHandle)hStatList, 84, nValue, 0);
     if (tCurse.nState == 217)

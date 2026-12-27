@@ -1,5 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -30,10 +33,8 @@ struct Object_140D8FB00_2
     long long _unk0x00[4];
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 void* sub_000000014090B9F0(Object_14090B9F0*, void*);   // 0x000000014090B9F0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014090C740(void*);   // 0x000000014090C740
 void* sub_000000014090DF90(ROOM*);   // 0x000000014090DF90
 // iblis: differs the types here are placeholders, and the code is the same
@@ -72,7 +73,7 @@ void* sub_0000000140D8FB00(D2GameStrc* ptGame, void* pArg2, unsigned char nArg3,
     void* pLocal1 = 0;
     while (nLocal8 > 0)
     {
-        pLocal1 = sub_0000000140D94200((D2GameStrc*)ptGame, nArg4, nLocal4 * 2 + 1, nLocal5 * 2 + 1, (ROOM*)pArg2, nLocal2, (bool(*)(void*,int,int,int))OBJRGN_CanSpawnWell);
+        pLocal1 = sub_0000000140D94200(ptGame, nArg4, nLocal4 * 2 + 1, nLocal5 * 2 + 1, (ROOM*)pArg2, nLocal2, (bool(*)(void*,int,int,int))OBJRGN_CanSpawnWell);
         if (pLocal1)
         {
             sub_00000001409F4720((UNIT*)pLocal1, pLocal3->a85[UnitGetMode((UNIT const*)pLocal1)]);

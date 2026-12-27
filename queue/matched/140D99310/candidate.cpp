@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
 #include "D2Assert.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct Object_140A3EBC0;
@@ -60,10 +62,9 @@ struct Object_140A3EBC0
 };
 
 int DataTablesGetNumLevels(unsigned char);   // 0x000000014038E480
-unsigned int SEED_RollRandomNumber(D2SeedStrc*);   // 0x00000001403A9280
-// iblis: differs the types here are placeholders, and the code is the same
 void* DATATBLS_GetLevelsTxtRecord(unsigned char, int);   // 0x00000001409AF180
 void sub_0000000140A3EBC0(Object_140A3EBC0*);   // 0x0000000140A3EBC0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
 void* sub_0000000140A828D0(unsigned char, int);   // 0x0000000140A828D0
 // iblis: differs the types here are placeholders, and the code is the same

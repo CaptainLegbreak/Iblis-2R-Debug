@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2ObjectControlStrc;
 struct D2GameStrc;
@@ -22,8 +25,6 @@ struct D2ObjectControlStrc
     Object_140D99A20_2* p2138;              // 0x2138
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_0000000140D9AD50(void*);   // 0x0000000140D9AD50
 void* sub_0000000141A00380();   // 0x0000000141A00380
 

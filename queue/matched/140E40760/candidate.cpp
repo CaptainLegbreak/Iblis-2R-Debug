@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Whirlwind: moves the barbarian on and strikes the units beside him; the last call takes the skill's stats away.
+#include "D2Common/CmnAccess.h"
+
 struct Game;
 struct UNIT;
 struct Object_140C1E5D0;
@@ -93,14 +96,11 @@ struct D2DamageStrc
     ~D2DamageStrc();   // 0x0000000140BC19B0
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 int sub_0000000140E438D0(Object_140E438D0*, UNIT*, D2SkillStrc*, int, int, int);   // 0x0000000140E438D0
 // iblis: differs the types here are placeholders, and the code is the same
 int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_0000000140C94950(void*, void*, int, int);   // 0x0000000140C94950
 void sub_0000000140C9C6A0(D2GameStrc*, UNIT*, int);   // 0x0000000140C9C6A0
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
@@ -186,7 +186,7 @@ int SKILLS_SrvDo076_Whirlwind(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int
                 tDamage.tHead.n00 |= ptSkillsTxt->dwHitFlags;
                 if (ptSkillsTxt->dwHitClass)
                     tDamage.tTail.nHitClass = ptSkillsTxt->dwHitClass;
-                tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+                tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
                 sub_0000000140BF1F90(hUnit, &tDamage, nSkillId, nSkillLevel);
             }
             unsigned char nSrcDamage = ptSkillsTxt->nSrcDamage;

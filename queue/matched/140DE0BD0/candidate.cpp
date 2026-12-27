@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Checks that the unit's target is one of its pets: of the skill's pet type, or of any when the skill names none.
+#include "D2Common/CmnAccess.h"
+
 struct UNIT;
 struct D2GameStrc
 {
@@ -13,8 +16,8 @@ struct D2SkillsTxt
     signed char bPetType;                   // 0x112
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-UNIT* Validate(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
 bool PlayerPetsIsPetOfType(UNIT* hUnit, int nPetId, int nPetType, unsigned char bArg4);   // 0x0000000140D78830
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
@@ -26,7 +29,7 @@ int sub_0000000140DE0BD0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     const D2SkillsTxt* ptSkill = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
     if (!ptSkill)
         return 0;
-    UNIT* hTarget = Validate(ptGame, hUnit);
+    UNIT* hTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
     if (!hTarget)
         return 0;
     if (ptSkill->bPetType > 0 && ptSkill->bPetType < DataTablesGetNumPetTypes(ptGame->gameVersion))

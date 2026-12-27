@@ -1,5 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -31,10 +34,6 @@ struct Object_140D90810_2
     long long _unk0x00[4];
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 void* DUNGEON_GetRoomCoordinates(void*, void*);   // 0x000000014090B9F0
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014090C740(void*);   // 0x000000014090C740
@@ -75,7 +74,7 @@ void* sub_0000000140D90810(D2GameStrc* ptGame, void* pArg2, unsigned char nArg3,
     DUNGEON_GetRoomCoordinates(pArg2, &tLocal5);
     int nLocal6 = sub_000000014090C740(pArg2);
     void* pLocal7 = sub_000000014090DF90((ROOM*)pArg2);
-    unsigned int nLocal8 = sub_0000000140491090(pLocal7, 100);
+    unsigned int nLocal8 = sub_0000000140491090((D2SeedStrc*)pLocal7, 100);
     int nLocal9 = 3;
     unsigned char nLocal10 = 0;
     if (sub_0000000140D9A0E0(ptGame, nLocal6))
@@ -96,7 +95,7 @@ void* sub_0000000140D90810(D2GameStrc* ptGame, void* pArg2, unsigned char nArg3,
     }
     while (nLocal9 > 0)
     {
-        void* pLocal1 = sub_0000000140D944D0((D2GameStrc*)ptGame, nArg4, nLocal3, nLocal4, (ROOM*)pArg2, pLocal2->nFC, nLocal6, (bool(*)(void*,int,int,int))OBJRGN_CanSpawnShrine);
+        void* pLocal1 = sub_0000000140D944D0(ptGame, nArg4, nLocal3, nLocal4, (ROOM*)pArg2, pLocal2->nFC, nLocal6, (bool(*)(void*,int,int,int))OBJRGN_CanSpawnShrine);
         if (pLocal1)
         {
             sub_00000001409F4720((UNIT*)pLocal1, pLocal2->a85[UnitGetMode((UNIT const*)pLocal1)]);
@@ -105,7 +104,7 @@ void* sub_0000000140D90810(D2GameStrc* ptGame, void* pArg2, unsigned char nArg3,
                 if (nLocal10)
                 {
                     sub_0000000140D949A0(pLocal1);
-                    int nLocal11 = sub_0000000140D93B10((D2GameStrc*)ptGame, 2, 1, pArg2);
+                    int nLocal11 = sub_0000000140D93B10(ptGame, 2, 1, pArg2);
                     nLocal11 = 2;
                     UnitSetObjectInteractType((UNIT*)pLocal1, *(unsigned char*)((char*)&nLocal11 + 0));
                     sub_00000001409FC8D0((UNIT*)pLocal1, sub_0000000140A828D0(ptGame->gameVersion, nLocal11));

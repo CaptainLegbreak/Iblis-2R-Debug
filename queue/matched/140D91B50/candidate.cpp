@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct UNIT;
 struct Object_140D91B50;
@@ -31,8 +34,6 @@ struct Object_140D91B50
 };
 
 extern unsigned char g_0000000149EAA301;   // 0x0000000149EAA301
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 int RoomGetLevelID(ROOM*);   // 0x000000014090C630
 // iblis: differs the types here are placeholders, and the code is the same
@@ -66,7 +67,7 @@ void sub_0000000140D91B50(Object_140D91B50* pArg1)
         case 3:
         default:
             nLocal2 = 4;
-            nLocal4 = sub_0000000140491090(pArg1->p18, 10);
+            nLocal4 = sub_0000000140491090((D2SeedStrc*)pArg1->p18, 10);
             if (nLocal4 == 0)
                 nLocal2 = 1;
         }

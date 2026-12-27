@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnRand.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -31,8 +33,6 @@ struct Object_140D90B10_2
     char _unk0x10[0x10];
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 void* DUNGEON_GetRoomCoordinates(void*, void*);   // 0x000000014090B9F0
 // iblis: differs the types here are placeholders, and the code is the same
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
@@ -56,7 +56,7 @@ void* sub_0000000140D90B10(D2GameStrc* ptGame, void* pArg2, unsigned char nArg3,
     int nLocal4 = pLocal2->nSizeY;
     Object_140D90B10_2 tLocal5;
     DUNGEON_GetRoomCoordinates(pArg2, &tLocal5);
-    unsigned int nLocal6 = sub_0000000140491090(sub_0000000140D99D20((D2GameStrc*)ptGame, pArg2), 100);
+    unsigned int nLocal6 = sub_0000000140491090((D2SeedStrc*)(sub_0000000140D99D20(ptGame, pArg2)), 100);
     if (nLocal6 > (unsigned int)nArg5)
     {
         return 0;
@@ -65,7 +65,7 @@ void* sub_0000000140D90B10(D2GameStrc* ptGame, void* pArg2, unsigned char nArg3,
     void* pLocal1 = 0;
     while (nLocal7 > 0)
     {
-        pLocal1 = sub_0000000140D93F90((D2GameStrc*)ptGame, nArg4, nLocal3, nLocal4, (ROOM*)pArg2);
+        pLocal1 = sub_0000000140D93F90(ptGame, nArg4, nLocal3, nLocal4, (ROOM*)pArg2);
         if (pLocal1)
         {
             sub_00000001409F4720((UNIT*)pLocal1, pLocal2->a85[UnitGetMode((UNIT const*)pLocal1)]);

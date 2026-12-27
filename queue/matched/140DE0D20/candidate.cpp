@@ -1,6 +1,7 @@
 // Binds a demon to the warlock: the state gives the warlock the demon's aura stats; used again it lets the demon go.
 #include "D2Assert.h"
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2StatListStrc;
 struct D2UnitStrc;
@@ -56,8 +57,6 @@ typedef int EPETTYPE;
 bool PlayerPetsIsPetOfType(UNIT* hUnit, int nPetId, int nPetType, unsigned char bArg4);   // 0x0000000140D78830
 #define UnitGetId(hUnit) UnitGetIdEx(hUnit, __FILE__, __LINE__)
 
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 int sub_00000001409F3980(UNIT*, unsigned int);   // 0x00000001409F3980
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
@@ -140,7 +139,7 @@ int sub_0000000140DE0D20(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tCurse.hUnit = hUnit;
     tCurse.nSkillId = nSkillId;
     tCurse.nSkillLevel = nSkillLevel;
-    tCurse.nLength = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
+    tCurse.nLength = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
     tCurse.nStat = -1;
     tCurse.nValue = 0;
     tCurse.nState = ptSkill->wAuraState;
@@ -183,7 +182,7 @@ int sub_0000000140DE0D20(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         int nBoundType = sub_0000000140D771C0(hUnit, UnitGetIdEx(hTarget, __FILE__, __LINE__));
         StatListSetStat(ptGame->gameVersion, hStatList, 84, nBoundType, 0);
     }
-    int nValue = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[0], nSkillId, nSkillLevel);
+    int nValue = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwCalc[0], nSkillId, nSkillLevel);
     sub_0000000140DE4800(ptGame, hUnit, hTarget, nValue);
     return 1;
 }

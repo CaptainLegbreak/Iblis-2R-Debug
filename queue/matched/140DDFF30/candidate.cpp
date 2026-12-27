@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // A cursed unit's event: by chance the curse bursts around it with the warlock's damage, and wears off.
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
+
 struct D2SeedStrc;
 struct D2StatListStrc;
 struct D2UnitStrc;
@@ -86,17 +90,11 @@ struct WarlockDamageContext;
 int sub_0000000140DE72D0_ApplyCopiedDamage(WarlockDamageContext const*, UNIT*);   // 0x0000000140DE72D0
 
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
 // iblis: differs the types here are placeholders, and the code is the same
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void sub_0000000140BF1EA0(UNIT*, D2DamageStrc*, int, int);   // 0x0000000140BF1EA0
 int sub_0000000140BF1F90(UNIT*, D2DamageStrc*, int, int);   // 0x0000000140BF1F90
 bool sub_0000000140BF4C70(D2GameStrc*, UNIT*, D2SkillsTxt*, int, int);   // 0x0000000140BF4C70
@@ -141,7 +139,7 @@ int sub_0000000140DDFF30(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hAtt
     if (!ptSkill)
         return 0;
     int nChance = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hOwner, ptSkill->dwCalc[1], nSkillId, nLevel);
-    int nRoll = sub_0000000140491090(UNITS_GetSeed(hUnit), 100);
+    int nRoll = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(hUnit)), 100);
     if (nRoll > nChance)
         return 0;
     int nX = UnitGetGameX(hUnit);

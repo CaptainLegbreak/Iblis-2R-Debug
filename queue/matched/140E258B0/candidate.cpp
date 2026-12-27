@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Fend's start: counts the targets in reach, at most what the skill's first calculation says, and remembers the first.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 struct D2GameStrc
@@ -25,12 +27,10 @@ struct D2SkillStrc
 };
 extern int g_0000000149E9F2B8;   // 0x0000000149E9F2B8
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 int sub_0000000140367BA0(void*, void*, ...);   // 0x0000000140367BA0
 void sub_0000000140CCBAE0(D2GameStrc*, char const*, int);   // 0x0000000140CCBAE0
 // iblis: differs the types here are placeholders, and the code is the same
-void DebugTrace(char const*, ...);   // 0x0000000141962F20
 int SKILLS_GetMeleeSearchRange(void*);   // 0x0000000140BF7820
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
 // iblis: differs the types here are placeholders, and the code is the same
@@ -38,7 +38,6 @@ void* SKILLS_FindNextAuraTarget(void*, void*, int, int, int, int, int, void*);  
 int sub_0000000140BF36D0(void*, void*, int, int, int, int);   // 0x0000000140BF36D0
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 
 // 0x0000000140E258B0
@@ -78,7 +77,7 @@ int sub_0000000140E258B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     {
         nCount = sub_0000000140BF36D0(ptGame, hUnit, 0, 0, nRange, 0x20003);
     }
-    int nMaximum = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+    int nMaximum = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
     nCount = nCount < nMaximum ? nCount : nMaximum;
     ptSkill->nParam1 = nCount;
     ptSkill->n2C = UnitGetType(hTarget);

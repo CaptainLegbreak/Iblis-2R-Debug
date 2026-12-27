@@ -1,6 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 
+#include "D2Common/CmnRand.h"
+
 struct D2SeedStrc;
 struct UNIT;
 struct Unit;
@@ -32,7 +34,6 @@ struct Object_140D92180_3
     unsigned short a18[1];
 };
 
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int RoomGetLevelID(void*);   // 0x000000014090C630
 void* DATATBLS_GetLevelsTxtRecord(unsigned char, int);   // 0x00000001409AF180
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
@@ -40,6 +41,7 @@ unsigned char sub_00000001409F4EF0(Unit*);   // 0x00000001409F4EF0
 void UnitSetObjectInteractType(UNIT*, unsigned char);   // 0x00000001409F4F80
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
 void OBJECTS_InitFunction02_Urn(void*);   // 0x0000000140D91ED0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140D92180
 void OBJECTS_InitFunction03_Chest(Object_140D92180* pArg1)

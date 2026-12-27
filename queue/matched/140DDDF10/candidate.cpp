@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // An assert whose text uses names this unit does not have: the text is given beside the condition.
 #define D2_ASSERT_TEXT(expr, text) \
@@ -34,7 +36,6 @@ struct D2GameStrc
     int nFrame;                         // 0x170
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 bool sub_00000001409DD0B0(void*, void*, int, int, int, int, void*, void*);   // 0x00000001409DD0B0
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
@@ -71,7 +72,7 @@ int sub_0000000140DDDF10(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     UNIT* pLocal5 = (UNIT*)sub_0000000140BF10E0(pLocal4, pArg2, nArg3, nArg4, nLocal3, nLocal2, 0, 0);
     if (!pLocal5)
         return 0;
-    int nLocal6 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal1->a190[2], nArg3, nArg4);
+    int nLocal6 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal1->a190[2], nArg3, nArg4);
     int nLocal7 = MISSILE_GetFramesLeft(pLocal5) + pArg1->nFrame;
     Object_140DDDF10 tLocal8;
     Object_140DDDF10* pLocal9 = &tLocal8;

@@ -1,5 +1,7 @@
 // Armageddon's start: gives the unit the storm's state and its next event, and remembers a random seed.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct D2StatListStrc;
@@ -37,19 +39,15 @@ struct D2SkillStrc
 };
 void SKILLS_RemoveStateAndRefreshPassives(unsigned char, UNIT*, int, D2StatListStrc*);   // 0x0000000140BF1460
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
 void sub_0000000140915950(Object_140915950*, void*);   // 0x0000000140915950
@@ -80,8 +78,8 @@ int sub_0000000140E57F60(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (!hSkill || sub_00000001409D54B0(hSkill, (void*)__FILE__, __LINE__) != nSkillId)
         return 0;
     UNITS_SetUnitFlag40(hUnit, 1);
-    int nSeed = sub_0000000140491090(UNITS_GetSeed(hUnit), 0x10000);
-    int nLength = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
+    int nSeed = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(hUnit)), 0x10000);
+    int nLength = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
     nLength = nLength < 1 ? 1 : nLength;
     int nExpireFrame = ptGame->nFrame + nLength;
     void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, ptSkill->wAuraState);

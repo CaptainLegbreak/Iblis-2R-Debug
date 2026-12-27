@@ -1,4 +1,6 @@
 // Dragon Flight: first goes to the target, then kicks it and lets the charges go.
+#include "D2Common/CmnAccess.h"
+
 struct UNIT;
 struct D2DamageStrc;
 struct D2SkillsTxt;
@@ -94,7 +96,6 @@ struct D2LevelsTxt
     unsigned char nTeleport;                // 0x0E
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
 // iblis: differs the types here are placeholders, and the code is the same
@@ -161,7 +162,7 @@ int sub_0000000140E4BE80(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         tDamage.tHead.wResultFlags = sub_0000000140C1EC00(ptGame, hUnit, hTarget, nTotalToHit, bFlag, 0);
         if (tDamage.tHead.wResultFlags & 1)
         {
-            tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+            tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
             sub_0000000140E4FD20(ptGame, &tDamage, hUnit, hTarget, nSkillId, nSkillLevel);
         }
         unsigned char nSrcDamage = ptSkillsTxt->nSrcDamage;

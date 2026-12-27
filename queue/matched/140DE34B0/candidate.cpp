@@ -1,4 +1,6 @@
 // Fires the skill's missiles, or the ones of a ranged weapon, or strikes with the weapon.
+#include "D2Common/CmnAccess.h"
+
 struct D2SkillsTxt;
 struct UNIT;
 // iblis: std:c++17
@@ -32,8 +34,6 @@ struct MissileFunction : MissileFunctionBase
     ~MissileFunction();   // 0x0000000140CC6F30
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
@@ -52,10 +52,10 @@ int sub_0000000140DE34B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (!ptSkill)
         return 0;
     UNITS_SetUnitFlag40(hUnit, 1);
-    int nCount = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[4], nSkillId, nSkillLevel);
+    int nCount = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwCalc[4], nSkillId, nSkillLevel);
     if (nCount <= 0)
         return 0;
-    int nPercent = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[5], nSkillId, nSkillLevel);
+    int nPercent = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwCalc[5], nSkillId, nSkillLevel);
     if (ptSkill->awSrvMissile[0] > -1 && ptSkill->awSrvMissile[0] < DataTablesGetNumMissileStats(ptGame->gameVersion))
     {
         int nMissile = ptSkill->awSrvMissile[0];

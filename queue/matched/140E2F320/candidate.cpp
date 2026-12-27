@@ -1,4 +1,6 @@
 // Raises the twelve segments of a bone prison around the target's place.
+#include "D2Common/CmnAccess.h"
+
 struct D2DynamicPathStrc;
 struct UNIT;
 // iblis: std:c++17
@@ -18,13 +20,10 @@ UNIT* sub_0000000140E32800(D2GameStrc* ptGame, UNIT* hUnit, int nX, int nY, int 
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 void sub_0000000140CC45A0(void*, UNIT*, int, int, int, int);   // 0x0000000140CC45A0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void AIGENERAL_AllocMinionList(void*, void*, void*);   // 0x0000000140CC4750
 void sub_00000001409FBB80(void*, void*);   // 0x00000001409FBB80
 // iblis: differs the types here are placeholders, and the code is the same
 int PATH_GetDirectionBetweenPoints(int, int, int, int);   // 0x0000000140A65140
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void sub_00000001409E8B60(D2DynamicPathStrc*, unsigned char);   // 0x00000001409E8B60
 // iblis: differs the types here are placeholders, and the code is the same

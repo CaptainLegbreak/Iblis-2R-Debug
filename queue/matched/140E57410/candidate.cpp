@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Fury's first strike: hits the target with the skill's damage and stun, unless another skill is in use.
+#include "D2Common/CmnAccess.h"
+
 struct D2SkillStrc;
 struct UNIT;
 struct Object_140BF6CC0;
@@ -73,8 +76,6 @@ struct D2DamageStrc
     ~D2DamageStrc();   // 0x0000000140BC19B0
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
 // iblis: differs the types here are placeholders, and the code is the same
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
@@ -118,7 +119,7 @@ int sub_0000000140E57410(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         sub_0000000140E55790(ptGame, hUnit, hTarget, nLength, nSkillId, nSkillLevel, GetUnitCastId(hUnit));
         if (ptSkillsTxt->dwHitClass)
             tDamage.tTail.nHitClass = ptSkillsTxt->dwHitClass;
-        tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+        tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
         sub_0000000140BF1F90(hUnit, &tDamage, nSkillId, nSkillLevel);
         sub_0000000140BF6CC0(hUnit, (Object_140BF6CC0*)&tDamage, nLength, nSkillId);
     }

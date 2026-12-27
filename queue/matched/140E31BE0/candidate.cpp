@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2AiControlStrc;
 struct D2SeedStrc;
@@ -12,11 +16,8 @@ struct Object_140E31BE0
 
 extern Object_140E31BE0 g_00000001499E08F0[];   // 0x00000001499E08F0
 extern int g_00000001499E0958[];   // 0x00000001499E0958
-void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
-D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
-void sub_0000000140CC0520(void*, int, int, int);   // 0x0000000140CC0520
-void sub_0000000140D865D0(UNIT*, unsigned char, unsigned char);   // 0x0000000140D865D0
+void AITHINK_SetAiControlParams(void*, int, int, int);   // 0x0000000140CC0520
 
 // 0x0000000140E31BE0
 void sub_0000000140E31BE0(UNIT* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5, int nArg6)
@@ -36,10 +37,10 @@ void sub_0000000140E31BE0(UNIT* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nA
     {
         int nLocal1 = nArg3 < 13 && nArg3 >= 0 ? g_00000001499E0958[nArg3] : -1;
         if (nLocal1 == -1)
-            nLocal1 = (int)sub_0000000140490FC0(UNITS_GetSeed(pArg1), 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp", 0x523);
+            nLocal1 = (int)((void*)sub_0000000140490FC0((D2SeedStrc*)(UNITS_GetSeed(pArg1)), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"), 0x523));
         sub_0000000140D865D0(pArg2, 11, (unsigned char)nLocal1);
         sub_0000000140D865D0(pArg2, 12, (unsigned char)nLocal1);
-        sub_0000000140CC0520(CMNACCESS_GetMonsterUnk30(pArg2), 1, 0, -666);
+        AITHINK_SetAiControlParams(CMNACCESS_GetMonsterUnk30(pArg2), 1, 0, -666);
         return;
     }
     sub_0000000140D865D0(pArg2, 5, (&g_00000001499E08F0[nArg4])->an00[8]);

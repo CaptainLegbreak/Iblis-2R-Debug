@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -25,11 +27,9 @@ struct Object_140DAFF50_1
     unsigned char n35;                  // 0x35
 };
 
-void* sub_000000014038E4C0(unsigned char, int);   // 0x000000014038E4C0
 void STATLIST_SetUnitStat(void*, int, int, unsigned short);   // 0x0000000140912620
 int DATATBLS_GetLevelThreshold(unsigned char, int, int);   // 0x0000000140924B70
 void* DataTablesGetNumActs(unsigned char);   // 0x00000001409ABEB0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void sub_0000000140DB09D0(void*, void*, unsigned char);   // 0x0000000140DB09D0
 // iblis: differs the types here are placeholders, and the code is the same
 
@@ -44,7 +44,7 @@ void sub_0000000140DAFF50(D2GameStrc* pArg1, void* pArg2, unsigned char nArg3)
     }
     int nLocal1 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrEval.cpp", 82);
     unsigned char nLocal2 = pArg1->gameVersion;
-    Object_140DAFF50_1* pLocal3 = (Object_140DAFF50_1*)sub_000000014038E4C0(nLocal2, nLocal1);
+    Object_140DAFF50_1* pLocal3 = (Object_140DAFF50_1*)((void*)sub_000000014038E4C0(nLocal2, nLocal1));
     if (!pLocal3)
     {
         return;

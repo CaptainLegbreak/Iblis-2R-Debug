@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Leap Attack's landing: the blow at the unit under the barbarian.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2StatListStrc;
 struct D2UnitStrc;
@@ -83,8 +85,6 @@ struct D2DamageStrc
     ~D2DamageStrc();   // 0x0000000140BC19B0
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 void* sub_0000000140E448C0(D2GameStrc*, UNIT*, D2SkillStrc*);   // 0x0000000140E448C0
 // iblis: differs the types here are placeholders, and the code is the same
@@ -128,10 +128,10 @@ int SKILLS_ApplyLeapAttackDamage(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, 
         tDamage.tHead.wResultFlags |= 8;
         tDamage.tTail.nHitClass = UNITS_GetHitClass(hUnit);
         tDamage.tHead.n00 |= 32;
-        tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+        tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
         if (ptSkillsTxt->n284 > 0)
         {
-            tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[3], nSkillId, nSkillLevel);
+            tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwCalc[3], nSkillId, nSkillLevel);
             if (tDamage.tTail.n34 > 0)
                 tDamage.tTail.b31 = ptSkillsTxt->n284;
         }

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // An assassin's area strike at the target's place, with the skill's damage.
+#include "D2Common/CmnAccess.h"
+
 struct UNIT;
 struct D2GameStrc
 {
@@ -74,7 +77,6 @@ struct D2DamageStrc
 struct D2AuraCallbackStrc;
 int SKILLS_AuraCallback_ApplyCopiedDamage(D2AuraCallbackStrc*, UNIT*);   // 0x0000000140E4EAE0
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
 // iblis: differs the types here are placeholders, and the code is the same
 bool Drain(D2GameStrc*, UNIT*, UNIT*, int, unsigned char);   // 0x0000000140C1E780
@@ -105,7 +107,7 @@ int sub_0000000140E48F70(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         return 0;
     int nRange = sub_0000000140E4EB80(ptGame, hUnit, nSkillId, nSkillLevel);
     if (!nRange)
-        nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwAuraRangeCalc, nSkillId, nSkillLevel);
+        nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwAuraRangeCalc, nSkillId, nSkillLevel);
     D2DamageStrc tDamage = {};
     sub_0000000140BF1EA0(hUnit, &tDamage, nSkillId, nSkillLevel);
     sub_0000000140BF1F90(hUnit, &tDamage, nSkillId, nSkillLevel);

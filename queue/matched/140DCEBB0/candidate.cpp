@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -40,12 +42,9 @@ struct Object_140DCEBB0_4
     unsigned char n0B;                  // 0x0B
 };
 
-void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
 // iblis: differs the types here are placeholders, and the code is the same
 int PLRSAVE2_ReadStats(D2GameStrc*, void*, Object_140DCE930*, void*, unsigned int, int);   // 0x0000000140DCE930
-// iblis: differs the types here are placeholders, and the code is the same
-void DebugTrace(char const*, ...);   // 0x0000000141962F20
 void sub_00000001419F3AF0(Object_1419F3AF0*, void*, long long);   // 0x00000001419F3AF0
 void* sub_00000001419F3B90(Object_1419F3B90*);   // 0x00000001419F3B90
 int BITMANIP_Read(void*, void*, void*, int);   // 0x00000001419F3F20
@@ -56,7 +55,7 @@ int sub_0000000140DCEBB0(D2GameStrc* pArg1, void* pArg2, Object_140DCEBB0* pArg3
 {
     if (nArg5 <= 100)
     {
-        return PLRSAVE2_ReadStats((D2GameStrc*)pArg1, pArg2, (Object_140DCE930*)pArg3, pArg4, nArg5, nArg6);
+        return PLRSAVE2_ReadStats(pArg1, pArg2, (Object_140DCE930*)pArg3, pArg4, nArg5, nArg6);
     }
     Object_140DCEBB0_1* pLocal1 = (Object_140DCEBB0_1*)pArg3->p00;
     if (&pLocal1->n02 > pArg4)
@@ -75,7 +74,7 @@ int sub_0000000140DCEBB0(D2GameStrc* pArg1, void* pArg2, Object_140DCEBB0* pArg3
     int nLocal5 = BITMANIP_Read(pLocal3, (void*)9, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0xE10);
     while (nLocal5 < 511)
     {
-        Object_140DCEBB0_4* pLocal6 = (Object_140DCEBB0_4*)DataTablesGetItemStatCost(pArg1->gameVersion, nLocal5);
+        Object_140DCEBB0_4* pLocal6 = (Object_140DCEBB0_4*)((void*)DataTablesGetItemStatCost(pArg1->gameVersion, nLocal5));
         if (!pLocal6)
         {
             DebugTrace("WARNING: sPLAYERSAVEReadStatsEx, Attempt to set an invalid stat!\n");

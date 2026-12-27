@@ -1,5 +1,6 @@
 // Notes a player's raised pet for his save: what it was, its name and marks, and its numbers.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct UNIT;
@@ -58,20 +59,15 @@ unsigned short sub_0000000140DCAFE0(unsigned char nMod);   // 0x0000000140DCAFE0
 unsigned char* sub_0000000140DD4FB0(const unsigned char* pFirst, const unsigned char* pLast, unsigned char* pOut, unsigned short (*pfnChange)(unsigned char));   // 0x0000000140DD4FB0
 // iblis: differs the records it takes are written out in this unit
 
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 UNIT* sub_0000000140D78200(D2GameStrc*, UNIT*, int, int);   // 0x0000000140D78200
 // iblis: differs the records it takes are written out in this unit
 int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
 // iblis: differs the records it takes are written out in this unit
 D2ReviveIdStrc* sub_0000000140A8FA20(UNIT*);   // 0x0000000140A8FA20
-// iblis: differs the records it takes are written out in this unit
-D2MonsterDataStrc* UnitGetMonsterData(UNIT*);   // 0x0000000140618EF0
-// iblis: differs the records it takes are written out in this unit
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned short sub_0000000140A808D0(UNIT*);   // 0x0000000140A808D0
 // iblis: differs the records it takes are written out in this unit
 bool MonsterUniqueTestFlag(UNIT*, unsigned short);   // 0x0000000140A80620
-void* sub_00000001403A8F70(UNIT*);   // 0x00000001403A8F70
 int PLRSAVE2_WritePlayerStats(D2GameStrc*, UNIT*, unsigned char**, unsigned char*);   // 0x0000000140DCA3B0
 // iblis: differs the records it takes are written out in this unit
 long long sub_0000000140503460(unsigned char*, unsigned char*);   // 0x0000000140503460
@@ -96,7 +92,7 @@ bool sub_0000000140DCB020_SavePet(D2GameStrc* ptGame, UNIT* hPlayer, D2SavedPetS
     D2ReviveIdStrc* ptId = sub_0000000140A8FA20(hPet);
     if (!ptId)
         return false;
-    D2MonsterDataStrc* ptData = UnitGetMonsterData(hPet);
+    D2MonsterDataStrc* ptData = ((D2MonsterDataStrc*)UnitGetMonsterData(hPet));
     if (!ptData)
         return false;
     D2SavedPetStrc& tPet = chunk;
@@ -113,7 +109,7 @@ bool sub_0000000140DCB020_SavePet(D2GameStrc* ptGame, UNIT* hPlayer, D2SavedPetS
     MonsterUniqueTestFlag(hPet, 2) ? (tPet.nMarks |= 2) : (tPet.nMarks &= ~2);
     MonsterUniqueTestFlag(hPet, 512) ? (tPet.nMarks |= 512) : (tPet.nMarks &= ~512);
     MonsterUniqueTestFlag(hPet, 0x400) ? (tPet.nMarks |= 0x400) : (tPet.nMarks &= ~0x400);
-    void* pStats = sub_00000001403A8F70(hPet);
+    void* pStats = ((void*)sub_00000001403A8F70(hPet));
     D2SavedStatsStrc* ptStats = &tPet.tStats;
     ptStats->sub_0000000140DD7310(ptData->ab78, pStats);
     D2SavedBytesStrc* ptBytes = &chunk.stats;

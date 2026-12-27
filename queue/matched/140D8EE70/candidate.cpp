@@ -1,6 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Assert.h"
+#include "D2Common/CmnRand.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -58,7 +59,6 @@ struct Object_140D8EE70_5
 extern unsigned char g_00000001499D7370;   // 0x00000001499D7370
 extern char g_00000001499D7660[];   // 0x00000001499D7660
 extern unsigned char g_0000000149EAA300;   // 0x0000000149EAA300
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int RoomGetLevelID(void*);   // 0x000000014090C630
 int sub_000000014090C740(void*);   // 0x000000014090C740
 void* sub_000000014090DF90(ROOM*);   // 0x000000014090DF90
@@ -85,7 +85,7 @@ void sub_0000000140D8EE70(D2GameStrc* pArg1, void* pArg2)
     {
         sub_0000000140D95620(pArg1, pArg2);
     }
-    if (!sub_0000000140D95480((D2GameStrc*)pArg1, (Room*)pArg2, (Object_140D95480_1*)ptLevelData))
+    if (!sub_0000000140D95480(pArg1, (Room*)pArg2, (Object_140D95480_1*)ptLevelData))
     {
         return;
     }
@@ -96,7 +96,7 @@ void sub_0000000140D8EE70(D2GameStrc* pArg1, void* pArg2)
         unsigned int nLocal6 = ptLevelData->aED[nLocal5];
         int nLocal7 = sub_0000000140491090((D2SeedStrc*)pLocal4, 100);
         int nLocal8 = sub_000000014090C740(pArg2);
-        Object_140D8EE70_2* pLocal9 = (Object_140D8EE70_2*)sub_0000000140D99CE0((D2GameStrc*)pArg1, nLocal8);
+        Object_140D8EE70_2* pLocal9 = (Object_140D8EE70_2*)sub_0000000140D99CE0(pArg1, nLocal8);
         if (pLocal9->n08 > 0)
         {
             int nLocal10 = (pLocal9->n04 << 7) / pLocal9->n08;

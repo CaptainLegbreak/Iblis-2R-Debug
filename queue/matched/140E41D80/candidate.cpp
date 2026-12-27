@@ -1,5 +1,6 @@
 // Leap's step: lands with a stomp around the unit, or goes on in the air.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillStrc;
 struct UNIT;
@@ -82,10 +83,8 @@ struct D2OptionalAreaStrc
 };
 extern const NullOptStrc g_0000000145D6C383;   // 0x0000000145D6C383
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
 int sub_0000000140E44450(D2GameStrc*, UNIT*, D2SkillStrc*);   // 0x0000000140E44450
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
@@ -114,7 +113,7 @@ int sub_0000000140E41D80(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         {
             D2DamageStrc tDamage = {};
             tDamage.tHead.wResultFlags = 9;
-            int nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+            int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
             sub_0000000140BF3B60(ptGame, hUnit, 0, 0, nRange, &tDamage, 0, g_0000000145D6C383);
         }
         return 1;

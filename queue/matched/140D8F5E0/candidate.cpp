@@ -1,6 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Assert.h"
+#include "D2Common/CmnRand.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -41,7 +42,6 @@ struct Object_140D8F5E0_2
 };
 
 extern char g_00000001499D73C0[];   // 0x00000001499D73C0
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 void sub_00000001409F3B40(Object_1409F3B40*, void*);   // 0x00000001409F3B40
 void sub_00000001409F3DB0(UNIT*, int);   // 0x00000001409F3DB0
 // iblis: differs the types here are placeholders, and the code is the same
@@ -95,7 +95,7 @@ void OBJECTS_InitHandler(D2GameStrc* pArg1, void* pArg2, int nArg3, void* pArg4,
     D2_ASSERT_TEXT(nLocal3 < DataTablesGetNumObjects(pArg1->gameVersion), "wClass < DataTablesGetNumObjects(ptGame->gameVersion)");
 #line 568 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
     D2_ASSERT_TEXT((unsigned long long)(unsigned int)pLocal1->n15C < 81, "ptTypeData->bInitFunction < sizeof(sgInitTable) / sizeof(PTOBJECTINIT)");
-    void* pLocal4 = sub_0000000140D99D20((D2GameStrc*)pArg1, pArg4);
+    void* pLocal4 = sub_0000000140D99D20(pArg1, pArg4);
     if ((unsigned long long)(unsigned int)pLocal1->n15C < 81 && ((long long*)g_00000001499D73C0)[(unsigned int)pLocal1->n15C])
     {
         Object_140D8F5E0_2 tLocal5;

@@ -1,12 +1,13 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct D2UnitStrc;
 struct ROOM;
 struct UNIT;
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void sub_000000014090CBB0(ROOM*, int, int);   // 0x000000014090CBB0
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
 // iblis: differs the types here are placeholders, and the code is the same
@@ -51,7 +52,7 @@ void sub_0000000140DFB6D0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
         int nLocal2 = UnitGetIdEx(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp", 941);
         ROOM* pLocal3 = UnitGetRoom(pLocal1);
         sub_000000014090CBB0(pLocal3, 1, nLocal2);
-        sub_0000000140C98F80((D2GameStrc*)pArg1, (D2UnitStrc*)pLocal1);
+        sub_0000000140C98F80(pArg1, (D2UnitStrc*)pLocal1);
     }
     UNITS_ChangeAnimMode(pArg3, 1);
     STATLIST_SetUnitStat(pArg3, 6, StatsGetCurrentMaxHP(pArg3), 0);

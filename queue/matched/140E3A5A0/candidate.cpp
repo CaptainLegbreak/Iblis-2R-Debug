@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // An aura's effect on one unit it found: its state, its stats, and the end of the ones it had.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2StatListStrc;
 struct D2UnitStrc;
@@ -61,7 +63,6 @@ struct D2ItemStatCostTxt
 };
 void sub_0000000140E3A3A0(unsigned char, UNIT*, int, D2StatListStrc*);   // 0x0000000140E3A3A0
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 void* sub_0000000140BF07A0(D2CurseStrc*);   // 0x0000000140BF07A0
 int sub_0000000140BF4DB0(unsigned char, void*, int);   // 0x0000000140BF4DB0
 D2GameStrc* SUNIT_GetGameFromUnit(UNIT*);   // 0x0000000140C9CF50
@@ -72,7 +73,6 @@ int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
 void sub_0000000140914940(Object_140914940*, int, int);   // 0x0000000140914940
 unsigned int sub_0000000140914880(void* hStatList);   // 0x0000000140914880
 void sub_0000000140914910(Object_140914910*, int, int*);   // 0x0000000140914910
-void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
 void sub_00000001409D1D40(void*, int, int);   // 0x00000001409D1D40
 int sub_0000000140C23C10(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140C23C10
@@ -139,7 +139,7 @@ int sub_0000000140E3A5A0(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit)
             if (nStat <= 0 || nStat >= DataTablesGetNumStats(pAuraCallback->pGame->gameVersion))
                 continue;
             int nValue = 0;
-            D2ItemStatCostTxt* ptItemStatCostTxt = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(pAuraCallback->pGame->gameVersion, nStat);
+            D2ItemStatCostTxt* ptItemStatCostTxt = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(pAuraCallback->pGame->gameVersion, nStat));
             if (ptItemStatCostTxt && !(ptItemStatCostTxt->an04[0] & gdwBitMasks[3]))
             {
                 if (STATLIST_GetStatValue(pAuraCallback->pGame->gameVersion, (D2StatListStrc*)hStatList, nStat, 0))
@@ -195,7 +195,7 @@ int sub_0000000140E3A5A0(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit)
         nValue = sub_0000000140E2B880(pAuraCallback->pGame, hUnit, nStat, nValue);
         if (!nValue)
             continue;
-        D2ItemStatCostTxt* ptItemStatCostTxt = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(pAuraCallback->pGame->gameVersion, nStat);
+        D2ItemStatCostTxt* ptItemStatCostTxt = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(pAuraCallback->pGame->gameVersion, nStat));
         if (!ptItemStatCostTxt)
             continue;
         if (!(ptItemStatCostTxt->an04[0] & gdwBitMasks[3]))

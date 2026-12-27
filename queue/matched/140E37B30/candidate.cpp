@@ -1,5 +1,6 @@
 // Charge: runs at the target; when it is reached the blow follows, else the paladin stops.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2AnimSeqTxt;
 struct Game;
@@ -96,24 +97,18 @@ struct D2DamageStrc
     ~D2DamageStrc();   // 0x0000000140BC19B0
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 const D2AnimSeqTxt* DATATBLS_GetMonSeqTxtRecordFromUnit(const UNIT*);   // 0x0000000140B18B40
 unsigned int DATATBLS_GetSeqFrameCount(UNIT const*);   // 0x0000000140B18BC0
 int SKILLS_GetSequenceEventFrame(UNIT* hUnit);   // 0x0000000140E3B5D0
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_00000001409FDE50(UNIT*, UNIT*, int, int*);   // 0x00000001409FDE50
 void sub_00000001409D5F20(D2SkillStrc*, int);   // 0x00000001409D5F20
 void sub_0000000140C9C6A0(D2GameStrc*, UNIT*, int);   // 0x0000000140C9C6A0
 void sub_0000000140DEECE0(UNIT*, unsigned int);   // 0x0000000140DEECE0
 UNIT* sub_0000000140E3B570(D2GameStrc* ptGame, UNIT* hUnit, int nTargetId);   // 0x0000000140E3B570
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
-short sub_00000001403A8E10(unsigned char, unsigned int);   // 0x00000001403A8E10
-// iblis: differs the types here are placeholders, and the code is the same
-int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 int UNITS_GetCurrentSequenceFrame(const UNIT*);   // 0x00000001409F55C0
@@ -128,7 +123,6 @@ int sub_00000001409D68B0(UNIT*, int, int);   // 0x00000001409D68B0
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BF1F90(UNIT*, D2DamageStrc*, int, int);   // 0x0000000140BF1F90
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 void MONSTERMODE_UpdateModeAttackStats(void*, int);   // 0x0000000140E77240
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, Object_140C1E5D0*, unsigned char);   // 0x0000000140C1E5D0
@@ -184,7 +178,7 @@ int SKILLS_SrvDo067_Charge(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nS
             }
             else
             {
-                if (UnitGetType(hUnit) != 1 || sub_00000001403A8E10(ptGame->gameVersion, sub_00000001403A8EA0(hUnit)) != 436 || sub_00000001403A8E10(ptGame->gameVersion, sub_00000001403A8EA0(hUnit)) != 441)
+                if (UnitGetType(hUnit) != 1 || sub_00000001403A8E10(ptGame->gameVersion, (int)(sub_00000001403A8EA0(hUnit))) != 436 || sub_00000001403A8E10(ptGame->gameVersion, (int)(sub_00000001403A8EA0(hUnit))) != 441)
                 {
                     EVENT_DeleteEvent(ptGame, hUnit, 1, 0);
                     EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 1, ptGame->nFrame + 1, 0, 0, 0);
@@ -238,10 +232,10 @@ int SKILLS_SrvDo067_Charge(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nS
             {
                 tDamage.tHead.wResultFlags = 9;
             }
-            tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+            tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
         if (ptSkillsTxt->n284 > 0)
         {
-            tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[3], nSkillId, nSkillLevel);
+            tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwCalc[3], nSkillId, nSkillLevel);
             if (tDamage.tTail.n34 > 0)
                 tDamage.tTail.b31 = ptSkillsTxt->n284;
         }
@@ -249,7 +243,7 @@ int SKILLS_SrvDo067_Charge(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nS
             if (UnitGetType(hUnit) == 1)
             {
 #line 1171 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
-                switch (sub_00000001403A8E10(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__)))
+                switch (sub_00000001403A8E10(ptGame->gameVersion, (int)(UnitGetClassEx(hUnit, __FILE__, __LINE__))))
                 {
                 case 211:
                 case 436:

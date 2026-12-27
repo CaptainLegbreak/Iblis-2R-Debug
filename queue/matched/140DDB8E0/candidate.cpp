@@ -1,5 +1,6 @@
 // Makes a missile from the parameters the caller gives: place, target, speed, frames, damage and stats.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct D2StatListStrc;
@@ -93,12 +94,7 @@ struct D2StatEx
 extern D2CollisionTypeStrc gtMissileCollision[];   // 0x00000001499C85B0
 // iblis: differs its records are written out in this unit
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
@@ -172,7 +168,7 @@ UNIT* MISSILES_CreateMissileFromParams(D2GameStrc* ptGame, MissileParams* ptCrea
     D2_ASSERT(UnitGetType(ptCreate->hSource) == UNIT_PLAYER || UnitGetType(ptCreate->hSource) == UNIT_MONSTER);
     if (UnitGetType(ptCreate->hSource) != UNIT_PLAYER && UnitGetType(ptCreate->hSource) != UNIT_MONSTER)
         return nullptr;
-    D2MissilesTxt* ptStats = (D2MissilesTxt*)sub_00000001403A81B0(ptGame->gameVersion, ptCreate->eClass);
+    D2MissilesTxt* ptStats = (D2MissilesTxt*)((Record_1400C5F30*)DataTables_GetMissileTxt(ptGame->gameVersion, ptCreate->eClass));
 #line 240 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\Missiles.cpp"
     D2_ASSERT(ptStats);
     if (!ptStats)
@@ -336,17 +332,17 @@ UNIT* MISSILES_CreateMissileFromParams(D2GameStrc* ptGame, MissileParams* ptCrea
     bool bNoDamage = ptCreate->nFlags & 0x10000 ? true : false;
     bool bKeep = bNoDamage && ptCreate->n64;
     if (ptCreate->nCastId)
-        sub_00000001409F65C0((UNIT*)hMissile, ptCreate->nCastId);
+        sub_00000001409F65C0(hMissile, ptCreate->nCastId);
     else if (ptCreate->hSource)
-        sub_00000001409F65C0((UNIT*)hMissile, GetUnitCastId(ptCreate->hSource));
+        sub_00000001409F65C0(hMissile, GetUnitCastId(ptCreate->hSource));
     else
-        sub_00000001409F65C0((UNIT*)hMissile, -1);
+        sub_00000001409F65C0(hMissile, -1);
     sub_0000000140AF0100(hMissile, ptCreate->nSkillId);
     sub_0000000140AEFF60(hMissile, ptCreate->nLevel);
     sub_0000000140DDCFA0(ptStats, hMissile, ptCreate->hSource, ptCreate->hSpawnLocation, ptCreate->nLevel, bNoDamage, bKeep);
     sub_00000001409FBB80((D2UnitStrc*)hMissile, ptCreate->hSource);
     sub_00000001409F47E0(hMissile, 0);
-    sub_0000000140DDD070((D2GameStrc*)ptGame, hMissile, ptCreate->hSource);
+    sub_0000000140DDD070(ptGame, hMissile, ptCreate->hSource);
     if (ptStats->dwHoming != -1)
     {
         int nHoming = sub_0000000140AE7410(ptGame->gameVersion, hMissile, ptCreate->hSource, ptStats->dwHoming, ptCreate->eClass, ptCreate->nLevel);

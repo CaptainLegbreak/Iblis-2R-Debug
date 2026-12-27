@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 struct Object_140DCAAC0;
@@ -30,8 +33,6 @@ struct Object_140DCAAC0_2
     unsigned char n0C;                  // 0x0C
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_0000000140DCA7F0(void*, UNIT*, long long*, long long, int, int, int);   // 0x0000000140DCA7F0
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 

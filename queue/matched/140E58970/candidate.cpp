@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Fires the skill's missile at a random place around the unit, again and again while its state lasts.
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
+
 struct D2SeedStrc;
 struct D2StatListStrc;
 struct D2UnitStrc;
@@ -37,8 +41,6 @@ struct D2SkillStrc
     int nCharges;                           // 0x50
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
@@ -59,10 +61,6 @@ int sub_00000001408A0F50(unsigned char, int);   // 0x00000001408A0F50
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int SKILLS_TestLineToUnit(int, int, void*, int);   // 0x00000001409D83B0
 // iblis: differs the types here are placeholders, and the code is the same
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
@@ -124,7 +122,7 @@ int SKILLS_SrvDo146_PeriodicRandomMissile(D2GameStrc* ptGame, UNIT* hUnit, int n
         return 0;
     }
     D2SkillStrc* ptSkillInfo = (D2SkillStrc*)hSkill;
-    int nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraRangeCalc, nSkillId, nSkillLevel);
+    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwAuraRangeCalc, nSkillId, nSkillLevel);
     if (nRange <= 0)
     {
         EVENT_DeleteEvent(ptGame, hUnit, 5, nSkillId);
@@ -137,14 +135,14 @@ int SKILLS_SrvDo146_PeriodicRandomMissile(D2GameStrc* ptGame, UNIT* hUnit, int n
     if (!hRoom || DungeonTestRoomTown((Room*)hRoom))
         return 0;
     sub_0000000140A3EC10(ptSeed, ptSkillInfo->nParam1);
-    ptSkillInfo->nParam1 = sub_0000000140491090(ptSeed, 1000000);
+    ptSkillInfo->nParam1 = sub_0000000140491090((D2SeedStrc*)ptSeed, 1000000);
     int nX = UnitGetGameX(hUnit);
     int nY = UnitGetGameY(hUnit);
     int nTry;
     for (nTry = 0; nTry < 5; ++nTry)
     {
-        nX = UnitGetGameX(hUnit) + sub_0000000140491090(ptSeed, nRange * 2 + 1) - nRange;
-        nY = UnitGetGameY(hUnit) + sub_0000000140491090(ptSeed, nRange * 2 + 1) - nRange;
+        nX = UnitGetGameX(hUnit) + sub_0000000140491090((D2SeedStrc*)ptSeed, nRange * 2 + 1) - nRange;
+        nY = UnitGetGameY(hUnit) + sub_0000000140491090((D2SeedStrc*)ptSeed, nRange * 2 + 1) - nRange;
         if (!SKILLS_TestLineToUnit(nX, nY, hUnit, 0x805))
             continue;
         hRoom = COLLISION_GetRoomBySubTileCoordinates(hRoom, nX, nY);

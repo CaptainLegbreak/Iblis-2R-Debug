@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct D2StatListStrc;
@@ -27,21 +29,21 @@ struct D2SkillsTxt
     short n162;                             // 0x162
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int DataTablesGetNumOverlays(unsigned char);   // 0x0000000140506D40
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 void sub_00000001409147C0(unsigned char, void*);   // 0x00000001409147C0
+// iblis: differs the types here are placeholders, and the code is the same
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
 // iblis: differs its verified types are not declared in this unit
 int sub_00000001409160B0(UNIT*, void*);   // 0x00000001409160B0
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 bool sub_00000001409FBDE0(void*, int, int);   // 0x00000001409FBDE0
-void sub_00000001409FFC40(void*, unsigned int, int);   // 0x00000001409FFC40
+// iblis: differs the types here are placeholders, and the code is the same
+void UNITS_SetOverlay(void*, unsigned int, int);   // 0x00000001409FFC40
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140ADBB00(unsigned char);   // 0x0000000140ADBB00
 
 // 0x0000000140DDFAB0
@@ -95,7 +97,7 @@ int sub_0000000140DDFAB0(Object_140DDFAB0_1* ptGame, int nArg2, D2UnitStrc* hUni
     }
     if (nLocal7 == 0)
     {
-        STATES_ToggleState(hUnit, ptSkill->wAuraState, 0);
+        SKILLS_GetPassiveState(hUnit, ptSkill->wAuraState, 0);
         sub_00000001409160B0((UNIT*)hUnit, pLocal3);
         sub_00000001409147C0(ptGame->gameVersion, pLocal3);
     }
@@ -106,7 +108,7 @@ int sub_0000000140DDFAB0(Object_140DDFAB0_1* ptGame, int nArg2, D2UnitStrc* hUni
         int nLocal11 = sub_00000001409FBDE0(hUnit, nLocal10, nLocal9);
         nLocal11 = sub_0000000140ADBB00((unsigned char)nLocal11);
         int nLocal12 = ptSkill->n162 + nLocal11;
-        sub_00000001409FFC40(hUnit, nLocal12, 0);
+        UNITS_SetOverlay(hUnit, nLocal12, 0);
     }
     return 1;
 }

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Frenzy's blow at one target; tells whether it hit.
+#include "D2Common/CmnAccess.h"
+
 struct UNIT;
 struct D2DamageStrc;
 struct D2GameStrc
@@ -79,8 +82,6 @@ struct D2DamageStrc
     ~D2DamageStrc();   // 0x0000000140BC19B0
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void sub_00000001409F7A00(UNIT*, void*);   // 0x00000001409F7A00
 unsigned short sub_0000000140C1EC00(D2GameStrc*, UNIT*, UNIT*, int, unsigned char, int);   // 0x0000000140C1EC00
 int sub_00000001409D68B0(UNIT*, int, int);   // 0x00000001409D68B0
@@ -108,10 +109,10 @@ int SKILLS_RollFrenzyDamage(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int 
         tDamage.tHead.n00 |= ptSkillsTxt->dwHitFlags;
         if (ptSkillsTxt->dwHitClass)
             tDamage.tTail.nHitClass = ptSkillsTxt->dwHitClass;
-        tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+        tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
         if (ptSkillsTxt->n284 > 0)
         {
-            tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[3], nSkillId, nSkillLevel);
+            tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwCalc[3], nSkillId, nSkillLevel);
             if (tDamage.tTail.n34 > 0)
                 tDamage.tTail.b31 = ptSkillsTxt->n284;
         }

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct Object_140A3EBC0;
@@ -54,10 +57,9 @@ extern Object_140DA27D0 sgQuestInit[];   // 0x00000001499D8730
 extern int g_00000001499D8BD0;   // 0x00000001499D8BD0
 extern int g_00000001499D8BD4;   // 0x00000001499D8BD4
 extern char g_00000001499D8BF0[];   // 0x00000001499D8BF0
-unsigned int SEED_RollRandomNumber(D2SeedStrc*);   // 0x00000001403A9280
-// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409A53E0();   // 0x00000001409A53E0
 void sub_0000000140A3EBC0(Object_140A3EBC0*);   // 0x0000000140A3EBC0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
 void* sub_0000000140BA5230(void*);   // 0x0000000140BA5230
 void sub_0000000140DA18F0(void*, void*, int, unsigned char);   // 0x0000000140DA18F0
@@ -80,8 +82,7 @@ void GAME_InitQuestManager(D2GameStrc* pArg1)
         pLocal1 = pLocal2;
         if (((Object_140D9B510*)sgQuestInit)[nLocal3].p00)
         {
-            void* pLocal4 = ((Object_140D9B510*)sgQuestInit)[nLocal3].p00;
-            ((void (*)(void*))pLocal4)(pLocal2);
+            ((void (*)(void*))(((Object_140D9B510*)sgQuestInit)[nLocal3].p00))(pLocal2);
         }
     }
     nLocal3 = 0;
@@ -98,8 +99,7 @@ void GAME_InitQuestManager(D2GameStrc* pArg1)
         pLocal1 = pLocal2;
         if (((Object_140D9B510_2*)g_00000001499D8BF0)[nLocal3].p00)
         {
-            void* pLocal5 = ((Object_140D9B510_2*)g_00000001499D8BF0)[nLocal3].p00;
-            ((void (*)(void*))pLocal5)(pLocal2);
+            ((void (*)(void*))(((Object_140D9B510_2*)g_00000001499D8BF0)[nLocal3].p00))(pLocal2);
         }
     }
     Object_140D9B510_3* pLocal6 = (Object_140D9B510_3*)sub_0000000140DA5050(sub_0000000141A00380());

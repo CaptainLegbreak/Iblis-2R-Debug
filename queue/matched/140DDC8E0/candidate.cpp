@@ -1,6 +1,7 @@
 // Tells a client about a missile: its class, place, frames and what it follows.
 #include "D2Assert.h"
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2SeedStrc;
 struct Object_140A3EC90;
@@ -81,18 +82,15 @@ struct D2MissilePacketStrc
 };
 #pragma pack(pop)
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140AF4F00(void*, int);   // 0x0000000140AF4F00
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 int MissileGetClassIdFromUnit(void*);   // 0x0000000140AF0B40
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409F5770(void*);   // 0x00000001409F5770
 int sub_00000001409F57A0(void*);   // 0x00000001409F57A0
 int MISSILE_GetFramesLeft(UNIT*);   // 0x0000000140AF0670
@@ -102,10 +100,12 @@ void* sub_0000000140AF7D60(UNIT*);   // 0x0000000140AF7D60
 void* sub_0000000140AF7F00(UNIT*);   // 0x0000000140AF7F00
 int sub_0000000140AF3FC0(UNIT*);   // 0x0000000140AF3FC0
 unsigned char sub_0000000140AF3E20(UNIT* hMissile);   // 0x0000000140AF3E20
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140A3EC90(Object_140A3EC90*, int*, int*);   // 0x0000000140A3EC90
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 void* sub_0000000140AF4980(UNIT*);   // 0x0000000140AF4980
 void sub_0000000140C79E60(D2ClientStrc* ptClient, D2MissilePacketStrc* ptPacket);   // 0x0000000140C79E60
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140DDC8E0
 void MISSILES_SyncToClient(D2ClientStrc* ptClient, D2GameStrc* ptGame, UNIT* hMissile, int bDelta)
@@ -118,7 +118,7 @@ void MISSILES_SyncToClient(D2ClientStrc* ptClient, D2GameStrc* ptGame, UNIT* hMi
     if (!hOwner)
         return;
 #line 585 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\Missiles.cpp"
-    D2MissilesTxt* ptStats = (D2MissilesTxt*)sub_00000001403A81B0(ptGame->gameVersion, UnitGetClassEx(hMissile, __FILE__, __LINE__));
+    D2MissilesTxt* ptStats = (D2MissilesTxt*)((Record_1400C5F30*)DataTables_GetMissileTxt(ptGame->gameVersion, UnitGetClassEx(hMissile, __FILE__, __LINE__)));
 #line 586 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\Missiles.cpp"
     D2_ASSERT(ptStats);
     if (!ptStats || (!(ptStats->an24[0] & gdwBitMasks[5]) && !((D2MissileUnitStrc*)hMissile)->bSync && !sub_0000000140AF4F00(hMissile, ptClient->n270)))

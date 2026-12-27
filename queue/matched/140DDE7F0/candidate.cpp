@@ -1,5 +1,6 @@
 // Sends the warlock's demons to a place or at a target, and marks the target with the skill's state.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct Object_140DE3AE0;
 struct D2SkillStrc;
@@ -57,7 +58,6 @@ struct D2PetOrderStrc
 };
 void sub_0000000140DE3AE0(D2GameStrc*, void*, UNIT*, Object_140DE3AE0*);   // 0x0000000140DE3AE0
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
@@ -66,15 +66,12 @@ int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140
 int D2GAME_GetXAndYFromTargetUnit(D2GameStrc*, UNIT*, int*, int*);   // 0x0000000140BF4070
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 int PATH_ComputeSquaredDistance(int, int, int, int);   // 0x00000001409EA270
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* DATATBLS_GetLevelsTxtRecord(unsigned char, int);   // 0x00000001409AF180
 int RoomGetLevelID(ROOM*);   // 0x000000014090C630
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409FE570(UNIT*, int, int, int);   // 0x00000001409FE570
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
 // iblis: differs the types here are placeholders, and the code is the same
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_0000000140C9D9E0(void*, void*, void*);   // 0x0000000140C9D9E0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
@@ -100,7 +97,7 @@ int sub_0000000140DDE7F0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (!hRoom)
         return 0;
     UNITS_SetUnitFlag40(hUnit, 1);
-    int nCount = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[1], nSkillId, nSkillLevel);
+    int nCount = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwCalc[1], nSkillId, nSkillLevel);
     if (nCount <= 0)
         return 0;
     int nX;
@@ -109,7 +106,7 @@ int sub_0000000140DDE7F0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         return 0;
     if (DungeonTestRoomTown((Room*)UnitGetRoom(hUnit)))
         return 0;
-    int nMaxSquare = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraRangeCalc, nSkillId, nSkillLevel) * sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraRangeCalc, nSkillId, nSkillLevel);
+    int nMaxSquare = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwAuraRangeCalc, nSkillId, nSkillLevel) * sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwAuraRangeCalc, nSkillId, nSkillLevel);
     int nSquare = PATH_ComputeSquaredDistance(UnitGetGameX(hUnit), UnitGetGameY(hUnit), nX, nY);
     if (nSquare > nMaxSquare)
         return 0;
@@ -155,7 +152,7 @@ int sub_0000000140DDE7F0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tOrder.nX = nX;
     tOrder.nY = nY;
     tOrder.nCount = nCount;
-    tOrder.b14 = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[0], nSkillId, nSkillLevel) != 0;
+    tOrder.b14 = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwCalc[0], nSkillId, nSkillLevel) != 0;
     tOrder.ptSkill = ptSkill;
     int nPetType = ptSkill->bPetType;
     if (nPetType > 0 && nPetType < DataTablesGetNumPetTypes(ptGame->gameVersion))
@@ -176,7 +173,7 @@ int sub_0000000140DDE7F0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         tCurse.hUnit = hTarget;
         tCurse.nSkillId = nSkillId;
         tCurse.nSkillLevel = nSkillLevel;
-        tCurse.nLength = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
+        tCurse.nLength = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
         tCurse.nStat = -1;
         tCurse.nValue = 0;
         tCurse.nState = ptSkill->wAuraTargetState;

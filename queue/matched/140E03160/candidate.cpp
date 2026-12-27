@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2AiControlStrc;
 struct D2GameStrc;
@@ -47,26 +51,17 @@ struct D2GameStrc
     void* ap1D8[1];                         // 0x1D8
 };
 
-void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-short sub_00000001403A8E10(unsigned char, unsigned int);   // 0x00000001403A8E10
-// iblis: differs the types here are placeholders, and the code is the same
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140618670(void*);   // 0x0000000140618670
-MonsterData* UnitGetMonsterData(UNIT*);   // 0x0000000140618EF0
 int DataTablesGetNumMonUniqueMods(unsigned char);   // 0x00000001406962B0
 void sub_0000000140910DA0(void*, int, void*, void*);   // 0x0000000140910DA0
 void sub_00000001409F3DB0(void*, int);   // 0x00000001409F3DB0
 // iblis: differs the types here are placeholders, and the code is the same
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void sub_00000001409F4720(UNIT*, int);   // 0x00000001409F4720
 void sub_00000001409F47E0(UNIT*, int);   // 0x00000001409F47E0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 bool sub_0000000140ADC090(void*);   // 0x0000000140ADC090
 // iblis: differs the types here are placeholders, and the code is the same
-D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
 void* sub_0000000140C18070(void*);   // 0x0000000140C18070
 void ITEMMODE_ServerStatlistCallback(void*, void*, void*, int, int, int);   // 0x0000000140C61690
 // iblis: differs the types here are placeholders, and the code is the same
@@ -83,7 +78,6 @@ void sub_0000000140CAA350(UNIT*, Object_140CAA350*, unsigned short);   // 0x0000
 void sub_0000000140CC00A0(void*, void*, void*, int);   // 0x0000000140CC00A0
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140CC42A0(void*);   // 0x0000000140CC42A0
-void sub_0000000140D865D0(UNIT*, unsigned char, unsigned char);   // 0x0000000140D865D0
 void* sub_0000000140D89DC0(D2MonsterRegionListStrc*, ROOM*, UNIT*);   // 0x0000000140D89DC0
 void sub_0000000140D9D600(D2GameStrc*, void*, ROOM*, int);   // 0x0000000140D9D600
 // iblis: differs the types here are placeholders, and the code is the same
@@ -108,12 +102,12 @@ void sub_0000000140E03160(D2GameStrc* pArg1, ROOM* pArg2, UNIT* pArg3, int nArg4
     sub_00000001409F47E0(pArg3, 1);
     sub_00000001409F4720(pArg3, 1);
     sub_0000000140C94D70(pArg1, pArg3);
-    MonsterData* pLocal3 = UnitGetMonsterData(pArg3);
+    MonsterData* pLocal3 = ((MonsterData*)UnitGetMonsterData(pArg3));
     pLocal3->p30 = sub_0000000140CC42A0(pArg1);
     pLocal3->p38 = sub_0000000140C18070(pArg1);
     int nLocal4 = UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp", 412);
     unsigned char nLocal5 = pArg1->gameVersion;
-    pLocal3->p00 = sub_00000001403A85A0(nLocal5, nLocal4);
+    pLocal3->p00 = ((void*)DATATBLS_GetMonStatsTxtRecord(nLocal5, nLocal4));
     if (nLocal2)
     {
         for (long long nLocal6 = 0; (unsigned long long)nLocal6 < (unsigned long long)sub_0000000140DD8F70(pArg5->p08 + 1); ++nLocal6)
@@ -132,15 +126,15 @@ void sub_0000000140E03160(D2GameStrc* pArg1, ROOM* pArg2, UNIT* pArg3, int nArg4
         unsigned char nLocal12 = pArg1->gameVersion;
         unsigned char nLocal13;
         unsigned char nLocal14;
-        switch (sub_00000001403A8E10(nLocal12, nLocal11))
+        switch (sub_00000001403A8E10(nLocal12, (int)nLocal11))
         {
         case 312:
-            nLocal14 = sub_0000000140491090(UNITS_GetSeed(pArg3), 4);
+            nLocal14 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg3)), 4);
             sub_0000000140D865D0(pArg3, 10, nLocal14);
             sub_0000000140D865D0(pArg3, 11, nLocal14);
             break;
         case 311:
-            nLocal13 = sub_0000000140491090(UNITS_GetSeed(pArg3), 4);
+            nLocal13 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg3)), 4);
             sub_0000000140D865D0(pArg3, 10, nLocal13);
         }
     }
@@ -181,9 +175,9 @@ void sub_0000000140E03160(D2GameStrc* pArg1, ROOM* pArg2, UNIT* pArg3, int nArg4
     sub_0000000140C9A960(pArg3);
     int nLocal22 = UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp", 484);
     unsigned char nLocal23 = pArg1->gameVersion;
-    Object_140E03160_2* pLocal24 = (Object_140E03160_2*)sub_00000001403A83B0(nLocal23, nLocal22);
+    Object_140E03160_2* pLocal24 = (Object_140E03160_2*)((void*)sub_00000001403A83B0(nLocal23, nLocal22));
     if (pLocal24 && pLocal24->n126 > 0 && pLocal24->n126 < DataTablesGetNumMonUniqueMods(pArg1->gameVersion))
-        sub_0000000140CA9D20((D2GameStrc*)pArg1, pArg3, pLocal24->n126, 0);
+        sub_0000000140CA9D20(pArg1, pArg3, pLocal24->n126, 0);
     if (sub_0000000140ADC090(pArg3))
     {
         if (nLocal2)

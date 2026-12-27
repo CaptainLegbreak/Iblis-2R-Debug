@@ -1,5 +1,6 @@
 // Writes down everything about one unit for the debug tools: place, numbers, states, what it wears, its party and its pets.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2InventoryStrc;
 struct ROOM;
@@ -11,7 +12,7 @@ struct D2GameStrc
     char _unk0x000[0x106];
     unsigned char gameVersion;              // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                        // 0x170
 };
 struct D2DrlgRoomStrc
 {
@@ -87,10 +88,7 @@ void sub_0000000140D77FF0(D2GameStrc*, UNIT*, void (*)(D2GameStrc*, UNIT*, UNIT*
 // iblis: differs the records it takes are written out in this unit
 
 UNIT* SUNIT_GetServerUnit(D2GameStrc*, int, int);   // 0x0000000140C99C80
-// iblis: differs the records it takes are written out in this unit
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned int UnitGetMode(const UNIT*);   // 0x00000001409F3EF0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int RoomGetLevelID(void*);   // 0x000000014090C630
@@ -115,7 +113,6 @@ D2InventoryStrc* UNITS_GetInventory(UNIT*, char const*, int);   // 0x00000001409
 UNIT* sub_0000000140A6C8B0(void*, int);   // 0x0000000140A6C8B0
 // iblis: differs the records it takes are written out in this unit
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 int ITEMSDataTestFlagsDebug(UNIT*, int, int, const char*);   // 0x0000000140A40170
 // iblis: differs the records it takes are written out in this unit
 UNIT* AIGENERAL_GetMinionOwner(UNIT*);   // 0x0000000140CC44A0
@@ -194,7 +191,7 @@ void sub_0000000140DAAB80_WriteUnit(D2GameStrc* ptGame, D2DebugWriter& tWriter, 
                 {
                     int nExpireFrame = sub_0000000140914A00(ptStateList);
                     if (nExpireFrame > 0)
-                        tWriter.WriteInt("State#FramesLeft", nExpireFrame - ptGame->dwGameFrame, nStates);
+                        tWriter.WriteInt("State#FramesLeft", nExpireFrame - ptGame->nFrame, nStates);
                     D2StatArray tStateStats;
                     int nStateStats = StatsGetStatsInList(ptStateList, tStateStats.data(), (int)tStateStats.size());
                     if (nStateStats > 0)

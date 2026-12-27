@@ -1,6 +1,7 @@
 // Raise Skeleton: makes a skeleton of the corpse the necromancer points at; its look goes with the monster's.
 #include "D2Assert.h"
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2UnitStrc;
 struct UNIT;
@@ -50,15 +51,9 @@ UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
 int SkillsCheckRaisableCorpse(void*, int);   // 0x00000001409D7C20
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E31090(D2GameStrc*, UNIT*, int, int);   // 0x0000000140E31090
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_0000000140BF38C0(UNIT*, int, int, int, void*, void*, void*);   // 0x0000000140BF38C0
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 void* sub_00000001408ED390(unsigned char, int);   // 0x00000001408ED390
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void sub_0000000140BF7F10(UNIT*);   // 0x0000000140BF7F10
 void DUNGEON_AllocDrlgDelete(ROOM*, int, int);   // 0x000000014090CBB0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
@@ -103,14 +98,14 @@ int sub_0000000140E2C5F0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     int nX = UnitGetGameX(hCorpse);
     int nY = UnitGetGameY(hCorpse);
 #line 1643 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    D2MonStatsTxt* ptMonStatsTxt = (D2MonStatsTxt*)sub_00000001403A85A0(ptGame->gameVersion, UnitGetClassEx(hCorpse, __FILE__, __LINE__));
+    D2MonStatsTxt* ptMonStatsTxt = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(ptGame->gameVersion, UnitGetClassEx(hCorpse, __FILE__, __LINE__)));
     D2MonStats2Txt* ptMonStats2Txt = (D2MonStats2Txt*)sub_00000001408ED390(ptGame->gameVersion, ptMonStatsTxt->wMonStatsEx);
     int nHeight = ptMonStats2Txt->nHeight;
     if (UnitGetType(hCorpse) == 1)
         sub_0000000140BF7F10(hCorpse);
 #line 1653 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
     DUNGEON_AllocDrlgDelete(UnitGetRoom(hCorpse), UnitGetType(hCorpse), UnitGetIdEx(hCorpse, __FILE__, __LINE__));
-    sub_0000000140C98F80((D2GameStrc*)ptGame, (D2UnitStrc*)hCorpse);
+    sub_0000000140C98F80(ptGame, (D2UnitStrc*)hCorpse);
     D2SummonStrc tSummon;
     memset(&tSummon, 0, sizeof(tSummon));
     tSummon.nFlags = 1;
@@ -121,7 +116,7 @@ int sub_0000000140E2C5F0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tSummon.nX = nX;
     tSummon.nY = nY;
     tSummon.nPetType = nType;
-    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwPetMax, nSkillId, nSkillLevel);
+    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwPetMax, nSkillId, nSkillLevel);
     UNIT* hPet = (UNIT*)sub_0000000140BF2F90(ptGame, &tSummon);
     if (!hPet)
         return 0;

@@ -1,6 +1,7 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnRand.h"
 
 typedef int (*Fn_140D95230)(void*, void*, void*);
 struct Object_140D95230;
@@ -32,8 +33,6 @@ struct Object_140D95230
 };
 
 extern Object_140D95230_3 g_00000001499D7810[];   // 0x00000001499D7810
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 void* sub_000000014090B9F0(void*, void*);   // 0x000000014090B9F0
 // iblis: differs the types here are placeholders, and the code is the same
@@ -46,7 +45,7 @@ int sub_0000000140D95230(D2GameStrc* pArg1, void* pArg2, Object_140D95230* pArg3
     if (pArg3->n08 >= pArg3->n0C * 10)
     {
         void* pLocal1 = sub_0000000140D99D20(pArg1, pArg2);
-        int nLocal2 = sub_0000000140491090(pLocal1, 100);
+        int nLocal2 = sub_0000000140491090((D2SeedStrc*)pLocal1, 100);
         int nLocal3 = 0;
         if (pArg3->n04 > pArg3->n08 / 2)
             nLocal3 = 5;

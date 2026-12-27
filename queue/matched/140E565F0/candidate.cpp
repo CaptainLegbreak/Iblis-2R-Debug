@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct UNIT;
@@ -15,7 +17,6 @@ struct D2SkillsTxt
     int an190[1];                           // 0x190
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
@@ -36,7 +37,7 @@ int sub_0000000140E565F0(D2GameStrc* ptGame, UNIT* pArg2, int nArg3, int nArg4)
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ptGame->gameVersion))
         return 0;
     UNITS_SetUnitFlag40(pArg2, 1);
-    int nLocal2 = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)pArg2, pLocal1->an190[0], nArg3, nArg4);
+    int nLocal2 = sub_0000000140AE7590(ptGame->gameVersion, pArg2, pLocal1->an190[0], nArg3, nArg4);
     if (nLocal2 <= 0)
         return 0;
     return sub_0000000140E59890(ptGame, pArg2, nLocal2, nMissile, nArg3, nArg4, 0);

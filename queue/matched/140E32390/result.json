@@ -4,6 +4,10 @@
  "target": "SKILLS_RelocateRevivedTarget",
  "problems": [],
  "functions_verified": [
+  "0x0000000140389360",
+  "0x0000000140389CE0",
+  "0x0000000140391D20",
+  "0x0000000140391DF0",
   "0x0000000140E32390"
  ],
  "imports": {},
@@ -17,5 +21,22 @@
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-25 06:44:24"
+ "verified": "2026-12-25 06:44:24",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2d-q7x4",
+   "verified": "2026-12-27 11:44:46",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x0000000140389360",
+    "0x0000000140389CE0",
+    "0x0000000140391D20",
+    "0x0000000140391DF0",
+    "0x0000000140E32390"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

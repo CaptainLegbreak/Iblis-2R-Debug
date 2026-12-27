@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // An assert whose text uses names this unit does not have: the text is given beside the condition.
 #define D2_ASSERT_TEXT(expr, text) \
@@ -26,7 +28,6 @@ struct D2SkillsTxt
     short nA0;                              // 0xA0
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 void sub_00000001409147C0(unsigned char, void*);   // 0x00000001409147C0
@@ -39,7 +40,6 @@ void PATH_SetFootprintCollisionMask(D2DynamicPathStrc*, int);   // 0x00000001409
 void sub_00000001409E9450(D2DynamicPathStrc*, int);   // 0x00000001409E9450
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E9F90(UNIT*);   // 0x00000001409E9F90
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void COLLISION_ResetMaskWithPattern(ROOM*, int, int, int, int);   // 0x0000000140A36170

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 enum class E8 : unsigned char {};
 struct D2ClientStrc;
@@ -24,15 +27,12 @@ struct Object_140D9BD00_1
     void* _unk0x20[4];
 };
 
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* UnitGetQuestEventList(UNIT*);   // 0x00000001409F4A60
 bool MonsterUniqueTestFlag(UNIT*, unsigned short);   // 0x0000000140A80620
 int MonsterGetBossHcIdx(UNIT*);   // 0x0000000140A80850
 UNIT* CLIENTS_GetPlayerFromClient(D2ClientStrc*, int);   // 0x0000000140C82910
 void* sub_0000000140C83BB0(void*);   // 0x0000000140C83BB0
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
-int sub_0000000140CBE030(unsigned char, int);   // 0x0000000140CBE030
 void sub_0000000140CC4520(UNIT*, int*, int*);   // 0x0000000140CC4520
 void sub_0000000140DA1AE0(Object_140DA1AE0*, unsigned char);   // 0x0000000140DA1AE0
 

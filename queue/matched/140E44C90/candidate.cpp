@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Puts a shout's or curse's state on the target when the blow landed, or the skill's own state on the unit.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct Game;
 struct UNIT;
@@ -73,7 +75,6 @@ struct D2DamageStrc
     ~D2DamageStrc();   // 0x0000000140BC19B0
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 bool sub_0000000140E44A30(Game*, UNIT*, int, int, int);   // 0x0000000140E44A30
 // iblis: differs the types here are placeholders, and the code is the same
@@ -92,7 +93,7 @@ bool sub_0000000140E44C90(D2GameStrc* ptGame, UNIT* unit, UNIT* target, int nSki
         D2_ASSERT(target);
         if (!target)
             return false;
-        if (sub_0000000140E44A30((Game*)ptGame, (UNIT*)target, skillData->wAuraTargetState, nSkillId, nSkillLevel))
+        if (sub_0000000140E44A30((Game*)ptGame, target, skillData->wAuraTargetState, nSkillId, nSkillLevel))
             return true;
     }
     if (skillData->wAuraState > 0 && skillData->wAuraState < DataTablesGetNumStates(ptGame->gameVersion))
@@ -101,7 +102,7 @@ bool sub_0000000140E44C90(D2GameStrc* ptGame, UNIT* unit, UNIT* target, int nSki
         D2_ASSERT(unit);
         if (!unit)
             return false;
-        if (sub_0000000140E44A30((Game*)ptGame, (UNIT*)unit, skillData->wAuraState, nSkillId, nSkillLevel))
+        if (sub_0000000140E44A30((Game*)ptGame, unit, skillData->wAuraState, nSkillId, nSkillLevel))
             return true;
     }
     return false;

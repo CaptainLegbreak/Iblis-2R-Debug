@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // A paladin's aura each time it pulses: its stats for the party around, its strike for the enemies, its mana from the unit.
 #include "D2Assert.h"
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 struct D2GameStrc
@@ -50,14 +52,12 @@ int sub_0000000140E3A5A0(D2AuraPulseStrc*, UNIT*);   // 0x0000000140E3A5A0
 int sub_0000000140E3C000(D2AuraHitStrc*, UNIT*);   // 0x0000000140E3C000
 // iblis: differs the types here are placeholders, and the code is the same
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 int SKILLS_GetManaCosts(unsigned char, int, int);   // 0x00000001409D69B0
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_0000000140BF8520(void*, void*, void*, int, int);   // 0x0000000140BF8520
 // iblis: differs the types here are placeholders, and the code is the same
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BF3D20(D2GameStrc* ptGame, UNIT* hUnit, void* pfnCallback, void* pArgs);   // 0x0000000140BF3D20
@@ -96,7 +96,7 @@ int sub_0000000140E39F00(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         int nStat = ptSkill->anPassiveStat[i];
         tPulse.anStat[i] = nStat;
         if (nStat >= 0 && (UnitGetType(hUnit) != 0 || nMana >= nManaCost))
-            tPulse.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->anPassiveCalc[i], nSkillId, nSkillLevel);
+            tPulse.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->anPassiveCalc[i], nSkillId, nSkillLevel);
     }
     sub_0000000140BF3D20(ptGame, hUnit, (void*)&sub_0000000140E3A5A0, &tPulse);
     if (!sub_0000000140E3AFE0(hUnit))
@@ -105,7 +105,7 @@ int sub_0000000140E39F00(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tHit.nSkillId = nSkillId;
     tHit.nSkillLevel = nSkillLevel;
     tHit.nCastId = GetUnitCastId(hUnit);
-    int nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraRangeCalc, nSkillId, nSkillLevel);
+    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwAuraRangeCalc, nSkillId, nSkillLevel);
     if (!sub_0000000140BF4C70(ptGame, hUnit, (D2SkillsTxt*)ptSkill, nSkillId, nSkillLevel))
 #line 2079 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
         sub_0000000140BF3D90(ptGame, hUnit, 0, 0, nRange, ptSkill->dwAuraFilter, (void*)&sub_0000000140E3C000, &tHit, 1, (void*)__FILE__, __LINE__);

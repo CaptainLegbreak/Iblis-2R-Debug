@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // An assert whose text uses names this unit does not have: the text is given beside the condition.
 #define D2_ASSERT_TEXT(expr, text) \
@@ -52,12 +54,10 @@ struct D2SkillStrc
     int n28;                                // 0x28
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
 // iblis: differs the types here are placeholders, and the code is the same
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void sub_00000001409F5610(void*, int);   // 0x00000001409F5610
 // iblis: differs the types here are placeholders, and the code is the same
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
@@ -87,7 +87,7 @@ int sub_0000000140E22670(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, i
     if (!pLocal4)
         return 0;
     D2SkillStrc* pLocal5 = pLocal4;
-    int nLocal6 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal1->a190[0], nArg3, nArg4);
+    int nLocal6 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal1->a190[0], nArg3, nArg4);
     nLocal6 = nLocal6 < 1 ? 1 : nLocal6;
     Object_14057F5D0 tLocal7;
     sub_000000014057F5D0(&tLocal7);

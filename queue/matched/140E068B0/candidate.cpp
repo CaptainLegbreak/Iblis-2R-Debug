@@ -1,4 +1,6 @@
 // A monster becomes a player's hireling: the old one goes, and it gets its name, level and skills.
+#include "D2Common/CmnAccess.h"
+
 struct D2ClientStrc;
 struct D2UnitStrc;
 struct Object_140CAB2E0;
@@ -47,7 +49,6 @@ struct D2PetInfoStrc
     int nId;                                // 0x08
 };
 
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void sub_00000001409F45B0(void*, int);   // 0x00000001409F45B0
 void sub_00000001409F5930(UNIT* hUnit, int bSet);   // 0x00000001409F5930
 // iblis: differs the records it takes are written out in this unit
@@ -80,7 +81,6 @@ void MONSTERAI_UpdateMercStatsAndSkills(D2GameStrc* ptGame, UNIT* hPlayer, UNIT*
 // iblis: differs the records it takes are written out in this unit
 void sub_0000000140E07820(D2GameStrc*, UNIT*, int);   // 0x0000000140E07820
 void sub_0000000140CA9D20(Object_140CAB2E0*, UNIT*, int, int);   // 0x0000000140CA9D20
-void sub_0000000140D865D0(UNIT*, unsigned char, unsigned char);   // 0x0000000140D865D0
 
 // 0x0000000140E068B0
 void MONSTERAI_AssignHireling(D2GameStrc* ptGame, UNIT* hPlayer, UNIT* hMerc, unsigned short wHireling, D2HirelingStrc* ptHireling, int bKeepTarget)
@@ -108,7 +108,7 @@ void MONSTERAI_AssignHireling(D2GameStrc* ptGame, UNIT* hPlayer, UNIT* hMerc, un
         sub_0000000140D76B60((D2GameStrc *)ptGame, hPlayer, UnitGetIdEx(hOldMerc, __FILE__, __LINE__), 0);
 #line 91 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterAI.cpp"
         sub_000000014090CBB0(UnitGetRoom(hOldMerc), 1, UnitGetIdEx(hOldMerc, __FILE__, __LINE__));
-        sub_0000000140C98F80((D2GameStrc*)ptGame, (D2UnitStrc*)hOldMerc);
+        sub_0000000140C98F80(ptGame, (D2UnitStrc*)hOldMerc);
     }
     D2PetInfoStrc tPetInfo;
     tPetInfo.nSeed = ptHireling->nSeed;

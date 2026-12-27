@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Dresses a pet: one item for each group its equipment record lists, or a copy of what its owner wears there.
 #include "D2Assert.h"
+#include "D2Common/CmnRand.h"
 
 struct D2InventoryStrc;
 struct D2SeedStrc;
@@ -35,12 +37,13 @@ int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 D2MonEquipTxt* sub_0000000140E55340(unsigned char nVersion, int nClassId);   // 0x0000000140E55340
-D2InventoryStrc* UnitGetInventoryEx(UNIT*, char const*, int);   // 0x00000001409F4B40
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
+D2InventoryStrc* UNITS_GetInventory(UNIT*, char const*, int);   // 0x00000001409F4B40
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 void* sub_0000000140A6C8B0(void*, int);   // 0x0000000140A6C8B0
 int sub_0000000140A41D30(UNIT*);   // 0x0000000140A41D30
 void sub_0000000140E045F0(D2GameStrc* ptGame, UNIT* hUnit, D2PetItemStrc* ptPetItem, int nItemLevel, int nQuality);   // 0x0000000140E045F0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E47680
 void sub_0000000140E47680(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hPet, int nSkillId, int nSkillLevel, int nItemLevel, int bOnInit)
@@ -57,7 +60,7 @@ void sub_0000000140E47680(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hPet, int nSkil
     if (bOnInit && !ptMonEquipTxt->bOnInit)
         return;
 #line 2342 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAss.cpp"
-    void* hInventory = UnitGetInventoryEx(hPet, __FILE__, __LINE__);
+    void* hInventory = UNITS_GetInventory(hPet, __FILE__, __LINE__);
     if (!hInventory)
         return;
     while (ptMonEquipTxt->wMonster == nClassId && ptMonEquipTxt->wLevel > nSkillLevel)
@@ -77,7 +80,7 @@ void sub_0000000140E47680(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hPet, int nSkil
             goto Next;
         }
         {
-            int nItem = sub_0000000140491090(UNITS_GetSeed(hPet), count);
+            int nItem = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(hPet)), count);
             int nBodyLoc = ptMonEquipTxt->abBodyLoc[nItem];
             if (hInventory && sub_0000000140A6C8B0(hInventory, nBodyLoc))
             {
@@ -90,7 +93,7 @@ void sub_0000000140E47680(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hPet, int nSkil
             if (dwItemCode == 0x20202020 && hUnit)
             {
 #line 2385 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAss.cpp"
-                void* hOwnerInventory = UnitGetInventoryEx(hUnit, __FILE__, __LINE__);
+                void* hOwnerInventory = UNITS_GetInventory(hUnit, __FILE__, __LINE__);
                 if (!hOwnerInventory)
                 {
                     goto Next;

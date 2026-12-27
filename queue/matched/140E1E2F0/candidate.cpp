@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct D2SkillStrc;
@@ -22,12 +25,8 @@ struct D2SkillStrc
     int nParam1;                            // 0x24
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 int PATH_ComputeSquaredDistance(int, int, int, int);   // 0x00000001409EA270
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
@@ -45,7 +44,7 @@ int sub_0000000140E1E2F0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg3);
     if (!pLocal2)
         return 0;
-    int nLocal3 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal2->dwAuraRangeCalc, nArg3, nArg4);
+    int nLocal3 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal2->dwAuraRangeCalc, nArg3, nArg4);
     nLocal3 *= nLocal3;
     int nLocal4 = UnitGetGameY(pLocal1);
     int nLocal5 = UnitGetGameX(pLocal1);

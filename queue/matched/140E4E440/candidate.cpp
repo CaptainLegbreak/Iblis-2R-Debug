@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // An assert whose text uses names this unit does not have: the text is given beside the condition.
 #define D2_ASSERT_TEXT(expr, text) \
@@ -28,13 +30,11 @@ struct D2SkillsTxt
     unsigned char n284;                     // 0x284
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
 int sub_0000000140899E90(unsigned char, int);   // 0x0000000140899E90
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int sub_0000000140BF1F90(void*, void*, int, int);   // 0x0000000140BF1F90
 // iblis: differs this caller does not show the class behind the pointer
 

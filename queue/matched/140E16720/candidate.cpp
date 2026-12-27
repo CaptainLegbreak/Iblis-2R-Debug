@@ -1,6 +1,8 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
+#include "D2Common/CmnAccess.h"
+
 typedef void (*Fn_140E16720)(void*);
 struct D2GameStrc;
 struct D2QuestDataStrc;
@@ -52,7 +54,7 @@ struct Object_140E16610_1
 struct D2GameStrc
 {
     char _unk0x00[0x104];
-    unsigned char nDifficulty;              // 0x104
+    unsigned char bDifficultyLevel;              // 0x104
 };
 struct D2QuestDataStrc
 {
@@ -60,21 +62,25 @@ struct D2QuestDataStrc
     Fn_140E16720 p308;                      // 0x308
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int STATLIST_GetUnitBaseStat(UNIT*, int, unsigned short);   // 0x0000000140912920
 int sub_00000001409A5180(void*, int, int);   // 0x00000001409A5180
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409A5220(void*, int, int);   // 0x00000001409A5220
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* sub_0000000140BC9360(void*, void*);   // 0x0000000140BC9360
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C98E50(int, int, int, int, D2GameStrc*, UNIT*, unsigned short, int, int, void*);   // 0x0000000140C98E50
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* SUNIT_IterateUnitsOfType(D2GameStrc*, int, void*, int(*)(D2GameStrc*,UNIT*,void*));   // 0x0000000140C9B880
+// iblis: differs the types here are placeholders, and the code is the same
 D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc*, int);   // 0x0000000140D9F660
 void QUESTS_CreateTimer(Quest*, void*, int);   // 0x0000000140D9F7B0
 void QUESTS_UnitIterate(D2QuestDataStrc*, int, UNIT*, int(*)(D2GameStrc*,UNIT*,void*), bool);   // 0x0000000140DA0340
 void QUESTS_StateDebug(D2QuestDataStrc*, int, char const*, int);   // 0x0000000140DA06A0
-void* sub_0000000140DA1180(void*, unsigned char);   // 0x0000000140DA1180
+// iblis: differs the types here are placeholders, and the code is the same
+void* QUESTS_TriggerFX(void*, unsigned char);   // 0x0000000140DA1180
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140E150D0(Game*, Object_140E150D0_1*);   // 0x0000000140E150D0
 int sub_0000000140E15290(void*, void*, void*);   // 0x0000000140E15290
 void sub_0000000140E16080(void*, void*);   // 0x0000000140E16080
@@ -114,7 +120,7 @@ void sub_0000000140E16720(Quest* pArg1, Object_140E16610_1* pArg2)
             return;
         }
         sub_0000000140E16610((Object_140E16610*)pLocal1, pArg2, nLocal3);
-        sub_0000000140DA1180(pLocal1->p08, 18);
+        QUESTS_TriggerFX(pLocal1->p08, 18);
         --pLocal2->n44;
         if (pLocal2->n44 == 0)
         {
@@ -124,7 +130,7 @@ void sub_0000000140E16720(Quest* pArg1, Object_140E16610_1* pArg2)
                 if (pArg2->p18)
                 {
                     void* pLocal4 = sub_0000000140BC9360(pLocal1->p08, pArg2->p18);
-                    if (!sub_00000001409A5180(pLocal4, 39, 0) && STATLIST_GetUnitBaseStat(pArg2->p18, 12, 0) >= (pLocal1->p08->nDifficulty + 1) * 20)
+                    if (!sub_00000001409A5180(pLocal4, 39, 0) && STATLIST_GetUnitBaseStat(pArg2->p18, 12, 0) >= (pLocal1->p08->bDifficultyLevel + 1) * 20)
                     {
                         sub_00000001409A5220(pLocal4, 39, 0);
                         sub_00000001409A5220(pLocal4, 39, 13);

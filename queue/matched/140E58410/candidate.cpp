@@ -1,5 +1,6 @@
 // Hurricane each time it blows: strikes what is around the unit and sets its next event; ends in town.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2StatListStrc;
 struct D2UnitStrc;
@@ -102,8 +103,6 @@ struct D2OptionalAreaStrc
 };
 extern const NullOptStrc g_0000000145D6DC03;   // 0x0000000145D6DC03
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
@@ -169,7 +168,7 @@ int sub_0000000140E58410(D2GameStrc* ptGame, UNIT* hUnit, int nSkill, int nLevel
             return 0;
         }
     }
-    nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraRangeCalc, nSkill, nLevel);
+    nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwAuraRangeCalc, nSkill, nLevel);
     if (nRange <= 0)
     {
         EVENT_DeleteEvent(ptGame, hUnit, 5, nSkill);

@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "Fog/NarrowCast.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -36,7 +38,6 @@ struct Class_14098BBE0
     void* operator[](void*);   // 0x000000014098BBE0
     void* _unk0x00[1];
 };
-int sub_0000000140382210(void*);   // 0x0000000140382210
 D2ItemsTable const* DATATBLS_GetItemsTable(unsigned char);   // 0x000000014095DFF0
 void* sub_00000001409A1B90(void*);   // 0x00000001409A1B90
 int sub_0000000140A20210(void*, int);   // 0x0000000140A20210
@@ -49,7 +50,7 @@ int PLRTRADE_RollRandomItemClassOfSameType(D2GameStrc* pArg1, int nArg2, int nAr
     Object_140DB6B20_1* ptItemStats = (Object_140DB6B20_1*)DATATBLS_GetItemsTable(pArg1->gameVersion);
 #line 653 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"
     D2_ASSERT_TEXT(ptItemStats, "ptItemStats");
-    int nLocal4 = sub_0000000140382210(sub_00000001409A1B90(&ptItemStats->n00));
+    int nLocal4 = sub_0000000140382210((unsigned long long)(sub_00000001409A1B90(&ptItemStats->n00)));
     void* pLocal5 = sub_0000000140BA5230(pArg1);
     unsigned int nLocal6 = sub_0000000140A20210(pLocal5, nLocal4);
     void* pLocal7 = !nLocal6 ? (void*)((char*)sub_00000001409A1B90(&ptItemStats->n00) - 1) : (void*)(unsigned long long)(nLocal6 - 1);
@@ -58,7 +59,7 @@ int PLRTRADE_RollRandomItemClassOfSameType(D2GameStrc* pArg1, int nArg2, int nAr
     unsigned short aLocal1[256];
     while ((void*)nLocal2 != pLocal7 && nLocal8 < 256)
     {
-        int nLocal9 = sub_0000000140382210((void*)nLocal2);
+        int nLocal9 = sub_0000000140382210((unsigned long long)((void*)nLocal2));
         unsigned char nLocal10 = pArg1->gameVersion;
         if (sub_0000000140A40E20(nLocal10, nLocal9, nArg3))
         {

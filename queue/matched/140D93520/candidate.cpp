@@ -1,5 +1,6 @@
 // Puts a chest by a room's other objects: which one it is goes by the act and the level.
 #include "D2Assert.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct ROOM;
@@ -16,8 +17,7 @@ struct D2GameStrc
 unsigned char DrlgGetActNum(unsigned char, int);   // 0x00000001409A5C40
 int RoomGetLevelID(void*);   // 0x000000014090C630
 D2SeedStrc* OBJRGN_GetObjectControlFromGame(D2GameStrc*, ROOM*);   // 0x0000000140D99D20
-// iblis: differs the records it takes are written out in this unit
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* sub_0000000140C98E50(int, int, int, int, D2GameStrc*, ROOM*, unsigned short, int, int, void*);   // 0x0000000140C98E50
 // iblis: differs the records it takes are written out in this unit
 

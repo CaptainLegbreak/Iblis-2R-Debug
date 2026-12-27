@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Uses up the corpse the unit points at and fires the skill's missile from it.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 struct D2GameStrc
@@ -15,9 +17,9 @@ struct D2SkillsTxt
     short wSrvMissileEx[2];                 // 0x68
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D7D60(UNIT* hUnit, int nArg2);   // 0x00000001409D7D60
 // iblis: differs its value is used here
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0

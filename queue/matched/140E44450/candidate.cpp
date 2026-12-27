@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct D2GameStrc;
@@ -19,33 +21,36 @@ struct D2SkillStrc
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;                 // 0x106
     char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
+    int nFrame;                        // 0x170
 };
 
-short sub_00000001403A8E10(unsigned char, unsigned int);   // 0x00000001403A8E10
-int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
 int sub_00000001409A27E0(void*, int, int);   // 0x00000001409A27E0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 void SKILLS_SetFlags(D2SkillStrc*, int);   // 0x00000001409D5F20
 int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
 void PATH_SetFootprintCollisionMask(D2DynamicPathStrc*, int);   // 0x00000001409E92C0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E9450(Object_1409E9450*, int);   // 0x00000001409E9450
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E9480(Object_1409E9480*, int);   // 0x00000001409E9480
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E9F90(UNIT*);   // 0x00000001409E9F90
 int sub_00000001409EAE00();   // 0x00000001409EAE00
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int UNITS_GetFrameCount(UNIT const*);   // 0x00000001409F5E30
 void UNITS_SetFrameCount(UNIT*, int);   // 0x00000001409F5E80
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void sub_00000001409F9160(void*, int);   // 0x00000001409F9160
+// iblis: differs the types here are placeholders, and the code is the same
 void COLLISION_ResetMaskWithPattern(ROOM*, int, int, int, int);   // 0x0000000140A36170
+// iblis: differs the types here are placeholders, and the code is the same
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 void sub_0000000140C9C6A0(D2GameStrc*, UNIT*, int);   // 0x0000000140C9C6A0
-void SUNIT_SetUninterruptable(UNIT*, int);   // 0x0000000140C9DDD0
+void SUNIT_EndStun(UNIT*, int);   // 0x0000000140C9DDD0
 void sub_0000000140DEECE0(UNIT*, unsigned int);   // 0x0000000140DEECE0
 int sub_0000000140E44280(void*, UNIT*, D2SkillStrc*, int, int);   // 0x0000000140E44280
 
@@ -72,8 +77,8 @@ int sub_0000000140E44450(D2GameStrc* pArg1, UNIT* pArg2, D2SkillStrc* pArg3)
     if (nLocal3 != 0)
     {
         int nLocal5 = sub_00000001403A8EA0(pArg2);
-        unsigned char nLocal6 = pArg1->nDataSet;
-        nLocal4 = sub_00000001403A8E10(nLocal6, nLocal5);
+        unsigned char nLocal6 = pArg1->gameVersion;
+        nLocal4 = sub_00000001403A8E10(nLocal6, (int)nLocal5);
     }
     else
         nLocal4 = -1;
@@ -103,9 +108,9 @@ int sub_0000000140E44450(D2GameStrc* pArg1, UNIT* pArg2, D2SkillStrc* pArg3)
             sub_00000001409E9480((Object_1409E9480*)hPath, sub_00000001409EAE00());
             SKILLS_SetFlags(pArg3, 512);
             EVENT_DeleteEvent(pArg1, pArg2, 1, 0);
-            EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 1, pArg1->dwGameFrame + 1, 0, 0, 0);
+            EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 1, pArg1->nFrame + 1, 0, 0, 0);
         }
-        SUNIT_SetUninterruptable(pArg2, 0);
+        SUNIT_EndStun(pArg2, 0);
         sub_0000000140DEECE0(pArg2, sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillBar.cpp", 0x82A));
         return 1;
     }

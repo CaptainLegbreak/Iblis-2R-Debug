@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -64,24 +66,17 @@ struct Object_140DD0050_6
     unsigned char a3C[1];
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int DataTablesGetMonsterCount(unsigned char);   // 0x00000001403A8560
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
 void sub_00000001409F3A00(void*, int, int);   // 0x00000001409F3A00
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void sub_00000001409F4550(void*, int);   // 0x00000001409F4550
 int UnitGetTargetListNo(UNIT*);   // 0x00000001409F5FB0
 int ITEMSDataTestFlagsDebug(UNIT*, int, int, void*);   // 0x0000000140A40170
 void sub_0000000140A42160(UNIT*, unsigned char*, unsigned char*);   // 0x0000000140A42160
 int sub_0000000140A45AB0(unsigned char, int);   // 0x0000000140A45AB0
 int sub_0000000140AE7590(unsigned char, void*, unsigned int, int, int);   // 0x0000000140AE7590
-D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
 int GameGetNextCastId(D2GameStrc*);   // 0x0000000140B99640
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BBFFF0(void*);   // 0x0000000140BBFFF0
@@ -198,7 +193,7 @@ int sub_0000000140DD0050(Object_140DD0050_1* pArg1, void* pArg2, Object_140DD005
             }
             sub_0000000140DD72F0(&tLocal4);
             sub_00000001409F3A00(pLocal22, (int)0x80000000, 1);
-            MonsterRegion_IncSpawnCount(&pArg1->n1D8, 0, pLocal22, ((Object_140DD0050_6*)sub_00000001403A85A0((unsigned char)pArg1->n106, nLocal9))->a3C[2] & ((int*)gdwBitMasks)[2] ? true : false);
+            MonsterRegion_IncSpawnCount(&pArg1->n1D8, 0, pLocal22, ((Object_140DD0050_6*)((void*)DATATBLS_GetMonStatsTxtRecord((unsigned char)pArg1->n106, nLocal9)))->a3C[2] & ((int*)gdwBitMasks)[2] ? true : false);
             sub_0000000140C9E540((UNIT*)pLocal22, 2, 1);
             sub_00000001409F4550(pLocal22, 1);
             int nLocal24 = SkillsGetLevel((UNIT*)pArg2, (Object_1409D5AE0*)pLocal7, 1, 0);

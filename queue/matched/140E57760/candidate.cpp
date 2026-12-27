@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Fire Claws: strikes the target with the skill's fire damage.
+#include "D2Common/CmnAccess.h"
+
 struct UNIT;
 struct D2DamageStrc;
 struct Object_140C25E40;
@@ -76,7 +79,6 @@ struct D2DamageStrc
     ~D2DamageStrc();   // 0x0000000140BC19B0
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
 // iblis: differs the types here are placeholders, and the code is the same
 unsigned short sub_0000000140BF8210(D2GameStrc*, UNIT*, UNIT*, const D2SkillsTxt*, int, int, D2DamageStrc*, int);   // 0x0000000140BF8210
@@ -104,7 +106,7 @@ int SKILLS_SrvSt58_FireClaws(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int 
         tDamage.tHead.n00 |= ptSkillsTxt->dwHitFlags;
         if (ptSkillsTxt->dwHitClass)
             tDamage.tTail.nHitClass = ptSkillsTxt->dwHitClass;
-        tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+        tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
         sub_0000000140C21650(ptGame, hUnit, hTarget, (Object_140C25E40*)&tDamage, 0, ptSkillsTxt->nSrcDamage);
         sub_0000000140BF1F90(hUnit, &tDamage, nSkillId, nSkillLevel);
     }

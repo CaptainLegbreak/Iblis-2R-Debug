@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // An assert whose text uses names this unit does not have: the text is given beside the condition.
 #define D2_ASSERT_TEXT(expr, text) \
@@ -33,13 +35,11 @@ struct D2SkillsTxt
     int an190[1];                           // 0x190
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumOverlays(unsigned char);   // 0x0000000140506D40
 int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void UNITS_SetOverlay(void*, unsigned int, int);   // 0x00000001409FFC40
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
@@ -69,7 +69,7 @@ void sub_0000000140E4DE70(D2GameStrc* pArg1, UNIT* pArg2, D2StatListStrc* pArg3,
     int nLocal6 = STATLIST_GetStatValue(nLocal2, pArg3, pLocal3->an74[0], 0);
     if (nLocal6 <= 0)
         return;
-    int nLocal7 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal3->an190[0], nLocal1, nLocal4);
+    int nLocal7 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal3->an190[0], nLocal1, nLocal4);
     pArg4->n1C = nLocal7 * nLocal6 + pArg4->n1C;
     UNIT* pLocal8 = SUNIT_GetTargetUnit(SUNIT_GetGameFromUnit(pArg2), pArg2);
     if (pLocal8 && pLocal3->n15E > 0 && pLocal3->n15E < DataTablesGetNumOverlays(nLocal2))

@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Telekinesis: strikes a player or monster, picks up an item or uses an object from afar.
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
+
 struct D2SeedStrc;
 struct UNIT;
 struct ROOM;
@@ -73,16 +77,12 @@ struct D2DamageStrc
     ~D2DamageStrc();   // 0x0000000140BC19B0
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
 // iblis: differs the types here are placeholders, and the code is the same
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 int sub_0000000140C9D9E0(void*, void*, void*);   // 0x0000000140C9D9E0
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
@@ -125,7 +125,7 @@ int sub_0000000140E1F070(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         if (DungeonTestRoomTown((Room*)UnitGetRoom(hUnit)))
             return 0;
         int bKnockback = 0;
-        if (sub_0000000140491090(UNITS_GetSeed(hUnit), 100) < sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[0], nSkillId, nSkillLevel))
+        if (sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(hUnit)), 100) < sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwCalc[0], nSkillId, nSkillLevel))
             bKnockback = 1;
         D2DamageStrc tDamage = {};
         sub_0000000140BF1EA0(hUnit, &tDamage, nSkillId, nSkillLevel);

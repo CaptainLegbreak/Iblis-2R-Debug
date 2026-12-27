@@ -1,6 +1,7 @@
 // Grim Ward: turns a corpse into a ward, of the size that goes with the monster's.
 #include "D2Assert.h"
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct MissileParams;
 struct Object_14057F5D0;
@@ -50,22 +51,16 @@ struct D2MonStats2Txt
     unsigned char an04[4];                  // 0x04
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D7CB0(void*);   // 0x00000001409D7CB0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 ROOM* COLLISION_FindFreeSpotWithStep(ROOM*, D2CoordStrc*, int, int, int);   // 0x0000000140A36670
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
-UNIT* sub_0000000140DDB8E0(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
+UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 void sub_0000000140A81DE0(UNIT*);   // 0x0000000140A81DE0
 
 // 0x0000000140E3F840
@@ -95,7 +90,7 @@ int SKILLS_SrvDo075_GrimWard(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int 
         return 0;
     int nMissile = ptSkill->awSrvMissile[0];
 #line 782 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillBar.cpp"
-    D2MonStats2Txt* ptMonStats2Txt = (D2MonStats2Txt*)sub_00000001403A83B0(ptGame->gameVersion, UnitGetClassEx(hTarget, __FILE__, __LINE__));
+    D2MonStats2Txt* ptMonStats2Txt = (D2MonStats2Txt*)((void*)sub_00000001403A83B0(ptGame->gameVersion, UnitGetClassEx(hTarget, __FILE__, __LINE__)));
     if (!ptMonStats2Txt)
         return 0;
     if (ptMonStats2Txt->an04[1] & gdwBitMasks[3])
@@ -116,9 +111,9 @@ int SKILLS_SrvDo075_GrimWard(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int 
     tMissile.n40 = nSkillLevel;
     tMissile.n24 = tCoord.nX;
     tMissile.n28 = tCoord.nY;
-    sub_0000000140DDB8E0(ptGame, (MissileParams*)&tMissile);
-    STATES_ToggleState(hTarget, 104, 1);
-    STATES_ToggleState(hTarget, 118, 1);
+    MISSILES_CreateMissileFromParams(ptGame, (MissileParams*)&tMissile);
+    SKILLS_GetPassiveState(hTarget, 104, 1);
+    SKILLS_GetPassiveState(hTarget, 118, 1);
     sub_0000000140A81DE0(hTarget);
     return 1;
 }

@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // An assert whose text uses names this unit does not have: the text is given beside the condition.
 #define D2_ASSERT_TEXT(expr, text) \
@@ -51,13 +53,8 @@ struct D2GameStrc
     unsigned char gameVersion;          // 0x106
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int DataTablesGetMonsterCount(unsigned char);   // 0x00000001403A8560
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
@@ -93,7 +90,7 @@ void* sub_0000000140E50440(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4,
     D2_ASSERT_TEXT(nLocal3 >= 0 && nLocal3 < DataTablesGetNumPetTypes(pArg1->gameVersion), "nPetType >= 0 && nPetType < DataTablesGetNumPetTypes(ptGame->gameVersion)");
     if (nLocal3 < 0 || nLocal3 >= DataTablesGetNumPetTypes(pArg1->gameVersion))
         nLocal3 = 0;
-    int nLocal4 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pArg5->n114, nArg6, nArg7);
+    int nLocal4 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pArg5->n114, nArg6, nArg7);
     if (nArg3 == 0 || nArg4 == 0)
     {
         nArg3 = UnitGetGameX(pArg2);

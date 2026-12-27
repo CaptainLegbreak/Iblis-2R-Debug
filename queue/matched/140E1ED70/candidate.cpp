@@ -1,4 +1,6 @@
 // Static Field: takes a part of the life of all enemies around the unit, down to a least part in Expansion games.
+#include "D2Common/CmnAccess.h"
+
 struct UNIT;
 // iblis: std:c++17
 enum class GameType : unsigned char
@@ -51,7 +53,6 @@ struct D2DifficultyLevelsTxt
 struct D2AuraCallbackStrc;
 int sub_0000000140E22BC0(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit);   // 0x0000000140E22BC0
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 D2UnitLevelSettingsStrc sub_0000000140C99B60(D2GameStrc*, UNIT*);   // 0x0000000140C99B60
 void* DATATBLS_GetDifficultyLevelsTxtRecord(unsigned char, int);   // 0x0000000140924E60
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
@@ -72,8 +73,8 @@ int sub_0000000140E1ED70(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (!ptDifficultyLevelsTxt)
         return 0;
     D2StaticFieldStrc tField;
-    tField.nMinimum = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[1], nSkillId, nSkillLevel);
-    tField.nPercent = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[0], nSkillId, nSkillLevel);
+    tField.nMinimum = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwCalc[1], nSkillId, nSkillLevel);
+    tField.nPercent = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwCalc[0], nSkillId, nSkillLevel);
     tField.nLeastPercent = 0;
     if (tSettings.nDataSet != DataSet::Expansion)
         tField.nLeastPercent = ptDifficultyLevelsTxt->nStaticFieldMin;
@@ -81,7 +82,7 @@ int sub_0000000140E1ED70(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tField.nElement = ptSkill->n284;
     if (!sub_0000000140BF4C70(ptGame, hUnit, (D2SkillsTxt*)ptSkill, nSkillId, nSkillLevel))
     {
-        int nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraRangeCalc, nSkillId, nSkillLevel);
+        int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwAuraRangeCalc, nSkillId, nSkillLevel);
 #line 596 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillSor.cpp"
         sub_0000000140BF3D90(ptGame, hUnit, 0, 0, nRange, ptSkill->dwAuraFilter, (void*)&sub_0000000140E22BC0, &tField, 0, (void*)__FILE__, __LINE__);
     }

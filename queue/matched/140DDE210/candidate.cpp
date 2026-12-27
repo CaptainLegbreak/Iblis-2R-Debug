@@ -1,6 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 #include "intrin.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2DamageStrc;
 struct D2GameStrc;
@@ -48,10 +49,8 @@ struct Object_140DDE210_5
     void* _unk0x08[7];
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 bool MonsterUniqueTestFlag(UNIT*, unsigned short);   // 0x0000000140A80620
 int sub_0000000140AE7590(unsigned char, void*, unsigned int, int, int);   // 0x0000000140AE7590
@@ -117,8 +116,8 @@ int sub_0000000140DDE210(D2GameStrc* pArg1, int nArg2, void* pArg3, void* pArg4,
             __stosb((unsigned char*)(&tLocal10.nD8), 0, 64);
             DamageList(&tLocal10.n118);
             tLocal11.n04 = (unsigned short)(tLocal11.n04 | 0x400);
-            SUNITDMG_ExecuteEvents((D2GameStrc*)pArg1, (UNIT*)pArg4, (UNIT*)pArg3, 0, (D2DamageStrc*)(&tLocal11));
-            SUNITDMG_ExecuteMissileDamage((D2GameStrc*)pArg1, pArg4, pArg3, (Object_140C1F9A0*)(&tLocal11));
+            SUNITDMG_ExecuteEvents(pArg1, (UNIT*)pArg4, (UNIT*)pArg3, 0, (D2DamageStrc*)(&tLocal11));
+            SUNITDMG_ExecuteMissileDamage(pArg1, pArg4, pArg3, (Object_140C1F9A0*)(&tLocal11));
             sub_0000000140BC19B0((Object_140BC19B0*)(&tLocal11));
         }
     }

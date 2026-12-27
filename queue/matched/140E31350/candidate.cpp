@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Puts a cursed monster in the way of thinking that goes with the curse's state.
+#include "D2Common/CmnAccess.h"
+
 struct D2AiControlStrc;
 struct UNIT;
 struct D2GameStrc
@@ -14,10 +17,9 @@ struct D2SkillsTxt
     short wAuraTargetState;                 // 0xA2
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_0000000140E312C0(int nState);   // 0x0000000140E312C0
-D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
 void sub_0000000140CC00A0(void*, void*, void*, int);   // 0x0000000140CC00A0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E31350
 void sub_0000000140E31350(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nSkillId)

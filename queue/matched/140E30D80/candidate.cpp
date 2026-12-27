@@ -1,5 +1,6 @@
 // Lays the skill Weaken's kind of curse (71) on one unit.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 struct Object_140E2B430;
@@ -60,15 +61,12 @@ struct D2SkillsTxt
     short wAuraTargetState;                 // 0xA2
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 D2UnitLevelSettingsStrc sub_0000000140C99B60(D2GameStrc*, UNIT*);   // 0x0000000140C99B60
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140E313E0(unsigned char, unsigned char, int);   // 0x0000000140E313E0
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
-void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 int sub_0000000140E2B430(UNIT*, Object_140E2B430*);   // 0x0000000140E2B430
 
 // 0x0000000140E30D80
@@ -79,7 +77,7 @@ void sub_0000000140E30D80(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nS
     if (!ptSkill)
         return;
     unsigned char nDifficulty = sub_0000000140C99B60(ptGame, hUnit).nDifficulty;
-    int nLength = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
+    int nLength = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
     nLength = sub_0000000140E313E0(ptGame->gameVersion, nDifficulty, nLength);
     D2CurseAuraStrc tCurse;
     memset(&tCurse, 0, sizeof(tCurse));
@@ -98,13 +96,13 @@ void sub_0000000140E30D80(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nS
             tCurse.anStat[i] = -1;
             break;
         }
-        D2ItemStatCostTxt* ptItemStatCostTxt = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->gameVersion, ptSkill->awAuraStat[i]);
+        D2ItemStatCostTxt* ptItemStatCostTxt = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(ptGame->gameVersion, ptSkill->awAuraStat[i]));
         if (!ptItemStatCostTxt)
             break;
         if (ptItemStatCostTxt->an04[1] & gdwBitMasks[0])
             tCurse.bUpdate = 1;
         tCurse.anStat[i] = ptSkill->awAuraStat[i];
-        tCurse.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraStatCalc[i], nSkillId, nSkillLevel);
+        tCurse.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwAuraStatCalc[i], nSkillId, nSkillLevel);
     }
     tCurse.nState = ptSkill->wAuraTargetState;
     sub_0000000140E2B430(hTarget, (Object_140E2B430*)&tCurse);

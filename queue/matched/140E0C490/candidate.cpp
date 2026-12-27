@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct D2QuestDataStrc;
@@ -21,16 +24,15 @@ struct D2QuestDataStrc
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;                 // 0x106
 };
 
-int DataTablesGetMonsterCount(unsigned char);   // 0x00000001403A8560
-int MonsterClassTestFlag(unsigned char, int, int);   // 0x000000014041E790
 short sub_000000014065B080(void*, int, int);   // 0x000000014065B080
 // iblis: differs its result is read at the size this caller uses
 UNIT* SUNIT_IterateUnitsOfType(D2GameStrc*, int, void*, int(*)(D2GameStrc*,UNIT*,void*));   // 0x0000000140C9B880
+// iblis: differs the types here are placeholders, and the code is the same
 D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc*, int);   // 0x0000000140D9F660
-void* sub_0000000140DA1040(void*);   // 0x0000000140DA1040
+void* QUESTS_GetGlobalSeed(void*);   // 0x0000000140DA1040
 // iblis: differs the class name of a placeholder constructor is not the function's name
 int ACT5Q6_UnitIterate_SendZooMonsterIdToClient(void*, void*, void*);   // 0x0000000140E186E0
 
@@ -42,12 +44,12 @@ void* sub_0000000140E0C490(D2GameStrc** pArg1)
     if (!pLocal2->nA8)
     {
         int nLocal3 = 0;
-        int nLocal4 = DataTablesGetMonsterCount((*pArg1)->nDataSet);
+        int nLocal4 = DataTablesGetMonsterCount((*pArg1)->gameVersion);
         while (!pLocal2->nA8 && nLocal3 < 10)
         {
-            pLocal2->nAC = sub_000000014065B080(sub_0000000140DA1040(pLocal1->pGame), 1, nLocal4);
+            pLocal2->nAC = sub_000000014065B080(QUESTS_GetGlobalSeed(pLocal1->pGame), 1, nLocal4);
             ++nLocal3;
-            if (MonsterClassTestFlag((*pArg1)->nDataSet, pLocal2->nAC, 22))
+            if (MonsterClassTestFlag((*pArg1)->gameVersion, pLocal2->nAC, 22))
                 pLocal2->nA8 = 1;
         }
         if (!pLocal2->nA8)

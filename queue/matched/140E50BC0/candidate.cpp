@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Puts the curse a search describes on each living unit it finds; a monster that can think starts anew.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2AiControlStrc;
 struct D2StatListStrc;
@@ -48,10 +50,10 @@ void sub_0000000140E30BC0(unsigned char, UNIT*, int, D2StatListStrc*);   // 0x00
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 void* sub_0000000140BF07A0(D2CurseStrc*);   // 0x0000000140BF07A0
 int StatListSetStat(GameVersion, StatListHandle, int, int, unsigned short);   // 0x0000000140914E10
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001409F6620(UNIT*, unsigned char, unsigned char, unsigned char, unsigned char);   // 0x00000001409F6620
-D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
 void sub_0000000140CC00A0(void*, void*, void*, int);   // 0x0000000140CC00A0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140E50BC0
 int sub_0000000140E50BC0(D2AuraSearchStrc* ptSearch, UNIT* hUnit)

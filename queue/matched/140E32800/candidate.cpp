@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // Summons a skill's monster at a spot outside town and sets it up as the caster's pet.
 #include "D2Assert.h"
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct ROOM;
 struct Room;
@@ -33,7 +35,6 @@ struct D2SummonStrc
 };
 
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_0000000140BF38C0(UNIT*, int, int, int, void*, void*, void*);   // 0x0000000140BF38C0
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
@@ -78,7 +79,7 @@ UNIT* sub_0000000140E32800(D2GameStrc* ptGame, UNIT* hUnit, int nX, int nY, int 
     tSummon.nPetType = nPetType;
     tSummon.nX = nX;
     tSummon.nY = nY;
-    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwPetMax, nSkillId, nSkillLevel);
+    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwPetMax, nSkillId, nSkillLevel);
     UNIT* hPet = (UNIT*)sub_0000000140BF2F90(ptGame, &tSummon);
     if (!hPet)
         return nullptr;

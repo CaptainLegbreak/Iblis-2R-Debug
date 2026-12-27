@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct D2SkillStrc;
@@ -28,7 +30,6 @@ struct D2SkillStrc
     int n28;                                // 0x28
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
 // iblis: differs the types here are placeholders, and the code is the same
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
@@ -40,7 +41,6 @@ void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x000
 void sub_0000000140915950(Object_140915950*, void*);   // 0x0000000140915950
 void sub_00000001409164B0(void*, int);   // 0x00000001409164B0
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
@@ -61,7 +61,7 @@ int sub_0000000140E22370(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     D2_ASSERT(pSkill);
     if (UnitGetType(pArg2) == 1)
     {
-        int nLocal2 = sub_0000000140AE7590(pArg1->n106, (UNIT*)pArg2, pLocal1->an190[1], nArg3, nArg4);
+        int nLocal2 = sub_0000000140AE7590(pArg1->n106, pArg2, pLocal1->an190[1], nArg3, nArg4);
         nLocal2 = nLocal2 < 1 ? 1 : nLocal2;
         pSkill->n28 = pArg1->n170 + nLocal2;
     }

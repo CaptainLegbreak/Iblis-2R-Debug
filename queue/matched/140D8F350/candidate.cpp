@@ -1,6 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Assert.h"
+#include "D2Common/CmnRand.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -29,7 +30,6 @@ struct Object_140D8F350_2
 };
 
 extern char g_00000001499D7660[];   // 0x00000001499D7660
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int sub_000000014090C740(void*);   // 0x000000014090C740
 void* sub_0000000140A82780(unsigned char, unsigned int);   // 0x0000000140A82780
 void* sub_0000000140A82820(unsigned char, unsigned int);   // 0x0000000140A82820
@@ -46,7 +46,7 @@ void sub_0000000140D8F350(D2GameStrc* pArg1, void* pArg2, unsigned int nArg3)
         return;
     }
     Object_140D8F350_1* pLocal2 = (Object_140D8F350_1*)sub_0000000140A82820(pArg1->gameVersion, nArg3);
-    void* pLocal3 = sub_0000000140D99D20((D2GameStrc*)pArg1, pArg2);
+    void* pLocal3 = sub_0000000140D99D20(pArg1, pArg2);
     if (pLocal2)
     {
         int nLocal4 = sub_0000000140491090((D2SeedStrc*)pLocal3, 100);

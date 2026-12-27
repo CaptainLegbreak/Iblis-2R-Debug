@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // Raven, wolves and bear: summons the druid's animal with its life, stats and skill, and sends it at the target.
 #include "D2Assert.h"
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -39,7 +41,6 @@ struct D2MonStatsTxt
     short awSkill[1];                       // 0x1C4
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_0000000140BF38C0(UNIT*, int, int, int, void*, void*, void*);   // 0x0000000140BF38C0
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
@@ -54,11 +55,7 @@ int sub_0000000140E2A610(D2GameStrc*, UNIT*, UNIT*, int, int, int, int);   // 0x
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_0000000140E5BB70(UNIT* hUnit, int nTargetId);   // 0x0000000140E5BB70
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
-void sub_0000000140E5BC80(UNIT* hUnit, int nTargetType);   // 0x0000000140E5BC80
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 void sub_00000001409D4EB0(UNIT*, int, int, int, void*, int);   // 0x00000001409D4EB0
 
 // 0x0000000140E55830
@@ -90,13 +87,13 @@ int sub_0000000140E55830(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tSummon.nMonAI = 0;
     tSummon.nMonMode = nMode;
     tSummon.nPetType = nPetType;
-    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwPetMax, nSkillId, nSkillLevel);
+    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwPetMax, nSkillId, nSkillLevel);
     UNIT* hPet = (UNIT*)sub_0000000140BF2F90(ptGame, &tSummon);
     if (!hPet)
         return 0;
     UNITS_SetUnitFlag04(hPet, 0);
     STATLIST_SetUnitStat(hPet, 74, 0, 0);
-    int nLevel = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[1], nSkillId, nSkillLevel);
+    int nLevel = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwCalc[1], nSkillId, nSkillLevel);
     nLevel = nLevel < 1 ? 1 : nLevel;
     sub_0000000140E2B150(ptGame, hUnit, hPet, nLevel, nSkillLevel);
     sub_0000000140E2A610(ptGame, hUnit, hPet, nSkillId, nSkillLevel, GetUnitCastId(hUnit), 0);
@@ -107,7 +104,7 @@ int sub_0000000140E55830(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         sub_0000000140E5BB70(hUnit, UnitGetIdEx(hTarget, __FILE__, __LINE__));
         sub_0000000140E5BC80(hUnit, UnitGetType(hTarget));
     }
-    D2MonStatsTxt* ptMonStatsTxt = (D2MonStatsTxt*)sub_00000001403A85A0(ptGame->gameVersion, nMonster);
+    D2MonStatsTxt* ptMonStatsTxt = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(ptGame->gameVersion, nMonster));
     if (ptMonStatsTxt)
 #line 87 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillDruid.cpp"
         sub_00000001409D4EB0(hPet, ptMonStatsTxt->awSkill[0], nSkillLevel, 0, (void*)__FILE__, __LINE__);

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct MonsterData;
 struct UNIT;
@@ -10,8 +13,6 @@ struct Object_140E08080
     int n44;                            // 0x44
 };
 
-MonsterData* UnitGetMonsterData(UNIT*);   // 0x0000000140618EF0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_0000000140E08230(UNIT*);   // 0x0000000140E08230
 
 // 0x0000000140E08080
@@ -29,7 +30,7 @@ int MONSTERAI_SetTargetOverride(void* pArg1, int nArg2, int nArg3)
     {
         return 0;
     }
-    Object_140E08080* pLocal1 = (Object_140E08080*)UnitGetMonsterData((UNIT*)pArg1);
+    Object_140E08080* pLocal1 = (Object_140E08080*)((MonsterData*)UnitGetMonsterData((UNIT*)pArg1));
     if (!pLocal1)
     {
         return 0;

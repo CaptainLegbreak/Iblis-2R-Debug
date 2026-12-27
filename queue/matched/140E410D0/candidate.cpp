@@ -1,5 +1,6 @@
 // Berserk: strikes the target and leaves the unit without defence for the time of the skill's second calculation.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2StatListStrc;
 struct D2UnitStrc;
@@ -92,8 +93,6 @@ struct D2DamageStrc
 
 void SKILLS_RemoveStateAndRefreshPassives(unsigned char, UNIT*, int, D2StatListStrc*);   // 0x0000000140BF1460
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
 // iblis: differs the types here are placeholders, and the code is the same
 short sub_0000000140C1EC00(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, int nToHit, bool bArg5, int nArg6);   // 0x0000000140C1EC00
@@ -108,7 +107,6 @@ void sub_0000000140C1E5D0(void*, UNIT*, UNIT*, D2DamageStrc*, unsigned char);   
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
 // iblis: differs the types here are placeholders, and the code is the same
@@ -137,10 +135,10 @@ int sub_0000000140E410D0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
             tDamage.tHead.n00 |= ptSkill->dwHitFlags;
             if (ptSkill->dwHitClass)
                 tDamage.tTail.nHitClass = ptSkill->dwHitClass;
-            tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[0], nSkillId, nSkillLevel);
+            tDamage.tHead.n1C = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwCalc[0], nSkillId, nSkillLevel);
             if (ptSkill->n284 > 0)
             {
-                tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[3], nSkillId, nSkillLevel);
+                tDamage.tTail.n34 = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwCalc[3], nSkillId, nSkillLevel);
                 if (tDamage.tTail.n34 > 0)
                     tDamage.tTail.b31 = ptSkill->n284;
             }
@@ -155,7 +153,7 @@ int sub_0000000140E410D0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     D2_ASSERT(ptSkill->wAuraState >= -1 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion));
     if (ptSkill->wAuraState < 0 || ptSkill->wAuraState >= DataTablesGetNumStates(ptGame->gameVersion))
         return 1;
-    int nFrame = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[1], nSkillId, nSkillLevel) + ptGame->nFrame;
+    int nFrame = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwCalc[1], nSkillId, nSkillLevel) + ptGame->nFrame;
 #line 1640 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillBar.cpp"
     D2_ASSERT(nFrame > ptGame->nFrame);
     if (nFrame <= ptGame->nFrame)

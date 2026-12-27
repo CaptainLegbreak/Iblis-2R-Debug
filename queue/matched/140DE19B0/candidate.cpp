@@ -50,6 +50,7 @@ struct UnitVector
     UNIT*& operator[](unsigned long long nIndex);   // 0x000000014059BAA0
 };
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 bool sub_0000000140DE9FB0(D2AssertSite* pSite, const char* szFormat, const int& nSkillId, const unsigned long long& nStartingSize, const int& nMaxCasts);   // 0x0000000140DE9FB0
 #define D2_ASSERT_CASTS(expr, msg) \
     ((void)((expr) || ([&](...) -> bool { \
@@ -59,7 +60,6 @@ void sub_0000000140DE5310(unsigned char nVersion, UNIT* hUnit, int nState, D2Sta
 
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
 // iblis: differs the types here are placeholders, and the code is the same
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
@@ -75,7 +75,6 @@ void sub_000000014048D5D0(void*, void*);   // 0x000000014048D5D0
 int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140AE6FF0(void*);   // 0x0000000140AE6FF0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 
 // 0x0000000140DE19B0
@@ -91,7 +90,7 @@ int sub_0000000140DE19B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         return 0;
     if (ptSkill->wAuraTargetState < 0 || ptSkill->wAuraTargetState >= DataTablesGetNumStates(ptGame->gameVersion))
         return 0;
-    int nMaxCasts = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[1], nSkillId, nSkillLevel);
+    int nMaxCasts = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwCalc[1], nSkillId, nSkillLevel);
     if (nMaxCasts <= 0)
         return 1;
     D2CurseStrc tCurse;
@@ -100,7 +99,7 @@ int sub_0000000140DE19B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tCurse.hUnit = hUnit;
     tCurse.nSkillId = nSkillId;
     tCurse.nSkillLevel = nSkillLevel;
-    tCurse.nLength = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
+    tCurse.nLength = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
     tCurse.nStat = -1;
     tCurse.nValue = 0;
     tCurse.nState = ptSkill->wAuraState;

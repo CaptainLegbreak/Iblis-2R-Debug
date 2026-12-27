@@ -4,6 +4,9 @@
  "target": "OBJECTS_SpawnArmorStandOrWeaponRack",
  "problems": [],
  "functions_verified": [
+  "0x00000001403A9280",
+  "0x0000000140490F20",
+  "0x0000000140490FC0",
   "0x0000000140D94E60",
   "0x0000000140D97C20",
   "0x0000000140D97FE0",
@@ -35,6 +38,23 @@
     "0x0000000140D982A0"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2d-q7x4",
+   "verified": "2026-12-27 11:44:46",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x00000001403A9280",
+    "0x0000000140490F20",
+    "0x0000000140490FC0",
+    "0x0000000140D94E60",
+    "0x0000000140D97C20",
+    "0x0000000140D97FE0",
+    "0x0000000140D982A0"
+   ],
+   "replaced": "previous2.cpp"
   }
  ]
 }

@@ -1,6 +1,7 @@
 // Lightning Strike: hits the target, then sends the bolt on from it to the next one near.
 #include "D2Assert.h"
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct MissileParams;
 struct UNIT;
@@ -38,7 +39,6 @@ struct D2MissileStrc
     char _unk0x78[0x28];
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
 // iblis: differs the types here are placeholders, and the code is the same
 void Drain(D2GameStrc*, UNIT*, UNIT*, int, bool);   // 0x0000000140C1E780
@@ -46,8 +46,6 @@ void Drain(D2GameStrc*, UNIT*, UNIT*, int, bool);   // 0x0000000140C1E780
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
 void* SKILLS_FindNextAuraTarget(void*, void*, int, int, int, int, int, void*);   // 0x0000000140BF3790
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 int sub_0000000140E47DC0(UNIT*, int);   // 0x0000000140E47DC0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
@@ -67,7 +65,7 @@ int sub_0000000140E27E50(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (!hTarget)
         return 0;
     Drain(ptGame, hUnit, hTarget, 0, true);
-    int nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
 #line 1095 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAma.cpp"
     UNIT* hNext = (UNIT*)SKILLS_FindNextAuraTarget(ptGame, hUnit, UnitGetGameX(hTarget), UnitGetGameY(hTarget), nRange, 3, UnitGetIdEx(hTarget, __FILE__, __LINE__), nullptr);
     if (!hNext)
@@ -77,7 +75,7 @@ int sub_0000000140E27E50(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     D2_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion));
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ptGame->gameVersion))
         return 0;
-    int nHits = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[1], nSkillId, nSkillLevel);
+    int nHits = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwCalc[1], nSkillId, nSkillLevel);
     D2MissileStrc tMissile;
     sub_000000014057F5D0((Object_14057F5D0*)&tMissile);
     memset(&tMissile, 0, 152);

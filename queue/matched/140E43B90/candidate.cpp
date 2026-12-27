@@ -1,4 +1,6 @@
 // The place a leap lands: as near its aim as the leap reaches, or one of two places beside it.
+#include "D2Common/CmnAccess.h"
+
 struct D2DynamicPathStrc;
 struct UNIT;
 struct ROOM;
@@ -24,10 +26,6 @@ struct D2SkillsTxt
     int dwAuraRangeCalc;                    // 0x84
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-unsigned char UnitGetGameVersion(const UNIT*);   // 0x00000001409F3830
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409A27E0(void*, int, int);   // 0x00000001409A27E0
@@ -55,7 +53,7 @@ int sub_0000000140E43B90(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         return 0;
     int nUnitX = UnitGetGameX(hUnit);
     int nUnitY = UnitGetGameY(hUnit);
-    int nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwAuraRangeCalc, nSkillId, nSkillLevel);
+    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwAuraRangeCalc, nSkillId, nSkillLevel);
     int nDistance = sub_00000001409A27E0(hUnit, *pnX, *pnY);
     nDistance = D2_MAX(nDistance, 1);
     int nDX;

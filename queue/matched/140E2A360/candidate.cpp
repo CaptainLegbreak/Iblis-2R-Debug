@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct D2MonStatsTxt;
@@ -15,13 +17,10 @@ struct D2GameStrc
     unsigned char gameVersion;          // 0x106
 };
 
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 int sub_0000000140899EF0(unsigned char, int);   // 0x0000000140899EF0
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
 // iblis: differs the types here are placeholders, and the code is the same
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 UNIT* sub_0000000140D78200(D2GameStrc*, UNIT*, int, int);   // 0x0000000140D78200
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140E32B10(void*, int);   // 0x0000000140E32B10
@@ -45,7 +44,7 @@ int sub_0000000140E2A360(D2GameStrc* pArg1, UNIT* hPlayer, int nArg3)
     {
         int nLocal2 = UnitGetClassEx(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp", 0xC4D);
         unsigned char nLocal3 = pArg1->gameVersion;
-        D2MonStatsTxt* pLocal4 = (D2MonStatsTxt*)sub_00000001403A85A0(nLocal3, nLocal2);
+        D2MonStatsTxt* pLocal4 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal3, nLocal2));
         if (!pLocal4 || pLocal4->a1C4[0] < 0)
             return nArg3;
         int nLocal5 = sub_0000000140899EF0(pArg1->gameVersion, pLocal4->a1C4[0]);

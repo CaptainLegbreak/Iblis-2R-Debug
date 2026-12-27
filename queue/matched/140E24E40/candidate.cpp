@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "intrin.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2DamageStrc;
 struct D2GameStrc;
@@ -54,8 +56,6 @@ struct Object_140E24E40_3
     unsigned char n284;                 // 0x284
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_00000001409D68B0(UNIT*, int, int);   // 0x00000001409D68B0
 int sub_0000000140AE7590(unsigned char, void*, unsigned int, int, int);   // 0x0000000140AE7590
 void* DamageStats(void*);   // 0x0000000140BC1330
@@ -93,7 +93,7 @@ int SKILLS_SrvSt06_PowerStrike_ChargedStrike(D2GameStrc* pArg1, void* pArg2, int
     DamageStats(&tGroup4.tLocal4.n40);
     __stosb((unsigned char*)(&tGroup4.tLocal4.n118), 0, 64);
     DamageList(&tGroup4.tLocal5);
-    tGroup4.tLocal4.n04 = sub_0000000140C1EC00((D2GameStrc*)pArg1, (UNIT*)pArg2, (UNIT*)pLocal3, sub_00000001409D68B0((UNIT*)pArg2, nArg3, nArg4), pLocal2->a24[5] & ((int*)gdwBitMasks)[0] ? true : false, 0);
+    tGroup4.tLocal4.n04 = sub_0000000140C1EC00(pArg1, (UNIT*)pArg2, (UNIT*)pLocal3, sub_00000001409D68B0((UNIT*)pArg2, nArg3, nArg4), pLocal2->a24[5] & ((int*)gdwBitMasks)[0] ? true : false, 0);
     if (tGroup4.tLocal4.n04 & 1)
     {
         tGroup4.tLocal4.n1C = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal2->a190[0], nArg3, nArg4);

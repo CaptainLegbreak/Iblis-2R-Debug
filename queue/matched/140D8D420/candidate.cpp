@@ -1,6 +1,8 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
+#include "D2Common/CmnAccess.h"
+
 struct D2SeedStrc;
 struct ROOM;
 struct Object_140D8D420;
@@ -18,7 +20,6 @@ struct Object_140D8D420
     unsigned char n66;                      // 0x66
 };
 
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 void* sub_000000014090D750(ROOM*, int, int);   // 0x000000014090D750
 // iblis: differs the types here are placeholders, and the code is the same
@@ -30,7 +31,7 @@ void sub_0000000140CA40F0(void*, void*, UNIT*, int, int, int, unsigned short);  
 // 0x0000000140D8D420
 void* sub_0000000140D8D420(D2GameStrc* pArg1, ROOM* pArg2, int nArg3, int nArg4, int nArg5, unsigned short nArg6)
 {
-    Object_140D8D420* pLocal1 = (Object_140D8D420*)sub_00000001403A85A0(pArg1->gameVersion, nArg3);
+    Object_140D8D420* pLocal1 = (Object_140D8D420*)((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nArg3));
     unsigned char nLocal2 = pLocal1->n65;
     unsigned char nLocal3 = pLocal1->n66;
     if (!nLocal2 || !nLocal3 || nLocal3 < nLocal2)

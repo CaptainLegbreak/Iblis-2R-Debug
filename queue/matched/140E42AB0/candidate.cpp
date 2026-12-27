@@ -1,9 +1,10 @@
+// iblis: std:c++17
 // Has a unit use a skill as an item would, and tells the clients.
+#include "D2Common/CmnAccess.h"
+
 struct D2GameStrc;
 struct UNIT;
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_0000000140E78860(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel, UNIT* hTarget, int nX, int nY, int* pnTargetType, int* pnTargetId, int* pnTargetX, int* pnTargetY, int bSecond);   // 0x0000000140E78860
 void sub_0000000140DEE0B0(void* pArg1, unsigned int nArg2, int nArg3, unsigned short nArg4, unsigned short nArg5, int nArg6);   // 0x0000000140DEE0B0
 // iblis: differs the last argument is stored here as an int

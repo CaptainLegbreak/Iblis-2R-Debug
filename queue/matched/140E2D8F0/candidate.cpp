@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // Iron Golem: makes the golem at the item's place and gives it the item.
 #include "D2Assert.h"
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2ClientStrc;
 struct D2UnitStrc;
@@ -34,11 +36,8 @@ struct D2SummonStrc
 
 int sub_0000000140E2BDC0(void*, UNIT*, int, int);   // 0x0000000140E2BDC0
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_0000000140BF38C0(UNIT*, int, int, int, void*, void*, void*);   // 0x0000000140BF38C0
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
@@ -91,7 +90,7 @@ int sub_0000000140E2D8F0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tSummon.nFlags |= 1;
     tSummon.nX = UnitGetGameX(hUnit);
     tSummon.nY = UnitGetGameY(hUnit);
-    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwPetMax, nSkillId, nSkillLevel);
+    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwPetMax, nSkillId, nSkillLevel);
     UNIT* hItem = SUNIT_GetTargetUnit(ptGame, hUnit);
     unsigned char nBodyLoc;
     unsigned char nBodyLoc2;

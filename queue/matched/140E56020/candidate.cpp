@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct D2StatListStrc;
@@ -24,7 +26,6 @@ struct Game
     int n170;                               // 0x170
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
 // iblis: differs this caller does not show the class behind the pointer
@@ -42,7 +43,6 @@ void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 void sub_00000001409D5E00(D2SkillStrc*, int);   // 0x00000001409D5E00
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E61C0(unsigned char, int);   // 0x00000001409E61C0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
@@ -69,10 +69,10 @@ int sub_0000000140E56020(Game* ptGame, UNIT* pArg2, int nArg3, int nArg4)
     unsigned char nLocal1 = StatsGetState_1409D1C80(pArg2, ptSkill->wAuraState) ? true : false;
     if (sub_0000000140E59860(pArg2, ptSkill->wAuraState) && (nLocal1 || sub_00000001409E61C0(ptGame->gameVersion, nArg3) != 1))
     {
-        sub_0000000140BEEFC0(ptGame, (UNIT*)pArg2, nArg3, nArg4);
+        sub_0000000140BEEFC0(ptGame, pArg2, nArg3, nArg4);
         return 0;
     }
-    int nLocal2 = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)pArg2, ptSkill->dwAuraLenCalc, nArg3, nArg4);
+    int nLocal2 = sub_0000000140AE7590(ptGame->gameVersion, pArg2, ptSkill->dwAuraLenCalc, nArg3, nArg4);
     D2StatListStrc* pLocal3 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, ptSkill->wAuraState);
     if (pLocal3)
         return 0;

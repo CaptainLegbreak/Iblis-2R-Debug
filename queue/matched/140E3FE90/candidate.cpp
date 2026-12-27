@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // An assert whose text uses names this unit does not have: the text is given beside the condition.
 #define D2_ASSERT_TEXT(expr, text) \
@@ -66,7 +68,6 @@ struct D2SkillStrc
     int n30;                                // 0x30
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
 // iblis: differs its verified types are not declared in this unit
@@ -88,7 +89,6 @@ int sub_00000001409E9480(Object_1409E9480*, int);   // 0x00000001409E9480
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E9F90(UNIT*);   // 0x00000001409E9F90
 int sub_00000001409EAE00();   // 0x00000001409EAE00
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int sub_00000001409F6A00(void*, void*);   // 0x00000001409F6A00
@@ -199,7 +199,7 @@ int sub_0000000140E3FE90(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     tLocal19.p08 = pArg2;
     tLocal19.n10 = nArg3;
     tLocal19.n14 = nArg4;
-    tLocal19.n18 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal1->dwAuraLenCalc, nArg3, nArg4);
+    tLocal19.n18 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal1->dwAuraLenCalc, nArg3, nArg4);
     tLocal19.n1C = -1;
     tLocal19.n24 = pLocal1->nA0;
     tLocal19.p28 = (void*)SKILLS_CurseStateCallback_Whirlwind;

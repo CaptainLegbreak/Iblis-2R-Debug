@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Swings at everything in an arc between the unit and the place it points at.
+#include "D2Common/CmnAccess.h"
+
 struct UNIT;
 struct Object_1409F7650_1;
 struct D2GameStrc
@@ -37,7 +40,6 @@ struct D2ArcAttackStrc
 struct D2AuraCallbackStrc;
 int sub_0000000140DE63A0(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit);   // 0x0000000140DE63A0
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int D2GAME_GetXAndYFromTargetUnit(D2GameStrc*, UNIT*, int*, int*);   // 0x0000000140BF4070
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 bool sub_0000000140BF4C70(D2GameStrc*, UNIT*, D2SkillsTxt*, int, int);   // 0x0000000140BF4C70
@@ -66,10 +68,10 @@ int sub_0000000140DE2BE0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (!sub_0000000140BF4C70(ptGame, hUnit, (D2SkillsTxt*)ptSkill, nSkillId, nSkillLevel))
     {
         D2CoordStrc tCoord = {};
-        UNITS_GetCoords((UNIT*)hUnit, (Object_1409F7650_1*)&tCoord);
+        UNITS_GetCoords(hUnit, (Object_1409F7650_1*)&tCoord);
         int nDirection = PATH_GetDirectionBetweenPoints(tCoord.nX, tCoord.nY, nX, nY);
-        int nLeft = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[4], nSkillId, nSkillLevel);
-        int nRight = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[5], nSkillId, nSkillLevel);
+        int nLeft = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwCalc[4], nSkillId, nSkillLevel);
+        int nRight = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwCalc[5], nSkillId, nSkillLevel);
         int nLeast = 0;
         nLeft = *(int*)bcMax(&nLeft, &nLeast);
         int nLeastRight = 0;
@@ -86,7 +88,7 @@ int sub_0000000140DE2BE0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         tArc.nSkillLevel = nSkillLevel;
         tArc.nFrom = nFrom;
         tArc.nTo = nTo;
-        tArc.nRangeBonus = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwCalc[6], nSkillId, nSkillLevel);
+        tArc.nRangeBonus = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwCalc[6], nSkillId, nSkillLevel);
         tArc.nSrcDamage = ptSkill->nSrcDamage ? ptSkill->nSrcDamage : 128;
         int dwFilter = ptSkill->dwAuraFilter;
         int nRange = SKILLS_GetMeleeSearchRange(hUnit) + tArc.nRangeBonus;

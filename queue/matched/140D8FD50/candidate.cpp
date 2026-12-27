@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnRand.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -45,11 +47,9 @@ extern char g_00000001499D7378[];   // 0x00000001499D7378
 // iblis: differs the types here are placeholders, and the code is the same
 extern char g_00000001499D7398[];   // 0x00000001499D7398
 // iblis: differs the types here are placeholders, and the code is the same
-void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
-// iblis: differs the types here are placeholders, and the code is the same
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 void* sub_000000014090B9F0(Object_14090B9F0*, void*);   // 0x000000014090B9F0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140A82780(unsigned char, unsigned int);   // 0x0000000140A82780
 void* sub_0000000140C98E50(int, int, int, int, D2GameStrc*, void*, unsigned short, int, int, void*);   // 0x0000000140C98E50
 // iblis: differs the types here are placeholders, and the code is the same
@@ -74,7 +74,7 @@ void* sub_0000000140D8FD50(D2GameStrc* ptGame, void* hRoom, unsigned char nArg3,
 #line 2168 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
     D2_ASSERT_TEXT(nArg3 <= 128, "bDensity <= 128");
     int nLocal3 = 0;
-    void* pLocal4 = sub_0000000140D99D20((D2GameStrc*)ptGame, hRoom);
+    void* pLocal4 = sub_0000000140D99D20(ptGame, hRoom);
     Object_140D8FD50_1 tLocal5;
     tLocal5.n08 = sub_0000000140491090((D2SeedStrc*)pLocal4, 100);
     if (tLocal5.n08 > (unsigned int)nArg5)
@@ -105,7 +105,7 @@ void* sub_0000000140D8FD50(D2GameStrc* ptGame, void* hRoom, unsigned char nArg3,
         {
 #line 2224 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
             D2_ASSERT_TEXT(hRoom, "hRoom");
-            pLocal1 = sub_0000000140C98E50(2, nLocal8, tGroup9.nLocal9, tGroup9.nLocal10, (D2GameStrc*)ptGame, hRoom, 1, 0, 0, 0);
+            pLocal1 = sub_0000000140C98E50(2, nLocal8, tGroup9.nLocal9, tGroup9.nLocal10, ptGame, hRoom, 1, 0, 0, 0);
             int nLocal11 = 1;
             ++nLocal3;
             if (nLocal3 >= 8)
@@ -121,7 +121,7 @@ void* sub_0000000140D8FD50(D2GameStrc* ptGame, void* hRoom, unsigned char nArg3,
                 tLocal5.n0C = 15;
                 while (!nLocal12 && nLocal13 < tLocal5.n0C)
                 {
-                    int nLocal14 = (int)(long long)sub_0000000140490FC0(pLocal4, 8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp", 0x8C4);
+                    int nLocal14 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)pLocal4, 8, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"), 0x8C4));
                     tGroup9.nLocal9 += ((int*)g_00000001499D7378)[nLocal14] * pLocal2->n122;
                     tGroup9.nLocal10 += ((int*)g_00000001499D7398)[nLocal14] * pLocal2->n123;
                     tLocal5.n00 = tGroup9.nLocal9;
@@ -141,7 +141,7 @@ void* sub_0000000140D8FD50(D2GameStrc* ptGame, void* hRoom, unsigned char nArg3,
                     }
 #line 2263 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
                     D2_ASSERT_TEXT(hRoom, "hRoom");
-                    pLocal1 = sub_0000000140C98E50(2, nLocal8, tGroup9.nLocal9, tGroup9.nLocal10, (D2GameStrc*)ptGame, hRoom, 1, 0, 0, 0);
+                    pLocal1 = sub_0000000140C98E50(2, nLocal8, tGroup9.nLocal9, tGroup9.nLocal10, ptGame, hRoom, 1, 0, 0, 0);
                     ++nLocal3;
                     ++nLocal11;
                     if (nLocal3 >= 8)

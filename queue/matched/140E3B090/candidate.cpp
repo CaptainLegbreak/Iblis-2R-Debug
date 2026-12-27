@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 enum
 {
@@ -21,13 +23,9 @@ struct D2SkillsTxt
     int an1B8[1];                           // 0x1B8
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 float cosf(float);   // 0x00000001403961C0
 float sub_000000014057FE60(float, float, float);   // 0x000000014057FE60
 int PATH_ComputeSquaredDistance(int, int, int, int);   // 0x00000001409EA270
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
 void SUNITDMG_ScaleDamage(void*, float);   // 0x0000000140C23FC0
@@ -58,7 +56,7 @@ void sub_0000000140E3B090(D2GameStrc* pArg1, UNIT* attacker, UNIT* target, int n
     int nLocal5 = UnitGetGameX(target);
     int nLocal6 = UnitGetGameY(target);
     int nLocal7 = PATH_ComputeSquaredDistance(nLocal3, nLocal4, nLocal5, nLocal6);
-    int nLocal8 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)attacker, skillData->dwAuraRangeCalc, nArg4, nArg5);
+    int nLocal8 = sub_0000000140AE7590(pArg1->gameVersion, attacker, skillData->dwAuraRangeCalc, nArg4, nArg5);
     int maxRadiusSq = nLocal8 * nLocal8;
     if (maxRadiusSq <= 5)
     {

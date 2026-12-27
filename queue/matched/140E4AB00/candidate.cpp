@@ -1,4 +1,6 @@
 // Inferno's start: gives the unit state 12 with the skill for 20 frames, or keeps it on for 7 more.
+#include "D2Common/CmnAccess.h"
+
 struct D2StatListStrc;
 struct D2UnitStrc;
 struct Game;
@@ -34,13 +36,11 @@ struct Unit;
 typedef Unit* UnitHandle; typedef StatList* StatListHandle;
 void sub_0000000140E50DE0(unsigned char, UNIT*, int, D2StatListStrc*);   // 0x0000000140E50DE0
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_0000000140E47DC0(UNIT*, int);   // 0x0000000140E47DC0
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120

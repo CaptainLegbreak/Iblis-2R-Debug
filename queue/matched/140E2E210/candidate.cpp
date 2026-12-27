@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // Confuse and Attract: puts the state on the target and turns the monsters around the unit on it.
 #include "D2Assert.h"
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2StatListStrc;
 struct UNIT;
@@ -56,7 +58,6 @@ struct Unit;
 struct Object_140E314A0;
 int sub_0000000140E314A0(Unit*, Object_140E314A0*);   // 0x0000000140E314A0
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140E2A520(void*, void*, UNIT*);   // 0x0000000140E2A520
@@ -73,7 +74,6 @@ void sub_0000000140BF7F10(void*);   // 0x0000000140BF7F10
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140E313E0(unsigned char nVersion, unsigned char nDifficulty, int nLength);   // 0x0000000140E313E0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 int sub_0000000140BF6D90(D2GameStrc* ptGame, unsigned int dwFilter, UNIT* hUnit, int nRange, void* pfnCallback, void* pArgs);   // 0x0000000140BF6D90
 // iblis: differs the types here are placeholders, and the code is the same
@@ -101,8 +101,8 @@ int sub_0000000140E2E210(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     sub_0000000140C9E540(hTarget, 1, 1);
     sub_0000000140E7F720((Object_140E7F720*)ptGame, hTarget, 0, 9);
     sub_0000000140BF7F10(hTarget);
-    int nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraRangeCalc, nSkillId, nSkillLevel);
-    int nLength = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
+    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwAuraRangeCalc, nSkillId, nSkillLevel);
+    int nLength = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkill->dwAuraLenCalc, nSkillId, nSkillLevel);
     nLength = sub_0000000140E313E0(ptGame->gameVersion, nDifficulty, nLength);
     D2AttractStrc tAttract;
     tAttract.ptGame = ptGame;

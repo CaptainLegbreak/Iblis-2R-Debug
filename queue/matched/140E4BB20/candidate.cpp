@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Mind Blast: stuns the units around the target's place and turns some of them.
+#include "D2Common/CmnAccess.h"
+
 struct UNIT;
 struct D2GameStrc
 {
@@ -86,7 +89,6 @@ struct D2MindBlastStrc
 struct D2AuraCallbackStrc;
 int SKILLS_AuraCallback_MindBlast(D2AuraCallbackStrc*, UNIT*);   // 0x0000000140E51A70
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int D2GAME_GetXAndYFromTargetUnit(D2GameStrc*, UNIT*, int*, int*);   // 0x0000000140BF4070
 int sub_0000000140E4EB80(D2GameStrc*, UNIT*, int, int);   // 0x0000000140E4EB80
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
@@ -109,7 +111,7 @@ int sub_0000000140E4BB20(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         return 0;
     int nRange = sub_0000000140E4EB80(ptGame, hUnit, nSkillId, nSkillLevel);
     if (!nRange)
-        nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwAuraRangeCalc, nSkillId, nSkillLevel);
+        nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwAuraRangeCalc, nSkillId, nSkillLevel);
     D2DamageStrc tDamage = {};
     sub_0000000140BF1EA0(hUnit, &tDamage, nSkillId, nSkillLevel);
     sub_0000000140BF1F90(hUnit, &tDamage, nSkillId, nSkillLevel);
@@ -117,8 +119,8 @@ int sub_0000000140E4BB20(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tDamage.tHead.n00 |= ptSkillsTxt->dwHitFlags;
     D2MindBlastStrc tMindBlast;
     tMindBlast.ptDamage = &tDamage;
-    tMindBlast.nChance = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
-    tMindBlast.nLength = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwCalc[1], nSkillId, nSkillLevel);
+    tMindBlast.nChance = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
+    tMindBlast.nLength = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwCalc[1], nSkillId, nSkillLevel);
     tMindBlast.nDelay = sub_00000001408A0F50(ptGame->gameVersion, nSkillId);
     if (!sub_0000000140BF4C70(ptGame, hUnit, (D2SkillsTxt*)ptSkillsTxt, nSkillId, nSkillLevel))
 #line 2868 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAss.cpp"

@@ -1,6 +1,7 @@
 // Rains the skill's missiles on random places in a circle around the target's place.
 #include <cstring>
-#include "D2R/Seed.h"
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct MissileParams;
 struct UNIT;
@@ -40,10 +41,7 @@ struct D2MissileStrc
     char _unk0x78[0x28];
 };
 
-unsigned int SEED_RollRandomNumber(D2SeedStrc*);   // 0x00000001403A9280
-// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int D2GAME_GetXAndYFromTargetUnit(D2GameStrc*, UNIT*, int*, int*);   // 0x0000000140BF4070
 int sub_0000000140E47DC0(UNIT*, int);   // 0x0000000140E47DC0
 int sub_0000000140E4EB80(D2GameStrc*, UNIT*, int, int);   // 0x0000000140E4EB80
@@ -52,8 +50,6 @@ int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 
@@ -73,7 +69,7 @@ int sub_0000000140E49260(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         return 0;
     int nRange = sub_0000000140E4EB80(ptGame, hUnit, nSkillId, nSkillLevel);
     if (!nRange)
-        nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)hUnit, ptSkillsTxt->dwAuraRangeCalc, nSkillId, nSkillLevel);
+        nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, ptSkillsTxt->dwAuraRangeCalc, nSkillId, nSkillLevel);
     D2MissileStrc tMissile;
     sub_000000014057F5D0((Object_14057F5D0*)&tMissile);
     memset(&tMissile, 0, 152);
@@ -91,8 +87,8 @@ int sub_0000000140E49260(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     int nCount = nSquare;
     for (int i = 0; i < nCount; ++i)
     {
-        int nDX = nRange - sub_0000000140491090(ptSeed, nDiameter);
-        int nDY = nRange - sub_0000000140491090(ptSeed, nDiameter);
+        int nDX = nRange - sub_0000000140491090((D2SeedStrc*)ptSeed, nDiameter);
+        int nDY = nRange - sub_0000000140491090((D2SeedStrc*)ptSeed, nDiameter);
         if (nDX * nDX + nDY * nDY <= nSquare)
         {
             tMissile.n24 = nX + nDX;

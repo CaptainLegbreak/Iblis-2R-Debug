@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Strikes everything in the skill's range around the unit or, for a missile, around it for its owner.
+#include "D2Common/CmnAccess.h"
+
 struct UNIT;
 struct D2GameStrc
 {
@@ -86,10 +89,8 @@ struct D2SkillAreaDamageStrc
 int sub_0000000140DE5EB0(void*, UNIT*);   // 0x0000000140DE5EB0
 // iblis: differs the types here are placeholders, and the code is the same
 
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
 // iblis: differs the types here are placeholders, and the code is the same
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void sub_0000000140BF1EA0(void*, void*, int, int);   // 0x0000000140BF1EA0
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140BF1F90(void*, void*, int, int);   // 0x0000000140BF1F90

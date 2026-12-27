@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnRand.h"
 
 // An assert whose text uses names this unit does not have: the text is given beside the condition.
 #define D2_ASSERT_TEXT(expr, text) \
@@ -25,18 +27,17 @@ struct Object_140DF9660
     unsigned char n18;                      // 0x18
 };
 
-unsigned int SEED_RollRandomNumber(D2SeedStrc*);   // 0x00000001403A9280
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 void* sub_0000000140D7E850(Object_140D7E850_1*);   // 0x0000000140D7E850
 int sub_0000000140DF9530(void*, short, void*, void*);   // 0x0000000140DF9530
-void* sub_0000000140E00F20(void*);   // 0x0000000140E00F20
-bool sub_0000000140E01080(void*);   // 0x0000000140E01080
+// iblis: differs the types here are placeholders, and the code is the same
+void* data(void*);   // 0x0000000140E00F20
+bool empty(void*);   // 0x0000000140E01080
 void sub_0000000140E01510(void*, void*);   // 0x0000000140E01510
 
 // 0x0000000140DF9660
 void sub_0000000140DF9660(Object_140D7E850_1* pArg1, unsigned short nArg2, Object_140DF9660* pArg3)
 {
-    if (!sub_0000000140E01080(&pArg3->n18))
+    if (!empty(&pArg3->n18))
         return;
     D2SeedStrc* pLocal1 = (D2SeedStrc*)sub_0000000140D7E850(pArg1);
     int nLocal2;
@@ -47,7 +48,7 @@ void sub_0000000140DF9660(Object_140D7E850_1* pArg1, unsigned short nArg2, Objec
     int nLocal5 = nLocal3;
     void* pLocal6 = &pArg3->n18;
     sub_0000000140E01510(pLocal6, (void*)69);
-    Object_140DF9660_1* pLocal7 = (Object_140DF9660_1*)sub_0000000140E00F20(&pArg3->n18);
+    Object_140DF9660_1* pLocal7 = (Object_140DF9660_1*)data(&pArg3->n18);
     while (nLocal5 <= nLocal2)
     {
         int nLocal8 = nLocal5 - nLocal3;
@@ -61,7 +62,7 @@ void sub_0000000140DF9660(Object_140D7E850_1* pArg1, unsigned short nArg2, Objec
     }
     for (int nLocal9 = 0; nLocal9 < 10; ++nLocal9)
     {
-        int nLocal10 = sub_0000000140491090(pLocal1, nLocal4);
+        int nLocal10 = sub_0000000140491090((D2SeedStrc*)pLocal1, nLocal4);
         int nLocal11 = nLocal10;
         while (pLocal7[nLocal10].n0C != 0 || pLocal7[nLocal10].n08 != 0)
         {

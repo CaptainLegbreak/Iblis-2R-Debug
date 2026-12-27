@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct D2SkillsTxt;
@@ -28,33 +30,31 @@ struct D2SkillsTxt
 struct D2GameStrc
 {
     char _unk0x00[0x106];
-    unsigned char nDataSet;                 // 0x106
+    unsigned char gameVersion;                 // 0x106
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int DataTablesGetNumOverlays(unsigned char);   // 0x0000000140506D40
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-void sub_00000001409FFC40(void*, unsigned int, int);   // 0x00000001409FFC40
+void UNITS_SetOverlay(void*, unsigned int, int);   // 0x00000001409FFC40
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140AF1D20(void*, int);   // 0x0000000140AF1D20
 void sub_0000000140AF23A0(void*, int);   // 0x0000000140AF23A0
-UNIT* Validate(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
-UNIT* sub_0000000140DDB8E0(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
+UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
+// iblis: differs the types here are placeholders, and the code is the same
+UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 int sub_0000000140E47DC0(UNIT*, int);   // 0x0000000140E47DC0
 
 // 0x0000000140E395A0
 int sub_0000000140E395A0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 {
-    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->nDataSet, nArg3);
+    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg3);
     if (!pLocal1)
         return 0;
     int nLocal2 = sub_0000000140E47DC0(pArg2, nArg3);
     if (nLocal2 <= 0)
         return 0;
-    UNIT* pLocal3 = Validate(pArg1, pArg2);
+    UNIT* pLocal3 = SUNIT_GetTargetUnit(pArg1, pArg2);
     if (!pLocal3)
         return 0;
     Object_14057F5D0 tLocal4;
@@ -67,12 +67,12 @@ int sub_0000000140E395A0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     tLocal4.n3C = nArg3;
     tLocal4.n40 = nArg4;
     tLocal4.n20 = nLocal2;
-    UNIT* pLocal5 = sub_0000000140DDB8E0(pArg1, (MissileParams*)(&tLocal4));
+    UNIT* pLocal5 = MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal4));
     if (!pLocal5)
         return 0;
     sub_0000000140AF1D20(pLocal5, UnitGetType(pLocal3));
     sub_0000000140AF23A0(pLocal5, UnitGetIdEx(pLocal3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp", 0x6A4));
-    if (pLocal1->n6E >= 0 && pLocal1->n6E < DataTablesGetNumOverlays(pArg1->nDataSet))
-        sub_00000001409FFC40(pLocal3, pLocal1->n6E, 0);
+    if (pLocal1->n6E >= 0 && pLocal1->n6E < DataTablesGetNumOverlays(pArg1->gameVersion))
+        UNITS_SetOverlay(pLocal3, pLocal1->n6E, 0);
     return 1;
 }

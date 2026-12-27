@@ -1,3 +1,6 @@
+// iblis: std:c++17
+#include "D2Common/CmnAccess.h"
+
 enum
 {
     UNIT_MONSTER = 1,
@@ -11,16 +14,13 @@ struct MonsterData
 
 struct UNIT;
 
-int UnitGetType(UNIT* hUnit);   // 0x00000001409F3CD0
-MonsterData* UnitGetMonsterData(UNIT* hUnit);   // 0x0000000140618EF0
-// iblis: differs its definition returns the monster data of a UNIT
 
 // 0x0000000140E08110
 int MonsterGetAiState(UNIT* hMonster)
 {
     if (!hMonster || UnitGetType(hMonster) != UNIT_MONSTER)
         return 0;
-    MonsterData* ptMonsterData = UnitGetMonsterData(hMonster);
+    MonsterData* ptMonsterData = ((MonsterData*)UnitGetMonsterData(hMonster));
     if (!ptMonsterData)
         return 0;
     return ptMonsterData->dwAiState;

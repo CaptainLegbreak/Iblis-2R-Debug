@@ -1,4 +1,6 @@
 // What a new monster starts from: the game's settings, its level, whether its level is a terror zone, and the bonus for the players.
+#include "D2Common/CmnAccess.h"
+
 struct D2GameStrc;
 struct Object_140E041B0_3;
 struct Object_140E041B0_6;
@@ -52,7 +54,6 @@ struct D2MonsterLevelOverrideStrc
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_ATLEAST(a, b) ((a) < (b) ? (b) : (a))
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 struct D2MonStatsTxt
 {
     char _unk0x00[0x3C];
@@ -63,9 +64,6 @@ struct D2MonStatsTxt
     short awLevel[3];                       // 0xFC
 };
 
-int UnitGetClassEx(UNIT*, const char*, int);   // 0x00000001409F3E10
-void* sub_0000000140C1DDE0(UNIT*);   // 0x0000000140C1DDE0
-void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
 GameCreateInfo sub_0000000140C99B60(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140C99B60
 // iblis: differs the assert names this record gameCreateInfo; its type is written out in this unit
 int RoomGetLevelID(void*);   // 0x000000014090C630
@@ -88,7 +86,7 @@ D2MonsterLevelOverrideStrc MONSTER_GetInitAttributes(D2GameStrc* ptGame, ROOM* h
 #line 329 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp"
     int nClassId = UnitGetClassEx(hUnit, __FILE__, __LINE__);
     D2MonStatsTxt* ptStats = (D2MonStatsTxt*)sub_0000000140C1DDE0(hUnit);
-    void* ptStats2 = sub_00000001403A83B0(ptGame->gameVersion, nClassId);
+    void* ptStats2 = ((void*)sub_00000001403A83B0(ptGame->gameVersion, nClassId));
     if (!ptStats || !ptStats2)
         return D2MonsterLevelOverrideStrc{};
     const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
@@ -97,7 +95,7 @@ D2MonsterLevelOverrideStrc MONSTER_GetInitAttributes(D2GameStrc* ptGame, ROOM* h
     if (MONSTERS_GetHirelingAct(hUnit))
         nDifficulty = 0;
     bool bDesecratedLevel = sub_0000000140C8F820(ptGame, nLevelId);
-    if (bDesecratedLevel && !sub_0000000140C906C0((D2GameStrc*)ptGame, nLevelId))
+    if (bDesecratedLevel && !sub_0000000140C906C0(ptGame, nLevelId))
     {
 #line 350 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp"
         LogWrite("\"Desecrate\"", 3, __FILE__, __LINE__, "sMonsterInitAttributes Could not fix desecrate!");
@@ -111,7 +109,7 @@ D2MonsterLevelOverrideStrc MONSTER_GetInitAttributes(D2GameStrc* ptGame, ROOM* h
     if (bDesecrated && !bAreaLevel)
         nLevel = MonsterRegion_AdjustMonsterLevel((D2GameStrc *)ptGame, nLevelId, nLevel);
     else if (bDesecrated || bAreaLevel)
-        nLevel = sub_0000000140D8A3C0((D2GameStrc*)ptGame, nLevelId, gameCreateInfo.bDifficultyLevel, gameCreateInfo.bVersion != GameVersion::Original);
+        nLevel = sub_0000000140D8A3C0(ptGame, nLevelId, gameCreateInfo.bDifficultyLevel, gameCreateInfo.bVersion != GameVersion::Original);
     int nDesecratedLevel = bDesecrated ? sub_0000000140D8A590(ptGame, nLevelId) : 0;
     D2MonsterLevelOverrideStrc tAttributes;
     tAttributes.tSettings = gameCreateInfo;

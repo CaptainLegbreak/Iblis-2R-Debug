@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Creates several numbered missiles from the unit towards its target, the first one a plain one when asked to.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2GameStrc;
 struct MissileParams;
@@ -28,10 +30,8 @@ struct D2MissileStrc
 UNIT* sub_0000000140BF0E50(D2GameStrc*, int, UNIT*, int, int, int, int, int, int, int, int);   // 0x0000000140BF0E50
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int D2GAME_GetXAndYFromTargetUnit(D2GameStrc*, UNIT*, int*, int*);   // 0x0000000140BF4070
-UNIT* sub_0000000140DDB8E0(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
+UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 
 // 0x0000000140E59890
 int sub_0000000140E59890(D2GameStrc* ptGame, UNIT* hUnit, int nCount, int nMissileId, int nSkillId, int nSkillLevel, int bPlainFirst)
@@ -59,7 +59,7 @@ int sub_0000000140E59890(D2GameStrc* ptGame, UNIT* hUnit, int nCount, int nMissi
     for (int i = 0; i < nCount; ++i)
     {
         tMissile.n74 = i;
-        sub_0000000140DDB8E0(ptGame, (MissileParams*)&tMissile);
+        MISSILES_CreateMissileFromParams(ptGame, (MissileParams*)&tMissile);
     }
     return 1;
 }
