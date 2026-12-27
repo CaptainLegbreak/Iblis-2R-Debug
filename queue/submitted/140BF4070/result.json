@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BF4070",
+ "target": "D2GAME_GetXAndYFromTargetUnit",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140389360",
+  "0x0000000140389CE0",
+  "0x0000000140391D20",
+  "0x0000000140391DF0",
+  "0x0000000140BF4070"
+ ],
+ "imports": {},
+ "source_sha256": "72996f303b07e212eeed60baf12f4ce71eecc13d277044924a948a3f2593d4b7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:35:51",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

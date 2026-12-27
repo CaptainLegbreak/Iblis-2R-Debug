@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B7C360",
+ "target": "PATH_IDAStar_GetNextNeighborIndex",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403A9280",
+  "0x0000000140490F20",
+  "0x0000000140490FC0",
+  "0x0000000140B7C360"
+ ],
+ "imports": {},
+ "source_sha256": "6ed2c111695c6fe716342daad93696278dab340c54a97b27eadd16d59b7c6772",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:35:44",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

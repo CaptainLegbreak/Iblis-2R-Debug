@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A960E0",
+ "target": "DATATBLS_CompileTreasureClassExTxt",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140340C30",
+  "0x0000000140382210",
+  "0x00000001403823D0",
+  "0x000000014038BAC0",
+  "0x0000000140A960E0"
+ ],
+ "imports": {},
+ "source_sha256": "dd351accaa4f90067eb750c5ae84d2f0cacfffea66bb6c3b090ee4a6510b66d0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:35:33",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

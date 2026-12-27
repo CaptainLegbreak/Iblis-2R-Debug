@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A98180",
+ "target": "DATATBLS_LoadHirelingTxt",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140340C30",
+  "0x0000000140382210",
+  "0x00000001403823D0",
+  "0x000000014038BAC0",
+  "0x0000000140A98180",
+  "0x0000000140ABD810",
+  "0x0000000140ABF410",
+  "0x0000000140ABF930"
+ ],
+ "imports": {},
+ "source_sha256": "1a44771bd56ce06c36dc4f578ab7cf63bcb407606191b6d2c4b1fcfe35b13214",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:35:33",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

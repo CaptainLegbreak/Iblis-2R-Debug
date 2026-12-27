@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B5E0B0",
+ "target": "DRLGMAZE_PlaceAct3MephistoStuff",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403A9280",
+  "0x0000000140490F20",
+  "0x0000000140490FC0",
+  "0x0000000140B5E0B0"
+ ],
+ "imports": {},
+ "source_sha256": "d9d35fba30d12fd7046edfb8d8bbc5a86ed39ce423b2ca45e76f048b53a9e32c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:35:41",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

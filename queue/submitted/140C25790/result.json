@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C25790",
+ "target": "SUNITDMG_RemoveFreezeState",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C1D620",
+  "0x0000000140C1DD20",
+  "0x0000000140C1DDE0",
+  "0x0000000140C25790"
+ ],
+ "imports": {},
+ "source_sha256": "1eb355ecdb32e84da4b9e626cfaf912d6ee06a8fbbc6ee0e170cb653e41a7e84",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:36:01",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}
