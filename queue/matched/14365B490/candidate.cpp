@@ -17,7 +17,7 @@ struct Object_14365C970;
 struct Object_14365C9D0;
 struct Object_143660E50;
 struct Object_143660E50_1;
-struct Object_143790670;
+struct bcFile;
 struct Object_143790670_1;
 struct Object_143791140;
 struct Object_14365B490;
@@ -30,46 +30,46 @@ struct Object_14365B490_6;
 struct alignas(8) Object_14365B490
 {
     void* _unk0x00[1];
-    Object_14365B490_3* p08;            // 0x08
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
-    void* p20;                          // 0x20
-    void* p28;                          // 0x28
-    void* p30;                          // 0x30
-    unsigned char n38;                  // 0x38
+    Object_14365B490_3* p08;                // 0x08
+    void* p10;                              // 0x10
+    void* p18;                              // 0x18
+    void* p20;                              // 0x20
+    void* p28;                              // 0x28
+    void* p30;                              // 0x30
+    unsigned char n38;                      // 0x38
     unsigned char _unk0x39;
     unsigned short _unk0x3A;
     int _unk0x3C;
     void* _unk0x40[1];
-    unsigned char n48;                  // 0x48
+    unsigned char n48;                      // 0x48
     unsigned char _unk0x49;
     unsigned short _unk0x4A;
     int _unk0x4C;
-    unsigned char n50;                  // 0x50
+    unsigned char n50;                      // 0x50
     unsigned char _unk0x51;
     unsigned short _unk0x52;
     int _unk0x54;
 };
 struct Object_14365B490_1
 {
-    int n00;                            // 0x00
+    int n00;                                // 0x00
 };
 struct Object_14365B490_2
 {
     char _unk0x00[0x8];
-    void* p08;                          // 0x08
-    unsigned char n10;                  // 0x10
+    void* p08;                              // 0x08
+    unsigned char n10;                      // 0x10
     char _unk0x11[0xF];
-    unsigned char n20;                  // 0x20
+    unsigned char n20;                      // 0x20
 };
 struct Object_14365B490_3
 {
     char _unk0x00[0x18];
-    unsigned char n18;                  // 0x18
+    unsigned char n18;                      // 0x18
 };
 struct Object_14365B490_4
 {
-    int n00;                            // 0x00
+    int n00;                                // 0x00
 };
 struct Object_14365B490_5
 {
@@ -78,9 +78,9 @@ struct Object_14365B490_5
 struct Object_14365B490_6
 {
     char _unk0x00[0x30];
-    unsigned char n30;                  // 0x30
+    unsigned char n30;                      // 0x30
     char _unk0x31[0x7];
-    unsigned char n38;                  // 0x38
+    unsigned char n38;                      // 0x38
 };
 
 bool sub_000000014033AD30(int*);   // 0x000000014033AD30
@@ -113,7 +113,7 @@ bool sub_0000000143661140(void*, void*, void*, unsigned char);   // 0x0000000143
 // iblis: differs the object is seen here through a placeholder type of this unit
 void* Class_1434F20F0_0(void*);   // 0x00000001437905E0
 void sub_0000000143790650(void*);   // 0x0000000143790650
-void* sub_0000000143790670(Object_143790670*, Object_143790670_1*);   // 0x0000000143790670
+void* sub_0000000143790670(bcFile*, Object_143790670_1*);   // 0x0000000143790670
 int sub_0000000143791140(Object_143791140*, void*, int, int);   // 0x0000000143791140
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
 // iblis: differs the types here are placeholders, and the code is the same
@@ -193,7 +193,7 @@ void* sub_000000014365B490(Object_14365B490_2* pArg1, void* pArg2, void* pArg3, 
     void* pLocal10;
     sub_000000014365C640(&pLocal10, sub_000000014365C1C0((Object_14365C1C0_1*)pLocal9, pLocal9, &tLocal1.n38, (Object_14365C1C0_2*)(&nLocal4)));
     tLocal1.p18 = sub_0000000143601950(&pLocal2);
-    sub_0000000143790670((Object_143790670*)(&((Object_14365B490_6*)sub_000000014360CF40(&pLocal10))->n30), (Object_143790670_1*)tLocal1.p18);
+    sub_0000000143790670((bcFile*)(&((Object_14365B490_6*)sub_000000014360CF40(&pLocal10))->n30), (Object_143790670_1*)tLocal1.p18);
     tLocal1.p20 = sub_000000014365C4A0(&pLocal3);
     sub_0000000143660E50((Object_143660E50*)(&((Object_14365B490_6*)sub_000000014360CF40(&pLocal10))->n38), (Object_143660E50_1*)tLocal1.p20);
     tLocal1.p28 = &pArg1->n20;

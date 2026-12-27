@@ -7,7 +7,7 @@ struct Object_1437BF9F0_1;
 struct Object_1437BFC40;
 struct Object_1437BFC40_1;
 struct Object_1437BFC40_2;
-struct Object_1437BFC40_3;
+struct floating_decimal_64;
 struct Object_1437BFC40_4;
 struct Object_1437BFC40
 {
@@ -16,16 +16,16 @@ struct Object_1437BFC40
 struct Object_1437BFC40_1
 {
     char _unk0x00[0x2];
-    unsigned char n02;                  // 0x02
+    unsigned char n02;                      // 0x02
 };
 struct Object_1437BFC40_2
 {
     long long _unk0x00[2];
 };
-struct Object_1437BFC40_3
+struct floating_decimal_64
 {
-    void* p00;                          // 0x00
-    int n08;                            // 0x08
+    void* mantissa;                         // 0x00
+    int exponent;                           // 0x08
     char _unk0x0C[0x4];
 };
 struct Object_1437BFC40_4
@@ -211,9 +211,9 @@ void* d2d(void* pArg1, void* ieeeMantissa, unsigned int ieeeExponent)
         output = (char*)vr + (vr != vm && !roundUp ? (long long)0 : (long long)1);
     }
     int exp = e10 + removed;
-    Object_1437BFC40_3 fd;
-    fd.n08 = exp;
-    fd.p00 = output;
+    floating_decimal_64 fd;
+    fd.exponent = exp;
+    fd.mantissa = output;
     *(Object_1437BFC40_4*)pArg1 = *(Object_1437BFC40_4*)(&fd);
     return pArg1;
 }

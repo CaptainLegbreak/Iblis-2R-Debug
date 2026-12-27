@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 
 struct Object_142CE08E0_1;
-struct Object_14379C110;
+struct bcMtx44;
 struct Object_14379C110_1;
 struct Object_14379C110_2;
 struct Object_14379C110_3;
@@ -17,12 +17,12 @@ struct Entry32_16_16
     __m128 n00;
     __m128 n10;
 };
-struct Object_14379C110
+struct bcMtx44
 {
-    __m128 n00;                         // 0x00
-    __m128 n10;                         // 0x10
-    __m128 n20;                         // 0x20
-    __m128 n30;                         // 0x30
+    __m128 n00;                             // 0x00
+    __m128 n10;                             // 0x10
+    __m128 n20;                             // 0x20
+    __m128 n30;                             // 0x30
 };
 struct Object_14379C110_1
 {
@@ -34,22 +34,22 @@ struct Object_14379C110_2
 };
 struct Object_14379C110_3
 {
-    float f00;                          // 0x00
-    float f04;                          // 0x04
-    float f08;                          // 0x08
-    float f0C;                          // 0x0C
-    float f10;                          // 0x10
-    float f14;                          // 0x14
-    float f18;                          // 0x18
-    float f1C;                          // 0x1C
-    float f20;                          // 0x20
-    float f24;                          // 0x24
-    float f28;                          // 0x28
-    float f2C;                          // 0x2C
-    float f30;                          // 0x30
-    float f34;                          // 0x34
-    float f38;                          // 0x38
-    float f3C;                          // 0x3C
+    float f00;                              // 0x00
+    float f04;                              // 0x04
+    float f08;                              // 0x08
+    float f0C;                              // 0x0C
+    float f10;                              // 0x10
+    float f14;                              // 0x14
+    float f18;                              // 0x18
+    float f1C;                              // 0x1C
+    float f20;                              // 0x20
+    float f24;                              // 0x24
+    float f28;                              // 0x28
+    float f2C;                              // 0x2C
+    float f30;                              // 0x30
+    float f34;                              // 0x34
+    float f38;                              // 0x38
+    float f3C;                              // 0x3C
 };
 struct Object_14379C110_4
 {
@@ -73,7 +73,7 @@ void* sub_0000000142CE08E0(Object_142CE08E0_1*, void*);   // 0x0000000142CE08E0
 float Det(float, float, float, float, float, float, float, float, float);   // 0x000000014379C070
 
 // 0x000000014379C110
-void* bcAdjoint(void* pArg1, Object_14379C110* m)
+void* bcAdjoint(void* pArg1, bcMtx44* m)
 {
     __m128 nLocal1 = m->n00;
     Object_14379C110_2 tLocal2;

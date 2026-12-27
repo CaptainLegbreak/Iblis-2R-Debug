@@ -9,7 +9,7 @@
 struct Object_143620120;
 struct Object_143620160;
 struct Object_1436201A0;
-struct Object_1436201A0_1;
+struct casFileSpan;
 struct Object_143645260;
 struct Object_143645290;
 struct Object_1436452F0;
@@ -28,23 +28,23 @@ struct Object_143643BE0_4;
 struct Object_143643BE0_5;
 struct Object_143643BE0
 {
-    unsigned long long n00;             // 0x00
-    Object_143643BE0_2* p08;            // 0x08
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
-    void* p20;                          // 0x20
-    void* p28;                          // 0x28
-    int n30;                            // 0x30
+    unsigned long long n00;                 // 0x00
+    Object_143643BE0_2* p08;                // 0x08
+    void* p10;                              // 0x10
+    void* p18;                              // 0x18
+    void* p20;                              // 0x20
+    void* p28;                              // 0x28
+    int n30;                                // 0x30
     int _unk0x34;
-    unsigned char n38;                  // 0x38
+    unsigned char n38;                      // 0x38
     unsigned char _unk0x39;
     unsigned short _unk0x3A;
     int _unk0x3C;
     unsigned char _unk0x40;
-    unsigned char n41;                  // 0x41
+    unsigned char n41;                      // 0x41
     unsigned short _unk0x42;
     unsigned short _unk0x44;
-    unsigned char n46;                  // 0x46
+    unsigned char n46;                      // 0x46
     unsigned char _unk0x47;
     void* _unk0x48[1];
 };
@@ -54,8 +54,8 @@ struct Object_143643BE0_1
 };
 struct Object_143643BE0_2
 {
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
 };
 struct Object_143643BE0_3
 {
@@ -72,23 +72,24 @@ struct Object_143643BE0_5
 
 struct Object_14365E4E0
 {
-    void sub_000000014365E4E0(unsigned int, void**, void**);   // 0x000000014365E4E0
+    void sub_000000014365E4E0(unsigned int, void**, void**); // 0x000000014365E4E0
     void* _unk0x00[1];
 };
 struct Object_1436453A0
 {
-    int sub_00000001436453A0(void*, unsigned int);   // 0x00000001436453A0
+    int sub_00000001436453A0(void*, unsigned int); // 0x00000001436453A0
     void* _unk0x00[1];
 };
 void* sub_0000000143620120(Object_143620120*, void*);   // 0x0000000143620120
 void* Write40_140AF7BB0(Object_143620160*, unsigned long long);   // 0x0000000143620160
-void* sub_00000001436201A0(Object_1436201A0*, Object_1436201A0_1*);   // 0x00000001436201A0
+void* sub_00000001436201A0(Object_1436201A0*, casFileSpan*);   // 0x00000001436201A0
 void* sub_0000000143645140(void*);   // 0x0000000143645140
 bool sub_00000001436451A0(void*);   // 0x00000001436451A0
 bool sub_0000000143645260(Object_143645260*);   // 0x0000000143645260
 bool sub_0000000143645290(Object_143645290*);   // 0x0000000143645290
 int sub_00000001436452F0(Object_1436452F0*, void*);   // 0x00000001436452F0
 void sub_0000000143650800(void*, void*, void*, void*);   // 0x0000000143650800
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014365DF40(Object_14365DF40*, void*, void*);   // 0x000000014365DF40
 void sub_000000014365E000(Object_14365E000*);   // 0x000000014365E000
 void sub_000000014365E090(Object_14365E5F0*, Object_14365E090_1*, Object_14365E090_1*, Object_14365E090_2**, Object_14365E090_2**, Object_14365E090_3*, Object_14365E090_3*);   // 0x000000014365E090
@@ -112,7 +113,7 @@ int sub_0000000143643BE0(void* pArg1, void* pArg2, void* pArg3, void* pArg4, voi
             return nLocal1;
         }
         *(Object_143643BE0_4*)(&tLocal8.n38) = *(Object_143643BE0_4*)pArg3;
-        sub_00000001436201A0((Object_1436201A0*)(&tLocal8.n41), (Object_1436201A0_1*)sub_0000000143645140(&tLocal9));
+        sub_00000001436201A0((Object_1436201A0*)(&tLocal8.n41), (casFileSpan*)sub_0000000143645140(&tLocal9));
         sub_0000000143650800(&tLocal8.n38, (void*)18, tLocal8.p10, tLocal8.p18);
         int nLocal10 = sub_00000001436452F0((Object_1436452F0*)tLocal8.p20, &tLocal8.n38);
         if (nLocal10)

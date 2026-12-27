@@ -12,20 +12,20 @@ extern "C" __declspec(dllimport) void __stdcall SetWindowPos(void*, int, int, in
 struct Object_1436EF940;
 struct Object_1436EF940_1;
 struct Object_1436EF940_1;
-struct Object_1436EF940_3;
+struct tagINITCOMMONCONTROLSEX;
 struct Object_1436EF940
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    unsigned char n10;                  // 0x10
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+    unsigned char n10;                      // 0x10
     char _unk0x11[0x7];
-    int n18;                            // 0x18
-    int n1C;                            // 0x1C
-    int n20;                            // 0x20
+    int n18;                                // 0x18
+    int n1C;                                // 0x1C
+    int n20;                                // 0x20
     char _unk0x24[0x194];
-    unsigned char n1B8;                 // 0x1B8
+    unsigned char n1B8;                     // 0x1B8
     char _unk0x1B9[0x67];
 };
 struct Object_1436EF940_1
@@ -33,10 +33,10 @@ struct Object_1436EF940_1
     Object_1436EF940_1() = default; Object_1436EF940_1(int);
     int _unk0x00, _unk0x04, _unk0x08, _unk0x0C, _unk0x10, _unk0x14, _unk0x18, _unk0x1C, _unk0x20, _unk0x24, _unk0x28, _unk0x2C, _unk0x30, _unk0x34, _unk0x38, _unk0x3C, _unk0x40, _unk0x44, _unk0x48, _unk0x4C, _unk0x50, _unk0x54, _unk0x58;
 };
-struct Object_1436EF940_3
+struct tagINITCOMMONCONTROLSEX
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
+    int dwSize;                             // 0x00
+    int dwICC;                              // 0x04
 };
 
 void* sub_0000000140340ED0(void*);   // 0x0000000140340ED0
@@ -59,9 +59,9 @@ void* OsProgressDialog::Create(void* owner)
     Object_1436EF940_1 tLocal7;
     tLocal7 = *(Object_1436EF940_1*)(&frame.n1B8);
     int fontHeightPixels = (int)(long long)OsProgressGetAdjustedFontHeight((int*)(&tLocal7));
-    Object_1436EF940_3 init;
-    init.n00 = 8;
-    init.n04 = 255;
+    tagINITCOMMONCONTROLSEX init;
+    init.dwSize = 8;
+    init.dwICC = 255;
     InitCommonControlsEx(&init);
     unsigned short DIALOG_CLASS = 0x8002;
     void* dlg = CreateWindowExW(0, (void*)32770, (void*)L"Please wait...", 0xC00B80, (int)0x80000000, (int)0x80000000, 600, 200, sub_0000000140340ED0(owner), 0, 0, 0);

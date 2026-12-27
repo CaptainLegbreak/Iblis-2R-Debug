@@ -2,7 +2,7 @@
 // iblis: std:c++17
 
 extern "C" __declspec(dllimport) void __stdcall GetLocalTime(void*);
-struct Object_1437D9AA0_3;
+struct _SYSTEMTIME;
 struct Object_1437D9EA0;
 struct Object_1437D9EA0_1;
 struct Object_1437D9EA0
@@ -23,7 +23,7 @@ int sub_0000000143791140(void*, void*, int, int);   // 0x0000000143791140
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001437D9810(void*, void*, ...);   // 0x00000001437D9810
 void WriteMessageToLog(void*, void*);   // 0x00000001437D9920
-void CreateErrorLogName(void*, void*, unsigned char*, int, Object_1437D9AA0_3*);   // 0x00000001437D9AA0
+void CreateErrorLogName(void*, void*, unsigned char*, int, _SYSTEMTIME*);   // 0x00000001437D9AA0
 void LogComputerInfoHeader(int, void*, void*, void*, void*);   // 0x00000001437E76D0
 // iblis: differs the types here are placeholders, and the code is the same
 
@@ -37,7 +37,7 @@ void* sub_00000001437D9EA0(void* pArg1, void* suffix, void* message, void* time)
         time = &localTime;
     }
     Object_1437D9EA0_1 logpath;
-    CreateErrorLogName(suffix, (void*)"txt", (unsigned char*)(&logpath), 260, (Object_1437D9AA0_3*)time);
+    CreateErrorLogName(suffix, (void*)"txt", (unsigned char*)(&logpath), 260, (_SYSTEMTIME*)time);
     void* logfile;
     Class_1434F20F0_0(&logfile);
     int nLocal4 = sub_0000000143791140(&logfile, &logpath, 4, 0);

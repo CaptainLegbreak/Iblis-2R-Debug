@@ -8,28 +8,28 @@ extern "C" __declspec(dllimport) void* __stdcall SendMessageW(void*, int, int, u
 struct Object_1436EDD70;
 struct Object_1436EDD70_1;
 struct Object_1436EDD70_2;
-struct Object_1436EDD70_3;
+struct tagPOINT;
 struct Object_1436EDD70
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
 };
 struct Object_1436EDD70_1
 {
     char _unk0x00[0x98];
-    void* p98;                          // 0x98
-    void* pA0;                          // 0xA0
-    void* pA8;                          // 0xA8
-    void* pB0;                          // 0xB0
+    void* p98;                              // 0x98
+    void* pA0;                              // 0xA0
+    void* pA8;                              // 0xA8
+    void* pB0;                              // 0xB0
 };
 struct Object_1436EDD70_2
 {
     char _unk0x00[0x18];
-    int n18;                            // 0x18
+    int n18;                                // 0x18
 };
-struct Object_1436EDD70_3
+struct tagPOINT
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
+    int x;                                  // 0x00
+    int y;                                  // 0x04
 };
 
 extern void* g_000000014B085BD8;   // 0x000000014B085BD8
@@ -67,8 +67,8 @@ void sub_00000001436EDD70(void* pArg1, Object_1436EDD70* cursor, unsigned int ti
         windowData->pB0 = (void*)((unsigned long long)(timeOffsetMS / (unsigned int)impl->n18) % (unsigned long long)sub_00000001436FFF80(impl));
         CreateTimerQueueTimer(&windowData->pA0, windowData->p98, (void*)sub_00000001436F3FD0, handle, impl->n18 - timeOffsetMS % (unsigned int)impl->n18, impl->n18, 32);
     }
-    Object_1436EDD70_3 pos;
-    if (GetCursorPos(&pos) && SendMessageW(handle, 132, 0, (unsigned long long)(unsigned int)((unsigned short)((long long)pos.n00 & 0xFFFF) | (unsigned short)((long long)pos.n04 & 0xFFFF) << 16)) == (void*)1)
+    tagPOINT pos;
+    if (GetCursorPos(&pos) && SendMessageW(handle, 132, 0, (unsigned long long)(unsigned int)((unsigned short)((long long)pos.x & 0xFFFF) | (unsigned short)((long long)pos.y & 0xFFFF) << 16)) == (void*)1)
     {
         UpdateCursor(pArg1);
     }

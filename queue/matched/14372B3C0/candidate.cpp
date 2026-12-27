@@ -1,17 +1,17 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_14372B3C0;
-struct Object_14372B3C0
+struct monitor_descriptor;
+struct monitor_descriptor
 {
-    unsigned short n00;                 // 0x00
-    unsigned char n02;                  // 0x02
-    unsigned char n03;                  // 0x03
-    unsigned char n04;                  // 0x04
+    unsigned short reserved1;               // 0x00
+    unsigned char reserved2;                // 0x02
+    unsigned char data_type;                // 0x03
+    unsigned char reserved3;                // 0x04
 };
 
 
 // 0x000000014372B3C0
-bool sub_000000014372B3C0(void* pArg1, Object_14372B3C0* descriptor)
+bool sub_000000014372B3C0(void* pArg1, monitor_descriptor* descriptor)
 {
-    return !descriptor->n00 && !descriptor->n02 && !descriptor->n04 && descriptor->n03 == 252;
+    return !descriptor->reserved1 && !descriptor->reserved2 && !descriptor->reserved3 && descriptor->data_type == 252;
 }

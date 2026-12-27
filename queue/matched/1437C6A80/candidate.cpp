@@ -20,23 +20,23 @@ struct alignas(8) TempA { void* p; };   // the same with an alignment of its own
 struct Object_1437C6A80
 {
     char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
+    unsigned char n08;                      // 0x08
 };
 struct Object_1437C6A80_1
 {
-    void* p00;                          // 0x00
-    unsigned int n08;                   // 0x08
-    unsigned int n0C;                   // 0x0C
+    void* p00;                              // 0x00
+    unsigned int n08;                       // 0x08
+    unsigned int n0C;                       // 0x0C
 };
 struct Object_1437C6A80_2
 {
-    unsigned int n00;                   // 0x00
+    unsigned int n00;                       // 0x00
 };
 struct Object_1437C6A80_3
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
     char _unk0x08[0x4];
-    unsigned int n0C;                   // 0x0C
+    unsigned int n0C;                       // 0x0C
 };
 struct Interface_1437C6A80
 {

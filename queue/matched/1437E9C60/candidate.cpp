@@ -9,25 +9,25 @@ struct Object_1437E9C60_2;
 struct Object_1437E9C60_3;
 struct Object_1437E9C60_4;
 struct Object_1437E9C60_5;
-struct Object_1437E9C60_6;
+struct _IMAGEHLP_LINEW64;
 struct Object_1437E9C60
 {
-    int n00;                            // 0x00
+    int n00;                                // 0x00
     int _unk0x04;
     void* _unk0x08[11];
     int _unk0x60;
-    unsigned char n64;                  // 0x64
+    unsigned char n64;                      // 0x64
     unsigned char _unk0x65;
     unsigned short _unk0x66;
     void* _unk0x68[395];
 };
 struct Object_1437E9C60_1
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
 };
 struct Object_1437E9C60_2
 {
-    int n00;                            // 0x00
+    int n00;                                // 0x00
 };
 struct Object_1437E9C60_3
 {
@@ -35,25 +35,25 @@ struct Object_1437E9C60_3
 };
 struct Object_1437E9C60_4
 {
-    int n00;                            // 0x00
+    int n00;                                // 0x00
     char _unk0x04[0x4];
-    void* p08;                          // 0x08
+    void* p08;                              // 0x08
     char _unk0x10[0x8];
-    int n18;                            // 0x18
-    unsigned char n1C;                  // 0x1C
+    int n18;                                // 0x18
+    unsigned char n1C;                      // 0x1C
 };
 struct Object_1437E9C60_5
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
-struct Object_1437E9C60_6
+struct _IMAGEHLP_LINEW64
 {
-    int n00;                            // 0x00
+    int SizeOfStruct;                       // 0x00
     int _unk0x04;
     void* _unk0x08[1];
-    int n10;                            // 0x10
+    int LineNumber;                         // 0x10
     int _unk0x14;
-    void* p18;                          // 0x18
+    void* FileName;                         // 0x18
     void* _unk0x20[1];
 };
 
@@ -93,15 +93,15 @@ int sDbgHelpGetStackFrameInfo(void* address, void* moduleName, void* moduleNameS
     {
         SStrCopySafe(symbolName, &pLocal5->n1C, symbolNameSize);
         symbolDisplacement->p00 = displacement;
-        Object_1437E9C60_6 line = {};
-        line.n00 = 40;
+        _IMAGEHLP_LINEW64 line = {};
+        line.SizeOfStruct = 40;
         unsigned int displacement32;
         success = ((int (*)(void*, void*, void*, void*))g_000000014B09E380)(GetCurrentProcess(), address, &displacement32, &line);
         if (success)
         {
             displacement = (void*)(unsigned long long)displacement32;
-            WideCharToMultiByte(0xFDE9, 0, sub_00000001437E8A20(line.p18), -1, fileName, fileNameSize, 0, 0);
-            lineNumber->n00 = line.n10;
+            WideCharToMultiByte(0xFDE9, 0, sub_00000001437E8A20(line.FileName), -1, fileName, fileNameSize, 0, 0);
+            lineNumber->n00 = line.LineNumber;
             lineDisplacement = *(int*)((char*)&displacement + 0);
         }
         else

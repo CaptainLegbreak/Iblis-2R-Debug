@@ -1,15 +1,15 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Object_143729C50;
-struct Object_14372A000;
+struct edid_t;
 struct Object_14372A000_1;
-struct Object_14372A000_2;
+struct detailed_timing_descriptor;
 struct Object_14372A000_3;
 struct Object_14372A000_4;
 struct Object_14372A000_5;
 struct Object_14372A000_6;
 struct Object_14372A000_7;
-struct Object_14372A000_8;
+struct dmt_timing_t;
 struct Entry16_2_4_4_4
 {
     unsigned short n00;
@@ -19,57 +19,57 @@ struct Entry16_2_4_4_4
 };
 struct Object_14372A000_1
 {
-    unsigned short n00;                 // 0x00
-    unsigned char n02;                  // 0x02
+    unsigned short n00;                     // 0x00
+    unsigned char n02;                      // 0x02
     char _unk0x03[0x1];
-    unsigned char n04;                  // 0x04
+    unsigned char n04;                      // 0x04
     char _unk0x05[0xD];
 };
-struct Object_14372A000
+struct edid_t
 {
     char _unk0x00[0x26];
-    unsigned short a26[8];
+    unsigned short standard_timings[8];
     Object_14372A000_1 a36[1];
 };
-struct Object_14372A000_2
+struct detailed_timing_descriptor
 {
-    unsigned short n00;                 // 0x00
-    unsigned char n02;                  // 0x02
-    unsigned char n03;                  // 0x03
-    unsigned char n04;                  // 0x04
-    unsigned char n05;                  // 0x05
-    unsigned char n06;                  // 0x06
-    unsigned char n07;                  // 0x07
+    unsigned short pixel_clock;             // 0x00
+    unsigned char hactive_low;              // 0x02
+    unsigned char hblank_low;               // 0x03
+    unsigned char hactive_hblank_high;      // 0x04
+    unsigned char vactive_low;              // 0x05
+    unsigned char vblank_low;               // 0x06
+    unsigned char vactive_vblank_high;      // 0x07
     char _unk0x08[0x7];
-    unsigned char n0F;                  // 0x0F
-    unsigned char n10;                  // 0x10
+    unsigned char hborder;                  // 0x0F
+    unsigned char vborder;                  // 0x10
 };
 struct Object_14372A000_3
 {
-    int n00;                            // 0x00
+    int n00;                                // 0x00
 };
 struct Object_14372A000_4
 {
-    int n00;                            // 0x00
+    int n00;                                // 0x00
 };
 struct Object_14372A000_5
 {
-    int n00;                            // 0x00
+    int n00;                                // 0x00
 };
 struct Object_14372A000_6
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_14372A000_7
 {
     void* _unk0x00[2];
 };
-struct Object_14372A000_8
+struct dmt_timing_t
 {
     char _unk0x00[0x4];
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
+    int width;                              // 0x04
+    int height;                             // 0x08
+    int refresh;                            // 0x0C
 };
 
 int sub_0000000143729C50(Object_143729C50*);   // 0x0000000143729C50
@@ -78,21 +78,21 @@ void* sub_000000014372B320(void*);   // 0x000000014372B320
 void* sub_000000014372B390(void*, void*);   // 0x000000014372B390
 
 // 0x000000014372A000
-bool edid_get_preferred_resolution(Object_14372A000* edid, Object_14372A000_3* width, Object_14372A000_4* height, Object_14372A000_5* refresh)
+bool edid_get_preferred_resolution(edid_t* edid, Object_14372A000_3* width, Object_14372A000_4* height, Object_14372A000_5* refresh)
 {
     if (edid->a36[0].n00 || edid->a36[0].n02 || edid->a36[0].n04)
     {
-        Object_14372A000_2* dtd = (Object_14372A000_2*)(&edid->a36[0]);
-        int hactive = (dtd->n04 & 240) << 4 | dtd->n02;
-        int vactive = (dtd->n07 & 240) << 4 | dtd->n05;
-        width->n00 = hactive - (dtd->n0F << 1);
-        height->n00 = vactive - (dtd->n10 << 1);
-        int hblank = (dtd->n04 & 15) << 8 | dtd->n03;
-        int vblank = (dtd->n07 & 15) << 8 | dtd->n06;
+        detailed_timing_descriptor* dtd = (detailed_timing_descriptor*)(&edid->a36[0]);
+        int hactive = (dtd->hactive_hblank_high & 240) << 4 | dtd->hactive_low;
+        int vactive = (dtd->vactive_vblank_high & 240) << 4 | dtd->vactive_low;
+        width->n00 = hactive - (dtd->hborder << 1);
+        height->n00 = vactive - (dtd->vborder << 1);
+        int hblank = (dtd->hactive_hblank_high & 15) << 8 | dtd->hblank_low;
+        int vblank = (dtd->vactive_vblank_high & 15) << 8 | dtd->vblank_low;
         int htotal = hactive + hblank;
         int vtotal = vactive + vblank;
         int total = htotal * vtotal - hblank;
-        refresh->n00 = (unsigned int)(dtd->n00 * 0x2710) / (unsigned int)total;
+        refresh->n00 = (unsigned int)(dtd->pixel_clock * 0x2710) / (unsigned int)total;
         return true;
     }
     Entry16_2_4_4_4 dmt_timings[] = 
@@ -146,18 +146,18 @@ bool edid_get_preferred_resolution(Object_14372A000* edid, Object_14372A000_3* w
     Object_14372A000_7 tLocal10;
     void* pLocal9 = ((Object_14372A000_6*)sub_000000014372B390(&tLocal10, edid))->p00;
     void* pLocal11 = &dmt_timings[(long long)sub_000000014372B320(dmt_timings)];
-    Object_14372A000_8* i = (Object_14372A000_8*)sub_000000014372B230(dmt_timings, pLocal11, pLocal9);
+    dmt_timing_t* i = (dmt_timing_t*)sub_000000014372B230(dmt_timings, pLocal11, pLocal9);
     if (i != (void*)(&dmt_timings[(long long)sub_000000014372B320(dmt_timings)]))
     {
-        width->n00 = i->n04;
-        height->n00 = i->n08;
-        refresh->n00 = i->n0C;
+        width->n00 = i->width;
+        height->n00 = i->height;
+        refresh->n00 = i->refresh;
         return true;
     }
-    if (edid->a26[0] & 255)
+    if (edid->standard_timings[0] & 255)
     {
-        width->n00 = (edid->a26[0] & 255) * 8 + 248;
-        switch (edid->a26[0] >> 14)
+        width->n00 = (edid->standard_timings[0] & 255) * 8 + 248;
+        switch (edid->standard_timings[0] >> 14)
         {
         case 0:
             if (sub_0000000143729C50((Object_143729C50*)edid) < 259)
@@ -178,7 +178,7 @@ bool edid_get_preferred_resolution(Object_14372A000* edid, Object_14372A000_3* w
         case 3:
             height->n00 = (unsigned int)(width->n00 * 9) / 16;
         }
-        refresh->n00 = (edid->a26[0] >> 8 & 63) + 60;
+        refresh->n00 = (edid->standard_timings[0] >> 8 & 63) + 60;
         return true;
     }
     return false;

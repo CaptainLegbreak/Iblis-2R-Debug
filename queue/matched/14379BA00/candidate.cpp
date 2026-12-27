@@ -8,16 +8,16 @@ struct Object_14379BA00_2;
 struct Object_14379BA00_1;
 struct Object_14379BA00
 {
-    __m128 n00;                         // 0x00
+    __m128 n00;                             // 0x00
 };
 struct Object_14379BA00_1
 {
     char _unk0x00[0x4];
-    unsigned char n04;                  // 0x04
+    unsigned char n04;                      // 0x04
     char _unk0x05[0x3];
-    unsigned char n08;                  // 0x08
+    unsigned char n08;                      // 0x08
     char _unk0x09[0x3];
-    unsigned char n0C;                  // 0x0C
+    unsigned char n0C;                      // 0x0C
     char _unk0x0D[0x3];
 };
 struct Object_14379BA00_2

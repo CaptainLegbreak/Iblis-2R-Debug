@@ -1,51 +1,39 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_143701CC0;
-struct Object_143701CC0_1;
-struct Object_143701CC0_1
+struct OSSYSTEMTIME;
+struct OSSYSTEMTIME
 {
-    unsigned short n00;                     // 0x00
-    unsigned short n02;                     // 0x02
+    unsigned short year;                    // 0x00
+    unsigned short month;                   // 0x02
     char _unk0x04[0x2];
-    unsigned short n06;                     // 0x06
-    unsigned short n08;                     // 0x08
-    unsigned short n0A;                     // 0x0A
-    unsigned short n0C;                     // 0x0C
-    unsigned short n0E;                     // 0x0E
-};
-struct Object_143701CC0
-{
-    unsigned short n00;                     // 0x00
-    unsigned short n02;                     // 0x02
-    char _unk0x04[0x2];
-    unsigned short n06;                     // 0x06
-    unsigned short n08;                     // 0x08
-    unsigned short n0A;                     // 0x0A
-    unsigned short n0C;                     // 0x0C
-    unsigned short n0E;                     // 0x0E
+    unsigned short day;                     // 0x06
+    unsigned short hour;                    // 0x08
+    unsigned short minute;                  // 0x0A
+    unsigned short second;                  // 0x0C
+    unsigned short milliseconds;            // 0x0E
 };
 
 // 0x0000000143701CC0
-int OsSystemTimeCompare(Object_143701CC0* sysTime1, Object_143701CC0_1* sysTime2)
+int OsSystemTimeCompare(OSSYSTEMTIME* sysTime1, OSSYSTEMTIME* sysTime2)
 {
-    int compare = sysTime1->n00 - sysTime2->n00;
+    int compare = sysTime1->year - sysTime2->year;
     if (compare == 0)
     {
-        compare = sysTime1->n02 - sysTime2->n02;
+        compare = sysTime1->month - sysTime2->month;
         if (compare == 0)
         {
-            compare = sysTime1->n06 - sysTime2->n06;
+            compare = sysTime1->day - sysTime2->day;
             if (compare == 0)
             {
-                compare = sysTime1->n08 - sysTime2->n08;
+                compare = sysTime1->hour - sysTime2->hour;
                 if (compare == 0)
                 {
-                    compare = sysTime1->n0A - sysTime2->n0A;
+                    compare = sysTime1->minute - sysTime2->minute;
                     if (compare == 0)
                     {
-                        compare = sysTime1->n0C - sysTime2->n0C;
+                        compare = sysTime1->second - sysTime2->second;
                         if (compare == 0)
-                            compare = sysTime1->n0E - sysTime2->n0E;
+                            compare = sysTime1->milliseconds - sysTime2->milliseconds;
                     }
                 }
             }

@@ -18,14 +18,14 @@ struct Object_1437DA640_3;
 struct Object_1437DA640_4;
 struct Object_1437DA640_5;
 struct Object_1437DA640_6;
-struct Object_1437DA640_7;
+struct _CONTEXT;
 struct Object_1437DA640
 {
     void* _unk0x00[2];
 };
 struct Object_1437DA640_1
 {
-    int n00;                            // 0x00
+    int n00;                                // 0x00
     char _unk0x04[0x4];
 };
 struct Object_1437DA640_2
@@ -48,17 +48,17 @@ struct Object_1437DA640_6
 {
     void* _unk0x00[3];
 };
-struct Object_1437DA640_7
+struct _CONTEXT
 {
     void* _unk0x00[6];
-    int n30;                            // 0x30
+    int ContextFlags;                       // 0x30
     int _unk0x34;
     void* _unk0x38[147];
 };
 
 struct Class_1434F20F0_0
 {
-    ~Class_1434F20F0_0();   // 0x0000000143790650
+    ~Class_1434F20F0_0();                   // 0x0000000143790650
     void* _unk0x00[1];
 };
 void* sub_0000000140338940(void*, void*);   // 0x0000000140338940
@@ -156,9 +156,9 @@ void LogThreads(void* threadids, void* pArg2, void* description, void* suffix)
         ++count;
         SStrPrintf((char*)msg, 256, "==============================================================================\n==============================================================================\n\nLogging thread %d of %d, thread id = 0x%08X\n\n", count, pArg2, ((Object_1437DA640_1*)threadids)[nLocal17].n00);
         WriteMessageToLog(&logfile, msg);
-        Object_1437DA640_7 context;
+        _CONTEXT context;
         memset(&context, 0, 0x4D0);
-        context.n30 = 0x10000B;
+        context.ContextFlags = 0x10000B;
         if (GetThreadContext((void*)aLocal5[nLocal17], &context))
         {
             LogContext(&logfile, &context, 0x20A0000);

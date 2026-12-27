@@ -12,24 +12,24 @@ struct Object_143548980;
 struct Object_1437C68D0;
 struct Object_1437C68D0_1;
 struct Object_1437C68D0_2;
-struct Object_1437C68D0_3;
+struct Dynamic;
 struct Object_1437C68D0
 {
-    unsigned int n00;                   // 0x00
+    unsigned int n00;                       // 0x00
 };
 struct Object_1437C68D0_1
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
 };
 struct Object_1437C68D0_2
 {
     char _unk0x00[0x8];
     char a08[1];
 };
-struct Object_1437C68D0_3
+struct Dynamic
 {
-    void* p00;                          // 0x00
-    int n08;                            // 0x08
+    void* data;                             // 0x00
+    int size;                               // 0x08
 };
 
 void* Min(void*, void*);   // 0x0000000140344000
@@ -64,9 +64,9 @@ void sub_00000001437C68D0(Object_1437C68D0_2* pArg1, unsigned int nArg2, unsigne
         sub_0000000143548980((Object_143548980*)pArg1, size - count);
         return;
     }
-    Object_1437C68D0_3* d = (Object_1437C68D0_3*)bcString::_AsDynamic((Object_143533210*)pArg1);
-    int nLocal4 = d->n08 - nArg2;
+    Dynamic* d = (Dynamic*)bcString::_AsDynamic((Object_143533210*)pArg1);
+    int nLocal4 = d->size - nArg2;
     count = ((Object_1437C68D0*)Min(&count, &nLocal4))->n00;
-    memcpy((char*)d->p00 + nArg2, (char*)(&((char*)d->p00)[nArg2]) + count, (unsigned long long)(d->n08 - nArg2 - count));
-    sub_00000001435488D0((Object_143533210*)pArg1, d->n08 - count);
+    memcpy((char*)d->data + nArg2, (char*)(&((char*)d->data)[nArg2]) + count, (unsigned long long)(d->size - nArg2 - count));
+    sub_00000001435488D0((Object_143533210*)pArg1, d->size - count);
 }

@@ -1,14 +1,14 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Object_14351D7C0;
-struct Object_14351D7C0_1;
+struct MD5_CTX;
 struct Object_14351D7C0
 {
     char _unk0x00[8];
 };
-struct Object_14351D7C0_1
+struct MD5_CTX
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
     char _unk0x01[0xF];
     int a10[1];
 };
@@ -20,7 +20,7 @@ void Encode(unsigned char*, unsigned int*, int);   // 0x000000014351F050
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x000000014351D7C0
-void MD5Final(void* digest, Object_14351D7C0_1* context)
+void MD5Final(void* digest, MD5_CTX* context)
 {
     Object_14351D7C0 bits;
     Encode((unsigned char*)(&bits), (unsigned int*)context->a10, 8);

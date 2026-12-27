@@ -6,27 +6,27 @@ extern "C" __declspec(dllimport) void __stdcall SuspendThread(void*);
 extern "C" __declspec(dllimport) int __stdcall GetThreadContext(void*, void*);
 extern "C" __declspec(dllimport) void __stdcall ResumeThread(void*);
 extern "C" __declspec(dllimport) void __stdcall CloseHandle(void*);
-struct Object_143782040;
+struct bcStackFrame;
 struct sub_000000014378F9C0_Thread;
 struct Object_143781E40;
 struct Object_143781E40_1;
 struct Object_143781E40_2;
-struct Object_143781E40_3;
+struct _CONTEXT;
 struct Object_143781E40_4;
 struct Object_143781E40
 {
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
-    void* p20;                          // 0x20
-    unsigned char n28;                  // 0x28
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
+    void* p18;                              // 0x18
+    void* p20;                              // 0x20
+    unsigned char n28;                      // 0x28
     unsigned char _unk0x29;
     unsigned short _unk0x2A;
     int _unk0x2C;
-    Object_143781E40_4* p30;            // 0x30
+    Object_143781E40_4* p30;                // 0x30
     void* _unk0x38[4];
-    unsigned char n58;                  // 0x58
+    unsigned char n58;                      // 0x58
     unsigned char _unk0x59;
     unsigned short _unk0x5A;
     int _unk0x5C;
@@ -40,27 +40,27 @@ struct Object_143781E40_2
 {
     void* _unk0x00[6];
 };
-struct Object_143781E40_3
+struct _CONTEXT
 {
     char _unk0x00[0x30];
-    int n30;                            // 0x30
+    int ContextFlags;                       // 0x30
     char _unk0x34[0x64];
-    void* p98;                          // 0x98
-    void* pA0;                          // 0xA0
+    void* Rsp;                              // 0x98
+    void* Rbp;                              // 0xA0
     char _unk0xA8[0x50];
-    void* pF8;                          // 0xF8
+    void* Rip;                              // 0xF8
     char _unk0x100[0x3D0];
 };
 struct Object_143781E40_4
 {
     char _unk0x00[0x8];
-    void* p08;                          // 0x08
+    void* p08;                              // 0x08
 };
 
 extern char g_0000000149AEE7A0[];   // 0x0000000149AEE7A0
 // iblis: differs only its bytes are used here
 void* sub_0000000143730870(void*);   // 0x0000000143730870
-void* sub_0000000143782040(Object_143782040*);   // 0x0000000143782040
+void* sub_0000000143782040(bcStackFrame*);   // 0x0000000143782040
 unsigned long long sub_000000014378F9C0(sub_000000014378F9C0_Thread const*);   // 0x000000014378F9C0
 unsigned long long sub_000000014378F9F0();   // 0x000000014378F9F0
 
@@ -73,7 +73,7 @@ void* sub_0000000143781E40(void* pArg1, void* t)
     if ((unsigned long long)id == sub_000000014378F9F0())
     {
         Object_143781E40_2 tLocal3;
-        *(Object_143781E40_1*)(&f.n58) = *(Object_143781E40_1*)sub_0000000143782040((Object_143782040*)(&tLocal3));
+        *(Object_143781E40_1*)(&f.n58) = *(Object_143781E40_1*)sub_0000000143782040((bcStackFrame*)(&tLocal3));
         *(Object_143781E40_1*)pArg1 = *(Object_143781E40_1*)(&f.n58);
         return pArg1;
     }
@@ -84,14 +84,14 @@ void* sub_0000000143781E40(void* pArg1, void* t)
         return pArg1;
     }
     SuspendThread(h);
-    Object_143781E40_3 context;
-    context.n30 = 0x100003;
+    _CONTEXT context;
+    context.ContextFlags = 0x100003;
     if (GetThreadContext(h, &context))
     {
         f.p30 = 0;
-        f.p00 = context.pF8;
-        f.p10 = context.p98;
-        f.p08 = context.pA0;
+        f.p00 = context.Rip;
+        f.p10 = context.Rsp;
+        f.p08 = context.Rbp;
         f.p18 = (void*)0xFFFFFFFFFFFFFFF0ULL;
         f.p20 = 0;
         ((void (*)(void*, int, void*, int, void*))((void*)(*(long long*)g_0000000149AEE7A0)))(h, 0, &f.n28, 48, 0);

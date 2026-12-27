@@ -1,39 +1,36 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_143799680;
-struct Object_1437996F0;
-struct Object_143799750;
-struct Object_143798CE0;
+struct Formatter;
 struct Object_143798CE0_1;
-struct Object_143798CE0_2;
+struct bcDateTime;
 struct Object_143798CE0_3;
-struct Object_143798CE0
+struct Formatter
 {
-    void* p00;                          // 0x00
-    unsigned long long n08;             // 0x08
-    void* p10;                          // 0x10
+    void* dst;                              // 0x00
+    unsigned long long dstLen;              // 0x08
+    void* reqStrLen;                        // 0x10
     void* _unk0x18[1];
 };
 struct Object_143798CE0_1
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
 };
-struct Object_143798CE0_2
+struct bcDateTime
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    int n14;                            // 0x14
-    int n18;                            // 0x18
-    int n1C;                            // 0x1C
-    int n20;                            // 0x20
-    int n24;                            // 0x24
+    int nsec;                               // 0x00
+    int sec;                                // 0x04
+    int min;                                // 0x08
+    int hour;                               // 0x0C
+    int day;                                // 0x10
+    int month;                              // 0x14
+    int year;                               // 0x18
+    int weekDay;                            // 0x1C
+    int yearDay;                            // 0x20
+    int tzOffset;                           // 0x24
 };
 struct Object_143798CE0_3
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
 };
 
 extern void* g_0000000149AEF060;   // 0x0000000149AEF060
@@ -41,17 +38,17 @@ extern char g_0000000149AEF070[];   // 0x0000000149AEF070
 extern char g_0000000149AEF0B8[];   // 0x0000000149AEF0B8
 extern char g_0000000149AEF100[];   // 0x0000000149AEF100
 extern char g_0000000149AEF180[];   // 0x0000000149AEF180
-void* sub_0000000143799680(Object_143799680*, void*, void*, void*);   // 0x0000000143799680
-void sub_00000001437996F0(Object_1437996F0*, unsigned char);   // 0x00000001437996F0
-void sub_0000000143799750(Object_143799750*, void*);   // 0x0000000143799750
+void* sub_0000000143799680(Formatter*, void*, void*, void*);   // 0x0000000143799680
+void sub_00000001437996F0(Formatter*, unsigned char);   // 0x00000001437996F0
+void sub_0000000143799750(Formatter*, void*);   // 0x0000000143799750
 void sub_0000000143799840(void*, int, int);   // 0x0000000143799840
 void sub_0000000143799960(void*, char*);   // 0x0000000143799960
 
 // 0x0000000143798CE0
-void* bcFormatDateTime(void* dst, void* dstLen, unsigned long long fmt, Object_143798CE0_2* dt)
+void* bcFormatDateTime(void* dst, void* dstLen, unsigned long long fmt, bcDateTime* dt)
 {
-    Object_143798CE0 f;
-    sub_0000000143799680((Object_143799680*)(&f), dst, dstLen, dt);
+    Formatter f;
+    sub_0000000143799680((Formatter*)(&f), dst, dstLen, dt);
     for (;;)
     {
         unsigned char nLocal2 = ((Object_143798CE0_1*)fmt)->n00;
@@ -63,7 +60,7 @@ void* bcFormatDateTime(void* dst, void* dstLen, unsigned long long fmt, Object_1
         }
         if (c != 37)
         {
-            sub_00000001437996F0((Object_1437996F0*)(&f), (unsigned char)c);
+            sub_00000001437996F0((Formatter*)(&f), (unsigned char)c);
             continue;
         }
         unsigned char nLocal4 = ((Object_143798CE0_1*)fmt)->n00;
@@ -77,52 +74,52 @@ void* bcFormatDateTime(void* dst, void* dstLen, unsigned long long fmt, Object_1
         switch ((int)type)
         {
         case 37:
-            sub_00000001437996F0((Object_1437996F0*)(&f), 37);
+            sub_00000001437996F0((Formatter*)(&f), 37);
             break;
         case 97:
-            sub_0000000143799960(&f, dt->n1C < 7 ? (char*)((long long*)g_0000000149AEF070)[dt->n1C] : (char*)g_0000000149AEF060);
+            sub_0000000143799960(&f, dt->weekDay < 7 ? (char*)((long long*)g_0000000149AEF070)[dt->weekDay] : (char*)g_0000000149AEF060);
             break;
         case 65:
-            sub_0000000143799960(&f, dt->n1C < 7 ? (char*)((long long*)g_0000000149AEF0B8)[dt->n1C] : (char*)g_0000000149AEF060);
+            sub_0000000143799960(&f, dt->weekDay < 7 ? (char*)((long long*)g_0000000149AEF0B8)[dt->weekDay] : (char*)g_0000000149AEF060);
             break;
         case 98:
-            sub_0000000143799960(&f, dt->n14 < 12 ? (char*)((long long*)g_0000000149AEF100)[dt->n14] : (char*)g_0000000149AEF060);
+            sub_0000000143799960(&f, dt->month < 12 ? (char*)((long long*)g_0000000149AEF100)[dt->month] : (char*)g_0000000149AEF060);
             break;
         case 66:
-            sub_0000000143799960(&f, dt->n14 < 12 ? (char*)((long long*)g_0000000149AEF180)[dt->n14] : (char*)g_0000000149AEF060);
+            sub_0000000143799960(&f, dt->month < 12 ? (char*)((long long*)g_0000000149AEF180)[dt->month] : (char*)g_0000000149AEF060);
             break;
         case 99:
-            sub_0000000143799750((Object_143799750*)(&f), (void*)"%a, %d %b %Y %H:%M:%S %z");
+            sub_0000000143799750((Formatter*)(&f), (void*)"%a, %d %b %Y %H:%M:%S %z");
             break;
         case 100:
-            sub_0000000143799840(&f, dt->n10, 2);
+            sub_0000000143799840(&f, dt->day, 2);
             break;
         case 68:
-            sub_0000000143799750((Object_143799750*)(&f), (void*)"%m/%d/%y");
+            sub_0000000143799750((Formatter*)(&f), (void*)"%m/%d/%y");
             break;
         case 70:
-            sub_0000000143799750((Object_143799750*)(&f), (void*)"%Y-%m-%d");
+            sub_0000000143799750((Formatter*)(&f), (void*)"%Y-%m-%d");
             break;
         case 72:
-            sub_0000000143799840(&f, dt->n0C, 2);
+            sub_0000000143799840(&f, dt->hour, 2);
             break;
         case 73:
         {
-            int h = dt->n0C % 12;
+            int h = dt->hour % 12;
             sub_0000000143799840(&f, h ? h : 12, 2);
             break;
         }
         case 106:
-            sub_0000000143799840(&f, dt->n20 + 1, 3);
+            sub_0000000143799840(&f, dt->yearDay + 1, 3);
             break;
         case 109:
-            sub_0000000143799840(&f, dt->n14 + 1, 2);
+            sub_0000000143799840(&f, dt->month + 1, 2);
             break;
         case 77:
-            sub_0000000143799840(&f, dt->n08, 2);
+            sub_0000000143799840(&f, dt->min, 2);
             break;
         case 112:
-            if (dt->n0C >= 12)
+            if (dt->hour >= 12)
             {
                 sub_0000000143799960(&f, (char*)"PM");
             }
@@ -132,27 +129,27 @@ void* bcFormatDateTime(void* dst, void* dstLen, unsigned long long fmt, Object_1
             }
             break;
         case 113:
-            sub_0000000143799840(&f, dt->n00 / 1000, 6);
+            sub_0000000143799840(&f, dt->nsec / 1000, 6);
             break;
         case 83:
-            sub_0000000143799840(&f, dt->n04, 2);
+            sub_0000000143799840(&f, dt->sec, 2);
             break;
         case 84:
-            sub_0000000143799750((Object_143799750*)(&f), (void*)"%H:%M:%S");
+            sub_0000000143799750((Formatter*)(&f), (void*)"%H:%M:%S");
             break;
         case 119:
-            sub_00000001437996F0((Object_1437996F0*)(&f), (unsigned char)((char)(*(unsigned char*)((char*)dt + 28)) + 48));
+            sub_00000001437996F0((Formatter*)(&f), (unsigned char)((char)(*(unsigned char*)((char*)dt + 28)) + 48));
             break;
         case 121:
-            sub_0000000143799840(&f, dt->n18 % 100, 2);
+            sub_0000000143799840(&f, dt->year % 100, 2);
             break;
         case 89:
-            sub_0000000143799840(&f, dt->n18 + 0x76C, 0);
+            sub_0000000143799840(&f, dt->year + 0x76C, 0);
             break;
         case 122:
         {
-            unsigned int tz = dt->n24 >= 0 ? (unsigned int)dt->n24 : -dt->n24;
-            sub_00000001437996F0((Object_1437996F0*)(&f), dt->n24 >= 0 ? (unsigned char)43 : (unsigned char)45);
+            unsigned int tz = dt->tzOffset >= 0 ? (unsigned int)dt->tzOffset : -dt->tzOffset;
+            sub_00000001437996F0((Formatter*)(&f), dt->tzOffset >= 0 ? (unsigned char)43 : (unsigned char)45);
             sub_0000000143799840(&f, tz / 60, 2);
             sub_0000000143799840(&f, tz % 60, 2);
         }
@@ -160,8 +157,8 @@ void* bcFormatDateTime(void* dst, void* dstLen, unsigned long long fmt, Object_1
     }
     if (dstLen > (void*)0)
     {
-        unsigned long long dstStrLen = f.p10 < (void*)f.n08 ? (unsigned long long)f.p10 : f.n08 - 1;
-        ((Object_143798CE0_3*)((char*)f.p00 + dstStrLen))->n00 = 0;
+        unsigned long long dstStrLen = f.reqStrLen < (void*)f.dstLen ? (unsigned long long)f.reqStrLen : f.dstLen - 1;
+        ((Object_143798CE0_3*)((char*)f.dst + dstStrLen))->n00 = 0;
     }
-    return f.p10;
+    return f.reqStrLen;
 }

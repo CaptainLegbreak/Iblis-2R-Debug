@@ -7,16 +7,16 @@ extern "C" __declspec(dllimport) void __stdcall LoadLibraryW(void*);
 extern "C" __declspec(dllimport) void* __stdcall CreateThread(int, int, void*, void*, int, void*);
 extern "C" __declspec(dllimport) void __stdcall WaitForSingleObject(void*, int);
 extern "C" __declspec(dllimport) void __stdcall CloseHandle(void*);
-struct Object_1437E7C30;
-struct Object_1437E7C30
+struct MiniDumpParam;
+struct MiniDumpParam
 {
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
-    int n10;                            // 0x10
-    int n14;                            // 0x14
-    int n18;                            // 0x18
+    void* logfile;                          // 0x00
+    void* exceptionPointers;                // 0x08
+    int threadId;                           // 0x10
+    int result;                             // 0x14
+    int userStringCount;                    // 0x18
     int _unk0x1C;
-    void* p20;                          // 0x20
+    void* userStrings;                      // 0x20
     void* _unk0x28[1];
 };
 
@@ -34,12 +34,12 @@ int sub_00000001437E7C30(void* logfile, void* exceptionPointers, int userStringC
     {
         goto L_37E7D37;
     }
-    Object_1437E7C30 miniDumpParam;
-    miniDumpParam.p00 = logfile;
-    miniDumpParam.n10 = GetCurrentThreadId();
-    miniDumpParam.n18 = userStringCount;
-    miniDumpParam.p20 = userStrings;
-    miniDumpParam.p08 = exceptionPointers;
+    MiniDumpParam miniDumpParam;
+    miniDumpParam.logfile = logfile;
+    miniDumpParam.threadId = GetCurrentThreadId();
+    miniDumpParam.userStringCount = userStringCount;
+    miniDumpParam.userStrings = userStrings;
+    miniDumpParam.exceptionPointers = exceptionPointers;
     if (!GetModuleHandleW((void*)L"psapi.dll"))
     {
         LoadLibraryW((void*)L"psapi.dll");
@@ -49,7 +49,7 @@ int sub_00000001437E7C30(void* logfile, void* exceptionPointers, int userStringC
     {
         WaitForSingleObject(thread, -1);
         CloseHandle(thread);
-        result = miniDumpParam.n14;
+        result = miniDumpParam.result;
     }
 L_37E7D37:;
     _InterlockedDecrement((volatile long*)g_000000014B09E35C);

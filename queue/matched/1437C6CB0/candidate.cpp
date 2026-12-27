@@ -16,24 +16,24 @@ struct Object_1437C6CB0_3;
 struct Temp { void* p; };   // eight bytes passed as an object
 struct Object_1437C6CB0
 {
-    void* p00;                          // 0x00
-    unsigned int n08;                   // 0x08
+    void* p00;                              // 0x00
+    unsigned int n08;                       // 0x08
 };
 struct Object_1437C6CB0_1
 {
     char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
+    unsigned char n08;                      // 0x08
 };
 struct Object_1437C6CB0_2
 {
     char _unk0x00[0xC];
-    unsigned int n0C;                   // 0x0C
+    unsigned int n0C;                       // 0x0C
 };
 struct Object_1437C6CB0_3
 {
-    void* p00;                          // 0x00
-    unsigned int n08;                   // 0x08
-    unsigned int n0C;                   // 0x0C
+    void* p00;                              // 0x00
+    unsigned int n08;                       // 0x08
+    unsigned int n0C;                       // 0x0C
 };
 struct Interface_1437C6CB0
 {

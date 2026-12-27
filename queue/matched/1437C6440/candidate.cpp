@@ -8,9 +8,9 @@ struct Object_1435472B0;
 struct Object_1437C6440;
 struct Object_1437C6440
 {
-    long long n00;                          // 0x00
-    unsigned int n08;                       // 0x08
-    unsigned int n0C;                       // 0x0C
+    long long data;                         // 0x00
+    unsigned int size;                      // 0x08
+    unsigned int capacity;                  // 0x0C
 };
 struct Object_1435472B0
 {
@@ -51,9 +51,9 @@ void sub_00000001437C6440(Object_1435472B0* pArg1, unsigned int index, void* pAr
     else
     {
         Object_1437C6440* d = (Object_1437C6440*)bcString::_AsDynamic((Object_143533210*)pArg1);
-        data = d->n00;
-        size = d->n08;
-        capacity = d->n0C;
+        data = d->data;
+        size = d->size;
+        capacity = d->capacity;
     }
 #line 57 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\src\\string_buffer.cpp"
     D2_ASSERT(index <= size);

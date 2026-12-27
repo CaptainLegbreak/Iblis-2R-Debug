@@ -1,12 +1,12 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_1437EA600;
-struct Object_1437EA600
+struct tagTHREADENTRY32;
+struct tagTHREADENTRY32
 {
-    int n00;                                // 0x00
+    int dwSize;                             // 0x00
     char _unk0x04[0x4];
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
+    int th32ThreadID;                       // 0x08
+    int th32OwnerProcessID;                 // 0x0C
     char _unk0x10[0x10];
 };
 
@@ -25,18 +25,18 @@ void EnumerateThreads(int* threadIDs, int maxThreadIDs, unsigned int* threadIDCn
     void* snapShot = sub_0000000143A45001(4, 0);
     if (snapShot != (void*)-1)
     {
-        Object_1437EA600 te32;
-        te32.n00 = 28;
+        tagTHREADENTRY32 te32;
+        te32.dwSize = 28;
         if (sub_0000000143A451E7(snapShot, &te32))
         {
             int processID = GetCurrentProcessId();
             while (sub_0000000143A451ED(snapShot, &te32))
             {
-                if (te32.n08 != 0 && te32.n0C == processID)
+                if (te32.th32ThreadID != 0 && te32.th32OwnerProcessID == processID)
                 {
                     if (*threadIDCnt < maxThreadIDs)
                     {
-                        threadIDs[(unsigned long long)*threadIDCnt] = te32.n08;
+                        threadIDs[(unsigned long long)*threadIDCnt] = te32.th32ThreadID;
                         ++*threadIDCnt;
                     }
                     ++*realThreadCnt;

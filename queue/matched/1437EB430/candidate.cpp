@@ -13,7 +13,7 @@ struct Object_1437EDFC0_1;
 struct Object_1437EB430;
 struct Object_1437EB430_1;
 struct Object_1437EB430_1;
-struct Object_1437EB430_3;
+struct _CONTEXT;
 struct Object_1437EB430
 {
     void* _unk0x00[2];
@@ -22,10 +22,10 @@ struct Object_1437EB430_1
 {
     void* _unk0x00[154];
 };
-struct Object_1437EB430_3
+struct _CONTEXT
 {
     void* _unk0x00[6];
-    int n30;                            // 0x30
+    int ContextFlags;                       // 0x30
     int _unk0x34;
     void* _unk0x38[147];
 };
@@ -66,11 +66,11 @@ void sLogManualStackTrace(int logOptions, void* logLineProc, void* logLineProcPa
         {
             pLocal9 = GetCurrentThread();
         }
-        Object_1437EB430_3 threadContext = {};
+        _CONTEXT threadContext = {};
         if (threadID != currentThreadID)
         {
             SuspendThread(pLocal9);
-            threadContext.n30 = 0x10000B;
+            threadContext.ContextFlags = 0x10000B;
             int retGetContext = GetThreadContext(pLocal9, &threadContext);
             ResumeThread(pLocal9);
             if (!retGetContext)

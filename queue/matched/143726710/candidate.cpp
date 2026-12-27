@@ -1,12 +1,12 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct Object_143726710;
-struct Object_143726710_1;
-struct Object_143726710_1
+struct HotkeyData;
+struct HotkeyData
 {
     char _unk0x00[0x30];
-    int n30;                                // 0x30
-    int n34;                                // 0x34
+    int command;                            // 0x30
+    int flags;                              // 0x34
 };
 struct Object_143726710
 {
@@ -32,18 +32,18 @@ unsigned char OsHotkeySet::CheckHotkey(Object_143726710* pArg1, int modifiers, i
     void* pLocal4 = &pimpl->n08;
     int nLocal5;
     sub_0000000143727120(&nLocal5, hash);
-    Object_143726710_1* data = (Object_143726710_1*)sub_0000000143728DC0(pLocal4, hash, &nLocal5);
+    HotkeyData* data = (HotkeyData*)sub_0000000143728DC0(pLocal4, hash, &nLocal5);
     if (!data)
     {
         hash = sub_00000001437269A0(modifiers, key);
         void* pLocal7 = &pimpl->n08;
         int nLocal8;
         sub_0000000143727120(&nLocal8, hash);
-        data = (Object_143726710_1*)sub_0000000143728DC0(pLocal7, hash, &nLocal8);
+        data = (HotkeyData*)sub_0000000143728DC0(pLocal7, hash, &nLocal8);
         if (!data)
             return 0;
     }
-    *command = data->n30;
-    *flags = data->n34;
+    *command = data->command;
+    *flags = data->flags;
     return 1;
 }

@@ -1,21 +1,21 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_143729BB0;
+struct edid_t;
 struct Object_143729BB0_1;
-struct Object_143729BB0
+struct edid_t
 {
-    void* p00;                          // 0x00
+    void* header;                           // 0x00
 };
 struct Object_143729BB0_1
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
 };
 
 
 // 0x0000000143729BB0
-bool edid_validate(Object_143729BB0* edid)
+bool edid_validate(edid_t* edid)
 {
-    if (edid->p00 != (void*)0xFFFFFFFFFFFF00LL)
+    if (edid->header != (void*)0xFFFFFFFFFFFF00LL)
     {
         return false;
     }

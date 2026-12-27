@@ -5,7 +5,7 @@ extern "C" __declspec(dllimport) void* __stdcall GetMenu(void*);
 extern "C" __declspec(dllimport) void __stdcall AdjustWindowRectEx(void*, int, int, int);
 extern "C" __declspec(dllimport) int __stdcall GetSystemMetrics(int);
 struct Object_140539230;
-struct Object_1436F2640_1;
+struct tagRECT;
 struct Object_1436F3980;
 struct Object_1436FB9A0;
 struct Object_1436FC8A0;
@@ -21,107 +21,107 @@ struct Object_1436F5D70
 };
 struct Object_1436F5D70_1
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    void* p08;                          // 0x08
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    void* p08;                              // 0x08
     char _unk0x10[0x4];
-    int n14;                            // 0x14
-    int n18;                            // 0x18
-    int n1C;                            // 0x1C
-    int n20;                            // 0x20
-    int n24;                            // 0x24
-    int n28;                            // 0x28
-    int n2C;                            // 0x2C
-    void* p30;                          // 0x30
-    int n38;                            // 0x38
-    int n3C;                            // 0x3C
-    Object_1436F5D70_3* p40;            // 0x40
-    void* p48;                          // 0x48
-    void* p50;                          // 0x50
-    void* p58;                          // 0x58
-    unsigned char n60;                  // 0x60
+    int n14;                                // 0x14
+    int n18;                                // 0x18
+    int n1C;                                // 0x1C
+    int n20;                                // 0x20
+    int n24;                                // 0x24
+    int n28;                                // 0x28
+    int n2C;                                // 0x2C
+    void* p30;                              // 0x30
+    int n38;                                // 0x38
+    int n3C;                                // 0x3C
+    Object_1436F5D70_3* p40;                // 0x40
+    void* p48;                              // 0x48
+    void* p50;                              // 0x50
+    void* p58;                              // 0x58
+    unsigned char n60;                      // 0x60
     char _unk0x61[0x7];
-    unsigned char n68;                  // 0x68
+    unsigned char n68;                      // 0x68
     char _unk0x69[0x7];
-    unsigned char n70;                  // 0x70
+    unsigned char n70;                      // 0x70
     char _unk0x71[0xF];
-    unsigned char n80;                  // 0x80
+    unsigned char n80;                      // 0x80
     char _unk0x81[0xF];
-    int n90;                            // 0x90
-    int n94;                            // 0x94
-    int n98;                            // 0x98
-    int n9C;                            // 0x9C
-    int nA0;                            // 0xA0
-    int nA4;                            // 0xA4
-    int nA8;                            // 0xA8
-    int nAC;                            // 0xAC
+    int n90;                                // 0x90
+    int n94;                                // 0x94
+    int n98;                                // 0x98
+    int n9C;                                // 0x9C
+    int nA0;                                // 0xA0
+    int nA4;                                // 0xA4
+    int nA8;                                // 0xA8
+    int nAC;                                // 0xAC
 };
 struct Part0_tLocal1_1
 {
-    int n00;                          // 0x00
-    int n04;                          // 0x04
-    void* p08;                          // 0x08
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    void* p08;                              // 0x08
 };
 struct Part2_tLocal1_1
 {
-    int n14;                          // 0x00
+    int n14;                                // 0x00
 };
 struct Part3_tLocal1_1
 {
-    int n18;                          // 0x00
+    int n18;                                // 0x00
 };
 struct Part4_tLocal1_1
 {
-    int n1C;                          // 0x00
+    int n1C;                                // 0x00
 };
 struct Part5_tLocal1_1
 {
-    int n20;                          // 0x00
+    int n20;                                // 0x00
 };
 struct Part6_tLocal1_1
 {
-    int n24;                          // 0x00
+    int n24;                                // 0x00
 };
 struct Part7_tLocal1_1
 {
-    int n28;                          // 0x00
+    int n28;                                // 0x00
 };
 struct Part8_tLocal1_1
 {
-    int n2C;                          // 0x00
+    int n2C;                                // 0x00
 };
 struct Part9_tLocal1_1
 {
-    void* p30;                          // 0x00
+    void* p30;                              // 0x00
 };
 struct Part10_tLocal1_1
 {
-    int n38;                          // 0x00
-    int n3C;                          // 0x04
+    int n38;                                // 0x00
+    int n3C;                                // 0x04
 };
 struct Part11_tLocal1_1
 {
-    Object_1436F5D70_3* p40;                          // 0x00
+    Object_1436F5D70_3* p40;                // 0x00
 };
 struct Part12_tLocal1_1
 {
-    void* p48;                          // 0x00
+    void* p48;                              // 0x00
 };
 struct Part13_tLocal1_1
 {
-    void* p50;                          // 0x00
+    void* p50;                              // 0x00
 };
 struct Part14_tLocal1_1
 {
-    void* p58;                          // 0x00
+    void* p58;                              // 0x00
 };
 struct Part15_tLocal1_1
 {
-    void* n60;                          // 0x00
+    void* n60;                              // 0x00
 };
 struct Part16_tLocal1_1
 {
-    void* n68;                          // 0x00
+    void* n68;                              // 0x00
 };
 struct Part17_tLocal1_1
 {
@@ -129,30 +129,30 @@ struct Part17_tLocal1_1
     long long _pad0[1];
     long long n80;                          // 0x10
     long long _pad1[1];
-    int n90;                          // 0x20
-    int n94;                          // 0x24
-    int n98;                          // 0x28
-    int n9C;                          // 0x2C
-    int nA0;                          // 0x30
-    int nA4;                          // 0x34
-    int nA8;                          // 0x38
-    int nAC;                          // 0x3C
+    int n90;                                // 0x20
+    int n94;                                // 0x24
+    int n98;                                // 0x28
+    int n9C;                                // 0x2C
+    int nA0;                                // 0x30
+    int nA4;                                // 0x34
+    int nA8;                                // 0x38
+    int nAC;                                // 0x3C
 };
 struct Object_1436F5D70_2
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_1436F5D70_3
 {
     char _unk0x00[0x5C];
-    unsigned char n5C;                  // 0x5C
+    unsigned char n5C;                      // 0x5C
     char _unk0x5D[0x5D];
-    unsigned char nBA;                  // 0xBA
+    unsigned char nBA;                      // 0xBA
 };
 
 void* Vec_1436ECC70(void*, int, int);   // 0x0000000140442DE0
 void* sub_0000000140539230(Object_140539230*, int, int);   // 0x0000000140539230
-int sub_00000001436F2640(Object_1436F2640_1*, int, int, int);   // 0x00000001436F2640
+int sub_00000001436F2640(tagRECT*, int, int, int);   // 0x00000001436F2640
 void* sub_00000001436F34F0(void*);   // 0x00000001436F34F0
 unsigned char sub_00000001436F3980(void*, Object_1436F3980*, int);   // 0x00000001436F3980
 void sub_00000001436F5D10(void*, void*);   // 0x00000001436F5D10
@@ -191,7 +191,7 @@ void sub_00000001436F5D70(void* pArg1, void* pArg2, void* pArg3)
     tLocal1p4.n1C = GetWindowLongW(pArg1, -16);
     tLocal1p3.n18 = GetMenu(pArg1) != 0;
     tLocal1p2.n14 = GetWindowLongW(pArg1, -20);
-    if (!sub_00000001436F2640((Object_1436F2640_1*)(&tLocal1p17.n90), tLocal1p4.n1C, tLocal1p3.n18, tLocal1p2.n14))
+    if (!sub_00000001436F2640((tagRECT*)(&tLocal1p17.n90), tLocal1p4.n1C, tLocal1p3.n18, tLocal1p2.n14))
     {
         return;
     }

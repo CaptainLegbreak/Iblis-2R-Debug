@@ -4,7 +4,7 @@ struct Object_143529A60;
 struct Object_143529A60_1;
 struct Object_143529A60
 {
-    void* p00;                          // 0x00
+    void* m_size;                           // 0x00
     int a08[1];
 };
 struct Object_143529A60_1
@@ -27,7 +27,7 @@ namespace Sha1 {
 void Finalize(Object_143529A60* pArg1, void* hash)
 {
     Object_143529A60_1 size;
-    sub_0000000143529E00(pArg1->p00, &size);
+    sub_0000000143529E00(pArg1->m_size, &size);
     Sha1::Append(pArg1, g_0000000149AC5C60, (void*)(unsigned long long)((55 - (unsigned int)(*(int*)((char*)pArg1 + 0)) / 8 & 63) + 1));
     Sha1::Append(pArg1, &size, (void*)8);
     int i = 0;

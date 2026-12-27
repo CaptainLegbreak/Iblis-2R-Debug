@@ -1,25 +1,25 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_1437E8B90;
-struct Object_1437E8B90
+struct _SYSTEMTIME;
+struct _SYSTEMTIME
 {
-    unsigned short n00;                 // 0x00
-    unsigned short n02;                 // 0x02
+    unsigned short wYear;                   // 0x00
+    unsigned short wMonth;                  // 0x02
     char _unk0x04[0x2];
-    unsigned short n06;                 // 0x06
-    unsigned short n08;                 // 0x08
-    unsigned short n0A;                 // 0x0A
-    unsigned short n0C;                 // 0x0C
-    unsigned short n0E;                 // 0x0E
+    unsigned short wDay;                    // 0x06
+    unsigned short wHour;                   // 0x08
+    unsigned short wMinute;                 // 0x0A
+    unsigned short wSecond;                 // 0x0C
+    unsigned short wMilliseconds;           // 0x0E
 };
 
 extern char g_0000000149AF2C38[];   // 0x0000000149AF2C38
 
 // 0x00000001437E8B90
-void sLogDateTimeString(void* logLineProc, void* logLineProcParam, Object_1437E8B90* time)
+void sLogDateTimeString(void* logLineProc, void* logLineProcParam, _SYSTEMTIME* time)
 {
-    char am_pm_char = time->n08 < 12 ? (unsigned char)65 : (unsigned char)80;
-    unsigned short hour = time->n08;
+    char am_pm_char = time->wHour < 12 ? (unsigned char)65 : (unsigned char)80;
+    unsigned short hour = time->wHour;
     if (hour > 12)
     {
         hour = (unsigned short)(hour - 12);
@@ -32,5 +32,5 @@ void sLogDateTimeString(void* logLineProc, void* logLineProcParam, Object_1437E8
         }
     }
     void* pLocal3 = logLineProc;
-    ((void (*)(void*, void*, void*, void*, int, int, int, int, int, int, int))pLocal3)(logLineProcParam, (void*)"%-10s%3s %2d, %4d %2d:%02d:%02d.%03d %cM", (void*)"Time:", (int*)g_0000000149AF2C38 + (time->n02 - 1), time->n06, time->n00, hour, time->n0A, time->n0C, time->n0E, am_pm_char);
+    ((void (*)(void*, void*, void*, void*, int, int, int, int, int, int, int))pLocal3)(logLineProcParam, (void*)"%-10s%3s %2d, %4d %2d:%02d:%02d.%03d %cM", (void*)"Time:", (int*)g_0000000149AF2C38 + (time->wMonth - 1), time->wDay, time->wYear, hour, time->wMinute, time->wSecond, time->wMilliseconds, am_pm_char);
 }

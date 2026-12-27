@@ -44,7 +44,7 @@ struct Object_1437EA900_5
 struct Object_1437EA900_7
 {
     void* _unk0x00[6];
-    int n30;                            // 0x30
+    int ContextFlags;                       // 0x30
     int _unk0x34;
     void* _unk0x38[147];
 };
@@ -141,7 +141,7 @@ void sLogDbgHelpStackTrace(int logOptions, void* logLineProc, void* logLineProcP
                 if (threadID != currentThreadID)
                 {
                     SuspendThread(pLocal17);
-                    threadContext.n30 = 0x10000B;
+                    threadContext.ContextFlags = 0x10000B;
                     int retGetContext = GetThreadContext(pLocal17, &threadContext);
                     ResumeThread(pLocal17);
                     if (!retGetContext)

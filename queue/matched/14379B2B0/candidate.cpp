@@ -6,26 +6,16 @@ typedef __declspec(align(1)) __m128 Vector4;     // four floats at any address
 struct Object_14379B2B0;
 struct Object_14379B2B0_1;
 struct Object_14379B2B0_10;
-struct Object_14379B2B0_11;
+struct bcVec4;
 struct Object_14379B2B0_12;
-struct Object_14379B2B0_2;
 struct Object_14379B2B0_3;
 struct Object_14379B2B0_4;
-struct Object_14379B2B0_5;
 struct Object_14379B2B0_6;
 struct Object_14379B2B0_7;
-struct Object_14379B2B0_8;
 struct Object_14379B2B0_9;
 struct Object_14379B2B0_12
 {
     void* _unk0x00[2];
-};
-struct Object_14379B2B0_11
-{
-    float f00;                              // 0x00
-    float f04;                              // 0x04
-    float f08;                              // 0x08
-    float f0C;                              // 0x0C
 };
 struct Object_14379B2B0_10
 {
@@ -35,13 +25,6 @@ struct Object_14379B2B0_9
 {
     void* _unk0x00[2];
 };
-struct Object_14379B2B0_8
-{
-    float f00;                              // 0x00
-    float f04;                              // 0x04
-    float f08;                              // 0x08
-    float f0C;                              // 0x0C
-};
 struct Object_14379B2B0_7
 {
     void* _unk0x00[2];
@@ -49,13 +32,6 @@ struct Object_14379B2B0_7
 struct Object_14379B2B0_6
 {
     void* _unk0x00[2];
-};
-struct Object_14379B2B0_5
-{
-    float f00;                              // 0x00
-    float f04;                              // 0x04
-    float f08;                              // 0x08
-    float f0C;                              // 0x0C
 };
 struct Object_14379B2B0_4
 {
@@ -65,12 +41,12 @@ struct Object_14379B2B0_3
 {
     void* _unk0x00[2];
 };
-struct Object_14379B2B0_2
+struct bcVec4
 {
-    float f00;                              // 0x00
-    float f04;                              // 0x04
-    float f08;                              // 0x08
-    float f0C;                              // 0x0C
+    float x;                                // 0x00
+    float y;                                // 0x04
+    float z;                                // 0x08
+    float w;                                // 0x0C
 };
 struct Object_14379B2B0_1
 {
@@ -95,23 +71,23 @@ float bcDeterminant44(Object_14379B2B0_1* m)
 {
     Object_14379B2B0 tLocal1;
     *(Vector4*)(&tLocal1) = *(Vector4*)m;
-    Object_14379B2B0_2 x;
+    bcVec4 x;
     Object_14379B2B0_3 tLocal3;
-    x = *(Object_14379B2B0_2*)sub_0000000142CE08E0(&tLocal3, &tLocal1);
+    x = *(bcVec4*)sub_0000000142CE08E0(&tLocal3, &tLocal1);
     Object_14379B2B0_4 tLocal4;
     *(Vector4*)(&tLocal4) = *(Vector4*)(&m->n10);
-    Object_14379B2B0_5 y;
+    bcVec4 y;
     Object_14379B2B0_6 tLocal6;
-    y = *(Object_14379B2B0_5*)sub_0000000142CE08E0(&tLocal6, &tLocal4);
+    y = *(bcVec4*)sub_0000000142CE08E0(&tLocal6, &tLocal4);
     Object_14379B2B0_7 tLocal7;
     *(Vector4*)(&tLocal7) = *(Vector4*)(&m->n20);
-    Object_14379B2B0_8 z;
+    bcVec4 z;
     Object_14379B2B0_9 tLocal9;
-    z = *(Object_14379B2B0_8*)sub_0000000142CE08E0(&tLocal9, &tLocal7);
+    z = *(bcVec4*)sub_0000000142CE08E0(&tLocal9, &tLocal7);
     Object_14379B2B0_10 tLocal10;
     *(Vector4*)(&tLocal10) = *(Vector4*)(&m->n30);
-    Object_14379B2B0_11 w;
+    bcVec4 w;
     Object_14379B2B0_12 tLocal12;
-    w = *(Object_14379B2B0_11*)sub_0000000142CE08E0(&tLocal12, &tLocal10);
-    return x.f00 * Det(y.f04, y.f08, y.f0C, z.f04, z.f08, z.f0C, w.f04, w.f08, w.f0C) - x.f04 * Det(y.f00, y.f08, y.f0C, z.f00, z.f08, z.f0C, w.f00, w.f08, w.f0C) + x.f08 * Det(y.f00, y.f04, y.f0C, z.f00, z.f04, z.f0C, w.f00, w.f04, w.f0C) - x.f0C * Det(y.f00, y.f04, y.f08, z.f00, z.f04, z.f08, w.f00, w.f04, w.f08);
+    w = *(bcVec4*)sub_0000000142CE08E0(&tLocal12, &tLocal10);
+    return x.x * Det(y.y, y.z, y.w, z.y, z.z, z.w, w.y, w.z, w.w) - x.y * Det(y.x, y.z, y.w, z.x, z.z, z.w, w.x, w.z, w.w) + x.z * Det(y.x, y.y, y.w, z.x, z.y, z.w, w.x, w.y, w.w) - x.w * Det(y.x, y.y, y.z, z.x, z.y, z.z, w.x, w.y, w.z);
 }

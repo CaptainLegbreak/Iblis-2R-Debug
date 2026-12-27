@@ -28,39 +28,39 @@ struct Object_1435702F0_6;
 struct Object_1435702F0
 {
     char _unk0x00[0x10];
-    Object_1435702F0_1* p10;            // 0x10
+    Object_1435702F0_1* p10;                // 0x10
     char _unk0x18[0x28];
-    E8 n40;                             // 0x40
+    E8 n40;                                 // 0x40
     char _unk0x41[0xF];
-    unsigned char n50;                  // 0x50
+    unsigned char n50;                      // 0x50
     char _unk0x51[0x2F];
-    void* p80;                          // 0x80
-    void* p88;                          // 0x88
-    int n90;                            // 0x90
+    void* p80;                              // 0x80
+    void* p88;                              // 0x88
+    int n90;                                // 0x90
     char _unk0x94[0x4];
-    unsigned char n98;                  // 0x98
+    unsigned char n98;                      // 0x98
     char _unk0x99[0x37];
-    E8 nD0;                             // 0xD0
+    E8 nD0;                                 // 0xD0
     char _unk0xD1[0x7];
-    void* pD8;                          // 0xD8
+    void* pD8;                              // 0xD8
     char _unk0xE0[0x8];
-    E8 nE8;                             // 0xE8
-    unsigned char nE9;                  // 0xE9
+    E8 nE8;                                 // 0xE8
+    unsigned char nE9;                      // 0xE9
     char _unk0xEA[0x6];
-    void* pF0;                          // 0xF0
+    void* pF0;                              // 0xF0
     char _unk0xF8[0x8];
-    E8 n100;                            // 0x100
+    E8 n100;                                // 0x100
 };
 struct Object_1435702F0_1
 {
     char _unk0x00[0x98];
-    int n98;                            // 0x98
+    int n98;                                // 0x98
     char _unk0x9C[0xD4];
-    unsigned int n170;                  // 0x170
+    unsigned int n170;                      // 0x170
     char _unk0x174[0x71C];
-    unsigned char n890;                 // 0x890
+    unsigned char n890;                     // 0x890
     char _unk0x891[0x6F];
-    unsigned char n900;                 // 0x900
+    unsigned char n900;                     // 0x900
 };
 struct Object_1435702F0_2
 {
@@ -73,21 +73,21 @@ struct Object_1435702F0_3
 struct Object_1435702F0_4
 {
     char _unk0x00[0x30];
-    unsigned char n30;                  // 0x30
+    unsigned char n30;                      // 0x30
 };
 struct Object_1435702F0_5
 {
-    int n00;                            // 0x00
+    int n00;                                // 0x00
     char _unk0x04[0x1C];
-    void* p20;                          // 0x20
-    void* p28;                          // 0x28
+    void* p20;                              // 0x20
+    void* p28;                              // 0x28
 };
 struct Object_1435702F0_6
 {
-    int n00;                            // 0x00
+    int n00;                                // 0x00
     char _unk0x04[0x4];
-    void* p08;                          // 0x08
-    void* p10;                          // 0x10
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
 };
 
 void* tactResultString(unsigned char);   // 0x0000000143533950

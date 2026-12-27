@@ -6,16 +6,16 @@ struct Object_143BC6A10_2;
 struct Object_143BC6A10
 {
     char _unk0x00[0x8];
-    void* p08;                          // 0x08
-    unsigned char n10;                  // 0x10
+    void* function_;                        // 0x08
+    unsigned char self_deleting_;           // 0x10
 };
 struct Object_143BC6A10_1
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_143BC6A10_2
 {
-    Object_143BC6A10_1* p00;            // 0x00
+    Object_143BC6A10_1* p00;                // 0x00
 };
 
 
@@ -24,8 +24,8 @@ namespace google { namespace protobuf { namespace internal { namespace FunctionC
 // 0x0000000143BC6A10
 void google::protobuf::internal::FunctionClosure0::Run(Object_143BC6A10* pArg1)
 {
-    unsigned char needs_delete = pArg1->n10;
-    ((void (*)())pArg1->p08)();
+    unsigned char needs_delete = pArg1->self_deleting_;
+    ((void (*)())pArg1->function_)();
     if (needs_delete)
     {
         Object_143BC6A10_2* pLocal2 = (Object_143BC6A10_2*)pArg1;

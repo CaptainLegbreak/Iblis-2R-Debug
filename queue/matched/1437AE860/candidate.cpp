@@ -9,52 +9,52 @@ extern "C" __declspec(dllimport) void __stdcall ReadDirectoryChangesW(void*, voi
 struct Object_14378E3C0_2;
 struct Object_14378E3C0_3;
 struct Object_1437AE550;
-struct Object_1437AE860;
+struct bcFileWatcher;
 struct Object_1437AE860_1;
-struct Object_1437AE860_2;
+struct _FILE_NOTIFY_INFORMATION;
 struct Object_1437AE860_3;
 struct Object_1437AE860_4;
 struct Object_1437AE860_5;
 struct Object_1437AE860_6;
 struct Object_1437AE860_6;
-struct Object_1437AE860
+struct bcFileWatcher
 {
-    void* p00;                          // 0x00
+    void* impl;                             // 0x00
 };
 struct Object_1437AE860_1
 {
     char _unk0x00[0x618];
-    unsigned char n618;                 // 0x618
+    unsigned char n618;                     // 0x618
     char _unk0x619[0x37];
-    unsigned char n650;                 // 0x650
-    unsigned char n651;                 // 0x651
+    unsigned char n650;                     // 0x650
+    unsigned char n651;                     // 0x651
     char _unk0x652[0x6];
-    void* p658;                         // 0x658
+    void* p658;                             // 0x658
     char _unk0x660[0x8];
-    unsigned char n668;                 // 0x668
+    unsigned char n668;                     // 0x668
     char _unk0x669[0x1F];
-    void* p688;                         // 0x688
+    void* p688;                             // 0x688
     char a690[1];
 };
-struct Object_1437AE860_2
+struct _FILE_NOTIFY_INFORMATION
 {
-    unsigned int n00;                   // 0x00
-    int n04;                            // 0x04
-    unsigned int n08;                   // 0x08
-    unsigned char n0C;                  // 0x0C
+    unsigned int NextEntryOffset;           // 0x00
+    int Action;                             // 0x04
+    unsigned int FileNameLength;            // 0x08
+    unsigned char n0C;                      // 0x0C
 };
 struct Object_1437AE860_3
 {
     char _unk0x00[0x1];
-    unsigned char n01;                  // 0x01
+    unsigned char n01;                      // 0x01
 };
 struct Object_1437AE860_4
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
 };
 struct Object_1437AE860_5
 {
-    int n00;                            // 0x00
+    int n00;                                // 0x00
 };
 struct Object_1437AE860_6
 {
@@ -66,9 +66,9 @@ void bcNormalizePath(Object_14378E3C0_2*, unsigned long long, Object_14378E3C0_3
 unsigned char sub_00000001437AE550(Object_1437AE550*, void*);   // 0x00000001437AE550
 
 // 0x00000001437AE860
-bool _bcPollFileWatcher(Object_1437AE860* watcher, Object_1437AE860_5* event, void* path, void* timeout)
+bool _bcPollFileWatcher(bcFileWatcher* watcher, Object_1437AE860_5* event, void* path, void* timeout)
 {
-    Object_1437AE860_1* w = (Object_1437AE860_1*)watcher->p00;
+    Object_1437AE860_1* w = (Object_1437AE860_1*)watcher->impl;
     if (!w)
     {
         return false;
@@ -98,9 +98,9 @@ bool _bcPollFileWatcher(Object_1437AE860* watcher, Object_1437AE860_5* event, vo
     }
     while (w->p688)
     {
-        Object_1437AE860_2* info = (Object_1437AE860_2*)w->p688;
-        w->p688 = !info->n00 ? 0 : &((char*)info)[info->n00];
-        unsigned long long pathLen = (unsigned long long)info->n08 / 2;
+        _FILE_NOTIFY_INFORMATION* info = (_FILE_NOTIFY_INFORMATION*)w->p688;
+        w->p688 = !info->NextEntryOffset ? 0 : &((char*)info)[info->NextEntryOffset];
+        unsigned long long pathLen = (unsigned long long)info->FileNameLength / 2;
         void* mbPath = _alloca(pathLen + 1);
         WideCharToMultiByte(0xFDE9, 0, &info->n0C, *(int*)((char*)&pathLen + 0), mbPath, *(int*)((char*)&pathLen + 0), 0, 0);
         ((Object_1437AE860_4*)((char*)mbPath + pathLen))->n00 = 0;
@@ -109,7 +109,7 @@ bool _bcPollFileWatcher(Object_1437AE860* watcher, Object_1437AE860_5* event, vo
             continue;
         }
         bcNormalizePath((Object_14378E3C0_2*)path, 780, (Object_14378E3C0_3*)mbPath);
-        switch (info->n04)
+        switch (info->Action)
         {
         case 1:
         case 5:

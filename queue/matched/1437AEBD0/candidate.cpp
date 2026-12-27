@@ -5,26 +5,26 @@ extern "C" __declspec(dllimport) void __stdcall WideCharToMultiByte(int, int, vo
 struct Object_14378E3C0_2;
 struct Object_14378E3C0_3;
 struct Object_1437AE550;
-struct Object_1437AEBD0;
+struct _FILE_NOTIFY_INFORMATION;
 struct Object_1437AEBD0_1;
 struct Object_1437AEBD0_2;
 struct Object_1437AEBD0_3;
 struct Object_1437AEBD0_4;
-struct Object_1437AEBD0
+struct _FILE_NOTIFY_INFORMATION
 {
-    unsigned int n00;                   // 0x00
-    int n04;                            // 0x04
-    unsigned int n08;                   // 0x08
-    unsigned char n0C;                  // 0x0C
+    unsigned int NextEntryOffset;           // 0x00
+    int Action;                             // 0x04
+    unsigned int FileNameLength;            // 0x08
+    unsigned char n0C;                      // 0x0C
 };
 struct Object_1437AEBD0_1
 {
     char _unk0x00[0x1];
-    unsigned char n01;                  // 0x01
+    unsigned char n01;                      // 0x01
 };
 struct Object_1437AEBD0_2
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
 };
 struct Object_1437AEBD0_3
 {
@@ -33,9 +33,9 @@ struct Object_1437AEBD0_3
 struct Object_1437AEBD0_4
 {
     char _unk0x00[0x620];
-    unsigned char n620;                 // 0x620
+    unsigned char n620;                     // 0x620
     char _unk0x621[0x2F];
-    unsigned char n650;                 // 0x650
+    unsigned char n650;                     // 0x650
 };
 
 void sub_00000001419F8210(void*, int, void*);   // 0x00000001419F8210
@@ -43,14 +43,14 @@ void bcNormalizePath(Object_14378E3C0_2*, unsigned long long, Object_14378E3C0_3
 unsigned char sub_00000001437AE550(Object_1437AE550*, void*);   // 0x00000001437AE550
 
 // 0x00000001437AEBD0
-void sub_00000001437AEBD0(Object_1437AEBD0_4* watcher, Object_1437AEBD0* fileInfo)
+void sub_00000001437AEBD0(Object_1437AEBD0_4* watcher, _FILE_NOTIFY_INFORMATION* fileInfo)
 {
     unsigned int offset = 0;
     do
     {
-        fileInfo = (Object_1437AEBD0*)(&((char*)fileInfo)[offset]);
-        offset = fileInfo->n00;
-        unsigned long long pathLen = (unsigned long long)fileInfo->n08 / 2;
+        fileInfo = (_FILE_NOTIFY_INFORMATION*)(&((char*)fileInfo)[offset]);
+        offset = fileInfo->NextEntryOffset;
+        unsigned long long pathLen = (unsigned long long)fileInfo->FileNameLength / 2;
         void* mbPath = _alloca(pathLen + 1);
         WideCharToMultiByte(0xFDE9, 128, &fileInfo->n0C, *(int*)((char*)&pathLen + 0), mbPath, *(int*)((char*)&pathLen + 0), 0, 0);
         ((Object_1437AEBD0_2*)((char*)mbPath + pathLen))->n00 = 0;
@@ -60,7 +60,7 @@ void sub_00000001437AEBD0(Object_1437AEBD0_4* watcher, Object_1437AEBD0* fileInf
         }
         Object_1437AEBD0_3 normalized;
         bcNormalizePath((Object_14378E3C0_2*)(&normalized), 780, (Object_14378E3C0_3*)mbPath);
-        switch (fileInfo->n04)
+        switch (fileInfo->Action)
         {
         case 1:
         case 5:

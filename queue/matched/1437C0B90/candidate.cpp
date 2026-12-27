@@ -2,18 +2,18 @@
 
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_1437C0AD0;
+struct floating_decimal_64;
 struct Object_1437C0B90;
 struct Object_1437C0B90_1;
 struct Object_1437C0B90_2;
 struct Object_1437C0B90
 {
-    unsigned long long n00;             // 0x00
+    unsigned long long n00;                 // 0x00
 };
 struct Object_1437C0B90_1
 {
-    void* p00;                          // 0x00
-    int n08;                            // 0x08
+    void* p00;                              // 0x00
+    int n08;                                // 0x08
     char _unk0x0C[0x4];
 };
 struct Object_1437C0B90_2
@@ -28,7 +28,7 @@ void* sub_00000001437BF790(unsigned long long);   // 0x00000001437BF790
 int decimalLength17(void*);   // 0x00000001437BFA90
 Object_1437C0B90_2 d2d(void*, int);   // 0x00000001437BFC40
 // iblis: differs it hands back a struct
-bool d2d_small_int(void*, int, Object_1437C0AD0*);   // 0x00000001437C0AD0
+bool d2d_small_int(void*, int, floating_decimal_64*);   // 0x00000001437C0AD0
 int sub_00000001437C16A0(void*);   // 0x00000001437C16A0
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
@@ -44,7 +44,7 @@ int sub_00000001437C0B90(double fArg1, Object_1437C0B90* pArg2, int nArg3)
         return 0;
     }
     Object_1437C0B90_1 tLocal5;
-    unsigned char nLocal4 = (unsigned char)d2d_small_int(pLocal2, nLocal3, (Object_1437C0AD0*)(&tLocal5));
+    unsigned char nLocal4 = (unsigned char)d2d_small_int(pLocal2, nLocal3, (floating_decimal_64*)(&tLocal5));
     if (nLocal4)
     {
         for (;;)

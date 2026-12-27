@@ -4,43 +4,37 @@
 extern "C" __declspec(dllimport) int __stdcall GetFileAttributesExW(void*, int, void*);
 extern "C" __declspec(dllimport) int __stdcall GetLastError();
 struct Object_143790B00;
-struct Object_143790B00_1;
-struct Object_143790B00_2;
-struct Object_143790B00_3;
-struct Object_143790B00_4;
+struct _WIN32_FILE_ATTRIBUTE_DATA;
+struct bcFileAttributes;
+struct _ULARGE_INTEGER;
 struct Object_143790B00
 {
 };
-struct Object_143790B00_1
+struct _WIN32_FILE_ATTRIBUTE_DATA
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    int n14;                            // 0x14
-    int n18;                            // 0x18
-    int n1C;                            // 0x1C
-    int n20;                            // 0x20
+    int dwFileAttributes;                   // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+    int n10;                                // 0x10
+    int n14;                                // 0x14
+    int n18;                                // 0x18
+    int nFileSizeHigh;                      // 0x1C
+    int nFileSizeLow;                       // 0x20
 };
-struct Object_143790B00_2
+struct bcFileAttributes
 {
-    int n00;                            // 0x00
+    int attributes;                         // 0x00
     char _unk0x04[0x4];
-    void* p08;                          // 0x08
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
-    void* p20;                          // 0x20
+    void* size;                             // 0x08
+    void* createTime;                       // 0x10
+    void* accessTime;                       // 0x18
+    void* writeTime;                        // 0x20
 };
-struct Object_143790B00_3
+struct _ULARGE_INTEGER
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-};
-struct Object_143790B00_4
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
+    int LowPart;                            // 0x00
+    int HighPart;                           // 0x04
 };
 
 extern int g_000000014826FEB8;   // 0x000000014826FEB8
@@ -51,48 +45,48 @@ void* sub_00000001437AA8D0(void*);   // 0x00000001437AA8D0
 extern "C" unsigned long long strlen(const char*);
 
 // 0x0000000143790B00
-int sub_0000000143790B00(void* pArg1, Object_143790B00_2* outAttributes)
+int sub_0000000143790B00(void* pArg1, bcFileAttributes* outAttributes)
 {
-    Object_143790B00_1 attrData = {};
+    _WIN32_FILE_ATTRIBUTE_DATA attrData = {};
     Object_143790B00 tLocal1 = {};
     if (!GetFileAttributesExW(sub_0000000143792940(&tLocal1, _alloca(strlen((const char*)pArg1) * 2 + 2), pArg1), 0, &attrData))
     {
         int nLocal3 = bcWin32Result(GetLastError());
         return nLocal3;
     }
-    outAttributes->n00 = 0;
-    if ((attrData.n00 & 2) == 2)
+    outAttributes->attributes = 0;
+    if ((attrData.dwFileAttributes & 2) == 2)
     {
-        sub_00000001437929E0(&outAttributes->n00, 2);
+        sub_00000001437929E0(&outAttributes->attributes, 2);
     }
-    if ((attrData.n00 & 1) == 1)
+    if ((attrData.dwFileAttributes & 1) == 1)
     {
-        sub_00000001437929E0(&outAttributes->n00, 4);
+        sub_00000001437929E0(&outAttributes->attributes, 4);
     }
-    if ((attrData.n00 & 16) == 16)
+    if ((attrData.dwFileAttributes & 16) == 16)
     {
-        sub_00000001437929E0(&outAttributes->n00, 1);
-        outAttributes->p08 = 0;
+        sub_00000001437929E0(&outAttributes->attributes, 1);
+        outAttributes->size = 0;
     }
     else
     {
-        Object_143790B00_3 size;
-        size.n04 = attrData.n1C;
-        size.n00 = attrData.n20;
-        outAttributes->p08 = (void*)(*(long long*)((char*)&size + 0));
+        _ULARGE_INTEGER size;
+        size.HighPart = attrData.nFileSizeHigh;
+        size.LowPart = attrData.nFileSizeLow;
+        outAttributes->size = (void*)(*(long long*)((char*)&size + 0));
     }
-    Object_143790B00_4 i;
-    i.n04 = attrData.n08;
-    i.n00 = attrData.n04;
+    _ULARGE_INTEGER i;
+    i.HighPart = attrData.n08;
+    i.LowPart = attrData.n04;
     void* pLocal6 = sub_00000001437AA8D0((void*)(*(long long*)((char*)&i + 0)));
-    outAttributes->p10 = pLocal6;
-    i.n04 = attrData.n10;
-    i.n00 = attrData.n0C;
+    outAttributes->createTime = pLocal6;
+    i.HighPart = attrData.n10;
+    i.LowPart = attrData.n0C;
     void* pLocal7 = sub_00000001437AA8D0((void*)(*(long long*)((char*)&i + 0)));
-    outAttributes->p18 = pLocal7;
-    i.n04 = attrData.n18;
-    i.n00 = attrData.n14;
+    outAttributes->accessTime = pLocal7;
+    i.HighPart = attrData.n18;
+    i.LowPart = attrData.n14;
     void* pLocal8 = sub_00000001437AA8D0((void*)(*(long long*)((char*)&i + 0)));
-    outAttributes->p20 = pLocal8;
+    outAttributes->writeTime = pLocal8;
     return g_000000014826FEB8;
 }

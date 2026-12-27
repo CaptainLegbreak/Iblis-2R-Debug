@@ -1,26 +1,26 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_1437811A0;
-struct Object_1437811A0_1;
-struct Object_1437811A0
+struct bcErrorRecord;
+struct bcErrorDetail;
+struct bcErrorRecord
 {
-    void* p00;                          // 0x00
-    int n08;                            // 0x08
-    unsigned char n0C;                  // 0x0C
+    void* file;                             // 0x00
+    int line;                               // 0x08
+    unsigned char ignored;                  // 0x0C
     char _unk0x0D[0xB];
-    void* p18;                          // 0x18
-    void* p20;                          // 0x20
+    void* title;                            // 0x18
+    void* message;                          // 0x20
 };
-struct Object_1437811A0_1
+struct bcErrorDetail
 {
-    void* p00;                          // 0x00
+    void* details;                          // 0x00
 };
 
 extern void* g_000000014B086D80[];   // 0x000000014B086D80
 
 // 0x00000001437811A0
-void sub_00000001437811A0(Object_1437811A0* record, Object_1437811A0_1* detail)
+void sub_00000001437811A0(bcErrorRecord* record, bcErrorDetail* detail)
 {
     void* pLocal1 = (void*)((long long*)g_000000014B086D80)[1];
-    ((void (*)(void*, void*, void*, void*, int, void*))pLocal1)(record->p18, record->p20, detail->p00, record->p00, record->n08, &record->n0C);
+    ((void (*)(void*, void*, void*, void*, int, void*))pLocal1)(record->title, record->message, detail->details, record->file, record->line, &record->ignored);
 }

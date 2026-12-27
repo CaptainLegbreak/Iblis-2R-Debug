@@ -4,24 +4,24 @@
 extern "C" __declspec(dllimport) int __stdcall GetMonitorInfoW(void*, void*);
 extern "C" __declspec(dllimport) int __stdcall EnumDisplayDevicesW(void*, int, void*, int);
 extern "C" __declspec(dllimport) int __stdcall WideCharToMultiByte(int, int, void*, int, void*, int, void*, void*);
-struct Object_143729C80_2;
+struct edid_t;
 struct Object_1436ED040;
 struct Object_1436ED040
 {
     char _unk0x00[0x8];
-    void* p08;                          // 0x08
-    unsigned long long n10;             // 0x10
-    void* p18;                          // 0x18
-    void* p20;                          // 0x20
-    void* p28;                          // 0x28
-    int n30;                            // 0x30
+    void* p08;                              // 0x08
+    unsigned long long n10;                 // 0x10
+    void* p18;                              // 0x18
+    void* p20;                              // 0x20
+    void* p28;                              // 0x28
+    int n30;                                // 0x30
     char _unk0x34[0x24];
-    unsigned char n58;                  // 0x58
+    unsigned char n58;                      // 0x58
     char _unk0x59[0x47];
-    int nA0;                            // 0xA0
-    unsigned char nA4;                  // 0xA4
+    int nA0;                                // 0xA0
+    unsigned char nA4;                      // 0xA4
     char _unk0xA5[0x3F];
-    unsigned char nE4;                  // 0xE4
+    unsigned char nE4;                      // 0xE4
     char _unk0xE5[0x30B];
 };
 
@@ -31,7 +31,7 @@ bool sub_00000001436F9370(void*, void*);   // 0x00000001436F9370
 void sub_00000001436FC410(void*);   // 0x00000001436FC410
 void* sub_00000001436FCA30(void*);   // 0x00000001436FCA30
 void* sub_00000001436FEB50(void*);   // 0x00000001436FEB50
-void* edid_get_name(Object_143729C80_2*, void*, long long);   // 0x0000000143729C80
+void* edid_get_name(edid_t*, void*, long long);   // 0x0000000143729C80
 
 // 0x00000001436ED040
 void* sub_00000001436ED040(void* pArg1)
@@ -40,7 +40,7 @@ void* sub_00000001436ED040(void* pArg1)
     sub_00000001436F28F0(&edid, sub_00000001436FEB50(pArg1));
     if (sub_00000001436F9370(&edid, 0))
     {
-        edid.p08 = edid_get_name((Object_143729C80_2*)sub_00000001436FCA30(&edid), 0, 0);
+        edid.p08 = edid_get_name((edid_t*)sub_00000001436FCA30(&edid), 0, 0);
         if (edid.p08)
         {
             edid.n10 = (unsigned long long)((char*)edid.p08 - 1);

@@ -11,7 +11,7 @@ extern "C" __declspec(dllimport) void __stdcall MultiByteToWideChar(int, int, vo
 extern "C" __declspec(dllimport) void* __stdcall CreateFileW(void*, int, int, int, int, int, void*);
 extern "C" __declspec(dllimport) void __stdcall CloseHandle(void*);
 struct Object_1437D9630;
-struct Object_1437D9AA0_3;
+struct _SYSTEMTIME;
 struct Object_1437E2D60;
 struct Object_1437E2D60_2;
 struct sub_000000014033A950_Object;
@@ -20,48 +20,48 @@ struct Object_1437D78E0_1;
 struct Object_1437D78E0_2;
 struct Object_1437D78E0_3;
 struct Object_1437D78E0_4;
-struct Object_1437D78E0_5;
-struct Object_1437D78E0_6;
+struct _EXCEPTION_POINTERS;
+struct _EXCEPTION_RECORD;
 struct Object_1437D78E0
 {
     void* _unk0x00[5];
     int _unk0x28;
-    unsigned char n2C;                  // 0x2C
+    unsigned char n2C;                      // 0x2C
     unsigned char _unk0x2D;
     unsigned short _unk0x2E;
     void* _unk0x30[68];
 };
 struct Object_1437D78E0_1
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
 };
 struct Object_1437D78E0_2
 {
     char _unk0x00[0x11020];
-    int n11020;                         // 0x11020
+    int n11020;                             // 0x11020
 };
 struct Object_1437D78E0_3
 {
     char _unk0x00[0x4];
-    unsigned char n04;                  // 0x04
+    unsigned char n04;                      // 0x04
 };
 struct Object_1437D78E0_4
 {
-    char n00;                           // 0x00
+    char n00;                               // 0x00
 };
-struct Object_1437D78E0_5
+struct _EXCEPTION_POINTERS
 {
-    Object_1437D78E0_6* p00;            // 0x00
-    void* p08;                          // 0x08
+    _EXCEPTION_RECORD* ExceptionRecord;     // 0x00
+    void* ContextRecord;                    // 0x08
 };
-struct Object_1437D78E0_6
+struct _EXCEPTION_RECORD
 {
-    int n00;                            // 0x00
+    int ExceptionCode;                      // 0x00
 };
 
 struct Class_1434F20F0_0
 {
-    ~Class_1434F20F0_0();   // 0x0000000143790650
+    ~Class_1434F20F0_0();                   // 0x0000000143790650
     void* _unk0x00[1];
 };
 extern char g_00000001482762F7[];   // 0x00000001482762F7
@@ -100,7 +100,7 @@ void sub_00000001437D9400(unsigned int);   // 0x00000001437D9400
 char const* sub_00000001437D9470(unsigned int);   // 0x00000001437D9470
 void sub_00000001437D9620();   // 0x00000001437D9620
 int UndecorateObjectName(Object_1437D9630*, char*, int);   // 0x00000001437D9630
-void CreateErrorLogName(void*, void*, unsigned char*, int, Object_1437D9AA0_3*);   // 0x00000001437D9AA0
+void CreateErrorLogName(void*, void*, unsigned char*, int, _SYSTEMTIME*);   // 0x00000001437D9AA0
 void* sub_00000001437D9EA0(void*, void*, void*, void*);   // 0x00000001437D9EA0
 void LogBlizzardErrorException(void*, void*, void*, char*, int);   // 0x00000001437DA020
 void LogContext(void*, void*, int);   // 0x00000001437DA160
@@ -117,7 +117,7 @@ int LogMiniDumpIsAvailable();   // 0x00000001437E7D50
 void* OsTlsGetValue(int);   // 0x000000014536A1D0
 
 // 0x00000001437D78E0
-unsigned char sub_00000001437D78E0(int nArg1, void* pArg2, int nArg3, int nArg4, void* pArg5, void* pArg6, unsigned int nArg7, Object_1437D78E0_5* pArg8)
+unsigned char sub_00000001437D78E0(int nArg1, void* pArg2, int nArg3, int nArg4, void* pArg5, void* pArg6, unsigned int nArg7, _EXCEPTION_POINTERS* pArg8)
 {
     if (false)
     {
@@ -309,9 +309,9 @@ unsigned char sub_00000001437D78E0(int nArg1, void* pArg2, int nArg3, int nArg4,
         g_0000000149AF1298 = (char*)g_0000000149AF1298 + nLocal10 < g_0000000149AF12A8 ? (void*)((char*)g_0000000149AF1298 + nLocal10) : (void*)g_0000000149AF12A8;
     }
     sub_00000001437E7690();
-    void* pLocal57 = pArg8->p08;
+    void* pLocal57 = pArg8->ContextRecord;
     int nLocal58 = 0;
-    if (pArg8 && sub_00000001437DA1B0(pArg8->p00->n00))
+    if (pArg8 && sub_00000001437DA1B0(pArg8->ExceptionRecord->ExceptionCode))
     {
         nLocal58 |= 0x1000000;
     }
@@ -332,7 +332,7 @@ unsigned char sub_00000001437D78E0(int nArg1, void* pArg2, int nArg3, int nArg4,
     }
     if (LogMiniDumpIsAvailable() && !*(int*)g_000000014B0870A0)
     {
-        CreateErrorLogName(pLocal59, (void*)"dmp", (unsigned char*)g_000000014B088090, 260, (Object_1437D9AA0_3*)g_000000014B0881C8);
+        CreateErrorLogName(pLocal59, (void*)"dmp", (unsigned char*)g_000000014B088090, 260, (_SYSTEMTIME*)g_000000014B0881C8);
         char aLocal62[528];
         MultiByteToWideChar(0xFDE9, 0, g_000000014B088090, -1, aLocal62, 260);
         void* pLocal63 = CreateFileW(aLocal62, 0x40000000, 0, 0, 2, 128, 0);

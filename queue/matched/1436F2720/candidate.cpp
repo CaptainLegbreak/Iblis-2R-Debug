@@ -1,13 +1,13 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 extern "C" __declspec(dllimport) int __stdcall EnumDisplayMonitors(void*, void*, void*, void*);
-struct Object_1436F2720;
+struct cbdata;
 struct Object_1436F2720_1;
-struct Object_1436F2720
+struct cbdata
 {
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
-    unsigned char n10;                  // 0x10
+    void* proc;                             // 0x00
+    void* data;                             // 0x08
+    unsigned char enumerated;               // 0x10
     unsigned char _unk0x11;
     unsigned short _unk0x12;
     int _unk0x14;
@@ -25,13 +25,13 @@ int InternalEnumDisplayMonitors(void* hdc, void* lprcClip, void* lpfnEnum, void*
     Object_1436F2720_1 cb = {};
     int retries = 5;
     int finished = 0;
-    Object_1436F2720 data;
-    data.p00 = lpfnEnum;
-    data.p08 = dwData;
-    data.n10 = 0;
+    cbdata data;
+    data.proc = lpfnEnum;
+    data.data = dwData;
+    data.enumerated = 0;
     do
     {
         finished = EnumDisplayMonitors(hdc, lprcClip, sub_00000001436FC840(&cb), &data);
-    } while (finished && !data.n10 && (--retries, retries));
+    } while (finished && !data.enumerated && (--retries, retries));
     return finished;
 }

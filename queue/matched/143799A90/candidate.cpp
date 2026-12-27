@@ -3,12 +3,12 @@
 #include "intrin.h"
 #include <xmmintrin.h>
 
-struct Object_143799A90;
-struct Object_143799A90
+struct bcMtx44;
+struct bcMtx44
 {
-    __m128 n00;                         // 0x00
-    __m128 n10;                         // 0x10
-    __m128 n20;                         // 0x20
+    __m128 n00;                             // 0x00
+    __m128 n10;                             // 0x10
+    __m128 n20;                             // 0x20
 };
 
 float bcGetY(void*);   // 0x000000014046D1F0
@@ -22,7 +22,7 @@ __m128 bcNormalize4(void*);   // 0x00000001418037B0
 // iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143799A90
-__m128 bcQuatA_FromMtx(Object_143799A90* m)
+__m128 bcQuatA_FromMtx(bcMtx44* m)
 {
     __m128 nLocal1 = m->n00;
     float xx = bcGetX(&nLocal1);

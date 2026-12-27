@@ -2,14 +2,14 @@
 
 struct Object_143729C80;
 struct Object_143729C80_1;
-struct Object_143729C80_2;
+struct edid_t;
 struct Object_143729C80_1
 {
     char _unk0x00[0x5];
     unsigned char an05[1];                  // 0x05
     char _unk0x06[0xC];
 };
-struct Object_143729C80_2
+struct edid_t
 {
     char _unk0x00[0x36];
     Object_143729C80_1 at36[1];             // 0x36
@@ -29,7 +29,7 @@ void* sub_000000014372B330(void*);   // 0x000000014372B330
 void* sub_000000014372B340(void*, void*);   // 0x000000014372B340
 
 // 0x0000000143729C80
-void* edid_get_name(Object_143729C80_2* edid, void* name, long long size)
+void* edid_get_name(edid_t* edid, void* name, long long size)
 {
     Object_143729C80 tLocal1 = {};
     unsigned char nLocal2 = tLocal1.n00;

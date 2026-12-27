@@ -9,26 +9,26 @@ extern "C" __declspec(dllimport) int __stdcall SetupDiGetDeviceInterfaceDetailW(
 extern "C" __declspec(dllimport) int __stdcall GetLastError();
 extern "C" __declspec(dllimport) void* __stdcall SetupDiOpenDevRegKey(void*, void*, int, int, int, int);
 extern "C" __declspec(dllimport) int __stdcall RegQueryValueExW(void*, void*, int, int, void*, void*);
-struct Object_143729BB0;
+struct edid_t;
 struct Object_1436F28F0;
 struct Object_1436F28F0_1;
 struct Object_1436F28F0_2;
 struct alignas(8) Object_1436F28F0
 {
-    int n00;                            // 0x00
-    unsigned char n04;                  // 0x04
+    int n00;                                // 0x00
+    unsigned char n04;                      // 0x04
     char _unk0x05[0x1B];
-    int n20;                            // 0x20
-    unsigned char n24;                  // 0x24
+    int n20;                                // 0x20
+    unsigned char n24;                      // 0x24
     char _unk0x25[0x23];
-    int n48;                            // 0x48
+    int n48;                                // 0x48
     char _unk0x4C[0x24];
-    unsigned char n70;                  // 0x70
+    unsigned char n70;                      // 0x70
     char _unk0x71[0x47];
-    int nB8;                            // 0xB8
-    unsigned char nBC;                  // 0xBC
+    int nB8;                                // 0xB8
+    unsigned char nBC;                      // 0xBC
     char _unk0xBD[0x143];
-    unsigned char n200;                 // 0x200
+    unsigned char n200;                     // 0x200
     char _unk0x201[0x207];
 };
 struct alignas(8) Object_1436F28F0_1
@@ -55,7 +55,7 @@ void sub_00000001436FC350(void*);   // 0x00000001436FC350
 void sub_00000001436FC390(void*);   // 0x00000001436FC390
 void sub_00000001436FC410(void*);   // 0x00000001436FC410
 void* sub_00000001436FCA30(void*);   // 0x00000001436FCA30
-bool edid_validate(Object_143729BB0*);   // 0x0000000143729BB0
+bool edid_validate(edid_t*);   // 0x0000000143729BB0
 
 // 0x00000001436F28F0
 void* sub_00000001436F28F0(void* pArg1, void* monitor)
@@ -131,7 +131,7 @@ void* sub_00000001436F28F0(void* pArg1, void* monitor)
     }
     void* edid;
     sub_00000001436F91B0(&edid, sub_0000000140491190(&edidBuffer));
-    if (!edid_validate((Object_143729BB0*)sub_00000001436FCA30(&edid)))
+    if (!edid_validate((edid_t*)sub_00000001436FCA30(&edid)))
     {
         sub_00000001436F9180(pArg1, 0);
         sub_00000001436FC410(&edid);

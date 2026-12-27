@@ -1,16 +1,15 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 struct Object_1437C0500;
-struct Object_1437C0AD0;
-struct Object_1437BF1F0;
+struct floating_decimal_64;
 struct Object_1437BF1F0_1;
 struct Object_1437BF1F0_2;
 struct Object_1437BF1F0_1;
 struct Object_1437BF1F0_4;
-struct Object_1437BF1F0
+struct floating_decimal_64
 {
-    void* p00;                          // 0x00
-    int n08;                            // 0x08
+    void* mantissa;                         // 0x00
+    int exponent;                           // 0x08
     char _unk0x0C[0x4];
 };
 struct Object_1437BF1F0_1
@@ -32,7 +31,7 @@ void* sub_00000001437BF790(unsigned long long);   // 0x00000001437BF790
 void* d2d(void*, void*, int);   // 0x00000001437BFC40
 // iblis: differs the types here are placeholders, and the code is the same
 int to_chars(Object_1437C0500*, unsigned char, unsigned char*);   // 0x00000001437C0500
-bool d2d_small_int(void*, int, Object_1437C0AD0*);   // 0x00000001437C0AD0
+bool d2d_small_int(void*, int, floating_decimal_64*);   // 0x00000001437C0AD0
 
 // 0x00000001437BF1F0
 int d2s_buffered_n(double f, void* result)
@@ -45,20 +44,20 @@ int d2s_buffered_n(double f, void* result)
     {
         return copy_special_str((unsigned char*)result, ieeeSign, ieeeExponent ? true : false, ieeeMantissa ? true : false);
     }
-    Object_1437BF1F0 v;
-    unsigned char isSmallInt = (unsigned char)d2d_small_int(ieeeMantissa, ieeeExponent, (Object_1437C0AD0*)(&v));
+    floating_decimal_64 v;
+    unsigned char isSmallInt = (unsigned char)d2d_small_int(ieeeMantissa, ieeeExponent, (floating_decimal_64*)(&v));
     if (isSmallInt)
     {
         for (;;)
         {
-            void* q = sub_00000001437BF790((unsigned long long)v.p00);
+            void* q = sub_00000001437BF790((unsigned long long)v.mantissa);
             int r = *(int*)((char*)&v + 0) - *(int*)((char*)&q + 0) * 10;
             if (r)
             {
                 break;
             }
-            v.p00 = q;
-            ++v.n08;
+            v.mantissa = q;
+            ++v.exponent;
         }
     }
     else

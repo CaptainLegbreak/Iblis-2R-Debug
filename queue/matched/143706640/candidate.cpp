@@ -7,14 +7,14 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 extern "C" __declspec(dllimport) int __stdcall GetVersionExW(void*);
-struct Object_143706640;
-struct Object_143706640
+struct _OSVERSIONINFOW;
+struct _OSVERSIONINFOW
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
+    int dwOSVersionInfoSize;                // 0x00
+    int dwMajorVersion;                     // 0x04
+    int dwMinorVersion;                     // 0x08
     char _unk0x0C[0x4];
-    int n10;                            // 0x10
+    int dwPlatformId;                       // 0x10
     char _unk0x14[0x10C];
 };
 
@@ -33,37 +33,37 @@ void OsGetHttpUserAgentOsTag(void* string, int nArg2)
         return;
     }
     unsigned long long len = (long long)nArg2;
-    Object_143706640 verinfo;
-    verinfo.n00 = 276;
+    _OSVERSIONINFOW verinfo;
+    verinfo.dwOSVersionInfoSize = 276;
     if (!GetVersionExW(&verinfo))
     {
-        verinfo.n10 = 2;
-        verinfo.n04 = 5;
-        verinfo.n08 = 1;
+        verinfo.dwPlatformId = 2;
+        verinfo.dwMajorVersion = 5;
+        verinfo.dwMinorVersion = 1;
     }
-    switch (verinfo.n10)
+    switch (verinfo.dwPlatformId)
     {
     case 2:
-        SStrPrintf((char*)string, len, "Windows NT %u.%u%s%s%s", verinfo.n04, verinfo.n08, (void*)"; Win64", g_000000014824B301, (void*)"; x64");
+        SStrPrintf((char*)string, len, "Windows NT %u.%u%s%s%s", verinfo.dwMajorVersion, verinfo.dwMinorVersion, (void*)"; Win64", g_000000014824B301, (void*)"; x64");
         return;
     case 1:
-        if (verinfo.n04 == 4 && !verinfo.n08)
+        if (verinfo.dwMajorVersion == 4 && !verinfo.dwMinorVersion)
         {
             SStrCopySafe(string, (void*)"Windows 95", (long long)len);
         }
         else
         {
-            if (verinfo.n04 == 4 && verinfo.n08 == 10)
+            if (verinfo.dwMajorVersion == 4 && verinfo.dwMinorVersion == 10)
             {
                 SStrCopySafe(string, (void*)"Windows 98", (long long)len);
             }
             else
             {
-                SStrPrintf((char*)string, len, "Win9x %u.%02u", verinfo.n04, verinfo.n08);
+                SStrPrintf((char*)string, len, "Win9x %u.%02u", verinfo.dwMajorVersion, verinfo.dwMinorVersion);
             }
         }
         break;
     default:
-        SStrPrintf((char*)string, len, "Windows %u.%u", verinfo.n04, verinfo.n08);
+        SStrPrintf((char*)string, len, "Windows %u.%u", verinfo.dwMajorVersion, verinfo.dwMinorVersion);
     }
 }

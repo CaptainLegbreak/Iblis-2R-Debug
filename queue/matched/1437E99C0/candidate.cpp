@@ -1,16 +1,16 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_1437E99C0;
+struct _MEMORY_BASIC_INFORMATION;
 struct Object_1437E99C0_1;
 struct Object_1437E99C0_2;
 struct Object_1437E99C0_3;
-struct Object_1437E99C0_4;
-struct Object_1437E99C0_4
+struct _IMAGE_SECTION_HEADER;
+struct _IMAGE_SECTION_HEADER
 {
     char _unk0x00[0x8];
-    unsigned int n08;                       // 0x08
-    unsigned int n0C;                       // 0x0C
-    unsigned int n10;                       // 0x10
+    unsigned int Misc;                      // 0x08
+    unsigned int VirtualAddress;            // 0x0C
+    unsigned int SizeOfRawData;             // 0x10
     char _unk0x14[0x14];
 };
 struct Object_1437E99C0_3
@@ -33,10 +33,10 @@ struct Object_1437E99C0_1
     char _unk0x02[0x3A];
     int n3C;                                // 0x3C
 };
-struct Object_1437E99C0
+struct _MEMORY_BASIC_INFORMATION
 {
     char _unk0x00[0x8];
-    Object_1437E99C0_1* p08;                // 0x08
+    Object_1437E99C0_1* AllocationBase;     // 0x08
     char _unk0x10[0x28];
 };
 
@@ -53,11 +53,11 @@ void sGetLogicalAddress(long long addr, void* moduleName, int moduleNameSize, in
     SStrCopySafe(moduleName, (void*)"<unknown>", (void*)(unsigned long long)(unsigned int)moduleNameSize);
     *offset = 0;
     *section = 0;
-    Object_1437E99C0 memInfo;
+    _MEMORY_BASIC_INFORMATION memInfo;
     void* numBytesCopied = VirtualQuery((void*)addr, &memInfo, 48);
     if (!numBytesCopied)
         return;
-    Object_1437E99C0_1* module = memInfo.p08;
+    Object_1437E99C0_1* module = memInfo.AllocationBase;
     if (!module)
         module = (Object_1437E99C0_1*)GetModuleHandleW(0);
     Object_1437E99C0_2 wname;
@@ -73,12 +73,12 @@ void sGetLogicalAddress(long long addr, void* moduleName, int moduleNameSize, in
     Object_1437E99C0_3* ntHdr = (Object_1437E99C0_3*)((long long)module + (long long)dosHdr->n3C);
     if (ntHdr->n00 != 0x4550)
         return;
-    Object_1437E99C0_4* imageSection = (Object_1437E99C0_4*)(&ntHdr->an18[(unsigned long long)(unsigned int)ntHdr->n14]);
+    _IMAGE_SECTION_HEADER* imageSection = (_IMAGE_SECTION_HEADER*)(&ntHdr->an18[(unsigned long long)(unsigned int)ntHdr->n14]);
     unsigned int rva = (unsigned int)(addr - (long long)module);
     for (unsigned int i = 0; i < ntHdr->n06; ++i, ++imageSection)
     {
-        unsigned int sectionStart = imageSection->n0C;
-        unsigned int sectionEnd = sectionStart + (imageSection->n10 > imageSection->n08 ? imageSection->n10 : imageSection->n08);
+        unsigned int sectionStart = imageSection->VirtualAddress;
+        unsigned int sectionEnd = sectionStart + (imageSection->SizeOfRawData > imageSection->Misc ? imageSection->SizeOfRawData : imageSection->Misc);
         if (rva >= sectionStart && rva <= sectionEnd)
         {
             *section = i + 1;

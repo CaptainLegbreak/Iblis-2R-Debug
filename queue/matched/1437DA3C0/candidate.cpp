@@ -1,20 +1,20 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct Object_1437DA3C0;
-struct Object_1437DA3C0_1;
+struct MSGSRC;
 struct sub_000000014033A950_Object;
-struct Object_1437DA3C0_1
+struct MSGSRC
 {
-    unsigned short n00;                     // 0x00
+    unsigned short facility;                // 0x00
     char _unk0x02[0x6];
-    void* p08;                              // 0x08
-    Object_1437DA3C0_1* p10;                // 0x10
+    void* module;                           // 0x08
+    MSGSRC* next;                           // 0x10
 };
 struct Object_1437DA3C0
 {
     unsigned char n00;                      // 0x00
     char _unk0x01[0x7];
-    Object_1437DA3C0_1* p08;                // 0x08
+    MSGSRC* p08;                            // 0x08
     int n10;                                // 0x10
 };
 
@@ -36,13 +36,13 @@ void* sub_00000001437DA3C0(int errorcode)
     }
     unsigned short facility = (unsigned short)((unsigned int)errorcode >> 16 & 0xFFF);
     void* module = nullptr;
-    Object_1437DA3C0_1* curr = serrstatic->p08;
-    while (curr && curr->n00 != facility)
+    MSGSRC* curr = serrstatic->p08;
+    while (curr && curr->facility != facility)
     {
-        curr = curr->p10;
+        curr = curr->next;
     }
     if (curr)
-        module = curr->p08;
+        module = curr->module;
     void* pLocal6 = module;
     sub_000000014033A950((sub_000000014033A950_Object*)(&lock));
     return pLocal6;

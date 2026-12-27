@@ -3,21 +3,21 @@
 struct Object_1437D9AA0;
 struct Object_1437D9AA0_1;
 struct Object_1437D9AA0_2;
-struct Object_1437D9AA0_3;
+struct _SYSTEMTIME;
 struct Object_1437D9AA0_4;
 struct Object_1437D9AA0_4
 {
     char _unk0x00[0x110];
 };
-struct Object_1437D9AA0_3
+struct _SYSTEMTIME
 {
-    unsigned short n00;                     // 0x00
-    unsigned short n02;                     // 0x02
+    unsigned short wYear;                   // 0x00
+    unsigned short wMonth;                  // 0x02
     char _unk0x04[0x2];
-    unsigned short n06;                     // 0x06
-    unsigned short n08;                     // 0x08
-    unsigned short n0A;                     // 0x0A
-    unsigned short n0C;                     // 0x0C
+    unsigned short wDay;                    // 0x06
+    unsigned short wHour;                   // 0x08
+    unsigned short wMinute;                 // 0x0A
+    unsigned short wSecond;                 // 0x0C
 };
 struct Object_1437D9AA0_2
 {
@@ -46,7 +46,7 @@ extern "C" __declspec(dllimport) void MultiByteToWideChar(int, int, void*, int, 
 extern "C" __declspec(dllimport) void WideCharToMultiByte(int, int, void*, int, void*, int, void*, void*);
 
 // 0x00000001437D9AA0
-void CreateErrorLogName(void* suffix, void* ext, unsigned char* logpath, int logpathchars, Object_1437D9AA0_3* time)
+void CreateErrorLogName(void* suffix, void* ext, unsigned char* logpath, int logpathchars, _SYSTEMTIME* time)
 {
     if (!suffix)
         suffix = (void*)" Log";
@@ -88,12 +88,12 @@ void CreateErrorLogName(void* suffix, void* ext, unsigned char* logpath, int log
             pLocal6[1] = 0;
     }
     int nLocal7 = bcGetPid();
-    int nLocal8 = time->n0C;
-    int nLocal9 = time->n0A;
-    int nLocal10 = time->n08;
-    int nLocal11 = time->n06;
-    int nLocal12 = time->n02;
-    int nLocal13 = time->n00;
+    int nLocal8 = time->wSecond;
+    int nLocal9 = time->wMinute;
+    int nLocal10 = time->wHour;
+    int nLocal11 = time->wDay;
+    int nLocal12 = time->wMonth;
+    int nLocal13 = time->wYear;
     Object_1437D9AA0_4 logfilename;
     sub_0000000140367BA0(&logfilename, (void*)"%04d-%02d-%02d %02d.%02d.%02d %s - %d.%s", nLocal13, nLocal12, nLocal11, nLocal10, nLocal9, nLocal8, suffix, nLocal7, ext);
     SStrCatSafe(logpath, &logfilename, (void*)(unsigned long long)(unsigned int)logpathchars);

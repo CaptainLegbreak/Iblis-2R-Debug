@@ -2,21 +2,21 @@
 
 extern "C" __declspec(dllimport) int __stdcall LogicalToPhysicalPoint(void*, void*);
 extern "C" __declspec(dllimport) int __stdcall SetPhysicalCursorPos(int, int);
-struct Object_1436F27D0;
-struct Object_1436F27D0
+struct tagPOINT;
+struct tagPOINT
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
+    int x;                                  // 0x00
+    int y;                                  // 0x04
 };
 
 extern void* g_000000014B085C48;   // 0x000000014B085C48
 
 // 0x00000001436F27D0
-int ISetCursorPos(Object_1436F27D0* pt)
+int ISetCursorPos(tagPOINT* pt)
 {
     if (LogicalToPhysicalPoint(g_000000014B085C48, pt))
     {
-        return SetPhysicalCursorPos(pt->n00, pt->n04);
+        return SetPhysicalCursorPos(pt->x, pt->y);
     }
     return 0;
 }

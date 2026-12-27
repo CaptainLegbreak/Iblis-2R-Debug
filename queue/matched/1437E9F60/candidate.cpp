@@ -2,13 +2,13 @@
 // iblis: std:c++17
 
 extern "C" __declspec(dllimport) int __stdcall GetLastError();
-struct Object_1437E9F60;
+struct _tagSTACKFRAME64;
 struct Object_1437E9F60_1;
 struct Object_1437E9F60_2;
 struct Object_1437E9F60_3;
-struct Object_1437E9F60
+struct _tagSTACKFRAME64
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
     char _unk0x08[0x50];
     long long a58[1];
 };
@@ -22,7 +22,7 @@ struct Object_1437E9F60_2
 };
 struct Object_1437E9F60_3
 {
-    int n00;                            // 0x00
+    int n00;                                // 0x00
     int _unk0x04;
 };
 
@@ -38,7 +38,7 @@ struct Group_1437E9F60_6
 };
 
 // 0x00000001437E9F60
-void sLogDbgHelpStackFrame(int logOptions, void* logLineProc, void* logLineProcParam, Object_1437E9F60* stackFrame)
+void sLogDbgHelpStackFrame(int logOptions, void* logLineProc, void* logLineProcParam, _tagSTACKFRAME64* stackFrame)
 {
     void* address = stackFrame->p00;
     Object_1437E9F60_3 symbolDisplacement;

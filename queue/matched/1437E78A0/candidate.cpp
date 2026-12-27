@@ -2,14 +2,14 @@
 #include "intrin.h"
 
 extern "C" __declspec(dllimport) void __stdcall RtlCaptureContext(void*);
-struct Object_1437E78A0;
+struct _CONTEXT;
 struct Object_1437E78A0_1;
 struct Object_1437E78A0_1;
 struct Object_1437E78A0_1;
-struct Object_1437E78A0
+struct _CONTEXT
 {
     char _unk0x00[0x30];
-    int n30;                            // 0x30
+    int ContextFlags;                       // 0x30
     char _unk0x34[0x49C];
 };
 struct Object_1437E78A0_1
@@ -54,9 +54,9 @@ void LogMachineState(int logOptions, void* logLineProc, void* logLineProcParam, 
     }
     else
     {
-        Object_1437E78A0 localContext;
+        _CONTEXT localContext;
         memset(&localContext, 0, 0x4D0);
-        localContext.n30 = 0x100003;
+        localContext.ContextFlags = 0x100003;
         RtlCaptureContext(&localContext);
         context = &localContext;
         logOptions &= 0xFFEEFFFF;

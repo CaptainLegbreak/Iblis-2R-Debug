@@ -7,22 +7,22 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_1437AE5B0;
+struct bcFileWatcherImpl;
 struct Object_1437AE5B0_1;
 struct Object_1437AE5B0_1
 {
     void* _unk0x00[4];
 };
-struct Object_1437AE5B0
+struct bcFileWatcherImpl
 {
     char _unk0x00[0x618];
     unsigned char n618;                     // 0x618
     char _unk0x619[0x37];
     unsigned char n650;                     // 0x650
     char _unk0x651[0x7];
-    void* p658;                             // 0x658
-    void* p660;                             // 0x660
-    Object_1437AE5B0_1 t668;                // 0x668
+    void* handle;                           // 0x658
+    void* iocp;                             // 0x660
+    Object_1437AE5B0_1 overlapped;          // 0x668
     char _unk0x688[0x8];
     unsigned char an690[1];                 // 0x690
 };
@@ -39,7 +39,7 @@ extern "C" __declspec(dllimport) void GetQueuedCompletionStatus(void*, void*, vo
 extern "C" __declspec(dllimport) int ReadDirectoryChangesW(void*, void*, int, int, int, void*, void*, void*);
 
 // 0x00000001437AE5B0
-int sub_00000001437AE5B0(Object_1437AE5B0* watcher, void* pArg2)
+int sub_00000001437AE5B0(bcFileWatcherImpl* watcher, void* pArg2)
 {
 #line 180 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\src\\file_watch.win32.h"
     D2_ASSERT_TEXT(sub_0000000140388CF0((long long)pArg2, g_000000014826FE00), "timeout >= bcDuration_Zero");
@@ -50,16 +50,16 @@ int sub_00000001437AE5B0(Object_1437AE5B0* watcher, void* pArg2)
     void* key;
     void* overlapped;
     int bytes;
-    GetQueuedCompletionStatus(watcher->p660, &bytes, &key, &overlapped, dwMs);
+    GetQueuedCompletionStatus(watcher->iocp, &bytes, &key, &overlapped, dwMs);
     if (overlapped)
     {
         sub_00000001437AEBD0(watcher, &watcher->an690[0]);
         Object_1437AE5B0_1 tLocal6 = {};
-        watcher->t668 = tLocal6;
+        watcher->overlapped = tLocal6;
         if (!watcher->n650)
         {
-            void* pLocal7 = &watcher->t668;
-            if (!ReadDirectoryChangesW(watcher->p658, watcher->an690, 0x1000, watcher->n618 ? 1 : 0, 27, nullptr, pLocal7, nullptr))
+            void* pLocal7 = &watcher->overlapped;
+            if (!ReadDirectoryChangesW(watcher->handle, watcher->an690, 0x1000, watcher->n618 ? 1 : 0, 27, nullptr, pLocal7, nullptr))
             {
                 int nLocal8 = bcWin32Result(GetLastError());
                 return nLocal8;

@@ -1,17 +1,17 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_1436F5A10;
-struct Object_1436F5A10_1;
-struct Object_1436F5A10_1
+struct tagTRACKMOUSEEVENT;
+struct tagPOINT;
+struct tagPOINT
 {
-    int n00;                                // 0x00
-    int n04;                                // 0x04
+    int x;                                  // 0x00
+    int y;                                  // 0x04
 };
-struct Object_1436F5A10
+struct tagTRACKMOUSEEVENT
 {
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    void* p08;                              // 0x08
+    int cbSize;                             // 0x00
+    int dwFlags;                            // 0x04
+    void* hwndTrack;                        // 0x08
     void* _unk0x10[1];
 };
 
@@ -34,10 +34,10 @@ int OnMouseMove(void* window, void* pArg2)
 {
     if (!g_000000014B085C21)
     {
-        Object_1436F5A10 tme = {};
-        tme.n00 = 24;
-        tme.p08 = window;
-        tme.n04 = 2;
+        tagTRACKMOUSEEVENT tme = {};
+        tme.cbSize = 24;
+        tme.hwndTrack = window;
+        tme.dwFlags = 2;
         TrackMouseEvent(&tme);
         g_000000014B085C21 = 1;
         sub_00000001436F0FF0(sub_00000001436FE890(window), 16, nullptr, nullptr, nullptr, nullptr);
@@ -45,15 +45,15 @@ int OnMouseMove(void* window, void* pArg2)
     void* pLocal2;
     void* pLocal3;
     void* pLocal4;
-    Object_1436F5A10_1 pt;
+    tagPOINT pt;
     switch (g_0000000149AE62F8)
     {
     case 1:
         GetPhysicalCursorPos(&pt);
-        if (pt.n00 == g_000000014B085C50 && pt.n04 == g_000000014B085C54)
+        if (pt.x == g_000000014B085C50 && pt.y == g_000000014B085C54)
             break;
-        pLocal4 = (void*)(long long)(pt.n04 - g_000000014B085C54);
-        pLocal3 = (void*)(long long)(pt.n00 - g_000000014B085C50);
+        pLocal4 = (void*)(long long)(pt.y - g_000000014B085C54);
+        pLocal3 = (void*)(long long)(pt.x - g_000000014B085C50);
         pLocal2 = sub_00000001436FE890(window);
         sub_00000001436F0FF0(pLocal2, 13, nullptr, pLocal3, pLocal4, nullptr);
         sub_00000001436F2D40(window);

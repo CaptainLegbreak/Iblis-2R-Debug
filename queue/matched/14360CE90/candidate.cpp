@@ -1,21 +1,16 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
-struct Object_14360CE90;
-struct Object_14360CE90_1;
-struct Object_14360CE90
+struct casFileSpan;
+struct casFileSpan
 {
-    void* p00;                          // 0x00
-    int n08;                            // 0x08
-};
-struct Object_14360CE90_1
-{
-    void* p00;                          // 0x00
-    int n08;                            // 0x08
+    void* offset;                           // 0x00
+    int size;                               // 0x08
+    char _unk0x0C[0x4];
 };
 
 
 // 0x000000014360CE90
-bool sub_000000014360CE90(Object_14360CE90* left, Object_14360CE90_1* right)
+bool sub_000000014360CE90(casFileSpan* left, casFileSpan* right)
 {
-    return left->p00 == right->p00 && left->n08 == right->n08;
+    return left->offset == right->offset && left->size == right->size;
 }

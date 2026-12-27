@@ -1,8 +1,8 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct Object_140539230;
-struct Object_1436ED720;
-struct Object_1436ED720
+struct OsWindowData;
+struct OsWindowData
 {
     char _unk0x00[0x4C];
     int n4C;                                // 0x4C
@@ -25,7 +25,7 @@ namespace OsWindow { void* CursorBounds(void* pArg1, void* pArg2); }
 // 0x00000001436ED720
 void* OsWindow::CursorBounds(void* pArg1, void* pArg2)
 {
-    Object_1436ED720* windowData = (Object_1436ED720*)sub_00000001436F3590(pArg1);
+    OsWindowData* windowData = (OsWindowData*)sub_00000001436F3590(pArg1);
     void* pLocal2;
     void* pLocal3 = *(void**)sub_0000000140539230((Object_140539230*)(&pLocal2), windowData->n4C, windowData->n50);
     Object_140539230 tLocal4;

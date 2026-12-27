@@ -23,24 +23,23 @@ struct Object_143F94BB0_2;
 struct Object_143F94BB0_3;
 struct Object_143F94BB0_4;
 struct Object_143F94BB0_5;
-struct Object_143F94BB0_6;
-struct Object_143F94BB0_6;
+struct bcDateTime;
 struct Object_143F94BB0_8;
 struct Object_140384160
 {
-    Object_140384160(void*);   // 0x0000000140384160
+    Object_140384160(void*);                // 0x0000000140384160
     Object_140384160(const Object_140384160&);
     void* _unk0x00[2];
 };
 struct Object_143F94BB0
 {
     char _unk0x00[0x168];
-    void* p168;                         // 0x168
-    void* p170;                         // 0x170
-    void* p178;                         // 0x178
+    void* p168;                             // 0x168
+    void* p170;                             // 0x170
+    void* p178;                             // 0x178
     char _unk0x180[0x8];
-    int n188;                           // 0x188
-    int n18C;                           // 0x18C
+    int n188;                               // 0x188
+    int n18C;                               // 0x18C
     long long a190[1];
 };
 struct Object_143F94BB0_1
@@ -51,19 +50,19 @@ struct Object_143F94BB0_1
 };
 struct Object_143F94BB0_2
 {
-    Object_143F94BB0_2(Object_143F94BB0_1, Object_143F94BB0_1);   // 0x0000000140355A80
+    Object_143F94BB0_2(Object_143F94BB0_1, Object_143F94BB0_1); // 0x0000000140355A80
     // iblis: differs a constructor
     long long _unk0x00[36];
 };
 struct Object_143F94BB0_3
 {
-    Object_143F94BB0_3(Object_143F94BB0_1, Object_143F94BB0_1);   // 0x0000000140355A80
+    Object_143F94BB0_3(Object_143F94BB0_1, Object_143F94BB0_1); // 0x0000000140355A80
     // iblis: differs a constructor
     long long _unk0x00[36];
 };
 struct Object_143F94BB0_4
 {
-    Object_143F94BB0_4(Object_143F94BB0_1, Object_143F94BB0_1);   // 0x0000000140355A80
+    Object_143F94BB0_4(Object_143F94BB0_1, Object_143F94BB0_1); // 0x0000000140355A80
     // iblis: differs a constructor
     long long _unk0x00[36];
 };
@@ -71,17 +70,17 @@ struct Object_143F94BB0_5
 {
     long long _unk0x00[5];
 };
-struct Object_143F94BB0_6
+struct bcDateTime
 {
     char _unk0x00[0x10];
-    int n10;                            // 0x10
-    int n14;                            // 0x14
-    int n18;                            // 0x18
+    int day;                                // 0x10
+    int month;                              // 0x14
+    int year;                               // 0x18
     char _unk0x1C[0xC];
 };
 struct Object_143F94BB0_8
 {
-    Object_143F94BB0_8(Object_143F94BB0_1, Object_143F94BB0_1);   // 0x0000000140355A80
+    Object_143F94BB0_8(Object_143F94BB0_1, Object_143F94BB0_1); // 0x0000000140355A80
     // iblis: differs a constructor
     long long _unk0x00[36];
 };
@@ -165,7 +164,7 @@ void sub_00000001415B0BC0(Object_1415B0BC0*, int);   // 0x00000001415B0BC0
 void sub_00000001415B0C20(Object_1415B0C20*, int);   // 0x00000001415B0C20
 void sub_00000001415B7850(Object_1415B7850*, int);   // 0x00000001415B7850
 int sub_0000000142A47E70(Object_142A47E70*);   // 0x0000000142A47E70
-Object_143F94BB0_6 bcToDateTime(unsigned long long, int);   // 0x0000000143798610
+bcDateTime bcToDateTime(unsigned long long, int);   // 0x0000000143798610
 // iblis: differs it hands back a struct
 bool sub_0000000143C5C640();   // 0x0000000143C5C640
 // iblis: differs the result is used here
@@ -286,10 +285,10 @@ void sub_0000000143F94BB0(Object_143F94BB0* pArg1)
         {
             void* pLocal31 = bcFromSeconds(pLocal30);
             void* pLocal32 = pLocal31;
-            Object_143F94BB0_6 tLocal33 = bcToDateTime((unsigned long long)pLocal32, 0);
-            int nLocal34 = tLocal33.n10;
-            int nLocal35 = tLocal33.n14 + 1;
-            int nLocal36 = tLocal33.n18 + 0x76C;
+            bcDateTime tLocal33 = bcToDateTime((unsigned long long)pLocal32, 0);
+            int nLocal34 = tLocal33.day;
+            int nLocal35 = tLocal33.month + 1;
+            int nLocal36 = tLocal33.year + 0x76C;
             char aLocal37[256];
             sub_0000000143F967C0(aLocal37, StrGetStringByKey(Object_140384160((void*)"LadderSharedStashMessage")), nLocal34, nLocal35, nLocal36);
             Object_143F94BB0_8 tLocal38{sub_000000014035B680_Arg((void*)"NotificationMessage", (void*)19), sub_000000014035B680_Arg((void*)"LadderNotification", (void*)18)};

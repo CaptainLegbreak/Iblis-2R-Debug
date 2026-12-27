@@ -1,17 +1,17 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 struct Object_143794E50;
-struct Object_143794E50_1;
-struct Object_143794E50_2;
-struct Object_143794E50_2
+struct _FILETIME;
+struct _ULARGE_INTEGER;
+struct _ULARGE_INTEGER
 {
-    int n00;                                // 0x00
-    int n04;                                // 0x04
+    int LowPart;                            // 0x00
+    int HighPart;                           // 0x04
 };
-struct Object_143794E50_1
+struct _FILETIME
 {
-    int n00;                                // 0x00
-    int n04;                                // 0x04
+    int dwLowDateTime;                      // 0x00
+    int dwHighDateTime;                     // 0x04
 };
 struct Object_143794E50
 {
@@ -30,15 +30,15 @@ int sub_0000000143794E50(void** systime)
     Object_143794E50 exitTime;
     void* kernelTime;
     void* userTime;
-    Object_143794E50_1 creationTime;
+    _FILETIME creationTime;
     if (!GetProcessTimes(GetCurrentProcess(), &creationTime, &exitTime, &kernelTime, &userTime))
     {
         int nLocal5 = bcInternalResult(3);
         return nLocal5;
     }
-    Object_143794E50_2 i;
-    i.n04 = creationTime.n04;
-    i.n00 = creationTime.n00;
+    _ULARGE_INTEGER i;
+    i.HighPart = creationTime.dwHighDateTime;
+    i.LowPart = creationTime.dwLowDateTime;
     void* pLocal7 = sub_00000001437AA8D0((void*)*(long long*)&i);
     *systime = pLocal7;
     return g_000000014826FEB8;

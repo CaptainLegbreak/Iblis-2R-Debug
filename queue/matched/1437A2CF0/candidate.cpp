@@ -7,20 +7,20 @@ extern "C" __declspec(dllimport) void* __stdcall GetCurrentProcess();
 extern "C" __declspec(dllimport) void __stdcall GetNativeSystemInfo(void*);
 struct Object_1437A2970_2;
 struct Object_1437A2AF0_1;
-struct Object_1437A2CF0;
-struct Object_1437A2CF0_1;
-struct Object_1437A2CF0
+struct bcCpuInfo;
+struct _SYSTEM_INFO;
+struct bcCpuInfo
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
-    int n18;                            // 0x18
-    int n1C;                            // 0x1C
+    void* cpuMaxFrequencyHz;                // 0x10
+    int systemFamily;                       // 0x18
+    int systemArchitecture;                 // 0x1C
     char _unk0x20[0x4B];
-    unsigned char n6B;                  // 0x6B
+    unsigned char n6B;                      // 0x6B
 };
-struct Object_1437A2CF0_1
+struct _SYSTEM_INFO
 {
-    unsigned short n00;                 // 0x00
+    unsigned short wProcessorArchitecture;  // 0x00
     unsigned short _unk0x02;
     int _unk0x04;
     void* _unk0x08[6];
@@ -32,9 +32,9 @@ bool _bcCpuFrequencyFromBrandString(void*, unsigned long long, Object_1437A2AF0_
 int sub_00000001437A3B10(int);   // 0x00000001437A3B10
 
 // 0x00000001437A2CF0
-void _bcSetCpuOsInfo(Object_1437A2CF0* info)
+void _bcSetCpuOsInfo(bcCpuInfo* info)
 {
-    info->n1C = 0;
+    info->systemArchitecture = 0;
     void* ptrIsWow64Process2 = 0;
     void* pLocal2 = GetModuleHandleW((void*)L"kernel32.dll");
     ptrIsWow64Process2 = GetProcAddress(pLocal2, (void*)"IsWow64Process2");
@@ -44,67 +44,67 @@ void _bcSetCpuOsInfo(Object_1437A2CF0* info)
     {
         if (nativeMachine == 332)
         {
-            info->n1C = 1;
+            info->systemArchitecture = 1;
         }
         else
         {
             if (nativeMachine == 0x8664)
             {
-                info->n1C = 2;
+                info->systemArchitecture = 2;
             }
             else
             {
                 if (nativeMachine == 452)
                 {
-                    info->n1C = 3;
+                    info->systemArchitecture = 3;
                 }
                 else
                 {
                     if (nativeMachine == 0xAA64)
                     {
-                        info->n1C = 4;
+                        info->systemArchitecture = 4;
                     }
                 }
             }
         }
     }
-    if (!info->n1C)
+    if (!info->systemArchitecture)
     {
-        Object_1437A2CF0_1 sysinfo;
+        _SYSTEM_INFO sysinfo;
         GetNativeSystemInfo(&sysinfo);
-        if (!sysinfo.n00)
+        if (!sysinfo.wProcessorArchitecture)
         {
-            info->n1C = 1;
+            info->systemArchitecture = 1;
         }
         else
         {
-            if (sysinfo.n00 == 9)
+            if (sysinfo.wProcessorArchitecture == 9)
             {
-                info->n1C = 2;
+                info->systemArchitecture = 2;
             }
             else
             {
-                if (sysinfo.n00 == 5)
+                if (sysinfo.wProcessorArchitecture == 5)
                 {
-                    info->n1C = 3;
+                    info->systemArchitecture = 3;
                 }
                 else
                 {
-                    if (sysinfo.n00 == 12)
+                    if (sysinfo.wProcessorArchitecture == 12)
                     {
-                        info->n1C = 4;
+                        info->systemArchitecture = 4;
                     }
                 }
             }
         }
     }
-    info->n18 = sub_00000001437A3B10(info->n1C);
-    if (!info->p10)
+    info->systemFamily = sub_00000001437A3B10(info->systemArchitecture);
+    if (!info->cpuMaxFrequencyHz)
     {
-        _bcCpuFrequencyFromBrandString(&info->n6B, (unsigned long long)(unsigned int)sub_000000014358B3A0(&info->n6B), (Object_1437A2AF0_1*)(&info->p10));
+        _bcCpuFrequencyFromBrandString(&info->n6B, (unsigned long long)(unsigned int)sub_000000014358B3A0(&info->n6B), (Object_1437A2AF0_1*)(&info->cpuMaxFrequencyHz));
     }
-    if (!info->p10)
+    if (!info->cpuMaxFrequencyHz)
     {
-        sub_00000001437A2970((Object_1437A2970_2*)(&info->p10));
+        sub_00000001437A2970((Object_1437A2970_2*)(&info->cpuMaxFrequencyHz));
     }
 }

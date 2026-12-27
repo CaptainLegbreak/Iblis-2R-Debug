@@ -5,7 +5,7 @@ struct Object_143532A10;
 struct Object_143537C90;
 struct Object_1435D22D0;
 struct Object_1435D22D0_1;
-struct Object_1435D2850;
+struct OsMemoryTrackingStats;
 struct Object_1435D18D0;
 struct Object_1435D18D0_1;
 struct Object_1435D18D0_2;
@@ -18,25 +18,25 @@ struct Object_1435D18D0_8;
 struct Object_1435D18D0
 {
     Object_1435D18D0() = default; Object_1435D18D0(int);
-    unsigned long long n00;             // 0x00
-    long long n08;                      // 0x08
-    unsigned long long n10;             // 0x10
-    long long n18;                      // 0x18
-    unsigned long long n20;             // 0x20
-    long long n28;                      // 0x28
-    long long n30;                      // 0x30
+    unsigned long long n00;                 // 0x00
+    long long n08;                          // 0x08
+    unsigned long long n10;                 // 0x10
+    long long n18;                          // 0x18
+    unsigned long long n20;                 // 0x20
+    long long n28;                          // 0x28
+    long long n30;                          // 0x30
 };
 struct Object_1435D18D0_1
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
 };
 struct Object_1435D18D0_2
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
 };
 struct Object_1435D18D0_3
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
 };
 struct Object_1435D18D0_4
 {
@@ -49,15 +49,15 @@ struct Object_1435D18D0_5
 struct Object_1435D18D0_6
 {
     char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
+    unsigned char n08;                      // 0x08
     char _unk0x09[0x7];
-    unsigned char n10;                  // 0x10
+    unsigned char n10;                      // 0x10
     char _unk0x11[0x7];
-    unsigned char n18;                  // 0x18
+    unsigned char n18;                      // 0x18
 };
 struct Object_1435D18D0_8
 {
-    unsigned int n00;                   // 0x00
+    unsigned int n00;                       // 0x00
     char _unk0x04[0x4];
 };
 struct Object_1435D18D0_7
@@ -71,20 +71,22 @@ void* GetAllocator();   // 0x0000000143537290
 void* sub_0000000143537C90(Object_143537C90*, void*, void*, void*, void*, int);   // 0x0000000143537C90
 // iblis: differs the result is used here
 bool sub_00000001435CD060(void*, int, void*, int, unsigned char, unsigned char, void*);   // 0x00000001435CD060
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char sub_00000001435D22D0(Object_1435D22D0*, long long, Object_1435D22D0_1*);   // 0x00000001435D22D0
 void sub_00000001435D2750(void*, void*);   // 0x00000001435D2750
 void* sub_00000001435D27A0(void*, void*, void*, void*);   // 0x00000001435D27A0
-void* sub_00000001435D2850(Object_1435D2850*);   // 0x00000001435D2850
+void* sub_00000001435D2850(OsMemoryTrackingStats*);   // 0x00000001435D2850
 void sub_00000001435D28D0(void*);   // 0x00000001435D28D0
 void* sub_00000001435D29B0(unsigned char*);   // 0x00000001435D29B0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x00000001435D18D0
 unsigned char sub_00000001435D18D0(void* pArg1, unsigned int nArg2, void* pArg3, unsigned int nArg4, void* pArg5, unsigned long long nArg6)
 {
     Object_1435D18D0 tLocal1;
-    sub_00000001435D2850((Object_1435D2850*)(&tLocal1));
+    sub_00000001435D2850((OsMemoryTrackingStats*)(&tLocal1));
     E8 nLocal2 = (E8)sub_00000001435D22D0((Object_1435D22D0*)pArg5, (unsigned long long)(unsigned int)(*(int*)&nArg6), (Object_1435D22D0_1*)(&tLocal1));
     if (nLocal2 != E8())
     {

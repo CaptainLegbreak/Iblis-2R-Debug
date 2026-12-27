@@ -4,9 +4,9 @@ struct Object_14377EC80;
 struct Object_143777CD0;
 struct Object_143777CD0
 {
-    void* p00;                          // 0x00
+    void* m_dst;                            // 0x00
     char _unk0x08[0x10];
-    void* p18;                          // 0x18
+    void* m_names;                          // 0x18
 };
 
 namespace bcDebugArgs {
@@ -17,13 +17,13 @@ extern "C" unsigned long long strlen(const char*);
 // 0x0000000143777CD0
 void sub_0000000143777CD0(Object_143777CD0* pArg1)
 {
-    if ((char)((unsigned char*)pArg1->p00)[0])
+    if ((char)((unsigned char*)pArg1->m_dst)[0])
     {
         bcDebugArgs::Append((Object_14377EC80*)pArg1, (void*)"\n");
     }
-    if (pArg1->p18)
+    if (pArg1->m_names)
     {
-        unsigned long long name = (unsigned long long)pArg1->p18;
+        unsigned long long name = (unsigned long long)pArg1->m_names;
         if (!(char)((unsigned char*)((void*)name))[0])
         {
             ++name;
@@ -48,7 +48,7 @@ void sub_0000000143777CD0(Object_143777CD0* pArg1)
         }
         if ((char)((unsigned char*)((void*)name))[0])
         {
-            pArg1->p18 = (char*)(void*)name + strlen((const char*)name) + 1;
+            pArg1->m_names = (char*)(void*)name + strlen((const char*)name) + 1;
         }
     }
 }

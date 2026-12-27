@@ -10,15 +10,15 @@ extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(void*, void*);
 extern "C" __declspec(dllimport) void __stdcall FreeLibrary(void*);
 extern "C" __declspec(dllimport) void __stdcall DeactivateActCtx(int, void*);
 extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(void*);
-struct Object_1437D0C60;
-struct Object_1437D0C60
+struct tagACTCTXW;
+struct tagACTCTXW
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
+    int cbSize;                             // 0x00
+    int dwFlags;                            // 0x04
     void* _unk0x08[3];
-    void* p20;                          // 0x20
+    void* lpResourceName;                   // 0x20
     void* _unk0x28[1];
-    void* p30;                          // 0x30
+    void* hModule;                          // 0x30
     void* _unk0x38[1];
 };
 
@@ -41,12 +41,12 @@ unsigned char _bcDisplayError(void* title, void* message, void* details, void* f
     details = details ? (void*)details : (void*)g_0000000148274D23;
     file = file ? (void*)file : (void*)g_0000000148274D26;
     void* cookie = 0;
-    Object_1437D0C60 actCtx;
-    actCtx.n00 = 56;
-    __stosb((unsigned char*)(&actCtx.n04), 0, 52);
-    actCtx.n04 = 136;
-    actCtx.p20 = (void*)124;
-    actCtx.p30 = GetModuleHandleW((void*)L"SHELL32.dll");
+    tagACTCTXW actCtx;
+    actCtx.cbSize = 56;
+    __stosb((unsigned char*)(&actCtx.dwFlags), 0, 52);
+    actCtx.dwFlags = 136;
+    actCtx.lpResourceName = (void*)124;
+    actCtx.hModule = GetModuleHandleW((void*)L"SHELL32.dll");
     ActivateActCtx(CreateActCtxW(&actCtx), &cookie);
     void* pLocal3 = 0;
     void* comctrl32 = LoadLibraryW((void*)L"COMCTL32.DLL");

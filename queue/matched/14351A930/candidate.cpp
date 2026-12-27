@@ -10,7 +10,7 @@ void SErrDisplayAppFatal(void*, int, void*, ...);   // 0x00000001437D67D0
 namespace IOCursorUnit {
 struct New_14351A930
 {
-    New_14351A930(void*);   // 0x000000014351AC80
+    New_14351A930(void*);                   // 0x000000014351AC80
     char a00[32];
 };
 

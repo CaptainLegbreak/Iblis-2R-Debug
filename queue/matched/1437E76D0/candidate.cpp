@@ -3,12 +3,12 @@
 #include "intrin.h"
 
 extern "C" __declspec(dllimport) void __stdcall GetLocalTime(void*);
-struct Object_1437E8B90;
+struct _SYSTEMTIME;
 struct Object_1437E76D0;
 struct Object_1437E76D0_1;
 struct Object_1437E76D0
 {
-    char n00;                           // 0x00
+    char n00;                               // 0x00
 };
 struct Object_1437E76D0_1
 {
@@ -19,7 +19,7 @@ extern char g_00000001482773DE[];   // 0x00000001482773DE
 extern char g_000000014B09E35C[];   // 0x000000014B09E35C
 void sLogSeparatorLine(void(*)(void*,void*,void*), void*, char, int);   // 0x00000001437E83C0
 void sub_00000001437E8AC0(void(*)(void*,void*,void*,void*), void*);   // 0x00000001437E8AC0
-void sLogDateTimeString(void*, void*, Object_1437E8B90*);   // 0x00000001437E8B90
+void sLogDateTimeString(void*, void*, _SYSTEMTIME*);   // 0x00000001437E8B90
 void sub_00000001437E8CD0(void(*)(void*,void*,void*,void*), void*);   // 0x00000001437E8CD0
 void sLogComputerName(void(*)(void*,void*,void*,void*), void*);   // 0x00000001437E8E00
 
@@ -56,7 +56,7 @@ void LogComputerInfoHeader(int logOptions, void* logLineProc, void* logLineProcP
             GetLocalTime(&currentTime);
             time = &currentTime;
         }
-        sLogDateTimeString(logLineProc, logLineProcParam, (Object_1437E8B90*)time);
+        sLogDateTimeString(logLineProc, logLineProcParam, (_SYSTEMTIME*)time);
     }
     if (logOptions & 32)
     {

@@ -1,20 +1,20 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 extern "C" __declspec(dllimport) void __stdcall FreeLibrary(void*);
-struct Object_1437C1850;
-struct Object_1437C1850
+struct bcLibrary;
+struct bcLibrary
 {
-    void* p00;                          // 0x00
+    void* handle;                           // 0x00
 };
 
 
 // 0x00000001437C1850
-void bcFreeLibrary(Object_1437C1850* library)
+void bcFreeLibrary(bcLibrary* library)
 {
-    void* hModule = library->p00;
+    void* hModule = library->handle;
     if (hModule)
     {
         FreeLibrary(hModule);
     }
-    library->p00 = 0;
+    library->handle = 0;
 }

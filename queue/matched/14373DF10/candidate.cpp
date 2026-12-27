@@ -1,12 +1,14 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_14373DF10;
-struct Object_14373DF10
+namespace stdext { struct memory_output_stream; }
+namespace stdext {
+struct memory_output_stream
 {
     void* p00;                              // 0x00
     void* p08;                              // 0x08
     void* p10;                              // 0x10
 };
+}
 
 extern char g_000000014826AE48[];   // 0x000000014826AE48
 extern char g_000000014826AE68[];   // 0x000000014826AE68
@@ -16,7 +18,7 @@ void sub_000000014373D200(void*);   // 0x000000014373D200
 void sub_000000014373D390(void*);   // 0x000000014373D390
 
 // 0x000000014373DF10
-void sub_000000014373DF10(Object_14373DF10* pArg1)
+void sub_000000014373DF10(stdext::memory_output_stream* pArg1)
 {
     pArg1->p00 = g_000000014826AE48;
     pArg1->p08 = g_000000014826AE68;

@@ -7,18 +7,18 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct Object_14352A1F0;
+struct SARC4Key;
 struct Object_14352A1F0_1;
-struct Object_14352A1F0
+struct SARC4Key
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
     char _unk0x01[0xFF];
-    unsigned char n100;                 // 0x100
-    unsigned char n101;                 // 0x101
+    unsigned char m_x;                      // 0x100
+    unsigned char m_y;                      // 0x101
 };
 struct Object_14352A1F0_1
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
 };
 
 void sub_0000000140FE5250(void*, void*);   // 0x0000000140FE5250
@@ -28,7 +28,7 @@ void sub_000000014352A900(unsigned char*, unsigned char*, unsigned char);   // 0
 void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 
 // 0x000000014352A1F0
-void sub_000000014352A1F0(void* pArg1, void* length, Object_14352A1F0* key)
+void sub_000000014352A1F0(void* pArg1, void* length, SARC4Key* key)
 {
     if (!pArg1)
     {
@@ -38,8 +38,8 @@ void sub_000000014352A1F0(void* pArg1, void* length, Object_14352A1F0* key)
         return;
     }
     sub_000000014352A900((unsigned char*)sub_000000014352A8D0(key), (unsigned char*)sub_000000014352A8E0(&key->n00), 0);
-    key->n100 = 0;
-    key->n101 = 0;
+    key->m_x = 0;
+    key->m_y = 0;
     unsigned long long index1 = 0;
     unsigned long long index2 = 0;
     int counter = 0;

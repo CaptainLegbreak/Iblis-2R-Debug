@@ -1,7 +1,7 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_14351D580;
-struct Object_14351D580
+struct MD5_CTX;
+struct MD5_CTX
 {
     int an00[1];                            // 0x00
     char _unk0x04[0xC];
@@ -9,7 +9,7 @@ struct Object_14351D580
 };
 
 // 0x000000014351D580
-void MD5Init(Object_14351D580* context)
+void MD5Init(MD5_CTX* context)
 {
     context->an10[1] = 0;
     context->an10[0] = 0;

@@ -4,11 +4,11 @@ struct Object_1435B36A0;
 struct Object_1435B36A0
 {
     char _unk0x00[0x15];
-    bool b15;                               // 0x15
+    bool _isWindowsWine;                    // 0x15
 };
 
 // 0x00000001435B36A0
 bool sub_00000001435B36A0(Object_1435B36A0* ver)
 {
-    return ver->b15;
+    return ver->_isWindowsWine;
 }

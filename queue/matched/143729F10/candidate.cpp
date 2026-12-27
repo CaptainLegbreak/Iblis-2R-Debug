@@ -1,41 +1,41 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-struct Object_143729F10;
-struct Object_143729F10_1;
-struct Object_143729F10_1
+struct edid_t;
+struct detailed_timing_descriptor;
+struct detailed_timing_descriptor
 {
-    unsigned short n00;                     // 0x00
-    unsigned char n02;                      // 0x02
+    unsigned short pixel_clock;             // 0x00
+    unsigned char hactive_low;              // 0x02
     char _unk0x03[0x1];
-    unsigned char n04;                      // 0x04
+    unsigned char hactive_hblank_high;      // 0x04
     char _unk0x05[0x7];
-    unsigned char n0C;                      // 0x0C
-    unsigned char n0D;                      // 0x0D
-    unsigned char n0E;                      // 0x0E
+    unsigned char horizontal_image_size_low; // 0x0C
+    unsigned char vertical_image_size_low;  // 0x0D
+    unsigned char image_size_high;          // 0x0E
     char _unk0x0F[0x3];
 };
-struct Object_143729F10
+struct edid_t
 {
     char _unk0x00[0x15];
-    unsigned char n15;                      // 0x15
-    unsigned char n16;                      // 0x16
+    unsigned char max_horizontal_image_size_cm; // 0x15
+    unsigned char max_vertical_image_size_cm; // 0x16
     char _unk0x17[0x1F];
-    Object_143729F10_1 at36[1];             // 0x36
+    detailed_timing_descriptor at36[1];     // 0x36
 };
 
 // 0x0000000143729F10
-unsigned char edid_get_image_size_mm(Object_143729F10* edid, int* width, int* height)
+unsigned char edid_get_image_size_mm(edid_t* edid, int* width, int* height)
 {
-    if (edid->at36[0].n00 || edid->at36[0].n02 || edid->at36[0].n04)
+    if (edid->at36[0].pixel_clock || edid->at36[0].hactive_low || edid->at36[0].hactive_hblank_high)
     {
-        Object_143729F10_1* dtd = &edid->at36[0];
-        *width = (dtd->n0E & 0xF0) << 4 | dtd->n0C;
-        *height = (dtd->n0E & 0xF) << 8 | dtd->n0D;
+        detailed_timing_descriptor* dtd = &edid->at36[0];
+        *width = (dtd->image_size_high & 0xF0) << 4 | dtd->horizontal_image_size_low;
+        *height = (dtd->image_size_high & 0xF) << 8 | dtd->vertical_image_size_low;
     }
     else
     {
-        *width = edid->n15 * 10;
-        *height = edid->n16 * 10;
+        *width = edid->max_horizontal_image_size_cm * 10;
+        *height = edid->max_vertical_image_size_cm * 10;
     }
     return 1;
 }

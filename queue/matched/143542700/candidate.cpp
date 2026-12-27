@@ -9,17 +9,17 @@ struct Object_143542700_1;
 struct Object_143542700_2;
 struct Object_143542700
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_143542700_1
 {
-    void* p00;                          // 0x00
-    unsigned char n08;                  // 0x08
+    void* m_allocAndEmbedded;               // 0x00
+    unsigned char n08;                      // 0x08
 };
 struct Object_143542700_2
 {
-    void* p00;                          // 0x00
-    unsigned char n08;                  // 0x08
+    void* m_allocAndEmbedded;               // 0x00
+    unsigned char n08;                      // 0x08
 };
 struct Interface_143542700
 {
@@ -70,7 +70,7 @@ void* sub_0000000143542700(Object_143542700_1* pArg1, Object_143542700_2* other)
             void* pLocal1 = bcString::Allocator((long long*)pArg1);
             ((Interface_143542700*)pLocal1)->vf4(((Object_143542700*)bcString::_AsDynamic((Object_143533210*)pArg1))->p00);
         }
-        pArg1->p00 = other->p00;
+        pArg1->m_allocAndEmbedded = other->m_allocAndEmbedded;
         memcpy(&pArg1->n08, &other->n08, 24);
         sub_0000000143548980((Object_143548980*)other, 0);
     }

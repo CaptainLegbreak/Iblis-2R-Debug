@@ -1,8 +1,8 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
 
-struct Object_1439EADF0;
-struct Object_1439EADF0
+struct LZ4_stream_t;
+struct LZ4_stream_t
 {
     char _unk0x00[0x4008];
     long long n4008;                        // 0x4008
@@ -11,9 +11,9 @@ struct Object_1439EADF0
 };
 
 // 0x00000001439EADF0
-int tact_LZ4_saveDict(Object_1439EADF0* LZ4_dict, long long safeBuffer, unsigned int dictSize)
+int tact_LZ4_saveDict(LZ4_stream_t* LZ4_dict, long long safeBuffer, unsigned int dictSize)
 {
-    Object_1439EADF0* dict = LZ4_dict;
+    LZ4_stream_t* dict = LZ4_dict;
     long long previousDictEnd = (unsigned long long)dict->n4018 + dict->n4008;
     if (dictSize > 0x10000)
         dictSize = 0x10000;

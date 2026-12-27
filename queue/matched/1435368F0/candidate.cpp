@@ -2,7 +2,7 @@
 
 struct Object_1434DB460;
 struct Object_14357A500;
-struct Object_143790B00_2;
+struct bcFileAttributes;
 struct Object_1435368F0;
 struct Object_1435368F0_1;
 struct Object_1435368F0_2;
@@ -11,7 +11,7 @@ struct Object_1435368F0_4;
 struct Object_1435368F0_5;
 struct Object_1435368F0
 {
-    int n00;                            // 0x00
+    int n00;                                // 0x00
     int _unk0x04;
     void* _unk0x08[5];
 };
@@ -25,13 +25,13 @@ struct Object_1435368F0_2
 };
 struct Object_1435368F0_3
 {
-    void* p00;                          // 0x00
-    Object_1435368F0_5* p08;            // 0x08
-    void* p10;                          // 0x10
+    void* p00;                              // 0x00
+    Object_1435368F0_5* p08;                // 0x08
+    void* p10;                              // 0x10
 };
 struct Ref_1435368F0
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
 };
 struct Object_1435368F0_4
 {
@@ -40,8 +40,8 @@ struct Object_1435368F0_4
 struct Object_1435368F0_5
 {
     char _unk0x00[0x20];
-    void* p20;                          // 0x20
-    unsigned int n28;                   // 0x28
+    void* p20;                              // 0x20
+    unsigned int n28;                       // 0x28
 };
 
 bool sub_000000014033AD30(int*);   // 0x000000014033AD30
@@ -60,8 +60,9 @@ void* sub_0000000143537330();   // 0x0000000143537330
 void* sub_000000014357A4B0(void*, int);   // 0x000000014357A4B0
 void* sub_000000014357A500(Object_14357A500*, void*);   // 0x000000014357A500
 void* sub_000000014357C0D0(void*, int);   // 0x000000014357C0D0
-int sub_0000000143790B00(void*, Object_143790B00_2*);   // 0x0000000143790B00
+int sub_0000000143790B00(void*, bcFileAttributes*);   // 0x0000000143790B00
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001435368F0
 void* sub_00000001435368F0(void* pArg1)
@@ -72,7 +73,7 @@ void* sub_00000001435368F0(void* pArg1)
         return pLocal1;
     }
     Object_1435368F0 tLocal3;
-    int nLocal2 = sub_0000000143790B00(pArg1, (Object_143790B00_2*)(&tLocal3));
+    int nLocal2 = sub_0000000143790B00(pArg1, (bcFileAttributes*)(&tLocal3));
     int nLocal4 = nLocal2;
     if (!sub_000000014033AD30(&nLocal4))
     {

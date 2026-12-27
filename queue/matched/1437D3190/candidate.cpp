@@ -15,7 +15,7 @@ struct VerifySite { const char* szFile; int nLine; const char* szMessage; const 
         return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
 struct D2AssertSite;
-struct Object_1437D3C40;
+struct _bcFmtItem;
 struct Object_1437D3190;
 struct Object_1437D3190_1;
 struct Object_1437D3190_2;
@@ -23,16 +23,16 @@ struct Object_1437D3190_3;
 struct Object_1437D3190_4;
 struct Object_1437D3190
 {
-    char n00;                           // 0x00
-    unsigned char n01;                  // 0x01
+    char n00;                               // 0x00
+    unsigned char n01;                      // 0x01
 };
 struct Object_1437D3190_1
 {
-    char n00;                           // 0x00
+    char n00;                               // 0x00
 };
 struct Object_1437D3190_2
 {
-    char n00;                           // 0x00
+    char n00;                               // 0x00
 };
 struct Object_1437D3190_3
 {
@@ -40,7 +40,7 @@ struct Object_1437D3190_3
 };
 struct Object_1437D3190_4
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
     char _unk0x01[0xF];
 };
 
@@ -52,7 +52,7 @@ bool sub_00000001437D3790(D2AssertSite*, const char*, const void*, const void*, 
 // iblis: differs the variables are handed on by their address
 bool sub_00000001437D3930(D2AssertSite*, const char*, const void*, const unsigned long long&);   // 0x00000001437D3930
 // iblis: differs the variables are handed on by their address
-void* sub_00000001437D3C40(Object_1437D3C40*, void*, void*, void*);   // 0x00000001437D3C40
+void* sub_00000001437D3C40(_bcFmtItem*, void*, void*, void*);   // 0x00000001437D3C40
 
 // 0x00000001437D3190
 unsigned long long _bcFmtToString(void* dst, void* len, void* pArg3, void* pArg4, unsigned long long nArg5)
@@ -112,7 +112,7 @@ unsigned long long _bcFmtToString(void* dst, void* len, void* pArg3, void* pArg4
                     sub_00000001403810B0(&sfmt, (void*)nLocal7, (void*)(nLocal4 - nLocal7));
                     void* pLocal10 = &((Object_1437D3190_4*)pArg4)[nLocal2].n00;
                     ++nLocal2;
-                    d += (unsigned long long)sub_00000001437D3C40((Object_1437D3C40*)pLocal10, (char*)dst + d, len > (void*)d ? (char*)len - d : 0, &sfmt);
+                    d += (unsigned long long)sub_00000001437D3C40((_bcFmtItem*)pLocal10, (char*)dst + d, len > (void*)d ? (char*)len - d : 0, &sfmt);
                     head = nLocal4 + 1;
                 }
             }
