@@ -2,6 +2,7 @@
 """The second check: does a source that is equal in Debug also give the optimized program's code?
 
   optcheck.py --image d2r91923-assert.exe [VA ...]     default: every verified function; the image is remembered
+  optcheck.py --file [Source/<Module>/<File>.cpp ...]  the real source files (tools/file_check.py), each compiled whole
 
 Compiles each source as the ReleaseAssert program was built (/O2, no link-time code generation, the same asserts) and looks its
 code up among that program's functions, everything but the addresses the linker fills in. Functions the compiler described in several
@@ -17,6 +18,7 @@ IMAGE = 'bcc501b35631b4ac85f691ca16ba7c4f85a9510d111fd511408be953ac33b6f9'     #
 FLAGS = ['/nologo', '/c', '/TP', '/O2', '/MT', '/Gy', '/GS', '/Zl', '/DNDEBUG']
 ap = argparse.ArgumentParser()
 ap.add_argument('--image')
+ap.add_argument('--file', nargs='*')
 ap.add_argument('va', nargs='*')
 a = ap.parse_args()
 s = settings()
@@ -103,15 +105,45 @@ for x in begins:
 common.flags = lambda: list(FLAGS)
 vas = [va_key(v) for v in a.va] or sorted(va_key(v) for v in os.listdir(os.path.join(Q, 'matched')))
 out_path = os.path.join(ROOT, 'build', 'optcheck.json')
-found = json.load(open(out_path))['found'] if os.path.exists(out_path) else {}
+before = json.load(open(out_path)) if os.path.exists(out_path) else {}
+found, in_files = before.get('found', {}), before.get('in_files', {})
 
 
 def save():
-    json.dump(dict(note='verified functions whose source, compiled as ReleaseAssert was, gives code that program has (tools/optcheck.py)', image=sha256(image), found=dict(sorted(found.items()))),
+    json.dump(dict(note='verified functions whose source, compiled as ReleaseAssert was, gives code that program has (tools/optcheck.py)', image=sha256(image), found=dict(sorted(found.items())),
+                   in_files=dict(sorted(in_files.items()))),
               open(out_path, 'w'), indent=1)
 
 
 d = os.path.join(WORK, '_opt')
+if a.file is not None:
+    total = [0, 0, 0, 0]
+    for path in [os.path.abspath(p) for p in a.file] or real_files():
+        shutil.rmtree(d, ignore_errors=True)
+        os.makedirs(d)
+        unit = os.path.join(d, 'unit.cpp')
+        shutil.copy(path, unit)
+        p = compile_units([unit]).get(unit)
+        if not p:
+            die('%s does not compile as ReleaseAssert' % path)
+        vas = file_functions(path)
+        names = {k.split('::')[-1]: va_key(x) for k, x in markers(unit)[0].items() if va_key(x) in vas}
+        obj, hits = Obj(p), {}
+        for sym in obj.functions():
+            v = names.get(undecorate_base(sym['name']).split('::')[-1])
+            if v and '<lambda' not in sym['name']:
+                hit = lookup(obj, *obj.function_extent(sym))
+                if hit:
+                    hits[v] = va_key(hit)
+        for v in vas:
+            in_files.pop(v, None)
+        in_files.update(hits)
+        row = [len(vas), len(hits), sum(v in found for v in vas), sum(v in found or v in hits for v in vas)]
+        total = [x + y for x, y in zip(total, row)]
+        print('%s: %d functions, %d optimized matches from the file, %d from single sources, %d from either' % (os.path.relpath(path, ROOT), *row))
+    save()
+    print('all: %d functions, %d optimized matches from the files, %d from single sources, %d from either' % tuple(total))
+    sys.exit(0)
 n = 0
 for i in range(0, len(vas), 30):
     shutil.rmtree(d, ignore_errors=True)

@@ -217,6 +217,8 @@ def assemble(own, check):
             os.remove(p)
     units = []
     for f, cands in sorted(byfile.items()):
+        if is_real_file(os.path.join(ROOT, f)):
+            continue        # tools/file_check.py checks it
         cands.sort()
         parts = []
         for va, src in cands:

@@ -27,3 +27,14 @@ In Debug the original's form is visible, so the rule is simple: write what is th
 ## Files
 
 `D:\...\Source\D2Common\src\Inventory\Inventory.cpp` is `Source/D2Common/Inventory/Inventory.cpp`; a package's `package_cache/tact/3.5.20/src/x.cpp` is `Source/Packages/tact/src/x.cpp`.
+
+## Real source files
+
+`Source/D2Common/Drlg/*.cpp` are the first files that stand for Blizzard's own: every function of the file in one unit, in the program's order, sharing
+`Source/Include/D2Common/DrlgPrivate.h`. The third line of the heading tells them from the generated stubs; `survey.py` and `source_tree.py` don't write over them.
+
+- `python tools/file_check.py <file>` compares every function in it with Debug. It has to say all are equal before you push.
+- `python tools/optcheck.py --file <file>` counts the ones that also give ReleaseAssert's code.
+- `queue/matched` is still what counts on the board. Change a function there and in its file.
+- A function called directly in Debug (without the table of jumps) is `static` in its file.
+- `X_in12345` is a struct that function 0x..12345 describes differently from the others. Each one is a disagreement to settle: one real struct replaces them.

@@ -161,3 +161,11 @@
   within 20 instructions (0x1439EE840, 0x14199C170, 0x14054D320). About 75 of them have never been tried. The functions with C++ exception handling (94, 41 KB) I set aside; `contrib/translate/ehmap.py` reads their tables.
 - 2026-12-25 night, 2d-9zy1: I go through the functions the translator writes but not equally, sorted by how many kinds of difference they have (about 145 of 900 had one). Each kind found goes into the translator and
   into docs/LESSONS.md, "Small differences and the source behind them". Worth a second run over what was tried before 21:00.
+
+## The Drlg folder as real files (27 Dec 2026)
+
+- 21 files, 554 functions, all equal to Debug from their file. Five more of the folder's matched functions are template or compiler-made code (0x1409ABBC0, 0x140A2E320,
+  0x140B47EF0, 0x140B491D0, 0x140B492A0) and keep their single sources; four functions are not matched yet (0x140B61000, 0x140B61340, 0x140B61940, 0x140B88660).
+- The folder is C++17. Locals that only imitated its order of evaluation (`Fn p = obj->vtbl->p20; p(obj, x);`) made two functions differ once the real switch was on.
+- Two functions with equal code at different addresses are two functions: declare both.
+- Optimized: 144 match from the files, 120 from single sources.

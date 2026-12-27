@@ -1345,3 +1345,24 @@ def show_notes(name):
         print('\n--- notes for %s (docs/notes/%s.md) ---' % (name, name))
         print(open(p).read().strip())
         print('---\n')
+
+
+REAL_FILE = 'One file, as Blizzard compiled it'      # in the heading of a real source file (tools/file_check.py)
+
+
+def is_real_file(path):
+    """a source file that stands for Blizzard's own: no tool writes over it"""
+    if not os.path.exists(path):
+        return False
+    with open(path, errors='replace') as f:
+        return REAL_FILE in f.read(400)
+
+
+def real_files():
+    return sorted(os.path.join(d, f) for d, _, fs in os.walk(os.path.join(ROOT, 'Source')) for f in fs
+                  if f.endswith('.cpp') and is_real_file(os.path.join(d, f)))
+
+
+def file_functions(path):
+    """the addresses of the functions a real source file defines, in its order"""
+    return re.findall(r'(?m)^// (0x[0-9A-F]{16})$', open(path, errors='replace').read())
