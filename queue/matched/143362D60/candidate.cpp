@@ -51,13 +51,15 @@ struct Object_143362D60
     Object_143362D60_1* p68;                // 0x68
 };
 
-void* sub_0000000143355190(void*, void*, int);   // 0x0000000143355190
+namespace pm_dx12 { namespace Instance {
+void* MakeResult(void*, void*, int);   // 0x0000000143355190
+} }
 
 // 0x0000000143362D60
 void* sub_0000000143362D60(Object_143362D60* pArg1, void* pArg2, int nArg3)
 {
     if (nArg3 == 0x887A0005)
         nArg3 = pArg1->p68->Slot37();
-    sub_0000000143355190(pArg1->p30, pArg2, nArg3);
+    pm_dx12::Instance::MakeResult(pArg1->p30, pArg2, nArg3);
     return pArg2;
 }

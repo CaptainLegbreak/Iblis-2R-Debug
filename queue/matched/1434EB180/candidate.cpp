@@ -35,8 +35,8 @@ struct Interface_1434EB180_1
     virtual void vf4(void*);
 };
 
-int sub_00000001434EE010(void*, void*, int, void*, void*);   // 0x00000001434EE010
-int sub_00000001434EF480(void*, unsigned int, int*, int);   // 0x00000001434EF480
+int SFileReadFile(void*, void*, int, void*, void*);   // 0x00000001434EE010
+int SFileSetFilePointer(void*, unsigned int, int*, int);   // 0x00000001434EF480
 void sub_00000001434F1800(Object_1434F1800*);   // 0x00000001434F1800
 void sub_00000001434F1D20(Object_1434F1D20*);   // 0x00000001434F1D20
 int sub_00000001434F6280(void*, int, void*);   // 0x00000001434F6280
@@ -72,9 +72,9 @@ int sub_00000001434EB180(void* handle)
         void* pLocal3 = bc::AllocatorInstance();
         void* buffer = ((Interface_1434EB180*)pLocal3)->vf1((unsigned long long)((Object_1434EB180*)sub_00000001434FBCA0(&fileptr))->n144, 16);
         int bytesRead = 0;
-        sub_00000001434EF480(handle, 0, 0, 0);
-        sub_00000001434EE010(handle, buffer, ((Object_1434EB180*)sub_00000001434FBCA0(&fileptr))->n144, &bytesRead, 0);
-        sub_00000001434EF480(handle, 0, 0, 0);
+        SFileSetFilePointer(handle, 0, 0, 0);
+        SFileReadFile(handle, buffer, ((Object_1434EB180*)sub_00000001434FBCA0(&fileptr))->n144, &bytesRead, 0);
+        SFileSetFilePointer(handle, 0, 0, 0);
         sub_00000001434F6280(buffer, ((Object_1434EB180*)sub_00000001434FBCA0(&fileptr))->n144, &((Object_1434EB180_1*)(&((Object_1434EB180*)sub_00000001434FBCA0(&fileptr))->n218))->n00);
         void* pLocal6 = bc::AllocatorInstance();
         ((Interface_1434EB180_1*)pLocal6)->vf4(buffer);

@@ -23,7 +23,7 @@ void* sub_00000001434FBC80(void*);   // 0x00000001434FBC80
 // iblis: differs the types here are placeholders, and the code is the same
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001434EBAD0
 int sub_00000001434EBAD0(void* archive, unsigned char* pArg2, int bufferchars)
@@ -43,7 +43,7 @@ int sub_00000001434EBAD0(void* archive, unsigned char* pArg2, int bufferchars)
     }
     if (intrn_valresult == 0)
     {
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return 0;
     }
     if (0 != 1)

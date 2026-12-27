@@ -12,8 +12,10 @@ struct Object_14332CB40
     Object_14332CB40* p00;                  // 0x00
 };
 
+namespace pmReplayAllocator { void DelayedDelete(Object_14332CB40_1* pArg1, Object_14332CB40* pArg2); }
+
 // 0x000000014332CB40
-void sub_000000014332CB40(Object_14332CB40_1* pArg1, Object_14332CB40* pArg2)
+void pmReplayAllocator::DelayedDelete(Object_14332CB40_1* pArg1, Object_14332CB40* pArg2)
 {
     pArg2->p00 = pArg1->p10;
     pArg1->p10 = pArg2;

@@ -8,8 +8,10 @@ struct Object_1433651E0
     void* p08;                              // 0x08
 };
 
+namespace pm_dx12 { void InitUavBarrier(Object_1433651E0* barrier, void* pArg2); }
+
 // 0x00000001433651E0
-void sub_00000001433651E0(Object_1433651E0* barrier, void* pArg2)
+void pm_dx12::InitUavBarrier(Object_1433651E0* barrier, void* pArg2)
 {
     barrier->n00 = 2;
     barrier->n04 = 0;

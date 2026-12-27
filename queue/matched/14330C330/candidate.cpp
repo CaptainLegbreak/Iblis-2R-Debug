@@ -28,8 +28,10 @@ struct Object_14330C330
     unsigned int rangeCount;                // 0x28
 };
 
-void sub_000000014332C790(void*, void*);   // 0x000000014332C790
+namespace pm_dx11 {
+void CopyDescriptor(void*, void*);   // 0x000000014332C790
 // iblis: differs the types here are placeholders, and the code is the same
+}
 
 // 0x000000014330C330
 void sub_000000014330C330(Object_14330C330* table_, unsigned int rangeIndex, int descIndex, int count, Object_14330C330_3* objs)
@@ -43,6 +45,6 @@ void sub_000000014330C330(Object_14330C330* table_, unsigned int rangeIndex, int
     Object_14330C330_2* dst = &table->p10[(unsigned long long)entryIndex];
     for (unsigned int i = 0; i < count; ++i)
     {
-        sub_000000014332C790(&dst[(unsigned long long)i], &objs[(unsigned long long)i]);
+        pm_dx11::CopyDescriptor(&dst[(unsigned long long)i], &objs[(unsigned long long)i]);
     }
 }

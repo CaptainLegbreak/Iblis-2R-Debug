@@ -6,8 +6,10 @@ struct Object_1433A0600
     Object_1433A0600* p00;                  // 0x00
 };
 
+namespace pmD3DX12Residency { namespace Internal { bool IsListEmpty(Object_1433A0600* pEntry); } }
+
 // 0x00000001433A0600
-bool sub_00000001433A0600(Object_1433A0600* pEntry)
+bool pmD3DX12Residency::Internal::IsListEmpty(Object_1433A0600* pEntry)
 {
     return pEntry->p00 == pEntry;
 }

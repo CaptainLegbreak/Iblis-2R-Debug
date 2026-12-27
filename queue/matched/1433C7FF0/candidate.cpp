@@ -5,7 +5,7 @@ enum class Byte : unsigned char {};
 extern unsigned char g_00000001481AF230[];   // 0x00000001481AF230
 
 // 0x00000001433C7FF0
-bool sub_00000001433C7FF0(unsigned char x, unsigned char y)
+bool pmAreCompatibleFormats(unsigned char x, unsigned char y)
 {
     return Byte(g_00000001481AF230[(unsigned long long)(unsigned int)x]) == Byte(g_00000001481AF230[(unsigned long long)(unsigned int)y]);
 }

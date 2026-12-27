@@ -15,7 +15,7 @@ struct Object_1434E9360
 };
 
 bool sub_00000001434E94E0(void*);   // 0x00000001434E94E0
-int sub_00000001434EF480(void*, int, void*, int);   // 0x00000001434EF480
+int SFileSetFilePointer(void*, int, void*, int);   // 0x00000001434EF480
 // iblis: differs the function keeps parameters of other sizes
 
 // 0x00000001434E9360
@@ -23,5 +23,5 @@ int sub_00000001434E9360(Object_1434E9360* pArg1)
 {
 #line 415 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp"
     D2_ASSERT_TEXT(sub_00000001434E94E0((char*)pArg1 - 16), "is_open()");
-    return sub_00000001434EF480(pArg1->p08, 0, nullptr, 1);
+    return SFileSetFilePointer(pArg1->p08, 0, nullptr, 1);
 }

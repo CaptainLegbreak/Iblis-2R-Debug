@@ -140,7 +140,9 @@ int sub_00000001430C3A70(int);   // 0x00000001430C3A70
 int sub_00000001430C3A90(int, int);   // 0x00000001430C3A90
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs it takes any number of arguments after these
-void sub_00000001432E9860(Object_1432E9860*, Object_1432E9860_1*);   // 0x00000001432E9860
+namespace pmPackedBufferDesc {
+void Pack(Object_1432E9860*, Object_1432E9860_1*);   // 0x00000001432E9860
+}
 void* sub_0000000143362D60(Object_143362D60*, void*, int);   // 0x0000000143362D60
 void sub_0000000143362DD0(void*, Target_143362DD0*, char const*);   // 0x0000000143362DD0
 void* sub_0000000143365730(Object_14101D360*, Object_143365730*, Object_143365730_1*);   // 0x0000000143365730
@@ -163,7 +165,7 @@ void* sub_0000000143357C30(Object_143357C30* pArg1, Object_143357C30_5* pArg2, O
     Object_143357C30_2 tLocal3;
     Object_143357C30_1 tLocal2;
     sub_0000000143377100(&tLocal2, sub_0000000143378D60(&tLocal3, pArg1, &pLocal1));
-    sub_00000001432E9860((Object_1432E9860*)(&pLocal1->n20), (Object_1432E9860_1*)pArg3);
+    pmPackedBufferDesc::Pack((Object_1432E9860*)(&pLocal1->n20), (Object_1432E9860_1*)pArg3);
     void* pLocal4;
     Object_143357C30_4 tLocal5;
     sub_0000000143365730((Object_14101D360*)(&pLocal4), (Object_143365730*)(&tLocal5), (Object_143365730_1*)pArg3);

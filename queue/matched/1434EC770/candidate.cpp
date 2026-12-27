@@ -35,14 +35,14 @@ struct Interface_1434EC770_1
 
 int sub_00000001434EB180(void*);   // 0x00000001434EB180
 unsigned int sub_00000001434EC3C0(void*, Object_1434EC3C0*);   // 0x00000001434EC3C0
-int sub_00000001434ED9E0(void*, void*, int, void*);   // 0x00000001434ED9E0
+int SFileOpenFileEx(void*, void*, int, void*);   // 0x00000001434ED9E0
 // iblis: differs the types here are placeholders, and the code is the same
-int sub_00000001434EE0D0(void*, void*, unsigned int, void*, void*, int, void*);   // 0x00000001434EE0D0
+int SFileReadFileEx2(void*, void*, unsigned int, void*, void*, int, void*);   // 0x00000001434EE0D0
 // iblis: differs the types here are placeholders, and the code is the same
 namespace bc { 
 Allocator_1436E8960* AllocatorInstance();   // 0x00000001436E8960
 }
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x00000001434EC770
@@ -69,7 +69,7 @@ int sub_00000001434EC770(void* archive, void* pArg2, Object_1434EC770* pArg3, Ob
     }
     if (!intrn_valresult)
     {
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return 0;
     }
     if (bytes)
@@ -78,14 +78,14 @@ int sub_00000001434EC770(void* archive, void* pArg2, Object_1434EC770* pArg3, Ob
     }
     void* file = 0;
     void* localBuffer = 0;
-    if (!sub_00000001434ED9E0(archive, pArg2, flags, &file))
+    if (!SFileOpenFileEx(archive, pArg2, flags, &file))
     {
         goto L_34EC982;
     }
     unsigned int localBytes = sub_00000001434EC3C0(file, 0);
     void* pLocal5 = bc::AllocatorInstance();
     localBuffer = ((Interface_1434EC770*)pLocal5)->vf1((unsigned long long)(localBytes + extraBytes), 16);
-    if (!sub_00000001434EE0D0(file, localBuffer, localBytes, 0, overlapped, overlappedpriority, 0))
+    if (!SFileReadFileEx2(file, localBuffer, localBytes, 0, overlapped, overlappedpriority, 0))
     {
         goto L_34EC982;
     }

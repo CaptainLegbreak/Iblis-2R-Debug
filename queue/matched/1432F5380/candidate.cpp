@@ -3,8 +3,10 @@
 
 void sub_0000000143319BC0(void*, void*, void*, void*);   // 0x0000000143319BC0
 
+namespace pm_dx11 { namespace Device { bool GetSubresourceInfo(void* pArg1, void* texture, int mipLevel, int arraySlice, void* subresourceInfo); } }
+
 // 0x00000001432F5380
-bool sub_00000001432F5380(void* pArg1, void* texture, int mipLevel, int arraySlice, void* subresourceInfo)
+bool pm_dx11::Device::GetSubresourceInfo(void* pArg1, void* texture, int mipLevel, int arraySlice, void* subresourceInfo)
 {
     if (false)
     {

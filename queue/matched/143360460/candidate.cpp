@@ -15,8 +15,10 @@ struct Object_143360460
     unsigned char n10;                      // 0x10
 };
 
-void sub_0000000143354060(void*, void*);   // 0x0000000143354060
+namespace pm_dx12 { namespace DescriptorHeapAllocator {
+void Free(void*, void*);   // 0x0000000143354060
 // iblis: differs this caller does not show the class behind the pointer
+} }
 void sub_000000014336CC20(void*, void*);   // 0x000000014336CC20
 
 // 0x0000000143360460
@@ -25,7 +27,7 @@ void sub_0000000143360460(Object_143360460_1* pArg1, Object_143360460* pArg2)
     Object_143360460* pLocal1 = pArg2;
     if (pLocal1)
     {
-        sub_0000000143354060(&pArg1->n8F8, &pLocal1->n10);
+        pm_dx12::DescriptorHeapAllocator::Free(&pArg1->n8F8, &pLocal1->n10);
         sub_000000014336CC20(pArg1->p10, pLocal1);
     }
 }

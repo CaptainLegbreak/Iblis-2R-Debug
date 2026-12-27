@@ -30,8 +30,10 @@ struct Object_14101D360
 
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 bool sub_000000014101F7F0(unsigned char*);   // 0x000000014101F7F0
-void sub_00000001432F8BB0(void*, void*, void*, void*);   // 0x00000001432F8BB0
+namespace pm_dx11 { namespace Device {
+void CreateSampler(void*, void*, void*, void*);   // 0x00000001432F8BB0
 // iblis: differs the types here are placeholders, and the code is the same
+} }
 void* sub_0000000143303670(void*);   // 0x0000000143303670
 void* sub_000000014331B7A0(void*, void*);   // 0x000000014331B7A0
 void* sub_000000014331DD50(void*, void*, void*);   // 0x000000014331DD50
@@ -46,7 +48,7 @@ void* sub_00000001432F23C0(Object_1432F23C0_1* pArg1, Object_14101D360* pArg2, v
     Object_1432F23C0_3 tLocal3;
     sub_000000014331B7A0(&guard, sub_000000014331DD50(&tLocal3, pArg1, &sampler));
     void* r;
-    sub_00000001432F8BB0(pArg1, &r, desc, &sampler->n10);
+    pm_dx11::Device::CreateSampler(pArg1, &r, desc, &sampler->n10);
     if (!sub_000000014101F7F0((unsigned char*)(&r)))
     {
         pArg2->p00 = r;

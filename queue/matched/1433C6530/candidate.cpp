@@ -2,8 +2,10 @@
 
 void sub_00000001433C65E0(void*, void*, void*);   // 0x00000001433C65E0
 
+namespace pmTextureResourceHelper { unsigned char GetSubresourceInfo(void* pArg1, int mipLevel, int arrayLayer, void* subresourceInfo); }
+
 // 0x00000001433C6530
-unsigned char sub_00000001433C6530(void* pArg1, int mipLevel, int arrayLayer, void* subresourceInfo)
+unsigned char pmTextureResourceHelper::GetSubresourceInfo(void* pArg1, int mipLevel, int arrayLayer, void* subresourceInfo)
 {
     if (0)
         sub_00000001433C65E0(&mipLevel, &arrayLayer, subresourceInfo);

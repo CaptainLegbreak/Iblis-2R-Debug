@@ -135,7 +135,7 @@ void sub_0000000143377240(void*, void*);   // 0x0000000143377240
 void* sub_0000000143378FA0(void*, void*, void*);   // 0x0000000143378FA0
 void sub_000000014337F260(void*);   // 0x000000014337F260
 void sub_0000000143391AE0(void*);   // 0x0000000143391AE0
-void sub_00000001433993F0(Object_1433993F0*, int, Object_1433993F0_1*, long long, Object_1433993F0_3**);   // 0x00000001433993F0
+void FillDescriptorTableBounds(Object_1433993F0*, int, Object_1433993F0_1*, long long, Object_1433993F0_3**);   // 0x00000001433993F0
 
 // 0x0000000143358DC0
 void* sub_0000000143358DC0(Object_143358DC0_1* pArg1, void* pArg2, Object_143358DC0* pArg3, Object_143358DC0_11* outPipeline)
@@ -155,7 +155,7 @@ void* sub_0000000143358DC0(Object_143358DC0_1* pArg1, void* pArg2, Object_143358
     pipeline->p18 = sub_000000014336EFD0(&allocator, boundsOffset, (void*)(unsigned long long)rootSignature->n20);
     pipeline->n20 = rootSignature->n20;
     void* shaders = pArg3->p08;
-    sub_00000001433993F0((Object_1433993F0*)pipeline->p18, rootSignature->n20, (Object_1433993F0_1*)rootSignature->p18, (unsigned long long)(unsigned int)sub_00000001433765D0(&shaders), (Object_1433993F0_3**)(&shaders));
+    FillDescriptorTableBounds((Object_1433993F0*)pipeline->p18, rootSignature->n20, (Object_1433993F0_1*)rootSignature->p18, (unsigned long long)(unsigned int)sub_00000001433765D0(&shaders), (Object_1433993F0_3**)(&shaders));
     Object_143358DC0_7 d3dDesc = {};
     d3dDesc.p00 = rootSignature->p10;
 #line 1648 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx12\\dx12_backend.cpp"

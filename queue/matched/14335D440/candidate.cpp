@@ -393,7 +393,9 @@ int sub_00000001433866A0(int, int);   // 0x00000001433866A0
 void sub_0000000143386830(void*, int);   // 0x0000000143386830
 void sub_0000000143391AA0(void*);   // 0x0000000143391AA0
 void sub_00000001433C1D50(void*, void*, void*);   // 0x00000001433C1D50
-void* sub_00000001433C23B0(Object_1433C23B0*, void*, Object_1433C23B0_4*, void*, Object_1433C23B0_2*);   // 0x00000001433C23B0
+namespace pm_dx12 { namespace Device {
+void* SerializeVersionedRootSignature(Object_1433C23B0*, void*, Object_1433C23B0_4*, void*, Object_1433C23B0_2*);   // 0x00000001433C23B0
+} }
 
 extern int g_00000001481A4C68[];   // 0x00000001481A4C68
 extern int g_00000001481A4C70[];   // 0x00000001481A4C70
@@ -597,7 +599,7 @@ void* sub_000000014335D440(Object_14335D440* pArg1, Object_14335D440_35* pArg2, 
     rootSignatureDesc.p20 = staticSamplers;
     rootSignatureDesc.n28 = flags;
     void* r;
-    sub_00000001433C23B0((Object_1433C23B0*)pArg1, &r, (Object_1433C23B0_4*)(&rootSignatureDesc), &p00, (Object_1433C23B0_2*)(&error));
+    pm_dx12::Device::SerializeVersionedRootSignature((Object_1433C23B0*)pArg1, &r, (Object_1433C23B0_4*)(&rootSignatureDesc), &p00, (Object_1433C23B0_2*)(&error));
     if (!sub_000000014101F7F0((unsigned char*)(&r)))
     {
         pArg2->p00 = r;

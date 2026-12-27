@@ -30,8 +30,10 @@ public:
 };
 void* sub_00000001433A0890(Object_1433A0890*, void*, int);   // 0x00000001433A0890
 
+namespace pm_dx12 { namespace BundleCmdList { void* CloseBundle(Object_1433A0890* pArg1, Object_14101D360* pArg2); } }
+
 // 0x00000001433C5CB0
-void* sub_00000001433C5CB0(Object_1433A0890* pArg1, Object_14101D360* pArg2)
+void* pm_dx12::BundleCmdList::CloseBundle(Object_1433A0890* pArg1, Object_14101D360* pArg2)
 {
     int hr = pArg1->p30->Slot9();
     if (hr < 0)

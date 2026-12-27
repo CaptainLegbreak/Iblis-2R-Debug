@@ -7,8 +7,10 @@ void* LogFmt(void*, void*, unsigned char, void*, void*, void*, ...);   // 0x0000
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001433C5EC0(void*, void*, void*, void*, void*, void*);   // 0x00000001433C5EC0
 
+namespace pm_dx12 { namespace BundleCmdList { void* GeneratePatch(void* pArg1, void* pArg2, int commandHandle, int patchContent, void* patchBuffer, void* patchBufferCapacity, void* outRangeCount, void* outPatchSize); } }
+
 // 0x00000001433C5A50
-void* sub_00000001433C5A50(void* pArg1, void* pArg2, int commandHandle, int patchContent, void* patchBuffer, void* patchBufferCapacity, void* outRangeCount, void* outPatchSize)
+void* pm_dx12::BundleCmdList::GeneratePatch(void* pArg1, void* pArg2, int commandHandle, int patchContent, void* patchBuffer, void* patchBufferCapacity, void* outRangeCount, void* outPatchSize)
 {
     if (0)
         sub_00000001433C5EC0(&commandHandle, &patchContent, &patchBuffer, &patchBufferCapacity, &outRangeCount, &outPatchSize);

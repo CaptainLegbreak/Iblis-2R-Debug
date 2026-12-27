@@ -19,14 +19,16 @@ struct Object_14339EF40_1
 };
 
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
-unsigned char sub_0000000143353F60(Object_143353F60*, int, Object_143353F60_1*, Object_143353F60_2*, void*);   // 0x0000000143353F60
+namespace pm_dx12 { namespace DescriptorHeapAllocator {
+unsigned char Allocate(Object_143353F60*, int, Object_143353F60_1*, Object_143353F60_2*, void*);   // 0x0000000143353F60
+} }
 
 // 0x000000014339EF40
 void* sub_000000014339EF40(Object_14339EF40* pArg1, void* pArg2)
 {
     int nLocal1 = 14;
     Object_14339EF40_1 tLocal2;
-    if (!sub_0000000143353F60((Object_143353F60*)pArg1->p18, 14, (Object_143353F60_1*)(&pArg1->n58), (Object_143353F60_2*)(&tLocal2), (void*)"Transient CBV descriptors"))
+    if (!pm_dx12::DescriptorHeapAllocator::Allocate((Object_143353F60*)pArg1->p18, 14, (Object_143353F60_1*)(&pArg1->n58), (Object_143353F60_2*)(&tLocal2), (void*)"Transient CBV descriptors"))
     {
         sub_000000014101D360((Object_14101D360*)pArg2, 2);
         return pArg2;

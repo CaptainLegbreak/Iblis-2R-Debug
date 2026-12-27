@@ -11,8 +11,10 @@ struct Object_143365170
     int n18;                                // 0x18
 };
 
+namespace pm_dx12 { void InitTransitionResource(Object_143365170* barrier, void* pArg2, int nArg3, int nArg4, int oldState, int newState); }
+
 // 0x0000000143365170
-void sub_0000000143365170(Object_143365170* barrier, void* pArg2, int nArg3, int nArg4, int oldState, int newState)
+void pm_dx12::InitTransitionResource(Object_143365170* barrier, void* pArg2, int nArg3, int nArg4, int oldState, int newState)
 {
     barrier->n00 = 0;
     barrier->n04 = nArg4;

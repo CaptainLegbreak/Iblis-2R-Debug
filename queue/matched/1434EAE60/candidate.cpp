@@ -24,7 +24,7 @@ void* sub_00000001434FDF30(void*);   // 0x00000001434FDF30
 void* sub_000000014350A390(void*, void*);   // 0x000000014350A390
 
 // 0x00000001434EAE60
-int sub_00000001434EAE60()
+int SFileClearBlockTableMD5s()
 {
     int result = 1;
     Object_1434EAE60* archiveptr = (Object_1434EAE60*)sub_00000001434FD3D0(g_000000014B07A1B0);

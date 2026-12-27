@@ -47,7 +47,9 @@ void sub_000000014331C4E0(void*, void*, void*, void*);   // 0x000000014331C4E0
 bool sub_0000000143323770(void*, void*);   // 0x0000000143323770
 void* sub_0000000143323C10(void*);   // 0x0000000143323C10
 void sub_0000000143323D70(void*);   // 0x0000000143323D70
-void sub_0000000143341880(Object_143341880_1*);   // 0x0000000143341880
+namespace pmReplayAllocator {
+void Reset(Object_143341880_1*);   // 0x0000000143341880
+}
 void sub_000000014334FEF0(void*, void*);   // 0x000000014334FEF0
 void* sub_0000000143350070(void*);   // 0x0000000143350070
 void sub_00000001433501F0(void*);   // 0x00000001433501F0
@@ -58,7 +60,7 @@ void* sub_00000001433509A0(void*);   // 0x00000001433509A0
 void sub_00000001432F67A0(void* pArg1, void* pArg2)
 {
     Object_1432F67A0* pLocal1 = (Object_1432F67A0*)pArg2;
-    sub_0000000143341880((Object_143341880_1*)(&pLocal1->n18));
+    pmReplayAllocator::Reset((Object_143341880_1*)(&pLocal1->n18));
     void* pLocal2 = &pLocal1->n30;
     Object_1432F67A0_1 tLocal3;
     sub_000000014334FEF0(pLocal2, &tLocal3);

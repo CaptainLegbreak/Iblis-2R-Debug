@@ -102,9 +102,13 @@ struct sub_00000001433C4870_Value
 
 void sub_0000000140356560(void*);   // 0x0000000140356560
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
-void sub_00000001432D06C0(void*, void*, void*, void*, void*, void*);   // 0x00000001432D06C0
+namespace pm_dxgi { namespace Instance {
+void UpdateSwapChain(void*, void*, void*, void*, void*, void*);   // 0x00000001432D06C0
+// iblis: differs the types here are placeholders, and the code is the same
+} }
 void sub_0000000143322130(void*);   // 0x0000000143322130
 void* sub_0000000143362EB0(void*, void*, void*, void*);   // 0x0000000143362EB0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000143363500(Object_143363500*, Object_143363500_1*);   // 0x0000000143363500
 void* sub_00000001433C3F60(void*, void*);   // 0x00000001433C3F60
 void* sub_00000001433C4090(void*, void*);   // 0x00000001433C4090
@@ -157,7 +161,7 @@ void* sub_00000001433C15C0(Object_143363500* pArg1, Object_14101D360* pArg2, Obj
         Object_1433C15C0_6 tLocal9;
         Object_1433C15C0_7 tLocal10;
         sub_00000001433C4090(&tLocal9, sub_00000001433C4910(&tLocal10, pArg1, &swapChain));
-        sub_00000001432D06C0(pArg1->p30->p20, pArg2, &swapChain->n10, pArg4, &tLocal9, &tLocal7);
+        pm_dxgi::Instance::UpdateSwapChain(pArg1->p30->p20, pArg2, &swapChain->n10, pArg4, &tLocal9, &tLocal7);
         sub_0000000140356560(&tLocal9);
         sub_0000000143322130(&tLocal7);
         return pArg2;

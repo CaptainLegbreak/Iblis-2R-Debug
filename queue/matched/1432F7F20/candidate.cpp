@@ -75,8 +75,10 @@ struct Object_1432F7F20
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 void* LogFmt(void*, void*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs the types here are placeholders, and the code is the same
-void* sub_00000001432F6BD0(void*, void*, int);   // 0x00000001432F6BD0
+namespace pm_dx11 { namespace Device {
+void* MakeResult(void*, void*, int);   // 0x00000001432F6BD0
 // iblis: differs the types here are placeholders, and the code is the same
+} }
 void sub_00000001432F6C30(void*, void*, void*);   // 0x00000001432F6C30
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001433038F0(void*);   // 0x00000001433038F0
@@ -90,8 +92,10 @@ void* sub_0000000143350030(void*);   // 0x0000000143350030
 void* sub_0000000143350970(void*);   // 0x0000000143350970
 void sub_0000000143352C70(void*, void*);   // 0x0000000143352C70
 
+namespace pm_dx11 { namespace Device { void* CreateTimestampQueryPool(Object_1432F7F20_1* pArg1, Object_14101D360* pArg2, Object_1432F7F20_4* pArg3, Object_1432F7F20** outQueryPool); } }
+
 // 0x00000001432F7F20
-void* sub_00000001432F7F20(Object_1432F7F20_1* pArg1, Object_14101D360* pArg2, Object_1432F7F20_4* pArg3, Object_1432F7F20** outQueryPool)
+void* pm_dx11::Device::CreateTimestampQueryPool(Object_1432F7F20_1* pArg1, Object_14101D360* pArg2, Object_1432F7F20_4* pArg3, Object_1432F7F20** outQueryPool)
 {
     Object_1432F7F20* pool = (Object_1432F7F20*)sub_00000001433038F0(pArg1->p10);
     Object_1432F7F20_2 tLocal2;
@@ -110,7 +114,7 @@ void* sub_00000001432F7F20(Object_1432F7F20_1* pArg1, Object_14101D360* pArg2, O
         if (nLocal9 < 0)
         {
             void* pLocal10;
-            LogFmt(pArg1, pArg2, 2, (void*)"pm_dx11::Device::CreateTimestampQueryPool", *(void**)sub_00000001432F6BD0(pArg1, &pLocal10, nLocal9), (void*)"CreateQuery(%s) Failed", "Disjoint");
+            LogFmt(pArg1, pArg2, 2, (void*)"pm_dx11::Device::CreateTimestampQueryPool", *(void**)pm_dx11::Device::MakeResult(pArg1, &pLocal10, nLocal9), (void*)"CreateQuery(%s) Failed", "Disjoint");
             sub_0000000143322A80(&disjointDesc);
             sub_0000000143322510(&guard);
             return pArg2;
@@ -129,7 +133,7 @@ void* sub_00000001432F7F20(Object_1432F7F20_1* pArg1, Object_14101D360* pArg2, O
         if (nLocal16 < 0)
         {
             void* pLocal17;
-            LogFmt(pArg1, pArg2, 2, (void*)"pm_dx11::Device::CreateTimestampQueryPool", *(void**)sub_00000001432F6BD0(pArg1, &pLocal17, nLocal16), (void*)"CreateQuery(%s) Failed", "Timestamp");
+            LogFmt(pArg1, pArg2, 2, (void*)"pm_dx11::Device::CreateTimestampQueryPool", *(void**)pm_dx11::Device::MakeResult(pArg1, &pLocal17, nLocal16), (void*)"CreateQuery(%s) Failed", "Timestamp");
             sub_0000000143322A80(&timestampDesc);
             sub_0000000143322A80(&disjointDesc);
             sub_0000000143322510(&guard);

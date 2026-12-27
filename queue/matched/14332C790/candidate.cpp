@@ -15,8 +15,10 @@ struct Object_14332C790
     int n0C;                                // 0x0C
 };
 
+namespace pm_dx11 { void CopyDescriptor(Object_14332C790* dst, Object_14332C790_1* pArg2); }
+
 // 0x000000014332C790
-void sub_000000014332C790(Object_14332C790* dst, Object_14332C790_1* pArg2)
+void pm_dx11::CopyDescriptor(Object_14332C790* dst, Object_14332C790_1* pArg2)
 {
     dst->p00 = pArg2->p00;
     dst->n08 = pArg2->n08 >> 4;

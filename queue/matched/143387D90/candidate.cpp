@@ -12,8 +12,12 @@ struct Object_143387D90
 };
 
 int sub_00000001415A5A80(int);   // 0x00000001415A5A80
-void* sub_00000001433911B0(void*);   // 0x00000001433911B0
+namespace pmD3DX12Residency { namespace Internal { namespace ResidencyManagerInternal {
+void* DequeueAsyncWork(void*);   // 0x00000001433911B0
+// iblis: differs the types here are placeholders, and the code is the same
+} } }
 void sub_00000001433A1E90(void*, void*);   // 0x00000001433A1E90
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" __declspec(dllimport) int GetLastError();
 extern "C" __declspec(dllimport) int ResetEvent(void*);
 extern "C" __declspec(dllimport) int SetEvent(void*);
@@ -25,13 +29,13 @@ int sub_0000000143387D90(Object_143387D90* pArg1)
     Object_143387D90* pLocal1 = pArg1;
     while (true)
     {
-        void* pLocal2 = sub_00000001433911B0(pLocal1);
+        void* pLocal2 = pmD3DX12Residency::Internal::ResidencyManagerInternal::DequeueAsyncWork(pLocal1);
         while (pLocal2)
         {
             sub_00000001433A1E90(pLocal1, pLocal2);
             if (!SetEvent(pLocal1->pB8))
                 sub_00000001415A5A80(GetLastError());
-            pLocal2 = sub_00000001433911B0(pLocal1);
+            pLocal2 = pmD3DX12Residency::Internal::ResidencyManagerInternal::DequeueAsyncWork(pLocal1);
         }
         WaitForSingleObject(pLocal1->p10, -1);
         if (!ResetEvent(pLocal1->p10))

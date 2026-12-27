@@ -19,7 +19,7 @@ struct Object_1432F9DE0
 
 void* sub_0000000140A26B90(void*, void*);   // 0x0000000140A26B90
 void sub_0000000140A26BD0(void*);   // 0x0000000140A26BD0
-void sub_00000001437968D0(void*, void*);   // 0x00000001437968D0
+void bcWaitForConditionVariable(void*, void*);   // 0x00000001437968D0
 
 // 0x00000001432F9DE0
 void sub_00000001432F9DE0(Object_1432F9DE0* pArg1)
@@ -30,7 +30,7 @@ void sub_00000001432F9DE0(Object_1432F9DE0* pArg1)
         sub_0000000140A26B90(&tLocal1, &pArg1->n548);
         while (pArg1->n510 != pArg1->n514)
         {
-            sub_00000001437968D0(&pArg1->n550, &pArg1->n548);
+            bcWaitForConditionVariable(&pArg1->n550, &pArg1->n548);
         }
         sub_0000000140A26BD0(&tLocal1);
     }

@@ -17,8 +17,10 @@ struct Object_14339D510_1
 };
 
 
+namespace pmD3DX12Residency { namespace Internal { namespace ResidencyManagerInternal { void* GetCurrentEvictionGracePeriod(Object_14339D510* pArg1, Object_14339D510_1* LocalMemoryState); } } }
+
 // 0x000000014339D510
-void* sub_000000014339D510(Object_14339D510* pArg1, Object_14339D510_1* LocalMemoryState)
+void* pmD3DX12Residency::Internal::ResidencyManagerInternal::GetCurrentEvictionGracePeriod(Object_14339D510* pArg1, Object_14339D510_1* LocalMemoryState)
 {
     if (!LocalMemoryState->p00)
     {

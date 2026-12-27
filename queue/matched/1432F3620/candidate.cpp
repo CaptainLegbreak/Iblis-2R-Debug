@@ -90,7 +90,9 @@ void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x00000001410
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs it takes any number of arguments after these
 int sub_00000001432EA1B0(unsigned char, unsigned char);   // 0x00000001432EA1B0
-void* sub_00000001432F6BD0(Object_1432F6BD0*, void*, int);   // 0x00000001432F6BD0
+namespace pm_dx11 { namespace Device {
+void* MakeResult(Object_1432F6BD0*, void*, int);   // 0x00000001432F6BD0
+} }
 void sub_00000001432F6C30(void*, Object_1432F6C30*, void*);   // 0x00000001432F6C30
 void sub_00000001432FA510(void*, void*);   // 0x00000001432FA510
 void* sub_0000000143303870(void*);   // 0x0000000143303870
@@ -172,7 +174,7 @@ void* sub_00000001432F3620(Object_1432F3620_3* pArg1, void* pArg2, void* pArg3, 
         if (nLocal9 < 0)
         {
             void* pLocal10;
-            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateTextureView", ((Object_1432F3620_7*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal10, nLocal9))->p00, (void*)"CreateShaderResourceView Failed");
+            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateTextureView", ((Object_1432F3620_7*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal10, nLocal9))->p00, (void*)"CreateShaderResourceView Failed");
             sub_0000000143322410(&tLocal4);
             return pArg2;
         }

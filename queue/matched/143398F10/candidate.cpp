@@ -48,8 +48,10 @@ void* sub_000000014337DC80(void*, void*);   // 0x000000014337DC80
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014337FCE0(Object_14337FCE0**);   // 0x000000014337FCE0
 void* sub_00000001433910C0(Object_1409A5930*, int, void*);   // 0x00000001433910C0
-void sub_00000001433A0370(void*, void*);   // 0x00000001433A0370
+namespace pmD3DX12Residency { namespace Internal {
+void InsertTailList(void*, void*);   // 0x00000001433A0370
 // iblis: differs the types here are placeholders, and the code is the same
+} }
 
 // 0x0000000143398F10
 int sub_0000000143398F10(Object_143398F10* pArg1)
@@ -73,7 +75,7 @@ int sub_0000000143398F10(Object_143398F10* pArg1)
         pPoint->at20[(unsigned long long)i].p08 = (char*)pFence->p08 - 1;
         ++i;
     }
-    sub_00000001433A0370(&pArg1->n98, &pPoint->n10);
+    pmD3DX12Residency::Internal::InsertTailList(&pArg1->n98, &pPoint->n10);
     int nLocal7 = 0;
     sub_000000014337FCE0((Object_14337FCE0**)(&Lock));
     return nLocal7;

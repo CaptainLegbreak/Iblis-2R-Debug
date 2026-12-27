@@ -16,14 +16,18 @@ struct Object_143398A20_1
 };
 
 void* sub_000000014337DC80(void*, void*);   // 0x000000014337DC80
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014337FCE0(Object_14337FCE0**);   // 0x000000014337FCE0
-void sub_00000001433A37A0(void*, void*);   // 0x00000001433A37A0
+namespace pmD3DX12Residency { namespace Internal { namespace LRUCache {
+void Remove(void*, void*);   // 0x00000001433A37A0
+// iblis: differs the types here are placeholders, and the code is the same
+} } }
 
 // 0x0000000143398A20
 void sub_0000000143398A20(Object_143398A20_1* pArg1, void* pArg2)
 {
     Object_143398A20 tLocal1;
     sub_000000014337DC80(&tLocal1, &pArg1->n120);
-    sub_00000001433A37A0(&pArg1->nF0, pArg2);
+    pmD3DX12Residency::Internal::LRUCache::Remove(&pArg1->nF0, pArg2);
     sub_000000014337FCE0((Object_14337FCE0**)(&tLocal1));
 }

@@ -23,11 +23,15 @@ void* sub_0000000143378200(void*, void*, void*, void*);   // 0x0000000143378200
 void* sub_0000000143378550(void*, void*, void*);   // 0x0000000143378550
 void sub_000000014337ED20(void*);   // 0x000000014337ED20
 void sub_0000000143391920(void*);   // 0x0000000143391920
-int sub_000000014339DEA0(void*, void*, unsigned int, void*);   // 0x000000014339DEA0
+namespace pmD3DX12Residency { namespace Internal { namespace ResidencyManagerInternal {
+int GetMasterSet(void*, void*, unsigned int, void*);   // 0x000000014339DEA0
 // iblis: differs the types here are placeholders, and the code is the same
+} } }
+
+namespace pmD3DX12Residency { namespace Internal { namespace ResidencyManagerInternal { int ExecuteCommandLists(void* pArg1, void* Queue, void** CommandLists, void** ResidencySets, int Count); } } }
 
 // 0x0000000143399190
-int sub_0000000143399190(void* pArg1, void* Queue, void** CommandLists, void** ResidencySets, int Count)
+int pmD3DX12Residency::Internal::ResidencyManagerInternal::ExecuteCommandLists(void* pArg1, void* Queue, void** CommandLists, void** ResidencySets, int Count)
 {
     if (Count == 0)
         return 0;
@@ -35,7 +39,7 @@ int sub_0000000143399190(void* pArg1, void* Queue, void** CommandLists, void** R
     Object_143399190 tLocal2;
     Object_143399190_1 guard;
     sub_0000000143376D80(&guard, sub_0000000143378550(&tLocal2, pArg1, &pMasterSet));
-    int hr = sub_000000014339DEA0(pArg1, ResidencySets, Count, &pMasterSet);
+    int hr = pmD3DX12Residency::Internal::ResidencyManagerInternal::GetMasterSet(pArg1, ResidencySets, Count, &pMasterSet);
     if (hr < 0)
     {
         int nLocal5 = hr;
@@ -45,8 +49,8 @@ int sub_0000000143399190(void* pArg1, void* Queue, void** CommandLists, void** R
     if (!pMasterSet)
     {
         unsigned int Half = (unsigned int)Count / 2;
-        int LowerHR = sub_0000000143399190(pArg1, Queue, CommandLists, ResidencySets, Half);
-        int UpperHR = sub_0000000143399190(pArg1, Queue, &CommandLists[(unsigned long long)Half], &ResidencySets[(unsigned long long)Half], Count - Half);
+        int LowerHR = pmD3DX12Residency::Internal::ResidencyManagerInternal::ExecuteCommandLists(pArg1, Queue, CommandLists, ResidencySets, Half);
+        int UpperHR = pmD3DX12Residency::Internal::ResidencyManagerInternal::ExecuteCommandLists(pArg1, Queue, &CommandLists[(unsigned long long)Half], &ResidencySets[(unsigned long long)Half], Count - Half);
         int nLocal9 = LowerHR == 0 && UpperHR == 0 ? 0 : 0x80004005;
         sub_000000014337ED20(&guard);
         return nLocal9;

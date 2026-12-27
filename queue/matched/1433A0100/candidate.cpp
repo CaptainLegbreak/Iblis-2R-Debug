@@ -21,19 +21,23 @@ struct Object_1433A0100
     unsigned char n30;                      // 0x30
 };
 
-void sub_00000001433A0310(void*, void*);   // 0x00000001433A0310
+namespace pmD3DX12Residency { namespace Internal {
+void InsertHeadList(void*, void*);   // 0x00000001433A0310
 // iblis: differs the types here are placeholders, and the code is the same
+} }
+
+namespace pmD3DX12Residency { namespace Internal { namespace LRUCache { void Insert(Object_1433A0100_1* pArg1, Object_1433A0100* pObject); } } }
 
 // 0x00000001433A0100
-void sub_00000001433A0100(Object_1433A0100_1* pArg1, Object_1433A0100* pObject)
+void pmD3DX12Residency::Internal::LRUCache::Insert(Object_1433A0100_1* pArg1, Object_1433A0100* pObject)
 {
     if (pObject->n00 == 0)
     {
-        sub_00000001433A0310(&pArg1->n00, &pObject->n30);
+        pmD3DX12Residency::Internal::InsertHeadList(&pArg1->n00, &pObject->n30);
         ++pArg1->n20;
         pArg1->n28 += pObject->n10;
         return;
     }
-    sub_00000001433A0310(&pArg1->n10, &pObject->n30);
+    pmD3DX12Residency::Internal::InsertHeadList(&pArg1->n10, &pObject->n30);
     ++pArg1->n24;
 }

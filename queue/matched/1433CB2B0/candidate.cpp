@@ -3,7 +3,7 @@
 enum class Byte : unsigned char {};
 
 // 0x00000001433CB2B0
-unsigned char sub_00000001433CB2B0(unsigned char t)
+unsigned char pmIsCubeType(unsigned char t)
 {
     unsigned char nLocal1 = t;
     if (Byte(nLocal1) != Byte(6) && Byte(nLocal1) != Byte(7))

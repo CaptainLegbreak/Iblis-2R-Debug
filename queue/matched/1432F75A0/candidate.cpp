@@ -164,9 +164,13 @@ int sub_00000001430C3A80(int);   // 0x00000001430C3A80
 int sub_00000001430C3AB0(int, int);   // 0x00000001430C3AB0
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs it takes any number of arguments after these
-void sub_00000001432B3BE0(Object_1432B3BE0*, Object_1432B3BE0_1*);   // 0x00000001432B3BE0
+namespace pmPackedTextureDesc {
+void Pack(Object_1432B3BE0*, Object_1432B3BE0_1*);   // 0x00000001432B3BE0
+}
 int sub_00000001432EA1B0(unsigned char, unsigned char);   // 0x00000001432EA1B0
-void* sub_00000001432F6BD0(Object_1432F6BD0*, void*, int);   // 0x00000001432F6BD0
+namespace pm_dx11 { namespace Device {
+void* MakeResult(Object_1432F6BD0*, void*, int);   // 0x00000001432F6BD0
+} }
 void sub_00000001432F6C30(void*, Object_1432F6C30*, void*);   // 0x00000001432F6C30
 void* sub_0000000143302D30(void*);   // 0x0000000143302D30
 void sub_000000014331B360(void*, void*);   // 0x000000014331B360
@@ -188,7 +192,7 @@ void* sub_00000001432F75A0(Object_1432F75A0_6* pArg1, void* pArg2, Object_1432F7
     if (hr < 0)
     {
         void* pLocal6;
-        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateSwapChainResources", ((Object_1432F75A0_2*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal6, hr))->p00, (void*)"GetBuffer Failed");
+        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateSwapChainResources", ((Object_1432F75A0_2*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal6, hr))->p00, (void*)"GetBuffer Failed");
         sub_00000001433221D0(&_scopeGuard0);
         return pArg2;
     }
@@ -204,7 +208,7 @@ void* sub_00000001432F75A0(Object_1432F75A0_6* pArg1, void* pArg2, Object_1432F7
     if (hr < 0)
     {
         void* pLocal11;
-        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateSwapChainResources", ((Object_1432F75A0_2*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal11, hr))->p00, (void*)"CreateRenderTargetView Failed");
+        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateSwapChainResources", ((Object_1432F75A0_2*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal11, hr))->p00, (void*)"CreateRenderTargetView Failed");
         sub_00000001433221D0(&_scopeGuard0);
         return pArg2;
     }
@@ -216,7 +220,7 @@ void* sub_00000001432F75A0(Object_1432F75A0_6* pArg1, void* pArg2, Object_1432F7
     tLocal12.n18 = desc->n24;
     tLocal12.n24 = tLocal12.n60;
     tLocal12.n28 = tLocal12.n64;
-    sub_00000001432B3BE0((Object_1432B3BE0*)(&swapChain->nB0), (Object_1432B3BE0_1*)(&tLocal12.n10));
+    pmPackedTextureDesc::Pack((Object_1432B3BE0*)(&swapChain->nB0), (Object_1432B3BE0_1*)(&tLocal12.n10));
     swapChain->nF8 = tLocal12.n18;
     void* res;
     ((Interface_1432F75A0_3*)swapChain->pD8)->vf7(&res);
@@ -238,7 +242,7 @@ void* sub_00000001432F75A0(Object_1432F75A0_6* pArg1, void* pArg2, Object_1432F7
         if (hr < 0)
         {
             void* pLocal18;
-            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateSwapChainResources", ((Object_1432F75A0_2*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal18, hr))->p00, (void*)"CreateShaderResourceView Failed");
+            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateSwapChainResources", ((Object_1432F75A0_2*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal18, hr))->p00, (void*)"CreateShaderResourceView Failed");
             sub_00000001433221D0(&_scopeGuard0);
             return pArg2;
         }
@@ -258,7 +262,7 @@ void* sub_00000001432F75A0(Object_1432F75A0_6* pArg1, void* pArg2, Object_1432F7
         if (hr < 0)
         {
             void* pLocal23;
-            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateSwapChainResources", ((Object_1432F75A0_2*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal23, hr))->p00, (void*)"CreateUnorderedAccessView Failed");
+            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateSwapChainResources", ((Object_1432F75A0_2*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal23, hr))->p00, (void*)"CreateUnorderedAccessView Failed");
             sub_00000001433221D0(&_scopeGuard0);
             return pArg2;
         }

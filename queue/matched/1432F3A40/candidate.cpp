@@ -102,7 +102,9 @@ void sub_000000014331B2E0(void*, void*);   // 0x000000014331B2E0
 void* sub_000000014331D1C0(void*, void*, void*);   // 0x000000014331D1C0
 void* sub_0000000143321C30(Object_143321C30*, void*);   // 0x0000000143321C30
 void sub_0000000143322150(void*);   // 0x0000000143322150
-void* sub_000000014332C9E0(Object_14332C9E0*, long long, void*);   // 0x000000014332C9E0
+namespace pmAggregateAllocator {
+void* CopyString(Object_14332C9E0*, long long, void*);   // 0x000000014332C9E0
+}
 void sub_000000014332CEA0(void*);   // 0x000000014332CEA0
 void sub_000000014332E790(Object_14332E790*);   // 0x000000014332E790
 void* sub_0000000143341800(void*, Object_143341800_1*, void*);   // 0x0000000143341800
@@ -143,7 +145,7 @@ void* sub_00000001432F3A40(Object_1432F3A40* pArg1, void* pArg2, Object_1432F3A4
         Object_1432F3A40_11* pLocal14 = (Object_1432F3A40_11*)((Object_1432F3A40_3*)desc->p10 + nLocal13);
         if (pLocal14->p10)
         {
-            ((Object_1432F3A40_12*)attributes)[nLocal13].p10 = sub_000000014332C9E0((Object_14332C9E0*)(&allocator), ((long long*)nameOffsets)[nLocal13], pLocal14->p10);
+            ((Object_1432F3A40_12*)attributes)[nLocal13].p10 = pmAggregateAllocator::CopyString((Object_14332C9E0*)(&allocator), ((long long*)nameOffsets)[nLocal13], pLocal14->p10);
         }
     }
     outVBF->p00 = vbf;

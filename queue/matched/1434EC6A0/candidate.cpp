@@ -6,7 +6,7 @@ void sub_00000001434EC770(void*, void*, void*, void*, int, int, void*, int);   /
 int sub_00000001434F55D0();   // 0x00000001434F55D0
 
 // 0x00000001434EC6A0
-void sub_00000001434EC6A0(void* filename, void* buffer, void* bytes, int extraBytes, void* overlapped)
+void SFileLoadFile(void* filename, void* buffer, void* bytes, int extraBytes, void* overlapped)
 {
     sub_00000001434EC770(0, filename, buffer, bytes, extraBytes, sub_00000001434F55D0(), overlapped, 0);
 }

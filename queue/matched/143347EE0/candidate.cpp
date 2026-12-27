@@ -14,8 +14,10 @@ struct Object_143347EE0_1
 
 void* sub_000000014330B010(void*, int);   // 0x000000014330B010
 
+namespace pm_dx11 { namespace CmdListImpl { void SetScissor(void* pArg1, void* rect); } }
+
 // 0x0000000143347EE0
-void sub_0000000143347EE0(void* pArg1, void* rect)
+void pm_dx11::CmdListImpl::SetScissor(void* pArg1, void* rect)
 {
     Object_143347EE0_1* cmd = (Object_143347EE0_1*)sub_000000014330B010(pArg1, 42);
     *(Object_143347EE0*)(&cmd->n10) = *(Object_143347EE0*)rect;

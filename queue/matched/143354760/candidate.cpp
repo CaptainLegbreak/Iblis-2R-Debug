@@ -37,8 +37,10 @@ struct Object_143354760_4
 
 bool sub_0000000143354680(Object_143354680*, unsigned int);   // 0x0000000143354680
 
+namespace pm_dx12 { namespace DescriptorMemoryStream { bool Append(Object_143354760_1* pArg1, unsigned int count, Object_143354760_3* cpuHandle, Object_143354760_4* gpuHandle); } }
+
 // 0x0000000143354760
-bool sub_0000000143354760(Object_143354760_1* pArg1, unsigned int count, Object_143354760_3* cpuHandle, Object_143354760_4* gpuHandle)
+bool pm_dx12::DescriptorMemoryStream::Append(Object_143354760_1* pArg1, unsigned int count, Object_143354760_3* cpuHandle, Object_143354760_4* gpuHandle)
 {
     if (!sub_0000000143354680((Object_143354680*)pArg1, count))
     {

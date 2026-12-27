@@ -254,13 +254,15 @@ struct Object_143397B80
 
 extern int g_00000001481A4510[];   // 0x00000001481A4510
 int Format(Object_1432B3A10*);   // 0x00000001432B3A10
-int sub_0000000143364A40(unsigned char);   // 0x0000000143364A40
+namespace pm_dxgi {
+int GetResolveFormat(unsigned char);   // 0x0000000143364A40
+}
 void sub_000000014339AC70(void*);   // 0x000000014339AC70
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014339F670(void*, void*, unsigned char, unsigned char);   // 0x000000014339F670
 // iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001433B33D0(void*);   // 0x00000001433B33D0
-void sub_00000001433C0AE0(Object_1433C1120_1*, Object_1433C0AE0_1*);   // 0x00000001433C0AE0
+void pmInsertResourceBarrier(Object_1433C1120_1*, Object_1433C0AE0_1*);   // 0x00000001433C0AE0
 
 // 0x0000000143397B80
 void sub_0000000143397B80(Object_143397B80* pArg1)
@@ -279,7 +281,7 @@ void sub_0000000143397B80(Object_143397B80* pArg1)
             if ((Byte(pLocal2->n11) == Byte(2) || Byte(pLocal2->n11) == Byte(3)) && Byte(pLocal2->n08) != Byte(14))
             {
                 Object_143397B80_3 tLocal3 = {};
-                sub_00000001433C0AE0((Object_1433C1120_1*)(&pArg1->n18), (Object_1433C0AE0_1*)sub_000000014339F670(&tLocal3, pLocal2->p00, pLocal2->n08, 14));
+                pmInsertResourceBarrier((Object_1433C1120_1*)(&pArg1->n18), (Object_1433C0AE0_1*)sub_000000014339F670(&tLocal3, pLocal2->p00, pLocal2->n08, 14));
             }
         }
         if (pArg1->n370)
@@ -288,7 +290,7 @@ void sub_0000000143397B80(Object_143397B80* pArg1)
             if ((Byte(pLocal4->n11) == Byte(2) || Byte(pLocal4->n11) == Byte(3)) && Byte(pLocal4->n08) != Byte(14))
             {
                 Object_143397B80_6 tLocal5 = {};
-                sub_00000001433C0AE0((Object_1433C1120_1*)(&pArg1->n18), (Object_1433C0AE0_1*)sub_000000014339F670(&tLocal5, pLocal4->p00, pLocal4->n08, 14));
+                pmInsertResourceBarrier((Object_1433C1120_1*)(&pArg1->n18), (Object_1433C0AE0_1*)sub_000000014339F670(&tLocal5, pLocal4->p00, pLocal4->n08, 14));
             }
         }
         if (!sub_00000001433B33D0(&pArg1->n18))
@@ -305,7 +307,7 @@ void sub_0000000143397B80(Object_143397B80* pArg1)
                 if (Byte(pLocal7->n08) != Byte(14))
                 {
                     Object_143397B80_9 tLocal11 = {};
-                    sub_00000001433C0AE0((Object_1433C1120_1*)(&pArg1->n18), (Object_1433C0AE0_1*)sub_000000014339F670(&tLocal11, pLocal7->p00, 14, pLocal7->n08));
+                    pmInsertResourceBarrier((Object_1433C1120_1*)(&pArg1->n18), (Object_1433C0AE0_1*)sub_000000014339F670(&tLocal11, pLocal7->p00, 14, pLocal7->n08));
                 }
             }
             if (Byte(pLocal7->n11) == Byte(0))
@@ -323,12 +325,12 @@ void sub_0000000143397B80(Object_143397B80* pArg1)
             if (Byte(pLocal13->n11) == Byte(2) || Byte(pLocal13->n11) == Byte(3))
             {
                 Object_143397B80_13* pLocal15 = pLocal13->p18;
-                int nLocal16 = sub_0000000143364A40(Format((Object_1432B3A10*)(&pLocal15->n28)));
+                int nLocal16 = pm_dxgi::GetResolveFormat(Format((Object_1432B3A10*)(&pLocal15->n28)));
                 pArg1->p10->Slot19(pLocal15->p20, pLocal15->n34, pLocal14->p20, pLocal14->n34, nLocal16);
                 if (Byte(pLocal13->n08) != Byte(14))
                 {
                     Object_143397B80_14 tLocal17 = {};
-                    sub_00000001433C0AE0((Object_1433C1120_1*)(&pArg1->n18), (Object_1433C0AE0_1*)sub_000000014339F670(&tLocal17, pLocal13->p00, 14, pLocal13->n08));
+                    pmInsertResourceBarrier((Object_1433C1120_1*)(&pArg1->n18), (Object_1433C0AE0_1*)sub_000000014339F670(&tLocal17, pLocal13->p00, 14, pLocal13->n08));
                 }
             }
             bool depthDiscard = Byte(pLocal13->n11) == Byte(0);

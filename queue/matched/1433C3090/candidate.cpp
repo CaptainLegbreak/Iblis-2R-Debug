@@ -131,17 +131,22 @@ struct Interface_1433C3090_1
 };
 
 extern char g_00000001481AB080[];   // 0x00000001481AB080
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 void* sub_000000014101D820(Object_14101D820*);   // 0x000000014101D820
 void* sub_000000014101EE10(void*, void*);   // 0x000000014101EE10
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014101F7F0(unsigned char*);   // 0x000000014101F7F0
 void* sub_0000000141430210(void*, void*);   // 0x0000000141430210
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs it takes any number of arguments after these
-void sub_00000001432B3BE0(Object_1432B3BE0*, Object_1432B3BE0_1*);   // 0x00000001432B3BE0
+namespace pmPackedTextureDesc {
+void Pack(Object_1432B3BE0*, Object_1432B3BE0_1*);   // 0x00000001432B3BE0
+}
 void* sub_0000000143362D60(Object_143362D60*, void*, int);   // 0x0000000143362D60
 void sub_0000000143362DD0(void*, Target_143362DD0*, char const*);   // 0x0000000143362DD0
 void sub_0000000143363630(void*, void*, void*, unsigned char, void*, unsigned char);   // 0x0000000143363630
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014336DB50(void*);   // 0x000000014336DB50
 void* sub_00000001433C50C0(Object_1433C50C0*, Object_1433C50C0_1*);   // 0x00000001433C50C0
 
@@ -206,7 +211,7 @@ void* sub_00000001433C3090(Object_1433C3090_1* pArg1, void* pArg2, Object_1433C3
         tLocal4.n7C = tLocal4.nC8;
         tLocal4.n80 = tLocal4.nD0;
         sub_000000014101EE10(&tLocal4.nA8, (void*)"Swap Chain");
-        sub_00000001432B3BE0((Object_1432B3BE0*)(&pLocal1->n18), (Object_1432B3BE0_1*)(&tLocal4.n68));
+        pmPackedTextureDesc::Pack((Object_1432B3BE0*)(&pLocal1->n18), (Object_1432B3BE0_1*)(&tLocal4.n68));
     }
     sub_000000014101D360((Object_14101D360*)pArg2, 0);
     return pArg2;

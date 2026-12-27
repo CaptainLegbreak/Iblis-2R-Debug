@@ -19,8 +19,10 @@ struct Object_1433A3830_1
 };
 
 
+namespace pmD3DX12Residency { namespace ResidencySet { void Remove(Object_1433A3830* pArg1, Object_1433A3830_1* pObject); } }
+
 // 0x00000001433A3830
-void sub_00000001433A3830(Object_1433A3830* pArg1, Object_1433A3830_1* pObject)
+void pmD3DX12Residency::ResidencySet::Remove(Object_1433A3830* pArg1, Object_1433A3830_1* pObject)
 {
     unsigned int dwQwordIndex = pArg1->n00 / 64;
     int dwBitIndex = pArg1->n00 % 64;

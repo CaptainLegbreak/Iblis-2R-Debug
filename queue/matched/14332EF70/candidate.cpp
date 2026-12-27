@@ -1264,10 +1264,16 @@ void sub_0000000143280880(void*, unsigned char, void*, void*, int, void*, ...); 
 int sub_00000001432B1720(int);   // 0x00000001432B1720
 bool sub_00000001432B3A10(Object_1432B3A10*);   // 0x00000001432B3A10
 // iblis: differs the caller takes one byte
-int sub_00000001432B3BC0(Object_1432B3BC0*);   // 0x00000001432B3BC0
-bool sub_00000001432B4500(Object_1432B4500*);   // 0x00000001432B4500
+namespace pmPackedTextureDesc {
+int MipLevels(Object_1432B3BC0*);   // 0x00000001432B3BC0
+}
+namespace pmPackedTextureDesc {
+bool Type(Object_1432B4500*);   // 0x00000001432B4500
 // iblis: differs the caller takes one byte
-int sub_00000001432E95D0(Object_1432B4500*);   // 0x00000001432E95D0
+}
+namespace pmPackedTextureDesc {
+int Depth(Object_1432B4500*);   // 0x00000001432E95D0
+}
 bool sub_00000001432E9800(int*);   // 0x00000001432E9800
 // iblis: differs the caller takes one byte
 int sub_00000001432E9840(unsigned int*);   // 0x00000001432E9840
@@ -1311,7 +1317,9 @@ void* sub_000000014331DBF0(void*, void*, void*, void*);   // 0x000000014331DBF0
 void* sub_0000000143323AD0(void*, void*);   // 0x0000000143323AD0
 void sub_0000000143325780(void*);   // 0x0000000143325780
 void sub_0000000143327FD0(void*);   // 0x0000000143327FD0
-void sub_0000000143329940(Object_143329940*, int);   // 0x0000000143329940
+namespace pmReplayList {
+void Advance(Object_143329940*, int);   // 0x0000000143329940
+}
 void* sub_000000014332CA50(void*, void*, Object_14332CA50*, void*, unsigned char);   // 0x000000014332CA50
 // iblis: differs the result is used here
 int sub_000000014332CAE0(int, int, int);   // 0x000000014332CAE0
@@ -1365,8 +1373,8 @@ void sub_00000001433B7FA0(Object_1433B7FA0*, void*, void*);   // 0x00000001433B7
 int sub_00000001433C7FD0(unsigned char);   // 0x00000001433C7FD0
 int sub_00000001433C8060(unsigned char);   // 0x00000001433C8060
 int sub_00000001433C8210(unsigned char);   // 0x00000001433C8210
-int sub_00000001433C83C0(unsigned char, int);   // 0x00000001433C83C0
-int sub_00000001433C8410(unsigned char, int, int);   // 0x00000001433C8410
+int pmGetRowPitch(unsigned char, int);   // 0x00000001433C83C0
+int pmGetImagePitch(unsigned char, int, int);   // 0x00000001433C8410
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 extern "C" unsigned long long strlen(const char*);
 
@@ -1383,7 +1391,7 @@ void sub_000000014332EF70(Object_14332EF70_2* pArg1, void* pArg2, void* pArg3)
     for (;;)
     {
         Object_14332EF70_3* pLocal3 = (Object_14332EF70_3*)sub_0000000143303F50((Object_143303F50*)pArg2);
-        sub_0000000143329940((Object_143329940*)pArg2, pLocal3->n04);
+        pmReplayList::Advance((Object_143329940*)pArg2, pLocal3->n04);
         ++nLocal2;
         if (!(nLocal2 % 250) && pArg1->p68->n4D8)
         {
@@ -1476,8 +1484,8 @@ void sub_000000014332EF70(Object_14332EF70_2* pArg1, void* pArg2, void* pArg3)
                 tLocal15.n00 = bcAlignUp(tLocal15.n00, nLocal16);
                 tLocal15.n04 = bcAlignUp(tLocal15.n04, nLocal17);
             }
-            int nLocal18 = sub_000000014332CAE0(tLocal13.n24, tLocal13.n20, sub_00000001432B3BC0((Object_1432B3BC0*)(&tLocal13.p10->n18)));
-            int nLocal19 = sub_000000014332CAE0(tLocal13.n38, tLocal13.n34, sub_00000001432B3BC0((Object_1432B3BC0*)(&tLocal13.p18->n18)));
+            int nLocal18 = sub_000000014332CAE0(tLocal13.n24, tLocal13.n20, pmPackedTextureDesc::MipLevels((Object_1432B3BC0*)(&tLocal13.p10->n18)));
+            int nLocal19 = sub_000000014332CAE0(tLocal13.n38, tLocal13.n34, pmPackedTextureDesc::MipLevels((Object_1432B3BC0*)(&tLocal13.p18->n18)));
                 Object_14332EF70_18 tLocal20;
             tLocal20.n00 = tLocal13.n28;
             tLocal20.n04 = tLocal13.n2C;
@@ -1499,7 +1507,7 @@ void sub_000000014332EF70(Object_14332EF70_2* pArg1, void* pArg2, void* pArg3)
 #line 3869 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx11\\dx11_backend.cpp"
                 D2_ASSERT_TEXT(tLocal15.n04 == sub_00000001432E9840((unsigned int*)(&tLocal13.p18->n18)), "srcExtent.height == cmd.dstTexture->desc.Height()");
 #line 3870 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx11\\dx11_backend.cpp"
-                D2_ASSERT_TEXT(tLocal15.n08 == sub_00000001432E95D0((Object_1432B4500*)(&tLocal13.p18->n18)), "srcExtent.depth == cmd.dstTexture->desc.Depth()");
+                D2_ASSERT_TEXT(tLocal15.n08 == pmPackedTextureDesc::Depth((Object_1432B4500*)(&tLocal13.p18->n18)), "srcExtent.depth == cmd.dstTexture->desc.Depth()");
                 pLocal21 = 0;
             }
             ((Interface_14332EF70_2*)pArg1->p20)->vf46(tLocal13.p18->p10, nLocal19, tLocal13.n3C, tLocal13.n40, tLocal13.n44, tLocal13.p10->p10, nLocal18, pLocal21);
@@ -1521,8 +1529,8 @@ void sub_000000014332EF70(Object_14332EF70_2* pArg1, void* pArg2, void* pArg3)
             }
             if (tLocal22.p10->p20)
             {
-                int nLocal27 = sub_000000014332CAE0(tLocal22.n2C, tLocal22.n28, sub_00000001432B3BC0((Object_1432B3BC0*)(&tLocal22.p18->n18)));
-                int nLocal28 = (E8)(unsigned char)sub_00000001432B4500((Object_1432B4500*)(&tLocal22.p18->n18)) == (E8)8 ? tLocal22.n28 : 0;
+                int nLocal27 = sub_000000014332CAE0(tLocal22.n2C, tLocal22.n28, pmPackedTextureDesc::MipLevels((Object_1432B3BC0*)(&tLocal22.p18->n18)));
+                int nLocal28 = (E8)(unsigned char)pmPackedTextureDesc::Type((Object_1432B4500*)(&tLocal22.p18->n18)) == (E8)8 ? tLocal22.n28 : 0;
                     Object_14332EF70_24 tLocal29;
                 tLocal29.n00 = tLocal22.n30;
                 tLocal29.n04 = tLocal22.n34;
@@ -1532,7 +1540,7 @@ void sub_000000014332EF70(Object_14332EF70_2* pArg1, void* pArg2, void* pArg3)
                 tLocal29.n14 = nLocal28 + tLocal24.n08;
                 void* pLocal30 = (void*)((unsigned long long)tLocal22.n20 + (long long)tLocal22.p10->p20);
                 int nLocal31 = tLocal22.n24;
-                int nLocal32 = sub_00000001433C8410(nLocal23, nLocal31, tLocal24.n04);
+                int nLocal32 = pmGetImagePitch(nLocal23, nLocal31, tLocal24.n04);
                 ((Interface_14332EF70_2*)pArg1->p20)->vf48(tLocal22.p18->p10, nLocal27, &tLocal29, pLocal30, nLocal31, nLocal32);
             }
             else
@@ -1561,7 +1569,7 @@ void sub_000000014332EF70(Object_14332EF70_2* pArg1, void* pArg2, void* pArg3)
                 void* pLocal38 = sub_000000014332CA50(pArg1->p68, pArg3, (Object_14332CA50*)tLocal33.p10, &tLocal35, 0);
                 if (pLocal38)
                 {
-                    int nLocal39 = sub_000000014332CAE0(tLocal33.n2C, tLocal33.n28, sub_00000001432B3BC0((Object_1432B3BC0*)(&((Object_14332EF70_26*)tLocal33.p10)->n18)));
+                    int nLocal39 = sub_000000014332CAE0(tLocal33.n2C, tLocal33.n28, pmPackedTextureDesc::MipLevels((Object_1432B3BC0*)(&((Object_14332EF70_26*)tLocal33.p10)->n18)));
                         Object_14332EF70_29 tLocal40;
                     tLocal40.n00 = tLocal33.n30;
                     tLocal40.n04 = tLocal33.n34;
@@ -1576,8 +1584,8 @@ void sub_000000014332EF70(Object_14332EF70_2* pArg1, void* pArg2, void* pArg3)
                     {
 #line 3984 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx11\\dx11_backend.cpp"
                         D2_ASSERT_TEXT(((Object_14332EF70_28*)tLocal33.p18)->p20, "cmd.dstBuffer->cpuMemory");
-                        unsigned int nLocal42 = sub_00000001433C83C0(nLocal34, tLocal35.n00);
-                        unsigned int nLocal43 = sub_00000001433C8410(nLocal34, tLocal33.n24, tLocal35.n04);
+                        unsigned int nLocal42 = pmGetRowPitch(nLocal34, tLocal35.n00);
+                        unsigned int nLocal43 = pmGetImagePitch(nLocal34, tLocal33.n24, tLocal35.n04);
                         int nLocal44 = sub_00000001433C8210(nLocal34);
                         unsigned int nLocal45 = (unsigned int)(tLocal35.n04 + nLocal44 - 1) / (unsigned int)nLocal44;
                         void* pLocal46 = (void*)((unsigned long long)tLocal33.n20 + (long long)((Object_14332EF70_28*)tLocal33.p18)->p20);

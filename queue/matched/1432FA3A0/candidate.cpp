@@ -47,14 +47,17 @@ struct Object_1432FA3A0
 };
 
 bool sub_000000014101F7F0(unsigned char*);   // 0x000000014101F7F0
-void* sub_00000001432D1120(void*, void*, void*);   // 0x00000001432D1120
+namespace pm_dxgi { namespace Instance {
+void* Present(void*, void*, void*);   // 0x00000001432D1120
+// iblis: differs the types here are placeholders, and the code is the same
+} }
 
 // 0x00000001432FA3A0
 void sub_00000001432FA3A0(Object_1432FA3A0_1* pArg1, Object_1432FA3A0_4* pArg2)
 {
     Object_1432FA3A0* pLocal1 = pArg1->p68->p20;
     void* pLocal2;
-    pArg1->t148 = *(Object_1432FA3A0_3*)sub_00000001432D1120(pLocal1->p28, &pLocal2, &pArg2->n10);
+    pArg1->t148 = *(Object_1432FA3A0_3*)pm_dxgi::Instance::Present(pLocal1->p28, &pLocal2, &pArg2->n10);
     if (!sub_000000014101F7F0((unsigned char*)(&pArg1->t148)))
         return;
     pArg1->p70->Slot8();

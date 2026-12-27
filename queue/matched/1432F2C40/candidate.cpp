@@ -183,9 +183,13 @@ int sub_0000000141023070(int, int);   // 0x0000000141023070
 void sub_0000000142CBC660(void*, int);   // 0x0000000142CBC660
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs it takes any number of arguments after these
-void sub_00000001432B3BE0(Object_1432B3BE0*, Object_1432B3BE0_1*);   // 0x00000001432B3BE0
+namespace pmPackedTextureDesc {
+void Pack(Object_1432B3BE0*, Object_1432B3BE0_1*);   // 0x00000001432B3BE0
+}
 unsigned char sub_00000001432EA260(int);   // 0x00000001432EA260
-void* sub_00000001432F6BD0(Object_1432F6BD0*, void*, int);   // 0x00000001432F6BD0
+namespace pm_dx11 { namespace Device {
+void* MakeResult(Object_1432F6BD0*, void*, int);   // 0x00000001432F6BD0
+} }
 void sub_00000001432F6C30(void*, Object_1432F6C30*, void*);   // 0x00000001432F6C30
 void* sub_0000000143302D20(void*);   // 0x0000000143302D20
 void* sub_00000001433037F0(void*);   // 0x00000001433037F0
@@ -193,7 +197,8 @@ void sub_000000014331B720(void*, void*);   // 0x000000014331B720
 void* sub_000000014331DC50(void*, void*, void*);   // 0x000000014331DC50
 void sub_0000000143322590(void*);   // 0x0000000143322590
 void sub_000000014332D0A0(void*);   // 0x000000014332D0A0
-bool sub_00000001433CB490(int);   // 0x00000001433CB490
+bool pmToSampleCount(int);   // 0x00000001433CB490
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001432F2C40
 void* sub_00000001432F2C40(Object_1432F2C40* pArg1, void* pArg2, Object_1432F2C40_3* pArg3, Object_1432F2C40_7* pArg4)
@@ -207,7 +212,7 @@ void* sub_00000001432F2C40(Object_1432F2C40* pArg1, void* pArg2, Object_1432F2C4
     if (nLocal5 < 0)
     {
         void* pLocal6;
-        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateTexture", ((Object_1432F2C40_4*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal6, nLocal5))->p00, (void*)"OpenSharedResource Failed");
+        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateTexture", ((Object_1432F2C40_4*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal6, nLocal5))->p00, (void*)"OpenSharedResource Failed");
         sub_0000000143322590(&tLocal2);
         return pArg2;
     }
@@ -246,7 +251,7 @@ void* sub_00000001432F2C40(Object_1432F2C40* pArg1, void* pArg2, Object_1432F2C4
         tLocal3.n34 = 1;
         tLocal3.n38 = tLocal3.nBC;
         tLocal3.n3C = tLocal3.nB8;
-        tLocal3.n40 = (unsigned char)sub_00000001433CB490(tLocal3.nC4);
+        tLocal3.n40 = (unsigned char)pmToSampleCount(tLocal3.nC4);
         break;
     }
     case 4:
@@ -286,7 +291,7 @@ void* sub_00000001432F2C40(Object_1432F2C40* pArg1, void* pArg2, Object_1432F2C4
     {
         sub_0000000142CBC660(&tLocal3.n1C, 1);
     }
-    sub_00000001432B3BE0((Object_1432B3BE0*)(&pLocal1->n18), (Object_1432B3BE0_1*)(&tLocal3.n18));
+    pmPackedTextureDesc::Pack((Object_1432B3BE0*)(&pLocal1->n18), (Object_1432B3BE0_1*)(&tLocal3.n18));
     pArg4->p00 = pLocal1;
     sub_000000014332D0A0(&tLocal2);
     sub_000000014101D360((Object_14101D360*)pArg2, 0);

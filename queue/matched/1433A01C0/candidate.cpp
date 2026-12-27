@@ -27,8 +27,10 @@ struct Object_1433A01C0_2
 
 void sub_00000001433A3510(Object_1433A3510*);   // 0x00000001433A3510
 
+namespace pmD3DX12Residency { namespace ResidencySet { bool Insert(Object_1433A01C0* pArg1, Object_1433A01C0_1* pObject); } }
+
 // 0x00000001433A01C0
-bool sub_00000001433A01C0(Object_1433A01C0* pArg1, Object_1433A01C0_1* pObject)
+bool pmD3DX12Residency::ResidencySet::Insert(Object_1433A01C0* pArg1, Object_1433A01C0_1* pObject)
 {
     unsigned int dwQwordIndex = pArg1->n00 / 64;
     int dwBitIndex = pArg1->n00 % 64;

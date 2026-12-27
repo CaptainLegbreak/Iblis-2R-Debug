@@ -375,7 +375,9 @@ extern char g_00000001481A0A90[];   // 0x00000001481A0A90
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs it takes any number of arguments after these
-void* sub_00000001432F6BD0(Object_1432F6BD0*, void*, int);   // 0x00000001432F6BD0
+namespace pm_dx11 { namespace Device {
+void* MakeResult(Object_1432F6BD0*, void*, int);   // 0x00000001432F6BD0
+} }
 void sub_00000001432F6C30(void*, Object_1432F6C30*, void*);   // 0x00000001432F6C30
 void* sub_00000001432FA760(void*);   // 0x00000001432FA760
 void* sub_00000001432FA7A0(void*);   // 0x00000001432FA7A0
@@ -449,7 +451,7 @@ void* sub_00000001432EF8C0_Create(Object_1432EF8C0* pArg1, void* pArg2, Object_1
         if (hr < 0)
         {
             void* pLocal14;
-            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRenderPipeline", ((Object_1432EF8C0_13*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal14, hr))->p00, (void*)"CreateInputLayout Failed");
+            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRenderPipeline", ((Object_1432EF8C0_13*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal14, hr))->p00, (void*)"CreateInputLayout Failed");
             sub_0000000143322690(&guard);
             return pArg2;
         }
@@ -485,7 +487,7 @@ void* sub_00000001432EF8C0_Create(Object_1432EF8C0* pArg1, void* pArg2, Object_1
         if (hr < 0)
         {
             void* pLocal20;
-            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRenderPipeline", ((Object_1432EF8C0_13*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal20, hr))->p00, (void*)"CreateGeometryShaderWithStreamOutput Failed");
+            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRenderPipeline", ((Object_1432EF8C0_13*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal20, hr))->p00, (void*)"CreateGeometryShaderWithStreamOutput Failed");
             sub_0000000143322690(&guard);
             return pArg2;
         }
@@ -510,7 +512,7 @@ void* sub_00000001432EF8C0_Create(Object_1432EF8C0* pArg1, void* pArg2, Object_1
     if (hr < 0)
     {
         void* pLocal24;
-        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRenderPipeline", ((Object_1432EF8C0_13*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal24, hr))->p00, (void*)"CreateBlendState Failed");
+        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRenderPipeline", ((Object_1432EF8C0_13*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal24, hr))->p00, (void*)"CreateBlendState Failed");
         sub_0000000143322690(&guard);
         return pArg2;
     }
@@ -530,7 +532,7 @@ void* sub_00000001432EF8C0_Create(Object_1432EF8C0* pArg1, void* pArg2, Object_1
     if (hr < 0)
     {
         void* pLocal26;
-        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRenderPipeline", ((Object_1432EF8C0_13*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal26, hr))->p00, (void*)"CreateRasterizerState Failed");
+        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRenderPipeline", ((Object_1432EF8C0_13*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal26, hr))->p00, (void*)"CreateRasterizerState Failed");
         sub_0000000143322690(&guard);
         return pArg2;
     }
@@ -555,7 +557,7 @@ void* sub_00000001432EF8C0_Create(Object_1432EF8C0* pArg1, void* pArg2, Object_1
     if (hr < 0)
     {
         void* pLocal28;
-        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRenderPipeline", ((Object_1432EF8C0_13*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal28, hr))->p00, (void*)"CreateDepthStencilState Failed");
+        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRenderPipeline", ((Object_1432EF8C0_13*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal28, hr))->p00, (void*)"CreateDepthStencilState Failed");
         sub_0000000143322690(&guard);
         return pArg2;
     }

@@ -5,7 +5,7 @@ void sub_00000001434EC770(void*, void*, void*, void*, int, int, void*, int);   /
 // iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001434EC700
-void sub_00000001434EC700(void* archive, void* filename, void* buffer, void* bytes, int extraBytes, int flags, void* overlapped)
+void SFileLoadFileEx(void* archive, void* filename, void* buffer, void* bytes, int extraBytes, int flags, void* overlapped)
 {
     sub_00000001434EC770(archive, filename, buffer, bytes, extraBytes, flags, overlapped, 0);
 }

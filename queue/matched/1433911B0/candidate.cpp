@@ -16,8 +16,10 @@ struct Object_1433911B0_1
 };
 
 
+namespace pmD3DX12Residency { namespace Internal { namespace ResidencyManagerInternal { void* DequeueAsyncWork(Object_1433911B0* pArg1); } } }
+
 // 0x00000001433911B0
-void* sub_00000001433911B0(Object_1433911B0* pArg1)
+void* pmD3DX12Residency::Internal::ResidencyManagerInternal::DequeueAsyncWork(Object_1433911B0* pArg1)
 {
     if ((void*)pArg1->n50 == pArg1->p58)
     {

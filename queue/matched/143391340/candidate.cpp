@@ -13,8 +13,10 @@ struct Interface_143391340
 };
 
 
+namespace pmD3DX12Residency { namespace Internal { namespace Fence { void Destroy(Object_143391340* pArg1); } } }
+
 // 0x0000000143391340
-void sub_0000000143391340(Object_143391340* pArg1)
+void pmD3DX12Residency::Internal::Fence::Destroy(Object_143391340* pArg1)
 {
     if (pArg1->p00)
     {

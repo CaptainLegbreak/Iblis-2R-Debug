@@ -10,8 +10,10 @@ public:
 };
 void sub_00000001433C5EF0(void*, void*);   // 0x00000001433C5EF0
 
+namespace pm_dx12 { namespace BundleCmdList { void* AliasCommandBuffer(void* pArg1, void* pArg2, unsigned char initialState, void* outBuffer); } }
+
 // 0x00000001433C5B40
-void* sub_00000001433C5B40(void* pArg1, void* pArg2, unsigned char initialState, void* outBuffer)
+void* pm_dx12::BundleCmdList::AliasCommandBuffer(void* pArg1, void* pArg2, unsigned char initialState, void* outBuffer)
 {
     if (0)
         sub_00000001433C5EF0(&initialState, &outBuffer);

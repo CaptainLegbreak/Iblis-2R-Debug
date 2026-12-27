@@ -81,8 +81,10 @@ namespace pmApiObject {
 void* LogFmt(void*, void*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs the types here are placeholders, and the code is the same
 }
-void* sub_00000001432F6BD0(void*, void*, int);   // 0x00000001432F6BD0
+namespace pm_dx11 { namespace Device {
+void* MakeResult(void*, void*, int);   // 0x00000001432F6BD0
 // iblis: differs the types here are placeholders, and the code is the same
+} }
 void sub_00000001432F6C30(void*, void*, void*);   // 0x00000001432F6C30
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143302FA0(void*);   // 0x0000000143302FA0
@@ -94,8 +96,10 @@ void sub_0000000143340980(void*, void*, int, int, int, int, unsigned char, unsig
 
 extern int g_00000001481A0340[];   // 0x00000001481A0340
 
+namespace pm_dx11 { namespace Device { void* CreateBufferView(Object_1432EE940_1* pArg1, void* pArg2, Object_1432EE940* desc, Object_1432EE940_8* outBufferView); } }
+
 // 0x00000001432EE940
-void* sub_00000001432EE940(Object_1432EE940_1* pArg1, void* pArg2, Object_1432EE940* desc, Object_1432EE940_8* outBufferView)
+void* pm_dx11::Device::CreateBufferView(Object_1432EE940_1* pArg1, void* pArg2, Object_1432EE940* desc, Object_1432EE940_8* outBufferView)
 {
     Object_1432EE940_5* pLocal1 = (Object_1432EE940_5*)desc->p00;
     Object_1432EE940_7* bufferView = (Object_1432EE940_7*)sub_0000000143302FA0(pArg1->p10);
@@ -131,7 +135,7 @@ void* sub_00000001432EE940(Object_1432EE940_1* pArg1, void* pArg2, Object_1432EE
         if (hr < 0)
         {
             void* pLocal8;
-            pmApiObject::LogFmt(pArg1, pArg2, 2, (void*)"pm_dx11::Device::CreateBufferView", ((Object_1432EE940_6*)sub_00000001432F6BD0(pArg1, &pLocal8, hr))->p00, (void*)"CreateShaderResourceView Failed");
+            pmApiObject::LogFmt(pArg1, pArg2, 2, (void*)"pm_dx11::Device::CreateBufferView", ((Object_1432EE940_6*)pm_dx11::Device::MakeResult(pArg1, &pLocal8, hr))->p00, (void*)"CreateShaderResourceView Failed");
             sub_0000000143322250(&guard);
             return pArg2;
         }

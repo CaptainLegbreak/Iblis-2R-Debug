@@ -18,13 +18,17 @@ struct Object_1433A37A0
     unsigned char n30;                      // 0x30
 };
 
-void sub_00000001433A38C0(void*);   // 0x00000001433A38C0
+namespace pmD3DX12Residency { namespace Internal {
+void RemoveEntryList(void*);   // 0x00000001433A38C0
 // iblis: differs this caller does not show the class behind the pointer
+} }
+
+namespace pmD3DX12Residency { namespace Internal { namespace LRUCache { void Remove(Object_1433A37A0_1* pArg1, Object_1433A37A0* pObject); } } }
 
 // 0x00000001433A37A0
-void sub_00000001433A37A0(Object_1433A37A0_1* pArg1, Object_1433A37A0* pObject)
+void pmD3DX12Residency::Internal::LRUCache::Remove(Object_1433A37A0_1* pArg1, Object_1433A37A0* pObject)
 {
-    sub_00000001433A38C0(&pObject->n30);
+    pmD3DX12Residency::Internal::RemoveEntryList(&pObject->n30);
     if (pObject->n00 == 0)
     {
         --pArg1->n20;

@@ -103,7 +103,9 @@ void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x00000001410
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs it takes any number of arguments after these
 void sub_00000001432D9890(void*);   // 0x00000001432D9890
-void* sub_00000001432F6BD0(Object_1432F6BD0*, void*, int);   // 0x00000001432F6BD0
+namespace pm_dx11 { namespace Device {
+void* MakeResult(Object_1432F6BD0*, void*, int);   // 0x00000001432F6BD0
+} }
 void sub_00000001432F6C30(void*, Object_1432F6C30*, void*);   // 0x00000001432F6C30
 void* sub_00000001433036F0(Object_1433036F0*);   // 0x00000001433036F0
 void sub_000000014331B7E0(void*, void*);   // 0x000000014331B7E0
@@ -185,7 +187,7 @@ void* sub_00000001432F24A0(Object_1432F24A0_3* pArg1, void* pArg2, Object_1432F2
     if (nLocal9 < 0)
     {
         void* pLocal13;
-        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateShader", ((Object_1432F24A0_7*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal13, nLocal9))->p00, (void*)"CreateShader Failed");
+        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateShader", ((Object_1432F24A0_7*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal13, nLocal9))->p00, (void*)"CreateShader Failed");
         sub_0000000143322650(&tLocal5);
         return pArg2;
     }

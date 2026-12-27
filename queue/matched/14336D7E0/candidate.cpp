@@ -36,8 +36,10 @@ void* sub_000000014337DC80(void*, void*);   // 0x000000014337DC80
 void sub_000000014337EA20(void*);   // 0x000000014337EA20
 void sub_000000014337FCE0(Object_14337FCE0**);   // 0x000000014337FCE0
 void sub_0000000143381B30(Object_143381B30*);   // 0x0000000143381B30
-void* sub_00000001433911B0(void*);   // 0x00000001433911B0
+namespace pmD3DX12Residency { namespace Internal { namespace ResidencyManagerInternal {
+void* DequeueAsyncWork(void*);   // 0x00000001433911B0
 // iblis: differs the types here are placeholders, and the code is the same
+} } }
 void sub_00000001433917C0(void*);   // 0x00000001433917C0
 int sub_0000000143398D80(void*, void*, void*, void*);   // 0x0000000143398D80
 // iblis: differs the types here are placeholders, and the code is the same
@@ -48,8 +50,10 @@ int sub_000000014339D740(void*, void*, void*);   // 0x000000014339D740
 void sub_000000014339E460(Object_14339E460*);   // 0x000000014339E460
 void sub_00000001433A1E90(void*, void*);   // 0x00000001433A1E90
 // iblis: differs the types here are placeholders, and the code is the same
-int sub_00000001433ACEF0(void*, void*, void*);   // 0x00000001433ACEF0
+namespace pmD3DX12Residency { namespace Internal { namespace ResidencyManagerInternal {
+int SignalFence(void*, void*, void*);   // 0x00000001433ACEF0
 // iblis: differs the types here are placeholders, and the code is the same
+} } }
 
 // 0x000000014336D7E0
 int sub_000000014336D7E0(Object_14336D7E0_2* pArg1, void* Queue, void* pMasterSet, Object_143381B30* func)
@@ -68,7 +72,7 @@ int sub_000000014336D7E0(Object_14336D7E0_2* pArg1, void* Queue, void* pMasterSe
         hr = sub_0000000143398D80(pArg1, pMasterSet, pArg1->p80, pArg1->pA8);
         if (pArg1->pD0 || pArg1->pD8)
         {
-            void* pWorkload = sub_00000001433911B0(pArg1);
+            void* pWorkload = pmD3DX12Residency::Internal::ResidencyManagerInternal::DequeueAsyncWork(pArg1);
             sub_00000001433A1E90(pArg1, pWorkload);
         }
         if (hr >= 0)
@@ -79,7 +83,7 @@ int sub_000000014336D7E0(Object_14336D7E0_2* pArg1, void* Queue, void* pMasterSe
         }
         sub_0000000143381B30(func);
         if (hr >= 0)
-            hr = sub_00000001433ACEF0(pArg1, Queue, QueueFence);
+            hr = pmD3DX12Residency::Internal::ResidencyManagerInternal::SignalFence(pArg1, Queue, QueueFence);
         sub_000000014337FCE0((Object_14337FCE0**)(&Lock));
     }
     int nLocal7 = hr;

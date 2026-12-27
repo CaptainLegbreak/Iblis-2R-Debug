@@ -73,8 +73,10 @@ struct Object_143365730_1
 extern int g_00000001481A4BF8[];   // 0x00000001481A4BF8
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 bool sub_000000014101F7F0(unsigned char*);   // 0x000000014101F7F0
-void sub_00000001432E9860(void*, void*);   // 0x00000001432E9860
+namespace pmPackedBufferDesc {
+void Pack(void*, void*);   // 0x00000001432E9860
 // iblis: differs the types here are placeholders, and the code is the same
+}
 void sub_0000000143362DD0(void*, void*, void*);   // 0x0000000143362DD0
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143365730(Object_14101D360*, Object_143365730*, Object_143365730_1*);   // 0x0000000143365730
@@ -93,7 +95,7 @@ void* sub_0000000143357FE0(Object_143357FE0_1* pArg1, Object_14101D360* pArg2, O
     Object_143357FE0_2 tLocal2;
     Object_143357FE0_3 guard;
     sub_0000000143376F00(&guard, sub_0000000143378930(&tLocal2, pArg1, &buffer));
-    sub_00000001432E9860(&buffer->n20, desc);
+    pmPackedBufferDesc::Pack(&buffer->n20, desc);
     Object_143365730 tLocal4;
     void* pLocal5;
     sub_0000000143365730((Object_14101D360*)(&pLocal5), &tLocal4, desc);

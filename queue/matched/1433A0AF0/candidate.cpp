@@ -12,14 +12,20 @@ struct Object_1433A0AF0
     unsigned char n30;                      // 0x30
 };
 
-void sub_00000001433A0370(void*, void*);   // 0x00000001433A0370
+namespace pmD3DX12Residency { namespace Internal {
+void InsertTailList(void*, void*);   // 0x00000001433A0370
 // iblis: differs this caller does not show the class behind the pointer
-void sub_00000001433A38C0(void*);   // 0x00000001433A38C0
+} }
+namespace pmD3DX12Residency { namespace Internal {
+void RemoveEntryList(void*);   // 0x00000001433A38C0
 // iblis: differs this caller does not show the class behind the pointer
+} }
+
+namespace pmD3DX12Residency { namespace Internal { namespace LRUCache { void ObjectReferenced(Object_1433A0AF0_1* pArg1, Object_1433A0AF0* pObject); } } }
 
 // 0x00000001433A0AF0
-void sub_00000001433A0AF0(Object_1433A0AF0_1* pArg1, Object_1433A0AF0* pObject)
+void pmD3DX12Residency::Internal::LRUCache::ObjectReferenced(Object_1433A0AF0_1* pArg1, Object_1433A0AF0* pObject)
 {
-    sub_00000001433A38C0(&pObject->n30);
-    sub_00000001433A0370(&pArg1->n00, &pObject->n30);
+    pmD3DX12Residency::Internal::RemoveEntryList(&pObject->n30);
+    pmD3DX12Residency::Internal::InsertTailList(&pArg1->n00, &pObject->n30);
 }

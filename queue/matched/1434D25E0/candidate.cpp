@@ -18,20 +18,21 @@ struct Object_140384120
 };
 
 void* Handle_141293D00(Object_140384120*, Object_140384120_1*);   // 0x0000000140384120
-void* sub_0000000140396840(void*);   // 0x0000000140396840
-void* sub_000000014052EE80(void*);   // 0x000000014052EE80
-bool sub_0000000140C613B0(void*);   // 0x0000000140C613B0
+void* data(void*);   // 0x0000000140396840
+void* Class_1435009C0_0(void*);   // 0x000000014052EE80
+bool empty(void*);   // 0x0000000140C613B0
 void* sub_00000001434D18E0(void*, int);   // 0x00000001434D18E0
 void sub_00000001434D3060(void*, void*, void*, int);   // 0x00000001434D3060
-bool sub_000000014378E300(char*);   // 0x000000014378E300
+// iblis: differs the types here are placeholders, and the code is the same
+bool bcIsRootPath(char*);   // 0x000000014378E300
 
 // 0x00000001434D25E0
 void* sub_00000001434D25E0(Object_1434D25E0* pArg1, Object_140384120_1* pArg2, int nArg3)
 {
     int nLocal1 = 0;
-    if (!sub_0000000140C613B0(pArg2))
+    if (!empty(pArg2))
     {
-        if (sub_000000014378E300((char*)sub_0000000140396840(pArg2)))
+        if (bcIsRootPath((char*)data(pArg2)))
         {
             Object_140384120 tLocal2;
             Object_140384120* pLocal3 = &tLocal2;
@@ -48,7 +49,7 @@ void* sub_00000001434D25E0(Object_1434D25E0* pArg1, Object_140384120_1* pArg2, i
         nLocal1 |= 1;
         return pArg1;
     }
-    sub_000000014052EE80(&pArg1->n00);
+    Class_1435009C0_0(&pArg1->n00);
     pArg1->pB8 = nullptr;
     pArg1->nC0 = 0;
     pArg1->pC8 = nullptr;

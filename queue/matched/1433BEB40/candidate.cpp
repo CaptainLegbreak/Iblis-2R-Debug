@@ -260,21 +260,31 @@ struct Interface_1433BEB40_1
 };
 
 void* sub_0000000140618580(Object_140618580*, Object_140618580_1*);   // 0x0000000140618580
-void sub_00000001432C3BC0(Object_1432C3BC0_1*, Object_1432C3BC0*);   // 0x00000001432C3BC0
+namespace pm_win32 { namespace Instance {
+void OverrideCaps(Object_1432C3BC0_1*, Object_1432C3BC0*);   // 0x00000001432C3BC0
+} }
 bool sub_00000001432E80A0(int);   // 0x00000001432E80A0
 int sub_00000001432E80E0(int);   // 0x00000001432E80E0
 int sub_00000001432E80F0(int, int);   // 0x00000001432E80F0
 void* sub_00000001433287F0(void*, void*);   // 0x00000001433287F0
 bool sub_0000000143340EF0(void*);   // 0x0000000143340EF0
 void* sub_00000001433BFDD0(Object_1433BFDD0_5*, Object_1432CFC90*, Object_1433BFDD0_2*, unsigned char);   // 0x00000001433BFDD0
-bool sub_00000001433BFF50(int);   // 0x00000001433BFF50
-bool sub_00000001433BFF90(int);   // 0x00000001433BFF90
-bool sub_00000001433BFFD0(int);   // 0x00000001433BFFD0
-bool sub_00000001433C0010(int);   // 0x00000001433C0010
+namespace pm_dx12 {
+bool GetPrismResourceBindingTier(int);   // 0x00000001433BFF50
+}
+namespace pm_dx12 {
+bool GetPrismResourceHeapTier(int);   // 0x00000001433BFF90
+}
+namespace pm_dx12 {
+bool GetPrismRaytracingTier(int);   // 0x00000001433BFFD0
+}
+namespace pm_dx12 {
+bool GetPrismMeshShaderTier(int);   // 0x00000001433C0010
+}
 int sub_00000001433C08F0(void*);   // 0x00000001433C08F0
 void sub_00000001433C0900(void*, void*);   // 0x00000001433C0900
 void sub_00000001433C09D0(void*, unsigned char);   // 0x00000001433C09D0
-bool sub_00000001437C2070();   // 0x00000001437C2070
+bool bcIsRemoteDesktopSession();   // 0x00000001437C2070
 
 extern char g_00000001481ACB98[];   // 0x00000001481ACB98
 
@@ -285,7 +295,7 @@ void sub_00000001433BEB40(Object_1433BEB40_4* pArg1, Object_1433BEB40_3* gpu, Ob
     caps->n00 = 3;
     caps->n01 = 1;
     *(Object_1433BEB40_2*)(&caps->n02) = *(Object_1433BEB40_2*)(&gpu->n20);
-    sub_00000001432C3BC0((Object_1432C3BC0_1*)pArg1->p70, (Object_1432C3BC0*)caps);
+    pm_win32::Instance::OverrideCaps((Object_1432C3BC0_1*)pArg1->p70, (Object_1432C3BC0*)caps);
     int featureLevel = 0xB000;
     Object_1433BEB40_5 tLocal3 = {};
     tLocal3.n00 = sub_00000001433C08F0(g_00000001481ACB98);
@@ -364,7 +374,7 @@ void sub_00000001433BEB40(Object_1433BEB40_4* pArg1, Object_1433BEB40_3* gpu, Ob
     caps->n1B0 |= 0x40000000;
     caps->n1B0 &= 0x7FFFFFFF;
     ((Bits32_1_1*)&caps->n1B4)->b = !objects->p28;
-    if (sub_00000001437C2070())
+    if (bcIsRemoteDesktopSession())
     {
         caps->n1B4 &= 0xFFFFFFFD;
     }
@@ -378,9 +388,9 @@ void sub_00000001433BEB40(Object_1433BEB40_4* pArg1, Object_1433BEB40_3* gpu, Ob
     if (((Interface_1433BEB40*)objects->p20)->vf13(0, &tLocal6, 60) >= 0)
     {
         ((Bits32_0_1*)&caps->nBC)->b = tLocal6.n18 != 0;
-        caps->n1A9 = (unsigned char)sub_00000001433BFF50(tLocal6.n10);
+        caps->n1A9 = (unsigned char)pm_dx12::GetPrismResourceBindingTier(tLocal6.n10);
         ((Bits32_0_1*)&caps->n1B4)->b = tLocal6.n1C != 0;
-        caps->n1AA = (E8)(unsigned char)sub_00000001433BFF90(tLocal6.n38);
+        caps->n1AA = (E8)(unsigned char)pm_dx12::GetPrismResourceHeapTier(tLocal6.n38);
         ((Bits32_5_1*)&caps->n1B4)->b = caps->n1AA > (E8)0;
         if (tLocal6.n10 == 3)
         {
@@ -490,7 +500,7 @@ void sub_00000001433BEB40(Object_1433BEB40_4* pArg1, Object_1433BEB40_3* gpu, Ob
         Object_1433BEB40_18 tLocal20 = {};
         if (((Interface_1433BEB40*)objects->p20)->vf13(27, &tLocal20, 12) >= 0)
         {
-            caps->n1AB = sub_00000001432E80E0(sub_00000001432E80F0(pArg1->nB0, 8)) ? (unsigned char)sub_00000001433BFFD0(tLocal20.n08) : (unsigned char)0;
+            caps->n1AB = sub_00000001432E80E0(sub_00000001432E80F0(pArg1->nB0, 8)) ? (unsigned char)pm_dx12::GetPrismRaytracingTier(tLocal20.n08) : (unsigned char)0;
         }
     }
     if (objects->p58)
@@ -506,7 +516,7 @@ void sub_00000001433BEB40(Object_1433BEB40_4* pArg1, Object_1433BEB40_3* gpu, Ob
         Object_1433BEB40_20 tLocal22 = {};
         if (((Interface_1433BEB40*)objects->p20)->vf13(32, &tLocal22, 8) >= 0)
         {
-            caps->n1AD = (unsigned char)sub_00000001433C0010(tLocal22.n00);
+            caps->n1AD = (unsigned char)pm_dx12::GetPrismMeshShaderTier(tLocal22.n00);
         }
     }
     Object_1433BEB40_21 memoryInfo;

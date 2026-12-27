@@ -91,8 +91,10 @@ struct Object_1433A8530_8
 
 void* Min(void*, void*);   // 0x0000000140344000
 bool sub_0000000143354680(Object_143354680*, unsigned int);   // 0x0000000143354680
-bool sub_0000000143354760(void*, int, void*, void*);   // 0x0000000143354760
+namespace pm_dx12 { namespace DescriptorMemoryStream {
+bool Append(void*, int, void*, void*);   // 0x0000000143354760
 // iblis: differs the object is seen here through a placeholder type of this unit
+} }
 int sub_00000001433548F0(Object_1433548F0*);   // 0x00000001433548F0
 void sub_0000000143366000(void*);   // 0x0000000143366000
 void sub_0000000143366030(void*, void*);   // 0x0000000143366030
@@ -147,7 +149,7 @@ void sub_00000001433A8530(Object_1433A8530* pArg1, void* cmdList, unsigned int s
     for (; attempt < 2; ++attempt)
     {
         void* dstGpuHandle;
-        if (sub_0000000143354760(memoryStream, params.tLocal4.n04, &params.tLocal4.n10, &dstGpuHandle))
+        if (pm_dx12::DescriptorMemoryStream::Append(memoryStream, params.tLocal4.n04, &params.tLocal4.n10, &dstGpuHandle))
         {
             params.tLocal4.p20 = sub_0000000143380410(&pArg1->n40, (void*)(unsigned long long)(pLocal1->n10 + params.tLocal4.n08));
             void* pLocal10 = (char*)dstGpuHandle - (unsigned long long)(params.tLocal4.n08 * params.pLocal5->n100);

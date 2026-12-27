@@ -3,7 +3,7 @@
 enum class Byte : unsigned char {};
 
 // 0x00000001433CB1B0
-bool sub_00000001433CB1B0(unsigned char breakLevel, unsigned char logLevel)
+bool pmShouldDebugBreak(unsigned char breakLevel, unsigned char logLevel)
 {
     switch (Byte(breakLevel))
     {

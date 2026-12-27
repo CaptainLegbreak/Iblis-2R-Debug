@@ -9,8 +9,10 @@ struct Object_14334D630
 
 void* sub_0000000140343850(void*, void*);   // 0x0000000140343850
 
+namespace pmAggregateAllocator { void* _Reserve(Object_14334D630* pArg1, long long n, void* align); }
+
 // 0x000000014334D630
-void* sub_000000014334D630(Object_14334D630* pArg1, long long n, void* align)
+void* pmAggregateAllocator::_Reserve(Object_14334D630* pArg1, long long n, void* align)
 {
     long long offset = (long long)sub_0000000140343850((void*)pArg1->n08, align);
     pArg1->n08 = offset + n;

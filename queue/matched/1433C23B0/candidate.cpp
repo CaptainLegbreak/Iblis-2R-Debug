@@ -146,8 +146,10 @@ void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*
 // iblis: differs it takes any number of arguments after these
 void* sub_0000000143362D60(Object_143362D60*, void*, int);   // 0x0000000143362D60
 
+namespace pm_dx12 { namespace Device { void* SerializeVersionedRootSignature(Object_1433C23B0* pArg1, void* pArg2, Object_1433C23B0_4* rootSignatureDesc, void* signature, Object_1433C23B0_2* error); } }
+
 // 0x00000001433C23B0
-void* sub_00000001433C23B0(Object_1433C23B0* pArg1, void* pArg2, Object_1433C23B0_4* rootSignatureDesc, void* signature, Object_1433C23B0_2* error)
+void* pm_dx12::Device::SerializeVersionedRootSignature(Object_1433C23B0* pArg1, void* pArg2, Object_1433C23B0_4* rootSignatureDesc, void* signature, Object_1433C23B0_2* error)
 {
     if (pArg1->n20 == 2)
     {

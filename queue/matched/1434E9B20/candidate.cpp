@@ -99,7 +99,7 @@ void* sub_00000001436FFFC0(size_t, int, int);   // 0x00000001436FFFC0
 // iblis: differs the types it is used with here
 void sub_00000001403361E0(void*, size_t);   // 0x00000001403361E0
 // iblis: differs the types it is used with here
-void sub_00000001437D6850(int);   // 0x00000001437D6850
+void SErrSetLastError(int);   // 0x00000001437D6850
 // iblis: differs the types it is used with here
 namespace bc {
 IAllocator_1434E9B20* AllocatorInstance();   // 0x00000001436E8960
@@ -111,7 +111,7 @@ void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x0000
 #define SFILE "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp"
 
 // 0x00000001434E9B20
-int sub_00000001434E9B20(void* hArchive, unsigned int* extendedresult)
+int SFileAuthenticateArchive(void* hArchive, unsigned int* extendedresult)
 {
     if (true)
         LogWrite("SFileTraceFileInternal", 2, SFILE, 0xC89, "SFileAuthenticateArchive(%p, *extendedresult)", hArchive);
@@ -123,7 +123,7 @@ int sub_00000001434E9B20(void* hArchive, unsigned int* extendedresult)
         for (void* hSub : *(Range_1434E9B20*)((char*)archiveptr.operator->() + 0x170))
         {
             unsigned int extended;
-            if (!sub_00000001434E9B20(hSub, &extended))
+            if (!SFileAuthenticateArchive(hSub, &extended))
                 result = 0;
             *extendedresult = *extendedresult < extended ? *extendedresult : extended;
         }
@@ -144,7 +144,7 @@ int sub_00000001434E9B20(void* hArchive, unsigned int* extendedresult)
     {
         if (extendedresult)
             *extendedresult = 1;
-        sub_00000001437D6850(0x4DC);
+        SErrSetLastError(0x4DC);
         return 0;
     }
     CryptApi_1434E9B20* api = 0;
@@ -256,6 +256,6 @@ cleanup:
     if (module)
         FreeLibrary(module);
     if (!result)
-        sub_00000001437D6850(0x4DC);
+        SErrSetLastError(0x4DC);
     return result;
 }

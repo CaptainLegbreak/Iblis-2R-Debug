@@ -85,7 +85,9 @@ struct Interface_1432F1CA0
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs it takes any number of arguments after these
-void* sub_00000001432F6BD0(Object_1432F6BD0*, void*, int);   // 0x00000001432F6BD0
+namespace pm_dx11 { namespace Device {
+void* MakeResult(Object_1432F6BD0*, void*, int);   // 0x00000001432F6BD0
+} }
 void sub_00000001432F6C30(void*, Object_1432F6C30*, void*);   // 0x00000001432F6C30
 void* sub_0000000143303400(void*);   // 0x0000000143303400
 void sub_000000014331B6E0(void*, void*);   // 0x000000014331B6E0
@@ -96,8 +98,10 @@ void sub_0000000143340BF0(void*, void*, int, int, int, int, unsigned char, unsig
 
 extern int g_00000001481A0340[];   // 0x00000001481A0340
 
+namespace pm_dx11 { namespace Device { void* CreateRWBufferView(Object_1432F1CA0_1* pArg1, void* pArg2, Object_1432F1CA0* desc, Object_1432F1CA0_8* outRWBufferView); } }
+
 // 0x00000001432F1CA0
-void* sub_00000001432F1CA0(Object_1432F1CA0_1* pArg1, void* pArg2, Object_1432F1CA0* desc, Object_1432F1CA0_8* outRWBufferView)
+void* pm_dx11::Device::CreateRWBufferView(Object_1432F1CA0_1* pArg1, void* pArg2, Object_1432F1CA0* desc, Object_1432F1CA0_8* outRWBufferView)
 {
     Object_1432F1CA0_6* pLocal1 = (Object_1432F1CA0_6*)desc->p00;
     Object_1432F1CA0_4* rwBufferView = (Object_1432F1CA0_4*)sub_0000000143303400(pArg1->p10);
@@ -138,7 +142,7 @@ void* sub_00000001432F1CA0(Object_1432F1CA0_1* pArg1, void* pArg2, Object_1432F1
         if (hr < 0)
         {
             void* pLocal8;
-            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRWBufferView", ((Object_1432F1CA0_7*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal8, hr))->p00, (void*)"CreateUnorderedAccessView Failed");
+            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRWBufferView", ((Object_1432F1CA0_7*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal8, hr))->p00, (void*)"CreateUnorderedAccessView Failed");
             sub_0000000143322550(&guard);
             return pArg2;
         }

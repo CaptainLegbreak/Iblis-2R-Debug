@@ -21,12 +21,15 @@ struct Object_14332ADA0
     Object_14332ADA0_1* p08;                // 0x08
 };
 
-void sub_0000000143341880(void*);   // 0x0000000143341880
+namespace pmReplayAllocator {
+void Reset(void*);   // 0x0000000143341880
+// iblis: differs the types here are placeholders, and the code is the same
+}
 
 // 0x000000014332ADA0
 void sub_000000014332ADA0(Object_14332ADA0* pArg1)
 {
-    sub_0000000143341880(pArg1);
+    pmReplayAllocator::Reset(pArg1);
     Object_14332ADA0_1* pLocal1;
     while (pLocal1 = pArg1->p08)
     {

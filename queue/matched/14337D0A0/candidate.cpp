@@ -8,14 +8,16 @@ struct Object_14337D0A0
     unsigned char n10;                      // 0x10
 };
 
-void sub_00000001433A00D0(void*);   // 0x00000001433A00D0
+namespace pmD3DX12Residency { namespace Internal {
+void InitializeListHead(void*);   // 0x00000001433A00D0
 // iblis: differs this caller does not show the class behind the pointer
+} }
 
 // 0x000000014337D0A0
 void* sub_000000014337D0A0(Object_14337D0A0* pArg1, void* StartingValue)
 {
     pArg1->p00 = nullptr;
     pArg1->p08 = StartingValue;
-    sub_00000001433A00D0(&pArg1->n10);
+    pmD3DX12Residency::Internal::InitializeListHead(&pArg1->n10);
     return pArg1;
 }

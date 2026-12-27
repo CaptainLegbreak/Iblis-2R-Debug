@@ -97,7 +97,9 @@ void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x00000001410
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs it takes any number of arguments after these
 int sub_00000001432EA1B0(unsigned char, unsigned char);   // 0x00000001432EA1B0
-void* sub_00000001432F6BD0(Object_1432F6BD0*, void*, int);   // 0x00000001432F6BD0
+namespace pm_dx11 { namespace Device {
+void* MakeResult(Object_1432F6BD0*, void*, int);   // 0x00000001432F6BD0
+} }
 void sub_00000001432F6C30(void*, Object_1432F6C30*, void*);   // 0x00000001432F6C30
 void sub_00000001432FA510(void*, void*);   // 0x00000001432FA510
 void* sub_0000000143303480(void*);   // 0x0000000143303480
@@ -107,8 +109,10 @@ void sub_0000000143322390(void*);   // 0x0000000143322390
 void sub_000000014332CFA0(void*);   // 0x000000014332CFA0
 void sub_0000000143340BF0(void*, void*, int, int, int, int, unsigned char, unsigned char);   // 0x0000000143340BF0
 
+namespace pm_dx11 { namespace Device { void* CreateRWTextureView(Object_1432F1FA0_3* pArg1, void* pArg2, void* desc_, Object_1432F1FA0_10* outRWTextureView); } }
+
 // 0x00000001432F1FA0
-void* sub_00000001432F1FA0(Object_1432F1FA0_3* pArg1, void* pArg2, void* desc_, Object_1432F1FA0_10* outRWTextureView)
+void* pm_dx11::Device::CreateRWTextureView(Object_1432F1FA0_3* pArg1, void* pArg2, void* desc_, Object_1432F1FA0_10* outRWTextureView)
 {
     Object_1432F1FA0 desc;
     desc = *(Object_1432F1FA0*)desc_;
@@ -169,7 +173,7 @@ void* sub_00000001432F1FA0(Object_1432F1FA0_3* pArg1, void* pArg2, void* desc_, 
         if (hr < 0)
         {
             void* pLocal13;
-            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRWTextureView", ((Object_1432F1FA0_9*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal13, hr))->p00, (void*)"CreateUnorderedAccessView Failed");
+            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRWTextureView", ((Object_1432F1FA0_9*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal13, hr))->p00, (void*)"CreateUnorderedAccessView Failed");
             sub_0000000143322390(&guard);
             return pArg2;
         }

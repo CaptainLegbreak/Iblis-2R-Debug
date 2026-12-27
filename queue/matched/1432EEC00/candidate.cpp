@@ -31,8 +31,10 @@ struct Object_1432EEC00_3
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 void* sub_0000000143303120(void*);   // 0x0000000143303120
 
+namespace pm_dx11 { namespace Device { void* CreateConstantBufferView(Object_1432EEC00_1* pArg1, void* pArg2, Object_1432EEC00* desc, Object_1432EEC00_3* outCBufferView); } }
+
 // 0x00000001432EEC00
-void* sub_00000001432EEC00(Object_1432EEC00_1* pArg1, void* pArg2, Object_1432EEC00* desc, Object_1432EEC00_3* outCBufferView)
+void* pm_dx11::Device::CreateConstantBufferView(Object_1432EEC00_1* pArg1, void* pArg2, Object_1432EEC00* desc, Object_1432EEC00_3* outCBufferView)
 {
     void* buffer = desc->p00;
     Object_1432EEC00_2* cBufferView = (Object_1432EEC00_2*)sub_0000000143303120(pArg1->p10);

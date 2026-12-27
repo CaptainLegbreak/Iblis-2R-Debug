@@ -20,16 +20,22 @@ struct Object_1433A06F0
     unsigned char n30;                      // 0x30
 };
 
-void sub_00000001433A0370(void*, void*);   // 0x00000001433A0370
+namespace pmD3DX12Residency { namespace Internal {
+void InsertTailList(void*, void*);   // 0x00000001433A0370
 // iblis: differs this caller does not show the class behind the pointer
-void sub_00000001433A38C0(Object_1433A38C0*);   // 0x00000001433A38C0
+} }
+namespace pmD3DX12Residency { namespace Internal {
+void RemoveEntryList(Object_1433A38C0*);   // 0x00000001433A38C0
+} }
+
+namespace pmD3DX12Residency { namespace Internal { namespace LRUCache { void MakeResident(Object_1433A06F0_1* pArg1, Object_1433A06F0* pObject); } } }
 
 // 0x00000001433A06F0
-void sub_00000001433A06F0(Object_1433A06F0_1* pArg1, Object_1433A06F0* pObject)
+void pmD3DX12Residency::Internal::LRUCache::MakeResident(Object_1433A06F0_1* pArg1, Object_1433A06F0* pObject)
 {
     pObject->n00 = 0;
-    sub_00000001433A38C0((Object_1433A38C0*)(&pObject->n30));
-    sub_00000001433A0370(&pArg1->n00, &pObject->n30);
+    pmD3DX12Residency::Internal::RemoveEntryList((Object_1433A38C0*)(&pObject->n30));
+    pmD3DX12Residency::Internal::InsertTailList(&pArg1->n00, &pObject->n30);
     --pArg1->n24;
     ++pArg1->n20;
     pArg1->n28 += pObject->n10;

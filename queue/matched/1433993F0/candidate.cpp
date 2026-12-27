@@ -47,7 +47,7 @@ void* sub_0000000140547730(void*, void*);   // 0x0000000140547730
 // iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001433993F0
-void sub_00000001433993F0(Object_1433993F0* bounds, int slotCount, Object_1433993F0_1* layouts, long long numShaders, Object_1433993F0_3** shaders)
+void FillDescriptorTableBounds(Object_1433993F0* bounds, int slotCount, Object_1433993F0_1* layouts, long long numShaders, Object_1433993F0_3** shaders)
 {
     sub_00000001403361E0(bounds, (void*)((unsigned long long)(unsigned int)slotCount << 3));
     for (unsigned int slot = 0; slot < slotCount; ++slot)

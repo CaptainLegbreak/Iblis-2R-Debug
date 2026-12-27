@@ -68,8 +68,11 @@ struct Interface_14338B7E0
 };
 
 void* sub_000000014337DC80(void*, void*);   // 0x000000014337DC80
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014337FCE0(Object_14337FCE0**);   // 0x000000014337FCE0
-void sub_00000001433A0100(Object_1433A0100_1*, Object_1433A0100*);   // 0x00000001433A0100
+namespace pmD3DX12Residency { namespace Internal { namespace LRUCache {
+void Insert(Object_1433A0100_1*, Object_1433A0100*);   // 0x00000001433A0100
+} } }
 
 // 0x000000014338B7E0
 void sub_000000014338B7E0(Object_14338B7E0_1* pArg1, Object_14338B7E0_2* pArg2)
@@ -83,7 +86,7 @@ void sub_000000014338B7E0(Object_14338B7E0_1* pArg1, Object_14338B7E0_2* pArg2)
             pArg2->n00 = 1;
             ((Interface_14338B7E0*)pArg1->pC8)->vf35(1, &pArg2->n08);
         }
-        sub_00000001433A0100((Object_1433A0100_1*)(&pArg1->nF0), (Object_1433A0100*)pArg2);
+        pmD3DX12Residency::Internal::LRUCache::Insert((Object_1433A0100_1*)(&pArg1->nF0), (Object_1433A0100*)pArg2);
     }
     sub_000000014337FCE0((Object_14337FCE0**)(&tLocal1));
 }

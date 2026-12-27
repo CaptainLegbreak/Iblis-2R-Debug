@@ -427,7 +427,9 @@ void* sub_0000000141430210(void*, void*);   // 0x0000000141430210
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs it takes any number of arguments after these
 int sub_0000000143353D00(Object_143353D00_1*, Object_143353D00_2*);   // 0x0000000143353D00
-unsigned char sub_0000000143353F60(Object_143353F60*, int, Object_143353F60_1*, Object_143353F60_2*, void*);   // 0x0000000143353F60
+namespace pm_dx12 { namespace DescriptorHeapAllocator {
+unsigned char Allocate(Object_143353F60*, int, Object_143353F60_1*, Object_143353F60_2*, void*);   // 0x0000000143353F60
+} }
 void* sub_0000000143362D60(Object_143362D60*, void*, int);   // 0x0000000143362D60
 void sub_0000000143362DD0(void*, Target_143362DD0*, char const*);   // 0x0000000143362DD0
 void* sub_000000014336DA20(void*);   // 0x000000014336DA20
@@ -500,8 +502,10 @@ struct ShaderViewDesc_143356920
 };
 extern int g_00000001481A4E40[];   // 0x00000001481A4E40
 
+namespace pm_dx12 { namespace Device { void* CreateResources(Object_143356920* pArg1, void* pArg2); } }
+
 // 0x0000000143356920
-void* sub_0000000143356920(Object_143356920* pArg1, void* pArg2)
+void* pm_dx12::Device::CreateResources(Object_143356920* pArg1, void* pArg2)
 {
     void* pLocal1 = pArg1->p68;
     int hr = sub_0000000143353D00((Object_143353D00_1*)(&pArg1->n4D8), (Object_143353D00_2*)pArg1);
@@ -633,7 +637,7 @@ void* sub_0000000143356920(Object_143356920* pArg1, void* pArg2)
         }
     }
     Object_143356920_19 tLocal21;
-    if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n8F8), 1, (Object_143353F60_1*)(&pArg1->pB28), (Object_143353F60_2*)(&tLocal21), (void*)"Null CBV"))
+    if (!pm_dx12::DescriptorHeapAllocator::Allocate((Object_143353F60*)(&pArg1->n8F8), 1, (Object_143353F60_1*)(&pArg1->pB28), (Object_143353F60_2*)(&tLocal21), (void*)"Null CBV"))
     {
         Object_143356920_20 tLocal23;
         void* pLocal22 = &tLocal23;
@@ -645,7 +649,7 @@ void* sub_0000000143356920(Object_143356920* pArg1, void* pArg2)
     void* pLocal25 = pArg1->pB28;
     ((Interface_143356920*)pLocal1)->vf17(aView, pLocal25);
     Object_143356920_23 tLocal26;
-    if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n8F8), 1, (Object_143353F60_1*)(&pArg1->pB38), (Object_143353F60_2*)(&tLocal26), (void*)"Null SRV"))
+    if (!pm_dx12::DescriptorHeapAllocator::Allocate((Object_143353F60*)(&pArg1->n8F8), 1, (Object_143353F60_1*)(&pArg1->pB38), (Object_143353F60_2*)(&tLocal26), (void*)"Null SRV"))
     {
         Object_143356920_24 tLocal28;
         void* pLocal27 = &tLocal28;
@@ -663,7 +667,7 @@ void* sub_0000000143356920(Object_143356920* pArg1, void* pArg2)
     void* pLocal30 = pArg1->pB38;
     ((Interface_143356920*)pLocal1)->vf18(0, &tShaderView, pLocal30);
     Object_143356920_26 tLocal31;
-    if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n8F8), 1, (Object_143353F60_1*)(&pArg1->pB48), (Object_143353F60_2*)(&tLocal31), (void*)"Null UAV"))
+    if (!pm_dx12::DescriptorHeapAllocator::Allocate((Object_143353F60*)(&pArg1->n8F8), 1, (Object_143353F60_1*)(&pArg1->pB48), (Object_143353F60_2*)(&tLocal31), (void*)"Null UAV"))
     {
         Object_143356920_27 tLocal33;
         void* pLocal32 = &tLocal33;
@@ -678,7 +682,7 @@ void* sub_0000000143356920(Object_143356920* pArg1, void* pArg2)
     void* pLocal35 = pArg1->pB48;
     ((Interface_143356920*)pLocal1)->vf19(0, 0, &uavDesc, pLocal35);
     Object_143356920_29 rtvGpuHandle;
-    if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n4D8), 1, (Object_143353F60_1*)(&pArg1->pB58), (Object_143353F60_2*)(&rtvGpuHandle), (void*)"Null RTV"))
+    if (!pm_dx12::DescriptorHeapAllocator::Allocate((Object_143353F60*)(&pArg1->n4D8), 1, (Object_143353F60_1*)(&pArg1->pB58), (Object_143353F60_2*)(&rtvGpuHandle), (void*)"Null RTV"))
     {
         Object_143356920_30 tLocal38;
         void* pLocal37 = &tLocal38;
@@ -693,7 +697,7 @@ void* sub_0000000143356920(Object_143356920* pArg1, void* pArg2)
     void* pLocal40 = pArg1->pB58;
     ((Interface_143356920*)pLocal1)->vf20(0, &rtvDesc, pLocal40);
     Object_143356920_32 dsvGpuHandle;
-    if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n5E0), 1, (Object_143353F60_1*)(&pArg1->pB68), (Object_143353F60_2*)(&dsvGpuHandle), (void*)"Null DSV"))
+    if (!pm_dx12::DescriptorHeapAllocator::Allocate((Object_143353F60*)(&pArg1->n5E0), 1, (Object_143353F60_1*)(&pArg1->pB68), (Object_143353F60_2*)(&dsvGpuHandle), (void*)"Null DSV"))
     {
         Object_143356920_33 tLocal43;
         void* pLocal42 = &tLocal43;
@@ -708,7 +712,7 @@ void* sub_0000000143356920(Object_143356920* pArg1, void* pArg2)
     void* pLocal44 = pArg1->pB68;
     ((Interface_143356920*)pLocal1)->vf21(0, &tDepthView, pLocal44);
     Object_143356920_34 tLocal45;
-    if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n6E8), 1, (Object_143353F60_1*)(&pArg1->pB78), (Object_143353F60_2*)(&tLocal45), (void*)"Null Sampler"))
+    if (!pm_dx12::DescriptorHeapAllocator::Allocate((Object_143353F60*)(&pArg1->n6E8), 1, (Object_143353F60_1*)(&pArg1->pB78), (Object_143353F60_2*)(&tLocal45), (void*)"Null Sampler"))
     {
         Object_143356920_35 tLocal47;
         void* pLocal46 = &tLocal47;

@@ -13,8 +13,10 @@ struct Object_14332D830
 
 void* sub_0000000143308F90(void*, int);   // 0x0000000143308F90
 
+namespace pm_dx11 { namespace CmdListImpl { void DrawIndirect(void* pArg1, void* argsBuffer, int argsOffset, int maxDrawCount, void* countBuffer, int countOffset); } }
+
 // 0x000000014332D830
-void sub_000000014332D830(void* pArg1, void* argsBuffer, int argsOffset, int maxDrawCount, void* countBuffer, int countOffset)
+void pm_dx11::CmdListImpl::DrawIndirect(void* pArg1, void* argsBuffer, int argsOffset, int maxDrawCount, void* countBuffer, int countOffset)
 {
     Object_14332D830* cmd = (Object_14332D830*)sub_0000000143308F90(pArg1, 39);
     cmd->p10 = argsBuffer;

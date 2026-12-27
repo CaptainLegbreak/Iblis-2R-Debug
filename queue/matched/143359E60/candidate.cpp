@@ -114,8 +114,10 @@ void sub_0000000143362DD0(void*, Target_143362DD0*, char const*);   // 0x0000000
 void* sub_000000014336DB40(void*);   // 0x000000014336DB40
 void* sub_000000014336E250(void*);   // 0x000000014336E250
 
+namespace pm_dx12 { namespace Device { void* CreateQueryPool(Object_143359E60_2* pArg1, void* pArg2, Object_143359E60* desc, Object_143359E60_5* outQueryPool); } }
+
 // 0x0000000143359E60
-void* sub_0000000143359E60(Object_143359E60_2* pArg1, void* pArg2, Object_143359E60* desc, Object_143359E60_5* outQueryPool)
+void* pm_dx12::Device::CreateQueryPool(Object_143359E60_2* pArg1, void* pArg2, Object_143359E60* desc, Object_143359E60_5* outQueryPool)
 {
     void* queryHeap = 0;
     Object_143359E60_1 heapDesc = {};

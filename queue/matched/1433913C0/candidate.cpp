@@ -48,25 +48,31 @@ void sub_00000001409A5810(void*, void*);   // 0x00000001409A5810
 int sub_00000001415A5A80(int);   // 0x00000001415A5A80
 void sub_000000014336CE60(void*, void*);   // 0x000000014336CE60
 void sub_000000014336D6E0(Object_14336D6E0_1*, Object_14336D6E0*);   // 0x000000014336D6E0
-void* sub_00000001433911B0(void*);   // 0x00000001433911B0
+namespace pmD3DX12Residency { namespace Internal { namespace ResidencyManagerInternal {
+void* DequeueAsyncWork(void*);   // 0x00000001433911B0
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_0000000143391340(Object_143391340*);   // 0x0000000143391340
-bool sub_00000001433A0600(Object_1433A0600*);   // 0x00000001433A0600
+} } }
+namespace pmD3DX12Residency { namespace Internal { namespace Fence {
+void Destroy(Object_143391340*);   // 0x0000000143391340
+} } }
+namespace pmD3DX12Residency { namespace Internal {
+bool IsListEmpty(Object_1433A0600*);   // 0x00000001433A0600
+} }
 void* sub_00000001433A3900(void**);   // 0x00000001433A3900
 
 // 0x00000001433913C0
 void sub_00000001433913C0(Object_1433913C0* pArg1)
 {
-    sub_0000000143391340((Object_143391340*)(&pArg1->n78));
+    pmD3DX12Residency::Internal::Fence::Destroy((Object_143391340*)(&pArg1->n78));
     if (pArg1->pB0 != (void*)-1)
     {
         CloseHandle(pArg1->pB0);
         pArg1->pB0 = (void*)0xFFFFFFFFFFFFFFFFULL;
     }
-    void* pWork = sub_00000001433911B0(pArg1);
+    void* pWork = pmD3DX12Residency::Internal::ResidencyManagerInternal::DequeueAsyncWork(pArg1);
     while (pWork)
     {
-        pWork = sub_00000001433911B0(pArg1);
+        pWork = pmD3DX12Residency::Internal::ResidencyManagerInternal::DequeueAsyncWork(pArg1);
     }
     pArg1->n48 = 1;
     if (!SetEvent(pArg1->p10))
@@ -89,10 +95,10 @@ void sub_00000001433913C0(Object_1433913C0* pArg1)
         CloseHandle(pArg1->pB8);
         pArg1->pB8 = (void*)0xFFFFFFFFFFFFFFFFULL;
     }
-    while (!sub_00000001433A0600((Object_1433A0600*)(&pArg1->p60)))
+    while (!pmD3DX12Residency::Internal::IsListEmpty((Object_1433A0600*)(&pArg1->p60)))
     {
         void* pObject = (char*)pArg1->p60 - 16;
-        sub_0000000143391340((Object_143391340*)pObject);
+        pmD3DX12Residency::Internal::Fence::Destroy((Object_143391340*)pObject);
         sub_00000001433A3900(&pArg1->p60);
         sub_000000014336CE60(pArg1->pC0, pObject);
     }
@@ -118,7 +124,7 @@ void sub_00000001433913C0(Object_1433913C0* pArg1)
         }
         pArg1->pD8 = 0;
     }
-    while (!sub_00000001433A0600((Object_1433A0600*)(&pArg1->p98)))
+    while (!pmD3DX12Residency::Internal::IsListEmpty((Object_1433A0600*)(&pArg1->p98)))
     {
         void* pPoint = (char*)pArg1->p98 - 16;
         sub_00000001433A3900(&pArg1->p98);

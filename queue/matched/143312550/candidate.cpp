@@ -56,8 +56,10 @@ struct Object_143312550
 
 void* sub_0000000143306B30(void*, int);   // 0x0000000143306B30
 void* sub_000000014330A610(void*, int);   // 0x000000014330A610
-void sub_000000014332C790(void*, void*);   // 0x000000014332C790
+namespace pm_dx11 {
+void CopyDescriptor(void*, void*);   // 0x000000014332C790
 // iblis: differs the types here are placeholders, and the code is the same
+}
 
 // 0x0000000143312550
 void sub_0000000143312550(Object_143312550_3* pArg1, Object_143312550* rootSignature, int slot, unsigned int rangeIndex, int nArg5, unsigned int nArg6, Object_143312550_5* objs)
@@ -76,6 +78,6 @@ void sub_0000000143312550(Object_143312550_3* pArg1, Object_143312550* rootSigna
     Object_143312550_4* dst = cmd->p20;
     for (unsigned int i = 0; i < nArg6; ++i)
     {
-        sub_000000014332C790(&dst[(unsigned long long)i], &objs[(unsigned long long)i]);
+        pm_dx11::CopyDescriptor(&dst[(unsigned long long)i], &objs[(unsigned long long)i]);
     }
 }

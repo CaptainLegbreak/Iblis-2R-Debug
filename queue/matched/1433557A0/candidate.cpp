@@ -155,8 +155,12 @@ void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*
 void* sub_0000000143302D50(void*);   // 0x0000000143302D50
 bool sub_0000000143340EF0(void*);   // 0x0000000143340EF0
 void sub_0000000143356100(void*);   // 0x0000000143356100
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001433563E0(Object_1433563E0*, Object_1433563E0_5*, unsigned int, void*);   // 0x00000001433563E0
-void* sub_0000000143356920(void*, void*);   // 0x0000000143356920
+namespace pm_dx12 { namespace Device {
+void* CreateResources(void*, void*);   // 0x0000000143356920
+// iblis: differs the types here are placeholders, and the code is the same
+} }
 void* sub_0000000143362D60(Object_143362D60*, void*, int);   // 0x0000000143362D60
 int sub_000000014339FA90(Object_14339FA90*, void*, void*, int, void*, int);   // 0x000000014339FA90
 void sub_00000001433B7C70(Object_1433B7C70_2*, Object_1433B7C70*, unsigned char, void*, int);   // 0x00000001433B7C70
@@ -229,7 +233,7 @@ void* sub_00000001433557A0(Object_1433557A0_1* pArg1, Object_1433557A0_3* pArg2,
         return pArg2;
     }
     void* pLocal9;
-    pLocal1 = ((Object_1433557A0_10*)sub_0000000143356920(pArg1, &pLocal9))->p00;
+    pLocal1 = ((Object_1433557A0_10*)pm_dx12::Device::CreateResources(pArg1, &pLocal9))->p00;
     if (!sub_000000014101F7F0((unsigned char*)(&pLocal1)))
     {
         pArg2->p00 = pLocal1;

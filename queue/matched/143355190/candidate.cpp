@@ -3,8 +3,10 @@
 void* sub_00000001432D8F90(void*, unsigned char, unsigned char, int);   // 0x00000001432D8F90
 // iblis: differs the types here are placeholders, and the code is the same
 
+namespace pm_dx12 { namespace Instance { void* MakeResult(void* pArg1, void* pArg2, int hr); } }
+
 // 0x0000000143355190
-void* sub_0000000143355190(void* pArg1, void* pArg2, int hr)
+void* pm_dx12::Instance::MakeResult(void* pArg1, void* pArg2, int hr)
 {
     switch (hr)
     {

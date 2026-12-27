@@ -59,8 +59,10 @@ void sub_000000014332D020(void*);   // 0x000000014332D020
 void sub_000000014332E790(void*);   // 0x000000014332E790
 // iblis: differs the types here are placeholders, and the code is the same
 
+namespace pm_dx11 { namespace Device { void* CreateHeap(Object_1432EF520* pArg1, Object_14101D360* pArg2, void* desc, Object_1432EF520_1** outHeap); } }
+
 // 0x00000001432EF520
-void* sub_00000001432EF520(Object_1432EF520* pArg1, Object_14101D360* pArg2, void* desc, Object_1432EF520_1** outHeap)
+void* pm_dx11::Device::CreateHeap(Object_1432EF520* pArg1, Object_14101D360* pArg2, void* desc, Object_1432EF520_1** outHeap)
 {
     Object_143321C30 allocator;
     sub_0000000143321C30(&allocator, pArg1->p10);

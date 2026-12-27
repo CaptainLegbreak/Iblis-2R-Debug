@@ -33,7 +33,8 @@ void sub_00000001434FB9F0(void*);   // 0x00000001434FB9F0
 bool sub_00000001434FBBC0(void*, void*);   // 0x00000001434FBBC0
 void* sub_00000001434FBCA0(void*);   // 0x00000001434FBCA0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+// iblis: differs the types here are placeholders, and the code is the same
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001434EC230
 int sub_00000001434EC230(void* pArg1, unsigned char* pArg2, int nArg3)
@@ -53,7 +54,7 @@ int sub_00000001434EC230(void* pArg1, unsigned char* pArg2, int nArg3)
     }
     if (nLocal1 == 0)
     {
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return 0;
     }
     if (0 != 1)

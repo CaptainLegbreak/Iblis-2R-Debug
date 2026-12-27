@@ -11,7 +11,7 @@ int sub_0000000143353A90(void*, void*);   // 0x0000000143353A90
 int sub_0000000143353AC0(void*, void*);   // 0x0000000143353AC0
 
 // 0x000000014338F640
-void* sub_000000014338F640(unsigned int maskSize, void** mask)
+void* ComputeRegisterRange(unsigned int maskSize, void** mask)
 {
     Object_14338F640 range = {};
     for (unsigned int nLocal2 = 0; nLocal2 < maskSize; ++nLocal2)

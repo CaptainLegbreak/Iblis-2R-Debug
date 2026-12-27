@@ -31,7 +31,7 @@ void* sub_00000001433C1050(void*, void*);   // 0x00000001433C1050
 void sub_00000001433C1120(Object_1433C1120_1*, void*);   // 0x00000001433C1120
 
 // 0x00000001433C0AE0
-void sub_00000001433C0AE0(Object_1433C1120_1* barriers, Object_1433C0AE0_1* newBarrier)
+void pmInsertResourceBarrier(Object_1433C1120_1* barriers, Object_1433C0AE0_1* newBarrier)
 {
     for (Object_1433C0AE0* pLocal1 = (Object_1433C0AE0*)sub_00000001433B29B0(barriers); (void*)pLocal1 != (void*)sub_00000001433B3580(barriers); ++pLocal1)
     {

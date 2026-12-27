@@ -136,8 +136,13 @@ void sub_0000000140A26BD0(void*);   // 0x0000000140A26BD0
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 bool sub_000000014101F7F0(unsigned char*);   // 0x000000014101F7F0
 void* LogFmt(void*, void*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
-void* sub_00000001432D1120(void*, void*, void*);   // 0x00000001432D1120
+// iblis: differs the types here are placeholders, and the code is the same
+namespace pm_dxgi { namespace Instance {
+void* Present(void*, void*, void*);   // 0x00000001432D1120
+// iblis: differs the types here are placeholders, and the code is the same
+} }
 void* sub_000000014339C8E0(void*, void*);   // 0x000000014339C8E0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001433A07A0(Object_1433A07A0*, void*, int);   // 0x00000001433A07A0
 
 // 0x00000001433C5FB0
@@ -188,7 +193,7 @@ void* sub_00000001433C5FB0(Object_1433A07A0* pArg1, Object_14101D360* pArg2, Obj
     {
         Object_1433C5FB0_5* pLocal10 = pArg1->p20->p30;
         void* pLocal11;
-        pLocal3 = *(void**)sub_00000001432D1120(pLocal10->p20, &pLocal11, &pLocal1->n10);
+        pLocal3 = *(void**)pm_dxgi::Instance::Present(pLocal10->p20, &pLocal11, &pLocal1->n10);
         pLocal1->nA8 = pLocal1->p30->Slot36();
         if (!sub_000000014101F7F0((unsigned char*)(&pLocal3)))
         {

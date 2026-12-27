@@ -22,8 +22,10 @@ struct Object_1433627F0
     void* p20;                              // 0x20
 };
 
+namespace pm_dx12 { namespace Device { bool IsFenceSignaled(void* pArg1, Object_1433627F0* fence_); } }
+
 // 0x00000001433627F0
-bool sub_00000001433627F0(void* pArg1, Object_1433627F0* fence_)
+bool pm_dx12::Device::IsFenceSignaled(void* pArg1, Object_1433627F0* fence_)
 {
     Object_1433627F0* cpuFence = fence_;
     Object_1433627F0_1* d3dFence = cpuFence->p10;

@@ -18,13 +18,17 @@ struct Object_143354A80
     int n2C;                                // 0x2C
 };
 
-bool sub_00000001433549E0(void*, int);   // 0x00000001433549E0
+namespace pm_dx12 { namespace BundleDescriptorStorage {
+bool Reserve(void*, int);   // 0x00000001433549E0
 // iblis: differs the types here are placeholders, and the code is the same
+} }
+
+namespace pm_dx12 { namespace BundleDescriptorStorage { unsigned char Append(Object_143354A80* pArg1, int count, long long* cpuHandle, long long* gpuHandle); } }
 
 // 0x0000000143354A80
-unsigned char sub_0000000143354A80(Object_143354A80* pArg1, int count, long long* cpuHandle, long long* gpuHandle)
+unsigned char pm_dx12::BundleDescriptorStorage::Append(Object_143354A80* pArg1, int count, long long* cpuHandle, long long* gpuHandle)
 {
-    if (!sub_00000001433549E0(pArg1, count))
+    if (!pm_dx12::BundleDescriptorStorage::Reserve(pArg1, count))
         return 0;
     long long nLocal1 = (unsigned long long)(unsigned int)(pArg1->n2C * pArg1->p20->n100) + pArg1->n00;
     *cpuHandle = nLocal1;

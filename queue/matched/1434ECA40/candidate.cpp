@@ -98,10 +98,10 @@ void* sub_00000001434FDC30(void*, int);   // 0x00000001434FDC30
 bool sub_00000001437906D0(void*);   // 0x00000001437906D0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001434ECA40
-int sub_00000001434ECA40(Object_1434ECA40_1* pArg1, int priority, int flags, Object_1434ECA40* pArg4, void* decryptKeyData, unsigned int decryptKeySize)
+int SFileOpenArchiveEx(Object_1434ECA40_1* pArg1, int priority, int flags, Object_1434ECA40* pArg4, void* decryptKeyData, unsigned int decryptKeySize)
 {
     int intrn_valresult = 0;
     while (true)
@@ -130,7 +130,7 @@ int sub_00000001434ECA40(Object_1434ECA40_1* pArg1, int priority, int flags, Obj
     }
     if (!intrn_valresult)
     {
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return 0;
     }
     if (true)
@@ -172,7 +172,7 @@ int sub_00000001434ECA40(Object_1434ECA40_1* pArg1, int priority, int flags, Obj
     }
     if (!archivehandle)
     {
-        sub_00000001437D6850(2);
+        SErrSetLastError(2);
         return 0;
     }
     Object_1434ECA40_9* archiveptr = (Object_1434ECA40_9*)sub_00000001434FDC30(g_000000014B07A1B0, 0);

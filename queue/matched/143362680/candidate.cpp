@@ -8,8 +8,10 @@ struct Object_143362680
     void* ap20[1];                          // 0x20
 };
 
+namespace pm_dx12 { namespace Device { void* SetShaderRecordDescriptor(void* pArg1, long long sbt, int recordOffset, int resourceSlot, void* gpuAddress); } }
+
 // 0x0000000143362680
-void* sub_0000000143362680(void* pArg1, long long sbt, int recordOffset, int resourceSlot, void* gpuAddress)
+void* pm_dx12::Device::SetShaderRecordDescriptor(void* pArg1, long long sbt, int recordOffset, int resourceSlot, void* gpuAddress)
 {
     Object_143362680* record = (Object_143362680*)(sbt + (unsigned long long)(unsigned int)recordOffset);
     void* resource = &record->ap20[(unsigned long long)(unsigned int)resourceSlot];

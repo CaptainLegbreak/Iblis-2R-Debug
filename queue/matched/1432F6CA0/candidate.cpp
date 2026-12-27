@@ -109,7 +109,9 @@ struct Interface_1432F6CA0
 extern void* g_00000001481A02E0;   // 0x00000001481A02E0
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs it takes any number of arguments after these
-void* sub_00000001432F6BD0(Object_1432F6BD0*, void*, int);   // 0x00000001432F6BD0
+namespace pm_dx11 { namespace Device {
+void* MakeResult(Object_1432F6BD0*, void*, int);   // 0x00000001432F6BD0
+} }
 int sub_00000001432F74D0(Object_1432F74D0*, void*, void*, int, void*);   // 0x00000001432F74D0
 void* sub_0000000143323B40(void*, void*);   // 0x0000000143323B40
 void* sub_0000000143350090(void*);   // 0x0000000143350090
@@ -120,8 +122,10 @@ void* sub_00000001433509D0(void*);   // 0x00000001433509D0
 void* sub_00000001433509F0(void*);   // 0x00000001433509F0
 void* sub_0000000143352DC0(void*);   // 0x0000000143352DC0
 
+namespace pm_dx11 { namespace Device { void FinalizeFence(void* pArg1, Object_1432F6CA0* cpuFence); } }
+
 // 0x00000001432F6CA0
-void sub_00000001432F6CA0(void* pArg1, Object_1432F6CA0* cpuFence)
+void pm_dx11::Device::FinalizeFence(void* pArg1, Object_1432F6CA0* cpuFence)
 {
     void* pLocal1 = &cpuFence->n20;
     Object_1432F6CA0_1* pLocal2 = (Object_1432F6CA0_1*)sub_0000000143350090(pLocal1);
@@ -144,7 +148,7 @@ void sub_00000001432F6CA0(void* pArg1, Object_1432F6CA0* cpuFence)
             {
                 void* pLocal13;
                 void* pLocal12;
-                LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)(&pLocal12), 2, (void*)"pm_dx11::Device::FinalizeFence", ((Object_1432F6CA0_5*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal13, nLocal11))->p00, (void*)"Get Occlusion Query Failed");
+                LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)(&pLocal12), 2, (void*)"pm_dx11::Device::FinalizeFence", ((Object_1432F6CA0_5*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal13, nLocal11))->p00, (void*)"Get Occlusion Query Failed");
             }
         }
     }
@@ -174,7 +178,7 @@ void sub_00000001432F6CA0(void* pArg1, Object_1432F6CA0* cpuFence)
             {
                 void* pLocal26;
                 void* pLocal27;
-                LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)(&pLocal26), 2, (void*)"pm_dx11::Device::FinalizeFence", ((Object_1432F6CA0_5*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal27, nLocal24))->p00, (void*)"Get Timestamp Disjoints Failed");
+                LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)(&pLocal26), 2, (void*)"pm_dx11::Device::FinalizeFence", ((Object_1432F6CA0_5*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal27, nLocal24))->p00, (void*)"Get Timestamp Disjoints Failed");
             }
             else
             {
@@ -183,7 +187,7 @@ void sub_00000001432F6CA0(void* pArg1, Object_1432F6CA0* cpuFence)
                 {
                     void* pLocal28;
                     void* pLocal29;
-                    LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)(&pLocal28), 2, (void*)"pm_dx11::Device::FinalizeFence", ((Object_1432F6CA0_5*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal29, nLocal24))->p00, (void*)"Get Timestamp Begin Failed");
+                    LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)(&pLocal28), 2, (void*)"pm_dx11::Device::FinalizeFence", ((Object_1432F6CA0_5*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal29, nLocal24))->p00, (void*)"Get Timestamp Begin Failed");
                 }
                 else
                 {
@@ -192,7 +196,7 @@ void sub_00000001432F6CA0(void* pArg1, Object_1432F6CA0* cpuFence)
                     {
                         void* pLocal31;
                         void* pLocal30;
-                        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)(&pLocal30), 2, (void*)"pm_dx11::Device::FinalizeFence", ((Object_1432F6CA0_5*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal31, nLocal24))->p00, (void*)"Get Timestamp End Failed");
+                        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)(&pLocal30), 2, (void*)"pm_dx11::Device::FinalizeFence", ((Object_1432F6CA0_5*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal31, nLocal24))->p00, (void*)"Get Timestamp End Failed");
                     }
                     else
                     {

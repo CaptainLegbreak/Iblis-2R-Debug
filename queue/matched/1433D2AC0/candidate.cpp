@@ -69,11 +69,11 @@ int sub_00000001430C3AB0(int, int);   // 0x00000001430C3AB0
 int sub_00000001432B1720(int);   // 0x00000001432B1720
 bool sub_0000000143380160(int);   // 0x0000000143380160
 int sub_00000001433C7FD0(unsigned char);   // 0x00000001433C7FD0
-bool sub_00000001433C7FF0(unsigned char, unsigned char);   // 0x00000001433C7FF0
+bool pmAreCompatibleFormats(unsigned char, unsigned char);   // 0x00000001433C7FF0
 int sub_00000001433C8060(unsigned char);   // 0x00000001433C8060
 int sub_00000001433C8210(unsigned char);   // 0x00000001433C8210
 bool sub_00000001433C8840(Object_1433C8840*, unsigned char, unsigned char);   // 0x00000001433C8840
-int sub_00000001433CB450(unsigned char, int);   // 0x00000001433CB450
+int pmGetSliceCount(unsigned char, int);   // 0x00000001433CB450
 
 // 0x00000001433D2AC0
 bool sub_00000001433D2AC0(void* pArg1, Object_1433D2AC0_2* pArg2, Object_1433D2AC0* pArg3, Object_1433D2AC0_1* pArg4)
@@ -90,7 +90,7 @@ bool sub_00000001433D2AC0(void* pArg1, Object_1433D2AC0_2* pArg2, Object_1433D2A
     int nLocal8 = 1;
     int nLocal9 = pArg3->n1C >> pArg2->n04;
     unsigned int nLocal10 = ((Object_1433D2AC0_3*)sub_0000000140547730((Object_140547730*)(&nLocal9), (Object_140547730_1*)(&nLocal8)))->n00;
-    unsigned int nLocal11 = sub_00000001433CB450(pArg3->n00, pArg3->n20);
+    unsigned int nLocal11 = pmGetSliceCount(pArg3->n00, pArg3->n20);
     int nLocal12 = 1;
     int nLocal13 = pArg4->n14 >> pArg2->n18;
     unsigned int nLocal14 = ((Object_1433D2AC0_3*)sub_0000000140547730((Object_140547730*)(&nLocal13), (Object_140547730_1*)(&nLocal12)))->n00;
@@ -100,7 +100,7 @@ bool sub_00000001433D2AC0(void* pArg1, Object_1433D2AC0_2* pArg2, Object_1433D2A
     int nLocal18 = 1;
     int nLocal19 = pArg4->n1C >> pArg2->n18;
     unsigned int nLocal20 = ((Object_1433D2AC0_3*)sub_0000000140547730((Object_140547730*)(&nLocal19), (Object_140547730_1*)(&nLocal18)))->n00;
-    unsigned int nLocal21 = sub_00000001433CB450(pArg4->n00, pArg4->n20);
+    unsigned int nLocal21 = pmGetSliceCount(pArg4->n00, pArg4->n20);
     nLocal1 &= pArg2->n00 < nLocal11;
     nLocal1 &= pArg2->n04 < pArg3->n24;
     nLocal1 &= pArg2->n08 <= nLocal4;
@@ -114,7 +114,7 @@ bool sub_00000001433D2AC0(void* pArg1, Object_1433D2AC0_2* pArg2, Object_1433D2A
     nLocal1 &= pArg2->n28 <= nLocal4 - pArg2->n08;
     nLocal1 &= pArg2->n2C <= nLocal7 - pArg2->n0C;
     nLocal1 &= pArg2->n30 <= nLocal10 - pArg2->n10;
-    if (pArg3->n08 == pArg4->n08 || sub_00000001433C7FF0((unsigned char)pArg3->n08, (unsigned char)pArg4->n08))
+    if (pArg3->n08 == pArg4->n08 || pmAreCompatibleFormats((unsigned char)pArg3->n08, (unsigned char)pArg4->n08))
     {
         nLocal1 &= pArg2->n28 <= nLocal14 - pArg2->n1C;
         nLocal1 &= pArg2->n2C <= nLocal17 - pArg2->n20;

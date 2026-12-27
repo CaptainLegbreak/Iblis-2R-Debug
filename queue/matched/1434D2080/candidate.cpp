@@ -95,8 +95,8 @@ extern Class_1434DCD40 g_000000014B07A178;   // 0x000000014B07A178
 extern char g_0000000149AC20D8[];   // 0x0000000149AC20D8
 E8 sub_00000001434DD270(E8, E8);   // 0x00000001434DD270
 void* c_str(void*);   // 0x000000014033DC20
-void* sub_0000000140396840(void*);   // 0x0000000140396840
-bool sub_0000000140C613B0(void*);   // 0x0000000140C613B0
+void* data(void*);   // 0x0000000140396840
+bool empty(void*);   // 0x0000000140C613B0
 void* sub_00000001419B8230(void*);   // 0x00000001419B8230
 E8 sub_00000001434D2030(E8);   // 0x00000001434D2030
 // iblis: differs the classes the calls show
@@ -113,7 +113,7 @@ Archive_1434D2080* sub_0000000143502140(void*, Path_140384120, int, Archive_1434
 // iblis: differs the classes the calls show
 Archive_1434D2080* sub_0000000143503BA0(Path_140384120, Path_140384120, int, Archive_1434D2080*);   // 0x0000000143503BA0
 // iblis: differs the classes the calls show
-bool sub_000000014378E300(char*);   // 0x000000014378E300
+bool bcIsRootPath(char*);   // 0x000000014378E300
 bool sub_00000001437AE2F0(void*, void*, void*, unsigned char);   // 0x00000001437AE2F0
 // iblis: differs the classes the calls show
 
@@ -122,11 +122,11 @@ Archive_1434D2080* sub_00000001434D2080(Path_140384120 path, E8 eLocations, int 
 {
 #line 1055 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\ArchiveManager.cpp"
     BC_ASSERT_TEXT(!openDirAsArchive || parent != nullptr, "!openDirAsArchive || parent != nullptr");
-    if (sub_0000000140C613B0(&path))
+    if (empty(&path))
     {
         return nullptr;
     }
-    if (!parent && bSearch && !sub_000000014378E300((char*)sub_0000000140396840(&path)))
+    if (!parent && bSearch && !bcIsRootPath((char*)data(&path)))
     {
         for (Archive_1434D2080* pParent : g_000000014B07A178->t130)
         {

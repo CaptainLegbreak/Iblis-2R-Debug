@@ -146,7 +146,9 @@ void* sub_0000000142D8FC10(void*);   // 0x0000000142D8FC10
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs it takes any number of arguments after these
 void* sub_0000000143323350(Object_143323350*, void**);   // 0x0000000143323350
-unsigned char sub_0000000143353F60(Object_143353F60*, int, Object_143353F60_1*, Object_143353F60_2*, void*);   // 0x0000000143353F60
+namespace pm_dx12 { namespace DescriptorHeapAllocator {
+unsigned char Allocate(Object_143353F60*, int, Object_143353F60_1*, Object_143353F60_2*, void*);   // 0x0000000143353F60
+} }
 int sub_0000000143364990(unsigned char, unsigned char);   // 0x0000000143364990
 void sub_0000000143365B10(void*, void*);   // 0x0000000143365B10
 void* sub_000000014336E350(void*);   // 0x000000014336E350
@@ -155,8 +157,10 @@ void* sub_0000000143378AE0(void*, void*, void*);   // 0x0000000143378AE0
 void sub_000000014337F020(void*);   // 0x000000014337F020
 void sub_0000000143391A40(void*);   // 0x0000000143391A40
 
+namespace pm_dx12 { namespace Device { void* CreateRWTextureView(Object_14335E7B0_3* pArg1, void* pArg2, void* desc_, Object_14335E7B0_13* outRWTextureView); } }
+
 // 0x000000014335E7B0
-void* sub_000000014335E7B0(Object_14335E7B0_3* pArg1, void* pArg2, void* desc_, Object_14335E7B0_13* outRWTextureView)
+void* pm_dx12::Device::CreateRWTextureView(Object_14335E7B0_3* pArg1, void* pArg2, void* desc_, Object_14335E7B0_13* outRWTextureView)
 {
     Object_14335E7B0 desc;
     desc = *(Object_14335E7B0*)desc_;
@@ -170,7 +174,7 @@ void* sub_000000014335E7B0(Object_14335E7B0_3* pArg1, void* pArg2, void* desc_, 
     void* resource = pLocal2 ? pLocal2->p10 : 0;
     pLocal3->p10 = resource;
     Object_14335E7B0_7 uavGpuHandle;
-    if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n8F8), 1, (Object_143353F60_1*)(&pLocal3->p18), (Object_143353F60_2*)(&uavGpuHandle), sub_0000000142D8FC10(&desc.n20)))
+    if (!pm_dx12::DescriptorHeapAllocator::Allocate((Object_143353F60*)(&pArg1->n8F8), 1, (Object_143353F60_1*)(&pLocal3->p18), (Object_143353F60_2*)(&uavGpuHandle), sub_0000000142D8FC10(&desc.n20)))
     {
         void* pLocal9;
         void* pLocal8 = &pLocal9;
@@ -225,7 +229,7 @@ void* sub_000000014335E7B0(Object_14335E7B0_3* pArg1, void* pArg2, void* desc_, 
     void* pLocal14 = pLocal3->p18;
     ((Interface_14335E7B0*)pArg1->p68)->vf19(resource, 0, &uavDesc, pLocal14);
     Object_14335E7B0_10 tLocal15;
-    if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->nA00), 1, (Object_143353F60_1*)(&tLocal15.p08), (Object_143353F60_2*)(&pLocal3->n28), sub_0000000142D8FC10(&desc.n20)))
+    if (!pm_dx12::DescriptorHeapAllocator::Allocate((Object_143353F60*)(&pArg1->nA00), 1, (Object_143353F60_1*)(&tLocal15.p08), (Object_143353F60_2*)(&pLocal3->n28), sub_0000000142D8FC10(&desc.n20)))
     {
         void* pLocal16 = &tLocal15;
         LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateRWTextureView", ((Object_14335E7B0_8*)sub_000000014101D360((Object_14101D360*)pLocal16, 2))->p00, (void*)"AllocDescriptors Failed");

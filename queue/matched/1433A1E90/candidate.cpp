@@ -232,13 +232,25 @@ void sub_000000014337EA60(void*);   // 0x000000014337EA60
 void sub_000000014337FCE0(Object_14337FCE0**);   // 0x000000014337FCE0
 void* sub_0000000143391240(Object_143391240*);   // 0x0000000143391240
 void sub_000000014339D450(Object_14339D450*, void*, int);   // 0x000000014339D450
-void* sub_000000014339D510(Object_14339D510*, Object_14339D510_1*);   // 0x000000014339D510
-void* sub_000000014339E360(Object_14339E360*);   // 0x000000014339E360
+namespace pmD3DX12Residency { namespace Internal { namespace ResidencyManagerInternal {
+void* GetCurrentEvictionGracePeriod(Object_14339D510*, Object_14339D510_1*);   // 0x000000014339D510
+} } }
+namespace pmD3DX12Residency { namespace Internal { namespace LRUCache {
+void* GetResidentListHead(Object_14339E360*);   // 0x000000014339E360
+} } }
 void sub_000000014339E460(Object_14339E460*);   // 0x000000014339E460
-void sub_00000001433A06F0(Object_1433A06F0_1*, Object_1433A06F0*);   // 0x00000001433A06F0
-void sub_00000001433A0AF0(Object_1433A0AF0_1*, Object_1433A0AF0*);   // 0x00000001433A0AF0
-void sub_00000001433AE180(Object_1433AE180*, void**, void**, unsigned int*, long long, long long);   // 0x00000001433AE180
-void sub_00000001433AE280(Object_1433AE280*, long long, long long, void**, unsigned int*, void*);   // 0x00000001433AE280
+namespace pmD3DX12Residency { namespace Internal { namespace LRUCache {
+void MakeResident(Object_1433A06F0_1*, Object_1433A06F0*);   // 0x00000001433A06F0
+} } }
+namespace pmD3DX12Residency { namespace Internal { namespace LRUCache {
+void ObjectReferenced(Object_1433A0AF0_1*, Object_1433A0AF0*);   // 0x00000001433A0AF0
+} } }
+namespace pmD3DX12Residency { namespace Internal { namespace LRUCache {
+void TrimAgedAllocations(Object_1433AE180*, void**, void**, unsigned int*, long long, long long);   // 0x00000001433AE180
+} } }
+namespace pmD3DX12Residency { namespace Internal { namespace LRUCache {
+void TrimToSyncPointInclusive(Object_1433AE280*, long long, long long, void**, unsigned int*, void*);   // 0x00000001433AE280
+} } }
 void sub_00000001433AEB60(Object_1433AEB60*, void*);   // 0x00000001433AEB60
 extern "C" void* memset(void*, int, unsigned long long);
 
@@ -295,18 +307,18 @@ void sub_00000001433A1E90(Object_1433A1E90_2* pArg1, Object_1433A1E90_4* pWork)
         {
             ((long long*)tFrame1.pLocal2)[tFrame1.nLocal3] = (long long)tFrame1.pLocal12->p00;
             ++tFrame1.nLocal3;
-            sub_00000001433A06F0((Object_1433A06F0_1*)(&pArg1->nF0), (Object_1433A06F0*)tFrame1.pLocal12->p00);
+            pmD3DX12Residency::Internal::LRUCache::MakeResident((Object_1433A06F0_1*)(&pArg1->nF0), (Object_1433A06F0*)tFrame1.pLocal12->p00);
             tFrame1.nLocal8 += tFrame1.pLocal12->p00->n10;
         }
         tFrame1.pLocal12->p00->p18 = pWork->p00;
         tFrame1.pLocal12->p00->p20 = tFrame1.pLocal9;
-        sub_00000001433A0AF0((Object_1433A0AF0_1*)(&pArg1->nF0), (Object_1433A0AF0*)tFrame1.pLocal12->p00);
+        pmD3DX12Residency::Internal::LRUCache::ObjectReferenced((Object_1433A0AF0_1*)(&pArg1->nF0), (Object_1433A0AF0*)tFrame1.pLocal12->p00);
     }
     Object_1433A1E90_7 LocalMemory;
     memset(&LocalMemory, 0, 32);
     sub_000000014339D450((Object_14339D450*)pArg1, &LocalMemory, 0);
-    void* EvictionGracePeriod = sub_000000014339D510((Object_14339D510*)pArg1, (Object_14339D510_1*)(&LocalMemory));
-    sub_00000001433AE180((Object_1433AE180*)(&pArg1->nF0), (void**)tFrame1.pLocal1, (void**)tFrame1.pLocal4, &tFrame1.nLocal5, (long long)tFrame1.pLocal9, (long long)EvictionGracePeriod);
+    void* EvictionGracePeriod = pmD3DX12Residency::Internal::ResidencyManagerInternal::GetCurrentEvictionGracePeriod((Object_14339D510*)pArg1, (Object_14339D510_1*)(&LocalMemory));
+    pmD3DX12Residency::Internal::LRUCache::TrimAgedAllocations((Object_1433AE180*)(&pArg1->nF0), (void**)tFrame1.pLocal1, (void**)tFrame1.pLocal4, &tFrame1.nLocal5, (long long)tFrame1.pLocal9, (long long)EvictionGracePeriod);
     if (tFrame1.nLocal5)
     {
         ((Interface_1433A1E90*)pArg1->pC8)->vf35(tFrame1.nLocal5, tFrame1.pLocal4);
@@ -366,7 +378,7 @@ void sub_00000001433A1E90(Object_1433A1E90_2* pArg1, Object_1433A1E90_4* pWork)
             }
             if (tFrame1.nLocal23 < 0 || tFrame1.nLocal15 != tFrame1.nLocal3)
             {
-                tFrame1.pLocal25 = (Object_1433A1E90_10*)sub_000000014339E360((Object_14339E360*)(&pArg1->nF0));
+                tFrame1.pLocal25 = (Object_1433A1E90_10*)pmD3DX12Residency::Internal::LRUCache::GetResidentListHead((Object_14339E360*)(&pArg1->nF0));
                 tFrame1.pLocal1 = (Object_1433A1E90_12*)sub_0000000143391240((Object_143391240*)pArg1);
                 if (!tFrame1.pLocal25 || (void*)tFrame1.pLocal25->n18 >= pWork->p00 || !tFrame1.pLocal1)
                 {
@@ -396,7 +408,7 @@ void sub_00000001433A1E90(Object_1433A1E90_2* pArg1, Object_1433A1E90_4* pWork)
                     --tFrame1.nLocal28;
                 }
                 sub_00000001433AEB60((Object_1433AEB60*)pArg1, (void*)tFrame1.nLocal28);
-                sub_00000001433AE280((Object_1433AE280*)(&pArg1->nF0), (long long)((char*)tFrame1.pLocal17 + tFrame1.nLocal8), (long long)tFrame1.pLocal18, (void**)tFrame1.pLocal4, &tFrame1.nLocal5, (void*)tFrame1.nLocal28);
+                pmD3DX12Residency::Internal::LRUCache::TrimToSyncPointInclusive((Object_1433AE280*)(&pArg1->nF0), (long long)((char*)tFrame1.pLocal17 + tFrame1.nLocal8), (long long)tFrame1.pLocal18, (void**)tFrame1.pLocal4, &tFrame1.nLocal5, (void*)tFrame1.nLocal28);
                 ((Interface_1433A1E90*)pArg1->pC8)->vf35(tFrame1.nLocal5, tFrame1.pLocal4);
             }
             else

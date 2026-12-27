@@ -15,8 +15,10 @@ struct Object_1433C1400
 
 int bcAlignUp(int, int);   // 0x00000001410173A0
 
+namespace pm_dx12 { namespace Device { void* CalcSizeAlign(void* pArg1, Object_1433C1400* pArg2, Object_1433C1400_1* desc); } }
+
 // 0x00000001433C1400
-void* sub_00000001433C1400(void* pArg1, Object_1433C1400* pArg2, Object_1433C1400_1* desc)
+void* pm_dx12::Device::CalcSizeAlign(void* pArg1, Object_1433C1400* pArg2, Object_1433C1400_1* desc)
 {
     pArg2->p00 = (void*)(unsigned long long)(unsigned int)bcAlignUp(desc->n0C, 0x10000);
     pArg2->n08 = 0x10000;

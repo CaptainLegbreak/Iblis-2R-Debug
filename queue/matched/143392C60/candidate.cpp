@@ -108,7 +108,9 @@ int bcAlignUp(int, int);   // 0x00000001410173A0
 int pmGetFormatTypeFlags(int, int);   // 0x0000000142E80030
 int sub_00000001432B1720(int);   // 0x00000001432B1720
 int Format(Object_1432B3A10*);   // 0x00000001432B3A10
-int sub_00000001432B3BC0(Object_1432B3BC0*);   // 0x00000001432B3BC0
+namespace pmPackedTextureDesc {
+int MipLevels(Object_1432B3BC0*);   // 0x00000001432B3BC0
+}
 int sub_00000001433648C0(int, int, int);   // 0x00000001433648C0
 void sub_0000000143365CF0(void*, void*);   // 0x0000000143365CF0
 void sub_000000014339A0A0(void*);   // 0x000000014339A0A0
@@ -138,7 +140,7 @@ void sub_0000000143392C60(Object_143392C60_2* pArg1, Object_143392C60* srcTextur
     Object_143392C60_5 srcLocation;
     srcLocation.p00 = srcTexture->p10;
     srcLocation.n08 = 0;
-    srcLocation.n10 = sub_00000001433648C0(region->n0C, region->n08, sub_00000001432B3BC0((Object_1432B3BC0*)(&srcTexture->n18)));
+    srcLocation.n10 = sub_00000001433648C0(region->n0C, region->n08, pmPackedTextureDesc::MipLevels((Object_1432B3BC0*)(&srcTexture->n18)));
     Object_143392C60_6 dstLocation;
     dstLocation.p00 = dstBuffer->p10;
     dstLocation.n08 = 1;

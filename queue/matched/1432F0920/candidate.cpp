@@ -122,7 +122,9 @@ void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*
 int sub_00000001432B1720(int);   // 0x00000001432B1720
 bool sub_00000001432E99D0(Object_1432E99D0*);   // 0x00000001432E99D0
 // iblis: differs the caller takes one byte
-void* sub_00000001432F6BD0(Object_1432F6BD0*, void*, int);   // 0x00000001432F6BD0
+namespace pm_dx11 { namespace Device {
+void* MakeResult(Object_1432F6BD0*, void*, int);   // 0x00000001432F6BD0
+} }
 void sub_00000001432F6C30(void*, Object_1432F6C30*, void*);   // 0x00000001432F6C30
 void sub_00000001432FA510(void*, void*);   // 0x00000001432FA510
 void* sub_0000000143303580(Object_143303580*);   // 0x0000000143303580
@@ -140,8 +142,10 @@ int sub_00000001433C7FD0(unsigned char);   // 0x00000001433C7FD0
 
 extern int g_00000001481A0340[];   // 0x00000001481A0340
 
+namespace pm_dx11 { namespace Device { void* CreateRenderTargetView(Object_1432F0920_3* pArg1, void* pArg2, void* desc_, Object_1432F0920_11* outRenderTargetView); } }
+
 // 0x00000001432F0920
-void* sub_00000001432F0920(Object_1432F0920_3* pArg1, void* pArg2, void* desc_, Object_1432F0920_11* outRenderTargetView)
+void* pm_dx11::Device::CreateRenderTargetView(Object_1432F0920_3* pArg1, void* pArg2, void* desc_, Object_1432F0920_11* outRenderTargetView)
 {
     Object_1432F0920 desc;
     desc = *(Object_1432F0920*)desc_;
@@ -214,7 +218,7 @@ void* sub_00000001432F0920(Object_1432F0920_3* pArg1, void* pArg2, void* desc_, 
             if (nLocal14 < 0)
             {
                 void* pLocal15;
-                LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRenderTargetView", ((Object_1432F0920_9*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal15, nLocal14))->p00, (void*)"CreateDepthStencilView Failed");
+                LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRenderTargetView", ((Object_1432F0920_9*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal15, nLocal14))->p00, (void*)"CreateDepthStencilView Failed");
                 sub_0000000143322350(&guard);
                 return pArg2;
             }
@@ -271,7 +275,7 @@ void* sub_00000001432F0920(Object_1432F0920_3* pArg1, void* pArg2, void* desc_, 
             if (nLocal18 < 0)
             {
                 void* pLocal19;
-                LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRenderTargetView", ((Object_1432F0920_9*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal19, nLocal18))->p00, (void*)"CreateRenderTargetView Failed");
+                LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRenderTargetView", ((Object_1432F0920_9*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal19, nLocal18))->p00, (void*)"CreateRenderTargetView Failed");
                 sub_0000000143322350(&guard);
                 return pArg2;
             }

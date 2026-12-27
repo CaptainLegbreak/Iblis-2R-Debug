@@ -10,8 +10,10 @@ struct Object_143341990
 
 void* sub_00000001433098F0(void*, int);   // 0x00000001433098F0
 
+namespace pm_dx11 { namespace CmdListImpl { void Resolve(void* pArg1, void* srcView, void* dstView); } }
+
 // 0x0000000143341990
-void sub_0000000143341990(void* pArg1, void* srcView, void* dstView)
+void pm_dx11::CmdListImpl::Resolve(void* pArg1, void* srcView, void* dstView)
 {
     Object_143341990* cmd = (Object_143341990*)sub_00000001433098F0(pArg1, 11);
     cmd->p10 = srcView;

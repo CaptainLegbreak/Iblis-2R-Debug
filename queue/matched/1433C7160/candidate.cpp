@@ -8,8 +8,10 @@ struct Object_1433C7160
     virtual void Slot2();
 };
 
+namespace pm_dx12 { namespace Extension { void ReleaseDevice(void* pArg1, Object_1433C7160* device); } }
+
 // 0x00000001433C7160
-void sub_00000001433C7160(void* pArg1, Object_1433C7160* device)
+void pm_dx12::Extension::ReleaseDevice(void* pArg1, Object_1433C7160* device)
 {
     if (device)
     {

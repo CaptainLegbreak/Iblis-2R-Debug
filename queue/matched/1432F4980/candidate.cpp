@@ -23,7 +23,9 @@ struct Object_1432F4980
 
 void sub_00000001432CF8C0(void*, void*);   // 0x00000001432CF8C0
 // iblis: differs this caller does not show the class behind the pointer
-void sub_00000001432F82C0(void*, void*);   // 0x00000001432F82C0
+namespace pm_dx11 { namespace Device {
+void DestroySwapChainResources(void*, void*);   // 0x00000001432F82C0
+} }
 void sub_0000000143301150(void*, void*);   // 0x0000000143301150
 
 // 0x00000001432F4980
@@ -32,7 +34,7 @@ void sub_00000001432F4980(Object_1432F4980_1* pArg1, Object_1432F4980* pArg2)
     Object_1432F4980* pLocal1 = pArg2;
     if (pLocal1)
     {
-        sub_00000001432F82C0(pArg1, pLocal1);
+        pm_dx11::Device::DestroySwapChainResources(pArg1, pLocal1);
         sub_00000001432CF8C0(pArg1->p20->p28, &pLocal1->n10);
         sub_0000000143301150(pArg1->p10, pLocal1);
     }

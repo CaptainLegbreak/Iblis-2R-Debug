@@ -107,10 +107,13 @@ int bcAlignUp(int, int);   // 0x00000001410173A0
 int pmGetFormatTypeFlags(int, int);   // 0x0000000142E80030
 int sub_00000001432B1720(int);   // 0x00000001432B1720
 int Format(Object_1432B3A10*);   // 0x00000001432B3A10
-int sub_00000001432B3BC0(Object_1432B3BC0*);   // 0x00000001432B3BC0
+namespace pmPackedTextureDesc {
+int MipLevels(Object_1432B3BC0*);   // 0x00000001432B3BC0
+}
 int sub_00000001433648C0(int, int, int);   // 0x00000001433648C0
 void sub_0000000143365CF0(void*, void*);   // 0x0000000143365CF0
 void sub_000000014339A0A0(void*);   // 0x000000014339A0A0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001433B33D0(void*);   // 0x00000001433B33D0
 int sub_00000001433C7FD0(unsigned char);   // 0x00000001433C7FD0
 int sub_00000001433C8060(unsigned char);   // 0x00000001433C8060
@@ -136,11 +139,11 @@ void sub_00000001433928C0(Object_1433928C0_2* pArg1, Object_1433928C0* pArg2, Ob
     Object_1433928C0_5 tLocal7;
     tLocal7.p00 = pLocal1->p10;
     tLocal7.n08 = 0;
-    tLocal7.n10 = sub_00000001433648C0(pArg4->n04, pArg4->n00, sub_00000001432B3BC0((Object_1432B3BC0*)(&pLocal1->n18)));
+    tLocal7.n10 = sub_00000001433648C0(pArg4->n04, pArg4->n00, pmPackedTextureDesc::MipLevels((Object_1432B3BC0*)(&pLocal1->n18)));
     Object_1433928C0_6 tLocal8;
     tLocal8.p00 = pLocal2->p10;
     tLocal8.n08 = 0;
-    tLocal8.n10 = sub_00000001433648C0(pArg4->n18, pArg4->n14, sub_00000001432B3BC0((Object_1432B3BC0*)(&pLocal2->n18)));
+    tLocal8.n10 = sub_00000001433648C0(pArg4->n18, pArg4->n14, pmPackedTextureDesc::MipLevels((Object_1432B3BC0*)(&pLocal2->n18)));
     Object_1433928C0_7 tLocal9;
     tLocal9.n00 = pArg4->n08;
     tLocal9.n04 = pArg4->n0C;

@@ -53,7 +53,9 @@ struct Interface_1433540C0
     virtual void* vf1(int, int);
 };
 
-unsigned char sub_0000000143353F60(Object_143353F60*, int, Object_143353F60_1*, Object_143353F60_2*, void*);   // 0x0000000143353F60
+namespace pm_dx12 { namespace DescriptorHeapAllocator {
+unsigned char Allocate(Object_143353F60*, int, Object_143353F60_1*, Object_143353F60_2*, void*);   // 0x0000000143353F60
+} }
 void* sub_0000000143377570(void*);   // 0x0000000143377570
 void sub_0000000143377580(void*, void*);   // 0x0000000143377580
 void* sub_000000014337BED0(void*, void*);   // 0x000000014337BED0
@@ -61,8 +63,10 @@ bool sub_0000000143396A60(void*);   // 0x0000000143396A60
 void* sub_00000001433A1BC0(Object_1433A1BC0*);   // 0x00000001433A1BC0
 void sub_00000001433A2A40(Object_1433A2A40*, void**);   // 0x00000001433A2A40
 
+namespace pm_dx12 { namespace DescriptorHeapAllocator { void* AllocatePage(Object_1433540C0* pArg1, int reqSize); } }
+
 // 0x00000001433540C0
-void* sub_00000001433540C0(Object_1433540C0* pArg1, int reqSize)
+void* pm_dx12::DescriptorHeapAllocator::AllocatePage(Object_1433540C0* pArg1, int reqSize)
 {
     int pagesCount = (unsigned int)(reqSize + pArg1->n80 - 1) / (unsigned int)pArg1->n80;
     unsigned int size = pagesCount * pArg1->n80;
@@ -103,7 +107,7 @@ void* sub_00000001433540C0(Object_1433540C0* pArg1, int reqSize)
             page->p30 = 0;
             page->n44 = 0;
         }
-        if (!sub_0000000143353F60((Object_143353F60*)pArg1, size, (Object_143353F60_1*)(&page->p10), (Object_143353F60_2*)(&page->n20), (void*)"DescriptorMemoryStreamPage"))
+        if (!pm_dx12::DescriptorHeapAllocator::Allocate((Object_143353F60*)pArg1, size, (Object_143353F60_1*)(&page->p10), (Object_143353F60_2*)(&page->n20), (void*)"DescriptorMemoryStreamPage"))
         {
             sub_00000001433A2A40((Object_1433A2A40*)(&pArg1->nE8), (void**)page);
             return 0;

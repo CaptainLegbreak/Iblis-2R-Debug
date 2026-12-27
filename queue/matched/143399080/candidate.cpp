@@ -23,15 +23,21 @@ struct Object_143399080_1
     void* p28;                          // 0x28
 };
 
-void sub_00000001433A0370(Object_1433A0370_1*, Object_1433A0370*);   // 0x00000001433A0370
-void sub_00000001433A38C0(Object_1433A38C0*);   // 0x00000001433A38C0
+namespace pmD3DX12Residency { namespace Internal {
+void InsertTailList(Object_1433A0370_1*, Object_1433A0370*);   // 0x00000001433A0370
+} }
+namespace pmD3DX12Residency { namespace Internal {
+void RemoveEntryList(Object_1433A38C0*);   // 0x00000001433A38C0
+} }
+
+namespace pmD3DX12Residency { namespace Internal { namespace LRUCache { void Evict(Object_143399080_1* pArg1, Object_143399080* pObject); } } }
 
 // 0x0000000143399080
-void sub_0000000143399080(Object_143399080_1* pArg1, Object_143399080* pObject)
+void pmD3DX12Residency::Internal::LRUCache::Evict(Object_143399080_1* pArg1, Object_143399080* pObject)
 {
     pObject->n00 = 1;
-    sub_00000001433A38C0((Object_1433A38C0*)(&pObject->n30));
-    sub_00000001433A0370((Object_1433A0370_1*)(&pArg1->n10), (Object_1433A0370*)(&pObject->n30));
+    pmD3DX12Residency::Internal::RemoveEntryList((Object_1433A38C0*)(&pObject->n30));
+    pmD3DX12Residency::Internal::InsertTailList((Object_1433A0370_1*)(&pArg1->n10), (Object_1433A0370*)(&pObject->n30));
     --pArg1->n20;
     pArg1->p28 = (void*)((char*)pArg1->p28 - (char*)pObject->p10);
     ++pArg1->n24;

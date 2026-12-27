@@ -14,8 +14,10 @@ struct Object_143329940
     unsigned int n20;                       // 0x20
 };
 
+namespace pmReplayList { void Advance(Object_143329940* pArg1, int nArg2); }
+
 // 0x0000000143329940
-void sub_0000000143329940(Object_143329940* pArg1, int nArg2)
+void pmReplayList::Advance(Object_143329940* pArg1, int nArg2)
 {
     pArg1->n20 += nArg2;
     if (pArg1->n20 >= pArg1->p18->n08)

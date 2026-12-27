@@ -20,8 +20,10 @@ struct Interface_143362860
 };
 
 
+namespace pm_dx12 { namespace Device { void GetFenceValue(void* pArg1, void* gpuFence_); } }
+
 // 0x0000000143362860
-void sub_0000000143362860(void* pArg1, void* gpuFence_)
+void pm_dx12::Device::GetFenceValue(void* pArg1, void* gpuFence_)
 {
     Object_143362860* gpuFence = (Object_143362860*)gpuFence_;
     void* d3dFence = gpuFence->p10;

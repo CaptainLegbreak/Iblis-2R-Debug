@@ -103,7 +103,9 @@ int pmGetFormatTypeFlags(int, int);   // 0x0000000142E80030
 int sub_00000001430C3A80(int);   // 0x00000001430C3A80
 int sub_00000001430C3AB0(int, int);   // 0x00000001430C3AB0
 int sub_00000001432B1720(int);   // 0x00000001432B1720
-void sub_00000001432B3BE0(Object_1432B3BE0*, Object_1432B3BE0_1*);   // 0x00000001432B3BE0
+namespace pmPackedTextureDesc {
+void Pack(Object_1432B3BE0*, Object_1432B3BE0_1*);   // 0x00000001432B3BE0
+}
 void* sub_000000014331B0A0(void*, void*, void*);   // 0x000000014331B0A0
 void sub_0000000143362DD0(void*, Target_143362DD0*, char const*);   // 0x0000000143362DD0
 int sub_0000000143364E40(unsigned char, unsigned char);   // 0x0000000143364E40
@@ -127,7 +129,7 @@ void* sub_000000014335F8E0(Object_14335F8E0* pArg1, Object_14335F8E0_6* pArg2, O
     Object_14335F8E0_1 guard;
     Object_14335F8E0_2 tLocal3;
     sub_0000000143377200(&guard, sub_0000000143378E70(&tLocal3, pArg1, &texture));
-    sub_00000001432B3BE0((Object_1432B3BE0*)(&texture->n18), (Object_1432B3BE0_1*)desc);
+    pmPackedTextureDesc::Pack((Object_1432B3BE0*)(&texture->n18), (Object_1432B3BE0_1*)desc);
     Object_14335F8E0_4 textureLayout;
     Object_143363630_1(&textureLayout);
     void* pLocal5;

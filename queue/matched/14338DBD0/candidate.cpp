@@ -10,10 +10,12 @@ struct Object_14338DBD0
     unsigned char n58;                      // 0x58
 };
 
-void sub_0000000143354060(void*, Object_143354060*);   // 0x0000000143354060
+namespace pm_dx12 { namespace DescriptorHeapAllocator {
+void Free(void*, Object_143354060*);   // 0x0000000143354060
+} }
 
 // 0x000000014338DBD0
 void sub_000000014338DBD0(Object_14338DBD0* pArg1)
 {
-    sub_0000000143354060(pArg1->p18, (Object_143354060*)(&pArg1->n58));
+    pm_dx12::DescriptorHeapAllocator::Free(pArg1->p18, (Object_143354060*)(&pArg1->n58));
 }

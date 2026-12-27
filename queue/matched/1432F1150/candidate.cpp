@@ -164,8 +164,10 @@ extern char g_00000001481A0AD0[];   // 0x00000001481A0AD0
 extern char g_00000001481A0B30[];   // 0x00000001481A0B30
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 bool sub_000000014101F7F0(unsigned char*);   // 0x000000014101F7F0
-void sub_00000001432F8BB0(void*, void*, void*, void*);   // 0x00000001432F8BB0
+namespace pm_dx11 { namespace Device {
+void CreateSampler(void*, void*, void*, void*);   // 0x00000001432F8BB0
 // iblis: differs the types here are placeholders, and the code is the same
+} }
 void* sub_0000000143303600(void*, void*);   // 0x0000000143303600
 void* sub_0000000143303C30(Object_14334D610*, void*, long long);   // 0x0000000143303C30
 void* sub_0000000143303D70(Object_14334D610*, void*, long long);   // 0x0000000143303D70
@@ -339,7 +341,7 @@ void* sub_00000001432F1150(Object_1432F1150_3* pArg1, Object_1432F1150_17* pArg2
         pLocal21->n00 = samplerDesc->n28;
         pLocal21->n04 = samplerDesc->n2C;
         void* r;
-        sub_00000001432F8BB0(pArg1, &r, samplerDesc, &pLocal21->n08);
+        pm_dx11::Device::CreateSampler(pArg1, &r, samplerDesc, &pLocal21->n08);
         if (!sub_000000014101F7F0((unsigned char*)(&r)))
         {
             pArg2->p00 = r;

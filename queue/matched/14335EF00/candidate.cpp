@@ -55,12 +55,14 @@ void* LogFmt(void*, void*, unsigned char, void*, void*, void*, ...);   // 0x0000
 void* sub_000000014332CB10(void*);   // 0x000000014332CB10
 int sub_0000000143348FC0(void*);   // 0x0000000143348FC0
 void* sub_000000014336E630(void*);   // 0x000000014336E630
-void* sub_000000014338F640(unsigned int, void**);   // 0x000000014338F640
+void* ComputeRegisterRange(unsigned int, void**);   // 0x000000014338F640
 void sub_00000001433B8340(void*, void*);   // 0x00000001433B8340
 // iblis: differs the types here are placeholders, and the code is the same
 
+namespace pm_dx12 { namespace Device { void* CreateShader(Object_14335EF00_2* pArg1, Object_14101D360* pArg2, Object_14335EF00_1* desc, Object_14335EF00_3** pArg4, void* fnShaderDataRelease); } }
+
 // 0x000000014335EF00
-void* sub_000000014335EF00(Object_14335EF00_2* pArg1, Object_14101D360* pArg2, Object_14335EF00_1* desc, Object_14335EF00_3** pArg4, void* fnShaderDataRelease)
+void* pm_dx12::Device::CreateShader(Object_14335EF00_2* pArg1, Object_14101D360* pArg2, Object_14335EF00_1* desc, Object_14335EF00_3** pArg4, void* fnShaderDataRelease)
 {
     Object_14335EF00* header = desc->p08;
     if (header->n00 != 3)
@@ -72,13 +74,13 @@ void* sub_000000014335EF00(Object_14335EF00_2* pArg1, Object_14101D360* pArg2, O
     }
     Object_14335EF00_3* shader = (Object_14335EF00_3*)sub_000000014336E630(pArg1->p10);
     shader->n10 = desc->n01;
-    void* pLocal5 = sub_000000014338F640(1, (void**)(&header->n28));
+    void* pLocal5 = ComputeRegisterRange(1, (void**)(&header->n28));
     shader->ap14[0] = pLocal5;
-    void* pLocal6 = sub_000000014338F640(1, (void**)(&header->n08));
+    void* pLocal6 = ComputeRegisterRange(1, (void**)(&header->n08));
     shader->ap14[2] = pLocal6;
-    void* pLocal7 = sub_000000014338F640(2, (void**)(&header->n10));
+    void* pLocal7 = ComputeRegisterRange(2, (void**)(&header->n10));
     shader->ap14[1] = pLocal7;
-    void* pLocal8 = sub_000000014338F640(1, (void**)(&header->n20));
+    void* pLocal8 = ComputeRegisterRange(1, (void**)(&header->n20));
     shader->ap14[3] = pLocal8;
     shader->p38 = sub_000000014332CB10(&header->n30);
     shader->p40 = (void*)(unsigned long long)(unsigned int)sub_0000000143348FC0(&header->n30);

@@ -20,7 +20,7 @@ struct Object_1434E98E0_1
 };
 
 bool sub_00000001434E94E0(void*);   // 0x00000001434E94E0
-int sub_00000001434EF480(void*, unsigned int, int*, int);   // 0x00000001434EF480
+int SFileSetFilePointer(void*, unsigned int, int*, int);   // 0x00000001434EF480
 
 // 0x00000001434E98E0
 void* sub_00000001434E98E0(Object_1434E98E0_1* pArg1, void* pArg2, void* pArg3)
@@ -28,6 +28,6 @@ void* sub_00000001434E98E0(Object_1434E98E0_1* pArg1, void* pArg2, void* pArg3)
 #line 507 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp"
     D2_ASSERT_TEXT(sub_00000001434E94E0((char*)pArg1 - 8), "is_open()");
     void* pLocal1 = ((void* (*)(void*, void*, void*))((Object_1434E98E0*)*(long long*)((char*)pArg1 + -8))->p08)((char*)pArg1 - 8, pArg2, pArg3);
-    sub_00000001434EF480(pArg1->p10, -*(int*)((char*)&pLocal1 + 0), 0, 1);
+    SFileSetFilePointer(pArg1->p10, -*(int*)((char*)&pLocal1 + 0), 0, 1);
     return pLocal1;
 }

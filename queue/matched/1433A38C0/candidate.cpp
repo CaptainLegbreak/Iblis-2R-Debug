@@ -13,8 +13,10 @@ struct Object_1433A38C0
     Object_1433A38C0_1** p08;               // 0x08
 };
 
+namespace pmD3DX12Residency { namespace Internal { void RemoveEntryList(Object_1433A38C0* pEntry); } }
+
 // 0x00000001433A38C0
-void sub_00000001433A38C0(Object_1433A38C0* pEntry)
+void pmD3DX12Residency::Internal::RemoveEntryList(Object_1433A38C0* pEntry)
 {
     *pEntry->p08 = pEntry->p00;
     pEntry->p00->p08 = pEntry->p08;

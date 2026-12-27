@@ -18,7 +18,10 @@ struct Object_1433A2AD0
     int n48;                                // 0x48
 };
 
-void* sub_00000001433540C0(void*, int);   // 0x00000001433540C0
+namespace pm_dx12 { namespace DescriptorHeapAllocator {
+void* AllocatePage(void*, int);   // 0x00000001433540C0
+// iblis: differs the types here are placeholders, and the code is the same
+} }
 void sub_00000001433A2AD0(Object_1433A2AD0_1*, Object_1433A2AD0*);   // 0x00000001433A2AD0
 
 // 0x0000000143354680
@@ -31,7 +34,7 @@ bool sub_0000000143354680(Object_143354680* pArg1, unsigned int nArg2)
     }
     if (!pArg1->p10)
     {
-        pArg1->p10 = (Object_1433A2AD0*)sub_00000001433540C0(pArg1->p18, nArg2);
+        pArg1->p10 = (Object_1433A2AD0*)pm_dx12::DescriptorHeapAllocator::AllocatePage(pArg1->p18, nArg2);
         if (!pArg1->p10)
             return false;
     }

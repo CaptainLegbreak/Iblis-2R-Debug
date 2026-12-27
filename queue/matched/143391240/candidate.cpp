@@ -17,9 +17,13 @@ void sub_00000001409A5810(void*, void*);   // 0x00000001409A5810
 void* sub_000000014337DC80(void*, void*);   // 0x000000014337DC80
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014337FCE0(Object_14337FCE0**);   // 0x000000014337FCE0
-bool sub_00000001433A04F0(void*);   // 0x00000001433A04F0
+namespace pmD3DX12Residency { namespace Internal { namespace DeviceWideSyncPoint {
+bool IsCompleted(void*);   // 0x00000001433A04F0
 // iblis: differs the types here are placeholders, and the code is the same
-bool sub_00000001433A0600(Object_1433A0600*);   // 0x00000001433A0600
+} } }
+namespace pmD3DX12Residency { namespace Internal {
+bool IsListEmpty(Object_1433A0600*);   // 0x00000001433A0600
+} }
 void* sub_00000001433A3900(void**);   // 0x00000001433A3900
 
 // 0x0000000143391240
@@ -27,10 +31,10 @@ void* sub_0000000143391240(Object_143391240* pArg1)
 {
     void* Lock;
     sub_000000014337DC80(&Lock, &pArg1->n20);
-    while (!sub_00000001433A0600((Object_1433A0600*)(&pArg1->p98)))
+    while (!pmD3DX12Residency::Internal::IsListEmpty((Object_1433A0600*)(&pArg1->p98)))
     {
         void* pPoint = (char*)pArg1->p98 - 16;
-        if (sub_00000001433A04F0(pPoint))
+        if (pmD3DX12Residency::Internal::DeviceWideSyncPoint::IsCompleted(pPoint))
         {
             sub_00000001433A3900(&pArg1->p98);
             sub_00000001409A5810(pArg1->pC0, pPoint);

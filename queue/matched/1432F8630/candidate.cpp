@@ -102,7 +102,9 @@ struct Interface_1432F8630
 
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs it takes any number of arguments after these
-void* sub_00000001432F6BD0(Object_1432F6BD0*, void*, int);   // 0x00000001432F6BD0
+namespace pm_dx11 { namespace Device {
+void* MakeResult(Object_1432F6BD0*, void*, int);   // 0x00000001432F6BD0
+} }
 void* sub_0000000143323970(void*, void*);   // 0x0000000143323970
 void* sub_000000014334FD80(void*);   // 0x000000014334FD80
 bool sub_0000000143350800(void*);   // 0x0000000143350800
@@ -111,8 +113,10 @@ void sub_0000000143351C30(void*, void*);   // 0x0000000143351C30
 
 extern int g_00000001481A0340[];   // 0x00000001481A0340
 
+namespace pm_dx11 { namespace Device { void* CreateStagingTexture(Object_1432F8630_6* pArg1, Object_1432F8630_2* cmdPool, unsigned char type, unsigned char format, Object_1432F8630_1* extent, unsigned char writeAccess); } }
+
 // 0x00000001432F8630
-void* sub_00000001432F8630(Object_1432F8630_6* pArg1, Object_1432F8630_2* cmdPool, unsigned char type, unsigned char format, Object_1432F8630_1* extent, unsigned char writeAccess)
+void* pm_dx11::Device::CreateStagingTexture(Object_1432F8630_6* pArg1, Object_1432F8630_2* cmdPool, unsigned char type, unsigned char format, Object_1432F8630_1* extent, unsigned char writeAccess)
 {
     Object_1432F8630 key;
     key.p00 = 0;
@@ -162,7 +166,7 @@ void* sub_00000001432F8630(Object_1432F8630_6* pArg1, Object_1432F8630_2* cmdPoo
             {
                     void* pLocal8;
                     void* pLocal9;
-                LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)(&pLocal8), 2, (void*)"pm_dx11::Device::CreateStagingTexture", ((Object_1432F8630_7*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal9, hr))->p00, (void*)"CreateTexture1D Failed");
+                LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)(&pLocal8), 2, (void*)"pm_dx11::Device::CreateStagingTexture", ((Object_1432F8630_7*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal9, hr))->p00, (void*)"CreateTexture1D Failed");
             }
             break;
         }
@@ -184,7 +188,7 @@ void* sub_00000001432F8630(Object_1432F8630_6* pArg1, Object_1432F8630_2* cmdPoo
             {
                     void* pLocal13;
                     void* pLocal12;
-                LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)(&pLocal12), 2, (void*)"pm_dx11::Device::CreateStagingTexture", ((Object_1432F8630_7*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal13, hr))->p00, (void*)"CreateTexture3D Failed");
+                LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)(&pLocal12), 2, (void*)"pm_dx11::Device::CreateStagingTexture", ((Object_1432F8630_7*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal13, hr))->p00, (void*)"CreateTexture3D Failed");
             }
             break;
         }
@@ -207,7 +211,7 @@ void* sub_00000001432F8630(Object_1432F8630_6* pArg1, Object_1432F8630_2* cmdPoo
             {
                     void* pLocal17;
                     void* pLocal16;
-                LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)(&pLocal16), 2, (void*)"pm_dx11::Device::CreateStagingTexture", ((Object_1432F8630_7*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal17, hr))->p00, (void*)"CreateTexture2D Failed");
+                LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)(&pLocal16), 2, (void*)"pm_dx11::Device::CreateStagingTexture", ((Object_1432F8630_7*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal17, hr))->p00, (void*)"CreateTexture2D Failed");
             }
         }
         }

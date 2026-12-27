@@ -13,7 +13,9 @@ struct Object_14337D1D0
     void* p28;                          // 0x28
 };
 
-void sub_00000001433A00D0(Object_1433A00D0*);   // 0x00000001433A00D0
+namespace pmD3DX12Residency { namespace Internal {
+void InitializeListHead(Object_1433A00D0*);   // 0x00000001433A00D0
+} }
 
 // 0x000000014337D1D0
 void* sub_000000014337D1D0(Object_14337D1D0* pArg1)
@@ -21,7 +23,7 @@ void* sub_000000014337D1D0(Object_14337D1D0* pArg1)
     pArg1->n20 = 0;
     pArg1->n24 = 0;
     pArg1->p28 = 0;
-    sub_00000001433A00D0((Object_1433A00D0*)(&pArg1->n00));
-    sub_00000001433A00D0((Object_1433A00D0*)(&pArg1->n10));
+    pmD3DX12Residency::Internal::InitializeListHead((Object_1433A00D0*)(&pArg1->n00));
+    pmD3DX12Residency::Internal::InitializeListHead((Object_1433A00D0*)(&pArg1->n10));
     return pArg1;
 }

@@ -10,8 +10,10 @@ struct Object_143365220
 };
 
 
+namespace pm_dx12 { void InitAliasingBarrier(Object_143365220* barrier, void* pArg2, void* pArg3); }
+
 // 0x0000000143365220
-void sub_0000000143365220(Object_143365220* barrier, void* pArg2, void* pArg3)
+void pm_dx12::InitAliasingBarrier(Object_143365220* barrier, void* pArg2, void* pArg3)
 {
     barrier->n00 = 1;
     barrier->n04 = 0;

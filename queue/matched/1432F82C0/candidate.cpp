@@ -41,8 +41,10 @@ struct Object_1432F82C0
     Object_1432F82C0_4* p130;               // 0x130
 };
 
+namespace pm_dx11 { namespace Device { void DestroySwapChainResources(void* pArg1, void* swapChain); } }
+
 // 0x00000001432F82C0
-void sub_00000001432F82C0(void* pArg1, void* swapChain)
+void pm_dx11::Device::DestroySwapChainResources(void* pArg1, void* swapChain)
 {
     if (((Object_1432F82C0*)swapChain)->pA8)
     {

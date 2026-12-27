@@ -8,10 +8,13 @@ struct Object_1433549B0
     void* p20;                              // 0x20
 };
 
-void sub_0000000143354060(void*, void*);   // 0x0000000143354060
+namespace pm_dx12 { namespace DescriptorHeapAllocator {
+void Free(void*, void*);   // 0x0000000143354060
+// iblis: differs the types here are placeholders, and the code is the same
+} }
 
 // 0x00000001433549B0
 void sub_00000001433549B0(Object_1433549B0* pArg1)
 {
-    sub_0000000143354060(pArg1->p20, &pArg1->n00);
+    pm_dx12::DescriptorHeapAllocator::Free(pArg1->p20, &pArg1->n00);
 }

@@ -134,7 +134,10 @@ bool sub_0000000140388CB0(long long, long long);   // 0x0000000140388CB0
 void* sub_00000001403EE5A0();   // 0x00000001403EE5A0
 void* sub_000000014068D970(void*, void*);   // 0x000000014068D970
 void* sub_0000000140A26B90(void*, void*);   // 0x0000000140A26B90
-void sub_00000001432F6CA0(void*, void*);   // 0x00000001432F6CA0
+namespace pm_dx11 { namespace Device {
+void FinalizeFence(void*, void*);   // 0x00000001432F6CA0
+// iblis: differs the types here are placeholders, and the code is the same
+} }
 void sub_0000000143320F30(void*, void*);   // 0x0000000143320F30
 // iblis: differs the object is seen here through a placeholder type of this unit
 void sub_0000000143322D60(void*);   // 0x0000000143322D60
@@ -143,6 +146,7 @@ void* sub_0000000143323C30(void*);   // 0x0000000143323C30
 void sub_0000000143323E20(void*);   // 0x0000000143323E20
 void* sub_000000014334FFF0(void*, void*);   // 0x000000014334FFF0
 void sub_00000001433500D0(void*);   // 0x00000001433500D0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143350920(void*, void*);   // 0x0000000143350920
 void* sub_0000000143350D10(void*, void*, Object_143350D10_2*);   // 0x0000000143350D10
 void* sub_0000000143352DA0(void*);   // 0x0000000143352DA0
@@ -184,7 +188,7 @@ void* sub_00000001432F9950(Object_1432F9950* pArg1, Object_1432F9950_1* pArg2, u
             }
             else
             {
-                sub_00000001432F6CA0(pArg1, pLocal9);
+                pm_dx11::Device::FinalizeFence(pArg1, pLocal9);
                 void* pLocal12;
                 sub_0000000140A26B90(&pLocal12, &pArg1->n548);
                 pLocal9->n18 = nLocal11 >= 0 ? 2 : 3;

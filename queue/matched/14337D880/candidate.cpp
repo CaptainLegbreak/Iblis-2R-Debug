@@ -58,7 +58,9 @@ extern char g_000000014B0797B8[];   // 0x000000014B0797B8
 void* sub_000000014337CE50(Object_14337CE50*);   // 0x000000014337CE50
 void* sub_000000014337D0A0(Object_14337D0A0*, void*);   // 0x000000014337D0A0
 void* sub_000000014337D1D0(Object_14337D1D0*);   // 0x000000014337D1D0
-void sub_00000001433A00D0(Object_1433A00D0*);   // 0x00000001433A00D0
+namespace pmD3DX12Residency { namespace Internal {
+void InitializeListHead(Object_1433A00D0*);   // 0x00000001433A00D0
+} }
 
 // 0x000000014337D880
 void* sub_000000014337D880(Object_14337D880* pArg1, void* pSyncManagerIn)
@@ -90,8 +92,8 @@ void* sub_000000014337D880(Object_14337D880* pArg1, void* pSyncManagerIn)
     pArg1->f190 = 0.699999988f;
     pArg1->n194 = 6;
     pArg1->p1A0 = pSyncManagerIn;
-    sub_00000001433A00D0((Object_1433A00D0*)(&pArg1->n60));
-    sub_00000001433A00D0((Object_1433A00D0*)(&pArg1->n98));
+    pmD3DX12Residency::Internal::InitializeListHead((Object_1433A00D0*)(&pArg1->n60));
+    pmD3DX12Residency::Internal::InitializeListHead((Object_1433A00D0*)(&pArg1->n98));
     pArg1->p198 = (void*)_InterlockedIncrement64((volatile long long*)g_000000014B0797B8);
     return pArg1;
 }

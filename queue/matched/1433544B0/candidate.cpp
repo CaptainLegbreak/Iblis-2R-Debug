@@ -27,7 +27,9 @@ struct Object_1433544B0
     unsigned char nE8;                      // 0xE8
 };
 
-void sub_0000000143354060(void*, Object_143354060*);   // 0x0000000143354060
+namespace pm_dx12 { namespace DescriptorHeapAllocator {
+void Free(void*, Object_143354060*);   // 0x0000000143354060
+} }
 void* sub_0000000143377570(void*);   // 0x0000000143377570
 void* sub_000000014337BED0(void*, void*);   // 0x000000014337BED0
 bool sub_0000000143396A60(void*);   // 0x0000000143396A60
@@ -44,7 +46,7 @@ void sub_00000001433544B0(Object_1433544B0* pArg1)
     while (!sub_0000000143396A60(&pages))
     {
         Object_1433544B0_1* page = (Object_1433544B0_1*)sub_00000001433A1BC0(&pages);
-        sub_0000000143354060(pArg1, (Object_143354060*)(&page->t10));
+        pm_dx12::DescriptorHeapAllocator::Free(pArg1, (Object_143354060*)(&page->t10));
         Object_1433544B0_2 tLocal3 = {};
         page->t10 = tLocal3;
         Object_1433544B0_3 tLocal4 = {};

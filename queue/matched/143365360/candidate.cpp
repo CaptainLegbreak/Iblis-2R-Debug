@@ -3,8 +3,10 @@
 int sub_0000000143380740(int);   // 0x0000000143380740
 int sub_00000001433807A0(int, int);   // 0x00000001433807A0
 
+namespace pm_dx12 { int GetRaytracingGeometryFlags(int flags); }
+
 // 0x0000000143365360
-int sub_0000000143365360(int flags)
+int pm_dx12::GetRaytracingGeometryFlags(int flags)
 {
     int d3dFlags = 0;
     if (sub_0000000143380740(sub_00000001433807A0(flags, 1)))

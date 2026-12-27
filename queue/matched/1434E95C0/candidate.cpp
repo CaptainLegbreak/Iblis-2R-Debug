@@ -17,7 +17,7 @@ struct Object_1434E95C0
 };
 
 bool sub_00000001434E94E0(void*);   // 0x00000001434E94E0
-int sub_00000001434ED9E0(void*, void*, int, void*);   // 0x00000001434ED9E0
+int SFileOpenFileEx(void*, void*, int, void*);   // 0x00000001434ED9E0
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001434FA0C0(void*, void*);   // 0x00000001434FA0C0
 
@@ -27,5 +27,5 @@ bool sub_00000001434E95C0(Object_1434E95C0* pArg1, void* archive, void* filename
 #line 453 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp"
     D2_ASSERT_TEXT(!sub_00000001434E94E0(pArg1), "!is_open()");
     sub_00000001434FA0C0(&pArg1->n20, filename);
-    return sub_00000001434ED9E0(archive, filename, flags, &pArg1->n18) != 0;
+    return SFileOpenFileEx(archive, filename, flags, &pArg1->n18) != 0;
 }

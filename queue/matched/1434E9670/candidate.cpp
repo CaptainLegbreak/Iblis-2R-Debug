@@ -10,8 +10,10 @@ struct Object_1434E9670
 
 int sub_00000001434EB180(void*);   // 0x00000001434EB180
 
+namespace SFileStream { void close(Object_1434E9670* pArg1); }
+
 // 0x00000001434E9670
-void sub_00000001434E9670(Object_1434E9670* pArg1)
+void SFileStream::close(Object_1434E9670* pArg1)
 {
     if (pArg1->p18)
     {

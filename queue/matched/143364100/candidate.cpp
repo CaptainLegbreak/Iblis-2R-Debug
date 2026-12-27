@@ -32,7 +32,9 @@ void sub_0000000143362DD0(void*, void*, void*);   // 0x0000000143362DD0
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143390710(void*, void*, int);   // 0x0000000143390710
 // iblis: differs the types here are placeholders, and the code is the same
-void* sub_00000001433C5C00(void*, void*, void*);   // 0x00000001433C5C00
+namespace pm_dx12 { namespace BundleCmdList {
+void* CreatePlacedResource(void*, void*, void*);   // 0x00000001433C5C00
+} }
 
 // 0x0000000143364100
 void* sub_0000000143364100(Object_143364100* pArg1, Object_14101D360* pArg2, Object_143364100_1* pArg3)
@@ -46,7 +48,7 @@ void* sub_0000000143364100(Object_143364100* pArg1, Object_14101D360* pArg2, Obj
     }
     sub_0000000143362DD0(pArg1->p28, pArg1->p30, pArg3->p10);
     void* pLocal2;
-    r = *(void**)sub_00000001433C5C00(pArg1, &pLocal2, pArg3);
+    r = *(void**)pm_dx12::BundleCmdList::CreatePlacedResource(pArg1, &pLocal2, pArg3);
     if (!sub_000000014101F7F0((unsigned char*)(&r)))
     {
         pArg2->p00 = r;

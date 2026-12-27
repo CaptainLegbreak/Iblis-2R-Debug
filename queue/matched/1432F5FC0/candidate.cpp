@@ -27,12 +27,14 @@ void* sub_000000014068DA70(void*, void*);   // 0x000000014068DA70
 void* sub_0000000140A26B90(void*, void*);   // 0x0000000140A26B90
 void sub_0000000140A26BD0(void*);   // 0x0000000140A26BD0
 // iblis: differs a destructor, called for a part of the object
-void sub_00000001432F6CA0(void*, void*);   // 0x00000001432F6CA0
+namespace pm_dx11 { namespace Device {
+void FinalizeFence(void*, void*);   // 0x00000001432F6CA0
 // iblis: differs the types here are placeholders, and the code is the same
+} }
 int sub_00000001432F74D0(Object_1432F74D0*, void*, void*, int, void*);   // 0x00000001432F74D0
 void sub_00000001432F91A0(void*);   // 0x00000001432F91A0
 void sub_00000001432F91F0(void*);   // 0x00000001432F91F0
-unsigned char sub_0000000143796920(void*, void*, void*);   // 0x0000000143796920
+unsigned char bcTryWaitForConditionVariable(void*, void*, void*);   // 0x0000000143796920
 
 // 0x00000001432F5FC0
 bool sub_00000001432F5FC0(Object_1432F74D0* pArg1, Object_1432F5FC0* cpuFence_, void* timeout)
@@ -53,7 +55,7 @@ bool sub_00000001432F5FC0(Object_1432F74D0* pArg1, Object_1432F5FC0* cpuFence_, 
             {
                 void* pLocal7 = sub_000000014068D970(now, pLocal3);
                 void* pLocal8 = sub_000000014068DA70(timeout, pLocal7);
-                sub_0000000143796920(&pArg1->n550, &pArg1->n548, pLocal8);
+                bcTryWaitForConditionVariable(&pArg1->n550, &pArg1->n548, pLocal8);
                 void* pLocal9 = sub_00000001403EE5A0();
                 now = pLocal9;
             }
@@ -74,7 +76,7 @@ bool sub_00000001432F5FC0(Object_1432F74D0* pArg1, Object_1432F5FC0* cpuFence_, 
             sub_0000000140A26BD0(&lock);
             return bLocal13;
         }
-        sub_00000001432F6CA0(pArg1, cpuFence);
+        pm_dx11::Device::FinalizeFence(pArg1, cpuFence);
         sub_0000000140A26BD0(&lock);
     }
     return true;

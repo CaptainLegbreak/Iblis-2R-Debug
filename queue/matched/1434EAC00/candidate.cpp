@@ -34,16 +34,18 @@ struct Object_1434EAC00_3
 void* sub_00000001434F9DC0(void*, void*);   // 0x00000001434F9DC0
 void* sub_00000001434FB470(void*);   // 0x00000001434FB470
 void* sub_00000001434FB480(Object_1434FB480*, void*, int, int, int, int);   // 0x00000001434FB480
-void sub_00000001434FE2A0(Object_1434FE2A0*);   // 0x00000001434FE2A0
+namespace IORefcount {
+void Release(Object_1434FE2A0*);   // 0x00000001434FE2A0
+}
 void* sub_000000014351A9B0(Object_14351A9B0_1*, void*, void*);   // 0x000000014351A9B0
 bool sub_000000014351ABC0(void*, void*);   // 0x000000014351ABC0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 int sub_00000001437EE220(int, void*, int);   // 0x00000001437EE220
 
 // 0x00000001434EAC00
-int sub_00000001434EAC00(Object_1434EAC00* pArg1)
+int SFileCalcFileCrc(Object_1434EAC00* pArg1)
 {
     int intrn_valresult = 0;
     while (true)
@@ -65,7 +67,7 @@ int sub_00000001434EAC00(Object_1434EAC00* pArg1)
     }
     if (!intrn_valresult)
     {
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return 0;
     }
     if (true)
@@ -99,13 +101,13 @@ int sub_00000001434EAC00(Object_1434EAC00* pArg1)
             Object_1434EAC00_3 buffer;
             if (sub_000000014351A9B0((Object_14351A9B0_1*)filehandle, &buffer, (void*)(unsigned long long)size) != (void*)(unsigned long long)size)
             {
-                sub_00000001434FE2A0((Object_1434FE2A0*)filehandle);
+                IORefcount::Release((Object_1434FE2A0*)filehandle);
                 return 0;
             }
             crc = sub_00000001437EE220(crc, &buffer, size);
             len = (char*)len - (unsigned long long)size;
         }
     }
-    sub_00000001434FE2A0((Object_1434FE2A0*)filehandle);
+    IORefcount::Release((Object_1434FE2A0*)filehandle);
     return crc;
 }

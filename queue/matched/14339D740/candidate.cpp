@@ -71,7 +71,9 @@ void* sub_000000014336E0D0(void*, void*);   // 0x000000014336E0D0
 // iblis: differs the object is seen here through a placeholder type of this unit
 int sub_000000014339F9D0(void*, void*);   // 0x000000014339F9D0
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_00000001433A0370(Object_1433A0370_1*, Object_1433A0370*);   // 0x00000001433A0370
+namespace pmD3DX12Residency { namespace Internal {
+void InsertTailList(Object_1433A0370_1*, Object_1433A0370*);   // 0x00000001433A0370
+} }
 void sub_00000001433AF180(void*);   // 0x00000001433AF180
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
@@ -101,7 +103,7 @@ int sub_000000014339D740(Object_14339D740_3* pArg1, void* Queue, Object_14339D74
         int nLocal5 = 1;
         QueueFence->p00 = (Object_14339D740_4*)sub_000000014336E0D0(pArg1->pC0, &nLocal5);
         hr = sub_000000014339F9D0(QueueFence->p00, pArg1->pC8);
-        sub_00000001433A0370((Object_1433A0370_1*)(&pArg1->n60), (Object_1433A0370*)(&QueueFence->p00->n10));
+        pmD3DX12Residency::Internal::InsertTailList((Object_1433A0370_1*)(&pArg1->n60), (Object_1433A0370*)(&QueueFence->p00->n10));
         sub_00000001433AF180(&pArg1->n70);
         if (hr >= 0)
         {

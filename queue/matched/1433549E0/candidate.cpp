@@ -16,12 +16,16 @@ struct Object_1433549E0
     int n2C;                                // 0x2C
 };
 
-unsigned char sub_0000000143353F60(Object_143353F60*, int, Object_143353F60_1*, Object_143353F60_2*, void*);   // 0x0000000143353F60
+namespace pm_dx12 { namespace DescriptorHeapAllocator {
+unsigned char Allocate(Object_143353F60*, int, Object_143353F60_1*, Object_143353F60_2*, void*);   // 0x0000000143353F60
+} }
+
+namespace pm_dx12 { namespace BundleDescriptorStorage { bool Reserve(Object_1433549E0* pArg1, int count); } }
 
 // 0x00000001433549E0
-bool sub_00000001433549E0(Object_1433549E0* pArg1, int count)
+bool pm_dx12::BundleDescriptorStorage::Reserve(Object_1433549E0* pArg1, int count)
 {
-    if (!pArg1->p08 && !sub_0000000143353F60(pArg1->p20, pArg1->n28, (Object_143353F60_1*)(&pArg1->n00), (Object_143353F60_2*)(&pArg1->n10), (void*)"BundleDescriptorStorage"))
+    if (!pArg1->p08 && !pm_dx12::DescriptorHeapAllocator::Allocate(pArg1->p20, pArg1->n28, (Object_143353F60_1*)(&pArg1->n00), (Object_143353F60_2*)(&pArg1->n10), (void*)"BundleDescriptorStorage"))
         return false;
     return pArg1->n2C + count <= pArg1->n28;
 }

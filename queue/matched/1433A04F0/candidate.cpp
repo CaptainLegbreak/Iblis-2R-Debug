@@ -14,15 +14,19 @@ struct Object_1433A04F0
     Object_1433A04F0_1 at20[1];             // 0x20
 };
 
-bool sub_00000001433A0560(void*);   // 0x00000001433A0560
+namespace pmD3DX12Residency { namespace Internal { namespace QueueSyncPoint {
+bool IsCompleted(void*);   // 0x00000001433A0560
 // iblis: differs this caller does not show the class behind the pointer
+} } }
+
+namespace pmD3DX12Residency { namespace Internal { namespace DeviceWideSyncPoint { unsigned char IsCompleted(Object_1433A04F0* pArg1); } } }
 
 // 0x00000001433A04F0
-unsigned char sub_00000001433A04F0(Object_1433A04F0* pArg1)
+unsigned char pmD3DX12Residency::Internal::DeviceWideSyncPoint::IsCompleted(Object_1433A04F0* pArg1)
 {
     for (unsigned int i = 0; i < pArg1->n08; ++i)
     {
-        if (!sub_00000001433A0560(&pArg1->at20[(unsigned long long)i]))
+        if (!pmD3DX12Residency::Internal::QueueSyncPoint::IsCompleted(&pArg1->at20[(unsigned long long)i]))
             return 0;
     }
     return 1;

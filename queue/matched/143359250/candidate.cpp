@@ -111,7 +111,9 @@ void* sub_0000000140D9ADE0(void*, void*);   // 0x0000000140D9ADE0
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs it takes any number of arguments after these
-unsigned char sub_0000000143353F60(Object_143353F60*, int, Object_143353F60_1*, Object_143353F60_2*, void*);   // 0x0000000143353F60
+namespace pm_dx12 { namespace DescriptorHeapAllocator {
+unsigned char Allocate(Object_143353F60*, int, Object_143353F60_1*, Object_143353F60_2*, void*);   // 0x0000000143353F60
+} }
 void* sub_000000014336E050(void*);   // 0x000000014336E050
 void* sub_000000014336EC90(void*, void*);   // 0x000000014336EC90
 void sub_0000000143376B00(void*, void*);   // 0x0000000143376B00
@@ -119,8 +121,10 @@ void* sub_0000000143378090(void*, void*, void*);   // 0x0000000143378090
 void sub_000000014337EAA0(void*);   // 0x000000014337EAA0
 void sub_00000001433917E0(void*);   // 0x00000001433917E0
 
+namespace pm_dx12 { namespace Device { void* CreateDescriptorTable(Object_143359250* pArg1, void* pArg2, Object_143359250_4* desc, Object_143359250_12* outTable); } }
+
 // 0x0000000143359250
-void* sub_0000000143359250(Object_143359250* pArg1, void* pArg2, Object_143359250_4* desc, Object_143359250_12* outTable)
+void* pm_dx12::Device::CreateDescriptorTable(Object_143359250* pArg1, void* pArg2, Object_143359250_4* desc, Object_143359250_12* outTable)
 {
     Object_143359250_3* table = (Object_143359250_3*)sub_000000014336E050(pArg1->p10);
     Object_143359250_1 guard;
@@ -159,7 +163,7 @@ void* sub_0000000143359250(Object_143359250* pArg1, void* pArg2, Object_14335925
     }
     if (table->p10)
     {
-        if (!sub_0000000143353F60((Object_143353F60*)table->p10, table->n38, (Object_143353F60_1*)(&table->p18), (Object_143353F60_2*)(&table->n28), (void*)"pmDescriptorTable"))
+        if (!pm_dx12::DescriptorHeapAllocator::Allocate((Object_143353F60*)table->p10, table->n38, (Object_143353F60_1*)(&table->p18), (Object_143353F60_2*)(&table->n28), (void*)"pmDescriptorTable"))
         {
             void* pLocal12;
             void* pLocal11 = &pLocal12;

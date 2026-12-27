@@ -159,7 +159,9 @@ int sub_00000001430C3A80(int);   // 0x00000001430C3A80
 int sub_00000001430C3AB0(int, int);   // 0x00000001430C3AB0
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs it takes any number of arguments after these
-unsigned char sub_0000000143353F60(Object_143353F60*, int, Object_143353F60_1*, Object_143353F60_2*, void*);   // 0x0000000143353F60
+namespace pm_dx12 { namespace DescriptorHeapAllocator {
+unsigned char Allocate(Object_143353F60*, int, Object_143353F60_1*, Object_143353F60_2*, void*);   // 0x0000000143353F60
+} }
 int sub_0000000143364990(unsigned char, unsigned char);   // 0x0000000143364990
 void* sub_00000001433C3090(Object_1433C3090_1*, void*, Object_1433C3090_5*, Object_1433C3090_2*, unsigned int);   // 0x00000001433C3090
 
@@ -201,7 +203,7 @@ void* sub_0000000143362EB0(Object_143362EB0_4* pArg1, Object_143362EB0_2* pArg2,
         }
         Object_143362EB0_5* pLocal3 = (Object_143362EB0_5*)(&((Object_143362EB0_3*)swapChain)[i].nB0);
         Object_143362EB0_6 gpuHandle;
-        if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n4D8), 1, (Object_143353F60_1*)(&pLocal3->p80), (Object_143353F60_2*)(&gpuHandle), (void*)"Swap Chain"))
+        if (!pm_dx12::DescriptorHeapAllocator::Allocate((Object_143353F60*)(&pArg1->n4D8), 1, (Object_143353F60_1*)(&pLocal3->p80), (Object_143353F60_2*)(&gpuHandle), (void*)"Swap Chain"))
         {
             void* pLocal6;
             void* pLocal5 = &pLocal6;
@@ -220,7 +222,7 @@ void* sub_0000000143362EB0(Object_143362EB0_4* pArg1, Object_143362EB0_2* pArg2,
         if (sub_00000001430C3A80(sub_00000001430C3AB0(desc->n30, 1)))
         {
             Object_143362EB0_9 srvGpuHandle;
-            if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n8F8), 1, (Object_143353F60_1*)(&pLocal3->pC0), (Object_143353F60_2*)(&srvGpuHandle), (void*)"Swap Chain"))
+            if (!pm_dx12::DescriptorHeapAllocator::Allocate((Object_143353F60*)(&pArg1->n8F8), 1, (Object_143353F60_1*)(&pLocal3->pC0), (Object_143353F60_2*)(&srvGpuHandle), (void*)"Swap Chain"))
             {
                 void* pLocal11;
                 void* pLocal10 = &pLocal11;
@@ -241,7 +243,7 @@ void* sub_0000000143362EB0(Object_143362EB0_4* pArg1, Object_143362EB0_2* pArg2,
         if (sub_00000001430C3A80(sub_00000001430C3AB0(desc->n30, 2)))
         {
             Object_143362EB0_10 uavGpuHandle;
-            if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n8F8), 1, (Object_143353F60_1*)(&pLocal3->p118), (Object_143353F60_2*)(&uavGpuHandle), (void*)"Swap Chain"))
+            if (!pm_dx12::DescriptorHeapAllocator::Allocate((Object_143353F60*)(&pArg1->n8F8), 1, (Object_143353F60_1*)(&pLocal3->p118), (Object_143353F60_2*)(&uavGpuHandle), (void*)"Swap Chain"))
             {
                 void* pLocal15;
                 void* pLocal14 = &pLocal15;
@@ -256,7 +258,7 @@ void* sub_0000000143362EB0(Object_143362EB0_4* pArg1, Object_143362EB0_2* pArg2,
             void* pLocal17 = pLocal3->p118;
             ((Interface_143362EB0*)pArg1->p68)->vf19(pLocal3->p10, 0, &uavDesc, pLocal17);
             Object_143362EB0_12 tLocal18;
-            if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->nA00), 1, (Object_143353F60_1*)(&tLocal18.p08), (Object_143353F60_2*)(&pLocal3->n128), (void*)"Swap Chain"))
+            if (!pm_dx12::DescriptorHeapAllocator::Allocate((Object_143353F60*)(&pArg1->nA00), 1, (Object_143353F60_1*)(&tLocal18.p08), (Object_143353F60_2*)(&pLocal3->n128), (void*)"Swap Chain"))
             {
                 void* pLocal19 = &tLocal18;
                 LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateSwapChainResources", ((Object_143362EB0_7*)sub_000000014101D360((Object_14101D360*)pLocal19, 2))->p00, (void*)"AllocDescriptors Failed");

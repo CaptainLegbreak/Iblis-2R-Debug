@@ -80,7 +80,9 @@ bool sub_00000001432E9800(int*);   // 0x00000001432E9800
 // iblis: differs the caller takes one byte
 int sub_00000001432E9B70(void*);   // 0x00000001432E9B70
 int sub_00000001432E9F00(unsigned int*);   // 0x00000001432E9F00
-void* sub_00000001432F6BD0(Object_1432F6BD0*, void*, int);   // 0x00000001432F6BD0
+namespace pm_dx11 { namespace Device {
+void* MakeResult(Object_1432F6BD0*, void*, int);   // 0x00000001432F6BD0
+} }
 void sub_00000001432F9DE0(Object_1432F9DE0*);   // 0x00000001432F9DE0
 void sub_000000014378F730(D2PoolLock*);   // 0x000000014378F730
 
@@ -133,7 +135,7 @@ void* sub_00000001432F5940(Object_1432F5940_1* pArg1, void* pArg2, unsigned int 
     }
     void* pLocal13;
     void* pLocal12;
-    LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)(&pLocal12), 2, (void*)"pm_dx11::Device::Map", ((Object_1432F5940_4*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal13, nLocal10))->p00, (void*)"Map Failed");
+    LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)(&pLocal12), 2, (void*)"pm_dx11::Device::Map", ((Object_1432F5940_4*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal13, nLocal10))->p00, (void*)"Map Failed");
     void* pLocal3 = 0;
     ((sub_00000001433997B0_Guard*)(&pLocal9))->sub_00000001433997B0_Guard::~sub_00000001433997B0_Guard();
     return pLocal3;

@@ -8,13 +8,15 @@ struct Object_1433B6D90
     void* p10;                          // 0x10
 };
 
-void sub_00000001433B68C0(void*, void*, void*);   // 0x00000001433B68C0
+namespace pm_dx11 { namespace Extension {
+void ReleaseDeviceAndContext(void*, void*, void*);   // 0x00000001433B68C0
 // iblis: differs the object is seen here through a placeholder type of this unit
+} }
 
 // 0x00000001433B6D90
 void sub_00000001433B6D90(Object_1433B6D90* pArg1, void* pArg2, void* pArg3)
 {
-    sub_00000001433B68C0(pArg1, pArg2, pArg3);
+    pm_dx11::Extension::ReleaseDeviceAndContext(pArg1, pArg2, pArg3);
     pArg1->p08 = 0;
     pArg1->p10 = 0;
 }

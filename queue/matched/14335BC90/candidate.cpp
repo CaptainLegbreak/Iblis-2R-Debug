@@ -389,7 +389,7 @@ void* sub_00000001433805E0(void*);   // 0x00000001433805E0
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143380600(void*);   // 0x0000000143380600
 void sub_0000000143391A20(void*);   // 0x0000000143391A20
-void sub_00000001433993F0(Object_1433993F0*, int, Object_1433993F0_1*, long long, Object_1433993F0_3**);   // 0x00000001433993F0
+void FillDescriptorTableBounds(Object_1433993F0*, int, Object_1433993F0_1*, long long, Object_1433993F0_3**);   // 0x00000001433993F0
 
 
 
@@ -433,7 +433,7 @@ void* sub_000000014335BC90(Object_14335BC90* pArg1, void* pArg2, Object_14335BC9
     pLocal5->p20 = sub_000000014336EFD0(&tLocal2, pLocal4, (void*)(unsigned long long)pLocal1->n20);
     pLocal5->n28 = pLocal1->n20;
     void* aLocal8[] = { pArg3->p88, pArg3->p90, pArg3->p98 };
-    sub_00000001433993F0((Object_1433993F0*)pLocal5->p20, pLocal1->n20, (Object_1433993F0_1*)pLocal1->p18, (unsigned long long)(unsigned int)sub_00000001433765E0(aLocal8), (Object_1433993F0_3**)aLocal8);
+    FillDescriptorTableBounds((Object_1433993F0*)pLocal5->p20, pLocal1->n20, (Object_1433993F0_1*)pLocal1->p18, (unsigned long long)(unsigned int)sub_00000001433765E0(aLocal8), (Object_1433993F0_3**)aLocal8);
     sub_000000014337D2F0((Object_14337D2F0*)(&tFrame3.tLocal9.n38));
     sub_000000014337FFD0((Object_14337FFD0*)(&tFrame3.tLocal9.n38), (void**)(&pLocal1->n10));
     Object_14335BC90_25 tLocal51 = {};

@@ -13,8 +13,10 @@ struct Object_143341880
     Object_143341880* p00;                  // 0x00
 };
 
+namespace pmReplayAllocator { void Reset(Object_143341880_1* pArg1); }
+
 // 0x0000000143341880
-void sub_0000000143341880(Object_143341880_1* pArg1)
+void pmReplayAllocator::Reset(Object_143341880_1* pArg1)
 {
     Object_143341880* chunk;
     while (chunk = pArg1->p10)

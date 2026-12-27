@@ -45,7 +45,7 @@ void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x0000
 // iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001434EAF10
-int sub_00000001434EAF10(void* handle)
+int SFileCloseArchive(void* handle)
 {
     if (0 != 1)
         LogWrite((char const*)"SFileTraceFileInternal", 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp", 0xE47, (char const*)"SFileCloseArchive(%p)", handle);

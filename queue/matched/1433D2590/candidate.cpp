@@ -35,7 +35,7 @@ struct Object_1433D2590_2
 };
 
 void* sub_0000000140547730(Object_140547730*, Object_140547730_1*);   // 0x0000000140547730
-int sub_00000001433CB450(unsigned char, int);   // 0x00000001433CB450
+int pmGetSliceCount(unsigned char, int);   // 0x00000001433CB450
 
 // 0x00000001433D2590
 bool sub_00000001433D2590(void* pArg1, Object_1433D2590_1* pArg2, Object_1433D2590* pArg3)
@@ -50,7 +50,7 @@ bool sub_00000001433D2590(void* pArg1, Object_1433D2590_1* pArg2, Object_1433D25
     int nLocal8 = 1;
     int nLocal9 = pArg3->n1C >> pArg2->n0C;
     unsigned int nLocal10 = ((Object_1433D2590_2*)sub_0000000140547730((Object_140547730*)(&nLocal9), (Object_140547730_1*)(&nLocal8)))->n00;
-    unsigned int nLocal11 = sub_00000001433CB450(pArg3->n00, pArg3->n20);
+    unsigned int nLocal11 = pmGetSliceCount(pArg3->n00, pArg3->n20);
     nLocal1 &= pArg2->n08 < nLocal11;
     nLocal1 &= pArg2->n0C < pArg3->n24;
     nLocal1 &= pArg2->n10 <= nLocal4;

@@ -53,8 +53,8 @@ int sub_00000001430C3AB0(int, int);   // 0x00000001430C3AB0
 int sub_00000001432802C0(int, int);   // 0x00000001432802C0
 int sub_00000001432B1720(int);   // 0x00000001432B1720
 int sub_00000001433C7FD0(unsigned char);   // 0x00000001433C7FD0
-unsigned char sub_00000001433CB270(unsigned char);   // 0x00000001433CB270
-unsigned char sub_00000001433CB2E0(unsigned char);   // 0x00000001433CB2E0
+unsigned char pmIsArrayType(unsigned char);   // 0x00000001433CB270
+unsigned char pmIsMultisampleType(unsigned char);   // 0x00000001433CB2E0
 bool sub_00000001433CBBE0(void*, E8);   // 0x00000001433CBBE0
 bool sub_00000001433CC290(void*, unsigned char);   // 0x00000001433CC290
 bool sub_00000001433CC600(void*, E8);   // 0x00000001433CC600
@@ -160,7 +160,7 @@ bool sub_00000001433D0BD0(Object_1433D0BD0_1* pArg1, Object_1433D0BD0* pArg2, in
         nLocal1 &= pArg2->n18 <= pArg1->n128;
         nLocal1 &= pArg2->n1C <= pArg1->n128;
     }
-    if (sub_00000001433CB270((unsigned char)pArg2->n00))
+    if (pmIsArrayType((unsigned char)pArg2->n00))
     {
         nLocal1 &= pArg2->n20 >= 1;
     }
@@ -169,14 +169,14 @@ bool sub_00000001433D0BD0(Object_1433D0BD0_1* pArg1, Object_1433D0BD0* pArg2, in
         nLocal1 &= pArg2->n20 == 1;
     }
     unsigned int nLocal3 = 1;
-    if (!sub_00000001433CB2E0((unsigned char)pArg2->n00))
+    if (!pmIsMultisampleType((unsigned char)pArg2->n00))
     {
         int nLocal4 = ((Object_1433D0BD0_2*)sub_0000000140547730((Object_140547730*)sub_0000000140547730((Object_140547730*)(&pArg2->n14), (Object_140547730_1*)(&pArg2->n18)), (Object_140547730_1*)(&((Object_1433D0BD0_3*)(&pArg2->n1C))->n00)))->n00;
         nLocal3 += sub_00000001433D5020(nLocal4);
     }
     nLocal1 &= pArg2->n24 >= 1;
     nLocal1 &= pArg2->n24 <= nLocal3;
-    if (!sub_00000001433CB2E0((unsigned char)pArg2->n00))
+    if (!pmIsMultisampleType((unsigned char)pArg2->n00))
     {
         nLocal1 &= pArg2->n28 == E8();
     }

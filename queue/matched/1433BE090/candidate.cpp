@@ -105,7 +105,9 @@ void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*
 // iblis: differs it takes any number of arguments after these
 int sub_00000001432E80E0(int);   // 0x00000001432E80E0
 int sub_00000001432E80F0(int, int);   // 0x00000001432E80F0
-void* sub_0000000143355190(void*, void*, int);   // 0x0000000143355190
+namespace pm_dx12 { namespace Instance {
+void* MakeResult(void*, void*, int);   // 0x0000000143355190
+} }
 void* sub_00000001433C0850(void*);   // 0x00000001433C0850
 void* sub_00000001433C0860(void*);   // 0x00000001433C0860
 void* sub_00000001433C0970(void*, void*, void*);   // 0x00000001433C0970
@@ -150,7 +152,7 @@ void* sub_00000001433BE090(Object_1433BE090_2* pArg1, void* pArg2, Object_1433BE
         if (!pArg1->p28)
         {
             void* pLocal5;
-            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Instance::Init", ((Object_1433BE090_6*)sub_0000000143355190(pArg1, &pLocal5, GetLastError()))->p00, (void*)"LoadLibrary(%s) Failed", (void*)"d3d12.dll");
+            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Instance::Init", ((Object_1433BE090_6*)pm_dx12::Instance::MakeResult(pArg1, &pLocal5, GetLastError()))->p00, (void*)"LoadLibrary(%s) Failed", (void*)"d3d12.dll");
             return pArg2;
         }
     }
@@ -158,7 +160,7 @@ void* sub_00000001433BE090(Object_1433BE090_2* pArg1, void* pArg2, Object_1433BE
     if (!pArg1->p38)
     {
         void* pLocal6;
-        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Instance::Init", ((Object_1433BE090_6*)sub_0000000143355190(pArg1, &pLocal6, GetLastError()))->p00, (void*)"GetProcAddress(%s) Failed", (void*)"D3D12CreateDevice");
+        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Instance::Init", ((Object_1433BE090_6*)pm_dx12::Instance::MakeResult(pArg1, &pLocal6, GetLastError()))->p00, (void*)"GetProcAddress(%s) Failed", (void*)"D3D12CreateDevice");
         return pArg2;
     }
     pArg1->p40 = GetProcAddress(pArg1->p28, (void*)"D3D12SerializeRootSignature");
@@ -166,7 +168,7 @@ void* sub_00000001433BE090(Object_1433BE090_2* pArg1, void* pArg2, Object_1433BE
     if (!pArg1->p40 && !pArg1->p48)
     {
         void* pLocal7;
-        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Instance::Init", ((Object_1433BE090_6*)sub_0000000143355190(pArg1, &pLocal7, GetLastError()))->p00, (void*)"GetProcAddress(%s) Failed", (void*)"D3D12SerializeRootSignature");
+        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Instance::Init", ((Object_1433BE090_6*)pm_dx12::Instance::MakeResult(pArg1, &pLocal7, GetLastError()))->p00, (void*)"GetProcAddress(%s) Failed", (void*)"D3D12SerializeRootSignature");
         return pArg2;
     }
     pArg1->p50 = GetProcAddress(pArg1->p28, (void*)"D3D12EnableExperimentalFeatures");

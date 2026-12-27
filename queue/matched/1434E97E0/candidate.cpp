@@ -17,7 +17,7 @@ struct Object_1434E97E0
 bool sub_00000001434E94E0(void*);   // 0x00000001434E94E0
 int sub_00000001434EC3C0(void*, void*);   // 0x00000001434EC3C0
 // iblis: differs the function keeps parameters of other sizes
-int sub_00000001434EF480(void*, int, void*, int);   // 0x00000001434EF480
+int SFileSetFilePointer(void*, int, void*, int);   // 0x00000001434EF480
 // iblis: differs the function keeps parameters of other sizes
 
 // 0x00000001434E97E0
@@ -25,8 +25,8 @@ void* sub_00000001434E97E0(Object_1434E97E0* pArg1, long long size)
 {
 #line 497 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp"
     D2_ASSERT_TEXT(sub_00000001434E94E0(pArg1), "is_open()");
-    unsigned int pos = sub_00000001434EF480(pArg1->p18, 0, nullptr, 1);
+    unsigned int pos = SFileSetFilePointer(pArg1->p18, 0, nullptr, 1);
     size = (long long)((unsigned long long)pos + size < (unsigned long long)(unsigned int)sub_00000001434EC3C0(pArg1->p18, nullptr) ? (void*)((unsigned long long)pos + size) : (void*)(unsigned long long)(unsigned int)sub_00000001434EC3C0(pArg1->p18, nullptr)) - (unsigned long long)pos;
-    sub_00000001434EF480(pArg1->p18, (int)size, nullptr, 1);
+    SFileSetFilePointer(pArg1->p18, (int)size, nullptr, 1);
     return (void*)size;
 }

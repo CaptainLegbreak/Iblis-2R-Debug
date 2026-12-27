@@ -7,12 +7,16 @@ struct Object_14339E360
     void* p00;                          // 0x00
 };
 
-bool sub_00000001433A0600(Object_1433A0600*);   // 0x00000001433A0600
+namespace pmD3DX12Residency { namespace Internal {
+bool IsListEmpty(Object_1433A0600*);   // 0x00000001433A0600
+} }
+
+namespace pmD3DX12Residency { namespace Internal { namespace LRUCache { void* GetResidentListHead(Object_14339E360* pArg1); } } }
 
 // 0x000000014339E360
-void* sub_000000014339E360(Object_14339E360* pArg1)
+void* pmD3DX12Residency::Internal::LRUCache::GetResidentListHead(Object_14339E360* pArg1)
 {
-    if (sub_00000001433A0600((Object_1433A0600*)(&pArg1->p00)))
+    if (pmD3DX12Residency::Internal::IsListEmpty((Object_1433A0600*)(&pArg1->p00)))
     {
         return 0;
     }

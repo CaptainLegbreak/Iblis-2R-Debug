@@ -25,8 +25,10 @@ struct Interface_1433A0560
 };
 
 
+namespace pmD3DX12Residency { namespace Internal { namespace QueueSyncPoint { bool IsCompleted(Object_1433A0560* pArg1); } } }
+
 // 0x00000001433A0560
-bool sub_00000001433A0560(Object_1433A0560* pArg1)
+bool pmD3DX12Residency::Internal::QueueSyncPoint::IsCompleted(Object_1433A0560* pArg1)
 {
     return (void*)pArg1->n08 <= ((Interface_1433A0560*)pArg1->p00->p00)->vf8();
 }

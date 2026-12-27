@@ -154,11 +154,17 @@ int pmGetFormatTypeFlags(int, int);   // 0x0000000142E80030
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs it takes any number of arguments after these
 int sub_00000001432B1720(int);   // 0x00000001432B1720
-void sub_00000001432B3BE0(Object_1432B3BE0*, Object_1432B3BE0_1*);   // 0x00000001432B3BE0
-void sub_00000001432E9D70(Object_1432B4500*, Object_1432E9D70*);   // 0x00000001432E9D70
+namespace pmPackedTextureDesc {
+void Pack(Object_1432B3BE0*, Object_1432B3BE0_1*);   // 0x00000001432B3BE0
+}
+namespace pmPackedTextureDesc {
+void Unpack(Object_1432B4500*, Object_1432E9D70*);   // 0x00000001432E9D70
+}
 bool sub_0000000143324030(unsigned char);   // 0x0000000143324030
 bool sub_0000000143324040(unsigned char, unsigned char);   // 0x0000000143324040
-unsigned char sub_0000000143353F60(Object_143353F60*, int, Object_143353F60_1*, Object_143353F60_2*, void*);   // 0x0000000143353F60
+namespace pm_dx12 { namespace DescriptorHeapAllocator {
+unsigned char Allocate(Object_143353F60*, int, Object_143353F60_1*, Object_143353F60_2*, void*);   // 0x0000000143353F60
+} }
 int sub_00000001433648C0(int, int, int);   // 0x00000001433648C0
 void sub_0000000143365B10(void*, void*);   // 0x0000000143365B10
 void sub_0000000143365C30(void*, void*);   // 0x0000000143365C30
@@ -172,8 +178,10 @@ int sub_00000001433C7FD0(unsigned char);   // 0x00000001433C7FD0
 
 extern int g_00000001481A4510[];   // 0x00000001481A4510
 
+namespace pm_dx12 { namespace Device { void* CreateRenderTargetView(Object_14335CBB0_4* pArg1, void* pArg2, void* desc_, Object_14335CBB0_13* outRenderTargetView); } }
+
 // 0x000000014335CBB0
-void* sub_000000014335CBB0(Object_14335CBB0_4* pArg1, void* pArg2, void* desc_, Object_14335CBB0_13* outRenderTargetView)
+void* pm_dx12::Device::CreateRenderTargetView(Object_14335CBB0_4* pArg1, void* pArg2, void* desc_, Object_14335CBB0_13* outRenderTargetView)
 {
     Object_14335CBB0 texDesc;
     sub_000000014101D820((Object_14101D820*)(&texDesc));
@@ -182,7 +190,7 @@ void* sub_000000014335CBB0(Object_14335CBB0_4* pArg1, void* pArg2, void* desc_, 
     Object_14335CBB0_3* pLocal3 = (Object_14335CBB0_3*)desc.p00;
     if (pLocal3)
     {
-        sub_00000001432E9D70((Object_1432B4500*)(&pLocal3->n18), (Object_1432E9D70*)(&texDesc));
+        pmPackedTextureDesc::Unpack((Object_1432B4500*)(&pLocal3->n18), (Object_1432E9D70*)(&texDesc));
     }
     sub_0000000143365B10(&desc, pLocal3 ? &pLocal3->n18 : 0);
     Object_14335CBB0_7* pLocal4 = (Object_14335CBB0_7*)sub_000000014336E4C0(pArg1->p10);
@@ -192,12 +200,12 @@ void* sub_000000014335CBB0(Object_14335CBB0_4* pArg1, void* pArg2, void* desc_, 
     void* resource = pLocal3 ? pLocal3->p10 : 0;
     sub_0000000143365C30(&texDesc, &desc);
     pLocal4->p20 = resource;
-    sub_00000001432B3BE0((Object_1432B3BE0*)(&pLocal4->n28), (Object_1432B3BE0_1*)(&texDesc));
+    pmPackedTextureDesc::Pack((Object_1432B3BE0*)(&pLocal4->n28), (Object_1432B3BE0_1*)(&texDesc));
     pLocal4->n34 = sub_00000001433648C0(desc.n0C, desc.n14, desc.n10);
     if (sub_00000001432B1720(pmGetFormatTypeFlags(sub_00000001433C7FD0(desc.n09), 32)))
     {
         Object_14335CBB0_8 dsvGpuHandle;
-        if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n5E0), 1, (Object_143353F60_1*)(&pLocal4->p10), (Object_143353F60_2*)(&dsvGpuHandle), sub_0000000142D8FC10(&desc.n20)))
+        if (!pm_dx12::DescriptorHeapAllocator::Allocate((Object_143353F60*)(&pArg1->n5E0), 1, (Object_143353F60_1*)(&pLocal4->p10), (Object_143353F60_2*)(&dsvGpuHandle), sub_0000000142D8FC10(&desc.n20)))
         {
             void* pLocal10;
             void* pLocal9 = &pLocal10;
@@ -258,7 +266,7 @@ void* sub_000000014335CBB0(Object_14335CBB0_4* pArg1, void* pArg2, void* desc_, 
     else
     {
         Object_14335CBB0_11 rtvGpuHandle;
-        if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n4D8), 1, (Object_143353F60_1*)(&pLocal4->p10), (Object_143353F60_2*)(&rtvGpuHandle), sub_0000000142D8FC10(&desc.n20)))
+        if (!pm_dx12::DescriptorHeapAllocator::Allocate((Object_143353F60*)(&pArg1->n4D8), 1, (Object_143353F60_1*)(&pLocal4->p10), (Object_143353F60_2*)(&rtvGpuHandle), sub_0000000142D8FC10(&desc.n20)))
         {
             void* pLocal18;
             void* pLocal17 = &pLocal18;

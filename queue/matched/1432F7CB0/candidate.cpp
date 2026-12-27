@@ -72,8 +72,10 @@ extern int g_00000001481A0BD0[];   // 0x00000001481A0BD0
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 void* LogFmt(void*, void*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs the types here are placeholders, and the code is the same
-void* sub_00000001432F6BD0(void*, void*, int);   // 0x00000001432F6BD0
+namespace pm_dx11 { namespace Device {
+void* MakeResult(void*, void*, int);   // 0x00000001432F6BD0
 // iblis: differs the types here are placeholders, and the code is the same
+} }
 void* sub_0000000143303300(void*);   // 0x0000000143303300
 void* sub_000000014331B560(void*, void*);   // 0x000000014331B560
 void* sub_000000014331D6C0(void*, void*, void*);   // 0x000000014331D6C0
@@ -106,7 +108,7 @@ void* sub_00000001432F7CB0(Object_1432F7CB0_1* pArg1, Object_14101D360* pArg2, O
             if (hr < 0)
             {
                 void* pLocal11;
-                LogFmt(pArg1, pArg2, 2, (void*)"pm_dx11::Device::CreateOcclusionQueryPool", *(void**)sub_00000001432F6BD0(pArg1, &pLocal11, hr), (void*)"CreateQuery(%s) Failed", "Occlusion");
+                LogFmt(pArg1, pArg2, 2, (void*)"pm_dx11::Device::CreateOcclusionQueryPool", *(void**)pm_dx11::Device::MakeResult(pArg1, &pLocal11, hr), (void*)"CreateQuery(%s) Failed", "Occlusion");
                 sub_0000000143322A80(&queryDesc);
                 sub_00000001433223D0(&guard);
                 return pArg2;

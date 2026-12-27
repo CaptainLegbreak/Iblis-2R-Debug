@@ -81,7 +81,7 @@ void* sub_00000001434E56F0(void*, void*);   // 0x00000001434E56F0
 void sub_00000001434E6110(void*, void*);   // 0x00000001434E6110
 void* sub_00000001434E65A0(Object_1434E65A0_1*, void*);   // 0x00000001434E65A0
 void sub_00000001434E6710(void*, void*, void*);   // 0x00000001434E6710
-void sub_00000001437AE4E0(Object_1437AE4E0**);   // 0x00000001437AE4E0
+void bcStopFileWatcher(Object_1437AE4E0**);   // 0x00000001437AE4E0
 
 struct Class_1434D0DF0_0
 {
@@ -114,7 +114,7 @@ void sub_00000001434D0DF0(void* pArg1)
         Object_1434D0DF0_2 tLocal4;
         if (sub_00000001434DC500(&tIter, sub_00000001434E56F0(&((Object_1434D0DF0*)((Class_1434DCD40*)g_000000014B07A178)->operator->())->n180, &tLocal4)))
         {
-            sub_00000001437AE4E0((Object_1437AE4E0**)(&((Object_1434D0DF0_3*)sub_00000001434DCCB0(&tIter))->n08));
+            bcStopFileWatcher((Object_1437AE4E0**)(&((Object_1434D0DF0_3*)sub_00000001434DCCB0(&tIter))->n08));
             Iter_1434D0DF0 tIter2 = tIter;
             Object_1434D0DF0_5 tLocal5;
             sub_00000001434E5BC0(&((Object_1434D0DF0*)((Class_1434DCD40*)g_000000014B07A178)->operator->())->n180, &tLocal5, tIter2);

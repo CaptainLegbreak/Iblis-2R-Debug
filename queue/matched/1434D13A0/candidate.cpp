@@ -69,7 +69,7 @@ void* sub_00000001434D15A0(void*);   // 0x00000001434D15A0
 // iblis: differs an object is passed by value
 bool sub_00000001434DCBC0(void*);   // 0x00000001434DCBC0
 void sub_00000001434DE950(Object_1434DE950*, void*);   // 0x00000001434DE950
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 
 struct Class_1434D13A0_0
 {
@@ -103,7 +103,7 @@ void* sub_00000001434D13A0(void* pArg1, int nArg2)
         {
 #line 820 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\ArchiveManager.cpp"
             D2_ASSERT_FAIL("lookupData.owningArchive");
-            sub_00000001437D6850(87);
+            SErrSetLastError(87);
             return 0;
         }
             Object_1434D13A0_2 tLocal7;

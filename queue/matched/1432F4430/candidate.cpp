@@ -87,8 +87,10 @@ struct Object_1432F4430
 
 void sub_0000000143300F70(void*, void*);   // 0x0000000143300F70
 
+namespace pm_dx11 { namespace Device { void DestroyRenderPipeline(Object_1432F4430_10* pArg1, Object_1432F4430* pipeline_); } }
+
 // 0x00000001432F4430
-void sub_00000001432F4430(Object_1432F4430_10* pArg1, Object_1432F4430* pipeline_)
+void pm_dx11::Device::DestroyRenderPipeline(Object_1432F4430_10* pArg1, Object_1432F4430* pipeline_)
 {
     Object_1432F4430* pipeline = pipeline_;
     if (pipeline)

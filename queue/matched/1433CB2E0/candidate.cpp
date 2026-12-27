@@ -3,7 +3,7 @@
 enum class Byte : unsigned char {};
 
 // 0x00000001433CB2E0
-unsigned char sub_00000001433CB2E0(unsigned char t)
+unsigned char pmIsMultisampleType(unsigned char t)
 {
     unsigned char nLocal1 = t;
     if (Byte(nLocal1) != Byte(4) && Byte(nLocal1) != Byte(5))

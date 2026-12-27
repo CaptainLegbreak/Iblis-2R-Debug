@@ -53,8 +53,10 @@ struct Object_1432F6BD0
 
 void* D2Value140ABE9B0Strc(void*, int);   // 0x00000001432D3CE0
 
+namespace pm_dx11 { namespace Device { void* MakeResult(Object_1432F6BD0* pArg1, void* pArg2, int hr); } }
+
 // 0x00000001432F6BD0
-void* sub_00000001432F6BD0(Object_1432F6BD0* pArg1, void* pArg2, int hr)
+void* pm_dx11::Device::MakeResult(Object_1432F6BD0* pArg1, void* pArg2, int hr)
 {
     if (hr == 0x887A0005)
         hr = pArg1->p58->Slot39();

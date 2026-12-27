@@ -114,9 +114,13 @@ void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x00000001410
 void* sub_0000000142D8FC10(void*);   // 0x0000000142D8FC10
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs it takes any number of arguments after these
-int sub_00000001432E9BB0(unsigned int*);   // 0x00000001432E9BB0
+namespace pmPackedBufferDesc {
+int Stride(unsigned int*);   // 0x00000001432E9BB0
+}
 void* sub_0000000143323350(Object_143323350*, void**);   // 0x0000000143323350
-unsigned char sub_0000000143353F60(Object_143353F60*, int, Object_143353F60_1*, Object_143353F60_2*, void*);   // 0x0000000143353F60
+namespace pm_dx12 { namespace DescriptorHeapAllocator {
+unsigned char Allocate(Object_143353F60*, int, Object_143353F60_1*, Object_143353F60_2*, void*);   // 0x0000000143353F60
+} }
 void* sub_000000014336DDE0(void*);   // 0x000000014336DDE0
 void sub_0000000143376C00(void*, void*);   // 0x0000000143376C00
 void* sub_00000001433782E0(void*, void*, void*);   // 0x00000001433782E0
@@ -125,8 +129,10 @@ void sub_0000000143391860(void*);   // 0x0000000143391860
 
 extern int g_00000001481A4510[];   // 0x00000001481A4510
 
+namespace pm_dx12 { namespace Device { void* CreateBufferView(Object_143358210_1* pArg1, void* pArg2, Object_143358210* desc, Object_143358210_9* outBufferView); } }
+
 // 0x0000000143358210
-void* sub_0000000143358210(Object_143358210_1* pArg1, void* pArg2, Object_143358210* desc, Object_143358210_9* outBufferView)
+void* pm_dx12::Device::CreateBufferView(Object_143358210_1* pArg1, void* pArg2, Object_143358210* desc, Object_143358210_9* outBufferView)
 {
     Object_143358210_4* buffer = (Object_143358210_4*)desc->p00;
     Object_143358210_5* bufferView = (Object_143358210_5*)sub_000000014336DDE0(pArg1->p10);
@@ -134,9 +140,9 @@ void* sub_0000000143358210(Object_143358210_1* pArg1, void* pArg2, Object_143358
     Object_143358210_2 guard;
     sub_0000000143376C00(&guard, sub_00000001433782E0(&tLocal4, pArg1, &bufferView));
     void* resource = buffer ? buffer->p10 : 0;
-    int stride = buffer ? sub_00000001432E9BB0((unsigned int*)(&buffer->n20)) : 0;
+    int stride = buffer ? pmPackedBufferDesc::Stride((unsigned int*)(&buffer->n20)) : 0;
     Object_143358210_6 srvGpuHandle;
-    if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n8F8), 1, (Object_143353F60_1*)(&bufferView->p10), (Object_143353F60_2*)(&srvGpuHandle), sub_0000000142D8FC10(&desc->n18)))
+    if (!pm_dx12::DescriptorHeapAllocator::Allocate((Object_143353F60*)(&pArg1->n8F8), 1, (Object_143353F60_1*)(&bufferView->p10), (Object_143353F60_2*)(&srvGpuHandle), sub_0000000142D8FC10(&desc->n18)))
     {
         void* pLocal9;
         void* pLocal8 = &pLocal9;

@@ -115,7 +115,9 @@ void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x00000001410
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs it takes any number of arguments after these
 void sub_00000001432E67E0(void*);   // 0x00000001432E67E0
-void* sub_00000001432F6BD0(Object_1432F6BD0*, void*, int);   // 0x00000001432F6BD0
+namespace pm_dx11 { namespace Device {
+void* MakeResult(Object_1432F6BD0*, void*, int);   // 0x00000001432F6BD0
+} }
 void* sub_00000001433031A0(void*);   // 0x00000001433031A0
 void sub_000000014331B4A0(void*, void*);   // 0x000000014331B4A0
 void* sub_000000014331D600(void*, void*, void*);   // 0x000000014331D600
@@ -139,7 +141,7 @@ void* sub_00000001432EF090(Object_1432EF090* pArg1, void* pArg2, void* pArg3, Ob
     if (nLocal6 < 0)
     {
         void* pLocal7;
-        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateCpuFence", ((Object_1432EF090_4*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal7, nLocal6))->p00, (void*)"CreateQuery Failed");
+        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateCpuFence", ((Object_1432EF090_4*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal7, nLocal6))->p00, (void*)"CreateQuery Failed");
         sub_0000000143322310(&tLocal2);
         return pArg2;
     }

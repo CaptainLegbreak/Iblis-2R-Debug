@@ -89,9 +89,13 @@ struct Object_1433A7D50_8
 };
 
 void* Min(void*, void*);   // 0x0000000140344000
-bool sub_00000001433549E0(void*, int);   // 0x00000001433549E0
+namespace pm_dx12 { namespace BundleDescriptorStorage {
+bool Reserve(void*, int);   // 0x00000001433549E0
 // iblis: differs the object is seen here through a placeholder type of this unit
-unsigned char sub_0000000143354A80(Object_143354A80*, int, long long*, long long*);   // 0x0000000143354A80
+} }
+namespace pm_dx12 { namespace BundleDescriptorStorage {
+unsigned char Append(Object_143354A80*, int, long long*, long long*);   // 0x0000000143354A80
+} }
 int sub_0000000143354B50(void*);   // 0x0000000143354B50
 void sub_0000000143365D90(void*);   // 0x0000000143365D90
 void sub_0000000143366150(void*, void*);   // 0x0000000143366150
@@ -127,14 +131,14 @@ void sub_00000001433A7D50(Object_1433A7D50* pArg1, void* cmdList, unsigned int s
         {
             return;
         }
-        if (sub_00000001433549E0(memoryStream, pLocal6->n04) && pLocal6->n00 <= (unsigned int)sub_0000000143354B50(memoryStream))
+        if (pm_dx12::BundleDescriptorStorage::Reserve(memoryStream, pLocal6->n04) && pLocal6->n00 <= (unsigned int)sub_0000000143354B50(memoryStream))
         {
             params.tLocal4.n08 = pLocal6->n00;
             params.tLocal4.n04 = pLocal6->n04;
         }
         else
         {
-            if (sub_00000001433549E0(memoryStream, pLocal6->n00 + pLocal6->n04))
+            if (pm_dx12::BundleDescriptorStorage::Reserve(memoryStream, pLocal6->n00 + pLocal6->n04))
             {
                 int nLocal7 = sub_0000000143354B50(memoryStream);
                 params.tLocal4.n08 = ((Object_1433A7D50_7*)Min(&pLocal6->n00, &nLocal7))->n00;
@@ -146,7 +150,7 @@ void sub_00000001433A7D50(Object_1433A7D50* pArg1, void* cmdList, unsigned int s
     for (; attempt < 2; ++attempt)
     {
         long long dstGpuHandle;
-        if (sub_0000000143354A80((Object_143354A80*)memoryStream, params.tLocal4.n04, (long long*)(&params.tLocal4.n10), &dstGpuHandle))
+        if (pm_dx12::BundleDescriptorStorage::Append((Object_143354A80*)memoryStream, params.tLocal4.n04, (long long*)(&params.tLocal4.n10), &dstGpuHandle))
         {
             params.tLocal4.p20 = sub_0000000143380410(&pArg1->n40, (void*)(unsigned long long)(pLocal1->n10 + params.tLocal4.n08));
             void* pLocal10 = (void*)(dstGpuHandle - (unsigned long long)(params.tLocal4.n08 * params.pLocal5->n100));

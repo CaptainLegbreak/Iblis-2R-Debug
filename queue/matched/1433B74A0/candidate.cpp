@@ -68,10 +68,10 @@ void sub_00000001433B9B10(void*, void*, void*);   // 0x00000001433B9B10
 void* sub_00000001433BA210(Object_1433BA210*, unsigned long long, void*, void*);   // 0x00000001433BA210
 void sub_00000001433BA300(void*, void*, void*);   // 0x00000001433BA300
 void sub_00000001433BB020(void*, int);   // 0x00000001433BB020
-void* sub_00000001437905E0(void*);   // 0x00000001437905E0
+void* Class_1434F20F0_0(void*);   // 0x00000001437905E0
 void sub_0000000143790650(void*);   // 0x0000000143790650
 int sub_0000000143791140(Object_143791140*, void*, int, int);   // 0x0000000143791140
-void sub_0000000143791430(void**);   // 0x0000000143791430
+void bcCloseFile(void**);   // 0x0000000143791430
 int sub_0000000143791970(void**, void*, int, int*);   // 0x0000000143791970
 
 // 0x00000001433B74A0
@@ -117,13 +117,13 @@ void sub_00000001433B74A0(Object_1433B74A0_1* pArg1, void* pArg2, int nArg3)
     char aLocal10[784];
     sub_0000000140940CE0(aLocal10, pArg1->p40->pC0, &tLocal9);
     void* pLocal11;
-    sub_00000001437905E0(&pLocal11);
+    Class_1434F20F0_0(&pLocal11);
     int nLocal12 = sub_0000000143791140((Object_143791140*)(&pLocal11), aLocal10, 4, 0);
     if (sub_000000014033AD30(&nLocal12))
     {
         int nLocal14;
         int nLocal13 = sub_0000000143791970(&pLocal11, pArg2, nArg3, &nLocal14);
-        sub_0000000143791430(&pLocal11);
+        bcCloseFile(&pLocal11);
     }
     unsigned int nLocal15 = 0;
     nLocal2 = ((int (*)(void*, int, int, void*, void*, void*, void*, void*, void*))pArg1->p40->p88)(pLocal1, 0xFFF, 0, (void*)sub_00000001433B7B70, (void*)sub_00000001433B7BB0, (void*)sub_00000001433B7BF0, (void*)sub_00000001433B7C30, pArg1, &nLocal15);
@@ -151,13 +151,13 @@ void sub_00000001433B74A0(Object_1433B74A0_1* pArg1, void* pArg2, int nArg3)
     char aLocal19[784];
     sub_0000000140940CE0(aLocal19, pArg1->p40->pC0, aLocal18);
     void* pLocal20;
-    sub_00000001437905E0(&pLocal20);
+    Class_1434F20F0_0(&pLocal20);
     int nLocal21 = sub_0000000143791140((Object_143791140*)(&pLocal20), aLocal19, 4, 0);
     if (sub_000000014033AD30(&nLocal21))
     {
         int nLocal23;
         int nLocal22 = sub_0000000143791970(&pLocal20, sub_0000000140347B60(&tLocal16), (int)(long long)sub_0000000140348280(&tLocal16), &nLocal23);
-        sub_0000000143791430(&pLocal20);
+        bcCloseFile(&pLocal20);
     }
     nLocal2 = ((int (*)(void*))pArg1->p40->p68)(pLocal1);
     if ((nLocal2 & 0xFFF00000) == -0x45300000)

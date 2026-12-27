@@ -12,8 +12,10 @@ void* sub_000000014334D610(void*, void*);   // 0x000000014334D610
 void* bcStrCopy(void*, void*, void*);   // 0x0000000143776A30
 // iblis: differs the function keeps parameters of other sizes
 
+namespace pmAggregateAllocator { void* CopyString(Object_14332C9E0* pArg1, long long o, void* s); }
+
 // 0x000000014332C9E0
-void* sub_000000014332C9E0(Object_14332C9E0* pArg1, long long o, void* s)
+void* pmAggregateAllocator::CopyString(Object_14332C9E0* pArg1, long long o, void* s)
 {
     void* p = sub_000000014334D610(pArg1, (void*)o);
     bcStrCopy(p, (void*)(pArg1->n08 - o), s);

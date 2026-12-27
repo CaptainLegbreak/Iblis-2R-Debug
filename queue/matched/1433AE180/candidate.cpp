@@ -15,11 +15,15 @@ struct Object_1433AE180
     Object_1433AE180* p00;                  // 0x00
 };
 
-void sub_0000000143399080(void*, void*);   // 0x0000000143399080
+namespace pmD3DX12Residency { namespace Internal { namespace LRUCache {
+void Evict(void*, void*);   // 0x0000000143399080
 // iblis: differs the types here are placeholders, and the code is the same
+} } }
+
+namespace pmD3DX12Residency { namespace Internal { namespace LRUCache { void TrimAgedAllocations(Object_1433AE180* pArg1, void** MaxSyncPoint, void** EvictionList, unsigned int* NumObjectsToEvict, long long CurrentTimeStamp, long long MinDelta); } } }
 
 // 0x00000001433AE180
-void sub_00000001433AE180(Object_1433AE180* pArg1, void** MaxSyncPoint, void** EvictionList, unsigned int* NumObjectsToEvict, long long CurrentTimeStamp, long long MinDelta)
+void pmD3DX12Residency::Internal::LRUCache::TrimAgedAllocations(Object_1433AE180* pArg1, void** MaxSyncPoint, void** EvictionList, unsigned int* NumObjectsToEvict, long long CurrentTimeStamp, long long MinDelta)
 {
     Object_1433AE180* pResourceEntry = pArg1->p00;
     while (pResourceEntry != pArg1)
@@ -29,7 +33,7 @@ void sub_00000001433AE180(Object_1433AE180* pArg1, void** MaxSyncPoint, void** E
             break;
         EvictionList[(unsigned long long)*NumObjectsToEvict] = pObject->p08;
         ++*NumObjectsToEvict;
-        sub_0000000143399080(pArg1, pObject);
+        pmD3DX12Residency::Internal::LRUCache::Evict(pArg1, pObject);
         pResourceEntry = pArg1->p00;
     }
 }

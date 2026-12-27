@@ -7,11 +7,15 @@ struct Object_143354060
     void* p08;                              // 0x08
 };
 
-void sub_00000001432C5C20(void*, void*);   // 0x00000001432C5C20
+namespace LibAlloc {
+void FreeHandle(void*, void*);   // 0x00000001432C5C20
 // iblis: differs the types here are placeholders, and the code is the same
+}
+
+namespace pm_dx12 { namespace DescriptorHeapAllocator { void Free(void* pArg1, Object_143354060* cpuHandle); } }
 
 // 0x0000000143354060
-void sub_0000000143354060(void* pArg1, Object_143354060* cpuHandle)
+void pm_dx12::DescriptorHeapAllocator::Free(void* pArg1, Object_143354060* cpuHandle)
 {
-    sub_00000001432C5C20(pArg1, cpuHandle->p08);
+    LibAlloc::FreeHandle(pArg1, cpuHandle->p08);
 }

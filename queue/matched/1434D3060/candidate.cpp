@@ -51,10 +51,13 @@ struct Object_1434D3060_4
 Value_1434D3060 Handle_141293D00(Object_140384120_1*);   // 0x0000000140384120
 // iblis: differs the object is seen here through a placeholder type of this unit
 void* sub_0000000140396840(void*);   // 0x0000000140396840
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140C613B0(void*);   // 0x0000000140C613B0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000142FF7120(void*, Value_1434D3060);   // 0x0000000142FF7120
 void sub_00000001434D1EA0(void*, Value_1434D3060, int);   // 0x00000001434D1EA0
-bool sub_000000014378E300(char*);   // 0x000000014378E300
+// iblis: differs the types here are placeholders, and the code is the same
+bool bcIsRootPath(char*);   // 0x000000014378E300
 bool sub_00000001437906D0(void*);   // 0x00000001437906D0
 
 // one object in the frame
@@ -90,7 +93,7 @@ Result_1434D3060 sub_00000001434D3060(void* pArg2, void* pArg3, int nArg4)
     D2_ASSERT_TEXT(!sub_0000000140C613B0(pArg2), "!path.empty()");
     Value_1434D3060_1 tLocal2 = sub_00000001434DA9C0();
     tLocal2.pC8 = pArg3;
-    if (sub_000000014378E300((char*)sub_0000000140396840(pArg2)))
+    if (bcIsRootPath((char*)sub_0000000140396840(pArg2)))
     {
         sub_0000000142FF7120(&tLocal2, Handle_141293D00((Object_140384120_1*)pArg2));
         tLocal2.nC0 = sub_00000001437906D0(sub_0000000140396840(pArg2)) ? 2 : 0;

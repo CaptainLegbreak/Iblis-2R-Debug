@@ -430,7 +430,7 @@ void* sub_0000000143379120(void*, void*, void*);   // 0x0000000143379120
 void sub_000000014337F2E0(void*);   // 0x000000014337F2E0
 void* sub_0000000143384170(void*, void*, void*);   // 0x0000000143384170
 void sub_0000000143391B20(void*);   // 0x0000000143391B20
-void sub_00000001433993F0(Object_1433993F0*, int, Object_1433993F0_1*, long long, Object_1433993F0_3**);   // 0x00000001433993F0
+void FillDescriptorTableBounds(Object_1433993F0*, int, Object_1433993F0_1*, long long, Object_1433993F0_3**);   // 0x00000001433993F0
 void sub_00000001433C1D90(void*, void*, void*, void*, void*);   // 0x00000001433C1D90
 // iblis: differs the types here are placeholders, and the code is the same
 
@@ -454,7 +454,7 @@ void* sub_000000014335AF50(Object_14335AF50_1* pArg1, Object_14335AF50_31* pArg2
     pipeline->p20 = sub_000000014336EFD0(&allocator, boundsOffset, (void*)(unsigned long long)rootSignature->n20);
     pipeline->n28 = rootSignature->n20;
     void* shaders[] = { pArg3->p88, pArg3->p90, pArg3->p98, pArg3->pA0, pArg3->pA8 };
-    sub_00000001433993F0((Object_1433993F0*)pipeline->p20, rootSignature->n20, (Object_1433993F0_1*)rootSignature->p18, (unsigned long long)(unsigned int)sub_00000001433765F0(shaders), (Object_1433993F0_3**)shaders);
+    FillDescriptorTableBounds((Object_1433993F0*)pipeline->p20, rootSignature->n20, (Object_1433993F0_1*)rootSignature->p18, (unsigned long long)(unsigned int)sub_00000001433765F0(shaders), (Object_1433993F0_3**)shaders);
     Object_14335AF50_7 d3dDesc;
     d3dDesc.p00 = rootSignature->p10;
     Object_14335AF50_8 tLocal36 = {};

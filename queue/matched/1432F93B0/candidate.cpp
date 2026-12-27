@@ -180,8 +180,11 @@ void* sub_0000000140A26B90(void*, void*);   // 0x0000000140A26B90
 void sub_0000000140A26BD0(void*);   // 0x0000000140A26BD0
 // iblis: differs a destructor, called for a part of the object
 void sub_00000001432F69F0(void*);   // 0x00000001432F69F0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001432F9950(void*, void*, unsigned char, unsigned char);   // 0x00000001432F9950
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001432FA3A0(void*, void*);   // 0x00000001432FA3A0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001432FFD30(void*, void*);   // 0x00000001432FFD30
 bool sub_000000014331AEE0(void*, void*, void*, int, int);   // 0x000000014331AEE0
 void* sub_000000014331B000(void*, int);   // 0x000000014331B000
@@ -190,9 +193,13 @@ void sub_00000001433229E0(void*);   // 0x00000001433229E0
 void* sub_0000000143323C80(void*);   // 0x0000000143323C80
 void* sub_0000000143323E80(void*);   // 0x0000000143323E80
 void sub_000000014332CB80(void*);   // 0x000000014332CB80
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014332EF70(void*, void*, void*);   // 0x000000014332EF70
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000143333F70(void*, void*, void*);   // 0x0000000143333F70
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000143338F70(void*, void*, void*);   // 0x0000000143338F70
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014333DF70(Object_14333DF70*, Object_14333DF70_3*);   // 0x000000014333DF70
 void sub_000000014333E040(void*, void*);   // 0x000000014333E040
 void sub_000000014333E110(void*, void*);   // 0x000000014333E110
@@ -205,7 +212,7 @@ void sub_0000000143351D60(void*, void*);   // 0x0000000143351D60
 void sub_0000000143352A30(void*, void*);   // 0x0000000143352A30
 void sub_000000014378FA70(void*);   // 0x000000014378FA70
 void sub_00000001437968A0(void*);   // 0x00000001437968A0
-unsigned char sub_0000000143796920(void*, void*, void*);   // 0x0000000143796920
+unsigned char bcTryWaitForConditionVariable(void*, void*, void*);   // 0x0000000143796920
 
 // 0x00000001432F93B0
 void* sub_00000001432F93B0(Object_1432F93B0* pArg1)
@@ -318,7 +325,7 @@ void* sub_00000001432F93B0(Object_1432F93B0* pArg1)
             {
                 void* pLocal17;
                 sub_0000000140A26B90(&pLocal17, &device->n558);
-                sub_0000000143796920(&device->n560, &device->n558, pLocal16);
+                bcTryWaitForConditionVariable(&device->n560, &device->n558, pLocal16);
                 sub_0000000140A26BD0(&pLocal17);
             }
         }

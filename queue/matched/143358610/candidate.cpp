@@ -100,22 +100,26 @@ void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x00000001410
 void* sub_0000000142D8FC10(void*);   // 0x0000000142D8FC10
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs it takes any number of arguments after these
-unsigned char sub_0000000143353F60(Object_143353F60*, int, Object_143353F60_1*, Object_143353F60_2*, void*);   // 0x0000000143353F60
+namespace pm_dx12 { namespace DescriptorHeapAllocator {
+unsigned char Allocate(Object_143353F60*, int, Object_143353F60_1*, Object_143353F60_2*, void*);   // 0x0000000143353F60
+} }
 void* sub_000000014336DF50(void*);   // 0x000000014336DF50
 void sub_0000000143376C80(void*, void*);   // 0x0000000143376C80
 void* sub_0000000143378360(void*, void*, void*);   // 0x0000000143378360
 void sub_000000014337EC20(void*);   // 0x000000014337EC20
 void sub_00000001433918A0(void*);   // 0x00000001433918A0
 
+namespace pm_dx12 { namespace Device { void* CreateConstantBufferView(Object_143358610* pArg1, void* pArg2, Object_143358610_5* desc, Object_143358610_9* outCBufferView); } }
+
 // 0x0000000143358610
-void* sub_0000000143358610(Object_143358610* pArg1, void* pArg2, Object_143358610_5* desc, Object_143358610_9* outCBufferView)
+void* pm_dx12::Device::CreateConstantBufferView(Object_143358610* pArg1, void* pArg2, Object_143358610_5* desc, Object_143358610_9* outCBufferView)
 {
     Object_143358610_3* constantBufferView = (Object_143358610_3*)sub_000000014336DF50(pArg1->p10);
     Object_143358610_1 guard;
     Object_143358610_2 tLocal3;
     sub_0000000143376C80(&guard, sub_0000000143378360(&tLocal3, pArg1, &constantBufferView));
     Object_143358610_4 srvGpuHandle;
-    if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n8F8), 1, (Object_143353F60_1*)(&constantBufferView->p10), (Object_143353F60_2*)(&srvGpuHandle), sub_0000000142D8FC10(&desc->n10)))
+    if (!pm_dx12::DescriptorHeapAllocator::Allocate((Object_143353F60*)(&pArg1->n8F8), 1, (Object_143353F60_1*)(&constantBufferView->p10), (Object_143353F60_2*)(&srvGpuHandle), sub_0000000142D8FC10(&desc->n10)))
     {
         void* pLocal6;
         void* pLocal5 = &pLocal6;

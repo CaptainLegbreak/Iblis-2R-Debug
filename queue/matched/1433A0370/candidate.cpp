@@ -19,8 +19,10 @@ struct Object_1433A0370_2
 };
 
 
+namespace pmD3DX12Residency { namespace Internal { void InsertTailList(Object_1433A0370_1* pHead, Object_1433A0370* pEntry); } }
+
 // 0x00000001433A0370
-void sub_00000001433A0370(Object_1433A0370_1* pHead, Object_1433A0370* pEntry)
+void pmD3DX12Residency::Internal::InsertTailList(Object_1433A0370_1* pHead, Object_1433A0370* pEntry)
 {
     pEntry->p00 = pHead;
     pEntry->p08 = pHead->p08;

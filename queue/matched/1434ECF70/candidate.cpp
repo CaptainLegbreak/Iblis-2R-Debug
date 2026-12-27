@@ -72,10 +72,10 @@ void* sub_00000001434FDC30(void*, int);   // 0x00000001434FDC30
 void* sub_00000001434FDF30(void*);   // 0x00000001434FDF30
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001434ECF70
-int sub_00000001434ECF70(Object_1434ECF70_1* ownerarchive, char* pArg2, int priority, int nArg4, Object_1434ECF70** pArg5)
+int SFileOpenPathAsArchive(Object_1434ECF70_1* ownerarchive, char* pArg2, int priority, int nArg4, Object_1434ECF70** pArg5)
 {
     int intrn_valresult = 0;
     while (true)
@@ -104,7 +104,7 @@ int sub_00000001434ECF70(Object_1434ECF70_1* ownerarchive, char* pArg2, int prio
     }
     if (intrn_valresult == 0)
     {
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return 0;
     }
     if (0 != 1)
@@ -113,7 +113,7 @@ int sub_00000001434ECF70(Object_1434ECF70_1* ownerarchive, char* pArg2, int prio
     sub_00000001434FAF00(&parent, ownerarchive);
     if (sub_00000001434FBB80(&parent, nullptr))
     {
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         int nLocal3 = 0;
         sub_00000001434FB950(&parent);
         return nLocal3;

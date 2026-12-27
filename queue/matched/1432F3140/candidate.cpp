@@ -84,12 +84,16 @@ struct Interface_1432F3140
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs it takes any number of arguments after these
-void sub_00000001432B3BE0(Object_1432B3BE0*, Object_1432B3BE0_1*);   // 0x00000001432B3BE0
+namespace pmPackedTextureDesc {
+void Pack(Object_1432B3BE0*, Object_1432B3BE0_1*);   // 0x00000001432B3BE0
+}
 void sub_00000001432E66E0(void*);   // 0x00000001432E66E0
 void sub_00000001432EA960(Object_1432EA960*, Object_1432EA880*);   // 0x00000001432EA960
 void sub_00000001432EAA20(Object_1432EAA20*, Object_1432EA880*);   // 0x00000001432EAA20
 void sub_00000001432EAB70(Object_1432EAB70*, Object_1432EA880*);   // 0x00000001432EAB70
-void* sub_00000001432F6BD0(Object_1432F6BD0*, void*, int);   // 0x00000001432F6BD0
+namespace pm_dx11 { namespace Device {
+void* MakeResult(Object_1432F6BD0*, void*, int);   // 0x00000001432F6BD0
+} }
 void sub_00000001432F6C30(void*, Object_1432F6C30*, void*);   // 0x00000001432F6C30
 void* sub_00000001433037F0(void*);   // 0x00000001433037F0
 void sub_000000014331B320(void*, void*);   // 0x000000014331B320
@@ -108,7 +112,7 @@ void* sub_00000001432F3140(Object_1432F3140* pArg1, void* pArg2, Object_1432F314
     Object_1432F3140_1 guard;
     Object_1432F3140_2 tLocal3;
     sub_000000014331B320(&guard, sub_000000014331D200(&tLocal3, pArg1, &texture));
-    sub_00000001432B3BE0((Object_1432B3BE0*)(&texture->n18), (Object_1432B3BE0_1*)desc);
+    pmPackedTextureDesc::Pack((Object_1432B3BE0*)(&texture->n18), (Object_1432B3BE0_1*)desc);
     switch ((int)desc->n00)
     {
     case 0:
@@ -121,7 +125,7 @@ void* sub_00000001432F3140(Object_1432F3140* pArg1, void* pArg2, Object_1432F314
         if (nLocal5 < 0)
         {
                 void* pLocal7;
-            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateTexture", ((Object_1432F3140_6*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal7, nLocal5))->p00, (void*)"CreateTexture1D Failed");
+            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateTexture", ((Object_1432F3140_6*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal7, nLocal5))->p00, (void*)"CreateTexture1D Failed");
             sub_0000000143322190(&guard);
             return pArg2;
         }
@@ -142,7 +146,7 @@ void* sub_00000001432F3140(Object_1432F3140* pArg1, void* pArg2, Object_1432F314
         if (nLocal9 < 0)
         {
                 void* pLocal11;
-            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateTexture", ((Object_1432F3140_6*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal11, nLocal9))->p00, (void*)"CreateTexture2D Failed");
+            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateTexture", ((Object_1432F3140_6*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal11, nLocal9))->p00, (void*)"CreateTexture2D Failed");
             sub_0000000143322190(&guard);
             return pArg2;
         }
@@ -158,7 +162,7 @@ void* sub_00000001432F3140(Object_1432F3140* pArg1, void* pArg2, Object_1432F314
         if (nLocal13 < 0)
         {
                 void* pLocal15;
-            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateTexture", ((Object_1432F3140_6*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal15, nLocal13))->p00, (void*)"CreateTexture3D Failed");
+            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateTexture", ((Object_1432F3140_6*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal15, nLocal13))->p00, (void*)"CreateTexture3D Failed");
             sub_0000000143322190(&guard);
             return pArg2;
         }

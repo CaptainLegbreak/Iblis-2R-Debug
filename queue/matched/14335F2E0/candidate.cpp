@@ -143,13 +143,16 @@ struct Interface_14335F2E0_1
 };
 
 extern char g_00000001481AB080[];   // 0x00000001481AB080
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 void* sub_000000014101D820(Object_14101D820*);   // 0x000000014101D820
 int sub_0000000141023070(int, int);   // 0x0000000141023070
 void sub_0000000142CBC660(void*, int);   // 0x0000000142CBC660
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs it takes any number of arguments after these
-void sub_00000001432B3BE0(Object_1432B3BE0*, Object_1432B3BE0_1*);   // 0x00000001432B3BE0
+namespace pmPackedTextureDesc {
+void Pack(Object_1432B3BE0*, Object_1432B3BE0_1*);   // 0x00000001432B3BE0
+}
 void* sub_0000000143362D60(Object_143362D60*, void*, int);   // 0x0000000143362D60
 void sub_0000000143362DD0(void*, Target_143362DD0*, char const*);   // 0x0000000143362DD0
 unsigned char sub_0000000143364A60(int);   // 0x0000000143364A60
@@ -165,7 +168,8 @@ void sub_0000000143386740(void*, int);   // 0x0000000143386740
 void sub_000000014338B7B0(void*, void*);   // 0x000000014338B7B0
 void sub_0000000143391960(void*);   // 0x0000000143391960
 void sub_000000014339FA40(void*, void*, void*, void*);   // 0x000000014339FA40
-bool sub_00000001433CB490(int);   // 0x00000001433CB490
+bool pmToSampleCount(int);   // 0x00000001433CB490
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014335F2E0
 void* sub_000000014335F2E0(Object_14335F2E0* pArg1, void* pArg2, Object_14335F2E0_4* pArg3, Object_14335F2E0_8* pArg4)
@@ -199,7 +203,7 @@ void* sub_000000014335F2E0(Object_14335F2E0* pArg1, void* pArg2, Object_14335F2E
     tLocal9.n4C = tLocal9.n10;
     tLocal9.n50 = tLocal9.n18;
     tLocal9.n5C = tLocal9.n1E;
-    tLocal9.n60 = (unsigned char)sub_00000001433CB490(tLocal9.n24);
+    tLocal9.n60 = (unsigned char)pmToSampleCount(tLocal9.n24);
     tLocal9.n3C = sub_0000000141023070(sub_0000000141023070(1, 8), 16);
     if (sub_0000000143380780(tLocal9.n30, 4))
     {
@@ -243,7 +247,7 @@ void* sub_000000014335F2E0(Object_14335F2E0* pArg1, void* pArg2, Object_14335F2E
         tLocal9.n54 = 1;
         tLocal9.n58 = tLocal9.n1C;
     }
-    sub_00000001432B3BE0((Object_1432B3BE0*)(&pLocal3->n18), (Object_1432B3BE0_1*)(&tLocal9.n38));
+    pmPackedTextureDesc::Pack((Object_1432B3BE0*)(&pLocal3->n18), (Object_1432B3BE0_1*)(&tLocal9.n38));
     ((Interface_14335F2E0*)pArg1->p68)->vf25(&tLocal9.p88, 0, 1, &tLocal9);
     sub_000000014339FA40(&pLocal3->n28, pLocal3->p10, tLocal9.p88, 0);
     sub_000000014338B7B0(&pArg1->n2D0, &pLocal3->n28);

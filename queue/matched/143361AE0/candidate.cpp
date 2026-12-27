@@ -7,8 +7,10 @@ struct Object_143361AE0
     void* p18;                              // 0x18
 };
 
+namespace pm_dx12 { namespace Device { void* GetGpuVirtualAddress(void* pArg1, void** pArg2, Object_143361AE0* buffer_); } }
+
 // 0x0000000143361AE0
-void* sub_0000000143361AE0(void* pArg1, void** pArg2, Object_143361AE0* buffer_)
+void* pm_dx12::Device::GetGpuVirtualAddress(void* pArg1, void** pArg2, Object_143361AE0* buffer_)
 {
     Object_143361AE0* buffer = buffer_;
     *pArg2 = buffer->p18;

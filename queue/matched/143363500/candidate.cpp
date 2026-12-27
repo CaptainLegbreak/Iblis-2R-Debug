@@ -41,7 +41,9 @@ struct Object_143363500
     unsigned char nA00;                     // 0xA00
 };
 
-void sub_0000000143354060(void*, Object_143354060*);   // 0x0000000143354060
+namespace pm_dx12 { namespace DescriptorHeapAllocator {
+void Free(void*, Object_143354060*);   // 0x0000000143354060
+} }
 void sub_0000000143354090(void*, void*);   // 0x0000000143354090
 void sub_00000001433C3470(void*, void*);   // 0x00000001433C3470
 
@@ -57,9 +59,9 @@ void sub_0000000143363500(Object_143363500* pArg1, Object_143363500_1* pArg2)
             pLocal2->p10->Slot2();
             pLocal2->p10 = nullptr;
         }
-        sub_0000000143354060(&pArg1->n4D8, (Object_143354060*)(&pLocal2->n80));
-        sub_0000000143354060(&pArg1->n8F8, (Object_143354060*)(&pLocal2->nC0));
-        sub_0000000143354060(&pArg1->n8F8, (Object_143354060*)(&pLocal2->n118));
+        pm_dx12::DescriptorHeapAllocator::Free(&pArg1->n4D8, (Object_143354060*)(&pLocal2->n80));
+        pm_dx12::DescriptorHeapAllocator::Free(&pArg1->n8F8, (Object_143354060*)(&pLocal2->nC0));
+        pm_dx12::DescriptorHeapAllocator::Free(&pArg1->n8F8, (Object_143354060*)(&pLocal2->n118));
         sub_0000000143354090(&pArg1->nA00, &pLocal2->n128);
     }
     pArg2->nAC = 0;

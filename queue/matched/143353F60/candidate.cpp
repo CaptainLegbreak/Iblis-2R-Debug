@@ -22,19 +22,23 @@ struct Object_143353F60
     unsigned int n100;                      // 0x100
 };
 
-void* sub_00000001432C5120(void*, void*, void*, void*);   // 0x00000001432C5120
+namespace LibAlloc {
+void* AllocateHandle(void*, void*, void*, void*);   // 0x00000001432C5120
 // iblis: differs the types here are placeholders, and the code is the same
+}
 void sub_00000001433544B0(void*);   // 0x00000001433544B0
 // iblis: differs the types here are placeholders, and the code is the same
 
+namespace pm_dx12 { namespace DescriptorHeapAllocator { unsigned char Allocate(Object_143353F60* pArg1, int nArg2, Object_143353F60_1* cpuHandle, Object_143353F60_2* gpuHandle, void* pArg5); } }
+
 // 0x0000000143353F60
-unsigned char sub_0000000143353F60(Object_143353F60* pArg1, int nArg2, Object_143353F60_1* cpuHandle, Object_143353F60_2* gpuHandle, void* pArg5)
+unsigned char pm_dx12::DescriptorHeapAllocator::Allocate(Object_143353F60* pArg1, int nArg2, Object_143353F60_1* cpuHandle, Object_143353F60_2* gpuHandle, void* pArg5)
 {
-    long long* allocatorHandle = (long long*)sub_00000001432C5120(pArg1, (void*)(unsigned long long)(unsigned int)nArg2, (void*)1, pArg5);
+    long long* allocatorHandle = (long long*)LibAlloc::AllocateHandle(pArg1, (void*)(unsigned long long)(unsigned int)nArg2, (void*)1, pArg5);
     if (!allocatorHandle)
     {
         sub_00000001433544B0(pArg1);
-        allocatorHandle = (long long*)sub_00000001432C5120(pArg1, (void*)(unsigned long long)(unsigned int)nArg2, (void*)1, pArg5);
+        allocatorHandle = (long long*)LibAlloc::AllocateHandle(pArg1, (void*)(unsigned long long)(unsigned int)nArg2, (void*)1, pArg5);
         if (!allocatorHandle)
             return 0;
     }

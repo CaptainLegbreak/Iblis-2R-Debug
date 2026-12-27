@@ -40,8 +40,10 @@ void* sub_00000001433030A0(void*);   // 0x00000001433030A0
 void* sub_0000000143323350(void*, void*);   // 0x0000000143323350
 // iblis: differs the types here are placeholders, and the code is the same
 
+namespace pm_dx11 { namespace Device { void* CreateComputePipeline(Object_1432EEF50_1* pArg1, Object_14101D360* pArg2, Object_1432EEF50_2* desc, Object_1432EEF50** outPipeline); } }
+
 // 0x00000001432EEF50
-void* sub_00000001432EEF50(Object_1432EEF50_1* pArg1, Object_14101D360* pArg2, Object_1432EEF50_2* desc, Object_1432EEF50** outPipeline)
+void* pm_dx11::Device::CreateComputePipeline(Object_1432EEF50_1* pArg1, Object_14101D360* pArg2, Object_1432EEF50_2* desc, Object_1432EEF50** outPipeline)
 {
     Object_1432EEF50* pipeline = (Object_1432EEF50*)sub_00000001433030A0(pArg1->p10);
     pipeline->p10 = sub_00000001432FA720((Object_1432FA720*)sub_00000001432FA6E0(desc->p08));

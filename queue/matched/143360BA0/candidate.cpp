@@ -20,7 +20,9 @@ struct Object_143360BA0_1
     unsigned char n28;                  // 0x28
 };
 
-void sub_0000000143354060(void*, Object_143354060*);   // 0x0000000143354060
+namespace pm_dx12 { namespace DescriptorHeapAllocator {
+void Free(void*, Object_143354060*);   // 0x0000000143354060
+} }
 void sub_0000000143354090(void*, void*);   // 0x0000000143354090
 void sub_000000014336CFC0(void*, void*);   // 0x000000014336CFC0
 
@@ -30,7 +32,7 @@ void sub_0000000143360BA0(Object_143360BA0* pArg1, void* pArg2)
     Object_143360BA0_1* pLocal1 = (Object_143360BA0_1*)pArg2;
     if (pLocal1)
     {
-        sub_0000000143354060(&pArg1->n8F8, (Object_143354060*)(&pLocal1->n18));
+        pm_dx12::DescriptorHeapAllocator::Free(&pArg1->n8F8, (Object_143354060*)(&pLocal1->n18));
         sub_0000000143354090(&pArg1->nA00, &pLocal1->n28);
         sub_000000014336CFC0(pArg1->p10, pLocal1);
     }

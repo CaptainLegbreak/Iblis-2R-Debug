@@ -65,17 +65,23 @@ void* sub_000000014336EB60(void*, void*);   // 0x000000014336EB60
 void sub_0000000143376A00(void*, void*);   // 0x0000000143376A00
 void* sub_0000000143377EB0(void*, void*, void*);   // 0x0000000143377EB0
 void sub_000000014337E9A0(void*);   // 0x000000014337E9A0
-int sub_000000014338F590(Object_14338F590*);   // 0x000000014338F590
+namespace pmD3DX12Residency { namespace ResidencySet {
+int Close(Object_14338F590*);   // 0x000000014338F590
+} }
 void sub_0000000143391780(void*);   // 0x0000000143391780
 void sub_000000014339D450(Object_14339D450*, void*, int);   // 0x000000014339D450
-bool sub_00000001433A01C0(void*, void*);   // 0x00000001433A01C0
+namespace pmD3DX12Residency { namespace ResidencySet {
+bool Insert(void*, void*);   // 0x00000001433A01C0
 // iblis: differs the types here are placeholders, and the code is the same
+} }
 int sub_00000001433A1980(void*);   // 0x00000001433A1980
 // iblis: differs the types here are placeholders, and the code is the same
 extern "C" void* memset(void*, int, unsigned long long);
 
+namespace pmD3DX12Residency { namespace Internal { namespace ResidencyManagerInternal { int GetMasterSet(Object_14339DEA0_2* pArg1, void* ResidencySets, unsigned int Count, Object_14339DEA0_7* ppResidencySet); } } }
+
 // 0x000000014339DEA0
-int sub_000000014339DEA0(Object_14339DEA0_2* pArg1, void* ResidencySets, unsigned int Count, Object_14339DEA0_7* ppResidencySet)
+int pmD3DX12Residency::Internal::ResidencyManagerInternal::GetMasterSet(Object_14339DEA0_2* pArg1, void* ResidencySets, unsigned int Count, Object_14339DEA0_7* ppResidencySet)
 {
     int hr = 0;
     Object_14339DEA0 tLocal2;
@@ -122,14 +128,14 @@ int sub_000000014339DEA0(Object_14339DEA0_2* pArg1, void* ResidencySets, unsigne
             int x = 0;
             for (; x < ((Object_14339DEA0_5*)((long long*)ResidencySets)[nLocal11])->n14; ++x)
             {
-                if (sub_00000001433A01C0(pMasterSet, (void*)((long long*)((Object_14339DEA0_5*)((long long*)ResidencySets)[nLocal11])->p08)[x]))
+                if (pmD3DX12Residency::ResidencySet::Insert(pMasterSet, (void*)((long long*)((Object_14339DEA0_5*)((long long*)ResidencySets)[nLocal11])->p08)[x]))
                 {
                     TotalSizeNeeded = (char*)TotalSizeNeeded + ((Object_14339DEA0_6*)((long long*)((Object_14339DEA0_5*)((long long*)ResidencySets)[nLocal11])->p08)[x])->n10;
                 }
             }
         }
     }
-    hr = sub_000000014338F590((Object_14338F590*)pMasterSet);
+    hr = pmD3DX12Residency::ResidencySet::Close((Object_14338F590*)pMasterSet);
     if (hr < 0)
     {
         int nLocal13 = hr;

@@ -6,11 +6,15 @@ struct Object_14101D360;
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 void* sub_00000001432F7CB0(void*, void*, void*, void*);   // 0x00000001432F7CB0
 // iblis: differs this caller does not show the class behind the pointer
-void* sub_00000001432F7F20(void*, void*, void*, void*);   // 0x00000001432F7F20
+namespace pm_dx11 { namespace Device {
+void* CreateTimestampQueryPool(void*, void*, void*, void*);   // 0x00000001432F7F20
 // iblis: differs this caller does not show the class behind the pointer
+} }
+
+namespace pm_dx11 { namespace Device { void* CreateQueryPool(void* pArg1, Object_14101D360* pArg2, unsigned char* desc, void* outQueryPool); } }
 
 // 0x00000001432EF790
-void* sub_00000001432EF790(void* pArg1, Object_14101D360* pArg2, unsigned char* desc, void* outQueryPool)
+void* pm_dx11::Device::CreateQueryPool(void* pArg1, Object_14101D360* pArg2, unsigned char* desc, void* outQueryPool)
 {
     if (Byte(*desc) == Byte(0))
     {
@@ -19,7 +23,7 @@ void* sub_00000001432EF790(void* pArg1, Object_14101D360* pArg2, unsigned char* 
     }
     else if (Byte(*desc) == Byte(1))
     {
-        sub_00000001432F7F20(pArg1, pArg2, desc, outQueryPool);
+        pm_dx11::Device::CreateTimestampQueryPool(pArg1, pArg2, desc, outQueryPool);
         return pArg2;
     }
     sub_000000014101D360(pArg2, 1);

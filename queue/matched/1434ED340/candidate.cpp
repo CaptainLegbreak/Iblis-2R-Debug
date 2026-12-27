@@ -71,9 +71,9 @@ struct Object_1434ED340_7
 
 extern char g_000000014B07A1B0[];   // 0x000000014B07A1B0
 int sub_00000001434EB180(void*);   // 0x00000001434EB180
-int sub_00000001434EC9F0(void*, int, int, void*);   // 0x00000001434EC9F0
+int SFileOpenArchive(void*, int, int, void*);   // 0x00000001434EC9F0
 // iblis: differs the result is used here
-int sub_00000001434ED9E0(void*, void*, int, void*);   // 0x00000001434ED9E0
+int SFileOpenFileEx(void*, void*, int, void*);   // 0x00000001434ED9E0
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001434F0A20(void*, int, void*);   // 0x00000001434F0A20
 // iblis: differs the types here are placeholders, and the code is the same
@@ -94,13 +94,13 @@ bool sub_00000001434FBC40(void*, void*);   // 0x00000001434FBC40
 void* sub_00000001434FBCA0(void*);   // 0x00000001434FBCA0
 void* sub_00000001434FD1F0(void*, void*);   // 0x00000001434FD1F0
 void* sub_00000001434FDC30(void*, int);   // 0x00000001434FDC30
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001434ED340
 int sub_00000001434ED340(void* ownerarchive, void* filename, int priority, int flags, void* handle, void* decryptKeyData, unsigned int decryptKeySize)
 {
     void* filehandle;
-    int status = sub_00000001434ED9E0(ownerarchive, filename, sub_00000001434F55D0(), &filehandle);
+    int status = SFileOpenFileEx(ownerarchive, filename, sub_00000001434F55D0(), &filehandle);
     if (!status)
     {
         return 0;
@@ -119,12 +119,12 @@ int sub_00000001434ED340(void* ownerarchive, void* filename, int priority, int f
     {
         sub_00000001434EB180(filehandle);
         int found = sub_00000001434F1B60((char*)filename, sub_00000001434F55D0(), 0, 0);
-        return !found || sub_00000001434EC9F0(filename, priority, flags, handle);
+        return !found || SFileOpenArchive(filename, priority, flags, handle);
     }
     if (cantUse)
     {
         sub_00000001434EB180(filehandle);
-        sub_00000001437D6850(1006);
+        SErrSetLastError(1006);
         return 0;
     }
     void* pLocal10;
@@ -154,7 +154,7 @@ int sub_00000001434ED340(void* ownerarchive, void* filename, int priority, int f
     if (!subarchivehandle)
     {
         sub_00000001434EB180(filehandle);
-        sub_00000001437D6850(1006);
+        SErrSetLastError(1006);
         int nLocal1 = 0;
         sub_00000001434FBA40(&pLocal10);
         return nLocal1;

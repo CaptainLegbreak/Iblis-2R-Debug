@@ -7,10 +7,12 @@ struct Object_143325BD0
     void* p08;                              // 0x08
 };
 
-void sub_00000001432F82C0(void*, void*);   // 0x00000001432F82C0
+namespace pm_dx11 { namespace Device {
+void DestroySwapChainResources(void*, void*);   // 0x00000001432F82C0
+} }
 
 // 0x0000000143325BD0
 void sub_0000000143325BD0(Object_143325BD0* pArg1)
 {
-    sub_00000001432F82C0(pArg1->p00, pArg1->p08);
+    pm_dx11::Device::DestroySwapChainResources(pArg1->p00, pArg1->p08);
 }

@@ -73,7 +73,9 @@ int sub_00000001430C3AB0(int, int);   // 0x00000001430C3AB0
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs it takes any number of arguments after these
 int sub_00000001432B1720(int);   // 0x00000001432B1720
-void sub_00000001432B3BE0(Object_1432B3BE0*, Object_1432B3BE0_1*);   // 0x00000001432B3BE0
+namespace pmPackedTextureDesc {
+void Pack(Object_1432B3BE0*, Object_1432B3BE0_1*);   // 0x00000001432B3BE0
+}
 void* sub_000000014331B0A0(void*, void*, void*);   // 0x000000014331B0A0
 void* sub_0000000143362D60(Object_143362D60*, void*, int);   // 0x0000000143362D60
 void sub_0000000143362DD0(void*, Target_143362DD0*, char const*);   // 0x0000000143362DD0
@@ -94,7 +96,7 @@ extern DXGI_FORMAT g_00000001481A4510[];   // 0x00000001481A4510
 // 0x0000000143363630
 void* sub_0000000143363630(Object_143363630_5* pArg1, Object_143363630_3* pArg2, Object_143363630_6* pArg3, unsigned char nArg4, Object_143363630* pArg5, unsigned char nArg6)
 {
-    sub_00000001432B3BE0((Object_1432B3BE0*)(&pArg5->n18), (Object_1432B3BE0_1*)pArg3);
+    pmPackedTextureDesc::Pack((Object_1432B3BE0*)(&pArg5->n18), (Object_1432B3BE0_1*)pArg3);
     Object_143363630_1 tLocal1;
     D3D12_RESOURCE_DESC tDesc;
     void* pLocal2;

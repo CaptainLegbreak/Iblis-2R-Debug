@@ -183,9 +183,15 @@ struct Interface_14339B840
 bool sub_00000001432B3A10(Object_1432B3A10*);   // 0x00000001432B3A10
 // iblis: differs the caller takes one byte
 int sub_0000000143364E40(unsigned char, unsigned char);   // 0x0000000143364E40
-void sub_0000000143365170(Object_143365170*, void*, int, int, int, int);   // 0x0000000143365170
-void sub_00000001433651E0(Object_1433651E0*, void*);   // 0x00000001433651E0
-void sub_0000000143365220(Object_143365220*, void*, void*);   // 0x0000000143365220
+namespace pm_dx12 {
+void InitTransitionResource(Object_143365170*, void*, int, int, int, int);   // 0x0000000143365170
+}
+namespace pm_dx12 {
+void InitUavBarrier(Object_1433651E0*, void*);   // 0x00000001433651E0
+}
+namespace pm_dx12 {
+void InitAliasingBarrier(Object_143365220*, void*, void*);   // 0x0000000143365220
+}
 bool sub_0000000143365DC0(void*, void*);   // 0x0000000143365DC0
 void* sub_00000001433B29B0(void*);   // 0x00000001433B29B0
 void sub_00000001433B2BD0(void*);   // 0x00000001433B2BD0
@@ -216,7 +222,7 @@ void sub_000000014339B840(Object_14339B840* pArg1)
         case 2:
         {
             Object_14339B840_3* pLocal7 = (Object_14339B840_3*)pLocal6->p00;
-            sub_0000000143365170((Object_143365170*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal7->p10, -1, g_00000001481A4C30[(unsigned int)pLocal6->n10], g_00000001481A4BF8[(unsigned int)pLocal6->n11], g_00000001481A4BF8[(unsigned int)pLocal6->n12]);
+            pm_dx12::InitTransitionResource((Object_143365170*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal7->p10, -1, g_00000001481A4C30[(unsigned int)pLocal6->n10], g_00000001481A4BF8[(unsigned int)pLocal6->n11], g_00000001481A4BF8[(unsigned int)pLocal6->n12]);
             sub_0000000143365DC0(pArg1->p58, pLocal7->p68);
             break;
         }
@@ -225,28 +231,28 @@ void sub_000000014339B840(Object_14339B840* pArg1)
         case 6:
         {
             Object_14339B840_5* pLocal8 = (Object_14339B840_5*)pLocal6->p00;
-            sub_0000000143365170((Object_143365170*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal8->p10, pLocal6->n14, g_00000001481A4C30[(unsigned int)pLocal6->n10], sub_0000000143364E40((unsigned char)sub_00000001432B3A10((Object_1432B3A10*)(&pLocal8->n18)), pLocal6->n11), sub_0000000143364E40((unsigned char)sub_00000001432B3A10((Object_1432B3A10*)(&pLocal8->n18)), pLocal6->n12));
+            pm_dx12::InitTransitionResource((Object_143365170*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal8->p10, pLocal6->n14, g_00000001481A4C30[(unsigned int)pLocal6->n10], sub_0000000143364E40((unsigned char)sub_00000001432B3A10((Object_1432B3A10*)(&pLocal8->n18)), pLocal6->n11), sub_0000000143364E40((unsigned char)sub_00000001432B3A10((Object_1432B3A10*)(&pLocal8->n18)), pLocal6->n12));
             sub_0000000143365DC0(pArg1->p58, pLocal8->p68);
             break;
         }
         case 3:
         {
             Object_14339B840_6* pLocal9 = (Object_14339B840_6*)pLocal6->p00;
-            sub_00000001433651E0((Object_1433651E0*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal9 ? pLocal9->p10 : 0);
+            pm_dx12::InitUavBarrier((Object_1433651E0*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal9 ? pLocal9->p10 : 0);
             sub_0000000143365DC0(pArg1->p58, pLocal9 ? pLocal9->p68 : 0);
             break;
         }
         case 7:
         {
             Object_14339B840_7* pLocal10 = (Object_14339B840_7*)pLocal6->p00;
-            sub_00000001433651E0((Object_1433651E0*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal10 ? pLocal10->p10 : 0);
+            pm_dx12::InitUavBarrier((Object_1433651E0*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal10 ? pLocal10->p10 : 0);
             sub_0000000143365DC0(pArg1->p58, pLocal10 ? pLocal10->p68 : 0);
             break;
         }
         case 8:
         {
             Object_14339B840_8* pLocal11 = (Object_14339B840_8*)pLocal6->p00;
-            sub_0000000143365170((Object_143365170*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal11->p20, pLocal11->n34, 0, sub_0000000143364E40((unsigned char)sub_00000001432B3A10((Object_1432B3A10*)(&pLocal11->n28)), pLocal6->n11), sub_0000000143364E40((unsigned char)sub_00000001432B3A10((Object_1432B3A10*)(&pLocal11->n28)), pLocal6->n12));
+            pm_dx12::InitTransitionResource((Object_143365170*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal11->p20, pLocal11->n34, 0, sub_0000000143364E40((unsigned char)sub_00000001432B3A10((Object_1432B3A10*)(&pLocal11->n28)), pLocal6->n11), sub_0000000143364E40((unsigned char)sub_00000001432B3A10((Object_1432B3A10*)(&pLocal11->n28)), pLocal6->n12));
             sub_0000000143365DC0(pArg1->p58, pLocal11->p38);
             break;
         }
@@ -254,7 +260,7 @@ void sub_000000014339B840(Object_14339B840* pArg1)
         {
             Object_14339B840_9* pLocal12 = (Object_14339B840_9*)pLocal6->p00;
             Object_14339B840_10* pLocal13 = (Object_14339B840_10*)pLocal6->p08;
-            sub_0000000143365220((Object_143365220*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal12 ? pLocal12->p10 : 0, pLocal13 ? pLocal13->p10 : 0);
+            pm_dx12::InitAliasingBarrier((Object_143365220*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal12 ? pLocal12->p10 : 0, pLocal13 ? pLocal13->p10 : 0);
             sub_0000000143365DC0(pArg1->p58, pLocal12 ? pLocal12->p68 : 0);
             sub_0000000143365DC0(pArg1->p58, pLocal13 ? pLocal13->p68 : 0);
             break;
@@ -263,7 +269,7 @@ void sub_000000014339B840(Object_14339B840* pArg1)
         {
             Object_14339B840_11* pLocal14 = (Object_14339B840_11*)pLocal6->p00;
             Object_14339B840_12* pLocal15 = (Object_14339B840_12*)pLocal6->p08;
-            sub_0000000143365220((Object_143365220*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal14 ? pLocal14->p10 : 0, pLocal15 ? pLocal15->p10 : 0);
+            pm_dx12::InitAliasingBarrier((Object_143365220*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal14 ? pLocal14->p10 : 0, pLocal15 ? pLocal15->p10 : 0);
             sub_0000000143365DC0(pArg1->p58, pLocal14 ? pLocal14->p68 : 0);
             sub_0000000143365DC0(pArg1->p58, pLocal15 ? pLocal15->p68 : 0);
             break;
@@ -272,7 +278,7 @@ void sub_000000014339B840(Object_14339B840* pArg1)
         {
             Object_14339B840_13* pLocal16 = (Object_14339B840_13*)pLocal6->p00;
             Object_14339B840_14* pLocal17 = (Object_14339B840_14*)pLocal6->p08;
-            sub_0000000143365220((Object_143365220*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal16 ? pLocal16->p10 : 0, pLocal17 ? pLocal17->p10 : 0);
+            pm_dx12::InitAliasingBarrier((Object_143365220*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal16 ? pLocal16->p10 : 0, pLocal17 ? pLocal17->p10 : 0);
             sub_0000000143365DC0(pArg1->p58, pLocal16 ? pLocal16->p68 : 0);
             sub_0000000143365DC0(pArg1->p58, pLocal17 ? pLocal17->p68 : 0);
             break;
@@ -281,7 +287,7 @@ void sub_000000014339B840(Object_14339B840* pArg1)
         {
             Object_14339B840_15* pLocal18 = (Object_14339B840_15*)pLocal6->p00;
             Object_14339B840_16* pLocal19 = (Object_14339B840_16*)pLocal6->p08;
-            sub_0000000143365220((Object_143365220*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal18 ? pLocal18->p10 : 0, pLocal19 ? pLocal19->p10 : 0);
+            pm_dx12::InitAliasingBarrier((Object_143365220*)(&((Object_14339B840_4*)pLocal1)[nLocal2++]), pLocal18 ? pLocal18->p10 : 0, pLocal19 ? pLocal19->p10 : 0);
             sub_0000000143365DC0(pArg1->p58, pLocal18 ? pLocal18->p68 : 0);
             sub_0000000143365DC0(pArg1->p58, pLocal19 ? pLocal19->p68 : 0);
         }
