@@ -5,6 +5,7 @@
 #include <cstdlib>
 #include "D2HaltAssert.h"
 #include "D2Assert.h"
+#include "D2Common/CmnRand.h"
 #include "D2Common/DrlgPrivate.h"
 
 #define BC_VERIFY(expr) \
@@ -305,7 +306,7 @@ void* sub_0000000140B39770(DRLG_ROOM* pArg1, void* pArg2)
 #line 532 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgWarp.cpp"
     D2_HALT_ASSERT(ptDrlgRoom);
     Object_140B39770_1* pLocal2 = (*(Object_140B39770_1 **)&ptDrlgRoom->ptWarps);
-    unsigned char nLocal3 = UnitGetClassEx((Object_1409F3E10*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgWarp.cpp", 535);
+    unsigned char nLocal3 = UnitGetClassEx((UNIT*)((Object_1409F3E10*)pArg2), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgWarp.cpp"), 535);
     while (pLocal2)
     {
         if (pLocal2->p20->n2C == nLocal3)
@@ -384,7 +385,7 @@ int sub_0000000140B39B50(DRLG_ROOM* pArg1, void* pArg2, int* pArg3)
 #line 567 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgWarp.cpp"
     D2_HALT_ASSERT(ptDrlgRoom);
     Object_140B39B50_1* pLocal2 = (*(Object_140B39B50_1 **)&ptDrlgRoom->ptWarps);
-    unsigned char nLocal3 = UnitGetClassEx((Object_1409F3E10*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgWarp.cpp", 570);
+    unsigned char nLocal3 = UnitGetClassEx((UNIT*)((Object_1409F3E10*)pArg2), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgWarp.cpp"), 570);
     while (pLocal2 && pLocal2->p20->n2C != nLocal3)
     {
         pLocal2 = pLocal2->p08;

@@ -5,6 +5,7 @@
 #include <cstdlib>
 #include <new>
 #include "D2Assert.h"
+#include "D2Common/CmnRand.h"
 #include "D2HaltAssert.h"
 #include "D2Common/DrlgPrivate.h"
 

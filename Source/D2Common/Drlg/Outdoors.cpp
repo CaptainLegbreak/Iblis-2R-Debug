@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "D2HaltAssert.h"
 #include "D2Assert.h"
+#include "D2Common/CmnRand.h"
 #include "D2Common/DrlgPrivate.h"
 
 #define LEVEL_VIS_MAX 8
@@ -993,7 +994,7 @@ void DRLGOUTDOORS_SpawnAct12Waypoint(unsigned char nVersion, D2DrlgLevelStrc* pt
 void DRLGOUTDOORS_SpawnAct12Shrines(Object_140B63BC0* pArg1, int nArg2)
 {
     Object_140B63BC0_1* pLocal1 = (Object_140B63BC0_1*)pArg1->p18;
-    int nLocal2 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg1->n1E4, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Outdoors.cpp", 718);
+    int nLocal2 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg1->n1E4), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Outdoors.cpp"), 718));
     int nLocal3 = pLocal1->nB0 - 2;
     int nLocal4 = pLocal1->nB4 - 2;
     int nLocal5 = nLocal3 * nLocal4;

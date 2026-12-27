@@ -7,7 +7,9 @@
 #include <intrin.h>
 #include <new>
 #include "D2HaltAssert.h"
+#include "D2Common/CmnAccess.h"
 #include "D2Assert.h"
+#include "D2Common/CmnRand.h"
 #include "D2Common/DrlgPrivate.h"
 
 #define BC_ASSERT_WITH(expr, text, message, report, ...) \
@@ -39,7 +41,7 @@ struct Array_140B491D0;
 struct BinField;
 struct Buffer;
 struct D2AssertSite;
-struct D2DataTablesStrc;
+struct D2DataTablesStrc_in3F3D0;
 struct D2DataTablesStrc_in3F690;
 struct D2DataTablesStrc_in3F760;
 struct D2ItemStrc;
@@ -321,7 +323,7 @@ struct BinField
     long long nOffset;
     void* pLink;
 };
-struct D2DataTablesStrc
+struct D2DataTablesStrc_in3F3D0
 {
     char _unk0x00[0x288];
     unsigned char n288;                 // 0x288
@@ -2737,7 +2739,7 @@ void sub_0000000140B3F360(unsigned char nArg1)
 // 0x0000000140B3F3D0
 void sub_0000000140B3F3D0(unsigned char nArg1)
 {
-    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc_in3F3D0* pLocal1 = (D2DataTablesStrc_in3F3D0*)((const D2DataTablesStrc_in3F3D0*)DataTablesGetInstance(nArg1));
     BinField aLocal3[] = 
     {
         {"Index", 8, 0, 0, nullptr},
@@ -3398,17 +3400,17 @@ static void sub_0000000140B41330(unsigned char nVersion, D2PresetRegionStrc* ptR
                     {
                     case 33:
 #line 1192 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
-                        if (((int(*)(D2SeedStrc*, int, const char*, int))sub_0000000140490FC0)(hRand, 4, __FILE__, __LINE__) == 0)
+                        if (((int)sub_0000000140490FC0(hRand, 4, __FILE__, __LINE__)) == 0)
                             goto NextUnit;
                         break;
                     case 34:
 #line 1198 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
-                        if (((int(*)(D2SeedStrc*, int, const char*, int))sub_0000000140490FC0)(hRand, 2, __FILE__, __LINE__) == 0)
+                        if (((int)sub_0000000140490FC0(hRand, 2, __FILE__, __LINE__)) == 0)
                             goto NextUnit;
                         break;
                     case 35:
 #line 1204 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
-                        if (((int(*)(D2SeedStrc*, int, const char*, int))sub_0000000140490FC0)(hRand, 4, __FILE__, __LINE__))
+                        if (((int)sub_0000000140490FC0(hRand, 4, __FILE__, __LINE__)))
                             goto NextUnit;
                         break;
                     }
@@ -3421,12 +3423,12 @@ static void sub_0000000140B41330(unsigned char nVersion, D2PresetRegionStrc* ptR
             case 196:
             case 261:
 #line 1218 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
-                if (((int(*)(D2SeedStrc*, int, const char*, int))sub_0000000140490FC0)(hRand, 2, __FILE__, __LINE__))
+                if (((int)sub_0000000140490FC0(hRand, 2, __FILE__, __LINE__)))
                     goto NextUnit;
                 break;
             case 581:
 #line 1224 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
-                if (((int(*)(D2SeedStrc*, int, const char*, int))sub_0000000140490FC0)(hRand, 4, __FILE__, __LINE__) == 0)
+                if (((int)sub_0000000140490FC0(hRand, 4, __FILE__, __LINE__)) == 0)
                     goto NextUnit;
                 break;
             }

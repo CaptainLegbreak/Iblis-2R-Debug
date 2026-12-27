@@ -169,3 +169,12 @@
 - The folder is C++17. Locals that only imitated its order of evaluation (`Fn p = obj->vtbl->p20; p(obj, x);`) made two functions differ once the real switch was on.
 - Two functions with equal code at different addresses are two functions: declare both.
 - Optimized: 144 match from the files, 120 from single sources.
+
+## Shared inline helpers (27 Dec 2026)
+
+- 2,083 sources use the three headers; optimized matches among them 252 -> 608. Not converted: 131 with a `UNIT`, `D2DataTablesStrc` or `D2SeedStrc` of their own, about
+  157 whose bytes changed (most imitate C++14's order of evaluation), 3 that lost their optimized match (0x14089F140, 0x140ED6430, 0x140EDF6A0).
+- ReleaseAssert's compiler folds a big getter into its caller when the file uses it once and calls it when the file uses it more often (seen with our own
+  compiler too). Only whole files show that by themselves; `optcheck.py` tries both for a single source.
+- `Units.cpp` and `LvlTbls.cpp` functions are called, not folded: they are no headers. They fold only inside their own file.
+- Drlg as files: 150 optimized matches of 554.

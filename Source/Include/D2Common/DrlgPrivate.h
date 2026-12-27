@@ -1,12 +1,13 @@
 #pragma once
 // What the files of D2Common/Drlg share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 #include "D2R/Drlg.h"
 
 struct Buffer;
 struct D2AssertSite;
 struct D2BucketTable;
-struct D2DataTablesStrc;
 struct D2DrlgGridStrc;
 struct D2DrlgLevelStrc;
 struct D2DrlgWarpStrc;
@@ -51,7 +52,6 @@ struct Object_1409AD030;
 struct Object_1409AD350;
 struct Object_1409D14A0;
 struct Object_1409D14A0_1;
-struct Object_1409F3E10;
 struct Object_140A2A1D0;
 struct Object_140A2A260;
 struct Object_140A2A780;
@@ -512,7 +512,6 @@ void sub_0000000140B75A80(unsigned char nArg1, Object_140B75A80* pArg2);   // 0x
 void sub_0000000140B75D30(Object_140B75D30* pArg1);   // 0x0000000140B75D30
 
 // outside the folder
-bool sub_0000000140334FE0(D2AssertSite*, const unsigned long long&, const unsigned long long&);   // 0x0000000140334FE0
 void* Allocator_143E5C680(void*);   // 0x0000000140335370
 void* sub_0000000140335480(Object_140335480*, void*, void*, void*);   // 0x0000000140335480
 void* sub_0000000140335550(void*, void*);   // 0x0000000140335550
@@ -536,9 +535,6 @@ int DataTablesGetNumLevels(unsigned char);   // 0x000000014038E480
 void* sub_0000000140396840(void*);   // 0x0000000140396840
 void* sub_000000014039A110(void*);   // 0x000000014039A110
 void* sub_00000001403A6350(void*, int);   // 0x00000001403A6350
-int DataTablesGetMonsterCount(unsigned char);   // 0x00000001403A8560
-short sub_00000001403A8E10(unsigned char, int);   // 0x00000001403A8E10
-unsigned int SEED_RollRandomNumber(D2SeedStrc*);   // 0x00000001403A9280
 bool sub_00000001403AE2F0(D2AssertSite*, const char*, ...);   // 0x00000001403AE2F0
 unsigned long long SStrLen(const char*);   // 0x00000001403B7930
 int sub_00000001403D26B0(void*);   // 0x00000001403D26B0
@@ -552,8 +548,6 @@ void* sub_000000014046CB00(void*, unsigned long long);   // 0x000000014046CB00
 void sub_000000014046CB80(void*);   // 0x000000014046CB80
 void sub_0000000140490900(void*, void*);   // 0x0000000140490900
 void* sub_0000000140490970(void*, void*);   // 0x0000000140490970
-unsigned int sub_0000000140490FC0(D2SeedStrc*, int, void*, int);   // 0x0000000140490FC0
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int sub_0000000140491100(D2SeedStrc*, int);   // 0x0000000140491100
 int sub_0000000140495C10(char*, const char*, ...);   // 0x0000000140495C10
 void* sub_000000014049A420(void*);   // 0x000000014049A420
@@ -594,7 +588,6 @@ void* sub_000000014090E3B0(ROOM*);   // 0x000000014090E3B0
 void* sub_0000000140910040(void*, void*);   // 0x0000000140910040
 void* sub_00000001409105C0(void*);   // 0x00000001409105C0
 void* sub_0000000140910C90(void*);   // 0x0000000140910C90
-const D2DataTablesStrc* DataTablesGetInstance(unsigned char);   // 0x0000000140924590
 void* sub_00000001409246E0(unsigned char);   // 0x00000001409246E0
 void sub_000000014093F5D0(void*, void*, unsigned char);   // 0x000000014093F5D0
 void sub_00000001409509D0(void*);   // 0x00000001409509D0
@@ -630,7 +623,6 @@ void* sub_00000001409AFDA0(unsigned char);   // 0x00000001409AFDA0
 void* sub_00000001409C3C80(void*);   // 0x00000001409C3C80
 void sub_00000001409D14A0(Object_1409D14A0*, Object_1409D14A0_1*);   // 0x00000001409D14A0
 void SKILLS_GameTileToSubtileCoords(int*, int*);   // 0x00000001409D1630
-int UnitGetClassEx(Object_1409F3E10*, void*, int);   // 0x00000001409F3E10
 void sub_0000000140A2D3C0(void*, void*);   // 0x0000000140A2D3C0
 void sub_0000000140A2D480(void*, void*);   // 0x0000000140A2D480
 void sub_0000000140A2D510(void*, void*);   // 0x0000000140A2D510
@@ -645,7 +637,6 @@ void* sub_0000000140A82780(unsigned char, unsigned int);   // 0x0000000140A82780
 int DataTablesGetNumObjects(unsigned char);   // 0x0000000140A82890
 void* sub_0000000140A8D6D0(unsigned char, int, Object_140A8D6D0_1*);   // 0x0000000140A8D6D0
 int sub_0000000140A8ED40(unsigned char);   // 0x0000000140A8ED40
-int sub_0000000140ADECE0(unsigned char, short);   // 0x0000000140ADECE0
 int sub_0000000140B07A50(int, int, int, int);   // 0x0000000140B07A50
 void sub_0000000140B3BD10(void*, void*);   // 0x0000000140B3BD10
 void sub_0000000140B3F870(void*);   // 0x0000000140B3F870
@@ -728,7 +719,6 @@ unsigned char sub_0000000140B81580(void*, int, int);   // 0x0000000140B81580
 void sub_0000000140B886A0(unsigned char, void*);   // 0x0000000140B886A0
 void sub_0000000140B8A440(void*, void*);   // 0x0000000140B8A440
 void sub_0000000140B8A7E0(unsigned char, void*);   // 0x0000000140B8A7E0
-void DebugTrace(const char*, ...);   // 0x0000000141962F20
 void sub_0000000141969E50(void*, ...);   // 0x0000000141969E50
 void* sub_00000001419855E0();   // 0x00000001419855E0
 void* sub_0000000141985900(Streamer*, void*, void*, int);   // 0x0000000141985900

@@ -6,6 +6,7 @@
 #include <cstring>
 #include <new>
 #include "D2HaltAssert.h"
+#include "D2Common/CmnRand.h"
 #include "D2Assert.h"
 #include "intrin.h"
 #include "D2Common/DrlgPrivate.h"
@@ -32,7 +33,6 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct D2DataTablesStrc;
 struct IAllocator;
 struct Interface_1409A9C80;
 struct Object_140335480;
@@ -851,7 +851,7 @@ void* sub_00000001409A5D70(unsigned char nArg1, void* pArg2, unsigned char nArg3
         pLocal1->n894 = nLocal6 + 66;
     }
     if (nArg3 == 2)
-        pLocal1->n884 = (int)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pLocal1->n00, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp", 114);
+        pLocal1->n884 = (int)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pLocal1->n00), 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"), 114));
     sub_00000001409A7C40((Object_1409A7C40_1*)pLocal1);
     sub_00000001409AD350((Object_1409AD350*)pLocal1);
     DRLGOUTPLACE_CreateLevelConnections(nArg1, (DRLG*)pLocal1, nArg3);

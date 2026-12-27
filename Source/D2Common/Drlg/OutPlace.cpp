@@ -6,6 +6,7 @@
 #include <cstdlib>
 #include <string.h>
 #include "D2HaltAssert.h"
+#include "D2Common/CmnRand.h"
 #include "D2Assert.h"
 #include "D2Common/DrlgPrivate.h"
 
@@ -1222,7 +1223,7 @@ int sub_0000000140B67990(unsigned char nArg1, Object_140B67990* pArg2)
 {
     if (pArg2->a144[pArg2->n1F8] == -1)
     {
-        int nLocal1 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg2->n00, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp", 0x408);
+        int nLocal1 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg2->n00), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp"), 0x408));
         pArg2->a144[pArg2->n1F8] = nLocal1;
         pArg2->a108[pArg2->n1F8] = pArg2->a144[pArg2->n1F8];
     }
@@ -1248,7 +1249,7 @@ int sub_0000000140B67B30(unsigned char nArg1, Object_140B67B30* pArg2)
 {
     if (pArg2->a144[pArg2->n1F8] == -1)
     {
-        int nLocal1 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg2->n00, 8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp", 0x42B);
+        int nLocal1 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg2->n00), 8, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp"), 0x42B));
         pArg2->a144[pArg2->n1F8] = nLocal1;
         pArg2->a108[pArg2->n1F8] = pArg2->a144[pArg2->n1F8];
     }
@@ -1274,10 +1275,10 @@ int sub_0000000140B67CD0(unsigned char nArg1, Object_140B67CD0* pArg2)
 {
     if (pArg2->a144[pArg2->n1F8] == -1)
     {
-        int nLocal1 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg2->n00, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp", 0x44E);
+        int nLocal1 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg2->n00), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp"), 0x44E));
         pArg2->a144[pArg2->n1F8] = nLocal1;
         pArg2->a108[pArg2->n1F8] = pArg2->a144[pArg2->n1F8];
-        int nLocal2 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg2->n00, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp", 0x451);
+        int nLocal2 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg2->n00), 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp"), 0x451));
         pArg2->a1BC[pArg2->n1F8] = nLocal2;
         pArg2->a180[pArg2->n1F8] = pArg2->a1BC[pArg2->n1F8];
     }
@@ -1312,10 +1313,10 @@ int sub_0000000140B67FE0(unsigned char nArg1, Object_140B67FE0* pArg2)
 {
     if (pArg2->a144[pArg2->n1F8] == -1)
     {
-        int nLocal1 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg2->n00, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp", 0x48D);
+        int nLocal1 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg2->n00), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp"), 0x48D));
         pArg2->a144[pArg2->n1F8] = nLocal1;
         pArg2->a108[pArg2->n1F8] = pArg2->a144[pArg2->n1F8];
-        int nLocal2 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg2->n00, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp", 0x490);
+        int nLocal2 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg2->n00), 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp"), 0x490));
         pArg2->a1BC[pArg2->n1F8] = nLocal2;
         pArg2->a180[pArg2->n1F8] = pArg2->a1BC[pArg2->n1F8];
     }
@@ -1362,7 +1363,7 @@ int sub_0000000140B68480(unsigned char nArg1, Object_140B68480* pArg2)
 {
     if (pArg2->a144[pArg2->n1F8] == -1)
     {
-        int nLocal1 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg2->n00, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp", 0x4DA) + 1;
+        int nLocal1 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg2->n00), 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp"), 0x4DA)) + 1;
         pArg2->a144[pArg2->n1F8] = nLocal1;
         pArg2->a108[pArg2->n1F8] = pArg2->a144[pArg2->n1F8];
     }
@@ -1395,7 +1396,7 @@ int sub_0000000140B686B0(unsigned char nArg1, Object_140B686B0* pArg2)
 {
     if (pArg2->a144[pArg2->n1F8] == -1)
     {
-        int nLocal1 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg2->n00, 8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp", 0x50B);
+        int nLocal1 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg2->n00), 8, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp"), 0x50B));
         pArg2->a144[pArg2->n1F8] = nLocal1;
         pArg2->a108[pArg2->n1F8] = pArg2->a144[pArg2->n1F8];
     }
@@ -1422,7 +1423,7 @@ int sub_0000000140B68850(unsigned char nArg1, Object_140B68850* pArg2)
     pArg2->a144[pArg2->n1F8] = 3;
     pArg2->a108[pArg2->n1F8] = pArg2->a144[pArg2->n1F8];
     int nLocal1 = ((Object_140B68850_1*)pArg2->p100)[pArg2->n1F8].n0C;
-    if ((int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg2->n00, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp", 0x531))
+    if ((int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg2->n00), 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp"), 0x531)))
     {
         DRLGOUTPLACE_Place((Object_140B67030_1*)(&((Object_140B68850_2*)(&pArg2->a0C[nLocal1]))->n00), (Object_140B67030*)(&pArg2->a0C[pArg2->n1F8]), pArg2->a108[pArg2->n1F8], 3);
         g_0000000149E92DDC = 0x800000;
@@ -1619,11 +1620,11 @@ static void DRLGOUTPLACE_InitLevelLinks(unsigned char nVersion, DRLG* ptDrlg, co
             {
             case 1:
 #line 1817 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp"
-                ptOuterPreset->nDirection = ((int(*)(D2SeedStrc*, int, const char*, int))sub_0000000140490FC0)(&ptDrlg->tSeed, 2, __FILE__, __LINE__) ? 1 : 2;
+                ptOuterPreset->nDirection = ((int)sub_0000000140490FC0(&ptDrlg->tSeed, 2, __FILE__, __LINE__)) ? 1 : 2;
                 break;
             case 3:
 #line 1818 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp"
-                ptOuterPreset->nDirection = ((int(*)(D2SeedStrc*, int, const char*, int))sub_0000000140490FC0)(&ptDrlg->tSeed, 2, __FILE__, __LINE__) ? 0 : 1;
+                ptOuterPreset->nDirection = ((int)sub_0000000140490FC0(&ptDrlg->tSeed, 2, __FILE__, __LINE__)) ? 0 : 1;
                 break;
             }
         }
@@ -1854,7 +1855,7 @@ L_B6A57D:;
         tLocal16.a00[nLocal14].p40 = sub_00000001409A9CD0((char const*)pLocal36, (long long)(nLocal8 * nLocal9));
         if (!nLocal14)
         {
-            nLocal35 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)((unsigned char*)&pLocal5->tSeed, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp", 0x898);
+            nLocal35 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)((unsigned char*)&pLocal5->tSeed), 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp"), 0x898));
         }
         else
         {
@@ -2057,7 +2058,7 @@ L_B6A736:;
         {
             int nLocal46 = ((int*)((int*)pLocal25 + nLocal20))[nLocal22 * nLocal21];
             int nLocal47 = ((int*)((int*)pLocal31 + nLocal20))[nLocal22 * nLocal21];
-            int nLocal48 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)((unsigned char*)&pLocal5->tSeed, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp", 0x98A);
+            int nLocal48 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)((unsigned char*)&pLocal5->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp"), 0x98A));
             int nLocal49 = 1;
             int nLocal50 = !nLocal47;
             if (((int*)((int*)pLocal29 + nLocal20))[nLocal22 * nLocal21] == 2)
@@ -2154,8 +2155,8 @@ L_B6A736:;
                         }
                         }
                     }
-                    nLocal49 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)((unsigned char*)&pLocal5->tSeed, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp", 0x9E8) && nLocal49;
-                    nLocal48 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)((unsigned char*)&pLocal5->tSeed, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp", 0x9E9);
+                    nLocal49 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)((unsigned char*)&pLocal5->tSeed), 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp"), 0x9E8)) && nLocal49;
+                    nLocal48 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)((unsigned char*)&pLocal5->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp"), 0x9E9));
                     nLocal14 = 0;
                     for (; nLocal14 < 4 && nLocal49; ++nLocal14)
                     {

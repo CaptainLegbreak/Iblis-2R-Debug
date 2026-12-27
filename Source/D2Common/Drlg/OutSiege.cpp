@@ -5,6 +5,7 @@
 #include <cstdlib>
 #include <cstring>
 #include "D2Assert.h"
+#include "D2Common/CmnRand.h"
 #include "D2HaltAssert.h"
 #include "D2Common/DrlgPrivate.h"
 
@@ -28,8 +29,8 @@
 struct Context;
 struct Coord;
 struct D2AssertSite;
-struct D2DataTablesSlotStrc;
-struct D2DataTablesStrc;
+struct D2DataTablesSlotStrc_in8B070;
+struct D2DataTablesStrc_in8B070;
 struct D2LevelContext;
 struct Grid;
 struct Level;
@@ -88,8 +89,8 @@ enum
 
 struct Context{Level*level;int*dimensions;Grid*grid0,*grid2;int target,best,start;StoredCallback unused30,unused38,testBorder,presetId,alter,blank,spawn;};
 struct Coord{int x,y,width,height;};
-struct D2DataTablesSlotStrc{D2DataTablesStrc*tables;void*unused;};
-struct D2DataTablesStrc{char prefix[0x14B8];Record*records;U64 count;};
+struct D2DataTablesSlotStrc_in8B070{D2DataTablesStrc_in8B070*tables;void*unused;};
+struct D2DataTablesStrc_in8B070{char prefix[0x14B8];Record*records;U64 count;};
 struct Grid{int x,y,width,height,flags;U64*cells;int*rows;};
 struct Seed{unsigned low,high;};
 struct Level{char prefix[0x18];Outdoor*out;int unused20;Coord coord;char gap34[0x1B0];Seed seed;char gap1EC[0xC];int id;};
@@ -343,7 +344,7 @@ extern Object_140B8C420_1 g_0000000145D00AD0[];   // 0x0000000145D00AD0
 extern Object_140B8C720_1 g_0000000145D00BC0[];   // 0x0000000145D00BC0
 
 extern "C" void* memset(void*,int,unsigned long long);
-extern D2DataTablesSlotStrc g_aDataTables[4];
+extern D2DataTablesSlotStrc_in8B070 g_aDataTables[4];
 __forceinline Record*GetRecord(unsigned char v,int id){D2_ASSERT(v>=1&&v<=3);if(id>=0){auto t=g_aDataTables[v].tables;if(static_cast<U64>(id)<t->count)return &t->records[id];}return nullptr;}
 bool sub_00000001402BB130(Owner_1402BB130*,int,int,int,int,U64);
 int sub_00000001402BB090(D2LevelContext*,int,int);
@@ -381,7 +382,7 @@ int sub_0000000140B8B140(unsigned char nArg1, Object_140B8B140* pArg2)
 {
     if (pArg2->a144[pArg2->n1F8] == -1)
     {
-        pArg2->a144[pArg2->n1F8] = ((int(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg2->n00, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp", 139);
+        pArg2->a144[pArg2->n1F8] = ((int)sub_0000000140490FC0((D2SeedStrc*)(&pArg2->n00), 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"), 139));
         pArg2->a108[pArg2->n1F8] = pArg2->a144[pArg2->n1F8];
     }
     else
@@ -404,7 +405,7 @@ int sub_0000000140B8B140(unsigned char nArg1, Object_140B8B140* pArg2)
 // 0x0000000140B8B2F0
 int sub_0000000140B8B2F0(unsigned char nArg1, Object_140B8B2F0* pArg2)
 {
-    int nLocal1 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg2->n00, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp", 81);
+    int nLocal1 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg2->n00), 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"), 81));
     pArg2->a108[pArg2->n1F8] = nLocal1;
     pArg2->a144[pArg2->n1F8] = nLocal1;
     Object_140B8B2F0_3* pLocal2 = (Object_140B8B2F0_3*)(&pArg2->a0C[pArg2->n1F8]);
@@ -419,7 +420,7 @@ int sub_0000000140B8B2F0(unsigned char nArg1, Object_140B8B2F0* pArg2)
 // 0x0000000140B8B410
 int sub_0000000140B8B410(unsigned char nArg1, Object_140B8B410* pArg2)
 {
-    int nLocal1 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg2->n00, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp", 112);
+    int nLocal1 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg2->n00), 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"), 112));
     pArg2->a108[pArg2->n1F8] = nLocal1;
     pArg2->a144[pArg2->n1F8] = nLocal1;
     void* pLocal2 = &pArg2->a0C[pArg2->n1F8];

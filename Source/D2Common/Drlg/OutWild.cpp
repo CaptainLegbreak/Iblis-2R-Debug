@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include "D2HaltAssert.h"
 #include "D2Assert.h"
+#include "D2Common/CmnRand.h"
 #include "D2Common/DrlgPrivate.h"
 
 #define BC_VERIFY_TEXT(expr, text) \
@@ -543,7 +544,7 @@ static void sub_0000000140B85E60(unsigned char nArg1, DRLG_LEVEL* pArg2)
     if (pLocal1->n00 & 32 && !(pLocal1->n00 & 64))
     {
         int nLocal3 = 0;
-        if ((int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg2->tSeed, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutWild.cpp", 481))
+        if ((int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg2->tSeed), 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutWild.cpp"), 481)))
         {
             int nLocal4 = 0;
             for (; nLocal4 < pLocal1->nB4 && !nLocal3; ++nLocal4)
@@ -574,7 +575,7 @@ static void sub_0000000140B85E60(unsigned char nArg1, DRLG_LEVEL* pArg2)
     {
         int nLocal8 = pLocal1->nB0 - (pLocal1->n00 & 16 ? 4 : 5);
         int nLocal9 = pLocal1->nB4 - 4;
-        int nLocal10 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg2->tSeed, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutWild.cpp", 512);
+        int nLocal10 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg2->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutWild.cpp"), 512));
         int nLocal11 = nLocal10 % 2 ? 3 : nLocal8;
         int nLocal12 = nLocal10 / 2 ? 3 : nLocal9;
         int nLocal13 = sub_0000000140B85E30(pArg2);
@@ -636,10 +637,10 @@ static void sub_0000000140B861D0(unsigned char nArg1, DRLG_LEVEL* pArg2)
 // 0x0000000140B864C0
 static void DRLGOUTWILD_SpawnCottage(unsigned char nArg1, DRLG_LEVEL* pArg2, int nArg3, int nArg4)
 {
-    if ((int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg2->tSeed, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutWild.cpp", 606))
+    if ((int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg2->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutWild.cpp"), 606)))
     {
         DRLGOUTDOORS_SpawnRandomOutdoorDS1(nArg1, pArg2, nArg3, -1);
-        if (nArg4 != 0 && (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg2->tSeed, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutWild.cpp", 610))
+        if (nArg4 != 0 && (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg2->tSeed), 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutWild.cpp"), 610)))
             DRLGOUTDOORS_SpawnRandomOutdoorDS1(nArg1, pArg2, 49, -1);
         return;
     }

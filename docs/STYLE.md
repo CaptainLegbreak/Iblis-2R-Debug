@@ -38,3 +38,10 @@ In Debug the original's form is visible, so the rule is simple: write what is th
 - `queue/matched` is still what counts on the board. Change a function there and in its file.
 - A function called directly in Debug (without the table of jumps) is `static` in its file.
 - `X_in12345` is a struct that function 0x..12345 describes differently from the others. Each one is a disagreement to settle: one real struct replaces them.
+
+## Shared inline functions
+
+`D2Common/CmnAccess.h` (unit and data-table accessors), `D2Common/CmnRand.h` (random numbers) and `Fog/NarrowCast.h` hold functions Blizzard has in headers of
+those names. Include them instead of declaring `UnitGetGameX`, `SKILLS_GetSkillsTxtRecord` and the like, and compile the unit as C++17.
+`python tools/file_check.py --headers` compares every one with Debug. A unit that includes `CmnAccess.h` takes `UNIT` and `D2DataTablesStrc` from it,
+so it can't include `D2R/Structs.h` or define them itself.

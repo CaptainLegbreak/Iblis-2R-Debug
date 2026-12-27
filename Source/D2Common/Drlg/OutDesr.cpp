@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include <cstdlib>
 #include "D2HaltAssert.h"
+#include "D2Common/CmnRand.h"
 #include "D2Assert.h"
 #include "D2Common/DrlgPrivate.h"
 

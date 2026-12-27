@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include <cstdlib>
 #include "D2HaltAssert.h"
+#include "D2Common/CmnRand.h"
 #include "D2Assert.h"
 #include "D2Common/DrlgPrivate.h"
 
@@ -1050,7 +1051,7 @@ static void sub_0000000140B5C030(DRLG_LEVEL* ptDrlgLevel)
     while (ptDrlgLevel->n08 < nLocal2)
     {
         DRLG_ROOM* pLocal3 = (DRLG_ROOM*)sub_0000000140B5BFC0(ptDrlgLevel);
-        int nLocal4 = (int)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)((unsigned char*)&pLocal3->tSeed, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp", 804);
+        int nLocal4 = (int)((void*)sub_0000000140490FC0((D2SeedStrc*)((unsigned char*)&pLocal3->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 804));
         if (sub_0000000140B5AEA0(pLocal3))
             sub_0000000140B5BBD0(pLocal3, nLocal4, 1);
     }
@@ -1097,7 +1098,7 @@ static void DRLGMAZE_PlaceAct5LavaPresets(DRLG_LEVEL* ptDrlgLevel)
 #line 856 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
     D2_HALT_ASSERT_TEXT(ptDrlgLevel->ptRoomFirst, "ptDrlgLevel->ptRoomFirst");
     DRLG_ROOM* pLocal1 = ptDrlgLevel->ptRoomFirst;
-    int nLocal2 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pLocal1->tSeed, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp", 912) << 1;
+    int nLocal2 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pLocal1->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 912)) << 1;
 #line 914 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
     D2_ASSERT_TEXT(nLocal2 < 7, "nSet < scnLavaCombinations - 1");
     Object_140B5C360_2* pLocal3 = &g_0000000145CF9930[nLocal2];
@@ -1123,7 +1124,7 @@ static void* sub_0000000140B5C4F0(DRLG_LEVEL* ptDrlgLevel, int nArg2)
         sub_0000000140B5BBD0(pLocal1, 0, 1);
         return sub_0000000140B5AF30(pLocal1, 290, -1, 0);
     }
-    if ((int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&ptDrlgLevel->tSeed, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp", 946))
+    if ((int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&ptDrlgLevel->tSeed), 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 946)))
     {
         sub_0000000140B5BBD0(pLocal1, 0, 1);
         sub_0000000140B5BBD0(pLocal1, 2, 1);
@@ -1142,7 +1143,7 @@ static void DRLGMAZE_PlaceAct2TombPrev_Act5BaalPrev(DRLG_LEVEL* ptDrlgLevel)
 #line 971 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
     D2_HALT_ASSERT_TEXT(ptDrlgLevel->ptRoomFirst, "ptDrlgLevel->ptRoomFirst");
     void* pLocal1 = ptDrlgLevel->ptRoomFirst;
-    int nLocal2 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&ptDrlgLevel->tSeed, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp", 974);
+    int nLocal2 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&ptDrlgLevel->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 974));
     int nLocal3 = 0;
     for (; nLocal3 < 3; ++nLocal3)
     {
@@ -1168,7 +1169,7 @@ static void sub_0000000140B5C860(DRLG_LEVEL* ptDrlgLevel)
 #line 1022 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
     D2_HALT_ASSERT_TEXT(ptDrlgLevel->ptRoomFirst, "ptDrlgLevel->ptRoomFirst");
     void* pLocal1 = ptDrlgLevel->ptRoomFirst;
-    int nLocal2 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&ptDrlgLevel->tSeed, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp", 0x401);
+    int nLocal2 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&ptDrlgLevel->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 0x401));
     int nLocal3 = 0;
     int nLocal4 = 0;
     long long aLocal5[60];
@@ -1314,7 +1315,7 @@ static void DRLGMAZE_ScanReplaceSpecialPreset(void* pArg1, Object_140B5D0B0* pAr
 // 0x0000000140B5D1A0
 static void DRLGMAZE_PlaceAct1CaveStuff(DRLG_LEVEL* pArg1)
 {
-    int nLocal1 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg1->tSeed, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp", 0x500);
+    int nLocal1 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg1->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 0x500));
     DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&g_0000000145CF9A10[nLocal1 + 0]), (Object_140B5D0B0_1*)(&nLocal1));
     if (pArg1->eLevelId == 8)
     {
@@ -1337,7 +1338,7 @@ static void DRLGMAZE_PlaceAct1CaveStuff(DRLG_LEVEL* pArg1)
 // 0x0000000140B5D2F0
 static void DRLGMAZE_PlaceAct1CryptStuff(DRLG_LEVEL* pArg1)
 {
-    int nLocal1 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg1->tSeed, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp", 0x539);
+    int nLocal1 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg1->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 0x539));
     DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&g_0000000145CF9B90[nLocal1 + 0]), (Object_140B5D0B0_1*)(&nLocal1));
     if (pArg1->eLevelId == 18)
     {
@@ -1356,7 +1357,7 @@ static void DRLGMAZE_PlaceAct1CryptStuff(DRLG_LEVEL* pArg1)
 // 0x0000000140B5D430
 static void DRLGMAZE_PlaceAct1JailStuff(DRLG_LEVEL* pArg1)
 {
-    int nLocal1 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg1->tSeed, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp", 0x56D);
+    int nLocal1 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg1->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 0x56D));
     DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5D430_1*)g_0000000145CF9D10)[nLocal1 + 0]), (Object_140B5D0B0_1*)(&nLocal1));
     if (pArg1->eLevelId == 29)
     {
@@ -1377,7 +1378,7 @@ static void DRLGMAZE_PlaceAct1JailStuff(DRLG_LEVEL* pArg1)
 // 0x0000000140B5D580
 static void DRLGMAZE_PlaceAct1CatacombsStuff(DRLG_LEVEL* pArg1)
 {
-    int nLocal1 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg1->tSeed, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp", 0x59A);
+    int nLocal1 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg1->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 0x59A));
     DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5D580_1*)g_0000000145CF9E90)[nLocal1 + 0]), (Object_140B5D0B0_1*)(&nLocal1));
     if (pArg1->eLevelId == 35)
     {
@@ -1390,8 +1391,8 @@ static void DRLGMAZE_ScanReplaceSpecialAct2SewersPresets(DRLG_LEVEL* pArg1)
 {
     void* ptLink = 0;
     void* ptTemp = 0;
-    int nLocal3 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg1->tSeed, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp", 0x5C4) ? 3 : 1;
-    int nLocal4 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg1->tSeed, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp", 0x5C5);
+    int nLocal3 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg1->tSeed), 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 0x5C4)) ? 3 : 1;
+    int nLocal4 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg1->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 0x5C5));
     switch (pArg1->eLevelId)
     {
     case 47:
@@ -1525,7 +1526,7 @@ static void DRLGMAZE_PlaceAct2TombStuff(DRLG_LEVEL* pArg1)
 // 0x0000000140B5DE00
 static void DRLGMAZE_PlaceAct2LairStuff(DRLG_LEVEL* pArg1)
 {
-    int nLocal1 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg1->tSeed, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp", 0x698);
+    int nLocal1 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg1->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 0x698));
     if (pArg1->eLevelId == 64)
     {
         DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5DE00_1*)g_0000000145CFA3F0)[12]), (Object_140B5D0B0_1*)(&nLocal1));
@@ -1542,14 +1543,14 @@ static void DRLGMAZE_PlaceAct2LairStuff(DRLG_LEVEL* pArg1)
 // 0x0000000140B5DF00
 static void sub_0000000140B5DF00(DRLG_LEVEL* pArg1)
 {
-    int nLocal1 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg1->tSeed, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp", 0x6BD);
+    int nLocal1 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg1->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 0x6BD));
     DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5DF00_1*)g_0000000145CFA4F0)[nLocal1 + 0]), (Object_140B5D0B0_1*)(&nLocal1));
 }
 
 // 0x0000000140B5DF70
 static void sub_0000000140B5DF70(DRLG_LEVEL* pArg1)
 {
-    int nLocal1 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg1->tSeed, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp", 0x6D2);
+    int nLocal1 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg1->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 0x6D2));
     DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5DF70_1*)g_0000000145CFA540)[nLocal1 + 0]), (Object_140B5D0B0_1*)(&nLocal1));
     DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5DF70_1*)g_0000000145CFA540 + (nLocal1 + 4)), (Object_140B5D0B0_1*)(&nLocal1));
 }
@@ -1557,7 +1558,7 @@ static void sub_0000000140B5DF70(DRLG_LEVEL* pArg1)
 // 0x0000000140B5E010
 static void sub_0000000140B5E010(DRLG_LEVEL* pArg1)
 {
-    int nLocal1 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg1->tSeed, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp", 0x6EB);
+    int nLocal1 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg1->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 0x6EB));
     DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5E010_1*)g_0000000145CFA5E0)[nLocal1 + 0]), (Object_140B5D0B0_1*)(&nLocal1));
     DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5E010_1*)g_0000000145CFA5E0 + (nLocal1 + 4)), (Object_140B5D0B0_1*)(&nLocal1));
 }
@@ -1565,7 +1566,7 @@ static void sub_0000000140B5E010(DRLG_LEVEL* pArg1)
 // 0x0000000140B5E0B0
 static void DRLGMAZE_PlaceAct3MephistoStuff(DRLG_LEVEL* pArg1)
 {
-    int nLocal1 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg1->tSeed, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp", 0x708);
+    int nLocal1 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg1->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 0x708));
     DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5E0B0_1*)g_0000000145CFA680)[nLocal1 + 0]), (Object_140B5D0B0_1*)(&nLocal1));
     if (pArg1->eLevelId == 101)
     {
@@ -1646,7 +1647,7 @@ static void DRLGMAZE_PlaceAct1Barracks(unsigned char nArg1, DRLG_LEVEL* pArg2)
         nLocal7 = nLocal7 + (pLocal1->tCoords.nSizeTileY / 2 - ptRoom->tCoords.nBackCornerTileY) + 1;
     }
     }
-    if ((int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg2->tSeed, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp", 0x79F))
+    if ((int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg2->tSeed), 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 0x79F)))
     {
         DRLGMAZE_ScanReplaceSpecialPreset(pArg2, (Object_140B5D0B0*)(&((Object_140B5E340_5*)g_0000000145CFA900)[nLocal3 + 0]), (Object_140B5D0B0_1*)(&nLocal3));
         DRLGMAZE_ScanReplaceSpecialPreset(pArg2, (Object_140B5D0B0*)((Object_140B5E340_5*)g_0000000145CFA900 + (nLocal3 + 4)), (Object_140B5D0B0_1*)(&nLocal3));
@@ -1694,7 +1695,7 @@ static void DRLGMAZE_PlaceAct4Lava(unsigned char nArg1, DRLG_LEVEL* pArg2)
     sub_0000000140A2B160(&pLocal2->p00, pLocal1, 1, 0);
     int nLocal3 = pLocal1->tCoords.nBackCornerTileX + pLocal2->tCoords.nSizeTileX * 2 - pLocal2->tCoords.nBackCornerTileX;
     int nLocal4 = pLocal1->tCoords.nBackCornerTileY + pLocal1->tCoords.nSizeTileY - pLocal2->tCoords.nBackCornerTileY;
-    DRLGMAZE_ScanReplaceSpecialPreset(pArg2, (Object_140B5D0B0*)((Object_140B5E860_4*)g_0000000145CFA9F8 + (unsigned int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg2->tSeed, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp", 0x7E7)), 0);
+    DRLGMAZE_ScanReplaceSpecialPreset(pArg2, (Object_140B5D0B0*)((Object_140B5E860_4*)g_0000000145CFA9F8 + (unsigned int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg2->tSeed), 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 0x7E7))), 0);
     DRLGMAZE_FillBlankMazeSpaces(pArg2, 836, pLocal2);
     pLocal2 = (DRLG_ROOM*)pArg2->ptRoomFirst;
     while (pLocal2)
@@ -1719,7 +1720,7 @@ static void DRLGMAZE_PlaceAct4Lava(unsigned char nArg1, DRLG_LEVEL* pArg2)
 // 0x0000000140B5EB60
 static void DRLGMAZE_PlaceAct5IceStuff(DRLG_LEVEL* pArg1)
 {
-    int nLocal1 = (int)(long long)((void*(*)(void*, int, void*, int))sub_0000000140490FC0)(&pArg1->tSeed, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp", 0x826);
+    int nLocal1 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg1->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 0x826));
     DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5EB60_1*)g_0000000145CFAA80)[nLocal1 + 0]), (Object_140B5D0B0_1*)(&nLocal1));
     DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5EB60_1*)g_0000000145CFAA80 + (nLocal1 + 4)), (Object_140B5D0B0_1*)(&nLocal1));
     DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5EB60_1*)g_0000000145CFAA80 + (nLocal1 + 8)), (Object_140B5D0B0_1*)(&nLocal1));
