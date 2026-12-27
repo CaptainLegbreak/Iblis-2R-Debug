@@ -40,7 +40,7 @@ unsigned short sub_00000001404D5E90(unsigned short);   // 0x00000001404D5E90
 unsigned short sub_00000001404D63E0(unsigned short);   // 0x00000001404D63E0
 bool sub_00000001404DC0F0(D2AssertSite*, const void*);   // 0x00000001404DC0F0
 // iblis: differs the variables are handed on by their address
-int sub_00000001436F0B20_IsKeyDown(int);   // 0x00000001436F0B20
+int OsInputIsKeyDown(int);   // 0x00000001436F0B20
 
 // 0x00000001404E4E60
 bool sub_00000001404E4E60(Object_1404E4E60* pArg1, Object_1404E4E60_1* pArg2, unsigned short nArg3)
@@ -85,7 +85,7 @@ bool sub_00000001404E4E60(Object_1404E4E60* pArg1, Object_1404E4E60_1* pArg2, un
     {
     case 6:
     {
-        nLocal1 = (bool)(unsigned char)(nLocal1 & sub_00000001436F0B20_IsKeyDown(17) == 1);
+        nLocal1 = (bool)(unsigned char)(nLocal1 & OsInputIsKeyDown(17) == 1);
     }
     }
     return nLocal1 && pArg1->n00 != 0xFFFF && pArg1->n00 < 69 && pArg1->n00 <= 223;

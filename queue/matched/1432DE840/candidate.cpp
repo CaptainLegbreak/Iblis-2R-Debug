@@ -10,8 +10,10 @@ struct Object_1432DE840
 
 void sub_00000001432E6730(void*);   // 0x00000001432E6730
 
+namespace pm_dx11 { namespace Device { void* CalcSizes(void* pArg1, Object_1432DE840* pArg2, void* inputs); } }
+
 // 0x00000001432DE840
-void* sub_00000001432DE840(void* pArg1, Object_1432DE840* pArg2, void* inputs)
+void* pm_dx11::Device::CalcSizes(void* pArg1, Object_1432DE840* pArg2, void* inputs)
 {
     if (false)
     {

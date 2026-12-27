@@ -117,22 +117,32 @@ struct ReadGuard_140782640
 };
 extern char g_0000000148196CBC[];   // 0x0000000148196CBC
 bool sub_0000000140343EF0(long long);   // 0x0000000140343EF0
-void sub_00000001432C60F0(Object_1432C60F0*, int);   // 0x00000001432C60F0
-void* sub_00000001432C6220(void*, Object_1432C6220*, long long, void*);   // 0x00000001432C6220
-void* sub_00000001432C6290(Object_1432C65A0*, unsigned long long);   // 0x00000001432C6290
-void sub_00000001432C65A0(Object_1432C65A0*, int, void*, ...);   // 0x00000001432C65A0
+namespace LibAlloc {
+void PrintHeapInfo(Object_1432C60F0*, int);   // 0x00000001432C60F0
+}
+namespace LibAlloc {
+void* GetAllocatedMemory(void*, Object_1432C6220*, long long, void*);   // 0x00000001432C6220
+}
+namespace LibAlloc {
+void* NewBlock(Object_1432C65A0*, unsigned long long);   // 0x00000001432C6290
+}
+namespace LibAlloc {
+void Log(Object_1432C65A0*, int, void*, ...);   // 0x00000001432C65A0
+}
 void* sub_00000001432C6E40(Object_1432C6E40_1*, Object_1432C6E40*, Object_1432C6E40_6*, void*);   // 0x00000001432C6E40
 int sub_00000001432C7270(int, int);   // 0x00000001432C7270
 
 extern "C" void* _ReturnAddress();
 #pragma intrinsic(_ReturnAddress)
+namespace LibAlloc { void* AllocateHandle(Object_1432C5120* pArg1, void* pArg2, void* pArg3, void* debugLabel); }
+
 // 0x00000001432C5120
-void* sub_00000001432C5120(Object_1432C5120* pArg1, void* pArg2, void* pArg3, void* debugLabel)
+void* LibAlloc::AllocateHandle(Object_1432C5120* pArg1, void* pArg2, void* pArg3, void* debugLabel)
 {
     if (!sub_0000000140343EF0((long long)pArg3) || pArg3 > (void*)(unsigned long long)pArg1->n88)
     {
         ++pArg1->nB4;
-        sub_00000001432C65A0((Object_1432C65A0*)pArg1, 1, (void*)"%s: ERROR: Bad alignment %s(reqSize=%zu, alignment=%zu, label='%s') called from 0x%p\n", pArg1->p40, (void*)"LibAlloc::AllocateHandle", pArg2, pArg3, debugLabel ? (void*)debugLabel : (void*)g_0000000148196CBC, _ReturnAddress());
+        LibAlloc::Log((Object_1432C65A0*)pArg1, 1, (void*)"%s: ERROR: Bad alignment %s(reqSize=%zu, alignment=%zu, label='%s') called from 0x%p\n", pArg1->p40, (void*)"LibAlloc::AllocateHandle", pArg2, pArg3, debugLabel ? (void*)debugLabel : (void*)g_0000000148196CBC, _ReturnAddress());
         return 0;
     }
     void* size = (char*)pArg2 - 1 + (long long)pArg3;
@@ -140,12 +150,12 @@ void* sub_00000001432C5120(Object_1432C5120* pArg1, void* pArg2, void* pArg3, vo
     if (!size)
     {
         ++pArg1->nB0;
-        sub_00000001432C65A0((Object_1432C65A0*)pArg1, 2, (void*)"%s: WARNING: alloc(0) called from 0x%p\n", pArg1->p40, _ReturnAddress());
-        return sub_00000001432C5120(pArg1, (void*)1, pArg3, debugLabel);
+        LibAlloc::Log((Object_1432C65A0*)pArg1, 2, (void*)"%s: WARNING: alloc(0) called from 0x%p\n", pArg1->p40, _ReturnAddress());
+        return LibAlloc::AllocateHandle(pArg1, (void*)1, pArg3, debugLabel);
     }
     if (!pArg1->p50)
     {
-        pArg1->p50 = sub_00000001432C6290((Object_1432C65A0*)pArg1, (unsigned long long)size);
+        pArg1->p50 = LibAlloc::NewBlock((Object_1432C65A0*)pArg1, (unsigned long long)size);
         if (!pArg1->p50)
         {
             return 0;
@@ -184,7 +194,7 @@ void* sub_00000001432C5120(Object_1432C5120* pArg1, void* pArg2, void* pArg3, vo
                 startedBet = 0;
                 continue;
             }
-            maj->p10 = (Object_1432C5120_4*)sub_00000001432C6290((Object_1432C65A0*)pArg1, (unsigned long long)size);
+            maj->p10 = (Object_1432C5120_4*)LibAlloc::NewBlock((Object_1432C65A0*)pArg1, (unsigned long long)size);
             if (!maj->p10)
             {
                 break;
@@ -203,7 +213,7 @@ void* sub_00000001432C5120(Object_1432C5120* pArg1, void* pArg2, void* pArg3, vo
             maj->p30->p38 = pArg2;
             maj->p28 = (void*)((long long)maj->p28 + (long long)size);
             pArg1->p98 = (void*)((long long)pArg1->p98 + (long long)size);
-            void* handle1 = sub_00000001432C6220(pArg1, (Object_1432C6220*)maj->p30, (long long)pArg3, debugLabel);
+            void* handle1 = LibAlloc::GetAllocatedMemory(pArg1, (Object_1432C6220*)maj->p30, (long long)pArg3, debugLabel);
             return handle1;
         }
         diff = (void*)((char*)maj->p30->p10 - (char*)maj->p00);
@@ -219,7 +229,7 @@ void* sub_00000001432C5120(Object_1432C5120* pArg1, void* pArg2, void* pArg3, vo
             maj->p30->p38 = pArg2;
             maj->p28 = (void*)((long long)maj->p28 + (long long)size);
             pArg1->p98 = (void*)((long long)pArg1->p98 + (long long)size);
-            void* handle2 = sub_00000001432C6220(pArg1, (Object_1432C6220*)maj->p30, (long long)pArg3, debugLabel);
+            void* handle2 = LibAlloc::GetAllocatedMemory(pArg1, (Object_1432C6220*)maj->p30, (long long)pArg3, debugLabel);
             return handle2;
         }
         Object_1432C5120_7* pLocal14 = (Object_1432C5120_7*)maj->p30;
@@ -241,7 +251,7 @@ void* sub_00000001432C5120(Object_1432C5120* pArg1, void* pArg2, void* pArg3, vo
                     pLocal14->p38 = pArg2;
                     maj->p28 = (void*)((long long)maj->p28 + (long long)size);
                     pArg1->p98 = (void*)((long long)pArg1->p98 + (long long)size);
-                    void* handle3 = sub_00000001432C6220(pArg1, (Object_1432C6220*)pLocal14, (long long)pArg3, debugLabel);
+                    void* handle3 = LibAlloc::GetAllocatedMemory(pArg1, (Object_1432C6220*)pLocal14, (long long)pArg3, debugLabel);
                     return handle3;
                 }
             }
@@ -262,7 +272,7 @@ void* sub_00000001432C5120(Object_1432C5120* pArg1, void* pArg2, void* pArg3, vo
                     pLocal14->p20 = (Object_1432C5120_8*)newMin;
                     maj->p28 = (void*)((long long)maj->p28 + (long long)size);
                     pArg1->p98 = (void*)((long long)pArg1->p98 + (long long)size);
-                    void* handle4 = sub_00000001432C6220(pArg1, (Object_1432C6220*)newMin, (long long)pArg3, debugLabel);
+                    void* handle4 = LibAlloc::GetAllocatedMemory(pArg1, (Object_1432C6220*)newMin, (long long)pArg3, debugLabel);
                     return handle4;
                 }
             }
@@ -276,7 +286,7 @@ void* sub_00000001432C5120(Object_1432C5120* pArg1, void* pArg2, void* pArg3, vo
                 startedBet = 0;
                 continue;
             }
-            maj->p10 = (Object_1432C5120_4*)sub_00000001432C6290((Object_1432C65A0*)pArg1, (unsigned long long)size);
+            maj->p10 = (Object_1432C5120_4*)LibAlloc::NewBlock((Object_1432C65A0*)pArg1, (unsigned long long)size);
             if (!maj->p10)
             {
                 break;
@@ -285,7 +295,7 @@ void* sub_00000001432C5120(Object_1432C5120* pArg1, void* pArg2, void* pArg3, vo
         }
         maj = (Object_1432C5120_3*)maj->p10;
     }
-    sub_00000001432C65A0((Object_1432C65A0*)pArg1, sub_00000001432C7270(8, 2), (void*)"%s: WARNING: %s(%zu) returning nullptr.\n", pArg1->p40, (void*)"LibAlloc::AllocateHandle", size);
-    sub_00000001432C60F0((Object_1432C60F0*)pArg1, sub_00000001432C7270(8, 2));
+    LibAlloc::Log((Object_1432C65A0*)pArg1, sub_00000001432C7270(8, 2), (void*)"%s: WARNING: %s(%zu) returning nullptr.\n", pArg1->p40, (void*)"LibAlloc::AllocateHandle", size);
+    LibAlloc::PrintHeapInfo((Object_1432C60F0*)pArg1, sub_00000001432C7270(8, 2));
     return 0;
 }

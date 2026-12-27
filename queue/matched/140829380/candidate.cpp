@@ -31,14 +31,15 @@ void String_143E5C680(void*, void const*, unsigned long long);   // 0x0000000140
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 bool sub_000000014033AD30(int*);   // 0x000000014033AD30
 void* c_str(void*);   // 0x000000014033DC20
-void* sub_000000014033EFC0(void*);   // 0x000000014033EFC0
+void* size(void*);   // 0x000000014033EFC0
 int sub_0000000140340B00(void*, void*, ...);   // 0x0000000140340B00
 bool bcIsStrNullOrEmpty(char*);   // 0x0000000140362310
 void* sub_0000000140485370(void*, void*, void*);   // 0x0000000140485370
-void* sub_00000001437905E0(void*);   // 0x00000001437905E0
+void* Class_1434F20F0_0(void*);   // 0x00000001437905E0
 void sub_0000000143790650(void*);   // 0x0000000143790650
 int sub_0000000143791140(void*, void*, int, int);   // 0x0000000143791140
-void sub_0000000143791430(void**);   // 0x0000000143791430
+// iblis: differs the types here are placeholders, and the code is the same
+void bcCloseFile(void**);   // 0x0000000143791430
 int sub_0000000143791970(void**, void*, int, int*);   // 0x0000000143791970
 bool sub_00000001437975D0(void*);   // 0x00000001437975D0
 int sub_0000000143797690(void*, unsigned char);   // 0x0000000143797690
@@ -57,18 +58,18 @@ void sub_0000000140829380(void* pArg1)
     sub_0000000140340B00(&tLocal3, (void*)"%s/%s", pLocal1, pArg1);
     sub_0000000140485370(&tLocal3, &tLocal3, (void*)".txt");
     void* pLocal4;
-    sub_00000001437905E0(&pLocal4);
+    Class_1434F20F0_0(&pLocal4);
     int nLocal5 = sub_0000000143791140(&pLocal4, &tLocal3, 4, 0);
     if (sub_000000014033AD30(&nLocal5))
     {
         Object_140829380_2 tLocal6;
         unsigned char nLocal7;
         String_143E5C680(&tLocal6, (void const*)"ready", (unsigned long long)Allocator_143E5C680(&nLocal7));
-        int nLocal8 = (int)(long long)sub_000000014033EFC0(&tLocal6);
+        int nLocal8 = (int)(long long)size(&tLocal6);
         void* pLocal9 = c_str(&tLocal6);
         int nLocal11;
         int nLocal10 = sub_0000000143791970(&pLocal4, pLocal9, nLocal8, &nLocal11);
-        sub_0000000143791430(&pLocal4);
+        bcCloseFile(&pLocal4);
         FreeBuffer(*(Buffer*)(&tLocal6));
     }
     sub_0000000143790650(&pLocal4);

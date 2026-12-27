@@ -115,18 +115,24 @@ void* sub_00000001418016B0(Object_1418016B0*, Object_1418016B0_1*);   // 0x00000
 void* sub_0000000141801700(Object_141801700*, Object_141801700_1*);   // 0x0000000141801700
 void* sub_0000000141801750(Object_141801750*, Object_141801750_1*);   // 0x0000000141801750
 __m128 sub_0000000141802A30(Object_141802A30_1*, Object_141802A30*, Object_141802A30_2*);   // 0x0000000141802A30
-__m128 sub_00000001418037B0(void*);   // 0x00000001418037B0
+__m128 bcNormalize4(void*);   // 0x00000001418037B0
+// iblis: differs the types here are placeholders, and the code is the same
 __m128 sub_0000000141804070(void*);   // 0x0000000141804070
+// iblis: differs the types here are placeholders, and the code is the same
 bool dmGE(void*, void*);   // 0x0000000141804570
+// iblis: differs the types here are placeholders, and the code is the same
 bool dmLE(void*, void*);   // 0x0000000141804DA0
+// iblis: differs the types here are placeholders, and the code is the same
 Object_141912380_4 sub_0000000141805A50(Object_141805A50*);   // 0x0000000141805A50
 // iblis: differs it hands back a struct
 Object_141912380_4 sub_0000000141858480(void*, void*);   // 0x0000000141858480
 // iblis: differs it hands back a struct
 __m128 sub_0000000141859D00(void*, void*);   // 0x0000000141859D00
+// iblis: differs the types here are placeholders, and the code is the same
 Object_141912380_4 sub_000000014185A1A0(Object_14185A1A0_1*, Object_14185A1A0*);   // 0x000000014185A1A0
 // iblis: differs it hands back a struct
 __m128 sub_000000014188BD70(void*, void*, void*, void*);   // 0x000000014188BD70
+// iblis: differs the types here are placeholders, and the code is the same
 __m128 sub_00000001418B74A0(Object_1418B74A0_1*, Object_1418B74A0*);   // 0x00000001418B74A0
 
 // 0x0000000141912380
@@ -289,7 +295,7 @@ void sub_0000000141912380(Object_141912380_3* pArg1, Object_141912380_2* pArg2, 
         __m128 nLocal132 = nLocal131;
         sub_0000000141801750((Object_141801750*)(&nLocal6), (Object_141801750_1*)(&nLocal132));
         __m128 nLocal133 = nLocal6;
-        __m128 nLocal134 = sub_00000001418037B0(&nLocal133);
+        __m128 nLocal134 = bcNormalize4(&nLocal133);
         nLocal6 = nLocal134;
         __m128 nLocal135 = nLocal46;
         __m128 nLocal136 = nLocal111;
@@ -303,7 +309,7 @@ void sub_0000000141912380(Object_141912380_3* pArg1, Object_141912380_2* pArg2, 
         __m128 nLocal144 = nLocal143;
         sub_0000000141801700((Object_141801700*)(&nLocal8), (Object_141801700_1*)(&nLocal144));
         __m128 nLocal145 = nLocal8;
-        __m128 nLocal146 = sub_00000001418037B0(&nLocal145);
+        __m128 nLocal146 = bcNormalize4(&nLocal145);
         nLocal8 = nLocal146;
     }
     __m128 nLocal147 = nLocal6;
@@ -367,7 +373,7 @@ void sub_0000000141912380(Object_141912380_3* pArg1, Object_141912380_2* pArg2, 
     __m128 nLocal204 = nLocal203;
     sub_0000000141801750((Object_141801750*)(&nLocal6), (Object_141801750_1*)(&nLocal204));
     __m128 nLocal205 = nLocal6;
-    __m128 nLocal206 = sub_00000001418037B0(&nLocal205);
+    __m128 nLocal206 = bcNormalize4(&nLocal205);
     nLocal6 = nLocal206;
     __m128 nLocal207 = nLocal195;
     __m128 nLocal208 = sub_0000000141450650((Object_141450650_1*)(&tLocal190), (Object_141450650*)(&nLocal207));
@@ -380,7 +386,7 @@ void sub_0000000141912380(Object_141912380_3* pArg1, Object_141912380_2* pArg2, 
     __m128 nLocal215 = nLocal214;
     sub_0000000141801700((Object_141801700*)(&nLocal8), (Object_141801700_1*)(&nLocal215));
     __m128 nLocal216 = nLocal8;
-    __m128 nLocal217 = sub_00000001418037B0(&nLocal216);
+    __m128 nLocal217 = bcNormalize4(&nLocal216);
     nLocal8 = nLocal217;
     __m128 nLocal218 = nLocal6;
     Object_141912380_4 tLocal219 = sub_0000000141805A50((Object_141805A50*)(&nLocal218));
@@ -543,7 +549,7 @@ void sub_0000000141912380(Object_141912380_3* pArg1, Object_141912380_2* pArg2, 
     __m128 nLocal374 = nLocal373;
     sub_0000000141801700((Object_141801700*)(&nLocal6), (Object_141801700_1*)(&nLocal374));
     __m128 nLocal375 = nLocal6;
-    __m128 nLocal376 = sub_00000001418037B0(&nLocal375);
+    __m128 nLocal376 = bcNormalize4(&nLocal375);
     nLocal6 = nLocal376;
     __m128 nLocal377 = nLocal270;
     __m128 nLocal378 = nLocal341;
@@ -563,7 +569,7 @@ void sub_0000000141912380(Object_141912380_3* pArg1, Object_141912380_2* pArg2, 
     __m128 nLocal392 = nLocal391;
     sub_0000000141801700((Object_141801700*)(&nLocal8), (Object_141801700_1*)(&nLocal392));
     __m128 nLocal393 = nLocal8;
-    __m128 nLocal394 = sub_00000001418037B0(&nLocal393);
+    __m128 nLocal394 = bcNormalize4(&nLocal393);
     nLocal8 = nLocal394;
     ((Object_141912380_1*)pArg2->p40)[nLocal1].n00 = nLocal5;
     ((Object_141912380_1*)pArg2->p40)[nLocal1].n10 = nLocal6;

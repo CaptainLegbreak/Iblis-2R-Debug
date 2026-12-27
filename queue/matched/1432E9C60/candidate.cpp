@@ -14,15 +14,19 @@ struct Object_1432E9C60
 int sub_00000001432E96F0(unsigned int*);   // 0x00000001432E96F0
 int sub_00000001432E9800(int*);   // 0x00000001432E9800
 int sub_00000001432E9B70(void*);   // 0x00000001432E9B70
-int sub_00000001432E9BB0(unsigned int*);   // 0x00000001432E9BB0
+namespace pmPackedBufferDesc {
+int Stride(unsigned int*);   // 0x00000001432E9BB0
+}
 int sub_00000001432E9F00(unsigned int*);   // 0x00000001432E9F00
 
+namespace pmPackedBufferDesc { void Unpack(void* pArg1, Object_1432E9C60* desc); }
+
 // 0x00000001432E9C60
-void sub_00000001432E9C60(void* pArg1, Object_1432E9C60* desc)
+void pmPackedBufferDesc::Unpack(void* pArg1, Object_1432E9C60* desc)
 {
     desc->n00 = (unsigned char)sub_00000001432E9800((int*)pArg1);
     desc->n04 = sub_00000001432E9F00((unsigned int*)pArg1);
     desc->n08 = sub_00000001432E96F0((unsigned int*)pArg1);
     desc->n0C = sub_00000001432E9B70(pArg1);
-    desc->n10 = sub_00000001432E9BB0((unsigned int*)pArg1);
+    desc->n10 = pmPackedBufferDesc::Stride((unsigned int*)pArg1);
 }

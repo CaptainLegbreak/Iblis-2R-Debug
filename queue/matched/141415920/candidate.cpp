@@ -340,6 +340,7 @@ void* sub_0000000140354F20(void*, void*, void*);   // 0x0000000140354F20
 void FreeBuffer(Buffer&);   // 0x0000000140366EE0
 void* Member_143516DB0_58(void*);   // 0x0000000140385710
 void* sub_00000001404B6580(void*, void*);   // 0x00000001404B6580
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140503BC0(void*);   // 0x0000000140503BC0
 void* sub_0000000140947140(void*, void*, void*);   // 0x0000000140947140
 void sub_0000000140B47CA0(void*, void*);   // 0x0000000140B47CA0
@@ -375,15 +376,17 @@ unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
 void** sub_0000000142E707A0(void**);   // 0x0000000142E707A0
 namespace PrismContext { 
 void GetThreadLoadingFrameBundle(void*, void*);   // 0x0000000142E707D0
+// iblis: differs the types here are placeholders, and the code is the same
 }
 unsigned char sub_0000000143285460(void*, void*, void*, void*, void*, int, int, void*, Object_143285460_1*, unsigned int);   // 0x0000000143285460
 int sub_00000001433C8060(unsigned char);   // 0x00000001433C8060
 int sub_00000001433C8210(unsigned char);   // 0x00000001433C8210
-int sub_00000001433C83C0(unsigned char, int);   // 0x00000001433C83C0
-int sub_00000001433C8410(unsigned char, int, int);   // 0x00000001433C8410
+int pmGetRowPitch(unsigned char, int);   // 0x00000001433C83C0
+int pmGetImagePitch(unsigned char, int, int);   // 0x00000001433C8410
 void* operator new(unsigned long long);   // 0x00000001437D54F0
 // iblis: differs the operator itself
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000141415920
 void* sub_0000000141415920(void* pArg1, unsigned char nArg2)
@@ -467,9 +470,9 @@ void* sub_0000000141415920(void* pArg1, unsigned char nArg2)
             tLocal27.n08 = nLocal19;
             *(Object_141415920_12*)(&tLocal27.n14) = *(Object_141415920_12*)(&tLocal26);
             *(Object_141415920_13*)(&tLocal27.n09) = *(Object_141415920_13*)(&pLocal16->n16);
-            int nLocal28 = sub_00000001433C83C0(nLocal19, tLocal26.n00);
+            int nLocal28 = pmGetRowPitch(nLocal19, tLocal26.n00);
             int nLocal29 = bcAlignUp(nLocal28, ((Object_141415920_14*)((Interface_141415920*)pLocal18)->vf15())->n158);
-            unsigned int nLocal30 = sub_00000001433C8410(nLocal19, nLocal29, tLocal26.n04);
+            unsigned int nLocal30 = pmGetImagePitch(nLocal19, nLocal29, tLocal26.n04);
             pLocal2->nD4 = nLocal30;
             g_000000014AAB16C0 = &((char*)g_000000014AAB16C0)[pLocal2->nD4];
             void* pLocal31;

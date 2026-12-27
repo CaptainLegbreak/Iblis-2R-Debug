@@ -53,13 +53,15 @@ struct Object_142A158B0_3
 };
 
 void sub_0000000142A13650(void*, void*);   // 0x0000000142A13650
-int sub_0000000142A15E80(int, int);   // 0x0000000142A15E80
+int _bcObjectPoolRoundUpToNextMultiple(int, int);   // 0x0000000142A15E80
 void* sub_0000000142A15EB0(void*);   // 0x0000000142A15EB0
 void* sub_0000000142A16070(void*, void*);   // 0x0000000142A16070
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000142A160D0(Object_142A160D0*, unsigned long long);   // 0x0000000142A160D0
 void* sub_0000000142A16130(void*);   // 0x0000000142A16130
 void sub_0000000142A16190(int*, int*, unsigned int*, Object_142A16190_2*, Object_142A16190*, Object_142A16190_3*);   // 0x0000000142A16190
 void sub_0000000142A164C0(void*, void*);   // 0x0000000142A164C0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000142A16680(Object_142A16680_2*, Object_142A16680*);   // 0x0000000142A16680
 void sub_0000000142A16A50(void*, void*);   // 0x0000000142A16A50
 void sub_0000000142A16A70(void*, void*);   // 0x0000000142A16A70
@@ -79,15 +81,15 @@ void* sub_0000000142A158B0(Object_142A158B0* pArg1, int nArg2)
     {
         Object_142A158B0_1* pLocal5 = (Object_142A158B0_1*)((long long*)pArg1->p08)[nLocal4];
         bool nLocal6 = sub_0000000142A16C80(&pLocal5->n20) <= 0xFFFF;
-        nLocal1 += sub_0000000142A15E80(sub_0000000142A16C60(&pLocal5->n10) * (nLocal6 ? 2 : 4), 4);
+        nLocal1 += _bcObjectPoolRoundUpToNextMultiple(sub_0000000142A16C60(&pLocal5->n10) * (nLocal6 ? 2 : 4), 4);
         nLocal2 += sub_0000000142A16C70(&pLocal5->n00);
     }
     unsigned int nLocal7 = nLocal3;
-    nLocal3 += sub_0000000142A15E80(nLocal1, 8);
+    nLocal3 += _bcObjectPoolRoundUpToNextMultiple(nLocal1, 8);
     unsigned int nLocal8 = nLocal3;
-    nLocal3 += sub_0000000142A15E80((int)((unsigned long long)pArg1->n18 * 12), 8);
+    nLocal3 += _bcObjectPoolRoundUpToNextMultiple((int)((unsigned long long)pArg1->n18 * 12), 8);
     unsigned int nLocal9 = nLocal3;
-    nLocal3 += sub_0000000142A15E80((int)((unsigned long long)nLocal2 * 40), 8);
+    nLocal3 += _bcObjectPoolRoundUpToNextMultiple((int)((unsigned long long)nLocal2 * 40), 8);
     Object_142A158B0_2* pLocal10 = (Object_142A158B0_2*)sub_0000000142A15EB0((void*)(unsigned long long)nLocal3);
     void* pLocal11 = pLocal10;
     pLocal10->n08 = pArg1->n18;

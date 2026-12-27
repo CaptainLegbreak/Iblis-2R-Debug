@@ -10,14 +10,15 @@ struct Object_1404DA450
 };
 
 bool sub_00000001404DA1B0(void*);   // 0x00000001404DA1B0
-int sub_00000001436F0B20(int);   // 0x00000001436F0B20
+// iblis: differs the types here are placeholders, and the code is the same
+int OsInputIsKeyDown(int);   // 0x00000001436F0B20
 
 // 0x00000001404DA450
 unsigned char sub_00000001404DA450(Object_1404DA450* pArg1)
 {
     if (pArg1->n15)
         return 0;
-    if (pArg1->n10 == 115 && sub_00000001436F0B20(18))
+    if (pArg1->n10 == 115 && OsInputIsKeyDown(18))
         return 1;
     return sub_00000001404DA1B0(pArg1);
 }

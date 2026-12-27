@@ -123,15 +123,19 @@ __m128 sub_0000000141110BB0(void*, void*);   // 0x0000000141110BB0
 __m128 sub_0000000141110BF0(Object_141110BF0*, Object_141110BF0_1*);   // 0x0000000141110BF0
 __m128 sub_0000000141123A60(float);   // 0x0000000141123A60
 __m128 sub_0000000141450650(void*, void*);   // 0x0000000141450650
+// iblis: differs the types here are placeholders, and the code is the same
 __m128 sub_00000001414DCC20(void*, void*);   // 0x00000001414DCC20
 __m128 sub_00000001418004B0(void*);   // 0x00000001418004B0
 void* sub_0000000141801700(Object_141801700*, Object_141801700_1*);   // 0x0000000141801700
 void* sub_0000000141801750(Object_141801750*, Object_141801750_1*);   // 0x0000000141801750
 void* sub_00000001418032E0(void*, void*, void*);   // 0x00000001418032E0
-__m128 sub_00000001418037B0(void*);   // 0x00000001418037B0
+// iblis: differs the types here are placeholders, and the code is the same
+__m128 bcNormalize4(void*);   // 0x00000001418037B0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000141805A50(void*, Object_141805A50*);   // 0x0000000141805A50
 void* sub_0000000141858480(void*, void*, void*);   // 0x0000000141858480
 __m128 sub_0000000141859D00(void*, void*);   // 0x0000000141859D00
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014185A000(void*, void*);   // 0x000000014185A000
 // iblis: differs the object is seen here through a placeholder type of this unit
 void* sub_000000014185A1A0(void*, Object_14185A1A0_1*, Object_14185A1A0*);   // 0x000000014185A1A0
@@ -248,7 +252,7 @@ void sub_000000014192C840(Object_14192C840_8* pArg1, Object_14192C840_2* pArg2, 
     __m128 nLocal89 = nLocal88;
     sub_0000000141801750((Object_141801750*)(&nLocal4), (Object_141801750_1*)(&nLocal89));
     __m128 nLocal90 = nLocal4;
-    __m128 nLocal91 = sub_00000001418037B0(&nLocal90);
+    __m128 nLocal91 = bcNormalize4(&nLocal90);
     nLocal4 = nLocal91;
     __m128 nLocal92 = nLocal68;
     __m128 nLocal93 = sub_00000001419211D0((Object_1419211D0_1*)(&tLocal43), (Object_1419211D0*)(&nLocal92));
@@ -265,7 +269,7 @@ void sub_000000014192C840(Object_14192C840_8* pArg1, Object_14192C840_2* pArg2, 
     __m128 nLocal104 = nLocal103;
     sub_0000000141801700((Object_141801700*)(&nLocal6), (Object_141801700_1*)(&nLocal104));
     __m128 nLocal105 = nLocal6;
-    __m128 nLocal106 = sub_00000001418037B0(&nLocal105);
+    __m128 nLocal106 = bcNormalize4(&nLocal105);
     nLocal6 = nLocal106;
     ((Object_14192C840_1*)pArg2->p40)[nLocal1].n00 = nLocal3;
     ((Object_14192C840_1*)pArg2->p40)[nLocal1].n10 = nLocal4;

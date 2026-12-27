@@ -21,14 +21,17 @@ struct Object_142F15F90
     int n138610;                            // 0x138610
 };
 
-void* sub_0000000140442DE0(void*, int, int);   // 0x0000000140442DE0
+void* Vec_1436ECC70(void*, int, int);   // 0x0000000140442DE0
 sub_0000000142E707A0_Record* sub_0000000142B782F0();   // 0x0000000142B782F0
 void sub_0000000142B81EE0(void*, int);   // 0x0000000142B81EE0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000142B85A80(void*, float);   // 0x0000000142B85A80
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000142E70E20(void*, int);   // 0x0000000142E70E20
 void sub_0000000142E70F90(Object_142E70F90*, int);   // 0x0000000142E70F90
 void sub_00000001436EE810(void*, void*);   // 0x00000001436EE810
-void* sub_00000001436F0730();   // 0x00000001436F0730
+// iblis: differs the types here are placeholders, and the code is the same
+void* OsGetMainWindow();   // 0x00000001436F0730
 // iblis: differs the result is used here
 
 // 0x0000000142F15F90
@@ -43,9 +46,9 @@ void sub_0000000142F15F90(Object_142F15F90* pArg1)
     }
     if (pArg1->n1385F2)
     {
-        void* pLocal3 = sub_00000001436F0730();
+        void* pLocal3 = OsGetMainWindow();
         void* pLocal4;
-        void* pLocal5 = *(void**)sub_0000000140442DE0(&pLocal4, pArg1->n1385FC, pArg1->n138600);
+        void* pLocal5 = *(void**)Vec_1436ECC70(&pLocal4, pArg1->n1385FC, pArg1->n138600);
         sub_00000001436EE810(pLocal3, pLocal5);
         pArg1->n1385F2 = 0;
     }

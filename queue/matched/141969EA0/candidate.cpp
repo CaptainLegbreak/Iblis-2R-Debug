@@ -2,12 +2,12 @@
 #include <cstdarg>
 
 void sub_000000014196A820(int, void*, void*);   // 0x000000014196A820
-int sub_00000001436F0B20(int);   // 0x00000001436F0B20
+int OsInputIsKeyDown(int);   // 0x00000001436F0B20
 
 // 0x0000000141969EA0
 void sub_0000000141969EA0(void* pArg1, ...)
 {
-    if (sub_00000001436F0B20(20))
+    if (OsInputIsKeyDown(20))
     {
         va_list pLocal1;
         va_start(pLocal1, pArg1);

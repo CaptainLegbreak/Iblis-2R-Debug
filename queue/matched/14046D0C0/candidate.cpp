@@ -9,13 +9,15 @@ struct Object_14046D0C0
 
 void sub_000000014046CFD0(void*);   // 0x000000014046CFD0
 void sub_000000014046D180(void*);   // 0x000000014046D180
-void sub_000000014379EF80(void*, void*);   // 0x000000014379EF80
+namespace _bcObjectPoolBase {
+void _RawFree(void*, void*);   // 0x000000014379EF80
 // iblis: differs this caller does not show the class behind the pointer
+}
 
 // 0x000000014046D0C0
 void sub_000000014046D0C0(Object_14046D0C0* pArg1, void* pArg2)
 {
     sub_000000014046CFD0(&pArg1->n98);
-    sub_000000014379EF80(pArg1, pArg2);
+    _bcObjectPoolBase::_RawFree(pArg1, pArg2);
     sub_000000014046D180(&pArg1->n98);
 }

@@ -9,16 +9,17 @@ struct Object_141697C40
 };
 
 namespace Widget { 
-void Update(Owner_00000001413418C0*);   // 0x00000001415B02A0
+void Update_1415B02A0(Owner_00000001413418C0*);   // 0x00000001415B02A0
+// iblis: differs the types here are placeholders, and the code is the same
 }
-int sub_00000001436F0CA0(int);   // 0x00000001436F0CA0
+int OsInputIsMouseButtonDown(int);   // 0x00000001436F0CA0
 
 // 0x0000000141697C40
 void sub_0000000141697C40(Object_141697C40* pArg1)
 {
-    if (pArg1->n6B5 && !sub_00000001436F0CA0(1))
+    if (pArg1->n6B5 && !OsInputIsMouseButtonDown(1))
     {
         pArg1->n6B5 = 0;
     }
-    Widget::Update((Owner_00000001413418C0*)pArg1);
+    Widget::Update_1415B02A0((Owner_00000001413418C0*)pArg1);
 }

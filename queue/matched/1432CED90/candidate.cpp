@@ -27,8 +27,10 @@ struct Object_1432CED90
     Object_1432CED90_1* p48;                // 0x48
 };
 
+namespace pm_dxgi { namespace Instance { unsigned char IsCurrent(Object_1432CED90* pArg1); } }
+
 // 0x00000001432CED90
-unsigned char sub_00000001432CED90(Object_1432CED90* pArg1)
+unsigned char pm_dxgi::Instance::IsCurrent(Object_1432CED90* pArg1)
 {
     if (!pArg1->n40)
         return 0;

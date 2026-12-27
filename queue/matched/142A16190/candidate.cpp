@@ -39,8 +39,9 @@ struct Object_142A16190
     unsigned char n20;                      // 0x20
 };
 
-int sub_0000000142A15E80(int, int);   // 0x0000000142A15E80
+int _bcObjectPoolRoundUpToNextMultiple(int, int);   // 0x0000000142A15E80
 void* sub_0000000142A16010(void*, int);   // 0x0000000142A16010
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000142A16C70(void*);   // 0x0000000142A16C70
 int sub_0000000142A16C80(void*);   // 0x0000000142A16C80
 
@@ -67,5 +68,5 @@ void sub_0000000142A16190(int* pArg1, int* pArg2, unsigned int* pArg3, Object_14
             ++*pArg3;
         }
     }
-    *pArg1 = sub_0000000142A15E80(*pArg1, 4);
+    *pArg1 = _bcObjectPoolRoundUpToNextMultiple(*pArg1, 4);
 }

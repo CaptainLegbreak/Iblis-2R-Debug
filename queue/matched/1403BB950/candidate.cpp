@@ -40,19 +40,19 @@ void sub_00000001403E7DB0(Object_1403E7DB0*, int);   // 0x00000001403E7DB0
 void sub_00000001404D6190(int, unsigned char);   // 0x00000001404D6190
 bool sub_000000014068CC90(sub_000000014068CC60_Object*);   // 0x000000014068CC90
 void sub_000000014068CCD0(sub_000000014068CC60_Object*, unsigned char);   // 0x000000014068CCD0
-int sub_00000001436F0B20_IsKeyDown(int);   // 0x00000001436F0B20
+int OsInputIsKeyDown(int);   // 0x00000001436F0B20
 
 extern float g_0000000145BD8740[];   // 0x0000000145BD8740
 
 // 0x00000001403BB950
 bool sub_00000001403BB950(Object_1403BB950* pArg1)
 {
-    if (pArg1->n10 != 192 || !sub_00000001436F0B20_IsKeyDown(17))
+    if (pArg1->n10 != 192 || !OsInputIsKeyDown(17))
     {
         return false;
     }
     Object_1403BB950_1* pLocal1 = (Object_1403BB950_1*)sub_00000001403C13A0();
-    unsigned char nLocal2 = sub_00000001436F0B20_IsKeyDown(16) ? true : false;
+    unsigned char nLocal2 = OsInputIsKeyDown(16) ? true : false;
     int nLocal3 = 0;
     if (nLocal2)
     {

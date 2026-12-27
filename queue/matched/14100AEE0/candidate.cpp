@@ -13,13 +13,14 @@ void* sub_0000000140340ED0(void*);   // 0x0000000140340ED0
 void* sub_0000000141029290(void*);   // 0x0000000141029290
 void* sub_000000014102C220(void*);   // 0x000000014102C220
 void* sub_000000014327EF40(void*, void*, void*, int, void*);   // 0x000000014327EF40
-void* sub_00000001436F0730();   // 0x00000001436F0730
+// iblis: differs the types here are placeholders, and the code is the same
+void* OsGetMainWindow();   // 0x00000001436F0730
 // iblis: differs the result is used here
 
 // 0x000000014100AEE0
 void* sub_000000014100AEE0(void* pArg1)
 {
-    void* pLocal1 = sub_0000000140340ED0(sub_00000001436F0730());
+    void* pLocal1 = sub_0000000140340ED0(OsGetMainWindow());
     void* pLocal2 = sub_0000000141029290(g_000000014AFC5110);
     int nLocal3 = (int)sub_000000014102C220(g_000000014AFC5110);
     void* pLocal4 = g_000000014A96B470->p10;

@@ -137,7 +137,7 @@ __m128 sub_0000000141802B10(__m128, __m128);   // 0x0000000141802B10
 // iblis: differs a struct is passed by value
 Object_14191B6A0_5 sub_00000001418032E0(void*, Object_1418032E0*);   // 0x00000001418032E0
 // iblis: differs it hands back a struct
-__m128 sub_00000001418037B0(__m128);   // 0x00000001418037B0
+__m128 bcNormalize4(__m128);   // 0x00000001418037B0
 // iblis: differs a struct is passed by value
 __m128 sub_0000000141804070(__m128);   // 0x0000000141804070
 // iblis: differs a struct is passed by value
@@ -250,12 +250,12 @@ void sub_000000014191B6A0(Object_14191B6A0_3* pArg1, Object_14191B6A0_2* pArg2, 
         __m128 nLocal50 = sub_00000001418B74A0(nLocal48, nLocal6);
         __m128 nLocal51 = sub_00000001414DCC20(g_0000000146000B30, nLocal50);
         sub_0000000141801750((Object_141801750*)(&nLocal6), nLocal51);
-        __m128 nLocal52 = sub_00000001418037B0(nLocal6);
+        __m128 nLocal52 = bcNormalize4(nLocal6);
         nLocal6 = nLocal52;
         __m128 nLocal53 = sub_00000001418B74A0(nLocal49, nLocal8);
         __m128 nLocal54 = sub_00000001414DCC20(g_0000000146000B30, nLocal53);
         sub_0000000141801700((Object_141801700*)(&nLocal8), nLocal54);
-        __m128 nLocal55 = sub_00000001418037B0(nLocal8);
+        __m128 nLocal55 = bcNormalize4(nLocal8);
         nLocal8 = nLocal55;
     }
     __m128 nLocal56 = nLocal6;
@@ -300,13 +300,13 @@ void sub_000000014191B6A0(Object_14191B6A0_3* pArg1, Object_14191B6A0_2* pArg2, 
     __m128 nLocal88 = sub_00000001418B74A0(nLocal87, nLocal6);
     __m128 nLocal89 = sub_00000001414DCC20(g_0000000146000B30, nLocal88);
     sub_0000000141801750((Object_141801750*)(&nLocal6), nLocal89);
-    __m128 nLocal90 = sub_00000001418037B0(nLocal6);
+    __m128 nLocal90 = bcNormalize4(nLocal6);
     nLocal6 = nLocal90;
     __m128 nLocal91 = sub_0000000141450650((Object_141450650_1*)(&tLocal80), nLocal86);
     __m128 nLocal92 = sub_00000001418B74A0(nLocal91, nLocal8);
     __m128 nLocal93 = sub_00000001414DCC20(g_0000000146000B30, nLocal92);
     sub_0000000141801700((Object_141801700*)(&nLocal8), nLocal93);
-    __m128 nLocal94 = sub_00000001418037B0(nLocal8);
+    __m128 nLocal94 = bcNormalize4(nLocal8);
     nLocal8 = nLocal94;
     __m128 nLocal95 = nLocal6;
     Object_14191B6A0_5 tLocal96 = sub_0000000141805A50((Object_141805A50*)(&nLocal95));
@@ -345,7 +345,7 @@ void sub_000000014191B6A0(Object_14191B6A0_3* pArg1, Object_14191B6A0_2* pArg2, 
     __m128 nLocal124 = sub_0000000141920CD0(nLocal6, nLocal123);
     __m128 nLocal125 = sub_00000001414DCC20(g_0000000146000B30, nLocal124);
     sub_0000000141801750((Object_141801750*)(&nLocal6), nLocal125);
-    __m128 nLocal126 = sub_00000001418037B0(nLocal6);
+    __m128 nLocal126 = bcNormalize4(nLocal6);
     nLocal6 = nLocal126;
     __m128 nLocal127 = sub_00000001419211D0((Object_1419211D0_1*)(&tLocal111), nLocal118);
     __m128 nLocal128 = sub_0000000141450650((Object_141450650_1*)(&pArg3->n50), nLocal127);
@@ -353,7 +353,7 @@ void sub_000000014191B6A0(Object_14191B6A0_3* pArg1, Object_14191B6A0_2* pArg2, 
     __m128 nLocal130 = sub_0000000141920CD0(nLocal8, nLocal129);
     __m128 nLocal131 = sub_00000001414DCC20(g_0000000146000B30, nLocal130);
     sub_0000000141801700((Object_141801700*)(&nLocal8), nLocal131);
-    __m128 nLocal132 = sub_00000001418037B0(nLocal8);
+    __m128 nLocal132 = bcNormalize4(nLocal8);
     nLocal8 = nLocal132;
     ((Object_14191B6A0_1*)pArg2->p40)[nLocal1].n00 = nLocal5;
     ((Object_14191B6A0_1*)pArg2->p40)[nLocal1].n10 = nLocal6;

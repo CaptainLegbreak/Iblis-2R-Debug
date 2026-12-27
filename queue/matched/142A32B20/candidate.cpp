@@ -52,7 +52,7 @@ struct Object_142A32B20_4
 };
 
 void sub_0000000140338810(void*, void*);   // 0x0000000140338810
-void* sub_00000001403430C0(void*, void*, void*);   // 0x00000001403430C0
+void* Duration_1403430C0(void*, void*, void*);   // 0x00000001403430C0
 void* bcFromSeconds(void*);   // 0x000000014057FE30
 void sub_00000001419A8190(void*);   // 0x00000001419A8190
 void sub_0000000141A0DF10(Object_141A0DF10*);   // 0x0000000141A0DF10
@@ -68,9 +68,10 @@ void* sub_0000000142A36E50(void*);   // 0x0000000142A36E50
 void sub_0000000142A36F80(void*);   // 0x0000000142A36F80
 void sub_0000000142A37E90(void*);   // 0x0000000142A37E90
 void sub_0000000142A37EE0(void*);   // 0x0000000142A37EE0
-void sub_000000014378F940(void**);   // 0x000000014378F940
+void bcDetachThread(void**);   // 0x000000014378F940
 unsigned long long TIME_GetNanoseconds();   // 0x0000000143794D00
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000142A32B20
 void sub_0000000142A32B20(Object_142A32B20* pArg1)
@@ -83,7 +84,7 @@ void sub_0000000142A32B20(Object_142A32B20* pArg1)
     void* pLocal2 = &pArg1->n18;
     int nLocal3 = 0x2710;
     void* pLocal4;
-    if (!sub_0000000142A2DCA0(pLocal2, sub_00000001403430C0(&pLocal4, &nLocal3, 0)))
+    if (!sub_0000000142A2DCA0(pLocal2, Duration_1403430C0(&pLocal4, &nLocal3, 0)))
     {
 #line 218 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bsNetwork\\0.0.4b\\src\\bsConnectionNet.cpp"
         D2_ASSERT_TEXT(!"Main network thread did not send stop event normally", "!\"Main network thread did not send stop event normally\"");
@@ -93,7 +94,7 @@ void sub_0000000142A32B20(Object_142A32B20* pArg1)
     unsigned char nLocal6 = (unsigned char)sub_0000000142A33A00(&pArg1->n960, pLocal5);
     if (!nLocal6)
     {
-        sub_000000014378F940((void**)(&pArg1->n960));
+        bcDetachThread((void**)(&pArg1->n960));
 #line 231 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bsNetwork\\0.0.4b\\src\\bsConnectionNet.cpp"
         D2_ASSERT_TEXT(!"Simulated Latency thread did not exit normally", "!\"Simulated Latency thread did not exit normally\"");
         LogWrite("bsSocket", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bsNetwork\\0.0.4b\\src\\bsConnectionNet.cpp", 232, "Simulated Latency thread did not exit normally");
@@ -102,7 +103,7 @@ void sub_0000000142A32B20(Object_142A32B20* pArg1)
     nLocal6 = (unsigned char)sub_0000000142A33A00(&pArg1->n00, pLocal7);
     if (!nLocal6)
     {
-        sub_000000014378F940((void**)(&pArg1->n00));
+        bcDetachThread((void**)(&pArg1->n00));
 #line 242 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bsNetwork\\0.0.4b\\src\\bsConnectionNet.cpp"
         D2_ASSERT_TEXT(!"Main network thread did not exit normally", "!\"Main network thread did not exit normally\"");
         LogWrite("bsSocket", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bsNetwork\\0.0.4b\\src\\bsConnectionNet.cpp", 243, "Main network thread did not exit normally");
@@ -132,7 +133,7 @@ void sub_0000000142A32B20(Object_142A32B20* pArg1)
         }
         else
         {
-            sub_000000014378F940((void**)(&pArg1->a30[nLocal13]));
+            bcDetachThread((void**)(&pArg1->a30[nLocal13]));
         }
     }
     LogWrite("bsSocket", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bsNetwork\\0.0.4b\\src\\bsConnectionNet.cpp", 274, "%d of %d Network threads done", nLocal12, pArg1->n24);

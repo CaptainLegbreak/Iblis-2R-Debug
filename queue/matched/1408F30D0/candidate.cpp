@@ -130,13 +130,16 @@ void* D2Value1414FAA90Strc(void*, void*);   // 0x0000000140339790
 void* sub_000000014033DA40(void*, void*, ...);   // 0x000000014033DA40
 void* c_str(void*);   // 0x000000014033DC20
 void* sub_000000014033EFC0(void*);   // 0x000000014033EFC0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140355A80(Object_140355A80*, Object_1408F30D0_4, Object_1408F30D0_4);   // 0x0000000140355A80
 // iblis: differs a struct is passed by value
 void sub_0000000140356B90(Object_140356B90*);   // 0x0000000140356B90
 Object_1408F30D0_5 sub_000000014035B680_Arg(void*, void*);   // 0x000000014035B680
 // iblis: differs it hands back a struct
 void* sub_0000000140363840(void*);   // 0x0000000140363840
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001403670A0(void*, void*);   // 0x00000001403670A0
+// iblis: differs the types here are placeholders, and the code is the same
 void* substr(Object_14039A230*, void*, unsigned long long, void*);   // 0x000000014039A230
 void* sub_00000001403BE870(void*, void*);   // 0x00000001403BE870
 void* Erase(void*, void*);   // 0x00000001403BFE60
@@ -154,8 +157,10 @@ void* sub_00000001408F4AB0(Object_1408F4AB0*);   // 0x00000001408F4AB0
 void* sub_00000001408F4AF0(void*);   // 0x00000001408F4AF0
 void sub_00000001408F4B10(Object_1408F4B10_1*);   // 0x00000001408F4B10
 bool sub_00000001408F4C40(void*);   // 0x00000001408F4C40
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001408F4C60(void*);   // 0x00000001408F4C60
 void* sub_00000001408F4C80(void*);   // 0x00000001408F4C80
+// iblis: differs the types here are placeholders, and the code is the same
 namespace UISystem { 
 void Broadcast(Object_14158E890_2*);   // 0x000000014158E890
 }
@@ -169,7 +174,7 @@ void* sub_0000000141603D60(Object_141603D60*);   // 0x0000000141603D60
 bool sub_0000000141618E50(void*);   // 0x0000000141618E50
 void sub_0000000141618E90(Widget*, unsigned char);   // 0x0000000141618E90
 void sub_0000000141618FE0(Object_141618FE0*);   // 0x0000000141618FE0
-int sub_00000001436F0B20_IsKeyDown(int);   // 0x00000001436F0B20
+int OsInputIsKeyDown(int);   // 0x00000001436F0B20
 int sub_0000000143A6B4B0(char const*);   // 0x0000000143A6B4B0
 bool sub_0000000143C63550(int*);   // 0x0000000143C63550
 
@@ -287,7 +292,7 @@ void sub_00000001408F30D0(Object_1408F30D0_1* pArg1, Object_1408F30D0_3* pArg2)
                 if (pLocal17 && !sub_0000000141618E50(pLocal17))
                 {
                     void* pLocal18 = sub_00000001415BA5F0();
-                    sub_00000001415BC0A0((Object_1415BC0A0*)pLocal18, sub_00000001436F0B20_IsKeyDown(16) ? true : false);
+                    sub_00000001415BC0A0((Object_1415BC0A0*)pLocal18, OsInputIsKeyDown(16) ? true : false);
                     nLocal1 = 1;
                 }
             }

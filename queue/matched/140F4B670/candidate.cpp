@@ -34,20 +34,22 @@ struct sub_00000001403C03E0_Pair
 void* Allocator_143E5C680(void*);   // 0x0000000140335370
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 int sub_000000014033C360();   // 0x000000014033C360
-void* sub_0000000140363840(void*);   // 0x0000000140363840
+void* length(void*);   // 0x0000000140363840
 void* sub_00000001403840C0(void*, void*, void*, void*);   // 0x00000001403840C0
 void* Handle_141293D00(Object_140384120*, Object_140384120_1*);   // 0x0000000140384120
 int sub_0000000140F4C5E0(int);   // 0x0000000140F4C5E0
 bool sub_0000000140F4CCF0(Object_140384120, void*);   // 0x0000000140F4CCF0
 // iblis: differs an object is passed by value
 void sub_0000000140F4CF20(void*, void*);   // 0x0000000140F4CF20
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140F4CFC0(void*, void*);   // 0x0000000140F4CFC0
-int sub_0000000143714E60();   // 0x0000000143714E60
+// iblis: differs the types here are placeholders, and the code is the same
+int OsGetCurrentLocale();   // 0x0000000143714E60
 
 // 0x0000000140F4B670
 int sub_0000000140F4B670()
 {
-    int nLocal1 = sub_0000000143714E60();
+    int nLocal1 = OsGetCurrentLocale();
     int nLocal2 = sub_0000000140F4C5E0(nLocal1);
     if (nLocal2 != -1)
     {
@@ -68,7 +70,7 @@ int sub_0000000140F4B670()
             unsigned char nLocal4;
             Object_140F4B670 tLocal3;
         sub_00000001403840C0(&tLocal3, &nLocal1, (void*)4, Allocator_143E5C680(&nLocal4));
-        if (sub_0000000140363840(&tLocal3) != (void*)4)
+        if (length(&tLocal3) != (void*)4)
         {
             int nLocal5 = sub_000000014033C360();
             FreeBuffer(*(Buffer*)(&tLocal3));

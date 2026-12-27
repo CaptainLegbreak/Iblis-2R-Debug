@@ -2,8 +2,10 @@
 
 void sub_00000001432E6850(void*, void*);   // 0x00000001432E6850
 
+namespace pm_dx11 { namespace Device { int AllocateHeapMemory(void* pArg1, void* desc, void* request); } }
+
 // 0x00000001432DF900
-int sub_00000001432DF900(void* pArg1, void* desc, void* request)
+int pm_dx11::Device::AllocateHeapMemory(void* pArg1, void* desc, void* request)
 {
     if (0 != 0)
         sub_00000001432E6850(desc, &request);

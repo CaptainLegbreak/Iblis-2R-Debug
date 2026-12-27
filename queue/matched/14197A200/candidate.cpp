@@ -58,10 +58,11 @@ void* sub_000000014074B6D0(Object_14074B6D0*);   // 0x000000014074B6D0
 void* sub_000000014197E560(void*);   // 0x000000014197E560
 void sub_0000000141981C70(Object_141981C70*);   // 0x0000000141981C70
 void* sub_00000001419822B0(Object_1419822B0*, Object_1419822B0_1*);   // 0x00000001419822B0
-void* sub_00000001436F0730();   // 0x00000001436F0730
+void* OsGetMainWindow();   // 0x00000001436F0730
 // iblis: differs the result is used here
 void sub_00000001436F0FF0(void*, int, void*, void*, void*, void*);   // 0x00000001436F0FF0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014197A200
 void sub_000000014197A200(int nArg1)
@@ -84,5 +85,5 @@ void sub_000000014197A200(int nArg1)
     sub_000000014197E560(&tLocal2);
     sub_00000001419822B0((Object_1419822B0*)&((Array_141982570*)g_000000014AF2F360)->operator[]((long long)nArg1), (Object_1419822B0_1*)(&tLocal1));
     sub_0000000141981C70((Object_141981C70*)(&tLocal1));
-    sub_00000001436F0FF0(sub_00000001436F0730(), 38, &((Object_14197A200_2*)((long long)nArg1))->n00, 0, 0, 0);
+    sub_00000001436F0FF0(OsGetMainWindow(), 38, &((Object_14197A200_2*)((long long)nArg1))->n00, 0, 0, 0);
 }

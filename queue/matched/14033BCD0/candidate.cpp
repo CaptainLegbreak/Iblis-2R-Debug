@@ -8,11 +8,12 @@ struct Object_14033BCD0
 };
 
 bool FlushInternal(void*);   // 0x000000014033BED0
-void sub_0000000143791430(void**);   // 0x0000000143791430
+// iblis: differs the types here are placeholders, and the code is the same
+void bcCloseFile(void**);   // 0x0000000143791430
 
 // 0x000000014033BCD0
 void sub_000000014033BCD0(Object_14033BCD0* pArg1)
 {
     FlushInternal(pArg1);
-    sub_0000000143791430((void**)(&pArg1->n350));
+    bcCloseFile((void**)(&pArg1->n350));
 }

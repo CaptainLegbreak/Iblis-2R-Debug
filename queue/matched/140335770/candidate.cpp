@@ -17,12 +17,13 @@ struct D2AssertArgsStrc
 };
 
 extern const char gszEmptyAssertText[];   // 0x0000000145B8E87C
-bool sub_0000000143780BC0(D2DetailedAssertSite* pSite, const D2AssertArgsStrc* pArgs);   // 0x0000000143780BC0
+bool _bcCallHandleError(D2DetailedAssertSite* pSite, const D2AssertArgsStrc* pArgs);   // 0x0000000143780BC0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140335770
 bool D2_ReportAssert(D2DetailedAssertSite* pSite)
 {
     D2AssertArgsStrc tArgs;
     tArgs.szMessage = gszEmptyAssertText;
-    return sub_0000000143780BC0(pSite, &tArgs);
+    return _bcCallHandleError(pSite, &tArgs);
 }

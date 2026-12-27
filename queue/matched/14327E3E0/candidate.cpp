@@ -3,8 +3,10 @@
 
 void sub_000000014327FDA0(void*, void*, void*, void*);   // 0x000000014327FDA0
 
+namespace pmCmdList { void SetTileConstantBuffer(void* pArg1, int slot, void* buffer, int offset, void* size); }
+
 // 0x000000014327E3E0
-void sub_000000014327E3E0(void* pArg1, int slot, void* buffer, int offset, void* size)
+void pmCmdList::SetTileConstantBuffer(void* pArg1, int slot, void* buffer, int offset, void* size)
 {
     if (false)
     {

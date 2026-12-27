@@ -26,7 +26,7 @@ UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 int sub_000000014049F820(void*, int, int, int, unsigned short);   // 0x000000014049F820
 // iblis: differs the caller passes 2 bytes
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int sub_00000001436F0B20_IsKeyDown(int);   // 0x00000001436F0B20
+int OsInputIsKeyDown(int);   // 0x00000001436F0B20
 
 // 0x000000014036F630
 bool sub_000000014036F630(Object_14036F630_1* pArg1)
@@ -42,8 +42,8 @@ bool sub_000000014036F630(Object_14036F630_1* pArg1)
     }
     void* pLocal1 = sub_000000014039CEC0(sub_0000000140367E00());
     Object_14036F630 tLocal2 = {};
-    tLocal2.n01 = sub_00000001436F0B20_IsKeyDown(17) ? true : false;
-    tLocal2.n00 = sub_00000001436F0B20_IsKeyDown(16) ? true : false;
+    tLocal2.n01 = OsInputIsKeyDown(17) ? true : false;
+    tLocal2.n00 = OsInputIsKeyDown(16) ? true : false;
     if (!UnitGetType((UNIT*)pLocal1))
     {
         int nLocal3 = pArg1->n04;

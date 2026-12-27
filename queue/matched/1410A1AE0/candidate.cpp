@@ -530,7 +530,7 @@ void sub_0000000142B5BEA0(float);   // 0x0000000142B5BEA0
 unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
 void WaitForAsyncTileTerrainJob();   // 0x0000000142D57A70
 void* sub_000000014376CC50(void*, void*, ...);   // 0x000000014376CC50
-void* sub_000000014378F040(void*);   // 0x000000014378F040
+void* bcGetBaseName(void*);   // 0x000000014378F040
 
 struct String_1410A1AE0
 {
@@ -855,7 +855,7 @@ bool sub_00000001410A1AE0(Object_1410A1AE0* pArg1)
                             Object_1410A1AE0_53* pLocal133 = (Object_1410A1AE0_53*)pLocal131;
                             if (pLocal133->p08->p98 == tLocal116.p00)
                             {
-                                void* pLocal134 = sub_000000014378F040(sub_0000000140A2A2E0((Object_140A2A2E0*)pLocal133->p08));
+                                void* pLocal134 = bcGetBaseName(sub_0000000140A2A2E0((Object_140A2A2E0*)pLocal133->p08));
                                 void* pLocal135 = (void*)((long long*)g_00000001499FA430)[pLocal133->p08->n7C];
                                 void* pLocal136;
                                 if (UnitGetCenterRoom() && pLocal133->p00 == ((Object_1410A1AE0_55*)UnitGetCenterRoom())->p18->p1C0)

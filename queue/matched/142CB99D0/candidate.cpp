@@ -393,8 +393,8 @@ void sub_0000000143154940(Object_143154940_9*, Object_143154940*, Object_1431549
 void sub_00000001431EB300(void*, void*, void*);   // 0x00000001431EB300
 void sub_00000001431F7CE0(void*, void*, void*, void*, void*);   // 0x00000001431F7CE0
 // iblis: differs plain pointers are enough here
-int sub_00000001433C83C0(unsigned char, int);   // 0x00000001433C83C0
-int sub_00000001433C8410(unsigned char, int, int);   // 0x00000001433C8410
+int pmGetRowPitch(unsigned char, int);   // 0x00000001433C83C0
+int pmGetImagePitch(unsigned char, int, int);   // 0x00000001433C8410
 
 extern char g_000000014797B448[];   // 0x000000014797B448
 // iblis: differs the types here are placeholders, and the code is the same
@@ -455,9 +455,9 @@ void sub_0000000142CB99D0(Object_142CB99D0_1* pArg1, Object_142CB99D0_8* pArg2)
         void* pLocal24 = &pArg1->p00->p15A08;
         sub_00000001430C1AF0(pLocal24, pArg2, 11);
         Object_142CB99D0_13* pLocal25 = (Object_142CB99D0_13*)((Interface_142CB99D0*)pArg1->p00->p2E40->p10)->vf15();
-        int nLocal26 = sub_00000001433C83C0(11, 1);
+        int nLocal26 = pmGetRowPitch(11, 1);
         int nLocal27 = bcAlignUp(nLocal26, pLocal25->n158);
-        unsigned int nLocal28 = sub_00000001433C8410(11, nLocal27, 1);
+        unsigned int nLocal28 = pmGetImagePitch(11, nLocal27, 1);
         void* pLocal29 = pArg2->p10;
         Object_142CB99D0_14 tLocal30;
         sub_0000000142F002A0((Object_142F002A0*)pLocal29, (Object_142F002A0_3*)(&tLocal30), nLocal28, pLocal25->n15C, 0);

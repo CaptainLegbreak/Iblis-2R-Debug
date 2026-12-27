@@ -110,6 +110,7 @@ void* back(void*);   // 0x0000000140C61090
 // iblis: differs the object is seen here through a placeholder type of this unit
 }
 bool sub_0000000140C613B0(void*);   // 0x0000000140C613B0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000141979620();   // 0x0000000141979620
 void sub_00000001419A9710(void*, void*);   // 0x00000001419A9710
 void sub_00000001419A99C0(void*, void*, void*);   // 0x00000001419A99C0
@@ -121,8 +122,9 @@ void* sub_00000001419C4280(void*);   // 0x00000001419C4280
 bool sub_00000001419FC510();   // 0x00000001419FC510
 void sub_00000001419FC550(int);   // 0x00000001419FC550
 bool sub_00000001434CF530(void*);   // 0x00000001434CF530
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000143703790(void*, void*);   // 0x0000000143703790
-bool sub_000000014378E300(char*);   // 0x000000014378E300
+bool bcIsRootPath(char*);   // 0x000000014378E300
 unsigned long sub_0000000143796FB0(char const*);   // 0x0000000143796FB0
 
 // 0x00000001419A8220
@@ -130,7 +132,7 @@ unsigned char sub_00000001419A8220(Object_1419A8220* pArg1)
 {
 #line 375 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\src\\FileManager.cpp"
     D2_ASSERT_TEXT(pArg1->p08, "params.basePath");
-    if (!sub_000000014378E300((char*)pArg1->p08))
+    if (!bcIsRootPath((char*)pArg1->p08))
     {
         sub_0000000143703790(g_000000014AF74630, (void*)(unsigned long long)(unsigned int)sub_0000000140340A90(g_000000014AF74630));
         sub_0000000140940CE0(g_000000014AF74630, g_000000014AF74630, pArg1->p08);

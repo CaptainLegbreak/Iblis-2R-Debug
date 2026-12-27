@@ -20,7 +20,10 @@ struct Object_1432DDB40_2
 };
 
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
-void sub_00000001432B3BE0(void*, void*);   // 0x00000001432B3BE0
+namespace pmPackedTextureDesc {
+void Pack(void*, void*);   // 0x00000001432B3BE0
+// iblis: differs the types here are placeholders, and the code is the same
+}
 void* sub_00000001432E5D80(void*);   // 0x00000001432E5D80
 void sub_00000001432E66E0(void*);   // 0x00000001432E66E0
 void sub_00000001432E6860(void*);   // 0x00000001432E6860
@@ -37,7 +40,7 @@ void* sub_00000001432DDB40(Object_1432DDB40* pArg1, void* pArg2, void* pArg3, vo
         sub_00000001432E6860(pArg3);
     }
     Object_1432DDB40_1* pLocal1 = (Object_1432DDB40_1*)sub_00000001432E5D80(pArg1->p10);
-    sub_00000001432B3BE0(&pLocal1->n10, pArg4);
+    pmPackedTextureDesc::Pack(&pLocal1->n10, pArg4);
     pArg6->p00 = pLocal1;
     sub_000000014101D360((Object_14101D360*)pArg2, 0);
     return pArg2;

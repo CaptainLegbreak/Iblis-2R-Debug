@@ -142,11 +142,13 @@ void* c_str(void*);   // 0x000000014033DC20
 void sub_0000000140366EE0_FreeBuffer(Buffer&);   // 0x0000000140366EE0
 // iblis: differs another function here has the name and the same parameters
 void sub_00000001403965F0(void*);   // 0x00000001403965F0
+// iblis: differs the types here are placeholders, and the code is the same
 void OpenArchiveFile(void*, void*, void*);   // 0x00000001403B4C10
 void* sub_00000001403C2E50(Object_1403C2E50*, unsigned long long, void*);   // 0x00000001403C2E50
 void* sub_00000001403D4670(Object_1403D4670*, float, float);   // 0x00000001403D4670
 void* sub_0000000140410590(void*);   // 0x0000000140410590
 void* sub_00000001404B6580(void*, void*);   // 0x00000001404B6580
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001404ED230(float*, float*, float*);   // 0x00000001404ED230
 void* sub_0000000140502C70(int*, int*, int*);   // 0x0000000140502C70
 void* EmbeddedString155(void*, void*);   // 0x000000014052EE20
@@ -154,15 +156,20 @@ const float& sub_0000000140547790(const float&, const float&);   // 0x0000000140
 // iblis: differs it takes and returns references
 void* sub_0000000140583090(void*, void*, void*);   // 0x0000000140583090
 void* sub_0000000140F67B60(void*, void*);   // 0x0000000140F67B60
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001410495D0(void*, void*);   // 0x00000001410495D0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014106B460(void*);   // 0x000000014106B460
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014106F540(void*);   // 0x000000014106F540
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014106F6E0(Object_14106F6E0*);   // 0x000000014106F6E0
 int sub_000000014147A010(Object_14147A010*);   // 0x000000014147A010
 bool sub_000000014147A1B0(Object_14147A1B0*);   // 0x000000014147A1B0
 float sub_000000014147A1D0(Object_14147A1D0*);   // 0x000000014147A1D0
 void sub_000000014147A530(Object_14147A530*, unsigned char);   // 0x000000014147A530
 void sub_000000014162A8C0(void*, void*);   // 0x000000014162A8C0
+// iblis: differs the types here are placeholders, and the code is the same
 bool Button(void*, void*);   // 0x000000014294EC40
 bool sub_000000014294F280(void*, Object_14294F280_5*);   // 0x000000014294F280
 bool sub_0000000142950570(void*, long long, int);   // 0x0000000142950570
@@ -196,7 +203,7 @@ void* sub_0000000142FA4780(Object_142FA4780*, void*);   // 0x0000000142FA4780
 void sub_0000000142FA4880(Object_142FA4880*);   // 0x0000000142FA4880
 unsigned char sub_00000001437133F0(void*, void*, Object_142F2EA40, int, int);   // 0x00000001437133F0
 // iblis: differs an object is passed by value
-void* sub_000000014378F040(void*);   // 0x000000014378F040
+void* bcGetBaseName(void*);   // 0x000000014378F040
 extern "C" unsigned long long strlen(const char*);
 
 // 0x0000000142F1E760
@@ -308,7 +315,7 @@ void sub_0000000142F1E760(Object_142F1E760* pArg1)
         if (nLocal42)
         {
             Object_142F1E760_10 tLocal44;
-            pLocal38 = sub_000000014378F040(sub_000000014106F540(sub_000000014106B460(sub_0000000142FA4780((Object_142FA4780*)pLocal35, &tLocal44))));
+            pLocal38 = bcGetBaseName(sub_000000014106F540(sub_000000014106B460(sub_0000000142FA4780((Object_142FA4780*)pLocal35, &tLocal44))));
             ((SharedRef_141066CA0*)(&tLocal44))->SharedRef_141066CA0::~SharedRef_141066CA0();
         }
         if (sub_0000000142950570((void*)"Type", (long long)pLocal38, 0))

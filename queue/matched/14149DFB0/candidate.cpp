@@ -98,7 +98,7 @@ bcVec3 operator*(const bcVec3&, const float&);   // 0x0000000140534DF0
 __m128 sub_000000014046D2F0(const bcVec3&);   // 0x000000014046D2F0
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
 __m128 sub_0000000141123A60(float);   // 0x0000000141123A60
-int sub_00000001436F0CA0(int nKey);   // 0x00000001436F0CA0
+int OsInputIsMouseButtonDown(int nKey);   // 0x00000001436F0CA0
 struct Point
 {
     int x;
@@ -497,7 +497,7 @@ void D2PhysicsManager::sub_000000014149DFB0(float fDelta)
     if (s_bClick)
     {
         Text("Right click where to explode!");
-        bool bDown = sub_00000001436F0CA0(4) ? true : false;
+        bool bDown = OsInputIsMouseButtonDown(4) ? true : false;
         if (s_bWasDown != bDown && bDown == true)
         {
             Point ptMouse;

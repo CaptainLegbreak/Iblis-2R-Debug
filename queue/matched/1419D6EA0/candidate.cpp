@@ -130,7 +130,7 @@ bool sub_00000001419DD0A0(D2AssertSite*, const char*, const void*, const void*);
 // iblis: differs the variables are handed on by their address
 void sub_00000001419F34C0(unsigned char*, int);   // 0x00000001419F34C0
 void sub_00000001419F3550(unsigned char*, int);   // 0x00000001419F3550
-void sub_00000001437D67D0(void*, int, void*, ...);   // 0x00000001437D67D0
+void SErrDisplayAppFatal(void*, int, void*, ...);   // 0x00000001437D67D0
 extern "C" unsigned long long strlen(const char*);
 
 // two buffers of the original stand among the plain locals, which an array of characters or shorts does not: their type holds pointers
@@ -617,7 +617,7 @@ void sub_00000001419D6EA0(void* pArg1, void* ptExcelData, void* ptMem, unsigned 
                     break;
                 }
                 default:
-                    sub_00000001437D67D0((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\src\\Excel\\Excel.cpp", 677, (void*)"Invalid case: %s=%u", (void*)"ptData->nType", pLocal6->n08);
+                    SErrDisplayAppFatal((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\src\\Excel\\Excel.cpp", 677, (void*)"Invalid case: %s=%u", (void*)"ptData->nType", pLocal6->n08);
                 }
             }
         }
@@ -717,7 +717,7 @@ void sub_00000001419D6EA0(void* pArg1, void* ptExcelData, void* ptMem, unsigned 
             case 30:
                 break;
             default:
-                sub_00000001437D67D0((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\src\\Excel\\Excel.cpp", 729, (void*)"Invalid case: %s=%u", (void*)"ptData->nType", pLocal6->n08);
+                SErrDisplayAppFatal((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\src\\Excel\\Excel.cpp", 729, (void*)"Invalid case: %s=%u", (void*)"ptData->nType", pLocal6->n08);
             }
         }
 #line 733 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\src\\Excel\\Excel.cpp"

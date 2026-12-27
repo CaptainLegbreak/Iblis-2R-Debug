@@ -22,8 +22,10 @@ struct Object_1432E9860_1
 };
 
 
+namespace pmPackedBufferDesc { void Pack(Object_1432E9860* pArg1, Object_1432E9860_1* desc); }
+
 // 0x00000001432E9860
-void sub_00000001432E9860(Object_1432E9860* pArg1, Object_1432E9860_1* desc)
+void pmPackedBufferDesc::Pack(Object_1432E9860* pArg1, Object_1432E9860_1* desc)
 {
     ((Bits32_0_2*)&pArg1->n00)->b = desc->n00;
     ((Bits32_2_14*)&pArg1->n00)->b = desc->n04;

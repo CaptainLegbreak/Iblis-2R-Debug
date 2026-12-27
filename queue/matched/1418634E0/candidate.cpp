@@ -53,16 +53,18 @@ struct Object_1418634E0_6
 
 __m128 sub_00000001414E75F0(void*, void*);   // 0x00000001414E75F0
 // iblis: differs the object is seen here through a placeholder type of this unit
-__m128 sub_00000001418037B0(void*);   // 0x00000001418037B0
+__m128 bcNormalize4(void*);   // 0x00000001418037B0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001418250F0(Object_1418250F0*, int);   // 0x00000001418250F0
 void* sub_0000000141837540(Object_141837540_3*, Object_141837540_1*);   // 0x0000000141837540
 void sub_0000000141839FB0(void*, void*, void*);   // 0x0000000141839FB0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001418634E0
 void sub_00000001418634E0(Object_1418634E0_1* pArg1, Object_1418634E0_5* pArg2, Object_1418634E0* pArg3)
 {
     __m128 nLocal1 = pArg3->n10;
-    __m128 nLocal2 = sub_00000001418037B0(&nLocal1);
+    __m128 nLocal2 = bcNormalize4(&nLocal1);
     pArg1->n20 = nLocal2;
     pArg1->n10 = pArg3->n00;
     pArg1->n60 = pArg1->n20;

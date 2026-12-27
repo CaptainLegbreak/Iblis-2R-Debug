@@ -10,8 +10,10 @@ struct Object_1432C6220
 
 void sub_000000014093D850(void*);   // 0x000000014093D850
 
+namespace LibAlloc { void* GetAllocatedMemory(void* pArg1, Object_1432C6220* pArg2, long long alignment, void* debugLabel); }
+
 // 0x00000001432C6220
-void* sub_00000001432C6220(void* pArg1, Object_1432C6220* pArg2, long long alignment, void* debugLabel)
+void* LibAlloc::GetAllocatedMemory(void* pArg1, Object_1432C6220* pArg2, long long alignment, void* debugLabel)
 {
     if (0)
         sub_000000014093D850(&debugLabel);

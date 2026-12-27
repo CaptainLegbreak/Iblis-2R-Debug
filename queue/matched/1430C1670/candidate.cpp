@@ -18,14 +18,14 @@ struct Object_1430C1670_1
     int n04;                            // 0x04
 };
 
-int sub_00000001433C83C0(unsigned char, int);   // 0x00000001433C83C0
-int sub_00000001433C8410(unsigned char, int, int);   // 0x00000001433C8410
+int pmGetRowPitch(unsigned char, int);   // 0x00000001433C83C0
+int pmGetImagePitch(unsigned char, int, int);   // 0x00000001433C8410
 
 // 0x00000001430C1670
 void* sub_00000001430C1670(Object_1430C1670* pArg1, Object_1430C1670_1* pArg2)
 {
-    int nLocal2 = sub_00000001433C83C0(pArg1->n1E4, pArg2->n00);
-    int nLocal3 = sub_00000001433C8410(pArg1->n1E4, nLocal2, pArg2->n04);
+    int nLocal2 = pmGetRowPitch(pArg1->n1E4, pArg2->n00);
+    int nLocal3 = pmGetImagePitch(pArg1->n1E4, nLocal2, pArg2->n04);
     void* pLocal1 = (void*)(unsigned long long)(unsigned int)(nLocal3 * pArg1->n1E0);
     if (pArg1->n1EC > 1)
     {

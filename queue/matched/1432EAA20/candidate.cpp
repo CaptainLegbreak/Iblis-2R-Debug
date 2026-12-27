@@ -36,11 +36,15 @@ struct Object_1432EA880
     unsigned char n28;                      // 0x28
 };
 
-int sub_00000001432EA110(void*);   // 0x00000001432EA110
+namespace pm_dxgi {
+int GetTextureFormat(void*);   // 0x00000001432EA110
 // iblis: differs the types here are placeholders, and the code is the same
-int sub_00000001432EA880(Object_1432EA880*);   // 0x00000001432EA880
-unsigned char sub_00000001433CB2B0(unsigned char);   // 0x00000001433CB2B0
-int sub_00000001433CB450(unsigned char, int);   // 0x00000001433CB450
+}
+namespace pm_dx11 {
+int GetBindFlags(Object_1432EA880*);   // 0x00000001432EA880
+}
+unsigned char pmIsCubeType(unsigned char);   // 0x00000001433CB2B0
+int pmGetSliceCount(unsigned char, int);   // 0x00000001433CB450
 
 // 0x00000001432EAA20
 void sub_00000001432EAA20(Object_1432EAA20* d3dDesc, Object_1432EA880* pArg2)
@@ -50,12 +54,12 @@ void sub_00000001432EAA20(Object_1432EAA20* d3dDesc, Object_1432EA880* pArg2)
     d3dDesc->n00 = pArg2->n14;
     d3dDesc->n04 = pArg2->n18;
     d3dDesc->n08 = pArg2->n24;
-    d3dDesc->n0C = sub_00000001433CB450(pArg2->n00, pArg2->n20);
-    d3dDesc->n10 = sub_00000001432EA110(pArg2);
+    d3dDesc->n0C = pmGetSliceCount(pArg2->n00, pArg2->n20);
+    d3dDesc->n10 = pm_dxgi::GetTextureFormat(pArg2);
     d3dDesc->n14 = 1 << pArg2->n28;
     d3dDesc->n1C = 0;
-    d3dDesc->n20 = sub_00000001432EA880(pArg2);
+    d3dDesc->n20 = pm_dx11::GetBindFlags(pArg2);
     d3dDesc->n28 = 0;
-    if (sub_00000001433CB2B0(pArg2->n00))
+    if (pmIsCubeType(pArg2->n00))
         d3dDesc->n28 |= 4;
 }

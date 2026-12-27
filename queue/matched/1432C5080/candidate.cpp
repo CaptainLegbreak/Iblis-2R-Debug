@@ -27,16 +27,20 @@ struct Object_1432C5080
 
 extern char g_0000000148196FB0[];   // 0x0000000148196FB0
 void sub_00000001432C6070(void*);   // 0x00000001432C6070
-void sub_00000001432C60F0(void*, int);   // 0x00000001432C60F0
+// iblis: differs the types here are placeholders, and the code is the same
+namespace LibAlloc {
+void PrintHeapInfo(void*, int);   // 0x00000001432C60F0
 // iblis: differs this caller does not show the class behind the pointer
+}
 void sub_00000001437954A0(void*);   // 0x00000001437954A0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001432C5080
 void sub_00000001432C5080(Object_1432C5080* pArg1)
 {
     pArg1->p00 = g_0000000148196FB0;
     sub_00000001432C6070(pArg1);
-    sub_00000001432C60F0(pArg1, 4);
+    LibAlloc::PrintHeapInfo(pArg1, 4);
     while (pArg1->p48)
     {
         Object_1432C5080_1* pLocal1 = pArg1->p48->p00;

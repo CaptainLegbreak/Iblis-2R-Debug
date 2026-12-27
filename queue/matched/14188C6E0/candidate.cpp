@@ -54,7 +54,7 @@ __m128 sub_00000001414E75C0(__m128);   // 0x00000001414E75C0
 __m128 __vectorcall sub_00000001414E76C0(__m128, __m128, __m128);   // 0x00000001414E76C0
 Object_14188C6E0 sub_00000001418032E0(void*, Object_1418032E0*);   // 0x00000001418032E0
 // iblis: differs it hands back a struct
-__m128 sub_00000001418037B0(__m128);   // 0x00000001418037B0
+__m128 bcNormalize4(__m128);   // 0x00000001418037B0
 // iblis: differs a struct is passed by value
 Object_14188C6E0 sub_00000001418041F0(Object_1418041F0*);   // 0x00000001418041F0
 // iblis: differs it hands back a struct
@@ -139,7 +139,7 @@ void sub_000000014188C6E0(Object_14188C6E0_5* pArg1, void* pArg2, void* pArg3)
         __m128 nLocal31 = bcSetW(nLocal27, fLocal30);
         nLocal27 = nLocal31;
         __m128 nLocal32 = sub_00000001414DD330(nLocal4, nLocal27);
-        __m128 nLocal33 = sub_00000001418037B0(nLocal32);
+        __m128 nLocal33 = bcNormalize4(nLocal32);
         nLocal4 = nLocal33;
     }
 #line 111 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\Domino\\9e4db11\\source\\common\\math.cpp"

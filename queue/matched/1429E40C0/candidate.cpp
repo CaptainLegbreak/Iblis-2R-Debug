@@ -81,7 +81,9 @@ struct Object_1429E40C0_9
 float sub_0000000140421070(float);   // 0x0000000140421070
 void* sub_000000014299C2E0(void*);   // 0x000000014299C2E0
 void sub_000000014299C340(void*);   // 0x000000014299C340
-void sub_00000001429E2AF0(Object_1429E2AF0_1*, Object_1429E2AF0*);   // 0x00000001429E2AF0
+namespace pmReplayAllocator {
+void Delete(Object_1429E2AF0_1*, Object_1429E2AF0*);   // 0x00000001429E2AF0
+}
 void sub_00000001429E2B20(void*, void*);   // 0x00000001429E2B20
 // iblis: differs the object is seen here through a placeholder type of this unit
 void* sub_00000001429E2B80(void*, Object_1429E2B80_1*, int, float, void*);   // 0x00000001429E2B80
@@ -130,7 +132,7 @@ void sub_00000001429E40C0(Object_1429E40C0_1* pArg1, Object_1429E40C0_6* pArg2, 
                     pLocal11->f14 != 0.0f || (_wassert(L"z->direction", L"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\imgui\\1.77.1\\imstb_truetype.h", 0xC63), 0);
                 } while (false);
                 pLocal11->f14 = 0.0f;
-                sub_00000001429E2AF0((Object_1429E2AF0_1*)(&tLocal1), (Object_1429E2AF0*)pLocal11);
+                pmReplayAllocator::Delete((Object_1429E2AF0_1*)(&tLocal1), (Object_1429E2AF0*)pLocal11);
             }
             else
             {

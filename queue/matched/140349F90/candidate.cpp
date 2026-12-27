@@ -191,11 +191,13 @@ namespace SaveSystem {
 void* Get();   // 0x00000001419D0F70
 }
 void sub_00000001436E8C80(void*, int, int, void*, void*);   // 0x00000001436E8C80
-void* sub_00000001436F0730();   // 0x00000001436F0730
+// iblis: differs the types here are placeholders, and the code is the same
+void* OsGetMainWindow();   // 0x00000001436F0730
 // iblis: differs the result is used here
 void sub_00000001436F0FF0(void*, int, void*, void*, void*, void*);   // 0x00000001436F0FF0
 unsigned long long sub_000000014378F9F0();   // 0x000000014378F9F0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143C5C130();   // 0x0000000143C5C130
 void sub_0000000143C5C160();   // 0x0000000143C5C160
 void* sub_0000000143C5C8E0(void*);   // 0x0000000143C5C8E0
@@ -346,8 +348,8 @@ int sub_0000000140349F90(int nArg1, void* pArg2, Object_140349F90_1* pArg3)
         nLocal23 = 2;
     }
     sub_00000001403C4C60();
-    sub_00000001436F0FF0(sub_00000001436F0730(), 36, 0, 0, 0, 0);
-    sub_00000001436F0FF0(sub_00000001436F0730(), 39, 0, 0, 0, 0);
+    sub_00000001436F0FF0(OsGetMainWindow(), 36, 0, 0, 0, 0);
+    sub_00000001436F0FF0(OsGetMainWindow(), 39, 0, 0, 0, 0);
     sub_0000000140349BB0();
     sub_00000001403A9750(sub_00000001403A96D0());
     sub_000000014035CB50((Object_14035CB50*)(&nLocal9));
@@ -359,8 +361,8 @@ int sub_0000000140349F90(int nArg1, void* pArg2, Object_140349F90_1* pArg3)
     sub_000000014102D080((Object_14102D080*)sub_000000014102CF90());
     sub_000000014035EF40((Object_14035EF40*)sub_000000014034A940());
     sub_0000000143E32EC0();
-    sub_00000001436F0FF0(sub_00000001436F0730(), 40, 0, 0, 0, 0);
-    sub_00000001436F0FF0(sub_00000001436F0730(), 38, 0, 0, 0, 0);
+    sub_00000001436F0FF0(OsGetMainWindow(), 40, 0, 0, 0, 0);
+    sub_00000001436F0FF0(OsGetMainWindow(), 38, 0, 0, 0, 0);
     sub_000000014159A3F0();
     LogWrite("Main", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\WinMain.cpp", 0x52F, "Shutting down backend services...");
     sub_0000000143C5C160();

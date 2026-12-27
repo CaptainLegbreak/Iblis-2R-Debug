@@ -280,7 +280,7 @@ void* sub_00000001432DAEE0(void*);   // 0x00000001432DAEE0
 void sub_00000001432DAF00(void*, void*, void*);   // 0x00000001432DAF00
 void sub_00000001432DB110(void*, void*);   // 0x00000001432DB110
 void* sub_00000001432DB2B0(void*);   // 0x00000001432DB2B0
-bool sub_00000001437C2070();   // 0x00000001437C2070
+bool bcIsRemoteDesktopSession();   // 0x00000001437C2070
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x00000001432D2A00
@@ -396,7 +396,7 @@ void sub_00000001432D2A00(Object_1432D2A00_2* pArg1, Object_1432D2A00* pArg2)
             }
             ((Interface_1432D2A00_4*)pLocal11)->vf2();
         }
-        if (pArg1->p20->n2A4 > 0x47BB || !sub_00000001437C2070())
+        if (pArg1->p20->n2A4 > 0x47BB || !bcIsRemoteDesktopSession())
         {
             int nLocal12 = 28;
             unsigned int nLocal13 = 0;

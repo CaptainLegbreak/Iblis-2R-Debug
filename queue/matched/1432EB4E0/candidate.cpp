@@ -52,8 +52,10 @@ extern "C" __declspec(dllimport) int GetLastError();
 extern "C" __declspec(dllimport) void* GetProcAddress(void*, void*);
 extern "C" __declspec(dllimport) void* LoadLibraryW(void*);
 
+namespace pm_dx11 { namespace Instance { void* Init(Object_1432EB4E0* pArg1, Object_14101D360* pArg2, Object_1432EB4E0_2* desc); } }
+
 // 0x00000001432EB4E0
-void* sub_00000001432EB4E0(Object_1432EB4E0* pArg1, Object_14101D360* pArg2, Object_1432EB4E0_2* desc)
+void* pm_dx11::Instance::Init(Object_1432EB4E0* pArg1, Object_14101D360* pArg2, Object_1432EB4E0_2* desc)
 {
     pArg1->t30 = desc->t14;
     pArg1->t48 = desc->t30;

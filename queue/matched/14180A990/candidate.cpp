@@ -464,7 +464,7 @@ void sub_000000014188C6E0(void*, void*, void*);   // 0x000000014188C6E0
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000141896210(Object_141896210*, Object_141896210_2*, void*);   // 0x0000000141896210
 void sub_00000001418B0130(Object_1418B0130_4*, void*);   // 0x00000001418B0130
-__m128 sub_0000000143799A90(Object_143799A90*);   // 0x0000000143799A90
+__m128 bcQuatA_FromMtx(Object_143799A90*);   // 0x0000000143799A90
 
 extern Object_14180A990_1 g_000000014826EEC0;   // 0x000000014826EEC0
 // iblis: differs the types here are placeholders, and the code is the same
@@ -885,7 +885,7 @@ void sub_000000014180A990(Object_14180A990_6* pArg1, Object_14180A990* pArg2)
             __m128 nLocal79 = sub_0000000141123440(g_0000000145FEE170, nLocal78);
             __m128 nLocal80 = sub_00000001418371E0(nLocal79);
             tLocal3.n80 = pLocal64->n50;
-            __m128 nLocal81 = sub_0000000143799A90((Object_143799A90*)(&tLocal67));
+            __m128 nLocal81 = bcQuatA_FromMtx((Object_143799A90*)(&tLocal67));
             __m128 nLocal82 = sub_00000001414DD330(pLocal64->n60, nLocal81);
             tLocal3.n90 = nLocal82;
             *(Object_14180A990_1*)(&tLocal3.n80) = sub_0000000141803630((Object_141803630*)pLocal21, (Object_141803630_1*)(&tLocal3.n80));

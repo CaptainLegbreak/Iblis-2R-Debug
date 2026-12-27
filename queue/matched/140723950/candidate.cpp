@@ -55,7 +55,7 @@ void* sub_000000014088DBF0(Object_14088DBF0*);   // 0x000000014088DBF0
 void* sub_0000000140890D60(Object_140890D60*, void*);   // 0x0000000140890D60
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 int sub_0000000140A45440(UNIT*);   // 0x0000000140A45440
-int sub_00000001436F0B20_IsKeyDown(int);   // 0x00000001436F0B20
+int OsInputIsKeyDown(int);   // 0x00000001436F0B20
 
 // 0x0000000140723950
 void sub_0000000140723950(void* pArg1, void* pArg2)
@@ -78,7 +78,7 @@ void sub_0000000140723950(void* pArg1, void* pArg2)
         if (pLocal3 && nLocal4 && !sub_00000001406509C0(pLocal3) && sub_00000001404D0430())
         {
             unsigned char nLocal5 = 0;
-            if (sub_00000001436F0B20_IsKeyDown(17))
+            if (OsInputIsKeyDown(17))
             {
                 if (sub_00000001404032B0(25))
                 {
@@ -92,7 +92,7 @@ void sub_0000000140723950(void* pArg1, void* pArg2)
                 {
                     if (sub_00000001404032B0(24))
                     {
-                        if (sub_00000001436F0B20_IsKeyDown(16))
+                        if (OsInputIsKeyDown(16))
                         {
                             if (sub_0000000140746560())
                             {
@@ -129,7 +129,7 @@ void sub_0000000140723950(void* pArg1, void* pArg2)
             }
             else
             {
-                if (sub_00000001436F0B20_IsKeyDown(16))
+                if (OsInputIsKeyDown(16))
                 {
                     if (sub_0000000140550B90(pLocal3) && !sub_00000001404032B0(22))
                     {

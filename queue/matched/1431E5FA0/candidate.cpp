@@ -103,6 +103,7 @@ void sub_0000000142EF6F70(Object_142EF6F70_1*, Object_142EF6F70*);   // 0x000000
 int sub_0000000142EF8070();   // 0x0000000142EF8070
 void* sub_0000000142EF8B50();   // 0x0000000142EF8B50
 float sub_0000000142EF9590(void*, void*, void*, void*, unsigned char);   // 0x0000000142EF9590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000142EF9930(Object_142EF9930_1*, Object_142EF9930*);   // 0x0000000142EF9930
 void sub_000000014315C860(Object_14315C860*, void**, void*, int, void*, void*, void*, unsigned char);   // 0x000000014315C860
 void* sub_000000014315C9E0(Object_14315C9E0*, unsigned char);   // 0x000000014315C9E0
@@ -111,7 +112,7 @@ void* sub_000000014315E380(void*, void*, void*);   // 0x000000014315E380
 bool sub_00000001431E6860();   // 0x00000001431E6860
 bool sub_00000001431E68A0();   // 0x00000001431E68A0
 void* sub_0000000143776590(char*, char);   // 0x0000000143776590
-void* sub_000000014378F040(void*);   // 0x000000014378F040
+void* bcGetBaseName(void*);   // 0x000000014378F040
 
 // 0x00000001431E5FA0
 void sub_00000001431E5FA0(Object_1431E5FA0_1* pArg1, Object_1431E5FA0* pArg2, void* pArg3)
@@ -170,7 +171,7 @@ void sub_00000001431E5FA0(Object_1431E5FA0_1* pArg1, Object_1431E5FA0* pArg2, vo
                 pLocal19 = (void*)"(null)";
             }
             void* pLocal20 = pArg2->pD0;
-            void* pLocal21 = sub_000000014378F040(pArg2->pC8);
+            void* pLocal21 = bcGetBaseName(pArg2->pC8);
             sub_0000000142EF4E30(pLocal18, -1, "Model: %s Mesh: %s Shader: %s", pLocal21, pLocal20, pLocal19);
         }
         void* pLocal22 = pArg1->p00;

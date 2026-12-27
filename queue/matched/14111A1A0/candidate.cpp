@@ -10,12 +10,14 @@ struct Object_14111A1A0
 
 void sub_000000014046CFD0(void*);   // 0x000000014046CFD0
 void sub_000000014046D180(void*);   // 0x000000014046D180
-void sub_000000014379F080(Object_14379F750*, unsigned int);   // 0x000000014379F080
+namespace _bcObjectPoolBase {
+void _GrowToSize(Object_14379F750*, unsigned int);   // 0x000000014379F080
+}
 
 // 0x000000014111A1A0
 void sub_000000014111A1A0(Object_14111A1A0* pArg1, unsigned int nArg2)
 {
     sub_000000014046CFD0(&pArg1->n98);
-    sub_000000014379F080((Object_14379F750*)pArg1, nArg2);
+    _bcObjectPoolBase::_GrowToSize((Object_14379F750*)pArg1, nArg2);
     sub_000000014046D180(&pArg1->n98);
 }

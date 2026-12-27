@@ -45,7 +45,7 @@ bool sub_00000001404B96A0();   // 0x00000001404B96A0
 void* sub_00000001404C5F30(void*, void*, void*);   // 0x00000001404C5F30
 void sub_0000000140536180(int, UNIT*);   // 0x0000000140536180
 void* sub_0000000140699470(void*, void*);   // 0x0000000140699470
-void* sub_0000000140699710(void*);   // 0x0000000140699710
+void* get(void*);   // 0x0000000140699710
 bool sub_000000014074F5A0(Object_14074F5A0*, unsigned char);   // 0x000000014074F5A0
 // iblis: differs the result is used here
 bool sub_00000001407504B0(D2AssertSite*, const char*, const void*);   // 0x00000001407504B0
@@ -56,12 +56,12 @@ Unk_14010F420_UI* GetPropertyStore();   // 0x000000014158F860
 bool sub_000000014158F900();   // 0x000000014158F900
 // iblis: differs the result is used here
 void sub_00000001415DB1B0(Object_1415DB1B0*);   // 0x00000001415DB1B0
-int sub_00000001436F0B20_IsKeyDown(int);   // 0x00000001436F0B20
+int OsInputIsKeyDown(int);   // 0x00000001436F0B20
 
 // 0x000000014074E3A0
 bool sub_000000014074E3A0(Object_14074E3A0_1* pArg1, Object_14074E3A0* pArg2)
 {
-    switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
+    switch ((unsigned long long)get(&pArg2->n88))
     {
     case 1615177193989834667:
     {
@@ -109,7 +109,7 @@ bool sub_000000014074E3A0(Object_14074E3A0_1* pArg1, Object_14074E3A0* pArg2)
         break;
     }
     case 6233208797303488559:
-        return sub_00000001404B81F0(sub_000000014039CEC0(sub_0000000140367E00()), 0, 1, sub_00000001436F0B20_IsKeyDown(16) ? true : false, 1, 1);
+        return sub_00000001404B81F0(sub_000000014039CEC0(sub_0000000140367E00()), 0, 1, OsInputIsKeyDown(16) ? true : false, 1, 1);
     case 1772739622393573407:
         return sub_000000014074F5A0((Object_14074F5A0*)pArg1, 0);
     case 6810094627750038563:

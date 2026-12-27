@@ -171,10 +171,10 @@ void* sub_0000000140355A80(Object_140355A80*, Object_14088D0B0, Object_14088D0B0
 void sub_0000000140356B90(Object_140356B90*);   // 0x0000000140356B90
 Object_14088D0B0_1 sub_000000014035B680_Arg(void*, void*);   // 0x000000014035B680
 // iblis: differs it hands back a struct
-bool sub_00000001403670A0(void*, void*);   // 0x00000001403670A0
+bool Equals(void*, void*);   // 0x00000001403670A0
 int sub_0000000140367E00();   // 0x0000000140367E00
 bool sub_000000014038FF10(Object_14038FF10*);   // 0x000000014038FF10
-void* sub_0000000140390D80(void*, void*);   // 0x0000000140390D80
+void* Add(void*, void*);   // 0x0000000140390D80
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 unsigned char sub_00000001404032B0(int);   // 0x00000001404032B0
 void sub_00000001404035E0(int, unsigned char);   // 0x00000001404035E0
@@ -185,7 +185,7 @@ bool sub_00000001405526A0(UNIT*);   // 0x00000001405526A0
 unsigned char sub_0000000140552770(void*);   // 0x0000000140552770
 void* sub_0000000140698380();   // 0x0000000140698380
 void* sub_0000000140699530(void*);   // 0x0000000140699530
-void* sub_0000000140699710(void*);   // 0x0000000140699710
+void* get(void*);   // 0x0000000140699710
 void* sub_000000014088DBF0(Object_14088DBF0*);   // 0x000000014088DBF0
 void* sub_000000014088DC80(Object_14088DC80_2*, Object_14088DC80_3*);   // 0x000000014088DC80
 unsigned char sub_000000014088E300(void*, Object_14088E300_2*);   // 0x000000014088E300
@@ -205,17 +205,17 @@ void sub_000000014158F900();   // 0x000000014158F900
 void sub_00000001415E6740(Widget*, Object_1415E6740*);   // 0x00000001415E6740
 bool sub_00000001415E72B0(void*);   // 0x00000001415E72B0
 bool sub_00000001415E72F0(D2UIWidgetStrc*);   // 0x00000001415E72F0
-int sub_00000001436F0B20_IsKeyDown(int);   // 0x00000001436F0B20
+int OsInputIsKeyDown(int);   // 0x00000001436F0B20
 
 // 0x000000014088D0B0
 void sub_000000014088D0B0(Object_14088D0B0_4* pArg1, Object_14088D0B0_2* pArg2)
 {
     unsigned char nLocal1 = 0;
     void* pLocal2 = pArg2;
-    if (sub_00000001403670A0(pLocal2, (void*)&(const Object_14088D0B0_1&)sub_000000014035B680_Arg((void*)"InputMessage", (void*)12)) && !sub_000000014158EA50())
+    if (Equals(pLocal2, (void*)&(const Object_14088D0B0_1&)sub_000000014035B680_Arg((void*)"InputMessage", (void*)12)) && !sub_000000014158EA50())
     {
         Object_14088D0B0_6* pLocal3 = (Object_14088D0B0_6*)sub_0000000140699530(pArg2);
-        switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
+        switch ((unsigned long long)get(&pArg2->n88))
         {
         case -4757812216789178769:
         {
@@ -229,7 +229,7 @@ void sub_000000014088D0B0(Object_14088D0B0_4* pArg1, Object_14088D0B0_2* pArg2)
                 if (sub_00000001415E72B0(pArg1))
                 {
                     void* pLocal8 = sub_0000000140892410((void*)"ChatPanel");
-                    if (sub_00000001436F0B20_IsKeyDown(16) && pLocal8 && sub_000000014038FF10((Object_14038FF10*)pLocal8))
+                    if (OsInputIsKeyDown(16) && pLocal8 && sub_000000014038FF10((Object_14038FF10*)pLocal8))
                     {
                         nLocal1 = sub_000000014088EAF0(pArg1);
                     }
@@ -277,7 +277,7 @@ void sub_000000014088D0B0(Object_14088D0B0_4* pArg1, Object_14088D0B0_2* pArg2)
                         sub_00000001404035E0(1, 0);
                                 Object_14088D0B0_8 tLocal14;
                         void* pLocal13 = sub_0000000140355A80((Object_140355A80*)(&tLocal14), (const Object_14088D0B0&)sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), (const Object_14088D0B0&)sub_000000014035B680_Arg((void*)"ClosePanel", (void*)10));
-                        UISystem::Broadcast((Object_14158E890_2*)sub_0000000140390D80(pLocal13, (void*)"ControllerOverlay"));
+                        UISystem::Broadcast((Object_14158E890_2*)Add(pLocal13, (void*)"ControllerOverlay"));
                         sub_0000000140356B90((Object_140356B90*)(&tLocal14));
                     }
                     else

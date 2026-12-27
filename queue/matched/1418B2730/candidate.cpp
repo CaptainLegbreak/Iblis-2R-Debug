@@ -223,7 +223,7 @@ __m128 sub_0000000141802A30(__m128, __m128, __m128);   // 0x0000000141802A30
 // iblis: differs a struct is passed by value
 bool bcIsFinite4(__m128);   // 0x00000001418031A0
 // iblis: differs a struct is passed by value
-__m128 sub_00000001418037B0(__m128);   // 0x00000001418037B0
+__m128 bcNormalize4(__m128);   // 0x00000001418037B0
 // iblis: differs a struct is passed by value
 bool dmGT(__m128, __m128);   // 0x0000000141804650
 // iblis: differs a struct is passed by value
@@ -452,7 +452,7 @@ void sub_00000001418B2730(Object_1418B2730_1* pArg1)
         sub_0000000141801700((Object_141801700*)(&nLocal79), nLocal82);
         if (bcIsZeroSafe4(nLocal79))
         {
-            __m128 nLocal83 = sub_00000001418037B0(nLocal79);
+            __m128 nLocal83 = bcNormalize4(nLocal79);
             ((Object_1418B2730_4*)pArg1->pA8)[nLocal63].n10 = nLocal83;
         }
         ((Object_1418B2730_5*)pArg1->pB0)[nLocal63].n00 = nLocal66;

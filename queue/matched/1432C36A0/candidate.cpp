@@ -25,8 +25,10 @@ bool sub_000000014101F7F0(unsigned char*);   // 0x000000014101F7F0
 void sub_00000001432C4100(void*);   // 0x00000001432C4100
 void sub_00000001432C72E0(void*, void*);   // 0x00000001432C72E0
 // iblis: differs this caller does not show the class behind the pointer
-void* sub_00000001432CE950(void*, void*);   // 0x00000001432CE950
+namespace pm_dxgi { namespace Instance {
+void* Init(void*, void*);   // 0x00000001432CE950
 // iblis: differs this caller does not show the class behind the pointer
+} }
 
 // 0x00000001432C36A0
 void* sub_00000001432C36A0(Object_1432C36A0_1* pArg1, Object_14101D360* pArg2, Object_1432C36A0* pArg3)
@@ -35,7 +37,7 @@ void* sub_00000001432C36A0(Object_1432C36A0_1* pArg1, Object_14101D360* pArg2, O
         sub_00000001432C4100(pArg3);
     sub_00000001432C72E0(&pArg1->n288, &pArg3->n58);
     void* pLocal1;
-    sub_00000001432CE950(&pArg1->n2B0, &pLocal1);
+    pm_dxgi::Instance::Init(&pArg1->n2B0, &pLocal1);
     if (!sub_000000014101F7F0((unsigned char*)(&pLocal1)))
     {
         pArg2->p00 = pLocal1;

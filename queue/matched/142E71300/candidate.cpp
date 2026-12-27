@@ -138,7 +138,7 @@ struct Object_142E70D60_1
 void* sub_000000014101D6B0(Object_14101D6B0*);   // 0x000000014101D6B0
 void sub_0000000142E70D60(Object_142E70D60_1*, Object_142E70D60*);   // 0x0000000142E70D60
 void sub_00000001436EE3A0(void*);   // 0x00000001436EE3A0
-void* sub_00000001436F0730();   // 0x00000001436F0730
+void* OsGetMainWindow();   // 0x00000001436F0730
 // iblis: differs the result is used here
 
 // 0x0000000142E71300
@@ -149,7 +149,7 @@ void sub_0000000142E71300(Object_142E70D60_1* pArg1)
     {
         void* pLocal2;
         pArg1->p18->Slot6(&pLocal2);
-        sub_00000001436EE3A0(sub_00000001436F0730());
+        sub_00000001436EE3A0(OsGetMainWindow());
         Object_14101D6B0 tLocal3;
         sub_000000014101D6B0(&tLocal3);
         sub_0000000142E70D60(pArg1, (Object_142E70D60*)(&tLocal3));

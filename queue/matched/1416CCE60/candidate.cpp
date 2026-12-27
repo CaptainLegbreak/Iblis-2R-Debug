@@ -48,10 +48,14 @@ void sub_00000001416CF900(void*);   // 0x00000001416CF900
 void* sub_00000001436ED250(void*, void*);   // 0x00000001436ED250
 // iblis: differs the result is used here
 void sub_00000001436ED2A0(void*);   // 0x00000001436ED2A0
-void sub_00000001436ED560(void*, unsigned char);   // 0x00000001436ED560
+namespace OsWindow {
+void Show(void*, unsigned char);   // 0x00000001436ED560
+}
 void sub_00000001436EE810(void*, void*);   // 0x00000001436EE810
 // iblis: differs structs passed by value are written the way the compiler passes them
-void sub_00000001436EECF0(void*, void*);   // 0x00000001436EECF0
+namespace OsWindow {
+void SetMinBoundsSize(void*, void*);   // 0x00000001436EECF0
+}
 void sub_00000001436EED40(void*, float);   // 0x00000001436EED40
 void sub_00000001436EED70(void*, float);   // 0x00000001436EED70
 void sub_00000001436EEEE0(void*, void*);   // 0x00000001436EEEE0
@@ -98,11 +102,11 @@ bool sub_00000001416CCE60(void* pArg1, int nArg2)
     float fLocal11 = *(float*)&*(int*)((char*)&tLocal7 + 0) / *(float*)&*(int*)((char*)&tLocal7 + 4);
 #line 514 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Win\\src\\D2WinMain.cpp"
     D2_ASSERT_TEXT(sub_00000001416CEF50(&fLocal11, &fLocal5, &fLocal6), "bcInRange(minSize.width / minSize.height, MinAspectRatio, MaxAspectRatio)");
-    sub_00000001436EECF0(pLocal1, pLocal8);
+    OsWindow::SetMinBoundsSize(pLocal1, pLocal8);
     sub_00000001436EE810(pLocal1, pLocal10);
     sub_00000001416CC850(nArg2);
     sub_00000001436ED2A0(pLocal1);
-    sub_00000001436ED560(pLocal1, 1);
+    OsWindow::Show(pLocal1, 1);
     unsigned char nLocal12 = 1;
     sub_00000001416CF900(pArg1);
     return *(bool*)&nLocal12;

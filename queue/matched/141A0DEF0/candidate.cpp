@@ -4,7 +4,7 @@
 
 
 // 0x0000000141A0DEF0
-void sub_0000000141A0DEF0(int m)
+void bcAtomicThreadFence(int m)
 {
     if (!m)
     {

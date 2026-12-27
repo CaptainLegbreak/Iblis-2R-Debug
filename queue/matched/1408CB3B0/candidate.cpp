@@ -50,7 +50,7 @@ void* sub_00000001408CBE70(void*);   // 0x00000001408CBE70
 void* sub_00000001408CBF00(Object_1408CBF00*);   // 0x00000001408CBF00
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 bool sub_0000000140C6BB50(Object_140C6BB50*);   // 0x0000000140C6BB50
-int sub_00000001436F0B20_IsKeyDown(int);   // 0x00000001436F0B20
+int OsInputIsKeyDown(int);   // 0x00000001436F0B20
 
 // 0x00000001408CB3B0
 void sub_00000001408CB3B0(void* pArg1, void* pArg2)
@@ -62,9 +62,9 @@ void sub_00000001408CB3B0(void* pArg1, void* pArg2)
     if (!pLocal4 && nLocal3)
     {
         unsigned char nLocal5 = 0;
-        if (sub_00000001436F0B20_IsKeyDown(17))
+        if (OsInputIsKeyDown(17))
         {
-            if (sub_00000001436F0B20_IsKeyDown(16) && sub_0000000140746560())
+            if (OsInputIsKeyDown(16) && sub_0000000140746560())
             {
                 ((Interface_1408CB3B0*)pArg1)->vf27(&pArg2, 3);
                 nLocal5 = 1;
@@ -80,7 +80,7 @@ void sub_00000001408CB3B0(void* pArg1, void* pArg2)
         }
         else
         {
-            if (sub_00000001436F0B20_IsKeyDown(16))
+            if (OsInputIsKeyDown(16))
             {
                 if (sub_0000000140746620() && sub_0000000140551C50((UNIT*)pLocal2))
                 {

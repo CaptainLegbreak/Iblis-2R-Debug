@@ -221,9 +221,11 @@ void* sub_000000014101D820(Object_14101D820*);   // 0x000000014101D820
 bool sub_000000014101F7F0(unsigned char*);   // 0x000000014101F7F0
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs it takes any number of arguments after these
-void sub_00000001432A1F20(Object_1432A1F20*, void*);   // 0x00000001432A1F20
+void pmInitTextureViewDescDefaults(Object_1432A1F20*, void*);   // 0x00000001432A1F20
 void* sub_00000001432B0370(void*, void*);   // 0x00000001432B0370
-void sub_00000001432B3BE0(Object_1432B3BE0*, Object_1432B3BE0_1*);   // 0x00000001432B3BE0
+namespace pmPackedTextureDesc {
+void Pack(Object_1432B3BE0*, Object_1432B3BE0_1*);   // 0x00000001432B3BE0
+}
 bool sub_00000001433D1B10(Object_1433D1B10_2*, Object_1433D1B10*, Object_1433D1B10_1*, int);   // 0x00000001433D1B10
 
 // 0x000000014328B780
@@ -249,8 +251,8 @@ void* sub_000000014328B780(Object_14328B780_3* pArg1, Object_14328B780_6* pArg2,
         return pArg2;
     }
     Object_14328B780_7 tLocal6;
-    sub_00000001432B3BE0((Object_1432B3BE0*)(&tLocal6), (Object_1432B3BE0_1*)(&tLocal2));
-    sub_00000001432A1F20((Object_1432A1F20*)(&tLocal1), &tLocal6);
+    pmPackedTextureDesc::Pack((Object_1432B3BE0*)(&tLocal6), (Object_1432B3BE0_1*)(&tLocal2));
+    pmInitTextureViewDescDefaults((Object_1432A1F20*)(&tLocal1), &tLocal6);
     void* pLocal7;
     sub_0000000140A26B90(&pLocal7, &pArg1->n60);
     Object_14328B780_8* pLocal8 = (Object_14328B780_8*)sub_00000001432B0370(&pArg1->n1A8, pArg4);

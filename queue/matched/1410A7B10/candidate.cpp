@@ -32,23 +32,25 @@ struct Object_1410A7B10_4
 
 extern char g_0000000145DFC477[];   // 0x0000000145DFC477
 extern char g_000000014AA4C760[];   // 0x000000014AA4C760
+// iblis: differs the types here are placeholders, and the code is the same
 extern char g_000000014AA4C830[];   // 0x000000014AA4C830
-void* sub_0000000140335370(void*);   // 0x0000000140335370
-void* sub_000000014033DC20(void*);   // 0x000000014033DC20
+void* Allocator_143E5C680(void*);   // 0x0000000140335370
+void* c_str(void*);   // 0x000000014033DC20
 void* sub_000000014033E540(Object_14033E540*, void*, void*);   // 0x000000014033E540
-void* sub_000000014033EFC0(void*);   // 0x000000014033EFC0
+void* size(void*);   // 0x000000014033EFC0
 void* sub_0000000140354F20(void*, void*, void*);   // 0x0000000140354F20
 void FreeBuffer(Buffer&);   // 0x0000000140366EE0
 void* sub_00000001403C2E50(void*, void*, void*);   // 0x00000001403C2E50
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014040D3E0(void*);   // 0x000000014040D3E0
 void* sub_0000000140410590(void*);   // 0x0000000140410590
-void* sub_00000001404109E0(void*, void*, ...);   // 0x00000001404109E0
+void* Format(void*, void*, ...);   // 0x00000001404109E0
 void* sub_000000014052EDD0(void*, void*);   // 0x000000014052EDD0
-void* sub_000000014052EE80(void*);   // 0x000000014052EE80
+void* Class_1435009C0_0(void*);   // 0x000000014052EE80
 void sub_000000014054BA60(char*);   // 0x000000014054BA60
 void sub_0000000140B47CA0(void*, void*);   // 0x0000000140B47CA0
 void* sub_0000000140B945D0(void*, void*, void*);   // 0x0000000140B945D0
-void* sub_000000014378F040(void*);   // 0x000000014378F040
+void* bcGetBaseName(void*);   // 0x000000014378F040
 
 // 0x00000001410A7B10
 void* sub_00000001410A7B10(void* pArg1, Object_1410A7B10_2* pArg2, int nArg3)
@@ -59,15 +61,15 @@ void* sub_00000001410A7B10(void* pArg1, Object_1410A7B10_2* pArg2, int nArg3)
     sub_000000014054BA60((char*)sub_000000014040D3E0(&tLocal1));
     unsigned short nLocal3;
     Object_1410A7B10_3 tLocal2;
-    sub_0000000140354F20(&tLocal2, sub_0000000140410590(&tLocal1), sub_0000000140335370(&nLocal3));
-    void* pLocal4 = sub_000000014033E540((Object_14033E540*)(&tLocal2), sub_000000014033DC20(g_000000014AA4C830), 0);
+    sub_0000000140354F20(&tLocal2, sub_0000000140410590(&tLocal1), Allocator_143E5C680(&nLocal3));
+    void* pLocal4 = sub_000000014033E540((Object_14033E540*)(&tLocal2), c_str(g_000000014AA4C830), 0);
     if (pLocal4 != (void*)-1)
     {
-        sub_00000001403C2E50(&tLocal2, 0, (char*)pLocal4 + (long long)sub_000000014033EFC0(g_000000014AA4C830));
+        sub_00000001403C2E50(&tLocal2, 0, (char*)pLocal4 + (long long)size(g_000000014AA4C830));
     }
     Object_1410A7B10_4 tLocal5;
-    sub_000000014052EE80(&tLocal5);
-    sub_00000001404109E0(&tLocal5, (void*)"%s%s/%s_%d.json", sub_000000014033DC20(g_000000014AA4C760), sub_000000014033DC20(&tLocal2), sub_000000014378F040(sub_000000014033DC20(&tLocal2)), nArg3);
+    Class_1435009C0_0(&tLocal5);
+    Format(&tLocal5, (void*)"%s%s/%s_%d.json", c_str(g_000000014AA4C760), c_str(&tLocal2), bcGetBaseName(c_str(&tLocal2)), nArg3);
     sub_000000014052EDD0(pArg1, &tLocal5);
     FreeBuffer(*(Buffer*)(&tLocal5));
     FreeBuffer(*(Buffer*)(&tLocal2));

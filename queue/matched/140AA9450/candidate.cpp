@@ -21,7 +21,7 @@ struct Object_140AA9450_2
 
 void* sub_0000000140335480(Object_140335480*, void*, void*, void*);   // 0x0000000140335480
 void* sub_0000000140AA9380(Object_143777E80*, void*, void*, void*, void*, void*);   // 0x0000000140AA9380
-bool sub_0000000143780BC0(void*, void*);   // 0x0000000143780BC0
+bool _bcCallHandleError(void*, void*);   // 0x0000000143780BC0
 
 // 0x0000000140AA9450
 void sub_0000000140AA9450(Object_140AA9450_2* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6)
@@ -30,5 +30,5 @@ void sub_0000000140AA9450(Object_140AA9450_2* pArg1, void* pArg2, void* pArg3, v
     Object_140AA9450 tLocal2;
     void* pLocal1 = sub_0000000140335480((Object_140335480*)(&tLocal2), &tLocal3, (void*)4096, pArg1->p10);
     void* pLocal4 = sub_0000000140AA9380((Object_143777E80*)pLocal1, pArg2, pArg3, pArg4, pArg5, pArg6);
-    sub_0000000143780BC0(pArg1, &pLocal4);
+    _bcCallHandleError(pArg1, &pLocal4);
 }

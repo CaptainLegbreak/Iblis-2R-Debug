@@ -37,7 +37,7 @@ void bcStrCopy(Registry_1409A3300*, long long, void*);   // 0x0000000143776A30
 // iblis: differs the caller passes 8 bytes
 unsigned long long sub_0000000143794CB0();   // 0x0000000143794CB0
 int sub_0000000143794FC0();   // 0x0000000143794FC0
-void* sub_0000000143798610(void*, unsigned long long, int);   // 0x0000000143798610
+void* bcToDateTime(void*, unsigned long long, int);   // 0x0000000143798610
 int SStrPrintf(char*, unsigned long long, char const*, ...);   // 0x00000001437DCF20
 extern "C" int fclose(void*);
 
@@ -49,7 +49,7 @@ void* LOGMANAGER_OpenDatedLogFile(void* pArg1, Object_1419644B0_3* pArg2, void* 
     void* pLocal3 = pLocal1;
     Object_1419644B0 tLocal5;
     Object_1419644B0_1 tLocal4;
-    tLocal5 = *(Object_1419644B0*)sub_0000000143798610(&tLocal4, (unsigned long long)pLocal3, nLocal2);
+    tLocal5 = *(Object_1419644B0*)bcToDateTime(&tLocal4, (unsigned long long)pLocal3, nLocal2);
     *(Object_1419644B0*)pArg2 = tLocal5;
     Object_1419644B0_4 tLocal7;
     SStrPrintf((char*)(&tLocal7), 260, "%s%s%02d%02d%02d.txt", g_0000000149A3DFF0, pArg1, pArg2->n18 % 100, ((int)(pArg2->n14 + 1)), pArg2->n10);

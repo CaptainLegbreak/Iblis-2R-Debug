@@ -69,10 +69,14 @@ void* from_c_str(Object_140384160*, void*);   // 0x0000000140384160
 void* sub_0000000140385CB0(Object_140385CB0*);   // 0x0000000140385CB0
 bool sub_000000014038FF10(Object_14038FF10*);   // 0x000000014038FF10
 bool sub_00000001403975D0(void*);   // 0x00000001403975D0
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char sub_00000001403F67A0();   // 0x00000001403F67A0
 void* sub_0000000140699710(void*);   // 0x0000000140699710
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001408F4C40(void*);   // 0x00000001408F4C40
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001408F4C80(void*);   // 0x00000001408F4C80
+// iblis: differs the types here are placeholders, and the code is the same
 void* StrGetStringByKey(void*);   // 0x0000000140F44630
 void sub_0000000140FB3A10(void*);   // 0x0000000140FB3A10
 void* sub_0000000140FB51A0(void*, Object_140FB51A0*);   // 0x0000000140FB51A0
@@ -80,7 +84,7 @@ void* sub_0000000140FB5A40(Object_140FB5A40*);   // 0x0000000140FB5A40
 void sub_0000000140FB5D20(Object_140FB5D20*);   // 0x0000000140FB5D20
 void sub_0000000141590370(void*, void*, void*, unsigned char);   // 0x0000000141590370
 void sub_00000001436ED470(void*);   // 0x00000001436ED470
-void* sub_00000001436F0730();   // 0x00000001436F0730
+void* OsGetMainWindow();   // 0x00000001436F0730
 // iblis: differs the result is used here
 bool sub_000000014370B6C0(int, void*);   // 0x000000014370B6C0
 void sub_0000000143717210(void*);   // 0x0000000143717210
@@ -117,7 +121,7 @@ void sub_0000000140FB3B80(Object_140FB3B80_1* pArg1, Object_140FB3B80* pArg2)
             {
                 sub_0000000143717210(c_str(&tLocal2));
             }
-            sub_00000001436ED470(sub_00000001436F0730());
+            sub_00000001436ED470(OsGetMainWindow());
             FreeBuffer(*(Buffer*)(&tLocal2));
         }
         break;

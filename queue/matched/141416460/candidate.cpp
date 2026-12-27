@@ -324,11 +324,13 @@ unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
 void** sub_0000000142E707A0(void**);   // 0x0000000142E707A0
 namespace PrismContext { 
 void GetThreadLoadingFrameBundle(void*, void*);   // 0x0000000142E707D0
+// iblis: differs the types here are placeholders, and the code is the same
 }
 unsigned char sub_0000000143285460(void*, void*, void*, void*, void*, int, int, void*, Object_143285460_1*, unsigned int);   // 0x0000000143285460
-int sub_00000001433C83C0(unsigned char, int);   // 0x00000001433C83C0
-int sub_00000001433C8410(unsigned char, int, int);   // 0x00000001433C8410
+int pmGetRowPitch(unsigned char, int);   // 0x00000001433C83C0
+int pmGetImagePitch(unsigned char, int, int);   // 0x00000001433C8410
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000141416460
 void* sub_0000000141416460(void* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5)
@@ -370,9 +372,9 @@ void* sub_0000000141416460(void* pArg1, void* pArg2, int nArg3, int nArg4, int n
     tLocal10.n14 = *(Object_141416460_7*)(&tLocal9);
     Object_141416460_9 tLocal13 = {};
     tLocal10.n09 = ((Class_14141CF30*)(&tLocal13))->sub_000000014141CF30();
-    int nLocal15 = sub_00000001433C83C0(nLocal8, tLocal9.n00);
+    int nLocal15 = pmGetRowPitch(nLocal8, tLocal9.n00);
     int nLocal16 = bcAlignUp(nLocal15, ((Object_141416460_12*)((Interface_141416460*)pLocal6)->vf15())->n158);
-    unsigned int nLocal17 = sub_00000001433C8410(nLocal8, nLocal16, tLocal9.n04);
+    unsigned int nLocal17 = pmGetImagePitch(nLocal8, nLocal16, tLocal9.n04);
     pLocal2->nD4 = nLocal17;
     g_000000014AAB16C0 = &((char*)g_000000014AAB16C0)[pLocal2->nD4];
     void* pLocal18;

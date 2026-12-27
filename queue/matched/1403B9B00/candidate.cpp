@@ -66,12 +66,12 @@ void sub_0000000140335530(DynArray*);   // 0x0000000140335530
 // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 void* sub_000000014033E7C0(void*, void*, void*);   // 0x000000014033E7C0
 int sub_0000000140382210(void*);   // 0x0000000140382210
-void* sub_0000000140384160(void*, void*);   // 0x0000000140384160
+void* from_c_str(void*, void*);   // 0x0000000140384160
 // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
-bool sub_00000001403975D0(void*);   // 0x00000001403975D0
-void* sub_00000001403B7FC0(void*);   // 0x00000001403B7FC0
+bool empty(void*);   // 0x00000001403975D0
+void* begin(void*);   // 0x00000001403B7FC0
 void* sub_00000001403B7FE0(Object_1403B7FE0_1*);   // 0x00000001403B7FE0
-void* sub_00000001403B8000(void*);   // 0x00000001403B8000
+void* size(void*);   // 0x00000001403B8000
 void sub_00000001403B9A40(int);   // 0x00000001403B9A40
 void* sub_00000001403BDF40(void*, void*, void*);   // 0x00000001403BDF40
 void* sub_00000001403BF8E0(Object_1403BF8E0*);   // 0x00000001403BF8E0
@@ -88,7 +88,8 @@ void* sub_00000001419F4D40(void*, void*, char, unsigned char);   // 0x0000000141
 void* sub_000000014376CC50(void*, void*, ...);   // 0x000000014376CC50
 unsigned long long sub_0000000143794CB0();   // 0x0000000143794CB0
 int sub_0000000143794FC0();   // 0x0000000143794FC0
-void* sub_0000000143798610(void*, void*, int);   // 0x0000000143798610
+void* bcToDateTime(void*, void*, int);   // 0x0000000143798610
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001403B9B00
 void sub_00000001403B9B00(void* pArg1, int nArg2)
@@ -96,8 +97,8 @@ void sub_00000001403B9B00(void* pArg1, int nArg2)
     Object_1403B9B00 tLocal1;
     Object_1403B9B00* pLocal2 = &tLocal1;
     Object_1403B7FE0_1 tLocal3;
-    sub_00000001419F4D40(&tLocal3, sub_0000000140384160(pLocal2, pArg1), 10, 0);
-    if (sub_00000001403B8000(&tLocal3) > (void*)1 && sub_00000001403975D0(sub_00000001403C2980(&tLocal3)))
+    sub_00000001419F4D40(&tLocal3, from_c_str(pLocal2, pArg1), 10, 0);
+    if (size(&tLocal3) > (void*)1 && empty(sub_00000001403C2980(&tLocal3)))
         sub_00000001403C34C0(&tLocal3);
     void* pLocal4 = (void*)"# ";
     int nLocal5 = 0;
@@ -113,7 +114,7 @@ void sub_00000001403B9B00(void* pArg1, int nArg2)
     }
     unsigned char nLocal6 = 1;
     Object_1403B7FE0_1* pLocal7 = &tLocal3;
-    Object_1403B9B00_1* pLocal8 = (Object_1403B9B00_1*)sub_00000001403B7FC0(pLocal7);
+    Object_1403B9B00_1* pLocal8 = (Object_1403B9B00_1*)begin(pLocal7);
     for (Object_1403B9B00_1* pLocal9 = (Object_1403B9B00_1*)sub_00000001403B7FE0(pLocal7); pLocal8 != pLocal9; ++pLocal8)
     {
         Object_1403B9B00_1* pLocal10 = pLocal8;
@@ -127,7 +128,7 @@ void sub_00000001403B9B00(void* pArg1, int nArg2)
                 void* pLocal13 = pLocal11;
                 Object_1403B9B00_2 tLocal14;
                 Object_1403B9B00_3 tLocal15;
-                tLocal14 = *(Object_1403B9B00_2*)sub_0000000143798610(&tLocal15, pLocal13, nLocal12);
+                tLocal14 = *(Object_1403B9B00_2*)bcToDateTime(&tLocal15, pLocal13, nLocal12);
                 Object_1403B9B00_4 tLocal16;
                 sub_00000001403BDF40(&tLocal16, (void*)"%H:%M:%S", &tLocal14);
                 int nLocal17 = PrismGetFrameCount();
@@ -147,7 +148,7 @@ void sub_00000001403B9B00(void* pArg1, int nArg2)
     }
     sub_00000001403BB7C0_State* pLocal20 = sub_00000001403C13A0();
     Object_1403B7FE0_1* pLocal21 = &tLocal3;
-    Object_1403B9B00_5* pLocal22 = (Object_1403B9B00_5*)sub_00000001403B7FC0(pLocal21);
+    Object_1403B9B00_5* pLocal22 = (Object_1403B9B00_5*)begin(pLocal21);
     for (Object_1403B9B00_5* pLocal23 = (Object_1403B9B00_5*)sub_00000001403B7FE0(pLocal21); pLocal22 != pLocal23; ++pLocal22)
     {
         Object_1403B9B00_5* pLocal24 = pLocal22;
@@ -160,6 +161,6 @@ void sub_00000001403B9B00(void* pArg1, int nArg2)
         sub_00000001403BFDE0(&tLocal25);
     }
     if (pLocal20->n1580 != 0)
-        sub_00000001403B9A40(sub_0000000140382210(sub_00000001403B8000(&tLocal3)));
+        sub_00000001403B9A40(sub_0000000140382210(size(&tLocal3)));
     sub_0000000140335530((DynArray*)(&tLocal3));
 }

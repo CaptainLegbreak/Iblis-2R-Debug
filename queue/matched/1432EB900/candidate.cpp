@@ -13,16 +13,20 @@ struct Resources_1409C8530
     void* _unk0x00[18];
 };
 
-bool sub_00000001432C47F0(Object_1432C47F0*);   // 0x00000001432C47F0
+namespace pm_win32 { namespace Instance {
+bool IsCompatible(Object_1432C47F0*);   // 0x00000001432C47F0
+} }
 void* sub_00000001432EAF60(void*, void*, void*);   // 0x00000001432EAF60
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001432EB1A0(Resources_1409C8530*);   // 0x00000001432EB1A0
 // iblis: differs this caller does not show the class behind the pointer
 void sub_00000001432EBAF0(void*, void*, void*, void*, void*);   // 0x00000001432EBAF0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001432EB900
 void sub_00000001432EB900(Object_1432EB900* pArg1, Object_1432C47F0* pArg2, void* pArg3)
 {
-    if (sub_00000001432C47F0(pArg2))
+    if (pm_win32::Instance::IsCompatible(pArg2))
     {
         Object_1432C47F0* pLocal1 = pArg2;
         Resources_1409C8530 tLocal2;

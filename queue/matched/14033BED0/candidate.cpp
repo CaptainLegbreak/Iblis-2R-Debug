@@ -48,12 +48,13 @@ void sub_000000014033ADB0(void*);   // 0x000000014033ADB0
 void* sub_000000014033DBE0(Object_14033DBE0*, void*);   // 0x000000014033DBE0
 void* c_str(void*);   // 0x000000014033DC20
 void* sub_000000014033E090(Object_14033E090*, void*);   // 0x000000014033E090
-void* sub_000000014033EFC0(void*);   // 0x000000014033EFC0
+void* size(void*);   // 0x000000014033EFC0
 void sub_000000014033F9C0(Object_14033F9C0*, Object_14033F9C0_1*);   // 0x000000014033F9C0
 int sub_0000000143791140(void*, void*, int, int);   // 0x0000000143791140
+// iblis: differs the types here are placeholders, and the code is the same
 bool bcIsFileOpen(void*);   // 0x00000001437913F0
 int sub_0000000143791970(void**, void*, int, int*);   // 0x0000000143791970
-int sub_0000000143791AB0(Object_143791AB0*);   // 0x0000000143791AB0
+int bcFlushFile(Object_143791AB0*);   // 0x0000000143791AB0
 
 namespace FastLog {
 // 0x000000014033BED0
@@ -89,7 +90,7 @@ bool FlushInternal(Object_14033BED0_1* pArg1)
     for (; sub_000000014033AC00(&pLocal8, &pLocal9); sub_000000014033ADB0(&pLocal8))
     {
         void* pLocal10 = sub_000000014033AD70(&pLocal8);
-        int nLocal11 = (int)(long long)sub_000000014033EFC0(pLocal10);
+        int nLocal11 = (int)(long long)size(pLocal10);
         void* pLocal12 = c_str(pLocal10);
         int nLocal14;
         int nLocal13 = sub_0000000143791970((void**)(&pArg1->n350), pLocal12, nLocal11, &nLocal14);
@@ -102,7 +103,7 @@ bool FlushInternal(Object_14033BED0_1* pArg1)
             return *(bool*)&nLocal15;
         }
     }
-    int nLocal16 = sub_0000000143791AB0((Object_143791AB0*)(&pArg1->n350));
+    int nLocal16 = bcFlushFile((Object_143791AB0*)(&pArg1->n350));
     unsigned char nLocal17 = 1;
     sub_000000014033A900(&tLocal5);
     sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal2));

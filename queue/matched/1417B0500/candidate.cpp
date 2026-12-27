@@ -298,7 +298,7 @@ void* sub_00000001417BF730(void*, void*);   // 0x00000001417BF730
 void sub_00000001417BFF30(Object_1417BFF30*, void*, int, int);   // 0x00000001417BFF30
 void sub_0000000142A4BA50(Object_142A4BA50_1*, int, void*);   // 0x0000000142A4BA50
 void* sub_0000000142B9A9A0(void*, int, void*);   // 0x0000000142B9A9A0
-__m128 sub_0000000143799A90(Object_143799A90*);   // 0x0000000143799A90
+__m128 bcQuatA_FromMtx(Object_143799A90*);   // 0x0000000143799A90
 
 namespace UnitDefinition { void* PlaceInstance(Object_1417B0500_1* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6, void* pArg7, void* pArg8, unsigned char nArg9); }
 bool sub_00000001415847B0(void*, void*, void*);   // 0x00000001415847B0
@@ -436,7 +436,7 @@ void* UnitDefinition::PlaceInstance(Object_1417B0500_1* pArg1, void* pArg2, void
             tLocal12.n00 = nLocal49;
             __m128 nLocal51 = sub_0000000141123AD0((Object_141123AD0_1*)pLocal50, (Object_141123AD0*)(&tLocal12));
             void* pLocal52 = pLocal48;
-            __m128 nLocal53 = sub_0000000143799A90((Object_143799A90*)sub_00000001406E8540((D2Record141374A40Strc*)pLocal43));
+            __m128 nLocal53 = bcQuatA_FromMtx((Object_143799A90*)sub_00000001406E8540((D2Record141374A40Strc*)pLocal43));
             __m128 nLocal54 = nLocal53;
             __m128 nLocal55 = nLocal51;
             sub_00000001414DB120(pLocal52, (Object_1414DB120_1*)(&nLocal55), (Object_1414DB120*)(&nLocal54));

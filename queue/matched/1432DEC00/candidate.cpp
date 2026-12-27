@@ -7,11 +7,14 @@ struct Object_1432DEC00
     unsigned char n10;                      // 0x10
 };
 
-void sub_00000001432E9D70(void*, void*);   // 0x00000001432E9D70
+namespace pmPackedTextureDesc {
+void Unpack(void*, void*);   // 0x00000001432E9D70
+// iblis: differs the types here are placeholders, and the code is the same
+}
 
 // 0x00000001432DEC00
 void sub_00000001432DEC00(void* pArg1, Object_1432DEC00* pArg2, void* pArg3)
 {
     Object_1432DEC00* pLocal1 = pArg2;
-    sub_00000001432E9D70(&pLocal1->n10, pArg3);
+    pmPackedTextureDesc::Unpack(&pLocal1->n10, pArg3);
 }

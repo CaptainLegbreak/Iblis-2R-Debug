@@ -90,10 +90,12 @@ void** sub_00000001406E8540(D2Record141374A40Strc*);   // 0x00000001406E8540
 Object_142B0A600_3 sub_0000000141027E40(void*, Object_141027E40_1*);   // 0x0000000141027E40
 // iblis: differs it hands back a struct
 void* sub_00000001410EEA60(void*, int);   // 0x00000001410EEA60
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014119DC20(void*, void*);   // 0x000000014119DC20
 void sub_00000001411A7F20(void*, void*, void*, int);   // 0x00000001411A7F20
 void* sub_000000014124E790(void*, int);   // 0x000000014124E790
 void* sub_0000000141384520(void*);   // 0x0000000141384520
+// iblis: differs the types here are placeholders, and the code is the same
 Object_142B0A600_3 sub_00000001413D5780(Object_1413D5780_1*, Object_1413D5780*);   // 0x00000001413D5780
 // iblis: differs it hands back a struct
 Object_142B0A600_8 sub_00000001413D58D0(void*, void*);   // 0x00000001413D58D0
@@ -114,7 +116,7 @@ void sub_0000000142B162E0(void*, void*);   // 0x0000000142B162E0
 unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
 void* sub_0000000142B837F0(void*);   // 0x0000000142B837F0
 bool sub_0000000142E6ECD0(Object_142E6ECD0_7*, void*, Object_142E6ECD0_6*);   // 0x0000000142E6ECD0
-void* sub_000000014378F040(void*);   // 0x000000014378F040
+void* bcGetBaseName(void*);   // 0x000000014378F040
 bool sub_00000001439BA440(Object_1439BA440_2*, unsigned char);   // 0x00000001439BA440
 bool sub_00000001439BA750(Object_1439BA750*, void*);   // 0x00000001439BA750
 extern "C" void* memcpy(void*, const void*, unsigned long long);
@@ -161,7 +163,7 @@ void sub_0000000142B0A600()
                     {
                         pLocal14 = (void*)"<invalid path>";
                     }
-                    pLocal14 = sub_000000014378F040(pLocal14);
+                    pLocal14 = bcGetBaseName(pLocal14);
                     unsigned char nLocal15 = (unsigned char)sub_00000001439BA750((Object_1439BA750*)(&s_t14AFC3370), pLocal14);
                     if (*(unsigned char*)g_000000014AFC336C && nLocal15)
                     {

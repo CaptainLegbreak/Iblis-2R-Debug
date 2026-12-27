@@ -21,12 +21,13 @@ struct Object_141806310_2
     long long _unk0x00[4];
 };
 
-__m128 sub_0000000143799A90(void*);   // 0x0000000143799A90
+__m128 bcQuatA_FromMtx(void*);   // 0x0000000143799A90
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000141806310
 void* sub_0000000141806310(void* pArg1, Object_141806310_1* pArg2)
 {
-    __m128 nLocal1 = sub_0000000143799A90(pArg2);
+    __m128 nLocal1 = bcQuatA_FromMtx(pArg2);
     Object_141806310 tLocal2;
     tLocal2.n10 = nLocal1;
     tLocal2.n00 = pArg2->n30;

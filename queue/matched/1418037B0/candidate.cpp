@@ -10,7 +10,7 @@ struct Object_1418037B0
 
 
 // 0x00000001418037B0
-__m128 sub_00000001418037B0(Object_1418037B0* v)
+__m128 bcNormalize4(Object_1418037B0* v)
 {
     __m128 t = _mm_mul_ps(v->n00, v->n00);
     __m128 u = _mm_shuffle_ps(t, t, 177);

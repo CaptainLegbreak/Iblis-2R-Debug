@@ -75,8 +75,8 @@ struct KeyEvent
     bool bDown;
     bool bRepeat;
 };
-int IsKeyDown(int nKey);   // 0x00000001436F0B20
-int GetModifierKeys();   // 0x00000001436F0BA0
+int OsInputIsKeyDown(int nKey);   // 0x00000001436F0B20
+int OsInputGetKeyModifers();   // 0x00000001436F0BA0
 bool sub_0000000140481490();   // 0x0000000140481490
 bool sub_000000014371E350();   // 0x000000014371E350
 void sub_000000014371E320();   // 0x000000014371E320
@@ -144,7 +144,7 @@ void TextInput::OnKeyDown(const KeyEvent& ev)
     unsigned int* pAnchor = GetCursorIndex() == m_selection.nStart ? &m_selection.nStart : &m_selection.nEnd;
     bool bMoved = false;
     bool bHandled = false;
-    if (GetModifierKeys() == 2)
+    if (OsInputGetKeyModifers() == 2)
     {
         switch ((char)ev.nKey)
         {
@@ -194,7 +194,7 @@ void TextInput::OnKeyDown(const KeyEvent& ev)
             bHandled = true;
             break;
         case 0x25:
-            if (m_selection.HasSelection() && !IsKeyDown(0x10))
+            if (m_selection.HasSelection() && !OsInputIsKeyDown(0x10))
             {
                 m_nCursor = Utf8Offset(m_text.Make(), m_selection.nStart);
                 ClearSelection();
@@ -226,7 +226,7 @@ void TextInput::OnKeyDown(const KeyEvent& ev)
             bHandled = true;
             break;
         case 0x27:
-            if (m_selection.HasSelection() && !IsKeyDown(0x10))
+            if (m_selection.HasSelection() && !OsInputIsKeyDown(0x10))
             {
                 m_nCursor = Utf8Offset(m_text.Make(), m_selection.nEnd);
                 ClearSelection();
@@ -282,7 +282,7 @@ void TextInput::OnKeyDown(const KeyEvent& ev)
             bHandled = true;
             break;
         case 0x0D:
-            if ((bool)m_onSubmit.get() && (bool)m_onValidate.get() && (!m_bMultiline || !IsKeyDown(0x10)))
+            if ((bool)m_onSubmit.get() && (bool)m_onValidate.get() && (!m_bMultiline || !OsInputIsKeyDown(0x10)))
             {
                 if (ev.bDown && !ev.bRepeat)
                     UISystem::Broadcast(m_onSubmit);
@@ -299,7 +299,7 @@ void TextInput::OnKeyDown(const KeyEvent& ev)
     }
     if (bMoved)
     {
-        if (IsKeyDown(0x10))
+        if (OsInputIsKeyDown(0x10))
             ExtendSelection(pAnchor);
         else
             ClearSelection();

@@ -14,11 +14,12 @@ struct Object_140A0CD50
     int n24;                                // 0x24
 };
 
-void* sub_000000014033DC20(void*);   // 0x000000014033DC20
+void* c_str(void*);   // 0x000000014033DC20
 void* bcFromNanoseconds(void*);   // 0x00000001403478B0
 void* bcToSeconds(void*);   // 0x000000014041FFC0
-int sub_0000000140451140(void*, void*, ...);   // 0x0000000140451140
-void* sub_00000001437989A0(void*);   // 0x00000001437989A0
+int sscanf(void*, void*, ...);   // 0x0000000140451140
+void* bcToSystemTime(void*);   // 0x00000001437989A0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140A0CD50
 void* sub_0000000140A0CD50(void* pArg1)
@@ -29,7 +30,7 @@ void* sub_0000000140A0CD50(void* pArg1)
     int nLocal4 = 0;
     int nLocal5 = 0;
     int nLocal6 = 0;
-    int nLocal7 = sub_0000000140451140(sub_000000014033DC20(pArg1), (void*)"%04u-%02u-%02u %02u:%02u:%02u", &nLocal1, &nLocal2, &nLocal3, &nLocal4, &nLocal5, &nLocal6);
+    int nLocal7 = sscanf(c_str(pArg1), (void*)"%04u-%02u-%02u %02u:%02u:%02u", &nLocal1, &nLocal2, &nLocal3, &nLocal4, &nLocal5, &nLocal6);
     if (nLocal7 != 6)
         return nullptr;
     Object_140A0CD50 tLocal8 = {};
@@ -41,7 +42,7 @@ void* sub_0000000140A0CD50(void* pArg1)
     tLocal8.n04 = nLocal6;
     tLocal8.n00 = 0;
     tLocal8.n24 = 0;
-    void* pLocal9 = sub_00000001437989A0(&tLocal8);
+    void* pLocal9 = bcToSystemTime(&tLocal8);
     void* pLocal10 = bcFromNanoseconds(pLocal9);
     void* pLocal11 = bcToSeconds(pLocal10);
     return pLocal11;

@@ -18,13 +18,14 @@ extern Object_1419E54C0* g_000000014AF75448;   // 0x000000014AF75448
 bool sub_000000014033AD30(int*);   // 0x000000014033AD30
 void* c_str(void*);   // 0x000000014033DC20
 void* sub_000000014033DF70(void*);   // 0x000000014033DF70
-void* sub_000000014033EFC0(void*);   // 0x000000014033EFC0
+void* size(void*);   // 0x000000014033EFC0
 void sub_00000001419E5090();   // 0x00000001419E5090
 void sub_00000001419F5290(int*);   // 0x00000001419F5290
-void* sub_00000001437905E0(void*);   // 0x00000001437905E0
+void* Class_1434F20F0_0(void*);   // 0x00000001437905E0
 void sub_0000000143790650(void*);   // 0x0000000143790650
 int sub_0000000143791140(void*, void*, int, int);   // 0x0000000143791140
-void sub_0000000143791430(void**);   // 0x0000000143791430
+// iblis: differs the types here are placeholders, and the code is the same
+void bcCloseFile(void**);   // 0x0000000143791430
 int sub_0000000143791970(void**, void*, int, int*);   // 0x0000000143791970
 
 // 0x00000001419E48F0
@@ -33,17 +34,17 @@ void sub_00000001419E48F0()
     if (g_000000014AF75448 && ((Object_1419E48F0*)g_000000014AF75448)->n90 && c_str(&((Object_1419E48F0*)g_000000014AF75448)->n68))
     {
         void* pLocal1;
-        sub_00000001437905E0(&pLocal1);
+        Class_1434F20F0_0(&pLocal1);
         int nLocal2 = sub_0000000143791140(&pLocal1, c_str(&((Object_1419E48F0*)g_000000014AF75448)->n68), 4, 0);
         if (sub_000000014033AD30(&nLocal2))
         {
             sub_00000001419F5290((int*)(&((Object_1419E48F0*)g_000000014AF75448)->n60));
             int nLocal3 = 0;
-            int nLocal4 = (int)(long long)sub_000000014033EFC0(&((Object_1419E48F0*)g_000000014AF75448)->n38);
+            int nLocal4 = (int)(long long)size(&((Object_1419E48F0*)g_000000014AF75448)->n38);
             void* pLocal5 = sub_000000014033DF70(&((Object_1419E48F0*)g_000000014AF75448)->n38);
             int nLocal6 = sub_0000000143791970(&pLocal1, pLocal5, nLocal4, &nLocal3);
             ((Object_1419E48F0*)g_000000014AF75448)->n90 = 0;
-            sub_0000000143791430(&pLocal1);
+            bcCloseFile(&pLocal1);
             sub_00000001419E5090();
         }
         sub_0000000143790650(&pLocal1);

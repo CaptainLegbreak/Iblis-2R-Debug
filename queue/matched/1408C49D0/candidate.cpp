@@ -49,12 +49,14 @@ unsigned char sub_00000001404032B0(int);   // 0x00000001404032B0
 void sub_0000000140403D60();   // 0x0000000140403D60
 void sub_0000000140482050(unsigned char, int, int, int, int, int);   // 0x0000000140482050
 void sub_0000000140482AE0(unsigned char, int, int, int, int, int, int, int, int, void*, void*, void*);   // 0x0000000140482AE0
+// iblis: differs the types here are placeholders, and the code is the same
 void UNITSND_PlayEventSound(int, unsigned char, unsigned short);   // 0x00000001404B2240
 bool sub_00000001404D0430();   // 0x00000001404D0430
 void* sub_0000000140536350();   // 0x0000000140536350
 int sub_0000000140536D40();   // 0x0000000140536D40
 void* GetItemInCursor();   // 0x000000014054CA80
 void sub_000000014054D320(void*, int, unsigned char, int, unsigned char);   // 0x000000014054D320
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014054F2C0(UNIT*, UNIT*);   // 0x000000014054F2C0
 void sub_000000014054F4C0(void*, unsigned char, void*);   // 0x000000014054F4C0
 void sub_000000014054FAA0(UNIT*, int, unsigned char);   // 0x000000014054FAA0
@@ -79,7 +81,7 @@ int sub_0000000140A42910(UNIT*, UNIT*, int, int*, int*, int*, int);   // 0x00000
 int sub_0000000140A42F90(UNIT*, int);   // 0x0000000140A42F90
 unsigned char sub_0000000140A43D20(UNIT*);   // 0x0000000140A43D20
 void* sub_0000000140A6C8B0(void*, int);   // 0x0000000140A6C8B0
-int sub_00000001436F0B20_IsKeyDown(int);   // 0x00000001436F0B20
+int OsInputIsKeyDown(int);   // 0x00000001436F0B20
 
 // 0x00000001408C49D0
 void sub_00000001408C49D0(Object_1408C49D0* pArg1, void* pArg2)
@@ -143,11 +145,11 @@ void sub_00000001408C49D0(Object_1408C49D0* pArg1, void* pArg2)
                     if (pLocal3 && !sub_00000001406509C0(pLocal3))
                     {
                         unsigned char nLocal31 = 0;
-                        if (sub_00000001436F0B20_IsKeyDown(17))
+                        if (OsInputIsKeyDown(17))
                         {
                             if (sub_00000001404032B0(24))
                             {
-                                if (sub_00000001436F0B20_IsKeyDown(16) && sub_00000001404032B0(25) && sub_0000000140551010((UNIT*)pLocal3))
+                                if (OsInputIsKeyDown(16) && sub_00000001404032B0(25) && sub_0000000140551010((UNIT*)pLocal3))
                                 {
                                     ((Interface_1408C49D0*)pArg1)->vf27(&pArg2, 3);
                                     nLocal31 = 1;
@@ -169,7 +171,7 @@ void sub_00000001408C49D0(Object_1408C49D0* pArg1, void* pArg2)
                         }
                         else
                         {
-                            if (sub_00000001436F0B20_IsKeyDown(16))
+                            if (OsInputIsKeyDown(16))
                             {
                                 if (pLocal3 && sub_0000000140550B90(pLocal3))
                                 {
@@ -224,7 +226,7 @@ void sub_00000001408C49D0(Object_1408C49D0* pArg1, void* pArg2)
         if (pLocal3 && !sub_00000001406509C0(pLocal3) && sub_00000001404D0430())
         {
             unsigned char nLocal36 = 0;
-            if (sub_00000001436F0B20_IsKeyDown(17))
+            if (OsInputIsKeyDown(17))
             {
                 if (sub_0000000140550B90(pLocal3))
                 {

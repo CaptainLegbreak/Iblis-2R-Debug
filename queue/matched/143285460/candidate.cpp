@@ -90,8 +90,8 @@ void sub_0000000143285940(void*, void*);   // 0x0000000143285940
 void* sub_0000000143285990(void*, void*, void*);   // 0x0000000143285990
 void sub_0000000143285A20(void*);   // 0x0000000143285A20
 int sub_00000001433C8210(unsigned char);   // 0x00000001433C8210
-int sub_00000001433C83C0(unsigned char, int);   // 0x00000001433C83C0
-int sub_00000001433C8410(unsigned char, int, int);   // 0x00000001433C8410
+int pmGetRowPitch(unsigned char, int);   // 0x00000001433C83C0
+int pmGetImagePitch(unsigned char, int, int);   // 0x00000001433C8410
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x0000000143285460
@@ -103,10 +103,10 @@ unsigned char sub_0000000143285460(void* pArg1, void* pArg2, void* pArg3, void* 
     Object_143285460_2* pLocal2 = (Object_143285460_2*)((Interface_143285460*)pArg1)->vf15();
     if (!nArg10)
     {
-        nArg10 = sub_00000001433C83C0(tLocal1.n60, pArg9->n00);
+        nArg10 = pmGetRowPitch(tLocal1.n60, pArg9->n00);
     }
     int nLocal3 = bcAlignUp(nArg10, pLocal2->n158);
-    unsigned int nLocal4 = sub_00000001433C8410(tLocal1.n60, nLocal3, pArg9->n04);
+    unsigned int nLocal4 = pmGetImagePitch(tLocal1.n60, nLocal3, pArg9->n04);
     int nLocal5 = nLocal4 * pArg9->n08;
     sub_000000014101C9F0((Object_14101C9F0*)(&tLocal1));
     tLocal1.n0C = nLocal5;

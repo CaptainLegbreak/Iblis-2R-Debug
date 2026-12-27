@@ -97,7 +97,7 @@ struct Object_141020EF0_3
 };
 
 void FreeBuffer(Buffer&);   // 0x0000000140335510
-void sub_0000000140337A30(void*, void*, void*);   // 0x0000000140337A30
+void Element_14033B430(void*, void*, void*);   // 0x0000000140337A30
 void* sub_0000000140339590(void*);   // 0x0000000140339590
 void* sub_0000000140339C50(void*, void*, void*);   // 0x0000000140339C50
 void* sub_0000000140339E70(void*, void*);   // 0x0000000140339E70
@@ -117,8 +117,10 @@ void sub_0000000141013070(void*, void*, void*);   // 0x0000000141013070
 void sub_0000000141013140(void*, void*, void*);   // 0x0000000141013140
 void sub_0000000141013210(void*, void*, void*);   // 0x0000000141013210
 void sub_000000014102B870(Object_14102B870*, void*);   // 0x000000014102B870
-bool sub_00000001436ED9C0(void*);   // 0x00000001436ED9C0
-void* sub_00000001436F0730();   // 0x00000001436F0730
+namespace OsWindow {
+bool IsFullscreen(void*);   // 0x00000001436ED9C0
+}
+void* OsGetMainWindow();   // 0x00000001436F0730
 // iblis: differs the result is used here
 unsigned long long sub_0000000143705E30();   // 0x0000000143705E30
 void* sub_0000000143706BF0();   // 0x0000000143706BF0
@@ -127,6 +129,7 @@ void* sub_000000014376F930(void*, int);   // 0x000000014376F930
 void* sub_000000014376FAD0(void*, void*);   // 0x000000014376FAD0
 void* sub_000000014376FBA0(void*, float);   // 0x000000014376FBA0
 void* sub_00000001437A1E20();   // 0x00000001437A1E20
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000141020EF0
 void* sub_0000000141020EF0(void* pArg1, void* pArg2)
@@ -142,7 +145,7 @@ void* sub_0000000141020EF0(void* pArg1, void* pArg2)
     sub_00000001403781D0(&tLocal2.n5C0, (void*)"CPU.frequency", sub_000000014376FAD0(&tLocal2.n1D0, sub_0000000143706BF0()));
     sub_00000001403781D0(&tLocal2.n610, (void*)"CPU.coreCount", sub_000000014376F930(&tLocal2.n1A8, tLocal2.nC4));
     sub_0000000140377E10(&tLocal2.n660, (void*)"CPU.hardwareThreadCount", sub_000000014376F930(&tLocal2.n180, tLocal2.nC8));
-    tLocal2.p00 = sub_00000001436ED9C0(sub_00000001436F0730()) ? (void*)"FullScreen" : (void*)"Windowed";
+    tLocal2.p00 = OsWindow::IsFullscreen(OsGetMainWindow()) ? (void*)"FullScreen" : (void*)"Windowed";
     sub_0000000141013140(&tLocal2.n6B0, (void*)"WindowMode", &tLocal2);
     *(Object_141020EF0_2*)(&tLocal2.n10) = *(Object_141020EF0_2*)sub_0000000140339C50(&tLocal2.n30, &tLocal2.n4D0, (char*)(&tLocal2.n4D0) + 560);
     *(Object_141020EF0_2*)(&tLocal2.n20) = *(Object_141020EF0_2*)(&tLocal2.n10);
@@ -166,7 +169,7 @@ void* sub_0000000141020EF0(void* pArg1, void* pArg2)
         sub_000000014102B870((Object_14102B870*)(&tLocal4), &tLocal2.n390);
         sub_000000014033A980(&tLocal2.n390);
         FreeBuffer(*(Buffer*)(&tLocal2.n248));
-        sub_0000000140337A30(&tLocal2.n3E0, (void*)"GPU.driverVersion", sub_000000014376FAD0(&tLocal2.n270, tLocal2.p78));
+        Element_14033B430(&tLocal2.n3E0, (void*)"GPU.driverVersion", sub_000000014376FAD0(&tLocal2.n270, tLocal2.p78));
         sub_000000014102B870((Object_14102B870*)(&tLocal4), &tLocal2.n3E0);
         sub_000000014033A980(&tLocal2.n3E0);
         FreeBuffer(*(Buffer*)(&tLocal2.n270));

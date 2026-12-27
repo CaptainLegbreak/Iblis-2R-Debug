@@ -32,13 +32,17 @@ struct Object_1432C65A0
     int nB0;                                // 0xB0
 };
 
-void sub_00000001432C65A0(Object_1432C65A0*, int, void*, ...);   // 0x00000001432C65A0
+namespace LibAlloc {
+void Log(Object_1432C65A0*, int, void*, ...);   // 0x00000001432C65A0
+}
 void* sub_00000001432C6C10(void*, void*, void*, void*);   // 0x00000001432C6C10
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001432C7270(int, int);   // 0x00000001432C7270
 
+namespace LibAlloc { void* NewBlock(Object_1432C65A0* pArg1, unsigned long long size); }
+
 // 0x00000001432C6290
-void* sub_00000001432C6290(Object_1432C65A0* pArg1, unsigned long long size)
+void* LibAlloc::NewBlock(Object_1432C65A0* pArg1, unsigned long long size)
 {
     unsigned long long pagesCount = size / (unsigned long long)pArg1->n80;
     if (pagesCount * (unsigned long long)pArg1->n80 < size)
@@ -50,7 +54,7 @@ void* sub_00000001432C6290(Object_1432C65A0* pArg1, unsigned long long size)
     if (!pArg1->Slot1(&dataPtr, &freePtr, (void*)pagesCount))
     {
         ++pArg1->nB0;
-        sub_00000001432C65A0(pArg1, sub_00000001432C7270(8, 2), (void*)"%s: WARNING: AllocateData(%zu) return NULL\n", pArg1->p40, pagesCount);
+        LibAlloc::Log(pArg1, sub_00000001432C7270(8, 2), (void*)"%s: WARNING: AllocateData(%zu) return NULL\n", pArg1->p40, pagesCount);
         return nullptr;
     }
     Object_1432C6290* maj = (Object_1432C6290*)sub_00000001432C6C10(pArg1, &pArg1->n60, &pArg1->n68, dataPtr);

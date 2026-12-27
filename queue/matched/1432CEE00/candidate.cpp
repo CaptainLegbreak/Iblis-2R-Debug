@@ -229,7 +229,9 @@ void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*
 void sub_00000001432D39B0(void*, Object_1432D39B0*, unsigned char);   // 0x00000001432D39B0
 void sub_00000001432D3A50(void*, Object_1432D3A50_2*, Object_1432D3A50_4*);   // 0x00000001432D3A50
 void* D2Value140ABE9B0Strc(void*, int);   // 0x00000001432D3CE0
-int sub_00000001432D3DC0(unsigned char);   // 0x00000001432D3DC0
+namespace pm_dxgi {
+int GetSwapChainFormat(unsigned char);   // 0x00000001432D3DC0
+}
 void* sub_00000001432D5930(void*);   // 0x00000001432D5930
 void* sub_00000001432D5A10(void*);   // 0x00000001432D5A10
 void* sub_00000001432D5A20(void*);   // 0x00000001432D5A20
@@ -237,7 +239,9 @@ void* sub_00000001432D5A30(void*);   // 0x00000001432D5A30
 void* sub_00000001432D5A40(void*);   // 0x00000001432D5A40
 int sub_00000001432D92A0(int);   // 0x00000001432D92A0
 int sub_00000001432D92B0(int, int);   // 0x00000001432D92B0
-void* sub_00000001432DA0C0(void*, void***);   // 0x00000001432DA0C0
+namespace pm_dxgi { namespace Instance {
+void* GetPresentFunc(void*, void***);   // 0x00000001432DA0C0
+} }
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 extern int g_0000000148197C38[];   // 0x0000000148197C38
@@ -284,7 +288,7 @@ void* sub_00000001432CEE00(Object_1432CEE00_3* pArg1, void* pArg2, Object_1432CE
         __stosb((unsigned char*)(&tLocal6.n60), 0, 48);
         tLocal6.n60 = desc->n18;
         tLocal6.n64 = desc->n1C;
-        tLocal6.n68 = sub_00000001432D3DC0(desc->n24);
+        tLocal6.n68 = pm_dxgi::GetSwapChainFormat(desc->n24);
         tLocal6.n6C = 0;
         tLocal6.n70 = 1;
         tLocal6.n74 = 0;
@@ -339,7 +343,7 @@ void* sub_00000001432CEE00(Object_1432CEE00_3* pArg1, void* pArg2, Object_1432CE
         }
         if (!pArg1->nD8)
         {
-            memcpy(&pArg1->nD9, sub_00000001432DA0C0(pArg1, (void***)swapChain->p10), 32);
+            memcpy(&pArg1->nD9, pm_dxgi::Instance::GetPresentFunc(pArg1, (void***)swapChain->p10), 32);
             pArg1->nD8 = 1;
         }
         swapChain->p00 = swapChain->p10;
@@ -366,7 +370,7 @@ void* sub_00000001432CEE00(Object_1432CEE00_3* pArg1, void* pArg2, Object_1432CE
         }
         else
         {
-            tLocal6.n20 = sub_00000001432D3DC0(desc->n24);
+            tLocal6.n20 = pm_dxgi::GetSwapChainFormat(desc->n24);
             tLocal6.n48 = 1;
         }
         int nLocal11 = ((Interface_1432CEE00_4*)pArg1->p48)->vf10(deviceOrCmdQueue, &tLocal6.n10, &swapChain->p00);
@@ -378,7 +382,7 @@ void* sub_00000001432CEE00(Object_1432CEE00_3* pArg1, void* pArg2, Object_1432CE
         }
         if (!pArg1->nD8)
         {
-            memcpy(&pArg1->nD9, sub_00000001432DA0C0(pArg1, (void***)swapChain->p00), 32);
+            memcpy(&pArg1->nD9, pm_dxgi::Instance::GetPresentFunc(pArg1, (void***)swapChain->p00), 32);
             pArg1->nD8 = 1;
         }
         ((Interface_1432CEE00_3*)swapChain->p00)->vf0(g_00000001481983A0, sub_00000001432D5A10(&swapChain->p10));

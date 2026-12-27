@@ -41,7 +41,7 @@ struct Object_143280900
 
 void* sub_00000001432853C0(void*, int);   // 0x00000001432853C0
 void* sub_0000000143285440(void*);   // 0x0000000143285440
-bool sub_00000001433CB1B0(unsigned char, unsigned char);   // 0x00000001433CB1B0
+bool pmShouldDebugBreak(unsigned char, unsigned char);   // 0x00000001433CB1B0
 int bcVSPrintf(void*, void*, void*, void*);   // 0x0000000143782830
 
 // 0x0000000143280900
@@ -51,7 +51,7 @@ void pmLogV(Object_143280900_2* instance, unsigned char level, void* function, v
     bcVSPrintf(&message, (void*)0x400, fmt, arglist);
     Object_143280900_1* logHandler = (Object_143280900_1*)sub_0000000143285440(instance);
     Object_143280900_3* debugSettings = (Object_143280900_3*)instance->Slot16();
-    if (sub_00000001433CB1B0(debugSettings->n0C, level))
+    if (pmShouldDebugBreak(debugSettings->n0C, level))
         sub_00000001432853C0(&flags, 2);
     logHandler->Slot1(*(bool*)&level, function, r, flags, &message);
 }

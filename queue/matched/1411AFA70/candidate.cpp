@@ -138,14 +138,15 @@ extern char g_0000000145E77B80[];   // 0x0000000145E77B80
 extern char g_000000014AFC3758[];   // 0x000000014AFC3758
 namespace tracy { 
 float ZoneScoped(void*, void*, unsigned char);   // 0x000000014033A3B0
+// iblis: differs the types here are placeholders, and the code is the same
 }
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void* c_str(void*);   // 0x000000014033DC20
 void* sub_00000001403558F0(Object_1403558F0*, void*);   // 0x00000001403558F0
-bool sub_00000001403975D0(void*);   // 0x00000001403975D0
+bool empty(void*);   // 0x00000001403975D0
 void ReleaseBuffer(Buffer&);   // 0x0000000140427010
 int sub_0000000140549820(void*, void*);   // 0x0000000140549820
-void* sub_0000000141065160(void*, void*);   // 0x0000000141065160
+void* Object_141065160(void*, void*);   // 0x0000000141065160
 void sub_0000000141093470(void*);   // 0x0000000141093470
 void* sub_0000000141119BE0(Object_141119BE0*);   // 0x0000000141119BE0
 void* sub_0000000141170F20(void*);   // 0x0000000141170F20
@@ -153,6 +154,7 @@ void sub_000000014119C2C0(void*, void*);   // 0x000000014119C2C0
 bool sub_000000014119CEF0(void*, void*);   // 0x000000014119CEF0
 void* sub_00000001411AD2D0(void*, Object_1411AD2D0_3*);   // 0x00000001411AD2D0
 void* sub_00000001411AD4E0(void*, void*, int);   // 0x00000001411AD4E0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014124B9E0(void*);   // 0x000000014124B9E0
 void* sub_000000014124D4B0(void*);   // 0x000000014124D4B0
 void* sub_00000001412A26D0(void*, void*, void*);   // 0x00000001412A26D0
@@ -182,19 +184,19 @@ void* sub_0000000142B211D0(void*, void*);   // 0x0000000142B211D0
 unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
 char const* bcStrStr(void*, void*);   // 0x00000001437767A0
 void* bcGetExtension(char*);   // 0x000000014378ED70
-void* sub_000000014378EE60(void*, void*, void*, void*);   // 0x000000014378EE60
+void* bcSetExtension(void*, void*, void*, void*);   // 0x000000014378EE60
 
 // 0x00000001411AFA70
 void* sub_00000001411AFA70(void* pArg1, Object_1411AFA70_1* pArg2, int nArg3)
 {
     Object_1411AFA70 tLocal1;
     sub_00000001412B2080(&tLocal1, 0);
-    if (!sub_00000001403975D0(&pArg2->n00))
+    if (!empty(&pArg2->n00))
     {
 #line 176 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Glue\\include\\D2Glue\\resource_manager.h"
         D2_ASSERT_TEXT(bcStrStr(bcGetExtension((char*)c_str(&pArg2->n00)), (void*)".json"), "bcStrStr(bcGetExtension(fileRequest.filename.c_str()), \".json\") != nullptr");
         char aLocal2[160];
-        sub_000000014378EE60(aLocal2, (void*)155, c_str(&pArg2->n00), (void*)"pak");
+        bcSetExtension(aLocal2, (void*)155, c_str(&pArg2->n00), (void*)"pak");
         Object_1411AFA70_2 tLocal4 = {};
         int nLocal3 = sub_0000000140549820(&tLocal4, aLocal2);
         Object_1411AFA70_7* pLocal5 = (Object_1411AFA70_7*)sub_00000001413E8EE0(g_000000014AFC3758, &nLocal3);
@@ -243,7 +245,7 @@ void* sub_00000001411AFA70(void* pArg1, Object_1411AFA70_1* pArg2, int nArg3)
                 Object_1411AFA70_11 tLocal23;
                 void* pLocal22 = &tLocal23;
                 Object_1411AFA70_12 tLocal24;
-                sub_00000001412D00C0(&tLocal1, sub_00000001411AD2D0(&tLocal24, (Object_1411AD2D0_3*)sub_0000000141065160(pLocal22, pArg2)));
+                sub_00000001412D00C0(&tLocal1, sub_00000001411AD2D0(&tLocal24, (Object_1411AD2D0_3*)Object_141065160(pLocal22, pArg2)));
                 sub_00000001412C7990(&tLocal24);
                 Object_1411AFA70_13 tLocal25;
                 sub_00000001403558F0((Object_1403558F0*)(&tLocal25), aLocal2);
@@ -270,7 +272,7 @@ void* sub_00000001411AFA70(void* pArg1, Object_1411AFA70_1* pArg2, int nArg3)
         int nLocal32 = nArg3;
         Object_1411AFA70_18 tLocal34;
         void* pLocal33 = &tLocal34;
-        void* pLocal35 = sub_0000000141065160(pLocal33, pArg2);
+        void* pLocal35 = Object_141065160(pLocal33, pArg2);
         Object_1411AFA70_19 tLocal36;
         sub_00000001412D00C0(&tLocal1, sub_00000001411AD4E0(&tLocal36, pLocal35, nLocal32));
         sub_0000000141093470(&tLocal36);

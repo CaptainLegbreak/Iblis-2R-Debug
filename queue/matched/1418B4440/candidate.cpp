@@ -166,7 +166,7 @@ __m128 bcSplat(Object_1418004F0*, Object_1418004F0_1*);   // 0x00000001418004F0
 void* sub_00000001418016B0(Object_1418016B0*, Object_1418016B0_1*);   // 0x00000001418016B0
 bool bcIsFinite4(__m128);   // 0x00000001418031A0
 // iblis: differs a struct is passed by value
-__m128 sub_00000001418037B0(void*);   // 0x00000001418037B0
+__m128 bcNormalize4(void*);   // 0x00000001418037B0
 // iblis: differs the types here are placeholders, and the code is the same
 bool dmGT(__m128, __m128);   // 0x0000000141804650
 // iblis: differs a struct is passed by value
@@ -344,7 +344,7 @@ void sub_00000001418B4440(Object_1418B4440_1* pArg1)
         __m128 nLocal51 = sub_0000000141110BF0((Object_141110BF0*)(&nLocal50), (Object_141110BF0_1*)(&nLocal49));
         tLocal1_n18 = nLocal51;
         __m128 nLocal52 = tLocal1_n18;
-        __m128 nLocal53 = sub_00000001418037B0(&nLocal52);
+        __m128 nLocal53 = bcNormalize4(&nLocal52);
         tLocal1_n18 = nLocal53;
         ((Object_1418B4440_4*)pArg1->pA8)[nLocal19].n10 = tLocal1_n18;
         ((Object_1418B4440_8*)pArg1->pB0)[nLocal19].n00 = tLocal1_n28;

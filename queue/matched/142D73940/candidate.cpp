@@ -13,7 +13,7 @@ struct Object_142D73940_1
 };
 
 void* sub_0000000142B13C70(void*, void*);   // 0x0000000142B13C70
-int sub_00000001436F0B20_IsKeyDown(int);   // 0x00000001436F0B20
+int OsInputIsKeyDown(int);   // 0x00000001436F0B20
 
 // 0x0000000142D73940
 void sub_0000000142D73940(Object_142D73940* pArg1)
@@ -22,7 +22,7 @@ void sub_0000000142D73940(Object_142D73940* pArg1)
     for (; nLocal1 <= 255; ++nLocal1)
     {
         unsigned char nLocal2;
-        if (sub_00000001436F0B20_IsKeyDown(nLocal1))
+        if (OsInputIsKeyDown(nLocal1))
         {
             nLocal2 = 1;
         }

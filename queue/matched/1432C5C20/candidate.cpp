@@ -58,11 +58,15 @@ struct LibAlloc_1432C5C20
 };
 
 void sub_00000001432C6460(Object_1432C6460_1*, Object_1432C6460*);   // 0x00000001432C6460
-void sub_00000001432C65A0(Object_1432C65A0*, int, void*, ...);   // 0x00000001432C65A0
+namespace LibAlloc {
+void Log(Object_1432C65A0*, int, void*, ...);   // 0x00000001432C65A0
+}
 void sub_00000001432C7110(Object_1432C7110_1*, Object_1432C7110*, Object_1432C7110**, Object_1432C7110**);   // 0x00000001432C7110
 
+namespace LibAlloc { void FreeHandle(LibAlloc_1432C5C20* pArg1, void* pHandle); }
+
 // 0x00000001432C5C20
-void sub_00000001432C5C20(LibAlloc_1432C5C20* pArg1, void* pHandle)
+void LibAlloc::FreeHandle(LibAlloc_1432C5C20* pArg1, void* pHandle)
 {
     if (!pHandle)
     {
@@ -75,11 +79,11 @@ void sub_00000001432C5C20(LibAlloc_1432C5C20* pArg1, void* pHandle)
         pArg1->nB4 += 1;
         if (min->n40 == HANDLE_FREED)
         {
-            sub_00000001432C65A0((Object_1432C65A0*)pArg1, 1, (void*)"%s: ERROR: multiple %s() attempt on 0x%p from 0x%p.\n", pArg1->p40, "LibAlloc::FreeHandle", pHandle, _ReturnAddress());
+            LibAlloc::Log((Object_1432C65A0*)pArg1, 1, (void*)"%s: ERROR: multiple %s() attempt on 0x%p from 0x%p.\n", pArg1->p40, "LibAlloc::FreeHandle", pHandle, _ReturnAddress());
         }
         else
         {
-            sub_00000001432C65A0((Object_1432C65A0*)pArg1, 1, (void*)"%s: ERROR: Bad %s(0x%p) called from 0x%p\n", pArg1->p40, "LibAlloc::FreeHandle", pHandle, _ReturnAddress());
+            LibAlloc::Log((Object_1432C65A0*)pArg1, 1, (void*)"%s: ERROR: Bad %s(0x%p) called from 0x%p\n", pArg1->p40, "LibAlloc::FreeHandle", pHandle, _ReturnAddress());
         }
         return;
     }

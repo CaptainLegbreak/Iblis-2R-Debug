@@ -39,10 +39,13 @@ extern Object_1419628B0_3 g_000000014ADD9C10[];   // 0x000000014ADD9C10
 extern int g_000000014ADDB2E0[];   // 0x000000014ADDB2E0
 void sub_0000000140343C30(void*, void*);   // 0x0000000140343C30
 void LogThread(void*);   // 0x0000000141964210
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014378F7B0(void*, void*, void*, int);   // 0x000000014378F7B0
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned long long sub_0000000143794CB0();   // 0x0000000143794CB0
 int sub_0000000143794FC0();   // 0x0000000143794FC0
-void* sub_0000000143798610(void*, void*, int);   // 0x0000000143798610
+void* bcToDateTime(void*, void*, int);   // 0x0000000143798610
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001419628B0
 void sub_00000001419628B0()
@@ -57,7 +60,7 @@ void sub_00000001419628B0()
     tLocal1.p20 = tLocal1.p18;
     Object_1419628B0_1 tLocal2;
     Object_1419628B0_2 tLocal3;
-    tLocal2 = *(Object_1419628B0_1*)sub_0000000143798610(&tLocal3, tLocal1.p20, tLocal1.n0C);
+    tLocal2 = *(Object_1419628B0_1*)bcToDateTime(&tLocal3, tLocal1.p20, tLocal1.n0C);
     g_000000014ADD9BC8 = tLocal2;
     tLocal1.n04 = 0;
     for (; tLocal1.n04 < 20; ++tLocal1.n04)

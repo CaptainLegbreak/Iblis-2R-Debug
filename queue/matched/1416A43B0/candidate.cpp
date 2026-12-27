@@ -57,8 +57,8 @@ struct Object_1416A43B0_6
     void* _unk0x00[18];
 };
 
-void* sub_000000014035B680_Arg(void*, void*, void*);   // 0x000000014035B680
-bool sub_00000001403670A0(void*, void*);   // 0x00000001403670A0
+void* Str_14035B680(void*, void*, void*);   // 0x000000014035B680
+bool Equals(void*, void*);   // 0x00000001403670A0
 void OpenArchiveFile(void*, void*, void*);   // 0x00000001403B4C10
 void sub_00000001404866F0(unsigned char);   // 0x00000001404866F0
 void* sub_0000000140512880();   // 0x0000000140512880
@@ -66,7 +66,7 @@ void sub_0000000140513110(Object_140513110*);   // 0x0000000140513110
 void sub_000000014051D480(void*);   // 0x000000014051D480
 void sub_0000000140535F70(unsigned char);   // 0x0000000140535F70
 void* sub_0000000140699530(void*);   // 0x0000000140699530
-void* sub_0000000140699710(void*);   // 0x0000000140699710
+void* get(void*);   // 0x0000000140699710
 bool sub_00000001406B2920(void*);   // 0x00000001406B2920
 void sub_00000001406EE0A0(unsigned char);   // 0x00000001406EE0A0
 int sub_0000000140F4C250();   // 0x0000000140F4C250
@@ -81,14 +81,16 @@ void sub_000000014158F900();   // 0x000000014158F900
 void OnMessage(Widget*, void*);   // 0x00000001415B04B0
 void sub_00000001416A4E60(Object_1416A4E60*);   // 0x00000001416A4E60
 void sub_00000001416A4EE0(void*, void*);   // 0x00000001416A4EE0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001416A5770(Object_1416A5770*);   // 0x00000001416A5770
 bool sub_00000001416A58C0(Object_1416A58C0*);   // 0x00000001416A58C0
 void sub_00000001416A5970(Object_1416A5970*, unsigned char);   // 0x00000001416A5970
 void* sub_00000001416A6240(void*);   // 0x00000001416A6240
 int sub_00000001436F0DE0(int);   // 0x00000001436F0DE0
 int sub_0000000143701630();   // 0x0000000143701630
-void* sub_000000014378F040(void*);   // 0x000000014378F040
+void* bcGetBaseName(void*);   // 0x000000014378F040
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 namespace MoviePlayerWidget { void OnMessage(Object_1416A43B0_1* pArg1, Object_1416A43B0_2* pArg2); }
 // 0x00000001416A43B0
@@ -96,13 +98,13 @@ void MoviePlayerWidget::OnMessage(Object_1416A43B0_1* pArg1, Object_1416A43B0_2*
 {
     void* pLocal1 = pArg2;
     Object_1416A43B0 tLocal2;
-    if (sub_00000001403670A0(pLocal1, sub_000000014035B680_Arg(&tLocal2, (void*)"InputMessage", (void*)12)))
+    if (Equals(pLocal1, Str_14035B680(&tLocal2, (void*)"InputMessage", (void*)12)))
     {
         unsigned char nLocal3 = 0;
         if (pArg1->n90 && !pArg1->n662)
         {
             Object_1416A43B0_3* pLocal4 = (Object_1416A43B0_3*)sub_0000000140699530(pArg2);
-            switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
+            switch ((unsigned long long)get(&pArg2->n88))
             {
             case -4757812216789178769:
             case 204094838755070860:
@@ -156,9 +158,9 @@ void MoviePlayerWidget::OnMessage(Object_1416A43B0_1* pArg1, Object_1416A43B0_2*
     }
     void* pLocal5 = pArg2;
     Object_1416A43B0_4 tLocal6;
-    if (sub_00000001403670A0(pLocal5, sub_000000014035B680_Arg(&tLocal6, (void*)"MoviePlayerMessage", (void*)18)))
+    if (Equals(pLocal5, Str_14035B680(&tLocal6, (void*)"MoviePlayerMessage", (void*)18)))
     {
-        switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
+        switch ((unsigned long long)get(&pArg2->n88))
         {
         case 3236700265517202203:
             if (pArg1->n90)
@@ -186,7 +188,7 @@ void MoviePlayerWidget::OnMessage(Object_1416A43B0_1* pArg1, Object_1416A43B0_2*
             LogWrite("\"Videos\"", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2UI\\src\\MoviePlayerWidget.cpp", 242, "MoviePlayerWidget::OnMessage: Receiving Play message for '%s'", pLocal7);
             void* pLocal8 = &pArg2->n88;
                 Object_1416A43B0_6 tLocal9;
-            pArg1->n90 = (unsigned char)sub_000000014103C9B0(&pLocal7->n00, &pLocal7->n104, (unsigned char)sub_00000001403670A0(pLocal8, sub_000000014035B680_Arg(&tLocal9, (void*)"PlayLooped", (void*)10)));
+            pArg1->n90 = (unsigned char)sub_000000014103C9B0(&pLocal7->n00, &pLocal7->n104, (unsigned char)Equals(pLocal8, Str_14035B680(&tLocal9, (void*)"PlayLooped", (void*)10)));
             sub_0000000140535F70(0);
             pArg1->n88 = sub_0000000143701630();
             pArg1->n8C = 0;
@@ -199,7 +201,7 @@ void MoviePlayerWidget::OnMessage(Object_1416A43B0_1* pArg1, Object_1416A43B0_2*
             {
                 char aLocal10[260] = "data/local/lng/subtitles/";
                 OpenArchiveFile(aLocal10, aLocal10, sub_0000000140F4C340(sub_0000000140F4C250()));
-                OpenArchiveFile(aLocal10, aLocal10, sub_000000014378F040(&pLocal7->n104));
+                OpenArchiveFile(aLocal10, aLocal10, bcGetBaseName(&pLocal7->n104));
                 sub_00000001410177C0(aLocal10, aLocal10, (void*)"srt");
                 sub_00000001416A4EE0(pArg1, aLocal10);
             }

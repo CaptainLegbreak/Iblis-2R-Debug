@@ -15,8 +15,10 @@ struct Object_1432C3BC0
     int nAC;                                // 0xAC
 };
 
+namespace pm_win32 { namespace Instance { void OverrideCaps(Object_1432C3BC0_1* pArg1, Object_1432C3BC0* pArg2); } }
+
 // 0x00000001432C3BC0
-void sub_00000001432C3BC0(Object_1432C3BC0_1* pArg1, Object_1432C3BC0* pArg2)
+void pm_win32::Instance::OverrideCaps(Object_1432C3BC0_1* pArg1, Object_1432C3BC0* pArg2)
 {
     pArg2->nA8 = pArg1->n2A0;
     pArg2->nAC = pArg1->n2A4;

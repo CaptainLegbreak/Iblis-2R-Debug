@@ -26,7 +26,8 @@ struct Object_140DB13D0
 
 unsigned long long sub_0000000143794CB0();   // 0x0000000143794CB0
 int sub_0000000143794FC0();   // 0x0000000143794FC0
-void* sub_0000000143798610(void*, void*, int);   // 0x0000000143798610
+void* bcToDateTime(void*, void*, int);   // 0x0000000143798610
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140DB13D0
 void* sub_0000000140DB13D0(Object_140DB13D0_2* pArg1)
@@ -36,7 +37,7 @@ void* sub_0000000140DB13D0(Object_140DB13D0_2* pArg1)
     void* pLocal3 = pLocal1;
     Object_140DB13D0 tLocal4;
     Object_140DB13D0_1 tLocal5;
-    tLocal4 = *(Object_140DB13D0*)sub_0000000143798610(&tLocal5, pLocal3, nLocal2);
+    tLocal4 = *(Object_140DB13D0*)bcToDateTime(&tLocal5, pLocal3, nLocal2);
     pArg1->n00 = tLocal4.n1C + 1;
     pArg1->n04 = tLocal4.n14 + 1;
     pArg1->n08 = tLocal4.n10;

@@ -7,13 +7,14 @@ struct Object_1403F67A0
 };
 
 bool sub_0000000140336690();   // 0x0000000140336690
-void* sub_000000014033DC20(void*);   // 0x000000014033DC20
+void* c_str(void*);   // 0x000000014033DC20
 float sub_0000000140386330(void*);   // 0x0000000140386330
-bool sub_00000001403975D0(void*);   // 0x00000001403975D0
+bool empty(void*);   // 0x00000001403975D0
 bool sub_00000001403F6720();   // 0x00000001403F6720
 void sub_00000001403F6C40(void*);   // 0x00000001403F6C40
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001436ED470(void*);   // 0x00000001436ED470
-void* sub_00000001436F0730();   // 0x00000001436F0730
+void* OsGetMainWindow();   // 0x00000001436F0730
 // iblis: differs the result is used here
 bool sub_000000014370B6C0(int, void*);   // 0x000000014370B6C0
 
@@ -30,11 +31,11 @@ unsigned char sub_00000001403F67A0()
         Object_1403F67A0 tLocal1;
         sub_00000001403F6C40(&tLocal1);
         bool bLocal2 = false;
-        if (!sub_00000001403975D0(&tLocal1))
+        if (!empty(&tLocal1))
         {
-            bLocal2 = sub_000000014370B6C0(0, sub_000000014033DC20(&tLocal1));
+            bLocal2 = sub_000000014370B6C0(0, c_str(&tLocal1));
             if (bLocal2)
-                sub_00000001436ED470(sub_00000001436F0730());
+                sub_00000001436ED470(OsGetMainWindow());
         }
         bool bLocal3 = bLocal2;
         sub_0000000140386330(&tLocal1);

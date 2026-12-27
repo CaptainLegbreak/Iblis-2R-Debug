@@ -45,18 +45,18 @@ void* sub_0000000140340ED0(void*);   // 0x0000000140340ED0
 int sub_0000000141024B70(void*);   // 0x0000000141024B70
 int sub_0000000141025410(void*);   // 0x0000000141025410
 void* sub_00000001436ED5D0(void*, void*);   // 0x00000001436ED5D0
-void* sub_00000001436F0730();   // 0x00000001436F0730
+void* OsGetMainWindow();   // 0x00000001436F0730
 // iblis: differs the result is used here
 
 // 0x0000000142E70D60
 void sub_0000000142E70D60(Object_142E70D60_1* pArg1, Object_142E70D60* pArg2)
 {
     pArg2->p10 = pArg1->p18;
-    pArg2->p00 = sub_0000000140340ED0(sub_00000001436F0730());
+    pArg2->p00 = sub_0000000140340ED0(OsGetMainWindow());
     pArg2->n28 = pArg1->n90;
     pArg2->n2C = pArg1->n8C;
     pArg2->t24 = pArg1->t88;
-    void* pLocal1 = sub_00000001436F0730();
+    void* pLocal1 = OsGetMainWindow();
     Object_142E70D60_3 tLocal2;
     sub_00000001436ED5D0(pLocal1, &tLocal2);
     Object_142E70D60_4 tLocal3;

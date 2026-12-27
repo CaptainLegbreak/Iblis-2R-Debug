@@ -7,11 +7,14 @@ struct Object_1432DEBC0
     unsigned char n18;                      // 0x18
 };
 
-void sub_00000001432E9C60(void*, void*);   // 0x00000001432E9C60
+namespace pmPackedBufferDesc {
+void Unpack(void*, void*);   // 0x00000001432E9C60
+// iblis: differs the types here are placeholders, and the code is the same
+}
 
 // 0x00000001432DEBC0
 void sub_00000001432DEBC0(void* pArg1, Object_1432DEBC0* pArg2, void* pArg3)
 {
     Object_1432DEBC0* pLocal1 = pArg2;
-    sub_00000001432E9C60(&pLocal1->n18, pArg3);
+    pmPackedBufferDesc::Unpack(&pLocal1->n18, pArg3);
 }

@@ -140,7 +140,7 @@ __m128 sub_00000001414DD850(__m128 a, __m128 b, __m128 c);   // 0x00000001414DD8
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
 __m128 sub_0000000141805290(__m128 a, __m128 b, __m128 c);   // 0x0000000141805290
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
-__m128 sub_00000001418037B0(__m128 a);   // 0x00000001418037B0
+__m128 bcNormalize4(__m128 a);   // 0x00000001418037B0
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
 __m128 sub_00000001414DD330(__m128 a, __m128 b);   // 0x00000001414DD330
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
@@ -301,7 +301,7 @@ void dmAttachment::sub_000000014184E5C0(const dmPose* pose, const dmScaledTransf
                 __m128 q = sub_0000000141110BF0(xf1.q, sub_00000001414DCC20(alpha, sub_0000000141110BB0(xf2.q, xf1.q)));
                 if (bcIsZeroSafe4(q))
                 {
-                    q = sub_00000001418037B0(q);
+                    q = bcNormalize4(q);
                 }
                 else
                 {
@@ -314,7 +314,7 @@ void dmAttachment::sub_000000014184E5C0(const dmPose* pose, const dmScaledTransf
                 xf.p = p;
                 sub_000000014186A320(bodyId, xf);
                 __m128 dq = sub_00000001414DD330(q, invQ1);
-                dq = sub_00000001418037B0(dq);
+                dq = bcNormalize4(dq);
                 body->m_offset.q = dq;
                 body->m_offset.p = sub_0000000141110BB0(p, sub_00000001414DD6D0(dq, xf1.p));
                 body->m_hasOffset = true;
@@ -474,7 +474,7 @@ void dmAttachment::sub_000000014184E5C0(const dmPose* pose, const dmScaledTransf
             xf1.p = sub_0000000141110BB0(sub_000000014186AB80(bodyId), entityFrame.p);
             dmScaledTransform xf2;
             xf2.s = bcVec4A_One;
-            xf2.q = sub_00000001418037B0(sub_00000001414DD330(entityFrame.q, bone.q));
+            xf2.q = bcNormalize4(sub_00000001414DD330(entityFrame.q, bone.q));
             xf2.p = sub_00000001414DD6D0(entityFrame.q, sub_00000001414DCC20(entityFrame.s, bone.p));
             if (dmLTZ(sub_0000000141123380(xf1.q, xf2.q)))
             {
@@ -506,7 +506,7 @@ void dmAttachment::sub_000000014184E5C0(const dmPose* pose, const dmScaledTransf
                 __m128 q = sub_0000000141110BF0(xf1.q, sub_00000001414DCC20(alpha, sub_0000000141110BB0(xf2.q, xf1.q)));
                 if (bcIsZeroSafe4(q))
                 {
-                    q = sub_00000001418037B0(q);
+                    q = bcNormalize4(q);
                 }
                 else
                 {
@@ -519,7 +519,7 @@ void dmAttachment::sub_000000014184E5C0(const dmPose* pose, const dmScaledTransf
                 xf.p = sub_0000000141110BF0(p, entityFrame.p);
                 sub_000000014186A320(bodyId, xf);
                 __m128 dq = sub_00000001414DD330(q, invQ1);
-                dq = sub_00000001418037B0(dq);
+                dq = bcNormalize4(dq);
                 body->m_offset.q = dq;
                 body->m_offset.p = sub_0000000141110BB0(p, sub_00000001414DD6D0(dq, xf1.p));
                 body->m_hasOffset = true;

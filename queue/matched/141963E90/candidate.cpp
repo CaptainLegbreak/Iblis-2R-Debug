@@ -49,7 +49,7 @@ void* bcStrCopy(void*, unsigned long long, void*);   // 0x0000000143776A30
 void bcOutputDebugString(char const*);   // 0x0000000143781D40
 unsigned long long sub_0000000143794CB0();   // 0x0000000143794CB0
 int sub_0000000143794FC0();   // 0x0000000143794FC0
-void* sub_0000000143798610(void*, unsigned long long, int);   // 0x0000000143798610
+void* bcToDateTime(void*, unsigned long long, int);   // 0x0000000143798610
 void* operator new[](unsigned long long);   // 0x00000001437D56A0
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
 extern "C" unsigned long long strlen(const char*);
@@ -86,7 +86,7 @@ void sub_0000000141963E90(void* pArg1, int nArg2, int nArg3, void* pArg4, void* 
     int nLocal7 = sub_0000000143794FC0();
     void* pLocal8 = pLocal6;
     Object_141963E90_2 tLocal9;
-    *(Object_141963E90_1*)(&tLocal5.n38) = *(Object_141963E90_1*)sub_0000000143798610(&tLocal9, (unsigned long long)pLocal8, nLocal7);
+    *(Object_141963E90_1*)(&tLocal5.n38) = *(Object_141963E90_1*)bcToDateTime(&tLocal9, (unsigned long long)pLocal8, nLocal7);
     *(Object_141963E90_1*)(&tLocal5.n08) = *(Object_141963E90_1*)(&tLocal5.n38);
     void* pLocal10 = operator new[]((unsigned long long)pLocal2);
     sub_0000000140490B10(&tLocal5.n30, pLocal10);

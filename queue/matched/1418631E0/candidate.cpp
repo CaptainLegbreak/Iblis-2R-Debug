@@ -56,12 +56,16 @@ struct Object_1418631E0_6
 
 __m128 sub_00000001414E75F0(void*, void*);   // 0x00000001414E75F0
 // iblis: differs the object is seen here through a placeholder type of this unit
-__m128 sub_00000001418037B0(void*);   // 0x00000001418037B0
+__m128 bcNormalize4(void*);   // 0x00000001418037B0
+// iblis: differs the types here are placeholders, and the code is the same
 bool dmEQ(void*, void*);   // 0x00000001418043C0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001418250F0(Object_1418250F0*, int);   // 0x00000001418250F0
 void* sub_0000000141837540(Object_141837540_3*, Object_141837540_1*);   // 0x0000000141837540
 void sub_0000000141839FB0(void*, void*, void*);   // 0x0000000141839FB0
+// iblis: differs the types here are placeholders, and the code is the same
 bool dmAll_EQ3(void*, void*);   // 0x000000014184C640
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000141877A20(void*, void*);   // 0x0000000141877A20
 // iblis: differs the result is used here
 
@@ -69,7 +73,7 @@ bool sub_0000000141877A20(void*, void*);   // 0x0000000141877A20
 int sub_00000001418631E0(Object_1418631E0_1* pArg1, Object_1418631E0_5* pArg2, Object_1418631E0* pArg3)
 {
     __m128 nLocal2 = pArg3->n10;
-    __m128 nLocal3 = sub_00000001418037B0(&nLocal2);
+    __m128 nLocal3 = bcNormalize4(&nLocal2);
     __m128 nLocal4 = pArg1->n10;
     __m128 nLocal5 = pArg3->n00;
     __m128 nLocal8;

@@ -26,8 +26,9 @@ void* bcFromSeconds(void*);   // 0x000000014057FE30
 bool sub_0000000142A2D920(void*, void*);   // 0x0000000142A2D920
 void* sub_0000000142A2E430(void*, int);   // 0x0000000142A2E430
 unsigned long sub_0000000142A2EF10(Mapping_140B55870*);   // 0x0000000142A2EF10
-void sub_000000014378F940(void**);   // 0x000000014378F940
+void bcDetachThread(void**);   // 0x000000014378F940
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000142A2D500
 void sub_0000000142A2D500()
@@ -43,7 +44,7 @@ void sub_0000000142A2D500()
         if (!bLocal2)
         {
             LogWrite((char const*)"bsSocket", 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bsNetwork\\0.0.4b\\src\\bsNetworkResolver.cpp", 89, (char const*)"Network resolver thread did not exit normally.");
-            sub_000000014378F940((void**)(&g_000000014AFBF2D0->p1C0->n38));
+            bcDetachThread((void**)(&g_000000014AFBF2D0->p1C0->n38));
             return;
         }
         Object_142A2D500* pLocal3 = g_000000014AFBF2D0->p1C0;

@@ -9,8 +9,11 @@ struct Object_140419580
 
 void sub_000000014041A100(void*, void*);   // 0x000000014041A100
 void sub_000000014041A330(void*, void*);   // 0x000000014041A330
-void sub_0000000143777E80(void*);   // 0x0000000143777E80
+// iblis: differs the types here are placeholders, and the code is the same
+namespace bcDebugArgs {
+void Truncate(void*);   // 0x0000000143777E80
 // iblis: differs this caller does not show the class behind the pointer
+}
 
 // 0x0000000140419580
 void* sub_0000000140419580(Object_140419580* pArg1, void* pArg2, void* pArg3, void* pArg4)
@@ -20,7 +23,7 @@ void* sub_0000000140419580(Object_140419580* pArg1, void* pArg2, void* pArg3, vo
         sub_000000014041A100(pArg1, pArg2);
         sub_000000014041A330(pArg1, pArg3);
         sub_000000014041A330(pArg1, pArg4);
-        sub_0000000143777E80(pArg1);
+        bcDebugArgs::Truncate(pArg1);
     }
     return pArg1->p00;
 }

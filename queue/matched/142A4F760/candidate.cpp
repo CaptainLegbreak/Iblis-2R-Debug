@@ -100,15 +100,20 @@ struct Shared_1405830D0
 extern __m128 g_00000001478F1CA0;   // 0x00000001478F1CA0
 void* sub_00000001404AAC00(Object_1404AAC00*);   // 0x00000001404AAC00
 void* sub_00000001406806C0(void*);   // 0x00000001406806C0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140689B60(void*);   // 0x0000000140689B60
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014068AEE0(void*);   // 0x000000014068AEE0
+// iblis: differs the types here are placeholders, and the code is the same
 void** sub_00000001406E8540(D2Record141374A40Strc*);   // 0x00000001406E8540
 void sub_000000014105DAF0(void*, void*);   // 0x000000014105DAF0
 void sub_000000014105DB40(void*, void*);   // 0x000000014105DB40
 float sub_0000000141061040(void*);   // 0x0000000141061040
 void sub_0000000141066BA0(void*);   // 0x0000000141066BA0
 void* sub_000000014106B400(void*);   // 0x000000014106B400
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014106B440(void*);   // 0x000000014106B440
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014106F770(Object_14106F770*);   // 0x000000014106F770
 void sub_000000014106FA40(Object_14106FA40*, Object_14106FA40_1*);   // 0x000000014106FA40
 bool sub_00000001410EF050(void*, int);   // 0x00000001410EF050
@@ -142,7 +147,7 @@ void* sub_0000000142A846D0(void*, int);   // 0x0000000142A846D0
 void sub_0000000142A92910(void*, int);   // 0x0000000142A92910
 Object_142A4F760_11 sub_0000000142B9A9A0(int, void*);   // 0x0000000142B9A9A0
 // iblis: differs it hands back a struct
-__m128 sub_0000000143799A90(Object_143799A90*);   // 0x0000000143799A90
+__m128 bcQuatA_FromMtx(Object_143799A90*);   // 0x0000000143799A90
 
 // 0x0000000142A4F760
 unsigned char sub_0000000142A4F760(void* pArg1, int nArg2, Object_142A4F760* pArg3)
@@ -209,7 +214,7 @@ unsigned char sub_0000000142A4F760(void* pArg1, int nArg2, Object_142A4F760* pAr
             void* pLocal25 = sub_00000001406E8540((D2Record141374A40Strc*)pLocal21);
             __m128 nLocal26 = sub_0000000141123AD0((Object_141123AD0_1*)pLocal25, nLocal24);
             void* pLocal27 = pLocal23;
-            __m128 nLocal28 = sub_0000000143799A90((Object_143799A90*)sub_00000001406E8540((D2Record141374A40Strc*)pLocal21));
+            __m128 nLocal28 = bcQuatA_FromMtx((Object_143799A90*)sub_00000001406E8540((D2Record141374A40Strc*)pLocal21));
             sub_00000001414DB120(pLocal27, nLocal26, nLocal28);
         }
         sub_000000014106FA40((Object_14106FA40*)pLocal21, (Object_14106FA40_1*)sub_00000001406E8540((D2Record141374A40Strc*)pLocal21));

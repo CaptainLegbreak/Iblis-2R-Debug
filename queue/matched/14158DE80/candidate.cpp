@@ -74,10 +74,10 @@ void* ZoneScoped(Object_14033A3B0*, void*, unsigned char);   // 0x000000014033A3
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void* sub_0000000140355A80(Object_140355A80*, Object_140355A80_3*, Object_140355A80_4*);   // 0x0000000140355A80
 void sub_0000000140356B90(Object_140356B90*);   // 0x0000000140356B90
-void* sub_000000014035B680_Arg(void*, void*, void*);   // 0x000000014035B680
+void* Str_14035B680(void*, void*, void*);   // 0x000000014035B680
 bool sub_000000014037A5F0(void*, void*);   // 0x000000014037A5F0
 void* sub_000000014037A6E0(void*, void*);   // 0x000000014037A6E0
-void* sub_0000000140390D80(void*, void*);   // 0x0000000140390D80
+void* Add(void*, void*);   // 0x0000000140390D80
 int sub_00000001403F2ED0();   // 0x00000001403F2ED0
 void sub_00000001403F2EE0(int);   // 0x00000001403F2EE0
 void sub_0000000140536360();   // 0x0000000140536360
@@ -85,6 +85,7 @@ void sub_0000000141418350();   // 0x0000000141418350
 float sub_000000014158DCE0(float);   // 0x000000014158DCE0
 namespace UISystem { 
 void Broadcast(void*);   // 0x000000014158E890
+// iblis: differs the types here are placeholders, and the code is the same
 }
 float sub_000000014158F560();   // 0x000000014158F560
 bool sub_000000014158FAE0();   // 0x000000014158FAE0
@@ -93,7 +94,7 @@ void* sub_0000000141596A10(void*);   // 0x0000000141596A10
 double sub_0000000141597020(long long);   // 0x0000000141597020
 void* sub_0000000141598930(void*);   // 0x0000000141598930
 void sub_0000000141680B30(Object_141680B30_1*, void*);   // 0x0000000141680B30
-int sub_00000001436F0B20_IsKeyDown(int);   // 0x00000001436F0B20
+int OsInputIsKeyDown(int);   // 0x00000001436F0B20
 unsigned long long TIME_GetNanoseconds();   // 0x0000000143794D00
 
 namespace UISystem { void Update(); }
@@ -119,7 +120,7 @@ void UISystem::Update()
         g_00000001499557F0 = nLocal2;
         sub_00000001403F2EE0(sub_00000001403F2ED0());
     }
-    unsigned char nLocal3 = sub_00000001436F0B20_IsKeyDown(19) ? true : false;
+    unsigned char nLocal3 = OsInputIsKeyDown(19) ? true : false;
     if (nLocal3 && nLocal3 != g_000000014AAE2073)
     {
         g_0000000149A104D9 = !g_0000000149A104D9 ? 1 : 0;
@@ -139,14 +140,14 @@ void UISystem::Update()
         {
             g_000000014AAE1FE8 = pLocal7;
             Object_14158DE80_3 tLocal8;
-            *(Object_14158DE80_2*)(&tLocal1.n10) = *(Object_14158DE80_2*)sub_000000014035B680_Arg(&tLocal8, (void*)"OpenPanel", (void*)9);
+            *(Object_14158DE80_2*)(&tLocal1.n10) = *(Object_14158DE80_2*)Str_14035B680(&tLocal8, (void*)"OpenPanel", (void*)9);
             Object_14158DE80_4 tLocal9;
-            *(Object_14158DE80_2*)(&tLocal1.n98) = *(Object_14158DE80_2*)sub_000000014035B680_Arg(&tLocal9, (void*)"PanelManager", (void*)12);
+            *(Object_14158DE80_2*)(&tLocal1.n98) = *(Object_14158DE80_2*)Str_14035B680(&tLocal9, (void*)"PanelManager", (void*)12);
             *(Object_14158DE80_2*)(&tLocal1.n120) = *(Object_14158DE80_2*)(&tLocal1.n10);
             *(Object_14158DE80_2*)(&tLocal1.n1B0) = *(Object_14158DE80_2*)(&tLocal1.n98);
             Object_14158DE80_5 tLocal11;
             void* pLocal10 = sub_0000000140355A80((Object_140355A80*)(&tLocal11), (Object_140355A80_3*)(&tLocal1.n1B0), (Object_140355A80_4*)(&tLocal1.n120));
-            UISystem::Broadcast(sub_0000000140390D80(pLocal10, (void*)"KoreaComplianceMessageModal"));
+            UISystem::Broadcast(Add(pLocal10, (void*)"KoreaComplianceMessageModal"));
             sub_0000000140356B90((Object_140356B90*)(&tLocal11));
             void* pLocal12 = sub_0000000141596A10((void*)"KoreaComplianceMessageModal");
             if (pLocal12)

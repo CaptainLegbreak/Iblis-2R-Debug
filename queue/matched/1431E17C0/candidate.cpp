@@ -28,11 +28,14 @@ struct Object_1431E17C0_2
 float sub_0000000140421070(float);   // 0x0000000140421070
 __m128 bcDot3(__m128, __m128);   // 0x00000001406EA7D0
 float bcGetX(void*);   // 0x00000001406EA8B0
+// iblis: differs the types here are placeholders, and the code is the same
 __m128 sub_00000001414DD200(void*);   // 0x00000001414DD200
+// iblis: differs the types here are placeholders, and the code is the same
 __m128 sub_00000001414DD330(Object_1414DD330_1*, Object_1414DD330*);   // 0x00000001414DD330
 float bcGetW(__m128);   // 0x0000000141802A90
 // iblis: differs a struct is passed by value
-__m128 sub_00000001418037B0(void*);   // 0x00000001418037B0
+__m128 bcNormalize4(void*);   // 0x00000001418037B0
+// iblis: differs the types here are placeholders, and the code is the same
 float sub_00000001431E1480(float, float, float, float);   // 0x00000001431E1480
 void sub_00000001431E26C0(Object_1431E26C0_1*, Object_1431E26C0_2*, Object_1431E26C0*);   // 0x00000001431E26C0
 __m128 sub_00000001431E27B0(Object_1431E27B0*, float);   // 0x00000001431E27B0
@@ -47,7 +50,7 @@ __m128 sub_00000001431E17C0(Object_1431E17C0_1* pArg1, Object_1431E17C0_2* pArg2
     __m128 nLocal5 = pArg1->n00;
     __m128 nLocal6 = sub_00000001414DD330((Object_1414DD330_1*)(&nLocal5), (Object_1414DD330*)(&nLocal4));
     __m128 nLocal7 = nLocal6;
-    __m128 nLocal8 = sub_00000001418037B0(&nLocal7);
+    __m128 nLocal8 = bcNormalize4(&nLocal7);
     nLocal6 = nLocal8;
     if (sub_0000000140421070(bcGetW(nLocal6)) >= 0.999000013f)
     {
@@ -61,7 +64,7 @@ __m128 sub_00000001431E17C0(Object_1431E17C0_1* pArg1, Object_1431E17C0_2* pArg2
     __m128 nLocal13 = pArg2->n00;
     __m128 nLocal14 = sub_00000001414DD330((Object_1414DD330_1*)(&nLocal13), (Object_1414DD330*)(&nLocal12));
     __m128 nLocal15 = nLocal14;
-    __m128 nLocal16 = sub_00000001418037B0(&nLocal15);
+    __m128 nLocal16 = bcNormalize4(&nLocal15);
     nLocal14 = nLocal16;
     if (sub_0000000140421070(bcGetW(nLocal14)) >= 0.999000013f)
     {
@@ -78,7 +81,7 @@ __m128 sub_00000001431E17C0(Object_1431E17C0_1* pArg1, Object_1431E17C0_2* pArg2
     __m128 nLocal25 = nLocal23;
     __m128 nLocal1 = sub_00000001414DD330((Object_1414DD330_1*)(&nLocal25), (Object_1414DD330*)(&nLocal24));
     __m128 nLocal26 = nLocal1;
-    __m128 nLocal27 = sub_00000001418037B0(&nLocal26);
+    __m128 nLocal27 = bcNormalize4(&nLocal26);
     nLocal1 = nLocal27;
     return nLocal1;
 }

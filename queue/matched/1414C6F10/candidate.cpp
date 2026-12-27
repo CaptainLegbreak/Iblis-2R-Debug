@@ -60,14 +60,21 @@ struct Object_1414C6F10_9
 extern __m128 g_0000000145F47430;   // 0x0000000145F47430
 void** sub_00000001406E8540(D2Record141374A40Strc*);   // 0x00000001406E8540
 void sub_000000014106FA40(void*, void*);   // 0x000000014106FA40
+// iblis: differs the types here are placeholders, and the code is the same
 __m128 sub_0000000141123AD0(void*, void*);   // 0x0000000141123AD0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001413D5780(void*, void*, void*);   // 0x00000001413D5780
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001414DABD0(void**);   // 0x00000001414DABD0
 void* sub_00000001414DADB0(void*, void*);   // 0x00000001414DADB0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001414DAE20(void*, void*);   // 0x00000001414DAE20
 void sub_00000001414DB120(void*, void*, void*);   // 0x00000001414DB120
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001414DB1E0(void*, void*, void*, float);   // 0x00000001414DB1E0
-__m128 sub_0000000143799A90(void*);   // 0x0000000143799A90
+// iblis: differs the types here are placeholders, and the code is the same
+__m128 bcQuatA_FromMtx(void*);   // 0x0000000143799A90
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001414C6F10
 void sub_00000001414C6F10(Object_1414C6F10_2* pArg1, Object_1414C6F10* pArg2, void* pArg3)
@@ -82,7 +89,7 @@ void sub_00000001414C6F10(Object_1414C6F10_2* pArg1, Object_1414C6F10* pArg2, vo
         {
             void* pLocal5 = pArg2;
             float fLocal6 = pArg1->p08->f00;
-            __m128 nLocal7 = sub_0000000143799A90(sub_00000001406E8540((D2Record141374A40Strc*)pArg3));
+            __m128 nLocal7 = bcQuatA_FromMtx(sub_00000001406E8540((D2Record141374A40Strc*)pArg3));
             __m128 nLocal8 = nLocal7;
             __m128 nLocal9 = nLocal8;
             __m128 nLocal10 = nLocal4;
@@ -91,7 +98,7 @@ void sub_00000001414C6F10(Object_1414C6F10_2* pArg1, Object_1414C6F10* pArg2, vo
         else
         {
             void* pLocal11 = pArg2;
-            __m128 nLocal12 = sub_0000000143799A90(sub_00000001406E8540((D2Record141374A40Strc*)pArg3));
+            __m128 nLocal12 = bcQuatA_FromMtx(sub_00000001406E8540((D2Record141374A40Strc*)pArg3));
             __m128 nLocal13 = nLocal12;
             __m128 nLocal14 = nLocal4;
             sub_00000001414DB120(pLocal11, &nLocal14, &nLocal13);

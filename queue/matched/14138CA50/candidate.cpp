@@ -321,10 +321,14 @@ float sub_0000000140535100(float);   // 0x0000000140535100
 int sub_000000014065B350(UNIT*, int);   // 0x000000014065B350
 void* sub_0000000140672C60(void*, int);   // 0x0000000140672C60
 void* sub_000000014067B010(void*);   // 0x000000014067B010
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001406806C0(void*);   // 0x00000001406806C0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140680A10(Object_140680A10*);   // 0x0000000140680A10
 void* sub_0000000140689B60(void*);   // 0x0000000140689B60
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014068AEE0(void*);   // 0x000000014068AEE0
+// iblis: differs the types here are placeholders, and the code is the same
 void** sub_00000001406E8540(D2Record141374A40Strc*);   // 0x00000001406E8540
 int sub_00000001409E8900(Object_1409E8900*);   // 0x00000001409E8900
 int sub_00000001409F3980(UNIT*, unsigned int);   // 0x00000001409F3980
@@ -345,17 +349,23 @@ int sub_0000000140C50F90(int);   // 0x0000000140C50F90
 int sub_0000000140C50FC0(int, int);   // 0x0000000140C50FC0
 void* sub_0000000141019440(void*, int);   // 0x0000000141019440
 bool sub_00000001410495A0(void*, void*);   // 0x00000001410495A0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014105E7A0(void*, int);   // 0x000000014105E7A0
 void* sub_000000014105E880(void*, int);   // 0x000000014105E880
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014105EB50(void*, int);   // 0x000000014105EB50
 void* Value_141062DC0(void*, void*);   // 0x0000000141062DC0
 void sub_0000000141066BE0(void*);   // 0x0000000141066BE0
 bool sub_000000014106B280(void*);   // 0x000000014106B280
 bool sub_000000014106B340(void*);   // 0x000000014106B340
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014106B440(void*);   // 0x000000014106B440
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014106F540(void*);   // 0x000000014106F540
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014106F6C0(void*);   // 0x000000014106F6C0
 void* sub_00000001410EEA60(void*, int);   // 0x00000001410EEA60
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000141119F20(Object_141119F20*);   // 0x0000000141119F20
 __m128 sub_0000000141123920(void*, float);   // 0x0000000141123920
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
@@ -374,6 +384,7 @@ void sub_000000014114F520(void*, void*, int, void*, void*, int, void*, void*, vo
 void sub_0000000141152120(void*, void*, int*, UNIT*);   // 0x0000000141152120
 namespace UnitTranslationLayer { 
 void SetupDefaultCollision(void*, void*, void*, void*);   // 0x0000000141152230
+// iblis: differs the types here are placeholders, and the code is the same
 }
 void sub_0000000141154090(int, void*);   // 0x0000000141154090
 void sub_00000001411545C0(Object_141199A50, void*, float);   // 0x00000001411545C0
@@ -415,9 +426,13 @@ void sub_000000014128E7B0(void*, void*, int);   // 0x000000014128E7B0
 void* sub_00000001412D01E0(void*, void*);   // 0x00000001412D01E0
 void sub_00000001412D09B0(void*, void*);   // 0x00000001412D09B0
 void* sub_0000000141384520(void*);   // 0x0000000141384520
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000141384730(void*);   // 0x0000000141384730
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001413A2C50(int, int);   // 0x00000001413A2C50
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001413ADA80(void*, void*);   // 0x00000001413ADA80
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001413AE320(Object_1413AE320*, int);   // 0x00000001413AE320
 int sub_00000001413AE450(Object_1413AE450*);   // 0x00000001413AE450
 bool bcIsStrEmpty(void*);   // 0x00000001413AE790
@@ -451,10 +466,12 @@ void sub_0000000142E89030(Object_142E89030*, bool);   // 0x0000000142E89030
 void sub_0000000142F672A0(Object_142F672A0*, void*);   // 0x0000000142F672A0
 void sub_0000000142FD9DE0(Object_142FD9DE0*, unsigned char);   // 0x0000000142FD9DE0
 int sub_00000001430019C0(Object_1430019C0*, void*);   // 0x00000001430019C0
-__m128 sub_0000000143799A90(Object_143799A90*);   // 0x0000000143799A90
+__m128 bcQuatA_FromMtx(Object_143799A90*);   // 0x0000000143799A90
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 void sub_000000014402DB30(void*, void*);   // 0x000000014402DB30
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014402E2D0(Object_14402E2D0*);   // 0x000000014402E2D0
 
 // 0x000000014138CA50
@@ -766,7 +783,7 @@ void sub_000000014138CA50(Object_14138CA50_4* pArg1, int nArg2, Object_14138CA50
             __m128 nLocal99 = nLocal97;
             __m128 nLocal100 = sub_0000000141123AD0((Object_141123AD0_1*)pLocal98, (Object_141123AD0*)(&nLocal99));
             void* pLocal101 = pLocal94;
-            __m128 nLocal102 = sub_0000000143799A90((Object_143799A90*)sub_00000001406E8540((D2Record141374A40Strc*)pLocal96));
+            __m128 nLocal102 = bcQuatA_FromMtx((Object_143799A90*)sub_00000001406E8540((D2Record141374A40Strc*)pLocal96));
             __m128 nLocal103 = nLocal102;
             __m128 nLocal104 = nLocal100;
             sub_00000001414DB120(pLocal101, (Object_1414DB120_1*)(&nLocal104), (Object_1414DB120*)(&nLocal103));

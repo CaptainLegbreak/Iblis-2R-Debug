@@ -12,8 +12,10 @@ struct Object_1429E2AF0
     Object_1429E2AF0* p00;                  // 0x00
 };
 
+namespace pmReplayAllocator { void Delete(Object_1429E2AF0_1* pArg1, Object_1429E2AF0* pArg2); }
+
 // 0x00000001429E2AF0
-void sub_00000001429E2AF0(Object_1429E2AF0_1* pArg1, Object_1429E2AF0* pArg2)
+void pmReplayAllocator::Delete(Object_1429E2AF0_1* pArg1, Object_1429E2AF0* pArg2)
 {
     pArg2->p00 = pArg1->p08;
     pArg1->p08 = pArg2;

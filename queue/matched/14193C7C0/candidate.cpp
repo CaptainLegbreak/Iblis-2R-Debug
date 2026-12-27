@@ -125,10 +125,14 @@ __m128 sub_00000001418004B0(void*);   // 0x00000001418004B0
 void* sub_0000000141801700(Object_141801700*, Object_141801700_1*);   // 0x0000000141801700
 void* sub_0000000141801750(Object_141801750*, Object_141801750_1*);   // 0x0000000141801750
 __m128 sub_0000000141802B10(void*, void*);   // 0x0000000141802B10
-__m128 sub_00000001418037B0(void*);   // 0x00000001418037B0
+// iblis: differs the types here are placeholders, and the code is the same
+__m128 bcNormalize4(void*);   // 0x00000001418037B0
+// iblis: differs the types here are placeholders, and the code is the same
 __m128 sub_00000001418041C0(Object_1418041C0*);   // 0x00000001418041C0
 bool dmGE(void*, void*);   // 0x0000000141804570
+// iblis: differs the types here are placeholders, and the code is the same
 bool dmLTZ(void*);   // 0x0000000141804E80
+// iblis: differs the types here are placeholders, and the code is the same
 __m128 sub_0000000141920CD0(Object_141920CD0*, Object_141920CD0_1*);   // 0x0000000141920CD0
 
 // 0x000000014193C7C0
@@ -261,7 +265,7 @@ bool sub_000000014193C7C0(Object_14193C7C0_1* pArg1, Object_14193C7C0* pArg2, Ob
                 __m128 nLocal111 = nLocal110;
                 sub_0000000141801750((Object_141801750*)(&nLocal44), (Object_141801750_1*)(&nLocal111));
                 __m128 nLocal112 = nLocal44;
-                __m128 nLocal113 = sub_00000001418037B0(&nLocal112);
+                __m128 nLocal113 = bcNormalize4(&nLocal112);
                 nLocal44 = nLocal113;
                 __m128 nLocal114 = nLocal94;
                 __m128 nLocal115 = nLocal41;
@@ -283,7 +287,7 @@ bool sub_000000014193C7C0(Object_14193C7C0_1* pArg1, Object_14193C7C0* pArg2, Ob
                 __m128 nLocal130 = nLocal129;
                 sub_0000000141801700((Object_141801700*)(&nLocal46), (Object_141801700_1*)(&nLocal130));
                 __m128 nLocal131 = nLocal46;
-                __m128 nLocal132 = sub_00000001418037B0(&nLocal131);
+                __m128 nLocal132 = bcNormalize4(&nLocal131);
                 nLocal46 = nLocal132;
             }
         }

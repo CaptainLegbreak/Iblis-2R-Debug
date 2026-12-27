@@ -7,8 +7,10 @@ struct Object_1432C47F0
     unsigned int n60;                       // 0x60
 };
 
+namespace pm_win32 { namespace Instance { bool IsCompatible(Object_1432C47F0* gpu); } }
+
 // 0x00000001432C47F0
-bool sub_00000001432C47F0(Object_1432C47F0* gpu)
+bool pm_win32::Instance::IsCompatible(Object_1432C47F0* gpu)
 {
     return (unsigned long long)gpu->n60 == 336;
 }

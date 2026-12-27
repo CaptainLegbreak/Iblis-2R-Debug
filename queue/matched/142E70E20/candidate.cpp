@@ -135,10 +135,12 @@ struct Object_142E70E20
 };
 
 void* sub_000000014101D6B0(void*);   // 0x000000014101D6B0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000142E70D60(Object_142E70D60_1*, Object_142E70D60*);   // 0x0000000142E70D60
 void sub_00000001436EC7B0(void*, void*);   // 0x00000001436EC7B0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001436EDC40(void*);   // 0x00000001436EDC40
-void* sub_00000001436F0730();   // 0x00000001436F0730
+void* OsGetMainWindow();   // 0x00000001436F0730
 // iblis: differs the result is used here
 
 // 0x0000000142E70E20
@@ -150,7 +152,7 @@ void sub_0000000142E70E20(void* pArg1, int nArg2)
     sub_0000000142E70D60((Object_142E70D60_1*)pArg1, (Object_142E70D60*)(&tLocal1));
     void* pLocal2;
     ((Object_142E70E20*)pArg1)->p10->Slot101(&pLocal2, ((Object_142E70E20*)pArg1)->p60, &tLocal1);
-    void* pLocal3 = sub_00000001436EDC40(sub_00000001436F0730());
+    void* pLocal3 = sub_00000001436EDC40(OsGetMainWindow());
     Object_142E70E20_3 tLocal4;
     sub_00000001436EC7B0(pLocal3, &tLocal4);
     ((Object_142E70E20*)pArg1)->n94 = tLocal4.n14;

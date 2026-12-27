@@ -12,7 +12,7 @@ void* sub_00000001413AE220(void*);   // 0x00000001413AE220
 void* sub_0000000141384770(void*);   // 0x0000000141384770
 const char* sub_0000000142FDFCD0(void*);   // 0x0000000142FDFCD0
 // iblis: differs the types it is used with here
-const char* sub_000000014378F040(const char*);   // 0x000000014378F040
+const char* bcGetBaseName(const char*);   // 0x000000014378F040
 // iblis: differs the types it is used with here
 extern char g_000000014AFC34F0[];   // 0x000000014AFC34F0
 bool sub_00000001439BA750(void*, const char*);   // 0x00000001439BA750
@@ -37,7 +37,7 @@ void sub_0000000142B1B760(Object_142B1B760* pArg1, void** pArg2, void* pArg3)
     {
         szPath = "<invalid path>";
     }
-    szPath = sub_000000014378F040(szPath);
+    szPath = bcGetBaseName(szPath);
     if (!sub_00000001439BA750(g_000000014AFC34F0, szPath))
     {
         return;

@@ -10,7 +10,7 @@ struct Object_141A0DF10
 };
 
 int sub_0000000140343AD0(void*, int);   // 0x0000000140343AD0
-void sub_0000000141A0DEF0(int);   // 0x0000000141A0DEF0
+void bcAtomicThreadFence(int);   // 0x0000000141A0DEF0
 
 // 0x0000000141A0DF10
 void sub_0000000141A0DF10(Object_141A0DF10* p)
@@ -20,7 +20,7 @@ void sub_0000000141A0DF10(Object_141A0DF10* p)
     D2_ASSERT(newCount >= 0);
     if (newCount == 0)
     {
-        sub_0000000141A0DEF0(2);
+        bcAtomicThreadFence(2);
         p->Slot1();
     }
 }

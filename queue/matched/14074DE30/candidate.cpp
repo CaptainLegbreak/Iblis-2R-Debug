@@ -14,7 +14,7 @@ class UISystem
 public:
     static Unk_14010F420_UI* GetPropertyStore();   // 0x000000014158F860
 };
-int sub_00000001436F0B20(int);   // 0x00000001436F0B20
+int OsInputIsKeyDown(int);   // 0x00000001436F0B20
 
 // 0x000000014074DE30
 void sub_000000014074DE30(void* pArg1, void* pArg2, void* pArg3, unsigned char nArg4, unsigned char nArg5, unsigned char nArg6)
@@ -22,7 +22,7 @@ void sub_000000014074DE30(void* pArg1, void* pArg2, void* pArg3, unsigned char n
     if (pArg3)
     {
         int nLocal1 = nArg5;
-        if (sub_00000001404B81F0(pArg2, pArg3, nArg4, !sub_00000001436F0B20(16) && !nArg6 ? false : true, nLocal1, 0))
+        if (sub_00000001404B81F0(pArg2, pArg3, nArg4, !OsInputIsKeyDown(16) && !nArg6 ? false : true, nLocal1, 0))
         {
             if (!nArg5)
             {

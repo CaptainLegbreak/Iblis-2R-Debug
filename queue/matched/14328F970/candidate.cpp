@@ -163,6 +163,7 @@ struct Object_14328F970
 };
 
 void sub_0000000140940CE0(void*, void*, void*);   // 0x0000000140940CE0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140A26B90(void*, void*);   // 0x0000000140A26B90
 void sub_0000000140A26BD0(void*);   // 0x0000000140A26BD0
 // iblis: differs a destructor, called for a part of the object
@@ -170,7 +171,8 @@ void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x00000001410
 void* sub_00000001419B0410(void*, void*);   // 0x00000001419B0410
 int sub_0000000142F387F0(void*);   // 0x0000000142F387F0
 void* LogFmt(void*, void*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
-bool sub_000000014378E300(char*);   // 0x000000014378E300
+// iblis: differs the types here are placeholders, and the code is the same
+bool bcIsRootPath(char*);   // 0x000000014378E300
 bool sub_00000001437975D0(void*);   // 0x00000001437975D0
 
 // 0x000000014328F970
@@ -196,7 +198,7 @@ void sub_000000014328F970(Object_14328F970* pArg1, Object_14328F970_1* pArg2)
         }
         pArg1->n1C8 = 1;
         Object_14328F970_1* pLocal8 = pArg2;
-        if (!sub_000000014378E300((char*)pLocal8))
+        if (!bcIsRootPath((char*)pLocal8))
         {
             Object_14328F970_1 tLocal9;
             int nLocal10 = sub_0000000142F387F0(&tLocal9);

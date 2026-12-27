@@ -51,7 +51,7 @@ void sub_0000000141968F20(void*, void*);   // 0x0000000141968F20
 void* bcStrCopy(void*, unsigned long long, void*);   // 0x0000000143776A30
 unsigned long long sub_0000000143794CB0();   // 0x0000000143794CB0
 int sub_0000000143794FC0();   // 0x0000000143794FC0
-Object_141962B80_1 sub_0000000143798610(unsigned long long, int);   // 0x0000000143798610
+Object_141962B80_1 bcToDateTime(unsigned long long, int);   // 0x0000000143798610
 // iblis: differs it hands back a struct
 void* operator new[](unsigned long long);   // 0x00000001437D56A0
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
@@ -90,7 +90,7 @@ void sub_0000000141962B80(void* pArg1, void* pArg2, void* pArg3, unsigned int nA
     void* pLocal5 = (void*)sub_0000000143794CB0();
     int nLocal6 = sub_0000000143794FC0();
     void* pLocal7 = pLocal5;
-    tLocal1.n08 = sub_0000000143798610((unsigned long long)pLocal7, nLocal6);
+    tLocal1.n08 = bcToDateTime((unsigned long long)pLocal7, nLocal6);
     void* pLocal9 = operator new[]((unsigned long long)pLocal2);
     sub_0000000140490B10(&tLocal1.p30, pLocal9);
     Object_141962B80_3* pLocal11 = (Object_141962B80_3*)sub_0000000140491150(&tLocal1.p30);

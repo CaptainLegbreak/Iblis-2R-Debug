@@ -9,7 +9,10 @@ struct Object_143288430
 };
 
 void sub_00000001432887F0(void*, int, void*);   // 0x00000001432887F0
-int sub_0000000143288880(unsigned char**, int);   // 0x0000000143288880
+// iblis: differs the types here are placeholders, and the code is the same
+namespace pmBitmapAllocator {
+int Test(unsigned char**, int);   // 0x0000000143288880
+}
 
 // 0x0000000143288430
 int sub_0000000143288430(Object_143288430* pArg1, int nArg2, void* pArg3)
@@ -18,7 +21,7 @@ int sub_0000000143288430(Object_143288430* pArg1, int nArg2, void* pArg3)
     while (nLocal1 + nArg2 < pArg1->n08)
     {
         int nLocal2 = 0;
-        for (unsigned int nLocal3 = 0; nLocal3 < nArg2 && !sub_0000000143288880((unsigned char**)pArg1, nLocal1 + nLocal3); ++nLocal3)
+        for (unsigned int nLocal3 = 0; nLocal3 < nArg2 && !pmBitmapAllocator::Test((unsigned char**)pArg1, nLocal1 + nLocal3); ++nLocal3)
         {
             ++nLocal2;
         }

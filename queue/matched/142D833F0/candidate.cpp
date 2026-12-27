@@ -143,9 +143,11 @@ extern char g_000000014B01C918[];   // 0x000000014B01C918
 // iblis: differs only its bytes are used here
 void* c_str(void*);   // 0x000000014033DC20
 void* sub_00000001404B6580(void*, void*);   // 0x00000001404B6580
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001410153E0(void*);   // 0x00000001410153E0
 void* sub_000000014101D1C0(void*);   // 0x000000014101D1C0
 void* sub_000000014101D930(void*);   // 0x000000014101D930
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014101DBA0(void*);   // 0x000000014101DBA0
 void* sub_000000014101F830(void*);   // 0x000000014101F830
 int sub_0000000141023070(int, int);   // 0x0000000141023070
@@ -157,16 +159,18 @@ void* sub_0000000142D78BA0(Object_142D833F0);   // 0x0000000142D78BA0
 int sub_0000000142D78C20(Object_142D833F0);   // 0x0000000142D78C20
 // iblis: differs a struct is passed by value
 bool CreateTextureAndView(void*, void*, void*, void*, void*, void*, unsigned char);   // 0x0000000142D79AC0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000142D86390(Object_142D86390*);   // 0x0000000142D86390
 void sub_0000000142D91110(void*, void*, unsigned int, int, unsigned int);   // 0x0000000142D91110
 void** sub_0000000142E707A0(void**);   // 0x0000000142E707A0
 namespace PrismContext { 
 void GetThreadLoadingFrameBundle(void*, void*);   // 0x0000000142E707D0
+// iblis: differs the types here are placeholders, and the code is the same
 }
 void D2UploadMip(void*, void*, Interface_142D833F0*, void*, void*, int, int, Object_142D833F0_1, Object_142D833F0_1);   // 0x00000001430BF0F0
 // iblis: differs the classes the calls show
-int sub_00000001433C83C0(unsigned char, int);   // 0x00000001433C83C0
-int sub_00000001433C8410(unsigned char, int, int);   // 0x00000001433C8410
+int pmGetRowPitch(unsigned char, int);   // 0x00000001433C83C0
+int pmGetImagePitch(unsigned char, int, int);   // 0x00000001433C8410
 
 // 0x0000000142D833F0
 void* sub_0000000142D833F0(Object_142D833F0_5* pArg1, void* pArg2, int nArg3, int nArg4, unsigned int nArg5, void* pArg6)
@@ -203,8 +207,8 @@ void* sub_0000000142D833F0(Object_142D833F0_5* pArg1, void* pArg2, int nArg3, in
     ((Class_14101EE10*)(&tLocal2.n40))->operator=(pArg2);
 #line 2175 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Render\\src\\texture_cache.cpp"
     D2_ASSERT_TEXT_MESSAGE((CreateTextureAndView(&pLocal1->p08, &pLocal1->pF8, &pLocal1->n10, &tLocal2, pArg2, 0, 0) || false), "false", "Failed to create fallback texture!");
-    int nRowPitch = sub_00000001433C83C0(57, nArg3);
-    int nSlicePitch = sub_00000001433C8410(57, nRowPitch, nArg4);
+    int nRowPitch = pmGetRowPitch(57, nArg3);
+    int nSlicePitch = pmGetImagePitch(57, nRowPitch, nArg4);
     unsigned long long nSize = (unsigned long long)(nSlicePitch * nArg5);
     void* pData = _alloca(nSize);
     sub_0000000142D91110(pArg6, pData, nArg3, nArg4, nArg5);

@@ -10,7 +10,9 @@ struct Object_14034D040
 
 void sub_000000014034D690(void*, void*);   // 0x000000014034D690
 // iblis: differs the object is seen here through a placeholder type of this unit
-void sub_0000000143777E80(Object_143777E80*);   // 0x0000000143777E80
+namespace bcDebugArgs {
+void Truncate(Object_143777E80*);   // 0x0000000143777E80
+}
 
 // 0x000000014034D040
 void* sub_000000014034D040(Object_14034D040* pArg1, void* pArg2)
@@ -18,7 +20,7 @@ void* sub_000000014034D040(Object_14034D040* pArg1, void* pArg2)
     if (pArg1->n08 > 0 && !(char)((unsigned char*)pArg1->p00)[0])
     {
         sub_000000014034D690(pArg1, pArg2);
-        sub_0000000143777E80((Object_143777E80*)pArg1);
+        bcDebugArgs::Truncate((Object_143777E80*)pArg1);
     }
     return pArg1->p00;
 }

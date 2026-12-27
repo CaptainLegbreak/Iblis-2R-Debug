@@ -40,8 +40,10 @@ struct Object_1432B3BE0_1
 };
 
 
+namespace pmPackedTextureDesc { void Pack(Object_1432B3BE0* pArg1, Object_1432B3BE0_1* desc); }
+
 // 0x00000001432B3BE0
-void sub_00000001432B3BE0(Object_1432B3BE0* pArg1, Object_1432B3BE0_1* desc)
+void pmPackedTextureDesc::Pack(Object_1432B3BE0* pArg1, Object_1432B3BE0_1* desc)
 {
     ((Bits32_0_16*)&pArg1->n00)->b = desc->n14 - 1;
     ((Bits32_16_16*)&pArg1->n00)->b = desc->n18 - 1;

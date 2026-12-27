@@ -31,14 +31,15 @@ extern char g_0000000149960450[];   // 0x0000000149960450
 bool sub_0000000140336690();   // 0x0000000140336690
 bool sub_00000001404E46E0(Object_1404E46E0_1*, Object_1404E46E0*, unsigned char);   // 0x00000001404E46E0
 bool sub_00000001404E4E60(void*, void*, unsigned short);   // 0x00000001404E4E60
-int sub_00000001436F0B20_IsKeyDown(int);   // 0x00000001436F0B20
+// iblis: differs the types here are placeholders, and the code is the same
+int OsInputIsKeyDown(int);   // 0x00000001436F0B20
 
 // 0x00000001404DA1B0
 bool sub_00000001404DA1B0(Object_1404DA1B0_2* pArg1)
 {
-    unsigned char nLocal1 = sub_00000001436F0B20_IsKeyDown(16) ? true : false;
-    unsigned char nLocal2 = sub_00000001436F0B20_IsKeyDown(17) ? true : false;
-    unsigned char nLocal3 = sub_00000001436F0B20_IsKeyDown(18) ? true : false;
+    unsigned char nLocal1 = OsInputIsKeyDown(16) ? true : false;
+    unsigned char nLocal2 = OsInputIsKeyDown(17) ? true : false;
+    unsigned char nLocal3 = OsInputIsKeyDown(18) ? true : false;
     unsigned short nLocal4 = 0;
     int nLocal5;
     if (nLocal1)

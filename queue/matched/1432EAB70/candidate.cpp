@@ -31,9 +31,13 @@ struct Object_1432EA880
     int n24;                                // 0x24
 };
 
-int sub_00000001432EA110(void*);   // 0x00000001432EA110
+namespace pm_dxgi {
+int GetTextureFormat(void*);   // 0x00000001432EA110
 // iblis: differs the types here are placeholders, and the code is the same
-int sub_00000001432EA880(Object_1432EA880*);   // 0x00000001432EA880
+}
+namespace pm_dx11 {
+int GetBindFlags(Object_1432EA880*);   // 0x00000001432EA880
+}
 
 // 0x00000001432EAB70
 void sub_00000001432EAB70(Object_1432EAB70* d3dDesc, Object_1432EA880* pArg2)
@@ -44,7 +48,7 @@ void sub_00000001432EAB70(Object_1432EAB70* d3dDesc, Object_1432EA880* pArg2)
     d3dDesc->n04 = pArg2->n18;
     d3dDesc->n08 = pArg2->n1C;
     d3dDesc->n0C = pArg2->n24;
-    d3dDesc->n10 = sub_00000001432EA110(pArg2);
+    d3dDesc->n10 = pm_dxgi::GetTextureFormat(pArg2);
     d3dDesc->n14 = 0;
-    d3dDesc->n18 = sub_00000001432EA880(pArg2);
+    d3dDesc->n18 = pm_dx11::GetBindFlags(pArg2);
 }

@@ -202,7 +202,7 @@ void sub_00000001429969A0(float);   // 0x00000001429969A0
 bool sub_000000014299D4B0(Object_14299D4B0*, void*, float);   // 0x000000014299D4B0
 bool sub_000000014299D540(Object_14299D540*, void*, unsigned long long);   // 0x000000014299D540
 void* sub_000000014376CC50(void*, void*, ...);   // 0x000000014376CC50
-void* sub_000000014378F040(void*);   // 0x000000014378F040
+void* bcGetBaseName(void*);   // 0x000000014378F040
 
 extern Object_1411398E0_5 g_0000000145E206C8;   // 0x0000000145E206C8
 extern Object_1411398E0_5 g_0000000145E20718;   // 0x0000000145E20718
@@ -306,7 +306,7 @@ void sub_00000001411398E0(Object_1411398E0_17* pArg1)
                     {
                         void* pLocal27 = pLocal25;
                         void* pLocal28 = sub_000000014106F540(sub_000000014106B440(pLocal27));
-                        pLocal28 = sub_000000014378F040(pLocal28);
+                        pLocal28 = bcGetBaseName(pLocal28);
                         unsigned char nLocal29 = (unsigned char)sub_000000014106F770((Object_14106F770*)sub_000000014106B440(pLocal27));
                         void* pLocal30 = nLocal29 ? (void*)(&tLocal4) : (void*)(&tLocal5);
                         sub_0000000142995D60(0, pLocal30);

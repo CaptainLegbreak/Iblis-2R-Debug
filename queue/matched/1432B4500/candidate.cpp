@@ -7,8 +7,10 @@ struct Object_1432B4500
     int n04;                                // 0x04
 };
 
+namespace pmPackedTextureDesc { int Type(Object_1432B4500* pArg1); }
+
 // 0x00000001432B4500
-int sub_00000001432B4500(Object_1432B4500* pArg1)
+int pmPackedTextureDesc::Type(Object_1432B4500* pArg1)
 {
     return pArg1->n04 & 0xF;
 }

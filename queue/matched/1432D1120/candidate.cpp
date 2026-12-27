@@ -36,8 +36,10 @@ void* LogFmt(void*, void*, int, const char*, void*, const char*);   // 0x0000000
 void* D2Value140ABE9B0Strc(void*, int);   // 0x00000001432D3CE0
 // iblis: differs the name belongs to another function that is called here too
 
+namespace pm_dxgi { namespace Instance { void* Present(Object_1432D1120* pArg1, void* pArg2, Object_1432D1120_1* pArg3); } }
+
 // 0x00000001432D1120
-void* sub_00000001432D1120(Object_1432D1120* pArg1, void* pArg2, Object_1432D1120_1* pArg3)
+void* pm_dxgi::Instance::Present(Object_1432D1120* pArg1, void* pArg2, Object_1432D1120_1* pArg3)
 {
     int presentFlags = 0;
     if (pArg1->n80 && !pArg3->n50 && !pArg3->n38 && pArg3->n39)

@@ -9,8 +9,10 @@ struct Object_14034D170
 
 void sub_00000001403350B0(void*, void*);   // 0x00000001403350B0
 void sub_000000014034D700(void*, void*);   // 0x000000014034D700
-void sub_0000000143777E80(void*);   // 0x0000000143777E80
+namespace bcDebugArgs {
+void Truncate(void*);   // 0x0000000143777E80
 // iblis: differs this caller does not show the class behind the pointer
+}
 
 // 0x000000014034D170
 void* sub_000000014034D170(Object_14034D170* pArg1, void* pArg2, void* pArg3)
@@ -19,7 +21,7 @@ void* sub_000000014034D170(Object_14034D170* pArg1, void* pArg2, void* pArg3)
     {
         sub_000000014034D700(pArg1, pArg2);
         sub_00000001403350B0(pArg1, pArg3);
-        sub_0000000143777E80(pArg1);
+        bcDebugArgs::Truncate(pArg1);
     }
     return pArg1->p00;
 }

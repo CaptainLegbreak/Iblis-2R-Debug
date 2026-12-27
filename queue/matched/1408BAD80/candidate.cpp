@@ -199,7 +199,7 @@ void Broadcast(Object_14158E890_2*);   // 0x000000014158E890
 namespace UISystem { 
 Unk_14010F420_UI* GetPropertyStore();   // 0x000000014158F860
 }
-int sub_00000001436F0B20_IsKeyDown(int);   // 0x00000001436F0B20
+int OsInputIsKeyDown(int);   // 0x00000001436F0B20
 void sub_0000000143E87F60(void*, void*, void*);   // 0x0000000143E87F60
 
 // 0x00000001408BAD80
@@ -302,7 +302,7 @@ void sub_00000001408BAD80(Object_1408BAD80* pArg1, void* pArg2)
                 {
                     unsigned char nLocal63 = 0;
                     unsigned char nLocal64 = 1;
-                    if (sub_00000001436F0B20_IsKeyDown(17))
+                    if (OsInputIsKeyDown(17))
                     {
                         int nLocal65;
                         if (sub_00000001404BA380(&nLocal65))
@@ -390,7 +390,7 @@ void sub_00000001408BAD80(Object_1408BAD80* pArg1, void* pArg2)
                             {
                                 if (sub_00000001404032B0(24))
                                 {
-                                    if (sub_00000001436F0B20_IsKeyDown(16))
+                                    if (OsInputIsKeyDown(16))
                                     {
                                         if (pArg1->n630 == 3 && sub_00000001405510D0(pLocal59))
                                         {
@@ -480,7 +480,7 @@ void sub_00000001408BAD80(Object_1408BAD80* pArg1, void* pArg2)
                     }
                     else
                     {
-                        if (sub_00000001436F0B20_IsKeyDown(16))
+                        if (OsInputIsKeyDown(16))
                         {
                             if (sub_00000001404032B0(22))
                             {

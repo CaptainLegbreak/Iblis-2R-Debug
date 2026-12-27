@@ -148,6 +148,7 @@ extern char g_0000000147B8BE20[];   // 0x0000000147B8BE20
 void* ZoneScoped(Object_14033A3B0*, void*, unsigned char);   // 0x000000014033A3B0
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 __m128 sub_000000014046D2F0(void*);   // 0x000000014046D2F0
+// iblis: differs the types here are placeholders, and the code is the same
 float sub_0000000140535100(float);   // 0x0000000140535100
 void** sub_00000001406E8540(D2Record141374A40Strc*);   // 0x00000001406E8540
 void* sub_0000000141027E40(void*, void*, void*);   // 0x0000000141027E40
@@ -161,7 +162,7 @@ void sub_0000000142F9FD90(void*, void*);   // 0x0000000142F9FD90
 void sub_0000000142FF1720(Object_142FF1720*, Object_142FF1720*);   // 0x0000000142FF1720
 void* bcMtx44_LH_View(void*, Object_14379A310_2*, Object_14379A310*, Object_14379A310_1*);   // 0x000000014379A310
 void* bcMtx44_LH_Persp(void*, float, float, float, float);   // 0x000000014379ADB0
-void* sub_000000014379B070(void*, float, float, float);   // 0x000000014379B070
+void* bcMtx44_LH_InfReversedZPersp(void*, float, float, float);   // 0x000000014379B070
 void* bcInverse44(Object_14379B630_2*, void*);   // 0x000000014379B630
 
 namespace OmniShadows { void ProcessMatricesAndDrawLists(Object_142F76E40_1* pArg1, void* pArg2, Object_142F76E40_2* pArg3); }
@@ -178,7 +179,7 @@ void OmniShadows::ProcessMatricesAndDrawLists(Object_142F76E40_1* pArg1, void* p
         Object_142F76E40_5 tLocal5;
         Object_142F76E40_4 tLocal4;
         *(Object_142F76E40_3*)(&tLocal5.n270) = *(Object_142F76E40_3*)bcMtx44_LH_Persp(&tLocal4, sub_0000000140535100(90.0f), 1.0f, 1.0f, fLocal3);
-        *(Object_142F76E40_3*)(&tLocal5.n170) = *(Object_142F76E40_3*)sub_000000014379B070(&tLocal5, sub_0000000140535100(90.0f), 1.0f, 1.0f);
+        *(Object_142F76E40_3*)(&tLocal5.n170) = *(Object_142F76E40_3*)bcMtx44_LH_InfReversedZPersp(&tLocal5, sub_0000000140535100(90.0f), 1.0f, 1.0f);
         *(Object_142F76E40_3*)(&pLocal2->n610) = *(Object_142F76E40_3*)(&tLocal5.n170);
         pLocal2->n600 = pArg3->n44;
         void* pLocal6 = sub_0000000142B837F0(sub_0000000142B78350());

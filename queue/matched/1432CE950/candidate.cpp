@@ -20,15 +20,19 @@ struct Object_1432CE950
 
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 void* LogFmt(void*, void*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001432D1680(void*);   // 0x00000001432D1680
+// iblis: differs the types here are placeholders, and the code is the same
 void* D2Value140ABE9B0Strc(void*, int);   // 0x00000001432D3CE0
 extern "C" __declspec(dllimport) void FreeLibrary(void*);
 extern "C" __declspec(dllimport) int GetLastError();
 extern "C" __declspec(dllimport) void* GetProcAddress(void*, void*);
 extern "C" __declspec(dllimport) void* LoadLibraryW(void*);
 
+namespace pm_dxgi { namespace Instance { void* Init(Object_1432CE950* pArg1, Object_14101D360* pArg2); } }
+
 // 0x00000001432CE950
-void* sub_00000001432CE950(Object_1432CE950* pArg1, Object_14101D360* pArg2)
+void* pm_dxgi::Instance::Init(Object_1432CE950* pArg1, Object_14101D360* pArg2)
 {
     pArg1->p88 = LoadLibraryW((void*)L"dxgi.dll");
     if (!pArg1->p88)

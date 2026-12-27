@@ -34,9 +34,14 @@ void* sub_00000001416CC800();   // 0x00000001416CC800
 void sub_00000001416CF3C0(void*);   // 0x00000001416CF3C0
 void* sub_00000001416D05C0(Object_1416D05C0_1*, Object_1416D05C0_3*);   // 0x00000001416D05C0
 void* sub_00000001436ECAE0(void*, void*);   // 0x00000001436ECAE0
-bool sub_00000001436ED9C0(void*);   // 0x00000001436ED9C0
+// iblis: differs the types here are placeholders, and the code is the same
+namespace OsWindow {
+bool IsFullscreen(void*);   // 0x00000001436ED9C0
+}
 void* sub_00000001436EDC40(void*);   // 0x00000001436EDC40
-void sub_00000001436EEA70(void*, void*);   // 0x00000001436EEA70
+namespace OsWindow {
+void SetContentDesktopFrame(void*, void*);   // 0x00000001436EEA70
+}
 
 struct Mode_1416CC850
 {
@@ -49,7 +54,7 @@ void sub_00000001416CC850(int nArg1)
 {
     g_0000000149A20860 = nArg1;
     void* pLocal1 = sub_00000001416CC800();
-    if (pLocal1 && !sub_00000001436ED9C0(pLocal1))
+    if (pLocal1 && !OsWindow::IsFullscreen(pLocal1))
     {
         void* pLocal2 = sub_00000001436EDC40(pLocal1);
         Object_1416CC850_1 tRect;
@@ -64,6 +69,6 @@ void sub_00000001416CC850(int nArg1)
         sub_00000001416D05C0((Object_1416D05C0_1*)(&tLocal3), (Object_1416D05C0_3*)(&tRect));
         Object_1416CC850_1 tLocal7;
         tLocal7 = *(Object_1416CC850_1*)(&tLocal3);
-        sub_00000001436EEA70(pLocal1, &tLocal7);
+        OsWindow::SetContentDesktopFrame(pLocal1, &tLocal7);
     }
 }

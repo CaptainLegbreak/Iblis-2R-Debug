@@ -134,7 +134,8 @@ __m128 sub_0000000141110BF0(Object_141110BF0*, Object_141110BF0_1*);   // 0x0000
 __m128 sub_00000001414DCC20(void*, void*);   // 0x00000001414DCC20
 __m128 sub_00000001414DD330(Object_1414DD330_1*, Object_1414DD330*);   // 0x00000001414DD330
 __m128 sub_00000001414DD6D0(Object_1414DD6D0*, Object_1414DD6D0_1*);   // 0x00000001414DD6D0
-__m128 sub_00000001418037B0(void*);   // 0x00000001418037B0
+__m128 bcNormalize4(void*);   // 0x00000001418037B0
+// iblis: differs the types here are placeholders, and the code is the same
 struct Class_141852DA0_141859910
 {
     void* sub_0000000141859910(int);   // 0x0000000141859910
@@ -217,7 +218,7 @@ void sub_0000000141852DA0(Object_141852DA0* pArg1, void* pArg2, Object_141852DA0
         __m128 nLocal20 = pArg3->n10;
         __m128 nLocal21 = sub_00000001414DD330((Object_1414DD330_1*)(&nLocal20), (Object_1414DD330*)(&nLocal19));
         __m128 nLocal22 = nLocal21;
-        __m128 nLocal23 = sub_00000001418037B0(&nLocal22);
+        __m128 nLocal23 = bcNormalize4(&nLocal22);
         tJoined.b.n10 = nLocal23;
         __m128 nLocal25 = tJoined.a.n10;
         __m128 nLocal26 = pArg3->n20;

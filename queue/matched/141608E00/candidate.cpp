@@ -16,11 +16,13 @@ struct Object_141608E00
 };
 
 void sub_00000001416007A0(void*);   // 0x00000001416007A0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000141608330(void*);   // 0x0000000141608330
 // iblis: differs this caller does not show the class behind the pointer
 void sub_0000000141608DB0(void*);   // 0x0000000141608DB0
-void sub_000000014371AD30(unsigned char);   // 0x000000014371AD30
-void sub_000000014371B020();   // 0x000000014371B020
+// iblis: differs the types here are placeholders, and the code is the same
+void OsIMEEnable(unsigned char);   // 0x000000014371AD30
+void OsIMECancelComposition();   // 0x000000014371B020
 
 // 0x0000000141608E00
 void sub_0000000141608E00(Object_141608E00* pArg1)
@@ -36,6 +38,6 @@ void sub_0000000141608E00(Object_141608E00* pArg1)
         pArg1->nC21 = 0;
         sub_0000000141608330(pArg1);
     }
-    sub_000000014371B020();
-    sub_000000014371AD30(0);
+    OsIMECancelComposition();
+    OsIMEEnable(0);
 }

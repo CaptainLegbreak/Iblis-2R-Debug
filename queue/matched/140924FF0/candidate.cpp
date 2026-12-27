@@ -32,14 +32,16 @@ D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 bool sub_000000014033AD30(int*);   // 0x000000014033AD30
 int sub_0000000140340B00(void*, void*, ...);   // 0x0000000140340B00
 void* sub_000000014039A0F0(void*);   // 0x000000014039A0F0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001403D26B0(void*);   // 0x00000001403D26B0
 void* sub_0000000140486430(void*);   // 0x0000000140486430
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409251D0(void*, long long, int);   // 0x00000001409251D0
 void sub_0000000140925290(unsigned char, void*, void*);   // 0x0000000140925290
 void* sub_0000000140928910(void*, unsigned char, void*);   // 0x0000000140928910
 void sub_0000000143790650(void*);   // 0x0000000143790650
 bool bcIsFileOpen(void*);   // 0x00000001437913F0
-void sub_0000000143791430(void**);   // 0x0000000143791430
+void bcCloseFile(void**);   // 0x0000000143791430
 int sub_0000000143791970(void**, void*, int, int*);   // 0x0000000143791970
 
 // 0x0000000140924FF0
@@ -72,7 +74,7 @@ void sub_0000000140924FF0(unsigned char nArg1, void* pArg2, void* pArg3)
             BC_VERIFY_TEXT(sub_000000014033AD30(&nLocal7), "bcWriteFile(file, codePage.data(), narrow_cast<uint32_t>(codePage.size()), bytes)");
 #line 675 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp"
             D2_ASSERT_TEXT((void*)(unsigned long long)(unsigned int)nLocal8 == sub_000000014039A0F0(pArg3), "bytes == codePage.size()");
-            sub_0000000143791430(&pLocal2);
+            bcCloseFile(&pLocal2);
         }
         sub_0000000143790650(&pLocal2);
     }

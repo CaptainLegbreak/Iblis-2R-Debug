@@ -44,7 +44,7 @@ int sub_00000001419680B0(short*, void*, void*, ...);   // 0x00000001419680B0
 int sub_0000000143701630();   // 0x0000000143701630
 unsigned long long sub_0000000143794CB0();   // 0x0000000143794CB0
 int sub_0000000143794FC0();   // 0x0000000143794FC0
-Object_141963850_1 sub_0000000143798610(unsigned long long, int);   // 0x0000000143798610
+Object_141963850_1 bcToDateTime(unsigned long long, int);   // 0x0000000143798610
 // iblis: differs it hands back a struct
 extern "C" int fclose(void*);
 
@@ -73,7 +73,7 @@ void FlushLogs()
         void* pLocal5 = (void*)sub_0000000143794CB0();
         int nLocal6 = sub_0000000143794FC0();
         void* pLocal7 = pLocal5;
-        Object_141963850_1 tLocal8 = sub_0000000143798610((unsigned long long)pLocal7, nLocal6);
+        Object_141963850_1 tLocal8 = bcToDateTime((unsigned long long)pLocal7, nLocal6);
         int nLocal9 = tLocal8.n14 + 1;
         char aLocal10[528];
         sub_00000001419680B0((short*)aLocal10, (void*)(unsigned long long)(unsigned int)sub_0000000141966340(aLocal10), (void*)L"s%02d%02d%02d-%02d%02d", tLocal8.n18 % 100, nLocal9, tLocal8.n10, tLocal8.n0C, tLocal8.n08);

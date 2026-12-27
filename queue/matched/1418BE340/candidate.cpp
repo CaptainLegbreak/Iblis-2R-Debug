@@ -49,19 +49,23 @@ struct Object_1418BE340_6
     int n3C;                            // 0x3C
 };
 
-__m128 sub_00000001418037B0(void*);   // 0x00000001418037B0
+__m128 bcNormalize4(void*);   // 0x00000001418037B0
+// iblis: differs the types here are placeholders, and the code is the same
 bool dmEQ(void*, void*);   // 0x00000001418043C0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001418250F0(Object_1418250F0*, int);   // 0x00000001418250F0
 void* sub_0000000141837540(Object_141837540_3*, Object_141837540_1*);   // 0x0000000141837540
 void sub_0000000141839FB0(void*, void*, void*);   // 0x0000000141839FB0
+// iblis: differs the types here are placeholders, and the code is the same
 bool dmAll_EQ3(void*, void*);   // 0x000000014184C640
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char sub_0000000141877A20(Object_141877A20*, void*);   // 0x0000000141877A20
 
 // 0x00000001418BE340
 void sub_00000001418BE340(Object_1418BE340_1* pArg1, Object_1418BE340_5* pArg2, Object_1418BE340* pArg3)
 {
     __m128 nLocal1 = pArg3->n10;
-    __m128 nLocal2 = sub_00000001418037B0(&nLocal1);
+    __m128 nLocal2 = bcNormalize4(&nLocal1);
     __m128 nLocal3 = pArg1->n10;
     __m128 nLocal4 = pArg3->n00;
     __m128 nLocal6;

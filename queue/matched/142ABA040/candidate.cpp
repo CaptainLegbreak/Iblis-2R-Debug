@@ -341,7 +341,9 @@ void* sub_000000014033DA40(void*, void*, ...);   // 0x000000014033DA40
 void* c_str(void*);   // 0x000000014033DC20
 void* sub_000000014033E7C0(void*, void*, void*);   // 0x000000014033E7C0
 void* sub_000000014033EFC0(void*);   // 0x000000014033EFC0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001403C2910(void*, void*);   // 0x00000001403C2910
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014103C860(void*, void*, void*);   // 0x000000014103C860
 void sub_0000000142ABD450(void*, unsigned char);   // 0x0000000142ABD450
 void sub_0000000142ABD650(void*, unsigned char);   // 0x0000000142ABD650
@@ -370,6 +372,7 @@ void sub_0000000142AD8600(void*);   // 0x0000000142AD8600
 bool sub_0000000142AD8950(void*, void*);   // 0x0000000142AD8950
 void* sub_0000000142AD89A0(void*, void*);   // 0x0000000142AD89A0
 void* sub_0000000142AD8AA0(void*, void*);   // 0x0000000142AD8AA0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000142AD8C50(void*);   // 0x0000000142AD8C50
 void sub_0000000142AD8D20(void*);   // 0x0000000142AD8D20
 void sub_0000000142ADB170(Object_142ADB170*, void*, void*);   // 0x0000000142ADB170
@@ -385,7 +388,7 @@ void* sub_0000000142ED3D20(void*, int);   // 0x0000000142ED3D20
 void* Class_1434F20F0_0(void*);   // 0x00000001437905E0
 void sub_0000000143790650(void*);   // 0x0000000143790650
 int sub_0000000143791140(Object_143791140*, void*, int, int);   // 0x0000000143791140
-void sub_0000000143791430(void**);   // 0x0000000143791430
+void bcCloseFile(void**);   // 0x0000000143791430
 int sub_0000000143791970(void**, void*, int, int*);   // 0x0000000143791970
 
 struct Frame_142ABA040_1
@@ -568,7 +571,7 @@ void sub_0000000142ABA040(Object_142ABA040_22* pArg1)
         void* pLocal70 = c_str(&tFrame1.tLocal1.n28);
         int nLocal72;
         int nLocal71 = sub_0000000143791970(&pLocal28, pLocal70, nLocal69, &nLocal72);
-        sub_0000000143791430(&pLocal28);
+        bcCloseFile(&pLocal28);
         FreeBuffer(*(Buffer*)(&tFrame1.tLocal1.n28));
     }
     if (!g_000000014AFC137C)
@@ -592,7 +595,7 @@ void sub_0000000142ABA040(Object_142ABA040_22* pArg1)
             void* pLocal78 = c_str(&tFrame1.tLocal1.n50);
             int nLocal80;
             int nLocal79 = sub_0000000143791970(&pLocal73, pLocal78, nLocal77, &nLocal80);
-            sub_0000000143791430(&pLocal73);
+            bcCloseFile(&pLocal73);
             FreeBuffer(*(Buffer*)(&tFrame1.tLocal1.n50));
         }
         FreeBuffer(*(Buffer*)(&tFrame1.tLocal1.nC8));
@@ -620,7 +623,7 @@ void sub_0000000142ABA040(Object_142ABA040_22* pArg1)
                 void* pLocal86 = c_str(&tFrame1.tLocal1.n78);
                 int nLocal88;
                 int nLocal87 = sub_0000000143791970(&pLocal81, pLocal86, nLocal85, &nLocal88);
-                sub_0000000143791430(&pLocal81);
+                bcCloseFile(&pLocal81);
                 FreeBuffer(*(Buffer*)(&tFrame1.tLocal1.n78));
             }
             FreeBuffer(*(Buffer*)(&tFrame1.tLocal1.nF0));

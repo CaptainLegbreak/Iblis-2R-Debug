@@ -28,18 +28,21 @@ struct Object_142E70F90
 };
 
 void sub_00000001436EC7B0(void*, void*);   // 0x00000001436EC7B0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001436EDC40(void*);   // 0x00000001436EDC40
 void sub_00000001436EE110(void*, int);   // 0x00000001436EE110
 void sub_00000001436EE3A0(void*);   // 0x00000001436EE3A0
-int sub_00000001436EE5E0(void*);   // 0x00000001436EE5E0
-void* sub_00000001436F0730();   // 0x00000001436F0730
+namespace OsWindow {
+int CurrentWindowMode(void*);   // 0x00000001436EE5E0
+}
+void* OsGetMainWindow();   // 0x00000001436F0730
 // iblis: differs the result is used here
 
 // 0x0000000142E70F90
 void sub_0000000142E70F90(Object_142E70F90* pArg1, int nArg2)
 {
-    void* pLocal1 = sub_00000001436F0730();
-    int nLocal2 = sub_00000001436EE5E0(pLocal1);
+    void* pLocal1 = OsGetMainWindow();
+    int nLocal2 = OsWindow::CurrentWindowMode(pLocal1);
     if (nArg2 != nLocal2)
     {
         void* pLocal3;

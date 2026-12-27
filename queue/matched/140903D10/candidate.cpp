@@ -20,9 +20,12 @@ struct Object_140903D10
 };
 
 void* sub_0000000140903C20(void*, void*);   // 0x0000000140903C20
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140904910(void*, int);   // 0x0000000140904910
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409058D0(void*);   // 0x00000001409058D0
-void sub_00000001437D67D0(void*, int, void*, ...);   // 0x00000001437D67D0
+// iblis: differs the types here are placeholders, and the code is the same
+void SErrDisplayAppFatal(void*, int, void*, ...);   // 0x00000001437D67D0
 // iblis: differs its verified types are not declared in this unit
 
 // 0x0000000140903D10
@@ -53,5 +56,5 @@ void sub_0000000140903D10(Object_140903D10_1* pArg1, void* pArg2, int nArg3, voi
         pLocal2->p00 = pLocal1;
         return;
     }
-    sub_00000001437D67D0((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\include\\STPL.H", 0x782, (void*)"Invalid case: %s=%u", "linktype", nArg3);
+    SErrDisplayAppFatal((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\include\\STPL.H", 0x782, (void*)"Invalid case: %s=%u", "linktype", nArg3);
 }

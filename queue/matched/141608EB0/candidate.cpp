@@ -9,16 +9,17 @@ struct Object_141608EB0
 };
 
 void sub_0000000141608370(void*);   // 0x0000000141608370
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000141608DB0(Object_141608DB0*);   // 0x0000000141608DB0
-void sub_000000014371AD30(unsigned char);   // 0x000000014371AD30
-void sub_000000014371B020();   // 0x000000014371B020
+void OsIMEEnable(unsigned char);   // 0x000000014371AD30
+void OsIMECancelComposition();   // 0x000000014371B020
 
 // 0x0000000141608EB0
 void sub_0000000141608EB0(Object_141608EB0* pArg1)
 {
     sub_0000000141608370(pArg1);
     sub_0000000141608DB0((Object_141608DB0*)pArg1);
-    sub_000000014371AD30(1);
-    sub_000000014371B020();
+    OsIMEEnable(1);
+    OsIMECancelComposition();
     pArg1->nC22 = 1;
 }

@@ -178,9 +178,12 @@ bool sub_000000014101F7F0(unsigned char*);   // 0x000000014101F7F0
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs it takes any number of arguments after these
 void sub_00000001432EBAF0(void*, void*, void*, void*, void*);   // 0x00000001432EBAF0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001432EDE60(Object_1432EDE60_1*);   // 0x00000001432EDE60
 void* sub_00000001432EE0C0(Object_1432EE0C0*, Object_1432EE0C0_5*, unsigned int, void*);   // 0x00000001432EE0C0
-void* sub_00000001432F6BD0(Object_1432F6BD0*, void*, int);   // 0x00000001432F6BD0
+namespace pm_dx11 { namespace Device {
+void* MakeResult(Object_1432F6BD0*, void*, int);   // 0x00000001432F6BD0
+} }
 void* sub_00000001432F93B0(Object_1432F93B0*);   // 0x00000001432F93B0
 void* sub_0000000143302D40(void*);   // 0x0000000143302D40
 void* sub_0000000143302D50(void*);   // 0x0000000143302D50
@@ -188,6 +191,7 @@ void sub_00000001433B7C70(Object_1433B7C70_2*, Object_1433B7C70*, unsigned char,
 void sub_00000001433B8BF0(void*, void*, int);   // 0x00000001433B8BF0
 unsigned char sub_000000014378F650(void*);   // 0x000000014378F650
 int sub_000000014378F7B0(void*, void*, void*, int);   // 0x000000014378F7B0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000143796820(void*);   // 0x0000000143796820
 
 // 0x00000001432ED590
@@ -219,7 +223,7 @@ void* sub_00000001432ED590(Object_1432ED590* pArg1, Object_1432ED590_1* pArg2, v
         if (nLocal3 < 0)
         {
             void* pLocal4;
-            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::Init", ((Object_1432ED590_6*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal4, nLocal3))->p00, (void*)"SetMaximumFrameLatency Failed");
+            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::Init", ((Object_1432ED590_6*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal4, nLocal3))->p00, (void*)"SetMaximumFrameLatency Failed");
             return pArg2;
         }
     }

@@ -41,7 +41,7 @@ struct Object_14199E350_2
 };
 
 bool sub_000000014033AD30(int*);   // 0x000000014033AD30
-void* sub_000000014033DC20(void*);   // 0x000000014033DC20
+void* c_str(void*);   // 0x000000014033DC20
 void* sub_0000000140479AC0(void*);   // 0x0000000140479AC0
 void* sub_0000000140940CE0(void*, void*, void*);   // 0x0000000140940CE0
 void* sub_00000001414C0020(void*, void*);   // 0x00000001414C0020
@@ -57,11 +57,13 @@ void* sub_00000001419FA770(void*);   // 0x00000001419FA770
 void* sub_00000001419FA7D0(void*);   // 0x00000001419FA7D0
 void sub_00000001419FAD60(Object_1419FAD60*, int);   // 0x00000001419FAD60
 void sub_00000001419FAD80(sub_00000001419FAD80_SaveFile*, void*);   // 0x00000001419FAD80
-void* sub_00000001437905E0(void*);   // 0x00000001437905E0
+void* Class_1434F20F0_0(void*);   // 0x00000001437905E0
 void sub_0000000143790650(void*);   // 0x0000000143790650
 int sub_0000000143791140(void*, void*, int, int);   // 0x0000000143791140
-void sub_0000000143791430(void**);   // 0x0000000143791430
+// iblis: differs the types here are placeholders, and the code is the same
+void bcCloseFile(void**);   // 0x0000000143791430
 int bcWriteFile(void*, void*, int, void*);   // 0x0000000143791970
+// iblis: differs the types here are placeholders, and the code is the same
 namespace blz { 
 unsigned long long GetSystemTime();   // 0x0000000143794CB0
 }
@@ -75,13 +77,13 @@ int sub_000000014199E350(Object_14199E350_2* pArg1, void* pArg2)
 #line 720 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\src\\platform\\PlatformServicesCom.cpp"
     D2_ASSERT_TEXT(sub_00000001419A6640((Object_1419A6640*)pArg2) != 1, "container->GetMountMode() != SaveSystem::Container::None");
     Object_14199E350 tLocal1;
-    tLocal1.p10 = sub_000000014033DC20(sub_00000001419FA770(pArg1));
-    tLocal1.p18 = sub_000000014033DC20(sub_00000001419A6660(pArg2));
+    tLocal1.p10 = c_str(sub_00000001419FA770(pArg1));
+    tLocal1.p18 = c_str(sub_00000001419A6660(pArg2));
     Object_14199E350_1 tLocal2;
     sub_0000000140940CE0(&tLocal2, tLocal1.p18, tLocal1.p10);
     sub_00000001414C0020(&tLocal1, &pArg1->n00);
     void* pLocal3;
-    sub_00000001437905E0(&pLocal3);
+    Class_1434F20F0_0(&pLocal3);
     int nLocal4 = sub_0000000143791140(&pLocal3, &tLocal2, 4, 0);
     if (sub_000000014033AD30(&nLocal4))
     {
@@ -91,7 +93,7 @@ int sub_000000014199E350(Object_14199E350_2* pArg1, void* pArg2)
         tLocal1.n08 = bcWriteFile(&pLocal3, tLocal1.p20, nLocal6, &nLocal5);
         tLocal1.p28 = (void*)blz::GetSystemTime();
         sub_00000001419FAD80((sub_00000001419FAD80_SaveFile*)pArg1, tLocal1.p28);
-        sub_0000000143791430(&pLocal3);
+        bcCloseFile(&pLocal3);
         sub_00000001419FAD60((Object_1419FAD60*)pArg1, 3);
         int nLocal7 = 0;
         sub_0000000143790650(&pLocal3);

@@ -239,11 +239,15 @@ void* sub_0000000142F56340(Object_142F373D0_1*, void*, void*);   // 0x0000000142
 void* sub_0000000142F56560(Object_142F373D0_1*, void*, void*);   // 0x0000000142F56560
 void* sub_0000000142F57410(void*, void*);   // 0x0000000142F57410
 void* sub_00000001436ED5D0(void*, void*);   // 0x00000001436ED5D0
-void* sub_00000001436ED7B0(void*, void*);   // 0x00000001436ED7B0
+namespace OsWindow {
+void* MinBoundsSize(void*, void*);   // 0x00000001436ED7B0
+}
 float sub_00000001436ED800(void*);   // 0x00000001436ED800
 float sub_00000001436ED830(void*);   // 0x00000001436ED830
-int sub_00000001436EE5E0(void*);   // 0x00000001436EE5E0
-void* sub_00000001436F0730();   // 0x00000001436F0730
+namespace OsWindow {
+int CurrentWindowMode(void*);   // 0x00000001436EE5E0
+}
+void* OsGetMainWindow();   // 0x00000001436F0730
 // iblis: differs the result is used here
 void* sub_000000014376CC50(void*, void*, ...);   // 0x000000014376CC50
 
@@ -305,7 +309,7 @@ void sub_0000000142F18CE0(Object_142F18CE0* pArg1)
         unsigned int nLocal15 = sub_0000000142F383B0(aLocal16);
         int nLocal17 = nLocal15 - 1;
         int nLocal18 = 0;
-        int nLocal19 = sub_00000001436EE5E0(sub_00000001436F0730());
+        int nLocal19 = OsWindow::CurrentWindowMode(OsGetMainWindow());
         unsigned int nLocal20 = ((Object_142F18CE0_3*)sub_0000000141619E20(&nLocal19, &nLocal18, &nLocal17))->n00;
         if (sub_0000000142950570((void*)"Window Mode", (long long)aLocal16[nLocal20], 0))
         {
@@ -326,7 +330,7 @@ void sub_0000000142F18CE0(Object_142F18CE0* pArg1)
         sub_0000000142F40C50(&tLocal25);
         void* pLocal26 = pArg1->p2E40;
         sub_0000000142E71080((Object_142E71080*)pLocal26, &tLocal25);
-        if (!sub_00000001436EE5E0(sub_00000001436F0730()))
+        if (!OsWindow::CurrentWindowMode(OsGetMainWindow()))
         {
             Object_142F18CE0_5 tLocal27;
             sub_0000000142F40CE0(&tLocal27);
@@ -346,8 +350,8 @@ void sub_0000000142F18CE0(Object_142F18CE0* pArg1)
             Object_142F18CE0_11 tLocal35;
             while (pLocal33 != sub_0000000142F55DD0(&tLocal27))
             {
-                void* pLocal34 = sub_00000001436F0730();
-                sub_00000001436ED7B0(pLocal34, &tLocal35);
+                void* pLocal34 = OsGetMainWindow();
+                OsWindow::MinBoundsSize(pLocal34, &tLocal35);
                 if (pLocal33->n00 < tLocal35.n00 || pLocal33->n04 < tLocal35.n04)
                 {
                     pLocal33 = (Object_142F18CE0_12*)sub_0000000142F55EC0(&tLocal27, pLocal33);
@@ -364,7 +368,7 @@ void sub_0000000142F18CE0(Object_142F18CE0* pArg1)
                     }
                 }
             }
-            void* pLocal39 = sub_00000001436F0730();
+            void* pLocal39 = OsGetMainWindow();
             Object_142F18CE0_13 tLocal40;
             sub_00000001436ED5D0(pLocal39, &tLocal40);
             Object_142F18CE0_14 tLocal41;

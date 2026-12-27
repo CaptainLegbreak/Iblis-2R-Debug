@@ -13,10 +13,13 @@ struct Object_143287AD0_1
     unsigned int n08;                   // 0x08
 };
 
-void* sub_00000001432C5120(void*, void*, void*, void*);   // 0x00000001432C5120
+namespace LibAlloc {
+void* AllocateHandle(void*, void*, void*, void*);   // 0x00000001432C5120
+// iblis: differs the types here are placeholders, and the code is the same
+}
 
 // 0x0000000143287AD0
 void* sub_0000000143287AD0(Object_143287AD0* pArg1, Object_143287AD0_1* pArg2, void* pArg3)
 {
-    return sub_00000001432C5120(&pArg1->n08, pArg2->p00, (void*)(unsigned long long)pArg2->n08, pArg3);
+    return LibAlloc::AllocateHandle(&pArg1->n08, pArg2->p00, (void*)(unsigned long long)pArg2->n08, pArg3);
 }

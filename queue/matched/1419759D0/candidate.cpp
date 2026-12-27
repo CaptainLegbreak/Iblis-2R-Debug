@@ -11,7 +11,7 @@ struct Object_1419759D0
 void* sub_00000001403622E0(void*);   // 0x00000001403622E0
 void* sub_0000000140A26B90(void*, void*);   // 0x0000000140A26B90
 void sub_0000000140A26BD0(void*);   // 0x0000000140A26BD0
-bool sub_0000000143796920(void*, void*, void*);   // 0x0000000143796920
+bool bcTryWaitForConditionVariable(void*, void*, void*);   // 0x0000000143796920
 // iblis: differs its result is read at the size this caller uses
 
 // 0x00000001419759D0
@@ -20,6 +20,6 @@ void sub_00000001419759D0(Object_1419759D0* pArg1)
     void* pLocal1;
     sub_0000000140A26B90(&pLocal1, &pArg1->n08);
     void* pLocal2 = sub_00000001403622E0((void*)10);
-    sub_0000000143796920(&pArg1->n00, &pArg1->n08, pLocal2);
+    bcTryWaitForConditionVariable(&pArg1->n00, &pArg1->n08, pLocal2);
     sub_0000000140A26BD0(&pLocal1);
 }

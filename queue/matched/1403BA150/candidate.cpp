@@ -17,7 +17,8 @@ struct Object_1403BA150_1
 void sub_00000001403B9770();   // 0x00000001403B9770
 sub_00000001403BB7C0_State* sub_00000001403C13A0();   // 0x00000001403C13A0
 bool sub_000000014068DCA0(void*, int);   // 0x000000014068DCA0
-int sub_00000001436F0B20_IsKeyDown(int);   // 0x00000001436F0B20
+// iblis: differs the types here are placeholders, and the code is the same
+int OsInputIsKeyDown(int);   // 0x00000001436F0B20
 
 // 0x00000001403BA150
 unsigned char sub_00000001403BA150(Object_1403BA150* pArg1)
@@ -29,7 +30,7 @@ unsigned char sub_00000001403BA150(Object_1403BA150* pArg1)
     }
     sub_00000001403B9770();
     unsigned char nLocal2 = 1;
-    unsigned char nLocal3 = sub_00000001436F0B20_IsKeyDown(17) ? true : false;
+    unsigned char nLocal3 = OsInputIsKeyDown(17) ? true : false;
     if (!nLocal3)
     {
         void* pLocal4 = &((Object_1403BA150_1*)sub_00000001403C13A0())->nF0;

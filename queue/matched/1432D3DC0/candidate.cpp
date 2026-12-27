@@ -4,8 +4,10 @@
 
 extern int g_00000001481977E0[];   // 0x00000001481977E0
 
+namespace pm_dxgi { int GetSwapChainFormat(unsigned char f); }
+
 // 0x00000001432D3DC0
-int sub_00000001432D3DC0(unsigned char f)
+int pm_dxgi::GetSwapChainFormat(unsigned char f)
 {
     switch (f)
     {

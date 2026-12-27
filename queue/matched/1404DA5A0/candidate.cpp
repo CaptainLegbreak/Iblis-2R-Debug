@@ -3,7 +3,7 @@
 unsigned short CmdTblGetCmd(int, int);   // 0x00000001404D4F60
 unsigned short sub_00000001404D5E70(unsigned short);   // 0x00000001404D5E70
 unsigned short sub_00000001404D5E90(unsigned short);   // 0x00000001404D5E90
-int sub_00000001436F0B20(int);   // 0x00000001436F0B20
+int OsInputIsKeyDown(int);   // 0x00000001436F0B20
 
 // 0x00000001404DA5A0
 bool sub_00000001404DA5A0(int nArg1, int nArg2)
@@ -22,5 +22,5 @@ bool sub_00000001404DA5A0(int nArg1, int nArg2)
     case 258:
         nLocal2 = 6;
     }
-    return sub_00000001436F0B20(nLocal2) && (nLocal3 == 0xFFFF || sub_00000001436F0B20(nLocal3));
+    return OsInputIsKeyDown(nLocal2) && (nLocal3 == 0xFFFF || OsInputIsKeyDown(nLocal3));
 }

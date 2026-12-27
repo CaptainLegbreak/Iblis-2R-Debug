@@ -27,8 +27,8 @@ struct Object_1432DE690_2
 };
 
 void* sub_0000000140547730(Object_140547730*, Object_140547730_1*);   // 0x0000000140547730
-int sub_00000001433C83C0(unsigned char, int);   // 0x00000001433C83C0
-int sub_00000001433C8410(unsigned char, int, int);   // 0x00000001433C8410
+int pmGetRowPitch(unsigned char, int);   // 0x00000001433C83C0
+int pmGetImagePitch(unsigned char, int, int);   // 0x00000001433C8410
 
 // 0x00000001432DE690
 void* sub_00000001432DE690(void* pArg1, Object_1432DE690_2* pArg2, Object_1432DE690* pArg3)
@@ -49,7 +49,7 @@ void* sub_00000001432DE690(void* pArg1, Object_1432DE690_2* pArg2, Object_1432DE
             int nLocal10 = 1;
             int nLocal11 = pArg3->n1C >> nLocal3;
             int nLocal12 = ((Object_1432DE690_1*)sub_0000000140547730((Object_140547730*)(&nLocal11), (Object_140547730_1*)(&nLocal10)))->n00;
-            int nLocal13 = sub_00000001433C8410(pArg3->n08, sub_00000001433C83C0(pArg3->n08, nLocal6), nLocal9) * nLocal12;
+            int nLocal13 = pmGetImagePitch(pArg3->n08, pmGetRowPitch(pArg3->n08, nLocal6), nLocal9) * nLocal12;
             nLocal1 += nLocal13;
         }
     }

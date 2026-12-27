@@ -27,8 +27,11 @@ struct Object_1431E7290_5
 };
 
 void* sub_0000000141803410(void*, void*, void*);   // 0x0000000141803410
-__m128 sub_00000001418037B0(void*);   // 0x00000001418037B0
+// iblis: differs the types here are placeholders, and the code is the same
+__m128 bcNormalize4(void*);   // 0x00000001418037B0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001431E7AA0(void*, void*);   // 0x00000001431E7AA0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001431E7290
 void sub_00000001431E7290(void* pArg1, void* pArg2, Object_1431E7290_5* pArg3)
@@ -41,5 +44,5 @@ void sub_00000001431E7290(void* pArg1, void* pArg2, Object_1431E7290_5* pArg3)
     tLocal4 = *(Object_1431E7290*)sub_0000000141803410(&tLocal3, &tLocal2, pArg2);
     *(Object_1431E7290*)pArg3 = tLocal4;
     __m128 nLocal5 = pArg3->n10;
-    __m128 nLocal6 = sub_00000001418037B0(&nLocal5);
+    __m128 nLocal6 = bcNormalize4(&nLocal5);
 }

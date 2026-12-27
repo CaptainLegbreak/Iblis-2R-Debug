@@ -221,7 +221,9 @@ struct Interface_1432EBF30_1
 };
 
 void* sub_0000000140618580(Object_140618580*, Object_140618580_1*);   // 0x0000000140618580
-void sub_00000001432C3BC0(Object_1432C3BC0_1*, Object_1432C3BC0*);   // 0x00000001432C3BC0
+namespace pm_win32 { namespace Instance {
+void OverrideCaps(Object_1432C3BC0_1*, Object_1432C3BC0*);   // 0x00000001432C3BC0
+} }
 bool sub_00000001432E80A0(int);   // 0x00000001432E80A0
 int sub_00000001432E80F0(int, int);   // 0x00000001432E80F0
 void* sub_00000001432ED150(Object_1432ED150_4*, void*, Object_1432ED150_2*, unsigned char);   // 0x00000001432ED150
@@ -230,7 +232,7 @@ void sub_0000000143325440(Object_143325440**, unsigned char);   // 0x00000001433
 void* sub_00000001433287F0(void*, void*);   // 0x00000001433287F0
 void sub_00000001433288D0(void*, void*);   // 0x00000001433288D0
 bool sub_0000000143340EF0(void*);   // 0x0000000143340EF0
-bool sub_00000001437C2070();   // 0x00000001437C2070
+bool bcIsRemoteDesktopSession();   // 0x00000001437C2070
 
 // 0x00000001432EBF30
 void sub_00000001432EBF30(Object_1432EBF30_4* pArg1, Object_1432EBF30_3* gpu, Object_1432EBF30_5* objects, Object_1432EBF30* deviceData)
@@ -239,7 +241,7 @@ void sub_00000001432EBF30(Object_1432EBF30_4* pArg1, Object_1432EBF30_3* gpu, Ob
     caps->n00 = 2;
     caps->n01 = 1;
     *(Object_1432EBF30_2*)(&caps->n02) = *(Object_1432EBF30_2*)(&gpu->n20);
-    sub_00000001432C3BC0((Object_1432C3BC0_1*)pArg1->p20, (Object_1432C3BC0*)caps);
+    pm_win32::Instance::OverrideCaps((Object_1432C3BC0_1*)pArg1->p20, (Object_1432C3BC0*)caps);
     caps->nB8 = objects->n58;
     void* SupportShaderModel;
     sub_000000014331D430(&SupportShaderModel, caps);
@@ -376,7 +378,7 @@ void sub_00000001432EBF30(Object_1432EBF30_4* pArg1, Object_1432EBF30_3* gpu, Ob
     caps->n1B0 |= 0x40000000;
     caps->n1B0 &= 0x7FFFFFFF;
     caps->n1B4 |= 2;
-    if (sub_00000001437C2070())
+    if (bcIsRemoteDesktopSession())
     {
         caps->n1B4 &= 0xFFFFFFFD;
     }

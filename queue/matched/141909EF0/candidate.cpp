@@ -47,24 +47,33 @@ struct Object_141909EF0_3
 
 extern __m128 g_0000000145FFFC80;   // 0x0000000145FFFC80
 __m128 bcDot3(void*, void*);   // 0x00000001406EA7D0
+// iblis: differs the types here are placeholders, and the code is the same
 __m128 sub_0000000141110BB0(void*, void*);   // 0x0000000141110BB0
+// iblis: differs the types here are placeholders, and the code is the same
 __m128 sub_0000000141110BF0(void*, void*);   // 0x0000000141110BF0
 // iblis: differs the object is seen here through a placeholder type of this unit
 __m128 sub_0000000141123A60(float);   // 0x0000000141123A60
 __m128 sub_0000000141450650(void*, void*);   // 0x0000000141450650
+// iblis: differs the types here are placeholders, and the code is the same
 __m128 sub_00000001414DCC20(void*, void*);   // 0x00000001414DCC20
 __m128 bcCross(void*, void*);   // 0x00000001414DD240
+// iblis: differs the types here are placeholders, and the code is the same
 __m128 sub_00000001414DD6D0(void*, void*);   // 0x00000001414DD6D0
+// iblis: differs the types here are placeholders, and the code is the same
 __m128 bcNormalize3(void*);   // 0x00000001414E73F0
 __m128 sub_00000001418004B0(void*);   // 0x00000001418004B0
 void* sub_0000000141801700(Object_141801700*, Object_141801700_1*);   // 0x0000000141801700
 void* sub_0000000141801750(void*, void*);   // 0x0000000141801750
 // iblis: differs the object is seen here through a placeholder type of this unit
 __m128 sub_0000000141802B10(void*, void*);   // 0x0000000141802B10
-__m128 sub_00000001418037B0(void*);   // 0x00000001418037B0
+// iblis: differs the types here are placeholders, and the code is the same
+__m128 bcNormalize4(void*);   // 0x00000001418037B0
+// iblis: differs the types here are placeholders, and the code is the same
 __m128 sub_0000000141804070(void*);   // 0x0000000141804070
+// iblis: differs the types here are placeholders, and the code is the same
 float sub_000000014184C6B0(void*);   // 0x000000014184C6B0
 __m128 sub_00000001418B74A0(void*, void*);   // 0x00000001418B74A0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000141909EF0
 void sub_0000000141909EF0(Object_141909EF0* pArg1, Object_141909EF0_3* pArg2, Object_141909EF0_1* pArg3)
@@ -201,7 +210,7 @@ void sub_0000000141909EF0(Object_141909EF0* pArg1, Object_141909EF0_3* pArg2, Ob
     __m128 nLocal98 = nLocal97;
     sub_0000000141801750(&nLocal6, &nLocal98);
     __m128 nLocal99 = nLocal6;
-    __m128 nLocal100 = sub_00000001418037B0(&nLocal99);
+    __m128 nLocal100 = bcNormalize4(&nLocal99);
     nLocal6 = nLocal100;
     __m128 nLocal101 = nLocal84;
     __m128 nLocal102 = nLocal4;
@@ -220,7 +229,7 @@ void sub_0000000141909EF0(Object_141909EF0* pArg1, Object_141909EF0_3* pArg2, Ob
     __m128 nLocal114 = nLocal113;
     sub_0000000141801700((Object_141801700*)(&nLocal8), (Object_141801700_1*)(&nLocal114));
     __m128 nLocal115 = nLocal8;
-    __m128 nLocal116 = sub_00000001418037B0(&nLocal115);
+    __m128 nLocal116 = bcNormalize4(&nLocal115);
     nLocal8 = nLocal116;
     ((Object_141909EF0_2*)pArg2->p40)[nLocal1].n00 = nLocal5;
     ((Object_141909EF0_2*)pArg2->p40)[nLocal1].n10 = nLocal6;

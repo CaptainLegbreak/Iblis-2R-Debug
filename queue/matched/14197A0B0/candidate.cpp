@@ -40,10 +40,11 @@ struct Array_141982570
 };
 extern char g_000000014AF2F360[];   // 0x000000014AF2F360
 int sub_0000000140BC0310(void*, void*, ...);   // 0x0000000140BC0310
-void* sub_00000001436F0730();   // 0x00000001436F0730
+void* OsGetMainWindow();   // 0x00000001436F0730
 // iblis: differs the result is used here
 void sub_00000001436F0FF0(void*, int, void*, void*, void*, void*);   // 0x00000001436F0FF0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014197A0B0
 void sub_000000014197A0B0(int nArg1)
@@ -57,5 +58,5 @@ void sub_000000014197A0B0(int nArg1)
     ((Bits8_2_1*)&pLocal2->n00)->b = 1;
     Object_14197A0B0_3* pLocal3 = (Object_14197A0B0_3*)&((Array_141982570*)g_000000014AF2F360)->operator[]((long long)nArg1);
     ((Bits8_6_1*)&pLocal3->n00)->b = 1;
-    sub_00000001436F0FF0(sub_00000001436F0730(), 36, &((Object_14197A0B0_4*)((long long)nArg1))->n00, 0, 0, 0);
+    sub_00000001436F0FF0(OsGetMainWindow(), 36, &((Object_14197A0B0_4*)((long long)nArg1))->n00, 0, 0, 0);
 }

@@ -128,7 +128,7 @@ void* sub_0000000142A0FC00(void*, void*, int, unsigned char);   // 0x0000000142A
 bool sub_0000000142A0FDF0();   // 0x0000000142A0FDF0
 bool sub_0000000142A10110();   // 0x0000000142A10110
 float sub_00000001436ED860(void*);   // 0x00000001436ED860
-void* sub_00000001436F0730();   // 0x00000001436F0730
+void* OsGetMainWindow();   // 0x00000001436F0730
 // iblis: differs the result is used here
 unsigned long long TIME_GetNanoseconds();   // 0x0000000143794D00
 bool sub_00000001439B88D0(void*, void*, void*, unsigned char, unsigned char, void*);   // 0x00000001439B88D0
@@ -239,7 +239,7 @@ void sub_0000000141009080()
         sub_00000001439C1270();
     }
     Object_141009080_10* pLocal30 = (Object_141009080_10*)sub_000000014298EB80();
-    pLocal30->fA8 = sub_00000001436ED860(sub_00000001436F0730());
+    pLocal30->fA8 = sub_00000001436ED860(OsGetMainWindow());
     unsigned char nLocal31 = 1;
     if (sub_0000000140336690())
     {

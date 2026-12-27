@@ -14,8 +14,10 @@ int sub_00000001430C3AB0(int, int);   // 0x00000001430C3AB0
 int sub_00000001432B1720(int);   // 0x00000001432B1720
 int sub_00000001433C7FD0(unsigned char);   // 0x00000001433C7FD0
 
+namespace pm_dx11 { int GetBindFlags(Object_1432EA880* desc); }
+
 // 0x00000001432EA880
-int sub_00000001432EA880(Object_1432EA880* desc)
+int pm_dx11::GetBindFlags(Object_1432EA880* desc)
 {
     int bindFlags = 0;
     if (sub_00000001430C3A80(sub_00000001430C3AB0(desc->n04, 1)))

@@ -46,8 +46,8 @@ struct Interface_142D75F90
 
 void* sub_000000014101D820(Object_14101D820*);   // 0x000000014101D820
 sub_0000000142E707A0_Record* sub_0000000142B782F0();   // 0x0000000142B782F0
-int sub_00000001433C83C0(unsigned char, int);   // 0x00000001433C83C0
-int sub_00000001433C8410(unsigned char, int, int);   // 0x00000001433C8410
+int pmGetRowPitch(unsigned char, int);   // 0x00000001433C83C0
+int pmGetImagePitch(unsigned char, int, int);   // 0x00000001433C8410
 
 // 0x0000000142D75F90
 void* sub_0000000142D75F90(Object_142D75F90_1* pArg1)
@@ -56,8 +56,8 @@ void* sub_0000000142D75F90(Object_142D75F90_1* pArg1)
     Object_142D75F90 tLocal2;
     sub_000000014101D820((Object_14101D820*)(&tLocal2));
     ((Interface_142D75F90*)pLocal1->p10)->vf10(pArg1->p08, &tLocal2);
-    int nLocal3 = sub_00000001433C83C0(tLocal2.n08, tLocal2.n14);
-    int nLocal4 = sub_00000001433C8410(tLocal2.n08, nLocal3, tLocal2.n18);
+    int nLocal3 = pmGetRowPitch(tLocal2.n08, tLocal2.n14);
+    int nLocal4 = pmGetImagePitch(tLocal2.n08, nLocal3, tLocal2.n18);
     void* pLocal5 = (void*)(unsigned long long)(unsigned int)(nLocal4 * tLocal2.n1C);
     if (tLocal2.n24 > 1)
     {

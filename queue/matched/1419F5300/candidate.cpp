@@ -159,8 +159,9 @@ void sub_00000001419F9C80(void*, void*, void*);   // 0x00000001419F9C80
 void* sub_00000001419F9E90(void*, void*, void*);   // 0x00000001419F9E90
 void sub_00000001419F9EE0(void*, void*, void*);   // 0x00000001419F9EE0
 void* sub_000000014376CC50(void*, void*, ...);   // 0x000000014376CC50
-void sub_00000001437AE4E0(Object_1437AE4E0**);   // 0x00000001437AE4E0
+void bcStopFileWatcher(Object_1437AE4E0**);   // 0x00000001437AE4E0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 extern "C" void __stosb(unsigned char*, unsigned char, unsigned long long);
 #pragma intrinsic(__stosb)
@@ -244,7 +245,7 @@ void UpdateFileWatch()
             tFrame1.pLocal15 = tFrame1.pLocal2;
             if (sub_00000001419F7B20(&tFrame1.tLocal14, sub_00000001419F9BD0(tFrame1.pLocal15, &tFrame1.tLocal6.n90)))
             {
-                sub_00000001437AE4E0((Object_1437AE4E0**)(&((Object_1419F5300_7*)sub_00000001419F7BC0(&tFrame1.tLocal14))->n30));
+                bcStopFileWatcher((Object_1437AE4E0**)(&((Object_1419F5300_7*)sub_00000001419F7BC0(&tFrame1.tLocal14))->n30));
                 tFrame1.pLocal16 = tFrame1.pLocal2;
                 *(Object_1419F5300_8*)(&tFrame1.tLocal6.n18) = *(Object_1419F5300_8*)(&tFrame1.tLocal14);
                 *(Object_1419F5300_8*)(&tFrame1.tLocal6.n30) = *(Object_1419F5300_8*)(&tFrame1.tLocal6.n18);

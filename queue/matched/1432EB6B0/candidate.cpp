@@ -61,7 +61,9 @@ struct Object_14101D360
 
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 bool sub_000000014101F7F0(unsigned char*);   // 0x000000014101F7F0
-bool sub_00000001432C47F0(Object_1432C47F0*);   // 0x00000001432C47F0
+namespace pm_win32 { namespace Instance {
+bool IsCompatible(Object_1432C47F0*);   // 0x00000001432C47F0
+} }
 void sub_00000001432ED590(void*, void*, void*, void*, void*);   // 0x00000001432ED590
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143303B30(void*, void*, void*, void*);   // 0x0000000143303B30
@@ -74,7 +76,7 @@ void sub_000000014332D0C0(void*);   // 0x000000014332D0C0
 // 0x00000001432EB6B0
 void* sub_00000001432EB6B0(Object_1432EB6B0* pArg1, Object_14101D360* pArg2, Object_1432C47F0* gpu_, void* desc, Object_1432EB6B0_4* objects, void* deviceData)
 {
-    if (!sub_00000001432C47F0(gpu_))
+    if (!pm_win32::Instance::IsCompatible(gpu_))
     {
         sub_000000014101D360(pArg2, 1);
         return pArg2;

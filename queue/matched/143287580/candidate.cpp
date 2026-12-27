@@ -13,12 +13,15 @@ struct Object_143287580
     unsigned int n08;                       // 0x08
 };
 
-void* sub_00000001432C5120(void*, void*, void*, void*);   // 0x00000001432C5120
+namespace LibAlloc {
+void* AllocateHandle(void*, void*, void*, void*);   // 0x00000001432C5120
+// iblis: differs the types here are placeholders, and the code is the same
+}
 
 // 0x0000000143287580
 void* sub_0000000143287580(Object_143287580_1* pArg1, Object_143287580* pArg2, void* pArg3)
 {
     unsigned int nLocal1 = pArg2->n08;
     nLocal1 = nLocal1 <= 0x10000 ? 0x10000 : 0x400000;
-    return sub_00000001432C5120(&pArg1->n08, pArg2->p00, (void*)(unsigned long long)nLocal1, pArg3);
+    return LibAlloc::AllocateHandle(&pArg1->n08, pArg2->p00, (void*)(unsigned long long)nLocal1, pArg3);
 }

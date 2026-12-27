@@ -20,9 +20,10 @@ struct Buffer
 };
 
 void FreeBuffer(Buffer&);   // 0x0000000140335510
-void* sub_000000014033DC20(void*);   // 0x000000014033DC20
-void* sub_000000014039A230(void*, void*, void*, void*);   // 0x000000014039A230
-int sub_0000000143712550(void*);   // 0x0000000143712550
+void* c_str(void*);   // 0x000000014033DC20
+void* substr(void*, void*, void*, void*);   // 0x000000014039A230
+// iblis: differs the types here are placeholders, and the code is the same
+int OsClipboardPutString(void*);   // 0x0000000143712550
 
 // 0x0000000140690B50
 void sub_0000000140690B50(Object_140690B50_1* pArg1)
@@ -34,7 +35,7 @@ void sub_0000000140690B50(Object_140690B50_1* pArg1)
         return;
     Object_140690B50_1* pLocal4 = pArg1;
     Buffer tLocal5;
-    sub_000000014039A230(pLocal4, &tLocal5, (void*)(long long)nLocal2, (void*)(long long)(nLocal3 - nLocal2));
-    sub_0000000143712550(sub_000000014033DC20(&tLocal5));
+    substr(pLocal4, &tLocal5, (void*)(long long)nLocal2, (void*)(long long)(nLocal3 - nLocal2));
+    OsClipboardPutString(c_str(&tLocal5));
     FreeBuffer(tLocal5);
 }

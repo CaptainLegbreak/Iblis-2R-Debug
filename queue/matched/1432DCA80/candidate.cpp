@@ -45,7 +45,9 @@ void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x00000001410
 void* sub_00000001432DE520(void*);   // 0x00000001432DE520
 void* sub_00000001432E5400(void*);   // 0x00000001432E5400
 void sub_00000001432E6660(void*);   // 0x00000001432E6660
-void sub_00000001432E9860(Object_1432E9860*, Object_1432E9860_1*);   // 0x00000001432E9860
+namespace pmPackedBufferDesc {
+void Pack(Object_1432E9860*, Object_1432E9860_1*);   // 0x00000001432E9860
+}
 
 // 0x00000001432DCA80
 void* sub_00000001432DCA80(Object_1432DCA80* pArg1, void* pArg2, Object_1432DCA80_3* pArg3, unsigned char nArg4, Object_1432DCA80_4* pArg5)
@@ -55,7 +57,7 @@ void* sub_00000001432DCA80(Object_1432DCA80* pArg1, void* pArg2, Object_1432DCA8
         sub_00000001432E6660(&nArg4);
     }
     Object_1432DCA80_1* pLocal1 = (Object_1432DCA80_1*)sub_00000001432E5400(pArg1->p10);
-    sub_00000001432E9860((Object_1432E9860*)(&pLocal1->n18), (Object_1432E9860_1*)pArg3);
+    pmPackedBufferDesc::Pack((Object_1432E9860*)(&pLocal1->n18), (Object_1432E9860_1*)pArg3);
     if (((Object_1432DCA80_2*)sub_00000001432DE520(pArg1))->n1B4 >> 2 & 1 || pArg3->n00 == E8() || pArg3->n00 == (E8)1)
     {
         pLocal1->p10 = ((Interface_1432DCA80*)pArg1->p10)->vf1((unsigned long long)pArg3->n0C, 16);

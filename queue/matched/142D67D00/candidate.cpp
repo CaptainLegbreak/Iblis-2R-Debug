@@ -32,7 +32,8 @@ struct Object_142D67D00_3
     __m128 n00;                         // 0x00
 };
 
-__m128 sub_00000001418037B0(void*);   // 0x00000001418037B0
+__m128 bcNormalize4(void*);   // 0x00000001418037B0
+// iblis: differs the types here are placeholders, and the code is the same
 __m128 sub_0000000142D57FD0(Object_142D57FD0*);   // 0x0000000142D57FD0
 void sub_0000000142D71DA0(Object_142D71DA0*);   // 0x0000000142D71DA0
 
@@ -42,7 +43,7 @@ void* sub_0000000142D67D00(Object_142D67D00* pArg1, Object_142D67D00_2* pArg2, O
     pArg1->n00 = pArg4->n00;
     pArg1->n10 = pArg2->n00;
     __m128 nLocal1 = pArg3->n00;
-    pArg1->n20 = sub_00000001418037B0(&nLocal1);
+    pArg1->n20 = bcNormalize4(&nLocal1);
     pArg1->n30 = sub_0000000142D57FD0((Object_142D57FD0*)(&pArg1->n20));
     sub_0000000142D71DA0((Object_142D71DA0*)pArg1);
     return pArg1;

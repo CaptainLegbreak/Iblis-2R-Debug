@@ -24,9 +24,11 @@ void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* InlineString16(void*);   // 0x0000000140339830
 void* sub_000000014033D8E0(void*, void*);   // 0x000000014033D8E0
 void* sub_000000014033DC20(void*);   // 0x000000014033DC20
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140347B40(void*);   // 0x0000000140347B40
 void* sub_0000000140381240(void*, void*);   // 0x0000000140381240
 void* sub_00000001403C2910(void*, void*);   // 0x00000001403C2910
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001403E9010(void*);   // 0x00000001403E9010
 void* sub_00000001403EA9E0(void*, void*);   // 0x00000001403EA9E0
 void* sub_00000001403EF270(void*);   // 0x00000001403EF270
@@ -35,8 +37,10 @@ void sub_0000000141000810();   // 0x0000000141000810
 void sub_0000000141000860(int, int);   // 0x0000000141000860
 void sub_00000001416CCC30(void*);   // 0x00000001416CCC30
 void sub_00000001419692F0(void*, void*);   // 0x00000001419692F0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001419A95B0(void*, int);   // 0x00000001419A95B0
-int sub_00000001436F0B20(int);   // 0x00000001436F0B20
+// iblis: differs the types here are placeholders, and the code is the same
+int OsInputIsKeyDown(int);   // 0x00000001436F0B20
 void* sub_000000014376F860(void*, void*);   // 0x000000014376F860
 
 // 0x00000001403E9090
@@ -53,7 +57,7 @@ unsigned char sub_00000001403E9090(Object_1403E9090* pArg1, int nArg2, int* pArg
     case 8:
         pLocal2 = pArg3;
         bLocal3 = (*pLocal2 & 0x3FFFFFFF) == 13;
-        nLocal4 = sub_00000001436F0B20(18) ? true : false;
+        nLocal4 = OsInputIsKeyDown(18) ? true : false;
         if ((*pLocal2 & 0x3FFFFFFF) == 120)
         {
             Object_1403E9090_1 tLocal5;

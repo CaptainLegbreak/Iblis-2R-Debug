@@ -74,8 +74,11 @@ extern char g_0000000145ED1EA6[];   // 0x0000000145ED1EA6
 extern char g_000000014AAD6098[];   // 0x000000014AAD6098
 extern char g_000000014AAD60C8[];   // 0x000000014AAD60C8
 bool sub_00000001410495D0(void*, void*);   // 0x00000001410495D0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014106B460(void*);   // 0x000000014106B460
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014106F540(void*);   // 0x000000014106F540
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014106F6E0(Object_14106F6E0*);   // 0x000000014106F6E0
 void sub_0000000141478460(void*, Object_141478460*, void*);   // 0x0000000141478460
 bool sub_0000000141479E30(void*);   // 0x0000000141479E30
@@ -86,7 +89,7 @@ void* sub_000000014147C830(void*);   // 0x000000014147C830
 void sub_00000001416D4C10(int, int, void*, ...);   // 0x00000001416D4C10
 unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
 void* sub_0000000142FA47E0(Object_142FA47E0*, void*, int);   // 0x0000000142FA47E0
-void* sub_000000014378F040(void*);   // 0x000000014378F040
+void* bcGetBaseName(void*);   // 0x000000014378F040
 
 // 0x000000014146B420
 void sub_000000014146B420(Object_14146B420_2* pArg1, float fArg2)
@@ -109,8 +112,8 @@ void sub_000000014146B420(Object_14146B420_2* pArg1, float fArg2)
         void* pLocal8 = sub_00000001410495D0(&tLocal6, 0) ? (void*)sub_000000014106F540(sub_000000014106B460(&tLocal6)) : (void*)g_0000000145ED1EA6;
         void* aLocal9[] = { (void*)"Dawn 1", (void*)"Dawn 2", (void*)"Day", (void*)"Dusk 1", (void*)"Dusk 2", (void*)"Night" };
         sub_00000001416D4C10(25, 150, (void*)"Current time: %s (%.2f %% to %s)", aLocal9[nLocal2], (double)(fLocal3 * 100.0f), aLocal9[nLocal4]);
-        void* pLocal10 = sub_000000014378F040(pLocal8);
-        void* pLocal11 = sub_000000014378F040(pLocal7);
+        void* pLocal10 = bcGetBaseName(pLocal8);
+        void* pLocal11 = bcGetBaseName(pLocal7);
         sub_00000001416D4C10(25, 160, (void*)"blending from %s to %s", pLocal11, pLocal10);
         ((SharedRef_141066CA0*)(&tLocal6))->SharedRef_141066CA0::~SharedRef_141066CA0();
         ((SharedRef_141066CA0*)(&tLocal5))->SharedRef_141066CA0::~SharedRef_141066CA0();

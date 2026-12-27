@@ -19,8 +19,10 @@ int sub_00000001433C7FD0(unsigned char);   // 0x00000001433C7FD0
 extern int g_00000001481A0340[];   // 0x00000001481A0340
 extern int g_00000001481A0560[];   // 0x00000001481A0560
 
+namespace pm_dxgi { int GetTextureFormat(Object_1432EA110* desc); }
+
 // 0x00000001432EA110
-int sub_00000001432EA110(Object_1432EA110* desc)
+int pm_dxgi::GetTextureFormat(Object_1432EA110* desc)
 {
     return !desc->n3C && (!sub_00000001432B1720(pmGetFormatTypeFlags(sub_00000001433C7FD0(desc->n08), 32)) || !sub_00000001430C3A80(sub_00000001430C3AB0(desc->n04, 1))) ? g_00000001481A0340[desc->n08] : g_00000001481A0560[desc->n08];
 }

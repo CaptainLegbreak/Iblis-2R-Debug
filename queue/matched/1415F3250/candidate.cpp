@@ -250,18 +250,18 @@ void* InlineString16(void*);   // 0x0000000140339830
 void* c_str(void*);   // 0x000000014033DC20
 void* sub_0000000140355A80(Object_140355A80*, Object_140355A80_3*, Object_140355A80_4*);   // 0x0000000140355A80
 void sub_0000000140356B90(Object_140356B90*);   // 0x0000000140356B90
-void* sub_000000014035B680_Arg(void*, void*, void*);   // 0x000000014035B680
+void* Str_14035B680(void*, void*, void*);   // 0x000000014035B680
 int sub_0000000140367E00();   // 0x0000000140367E00
 void* sub_000000014036AED0(void*);   // 0x000000014036AED0
 bool sub_000000014036B090();   // 0x000000014036B090
-void* sub_0000000140390D80(void*, void*);   // 0x0000000140390D80
+void* Add(void*, void*);   // 0x0000000140390D80
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 void* String_000000014005D040(void*, void*);   // 0x00000001403B6390
 void sub_00000001404035B0(int, unsigned char);   // 0x00000001404035B0
 void sub_00000001404035E0(int, unsigned char);   // 0x00000001404035E0
 void* sub_000000014041E570(Object_14041E570_1*, Object_14041E570*);   // 0x000000014041E570
 void* sub_00000001406B7CA0(Object_1406B7CA0_1*, Object_1406B7CA0*);   // 0x00000001406B7CA0
-void* sub_00000001407279C0(void*, unsigned char);   // 0x00000001407279C0
+void* Optional_1404B6510(void*, unsigned char);   // 0x00000001407279C0
 unsigned char sub_0000000140733E00(void*);   // 0x0000000140733E00
 int sub_0000000140733E60(void*);   // 0x0000000140733E60
 void* sub_00000001408AF790(void*, void*, void*, void*, int, unsigned char, unsigned char, void*, void*);   // 0x00000001408AF790
@@ -275,10 +275,12 @@ void sub_0000000140C65920(unsigned char, void*, void*);   // 0x0000000140C65920
 void* sub_0000000140F929B0(void*);   // 0x0000000140F929B0
 namespace UISystem { 
 void Broadcast(void*);   // 0x000000014158E890
+// iblis: differs the types here are placeholders, and the code is the same
 }
 void sub_00000001415A0A30(void*);   // 0x00000001415A0A30
 void* sub_00000001415A5880(void*);   // 0x00000001415A5880
 void sub_00000001415F3C40(void*);   // 0x00000001415F3C40
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001415F49C0(void*);   // 0x00000001415F49C0
 void* sub_00000001415F49F0(void*);   // 0x00000001415F49F0
 void* sub_00000001415F4FD0(void*, void*);   // 0x00000001415F4FD0
@@ -292,7 +294,7 @@ bool sub_00000001415F6080(Object_1415F6080*);   // 0x00000001415F6080
 void* sub_00000001415F6580(void*);   // 0x00000001415F6580
 void sub_0000000141694FE0(void*, void*, void*);   // 0x0000000141694FE0
 void sub_00000001436ED470(void*);   // 0x00000001436ED470
-void* sub_00000001436F0730();   // 0x00000001436F0730
+void* OsGetMainWindow();   // 0x00000001436F0730
 // iblis: differs the result is used here
 bool sub_000000014370B6C0(int, void*);   // 0x000000014370B6C0
 void sub_0000000143ECCB50(Object_143ECD620*, unsigned char, int);   // 0x0000000143ECCB50
@@ -312,7 +314,7 @@ void sub_00000001415F3250(Object_1415F3250* pArg1, void* pArg2)
         if (!sub_00000001415F6080((Object_1415F6080*)(&tLocal3.n800)))
         {
             sub_000000014370B6C0(0, c_str(&tLocal3.n7D8));
-            sub_00000001436ED470(sub_00000001436F0730());
+            sub_00000001436ED470(OsGetMainWindow());
         }
         else
         {
@@ -365,13 +367,13 @@ void sub_00000001415F3250(Object_1415F3250* pArg1, void* pArg2)
                     {
                         sub_00000001404035E0(5, 0);
                         sub_00000001404035B0(9, 0);
-                        *(Object_1415F3250_5*)(&tLocal3.n130) = *(Object_1415F3250_5*)sub_000000014035B680_Arg(&tLocal3.n590, (void*)"OpenPanel", (void*)9);
-                        *(Object_1415F3250_5*)(&tLocal3.n1B8) = *(Object_1415F3250_5*)sub_000000014035B680_Arg(&tLocal3.n620, (void*)"PanelManager", (void*)12);
+                        *(Object_1415F3250_5*)(&tLocal3.n130) = *(Object_1415F3250_5*)Str_14035B680(&tLocal3.n590, (void*)"OpenPanel", (void*)9);
+                        *(Object_1415F3250_5*)(&tLocal3.n1B8) = *(Object_1415F3250_5*)Str_14035B680(&tLocal3.n620, (void*)"PanelManager", (void*)12);
                         *(Object_1415F3250_5*)(&tLocal3.n240) = *(Object_1415F3250_5*)(&tLocal3.n130);
                         *(Object_1415F3250_5*)(&tLocal3.n2D0) = *(Object_1415F3250_5*)(&tLocal3.n1B8);
                         Object_1415F3250_6 tLocal20;
                         void* pLocal19 = sub_0000000140355A80((Object_140355A80*)(&tLocal20), (Object_140355A80_3*)(&tLocal3.n2D0), (Object_140355A80_4*)(&tLocal3.n240));
-                        UISystem::Broadcast(sub_0000000140390D80(pLocal19, (void*)"ChroniclePanel"));
+                        UISystem::Broadcast(Add(pLocal19, (void*)"ChroniclePanel"));
                         sub_0000000140356B90((Object_140356B90*)(&tLocal20));
                         void* pLocal21 = sub_00000001415F49C0((void*)"ChroniclePanel");
                         if (pLocal21)
@@ -387,22 +389,22 @@ void sub_00000001415F3250(Object_1415F3250* pArg1, void* pArg2)
                     }
                     void* pLocal24 = pLocal17;
                     void* pLocal25 = &tLocal3.n50;
-                    String_000000014005D040(&tLocal3.n518, sub_00000001408AF790(&tLocal3.n540, pLocal17, pLocal24, pLocal11, 0, nLocal10, 0, 0, sub_00000001407279C0(pLocal25, g_0000000145FA7F23)));
+                    String_000000014005D040(&tLocal3.n518, sub_00000001408AF790(&tLocal3.n540, pLocal17, pLocal24, pLocal11, 0, nLocal10, 0, 0, Optional_1404B6510(pLocal25, g_0000000145FA7F23)));
                     FreeBuffer(*(Buffer*)(&tLocal3.n540));
                 }
                 else
                 {
                     void* pLocal26 = &tLocal3.n60;
-                    String_000000014005D040(&tLocal3.n518, sub_00000001408B0910(&tLocal3.n568, pLocal11, 0, nLocal10, 0, sub_00000001407279C0(pLocal26, g_0000000145FA7F23)));
+                    String_000000014005D040(&tLocal3.n518, sub_00000001408B0910(&tLocal3.n568, pLocal11, 0, nLocal10, 0, Optional_1404B6510(pLocal26, g_0000000145FA7F23)));
                     FreeBuffer(*(Buffer*)(&tLocal3.n568));
                 }
-                *(Object_1415F3250_5*)(&tLocal3.n360) = *(Object_1415F3250_5*)sub_000000014035B680_Arg(&tLocal3.n6B0, (void*)"OpenPanel", (void*)9);
-                *(Object_1415F3250_5*)(&tLocal3.n3E8) = *(Object_1415F3250_5*)sub_000000014035B680_Arg(&tLocal3.n740, (void*)"PanelManager", (void*)12);
+                *(Object_1415F3250_5*)(&tLocal3.n360) = *(Object_1415F3250_5*)Str_14035B680(&tLocal3.n6B0, (void*)"OpenPanel", (void*)9);
+                *(Object_1415F3250_5*)(&tLocal3.n3E8) = *(Object_1415F3250_5*)Str_14035B680(&tLocal3.n740, (void*)"PanelManager", (void*)12);
                 *(Object_1415F3250_5*)(&tLocal3.nA0) = *(Object_1415F3250_5*)(&tLocal3.n360);
                 *(Object_1415F3250_5*)(&tLocal3.n470) = *(Object_1415F3250_5*)(&tLocal3.n3E8);
                 Object_1415F3250_7 tLocal28;
                 void* pLocal27 = sub_0000000140355A80((Object_140355A80*)(&tLocal28), (Object_140355A80_3*)(&tLocal3.n470), (Object_140355A80_4*)(&tLocal3.nA0));
-                UISystem::Broadcast(sub_0000000140390D80(pLocal27, (void*)"DismissibleTooltipPanel"));
+                UISystem::Broadcast(Add(pLocal27, (void*)"DismissibleTooltipPanel"));
                 sub_0000000140356B90((Object_140356B90*)(&tLocal28));
                 void* pLocal29 = sub_00000001415F49F0((void*)"DismissibleTooltipPanel");
                 if (pLocal29)

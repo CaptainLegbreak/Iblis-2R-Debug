@@ -7,8 +7,10 @@ struct Object_1432B3BC0
     unsigned int n04;                       // 0x04
 };
 
+namespace pmPackedTextureDesc { int MipLevels(Object_1432B3BC0* pArg1); }
+
 // 0x00000001432B3BC0
-int sub_00000001432B3BC0(Object_1432B3BC0* pArg1)
+int pmPackedTextureDesc::MipLevels(Object_1432B3BC0* pArg1)
 {
     return (pArg1->n04 >> 23 & 0xF) + 1;
 }

@@ -145,11 +145,12 @@ extern char g_0000000145E77828[];   // 0x0000000145E77828
 extern char g_000000014AFC3758[];   // 0x000000014AFC3758
 namespace tracy { 
 float ZoneScoped(void*, void*, unsigned char);   // 0x000000014033A3B0
+// iblis: differs the types here are placeholders, and the code is the same
 }
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void* c_str(void*);   // 0x000000014033DC20
 void* sub_00000001403558F0(Object_1403558F0*, void*);   // 0x00000001403558F0
-bool sub_00000001403975D0(void*);   // 0x00000001403975D0
+bool empty(void*);   // 0x00000001403975D0
 void ReleaseBuffer(Buffer&);   // 0x0000000140427010
 int sub_0000000140549820(void*, void*);   // 0x0000000140549820
 void* sub_000000014104AF60(void*, void*);   // 0x000000014104AF60
@@ -157,7 +158,7 @@ void* sub_000000014104B7D0(void*, void*, int, int);   // 0x000000014104B7D0
 // iblis: differs the result is used here
 void* sub_0000000141062F40(void*, void*);   // 0x0000000141062F40
 void* sub_0000000141062FB0(void*, void*);   // 0x0000000141062FB0
-void* sub_0000000141065160(void*, void*);   // 0x0000000141065160
+void* Object_141065160(void*, void*);   // 0x0000000141065160
 void sub_0000000141066A50(void*);   // 0x0000000141066A50
 void* sub_0000000141068610(void*, void*);   // 0x0000000141068610
 void* sub_0000000141119BE0(Object_141119BE0*);   // 0x0000000141119BE0
@@ -189,19 +190,19 @@ void* sub_0000000142B211D0(void*, void*);   // 0x0000000142B211D0
 unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
 char const* bcStrStr(void*, void*);   // 0x00000001437767A0
 void* bcGetExtension(char*);   // 0x000000014378ED70
-void* sub_000000014378EE60(void*, void*, void*, void*);   // 0x000000014378EE60
+void* bcSetExtension(void*, void*, void*, void*);   // 0x000000014378EE60
 
 // 0x00000001411B0170
 void* sub_00000001411B0170(void* pArg1, Object_1411B0170_1* pArg2, int nArg3, int nArg4)
 {
     Object_1411B0170 tLocal1;
     sub_0000000141062FB0(&tLocal1, 0);
-    if (!sub_00000001403975D0(&pArg2->n00))
+    if (!empty(&pArg2->n00))
     {
 #line 176 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Glue\\include\\D2Glue\\resource_manager.h"
         D2_ASSERT_TEXT(bcStrStr(bcGetExtension((char*)c_str(&pArg2->n00)), (void*)".json"), "bcStrStr(bcGetExtension(fileRequest.filename.c_str()), \".json\") != nullptr");
         char aLocal2[160];
-        sub_000000014378EE60(aLocal2, (void*)155, c_str(&pArg2->n00), (void*)"pak");
+        bcSetExtension(aLocal2, (void*)155, c_str(&pArg2->n00), (void*)"pak");
         Object_1411B0170_2 tLocal4 = {};
         int nLocal3 = sub_0000000140549820(&tLocal4, aLocal2);
         Object_1411B0170_7* pLocal5 = (Object_1411B0170_7*)sub_00000001413E8EE0(g_000000014AFC3758, &nLocal3);
@@ -250,7 +251,7 @@ void* sub_00000001411B0170(void* pArg1, Object_1411B0170_1* pArg2, int nArg3, in
                 Object_1411B0170_11 tLocal23;
                 void* pLocal22 = &tLocal23;
                 Object_1411B0170_12 tLocal24;
-                sub_0000000141068610(&tLocal1, sub_000000014104AF60(&tLocal24, sub_0000000141065160(pLocal22, pArg2)));
+                sub_0000000141068610(&tLocal1, sub_000000014104AF60(&tLocal24, Object_141065160(pLocal22, pArg2)));
                 sub_0000000141066A50(&tLocal24);
                 Object_1411B0170_13 tLocal25;
                 sub_00000001403558F0((Object_1403558F0*)(&tLocal25), aLocal2);
@@ -278,7 +279,7 @@ void* sub_00000001411B0170(void* pArg1, Object_1411B0170_1* pArg2, int nArg3, in
         int nLocal33 = nArg3;
         Object_1411B0170_18 tLocal35;
         void* pLocal34 = &tLocal35;
-        void* pLocal36 = sub_0000000141065160(pLocal34, pArg2);
+        void* pLocal36 = Object_141065160(pLocal34, pArg2);
         Object_1411B0170_19 tLocal37;
         sub_0000000141068610(&tLocal1, sub_000000014104B7D0(&tLocal37, pLocal36, nLocal33, nLocal32));
         ((SharedRef_141066C60*)(&tLocal37))->SharedRef_141066C60::~SharedRef_141066C60();

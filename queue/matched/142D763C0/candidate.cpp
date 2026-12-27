@@ -234,8 +234,10 @@ bool sub_000000014052CFF0(void*, void*, void*, int);   // 0x000000014052CFF0
 bool sub_0000000140A12BE0(void*, void*, void*, int);   // 0x0000000140A12BE0
 void* sub_000000014101D1C0(void*);   // 0x000000014101D1C0
 void* sub_000000014101D930(void*);   // 0x000000014101D930
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000141023070(int, int);   // 0x0000000141023070
 void* sub_000000014106B4B0(void*);   // 0x000000014106B4B0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014144BA10(void*, void*, void*, int);   // 0x000000014144BA10
 void* sub_00000001415616F0(void*);   // 0x00000001415616F0
 void* sub_0000000141561790(void*);   // 0x0000000141561790
@@ -250,6 +252,7 @@ int sub_0000000142D75CF0(Object_142D75CF0*, unsigned char);   // 0x0000000142D75
 Object_142D763C0_14 sub_0000000142D7E260(Object_142D7E260_1*);   // 0x0000000142D7E260
 // iblis: differs it hands back a struct
 void* sub_0000000142D833F0(void*, void*, int, int, int, void*);   // 0x0000000142D833F0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000142D86390(Object_142D86390*);   // 0x0000000142D86390
 void sub_0000000142D8BFC0(void*, void*);   // 0x0000000142D8BFC0
 void* sub_0000000142D8D9A0(void*);   // 0x0000000142D8D9A0
@@ -264,8 +267,9 @@ void* sub_00000001432872A0(void*, const Object_142D763C0_14&);   // 0x0000000143
 namespace bc { 
 Allocator_1436E8960* AllocatorInstance();   // 0x00000001436E8960
 }
-bool sub_00000001437AD320(void*, Object_1437AD320*, void*, void*);   // 0x00000001437AD320
+bool bcDecodeBase64(void*, Object_1437AD320*, void*, void*);   // 0x00000001437AD320
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 extern "C" unsigned long long strlen(const char*);
 
@@ -355,7 +359,7 @@ void sub_0000000142D763C0(void* pArg1, Object_142D763C0_13* pArg2)
                     void* pLocal25 = pLocal15;
                     void* pLocal26 = sub_0000000142D99D10(&pLocal20->n50);
 #line 2123 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Render\\src\\texture_cache.cpp"
-                    BC_VERIFY_WITH(sub_00000001437AD320(pLocal26, (Object_1437AD320*)(&pLocal23), pLocal25, pLocal22), "bcDecodeBase64(desc.thumbnailData.data(), &decodedSize, thumbnailData, b64Size)", "filename", sub_0000000141564470, &pLocal4);
+                    BC_VERIFY_WITH(bcDecodeBase64(pLocal26, (Object_1437AD320*)(&pLocal23), pLocal25, pLocal22), "bcDecodeBase64(desc.thumbnailData.data(), &decodedSize, thumbnailData, b64Size)", "filename", sub_0000000141564470, &pLocal4);
                     void* pLocal27 = &pLocal20->n50;
                     sub_0000000142D9DAF0(pLocal27, pLocal23);
                 }

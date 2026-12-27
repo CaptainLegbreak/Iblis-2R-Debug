@@ -313,29 +313,35 @@ void* ZoneScoped(Object_14033A3B0*, void*, unsigned char);   // 0x000000014033A3
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void* c_str(void*);   // 0x000000014033DC20
 bool sub_00000001403975D0(void*);   // 0x00000001403975D0
+// iblis: differs the types here are placeholders, and the code is the same
 void ReleaseBuffer(Buffer&);   // 0x0000000140427010
 void* sub_000000014049AB90(void*);   // 0x000000014049AB90
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001405338E0(Object_1405338E0*);   // 0x00000001405338E0
 void* sub_0000000140547730(Object_140547730*, Object_140547730_1*);   // 0x0000000140547730
 void* GetFileSize(void*);   // 0x000000014054A7C0
 void* sub_0000000140B45650(void*, void*);   // 0x0000000140B45650
 void* sub_0000000140F67B60(void*, void*);   // 0x0000000140F67B60
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001410153E0(void*);   // 0x00000001410153E0
 void* sub_000000014101D820(Object_14101D820*);   // 0x000000014101D820
 void* sub_000000014101D960(Object_14101D960*);   // 0x000000014101D960
 void sub_000000014101DBA0(void*);   // 0x000000014101DBA0
 void* sub_000000014101EE10(void*, void*);   // 0x000000014101EE10
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014101F7F0(unsigned char*);   // 0x000000014101F7F0
 void* sub_000000014101F830(void*);   // 0x000000014101F830
 int sub_0000000141023070(int, int);   // 0x0000000141023070
 void* sub_0000000141024630(void*);   // 0x0000000141024630
 void* sub_000000014106B4B0(void*);   // 0x000000014106B4B0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014106F570(Object_14106F570*);   // 0x000000014106F570
 void* sub_00000001413AD9C0(void*);   // 0x00000001413AD9C0
 void* sub_00000001419855E0();   // 0x00000001419855E0
 void* sub_0000000141985900(Streamer*, void*, void*, int);   // 0x0000000141985900
 sub_0000000142E707A0_Record* sub_0000000142B782F0();   // 0x0000000142B782F0
 void* sub_0000000142CA14C0(void*, void*);   // 0x0000000142CA14C0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000142D75860(Object_142D75860*);   // 0x0000000142D75860
 int sub_0000000142D75CF0(Object_142D75CF0*, unsigned char);   // 0x0000000142D75CF0
 void* sub_0000000142D78BA0(Object_142D7B090_19);   // 0x0000000142D78BA0
@@ -349,14 +355,16 @@ unsigned char sub_0000000142D7E4D0(Object_142D7E4D0*);   // 0x0000000142D7E4D0
 void** sub_0000000142E707A0(void**);   // 0x0000000142E707A0
 namespace PrismContext { 
 void GetThreadLoadingFrameBundle(void*, void*);   // 0x0000000142E707D0
+// iblis: differs the types here are placeholders, and the code is the same
 }
 void sub_0000000142EC0710(Object_142EC0710*, void*);   // 0x0000000142EC0710
 void D2UploadMip(void*, void*, void*, void*, void*, int, int, Object_142D7B090_8, Object_142D7B090_8);   // 0x00000001430BF0F0
 // iblis: differs a struct is passed by value
-int sub_00000001433C83C0(unsigned char, int);   // 0x00000001433C83C0
-int sub_00000001433C8410(unsigned char, int, int);   // 0x00000001433C8410
+int pmGetRowPitch(unsigned char, int);   // 0x00000001433C83C0
+int pmGetImagePitch(unsigned char, int, int);   // 0x00000001433C8410
 void sub_0000000143700300(void*, void*, void*);   // 0x0000000143700300
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000142D7B090
 bool CreateTextureFromFileDDS(void* pArg1, void* pArg2)
@@ -520,8 +528,8 @@ bool CreateTextureFromFileDDS(void* pArg1, void* pArg2)
             int nLocal46 = pLocal13->n14 >> nLocal39;
             int nLocal47 = 1;
             int nLocal48 = ((Object_142D7B090_14*)sub_0000000140547730((Object_140547730*)(&nLocal47), (Object_140547730_1*)(&nLocal46)))->n00;
-            int nLocal49 = sub_00000001433C83C0((unsigned char)nLocal20, nLocal42);
-            unsigned int nLocal50 = sub_00000001433C8410((unsigned char)nLocal20, nLocal49, nLocal45);
+            int nLocal49 = pmGetRowPitch((unsigned char)nLocal20, nLocal42);
+            unsigned int nLocal50 = pmGetImagePitch((unsigned char)nLocal20, nLocal49, nLocal45);
             Object_142D7B090_15 tLocal51;
             tLocal51.n00 = nLocal42;
             tLocal51.n04 = nLocal45;

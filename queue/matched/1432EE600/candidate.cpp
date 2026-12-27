@@ -83,9 +83,13 @@ void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*
 int sub_00000001432B1710(int);   // 0x00000001432B1710
 int sub_00000001432B1740(int, int);   // 0x00000001432B1740
 void sub_00000001432E6660(void*);   // 0x00000001432E6660
-void sub_00000001432E9860(Object_1432E9860*, Object_1432E9860_1*);   // 0x00000001432E9860
+namespace pmPackedBufferDesc {
+void Pack(Object_1432E9860*, Object_1432E9860_1*);   // 0x00000001432E9860
+}
 void sub_00000001432EA640(Object_1432EA640_1*, Object_1432EA640*);   // 0x00000001432EA640
-void* sub_00000001432F6BD0(Object_1432F6BD0*, void*, int);   // 0x00000001432F6BD0
+namespace pm_dx11 { namespace Device {
+void* MakeResult(Object_1432F6BD0*, void*, int);   // 0x00000001432F6BD0
+} }
 void sub_00000001432F6C30(void*, Object_1432F6C30*, void*);   // 0x00000001432F6C30
 void* sub_0000000143302F20(void*);   // 0x0000000143302F20
 void sub_000000014331B660(void*, void*);   // 0x000000014331B660
@@ -110,7 +114,7 @@ void* sub_00000001432EE600(Object_1432EE600_1* pArg1, void* pArg2, Object_1432EE
     Object_1432EE600_2 tLocal2;
     Object_1432EE600_3 tLocal3;
     sub_000000014331B660(&tLocal2, sub_000000014331DB30(&tLocal3, pArg1, &pLocal1));
-    sub_00000001432E9860((Object_1432E9860*)(&pLocal1->n18), (Object_1432E9860_1*)pArg3);
+    pmPackedBufferDesc::Pack((Object_1432E9860*)(&pLocal1->n18), (Object_1432E9860_1*)pArg3);
     if ((pArg3->n00 == E8() && sub_00000001433233C0(sub_00000001432B1740(pArg3->n08, 1))) || pArg3->n00 == (E8)1)
     {
         pLocal1->p20 = ((Interface_1432EE600*)pArg1->p10)->vf1((unsigned long long)pArg3->n0C, 16);
@@ -123,7 +127,7 @@ void* sub_00000001432EE600(Object_1432EE600_1* pArg1, void* pArg2, Object_1432EE
         if (nLocal5 < 0)
         {
             void* pLocal6;
-            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateBuffer", ((Object_1432EE600_6*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal6, nLocal5))->p00, (void*)"CreateBuffer Failed");
+            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateBuffer", ((Object_1432EE600_6*)pm_dx11::Device::MakeResult((Object_1432F6BD0*)pArg1, &pLocal6, nLocal5))->p00, (void*)"CreateBuffer Failed");
             sub_00000001433224D0(&tLocal2);
             return pArg2;
         }

@@ -35,7 +35,8 @@ void* sub_00000001419F7C40(void*);   // 0x00000001419F7C40
 void* sub_00000001419F9880(void*, void*);   // 0x00000001419F9880
 void sub_00000001419F99C0(void*);   // 0x00000001419F99C0
 void* sub_00000001419F9BD0(void*, void*);   // 0x00000001419F9BD0
-void sub_00000001437AE4E0(void*);   // 0x00000001437AE4E0
+void bcStopFileWatcher(void*);   // 0x00000001437AE4E0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001419F4FB0
 void sub_00000001419F4FB0(unsigned char nArg1)
@@ -54,7 +55,7 @@ void sub_00000001419F4FB0(unsigned char nArg1)
         for (; sub_00000001419F7B20(&tLocal4, &tLocal5); sub_00000001419F7C40(&tLocal4))
         {
             Object_1419F4FB0_3* pLocal6 = (Object_1419F4FB0_3*)sub_00000001419F7C20(&tLocal4);
-            sub_00000001437AE4E0(&pLocal6->n30);
+            bcStopFileWatcher(&pLocal6->n30);
         }
         sub_00000001419F99C0(&pLocal1->n00);
     }

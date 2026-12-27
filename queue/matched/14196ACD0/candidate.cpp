@@ -31,9 +31,9 @@ void* sub_00000001419692C0(void*);   // 0x00000001419692C0
 void* sub_0000000141973410(void*);   // 0x0000000141973410
 void* sub_0000000142A29D10(Object_142A2A260*, void**);   // 0x0000000142A29D10
 void* sub_0000000142A2B4C0(void*, void*, unsigned char);   // 0x0000000142A2B4C0
-void* sub_0000000143701850(void*, void*, void*, void*);   // 0x0000000143701850
+void* OsGetTimeStr(void*, void*, void*, void*);   // 0x0000000143701850
 void sub_0000000143703790(void*, void*);   // 0x0000000143703790
-int sub_00000001437055F0(Object_1437055F0*);   // 0x00000001437055F0
+int OsGetProcessorFeaturesEx(Object_1437055F0*);   // 0x00000001437055F0
 void sub_0000000143705BD0(void*, unsigned int);   // 0x0000000143705BD0
 int sub_0000000143705CE0(unsigned char*, unsigned int*);   // 0x0000000143705CE0
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
@@ -43,7 +43,7 @@ void sub_000000014196ACD0()
 {
     DebugTrace("------------------------------------------------------");
     unsigned char aLocal1[4096];
-    sub_0000000143701850(aLocal1, (void*)4096, (void*)"%Y-%m-%d %H:%M:%S", sub_00000001419692C0(0));
+    OsGetTimeStr(aLocal1, (void*)4096, (void*)"%Y-%m-%d %H:%M:%S", sub_00000001419692C0(0));
     DebugTrace("%s", aLocal1);
     DebugTrace("%s Debug running under %s", g_000000014ADE0030, g_000000014ADE2000);
     Object_14196ACD0 tLocal2;
@@ -53,7 +53,7 @@ void sub_000000014196ACD0()
     tLocal2.p18 = (void*)"Unknown";
     char aLocal4[256] = "Unknown";
     int nLocal3;
-    sub_00000001437055F0((Object_1437055F0*)(&nLocal3));
+    OsGetProcessorFeaturesEx((Object_1437055F0*)(&nLocal3));
     sub_0000000143705BD0(aLocal4, 256);
     nLocal3 <= 3 || (_wassert(L"vendor <= OS_PROCESSOR_VENDOR_CPUID_FAILED", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\src\\ErrorManager.cpp", 502), 0);
     DebugTrace("Vendor:  %s", (void*)tLocal2.a00[nLocal3]);

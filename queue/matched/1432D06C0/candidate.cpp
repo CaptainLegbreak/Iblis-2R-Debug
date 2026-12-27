@@ -154,12 +154,16 @@ void* sub_00000001432D3540(void*, void*);   // 0x00000001432D3540
 void sub_00000001432D39B0(void*, Object_1432D39B0*, unsigned char);   // 0x00000001432D39B0
 void sub_00000001432D3A50(void*, Object_1432D3A50_2*, Object_1432D3A50_4*);   // 0x00000001432D3A50
 void* D2Value140ABE9B0Strc(void*, int);   // 0x00000001432D3CE0
-int sub_00000001432D3DC0(unsigned char);   // 0x00000001432D3DC0
+namespace pm_dxgi {
+int GetSwapChainFormat(unsigned char);   // 0x00000001432D3DC0
+}
 void* sub_00000001432D9840(void*, void*);   // 0x00000001432D9840
 void sub_00000001432D9890(void*);   // 0x00000001432D9890
 
+namespace pm_dxgi { namespace Instance { void* UpdateSwapChain(Object_1432D06C0_6* pArg1, void* pArg2, Object_1432D06C0* swapChain, Object_1432D06C0_1* desc, void* releaseResources, void* createResources); } }
+
 // 0x00000001432D06C0
-void* sub_00000001432D06C0(Object_1432D06C0_6* pArg1, void* pArg2, Object_1432D06C0* swapChain, Object_1432D06C0_1* desc, void* releaseResources, void* createResources)
+void* pm_dxgi::Instance::UpdateSwapChain(Object_1432D06C0_6* pArg1, void* pArg2, Object_1432D06C0* swapChain, Object_1432D06C0_1* desc, void* releaseResources, void* createResources)
 {
     Object_1432D06C0_2 tLocal2;
     if (swapChain->p08 != desc->p00)
@@ -191,7 +195,7 @@ void* sub_00000001432D06C0(Object_1432D06C0_6* pArg1, void* pArg2, Object_1432D0
             height = tLocal2.n12C - tLocal2.n124;
         }
     }
-    int format = sub_00000001432D3DC0(desc->n24);
+    int format = pm_dxgi::GetSwapChainFormat(desc->n24);
     __stosb((unsigned char*)(&tLocal2.n130), 0, 72);
     ((Interface_1432D06C0*)swapChain->p00)->vf12(&tLocal2.n130);
     int currentWidth = tLocal2.n130;
@@ -241,7 +245,7 @@ void* sub_00000001432D06C0(Object_1432D06C0_6* pArg1, void* pArg2, Object_1432D0
         tLocal2.n100 = width;
         tLocal2.n104 = height;
         tLocal2.p108 = refreshRate;
-        tLocal2.n110 = sub_00000001432D3DC0(desc->n24);
+        tLocal2.n110 = pm_dxgi::GetSwapChainFormat(desc->n24);
         tLocal2.n118 = 0;
         tLocal2.n114 = 0;
         hr = ((Interface_1432D06C0*)swapChain->p00)->vf14(&tLocal2.n100);

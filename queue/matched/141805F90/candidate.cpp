@@ -27,8 +27,11 @@ __m128 sub_0000000141123380(void*, void*);   // 0x0000000141123380
 __m128 sub_0000000141123870(void*, void*);   // 0x0000000141123870
 // iblis: differs the object is seen here through a placeholder type of this unit
 __m128 bcNegate(void*);   // 0x00000001413D5870
+// iblis: differs the types here are placeholders, and the code is the same
 __m128 sub_00000001414E7B20(void*, void*, void*, void*);   // 0x00000001414E7B20
-__m128 sub_00000001418037B0(void*);   // 0x00000001418037B0
+// iblis: differs the types here are placeholders, and the code is the same
+__m128 bcNormalize4(void*);   // 0x00000001418037B0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000141805F90
 __m128 sub_0000000141805F90(Object_141805F90_1* pArg1, Object_141805F90* pArg2, Object_141805F90_2* pArg3)
@@ -53,6 +56,6 @@ __m128 sub_0000000141805F90(Object_141805F90_1* pArg1, Object_141805F90* pArg2, 
     __m128 nLocal19 = pArg1->n00;
     __m128 nLocal20 = sub_000000014046D1B0(&nLocal19, &nLocal18);
     __m128 nLocal21 = nLocal20;
-    __m128 nLocal1 = sub_00000001418037B0(&nLocal21);
+    __m128 nLocal1 = bcNormalize4(&nLocal21);
     return nLocal1;
 }

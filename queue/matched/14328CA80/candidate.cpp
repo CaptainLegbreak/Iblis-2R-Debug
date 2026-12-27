@@ -162,8 +162,10 @@ void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x00000001410
 int sub_00000001430C3A80(int);   // 0x00000001430C3A80
 int sub_00000001430C3AB0(int, int);   // 0x00000001430C3AB0
 void* LogFmt(void*, void*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
-unsigned char sub_00000001433CB2E0(unsigned char);   // 0x00000001433CB2E0
+// iblis: differs the types here are placeholders, and the code is the same
+unsigned char pmIsMultisampleType(unsigned char);   // 0x00000001433CB2E0
 bool sub_00000001433D0BD0(void*, void*, int);   // 0x00000001433D0BD0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014328CA80
 void* sub_000000014328CA80(Object_14328CA80* pArg1, void* pArg2, Object_14328CA80_2* pArg3, Object_14328CA80_1* pArg4, unsigned char nArg5, void* pArg6)
@@ -176,7 +178,7 @@ void* sub_000000014328CA80(Object_14328CA80* pArg1, void* pArg2, Object_14328CA8
         LogFmt(pArg1, pArg2, 2, (void*)"pm_debug::Device::CreateEsramTexture", *(void**)sub_000000014101D360(pLocal3, 1), (void*)"Validate Failed");
         return pArg2;
     }
-    if (sub_00000001433CB2E0(pArg4->n00))
+    if (pmIsMultisampleType(pArg4->n00))
     {
         void* pLocal4;
         Object_14101D360* pLocal5 = (Object_14101D360*)(&pLocal4);

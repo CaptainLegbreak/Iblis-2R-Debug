@@ -388,7 +388,7 @@ void* sub_0000000143001D10(Object_143001D10*, int);   // 0x0000000143001D10
 void* sub_000000014301F710(void*);   // 0x000000014301F710
 void sub_000000014301F770(Object_14301F770*, void*, int);   // 0x000000014301F770
 void sub_000000014301F7C0(Object_14301F7C0*, void*, int);   // 0x000000014301F7C0
-__m128 sub_0000000143799A90(Object_143799A90*);   // 0x0000000143799A90
+__m128 bcQuatA_FromMtx(Object_143799A90*);   // 0x0000000143799A90
 
 extern char g_000000014826EF50[];   // 0x000000014826EF50
 // iblis: differs the types here are placeholders, and the code is the same
@@ -420,7 +420,7 @@ bool Object_141550CF0::sub_0000000141550CF0(void* pArg2, int nArg3)
     void* pLocal6 = sub_00000001416F7360(EntitySystem::GetInstance());
     void* pLocal7 = sub_00000001410EEA60(pLocal6, nArg3);
     this->n80 = ((Object_141550CF0_4*)sub_00000001406E8540((D2Record141374A40Strc*)pLocal7))->n30;
-    __m128 nLocal8 = sub_0000000143799A90((Object_143799A90*)sub_00000001406E8540((D2Record141374A40Strc*)pLocal7));
+    __m128 nLocal8 = bcQuatA_FromMtx((Object_143799A90*)sub_00000001406E8540((D2Record141374A40Strc*)pLocal7));
     this->n90 = nLocal8;
     this->nA0 = g_0000000145F6C130;
     int nLocal9 = ((Object_141550CF0_5*)sub_000000014154ACA0(sub_0000000141384520(&this->n00)))->n08;
@@ -457,7 +457,7 @@ bool Object_141550CF0::sub_0000000141550CF0(void* pArg2, int nArg3)
         ((Object_141550CF0_13*)sub_0000000141555200(&tLocal16, (void*)(long long)nLocal17))->n60 = nLocal25;
         ((Object_141550CF0_13*)sub_0000000141555200(&tLocal16, (void*)(long long)nLocal17))->f70 = 0.100000001f;
         ((Object_141550CF0_6*)&((Array_1415551A0*)(&tLocal13))->operator[]((long long)nLocal17))->n00 = tLocal19.n30;
-        __m128 nLocal28 = sub_0000000143799A90((Object_143799A90*)(&tLocal19));
+        __m128 nLocal28 = bcQuatA_FromMtx((Object_143799A90*)(&tLocal19));
         ((Object_141550CF0_6*)&((Array_1415551A0*)(&tLocal13))->operator[]((long long)nLocal17))->n10 = nLocal28;
         __m128 nLocal29 = g_0000000145F6C130;
         ((Object_141550CF0_6*)&((Array_1415551A0*)(&tLocal13))->operator[]((long long)nLocal17))->n20 = nLocal29;
