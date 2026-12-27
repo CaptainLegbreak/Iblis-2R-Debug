@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E89940",
+ "target": "D2GAME_SHRINES_Poison",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140389360",
+  "0x0000000140389CE0",
+  "0x0000000140391D20",
+  "0x0000000140391DF0",
+  "0x0000000140E89940",
+  "0x0000000140E8E4B0"
+ ],
+ "imports": {},
+ "source_sha256": "b944916878235183770f3d7ac37af83c90fd78ee27930f9116df5174e9fe5d95",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:46:46",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

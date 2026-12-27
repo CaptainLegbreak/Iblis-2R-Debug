@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EB6F20",
+ "target": "AIBAAL_SummonClone",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140389360",
+  "0x0000000140389CE0",
+  "0x0000000140391D20",
+  "0x0000000140391DF0",
+  "0x00000001403A9280",
+  "0x0000000140491090",
+  "0x0000000140ADE7E0",
+  "0x0000000140ADECE0",
+  "0x0000000140EB6F20"
+ ],
+ "imports": {},
+ "source_sha256": "f82777e033eacf1875f025a1853dcec03a8bd12bbc741933acbc82c7ad405ac0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:46:53",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

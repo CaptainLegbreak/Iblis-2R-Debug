@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E77240",
+ "target": "MONSTERMODE_UpdateModeAttackStats",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403A9280",
+  "0x0000000140491090",
+  "0x0000000140C1D620",
+  "0x0000000140C1DD20",
+  "0x0000000140C1DDE0",
+  "0x0000000140E77240",
+  "0x0000000140E784E0",
+  "0x0000000140E78520"
+ ],
+ "imports": {},
+ "source_sha256": "e4b32541f28e7ca3e401013cae44537cf5d4aa04f7d0afc693c6a18c2dd20cd7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:46:43",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

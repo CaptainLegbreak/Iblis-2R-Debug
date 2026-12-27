@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EB4F80",
+ "target": "AIBAAL_GetUberTarget",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140389360",
+  "0x0000000140389CE0",
+  "0x0000000140391D20",
+  "0x0000000140391DF0",
+  "0x0000000140EB4F80",
+  "0x0000000140EB9A70",
+  "0x0000000140EB9AB0"
+ ],
+ "imports": {},
+ "source_sha256": "c7ddb34a7859c8a405cc1b987b39583ac8619c605fbf0b5ccabfe5b3732b6e48",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:46:52",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}
