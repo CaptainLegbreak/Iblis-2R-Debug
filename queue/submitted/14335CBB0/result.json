@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014335CBB0",
+ "target": "pm_dx12::Device::CreateRenderTargetView",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014335CBB0"
+ ],
+ "imports": {},
+ "source_sha256": "a3f84242d6f36f3200448dd228559efd10c60e396da92c28b0769d88203e5b25",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:50:33",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 4,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432F1FA0",
+ "target": "pm_dx11::Device::CreateRWTextureView",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432F1FA0"
+ ],
+ "imports": {},
+ "source_sha256": "074ab5653278790e95547afcab470559e8bdab5df6142a65f6ccbbe3579155e2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:50:25",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

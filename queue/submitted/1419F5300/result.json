@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001419F5300",
+ "target": "UpdateFileWatch",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001419F5300"
+ ],
+ "imports": {},
+ "source_sha256": "91fe5036dbe9fb78696e99daac16dc402da1e80fba23f955f9e6a22fa30b0d77",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:50:17",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

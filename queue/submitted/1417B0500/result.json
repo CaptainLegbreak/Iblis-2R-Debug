@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001417B0500",
+ "target": "UnitDefinition::PlaceInstance",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001417B0500",
+  "0x00000001417B8540",
+  "0x00000001417BA820",
+  "0x00000001417BA880"
+ ],
+ "imports": {},
+ "source_sha256": "34cf03c6827535a686847878bedc2aeb39da69298f4abe3d3910dc958c13ec23",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 20:50:16",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

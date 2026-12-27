@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143358610",
+ "target": "pm_dx12::Device::CreateConstantBufferView",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143358610"
+ ],
+ "imports": {},
+ "source_sha256": "0f80e2533726f687f8322240aca5703801e0f43f2058d7efba31947c13009572",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:50:32",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432EE940",
+ "target": "pm_dx11::Device::CreateBufferView",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432EE940"
+ ],
+ "imports": {},
+ "source_sha256": "02dddcdbab1b9f1a7cd7752358d8891a026ddf6107228a930e3cab3ec7f46391",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:50:25",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 4,
+ "history": []
+}

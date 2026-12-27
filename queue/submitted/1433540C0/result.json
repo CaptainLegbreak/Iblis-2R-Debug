@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001433540C0",
+ "target": "pm_dx12::DescriptorHeapAllocator::AllocatePage",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001433540C0"
+ ],
+ "imports": {},
+ "source_sha256": "e90c7fad01a18c7e67ff333dac25a3856ad6882ee50b812f27eecc37f7d1008c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:50:31",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

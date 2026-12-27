@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143354060",
+ "target": "pm_dx12::DescriptorHeapAllocator::Free",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143354060"
+ ],
+ "imports": {},
+ "source_sha256": "9e39160eb17296af5419ec6bb49724b55830d18a0eaace6535c64c0dc92f4151",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:50:31",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

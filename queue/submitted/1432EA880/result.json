@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432EA880",
+ "target": "pm_dx11::GetBindFlags",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432EA880"
+ ],
+ "imports": {},
+ "source_sha256": "f4d8775f47b0544a9a46ce30c8afaad05deb2b30fb3b364884edbc46c21dd549",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:50:24",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

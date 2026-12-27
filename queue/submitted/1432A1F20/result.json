@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432A1F20",
+ "target": "pmInitTextureViewDescDefaults",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432A1F20"
+ ],
+ "imports": {},
+ "source_sha256": "a75b52c244d0392640b4bfe9c5e5d373b03e3d9bd3ddec13eac4f5483e521585",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:50:20",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

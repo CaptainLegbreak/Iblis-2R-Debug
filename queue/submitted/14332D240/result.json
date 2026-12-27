@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014332D240",
+ "target": "pm_dx11::CmdListImpl::Dispatch",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014332D240"
+ ],
+ "imports": {},
+ "source_sha256": "de981f3d546d8413628546355591f793e388cac84f3aa865a20bd8a4eaa9e6d9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:50:29",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432EA110",
+ "target": "pm_dxgi::GetTextureFormat",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432EA110"
+ ],
+ "imports": {},
+ "source_sha256": "06b7fa15780d72c2705684f4ea8a622a93d22250959aa6a673c3f54f14c12129",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:50:24",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 4,
+ "history": []
+}

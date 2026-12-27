@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432F8630",
+ "target": "pm_dx11::Device::CreateStagingTexture",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432F8630"
+ ],
+ "imports": {},
+ "source_sha256": "49b432d9b286fd0c717ac23e42d6845ace96cd57ec62591b5cd4f5d2c055f447",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:50:26",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 4,
+ "history": []
+}

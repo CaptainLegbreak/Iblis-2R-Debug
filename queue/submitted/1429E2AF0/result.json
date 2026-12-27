@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001429E2AF0",
+ "target": "pmReplayAllocator::Delete",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001429E2AF0"
+ ],
+ "imports": {},
+ "source_sha256": "ff37d563b09d5c004f76496a23cdbc17ee24a0b069e7269616d2b78b4c1483f3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:50:17",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

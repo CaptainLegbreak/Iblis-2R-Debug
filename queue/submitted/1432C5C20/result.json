@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432C5C20",
+ "target": "LibAlloc::FreeHandle",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432C5C20"
+ ],
+ "imports": {},
+ "source_sha256": "388f0959f45b0150175a60c49aea565bbd1c10734f90017573bfb0c880265c86",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:50:21",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

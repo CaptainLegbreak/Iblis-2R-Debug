@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143344F50",
+ "target": "pm_dx11::CmdListImpl::SetComputePipeline",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143344F50"
+ ],
+ "imports": {},
+ "source_sha256": "f29d4b3d2b43f91d7bea3cf6c37d96c95c6ffbe974ad6521d4838b65ef7b87a7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:50:30",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

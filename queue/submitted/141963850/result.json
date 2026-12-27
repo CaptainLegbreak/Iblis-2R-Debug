@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141963850",
+ "target": "FlushLogs",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141963850"
+ ],
+ "imports": {},
+ "source_sha256": "a7dbf38cf69c7ff0bbcff269bee41daf08eb137a7c18fb59f2a217825eb7298a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 20:50:17",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

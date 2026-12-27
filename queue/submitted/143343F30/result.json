@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143343F30",
+ "target": "pm_dx11::CmdListImpl::SetBlendColor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143343F30"
+ ],
+ "imports": {},
+ "source_sha256": "43dd700e3ddc5f86d98de6f93c88ded73a5cf9d21a22b1df2a7f55d758979fe2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:50:30",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

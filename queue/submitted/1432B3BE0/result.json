@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432B3BE0",
+ "target": "pmPackedTextureDesc::Pack",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432B3BE0"
+ ],
+ "imports": {},
+ "source_sha256": "4aeb2e52adea8a3390eaf62a00990a9fd5eaa21e635409fb704d7c4bebb454b1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:50:20",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

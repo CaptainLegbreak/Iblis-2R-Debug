@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432F1CA0",
+ "target": "pm_dx11::Device::CreateRWBufferView",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432F1CA0"
+ ],
+ "imports": {},
+ "source_sha256": "46ef3f0bc3a0bbbdfb458196f7820fd2f6fd17d99479eba3a4fdb9fb52644f83",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:50:25",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 4,
+ "history": []
+}

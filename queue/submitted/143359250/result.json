@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143359250",
+ "target": "pm_dx12::Device::CreateDescriptorTable",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143359250"
+ ],
+ "imports": {},
+ "source_sha256": "62059f15635d92b9391dae2d6748b32520001e2febbc030b16a71ca67536aa05",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:50:32",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

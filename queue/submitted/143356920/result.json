@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143356920",
+ "target": "pm_dx12::Device::CreateResources",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143356920"
+ ],
+ "imports": {},
+ "source_sha256": "86e558f42eaa7dc27848c31151e61f5e6340c61a12e987630466e06b1531308d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:50:32",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 4,
+ "history": []
+}

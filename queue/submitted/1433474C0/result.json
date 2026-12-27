@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001433474C0",
+ "target": "pm_dx11::CmdListImpl::SetRenderPipeline",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001433474C0"
+ ],
+ "imports": {},
+ "source_sha256": "660d5b37319694f783a406b969699d2a591f1f691ebf0c01aa7ebc4e070fd93c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:50:30",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

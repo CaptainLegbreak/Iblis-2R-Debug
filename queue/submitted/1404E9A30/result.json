@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404E9A30",
+ "target": "DrawUpdateFPS",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404E9A30"
+ ],
+ "imports": {},
+ "source_sha256": "ed33b2dfd0b8bddf24c71caf9f48d672ad3463c99b6c18103046163e3f4c8754",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 20:50:15",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}
