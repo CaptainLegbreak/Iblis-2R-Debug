@@ -1,6 +1,8 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
+#include "D2Common/CmnAccess.h"
+
 struct D2DynamicPathStrc;
 struct D2InventoryStrc;
 struct Object_140356B90;
@@ -48,10 +50,8 @@ void sub_000000014039E5C0(void*);   // 0x000000014039E5C0
 void sub_000000014039E660(UNIT*);   // 0x000000014039E660
 void sub_00000001404035E0(int, unsigned char);   // 0x00000001404035E0
 bool sub_0000000140403640(unsigned char, unsigned char);   // 0x0000000140403640
-int MonsterClassTestFlag(unsigned char, int, int);   // 0x000000014041E790
 void sub_0000000140481EC0(unsigned char, int);   // 0x0000000140481EC0
 void sub_0000000140482CB0(int, int, unsigned short);   // 0x0000000140482CB0
-void sub_000000014049F190(UNIT*);   // 0x000000014049F190
 void sub_00000001404B92E0(int);   // 0x00000001404B92E0
 void sub_00000001404BA3C0(int);   // 0x00000001404BA3C0
 void sub_00000001404BD710(void*);   // 0x00000001404BD710
@@ -74,10 +74,7 @@ void* sub_00000001405FAA80();   // 0x00000001405FAA80
 void sub_00000001405FABC0(void*);   // 0x00000001405FABC0
 void sub_00000001409A54C0(void**, void*, short, int);   // 0x00000001409A54C0
 void sub_00000001409E87A0(D2DynamicPathStrc*);   // 0x00000001409E87A0
-// iblis: differs the types here are placeholders, and the code is the same
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void sub_00000001409F4720(UNIT*, int);   // 0x00000001409F4720
 D2InventoryStrc* UNITS_GetInventory(UNIT*, char const*, int);   // 0x00000001409F4B40

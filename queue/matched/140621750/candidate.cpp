@@ -1,5 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct Object_14057F5D0;
@@ -34,32 +37,27 @@ struct Record_1400C5F30
     int nBC;                                // 0xBC
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014039C750(int, int);   // 0x000000014039C750
-// iblis: differs the class name of a placeholder constructor is not the function's name
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void sub_0000000140619750(UNIT*);   // 0x0000000140619750
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014061BCA0(void*, int, int, int, int, int, int, int, int);   // 0x000000014061BCA0
-void sub_000000014061C6E0(void*, float);   // 0x000000014061C6E0
+void MISSILE_CltDoCommon(void*, float);   // 0x000000014061C6E0
 // iblis: differs this caller does not show the class behind the pointer
 void* sub_000000014061EB60(void*, int, int, int);   // 0x000000014061EB60
 // iblis: differs this caller does not show the class behind the pointer
 void sub_0000000140621630(UNIT*);   // 0x0000000140621630
 void* sub_000000014090E170(void*);   // 0x000000014090E170
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_0000000140AE7410(unsigned char, void*, void*, int, int, int);   // 0x0000000140AE7410
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 int MISSILE_GetFramesLeft(UNIT*);   // 0x0000000140AF0670
@@ -71,7 +69,7 @@ void sub_0000000140AF1B20(void*, int);   // 0x0000000140AF1B20
 void sub_0000000140621750(UNIT* pArg1, float fArg2)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Record_1400C5F30* pLocal2 = sub_00000001403A81B0(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x643));
+    Record_1400C5F30* pLocal2 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x643)));
     if (!pLocal2)
     {
         sub_0000000140619750(pArg1);
@@ -137,7 +135,7 @@ void sub_0000000140621750(UNIT* pArg1, float fArg2)
                         tLocal25.n2C = UnitGetGameX(pLocal24);
                         tLocal25.n30 = UnitGetGameY(pLocal24);
                         sub_000000014061AB90(&tLocal25, 0);
-                        if (!sub_0000000140491090(UNITS_GetSeed(pLocal24), 4))
+                        if (!sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pLocal24)), 4))
                             sub_0000000140AF1B20(pArg1, UnitGetIdEx(pLocal15, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x695));
                     }
                 }
@@ -146,5 +144,5 @@ void sub_0000000140621750(UNIT* pArg1, float fArg2)
         }
     }
     sub_0000000140AF0910(pArg1);
-    sub_000000014061C6E0(pArg1, fArg2);
+    MISSILE_CltDoCommon(pArg1, fArg2);
 }

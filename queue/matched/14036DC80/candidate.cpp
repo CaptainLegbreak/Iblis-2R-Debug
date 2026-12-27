@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 enum class E8 : unsigned char {};
 struct D2ClientGlobalsStrc;
@@ -113,8 +116,7 @@ void* sub_000000014037A720(void*, void*, void*);   // 0x000000014037A720
 int sub_0000000140381040(char(&)[0x100], char const*, ...);   // 0x0000000140381040
 void* sub_0000000140381240(void*, void*);   // 0x0000000140381240
 int sub_0000000140381860(const Made_1403837F0&);   // 0x0000000140381860
-// iblis: differs an object made on the spot is handed on
-void sub_0000000140391BE0(UNIT*, Object_140391BE0*);   // 0x0000000140391BE0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140391EC0(UNIT*);   // 0x0000000140391EC0
 void* sub_00000001403981F0(void*);   // 0x00000001403981F0
 void* sub_000000014039A1F0(void*);   // 0x000000014039A1F0
@@ -216,7 +218,7 @@ void sub_000000014036DC80()
                         if (nLocal17 && ((Object_14036DC80*)GetGlobalInitParams())->n1927)
                         {
                             Object_14036DC80_2 tLocal19;
-                            sub_0000000140391BE0((UNIT*)pLocal13, (Object_140391BE0*)(&tLocal19));
+                            sub_0000000140391BE0((UNIT*)pLocal13, (D2ScreenPosStrc*)((Object_140391BE0*)(&tLocal19)));
                             UNITMODE_DoUnitAction(sub_0000000140381860(Made_1403837F0(12)), pLocal13, (int)tLocal19.f00 + 1, (int)tLocal19.f04);
                             unsigned char nLocal20;
                             sub_000000014036A8A0(Object_140383FB0((void*)"setmana 100", Allocator_143E5C680(&nLocal20)));

@@ -4,6 +4,12 @@
  "target": "UNITSND_GetMonSoundsRecord",
  "problems": [],
  "functions_verified": [
+  "0x00000001403A6920",
+  "0x00000001403A7050",
+  "0x00000001403A7670",
+  "0x00000001403A79A0",
+  "0x00000001403A85A0",
+  "0x00000001403A9670",
   "0x00000001404B3060"
  ],
  "imports": {},
@@ -28,5 +34,24 @@
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-25 12:06:24"
+ "verified": "2026-12-25 12:06:24",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2d-q7x4",
+   "verified": "2026-12-27 11:27:00",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x00000001403A6920",
+    "0x00000001403A7050",
+    "0x00000001403A7670",
+    "0x00000001403A79A0",
+    "0x00000001403A85A0",
+    "0x00000001403A9670",
+    "0x00000001404B3060"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

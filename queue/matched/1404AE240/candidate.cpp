@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct Object_1404AE240;
@@ -21,8 +24,6 @@ struct Object_1404AE240
     char _unk0x2C[0xC];
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void sub_0000000140611CB0(int, UNIT*, void*, int);   // 0x0000000140611CB0
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E9280(D2DynamicPathStrc*);   // 0x00000001409E9280

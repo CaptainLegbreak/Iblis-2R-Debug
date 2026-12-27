@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_1405430C0;
 struct Object_1405430C0_1;
@@ -37,12 +40,9 @@ struct Object_1405430C0_5
     int n04;                            // 0x04
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern char g_00000001499661C0[];   // 0x00000001499661C0
 extern unsigned int g_00000001499661CC;   // 0x00000001499661CC
 int sub_0000000140362420(void*, void*, void*, ...);   // 0x0000000140362420
-void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 void* sub_0000000140B09D40(unsigned char, int, int);   // 0x0000000140B09D40
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
@@ -50,13 +50,13 @@ void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A7
 void sub_00000001405430C0(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, Object_1405430C0_4* pArg5, void* pArg6, void* pArg7)
 {
     pArg2 || (_wassert(L"ptMonStats", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0xF82), 0);
-    Object_1405430C0_1* pLocal1 = (Object_1405430C0_1*)sub_00000001403A85A0(nArg1, nArg3);
+    Object_1405430C0_1* pLocal1 = (Object_1405430C0_1*)((void*)DATATBLS_GetMonStatsTxtRecord(nArg1, nArg3));
     pLocal1 || (_wassert(L"ptStats", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0xF8C), 0);
     if (!pLocal1)
     {
         return;
     }
-    Object_1405430C0_3* pLocal2 = (Object_1405430C0_3*)sub_00000001403A83B0(nArg1, nArg3);
+    Object_1405430C0_3* pLocal2 = (Object_1405430C0_3*)((void*)sub_00000001403A83B0(nArg1, nArg3));
     pLocal2 || (_wassert(L"ptMonst2", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0xF92), 0);
     if (!pLocal2)
     {

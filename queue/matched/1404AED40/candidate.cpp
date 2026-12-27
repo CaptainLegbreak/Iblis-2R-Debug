@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct UNIT;
@@ -8,7 +11,6 @@ struct Object_1404AED40
     unsigned char n00;                  // 0x00
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 void* sub_00000001404AD6A0(UNIT*, void*, void*, void*(*)(void*,void*,void*,void*));   // 0x00000001404AD6A0
 int sub_00000001404ADFA0(UNIT*, UNIT*, UNIT**, int*);   // 0x00000001404ADFA0
 void sub_00000001404AE170(UNIT*, UNIT*, int, int);   // 0x00000001404AE170
@@ -67,7 +69,7 @@ void sub_00000001404AED40(void* pArg1, void* pArg2, unsigned int nArg3)
             pLocal5->n00 = 1;
             return;
         }
-        if (sub_0000000140491090(pLocal4, 100) < 20)
+        if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < 20)
         {
             pLocal5->n00 = 0;
         }
@@ -75,7 +77,7 @@ void sub_00000001404AED40(void* pArg1, void* pArg2, unsigned int nArg3)
         sub_00000001404AE700((UNIT*)pArg1);
         return;
     }
-    if (sub_0000000140491090(pLocal4, 100) < 75)
+    if (sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < 75)
     {
         sub_00000001404AE780(pArg1, 30);
         sub_00000001404AE700((UNIT*)pArg1);

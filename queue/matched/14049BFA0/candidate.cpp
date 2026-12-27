@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_1403837F0;
 struct UNIT;
@@ -15,12 +18,6 @@ int sub_000000014049D930(UNIT*, UNIT*, int, int, int);   // 0x000000014049D930
 int sub_000000014049DA00(UNIT*, UNIT*, int, int, int);   // 0x000000014049DA00
 int sub_000000014049DC40(void*, void*, int, int, int);   // 0x000000014049DC40
 int sub_000000014049DCD0(UNIT*, void*, int, int, int);   // 0x000000014049DCD0
-void sub_000000014049F190(UNIT*);   // 0x000000014049F190
-int sub_000000014049F2D0(UNIT*);   // 0x000000014049F2D0
-int sub_000000014049F3C0(UNIT*);   // 0x000000014049F3C0
-int sub_000000014049F4B0(UNIT*);   // 0x000000014049F4B0
-int sub_000000014049F5A0(UNIT*);   // 0x000000014049F5A0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_00000001409F46F0(void*);   // 0x00000001409F46F0
 // iblis: differs the result is used here
 

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_140388C40_1;
 struct Object_140388C40_2;
@@ -57,7 +60,6 @@ struct Object_1405E7BC0_6
 extern int g_00000001499557E0;   // 0x00000001499557E0
 extern int g_00000001499557E4;   // 0x00000001499557E4
 void* sub_0000000140388C40(Object_140388C40_1*, Object_140388C40_2*);   // 0x0000000140388C40
-void sub_0000000140391BE0(UNIT*, Object_140391BE0*);   // 0x0000000140391BE0
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 int sub_00000001403F3050();   // 0x00000001403F3050
 int sub_00000001403F3070();   // 0x00000001403F3070
@@ -89,7 +91,7 @@ void sub_00000001405E7BC0(Object_1405E7BC0_2* pArg1, int nArg2, void* pArg3)
     {
         float fLocal5 = sub_000000014051FA70((Object_14051FA70*)pLocal2, (UNIT*)pLocal3, 1);
         void* pLocal6;
-        sub_0000000140391BE0((UNIT*)pLocal3, (Object_140391BE0*)(&pLocal6));
+        sub_0000000140391BE0((UNIT*)pLocal3, (D2ScreenPosStrc*)((Object_140391BE0*)(&pLocal6)));
         void* pLocal7 = sub_0000000140388C40((Object_140388C40_1*)(&pArg3), (Object_140388C40_2*)(&pLocal6));
         float fLocal8 = sub_0000000140508E30((Object_140508E30*)(&pLocal7));
         void* pLocal9 = sub_0000000140534B10((Object_140534B10*)(&pLocal7));

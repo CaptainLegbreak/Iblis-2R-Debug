@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct VerifySite { const char* szFile; int nLine; const char* szMessage; const char* szTitle; const char* szExpression; unsigned char nKind; };
 // A check whose report gets a message and the variables it speaks of.
@@ -49,8 +51,6 @@ bool sub_0000000140336790();   // 0x0000000140336790
 void* ZoneScoped(Object_14033A3B0*, void*, unsigned char);   // 0x000000014033A3B0
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 int sub_000000014036B430();   // 0x000000014036B430
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 int CUNIT_IsUnitSelectable(void*, int, int, int, int);   // 0x000000014039D460
 void* sub_00000001403A8AB0(void*);   // 0x00000001403A8AB0
@@ -76,7 +76,6 @@ void DUNGEON_GetAdjacentRoomsListFromRoom(Object_14090BA80*, void**, int*);   //
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 void sub_00000001409D1500(int*, int*);   // 0x00000001409D1500
 int StatsGetState_1409D1C80(void*, int);   // 0x00000001409D1C80
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
 // iblis: differs the types here are placeholders, and the code is the same
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0

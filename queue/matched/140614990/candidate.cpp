@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct UNIT;
@@ -19,14 +22,9 @@ struct Object_140614990
     unsigned char n17;                  // 0x17
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-short sub_00000001403A8E10(unsigned char, int);   // 0x00000001403A8E10
-int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
 int sub_00000001409A26A0(UNIT*, UNIT*);   // 0x00000001409A26A0
 bool PATH_GetDirection(void*);   // 0x00000001409E8A50
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
+// iblis: differs the types here are placeholders, and the code is the same
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 bool sub_0000000140ADBB00(unsigned char);   // 0x0000000140ADBB00
 void sub_0000000140ADBB40(unsigned char, int*, int*);   // 0x0000000140ADBB40

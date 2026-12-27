@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct Object_14057F5D0;
 struct ROOM;
@@ -22,11 +24,9 @@ struct Object_14057F5D0
     char _unk0x6C[0x34];
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* sub_0000000140AE5EE0(ROOM*, int, int);   // 0x0000000140AE5EE0
 

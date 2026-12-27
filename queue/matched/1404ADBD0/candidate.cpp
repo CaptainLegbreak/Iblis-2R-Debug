@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_1404ADBD0;
 struct D2MonStats2Txt;
@@ -17,7 +20,6 @@ struct Object_1404ADBD0
 };
 
 void* sub_000000014039B510(int, int, int, int, int);   // 0x000000014039B510
-void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 void* sub_000000014090B9F0(void*, void*);   // 0x000000014090B9F0
 // iblis: differs the types here are placeholders, and the code is the same
@@ -32,7 +34,7 @@ void sub_00000001404ADBD0(unsigned char nArg1, void* pArg2, void* pArg3, short n
     int nLocal3 = tLocal1.n04;
     int nLocal4 = tLocal1.n08 - 1;
     int nLocal5 = tLocal1.n0C - 1;
-    D2MonStats2Txt* pLocal6 = (D2MonStats2Txt*)sub_00000001403A83B0(nArg1, nArg4);
+    D2MonStats2Txt* pLocal6 = (D2MonStats2Txt*)((void*)sub_00000001403A83B0(nArg1, nArg4));
     if (!pLocal6)
         return;
     int nLocal7 = pLocal6->nSizeX;

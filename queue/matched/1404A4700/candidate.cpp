@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_1404A4700;
 struct UNIT;
@@ -15,20 +18,18 @@ int sub_0000000140367E00();   // 0x0000000140367E00
 void sub_0000000140368290(unsigned char);   // 0x0000000140368290
 int sub_0000000140381860(int*);   // 0x0000000140381860
 void* sub_00000001403837F0(void*, void*);   // 0x00000001403837F0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014039C750(int, int);   // 0x000000014039C750
 // iblis: differs the class name of a placeholder constructor is not the function's name
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
-void sub_000000014049B7B0(int, void*, int, int);   // 0x000000014049B7B0
-void sub_000000014049F690(int, UNIT*, int, int, int);   // 0x000000014049F690
+void UNITMODE_DoUnitAction(int, void*, int, int);   // 0x000000014049B7B0
 int sub_00000001404A4650(int, UNIT*, int, int);   // 0x00000001404A4650
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409FE3D0(UNIT*, UNIT*, int);   // 0x00000001409FE3D0
 int sub_00000001409FF940(UNIT*, UNIT*);   // 0x00000001409FF940
 void* sub_0000000140A82780(unsigned char, int);   // 0x0000000140A82780
+// iblis: differs the types here are placeholders, and the code is the same
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
 // 0x00000001404A4700
@@ -42,7 +43,7 @@ void sub_00000001404A4700(Object_1404A4700* pArg1, int nArg2)
     unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pLocal1);
     (void)(sub_0000000140A82780(nLocal3, nLocal2) || (_wassert((wchar_t const*)L"DataTablesGetObjectDataByIndex(UnitGetGameVersion(hObject), UnitGetClass(hObject))", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0x697), 0));
     int nLocal4 = 1;
-    if (UnitGetClassEx(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0x69A) == 59 && StatsGetState(UnitGetControl(sub_0000000140367E00()), 102))
+    if (UnitGetClassEx(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0x69A) == 59 && StatsGetState_1409D1C80(UnitGetControl(sub_0000000140367E00()), 102))
         nLocal4 = 0;
     int nLocal5 = UnitGetGameY(pArg1->p10);
     int nLocal6 = UnitGetGameX(pArg1->p10);
@@ -58,13 +59,13 @@ void sub_00000001404A4700(Object_1404A4700* pArg1, int nArg2)
             int nLocal10 = 65;
             int nLocal11;
             int nLocal12 = sub_0000000140381860((int*)sub_00000001403837F0(&nLocal11, &nLocal10));
-            sub_000000014049F690(nLocal12, pLocal9, 2, nArg2, 0);
+            PLAYER_SetPlayerMode(nLocal12, pLocal9, 2, nArg2, 0);
             return;
         }
         UNIT* pLocal13 = pArg1->p08;
         int nLocal14 = 65;
         int nLocal15;
         int nLocal16 = sub_0000000140381860((int*)sub_00000001403837F0(&nLocal15, &nLocal14));
-        sub_000000014049B7B0(nLocal16, pLocal13, 2, nArg2);
+        UNITMODE_DoUnitAction(nLocal16, pLocal13, 2, nArg2);
     }
 }

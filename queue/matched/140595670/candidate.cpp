@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_1403837F0;
 struct Object_140383FB0;
@@ -23,7 +26,6 @@ bool sub_000000014036A8A0(Object_140383FB0);   // 0x000000014036A8A0
 // iblis: differs an object is passed by value
 int sub_0000000140381860(int*);   // 0x0000000140381860
 void* sub_00000001403837F0(Object_1403837F0*, void*);   // 0x00000001403837F0
-void sub_0000000140391BE0(UNIT*, Object_140391BE0*);   // 0x0000000140391BE0
 int sub_0000000140391EC0(UNIT*);   // 0x0000000140391EC0
 void sub_000000014039C920(UNIT*, unsigned char);   // 0x000000014039C920
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
@@ -38,7 +40,7 @@ bool sub_0000000140595670(void* pArg1)
         void* pLocal1 = sub_000000014039CEC0(sub_0000000140367E00());
         sub_000000014039C920((UNIT*)pArg1, 1);
         Object_140595670 tLocal2;
-        sub_0000000140391BE0((UNIT*)pArg1, (Object_140391BE0*)(&tLocal2));
+        sub_0000000140391BE0((UNIT*)pArg1, (D2ScreenPosStrc*)((Object_140391BE0*)(&tLocal2)));
         int nLocal3 = 12;
         int nLocal4;
         UNITMODE_DoUnitAction(sub_0000000140381860((int*)sub_00000001403837F0((Object_1403837F0*)(&nLocal4), &nLocal3)), pArg1, (int)tLocal2.f00 + 1, (int)tLocal2.f04);

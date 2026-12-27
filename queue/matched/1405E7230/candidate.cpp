@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_140388C40_1;
 struct Object_140388C40_2;
@@ -15,7 +18,6 @@ struct Object_1405E7230
 };
 
 void* sub_0000000140388C40(Object_140388C40_1*, Object_140388C40_2*);   // 0x0000000140388C40
-void sub_0000000140391BE0(UNIT*, Object_140391BE0*);   // 0x0000000140391BE0
 float sub_0000000140396180(Object_140396180*);   // 0x0000000140396180
 unsigned int sub_000000014039CF70(UNIT*);   // 0x000000014039CF70
 void* sub_000000014051D4C0();   // 0x000000014051D4C0
@@ -31,10 +33,10 @@ bool sub_00000001405E7230(Object_1405E7230* pArg1, void* pArg2, void* pArg3, voi
     if (sub_00000001405200D0((Object_1405200D0*)pLocal1, nLocal2) == 1)
     {
         void* pLocal3;
-        sub_0000000140391BE0((UNIT*)pArg3, (Object_140391BE0*)(&pLocal3));
+        sub_0000000140391BE0((UNIT*)pArg3, (D2ScreenPosStrc*)((Object_140391BE0*)(&pLocal3)));
         void* pLocal4 = sub_0000000140388C40((Object_140388C40_1*)(&pLocal3), (Object_140388C40_2*)(&pArg1->n184C));
         void* pLocal5;
-        sub_0000000140391BE0((UNIT*)pArg4, (Object_140391BE0*)(&pLocal5));
+        sub_0000000140391BE0((UNIT*)pArg4, (D2ScreenPosStrc*)((Object_140391BE0*)(&pLocal5)));
         void* pLocal6 = sub_0000000140388C40((Object_140388C40_1*)(&pLocal5), (Object_140388C40_2*)(&pArg1->n184C));
         if (sub_0000000140396180((Object_140396180*)(&pLocal4)) < sub_0000000140396180((Object_140396180*)(&pLocal6)))
         {

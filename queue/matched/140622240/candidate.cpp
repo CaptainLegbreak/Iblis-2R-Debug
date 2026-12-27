@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct Object_14057F5D0;
@@ -33,15 +37,12 @@ struct Object_140622240_1
 };
 
 void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void sub_0000000140619750(UNIT*);   // 0x0000000140619750
 void* sub_000000014061AB90(Object_14061AB90*, unsigned int);   // 0x000000014061AB90
 void MISSILE_CltDoCommon(void*, float);   // 0x000000014061C6E0
 void* sub_0000000140622080(void*, void*, int, int);   // 0x0000000140622080
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
@@ -57,7 +58,7 @@ extern "C" void* memset(void*, int, unsigned long long);
 void MISSILE_CltDoSubMissileTimers(void* pArg1, float fArg2)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_140622240* pLocal2 = (Object_140622240*)sub_00000001403A81B0(nLocal1, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x6FC));
+    Object_140622240* pLocal2 = (Object_140622240*)((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal1, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x6FC)));
     if (!pLocal2)
     {
         sub_0000000140619750((UNIT*)pArg1);

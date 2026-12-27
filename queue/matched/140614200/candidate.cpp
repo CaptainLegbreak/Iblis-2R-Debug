@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct MonsterData;
 struct UNIT;
@@ -16,10 +19,6 @@ struct Object_140614200
     void* p40;                          // 0x40
 };
 
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-MonsterData* UnitGetMonsterData(UNIT*);   // 0x0000000140618EF0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 
 // 0x0000000140614200
 void sub_0000000140614200(void* pArg1, unsigned short nArg2)
@@ -28,7 +27,7 @@ void sub_0000000140614200(void* pArg1, unsigned short nArg2)
     {
         return;
     }
-    Object_140614200* pLocal1 = (Object_140614200*)UnitGetMonsterData((UNIT*)pArg1);
+    Object_140614200* pLocal1 = (Object_140614200*)((MonsterData*)UnitGetMonsterData((UNIT*)pArg1));
     if (!pLocal1)
     {
         return;
@@ -41,5 +40,5 @@ void sub_0000000140614200(void* pArg1, unsigned short nArg2)
     pLocal1->n30 = nArg2;
     int nLocal2 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Monster.cpp", 103);
     unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pArg1);
-    pLocal1->p00 = sub_00000001403A85A0(nLocal3, nLocal2);
+    pLocal1->p00 = ((void*)DATATBLS_GetMonStatsTxtRecord(nLocal3, nLocal2));
 }

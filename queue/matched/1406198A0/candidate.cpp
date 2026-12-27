@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Record_1400C5F30;
 struct UNIT;
@@ -15,29 +18,32 @@ struct Record_1400C5F30
     unsigned char n1B4;                     // 0x1B4
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 int sub_00000001403690C0();   // 0x00000001403690C0
 void* sub_000000014036B3B0();   // 0x000000014036B3B0
 void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014039F820(void*, void*, int);   // 0x000000014039F820
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140619D70(void*, void*, void*);   // 0x0000000140619D70
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014061A0D0(void*);   // 0x000000014061A0D0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001406318C0(UNIT*);   // 0x00000001406318C0
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_0000000140912590(void*, int, unsigned short);   // 0x0000000140912590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409A1EA0(void*, int, int, int, ...);   // 0x00000001409A1EA0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409A20F0(void*, int, int, int, int, int, int, int, int);   // 0x00000001409A20F0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_00000001409F4340(void*);   // 0x00000001409F4340
 // iblis: differs the result is used here
 int sub_00000001409F4750(void*);   // 0x00000001409F4750
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 void sub_0000000140AF0BC0(void*, void*);   // 0x0000000140AF0BC0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AF0F10(UNIT*, UNIT*);   // 0x0000000140AF0F10
 
 // 0x00000001406198A0
@@ -47,7 +53,7 @@ void* sub_00000001406198A0(UNIT* pArg1, UNIT* pArg2, int nArg3)
         return nullptr;
     int nLocal1 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x2084);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-    Record_1400C5F30* pLocal3 = sub_00000001403A81B0(nLocal2, nLocal1);
+    Record_1400C5F30* pLocal3 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal2, nLocal1));
     int nLocal4 = 3;
     UNIT* pLocal5 = (UNIT*)sub_000000014039A770(pArg1);
     void* pLocal6 = nullptr;

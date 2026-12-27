@@ -2,6 +2,7 @@
 // iblis: std:c++17
 #include "D2Assert.h"
 #include <initializer_list>
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -158,7 +159,6 @@ int sub_0000000140381860(const Made_1403837F0&);   // 0x0000000140381860
 void* sub_0000000140385140(void*, void*, void*);   // 0x0000000140385140
 bool sub_000000014038E800(Object_14038E800*);   // 0x000000014038E800
 void sub_000000014038E820(Object_14038E820*);   // 0x000000014038E820
-void sub_0000000140391BE0(UNIT*, Object_140391BE0*);   // 0x0000000140391BE0
 int sub_0000000140391EC0(UNIT*);   // 0x0000000140391EC0
 void* sub_00000001403981F0(void*);   // 0x00000001403981F0
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
@@ -260,7 +260,7 @@ void sub_000000014036E5A0()
                                 if (nLocal18 || nLocal19)
                                 {
                                     Object_14036E5A0_7 tLocal21;
-                                    sub_0000000140391BE0((UNIT*)pLocal12, (Object_140391BE0*)(&tLocal21));
+                                    sub_0000000140391BE0((UNIT*)pLocal12, (D2ScreenPosStrc*)((Object_140391BE0*)(&tLocal21)));
                                     UNITMODE_DoUnitAction(sub_0000000140381860(Made_1403837F0(1)), pLocal12, (int)tLocal21.f00 - 10, (int)tLocal21.f04 - 10);
                                 }
                             }

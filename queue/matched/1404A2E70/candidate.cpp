@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2GfxLightStrc;
 struct Object_1404A2E70;
@@ -15,13 +18,8 @@ struct Object_1404A2E70
     short n4E;                              // 0x4E
 };
 
-void* sub_000000014038E4C0(unsigned char, int);   // 0x000000014038E4C0
-void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
 void sub_0000000140468DB0(void*, int);   // 0x0000000140468DB0
-// iblis: differs the class name of a placeholder constructor is not the function's name
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
+// iblis: differs the types here are placeholders, and the code is the same
 D2GfxLightStrc* UNITS_GetLight(UNIT const*);   // 0x00000001409F5380
 bool sub_0000000140ADB9C0(void*);   // 0x0000000140ADB9C0
 
@@ -38,10 +36,10 @@ void sub_00000001404A2E70(UNIT* pArg1, int nArg2)
     int nLocal2 = 0;
     unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pArg1);
     if (!UnitGetType(pArg1))
-        nLocal2 = ((Object_1404A2E70*)sub_000000014038E4C0(nLocal3, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 142)))->n4E;
+        nLocal2 = ((Object_1404A2E70*)((void*)sub_000000014038E4C0(nLocal3, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 142))))->n4E;
     else
     {
-        Object_1404A2E70_1* pLocal4 = (Object_1404A2E70_1*)sub_00000001403A83B0(nLocal3, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 146));
+        Object_1404A2E70_1* pLocal4 = (Object_1404A2E70_1*)((void*)sub_00000001403A83B0(nLocal3, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 146)));
         if (!pLocal4)
             return;
         nLocal2 = sub_0000000140ADB9C0(pArg1);

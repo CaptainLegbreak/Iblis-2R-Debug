@@ -1,6 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 #include "intrin.h"
+#include "D2Common/CmnAccess.h"
 
 struct Buffer;
 struct Element_1405EE280;
@@ -145,7 +146,6 @@ void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* InlineString16(void*);   // 0x0000000140339830
 void* c_str(void*);   // 0x000000014033DC20
 void* sub_0000000140387B90(LootFilterString*, void*);   // 0x0000000140387B90
-void sub_0000000140391BE0(UNIT*, Object_140391BE0*);   // 0x0000000140391BE0
 float cosf(float);   // 0x00000001403961C0
 void* sub_000000014039C750(int, int);   // 0x000000014039C750
 unsigned int sub_000000014039CF70(UNIT*);   // 0x000000014039CF70
@@ -169,8 +169,6 @@ void sub_00000001405EB530(float, unsigned char*, unsigned char*, unsigned char*)
 float sub_00000001405EF130(float);   // 0x00000001405EF130
 int sub_00000001409A2420(UNIT*, int, int, int);   // 0x00000001409A2420
 int sub_00000001409A2640(UNIT*, UNIT*);   // 0x00000001409A2640
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int GetCachedSizeX(UNIT*);   // 0x00000001409F6FB0
 void sub_00000001409FC010(void*, Object_1409FC010_1*);   // 0x00000001409FC010
 int sub_00000001409FDE50(UNIT*, UNIT*, int, int*);   // 0x00000001409FDE50
@@ -211,7 +209,7 @@ void sub_00000001405E81A0(Object_1405E81A0_1* pArg1, void* pArg2)
     if (!UnitGetType((UNIT*)pArg2))
     {
         unsigned int nLocal2 = sub_000000014039CF70((UNIT*)pArg2);
-        sub_0000000140391BE0((UNIT*)pArg2, (Object_140391BE0*)(&origin));
+        sub_0000000140391BE0((UNIT*)pArg2, (D2ScreenPosStrc*)((Object_140391BE0*)(&origin)));
         sub_00000001409FC010(pArg2, (Object_1409FC010_1*)(&facing));
         sub_0000000140520120(pLocal1, origin, &org, 1);
         int nLocal4 = 8;
@@ -524,7 +522,7 @@ void sub_00000001405E81A0(Object_1405E81A0_1* pArg1, void* pArg2)
             {
                 sub_00000001416D4C10(300, 50, (void*)"Class target selected");
                 void* pLocal71;
-                sub_0000000140391BE0((UNIT*)pLocal70, (Object_140391BE0*)(&pLocal71));
+                sub_0000000140391BE0((UNIT*)pLocal70, (D2ScreenPosStrc*)((Object_140391BE0*)(&pLocal71)));
                 IVec2_1405E81A0 tgt;
                 Rect_1405E81A0 r3;
                 sub_0000000140520120(pLocal1, pLocal71, &tgt, 1);

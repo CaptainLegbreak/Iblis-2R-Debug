@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_1404B3970;
 struct UNIT;
@@ -24,7 +27,6 @@ int sub_0000000140367E00();   // 0x0000000140367E00
 int GameGetFrameCount();   // 0x00000001403690F0
 float sub_0000000140369130();   // 0x0000000140369130
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
-short sub_00000001403A8E10(unsigned char, int);   // 0x00000001403A8E10
 bool sub_0000000140421D10();   // 0x0000000140421D10
 int sub_00000001404B02C0(UNIT*, int);   // 0x00000001404B02C0
 int sub_00000001404B2E30(UNIT*);   // 0x00000001404B2E30
@@ -38,7 +40,6 @@ void sub_0000000140601CB0(void*, int);   // 0x0000000140601CB0
 int sub_00000001406C0070(int);   // 0x00000001406C0070
 int sub_00000001406C0430(int, int, int);   // 0x00000001406C0430
 bool sub_00000001406CA090(void*);   // 0x00000001406CA090
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetAnimSpeed(UNIT*);   // 0x00000001409F5680
 
 // 0x00000001404B0E40

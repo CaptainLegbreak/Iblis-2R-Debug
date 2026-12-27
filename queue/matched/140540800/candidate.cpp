@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_1405F3B40;
 struct Object_1405F3C90;
@@ -40,7 +43,6 @@ void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
 // iblis: differs the types here are placeholders, and the code is the same
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 int sub_000000014039D3B0(UNIT*);   // 0x000000014039D3B0
-void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
 int sub_00000001403F2ED0();   // 0x00000001403F2ED0
 int sub_00000001403F3050();   // 0x00000001403F3050
 int sub_00000001403F3070();   // 0x00000001403F3070
@@ -69,10 +71,7 @@ void sub_000000014065B480(void*, int, int);   // 0x000000014065B480
 int StatsGetState_1409D1C80(void*, int);   // 0x00000001409D1C80
 int sub_00000001409D3120(void*);   // 0x00000001409D3120
 void D2COMMON_11013_ConvertMode(void*, Object_1409D7940_3*, Object_1409D7940_4*, Object_1409D7940_5*, void*, int);   // 0x00000001409D7940
-// iblis: differs the caller passes 6 arguments
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409F5AE0(void*);   // 0x00000001409F5AE0
 int sub_00000001409F6BB0(UNIT*);   // 0x00000001409F6BB0
 // iblis: differs the types here are placeholders, and the code is the same
@@ -91,7 +90,6 @@ int sub_00000001416CC960();   // 0x00000001416CC960
 void sub_00000001416CC970(int);   // 0x00000001416CC970
 int sub_00000001416CC9D0();   // 0x00000001416CC9D0
 void* sub_00000001416D3EA0(int);   // 0x00000001416D3EA0
-void DebugTrace(char const*, ...);   // 0x0000000141962F20
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
 // 0x0000000140540800
@@ -214,7 +212,7 @@ int sub_0000000140540800(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5
             pLocal38 = 0;
             if (nLocal6 == 1)
             {
-                Object_140540800_2* pLocal39 = (Object_140540800_2*)sub_00000001403A83B0(nLocal32, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0x6EB));
+                Object_140540800_2* pLocal39 = (Object_140540800_2*)((void*)sub_00000001403A83B0(nLocal32, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0x6EB)));
                 if (pLocal39 && pLocal39->n11C && sub_000000014036A030())
                 {
                     pLocal38 = sub_0000000140499080();

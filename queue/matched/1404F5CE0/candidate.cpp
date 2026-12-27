@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillStrc;
 struct D2SkillsTxt;
@@ -25,7 +28,6 @@ struct D2SkillsTxt
 
 int sub_0000000140367E00();   // 0x0000000140367E00
 int sub_000000014036AD40();   // 0x000000014036AD40
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* UnitGetFromId(int, int);   // 0x000000014039C750
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 unsigned char sub_000000014039D0D0(void*, int*);   // 0x000000014039D0D0
@@ -36,7 +38,6 @@ void sub_000000014072E5F0(UNIT*);   // 0x000000014072E5F0
 int sub_000000014072E790(UNIT*, int, int);   // 0x000000014072E790
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 void* SKILLS_GetSkillsTxtRecordFromSkill(void*);   // 0x00000001409D5A20
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 bool sub_00000001409FF520(void*);   // 0x00000001409FF520
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450

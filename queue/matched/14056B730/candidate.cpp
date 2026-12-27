@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 enum class E8 : unsigned char {};
 struct Buffer;
@@ -74,9 +77,8 @@ struct Object_14056B730_8
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* InlineString16(void*);   // 0x0000000140339830
 void* c_str(void*);   // 0x000000014033DC20
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 void* sub_00000001403D4670(Object_1403D4670*, float, float);   // 0x00000001403D4670
-void* sub_00000001404109E0(void*, void*, ...);   // 0x00000001404109E0
+void* Format(void*, void*, ...);   // 0x00000001404109E0
 void sub_0000000140511710(UNIT*, void(*)(void*,void*,void*), void*);   // 0x0000000140511710
 int sub_0000000140568CE0(Object_140568CE0*);   // 0x0000000140568CE0
 unsigned char sub_000000014056C1E0(int, int, int, unsigned char);   // 0x000000014056C1E0
@@ -87,12 +89,11 @@ void sub_0000000140571CD0(void*);   // 0x0000000140571CD0
 void sub_0000000140572330(void*);   // 0x0000000140572330
 void* sub_0000000140577820(void*);   // 0x0000000140577820
 void* sub_0000000140577D70(void*);   // 0x0000000140577D70
-D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x0000000140924590
 bool sub_0000000140B15CD0(void*, void*, int);   // 0x0000000140B15CD0
 int sub_0000000140B15E90(void*, void*, int);   // 0x0000000140B15E90
 void* sub_00000001419D95A0(void*, int, int);   // 0x00000001419D95A0
-float sub_000000014294E2D0(void*, ...);   // 0x000000014294E2D0
-bool sub_000000014294EC40(void*, void*);   // 0x000000014294EC40
+float Text(void*, ...);   // 0x000000014294E2D0
+bool Button(void*, void*);   // 0x000000014294EC40
 void sub_000000014295CBA0(int, void*, unsigned char);   // 0x000000014295CBA0
 void sub_000000014295CC70();   // 0x000000014295CC70
 void sub_0000000142996790(float, float);   // 0x0000000142996790
@@ -134,15 +135,15 @@ void sub_000000014056B730(Object_14056B730_5* pArg1, void* pArg2, void* pArg3)
     {
         sub_0000000140511710((UNIT*)pArg2, (void(*)(void*,void*,void*))sub_000000014056DE10, &tLocal1);
     }
-    sub_000000014294E2D0((void*)"Pets:");
+    Text((void*)"Pets:");
     sub_000000014295CBA0(4, 0, 0);
-    sub_000000014294E2D0((void*)"Pet");
+    Text((void*)"Pet");
     sub_000000014295CC70();
-    sub_000000014294E2D0((void*)"Type");
+    Text((void*)"Type");
     sub_000000014295CC70();
-    sub_000000014294E2D0((void*)"Exists (S/C)");
+    Text((void*)"Exists (S/C)");
     sub_000000014295CC70();
-    sub_000000014294E2D0((void*)"Inactive (S/C)");
+    Text((void*)"Inactive (S/C)");
     sub_000000014295CC70();
     void* pLocal7 = &tLocal1;
     Object_14056B730_2* pLocal8 = (Object_14056B730_2*)sub_0000000140577820(pLocal7);
@@ -151,29 +152,29 @@ void sub_000000014056B730(Object_14056B730_5* pArg1, void* pArg2, void* pArg3)
     {
         Object_14056B730_3* pLocal10 = (Object_14056B730_3*)pLocal8;
         int nLocal11 = pLocal10->n00;
-        void* pLocal12 = &((Object_14056B730_4*)sub_00000001403A85A0(pArg1->n400, pLocal10->n04))->n02;
-        sub_000000014294E2D0((void*)"%s (%u)", pLocal12, nLocal11);
+        void* pLocal12 = &((Object_14056B730_4*)((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->n400, pLocal10->n04)))->n02;
+        Text((void*)"%s (%u)", pLocal12, nLocal11);
         sub_0000000142996790(0.0f, -1.0f);
         Object_14056B730_6 tLocal13;
         InlineString16(&tLocal13);
         Object_14056B730_7 tLocal14;
-        sub_00000001404109E0(&tLocal13, (void*)"+##%s", c_str(sub_000000014376FA00(&tLocal14, pLocal10->n00)));
+        Format(&tLocal13, (void*)"+##%s", c_str(sub_000000014376FA00(&tLocal14, pLocal10->n00)));
         FreeBuffer(*(Buffer*)(&tLocal14));
         void* pLocal16;
         void* pLocal15 = sub_00000001403D4670((Object_1403D4670*)(&pLocal16), 0.0f, 0.0f);
         void* pLocal17 = c_str(&tLocal13);
-        if (sub_000000014294EC40(pLocal17, pLocal15))
+        if (Button(pLocal17, pLocal15))
         {
             sub_000000014056C1E0(pLocal10->n00, 1, pLocal10->n04, pLocal10->n0F && !pLocal10->n0E ? true : false);
         }
         sub_000000014295CC70();
         int nLocal18 = pLocal10->n08;
         void* pLocal19 = ((Object_14056B730_8*)DataTablesGetInstance(pArg1->n400))->p12F0;
-        sub_000000014294E2D0((void*)"%s", sub_00000001419D95A0(pLocal19, nLocal18, 0));
+        Text((void*)"%s", sub_00000001419D95A0(pLocal19, nLocal18, 0));
         sub_000000014295CC70();
-        sub_000000014294E2D0((void*)"%s/%s", pLocal10->n0E ? (void*)"Yes" : (void*)"No", pLocal10->n0F ? (void*)"Yes" : (void*)"No");
+        Text((void*)"%s/%s", pLocal10->n0E ? (void*)"Yes" : (void*)"No", pLocal10->n0F ? (void*)"Yes" : (void*)"No");
         sub_000000014295CC70();
-        sub_000000014294E2D0((void*)"%s/%s", pLocal10->n0C ? (void*)"Yes" : (void*)"No", pLocal10->n0D ? (void*)"Yes" : (void*)"No");
+        Text((void*)"%s/%s", pLocal10->n0C ? (void*)"Yes" : (void*)"No", pLocal10->n0D ? (void*)"Yes" : (void*)"No");
         sub_000000014295CC70();
         FreeBuffer(*(Buffer*)(&tLocal13));
     }

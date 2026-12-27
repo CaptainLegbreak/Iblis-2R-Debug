@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SettingStrc;
 struct Object_1404A5CE0;
@@ -33,7 +36,6 @@ struct Object_1404A5CE0
     int n30;                                // 0x30
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 bool sub_0000000140336790();   // 0x0000000140336790
 bool sub_0000000140369A60();   // 0x0000000140369A60
 int sub_0000000140381860(int*);   // 0x0000000140381860
@@ -44,10 +46,6 @@ void sub_0000000140403D60();   // 0x0000000140403D60
 D2SettingStrc* sub_00000001404528A0();   // 0x00000001404528A0
 void* sub_0000000140489040(int, void*, void*, void*, void*, int, int);   // 0x0000000140489040
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_000000014049F190(UNIT*);   // 0x000000014049F190
-int sub_000000014049F2D0(UNIT*);   // 0x000000014049F2D0
-int sub_000000014049F3C0(UNIT*);   // 0x000000014049F3C0
-int sub_000000014049F4B0(UNIT*);   // 0x000000014049F4B0
 int sub_00000001404A04A0(int);   // 0x00000001404A04A0
 void UNITSND_PlayPlayerSpeech(void*, unsigned short);   // 0x00000001404B17B0
 int sub_0000000140536D40();   // 0x0000000140536D40

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 struct Object_140541DF0;
@@ -20,17 +23,15 @@ struct Object_140541DF0_2
 
 extern char g_0000000145C2B880[];   // 0x0000000145C2B880
 extern char g_0000000145C2B8A8[];   // 0x0000000145C2B8A8
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern int g_0000000149965FA8[];   // 0x0000000149965FA8
 extern int g_0000000149965FE4;   // 0x0000000149965FE4
 namespace tracy { 
 float ZoneScoped(void*, void*, unsigned char);   // 0x000000014033A3B0
+// iblis: differs the types here are placeholders, and the code is the same
 }
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
-void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
 void sub_0000000140541C30(UNIT*, int, int);   // 0x0000000140541C30
 int sub_000000014054A220(UNIT*);   // 0x000000014054A220
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 bool sub_0000000140FFCA80();   // 0x0000000140FFCA80
 
@@ -41,7 +42,7 @@ void sProcessMonsterUnit(void* pArg1, int nArg2)
     tracy::ZoneScoped(&tLocal1, g_0000000145C2B880, 1);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
     int nLocal3 = sub_000000014054A220((UNIT*)pArg1);
-    Object_140541DF0_2* pLocal4 = (Object_140541DF0_2*)sub_00000001403A83B0(nLocal2, nLocal3);
+    Object_140541DF0_2* pLocal4 = (Object_140541DF0_2*)((void*)sub_00000001403A83B0(nLocal2, nLocal3));
     if (!pLocal4)
     {
         sub_000000014033AAB0(&tLocal1);

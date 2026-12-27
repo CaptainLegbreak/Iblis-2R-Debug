@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2DynamicPathStrc;
 struct D2SeedStrc;
@@ -20,12 +23,11 @@ int sub_0000000140367E00();   // 0x0000000140367E00
 void sub_000000014039AB00(int, int);   // 0x000000014039AB00
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void* UnitGetCenterRoom();   // 0x000000014039E720
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 void sub_00000001404AE5B0(UNIT*, int, int, int, int);   // 0x00000001404AE5B0
 unsigned long long sub_00000001406141C0(void*);   // 0x00000001406141C0
 // iblis: differs eight bytes of the result are used here
 int sub_00000001409A26A0(UNIT*, UNIT*);   // 0x00000001409A26A0
-void sub_00000001409E9710(void*, unsigned char);   // 0x00000001409E9710
+void PATH_SetNewDistance(void*, unsigned char);   // 0x00000001409E9710
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
@@ -56,7 +58,7 @@ void sub_00000001404AEA20(UNIT* pArg1, void* pArg2, int nArg3)
     *pLocal4 = 1;
     D2SeedStrc* pLocal7 = UNITS_GetSeed(pArg1);
     int nLocal8 = 40;
-    int nLocal9 = sub_0000000140491090(pLocal7, nLocal3);
+    int nLocal9 = sub_0000000140491090((D2SeedStrc*)pLocal7, nLocal3);
     Object_1404AEA20* pLocal10 = pLocal1->p00[nLocal9];
     unsigned char nLocal11 = pLocal10 == pLocal1 ? true : false;
     if (nLocal11)
@@ -75,9 +77,9 @@ void sub_00000001404AEA20(UNIT* pArg1, void* pArg2, int nArg3)
         pLocal10 = pLocal12;
     }
     int nLocal13 = pLocal10->n80 + pLocal10->n88;
-    int nLocal14 = nLocal13 - sub_0000000140491090(pLocal7, 40);
+    int nLocal14 = nLocal13 - sub_0000000140491090((D2SeedStrc*)pLocal7, 40);
     int nLocal15 = pLocal10->n84 + pLocal10->n8C;
-    int nLocal16 = nLocal15 - sub_0000000140491090(pLocal7, 40);
-    sub_00000001409E9710(sub_00000001409F41F0(pArg1), 90);
+    int nLocal16 = nLocal15 - sub_0000000140491090((D2SeedStrc*)pLocal7, 40);
+    PATH_SetNewDistance(sub_00000001409F41F0(pArg1), 90);
     sub_00000001404AE5B0(pArg1, 1, nLocal14, nLocal16, 0);
 }

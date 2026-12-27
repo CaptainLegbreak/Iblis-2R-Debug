@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct Object_140499280;
 struct Object_140499280_1;
@@ -31,12 +33,11 @@ struct Object_140499280
 };
 
 extern unsigned char* g_0000000149D5D970;   // 0x0000000149D5D970
-void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
 
 // 0x0000000140499280
 void sub_0000000140499280(unsigned char nArg1, int nArg2, Object_140499280_1* pArg3)
 {
-    Object_140499280* pLocal1 = (Object_140499280*)sub_00000001403A83B0(nArg1, nArg2);
+    Object_140499280* pLocal1 = (Object_140499280*)((void*)sub_00000001403A83B0(nArg1, nArg2));
     if (!pLocal1 || pLocal1->n11C != 2)
         return;
     memcpy(pArg3->at804, (const void*)pArg3->at04, 0x800);

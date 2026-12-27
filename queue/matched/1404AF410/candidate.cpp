@@ -1,17 +1,17 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct UNIT;
 
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
-int sub_000000014049F0B0(unsigned char, int, int);   // 0x000000014049F0B0
 void sub_00000001404AE170(UNIT*, UNIT*, int, int);   // 0x00000001404AE170
 int sub_00000001404AE240(UNIT*, UNIT*, unsigned char, int, int);   // 0x00000001404AE240
 void sub_00000001404AE440(UNIT*, unsigned char, int, int);   // 0x00000001404AE440
 void sub_00000001404AE700(UNIT*);   // 0x00000001404AE700
 void sub_00000001404AE780(void*, int);   // 0x00000001404AE780
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int MONSTERS_IsDead(UNIT*);   // 0x0000000140ADBFD0

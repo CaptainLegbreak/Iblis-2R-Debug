@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -48,8 +50,6 @@ int sub_0000000140367E00();   // 0x0000000140367E00
 void sub_000000014036A6E0();   // 0x000000014036A6E0
 void sub_000000014036A740();   // 0x000000014036A740
 int sub_000000014036AD40();   // 0x000000014036AD40
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014039A910(int, int);   // 0x000000014039A910
 void UnitsForceSyncToServerState();   // 0x000000014039BD40
 void* sub_000000014039C750(int, int);   // 0x000000014039C750
@@ -69,8 +69,6 @@ void sub_00000001409E8F50(D2DynamicPathStrc*, int, int, int, int);   // 0x000000
 // iblis: differs the caller passes 2 bytes
 void PATH_SetFootprintCollisionMask(void*, int);   // 0x00000001409E92C0
 void sub_00000001409E9450(D2DynamicPathStrc*, int);   // 0x00000001409E9450
-// iblis: differs the types here are placeholders, and the code is the same
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void UNITS_SetDrlgAct(UNIT*, unsigned char, D2DrlgActStrc*);   // 0x00000001409F3FF0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0

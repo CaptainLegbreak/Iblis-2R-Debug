@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Element_1405319C0;
 struct Object_140508E30;
@@ -119,11 +122,7 @@ bool sub_0000000140336820();   // 0x0000000140336820
 int sub_0000000140367DA0();   // 0x0000000140367DA0
 unsigned short sub_00000001403682C0();   // 0x00000001403682C0
 void* sub_0000000140369B00();   // 0x0000000140369B00
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
-void sub_000000014049F190(UNIT*);   // 0x000000014049F190
-int sub_000000014049F2D0(UNIT*);   // 0x000000014049F2D0
 int sub_000000014049F820(void*, int, int, int, unsigned short);   // 0x000000014049F820
 // iblis: differs the caller passes 2 bytes
 int sub_00000001404A04A0(int);   // 0x00000001404A04A0

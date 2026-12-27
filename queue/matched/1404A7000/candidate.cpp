@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 enum class Byte : unsigned char {};
 struct D2SkillsTxt;
@@ -18,13 +21,12 @@ struct D2SkillsTxt
     unsigned char n34;                      // 0x34
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_000000014039CB00(void*, void*);   // 0x000000014039CB00
-void sub_00000001404A6520(void*);   // 0x00000001404A6520
+void PLAYER_ExecuteCommand(void*);   // 0x00000001404A6520
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001404A6E70(void*);   // 0x00000001404A6E70
 // iblis: differs the result is used here
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 
 // 0x00000001404A7000
 int sub_00000001404A7000(void* pArg1, void* pArg2)
@@ -44,7 +46,7 @@ int sub_00000001404A7000(void* pArg1, void* pArg2)
             if (!(((Object_1404A7000*)pArg1)->n00 & 0x40))
                 ((Object_1404A7000*)pArg1)->n00 |= 128;
         }
-        sub_00000001404A6520(pArg1);
+        PLAYER_ExecuteCommand(pArg1);
         return 1;
     }
     return 1;

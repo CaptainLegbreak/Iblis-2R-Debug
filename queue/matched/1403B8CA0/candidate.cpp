@@ -2,6 +2,8 @@
 
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
+#include "Fog/NarrowCast.h"
+
 struct Buffer;
 struct D2DynamicPathStrc;
 struct Object_14033A3B0;
@@ -107,7 +109,6 @@ void* ZoneScoped(Object_14033A3B0*, void*, unsigned char);   // 0x000000014033A3
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void* c_str(void*);   // 0x000000014033DC20
 void* sub_0000000140352A80(void*, void*, void*);   // 0x0000000140352A80
-int sub_0000000140382210(void*);   // 0x0000000140382210
 int sub_00000001403B97D0();   // 0x00000001403B97D0
 int sub_00000001403B9820();   // 0x00000001403B9820
 void* sub_00000001403B98B0();   // 0x00000001403B98B0
@@ -193,7 +194,7 @@ void ConsoleUpdateAndDraw()
     sub_00000001403C2910(&tLocal28, &pLocal2->nF0);
     Object_1403B8CA0_4 tLocal30;
     sub_00000001403BE0C0(&tLocal30, c_str(&tLocal28));
-    int nLocal31 = nLocal24 + sub_0000000140382210(sub_00000001416D2440(&tLocal30, (long long)(pLocal2->n118 + nLocal27), 1, 0));
+    int nLocal31 = nLocal24 + sub_0000000140382210((unsigned long long)(sub_00000001416D2440(&tLocal30, (long long)(pLocal2->n118 + nLocal27), 1, 0)));
     int nLocal32 = 4;
     if ((unsigned int)sub_0000000143701630() / 500 & 1)
     {
@@ -207,8 +208,8 @@ void ConsoleUpdateAndDraw()
     Object_1403B8CA0_5* pLocal33 = (Object_1403B8CA0_5*)(&pLocal2->n118);
     if (pLocal33->n04 != pLocal33->n08)
     {
-        int nLocal34 = nLocal24 + sub_0000000140382210(sub_00000001416D2440(&tLocal30, (long long)(pLocal33->n04 + nLocal27), 1, 0));
-        int nLocal35 = nLocal24 + sub_0000000140382210(sub_00000001416D2440(&tLocal30, (long long)(pLocal33->n08 + nLocal27), 1, 0));
+        int nLocal34 = nLocal24 + sub_0000000140382210((unsigned long long)(sub_00000001416D2440(&tLocal30, (long long)(pLocal33->n04 + nLocal27), 1, 0)));
+        int nLocal35 = nLocal24 + sub_0000000140382210((unsigned long long)(sub_00000001416D2440(&tLocal30, (long long)(pLocal33->n08 + nLocal27), 1, 0)));
         sub_0000000141002D00(nLocal34 < nLocal35 ? nLocal34 : nLocal35, nLocal25, nLocal34 > nLocal35 ? nLocal34 : nLocal35, nLocal25 + nLocal21, 255, 125);
     }
     int nLocal36 = sub_00000001403B97D0();

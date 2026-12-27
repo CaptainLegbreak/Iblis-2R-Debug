@@ -1,21 +1,19 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 
-int sub_00000001403A84D0(unsigned char, int);   // 0x00000001403A84D0
 void D2COMMON_11013_ConvertMode(void*, void*, void*, void*, void*, int);   // 0x00000001409D7940
-// iblis: differs the function keeps 4 parameters
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(void*, void*, int);   // 0x00000001409F3E10
-// iblis: differs the function keeps 3 parameters
+// iblis: differs the types here are placeholders, and the code is the same
 int UNITS_GetAnimOrSeqMode(UNIT*);   // 0x00000001409F8F20
 
 // 0x00000001404B2E30
 int sub_00000001404B2E30(UNIT* pArg1)
 {
     int nLocal1 = UnitGetType(pArg1);
-    int nLocal2 = UnitGetClassEx(pArg1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitSnd.cpp", 0xBF4);
+    int nLocal2 = UnitGetClassEx(pArg1, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitSnd.cpp"), 0xBF4);
     int nLocal3 = UNITS_GetAnimOrSeqMode(pArg1);
     if (nLocal1 == 0)
         D2COMMON_11013_ConvertMode(pArg1, &nLocal1, &nLocal2, &nLocal3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitSnd.cpp", 0xBF7);

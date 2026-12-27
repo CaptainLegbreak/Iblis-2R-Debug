@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 enum class E8 : unsigned char {};
 struct D2ClientGlobalsStrc;
@@ -169,14 +172,11 @@ void* sub_000000014037A720(void*, void*, void*);   // 0x000000014037A720
 int sub_0000000140381040(char(&)[0x100], char const*, ...);   // 0x0000000140381040
 void* sub_0000000140381240(void*, void*);   // 0x0000000140381240
 int sub_0000000140381860(const Made_1403837F0&);   // 0x0000000140381860
-// iblis: differs an object made on the spot is handed on
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140391EC0(UNIT*);   // 0x0000000140391EC0
 void* sub_00000001403981F0(void*);   // 0x00000001403981F0
 void sub_000000014039C920(UNIT*, unsigned char);   // 0x000000014039C920
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 void* sub_00000001403BE0C0(void*, void*);   // 0x00000001403BE0C0
 bool sub_0000000140404390();   // 0x0000000140404390
 void sub_0000000140482E50();   // 0x0000000140482E50
@@ -199,7 +199,6 @@ void STATLIST_SetUnitStat(void*, int, int, unsigned short);   // 0x0000000140912
 int sub_0000000140916110(UNIT*);   // 0x0000000140916110
 void sub_00000001409D4EB0(UNIT*, int, int, int, void*, int);   // 0x00000001409D4EB0
 void sub_00000001409D53C0(UNIT*, int, int);   // 0x00000001409D53C0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* UnitFindNearestXY(unsigned char, void*, int, int, int, void*);   // 0x0000000140AE5FD0
 void* sub_0000000140F44550(unsigned short);   // 0x0000000140F44550
 void sub_000000014103E300();   // 0x000000014103E300
@@ -436,10 +435,10 @@ void sub_0000000140594230()
                 {
                     int nLocal47 = ((Object_140594230_5*)((Class_140597370*)(&s_t149DCE9D0))->operator[]((void*)(long long)g_0000000149DCE9CC))->n00;
                     unsigned char nLocal48 = ((Object_140594230*)GetGlobalInitParams())->n9CF;
-                    Object_140594230_7* pLocal49 = (Object_140594230_7*)sub_00000001403A85A0(nLocal48, nLocal47);
+                    Object_140594230_7* pLocal49 = (Object_140594230_7*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal48, nLocal47));
                     int nLocal50 = pLocal49->n32;
                     unsigned char nLocal51 = ((Object_140594230*)GetGlobalInitParams())->n9CF;
-                    D2MonStatsTxt* pLocal52 = (D2MonStatsTxt*)sub_00000001403A85A0(nLocal51, nLocal50);
+                    D2MonStatsTxt* pLocal52 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal51, nLocal50));
                     Object_140594230_8 tLocal53;
                     sub_00000001403BE0C0(&tLocal53, sub_0000000140F44550(pLocal49->n36));
                     char aLocal54[780];

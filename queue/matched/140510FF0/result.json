@@ -4,7 +4,13 @@
  "target": "RosterPetsCountOfType",
  "problems": [],
  "functions_verified": [
-  "0x0000000140510FF0"
+  "0x0000000140510FF0",
+  "0x0000000140512560",
+  "0x00000001405125A0",
+  "0x0000000140512650",
+  "0x00000001405126B0",
+  "0x0000000140512730",
+  "0x0000000140512830"
  ],
  "imports": {},
  "source_sha256": "d68a6e075cfe063553ef334c9f5680a860a53cdc75a732c9c24ddabc1cdc5ca6",
@@ -17,5 +23,24 @@
  "attempts": 2,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-25 09:10:58"
+ "verified": "2026-12-25 09:10:58",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2d-q7x4",
+   "verified": "2026-12-27 11:27:00",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x0000000140510FF0",
+    "0x0000000140512560",
+    "0x00000001405125A0",
+    "0x0000000140512650",
+    "0x00000001405126B0",
+    "0x0000000140512730",
+    "0x0000000140512830"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

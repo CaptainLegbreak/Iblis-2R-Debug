@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2DataTablesStrc;
 struct Object_140357670_1;
@@ -99,24 +102,23 @@ bool sub_000000014037A560(void*, void*);   // 0x000000014037A560
 void sub_0000000140386C80(void*);   // 0x0000000140386C80
 void sub_0000000140386E20(void**);   // 0x0000000140386E20
 bool sub_0000000140388800(void*);   // 0x0000000140388800
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_00000001403888C0(void*);   // 0x00000001403888C0
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_00000001403888E0(void*);   // 0x00000001403888E0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_0000000140396440(void*);   // 0x0000000140396440
 void* sub_00000001403978C0(void*);   // 0x00000001403978C0
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 int sub_0000000140421910();   // 0x0000000140421910
 int RoomGetLevelID(void*);   // 0x000000014090C630
 void* sub_000000014090C7F0(void*);   // 0x000000014090C7F0
-// iblis: differs the caller takes 8 bytes
-D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x0000000140924590
+// iblis: differs the pointer types here are ours, and the code is the same
 void sub_00000001409D1660(int*, int*);   // 0x00000001409D1660
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void sub_00000001416D4C10(int, int, void*, ...);   // 0x00000001416D4C10
 void* sub_00000001419D95A0(void*, int, int);   // 0x00000001419D95A0
 void* sub_0000000142D05EB0(void*);   // 0x0000000142D05EB0
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000142D05EE0(void*);   // 0x0000000142D05EE0
 
 // 0x000000014036FAB0

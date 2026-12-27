@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_1403D4670;
 struct Object_1405735B0;
@@ -31,8 +34,6 @@ struct Object_1405735B0
 };
 
 extern char gszEmptyAssertText[];   // 0x0000000145B8E87C
-void* sub_000000014038E4C0(unsigned char, int);   // 0x000000014038E4C0
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 void* sub_00000001403D4670(Object_1403D4670*, float, float);   // 0x00000001403D4670
 bool sub_000000014056C1E0(int, int, int, unsigned char);   // 0x000000014056C1E0
 // iblis: differs the types here are placeholders, and the code is the same
@@ -49,12 +50,12 @@ bool sub_00000001405735B0(Object_1405735B0* pArg1, int nArg2, int nArg3, int nAr
     void* pLocal3 = nullptr;
     if (bLocal1 && nArg4 == 0)
     {
-        Object_1405735B0_2* pLocal4 = (Object_1405735B0_2*)sub_000000014038E4C0(*pArg1->p18, nArg3);
+        Object_1405735B0_2* pLocal4 = (Object_1405735B0_2*)((void*)sub_000000014038E4C0(*pArg1->p18, nArg3));
         pLocal3 = &pLocal4->n20;
     }
     else
     {
-        D2MonStatsTxt* pLocal5 = (D2MonStatsTxt*)sub_00000001403A85A0(*pArg1->p18, nArg3);
+        D2MonStatsTxt* pLocal5 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(*pArg1->p18, nArg3));
         pLocal3 = &pLocal5->n02;
     }
     Text((void*)"%s(%u)%s%s", pLocal3, nArg2, bLocal1 ? (void*)" (boss)" : gszEmptyAssertText, bLocal2 ? (void*)" (me)" : gszEmptyAssertText);

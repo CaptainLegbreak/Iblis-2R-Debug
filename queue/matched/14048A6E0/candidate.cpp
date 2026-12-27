@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct Object_14048A6E0_1;
@@ -35,10 +37,7 @@ struct Object_140AE6180
     int n3C;                                // 0x3C
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 int sub_0000000140367E00();   // 0x0000000140367E00
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 int CUNIT_IsUnitSelectable(void*, int, int, int, int);   // 0x000000014039D460
 void* UnitGetCenterRoom();   // 0x000000014039E720
@@ -53,8 +52,6 @@ void* sub_000000014048D490(void*);   // 0x000000014048D490
 int sub_00000001409A27E0(void*, int, int);   // 0x00000001409A27E0
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 int sub_0000000140A45AB0(unsigned char, int);   // 0x0000000140A45AB0
 int sub_0000000140AE6180(unsigned char, Object_140AE6180*);   // 0x0000000140AE6180

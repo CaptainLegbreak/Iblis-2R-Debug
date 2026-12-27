@@ -1,11 +1,12 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct ROOM;
 struct UNIT;
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void sub_00000001405F0EB0(void*);   // 0x00000001405F0EB0
 int sub_00000001405F1040(UNIT*);   // 0x00000001405F1040
 void sub_00000001405F1270(void*, int, int, int, int);   // 0x00000001405F1270

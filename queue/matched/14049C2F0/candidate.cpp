@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -51,8 +53,6 @@ bool sub_000000014036B040();   // 0x000000014036B040
 bool sub_0000000140381860(int*);   // 0x0000000140381860
 // iblis: differs the caller takes one byte
 void* sub_00000001403837F0(Object_1403837F0*, void*);   // 0x00000001403837F0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014039C750(int, int);   // 0x000000014039C750
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 void* sub_00000001403A8960(Object_1403A8960*);   // 0x00000001403A8960
@@ -81,9 +81,7 @@ int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x0000000
 void sub_00000001409E87A0(D2DynamicPathStrc*);   // 0x00000001409E87A0
 // iblis: differs the types here are placeholders, and the code is the same
 void PATH_SetPathTarget(void*, void*);   // 0x00000001409E9160
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int sub_00000001409F4750(void*);   // 0x00000001409F4750

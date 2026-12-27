@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "intrin.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2SeedStrc;
 struct Object_140468D10;
@@ -77,7 +79,6 @@ extern char g_0000000149DC7450[];   // 0x0000000149DC7450
 int sub_0000000140367E00();   // 0x0000000140367E00
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 void* sub_000000014039D1F0(void*);   // 0x000000014039D1F0
-void* sub_00000001403A86A0(unsigned char, int);   // 0x00000001403A86A0
 void* sub_0000000140468A20(UNIT*, int, int, unsigned char, unsigned char, unsigned char, unsigned char);   // 0x0000000140468A20
 void sub_0000000140468D10(Object_140468D10*, int);   // 0x0000000140468D10
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
@@ -92,7 +93,6 @@ int sub_0000000140547540(void*, int);   // 0x0000000140547540
 void sub_000000014054A950(void*, void*);   // 0x000000014054A950
 void* sub_000000014054AC70(void*);   // 0x000000014054AC70
 void* sub_000000014054ACB0(void*);   // 0x000000014054ACB0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int sub_00000001409F4090(UNIT*);   // 0x00000001409F4090
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int sub_00000001409FCB60(UNIT*);   // 0x00000001409FCB60
@@ -109,7 +109,7 @@ struct Group_14053BCA0_10
 // 0x000000014053BCA0
 void sub_000000014053BCA0(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7)
 {
-    Object_14053BCA0* pLocal1 = (Object_14053BCA0*)sub_00000001403A86A0(UnitGetGameVersion((UNIT const*)pArg1), nArg2);
+    Object_14053BCA0* pLocal1 = (Object_14053BCA0*)((void*)sub_00000001403A86A0(UnitGetGameVersion((UNIT const*)pArg1), nArg2));
     if (!pLocal1)
     {
         return;

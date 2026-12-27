@@ -1,6 +1,7 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 enum
 {
@@ -21,24 +22,17 @@ struct Record_1400C5F30
     unsigned char n159;                     // 0x159
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern Fn_14061C2E0 g_0000000149970420[];   // 0x0000000149970420
 extern int g_000000014997098C;   // 0x000000014997098C
 float sub_0000000140369130();   // 0x0000000140369130
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014039C750(int, int);   // 0x000000014039C750
 // iblis: differs the class name of a placeholder constructor is not the function's name
 void* sub_000000014039C7B0(int, int);   // 0x000000014039C7B0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void sub_0000000140619750(UNIT*);   // 0x0000000140619750
-void sub_000000014061C6E0(void*, float);   // 0x000000014061C6E0
+void MISSILE_CltDoCommon(void*, float);   // 0x000000014061C6E0
 void sub_000000014062B990(void*);   // 0x000000014062B990
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_00000001409F4340(void*);   // 0x00000001409F4340
 // iblis: differs the result is used here
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
@@ -49,7 +43,7 @@ int sub_0000000140AF0A30(void*);   // 0x0000000140AF0A30
 void sub_000000014061C2E0(UNIT* hUnit)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)hUnit);
-    Record_1400C5F30* pLocal2 = sub_00000001403A81B0(nLocal1, UnitGetClassEx(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x1EB9));
+    Record_1400C5F30* pLocal2 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal1, UnitGetClassEx(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x1EB9)));
     if (!pLocal2)
     {
         sub_0000000140619750(hUnit);
@@ -86,7 +80,7 @@ void sub_000000014061C2E0(UNIT* hUnit)
         if (nLocal11 > 0 && (nLocal10 && !sub_000000014039C7B0(nLocal9, 3) || !nLocal10 && !sub_000000014039C750(nLocal9, 3)))
             break;
         if (sub_0000000140AF0A30(hUnit))
-            sub_000000014061C6E0(hUnit, fLocal6);
+            MISSILE_CltDoCommon(hUnit, fLocal6);
         else
             g_0000000149970420[pLocal2->n28](hUnit, fLocal6);
     }

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct Record_1400C5F30;
@@ -9,15 +12,11 @@ struct Record_1400C5F30
     int an7C[1];                            // 0x7C
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void sub_0000000140619750(UNIT*);   // 0x0000000140619750
-void sub_000000014061C6E0(void*, float);   // 0x000000014061C6E0
-int sub_00000001409E7B60(void*, void*, int, int);   // 0x00000001409E7B60
+void MISSILE_CltDoCommon(void*, float);   // 0x000000014061C6E0
+int PATH_CalculatePath(void*, void*, int, int);   // 0x00000001409E7B60
 void sub_00000001409E8EF0(void*, unsigned int, unsigned int);   // 0x00000001409E8EF0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
+// iblis: differs the types here are placeholders, and the code is the same
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void sub_0000000140AF0910(void*);   // 0x0000000140AF0910
 int sub_0000000140AF0A60(UNIT*);   // 0x0000000140AF0A60
@@ -30,7 +29,7 @@ void sub_0000000140AF21A0(void*, int);   // 0x0000000140AF21A0
 void sub_0000000140620C50(UNIT* pArg1, float fArg2)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Record_1400C5F30* pLocal2 = sub_00000001403A81B0(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x538));
+    Record_1400C5F30* pLocal2 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x538)));
     if (!pLocal2)
     {
         sub_0000000140619750(pArg1);
@@ -40,7 +39,7 @@ void sub_0000000140620C50(UNIT* pArg1, float fArg2)
     int nLocal4 = sub_0000000140AF0A60(pArg1);
     if (nLocal4 >= pLocal2->an7C[0] || nLocal4 % nLocal3)
     {
-        sub_000000014061C6E0(pArg1, fArg2);
+        MISSILE_CltDoCommon(pArg1, fArg2);
         return;
     }
     int nLocal5 = sub_0000000140AF19E0(pArg1);
@@ -76,9 +75,9 @@ void sub_0000000140620C50(UNIT* pArg1, float fArg2)
     int nLocal10 = UnitGetGameX(pArg1) + nLocal5;
     D2DynamicPathStrc* pLocal11 = sub_00000001409F41F0(pArg1);
     sub_00000001409E8EF0(pLocal11, nLocal10, nLocal9);
-    sub_00000001409E7B60(sub_00000001409F41F0(pArg1), pArg1, 0, 1);
+    PATH_CalculatePath(sub_00000001409F41F0(pArg1), pArg1, 0, 1);
     sub_0000000140AF1A20(pArg1, nLocal5);
     sub_0000000140AF21A0(pArg1, nLocal6);
     sub_0000000140AF0910(pArg1);
-    sub_000000014061C6E0(pArg1, fArg2);
+    MISSILE_CltDoCommon(pArg1, fArg2);
 }

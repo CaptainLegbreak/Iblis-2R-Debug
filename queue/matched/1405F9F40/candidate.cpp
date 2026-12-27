@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_1403837F0;
 struct Object_14048DE90;
@@ -55,8 +58,6 @@ extern int g_0000000149E81840;   // 0x0000000149E81840
 int sub_0000000140367E00();   // 0x0000000140367E00
 int sub_0000000140381860(int*);   // 0x0000000140381860
 void* sub_00000001403837F0(Object_1403837F0*, void*);   // 0x00000001403837F0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void sub_000000014039C5C0(void*);   // 0x000000014039C5C0
 void sub_000000014039C620(void*);   // 0x000000014039C620
 void sub_000000014039C680(void*);   // 0x000000014039C680
@@ -77,7 +78,6 @@ void sub_00000001405FCA30();   // 0x00000001405FCA30
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_00000001409A27E0(UNIT*, int, int);   // 0x00000001409A27E0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150

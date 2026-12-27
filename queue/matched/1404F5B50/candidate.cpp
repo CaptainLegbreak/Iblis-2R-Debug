@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct UNIT;
@@ -24,14 +27,11 @@ struct D2SkillsTxt
     unsigned char a24[1];
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* sub_000000014039C750(int, int);   // 0x000000014039C750
 void sub_0000000140705780(void*, void*, int, int, int, int, unsigned char);   // 0x0000000140705780
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140705C70(void*, void*, int, int, int, int, int);   // 0x0000000140705C70
 // iblis: differs the types here are placeholders, and the code is the same
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 
 // 0x00000001404F5B50
 void Handle_SCMD_PROGRESSIVE_SKILL(void* pArg1)

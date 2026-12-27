@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct Object_140571340;
@@ -139,7 +142,6 @@ struct alignas(8) Object_14056C9E0_19
     void* _unk0x00[129];
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void sub_000000014056C870(void*, void*, int, int);   // 0x000000014056C870
 void sub_000000014056D0A0(void*, void*, int*, int);   // 0x000000014056D0A0
 void sub_000000014056D1F0(void*, void*, int*, int);   // 0x000000014056D1F0
@@ -148,7 +150,6 @@ void sub_000000014056D490(void*, void*, int*, int);   // 0x000000014056D490
 void sub_000000014056D5E0(void*, void*, int*, int);   // 0x000000014056D5E0
 void* sub_000000014056FA40(void*, void*);   // 0x000000014056FA40
 void* sub_0000000140571340(Object_140571340*, Object_140571340_1*, Object_140571340_2*, Object_140571340_3*);   // 0x0000000140571340
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 
 // 0x000000014056C9E0
 void sub_000000014056C9E0(void* pArg1, int nArg2, int nArg3)

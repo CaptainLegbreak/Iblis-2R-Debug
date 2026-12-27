@@ -1,6 +1,7 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2SeedStrc;
 struct Object_14057F5D0;
@@ -32,9 +33,6 @@ struct Record_1400C5F30
     int an7C[1];                            // 0x7C
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-Record_1400C5F30* DataTables_GetMissileTxt(unsigned char, int);   // 0x00000001403A81B0
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void sub_00000001405F0EB0(void*);   // 0x00000001405F0EB0
@@ -43,8 +41,8 @@ void GFXUTIL_SetMotionVectorA(void*, int, int, int);   // 0x00000001405F1200
 void GFXUTIL_SetMotionVectorB(void*, int, int, int, int);   // 0x00000001405F1270
 // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014063A140(void*, int, int);   // 0x000000014063A140
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
@@ -58,7 +56,7 @@ int MISSILE_GetSkill(UNIT*);   // 0x0000000140AF0260
 void sub_00000001406230F0(void* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg2);
-    Record_1400C5F30* pLocal2 = DataTables_GetMissileTxt(nLocal1, nArg3);
+    Record_1400C5F30* pLocal2 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal1, nArg3));
     if (!pLocal2)
         return;
     if (!UnitGetRoom(pArg2))
@@ -66,7 +64,7 @@ void sub_00000001406230F0(void* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     if (pLocal2->an40[0] > nArg3)
     {
         nArg3 = sub_000000014063A140(UNITS_GetSeed(pArg2), nArg3, pLocal2->an40[0]);
-        pLocal2 = DataTables_GetMissileTxt(nLocal1, nArg3);
+        pLocal2 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal1, nArg3));
         if (!pLocal2)
             return;
     }

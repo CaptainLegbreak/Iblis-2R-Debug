@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2InventoryStrc;
 struct Object_1409F4B40;
@@ -30,8 +33,6 @@ struct Class_140A6A550
     void* _unk0x00[1];
 };
 int sub_0000000140367E00();   // 0x0000000140367E00
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 bool sub_00000001404D2850(Object_1404D2BA0_1);   // 0x00000001404D2850
 // iblis: differs a struct is passed by value

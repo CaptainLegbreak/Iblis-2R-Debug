@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct D2SkillStrc;
@@ -24,7 +27,6 @@ struct Object_1404A6E70
     void* p28;                              // 0x28
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 int sub_0000000140381860(int*);   // 0x0000000140381860
 void* sub_00000001403837F0(void*, void*);   // 0x00000001403837F0
 // iblis: differs the types here are placeholders, and the code is the same
@@ -33,14 +35,12 @@ unsigned int sub_000000014039CF70(UNIT*);   // 0x000000014039CF70
 UNIT* UnitGetEnemy(UNIT*);   // 0x000000014039EF70
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140489010(int);   // 0x0000000140489010
-int sub_000000014049F2D0(UNIT*);   // 0x000000014049F2D0
 void PLAYER_ExecuteCommand(void*);   // 0x00000001404A6520
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001404A6E70(Object_1404A6E70*);   // 0x00000001404A6E70
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_00000001409E86B0(D2DynamicPathStrc*);   // 0x00000001409E86B0
 void PATH_SetPathTarget(void*, void*);   // 0x00000001409E9160
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void* UNITS_GetLeftSkill(void*);   // 0x00000001409F6420
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0

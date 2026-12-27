@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "Fog/NarrowCast.h"
 
 struct Buffer;
 struct DynArray;
@@ -65,7 +68,6 @@ void FreeBuffer(Buffer&);   // 0x0000000140335510
 void sub_0000000140335530(DynArray*);   // 0x0000000140335530
 // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 void* sub_000000014033E7C0(void*, void*, void*);   // 0x000000014033E7C0
-int sub_0000000140382210(void*);   // 0x0000000140382210
 void* from_c_str(void*, void*);   // 0x0000000140384160
 // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 bool empty(void*);   // 0x00000001403975D0
@@ -161,6 +163,6 @@ void sub_00000001403B9B00(void* pArg1, int nArg2)
         sub_00000001403BFDE0(&tLocal25);
     }
     if (pLocal20->n1580 != 0)
-        sub_00000001403B9A40(sub_0000000140382210(size(&tLocal3)));
+        sub_00000001403B9A40(sub_0000000140382210((unsigned long long)(size(&tLocal3))));
     sub_0000000140335530((DynArray*)(&tLocal3));
 }

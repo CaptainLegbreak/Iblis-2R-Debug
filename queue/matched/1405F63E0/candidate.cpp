@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_1405F63E0;
 struct Object_1405F63E0_1;
@@ -63,7 +66,6 @@ struct Object_1405F63E0_6
 
 extern int g_0000000149E81230[];   // 0x0000000149E81230
 extern int g_0000000149E812C0[];   // 0x0000000149E812C0
-int sub_00000001403A8D60(unsigned char, int, int);   // 0x00000001403A8D60
 void GFXUTIL_CopyCompCode(void*, void*);   // 0x00000001405F2EF0
 void* sub_00000001405F3C50(void*);   // 0x00000001405F3C50
 int sub_0000000140B19960(unsigned char, int, unsigned int, unsigned int);   // 0x0000000140B19960

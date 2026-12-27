@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct Object_14057F5D0;
@@ -22,8 +24,6 @@ struct Object_14057F5D0
     char _unk0x44[0x5C];
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* UnitGetEnemy(UNIT*);   // 0x000000014039EF70
 // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
@@ -35,8 +35,6 @@ void* sub_000000014061A220(UNIT*, int, int, int, int, int, int, int, int, int); 
 int sub_00000001409E9060(D2DynamicPathStrc*);   // 0x00000001409E9060
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E9090(D2DynamicPathStrc*);   // 0x00000001409E9090
-// iblis: differs the types here are placeholders, and the code is the same
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int sub_0000000140ADB7C0(UNIT*, int);   // 0x0000000140ADB7C0

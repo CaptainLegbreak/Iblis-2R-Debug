@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // The check that stays in every build: the same record under another title, and 2 where an assert has true.
 struct VerifySite { const char* szFile; int nLine; const char* szMessage; const char* szTitle; const char* szExpression; unsigned char nKind; };
@@ -48,19 +50,13 @@ struct Array_14048CD30
     Element_14048CD30& operator[](unsigned long long);   // 0x000000014048CD30
     void* _unk0x00[1];
 };
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern void* g_0000000149D2BAB0;   // 0x0000000149D2BAB0
 extern char g_0000000149D56C50[];   // 0x0000000149D56C50
 int CUNIT_IsUnitSelectable(void*, int, int, int, int);   // 0x000000014039D460
-void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 void sub_0000000140489340(int);   // 0x0000000140489340
 void sub_000000014048E1E0(int*);   // 0x000000014048E1E0
 void DUNGEON_UpdateWarpRoomSelect(void*, int);   // 0x000000014090D570
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 int GetCachedSizeX(UNIT*);   // 0x00000001409F6FB0
 int sub_00000001409F7240(UNIT*);   // 0x00000001409F7240
@@ -146,14 +142,14 @@ void SELECT_SetHoverUnit(unsigned int nArg1, void* pArg2)
             unsigned short nLocal12 = (unsigned short)UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Select.cpp", 190);
             int nLocal13 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Select.cpp", 192);
             unsigned char nLocal14 = UnitGetGameVersion((UNIT const*)pArg2);
-            Object_140489440_2* pLocal15 = (Object_140489440_2*)sub_00000001403A85A0(nLocal14, nLocal13);
+            Object_140489440_2* pLocal15 = (Object_140489440_2*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal14, nLocal13));
             if (!pLocal15)
             {
                 break;
             }
             int nLocal16 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Select.cpp", 197);
             unsigned char nLocal17 = UnitGetGameVersion((UNIT const*)pArg2);
-            Object_140489440_3* pLocal18 = (Object_140489440_3*)sub_00000001403A83B0(nLocal17, nLocal16);
+            Object_140489440_3* pLocal18 = (Object_140489440_3*)((void*)sub_00000001403A83B0(nLocal17, nLocal16));
             if (!pLocal18)
             {
                 break;

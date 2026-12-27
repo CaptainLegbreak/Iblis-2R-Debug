@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_1405F5860;
 struct Record_1400C5F30;
@@ -16,11 +19,8 @@ struct Record_1400C5F30
 
 int sub_0000000140367E00();   // 0x0000000140367E00
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
 void* sub_000000014053E400(int);   // 0x000000014053E400
 int sub_00000001405F5810(unsigned char, int);   // 0x00000001405F5810
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
 // 0x00000001405F5860
@@ -42,7 +42,7 @@ int sub_00000001405F5860(UNIT* pArg1, int nArg2, int nArg3, int nArg4)
             nLocal2 = 16;
         break;
     case 1:
-        pLocal4 = (Object_1405F5860*)sub_00000001403A83B0(nLocal1, nArg3);
+        pLocal4 = (Object_1405F5860*)((void*)sub_00000001403A83B0(nLocal1, nArg3));
         if (pLocal4)
             nLocal2 = pLocal4->anF4[nArg4];
         if (nLocal2 == 8)
@@ -58,7 +58,7 @@ int sub_00000001405F5860(UNIT* pArg1, int nArg2, int nArg3, int nArg4)
         nLocal2 = 1;
         break;
     case 3:
-        pLocal3 = sub_00000001403A81B0(nLocal1, nArg3);
+        pLocal3 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal1, nArg3));
         if (pLocal3)
             nLocal2 = pLocal3->n1C4;
         break;

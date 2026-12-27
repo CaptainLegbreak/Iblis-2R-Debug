@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct UNIT;
@@ -7,7 +10,6 @@ extern int g_0000000149D5B99C;   // 0x0000000149D5B99C
 int sub_0000000140367E00();   // 0x0000000140367E00
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 void* UnitGetCenterRoom();   // 0x000000014039E720
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 void sub_0000000140493980(int);   // 0x0000000140493980
 void sub_0000000140493A10(int, int);   // 0x0000000140493A10
 void sub_0000000140493A80(int);   // 0x0000000140493A80

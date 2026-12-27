@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_1409D7940_3;
 struct Object_1409D7940_4;
@@ -11,17 +14,12 @@ struct Object_140542390
     unsigned char a3C[1];
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern char g_0000000149DC75C4[];   // 0x0000000149DC75C4
 extern int g_0000000149DC75C8;   // 0x0000000149DC75C8
 int sub_00000001403A00E0(UNIT*);   // 0x00000001403A00E0
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
 void D2COMMON_11013_ConvertMode(void*, Object_1409D7940_3*, Object_1409D7940_4*, Object_1409D7940_5*, void*, int);   // 0x00000001409D7940
-// iblis: differs the caller passes 6 arguments
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
+// iblis: differs the types here are placeholders, and the code is the same
 int UNITS_GetAnimOrSeqMode(UNIT*);   // 0x00000001409F8F20
 unsigned char sub_00000001416D3C10(unsigned char, unsigned char, unsigned char);   // 0x00000001416D3C10
 
@@ -43,7 +41,7 @@ unsigned char GFX_GetHealthBarColor(void* pArg1)
     unsigned char nLocal4 = UnitGetGameVersion((UNIT const*)pArg1);
     if (nLocal1 == 1)
     {
-        Object_140542390* pLocal5 = (Object_140542390*)sub_00000001403A85A0(nLocal4, nLocal2);
+        Object_140542390* pLocal5 = (Object_140542390*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal4, nLocal2));
         if (pLocal5->a3C[1] & ((int*)gdwBitMasks)[1])
         {
             return (unsigned char)((unsigned char*)g_0000000149DC75C4)[3];

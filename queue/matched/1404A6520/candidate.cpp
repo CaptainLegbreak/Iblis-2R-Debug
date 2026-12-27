@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillStrc;
 struct Object_1404A3CF0;
@@ -50,11 +53,9 @@ struct Object_1404A6520_5
     unsigned char a3C[1];
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 bool sub_0000000140336790();   // 0x0000000140336790
 void sub_0000000140368290(unsigned char);   // 0x0000000140368290
 int sub_000000014039F820(UNIT*, UNIT*, int);   // 0x000000014039F820
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 void* sub_00000001403A8AB0(void*);   // 0x00000001403A8AB0
 unsigned char sub_00000001404032B0(int);   // 0x00000001404032B0
 bool sub_0000000140403640(unsigned char, unsigned char);   // 0x0000000140403640
@@ -80,10 +81,7 @@ int sub_00000001409D4600(void*, Object_1409D4600*);   // 0x00000001409D4600
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 void* SKILLS_GetSkillsTxtRecordFromSkill(void*);   // 0x00000001409D5A20
 int sub_00000001409D7B90(UNIT*, void*);   // 0x00000001409D7B90
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_00000001409F4750(void*);   // 0x00000001409F4750
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
@@ -311,7 +309,7 @@ void PLAYER_ExecuteCommand(Object_1404A6520* pArg1)
         {
             int nLocal21 = (short)UnitGetClassEx((UNIT*)pLocal6, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0xA94);
             unsigned char nLocal22 = UnitGetGameVersion((UNIT const*)pLocal6);
-            Object_1404A6520_5* pLocal23 = (Object_1404A6520_5*)sub_00000001403A85A0(nLocal22, nLocal21);
+            Object_1404A6520_5* pLocal23 = (Object_1404A6520_5*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal22, nLocal21));
             if (pLocal23 && pLocal23->a3C[1] & ((int*)gdwBitMasks)[1])
             {
                 PLAYER_InteractWithUnit(pArg1, nLocal16, nLocal17);

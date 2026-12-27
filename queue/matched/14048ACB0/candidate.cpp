@@ -1,10 +1,11 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct ROOM;
 struct UNIT;
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* UnitGetCenterRoom();   // 0x000000014039E720
 unsigned short COLLISION_CheckMask(ROOM*, int, int, int);   // 0x0000000140A35560
 void* sub_0000000140A366E0(void*, void*, int, int, int, int);   // 0x0000000140A366E0

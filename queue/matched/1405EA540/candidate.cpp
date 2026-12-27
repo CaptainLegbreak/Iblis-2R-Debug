@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct UNIT;
@@ -8,11 +11,9 @@ struct D2SkillsTxt
     short n66;                              // 0x66
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* sub_00000001409D4A50(void*, int, int);   // 0x00000001409D4A50
 int SkillsGetLevel(void*, void*, int, unsigned char);   // 0x00000001409D5AE0
-// iblis: differs this caller does not show the class behind the pointer
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* Weapon(UNIT*);   // 0x00000001409FD420
 // iblis: differs its result is read at the size this caller uses
 int ITEMS_GetMissileType(UNIT*);   // 0x0000000140A43BA0

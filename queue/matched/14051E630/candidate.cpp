@@ -1,10 +1,11 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 
 unsigned short sub_00000001403682C0();   // 0x00000001403682C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 void sub_000000014049F820(void*, int, int, int, unsigned short);   // 0x000000014049F820
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers

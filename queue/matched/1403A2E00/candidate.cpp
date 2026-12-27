@@ -1,6 +1,8 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
+#include "D2Common/CmnAccess.h"
+
 typedef int (*Fn_1403A2E00)(void*, void*);
 struct D2SkillsTxt;
 struct UNIT;
@@ -12,8 +14,6 @@ struct D2SkillsTxt
 
 extern Fn_1403A2E00 g_0000000149949B00[];   // 0x0000000149949B00
 extern int g_0000000149949B3C;   // 0x0000000149949B3C
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 
 // 0x00000001403A2E00
 int sub_00000001403A2E00(UNIT* pArg1, void* pArg2, int nArg3)

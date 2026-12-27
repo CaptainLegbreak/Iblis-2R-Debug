@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct Object_140391BE0;
@@ -9,7 +12,6 @@ struct Object_140508DE0;
 struct Object_1409E8EF0;
 struct UNIT;
 
-void sub_0000000140391BE0(UNIT*, Object_140391BE0*);   // 0x0000000140391BE0
 int sub_0000000140391EC0(UNIT*);   // 0x0000000140391EC0
 void* sub_000000014040E7A0(Object_14040E7A0_1*, float);   // 0x000000014040E7A0
 void* sub_000000014040E800(Object_14040E800_1*, Object_14040E800_2*);   // 0x000000014040E800
@@ -37,7 +39,7 @@ int sub_000000014049AF80(void* pArg1, int nArg2)
     sub_00000001409E9480((D2DynamicPathStrc*)pLocal5, 17);
     sub_00000001409EAED0((D2DynamicPathStrc*)pLocal5, (Object_140508DE0*)(&nLocal4), fLocal2);
     void* pLocal6;
-    sub_0000000140391BE0((UNIT*)pArg1, (Object_140391BE0*)(&pLocal6));
+    sub_0000000140391BE0((UNIT*)pArg1, (D2ScreenPosStrc*)((Object_140391BE0*)(&pLocal6)));
     void* pLocal7 = sub_000000014040E7A0((Object_14040E7A0_1*)(&nLocal4), 2.0f);
     double fLocal8;
     *(void**)&fLocal8 = sub_000000014040E800((Object_14040E800_1*)(&pLocal6), (Object_14040E800_2*)(&pLocal7));

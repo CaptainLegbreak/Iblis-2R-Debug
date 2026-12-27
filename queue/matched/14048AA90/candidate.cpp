@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct ROOM;
@@ -13,16 +16,10 @@ struct D2SkillsTxt
 extern int g_0000000145BF2B30[];   // 0x0000000145BF2B30
 extern int g_0000000145BF2B58[];   // 0x0000000145BF2B58
 extern int g_0000000145BF2B80[];   // 0x0000000145BF2B80
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_000000014039F820(void*, void*, int);   // 0x000000014039F820
-// iblis: differs this caller does not show the class behind the pointer
-int sub_00000001403A8D60(unsigned char, int, int);   // 0x00000001403A8D60
+// iblis: differs the types here are placeholders, and the code is the same
 int SELECT_IsMonsterUnit(unsigned char, void*, void*);   // 0x000000014048AA40
 void* sub_00000001409A2E60(unsigned char, ROOM*, int, int, int(*)(bool,void*,void*), void*, int, int);   // 0x00000001409A2E60
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_00000001409F4750(void*);   // 0x00000001409F4750
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void sub_00000001409F7A00(UNIT*, void*);   // 0x00000001409F7A00

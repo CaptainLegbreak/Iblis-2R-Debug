@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_140383FB0;
 struct Object_140391BE0;
@@ -28,13 +31,11 @@ struct D2SkillStrc
     Object_14058CEE0_1* pSkillsTxt;     // 0x00
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern unsigned char g_0000000149DCE8E8;   // 0x0000000149DCE8E8
 void* Allocator_143E5C680(void*);   // 0x0000000140335370
 int sub_0000000140367E00();   // 0x0000000140367E00
 bool sub_000000014036A8A0(Object_140383FB0);   // 0x000000014036A8A0
-// iblis: differs an object is passed by value
-void sub_0000000140391BE0(UNIT*, Object_140391BE0*);   // 0x0000000140391BE0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140391EC0(UNIT*);   // 0x0000000140391EC0
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 int sub_000000014070C7A0(UNIT*, void*);   // 0x000000014070C7A0
@@ -55,7 +56,7 @@ int sub_000000014058CEE0(int nArg1, void* pArg2)
     if (pLocal2 && !sub_0000000140391EC0((UNIT*)pLocal2) && !sub_00000001409F44C0((UNIT*)pLocal2))
     {
         Object_14058CEE0 tLocal4;
-        sub_0000000140391BE0((UNIT*)pLocal2, (Object_140391BE0*)(&tLocal4));
+        sub_0000000140391BE0((UNIT*)pLocal2, (D2ScreenPosStrc*)((Object_140391BE0*)(&tLocal4)));
         if (!sub_00000001407566D0(1, 5) && !sub_00000001407566D0(1, 271) && !sub_00000001407566D0(4, 39))
         {
             return 9;

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_14057FD80;
 struct ROOM;
@@ -15,15 +18,12 @@ struct Object_14057D3C0
 extern int g_0000000149DCCFE4;   // 0x0000000149DCCFE4
 extern int g_0000000149DCCFF4;   // 0x0000000149DCCFF4
 int sub_0000000140367E00();   // 0x0000000140367E00
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 void sub_000000014053D6B0(unsigned char, unsigned int, int);   // 0x000000014053D6B0
 void sub_000000014057FC10(void*, void*);   // 0x000000014057FC10
 void* sub_000000014057FD80(Object_14057FD80*);   // 0x000000014057FD80
 void* sub_000000014061BCA0(void*, int, int, int, int, int, int, int, int);   // 0x000000014061BCA0
 int RoomGetLevelID(void*);   // 0x000000014090C630
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void* sub_0000000140A2E750();   // 0x0000000140A2E750
 

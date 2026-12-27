@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2ItemsTxt;
 struct Object_1405F5360;
@@ -47,11 +50,8 @@ struct D2ItemsTxt
     char ac60[1];                           // 0x60
 };
 
-void* sub_000000014040F000(unsigned char, int);   // 0x000000014040F000
-void* sub_000000014040F100(unsigned char, int);   // 0x000000014040F100
 int sub_000000014054A220(UNIT*);   // 0x000000014054A220
-D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char, int);   // 0x000000014095E020
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
+D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 int sub_0000000140A3F7E0(UNIT*);   // 0x0000000140A3F7E0
 int ITEMSDataTestFlagsDebug(UNIT*, int, int, void*);   // 0x0000000140A40170
 int sub_0000000140A40920(UNIT*);   // 0x0000000140A40920
@@ -64,7 +64,7 @@ void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A7
 void sub_00000001405F5360(UNIT* pArg1, Object_1405F5360* pArg2)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    D2ItemsTxt* pLocal2 = DATATBLS_GetItemsTxtRecord(nLocal1, sub_000000014054A220(pArg1));
+    D2ItemsTxt* pLocal2 = DataTables_GetItemsTxt(nLocal1, sub_000000014054A220(pArg1));
     (void)(pLocal2 || (_wassert((wchar_t const*)L"ptStats", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 358), 0));
     if (!pLocal2)
         return;
@@ -74,7 +74,7 @@ void sub_00000001405F5360(UNIT* pArg1, Object_1405F5360* pArg2)
         int nLocal4 = 0;
         if (nLocal4 == 0 && ITEMSDataTestFlagsDebug(pArg1, 16, 369, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp") && sub_0000000140A3F7E0(pArg1) == 5)
         {
-            Object_1405F5360_1* pLocal5 = (Object_1405F5360_1*)sub_000000014040F000(nLocal1, sub_0000000140A40920(pArg1));
+            Object_1405F5360_1* pLocal5 = (Object_1405F5360_1*)((void*)sub_000000014040F000(nLocal1, sub_0000000140A40920(pArg1)));
             if (pLocal5 && pLocal5->ac66[0])
             {
                 pArg2->n08 |= 16;
@@ -93,7 +93,7 @@ void sub_00000001405F5360(UNIT* pArg1, Object_1405F5360* pArg2)
             int nLocal6 = sub_0000000140A40920(pArg1);
             if (nLocal6 > 0)
             {
-                Object_1405F5360_2* pLocal7 = (Object_1405F5360_2*)sub_000000014040F100(nLocal1, nLocal6);
+                Object_1405F5360_2* pLocal7 = (Object_1405F5360_2*)((void*)sub_000000014040F100(nLocal1, nLocal6));
                 if (pLocal7 && pLocal7->ac5E[0])
                 {
                     pArg2->n08 |= 1;
@@ -124,14 +124,14 @@ void sub_00000001405F5360(UNIT* pArg1, Object_1405F5360* pArg2)
             int nLocal8;
             if ((nLocal8 = sub_0000000140A40920(pArg1)) >= 0)
             {
-                Object_1405F5360_3* pLocal9 = (Object_1405F5360_3*)sub_000000014040F100(nLocal1, sub_0000000140A40920(pArg1));
+                Object_1405F5360_3* pLocal9 = (Object_1405F5360_3*)((void*)sub_000000014040F100(nLocal1, sub_0000000140A40920(pArg1)));
                 if (pLocal9 && pLocal9->ac3E[0])
                     pArg2->p30 = pLocal9->ac3E;
             }
         }
         else if (sub_0000000140A3F7E0(pArg1) == 5)
         {
-            Object_1405F5360_4* pLocal10 = (Object_1405F5360_4*)sub_000000014040F000(nLocal1, sub_0000000140A40920(pArg1));
+            Object_1405F5360_4* pLocal10 = (Object_1405F5360_4*)((void*)sub_000000014040F000(nLocal1, sub_0000000140A40920(pArg1)));
             if (pLocal10 && pLocal10->ac46[0])
                 pArg2->p30 = pLocal10->ac46;
         }

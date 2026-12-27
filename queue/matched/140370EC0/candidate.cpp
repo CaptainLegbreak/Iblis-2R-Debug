@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Buffer;
 struct D2ClientGlobalsStrc;
@@ -116,7 +119,7 @@ struct Object_140370EC0_15
 extern void* g_0000000149D2BAA0;   // 0x0000000149D2BAA0
 D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 void FreeBuffer(Buffer&);   // 0x0000000140335510
-void sub_0000000140337A30(void*, void*, void*);   // 0x0000000140337A30
+void Element_14033B430(void*, void*, void*);   // 0x0000000140337A30
 void* sub_0000000140339590(void*);   // 0x0000000140339590
 void* InlineString16(void*);   // 0x0000000140339830
 void* sub_0000000140339C50(void*, void*, void*);   // 0x0000000140339C50
@@ -141,15 +144,12 @@ void sub_0000000140378130(void*, void*, void*);   // 0x0000000140378130
 void sub_00000001403781D0(void*, void*, void*);   // 0x00000001403781D0
 void sub_0000000140378270(void*, void*, void*);   // 0x0000000140378270
 void* sub_0000000140387B90(LootFilterString*, void*);   // 0x0000000140387B90
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 void* sub_0000000140403860(unsigned char, int);   // 0x0000000140403860
 int RoomGetLevelID(void*);   // 0x000000014090C630
 void* sub_000000014090C7F0(void*);   // 0x000000014090C7F0
 // iblis: differs the caller takes 8 bytes
 unsigned char sub_00000001409A5C40(unsigned char, int);   // 0x00000001409A5C40
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 float sub_00000001419EA920();   // 0x00000001419EA920
 void* sub_000000014376F6D0(void*, int);   // 0x000000014376F6D0
@@ -190,7 +190,7 @@ void* sub_0000000140370EC0(void* pArg1)
     sub_00000001403781D0(&tLocal11.n50, (void*)"Game.GameType", sub_000000014376F6D0(&tLocal11.n28, sub_0000000140369570()));
     sub_0000000140377E10(&tLocal11.nA0, (void*)"Game.DeltaTimeInSeconds", sub_000000014376FBA0(&tLocal11, sub_00000001419EA920()));
     Object_140370EC0_4 tLocal12;
-    sub_0000000140337A30(&tLocal11.nF0, (void*)"Game.Screen.Width", sub_000000014376F6D0(&tLocal12, sub_0000000140348780()));
+    Element_14033B430(&tLocal11.nF0, (void*)"Game.Screen.Width", sub_000000014376F6D0(&tLocal12, sub_0000000140348780()));
     Object_140370EC0_5 tLocal13;
     sub_0000000140377C30(&tLocal11.n140, (void*)"Game.Screen.Height", sub_000000014376F6D0(&tLocal13, sub_00000001403487C0()));
     Object_140370EC0_6 tLocal14;

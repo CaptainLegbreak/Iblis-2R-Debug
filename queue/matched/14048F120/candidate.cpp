@@ -1,6 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 
+#include "D2Common/CmnRand.h"
+
 struct D2SeedStrc;
 struct Object_140A3EBC0;
 struct UNIT;
@@ -33,10 +35,10 @@ bool GameShouldExitGame();   // 0x000000014038F3E0
 void* sub_0000000140490970(void*, void*);   // 0x0000000140490970
 void* sub_0000000140490C70(void*, void*);   // 0x0000000140490C70
 void sub_0000000140490D60(void*);   // 0x0000000140490D60
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int UNITS_GetClientCoordX(UNIT const*);   // 0x00000001409F6E70
 int sub_0000000140A3EBA0(int);   // 0x0000000140A3EBA0
 void sub_0000000140A3EBC0(Object_140A3EBC0*);   // 0x0000000140A3EBC0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
 int sub_00000001410016E0(void*, int, int, int, int, void*);   // 0x00000001410016E0
 int sub_00000001416CC840();   // 0x00000001416CC840

@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct D2SkillStrc;
@@ -24,10 +28,6 @@ struct Object_140615230_2
     unsigned char n10A;                 // 0x10A
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
-void* sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
-// iblis: differs the caller takes 8 bytes
 int sub_000000014049B6E0(UNIT*, unsigned char);   // 0x000000014049B6E0
 int sub_0000000140703380(UNIT*);   // 0x0000000140703380
 int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
@@ -35,9 +35,6 @@ int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 void sub_00000001409D5F20(D2SkillStrc*, int);   // 0x00000001409D5F20
 int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_00000001409F44C0(UNIT*);   // 0x00000001409F44C0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int UNITS_GetCurrentSequenceFrame(UNIT const*);   // 0x00000001409F55C0
@@ -90,7 +87,7 @@ void MONSTER_UpdateFrame(void* pArg1)
     {
     case 95:
     {
-        Object_140615230_1* pLocal9 = (Object_140615230_1*)sub_00000001403A83B0(nLocal3, UnitGetClassEx((UNIT*)pLocal1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Monster.cpp", 0x43C));
+        Object_140615230_1* pLocal9 = (Object_140615230_1*)((void*)sub_00000001403A83B0(nLocal3, UnitGetClassEx((UNIT*)pLocal1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Monster.cpp", 0x43C)));
         if (!pLocal9)
         {
             break;
@@ -111,7 +108,7 @@ void MONSTER_UpdateFrame(void* pArg1)
         break;
     case 152:
     {
-        Object_140615230_2* pLocal10 = (Object_140615230_2*)sub_00000001403A83B0(nLocal3, UnitGetClassEx((UNIT*)pLocal1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Monster.cpp", 0x454));
+        Object_140615230_2* pLocal10 = (Object_140615230_2*)((void*)sub_00000001403A83B0(nLocal3, UnitGetClassEx((UNIT*)pLocal1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Monster.cpp", 0x454)));
         if (!pLocal10)
         {
             break;
@@ -126,7 +123,7 @@ void MONSTER_UpdateFrame(void* pArg1)
             if (nLocal11 >= pLocal10->n10A)
             {
                 int nLocal12 = pLocal10->n10A;
-                sub_00000001409F5610((UNIT*)pLocal1, nLocal12 + (int)(long long)sub_0000000140491090(UNITS_GetSeed((UNIT*)pLocal1), 4) - 4);
+                sub_00000001409F5610((UNIT*)pLocal1, nLocal12 + (int)(long long)((void*)sub_0000000140491090(UNITS_GetSeed((UNIT*)pLocal1), 4)) - 4);
             }
         }
     }

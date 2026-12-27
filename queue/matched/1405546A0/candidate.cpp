@@ -1,6 +1,8 @@
 // iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
+#include "D2Common/CmnAccess.h"
+
 struct Object_14055C0E0_2;
 struct Object_14055C0E0_3;
 struct Object_14055C1B0_1;
@@ -77,14 +79,11 @@ struct D2Array_14055DCB0
     void* _unk0x00[1];
 };
 bool sub_000000014036B040();   // 0x000000014036B040
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014039C750(int, int);   // 0x000000014039C750
 void sub_000000014055C0E0(Object_14055C0E0_2*, Object_14055C0E0_3*);   // 0x000000014055C0E0
 void sub_000000014055C150(void*, void*);   // 0x000000014055C150
 void sub_000000014055C1B0(Object_14055C1B0_1*, Object_14055C1B0_3*);   // 0x000000014055C1B0
 void* sub_000000014055DD70(void*, void*);   // 0x000000014055DD70
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int sub_00000001409F7610(void*);   // 0x00000001409F7610
 // iblis: differs structs passed by value are written the way the compiler passes them
 int sub_00000001409F8DC0(UNIT*, unsigned char, int);   // 0x00000001409F8DC0

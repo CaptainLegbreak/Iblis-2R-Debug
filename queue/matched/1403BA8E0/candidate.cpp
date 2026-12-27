@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "Fog/NarrowCast.h"
 
 struct Buffer;
 struct Element_1403C02D0;
@@ -110,22 +113,27 @@ void* InlineString16(void*);   // 0x0000000140339830
 void* sub_000000014033DA40(void*, void*, ...);   // 0x000000014033DA40
 void* c_str(void*);   // 0x000000014033DC20
 void* sub_000000014033EFC0(void*);   // 0x000000014033EFC0
-int sub_0000000140382210(void*);   // 0x0000000140382210
+// iblis: differs the pointer types here are ours, and the code is the same
 bool sub_00000001403975D0(void*);   // 0x00000001403975D0
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_0000000140397DD0(Object_140397DD0*, unsigned char, void*);   // 0x0000000140397DD0
 void sub_00000001403B5610(void*, void*);   // 0x00000001403B5610
 int sub_00000001403B7990(void*, void*, unsigned long long);   // 0x00000001403B7990
 void* sub_00000001403B7FC0(void*);   // 0x00000001403B7FC0
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_00000001403B7FE0(Object_1403B7FE0_1*);   // 0x00000001403B7FE0
 void* sub_00000001403B8000(void*);   // 0x00000001403B8000
+// iblis: differs the pointer types here are ours, and the code is the same
 void sub_00000001403B8B90(void*, ...);   // 0x00000001403B8B90
 void sub_00000001403BA5F0(void*, void*, unsigned char);   // 0x00000001403BA5F0
+// iblis: differs the pointer types here are ours, and the code is the same
 void* Erase(void*, void*);   // 0x00000001403BFE60
 bool sub_00000001403C0120(void*, void*);   // 0x00000001403C0120
 void* sub_00000001403C0500(void*);   // 0x00000001403C0500
 void* sub_00000001403C0570(void*);   // 0x00000001403C0570
 sub_00000001403BB7C0_State* sub_00000001403C13A0();   // 0x00000001403C13A0
 void* sub_00000001403C2910(void*, void*);   // 0x00000001403C2910
+// iblis: differs the pointer types here are ours, and the code is the same
 void* sub_00000001403C29D0(void*, void*);   // 0x00000001403C29D0
 bool sub_00000001403C2DA0(void*);   // 0x00000001403C2DA0
 void* sub_00000001403C2DE0(void*, void*);   // 0x00000001403C2DE0
@@ -216,7 +224,7 @@ void sub_00000001403BA8E0(unsigned char nArg1)
                 sub_00000001403B5610(pLocal21, pLocal20);
                 if (nArg1)
                 {
-                    pLocal1->n40 = sub_0000000140382210(sub_00000001403B8000(&pLocal1->n48)) - 1;
+                    pLocal1->n40 = sub_0000000140382210((unsigned long long)(sub_00000001403B8000(&pLocal1->n48))) - 1;
                 }
                 void* pLocal22 = &pLocal1->nF0;
                 Object_1403BA8E0_7 tLocal24;
@@ -285,7 +293,7 @@ void sub_00000001403BA8E0(unsigned char nArg1)
                 --pLocal1->n40;
                 if (pLocal1->n40 < 0)
                 {
-                    pLocal1->n40 = sub_0000000140382210(sub_00000001403B8000(&pLocal1->n48)) - 1;
+                    pLocal1->n40 = sub_0000000140382210((unsigned long long)(sub_00000001403B8000(&pLocal1->n48))) - 1;
                 }
             }
             else

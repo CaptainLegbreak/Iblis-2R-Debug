@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct Object_140615BD0;
@@ -11,16 +14,13 @@ struct Object_140611B80
 };
 
 float sub_0000000140369130();   // 0x0000000140369130
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 void sub_000000014049B770(void*, unsigned char);   // 0x000000014049B770
 void* sub_0000000140615010(UNIT*);   // 0x0000000140615010
 void sub_0000000140615550(UNIT*);   // 0x0000000140615550
 void sub_0000000140615BD0(UNIT*, Object_140615BD0*);   // 0x0000000140615BD0
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E98A0(Object_1409E98A0*, float);   // 0x00000001409E98A0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
@@ -32,7 +32,7 @@ void sub_0000000140611B80(void* pArg1)
     {
         return;
     }
-    if (StatsGetState((UNIT*)pArg1, 1) && !UnitIsDead((UNIT*)pArg1))
+    if (StatsGetState_1409D1C80((UNIT*)pArg1, 1) && !UnitIsDead((UNIT*)pArg1))
     {
         return;
     }
@@ -54,7 +54,7 @@ void sub_0000000140611B80(void* pArg1)
     default:
     {
         unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pArg1);
-        void* pLocal4 = sub_00000001403A85A0(nLocal3, (short)UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Monster.cpp", 0x671));
+        void* pLocal4 = ((void*)DATATBLS_GetMonStatsTxtRecord(nLocal3, (short)UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Monster.cpp", 0x671)));
         if (!pLocal4)
         {
             break;

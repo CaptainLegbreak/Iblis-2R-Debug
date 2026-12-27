@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "intrin.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2ClientGlobalsStrc;
 struct Object_14033A3B0;
@@ -90,7 +92,6 @@ struct Object_1404FBF30_9
 };
 
 extern char g_0000000145C1F2A8[];   // 0x0000000145C1F2A8
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 void* ZoneScoped(Object_14033A3B0*, void*, unsigned char);   // 0x000000014033A3B0
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
@@ -99,11 +100,9 @@ Object_1404FBF30_5 sub_000000014036AED0();   // 0x000000014036AED0
 // iblis: differs it hands back a struct
 void* sub_000000014039AD60(Object_14039AD60*, void*, unsigned long long, unsigned short, unsigned short, int, Object_14039AD60_7*);   // 0x000000014039AD60
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
-void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
 bool sub_0000000140485DD0(unsigned char);   // 0x0000000140485DD0
 void sub_00000001404989E0(unsigned char, int);   // 0x00000001404989E0
 void* sub_0000000140502C70(int*, int*, int*);   // 0x0000000140502C70
-void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 unsigned char sub_0000000140506FA0(unsigned char);   // 0x0000000140506FA0
 int sub_0000000140507130(int);   // 0x0000000140507130
 int sub_00000001405111B0(UNIT*, int, int);   // 0x00000001405111B0
@@ -116,13 +115,10 @@ void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
 void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
 // iblis: differs the types here are placeholders, and the code is the same
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void sub_00000001409F4060(UNIT*, int);   // 0x00000001409F4060
 void sub_00000001409FBCC0(void*, int, int);   // 0x00000001409FBCC0
 unsigned int MONSTERS_GetHirelingAct(UNIT*);   // 0x0000000140ADCFD0
-void DebugTrace(char const*, ...);   // 0x0000000141962F20
 void sub_00000001419F3AF0(Object_1419F3AF0*, void*, long long);   // 0x00000001419F3AF0
 int BITMANIP_Read(void*, void*, void*, int);   // 0x00000001419F3F20
 int BITMANIP_ReadSigned(void*, void*, void*, int);   // 0x00000001419F3F70
@@ -146,7 +142,7 @@ void sSCmd_NewMonsterEx(void* pArg1)
     unsigned char nLocal11 = sub_000000014039CEC0(sub_0000000140367E00()) ? UnitGetGameVersion((UNIT const*)sub_000000014039CEC0(sub_0000000140367E00())) : ((Object_1404FBF30_3*)GetGlobalInitParams())->n9CF;
     if (BITMANIP_Read(pLocal7, (void*)1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x13A9))
     {
-        Object_1404FBF30_4* pLocal12 = (Object_1404FBF30_4*)sub_00000001403A83B0(nLocal11, nLocal4);
+        Object_1404FBF30_4* pLocal12 = (Object_1404FBF30_4*)((void*)sub_00000001403A83B0(nLocal11, nLocal4));
         if (!pLocal12)
         {
             sub_000000014033AAB0(&tLocal1);
@@ -248,7 +244,7 @@ void sSCmd_NewMonsterEx(void* pArg1)
         int nLocal35 = BITMANIP_Read(pLocal7, (void*)9, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x141C);
         while (nLocal35 < 511)
         {
-            Object_1404FBF30_9* pLocal36 = (Object_1404FBF30_9*)DataTablesGetItemStatCost(nLocal11, nLocal35);
+            Object_1404FBF30_9* pLocal36 = (Object_1404FBF30_9*)((void*)DataTablesGetItemStatCost(nLocal11, nLocal35));
             if (!pLocal36)
             {
                 DebugTrace("WARNING: sSCmd_NewMonsterEx, Attempt to set an invalid stat!  Class: %d, Stat: %d\n", pLocal2->n05, nLocal35);

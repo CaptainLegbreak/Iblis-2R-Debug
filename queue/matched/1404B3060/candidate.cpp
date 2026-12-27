@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 struct Object_1404B3060;
@@ -14,18 +17,15 @@ struct Object_1404B3060_1
     short n4A;                          // 0x4A
 };
 
-int DataTablesGetMonsterCount(unsigned char);   // 0x00000001403A8560
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 int sub_00000001404B2DA0(UNIT*);   // 0x00000001404B2DA0
 int sub_0000000140610B50(void*);   // 0x0000000140610B50
 int MONSTER_IsMinionMonster(void*);   // 0x0000000140610B90
 int sub_0000000140610BD0(void*);   // 0x0000000140610BD0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int MonsterGetBossHcIdx(UNIT*);   // 0x0000000140A80850
 void* DATATBLS_GetMonSoundsTxtRecordFromSoundId(unsigned char, int);   // 0x0000000140A8D580
 void* DATATBLS_GetMonSoundsTxtRecordFromMonsterId(unsigned char, int);   // 0x0000000140A8D600
 void* DATATBLS_GetSuperUniquesTxtRecord(unsigned char, int);   // 0x0000000140A8ECC0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001404B3060
 void* UNITSND_GetMonSoundsRecord(void* pArg1)
@@ -53,7 +53,7 @@ void* UNITSND_GetMonSoundsRecord(void* pArg1)
         }
         if (sub_0000000140610B50(pArg1) || MONSTER_IsMinionMonster(pArg1))
         {
-            Object_1404B3060_1* pLocal5 = (Object_1404B3060_1*)sub_00000001403A85A0(nLocal1, (short)(*(unsigned short*)((char*)&nLocal2 + 0)));
+            Object_1404B3060_1* pLocal5 = (Object_1404B3060_1*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal1, (short)(*(unsigned short*)((char*)&nLocal2 + 0))));
             if (!pLocal5)
             {
                 return DATATBLS_GetMonSoundsTxtRecordFromSoundId(nLocal1, 0);

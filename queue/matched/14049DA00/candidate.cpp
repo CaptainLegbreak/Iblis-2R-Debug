@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct UNIT;
@@ -8,20 +11,18 @@ struct D2SkillsTxt
     unsigned char an24[1];                  // 0x24
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 int sub_0000000140367E00();   // 0x0000000140367E00
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void sub_0000000140488F20(int, void*);   // 0x0000000140488F20
 int sub_000000014049D6C0(void*, void*, int);   // 0x000000014049D6C0
 // iblis: differs this caller does not show the class behind the pointer
 void sub_000000014049D850(UNIT*, int, int, int);   // 0x000000014049D850
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409D4A50(void*, int, int);   // 0x00000001409D4A50
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int sub_00000001409F46F0(void*);   // 0x00000001409F46F0
 // iblis: differs the result is used here
-void* sub_00000001409F6420(void*);   // 0x00000001409F6420
-void* sub_00000001409F6480(void*);   // 0x00000001409F6480
+void* UNITS_GetLeftSkill(void*);   // 0x00000001409F6420
+void* UNITS_GetRightSkill(void*);   // 0x00000001409F6480
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 
 // 0x000000014049DA00
@@ -41,7 +42,7 @@ int sub_000000014049DA00(UNIT* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nAr
         case 8:
         case 9:
         case 10:
-            pLocal4 = sub_00000001409F6420(pArg1);
+            pLocal4 = UNITS_GetLeftSkill(pArg1);
             break;
         case 12:
         case 13:
@@ -49,7 +50,7 @@ int sub_000000014049DA00(UNIT* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nAr
         case 15:
         case 16:
         case 17:
-            pLocal4 = sub_00000001409F6480(pArg1);
+            pLocal4 = UNITS_GetRightSkill(pArg1);
             break;
         case 11:
         case 18:

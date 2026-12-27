@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2MissilesTxt;
 struct Record_1400C5F30;
@@ -13,7 +16,6 @@ struct Record_1400C5F30
 
 void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
 // iblis: differs the types here are placeholders, and the code is the same
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void sub_000000014048E7B0(int, int, int, int);   // 0x000000014048E7B0
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140619750(UNIT*);   // 0x0000000140619750
@@ -23,9 +25,6 @@ void sub_0000000140622080(void*, void*, int, int);   // 0x0000000140622080
 void MISSILE_SpawnPeriodicMissile(void*, void*, int, int, int);   // 0x0000000140622E40
 void sub_00000001406234D0(void*, void*, int, int);   // 0x00000001406234D0
 int sub_0000000140623570(UNIT*, void*, D2MissilesTxt*, int);   // 0x0000000140623570
-// iblis: differs the types here are placeholders, and the code is the same
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void sub_0000000140AF0910(void*);   // 0x0000000140AF0910
 int sub_0000000140AF0A60(UNIT*);   // 0x0000000140AF0A60
 
@@ -33,7 +32,7 @@ int sub_0000000140AF0A60(UNIT*);   // 0x0000000140AF0A60
 void sub_0000000140623680(UNIT* pArg1, float fArg2)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Record_1400C5F30* pLocal2 = sub_00000001403A81B0(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x8D8));
+    Record_1400C5F30* pLocal2 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x8D8)));
     if (!pLocal2)
     {
         sub_0000000140619750(pArg1);

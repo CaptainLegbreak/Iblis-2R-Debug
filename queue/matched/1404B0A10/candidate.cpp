@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Item_14011C0A0;
 struct Object_1404B0A10;
@@ -16,9 +19,6 @@ extern int g_0000000149D5E228;   // 0x0000000149D5E228
 int sub_0000000140367E00();   // 0x0000000140367E00
 int GameGetFrameCount();   // 0x00000001403690F0
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
-short sub_00000001403A8E10(unsigned char, unsigned int);   // 0x00000001403A8E10
-// iblis: differs the types here are placeholders, and the code is the same
-int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
 Item_14011C0A0* sub_00000001404AFE40(UNIT*, int);   // 0x00000001404AFE40
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001404AFFC0(void*);   // 0x00000001404AFFC0
@@ -48,7 +48,6 @@ int sub_00000001406C0070(int);   // 0x00000001406C0070
 int sub_00000001406C0130(int, int);   // 0x00000001406C0130
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 int sub_00000001409A26A0(UNIT*, UNIT*);   // 0x00000001409A26A0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_00000001409F8BB0(void*);   // 0x00000001409F8BB0
 // iblis: differs the types here are placeholders, and the code is the same
@@ -72,7 +71,7 @@ void sub_00000001404B0A10(UNIT* pArg1)
         int nLocal3 = UNITSND_GetObjectModeSound(pArg1, nLocal1);
         if (nLocal3 != 0)
         {
-            if (!sub_00000001404AFE40((UNIT*)pArg1, nLocal3))
+            if (!sub_00000001404AFE40(pArg1, nLocal3))
                 sub_0000000140601530(nLocal3, pArg1, 0, 0, 0);
         }
         else
@@ -94,7 +93,7 @@ void sub_00000001404B0A10(UNIT* pArg1)
     {
         int nLocal5 = sub_00000001403A8EA0(pArg1);
         unsigned char nLocal6 = UnitGetGameVersion((UNIT const*)pArg1);
-        short nLocal7 = sub_00000001403A8E10(nLocal6, nLocal5);
+        short nLocal7 = sub_00000001403A8E10(nLocal6, (int)nLocal5);
         int nLocal8 = 0;
         if (nLocal1 == 1 || nLocal1 == 2 || nLocal1 == 15)
             nLocal8 = 1;
@@ -112,7 +111,7 @@ void sub_00000001404B0A10(UNIT* pArg1)
         unsigned int nLocal12 = pLocal9->n6C;
         if (nLocal10 == 0)
             return;
-        if (sub_00000001404AFE40((UNIT*)pArg1, nLocal10))
+        if (sub_00000001404AFE40(pArg1, nLocal10))
             return;
         if ((unsigned int)(nLocal11 - g_0000000149D5E220) < g_0000000149D5E228)
             return;

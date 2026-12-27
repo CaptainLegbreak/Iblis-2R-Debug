@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -24,11 +26,8 @@ struct D2MissilesTxt
     unsigned char b1AA;                 // 0x1AA
 };
 
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 int GFXUTIL_TestMotionFlags(void*);   // 0x00000001405F23A0
 int sub_00000001409E86B0(D2DynamicPathStrc*);   // 0x00000001409E86B0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void sub_00000001409F4060(UNIT*, int);   // 0x00000001409F4060
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void sub_00000001409F97A0(UNIT*, float);   // 0x00000001409F97A0
@@ -44,7 +43,7 @@ int sub_0000000140AF15F0(UNIT*);   // 0x0000000140AF15F0
 void sub_000000014061CD20(void* pArg1, float fArg2)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    D2MissilesTxt* ptStats = (D2MissilesTxt*)sub_00000001403A81B0(nLocal1, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x1FCD));
+    D2MissilesTxt* ptStats = (D2MissilesTxt*)((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal1, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x1FCD)));
 #line 8142 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp"
     D2_ASSERT_TEXT(ptStats, "ptStats");
     if (!ptStats)

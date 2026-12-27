@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -23,8 +25,6 @@ struct Object_14049CF60
 
 extern D2DrlgActStrc* gpGlobal_007A0634;   // 0x0000000149D2BA98
 int sub_0000000140367E00();   // 0x0000000140367E00
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 int sub_000000014041DF40(int);   // 0x000000014041DF40
 void sub_00000001404A2C60(void*, void*, unsigned int, int);   // 0x00000001404A2C60
@@ -32,7 +32,6 @@ int sub_00000001405F34F0(void*, int, int);   // 0x00000001405F34F0
 void* sub_000000014090BC00(Object_14090BC00*, int, int);   // 0x000000014090BC00
 void sub_00000001409D1500(int*, int*);   // 0x00000001409D1500
 int PATH_ComputeSquaredDistance(int, int, int, int);   // 0x00000001409EA270
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0

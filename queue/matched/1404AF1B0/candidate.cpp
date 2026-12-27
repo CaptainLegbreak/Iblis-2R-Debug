@@ -1,14 +1,15 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct UNIT;
 
 int sub_0000000140367E00();   // 0x0000000140367E00
 float sub_0000000140369130();   // 0x0000000140369130
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 void sub_00000001404AE780(void*, int);   // 0x00000001404AE780
 void GFXUTIL_SetMotionVectorA(void*, int, int, int);   // 0x00000001405F1200
 void sub_00000001405F1270(UNIT*, int, int, int, int);   // 0x00000001405F1270

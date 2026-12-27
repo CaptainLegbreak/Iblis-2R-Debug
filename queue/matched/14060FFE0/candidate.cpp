@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2DynamicPathStrc;
 struct D2SeedStrc;
@@ -12,19 +16,10 @@ struct Object_14060FFE0
 };
 
 extern char g_0000000145C54540[];   // 0x0000000145C54540
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
-void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
-// iblis: differs the types here are placeholders, and the code is the same
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 void* sub_000000014061BDA0(UNIT*, int, int, int, int, int, int, int, int);   // 0x000000014061BDA0
 int sub_0000000140912590(UNIT*, int, unsigned short);   // 0x0000000140912590
 int sub_00000001409E86B0(D2DynamicPathStrc*);   // 0x00000001409E86B0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
@@ -54,7 +49,7 @@ void sub_000000014060FFE0(void* pArg1, int nArg2, int nArg3)
         nLocal2 = nLocal3;
     }
     unsigned char nLocal4 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_14060FFE0* pLocal5 = (Object_14060FFE0*)sub_00000001403A83B0(nLocal4, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Monster.cpp", 0x6A6));
+    Object_14060FFE0* pLocal5 = (Object_14060FFE0*)((void*)sub_00000001403A83B0(nLocal4, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Monster.cpp", 0x6A6)));
     if (!pLocal5 || pLocal5->n11D <= 0)
     {
         return;
@@ -72,7 +67,7 @@ void sub_000000014060FFE0(void* pArg1, int nArg2, int nArg3)
         }
         else
         {
-            nLocal8 = (int)(long long)sub_0000000140490FC0(pLocal1, 8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Monster.cpp", 0x6BB);
+            nLocal8 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)pLocal1, 8, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Monster.cpp"), 0x6BB));
         }
         int nLocal9 = 0;
         int nLocal10 = 0;

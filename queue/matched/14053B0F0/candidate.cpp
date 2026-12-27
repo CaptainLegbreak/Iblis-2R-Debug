@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_1405F3B40;
 struct Object_1409D7940_3;
@@ -33,7 +36,6 @@ extern int g_00000001499557E0;   // 0x00000001499557E0
 int sub_0000000140367E00();   // 0x0000000140367E00
 int sub_000000014036A030();   // 0x000000014036A030
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 int sub_00000001403F2ED0();   // 0x00000001403F2ED0
 int sub_00000001403F3050();   // 0x00000001403F3050
 int sub_00000001403F3070();   // 0x00000001403F3070
@@ -53,10 +55,7 @@ int sub_00000001405F3B40(Object_1405F3B40*, void*, void*, int, int, void*, int, 
 // iblis: differs the result is used here
 int sub_00000001405F41B0(UNIT*);   // 0x00000001405F41B0
 void D2COMMON_11013_ConvertMode(void*, Object_1409D7940_3*, Object_1409D7940_4*, Object_1409D7940_5*, void*, int);   // 0x00000001409D7940
-// iblis: differs the caller passes 6 arguments
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409F5AE0(void*);   // 0x00000001409F5AE0
 int UNITS_GetAnimOrSeqMode(UNIT*);   // 0x00000001409F8F20
 void UNITS_GetShiftedFrameMetrics(UNIT*, int*, int*);   // 0x00000001409FB510
@@ -199,7 +198,7 @@ int sub_000000014053B0F0(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5
     }
     if (nLocal5 == 3)
     {
-        Object_14053B0F0_2* pLocal33 = (Object_14053B0F0_2*)sub_00000001403A81B0(nLocal12, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0xC7D));
+        Object_14053B0F0_2* pLocal33 = (Object_14053B0F0_2*)((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal12, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0xC7D)));
         int nLocal34 = 5;
         if (pLocal33->n1B5 == 1)
         {

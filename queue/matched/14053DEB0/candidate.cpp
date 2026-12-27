@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillStrc;
 struct Object_1405F3B40;
@@ -48,12 +51,10 @@ struct D2ItemTypesTxt
 };
 
 void* sub_000000014039D1F0(void*);   // 0x000000014039D1F0
-void* sub_00000001403A86A0(unsigned char, int);   // 0x00000001403A86A0
 int sub_000000014053F750(void*, D2SkillStrc*);   // 0x000000014053F750
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001405F3B40(Object_1405F3B40*, void*, void*, int, int, void*, int, int);   // 0x00000001405F3B40
-// iblis: differs the result is used here
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001409FBE30(UNIT*);   // 0x00000001409FBE30
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001410016E0(void*, int, int, int, int, void*);   // 0x00000001410016E0
@@ -104,7 +105,7 @@ void sub_000000014053DEB0(void* pArg1, int nArg2, int nArg3, int nArg4)
                 int nLocal5 = pLocal2->n18 >> 8;
                 int nLocal6 = pLocal2->n04;
                 unsigned char nLocal7 = UnitGetGameVersion((UNIT const*)pArg1);
-                D2ItemTypesTxt* pLocal8 = (D2ItemTypesTxt*)sub_00000001403A86A0(nLocal7, nLocal6);
+                D2ItemTypesTxt* pLocal8 = (D2ItemTypesTxt*)((void*)sub_00000001403A86A0(nLocal7, nLocal6));
                 if (!pLocal8)
                 {
                     return;

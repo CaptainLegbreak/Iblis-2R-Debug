@@ -1,6 +1,9 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
+
 typedef int (*Fn_140619D70)(void*, void*);
 struct D2DynamicPathStrc;
 struct D2SeedStrc;
@@ -25,9 +28,6 @@ struct Record_1400C5F30
 
 extern Fn_140619D70 g_0000000149970700[];   // 0x0000000149970700
 extern int g_0000000149970A20;   // 0x0000000149970A20
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001405F1080(UNIT*);   // 0x00000001405F1080
 int sub_00000001405F10C0(UNIT*);   // 0x00000001405F10C0
 int sub_00000001405F1100(UNIT*);   // 0x00000001405F1100
@@ -44,8 +44,6 @@ int sub_000000014063C3E0(int, UNIT*, void*, void*);   // 0x000000014063C3E0
 bool PATH_GetDirection(void*);   // 0x00000001409E8A50
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E8B00(void*, unsigned char);   // 0x00000001409E8B00
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
@@ -58,7 +56,7 @@ bool sub_0000000140619D70(UNIT* pArg1, UNIT* pArg2, UNIT* pArg3)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     int nLocal2 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x20E7);
-    Record_1400C5F30* pLocal3 = sub_00000001403A81B0(nLocal1, nLocal2);
+    Record_1400C5F30* pLocal3 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal1, nLocal2));
     int nLocal4 = pLocal3->n38;
     pArg3 = nullptr;
     sub_000000014063C3E0(0, pArg2, pArg1, nullptr);
@@ -95,7 +93,7 @@ bool sub_0000000140619D70(UNIT* pArg1, UNIT* pArg2, UNIT* pArg3)
             switch (UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x2110))
             {
             case 146:
-                nLocal16 = sub_0000000140491090(UNITS_GetSeed(pArg3), 64);
+                nLocal16 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg3)), 64);
                 pLocal14 = sub_00000001409F41F0(pArg3);
                 sub_00000001409E8B00(pLocal14, nLocal16);
                 break;

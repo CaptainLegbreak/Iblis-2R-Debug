@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 bool sub_000000014034D340(D2AssertSite*, const char*, ...);   // 0x000000014034D340
 // BC_VERIFY with a message, used as a condition.
@@ -30,13 +32,10 @@ extern unsigned char g_0000000149D30198;   // 0x0000000149D30198
 D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 bool sub_000000014036AEC0();   // 0x000000014036AEC0
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
-short sub_00000001403A8E10(unsigned char, unsigned int);   // 0x00000001403A8E10
 bool sub_00000001403AC7B0();   // 0x00000001403AC7B0
 void sub_00000001403ACAB0(int, unsigned char, void*);   // 0x00000001403ACAB0
 void sub_00000001403AD500(int, int);   // 0x00000001403AD500
 bool sub_00000001403AD870();   // 0x00000001403AD870
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 
 // 0x00000001403AD670
 void sub_00000001403AD670(int nArg1, UNIT* pArg2)
@@ -49,7 +48,7 @@ void sub_00000001403AD670(int nArg1, UNIT* pArg2)
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg2);
     UNIT* pLocal3;
     unsigned char nLocal4;
-    switch (sub_00000001403A8E10(nLocal2, nLocal1))
+    switch (sub_00000001403A8E10(nLocal2, (int)nLocal1))
     {
     case 156:
         sub_00000001403ACAB0(nArg1, 7, (void*)1);

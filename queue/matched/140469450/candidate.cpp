@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_140468C10;
 struct Object_140469450;
@@ -21,17 +24,18 @@ extern int g_0000000149D4B88C;   // 0x0000000149D4B88C
 extern int g_0000000149D4B890;   // 0x0000000149D4B890
 extern int g_0000000149D4B894;   // 0x0000000149D4B894
 extern int g_0000000149D4FCA0;   // 0x0000000149D4FCA0
-float sub_000000014033A3B0(void*, void*, unsigned char);   // 0x000000014033A3B0
+float ZoneScoped(void*, void*, unsigned char);   // 0x000000014033A3B0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 int sub_0000000140367E00();   // 0x0000000140367E00
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
-void sub_0000000140469250(void*, void*, void*, void*, void*, int, unsigned char);   // 0x0000000140469250
+void SCMD_GetRoomLight(void*, void*, void*, void*, void*, int, unsigned char);   // 0x0000000140469250
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140469940(int, void*, int);   // 0x0000000140469940
 // iblis: differs this caller does not show the class behind the pointer
 bool sub_000000014046B840(Object_140468C10*, int);   // 0x000000014046B840
 void sub_000000014046B990(void*, int);   // 0x000000014046B990
+// iblis: differs the types here are placeholders, and the code is the same
 void DLIGHTMAP_ScanGridCollision();   // 0x000000014046BA30
 int sub_000000014046BB70();   // 0x000000014046BB70
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
@@ -40,7 +44,7 @@ ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void dLightMapUpdate()
 {
     Object_140469450 tLocal1;
-    sub_000000014033A3B0(&tLocal1, g_0000000145BEFC58, 1);
+    ZoneScoped(&tLocal1, g_0000000145BEFC58, 1);
     UNIT* pLocal2 = UnitGetControl(sub_0000000140367E00());
     int nLocal3 = UnitGetGameX(pLocal2);
     int nLocal4 = UnitGetGameY(pLocal2);
@@ -56,7 +60,7 @@ void dLightMapUpdate()
     unsigned char nLocal8 = 0;
     unsigned char nLocal9 = 0;
     int nLocal10 = 0;
-    sub_0000000140469250(pLocal5, &nLocal10, &nLocal7, &nLocal8, &nLocal9, 1, 1);
+    SCMD_GetRoomLight(pLocal5, &nLocal10, &nLocal7, &nLocal8, &nLocal9, 1, 1);
     int nLocal11 = nLocal10 | nLocal7 << 8 | nLocal8 << 16 | nLocal9 << 24;
     sub_0000000140469940(0, pLocal5, nLocal11);
     DLIGHTMAP_ScanGridCollision();

@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2DynamicPathStrc;
 struct D2InventoryStrc;
@@ -15,15 +19,12 @@ struct Object_1404A0D10
 extern unsigned char g_0000000149956D60;   // 0x0000000149956D60
 extern int g_0000000149D5E170;   // 0x0000000149D5E170
 int sub_0000000140367E00();   // 0x0000000140367E00
-void* sub_000000014038E4C0(unsigned char, int);   // 0x000000014038E4C0
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void sub_000000014039F580(void*, int);   // 0x000000014039F580
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001403A0330(UNIT*, int);   // 0x00000001403A0330
 void* sub_0000000140468A20(UNIT*, int, int, unsigned char, unsigned char, unsigned char, unsigned char);   // 0x0000000140468A20
 int sub_0000000140468ED0(void*);   // 0x0000000140468ED0
-// iblis: differs the types here are placeholders, and the code is the same
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001404A2D50(void*);   // 0x00000001404A2D50
 void sub_00000001404A3090(void*, void*, void*, int, void*, int);   // 0x00000001404A3090
@@ -44,8 +45,6 @@ void PATH_SetFootprintCollisionMask(D2DynamicPathStrc*, int);   // 0x00000001409
 void sub_00000001409E9FC0(UNIT*, int);   // 0x00000001409E9FC0
 void PATH_RemoveCollisionFootprintForUnit(UNIT*, int);   // 0x00000001409EA510
 // iblis: differs the types here are placeholders, and the code is the same
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void sub_00000001409F4720(UNIT*, int);   // 0x00000001409F4720
@@ -91,7 +90,7 @@ void sub_00000001404A0D10(UNIT* pArg1, Room* pArg2, int nArg3, int nArg4)
     UNIT* pLocal3 = UnitGetControl(sub_0000000140367E00());
     if (!sub_000000014090D400(pArg2))
     {
-        short nLocal4 = ((Object_1404A0D10*)sub_000000014038E4C0(nLocal2, UnitGetClassEx(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 335)))->n4E;
+        short nLocal4 = ((Object_1404A0D10*)((void*)sub_000000014038E4C0(nLocal2, UnitGetClassEx(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 335))))->n4E;
         void* pLocal5;
         if (!pLocal3 || pLocal1 == pLocal3)
         {
@@ -114,7 +113,7 @@ void sub_00000001404A0D10(UNIT* pArg1, Room* pArg2, int nArg3, int nArg4)
     if (pLocal1 != pLocal3)
     {
         D2DynamicPathStrc* pLocal6 = sub_00000001409F41F0(pLocal1);
-        unsigned char nLocal7 = sub_0000000140491090(UNITS_GetSeed(pLocal1), 64);
+        unsigned char nLocal7 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pLocal1)), 64);
         sub_00000001409E8B60((D2DynamicPathStrc*)pLocal6, nLocal7);
     }
     sub_00000001404A2D50(pLocal1);

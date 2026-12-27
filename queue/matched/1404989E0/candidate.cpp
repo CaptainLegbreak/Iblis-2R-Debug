@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_CAPTURES(...) __VA_ARGS__
 // What a report shows of an object.
@@ -64,8 +66,6 @@ extern Object_14049A650_2* g_0000000149D5BAB8;   // 0x0000000149D5BAB8
 void* Lock_143E5C680(void*, void*);   // 0x0000000140339D20
 void sub_000000014033A950(sub_000000014033A950_Object*);   // 0x000000014033A950
 void* sub_00000001403558F0(Object_1403558F0*, void*);   // 0x00000001403558F0
-int DataTablesGetMonsterCount(unsigned char);   // 0x00000001403A8560
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 void ReleaseBuffer(Buffer&);   // 0x0000000140427010
 void* sub_00000001404991F0(int);   // 0x00000001404991F0
 bool sub_00000001404993C0(unsigned char, int, void*, int);   // 0x00000001404993C0
@@ -79,7 +79,7 @@ void* sub_0000000141985900(Streamer*, void*, void*, int);   // 0x000000014198590
 // 0x00000001404989E0
 void sub_00000001404989E0(unsigned char nArg1, int nArg2)
 {
-    void* pLocal1 = sub_00000001403A85A0(nArg1, nArg2);
+    void* pLocal1 = ((void*)DATATBLS_GetMonStatsTxtRecord(nArg1, nArg2));
     if (!pLocal1)
     {
         return;

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_140510FF0;
 struct Object_140510FF0_1;
@@ -25,9 +28,6 @@ struct Object_140511FB0
 };
 
 extern Object_140511FB0* g_0000000149D809E8;   // 0x0000000149D809E8
-unsigned long long sub_0000000140512730(unsigned char, int);   // 0x0000000140512730
-// iblis: differs eight bytes of the result are used here
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 
 // 0x0000000140510FF0
@@ -37,7 +37,7 @@ int RosterPetsCountOfType(UNIT* pArg1, int nArg2, unsigned char nArg3)
     int nLocal2 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\RosterPets.cpp", 342);
     int nLocal3 = 0;
     int nLocal4 = 0;
-    Object_140510FF0* pLocal5 = (Object_140510FF0*)sub_0000000140512730(UnitGetGameVersion((UNIT const*)pArg1), nArg2);
+    Object_140510FF0* pLocal5 = (Object_140510FF0*)((unsigned long long)sub_0000000140512730(UnitGetGameVersion((UNIT const*)pArg1), nArg2));
     if (pLocal5)
         nLocal4 = pLocal5->n08;
     while (pLocal1)
@@ -50,7 +50,7 @@ int RosterPetsCountOfType(UNIT* pArg1, int nArg2, unsigned char nArg3)
             {
                 int nLocal6 = pLocal1->n04;
                 unsigned char nLocal7 = UnitGetGameVersion((UNIT const*)pArg1);
-                Object_140510FF0_1* pLocal8 = (Object_140510FF0_1*)sub_0000000140512730(nLocal7, nLocal6);
+                Object_140510FF0_1* pLocal8 = (Object_140510FF0_1*)((unsigned long long)sub_0000000140512730(nLocal7, nLocal6));
                 if (pLocal8 && pLocal8->n08 == nLocal4)
                     ++nLocal3;
             }

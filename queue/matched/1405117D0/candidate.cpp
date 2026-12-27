@@ -1,6 +1,8 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
+#include "D2Common/CmnAccess.h"
+
 typedef void (*Fn_1405117D0)(void*, void*, void*);
 struct Object_1405117D0;
 struct Object_1405117D0_1;
@@ -28,9 +30,6 @@ struct Object_140511FB0
 
 extern Object_140511FB0* g_0000000149D809E8;   // 0x0000000149D809E8
 void* sub_000000014039C750(int, int);   // 0x000000014039C750
-unsigned long long sub_0000000140512730(unsigned char, int);   // 0x0000000140512730
-// iblis: differs eight bytes of the result are used here
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 
 // 0x00000001405117D0
@@ -38,7 +37,7 @@ void sub_00000001405117D0(UNIT* pArg1, Fn_1405117D0 pArg2, void* pArg3, int nArg
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     int nLocal2 = 0;
-    Object_1405117D0* pLocal3 = (Object_1405117D0*)sub_0000000140512730(nLocal1, nArg4);
+    Object_1405117D0* pLocal3 = (Object_1405117D0*)((unsigned long long)sub_0000000140512730(nLocal1, nArg4));
     if (pLocal3)
         nLocal2 = pLocal3->n08;
     Object_140511FB0* pLocal4 = g_0000000149D809E8;
@@ -53,7 +52,7 @@ void sub_00000001405117D0(UNIT* pArg1, Fn_1405117D0 pArg2, void* pArg3, int nArg
                 nLocal7 = 1;
             else if (nArg5 && nLocal2 != 0)
             {
-                Object_1405117D0_1* pLocal8 = (Object_1405117D0_1*)sub_0000000140512730(nLocal1, pLocal4->n04);
+                Object_1405117D0_1* pLocal8 = (Object_1405117D0_1*)((unsigned long long)sub_0000000140512730(nLocal1, pLocal4->n04));
                 if (pLocal8 && pLocal8->n08 == nLocal2)
                     nLocal7 = 1;
             }

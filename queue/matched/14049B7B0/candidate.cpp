@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -26,12 +28,9 @@ void* UnitGetFromId(int, int);   // 0x000000014039C750
 D2SettingStrc* sub_00000001404528A0();   // 0x00000001404528A0
 int sub_000000014049C1C0(int, UNIT*, Object_14049C1C0*, int, int);   // 0x000000014049C1C0
 void sub_000000014049D3B0(int, void*, int, int);   // 0x000000014049D3B0
-void sub_000000014049F190(UNIT*);   // 0x000000014049F190
-int sub_000000014049F2D0(UNIT*);   // 0x000000014049F2D0
-int sub_000000014049F3C0(UNIT*);   // 0x000000014049F3C0
-int sub_000000014049F4B0(UNIT*);   // 0x000000014049F4B0
 bool sub_00000001404A0320(UNIT*);   // 0x00000001404A0320
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 int STATLIST_GetUnitBaseStat(UNIT*, int, unsigned short);   // 0x0000000140912920
 void* sub_00000001409D4A50(void*, int, int);   // 0x00000001409D4A50
 int SkillsGetItemId(void*);   // 0x00000001409D51D0

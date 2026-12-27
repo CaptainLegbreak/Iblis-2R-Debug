@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // The check that stays in every build: the same record under another title, and 2 where an assert has true.
 struct VerifySite { const char* szFile; int nLine; const char* szMessage; const char* szTitle; const char* szExpression; unsigned char nKind; };
@@ -34,8 +36,6 @@ struct Object_14049FD50_1
     int _unk0x0C;
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014039C750(int, int);   // 0x000000014039C750
 unsigned char sub_000000014049CD50(void*, int);   // 0x000000014049CD50
 void sub_00000001404AACD0(void*);   // 0x00000001404AACD0

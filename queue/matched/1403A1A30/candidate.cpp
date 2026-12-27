@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2DrlgActStrc;
 struct D2SeedStrc;
@@ -35,8 +38,6 @@ void* sub_00000001403A18F0(UNIT*);   // 0x00000001403A18F0
 void* sub_00000001403A6350(void*, int);   // 0x00000001403A6350
 void sub_00000001403A8B00(void*, void*);   // 0x00000001403A8B00
 void* sub_00000001403A91C0(void*);   // 0x00000001403A91C0
-unsigned int SEED_RollRandomNumber(D2SeedStrc*);   // 0x00000001403A9280
-// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001404A0D10(UNIT*, Room*, int, int);   // 0x00000001404A0D10
 void sub_000000014061C070(UNIT*, void*, int, int, int);   // 0x000000014061C070
 // iblis: differs the caller passes 5 arguments
@@ -61,6 +62,7 @@ void sub_00000001409FF310(UNIT*);   // 0x00000001409FF310
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140A2E750();   // 0x0000000140A2E750
 void sub_0000000140A3EBC0(Object_140A3EBC0*);   // 0x0000000140A3EBC0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
 void sub_0000000140A3EF00(UNIT*);   // 0x0000000140A3EF00
 void sub_0000000140A3F580(UNIT*);   // 0x0000000140A3F580
@@ -81,8 +83,8 @@ void* CUNIT_InitUnit(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int nArg5, in
     {
         pArg1->cachedType = pArg1->eType;
         pArg1->cachedKind = pArg1->nClass;
-        pArg1->sizeX = sub_00000001409F70C0((UNIT*)pArg1);
-        pArg1->sizeY = UnitCalculateSizeY((UNIT*)pArg1);
+        pArg1->sizeX = sub_00000001409F70C0(pArg1);
+        pArg1->sizeY = UnitCalculateSizeY(pArg1);
     }
     void* pLocal2;
     if (nArg4 || nArg5)
@@ -90,57 +92,57 @@ void* CUNIT_InitUnit(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int nArg5, in
         pLocal2 = sub_000000014039A910(nArg4, nArg5);
         void* pLocal3 = gpGlobal_007A0634;
         unsigned char nLocal4 = sub_00000001409A5C40(nLocal1, RoomGetLevelID(pLocal2));
-        UNITS_SetDrlgAct((UNIT*)pArg1, nLocal4, (D2DrlgActStrc*)pLocal3);
+        UNITS_SetDrlgAct(pArg1, nLocal4, (D2DrlgActStrc*)pLocal3);
     }
     else
     {
         pLocal2 = 0;
     }
-    sub_0000000140A3EBC0((Object_140A3EBC0*)UNITS_GetSeed((UNIT*)pArg1));
+    sub_0000000140A3EBC0((Object_140A3EBC0*)UNITS_GetSeed(pArg1));
     if (nArg6 == 4)
     {
-        sub_0000000140A3EF00((UNIT*)pArg1);
-        sub_0000000140A3F580((UNIT*)pArg1);
+        sub_0000000140A3EF00(pArg1);
+        sub_0000000140A3F580(pArg1);
     }
     if (pLocal2)
     {
         pArg1->dwGameVersion = SEED_RollRandomNumber((D2SeedStrc*)sub_000000014090DF90((ROOM*)pLocal2));
         int nLocal5 = pArg1->dwGameVersion;
-        void* pLocal6 = UNITS_GetSeed((UNIT*)pArg1);
+        void* pLocal6 = UNITS_GetSeed(pArg1);
         sub_0000000140A3EC10((D2SeedStrc*)pLocal6, nLocal5);
     }
     switch (nArg6)
     {
     case 0:
-        sub_00000001404A0D10((UNIT*)pArg1, (Room*)pLocal2, nArg4, nArg5);
+        sub_00000001404A0D10(pArg1, (Room*)pLocal2, nArg4, nArg5);
         break;
     case 1:
         nArg6 != 1 || (_wassert(L"eTOU != UNIT_MONSTER", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 603), 0);
         break;
     case 2:
-        sub_00000001409FF310((UNIT*)pArg1);
-        sub_0000000140656E70((UNIT*)pArg1, (ROOM*)pLocal2, nArg4, nArg5, nArg3, nArg8);
+        sub_00000001409FF310(pArg1);
+        sub_0000000140656E70(pArg1, (ROOM*)pLocal2, nArg4, nArg5, nArg3, nArg8);
         break;
     case 4:
-        sub_00000001409FF310((UNIT*)pArg1);
-        sub_000000014064A280((UNIT*)pArg1, (ROOM*)pLocal2, nArg4, nArg5, nArg7, 1);
+        sub_00000001409FF310(pArg1);
+        sub_000000014064A280(pArg1, (ROOM*)pLocal2, nArg4, nArg5, nArg7, 1);
         break;
     case 3:
-        sub_000000014061C070((UNIT*)pArg1, pLocal2, nArg4, nArg5, nArg3);
+        sub_000000014061C070(pArg1, pLocal2, nArg4, nArg5, nArg3);
         break;
     case 5:
-        sub_00000001409FF310((UNIT*)pArg1);
-        sub_00000001403A1860((UNIT*)pArg1, (ROOM*)pLocal2, nArg4, nArg5);
+        sub_00000001409FF310(pArg1);
+        sub_00000001403A1860(pArg1, (ROOM*)pLocal2, nArg4, nArg5);
     }
     if (nArg6 != 5)
     {
-        sub_000000014065B130((UNIT*)pArg1);
+        sub_000000014065B130(pArg1);
     }
     if (!nArg6 || nArg6 == 1)
     {
         UnitUpdateAnimRateAndVel(pArg1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 630);
     }
-    pArg1 = (UNIT*)sub_00000001403A18F0((UNIT*)pArg1);
+    pArg1 = (UNIT*)sub_00000001403A18F0(pArg1);
     if (pArg1 && nArg6 == 2)
     {
         OBJECT_UpdateObjectOverlay(pArg1);

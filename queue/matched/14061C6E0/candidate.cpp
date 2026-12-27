@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct Object_14061C070;
@@ -49,7 +52,6 @@ extern int gnGameType;   // 0x0000000149D2BB1C
 int sub_0000000140367E00();   // 0x0000000140367E00
 void* sub_000000014039A770(void*);   // 0x000000014039A770
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 int GFXUTIL_TestMotionFlags(void*);   // 0x00000001405F23A0
 void* sub_00000001406198A0(UNIT*, UNIT*, int);   // 0x00000001406198A0
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
@@ -57,9 +59,6 @@ void* sub_00000001409A2E60(unsigned char, ROOM*, int, int, int(*)(bool,void*,voi
 int sub_00000001409E86B0(D2DynamicPathStrc*);   // 0x00000001409E86B0
 int sub_00000001409E9B00(void*, Object_1409E9B00_1*);   // 0x00000001409E9B00
 unsigned short sub_00000001409E9C70(D2DynamicPathStrc*);   // 0x00000001409E9C70
-// iblis: differs the types here are placeholders, and the code is the same
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void sub_00000001409F4060(UNIT*, int);   // 0x00000001409F4060
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
@@ -85,7 +84,7 @@ void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A7
 void MISSILE_CltDoCommon(void* pArg1, float fArg2)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    D2MissilesTxt* pLocal2 = (D2MissilesTxt*)sub_00000001403A81B0(nLocal1, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x1F1E));
+    D2MissilesTxt* pLocal2 = (D2MissilesTxt*)((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal1, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x1F1E)));
     pLocal2 || (_wassert(L"ptStats", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x1F1F), 0);
     if (!pLocal2)
     {

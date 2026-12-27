@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Record_1400C5F30;
 struct UNIT;
@@ -70,13 +73,10 @@ struct alignas(8) Object_14056D850_9
     void* _unk0x00[130];
 };
 
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void sub_000000014056C870(void*, void*, int, int);   // 0x000000014056C870
 void sub_000000014056DBD0(void*, void*, int*, int);   // 0x000000014056DBD0
 void* sub_000000014056F900(void*, void*);   // 0x000000014056F900
 void sub_0000000140571260(void*, void*);   // 0x0000000140571260
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 
 // 0x000000014056D850
@@ -88,7 +88,7 @@ void sub_000000014056D850(void* pArg1)
     }
     int nLocal1 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\UnitInspector.cpp", 392);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_14056D850_1* pLocal3 = (Object_14056D850_1*)sub_00000001403A81B0(nLocal2, nLocal1);
+    Object_14056D850_1* pLocal3 = (Object_14056D850_1*)((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal2, nLocal1));
     if (!pLocal3)
     {
         return;

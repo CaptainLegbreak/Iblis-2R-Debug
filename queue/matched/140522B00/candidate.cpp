@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_140388C40_1;
 struct Object_140388C40_2;
@@ -37,7 +40,6 @@ struct Object_140522B00_3
 };
 
 void* sub_0000000140388C40(Object_140388C40_1*, Object_140388C40_2*);   // 0x0000000140388C40
-void sub_0000000140391BE0(UNIT*, Object_140391BE0*);   // 0x0000000140391BE0
 void* sub_000000014040E7A0(Object_14040E7A0_1*, float);   // 0x000000014040E7A0
 void* sub_000000014040E800(Object_14040E800_1*, Object_14040E800_2*);   // 0x000000014040E800
 float sub_0000000140508DE0(Object_140508DE0*, Object_140508DE0_1*);   // 0x0000000140508DE0
@@ -50,7 +52,7 @@ void sub_0000000140522B00(void* pArg1, void* pArg2, void* pArg3, Object_140522B0
     Object_140522B00 tLocal1;
     if (pArg2)
     {
-        sub_0000000140391BE0((UNIT*)pArg2, (Object_140391BE0*)(&tLocal1));
+        sub_0000000140391BE0((UNIT*)pArg2, (D2ScreenPosStrc*)((Object_140391BE0*)(&tLocal1)));
     }
     else
     {

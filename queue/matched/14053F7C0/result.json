@@ -4,6 +4,12 @@
  "target": "GFX_DrawUnitOverlays",
  "problems": [],
  "functions_verified": [
+  "0x00000001403A68B0",
+  "0x00000001403A70C0",
+  "0x00000001403A7830",
+  "0x00000001403A7A40",
+  "0x00000001403A86A0",
+  "0x00000001403A9690",
   "0x000000014053F7C0"
  ],
  "imports": {},
@@ -29,6 +35,23 @@
     "0x000000014053F7C0"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2d-q7x4",
+   "verified": "2026-12-27 11:27:00",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x00000001403A68B0",
+    "0x00000001403A70C0",
+    "0x00000001403A7830",
+    "0x00000001403A7A40",
+    "0x00000001403A86A0",
+    "0x00000001403A9690",
+    "0x000000014053F7C0"
+   ],
+   "replaced": "previous2.cpp"
   }
  ]
 }

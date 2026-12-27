@@ -1,6 +1,7 @@
 // iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -93,16 +94,12 @@ void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void* sub_00000001403558F0(Object_1403558F0*, void*);   // 0x00000001403558F0
 int sub_000000014036A030();   // 0x000000014036A030
 int sub_000000014039D360(void*);   // 0x000000014039D360
-void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
 void* sub_00000001403AAC50(void*, void*);   // 0x00000001403AAC50
 void sub_00000001403AAEF0(void*);   // 0x00000001403AAEF0
 void ReleaseBuffer(Buffer&);   // 0x0000000140427010
 bool sub_00000001404993C0(unsigned char, int, void*, int);   // 0x00000001404993C0
 void sub_000000014049AC60(Object_14049AC60*);   // 0x000000014049AC60
 void sub_000000014049ACD0(Object_14049ACD0*);   // 0x000000014049ACD0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* sub_00000001419855E0();   // 0x00000001419855E0
 void* sub_0000000141985900(Streamer*, void*, void*, int);   // 0x0000000141985900
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
@@ -198,7 +195,7 @@ void* PalShiftGetMonsterTable(void* pArg1)
     {
         int nLocal17 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\PalShift.cpp", 412);
         unsigned char nLocal18 = UnitGetGameVersion((UNIT const*)pArg1);
-        Object_140498BA0_8* pLocal19 = (Object_140498BA0_8*)sub_00000001403A83B0(nLocal18, nLocal17);
+        Object_140498BA0_8* pLocal19 = (Object_140498BA0_8*)((void*)sub_00000001403A83B0(nLocal18, nLocal17));
         if (pLocal19 && pLocal19->n11C == 2)
         {
             void* pLocal20 = &pLocal11->a804[nLocal13];

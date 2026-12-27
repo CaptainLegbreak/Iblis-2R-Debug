@@ -1,5 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct Object_14057F5D0;
@@ -25,16 +28,16 @@ struct Record_1400C5F30
     int an7C[1];                            // 0x7C
 };
 
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void sub_00000001405F0EB0(void*);   // 0x00000001405F0EB0
-void sub_00000001405F1200(void*, int, int, int);   // 0x00000001405F1200
+void GFXUTIL_SetMotionVectorA(void*, int, int, int);   // 0x00000001405F1200
 void sub_00000001405F1270(void*, int, int, int, int);   // 0x00000001405F1270
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001405F1310(void*, int, int, int, int);   // 0x00000001405F1310
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
@@ -44,7 +47,7 @@ int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 void sub_0000000140622BA0(void* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg2);
-    Record_1400C5F30* pLocal2 = sub_00000001403A81B0(nLocal1, nArg3);
+    Record_1400C5F30* pLocal2 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal1, nArg3));
     if (!pLocal2)
         return;
     int nLocal3 = (nArg4 << 3) - nArg4;
@@ -69,9 +72,9 @@ void sub_0000000140622BA0(void* pArg1, UNIT* pArg2, int nArg3, int nArg4)
             int nLocal11 = nLocal10 - nLocal3 / 2;
             int nLocal12 = pLocal2->an7C[1];
             D2SeedStrc* pLocal13 = UNITS_GetSeed(pArg2);
-            int nLocal14 = sub_0000000140491090(pLocal13, nLocal12);
+            int nLocal14 = sub_0000000140491090((D2SeedStrc*)pLocal13, nLocal12);
             sub_00000001405F0EB0(pLocal7);
-            sub_00000001405F1200(pLocal7, nLocal9, nLocal11, pLocal2->an7C[0]);
+            GFXUTIL_SetMotionVectorA(pLocal7, nLocal9, nLocal11, pLocal2->an7C[0]);
             sub_00000001405F1270(pLocal7, 0, 0, nLocal14, 1);
             sub_00000001405F1310(pLocal7, 0, 0, pLocal2->an7C[2], 1);
         }

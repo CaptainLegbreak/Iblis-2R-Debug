@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct ROOM;
 struct UNIT;
@@ -7,20 +9,18 @@ struct UNIT;
 extern bool g_0000000149D3B2D4;   // 0x0000000149D3B2D4
 int UnitGetControlIndex();   // 0x0000000140367E00
 void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 int CUNIT_GetPlayerPartyId(UNIT*);   // 0x00000001403A00A0
-int sub_00000001403A8D60(unsigned char, int, int);   // 0x00000001403A8D60
-int MonsterClassTestFlag(unsigned char, int, int);   // 0x000000014041E790
 int ROSTERPETS_GetPetRelation(int);   // 0x0000000140510D90
-int DUNGEON_GetLevelIdFromRoom(ROOM*);   // 0x000000014090C630
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int RoomGetLevelID(ROOM*);   // 0x000000014090C630
+// iblis: differs the types here are placeholders, and the code is the same
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D3170(UNIT*, int);   // 0x00000001409D3170
 void D2COMMON_11013_ConvertMode(void*, void*, void*, void*, void*, int);   // 0x00000001409D7940
-// iblis: differs the function keeps 4 parameters
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 int sub_00000001409F4340(void*);   // 0x00000001409F4340
 // iblis: differs the result is used here
@@ -42,7 +42,7 @@ bool AUTOMAP_GetAutomapUnitColor(UNIT* pArg1, int* outMarker, int* outName)
     case 0:
         if (UnitGetMode((UNIT const*)pArg1) == 17)
         {
-            if (StatsGetState(pArg1, 7))
+            if (StatsGetState_1409D1C80(pArg1, 7))
             {
                 *outMarker = 2;
                 *outName = 2;
@@ -145,7 +145,7 @@ bool AUTOMAP_GetAutomapUnitColor(UNIT* pArg1, int* outMarker, int* outName)
         switch (UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp", 0x856))
         {
         case 60:
-            switch (DUNGEON_GetLevelIdFromRoom(UnitGetRoom(pArg1)))
+            switch (RoomGetLevelID(UnitGetRoom(pArg1)))
             {
             case 111:
             case 112:

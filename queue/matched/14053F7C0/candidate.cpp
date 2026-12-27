@@ -1,6 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 
+#include "D2Common/CmnAccess.h"
+
 struct D2SkillStrc;
 struct Object_1405F3B40;
 struct UNIT;
@@ -48,7 +50,6 @@ struct D2ItemTypesTxt
 extern int g_00000001499557E0;   // 0x00000001499557E0
 int sub_000000014036A030();   // 0x000000014036A030
 void* sub_000000014039D1F0(void*);   // 0x000000014039D1F0
-void* sub_00000001403A86A0(unsigned char, int);   // 0x00000001403A86A0
 int sub_00000001403F2ED0();   // 0x00000001403F2ED0
 int sub_00000001403F3050();   // 0x00000001403F3050
 int sub_00000001403F3070();   // 0x00000001403F3070
@@ -60,9 +61,7 @@ int sub_00000001405F0FC0(UNIT*);   // 0x00000001405F0FC0
 int sub_00000001405F1000(UNIT*);   // 0x00000001405F1000
 int sub_00000001405F1040(UNIT*);   // 0x00000001405F1040
 int sub_00000001405F3B40(Object_1405F3B40*, void*, void*, int, int, void*, int, int);   // 0x00000001405F3B40
-// iblis: differs the result is used here
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409F6BB0(UNIT*);   // 0x00000001409F6BB0
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409F6D10(UNIT*);   // 0x00000001409F6D10
@@ -150,7 +149,7 @@ void GFX_DrawUnitOverlays(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg
         if (nLocal12)
         {
             int nLocal13 = pLocal3->n18 >> 8;
-            D2ItemTypesTxt* pLocal14 = (D2ItemTypesTxt*)sub_00000001403A86A0(nLocal11, pLocal3->n04);
+            D2ItemTypesTxt* pLocal14 = (D2ItemTypesTxt*)((void*)sub_00000001403A86A0(nLocal11, pLocal3->n04));
             pLocal14 || (_wassert(L"ptStats", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0x408), 0);
             Object_14053F7C0_2 tLocal15 = {};
             tLocal15.n18 = pLocal3->n04;

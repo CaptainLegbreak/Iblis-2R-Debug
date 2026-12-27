@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct ROOM;
@@ -16,15 +19,15 @@ int sub_0000000140367E00();   // 0x0000000140367E00
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void* UnitGetCenterRoom();   // 0x000000014039E720
 int sub_0000000140491050(void*, int, int);   // 0x0000000140491050
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-int DUNGEON_GetLevelIdFromRoom(ROOM*);   // 0x000000014090C630
+int RoomGetLevelID(ROOM*);   // 0x000000014090C630
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 
 // 0x0000000140493590
 void sub_0000000140493590()
 {
     ROOM* pLocal1 = (ROOM*)UnitGetCenterRoom();
-    int nLocal2 = DUNGEON_GetLevelIdFromRoom(pLocal1);
+    int nLocal2 = RoomGetLevelID(pLocal1);
     UNIT* pLocal3 = UnitGetControl(sub_0000000140367E00());
     D2SeedStrc* pLocal4 = UNITS_GetSeed(pLocal3);
     switch (nLocal2)
@@ -62,5 +65,5 @@ void sub_0000000140493590()
         return;
     }
     g_0000000149D5B944 = g_0000000149D5B940;
-    g_0000000149D5B974 = g_0000000149D5B98C != 0 ? 0 : sub_0000000140491090(pLocal4, 1) ? 1 : 0;
+    g_0000000149D5B974 = g_0000000149D5B98C != 0 ? 0 : sub_0000000140491090((D2SeedStrc*)pLocal4, 1) ? 1 : 0;
 }

@@ -1,5 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2DynamicPathStrc;
 struct D2SeedStrc;
@@ -36,12 +39,7 @@ struct Record_1400C5F30
     int nBC;                                // 0xBC
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
-// iblis: differs the types here are placeholders, and the code is the same
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void sub_0000000140619750(UNIT*);   // 0x0000000140619750
@@ -50,10 +48,6 @@ void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
 void MISSILE_CltDoCommon(void*, float);   // 0x000000014061C6E0
 void sub_00000001409E9AA0(int*, int);   // 0x00000001409E9AA0
 void sub_00000001409E9AD0(D2DynamicPathStrc*, int);   // 0x00000001409E9AD0
-// iblis: differs the types here are placeholders, and the code is the same
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
@@ -80,7 +74,7 @@ void sub_000000014061DD30(UNIT* pArg1, float fArg2)
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
     if (sub_0000000140A65920(sub_00000001409F41F0(pArg1)))
     {
-        Record_1400C5F30* pLocal3 = sub_00000001403A81B0(nLocal2, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 337));
+        Record_1400C5F30* pLocal3 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal2, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 337)));
         if (!pLocal3 || pLocal3->an40[0] < 0)
         {
             sub_0000000140619750(pArg1);
@@ -99,7 +93,7 @@ void sub_000000014061DD30(UNIT* pArg1, float fArg2)
         tLocal6.n40 = sub_0000000140AF0030(pArg1);
         tLocal6.n68 = GetUnitCastId(pArg1);
         tLocal6.n20 = pLocal3->an40[0];
-        Record_1400C5F30* pLocal7 = sub_00000001403A81B0(nLocal2, tLocal6.n20);
+        Record_1400C5F30* pLocal7 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal2, tLocal6.n20));
         if (!pLocal7)
         {
             sub_0000000140619750(pArg1);
@@ -115,7 +109,7 @@ void sub_000000014061DD30(UNIT* pArg1, float fArg2)
         {
             if (pLocal3->an40[2] >= 0)
             {
-                switch (sub_0000000140491090(UNITS_GetSeed(pArg1), 3))
+                switch (sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg1)), 3))
                 {
                 case 0:
                     tLocal6.n20 = pLocal3->an40[1];
@@ -126,7 +120,7 @@ void sub_000000014061DD30(UNIT* pArg1, float fArg2)
             }
             else
             {
-                switch (sub_0000000140491090(UNITS_GetSeed(pArg1), 2))
+                switch (sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg1)), 2))
                 {
                 case 0:
                     tLocal6.n20 = pLocal3->an40[1];
@@ -134,7 +128,7 @@ void sub_000000014061DD30(UNIT* pArg1, float fArg2)
             }
         }
         int nLocal9 = pLocal3->an7C[0];
-        if (nLocal9 == 0 || sub_0000000140491090(UNITS_GetSeed(pArg1), nLocal9))
+        if (nLocal9 == 0 || sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg1)), nLocal9))
             tLocal6.n00 |= 0x4000;
         tLocal6.n2C = UnitGetGameX(pArg1);
         tLocal6.n30 = UnitGetGameY(pArg1);

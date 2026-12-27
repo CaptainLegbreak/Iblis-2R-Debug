@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_1405F4FF0;
 struct Object_1405F5360;
@@ -67,7 +70,6 @@ int sub_0000000140367E00();   // 0x0000000140367E00
 unsigned char sub_000000014036B020();   // 0x000000014036B020
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 void* sub_000000014039D1F0(void*);   // 0x000000014039D1F0
-int sub_00000001403A8D60(unsigned char, int, int);   // 0x00000001403A8D60
 void* sub_000000014053D8E0(void*, int);   // 0x000000014053D8E0
 void* sub_000000014053E1F0(void*, int, int);   // 0x000000014053E1F0
 void* sub_000000014053E2E0(UNIT*, int, int);   // 0x000000014053E2E0
@@ -81,13 +83,9 @@ void sub_00000001405F51B0(void*, int*);   // 0x00000001405F51B0
 void sub_00000001405F5250(void*, void*, int, unsigned char*);   // 0x00000001405F5250
 void sub_00000001405F5360(UNIT*, Object_1405F5360*);   // 0x00000001405F5360
 void sub_00000001405F57C0(unsigned char, Object_1405F57C0*);   // 0x00000001405F57C0
-unsigned char sub_00000001405F7F20(UNIT*, unsigned char);   // 0x00000001405F7F20
 void* DataTablesGetItemStatsByCode(unsigned char, unsigned int, Object_14095E090_1*);   // 0x000000014095E090
 void D2COMMON_11013_ConvertMode(void*, Object_1409D7940_3*, Object_1409D7940_4*, Object_1409D7940_5*, void*, int);   // 0x00000001409D7940
-// iblis: differs the caller passes 6 arguments
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
+// iblis: differs the types here are placeholders, and the code is the same
 int UNITS_GetAnimOrSeqMode(UNIT*);   // 0x00000001409F8F20
 int sub_0000000140A41E30(UNIT*);   // 0x0000000140A41E30
 int sub_0000000140A4A4B0(void*);   // 0x0000000140A4A4B0

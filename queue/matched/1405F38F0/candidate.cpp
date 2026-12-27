@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_1409D7940_3;
 struct Object_1409D7940_4;
@@ -17,13 +20,8 @@ struct Object_1405F38F0_1
     unsigned char n111;                 // 0x111
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
 void D2COMMON_11013_ConvertMode(void*, Object_1409D7940_3*, Object_1409D7940_4*, Object_1409D7940_5*, void*, int);   // 0x00000001409D7940
-// iblis: differs the caller passes 6 arguments
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
+// iblis: differs the types here are placeholders, and the code is the same
 int UNITS_GetAnimOrSeqMode(UNIT*);   // 0x00000001409F8F20
 void* sub_0000000140A82780(unsigned char, unsigned int);   // 0x0000000140A82780
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
@@ -58,7 +56,7 @@ int GFXUTIL_UnitSupportsMode(void* pArg1, unsigned char nArg2)
         break;
     case 1:
     {
-        Object_1405F38F0* pLocal5 = (Object_1405F38F0*)sub_00000001403A83B0(nLocal4, nLocal2);
+        Object_1405F38F0* pLocal5 = (Object_1405F38F0*)((void*)sub_00000001403A83B0(nLocal4, nLocal2));
         if (pLocal5 && pLocal5->aE8[nArg2 >> 3] & ((int*)gdwBitMasks)[nArg2 & 7])
         {
             return 1;

@@ -2,6 +2,7 @@
 // iblis: std:c++17
 #include "D2Assert.h"
 #include "intrin.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -280,7 +281,6 @@ extern unsigned char g_0000000149D5FA5E;   // 0x0000000149D5FA5E
 int sub_0000000140367E00();   // 0x0000000140367E00
 bool sub_000000014036AEC0();   // 0x000000014036AEC0
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 void* sub_00000001403BE0C0(void*, void*);   // 0x00000001403BE0C0
 void* sub_00000001403BE0F0(void*, void*);   // 0x00000001403BE0F0
 void* sub_0000000140406C30(char*, int);   // 0x0000000140406C30
@@ -288,8 +288,6 @@ int sub_000000014040D060(char(&)[0xA], char const*, ...);   // 0x000000014040D06
 void* sub_000000014040D1E0(void*, void*);   // 0x000000014040D1E0
 void* sub_000000014040D210(void*, void*);   // 0x000000014040D210
 void* sub_000000014040D2A0(void*, void*);   // 0x000000014040D2A0
-void* sub_000000014040F000(unsigned char, int);   // 0x000000014040F000
-void* sub_000000014040F100(unsigned char, int);   // 0x000000014040F100
 void sub_00000001404C7360(Registry_1409A3300*, void*);   // 0x00000001404C7360
 void* sub_00000001404D02D0(void*);   // 0x00000001404D02D0
 void* sub_00000001404D0460(int);   // 0x00000001404D0460
@@ -308,9 +306,7 @@ void* sub_000000014095E190(unsigned char, int);   // 0x000000014095E190
 void* sub_000000014095E7E0(unsigned char, int);   // 0x000000014095E7E0
 // iblis: differs the caller takes 8 bytes
 void* sub_000000014095E940(unsigned char, int);   // 0x000000014095E940
-// iblis: differs the caller takes 8 bytes
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
+// iblis: differs the types here are placeholders, and the code is the same
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 int UnitGetDwGameVersion(UNIT*);   // 0x00000001409F4D90
 int PATH_GetPrecisionX(D2DynamicPathStrc const*);   // 0x0000000140A3EBF0
@@ -467,7 +463,7 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
                     {
                         if (ITEMSIsA((UNIT*)pArg1, 40))
                         {
-                            D2MonStatsTxt* pLocal25 = (D2MonStatsTxt*)sub_00000001403A85A0(nLocal7, (short)sub_0000000140A40920((UNIT*)pArg1));
+                            D2MonStatsTxt* pLocal25 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal7, (short)sub_0000000140A40920((UNIT*)pArg1)));
                             void* pLocal26 = sub_0000000140F44550(ptItemStats->wNameStr);
                             void* pLocal27 = sub_0000000140F44550(pLocal25->n36);
                             void* pLocal28 = sub_0000000140F44550(0x6B4);
@@ -648,7 +644,7 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
                     sub_000000014040D2A0(pArg2, sub_00000001404D02D0(tLocal52));
                     break;
                 }
-                Object_1404CE460_26* pLocal53 = (Object_1404CE460_26*)sub_000000014040F100(nLocal7, sub_0000000140A40920((UNIT*)pArg1));
+                Object_1404CE460_26* pLocal53 = (Object_1404CE460_26*)((void*)sub_000000014040F100(nLocal7, sub_0000000140A40920((UNIT*)pArg1)));
                 if (!pLocal53)
                 {
                     sub_000000014040D2A0(pArg2, sub_00000001404D02D0(tLocal52));
@@ -682,7 +678,7 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
             }
             case 5:
             {
-                Object_1404CE460_30* pLocal59 = (Object_1404CE460_30*)sub_000000014040F000(nLocal7, sub_0000000140A40920((UNIT*)pArg1));
+                Object_1404CE460_30* pLocal59 = (Object_1404CE460_30*)((void*)sub_000000014040F000(nLocal7, sub_0000000140A40920((UNIT*)pArg1)));
                 if (!pLocal59)
                 {
                     break;

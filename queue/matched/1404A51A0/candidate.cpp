@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SettingStrc;
 struct Object_1403837F0;
@@ -29,7 +32,6 @@ struct Object_1404A51A0_2
     unsigned char a3C[1];
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 int sub_0000000140367E00();   // 0x0000000140367E00
 void sub_0000000140368290(unsigned char);   // 0x0000000140368290
 int sub_0000000140369110();   // 0x0000000140369110
@@ -38,26 +40,19 @@ void sub_0000000140369170(int);   // 0x0000000140369170
 void sub_000000014036B9E0();   // 0x000000014036B9E0
 int sub_0000000140381860(int*);   // 0x0000000140381860
 void* sub_00000001403837F0(Object_1403837F0*, void*);   // 0x00000001403837F0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014039C750(int, int);   // 0x000000014039C750
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 void* sub_00000001403A8960(Object_1403A8960*);   // 0x00000001403A8960
 D2SettingStrc* sub_00000001404528A0();   // 0x00000001404528A0
 void sub_0000000140481EC0(unsigned char, int);   // 0x0000000140481EC0
 void UNITMODE_DoUnitAction(int, void*, int, int);   // 0x000000014049B7B0
-void sub_000000014049F690(int, UNIT*, int, int, int);   // 0x000000014049F690
 int sub_00000001404A4650(int, UNIT*, int, int);   // 0x00000001404A4650
 int sub_00000001404A5120(int, int);   // 0x00000001404A5120
 void* sub_000000014051D4C0();   // 0x000000014051D4C0
 void* sub_00000001405EFB30(void*);   // 0x00000001405EFB30
 int sub_00000001409A2640(UNIT*, UNIT*);   // 0x00000001409A2640
 int StatsGetState_1409D1C80(void*, int);   // 0x00000001409D1C80
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_00000001409FE3D0(UNIT*, UNIT*, int);   // 0x00000001409FE3D0
 int sub_00000001409FF940(UNIT*, UNIT*);   // 0x00000001409FF940
 void* sub_0000000140A82780(unsigned char, unsigned int);   // 0x0000000140A82780
@@ -101,7 +96,7 @@ void PLAYER_InteractWithUnit(Object_1404A51A0* pArg1, int nArg2, int nArg3)
                 int nLocal10 = 65;
                     int nLocal12;
                 int nLocal11 = sub_0000000140381860((int*)sub_00000001403837F0((Object_1403837F0*)(&nLocal12), &nLocal10));
-                sub_000000014049F690(nLocal11, (UNIT*)pLocal9, nArg2, nArg3, 0);
+                PLAYER_SetPlayerMode(nLocal11, (UNIT*)pLocal9, nArg2, nArg3, 0);
                 sub_000000014036B9E0();
             }
         }
@@ -149,7 +144,7 @@ void PLAYER_InteractWithUnit(Object_1404A51A0* pArg1, int nArg2, int nArg3)
             int nLocal22 = 22;
                 int nLocal24;
             int nLocal23 = sub_0000000140381860((int*)sub_00000001403837F0((Object_1403837F0*)(&nLocal24), &nLocal22));
-            sub_000000014049F690(nLocal23, (UNIT*)pLocal21, nArg2, nArg3, 0);
+            PLAYER_SetPlayerMode(nLocal23, (UNIT*)pLocal21, nArg2, nArg3, 0);
             sub_000000014036B9E0();
         }
         else
@@ -187,7 +182,7 @@ void PLAYER_InteractWithUnit(Object_1404A51A0* pArg1, int nArg2, int nArg3)
                     int nLocal34;
                 nLocal31 = sub_0000000140381860((int*)sub_00000001403837F0((Object_1403837F0*)(&nLocal34), &nLocal33));
             }
-            sub_000000014049F690(nLocal31, (UNIT*)pLocal29, nArg2, nArg3, 0);
+            PLAYER_SetPlayerMode(nLocal31, (UNIT*)pLocal29, nArg2, nArg3, 0);
         }
         else
         {
@@ -222,7 +217,7 @@ void PLAYER_InteractWithUnit(Object_1404A51A0* pArg1, int nArg2, int nArg3)
                 int nLocal42 = 64;
                     int nLocal44;
                 int nLocal43 = sub_0000000140381860((int*)sub_00000001403837F0((Object_1403837F0*)(&nLocal44), &nLocal42));
-                sub_000000014049F690(nLocal43, (UNIT*)pLocal41, nArg2, nArg3, 0);
+                PLAYER_SetPlayerMode(nLocal43, (UNIT*)pLocal41, nArg2, nArg3, 0);
             }
             else
             {
@@ -238,7 +233,7 @@ void PLAYER_InteractWithUnit(Object_1404A51A0* pArg1, int nArg2, int nArg3)
     }
     case 1:
     {
-        Object_1404A51A0_1* pLocal49 = (Object_1404A51A0_1*)sub_00000001403A85A0(nLocal2, (short)UnitGetClassEx((UNIT*)pArg1->p10, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0x877));
+        Object_1404A51A0_1* pLocal49 = (Object_1404A51A0_1*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, (short)UnitGetClassEx((UNIT*)pArg1->p10, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0x877)));
         if (pLocal49 && pLocal49->a3C[1] & ((int*)gdwBitMasks)[1])
         {
             nLocal17 = 2;
@@ -256,7 +251,7 @@ void PLAYER_InteractWithUnit(Object_1404A51A0* pArg1, int nArg2, int nArg3)
     }
     if (UnitGetType((UNIT*)pArg1->p10) == 1)
     {
-        Object_1404A51A0_2* pLocal50 = (Object_1404A51A0_2*)sub_00000001403A85A0(nLocal2, (short)UnitGetClassEx((UNIT*)pArg1->p10, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0x886));
+        Object_1404A51A0_2* pLocal50 = (Object_1404A51A0_2*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, (short)UnitGetClassEx((UNIT*)pArg1->p10, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0x886)));
         if (pLocal50 && pLocal50->a3C[1] & ((int*)gdwBitMasks)[1] && pLocal50->a3C[1] & ((int*)gdwBitMasks)[0])
         {
             sub_0000000140481EC0(77, UnitGetIdEx((UNIT*)pArg1->p10, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0x889));
@@ -270,7 +265,7 @@ void PLAYER_InteractWithUnit(Object_1404A51A0* pArg1, int nArg2, int nArg3)
         int nLocal52 = 47;
         int nLocal54;
         int nLocal53 = sub_0000000140381860((int*)sub_00000001403837F0((Object_1403837F0*)(&nLocal54), &nLocal52));
-        sub_000000014049F690(nLocal53, (UNIT*)pLocal51, nArg2, nArg3, 0);
+        PLAYER_SetPlayerMode(nLocal53, (UNIT*)pLocal51, nArg2, nArg3, 0);
         return;
     }
     UNITMODE_DoUnitAction(pArg1->n24, pArg1->p08, nArg2, nArg3);

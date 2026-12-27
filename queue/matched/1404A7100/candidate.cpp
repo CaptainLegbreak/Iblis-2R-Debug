@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 enum class Byte : unsigned char {};
 struct D2SkillStrc;
@@ -26,8 +29,6 @@ struct D2SkillsTxt
     unsigned char n34;                  // 0x34
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_000000014039CB00(void*, void*);   // 0x000000014039CB00
 unsigned int sub_000000014039CF70(UNIT*);   // 0x000000014039CF70
 void sub_0000000140489010(int);   // 0x0000000140489010
@@ -36,7 +37,6 @@ void PLAYER_ExecuteCommand(void*);   // 0x00000001404A6520
 int sub_00000001404A6E70(void*);   // 0x00000001404A6E70
 // iblis: differs the result is used here
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 
 // 0x00000001404A7100

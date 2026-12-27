@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_14046A290;
 struct Object_14046AEB0;
@@ -34,11 +37,10 @@ struct Object_14046A290
 
 extern Object_14046AEB0_1 g_0000000149D4B8A0[];   // 0x0000000149D4B8A0
 extern Object_14046AEB0_2 g_0000000149D4FCB0[];   // 0x0000000149D4FCB0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_00000001404697B0(void*);   // 0x00000001404697B0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014046A290(int, int, Object_14046A290*);   // 0x000000014046A290
-void sub_000000014046A3A0(int, int);   // 0x000000014046A3A0
+void DLIGHTMAP_BlendLightCell(int, int);   // 0x000000014046A3A0
 void* sub_000000014046CB50(void*);   // 0x000000014046CB50
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 unsigned short COLLISION_CheckMask(ROOM*, int, int, int);   // 0x0000000140A35560
@@ -100,21 +102,21 @@ void sub_000000014046AEB0(Object_14046A290* pArg1)
             int nLocal31 = 32 - nLocal24;
             int nLocal32 = nLocal24 + 32;
             sub_000000014046A290(nLocal25, nLocal17, pArg1);
-            sub_000000014046A3A0(nLocal29, nLocal21);
+            DLIGHTMAP_BlendLightCell(nLocal29, nLocal21);
             sub_000000014046A290(nLocal27, nLocal17, pArg1);
-            sub_000000014046A3A0(nLocal30, nLocal21);
+            DLIGHTMAP_BlendLightCell(nLocal30, nLocal21);
             sub_000000014046A290(nLocal25, nLocal19, pArg1);
-            sub_000000014046A3A0(nLocal29, nLocal23);
+            DLIGHTMAP_BlendLightCell(nLocal29, nLocal23);
             sub_000000014046A290(nLocal27, nLocal19, pArg1);
-            sub_000000014046A3A0(nLocal30, nLocal23);
+            DLIGHTMAP_BlendLightCell(nLocal30, nLocal23);
             sub_000000014046A290(nLocal18, nLocal26, pArg1);
-            sub_000000014046A3A0(nLocal22, nLocal31);
+            DLIGHTMAP_BlendLightCell(nLocal22, nLocal31);
             sub_000000014046A290(nLocal18, nLocal28, pArg1);
-            sub_000000014046A3A0(nLocal22, nLocal32);
+            DLIGHTMAP_BlendLightCell(nLocal22, nLocal32);
             sub_000000014046A290(nLocal16, nLocal26, pArg1);
-            sub_000000014046A3A0(nLocal20, nLocal31);
+            DLIGHTMAP_BlendLightCell(nLocal20, nLocal31);
             sub_000000014046A290(nLocal16, nLocal28, pArg1);
-            sub_000000014046A3A0(nLocal20, nLocal32);
+            DLIGHTMAP_BlendLightCell(nLocal20, nLocal32);
         }
     }
     (void)(pArg1->n30 == 0 || (_wassert((wchar_t const*)L"!ptLight->fStaticValid", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\dLightMap.cpp", 0x4A2), 0));

@@ -4,6 +4,9 @@
  "target": "sub_00000001404A4970",
  "problems": [],
  "functions_verified": [
+  "0x000000014049EAB0",
+  "0x000000014049EE30",
+  "0x000000014049F690",
   "0x00000001404A4970"
  ],
  "imports": {},
@@ -17,5 +20,21 @@
  "attempts": 2,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-25 08:30:42"
+ "verified": "2026-12-25 08:30:42",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2d-q7x4",
+   "verified": "2026-12-27 11:27:00",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x000000014049EAB0",
+    "0x000000014049EE30",
+    "0x000000014049F690",
+    "0x00000001404A4970"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

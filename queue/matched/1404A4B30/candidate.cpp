@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_1404A4B30;
 struct UNIT;
@@ -17,11 +20,11 @@ struct Object_1404A4B30
 void sub_0000000140368290(unsigned char);   // 0x0000000140368290
 int sub_0000000140381860(int*);   // 0x0000000140381860
 void* sub_00000001403837F0(void*, void*);   // 0x00000001403837F0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-void sub_000000014049F690(int, UNIT*, int, int, int);   // 0x000000014049F690
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001404A0140(void*, void*, void*, void*);   // 0x00000001404A0140
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001404A3FE0(void*, int);   // 0x00000001404A3FE0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001404A4650(int, UNIT*, int, int);   // 0x00000001404A4650
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
@@ -59,7 +62,7 @@ void sub_00000001404A4B30(Object_1404A4B30* pArg1, int nArg2, int nArg3)
         int nLocal9 = 6;
         int nLocal10;
         int nLocal11 = sub_0000000140381860((int*)sub_00000001403837F0(&nLocal10, &nLocal9));
-        sub_000000014049F690(nLocal11, pLocal8, nArg2, nArg3, 0);
+        PLAYER_SetPlayerMode(nLocal11, pLocal8, nArg2, nArg3, 0);
     }
     if (pArg1->n00 & 2)
     {
@@ -67,6 +70,6 @@ void sub_00000001404A4B30(Object_1404A4B30* pArg1, int nArg2, int nArg3)
         int nLocal13 = 13;
         int nLocal14;
         int nLocal15 = sub_0000000140381860((int*)sub_00000001403837F0(&nLocal14, &nLocal13));
-        sub_000000014049F690(nLocal15, pLocal12, nArg2, nArg3, 0);
+        PLAYER_SetPlayerMode(nLocal15, pLocal12, nArg2, nArg3, 0);
     }
 }

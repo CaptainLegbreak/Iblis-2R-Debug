@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_1403837F0;
 struct Object_1403A8960;
@@ -31,8 +34,6 @@ bool sub_0000000140336790();   // 0x0000000140336790
 int sub_0000000140368280();   // 0x0000000140368280
 int sub_0000000140381860(int*);   // 0x0000000140381860
 void* sub_00000001403837F0(Object_1403837F0*, void*);   // 0x00000001403837F0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 unsigned int sub_000000014039CF70(UNIT*);   // 0x000000014039CF70
 void* sub_00000001403A8960(Object_1403A8960*);   // 0x00000001403A8960
 void* sub_00000001403A8AB0(void*);   // 0x00000001403A8AB0
@@ -55,9 +56,9 @@ int sub_00000001404A79A0(void*);   // 0x00000001404A79A0
 int sub_00000001404A7A30(void*);   // 0x00000001404A7A30
 void* sub_000000014051D4C0();   // 0x000000014051D4C0
 void* sub_00000001405E4FF0(void*, int);   // 0x00000001405E4FF0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001405EFB30(void*);   // 0x00000001405EFB30
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitIsDead(UNIT*);   // 0x00000001409F67C0
 extern "C" void* memset(void*, int, unsigned long long);
 

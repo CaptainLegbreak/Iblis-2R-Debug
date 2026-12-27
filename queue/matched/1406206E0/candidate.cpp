@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct Object_14057F5D0;
@@ -32,11 +34,8 @@ struct Record_1400C5F30
     unsigned char n15D;                     // 0x15D
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
 // iblis: differs the types here are placeholders, and the code is the same
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 int sub_00000001405F1100(UNIT*);   // 0x00000001405F1100
 void GFXUTIL_SetMotionVectorA(void*, int, int, int);   // 0x00000001405F1200
@@ -49,9 +48,6 @@ void sub_00000001409E8B60(D2DynamicPathStrc*, unsigned char);   // 0x00000001409
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E9AA0(int*, int);   // 0x00000001409E9AA0
 void sub_00000001409E9AD0(D2DynamicPathStrc*, int);   // 0x00000001409E9AD0
-// iblis: differs the types here are placeholders, and the code is the same
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int sub_00000001409F6BB0(void*);   // 0x00000001409F6BB0
@@ -69,7 +65,7 @@ int sub_0000000140AF0A60(UNIT*);   // 0x0000000140AF0A60
 void sub_00000001406206E0(UNIT* pArg1, float fArg2)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Record_1400C5F30* pLocal2 = sub_00000001403A81B0(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x4D7));
+    Record_1400C5F30* pLocal2 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x4D7)));
     if (!pLocal2 || pLocal2->an40[0] < 0)
     {
         MISSILE_CltDoCommon(pArg1, fArg2);

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_1404A3CF0;
 struct D2SkillsTxt;
@@ -25,7 +28,6 @@ void* sub_00000001403837F0(void*, void*);   // 0x00000001403837F0
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014039C750(int, int);   // 0x000000014039C750
 void UNITMODE_DoUnitAction(int, void*, int, int);   // 0x000000014049B7B0
-void sub_000000014049F690(int, UNIT*, int, int, int);   // 0x000000014049F690
 int sub_00000001404A3CF0(Object_1404A3CF0*, void*);   // 0x00000001404A3CF0
 void sub_00000001404A3FE0(void*, int);   // 0x00000001404A3FE0
 // iblis: differs the types here are placeholders, and the code is the same
@@ -82,7 +84,7 @@ void sub_00000001404A4E30(Object_1404A3CF0* pArg1, int nArg2, int nArg3)
                 int nLocal6 = 6;
                 int nLocal7;
                 int nLocal8 = sub_0000000140381860((int*)sub_00000001403837F0(&nLocal7, &nLocal6));
-                sub_000000014049F690(nLocal8, pLocal5, nArg2, nArg3, 0);
+                PLAYER_SetPlayerMode(nLocal8, pLocal5, nArg2, nArg3, 0);
             }
             if (pArg1->n00 & 2)
             {
@@ -90,7 +92,7 @@ void sub_00000001404A4E30(Object_1404A3CF0* pArg1, int nArg2, int nArg3)
                 int nLocal10 = 13;
                 int nLocal11;
                 int nLocal12 = sub_0000000140381860((int*)sub_00000001403837F0(&nLocal11, &nLocal10));
-                sub_000000014049F690(nLocal12, pLocal9, nArg2, nArg3, 0);
+                PLAYER_SetPlayerMode(nLocal12, pLocal9, nArg2, nArg3, 0);
             }
         }
         else

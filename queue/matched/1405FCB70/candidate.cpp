@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2MonStatsTxt;
 struct D2SuperUniquesTxt;
@@ -25,7 +28,6 @@ struct D2MonStatsTxt
     short n36;                              // 0x36
 };
 
-void* DATATBLS_GetMonStatsTxtRecord(unsigned char, int);   // 0x00000001403A85A0
 void* sub_00000001404D02D0(void*);   // 0x00000001404D02D0
 unsigned short sub_00000001406927F0(int);   // 0x00000001406927F0
 void* DATATBLS_GetSuperUniquesTxtRecord(unsigned char, int);   // 0x0000000140A8ECC0
@@ -54,7 +56,7 @@ bool sub_00000001405FCB70(Object_1405FCB70_2* pArg1, unsigned char nArg2, short*
         break;
     case 0:
     default:
-        pLocal1 = (D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(nArg2, pArg1->n03);
+        pLocal1 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nArg2, pArg1->n03));
         if (!pLocal1)
             return false;
         *pArg3 = 0xE3F;

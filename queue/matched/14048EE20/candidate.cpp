@@ -1,6 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 
+#include "D2Common/CmnRand.h"
+
 struct D2SeedStrc;
 struct Object_140A3EBC0;
 
@@ -16,9 +18,9 @@ extern int g_0000000149D5ABE0;   // 0x0000000149D5ABE0
 void sub_000000014048ED10(int, int);   // 0x000000014048ED10
 void* sub_0000000140490C70(void*, void*);   // 0x0000000140490C70
 void sub_0000000140490D60(void*);   // 0x0000000140490D60
-void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
 int sub_0000000140A3EBA0(int);   // 0x0000000140A3EBA0
 void sub_0000000140A3EBC0(Object_140A3EBC0*);   // 0x0000000140A3EBC0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
 void sub_0000000141002B60(int, int, int, int, unsigned char, int, int);   // 0x0000000141002B60
 unsigned char sub_00000001416D3C10(unsigned char, unsigned char, unsigned char);   // 0x00000001416D3C10
@@ -37,17 +39,17 @@ void sub_000000014048EE20()
         for (; nLocal2 < 8; ++nLocal2)
         {
             int nLocal3 = nLocal2 * 128 / 7 + 128;
-            int nLocal4 = (int)(long long)sub_0000000140490FC0(g_0000000149955C28, 64, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\View.cpp", 501) + nLocal3 - 32;
+            int nLocal4 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)g_0000000149955C28, 64, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\View.cpp"), 501)) + nLocal3 - 32;
             if (nLocal4 > 255)
             {
                 nLocal4 = 255;
             }
-            int nLocal5 = (int)(long long)sub_0000000140490FC0(g_0000000149955C28, 64, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\View.cpp", 504) + nLocal3 - 32;
+            int nLocal5 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)g_0000000149955C28, 64, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\View.cpp"), 504)) + nLocal3 - 32;
             if (nLocal5 > 255)
             {
                 nLocal5 = 255;
             }
-            int nLocal6 = (int)(long long)sub_0000000140490FC0(g_0000000149955C28, 64, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\View.cpp", 507) + nLocal3 - 32;
+            int nLocal6 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)g_0000000149955C28, 64, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\View.cpp"), 507)) + nLocal3 - 32;
             if (nLocal6 > 255)
             {
                 nLocal6 = 255;

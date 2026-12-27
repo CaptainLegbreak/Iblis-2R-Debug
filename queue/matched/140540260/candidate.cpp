@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_CAPTURES(...) __VA_ARGS__
 // A check whose report gets members of the objects it speaks of, or values worked out from them.
@@ -23,15 +25,11 @@ struct Object_140540260
     long long _unk0x00[32];
 };
 
-int sub_000000014049F0B0(unsigned char, int, int);   // 0x000000014049F0B0
 void* GFX_LoadGfxNode(void*, int);   // 0x000000014053FEB0
 bool sub_00000001405F4200(void*, int);   // 0x00000001405F4200
 void sub_00000001405F4270(void*, int, unsigned char);   // 0x00000001405F4270
 void D2COMMON_11013_ConvertMode(void*, Object_1409D7940_3*, Object_1409D7940_4*, Object_1409D7940_5*, void*, int);   // 0x00000001409D7940
-// iblis: differs the caller passes 6 arguments
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
+// iblis: differs the types here are placeholders, and the code is the same
 int UNITS_GetAnimOrSeqMode(UNIT*);   // 0x00000001409F8F20
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 extern "C" void exit(int);

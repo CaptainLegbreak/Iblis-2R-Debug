@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -180,9 +182,7 @@ void* sub_000000014037A720(void*, void*, void*);   // 0x000000014037A720
 int sub_0000000140381040(char(&)[0x100], char const*, ...);   // 0x0000000140381040
 void* sub_0000000140381240(void*, void*);   // 0x0000000140381240
 int sub_0000000140381860(const Made_1403837F0&);   // 0x0000000140381860
-// iblis: differs an object made on the spot is handed on
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001403981F0(void*);   // 0x00000001403981F0
 void sub_0000000140398420(void*, void*);   // 0x0000000140398420
 void sub_000000014039C920(UNIT*, unsigned char);   // 0x000000014039C920
@@ -201,6 +201,7 @@ int sub_0000000140599C10(void*);   // 0x0000000140599C10
 int sub_0000000140599D80(unsigned char, UNIT*, void*);   // 0x0000000140599D80
 bool sub_0000000140599DF0(char);   // 0x0000000140599DF0
 void sub_0000000140599EA0(void*, void*, void*);   // 0x0000000140599EA0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140599FF0(void*, void*, void*);   // 0x0000000140599FF0
 void sub_000000014059A100(void*, void*);   // 0x000000014059A100
 void sub_000000014059A190(void*, void*);   // 0x000000014059A190
