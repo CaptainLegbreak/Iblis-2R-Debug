@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409FFC40",
+ "target": "UNITS_SetOverlay",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409FFC40",
+  "0x0000000140A08F70"
+ ],
+ "imports": {},
+ "source_sha256": "28fe408fe02080256eab539dca34d84af1d2ac42edb532e34d8b255dac904086",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 23:01:37",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

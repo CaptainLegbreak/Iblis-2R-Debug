@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A8ECC0",
+ "target": "DATATBLS_GetSuperUniquesTxtRecord",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A8ECC0"
+ ],
+ "imports": {},
+ "source_sha256": "3dfbb931282f3e0f889811a62542006ecbb85c644c04696edfbfd03c56908250",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:01:58",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

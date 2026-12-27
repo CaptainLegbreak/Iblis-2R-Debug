@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140ADC300",
+ "target": "MONSTERS_GetMinionSpawnInfo",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140ADC300",
+  "0x0000000140ADEA60"
+ ],
+ "imports": {},
+ "source_sha256": "f3890c7f0a6c9d3fa368fcc3b372808405305440cd0ca183099c656c1ebce073",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 23:02:06",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

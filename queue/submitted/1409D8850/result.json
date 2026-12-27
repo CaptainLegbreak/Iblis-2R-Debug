@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409D8850",
+ "target": "SKILLS_GetShiftedManaCosts",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409D8850",
+  "0x00000001409E4BF0"
+ ],
+ "imports": {},
+ "source_sha256": "59af20df019d443882a626a2063f60bea5cb5d7aef20519855024e8f80b814d5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:01:16",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

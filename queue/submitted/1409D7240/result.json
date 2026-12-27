@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409D7240",
+ "target": "SKILLS_GetElementalLength",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409D7240"
+ ],
+ "imports": {},
+ "source_sha256": "ea999ab5565585ad275191f505958de4a82a2c60f046133efe5512f6c187897c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:01:16",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

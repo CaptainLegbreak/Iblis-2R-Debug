@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409DDC60",
+ "target": "sSkillsRemoveSkill",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409DDC60",
+  "0x00000001409E5030",
+  "0x00000001409E5310",
+  "0x00000001409E5790"
+ ],
+ "imports": {},
+ "source_sha256": "d421b32ed814d551fca496718de78e068bd8e0472a23c61ba6010435c604695e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:01:23",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

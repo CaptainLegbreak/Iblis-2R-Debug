@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409FA190",
+ "target": "UnitUpdateAnimRateAndVel",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409FA190",
+  "0x0000000140A06AF0",
+  "0x0000000140A06EB0",
+  "0x0000000140A07630",
+  "0x0000000140A079B0",
+  "0x0000000140A07F70",
+  "0x0000000140A08270",
+  "0x0000000140A082B0",
+  "0x0000000140A08AF0",
+  "0x0000000140A08BF0"
+ ],
+ "imports": {},
+ "source_sha256": "bf40648e14a2b23ce496d7d7ef86e3376385b4d3e6e0390be4fac6c03cb15a97",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:01:35",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

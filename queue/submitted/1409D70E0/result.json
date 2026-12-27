@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409D70E0",
+ "target": "SKILLS_GetMaxElemDamage",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409D70E0"
+ ],
+ "imports": {},
+ "source_sha256": "a9923a125fdb7226256ac127ba15614f2ad76268c28299461736de4c06e56620",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:01:15",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

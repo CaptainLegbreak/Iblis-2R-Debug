@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409FCBF0",
+ "target": "UNITS_GetDefense",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409FCBF0"
+ ],
+ "imports": {},
+ "source_sha256": "e6e50800b6694d3a09f3fd8707e81af7882aef8d741539a971c67a97881639f2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:01:37",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

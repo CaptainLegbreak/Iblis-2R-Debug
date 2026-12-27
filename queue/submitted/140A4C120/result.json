@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A4C120",
+ "target": "ITEMS_GetRequiredLevel",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A4C120"
+ ],
+ "imports": {},
+ "source_sha256": "0fafbf3d00e0611cd9ff144dc5b7a66fd7f282e2e07e4dd2e97437ec05e3cbdd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:01:45",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

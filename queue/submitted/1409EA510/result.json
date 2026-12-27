@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409EA510",
+ "target": "PATH_RemoveCollisionFootprintForUnit",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409EA510"
+ ],
+ "imports": {},
+ "source_sha256": "cc30fb7dc1f0cbab6ba8cba228883af28b5f6fddf7e32ee645a1c2854957dc94",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:01:28",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

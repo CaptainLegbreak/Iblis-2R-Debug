@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A49020",
+ "target": "ITEMS_GetColor",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A49020"
+ ],
+ "imports": {},
+ "source_sha256": "17bd1f9893cf0fb460c2516dc2d58bd818cc25b2bad97acd27ad8b1b70751abb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:01:44",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}
