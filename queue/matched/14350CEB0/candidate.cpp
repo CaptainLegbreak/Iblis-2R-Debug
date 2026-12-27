@@ -13,15 +13,16 @@ struct Object_14350CEB0
     Object_14350CEB0_1 at58C8[1];           // 0x58C8
 };
 
-void* sub_000000014350CE20(void*);   // 0x000000014350CE20
+void* Class_14350CE20(void*);   // 0x000000014350CE20
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014350CEB0
 void* sub_000000014350CEB0(Object_14350CEB0* pArg1)
 {
-    sub_000000014350CE20(pArg1);
-    for (unsigned int nLocal1 = 0; nLocal1 < 128; ++nLocal1)
+    Class_14350CE20(pArg1);
+    for (unsigned int loop = 0; loop < 128; ++loop)
     {
-        pArg1->at58C8[(unsigned long long)nLocal1].n00 = 0;
+        pArg1->at58C8[(unsigned long long)loop].n00 = 0;
     }
     return pArg1;
 }

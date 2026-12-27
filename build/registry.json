@@ -203638,9 +203638,9 @@
 },
 "0x000000014098B7A0": {
 "name": "operator!=",
-"proto": "bool(void*,void*)",
+"proto": null,
 "source": "declarations in 1 unit(s)",
-"text": "bool sub_000000014098B7A0(void*, void*);"
+"text": null
 },
 "0x000000014098B7F0": {
 "name": "sub_000000014098B7F0",
@@ -456466,15 +456466,15 @@
 },
 "0x0000000142B14060": {
 "name": "operator*",
-"proto": "void*(void*)",
+"proto": null,
 "source": "declarations in 1 unit(s)",
-"text": "void* sub_0000000142B14060(void*);"
+"text": null
 },
 "0x0000000142B14120": {
 "name": "operator++",
-"proto": "void(void*)",
+"proto": null,
 "source": "declarations in 1 unit(s)",
-"text": "void sub_0000000142B14120(void*);"
+"text": null
 },
 "0x0000000142B148A0": {
 "name": "sub_0000000142B148A0",
@@ -456604,9 +456604,9 @@
 },
 "0x0000000142B15790": {
 "name": "begin",
-"proto": "void(void*,void*)",
+"proto": null,
 "source": "declarations in 1 unit(s)",
-"text": "void sub_0000000142B15790(void*, void*);"
+"text": null
 },
 "0x0000000142B15890": {
 "name": "begin",
@@ -456670,9 +456670,9 @@
 },
 "0x0000000142B15C80": {
 "name": "end",
-"proto": "void(void*,void*)",
+"proto": null,
 "source": "declarations in 1 unit(s)",
-"text": "void sub_0000000142B15C80(void*, void*);"
+"text": null
 },
 "0x0000000142B15CF0": {
 "name": "sub_0000000142B15CF0",
@@ -597669,10 +597669,10 @@
 "text": "int sub_00000001434ED340(void* ownerarchive, void* filename, int priority, int flags, void* handle, void* decryptKeyData, unsigned int decryptKeySize);"
 },
 "0x00000001434ED830": {
-"name": "sub_00000001434ED830",
+"name": "SFileOpenStreamAsArchive",
 "proto": "int(void*,int,int,void*)",
 "source": "definition in 0x00000001434ED830",
-"text": "int sub_00000001434ED830(void* pArg1, int nArg2, int nArg3, void* pArg4);"
+"text": "int SFileOpenStreamAsArchive(void* stream, int priority, int flags, void* handle);"
 },
 "0x00000001434ED9E0": {
 "name": "SFileOpenFileEx",
@@ -597996,7 +597996,7 @@
 "name": "sub_00000001434F3870",
 "proto": "int(Reader_140AA3080*,int,void*,unsigned int)",
 "source": "definition in 0x00000001434F3870",
-"text": "int sub_00000001434F3870(Reader_140AA3080* pArg1, int nArg2, void* pArg3, unsigned int nArg4);"
+"text": "int sub_00000001434F3870(Reader_140AA3080* file, int location, void* buffer, unsigned int bytes);"
 },
 "0x00000001434F3B70": {
 "name": "sub_00000001434F3B70",
@@ -601908,7 +601908,7 @@
 "name": "sub_0000000143521950",
 "proto": "void(void**)",
 "source": "definition in 0x0000000143521950",
-"text": "void sub_0000000143521950(void** pArg1);"
+"text": "void sub_0000000143521950(void** num);"
 },
 "0x0000000143521A60": {
 "name": "sub_0000000143521A60",

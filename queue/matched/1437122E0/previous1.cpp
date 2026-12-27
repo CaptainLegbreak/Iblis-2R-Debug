@@ -25,13 +25,10 @@ struct IAllocator_415AEB00
 };
 
 void* sub_0000000140340ED0(void*);   // 0x0000000140340ED0
-namespace bc {
-IAllocator_415AEB00* AllocatorInstance();   // 0x00000001436E8960
-// iblis: differs the types here are placeholders, and the code is the same
-}
-void* OsGetMainWindow();   // 0x00000001436F0730
+IAllocator_415AEB00* FOG_GetAllocator();   // 0x00000001436E8960
+void* sub_00000001436F0730();   // 0x00000001436F0730
 // iblis: differs the result is used here
-void FailureMessage(void*);   // 0x0000000143712770
+void sub_0000000143712770(void*);   // 0x0000000143712770
 void* sub_0000000143712B80(void*, void*);   // 0x0000000143712B80
 void* sub_0000000143712C40(void*, void*);   // 0x0000000143712C40
 void* sub_0000000143712DA0(void*, void*);   // 0x0000000143712DA0
@@ -45,9 +42,9 @@ extern "C" __declspec(dllimport) int WideCharToMultiByte(int, int, void*, int, v
 // 0x00000001437122E0
 void* sub_00000001437122E0()
 {
-    if (!OpenClipboard(sub_0000000140340ED0(OsGetMainWindow())))
+    if (!OpenClipboard(sub_0000000140340ED0(sub_00000001436F0730())))
     {
-        FailureMessage((void*)"OpenClipboard");
+        sub_0000000143712770((void*)"OpenClipboard");
         return nullptr;
     }
     Object_1437122E0 tLocal1 = {};
@@ -56,7 +53,7 @@ void* sub_00000001437122E0()
     void* pLocal3 = GetClipboardData(13);
     if (!pLocal3)
     {
-        FailureMessage((void*)"GetClipboardData");
+        sub_0000000143712770((void*)"GetClipboardData");
         void* pLocal4 = nullptr;
         sub_0000000143713200(&nLocal2);
         return pLocal4;
@@ -64,7 +61,7 @@ void* sub_00000001437122E0()
     void* pLocal5 = GlobalLock(pLocal3);
     if (!pLocal5)
     {
-        FailureMessage((void*)"GlobalLock");
+        sub_0000000143712770((void*)"GlobalLock");
         void* pLocal6 = nullptr;
         sub_0000000143713200(&nLocal2);
         return pLocal6;
@@ -80,7 +77,7 @@ void* sub_00000001437122E0()
         sub_0000000143713200(&nLocal2);
         return pLocal10;
     }
-    IAllocator_415AEB00* pLocal11 = bc::AllocatorInstance();
+    IAllocator_415AEB00* pLocal11 = FOG_GetAllocator();
     void* pLocal12 = pLocal11->pVtbl->p08(pLocal11, (void*)(long long)nLocal9, 16);
     WideCharToMultiByte(0xFDE9, 0, pLocal5, -1, pLocal12, nLocal9, nullptr, nullptr);
     void* pLocal13 = pLocal12;
