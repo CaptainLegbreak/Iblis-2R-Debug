@@ -28,3 +28,6 @@ Blizzard's own name for the unit is `UNIT` (docs/TYPES.md); member names here ar
 About 1,950 placeholder types (`Object_<address>`) in 2,489 sources are game structs now. A type was taken when the calls, casts and pointer members it goes through agree on one struct, and no member our code proves
 crosses one of that struct's known members. Hiding known types and asking again gave the right one in 4,346 of 4,377 answers. Only code that stands among D2Common's, D2Game's and D2Client's was changed: elsewhere equal
 code gives false hits. Member names come from `build/member_names.csv`, then the tree, then the members confirmed in `members.csv`. Left out: per-quest data (`D2QuestStateStrc`), whose layout differs from quest to quest.
+
+Corrected 2026-12-27: that pass gave rooms the level's name. The dungeon's structs are in `Source/Include/D2R/Drlg.h` now, told apart by the parameter names in Blizzard's asserts (`ptRoom`, `ptDrlgLevel`, `ptDrlg`) and by how the pointers pass
+between functions.

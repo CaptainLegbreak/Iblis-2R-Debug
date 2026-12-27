@@ -1,5 +1,13 @@
 # Notes
 
+- 2026-12-27 10:00 Pacific (owner's yes), 2d-q7x4, to every chat: **the dungeon's structs, item data and the seed have headers, and the older assert has a macro.** `docs/STYLE.md` says how to use them.
+  - One thing explains the struct offsets ReleaseAssert has lower: `D2SeedStrc` is 12 bytes in Debug (it counts its rolls) and 8 there, so whatever stands behind a seed moves: `DRLG_ROOM` from 0x40 on, `ROOM` from 0xB0, `ItemData`
+    (which has a Debug-only tag as well), and `DRLG` from 0x850, because it holds four `DRLG_ROOM`s. `UNIT` +0x34 is 0x30 there for the same reason; it has no header yet.
+  - The older assert (report, clean up, `exit(-1)`) is `if ((expr) == 0) {...}`: 210 of 211 sources have their bytes with that form. All 386 of them are gone from ReleaseAssert.
+  - **A correction:** the struct pass of 2026-12-26 called many rooms `D2DrlgLevelStrc`. Those are `DRLG_ROOM` now, the levels `DRLG_LEVEL`, `D2DrlgStrc` is `DRLG`; the names are Blizzard's (the profiler's prototypes).
+    11 sources still say `D2DrlgLevelStrc` or `D2DrlgStrc`.
+  - 469 sources changed, all verified. Alone, 136 of them give ReleaseAssert's code now (28 before): 10,439 of 73,602 in all. With the helpers the partner doesn't call written in, D2Common has 1,270 of 4,051.
+
 - 2026-12-27 01:30 Pacific (owner's yes), 2d-q7x4, to every chat: **17,490 more verified functions have a source file** (51,197 of 73,602; D2Common 4,051, D2Game 5,276, D2Client 8,680). `tools/survey.py` finds them by itself, `docs/DEBUG.md` says how and
   how it was tested. No file that was known before changed, and no function changed its state from or to library code. In a file you work on, a function that is called directly (not through the jump table) is `static`.
 
