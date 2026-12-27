@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409F8660",
+ "target": "UNITS_FreeCollisionPath",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140389360",
+  "0x0000000140389CE0",
+  "0x0000000140391D20",
+  "0x0000000140391DF0",
+  "0x00000001409F8660"
+ ],
+ "imports": {},
+ "source_sha256": "125cdd1ca53ed977f9f815653fa384de0ddad6cac37f8ee9a1e2e91e7c835afa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:32:33",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409D4120",
+ "target": "SKILLS_RefreshSkill",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140382B40",
+  "0x00000001403883C0",
+  "0x000000014038A230",
+  "0x000000014038AFC0",
+  "0x000000014038E5C0",
+  "0x000000014039A190",
+  "0x00000001409D4120",
+  "0x00000001409E57D0",
+  "0x00000001409E5950",
+  "0x00000001409E59F0"
+ ],
+ "imports": {},
+ "source_sha256": "629758d0a55c7e13deec7a24246e84afb2fe066072d3cc05d4ae1d71bacdc1dc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:32:25",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

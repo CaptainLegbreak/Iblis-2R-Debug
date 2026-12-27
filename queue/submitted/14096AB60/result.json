@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014096AB60",
+ "target": "DATATBLS_LoadPropertiesTxt",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140340C30",
+  "0x0000000140382210",
+  "0x00000001403823D0",
+  "0x000000014038BAC0",
+  "0x000000014096AB60",
+  "0x00000001409870E0",
+  "0x0000000140987AA0",
+  "0x000000014098DEB0",
+  "0x000000014098F360"
+ ],
+ "imports": {},
+ "source_sha256": "ae3094de7059f6e3ccc7201295da7006c11590af355339110675fd84443695da",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:32:24",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

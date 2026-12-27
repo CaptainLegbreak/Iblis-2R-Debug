@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409D63C0",
+ "target": "SKILLS_GetLevelRequirementForCharges",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140382B40",
+  "0x00000001403883C0",
+  "0x000000014038A230",
+  "0x000000014038AFC0",
+  "0x000000014038E5C0",
+  "0x000000014039A190",
+  "0x00000001409D63C0"
+ ],
+ "imports": {},
+ "source_sha256": "3287def112bfd5ff6e2bc03885aa2d35877f79e47bdf903cb6494c8fa8f2e710",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:32:27",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

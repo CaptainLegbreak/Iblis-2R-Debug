@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409D9520",
+ "target": "SKILLS_CheckIfCanLeapTo",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140388F80",
+  "0x0000000140389360",
+  "0x0000000140389CE0",
+  "0x0000000140391BE0",
+  "0x0000000140391D20",
+  "0x0000000140391DF0",
+  "0x00000001409D9520",
+  "0x00000001409E5BB0"
+ ],
+ "imports": {},
+ "source_sha256": "89033eef5aa976dcf0c90fbedfadd4bf551e74c20e0d0b84082dec105ebf9ab1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 11:32:28",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}
