@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BF1460",
+ "target": "SKILLS_RemoveStateAndRefreshPassives",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BF1460"
+ ],
+ "imports": {},
+ "source_sha256": "07e1980395e824ff6d14a6e95309d8d9008a79bffda36ea7e710ae397213ea5b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:49:41",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

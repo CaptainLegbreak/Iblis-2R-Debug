@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404B2240",
+ "target": "UNITSND_PlayEventSound",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404B2240"
+ ],
+ "imports": {},
+ "source_sha256": "534edb5952a7358752515b9781e217583db6c49d0e0f8971c8fa60db14f61f94",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:49:28",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

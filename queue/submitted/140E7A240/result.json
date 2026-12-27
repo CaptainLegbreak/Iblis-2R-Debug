@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E7A240",
+ "target": "ITEMS_AssignModernStaffMods",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E7A240"
+ ],
+ "imports": {},
+ "source_sha256": "61c88109adac9778a3fb59670b37cbefea0134468787999e66790d9dd9a4de7f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:49:49",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

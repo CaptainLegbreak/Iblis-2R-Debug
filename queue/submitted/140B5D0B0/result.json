@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B5D0B0",
+ "target": "DRLGMAZE_ScanReplaceSpecialPreset",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B5D0B0",
+  "0x0000000140B61140"
+ ],
+ "imports": {},
+ "source_sha256": "8a8f5b3cb8cdab2f55200711ded30e4f6571fcf5744ac21cacc80895cef37490",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:49:39",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

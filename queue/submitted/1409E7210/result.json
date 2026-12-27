@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409E7210",
+ "target": "PATH_AllocDynamicPath",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140335550",
+  "0x000000014033B950",
+  "0x00000001409E7210",
+  "0x00000001409F2400",
+  "0x00000001409F24A0"
+ ],
+ "imports": {},
+ "source_sha256": "cfea35d5170914e1ffd04db8c2e57ab7d888ba2f7ee801451555158849db2ede",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 23:49:34",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

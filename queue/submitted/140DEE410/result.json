@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DEE410",
+ "target": "D2GAME_SUNITMSG_FreeUnitMessages",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DEE410"
+ ],
+ "imports": {},
+ "source_sha256": "8f1962b7bc776eb369261cefa33180f689a1145073e1a80744223568f0571265",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:49:45",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

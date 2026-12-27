@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C18790",
+ "target": "MONSTERMODE_DropTreasure",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C18790",
+  "0x0000000140C1DA60",
+  "0x0000000140C1DAE0",
+  "0x0000000140C1DB60"
+ ],
+ "imports": {},
+ "source_sha256": "aac0bd1d2bf96edbbd3dce455ba4436e78e808f21ac92c225c22835e5057e1a8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 23:49:42",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

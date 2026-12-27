@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DCF0F0",
+ "target": "PLRSAVE2_ReadCorpses",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DCF0F0"
+ ],
+ "imports": {},
+ "source_sha256": "407bc9086ddc63fc33d207008d39511125299e128646d393d7589caa4888d0a8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:49:45",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C8F4B0",
+ "target": "LEVEL_WarpUnit",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C8F4B0",
+  "0x0000000140C93900",
+  "0x0000000140C93DD0"
+ ],
+ "imports": {},
+ "source_sha256": "5f0b2c37989d228fdcb1603703152bfadc028e16ff9bbe6dfd98b47971ee3722",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 23:49:44",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

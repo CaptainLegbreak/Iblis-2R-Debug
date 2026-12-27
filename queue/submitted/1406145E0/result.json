@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406145E0",
+ "target": "MONSTER_HandleMonsterEvent",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001406145E0"
+ ],
+ "imports": {},
+ "source_sha256": "b7268492a0f8523cd54af6128850271e1f3b1f00ccb165b6e7b7bd66ed6934a6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:49:29",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}
