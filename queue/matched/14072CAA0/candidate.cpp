@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct D2SkillsTxt;
@@ -23,16 +25,15 @@ struct Object_14057F5D0
     char _unk0x44[0x5C];
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int sub_0000000140704960(UNIT*, int*, int*);   // 0x0000000140704960
 int sub_000000014089F2E0(UNIT*, int);   // 0x000000014089F2E0
-int sub_00000001409E7B60(void*, void*, int, int);   // 0x00000001409E7B60
+int PATH_CalculatePath(void*, void*, int, int);   // 0x00000001409E7B60
 int sub_00000001409E9480(void*, int);   // 0x00000001409E9480
-// iblis: differs this caller does not show the class behind the pointer
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
+// iblis: differs the types here are placeholders, and the code is the same
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 
@@ -71,6 +72,6 @@ int sub_000000014072CAA0(UNIT* pArg1, int nArg2, int nArg3)
     if (!pLocal6)
         return 0;
     sub_00000001409E9480(pLocal6, 14);
-    sub_00000001409E7B60(pLocal6, pLocal5, 0, 1);
+    PATH_CalculatePath(pLocal6, pLocal5, 0, 1);
     return 1;
 }

@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct Object_1407080E0;
 struct Object_1407080E0_1;
@@ -30,21 +32,15 @@ struct Record_1400C5F30
     unsigned char an24[1];                  // 0x24
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 int sub_00000001403690C0();   // 0x00000001403690C0
 void* sub_000000014036B3B0();   // 0x000000014036B3B0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_000000014039F820(void*, void*, int);   // 0x000000014039F820
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-int sub_0000000140708050(void*, void*);   // 0x0000000140708050
+// iblis: differs the types here are placeholders, and the code is the same
+int SKILLS_IsAlliedUnit(void*, void*);   // 0x0000000140708050
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 int sub_00000001409A1EA0(void*, int, int, int, ...);   // 0x00000001409A1EA0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 int sub_00000001409F4750(void*);   // 0x00000001409F4750
 int sub_00000001409F47B0(void*);   // 0x00000001409F47B0
@@ -54,9 +50,11 @@ int sub_00000001409F6B20(UNIT*);   // 0x00000001409F6B20
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_00000001409FDE50(UNIT*, UNIT*, int, int*);   // 0x00000001409FDE50
 int sub_0000000140A36AA0(void*, void*, void*, int);   // 0x0000000140A36AA0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140ADBC60(UNIT*);   // 0x0000000140ADBC60
 int sub_0000000140ADBD30(Object_140ADBD30*, UNIT*);   // 0x0000000140ADBD30
 int sub_0000000140ADC020(void*);   // 0x0000000140ADC020
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001407080E0
 int sub_00000001407080E0(UNIT* pArg1, UNIT* pArg2, int nArg3)
@@ -107,7 +105,7 @@ int sub_00000001407080E0(UNIT* pArg1, UNIT* pArg2, int nArg3)
             return 0;
         nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp", 505);
         nLocal4 = UnitGetGameVersion((UNIT const*)pArg1);
-        ptMissile = sub_00000001403A81B0(nLocal4, nLocal1);
+        ptMissile = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal4, nLocal1));
 #line 506 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp"
         D2_ASSERT(ptMissile);
         if (!ptMissile || ptMissile->an24[0] & gdwBitMasks[1])
@@ -128,13 +126,13 @@ int sub_00000001407080E0(UNIT* pArg1, UNIT* pArg2, int nArg3)
         return 0;
     if (nArg3 & 0x10000)
     {
-        if (!sub_0000000140708050(pArg1, pArg2))
+        if (!SKILLS_IsAlliedUnit(pArg1, pArg2))
             return 0;
         if (UnitGetType(pArg2) == 1)
         {
             int nLocal5 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp", 544);
             unsigned char nLocal6 = UnitGetGameVersion((UNIT const*)pArg1);
-            Object_1407080E0* pLocal7 = (Object_1407080E0*)sub_00000001403A85A0(nLocal6, nLocal5);
+            Object_1407080E0* pLocal7 = (Object_1407080E0*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal6, nLocal5));
             if (!pLocal7 || pLocal7->an3C[1] & gdwBitMasks[0])
                 return 0;
         }

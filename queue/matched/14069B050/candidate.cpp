@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2ClientGlobalsStrc;
 struct Object_1415B66B0;
@@ -51,7 +54,6 @@ struct Object_14069B050_7
     long long _unk0x00[34];
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern void* g_0000000149973EA0;   // 0x0000000149973EA0
 D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 void* sub_0000000140335550(void*, void*);   // 0x0000000140335550
@@ -59,9 +61,6 @@ int sub_0000000140367E00();   // 0x0000000140367E00
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 int sub_0000000140488590(char(&)[0x104], char const*, ...);   // 0x0000000140488590
 int sub_0000000140511470_GetPetClassId(int);   // 0x0000000140511470
-void* sub_0000000140512730(unsigned char, int);   // 0x0000000140512730
-// iblis: differs the caller takes 8 bytes
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void* sub_00000001415B66B0(Object_1415B66B0*, void*);   // 0x00000001415B66B0
 bool sub_00000001415B6E30(Object_1415B6E30*);   // 0x00000001415B6E30
 
@@ -69,7 +68,7 @@ bool sub_00000001415B6E30(Object_1415B6E30*);   // 0x00000001415B6E30
 int sub_000000014069B050(Object_14069B050_5* pArg1, int nArg2, int nArg3, Object_14069B050_1* pArg4, Object_14069B050_4* pArg5)
 {
     unsigned char nLocal1 = sub_000000014039CEC0(sub_0000000140367E00()) ? UnitGetGameVersion((UNIT const*)sub_000000014039CEC0(sub_0000000140367E00())) : ((Object_14069B050*)GetGlobalInitParams())->n9CF;
-    Object_14069B050_2* pLocal2 = (Object_14069B050_2*)sub_0000000140512730(nLocal1, nArg2);
+    Object_14069B050_2* pLocal2 = (Object_14069B050_2*)((void*)sub_0000000140512730(nLocal1, nArg2));
     if (!pLocal2)
     {
         return -1;

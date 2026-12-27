@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct Object_14057F5D0;
 struct Record_1400C5F30;
@@ -33,18 +35,15 @@ struct Record_1400C5F30
 
 extern int g_0000000145C59658[];   // 0x0000000145C59658
 extern int g_0000000145C59680[];   // 0x0000000145C59680
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140628810
 int sub_0000000140628810(UNIT* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Record_1400C5F30* pLocal2 = sub_00000001403A81B0(nLocal1, nArg3);
+    Record_1400C5F30* pLocal2 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal1, nArg3));
     if (!pLocal2)
         return 0;
     Object_14057F5D0 tLocal3;

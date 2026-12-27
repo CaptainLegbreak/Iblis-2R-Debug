@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SeedStrc;
 struct Object_140710010;
@@ -13,14 +16,11 @@ struct Object_140710010
     unsigned char an10[1];                  // 0x10
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 void sub_000000014053BCA0(void*, int, int, int, int, int, int);   // 0x000000014053BCA0
-void* sub_000000014070C680(unsigned char, int);   // 0x000000014070C680
-void STATES_ToggleState(void*, int, int);   // 0x00000001409D1BD0
+void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 int sub_00000001409D2360(unsigned char, int);   // 0x00000001409D2360
 int sub_00000001409D25F0(void*);   // 0x00000001409D25F0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int sub_0000000140B2BD10(unsigned char, int);   // 0x0000000140B2BD10
 
@@ -28,7 +28,7 @@ int sub_0000000140B2BD10(unsigned char, int);   // 0x0000000140B2BD10
 void sub_0000000140710010(UNIT* pArg1, int nArg2)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_140710010* pLocal2 = (Object_140710010*)sub_000000014070C680(nLocal1, nArg2);
+    Object_140710010* pLocal2 = (Object_140710010*)((void*)sub_000000014070C680(nLocal1, nArg2));
     if (!pLocal2)
         return;
     if (pLocal2->an10[4] & gdwBitMasks[4])
@@ -57,10 +57,10 @@ void sub_0000000140710010(UNIT* pArg1, int nArg2)
     }
     if (nLocal6 != 0)
     {
-        STATES_ToggleState(pArg1, nArg2, 0);
+        SKILLS_GetPassiveState(pArg1, nArg2, 0);
         if (sub_00000001409D25F0(pArg1))
             nLocal3 = -1;
-        STATES_ToggleState(pArg1, nArg2, 1);
+        SKILLS_GetPassiveState(pArg1, nArg2, 1);
     }
     if (nLocal3 != -1)
     {

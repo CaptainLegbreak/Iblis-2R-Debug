@@ -1,11 +1,12 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2DynamicPathStrc;
 struct D2SeedStrc;
 struct UNIT;
 
-unsigned long long sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs eight bytes of the result are used here
 void* sub_000000014061BDA0(UNIT*, int, int, int, int, int, int, int, int);   // 0x000000014061BDA0
 bool PATH_GetDirection(void*);   // 0x00000001409E8A50
 // iblis: differs the types here are placeholders, and the code is the same
@@ -23,10 +24,10 @@ int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 int sub_000000014062DEE0(UNIT* pArg1, void* pArg2)
 {
     D2SeedStrc* pLocal1 = UNITS_GetSeed(pArg1);
-    if ((int)sub_0000000140491090(pLocal1, 2) > 0)
+    if ((int)((unsigned long long)sub_0000000140491090((D2SeedStrc*)pLocal1, 2)) > 0)
         return 1;
     int nLocal2 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x18F4);
-    int nLocal3 = nLocal2 + (int)sub_0000000140491090(pLocal1, 2) + 1;
+    int nLocal3 = nLocal2 + (int)((unsigned long long)sub_0000000140491090((D2SeedStrc*)pLocal1, 2)) + 1;
     int nLocal4 = GetUnitCastId(pArg1);
     int nLocal5 = sub_0000000140AF0030(pArg1);
     int nLocal6 = sub_0000000140AF0260(pArg1);

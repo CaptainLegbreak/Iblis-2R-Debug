@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -36,16 +38,12 @@ struct Object_140718460_1
     char _unk0x78[0x28];
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
 // iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int sub_0000000140704960(UNIT*, int*, int*);   // 0x0000000140704960
 int sub_000000014089F2E0(UNIT*, int);   // 0x000000014089F2E0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 int sub_0000000140AE7590(unsigned char, void*, unsigned int, int, int);   // 0x0000000140AE7590
 extern "C" void* memset(void*, int, unsigned long long);

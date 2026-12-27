@@ -1,6 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 
+#include "D2Common/CmnAccess.h"
+
 struct Object_14069BC70;
 struct Object_14069BFF0;
 struct Object_14069C370_3;
@@ -78,16 +80,14 @@ void sub_00000001404035B0(int, unsigned char);   // 0x00000001404035B0
 void sub_00000001404035E0(int, unsigned char);   // 0x00000001404035E0
 int sub_000000014050C160(UNIT*);   // 0x000000014050C160
 int RosterPetsHasPets(void*);   // 0x0000000140511260
-void* sub_0000000140512730(unsigned char, int);   // 0x0000000140512730
-// iblis: differs the caller takes 8 bytes
 bool sub_000000014069B6C0(void*);   // 0x000000014069B6C0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014069BC70(Object_14069BC70*);   // 0x000000014069BC70
 bool sub_000000014069BFF0(Object_14069BFF0*, int, unsigned char);   // 0x000000014069BFF0
 unsigned char sub_000000014069C370(Object_14069C370_3*, int);   // 0x000000014069C370
 void* sub_000000014069DD90(void*, void*);   // 0x000000014069DD90
 void* sub_000000014069DE00(void*);   // 0x000000014069DE00
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void Update_1415B02A0(Object_1415B02A0_1*);   // 0x00000001415B02A0
 
 // 0x000000014069A200
@@ -139,7 +139,7 @@ void sub_000000014069A200(Object_14069A200* pArg1)
     int nLocal10 = 0;
     for (; nLocal10 < DataTablesGetNumPetTypes(nLocal7); ++nLocal10)
     {
-        Object_14069A200_1* pLocal11 = (Object_14069A200_1*)sub_0000000140512730(nLocal7, nLocal10);
+        Object_14069A200_1* pLocal11 = (Object_14069A200_1*)((void*)sub_0000000140512730(nLocal7, nLocal10));
         if (pLocal11 && pLocal11->n12 && pArg1->n1D0 < pArg1->n16C)
         {
             if (pLocal11->n12 == 3)

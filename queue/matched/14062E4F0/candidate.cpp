@@ -1,5 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct Object_14057F5D0;
@@ -30,22 +33,22 @@ struct Record_1400C5F30
 };
 
 float sub_0000000140369130();   // 0x0000000140369130
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-unsigned long long sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs eight bytes of the result are used here
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
-void sub_00000001405F1200(void*, int, int, int);   // 0x00000001405F1200
+void GFXUTIL_SetMotionVectorA(void*, int, int, int);   // 0x00000001405F1200
 void sub_00000001405F1270(void*, int, int, int, int);   // 0x00000001405F1270
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001405F1790(void*, float);   // 0x00000001405F1790
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409D1500(void*, void*);   // 0x00000001409D1500
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 void sub_0000000140ADCE90(void*, void*, void*);   // 0x0000000140ADCE90
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AE7410(unsigned char, void*, void*, int, int, int);   // 0x0000000140AE7410
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
 int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
@@ -69,15 +72,15 @@ void sub_000000014062E4F0(UNIT* pArg1, UNIT* pArg2, int nArg3)
     tLocal1.n40 = sub_0000000140AF0030(pArg2);
     tLocal1.n68 = GetUnitCastId(pArg1);
     int nLocal6 = UnitGetGameX(pArg2);
-    tLocal1.n24 = nLocal6 + (int)sub_0000000140491090(UNITS_GetSeed(pArg2), 20) - 10;
+    tLocal1.n24 = nLocal6 + (int)((unsigned long long)sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 20)) - 10;
     int nLocal7 = UnitGetGameY(pArg2);
-    tLocal1.n28 = nLocal7 + (int)sub_0000000140491090(UNITS_GetSeed(pArg2), 20) - 10;
+    tLocal1.n28 = nLocal7 + (int)((unsigned long long)sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 20)) - 10;
     tLocal1.n78 = 2;
     pLocal3 = sub_000000014061AB90(&tLocal1, 0);
     if (!pLocal3)
         return;
     unsigned char nLocal8 = UnitGetGameVersion((UNIT const*)pArg1);
-    pLocal2 = sub_00000001403A81B0(nLocal8, nArg3);
+    pLocal2 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal8, nArg3));
     (void)(sub_0000000140AE7410(nLocal8, pLocal3, pArg1, pLocal2->nBC, nArg3, tLocal1.n40) == 25 || (_wassert((wchar_t const*)L"SHENK_CATAPULT_FRAMES == MissileEvalValue(ver, hMissile, hUnit, ptStats->wRangeCalc, eMissile, tMissile.nLevel)", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x1998), 0));
     int nLocal9 = nLocal4 * -25;
     int nLocal10 = nLocal5 * -25;
@@ -85,7 +88,7 @@ void sub_000000014062E4F0(UNIT* pArg1, UNIT* pArg2, int nArg3)
     int nLocal12 = nLocal5;
     sub_00000001409D1500(&nLocal9, &nLocal10);
     sub_00000001409D1500(&nLocal11, &nLocal12);
-    sub_00000001405F1200(pLocal3, nLocal9, nLocal10, 400);
+    GFXUTIL_SetMotionVectorA(pLocal3, nLocal9, nLocal10, 400);
     sub_00000001405F1270(pLocal3, nLocal11, nLocal12, -16, 1);
     sub_00000001405F1790(pLocal3, sub_0000000140369130());
 }

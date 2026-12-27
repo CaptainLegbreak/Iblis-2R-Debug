@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct Object_14057F5D0;
@@ -37,20 +39,16 @@ struct D2SkillsTxt
     short an166[1];                         // 0x166
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014039F820(void*, void*, int);   // 0x000000014039F820
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumOverlays(unsigned char);   // 0x0000000140506D40
 void sub_000000014053BCA0(void*, int, int, int, int, int, int);   // 0x000000014053BCA0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 
 // 0x0000000140719980
 int sub_0000000140719980(int nArg1, UNIT* pArg2, UNIT* pArg3, void* pArg4, int nArg5, int nArg6, int nArg7)
@@ -65,7 +63,7 @@ int sub_0000000140719980(int nArg1, UNIT* pArg2, UNIT* pArg3, void* pArg4, int n
     if (!sub_000000014039F820(pArg2, pLocal1, -1))
         return 0;
     unsigned char ver = UnitGetGameVersion((UNIT const*)pArg2);
-    Record_1400C5F30* pLocal2 = sub_00000001403A81B0(ver, UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsSor.cpp", 844));
+    Record_1400C5F30* pLocal2 = ((Record_1400C5F30*)DataTables_GetMissileTxt(ver, UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsSor.cpp", 844)));
     if (!(pLocal2->an24[1] & gdwBitMasks[1]))
         return 0;
     int nLocal3 = nArg5;

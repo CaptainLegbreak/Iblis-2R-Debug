@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillStrc;
 struct Object_14051F280;
@@ -15,8 +18,6 @@ struct Object_140731360
 
 bool sub_0000000140336790();   // 0x0000000140336790
 unsigned int sub_000000014039CF70(UNIT*);   // 0x000000014039CF70
-short sub_00000001403A8E10(unsigned char, int);   // 0x00000001403A8E10
-int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
 int sub_00000001404B02C0(UNIT*, int);   // 0x00000001404B02C0
 void* sub_000000014051D4C0();   // 0x000000014051D4C0
 void sub_000000014051F280(Object_14051F280*, int, int, int);   // 0x000000014051F280
@@ -29,8 +30,6 @@ void sub_00000001407311C0(UNIT*, int, int);   // 0x00000001407311C0
 int sub_00000001409A27E0(UNIT*, int, int);   // 0x00000001409A27E0
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void UNITS_SetSequenceSpeed(UNIT*, int);   // 0x00000001409F5560
 void sub_00000001409F9160(UNIT*, int);   // 0x00000001409F9160
 // iblis: differs the types here are placeholders, and the code is the same

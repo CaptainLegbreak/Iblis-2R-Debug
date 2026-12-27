@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillStrc;
 struct Object_1407210D0;
@@ -24,8 +27,6 @@ struct D2SkillsTxt
     short n00;                          // 0x00
 };
 
-short sub_00000001403A8E10(unsigned char, int);   // 0x00000001403A8E10
-int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
 void GFXUTIL_SetMotionVectorA(void*, int, int, int);   // 0x00000001405F1200
 void* sub_00000001407210D0(Object_1407210D0*);   // 0x00000001407210D0
 void sub_0000000140721CC0(void*, void*);   // 0x0000000140721CC0
@@ -39,8 +40,6 @@ void sub_00000001407316C0(void*, D2SkillStrc*);   // 0x00000001407316C0
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 void sub_00000001409D5F20(D2SkillStrc*, int);   // 0x00000001409D5F20
 int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void UNITS_SetSequenceSpeed(UNIT*, int);   // 0x00000001409F5560
 void* sub_0000000140A2E750();   // 0x0000000140A2E750
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450

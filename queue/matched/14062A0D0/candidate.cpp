@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2SeedStrc;
 struct Object_14057F5D0;
@@ -26,12 +28,12 @@ struct Object_14057F5D0
 
 extern int g_0000000145C59BB0[];   // 0x0000000145C59BB0
 extern int g_0000000145C59C10[];   // 0x0000000145C59C10
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 void* MISSILE_SubmitMissileRequest(void*, int, int, int, int, int, int, int, int);   // 0x000000014061BCA0
 int sub_00000001409A27E0(void*, int, int);   // 0x00000001409A27E0
 // iblis: differs this caller does not show the class behind the pointer

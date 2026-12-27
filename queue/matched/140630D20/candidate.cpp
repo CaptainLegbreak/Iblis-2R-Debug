@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_1409F3E10;
 struct Record_1400C5F30;
@@ -11,17 +14,14 @@ struct Record_1400C5F30
     int an90[1];                            // 0x90
 };
 
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void sub_000000014061A920(void*, int, int, int, int);   // 0x000000014061A920
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(Object_1409F3E10*, void*, int);   // 0x00000001409F3E10
-// iblis: differs the function keeps 3 parameters
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140630D20
 int sub_0000000140630D20(UNIT* pArg1, void* pArg2)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Record_1400C5F30* pLocal2 = sub_00000001403A81B0(nLocal1, UnitGetClassEx((Object_1409F3E10*)pArg1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x1CF1));
+    Record_1400C5F30* pLocal2 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal1, UnitGetClassEx((UNIT*)((Object_1409F3E10*)pArg1), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp"), 0x1CF1)));
     if (!pLocal2 || pLocal2->an4E[0] < 0)
         return 1;
     int nLocal3 = pLocal2->an90[0] < 1 ? 1 : pLocal2->an90[0];

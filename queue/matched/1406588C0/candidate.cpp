@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "Fog/NarrowCast.h"
 
 struct Object_1406588C0;
 struct Object_1406588C0_1;
@@ -32,17 +35,17 @@ struct Object_1406588C0
 struct UNIT
 {
     char _unk0x00[0x4];
-    int dwClassId;                          // 0x04
+    int nClass;                          // 0x04
     char _unk0x08[0x4];
-    unsigned int dwAnimMode;                // 0x0C
-    Object_1406588C0** pMonsterData;        // 0x10
+    unsigned int dwMode;                // 0x0C
+    Object_1406588C0** uTypeData;        // 0x10
 };
 
-int sub_0000000140382210(void*);   // 0x0000000140382210
 void sub_00000001403A02E0(void*);   // 0x00000001403A02E0
 int sub_00000001403A0330(UNIT*, int);   // 0x00000001403A0330
 int sub_00000001403D26B0(void*);   // 0x00000001403D26B0
 void sub_00000001404B0A10(void*);   // 0x00000001404B0A10
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014053BCA0(void*, int, int, int, int, int, int);   // 0x000000014053BCA0
 int sub_000000014053CA60(void*, int);   // 0x000000014053CA60
 void sub_00000001406579E0(UNIT*, unsigned short, unsigned char, unsigned char, unsigned char);   // 0x00000001406579E0
@@ -56,27 +59,27 @@ void UNITS_FreeCollisionPath(UNIT*);   // 0x00000001409F8660
 // 0x00000001406588C0
 void sub_00000001406588C0(UNIT* pArg1, Object_1406588C0_1* pArg2)
 {
-    Object_1406588C0* pLocal1 = *pArg1->pMonsterData;
+    Object_1406588C0* pLocal1 = *pArg1->uTypeData;
     if (pLocal1->nFA)
     {
-        int nLocal2 = sub_0000000140382210((void*)pArg2->n08);
-        int nLocal3 = sub_0000000140382210(pArg2->p00);
+        int nLocal2 = sub_0000000140382210((unsigned long long)((void*)pArg2->n08));
+        int nLocal3 = sub_0000000140382210((unsigned long long)pArg2->p00);
         sub_00000001406585A0(pArg1, nLocal3, nLocal2);
     }
     else
     {
         sub_00000001403A0330(pArg1, sub_00000001403D26B0((void*)pArg2->n08));
         sub_000000014053CA60(pArg1, 0);
-        if (pLocal1->n160 && (pArg1->dwClassId == 354 || pArg1->dwClassId == 355 || pArg1->dwClassId == 397 || pArg1->dwClassId == 405 || pArg1->dwClassId == 407 || pArg1->dwClassId == 406 || pArg1->dwClassId == 356) && !UnitGetMode((UNIT const*)pArg1))
+        if (pLocal1->n160 && (pArg1->nClass == 354 || pArg1->nClass == 355 || pArg1->nClass == 397 || pArg1->nClass == 405 || pArg1->nClass == 407 || pArg1->nClass == 406 || pArg1->nClass == 356) && !UnitGetMode((UNIT const*)pArg1))
             sub_000000014053BCA0(pArg1, 71, 3, 0, 0, 0, 0);
-        sub_00000001409F4720(pArg1, pLocal1->an85[(unsigned long long)pArg1->dwAnimMode]);
-        if (!pLocal1->anE0[(unsigned long long)pArg1->dwAnimMode])
+        sub_00000001409F4720(pArg1, pLocal1->an85[(unsigned long long)pArg1->dwMode]);
+        if (!pLocal1->anE0[(unsigned long long)pArg1->dwMode])
             UNITS_FreeCollisionPath(pArg1);
-        if (pLocal1->anF1[(unsigned long long)pArg1->dwAnimMode] == 1)
+        if (pLocal1->anF1[(unsigned long long)pArg1->dwMode] == 1)
             sub_00000001409F44F0(pArg1, 1);
         sub_00000001406579E0(pArg1, (unsigned short)pLocal1->anD0[pArg2->n08], pLocal1->n124, pLocal1->n125, pLocal1->n126);
     }
     sub_00000001404B0A10(pArg1);
     sub_00000001403A02E0(pArg1);
-    sub_00000001409F4840(pArg1, !pLocal1->anD8[(unsigned long long)pArg1->dwAnimMode] ? 1 : 0);
+    sub_00000001409F4840(pArg1, !pLocal1->anD8[(unsigned long long)pArg1->dwMode] ? 1 : 0);
 }

@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2DynamicPathStrc;
 struct D2SeedStrc;
@@ -53,13 +57,9 @@ struct Object_14062C9F0_2
 };
 
 extern char g_0000000145C59C70[];   // 0x0000000145C59C70
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014048E7B0(int, unsigned int, int, int);   // 0x000000014048E7B0
-void* sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
-// iblis: differs the caller takes 8 bytes
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void GFXUTIL_SetMotionVectorA(void*, int, int, int);   // 0x00000001405F1200
 void sub_00000001405F1270(UNIT*, int, int, int, int);   // 0x00000001405F1270
@@ -154,8 +154,8 @@ void MISSILE_CltDoSpreadSpawn(void* pArg1, float fArg2)
         tLocal15.pA8 = pLocal2;
         tLocal15.nC4 = nLocal18;
         tLocal15.nC8 = nLocal19;
-        tLocal15.nCC = nLocal18 + (int)(long long)sub_0000000140491090((D2SeedStrc*)pLocal3, 5) + 1;
-        tLocal15.nD0 = nLocal19 + (int)(long long)sub_0000000140491090((D2SeedStrc*)pLocal3, 10) - 5;
+        tLocal15.nCC = nLocal18 + (int)(long long)((void*)sub_0000000140491090((D2SeedStrc*)pLocal3, 5)) + 1;
+        tLocal15.nD0 = nLocal19 + (int)(long long)((void*)sub_0000000140491090((D2SeedStrc*)pLocal3, 10)) - 5;
         tLocal15.nDC = sub_0000000140AF0260((UNIT*)pArg1);
         tLocal15.nE0 = sub_0000000140AF0030((UNIT*)pArg1);
         tLocal15.n108 = GetUnitCastId((UNIT*)pArg1);

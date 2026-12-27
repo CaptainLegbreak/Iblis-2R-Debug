@@ -1,11 +1,13 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-void sub_00000001405F1200(void*, int, int, int);   // 0x00000001405F1200
+void GFXUTIL_SetMotionVectorA(void*, int, int, int);   // 0x00000001405F1200
 void sub_00000001405F1270(void*, int, int, int, int);   // 0x00000001405F1270
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014061BCA0(void*, int, int, int, int, int, int, int, int);   // 0x000000014061BCA0
 void* sub_0000000140705260(UNIT*, int, int, int, int);   // 0x0000000140705260
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
@@ -38,12 +40,12 @@ int sub_000000014071E8A0(UNIT* pArg1, int nArg2, int nArg3)
         sub_00000001405F1270(pLocal10, 0, 0, 15, 1);
     if (pLocal1)
     {
-        sub_00000001405F1200(pLocal1, 0, 0, 0x15F9);
+        GFXUTIL_SetMotionVectorA(pLocal1, 0, 0, 0x15F9);
         sub_00000001405F1270(pLocal1, 0, 0, -25, 1);
     }
     if (pLocal2)
     {
-        sub_00000001405F1200(pLocal2, 0, 0, 0x15F9);
+        GFXUTIL_SetMotionVectorA(pLocal2, 0, 0, 0x15F9);
         sub_00000001405F1270(pLocal2, 0, 0, -25, 1);
     }
     int nLocal19 = 128;

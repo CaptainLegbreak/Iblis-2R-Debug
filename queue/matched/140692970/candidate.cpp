@@ -1,6 +1,8 @@
 // iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include <initializer_list>
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct D2SuperUniquesTxt;
@@ -86,8 +88,6 @@ struct Object_140692970_7
 };
 
 extern char g_0000000145C6D318[];   // 0x0000000145C6D318
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int sub_0000000140610AD0(void*);   // 0x0000000140610AD0
 unsigned short sub_00000001406927F0(int);   // 0x00000001406927F0
 unsigned short sub_00000001406928F0(void*);   // 0x00000001406928F0
@@ -96,8 +96,6 @@ void* sub_0000000140696140(void*);   // 0x0000000140696140
 void* sub_00000001406968F0(void*, void*);   // 0x00000001406968F0
 void sub_0000000140696980(void*, void*, void*);   // 0x0000000140696980
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
 bool MonsterUniqueTestFlag(UNIT*, unsigned short);   // 0x0000000140A80620
@@ -152,7 +150,7 @@ void MONUNIQUE_SetMonsterHoverName(void* pArg1, int nArg2, int nArg3)
                 break;
             }
         }
-        D2MonStatsTxt* pLocal5 = (D2MonStatsTxt*)sub_00000001403A85A0(nValue00, nValue04);
+        D2MonStatsTxt* pLocal5 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nValue00, nValue04));
         sub_0000000140ADD940((UNIT*)pArg1, 0x2B40, ((Object_140692970_3*)g_0000000145C6D318)[nValue10].n04, pLocal5->n36, 0);
         return;
     }

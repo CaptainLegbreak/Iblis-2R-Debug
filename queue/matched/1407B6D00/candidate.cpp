@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct Object_1407B6D00;
 struct Object_1407B6D00_1;
@@ -17,14 +19,12 @@ struct Object_1407B6D00
 extern UNIT* player;   // 0x0000000149E8DDE0
 extern UNIT* npc;   // 0x0000000149E8DDF0
 extern int g_0000000149E8DDFC;   // 0x0000000149E8DDFC
-void* sub_0000000140335370(void*);   // 0x0000000140335370
+void* Allocator_143E5C680(void*);   // 0x0000000140335370
 float sub_000000014036A8A0(void*);   // 0x000000014036A8A0
 // iblis: differs its verified types are not declared in this unit
-void* sub_0000000140383FB0_Arg(void*, void*, void*);   // 0x0000000140383FB0
-// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
+void* Object_140383FB0(void*, void*, void*);   // 0x0000000140383FB0
 int sub_0000000140488590(void*, void*, ...);   // 0x0000000140488590
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140580220();   // 0x0000000140580220
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
@@ -47,5 +47,5 @@ void sub_00000001407B6D00(void* pArg1)
     Object_1407B6D00_1 tLocal5;
     Object_1407B6D00_1* pLocal6 = &tLocal5;
     unsigned char nLocal7;
-    sub_000000014036A8A0(sub_0000000140383FB0_Arg(pLocal6, &tLocal4, sub_0000000140335370(&nLocal7)));
+    sub_000000014036A8A0(Object_140383FB0(pLocal6, &tLocal4, Allocator_143E5C680(&nLocal7)));
 }

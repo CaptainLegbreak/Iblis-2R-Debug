@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 struct Object_140713220;
@@ -37,10 +40,7 @@ struct Object_140713220_4
     void* p18;                          // 0x18
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-extern int g_00000001460164C0[];   // 0x00000001460164C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
+extern int g_adwInvertedBits[];   // 0x00000001460164C0
 
 // 0x0000000140713220
 void sub_0000000140713220(Object_140713220* pArg1, Object_140713220_3* pArg2, void* pArg3)
@@ -63,7 +63,7 @@ void sub_0000000140713220(Object_140713220* pArg1, Object_140713220_3* pArg2, vo
         }
         else
         {
-            nLocal4 = (pArg1->n00 &= ((int*)g_00000001460164C0)[3]);
+            nLocal4 = (pArg1->n00 &= ((int*)g_adwInvertedBits)[3]);
         }
         if (!pArg2->p10)
         {

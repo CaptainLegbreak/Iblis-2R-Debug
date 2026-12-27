@@ -1,5 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2DynamicPathStrc;
 struct D2SeedStrc;
@@ -20,13 +23,12 @@ struct D2SkillsTxt
 
 extern int g_0000000145C80040[];   // 0x0000000145C80040
 int sub_0000000140369110();   // 0x0000000140369110
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int sub_0000000140704960(UNIT*, int*, int*);   // 0x0000000140704960
 void sub_000000014071F750(void*, int, void*, int, int, int, int, unsigned char, int);   // 0x000000014071F750
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409EAAD0(void*, int, int, int);   // 0x00000001409EAAD0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
+// iblis: differs the types here are placeholders, and the code is the same
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
@@ -60,7 +62,7 @@ int sub_000000014071C680(UNIT* pArg1, int nArg2, int nArg3)
     D2DynamicPathStrc* pLocal8 = sub_00000001409F41F0(pArg1);
     sub_00000001409EAAD0(pLocal8, nLocal7, nLocal6, 0);
     int nLocal9 = nMissile1;
-    if (nLocal3 > 0 && sub_0000000140491090(UNITS_GetSeed(pArg1), 2))
+    if (nLocal3 > 0 && sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg1)), 2))
         nLocal9 = nLocal3;
     sub_000000014071F750(pArg1, nLocal9, &g_0000000145C80040[0], nLocal4, nLocal5, nArg2, nArg3, 0, pLocal1->n20);
     ++pLocal1->n20;

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2CoordStrc;
 struct D2DynamicPathStrc;
@@ -11,15 +14,11 @@ struct D2SkillsTxt
     unsigned short a140[1];
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void sub_00000001403A02E0(void*);   // 0x00000001403A02E0
 void* sub_000000014061BDA0(UNIT*, int, int, int, int, int, int, int, int);   // 0x000000014061BDA0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int RoomGetLevelID(void*);   // 0x000000014090C630
 unsigned char sub_00000001409A5C40(unsigned char, int);   // 0x00000001409A5C40
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void sub_00000001409F4720(UNIT*, int);   // 0x00000001409F4720
 void UNITS_SetUnitFlag04(UNIT*, int);   // 0x00000001409F4780

@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2StatListStrc;
 struct D2UnitStrc;
@@ -15,12 +17,10 @@ struct Object_14070C850
     short n26;                              // 0x26
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 int sub_000000014039ED60(void*);   // 0x000000014039ED60
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001403A8B00(void*, void*);   // 0x00000001403A8B00
 void* sub_0000000140601530(int, UNIT*, int, int, unsigned char);   // 0x0000000140601530
-void* sub_000000014070C680(unsigned char, int);   // 0x000000014070C680
 void sub_000000014070FE40(UNIT*);   // 0x000000014070FE40
 void sub_0000000140710010(void*, int);   // 0x0000000140710010
 // iblis: differs the types here are placeholders, and the code is the same
@@ -34,8 +34,6 @@ int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D2F20(void*);   // 0x00000001409D2F20
 int sub_00000001409D2F70(void*);   // 0x00000001409D2F70
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void sub_00000001409F4060(UNIT*, int);   // 0x00000001409F4060
 void sub_00000001409F4720(UNIT*, int);   // 0x00000001409F4720
@@ -51,7 +49,7 @@ void sub_000000014070C850(UNIT* hUnit, int nArg2)
     if (!hUnit)
         return;
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)hUnit);
-    Object_14070C850* pLocal2 = (Object_14070C850*)sub_000000014070C680(nLocal1, nArg2);
+    Object_14070C850* pLocal2 = (Object_14070C850*)((void*)sub_000000014070C680(nLocal1, nArg2));
     if (!pLocal2)
         return;
     if (pLocal2->an10[5] & gdwBitMasks[0])

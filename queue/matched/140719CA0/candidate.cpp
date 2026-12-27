@@ -1,5 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -21,15 +24,10 @@ struct Object_140719CA0_1
     int n24;                            // 0x24
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 void* sub_000000014061A220(UNIT*, int, int, int, int, int, int, int, int, int);   // 0x000000014061A220
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int sub_000000014089F2E0(UNIT*, int);   // 0x000000014089F2E0
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int sub_0000000140AE7590(unsigned char, void*, unsigned int, int, int);   // 0x0000000140AE7590

@@ -2,6 +2,7 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct D2SkillsTxt;
@@ -31,9 +32,6 @@ struct D2SkillsTxt
 
 extern bool g_0000000145C7FFC0[];   // 0x0000000145C7FFC0
 extern bool g_0000000145C8000C[];   // 0x0000000145C8000C
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* UnitGetEnemy(UNIT*);   // 0x000000014039EF70
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014041DF40(int);   // 0x000000014041DF40
@@ -42,8 +40,6 @@ void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
 // iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 void sub_00000001409E8B60(D2DynamicPathStrc*, unsigned char);   // 0x00000001409E8B60
-// iblis: differs the types here are placeholders, and the code is the same
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 bool sub_00000001409FBDE0(void*, int, int);   // 0x00000001409FBDE0

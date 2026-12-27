@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct Object_14057F5D0;
 struct UNIT;
@@ -21,10 +23,9 @@ struct Object_14057F5D0
     char _unk0x6C[0x34];
 };
 
-int UNITS_GetXPosition(UNIT*);   // 0x0000000140391D20
-int UNITS_GetYPosition(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void sub_0000000140709F30(void*, void*);   // 0x0000000140709F30
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140704C80
 void sub_0000000140704C80(void* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8)
@@ -33,8 +34,8 @@ void sub_0000000140704C80(void* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nA
     sub_000000014057F5D0(&tLocal1);
     memset(&tLocal1, 0, 152);
     tLocal1.n00 = 3;
-    tLocal1.n24 = UNITS_GetXPosition(pArg2);
-    tLocal1.n28 = UNITS_GetYPosition(pArg2);
+    tLocal1.n24 = UnitGetGameX(pArg2);
+    tLocal1.n28 = UnitGetGameY(pArg2);
     tLocal1.p08 = pArg1;
     tLocal1.n20 = nArg3;
     tLocal1.n3C = nArg5;

@@ -1,6 +1,7 @@
 // iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -29,12 +30,10 @@ struct Object_140705C70
     short n160;                         // 0x160
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern int g_00000001499778D4;   // 0x00000001499778D4
 typedef void (*Fn_01499778E0)(void*,int,int);
 extern Fn_01499778E0 g_00000001499778E0[];   // 0x00000001499778E0
 int sub_000000014036B240();   // 0x000000014036B240
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* UnitGetEnemy(void*);   // 0x000000014039EF70
 void sub_000000014053BCA0(void*, int, int, int, int, int, int);   // 0x000000014053BCA0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
@@ -50,8 +49,6 @@ void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
 void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
 // iblis: differs the types here are placeholders, and the code is the same
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 int UnitGetDwGameVersion(UNIT*);   // 0x00000001409F4D90

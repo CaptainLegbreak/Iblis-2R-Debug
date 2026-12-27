@@ -1,15 +1,14 @@
 // iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
+#include "D2Common/CmnAccess.h"
+
 struct D2InventoryStrc;
 struct Object_1409F4B40;
 struct UNIT;
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void sub_00000001406ADB10(void*, const int&, const int&, const int&, const unsigned short&, const unsigned short&, const int&);   // 0x00000001406ADB10
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 int sub_0000000140A40370(UNIT*);   // 0x0000000140A40370
 UNIT* INVENTORY_GetFirstItem(D2InventoryStrc const*);   // 0x0000000140A6F520

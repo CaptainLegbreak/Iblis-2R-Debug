@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 enum
 {
@@ -37,11 +39,9 @@ struct D2SkillStrc
 };
 
 int sub_0000000140367E00();   // 0x0000000140367E00
-void* sub_000000014038E4C0(unsigned char, int);   // 0x000000014038E4C0
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 UNIT* UnitGetEnemy(UNIT*);   // 0x000000014039EF70
 // iblis: differs the types here are placeholders, and the code is the same
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 int sub_0000000140704960(UNIT*, int*, int*);   // 0x0000000140704960
 void sub_0000000140707A60(void*);   // 0x0000000140707A60
 // iblis: differs the types here are placeholders, and the code is the same
@@ -63,9 +63,6 @@ int sub_00000001409E9480(D2DynamicPathStrc*, int);   // 0x00000001409E9480
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E9F90(UNIT*);   // 0x00000001409E9F90
 int sub_00000001409EAE00();   // 0x00000001409EAE00
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int sub_00000001409F6A00(void*, void*);   // 0x00000001409F6A00
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
@@ -111,13 +108,13 @@ int sub_0000000140730010(UNIT* hUnit, int nArg2, int nArg3)
     unsigned char nLocal13 = UnitGetGameVersion((UNIT const*)hUnit);
     if (nLocal8 != 0)
     {
-        D2CharStatsTxt* pLocal14 = (D2CharStatsTxt*)sub_000000014038E4C0(nLocal13, UnitGetClassEx(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp", 0x54D));
+        D2CharStatsTxt* pLocal14 = (D2CharStatsTxt*)((void*)sub_000000014038E4C0(nLocal13, UnitGetClassEx(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp", 0x54D)));
         if (pLocal14)
             sub_00000001409E85E0((D2DynamicPathStrc*)pLocal2, pLocal14->n3C << 8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp", 0x550);
     }
     else
     {
-        Object_140730010_1* pLocal15 = (Object_140730010_1*)sub_00000001403A85A0(nLocal13, UnitGetClassEx(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp", 0x555));
+        Object_140730010_1* pLocal15 = (Object_140730010_1*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal13, UnitGetClassEx(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp", 0x555)));
         sub_00000001409E85E0((D2DynamicPathStrc*)pLocal2, pLocal15->n68 << 8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp", 0x556);
     }
     nLocal12 &= -2049;

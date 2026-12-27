@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 enum class Byte : unsigned char {};
 struct D2ClientGlobalsStrc;
@@ -33,13 +36,12 @@ struct D2ItemsTxt
 };
 
 D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
-void* sub_000000014040F000(unsigned char, int);   // 0x000000014040F000
-void* sub_000000014040F100(unsigned char, int);   // 0x000000014040F100
 void sub_00000001407338C0(void*, int, int, int, unsigned char, int, unsigned char);   // 0x00000001407338C0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140733AA0(Object_140734330*, Object_140733AA0*);   // 0x0000000140733AA0
 void* sub_0000000140734330(Object_140734330*, void*);   // 0x0000000140734330
 void* sub_0000000140735C00(unsigned char, int);   // 0x0000000140735C00
-D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char, int);   // 0x000000014095E020
+D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 int sub_000000014095E120(unsigned char, int);   // 0x000000014095E120
 
 // 0x0000000140733680
@@ -57,16 +59,16 @@ void* sub_0000000140733680(Object_140734330* pArg1, unsigned char nArg2, int nAr
     switch (Byte(nArg2))
     {
     case Byte(1):
-        pLocal9 = (Object_140733680_1*)sub_000000014040F100(nLocal2, nArg3);
+        pLocal9 = (Object_140733680_1*)((void*)sub_000000014040F100(nLocal2, nArg3));
         nLocal3 = sub_000000014095E120(nLocal2, pLocal9->n28);
-        pLocal7 = DATATBLS_GetItemsTxtRecord(nLocal2, nLocal3);
+        pLocal7 = DataTables_GetItemsTxt(nLocal2, nLocal3);
         nLocal4 = pLocal9->n38 > pLocal7->n10D ? pLocal9->n38 : pLocal7->n10D;
         nLocal1 = 7;
         break;
     case Byte(0):
-        pLocal8 = (Object_140733680*)sub_000000014040F000(nLocal2, nArg3);
+        pLocal8 = (Object_140733680*)((void*)sub_000000014040F000(nLocal2, nArg3));
         nLocal3 = sub_000000014095E120(nLocal2, pLocal8->n28);
-        pLocal6 = DATATBLS_GetItemsTxtRecord(nLocal2, nLocal3);
+        pLocal6 = DataTables_GetItemsTxt(nLocal2, nLocal3);
         nLocal4 = pLocal8->n34 > pLocal6->n10D ? pLocal8->n34 : pLocal6->n10D;
         nLocal1 = 5;
         break;

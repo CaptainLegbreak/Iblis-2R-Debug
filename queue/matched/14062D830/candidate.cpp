@@ -1,14 +1,14 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2DynamicPathStrc;
 struct D2SeedStrc;
 struct UNIT;
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014039C7B0(int, int);   // 0x000000014039C7B0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001405F1270(void*, int, int, int, int);   // 0x00000001405F1270
 // iblis: differs the types here are placeholders, and the code is the same
 void GFXUTIL_SetMotionVectorC(void*, int, int, int, int);   // 0x00000001405F13B0
@@ -48,7 +48,7 @@ void sub_000000014062D830(UNIT* pArg1, float fArg2)
     D2SeedStrc* pLocal3 = UNITS_GetSeed(pArg1);
     int nLocal4 = sub_0000000140AF2060(pLocal2);
     int nLocal5 = sub_00000001409A26A0(pArg1, pLocal2);
-    int nLocal6 = sub_0000000140491090(pLocal3, 5) > 1 ? sub_0000000140491090(pLocal3, 5) : 1;
+    int nLocal6 = sub_0000000140491090((D2SeedStrc*)pLocal3, 5) > 1 ? sub_0000000140491090((D2SeedStrc*)pLocal3, 5) : 1;
     int nLocal7 = sub_0000000140AF24E0(pArg1);
     if (nLocal7 != nLocal4 && nLocal4 > 1)
     {
@@ -61,7 +61,7 @@ void sub_000000014062D830(UNIT* pArg1, float fArg2)
             sub_00000001409E85E0((D2DynamicPathStrc*)pLocal1, 0, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x188E);
             sub_00000001405F2350(pArg1);
             sub_00000001405F1270(pArg1, 0, 0, 6, 1);
-            GFXUTIL_SetMotionVectorC(pArg1, 0, 0, sub_0000000140491090(pLocal3, 40) + 170, 0);
+            GFXUTIL_SetMotionVectorC(pArg1, 0, 0, sub_0000000140491090((D2SeedStrc*)pLocal3, 40) + 170, 0);
             sub_00000001405F23F0(pArg1, 1);
             nLocal9 = UnitGetGameY(pLocal2);
             nLocal8 = UnitGetGameX(pLocal2);
@@ -72,7 +72,7 @@ void sub_000000014062D830(UNIT* pArg1, float fArg2)
         case 3:
             sub_00000001405F2350(pArg1);
             sub_00000001405F1270(pArg1, 0, 0, -6, 1);
-            GFXUTIL_SetMotionVectorC(pArg1, 0, 0, sub_0000000140491090(pLocal3, 40), 0);
+            GFXUTIL_SetMotionVectorC(pArg1, 0, 0, sub_0000000140491090((D2SeedStrc*)pLocal3, 40), 0);
             sub_00000001405F23F0(pArg1, 0);
             PATH_CalculatePath(pLocal1, pArg1, 0, 1);
             break;

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct Object_140707320;
@@ -14,14 +17,13 @@ struct D2SkillsTxt
     unsigned char an24[1];                  // 0x24
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 int sub_0000000140369110();   // 0x0000000140369110
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int UnitIsInTown(void*);   // 0x0000000140391EC0
-int sub_00000001407034E0(void*, int, int, int, unsigned char);   // 0x00000001407034E0
+// iblis: differs the types here are placeholders, and the code is the same
+int SKILLS_DoClientSkill(void*, int, int, int, unsigned char);   // 0x00000001407034E0
 int sub_000000014070A1E0(unsigned char, int, void*, void*, int, int);   // 0x000000014070A1E0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409D4A50(void*, int, int);   // 0x00000001409D4A50
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void UNITS_SetFlag(UNIT*, int, int);   // 0x00000001409F3AA0
 
 // 0x0000000140707320
@@ -43,7 +45,7 @@ int sub_0000000140707320(UNIT* pArg1, int nArg2, int nArg3)
         if (pLocal2->an24[1] & gdwBitMasks[0] || !UnitIsInTown(pArg1))
         {
             UNITS_SetFlag(pArg1, 0x20000000, 1);
-            sub_00000001407034E0(pArg1, nArg2, nArg3, 0, 1);
+            SKILLS_DoClientSkill(pArg1, nArg2, nArg3, 0, 1);
             UNITS_SetFlag(pArg1, 0x20000000, 0);
         }
         pLocal4->n34 = sub_0000000140369110();

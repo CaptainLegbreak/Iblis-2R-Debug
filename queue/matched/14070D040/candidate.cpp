@@ -1,6 +1,7 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 typedef void (*Fn_14070D040)(void*, int);
 struct D2StatListStrc;
@@ -18,17 +19,13 @@ struct Object_14070D040
     short n32;                              // 0x32
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern Fn_14070D040 g_0000000149978310[];   // 0x0000000149978310
 int sub_000000014036B240();   // 0x000000014036B240
 void sub_0000000140706900(void*, int, int, int, int, int, void*, void*, int);   // 0x0000000140706900
-void* sub_000000014070C680(unsigned char, int);   // 0x000000014070C680
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
 // iblis: differs its verified types are not declared in this unit
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 
 // 0x000000014070D040
@@ -39,7 +36,7 @@ void sub_000000014070D040(UNIT* hUnit, int nArg2)
     if (!hUnit)
         return;
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)hUnit);
-    Object_14070D040* pLocal2 = (Object_14070D040*)sub_000000014070C680(nLocal1, nArg2);
+    Object_14070D040* pLocal2 = (Object_14070D040*)((void*)sub_000000014070C680(nLocal1, nArg2));
     if (!pLocal2)
         return;
     if (pLocal2->an10[5] & gdwBitMasks[0])

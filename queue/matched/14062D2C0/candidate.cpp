@@ -1,6 +1,8 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2GfxLightStrc;
 struct D2SeedStrc;
@@ -30,18 +32,17 @@ struct Object_14057F5D0
 };
 
 extern Object_14062D2C0 g_0000000145C59D38[];   // 0x0000000145C59D38
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014039C750(int, int);   // 0x000000014039C750
 // iblis: differs the class name of a placeholder constructor is not the function's name
 int sub_000000014041DF40(int);   // 0x000000014041DF40
 void* sub_0000000140468A20(UNIT*, int, int, unsigned char, unsigned char, unsigned char, unsigned char);   // 0x0000000140468A20
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 void sub_000000014053BCA0(void*, int, int, int, int, int, int);   // 0x000000014053BCA0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
-void sub_000000014061C6E0(void*, float);   // 0x000000014061C6E0
+// iblis: differs the types here are placeholders, and the code is the same
+void MISSILE_CltDoCommon(void*, float);   // 0x000000014061C6E0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 D2GfxLightStrc* UNITS_GetLight(UNIT const*);   // 0x00000001409F5380
@@ -82,11 +83,11 @@ void sub_000000014062D2C0(UNIT* pArg1, float fArg2)
         tLocal6.n68 = GetUnitCastId(pArg1);
         for (int nLocal7 = 0; nLocal7 < (&g_0000000145C59D38[nLocal3])->an00[2]; ++nLocal7)
         {
-            int nLocal8 = sub_0000000140491090(pLocal2, 10) - 5;
+            int nLocal8 = sub_0000000140491090((D2SeedStrc*)pLocal2, 10) - 5;
             if (sub_000000014041DF40(nLocal8) < 2)
                 nLocal8 = 5;
             nLocal8 <<= 1;
-            int nLocal9 = sub_0000000140491090(pLocal2, 10) - 5;
+            int nLocal9 = sub_0000000140491090((D2SeedStrc*)pLocal2, 10) - 5;
             if (sub_000000014041DF40(nLocal9) < 2)
                 nLocal9 = 5;
             nLocal9 <<= 1;
@@ -116,5 +117,5 @@ void sub_000000014062D2C0(UNIT* pArg1, float fArg2)
         }
     }
     sub_0000000140AF0910(pArg1);
-    sub_000000014061C6E0(pArg1, fArg2);
+    MISSILE_CltDoCommon(pArg1, fArg2);
 }

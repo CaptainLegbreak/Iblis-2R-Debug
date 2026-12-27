@@ -4,6 +4,12 @@
  "target": "MISSILE_CltDoPeriodicSpawn",
  "problems": [],
  "functions_verified": [
+  "0x0000000140389360",
+  "0x0000000140389CE0",
+  "0x0000000140391D20",
+  "0x0000000140391DF0",
+  "0x00000001403A9280",
+  "0x0000000140491090",
   "0x000000014062DD60"
  ],
  "imports": {},
@@ -17,5 +23,24 @@
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-26 03:08:31"
+ "verified": "2026-12-26 03:08:31",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2d-q7x4",
+   "verified": "2026-12-27 11:30:21",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x0000000140389360",
+    "0x0000000140389CE0",
+    "0x0000000140391D20",
+    "0x0000000140391DF0",
+    "0x00000001403A9280",
+    "0x0000000140491090",
+    "0x000000014062DD60"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // An assert whose text uses names this unit does not have: the text is given beside the condition.
 #define D2_ASSERT_TEXT(expr, text) \
@@ -18,20 +20,17 @@ struct Object_14070D740
     short nStat;                            // 0x18
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 int DataTablesGetNumOverlays(unsigned char);   // 0x0000000140506D40
 void sub_000000014053BCA0(void*, int, int, int, int, int, int);   // 0x000000014053BCA0
 void sub_000000014053C230(UNIT*, int, int);   // 0x000000014053C230
 int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
-void* sub_000000014070C680(unsigned char, int);   // 0x000000014070C680
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 
 // 0x000000014070D740
 void sub_000000014070D740(UNIT* pArg1, int nArg2)
 {
     unsigned char ver = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_14070D740* ptState = (Object_14070D740*)sub_000000014070C680(ver, nArg2);
+    Object_14070D740* ptState = (Object_14070D740*)((void*)sub_000000014070C680(ver, nArg2));
     if (!ptState)
         return;
 #line 143 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\PlrSkills.cpp"

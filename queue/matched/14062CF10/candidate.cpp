@@ -1,5 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct Object_14057F5D0;
@@ -26,13 +29,11 @@ struct Object_14057F5D0
     char _unk0x78[0x28];
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
-unsigned long long sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs eight bytes of the result are used here
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
@@ -64,8 +65,8 @@ int sub_000000014062CF10(UNIT* pArg1, void* pArg2)
     tLocal5.n68 = GetUnitCastId(pArg1);
     for (int nLocal6 = 0; nLocal6 < nLocal2; ++nLocal6)
     {
-        tLocal5.n2C = nLocal3 + (int)sub_0000000140491090(pLocal1, 20) - 10;
-        tLocal5.n30 = nLocal4 + (int)sub_0000000140491090(pLocal1, 20) - 10;
+        tLocal5.n2C = nLocal3 + (int)((unsigned long long)sub_0000000140491090((D2SeedStrc*)pLocal1, 20)) - 10;
+        tLocal5.n30 = nLocal4 + (int)((unsigned long long)sub_0000000140491090((D2SeedStrc*)pLocal1, 20)) - 10;
         if (tLocal5.n2C == nLocal3 && tLocal5.n30 == nLocal4)
         {
             --nLocal6;

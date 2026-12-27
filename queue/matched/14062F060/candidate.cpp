@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct Object_14057F5D0;
@@ -23,13 +25,14 @@ struct Object_14057F5D0
 };
 
 void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
-void sub_00000001405F1200(void*, int, int, int);   // 0x00000001405F1200
+void GFXUTIL_SetMotionVectorA(void*, int, int, int);   // 0x00000001405F1200
 // iblis: differs the class name of a placeholder constructor is not the function's name
 void sub_00000001405F1270(void*, int, int, int, int);   // 0x00000001405F1270
 // iblis: differs the class name of a placeholder constructor is not the function's name
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
@@ -51,7 +54,7 @@ void sub_000000014062F060(UNIT* pArg1, int nArg2, int nArg3)
     memset(&tLocal2, 0, 152);
     tLocal2.n00 = 0x2001;
     tLocal2.p08 = sub_000000014039A770(pArg1);
-    tLocal2.n20 = sub_0000000140491090(pLocal1, 3) + 635;
+    tLocal2.n20 = sub_0000000140491090((D2SeedStrc*)pLocal1, 3) + 635;
     tLocal2.n3C = sub_0000000140AF0260(pArg1);
     tLocal2.n40 = sub_0000000140AF0030(pArg1);
     tLocal2.n68 = GetUnitCastId(pArg1);
@@ -60,7 +63,7 @@ void sub_000000014062F060(UNIT* pArg1, int nArg2, int nArg3)
     UNIT* pLocal3 = (UNIT*)sub_000000014061AB90(&tLocal2, 0);
     if (pLocal3)
     {
-        sub_00000001405F1200(pLocal3, 0, 0, 250);
+        GFXUTIL_SetMotionVectorA(pLocal3, 0, 0, 250);
         sub_00000001405F1270(pLocal3, 0, 0, -10, 1);
         sub_0000000140AF0330(pLocal3, 25);
         sub_0000000140AF0560(pLocal3, 25);

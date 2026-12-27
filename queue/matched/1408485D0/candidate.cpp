@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct Object_140384160;
@@ -29,14 +32,13 @@ struct Object_1408485D0_2
 extern char g_0000000145C99971[];   // 0x0000000145C99971
 void* Allocator_143E5C680(void*);   // 0x0000000140335370
 void String_143E5C680(void*, void const*, unsigned long long);   // 0x00000001403353E0
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* sub_0000000140406C30(char*, int);   // 0x0000000140406C30
 void* sub_000000014040D240(void*, void*);   // 0x000000014040D240
 void* sub_000000014040D2A0(void*, void*);   // 0x000000014040D2A0
 void* sub_000000014040D2D0(void*, void*);   // 0x000000014040D2D0
 int bcSPrintf(void*, void*, void*, ...);   // 0x00000001404D1230
-int DataTablesGetSkillMax(unsigned char, int);   // 0x000000014070C560
 bool sub_000000014084A5E0(unsigned char, void*, void*, void*, int, int, int, int, int, unsigned char);   // 0x000000014084A5E0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014084D660(unsigned char, int);   // 0x000000014084D660
 int sub_000000014084D720(unsigned char, int);   // 0x000000014084D720
 void sub_000000014084FD70(void*, void*);   // 0x000000014084FD70
@@ -44,7 +46,6 @@ unsigned char sub_000000014085A7D0(UNIT*);   // 0x000000014085A7D0
 bool sub_000000014085A8D0(void*, int);   // 0x000000014085A8D0
 void* sub_00000001409D4A50(void*, int, int);   // 0x00000001409D4A50
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void* sub_0000000140F44550(unsigned short);   // 0x0000000140F44550
 void* StrGetStringByKey(Object_140384160);   // 0x0000000140F44630
 // iblis: differs an object is passed by value

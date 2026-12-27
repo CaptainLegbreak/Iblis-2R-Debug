@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct Object_14057F5D0;
@@ -22,9 +24,9 @@ struct Object_14057F5D0
     char _unk0x6C[0x34];
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
@@ -47,8 +49,8 @@ void sub_0000000140630260(void* pArg1, UNIT* pArg2, int nArg3, int nArg4)
         return;
     while (nLocal3 != 0 && nLocal4 < 4)
     {
-        int nLocal5 = 17 - sub_0000000140491090(UNITS_GetSeed(pArg2), 34);
-        int nLocal6 = 17 - sub_0000000140491090(UNITS_GetSeed(pArg2), 34);
+        int nLocal5 = 17 - sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 34);
+        int nLocal6 = 17 - sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 34);
         if ((nLocal5 < -1 || nLocal5 > 1 || nLocal6 < -1 || nLocal5 > 1) && !COLLISION_CheckMask(pLocal2, nArg3 + nLocal5, nArg4 + nLocal6, 4))
         {
             nArg3 += nLocal5;

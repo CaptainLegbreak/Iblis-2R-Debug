@@ -1,6 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 
+#include "D2Common/CmnAccess.h"
+
 struct Object_14090BA80;
 struct UNIT;
 struct ROOM;
@@ -14,18 +16,12 @@ struct Object_140703050
     void* p10;                          // 0x10
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int sub_000000014041E790(unsigned char, int, int);   // 0x000000014041E790
 int sub_00000001407080E0(UNIT*, UNIT*, int);   // 0x00000001407080E0
 int sub_00000001407086F0(void*, int, int, int);   // 0x00000001407086F0
 void DUNGEON_GetAdjacentRoomsListFromRoom(Object_14090BA80*, void**, int*);   // 0x000000014090BA80
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 int PATH_ComputeSquaredDistance(int, int, int, int);   // 0x00000001409EA270
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
 // iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
@@ -92,7 +88,7 @@ void SKILLS_ScanArea(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5, vo
             {
                 int nLocal11 = UnitGetClassEx((UNIT*)pLocal7, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp", 708);
                 unsigned char nLocal12 = UnitGetGameVersion((UNIT const*)pArg1);
-                if (sub_000000014041E790(nLocal12, nLocal11, 27))
+                if (MonsterClassTestFlag(nLocal12, nLocal11, 27))
                 {
                     goto L_703307;
                 }

@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2GfxLightStrc;
 struct D2SkillsTxt;
@@ -36,17 +38,14 @@ extern int g_0000000145C59570[];   // 0x0000000145C59570
 extern int g_0000000145C595D0[];   // 0x0000000145C595D0
 extern int g_0000000145C59628[];   // 0x0000000145C59628
 extern int g_0000000145C59640[];   // 0x0000000145C59640
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140468DB0(void*, int);   // 0x0000000140468DB0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
-int sub_000000014063A2C0(unsigned char, int, int);   // 0x000000014063A2C0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
+// iblis: differs the types here are placeholders, and the code is the same
+int MISSILE_GetSkillMissileRange(unsigned char, int, int);   // 0x000000014063A2C0
 D2GfxLightStrc* UNITS_GetLight(UNIT const*);   // 0x00000001409F5380
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
@@ -56,7 +55,7 @@ int sub_0000000140AF0260(UNIT*);   // 0x0000000140AF0260
 int sub_0000000140627800(UNIT* pArg1, void* pArg2)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Record_1400C5F30* pLocal2 = sub_00000001403A81B0(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0xEEC));
+    Record_1400C5F30* pLocal2 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0xEEC)));
     if (!pLocal2)
         return 1;
     int nLocal3 = sub_0000000140AF0260(pArg1);
@@ -90,7 +89,7 @@ int sub_0000000140627800(UNIT* pArg1, void* pArg2)
     {
         tLocal9.n20 = pLocal2->an4E[1];
         tLocal9.n00 = 0x8001;
-        tLocal9.n5C = sub_000000014063A2C0(nLocal1, nLocal3, nLocal4);
+        tLocal9.n5C = MISSILE_GetSkillMissileRange(nLocal1, nLocal3, nLocal4);
         tLocal9.n24 = nLocal7;
         tLocal9.n28 = nLocal8;
         UNIT* pLocal12 = (UNIT*)sub_000000014061AB90(&tLocal9, 0);

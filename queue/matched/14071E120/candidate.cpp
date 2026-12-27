@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
-#include "D2R/Seed.h"
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillStrc;
 struct D2SkillsTxt;
@@ -18,12 +20,9 @@ struct D2SkillStrc
     int n30;                                // 0x30
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* UnitGetEnemy(UNIT*);   // 0x000000014039EF70
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 void sub_0000000140A3EBC0(D2SeedStrc*);   // 0x0000000140A3EBC0
@@ -50,8 +49,8 @@ int sub_000000014071E120(UNIT* pArg1, int nArg2, int nArg3)
     sub_0000000140A3EBC0(pLocal6);
     int nLocal7 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsMon.cpp", 0x5A9);
     sub_0000000140A3EC10((D2SeedStrc*)pLocal6, nLocal7 + UnitGetIdEx(pLocal4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsMon.cpp", 0x5A9));
-    int nLocal8 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->an190[0], nArg2, nArg3);
-    int nLocal9 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->an190[1], nArg2, nArg3);
+    int nLocal8 = sub_0000000140AE7590(nLocal1, pArg1, pLocal2->an190[0], nArg2, nArg3);
+    int nLocal9 = sub_0000000140AE7590(nLocal1, pArg1, pLocal2->an190[1], nArg2, nArg3);
     int nLocal10 = sub_0000000140491100(pLocal6, nLocal9 - nLocal8) + nLocal8;
     nLocal10 = nLocal10 < 1 ? 1 : nLocal10;
     D2SkillStrc* pLocal11 = pLocal3;

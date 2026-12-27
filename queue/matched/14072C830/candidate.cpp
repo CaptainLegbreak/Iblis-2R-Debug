@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2DynamicPathStrc;
 struct D2SeedStrc;
@@ -13,15 +17,10 @@ struct Object_14072C830
 };
 
 extern char g_0000000145C82758[];   // 0x0000000145C82758
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* UnitGetEnemy(void*);   // 0x000000014039EF70
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 void* sub_000000014061BDA0(UNIT*, int, int, int, int, int, int, int, int);   // 0x000000014061BDA0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int sub_00000001409E86B0(D2DynamicPathStrc*);   // 0x00000001409E86B0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40

@@ -1,14 +1,14 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 
 int sub_000000014036B240();   // 0x000000014036B240
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014061BDA0(UNIT*, int, int, int, int, int, int, int, int);   // 0x000000014061BDA0
 void sub_0000000140704C80(void*, UNIT*, int, int, int, int, int, int);   // 0x0000000140704C80
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 bool sub_00000001409FB8D0(void*, int);   // 0x00000001409FB8D0
 int sub_0000000140B01F60(unsigned char, int, int);   // 0x0000000140B01F60

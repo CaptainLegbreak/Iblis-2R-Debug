@@ -1,6 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -30,14 +31,10 @@ struct Object_1407034E0
     unsigned int n238;                  // 0x238
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern int g_00000001499778D4;   // 0x00000001499778D4
 typedef void(*Fn_g_00000001499778E0)(void*,int,int);
 extern Fn_g_00000001499778E0 g_00000001499778E0[];   // 0x00000001499778E0
 int sub_0000000140367E00();   // 0x0000000140367E00
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 UNIT* UnitGetEnemy(void*);   // 0x000000014039EF70
 void sub_0000000140468C10(Object_140468C10*);   // 0x0000000140468C10
@@ -52,7 +49,6 @@ void sub_0000000140708F50(UNIT*, int, int);   // 0x0000000140708F50
 bool sub_0000000140709030(D2SkillsTxt*);   // 0x0000000140709030
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409D4B10(UNIT*, void*);   // 0x00000001409D4B10
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int sub_0000000140AE7590(unsigned char, void*, unsigned int, int, int);   // 0x0000000140AE7590

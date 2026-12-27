@@ -1,6 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 
+#include "D2Common/CmnAccess.h"
+
 struct D2ButtonWidgetStrc;
 struct D2ClientGlobalsStrc;
 struct D2SkillsTxt;
@@ -70,7 +72,6 @@ struct Interface_14073F310
 D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 bool sub_0000000140336790();   // 0x0000000140336790
 int sub_0000000140367E00();   // 0x0000000140367E00
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* sub_000000014038E6C0(unsigned char, int);   // 0x000000014038E6C0
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 bool sub_00000001404037D0(int);   // 0x00000001404037D0
@@ -105,7 +106,6 @@ int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
 int SKILLS_GetClassIdFromSkillId(unsigned char, int);   // 0x00000001409D7680
 bool sub_00000001409DC850(int);   // 0x00000001409DC850
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void* UNITS_GetLeftSkill(void*);   // 0x00000001409F6420
 void* UNITS_GetRightSkill(void*);   // 0x00000001409F6480
 void sub_00000001415DA280(Object_1415DA280*);   // 0x00000001415DA280

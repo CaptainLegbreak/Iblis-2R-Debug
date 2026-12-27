@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "Fog/NarrowCast.h"
 
 struct Object_1403C11C0;
 struct Object_14068F360;
@@ -24,8 +27,7 @@ struct Object_14068DD00_2
     char n00;                           // 0x00
 };
 
-void* sub_000000014033EFC0(void*);   // 0x000000014033EFC0
-int sub_0000000140382210(void*);   // 0x0000000140382210
+void* size(void*);   // 0x000000014033EFC0
 void* Static_1403857A0(void*);   // 0x00000001403857A0
 void sub_00000001403871D0(void*);   // 0x00000001403871D0
 void sub_0000000140399170(void*, void*);   // 0x0000000140399170
@@ -59,7 +61,7 @@ unsigned char sub_000000014068DD00(Object_14068DD00* pArg1, int nArg2, unsigned 
         {
         case 65:
             pArg1->n2C = 0;
-            pArg1->n30 = sub_0000000140382210(sub_000000014033EFC0(&pArg1->n00));
+            pArg1->n30 = sub_0000000140382210((unsigned long long)(size(&pArg1->n00)));
             break;
         case 88:
             sub_0000000140690B50((Object_140690B50_1*)pArg1);
@@ -83,7 +85,7 @@ unsigned char sub_000000014068DD00(Object_14068DD00* pArg1, int nArg2, unsigned 
                     int nLocal7 = ((Object_14068DD00_2*)((char*)pLocal3 + nLocal6))->n00;
                     sub_000000014059C6E0(&tLocal4.v, &nLocal7);
                 }
-                int nLocal8 = sub_0000000140382210(sub_000000014050A820(&tLocal4.v));
+                int nLocal8 = sub_0000000140382210((unsigned long long)(sub_000000014050A820(&tLocal4.v)));
                 void* pLocal9 = sub_0000000140691AA0(&tLocal4.v);
                 sub_0000000140690B10(pArg1, &pArg1->n28, pLocal9, nLocal8);
                 sub_0000000143712510(pLocal3);

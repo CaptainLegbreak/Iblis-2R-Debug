@@ -1,6 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -51,13 +52,11 @@ struct Object_140709080_1
     long long _unk0x00[7];
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern char g_00000001499776A0[];   // 0x00000001499776A0
 extern int g_00000001499778D0;   // 0x00000001499778D0
 bool sub_0000000140336790();   // 0x0000000140336790
 int sub_0000000140367E00();   // 0x0000000140367E00
 int sub_000000014036B240();   // 0x000000014036B240
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 unsigned int sub_000000014039CF70(UNIT*);   // 0x000000014039CF70
 UNIT* UnitGetEnemy(void*);   // 0x000000014039EF70
@@ -84,8 +83,6 @@ int sub_0000000140707E00(UNIT*);   // 0x0000000140707E00
 int sub_0000000140707F50(UNIT*, int);   // 0x0000000140707F50
 void sub_0000000140708CF0(UNIT*, int, int);   // 0x0000000140708CF0
 bool sub_0000000140709030(D2SkillsTxt*);   // 0x0000000140709030
-// iblis: differs the types here are placeholders, and the code is the same
-int DataTablesGetSkillMax(unsigned char, int);   // 0x000000014070C560
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 int StatsGetState_1409D1C80(void*, int);   // 0x00000001409D1C80
 int sub_00000001409D4600(void*, Object_1409D4600*);   // 0x00000001409D4600
@@ -100,9 +97,6 @@ void sub_00000001409D5F20(D2SkillStrc*, int);   // 0x00000001409D5F20
 int sub_00000001409D83B0(int, int, UNIT*, int);   // 0x00000001409D83B0
 void sub_00000001409D8A20(void*, int, int);   // 0x00000001409D8A20
 unsigned char sub_00000001409DA2F0(UNIT*);   // 0x00000001409DA2F0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 int sub_00000001409F5900(void*);   // 0x00000001409F5900
 // iblis: differs the result is used here

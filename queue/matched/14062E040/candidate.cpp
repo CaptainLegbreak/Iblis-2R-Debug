@@ -1,6 +1,8 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct Object_14057F5D0;
@@ -29,16 +31,17 @@ struct Object_14057F5D0
 };
 
 extern Object_14062E040 g_0000000145C59D80[];   // 0x0000000145C59D80
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014048E7B0(int, int, int, int);   // 0x000000014048E7B0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
-void sub_00000001405F1200(void*, int, int, int);   // 0x00000001405F1200
+void GFXUTIL_SetMotionVectorA(void*, int, int, int);   // 0x00000001405F1200
 void sub_00000001405F1270(void*, int, int, int, int);   // 0x00000001405F1270
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
-void sub_000000014061C6E0(void*, float);   // 0x000000014061C6E0
+// iblis: differs the types here are placeholders, and the code is the same
+void MISSILE_CltDoCommon(void*, float);   // 0x000000014061C6E0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int sub_0000000140AF0030(UNIT*);   // 0x0000000140AF0030
@@ -75,8 +78,8 @@ void sub_000000014062E040(UNIT* pArg1, float fArg2)
         tLocal5.n3C = sub_0000000140AF0260(pArg1);
         tLocal5.n40 = sub_0000000140AF0030(pArg1);
         tLocal5.n68 = GetUnitCastId(pArg1);
-        int nLocal7 = sub_0000000140491090(pLocal6, 40) - 20;
-        int nLocal8 = sub_0000000140491090(pLocal6, 40) - 20;
+        int nLocal7 = sub_0000000140491090((D2SeedStrc*)pLocal6, 40) - 20;
+        int nLocal8 = sub_0000000140491090((D2SeedStrc*)pLocal6, 40) - 20;
         tLocal5.n24 = nLocal3 + nLocal7;
         tLocal5.n28 = nLocal4 + nLocal8;
         sub_000000014061AB90(&tLocal5, 0);
@@ -90,14 +93,14 @@ void sub_000000014062E040(UNIT* pArg1, float fArg2)
         tLocal5.n3C = sub_0000000140AF0260(pArg1);
         tLocal5.n40 = sub_0000000140AF0030(pArg1);
         tLocal5.n68 = GetUnitCastId(pArg1);
-        int nLocal9 = sub_0000000140491090(pLocal6, 40) - 20;
-        int nLocal10 = sub_0000000140491090(pLocal6, 40) - 20;
+        int nLocal9 = sub_0000000140491090((D2SeedStrc*)pLocal6, 40) - 20;
+        int nLocal10 = sub_0000000140491090((D2SeedStrc*)pLocal6, 40) - 20;
         tLocal5.n24 = nLocal3 + nLocal9;
         tLocal5.n28 = nLocal4 + nLocal10;
         UNIT* pLocal11 = (UNIT*)sub_000000014061AB90(&tLocal5, 0);
         if (pLocal11)
         {
-            sub_00000001405F1200(pLocal11, 0, 0, 150);
+            GFXUTIL_SetMotionVectorA(pLocal11, 0, 0, 150);
             sub_00000001405F1270(pLocal11, 0, 0, -10, 1);
             sub_0000000140AF0330(pLocal11, 15);
             sub_0000000140AF0560(pLocal11, 15);
@@ -105,5 +108,5 @@ void sub_000000014062E040(UNIT* pArg1, float fArg2)
         }
     }
     sub_0000000140AF0910(pArg1);
-    sub_000000014061C6E0(pArg1, fArg2);
+    MISSILE_CltDoCommon(pArg1, fArg2);
 }

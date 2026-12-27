@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -45,18 +47,10 @@ struct Object_14072F020_3
     char _unk0x44[0x5C];
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* UnitGetEnemy(void*);   // 0x000000014039EF70
-void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(Object_14061AB90*, unsigned int);   // 0x000000014061AB90
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_00000001409F89E0(UNIT*);   // 0x00000001409F89E0
@@ -106,7 +100,7 @@ int sub_000000014072F020(void* pArg1, int nArg2, int nArg3)
         return 0;
     }
     int nLocal6 = (short)pLocal2->a140[0];
-    Object_14072F020_2* pLocal7 = (Object_14072F020_2*)sub_00000001403A83B0(nLocal1, UnitGetClassEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp", 272));
+    Object_14072F020_2* pLocal7 = (Object_14072F020_2*)((void*)sub_00000001403A83B0(nLocal1, UnitGetClassEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp", 272)));
     if (!pLocal7)
     {
         return 0;

@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct Object_14057F5D0;
@@ -29,15 +33,10 @@ struct D2MissilesTxt
     unsigned char nVelocity;            // 0xC0
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
 // iblis: differs the object is seen here through a placeholder type of this unit
 int sub_000000014071F570(UNIT*, UNIT*, int, int);   // 0x000000014071F570
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 extern "C" void* memset(void*, int, unsigned long long);
 
@@ -61,7 +60,7 @@ void* sub_000000014071F750(void* pArg1, int nArg2, void* pArg3, int nArg4, int n
     tLocal2.n3C = nArg6;
     tLocal2.n40 = nArg7;
     unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pArg1);
-    D2MissilesTxt* pLocal4 = (D2MissilesTxt*)sub_00000001403A81B0(nLocal3, nArg2);
+    D2MissilesTxt* pLocal4 = (D2MissilesTxt*)((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal3, nArg2));
     if (!pLocal4)
     {
         return 0;

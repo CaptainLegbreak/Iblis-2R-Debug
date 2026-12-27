@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct Object_140709F30;
@@ -24,8 +27,8 @@ struct Object_140709F30
 
 extern int g_0000000145C7D4A0[];   // 0x0000000145C7D4A0
 extern int g_0000000145C7D5E0[];   // 0x0000000145C7D5E0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 
 // 0x0000000140709F30
@@ -36,7 +39,7 @@ void sub_0000000140709F30(Object_140709F30_1* pArg1, Object_140709F30* pArg2)
     {
         for (int nLocal2 = 0; nLocal2 < nLocal1; ++nLocal2)
         {
-            if (sub_0000000140491090(UNITS_GetSeed(pArg1->p08), 6))
+            if (sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg1->p08)), 6))
             {
                 pArg1->n2C = g_0000000145C7D4A0[nLocal2];
                 pArg1->n30 = g_0000000145C7D5E0[nLocal2];

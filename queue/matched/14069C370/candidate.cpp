@@ -1,6 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 
+#include "D2Common/CmnAccess.h"
+
 struct D2ClientGlobalsStrc;
 struct Object_140384160;
 struct Object_14069C780;
@@ -115,8 +117,6 @@ void* from_c_str(Object_140384160*, void*);   // 0x0000000140384160
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 int sub_0000000140511370(int);   // 0x0000000140511370
 void sub_00000001405117D0(UNIT*, void(*)(void*,void*,void*), void*, int, unsigned char);   // 0x00000001405117D0
-void* sub_0000000140512730(unsigned char, int);   // 0x0000000140512730
-// iblis: differs the caller takes 8 bytes
 void* sub_00000001406994F0(void*, void*);   // 0x00000001406994F0
 unsigned short sub_000000014069B290(void*, int, int);   // 0x000000014069B290
 void sub_000000014069C780(void*, UNIT*, Object_14069C780*);   // 0x000000014069C780
@@ -130,7 +130,6 @@ void sub_000000014069E5A0(Object_14069E5A0*, float);   // 0x000000014069E5A0
 void* sub_000000014069EAD0(void*);   // 0x000000014069EAD0
 void* sub_000000014069EB40(void*);   // 0x000000014069EB40
 void sub_0000000140894060(Object_140894060*, int);   // 0x0000000140894060
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void* sub_0000000140F44550(unsigned short);   // 0x0000000140F44550
 void sub_00000001415B7810(Object_1415B7810*, void*);   // 0x00000001415B7810
 void sub_00000001415D8460(Object_1415D8460_1*, void*);   // 0x00000001415D8460
@@ -149,7 +148,7 @@ unsigned char sub_000000014069C370(Object_14069C370_3* pArg1, int nArg2)
     unsigned char nLocal1 = 0;
     void* pLocal2 = sub_000000014039CEC0(sub_0000000140367E00());
     unsigned char nLocal3 = sub_000000014039CEC0(sub_0000000140367E00()) ? UnitGetGameVersion((UNIT const*)sub_000000014039CEC0(sub_0000000140367E00())) : ((Object_14069C370*)GetGlobalInitParams())->n9CF;
-    void* pLocal4 = sub_0000000140512730(nLocal3, nArg2);
+    void* pLocal4 = ((void*)sub_0000000140512730(nLocal3, nArg2));
     if (!pLocal4)
     {
         return 0;

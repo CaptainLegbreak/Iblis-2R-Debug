@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_14057F5D0;
 struct Record_1400C5F30;
@@ -61,11 +64,9 @@ struct D2MissilesTxt
 
 void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
 // iblis: differs the types here are placeholders, and the code is the same
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
 // iblis: differs the types here are placeholders, and the code is the same
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int sub_0000000140AE7410(unsigned char, void*, void*, int, int, int);   // 0x0000000140AE7410
 // iblis: differs the types here are placeholders, and the code is the same
@@ -80,7 +81,7 @@ void MISSILE_SpawnFragmentRing(void* pArg1, int nArg2)
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     Object_14062C290 tLocal2;
     sub_000000014057F5D0((Object_14057F5D0*)(&tLocal2));
-    D2MissilesTxt* pLocal3 = (D2MissilesTxt*)sub_00000001403A81B0(nLocal1, 374);
+    D2MissilesTxt* pLocal3 = (D2MissilesTxt*)((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal1, 374));
     *(int*)((char*)&tLocal2 + 216) = -4;
     tLocal2.nDC = 2;
     tLocal2.nE0 = 4;

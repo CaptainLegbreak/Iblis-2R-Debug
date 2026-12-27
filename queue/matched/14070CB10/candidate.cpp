@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2SeedStrc;
 struct D2StatListStrc;
@@ -20,12 +22,10 @@ struct Object_14070CB10
     short n28;                              // 0x28
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 void sub_00000001403A8B00(void*, void*);   // 0x00000001403A8B00
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 void sub_000000014053BCA0(void*, int, int, int, int, int, int);   // 0x000000014053BCA0
 void* sub_0000000140601530(int, UNIT*, int, int, unsigned char);   // 0x0000000140601530
-void* sub_000000014070C680(unsigned char, int);   // 0x000000014070C680
 void sub_000000014070D6C0(void*, int);   // 0x000000014070D6C0
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014070FE40(UNIT*);   // 0x000000014070FE40
@@ -40,7 +40,6 @@ int sub_00000001409160B0(UNIT*, void*);   // 0x00000001409160B0
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
 int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
 // iblis: differs the types here are placeholders, and the code is the same
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 void UnitUpdateAnimRateAndVel(void*, void*, int);   // 0x00000001409FA190
 // iblis: differs the types here are placeholders, and the code is the same
@@ -55,7 +54,7 @@ void sub_000000014070CB10(UNIT* hUnit, int nArg2)
     if (!hUnit)
         return;
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)hUnit);
-    Object_14070CB10* pLocal2 = (Object_14070CB10*)sub_000000014070C680(nLocal1, nArg2);
+    Object_14070CB10* pLocal2 = (Object_14070CB10*)((void*)sub_000000014070C680(nLocal1, nArg2));
     if (!pLocal2)
         return;
     if (StatsGetState_1409D1C80(hUnit, nArg2))

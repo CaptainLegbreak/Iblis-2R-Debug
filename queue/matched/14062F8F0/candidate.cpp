@@ -1,14 +1,14 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2DynamicPathStrc;
 struct D2SeedStrc;
 struct UNIT;
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014039C7B0(int, int);   // 0x000000014039C7B0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001405F1270(void*, int, int, int, int);   // 0x00000001405F1270
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001405F2350(void*);   // 0x00000001405F2350
@@ -46,7 +46,7 @@ void sub_000000014062F8F0(UNIT* pArg1, float fArg2)
         return;
     }
     int nLocal5 = sub_0000000140AF20E0(pLocal4);
-    if (nLocal2 != nLocal5 && nLocal5 >= 2 && !sub_0000000140491090(pLocal1, 25))
+    if (nLocal2 != nLocal5 && nLocal5 >= 2 && !sub_0000000140491090((D2SeedStrc*)pLocal1, 25))
     {
         sub_0000000140AF25A0(pArg1, nLocal5);
         switch (nLocal5)
@@ -57,12 +57,12 @@ void sub_000000014062F8F0(UNIT* pArg1, float fArg2)
             PATH_CalculatePath(pLocal3, pArg1, 0, 1);
         }
     }
-    else if (nLocal2 == 0 && !sub_0000000140491090(pLocal1, 10))
+    else if (nLocal2 == 0 && !sub_0000000140491090((D2SeedStrc*)pLocal1, 10))
     {
         sub_0000000140AF25A0(pArg1, 1);
         sub_00000001405F2350(pArg1);
         sub_00000001409E85E0((D2DynamicPathStrc*)pLocal3, 0xF00, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x1B44);
-        if (sub_0000000140491090(pLocal1, 2))
+        if (sub_0000000140491090((D2SeedStrc*)pLocal1, 2))
             sub_00000001405F1270(pArg1, 0, 0, 1, 1);
     }
     else if (nLocal2 == 1)

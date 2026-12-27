@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_14085A120;
 struct Object_14085A120_1;
@@ -71,12 +74,13 @@ struct Object_14085A120
     unsigned char n20;                      // 0x20
 };
 
-void* sub_0000000140384160(void*, void*);   // 0x0000000140384160
+void* from_c_str(void*, void*);   // 0x0000000140384160
 // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
 void* sub_000000014039EFD0(void*);   // 0x000000014039EFD0
-void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
 int sub_000000014085F530(void*, void*, ...);   // 0x000000014085F530
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014085F5B0(Object_14085F5B0*, void*, int*);   // 0x000000014085F5B0
 bool sub_000000014085FB20(void*, void*);   // 0x000000014085FB20
 void* sub_0000000140860B90(void*);   // 0x0000000140860B90
@@ -84,12 +88,11 @@ int sub_0000000140860BB0(void*);   // 0x0000000140860BB0
 void* sub_00000001408611A0(void*, void*);   // 0x00000001408611A0
 void* sub_0000000140861210(void*, void*, void*);   // 0x0000000140861210
 bool sub_00000001408E0D90(Object_1408E0D90*, int, void*, int);   // 0x00000001408E0D90
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* sub_0000000140A8FA20(void*);   // 0x0000000140A8FA20
 int sub_0000000140AE79A0(unsigned char, UNIT*, UNIT*, int);   // 0x0000000140AE79A0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140F44550(unsigned short);   // 0x0000000140F44550
-void* sub_0000000140F44630(void*);   // 0x0000000140F44630
+void* StrGetStringByKey(void*);   // 0x0000000140F44630
 void* bcStrCat(void*, void*, void*);   // 0x0000000143776B80
 
 // 0x000000014085A120
@@ -114,7 +117,7 @@ void sub_000000014085A120(UNIT* pArg1, UNIT* pArg2, Object_14085A120* pArg3)
             {
                 Object_14085A120_4 tLocal12;
                 Object_14085A120_4* pLocal13 = &tLocal12;
-                void* pLocal14 = sub_0000000140F44630(sub_0000000140384160(pLocal13, (void*)"newline"));
+                void* pLocal14 = StrGetStringByKey(from_c_str(pLocal13, (void*)"newline"));
                 void* pLocal15 = (void*)(unsigned long long)(unsigned int)sub_0000000140860BB0(pLocal2);
                 void* pLocal16 = sub_0000000140860B90(pLocal2);
                 bcStrCat(pLocal16, pLocal15, pLocal14);
@@ -125,7 +128,7 @@ void sub_000000014085A120(UNIT* pArg1, UNIT* pArg2, Object_14085A120* pArg3)
                 int nLocal19 = pLocal11->an08[nLocal18];
                 if (nLocal19 < 0 || nLocal19 >= DataTablesGetNumStats(nLocal3))
                     continue;
-                Object_1408E0D90* pLocal20 = (Object_1408E0D90*)DataTablesGetItemStatCost(nLocal3, nLocal19);
+                Object_1408E0D90* pLocal20 = (Object_1408E0D90*)((void*)DataTablesGetItemStatCost(nLocal3, nLocal19));
                 if (!pLocal20)
                     continue;
                 int nLocal21 = sub_0000000140AE79A0(nLocal3, pArg2, pArg1, pLocal11->an28[nLocal18]);
@@ -138,7 +141,7 @@ void sub_000000014085A120(UNIT* pArg1, UNIT* pArg2, Object_14085A120* pArg3)
                     bcStrCat(pLocal25, pLocal24, &tLocal23);
                     Object_14085A120_6 tLocal26;
                     Object_14085A120_6* pLocal27 = &tLocal26;
-                    void* pLocal28 = sub_0000000140F44630(sub_0000000140384160(pLocal27, (void*)"newline"));
+                    void* pLocal28 = StrGetStringByKey(from_c_str(pLocal27, (void*)"newline"));
                     void* pLocal29 = (void*)(unsigned long long)(unsigned int)sub_0000000140860BB0(pLocal2);
                     void* pLocal30 = sub_0000000140860B90(pLocal2);
                     bcStrCat(pLocal30, pLocal29, pLocal28);
@@ -151,7 +154,7 @@ void sub_000000014085A120(UNIT* pArg1, UNIT* pArg2, Object_14085A120* pArg3)
             bcStrCat(pLocal33, pLocal32, &tLocal31);
             Object_14085A120_8 tLocal34;
             Object_14085A120_8* pLocal35 = &tLocal34;
-            void* pLocal36 = sub_0000000140F44630(sub_0000000140384160(pLocal35, (void*)"newline"));
+            void* pLocal36 = StrGetStringByKey(from_c_str(pLocal35, (void*)"newline"));
             void* pLocal37 = (void*)(unsigned long long)(unsigned int)sub_0000000140860BB0(pLocal2);
             void* pLocal38 = sub_0000000140860B90(pLocal2);
             bcStrCat(pLocal38, pLocal37, pLocal36);
@@ -164,7 +167,7 @@ void sub_000000014085A120(UNIT* pArg1, UNIT* pArg2, Object_14085A120* pArg3)
             {
                 Object_14085A120_10 tLocal42;
                 Object_14085A120_10* pLocal43 = &tLocal42;
-                void* pLocal44 = sub_0000000140F44630(sub_0000000140384160(pLocal43, (void*)"newline"));
+                void* pLocal44 = StrGetStringByKey(from_c_str(pLocal43, (void*)"newline"));
                 void* pLocal45 = (void*)(unsigned long long)(unsigned int)sub_0000000140860BB0(pLocal2);
                 void* pLocal46 = sub_0000000140860B90(pLocal2);
                 bcStrCat(pLocal46, pLocal45, pLocal44);

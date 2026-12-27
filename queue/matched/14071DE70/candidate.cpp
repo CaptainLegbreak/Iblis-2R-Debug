@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct Object_14057F5D0;
@@ -30,19 +32,19 @@ struct D2SkillsTxt
 
 extern int g_0000000145C80180[];   // 0x0000000145C80180
 extern int g_0000000145C802C0[];   // 0x0000000145C802C0
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* UnitGetEnemy(UNIT*);   // 0x000000014039EF70
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
-void sub_00000001405F1200(void*, int, int, int);   // 0x00000001405F1200
+void GFXUTIL_SetMotionVectorA(void*, int, int, int);   // 0x00000001405F1200
 void sub_00000001405F1270(void*, int, int, int, int);   // 0x00000001405F1270
-void sub_00000001405F13B0(void*, int, int, int, int);   // 0x00000001405F13B0
+// iblis: differs the types here are placeholders, and the code is the same
+void GFXUTIL_SetMotionVectorC(void*, int, int, int, int);   // 0x00000001405F13B0
 void sub_00000001405F2350(void*);   // 0x00000001405F2350
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001405F23F0(UNIT*, int);   // 0x00000001405F23F0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 int sub_0000000140B01F60(unsigned char, int, int);   // 0x0000000140B01F60
 
@@ -86,8 +88,8 @@ int sub_000000014071DE70(UNIT* pArg1, int nArg2, int nArg3)
             sub_00000001405F2350(pLocal7);
             sub_00000001405F23F0(pLocal7, 0);
             sub_00000001405F1270(pLocal7, 0, 0, -6, 1);
-            sub_00000001405F13B0(pLocal7, 0, 0, 0, 0);
-            sub_00000001405F1200(pLocal7, 0, 0, 120);
+            GFXUTIL_SetMotionVectorC(pLocal7, 0, 0, 0, 0);
+            GFXUTIL_SetMotionVectorA(pLocal7, 0, 0, 120);
         }
     }
     return 1;

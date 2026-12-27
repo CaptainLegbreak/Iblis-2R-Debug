@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillListStrc;
 struct D2SkillsTxt;
@@ -17,11 +19,12 @@ struct D2SkillsTxt
     unsigned char n284;                     // 0x284
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* sub_000000014038E6C0(unsigned char, int);   // 0x000000014038E6C0
 void sub_00000001409D4510(UNIT*, unsigned char);   // 0x00000001409D4510
 void* sub_00000001409D4850(void*);   // 0x00000001409D4850
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409D48C0(void*);   // 0x00000001409D48C0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409D4A50(void*, int, int);   // 0x00000001409D4A50
 void sub_00000001409D4AC0(UNIT*, int, void*, int);   // 0x00000001409D4AC0
 int SkillsGetItemId(void*);   // 0x00000001409D51D0
@@ -29,7 +32,6 @@ int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
 void sub_00000001409D8B20(void*, int, int);   // 0x00000001409D8B20
 int sub_00000001409D9F00(unsigned char, int);   // 0x00000001409D9F00
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2SkillListStrc* UNITS_GetSkillList(UNIT*);   // 0x00000001409F5D10
 
 // 0x00000001407054E0

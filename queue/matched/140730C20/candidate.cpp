@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -33,9 +35,6 @@ struct Object_140730C20_2
 };
 
 void* sub_0000000140388C40(Object_140388C40_1*, Object_140388C40_2*);   // 0x0000000140388C40
-void sub_0000000140391BE0(UNIT*, Object_140391BE0*);   // 0x0000000140391BE0
-short sub_00000001403A8E10(unsigned char, int);   // 0x00000001403A8E10
-int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
 void* sub_00000001404ED230(float*, float*, float*);   // 0x00000001404ED230
 float sub_0000000140508E30(Object_140508E30*);   // 0x0000000140508E30
 void sub_00000001405F0EB0(void*);   // 0x00000001405F0EB0
@@ -43,8 +42,6 @@ void sub_00000001405F1310(UNIT*, int, int, int, int);   // 0x00000001405F1310
 void sub_00000001405F1570(UNIT*, int, int, int);   // 0x00000001405F1570
 bool bcIsZeroSafe(float);   // 0x0000000140732870
 int sub_00000001409E86B0(D2DynamicPathStrc*);   // 0x00000001409E86B0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void* sub_0000000140B085C0(unsigned int);   // 0x0000000140B085C0
 
@@ -78,7 +75,7 @@ void sub_0000000140730C20(void* pArg1, void* hSkill)
     }
     unsigned char nLocal4 = UnitGetGameVersion((UNIT const*)pArg1);
     void* pLocal5;
-    sub_0000000140391BE0((UNIT*)pArg1, (Object_140391BE0*)(&pLocal5));
+    sub_0000000140391BE0((UNIT*)pArg1, (D2ScreenPosStrc*)((Object_140391BE0*)(&pLocal5)));
     unsigned short nLocal6 = pLocal1->n24;
     unsigned short nLocal7 = pLocal1->n28;
     Object_140730C20_1 tLocal8;

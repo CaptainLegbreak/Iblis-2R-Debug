@@ -2,6 +2,8 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2DynamicPathStrc;
 struct D2SeedStrc;
@@ -30,11 +32,6 @@ struct D2SkillsTxt
     int dwAuraRangeCalc;                    // 0x84
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
@@ -43,8 +40,6 @@ int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int sub_000000014089F2E0(UNIT*, int);   // 0x000000014089F2E0
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 void PATH_SetDirection(D2DynamicPathStrc*, unsigned char);   // 0x00000001409E8B60
-// iblis: differs the types here are placeholders, and the code is the same
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2DynamicPathStrc* UnitGetPath(UNIT*);   // 0x00000001409F41F0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
@@ -66,17 +61,17 @@ int sub_000000014072D890(UNIT* pArg1, int nArg2, int nArg3)
     D2_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ver));
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ver))
         return 0;
-    int nLocal3 = sub_0000000140AE7590(ver, (UNIT*)pArg1, pLocal2->dwAuraRangeCalc, nArg2, nArg3);
+    int nLocal3 = sub_0000000140AE7590(ver, pArg1, pLocal2->dwAuraRangeCalc, nArg2, nArg3);
     if (nLocal3 <= 0)
         return 0;
-    int nLocal4 = sub_0000000140AE7590(ver, (UNIT*)pArg1, pLocal2->dwAuraRangeCalc, nArg2, 1);
+    int nLocal4 = sub_0000000140AE7590(ver, pArg1, pLocal2->dwAuraRangeCalc, nArg2, 1);
     if (nLocal4 <= 0)
         return 0;
     int nLocal5 = nLocal3 * nLocal3;
     int nLocal6 = nLocal4 * nLocal4;
     int nLocal7 = nLocal3 * 2 + 1;
     int nLocal8 = nLocal5 / nLocal6;
-    nLocal8 /= sub_0000000140491090(UNITS_GetSeed(pArg1), 18) + 1;
+    nLocal8 /= sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg1)), 18) + 1;
     int nLocal9 = UnitGetGameX(pArg1);
     int nLocal10 = UnitGetGameY(pArg1);
     Object_14057F5D0 tLocal11;
@@ -97,7 +92,7 @@ int sub_000000014072D890(UNIT* pArg1, int nArg2, int nArg3)
             tLocal11.n28 = nLocal14 + nLocal10 + 2;
             UNIT* pLocal15 = (UNIT*)sub_000000014061AB90(&tLocal11, 0);
             if (pLocal15)
-                PATH_SetDirection((D2DynamicPathStrc*)UnitGetPath(pLocal15), sub_0000000140491090(UNITS_GetSeed(pArg1), 64));
+                PATH_SetDirection((D2DynamicPathStrc*)UnitGetPath(pLocal15), sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg1)), 64));
         }
     }
     return 1;

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2ClientGlobalsStrc;
 struct Object_140651570;
@@ -37,7 +40,6 @@ struct Object_14064D550_2
 
 D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 int sub_0000000140367E00();   // 0x0000000140367E00
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 void* sub_000000014039C750(int, int);   // 0x000000014039C750
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 void sub_00000001404BA7E0(int);   // 0x00000001404BA7E0
@@ -46,8 +48,7 @@ void sub_0000000140650850(UNIT*);   // 0x0000000140650850
 void sub_0000000140650F10(UNIT*, UNIT*, int, int);   // 0x0000000140650F10
 void sub_0000000140651380(void*, unsigned short, unsigned short, int, int, unsigned char);   // 0x0000000140651380
 void* sub_0000000140651570(unsigned char, Object_140651570*, Object_140651570_1*, unsigned short, unsigned short, int);   // 0x0000000140651570
-// iblis: differs the caller passes 6 arguments
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 void sub_00000001409F6C50(UNIT*, int);   // 0x00000001409F6C50

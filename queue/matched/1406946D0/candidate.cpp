@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_14039B4A0_1;
 struct UNIT;
@@ -25,13 +28,8 @@ struct Object_1406946D0_2
 };
 
 int sub_000000014036B240();   // 0x000000014036B240
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014039B4A0(Object_14039B4A0_1*, void*);   // 0x000000014039B4A0
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 void* sub_000000014061BDA0(UNIT*, int, int, int, int, int, int, int, int);   // 0x000000014061BDA0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 bool sub_00000001409FB8D0(void*, int);   // 0x00000001409FB8D0
 
@@ -39,7 +37,7 @@ bool sub_00000001409FB8D0(void*, int);   // 0x00000001409FB8D0
 void* NPCMENU_StateMonOverlay(void* pArg1, int nArg2, int nArg3)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_1406946D0_2* pLocal2 = (Object_1406946D0_2*)sub_00000001403A85A0(nLocal1, (short)UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\MonUnique.cpp", 808));
+    Object_1406946D0_2* pLocal2 = (Object_1406946D0_2*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal1, (short)UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\MonUnique.cpp", 808)));
     Object_1406946D0_1 tLocal3;
     *(Object_1406946D0*)(&tLocal3) = *(Object_1406946D0*)sub_000000014039B4A0((Object_14039B4A0_1*)(&tLocal3.n10), pArg1);
     unsigned char nLocal4 = tLocal3.n00;

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct UNIT;
@@ -21,16 +24,15 @@ struct Object_1407074A0_1
     unsigned char n08;                  // 0x08
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the object is seen here through a placeholder type of this unit
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 
 // 0x00000001407074A0
 void sub_00000001407074A0(void* pArg1, Object_1407074A0* pArg2, int nArg3, int nArg4, Object_1407074A0_1* pArg5, void* pArg6)
 {
-    int nLocal1 = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), 4);
+    int nLocal1 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed((UNIT*)pArg1)), 4);
     int nLocal2 = pArg2->n24;
     int nLocal3 = pArg2->n28;
     int nLocal4 = 0;

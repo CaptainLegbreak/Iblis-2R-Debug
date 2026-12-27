@@ -4,6 +4,8 @@
  "target": "MONUNIQUE_ClearDurielFlag",
  "problems": [],
  "functions_verified": [
+  "0x0000000140618C80",
+  "0x0000000140618EF0",
   "0x0000000140693180"
  ],
  "imports": {},
@@ -17,5 +19,20 @@
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-25 12:16:22"
+ "verified": "2026-12-25 12:16:22",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2d-q7x4",
+   "verified": "2026-12-27 11:30:21",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x0000000140618C80",
+    "0x0000000140618EF0",
+    "0x0000000140693180"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

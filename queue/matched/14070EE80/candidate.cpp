@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct Object_14057F5D0;
@@ -30,13 +32,11 @@ struct D2SkillsTxt
     short an140[1];                         // 0x140
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumSkills(unsigned char);   // 0x00000001404D4850
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
-void* sub_000000014070C680(unsigned char, int);   // 0x000000014070C680
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void sub_00000001409F4060(UNIT*, int);   // 0x00000001409F4060
 void sub_00000001409F4840(void*, int);   // 0x00000001409F4840
 
@@ -44,7 +44,7 @@ void sub_00000001409F4840(void*, int);   // 0x00000001409F4840
 void sub_000000014070EE80(UNIT* pArg1, int nArg2)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_14070EE80* pLocal2 = (Object_14070EE80*)sub_000000014070C680(nLocal1, nArg2);
+    Object_14070EE80* pLocal2 = (Object_14070EE80*)((void*)sub_000000014070C680(nLocal1, nArg2));
     if (!pLocal2)
         return;
     if (pLocal2->n38 < 0 || pLocal2->n38 >= DataTablesGetNumSkills(nLocal1))

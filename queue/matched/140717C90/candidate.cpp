@@ -1,6 +1,9 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2DynamicPathStrc;
 struct D2SeedStrc;
@@ -31,22 +34,19 @@ struct D2SkillsTxt
     short an140[1];                         // 0x140
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
 int DataTablesGetNumSkills(unsigned char);   // 0x00000001404D4850
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_0000000140A65920(void*);   // 0x0000000140A65920
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140717C90
 void sub_0000000140717C90(UNIT* pArg1)
@@ -97,7 +97,7 @@ void sub_0000000140717C90(UNIT* pArg1)
     {
         if (pLocal3->an140[2] >= 0)
         {
-            switch (sub_0000000140491090(UNITS_GetSeed(pArg1), 3))
+            switch (sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg1)), 3))
             {
             case 0:
                 tLocal7.n20 = pLocal3->an140[1];
@@ -108,7 +108,7 @@ void sub_0000000140717C90(UNIT* pArg1)
         }
         else
         {
-            switch (sub_0000000140491090(UNITS_GetSeed(pArg1), 2))
+            switch (sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg1)), 2))
             {
             case 0:
                 tLocal7.n20 = pLocal3->an140[1];

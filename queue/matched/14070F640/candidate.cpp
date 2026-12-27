@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct D2StatListStrc;
@@ -16,14 +19,11 @@ struct D2SkillsTxt
     int an190[1];                           // 0x190
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void sub_000000014053BCA0(void*, int, int, int, int, int, int);   // 0x000000014053BCA0
 void sub_000000014053C230(UNIT*, int, int);   // 0x000000014053C230
 int sub_000000014053C910(void*, int);   // 0x000000014053C910
-void* sub_000000014070C680(unsigned char, int);   // 0x000000014070C680
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
 
@@ -31,7 +31,7 @@ int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140
 void sub_000000014070F640(UNIT* pArg1, int nArg2)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_14070F640* pLocal2 = (Object_14070F640*)sub_000000014070C680(nLocal1, nArg2);
+    Object_14070F640* pLocal2 = (Object_14070F640*)((void*)sub_000000014070C680(nLocal1, nArg2));
     if (!pLocal2)
         return;
     D2StatListStrc* pLocal3 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, nArg2);
@@ -43,7 +43,7 @@ void sub_000000014070F640(UNIT* pArg1, int nArg2)
     D2SkillsTxt* pLocal7 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nLocal5);
     if (!pLocal7)
         return;
-    int nLocal8 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal7->an190[1], nLocal5, nLocal6);
+    int nLocal8 = sub_0000000140AE7590(nLocal1, pArg1, pLocal7->an190[1], nLocal5, nLocal6);
     if (nLocal8 <= 0)
         return;
     int nLocal9 = pLocal2->an02[0];

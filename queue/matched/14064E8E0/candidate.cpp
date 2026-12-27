@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // The same check where its value is used.
 #define BC_VERIFY_VALUE(expr, text) \
@@ -78,7 +80,6 @@ extern short g_0000000149E88914;   // 0x0000000149E88914
 extern short g_0000000149E88918;   // 0x0000000149E88918
 D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 int sub_0000000140367E00();   // 0x0000000140367E00
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 void CUNIT_RemoveClientSideUnit(int, int, void*, int);   // 0x000000014039AA90
 void sub_000000014039AB00(int, int);   // 0x000000014039AB00
 void* sub_000000014039C750(int, int);   // 0x000000014039C750
@@ -107,8 +108,6 @@ int sub_00000001406A50C0(int);   // 0x00000001406A50C0
 void sub_00000001406A5130(int, int);   // 0x00000001406A5130
 void* sub_00000001406A5160(int);   // 0x00000001406A5160
 int StatsGetState_1409D1C80(void*, int);   // 0x00000001409D1C80
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 void sub_00000001409F6C50(UNIT*, int);   // 0x00000001409F6C50
@@ -134,7 +133,6 @@ void INVENTORY_UpdateWeaponGUIDOnInsert(void*, void*);   // 0x0000000140A70130
 void INVENTORY_UpdateWeaponGUIDOnRemoval(void*, UNIT*);   // 0x0000000140A70340
 int INVENTORYGetLinkUnitId(Object_140A70680*);   // 0x0000000140A70680
 int sub_0000000140B2A730(UNIT*, UNIT*, int, int);   // 0x0000000140B2A730
-void DebugTrace(char const*, ...);   // 0x0000000141962F20
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 extern "C" void exit(int);
 

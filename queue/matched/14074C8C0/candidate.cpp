@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Buffer;
 struct D2ClientGlobalsStrc;
@@ -104,7 +107,6 @@ void* InlineString16(void*);   // 0x0000000140339830
 int sub_0000000140367E00();   // 0x0000000140367E00
 void* from_c_str(Object_140384160*, void*);   // 0x0000000140384160
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
-void* sub_00000001403A85A0(unsigned char, int);   // 0x00000001403A85A0
 void* String_000000014005D040(void*, void*);   // 0x00000001403B6390
 bool sub_000000014040C970(void*, void*);   // 0x000000014040C970
 void* Format(void*, void*, ...);   // 0x00000001404109E0
@@ -136,8 +138,6 @@ void* sub_000000014088DC80(Object_14088DC80_2*, Object_14088DC80_3*);   // 0x000
 void sub_00000001408AF330(void*, UNIT*, unsigned char);   // 0x00000001408AF330
 void* sub_00000001408AF540(void*, UNIT*, void*, UNIT*);   // 0x00000001408AF540
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 void* sub_0000000140F44550(unsigned short);   // 0x0000000140F44550
 void* StrGetStringByKey(Object_140384160);   // 0x0000000140F44630
@@ -211,7 +211,7 @@ void sub_000000014074C8C0(Object_14074C8C0_9* pArg1)
             sub_0000000140699A10((Object_140699A10*)pLocal15, &tLocal16);
             FreeBuffer(*(Buffer*)(&tLocal16));
         }
-        D2MonStatsTxt* pLocal19 = (D2MonStatsTxt*)sub_00000001403A85A0(nLocal14, UnitGetClassEx((UNIT*)pLocal13, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\VendorPanel.cpp", 119));
+        D2MonStatsTxt* pLocal19 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal14, UnitGetClassEx((UNIT*)pLocal13, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\VendorPanel.cpp", 119)));
         void* pLocal20 = pLocal19 ? (void*)sub_0000000140F44550(pLocal19->n36) : (void*)g_0000000145C89486;
         void* pLocal21 = sub_00000001406994F0(pArg1, (void*)"title");
         if (pLocal21)

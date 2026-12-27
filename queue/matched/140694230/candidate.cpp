@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
-#include "D2R/Seed.h"
+
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct Record_1400C5F30;
@@ -10,23 +12,15 @@ struct Record_1400C5F30
     unsigned char an24[1];                  // 0x24
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014039A770(UNIT*);   // 0x000000014039A770
 // iblis: differs the types here are placeholders, and the code is the same
 UNIT* UnitGetEnemy(UNIT*);   // 0x000000014039EF70
 // iblis: differs the types here are placeholders, and the code is the same
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_000000014061BDA0(UNIT*, int, int, int, int, int, int, int, int);   // 0x000000014061BDA0
 int sub_00000001409E9060(D2DynamicPathStrc*);   // 0x00000001409E9060
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E9090(D2DynamicPathStrc*);   // 0x00000001409E9090
-// iblis: differs the types here are placeholders, and the code is the same
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 void sub_0000000140A3EBC0(D2SeedStrc*);   // 0x0000000140A3EBC0
@@ -49,7 +43,7 @@ void sub_0000000140694230(UNIT* pArg1, int nArg2, int nArg3)
     if (!pLocal2)
         return;
     unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pArg1);
-    Record_1400C5F30* pLocal4 = sub_00000001403A81B0(nLocal3, nLocal1);
+    Record_1400C5F30* pLocal4 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal3, nLocal1));
     if (!pLocal4)
         return;
     if (pLocal4->an24[1] & gdwBitMasks[4])

@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -138,7 +140,6 @@ struct Class_1403BD260
 void* Allocator_143E5C680(void*);   // 0x0000000140335370
 void String_143E5C680(void*, void const*, unsigned long long);   // 0x00000001403353E0
 void* sub_000000014038E6C0(unsigned char, int);   // 0x000000014038E6C0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_0000000140406C30(char*, int);   // 0x0000000140406C30
 void* sub_000000014040D210(void*, void*);   // 0x000000014040D210
 void* sub_000000014040D240(void*, void*);   // 0x000000014040D240
@@ -235,7 +236,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     switch ((int)pLocal1->a3E[nArg8])
     {
     case 1:
-        SKILLDESC_AppendManaCost(pArg3, nLocal4, (D2SkillsTxt*)pArg4, nArg6, nLocal2, nArg7);
+        SKILLDESC_AppendManaCost(pArg3, nLocal4, pArg4, nArg6, nLocal2, nArg7);
         break;
     case 2:
 #line 3580 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
@@ -298,7 +299,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
         {
             sub_000000014040D240(pArg3, sub_0000000140F44550(nLocal5));
         }
-        sub_0000000140858070(nArg1, pArg2, pArg3, nArg5, (D2SkillsTxt*)pArg4, nArg6, 0);
+        sub_0000000140858070(nArg1, pArg2, pArg3, nArg5, pArg4, nArg6, 0);
         break;
     case 11:
         if (nLocal4 != 0x1506)
@@ -309,7 +310,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
         {
             sub_000000014040D240(pArg3, sub_0000000140F44550(nLocal5));
         }
-        sub_00000001408503A0(nArg1, pArg2, pArg3, nArg5, (D2SkillsTxt*)pArg4, nArg6);
+        sub_00000001408503A0(nArg1, pArg2, pArg3, nArg5, pArg4, nArg6);
         break;
     case 12:
         if (nLocal5 != 0x1506)
@@ -342,7 +343,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
         {
             sub_000000014040D240(pArg3, sub_0000000140F44550(nLocal5));
         }
-        sub_0000000140858760(nArg1, pArg2, pArg3, nArg5, (D2SkillsTxt*)pArg4, nArg6);
+        sub_0000000140858760(nArg1, pArg2, pArg3, nArg5, pArg4, nArg6);
         break;
     case 15:
 #line 3676 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
@@ -401,12 +402,12 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     case 22:
 #line 3726 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
         D2_ASSERT_TEXT((short)pLocal1->a38[0] >= 0, "skillDesc->wDescMissile[0] >= 0");
-        sub_0000000140858560(nArg1, (UNIT*)pArg2, pArg3, nArg5, (D2SkillsTxt*)pArg4, (short)pLocal1->a38[0], nArg6);
+        sub_0000000140858560(nArg1, (UNIT*)pArg2, pArg3, nArg5, pArg4, (short)pLocal1->a38[0], nArg6);
         break;
     case 23:
     {
         int nLocal10 = (short)pLocal1->a38[0];
-        Object_14084A5E0_8* missileStats = (Object_14084A5E0_8*)sub_00000001403A81B0(nArg1, nLocal10);
+        Object_14084A5E0_8* missileStats = (Object_14084A5E0_8*)((Record_1400C5F30*)DataTables_GetMissileTxt(nArg1, nLocal10));
 #line 3733 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
         D2_ASSERT_TEXT(missileStats, "missileStats");
         if (!missileStats)
@@ -426,7 +427,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
         }
 #line 3748 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
         D2_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        sub_0000000140858070(nArg1, pArg2, pArg3, nArg5, (D2SkillsTxt*)pArg4, nArg6, nLocal4);
+        sub_0000000140858070(nArg1, pArg2, pArg3, nArg5, pArg4, nArg6, nLocal4);
         break;
     case 25:
 #line 3752 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
@@ -455,7 +456,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
         {
             sub_000000014040D240(pArg3, sub_0000000140F44550(nLocal5));
         }
-        sub_0000000140858850(nArg1, pArg2, pArg3, nArg5, (D2SkillsTxt*)pArg4, nArg6);
+        sub_0000000140858850(nArg1, pArg2, pArg3, nArg5, pArg4, nArg6);
         break;
     case 27:
         if (nLocal4 != 0x1506)
@@ -466,11 +467,11 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
         {
             sub_000000014040D240(pArg3, sub_0000000140F44550(nLocal5));
         }
-        sub_0000000140858680(nArg1, pArg2, pArg3, nArg5, (D2SkillsTxt*)pArg4, nArg6);
+        sub_0000000140858680(nArg1, pArg2, pArg3, nArg5, pArg4, nArg6);
         break;
     case 28:
     {
-        Object_14084A5E0_8* missileStats = (Object_14084A5E0_8*)sub_00000001403A81B0(nArg1, (short)pLocal1->a38[0]);
+        Object_14084A5E0_8* missileStats = (Object_14084A5E0_8*)((Record_1400C5F30*)DataTables_GetMissileTxt(nArg1, (short)pLocal1->a38[0]));
 #line 3795 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
         D2_ASSERT_TEXT(missileStats, "missileStats");
         if (!missileStats)
@@ -483,7 +484,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     case 29:
     {
         int nLocal17 = (short)pLocal1->a38[0];
-        Object_14084A5E0_8* missileStats = (Object_14084A5E0_8*)sub_00000001403A81B0(nArg1, nLocal17);
+        Object_14084A5E0_8* missileStats = (Object_14084A5E0_8*)((Record_1400C5F30*)DataTables_GetMissileTxt(nArg1, nLocal17));
 #line 3807 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
         D2_ASSERT_TEXT(missileStats, "missileStats");
         if (!missileStats)
@@ -500,7 +501,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     }
     case 30:
     {
-        Object_14084A5E0_8* missileStats = (Object_14084A5E0_8*)sub_00000001403A81B0(nArg1, (short)pLocal1->a38[0]);
+        Object_14084A5E0_8* missileStats = (Object_14084A5E0_8*)((Record_1400C5F30*)DataTables_GetMissileTxt(nArg1, (short)pLocal1->a38[0]));
 #line 3823 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
         D2_ASSERT_TEXT(missileStats, "missileStats");
         if (!missileStats)
@@ -508,7 +509,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
             return false;
         }
         int nLocal23 = (short)missileStats->a3A[0];
-        void* pLocal24 = sub_00000001403A81B0(nArg1, nLocal23);
+        void* pLocal24 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nArg1, nLocal23));
         if (!pLocal24)
         {
             return false;
@@ -626,7 +627,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
         {
             return false;
         }
-        sub_00000001408597A0((UNIT*)pArg2, pArg3, nArg5, (D2SkillsTxt*)pArg4, nLocal4, pArg4->n110, nLocal2, nLocal3);
+        sub_00000001408597A0((UNIT*)pArg2, pArg3, nArg5, pArg4, nLocal4, pArg4->n110, nLocal2, nLocal3);
         break;
     }
     case 42:
@@ -675,7 +676,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
         sub_000000014084F9E0(pArg3, nLocal4, nLocal2, nLocal3, 0, 0);
         break;
     case 48:
-        sub_0000000140859A00(nArg1, pArg2, pArg3, nArg5, (D2SkillsTxt*)pArg4, nArg6);
+        sub_0000000140859A00(nArg1, pArg2, pArg3, nArg5, pArg4, nArg6);
         break;
     case 49:
     {
@@ -906,7 +907,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     case 78:
 #line 4193 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
         D2_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        sub_000000014085A630(pArg3, pArg2, (D2SkillsTxt*)pArg4, nLocal4, nLocal5, nArg10);
+        sub_000000014085A630(pArg3, pArg2, pArg4, nLocal4, nLocal5, nArg10);
         break;
     case 79:
     {

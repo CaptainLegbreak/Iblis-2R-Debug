@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SeedStrc;
 struct Object_140714910;
@@ -61,8 +64,6 @@ struct Object_140715020
 
 int sub_0000000140367E00();   // 0x0000000140367E00
 int sub_0000000140369110();   // 0x0000000140369110
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void* UnitGetCenterRoom();   // 0x000000014039E720
 int sub_00000001403F2ED0();   // 0x00000001403F2ED0
@@ -72,13 +73,16 @@ int sub_0000000140491DF0();   // 0x0000000140491DF0
 float sub_0000000140492190();   // 0x0000000140492190
 void sub_0000000140715020(Object_140715020_2*, Object_140715020*, int, int, int, int, int);   // 0x0000000140715020
 void sub_0000000140715440(void*, int, int, int, int);   // 0x0000000140715440
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140715EA0(int);   // 0x0000000140715EA0
 void* DungeonGetRoomFloorTiles(Object_14090B890*, int*);   // 0x000000014090B890
 void* sub_000000014090B9F0(void*, void*);   // 0x000000014090B9F0
+// iblis: differs the types here are placeholders, and the code is the same
 void DUNGEON_GetAdjacentRoomsListFromRoom(ROOM*, ROOM***, int*);   // 0x000000014090BA80
-int DUNGEON_GetLevelIdFromRoom(ROOM*);   // 0x000000014090C630
-void* sub_00000001409AF180(unsigned char, int);   // 0x00000001409AF180
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
+// iblis: differs the types here are placeholders, and the code is the same
+int RoomGetLevelID(ROOM*);   // 0x000000014090C630
+// iblis: differs the types here are placeholders, and the code is the same
+void* DATATBLS_GetLevelsTxtRecord(unsigned char, int);   // 0x00000001409AF180
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int sub_00000001416CC9D0();   // 0x00000001416CC9D0
 int sub_00000001416CCAB0();   // 0x00000001416CCAB0
@@ -133,9 +137,9 @@ void sub_0000000140714910(Object_140715020_2* pArg1, Object_140714910* pArg2)
     Object_14090B890** pLocal5;
     int nLocal6;
     DUNGEON_GetAdjacentRoomsListFromRoom(pLocal4, (ROOM***)(&pLocal5), &nLocal6);
-    int nLocal7 = DUNGEON_GetLevelIdFromRoom(pLocal4);
+    int nLocal7 = RoomGetLevelID(pLocal4);
     unsigned char nLocal8 = UnitGetGameVersion((UNIT const*)pLocal3);
-    Object_140714910_1* pLocal9 = (Object_140714910_1*)sub_00000001409AF180(nLocal8, nLocal7);
+    Object_140714910_1* pLocal9 = (Object_140714910_1*)DATATBLS_GetLevelsTxtRecord(nLocal8, nLocal7);
     (void)(pLocal9 || (_wassert((wchar_t const*)L"ptLvlData", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\dFloor.cpp", 313), 0));
     int nLocal10 = pLocal9->n17C == 0 ? 1 : 0;
     for (int nLocal11 = 0; nLocal11 < nLocal6; ++nLocal11)

@@ -1,13 +1,15 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct UNIT;
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void MISSILE_CltDoCommon(void*, float);   // 0x000000014061C6E0
 int PATH_CalculatePath(void*, void*, int, int);   // 0x00000001409E7B60
 void PATH_SetTargetPos(void*, unsigned int, unsigned int);   // 0x00000001409E8EF0
+// iblis: differs the types here are placeholders, and the code is the same
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void sub_0000000140AF0910(void*);   // 0x0000000140AF0910
 int sub_0000000140AF0A60(UNIT*);   // 0x0000000140AF0A60
