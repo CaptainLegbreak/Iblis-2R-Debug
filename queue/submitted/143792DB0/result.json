@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143792DB0",
+ "target": "bcCreateProcess",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143792DB0",
+  "0x0000000143794820",
+  "0x0000000143794900",
+  "0x0000000143794940",
+  "0x0000000143794980",
+  "0x0000000143794B20"
+ ],
+ "imports": {},
+ "source_sha256": "0329d4bee5e62a09b0c60f099ace1c34e94beecc23ccb85948908b98b7f38301",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:19:58",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

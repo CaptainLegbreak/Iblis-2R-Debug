@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014379ADB0",
+ "target": "bcMtx44_LH_Persp",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014379ADB0"
+ ],
+ "imports": {},
+ "source_sha256": "afbcfea7362d339ebbc9adbb271aeffb0bcf22af0bbea0e61abc0d5b47c71ffc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 19:20:02",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014379AC10",
+ "target": "bcMtx44_RH_Ortho",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014379AC10"
+ ],
+ "imports": {},
+ "source_sha256": "4852b20b51a0081ff25568cc8cafe51f70c49e11d469b7e7f5371e8a5d5bea43",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 19:20:02",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

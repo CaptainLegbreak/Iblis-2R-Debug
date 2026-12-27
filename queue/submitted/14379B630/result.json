@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014379B630",
+ "target": "bcInverse44",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014379B630"
+ ],
+ "imports": {},
+ "source_sha256": "fa30aa25ce524d1c5d74be020ae3f513bd6f4244cdc4bc444cfedd7a6813d164",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:20:03",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}
