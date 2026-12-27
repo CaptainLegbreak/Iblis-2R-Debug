@@ -13,7 +13,7 @@ int sub_00000001435287D0(Object_1435287D0*, int);   // 0x00000001435287D0
 // iblis: differs the result is used here
 
 // 0x00000001435226A0
-int sub_00000001435226A0(void* pArg1, int val)
+int FromUnsigned(void* pArg1, int val)
 {
     ((Object_1435226A0*)sub_0000000143526B90(pArg1, 0))->n00 = val;
     return sub_00000001435287D0((Object_1435287D0*)pArg1, 1);

@@ -18,7 +18,7 @@ void* sub_00000001434FB670(void*);   // 0x00000001434FB670
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001434FBB50(void*);   // 0x00000001434FBB50
 void* sub_00000001434FBCE0(void*);   // 0x00000001434FBCE0
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001434EF240
 void sub_00000001434EF240(int nArg1)
@@ -37,7 +37,7 @@ void sub_00000001434EF240(int nArg1)
     }
     if (intrn_valresult == 0)
     {
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return;
     }
     void* glob;

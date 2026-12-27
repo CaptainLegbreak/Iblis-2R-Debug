@@ -10,7 +10,7 @@ struct Object_14350E2B0
 };
 
 // 0x000000014350E2B0
-int sub_000000014350E2B0(Object_14350E2B0* param, void* buffer, unsigned int size)
+int PkwareBufferWrite(Object_14350E2B0* param, void* buffer, unsigned int size)
 {
     Object_14350E2B0* infoptr = param;
     unsigned int bytes = size < infoptr->n0C - infoptr->n08 ? size : infoptr->n0C - infoptr->n08;

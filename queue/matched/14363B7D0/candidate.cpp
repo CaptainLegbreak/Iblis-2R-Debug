@@ -18,7 +18,10 @@ struct Object_14363B7D0
 int sub_000000014363B7B0(int);   // 0x000000014363B7B0
 int sub_000000014363C3B0(void*);   // 0x000000014363C3B0
 bool bcToHexChar(int, unsigned char);   // 0x0000000143776E00
-long long sub_0000000143776E70(void*, unsigned long long, void*, unsigned long long);   // 0x0000000143776E70
+// iblis: differs the types here are placeholders, and the code is the same
+namespace cas {
+long long ToHexString(void*, unsigned long long, void*, unsigned long long);   // 0x0000000143776E70
+}
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x000000014363B7D0
@@ -31,6 +34,6 @@ void sub_000000014363B7D0(Object_14363B7D0* pArg1, unsigned long long nArg2, uns
     ((unsigned char*)pArg1)[0] = 48;
     ((unsigned char*)pArg1)[1] = (unsigned char)bcToHexChar(nArg3, 0);
     int nLocal1 = sub_000000014363B7B0(nArg4);
-    sub_0000000143776E70(&pArg1->n02, nArg2 - 2, &nLocal1, 4);
+    cas::ToHexString(&pArg1->n02, nArg2 - 2, &nLocal1, 4);
     memcpy(&pArg1->n0A, (const void*)".idx", (unsigned long long)(unsigned int)sub_000000014363C3B0((void*)".idx"));
 }

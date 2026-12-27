@@ -23,8 +23,10 @@ struct Object_143514CF0_1
 void* sub_0000000143515490(void*);   // 0x0000000143515490
 void sub_0000000143515860(void*, void*, int, void*);   // 0x0000000143515860
 
+namespace CHuffman { void* AllocNode(Object_143514CF0_1* pArg1, int linktype); }
+
 // 0x0000000143514CF0
-void* sub_0000000143514CF0(Object_143514CF0_1* pArg1, int linktype)
+void* CHuffman::AllocNode(Object_143514CF0_1* pArg1, int linktype)
 {
     Object_143514CF0* curr = (Object_143514CF0*)sub_0000000143515490(&pArg1->n5080);
     if (!curr)

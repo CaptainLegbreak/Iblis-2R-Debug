@@ -11,7 +11,7 @@ struct Object_143519EA0
 };
 
 void* operator new(unsigned long long);   // 0x00000001437D54F0
-void sub_00000001437D67D0(void*, int, void*, ...);   // 0x00000001437D67D0
+void SErrDisplayAppFatal(void*, int, void*, ...);   // 0x00000001437D67D0
 
 namespace IOARC4Unit {
 struct New_143519EA0
@@ -25,7 +25,7 @@ void* Create_143519EA0(Object_143519EA0* param, void* next)
 {
     if (!next)
     {
-        sub_00000001437D67D0((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\IOUnit\\IOARC4Unit.cpp", 22, (void*)"IOARC4Unit::Create: The ARC4 unit cannot be the last unit in the IO chain.");
+        SErrDisplayAppFatal((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\IOUnit\\IOARC4Unit.cpp", 22, (void*)"IOARC4Unit::Create: The ARC4 unit cannot be the last unit in the IO chain.");
     }
     return new New_143519EA0(param->p00, param->p08, param->p10, next);
 }

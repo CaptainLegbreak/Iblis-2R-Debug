@@ -8,13 +8,15 @@ struct D2File140B28AD0Strc
     long long n20;                          // 0x20
 };
 
-bool sub_000000014351B370(D2File140B28AD0Strc*, long long);   // 0x000000014351B370
+namespace IOWin32FileUnit {
+bool SetCursor(D2File140B28AD0Strc*, long long);   // 0x000000014351B370
+}
 extern "C" __declspec(dllimport) int WriteFile(void*, void*, int, void*, void*);
 
 // 0x000000014351B020
 bool sub_000000014351B020(D2File140B28AD0Strc* pArg1, void* buffer, long long start, long long amount)
 {
-    if (!sub_000000014351B370(pArg1, start))
+    if (!IOWin32FileUnit::SetCursor(pArg1, start))
         return false;
     while (amount != 0)
     {

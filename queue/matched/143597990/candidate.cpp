@@ -51,7 +51,9 @@ struct Object_143597990_3
     unsigned long long n00;             // 0x00
 };
 
-void* sub_0000000143544910(Object_143544910*);   // 0x0000000143544910
+namespace bcString {
+void* Data(Object_143544910*);   // 0x0000000143544910
+}
 int sub_0000000143547170(void*);   // 0x0000000143547170
 unsigned char sub_0000000143599210(void*, void*, Object_143599210_3*, Object_143599210_4*, int, Object_1434DC4C0_1*, unsigned char, void*);   // 0x0000000143599210
 void* sub_000000014359AFA0(void*);   // 0x000000014359AFA0
@@ -59,6 +61,7 @@ void* sub_000000014359AFC0(void*);   // 0x000000014359AFC0
 bool sub_000000014359B020(void*);   // 0x000000014359B020
 bool sub_00000001435DC9B0(unsigned int);   // 0x00000001435DC9B0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143597990
 bool sub_0000000143597990(Object_143597990_1* pArg1, Object_143597990* pArg2, unsigned char nArg3)
@@ -74,7 +77,7 @@ bool sub_0000000143597990(Object_143597990_1* pArg1, Object_143597990* pArg2, un
     Object_143597990_2* pLocal9 = (Object_143597990_2*)pLocal8;
     void* pLocal10 = nArg3 ? (void*)(&pArg1->n148) : (void*)(&pArg1->nC0);
     Object_143597990_3* pLocal11 = (Object_143597990_3*)pLocal10;
-    E8 nLocal12 = (E8)sub_0000000143599210(pArg1->p08, sub_0000000143544910((Object_143544910*)(&pArg1->n30)), (Object_143599210_3*)pLocal1, (Object_143599210_4*)pLocal2, nLocal3, (Object_1434DC4C0_1*)pLocal5, nArg3, pLocal7);
+    E8 nLocal12 = (E8)sub_0000000143599210(pArg1->p08, bcString::Data((Object_143544910*)(&pArg1->n30)), (Object_143599210_3*)pLocal1, (Object_143599210_4*)pLocal2, nLocal3, (Object_1434DC4C0_1*)pLocal5, nArg3, pLocal7);
     if (nLocal12 != E8())
     {
         if (true)

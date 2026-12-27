@@ -26,26 +26,32 @@ struct Object_14350C9A0
     Object_14350C9A0_2* p20;                // 0x20
 };
 
-void* sub_0000000143514CF0(void*, int);   // 0x0000000143514CF0
+namespace CHuffman {
+void* AllocNode(void*, int);   // 0x0000000143514CF0
 // iblis: differs the types here are placeholders, and the code is the same
+}
 void* sub_0000000143515490(void*);   // 0x0000000143515490
-void sub_00000001435154C0(void*, void*);   // 0x00000001435154C0
+namespace CHuffman {
+void IncrementWeight(void*, void*);   // 0x00000001435154C0
 // iblis: differs the types here are placeholders, and the code is the same
+}
+
+namespace CHuffman { void AddSymbol(Object_14350C9A0_1* pArg1, int symbol); }
 
 // 0x000000014350C9A0
-void sub_000000014350C9A0(Object_14350C9A0_1* pArg1, int symbol)
+void CHuffman::AddSymbol(Object_14350C9A0_1* pArg1, int symbol)
 {
     Object_14350C9A0* parent = (Object_14350C9A0*)sub_0000000143515490(&pArg1->n5098);
-    Object_14350C9A0_2* oldchild = (Object_14350C9A0_2*)sub_0000000143514CF0(pArg1, 1);
+    Object_14350C9A0_2* oldchild = (Object_14350C9A0_2*)CHuffman::AllocNode(pArg1, 1);
     oldchild->n10 = parent->n10;
     oldchild->n14 = parent->n14;
     oldchild->p18 = parent;
     pArg1->ap50B8[oldchild->n10] = oldchild;
-    Object_14350C9A0_2* newchild = (Object_14350C9A0_2*)sub_0000000143514CF0(pArg1, 1);
+    Object_14350C9A0_2* newchild = (Object_14350C9A0_2*)CHuffman::AllocNode(pArg1, 1);
     newchild->n10 = symbol;
     newchild->n14 = 0;
     newchild->p18 = parent;
     pArg1->ap50B8[symbol] = newchild;
     parent->p20 = newchild;
-    sub_00000001435154C0(pArg1, newchild);
+    CHuffman::IncrementWeight(pArg1, newchild);
 }

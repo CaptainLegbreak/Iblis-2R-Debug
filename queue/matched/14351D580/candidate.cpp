@@ -9,7 +9,7 @@ struct Object_14351D580
 };
 
 // 0x000000014351D580
-void sub_000000014351D580(Object_14351D580* context)
+void MD5Init(Object_14351D580* context)
 {
     context->an10[1] = 0;
     context->an10[0] = 0;

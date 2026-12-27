@@ -10,8 +10,10 @@ struct Object_143517660
 void* sub_00000001435190A0(void*, void*);   // 0x00000001435190A0
 void* sub_0000000143519E20(void*);   // 0x0000000143519E20
 
+namespace IOAlignUnit { void DumpCacheState(Object_143517660* pArg1); }
+
 // 0x0000000143517660
-void sub_0000000143517660(Object_143517660* pArg1)
+void IOAlignUnit::DumpCacheState(Object_143517660* pArg1)
 {
     void* entryCount = sub_0000000143519E20(&pArg1->n38);
     unsigned long long index = 0;

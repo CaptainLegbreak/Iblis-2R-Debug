@@ -2,9 +2,9 @@
 
 struct Object_143527040;
 
-int sub_0000000143522D50(void*);   // 0x0000000143522D50
+int IsZero(void*);   // 0x0000000143522D50
 int sub_0000000143523EC0(void*, void*);   // 0x0000000143523EC0
-void sub_00000001435240A0(void*, void*, void*, void*, void*);   // 0x00000001435240A0
+void Div(void*, void*, void*, void*, void*);   // 0x00000001435240A0
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143526A90(void*, void*);   // 0x0000000143526A90
 // iblis: differs the types here are placeholders, and the code is the same
@@ -30,9 +30,9 @@ void sub_00000001435226E0(void* pArg1, void* b, void* c, void* stack)
         sub_0000000143526A90(bb, c);
         sub_0000000143526A90(cc, b);
     }
-    while (!sub_0000000143522D50(cc))
+    while (!IsZero(cc))
     {
-        sub_00000001435240A0(bb, aa, bb, cc, stack);
+        Div(bb, aa, bb, cc, stack);
         sub_0000000143526A90(bb, cc);
         sub_0000000143526A90(cc, aa);
     }

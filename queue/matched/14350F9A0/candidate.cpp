@@ -25,11 +25,11 @@ struct Object_14350F9A0_2
     void* p08;                          // 0x08
 };
 
-int sub_000000014350F6A0(long long, long long, int);   // 0x000000014350F6A0
+int BuffersOverlap(long long, long long, int);   // 0x000000014350F6A0
 void* sub_000000014350F700(int, void*);   // 0x000000014350F700
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014350F920(void*, int);   // 0x000000014350F920
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 extern Object_14350F9A0_2 g_000000014820C050[];   // 0x000000014820C050
@@ -75,7 +75,7 @@ int SCompCompress(void* pArg1, Object_14350F9A0* destsize, long long nArg3, unsi
     }
     if (!intrn_valresult)
     {
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return 0;
     }
     if (nArg4 == nLocal1)
@@ -106,7 +106,7 @@ int SCompCompress(void* pArg1, Object_14350F9A0* destsize, long long nArg3, unsi
     }
     int global = 0;
     void* work = 0;
-    if (operations >= 2 || (sub_000000014350F6A0((long long)pArg1, nArg3, nArg4) && operations))
+    if (operations >= 2 || (BuffersOverlap((long long)pArg1, nArg3, nArg4) && operations))
     {
         work = sub_000000014350F700(nLocal1, &global);
     }
@@ -119,9 +119,9 @@ int SCompCompress(void* pArg1, Object_14350F9A0* destsize, long long nArg3, unsi
         {
             --operations;
             void* target = operations & 1 ? work : pArg1;
-            if (sub_000000014350F6A0((long long)target, (long long)curr, size))
+            if (BuffersOverlap((long long)target, (long long)curr, size))
             {
-                target = sub_000000014350F6A0((long long)target, (long long)work, size) ? pArg1 : work;
+                target = BuffersOverlap((long long)target, (long long)work, size) ? pArg1 : work;
             }
             unsigned int targetsize = nLocal1;
             int ok = ((int (*)(void*, void*, void*, int, void*))((Object_14350F9A0_2*)((void*)"@"))[loop].p08)(target, &targetsize, curr, size, pArg5);

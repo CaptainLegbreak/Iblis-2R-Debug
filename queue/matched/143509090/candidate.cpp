@@ -31,7 +31,9 @@ struct Local_143509090
 
 void sub_0000000143509220(Object_1409399D0* pArg1, unsigned char* pArg2);   // 0x0000000143509220
 void sub_000000014034D850(Object_14034D850* pArg1, void** pArg2);   // 0x000000014034D850
-void sub_0000000143777E80(Object_143777E80* pArg1);   // 0x0000000143777E80
+namespace bcDebugArgs {
+void Truncate(Object_143777E80* pArg1);   // 0x0000000143777E80
+}
 
 // 0x0000000143509090
 void* sub_0000000143509090(void* pArg1, void* pArg2, void* pArg3)
@@ -44,7 +46,7 @@ void* sub_0000000143509090(void* pArg1, void* pArg2, void* pArg3)
         tLocal.n04 = 0;
         sub_000000014034D850((Object_14034D850*)pArg1, (void**)pArg3);
         tLocal.n08 = 0;
-        sub_0000000143777E80((Object_143777E80*)pArg1);
+        bcDebugArgs::Truncate((Object_143777E80*)pArg1);
     }
     return (void*)((Object_143509090*)pArg1)->p00;
 }

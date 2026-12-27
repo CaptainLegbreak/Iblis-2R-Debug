@@ -9,7 +9,10 @@ struct sub_0000000143637FD0_Object
 };
 
 void sub_000000014122AD60(D2PoolLock* pLock);   // 0x000000014378F6B0
-void sub_000000014365B9A0(sub_0000000143637FD0_Object* pObject);   // 0x000000014365B9A0
+namespace cas { namespace ArchiveFileCache {
+void Clear(sub_0000000143637FD0_Object* pObject);   // 0x000000014365B9A0
+// iblis: differs the types here are placeholders, and the code is the same
+} }
 void sub_000000014033FE80(D2PoolLock* pLock);   // 0x000000014378F730
 
 struct sub_0000000143637FD0_Guard
@@ -24,5 +27,5 @@ struct sub_0000000143637FD0_Guard
 void sub_0000000143637FD0(sub_0000000143637FD0_Object* pObject)
 {
     sub_0000000143637FD0_Guard tGuard(reinterpret_cast<D2PoolLock*>(pObject->aLock));
-    sub_000000014365B9A0(pObject);
+    cas::ArchiveFileCache::Clear(pObject);
 }

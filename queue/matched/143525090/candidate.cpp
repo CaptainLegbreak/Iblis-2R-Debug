@@ -10,7 +10,7 @@ void* sub_0000000143527740(void*);   // 0x0000000143527740
 // iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143525090
-void sub_0000000143525090(void* output, unsigned int dataBytes)
+void EncodeDataBytes(void* output, unsigned int dataBytes)
 {
     while (dataBytes)
     {

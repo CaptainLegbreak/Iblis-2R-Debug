@@ -21,7 +21,7 @@ struct Object_14352A350_2
 void sub_0000000140FE5250(void*, void*);   // 0x0000000140FE5250
 
 // 0x000000014352A350
-void sub_000000014352A350(void* data, unsigned long long length, void* cryptKey, Object_14352A350_1* resultKey)
+void SARC4ProcessBuffer(void* data, unsigned long long length, void* cryptKey, Object_14352A350_1* resultKey)
 {
     if (!resultKey)
     {

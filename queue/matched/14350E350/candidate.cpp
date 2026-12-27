@@ -19,9 +19,9 @@ struct Object_14350E350
     void* _unk0x20[1];
 };
 
-int sub_000000014350E250(void*, void*);   // 0x000000014350E250
+int PkwareBufferRead(void*, void*);   // 0x000000014350E250
 // iblis: differs the types here are placeholders, and the code is the same
-int sub_000000014350E2B0(void*, void*, unsigned int);   // 0x000000014350E2B0
+int PkwareBufferWrite(void*, void*, unsigned int);   // 0x000000014350E2B0
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001437EFEE0(void*, void*, void*, void*, void*, void*);   // 0x00000001437EFEE0
 // iblis: differs the types here are placeholders, and the code is the same
@@ -36,7 +36,7 @@ int sub_000000014350E350(void* dest, int* destsize, void* pArg3, int sourcesize)
     info.p10 = pArg3;
     info.n18 = 0;
     info.n1C = sourcesize;
-    int err = sub_00000001437EFEE0((void*)sub_000000014350E250, &info, (void*)sub_000000014350E2B0, &info, nullptr, nullptr);
+    int err = sub_00000001437EFEE0((void*)PkwareBufferRead, &info, (void*)PkwareBufferWrite, &info, nullptr, nullptr);
     if (err != 0)
     {
 #line 1113 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SComp.cpp"

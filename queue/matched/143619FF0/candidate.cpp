@@ -27,18 +27,22 @@ struct Object_143619FF0
     char _unk0x00[0x10];
 };
 
-void* sub_0000000143544910(void*);   // 0x0000000143544910
+namespace bcString {
+void* Data(void*);   // 0x0000000143544910
+// iblis: differs the types here are placeholders, and the code is the same
+}
 void sub_000000014361AE80(void*, void*);   // 0x000000014361AE80
 void sub_000000014361AF80(void*, int, unsigned int, void*);   // 0x000000014361AF80
 // iblis: differs this caller does not show the class behind the pointer
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143619FF0
 int sub_0000000143619FF0(Object_143619FF0_1* pArg1, int nArg2, Object_143619FF0_3* pArg3, Object_143619FF0_2* pArg4)
 {
     int nLocal1 = 0;
     Object_143619FF0 tLocal2;
-    sub_000000014361AE80(&tLocal2, sub_0000000143544910(&pArg1->n18));
+    sub_000000014361AE80(&tLocal2, bcString::Data(&pArg1->n18));
     unsigned int nLocal3 = (unsigned int)(pArg1->n40 / 0x40000000);
     if (nLocal3 > 1023)
     {

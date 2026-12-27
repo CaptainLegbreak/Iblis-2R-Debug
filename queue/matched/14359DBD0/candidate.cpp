@@ -40,7 +40,10 @@ struct Object_14359DBD0
     void* p48;                              // 0x48
 };
 
-void* sub_0000000143544910(void*);   // 0x0000000143544910
+namespace bcString {
+void* Data(void*);   // 0x0000000143544910
+// iblis: differs the types here are placeholders, and the code is the same
+}
 bool sub_0000000143546380(void*);   // 0x0000000143546380
 void* sub_0000000143594640(void*);   // 0x0000000143594640
 void* sub_000000014359C720(void*, void*, void*, void*);   // 0x000000014359C720
@@ -55,6 +58,7 @@ void* sub_0000000143665660();   // 0x0000000143665660
 void* sub_0000000143666D30(int);   // 0x0000000143666D30
 int sub_0000000143668DC0(void*, int, ...);   // 0x0000000143668DC0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014359DBD0
 bool sub_000000014359DBD0(Object_14359DBD0* pArg1)
@@ -109,7 +113,7 @@ bool sub_000000014359DBD0(Object_14359DBD0* pArg1)
     } while (0);
     do
     {
-        int nLocal9 = sub_0000000143668DC0(pArg1->p48, 0x2712, sub_0000000143544910(&pArg1->n20));
+        int nLocal9 = sub_0000000143668DC0(pArg1->p48, 0x2712, bcString::Data(&pArg1->n20));
         if (nLocal9 != 0)
         {
             if (0 != 1)

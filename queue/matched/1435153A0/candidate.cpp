@@ -9,7 +9,7 @@ struct Object_1435153A0
     int n10;                                // 0x10
 };
 
-void sub_00000001437D67D0(void*, int, void*, ...);   // 0x00000001437D67D0
+void SErrDisplayAppFatal(void*, int, void*, ...);   // 0x00000001437D67D0
 // iblis: differs its verified types are not declared in this unit
 
 // 0x00000001435153A0
@@ -26,5 +26,5 @@ void sub_00000001435153A0(Object_1435153A0* pArg1, long long ptr)
         }
         current = current + (unsigned long long)pArg1->n08;
     }
-    sub_00000001437D67D0((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SComp.cpp", 0x7BE, (void*)"freed a non-pool entry!");
+    SErrDisplayAppFatal((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SComp.cpp", 0x7BE, (void*)"freed a non-pool entry!");
 }

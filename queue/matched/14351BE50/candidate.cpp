@@ -12,7 +12,7 @@ struct Object_14351BE50
 extern "C" wchar_t* wcschr(const wchar_t*, wchar_t);
 
 // 0x000000014351BE50
-void* sub_000000014351BE50(void* path)
+void* SkipRoot(void* path)
 {
     Object_14351BE50* p = (Object_14351BE50*)path;
     if ((p->n00 >= 65 && p->n00 <= 90) || (p->n00 >= 97 && p->n00 <= 122))

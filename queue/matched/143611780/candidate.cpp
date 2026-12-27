@@ -32,8 +32,11 @@ void sub_0000000143601FC0(void*);   // 0x0000000143601FC0
 bool sub_0000000143602150(void*);   // 0x0000000143602150
 void* sub_0000000143603B20(void*);   // 0x0000000143603B20
 int sub_0000000143603DE0(void*, void*, void*, int, void*, void*, void*, void*, void*, int);   // 0x0000000143603DE0
-unsigned char sub_00000001436132D0(Object_1436132D0*, unsigned char*, unsigned int, unsigned int*);   // 0x00000001436132D0
+namespace cas { namespace DynamicStorage {
+unsigned char GetSegment(Object_1436132D0*, unsigned char*, unsigned int, unsigned int*);   // 0x00000001436132D0
+} }
 bool sub_00000001436133A0(void*, void*);   // 0x00000001436133A0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143637CE0(Object_143637CE0*, void*, void*, void*, int, int*, unsigned char, void*, void*);   // 0x0000000143637CE0
 
 // 0x0000000143611780
@@ -42,7 +45,7 @@ int sub_0000000143611780(Object_1436132D0* pArg1, void* pArg2, long long nArg3, 
     Object_143611780 tLocal1 = {};
     *pArg6 = tLocal1.p00;
     unsigned int nLocal2 = 0;
-    if (!sub_00000001436132D0(pArg1, (unsigned char*)nArg3, nArg4, &nLocal2))
+    if (!cas::DynamicStorage::GetSegment(pArg1, (unsigned char*)nArg3, nArg4, &nLocal2))
         return 10;
     if (nArg4 == 0)
         return 0;

@@ -9,8 +9,10 @@ struct Object_143527590
 
 int sub_0000000143527150(void*);   // 0x0000000143527150
 
+namespace BigBuffer { int IsUsed(Object_143527590* pArg1, int index); }
+
 // 0x0000000143527590
-int sub_0000000143527590(Object_143527590* pArg1, int index)
+int BigBuffer::IsUsed(Object_143527590* pArg1, int index)
 {
     return (unsigned int)(index + pArg1->n18) < sub_0000000143527150(pArg1) ? 1 : 0;
 }

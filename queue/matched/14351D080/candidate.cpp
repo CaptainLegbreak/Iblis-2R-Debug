@@ -12,7 +12,7 @@ struct Object_14351D080
 
 void* sub_00000001434FA7B0(void*);   // 0x00000001434FA7B0
 void* operator new(unsigned long long);   // 0x00000001437D54F0
-void sub_00000001437D67D0(void*, int, void*, ...);   // 0x00000001437D67D0
+void SErrDisplayAppFatal(void*, int, void*, ...);   // 0x00000001437D67D0
 
 namespace IOStreamUnit {
 struct Val_14351D080_0
@@ -33,7 +33,7 @@ void* Create_14351D080(Object_14351D080* param, void* next)
 {
     if (next)
     {
-        sub_00000001437D67D0((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\IOUnit\\IOStreamUnit.cpp", 17, (void*)"IOStreamUnit::Create: The Stream unit needs to be the final unit in the chain.");
+        SErrDisplayAppFatal((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\IOUnit\\IOStreamUnit.cpp", 17, (void*)"IOStreamUnit::Create: The Stream unit needs to be the final unit in the chain.");
     }
     return new New_14351D080(Val_14351D080_0((Object_1434FABB0_1*)sub_00000001434FA7B0(&param->n00)));
 }

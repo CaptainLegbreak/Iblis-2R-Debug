@@ -25,7 +25,10 @@ struct Object_14353B350
 
 void* sub_0000000143544970(void*);   // 0x0000000143544970
 bool sub_0000000143546380(void*);   // 0x0000000143546380
-void* sub_00000001435471D0(void*);   // 0x00000001435471D0
+namespace bcString {
+void* Size(void*);   // 0x00000001435471D0
+// iblis: differs the types here are placeholders, and the code is the same
+}
 void* sub_0000000143548CD0(void*);   // 0x0000000143548CD0
 void* sub_0000000143548F90(void*);   // 0x0000000143548F90
 
@@ -38,7 +41,7 @@ int sub_000000014353B350(Object_14353B350* pArg1, long long nArg2)
     for (Object_14353B350_1* pLocal4 = (Object_14353B350_1*)sub_0000000143548F90(pLocal2); pLocal3 != pLocal4; ++pLocal3)
     {
         Object_14353B350_1* pLocal5 = pLocal3;
-        unsigned int nLocal6 = (int)(long long)sub_00000001435471D0(pLocal5) + 1;
+        unsigned int nLocal6 = (int)(long long)bcString::Size(pLocal5) + 1;
 #line 338 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\encoding_table\\encoding_table.cpp"
         D2_ASSERT_TEXT(!sub_0000000143546380(pLocal5), "!eSpec.IsEmpty()");
         memcpy((void*)nLocal1, sub_0000000143544970(pLocal5), nLocal6);

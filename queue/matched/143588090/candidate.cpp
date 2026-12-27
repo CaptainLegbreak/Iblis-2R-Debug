@@ -95,7 +95,9 @@ int sub_0000000140547540(void*, int);   // 0x0000000140547540
 void* sub_0000000140A26B90(void*, void*);   // 0x0000000140A26B90
 int sub_0000000142B359B0(void*, int);   // 0x0000000142B359B0
 void* sub_0000000143532F20(Object_143532F20_1*, Object_143532F20*);   // 0x0000000143532F20
-void* sub_0000000143544910(Object_143544910*);   // 0x0000000143544910
+namespace bcString {
+void* Data(Object_143544910*);   // 0x0000000143544910
+}
 void sub_0000000143588950(void**, Object_143588950*, void*);   // 0x0000000143588950
 void* sub_0000000143589E50(Object_143589E50*);   // 0x0000000143589E50
 void sub_000000014358A710(void*, void*, void*, void*);   // 0x000000014358A710
@@ -132,7 +134,7 @@ void sub_0000000143588090(Object_143588090* pArg1)
         sub_000000014358A710(&pArg1->p00->n08, &tLocal8, (void*)sub_0000000143588950, pLocal7);
         void* pLocal9;
         *(Object_143588090_6*)&pLocal7->p10 = *(Object_143588090_6*)&((Object_143588090_5*)sub_0000000143532F20((Object_143532F20_1*)sub_000000014358CA10(&tLocal8), (Object_143532F20*)(&pLocal9)))->p00;
-        sub_00000001435CF170((Object_1435CF170*)sub_000000014358CA10(&tLocal8), &((Object_143588090_8*)(&pLocal7->n18))->n00, &((Object_143588090_9*)sub_0000000143544910((Object_143544910*)pLocal6))->n00, &((Object_143588090_10*)sub_0000000143544910((Object_143544910*)(&pLocal6->n60)))->n00, 1, pArg1->p10, pArg1->p18);
+        sub_00000001435CF170((Object_1435CF170*)sub_000000014358CA10(&tLocal8), &((Object_143588090_8*)(&pLocal7->n18))->n00, &((Object_143588090_9*)bcString::Data((Object_143544910*)pLocal6))->n00, &((Object_143588090_10*)bcString::Data((Object_143544910*)(&pLocal6->n60)))->n00, 1, pArg1->p10, pArg1->p18);
         sub_000000014358C540(&tLocal8);
     }
     ((sub_00000001433997B0_Guard*)(&pLocal1))->sub_00000001433997B0_Guard::~sub_00000001433997B0_Guard();

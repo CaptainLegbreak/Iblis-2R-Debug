@@ -32,14 +32,21 @@ void* sub_0000000140A26B90(void*, void*);   // 0x0000000140A26B90
 void sub_0000000140A26BD0(void*);   // 0x0000000140A26BD0
 // iblis: differs a destructor, called for a part of the object
 void* sub_00000001415BF810(void*, void*);   // 0x00000001415BF810
-void* sub_0000000143544910(void*);   // 0x0000000143544910
+namespace bcString {
+void* Data(void*);   // 0x0000000143544910
+// iblis: differs the types here are placeholders, and the code is the same
+}
 int sub_0000000143587AB0(void*, unsigned char, int, void*);   // 0x0000000143587AB0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000143588090(void*);   // 0x0000000143588090
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143588AD0(unsigned char);   // 0x0000000143588AD0
 void* sub_0000000143588B30(unsigned char);   // 0x0000000143588B30
 void* sub_0000000143589860(void*, void*);   // 0x0000000143589860
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001435899A0(void*, void*);   // 0x00000001435899A0
 void* sub_000000014358B840(void*, void*, void*, void*, void*, void*, void*);   // 0x000000014358B840
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014358B990(void*, void*);   // 0x000000014358B990
 bool sub_000000014358DB40(void*);   // 0x000000014358DB40
 
@@ -78,8 +85,8 @@ int sub_00000001435868D0(Object_1435868D0* pArg1, void* pArg2, int nArg3, void* 
     sub_000000014358B990(&tLocal8, pArg4);
     void* pLocal9 = sub_0000000143588B30(nArg5);
     void* pLocal10 = sub_0000000143588AD0(nArg5);
-    void* pLocal11 = sub_0000000143544910(&pArg1->n20);
-    void* pLocal12 = sub_0000000143544910(&pLocal7->n08);
+    void* pLocal11 = bcString::Data(&pArg1->n20);
+    void* pLocal12 = bcString::Data(&pLocal7->n08);
     void* pLocal13 = sub_000000014358B840(&pArg2, (void*)(unsigned long long)(unsigned int)nArg3, &pLocal12, &pLocal11, &pLocal10, &tLocal8, &pLocal9);
     *pArg7 = 0;
     int nLocal14 = (int)pLocal13;

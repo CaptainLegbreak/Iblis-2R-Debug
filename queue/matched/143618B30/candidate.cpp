@@ -65,7 +65,9 @@ struct Object_143618B30_6
 
 bool sub_000000014033AD30(int*);   // 0x000000014033AD30
 void* sub_0000000143537150(void*, void*);   // 0x0000000143537150
-void* sub_0000000143544910(Object_143544910*);   // 0x0000000143544910
+namespace bcString {
+void* Data(Object_143544910*);   // 0x0000000143544910
+}
 int sub_00000001436191B0(Object_1436191B0*, void*);   // 0x00000001436191B0
 int sub_000000014361A370(Object_14361A370*, int*);   // 0x000000014361A370
 bool sub_000000014361ABE0(Object_14361ABE0*, void*, int);   // 0x000000014361ABE0
@@ -80,23 +82,26 @@ void sub_00000001436217D0(void*);   // 0x00000001436217D0
 void* sub_00000001436218A0(void*);   // 0x00000001436218A0
 int sub_0000000143639500(void*, void*, int, void*, void*, void*);   // 0x0000000143639500
 int sub_000000014363A460(void*, void*, int, void*);   // 0x000000014363A460
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014363A5B0(Object_14363A5B0*, unsigned int);   // 0x000000014363A5B0
 int sub_000000014363CC30(void*, void*, int, int, void*);   // 0x000000014363CC30
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001436477B0(int);   // 0x00000001436477B0
 void sub_000000014378FC30(void*);   // 0x000000014378FC30
 int sub_0000000143797690(void*, unsigned char);   // 0x0000000143797690
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143618B30
 int sub_0000000143618B30(Object_143618B30* pArg1, Object_143618B30_6* pArg2, void* pArg3)
 {
-    int nLocal1 = sub_0000000143797690(sub_0000000143544910((Object_143544910*)(&pArg1->n18)), 1);
+    int nLocal1 = sub_0000000143797690(bcString::Data((Object_143544910*)(&pArg1->n18)), 1);
     if (!sub_000000014033AD30(&nLocal1))
     {
         Object_143618B30_1 tLocal2;
         sub_0000000143537150(&tLocal2, &nLocal1);
         int nLocal3 = nLocal1;
-        void* pLocal4 = sub_0000000143544910((Object_143544910*)(&pArg1->n18));
+        void* pLocal4 = bcString::Data((Object_143544910*)(&pArg1->n18));
         LogWrite("casc", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\casc\\1.4.28\\src\\dynamic\\container_index.cpp", 0x718, "Failed to create index directory '%s'. Error (%u): %s", pLocal4, nLocal3, &tLocal2);
         return sub_00000001436477B0(nLocal1);
     }
@@ -109,7 +114,7 @@ int sub_0000000143618B30(Object_143618B30* pArg1, Object_143618B30_6* pArg2, voi
         unsigned char nLocal9 = 0;
         void* pLocal10 = pArg1->p08;
         int nLocal11 = pArg1->n38;
-        void* pLocal12 = sub_0000000143544910((Object_143544910*)(&pArg1->n18));
+        void* pLocal12 = bcString::Data((Object_143544910*)(&pArg1->n18));
         void* pLocal13 = pArg1->p00;
         nLocal5 = sub_0000000143639500(pLocal13, pLocal12, nLocal11, pLocal10, &pArg1->n60, &nLocal9);
         if (!nLocal5)
@@ -150,7 +155,7 @@ int sub_0000000143618B30(Object_143618B30* pArg1, Object_143618B30_6* pArg2, voi
     sub_000000014361E510(&tLocal18, sub_000000014361EE60(&pLocal19, pArg1));
     void* pLocal20 = &pArg1->nB0;
     int nLocal21 = pArg1->n38;
-    void* pLocal22 = sub_0000000143544910((Object_143544910*)(&pArg1->n18));
+    void* pLocal22 = bcString::Data((Object_143544910*)(&pArg1->n18));
     nLocal5 = sub_000000014363A460(pLocal20, pLocal22, nLocal21, &pArg1->n60);
     if (nLocal5)
     {

@@ -7,8 +7,10 @@ struct Object_14350A350
     unsigned char n00;                      // 0x00
 };
 
+namespace MD5 { void* ToArray(Object_14350A350* pArg1, void* array); }
+
 // 0x000000014350A350
-void* sub_000000014350A350(Object_14350A350* pArg1, void* array)
+void* MD5::ToArray(Object_14350A350* pArg1, void* array)
 {
     if (array)
         memcpy(array, (const void*)(&pArg1->n00), 16);

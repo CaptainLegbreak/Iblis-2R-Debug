@@ -30,8 +30,11 @@ struct Object_1435DDEA0_1
 void sub_000000014041A880(void*);   // 0x000000014041A880
 bool sub_0000000140FB2D00(void*, void*, unsigned long long);   // 0x0000000140FB2D00
 void sub_000000014356B010(Object_14356B010_1*, void*, void*);   // 0x000000014356B010
-long long sub_0000000143776E70(void*, unsigned long long, void*, unsigned long long);   // 0x0000000143776E70
+namespace cas {
+long long ToHexString(void*, unsigned long long, void*, unsigned long long);   // 0x0000000143776E70
+}
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001435DDEA0
 unsigned char sub_00000001435DDEA0(Object_1435DDEA0* pArg1, void* pArg2, unsigned int nArg3)
@@ -57,9 +60,9 @@ unsigned char sub_00000001435DDEA0(Object_1435DDEA0* pArg1, void* pArg2, unsigne
         {
             unsigned int nLocal7 = pArg1->n1F * 2 + 1;
             void* pLocal8 = _alloca((unsigned long long)nLocal7);
-            sub_0000000143776E70(pLocal8, (unsigned long long)nLocal7, pLocal4, (unsigned long long)(unsigned int)pArg1->n1F);
+            cas::ToHexString(pLocal8, (unsigned long long)nLocal7, pLocal4, (unsigned long long)(unsigned int)pArg1->n1F);
             void* pLocal9 = _alloca((unsigned long long)nLocal7);
-            sub_0000000143776E70(pLocal9, (unsigned long long)nLocal7, &tLocal6, (unsigned long long)(unsigned int)pArg1->n1F);
+            cas::ToHexString(pLocal9, (unsigned long long)nLocal7, &tLocal6, (unsigned long long)(unsigned int)pArg1->n1F);
             if (true)
             {
                 LogWrite("tact", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\download\\cdn_index.cpp", 977, "CDN Index block %u failed hash verification. Expected %s, but got %s", nLocal3, pLocal8, pLocal9);

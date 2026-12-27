@@ -47,19 +47,24 @@ struct Object_1435A8D70_1
 };
 
 extern char g_0000000148227AD0[];   // 0x0000000148227AD0
+// iblis: differs the types here are placeholders, and the code is the same
 bool bcIsStrNullOrEmpty(char*);   // 0x0000000140362310
 void sub_0000000140940CE0(void*, void*, void*);   // 0x0000000140940CE0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001419B0520(void*, void*);   // 0x00000001419B0520
 bool sub_00000001434DC4C0(Object_1434DC4C0*, Object_1434DC4C0_1*);   // 0x00000001434DC4C0
 void* sub_00000001435428C0(void*, void*);   // 0x00000001435428C0
 void sub_0000000143549240(void*, unsigned char);   // 0x0000000143549240
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014355F330(Object_14355F330*);   // 0x000000014355F330
 void sub_00000001435A9620(void*);   // 0x00000001435A9620
 bool sub_00000001435A9AA0(void*, void*);   // 0x00000001435A9AA0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001435AA970(void*, void*, void*);   // 0x00000001435AA970
 int sub_00000001435AB570(void*, void*, void*);   // 0x00000001435AB570
-bool sub_000000014378E300(char*);   // 0x000000014378E300
+bool bcIsRootPath(char*);   // 0x000000014378E300
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001435A8D70
 void sub_00000001435A8D70(Object_1435A8D70_1* pArg1, unsigned char nArg2, Object_1435A8D70* pArg3, void* pArg4, void* buildConfig, Object_1434DC4C0* pArg6, unsigned char nArg7)
@@ -70,7 +75,7 @@ void sub_00000001435A8D70(Object_1435A8D70_1* pArg1, unsigned char nArg2, Object
     Object_1435A8D70 tLocal2;
     if (!bcIsStrNullOrEmpty((char*)pArg3))
     {
-        if (sub_000000014378E300((char*)pArg3))
+        if (bcIsRootPath((char*)pArg3))
             pLocal1 = pArg3;
         else
         {

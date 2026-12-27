@@ -89,11 +89,12 @@ void* sub_000000014363C3C0(void*, void*, void*);   // 0x000000014363C3C0
 void sub_000000014363C460(void*, void*, void*, void*);   // 0x000000014363C460
 void sub_000000014363C5F0(Object_14363C5F0*, void*);   // 0x000000014363C5F0
 int sub_00000001436477B0(int);   // 0x00000001436477B0
-void sub_0000000143791430(void**);   // 0x0000000143791430
+void bcCloseFile(void**);   // 0x0000000143791430
 void sub_0000000143796AE0(void*);   // 0x0000000143796AE0
 int sub_0000000143797AC0(Object_143797AC0*, void*, void*);   // 0x0000000143797AC0
 bool sub_0000000143797C50(Object_143797C50*, Object_143797C50_1*);   // 0x0000000143797C50
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014363B1F0
 int sub_000000014363B1F0(Object_14363B1F0_1* pArg1)
@@ -142,7 +143,7 @@ int sub_000000014363B1F0(Object_14363B1F0_1* pArg1)
         }
         if (pArg1->a18[nLocal11].n00)
         {
-            sub_0000000143791430((void**)(&pArg1->a18[nLocal11].n08));
+            bcCloseFile((void**)(&pArg1->a18[nLocal11].n08));
             Object_14363B1F0_8 tLocal15;
             sub_000000014363B7D0((Object_14363B7D0*)(&tLocal15), 15, nLocal11, pArg1->a18[nLocal11].n00);
             sub_000000014363C5F0((Object_14363C5F0*)(&tLocal7), &tLocal15);

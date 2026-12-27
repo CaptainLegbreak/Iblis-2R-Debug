@@ -25,7 +25,7 @@ void sub_0000000140FE5250(void*, void*);   // 0x0000000140FE5250
 void* sub_000000014352A8D0(void*);   // 0x000000014352A8D0
 void* sub_000000014352A8E0(void*);   // 0x000000014352A8E0
 void sub_000000014352A900(unsigned char*, unsigned char*, unsigned char);   // 0x000000014352A900
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 
 // 0x000000014352A1F0
 void sub_000000014352A1F0(void* pArg1, void* length, Object_14352A1F0* key)
@@ -34,7 +34,7 @@ void sub_000000014352A1F0(void* pArg1, void* length, Object_14352A1F0* key)
     {
 #line 23 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SARC4.cpp"
         D2_ASSERT_FAIL("data");
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return;
     }
     sub_000000014352A900((unsigned char*)sub_000000014352A8D0(key), (unsigned char*)sub_000000014352A8E0(&key->n00), 0);

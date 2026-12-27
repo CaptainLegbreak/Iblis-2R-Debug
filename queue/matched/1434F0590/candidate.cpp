@@ -1,7 +1,9 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
+namespace SFileStatic { void InitializeHashSource(int* pArg1); }
+
 // 0x00000001434F0590
-void sub_00000001434F0590(int* pArg1)
+void SFileStatic::InitializeHashSource(int* pArg1)
 {
     int seed = 0x100001;
     for (int loop1 = 0; loop1 < 256; ++loop1)

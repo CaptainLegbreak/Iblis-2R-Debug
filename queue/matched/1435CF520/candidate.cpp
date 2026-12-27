@@ -66,7 +66,9 @@ struct Object_1435CF520_5
 void* sub_00000001403361E0(void*, void*);   // 0x00000001403361E0
 int sub_00000001416CEE80(void*);   // 0x00000001416CEE80
 void* sub_0000000143537150(void*, void*);   // 0x0000000143537150
-void* sub_0000000143544910(Object_143544910*);   // 0x0000000143544910
+namespace bcString {
+void* Data(Object_143544910*);   // 0x0000000143544910
+}
 bool sub_000000014359A9E0(int*, int*);   // 0x000000014359A9E0
 void sub_00000001435CF350(void*, unsigned char);   // 0x00000001435CF350
 void sub_00000001435CF970(void*, void*, int);   // 0x00000001435CF970
@@ -80,9 +82,11 @@ void* sub_00000001435D03E0(void*);   // 0x00000001435D03E0
 bool sub_00000001435D0400(void*);   // 0x00000001435D0400
 void sub_00000001437CB880(void**);   // 0x00000001437CB880
 bool sub_00000001437CB8D0(void*, void*);   // 0x00000001437CB8D0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001437CC140();   // 0x00000001437CC140
 int sub_00000001437CD9E0(void*, void*, Object_1437CD9E0_1*, void**);   // 0x00000001437CD9E0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001435CF520
 bool sub_00000001435CF520(Object_1435CF520* pArg1)
@@ -90,7 +94,7 @@ bool sub_00000001435CF520(Object_1435CF520* pArg1)
     if (pArg1->p90)
     {
         pArg1->nA0 = 2;
-        ((void (*)(void*, void*, void*, unsigned char, void*, void*))pArg1->p90)(pArg1->p98, sub_0000000143544910((Object_143544910*)(&pArg1->n40)), sub_0000000143544910((Object_143544910*)(&pArg1->n60)), pArg1->n80, (void*)sub_00000001435CF970, pArg1);
+        ((void (*)(void*, void*, void*, unsigned char, void*, void*))pArg1->p90)(pArg1->p98, bcString::Data((Object_143544910*)(&pArg1->n40)), bcString::Data((Object_143544910*)(&pArg1->n60)), pArg1->n80, (void*)sub_00000001435CF970, pArg1);
         return false;
     }
     int nLocal1 = sub_00000001437CC140();
@@ -101,7 +105,7 @@ bool sub_00000001435CF520(Object_1435CF520* pArg1)
         sub_0000000143537150(&tLocal3, &nLocal2);
         if (true)
         {
-            LogWrite("tact", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\async_state\\async_dns_resolve_state.cpp", 145, "Network initialization error while performing host resolution for '%s'. Error (%d): %s", sub_0000000143544910((Object_143544910*)(&pArg1->n40)), nLocal2, &tLocal3);
+            LogWrite("tact", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\async_state\\async_dns_resolve_state.cpp", 145, "Network initialization error while performing host resolution for '%s'. Error (%d): %s", bcString::Data((Object_143544910*)(&pArg1->n40)), nLocal2, &tLocal3);
         }
         return true;
     }
@@ -116,7 +120,7 @@ bool sub_00000001435CF520(Object_1435CF520* pArg1)
     tLocal6.n00 = 0;
     Object_1435CF520_4 tLocal7;
     sub_00000001435D0250(&tLocal7);
-    int nLocal8 = sub_00000001437CD9E0(sub_0000000143544910((Object_143544910*)(&pArg1->n40)), sub_0000000143544910((Object_143544910*)(&pArg1->n60)), (Object_1437CD9E0_1*)(&tLocal6), (void**)(&tLocal7));
+    int nLocal8 = sub_00000001437CD9E0(bcString::Data((Object_143544910*)(&pArg1->n40)), bcString::Data((Object_143544910*)(&pArg1->n60)), (Object_1437CD9E0_1*)(&tLocal6), (void**)(&tLocal7));
     int nLocal9 = nLocal8;
     if (sub_000000014359A9E0(&nLocal9, (int*)""))
     {
@@ -124,7 +128,7 @@ bool sub_00000001435CF520(Object_1435CF520* pArg1)
         sub_0000000143537150(&tLocal10, &nLocal9);
         if (true)
         {
-            LogWrite("tact", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\async_state\\async_dns_resolve_state.cpp", 167, "Error while performing host resolution for '%s'. Error (%d): %s", sub_0000000143544910((Object_143544910*)(&pArg1->n40)), nLocal9, &tLocal10);
+            LogWrite("tact", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\async_state\\async_dns_resolve_state.cpp", 167, "Error while performing host resolution for '%s'. Error (%d): %s", bcString::Data((Object_143544910*)(&pArg1->n40)), nLocal9, &tLocal10);
         }
         unsigned char nLocal11 = 1;
         sub_00000001437CB880((void**)(&tLocal7));
@@ -139,7 +143,7 @@ bool sub_00000001435CF520(Object_1435CF520* pArg1)
         {
             if (true)
             {
-                LogWrite("tact", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\async_state\\async_dns_resolve_state.cpp", 179, "Address too long while performing host resolution for '%s'", sub_0000000143544910((Object_143544910*)(&pArg1->n40)));
+                LogWrite("tact", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\async_state\\async_dns_resolve_state.cpp", 179, "Address too long while performing host resolution for '%s'", bcString::Data((Object_143544910*)(&pArg1->n40)));
             }
             continue;
         }

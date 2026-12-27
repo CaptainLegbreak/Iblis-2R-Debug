@@ -44,7 +44,9 @@ struct Object_143598840_4
     long long _unk0x00[3];
 };
 
-void* sub_0000000143544910(Object_143544910*);   // 0x0000000143544910
+namespace bcString {
+void* Data(Object_143544910*);   // 0x0000000143544910
+}
 void* sub_000000014355FB70(Object_14355FB70*);   // 0x000000014355FB70
 bool sub_0000000143597DB0(Object_143597DB0_1*, Object_143597DB0*, unsigned char);   // 0x0000000143597DB0
 unsigned char sub_0000000143598170(Object_143598170*, void*);   // 0x0000000143598170
@@ -60,7 +62,7 @@ bool sub_0000000143598840(Object_143598840_1* pArg1, unsigned char nArg2)
 {
     Object_143598840 tLocal1;
     sub_000000014355FB70((Object_14355FB70*)(&tLocal1));
-    E8 nLocal2 = (E8)(unsigned char)sub_0000000143598C40(&tLocal1, pArg1->p08, sub_0000000143544910((Object_143544910*)(&pArg1->n10)), &((Object_143598840_2*)(&pArg1->n50))->n00);
+    E8 nLocal2 = (E8)(unsigned char)sub_0000000143598C40(&tLocal1, pArg1->p08, bcString::Data((Object_143544910*)(&pArg1->n10)), &((Object_143598840_2*)(&pArg1->n50))->n00);
     if (nLocal2 != E8())
     {
         unsigned char nLocal3 = (unsigned char)nLocal2;
@@ -76,7 +78,7 @@ bool sub_0000000143598840(Object_143598840_1* pArg1, unsigned char nArg2)
     if (nLocal2 != E8())
     {
         sub_00000001435DC920((Object_1435DC920*)pLocal5);
-        sub_0000000143598BA0(sub_0000000143544910((Object_143544910*)(&pArg1->n30)), pLocal9);
+        sub_0000000143598BA0(bcString::Data((Object_143544910*)(&pArg1->n30)), pLocal9);
     }
     unsigned char nLocal10 = (unsigned char)sub_0000000143597DB0((Object_143597DB0_1*)pArg1, (Object_143597DB0*)(&tLocal1), nArg2);
     sub_000000014359A930((Object_14359A930*)(&tLocal1));

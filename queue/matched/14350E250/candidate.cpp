@@ -16,7 +16,7 @@ struct Object_14350E250_1
 
 
 // 0x000000014350E250
-int sub_000000014350E250(void* param, Object_14350E250* buffer)
+int PkwareBufferRead(void* param, Object_14350E250* buffer)
 {
     Object_14350E250_1* infoptr = (Object_14350E250_1*)param;
     buffer->p00 = infoptr->p10;

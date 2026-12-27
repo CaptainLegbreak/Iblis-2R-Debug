@@ -141,7 +141,7 @@ Allocator_1436E8960* AllocatorInstance();   // 0x00000001436E8960
 void* sub_0000000143704250(char*);   // 0x0000000143704250
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 void* sub_00000001437DC6F0(void*);   // 0x00000001437DC6F0
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
@@ -152,7 +152,7 @@ struct Sc1_1434ED9E0
 };
 
 // 0x00000001434ED9E0
-int sub_00000001434ED9E0(void* archivehandle, Object_1434ED9E0_1* pArg2, int flags, Object_1434ED9E0* pArg4)
+int SFileOpenFileEx(void* archivehandle, Object_1434ED9E0_1* pArg2, int flags, Object_1434ED9E0* pArg4)
 {
     int intrn_valresult = 0;
     while (true)
@@ -181,7 +181,7 @@ int sub_00000001434ED9E0(void* archivehandle, Object_1434ED9E0_1* pArg2, int fla
     }
     if (!intrn_valresult)
     {
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return 0;
     }
     if (true)

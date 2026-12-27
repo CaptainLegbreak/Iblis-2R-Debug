@@ -18,19 +18,21 @@ struct Object_14361AAC0
 
 bool sub_000000014033AD30(int*);   // 0x000000014033AD30
 void sub_0000000140940CE0(void*, void*, void*);   // 0x0000000140940CE0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001419B0520(void*, void*);   // 0x00000001419B0520
 int sub_0000000142F387F0(void*);   // 0x0000000142F387F0
 void* sub_00000001435428C0(void*, void*);   // 0x00000001435428C0
 void* sub_000000014361EB10(void*, int*);   // 0x000000014361EB10
-bool sub_000000014378E300(void*);   // 0x000000014378E300
+bool bcIsRootPath(void*);   // 0x000000014378E300
 // iblis: differs this caller does not show the class behind the pointer
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014361AAC0
 bool sub_000000014361AAC0(void* pArg1, void* pArg2)
 {
     Object_14361AAC0 tLocal1;
-    if (sub_000000014378E300(pArg1))
+    if (bcIsRootPath(pArg1))
         sub_00000001419B0520(&tLocal1, pArg1);
     else
     {

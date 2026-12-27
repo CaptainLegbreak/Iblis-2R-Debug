@@ -2,8 +2,10 @@
 
 void sub_0000000143521030(void*, void*, void*);   // 0x0000000143521030
 
+namespace BigNum { void* Add(void** pArg1, void** b, void** c); }
+
 // 0x0000000143528E90
-void* sub_0000000143528E90(void** pArg1, void** b, void** c)
+void* BigNum::Add(void** pArg1, void** b, void** c)
 {
     sub_0000000143521030(*pArg1, *b, *c);
     return pArg1;

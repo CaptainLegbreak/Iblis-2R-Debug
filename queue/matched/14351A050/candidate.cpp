@@ -28,7 +28,7 @@ struct Interface_14351A050
 void* size(void*);   // 0x000000014039A0F0
 void* data(void*);   // 0x0000000140486430
 void* sub_0000000143519730(void*);   // 0x0000000143519730
-void sub_000000014352A350(void*, unsigned long long, void*, Object_14352A350_1*);   // 0x000000014352A350
+void SARC4ProcessBuffer(void*, unsigned long long, void*, Object_14352A350_1*);   // 0x000000014352A350
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x000000014351A050
@@ -40,7 +40,7 @@ unsigned char sub_000000014351A050(Object_14351A050* pArg1, void* pArg2, void* p
     }
     memcpy(data(&pArg1->n120), pArg2, (unsigned long long)pArg4);
     Object_14351A050_1 tLocal1;
-    sub_000000014352A350(data(&pArg1->n120), (unsigned long long)pArg4, &pArg1->n18, (Object_14352A350_1*)(&tLocal1));
+    SARC4ProcessBuffer(data(&pArg1->n120), (unsigned long long)pArg4, &pArg1->n18, (Object_14352A350_1*)(&tLocal1));
     void* pLocal2 = sub_0000000143519730(pArg1);
     return (unsigned char)((Interface_14351A050*)pLocal2)->vf2(data(&pArg1->n120), pArg3, pArg4);
 }

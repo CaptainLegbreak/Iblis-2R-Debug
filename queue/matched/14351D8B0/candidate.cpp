@@ -1,18 +1,18 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
 
-void sub_000000014351F130(int*, unsigned char*, int);   // 0x000000014351F130
+void Decode(int*, unsigned char*, int);   // 0x000000014351F130
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x000000014351D8B0
-void* sub_000000014351D8B0(void* state, void* block)
+void* MD5Transform(void* state, void* block)
 {
     unsigned int nLocal1 = ((int*)state)[0];
     unsigned int b = ((int*)state)[1];
     unsigned int c = ((int*)state)[2];
     unsigned int d = ((int*)state)[3];
     int x[16];
-    sub_000000014351F130((int*)x, (unsigned char*)block, 64);
+    Decode((int*)x, (unsigned char*)block, 64);
     nLocal1 += (b & c | ~b & d) + x[0] + 0xD76AA478U;
     nLocal1 = nLocal1 << 7 | nLocal1 >> 25;
     nLocal1 += b;

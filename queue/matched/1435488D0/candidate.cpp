@@ -20,13 +20,15 @@ struct Object_143533210
     long long n00;                          // 0x00
 };
 
-void* sub_0000000143533210(Object_143533210*);   // 0x0000000143533210
+namespace bcString {
+void* _AsDynamic(Object_143533210*);   // 0x0000000143533210
+}
 
 // 0x00000001435488D0
 void sub_00000001435488D0(Object_143533210* pArg1, unsigned int nArg2)
 {
     pArg1->n00 &= -2;
-    Object_1435488D0* pLocal1 = (Object_1435488D0*)sub_0000000143533210(pArg1);
+    Object_1435488D0* pLocal1 = (Object_1435488D0*)bcString::_AsDynamic(pArg1);
 #line 446 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\include\\bc\\internal\\string_buffer.inl"
     D2_ASSERT_TEXT(nArg2 <= pLocal1->n0C, "size <= d.capacity");
     pLocal1->p00[(unsigned long long)nArg2] = 0;

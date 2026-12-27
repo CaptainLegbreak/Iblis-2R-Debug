@@ -30,14 +30,26 @@ struct Interface_143542700
     virtual void vf4(void*);
 };
 
-void* sub_0000000143532A80(long long*);   // 0x0000000143532A80
-void* sub_0000000143533210(Object_143533210*);   // 0x0000000143533210
-bool sub_0000000143533330(long long*);   // 0x0000000143533330
-void* sub_0000000143544910(Object_143544910*);   // 0x0000000143544910
-int sub_00000001435471D0(void*);   // 0x00000001435471D0
+namespace bcString {
+void* Allocator(long long*);   // 0x0000000143532A80
+}
+namespace bcString {
+void* _AsDynamic(Object_143533210*);   // 0x0000000143533210
+}
+namespace bcString {
+bool _IsEmbedded(long long*);   // 0x0000000143533330
+}
+namespace bcString {
+void* Data(Object_143544910*);   // 0x0000000143544910
+}
+namespace bcString {
+int Size(void*);   // 0x00000001435471D0
 // iblis: differs the caller keeps 4 bytes
+}
 void sub_0000000143548980(Object_143548980*, unsigned int);   // 0x0000000143548980
-void sub_00000001437C62F0(Object_1435472B0*, void*, unsigned int);   // 0x00000001437C62F0
+namespace bcString {
+void Assign(Object_1435472B0*, void*, unsigned int);   // 0x00000001437C62F0
+}
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x0000000143542700
@@ -47,16 +59,16 @@ void* sub_0000000143542700(Object_143542700_1* pArg1, Object_143542700_2* other)
     {
         return pArg1;
     }
-    if (sub_0000000143532A80((long long*)pArg1) != sub_0000000143532A80((long long*)other))
+    if (bcString::Allocator((long long*)pArg1) != bcString::Allocator((long long*)other))
     {
-        sub_00000001437C62F0((Object_1435472B0*)pArg1, sub_0000000143544910((Object_143544910*)other), sub_00000001435471D0(other));
+        bcString::Assign((Object_1435472B0*)pArg1, bcString::Data((Object_143544910*)other), bcString::Size(other));
     }
     else
     {
-        if (!sub_0000000143533330((long long*)pArg1))
+        if (!bcString::_IsEmbedded((long long*)pArg1))
         {
-            void* pLocal1 = sub_0000000143532A80((long long*)pArg1);
-            ((Interface_143542700*)pLocal1)->vf4(((Object_143542700*)sub_0000000143533210((Object_143533210*)pArg1))->p00);
+            void* pLocal1 = bcString::Allocator((long long*)pArg1);
+            ((Interface_143542700*)pLocal1)->vf4(((Object_143542700*)bcString::_AsDynamic((Object_143533210*)pArg1))->p00);
         }
         pArg1->p00 = other->p00;
         memcpy(&pArg1->n08, &other->n08, 24);

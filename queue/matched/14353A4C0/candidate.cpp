@@ -80,11 +80,16 @@ int sub_000000014353F280(Object_14353F280*);   // 0x000000014353F280
 void* sub_0000000143542030(Object_143542030*, void*);   // 0x0000000143542030
 void sub_00000001435420A0(void*);   // 0x00000001435420A0
 void* sub_00000001435428C0(void*, void*);   // 0x00000001435428C0
-void* sub_0000000143544910(Object_143544910*);   // 0x0000000143544910
+namespace bcString {
+void* Data(Object_143544910*);   // 0x0000000143544910
+}
 void sub_0000000143545AF0(void*, void*, ...);   // 0x0000000143545AF0
 bool sub_0000000143546380(void*);   // 0x0000000143546380
 void sub_0000000143546600(void*, int);   // 0x0000000143546600
-void* sub_00000001435471D0(void*);   // 0x00000001435471D0
+namespace bcString {
+void* Size(void*);   // 0x00000001435471D0
+// iblis: differs the types here are placeholders, and the code is the same
+}
 void* sub_0000000143548B10(void*);   // 0x0000000143548B10
 void* sub_0000000143548CD0(void*);   // 0x0000000143548CD0
 void* sub_0000000143548F90(void*);   // 0x0000000143548F90
@@ -101,7 +106,7 @@ unsigned char sub_000000014353A4C0(Object_14353A4C0* pArg1, void* pArg2, void* p
         void* pLocal4 = pLocal2;
 #line 82 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\encoding_table\\encoding_table.cpp"
         D2_ASSERT_TEXT(!sub_0000000143546380(pLocal4), "!eSpec.IsEmpty()");
-        pArg1->n50 = (int)(long long)sub_00000001435471D0(pLocal4) + pArg1->n50 + 1;
+        pArg1->n50 = (int)(long long)bcString::Size(pLocal4) + pArg1->n50 + 1;
     }
     Object_14353A4C0_2 tLocal5;
     sub_0000000143542030((Object_143542030*)(&tLocal5), pArg1->p30);
@@ -127,7 +132,7 @@ unsigned char sub_000000014353A4C0(Object_14353A4C0* pArg1, void* pArg2, void* p
         sub_00000001435428C0(pArg3, (void*)"n");
     }
     int nLocal10 = pArg1->n50 + 22 + tLocal5.n08 + nLocal7 + tLocal5.n30 + nLocal9;
-    void* pLocal11 = (void*)(unsigned long long)(unsigned int)(nLocal10 + (int)(long long)sub_00000001435471D0(pArg3));
+    void* pLocal11 = (void*)(unsigned long long)(unsigned int)(nLocal10 + (int)(long long)bcString::Size(pArg3));
     sub_0000000143546600(pArg2, sub_000000014353F280((Object_14353F280*)(&pLocal11)));
     void* pLocal12 = sub_0000000140549D30(pArg2);
     pLocal12 = &((char*)pLocal12)[(unsigned int)sub_000000014353B180((Object_14353B180*)pArg1, pLocal12, tLocal5.n00, tLocal5.n04, tLocal5.n28, tLocal5.n2C)];
@@ -136,9 +141,9 @@ unsigned char sub_000000014353A4C0(Object_14353A4C0* pArg1, void* pArg2, void* p
     pLocal12 = &((char*)pLocal12)[(unsigned int)sub_000000014054B000(&tLocal5.n10)];
     sub_00000001403A6390(pLocal12, sub_0000000143548B10(&tLocal5.n38), (unsigned long long)(&((Object_14353A4C0_4*)((unsigned long long)(unsigned int)sub_000000014054B000(&tLocal5.n38)))->n00));
     pLocal12 = &((char*)pLocal12)[(unsigned int)sub_000000014054B000(&tLocal5.n38)];
-    memcpy(pLocal12, sub_0000000143544910((Object_143544910*)pArg3), (unsigned int)(&((Object_14353A4C0_5*)((unsigned long long)sub_00000001435471D0(pArg3)))->n00));
+    memcpy(pLocal12, bcString::Data((Object_143544910*)pArg3), (unsigned int)(&((Object_14353A4C0_5*)((unsigned long long)bcString::Size(pArg3)))->n00));
 #line 135 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\encoding_table\\encoding_table.cpp"
-    D2_ASSERT_TEXT((void*)((long long)sub_0000000140549D30(pArg2) + (long long)pLocal11) == (void*)(&((char*)pLocal12)[(unsigned int)(long long)sub_00000001435471D0(pArg3)]), "outBytes.Data() + encodingTableSize == data + outESpec.Size()");
+    D2_ASSERT_TEXT((void*)((long long)sub_0000000140549D30(pArg2) + (long long)pLocal11) == (void*)(&((char*)pLocal12)[(unsigned int)(long long)bcString::Size(pArg3)]), "outBytes.Data() + encodingTableSize == data + outESpec.Size()");
     sub_000000014353ACD0((Object_14353ACD0*)pArg1);
     unsigned char nLocal13 = 1;
     sub_00000001435420A0(&tLocal5.n28);

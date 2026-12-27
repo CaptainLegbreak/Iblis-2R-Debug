@@ -11,7 +11,9 @@ struct Object_143612AE0
 };
 
 int sub_0000000143612B70(Object_143612B70*, void*, void*);   // 0x0000000143612B70
-unsigned char sub_00000001436132D0(Object_1436132D0*, unsigned char*, unsigned int, unsigned int*);   // 0x00000001436132D0
+namespace cas { namespace DynamicStorage {
+unsigned char GetSegment(Object_1436132D0*, unsigned char*, unsigned int, unsigned int*);   // 0x00000001436132D0
+} }
 
 // 0x0000000143612AE0
 int sub_0000000143612AE0(Object_143612AE0* pArg1, void* pArg2)
@@ -21,7 +23,7 @@ int sub_0000000143612AE0(Object_143612AE0* pArg1, void* pArg2)
         return 5;
     }
     unsigned int nLocal1 = 0;
-    if (!sub_00000001436132D0((Object_1436132D0*)pArg1, (unsigned char*)pArg2, 0, &nLocal1))
+    if (!cas::DynamicStorage::GetSegment((Object_1436132D0*)pArg1, (unsigned char*)pArg2, 0, &nLocal1))
     {
         return 10;
     }

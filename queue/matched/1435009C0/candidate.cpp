@@ -40,18 +40,22 @@ struct Interface_1435009C0
 };
 
 void* sub_0000000140363840(void*);   // 0x0000000140363840
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140396840(void*);   // 0x0000000140396840
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001403975D0(void*);   // 0x00000001403975D0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001403FEA90(void*, void*);   // 0x00000001403FEA90
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140FA5080(void*, void*);   // 0x0000000140FA5080
 void* sub_0000000141610730(void*);   // 0x0000000141610730
 void* sub_00000001419B8230(void*);   // 0x00000001419B8230
 void* sub_00000001434DEE10(void*, Object_140384120);   // 0x00000001434DEE10
 // iblis: differs an object is passed by value
-int sub_00000001434EC9F0(void*, int, int, void*);   // 0x00000001434EC9F0
+int SFileOpenArchive(void*, int, int, void*);   // 0x00000001434EC9F0
 // iblis: differs the result is used here
-int sub_00000001434ECF70(Object_1434ECF70_1*, char*, int, int, Object_1434ECF70**);   // 0x00000001434ECF70
-int sub_00000001434ED2E0(void*, void*, int, int, void*);   // 0x00000001434ED2E0
+int SFileOpenPathAsArchive(Object_1434ECF70_1*, char*, int, int, Object_1434ECF70**);   // 0x00000001434ECF70
+int SFileOpenFileAsArchive(void*, void*, int, int, void*);   // 0x00000001434ED2E0
 // iblis: differs the result is used here
 void* sub_0000000143502050(void*);   // 0x0000000143502050
 void* operator new(unsigned long long);   // 0x00000001437D54F0
@@ -100,16 +104,16 @@ void* sub_00000001435009C0(void* pArg1, int nArg2, void* pArg3, unsigned char nA
         if ((E8)(unsigned char)((Interface_1435009C0*)pArg3)->vf3() == (E8)2)
         {
             void* pLocal7 = sub_0000000143502050(pArg3);
-            nLocal6 = sub_00000001434ED2E0(pLocal7, sub_0000000140396840(pArg1), 0, 0, &pLocal5) ? true : false;
+            nLocal6 = SFileOpenFileAsArchive(pLocal7, sub_0000000140396840(pArg1), 0, 0, &pLocal5) ? true : false;
             if (!nLocal6 && nArg4)
             {
-                nLocal6 = sub_00000001434ECF70((Object_1434ECF70_1*)pLocal7, (char*)sub_0000000140396840(pArg1), 0, 0x20000, (Object_1434ECF70**)(&pLocal5)) ? true : false;
+                nLocal6 = SFileOpenPathAsArchive((Object_1434ECF70_1*)pLocal7, (char*)sub_0000000140396840(pArg1), 0, 0x20000, (Object_1434ECF70**)(&pLocal5)) ? true : false;
             }
         }
     }
     else
     {
-        nLocal6 = sub_00000001434EC9F0(sub_0000000140396840(pArg1), 0, 0x20000, &pLocal5) ? true : false;
+        nLocal6 = SFileOpenArchive(sub_0000000140396840(pArg1), 0, 0x20000, &pLocal5) ? true : false;
     }
     if (!nLocal6)
     {

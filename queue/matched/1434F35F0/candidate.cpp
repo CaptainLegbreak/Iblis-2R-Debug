@@ -25,7 +25,7 @@ void* sub_00000001409015B0(void*, void*);   // 0x00000001409015B0
 char const* ReadFileUnbuffered(int);   // 0x00000001434F22C0
 int sub_00000001434F2530(void*, int, void*, int, void*, int);   // 0x00000001434F2530
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_00000001437D66F0(int, void*, int, void*, unsigned char, int, int, int);   // 0x00000001437D66F0
+void SErrDisplayError(int, void*, int, void*, unsigned char, int, int, int);   // 0x00000001437D66F0
 // iblis: differs the caller passes 8 arguments
 
 // 0x00000001434F35F0
@@ -49,6 +49,6 @@ unsigned int sub_00000001434F35F0(Object_1434F35F0_1* file, int location, void* 
     sub_0000000140901570(&szDescription, (void*)ReadFileUnbuffered(cachedReadError));
     sub_0000000140901570(&szDescription, (void*)"\nRaw Read    = ");
     sub_0000000140901570(&szDescription, (void*)ReadFileUnbuffered(rawReadError));
-    sub_00000001437D66F0(-0x7AEFFF7D, &file->p130->n24, -4, &szDescription, 0, 1, 0, 0x11111111);
+    SErrDisplayError(-0x7AEFFF7D, &file->p130->n24, -4, &szDescription, 0, 1, 0, 0x11111111);
     return 0;
 }

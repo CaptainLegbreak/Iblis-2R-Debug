@@ -97,7 +97,10 @@ void* sub_0000000143541FE0(void*, long long, void*);   // 0x0000000143541FE0
 void* sub_00000001435428C0(void*, void*);   // 0x00000001435428C0
 bool sub_0000000143542980(void*, void*);   // 0x0000000143542980
 void* sub_0000000143546200(void*, int, void*);   // 0x0000000143546200
-void* sub_00000001435471D0(void*);   // 0x00000001435471D0
+namespace bcString {
+void* Size(void*);   // 0x00000001435471D0
+// iblis: differs the types here are placeholders, and the code is the same
+}
 void* sub_0000000143548B30(void*);   // 0x0000000143548B30
 void* sub_0000000143548CD0(void*);   // 0x0000000143548CD0
 void* sub_0000000143548D20(Object_143548D20_1*);   // 0x0000000143548D20
@@ -128,7 +131,7 @@ bool sub_000000014353A190(Object_14353A190* pArg1, void* pArg2, void* pArg3, voi
         }
         else
         {
-            if (strlen((const char*)pArg6) < (unsigned int)sub_00000001435471D0(&pLocal4->n18))
+            if (strlen((const char*)pArg6) < (unsigned int)bcString::Size(&pLocal4->n18))
             {
 #line 60 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\encoding_table\\encoding_table.cpp"
                 D2_ASSERT_TEXT(pLocal4->p10 == pArg5, "encodedEntry->eSize == eSize");

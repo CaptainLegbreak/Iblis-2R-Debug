@@ -33,14 +33,17 @@ struct Object_1435D7DF0
     void* p18;                              // 0x18
 };
 
-void* sub_0000000143544910(void*);   // 0x0000000143544910
+namespace bcString {
+void* Data(void*);   // 0x0000000143544910
+// iblis: differs the types here are placeholders, and the code is the same
+}
 bool sub_000000014357FC80(void*, int, void*, int, void*, void*, unsigned char, unsigned char, void*, void*, unsigned char);   // 0x000000014357FC80
 void* sub_00000001435DA560(void*, void*);   // 0x00000001435DA560
 
 // 0x00000001435D7DF0
 bool sub_00000001435D7DF0(Object_1435D7DF0_1* pArg1, Object_1435D7DF0* pArg2, void* pArg3)
 {
-    bool bLocal1 = sub_000000014357FC80(pArg2->p10, pArg1->n150, pArg2->p18, pArg1->n110, &pArg1->nF8, sub_0000000143544910(&pArg1->n120), pArg1->n108, 0, pArg1->pF0->pAB0, pArg1->pF0->pAB8, 0);
+    bool bLocal1 = sub_000000014357FC80(pArg2->p10, pArg1->n150, pArg2->p18, pArg1->n110, &pArg1->nF8, bcString::Data(&pArg1->n120), pArg1->n108, 0, pArg1->pF0->pAB0, pArg1->pF0->pAB8, 0);
     if (Byte(bLocal1) != Byte(0))
         sub_00000001435DA560(pArg3, &pArg1->n10C);
     return bLocal1;

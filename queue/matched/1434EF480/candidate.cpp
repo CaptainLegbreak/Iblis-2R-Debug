@@ -96,13 +96,15 @@ void* sub_00000001434FB2F0(void*, void*);   // 0x00000001434FB2F0
 void sub_00000001434FBA40(void*);   // 0x00000001434FBA40
 bool sub_00000001434FBBC0(void*, void*);   // 0x00000001434FBBC0
 void* sub_00000001434FBCA0(void*);   // 0x00000001434FBCA0
-void* sub_000000014351AAC0(Object_14351AAC0_1*, long long, int);   // 0x000000014351AAC0
+namespace IOCursorUnit {
+void* Seek(Object_14351AAC0_1*, long long, int);   // 0x000000014351AAC0
+}
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001434EF480
-int sub_00000001434EF480(void* handle, unsigned int distancetomove, int* distancetomovehigh, int movemethod)
+int SFileSetFilePointer(void* handle, unsigned int distancetomove, int* distancetomovehigh, int movemethod)
 {
     if (0 != 1)
         LogWrite((char const*)"SFileTraceFileInternal", 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp", 0x1521, (char const*)"SFileSetFilePointer(%p, %d, %p, %u)", handle, distancetomove, distancetomovehigh, movemethod);
@@ -122,13 +124,13 @@ int sub_00000001434EF480(void* handle, unsigned int distancetomove, int* distanc
             long long high = *distancetomovehigh;
             offset = (unsigned long long)distancetomove | high << 32;
         }
-        int nLocal5 = (int)sub_000000014351AAC0(((Object_1434EF480_1*)sub_00000001434FBCA0(&fileptr))->p128, offset, movemethod);
+        int nLocal5 = (int)IOCursorUnit::Seek(((Object_1434EF480_1*)sub_00000001434FBCA0(&fileptr))->p128, offset, movemethod);
         sub_00000001434FBA40(&fileptr);
         return nLocal5;
     }
     if (distancetomovehigh && *distancetomovehigh != 0)
     {
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         int nLocal6 = -1;
         sub_00000001434FBA40(&fileptr);
         return nLocal6;

@@ -19,12 +19,16 @@ struct Object_143528BA0
 
 void sub_0000000143528E60(void*, void*);   // 0x0000000143528E60
 int sub_0000000143528EE0(void*, void*);   // 0x0000000143528EE0
-void sub_0000000143528F20(void**, void*, int);   // 0x0000000143528F20
+namespace BigNum {
+void FromBinary(void**, void*, int);   // 0x0000000143528F20
+}
 void sub_0000000143528F60(void*, void*, void*);   // 0x0000000143528F60
 void sub_0000000143529010(void*, void*, void*);   // 0x0000000143529010
 void sub_0000000143529050(void*, void*, void*, void*);   // 0x0000000143529050
 void sub_00000001435290B0(void*, void*, void*);   // 0x00000001435290B0
-void* sub_0000000143529100(void**, long long, int);   // 0x0000000143529100
+namespace BigNum {
+void* ToBinaryBuffer(void**, long long, int);   // 0x0000000143529100
+}
 
 struct Class_143528BA0_0
 {
@@ -57,11 +61,13 @@ struct Class_143528BA0_4
     void* a00;
 };
 
+namespace Crypt { namespace RSACRT { unsigned char Process(Object_143528BA0* pArg1, void* data, int length); } }
+
 // 0x0000000143528BA0
-unsigned char sub_0000000143528BA0(Object_143528BA0* pArg1, void* data, int length)
+unsigned char Crypt::RSACRT::Process(Object_143528BA0* pArg1, void* data, int length)
 {
     Class_143528BA0_4 src;
-    sub_0000000143528F20((void**)&src, data, length);
+    BigNum::FromBinary((void**)&src, data, length);
     bool result = sub_0000000143528EE0((void**)&src, &pArg1->n00) < 0;
     Class_143528BA0_3 mP;
     sub_0000000143529050((void**)&mP, (void**)&src, &pArg1->n20, &pArg1->n08);
@@ -77,6 +83,6 @@ unsigned char sub_0000000143528BA0(Object_143528BA0* pArg1, void* data, int leng
     Class_143528BA0_0 dst;
     sub_0000000143528F60((void**)&dst, (void**)&h, &pArg1->n10);
     sub_0000000143528E60((void**)&dst, (void**)&mQ);
-    sub_0000000143529100((void**)&dst, (long long)data, length);
+    BigNum::ToBinaryBuffer((void**)&dst, (long long)data, length);
     return (unsigned char)result;
 }

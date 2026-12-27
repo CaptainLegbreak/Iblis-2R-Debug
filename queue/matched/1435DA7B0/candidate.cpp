@@ -8,8 +8,11 @@ enum
 
 void sub_0000000141564540(void*);   // 0x0000000141564540
 int sub_0000000143533F60(void*, unsigned int, void*);   // 0x0000000143533F60
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001435DA630(void*, unsigned int, void*);   // 0x00000001435DA630
-void sub_000000014378E3C0(void*, void*, void*);   // 0x000000014378E3C0
+// iblis: differs the types here are placeholders, and the code is the same
+void bcNormalizePath(void*, void*, void*);   // 0x000000014378E3C0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001435DA7B0
 int sub_00000001435DA7B0(unsigned char* pArg1, unsigned int nArg2, void* pArg3, void* pArg4)
@@ -24,7 +27,7 @@ int sub_00000001435DA7B0(unsigned char* pArg1, unsigned int nArg2, void* pArg3, 
             sub_0000000141564540(&hexPathLen);
 #line 135 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\config\\config.cpp"
         D2_ASSERT(hexPathLen == tactKeyTriePathLen);
-        sub_000000014378E3C0(pArg1, (void*)(unsigned long long)nArg2, pArg1);
+        bcNormalizePath(pArg1, (void*)(unsigned long long)nArg2, pArg1);
     }
     else if (nArg2 > 0)
         pArg1[0] = 0;

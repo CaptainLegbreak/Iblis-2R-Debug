@@ -49,17 +49,17 @@ struct Report_143514120
 };
 
 extern const Algorithm_14820BFE0 g_000000014820BFE0[7];   // 0x000000014820BFE0
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
-int sub_000000014350F6A0(const void*, const void*, unsigned int);   // 0x000000014350F6A0
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
+int BuffersOverlap(const void*, const void*, unsigned int);   // 0x000000014350F6A0
 // iblis: differs x
 void* sub_000000014350F700(unsigned int, int*);   // 0x000000014350F700
 // iblis: differs x
 void sub_000000014350F920(void*, int);   // 0x000000014350F920
-void sub_00000001437D67D0(const char*, int, const char*, ...);   // 0x00000001437D67D0
+void SErrDisplayAppFatal(const char*, int, const char*, ...);   // 0x00000001437D67D0
 // iblis: differs x
 
 // 0x000000014350B5D0
-int sub_000000014350B5D0(unsigned char* pDest, unsigned int* pDestSize, const void* pSource, unsigned int nSourceSize, unsigned int nTypes, const unsigned int* pTypes, void* pHint, int nLevel)
+int SCompCompressEx(unsigned char* pDest, unsigned int* pDestSize, const void* pSource, unsigned int nSourceSize, unsigned int nTypes, const unsigned int* pTypes, void* pHint, int nLevel)
 {
     int bValid = 0;
     while (true)
@@ -93,11 +93,11 @@ int sub_000000014350B5D0(unsigned char* pDest, unsigned int* pDestSize, const vo
     }
     if (!bValid)
     {
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return 0;
     }
 
-    int bOverlap = sub_000000014350F6A0(pSource, pDest, nSourceSize) ? 1 : 0;
+    int bOverlap = BuffersOverlap(pSource, pDest, nSourceSize) ? 1 : 0;
     int bSeveral = nTypes > 1 ? 1 : 0;
     int bCombined = 0;
     for (unsigned int nType = 0; nType < nTypes; ++nType)
@@ -182,7 +182,7 @@ int sub_000000014350B5D0(unsigned char* pDest, unsigned int* pDestSize, const vo
             break;
         default:
 #line 2148 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SComp.cpp"
-            sub_00000001437D67D0(__FILE__, __LINE__, "more than 3 compression algorithms for one block?");
+            SErrDisplayAppFatal(__FILE__, __LINE__, "more than 3 compression algorithms for one block?");
         }
         unsigned int nUsed = 0;
         unsigned int nSize = nSourceSize;

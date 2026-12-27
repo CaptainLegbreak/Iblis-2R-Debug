@@ -10,8 +10,10 @@ struct Object_1434EF2F0
 int sub_00000001434F19F0(void*);   // 0x00000001434F19F0
 int sub_00000001434F5640(void*, void*, int, void*, void*, void*, void*, int);   // 0x00000001434F5640
 // iblis: differs the types here are placeholders, and the code is the same
-void* sub_000000014350A350(void*, void*);   // 0x000000014350A350
+namespace MD5 {
+void* ToArray(void*, void*);   // 0x000000014350A350
 // iblis: differs this caller does not show the class behind the pointer
+}
 
 // 0x00000001434EF2F0
 int sub_00000001434EF2F0(void* path, void* pArg2)
@@ -23,7 +25,7 @@ int sub_00000001434EF2F0(void* path, void* pArg2)
     if (exists == 0 || exists == 3)
         result = 0;
     else
-        sub_000000014350A350(&block->n24, pArg2);
+        MD5::ToArray(&block->n24, pArg2);
     if (archiveptr)
         sub_00000001434F19F0(archiveptr);
     return result;

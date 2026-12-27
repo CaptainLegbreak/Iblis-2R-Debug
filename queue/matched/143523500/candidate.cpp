@@ -7,7 +7,7 @@ void* sub_0000000143526B90(void*, int);   // 0x0000000143526B90
 void sub_00000001435287D0(Object_1435287D0*, int);   // 0x00000001435287D0
 
 // 0x0000000143523500
-void sub_0000000143523500(Object_1435287D0* pArg1, int b)
+void Set2Exp(Object_1435287D0* pArg1, int b)
 {
     unsigned int index = 0;
     for (; index < (unsigned int)b / 32; ++index)

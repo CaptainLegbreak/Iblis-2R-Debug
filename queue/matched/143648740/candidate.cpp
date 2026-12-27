@@ -110,7 +110,9 @@ void* sub_00000001435343D0(void*, void*, void*);   // 0x00000001435343D0
 // iblis: differs the caller takes 8 bytes
 void* sub_0000000143537150(void*, void*);   // 0x0000000143537150
 int sub_000000014353F280(Object_14353F280*);   // 0x000000014353F280
-void* sub_0000000143544910(Object_143544910*);   // 0x0000000143544910
+namespace bcString {
+void* Data(Object_143544910*);   // 0x0000000143544910
+}
 bool sub_000000014359A9E0(int*, int*);   // 0x000000014359A9E0
 int sub_00000001436477B0(int);   // 0x00000001436477B0
 bool sub_0000000143649360(Object_143649360*, void*);   // 0x0000000143649360
@@ -125,13 +127,14 @@ int sub_0000000143791140(Object_143791140*, void*, int, int);   // 0x00000001437
 void* bcGetFileSize(void*);   // 0x0000000143791470
 int sub_00000001437918A0(void**, void*, int, unsigned long long, int*);   // 0x00000001437918A0
 int sub_00000001437919F0(void**, void*, int, unsigned long long, int*);   // 0x00000001437919F0
-int sub_0000000143791AB0(Object_143791AB0*);   // 0x0000000143791AB0
+int bcFlushFile(Object_143791AB0*);   // 0x0000000143791AB0
 void sub_0000000143796AE0(void*);   // 0x0000000143796AE0
 int sub_0000000143797AC0(Object_143797AC0*, void*, void*);   // 0x0000000143797AC0
 bool sub_0000000143797C50(Object_143797C50*, Object_143797C50_1*);   // 0x0000000143797C50
 void HashUpdate_140492F00(Object_1437ABB80*, Object_1437ABB80_1*, Object_1437ABB80_2*);   // 0x00000001437ABB80
 void sub_00000001437ABD90(Object_1437ABD90*, long long);   // 0x00000001437ABD90
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x0000000143648740
@@ -140,7 +143,7 @@ int sub_0000000143648740(Object_143648740_1* pArg1)
     Object_143648740 tLocal7;
     ((Object_143796A90*)(&tLocal7))->Object_143796A90::Object_143796A90();
     void* pLocal8 = pArg1->p00;
-    void* pLocal9 = sub_0000000143544910((Object_143544910*)(&pArg1->n08));
+    void* pLocal9 = bcString::Data((Object_143544910*)(&pArg1->n08));
     int nLocal10 = sub_0000000143797AC0((Object_143797AC0*)(&tLocal7), pLocal9, pLocal8);
     if (!sub_000000014033AD30(&nLocal10))
     {
@@ -168,7 +171,7 @@ int sub_0000000143648740(Object_143648740_1* pArg1)
         Object_143648740_5 tLocal16;
         sub_000000014364B620((Object_14364B620*)(&tLocal16), 21, pLocal15);
         Object_143648740_6 tLocal17;
-        sub_0000000140940CE0(&tLocal17, sub_0000000143544910((Object_143544910*)(&pArg1->n08)), &tLocal16);
+        sub_0000000140940CE0(&tLocal17, bcString::Data((Object_143544910*)(&pArg1->n08)), &tLocal16);
         void* pLocal18;
         ((Class_1434F20F0_0*)(&pLocal18))->Class_1434F20F0_0::Class_1434F20F0_0();
         int nLocal19 = sub_0000000143791140((Object_143791140*)(&pLocal18), &tLocal17, 3, 0);
@@ -230,7 +233,7 @@ int sub_0000000143648740(Object_143648740_1* pArg1)
             sub_0000000143796AE0(&tLocal7);
             return nLocal4;
         }
-        int nLocal31 = sub_0000000143791AB0((Object_143791AB0*)(&pLocal18));
+        int nLocal31 = bcFlushFile((Object_143791AB0*)(&pLocal18));
         nLocal10 = nLocal31;
         if (sub_000000014359A9E0(&nLocal10, (int*)""))
         {

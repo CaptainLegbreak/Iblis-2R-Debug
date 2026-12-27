@@ -24,9 +24,10 @@ struct Object_14354F970
 void sub_00000001435506A0(void*, void*);   // 0x00000001435506A0
 bool sub_0000000143550740(void*);   // 0x0000000143550740
 void* sub_0000000143550780(void*);   // 0x0000000143550780
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014378F6B0(D2PoolLock*);   // 0x000000014378F6B0
 void sub_000000014378F730(D2PoolLock*);   // 0x000000014378F730
-void sub_00000001437968D0(void*, void*);   // 0x00000001437968D0
+void bcWaitForConditionVariable(void*, void*);   // 0x00000001437968D0
 
 // 0x000000014354F970
 unsigned char sub_000000014354F970(Object_14354F970* pArg1)
@@ -34,7 +35,7 @@ unsigned char sub_000000014354F970(Object_14354F970* pArg1)
     sub_000000014378F6B0((D2PoolLock*)(&pArg1->n10));
     while (sub_0000000143550740(&pArg1->nD0))
     {
-        sub_00000001437968D0(&pArg1->n08, &pArg1->n10);
+        bcWaitForConditionVariable(&pArg1->n08, &pArg1->n10);
     }
     Object_14354F970_1* pLocal1 = (Object_14354F970_1*)sub_0000000143550780(&pArg1->nD0);
     sub_000000014378F730((D2PoolLock*)(&pArg1->n10));

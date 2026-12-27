@@ -118,7 +118,7 @@ void* sub_00000001434FD3D0(void*);   // 0x00000001434FD3D0
 void sub_00000001434FD6A0(void*, void*, int, void*);   // 0x00000001434FD6A0
 void* sub_00000001434FDF30(void*);   // 0x00000001434FDF30
 void* sub_00000001436FFFC0(void*, int, int);   // 0x00000001436FFFC0
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x00000001434F0A20
@@ -139,7 +139,7 @@ int sub_00000001434F0A20(Object_1434F0A20* pArg1, int nArg2, Object_1434F0A20_7*
             ((Interface_1434F0A20*)pArg1->p128)->vf1(aLocal6, pLocal3, 0x1000, &nLocal5);
             if (nLocal5 < 32 || (long long)(&pArg1->p298->n20) >= pArg1->n2A0)
             {
-                sub_00000001437D6850(0x8510006C);
+                SErrSetLastError(0x8510006C);
                 return 0;
             }
             nLocal4 = nLocal5;
@@ -156,7 +156,7 @@ int sub_00000001434F0A20(Object_1434F0A20* pArg1, int nArg2, Object_1434F0A20_7*
         {
             if (nArg2 & 8)
             {
-                sub_00000001437D6850(0x8510006C);
+                SErrSetLastError(0x8510006C);
                 return 0;
             }
             pArg1->p298 = (Object_1434F0A20_1*)((long long)(nArg2 & 16 ? 0x1000 : 512) + (long long)pArg1->p298);
@@ -239,7 +239,7 @@ int sub_00000001434F0A20(Object_1434F0A20* pArg1, int nArg2, Object_1434F0A20_7*
                 D2_ASSERT_TEXT(nLocal22 < pArg1->n154, "block < archiveptr->header.blockcount");
                 if (nLocal22 >= pArg1->n154)
                 {
-                    sub_00000001437D6850(0x85100083);
+                    SErrSetLastError(0x85100083);
                     return 0;
                 }
                 if (((Object_1434F0A20_4*)pArg1->p2C0)[nLocal22].n10 & 0x2000000)

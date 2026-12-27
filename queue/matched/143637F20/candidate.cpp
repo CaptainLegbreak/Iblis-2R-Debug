@@ -4,8 +4,10 @@
 int bcSNPrintf(char*, unsigned long long, char const*, ...);   // 0x0000000140362420
 // iblis: differs the types here are placeholders, and the code is the same
 
+namespace cas { namespace DynamicArchiveCache { void* GetArchivePath(void* dst, void* dstLen, void* archiveUid, void* basePath); } }
+
 // 0x0000000143637F20
-void* sub_0000000143637F20(void* dst, void* dstLen, void* archiveUid, void* basePath)
+void* cas::DynamicArchiveCache::GetArchivePath(void* dst, void* dstLen, void* archiveUid, void* basePath)
 {
     int written = 0;
     if (basePath)

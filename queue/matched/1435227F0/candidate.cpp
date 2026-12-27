@@ -2,13 +2,15 @@
 
 int sub_0000000143526BE0(void*, int);   // 0x0000000143526BE0
 // iblis: differs the types here are placeholders, and the code is the same
-void* sub_0000000143527160(void*);   // 0x0000000143527160
+namespace BigBuffer {
+void* Count(void*);   // 0x0000000143527160
 // iblis: differs the types here are placeholders, and the code is the same
+}
 
 // 0x00000001435227F0
-int sub_00000001435227F0(void* pArg1)
+int HighBitPos(void* pArg1)
 {
-    int index = (int)sub_0000000143527160(pArg1);
+    int index = (int)BigBuffer::Count(pArg1);
     while (index-- != 0)
     {
         if (!sub_0000000143526BE0(pArg1, index))

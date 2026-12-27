@@ -14,12 +14,12 @@ struct Object_1435DC920
 
 void* sub_0000000143537330();   // 0x0000000143537330
 void sub_0000000143537A40(sub_0000000143537A40_Callback*, void*);   // 0x0000000143537A40
-void sub_0000000143791430(void**);   // 0x0000000143791430
+void bcCloseFile(void**);   // 0x0000000143791430
 
 // 0x00000001435DC920
 void sub_00000001435DC920(Object_1435DC920* pArg1)
 {
-    sub_0000000143791430((void**)(&pArg1->n10));
+    bcCloseFile((void**)(&pArg1->n10));
     if (pArg1->p48)
     {
         sub_0000000143537A40((sub_0000000143537A40_Callback*)sub_0000000143537330(), pArg1->p48);

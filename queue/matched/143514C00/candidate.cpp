@@ -9,7 +9,7 @@ struct Object_143514C00
     int n10;                                // 0x10
 };
 
-void* sub_00000001437D67D0(void*, int, void*, ...);   // 0x00000001437D67D0
+void* SErrDisplayAppFatal(void*, int, void*, ...);   // 0x00000001437D67D0
 // iblis: differs its verified types are not declared in this unit
 
 // 0x0000000143514C00
@@ -26,5 +26,5 @@ void* sub_0000000143514C00(Object_143514C00* pArg1)
         }
         current = current + (unsigned long long)pArg1->n08;
     }
-    return sub_00000001437D67D0((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SComp.cpp", 0x7AB, (void*)"pool ran out of entries!");
+    return SErrDisplayAppFatal((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SComp.cpp", 0x7AB, (void*)"pool ran out of entries!");
 }

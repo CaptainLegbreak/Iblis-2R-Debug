@@ -14,15 +14,15 @@ struct Object_1434F6050
     char _unk0x00[0x60];
 };
 
-void sub_000000014351D580(void*);   // 0x000000014351D580
+void MD5Init(void*);   // 0x000000014351D580
 // iblis: differs the types here are placeholders, and the code is the same
-void* sub_000000014351D610(void*, void*, unsigned int);   // 0x000000014351D610
+void* MD5Update(void*, void*, unsigned int);   // 0x000000014351D610
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_000000014351D7C0(void*, void*);   // 0x000000014351D7C0
+void MD5Final(void*, void*);   // 0x000000014351D7C0
 // iblis: differs the types here are placeholders, and the code is the same
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001434F6050
 int sub_00000001434F6050(void* pArg1, int nArg2, int* pArg3)
@@ -53,16 +53,16 @@ int sub_00000001434F6050(void* pArg1, int nArg2, int* pArg3)
     }
     if (intrn_valresult == 0)
     {
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return 0;
     }
     if (0 != 1)
         LogWrite((char const*)"SFileTraceFileInternal", 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp", 0xE09, (char const*)"SFileCalcMemMD5(\"%p, %u, %p\")", pArg1, nArg2, pArg3);
     memset(pArg3, 0, 16);
     Object_1434F6050 context;
-    sub_000000014351D580(&context);
-    sub_000000014351D610(&context, pArg1, nArg2);
-    sub_000000014351D7C0(pArg3, &context);
+    MD5Init(&context);
+    MD5Update(&context, pArg1, nArg2);
+    MD5Final(pArg3, &context);
     int* digest = pArg3;
     return digest[0] | digest[1] | digest[2] | digest[3] ? 1 : 0;
 }

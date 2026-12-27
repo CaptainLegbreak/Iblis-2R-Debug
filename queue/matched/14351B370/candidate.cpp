@@ -10,8 +10,10 @@ struct D2File140B28AD0Strc
 
 extern "C" __declspec(dllimport) int SetFilePointer(void*, int, void*, int);
 
+namespace IOWin32FileUnit { bool SetCursor(D2File140B28AD0Strc* pArg1, long long location); }
+
 // 0x000000014351B370
-bool sub_000000014351B370(D2File140B28AD0Strc* pArg1, long long location)
+bool IOWin32FileUnit::SetCursor(D2File140B28AD0Strc* pArg1, long long location)
 {
     if (pArg1->n20 == location)
         return true;

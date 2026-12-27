@@ -57,11 +57,14 @@ struct Object_143563D10_7
 };
 
 extern char g_00000001482177F7[];   // 0x00000001482177F7
-int sub_00000001435471D0(void*);   // 0x00000001435471D0
+namespace bcString {
+int Size(void*);   // 0x00000001435471D0
 // iblis: differs the caller keeps 4 bytes
+}
 void* sub_000000014354EA80(Object_14354EA80*, int);   // 0x000000014354EA80
 int sub_000000014354EC10(Object_14354EC10_1*, void*);   // 0x000000014354EC10
 bool sub_00000001435643C0(void*, void*, void*);   // 0x00000001435643C0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143566190(void*);   // 0x0000000143566190
 void sub_00000001435662F0(void*);   // 0x00000001435662F0
 void sub_00000001435663E0(void*, void*);   // 0x00000001435663E0
@@ -69,8 +72,11 @@ void* sub_0000000143566460(void*);   // 0x0000000143566460
 void* sub_0000000143566650(Object_143566650*);   // 0x0000000143566650
 void sub_0000000143566A50(void*, unsigned char);   // 0x0000000143566A50
 void* sub_00000001435A5550(Object_1435A5550_1*, void*, int);   // 0x00000001435A5550
-void sub_00000001437C62F0(Object_1435472B0*, void*, unsigned int);   // 0x00000001437C62F0
+namespace bcString {
+void Assign(Object_1435472B0*, void*, unsigned int);   // 0x00000001437C62F0
+}
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x0000000143563D10
@@ -134,12 +140,12 @@ void* sub_0000000143563D10(Object_143563D10_2* pArg1, void* pArg2, int nArg3, Ob
         pLocal10->p00 = pArg1;
         if ((void*)nLocal3 > pArg2)
         {
-            sub_00000001437C62F0((Object_1435472B0*)(&pLocal10->n30), pArg2, (unsigned int)(nLocal3 - (long long)pArg2));
+            bcString::Assign((Object_1435472B0*)(&pLocal10->n30), pArg2, (unsigned int)(nLocal3 - (long long)pArg2));
             if (!((Object_143563D10_6*)nLocal7)->n00)
             {
                 sub_0000000143566A50(&pLocal10->n30, 58);
             }
-            ((Object_143563D10_7*)sub_0000000143566650((Object_143566650*)(&pLocal10->n18)))->n10 = sub_00000001435471D0(&pLocal10->n30);
+            ((Object_143563D10_7*)sub_0000000143566650((Object_143566650*)(&pLocal10->n18)))->n10 = bcString::Size(&pLocal10->n30);
         }
     }
     else

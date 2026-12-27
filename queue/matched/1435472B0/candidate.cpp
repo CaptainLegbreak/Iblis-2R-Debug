@@ -7,8 +7,10 @@ struct Object_1435472B0
     unsigned char an08[1];                  // 0x08
 };
 
+namespace bcString { int _EmbeddedStrLen(Object_1435472B0* pArg1); }
+
 // 0x00000001435472B0
-int sub_00000001435472B0(Object_1435472B0* pArg1)
+int bcString::_EmbeddedStrLen(Object_1435472B0* pArg1)
 {
     unsigned char unusedCharCount = pArg1->an08[23];
     return 23 - unusedCharCount;

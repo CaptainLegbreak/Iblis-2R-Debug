@@ -34,11 +34,16 @@ struct Object_1435A5550_2
 bool bcIsStrNullOrEmpty(char*);   // 0x0000000140362310
 void* sub_0000000143537330();   // 0x0000000143537330
 void* sub_00000001435428C0(void*, void*);   // 0x00000001435428C0
-void* sub_00000001435471D0(void*);   // 0x00000001435471D0
+namespace bcString {
+void* Size(void*);   // 0x00000001435471D0
+// iblis: differs the types here are placeholders, and the code is the same
+}
 int sub_0000000143549000(void*);   // 0x0000000143549000
 void sub_0000000143566A90(void*, void*);   // 0x0000000143566A90
 void* sub_00000001435A5C90(void*, void*);   // 0x00000001435A5C90
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001435A6C90(void*, void*);   // 0x00000001435A6C90
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001435A79B0(void*);   // 0x00000001435A79B0
 void* sub_00000001435A7A70(void*, void*, int);   // 0x00000001435A7A70
 // iblis: differs the result is used here
@@ -66,6 +71,6 @@ void* sub_00000001435A5550(Object_1435A5550_1* pArg1, void* pArg2, int nArg3)
     int nLocal7 = sub_0000000143549000(pLocal6);
     unsigned int nLocal8 = sub_00000001435A88D0(nLocal7);
     pLocal5->p08 = &((char*)pLocal6)[nLocal8];
-    pLocal5->n10 = (int)(long long)sub_00000001435471D0(&pLocal1->n30);
+    pLocal5->n10 = (int)(long long)bcString::Size(&pLocal1->n30);
     return pLocal1;
 }

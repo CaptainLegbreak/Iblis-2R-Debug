@@ -178,17 +178,17 @@ void* sub_00000001434FD020(void*, int);   // 0x00000001434FD020
 void* sub_00000001434FD2F0(void*);   // 0x00000001434FD2F0
 void sub_00000001434FFBF0(void*);   // 0x00000001434FFBF0
 void* sub_000000014351A9B0(Object_14351A9B0_1*, void*, void*);   // 0x000000014351A9B0
-void sub_000000014351D7C0(void*, Object_14351D7C0_1*);   // 0x000000014351D7C0
+void MD5Final(void*, Object_14351D7C0_1*);   // 0x000000014351D7C0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_00000001437D66F0(int, void*, int, void*, unsigned char, int, int, int);   // 0x00000001437D66F0
+void SErrDisplayError(int, void*, int, void*, unsigned char, int, int, int);   // 0x00000001437D66F0
 // iblis: differs the caller passes 8 arguments
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x00000001434EE0D0
-int sub_00000001434EE0D0(void* handle, void* pArg2, unsigned int bytestoread, Object_1434EE0D0* pArg4, Object_1434EE0D0_1* overlapped, int nArg6, void* pArg7)
+int SFileReadFileEx2(void* handle, void* pArg2, unsigned int bytestoread, Object_1434EE0D0* pArg4, Object_1434EE0D0_1* overlapped, int nArg6, void* pArg7)
 {
     if (pArg4)
     {
@@ -220,7 +220,7 @@ int sub_00000001434EE0D0(void* handle, void* pArg2, unsigned int bytestoread, Ob
     {
 #line 5167 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp"
         D2_ASSERT_FAIL("buffer");
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         int nLocal4 = 0;
         sub_00000001434FBA40(&fileptr);
         return nLocal4;
@@ -273,7 +273,7 @@ int sub_00000001434EE0D0(void* handle, void* pArg2, unsigned int bytestoread, Ob
             int nLocal15 = nLocal14;
             if (nLocal15)
             {
-                sub_00000001437D66F0(-0x7AEFFF7D, &((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1C, -4, 0, 0, 1, 0, 0x11111111);
+                SErrDisplayError(-0x7AEFFF7D, &((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1C, -4, 0, 0, 1, 0, 0x11111111);
             }
             int nLocal16 = !nLocal15;
             sub_00000001434FBA40(&fileptr);
@@ -421,7 +421,7 @@ int sub_00000001434EE0D0(void* handle, void* pArg2, unsigned int bytestoread, Ob
         if (((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1B8 && ((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1BC == 2)
         {
             memset(&((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n218, 0, 16);
-            sub_000000014351D7C0(&((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n218, (Object_14351D7C0_1*)(&((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1C0));
+            MD5Final(&((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n218, (Object_14351D7C0_1*)(&((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1C0));
             sub_00000001434F1D20((Object_1434F1D20*)sub_00000001434FD2F0(&fileptr));
         }
         else
@@ -470,7 +470,7 @@ int sub_00000001434EE0D0(void* handle, void* pArg2, unsigned int bytestoread, Ob
     int nLocal55 = nLocal54;
     if (nLocal55)
     {
-        sub_00000001437D66F0(-0x7AEFFF7D, &((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1C, -4, 0, 0, 1, 0, 0x11111111);
+        SErrDisplayError(-0x7AEFFF7D, &((Object_1434EE0D0_2*)sub_00000001434FBCA0(&fileptr))->n1C, -4, 0, 0, 1, 0, 0x11111111);
     }
     int nLocal56 = !nLocal55;
     sub_00000001434FBA40(&fileptr);

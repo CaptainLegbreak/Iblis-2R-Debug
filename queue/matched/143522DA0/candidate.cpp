@@ -3,14 +3,16 @@
 struct Object_143526BE0;
 
 int sub_0000000143526BE0(Object_143526BE0*, int);   // 0x0000000143526BE0
-void* sub_0000000143527160(void*);   // 0x0000000143527160
+namespace BigBuffer {
+void* Count(void*);   // 0x0000000143527160
 // iblis: differs the types here are placeholders, and the code is the same
+}
 
 // 0x0000000143522DA0
-int sub_0000000143522DA0(void* pArg1)
+int LowBitPos(void* pArg1)
 {
     unsigned int index = 0;
-    for (; index < (unsigned int)(long long)sub_0000000143527160(pArg1); ++index)
+    for (; index < (unsigned int)(long long)BigBuffer::Count(pArg1); ++index)
     {
         if (!sub_0000000143526BE0((Object_143526BE0*)pArg1, index))
         {

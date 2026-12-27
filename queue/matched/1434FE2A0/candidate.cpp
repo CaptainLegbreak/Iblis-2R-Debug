@@ -8,8 +8,10 @@ struct Object_1434FE2A0
     int n10;                                // 0x10
 };
 
+namespace IORefcount { void Release(Object_1434FE2A0* pArg1); }
+
 // 0x00000001434FE2A0
-void sub_00000001434FE2A0(Object_1434FE2A0* pArg1)
+void IORefcount::Release(Object_1434FE2A0* pArg1)
 {
     void* next = pArg1->p08;
     int nLocal2 = pArg1->n10 - 1;
@@ -24,5 +26,5 @@ void sub_00000001434FE2A0(Object_1434FE2A0* pArg1)
             pLocal4 = nullptr;
     }
     if (next)
-        sub_00000001434FE2A0((Object_1434FE2A0*)next);
+        IORefcount::Release((Object_1434FE2A0*)next);
 }

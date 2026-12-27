@@ -24,7 +24,7 @@ struct Interface_143519F40
 };
 
 void* sub_0000000143519730(void*);   // 0x0000000143519730
-void sub_000000014352A350(void*, void*, void*, void*);   // 0x000000014352A350
+void SARC4ProcessBuffer(void*, void*, void*, void*);   // 0x000000014352A350
 // iblis: differs the object is seen here through a placeholder type of this unit
 
 // a local with a destructor
@@ -47,6 +47,6 @@ unsigned char sub_0000000143519F40(Object_143519F40_2* pArg1, void* pArg2, void*
         pArg4 = pArg5->p00;
     }
     Scoped_143519F40_2 tLocal2;
-    sub_000000014352A350(pArg2, pArg4, &pArg1->n18, &tLocal2);
+    SARC4ProcessBuffer(pArg2, pArg4, &pArg1->n18, &tLocal2);
     return 1;
 }

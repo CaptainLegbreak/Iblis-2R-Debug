@@ -53,10 +53,14 @@ struct mutex
 };
 }
 void sub_00000001434FB720(void*);   // 0x00000001434FB720
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001434FB930(void*);   // 0x00000001434FB930
-void sub_00000001434FE2A0(Object_1434FE2A0*);   // 0x00000001434FE2A0
+namespace IORefcount {
+void Release(Object_1434FE2A0*);   // 0x00000001434FE2A0
+}
 namespace bc { 
 IAllocator_415AEB00* AllocatorInstance();   // 0x00000001436E8960
+// iblis: differs the types here are placeholders, and the code is the same
 }
 
 // 0x00000001434F06B0
@@ -64,7 +68,7 @@ void sub_00000001434F06B0(Object_1434F06B0* pArg1) noexcept
 {
     if (pArg1->p128)
     {
-        sub_00000001434FE2A0((Object_1434FE2A0*)pArg1->p128);
+        IORefcount::Release((Object_1434FE2A0*)pArg1->p128);
         pArg1->p128 = 0;
     }
     void* pLocal1 = bc::AllocatorInstance();

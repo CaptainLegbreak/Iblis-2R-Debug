@@ -33,6 +33,7 @@ struct Object_14361A370
 
 int sub_00000001436143A0(int);   // 0x00000001436143A0
 void* sub_00000001436143C0(void*, int);   // 0x00000001436143C0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014361E130(void*);   // 0x000000014361E130
 void* sub_000000014361E140(void*);   // 0x000000014361E140
 void* sub_000000014361E150(void*);   // 0x000000014361E150
@@ -40,9 +41,13 @@ void* sub_000000014361E160(void*);   // 0x000000014361E160
 int sub_0000000143620260(int, int);   // 0x0000000143620260
 int sub_0000000143620280(int, int);   // 0x0000000143620280
 int sub_0000000143621810(void*);   // 0x0000000143621810
-bool sub_0000000143638200(int*);   // 0x0000000143638200
+namespace tact { namespace FreeSpaceTable {
+bool IsInitialized(int*);   // 0x0000000143638200
+} }
 void sub_0000000143638240(void*, int);   // 0x0000000143638240
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000143638490(void*, void*, int);   // 0x0000000143638490
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014361A370
 int sub_000000014361A370(Object_14361A370* pArg1, int* pArg2)
@@ -63,7 +68,7 @@ int sub_000000014361A370(Object_14361A370* pArg1, int* pArg2)
         return 0;
     void* pLocal6 = sub_000000014361E160(sub_00000001436143C0(&pArg1->p60, 1));
     unsigned int nLocal7 = sub_00000001436143A0(1);
-    if (!sub_0000000143638200((int*)pLocal6))
+    if (!tact::FreeSpaceTable::IsInitialized((int*)pLocal6))
         sub_0000000143638240(pLocal6, pLocal4->an158[(unsigned long long)nLocal7]);
     *pArg2 = 0;
     int nLocal8 = sub_0000000143638490(pLocal6, &pArg1->p60, pArg1->n38);

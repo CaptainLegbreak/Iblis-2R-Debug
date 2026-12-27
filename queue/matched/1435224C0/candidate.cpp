@@ -8,7 +8,7 @@ struct Object_1435224C0
 
 
 // 0x00000001435224C0
-int sub_00000001435224C0(Object_1435224C0* b)
+int ExtractLowPart(Object_1435224C0* b)
 {
     int result = (int)(b->n00 % 0x100000000LL);
     b->n00 = b->n00 / 0x100000000LL;

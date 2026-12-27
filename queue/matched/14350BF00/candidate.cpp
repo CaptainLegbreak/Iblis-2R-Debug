@@ -7,7 +7,7 @@ int sub_000000014350E350(void*, int*, void*, int, void*);   // 0x000000014350E35
 // iblis: differs the caller passes 5 arguments
 
 // 0x000000014350BF00
-int sub_000000014350BF00(void* dest, void* destLen, void* pArg3, int sourceLen, int fallbackToPkWare)
+int blk_uncompress(void* dest, void* destLen, void* pArg3, int sourceLen, int fallbackToPkWare)
 {
     int result = sub_000000014350C700(dest, (int*)destLen, pArg3, sourceLen, 0);
     if (result)

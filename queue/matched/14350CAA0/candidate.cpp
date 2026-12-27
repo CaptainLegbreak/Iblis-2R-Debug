@@ -66,7 +66,9 @@ struct Object_14350CAA0_8
     unsigned int n14;                   // 0x14
 };
 
-void* sub_0000000143514CF0(Object_143514CF0_1*, int);   // 0x0000000143514CF0
+namespace CHuffman {
+void* AllocNode(Object_143514CF0_1*, int);   // 0x0000000143514CF0
+}
 void* sub_0000000143515490(void*);   // 0x0000000143515490
 void sub_0000000143515860(void*, void*, int, void*);   // 0x0000000143515860
 void sub_0000000143515A00(Object_143515A00_1*, void*);   // 0x0000000143515A00
@@ -75,8 +77,10 @@ extern "C" void* memset(void*, int, unsigned long long);
 
 extern Object_14350CAA0_1 g_000000014820C110[];   // 0x000000014820C110
 
+namespace CHuffman { void BuildTree(Object_14350CAA0* pArg1, unsigned char hint); }
+
 // 0x000000014350CAA0
-void sub_000000014350CAA0(Object_14350CAA0* pArg1, unsigned char hint)
+void CHuffman::BuildTree(Object_14350CAA0* pArg1, unsigned char hint)
 {
     void* pLocal1;
     while ((pLocal1 = sub_0000000143515490(&pArg1->n5098), pLocal1))
@@ -90,7 +94,7 @@ void sub_000000014350CAA0(Object_14350CAA0* pArg1, unsigned char hint)
     {
         if (((unsigned char*)(g_000000014820C110 + ((unsigned int)hint)))[symbol])
         {
-            void* pLocal4 = sub_0000000143514CF0((Object_143514CF0_1*)pArg1, 2);
+            void* pLocal4 = CHuffman::AllocNode((Object_143514CF0_1*)pArg1, 2);
             *(long long*)((char*)pArg1 + (long long)symbol * 8 + 20664) = (long long)pLocal4;
             Object_14350CAA0_2* pLocal5 = (Object_14350CAA0_2*)pLocal4;
             pLocal5->n10 = symbol;
@@ -112,7 +116,7 @@ void sub_000000014350CAA0(Object_14350CAA0* pArg1, unsigned char hint)
     }
     for (; symbol < 258; ++symbol)
     {
-        void* pLocal7 = sub_0000000143514CF0((Object_143514CF0_1*)pArg1, 1);
+        void* pLocal7 = CHuffman::AllocNode((Object_143514CF0_1*)pArg1, 1);
         *(long long*)((char*)pArg1 + (long long)symbol * 8 + 20664) = (long long)pLocal7;
         Object_14350CAA0_4* pLocal8 = (Object_14350CAA0_4*)pLocal7;
         pLocal8->n10 = symbol;
@@ -122,7 +126,7 @@ void sub_000000014350CAA0(Object_14350CAA0* pArg1, unsigned char hint)
     Object_14350CAA0_7* nextnode;
     for (; pLocal9 && (nextnode = (Object_14350CAA0_7*)sub_0000000143515BE0(pLocal9), nextnode); pLocal9 = (Object_14350CAA0_6*)sub_0000000143515BE0(nextnode))
     {
-        Object_14350CAA0_5* pLocal11 = (Object_14350CAA0_5*)sub_0000000143514CF0((Object_143514CF0_1*)pArg1, 2);
+        Object_14350CAA0_5* pLocal11 = (Object_14350CAA0_5*)CHuffman::AllocNode((Object_143514CF0_1*)pArg1, 2);
         pLocal11->n14 = pLocal9->n14 + nextnode->n14;
         pLocal11->p20 = pLocal9;
         pLocal9->p18 = pLocal11;

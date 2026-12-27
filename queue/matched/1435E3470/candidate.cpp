@@ -79,7 +79,9 @@ struct Inner_141321170
 bool bcIsDigit(unsigned int);   // 0x00000001408DC050
 bool sub_0000000140FB2D00(void*, void*, unsigned long long);   // 0x0000000140FB2D00
 void* GetAllocator();   // 0x0000000143537290
-void* sub_0000000143544910(Object_143544910*);   // 0x0000000143544910
+namespace bcString {
+void* Data(Object_143544910*);   // 0x0000000143544910
+}
 bool sub_00000001435682C0(void*, void*, void*);   // 0x00000001435682C0
 bool sub_00000001435E4540(void*, void*, void*, Object_1435E4540*);   // 0x00000001435E4540
 unsigned char sub_00000001435E46F0(void*, void*, void*, Object_1435E46F0*);   // 0x00000001435E46F0
@@ -95,6 +97,7 @@ void* sub_00000001435E6D80(void*, int);   // 0x00000001435E6D80
 void sub_00000001435E7070(Object_1435E7070*, unsigned int);   // 0x00000001435E7070
 void sub_00000001435E7170(void*, int);   // 0x00000001435E7170
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001435E3470
 unsigned char sub_00000001435E3470(Object_1435E3470_1* pArg1, Object_1435E3470* pArg2, void* pArg3, unsigned long long nArg4, void* pArg5)
@@ -191,7 +194,7 @@ unsigned char sub_00000001435E3470(Object_1435E3470_1* pArg1, Object_1435E3470* 
                 sub_00000001435E6CB0(&tLocal7, (long long)GetAllocator(), pArg2, nLocal1);
                 sub_00000001435E7170(&pArg1->p08->n1F0, nLocal6 + 1);
                 void* pLocal8 = sub_00000001435E6D80(&pArg1->p08->n1F0, nLocal6);
-                unsigned char nLocal9 = (unsigned char)sub_00000001435E4540(sub_0000000143544910((Object_143544910*)(&tLocal7)), &nArg4, pArg5, (Object_1435E4540*)pLocal8);
+                unsigned char nLocal9 = (unsigned char)sub_00000001435E4540(bcString::Data((Object_143544910*)(&tLocal7)), &nArg4, pArg5, (Object_1435E4540*)pLocal8);
                 ((Inner_141321170*)(&tLocal7))->Inner_141321170::~Inner_141321170();
                 return (unsigned char)nLocal9;
             }
@@ -238,21 +241,21 @@ unsigned char sub_00000001435E3470(Object_1435E3470_1* pArg1, Object_1435E3470* 
                 if (pLocal12 == pArg3)
                 {
                     sub_00000001435E7070((Object_1435E7070*)(&pArg1->p08->n208), nLocal14);
-                    unsigned char nLocal16 = sub_00000001435E46F0(sub_0000000143544910((Object_143544910*)(&tLocal15)), &nArg4, pArg5, (Object_1435E46F0*)sub_00000001435E6D10(&pArg1->p08->n208, nLocal14 - 1));
+                    unsigned char nLocal16 = sub_00000001435E46F0(bcString::Data((Object_143544910*)(&tLocal15)), &nArg4, pArg5, (Object_1435E46F0*)sub_00000001435E6D10(&pArg1->p08->n208, nLocal14 - 1));
                     ((Inner_141321170*)(&tLocal15))->Inner_141321170::~Inner_141321170();
                     return (unsigned char)nLocal16;
                 }
                 if (sub_00000001435682C0(pLocal12, (void*)"-size", (void*)((char*)pArg3 - (char*)pLocal12)))
                 {
                     sub_00000001435E7070((Object_1435E7070*)(&pArg1->p08->n208), nLocal14);
-                    unsigned char nLocal17 = sub_00000001435E47E0(sub_0000000143544910((Object_143544910*)(&tLocal15)), &nArg4, pArg5, (Object_1435E47E0*)sub_00000001435E6D10(&pArg1->p08->n208, nLocal14 - 1));
+                    unsigned char nLocal17 = sub_00000001435E47E0(bcString::Data((Object_143544910*)(&tLocal15)), &nArg4, pArg5, (Object_1435E47E0*)sub_00000001435E6D10(&pArg1->p08->n208, nLocal14 - 1));
                     ((Inner_141321170*)(&tLocal15))->Inner_141321170::~Inner_141321170();
                     return (unsigned char)nLocal17;
                 }
                 if (sub_00000001435682C0(pLocal12, (void*)"-espec", (void*)((char*)pArg3 - (char*)pLocal12)))
                 {
                     sub_00000001435E7070((Object_1435E7070*)(&pArg1->p08->n208), nLocal14);
-                    unsigned char nLocal18 = (unsigned char)sub_00000001435E48D0(sub_0000000143544910((Object_143544910*)(&tLocal15)), &nArg4, (unsigned long long)pArg5, (Object_1435E48D0*)sub_00000001435E6D10(&pArg1->p08->n208, nLocal14 - 1));
+                    unsigned char nLocal18 = (unsigned char)sub_00000001435E48D0(bcString::Data((Object_143544910*)(&tLocal15)), &nArg4, (unsigned long long)pArg5, (Object_1435E48D0*)sub_00000001435E6D10(&pArg1->p08->n208, nLocal14 - 1));
                     ((Inner_141321170*)(&tLocal15))->Inner_141321170::~Inner_141321170();
                     return (unsigned char)nLocal18;
                 }

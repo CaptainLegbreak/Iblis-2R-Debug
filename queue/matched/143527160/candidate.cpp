@@ -10,8 +10,10 @@ struct Object_143527160
 
 int sub_0000000143527150(void*);   // 0x0000000143527150
 
+namespace BigBuffer { unsigned char Count(Object_143527160* pArg1); }
+
 // 0x0000000143527160
-unsigned char sub_0000000143527160(Object_143527160* pArg1)
+unsigned char BigBuffer::Count(Object_143527160* pArg1)
 {
     return (unsigned char)(sub_0000000143527150(&pArg1->n00) - pArg1->n18);
 }

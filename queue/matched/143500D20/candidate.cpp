@@ -17,8 +17,9 @@ struct Object_143500D20_1
     void* _unk0x00[3];
 };
 
-void* sub_0000000140396840(void*);   // 0x0000000140396840
-int sub_00000001434ED9E0(void*, void*, int, void*);   // 0x00000001434ED9E0
+void* data(void*);   // 0x0000000140396840
+int SFileOpenFileEx(void*, void*, int, void*);   // 0x00000001434ED9E0
+// iblis: differs the types here are placeholders, and the code is the same
 void* operator new(unsigned long long);   // 0x00000001437D54F0
 struct Val_143500D20_0
 {
@@ -36,10 +37,10 @@ struct New_143500D20
 void* sub_0000000143500D20(Object_143500D20* pArg1, void* pArg2)
 {
     void* pLocal2 = 0;
-    sub_00000001434ED9E0(pArg1->p88, sub_0000000140396840(pArg2), 0, &pLocal2);
+    SFileOpenFileEx(pArg1->p88, data(pArg2), 0, &pLocal2);
     if (!pLocal2)
     {
-        sub_00000001434ED9E0(pArg1->p88, sub_0000000140396840(pArg2), 0x10000, &pLocal2);
+        SFileOpenFileEx(pArg1->p88, data(pArg2), 0x10000, &pLocal2);
     }
     if (!pLocal2)
     {

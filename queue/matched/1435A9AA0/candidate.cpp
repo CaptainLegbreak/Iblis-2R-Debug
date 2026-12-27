@@ -39,18 +39,22 @@ struct Object_1435A9AA0_1
 void* sub_0000000143507050(void*);   // 0x0000000143507050
 void sub_00000001435070A0(Object_1435070A0*, unsigned int);   // 0x00000001435070A0
 int sub_0000000143537270(void*);   // 0x0000000143537270
-void* sub_0000000143544910(Object_143544910*);   // 0x0000000143544910
+namespace bcString {
+void* Data(Object_143544910*);   // 0x0000000143544910
+}
 unsigned char sub_000000014357A410(unsigned char);   // 0x000000014357A410
 bool sub_00000001435AB7C0(void*, void*);   // 0x00000001435AB7C0
 bool sub_0000000143661140(void*, void*, void*, unsigned char);   // 0x0000000143661140
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143661450(void**);   // 0x0000000143661450
 void* sub_0000000143661490(Object_143661490*, void**, long long, unsigned long long, unsigned int, void*, void*);   // 0x0000000143661490
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001435A9AA0
 unsigned char sub_00000001435A9AA0(Object_1435A9AA0_1* pArg1, void* pArg2)
 {
-    E8 nLocal1 = (E8)(unsigned char)sub_0000000143661140(pArg1->p10->p00, &pArg1->n98, sub_0000000143544910((Object_143544910*)(&pArg1->n48)), 2);
+    E8 nLocal1 = (E8)(unsigned char)sub_0000000143661140(pArg1->p10->p00, &pArg1->n98, bcString::Data((Object_143544910*)(&pArg1->n48)), 2);
     if (nLocal1 != E8())
     {
         if (true)

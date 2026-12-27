@@ -48,7 +48,7 @@ void* sub_00000001434FBCC0(void*);   // 0x00000001434FBCC0
 void* sub_00000001434FDD90(void*, int);   // 0x00000001434FDD90
 void* sub_0000000143701610();   // 0x0000000143701610
 // iblis: differs the caller takes 8 bytes
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 
 // a local with a destructor
 struct Scoped_1434F4BC0_3
@@ -74,7 +74,7 @@ void* sub_00000001434F4BC0(Object_1434F4BC0_1* file, unsigned int offset, void* 
     }
     if (!intrn_valresult)
     {
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return 0;
     }
     Scoped_1434F4BC0_3 cd;

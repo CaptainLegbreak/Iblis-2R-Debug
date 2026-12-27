@@ -30,8 +30,10 @@ struct Object_143516BE0
 
 void sub_00000001435175F0(void*, void*);   // 0x00000001435175F0
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_0000000143517660(void*);   // 0x0000000143517660
+namespace IOAlignUnit {
+void DumpCacheState(void*);   // 0x0000000143517660
 // iblis: differs the types here are placeholders, and the code is the same
+}
 void* sub_00000001435190A0(void*, void*);   // 0x00000001435190A0
 void* sub_0000000143519730(void*);   // 0x0000000143519730
 void* sub_0000000143519E20(void*);   // 0x0000000143519E20
@@ -51,7 +53,7 @@ void sub_0000000143516BE0(Object_143516BE0* pArg1, long long fileSize)
             else if (*(long long*)sub_00000001435190A0(&pArg1->n38, (void*)nLocal3) == lastBlock)
                 memset((void*)(((Object_143516BE0_1*)sub_00000001435190A0(&pArg1->n38, (void*)nLocal3))->n10 + lastBlockSize), 0, pArg1->n20 - lastBlockSize);
         }
-        sub_0000000143517660(pArg1);
+        IOAlignUnit::DumpCacheState(pArg1);
     }
     pArg1->n30 = fileSize;
     Object_143516BE0_2* pLocal4 = (Object_143516BE0_2*)sub_0000000143519730(pArg1);

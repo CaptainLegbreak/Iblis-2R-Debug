@@ -51,17 +51,25 @@ void sub_00000001435442B0(void*, void*);   // 0x00000001435442B0
 bool sub_0000000143546380(void*);   // 0x0000000143546380
 void sub_0000000143566A50(void*, unsigned char);   // 0x0000000143566A50
 bool sub_00000001435876A0(void*, void*, void*);   // 0x00000001435876A0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000143588090(void*);   // 0x0000000143588090
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143589F00(void*);   // 0x0000000143589F00
+// iblis: differs the types here are placeholders, and the code is the same
 char sub_000000014358D4D0(void*);   // 0x000000014358D4D0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014358DB40(void*);   // 0x000000014358DB40
 void sub_000000014358DC60(void*);   // 0x000000014358DC60
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014358DF30(void*, int);   // 0x000000014358DF30
-void sub_00000001437968D0(void*, void*);   // 0x00000001437968D0
+void bcWaitForConditionVariable(void*, void*);   // 0x00000001437968D0
 void* sub_00000001437C7780(void*, void*, void*, void*, void*, int, void*, void*, void*);   // 0x00000001437C7780
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001437C7CF0(void*);   // 0x00000001437C7CF0
 bool sub_00000001437C7D90(void*, void*);   // 0x00000001437C7D90
+// iblis: differs the types here are placeholders, and the code is the same
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143586320
 unsigned char sub_0000000143586320(Object_143586320* pArg1, Object_143586320_1* pArg2, void* pArg3)
@@ -118,7 +126,7 @@ unsigned char sub_0000000143586320(Object_143586320* pArg1, Object_143586320_1* 
     sub_0000000140A26B90(&pLocal10, &pArg1->n160);
     while ((unsigned int)sub_0000000142B359B0(&pArg1->n140, 5) > 0)
     {
-        sub_00000001437968D0(&pArg1->n138, &pArg1->n160);
+        bcWaitForConditionVariable(&pArg1->n138, &pArg1->n160);
     }
     if (sub_000000014358DB40(&pArg1->n60))
     {

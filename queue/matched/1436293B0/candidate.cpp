@@ -99,7 +99,7 @@ struct Object_1436293B0_10
     unsigned char n00;                  // 0x00
 };
 
-void* sub_0000000140344000(void*, void*);   // 0x0000000140344000
+void* Min(void*, void*);   // 0x0000000140344000
 bool sub_0000000140388CF0(long long, long long);   // 0x0000000140388CF0
 void sub_00000001403D13F0(void*);   // 0x00000001403D13F0
 void* sub_00000001403EE5A0();   // 0x00000001403EE5A0
@@ -114,7 +114,7 @@ struct Mem_143612090
     int sub_0000000143612090(void*, long long, int, void*, void*, void*);   // 0x0000000143612090
     // iblis: differs a member
 };
-bool sub_00000001436264C0(void*, int);   // 0x00000001436264C0
+bool bcAtomicFlagTestAndSet(void*, int);   // 0x00000001436264C0
 bool sub_0000000143627A10(Object_143627A10*);   // 0x0000000143627A10
 void sub_00000001436289D0(Object_143629E50*, void*);   // 0x00000001436289D0
 void sub_0000000143628E90(void*, void*, void*);   // 0x0000000143628E90
@@ -140,6 +140,7 @@ struct Mem_1436539C0
     // iblis: differs a member
 };
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001436293B0
 void sub_00000001436293B0(void* pArg1, void* pArg2, void* pArg3)
@@ -182,7 +183,7 @@ void sub_00000001436293B0(void* pArg1, void* pArg2, void* pArg3)
     D2_ASSERT_TEXT((unsigned int)sub_0000000143653950((Object_143653950*)pLocal1->p10) >= pLocal1->n3C, "request->spanList->GetTotalSpanSize() >= request->totalBytesMoved");
     if (nLocal14 > 0)
     {
-        pLocal1->n38 = ((Object_1436293B0_4*)sub_0000000140344000(&pLocal2->n9C, &nLocal14))->n00;
+        pLocal1->n38 = ((Object_1436293B0_4*)Min(&pLocal2->n9C, &nLocal14))->n00;
         Object_1436293B0_5 tLocal21 = {};
         void* pLocal15 = sub_0000000143602E60(0);
         void* pLocal16 = pLocal2->p00->pA28;
@@ -225,7 +226,7 @@ void sub_00000001436293B0(void* pArg1, void* pArg2, void* pArg3)
     {
         if (sub_000000014362AA50((Object_14362AA50*)pLocal2, pLocal33))
         {
-            sub_00000001436264C0(&pLocal2->n16A, 5);
+            bcAtomicFlagTestAndSet(&pLocal2->n16A, 5);
         }
     }
     else
@@ -234,7 +235,7 @@ void sub_00000001436293B0(void* pArg1, void* pArg2, void* pArg3)
         void* pLocal35 = sub_000000014068D970(pLocal34, pLocal2->p160);
         if (sub_000000014362AAD0((Object_14362AAD0*)pLocal2, (long long)pLocal35))
         {
-            sub_00000001436264C0(&pLocal2->n16A, 5);
+            bcAtomicFlagTestAndSet(&pLocal2->n16A, 5);
         }
         if (sub_0000000140388CF0((long long)pLocal35, pLocal2->n158))
         {

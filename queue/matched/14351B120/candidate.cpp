@@ -9,8 +9,10 @@ struct sub_000000014351B120_File
 
 extern "C" __declspec(dllimport) int __stdcall FlushFileBuffers(void* hFile);
 
+namespace IOWin32FileUnit { bool Flush(sub_000000014351B120_File* pFile); }
+
 // 0x000000014351B120
-bool sub_000000014351B120(sub_000000014351B120_File* pFile)
+bool IOWin32FileUnit::Flush(sub_000000014351B120_File* pFile)
 {
     return FlushFileBuffers(pFile->hFile) != 0;
 }

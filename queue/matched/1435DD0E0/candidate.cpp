@@ -46,18 +46,23 @@ struct Object_1435DD0E0_4
 void* sub_00000001403361E0(void*, void*);   // 0x00000001403361E0
 bool sub_000000014033AD30(int*);   // 0x000000014033AD30
 void sub_000000014356B010(void*, void*, void*);   // 0x000000014356B010
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001435DE4C0(void*, void*, void*, void*, void*);   // 0x00000001435DE4C0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001435DED30(void*, void*, int);   // 0x00000001435DED30
 unsigned char sub_00000001435DED70(void*, int, unsigned char, void*, void*);   // 0x00000001435DED70
 void* sub_00000001435E0BA0(void*);   // 0x00000001435E0BA0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001435E3000(void*, unsigned int, void*, void*);   // 0x00000001435E3000
-void* sub_00000001437905E0(void*);   // 0x00000001437905E0
+void* Class_1434F20F0_0(void*);   // 0x00000001437905E0
 void sub_0000000143790650(void*);   // 0x0000000143790650
 int sub_0000000143790790(void*);   // 0x0000000143790790
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000143790880(void*, void*);   // 0x0000000143790880
-void sub_0000000143791430(void**);   // 0x0000000143791430
+void bcCloseFile(void**);   // 0x0000000143791430
 void* bcGetFileSize(void*);   // 0x0000000143791470
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x00000001435DD0E0
@@ -74,7 +79,7 @@ unsigned char sub_00000001435DD0E0(void* pArg1, int nArg2, void* pArg3, void* pA
         return 3;
     }
     void* pLocal3;
-    sub_00000001437905E0(&pLocal3);
+    Class_1434F20F0_0(&pLocal3);
     Object_1435DD0E0_1 tLocal5;
     E8 nLocal4 = (E8)sub_00000001435DED70(pArg1, nArg2, 0, &pLocal3, &tLocal5);
     if (nLocal4 != E8())
@@ -112,7 +117,7 @@ unsigned char sub_00000001435DD0E0(void* pArg1, int nArg2, void* pArg3, void* pA
         return (unsigned char)nLocal9;
     }
     pArg8->p00 = bcGetFileSize(&pLocal3);
-    sub_0000000143791430(&pLocal3);
+    bcCloseFile(&pLocal3);
     sub_00000001435E3000(&tLocal2, 780, pArg1, pArg7);
     int nLocal10 = sub_0000000143790790(&tLocal2);
     int nLocal11 = sub_0000000143790880(&tLocal5, &tLocal2);

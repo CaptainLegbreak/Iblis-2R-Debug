@@ -22,7 +22,7 @@ void* sub_0000000143527740(void*);   // 0x0000000143527740
 void sub_00000001435285E0(void*, unsigned int);   // 0x00000001435285E0
 
 // 0x0000000143525320
-void sub_0000000143525320(void* output, void* pArg2, Object_143527040* stack)
+void ToStr(void* output, void* pArg2, Object_143527040* stack)
 {
     int allocCount = 0;
     void* work = sub_0000000143527040(stack, &allocCount);

@@ -7,13 +7,14 @@ struct Object_143500F70
     void* p88;                              // 0x88
 };
 
-int sub_00000001434E9B20(void*, void*);   // 0x00000001434E9B20
+int SFileAuthenticateArchive(void*, void*);   // 0x00000001434E9B20
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143500F70
 int sub_0000000143500F70(Object_143500F70* pArg1)
 {
     int nLocal1 = 0;
-    sub_00000001434E9B20(pArg1->p88, &nLocal1);
+    SFileAuthenticateArchive(pArg1->p88, &nLocal1);
     switch (nLocal1)
     {
     case 0:

@@ -21,8 +21,10 @@ void sub_0000000143511040(void*, void*);   // 0x0000000143511040
 void sub_0000000143515860(void*, void*, int, void*);   // 0x0000000143515860
 void* sub_0000000143515BE0(void*);   // 0x0000000143515BE0
 
+namespace CHuffman { void IncrementWeight(Object_1435154C0_1* pArg1, Object_1435154C0* node); }
+
 // 0x00000001435154C0
-void sub_00000001435154C0(Object_1435154C0_1* pArg1, Object_1435154C0* node)
+void CHuffman::IncrementWeight(Object_1435154C0_1* pArg1, Object_1435154C0* node)
 {
     for (Object_1435154C0* currnode = node; currnode; currnode = currnode->p18)
     {

@@ -20,9 +20,9 @@ void* sub_00000001434FB670(void*);   // 0x00000001434FB670
 void sub_00000001434FBB50(void*);   // 0x00000001434FBB50
 void* sub_00000001434FBCE0(void*);   // 0x00000001434FBCE0
 void* sub_00000001434FCA80(void*);   // 0x00000001434FCA80
-void sub_00000001437D66F0(int, void*, int, void*, unsigned char, int, int, int);   // 0x00000001437D66F0
+void SErrDisplayError(int, void*, int, void*, unsigned char, int, int, int);   // 0x00000001437D66F0
 // iblis: differs the caller passes 8 arguments
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001434F18E0
 void* sub_00000001434F18E0(void* hArchive)
@@ -35,7 +35,7 @@ void* sub_00000001434F18E0(void* hArchive)
     void* archive = sub_00000001434FCA80(sub_00000001434FA920(&tLocal2, &hArchive));
     if (!archive)
     {
-        sub_00000001437D6850(6);
+        SErrSetLastError(6);
         void* glob;
         sub_00000001434FB670(&glob);
         int s_ioerrormode = ((Object_1434F18E0_1*)sub_00000001434FBCE0(&glob))->n00;
@@ -50,7 +50,7 @@ void* sub_00000001434F18E0(void* hArchive)
             }
             break;
         case 2:
-            sub_00000001437D66F0(6, (void*)"HSARCHIVE", -3, 0, 1, 1, 0, 0x11111111);
+            SErrDisplayError(6, (void*)"HSARCHIVE", -3, 0, 1, 1, 0, 0x11111111);
         }
     }
     return archive;

@@ -7,10 +7,12 @@ struct sub_000000014351A8E0_Node
     int nCount;                                      // +0x10
 };
 
+namespace IORefcount { void Acquire(sub_000000014351A8E0_Node* pNode); }
+
 // 0x000000014351A8E0
-void sub_000000014351A8E0(sub_000000014351A8E0_Node* pNode)
+void IORefcount::Acquire(sub_000000014351A8E0_Node* pNode)
 {
     if (pNode->pParent)
-        sub_000000014351A8E0(pNode->pParent);
+        IORefcount::Acquire(pNode->pParent);
     ++pNode->nCount;
 }

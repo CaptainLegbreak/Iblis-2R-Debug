@@ -7,7 +7,7 @@ void* sub_0000000143526B90(void*, int);   // 0x0000000143526B90
 void sub_0000000143527110(Object_143527110*);   // 0x0000000143527110
 
 // 0x0000000143525100
-void sub_0000000143525100(void* pArg1, void* data, int bytes)
+void FromBinary(void* pArg1, void* data, int bytes)
 {
     sub_0000000143527110((Object_143527110*)pArg1);
     for (unsigned int loop = 0; loop < bytes; ++loop)

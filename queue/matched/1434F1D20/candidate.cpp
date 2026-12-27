@@ -38,7 +38,7 @@ extern char g_0000000148207DF1[];   // 0x0000000148207DF1
 extern int g_000000014B07A1C8;   // 0x000000014B07A1C8
 void sub_000000014350A2B0(void*);   // 0x000000014350A2B0
 bool sub_000000014350A6F0(void*, void*);   // 0x000000014350A6F0
-void sub_00000001437D66F0(int, void*, int, void*, unsigned char, int, int, int);   // 0x00000001437D66F0
+void SErrDisplayError(int, void*, int, void*, unsigned char, int, int, int);   // 0x00000001437D66F0
 // iblis: differs the caller passes 8 arguments
 int SStrPrintf(char*, unsigned long long, char const*, ...);   // 0x00000001437DCF20
 
@@ -56,7 +56,7 @@ void sub_00000001434F1D20(Object_1434F1D20* fileptr)
     {
         Object_1434F1D20_1 message;
         SStrPrintf((char*)(&message), 300, "MD5 comparison failed for file %s.", &fileptr->n1C);
-        sub_00000001437D66F0(13, g_0000000148207DF1, 0, &message, 0, 1, 0, 0x11111111);
+        SErrDisplayError(13, g_0000000148207DF1, 0, &message, 0, 1, 0, 0x11111111);
     }
     if (g_000000014B07A1C8 != 2)
     {

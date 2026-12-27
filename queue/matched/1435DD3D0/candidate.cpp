@@ -61,27 +61,32 @@ bool sub_00000001434DC690(void*, void*);   // 0x00000001434DC690
 void* sub_0000000143537150(void*, void*);   // 0x0000000143537150
 void* GetAllocator();   // 0x0000000143537290
 void sub_000000014356B010(void*, void*, void*);   // 0x000000014356B010
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001435DE4C0(void*, void*, void*, void*, void*);   // 0x00000001435DE4C0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001435DECF0(void*, void*, int);   // 0x00000001435DECF0
 unsigned char sub_00000001435DED70(void*, int, unsigned char, void*, void*);   // 0x00000001435DED70
 void* sub_00000001435E0BA0(void*);   // 0x00000001435E0BA0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001435E0C90(Object_1435E0C90*, void*, void*, int);   // 0x00000001435E0C90
 void sub_00000001435E0F50(Object_1435E0F50*);   // 0x00000001435E0F50
 int sub_00000001435E3000(void*, unsigned int, void*, void*);   // 0x00000001435E3000
-void* sub_00000001437905E0(void*);   // 0x00000001437905E0
+void* Class_1434F20F0_0(void*);   // 0x00000001437905E0
 void sub_0000000143790650(void*);   // 0x0000000143790650
 int sub_0000000143790790(void*);   // 0x0000000143790790
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000143790880(void*, void*);   // 0x0000000143790880
-void sub_0000000143791430(void**);   // 0x0000000143791430
+void bcCloseFile(void**);   // 0x0000000143791430
 void* bcGetFileSize(void*);   // 0x0000000143791470
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x00000001435DD3D0
 bool sub_00000001435DD3D0(void* pArg1, void* pArg2, int nArg3, void* pArg4, Object_1435DD3D0_4* pArg5, void* pArg6)
 {
     void* pLocal1;
-    sub_00000001437905E0(&pLocal1);
+    Class_1434F20F0_0(&pLocal1);
     Object_1435DD3D0 tLocal3;
     E8 nLocal2 = (E8)sub_00000001435DED70(pArg1, 0, 1, &pLocal1, &tLocal3);
     if (nLocal2 != E8())
@@ -131,7 +136,7 @@ bool sub_00000001435DD3D0(void* pArg1, void* pArg2, int nArg3, void* pArg4, Obje
         return *(bool*)&nLocal10;
     }
     pArg5->p00 = bcGetFileSize(&pLocal1);
-    sub_0000000143791430(&pLocal1);
+    bcCloseFile(&pLocal1);
     Object_1435DD3D0_5 tLocal11;
     sub_00000001435E3000(&tLocal11, 780, pArg1, pArg4);
     int nLocal12 = sub_0000000143790790(&tLocal11);

@@ -1,10 +1,10 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
-int sub_00000001434EE0D0(void*, void*, unsigned int, void*, void*, int, void*);   // 0x00000001434EE0D0
+int SFileReadFileEx2(void*, void*, unsigned int, void*, void*, int, void*);   // 0x00000001434EE0D0
 // iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001434EE010
-int sub_00000001434EE010(void* handle, void* buffer, int bytestoread, void* bytesread, void* overlapped)
+int SFileReadFile(void* handle, void* buffer, int bytestoread, void* bytesread, void* overlapped)
 {
-    return sub_00000001434EE0D0(handle, buffer, bytestoread, bytesread, overlapped, 0, nullptr);
+    return SFileReadFileEx2(handle, buffer, bytestoread, bytesread, overlapped, 0, nullptr);
 }

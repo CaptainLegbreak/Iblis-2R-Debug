@@ -30,16 +30,21 @@ void sub_0000000140A26BD0(void*);   // 0x0000000140A26BD0
 int sub_000000014121A0A0(void*, int);   // 0x000000014121A0A0
 void* tactResultString(unsigned char);   // 0x0000000143533950
 // iblis: differs its verified types are not declared in this unit
-void* sub_0000000143544910(void*);   // 0x0000000143544910
+namespace bcString {
+void* Data(void*);   // 0x0000000143544910
+// iblis: differs the types here are placeholders, and the code is the same
+}
 void sub_0000000143588310(void*, void*, void*);   // 0x0000000143588310
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000143796870(void*);   // 0x0000000143796870
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001435889C0
 void sub_00000001435889C0(Object_1435889C0_2* pArg1, Object_1435889C0_1* pArg2, unsigned char nArg3)
 {
     if (Byte(nArg3) != Byte(0) && 0 != 1)
-        LogWrite((char const*)"tact", 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\download\\cdn_key_resolver.cpp", 656, (char const*)"Failure when resolving host '%s'. Error(%d): %s", sub_0000000143544910(&pArg2->p08->n00), nArg3, tactResultString(nArg3));
+        LogWrite((char const*)"tact", 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\download\\cdn_key_resolver.cpp", 656, (char const*)"Failure when resolving host '%s'. Error(%d): %s", bcString::Data(&pArg2->p08->n00), nArg3, tactResultString(nArg3));
     void* pLocal1;
     sub_0000000140A26B90(&pLocal1, &pArg1->n160);
     sub_0000000143588310(pArg1, pArg2->p08, &pArg2->n18);

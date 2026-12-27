@@ -53,26 +53,33 @@ struct Object_143635180
     void sub_0000000143635180(unsigned int);   // 0x0000000143635180
 };
 
-void* sub_0000000143544910(void*);   // 0x0000000143544910
+namespace bcString {
+void* Data(void*);   // 0x0000000143544910
+// iblis: differs the types here are placeholders, and the code is the same
+}
 int sub_00000001435FD290(void*);   // 0x00000001435FD290
 bool sub_00000001436127A0(void*, void*, void*, void*);   // 0x00000001436127A0
 // iblis: differs this caller does not show the class behind the pointer
 void* sub_000000014362D890(Object_14362D890*, void*, void*, void*);   // 0x000000014362D890
 void* sub_0000000143632B80(void*, void*);   // 0x0000000143632B80
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001436333E0(void*);   // 0x00000001436333E0
 void* sub_0000000143633CB0(void*, void*);   // 0x0000000143633CB0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143633DA0(void*, unsigned int);   // 0x0000000143633DA0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000143635380(void*);   // 0x0000000143635380
 void sub_0000000143635830(Object_143635830*, unsigned int, void*);   // 0x0000000143635830
 int sub_0000000143635A60(void*);   // 0x0000000143635A60
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143627F70
 int sub_0000000143627F70(Object_143627F70* pArg1, void* pArg2)
 {
     int nLocal1 = 0;
     void* pLocal2 = pArg1->p00->p00;
-    void* pLocal3 = sub_0000000143544910(&pArg1->p00->n08);
+    void* pLocal3 = bcString::Data(&pArg1->p00->n08);
     Object_143627F70_2 tLocal4;
     if (!sub_00000001436127A0(pLocal3, pLocal2, &tLocal4, &nLocal1))
     {

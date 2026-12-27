@@ -18,8 +18,10 @@ struct Object_14351AAC0
 
 void* sub_0000000143519730(void*);   // 0x0000000143519730
 
+namespace IOCursorUnit { void* Seek(Object_14351AAC0_1* pArg1, long long distanceToMove, int seekMethod); }
+
 // 0x000000014351AAC0
-void* sub_000000014351AAC0(Object_14351AAC0_1* pArg1, long long distanceToMove, int seekMethod)
+void* IOCursorUnit::Seek(Object_14351AAC0_1* pArg1, long long distanceToMove, int seekMethod)
 {
     long long fileSize;
     Object_14351AAC0* pLocal2;

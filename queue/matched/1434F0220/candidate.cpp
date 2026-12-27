@@ -22,9 +22,14 @@ struct Object_1434F0220
 void* Second_1403AACE0(void*);   // 0x000000014033A4F0
 Obj14008A280* sub_0000000140345410(Obj14008A280*);   // 0x0000000140345410
 void* sub_0000000142A2DF50(Object_142A2DF50*, unsigned char, unsigned char);   // 0x0000000142A2DF50
-void sub_00000001434F0590(int*);   // 0x00000001434F0590
-int sub_00000001434F0660(Object_1434F0660*);   // 0x00000001434F0660
+namespace SFileStatic {
+void InitializeHashSource(int*);   // 0x00000001434F0590
+}
+namespace SFileStatic {
+int CreateCdThread(Object_1434F0660*);   // 0x00000001434F0660
+}
 void sub_00000001434FB610(void*);   // 0x00000001434FB610
+// iblis: differs the types here are placeholders, and the code is the same
 
 struct E_1434F0220_1400
 {
@@ -75,6 +80,6 @@ Class_1434F0220::Class_1434F0220()
       m1428(),
       m1430()
 {
-    sub_00000001434F0590((int*)((Object_1434F0220*)this));
-    sub_00000001434F0660((Object_1434F0660*)((Object_1434F0220*)this));
+    SFileStatic::InitializeHashSource((int*)((Object_1434F0220*)this));
+    SFileStatic::CreateCdThread((Object_1434F0660*)((Object_1434F0220*)this));
 }

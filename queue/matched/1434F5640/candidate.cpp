@@ -113,7 +113,7 @@ void* sub_00000001434FF270(void*);   // 0x00000001434FF270
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001434FFBD0(void*);   // 0x00000001434FFBD0
 void* bcStrCopy(void*, unsigned long long, void*);   // 0x0000000143776A30
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001434F5640
 int sub_00000001434F5640(void* archivehandle, void* filename, int flags, Object_1434F5640_2* archive, Object_1434F5640_3* logicalArchive, Object_1434F5640_4* block, void* diskname, unsigned int disknamesize)
@@ -246,7 +246,7 @@ int sub_00000001434F5640(void* archivehandle, void* filename, int flags, Object_
         } while (archiveptr && (archiveptr = (Object_1434F5640_7*)sub_00000001434FDF30(archiveptr), archiveptr));
         if (!exists || exists == 3)
         {
-            sub_00000001437D6850(2);
+            SErrSetLastError(2);
             goto L_34F5CD7;
         }
         else if (exists == 1)
@@ -255,7 +255,7 @@ int sub_00000001434F5640(void* archivehandle, void* filename, int flags, Object_
             if (!blockptr || !(blockptr->n10 & 0x80000000))
             {
                 exists = 0;
-                sub_00000001437D6850(1006);
+                SErrSetLastError(1006);
             }
         }
     }

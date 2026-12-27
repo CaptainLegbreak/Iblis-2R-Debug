@@ -9,8 +9,11 @@ struct Object_1435E48D0
 };
 
 void sub_00000001435E5780(void*, void*);   // 0x00000001435E5780
-void sub_00000001437C62F0(Object_1435472B0*, void*, unsigned int);   // 0x00000001437C62F0
+namespace bcString {
+void Assign(Object_1435472B0*, void*, unsigned int);   // 0x00000001437C62F0
+}
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001435E48D0
 bool sub_00000001435E48D0(void* pArg1, unsigned long long* pArg2, unsigned long long nArg3, Object_1435E48D0* pArg4)
@@ -22,6 +25,6 @@ bool sub_00000001435E48D0(void* pArg1, unsigned long long* pArg2, unsigned long 
             LogWrite((char const*)"tact", 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\config\\config_reader.cpp", 400, (char const*)"Invalid build config. Missing or invalid E-Spec value for manifest key '%s'.", pArg1);
         return false;
     }
-    sub_00000001437C62F0((Object_1435472B0*)(&pArg4->n28), (void*)*pArg2, (unsigned int)(nArg3 - *pArg2));
+    bcString::Assign((Object_1435472B0*)(&pArg4->n28), (void*)*pArg2, (unsigned int)(nArg3 - *pArg2));
     return true;
 }

@@ -33,9 +33,9 @@ unsigned int sub_00000001434F35F0(Reader_140AA3080*, unsigned int, void*, unsign
 // iblis: differs the types here are placeholders, and the code is the same
 unsigned int sub_00000001434F3790(Reader_140AA3080*, unsigned int);   // 0x00000001434F3790
 int sub_00000001434F3870(Reader_140AA3080*, int, void*, unsigned int);   // 0x00000001434F3870
-void sub_000000014351D580(void*);   // 0x000000014351D580
+void MD5Init(void*);   // 0x000000014351D580
 // iblis: differs the types here are placeholders, and the code is the same
-void* sub_000000014351D610(void*, void*, unsigned int);   // 0x000000014351D610
+void* MD5Update(void*, void*, unsigned int);   // 0x000000014351D610
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001437EE220(int, void*, int);   // 0x00000001437EE220
 
@@ -53,7 +53,7 @@ int sub_00000001434F3B70(Reader_140AA3080* file, int location, long long buffer,
     {
         if (file->n1B8 != 0 && g_000000014B07A1C8 != 0)
         {
-            sub_000000014351D580(&file->n1C0);
+            MD5Init(&file->n1C0);
             file->n1A8 = 0;
             file->n1BC = 2;
         }
@@ -79,7 +79,7 @@ int sub_00000001434F3B70(Reader_140AA3080* file, int location, long long buffer,
         memcpy((void*)buffer, (const void*)((unsigned long long)(unsigned int)(location & file->pSource->n294 - 1) + file->pBuffer), unalignedbytes);
         if (file->n1BC == 2)
         {
-            sub_000000014351D610(&file->n1C0, (void*)buffer, unalignedbytes);
+            MD5Update(&file->n1C0, (void*)buffer, unalignedbytes);
             file->n1A8 = file->n1A8 + unalignedbytes;
         }
         else if (file->n1AC != 0 && file->n1B0 == 2)
@@ -112,7 +112,7 @@ int sub_00000001434F3B70(Reader_140AA3080* file, int location, long long buffer,
         middlebytesread = sub_00000001434F35F0(file, location, (void*)buffer, bytes & ~(file->pSource->n294 - 1));
         if (file->n1BC == 2)
         {
-            sub_000000014351D610(&file->n1C0, (void*)buffer, middlebytesread);
+            MD5Update(&file->n1C0, (void*)buffer, middlebytesread);
             file->n1A8 = file->n1A8 + middlebytesread;
         }
         else if (file->n1AC != 0 && file->n1B0 == 2)
@@ -141,7 +141,7 @@ int sub_00000001434F3B70(Reader_140AA3080* file, int location, long long buffer,
         lastbytesread = bytes < nLocal7 ? bytes : nLocal7;
         if (file->n1BC == 2)
         {
-            sub_000000014351D610(&file->n1C0, (void*)buffer, lastbytesread);
+            MD5Update(&file->n1C0, (void*)buffer, lastbytesread);
             file->n1A8 = file->n1A8 + lastbytesread;
         }
         else if (file->n1AC != 0 && file->n1B0 == 2)

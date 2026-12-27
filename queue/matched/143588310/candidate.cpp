@@ -129,7 +129,9 @@ void* sub_0000000140FB0CC0(void*);   // 0x0000000140FB0CC0
 bool sub_0000000140FB14B0(Object_140FB14B0*, Object_140FB14B0_1*);   // 0x0000000140FB14B0
 void* GetAllocator();   // 0x0000000143537290
 void* sub_0000000143542C70(void*, unsigned int);   // 0x0000000143542C70
-void* sub_0000000143544910(Object_143544910*);   // 0x0000000143544910
+namespace bcString {
+void* Data(Object_143544910*);   // 0x0000000143544910
+}
 void* sub_0000000143544970(void*);   // 0x0000000143544970
 void sub_0000000143587460(Object_143587460*, int, Object_143587460_1*, Object_143587460_2*);   // 0x0000000143587460
 void* sub_0000000143589B80(Object_143589B80*, Object_143589B80_1*, void*, void*);   // 0x0000000143589B80
@@ -152,6 +154,7 @@ void* sub_000000014358F530(void*);   // 0x000000014358F530
 void sub_00000001437ABB40(void*, void*);   // 0x00000001437ABB40
 void sub_00000001437ABD90(Object_1437ABD90*, long long);   // 0x00000001437ABD90
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143588310
 void sub_0000000143588310(Object_143588310_8* pArg1, Object_143588310* pArg2, void* pArg3)
@@ -176,7 +179,7 @@ void sub_0000000143588310(Object_143588310_8* pArg1, Object_143588310* pArg2, vo
         if (true)
         {
             void* pLocal8 = sub_0000000143544970(sub_0000000143542C70(pArg3, nLocal7));
-            LogWrite("tact", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\download\\cdn_key_resolver.cpp", 582, "Server '%s' | Address[%u] '%s'.", sub_0000000143544910((Object_143544910*)pArg2), nLocal7, pLocal8);
+            LogWrite("tact", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\download\\cdn_key_resolver.cpp", 582, "Server '%s' | Address[%u] '%s'.", bcString::Data((Object_143544910*)pArg2), nLocal7, pLocal8);
         }
         void* pLocal9 = sub_0000000143544970(sub_0000000143542C70(pArg3, nLocal7));
         Object_143588310_4 tLocal10;
@@ -219,7 +222,7 @@ void sub_0000000143588310(Object_143588310_8* pArg1, Object_143588310* pArg2, vo
             {
                 sub_000000014358B340(pLocal23);
             }
-            ((Interface_143588310*)pArg1->p08)->vf1(&nLocal17, sub_0000000143544910((Object_143544910*)(&pArg2->n00)), pLocal9);
+            ((Interface_143588310*)pArg1->p08)->vf1(&nLocal17, bcString::Data((Object_143544910*)(&pArg2->n00)), pLocal9);
         }
     }
     void* pLocal24 = &tLocal5;

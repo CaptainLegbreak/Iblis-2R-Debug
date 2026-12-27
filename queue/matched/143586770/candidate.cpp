@@ -37,7 +37,7 @@ void* sub_000000014358F4F0(void*);   // 0x000000014358F4F0
 void* sub_000000014358F510(void*);   // 0x000000014358F510
 void* sub_000000014358F530(void*);   // 0x000000014358F530
 void* sub_000000014358F560(Object_14358F560_1*);   // 0x000000014358F560
-void sub_00000001437968D0(void*, void*);   // 0x00000001437968D0
+void bcWaitForConditionVariable(void*, void*);   // 0x00000001437968D0
 
 // 0x0000000143586770
 void sub_0000000143586770(Object_143586770_1* pArg1)
@@ -46,7 +46,7 @@ void sub_0000000143586770(Object_143586770_1* pArg1)
     sub_0000000140A26B90(&tLocal1, &pArg1->n160);
     while ((unsigned int)sub_0000000142B359B0(&pArg1->n140, 5) > 0)
     {
-        sub_00000001437968D0(&pArg1->n138, &pArg1->n160);
+        bcWaitForConditionVariable(&pArg1->n138, &pArg1->n160);
     }
     Object_14358F560_1* pLocal2 = (Object_14358F560_1*)(&pArg1->n48);
     Object_143586770_2* pLocal3 = (Object_143586770_2*)sub_000000014358F510(pLocal2);

@@ -34,10 +34,15 @@ struct Object_143597DB0
 };
 
 void sub_0000000143532BF0(void*, void*, void*, float);   // 0x0000000143532BF0
-void* sub_0000000143544910(void*);   // 0x0000000143544910
+namespace bcString {
+void* Data(void*);   // 0x0000000143544910
+// iblis: differs the types here are placeholders, and the code is the same
+}
 bool sub_0000000143598F40(void*, void*, void*, void*, int, unsigned char);   // 0x0000000143598F40
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014359B000(Object_14359B000*);   // 0x000000014359B000
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143597DB0
 bool sub_0000000143597DB0(Object_143597DB0_1* pArg1, Object_143597DB0* pArg2, unsigned char nArg3)
@@ -47,7 +52,7 @@ bool sub_0000000143597DB0(Object_143597DB0_1* pArg1, Object_143597DB0* pArg2, un
     int nLocal3 = nArg3 ? pArg2->nB8 : pArg2->nA0;
     Object_14359B000* pLocal4 = (Object_14359B000*)(nArg3 ? &pArg1->n1D0 : &pArg1->n170);
     Object_14359B000* pLocal5 = pLocal4;
-    bool bLocal6 = sub_0000000143598F40(pLocal5, pArg1->p08, sub_0000000143544910(&pArg1->n30), pLocal2, nLocal3, nArg3);
+    bool bLocal6 = sub_0000000143598F40(pLocal5, pArg1->p08, bcString::Data(&pArg1->n30), pLocal2, nLocal3, nArg3);
     if (Byte(bLocal6) != Byte(0))
     {
         if (0 != 1)

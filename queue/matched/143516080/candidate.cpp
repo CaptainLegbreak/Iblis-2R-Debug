@@ -31,7 +31,7 @@ void* sub_0000000143518E00(void*, void*);   // 0x0000000143518E00
 void sub_0000000143519170(void*);   // 0x0000000143519170
 // iblis: differs the types here are placeholders, and the code is the same
 void* operator new(unsigned long long);   // 0x00000001437D54F0
-void sub_00000001437D67D0(void*, int, void*, ...);   // 0x00000001437D67D0
+void SErrDisplayAppFatal(void*, int, void*, ...);   // 0x00000001437D67D0
 
 namespace IOAlignUnit {
 struct New_143516080
@@ -45,7 +45,7 @@ void* Create_143516080(Object_143516080* param, void* next)
 {
     if (!next)
     {
-        sub_00000001437D67D0((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\IOUnit\\IOAlignUnit.cpp", 46, (void*)"IOAlignUnit::Create: The Align unit needs to be followed by another unit.");
+        SErrDisplayAppFatal((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\IOUnit\\IOAlignUnit.cpp", 46, (void*)"IOAlignUnit::Create: The Align unit needs to be followed by another unit.");
     }
     void* fileSize;
     if (!((Interface_143516080*)next)->vf4(&fileSize))

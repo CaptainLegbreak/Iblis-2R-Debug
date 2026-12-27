@@ -2,7 +2,7 @@
 
 void* sub_000000014054BAC0(void*, void*, void*);   // 0x000000014054BAC0
 // iblis: differs the result is used here
-unsigned long long sub_000000014358F4C0(unsigned char*, void*);   // 0x000000014358F4C0
+unsigned long long _bcMultiToString(unsigned char*, void*);   // 0x000000014358F4C0
 // iblis: differs eight bytes of the result are used here
 
 // 0x00000001435A43B0
@@ -16,5 +16,5 @@ void* sub_00000001435A43B0(long long dst, long long len, void* pArg3)
     }
     else
         len = 0;
-    return (void*)(length + sub_000000014358F4C0((unsigned char*)dst, (void*)len));
+    return (void*)(length + _bcMultiToString((unsigned char*)dst, (void*)len));
 }

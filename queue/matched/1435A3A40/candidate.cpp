@@ -35,13 +35,17 @@ struct Object_1435A3A40
 bool sub_000000014033AD30(int*);   // 0x000000014033AD30
 void* sub_0000000143537150(void*, void*);   // 0x0000000143537150
 void sub_000000014356B010(void*, void*, void*);   // 0x000000014356B010
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001435A4520(void*, void*, void*);   // 0x00000001435A4520
-void* sub_00000001437905E0(void*);   // 0x00000001437905E0
+void* Class_1434F20F0_0(void*);   // 0x00000001437905E0
 void sub_0000000143790650(void*);   // 0x0000000143790650
 int sub_0000000143791140(void*, void*, int, int);   // 0x0000000143791140
-void sub_0000000143791430(void**);   // 0x0000000143791430
+// iblis: differs the types here are placeholders, and the code is the same
+void bcCloseFile(void**);   // 0x0000000143791430
 int bcWriteFile(void*, void*, int, void*);   // 0x0000000143791970
+// iblis: differs the types here are placeholders, and the code is the same
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001435A3A40
 unsigned char sub_00000001435A3A40(void* pArg1, void* pArg2, Object_1435A3A40_2* pArg3)
@@ -53,7 +57,7 @@ unsigned char sub_00000001435A3A40(void* pArg1, void* pArg2, Object_1435A3A40_2*
     Object_1435A3A40_1 tLocal3;
     sub_000000014356B010(&tLocal3, &pArg3->n00, (void*)16);
     void* pLocal4;
-    sub_00000001437905E0(&pLocal4);
+    Class_1434F20F0_0(&pLocal4);
     int nLocal5 = sub_0000000143791140(&pLocal4, &tLocal1, 4, 0);
     int nLocal6 = nLocal5;
     if (!sub_000000014033AD30(&nLocal6))
@@ -91,7 +95,7 @@ unsigned char sub_00000001435A3A40(void* pArg1, void* pArg2, Object_1435A3A40_2*
         sub_0000000143790650(&pLocal4);
         return nLocal15;
     }
-    sub_0000000143791430(&pLocal4);
+    bcCloseFile(&pLocal4);
     unsigned char nLocal16 = 0;
     sub_0000000143790650(&pLocal4);
     return nLocal16;

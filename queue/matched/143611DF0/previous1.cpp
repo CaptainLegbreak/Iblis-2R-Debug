@@ -1,0 +1,91 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2Assert.h"
+
+// An assert whose text uses names this unit does not have: the text is given beside the condition.
+#define D2_ASSERT_TEXT(expr, text) \
+    ((void)((expr) || ([](...) -> bool { \
+        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
+        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
+
+struct Object_143611DF0;
+struct Object_143611DF0_1;
+struct Object_1436132D0;
+struct Object_143611DF0_1
+{
+    void* _unk0x00[2];
+};
+struct Object_143611DF0
+{
+    char _unk0x00[0x30];
+    unsigned char n30;                      // 0x30
+};
+struct Object_1436132D0
+{
+    char _unk0x00[0x8];
+    unsigned char n08;                      // 0x08
+    char _unk0x09[0x287];
+    void* p290;                             // 0x290
+    char _unk0x298[0x8];
+    long long n2A0;                         // 0x2A0
+    unsigned char n2A8;                     // 0x2A8
+    char _unk0x2A9[0x7];
+    unsigned char n2B0;                     // 0x2B0
+};
+
+bool sub_000000014033AD30(int*);   // 0x000000014033AD30
+void* sub_0000000143601960(void*, void*);   // 0x0000000143601960
+void sub_0000000143601FC0(void*);   // 0x0000000143601FC0
+bool sub_0000000143602150(void*);   // 0x0000000143602150
+void sub_0000000143604B10(void*, void*, void*, int);   // 0x0000000143604B10
+void* sub_000000014360CF40(void*);   // 0x000000014360CF40
+unsigned char sub_00000001436132D0(Object_1436132D0*, unsigned char*, unsigned int, unsigned int*);   // 0x00000001436132D0
+void sub_0000000143637CE0(void*, void*, void*, void*, int, void*, unsigned char, void*, void*);   // 0x0000000143637CE0
+int sub_00000001437919F0(void**, void*, int, unsigned long long, int*);   // 0x00000001437919F0
+
+// 0x0000000143611DF0
+int sub_0000000143611DF0(Object_1436132D0* pArg1, void* pArg2, long long nArg3, int nArg4)
+{
+    if (pArg1->n2A8)
+        return 5;
+    unsigned int nLocal1 = 0;
+    if (!sub_00000001436132D0(pArg1, (unsigned char*)nArg3, nArg4, &nLocal1))
+        return 10;
+    if (nArg4 == 0)
+        return 0;
+    int nLocal2 = 0;
+    void* pLocal3 = &pArg1->n2B0;
+    void* pLocal4;
+    sub_0000000143637CE0(pLocal3, &pLocal4, (void*)(unsigned long long)nLocal1, pArg1->p290, 1, &nLocal2, 0, nullptr, nullptr);
+    if (!sub_0000000143602150(&pLocal4))
+    {
+#line 240 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\casc\\1.4.28\\src\\dynamic_storage.cpp"
+        D2_ASSERT_TEXT(nLocal2 != 0, "openResult != casResult::Success");
+        int nLocal5 = nLocal2;
+        sub_0000000143601FC0(&pLocal4);
+        return nLocal5;
+    }
+    int nLocal6 = 0;
+    long long nLocal7 = nArg3 & pArg1->n2A0;
+    int nLocal8 = sub_00000001437919F0((void**)(&((Object_143611DF0*)sub_000000014360CF40(&pLocal4))->n30), pArg2, nArg4, nLocal7, &nLocal6);
+    if (!sub_000000014033AD30(&nLocal8))
+    {
+        int nLocal9 = 8;
+        sub_0000000143601FC0(&pLocal4);
+        return nLocal9;
+    }
+    void* pLocal10 = &pArg1->n08;
+    int nLocal11 = nLocal6;
+    Object_143611DF0_1 tLocal12;
+    Object_143611DF0_1* pLocal13 = &tLocal12;
+    void* pLocal14 = sub_0000000143601960(pLocal13, &pLocal4);
+    sub_0000000143604B10(pLocal10, pLocal14, (void*)nLocal7, nLocal11);
+    if (nLocal6 != nArg4)
+    {
+        int nLocal15 = 8;
+        sub_0000000143601FC0(&pLocal4);
+        return nLocal15;
+    }
+    int nLocal16 = 0;
+    sub_0000000143601FC0(&pLocal4);
+    return nLocal16;
+}

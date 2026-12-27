@@ -10,8 +10,10 @@ struct Object_1436132D0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
 // iblis: differs the types here are placeholders, and the code is the same
 
+namespace cas { namespace DynamicStorage { unsigned char GetSegment(Object_1436132D0* pArg1, unsigned char* offset, unsigned int size, unsigned int* outSegment); } }
+
 // 0x00000001436132D0
-unsigned char sub_00000001436132D0(Object_1436132D0* pArg1, unsigned char* offset, unsigned int size, unsigned int* outSegment)
+unsigned char cas::DynamicStorage::GetSegment(Object_1436132D0* pArg1, unsigned char* offset, unsigned int size, unsigned int* outSegment)
 {
     unsigned int startSegment = (unsigned int)((unsigned long long)(long long)offset >> pArg1->n298);
     unsigned int endSegment = size > 0 ? (unsigned int)((unsigned long long)(long long)(&offset[(unsigned long long)size - 1]) >> pArg1->n298) : startSegment;

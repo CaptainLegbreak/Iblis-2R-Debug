@@ -13,11 +13,17 @@ struct Object_143544910_1
     void* p00;                          // 0x00
 };
 
-void* sub_0000000143533210(Object_143533210*);   // 0x0000000143533210
-bool sub_0000000143533330(long long*);   // 0x0000000143533330
+namespace bcString {
+void* _AsDynamic(Object_143533210*);   // 0x0000000143533210
+}
+namespace bcString {
+bool _IsEmbedded(long long*);   // 0x0000000143533330
+}
+
+namespace bcString { void* Data(Object_143544910* pArg1); }
 
 // 0x0000000143544910
-void* sub_0000000143544910(Object_143544910* pArg1)
+void* bcString::Data(Object_143544910* pArg1)
 {
-    return sub_0000000143533330((long long*)pArg1) ? &pArg1->n08 : ((Object_143544910_1*)sub_0000000143533210((Object_143533210*)pArg1))->p00;
+    return bcString::_IsEmbedded((long long*)pArg1) ? &pArg1->n08 : ((Object_143544910_1*)bcString::_AsDynamic((Object_143533210*)pArg1))->p00;
 }

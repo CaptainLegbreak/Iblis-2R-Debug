@@ -31,7 +31,10 @@ struct Interface_143517010
 
 void sub_0000000143517190(Object_143517190_1*, long long);   // 0x0000000143517190
 bool sub_0000000143517390(void*, void*);   // 0x0000000143517390
-void sub_0000000143517660(Object_143517660*);   // 0x0000000143517660
+// iblis: differs the types here are placeholders, and the code is the same
+namespace IOAlignUnit {
+void DumpCacheState(Object_143517660*);   // 0x0000000143517660
+}
 void* sub_00000001435190A0(void*, void*);   // 0x00000001435190A0
 void* sub_0000000143519730(void*);   // 0x0000000143519730
 void* sub_0000000143519E20(void*);   // 0x0000000143519E20
@@ -58,6 +61,6 @@ L_351711E:;
     sub_0000000143517190((Object_143517190_1*)pArg1, (long long)nLocal2);
     Object_143517010_2* pLocal5 = (Object_143517010_2*)(&((Object_143517010_1*)sub_00000001435190A0(&pArg1->n38, 0))->n08);
     pLocal5->n00 = (unsigned char)(pLocal5->n00 | nArg3);
-    sub_0000000143517660((Object_143517660*)pArg1);
+    IOAlignUnit::DumpCacheState((Object_143517660*)pArg1);
     return ((Object_143517010_1*)sub_00000001435190A0(&pArg1->n38, 0))->p10;
 }

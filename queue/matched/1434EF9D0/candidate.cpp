@@ -25,7 +25,7 @@ class bc
 public:
     static IAllocator_415AEB00* AllocatorInstance();   // 0x00000001436E8960
 };
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001434EF9D0
 int sub_00000001434EF9D0(void* pArg1)
@@ -34,7 +34,7 @@ int sub_00000001434EF9D0(void* pArg1)
     {
 #line 5514 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SFile.cpp"
         D2_ASSERT_FAIL("buffer");
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return 0;
     }
     IAllocator_415AEB00* pLocal1 = bc::AllocatorInstance();

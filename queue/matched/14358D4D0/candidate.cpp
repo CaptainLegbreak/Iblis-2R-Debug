@@ -25,20 +25,27 @@ struct Object_14358D4D0_2
     int n08;                            // 0x08
 };
 
-bool sub_0000000143533330(long long*);   // 0x0000000143533330
-void* sub_00000001435471D0(void*);   // 0x00000001435471D0
+namespace bcString {
+bool _IsEmbedded(long long*);   // 0x0000000143533330
+}
+namespace bcString {
+void* Size(void*);   // 0x00000001435471D0
+// iblis: differs the types here are placeholders, and the code is the same
+}
 void* sub_0000000143547230(void*);   // 0x0000000143547230
-int sub_00000001435472B0(Object_1435472B0*);   // 0x00000001435472B0
+namespace bcString {
+int _EmbeddedStrLen(Object_1435472B0*);   // 0x00000001435472B0
+}
 
 // 0x000000014358D4D0
 char sub_000000014358D4D0(Object_14358D4D0* pArg1)
 {
 #line 307 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\include\\bc\\internal\\string_buffer.inl"
-    D2_ASSERT_TEXT((unsigned int)(long long)sub_00000001435471D0(pArg1) > 0, "Size() > 0");
+    D2_ASSERT_TEXT((unsigned int)(long long)bcString::Size(pArg1) > 0, "Size() > 0");
     unsigned char nLocal1;
-    if (sub_0000000143533330((long long*)pArg1))
+    if (bcString::_IsEmbedded((long long*)pArg1))
     {
-        nLocal1 = pArg1->a08[(unsigned int)(sub_00000001435472B0((Object_1435472B0*)pArg1) - 1)];
+        nLocal1 = pArg1->a08[(unsigned int)(bcString::_EmbeddedStrLen((Object_1435472B0*)pArg1) - 1)];
     }
     else
     {

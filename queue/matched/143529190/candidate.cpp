@@ -15,7 +15,9 @@ struct Object_143529190_1
     void* _unk0x08[1];
 };
 
-void sub_0000000143529E60(Object_143529E60*, void*);   // 0x0000000143529E60
+namespace Private {
+void Load(Object_143529E60*, void*);   // 0x0000000143529E60
+}
 void sub_0000000143529EF0(int, int*, int, int, int*, int*);   // 0x0000000143529EF0
 void sub_0000000143529FA0(int, int*, int, int, int*, int*);   // 0x0000000143529FA0
 void sub_000000014352A040(int, void*, int, int, void*, void*);   // 0x000000014352A040
@@ -32,7 +34,7 @@ void Pump(void* hash, Object_143529190* data)
     int w[80];
     for (; i < 16; ++i, data = (Object_143529190*)(&data->n04))
     {
-        sub_0000000143529E60((Object_143529E60*)(&w[i]), data);
+        Private::Load((Object_143529E60*)(&w[i]), data);
     }
     do
     {

@@ -7,8 +7,10 @@ struct Object_143533210
     unsigned char n08;                      // 0x08
 };
 
+namespace bcString { void* _AsDynamic(Object_143533210* pArg1); }
+
 // 0x0000000143533210
-void* sub_0000000143533210(Object_143533210* pArg1)
+void* bcString::_AsDynamic(Object_143533210* pArg1)
 {
     void* dyn = &pArg1->n08;
     return dyn;

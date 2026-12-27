@@ -26,13 +26,18 @@ struct Object_14361A510
 };
 
 void* sub_00000001436143C0(void*, int);   // 0x00000001436143C0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014361ACB0(void*, int);   // 0x000000014361ACB0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014361E160(void*);   // 0x000000014361E160
 void* sub_000000014361E4D0(void*, void*);   // 0x000000014361E4D0
 void* sub_000000014361EE30(void*, void*);   // 0x000000014361EE30
 void sub_000000014361FDA0(void*);   // 0x000000014361FDA0
-bool sub_0000000143638200(int*);   // 0x0000000143638200
+namespace tact { namespace FreeSpaceTable {
+bool IsInitialized(int*);   // 0x0000000143638200
+} }
 void sub_00000001436386A0(void*, void*, int);   // 0x00000001436386A0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014361A510
 int sub_000000014361A510(Object_14361A510* pArg1)
@@ -53,7 +58,7 @@ int sub_000000014361A510(Object_14361A510* pArg1)
 #line 2026 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\casc\\1.4.28\\src\\dynamic\\container_index.cpp"
     D2_ASSERT_TEXT(pArg1->p60, "m_shmemCtrl.hdr");
     void* pLocal4 = sub_000000014361E160(sub_00000001436143C0(&pArg1->p60, 1));
-    if (!sub_0000000143638200((int*)pLocal4))
+    if (!tact::FreeSpaceTable::IsInitialized((int*)pLocal4))
     {
         int nLocal5 = 1;
         sub_000000014361FDA0(&tLocal1);

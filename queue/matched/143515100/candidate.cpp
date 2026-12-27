@@ -17,8 +17,10 @@ struct Object_143515100
 int sub_0000000143515C90(void*, int, int);   // 0x0000000143515C90
 // iblis: differs the types here are placeholders, and the code is the same
 
+namespace CHuffmanEncoder { int EncodeSymbol(Object_143515100_1* pArg1, void* output, int symbol); }
+
 // 0x0000000143515100
-int sub_0000000143515100(Object_143515100_1* pArg1, void* output, int symbol)
+int CHuffmanEncoder::EncodeSymbol(Object_143515100_1* pArg1, void* output, int symbol)
 {
     int encoding = 0;
     int encodingbits = 0;

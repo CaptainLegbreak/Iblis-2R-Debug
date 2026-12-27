@@ -16,11 +16,11 @@ struct Object_143503BA0_1
 };
 
 void* sub_0000000140362620(void*);   // 0x0000000140362620
-void* sub_0000000140396840(void*);   // 0x0000000140396840
+void* data(void*);   // 0x0000000140396840
 void* sub_000000014040D270(void*, void*);   // 0x000000014040D270
 void* sub_000000014060AA30(void*, void*);   // 0x000000014060AA30
 void* sub_00000001419B8230(void*);   // 0x00000001419B8230
-bool sub_000000014378E300(char*);   // 0x000000014378E300
+bool bcIsRootPath(char*);   // 0x000000014378E300
 bool sub_00000001437975D0(void*);   // 0x00000001437975D0
 void* operator new(unsigned long long);   // 0x00000001437D54F0
 extern "C" unsigned long long strlen(const char*);
@@ -46,13 +46,13 @@ void* sub_0000000143503BA0(void* pArg1, void* pArg2, int nArg3, void* pArg4)
     }
     else
     {
-        if (!sub_000000014378E300((char*)sub_0000000140396840(pArg2)))
+        if (!bcIsRootPath((char*)data(pArg2)))
         {
-            sub_000000014060AA30(&tLocal2, sub_0000000140396840(pArg1));
+            sub_000000014060AA30(&tLocal2, data(pArg1));
         }
     }
     void* pLocal3 = (void*)strlen((const char*)(&tLocal2));
-    sub_000000014040D270(&tLocal2, sub_0000000140396840(pArg2));
+    sub_000000014040D270(&tLocal2, data(pArg2));
     if (!sub_00000001437975D0(&tLocal2))
     {
         return 0;

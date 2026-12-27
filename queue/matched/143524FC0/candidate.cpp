@@ -1,7 +1,7 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 // 0x0000000143524FC0
-void sub_0000000143524FC0(unsigned char* data, int maxBytes, unsigned int* offset, unsigned int* dataBytes)
+void DecodeDataBytes(unsigned char* data, int maxBytes, unsigned int* offset, unsigned int* dataBytes)
 {
     *dataBytes = 0;
     *offset = 0;

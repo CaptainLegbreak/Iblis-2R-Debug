@@ -33,7 +33,7 @@ namespace bc {
 Allocator_1436E8960* AllocatorInstance();   // 0x00000001436E8960
 }
 int sub_0000000143791140(Object_143791140*, void*, int, int);   // 0x0000000143791140
-void sub_0000000143791430(void**);   // 0x0000000143791430
+void bcCloseFile(void**);   // 0x0000000143791430
 int sub_00000001437918A0(void**, void*, int, unsigned long long, int*);   // 0x00000001437918A0
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
@@ -69,6 +69,6 @@ int sub_00000001434F20F0(long long nArg1, void* pArg2, void* pArg3, unsigned int
     }
     void* pLocal12 = bc::AllocatorInstance();
     ((Interface_1434F20F0_1*)pLocal12)->vf4(pLocal6);
-    sub_0000000143791430((void**)&pLocal3);
+    bcCloseFile((void**)&pLocal3);
     return nLocal5;
 }

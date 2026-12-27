@@ -42,11 +42,16 @@ struct sub_00000001403C03E0_Pair
 };
 void* c_str(void*);   // 0x000000014033DC20
 void* sub_0000000140363840(void*);   // 0x0000000140363840
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140396840(void*);   // 0x0000000140396840
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001403975D0(void*);   // 0x00000001403975D0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001403FEA90(void*, void*);   // 0x00000001403FEA90
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140BBFFF0(void*);   // 0x0000000140BBFFF0
 bool sub_0000000140C613B0(void*);   // 0x0000000140C613B0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140C61450(void*);   // 0x0000000140C61450
 void* sub_0000000140FA5080(void*, void*);   // 0x0000000140FA5080
 void* sub_0000000141610730(void*);   // 0x0000000141610730
@@ -61,7 +66,7 @@ void* Class_143502A60(void*, void*, void*, void*, int, void*);   // 0x0000000143
 void sub_0000000143502DF0(LootFilterString*);   // 0x0000000143502DF0
 void* sub_0000000143507890(void*);   // 0x0000000143507890
 unsigned char sub_000000014352AE30(Object_14352AE30*, void*);   // 0x000000014352AE30
-bool sub_000000014378E300(char*);   // 0x000000014378E300
+bool bcIsRootPath(char*);   // 0x000000014378E300
 void* operator new(unsigned long long);   // 0x00000001437D54F0
 // iblis: differs the operator itself
 
@@ -94,7 +99,7 @@ void* sub_0000000143502140(void* pArg1, void* pArg2, int nArg3, void* pArg4, voi
     {
         sub_0000000140BBFFF0(&pArg5);
     }
-    if (sub_000000014378E300((char*)sub_0000000140396840(pArg2)) && !sub_0000000140C613B0(pArg2) && ((Object_143502140*)sub_0000000140C61450(pArg2))->n00 != 47)
+    if (bcIsRootPath((char*)sub_0000000140396840(pArg2)) && !sub_0000000140C613B0(pArg2) && ((Object_143502140*)sub_0000000140C61450(pArg2))->n00 != 47)
     {
         return 0;
     }

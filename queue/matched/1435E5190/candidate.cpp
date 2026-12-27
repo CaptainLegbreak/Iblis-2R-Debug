@@ -34,12 +34,17 @@ struct Object_1435E5190
 };
 
 bool bcIsWhitespace(int);   // 0x00000001405E4840
-void* sub_0000000143544910(void*);   // 0x0000000143544910
+namespace bcString {
+void* Data(void*);   // 0x0000000143544910
+// iblis: differs the types here are placeholders, and the code is the same
+}
 void* sub_00000001435BCC20(void*);   // 0x00000001435BCC20
+// iblis: differs the types here are placeholders, and the code is the same
 unsigned char sub_00000001435E57E0(char**, char*, void*);   // 0x00000001435E57E0
 bool sub_00000001435E6A70(void*, void*, void*);   // 0x00000001435E6A70
 bool sub_00000001435E6B30(void*, void*, void*);   // 0x00000001435E6B30
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001435E5190
 bool sub_00000001435E5190(char** pArg1, char* pArg2, Object_1435E5190* pArg3)
@@ -53,37 +58,37 @@ bool sub_00000001435E5190(char** pArg1, char* pArg2, Object_1435E5190* pArg3)
     if (!sub_00000001435E6B30(pArg1, pArg2, &pArg3->n20) || !bcIsWhitespace(**pArg1))
     {
         if (0 != 1)
-            LogWrite((char const*)"tact", 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\config\\config_reader.cpp", 571, (char const*)"Invalid patch config. Missing or invalid target C-Key value for patch entry '%s'.", sub_0000000143544910(&pArg3->n00));
+            LogWrite((char const*)"tact", 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\config\\config_reader.cpp", 571, (char const*)"Invalid patch config. Missing or invalid target C-Key value for patch entry '%s'.", bcString::Data(&pArg3->n00));
         return false;
     }
     if (!sub_00000001435E6A70(pArg1, pArg2, &pArg3->n30) || !bcIsWhitespace(**pArg1))
     {
         if (0 != 1)
-            LogWrite((char const*)"tact", 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\config\\config_reader.cpp", 577, (char const*)"Invalid patch config. Missing or invalid target C-Size value for patch entry '%s'.", sub_0000000143544910(&pArg3->n00));
+            LogWrite((char const*)"tact", 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\config\\config_reader.cpp", 577, (char const*)"Invalid patch config. Missing or invalid target C-Size value for patch entry '%s'.", bcString::Data(&pArg3->n00));
         return false;
     }
     if (!sub_00000001435E6B30(pArg1, pArg2, &pArg3->n34) || !bcIsWhitespace(**pArg1))
     {
         if (0 != 1)
-            LogWrite((char const*)"tact", 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\config\\config_reader.cpp", 583, (char const*)"Invalid patch config. Missing or invalid target E-Key value for patch entry '%s'.", sub_0000000143544910(&pArg3->n00));
+            LogWrite((char const*)"tact", 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\config\\config_reader.cpp", 583, (char const*)"Invalid patch config. Missing or invalid target E-Key value for patch entry '%s'.", bcString::Data(&pArg3->n00));
         return false;
     }
     if (!sub_00000001435E6A70(pArg1, pArg2, &pArg3->n44) || !bcIsWhitespace(**pArg1))
     {
         if (0 != 1)
-            LogWrite((char const*)"tact", 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\config\\config_reader.cpp", 589, (char const*)"Invalid patch config. Missing or invalid target E-Size value for patch entry '%s'.", sub_0000000143544910(&pArg3->n00));
+            LogWrite((char const*)"tact", 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\config\\config_reader.cpp", 589, (char const*)"Invalid patch config. Missing or invalid target E-Size value for patch entry '%s'.", bcString::Data(&pArg3->n00));
         return false;
     }
     if (!sub_00000001435E57E0(pArg1, pArg2, &pArg3->n48) || !bcIsWhitespace(**pArg1))
     {
         if (0 != 1)
-            LogWrite((char const*)"tact", 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\config\\config_reader.cpp", 595, (char const*)"Invalid patch config. Missing or invalid target E-Spec value for patch entry '%s'.", sub_0000000143544910(&pArg3->n00));
+            LogWrite((char const*)"tact", 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\config\\config_reader.cpp", 595, (char const*)"Invalid patch config. Missing or invalid target E-Spec value for patch entry '%s'.", bcString::Data(&pArg3->n00));
         return false;
     }
     if (*pArg1 >= pArg2)
     {
         if (0 != 1)
-            LogWrite((char const*)"tact", 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\config\\config_reader.cpp", 601, (char const*)"Invalid patch config. Missing entire patch record for patch entry '%s'.", sub_0000000143544910(&pArg3->n00));
+            LogWrite((char const*)"tact", 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\config\\config_reader.cpp", 601, (char const*)"Invalid patch config. Missing entire patch record for patch entry '%s'.", bcString::Data(&pArg3->n00));
         return false;
     }
     unsigned char nLocal1 = 0;
@@ -93,25 +98,25 @@ bool sub_00000001435E5190(char** pArg1, char* pArg2, Object_1435E5190* pArg3)
         if (!sub_00000001435E6B30(pArg1, pArg2, &pLocal2->n00) || !bcIsWhitespace(**pArg1))
         {
             if (0 != 1)
-                LogWrite((char const*)"tact", 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\config\\config_reader.cpp", 611, (char const*)"Invalid patch config. Missing or invalid original E-Key value for patch entry '%s'.", sub_0000000143544910(&pArg3->n00));
+                LogWrite((char const*)"tact", 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\config\\config_reader.cpp", 611, (char const*)"Invalid patch config. Missing or invalid original E-Key value for patch entry '%s'.", bcString::Data(&pArg3->n00));
             return false;
         }
         if (!sub_00000001435E6A70(pArg1, pArg2, &pLocal2->n10) || !bcIsWhitespace(**pArg1))
         {
             if (0 != 1)
-                LogWrite((char const*)"tact", 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\config\\config_reader.cpp", 617, (char const*)"Invalid patch config. Missing or invalid original C-Size value for patch entry '%s'.", sub_0000000143544910(&pArg3->n00));
+                LogWrite((char const*)"tact", 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\config\\config_reader.cpp", 617, (char const*)"Invalid patch config. Missing or invalid original C-Size value for patch entry '%s'.", bcString::Data(&pArg3->n00));
             return false;
         }
         if (!sub_00000001435E6B30(pArg1, pArg2, &pLocal2->n14) || !bcIsWhitespace(**pArg1))
         {
             if (0 != 1)
-                LogWrite((char const*)"tact", 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\config\\config_reader.cpp", 623, (char const*)"Invalid patch config. Missing or invalid P-Key value for patch entry '%s'.", sub_0000000143544910(&pArg3->n00));
+                LogWrite((char const*)"tact", 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\config\\config_reader.cpp", 623, (char const*)"Invalid patch config. Missing or invalid P-Key value for patch entry '%s'.", bcString::Data(&pArg3->n00));
             return false;
         }
         if (!sub_00000001435E6A70(pArg1, pArg2, &pLocal2->n24) || !bcIsWhitespace(**pArg1))
         {
             if (0 != 1)
-                LogWrite((char const*)"tact", 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\config\\config_reader.cpp", 629, (char const*)"Invalid patch config. Missing or invalid P-Size value for patch entry '%s'.", sub_0000000143544910(&pArg3->n00));
+                LogWrite((char const*)"tact", 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\config\\config_reader.cpp", 629, (char const*)"Invalid patch config. Missing or invalid P-Size value for patch entry '%s'.", bcString::Data(&pArg3->n00));
             return false;
         }
         ++nLocal1;

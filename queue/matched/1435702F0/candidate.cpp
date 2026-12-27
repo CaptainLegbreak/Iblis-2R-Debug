@@ -93,7 +93,9 @@ struct Object_1435702F0_6
 void* tactResultString(unsigned char);   // 0x0000000143533950
 void* GetAllocator();   // 0x0000000143537290
 bool sub_000000014353A970(Object_14353A970_2*, Object_14353A970_1*, unsigned long long);   // 0x000000014353A970
-void* sub_0000000143544910(Object_143544910*);   // 0x0000000143544910
+namespace bcString {
+void* Data(Object_143544910*);   // 0x0000000143544910
+}
 int sub_000000014354EC10(Object_14354EC10_1*, void*);   // 0x000000014354EC10
 bool sub_0000000143570C90(void*, Object_143570C90*);   // 0x0000000143570C90
 bool sub_00000001435718F0(Object_1435718F0*);   // 0x00000001435718F0
@@ -109,8 +111,10 @@ void sub_00000001435B3240(Object_1435B3240*);   // 0x00000001435B3240
 void* sub_00000001435B3280(Object_1435B3280*, void*);   // 0x00000001435B3280
 bool sub_00000001435B3310(Object_1435B3310*, void*, int);   // 0x00000001435B3310
 bool sub_00000001435B3360(void*, void*, void*, void*);   // 0x00000001435B3360
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001435B36A0(Object_1435B36A0*);   // 0x00000001435B36A0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001435702F0
 unsigned char sub_00000001435702F0(Object_1435702F0* pArg1)
@@ -162,12 +166,12 @@ unsigned char sub_00000001435702F0(Object_1435702F0* pArg1)
         sub_00000001435B3240((Object_1435B3240*)(&tLocal3));
         return (unsigned char)nLocal5;
     }
-    nLocal4 = (E8)(unsigned char)sub_00000001435B3360(&tLocal3, sub_0000000143544910((Object_143544910*)(&pArg1->n50)), (void*)sub_0000000143570C90, pArg1);
+    nLocal4 = (E8)(unsigned char)sub_00000001435B3360(&tLocal3, bcString::Data((Object_143544910*)(&pArg1->n50)), (void*)sub_0000000143570C90, pArg1);
     if (nLocal4 != E8())
     {
         if (true)
         {
-            LogWrite("tact", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\async_state\\async_build_update_state.cpp", 342, "Failed to process tag query '%s'. Error(%u) : %s", sub_0000000143544910((Object_143544910*)(&pArg1->n50)), (unsigned char)nLocal4, ((void*)(tactResultString((unsigned char)nLocal4))));
+            LogWrite("tact", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\async_state\\async_build_update_state.cpp", 342, "Failed to process tag query '%s'. Error(%u) : %s", bcString::Data((Object_143544910*)(&pArg1->n50)), (unsigned char)nLocal4, ((void*)(tactResultString((unsigned char)nLocal4))));
         }
         unsigned char nLocal7 = (unsigned char)nLocal4;
         sub_00000001435B3240((Object_1435B3240*)(&tLocal3));

@@ -5,7 +5,7 @@ void operator delete(void*, unsigned long long) noexcept;   // 0x00000001437D55F
 struct Object_14351AC80;
 
 void* operator new(unsigned long long);   // 0x00000001437D54F0
-void sub_00000001437D67D0(void*, int, void*, ...);   // 0x00000001437D67D0
+void SErrDisplayAppFatal(void*, int, void*, ...);   // 0x00000001437D67D0
 
 namespace IOCursorUnit {
 struct New_14351A930
@@ -19,7 +19,7 @@ void* Create_14351A930(void* pArg1, void* next)
 {
     if (!next)
     {
-        sub_00000001437D67D0((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\IOUnit\\IOCursorUnit.cpp", 23, (void*)"IOCursorUnit::Create: The Cursor unit needs to be followed by another unit.");
+        SErrDisplayAppFatal((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\IOUnit\\IOCursorUnit.cpp", 23, (void*)"IOCursorUnit::Create: The Cursor unit needs to be followed by another unit.");
     }
     return new New_14351A930(next);
 }

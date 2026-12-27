@@ -52,9 +52,9 @@ struct Interface_1434F4830_1
 int sub_00000001434EB180(void*);   // 0x00000001434EB180
 int sub_00000001434EB640(void*, char*, int, void**);   // 0x00000001434EB640
 unsigned int sub_00000001434EC3C0(void*, Object_1434EC3C0*);   // 0x00000001434EC3C0
-int sub_00000001434ED9E0(void*, void*, int, void*);   // 0x00000001434ED9E0
+int SFileOpenFileEx(void*, void*, int, void*);   // 0x00000001434ED9E0
 // iblis: differs the types here are placeholders, and the code is the same
-int sub_00000001434EE010(void*, void*, int, void*, void*);   // 0x00000001434EE010
+int SFileReadFile(void*, void*, int, void*, void*);   // 0x00000001434EE010
 void* sub_000000014350A390(void*, void*);   // 0x000000014350A390
 namespace bc { 
 IAllocator_415AEB00* AllocatorInstance();   // 0x00000001436E8960
@@ -66,7 +66,7 @@ int sub_00000001434F4830(void* archive, Object_1434F4830_3* pBlockTbl, unsigned 
 {
     int ret = 0;
     void* hfile;
-    if (!sub_00000001434ED9E0(archive, (void*)"(attributes)", 0, &hfile))
+    if (!SFileOpenFileEx(archive, (void*)"(attributes)", 0, &hfile))
     {
         return !sub_00000001434EB640(archive, (char*)"(attributes)", 0, 0);
     }
@@ -77,7 +77,7 @@ int sub_00000001434F4830(void* archive, Object_1434F4830_3* pBlockTbl, unsigned 
     }
     void* pLocal4 = bc::AllocatorInstance();
     void* pBuf = ((Interface_1434F4830*)pLocal4)->vf1((unsigned long long)len, 16);
-    if (sub_00000001434EE010(hfile, pBuf, len, 0, 0))
+    if (SFileReadFile(hfile, pBuf, len, 0, 0))
     {
         int headerSize = 8;
         unsigned int expect;

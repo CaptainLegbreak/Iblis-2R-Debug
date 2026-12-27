@@ -22,9 +22,14 @@ struct Object_14356DF00
     int n90;                                // 0x90
 };
 
-void* sub_0000000143544910(void*);   // 0x0000000143544910
+namespace bcString {
+void* Data(void*);   // 0x0000000143544910
+// iblis: differs the types here are placeholders, and the code is the same
+}
 void sub_000000014356E010(void*, unsigned char);   // 0x000000014356E010
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014356E460(void*, void*);   // 0x000000014356E460
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014356E4D0(void*, void*);   // 0x000000014356E4D0
 bool sub_000000014356E690(void*, int, void*, void*, void*);   // 0x000000014356E690
 bool sub_000000014356E740(void*, int, void*, void*, void*);   // 0x000000014356E740
@@ -37,8 +42,8 @@ void sub_000000014356DF00(Object_14356DF00* pArg1)
     pArg1->n40 = 2;
     bool bLocal1 = false;
     if (pArg1->n70 == 0)
-        bLocal1 = sub_000000014356E690(pArg1->p88, pArg1->n90, sub_0000000143544910(&pArg1->n48), (void*)sub_000000014356E4D0, pArg1);
+        bLocal1 = sub_000000014356E690(pArg1->p88, pArg1->n90, bcString::Data(&pArg1->n48), (void*)sub_000000014356E4D0, pArg1);
     else if (pArg1->n70 == 1)
-        bLocal1 = sub_000000014356E740(pArg1->p88, pArg1->n90, sub_0000000143544910(&pArg1->n48), (void*)sub_000000014356E460, pArg1);
+        bLocal1 = sub_000000014356E740(pArg1->p88, pArg1->n90, bcString::Data(&pArg1->n48), (void*)sub_000000014356E460, pArg1);
     sub_000000014356E010(pArg1, bLocal1);
 }

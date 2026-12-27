@@ -8,13 +8,17 @@ struct D2File140B28D20Strc
 };
 
 struct D2File140B28AD0Strc;
-bool sub_000000014351B370(D2File140B28AD0Strc* pFile, long long nPosition);   // 0x000000014351B370
+namespace IOWin32FileUnit {
+bool SetCursor(D2File140B28AD0Strc* pFile, long long nPosition);   // 0x000000014351B370
+}
 
 // Truncates the file at nPosition.
+namespace IOWin32FileUnit { bool SetFileSize(D2File140B28D20Strc* pFile, long long nPosition); }
+
 // 0x000000014351B1D0
-bool sub_000000014351B1D0(D2File140B28D20Strc* pFile, long long nPosition)
+bool IOWin32FileUnit::SetFileSize(D2File140B28D20Strc* pFile, long long nPosition)
 {
-    if (!sub_000000014351B370((D2File140B28AD0Strc*)pFile, nPosition))
+    if (!IOWin32FileUnit::SetCursor((D2File140B28AD0Strc*)pFile, nPosition))
     {
         return false;
     }

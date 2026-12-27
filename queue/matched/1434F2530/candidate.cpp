@@ -147,7 +147,7 @@ int SCompCompress(void*, Object_14350F9A0*, long long, unsigned int, void*);   /
 namespace bc { 
 Allocator_1436E8960* AllocatorInstance();   // 0x00000001436E8960
 }
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 struct Lock_1434F2530
@@ -173,7 +173,7 @@ int sub_00000001434F2530(Object_1434F2530_1* pArg1, unsigned int nArg2, void* pA
     }
     if (!intrn_valresult)
     {
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return 1;
     }
     lpbytesread->n00 = 0;

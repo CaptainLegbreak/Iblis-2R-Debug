@@ -48,7 +48,9 @@ struct Class_14350B430
 };
 void sub_000000014350B4A0(void*);   // 0x000000014350B4A0
 void sub_0000000143528990(Object_143528990*, void*, int, void*, int);   // 0x0000000143528990
-unsigned char sub_00000001435289F0(Object_1435289F0*, void*, int);   // 0x00000001435289F0
+namespace Crypt { namespace RSA {
+unsigned char Process(Object_1435289F0*, void*, int);   // 0x00000001435289F0
+} }
 void Finalize(Object_143529A60*, void*);   // 0x0000000143529A60
 namespace bc { 
 Allocator_1436E8960* AllocatorInstance();   // 0x00000001436E8960
@@ -83,7 +85,7 @@ int sub_000000014350AC80(Object_14350AC80* token, void* pArg2, void* pArg3)
             Object_14350AC80_2 tLocal4;
             ((Class_14350B430*)(&tLocal4))->Class_14350B430::Class_14350B430();
             sub_0000000143528990((Object_143528990*)(&tLocal4), pArg2, token->n00, pArg3, token->n04);
-            sub_00000001435289F0((Object_1435289F0*)(&tLocal4), pLocal3, token->n00);
+            Crypt::RSA::Process((Object_1435289F0*)(&tLocal4), pLocal3, token->n00);
             nLocal1 = !memcmp(pLocal3, pLocal2, (unsigned long long)token->n00) ? true : false;
             sub_000000014350B4A0(&tLocal4);
         }

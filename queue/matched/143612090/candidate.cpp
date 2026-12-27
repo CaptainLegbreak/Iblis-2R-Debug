@@ -29,7 +29,9 @@ void sub_0000000143601FC0(void*);   // 0x0000000143601FC0
 bool sub_0000000143602150(void*);   // 0x0000000143602150
 void* sub_0000000143603B20(void*);   // 0x0000000143603B20
 int sub_0000000143604470(Object_143604470*, void*, void*, int, void*, Object_143604470_4*, void*, void*);   // 0x0000000143604470
-unsigned char sub_00000001436132D0(Object_1436132D0*, unsigned char*, unsigned int, unsigned int*);   // 0x00000001436132D0
+namespace cas { namespace DynamicStorage {
+unsigned char GetSegment(Object_1436132D0*, unsigned char*, unsigned int, unsigned int*);   // 0x00000001436132D0
+} }
 void* sub_0000000143637CE0(Object_143637CE0*, void*, void*, void*, int, int*, unsigned char, void*, void*);   // 0x0000000143637CE0
 
 // 0x0000000143612090
@@ -38,7 +40,7 @@ int sub_0000000143612090(Object_1436132D0* pArg1, void* pArg2, long long nArg3, 
     if (pArg1->n2A8)
         return 5;
     unsigned int nLocal1 = 0;
-    if (!sub_00000001436132D0(pArg1, (unsigned char*)nArg3, nArg4, &nLocal1))
+    if (!cas::DynamicStorage::GetSegment(pArg1, (unsigned char*)nArg3, nArg4, &nLocal1))
         return 10;
     if (nArg4 == 0)
         return 0;

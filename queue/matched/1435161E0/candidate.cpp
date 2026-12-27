@@ -27,8 +27,10 @@ void* sub_00000001435190A0(void*, void*);   // 0x00000001435190A0
 void* sub_0000000143519730(void*);   // 0x0000000143519730
 void* sub_0000000143519E20(void*);   // 0x0000000143519E20
 
+namespace IOAlignUnit { bool Read(Object_1435161E0* pArg1, long long buffer, long long start, unsigned long long amount, unsigned long long* actual); }
+
 // 0x00000001435161E0
-bool sub_00000001435161E0(Object_1435161E0* pArg1, long long buffer, long long start, unsigned long long amount, unsigned long long* actual)
+bool IOAlignUnit::Read(Object_1435161E0* pArg1, long long buffer, long long start, unsigned long long amount, unsigned long long* actual)
 {
     if (start < pArg1->n18)
         return false;

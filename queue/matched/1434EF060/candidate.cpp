@@ -48,7 +48,7 @@ void* sub_0000000143704250(void*);   // 0x0000000143704250
 // iblis: differs the types here are placeholders, and the code is the same
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
 // iblis: differs the types here are placeholders, and the code is the same
-void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
+void SErrSetLastError(unsigned long);   // 0x00000001437D6850
 
 // 0x00000001434EF060
 int sub_00000001434EF060(char* pArg1)
@@ -67,7 +67,7 @@ int sub_00000001434EF060(char* pArg1)
     }
     if (intrn_valresult == 0)
     {
-        sub_00000001437D6850(87);
+        SErrSetLastError(87);
         return 0;
     }
     if (0 != 1)
@@ -81,7 +81,7 @@ int sub_00000001434EF060(char* pArg1)
         int terminated = !((char*)sub_0000000143704250(pArg1))[0] ? 1 : 0;
         if (&((Object_1434EF060_2*)SStrLen((char const*)pArg1))->an01[terminated != 0 ? 0 : 1] > (unsigned char*)260)
         {
-            sub_00000001437D6850(161);
+            SErrSetLastError(161);
             int nLocal4 = 0;
             sub_00000001434FBB50(&glob);
             return nLocal4;

@@ -54,7 +54,9 @@ void* sub_00000001434FBCC0(void*);   // 0x00000001434FBCC0
 void* sub_00000001434FCF80(void*, int);   // 0x00000001434FCF80
 void sub_00000001434FE6D0(void*, void*);   // 0x00000001434FE6D0
 void* sub_000000014351A9B0(Object_14351A9B0_1*, void*, void*);   // 0x000000014351A9B0
-void* sub_000000014351AAC0(Object_14351AAC0_1*, long long, int);   // 0x000000014351AAC0
+namespace IOCursorUnit {
+void* Seek(Object_14351AAC0_1*, long long, int);   // 0x000000014351AAC0
+}
 
 struct Value_1434F5280_1
 {
@@ -112,7 +114,7 @@ int sub_00000001434F5280(void* pArg1)
             }
             else
             {
-                sub_000000014351AAC0((Object_14351AAC0_1*)handle, (unsigned long long)request->n20, 0);
+                IOCursorUnit::Seek((Object_14351AAC0_1*)handle, (unsigned long long)request->n20, 0);
                 request->n50 = (int)(long long)sub_000000014351A9B0((Object_14351A9B0_1*)handle, readbuffer, (void*)(unsigned long long)bytestoread);
             }
         }

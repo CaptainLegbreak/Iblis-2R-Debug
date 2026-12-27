@@ -60,12 +60,14 @@ void sub_000000014356B010(Object_14356B010_1*, void*, void*);   // 0x00000001435
 bool sub_00000001435A4520(void*, void*, void*);   // 0x00000001435A4520
 int sub_00000001435A4560(void*);   // 0x00000001435A4560
 void* sub_00000001435A4570(void*, void*);   // 0x00000001435A4570
-void* sub_00000001437905E0(void*);   // 0x00000001437905E0
+void* Class_1434F20F0_0(void*);   // 0x00000001437905E0
 void sub_0000000143790650(void*);   // 0x0000000143790650
 int sub_0000000143791140(void*, void*, int, int);   // 0x0000000143791140
-void sub_0000000143791430(void**);   // 0x0000000143791430
+// iblis: differs the types here are placeholders, and the code is the same
+void bcCloseFile(void**);   // 0x0000000143791430
 int bcReadFile(void**, void*, int, int*);   // 0x00000001437917F0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 extern "C" unsigned long long strlen(const char*);
 
@@ -89,7 +91,7 @@ bool sub_00000001435A3650(void* pArg1, void* pArg2, Object_1435A3650_2* pArg3)
     {
         return *(bool*)&nLocal2;
     }
-    sub_00000001437905E0(&tLocal1);
+    Class_1434F20F0_0(&tLocal1);
     tLocal1.n08 = sub_0000000143791140(&tLocal1, &tLocal3, 2, 0);
     int nLocal4 = tLocal1.n08;
     if (!sub_000000014033AD30(&nLocal4))
@@ -119,7 +121,7 @@ bool sub_00000001435A3650(void* pArg1, void* pArg2, Object_1435A3650_2* pArg3)
         sub_0000000143790650(&tLocal1);
         return *(bool*)&nLocal9;
     }
-    sub_0000000143791430((void**)(&tLocal1));
+    bcCloseFile((void**)(&tLocal1));
     tLocal1.n10 = 16;
     tLocal1.n14 = 4;
     if (nLocal7 != 20)

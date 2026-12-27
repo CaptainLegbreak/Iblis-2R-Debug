@@ -10,8 +10,10 @@ struct Object_143528810
 
 void sub_0000000143527540(Object_143527540*, int);   // 0x0000000143527540
 
+namespace BigBuffer { void SetOffset(Object_143528810* pArg1, int offset); }
+
 // 0x0000000143528810
-void sub_0000000143528810(Object_143528810* pArg1, int offset)
+void BigBuffer::SetOffset(Object_143528810* pArg1, int offset)
 {
     pArg1->n18 = offset;
     if (pArg1->n18 != 0)

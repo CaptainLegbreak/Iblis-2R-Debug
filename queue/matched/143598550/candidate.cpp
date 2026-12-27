@@ -64,7 +64,9 @@ struct Object_143598550_6
     long long _unk0x00[5];
 };
 
-void* sub_0000000143544910(Object_143544910*);   // 0x0000000143544910
+namespace bcString {
+void* Data(Object_143544910*);   // 0x0000000143544910
+}
 int sub_0000000143547170(void*);   // 0x0000000143547170
 void* sub_000000014355BE40(void*, void*);   // 0x000000014355BE40
 void* sub_000000014355FB70(Object_14355FB70*);   // 0x000000014355FB70
@@ -76,13 +78,14 @@ bool sub_0000000143598C40(void*, Object_143598C40_1*, void*, void*);   // 0x0000
 void sub_000000014359A930(Object_14359A930*);   // 0x000000014359A930
 void sub_00000001435DC920(Object_1435DC920*);   // 0x00000001435DC920
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143598550
 bool sub_0000000143598550(Object_143598550_1* pArg1, unsigned char nArg2)
 {
     Object_143598550 tLocal1;
     sub_000000014355FB70((Object_14355FB70*)(&tLocal1));
-    E8 nLocal2 = (E8)(unsigned char)sub_0000000143598C40(&tLocal1, (Object_143598C40_1*)pArg1->p08, sub_0000000143544910((Object_143544910*)(&pArg1->n10)), &pArg1->n50);
+    E8 nLocal2 = (E8)(unsigned char)sub_0000000143598C40(&tLocal1, (Object_143598C40_1*)pArg1->p08, bcString::Data((Object_143544910*)(&pArg1->n10)), &pArg1->n50);
     if (nLocal2 != E8())
     {
         unsigned char nLocal3 = (unsigned char)nLocal2;
@@ -112,11 +115,11 @@ bool sub_0000000143598550(Object_143598550_1* pArg1, unsigned char nArg2)
             {
                 LogWrite("tact", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\tact\\3.5.20\\src\\download\\cdn_index_set.cpp", 669, "Removing corrupted CDN index file '%s'.", &tLocal15);
             }
-            sub_0000000143598BA0(sub_0000000143544910((Object_143544910*)(&pArg1->n30)), pLocal14);
+            sub_0000000143598BA0(bcString::Data((Object_143544910*)(&pArg1->n30)), pLocal14);
         }
     }
     sub_00000001435DC920((Object_1435DC920*)pLocal12);
-    sub_0000000143598BA0(sub_0000000143544910((Object_143544910*)(&pArg1->n30)), pLocal10);
+    sub_0000000143598BA0(bcString::Data((Object_143544910*)(&pArg1->n30)), pLocal10);
     unsigned char nLocal16 = (unsigned char)sub_0000000143597990((Object_143597990_1*)pArg1, (Object_143597990*)(&tLocal1), nArg2);
     sub_000000014359A930((Object_14359A930*)(&tLocal1));
     return *(bool*)&nLocal16;

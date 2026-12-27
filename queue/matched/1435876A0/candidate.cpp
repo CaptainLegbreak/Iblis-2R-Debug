@@ -44,7 +44,9 @@ struct Object_1435876A0_4
 bool bcIsStrNullOrEmpty(char*);   // 0x0000000140362310
 void* sub_0000000140670D20(void*, void*);   // 0x0000000140670D20
 void sub_00000001435442B0(void*, void*);   // 0x00000001435442B0
-void* sub_0000000143544910(Object_143544910*);   // 0x0000000143544910
+namespace bcString {
+void* Data(Object_143544910*);   // 0x0000000143544910
+}
 unsigned char sub_0000000143588B70(void*);   // 0x0000000143588B70
 void* sub_0000000143588C10(void*);   // 0x0000000143588C10
 int sub_000000014358B3A0(void*);   // 0x000000014358B3A0
@@ -61,6 +63,7 @@ int sub_000000014358DF60(void*);   // 0x000000014358DF60
 void* sub_00000001437C2F10(void*, void*, void*, void*);   // 0x00000001437C2F10
 bool sub_00000001437C8EF0(Object_1437C8EF0_2*, void*, void*);   // 0x00000001437C8EF0
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001435876A0
 bool sub_00000001435876A0(Object_1435876A0_1* pArg1, void* pArg2, void* pArg3)
@@ -88,7 +91,7 @@ bool sub_00000001435876A0(Object_1435876A0_1* pArg1, void* pArg2, void* pArg3)
     sub_00000001435442B0(&pArg1->n40, !bcIsStrNullOrEmpty((char*)pLocal2) ? (void*)pLocal2 : (void*)"http");
     pArg1->n80 = sub_000000014358D9A0(pArg2);
     Object_1435876A0_2 tLocal4 = {};
-    void* pLocal3 = pArg1->n80 ? sub_000000014358B8F0(&tLocal4, &pArg1->n80) : sub_0000000140670D20(&tLocal4, sub_0000000143588C10(sub_0000000143544910((Object_143544910*)(&pArg1->n40))));
+    void* pLocal3 = pArg1->n80 ? sub_000000014358B8F0(&tLocal4, &pArg1->n80) : sub_0000000140670D20(&tLocal4, sub_0000000143588C10(bcString::Data((Object_143544910*)(&pArg1->n40))));
     if (pLocal3 >= (void*)(unsigned long long)(unsigned int)sub_000000014358B3A0(&tLocal4))
     {
         if (true)
