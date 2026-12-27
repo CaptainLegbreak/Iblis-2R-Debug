@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B63180",
+ "target": "DRLGOUTDOORS_SpawnRandomOutdoorDS1",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B63180",
+  "0x0000000140B65B30",
+  "0x0000000140B65C70",
+  "0x0000000140B660B0"
+ ],
+ "imports": {},
+ "source_sha256": "627b0934e2b3fa7cc15d45449944e70c363d431212d57d8bae644eb8e6c20373",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 17:24:13",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

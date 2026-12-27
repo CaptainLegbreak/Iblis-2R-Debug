@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B5D1A0",
+ "target": "DRLGMAZE_PlaceAct1CaveStuff",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B5D1A0"
+ ],
+ "imports": {},
+ "source_sha256": "e34fefe3480f143ff217001de7cf73898e9bb656ea18e304bd387926169d03d5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 17:24:13",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

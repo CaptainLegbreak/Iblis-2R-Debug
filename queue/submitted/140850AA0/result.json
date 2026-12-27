@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140850AA0",
+ "target": "SKILLDESC_GetElementalDamage",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140850AA0"
+ ],
+ "imports": {},
+ "source_sha256": "f9a20f75b6d04dce53aee2db4f789119c0445d0fab1d9df9314fbb57df469840",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 17:24:12",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

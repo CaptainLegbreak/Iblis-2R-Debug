@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404EACA0",
+ "target": "DrawUpdatePingometer",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404EACA0"
+ ],
+ "imports": {},
+ "source_sha256": "0d2366d65c58645c8f29b018dcb4aaec5b6694578315370abb307cc642295d90",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 17:24:12",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}
