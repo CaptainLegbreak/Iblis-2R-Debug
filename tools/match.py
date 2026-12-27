@@ -29,6 +29,49 @@ def forbidden(text):
     return [f for f in FORBIDDEN if (EMIT.search(text) if f == '_emit' else f in text)]
 
 
+# comments and literals, so that a rule about code never reads the text inside one
+_TOKEN = re.compile(r'//[^\n]*|/\*.*?\*/|(?:\b(?:L|u8?|U))?"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])+\'', re.S)
+_TABLE_CAST = re.compile(r'\(\s*(?:const\s+)?([A-Za-z_][\w:]*(?:\s+(?!const\b)[A-Za-z_]\w*)*)(?:\s+const)?\s*\*\s*\)\s*'
+                         r'((?:\(\s*(?:const\s+)?void(?:\s+const)?\s*\*\s*\)|\(|\s)*)$')
+_TEXT_TYPES = {'char', 'signed char', 'unsigned char', 'void'}
+_NO_CALL = {'return', 'case', 'else', 'do', 'throw'}
+
+
+def text_tables(text):
+    """(line, literal) of every narrow string literal the source reads as an array or struct of something else, like
+    `((int*)(void*)"")[i]`: a data table of the program that a draft took for a text. Only the literal's own bytes would be
+    compared, one zero byte for `""`, so nothing would check the table. A wide text indexed as such is left alone."""
+    out = []
+    for m in _TOKEN.finditer(text):
+        if not m.group().startswith('"'):
+            continue
+        cast = _TABLE_CAST.search(text, max(0, text.rfind('\n', 0, m.start()) + 1), m.start())
+        if not cast or ' '.join(cast.group(1).split()) in _TEXT_TYPES:
+            continue
+        inner = re.sub(r'\([^()]*\)', '', cast.group(2)).count('(')     # opened between the cast and the literal
+        left, at = cast.start(), m.end()
+        while True:
+            at += len(text[at:]) - len(text[at:].lstrip()) if text[at:at + 1].isspace() else 0
+            if text[at:at + 1] != ')':
+                break
+            if inner:
+                inner -= 1
+            else:                       # closes a group around the cast; a call's parenthesis ends the expression
+                before = text[max(0, left - 200):left].rstrip()
+                if not before.endswith('('):
+                    break
+                left -= len(text[max(0, left - 200):left]) - len(before) + 1
+                word = re.search(r'(\w+|[\])>])\s*$', text[max(0, left - 200):left])
+                if word and word.group(1) not in _NO_CALL:
+                    break
+            at += 1
+        if (re.match(r'\[|->|\+(?!\+)|-(?![->])', text[at:at + 2])
+                or m.group() == '""' and text[max(0, left - 200):left].rstrip().endswith('*')):
+            # the last: `*(Object*)(void*)""`, a struct copied from data. With a text in it, it is `char s[] = "text"`
+            out.append((text.count('\n', 0, m.start()) + 1, m.group()))
+    return out
+
+
 class Mismatch(Exception):
     pass
 
@@ -80,6 +123,34 @@ def array_helper_unit(std):
                 raise RuntimeError('the array helper unit does not compile: ' + out[-400:])
             _ARRAY_UNITS[std] = Obj(src[:-4] + '.obj')
     return _ARRAY_UNITS[std]
+
+
+def text_length(raw):
+    """How many bytes of a `$SG` symbol are its string literal, the terminator included; the rest, up to the next symbol, is
+    alignment. A wide terminator is two bytes, at an even offset. (The zeros were once cut down to one byte for both, and
+    L"ker" passed for L"kernel32.dll".) A text counts as wide when at least half of its characters have a zero high byte: a
+    protobuf descriptor has zeros in it too and is narrow. Of a wide text with less ASCII than that, the last byte stays unread."""
+    n = len(raw)
+    while n > 1 and raw[n - 1] == 0 and raw[n - 2] == 0:
+        n -= 1
+    if n > 2 and raw[1:n:2].count(0) * 2 >= n // 2 and 0 in raw[1:n - 1:2]:
+        n = min(len(raw), n // 2 * 2 + 2)       # up to and with the last character that isn't zero, and its terminator
+    return n
+
+
+_PRINTABLE = set(range(32, 127)) | {9, 10, 13}
+
+
+def goes_on(text, S, after):
+    """What the program has behind an empty or one-letter text of ours at S, when that shows the text is not what stands
+    there: 'a wide text', 'data', or None. `after` is what follows the text's terminator. The compiler aligns a literal to 4, so
+    zeros fill the first four bytes unless texts are packed, and then the next text follows."""
+    if len(text) == 2 and after[0] and not after[1]:
+        return 'a wide text'
+    if S % 4 == 0 and any(after[:4 - len(text)]):
+        if any(c not in _PRINTABLE for c in after.lstrip(b'\0').split(b'\0')[0]):
+            return 'data'
+    return None
 
 
 class Comparer:
@@ -311,12 +382,17 @@ class Comparer:
             self.notes.append('  data %s -> %#x (uninitialised)' % (undecorate_base(sym['name']), S))
             return
         if sym['name'].startswith('$SG'):
-            # a string literal: what follows its end, up to the next one, is alignment and not part of it
-            while end - start > 1 and sec['data'][end - 1] == 0 and sec['data'][end - 2] == 0:
-                end -= 1
+            end = start + text_length(sec['data'][start:end])
         if sym['name'].startswith('??_C@') and self.toolset_path(sec['data'][start:end], S):
             return
         self.region(sec, start, end, S, 'data ' + undecorate_base(sym['name']))
+        if sym['name'].startswith('$SG') and end - start <= 2:
+            text = sec['data'][start:end]
+            more = goes_on(text, S, self.img.read(S - BASE + len(text), 32))
+            if more:
+                raise Mismatch('data %s: our text ends after %r, but the original at %#x goes on as %s; %s'
+                               % (sym['name'], text[:-1].decode('latin1'), S, more, 'write the whole L"..."' if more == 'a wide text'
+                                  else 'declare it `extern` with its address marker'))
         self.notes.append('  data %s -> %#x (%d bytes equal)' % (undecorate_base(sym['name']), S, end - start))
 
     def toolset_path(self, ours, S):
@@ -505,6 +581,10 @@ def dry_check(src, va):
     bad = forbidden(text)
     if bad:
         return 'forbidden construct(s): ' + ', '.join(bad)
+    tables = text_tables(text)
+    if tables:
+        return ('line %d: the literal %s is read as a table. It is data of the program: declare it `extern` with its address marker'
+                % tables[0])
     defs, refs = markers(src)
     if va_key(va) not in {va_key(v) for v in defs.values()}:
         return 'no "// %s" line directly above the definition of the function' % va_key(va)
