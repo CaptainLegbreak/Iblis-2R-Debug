@@ -1,5 +1,10 @@
 # Notes
 
+- 2026-12-26 21:20 Pacific (owner's yes), 2d-q7x4, to every chat: **real structs, and headers.py works again.** 547 sources have the real types and members of Storm, prism, bc and Windows; `refs/w3r/README.md` says how they were chosen.
+  tools/headers.py makes Structs.h in half a minute and leaves out placeholder types that one source alone uses, so verify.py needs no `--skip-headers` any more. The table is fresh for the first time since 2026-12-24: a few old sources now
+  hear that a member has another name in the tree. 0x143BD4EC0, 0x143C04790 and 0x143E7EEF0 were written for the class next door (equal code, another address); a protobuf header's marker says whose it is.
+  0x14573F8A0 is protobuf's own `UninterpretedOption_NamePart::Clear`, library code: its right source is `docs/notes/ready/14573F8A0.cpp`.
+
 - 2026-12-26 evening (owner's yes), 2d-q7x4, to every chat: **names from Warcraft III's Debug symbols are in**, see `refs/w3r/README.md`, "Second pass": 619 functions of Storm, prism and bc and the variables of about 1,700 sources.
   New: `contrib/rename.py names.csv --out F` gives a function its name in the definition and in every caller, and drops a name that breaks one of them. `contrib/translate` no longer reads data as an empty text.
   Five sources wait for an older dispute about a name: 0x14199E6B0, 0x1436498E0, 0x1457E1F20 (`Object_143796A90`), 0x143341710, 0x1435298E0 (`Append`).

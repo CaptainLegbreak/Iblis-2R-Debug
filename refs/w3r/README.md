@@ -28,3 +28,6 @@ object file. Of 690 known pairs hidden from it in three rounds, 436 were found a
 - 619 function names are in `names.csv`, evidence `w3r-debug-code`, `-callers`, `-strings` and `-order`, and in every source that declares them (`contrib/rename.py`). About 1,700 sources have Warcraft's names for their variables.
 - Storm, `prism` and `bc` are close to ours. `tact`, `casc` and the telemetry SDK are other major versions there: few pairs, don't expect more.
 - **Equal code is not equal class.** Generated messages of Warcraft's own (`Blizzard::Telemetry::W3::...`) have the code of ours: such names were left out. Do the same with anything that names Warcraft.
+- **Structs.** 538 placeholder types of ours are real ones of Storm (`ARCHIVEREC`, `OsWindowData`), `prism`, `bc` and Windows, in 547 sources. A type was taken only when Warcraft's symbols give it to a variable, a parameter
+  or a pointer member of a paired function **and** every member our code proves stands in it at the same offset with the same size. `build/type_unify.json` lists them. 76 more kept their placeholder name (a namespace of functions has the
+  real one, or two real types share it) and got the member names only.
