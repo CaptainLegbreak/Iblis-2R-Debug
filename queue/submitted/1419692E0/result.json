@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001419692E0",
+ "target": "FOG_GetReturnAddress",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001419692E0"
+ ],
+ "imports": {},
+ "source_sha256": "d0ecc0ad839f735cd2d0fc5555fe77a56582305bbcc3bef414452018bac278b2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-27 13:10:28",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

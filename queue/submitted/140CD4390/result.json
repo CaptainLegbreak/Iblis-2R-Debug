@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CD4390",
+ "target": "sub_0000000140CD4390_TakeFromStack",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CD4390",
+  "0x0000000140D13500",
+  "0x0000000140D15830",
+  "0x0000000140D18340"
+ ],
+ "imports": {},
+ "source_sha256": "8ee583e30ed94773023e45d2e8ef371606cd8d7facc4e7a22b8ba42a4e925d14",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-27 13:10:27",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}
