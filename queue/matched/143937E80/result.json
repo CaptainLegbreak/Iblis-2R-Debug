@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000143937E80",
  "target": "InputFile::setFrameBuffer",
  "problems": [],
@@ -49,5 +49,7 @@
    "distance": 1010,
    "last_problem": "??_H@YAXPEAX_K1P6APEAX0@Z@Z: ours is 92 bytes, the original is 102"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-26 17:12:21"
 }

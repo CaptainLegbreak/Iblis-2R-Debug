@@ -648539,7 +648539,7 @@
 "0x00000001437D54F0": {
 "name": "operator new",
 "proto": "void*(unsigned long long)",
-"source": "declarations in 878 unit(s)",
+"source": "declarations in 879 unit(s)",
 "text": "void* operator new(unsigned long long);"
 },
 "0x00000001437D5520": {
@@ -648575,7 +648575,7 @@
 "0x00000001437D56A0": {
 "name": "operator new[]",
 "proto": "void*(void*)",
-"source": "declarations in 97 unit(s)",
+"source": "declarations in 99 unit(s)",
 "text": "void* sub_00000001437D56A0(void*);"
 },
 "0x00000001437D56D0": {
@@ -653787,7 +653787,7 @@
 "text": "void sub_000000014383DA40(void*);"
 },
 "0x000000014383DA70": {
-"name": "sub_000000014383DA70",
+"name": "~Lock",
 "proto": "void(void*)",
 "source": "declarations in 29 unit(s)",
 "text": "void sub_000000014383DA70(void*);"
@@ -655921,6 +655921,12 @@
 "proto": "void*(void*,void*)",
 "source": "declarations in 9 unit(s)",
 "text": "void* sub_0000000143857EA0(void*, void*);"
+},
+"0x0000000143857FB0": {
+"name": "SliceMap",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
 },
 "0x0000000143857FE0": {
 "name": "sub_0000000143857FE0",
@@ -659686,9 +659692,9 @@
 },
 "0x0000000143925960": {
 "name": "sub_0000000143925960",
-"proto": "void*(void*,int,int,void*)",
-"source": "declarations in 2 unit(s)",
-"text": "void* sub_0000000143925960(void*, int, int, void*);"
+"proto": "void*(Object_143925960*,int,int,Color_143926010*)",
+"source": "definition in 0x0000000143925960",
+"text": "void* sub_0000000143925960(Object_143925960* pArg1, int nArg2, int nArg3, Color_143926010* pArg4);"
 },
 "0x0000000143925BF0": {
 "name": "sub_0000000143925BF0",
@@ -659701,6 +659707,18 @@
 "proto": "PreviewImage&(PreviewImage const&)",
 "source": "definition in 0x0000000143925C20",
 "text": "PreviewImage & PreviewImage::operator =(const PreviewImage &other);"
+},
+"0x0000000143925E30": {
+"name": "sub_0000000143925E30",
+"proto": "void*(int,void*)",
+"source": "declarations in 1 unit(s)",
+"text": "void* sub_0000000143925E30(int, void*);"
+},
+"0x0000000143925EF0": {
+"name": "sub_0000000143925EF0",
+"proto": "int(int,int)",
+"source": "declarations in 1 unit(s)",
+"text": "int sub_0000000143925EF0(int, int);"
 },
 "0x0000000143925FB0": {
 "name": "sub_0000000143925FB0",
@@ -661238,6 +661256,12 @@
 "source": "declarations in 10 unit(s)",
 "text": "void* sub_00000001439375D0(void*);"
 },
+"0x0000000143937610": {
+"name": "slice",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
 "0x0000000143937670": {
 "name": "sub_0000000143937670",
 "proto": "void(void*,void*,Object_143937670*)",
@@ -661275,10 +661299,10 @@
 "text": "int sub_0000000143937E60(Object_143937E60* pArg1);"
 },
 "0x0000000143937E80": {
-"name": "setFrameBuffer",
-"proto": "void(void*,void*)",
-"source": "declarations in 2 unit(s)",
-"text": "void sub_0000000143937E80(void*, void*);"
+"name": "InputFile::setFrameBuffer",
+"proto": "void(FrameBuffer const&)",
+"source": "definition in 0x0000000143937E80",
+"text": "void InputFile::setFrameBuffer(const FrameBuffer& frameBuffer);"
 },
 "0x0000000143938770": {
 "name": "sub_0000000143938770",
@@ -661416,6 +661440,12 @@
 "name": "operator!=",
 "proto": null,
 "source": "declarations in 2 unit(s)",
+"text": null
+},
+"0x000000014393B1C0": {
+"name": "operator++",
+"proto": null,
+"source": "declarations in 0 unit(s)",
 "text": null
 },
 "0x000000014393B3B0": {
