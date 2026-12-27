@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B42220",
+ "target": "DRLGPRESET_FindTombStoneTiles",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B42220"
+ ],
+ "imports": {},
+ "source_sha256": "7083fd3ad57bd23d983323107134e07bb3645f47b472b48e785ba5827b32838a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-27 08:35:12",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

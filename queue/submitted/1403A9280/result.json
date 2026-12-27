@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403A9280",
+ "target": "SEED_RollRandomNumber",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403A9280"
+ ],
+ "imports": {},
+ "source_sha256": "4a33323d314effe990f418df63c687608f2775705d61874e830c88f6e0bfd414",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-27 08:34:45",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A3F4C0",
+ "target": "ITEMS_GetItemSeed",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A3F4C0",
+  "0x0000000140A62200",
+  "0x0000000140A62D00"
+ ],
+ "imports": {},
+ "source_sha256": "3eedd5f6470dbef326caa1776b0a17c4ddc6b0fa99960254658ca5d4f27a31ac",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-27 08:35:01",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

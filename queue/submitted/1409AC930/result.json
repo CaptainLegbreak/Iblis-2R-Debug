@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409AC930",
+ "target": "DrlgTilingUpdate",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409AC930",
+  "0x00000001409AEB10",
+  "0x00000001409AEBD0",
+  "0x00000001409AEED0"
+ ],
+ "imports": {},
+ "source_sha256": "876472b22bfe54cdb03b9fa732e5eb9d1ad95214607578b3c433ebe5508d2523",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-27 08:34:54",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

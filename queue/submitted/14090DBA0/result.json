@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014090DBA0",
+ "target": "DUNGEON_ToggleHasPortalFlag",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014090DBA0"
+ ],
+ "imports": {},
+ "source_sha256": "660d37e72581de474539aace30ffffe718f96b445575d62c002f6e12ca3b2e69",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-27 08:34:49",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}
