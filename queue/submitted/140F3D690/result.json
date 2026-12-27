@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F3D690",
+ "target": "ACT3Q6_UnitIterate_UpdateQuestStateAfterMonsterKill",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F3D690"
+ ],
+ "imports": {},
+ "source_sha256": "a31fd8e0076eb716b4ece1c2a3f0996fcea0b526a25334233f0c331f0f07bba9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:28:15",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

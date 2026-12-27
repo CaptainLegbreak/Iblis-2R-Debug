@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F43D80",
+ "target": "OBJEVAL_ApplyTrapObjectDamage",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F43D80",
+  "0x0000000140F44400"
+ ],
+ "imports": {},
+ "source_sha256": "3aff65e52db2d751cc58d01d196f356b5e1c840915923f348622ff7865efbec0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:28:17",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}
