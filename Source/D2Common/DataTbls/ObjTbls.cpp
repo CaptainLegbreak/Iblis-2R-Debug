@@ -1,7 +1,22 @@
 // Source/D2Common/DataTbls/ObjTbls.cpp
-// D2R 91923 Debug - 18 functions, 13,203 bytes
+// D2R 91923 Debug - 32 functions, 15,097 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140A82780
+// sub_0000000140A82780 - 139 bytes
+
+// 0x0000000140A82820
+// sub_0000000140A82820 - 104 bytes
+
+// 0x0000000140A82890
+// DataTablesGetNumObjects - 47 bytes
+
+// 0x0000000140A828D0
+// sub_0000000140A828D0 - 139 bytes
+
+// 0x0000000140A82970
+// sub_0000000140A82970 - 55 bytes
 
 // 0x0000000140A829B0
 // sub_0000000140A829B0 - 9224 bytes
@@ -56,3 +71,30 @@
 
 // 0x0000000140A89E60
 // sub_0000000140A89E60 - 42 bytes
+
+// 0x0000000140A8AAE0
+// sub_0000000140A8AAE0 - 381 bytes
+
+// 0x0000000140A8B2F0
+// sub_0000000140A8B2F0 - 120 bytes
+
+// 0x0000000140A8B480
+// sub_0000000140A8B480 - 73 bytes
+
+// 0x0000000140A8B660
+// sub_0000000140A8B660 - 70 bytes
+
+// 0x0000000140A8B7A0
+// sub_0000000140A8B7A0 - 27 bytes
+
+// 0x0000000140A8B8E0
+// sub_0000000140A8B8E0 - 193 bytes
+
+// 0x0000000140A8BAF0
+// sub_0000000140A8BAF0 - 16 bytes
+
+// 0x0000000140A8BCA0
+// sub_0000000140A8BCA0 - 293 bytes
+
+// 0x0000000140A8C2E0
+// sub_0000000140A8C2E0 - 237 bytes

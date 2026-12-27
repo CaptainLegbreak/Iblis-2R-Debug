@@ -1,0 +1,31 @@
+// Source/D2Common/DataTbls/FieldTbls.cpp
+// D2R 91923 Debug - 9 functions, 1,497 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140B52430
+// sub_0000000140B52430 - 474 bytes
+
+// 0x0000000140B52610
+// sub_0000000140B52610 - 153 bytes
+
+// 0x0000000140B526B0
+// sub_0000000140B526B0 - 41 bytes
+
+// 0x0000000140B526E0
+// sub_0000000140B526E0 - 11 bytes
+
+// 0x0000000140B527B0
+// sub_0000000140B527B0 - 112 bytes
+
+// 0x0000000140B52830
+// sub_0000000140B52830 - 103 bytes
+
+// 0x0000000140B528A0
+// sub_0000000140B528A0 - 139 bytes
+
+// 0x0000000140B52940
+// sub_0000000140B52940 - 319 bytes
+
+// 0x0000000140B52A90
+// sub_0000000140B52A90 - 145 bytes

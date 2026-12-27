@@ -1,7 +1,22 @@
 // Source/Packages/bgs-sdk/src/low/ssl/ssl_impl/schannel/schannel_filter.cpp
-// D2R 91923 Debug - 16 functions, 13,683 bytes
+// D2R 91923 Debug - 26 functions, 15,091 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000144AEEAC0
+// sub_0000000144AEEAC0 - 232 bytes
+
+// 0x0000000144AEEBB0
+// sub_0000000144AEEBB0 - 87 bytes
+
+// 0x0000000144AEEC10
+// sub_0000000144AEEC10 - 254 bytes
+
+// 0x0000000144AEED20
+// sub_0000000144AEED20 - 124 bytes
+
+// 0x0000000144AEEDB0
+// sub_0000000144AEEDB0 - 256 bytes
 
 // 0x0000000144AEEEC0
 // sub_0000000144AEEEC0 - 844 bytes
@@ -50,3 +65,18 @@
 
 // 0x0000000144AF2010
 // sub_0000000144AF2010 - 1308 bytes
+
+// 0x0000000144AF4430
+// sub_0000000144AF4430 - 59 bytes
+
+// 0x0000000144AF4C50
+// sub_0000000144AF4C50 - 39 bytes
+
+// 0x0000000144AF50C0
+// sub_0000000144AF50C0 - 42 bytes
+
+// 0x0000000144AF53A0
+// sub_0000000144AF53A0 - 70 bytes
+
+// 0x0000000144AF54D0
+// sub_0000000144AF54D0 - 245 bytes

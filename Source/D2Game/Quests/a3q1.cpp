@@ -7,37 +7,37 @@
 // sub_0000000140F30AE0 - 688 bytes
 
 // 0x0000000140F34C50
-// sub_0000000140F34C50 - 416 bytes
+// ACT3Q1_Callback00_NpcActivate - 416 bytes
 
 // 0x0000000140F34E00
-// sub_0000000140F34E00 - 306 bytes
+// ACT3Q1_UnitIterate_SetPrimaryGoalDone - 306 bytes
 
 // 0x0000000140F34F40
-// sub_0000000140F34F40 - 132 bytes
+// ACT3Q1_UnitIterate_AddStatPointReward - 132 bytes
 
 // 0x0000000140F34FD0
-// sub_0000000140F34FD0 - 120 bytes
+// ACT3Q1_UnitIterate_SetCompletionFlag - 120 bytes
 
 // 0x0000000140F35090
-// sub_0000000140F35090 - 335 bytes
+// ACT3Q1_Callback03_ChangedLevel - 335 bytes
 
 // 0x0000000140F351F0
-// sub_0000000140F351F0 - 223 bytes
+// ACT3Q1_Callback02_NpcDeactivate - 223 bytes
 
 // 0x0000000140F352E0
-// sub_0000000140F352E0 - 977 bytes
+// ACT3Q1_Callback11_ScrollMessage - 977 bytes
 
 // 0x0000000140F356C0
-// sub_0000000140F356C0 - 205 bytes
+// ACT3Q1_Callback04_ItemPickedUp - 205 bytes
 
 // 0x0000000140F357A0
-// sub_0000000140F357A0 - 168 bytes
+// ACT3Q1_Callback05_ItemDropped - 168 bytes
 
 // 0x0000000140F35850
-// sub_0000000140F35850 - 160 bytes
+// ACT3Q1_Callback09_PlayerDroppedWithQuestItem - 160 bytes
 
 // 0x0000000140F35900
-// sub_0000000140F35900 - 380 bytes
+// ACT3Q1_Callback14_PlayerJoinedGame - 380 bytes
 
 // 0x0000000140F35A90
-// sub_0000000140F35A90 - 544 bytes
+// ACT3Q1_Callback13_PlayerStartedGame - 544 bytes

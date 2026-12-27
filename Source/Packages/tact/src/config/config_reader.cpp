@@ -1,7 +1,10 @@
 // Source/Packages/tact/src/config/config_reader.cpp
-// D2R 91923 Debug - 18 functions, 9,760 bytes
+// D2R 91923 Debug - 22 functions, 10,682 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001435E3260
+// sub_00000001435E3260 - 509 bytes
 
 // 0x00000001435E3470
 // sub_00000001435E3470 - 3224 bytes
@@ -56,3 +59,12 @@
 
 // 0x00000001435E67D0
 // sub_00000001435E67D0 - 121 bytes
+
+// 0x00000001435E69B0
+// sub_00000001435E69B0 - 149 bytes
+
+// 0x00000001435E6CB0
+// sub_00000001435E6CB0 - 71 bytes
+
+// 0x00000001435E7070
+// sub_00000001435E7070 - 193 bytes

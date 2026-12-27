@@ -1,7 +1,28 @@
 // Source/D2Render/cube_lut.cpp
-// D2R 91923 Debug - 1 functions, 3,605 bytes
+// D2R 91923 Debug - 8 functions, 7,314 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
 // 0x0000000144FB5970
 // sub_0000000144FB5970 - 3605 bytes
+
+// 0x0000000144FB6790
+// sub_0000000144FB6790 - 2358 bytes
+
+// 0x0000000144FB70D0
+// sub_0000000144FB70D0 - 199 bytes
+
+// 0x0000000144FB71A0
+// sub_0000000144FB71A0 - 342 bytes
+
+// 0x0000000144FB7300
+// sub_0000000144FB7300 - 91 bytes
+
+// 0x0000000144FB7370
+// sub_0000000144FB7370 - 373 bytes
+
+// 0x0000000144FB74F0
+// sub_0000000144FB74F0 - 281 bytes
+
+// 0x0000000144FB7D30
+// sub_0000000144FB7D30 - 65 bytes

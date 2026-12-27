@@ -1,0 +1,40 @@
+// Source/D2Client/UI/Widgets/LootFilterRuleDetailsListItem.cpp
+// D2R 91923 Debug - 12 functions, 3,434 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143F1F240
+// sub_0000000143F1F240 - 344 bytes
+
+// 0x0000000143F1F3A0
+// sub_0000000143F1F3A0 - 432 bytes
+
+// 0x0000000143F1F650
+// sub_0000000143F1F650 - 46 bytes
+
+// 0x0000000143F1F690
+// sub_0000000143F1F690 - 91 bytes
+
+// 0x0000000143F1F700
+// sub_0000000143F1F700 - 172 bytes
+
+// 0x0000000143F1F7C0
+// sub_0000000143F1F7C0 - 1067 bytes
+
+// 0x0000000143F1FC00
+// sub_0000000143F1FC00 - 65 bytes
+
+// 0x0000000143F1FC50
+// sub_0000000143F1FC50 - 182 bytes
+
+// 0x0000000143F1FD10
+// sub_0000000143F1FD10 - 94 bytes
+
+// 0x0000000143F1FD80
+// sub_0000000143F1FD80 - 473 bytes
+
+// 0x0000000143F1FF60
+// sub_0000000143F1FF60 - 276 bytes
+
+// 0x0000000143F204D0
+// sub_0000000143F204D0 - 192 bytes

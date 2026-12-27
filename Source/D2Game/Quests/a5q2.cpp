@@ -22,43 +22,43 @@
 // sub_0000000140E0FD50 - 199 bytes
 
 // 0x0000000140E0FE20
-// sub_0000000140E0FE20 - 934 bytes
+// ACT5Q2_Callback11_ScrollMessage - 934 bytes
 
 // 0x0000000140E101D0
-// sub_0000000140E101D0 - 499 bytes
+// ACT5Q2_Callback00_NpcActivate - 499 bytes
 
 // 0x0000000140E103D0
-// sub_0000000140E103D0 - 352 bytes
+// ACT5Q2_UnitIterate_SetPrimaryGoalDone - 352 bytes
 
 // 0x0000000140E10540
 // sub_0000000140E10540 - 128 bytes
 
 // 0x0000000140E105D0
-// sub_0000000140E105D0 - 164 bytes
+// ACT5Q2_UnitIterate_SetCompletionFlag - 164 bytes
 
 // 0x0000000140E10680
 // sub_0000000140E10680 - 165 bytes
 
 // 0x0000000140E10730
-// sub_0000000140E10730 - 133 bytes
+// ACT5Q2_GetWussieGroupIndex - 133 bytes
 
 // 0x0000000140E107C0
-// sub_0000000140E107C0 - 779 bytes
+// ACT5Q2_Callback08_MonsterKilled - 779 bytes
 
 // 0x0000000140E10AE0
-// sub_0000000140E10AE0 - 595 bytes
+// ACT5Q2_Callback03_ChangedLevel - 595 bytes
 
 // 0x0000000140E10D40
-// sub_0000000140E10D40 - 222 bytes
+// ACT5Q2_ActiveFilterCallback - 222 bytes
 
 // 0x0000000140E10E30
 // sub_0000000140E10E30 - 134 bytes
 
 // 0x0000000140E10EC0
-// sub_0000000140E10EC0 - 60 bytes
+// ACT5Q2_Callback14_PlayerJoinedGame - 60 bytes
 
 // 0x0000000140E10F10
-// sub_0000000140E10F10 - 290 bytes
+// ACT5Q2_Callback13_PlayerStartedGame - 290 bytes
 
 // 0x0000000140E11040
-// sub_0000000140E11040 - 335 bytes
+// ACT5Q2_SpawnCagedWussies - 335 bytes

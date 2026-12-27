@@ -7,34 +7,34 @@
 // sub_0000000140EA1AC0 - 402 bytes
 
 // 0x0000000140EAA5A0
-// sub_0000000140EAA5A0 - 421 bytes
+// ACT2Q5_Callback00_NpcActivate - 421 bytes
 
 // 0x0000000140EAA750
-// sub_0000000140EAA750 - 161 bytes
+// ACT2Q5_UnitIterate_StatusCyclerEx - 161 bytes
 
 // 0x0000000140EAA800
-// sub_0000000140EAA800 - 162 bytes
+// ACT2Q5_UnitIterate_UpdateQuestStateFlags - 162 bytes
 
 // 0x0000000140EAA8B0
-// sub_0000000140EAA8B0 - 468 bytes
+// ACT2Q5_Callback11_ScrollMessage - 468 bytes
 
 // 0x0000000140EAAA90
-// sub_0000000140EAAA90 - 463 bytes
+// ACT2Q5_UnitIterate_SetPrimaryGoalDone - 463 bytes
 
 // 0x0000000140EAACB0
-// sub_0000000140EAACB0 - 131 bytes
+// ACT2Q5_UnitIterate_AttachCompletionSound - 131 bytes
 
 // 0x0000000140EAAD40
-// sub_0000000140EAAD40 - 131 bytes
+// ACT2Q5_Timer_StatusCycler - 131 bytes
 
 // 0x0000000140EAADD0
-// sub_0000000140EAADD0 - 247 bytes
+// ACT2Q5_UnitIterate_SetPrimaryGoalDoneInAct - 247 bytes
 
 // 0x0000000140EAAED0
-// sub_0000000140EAAED0 - 116 bytes
+// ACT2Q5_UnitIterate_SetPrimaryGoalDoneForPartyMembers - 116 bytes
 
 // 0x0000000140EAAF50
-// sub_0000000140EAAF50 - 138 bytes
+// ACT2Q5_UnitIterate_SetCompletionFlag - 138 bytes
 
 // 0x0000000140EAAFE0
-// sub_0000000140EAAFE0 - 316 bytes
+// ACT2Q5_Callback08_MonsterKilled - 316 bytes

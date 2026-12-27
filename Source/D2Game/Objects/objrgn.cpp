@@ -1,16 +1,28 @@
 // Source/D2Game/Objects/objrgn.cpp
-// D2R 91923 Debug - 17 functions, 2,632 bytes
+// D2R 91923 Debug - 21 functions, 4,530 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
+// 0x0000000140D99310
+// sub_0000000140D99310 - 939 bytes
+
+// 0x0000000140D996D0
+// GameFree_ObjectControl - 482 bytes
+
+// 0x0000000140D998C0
+// sub_0000000140D998C0 - 331 bytes
+
+// 0x0000000140D99A20
+// sub_0000000140D99A20 - 146 bytes
+
 // 0x0000000140D99AC0
-// sub_0000000140D99AC0 - 523 bytes
+// OBJECTS_InitFunction17_Waypoint - 523 bytes
 
 // 0x0000000140D99CE0
 // sub_0000000140D99CE0 - 48 bytes
 
 // 0x0000000140D99D20
-// sub_0000000140D99D20 - 39 bytes
+// OBJRGN_GetObjectControlFromGame - 39 bytes
 
 // 0x0000000140D99D50
 // sub_0000000140D99D50 - 38 bytes
@@ -22,16 +34,16 @@
 // sub_0000000140D99DE0 - 81 bytes
 
 // 0x0000000140D99E40
-// sub_0000000140D99E40 - 153 bytes
+// OBJRGN_CanSpawnWell - 153 bytes
 
 // 0x0000000140D99EE0
-// sub_0000000140D99EE0 - 120 bytes
+// OBJRGN_SetWellCoordinates - 120 bytes
 
 // 0x0000000140D99F60
-// sub_0000000140D99F60 - 153 bytes
+// OBJRGN_CanSpawnShrine - 153 bytes
 
 // 0x0000000140D9A000
-// sub_0000000140D9A000 - 120 bytes
+// OBJRGN_SetShrineCoordinates - 120 bytes
 
 // 0x0000000140D9A080
 // sub_0000000140D9A080 - 76 bytes
@@ -43,7 +55,7 @@
 // sub_0000000140D9A150 - 55 bytes
 
 // 0x0000000140D9A190
-// sub_0000000140D9A190 - 715 bytes
+// OBJRGN_GetTrapMonsterId - 715 bytes
 
 // 0x0000000140D9A470
 // sub_0000000140D9A470 - 57 bytes

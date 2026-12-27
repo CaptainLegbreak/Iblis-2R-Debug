@@ -13,13 +13,13 @@
 // sub_0000000140656E30 - 55 bytes
 
 // 0x0000000140656E70
-// sub_0000000140656E70 - 987 bytes
+// OBJECT_InitObject - 987 bytes
 
 // 0x0000000140657260
-// sub_0000000140657260 - 360 bytes
+// OBJECT_UpdateObjectOverlay - 360 bytes
 
 // 0x00000001406573D0
-// sub_00000001406573D0 - 119 bytes
+// OBJECT_ReleaseObjectUnit - 119 bytes
 
 // 0x0000000140657450
 // sub_0000000140657450 - 129 bytes
@@ -43,43 +43,43 @@
 // sub_0000000140657920 - 175 bytes
 
 // 0x00000001406579E0
-// sub_00000001406579E0 - 234 bytes
+// OBJECT_UpdateObjectLight - 234 bytes
 
 // 0x0000000140657AD0
-// sub_0000000140657AD0 - 288 bytes
+// OBJECT_FinishDoorMode - 288 bytes
 
 // 0x0000000140657C00
-// sub_0000000140657C00 - 320 bytes
+// OBJECT_StepDoorFrame - 320 bytes
 
 // 0x0000000140657D50
 // sub_0000000140657D50 - 296 bytes
 
 // 0x0000000140657E80
-// sub_0000000140657E80 - 1235 bytes
+// OBJECT_UpdateObjectFrame - 1235 bytes
 
 // 0x0000000140658360
 // sub_0000000140658360 - 563 bytes
 
 // 0x00000001406585A0
-// sub_00000001406585A0 - 789 bytes
+// OBJECT_SetDoorMode - 789 bytes
 
 // 0x00000001406588C0
-// sub_00000001406588C0 - 592 bytes
+// OBJECT_SetObjectMode - 592 bytes
 
 // 0x0000000140658B20
 // sub_0000000140658B20 - 79 bytes
 
 // 0x0000000140658B80
-// sub_0000000140658B80 - 408 bytes
+// OBJECT_SpawnMissileGrid - 408 bytes
 
 // 0x0000000140658D20
-// sub_0000000140658D20 - 503 bytes
+// OBJECT_SpawnExplosivePotions - 503 bytes
 
 // 0x0000000140658F20
-// sub_0000000140658F20 - 503 bytes
+// OBJECT_SpawnPoisonPotions - 503 bytes
 
 // 0x0000000140659120
-// sub_0000000140659120 - 286 bytes
+// OBJECT_InitShrineOverlays - 286 bytes
 
 // 0x0000000140659250
 // sub_0000000140659250 - 182 bytes
@@ -88,46 +88,46 @@
 // sub_0000000140659310 - 332 bytes
 
 // 0x0000000140659470
-// sub_0000000140659470 - 283 bytes
+// OBJECT_AnimCycle - 283 bytes
 
 // 0x00000001406595A0
-// sub_00000001406595A0 - 293 bytes
+// OBJECT_AnimCycleUpdate - 293 bytes
 
 // 0x00000001406596D0
-// sub_00000001406596D0 - 287 bytes
+// OBJECT_TimedSpecial - 287 bytes
 
 // 0x0000000140659800
-// sub_0000000140659800 - 346 bytes
+// OBJECT_TimedSpecialRandom - 346 bytes
 
 // 0x0000000140659960
-// sub_0000000140659960 - 287 bytes
+// OBJECT_TimedSpecialExact - 287 bytes
 
 // 0x0000000140659A90
-// sub_0000000140659A90 - 253 bytes
+// OBJECT_TimedOperate - 253 bytes
 
 // 0x0000000140659BB0
-// sub_0000000140659BB0 - 253 bytes
+// OBJECT_TimedOperateShort - 253 bytes
 
 // 0x0000000140659CD0
-// sub_0000000140659CD0 - 162 bytes
+// OBJECT_RemoveWhenFar - 162 bytes
 
 // 0x0000000140659D80
-// sub_0000000140659D80 - 35 bytes
+// OBJECT_PreloadMonsterTrioOnce - 35 bytes
 
 // 0x0000000140659DB0
-// sub_0000000140659DB0 - 290 bytes
+// OBJECT_AutoOperateQuestObject - 290 bytes
 
 // 0x0000000140659F10
-// sub_0000000140659F10 - 70 bytes
+// OBJECT_TickEnvObject - 70 bytes
 
 // 0x0000000140659F60
-// sub_0000000140659F60 - 137 bytes
+// OBJECT_TimedOverlay - 137 bytes
 
 // 0x0000000140659FF0
-// sub_0000000140659FF0 - 153 bytes
+// OBJECT_RandomSound - 153 bytes
 
 // 0x000000014065A090
-// sub_000000014065A090 - 125 bytes
+// OBJECT_FinishOperate - 125 bytes
 
 // 0x000000014065A120
 // sub_000000014065A120 - 81 bytes

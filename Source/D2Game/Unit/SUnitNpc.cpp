@@ -1,5 +1,5 @@
 // Source/D2Game/Unit/SUnitNpc.cpp
-// D2R 91923 Debug - 52 functions, 39,629 bytes
+// D2R 91923 Debug - 53 functions, 39,670 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -16,7 +16,7 @@
 // sub_0000000140DF3700 - 8539 bytes
 
 // 0x0000000140DF5870
-// sub_0000000140DF5870 - 274 bytes
+// D2GAME_NPC_RepairItem - 274 bytes
 
 // 0x0000000140DF5990
 // sub_0000000140DF5990 - 2599 bytes
@@ -34,16 +34,16 @@
 // sub_0000000140DF7DA0 - 127 bytes
 
 // 0x0000000140DF7E30
-// sub_0000000140DF7E30 - 1548 bytes
+// D2GAME_NPC_AssignMercenary - 1548 bytes
 
 // 0x0000000140DF8450
-// sub_0000000140DF8450 - 1088 bytes
+// D2GAME_MERCS_Create - 1088 bytes
 
 // 0x0000000140DF88A0
 // sub_0000000140DF88A0 - 93 bytes
 
 // 0x0000000140DF8910
-// sub_0000000140DF8910 - 549 bytes
+// D2GAME_NPC_IsItemInNpcInventory - 549 bytes
 
 // 0x0000000140DF8B40
 // sub_0000000140DF8B40 - 296 bytes
@@ -73,13 +73,13 @@
 // sub_0000000140DF9660 - 538 bytes
 
 // 0x0000000140DF98E0
-// sub_0000000140DF98E0 - 2306 bytes
+// D2GAME_NPC_GenerateStoreItem - 2306 bytes
 
 // 0x0000000140DFA1F0
-// sub_0000000140DFA1F0 - 117 bytes
+// SUNITNPC_RollStoreItemQuality - 117 bytes
 
 // 0x0000000140DFA270
-// sub_0000000140DFA270 - 1737 bytes
+// D2GAME_NPC_FillStoreInventory - 1737 bytes
 
 // 0x0000000140DFA940
 // sub_0000000140DFA940 - 390 bytes
@@ -88,16 +88,16 @@
 // sub_0000000140DFAAD0 - 595 bytes
 
 // 0x0000000140DFAD30
-// sub_0000000140DFAD30 - 180 bytes
+// SUNITNPC_SpendGold - 180 bytes
 
 // 0x0000000140DFADF0
-// sub_0000000140DFADF0 - 258 bytes
+// SUNITNPC_DecreaseSkillQuantity - 258 bytes
 
 // 0x0000000140DFAF00
 // sub_0000000140DFAF00 - 208 bytes
 
 // 0x0000000140DFAFE0
-// sub_0000000140DFAFE0 - 508 bytes
+// SUNITNPC_RollGambleUpgrade - 508 bytes
 
 // 0x0000000140DFB1F0
 // sub_0000000140DFB1F0 - 415 bytes
@@ -118,7 +118,7 @@
 // sub_0000000140DFB910 - 141 bytes
 
 // 0x0000000140DFB9B0
-// sub_0000000140DFB9B0 - 440 bytes
+// D2GAME_NPC_HealPlayer - 440 bytes
 
 // 0x0000000140DFE130
 // sub_0000000140DFE130 - 89 bytes
@@ -158,3 +158,6 @@
 
 // 0x0000000140E00120
 // sub_0000000140E00120 - 684 bytes
+
+// 0x0000000140E00F90
+// sub_0000000140E00F90 - 41 bytes

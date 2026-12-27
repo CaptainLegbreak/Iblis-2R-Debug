@@ -1,7 +1,43 @@
 // Source/BlizzardLibs/dll/client_sdk/src/game_version_impl.cpp
-// D2R 91923 Debug - 8 functions, 3,073 bytes
+// D2R 91923 Debug - 21 functions, 5,357 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001452A5AA0
+// sub_00000001452A5AA0 - 248 bytes
+
+// 0x00000001452A5BA0
+// sub_00000001452A5BA0 - 484 bytes
+
+// 0x00000001452A5D90
+// sub_00000001452A5D90 - 69 bytes
+
+// 0x00000001452A5DE0
+// sub_00000001452A5DE0 - 39 bytes
+
+// 0x00000001452A5E10
+// sub_00000001452A5E10 - 80 bytes
+
+// 0x00000001452A5F30
+// sub_00000001452A5F30 - 65 bytes
+
+// 0x00000001452A5F80
+// sub_00000001452A5F80 - 66 bytes
+
+// 0x00000001452A5FD0
+// sub_00000001452A5FD0 - 73 bytes
+
+// 0x00000001452A6020
+// sub_00000001452A6020 - 315 bytes
+
+// 0x00000001452A6370
+// sub_00000001452A6370 - 80 bytes
+
+// 0x00000001452A63D0
+// sub_00000001452A63D0 - 491 bytes
+
+// 0x00000001452A65D0
+// sub_00000001452A65D0 - 152 bytes
 
 // 0x00000001452A6670
 // sub_00000001452A6670 - 623 bytes
@@ -26,3 +62,6 @@
 
 // 0x00000001452A9D00
 // sub_00000001452A9D00 - 866 bytes
+
+// 0x00000001452ABC80
+// sub_00000001452ABC80 - 122 bytes

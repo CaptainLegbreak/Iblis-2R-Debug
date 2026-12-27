@@ -13,13 +13,13 @@
 // sub_0000000140E2A5D0 - 54 bytes
 
 // 0x0000000140E2A610
-// sub_0000000140E2A610 - 2488 bytes
+// D2GAME_SetSummonPassiveStats - 2488 bytes
 
 // 0x0000000140E2AFD0
-// sub_0000000140E2AFD0 - 363 bytes
+// SKILLS_SetSummonResistance - 363 bytes
 
 // 0x0000000140E2B150
-// sub_0000000140E2B150 - 723 bytes
+// D2GAME_SKILLS_SetSummonBaseStats - 723 bytes
 
 // 0x0000000140E2B430
 // sub_0000000140E2B430 - 1089 bytes
@@ -28,10 +28,10 @@
 // sub_0000000140E2B880 - 232 bytes
 
 // 0x0000000140E2B970
-// sub_0000000140E2B970 - 99 bytes
+// SKILLS_SrvSt15_RaiseSkeleton_Mage - 99 bytes
 
 // 0x0000000140E2B9E0
-// sub_0000000140E2B9E0 - 727 bytes
+// SKILLS_SrvSt16_PoisonDagger - 727 bytes
 
 // 0x0000000140E2BD50
 // SKILLS_SrvSt19_BonePrison - 92 bytes
@@ -100,7 +100,7 @@
 // sub_0000000140E309B0 - 519 bytes
 
 // 0x0000000140E30BC0
-// sub_0000000140E30BC0 - 165 bytes
+// SKILLS_CurseStateCallback_ResetAi - 165 bytes
 
 // 0x0000000140E30C70
 // sub_0000000140E30C70 - 258 bytes
@@ -115,10 +115,10 @@
 // sub_0000000140E311F0 - 194 bytes
 
 // 0x0000000140E312C0
-// sub_0000000140E312C0 - 63 bytes
+// SKILLS_GetSkillValue - 63 bytes
 
 // 0x0000000140E31310
-// sub_0000000140E31310 - 50 bytes
+// SKILLS_IsDimVisionOrTerrorState - 50 bytes
 
 // 0x0000000140E31350
 // sub_0000000140E31350 - 128 bytes
@@ -127,34 +127,34 @@
 // sub_0000000140E313E0 - 82 bytes
 
 // 0x0000000140E31440
-// sub_0000000140E31440 - 86 bytes
+// SKILLS_CurseStateCallback_EndAttract - 86 bytes
 
 // 0x0000000140E314A0
-// sub_0000000140E314A0 - 208 bytes
+// SKILLS_AuraCallback_SetAttractTarget - 208 bytes
 
 // 0x0000000140E31580
 // sub_0000000140E31580 - 141 bytes
 
 // 0x0000000140E31620
-// sub_0000000140E31620 - 130 bytes
+// SKILLS_CurseStateCallback_ResetAlignment - 130 bytes
 
 // 0x0000000140E316B0
-// sub_0000000140E316B0 - 1317 bytes
+// SKILLS_AuraCallback_ApplyConfuse - 1317 bytes
 
 // 0x0000000140E31BE0
-// sub_0000000140E31BE0 - 662 bytes
+// D2GAME_SetUnitComponent - 662 bytes
 
 // 0x0000000140E31E80
-// sub_0000000140E31E80 - 357 bytes
+// SKILLS_SetSkeletonComponents - 357 bytes
 
 // 0x0000000140E31FF0
-// sub_0000000140E31FF0 - 205 bytes
+// SKILLS_SetSkeletonMageComponents - 205 bytes
 
 // 0x0000000140E320D0
-// sub_0000000140E320D0 - 154 bytes
+// SKILLS_SetNecroPetComponents - 154 bytes
 
 // 0x0000000140E32170
-// sub_0000000140E32170 - 392 bytes
+// SKILLS_AuraCallback_ApplyCorpseExplosionDamage - 392 bytes
 
 // 0x0000000140E32300
 // SKILLS_SetGolemStats - 124 bytes
@@ -163,13 +163,13 @@
 // sub_0000000140E32390 - 600 bytes
 
 // 0x0000000140E325F0
-// sub_0000000140E325F0 - 514 bytes
+// SKILLS_InitializeRevivedMonster - 514 bytes
 
 // 0x0000000140E32800
-// sub_0000000140E32800 - 771 bytes
+// SKILLS_SpawnBonePrisonPet - 771 bytes
 
 // 0x0000000140E32B10
-// sub_0000000140E32B10 - 150 bytes
+// SKILLS_AddLifeAndGetGain - 150 bytes
 
 // 0x0000000140E32BB0
-// sub_0000000140E32BB0 - 812 bytes
+// D2GAME_EventFunc23 - 812 bytes

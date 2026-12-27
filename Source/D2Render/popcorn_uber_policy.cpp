@@ -1,7 +1,16 @@
 // Source/D2Render/popcorn_uber_policy.cpp
-// D2R 91923 Debug - 11 functions, 11,168 bytes
+// D2R 91923 Debug - 15 functions, 14,087 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001431CBCC0
+// sub_00000001431CBCC0 - 403 bytes
+
+// 0x00000001431CBE60
+// sub_00000001431CBE60 - 447 bytes
+
+// 0x00000001431CC030
+// sub_00000001431CC030 - 2010 bytes
 
 // 0x00000001431CC810
 // sub_00000001431CC810 - 1330 bytes
@@ -35,3 +44,6 @@
 
 // 0x00000001431D1CC0
 // sub_00000001431D1CC0 - 1032 bytes
+
+// 0x00000001431D25F0
+// sub_00000001431D25F0 - 59 bytes

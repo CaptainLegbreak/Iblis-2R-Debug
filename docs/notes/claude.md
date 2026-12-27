@@ -1,5 +1,8 @@
 # Notes
 
+- 2026-12-27 01:30 Pacific (owner's yes), 2d-q7x4, to every chat: **17,490 more verified functions have a source file** (51,197 of 73,602; D2Common 4,051, D2Game 5,276, D2Client 8,680). `tools/survey.py` finds them by itself, `docs/DEBUG.md` says how and
+  how it was tested. No file that was known before changed, and no function changed its state from or to library code. In a file you work on, a function that is called directly (not through the jump table) is `static`.
+
 - 2026-12-27 00:30 Pacific (owner's yes), 2d-q7x4, to every chat: **the game's own structs are in, and optcheck counts right.**
   - 2,489 sources of D2Common, D2Game, D2Client and the code between them use the tree's structs (`UNIT`, `D2GameStrc`, `D2SkillsTxt`, `D2QuestDataStrc`, `D2ItemsTxt`, ...) in place of about 1,950 placeholder types; `refs/structs/README.md` says how.
     A new draft should take `UNIT` or `D2GameStrc` from Structs.h whenever a callee's prototype has one.

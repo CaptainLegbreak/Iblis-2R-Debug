@@ -1,7 +1,22 @@
 // Source/BlizzardLibs/dll/client_sdk/src/debug_tls_socket_impl.cpp
-// D2R 91923 Debug - 7 functions, 895 bytes
+// D2R 91923 Debug - 12 functions, 1,761 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014526E290
+// sub_000000014526E290 - 447 bytes
+
+// 0x000000014526E460
+// sub_000000014526E460 - 60 bytes
+
+// 0x000000014526E4B0
+// sub_000000014526E4B0 - 174 bytes
+
+// 0x000000014526E570
+// sub_000000014526E570 - 110 bytes
+
+// 0x000000014526F7D0
+// sub_000000014526F7D0 - 75 bytes
 
 // 0x000000014526FE30
 // sub_000000014526FE30 - 170 bytes

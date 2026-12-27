@@ -1,7 +1,22 @@
 // Source/D2Render/render_task.cpp
-// D2R 91923 Debug - 21 functions, 4,677 bytes
+// D2R 91923 Debug - 26 functions, 6,095 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001430ADE80
+// sub_00000001430ADE80 - 307 bytes
+
+// 0x00000001430ADFC0
+// sub_00000001430ADFC0 - 303 bytes
+
+// 0x00000001430AE100
+// sub_00000001430AE100 - 274 bytes
+
+// 0x00000001430AE220
+// sub_00000001430AE220 - 306 bytes
+
+// 0x00000001430AE360
+// sub_00000001430AE360 - 274 bytes
 
 // 0x00000001430AE480
 // sub_00000001430AE480 - 781 bytes
@@ -36,9 +51,6 @@
 // 0x00000001430B1750
 // sub_00000001430B1750 - 85 bytes
 
-// 0x00000001430B17C0
-// sub_00000001430B17C0 - 83 bytes
-
 // 0x00000001430B2030
 // sub_00000001430B2030 - 77 bytes
 
@@ -65,3 +77,6 @@
 
 // 0x00000001430B2960
 // sub_00000001430B2960 - 179 bytes
+
+// 0x00000001430B2D40
+// sub_00000001430B2D40 - 37 bytes

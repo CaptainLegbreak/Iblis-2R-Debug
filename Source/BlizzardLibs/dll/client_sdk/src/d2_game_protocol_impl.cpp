@@ -4,7 +4,7 @@
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
 // 0x00000001452B0970
-// sub_00000001452B0970 - 170 bytes
+// D2GameConnectionV1Impl::OnCertValidationFailed - 170 bytes
 
 // 0x00000001452B0A50
 // sub_00000001452B0A50 - 42 bytes
@@ -13,10 +13,10 @@
 // sub_00000001452B0AD0 - 58 bytes
 
 // 0x00000001452B0B70
-// sub_00000001452B0B70 - 211 bytes
+// D2GameProtocolV1::OnConnectionError2 - 211 bytes
 
 // 0x00000001452B0C80
-// sub_00000001452B0C80 - 211 bytes
+// D2GameConnectionV1Impl::OnConnectionError - 211 bytes
 
 // 0x00000001452B10A0
 // sub_00000001452B10A0 - 117 bytes
@@ -25,10 +25,10 @@
 // sub_00000001452B1240 - 211 bytes
 
 // 0x00000001452B1350
-// sub_00000001452B1350 - 211 bytes
+// D2GameConnectionV1Impl::OnReadError - 211 bytes
 
 // 0x00000001452B1460
 // sub_00000001452B1460 - 211 bytes
 
 // 0x00000001452B1570
-// sub_00000001452B1570 - 211 bytes
+// D2GameConnectionV1Impl::OnWriteError - 211 bytes

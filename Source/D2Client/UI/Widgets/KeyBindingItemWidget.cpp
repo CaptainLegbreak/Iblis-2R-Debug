@@ -1,0 +1,34 @@
+// Source/D2Client/UI/Widgets/KeyBindingItemWidget.cpp
+// D2R 91923 Debug - 10 functions, 8,040 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143F60900
+// sub_0000000143F60900 - 195 bytes
+
+// 0x0000000143F609D0
+// sub_0000000143F609D0 - 966 bytes
+
+// 0x0000000143F60DA0
+// sub_0000000143F60DA0 - 995 bytes
+
+// 0x0000000143F611B0
+// sub_0000000143F611B0 - 1295 bytes
+
+// 0x0000000143F616D0
+// sub_0000000143F616D0 - 271 bytes
+
+// 0x0000000143F61820
+// sub_0000000143F61820 - 57 bytes
+
+// 0x0000000143F61860
+// sub_0000000143F61860 - 3664 bytes
+
+// 0x0000000143F62FD0
+// sub_0000000143F62FD0 - 425 bytes
+
+// 0x0000000143F633C0
+// sub_0000000143F633C0 - 84 bytes
+
+// 0x0000000143F63480
+// sub_0000000143F63480 - 88 bytes

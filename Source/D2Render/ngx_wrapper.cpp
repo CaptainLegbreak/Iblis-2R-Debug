@@ -1,7 +1,16 @@
 // Source/D2Render/ngx_wrapper.cpp
-// D2R 91923 Debug - 6 functions, 3,613 bytes
+// D2R 91923 Debug - 11 functions, 6,390 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001431535D0
+// sub_00000001431535D0 - 470 bytes
+
+// 0x00000001431537B0
+// sub_00000001431537B0 - 305 bytes
+
+// 0x00000001431538F0
+// sub_00000001431538F0 - 1894 bytes
 
 // 0x0000000143154060
 // sub_0000000143154060 - 608 bytes
@@ -20,3 +29,9 @@
 
 // 0x0000000143154940
 // sub_0000000143154940 - 1394 bytes
+
+// 0x00000001431554F0
+// sub_00000001431554F0 - 65 bytes
+
+// 0x0000000143155550
+// sub_0000000143155550 - 43 bytes

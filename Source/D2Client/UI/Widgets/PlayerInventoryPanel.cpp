@@ -1,5 +1,5 @@
 // Source/D2Client/UI/Widgets/PlayerInventoryPanel.cpp
-// D2R 91923 Debug - 22 functions, 9,139 bytes
+// D2R 91923 Debug - 28 functions, 9,414 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -68,3 +68,21 @@
 
 // 0x000000014072C0A0
 // sub_000000014072C0A0 - 65 bytes
+
+// 0x000000014072C100
+// sub_000000014072C100 - 84 bytes
+
+// 0x000000014072C1C0
+// sub_000000014072C1C0 - 88 bytes
+
+// 0x000000014072C230
+// sub_000000014072C230 - 17 bytes
+
+// 0x000000014072C250
+// sub_000000014072C250 - 17 bytes
+
+// 0x000000014072C270
+// sub_000000014072C270 - 26 bytes
+
+// 0x000000014072C290
+// sub_000000014072C290 - 43 bytes

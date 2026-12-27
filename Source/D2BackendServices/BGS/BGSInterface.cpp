@@ -1,7 +1,28 @@
 // Source/D2BackendServices/BGS/BGSInterface.cpp
-// D2R 91923 Debug - 19 functions, 5,474 bytes
+// D2R 91923 Debug - 26 functions, 7,235 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143DA8C40
+// D2BackendServices::BGS::BGSInterface::Connect - 276 bytes
+
+// 0x0000000143DA8D60
+// sub_0000000143DA8D60 - 98 bytes
+
+// 0x0000000143DA8DD0
+// sub_0000000143DA8DD0 - 41 bytes
+
+// 0x0000000143DA8E00
+// sub_0000000143DA8E00 - 164 bytes
+
+// 0x0000000143DA8EB0
+// sub_0000000143DA8EB0 - 143 bytes
+
+// 0x0000000143DA8F50
+// sub_0000000143DA8F50 - 29 bytes
+
+// 0x0000000143DA8F80
+// D2BackendServices::BGS::BGSInterface::ProcessThread - 1010 bytes
 
 // 0x0000000143DA9380
 // sub_0000000143DA9380 - 388 bytes

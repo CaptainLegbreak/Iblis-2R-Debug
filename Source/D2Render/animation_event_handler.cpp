@@ -1,5 +1,5 @@
 // Source/D2Render/animation_event_handler.cpp
-// D2R 91923 Debug - 65 functions, 20,825 bytes
+// D2R 91923 Debug - 72 functions, 22,007 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -197,3 +197,24 @@
 
 // 0x000000014301AEA0
 // sub_000000014301AEA0 - 63 bytes
+
+// 0x000000014301B190
+// sub_000000014301B190 - 175 bytes
+
+// 0x000000014301B270
+// sub_000000014301B270 - 166 bytes
+
+// 0x000000014301B970
+// sub_000000014301B970 - 168 bytes
+
+// 0x000000014301BD40
+// sub_000000014301BD40 - 285 bytes
+
+// 0x000000014301C8C0
+// sub_000000014301C8C0 - 130 bytes
+
+// 0x000000014301D0D0
+// sub_000000014301D0D0 - 52 bytes
+
+// 0x000000014301F370
+// sub_000000014301F370 - 206 bytes

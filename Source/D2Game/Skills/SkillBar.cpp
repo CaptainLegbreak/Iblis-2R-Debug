@@ -10,37 +10,37 @@
 // sub_0000000140E3E110 - 307 bytes
 
 // 0x0000000140E3E250
-// sub_0000000140E3E250 - 1565 bytes
+// SKILLS_SrvSt32_Conversion_Bash_Stun_Concentrate_BearSmite - 1565 bytes
 
 // 0x0000000140E3E880
 // sub_0000000140E3E880 - 241 bytes
 
 // 0x0000000140E3E980
-// sub_0000000140E3E980 - 109 bytes
+// SKILLS_SrvSt33_FindPotion_GrimWard - 109 bytes
 
 // 0x0000000140E3EA00
-// sub_0000000140E3EA00 - 379 bytes
+// SKILLS_SrvDo069_FindPotion - 379 bytes
 
 // 0x0000000140E3EB90
 // sub_0000000140E3EB90 - 173 bytes
 
 // 0x0000000140E3EC50
-// sub_0000000140E3EC50 - 499 bytes
+// SKILLS_SrvDo070_DoubleSwing - 499 bytes
 
 // 0x0000000140E3EE50
-// sub_0000000140E3EE50 - 1143 bytes
+// SKILLS_SrvDo071_Taunt - 1143 bytes
 
 // 0x0000000140E3F2D0
 // sub_0000000140E3F2D0 - 84 bytes
 
 // 0x0000000140E3F330
-// sub_0000000140E3F330 - 697 bytes
+// SKILLS_SrvDoStageRoll - 697 bytes
 
 // 0x0000000140E3F5F0
 // sub_0000000140E3F5F0 - 584 bytes
 
 // 0x0000000140E3F840
-// sub_0000000140E3F840 - 884 bytes
+// SKILLS_SrvDo075_GrimWard - 884 bytes
 
 // 0x0000000140E3FBC0
 // sub_0000000140E3FBC0 - 85 bytes
@@ -49,10 +49,10 @@
 // sub_0000000140E3FC20 - 614 bytes
 
 // 0x0000000140E3FE90
-// sub_0000000140E3FE90 - 2172 bytes
+// SKILLS_SrvSt38_Whirlwind - 2172 bytes
 
 // 0x0000000140E40760
-// sub_0000000140E40760 - 1643 bytes
+// SKILLS_SrvDo076_Whirlwind - 1643 bytes
 
 // 0x0000000140E40DE0
 // sub_0000000140E40DE0 - 542 bytes
@@ -61,19 +61,19 @@
 // sub_0000000140E41010 - 181 bytes
 
 // 0x0000000140E410D0
-// sub_0000000140E410D0 - 1496 bytes
+// GAME_ProcessSkillBar - 1496 bytes
 
 // 0x0000000140E416B0
 // sub_0000000140E416B0 - 333 bytes
 
 // 0x0000000140E41810
-// sub_0000000140E41810 - 1383 bytes
+// SKILLS_SrvSt40_Leap - 1383 bytes
 
 // 0x0000000140E41D80
-// sub_0000000140E41D80 - 681 bytes
+// SKILLS_SrvDo077_Leap - 681 bytes
 
 // 0x0000000140E42030
-// sub_0000000140E42030 - 907 bytes
+// SKILLS_SrvSt41_LeapAttack - 907 bytes
 
 // 0x0000000140E42410
 // sub_0000000140E42410 - 267 bytes
@@ -82,7 +82,7 @@
 // sub_0000000140E42530 - 570 bytes
 
 // 0x0000000140E42770
-// sub_0000000140E42770 - 817 bytes
+// SKILLS_RollFrenzyDamage - 817 bytes
 
 // 0x0000000140E42AB0
 // sub_0000000140E42AB0 - 307 bytes
@@ -94,10 +94,10 @@
 // sub_0000000140E42E50 - 133 bytes
 
 // 0x0000000140E42EE0
-// sub_0000000140E42EE0 - 1052 bytes
+// SKILLS_ApplyFrenzyStats - 1052 bytes
 
 // 0x0000000140E43310
-// sub_0000000140E43310 - 146 bytes
+// SKILLS_CurseStateCallback_Whirlwind - 146 bytes
 
 // 0x0000000140E433B0
 // sub_0000000140E433B0 - 653 bytes
@@ -109,28 +109,28 @@
 // sub_0000000140E43750 - 367 bytes
 
 // 0x0000000140E438D0
-// sub_0000000140E438D0 - 683 bytes
+// SKILLS_RemoveWhirlwindStats - 683 bytes
 
 // 0x0000000140E43B90
-// sub_0000000140E43B90 - 1224 bytes
+// SKILLS_FindLeapTargetPosition - 1224 bytes
 
 // 0x0000000140E44060
-// sub_0000000140E44060 - 221 bytes
+// SKILLS_StartMonsterLeapAttack - 221 bytes
 
 // 0x0000000140E44150
-// sub_0000000140E44150 - 198 bytes
+// SKILLS_CanLeapToPosition - 198 bytes
 
 // 0x0000000140E44220
 // sub_0000000140E44220 - 87 bytes
 
 // 0x0000000140E44280
-// sub_0000000140E44280 - 451 bytes
+// SKILLS_ApplySandLeaperKnockback - 451 bytes
 
 // 0x0000000140E44450
-// sub_0000000140E44450 - 1123 bytes
+// SKILLS_Leap - 1123 bytes
 
 // 0x0000000140E448C0
-// sub_0000000140E448C0 - 353 bytes
+// SKILLS_FindLeapAttackTarget - 353 bytes
 
 // 0x0000000140E44A30
 // sub_0000000140E44A30 - 596 bytes
@@ -139,4 +139,4 @@
 // sub_0000000140E44C90 - 498 bytes
 
 // 0x0000000140E44E90
-// sub_0000000140E44E90 - 1063 bytes
+// SKILLS_ApplyLeapAttackDamage - 1063 bytes

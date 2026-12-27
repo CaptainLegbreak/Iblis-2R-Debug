@@ -1,7 +1,37 @@
 // Source/D2Game/Monster/MonsterSpawn.cpp
-// D2R 91923 Debug - 13 functions, 11,077 bytes
+// D2R 91923 Debug - 23 functions, 13,185 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140CA3EF0
+// D2GAME_SpawnMonster - 154 bytes
+
+// 0x0000000140CA3F90
+// sub_0000000140CA3F90 - 158 bytes
+
+// 0x0000000140CA4040
+// sub_0000000140CA4040 - 165 bytes
+
+// 0x0000000140CA40F0
+// sub_0000000140CA40F0 - 175 bytes
+
+// 0x0000000140CA41B0
+// sub_0000000140CA41B0 - 151 bytes
+
+// 0x0000000140CA4250
+// sub_0000000140CA4250 - 173 bytes
+
+// 0x0000000140CA4310
+// sub_0000000140CA4310 - 186 bytes
+
+// 0x0000000140CA43D0
+// sub_0000000140CA43D0 - 163 bytes
+
+// 0x0000000140CA4480
+// sub_0000000140CA4480 - 219 bytes
+
+// 0x0000000140CA4570
+// sub_0000000140CA4570 - 564 bytes
 
 // 0x0000000140CA47B0
 // sub_0000000140CA47B0 - 519 bytes
@@ -22,22 +52,22 @@
 // sub_0000000140CA51E0 - 30 bytes
 
 // 0x0000000140CA5210
-// sub_0000000140CA5210 - 437 bytes
+// MONSTERSPAWN_EquipAncientBarbarians - 437 bytes
 
 // 0x0000000140CA53D0
 // sub_0000000140CA53D0 - 1345 bytes
 
 // 0x0000000140CA5920
-// sub_0000000140CA5920 - 2154 bytes
+// MONSTERSPAWN_SetupBossMods - 2154 bytes
 
 // 0x0000000140CA6190
-// sub_0000000140CA6190 - 1064 bytes
+// MONSTERSPAWN_SetupNormalMods - 1064 bytes
 
 // 0x0000000140CA65C0
-// sub_0000000140CA65C0 - 587 bytes
+// MONSTERSPAWN_FindFloorPosition - 587 bytes
 
 // 0x0000000140CA6820
-// sub_0000000140CA6820 - 2900 bytes
+// D2GAME_SpawnNormalMonster - 2900 bytes
 
 // 0x0000000140CA80A0
 // sub_0000000140CA80A0 - 24 bytes

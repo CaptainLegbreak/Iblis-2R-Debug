@@ -1,16 +1,31 @@
 // Source/D2Common/Skills/Skills.cpp
-// D2R 91923 Debug - 172 functions, 47,002 bytes
+// D2R 91923 Debug - 188 functions, 49,561 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001409D4120
+// SKILLS_RefreshSkill - 988 bytes
+
+// 0x00000001409D4510
+// sub_00000001409D4510 - 227 bytes
+
+// 0x00000001409D4600
+// SKILLS_GetSkillModeFromUnit - 55 bytes
+
+// 0x00000001409D4660
+// sub_00000001409D4660 - 113 bytes
+
+// 0x00000001409D46E0
+// sub_00000001409D46E0 - 31 bytes
 
 // 0x00000001409D4710
 // sub_00000001409D4710 - 307 bytes
 
 // 0x00000001409D4850
-// sub_00000001409D4850 - 92 bytes
+// SKILLS_GetNextSkill - 92 bytes
 
 // 0x00000001409D48C0
-// sub_00000001409D48C0 - 81 bytes
+// SKILLS_GetLeftSkillFromSkillList - 81 bytes
 
 // 0x00000001409D4920
 // sub_00000001409D4920 - 70 bytes
@@ -25,64 +40,64 @@
 // sub_00000001409D4A20 - 27 bytes
 
 // 0x00000001409D4A80
-// sub_00000001409D4A80 - 43 bytes
+// SKILLS_GetHighestLevelSkillFromUnitAndId - 43 bytes
 
 // 0x00000001409D4AC0
 // sub_00000001409D4AC0 - 61 bytes
 
 // 0x00000001409D4B10
-// sub_00000001409D4B10 - 91 bytes
+// SKILLS_SwapSkillListLight - 91 bytes
 
 // 0x00000001409D4B80
 // sub_00000001409D4B80 - 62 bytes
 
 // 0x00000001409D4BD0
-// sub_00000001409D4BD0 - 640 bytes
+// SKILLS_AddSkill - 640 bytes
 
 // 0x00000001409D4E60
 // sub_00000001409D4E60 - 68 bytes
 
 // 0x00000001409D4EB0
-// sub_00000001409D4EB0 - 448 bytes
+// SKILLS_AssignSkill - 448 bytes
 
 // 0x00000001409D5080
-// sub_00000001409D5080 - 201 bytes
+// SKILLS_GetSkillInfo - 201 bytes
 
 // 0x00000001409D5150
-// sub_00000001409D5150 - 119 bytes
+// SKILLS_SetCharges - 119 bytes
 
 // 0x00000001409D51D0
-// sub_00000001409D51D0 - 79 bytes
+// SkillsGetItemId - 79 bytes
 
 // 0x00000001409D5230
 // sub_00000001409D5230 - 140 bytes
 
 // 0x00000001409D52D0
-// sub_00000001409D52D0 - 226 bytes
+// SKILLS_SetLeftActiveSkill - 226 bytes
 
 // 0x00000001409D53C0
-// sub_00000001409D53C0 - 226 bytes
+// SKILLS_SetRightActiveSkill - 226 bytes
 
 // 0x00000001409D54B0
 // sub_00000001409D54B0 - 79 bytes
 
 // 0x00000001409D5510
-// sub_00000001409D5510 - 393 bytes
+// SKILLS_GetSeqNumFromSkill - 393 bytes
 
 // 0x00000001409D56A0
-// sub_00000001409D56A0 - 518 bytes
+// SKILLS_GetUseState - 518 bytes
 
 // 0x00000001409D58B0
 // sub_00000001409D58B0 - 360 bytes
 
 // 0x00000001409D5A20
-// sub_00000001409D5A20 - 102 bytes
+// SKILLS_GetSkillsTxtRecordFromSkill - 102 bytes
 
 // 0x00000001409D5A90
 // sub_00000001409D5A90 - 65 bytes
 
 // 0x00000001409D5AE0
-// sub_00000001409D5AE0 - 294 bytes
+// SkillsGetLevel - 294 bytes
 
 // 0x00000001409D5C10
 // sub_00000001409D5C10 - 79 bytes
@@ -100,10 +115,10 @@
 // sub_00000001409D5D90 - 95 bytes
 
 // 0x00000001409D5E00
-// sub_00000001409D5E00 - 164 bytes
+// SKILLS_SetSkillMode - 164 bytes
 
 // 0x00000001409D5EB0
-// sub_00000001409D5EB0 - 91 bytes
+// SKILLS_GetSkillMode - 91 bytes
 
 // 0x00000001409D5F20
 // sub_00000001409D5F20 - 87 bytes
@@ -130,40 +145,40 @@
 // sub_00000001409D63C0 - 63 bytes
 
 // 0x00000001409D6410
-// sub_00000001409D6410 - 133 bytes
+// SKILLS_GetRequiredLevelBasedOnCurrent - 133 bytes
 
 // 0x00000001409D64A0
-// sub_00000001409D64A0 - 676 bytes
+// SKILLS_CheckRequiredSkills - 676 bytes
 
 // 0x00000001409D6750
-// sub_00000001409D6750 - 339 bytes
+// SKILLS_CheckRequiredAttributes - 339 bytes
 
 // 0x00000001409D68B0
-// sub_00000001409D68B0 - 164 bytes
+// SKILLS_GetToHitFactor - 164 bytes
 
 // 0x00000001409D6960
 // sub_00000001409D6960 - 69 bytes
 
 // 0x00000001409D69B0
-// sub_00000001409D69B0 - 113 bytes
+// SKILLS_GetManaCosts - 113 bytes
 
 // 0x00000001409D6A30
-// sub_00000001409D6A30 - 232 bytes
+// SKILLS_CalculateMasteryBonus - 232 bytes
 
 // 0x00000001409D6B20
-// sub_00000001409D6B20 - 534 bytes
+// SKILLS_GetMinPhysDamage - 534 bytes
 
 // 0x00000001409D6D40
-// sub_00000001409D6D40 - 531 bytes
+// SKILLS_GetMaxPhysDamage - 531 bytes
 
 // 0x00000001409D6F60
-// sub_00000001409D6F60 - 375 bytes
+// SKILLS_GetMinElemDamage - 375 bytes
 
 // 0x00000001409D70E0
-// sub_00000001409D70E0 - 337 bytes
+// SKILLS_GetMaxElemDamage - 337 bytes
 
 // 0x00000001409D7240
-// sub_00000001409D7240 - 392 bytes
+// SKILLS_GetElementalLength - 392 bytes
 
 // 0x00000001409D73D0
 // sub_00000001409D73D0 - 324 bytes
@@ -172,7 +187,7 @@
 // sub_00000001409D7520 - 324 bytes
 
 // 0x00000001409D7680
-// sub_00000001409D7680 - 91 bytes
+// SKILLS_GetClassIdFromSkillId - 91 bytes
 
 // 0x00000001409D76F0
 // sub_00000001409D76F0 - 127 bytes
@@ -190,10 +205,10 @@
 // sub_00000001409D7940 - 579 bytes
 
 // 0x00000001409D7B90
-// sub_00000001409D7B90 - 124 bytes
+// SKILLS_GetSkillRange - 124 bytes
 
 // 0x00000001409D7C20
-// sub_00000001409D7C20 - 123 bytes
+// SkillsCheckRaisableCorpse - 123 bytes
 
 // 0x00000001409D7CB0
 // sub_00000001409D7CB0 - 57 bytes
@@ -205,16 +220,16 @@
 // sub_00000001409D7D60 - 48 bytes
 
 // 0x00000001409D7DD0
-// sub_00000001409D7DD0 - 638 bytes
+// SKILLS_GetWeaponMasteryBonus - 638 bytes
 
 // 0x00000001409D8060
 // sub_00000001409D8060 - 700 bytes
 
 // 0x00000001409D8330
-// sub_00000001409D8330 - 110 bytes
+// SKILLS_TestLine - 110 bytes
 
 // 0x00000001409D83B0
-// sub_00000001409D83B0 - 111 bytes
+// SKILLS_TestLineToUnit - 111 bytes
 
 // 0x00000001409D8430
 // sub_00000001409D8430 - 290 bytes
@@ -226,7 +241,7 @@
 // sub_00000001409D8800 - 60 bytes
 
 // 0x00000001409D8850
-// sub_00000001409D8850 - 192 bytes
+// SKILLS_GetShiftedManaCosts - 192 bytes
 
 // 0x00000001409D8920
 // sub_00000001409D8920 - 24 bytes
@@ -268,7 +283,7 @@
 // sub_00000001409D94A0 - 116 bytes
 
 // 0x00000001409D9520
-// sub_00000001409D9520 - 964 bytes
+// SKILLS_CheckIfCanLeapTo - 964 bytes
 
 // 0x00000001409D98F0
 // sub_00000001409D98F0 - 958 bytes
@@ -289,13 +304,13 @@
 // sub_00000001409D9F80 - 16 bytes
 
 // 0x00000001409D9FA0
-// sub_00000001409D9FA0 - 264 bytes
+// SKILLS_RemoveTransformStatesFromShapeshiftedUnit - 264 bytes
 
 // 0x00000001409DA110
-// sub_00000001409DA110 - 192 bytes
+// SKILLS_GetShapeshiftedAttackRate - 192 bytes
 
 // 0x00000001409DA1E0
-// sub_00000001409DA1E0 - 229 bytes
+// SKILLS_GetConcentrationDamageBonus - 229 bytes
 
 // 0x00000001409DA2D0
 // sub_00000001409DA2D0 - 10 bytes
@@ -304,16 +319,16 @@
 // sub_00000001409DA2F0 - 261 bytes
 
 // 0x00000001409DA400
-// sub_00000001409DA400 - 330 bytes
+// SKILLS_GetClassSkillId - 330 bytes
 
 // 0x00000001409DA550
-// sub_00000001409DA550 - 157 bytes
+// SKILLS_GetPlayerSkillCount - 157 bytes
 
 // 0x00000001409DA600
 // sub_00000001409DA600 - 7680 bytes
 
 // 0x00000001409DC410
-// sub_00000001409DC410 - 1082 bytes
+// SKILLS_CalculateKickDamage - 1082 bytes
 
 // 0x00000001409DC850
 // sub_00000001409DC850 - 123 bytes
@@ -364,13 +379,13 @@
 // sub_00000001409DDA70 - 186 bytes
 
 // 0x00000001409DDB30
-// sub_00000001409DDB30 - 292 bytes
+// SKILLS_GetHighestLevelSkillFromSkillId - 292 bytes
 
 // 0x00000001409DDC60
-// sub_00000001409DDC60 - 1040 bytes
+// sSkillsRemoveSkill - 1040 bytes
 
 // 0x00000001409DE080
-// sub_00000001409DE080 - 929 bytes
+// SKILLS_UpdateChargedSkill - 929 bytes
 
 // 0x00000001409DE430
 // sub_00000001409DE430 - 91 bytes
@@ -379,10 +394,10 @@
 // sub_00000001409DE4A0 - 81 bytes
 
 // 0x00000001409DE500
-// sub_00000001409DE500 - 921 bytes
+// SKILLS_CheckSkillQuantity - 921 bytes
 
 // 0x00000001409DE8A0
-// sub_00000001409DE8A0 - 410 bytes
+// SKILLS_HasChargesLeft - 410 bytes
 
 // 0x00000001409DEA40
 // sub_00000001409DEA40 - 1047 bytes
@@ -400,7 +415,7 @@
 // sub_00000001409DF000 - 137 bytes
 
 // 0x00000001409DF090
-// sub_00000001409DF090 - 553 bytes
+// SKILLS_CheckSkillDelay - 553 bytes
 
 // 0x00000001409DF300
 // sub_00000001409DF300 - 150 bytes
@@ -427,7 +442,7 @@
 // sub_00000001409DFBF0 - 198 bytes
 
 // 0x00000001409DFCC0
-// sub_00000001409DFCC0 - 109 bytes
+// SKILLS_IsPointOutsideTown - 109 bytes
 
 // 0x00000001409E2C60
 // sub_00000001409E2C60 - 70 bytes
@@ -518,3 +533,36 @@
 
 // 0x00000001409E4A70
 // sub_00000001409E4A70 - 48 bytes
+
+// 0x00000001409E5DA0
+// DataTablesGetNumItemTypes - 45 bytes
+
+// 0x00000001409E5DE0
+// sub_00000001409E5DE0 - 45 bytes
+
+// 0x00000001409E5E20
+// sub_00000001409E5E20 - 203 bytes
+
+// 0x00000001409E6060
+// sub_00000001409E6060 - 69 bytes
+
+// 0x00000001409E60C0
+// sub_00000001409E60C0 - 116 bytes
+
+// 0x00000001409E6160
+// sub_00000001409E6160 - 69 bytes
+
+// 0x00000001409E61C0
+// sub_00000001409E61C0 - 69 bytes
+
+// 0x00000001409E6220
+// sub_00000001409E6220 - 116 bytes
+
+// 0x00000001409E62C0
+// sub_00000001409E62C0 - 116 bytes
+
+// 0x00000001409E6360
+// sub_00000001409E6360 - 234 bytes
+
+// 0x00000001409E71A0
+// sub_00000001409E71A0 - 63 bytes

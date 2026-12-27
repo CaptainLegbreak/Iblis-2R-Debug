@@ -1,5 +1,5 @@
 // Source/BlizzardLibs/lib/Base/src/Service.cpp
-// D2R 91923 Debug - 23 functions, 6,214 bytes
+// D2R 91923 Debug - 25 functions, 6,356 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -42,9 +42,6 @@
 // 0x000000014503F620
 // sub_000000014503F620 - 106 bytes
 
-// 0x0000000145040D40
-// sub_0000000145040D40 - 83 bytes
-
 // 0x0000000145040DE0
 // sub_0000000145040DE0 - 187 bytes
 
@@ -71,3 +68,12 @@
 
 // 0x0000000145042410
 // sub_0000000145042410 - 471 bytes
+
+// 0x0000000145042780
+// sub_0000000145042780 - 78 bytes
+
+// 0x0000000145043730
+// sub_0000000145043730 - 30 bytes
+
+// 0x0000000145043980
+// sub_0000000145043980 - 117 bytes

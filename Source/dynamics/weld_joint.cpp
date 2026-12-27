@@ -1,0 +1,25 @@
+// Source/dynamics/weld_joint.cpp
+// D2R 91923 Debug - 7 functions, 19,067 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014192E520
+// sub_000000014192E520 - 540 bytes
+
+// 0x000000014192E750
+// sub_000000014192E750 - 435 bytes
+
+// 0x000000014192E910
+// sub_000000014192E910 - 8357 bytes
+
+// 0x00000001419309C0
+// sub_00000001419309C0 - 2660 bytes
+
+// 0x0000000141931430
+// sub_0000000141931430 - 4263 bytes
+
+// 0x0000000141932610
+// sub_0000000141932610 - 1583 bytes
+
+// 0x0000000141932C50
+// sub_0000000141932C50 - 1229 bytes

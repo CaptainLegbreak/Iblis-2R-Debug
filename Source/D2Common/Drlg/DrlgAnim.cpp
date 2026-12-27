@@ -1,7 +1,28 @@
 // Source/D2Common/Drlg/DrlgAnim.cpp
-// D2R 91923 Debug - 2 functions, 215 bytes
+// D2R 91923 Debug - 9 functions, 4,477 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140B50960
+// sub_0000000140B50960 - 200 bytes
+
+// 0x0000000140B50A30
+// sub_0000000140B50A30 - 392 bytes
+
+// 0x0000000140B50BC0
+// sub_0000000140B50BC0 - 919 bytes
+
+// 0x0000000140B50F60
+// sub_0000000140B50F60 - 506 bytes
+
+// 0x0000000140B51160
+// sub_0000000140B51160 - 365 bytes
+
+// 0x0000000140B512E0
+// sub_0000000140B512E0 - 1802 bytes
+
+// 0x0000000140B51FA0
+// sub_0000000140B51FA0 - 78 bytes
 
 // 0x0000000140B520E0
 // sub_0000000140B520E0 - 114 bytes

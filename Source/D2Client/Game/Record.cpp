@@ -1,7 +1,25 @@
 // Source/D2Client/Game/Record.cpp
-// D2R 91923 Debug - 3 functions, 845 bytes
+// D2R 91923 Debug - 9 functions, 2,367 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001403F56D0
+// sub_00000001403F56D0 - 414 bytes
+
+// 0x00000001403F5880
+// sub_00000001403F5880 - 406 bytes
+
+// 0x00000001403F5A20
+// sub_00000001403F5A20 - 168 bytes
+
+// 0x00000001403F5AD0
+// sub_00000001403F5AD0 - 56 bytes
+
+// 0x00000001403F5BB0
+// sub_00000001403F5BB0 - 138 bytes
+
+// 0x00000001403F5C40
+// sub_00000001403F5C40 - 340 bytes
 
 // 0x00000001403F5DA0
 // sub_00000001403F5DA0 - 549 bytes

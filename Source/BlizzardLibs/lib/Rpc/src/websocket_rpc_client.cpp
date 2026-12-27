@@ -1,7 +1,22 @@
 // Source/BlizzardLibs/lib/Rpc/src/websocket_rpc_client.cpp
-// D2R 91923 Debug - 29 functions, 9,198 bytes
+// D2R 91923 Debug - 37 functions, 13,002 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001451CCD10
+// sub_00000001451CCD10 - 2107 bytes
+
+// 0x00000001451CD560
+// sub_00000001451CD560 - 496 bytes
+
+// 0x00000001451CD760
+// sub_00000001451CD760 - 126 bytes
+
+// 0x00000001451CD7F0
+// sub_00000001451CD7F0 - 190 bytes
+
+// 0x00000001451CD8C0
+// sub_00000001451CD8C0 - 226 bytes
 
 // 0x00000001451CD9B0
 // sub_00000001451CD9B0 - 1150 bytes
@@ -89,3 +104,12 @@
 
 // 0x00000001451D5C60
 // sub_00000001451D5C60 - 312 bytes
+
+// 0x00000001451D5DF0
+// sub_00000001451D5DF0 - 228 bytes
+
+// 0x00000001451D5F50
+// sub_00000001451D5F50 - 111 bytes
+
+// 0x00000001451D5FE0
+// sub_00000001451D5FE0 - 320 bytes

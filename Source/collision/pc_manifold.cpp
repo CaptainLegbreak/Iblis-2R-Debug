@@ -1,0 +1,28 @@
+// Source/collision/pc_manifold.cpp
+// D2R 91923 Debug - 8 functions, 9,507 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000141958170
+// sub_0000000141958170 - 1213 bytes
+
+// 0x0000000141958640
+// sub_0000000141958640 - 3011 bytes
+
+// 0x0000000141959210
+// sub_0000000141959210 - 439 bytes
+
+// 0x00000001419593D0
+// sub_00000001419593D0 - 896 bytes
+
+// 0x0000000141959760
+// sub_0000000141959760 - 442 bytes
+
+// 0x0000000141959920
+// sub_0000000141959920 - 1849 bytes
+
+// 0x000000014195A060
+// sub_000000014195A060 - 1604 bytes
+
+// 0x000000014195B130
+// sub_000000014195B130 - 53 bytes

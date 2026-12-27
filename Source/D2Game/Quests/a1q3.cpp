@@ -13,52 +13,52 @@
 // sub_0000000140F141B0 - 140 bytes
 
 // 0x0000000140F16FD0
-// sub_0000000140F16FD0 - 243 bytes
+// ACT1Q3_Callback02_NpcDeactivate - 243 bytes
 
 // 0x0000000140F170D0
-// sub_0000000140F170D0 - 162 bytes
+// ACT1Q3_UnitIterate_SetPrimaryGoalDone - 162 bytes
 
 // 0x0000000140F17180
-// sub_0000000140F17180 - 863 bytes
+// ACT1Q3_Callback11_ScrollMessage - 863 bytes
 
 // 0x0000000140F174F0
-// sub_0000000140F174F0 - 398 bytes
+// ACT1Q3_Callback00_NpcActivate - 398 bytes
 
 // 0x0000000140F17690
-// sub_0000000140F17690 - 340 bytes
+// ACT1Q3_Callback03_ChangedLevel - 340 bytes
 
 // 0x0000000140F177F0
-// sub_0000000140F177F0 - 277 bytes
+// ACT1Q3_ResetMalus - 277 bytes
 
 // 0x0000000140F17910
-// sub_0000000140F17910 - 168 bytes
+// ACT1Q3_Callback04_ItemPickedUp - 168 bytes
 
 // 0x0000000140F179C0
-// sub_0000000140F179C0 - 15 bytes
+// ACT1Q3_SetLastStateTwo - 15 bytes
 
 // 0x0000000140F179E0
 // sub_0000000140F179E0 - 351 bytes
 
 // 0x0000000140F17B50
-// sub_0000000140F17B50 - 181 bytes
+// ACT1Q3_Callback09_PlayerDroppedWithQuestItem - 181 bytes
 
 // 0x0000000140F17C10
-// sub_0000000140F17C10 - 86 bytes
+// ACT1Q3_Callback10_PlayerLeavesGame - 86 bytes
 
 // 0x0000000140F17C70
-// sub_0000000140F17C70 - 120 bytes
+// ACT1Q3_Callback06_MalusRemoved - 120 bytes
 
 // 0x0000000140F17CF0
-// sub_0000000140F17CF0 - 178 bytes
+// ACT1Q3_ActiveFilterCallback - 178 bytes
 
 // 0x0000000140F17DB0
-// sub_0000000140F17DB0 - 104 bytes
+// ACT1Q3_UnitIterate_CheckForMalus - 104 bytes
 
 // 0x0000000140F17E20
-// sub_0000000140F17E20 - 171 bytes
+// ACT1Q3_HasHoradricMalus - 171 bytes
 
 // 0x0000000140F17EE0
-// sub_0000000140F17EE0 - 378 bytes
+// ACT1Q3_StatusFilterCallback - 378 bytes
 
 // 0x0000000140F18060
 // sub_0000000140F18060 - 171 bytes

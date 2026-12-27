@@ -1,0 +1,43 @@
+// Source/Packages/bc/src/thread.win32.cpp
+// D2R 91923 Debug - 13 functions, 1,936 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014378F7B0
+// sub_000000014378F7B0 - 238 bytes
+
+// 0x000000014378F8B0
+// sub_000000014378F8B0 - 125 bytes
+
+// 0x000000014378F940
+// bcDetachThread - 51 bytes
+
+// 0x000000014378F9C0
+// sub_000000014378F9C0 - 30 bytes
+
+// 0x000000014378F9F0
+// sub_000000014378F9F0 - 17 bytes
+
+// 0x000000014378FA70
+// sub_000000014378FA70 - 300 bytes
+
+// 0x000000014378FC30
+// sub_000000014378FC30 - 129 bytes
+
+// 0x000000014378FCC0
+// sub_000000014378FCC0 - 211 bytes
+
+// 0x000000014378FDA0
+// sub_000000014378FDA0 - 213 bytes
+
+// 0x000000014378FE80
+// sub_000000014378FE80 - 96 bytes
+
+// 0x000000014378FEF0
+// sub_000000014378FEF0 - 160 bytes
+
+// 0x000000014378FFA0
+// sub_000000014378FFA0 - 169 bytes
+
+// 0x0000000143790050
+// sub_0000000143790050 - 197 bytes

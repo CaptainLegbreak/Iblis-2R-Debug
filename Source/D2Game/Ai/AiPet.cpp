@@ -1,7 +1,19 @@
 // Source/D2Game/Ai/AiPet.cpp
-// D2R 91923 Debug - 73 functions, 37,031 bytes
+// D2R 91923 Debug - 79 functions, 39,417 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140EFE7C0
+// sub_0000000140EFE7C0 - 602 bytes
+
+// 0x0000000140EFEA20
+// sub_0000000140EFEA20 - 725 bytes
+
+// 0x0000000140EFED00
+// sub_0000000140EFED00 - 799 bytes
+
+// 0x0000000140EFF030
+// sub_0000000140EFF030 - 147 bytes
 
 // 0x0000000140EFF0D0
 // sub_0000000140EFF0D0 - 254 bytes
@@ -221,3 +233,9 @@
 
 // 0x0000000140F0D390
 // sub_0000000140F0D390 - 122 bytes
+
+// 0x0000000140F0E250
+// sub_0000000140F0E250 - 89 bytes
+
+// 0x0000000140F0EFB0
+// sub_0000000140F0EFB0 - 24 bytes

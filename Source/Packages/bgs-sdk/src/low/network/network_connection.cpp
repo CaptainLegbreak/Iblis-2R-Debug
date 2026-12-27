@@ -1,5 +1,5 @@
 // Source/Packages/bgs-sdk/src/low/network/network_connection.cpp
-// D2R 91923 Debug - 37 functions, 10,424 bytes
+// D2R 91923 Debug - 40 functions, 11,456 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -113,3 +113,12 @@
 
 // 0x0000000144B43250
 // sub_0000000144B43250 - 182 bytes
+
+// 0x0000000144B44E60
+// sub_0000000144B44E60 - 174 bytes
+
+// 0x0000000144B44F20
+// sub_0000000144B44F20 - 720 bytes
+
+// 0x0000000144B45320
+// sub_0000000144B45320 - 138 bytes

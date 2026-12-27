@@ -16,13 +16,13 @@
 // sub_0000000140B534A0 - 130 bytes
 
 // 0x0000000140B53530
-// sub_0000000140B53530 - 92 bytes
+// DATATBLS_HashAnimDataName - 92 bytes
 
 // 0x0000000140B535A0
-// sub_0000000140B535A0 - 216 bytes
+// DATATBLS_AreAnimDataNamesEqual - 216 bytes
 
 // 0x0000000140B53680
-// sub_0000000140B53680 - 302 bytes
+// DATATBLS_GetAnimDataRecordFromPath - 302 bytes
 
 // 0x0000000140B537C0
 // sub_0000000140B537C0 - 573 bytes

@@ -1,5 +1,5 @@
 // Source/D2Game/Inventory/InvMode.cpp
-// D2R 91923 Debug - 13 functions, 5,753 bytes
+// D2R 91923 Debug - 14 functions, 5,830 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -22,7 +22,7 @@
 // sub_0000000140DD9FE0 - 373 bytes
 
 // 0x0000000140DDA160
-// sub_0000000140DDA160 - 2506 bytes
+// INVMODE_SendItemToClient - 2506 bytes
 
 // 0x0000000140DDB030
 // sub_0000000140DDB030 - 85 bytes
@@ -41,3 +41,6 @@
 
 // 0x0000000140DDB5A0
 // sub_0000000140DDB5A0 - 65 bytes
+
+// 0x0000000140DDB6A0
+// sub_0000000140DDB6A0 - 77 bytes

@@ -1,10 +1,10 @@
 // Source/D2Prism/D2PrismVideo.cpp
-// D2R 91923 Debug - 11 functions, 3,086 bytes
+// D2R 91923 Debug - 14 functions, 3,144 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
 // 0x000000014103C9B0
-// sub_000000014103C9B0 - 326 bytes
+// PrismStartCutscene - 326 bytes
 
 // 0x000000014103CB00
 // sub_000000014103CB00 - 114 bytes
@@ -13,7 +13,7 @@
 // sub_000000014103CB80 - 1230 bytes
 
 // 0x000000014103D0A0
-// sub_000000014103D0A0 - 144 bytes
+// PrismFinishCutscene - 144 bytes
 
 // 0x000000014103D140
 // sub_000000014103D140 - 50 bytes
@@ -35,3 +35,12 @@
 
 // 0x000000014103DCB0
 // sub_000000014103DCB0 - 101 bytes
+
+// 0x000000014103E030
+// sub_000000014103E030 - 17 bytes
+
+// 0x000000014103E050
+// sub_000000014103E050 - 15 bytes
+
+// 0x000000014103E140
+// sub_000000014103E140 - 26 bytes

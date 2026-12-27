@@ -1,10 +1,22 @@
 // Source/D2Game/Objects/Objects.cpp
-// D2R 91923 Debug - 62 functions, 24,207 bytes
+// D2R 91923 Debug - 67 functions, 26,560 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
+// 0x0000000140D8EE70
+// sub_0000000140D8EE70 - 964 bytes
+
+// 0x0000000140D8F240
+// sub_0000000140D8F240 - 221 bytes
+
+// 0x0000000140D8F350
+// sub_0000000140D8F350 - 517 bytes
+
+// 0x0000000140D8F560
+// sub_0000000140D8F560 - 119 bytes
+
 // 0x0000000140D8F5E0
-// sub_0000000140D8F5E0 - 813 bytes
+// OBJECTS_InitHandler - 813 bytes
 
 // 0x0000000140D8F920
 // sub_0000000140D8F920 - 127 bytes
@@ -13,7 +25,7 @@
 // sub_0000000140D8F9B0 - 90 bytes
 
 // 0x0000000140D8FA10
-// sub_0000000140D8FA10 - 29 bytes
+// OBJECTS_GetRegenerateMax - 29 bytes
 
 // 0x0000000140D8FA40
 // sub_0000000140D8FA40 - 53 bytes
@@ -55,10 +67,10 @@
 // sub_0000000140D919D0 - 158 bytes
 
 // 0x0000000140D91A80
-// sub_0000000140D91A80 - 195 bytes
+// OBJECTS_InitFunction10_Unused - 195 bytes
 
 // 0x0000000140D91B50
-// sub_0000000140D91B50 - 513 bytes
+// OBJECTS_InitFunction01_Shrine - 513 bytes
 
 // 0x0000000140D91D60
 // sub_0000000140D91D60 - 61 bytes
@@ -70,37 +82,37 @@
 // sub_0000000140D91E10 - 180 bytes
 
 // 0x0000000140D91ED0
-// sub_0000000140D91ED0 - 203 bytes
+// OBJECTS_InitFunction02_Urn - 203 bytes
 
 // 0x0000000140D91FB0
-// sub_0000000140D91FB0 - 76 bytes
+// OBJECTS_InitFunction27_GooPile - 76 bytes
 
 // 0x0000000140D92010
 // sub_0000000140D92010 - 360 bytes
 
 // 0x0000000140D92180
-// sub_0000000140D92180 - 283 bytes
+// OBJECTS_InitFunction03_Chest - 283 bytes
 
 // 0x0000000140D922B0
-// sub_0000000140D922B0 - 40 bytes
+// OBJECTS_InitFunction57_SparklyChest - 40 bytes
 
 // 0x0000000140D922E0
-// sub_0000000140D922E0 - 1135 bytes
+// OBJECTS_InitFunction12_PermanentPortal - 1135 bytes
 
 // 0x0000000140D92760
 // sub_0000000140D92760 - 322 bytes
 
 // 0x0000000140D928B0
-// sub_0000000140D928B0 - 33 bytes
+// OBJECTS_InitFunction08_Torch - 33 bytes
 
 // 0x0000000140D92910
-// sub_0000000140D92910 - 33 bytes
+// OBJECTS_SetOperatingMode - 33 bytes
 
 // 0x0000000140D92950
-// sub_0000000140D92950 - 72 bytes
+// OBJECTS_InitFunction34_HellBrazierFire - 72 bytes
 
 // 0x0000000140D929A0
-// sub_0000000140D929A0 - 124 bytes
+// OBJECTS_InitFunction51_TrappedSoul - 124 bytes
 
 // 0x0000000140D92A30
 // sub_0000000140D92A30 - 1222 bytes
@@ -133,10 +145,10 @@
 // sub_0000000140D93B10 - 391 bytes
 
 // 0x0000000140D93CE0
-// sub_0000000140D93CE0 - 368 bytes
+// OBJECTS_CanPlaceObjectWithClearance - 368 bytes
 
 // 0x0000000140D93E60
-// sub_0000000140D93E60 - 294 bytes
+// OBJECTS_CanPlaceObject - 294 bytes
 
 // 0x0000000140D93F90
 // sub_0000000140D93F90 - 618 bytes
@@ -145,19 +157,19 @@
 // sub_0000000140D94200 - 704 bytes
 
 // 0x0000000140D944D0
-// sub_0000000140D944D0 - 974 bytes
+// OBJECTS_SpawnObjectInRoomWithCallback - 974 bytes
 
 // 0x0000000140D948B0
-// sub_0000000140D948B0 - 228 bytes
+// OBJECTS_SpawnFliesOnCorpse - 228 bytes
 
 // 0x0000000140D949A0
 // sub_0000000140D949A0 - 144 bytes
 
 // 0x0000000140D94A60
-// sub_0000000140D94A60 - 528 bytes
+// OBJECTS_SpawnBarrel - 528 bytes
 
 // 0x0000000140D94C80
-// sub_0000000140D94C80 - 346 bytes
+// OBJECTS_SpawnRandomItemGrid - 346 bytes
 
 // 0x0000000140D94DE0
 // sub_0000000140D94DE0 - 52 bytes
@@ -166,13 +178,13 @@
 // sub_0000000140D94E20 - 55 bytes
 
 // 0x0000000140D94E60
-// sub_0000000140D94E60 - 959 bytes
+// OBJECTS_SpawnArmorStandOrWeaponRack - 959 bytes
 
 // 0x0000000140D95230
-// sub_0000000140D95230 - 571 bytes
+// OBJECTS_PopulateRoomTheme - 571 bytes
 
 // 0x0000000140D95480
-// sub_0000000140D95480 - 406 bytes
+// OBJECTS_CanPopulateRoom - 406 bytes
 
 // 0x0000000140D97020
 // sub_0000000140D97020 - 60 bytes
@@ -188,3 +200,6 @@
 
 // 0x0000000140D97840
 // sub_0000000140D97840 - 274 bytes
+
+// 0x0000000140D98B20
+// sub_0000000140D98B20 - 532 bytes

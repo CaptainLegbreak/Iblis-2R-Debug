@@ -1,7 +1,19 @@
 // Source/D2Client/Game/Env.cpp
-// D2R 91923 Debug - 30 functions, 10,620 bytes
+// D2R 91923 Debug - 35 functions, 12,016 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001404913D0
+// sub_00000001404913D0 - 736 bytes
+
+// 0x00000001404916D0
+// sub_00000001404916D0 - 98 bytes
+
+// 0x0000000140491740
+// sub_0000000140491740 - 105 bytes
+
+// 0x00000001404917B0
+// sub_00000001404917B0 - 401 bytes
 
 // 0x0000000140491950
 // sub_0000000140491950 - 595 bytes
@@ -92,3 +104,6 @@
 
 // 0x0000000140494310
 // sub_0000000140494310 - 784 bytes
+
+// 0x0000000140497D80
+// sub_0000000140497D80 - 56 bytes

@@ -1,7 +1,16 @@
 // Source/D2BGS/Common/ResourcesHandler.cpp
-// D2R 91923 Debug - 16 functions, 3,539 bytes
+// D2R 91923 Debug - 21 functions, 5,082 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000144863030
+// sub_0000000144863030 - 663 bytes
+
+// 0x00000001448632D0
+// sub_00000001448632D0 - 48 bytes
+
+// 0x0000000144863310
+// sub_0000000144863310 - 665 bytes
 
 // 0x0000000144863610
 // sub_0000000144863610 - 773 bytes
@@ -50,3 +59,9 @@
 
 // 0x000000014486A790
 // sub_000000014486A790 - 683 bytes
+
+// 0x000000014486AF00
+// sub_000000014486AF00 - 120 bytes
+
+// 0x000000014486D000
+// sub_000000014486D000 - 47 bytes

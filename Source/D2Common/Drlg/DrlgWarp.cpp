@@ -1,7 +1,10 @@
 // Source/D2Common/Drlg/DrlgWarp.cpp
-// D2R 91923 Debug - 20 functions, 5,487 bytes
+// D2R 91923 Debug - 21 functions, 5,907 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140B395C0
+// sub_0000000140B395C0 - 420 bytes
 
 // 0x0000000140B39770
 // sub_0000000140B39770 - 213 bytes
@@ -16,10 +19,10 @@
 // sub_0000000140B39B50 - 260 bytes
 
 // 0x0000000140B39C60
-// sub_0000000140B39C60 - 297 bytes
+// DRLGWARP_UpdateWarpRoomSelect - 297 bytes
 
 // 0x0000000140B39D90
-// sub_0000000140B39D90 - 297 bytes
+// DRLGWARP_UpdateWarpRoomDeselect - 297 bytes
 
 // 0x0000000140B39EC0
 // sub_0000000140B39EC0 - 165 bytes

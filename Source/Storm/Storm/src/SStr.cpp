@@ -1,0 +1,118 @@
+// Source/Storm/Storm/src/SStr.cpp
+// D2R 91923 Debug - 38 functions, 14,361 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001437DC6F0
+// sub_00000001437DC6F0 - 146 bytes
+
+// 0x00000001437DC790
+// sub_00000001437DC790 - 92 bytes
+
+// 0x00000001437DC800
+// sub_00000001437DC800 - 198 bytes
+
+// 0x00000001437DC9A0
+// sub_00000001437DC9A0 - 485 bytes
+
+// 0x00000001437DCB90
+// SStrCmpUTF8I - 147 bytes
+
+// 0x00000001437DCC30
+// SStrSortUTF8I - 232 bytes
+
+// 0x00000001437DCD20
+// sub_00000001437DCD20 - 144 bytes
+
+// 0x00000001437DCDC0
+// sub_00000001437DCDC0 - 180 bytes
+
+// 0x00000001437DCE80
+// sub_00000001437DCE80 - 153 bytes
+
+// 0x00000001437DCF20
+// SStrPrintf - 222 bytes
+
+// 0x00000001437DD010
+// SStrVPrintf - 203 bytes
+
+// 0x00000001437DD0F0
+// sub_00000001437DD0F0 - 586 bytes
+
+// 0x00000001437DD340
+// SStrToDouble - 815 bytes
+
+// 0x00000001437DD680
+// SStrToFloat - 819 bytes
+
+// 0x00000001437DD9C0
+// SStrToInt - 250 bytes
+
+// 0x00000001437DDAC0
+// sub_00000001437DDAC0 - 465 bytes
+
+// 0x00000001437DDCA0
+// sub_00000001437DDCA0 - 480 bytes
+
+// 0x00000001437DDE90
+// SStrHexToUint128 - 383 bytes
+
+// 0x00000001437DE020
+// sub_00000001437DE020 - 164 bytes
+
+// 0x00000001437DE0D0
+// sub_00000001437DE0D0 - 158 bytes
+
+// 0x00000001437DE180
+// sub_00000001437DE180 - 743 bytes
+
+// 0x00000001437DE470
+// sub_00000001437DE470 - 466 bytes
+
+// 0x00000001437DE650
+// sub_00000001437DE650 - 504 bytes
+
+// 0x00000001437DE850
+// SStrHashHT - 229 bytes
+
+// 0x00000001437DE940
+// sub_00000001437DE940 - 251 bytes
+
+// 0x00000001437DEB60
+// CheckInitialized - 173 bytes
+
+// 0x00000001437DEC20
+// GetNextTextUpper - 1048 bytes
+
+// 0x00000001437DF040
+// SStrCmpGetNextTextUpper - 1148 bytes
+
+// 0x00000001437DF4D0
+// StripUppercaseAccent - 294 bytes
+
+// 0x00000001437DF600
+// sub_00000001437DF600 - 55 bytes
+
+// 0x00000001437DF640
+// SortUppercaseEquivalent - 478 bytes
+
+// 0x00000001437DF830
+// sub_00000001437DF830 - 169 bytes
+
+// 0x00000001437DF8E0
+// IsDigit - 53 bytes
+
+// 0x00000001437DF920
+// IsHexDigit - 93 bytes
+
+// 0x00000001437DF990
+// sub_00000001437DF990 - 153 bytes
+
+// 0x00000001437DFA30
+// bjhash - 1712 bytes
+
+// 0x00000001437E00F0
+// Int64ToString - 431 bytes
+
+// 0x00000001437E1190
+// sub_00000001437E1190 - 39 bytes

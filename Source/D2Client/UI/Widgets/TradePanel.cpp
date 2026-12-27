@@ -1,7 +1,31 @@
 // Source/D2Client/UI/Widgets/TradePanel.cpp
-// D2R 91923 Debug - 4 functions, 1,892 bytes
+// D2R 91923 Debug - 13 functions, 4,105 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001408F5140
+// TradePanel::Draw - 163 bytes
+
+// 0x00000001408F51F0
+// sub_00000001408F51F0 - 159 bytes
+
+// 0x00000001408F52A0
+// sub_00000001408F52A0 - 539 bytes
+
+// 0x00000001408F54F0
+// sub_00000001408F54F0 - 73 bytes
+
+// 0x00000001408F5540
+// sub_00000001408F5540 - 160 bytes
+
+// 0x00000001408F55F0
+// sub_00000001408F55F0 - 163 bytes
+
+// 0x00000001408F56A0
+// sub_00000001408F56A0 - 725 bytes
+
+// 0x00000001408F5980
+// sub_00000001408F5980 - 147 bytes
 
 // 0x00000001408F5A20
 // sub_00000001408F5A20 - 1310 bytes
@@ -14,3 +38,6 @@
 
 // 0x00000001408F6990
 // sub_00000001408F6990 - 236 bytes
+
+// 0x00000001408F6C50
+// sub_00000001408F6C50 - 84 bytes

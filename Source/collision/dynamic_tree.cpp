@@ -1,7 +1,31 @@
 // Source/collision/dynamic_tree.cpp
-// D2R 91923 Debug - 20 functions, 23,008 bytes
+// D2R 91923 Debug - 29 functions, 27,076 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001418A5690
+// sub_00000001418A5690 - 733 bytes
+
+// 0x00000001418A5980
+// sub_00000001418A5980 - 468 bytes
+
+// 0x00000001418A5B60
+// sub_00000001418A5B60 - 1325 bytes
+
+// 0x00000001418A60A0
+// sub_00000001418A60A0 - 681 bytes
+
+// 0x00000001418A6370
+// sub_00000001418A6370 - 46 bytes
+
+// 0x00000001418A63B0
+// sub_00000001418A63B0 - 267 bytes
+
+// 0x00000001418A64D0
+// sub_00000001418A64D0 - 202 bytes
+
+// 0x00000001418A65A0
+// sub_00000001418A65A0 - 302 bytes
 
 // 0x00000001418A66E0
 // sub_00000001418A66E0 - 1016 bytes
@@ -62,3 +86,6 @@
 
 // 0x00000001418ADC10
 // sub_00000001418ADC10 - 394 bytes
+
+// 0x00000001418AF400
+// sub_00000001418AF400 - 44 bytes

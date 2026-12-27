@@ -1,7 +1,16 @@
 // Source/D2Client/Game/PalShift.cpp
-// D2R 91923 Debug - 14 functions, 2,651 bytes
+// D2R 91923 Debug - 20 functions, 4,246 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140498730
+// sub_0000000140498730 - 281 bytes
+
+// 0x0000000140498850
+// sub_0000000140498850 - 388 bytes
+
+// 0x00000001404989E0
+// sub_00000001404989E0 - 440 bytes
 
 // 0x0000000140498BA0
 // PalShiftGetMonsterTable - 1084 bytes
@@ -44,3 +53,12 @@
 
 // 0x000000014049A510
 // sub_000000014049A510 - 92 bytes
+
+// 0x000000014049A650
+// sub_000000014049A650 - 261 bytes
+
+// 0x000000014049A890
+// sub_000000014049A890 - 207 bytes
+
+// 0x000000014049AAE0
+// sub_000000014049AAE0 - 18 bytes

@@ -1,7 +1,10 @@
 // Source/D2Entity/unit.cpp
-// D2R 91923 Debug - 31 functions, 10,398 bytes
+// D2R 91923 Debug - 33 functions, 11,106 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001417B0070
+// UnitDefinition::PostDeserializationInitialize - 661 bytes
 
 // 0x00000001417B0310
 // sub_00000001417B0310 - 215 bytes
@@ -95,3 +98,6 @@
 
 // 0x00000001417BAA00
 // sub_00000001417BAA00 - 638 bytes
+
+// 0x00000001417BAFC0
+// sub_00000001417BAFC0 - 47 bytes

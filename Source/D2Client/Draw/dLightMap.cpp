@@ -1,22 +1,34 @@
 // Source/D2Client/Draw/dLightMap.cpp
-// D2R 91923 Debug - 38 functions, 12,921 bytes
+// D2R 91923 Debug - 44 functions, 13,946 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
+// 0x0000000140468670
+// sub_0000000140468670 - 76 bytes
+
+// 0x00000001404686D0
+// sub_00000001404686D0 - 108 bytes
+
+// 0x0000000140468750
+// sub_0000000140468750 - 116 bytes
+
+// 0x00000001404687D0
+// sub_00000001404687D0 - 581 bytes
+
 // 0x0000000140468A20
-// sub_0000000140468A20 - 488 bytes
+// DLIGHTMAP_MakeLightEntry - 488 bytes
 
 // 0x0000000140468C10
-// sub_0000000140468C10 - 247 bytes
+// DLIGHTMAP_ReleaseLight - 247 bytes
 
 // 0x0000000140468D10
-// sub_0000000140468D10 - 154 bytes
+// DLIGHTMAP_SetLightSize - 154 bytes
 
 // 0x0000000140468DB0
-// sub_0000000140468DB0 - 274 bytes
+// DLIGHTMAP_ResetLightSize - 274 bytes
 
 // 0x0000000140468ED0
-// sub_0000000140468ED0 - 70 bytes
+// DLIGHTMAP_GetLightSize - 70 bytes
 
 // 0x0000000140468F20
 // sub_0000000140468F20 - 6 bytes
@@ -34,7 +46,7 @@
 // sub_00000001404690B0 - 397 bytes
 
 // 0x0000000140469250
-// sub_0000000140469250 - 366 bytes
+// SCMD_GetRoomLight - 366 bytes
 
 // 0x00000001404693D0
 // sub_00000001404693D0 - 111 bytes
@@ -49,46 +61,46 @@
 // sub_00000001404697B0 - 85 bytes
 
 // 0x0000000140469850
-// sub_0000000140469850 - 234 bytes
+// DLIGHTMAP_FillLightGrid - 234 bytes
 
 // 0x0000000140469940
-// sub_0000000140469940 - 582 bytes
+// DLIGHTMAP_UpdateLightGrid - 582 bytes
 
 // 0x0000000140469B90
-// sub_0000000140469B90 - 492 bytes
+// DLIGHTMAP_AddGridLight - 492 bytes
 
 // 0x0000000140469D90
 // sub_0000000140469D90 - 819 bytes
 
 // 0x000000014046A0D0
-// sub_000000014046A0D0 - 121 bytes
+// DLIGHTMAP_IsCellBlocked - 121 bytes
 
 // 0x000000014046A150
-// sub_000000014046A150 - 310 bytes
+// DLIGHTMAP_BuildOverrideWindow - 310 bytes
 
 // 0x000000014046A290
-// sub_000000014046A290 - 262 bytes
+// DLIGHTMAP_SetupStepDirection - 262 bytes
 
 // 0x000000014046A3A0
-// sub_000000014046A3A0 - 975 bytes
+// DLIGHTMAP_BlendLightCell - 975 bytes
 
 // 0x000000014046A780
-// sub_000000014046A780 - 1819 bytes
+// DLIGHTMAP_AddBlendedAreaLight - 1819 bytes
 
 // 0x000000014046AEB0
-// sub_000000014046AEB0 - 1577 bytes
+// DLIGHTMAP_BuildLightMask - 1577 bytes
 
 // 0x000000014046B4E0
-// sub_000000014046B4E0 - 849 bytes
+// DLIGHTMAP_AddMaskedAreaLight - 849 bytes
 
 // 0x000000014046B840
-// sub_000000014046B840 - 325 bytes
+// DLIGHTMAP_UpdateLight - 325 bytes
 
 // 0x000000014046B990
 // sub_000000014046B990 - 139 bytes
 
 // 0x000000014046BA30
-// sub_000000014046BA30 - 303 bytes
+// DLIGHTMAP_ScanGridCollision - 303 bytes
 
 // 0x000000014046BB70
 // sub_000000014046BB70 - 131 bytes
@@ -116,3 +128,9 @@
 
 // 0x000000014046CED0
 // sub_000000014046CED0 - 145 bytes
+
+// 0x000000014046D000
+// sub_000000014046D000 - 72 bytes
+
+// 0x000000014046D0C0
+// sub_000000014046D0C0 - 72 bytes

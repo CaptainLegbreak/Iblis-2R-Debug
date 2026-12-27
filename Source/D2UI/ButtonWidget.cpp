@@ -1,0 +1,34 @@
+// Source/D2UI/ButtonWidget.cpp
+// D2R 91923 Debug - 10 functions, 5,847 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001415DB2A0
+// sub_00000001415DB2A0 - 3264 bytes
+
+// 0x00000001415DBF90
+// sub_00000001415DBF90 - 1169 bytes
+
+// 0x00000001415DC430
+// sub_00000001415DC430 - 565 bytes
+
+// 0x00000001415DC670
+// sub_00000001415DC670 - 225 bytes
+
+// 0x00000001415DC760
+// sub_00000001415DC760 - 61 bytes
+
+// 0x00000001415DC7B0
+// sub_00000001415DC7B0 - 61 bytes
+
+// 0x00000001415DC800
+// sub_00000001415DC800 - 83 bytes
+
+// 0x00000001415DC860
+// sub_00000001415DC860 - 126 bytes
+
+// 0x00000001415DD660
+// sub_00000001415DD660 - 59 bytes
+
+// 0x00000001415DD740
+// sub_00000001415DD740 - 234 bytes

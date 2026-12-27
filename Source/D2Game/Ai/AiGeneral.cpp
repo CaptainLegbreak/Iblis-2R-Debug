@@ -1,13 +1,28 @@
 // Source/D2Game/Ai/AiGeneral.cpp
-// D2R 91923 Debug - 35 functions, 6,013 bytes
+// D2R 91923 Debug - 41 functions, 6,656 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140CC4310
+// sub_0000000140CC4310 - 124 bytes
+
+// 0x0000000140CC43A0
+// AIGENERAL_SetAiControlParam - 117 bytes
+
+// 0x0000000140CC4420
+// AIGENERAL_GetAiControlParam - 108 bytes
+
+// 0x0000000140CC44A0
+// AIGENERAL_GetMinionOwner - 107 bytes
+
+// 0x0000000140CC4520
+// sub_0000000140CC4520 - 122 bytes
 
 // 0x0000000140CC45A0
 // sub_0000000140CC45A0 - 425 bytes
 
 // 0x0000000140CC4750
-// sub_0000000140CC4750 - 148 bytes
+// AIGENERAL_AllocMinionList - 148 bytes
 
 // 0x0000000140CC47F0
 // sub_0000000140CC47F0 - 225 bytes
@@ -19,10 +34,10 @@
 // sub_0000000140CC4A10 - 88 bytes
 
 // 0x0000000140CC4A70
-// sub_0000000140CC4A70 - 357 bytes
+// AIGENERAL_FreeMinionList - 357 bytes
 
 // 0x0000000140CC4BE0
-// sub_0000000140CC4BE0 - 219 bytes
+// AIGENERAL_GetAiControlInfo - 219 bytes
 
 // 0x0000000140CC4CD0
 // sub_0000000140CC4CD0 - 154 bytes
@@ -70,7 +85,7 @@
 // sub_0000000140CC5540 - 50 bytes
 
 // 0x0000000140CC5580
-// sub_0000000140CC5580 - 184 bytes
+// AIGENERAL_GetAiCommandFromParam - 184 bytes
 
 // 0x0000000140CC5640
 // sub_0000000140CC5640 - 233 bytes
@@ -107,3 +122,6 @@
 
 // 0x0000000140CC7060
 // sub_0000000140CC7060 - 46 bytes
+
+// 0x0000000140CC71A0
+// sub_0000000140CC71A0 - 65 bytes

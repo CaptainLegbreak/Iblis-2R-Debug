@@ -1,31 +1,34 @@
 // Source/D2Game/Items/Items.cpp
-// D2R 91923 Debug - 98 functions, 48,644 bytes
+// D2R 91923 Debug - 102 functions, 49,781 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140C05090
+// ITEMSCreateEx - 661 bytes
 
 // 0x0000000140C05330
 // sub_0000000140C05330 - 234 bytes
 
 // 0x0000000140C05420
-// sub_0000000140C05420 - 220 bytes
+// GameGetActiveRoom - 220 bytes
 
 // 0x0000000140C05510
-// sub_0000000140C05510 - 2560 bytes
+// D2GAME_InitItemStats - 2560 bytes
 
 // 0x0000000140C05F20
-// sub_0000000140C05F20 - 3717 bytes
+// GAME_CreateItemEx - 3717 bytes
 
 // 0x0000000140C06DB0
 // sub_0000000140C06DB0 - 664 bytes
 
 // 0x0000000140C07050
-// sub_0000000140C07050 - 480 bytes
+// D2GAME_CreateItemUnit - 480 bytes
 
 // 0x0000000140C07240
-// sub_0000000140C07240 - 959 bytes
+// D2GAME_DropItemAtUnit - 959 bytes
 
 // 0x0000000140C07610
-// sub_0000000140C07610 - 819 bytes
+// ITEMS_DropRandomItemNearCoordinates - 819 bytes
 
 // 0x0000000140C07950
 // sub_0000000140C07950 - 542 bytes
@@ -79,7 +82,7 @@
 // sub_0000000140C09290 - 15 bytes
 
 // 0x0000000140C09330
-// sub_0000000140C09330 - 371 bytes
+// ITEMS_GetItemLevelForNewItem - 371 bytes
 
 // 0x0000000140C094B0
 // sub_0000000140C094B0 - 851 bytes
@@ -100,7 +103,7 @@
 // sub_0000000140C09C10 - 231 bytes
 
 // 0x0000000140C09D00
-// sub_0000000140C09D00 - 1547 bytes
+// ItemInitGUID - 1547 bytes
 
 // 0x0000000140C0A320
 // sub_0000000140C0A320 - 103 bytes
@@ -112,7 +115,7 @@
 // sub_0000000140C0A440 - 116 bytes
 
 // 0x0000000140C0A4C0
-// sub_0000000140C0A4C0 - 619 bytes
+// ITEMS_DropGoldPiles - 619 bytes
 
 // 0x0000000140C0A740
 // sub_0000000140C0A740 - 196 bytes
@@ -157,82 +160,82 @@
 // sub_0000000140C0CA60 - 636 bytes
 
 // 0x0000000140C0CCF0
-// sub_0000000140C0CCF0 - 999 bytes
+// ITEMS_SelectRandomDropItemId - 999 bytes
 
 // 0x0000000140C0D0E0
-// sub_0000000140C0D0E0 - 270 bytes
+// ITEMS_RollArmorClass - 270 bytes
 
 // 0x0000000140C0D200
-// sub_0000000140C0D200 - 399 bytes
+// ITEMS_SetWeaponDamage - 399 bytes
 
 // 0x0000000140C0D3A0
-// sub_0000000140C0D3A0 - 157 bytes
+// ITEMS_HasUniqueBeenDroppedAlready - 157 bytes
 
 // 0x0000000140C0D450
-// sub_0000000140C0D450 - 401 bytes
+// ITEMS_CanUniqueItemBeDropped - 401 bytes
 
 // 0x0000000140C0D5F0
-// sub_0000000140C0D5F0 - 442 bytes
+// ITEMS_AssignDropMagicAffixes - 442 bytes
 
 // 0x0000000140C0D7B0
-// sub_0000000140C0D7B0 - 2245 bytes
+// ITEMS_RollUniqueItem - 2245 bytes
 
 // 0x0000000140C0E080
-// sub_0000000140C0E080 - 853 bytes
+// ITEMS_AssignCharmAffixes - 853 bytes
 
 // 0x0000000140C0E3E0
-// sub_0000000140C0E3E0 - 855 bytes
+// ITEMS_RollDropSockets - 855 bytes
 
 // 0x0000000140C0E740
-// sub_0000000140C0E740 - 435 bytes
+// ITEMS_MakeEthereal - 435 bytes
 
 // 0x0000000140C0E900
 // sub_0000000140C0E900 - 166 bytes
 
 // 0x0000000140C0E9B0
-// sub_0000000140C0E9B0 - 450 bytes
+// ITEMS_AssignLegacySpecialProperties - 450 bytes
 
 // 0x0000000140C0EB80
-// sub_0000000140C0EB80 - 368 bytes
+// D2GAME_ITEMS_AssignSpecial - 368 bytes
 
 // 0x0000000140C0ED00
-// sub_0000000140C0ED00 - 83 bytes
+// ITEMS_AssignSpecialPropertiesForFormat - 83 bytes
 
 // 0x0000000140C0ED60
 // sub_0000000140C0ED60 - 1448 bytes
 
 // 0x0000000140C0F310
-// sub_0000000140C0F310 - 131 bytes
+// ITEMS_ClearAffixesAndFileIndex - 131 bytes
 
 // 0x0000000140C0F3A0
-// sub_0000000140C0F3A0 - 152 bytes
+// ITEMS_ResetToNormalQuality - 152 bytes
 
 // 0x0000000140C0F440
 // sub_0000000140C0F440 - 196 bytes
 
 // 0x0000000140C0F510
-// sub_0000000140C0F510 - 193 bytes
+// ITEMS_ResetToMagicQuality - 193 bytes
 
 // 0x0000000140C0F5E0
-// sub_0000000140C0F5E0 - 196 bytes
+// ITEMS_ResetToRareQuality - 196 bytes
 
 // 0x0000000140C0F6B0
-// sub_0000000140C0F6B0 - 3392 bytes
+// ITEMMODE_AssignItemQualityAndProperties - 3392 bytes
 
 // 0x0000000140C10400
-// sub_0000000140C10400 - 99 bytes
+// ITEMS_RollVarInvGfx - 99 bytes
 
 // 0x0000000140C10470
-// sub_0000000140C10470 - 32 bytes
+// sITEMSIsDuplicatable - 32 bytes
 
 // 0x0000000140C104A0
 // sub_0000000140C104A0 - 224 bytes
 
 // 0x0000000140C10590
-// sub_0000000140C10590 - 184 bytes
+// ITEMS_RemoveItemFromInventory - 184 bytes
 
 // 0x0000000140C10650
-// sub_0000000140C10650 - 77 bytes
+// ITEMS_PlayerIterateCallback_RemoveItem - 77 bytes
 
 // 0x0000000140C106B0
 // sub_0000000140C106B0 - 147 bytes
@@ -244,19 +247,19 @@
 // sub_0000000140C107F0 - 493 bytes
 
 // 0x0000000140C109F0
-// sub_0000000140C109F0 - 220 bytes
+// ITEMS_GetMagicFindBonus - 220 bytes
 
 // 0x0000000140C10AE0
-// sub_0000000140C10AE0 - 65 bytes
+// ITEMS_GetDiminishedMagicFind - 65 bytes
 
 // 0x0000000140C10B30
-// sub_0000000140C10B30 - 1616 bytes
+// ITEMS_RollDropQuality - 1616 bytes
 
 // 0x0000000140C11190
 // sub_0000000140C11190 - 21 bytes
 
 // 0x0000000140C111B0
-// sub_0000000140C111B0 - 199 bytes
+// ITEMS_ApplyGoldFind - 199 bytes
 
 // 0x0000000140C11280
 // sub_0000000140C11280 - 340 bytes
@@ -265,7 +268,7 @@
 // sub_0000000140C113E0 - 316 bytes
 
 // 0x0000000140C11530
-// sub_0000000140C11530 - 162 bytes
+// ITEMS_RemoveItemFromGame - 162 bytes
 
 // 0x0000000140C14790
 // sub_0000000140C14790 - 70 bytes
@@ -296,3 +299,12 @@
 
 // 0x0000000140C156C0
 // sub_0000000140C156C0 - 88 bytes
+
+// 0x0000000140C164D0
+// sub_0000000140C164D0 - 380 bytes
+
+// 0x0000000140C166B0
+// DataTablesGetNumItems - 61 bytes
+
+// 0x0000000140C16700
+// sub_0000000140C16700 - 35 bytes

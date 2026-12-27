@@ -4,43 +4,43 @@
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
 // 0x0000000140E17210
-// sub_0000000140E17210 - 480 bytes
+// ACT5Q6_UnitIterate_CreateLastPortal - 480 bytes
 
 // 0x0000000140E17400
-// sub_0000000140E17400 - 147 bytes
+// ACT5Q6_Callback02_NpcDeactivate - 147 bytes
 
 // 0x0000000140E174A0
-// sub_0000000140E174A0 - 286 bytes
+// ACT5Q6_UnitIterate_UpdateQuestStateFlags - 286 bytes
 
 // 0x0000000140E175D0
 // sub_0000000140E175D0 - 556 bytes
 
 // 0x0000000140E17810
-// sub_0000000140E17810 - 1136 bytes
+// ACT5Q6_Callback00_NpcActivate - 1136 bytes
 
 // 0x0000000140E17C90
-// sub_0000000140E17C90 - 268 bytes
+// ACT5Q6_UnitIterate_SetPrimaryGoalDone - 268 bytes
 
 // 0x0000000140E17E40
-// sub_0000000140E17E40 - 180 bytes
+// ACT5Q6_CompleteQuestForPlayer - 180 bytes
 
 // 0x0000000140E17F00
-// sub_0000000140E17F00 - 123 bytes
+// ACT5Q6_UnitIterate_SetPrimaryGoalDoneForPartyMembers - 123 bytes
 
 // 0x0000000140E17F90
-// sub_0000000140E17F90 - 112 bytes
+// ACT5Q6_UnitIterate_SetCompletionFlag - 112 bytes
 
 // 0x0000000140E18010
-// sub_0000000140E18010 - 154 bytes
+// ACT5Q6_UnitIterate_AttachCompletionSound - 154 bytes
 
 // 0x0000000140E180B0
-// sub_0000000140E180B0 - 203 bytes
+// ACT5Q6_UnitIterate_SetRewardGranted - 203 bytes
 
 // 0x0000000140E18190
-// sub_0000000140E18190 - 1165 bytes
+// ACT5Q6_Callback08_MonsterKilled - 1165 bytes
 
 // 0x0000000140E18630
-// sub_0000000140E18630 - 170 bytes
+// ACT5Q6_SendZooMonsterId - 170 bytes
 
 // 0x0000000140E18710
-// sub_0000000140E18710 - 428 bytes
+// ACT5Q6_Callback03_ChangedLevel - 428 bytes

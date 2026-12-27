@@ -1,7 +1,34 @@
 // Source/Packages/aio/src/aio.win32.cpp
-// D2R 91923 Debug - 10 functions, 2,059 bytes
+// D2R 91923 Debug - 19 functions, 6,827 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143660EA0
+// sub_0000000143660EA0 - 601 bytes
+
+// 0x0000000143661100
+// sub_0000000143661100 - 50 bytes
+
+// 0x0000000143661140
+// sub_0000000143661140 - 700 bytes
+
+// 0x0000000143661450
+// sub_0000000143661450 - 46 bytes
+
+// 0x0000000143661490
+// sub_0000000143661490 - 1084 bytes
+
+// 0x00000001436618E0
+// sub_00000001436618E0 - 1103 bytes
+
+// 0x0000000143661D40
+// sub_0000000143661D40 - 230 bytes
+
+// 0x0000000143661E30
+// sub_0000000143661E30 - 240 bytes
+
+// 0x0000000143661F30
+// sub_0000000143661F30 - 714 bytes
 
 // 0x0000000143662290
 // sub_0000000143662290 - 666 bytes

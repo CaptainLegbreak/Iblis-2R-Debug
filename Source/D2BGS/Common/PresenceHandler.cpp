@@ -1,7 +1,13 @@
 // Source/D2BGS/Common/PresenceHandler.cpp
-// D2R 91923 Debug - 16 functions, 3,545 bytes
+// D2R 91923 Debug - 18 functions, 3,974 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000144830760
+// sub_0000000144830760 - 206 bytes
+
+// 0x0000000144830840
+// sub_0000000144830840 - 223 bytes
 
 // 0x0000000144830930
 // sub_0000000144830930 - 594 bytes

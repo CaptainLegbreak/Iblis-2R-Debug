@@ -7,34 +7,34 @@
 // sub_0000000140EA1C60 - 351 bytes
 
 // 0x0000000140EA47B0
-// sub_0000000140EA47B0 - 175 bytes
+// ACT2Q1_Callback02_NpcDeactivate - 175 bytes
 
 // 0x0000000140EA4870
-// sub_0000000140EA4870 - 239 bytes
+// ACT2Q1_UnitIterate_UpdateQuestStateFlags - 239 bytes
 
 // 0x0000000140EA4970
-// sub_0000000140EA4970 - 722 bytes
+// ACT2Q1_Callback11_ScrollMessage - 722 bytes
 
 // 0x0000000140EA4C50
-// sub_0000000140EA4C50 - 408 bytes
+// ACT2Q1_Callback00_NpcActivate - 408 bytes
 
 // 0x0000000140EA4DF0
-// sub_0000000140EA4DF0 - 256 bytes
+// ACT2Q1_UnitIterate_SetPrimaryGoalDone - 256 bytes
 
 // 0x0000000140EA4F00
-// sub_0000000140EA4F00 - 138 bytes
+// ACT2Q1_UnitIterate_SetCompletionFlag - 138 bytes
 
 // 0x0000000140EA4F90
-// sub_0000000140EA4F90 - 600 bytes
+// ACT2Q1_UnitIterate_SetPrimaryGoalDoneForPartyMembers - 600 bytes
 
 // 0x0000000140EA51F0
-// sub_0000000140EA51F0 - 97 bytes
+// ACT2Q1_Timer_StatusCycler - 97 bytes
 
 // 0x0000000140EA5260
-// sub_0000000140EA5260 - 215 bytes
+// ACT2Q1_UnitIterate_DetermineSkillBookDropCount - 215 bytes
 
 // 0x0000000140EA5340
-// sub_0000000140EA5340 - 484 bytes
+// ACT2Q1_Callback08_MonsterKilled - 484 bytes
 
 // 0x0000000140EA5530
-// sub_0000000140EA5530 - 229 bytes
+// ACT2Q1_Callback03_ChangedLevel - 229 bytes

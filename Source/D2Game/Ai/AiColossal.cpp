@@ -1,7 +1,10 @@
 // Source/D2Game/Ai/AiColossal.cpp
-// D2R 91923 Debug - 34 functions, 17,773 bytes
+// D2R 91923 Debug - 46 functions, 20,186 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140E96DC0
+// sub_0000000140E96DC0 - 540 bytes
 
 // 0x0000000140E96FF0
 // sub_0000000140E96FF0 - 934 bytes
@@ -104,3 +107,36 @@
 
 // 0x0000000140E9D440
 // sub_0000000140E9D440 - 223 bytes
+
+// 0x0000000140E9D560
+// sub_0000000140E9D560 - 52 bytes
+
+// 0x0000000140E9D5B0
+// sub_0000000140E9D5B0 - 99 bytes
+
+// 0x0000000140E9D630
+// sub_0000000140E9D630 - 519 bytes
+
+// 0x0000000140E9D8C0
+// sub_0000000140E9D8C0 - 110 bytes
+
+// 0x0000000140E9D950
+// sub_0000000140E9D950 - 179 bytes
+
+// 0x0000000140E9DA30
+// GAME_ProcessColossalAI - 414 bytes
+
+// 0x0000000140E9DC40
+// sub_0000000140E9DC40 - 135 bytes
+
+// 0x0000000140E9DCF0
+// sub_0000000140E9DCF0 - 65 bytes
+
+// 0x0000000140E9DD50
+// sub_0000000140E9DD50 - 101 bytes
+
+// 0x0000000140E9DDD0
+// sub_0000000140E9DDD0 - 40 bytes
+
+// 0x0000000140E9DE10
+// sub_0000000140E9DE10 - 159 bytes

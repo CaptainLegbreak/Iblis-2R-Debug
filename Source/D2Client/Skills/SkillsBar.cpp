@@ -1,7 +1,22 @@
 // Source/D2Client/Skills/SkillsBar.cpp
-// D2R 91923 Debug - 22 functions, 11,329 bytes
+// D2R 91923 Debug - 27 functions, 12,685 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014072E630
+// sub_000000014072E630 - 341 bytes
+
+// 0x000000014072E790
+// sub_000000014072E790 - 352 bytes
+
+// 0x000000014072E900
+// sub_000000014072E900 - 434 bytes
+
+// 0x000000014072EB10
+// sub_000000014072EB10 - 88 bytes
+
+// 0x000000014072EB70
+// sub_000000014072EB70 - 141 bytes
 
 // 0x000000014072EC10
 // sub_000000014072EC10 - 439 bytes
@@ -37,10 +52,10 @@
 // sub_0000000140730520 - 201 bytes
 
 // 0x00000001407305F0
-// sub_00000001407305F0 - 1274 bytes
+// SKILLS_AdjustTargetPosition - 1274 bytes
 
 // 0x0000000140730AF0
-// sub_0000000140730AF0 - 204 bytes
+// SKILLSBAR_CanTargetRoom - 204 bytes
 
 // 0x0000000140730BD0
 // sub_0000000140730BD0 - 73 bytes
@@ -49,13 +64,13 @@
 // sub_0000000140730C20 - 973 bytes
 
 // 0x0000000140731000
-// sub_0000000140731000 - 441 bytes
+// SKILLSBAR_LeapBounceFromTarget - 441 bytes
 
 // 0x00000001407311C0
-// sub_00000001407311C0 - 405 bytes
+// SKILLSBAR_EndLeapPath - 405 bytes
 
 // 0x0000000140731360
-// sub_0000000140731360 - 850 bytes
+// SKILLSBAR_UpdateLeap - 850 bytes
 
 // 0x00000001407316C0
 // sub_00000001407316C0 - 95 bytes

@@ -1,0 +1,31 @@
+// Source/dynamics/shoulder_joint.cpp
+// D2R 91923 Debug - 9 functions, 31,954 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000141921330
+// sub_0000000141921330 - 900 bytes
+
+// 0x00000001419216C0
+// sub_00000001419216C0 - 849 bytes
+
+// 0x0000000141921A20
+// sub_0000000141921A20 - 558 bytes
+
+// 0x0000000141921C60
+// sub_0000000141921C60 - 573 bytes
+
+// 0x0000000141921EB0
+// sub_0000000141921EB0 - 9263 bytes
+
+// 0x00000001419242F0
+// sub_00000001419242F0 - 4449 bytes
+
+// 0x0000000141925460
+// sub_0000000141925460 - 7885 bytes
+
+// 0x0000000141927470
+// sub_0000000141927470 - 6000 bytes
+
+// 0x0000000141928BF0
+// sub_0000000141928BF0 - 1477 bytes

@@ -1,7 +1,25 @@
 // Source/Fog/DataArrays.cpp
-// D2R 91923 Debug - 2 functions, 308 bytes
+// D2R 91923 Debug - 8 functions, 2,047 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001419FB7F0
+// sub_00000001419FB7F0 - 225 bytes
+
+// 0x00000001419FB8E0
+// sub_00000001419FB8E0 - 440 bytes
+
+// 0x00000001419FBAA0
+// sub_00000001419FBAA0 - 213 bytes
+
+// 0x00000001419FBB80
+// sub_00000001419FBB80 - 155 bytes
+
+// 0x00000001419FBC30
+// DATAARRAYS_GetEntry - 366 bytes
+
+// 0x00000001419FBDB0
+// sub_00000001419FBDB0 - 340 bytes
 
 // 0x00000001419FC2D0
 // sub_00000001419FC2D0 - 135 bytes

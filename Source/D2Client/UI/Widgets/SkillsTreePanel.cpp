@@ -1,7 +1,28 @@
 // Source/D2Client/UI/Widgets/SkillsTreePanel.cpp
-// D2R 91923 Debug - 11 functions, 13,842 bytes
+// D2R 91923 Debug - 25 functions, 20,085 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143F44670
+// SkillsTreePanel::Draw - 1025 bytes
+
+// 0x0000000143F44A80
+// sub_0000000143F44A80 - 821 bytes
+
+// 0x0000000143F44E00
+// sub_0000000143F44E00 - 93 bytes
+
+// 0x0000000143F44E70
+// sub_0000000143F44E70 - 2840 bytes
+
+// 0x0000000143F459B0
+// sub_0000000143F459B0 - 637 bytes
+
+// 0x0000000143F45C40
+// sub_0000000143F45C40 - 59 bytes
+
+// 0x0000000143F45C90
+// sub_0000000143F45C90 - 109 bytes
 
 // 0x0000000143F45D90
 // sub_0000000143F45D90 - 5667 bytes
@@ -35,3 +56,24 @@
 
 // 0x0000000143F4B2E0
 // sub_0000000143F4B2E0 - 493 bytes
+
+// 0x0000000143F4B6D0
+// sub_0000000143F4B6D0 - 158 bytes
+
+// 0x0000000143F4B7A0
+// sub_0000000143F4B7A0 - 206 bytes
+
+// 0x0000000143F4B8B0
+// sub_0000000143F4B8B0 - 84 bytes
+
+// 0x0000000143F4B970
+// sub_0000000143F4B970 - 88 bytes
+
+// 0x0000000143F4BA00
+// sub_0000000143F4BA00 - 26 bytes
+
+// 0x0000000143F4BA20
+// sub_0000000143F4BA20 - 39 bytes
+
+// 0x0000000143F4C0C0
+// sub_0000000143F4C0C0 - 58 bytes

@@ -1,5 +1,5 @@
 // Source/Packages/telemetry-sdk-cpp/src/flowcontrol/flow_controller.cpp
-// D2R 91923 Debug - 9 functions, 4,867 bytes
+// D2R 91923 Debug - 22 functions, 6,411 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -29,3 +29,42 @@
 
 // 0x00000001458003C0
 // sub_00000001458003C0 - 128 bytes
+
+// 0x0000000145800450
+// sub_0000000145800450 - 77 bytes
+
+// 0x00000001458004B0
+// sub_00000001458004B0 - 84 bytes
+
+// 0x0000000145800C10
+// sub_0000000145800C10 - 73 bytes
+
+// 0x0000000145800D00
+// sub_0000000145800D00 - 70 bytes
+
+// 0x0000000145800D60
+// sub_0000000145800D60 - 88 bytes
+
+// 0x0000000145800F10
+// sub_0000000145800F10 - 109 bytes
+
+// 0x00000001458011A0
+// sub_00000001458011A0 - 60 bytes
+
+// 0x0000000145801290
+// sub_0000000145801290 - 45 bytes
+
+// 0x00000001458012D0
+// sub_00000001458012D0 - 65 bytes
+
+// 0x00000001458020C0
+// sub_00000001458020C0 - 88 bytes
+
+// 0x0000000145802910
+// sub_0000000145802910 - 200 bytes
+
+// 0x0000000145803170
+// sub_0000000145803170 - 355 bytes
+
+// 0x00000001458034A0
+// sub_00000001458034A0 - 230 bytes

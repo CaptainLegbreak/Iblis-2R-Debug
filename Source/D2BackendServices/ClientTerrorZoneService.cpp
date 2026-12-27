@@ -1,7 +1,10 @@
 // Source/D2BackendServices/ClientTerrorZoneService.cpp
-// D2R 91923 Debug - 31 functions, 17,638 bytes
+// D2R 91923 Debug - 37 functions, 18,240 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143CDE6A0
+// sub_0000000143CDE6A0 - 412 bytes
 
 // 0x0000000143CDE850
 // sub_0000000143CDE850 - 3318 bytes
@@ -95,3 +98,18 @@
 
 // 0x0000000143CE53C0
 // sub_0000000143CE53C0 - 56 bytes
+
+// 0x0000000143CE58A0
+// sub_0000000143CE58A0 - 59 bytes
+
+// 0x0000000143CE5D30
+// sub_0000000143CE5D30 - 74 bytes
+
+// 0x0000000143CE61D0
+// sub_0000000143CE61D0 - 27 bytes
+
+// 0x0000000143CE6400
+// sub_0000000143CE6400 - 15 bytes
+
+// 0x0000000143CE65A0
+// sub_0000000143CE65A0 - 15 bytes

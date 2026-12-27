@@ -1,5 +1,5 @@
 // Source/D2BackendServices/ClientSocialGameService.cpp
-// D2R 91923 Debug - 11 functions, 2,496 bytes
+// D2R 91923 Debug - 12 functions, 2,585 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -35,3 +35,6 @@
 
 // 0x0000000143D0CDE0
 // sub_0000000143D0CDE0 - 181 bytes
+
+// 0x0000000143D0D2C0
+// sub_0000000143D0D2C0 - 89 bytes

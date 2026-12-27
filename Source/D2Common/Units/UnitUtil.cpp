@@ -1,5 +1,5 @@
 // Source/D2Common/Units/UnitUtil.cpp
-// D2R 91923 Debug - 24 functions, 6,784 bytes
+// D2R 91923 Debug - 25 functions, 6,971 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -74,3 +74,6 @@
 
 // 0x00000001409A45E0
 // sub_00000001409A45E0 - 157 bytes
+
+// 0x00000001409A4B50
+// sub_00000001409A4B50 - 187 bytes

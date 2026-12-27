@@ -1,5 +1,5 @@
 // Source/Packages/telemetry-sdk-cpp/src/service_impl.cpp
-// D2R 91923 Debug - 45 functions, 13,606 bytes
+// D2R 91923 Debug - 46 functions, 13,727 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -137,3 +137,6 @@
 
 // 0x00000001457CF8D0
 // sub_00000001457CF8D0 - 550 bytes
+
+// 0x00000001457D0360
+// sub_00000001457D0360 - 121 bytes

@@ -1,16 +1,16 @@
 // Source/D2Game/Items/ItemMode.cpp
-// D2R 91923 Debug - 130 functions, 56,321 bytes
+// D2R 91923 Debug - 131 functions, 56,339 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
 // 0x0000000140C61690
-// sub_0000000140C61690 - 5187 bytes
+// ITEMMODE_ServerStatlistCallback - 5187 bytes
 
 // 0x0000000140C62AE0
-// sub_0000000140C62AE0 - 137 bytes
+// ITEMMODE_SendGroundItemToClient - 137 bytes
 
 // 0x0000000140C62B70
-// sub_0000000140C62B70 - 48 bytes
+// ITEMMODE_SendUpdatedGroundItemToClient - 48 bytes
 
 // 0x0000000140C62BB0
 // sub_0000000140C62BB0 - 1138 bytes
@@ -19,13 +19,13 @@
 // sub_0000000140C63030 - 54 bytes
 
 // 0x0000000140C63070
-// sub_0000000140C63070 - 370 bytes
+// ITEMMODE_SaveEquipmentRefreshState - 370 bytes
 
 // 0x0000000140C631F0
-// sub_0000000140C631F0 - 485 bytes
+// ITEMMODE_RestoreSelectedSkills - 485 bytes
 
 // 0x0000000140C633E0
-// sub_0000000140C633E0 - 49 bytes
+// D2GAME_ITEMS_UpdateInventoryItems - 49 bytes
 
 // 0x0000000140C63420
 // sub_0000000140C63420 - 884 bytes
@@ -40,16 +40,16 @@
 // sub_0000000140C63D40 - 332 bytes
 
 // 0x0000000140C63EA0
-// sub_0000000140C63EA0 - 1702 bytes
+// ITEMMODE_PlaceCursorItemInBelt - 1702 bytes
 
 // 0x0000000140C64550
 // sub_0000000140C64550 - 270 bytes
 
 // 0x0000000140C64670
-// sub_0000000140C64670 - 59 bytes
+// ITEMMODE_UpdateItemStatListExpiration - 59 bytes
 
 // 0x0000000140C646C0
-// sub_0000000140C646C0 - 913 bytes
+// D2GAME_DoKeyCheck - 913 bytes
 
 // 0x0000000140C64A60
 // sub_0000000140C64A60 - 161 bytes
@@ -61,25 +61,25 @@
 // sub_0000000140C64BC0 - 157 bytes
 
 // 0x0000000140C64C90
-// sub_0000000140C64C90 - 313 bytes
+// D2GAME_UpdatePlayerVitals - 313 bytes
 
 // 0x0000000140C64DD0
 // sub_0000000140C64DD0 - 324 bytes
 
 // 0x0000000140C64F20
-// sub_0000000140C64F20 - 396 bytes
+// ITEMMODE_BreakItem - 396 bytes
 
 // 0x0000000140C650C0
-// sub_0000000140C650C0 - 430 bytes
+// D2GAME_RepairBrokenItem - 430 bytes
 
 // 0x0000000140C65280
 // sub_0000000140C65280 - 140 bytes
 
 // 0x0000000140C65320
-// sub_0000000140C65320 - 88 bytes
+// D2GAME_UpdatePlayerItems - 88 bytes
 
 // 0x0000000140C65380
-// sub_0000000140C65380 - 279 bytes
+// ITEMMODE_ResetBookScrollSkillQuantity - 279 bytes
 
 // 0x0000000140C654A0
 // sub_0000000140C654A0 - 122 bytes
@@ -88,7 +88,7 @@
 // sub_0000000140C65520 - 368 bytes
 
 // 0x0000000140C656A0
-// sub_0000000140C656A0 - 626 bytes
+// D2GAME_RechargeItem - 626 bytes
 
 // 0x0000000140C65920
 // sub_0000000140C65920 - 46 bytes
@@ -109,7 +109,7 @@
 // sub_0000000140C66C50 - 1764 bytes
 
 // 0x0000000140C67340
-// sub_0000000140C67340 - 1519 bytes
+// ITEMMODE_EquipCursorItem - 1519 bytes
 
 // 0x0000000140C67940
 // sub_0000000140C67940 - 910 bytes
@@ -181,7 +181,7 @@
 // sub_0000000140C6B930 - 341 bytes
 
 // 0x0000000140C6BA90
-// sub_0000000140C6BA90 - 184 bytes
+// AdvancedStashGetItem - 184 bytes
 
 // 0x0000000140C6BB50
 // sub_0000000140C6BB50 - 34 bytes
@@ -208,10 +208,10 @@
 // sub_0000000140C6BFE0 - 105 bytes
 
 // 0x0000000140C6C050
-// sub_0000000140C6C050 - 216 bytes
+// UnitGetAdvancedStashProxy - 216 bytes
 
 // 0x0000000140C6C130
-// sub_0000000140C6C130 - 216 bytes
+// UnitGetAdvancedStashPrevSeasonProxy - 216 bytes
 
 // 0x0000000140C6C210
 // sub_0000000140C6C210 - 41 bytes
@@ -229,7 +229,7 @@
 // sub_0000000140C6C4B0 - 611 bytes
 
 // 0x0000000140C6C720
-// sub_0000000140C6C720 - 1416 bytes
+// sITEMSAddStatsList - 1416 bytes
 
 // 0x0000000140C6CCB0
 // sub_0000000140C6CCB0 - 61 bytes
@@ -253,19 +253,19 @@
 // sub_0000000140C6D1D0 - 685 bytes
 
 // 0x0000000140C6D490
-// sub_0000000140C6D490 - 227 bytes
+// ITEMMODE_AddScrollToFillableBook - 227 bytes
 
 // 0x0000000140C6D580
 // sub_0000000140C6D580 - 425 bytes
 
 // 0x0000000140C6D730
-// sub_0000000140C6D730 - 200 bytes
+// ITEMMODE_PickupStackable - 200 bytes
 
 // 0x0000000140C6D800
 // sub_0000000140C6D800 - 116 bytes
 
 // 0x0000000140C6D880
-// sub_0000000140C6D880 - 216 bytes
+// ITEMMODE_UpdateEquippedItemStats - 216 bytes
 
 // 0x0000000140C6D960
 // sub_0000000140C6D960 - 221 bytes
@@ -280,13 +280,13 @@
 // sub_0000000140C6DC50 - 156 bytes
 
 // 0x0000000140C6DD00
-// sub_0000000140C6DD00 - 1608 bytes
+// GAME_ProcessItemMode - 1608 bytes
 
 // 0x0000000140C6E350
 // sub_0000000140C6E350 - 198 bytes
 
 // 0x0000000140C6E420
-// sub_0000000140C6E420 - 207 bytes
+// ITEMMODE_ReplenishItem - 207 bytes
 
 // 0x0000000140C6E520
 // sub_0000000140C6E520 - 48 bytes
@@ -392,3 +392,6 @@
 
 // 0x0000000140C74950
 // sub_0000000140C74950 - 63 bytes
+
+// 0x0000000140C74DB0
+// sub_0000000140C74DB0 - 18 bytes

@@ -1,0 +1,31 @@
+// Source/dynamics/revolute_joint.cpp
+// D2R 91923 Debug - 9 functions, 26,281 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001419183E0
+// sub_00000001419183E0 - 954 bytes
+
+// 0x00000001419187A0
+// sub_00000001419187A0 - 820 bytes
+
+// 0x0000000141918AE0
+// sub_0000000141918AE0 - 617 bytes
+
+// 0x0000000141918D50
+// sub_0000000141918D50 - 7140 bytes
+
+// 0x000000014191A940
+// sub_000000014191A940 - 3406 bytes
+
+// 0x000000014191B6A0
+// sub_000000014191B6A0 - 7017 bytes
+
+// 0x000000014191D340
+// sub_000000014191D340 - 4662 bytes
+
+// 0x000000014191E580
+// sub_000000014191E580 - 1385 bytes
+
+// 0x000000014191EAF0
+// sub_000000014191EAF0 - 280 bytes

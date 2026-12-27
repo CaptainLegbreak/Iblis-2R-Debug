@@ -1,7 +1,10 @@
 // Source/D2Prism/HDOnly/PointOfInterest.cpp
-// D2R 91923 Debug - 45 functions, 17,708 bytes
+// D2R 91923 Debug - 50 functions, 18,491 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000141436960
+// sub_0000000141436960 - 3 bytes
 
 // 0x0000000141436970
 // sub_0000000141436970 - 2164 bytes
@@ -102,12 +105,6 @@
 // 0x000000014143CBD0
 // sub_000000014143CBD0 - 70 bytes
 
-// 0x000000014143CC80
-// sub_000000014143CC80 - 75 bytes
-
-// 0x000000014143CD70
-// sub_000000014143CD70 - 96 bytes
-
 // 0x000000014143CED0
 // sub_000000014143CED0 - 239 bytes
 
@@ -137,3 +134,21 @@
 
 // 0x000000014143EB20
 // sub_000000014143EB20 - 1232 bytes
+
+// 0x000000014143F4B0
+// sub_000000014143F4B0 - 152 bytes
+
+// 0x000000014143FB60
+// sub_000000014143FB60 - 77 bytes
+
+// 0x000000014143FC10
+// sub_000000014143FC10 - 72 bytes
+
+// 0x000000014143FC70
+// sub_000000014143FC70 - 183 bytes
+
+// 0x000000014143FD60
+// sub_000000014143FD60 - 180 bytes
+
+// 0x00000001414402A0
+// sub_00000001414402A0 - 287 bytes

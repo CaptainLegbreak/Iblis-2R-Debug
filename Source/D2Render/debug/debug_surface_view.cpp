@@ -1,0 +1,40 @@
+// Source/D2Render/debug/debug_surface_view.cpp
+// D2R 91923 Debug - 12 functions, 3,069 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014313A8C0
+// sub_000000014313A8C0 - 147 bytes
+
+// 0x000000014313A960
+// sub_000000014313A960 - 185 bytes
+
+// 0x000000014313AA20
+// sub_000000014313AA20 - 71 bytes
+
+// 0x000000014313AA70
+// sub_000000014313AA70 - 1358 bytes
+
+// 0x000000014313AFD0
+// sub_000000014313AFD0 - 186 bytes
+
+// 0x000000014313B4C0
+// sub_000000014313B4C0 - 329 bytes
+
+// 0x000000014313B660
+// sub_000000014313B660 - 176 bytes
+
+// 0x000000014313B740
+// sub_000000014313B740 - 153 bytes
+
+// 0x000000014313B800
+// sub_000000014313B800 - 135 bytes
+
+// 0x000000014313B8B0
+// sub_000000014313B8B0 - 196 bytes
+
+// 0x000000014313BA60
+// sub_000000014313BA60 - 41 bytes
+
+// 0x000000014313C650
+// sub_000000014313C650 - 92 bytes

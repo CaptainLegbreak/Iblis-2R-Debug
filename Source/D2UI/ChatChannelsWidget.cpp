@@ -1,0 +1,34 @@
+// Source/D2UI/ChatChannelsWidget.cpp
+// D2R 91923 Debug - 10 functions, 5,185 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001416B7D50
+// sub_00000001416B7D50 - 469 bytes
+
+// 0x00000001416B7F30
+// sub_00000001416B7F30 - 428 bytes
+
+// 0x00000001416B80F0
+// sub_00000001416B80F0 - 1621 bytes
+
+// 0x00000001416B8840
+// sub_00000001416B8840 - 434 bytes
+
+// 0x00000001416B8A00
+// sub_00000001416B8A00 - 957 bytes
+
+// 0x00000001416B8DD0
+// sub_00000001416B8DD0 - 1088 bytes
+
+// 0x00000001416B97E0
+// sub_00000001416B97E0 - 128 bytes
+
+// 0x00000001416B9CC0
+// sub_00000001416B9CC0 - 17 bytes
+
+// 0x00000001416B9CE0
+// sub_00000001416B9CE0 - 17 bytes
+
+// 0x00000001416B9D00
+// sub_00000001416B9D00 - 26 bytes

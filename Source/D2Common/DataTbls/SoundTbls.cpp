@@ -1,5 +1,5 @@
 // Source/D2Common/DataTbls/SoundTbls.cpp
-// D2R 91923 Debug - 12 functions, 6,347 bytes
+// D2R 91923 Debug - 13 functions, 6,434 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -38,3 +38,6 @@
 
 // 0x0000000140AE3E00
 // sub_0000000140AE3E00 - 90 bytes
+
+// 0x0000000140AE5010
+// sub_0000000140AE5010 - 87 bytes

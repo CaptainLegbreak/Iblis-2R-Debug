@@ -1,7 +1,31 @@
 // Source/D2BGS/Client/CAuthHandler.cpp
-// D2R 91923 Debug - 71 functions, 22,295 bytes
+// D2R 91923 Debug - 79 functions, 24,805 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014488C1B0
+// sub_000000014488C1B0 - 86 bytes
+
+// 0x000000014488C210
+// sub_000000014488C210 - 90 bytes
+
+// 0x000000014488C290
+// sub_000000014488C290 - 301 bytes
+
+// 0x000000014488C3D0
+// sub_000000014488C3D0 - 240 bytes
+
+// 0x000000014488C4D0
+// sub_000000014488C4D0 - 905 bytes
+
+// 0x000000014488C860
+// sub_000000014488C860 - 413 bytes
+
+// 0x000000014488CA10
+// sub_000000014488CA10 - 191 bytes
+
+// 0x000000014488CBB0
+// bgs_client::CAuthHandler::GenerateWebCredentials - 259 bytes
 
 // 0x000000014488CCC0
 // sub_000000014488CCC0 - 305 bytes
@@ -189,9 +213,6 @@
 // 0x00000001448A9370
 // sub_00000001448A9370 - 94 bytes
 
-// 0x00000001448A9440
-// sub_00000001448A9440 - 74 bytes
-
 // 0x00000001448A9DF0
 // sub_00000001448A9DF0 - 173 bytes
 
@@ -215,3 +236,6 @@
 
 // 0x00000001448AB710
 // sub_00000001448AB710 - 234 bytes
+
+// 0x00000001448AE080
+// sub_00000001448AE080 - 99 bytes

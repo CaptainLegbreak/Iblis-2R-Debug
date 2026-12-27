@@ -1,7 +1,28 @@
 // Source/D2Client/Engine/Cursor.cpp
-// D2R 91923 Debug - 37 functions, 9,029 bytes
+// D2R 91923 Debug - 45 functions, 10,312 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140535DD0
+// sub_0000000140535DD0 - 290 bytes
+
+// 0x0000000140535F00
+// sub_0000000140535F00 - 100 bytes
+
+// 0x0000000140535FB0
+// sub_0000000140535FB0 - 113 bytes
+
+// 0x0000000140536030
+// sub_0000000140536030 - 89 bytes
+
+// 0x0000000140536090
+// sub_0000000140536090 - 228 bytes
+
+// 0x0000000140536180
+// sub_0000000140536180 - 222 bytes
+
+// 0x0000000140536270
+// CURSOR_SetCursorItemState - 216 bytes
 
 // 0x0000000140536360
 // sub_0000000140536360 - 472 bytes
@@ -58,7 +79,7 @@
 // sub_00000001405371B0 - 20 bytes
 
 // 0x00000001405371D0
-// sub_00000001405371D0 - 55 bytes
+// StateIsAnimated - 55 bytes
 
 // 0x0000000140537210
 // sub_0000000140537210 - 44 bytes
@@ -113,3 +134,6 @@
 
 // 0x0000000140539730
 // sub_0000000140539730 - 73 bytes
+
+// 0x0000000140539BF0
+// sub_0000000140539BF0 - 25 bytes

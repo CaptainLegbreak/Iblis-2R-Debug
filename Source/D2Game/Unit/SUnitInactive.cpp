@@ -1,7 +1,22 @@
 // Source/D2Game/Unit/SUnitInactive.cpp
-// D2R 91923 Debug - 25 functions, 13,925 bytes
+// D2R 91923 Debug - 30 functions, 17,223 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140D80700
+// sub_0000000140D80700 - 627 bytes
+
+// 0x0000000140D80980
+// GameFree_InactiveUnitLists - 367 bytes
+
+// 0x0000000140D80B00
+// SUNITINACTIVE_RestoreInactiveUnits - 1661 bytes
+
+// 0x0000000140D81190
+// SUNITINACTIVE_DeleteSingleListNode - 313 bytes
+
+// 0x0000000140D812D0
+// sub_0000000140D812D0 - 330 bytes
 
 // 0x0000000140D81420
 // sub_0000000140D81420 - 607 bytes
@@ -13,16 +28,16 @@
 // sub_0000000140D81790 - 3308 bytes
 
 // 0x0000000140D82490
-// sub_0000000140D82490 - 1873 bytes
+// SUNITINACTIVE_CompressInactiveMonster - 1873 bytes
 
 // 0x0000000140D82BF0
 // sub_0000000140D82BF0 - 113 bytes
 
 // 0x0000000140D82C70
-// sub_0000000140D82C70 - 924 bytes
+// SUNITINACTIVE_CompressMonsterIfNeeded - 924 bytes
 
 // 0x0000000140D83020
-// sub_0000000140D83020 - 277 bytes
+// SUNITINACTIVE_DeleteInactiveMonsterNode - 277 bytes
 
 // 0x0000000140D83140
 // sub_0000000140D83140 - 70 bytes
@@ -43,7 +58,7 @@
 // sub_0000000140D83780 - 386 bytes
 
 // 0x0000000140D83910
-// sub_0000000140D83910 - 1180 bytes
+// SUNITINACTIVE_CompressInactiveUnit - 1180 bytes
 
 // 0x0000000140D83DC0
 // sub_0000000140D83DC0 - 181 bytes

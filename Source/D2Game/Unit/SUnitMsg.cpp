@@ -4,10 +4,10 @@
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
 // 0x0000000140DED050
-// sub_0000000140DED050 - 2886 bytes
+// SUNITMSG_SendUnitToClient - 2886 bytes
 
 // 0x0000000140DEDBA0
-// sub_0000000140DEDBA0 - 133 bytes
+// UnitSendRemoveToClient - 133 bytes
 
 // 0x0000000140DEDC30
 // sub_0000000140DEDC30 - 153 bytes
@@ -16,19 +16,19 @@
 // sub_0000000140DEDCD0 - 63 bytes
 
 // 0x0000000140DEDD20
-// sub_0000000140DEDD20 - 263 bytes
+// SUNITMSG_SendOverlay - 263 bytes
 
 // 0x0000000140DEDE30
-// sub_0000000140DEDE30 - 456 bytes
+// SUNITMSG_SendHoverText - 456 bytes
 
 // 0x0000000140DEE000
-// sub_0000000140DEE000 - 161 bytes
+// SUNITMSG_QueueItemSkillOnUnit - 161 bytes
 
 // 0x0000000140DEE0B0
-// sub_0000000140DEE0B0 - 165 bytes
+// SUNITMSG_QueueItemSkillOnPosition - 165 bytes
 
 // 0x0000000140DEE160
-// sub_0000000140DEE160 - 200 bytes
+// D2GAME_MERCS_SendStat - 200 bytes
 
 // 0x0000000140DEE230
 // sub_0000000140DEE230 - 181 bytes
@@ -40,16 +40,16 @@
 // sub_0000000140DEE380 - 137 bytes
 
 // 0x0000000140DEE410
-// sub_0000000140DEE410 - 130 bytes
+// D2GAME_SUNITMSG_FreeUnitMessages - 130 bytes
 
 // 0x0000000140DEE4A0
-// sub_0000000140DEE4A0 - 1801 bytes
+// SUNITMSG_SendQueuedMessages - 1801 bytes
 
 // 0x0000000140DEEBB0
-// sub_0000000140DEEBB0 - 284 bytes
+// SUNITMSG_QueueSkillEvent - 284 bytes
 
 // 0x0000000140DEECE0
-// sub_0000000140DEECE0 - 229 bytes
+// SUNITMSG_QueueSkillStop - 229 bytes
 
 // 0x0000000140DEEDD0
 // sub_0000000140DEEDD0 - 148 bytes
@@ -58,7 +58,7 @@
 // sub_0000000140DEEE70 - 195 bytes
 
 // 0x0000000140DEEF40
-// sub_0000000140DEEF40 - 101 bytes
+// SUNITMSG_QueueMonsterPrecache - 101 bytes
 
 // 0x0000000140DEEFB0
 // sub_0000000140DEEFB0 - 3180 bytes
@@ -67,7 +67,7 @@
 // sub_0000000140DEFC30 - 2460 bytes
 
 // 0x0000000140DF05E0
-// sub_0000000140DF05E0 - 123 bytes
+// SUNITMSG_AppendUnitMessage - 123 bytes
 
 // 0x0000000140DF1520
 // sub_0000000140DF1520 - 170 bytes

@@ -1,7 +1,13 @@
 // Source/D2Game/Game/Clients.cpp
-// D2R 91923 Debug - 126 functions, 27,450 bytes
+// D2R 91923 Debug - 130 functions, 27,700 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140C82120
+// ClientGetGame - 83 bytes
+
+// 0x0000000140C82180
+// ClientGetID - 78 bytes
 
 // 0x0000000140C821E0
 // sub_0000000140C821E0 - 1450 bytes
@@ -10,19 +16,19 @@
 // sub_0000000140C82790 - 378 bytes
 
 // 0x0000000140C82910
-// sub_0000000140C82910 - 222 bytes
+// ClientGetControlUnit - 222 bytes
 
 // 0x0000000140C82A00
-// sub_0000000140C82A00 - 210 bytes
+// ClientGetCachedUnit - 210 bytes
 
 // 0x0000000140C82AE0
-// sub_0000000140C82AE0 - 191 bytes
+// ClientSetCachedUnit - 191 bytes
 
 // 0x0000000140C82BB0
 // sub_0000000140C82BB0 - 134 bytes
 
 // 0x0000000140C82C40
-// sub_0000000140C82C40 - 174 bytes
+// ClientSetPlayerUnit - 174 bytes
 
 // 0x0000000140C82D00
 // sub_0000000140C82D00 - 318 bytes
@@ -34,109 +40,109 @@
 // sub_0000000140C83010 - 387 bytes
 
 // 0x0000000140C831A0
-// sub_0000000140C831A0 - 80 bytes
+// ClientGetPlayerName - 80 bytes
 
 // 0x0000000140C83200
-// sub_0000000140C83200 - 80 bytes
+// ClientGetClassId - 80 bytes
 
 // 0x0000000140C83260
-// sub_0000000140C83260 - 39 bytes
+// ClientSetClassId - 39 bytes
 
 // 0x0000000140C83290
-// sub_0000000140C83290 - 41 bytes
+// ClientSetSaveFlags - 41 bytes
 
 // 0x0000000140C832C0
-// sub_0000000140C832C0 - 31 bytes
+// ClientGetSaveFlags - 31 bytes
 
 // 0x0000000140C832F0
-// sub_0000000140C832F0 - 94 bytes
+// ClientToggleFlag - 94 bytes
 
 // 0x0000000140C83360
-// sub_0000000140C83360 - 43 bytes
+// ClientTestFlag - 43 bytes
 
 // 0x0000000140C833A0
-// sub_0000000140C833A0 - 208 bytes
+// CLIENTS_UpdateCharacterProgression - 208 bytes
 
 // 0x0000000140C83480
-// sub_0000000140C83480 - 34 bytes
+// ClientGetGuildFlags - 34 bytes
 
 // 0x0000000140C834B0
-// sub_0000000140C834B0 - 44 bytes
+// ClientSetGuildFlags - 44 bytes
 
 // 0x0000000140C834F0
-// sub_0000000140C834F0 - 59 bytes
+// ClientGetGuildTag - 59 bytes
 
 // 0x0000000140C83540
-// sub_0000000140C83540 - 59 bytes
+// ClientSetGuildTag - 59 bytes
 
 // 0x0000000140C83590
-// sub_0000000140C83590 - 58 bytes
+// ClientGetGuildName - 58 bytes
 
 // 0x0000000140C835D0
-// sub_0000000140C835D0 - 53 bytes
+// ClientSetGuildName - 53 bytes
 
 // 0x0000000140C83610
-// sub_0000000140C83610 - 92 bytes
+// ClientGetGuildColorAndEmblem - 92 bytes
 
 // 0x0000000140C83680
-// sub_0000000140C83680 - 82 bytes
+// ClientSetGuildColorAndEmblem - 82 bytes
 
 // 0x0000000140C836E0
-// sub_0000000140C836E0 - 89 bytes
+// ClientSetExpLoss - 89 bytes
 
 // 0x0000000140C83740
-// sub_0000000140C83740 - 33 bytes
+// ClientGetExpLoss - 33 bytes
 
 // 0x0000000140C83770
-// sub_0000000140C83770 - 34 bytes
+// ClientGetSwitchWeapon - 34 bytes
 
 // 0x0000000140C837A0
-// sub_0000000140C837A0 - 42 bytes
+// ClientSetWeaponSwitch - 42 bytes
 
 // 0x0000000140C837D0
-// sub_0000000140C837D0 - 83 bytes
+// ClientGetAct - 83 bytes
 
 // 0x0000000140C83830
-// sub_0000000140C83830 - 244 bytes
+// ClientSetAct - 244 bytes
 
 // 0x0000000140C83930
-// sub_0000000140C83930 - 83 bytes
+// ClientGetActCopy - 83 bytes
 
 // 0x0000000140C83990
-// sub_0000000140C83990 - 91 bytes
+// ClientSetActCopy - 91 bytes
 
 // 0x0000000140C83A00
-// sub_0000000140C83A00 - 236 bytes
+// ClientSetHotkeySkill - 236 bytes
 
 // 0x0000000140C83B00
-// sub_0000000140C83B00 - 169 bytes
+// ClientGetHotkeySkill - 169 bytes
 
 // 0x0000000140C83BD0
 // sub_0000000140C83BD0 - 18 bytes
 
 // 0x0000000140C83C10
-// sub_0000000140C83C10 - 141 bytes
+// ClientSetPacketNode - 141 bytes
 
 // 0x0000000140C83CB0
-// sub_0000000140C83CB0 - 141 bytes
+// ClientSetPacketNode2 - 141 bytes
 
 // 0x0000000140C83D50
-// sub_0000000140C83D50 - 123 bytes
+// ClientGetPacketHead - 123 bytes
 
 // 0x0000000140C83DE0
-// sub_0000000140C83DE0 - 34 bytes
+// ClientGetTail2D0 - 34 bytes
 
 // 0x0000000140C83E10
 // sub_0000000140C83E10 - 34 bytes
 
 // 0x0000000140C83E40
-// sub_0000000140C83E40 - 44 bytes
+// ClientGetCharacterId - 44 bytes
 
 // 0x0000000140C83E80
-// sub_0000000140C83E80 - 44 bytes
+// ClientGetAccountId - 44 bytes
 
 // 0x0000000140C83EC0
-// sub_0000000140C83EC0 - 42 bytes
+// ClientGetAccountCreated - 42 bytes
 
 // 0x0000000140C83EF0
 // sub_0000000140C83EF0 - 45 bytes
@@ -145,7 +151,7 @@
 // sub_0000000140C83F30 - 41 bytes
 
 // 0x0000000140C83F60
-// sub_0000000140C83F60 - 46 bytes
+// ClientGetTradeState - 46 bytes
 
 // 0x0000000140C83FA0
 // sub_0000000140C83FA0 - 33 bytes
@@ -154,52 +160,52 @@
 // sub_0000000140C83FD0 - 215 bytes
 
 // 0x0000000140C840B0
-// sub_0000000140C840B0 - 96 bytes
+// CLIENTS_SetPlayerUnitAlive - 96 bytes
 
 // 0x0000000140C84120
-// sub_0000000140C84120 - 145 bytes
+// ClientGetSaveSectionData - 145 bytes
 
 // 0x0000000140C84260
-// sub_0000000140C84260 - 134 bytes
+// ClientClearSaveData - 134 bytes
 
 // 0x0000000140C842F0
 // sub_0000000140C842F0 - 96 bytes
 
 // 0x0000000140C84360
-// sub_0000000140C84360 - 323 bytes
+// ClientSetSaveData - 323 bytes
 
 // 0x0000000140C844B0
-// sub_0000000140C844B0 - 124 bytes
+// ClientHasSaveData - 124 bytes
 
 // 0x0000000140C84540
-// sub_0000000140C84540 - 82 bytes
+// ClientGetPlayerData - 82 bytes
 
 // 0x0000000140C845A0
-// sub_0000000140C845A0 - 66 bytes
+// ClearClientsList - 66 bytes
 
 // 0x0000000140C84610
 // sub_0000000140C84610 - 210 bytes
 
 // 0x0000000140C846F0
-// sub_0000000140C846F0 - 131 bytes
+// GameGetClientByID - 131 bytes
 
 // 0x0000000140C84780
-// sub_0000000140C84780 - 97 bytes
+// ClientOpenFromId - 97 bytes
 
 // 0x0000000140C847F0
 // sub_0000000140C847F0 - 5 bytes
 
 // 0x0000000140C84800
-// sub_0000000140C84800 - 263 bytes
+// ClientSetQueuedPacketData - 263 bytes
 
 // 0x0000000140C84910
-// sub_0000000140C84910 - 105 bytes
+// ClientSetQueuedPacketFrame - 105 bytes
 
 // 0x0000000140C84980
-// sub_0000000140C84980 - 18 bytes
+// ClientResetQueuedPacketFrames - 18 bytes
 
 // 0x0000000140C849A0
-// sub_0000000140C849A0 - 106 bytes
+// ClientGetQueuedPacketData - 106 bytes
 
 // 0x0000000140C84A10
 // sub_0000000140C84A10 - 315 bytes
@@ -208,82 +214,82 @@
 // sub_0000000140C84B60 - 130 bytes
 
 // 0x0000000140C84BF0
-// sub_0000000140C84BF0 - 37 bytes
+// GAME_ClearClientList - 37 bytes
 
 // 0x0000000140C84C20
-// sub_0000000140C84C20 - 110 bytes
+// GameDeallocateClients - 110 bytes
 
 // 0x0000000140C84CA0
-// sub_0000000140C84CA0 - 768 bytes
+// GameCreateClient - 768 bytes
 
 // 0x0000000140C84FB0
-// sub_0000000140C84FB0 - 2114 bytes
+// ClientAddPlayerToGame - 2114 bytes
 
 // 0x0000000140C85800
 // sub_0000000140C85800 - 2141 bytes
 
 // 0x0000000140C86070
-// sub_0000000140C86070 - 165 bytes
+// ClientInitTradeState - 165 bytes
 
 // 0x0000000140C86120
-// sub_0000000140C86120 - 1870 bytes
+// ClientDeallocate - 1870 bytes
 
 // 0x0000000140C86880
-// sub_0000000140C86880 - 79 bytes
+// GameHasClientById - 79 bytes
 
 // 0x0000000140C868E0
-// sub_0000000140C868E0 - 48 bytes
+// ClientGetCLoopValue - 48 bytes
 
 // 0x0000000140C86920
-// sub_0000000140C86920 - 48 bytes
+// ClientGetPrevCLoopValue - 48 bytes
 
 // 0x0000000140C86960
-// sub_0000000140C86960 - 33 bytes
+// ClientSetPrevCLoopValue - 33 bytes
 
 // 0x0000000140C86990
-// sub_0000000140C86990 - 471 bytes
+// ClientProcessUnitUpdates - 471 bytes
 
 // 0x0000000140C86B70
 // sub_0000000140C86B70 - 499 bytes
 
 // 0x0000000140C86D70
-// sub_0000000140C86D70 - 127 bytes
+// ClientSetRoom - 127 bytes
 
 // 0x0000000140C86E00
-// sub_0000000140C86E00 - 83 bytes
+// ClientGetRoom - 83 bytes
 
 // 0x0000000140C86E60
-// sub_0000000140C86E60 - 87 bytes
+// ClientSetState - 87 bytes
 
 // 0x0000000140C86EC0
-// sub_0000000140C86EC0 - 147 bytes
+// ClientAtState - 147 bytes
 
 // 0x0000000140C86F60
-// sub_0000000140C86F60 - 156 bytes
+// ClientSetName - 156 bytes
 
 // 0x0000000140C87010
-// sub_0000000140C87010 - 118 bytes
+// ClientGetIDFromBattlenetAccountID - 118 bytes
 
 // 0x0000000140C87090
-// sub_0000000140C87090 - 93 bytes
+// ClientSetCharacterCreateTime - 93 bytes
 
 // 0x0000000140C87100
-// sub_0000000140C87100 - 83 bytes
+// ClientGetCharacterCreateTime - 83 bytes
 
 // 0x0000000140C87160
 // sub_0000000140C87160 - 94 bytes
 
 // 0x0000000140C871D0
-// sub_0000000140C871D0 - 194 bytes
+// ClientSetShareData - 194 bytes
 
 // 0x0000000140C872A0
-// sub_0000000140C872A0 - 134 bytes
+// ClientGetShareData - 134 bytes
 
 // 0x0000000140C87330
-// sub_0000000140C87330 - 90 bytes
+// ClientSetClientHasShareData - 90 bytes
 
 // 0x0000000140C87390
-// sub_0000000140C87390 - 82 bytes
+// ClientGetHasShareData - 82 bytes
 
 // 0x0000000140C873F0
 // sub_0000000140C873F0 - 96 bytes
@@ -295,10 +301,10 @@
 // sub_0000000140C874D0 - 18 bytes
 
 // 0x0000000140C874F0
-// sub_0000000140C874F0 - 83 bytes
+// ClientSend_SCMD_UNITCTRL - 83 bytes
 
 // 0x0000000140C87550
-// sub_0000000140C87550 - 516 bytes
+// GetSysErrorEnumName - 516 bytes
 
 // 0x0000000140C87760
 // sub_0000000140C87760 - 147 bytes
@@ -310,7 +316,7 @@
 // sub_0000000140C878A0 - 185 bytes
 
 // 0x0000000140C87960
-// sub_0000000140C87960 - 1136 bytes
+// CLIENTS_FillCharacterPreviewInfo - 1136 bytes
 
 // 0x0000000140C87DE0
 // sub_0000000140C87DE0 - 152 bytes
@@ -380,3 +386,9 @@
 
 // 0x0000000140C8C1E0
 // sub_0000000140C8C1E0 - 143 bytes
+
+// 0x0000000140C8D910
+// sub_0000000140C8D910 - 59 bytes
+
+// 0x0000000140C8E900
+// sub_0000000140C8E900 - 30 bytes

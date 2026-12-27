@@ -1,7 +1,16 @@
 // Source/D2Client/Unit/UnitMode.cpp
-// D2R 91923 Debug - 24 functions, 11,763 bytes
+// D2R 91923 Debug - 27 functions, 12,230 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014049AD40
+// sub_000000014049AD40 - 205 bytes
+
+// 0x000000014049AE50
+// UNITMODE_SetPathTargetPos - 123 bytes
+
+// 0x000000014049AEE0
+// UNITMODE_SetPathTargetUnit - 139 bytes
 
 // 0x000000014049AF80
 // sub_000000014049AF80 - 338 bytes
@@ -19,13 +28,13 @@
 // sub_000000014049B5D0 - 256 bytes
 
 // 0x000000014049B6E0
-// sub_000000014049B6E0 - 135 bytes
+// UNITMODE_UpdateUnitPath - 135 bytes
 
 // 0x000000014049B770
 // sub_000000014049B770 - 55 bytes
 
 // 0x000000014049B7B0
-// sub_000000014049B7B0 - 2025 bytes
+// UNITMODE_DoUnitAction - 2025 bytes
 
 // 0x000000014049BFA0
 // sub_000000014049BFA0 - 530 bytes
@@ -34,7 +43,7 @@
 // sub_000000014049C1C0 - 286 bytes
 
 // 0x000000014049C2F0
-// sub_000000014049C2F0 - 2649 bytes
+// UNITMODE_InteractWithUnit - 2649 bytes
 
 // 0x000000014049CD50
 // sub_000000014049CD50 - 73 bytes
@@ -52,7 +61,7 @@
 // sub_000000014049D3B0 - 774 bytes
 
 // 0x000000014049D6C0
-// sub_000000014049D6C0 - 384 bytes
+// UNITMODE_IsTargetInRange - 384 bytes
 
 // 0x000000014049D850
 // sub_000000014049D850 - 217 bytes

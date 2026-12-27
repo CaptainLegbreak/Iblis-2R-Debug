@@ -1,46 +1,49 @@
 // Source/D2Game/Unit/PlayerList.cpp
-// D2R 91923 Debug - 15 functions, 2,433 bytes
+// D2R 91923 Debug - 16 functions, 2,599 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
+// 0x0000000140D88A10
+// PLAYERLIST_FreePlayerLists - 166 bytes
+
 // 0x0000000140D88AC0
-// sub_0000000140D88AC0 - 329 bytes
+// PLAYERLIST_AllocPlayerList - 329 bytes
 
 // 0x0000000140D88C10
-// sub_0000000140D88C10 - 241 bytes
+// PLAYERLIST_IterateCallback_FreePlayerList - 241 bytes
 
 // 0x0000000140D88D10
-// sub_0000000140D88D10 - 228 bytes
+// PLAYERLIST_ToggleFlag - 228 bytes
 
 // 0x0000000140D88E00
-// sub_0000000140D88E00 - 86 bytes
+// PLAYERLIST_CheckFlag - 86 bytes
 
 // 0x0000000140D88E60
-// sub_0000000140D88E60 - 76 bytes
+// PLAYERLIST_GetFlags - 76 bytes
 
 // 0x0000000140D88EC0
-// sub_0000000140D88EC0 - 78 bytes
+// PLAYERLIST_SetPartyState - 78 bytes
 
 // 0x0000000140D88F20
-// sub_0000000140D88F20 - 79 bytes
+// PLAYERLIST_GetPartyState - 79 bytes
 
 // 0x0000000140D88F80
-// sub_0000000140D88F80 - 182 bytes
+// PLAYERLIST_SendPartyState - 182 bytes
 
 // 0x0000000140D89040
-// sub_0000000140D89040 - 145 bytes
+// PLAYERLIST_BroadcastFlags - 145 bytes
 
 // 0x0000000140D890E0
-// sub_0000000140D890E0 - 88 bytes
+// PLAYERLIST_InitializePlayerRelations - 88 bytes
 
 // 0x0000000140D89140
-// sub_0000000140D89140 - 210 bytes
+// PLAYERLIST_ResetPendingPartyInvitations - 210 bytes
 
 // 0x0000000140D89220
-// sub_0000000140D89220 - 105 bytes
+// PLAYERLIST_GetHostileDelay - 105 bytes
 
 // 0x0000000140D89290
-// sub_0000000140D89290 - 106 bytes
+// PLAYERLIST_SetHostileDelay - 106 bytes
 
 // 0x0000000140D89300
 // sub_0000000140D89300 - 149 bytes

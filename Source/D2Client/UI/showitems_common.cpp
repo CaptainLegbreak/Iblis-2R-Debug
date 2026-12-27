@@ -1,0 +1,34 @@
+// Source/D2Client/UI/showitems_common.cpp
+// D2R 91923 Debug - 10 functions, 2,103 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001406BD0A0
+// sub_00000001406BD0A0 - 1287 bytes
+
+// 0x00000001406BD5B0
+// sub_00000001406BD5B0 - 269 bytes
+
+// 0x00000001406BD6D0
+// sub_00000001406BD6D0 - 119 bytes
+
+// 0x00000001406BD760
+// sub_00000001406BD760 - 43 bytes
+
+// 0x00000001406BD7A0
+// sub_00000001406BD7A0 - 60 bytes
+
+// 0x00000001406BD7F0
+// sub_00000001406BD7F0 - 51 bytes
+
+// 0x00000001406BD830
+// sub_00000001406BD830 - 99 bytes
+
+// 0x00000001406BD8A0
+// sub_00000001406BD8A0 - 98 bytes
+
+// 0x00000001406BDE90
+// sub_00000001406BDE90 - 38 bytes
+
+// 0x00000001406BDEC0
+// sub_00000001406BDEC0 - 39 bytes

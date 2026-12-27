@@ -1,5 +1,5 @@
 // Source/D2Common/DataTbls/DataTbls.cpp
-// D2R 91923 Debug - 193 functions, 82,706 bytes
+// D2R 91923 Debug - 196 functions, 82,883 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -19,7 +19,7 @@
 // DataTablesInitAll - 1056 bytes
 
 // 0x0000000140924590
-// sub_0000000140924590 - 145 bytes
+// DataTablesGetInstance - 145 bytes
 
 // 0x0000000140924630
 // sub_0000000140924630 - 162 bytes
@@ -43,13 +43,13 @@
 // sub_0000000140924AD0 - 149 bytes
 
 // 0x0000000140924B70
-// sub_0000000140924B70 - 153 bytes
+// DATATBLS_GetLevelThreshold - 153 bytes
 
 // 0x0000000140924C10
-// sub_0000000140924C10 - 139 bytes
+// DATATBLS_GetMaxLevel - 139 bytes
 
 // 0x0000000140924CB0
-// sub_0000000140924CB0 - 248 bytes
+// DATATBLS_GetCurrentLevelFromExp - 248 bytes
 
 // 0x0000000140924DB0
 // sub_0000000140924DB0 - 155 bytes
@@ -82,7 +82,7 @@
 // sub_00000001409255D0 - 497 bytes
 
 // 0x00000001409257D0
-// sub_00000001409257D0 - 4079 bytes
+// DATATBLS_LoadSomeTxts - 4079 bytes
 
 // 0x00000001409267D0
 // sub_00000001409267D0 - 872 bytes
@@ -91,40 +91,40 @@
 // sub_0000000140926B40 - 1473 bytes
 
 // 0x0000000140927110
-// sub_0000000140927110 - 5414 bytes
+// DATATBLS_LoadCharStatsTxt - 5414 bytes
 
 // 0x0000000140928640
-// sub_0000000140928640 - 711 bytes
+// DATATBLS_LoadExperienceTxt - 711 bytes
 
 // 0x0000000140928910
 // sub_0000000140928910 - 319 bytes
 
 // 0x0000000140928A60
-// sub_0000000140928A60 - 28658 bytes
+// DATATBLS_LoadSkills_SkillDescTxt - 28658 bytes
 
 // 0x000000014092FA60
 // sub_000000014092FA60 - 458 bytes
 
 // 0x000000014092FC30
-// sub_000000014092FC30 - 2227 bytes
+// DATATBLS_LoadDifficultyLevelsTxt - 2227 bytes
 
 // 0x00000001409304F0
 // sub_00000001409304F0 - 234 bytes
 
 // 0x00000001409305E0
-// sub_00000001409305E0 - 275 bytes
+// DATATBLS_BuildStateListByFlag - 275 bytes
 
 // 0x0000000140930700
 // sub_0000000140930700 - 244 bytes
 
 // 0x0000000140930800
-// sub_0000000140930800 - 5652 bytes
+// DATATBLS_LoadStatesTxt - 5652 bytes
 
 // 0x0000000140931E20
 // sub_0000000140931E20 - 335 bytes
 
 // 0x0000000140931F80
-// sub_0000000140931F80 - 1954 bytes
+// DATATBLS_LoadPetTypeTxt - 1954 bytes
 
 // 0x0000000140932730
 // sub_0000000140932730 - 83 bytes
@@ -581,3 +581,12 @@
 
 // 0x000000014094BC50
 // sub_000000014094BC50 - 67 bytes
+
+// 0x000000014094C560
+// sub_000000014094C560 - 59 bytes
+
+// 0x000000014094C650
+// sub_000000014094C650 - 59 bytes
+
+// 0x000000014094C6F0
+// sub_000000014094C6F0 - 59 bytes

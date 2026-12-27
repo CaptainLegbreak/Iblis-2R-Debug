@@ -1,7 +1,10 @@
 // Source/D2Entity/D2EntitySystem.cpp
-// D2R 91923 Debug - 26 functions, 3,694 bytes
+// D2R 91923 Debug - 41 functions, 6,375 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001416F7360
+// sub_00000001416F7360 - 128 bytes
 
 // 0x00000001416F7430
 // EntitySystem::ExecuteDeferredOperations - 1147 bytes
@@ -80,3 +83,45 @@
 
 // 0x00000001416FA710
 // sub_00000001416FA710 - 81 bytes
+
+// 0x00000001416FAC40
+// sub_00000001416FAC40 - 52 bytes
+
+// 0x00000001416FACD0
+// sub_00000001416FACD0 - 102 bytes
+
+// 0x00000001416FAF30
+// sub_00000001416FAF30 - 63 bytes
+
+// 0x00000001416FB050
+// sub_00000001416FB050 - 182 bytes
+
+// 0x00000001416FB140
+// sub_00000001416FB140 - 156 bytes
+
+// 0x00000001416FB3E0
+// sub_00000001416FB3E0 - 17 bytes
+
+// 0x00000001416FB400
+// sub_00000001416FB400 - 83 bytes
+
+// 0x00000001416FB540
+// sub_00000001416FB540 - 107 bytes
+
+// 0x00000001416FB780
+// sub_00000001416FB780 - 127 bytes
+
+// 0x00000001416FC1F0
+// sub_00000001416FC1F0 - 91 bytes
+
+// 0x00000001416FC530
+// sub_00000001416FC530 - 145 bytes
+
+// 0x00000001416FC5F0
+// sub_00000001416FC5F0 - 70 bytes
+
+// 0x00000001416FC6E0
+// sub_00000001416FC6E0 - 55 bytes
+
+// 0x00000001416FD060
+// sub_00000001416FD060 - 1303 bytes

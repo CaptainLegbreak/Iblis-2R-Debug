@@ -1,7 +1,13 @@
 // Source/D2Client/Game/BVT/ProcessToggleSDAndHDBVT.cpp
-// D2R 91923 Debug - 7 functions, 439 bytes
+// D2R 91923 Debug - 9 functions, 1,699 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001407BF7C0
+// sub_00000001407BF7C0 - 1176 bytes
+
+// 0x00000001407C6260
+// sub_00000001407C6260 - 84 bytes
 
 // 0x00000001407C65D0
 // sub_00000001407C65D0 - 25 bytes

@@ -1,7 +1,28 @@
 // Source/D2UI/PresenceIcons.cpp
-// D2R 91923 Debug - 1 functions, 579 bytes
+// D2R 91923 Debug - 8 functions, 2,828 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
+// 0x0000000141680F40
+// sub_0000000141680F40 - 896 bytes
+
+// 0x00000001416812D0
+// sub_00000001416812D0 - 59 bytes
+
+// 0x0000000141681DB0
+// sub_0000000141681DB0 - 644 bytes
+
+// 0x0000000141682690
+// sub_0000000141682690 - 82 bytes
+
+// 0x0000000141682750
+// sub_0000000141682750 - 172 bytes
+
+// 0x0000000141682B00
+// sub_0000000141682B00 - 274 bytes
+
 // 0x0000000141682DC0
 // sub_0000000141682DC0 - 579 bytes
+
+// 0x00000001416833B0
+// sub_00000001416833B0 - 122 bytes

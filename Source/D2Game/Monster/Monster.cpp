@@ -43,25 +43,25 @@
 // sub_0000000140E03CA0 - 117 bytes
 
 // 0x0000000140E03D20
-// sub_0000000140E03D20 - 466 bytes
+// MONSTER_UpdateAiCallbackEvent - 466 bytes
 
 // 0x0000000140E03F00
-// sub_0000000140E03F00 - 67 bytes
+// MONSTER_DeleteEvents - 67 bytes
 
 // 0x0000000140E03F50
 // sub_0000000140E03F50 - 513 bytes
 
 // 0x0000000140E04160
-// sub_0000000140E04160 - 62 bytes
+// MONSTER_GetHpBonus - 62 bytes
 
 // 0x0000000140E041B0
-// sub_0000000140E041B0 - 608 bytes
+// MONSTER_GetPlayerCountBonus - 608 bytes
 
 // 0x0000000140E04420
-// sub_0000000140E04420 - 445 bytes
+// MONSTER_ResetMonsterModesInLevel - 445 bytes
 
 // 0x0000000140E045F0
-// sub_0000000140E045F0 - 511 bytes
+// MONSTERAI_CreateAndEquipItem - 511 bytes
 
 // 0x0000000140E04800
 // sub_0000000140E04800 - 73 bytes
@@ -73,13 +73,13 @@
 // sub_0000000140E048A0 - 64 bytes
 
 // 0x0000000140E048F0
-// sub_0000000140E048F0 - 2885 bytes
+// MONSTER_InitializeStats - 2885 bytes
 
 // 0x0000000140E05440
 // sub_0000000140E05440 - 1228 bytes
 
 // 0x0000000140E05920
-// sub_0000000140E05920 - 62 bytes
+// MONSTER_GetExperienceBonus - 62 bytes
 
 // 0x0000000140E06420
 // sub_0000000140E06420 - 76 bytes

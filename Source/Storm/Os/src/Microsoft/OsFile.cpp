@@ -1,7 +1,31 @@
 // Source/Storm/Os/src/Microsoft/OsFile.cpp
-// D2R 91923 Debug - 1 functions, 165 bytes
+// D2R 91923 Debug - 9 functions, 4,292 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001437133F0
+// sub_00000001437133F0 - 930 bytes
+
+// 0x00000001437137A0
+// sub_00000001437137A0 - 291 bytes
+
+// 0x00000001437138D0
+// sub_00000001437138D0 - 346 bytes
+
+// 0x0000000143713A30
+// sub_0000000143713A30 - 521 bytes
+
+// 0x0000000143713C40
+// sub_0000000143713C40 - 893 bytes
+
+// 0x0000000143713FD0
+// sub_0000000143713FD0 - 909 bytes
+
+// 0x0000000143714370
+// sub_0000000143714370 - 150 bytes
+
+// 0x0000000143714A10
+// sub_0000000143714A10 - 87 bytes
 
 // 0x0000000143714C70
 // sub_0000000143714C70 - 165 bytes

@@ -1,7 +1,16 @@
 // Source/D2Render/animation_controller.cpp
-// D2R 91923 Debug - 37 functions, 8,337 bytes
+// D2R 91923 Debug - 43 functions, 10,159 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000142EB4DA0
+// sub_0000000142EB4DA0 - 156 bytes
+
+// 0x0000000142EB4E50
+// sub_0000000142EB4E50 - 154 bytes
+
+// 0x0000000142EB4EF0
+// sub_0000000142EB4EF0 - 245 bytes
 
 // 0x0000000142EB4FF0
 // sub_0000000142EB4FF0 - 576 bytes
@@ -113,3 +122,12 @@
 
 // 0x0000000142EB8B40
 // sub_0000000142EB8B40 - 30 bytes
+
+// 0x0000000142EB8BB0
+// sub_0000000142EB8BB0 - 1007 bytes
+
+// 0x0000000142EB9180
+// sub_0000000142EB9180 - 27 bytes
+
+// 0x0000000142EB91B0
+// sub_0000000142EB91B0 - 233 bytes

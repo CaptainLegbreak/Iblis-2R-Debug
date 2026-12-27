@@ -1,5 +1,5 @@
 // Source/Packages/bgs-sdk/src/low/service/profanity/profanity_filter_cache.cpp
-// D2R 91923 Debug - 16 functions, 8,877 bytes
+// D2R 91923 Debug - 17 functions, 9,409 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -50,3 +50,6 @@
 
 // 0x0000000144AFA010
 // sub_0000000144AFA010 - 184 bytes
+
+// 0x0000000144AFD040
+// sub_0000000144AFD040 - 532 bytes

@@ -1,10 +1,16 @@
 // Source/D2UI/MoviePlayerWidget.cpp
-// D2R 91923 Debug - 13 functions, 7,049 bytes
+// D2R 91923 Debug - 17 functions, 8,759 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
+// 0x00000001416A3D90
+// MoviePlayerWidget::Update - 1188 bytes
+
+// 0x00000001416A4240
+// oviePlayerWidget::Draw - 350 bytes
+
 // 0x00000001416A43B0
-// sub_00000001416A43B0 - 1462 bytes
+// MoviePlayerWidget::OnMessage - 1462 bytes
 
 // 0x00000001416A4970
 // sub_00000001416A4970 - 1220 bytes
@@ -41,3 +47,9 @@
 
 // 0x00000001416A6BF0
 // sub_00000001416A6BF0 - 520 bytes
+
+// 0x00000001416A72A0
+// sub_00000001416A72A0 - 84 bytes
+
+// 0x00000001416A73B0
+// sub_00000001416A73B0 - 88 bytes

@@ -1,7 +1,40 @@
 // Source/Packages/tact/src/container/memory_container.cpp
-// D2R 91923 Debug - 15 functions, 3,110 bytes
+// D2R 91923 Debug - 26 functions, 5,464 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001435AEF30
+// sub_00000001435AEF30 - 66 bytes
+
+// 0x00000001435AEFA0
+// sub_00000001435AEFA0 - 101 bytes
+
+// 0x00000001435AF010
+// sub_00000001435AF010 - 336 bytes
+
+// 0x00000001435AF170
+// sub_00000001435AF170 - 336 bytes
+
+// 0x00000001435AF2D0
+// sub_00000001435AF2D0 - 129 bytes
+
+// 0x00000001435AF360
+// sub_00000001435AF360 - 80 bytes
+
+// 0x00000001435AF3C0
+// sub_00000001435AF3C0 - 438 bytes
+
+// 0x00000001435AF580
+// sub_00000001435AF580 - 326 bytes
+
+// 0x00000001435AF6D0
+// sub_00000001435AF6D0 - 124 bytes
+
+// 0x00000001435AF760
+// sub_00000001435AF760 - 305 bytes
+
+// 0x00000001435AF8A0
+// sub_00000001435AF8A0 - 113 bytes
 
 // 0x00000001435AF920
 // sub_00000001435AF920 - 334 bytes

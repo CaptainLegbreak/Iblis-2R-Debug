@@ -1,7 +1,28 @@
 // Source/BlizzardLibs/exe/ClientSdkFirewallHelper/src/firewall_helper.cpp
-// D2R 91923 Debug - 24 functions, 10,972 bytes
+// D2R 91923 Debug - 37 functions, 13,460 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001451F9C50
+// sub_00000001451F9C50 - 47 bytes
+
+// 0x00000001451F9C90
+// sub_00000001451F9C90 - 92 bytes
+
+// 0x00000001451F9D00
+// sub_00000001451F9D00 - 103 bytes
+
+// 0x00000001451F9D70
+// sub_00000001451F9D70 - 67 bytes
+
+// 0x00000001451F9DE0
+// sub_00000001451F9DE0 - 640 bytes
+
+// 0x00000001451FA070
+// sub_00000001451FA070 - 373 bytes
+
+// 0x00000001451FA1F0
+// sub_00000001451FA1F0 - 303 bytes
 
 // 0x00000001451FA330
 // sub_00000001451FA330 - 689 bytes
@@ -74,3 +95,21 @@
 
 // 0x00000001451FE940
 // sub_00000001451FE940 - 1744 bytes
+
+// 0x00000001451FF300
+// sub_00000001451FF300 - 169 bytes
+
+// 0x00000001451FF3E0
+// sub_00000001451FF3E0 - 87 bytes
+
+// 0x00000001451FF570
+// sub_00000001451FF570 - 262 bytes
+
+// 0x00000001451FF6C0
+// sub_00000001451FF6C0 - 91 bytes
+
+// 0x00000001451FF7A0
+// sub_00000001451FF7A0 - 82 bytes
+
+// 0x00000001451FF8C0
+// sub_00000001451FF8C0 - 172 bytes

@@ -1,5 +1,5 @@
 // Source/D2Launch/Widgets/JoinGamePanel.cpp
-// D2R 91923 Debug - 28 functions, 15,370 bytes
+// D2R 91923 Debug - 34 functions, 16,031 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -51,9 +51,6 @@
 // 0x0000000144020810
 // sub_0000000144020810 - 1880 bytes
 
-// 0x0000000144020F70
-// sub_0000000144020F70 - 470 bytes
-
 // 0x0000000144021150
 // sub_0000000144021150 - 167 bytes
 
@@ -86,3 +83,24 @@
 
 // 0x00000001440249A0
 // sub_00000001440249A0 - 184 bytes
+
+// 0x0000000144024B80
+// sub_0000000144024B80 - 680 bytes
+
+// 0x0000000144025090
+// sub_0000000144025090 - 84 bytes
+
+// 0x00000001440252A0
+// sub_00000001440252A0 - 88 bytes
+
+// 0x00000001440253D0
+// sub_00000001440253D0 - 17 bytes
+
+// 0x0000000144025E30
+// sub_0000000144025E30 - 73 bytes
+
+// 0x0000000144025F00
+// sub_0000000144025F00 - 64 bytes
+
+// 0x0000000144025FA0
+// sub_0000000144025FA0 - 125 bytes

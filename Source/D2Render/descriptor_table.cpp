@@ -1,7 +1,16 @@
 // Source/D2Render/descriptor_table.cpp
-// D2R 91923 Debug - 11 functions, 4,418 bytes
+// D2R 91923 Debug - 15 functions, 5,820 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001430A6370
+// sub_00000001430A6370 - 1024 bytes
+
+// 0x00000001430A6780
+// sub_00000001430A6780 - 215 bytes
+
+// 0x00000001430A6860
+// sub_00000001430A6860 - 34 bytes
 
 // 0x00000001430A68C0
 // sub_00000001430A68C0 - 1779 bytes
@@ -35,3 +44,6 @@
 
 // 0x00000001430AA980
 // sub_00000001430AA980 - 102 bytes
+
+// 0x00000001430AC1A0
+// sub_00000001430AC1A0 - 129 bytes

@@ -1,7 +1,16 @@
 // Source/Packages/tact/src/config/config.cpp
-// D2R 91923 Debug - 11 functions, 3,108 bytes
+// D2R 91923 Debug - 15 functions, 4,046 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001435DA630
+// sub_00000001435DA630 - 371 bytes
+
+// 0x00000001435DA7B0
+// sub_00000001435DA7B0 - 243 bytes
+
+// 0x00000001435DA8B0
+// sub_00000001435DA8B0 - 262 bytes
 
 // 0x00000001435DA9C0
 // sub_00000001435DA9C0 - 219 bytes
@@ -35,3 +44,6 @@
 
 // 0x00000001435DBB90
 // sub_00000001435DBB90 - 70 bytes
+
+// 0x00000001435DBDD0
+// sub_00000001435DBDD0 - 62 bytes

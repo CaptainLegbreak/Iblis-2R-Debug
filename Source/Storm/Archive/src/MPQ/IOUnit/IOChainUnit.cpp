@@ -4,4 +4,4 @@
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
 // 0x000000014351A530
-// sub_000000014351A530 - 123 bytes
+// IOChainUnit::Create - 123 bytes

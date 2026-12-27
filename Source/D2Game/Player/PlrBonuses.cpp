@@ -4,13 +4,13 @@
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
 // 0x0000000140E94520
-// sub_0000000140E94520 - 261 bytes
+// UnitApplyIgrBonuses - 261 bytes
 
 // 0x0000000140E94630
-// sub_0000000140E94630 - 555 bytes
+// UnitApplyLimitedTimeEventBonuses - 555 bytes
 
 // 0x0000000140E94870
-// sub_0000000140E94870 - 1270 bytes
+// GameApplyClientBonuses - 1270 bytes
 
 // 0x0000000140E94D70
 // sub_0000000140E94D70 - 348 bytes

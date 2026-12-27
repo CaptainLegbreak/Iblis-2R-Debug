@@ -1,7 +1,16 @@
 // Source/Packages/tact/src/codec/e_spec.cpp
-// D2R 91923 Debug - 18 functions, 8,864 bytes
+// D2R 91923 Debug - 21 functions, 9,510 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143582860
+// sub_0000000143582860 - 273 bytes
+
+// 0x0000000143582980
+// sub_0000000143582980 - 143 bytes
+
+// 0x0000000143582A20
+// sub_0000000143582A20 - 230 bytes
 
 // 0x0000000143582B10
 // sub_0000000143582B10 - 437 bytes

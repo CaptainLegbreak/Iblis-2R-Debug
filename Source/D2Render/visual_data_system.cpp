@@ -1,5 +1,5 @@
 // Source/D2Render/visual_data_system.cpp
-// D2R 91923 Debug - 89 functions, 37,370 bytes
+// D2R 91923 Debug - 96 functions, 38,361 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -269,3 +269,24 @@
 
 // 0x0000000142FBCE40
 // sub_0000000142FBCE40 - 72 bytes
+
+// 0x0000000142FBD170
+// sub_0000000142FBD170 - 50 bytes
+
+// 0x0000000142FBD2E0
+// sub_0000000142FBD2E0 - 111 bytes
+
+// 0x0000000142FBD5C0
+// sub_0000000142FBD5C0 - 176 bytes
+
+// 0x0000000142FBD980
+// sub_0000000142FBD980 - 46 bytes
+
+// 0x0000000142FBD9C0
+// sub_0000000142FBD9C0 - 50 bytes
+
+// 0x0000000142FBDBF0
+// sub_0000000142FBDBF0 - 26 bytes
+
+// 0x0000000142FC0510
+// sub_0000000142FC0510 - 532 bytes

@@ -1,7 +1,10 @@
 // Source/D2Prism/HDOnly/AttackFX.cpp
-// D2R 91923 Debug - 56 functions, 20,056 bytes
+// D2R 91923 Debug - 70 functions, 22,469 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014147E980
+// AttackFX::UpdateIfNeeded - 216 bytes
 
 // 0x000000014147EA60
 // sub_000000014147EA60 - 1314 bytes
@@ -170,3 +173,42 @@
 
 // 0x0000000141491580
 // sub_0000000141491580 - 303 bytes
+
+// 0x0000000141491EF0
+// sub_0000000141491EF0 - 151 bytes
+
+// 0x00000001414920F0
+// sub_00000001414920F0 - 285 bytes
+
+// 0x00000001414922A0
+// sub_00000001414922A0 - 232 bytes
+
+// 0x0000000141492AB0
+// sub_0000000141492AB0 - 120 bytes
+
+// 0x0000000141492C80
+// sub_0000000141492C80 - 130 bytes
+
+// 0x0000000141492D90
+// bcSetW - 118 bytes
+
+// 0x00000001414933F0
+// sub_00000001414933F0 - 52 bytes
+
+// 0x0000000141493440
+// sub_0000000141493440 - 70 bytes
+
+// 0x00000001414935B0
+// sub_00000001414935B0 - 27 bytes
+
+// 0x00000001414938D0
+// sub_00000001414938D0 - 16 bytes
+
+// 0x0000000141493E00
+// sub_0000000141493E00 - 389 bytes
+
+// 0x0000000141493FF0
+// sub_0000000141493FF0 - 389 bytes
+
+// 0x00000001414942D0
+// sub_00000001414942D0 - 218 bytes

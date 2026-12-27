@@ -1,7 +1,16 @@
 // Source/Packages/bgs-sdk/src/low/rpc/transport_v1/websocket_rpc_frame_transport.cpp
-// D2R 91923 Debug - 17 functions, 5,731 bytes
+// D2R 91923 Debug - 20 functions, 6,370 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000144B04C10
+// sub_0000000144B04C10 - 298 bytes
+
+// 0x0000000144B04D40
+// sub_0000000144B04D40 - 92 bytes
+
+// 0x0000000144B04DB0
+// sub_0000000144B04DB0 - 249 bytes
 
 // 0x0000000144B04EB0
 // sub_0000000144B04EB0 - 2310 bytes

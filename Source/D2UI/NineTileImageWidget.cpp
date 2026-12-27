@@ -1,0 +1,34 @@
+// Source/D2UI/NineTileImageWidget.cpp
+// D2R 91923 Debug - 10 functions, 7,336 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001416A7A40
+// NineTileImageWidget::Draw - 4899 bytes
+
+// 0x00000001416A8D70
+// sub_00000001416A8D70 - 898 bytes
+
+// 0x00000001416A9120
+// sub_00000001416A9120 - 526 bytes
+
+// 0x00000001416A9340
+// sub_00000001416A9340 - 18 bytes
+
+// 0x00000001416A9B00
+// sub_00000001416A9B00 - 76 bytes
+
+// 0x00000001416A9BA0
+// sub_00000001416A9BA0 - 456 bytes
+
+// 0x00000001416A9DE0
+// sub_00000001416A9DE0 - 224 bytes
+
+// 0x00000001416AA000
+// sub_00000001416AA000 - 67 bytes
+
+// 0x00000001416AA060
+// sub_00000001416AA060 - 84 bytes
+
+// 0x00000001416AA120
+// sub_00000001416AA120 - 88 bytes

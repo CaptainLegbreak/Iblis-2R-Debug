@@ -1,7 +1,31 @@
 // Source/D2Render/debug/debug_texture_view.cpp
-// D2R 91923 Debug - 1 functions, 552 bytes
+// D2R 91923 Debug - 9 functions, 6,390 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014313C8E0
+// sub_000000014313C8E0 - 902 bytes
+
+// 0x000000014313CC70
+// sub_000000014313CC70 - 432 bytes
+
+// 0x000000014313CE30
+// sub_000000014313CE30 - 1497 bytes
+
+// 0x000000014313D410
+// sub_000000014313D410 - 18 bytes
+
+// 0x000000014313D430
+// sub_000000014313D430 - 2045 bytes
+
+// 0x000000014313DC40
+// sub_000000014313DC40 - 751 bytes
+
+// 0x000000014313DF40
+// sub_000000014313DF40 - 139 bytes
+
+// 0x000000014313F480
+// sub_000000014313F480 - 54 bytes
 
 // 0x000000014313F550
 // sub_000000014313F550 - 552 bytes

@@ -1,0 +1,31 @@
+// Source/Storm/Archive/src/Archive.cpp
+// D2R 91923 Debug - 9 functions, 1,627 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001434FFC20
+// sub_00000001434FFC20 - 590 bytes
+
+// 0x00000001434FFE80
+// sub_00000001434FFE80 - 80 bytes
+
+// 0x00000001434FFEE0
+// sub_00000001434FFEE0 - 68 bytes
+
+// 0x00000001434FFF30
+// sub_00000001434FFF30 - 173 bytes
+
+// 0x00000001434FFFF0
+// sub_00000001434FFFF0 - 141 bytes
+
+// 0x0000000143500090
+// sub_0000000143500090 - 31 bytes
+
+// 0x00000001435000C0
+// sub_00000001435000C0 - 166 bytes
+
+// 0x0000000143500170
+// sub_0000000143500170 - 127 bytes
+
+// 0x0000000143500200
+// sub_0000000143500200 - 251 bytes

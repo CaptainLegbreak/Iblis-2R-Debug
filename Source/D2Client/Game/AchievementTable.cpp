@@ -1,7 +1,25 @@
 // Source/D2Client/Game/AchievementTable.cpp
-// D2R 91923 Debug - 15 functions, 2,503 bytes
+// D2R 91923 Debug - 27 functions, 5,007 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001403AC930
+// sub_00000001403AC930 - 113 bytes
+
+// 0x00000001403ACA30
+// sub_00000001403ACA30 - 121 bytes
+
+// 0x00000001403ACAB0
+// sub_00000001403ACAB0 - 121 bytes
+
+// 0x00000001403ACB30
+// sub_00000001403ACB30 - 413 bytes
+
+// 0x00000001403ACCE0
+// sub_00000001403ACCE0 - 354 bytes
+
+// 0x00000001403ACE50
+// sub_00000001403ACE50 - 590 bytes
 
 // 0x00000001403AD0B0
 // sub_00000001403AD0B0 - 328 bytes
@@ -47,3 +65,21 @@
 
 // 0x00000001403B01F0
 // sub_00000001403B01F0 - 90 bytes
+
+// 0x00000001403B12F0
+// sub_00000001403B12F0 - 17 bytes
+
+// 0x00000001403B1310
+// sub_00000001403B1310 - 17 bytes
+
+// 0x00000001403B1450
+// sub_00000001403B1450 - 182 bytes
+
+// 0x00000001403B1580
+// sub_00000001403B1580 - 125 bytes
+
+// 0x00000001403B1960
+// sub_00000001403B1960 - 239 bytes
+
+// 0x00000001403B1B50
+// sub_00000001403B1B50 - 212 bytes

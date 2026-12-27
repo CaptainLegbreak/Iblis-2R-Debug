@@ -1,7 +1,25 @@
 // Source/D2BGS/Client/CRecentPlayersHandler.cpp
-// D2R 91923 Debug - 16 functions, 3,184 bytes
+// D2R 91923 Debug - 23 functions, 4,032 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000144A009A0
+// sub_0000000144A009A0 - 211 bytes
+
+// 0x0000000144A00A80
+// sub_0000000144A00A80 - 166 bytes
+
+// 0x0000000144A00B30
+// sub_0000000144A00B30 - 144 bytes
+
+// 0x0000000144A00BD0
+// sub_0000000144A00BD0 - 73 bytes
+
+// 0x0000000144A00C20
+// sub_0000000144A00C20 - 73 bytes
+
+// 0x0000000144A00C70
+// sub_0000000144A00C70 - 73 bytes
 
 // 0x0000000144A00F60
 // sub_0000000144A00F60 - 185 bytes
@@ -50,3 +68,6 @@
 
 // 0x0000000144A0D8E0
 // sub_0000000144A0D8E0 - 137 bytes
+
+// 0x0000000144A123F0
+// sub_0000000144A123F0 - 108 bytes

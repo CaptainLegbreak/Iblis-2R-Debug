@@ -4,10 +4,10 @@
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
 // 0x0000000140E55470
-// sub_0000000140E55470 - 383 bytes
+// SKILLS_ApplyAuraStatsToStatList - 383 bytes
 
 // 0x0000000140E55600
-// sub_0000000140E55600 - 386 bytes
+// SKILLS_ApplyPassiveStatsToStatList - 386 bytes
 
 // 0x0000000140E55790
 // sub_0000000140E55790 - 142 bytes
@@ -19,7 +19,7 @@
 // sub_0000000140E55C90 - 898 bytes
 
 // 0x0000000140E56020
-// sub_0000000140E56020 - 1107 bytes
+// SKILLS_SrvDo116_Wearwolf_Wearbear - 1107 bytes
 
 // 0x0000000140E56480
 // sub_0000000140E56480 - 348 bytes
@@ -31,40 +31,40 @@
 // sub_0000000140E56760 - 947 bytes
 
 // 0x0000000140E56B20
-// sub_0000000140E56B20 - 752 bytes
+// SKILLS_SrvSt56_FeralRage_Maul - 752 bytes
 
 // 0x0000000140E56E20
-// sub_0000000140E56E20 - 1251 bytes
+// SKILLS_SrvDo120_FeralRage_Maul - 1251 bytes
 
 // 0x0000000140E57310
 // sub_0000000140E57310 - 239 bytes
 
 // 0x0000000140E57410
-// sub_0000000140E57410 - 827 bytes
+// SKILLS_SrvSt57_Rabies - 827 bytes
 
 // 0x0000000140E57760
-// sub_0000000140E57760 - 598 bytes
+// SKILLS_SrvSt58_FireClaws - 598 bytes
 
 // 0x0000000140E579C0
-// sub_0000000140E579C0 - 912 bytes
+// SKILLS_SrvDo122_Hunger - 912 bytes
 
 // 0x0000000140E57D60
-// sub_0000000140E57D60 - 506 bytes
+// SKILLS_SrvDo123_Volcano - 506 bytes
 
 // 0x0000000140E57F60
-// sub_0000000140E57F60 - 1181 bytes
+// SKILLS_SrvDo124_Armageddon_Hurricane - 1181 bytes
 
 // 0x0000000140E58410
-// sub_0000000140E58410 - 1365 bytes
+// SKILLS_SrvDo145_PeriodicAreaDamage - 1365 bytes
 
 // 0x0000000140E58970
-// sub_0000000140E58970 - 1614 bytes
+// SKILLS_SrvDo146_PeriodicRandomMissile - 1614 bytes
 
 // 0x0000000140E58FD0
-// sub_0000000140E58FD0 - 1113 bytes
+// SKILLS_EventFunc25_AbsorbElementalDamage - 1113 bytes
 
 // 0x0000000140E59430
-// sub_0000000140E59430 - 735 bytes
+// SKILLS_AllocTransformSkillCombat - 735 bytes
 
 // 0x0000000140E59720
 // sub_0000000140E59720 - 128 bytes

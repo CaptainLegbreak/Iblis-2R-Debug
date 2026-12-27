@@ -1,0 +1,52 @@
+// Source/Packages/prism/runtime/src/platform/win32/win32_backend.cpp
+// D2R 91923 Debug - 16 functions, 2,452 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001432C3580
+// sub_00000001432C3580 - 166 bytes
+
+// 0x00000001432C3630
+// sub_00000001432C3630 - 96 bytes
+
+// 0x00000001432C36A0
+// sub_00000001432C36A0 - 147 bytes
+
+// 0x00000001432C3770
+// sub_00000001432C3770 - 252 bytes
+
+// 0x00000001432C3880
+// sub_00000001432C3880 - 162 bytes
+
+// 0x00000001432C3930
+// sub_00000001432C3930 - 168 bytes
+
+// 0x00000001432C39E0
+// sub_00000001432C39E0 - 113 bytes
+
+// 0x00000001432C3A60
+// sub_00000001432C3A60 - 43 bytes
+
+// 0x00000001432C3AA0
+// sub_00000001432C3AA0 - 282 bytes
+
+// 0x00000001432C3BC0
+// pm_win32::Instance::OverrideCaps - 55 bytes
+
+// 0x00000001432C3C30
+// sub_00000001432C3C30 - 51 bytes
+
+// 0x00000001432C3C70
+// sub_00000001432C3C70 - 474 bytes
+
+// 0x00000001432C4080
+// sub_00000001432C4080 - 86 bytes
+
+// 0x00000001432C4260
+// sub_00000001432C4260 - 239 bytes
+
+// 0x00000001432C44C0
+// sub_00000001432C44C0 - 68 bytes
+
+// 0x00000001432C47F0
+// pm_win32::Instance::IsCompatible - 50 bytes

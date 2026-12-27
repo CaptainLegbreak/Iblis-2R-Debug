@@ -7,7 +7,7 @@
 // sub_0000000143637CE0 - 556 bytes
 
 // 0x0000000143637F20
-// sub_0000000143637F20 - 168 bytes
+// cas::DynamicArchiveCache::GetArchivePath - 168 bytes
 
 // 0x0000000143637FD0
 // sub_0000000143637FD0 - 56 bytes

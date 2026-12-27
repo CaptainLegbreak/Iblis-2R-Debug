@@ -1,5 +1,5 @@
 // Source/D2Client/Game/ProcessCustomTest.cpp
-// D2R 91923 Debug - 13 functions, 9,529 bytes
+// D2R 91923 Debug - 16 functions, 10,053 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -41,3 +41,12 @@
 
 // 0x000000014059B8D0
 // sub_000000014059B8D0 - 274 bytes
+
+// 0x000000014059C440
+// sub_000000014059C440 - 116 bytes
+
+// 0x000000014059CD00
+// sub_000000014059CD00 - 107 bytes
+
+// 0x000000014059CD90
+// sub_000000014059CD90 - 301 bytes

@@ -1,5 +1,5 @@
 // Source/addons/cloth.cpp
-// D2R 91923 Debug - 51 functions, 140,662 bytes
+// D2R 91923 Debug - 50 functions, 140,615 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -150,8 +150,5 @@
 // 0x0000000141800430
 // sub_0000000141800430 - 98 bytes
 
-// 0x00000001418004B0
-// sub_00000001418004B0 - 47 bytes
-
 // 0x00000001418004F0
-// sub_00000001418004F0 - 43 bytes
+// bcSplat - 43 bytes

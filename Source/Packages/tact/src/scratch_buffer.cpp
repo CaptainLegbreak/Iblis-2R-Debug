@@ -1,7 +1,16 @@
 // Source/Packages/tact/src/scratch_buffer.cpp
-// D2R 91923 Debug - 6 functions, 522 bytes
+// D2R 91923 Debug - 9 functions, 1,361 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014354EA00
+// sub_000000014354EA00 - 115 bytes
+
+// 0x000000014354EA80
+// sub_000000014354EA80 - 391 bytes
+
+// 0x000000014354EC10
+// sub_000000014354EC10 - 333 bytes
 
 // 0x000000014354ED70
 // sub_000000014354ED70 - 142 bytes

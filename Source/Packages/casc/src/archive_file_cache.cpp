@@ -1,16 +1,31 @@
 // Source/Packages/casc/src/archive_file_cache.cpp
-// D2R 91923 Debug - 10 functions, 2,513 bytes
+// D2R 91923 Debug - 20 functions, 4,104 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014365B190
+// sub_000000014365B190 - 76 bytes
+
+// 0x000000014365B1F0
+// sub_000000014365B1F0 - 106 bytes
+
+// 0x000000014365B260
+// sub_000000014365B260 - 162 bytes
+
+// 0x000000014365B310
+// sub_000000014365B310 - 110 bytes
+
+// 0x000000014365B390
+// sub_000000014365B390 - 249 bytes
 
 // 0x000000014365B490
 // sub_000000014365B490 - 1284 bytes
 
 // 0x000000014365B9A0
-// sub_000000014365B9A0 - 48 bytes
+// cas::ArchiveFileCache::Clear - 48 bytes
 
 // 0x000000014365B9E0
-// sub_000000014365B9E0 - 52 bytes
+// TranslateBcError - 52 bytes
 
 // 0x000000014365BA20
 // sub_000000014365BA20 - 148 bytes
@@ -24,11 +39,26 @@
 // 0x000000014365C1C0
 // sub_000000014365C1C0 - 120 bytes
 
-// 0x000000014365C560
-// sub_000000014365C560 - 81 bytes
-
 // 0x000000014365C690
 // sub_000000014365C690 - 47 bytes
 
 // 0x000000014365C6D0
 // sub_000000014365C6D0 - 75 bytes
+
+// 0x000000014365C860
+// sub_000000014365C860 - 43 bytes
+
+// 0x000000014365C8A0
+// sub_000000014365C8A0 - 75 bytes
+
+// 0x000000014365C970
+// sub_000000014365C970 - 69 bytes
+
+// 0x000000014365C9D0
+// sub_000000014365C9D0 - 51 bytes
+
+// 0x000000014365CA60
+// sub_000000014365CA60 - 349 bytes
+
+// 0x000000014365CCE0
+// sub_000000014365CCE0 - 382 bytes

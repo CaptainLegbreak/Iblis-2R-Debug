@@ -1,0 +1,28 @@
+// Source/D2Launch/Widgets/LobbyChatPanel.cpp
+// D2R 91923 Debug - 8 functions, 5,436 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001440160E0
+// sub_00000001440160E0 - 261 bytes
+
+// 0x00000001440161F0
+// sub_00000001440161F0 - 853 bytes
+
+// 0x0000000144016550
+// sub_0000000144016550 - 2266 bytes
+
+// 0x0000000144016F20
+// sub_0000000144016F20 - 21 bytes
+
+// 0x0000000144016F40
+// sub_0000000144016F40 - 141 bytes
+
+// 0x0000000144016FE0
+// sub_0000000144016FE0 - 549 bytes
+
+// 0x0000000144017210
+// sub_0000000144017210 - 639 bytes
+
+// 0x00000001440174A0
+// sub_00000001440174A0 - 706 bytes

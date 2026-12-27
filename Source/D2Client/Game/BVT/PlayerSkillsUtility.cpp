@@ -19,7 +19,7 @@
 // sub_00000001407566D0 - 96 bytes
 
 // 0x0000000140756740
-// sub_0000000140756740 - 74 bytes
+// UnitIsMonster - 74 bytes
 
 // 0x0000000140756790
 // sub_0000000140756790 - 56 bytes
@@ -34,4 +34,4 @@
 // sub_0000000140756940 - 337 bytes
 
 // 0x0000000140756AA0
-// sub_0000000140756AA0 - 162 bytes
+// CorrectAmountOfManaUsed - 162 bytes

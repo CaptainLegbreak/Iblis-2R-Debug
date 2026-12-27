@@ -1,7 +1,10 @@
 // Source/common/stack_allocator.cpp
-// D2R 91923 Debug - 6 functions, 1,408 bytes
+// D2R 91923 Debug - 7 functions, 1,547 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001418CC440
+// sub_00000001418CC440 - 139 bytes
 
 // 0x00000001418CC4E0
 // sub_00000001418CC4E0 - 196 bytes

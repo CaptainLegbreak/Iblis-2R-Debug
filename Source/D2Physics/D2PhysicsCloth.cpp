@@ -1,5 +1,5 @@
 // Source/D2Physics/D2PhysicsCloth.cpp
-// D2R 91923 Debug - 32 functions, 10,864 bytes
+// D2R 91923 Debug - 33 functions, 10,923 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -98,3 +98,6 @@
 
 // 0x000000014154A940
 // sub_000000014154A940 - 104 bytes
+
+// 0x000000014154AB10
+// sub_000000014154AB10 - 59 bytes

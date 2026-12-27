@@ -1,5 +1,5 @@
 // Source/Packages/tact/src/async_state/async_config_read_state.cpp
-// D2R 91923 Debug - 20 functions, 7,646 bytes
+// D2R 91923 Debug - 21 functions, 7,654 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -62,3 +62,6 @@
 
 // 0x00000001435AB710
 // sub_00000001435AB710 - 79 bytes
+
+// 0x00000001435AC060
+// sub_00000001435AC060 - 8 bytes

@@ -1,5 +1,5 @@
 // Source/collision/mesh_builder.cpp
-// D2R 91923 Debug - 8 functions, 9,647 bytes
+// D2R 91923 Debug - 15 functions, 11,497 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -26,3 +26,24 @@
 
 // 0x000000014194FF60
 // sub_000000014194FF60 - 2373 bytes
+
+// 0x0000000141951C00
+// sub_0000000141951C00 - 578 bytes
+
+// 0x0000000141951F00
+// sub_0000000141951F00 - 316 bytes
+
+// 0x0000000141952090
+// sub_0000000141952090 - 216 bytes
+
+// 0x00000001419521A0
+// sub_00000001419521A0 - 325 bytes
+
+// 0x0000000141952340
+// sub_0000000141952340 - 193 bytes
+
+// 0x0000000141952440
+// sub_0000000141952440 - 95 bytes
+
+// 0x0000000141952550
+// sub_0000000141952550 - 127 bytes

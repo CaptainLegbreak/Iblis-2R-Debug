@@ -1,7 +1,16 @@
 // Source/D2Render/model_asset.cpp
-// D2R 91923 Debug - 29 functions, 8,356 bytes
+// D2R 91923 Debug - 38 functions, 10,658 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000142F5A520
+// sub_0000000142F5A520 - 584 bytes
+
+// 0x0000000142F5A770
+// sub_0000000142F5A770 - 408 bytes
+
+// 0x0000000142F5A910
+// ModelAsset::Create - 1057 bytes
 
 // 0x0000000142F5AD40
 // ModelAsset::CreateFromStream - 277 bytes
@@ -10,7 +19,7 @@
 // sub_0000000142F5AE60 - 105 bytes
 
 // 0x0000000142F5AED0
-// sub_0000000142F5AED0 - 118 bytes
+// ModelAsset::GetModelInfo - 118 bytes
 
 // 0x0000000142F5AF50
 // sub_0000000142F5AF50 - 62 bytes
@@ -89,3 +98,21 @@
 
 // 0x0000000142F61D90
 // sub_0000000142F61D90 - 66 bytes
+
+// 0x0000000142F62780
+// sub_0000000142F62780 - 18 bytes
+
+// 0x0000000142F627A0
+// sub_0000000142F627A0 - 60 bytes
+
+// 0x0000000142F628E0
+// sub_0000000142F628E0 - 57 bytes
+
+// 0x0000000142F62930
+// sub_0000000142F62930 - 39 bytes
+
+// 0x0000000142F636F0
+// sub_0000000142F636F0 - 41 bytes
+
+// 0x0000000142F63730
+// sub_0000000142F63730 - 38 bytes

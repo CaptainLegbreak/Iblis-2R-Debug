@@ -17,6 +17,12 @@ tree under Source/ (files no verified function has filled in yet).
                are in build/copies.json: the same source with other addresses.
   files        an assert's record and __FILE__ arguments name the source file, and the linker keeps an object's functions
                together: everything between two functions of one .cpp is that .cpp's too.
+               Two more steps carry a file on (file_links, carry_on). A static function has no entry in the table of jumps, so a
+               direct call never leaves its object: everything from the caller to the callee is one file (all 5,483 calls
+               between functions whose own code names their file agree). And the templates and inline functions an object
+               brings along stand behind its own functions: a file goes on over repeated code that nothing but it refers to.
+               So a function's file is the .cpp whose object holds it; the header a template comes from isn't told.
+               docs/DEBUG.md has the tests.
   middleware   third-party code by its path (THIRD_PARTY below), the Microsoft runtime (build/library_functions.json,
                tools/library_identity.py) and what build/curated_states.json names. Never handed out.
   funclets     catch blocks and unwind actions, listed as fragments of their parent (Image.funclets).
@@ -36,6 +42,7 @@ THIRD_PARTY = [        # (pattern in the path with / separators, name). Blizzard
 SOURCE_FILE = re.compile(r'\.(cpp|cc|cxx|c)$', re.I)
 ANY_FILE = re.compile(r'\.(cpp|cc|cxx|c|h|hpp|inl)$', re.I)
 MAX_RUN = 12000        # at most this many functions between two of the same file
+MAX_STEP = 20          # carry_on: at most this far from one function that belongs to the file to the next
 
 
 def tidy(path):
@@ -181,6 +188,86 @@ def paths_of(img, fns):
     return out
 
 
+def file_links(order, refs, thunks, marks):
+    """[(i, j)] into `order`: a direct call between two functions of one object. Left out: a call over more than one known file,
+    which is assembly (it declares no static functions) or a file made of several (the quests)."""
+    idx = {s: i for i, s in enumerate(order)}
+    at = sorted(marks)
+    out = set()
+    for s in order:
+        for k, t in refs[s]:
+            if k == 'c' and t not in thunks and t in idx and t != s:
+                i, j = sorted((idx[s], idx[t]))
+                if j - i <= MAX_RUN and len({marks[x] for x in at[bisect.bisect_left(at, i):bisect.bisect_right(at, j)]}) <= 1:
+                    out.add((i, j))
+    return sorted(out)
+
+
+def one_object(n, links, marks):
+    """[file or None] for every function: from the first to the last of a file, and all along the links."""
+    step = [0] * (n + 1)
+    at = sorted(marks)
+    for i, j in links + [(x, y) for x, y in zip(at, at[1:]) if marks[x] == marks[y] and y - x <= MAX_RUN]:
+        step[i] += 1
+        step[j] -= 1
+    out, i = [None] * n, 0
+    while i < n:
+        j, depth = i, step[i]
+        while depth:
+            j += 1
+            depth += step[j]
+        found = {marks[x] for x in at[bisect.bisect_left(at, i):bisect.bisect_right(at, j)]}
+        if len(found) == 1:
+            out[i:j + 1] = list(found) * (j + 1 - i)
+        i = j + 1
+    return out
+
+
+def carry_on(order, refs, thunks, repeated, files):
+    """`files` with every file carried on into the unknown functions behind it: up to the last piece of repeated code (a template
+    or an inline function) that only this file refers to, as long as the next file refers to nothing before it."""
+    idx = {s: i for i, s in enumerate(order)}
+    calls, back, n = collections.defaultdict(set), collections.defaultdict(set), len(order)
+    for s in order:
+        for _, t in refs[s]:
+            j = idx.get(thunks.get(t, t))
+            if j is not None and order[j] != s:
+                calls[idx[s]].add(j)
+                back[j].add(idx[s])
+    files = list(files)
+    while True:
+        new, i = {}, 1
+        while i < n:
+            if files[i] is not None or files[i - 1] is None:
+                i += 1
+                continue
+            j = i
+            while j < n and files[j] is None:
+                j += 1
+            if j == n:
+                break
+            a, b = files[i - 1], files[j]
+            todo = [z for z in range(i, j) if any(files[q] == b for q in back[z])]      # what the next file refers to
+            theirs = set()
+            while todo:
+                z = todo.pop()
+                if z not in theirs:
+                    theirs.add(z)
+                    todo += [q for q in calls[z] if i <= q < j]
+            stop, last = min(theirs, default=j), i - 1
+            for z in range(i, stop):
+                if z - last > MAX_STEP:
+                    break
+                if repeated[z] and all(files[q] == a or i <= q < j for q in back[z]) and any(files[q] == a for q in back[z]):
+                    last = z
+            new.update((z, a) for z in range(i, last + 1))
+            i = j
+        if not new:
+            return files
+        for z, f in new.items():
+            files[z] = f
+
+
 def proto_function_names():
     """va -> names.csv fields of every function the generated protobuf sources name."""
     p = os.path.join(ROOT, 'build', 'proto_names.json')
@@ -256,6 +343,22 @@ def main():
                 side[z] = ('module', mod)
     print('files: %d named by their own code, %d with the runs between, %d files' % (len(direct), len(where), len(set(where.values()))))
 
+    # and on from there: along direct calls, then over the templates behind a file's own functions
+    refs = {s: [] for s in order}
+    for s, (_, _, r) in fns.items():
+        if outer(s) in refs:
+            refs[outer(s)] += [(k, outer(t) if k == 'c' and t in fns else t) for k, t in r]
+    spelled = {}
+    marks = {}
+    for s in marked:
+        marks[idx[s]] = spelled.setdefault(direct[s].lower(), direct[s])
+    code = collections.Counter(fns[s][1] for s in order)
+    linked = one_object(len(order), file_links(order, refs, img.thunks, marks), marks)
+    carried = carry_on(order, refs, img.thunks, [code[fns[s][1]] > 1 for s in order], linked)
+    located = {s: f for s, f in zip(order, carried) if f and s not in where}
+    print('files: %d more along direct calls, %d more over templates' % (sum(f is not None for f in linked) - sum(s in where for s in order),
+                                                                        sum(f is not None for f in carried) - sum(f is not None for f in linked)))
+
     rd = lambda n: os.path.join(ROOT, 'build', n)
     curated = {r['address']: r for r in csv.DictReader(open(rd('curated_names.csv')))} if os.path.exists(rd('curated_names.csv')) else {}
     cstates = {va_key(k): v for k, v in json.load(open(rd('curated_states.json')))['functions'].items()} if os.path.exists(rd('curated_states.json')) else {}
@@ -269,8 +372,8 @@ def main():
         """(state, names.csv row) of one function."""
         va = va_key(s + BASE)
         o = dict(curated.get(va) or old.get(va, {}))
-        path = where.get(s)
-        lib = third_party(path) if path else side[s][1] if side.get(s, ('',))[0] == 'lib' else None
+        path = where.get(s) or located.get(s)
+        lib = third_party(path) if s in where else side[s][1] if side.get(s, ('',))[0] == 'lib' else None
         if va in generated and va not in curated:
             o.update(generated[va])
         if va in runtime:
@@ -311,7 +414,7 @@ def main():
             copies[row['address']] = [s for s in g if s != rep]
             rows += [r for s, (_, r) in got.items() if s != rep and r['source'] != 'placeholder']
         if row['file'].startswith('Source/') and state != 'middleware':
-            units[row['file']].append(dict(va=row['address'], length=n, name=row['name'], blizzard_path=where.get(rep, ''), module=row['module']))
+            units[row['file']].append(dict(va=row['address'], length=n, name=row['name'], blizzard_path=where.get(rep) or located.get(rep, ''), module=row['module']))
     table.sort()
     rows.sort(key=lambda r: r['address'])
     json.dump(dict(image=CFG['image']['sha256'], note='[va, length, state(, name)] for every target: one function per distinct piece of code '

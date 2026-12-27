@@ -1,7 +1,25 @@
 // Source/D2BackendServices/BGS/BGSBlockListService.cpp
-// D2R 91923 Debug - 2 functions, 208 bytes
+// D2R 91923 Debug - 8 functions, 3,362 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143DA5C40
+// sub_0000000143DA5C40 - 699 bytes
+
+// 0x0000000143DA5F10
+// sub_0000000143DA5F10 - 1061 bytes
+
+// 0x0000000143DA6340
+// sub_0000000143DA6340 - 834 bytes
+
+// 0x0000000143DA6690
+// sub_0000000143DA6690 - 205 bytes
+
+// 0x0000000143DA7530
+// sub_0000000143DA7530 - 273 bytes
+
+// 0x0000000143DA7DE0
+// sub_0000000143DA7DE0 - 82 bytes
 
 // 0x0000000143DA7EB0
 // sub_0000000143DA7EB0 - 104 bytes

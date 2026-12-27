@@ -1,7 +1,13 @@
 // Source/BlizzardLibs/lib/Rpc/src/request_tracker.cpp
-// D2R 91923 Debug - 10 functions, 4,787 bytes
+// D2R 91923 Debug - 18 functions, 7,293 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001451D6FF0
+// sub_00000001451D6FF0 - 1161 bytes
+
+// 0x00000001451D7480
+// sub_00000001451D7480 - 314 bytes
 
 // 0x00000001451D75C0
 // sub_00000001451D75C0 - 572 bytes
@@ -32,3 +38,21 @@
 
 // 0x00000001451D85E0
 // sub_00000001451D85E0 - 801 bytes
+
+// 0x00000001451D8910
+// sub_00000001451D8910 - 165 bytes
+
+// 0x00000001451D89C0
+// sub_00000001451D89C0 - 222 bytes
+
+// 0x00000001451D8AB0
+// sub_00000001451D8AB0 - 387 bytes
+
+// 0x00000001451DA1F0
+// sub_00000001451DA1F0 - 84 bytes
+
+// 0x00000001451DA320
+// sub_00000001451DA320 - 73 bytes
+
+// 0x00000001451DA590
+// sub_00000001451DA590 - 100 bytes

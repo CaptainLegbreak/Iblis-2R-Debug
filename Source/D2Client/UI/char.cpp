@@ -1,7 +1,13 @@
 // Source/D2Client/UI/char.cpp
-// D2R 91923 Debug - 4 functions, 1,226 bytes
+// D2R 91923 Debug - 6 functions, 3,292 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143FBE470
+// sub_0000000143FBE470 - 943 bytes
+
+// 0x0000000143FBE830
+// sub_0000000143FBE830 - 1123 bytes
 
 // 0x0000000143FBECA0
 // sub_0000000143FBECA0 - 547 bytes

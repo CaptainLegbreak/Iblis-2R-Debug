@@ -1,7 +1,13 @@
 // Source/BlizzardLibs/dll/client_sdk/src/app_agent_impl.cpp
-// D2R 91923 Debug - 26 functions, 11,566 bytes
+// D2R 91923 Debug - 31 functions, 13,992 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001452959C0
+// sub_00000001452959C0 - 614 bytes
+
+// 0x0000000145295EA0
+// sub_0000000145295EA0 - 1127 bytes
 
 // 0x00000001452967F0
 // sub_00000001452967F0 - 1079 bytes
@@ -80,3 +86,12 @@
 
 // 0x00000001452A0200
 // sub_00000001452A0200 - 2417 bytes
+
+// 0x00000001452A0E50
+// sub_00000001452A0E50 - 177 bytes
+
+// 0x00000001452A0FA0
+// sub_00000001452A0FA0 - 448 bytes
+
+// 0x00000001452A2150
+// sub_00000001452A2150 - 60 bytes

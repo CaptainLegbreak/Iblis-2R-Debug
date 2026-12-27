@@ -1,7 +1,22 @@
 // Source/Contrib/SoundEngine/src/FMOD4SoundEngine.cpp
-// D2R 91923 Debug - 165 functions, 59,479 bytes
+// D2R 91923 Debug - 172 functions, 61,231 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000144032860
+// sub_0000000144032860 - 670 bytes
+
+// 0x0000000144032B10
+// sub_0000000144032B10 - 752 bytes
+
+// 0x0000000144032E10
+// sub_0000000144032E10 - 161 bytes
+
+// 0x0000000144032EC0
+// sub_0000000144032EC0 - 38 bytes
+
+// 0x0000000144032EF0
+// sub_0000000144032EF0 - 38 bytes
 
 // 0x0000000144032F20
 // sub_0000000144032F20 - 1609 bytes
@@ -480,9 +495,6 @@
 // 0x0000000144049320
 // sub_0000000144049320 - 256 bytes
 
-// 0x0000000144049C60
-// sub_0000000144049C60 - 61 bytes
-
 // 0x000000014404A110
 // sub_000000014404A110 - 87 bytes
 
@@ -497,3 +509,12 @@
 
 // 0x000000014404AD50
 // sub_000000014404AD50 - 84 bytes
+
+// 0x000000014404B790
+// sub_000000014404B790 - 17 bytes
+
+// 0x000000014404B7F0
+// sub_000000014404B7F0 - 70 bytes
+
+// 0x000000014404DA40
+// sub_000000014404DA40 - 67 bytes

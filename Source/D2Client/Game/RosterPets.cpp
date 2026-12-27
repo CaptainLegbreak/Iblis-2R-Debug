@@ -4,31 +4,31 @@
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
 // 0x0000000140510CD0
-// sub_0000000140510CD0 - 181 bytes
+// ROSTERPETS_GetPetOwnerRelation - 181 bytes
 
 // 0x0000000140510D90
-// sub_0000000140510D90 - 306 bytes
+// ROSTERPETS_GetPetRelation - 306 bytes
 
 // 0x0000000140510ED0
 // sub_0000000140510ED0 - 48 bytes
 
 // 0x0000000140510F10
-// sub_0000000140510F10 - 210 bytes
+// ROSTERPETS_IsPetFriendly - 210 bytes
 
 // 0x0000000140510FF0
-// sub_0000000140510FF0 - 293 bytes
+// RosterPetsCountOfType - 293 bytes
 
 // 0x0000000140511120
-// sub_0000000140511120 - 135 bytes
+// RosterPetsCountOfMonsterClass - 135 bytes
 
 // 0x00000001405111B0
-// sub_00000001405111B0 - 162 bytes
+// ROSTERPETS_FindPetIdByOwner - 162 bytes
 
 // 0x0000000140511260
-// sub_0000000140511260 - 100 bytes
+// RosterPetsHasPets - 100 bytes
 
 // 0x00000001405112D0
-// sub_00000001405112D0 - 152 bytes
+// VIEW_UpdatePetLife - 152 bytes
 
 // 0x0000000140511370
 // sub_0000000140511370 - 69 bytes
@@ -43,19 +43,19 @@
 // sub_0000000140511470 - 47 bytes
 
 // 0x00000001405114B0
-// sub_00000001405114B0 - 50 bytes
+// ROSTERPETS_FindRosterIndex - 50 bytes
 
 // 0x00000001405114F0
-// sub_00000001405114F0 - 47 bytes
+// ROSTER_GetPetType - 47 bytes
 
 // 0x0000000140511530
 // sub_0000000140511530 - 50 bytes
 
 // 0x0000000140511570
-// sub_0000000140511570 - 164 bytes
+// ROSTERPETS_IsOwnedByPlayer - 164 bytes
 
 // 0x0000000140511620
-// sub_0000000140511620 - 229 bytes
+// WARDENCLIENT_UpdateOwnerPetFlags - 229 bytes
 
 // 0x0000000140511710
 // sub_0000000140511710 - 171 bytes

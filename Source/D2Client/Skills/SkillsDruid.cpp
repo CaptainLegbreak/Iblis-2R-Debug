@@ -1,0 +1,31 @@
+// Source/D2Client/Skills/SkillsDruid.cpp
+// D2R 91923 Debug - 9 functions, 4,273 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014089C250
+// sub_000000014089C250 - 323 bytes
+
+// 0x000000014089C3A0
+// sub_000000014089C3A0 - 323 bytes
+
+// 0x000000014089C4F0
+// sub_000000014089C4F0 - 323 bytes
+
+// 0x000000014089C640
+// sub_000000014089C640 - 452 bytes
+
+// 0x000000014089C810
+// sub_000000014089C810 - 859 bytes
+
+// 0x000000014089CB80
+// sub_000000014089CB80 - 124 bytes
+
+// 0x000000014089CC10
+// sub_000000014089CC10 - 503 bytes
+
+// 0x000000014089CE10
+// sub_000000014089CE10 - 544 bytes
+
+// 0x000000014089D040
+// sub_000000014089D040 - 822 bytes

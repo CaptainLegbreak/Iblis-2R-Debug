@@ -1,7 +1,31 @@
 // Source/Packages/tact/src/codec/encoding_header.cpp
-// D2R 91923 Debug - 5 functions, 2,055 bytes
+// D2R 91923 Debug - 13 functions, 4,670 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014357D770
+// sub_000000014357D770 - 696 bytes
+
+// 0x000000014357DA30
+// sub_000000014357DA30 - 320 bytes
+
+// 0x000000014357DB80
+// sub_000000014357DB80 - 219 bytes
+
+// 0x000000014357DC70
+// sub_000000014357DC70 - 76 bytes
+
+// 0x000000014357DCD0
+// sub_000000014357DCD0 - 459 bytes
+
+// 0x000000014357DEB0
+// sub_000000014357DEB0 - 75 bytes
+
+// 0x000000014357DF10
+// sub_000000014357DF10 - 320 bytes
+
+// 0x000000014357E060
+// sub_000000014357E060 - 450 bytes
 
 // 0x000000014357E230
 // sub_000000014357E230 - 1468 bytes

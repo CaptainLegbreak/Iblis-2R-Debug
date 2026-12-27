@@ -1,5 +1,5 @@
 // Source/D2Launch/SaveLoad.cpp
-// D2R 91923 Debug - 8 functions, 7,650 bytes
+// D2R 91923 Debug - 20 functions, 10,358 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -26,3 +26,39 @@
 
 // 0x0000000140F8FA10
 // sub_0000000140F8FA10 - 2003 bytes
+
+// 0x0000000140F901F0
+// sub_0000000140F901F0 - 334 bytes
+
+// 0x0000000140F90350
+// sub_0000000140F90350 - 618 bytes
+
+// 0x0000000140F929B0
+// sub_0000000140F929B0 - 112 bytes
+
+// 0x0000000140F93790
+// sub_0000000140F93790 - 279 bytes
+
+// 0x0000000140F93930
+// sub_0000000140F93930 - 259 bytes
+
+// 0x0000000140F93AE0
+// sub_0000000140F93AE0 - 203 bytes
+
+// 0x0000000140F93CD0
+// sub_0000000140F93CD0 - 193 bytes
+
+// 0x0000000140F93EE0
+// sub_0000000140F93EE0 - 246 bytes
+
+// 0x0000000140F94050
+// sub_0000000140F94050 - 291 bytes
+
+// 0x0000000140F94280
+// sub_0000000140F94280 - 40 bytes
+
+// 0x0000000140F942C0
+// sub_0000000140F942C0 - 72 bytes
+
+// 0x0000000140F95620
+// sub_0000000140F95620 - 61 bytes

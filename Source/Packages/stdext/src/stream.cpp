@@ -1,0 +1,94 @@
+// Source/Packages/stdext/src/stream.cpp
+// D2R 91923 Debug - 30 functions, 3,324 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014373D220
+// sub_000000014373D220 - 327 bytes
+
+// 0x000000014373D3B0
+// sub_000000014373D3B0 - 89 bytes
+
+// 0x000000014373D410
+// sub_000000014373D410 - 89 bytes
+
+// 0x000000014373D470
+// sub_000000014373D470 - 122 bytes
+
+// 0x000000014373D4F0
+// sub_000000014373D4F0 - 74 bytes
+
+// 0x000000014373D540
+// sub_000000014373D540 - 89 bytes
+
+// 0x000000014373D5A0
+// sub_000000014373D5A0 - 126 bytes
+
+// 0x000000014373D630
+// sub_000000014373D630 - 123 bytes
+
+// 0x000000014373D6C0
+// sub_000000014373D6C0 - 89 bytes
+
+// 0x000000014373D720
+// sub_000000014373D720 - 165 bytes
+
+// 0x000000014373D7D0
+// sub_000000014373D7D0 - 88 bytes
+
+// 0x000000014373D830
+// sub_000000014373D830 - 112 bytes
+
+// 0x000000014373D8E0
+// sub_000000014373D8E0 - 101 bytes
+
+// 0x000000014373D950
+// stdext::seekable_buffered_input_stream::attach - 77 bytes
+
+// 0x000000014373D9B0
+// sub_000000014373D9B0 - 37 bytes
+
+// 0x000000014373D9E0
+// sub_000000014373D9E0 - 72 bytes
+
+// 0x000000014373DA30
+// sub_000000014373DA30 - 148 bytes
+
+// 0x000000014373DB00
+// sub_000000014373DB00 - 101 bytes
+
+// 0x000000014373DB70
+// stdext::seekable_buffered_output_stream::attach - 77 bytes
+
+// 0x000000014373DBD0
+// sub_000000014373DBD0 - 37 bytes
+
+// 0x000000014373DC00
+// sub_000000014373DC00 - 104 bytes
+
+// 0x000000014373DC70
+// sub_000000014373DC70 - 176 bytes
+
+// 0x000000014373DD30
+// sub_000000014373DD30 - 74 bytes
+
+// 0x000000014373DD80
+// sub_000000014373DD80 - 101 bytes
+
+// 0x000000014373DDF0
+// stdext::seekable_buffered_stream::attach - 77 bytes
+
+// 0x000000014373DE50
+// sub_000000014373DE50 - 37 bytes
+
+// 0x000000014373DE80
+// sub_000000014373DE80 - 138 bytes
+
+// 0x000000014373DF10
+// sub_000000014373DF10 - 105 bytes
+
+// 0x000000014373DF80
+// sub_000000014373DF80 - 187 bytes
+
+// 0x000000014373E480
+// sub_000000014373E480 - 182 bytes

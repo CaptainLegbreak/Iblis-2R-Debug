@@ -1,0 +1,37 @@
+// Source/D2Client/UI/Widgets/SettingsPanel.cpp
+// D2R 91923 Debug - 11 functions, 4,223 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143EE6950
+// sub_0000000143EE6950 - 1210 bytes
+
+// 0x0000000143EE6E10
+// sub_0000000143EE6E10 - 233 bytes
+
+// 0x0000000143EE6F00
+// sub_0000000143EE6F00 - 198 bytes
+
+// 0x0000000143EE6FD0
+// sub_0000000143EE6FD0 - 722 bytes
+
+// 0x0000000143EE72B0
+// sub_0000000143EE72B0 - 251 bytes
+
+// 0x0000000143EE7430
+// sub_0000000143EE7430 - 348 bytes
+
+// 0x0000000143EE75A0
+// sub_0000000143EE75A0 - 579 bytes
+
+// 0x0000000143EE77F0
+// sub_0000000143EE77F0 - 445 bytes
+
+// 0x0000000143EE79C0
+// sub_0000000143EE79C0 - 106 bytes
+
+// 0x0000000143EE8280
+// sub_0000000143EE8280 - 86 bytes
+
+// 0x0000000143EE83D0
+// sub_0000000143EE83D0 - 45 bytes

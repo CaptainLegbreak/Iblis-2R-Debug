@@ -1,7 +1,10 @@
 // Source/D2Client/Skills/SkillsSor.cpp
-// D2R 91923 Debug - 16 functions, 7,894 bytes
+// D2R 91923 Debug - 17 functions, 8,839 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140717C90
+// sub_0000000140717C90 - 945 bytes
 
 // 0x0000000140718050
 // sub_0000000140718050 - 224 bytes

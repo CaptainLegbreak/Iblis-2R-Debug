@@ -1,7 +1,28 @@
 // Source/Packages/bsNetwork/src/bsConnectionNetSelect.cpp
-// D2R 91923 Debug - 4 functions, 1,804 bytes
+// D2R 91923 Debug - 11 functions, 4,848 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000142A37260
+// sub_0000000142A37260 - 133 bytes
+
+// 0x0000000142A372F0
+// sub_0000000142A372F0 - 64 bytes
+
+// 0x0000000142A37340
+// sub_0000000142A37340 - 2369 bytes
+
+// 0x0000000142A37C90
+// sub_0000000142A37C90 - 308 bytes
+
+// 0x0000000142A37DD0
+// sub_0000000142A37DD0 - 45 bytes
+
+// 0x0000000142A37E10
+// sub_0000000142A37E10 - 66 bytes
+
+// 0x0000000142A37E90
+// sub_0000000142A37E90 - 59 bytes
 
 // 0x0000000142A37EF0
 // sub_0000000142A37EF0 - 123 bytes

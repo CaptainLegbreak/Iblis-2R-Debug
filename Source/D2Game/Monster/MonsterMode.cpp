@@ -4,7 +4,7 @@
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
 // 0x0000000140C16DB0
-// sub_0000000140C16DB0 - 388 bytes
+// MONSTERMODE_GetModeChangeInfo - 388 bytes
 
 // 0x0000000140C16F40
 // sub_0000000140C16F40 - 1134 bytes
@@ -13,7 +13,7 @@
 // sub_0000000140C173C0 - 77 bytes
 
 // 0x0000000140C17420
-// sub_0000000140C17420 - 109 bytes
+// MONSTERMODE_SetVelocityParams - 109 bytes
 
 // 0x0000000140C174A0
 // sub_0000000140C174A0 - 72 bytes
@@ -31,7 +31,7 @@
 // sub_0000000140C179E0 - 1005 bytes
 
 // 0x0000000140C17DE0
-// sub_0000000140C17DE0 - 442 bytes
+// MONSTERMODE_TryDropTreasure - 442 bytes
 
 // 0x0000000140C17FA0
 // sub_0000000140C17FA0 - 83 bytes
@@ -49,34 +49,34 @@
 // sub_0000000140C18170 - 15 bytes
 
 // 0x0000000140C18190
-// sub_0000000140C18190 - 393 bytes
+// MONSTERMODE_ComputePath - 393 bytes
 
 // 0x0000000140C18320
-// sub_0000000140C18320 - 214 bytes
+// MONSTERMODE_SetVelocityPercent - 214 bytes
 
 // 0x0000000140C18400
-// sub_0000000140C18400 - 306 bytes
+// MONSTERMODE_UpdateModePath - 306 bytes
 
 // 0x0000000140C18540
-// sub_0000000140C18540 - 65 bytes
+// MONSTERMODE_IsActionFrame - 65 bytes
 
 // 0x0000000140C18590
-// sub_0000000140C18590 - 494 bytes
+// MONSTERMODE_CleanupDeath - 494 bytes
 
 // 0x0000000140C18790
-// sub_0000000140C18790 - 1129 bytes
+// MONSTERMODE_DropTreasure - 1129 bytes
 
 // 0x0000000140C18C00
-// sub_0000000140C18C00 - 88 bytes
+// MONSTERMODE_SetAiStateForMode - 88 bytes
 
 // 0x0000000140C18C60
-// sub_0000000140C18C60 - 1145 bytes
+// MONSTERMODE_ApplyStatRegen - 1145 bytes
 
 // 0x0000000140C190E0
-// sub_0000000140C190E0 - 225 bytes
+// MONSTERMODE_IsModeEventEnabled - 225 bytes
 
 // 0x0000000140C191D0
-// sub_0000000140C191D0 - 800 bytes
+// MONSTERMODE_FireMissileVolley - 800 bytes
 
 // 0x0000000140C19500
 // sub_0000000140C19500 - 163 bytes
@@ -91,64 +91,64 @@
 // sub_0000000140C19960 - 142 bytes
 
 // 0x0000000140C19AA0
-// sub_0000000140C19AA0 - 55 bytes
+// D2GAME_RemoveModeChangeEventCallback - 55 bytes
 
 // 0x0000000140C19AE0
-// sub_0000000140C19AE0 - 528 bytes
+// MONSTERMODE_ApplyDeathAreaDamage - 528 bytes
 
 // 0x0000000140C19D00
-// sub_0000000140C19D00 - 464 bytes
+// MONSTERMODE_HandleSiegeBeastDeath - 464 bytes
 
 // 0x0000000140C19EE0
-// sub_0000000140C19EE0 - 1667 bytes
+// MONSTERMODE_StartDeath - 1667 bytes
 
 // 0x0000000140C1A570
-// sub_0000000140C1A570 - 586 bytes
+// MONSTERMODE_EndDeath - 586 bytes
 
 // 0x0000000140C1A7C0
-// sub_0000000140C1A7C0 - 201 bytes
+// MONSTERMODE_UpdateDeath - 201 bytes
 
 // 0x0000000140C1A890
-// sub_0000000140C1A890 - 146 bytes
+// MONSTERMODE_StartDead - 146 bytes
 
 // 0x0000000140C1A930
-// sub_0000000140C1A930 - 483 bytes
+// MONSTERMODE_StartNeutral - 483 bytes
 
 // 0x0000000140C1AB20
-// sub_0000000140C1AB20 - 59 bytes
+// MONSTERMODE_StartSkill3 - 59 bytes
 
 // 0x0000000140C1AB70
-// sub_0000000140C1AB70 - 102 bytes
+// MONSTERMODE_UpdateSkill3 - 102 bytes
 
 // 0x0000000140C1AC00
-// sub_0000000140C1AC00 - 121 bytes
+// MONSTERMODE_StartSkill4 - 121 bytes
 
 // 0x0000000140C1AC80
-// sub_0000000140C1AC80 - 92 bytes
+// MONSTERMODE_StartWalk - 92 bytes
 
 // 0x0000000140C1ACF0
 // sub_0000000140C1ACF0 - 144 bytes
 
 // 0x0000000140C1AD90
-// sub_0000000140C1AD90 - 92 bytes
+// MONSTERMODE_StartRun - 92 bytes
 
 // 0x0000000140C1AE00
 // sub_0000000140C1AE00 - 76 bytes
 
 // 0x0000000140C1AE60
-// sub_0000000140C1AE60 - 167 bytes
+// MONSTERMODE_StartGetHit - 167 bytes
 
 // 0x0000000140C1AF10
-// sub_0000000140C1AF10 - 315 bytes
+// MONSTERMODE_StartAttackOrSkill - 315 bytes
 
 // 0x0000000140C1B060
-// sub_0000000140C1B060 - 552 bytes
+// MONSTERMODE_UpdateAttackOrSkill - 552 bytes
 
 // 0x0000000140C1B290
-// sub_0000000140C1B290 - 59 bytes
+// MONSTERMODE_StartBlock - 59 bytes
 
 // 0x0000000140C1B2E0
-// sub_0000000140C1B2E0 - 361 bytes
+// MONSTERMODE_StartKnockback - 361 bytes
 
 // 0x0000000140C1B450
 // sub_0000000140C1B450 - 446 bytes
@@ -157,25 +157,25 @@
 // sub_0000000140C1B620 - 103 bytes
 
 // 0x0000000140C1B690
-// sub_0000000140C1B690 - 81 bytes
+// MONSTERMODE_StartSequence - 81 bytes
 
 // 0x0000000140C1B6F0
 // sub_0000000140C1B6F0 - 287 bytes
 
 // 0x0000000140C1B820
-// sub_0000000140C1B820 - 820 bytes
+// MONSTERMODE_GetCallbackTableRecord - 820 bytes
 
 // 0x0000000140C1BB60
-// sub_0000000140C1BB60 - 130 bytes
+// MONSTERMODE_StartNeutralUnlessDead - 130 bytes
 
 // 0x0000000140C1BBF0
-// sub_0000000140C1BBF0 - 298 bytes
+// MONSTERMODE_EventModeChange - 298 bytes
 
 // 0x0000000140C1BD20
-// sub_0000000140C1BD20 - 293 bytes
+// MONSTERMODE_EventEndAnimation - 293 bytes
 
 // 0x0000000140C1BF50
-// sub_0000000140C1BF50 - 39 bytes
+// MONSTERMODE_EventClearTargetOverride - 39 bytes
 
 // 0x0000000140C1BF80
 // sub_0000000140C1BF80 - 108 bytes

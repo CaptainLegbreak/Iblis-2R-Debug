@@ -17,6 +17,14 @@ The program: `d2r91923-debug.exe`, 170,663,424 bytes, sha256 `1785a2d372fbfbb04a
 - 508,788 functions, 70 MB of code. 98,068 different pieces of code once addresses are masked, 41 MB. One of each is a target; the others are listed in `build/copies.json`.
 - The linker's jump table: 398,731 five-byte jumps at the start of `.text`, one per function. Calls and pointers go through it. The tools always give the function's own address.
 - Source files: asserts and `__FILE__` name 2,120 files, and an object's functions stay together, so a function between two of one file is that file's.
+  Two more steps since 2026-12-27: 51,197 of the 73,602 verified functions have a file (33,707 before).
+  - **A direct call stays in its file.** Static functions have no entry in the jump table, so callers reach them directly. Of 5,483 direct calls between functions whose own code names their file, 5,480 stay in one file, and
+    in the other three (PopcornFX) one end only loads the same path inside a longer message. Everything from the caller to the callee is that file's.
+  - **Templates stand behind the file's own functions.** A file is carried on over repeated code that only it refers to, never past what the next file uses. Tried on Warcraft III's Debug build, whose symbols name every function's
+    object: 34,579 of 34,603 right. Repeated code alone isn't enough (75 % right), nor is being called by the file behind (38 %).
+  - The file is the `.cpp` whose object **holds** the function. A template or inline function is written in a header, which the program doesn't tell.
+  - Against 1.14d's files (`build/codex_pairs.json`): 278 of 313 newly placed functions agree. 17 of the other 35 are 1.14d's `GFXUTIL_...Motion...` functions, which call `Particle.cpp`'s own assert helpers directly in D2R.
+  - What has no file yet stands between two files with nothing that ties it to either: often a file without a single assert, which the program never names.
 - Third-party code, 24,000 targets, is left out: PopcornFX, Granny, FMOD, protobuf, Botan, NVIDIA NGX and the Microsoft runtime. Blizzard's own packages (bc, blz, tact, casc,
   prism, bgs-sdk, Domino) are targets.
 - 976 functions have Blizzard's name, most with the full prototype, from the profiler's records (`names.csv`, evidence `blizzard-profiler`; the note has the prototype).

@@ -1,7 +1,34 @@
 // Source/Fog/SaveSystem/SaveSystem.cpp
-// D2R 91923 Debug - 23 functions, 3,566 bytes
+// D2R 91923 Debug - 36 functions, 7,532 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001419CFAF0
+// sub_00000001419CFAF0 - 139 bytes
+
+// 0x00000001419CFB90
+// sub_00000001419CFB90 - 18 bytes
+
+// 0x00000001419CFBB0
+// sub_00000001419CFBB0 - 374 bytes
+
+// 0x00000001419CFD30
+// SaveSystem::Controller::ReadLocalContainers - 1199 bytes
+
+// 0x00000001419D01F0
+// sub_00000001419D01F0 - 365 bytes
+
+// 0x00000001419D0370
+// sub_00000001419D0370 - 728 bytes
+
+// 0x00000001419D0650
+// sub_00000001419D0650 - 181 bytes
+
+// 0x00000001419D0710
+// sub_00000001419D0710 - 285 bytes
+
+// 0x00000001419D0840
+// sub_00000001419D0840 - 441 bytes
 
 // 0x00000001419D0A00
 // sub_00000001419D0A00 - 513 bytes
@@ -71,3 +98,15 @@
 
 // 0x00000001419D39F0
 // sub_00000001419D39F0 - 48 bytes
+
+// 0x00000001419D3E60
+// sub_00000001419D3E60 - 59 bytes
+
+// 0x00000001419D3FB0
+// sub_00000001419D3FB0 - 63 bytes
+
+// 0x00000001419D4A30
+// sub_00000001419D4A30 - 17 bytes
+
+// 0x00000001419D4B90
+// sub_00000001419D4B90 - 97 bytes

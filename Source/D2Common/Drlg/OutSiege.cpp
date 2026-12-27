@@ -1,7 +1,10 @@
 // Source/D2Common/Drlg/OutSiege.cpp
-// D2R 91923 Debug - 20 functions, 7,358 bytes
+// D2R 91923 Debug - 21 functions, 7,559 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140B8B070
+// DRLGOUTSIEGE_PlaceRavineBorder - 201 bytes
 
 // 0x0000000140B8B140
 // sub_0000000140B8B140 - 426 bytes
@@ -22,28 +25,28 @@
 // sub_0000000140B8B650 - 246 bytes
 
 // 0x0000000140B8B750
-// sub_0000000140B8B750 - 517 bytes
+// DRLGOUTSIEGE_PlaceCaves - 517 bytes
 
 // 0x0000000140B8B960
-// sub_0000000140B8B960 - 198 bytes
+// DRLGOUTSIEGE_SpawnPresetAtLvlLinkCell - 198 bytes
 
 // 0x0000000140B8BA30
-// sub_0000000140B8BA30 - 428 bytes
+// DRLGOUTSIEGE_PlaceBarricadeEntrancesAndExits - 428 bytes
 
 // 0x0000000140B8BBF0
-// sub_0000000140B8BBF0 - 180 bytes
+// DRLGOUTSIEGE_MarkBottomRightLvlLinkCells - 180 bytes
 
 // 0x0000000140B8BCB0
-// sub_0000000140B8BCB0 - 913 bytes
+// DRLGOUTSIEGE_PlaceCliffBorder - 913 bytes
 
 // 0x0000000140B8C050
 // sub_0000000140B8C050 - 970 bytes
 
 // 0x0000000140B8C420
-// sub_0000000140B8C420 - 332 bytes
+// DRLGOUTSIEGE_GetSecondaryBorderPresetId - 332 bytes
 
 // 0x0000000140B8C580
-// sub_0000000140B8C580 - 146 bytes
+// DRLGOUTSIEGE_TestSecondaryBorderCell - 146 bytes
 
 // 0x0000000140B8C620
 // sub_0000000140B8C620 - 241 bytes
@@ -52,7 +55,7 @@
 // sub_0000000140B8C720 - 393 bytes
 
 // 0x0000000140B8C8B0
-// sub_0000000140B8C8B0 - 137 bytes
+// DRLGOUTSIEGE_PlacePrisonAtCell - 137 bytes
 
 // 0x0000000140B8C940
 // sub_0000000140B8C940 - 612 bytes

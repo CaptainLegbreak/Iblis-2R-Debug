@@ -1,25 +1,37 @@
 // Source/D2Game/Player/PlrMsgCheats.cpp
-// D2R 91923 Debug - 183 functions, 67,627 bytes
+// D2R 91923 Debug - 193 functions, 69,125 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
+// 0x0000000140BAA550
+// sub_0000000140BAA550 - 259 bytes
+
+// 0x0000000140BAA660
+// sub_0000000140BAA660 - 51 bytes
+
+// 0x0000000140BAA6A0
+// sub_0000000140BAA6A0 - 39 bytes
+
+// 0x0000000140BAA720
+// PlrMsgCheats::Bug - 297 bytes
+
 // 0x0000000140BAA850
-// sub_0000000140BAA850 - 797 bytes
+// PlrMsgCheats::VerifyItems - 797 bytes
 
 // 0x0000000140BAAB80
-// sub_0000000140BAAB80 - 34 bytes
+// PlrMsgCheats::DebugPanel - 34 bytes
 
 // 0x0000000140BAABE0
-// sub_0000000140BAABE0 - 96 bytes
+// PlrMsgCheats::Experience - 96 bytes
 
 // 0x0000000140BAAC50
-// sub_0000000140BAAC50 - 71 bytes
+// PlrMsgCheats::ItemSpawnLevel - 71 bytes
 
 // 0x0000000140BAACA0
-// sub_0000000140BAACA0 - 827 bytes
+// PlrMsgCheats::ClearInventory - 827 bytes
 
 // 0x0000000140BAB060
-// sub_0000000140BAB060 - 147 bytes
+// PlrMsgCheats::Waypoints - 147 bytes
 
 // 0x0000000140BAB100
 // sub_0000000140BAB100 - 57 bytes
@@ -178,7 +190,7 @@
 // sub_0000000140BB1D50 - 155 bytes
 
 // 0x0000000140BB1E00
-// sub_0000000140BB1E00 - 840 bytes
+// PlrMsgCheats::ItemGrindClear - 840 bytes
 
 // 0x0000000140BB2150
 // sub_0000000140BB2150 - 58 bytes
@@ -196,7 +208,7 @@
 // sub_0000000140BB2640 - 1132 bytes
 
 // 0x0000000140BB2AF0
-// sub_0000000140BB2AF0 - 185 bytes
+// PlrMsgCheats::Offsets - 185 bytes
 
 // 0x0000000140BB2BF0
 // sub_0000000140BB2BF0 - 174 bytes
@@ -331,13 +343,13 @@
 // sub_0000000140BB6AF0 - 127 bytes
 
 // 0x0000000140BB6B80
-// sub_0000000140BB6B80 - 3781 bytes
+// PlrMsgCheats::TreasureRoller - 3781 bytes
 
 // 0x0000000140BB7A50
-// sub_0000000140BB7A50 - 1702 bytes
+// PlrMsgCheats::StashFill - 1702 bytes
 
 // 0x0000000140BB8100
-// sub_0000000140BB8100 - 440 bytes
+// PlrMsgCheats::StashWipe - 440 bytes
 
 // 0x0000000140BB82C0
 // sub_0000000140BB82C0 - 175 bytes
@@ -382,10 +394,10 @@
 // sub_0000000140BB96D0 - 325 bytes
 
 // 0x0000000140BB9820
-// sub_0000000140BB9820 - 172 bytes
+// PlrMsgCheats::FStorm - 172 bytes
 
 // 0x0000000140BB98E0
-// sub_0000000140BB98E0 - 172 bytes
+// PlrMsgCheats::PCloud - 172 bytes
 
 // 0x0000000140BB99A0
 // sub_0000000140BB99A0 - 270 bytes
@@ -551,3 +563,21 @@
 
 // 0x0000000140BC2BD0
 // sub_0000000140BC2BD0 - 379 bytes
+
+// 0x0000000140BC2F30
+// sub_0000000140BC2F30 - 127 bytes
+
+// 0x0000000140BC3240
+// sub_0000000140BC3240 - 243 bytes
+
+// 0x0000000140BC3370
+// StatsSetCurrentStat - 206 bytes
+
+// 0x0000000140BC35A0
+// sub_0000000140BC35A0 - 78 bytes
+
+// 0x0000000140BC3AF0
+// sub_0000000140BC3AF0 - 91 bytes
+
+// 0x0000000140BC45E0
+// sub_0000000140BC45E0 - 107 bytes

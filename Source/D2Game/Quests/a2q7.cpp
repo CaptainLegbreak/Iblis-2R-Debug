@@ -4,10 +4,10 @@
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
 // 0x0000000140EADC70
-// sub_0000000140EADC70 - 134 bytes
+// ACT2Q7_Callback02_NpcDeactivate - 134 bytes
 
 // 0x0000000140EADD00
-// sub_0000000140EADD00 - 170 bytes
+// ACT2Q7_Callback11_ScrollMessage - 170 bytes
 
 // 0x0000000140EADDB0
-// sub_0000000140EADDB0 - 688 bytes
+// ACT2Q7_Callback00_NpcActivate - 688 bytes

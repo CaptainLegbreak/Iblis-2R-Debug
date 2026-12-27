@@ -4,7 +4,7 @@
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
 // 0x0000000140E47680
-// sub_0000000140E47680 - 814 bytes
+// SKILLS_EquipMonsterFromTable - 814 bytes
 
 // 0x0000000140E479C0
 // sub_0000000140E479C0 - 522 bytes
@@ -13,7 +13,7 @@
 // sub_0000000140E47BD0 - 484 bytes
 
 // 0x0000000140E47DC0
-// sub_0000000140E47DC0 - 692 bytes
+// SKILLS_GetProgressiveSkillMissileId - 692 bytes
 
 // 0x0000000140E48080
 // sub_0000000140E48080 - 150 bytes
@@ -22,13 +22,13 @@
 // sub_0000000140E48120 - 73 bytes
 
 // 0x0000000140E48170
-// sub_0000000140E48170 - 1022 bytes
+// SKILLS_SrvDo033_PsychicHammer - 1022 bytes
 
 // 0x0000000140E48580
-// sub_0000000140E48580 - 960 bytes
+// SKILLS_SrvDo034_TigerStrike_CobraStrike_RoyalStrike - 960 bytes
 
 // 0x0000000140E48950
-// sub_0000000140E48950 - 438 bytes
+// SKILLS_SrvDo035_FistsOfFire_ClawsOfThunder_BladesOfIce - 438 bytes
 
 // 0x0000000140E48B10
 // sub_0000000140E48B10 - 342 bytes
@@ -106,55 +106,55 @@
 // sub_0000000140E4CD60 - 391 bytes
 
 // 0x0000000140E4CEF0
-// sub_0000000140E4CEF0 - 460 bytes
+// SKILLS_ApplyProgressiveLeechAndElementalDamage - 460 bytes
 
 // 0x0000000140E4D0D0
-// sub_0000000140E4D0D0 - 2332 bytes
+// SKILLS_ReleaseProgressiveCharges - 2332 bytes
 
 // 0x0000000140E4DA40
 // sub_0000000140E4DA40 - 1053 bytes
 
 // 0x0000000140E4DE70
-// sub_0000000140E4DE70 - 689 bytes
+// SKILLS_ApplyProgressiveDamageBonus - 689 bytes
 
 // 0x0000000140E4E130
-// sub_0000000140E4E130 - 769 bytes
+// SKILLS_ApplyProgressiveLeech - 769 bytes
 
 // 0x0000000140E4E440
-// sub_0000000140E4E440 - 652 bytes
+// SKILLS_ApplyProgressiveElementalDamage - 652 bytes
 
 // 0x0000000140E4E6E0
-// sub_0000000140E4E6E0 - 1016 bytes
+// SKILLS_ApplyProgressiveElementalConversion - 1016 bytes
 
 // 0x0000000140E4EAE0
-// sub_0000000140E4EAE0 - 152 bytes
+// SKILLS_AuraCallback_ApplyCopiedDamage - 152 bytes
 
 // 0x0000000140E4EB80
 // sub_0000000140E4EB80 - 944 bytes
 
 // 0x0000000140E4EF40
-// sub_0000000140E4EF40 - 1794 bytes
+// SKILLS_CreateChargedBoltMissileRing - 1794 bytes
 
 // 0x0000000140E4F650
-// sub_0000000140E4F650 - 1738 bytes
+// SKILLS_CreateCurvingMissileRing - 1738 bytes
 
 // 0x0000000140E4FD20
-// sub_0000000140E4FD20 - 1086 bytes
+// SKILLS_FillKickDamage - 1086 bytes
 
 // 0x0000000140E50170
 // sub_0000000140E50170 - 177 bytes
 
 // 0x0000000140E50230
-// sub_0000000140E50230 - 507 bytes
+// SKILLS_AllocDragonTalonCombat - 507 bytes
 
 // 0x0000000140E50440
-// sub_0000000140E50440 - 1133 bytes
+// SKILLS_SummonSkillMonster - 1133 bytes
 
 // 0x0000000140E508C0
-// sub_0000000140E508C0 - 756 bytes
+// SKILLS_AllocDragonClawCombat - 756 bytes
 
 // 0x0000000140E50BC0
-// sub_0000000140E50BC0 - 536 bytes
+// SKILLS_AuraCallback_CloakOfShadows - 536 bytes
 
 // 0x0000000140E50DE0
 // sub_0000000140E50DE0 - 140 bytes
@@ -163,10 +163,10 @@
 // sub_0000000140E50E80 - 942 bytes
 
 // 0x0000000140E51240
-// sub_0000000140E51240 - 156 bytes
+// SKILLS_CanMindBlastConvertTarget - 156 bytes
 
 // 0x0000000140E512F0
-// sub_0000000140E512F0 - 555 bytes
+// SKILLS_StatRemoveCallback_MindBlast - 555 bytes
 
 // 0x0000000140E51530
 // sub_0000000140E51530 - 1334 bytes
@@ -175,7 +175,7 @@
 // SKILLS_AuraCallback_MindBlast - 247 bytes
 
 // 0x0000000140E51B70
-// sub_0000000140E51B70 - 463 bytes
+// SKILLS_AuraCallback_AllocSkillCombat - 463 bytes
 
 // 0x0000000140E54750
 // sub_0000000140E54750 - 179 bytes

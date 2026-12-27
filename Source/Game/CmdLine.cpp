@@ -1,7 +1,31 @@
 // Source/Game/CmdLine.cpp
-// D2R 91923 Debug - 1 functions, 41 bytes
+// D2R 91923 Debug - 9 functions, 2,885 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001403341D0
+// sub_00000001403341D0 - 1568 bytes
+
+// 0x0000000140334810
+// sub_0000000140334810 - 404 bytes
+
+// 0x00000001403349B0
+// sub_00000001403349B0 - 99 bytes
+
+// 0x0000000140334A20
+// sub_0000000140334A20 - 585 bytes
+
+// 0x00000001403352A0
+// sub_00000001403352A0 - 11 bytes
+
+// 0x00000001403352D0
+// sub_00000001403352D0 - 48 bytes
+
+// 0x0000000140335480
+// sub_0000000140335480 - 113 bytes
+
+// 0x0000000140335550
+// sub_0000000140335550 - 16 bytes
 
 // 0x00000001403355D0
 // sub_00000001403355D0 - 41 bytes

@@ -1,7 +1,22 @@
 // Source/D2Game/Skills/SkillEMonst.cpp
-// D2R 91923 Debug - 29 functions, 12,106 bytes
+// D2R 91923 Debug - 34 functions, 14,482 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140E712D0
+// sub_0000000140E712D0 - 299 bytes
+
+// 0x0000000140E71410
+// sub_0000000140E71410 - 179 bytes
+
+// 0x0000000140E714D0
+// sub_0000000140E714D0 - 529 bytes
+
+// 0x0000000140E716F0
+// sub_0000000140E716F0 - 272 bytes
+
+// 0x0000000140E71810
+// SKILLITEM_HandleItemEffectSkill - 1097 bytes
 
 // 0x0000000140E71C60
 // sub_0000000140E71C60 - 797 bytes

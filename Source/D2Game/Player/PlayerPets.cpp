@@ -1,7 +1,22 @@
 // Source/D2Game/Player/PlayerPets.cpp
-// D2R 91923 Debug - 58 functions, 17,480 bytes
+// D2R 91923 Debug - 63 functions, 18,848 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140D76740
+// sub_0000000140D76740 - 259 bytes
+
+// 0x0000000140D76850
+// sub_0000000140D76850 - 291 bytes
+
+// 0x0000000140D76980
+// PLAYERPETS_FreePetsFromPlayerData - 390 bytes
+
+// 0x0000000140D76B10
+// sub_0000000140D76B10 - 64 bytes
+
+// 0x0000000140D76B60
+// sub_0000000140D76B60 - 364 bytes
 
 // 0x0000000140D76CE0
 // sub_0000000140D76CE0 - 655 bytes
@@ -19,7 +34,7 @@
 // sub_0000000140D771C0 - 265 bytes
 
 // 0x0000000140D772D0
-// sub_0000000140D772D0 - 275 bytes
+// PLAYERPETS_GetPetInfoFromPetGUID - 275 bytes
 
 // 0x0000000140D773F0
 // sub_0000000140D773F0 - 530 bytes
@@ -55,13 +70,13 @@
 // sub_0000000140D78400 - 195 bytes
 
 // 0x0000000140D784D0
-// sub_0000000140D784D0 - 636 bytes
+// PLAYERPETS_SendPetsToClient - 636 bytes
 
 // 0x0000000140D78760
-// sub_0000000140D78760 - 197 bytes
+// PLAYERPETS_HasLivingHireling - 197 bytes
 
 // 0x0000000140D78830
-// sub_0000000140D78830 - 325 bytes
+// PlayerPetsIsPetOfType - 325 bytes
 
 // 0x0000000140D78980
 // sub_0000000140D78980 - 242 bytes
@@ -70,7 +85,7 @@
 // sub_0000000140D78A80 - 138 bytes
 
 // 0x0000000140D78B10
-// sub_0000000140D78B10 - 437 bytes
+// PLAYERPETS_KillPet - 437 bytes
 
 // 0x0000000140D78CD0
 // sub_0000000140D78CD0 - 129 bytes
@@ -85,7 +100,7 @@
 // sub_0000000140D79090 - 94 bytes
 
 // 0x0000000140D79100
-// sub_0000000140D79100 - 960 bytes
+// PLAYERPETS_ClearPetList - 960 bytes
 
 // 0x0000000140D794D0
 // sub_0000000140D794D0 - 349 bytes
@@ -121,7 +136,7 @@
 // sub_0000000140D7A5A0 - 233 bytes
 
 // 0x0000000140D7A690
-// sub_0000000140D7A690 - 482 bytes
+// PLAYERPETS_RelocatePet - 482 bytes
 
 // 0x0000000140D7A880
 // sub_0000000140D7A880 - 146 bytes

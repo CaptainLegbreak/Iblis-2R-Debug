@@ -1,5 +1,5 @@
 // Source/D2Client/UI/ChronicleCommon.cpp
-// D2R 91923 Debug - 19 functions, 5,174 bytes
+// D2R 91923 Debug - 22 functions, 5,418 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -59,3 +59,12 @@
 
 // 0x00000001407355C0
 // sub_00000001407355C0 - 219 bytes
+
+// 0x0000000140735760
+// sub_0000000140735760 - 57 bytes
+
+// 0x00000001407357F0
+// sub_00000001407357F0 - 58 bytes
+
+// 0x0000000140735C00
+// sub_0000000140735C00 - 129 bytes

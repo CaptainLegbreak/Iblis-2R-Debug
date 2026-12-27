@@ -1,22 +1,37 @@
 // Source/D2Game/Ai/AiThink4.cpp
-// D2R 91923 Debug - 71 functions, 67,718 bytes
+// D2R 91923 Debug - 76 functions, 68,968 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
+// 0x0000000140EE7A50
+// sub_0000000140EE7A50 - 110 bytes
+
+// 0x0000000140EE7AD0
+// AITHINK_Fn062_TownRogue - 156 bytes
+
+// 0x0000000140EE7C30
+// AITHINK_Fn058_Navi - 432 bytes
+
+// 0x0000000140EE7DF0
+// AITHINK_Fn100_Idle_Buffy - 70 bytes
+
+// 0x0000000140EE7E40
+// D2GAME_AI_SpecialState09 - 482 bytes
+
 // 0x0000000140EE8030
-// sub_0000000140EE8030 - 311 bytes
+// AITHINK_SpecialState10_17_DimVision - 311 bytes
 
 // 0x0000000140EE8170
-// sub_0000000140EE8170 - 163 bytes
+// D2GAME_AI_SpecialState11_SetTarget - 163 bytes
 
 // 0x0000000140EE8220
-// sub_0000000140EE8220 - 1092 bytes
+// D2GAME_AI_SpecialState11 - 1092 bytes
 
 // 0x0000000140EE8670
-// sub_0000000140EE8670 - 594 bytes
+// D2GAME_AI_SpecialState12 - 594 bytes
 
 // 0x0000000140EE88D0
-// sub_0000000140EE88D0 - 1232 bytes
+// AIBAAL_GetTarget - 1232 bytes
 
 // 0x0000000140EE8DB0
 // sub_0000000140EE8DB0 - 292 bytes
@@ -25,121 +40,121 @@
 // sub_0000000140EE8EE0 - 3168 bytes
 
 // 0x0000000140EE9B50
-// sub_0000000140EE9B50 - 3836 bytes
+// AITHINK_Fn051_Diablo - 3836 bytes
 
 // 0x0000000140EEAA60
-// sub_0000000140EEAA60 - 114 bytes
+// AITHINK_Fn042_Vendor - 114 bytes
 
 // 0x0000000140EEAAE0
-// sub_0000000140EEAAE0 - 367 bytes
+// AITHINK_Fn086_Hydra - 367 bytes
 
 // 0x0000000140EEAC60
-// sub_0000000140EEAC60 - 530 bytes
+// AITHINK_Fn099_TrappedSoul - 530 bytes
 
 // 0x0000000140EEAE80
 // sub_0000000140EEAE80 - 171 bytes
 
 // 0x0000000140EEAF40
-// sub_0000000140EEAF40 - 560 bytes
+// AITHINK_Fn091_DarkWanderer - 560 bytes
 
 // 0x0000000140EEB180
-// sub_0000000140EEB180 - 65 bytes
+// AITHINK_InitializeAssassinSentry - 65 bytes
 
 // 0x0000000140EEB1D0
-// sub_0000000140EEB1D0 - 664 bytes
+// AITHINK_Fn101_AssassinSentry - 664 bytes
 
 // 0x0000000140EEB470
-// sub_0000000140EEB470 - 69 bytes
+// AITHINK_InitializeBladeCreeper - 69 bytes
 
 // 0x0000000140EEB4C0
-// sub_0000000140EEB4C0 - 1416 bytes
+// AITHINK_Fn102_BladeCreeper - 1416 bytes
 
 // 0x0000000140EEBA50
-// sub_0000000140EEBA50 - 490 bytes
+// AITHINK_Fn103_InvisoPet - 490 bytes
 
 // 0x0000000140EEBC40
-// sub_0000000140EEBC40 - 1004 bytes
+// AITHINK_Fn104_DeathSentry - 1004 bytes
 
 // 0x0000000140EEC040
-// sub_0000000140EEC040 - 170 bytes
+// AITHINK_InitializeShadowWarrior - 170 bytes
 
 // 0x0000000140EEC0F0
-// sub_0000000140EEC0F0 - 2762 bytes
+// AITHINK_Fn105_ShadowWarrior - 2762 bytes
 
 // 0x0000000140EECBC0
-// sub_0000000140EECBC0 - 687 bytes
+// AITHINK_InitializeShadowMaster - 687 bytes
 
 // 0x0000000140EECE80
-// sub_0000000140EECE80 - 310 bytes
+// AITHINK_InitializeShadowMasterAttackSkills - 310 bytes
 
 // 0x0000000140EECFC0
-// sub_0000000140EECFC0 - 7508 bytes
+// AITHINK_Fn106_143_ShadowMaster - 7508 bytes
 
 // 0x0000000140EEED20
-// sub_0000000140EEED20 - 47 bytes
+// AITHINK_InitializeVineState - 47 bytes
 
 // 0x0000000140EEED60
-// sub_0000000140EEED60 - 947 bytes
+// AITHINK_Fn110_Vines - 947 bytes
 
 // 0x0000000140EEF120
-// sub_0000000140EEF120 - 1792 bytes
+// AITHINK_Fn111_CycleOfLife - 1792 bytes
 
 // 0x0000000140EEF830
-// sub_0000000140EEF830 - 135 bytes
+// AITHINK_InitializeRaven - 135 bytes
 
 // 0x0000000140EEF8C0
-// sub_0000000140EEF8C0 - 2078 bytes
+// AITHINK_Fn107_Raven - 2078 bytes
 
 // 0x0000000140EF00F0
-// sub_0000000140EF00F0 - 96 bytes
+// AITHINK_Fn108_DruidWolf - 96 bytes
 
 // 0x0000000140EF0160
-// sub_0000000140EF0160 - 1383 bytes
+// AITHINK_Fn112_DruidBear - 1383 bytes
 
 // 0x0000000140EF06D0
-// sub_0000000140EF06D0 - 848 bytes
+// AITHINK_Fn109_Totem - 848 bytes
 
 // 0x0000000140EF0A50
 // sub_0000000140EF0A50 - 885 bytes
 
 // 0x0000000140EF0DD0
-// sub_0000000140EF0DD0 - 868 bytes
+// AITHINK_Fn126_CatapultSpotter - 868 bytes
 
 // 0x0000000140EF1140
-// sub_0000000140EF1140 - 532 bytes
+// AITHINK_Fn130_DeathMauler - 532 bytes
 
 // 0x0000000140EF1360
-// sub_0000000140EF1360 - 755 bytes
+// AITHINK_Fn131_Wussie - 755 bytes
 
 // 0x0000000140EF1680
-// sub_0000000140EF1680 - 2445 bytes
+// AITHINK_Fn128_Nihlathak - 2445 bytes
 
 // 0x0000000140EF2020
-// sub_0000000140EF2020 - 205 bytes
+// AITHINK_Fn132_AncientStatue - 205 bytes
 
 // 0x0000000140EF2100
-// sub_0000000140EF2100 - 147 bytes
+// AITHINK_Fn133_Ancient - 147 bytes
 
 // 0x0000000140EF21C0
-// sub_0000000140EF21C0 - 1706 bytes
+// AITHINK_Fn134_BaalThrone - 1706 bytes
 
 // 0x0000000140EF2870
-// sub_0000000140EF2870 - 686 bytes
+// AITHINK_Fn138_BaalToStairs - 686 bytes
 
 // 0x0000000140EF2B30
-// sub_0000000140EF2B30 - 709 bytes
+// AITHINK_Fn136_BaalTaunt - 709 bytes
 
 // 0x0000000140EF2E00
-// sub_0000000140EF2E00 - 596 bytes
+// AITHINK_Fn139_BaalTentacle - 596 bytes
 
 // 0x0000000140EF3060
-// sub_0000000140EF3060 - 490 bytes
+// AITHINK_Fn141_BaalMinion - 490 bytes
 
 // 0x0000000140EF3250
-// sub_0000000140EF3250 - 515 bytes
+// AITHINK_Fn137_PutridDefiler - 515 bytes
 
 // 0x0000000140EF3460
-// sub_0000000140EF3460 - 1423 bytes
+// AIBAAL_GetTargetScore - 1423 bytes
 
 // 0x0000000140EF3A00
 // sub_0000000140EF3A00 - 3649 bytes
@@ -151,7 +166,7 @@
 // sub_0000000140EF57D0 - 74 bytes
 
 // 0x0000000140EF5820
-// sub_0000000140EF5820 - 631 bytes
+// AITHINK_AssasinSentryHasLostTarget - 631 bytes
 
 // 0x0000000140EF5AA0
 // sub_0000000140EF5AA0 - 276 bytes
@@ -160,16 +175,16 @@
 // sub_0000000140EF5BC0 - 732 bytes
 
 // 0x0000000140EF5EB0
-// sub_0000000140EF5EB0 - 1012 bytes
+// AITHINK_ShadowWarriorCheckUseSkill - 1012 bytes
 
 // 0x0000000140EF62B0
-// sub_0000000140EF62B0 - 154 bytes
+// AITHINK_GetShadowWarriorSkillLevel - 154 bytes
 
 // 0x0000000140EF6350
 // sub_0000000140EF6350 - 216 bytes
 
 // 0x0000000140EF6430
-// sub_0000000140EF6430 - 361 bytes
+// AITHINK_IsTargetKillableByShadowMaster - 361 bytes
 
 // 0x0000000140EF65A0
 // sub_0000000140EF65A0 - 576 bytes
@@ -178,7 +193,7 @@
 // sub_0000000140EF67F0 - 226 bytes
 
 // 0x0000000140EF68E0
-// sub_0000000140EF68E0 - 394 bytes
+// AITHINK_UseShadowMasterSkill - 394 bytes
 
 // 0x0000000140EF6A70
 // sub_0000000140EF6A70 - 126 bytes
@@ -193,25 +208,25 @@
 // sub_0000000140EF7D30 - 374 bytes
 
 // 0x0000000140EF7F70
-// sub_0000000140EF7F70 - 1239 bytes
+// AITHINK_AncientBarb1SkillHandler - 1239 bytes
 
 // 0x0000000140EF8450
-// sub_0000000140EF8450 - 1042 bytes
+// AITHINK_AncientBarb2SkillHandler - 1042 bytes
 
 // 0x0000000140EF8870
-// sub_0000000140EF8870 - 711 bytes
+// AITHINK_AncientBarb3SkillHandler - 711 bytes
 
 // 0x0000000140EF8B40
-// sub_0000000140EF8B40 - 27 bytes
+// AITHINK_BaalThroneCheckAiParamFlag - 27 bytes
 
 // 0x0000000140EF8B70
-// sub_0000000140EF8B70 - 119 bytes
+// AITHINK_BaalThroneSetAiParamFlag - 119 bytes
 
 // 0x0000000140EF8BF0
-// sub_0000000140EF8BF0 - 391 bytes
+// AITHINK_BaalThroneSpawnMinions - 391 bytes
 
 // 0x0000000140EF8D80
-// sub_0000000140EF8D80 - 112 bytes
+// AITHINK_TargetCallback_BaalToStairs - 112 bytes
 
 // 0x0000000140EF8E00
-// sub_0000000140EF8E00 - 81 bytes
+// AITHINK_TargetCallback_PutridDefiler - 81 bytes

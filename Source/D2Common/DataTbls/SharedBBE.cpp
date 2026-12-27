@@ -1,5 +1,5 @@
 // Source/D2Common/DataTbls/SharedBBE.cpp
-// D2R 91923 Debug - 46 functions, 11,493 bytes
+// D2R 91923 Debug - 49 functions, 11,686 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -140,3 +140,12 @@
 
 // 0x0000000140AECE90
 // sub_0000000140AECE90 - 154 bytes
+
+// 0x0000000140AED640
+// sub_0000000140AED640 - 43 bytes
+
+// 0x0000000140AED680
+// sub_0000000140AED680 - 81 bytes
+
+// 0x0000000140AED730
+// sub_0000000140AED730 - 69 bytes

@@ -1,5 +1,5 @@
 // Source/collision/polytope.cpp
-// D2R 91923 Debug - 32 functions, 32,789 bytes
+// D2R 91923 Debug - 35 functions, 32,891 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -98,3 +98,12 @@
 
 // 0x00000001418F37F0
 // sub_00000001418F37F0 - 332 bytes
+
+// 0x00000001418F3F10
+// sub_00000001418F3F10 - 44 bytes
+
+// 0x00000001418F3F50
+// sub_00000001418F3F50 - 34 bytes
+
+// 0x00000001418F3F80
+// sub_00000001418F3F80 - 24 bytes

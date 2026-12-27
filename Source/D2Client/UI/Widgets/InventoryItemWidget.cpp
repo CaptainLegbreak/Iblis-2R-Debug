@@ -1,7 +1,10 @@
 // Source/D2Client/UI/Widgets/InventoryItemWidget.cpp
-// D2R 91923 Debug - 24 functions, 12,780 bytes
+// D2R 91923 Debug - 25 functions, 13,311 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014088D930
+// sub_000000014088D930 - 531 bytes
 
 // 0x000000014088DB70
 // sub_000000014088DB70 - 111 bytes

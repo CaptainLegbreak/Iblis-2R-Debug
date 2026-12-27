@@ -7,34 +7,34 @@
 // sub_000000014070C7A0 - 169 bytes
 
 // 0x000000014070C850
-// sub_000000014070C850 - 694 bytes
+// PLRSKILLS_BeginState - 694 bytes
 
 // 0x000000014070CB10
 // sub_000000014070CB10 - 796 bytes
 
 // 0x000000014070CE40
-// sub_000000014070CE40 - 497 bytes
+// PLRSKILLS_SetStateStat - 497 bytes
 
 // 0x000000014070D040
-// sub_000000014070D040 - 651 bytes
+// PLRSKILLS_StartClientState - 651 bytes
 
 // 0x000000014070D2E0
 // sub_000000014070D2E0 - 276 bytes
 
 // 0x000000014070D400
-// sub_000000014070D400 - 221 bytes
+// PLRSKILLS_SkillSeqDoForward - 221 bytes
 
 // 0x000000014070D4F0
-// sub_000000014070D4F0 - 215 bytes
+// PLRSKILLS_SkillSeqDoBackward - 215 bytes
 
 // 0x000000014070D630
 // sub_000000014070D630 - 124 bytes
 
 // 0x000000014070D6C0
-// sub_000000014070D6C0 - 110 bytes
+// PLRSKILLS_OverlayVariants - 110 bytes
 
 // 0x000000014070D740
-// sub_000000014070D740 - 628 bytes
+// PLRSKILLS_StatePrgOverlayLevel - 628 bytes
 
 // 0x000000014070D9C0
 // sub_000000014070D9C0 - 506 bytes
@@ -43,43 +43,43 @@
 // sub_000000014070DBC0 - 300 bytes
 
 // 0x000000014070DD00
-// sub_000000014070DD00 - 380 bytes
+// PLRSKILLS_StateSkillLevel - 380 bytes
 
 // 0x000000014070DE90
-// sub_000000014070DE90 - 145 bytes
+// PLRSKILLS_StateStoreOwner - 145 bytes
 
 // 0x000000014070DF30
-// sub_000000014070DF30 - 30 bytes
+// PLRSKILLS_StateClearOwner - 30 bytes
 
 // 0x000000014070DF60
-// sub_000000014070DF60 - 314 bytes
+// PLRSKILLS_ApplyStateMonster - 314 bytes
 
 // 0x000000014070E0A0
-// sub_000000014070E0A0 - 97 bytes
+// PLRSKILLS_GetThirdsTier - 97 bytes
 
 // 0x000000014070E110
-// sub_000000014070E110 - 553 bytes
+// PLRSKILLS_StateOverlays - 553 bytes
 
 // 0x000000014070E340
-// sub_000000014070E340 - 879 bytes
+// PLRSKILLS_StateTieredOverlays - 879 bytes
 
 // 0x000000014070E730
-// sub_000000014070E730 - 373 bytes
+// PLRSKILLS_StateOverlayPairs - 373 bytes
 
 // 0x000000014070E8B0
-// sub_000000014070E8B0 - 995 bytes
+// PLRSKILLS_StateTieredOverlayPairs - 995 bytes
 
 // 0x000000014070ECA0
-// sub_000000014070ECA0 - 169 bytes
+// PLRSKILLS_StatePlaySkillSound - 169 bytes
 
 // 0x000000014070ED50
-// sub_000000014070ED50 - 195 bytes
+// PLRSKILLS_StateStopSkillSound - 195 bytes
 
 // 0x000000014070EE80
 // sub_000000014070EE80 - 436 bytes
 
 // 0x000000014070F040
-// sub_000000014070F040 - 290 bytes
+// PLRSKILLS_StateClearCollision - 290 bytes
 
 // 0x000000014070F170
 // sub_000000014070F170 - 33 bytes
@@ -91,40 +91,40 @@
 // sub_000000014070F1E0 - 42 bytes
 
 // 0x000000014070F210
-// sub_000000014070F210 - 86 bytes
+// PLRSKILLS_StateResetGfxMotion - 86 bytes
 
 // 0x000000014070F270
-// sub_000000014070F270 - 91 bytes
+// PLRSKILLS_StateClearMotion - 91 bytes
 
 // 0x000000014070F310
 // sub_000000014070F310 - 722 bytes
 
 // 0x000000014070F5F0
-// sub_000000014070F5F0 - 64 bytes
+// PLRSKILLS_StateSetMode - 64 bytes
 
 // 0x000000014070F640
-// sub_000000014070F640 - 1015 bytes
+// PLRSKILLS_StateOverlaySpread - 1015 bytes
 
 // 0x000000014070FA40
-// sub_000000014070FA40 - 288 bytes
+// PLRSKILLS_StateOverlayRanges - 288 bytes
 
 // 0x000000014070FB70
-// sub_000000014070FB70 - 304 bytes
+// PLRSKILLS_StateMissile - 304 bytes
 
 // 0x000000014070FCB0
-// sub_000000014070FCB0 - 325 bytes
+// PLRSKILLS_StateCreateMissile - 325 bytes
 
 // 0x000000014070FE00
 // sub_000000014070FE00 - 47 bytes
 
 // 0x000000014070FE40
-// sub_000000014070FE40 - 448 bytes
+// PLRSKILLS_UpdateStateColor - 448 bytes
 
 // 0x0000000140710010
-// sub_0000000140710010 - 1011 bytes
+// PLRSKILLS_StartStateOverlays - 1011 bytes
 
 // 0x0000000140710410
-// sub_0000000140710410 - 424 bytes
+// PLRSKILLS_ResetTransform - 424 bytes
 
 // 0x00000001407105C0
 // sub_00000001407105C0 - 190 bytes

@@ -1,5 +1,5 @@
 // Source/D2BackendServices/NetworkState/GameConnectionObject.cpp
-// D2R 91923 Debug - 5 functions, 3,559 bytes
+// D2R 91923 Debug - 15 functions, 6,834 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -17,3 +17,33 @@
 
 // 0x0000000143DDDD40
 // sub_0000000143DDDD40 - 1046 bytes
+
+// 0x0000000143DDE160
+// sub_0000000143DDE160 - 168 bytes
+
+// 0x0000000143DDE210
+// sub_0000000143DDE210 - 115 bytes
+
+// 0x0000000143DDE290
+// sub_0000000143DDE290 - 244 bytes
+
+// 0x0000000143DDECB0
+// sub_0000000143DDECB0 - 201 bytes
+
+// 0x0000000143DDEF60
+// sub_0000000143DDEF60 - 273 bytes
+
+// 0x0000000143DDF0C0
+// sub_0000000143DDF0C0 - 264 bytes
+
+// 0x0000000143DDF4C0
+// sub_0000000143DDF4C0 - 80 bytes
+
+// 0x0000000143DDF750
+// sub_0000000143DDF750 - 1787 bytes
+
+// 0x0000000143DE0010
+// sub_0000000143DE0010 - 61 bytes
+
+// 0x0000000143DE04D0
+// sub_0000000143DE04D0 - 82 bytes

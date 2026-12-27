@@ -1,5 +1,5 @@
 // Source/common/reflection.cpp
-// D2R 91923 Debug - 3 functions, 4,814 bytes
+// D2R 91923 Debug - 14 functions, 10,689 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -11,3 +11,36 @@
 
 // 0x00000001418CE8A0
 // sub_00000001418CE8A0 - 4680 bytes
+
+// 0x00000001418CFF80
+// sub_00000001418CFF80 - 112 bytes
+
+// 0x00000001418D0010
+// sub_00000001418D0010 - 84 bytes
+
+// 0x00000001418D0080
+// sub_00000001418D0080 - 4040 bytes
+
+// 0x00000001418D1440
+// sub_00000001418D1440 - 474 bytes
+
+// 0x00000001418D1690
+// sub_00000001418D1690 - 27 bytes
+
+// 0x00000001418D16C0
+// sub_00000001418D16C0 - 60 bytes
+
+// 0x00000001418D1710
+// sub_00000001418D1710 - 85 bytes
+
+// 0x00000001418D1780
+// sub_00000001418D1780 - 130 bytes
+
+// 0x00000001418D1830
+// sub_00000001418D1830 - 55 bytes
+
+// 0x00000001418D18C0
+// sub_00000001418D18C0 - 420 bytes
+
+// 0x00000001418D1AD0
+// sub_00000001418D1AD0 - 388 bytes

@@ -1,7 +1,40 @@
 // Source/collision/height_field.cpp
-// D2R 91923 Debug - 4 functions, 5,124 bytes
+// D2R 91923 Debug - 15 functions, 22,311 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001418C41B0
+// sub_00000001418C41B0 - 274 bytes
+
+// 0x00000001418C42D0
+// sub_00000001418C42D0 - 1741 bytes
+
+// 0x00000001418C49B0
+// sub_00000001418C49B0 - 289 bytes
+
+// 0x00000001418C4AE0
+// sub_00000001418C4AE0 - 4907 bytes
+
+// 0x00000001418C5E20
+// sub_00000001418C5E20 - 246 bytes
+
+// 0x00000001418C5F20
+// sub_00000001418C5F20 - 96 bytes
+
+// 0x00000001418C5F90
+// sub_00000001418C5F90 - 685 bytes
+
+// 0x00000001418C6250
+// sub_00000001418C6250 - 717 bytes
+
+// 0x00000001418C6530
+// sub_00000001418C6530 - 1509 bytes
+
+// 0x00000001418C6B20
+// sub_00000001418C6B20 - 5072 bytes
+
+// 0x00000001418C7F00
+// sub_00000001418C7F00 - 1651 bytes
 
 // 0x00000001418C8580
 // sub_00000001418C8580 - 1910 bytes

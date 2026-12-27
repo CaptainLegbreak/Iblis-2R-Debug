@@ -1,7 +1,10 @@
 // Source/D2CMP/Codec.cpp
-// D2R 91923 Debug - 19 functions, 11,220 bytes
+// D2R 91923 Debug - 22 functions, 12,132 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143EB06B0
+// CodecReadHeader - 730 bytes
 
 // 0x0000000143EB0990
 // CodecDecompressDirections - 5111 bytes
@@ -10,37 +13,37 @@
 // sub_0000000143EB1DB0 - 167 bytes
 
 // 0x0000000143EB1E60
-// sub_0000000143EB1E60 - 1059 bytes
+// CodecDccNextCell - 1059 bytes
 
 // 0x0000000143EB2290
-// sub_0000000143EB2290 - 116 bytes
+// CodecDccFirstCell - 116 bytes
 
 // 0x0000000143EB2310
-// sub_0000000143EB2310 - 177 bytes
+// CodecDccCountCells - 177 bytes
 
 // 0x0000000143EB23D0
-// sub_0000000143EB23D0 - 525 bytes
+// CodecDccInitDir - 525 bytes
 
 // 0x0000000143EB25F0
-// sub_0000000143EB25F0 - 151 bytes
+// CodecBuildColorMaps - 151 bytes
 
 // 0x0000000143EB2690
 // sub_0000000143EB2690 - 195 bytes
 
 // 0x0000000143EB2760
-// sub_0000000143EB2760 - 107 bytes
+// CodecGetRunBits - 107 bytes
 
 // 0x0000000143EB27E0
-// sub_0000000143EB27E0 - 1018 bytes
+// CODEC_DecodeCell - 1018 bytes
 
 // 0x0000000143EB2BE0
-// sub_0000000143EB2BE0 - 1118 bytes
+// CodecDccDecodeCells - 1118 bytes
 
 // 0x0000000143EB3050
 // sub_0000000143EB3050 - 92 bytes
 
 // 0x0000000143EB30C0
-// sub_0000000143EB30C0 - 824 bytes
+// CodecEncodeSprite - 824 bytes
 
 // 0x0000000143EB41D0
 // sub_0000000143EB41D0 - 85 bytes
@@ -59,3 +62,9 @@
 
 // 0x0000000143EB4710
 // sub_0000000143EB4710 - 118 bytes
+
+// 0x0000000143EB5200
+// sub_0000000143EB5200 - 91 bytes
+
+// 0x0000000143EB52F0
+// sub_0000000143EB52F0 - 91 bytes

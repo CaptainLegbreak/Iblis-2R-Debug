@@ -1,5 +1,5 @@
 // Source/D2Client/Game/TargetingController.cpp
-// D2R 91923 Debug - 66 functions, 29,206 bytes
+// D2R 91923 Debug - 67 functions, 29,445 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -200,3 +200,6 @@
 
 // 0x00000001405EE7B0
 // sub_00000001405EE7B0 - 694 bytes
+
+// 0x00000001405EEC60
+// sub_00000001405EEC60 - 239 bytes

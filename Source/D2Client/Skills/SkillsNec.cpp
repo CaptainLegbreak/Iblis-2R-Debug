@@ -1,7 +1,22 @@
 // Source/D2Client/Skills/SkillsNec.cpp
-// D2R 91923 Debug - 9 functions, 4,418 bytes
+// D2R 91923 Debug - 14 functions, 6,105 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140899FB0
+// sub_0000000140899FB0 - 252 bytes
+
+// 0x000000014089A0C0
+// sub_000000014089A0C0 - 654 bytes
+
+// 0x000000014089A360
+// sub_000000014089A360 - 210 bytes
+
+// 0x000000014089A440
+// sub_000000014089A440 - 148 bytes
+
+// 0x000000014089A4E0
+// sub_000000014089A4E0 - 423 bytes
 
 // 0x000000014089A690
 // sub_000000014089A690 - 201 bytes
@@ -16,7 +31,7 @@
 // sub_000000014089AF50 - 230 bytes
 
 // 0x000000014089B040
-// sub_000000014089B040 - 232 bytes
+// SKILLSNEC_CheckNecromancerSkill - 232 bytes
 
 // 0x000000014089B130
 // sub_000000014089B130 - 483 bytes

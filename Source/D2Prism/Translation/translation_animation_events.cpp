@@ -1,7 +1,10 @@
 // Source/D2Prism/Translation/translation_animation_events.cpp
-// D2R 91923 Debug - 28 functions, 12,279 bytes
+// D2R 91923 Debug - 33 functions, 13,264 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001414948C0
+// sub_00000001414948C0 - 679 bytes
 
 // 0x0000000141494B70
 // sub_0000000141494B70 - 787 bytes
@@ -86,3 +89,15 @@
 
 // 0x000000014149B380
 // sub_000000014149B380 - 432 bytes
+
+// 0x000000014149BC80
+// sub_000000014149BC80 - 93 bytes
+
+// 0x000000014149BD00
+// sub_000000014149BD00 - 116 bytes
+
+// 0x000000014149C370
+// sub_000000014149C370 - 45 bytes
+
+// 0x000000014149C3B0
+// sub_000000014149C3B0 - 52 bytes

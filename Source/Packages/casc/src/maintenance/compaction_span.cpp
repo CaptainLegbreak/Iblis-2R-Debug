@@ -1,0 +1,37 @@
+// Source/Packages/casc/src/maintenance/compaction_span.cpp
+// D2R 91923 Debug - 11 functions, 1,537 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143653A00
+// sub_0000000143653A00 - 219 bytes
+
+// 0x0000000143653AF0
+// sub_0000000143653AF0 - 158 bytes
+
+// 0x0000000143653BA0
+// sub_0000000143653BA0 - 65 bytes
+
+// 0x0000000143653BF0
+// sub_0000000143653BF0 - 173 bytes
+
+// 0x0000000143653CB0
+// sub_0000000143653CB0 - 108 bytes
+
+// 0x0000000143653D30
+// sub_0000000143653D30 - 270 bytes
+
+// 0x0000000143654040
+// sub_0000000143654040 - 210 bytes
+
+// 0x0000000143654150
+// sub_0000000143654150 - 160 bytes
+
+// 0x0000000143654440
+// sub_0000000143654440 - 62 bytes
+
+// 0x0000000143654490
+// sub_0000000143654490 - 47 bytes
+
+// 0x0000000143654870
+// sub_0000000143654870 - 65 bytes

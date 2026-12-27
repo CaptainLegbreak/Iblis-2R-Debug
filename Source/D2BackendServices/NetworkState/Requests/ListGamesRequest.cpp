@@ -1,7 +1,10 @@
 // Source/D2BackendServices/NetworkState/Requests/ListGamesRequest.cpp
-// D2R 91923 Debug - 8 functions, 1,628 bytes
+// D2R 91923 Debug - 11 functions, 3,127 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143DF5370
+// sub_0000000143DF5370 - 1214 bytes
 
 // 0x0000000143DF5840
 // sub_0000000143DF5840 - 673 bytes
@@ -26,3 +29,9 @@
 
 // 0x0000000143DF6DB0
 // sub_0000000143DF6DB0 - 49 bytes
+
+// 0x0000000143DF7150
+// sub_0000000143DF7150 - 236 bytes
+
+// 0x0000000143DF7C00
+// sub_0000000143DF7C00 - 49 bytes

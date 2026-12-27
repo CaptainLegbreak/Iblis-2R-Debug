@@ -1,5 +1,5 @@
 // Source/Storm/Archive/src/TACT/ArchiveTact.cpp
-// D2R 91923 Debug - 4 functions, 1,556 bytes
+// D2R 91923 Debug - 14 functions, 3,220 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -14,3 +14,33 @@
 
 // 0x0000000143502870
 // sub_0000000143502870 - 473 bytes
+
+// 0x0000000143502A60
+// sub_0000000143502A60 - 199 bytes
+
+// 0x0000000143502B30
+// sub_0000000143502B30 - 230 bytes
+
+// 0x0000000143502C20
+// sub_0000000143502C20 - 102 bytes
+
+// 0x0000000143502C90
+// sub_0000000143502C90 - 59 bytes
+
+// 0x0000000143502CE0
+// sub_0000000143502CE0 - 98 bytes
+
+// 0x0000000143502D50
+// sub_0000000143502D50 - 149 bytes
+
+// 0x0000000143502DF0
+// sub_0000000143502DF0 - 525 bytes
+
+// 0x0000000143503510
+// sub_0000000143503510 - 184 bytes
+
+// 0x0000000143503680
+// sub_0000000143503680 - 110 bytes
+
+// 0x0000000143503A40
+// sub_0000000143503A40 - 8 bytes

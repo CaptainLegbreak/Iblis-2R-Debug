@@ -1,7 +1,19 @@
 // Source/D2Render/popcorn_liquid_policy.cpp
-// D2R 91923 Debug - 8 functions, 5,726 bytes
+// D2R 91923 Debug - 14 functions, 8,563 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001431ADB60
+// sub_00000001431ADB60 - 485 bytes
+
+// 0x00000001431ADE00
+// sub_00000001431ADE00 - 1681 bytes
+
+// 0x00000001431AE4A0
+// sub_00000001431AE4A0 - 71 bytes
+
+// 0x00000001431AE4F0
+// sub_00000001431AE4F0 - 286 bytes
 
 // 0x00000001431AE620
 // sub_00000001431AE620 - 2672 bytes
@@ -26,3 +38,9 @@
 
 // 0x00000001431B24A0
 // sub_00000001431B24A0 - 83 bytes
+
+// 0x00000001431B2550
+// sub_00000001431B2550 - 190 bytes
+
+// 0x00000001431B28E0
+// sub_00000001431B28E0 - 124 bytes

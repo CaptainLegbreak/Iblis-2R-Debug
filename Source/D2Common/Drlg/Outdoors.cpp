@@ -1,10 +1,49 @@
 // Source/D2Common/Drlg/Outdoors.cpp
-// D2R 91923 Debug - 11 functions, 4,423 bytes
+// D2R 91923 Debug - 24 functions, 12,332 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
+// 0x0000000140B61C40
+// sub_0000000140B61C40 - 140 bytes
+
+// 0x0000000140B61CE0
+// sub_0000000140B61CE0 - 1402 bytes
+
+// 0x0000000140B62260
+// sub_0000000140B62260 - 531 bytes
+
+// 0x0000000140B62480
+// DRLGOUTDOORS_TestGridCellNonLvlLink - 117 bytes
+
+// 0x0000000140B62500
+// sub_0000000140B62500 - 117 bytes
+
+// 0x0000000140B62580
+// DRLGOUTDOORS_TestOutdoorLevelPreset - 793 bytes
+
+// 0x0000000140B628A0
+// sub_0000000140B628A0 - 111 bytes
+
+// 0x0000000140B62920
+// sub_0000000140B62920 - 114 bytes
+
+// 0x0000000140B629A0
+// DRLGOUTDOORS_SpawnOutdoorLevelPresetEx - 503 bytes
+
+// 0x0000000140B62BA0
+// DRLGOUTDOORS_SpawnPresetFarAway - 793 bytes
+
+// 0x0000000140B62EC0
+// DRLGOUTDOORS_SpawnOutdoorLevelPreset - 696 bytes
+
+// 0x0000000140B63180
+// DRLGOUTDOORS_SpawnRandomOutdoorDS1 - 1132 bytes
+
+// 0x0000000140B63600
+// DRLGOUTDOORS_SpawnAct12Waypoint - 1460 bytes
+
 // 0x0000000140B63BC0
-// sub_0000000140B63BC0 - 748 bytes
+// DRLGOUTDOORS_SpawnAct12Shrines - 748 bytes
 
 // 0x0000000140B63EC0
 // sub_0000000140B63EC0 - 155 bytes
@@ -13,7 +52,7 @@
 // sub_0000000140B63F70 - 474 bytes
 
 // 0x0000000140B64150
-// sub_0000000140B64150 - 225 bytes
+// DRLGOUTDOORS_GetPresetIndexFromGridCell - 225 bytes
 
 // 0x0000000140B64240
 // sub_0000000140B64240 - 243 bytes

@@ -1,7 +1,13 @@
 // Source/Packages/tact/src/download/cdn_key_resolver.cpp
-// D2R 91923 Debug - 62 functions, 15,501 bytes
+// D2R 91923 Debug - 75 functions, 18,028 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001435860E0
+// sub_00000001435860E0 - 356 bytes
+
+// 0x0000000143586250
+// sub_0000000143586250 - 189 bytes
 
 // 0x0000000143586320
 // sub_0000000143586320 - 1085 bytes
@@ -188,3 +194,36 @@
 
 // 0x000000014358CAF0
 // sub_000000014358CAF0 - 82 bytes
+
+// 0x000000014358D480
+// sub_000000014358D480 - 56 bytes
+
+// 0x000000014358D4D0
+// sub_000000014358D4D0 - 167 bytes
+
+// 0x000000014358D760
+// sub_000000014358D760 - 146 bytes
+
+// 0x000000014358D9F0
+// sub_000000014358D9F0 - 261 bytes
+
+// 0x000000014358DC60
+// sub_000000014358DC60 - 119 bytes
+
+// 0x000000014358DE20
+// sub_000000014358DE20 - 85 bytes
+
+// 0x000000014358DE90
+// sub_000000014358DE90 - 46 bytes
+
+// 0x000000014358E550
+// sub_000000014358E550 - 345 bytes
+
+// 0x000000014358EC00
+// sub_000000014358EC00 - 359 bytes
+
+// 0x000000014358EDC0
+// sub_000000014358EDC0 - 359 bytes
+
+// 0x000000014358F4C0
+// _bcMultiToString - 39 bytes

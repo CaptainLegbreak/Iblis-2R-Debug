@@ -1,7 +1,55 @@
 // Source/D2UI/PanelManager.cpp
-// D2R 91923 Debug - 35 functions, 9,226 bytes
+// D2R 91923 Debug - 67 functions, 24,217 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014161FD60
+// sub_000000014161FD60 - 337 bytes
+
+// 0x000000014161FEC0
+// sub_000000014161FEC0 - 269 bytes
+
+// 0x000000014161FFE0
+// sub_000000014161FFE0 - 543 bytes
+
+// 0x0000000141620210
+// PanelManager::Update - 1102 bytes
+
+// 0x0000000141620670
+// PanelManager::Draw - 126 bytes
+
+// 0x0000000141620700
+// PanelManager::OnMessage - 5228 bytes
+
+// 0x0000000141621B80
+// PanelManager::GetChildPanel - 386 bytes
+
+// 0x0000000141621D10
+// sub_0000000141621D10 - 682 bytes
+
+// 0x0000000141621FC0
+// sub_0000000141621FC0 - 42 bytes
+
+// 0x0000000141621FF0
+// sub_0000000141621FF0 - 63 bytes
+
+// 0x0000000141622040
+// sub_0000000141622040 - 1493 bytes
+
+// 0x0000000141622620
+// sub_0000000141622620 - 613 bytes
+
+// 0x0000000141622890
+// sub_0000000141622890 - 105 bytes
+
+// 0x0000000141622900
+// sub_0000000141622900 - 105 bytes
+
+// 0x0000000141622970
+// PanelManager::LoadPanel - 1965 bytes
+
+// 0x0000000141623130
+// PanelManager::UnloadPanel - 232 bytes
 
 // 0x0000000141623220
 // PanelManager::FetchPanel - 226 bytes
@@ -94,7 +142,7 @@
 // sub_000000014162C440 - 95 bytes
 
 // 0x000000014162C500
-// sub_000000014162C500 - 155 bytes
+// FrontEndCharacter::Data::MaxOnlineCharacters - 155 bytes
 
 // 0x000000014162C610
 // sub_000000014162C610 - 62 bytes
@@ -107,3 +155,51 @@
 
 // 0x000000014162CAE0
 // sub_000000014162CAE0 - 297 bytes
+
+// 0x000000014162D170
+// sub_000000014162D170 - 84 bytes
+
+// 0x000000014162DA70
+// sub_000000014162DA70 - 18 bytes
+
+// 0x000000014162DB90
+// sub_000000014162DB90 - 18 bytes
+
+// 0x000000014162DCF0
+// sub_000000014162DCF0 - 244 bytes
+
+// 0x000000014162DE30
+// sub_000000014162DE30 - 18 bytes
+
+// 0x000000014162DE50
+// sub_000000014162DE50 - 51 bytes
+
+// 0x000000014162E2D0
+// sub_000000014162E2D0 - 33 bytes
+
+// 0x000000014162E310
+// sub_000000014162E310 - 31 bytes
+
+// 0x000000014162E3E0
+// sub_000000014162E3E0 - 235 bytes
+
+// 0x000000014162EC20
+// sub_000000014162EC20 - 72 bytes
+
+// 0x000000014162F180
+// sub_000000014162F180 - 56 bytes
+
+// 0x000000014162F7D0
+// sub_000000014162F7D0 - 177 bytes
+
+// 0x000000014162FD60
+// sub_000000014162FD60 - 108 bytes
+
+// 0x000000014162FF40
+// sub_000000014162FF40 - 239 bytes
+
+// 0x00000001416302B0
+// sub_00000001416302B0 - 65 bytes
+
+// 0x0000000141630470
+// sub_0000000141630470 - 251 bytes

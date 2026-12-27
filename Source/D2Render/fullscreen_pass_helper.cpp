@@ -1,0 +1,40 @@
+// Source/D2Render/fullscreen_pass_helper.cpp
+// D2R 91923 Debug - 12 functions, 2,028 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001430E0240
+// sub_00000001430E0240 - 97 bytes
+
+// 0x00000001430E02B0
+// sub_00000001430E02B0 - 48 bytes
+
+// 0x00000001430E02F0
+// sub_00000001430E02F0 - 47 bytes
+
+// 0x00000001430E0330
+// sub_00000001430E0330 - 80 bytes
+
+// 0x00000001430E0390
+// sub_00000001430E0390 - 410 bytes
+
+// 0x00000001430E0560
+// sub_00000001430E0560 - 191 bytes
+
+// 0x00000001430E0630
+// sub_00000001430E0630 - 476 bytes
+
+// 0x00000001430E0820
+// sub_00000001430E0820 - 87 bytes
+
+// 0x00000001430E0880
+// sub_00000001430E0880 - 95 bytes
+
+// 0x00000001430E08F0
+// sub_00000001430E08F0 - 304 bytes
+
+// 0x00000001430E0A30
+// sub_00000001430E0A30 - 137 bytes
+
+// 0x00000001430E32D0
+// sub_00000001430E32D0 - 56 bytes

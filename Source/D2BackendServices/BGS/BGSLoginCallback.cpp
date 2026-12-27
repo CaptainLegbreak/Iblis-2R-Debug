@@ -1,5 +1,5 @@
 // Source/D2BackendServices/BGS/BGSLoginCallback.cpp
-// D2R 91923 Debug - 47 functions, 15,146 bytes
+// D2R 91923 Debug - 58 functions, 15,976 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -143,3 +143,36 @@
 
 // 0x0000000143E2DF10
 // sub_0000000143E2DF10 - 160 bytes
+
+// 0x0000000143E2E410
+// sub_0000000143E2E410 - 164 bytes
+
+// 0x0000000143E2E800
+// sub_0000000143E2E800 - 59 bytes
+
+// 0x0000000143E2E850
+// sub_0000000143E2E850 - 59 bytes
+
+// 0x0000000143E2EE40
+// sub_0000000143E2EE40 - 130 bytes
+
+// 0x0000000143E307E0
+// sub_0000000143E307E0 - 67 bytes
+
+// 0x0000000143E30A00
+// sub_0000000143E30A00 - 120 bytes
+
+// 0x0000000143E30AA0
+// sub_0000000143E30AA0 - 73 bytes
+
+// 0x0000000143E30B00
+// sub_0000000143E30B00 - 31 bytes
+
+// 0x0000000143E30B60
+// sub_0000000143E30B60 - 41 bytes
+
+// 0x0000000143E30BA0
+// sub_0000000143E30BA0 - 70 bytes
+
+// 0x0000000143E30EA0
+// sub_0000000143E30EA0 - 16 bytes

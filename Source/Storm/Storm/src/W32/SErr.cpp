@@ -1,7 +1,70 @@
 // Source/Storm/Storm/src/W32/SErr.cpp
-// D2R 91923 Debug - 25 functions, 12,629 bytes
+// D2R 91923 Debug - 47 functions, 16,827 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001437D66F0
+// SErrDisplayError - 217 bytes
+
+// 0x00000001437D67D0
+// SErrDisplayAppFatal - 119 bytes
+
+// 0x00000001437D6850
+// SErrSetLastError - 56 bytes
+
+// 0x00000001437D6890
+// sub_00000001437D6890 - 30 bytes
+
+// 0x00000001437D68C0
+// sub_00000001437D68C0 - 205 bytes
+
+// 0x00000001437D69E0
+// SErrAddFrameText - 333 bytes
+
+// 0x00000001437D6B40
+// SErrAddFrameDump - 246 bytes
+
+// 0x00000001437D6C40
+// SErrClearFrameEx - 529 bytes
+
+// 0x00000001437D6E60
+// SErrAddFrameTextEx - 509 bytes
+
+// 0x00000001437D7070
+// SErrClearFrameLine - 141 bytes
+
+// 0x00000001437D7110
+// sub_00000001437D7110 - 195 bytes
+
+// 0x00000001437D71E0
+// sub_00000001437D71E0 - 285 bytes
+
+// 0x00000001437D7310
+// sub_00000001437D7310 - 100 bytes
+
+// 0x00000001437D7380
+// sub_00000001437D7380 - 109 bytes
+
+// 0x00000001437D7400
+// sub_00000001437D7400 - 196 bytes
+
+// 0x00000001437D74E0
+// sub_00000001437D74E0 - 203 bytes
+
+// 0x00000001437D75C0
+// sub_00000001437D75C0 - 54 bytes
+
+// 0x00000001437D7650
+// sub_00000001437D7650 - 59 bytes
+
+// 0x00000001437D76A0
+// sub_00000001437D76A0 - 168 bytes
+
+// 0x00000001437D7790
+// sub_00000001437D7790 - 148 bytes
+
+// 0x00000001437D7830
+// sub_00000001437D7830 - 155 bytes
 
 // 0x00000001437D78E0
 // sub_00000001437D78E0 - 4951 bytes
@@ -10,10 +73,10 @@
 // sub_00000001437D8C40 - 464 bytes
 
 // 0x00000001437D8E20
-// sub_00000001437D8E20 - 149 bytes
+// StormExceptionContext::SetAssertInfo - 149 bytes
 
 // 0x00000001437D8EC0
-// sub_00000001437D8EC0 - 1331 bytes
+// SErrInternal::DisplayDialog - 1331 bytes
 
 // 0x00000001437D9400
 // sub_00000001437D9400 - 32 bytes
@@ -22,46 +85,46 @@
 // sub_00000001437D9470 - 217 bytes
 
 // 0x00000001437D9550
-// sub_00000001437D9550 - 151 bytes
+// AddMessageSource - 151 bytes
 
 // 0x00000001437D95F0
-// sub_00000001437D95F0 - 36 bytes
+// AddDefaultMessageSources - 36 bytes
 
 // 0x00000001437D9620
 // sub_00000001437D9620 - 6 bytes
 
 // 0x00000001437D9630
-// sub_00000001437D9630 - 332 bytes
+// UndecorateObjectName - 332 bytes
 
 // 0x00000001437D9790
-// sub_00000001437D9790 - 121 bytes
+// MakeDirectory - 121 bytes
 
 // 0x00000001437D9810
 // sub_00000001437D9810 - 257 bytes
 
 // 0x00000001437D9920
-// sub_00000001437D9920 - 370 bytes
+// WriteMessageToLog - 370 bytes
 
 // 0x00000001437D9AA0
-// sub_00000001437D9AA0 - 1003 bytes
+// CreateErrorLogName - 1003 bytes
 
 // 0x00000001437D9EA0
 // sub_00000001437D9EA0 - 374 bytes
 
 // 0x00000001437DA020
-// sub_00000001437DA020 - 314 bytes
+// LogBlizzardErrorException - 314 bytes
 
 // 0x00000001437DA160
-// sub_00000001437DA160 - 70 bytes
+// LogContext - 70 bytes
 
 // 0x00000001437DA1B0
 // sub_00000001437DA1B0 - 124 bytes
 
 // 0x00000001437DA240
-// sub_00000001437DA240 - 263 bytes
+// SErrDisplayErrorV - 263 bytes
 
 // 0x00000001437DA350
-// sub_00000001437DA350 - 96 bytes
+// SErrDisplayAppFatalCustomV - 96 bytes
 
 // 0x00000001437DA3C0
 // sub_00000001437DA3C0 - 197 bytes
@@ -70,10 +133,13 @@
 // sub_00000001437DA490 - 426 bytes
 
 // 0x00000001437DA640
-// sub_00000001437DA640 - 1157 bytes
+// LogThreads - 1157 bytes
 
 // 0x00000001437DC000
 // sub_00000001437DC000 - 82 bytes
 
 // 0x00000001437DC0F0
 // sub_00000001437DC0F0 - 106 bytes
+
+// 0x00000001437DC3C0
+// sub_00000001437DC3C0 - 141 bytes

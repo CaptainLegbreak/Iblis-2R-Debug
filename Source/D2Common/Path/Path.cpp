@@ -1,46 +1,181 @@
 // Source/D2Common/Path/Path.cpp
-// D2R 91923 Debug - 108 functions, 25,997 bytes
+// D2R 91923 Debug - 159 functions, 33,968 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
+// 0x00000001409E7210
+// PATH_AllocDynamicPath - 2152 bytes
+
+// 0x00000001409E7A80
+// sub_00000001409E7A80 - 218 bytes
+
+// 0x00000001409E7B60
+// PATH_CalculatePath - 1842 bytes
+
+// 0x00000001409E82A0
+// sub_00000001409E82A0 - 141 bytes
+
+// 0x00000001409E8340
+// sub_00000001409E8340 - 200 bytes
+
+// 0x00000001409E8410
+// sub_00000001409E8410 - 335 bytes
+
+// 0x00000001409E8570
+// sub_00000001409E8570 - 104 bytes
+
+// 0x00000001409E85E0
+// PATH_SetVelocity - 198 bytes
+
+// 0x00000001409E86B0
+// PATH_GetVelocity - 33 bytes
+
+// 0x00000001409E86E0
+// PATH_SetMaxVelocity - 41 bytes
+
+// 0x00000001409E8710
+// PATH_GetMaxVelocity - 33 bytes
+
+// 0x00000001409E8740
+// PATH_SetAcceleration - 41 bytes
+
+// 0x00000001409E8770
+// PATH_GetAcceleration - 33 bytes
+
+// 0x00000001409E87A0
+// PATH_ClearPathingFlagAndPoints - 242 bytes
+
+// 0x00000001409E88A0
+// PATH_GetNumberOfPathPoints - 30 bytes
+
+// 0x00000001409E88D0
+// sub_00000001409E88D0 - 41 bytes
+
+// 0x00000001409E8900
+// sub_00000001409E8900 - 33 bytes
+
+// 0x00000001409E8930
+// PATH_SetNumberOfPathPoints - 70 bytes
+
+// 0x00000001409E8980
+// PATH_GetCurrentPointIndex - 30 bytes
+
+// 0x00000001409E89B0
+// PATH_FreeDynamicPath - 80 bytes
+
+// 0x00000001409E8A10
+// PATH_GetPathPoints - 53 bytes
+
+// 0x00000001409E8A50
+// PATH_GetDirection - 28 bytes
+
+// 0x00000001409E8A80
+// sub_00000001409E8A80 - 48 bytes
+
+// 0x00000001409E8AC0
+// sub_00000001409E8AC0 - 47 bytes
+
+// 0x00000001409E8B00
+// sub_00000001409E8B00 - 80 bytes
+
+// 0x00000001409E8B60
+// PATH_SetDirection - 173 bytes
+
+// 0x00000001409E8C20
+// D2DynamicPathStrc::GetX - 72 bytes
+
+// 0x00000001409E8C70
+// D2DynamicPathStrc::GetY - 73 bytes
+
+// 0x00000001409E8CC0
+// sub_00000001409E8CC0 - 48 bytes
+
+// 0x00000001409E8D00
+// PATH_GetClientCoordX - 30 bytes
+
+// 0x00000001409E8D30
+// PATH_GetClientCoordY - 30 bytes
+
+// 0x00000001409E8D60
+// D2DynamicPathStrc::GetRoom - 31 bytes
+
+// 0x00000001409E8D90
+// PATH_SetRoom - 41 bytes
+
+// 0x00000001409E8DC0
+// PATH_GetNextRoom - 31 bytes
+
+// 0x00000001409E8DF0
+// sub_00000001409E8DF0 - 35 bytes
+
+// 0x00000001409E8E20
+// sub_00000001409E8E20 - 33 bytes
+
+// 0x00000001409E8E50
+// sub_00000001409E8E50 - 104 bytes
+
+// 0x00000001409E8EC0
+// sub_00000001409E8EC0 - 33 bytes
+
+// 0x00000001409E8EF0
+// PATH_SetTargetPos - 80 bytes
+
+// 0x00000001409E8F50
+// sub_00000001409E8F50 - 149 bytes
+
+// 0x00000001409E8FF0
+// PATH_SetTargetCoordFromClient - 98 bytes
+
+// 0x00000001409E9060
+// sub_00000001409E9060 - 31 bytes
+
+// 0x00000001409E9090
+// sub_00000001409E9090 - 31 bytes
+
+// 0x00000001409E90C0
+// sub_00000001409E90C0 - 62 bytes
+
+// 0x00000001409E9110
+// sub_00000001409E9110 - 62 bytes
+
 // 0x00000001409E9160
-// sub_00000001409E9160 - 100 bytes
+// PATH_SetPathTarget - 100 bytes
 
 // 0x00000001409E91D0
-// sub_00000001409E91D0 - 103 bytes
+// PATH_GetTargetTypeAndGUID - 103 bytes
 
 // 0x00000001409E9240
-// sub_00000001409E9240 - 43 bytes
+// PATH_GetTargetUnit - 43 bytes
 
 // 0x00000001409E9280
-// sub_00000001409E9280 - 45 bytes
+// PATH_GetFootprintCollisionMaskExported - 45 bytes
 
 // 0x00000001409E92C0
 // sub_00000001409E92C0 - 337 bytes
 
 // 0x00000001409E9420
-// sub_00000001409E9420 - 30 bytes
+// PATH_GetMoveTestCollisionMask - 30 bytes
 
 // 0x00000001409E9450
-// sub_00000001409E9450 - 38 bytes
+// PATH_SetMoveTestCollisionMask - 38 bytes
 
 // 0x00000001409E9480
-// sub_00000001409E9480 - 409 bytes
+// PATH_SetType - 409 bytes
 
 // 0x00000001409E9620
-// sub_00000001409E9620 - 180 bytes
+// PATH_ResetToPreviousType - 180 bytes
 
 // 0x00000001409E96E0
-// sub_00000001409E96E0 - 30 bytes
+// PATH_GetType - 30 bytes
 
 // 0x00000001409E9710
-// sub_00000001409E9710 - 143 bytes
+// PATH_SetNewDistance - 143 bytes
 
 // 0x00000001409E97B0
-// sub_00000001409E97B0 - 34 bytes
+// PATH_GetMaxDistance - 34 bytes
 
 // 0x00000001409E97E0
-// sub_00000001409E97E0 - 42 bytes
+// PATH_SetDist - 42 bytes
 
 // 0x00000001409E9810
 // sub_00000001409E9810 - 34 bytes
@@ -73,16 +208,16 @@
 // sub_00000001409E9BF0 - 116 bytes
 
 // 0x00000001409E9C70
-// sub_00000001409E9C70 - 119 bytes
+// PATH_GetCollidedWithMask - 119 bytes
 
 // 0x00000001409E9CF0
 // sub_00000001409E9CF0 - 152 bytes
 
 // 0x00000001409E9D90
-// sub_00000001409E9D90 - 43 bytes
+// PATH_ClearPreviousTargetPoint - 43 bytes
 
 // 0x00000001409E9DD0
-// sub_00000001409E9DD0 - 85 bytes
+// PATH_SetStepNum - 85 bytes
 
 // 0x00000001409E9E30
 // sub_00000001409E9E30 - 62 bytes
@@ -97,10 +232,10 @@
 // sub_00000001409E9F60 - 31 bytes
 
 // 0x00000001409E9F90
-// sub_00000001409E9F90 - 37 bytes
+// PATH_GetUnitCollisionPattern - 37 bytes
 
 // 0x00000001409E9FC0
-// sub_00000001409E9FC0 - 45 bytes
+// PATH_SetUnitCollisionPattern - 45 bytes
 
 // 0x00000001409EA000
 // sub_00000001409EA000 - 100 bytes
@@ -118,7 +253,7 @@
 // sub_00000001409EA200 - 105 bytes
 
 // 0x00000001409EA270
-// sub_00000001409EA270 - 76 bytes
+// PATH_ComputeSquaredDistance - 76 bytes
 
 // 0x00000001409EA2D0
 // sub_00000001409EA2D0 - 36 bytes
@@ -127,10 +262,10 @@
 // sub_00000001409EA300 - 32 bytes
 
 // 0x00000001409EA330
-// sub_00000001409EA330 - 468 bytes
+// PATH_AddCollisionFootprintForUnit - 468 bytes
 
 // 0x00000001409EA510
-// sub_00000001409EA510 - 792 bytes
+// PATH_RemoveCollisionFootprintForUnit - 792 bytes
 
 // 0x00000001409EA830
 // sub_00000001409EA830 - 31 bytes
@@ -148,13 +283,13 @@
 // sub_00000001409EAAC0 - 6 bytes
 
 // 0x00000001409EAAD0
-// sub_00000001409EAAD0 - 141 bytes
+// PATH_SetDirectionToPoint - 141 bytes
 
 // 0x00000001409EAB70
 // sub_00000001409EAB70 - 193 bytes
 
 // 0x00000001409EAC40
-// sub_00000001409EAC40 - 44 bytes
+// PATH_RemoveCollisionFootprint - 44 bytes
 
 // 0x00000001409EAC80
 // sub_00000001409EAC80 - 80 bytes
@@ -326,3 +461,21 @@
 
 // 0x00000001409F2AA0
 // sub_00000001409F2AA0 - 312 bytes
+
+// 0x00000001409F2D60
+// sub_00000001409F2D60 - 80 bytes
+
+// 0x00000001409F2FF0
+// sub_00000001409F2FF0 - 59 bytes
+
+// 0x00000001409F3040
+// sub_00000001409F3040 - 141 bytes
+
+// 0x00000001409F3520
+// sub_00000001409F3520 - 54 bytes
+
+// 0x00000001409F3640
+// sub_00000001409F3640 - 226 bytes
+
+// 0x00000001409F3770
+// sub_00000001409F3770 - 11 bytes

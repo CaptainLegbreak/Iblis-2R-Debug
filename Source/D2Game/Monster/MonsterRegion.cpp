@@ -1,37 +1,46 @@
 // Source/D2Game/Monster/MonsterRegion.cpp
-// D2R 91923 Debug - 25 functions, 4,146 bytes
+// D2R 91923 Debug - 28 functions, 5,230 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
+// 0x0000000140D89960
+// MonsterRegion_InitActRegions - 930 bytes
+
+// 0x0000000140D89D10
+// MonsterRegion_FreeActRegions - 130 bytes
+
+// 0x0000000140D89DA0
+// MonsterRegion_GetByLevelId - 24 bytes
+
 // 0x0000000140D89DC0
-// sub_0000000140D89DC0 - 410 bytes
+// MonsterRegion_GetMonData - 410 bytes
 
 // 0x0000000140D89F60
-// sub_0000000140D89F60 - 109 bytes
+// MonsterRegion_IncSpawnCount - 109 bytes
 
 // 0x0000000140D89FE0
-// sub_0000000140D89FE0 - 237 bytes
+// MonsterRegion_OnAlignmentChange - 237 bytes
 
 // 0x0000000140D8A0E0
-// sub_0000000140D8A0E0 - 244 bytes
+// MonsterRegion_TransferOnMove - 244 bytes
 
 // 0x0000000140D8A1E0
-// sub_0000000140D8A1E0 - 104 bytes
+// MONSTERREGION_RecordMonsterKill - 104 bytes
 
 // 0x0000000140D8A250
-// sub_0000000140D8A250 - 104 bytes
+// MONSTERREGION_UndoMonsterKill - 104 bytes
 
 // 0x0000000140D8A2C0
-// sub_0000000140D8A2C0 - 210 bytes
+// GAME_InitDRLG - 210 bytes
 
 // 0x0000000140D8A3A0
-// sub_0000000140D8A3A0 - 18 bytes
+// MonsterRegionIsDesecrated - 18 bytes
 
 // 0x0000000140D8A3C0
 // sub_0000000140D8A3C0 - 83 bytes
 
 // 0x0000000140D8A420
-// sub_0000000140D8A420 - 351 bytes
+// MonsterRegion_AdjustMonsterLevel - 351 bytes
 
 // 0x0000000140D8A590
 // sub_0000000140D8A590 - 95 bytes
@@ -64,7 +73,7 @@
 // sub_0000000140D8A9D0 - 876 bytes
 
 // 0x0000000140D8B300
-// sub_0000000140D8B300 - 115 bytes
+// D2MonsterRegionStrc_ctor - 115 bytes
 
 // 0x0000000140D8B390
 // sub_0000000140D8B390 - 38 bytes

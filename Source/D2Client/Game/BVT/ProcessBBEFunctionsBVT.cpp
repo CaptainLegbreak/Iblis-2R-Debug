@@ -1,7 +1,31 @@
 // Source/D2Client/Game/BVT/ProcessBBEFunctionsBVT.cpp
-// D2R 91923 Debug - 13 functions, 12,131 bytes
+// D2R 91923 Debug - 21 functions, 13,888 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140831E80
+// sub_0000000140831E80 - 277 bytes
+
+// 0x00000001408329B0
+// sBBETest - 595 bytes
+
+// 0x0000000140832C10
+// sBBETestSkill - 104 bytes
+
+// 0x0000000140832C80
+// sBBETestMissile - 107 bytes
+
+// 0x0000000140832D00
+// sBBETestItem - 105 bytes
+
+// 0x0000000140832D70
+// sBBETestMonster - 105 bytes
+
+// 0x0000000140832DE0
+// sBBETestTreasureClass - 101 bytes
+
+// 0x000000014083BD00
+// sub_000000014083BD00 - 363 bytes
 
 // 0x000000014083C3D0
 // sub_000000014083C3D0 - 221 bytes

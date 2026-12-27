@@ -1,7 +1,16 @@
 // Source/D2Client/UI/Widgets/AdvancedStashSlotWidget.cpp
-// D2R 91923 Debug - 18 functions, 6,599 bytes
+// D2R 91923 Debug - 23 functions, 7,795 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001408CA5F0
+// sub_00000001408CA5F0 - 109 bytes
+
+// 0x00000001408CA670
+// sub_00000001408CA670 - 501 bytes
+
+// 0x00000001408CA870
+// sub_00000001408CA870 - 418 bytes
 
 // 0x00000001408CAA20
 // sub_00000001408CAA20 - 438 bytes
@@ -56,3 +65,9 @@
 
 // 0x00000001408CC820
 // sub_00000001408CC820 - 1275 bytes
+
+// 0x00000001408CD0B0
+// sub_00000001408CD0B0 - 84 bytes
+
+// 0x00000001408CD120
+// sub_00000001408CD120 - 84 bytes

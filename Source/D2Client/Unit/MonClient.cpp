@@ -1,7 +1,28 @@
 // Source/D2Client/Unit/MonClient.cpp
-// D2R 91923 Debug - 20 functions, 5,611 bytes
+// D2R 91923 Debug - 27 functions, 8,027 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001404AD4E0
+// sub_00000001404AD4E0 - 441 bytes
+
+// 0x00000001404AD6A0
+// sub_00000001404AD6A0 - 215 bytes
+
+// 0x00000001404AD780
+// sub_00000001404AD780 - 891 bytes
+
+// 0x00000001404ADB10
+// sub_00000001404ADB10 - 79 bytes
+
+// 0x00000001404ADB70
+// sub_00000001404ADB70 - 82 bytes
+
+// 0x00000001404ADBD0
+// sub_00000001404ADBD0 - 365 bytes
+
+// 0x00000001404ADD50
+// sub_00000001404ADD50 - 343 bytes
 
 // 0x00000001404ADEB0
 // sub_00000001404ADEB0 - 219 bytes

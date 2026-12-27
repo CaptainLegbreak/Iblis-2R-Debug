@@ -1,5 +1,5 @@
 // Source/D2Client/UI/text.cpp
-// D2R 91923 Debug - 44 functions, 21,417 bytes
+// D2R 91923 Debug - 49 functions, 21,751 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -49,28 +49,28 @@
 // sub_00000001405FB3D0 - 85 bytes
 
 // 0x00000001405FB430
-// sub_00000001405FB430 - 188 bytes
+// TEXT_CopyTextLine - 188 bytes
 
 // 0x00000001405FB500
 // sub_00000001405FB500 - 510 bytes
 
 // 0x00000001405FB710
-// sub_00000001405FB710 - 156 bytes
+// TEXT_FreeTextLines - 156 bytes
 
 // 0x00000001405FB7C0
-// sub_00000001405FB7C0 - 215 bytes
+// TEXT_MeasureTextBox - 215 bytes
 
 // 0x00000001405FB8A0
 // sub_00000001405FB8A0 - 271 bytes
 
 // 0x00000001405FB9C0
-// sub_00000001405FB9C0 - 113 bytes
+// TEXT_FreeTextBox - 113 bytes
 
 // 0x00000001405FBA40
 // sub_00000001405FBA40 - 793 bytes
 
 // 0x00000001405FBD60
-// sub_00000001405FBD60 - 197 bytes
+// TEXT_DrawTextBoxAt - 197 bytes
 
 // 0x00000001405FBE30
 // sub_00000001405FBE30 - 46 bytes
@@ -79,10 +79,10 @@
 // sub_00000001405FBE70 - 67 bytes
 
 // 0x00000001405FBEC0
-// sub_00000001405FBEC0 - 62 bytes
+// TEXT_AdjustTextPos - 62 bytes
 
 // 0x00000001405FBF10
-// sub_00000001405FBF10 - 901 bytes
+// TEXT_PlaceHoverRect - 901 bytes
 
 // 0x00000001405FC2A0
 // sub_00000001405FC2A0 - 302 bytes
@@ -97,13 +97,13 @@
 // sub_00000001405FC7D0 - 591 bytes
 
 // 0x00000001405FCA60
-// sub_00000001405FCA60 - 259 bytes
+// TEXT_FillListBox - 259 bytes
 
 // 0x00000001405FCB70
 // sub_00000001405FCB70 - 305 bytes
 
 // 0x00000001405FCCB0
-// sub_00000001405FCCB0 - 744 bytes
+// TEXT_FormatPartyEvent - 744 bytes
 
 // 0x00000001405FCFA0
 // sub_00000001405FCFA0 - 182 bytes
@@ -134,3 +134,18 @@
 
 // 0x0000000140600BC0
 // sub_0000000140600BC0 - 307 bytes
+
+// 0x0000000140600E30
+// sub_0000000140600E30 - 86 bytes
+
+// 0x0000000140600EA0
+// sub_0000000140600EA0 - 102 bytes
+
+// 0x0000000140600F20
+// sub_0000000140600F20 - 20 bytes
+
+// 0x0000000140600F40
+// sub_0000000140600F40 - 77 bytes
+
+// 0x0000000140601080
+// sub_0000000140601080 - 49 bytes

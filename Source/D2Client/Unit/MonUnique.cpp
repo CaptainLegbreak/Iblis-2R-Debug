@@ -1,7 +1,25 @@
 // Source/D2Client/Unit/MonUnique.cpp
-// D2R 91923 Debug - 20 functions, 8,724 bytes
+// D2R 91923 Debug - 34 functions, 10,832 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001406920F0
+// sub_00000001406920F0 - 32 bytes
+
+// 0x0000000140692120
+// sub_0000000140692120 - 32 bytes
+
+// 0x0000000140692150
+// sub_0000000140692150 - 32 bytes
+
+// 0x0000000140692180
+// sub_0000000140692180 - 75 bytes
+
+// 0x00000001406921E0
+// sub_00000001406921E0 - 712 bytes
+
+// 0x00000001406924B0
+// sub_00000001406924B0 - 307 bytes
 
 // 0x00000001406925F0
 // sub_00000001406925F0 - 498 bytes
@@ -16,49 +34,73 @@
 // sub_0000000140692930 - 58 bytes
 
 // 0x0000000140692970
-// sub_0000000140692970 - 1670 bytes
+// MONUNIQUE_SetMonsterHoverName - 1670 bytes
 
 // 0x0000000140693000
-// sub_0000000140693000 - 371 bytes
+// MONUNIQUE_InitUModLight - 371 bytes
 
 // 0x0000000140693180
-// sub_0000000140693180 - 60 bytes
+// MONUNIQUE_ClearDurielFlag - 60 bytes
 
 // 0x00000001406931D0
-// sub_00000001406931D0 - 110 bytes
+// MONUNIQUE_AssignTeleportSkill - 110 bytes
 
 // 0x0000000140693250
-// sub_0000000140693250 - 501 bytes
+// NPCMENU_StateOverlayBurst - 501 bytes
 
 // 0x0000000140693450
-// sub_0000000140693450 - 858 bytes
+// NPCMENU_StateOverlayCross - 858 bytes
 
 // 0x00000001406937B0
-// sub_00000001406937B0 - 876 bytes
+// NPCMENU_HandleUnitClassEvent - 876 bytes
 
 // 0x0000000140693B30
-// sub_0000000140693B30 - 535 bytes
+// NPCMENU_StateStartEffect - 535 bytes
 
 // 0x0000000140693D50
-// sub_0000000140693D50 - 328 bytes
+// NPCMENU_StateDurielDeath - 328 bytes
 
 // 0x0000000140693EA0
-// sub_0000000140693EA0 - 549 bytes
+// NPCMENU_StateMissileBurst - 549 bytes
 
 // 0x00000001406940D0
-// sub_00000001406940D0 - 115 bytes
+// NPCMENU_StateBurstOnFrame - 115 bytes
 
 // 0x0000000140694150
-// sub_0000000140694150 - 85 bytes
+// NPCMENU_StateBurst - 85 bytes
 
 // 0x00000001406941B0
-// sub_00000001406941B0 - 111 bytes
+// NPCMENU_StateBurstNeutral - 111 bytes
 
 // 0x0000000140694230
-// sub_0000000140694230 - 994 bytes
+// NPCMENU_StateMissileSplit - 994 bytes
 
 // 0x0000000140694620
-// sub_0000000140694620 - 161 bytes
+// NPCMENU_StateOverlayAtPath - 161 bytes
 
 // 0x00000001406946D0
-// sub_00000001406946D0 - 551 bytes
+// NPCMENU_StateMonOverlay - 551 bytes
+
+// 0x0000000140694930
+// MONSTER_RunUModCallbacks - 370 bytes
+
+// 0x0000000140694AB0
+// sub_0000000140694AB0 - 230 bytes
+
+// 0x0000000140695770
+// sub_0000000140695770 - 62 bytes
+
+// 0x0000000140695870
+// sub_0000000140695870 - 72 bytes
+
+// 0x0000000140695BD0
+// sub_0000000140695BD0 - 74 bytes
+
+// 0x0000000140696230
+// sub_0000000140696230 - 36 bytes
+
+// 0x0000000140696260
+// sub_0000000140696260 - 64 bytes
+
+// 0x00000001406962B0
+// DataTablesGetNumMonUniqueMods - 10 bytes

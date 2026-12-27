@@ -1,7 +1,16 @@
 // Source/D2Client/UI/Widgets/ScrollOfInifussPanel.cpp
-// D2R 91923 Debug - 6 functions, 1,286 bytes
+// D2R 91923 Debug - 9 functions, 2,987 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140751500
+// sub_0000000140751500 - 1054 bytes
+
+// 0x0000000140751A20
+// sub_0000000140751A20 - 187 bytes
+
+// 0x0000000140751AF0
+// sub_0000000140751AF0 - 460 bytes
 
 // 0x0000000140751CD0
 // sub_0000000140751CD0 - 641 bytes

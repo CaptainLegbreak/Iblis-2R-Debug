@@ -1,5 +1,5 @@
 // Source/Fog/platform/desktop_steam/PlatformServicesDesktopSteam.cpp
-// D2R 91923 Debug - 145 functions, 21,255 bytes
+// D2R 91923 Debug - 146 functions, 21,318 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -31,13 +31,13 @@
 // sub_0000000141979EB0 - 71 bytes
 
 // 0x0000000141979F00
-// sub_0000000141979F00 - 165 bytes
+// PlatformServices::GetAccountId - 165 bytes
 
 // 0x0000000141979FB0
 // sub_0000000141979FB0 - 87 bytes
 
 // 0x000000014197A010
-// sub_000000014197A010 - 145 bytes
+// PlatformServices::UpdatePlatformServices - 145 bytes
 
 // 0x000000014197A0B0
 // sub_000000014197A0B0 - 324 bytes
@@ -437,3 +437,6 @@
 
 // 0x0000000141982570
 // sub_0000000141982570 - 80 bytes
+
+// 0x0000000141982D50
+// sub_0000000141982D50 - 63 bytes

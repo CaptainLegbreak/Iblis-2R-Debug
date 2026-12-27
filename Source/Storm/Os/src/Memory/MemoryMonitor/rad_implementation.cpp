@@ -1,7 +1,25 @@
 // Source/Storm/Os/src/Memory/MemoryMonitor/rad_implementation.cpp
-// D2R 91923 Debug - 12 functions, 1,196 bytes
+// D2R 91923 Debug - 18 functions, 1,584 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014372FAE0
+// sub_000000014372FAE0 - 49 bytes
+
+// 0x000000014372FB20
+// sub_000000014372FB20 - 47 bytes
+
+// 0x000000014372FB60
+// sub_000000014372FB60 - 71 bytes
+
+// 0x000000014372FBB0
+// sub_000000014372FBB0 - 71 bytes
+
+// 0x000000014372FC00
+// sub_000000014372FC00 - 75 bytes
+
+// 0x000000014372FC60
+// sub_000000014372FC60 - 75 bytes
 
 // 0x000000014372FDC0
 // sub_000000014372FDC0 - 76 bytes

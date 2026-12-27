@@ -1,7 +1,40 @@
 // Source/D2Common/Monsters/MonsterUnique.cpp
-// D2R 91923 Debug - 1 functions, 52 bytes
+// D2R 91923 Debug - 12 functions, 2,307 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140A80770
+// sub_0000000140A80770 - 210 bytes
+
+// 0x0000000140A80850
+// sub_0000000140A80850 - 53 bytes
+
+// 0x0000000140A80890
+// sub_0000000140A80890 - 58 bytes
+
+// 0x0000000140A80950
+// MONSTERUNIQUE_UMod8_Resistant - 1166 bytes
+
+// 0x0000000140A80DF0
+// sub_0000000140A80DF0 - 107 bytes
+
+// 0x0000000140A80E70
+// sub_0000000140A80E70 - 41 bytes
+
+// 0x0000000140A810C0
+// sub_0000000140A810C0 - 63 bytes
+
+// 0x0000000140A81150
+// sub_0000000140A81150 - 74 bytes
+
+// 0x0000000140A811B0
+// sub_0000000140A811B0 - 267 bytes
+
+// 0x0000000140A81330
+// sub_0000000140A81330 - 131 bytes
+
+// 0x0000000140A813E0
+// sub_0000000140A813E0 - 85 bytes
 
 // 0x0000000140A81490
 // sub_0000000140A81490 - 52 bytes

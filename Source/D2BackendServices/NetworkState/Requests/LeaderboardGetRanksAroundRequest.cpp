@@ -1,5 +1,5 @@
 // Source/D2BackendServices/NetworkState/Requests/LeaderboardGetRanksAroundRequest.cpp
-// D2R 91923 Debug - 3 functions, 2,428 bytes
+// D2R 91923 Debug - 14 functions, 4,202 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -11,3 +11,36 @@
 
 // 0x0000000143E042C0
 // sub_0000000143E042C0 - 2237 bytes
+
+// 0x0000000143E04B90
+// sub_0000000143E04B90 - 551 bytes
+
+// 0x0000000143E05590
+// sub_0000000143E05590 - 154 bytes
+
+// 0x0000000143E05A60
+// sub_0000000143E05A60 - 183 bytes
+
+// 0x0000000143E05B80
+// sub_0000000143E05B80 - 83 bytes
+
+// 0x0000000143E05CC0
+// sub_0000000143E05CC0 - 87 bytes
+
+// 0x0000000143E05D30
+// sub_0000000143E05D30 - 97 bytes
+
+// 0x0000000143E06040
+// sub_0000000143E06040 - 98 bytes
+
+// 0x0000000143E060C0
+// sub_0000000143E060C0 - 257 bytes
+
+// 0x0000000143E06890
+// sub_0000000143E06890 - 59 bytes
+
+// 0x0000000143E06F30
+// sub_0000000143E06F30 - 172 bytes
+
+// 0x0000000143E07010
+// sub_0000000143E07010 - 33 bytes

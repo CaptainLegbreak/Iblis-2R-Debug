@@ -1,5 +1,5 @@
 // Source/BlizzardLibs/lib/NetworkClient/src/HttpMongoose.cpp
-// D2R 91923 Debug - 124 functions, 35,828 bytes
+// D2R 91923 Debug - 127 functions, 36,711 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -374,3 +374,12 @@
 
 // 0x000000014519A6C0
 // sub_000000014519A6C0 - 308 bytes
+
+// 0x000000014519A880
+// sub_000000014519A880 - 526 bytes
+
+// 0x00000001451A0BF0
+// sub_00000001451A0BF0 - 145 bytes
+
+// 0x00000001451A2A70
+// sub_00000001451A2A70 - 212 bytes

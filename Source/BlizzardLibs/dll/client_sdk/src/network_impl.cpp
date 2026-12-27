@@ -1,28 +1,43 @@
 // Source/BlizzardLibs/dll/client_sdk/src/network_impl.cpp
-// D2R 91923 Debug - 199 functions, 52,796 bytes
+// D2R 91923 Debug - 204 functions, 55,938 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
+// 0x0000000145230710
+// sub_0000000145230710 - 2067 bytes
+
+// 0x0000000145230F30
+// sub_0000000145230F30 - 851 bytes
+
+// 0x0000000145231290
+// NetworkV1Impl::SetEventCallback - 86 bytes
+
+// 0x00000001452313B0
+// NetworkV1Impl::IsUPNPSupported - 78 bytes
+
+// 0x0000000145231410
+// NetworkV1Impl::TryAndEnableUPNPHost - 74 bytes
+
 // 0x0000000145231460
-// sub_0000000145231460 - 1426 bytes
+// NetworkV1Impl::StartUDPServer - 1426 bytes
 
 // 0x0000000145231A00
-// sub_0000000145231A00 - 566 bytes
+// NetworkV1Impl::SendUDPServerPacket - 566 bytes
 
 // 0x0000000145231C40
-// sub_0000000145231C40 - 198 bytes
+// NetworkV1Impl::SendUDPServerPacketViaProxy - 198 bytes
 
 // 0x0000000145231D10
-// sub_0000000145231D10 - 373 bytes
+// NetworkV1Impl::StopUDPServer - 373 bytes
 
 // 0x0000000145231E90
-// sub_0000000145231E90 - 83 bytes
+// NetworkV1Impl::IsWhiteListedInFirewall - 83 bytes
 
 // 0x0000000145231EF0
-// sub_0000000145231EF0 - 74 bytes
+// NetworkV1Impl::WhiteListInFirewall - 74 bytes
 
 // 0x0000000145231F40
-// sub_0000000145231F40 - 631 bytes
+// NetworkV1Impl::RunNetworkDiagnostic - 631 bytes
 
 // 0x00000001452321C0
 // sub_00000001452321C0 - 170 bytes
@@ -49,34 +64,34 @@
 // sub_0000000145232A40 - 697 bytes
 
 // 0x0000000145232D00
-// sub_0000000145232D00 - 62 bytes
+// NetworkV1Impl::StartTrace - 62 bytes
 
 // 0x0000000145232D50
-// sub_0000000145232D50 - 81 bytes
+// NetworkV1Impl::CancelTrace - 81 bytes
 
 // 0x0000000145232DB0
-// sub_0000000145232DB0 - 658 bytes
+// NetworkV1Impl::SubmitTrace - 658 bytes
 
 // 0x0000000145233050
-// sub_0000000145233050 - 464 bytes
+// NetworkV1Impl::StartTCPServer - 464 bytes
 
 // 0x0000000145233230
-// sub_0000000145233230 - 108 bytes
+// NetworkV1Impl::StopTCPServer - 108 bytes
 
 // 0x00000001452332B0
-// sub_00000001452332B0 - 72 bytes
+// NetworkV1Impl::StartTCPForwarding - 72 bytes
 
 // 0x0000000145233300
-// sub_0000000145233300 - 330 bytes
+// NetworkV1Impl::StopTCPForwarding - 330 bytes
 
 // 0x0000000145233450
-// sub_0000000145233450 - 551 bytes
+// NetworkV1Impl::NewTCPConnection - 551 bytes
 
 // 0x0000000145233680
-// sub_0000000145233680 - 533 bytes
+// NetworkV1Impl::SendTCPConnectionPacket - 533 bytes
 
 // 0x00000001452338A0
-// sub_00000001452338A0 - 473 bytes
+// NetworkV1Impl::StopTCPConnection - 473 bytes
 
 // 0x0000000145233A80
 // sub_0000000145233A80 - 323 bytes
@@ -468,9 +483,6 @@
 // 0x000000014525AAF0
 // sub_000000014525AAF0 - 128 bytes
 
-// 0x000000014525AB90
-// sub_000000014525AB90 - 97 bytes
-
 // 0x000000014525AE40
 // sub_000000014525AE40 - 61 bytes
 
@@ -508,7 +520,7 @@
 // sub_000000014525D100 - 195 bytes
 
 // 0x000000014525DB40
-// sub_000000014525DB40 - 63 bytes
+// NetworkV1Impl::HasTCPServerProxy - 63 bytes
 
 // 0x000000014525E630
 // sub_000000014525E630 - 52 bytes
@@ -547,25 +559,25 @@
 // sub_000000014525F480 - 374 bytes
 
 // 0x000000014525F680
-// sub_000000014525F680 - 48 bytes
+// NetworkEventsV1::OnNetworkDiagnosticEnd - 48 bytes
 
 // 0x000000014525F6C0
-// sub_000000014525F6C0 - 88 bytes
+// NetworkEventsV1::OnNetworkDiagnosticUpdate - 88 bytes
 
 // 0x000000014525F730
-// sub_000000014525F730 - 88 bytes
+// NetworkEventsV1::OnNetworkNewTCPConnectionError - 88 bytes
 
 // 0x000000014525F840
-// sub_000000014525F840 - 48 bytes
+// NetworkEventsV1::OnNetworkStartTCPServerSuccess - 48 bytes
 
 // 0x000000014525F970
-// sub_000000014525F970 - 78 bytes
+// NetworkEventsV1::OnNetworkTCPConnectionPacket - 78 bytes
 
 // 0x000000014525F9E0
-// sub_000000014525F9E0 - 79 bytes
+// NetworkEventsV1::OnNetworkTCPServerNewConnection - 79 bytes
 
 // 0x000000014525FA90
-// sub_000000014525FA90 - 88 bytes
+// NetworkEventsV1::OnNetworkUDPServerPacket - 88 bytes
 
 // 0x000000014525FB10
 // sub_000000014525FB10 - 212 bytes
@@ -599,3 +611,6 @@
 
 // 0x00000001452602F0
 // sub_00000001452602F0 - 927 bytes
+
+// 0x0000000145266F70
+// sub_0000000145266F70 - 83 bytes

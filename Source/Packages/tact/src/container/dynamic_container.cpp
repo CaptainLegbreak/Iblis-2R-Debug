@@ -1,5 +1,5 @@
 // Source/Packages/tact/src/container/dynamic_container.cpp
-// D2R 91923 Debug - 23 functions, 6,213 bytes
+// D2R 91923 Debug - 24 functions, 6,226 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -71,3 +71,6 @@
 
 // 0x00000001435AE600
 // sub_00000001435AE600 - 167 bytes
+
+// 0x00000001435AEBE0
+// sub_00000001435AEBE0 - 13 bytes

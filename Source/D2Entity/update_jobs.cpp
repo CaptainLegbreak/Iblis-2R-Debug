@@ -1,7 +1,25 @@
 // Source/D2Entity/update_jobs.cpp
-// D2R 91923 Debug - 4 functions, 551 bytes
+// D2R 91923 Debug - 10 functions, 1,181 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001416FD7E0
+// sub_00000001416FD7E0 - 176 bytes
+
+// 0x00000001416FD900
+// WaitForAsyncVfxAttributesJob - 135 bytes
+
+// 0x00000001416FDB10
+// sub_00000001416FDB10 - 103 bytes
+
+// 0x00000001416FDB90
+// sub_00000001416FDB90 - 88 bytes
+
+// 0x00000001416FDCB0
+// sub_00000001416FDCB0 - 61 bytes
+
+// 0x00000001416FDD00
+// sub_00000001416FDD00 - 67 bytes
 
 // 0x00000001416FDF00
 // sub_00000001416FDF00 - 74 bytes

@@ -25,10 +25,10 @@
 // sub_0000000140EA5FC0 - 183 bytes
 
 // 0x0000000140EA8C60
-// sub_0000000140EA8C60 - 1186 bytes
+// ACT2Q4_Callback11_ScrollMessage - 1186 bytes
 
 // 0x0000000140EA9110
-// sub_0000000140EA9110 - 558 bytes
+// ACT2Q4_Callback00_NpcActivate - 558 bytes
 
 // 0x0000000140EA9390
 // sub_0000000140EA9390 - 161 bytes
@@ -40,7 +40,7 @@
 // sub_0000000140EA9580 - 205 bytes
 
 // 0x0000000140EA9660
-// sub_0000000140EA9660 - 160 bytes
+// ACT2Q4_OpenPalace - 160 bytes
 
 // 0x0000000140EA9710
 // sub_0000000140EA9710 - 682 bytes
@@ -49,25 +49,25 @@
 // sub_0000000140EA99C0 - 786 bytes
 
 // 0x0000000140EA9CE0
-// sub_0000000140EA9CE0 - 120 bytes
+// ACT2Q4_UnitIterate_SetCompletionFlag - 120 bytes
 
 // 0x0000000140EA9D60
-// sub_0000000140EA9D60 - 295 bytes
+// ACT2Q4_UnitIterate_SetPrimaryGoalDone - 295 bytes
 
 // 0x0000000140EA9E90
-// sub_0000000140EA9E90 - 323 bytes
+// ACT2Q4_UnitIterate_SetPrimaryGoalDoneForPartyMembers - 323 bytes
 
 // 0x0000000140EA9FE0
-// sub_0000000140EA9FE0 - 79 bytes
+// ACT2Q4_RunSeqFilter - 79 bytes
 
 // 0x0000000140EAA040
-// sub_0000000140EAA040 - 85 bytes
+// ACT2Q4_SeqCallback - 85 bytes
 
 // 0x0000000140EAA0A0
-// sub_0000000140EAA0A0 - 594 bytes
+// ACT2Q4_Callback13_PlayerStartedGame - 594 bytes
 
 // 0x0000000140EAA300
-// sub_0000000140EAA300 - 166 bytes
+// ACT2Q4_IsGuardMoving - 166 bytes
 
 // 0x0000000140EAA3B0
-// sub_0000000140EAA3B0 - 212 bytes
+// ACT2Q4_UnitIterate_CheckDistanceToHaremBlocker - 212 bytes

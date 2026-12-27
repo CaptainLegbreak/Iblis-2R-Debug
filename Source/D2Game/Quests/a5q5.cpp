@@ -1,5 +1,5 @@
 // Source/D2Game/Quests/a5q5.cpp
-// D2R 91923 Debug - 30 functions, 10,244 bytes
+// D2R 91923 Debug - 32 functions, 10,400 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -40,55 +40,61 @@
 // sub_0000000140E15290 - 161 bytes
 
 // 0x0000000140E15340
-// sub_0000000140E15340 - 142 bytes
+// ACT5Q5_Callback02_NpcDeactivate - 142 bytes
 
 // 0x0000000140E153E0
-// sub_0000000140E153E0 - 195 bytes
+// ACT5Q5_RemoveAncientMonster - 195 bytes
 
 // 0x0000000140E154B0
-// sub_0000000140E154B0 - 360 bytes
+// ACT5Q5_ActivateAncientStatues - 360 bytes
 
 // 0x0000000140E15620
-// sub_0000000140E15620 - 384 bytes
+// ACT5Q5_DeactivateAncientMonsters - 384 bytes
 
 // 0x0000000140E157B0
-// sub_0000000140E157B0 - 219 bytes
+// ACT5Q5_UnitIterate_UpdateQuestStateFlags - 219 bytes
 
 // 0x0000000140E158A0
-// sub_0000000140E158A0 - 1038 bytes
+// ACT5Q5_Callback11_ScrollMessage - 1038 bytes
 
 // 0x0000000140E15CC0
-// sub_0000000140E15CC0 - 946 bytes
+// ACT5Q5_Callback00_NpcActivate - 946 bytes
 
 // 0x0000000140E16080
-// sub_0000000140E16080 - 525 bytes
+// ACT5Q5_RewardPlayer - 525 bytes
 
 // 0x0000000140E162A0
-// sub_0000000140E162A0 - 246 bytes
+// ACT5Q5_UnitIterate_SetPrimaryGoalDone - 246 bytes
 
 // 0x0000000140E163A0
-// sub_0000000140E163A0 - 75 bytes
+// ACT5Q5_Callback10_PlayerLeavesGame - 75 bytes
 
 // 0x0000000140E16400
-// sub_0000000140E16400 - 138 bytes
+// ACT5Q5_UnitIterate_SetCompletionFlag - 138 bytes
 
 // 0x0000000140E16490
-// sub_0000000140E16490 - 366 bytes
+// ACT5Q5_UnitIterate_SetPrimaryGoalDoneForPartyMembers - 366 bytes
 
 // 0x0000000140E16610
-// sub_0000000140E16610 - 259 bytes
+// ACT5Q5_SpawnStatueMissile - 259 bytes
 
 // 0x0000000140E16720
-// sub_0000000140E16720 - 1034 bytes
+// ACT5Q5_Callback08_MonsterKilled - 1034 bytes
 
 // 0x0000000140E16B30
-// sub_0000000140E16B30 - 571 bytes
+// ACT5Q5_Callback03_ChangedLevel - 571 bytes
 
 // 0x0000000140E16D80
-// sub_0000000140E16D80 - 93 bytes
+// ACT5Q5_ActiveFilterCallback - 93 bytes
 
 // 0x0000000140E16E80
-// sub_0000000140E16E80 - 244 bytes
+// ACT5Q5_Callback13_PlayerStartedGame - 244 bytes
 
 // 0x0000000140E16F80
-// sub_0000000140E16F80 - 150 bytes
+// ACT5Q5_SetAncientStatueMode - 150 bytes
+
+// 0x0000000140E17020
+// ACT5Q5_UnitIterate_ClosePortals - 120 bytes
+
+// 0x0000000140E170A0
+// ACT5Q5_ClosePortals - 36 bytes

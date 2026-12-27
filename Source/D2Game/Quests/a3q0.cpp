@@ -10,4 +10,4 @@
 // sub_0000000140F32020 - 637 bytes
 
 // 0x0000000140F34870
-// sub_0000000140F34870 - 207 bytes
+// ACT3Q0_Callback00_NpcActivate - 207 bytes

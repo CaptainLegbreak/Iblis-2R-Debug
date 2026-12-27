@@ -1,10 +1,10 @@
 // Source/D2Client/Unit/Monster.cpp
-// D2R 91923 Debug - 49 functions, 27,993 bytes
+// D2R 91923 Debug - 51 functions, 28,102 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
 // 0x000000014060F900
-// sub_000000014060F900 - 495 bytes
+// MONSTER_SetMonsterLight - 495 bytes
 
 // 0x000000014060FB00
 // sub_000000014060FB00 - 70 bytes
@@ -25,19 +25,19 @@
 // sub_0000000140610A60 - 106 bytes
 
 // 0x0000000140610AD0
-// sub_0000000140610AD0 - 58 bytes
+// MONSTER_IsChampionMonster - 58 bytes
 
 // 0x0000000140610B10
-// sub_0000000140610B10 - 58 bytes
+// MONSTER_IsGhostlyMonster - 58 bytes
 
 // 0x0000000140610B50
-// sub_0000000140610B50 - 58 bytes
+// MONSTER_IsUniqueMonster - 58 bytes
 
 // 0x0000000140610B90
-// sub_0000000140610B90 - 58 bytes
+// MONSTER_IsMinionMonster - 58 bytes
 
 // 0x0000000140610BD0
-// sub_0000000140610BD0 - 58 bytes
+// MONSTER_IsSuperUniqueMonster - 58 bytes
 
 // 0x0000000140610C10
 // sub_0000000140610C10 - 52 bytes
@@ -61,7 +61,7 @@
 // sub_0000000140611CB0 - 9283 bytes
 
 // 0x0000000140614100
-// sub_0000000140614100 - 50 bytes
+// MonsterGetMonInteract - 50 bytes
 
 // 0x0000000140614140
 // sub_0000000140614140 - 52 bytes
@@ -70,7 +70,7 @@
 // sub_0000000140614180 - 55 bytes
 
 // 0x00000001406141C0
-// sub_00000001406141C0 - 50 bytes
+// MonsterGetMonInteract2 - 50 bytes
 
 // 0x0000000140614200
 // sub_0000000140614200 - 206 bytes
@@ -85,37 +85,37 @@
 // sub_00000001406143C0 - 108 bytes
 
 // 0x0000000140614440
-// sub_0000000140614440 - 96 bytes
+// MONSTER_OwnerMissileHit - 96 bytes
 
 // 0x00000001406144B0
-// sub_00000001406144B0 - 296 bytes
+// MONSTER_CastRandomCurse - 296 bytes
 
 // 0x00000001406145E0
-// sub_00000001406145E0 - 931 bytes
+// MONSTER_HandleMonsterEvent - 931 bytes
 
 // 0x0000000140614990
-// sub_0000000140614990 - 362 bytes
+// MONSTER_CheckMonsterFacing - 362 bytes
 
 // 0x0000000140614B00
 // sub_0000000140614B00 - 118 bytes
 
 // 0x0000000140614B80
-// sub_0000000140614B80 - 555 bytes
+// MONSTER_SpawnQuillRatMissiles - 555 bytes
 
 // 0x0000000140614DC0
-// sub_0000000140614DC0 - 585 bytes
+// MONSTER_HandleSkillEvent - 585 bytes
 
 // 0x0000000140615010
-// sub_0000000140615010 - 523 bytes
+// MONSTER_GetAnimRecord - 523 bytes
 
 // 0x0000000140615230
-// sub_0000000140615230 - 794 bytes
+// MONSTER_UpdateFrame - 794 bytes
 
 // 0x0000000140615550
 // sub_0000000140615550 - 153 bytes
 
 // 0x00000001406155F0
-// sub_00000001406155F0 - 900 bytes
+// MONSTER_HandleAttackEvent - 900 bytes
 
 // 0x0000000140615980
 // sub_0000000140615980 - 577 bytes
@@ -124,13 +124,13 @@
 // sub_0000000140615BD0 - 290 bytes
 
 // 0x0000000140615D00
-// sub_0000000140615D00 - 188 bytes
+// MONSTER_ReplaySequence - 188 bytes
 
 // 0x0000000140615DD0
-// sub_0000000140615DD0 - 580 bytes
+// MONSTER_CreateDeathMissiles - 580 bytes
 
 // 0x0000000140616020
-// sub_0000000140616020 - 789 bytes
+// MONSTER_UpdateCollisionForMode - 789 bytes
 
 // 0x0000000140616340
 // sub_0000000140616340 - 577 bytes
@@ -147,5 +147,11 @@
 // 0x0000000140618580
 // sub_0000000140618580 - 69 bytes
 
-// 0x0000000140618670
-// sub_0000000140618670 - 111 bytes
+// 0x0000000140618BA0
+// sub_0000000140618BA0 - 62 bytes
+
+// 0x0000000140618EF0
+// sub_0000000140618EF0 - 122 bytes
+
+// 0x0000000140618F90
+// sub_0000000140618F90 - 36 bytes

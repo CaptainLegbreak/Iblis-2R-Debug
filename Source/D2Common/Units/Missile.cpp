@@ -1,7 +1,61 @@
 // Source/D2Common/Units/Missile.cpp
-// D2R 91923 Debug - 103 functions, 34,477 bytes
+// D2R 91923 Debug - 126 functions, 38,750 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140AEFC00
+// D2MissileDataStrc_Alloc - 259 bytes
+
+// 0x0000000140AEFD10
+// sub_0000000140AEFD10 - 159 bytes
+
+// 0x0000000140AEFDC0
+// MISSILE_GetHitClass - 192 bytes
+
+// 0x0000000140AEFE90
+// sub_0000000140AEFE90 - 196 bytes
+
+// 0x0000000140AEFF60
+// MISSILE_SetLevel - 198 bytes
+
+// 0x0000000140AF0030
+// MISSILE_GetLevel - 193 bytes
+
+// 0x0000000140AF0100
+// MISSILE_SetSkill - 336 bytes
+
+// 0x0000000140AF0260
+// MISSILE_GetSkill - 193 bytes
+
+// 0x0000000140AF0330
+// MISSILE_SetTotalFrames - 345 bytes
+
+// 0x0000000140AF0490
+// MISSILE_GetTotalFrames - 193 bytes
+
+// 0x0000000140AF0560
+// MISSILE_SetCurrentFrame - 263 bytes
+
+// 0x0000000140AF0670
+// sub_0000000140AF0670 - 211 bytes
+
+// 0x0000000140AF0750
+// sub_0000000140AF0750 - 232 bytes
+
+// 0x0000000140AF0840
+// sub_0000000140AF0840 - 196 bytes
+
+// 0x0000000140AF0910
+// sub_0000000140AF0910 - 36 bytes
+
+// 0x0000000140AF0940
+// sub_0000000140AF0940 - 224 bytes
+
+// 0x0000000140AF0A60
+// MISSILE_GetRemainingFrames - 215 bytes
+
+// 0x0000000140AF0B40
+// MissileGetClassIdFromUnit - 121 bytes
 
 // 0x0000000140AF0BC0
 // sub_0000000140AF0BC0 - 419 bytes
@@ -70,22 +124,22 @@
 // sub_0000000140AF2C00 - 2476 bytes
 
 // 0x0000000140AF35C0
-// sub_0000000140AF35C0 - 415 bytes
+// MISSILE_GetMinDamage - 415 bytes
 
 // 0x0000000140AF3770
-// sub_0000000140AF3770 - 415 bytes
+// MISSILE_GetMaxDamage - 415 bytes
 
 // 0x0000000140AF3920
-// sub_0000000140AF3920 - 415 bytes
+// MISSILE_GetMinElemDamage - 415 bytes
 
 // 0x0000000140AF3AD0
-// sub_0000000140AF3AD0 - 415 bytes
+// MISSILE_GetMaxElemDamage - 415 bytes
 
 // 0x0000000140AF3C80
 // sub_0000000140AF3C80 - 60 bytes
 
 // 0x0000000140AF3CD0
-// sub_0000000140AF3CD0 - 327 bytes
+// MISSILE_GetElementalLength - 327 bytes
 
 // 0x0000000140AF3E20
 // sub_0000000140AF3E20 - 192 bytes
@@ -130,7 +184,7 @@
 // sub_0000000140AF4780 - 132 bytes
 
 // 0x0000000140AF4810
-// sub_0000000140AF4810 - 45 bytes
+// MissileLinkIsValid - 45 bytes
 
 // 0x0000000140AF4850
 // sub_0000000140AF4850 - 208 bytes
@@ -196,7 +250,7 @@
 // sub_0000000140AF64D0 - 39 bytes
 
 // 0x0000000140AF6500
-// sub_0000000140AF6500 - 4492 bytes
+// MISSILE_GetSpecialParamValue - 4492 bytes
 
 // 0x0000000140AF76A0
 // sub_0000000140AF76A0 - 1712 bytes
@@ -311,3 +365,18 @@
 
 // 0x0000000140AFD570
 // sub_0000000140AFD570 - 36 bytes
+
+// 0x0000000140AFF8A0
+// sub_0000000140AFF8A0 - 57 bytes
+
+// 0x0000000140AFFDA0
+// sub_0000000140AFFDA0 - 120 bytes
+
+// 0x0000000140AFFE40
+// sub_0000000140AFFE40 - 73 bytes
+
+// 0x0000000140AFFEA0
+// sub_0000000140AFFEA0 - 16 bytes
+
+// 0x0000000140AFFEC0
+// sub_0000000140AFFEC0 - 245 bytes

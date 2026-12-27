@@ -1,7 +1,13 @@
 // Source/Packages/tact/src/download/download_curl.cpp
-// D2R 91923 Debug - 39 functions, 12,422 bytes
+// D2R 91923 Debug - 51 functions, 14,932 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014359B530
+// sub_000000014359B530 - 411 bytes
+
+// 0x000000014359B6E0
+// sub_000000014359B6E0 - 191 bytes
 
 // 0x000000014359B7B0
 // sub_000000014359B7B0 - 1491 bytes
@@ -119,3 +125,33 @@
 
 // 0x00000001435A1000
 // sub_00000001435A1000 - 47 bytes
+
+// 0x00000001435A1770
+// sub_00000001435A1770 - 56 bytes
+
+// 0x00000001435A19E0
+// sub_00000001435A19E0 - 237 bytes
+
+// 0x00000001435A1BD0
+// sub_00000001435A1BD0 - 116 bytes
+
+// 0x00000001435A1D90
+// sub_00000001435A1D90 - 55 bytes
+
+// 0x00000001435A1E40
+// sub_00000001435A1E40 - 34 bytes
+
+// 0x00000001435A25E0
+// sub_00000001435A25E0 - 358 bytes
+
+// 0x00000001435A2860
+// sub_00000001435A2860 - 152 bytes
+
+// 0x00000001435A2AE0
+// sub_00000001435A2AE0 - 365 bytes
+
+// 0x00000001435A2F50
+// sub_00000001435A2F50 - 438 bytes
+
+// 0x00000001435A3180
+// sub_00000001435A3180 - 97 bytes

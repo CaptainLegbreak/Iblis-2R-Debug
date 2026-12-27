@@ -1,10 +1,10 @@
 // Source/D2Client/Unit/Missile.cpp
-// D2R 91923 Debug - 192 functions, 97,874 bytes
+// D2R 91923 Debug - 201 functions, 99,838 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
 // 0x0000000140619750
-// sub_0000000140619750 - 325 bytes
+// MISSILE_CltDoDefault - 325 bytes
 
 // 0x00000001406198A0
 // sub_00000001406198A0 - 1216 bytes
@@ -16,7 +16,7 @@
 // sub_000000014061A0D0 - 320 bytes
 
 // 0x000000014061A220
-// sub_000000014061A220 - 508 bytes
+// MISSILE_SubmitOffsetRequest - 508 bytes
 
 // 0x000000014061A430
 // sub_000000014061A430 - 332 bytes
@@ -34,10 +34,10 @@
 // sub_000000014061AB90 - 4351 bytes
 
 // 0x000000014061BCA0
-// sub_000000014061BCA0 - 235 bytes
+// MISSILE_SubmitMissileRequest - 235 bytes
 
 // 0x000000014061BDA0
-// sub_000000014061BDA0 - 326 bytes
+// MISSILE_SubmitOwnerRequest - 326 bytes
 
 // 0x000000014061BEF0
 // sub_000000014061BEF0 - 183 bytes
@@ -55,13 +55,13 @@
 // sub_000000014061C280 - 87 bytes
 
 // 0x000000014061C2E0
-// sub_000000014061C2E0 - 672 bytes
+// MISSILE_CltDoMissile - 672 bytes
 
 // 0x000000014061C590
 // sub_000000014061C590 - 316 bytes
 
 // 0x000000014061C6E0
-// sub_000000014061C6E0 - 1584 bytes
+// MISSILE_CltDoCommon - 1584 bytes
 
 // 0x000000014061CD20
 // sub_000000014061CD20 - 508 bytes
@@ -73,46 +73,46 @@
 // sub_000000014061D060 - 173 bytes
 
 // 0x000000014061D120
-// sub_000000014061D120 - 756 bytes
+// MISSILE_SpawnMissilesInRange - 756 bytes
 
 // 0x000000014061D420
-// sub_000000014061D420 - 245 bytes
+// MISSILE_CltDoOnScreen - 245 bytes
 
 // 0x000000014061D520
-// sub_000000014061D520 - 365 bytes
+// MISSILE_SpawnFollowUp - 365 bytes
 
 // 0x000000014061D6A0
-// sub_000000014061D6A0 - 320 bytes
+// MISSILE_CltDoFollowUp - 320 bytes
 
 // 0x000000014061D7F0
-// sub_000000014061D7F0 - 608 bytes
+// MISSILE_SpawnRingAround - 608 bytes
 
 // 0x000000014061DA60
-// sub_000000014061DA60 - 232 bytes
+// MISSILE_CltDoParamCall - 232 bytes
 
 // 0x000000014061DB50
-// sub_000000014061DB50 - 465 bytes
+// MISSILE_CltDoSubLoop - 465 bytes
 
 // 0x000000014061DD30
-// sub_000000014061DD30 - 1128 bytes
+// MISSILE_CltDoRandomTrail - 1128 bytes
 
 // 0x000000014061E1A0
-// sub_000000014061E1A0 - 430 bytes
+// MISSILE_CltDoSeekTarget - 430 bytes
 
 // 0x000000014061E360
-// sub_000000014061E360 - 578 bytes
+// MISSILE_CltDoTimedSubMissile - 578 bytes
 
 // 0x000000014061E5B0
-// sub_000000014061E5B0 - 1435 bytes
+// MISSILE_CltDoLightGrow - 1435 bytes
 
 // 0x000000014061EB60
-// sub_000000014061EB60 - 548 bytes
+// MISSILE_SpawnAtRandomUnitInRange - 548 bytes
 
 // 0x000000014061ED90
 // sub_000000014061ED90 - 310 bytes
 
 // 0x000000014061EED0
-// sub_000000014061EED0 - 605 bytes
+// MISSILE_CltDoRangeSpawn - 605 bytes
 
 // 0x000000014061F140
 // sub_000000014061F140 - 72 bytes
@@ -124,73 +124,73 @@
 // sub_000000014061F240 - 105 bytes
 
 // 0x000000014061F2B0
-// sub_000000014061F2B0 - 370 bytes
+// MISSILE_CltDoTiming - 370 bytes
 
 // 0x000000014061F430
-// sub_000000014061F430 - 987 bytes
+// MISSILE_CltDoTimedRequests - 987 bytes
 
 // 0x000000014061F820
-// sub_000000014061F820 - 589 bytes
+// MISSILE_ClientMissileDo - 589 bytes
 
 // 0x000000014061FA80
-// sub_000000014061FA80 - 741 bytes
+// MISSILE_CltDoHoming - 741 bytes
 
 // 0x000000014061FD70
-// sub_000000014061FD70 - 1291 bytes
+// MISSILE_CltDoHomingSubMissile - 1291 bytes
 
 // 0x0000000140620290
-// sub_0000000140620290 - 588 bytes
+// MISSILE_CltDoRandomSubMissile - 588 bytes
 
 // 0x00000001406204F0
-// sub_00000001406204F0 - 488 bytes
+// MISSILE_CltDoBurst - 488 bytes
 
 // 0x00000001406206E0
-// sub_00000001406206E0 - 703 bytes
+// MISSILE_CltDoCopySubMissile - 703 bytes
 
 // 0x00000001406209B0
-// sub_00000001406209B0 - 656 bytes
+// MISSILE_CltDoRing - 656 bytes
 
 // 0x0000000140620C50
-// sub_0000000140620C50 - 557 bytes
+// MISSILE_CltDoPeriodicRetarget - 557 bytes
 
 // 0x0000000140620E90
 // sub_0000000140620E90 - 81 bytes
 
 // 0x0000000140620EF0
-// sub_0000000140620EF0 - 776 bytes
+// MISSILE_CltDoDelayedSpawn - 776 bytes
 
 // 0x0000000140621200
-// sub_0000000140621200 - 979 bytes
+// MISSILE_CltDoWeave - 979 bytes
 
 // 0x00000001406215E0
-// sub_00000001406215E0 - 66 bytes
+// MISSILE_CltDoFrameFloor - 66 bytes
 
 // 0x0000000140621630
 // sub_0000000140621630 - 267 bytes
 
 // 0x0000000140621750
-// sub_0000000140621750 - 1509 bytes
+// MISSILE_CltDoObjectSpawn - 1509 bytes
 
 // 0x0000000140621D40
-// sub_0000000140621D40 - 820 bytes
+// MISSILE_CltDoPickSubMissile - 820 bytes
 
 // 0x0000000140622080
 // sub_0000000140622080 - 436 bytes
 
 // 0x0000000140622240
-// sub_0000000140622240 - 878 bytes
+// MISSILE_CltDoSubMissileTimers - 878 bytes
 
 // 0x00000001406225C0
-// sub_00000001406225C0 - 907 bytes
+// MISSILE_CltDoTurn - 907 bytes
 
 // 0x0000000140622960
-// sub_0000000140622960 - 566 bytes
+// MISSILE_CltDoOwnerQuad - 566 bytes
 
 // 0x0000000140622BA0
 // sub_0000000140622BA0 - 662 bytes
 
 // 0x0000000140622E40
-// sub_0000000140622E40 - 680 bytes
+// MISSILE_SpawnPeriodicMissile - 680 bytes
 
 // 0x00000001406230F0
 // sub_00000001406230F0 - 982 bytes
@@ -202,79 +202,79 @@
 // sub_0000000140623570 - 264 bytes
 
 // 0x0000000140623680
-// sub_0000000140623680 - 751 bytes
+// MISSILE_CltDoSubMissiles - 751 bytes
 
 // 0x0000000140623980
-// sub_0000000140623980 - 688 bytes
+// MISSILE_CltDoScatterSub - 688 bytes
 
 // 0x0000000140623C40
 // sub_0000000140623C40 - 147 bytes
 
 // 0x0000000140623CE0
-// sub_0000000140623CE0 - 661 bytes
+// MISSILE_CltDoOwnerSkill - 661 bytes
 
 // 0x0000000140623F80
-// sub_0000000140623F80 - 243 bytes
+// MISSILE_CltDoParamCallSub - 243 bytes
 
 // 0x0000000140624080
-// sub_0000000140624080 - 798 bytes
+// MISSILE_CltDoPerpendicular - 798 bytes
 
 // 0x00000001406243B0
-// sub_00000001406243B0 - 432 bytes
+// MISSILE_CltDoPathSubMissile - 432 bytes
 
 // 0x0000000140624570
-// sub_0000000140624570 - 214 bytes
+// MISSILE_CltDoProgSound - 214 bytes
 
 // 0x0000000140624650
-// sub_0000000140624650 - 1167 bytes
+// MISSILE_CltDoSeededSpawn - 1167 bytes
 
 // 0x0000000140624AF0
-// sub_0000000140624AF0 - 203 bytes
+// MISSILE_SubmitWithDirection - 203 bytes
 
 // 0x0000000140624BD0
-// sub_0000000140624BD0 - 267 bytes
+// MISSILE_CltDoPeriodicSub - 267 bytes
 
 // 0x0000000140624CF0
-// sub_0000000140624CF0 - 1001 bytes
+// MISSILE_CltDoVolcano - 1001 bytes
 
 // 0x00000001406250E0
-// sub_00000001406250E0 - 1003 bytes
+// MISSILE_CltDoTimedBurst - 1003 bytes
 
 // 0x00000001406254E0
-// sub_00000001406254E0 - 583 bytes
+// MISSILE_CltDoMirrorPair - 583 bytes
 
 // 0x0000000140625730
-// sub_0000000140625730 - 381 bytes
+// MISSILE_CltDoOwnerSubMissile - 381 bytes
 
 // 0x00000001406258C0
 // sub_00000001406258C0 - 664 bytes
 
 // 0x0000000140625B60
-// sub_0000000140625B60 - 617 bytes
+// MISSILE_CltDoOwnerTarget - 617 bytes
 
 // 0x0000000140625DD0
-// sub_0000000140625DD0 - 720 bytes
+// MISSILE_CltDoZigZag - 720 bytes
 
 // 0x00000001406260B0
 // sub_00000001406260B0 - 567 bytes
 
 // 0x00000001406262F0
-// sub_00000001406262F0 - 268 bytes
+// MISSILE_CltHitSubMissileBurst - 268 bytes
 
 // 0x0000000140626410
 // sub_0000000140626410 - 228 bytes
 
 // 0x0000000140626500
-// sub_0000000140626500 - 611 bytes
+// MISSILE_CltHitTwoSubMissiles - 611 bytes
 
 // 0x0000000140626770
-// sub_0000000140626770 - 978 bytes
+// MISSILE_CltHitUnit - 978 bytes
 
 // 0x0000000140626B50
 // sub_0000000140626B50 - 178 bytes
 
 // 0x0000000140626C10
-// sub_0000000140626C10 - 769 bytes
+// MISSILE_CltHitSpawnSubMissiles - 769 bytes
 
 // 0x0000000140626F20
 // sub_0000000140626F20 - 605 bytes
@@ -286,43 +286,43 @@
 // sub_00000001406272C0 - 303 bytes
 
 // 0x0000000140627400
-// sub_0000000140627400 - 805 bytes
+// MISSILE_CltHitPatternSubMissiles - 805 bytes
 
 // 0x0000000140627730
 // sub_0000000140627730 - 198 bytes
 
 // 0x0000000140627800
-// sub_0000000140627800 - 1199 bytes
+// MISSILE_CltHitRingSubMissiles - 1199 bytes
 
 // 0x0000000140627CC0
-// sub_0000000140627CC0 - 374 bytes
+// MISSILE_CltHitRandomSubMissile - 374 bytes
 
 // 0x0000000140627E40
-// sub_0000000140627E40 - 280 bytes
+// MISSILE_CltHitOwnerRequest - 280 bytes
 
 // 0x0000000140627F60
-// sub_0000000140627F60 - 269 bytes
+// MISSILE_CreateCallbackMissile - 269 bytes
 
 // 0x0000000140628080
-// sub_0000000140628080 - 700 bytes
+// MISSILE_ScanAreaCreateMissiles - 700 bytes
 
 // 0x0000000140628350
-// sub_0000000140628350 - 382 bytes
+// MISSILE_HitScanCallback - 382 bytes
 
 // 0x00000001406284E0
-// sub_00000001406284E0 - 801 bytes
+// MISSILE_CltHitScanArea - 801 bytes
 
 // 0x0000000140628810
-// sub_0000000140628810 - 394 bytes
+// MISSILE_CreateMissileFan - 394 bytes
 
 // 0x00000001406289A0
-// sub_00000001406289A0 - 381 bytes
+// MISSILE_CltHitForward - 381 bytes
 
 // 0x0000000140628B30
 // sub_0000000140628B30 - 655 bytes
 
 // 0x0000000140628DD0
-// sub_0000000140628DD0 - 575 bytes
+// MISSILE_HitRing64 - 575 bytes
 
 // 0x0000000140629020
 // sub_0000000140629020 - 575 bytes
@@ -331,55 +331,55 @@
 // sub_0000000140629270 - 159 bytes
 
 // 0x0000000140629320
-// sub_0000000140629320 - 619 bytes
+// MISSILE_CltHitSubMissiles - 619 bytes
 
 // 0x00000001406295A0
-// sub_00000001406295A0 - 638 bytes
+// MISSILE_CltHitScatter - 638 bytes
 
 // 0x0000000140629830
 // sub_0000000140629830 - 75 bytes
 
 // 0x0000000140629890
-// sub_0000000140629890 - 259 bytes
+// MISSILE_CltHitCollisionBurst - 259 bytes
 
 // 0x00000001406299A0
-// sub_00000001406299A0 - 391 bytes
+// MISSILE_CltHitSubMissileOwner - 391 bytes
 
 // 0x0000000140629B30
 // sub_0000000140629B30 - 650 bytes
 
 // 0x0000000140629DC0
-// sub_0000000140629DC0 - 775 bytes
+// MISSILE_CltHitBurst - 775 bytes
 
 // 0x000000014062A0D0
-// sub_000000014062A0D0 - 766 bytes
+// MISSILE_SpawnHitBurst - 766 bytes
 
 // 0x000000014062A3E0
-// sub_000000014062A3E0 - 202 bytes
+// MISSILE_CltHitParamBurst - 202 bytes
 
 // 0x000000014062A4B0
 // sub_000000014062A4B0 - 431 bytes
 
 // 0x000000014062A670
-// sub_000000014062A670 - 561 bytes
+// MISSILE_CltHitBurstSub - 561 bytes
 
 // 0x000000014062A8B0
-// sub_000000014062A8B0 - 489 bytes
+// MISSILE_CltHitLob - 489 bytes
 
 // 0x000000014062AAA0
-// sub_000000014062AAA0 - 161 bytes
+// MISSILE_CltHitCreateSubMissile - 161 bytes
 
 // 0x000000014062AB50
-// sub_000000014062AB50 - 460 bytes
+// MISSILE_CltHitTripleSubMissiles - 460 bytes
 
 // 0x000000014062AD30
-// sub_000000014062AD30 - 415 bytes
+// MISSILE_CltHitSubMissileDir - 415 bytes
 
 // 0x000000014062AEE0
 // sub_000000014062AEE0 - 326 bytes
 
 // 0x000000014062B030
-// sub_000000014062B030 - 424 bytes
+// MISSILE_CltHitSubMissilesWithMotion - 424 bytes
 
 // 0x000000014062B1E0
 // sub_000000014062B1E0 - 43 bytes
@@ -400,10 +400,10 @@
 // sub_000000014062B550 - 187 bytes
 
 // 0x000000014062B620
-// sub_000000014062B620 - 352 bytes
+// MISSILE_SpawnScattered - 352 bytes
 
 // 0x000000014062B790
-// sub_000000014062B790 - 501 bytes
+// MISSILE_CltHitFollowUp - 501 bytes
 
 // 0x000000014062B990
 // sub_000000014062B990 - 231 bytes
@@ -412,64 +412,64 @@
 // sub_000000014062BA80 - 176 bytes
 
 // 0x000000014062BB40
-// sub_000000014062BB40 - 121 bytes
+// MISSILE_CltDoTimedSound - 121 bytes
 
 // 0x000000014062BBC0
 // sub_000000014062BBC0 - 237 bytes
 
 // 0x000000014062BCC0
-// sub_000000014062BCC0 - 64 bytes
+// MISSILE_CltDoAnimSpeedSteps - 64 bytes
 
 // 0x000000014062BD10
 // sub_000000014062BD10 - 407 bytes
 
 // 0x000000014062BEB0
-// sub_000000014062BEB0 - 184 bytes
+// MISSILE_CltDoOffsetMissileTimer - 184 bytes
 
 // 0x000000014062BF70
-// sub_000000014062BF70 - 71 bytes
+// MISSILE_CltDoClearFrameWithOwner - 71 bytes
 
 // 0x000000014062BFC0
-// sub_000000014062BFC0 - 257 bytes
+// MISSILE_SpawnOwnerSubMissile - 257 bytes
 
 // 0x000000014062C0D0
-// sub_000000014062C0D0 - 442 bytes
+// MISSILE_SpawnHellfireFragments - 442 bytes
 
 // 0x000000014062C290
-// sub_000000014062C290 - 922 bytes
+// MISSILE_SpawnFragmentRing - 922 bytes
 
 // 0x000000014062C630
-// sub_000000014062C630 - 174 bytes
+// MISSILE_CltDoObjectRing - 174 bytes
 
 // 0x000000014062C6F0
-// sub_000000014062C6F0 - 754 bytes
+// MISSILE_CltDoFallingSpawn - 754 bytes
 
 // 0x000000014062C9F0
-// sub_000000014062C9F0 - 1295 bytes
+// MISSILE_CltDoSpreadSpawn - 1295 bytes
 
 // 0x000000014062CF10
 // sub_000000014062CF10 - 466 bytes
 
 // 0x000000014062D0F0
-// sub_000000014062D0F0 - 454 bytes
+// MISSILE_CltDoRateTable - 454 bytes
 
 // 0x000000014062D2C0
-// sub_000000014062D2C0 - 974 bytes
+// MISSILE_CltDoRateJitterSpawn - 974 bytes
 
 // 0x000000014062D6A0
 // sub_000000014062D6A0 - 385 bytes
 
 // 0x000000014062D830
-// sub_000000014062D830 - 1322 bytes
+// MISSILE_CltDoLinked - 1322 bytes
 
 // 0x000000014062DD60
-// sub_000000014062DD60 - 373 bytes
+// MISSILE_CltDoPeriodicSpawn - 373 bytes
 
 // 0x000000014062DEE0
 // sub_000000014062DEE0 - 335 bytes
 
 // 0x000000014062E040
-// sub_000000014062E040 - 922 bytes
+// MISSILE_CltDoScatterRate - 922 bytes
 
 // 0x000000014062E3E0
 // sub_000000014062E3E0 - 262 bytes
@@ -481,7 +481,7 @@
 // sub_000000014062E7C0 - 78 bytes
 
 // 0x000000014062E820
-// sub_000000014062E820 - 221 bytes
+// MISSILE_CltDoOwnerSpawner - 221 bytes
 
 // 0x000000014062E910
 // sub_000000014062E910 - 689 bytes
@@ -490,25 +490,25 @@
 // sub_000000014062EBD0 - 390 bytes
 
 // 0x000000014062ED60
-// sub_000000014062ED60 - 545 bytes
+// MISSILE_CltDoSpawner - 545 bytes
 
 // 0x000000014062EF90
-// sub_000000014062EF90 - 196 bytes
+// MISSILE_CltDoRotateTarget - 196 bytes
 
 // 0x000000014062F060
 // sub_000000014062F060 - 420 bytes
 
 // 0x000000014062F210
-// sub_000000014062F210 - 1745 bytes
+// MISSILE_CltDoBaalStormMissile - 1745 bytes
 
 // 0x000000014062F8F0
-// sub_000000014062F8F0 - 787 bytes
+// MISSILE_CltDoStateTarget - 787 bytes
 
 // 0x000000014062FC10
 // sub_000000014062FC10 - 408 bytes
 
 // 0x000000014062FDB0
-// sub_000000014062FDB0 - 112 bytes
+// MISSILE_CltDoZRange - 112 bytes
 
 // 0x000000014062FE30
 // sub_000000014062FE30 - 1063 bytes
@@ -517,13 +517,13 @@
 // sub_0000000140630260 - 585 bytes
 
 // 0x00000001406304B0
-// sub_00000001406304B0 - 790 bytes
+// MISSILE_CltDoEruption - 790 bytes
 
 // 0x00000001406307D0
-// sub_00000001406307D0 - 469 bytes
+// MISSILE_CltDoMissileSpray - 469 bytes
 
 // 0x00000001406309B0
-// sub_00000001406309B0 - 230 bytes
+// MISSILE_CltDoRotateTargetPoint - 230 bytes
 
 // 0x0000000140630AA0
 // sub_0000000140630AA0 - 624 bytes
@@ -578,3 +578,30 @@
 
 // 0x00000001406393D0
 // sub_00000001406393D0 - 198 bytes
+
+// 0x0000000140639AB0
+// sub_0000000140639AB0 - 95 bytes
+
+// 0x0000000140639C30
+// DataTablesGetNumMissileStats - 45 bytes
+
+// 0x000000014063A140
+// sub_000000014063A140 - 69 bytes
+
+// 0x000000014063A2C0
+// MISSILE_GetSkillMissileRange - 116 bytes
+
+// 0x000000014063A470
+// sub_000000014063A470 - 67 bytes
+
+// 0x000000014063A5A0
+// sub_000000014063A5A0 - 729 bytes
+
+// 0x000000014063A930
+// sub_000000014063A930 - 759 bytes
+
+// 0x000000014063B800
+// sub_000000014063B800 - 27 bytes
+
+// 0x000000014063B830
+// sub_000000014063B830 - 57 bytes

@@ -1,5 +1,5 @@
 // Source/D2Client/UI/Widgets/ControllerOverlayPanel.cpp
-// D2R 91923 Debug - 19 functions, 5,715 bytes
+// D2R 91923 Debug - 21 functions, 5,855 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -45,9 +45,6 @@
 // 0x00000001406B4DF0
 // sub_00000001406B4DF0 - 893 bytes
 
-// 0x00000001406B57A0
-// sub_00000001406B57A0 - 68 bytes
-
 // 0x00000001406B5950
 // sub_00000001406B5950 - 82 bytes
 
@@ -59,3 +56,12 @@
 
 // 0x00000001406B7180
 // sub_00000001406B7180 - 272 bytes
+
+// 0x00000001406B7B30
+// sub_00000001406B7B30 - 84 bytes
+
+// 0x00000001406B7BF0
+// sub_00000001406B7BF0 - 88 bytes
+
+// 0x00000001406B7CA0
+// sub_00000001406B7CA0 - 36 bytes

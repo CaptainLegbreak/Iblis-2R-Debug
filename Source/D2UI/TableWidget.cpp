@@ -1,0 +1,34 @@
+// Source/D2UI/TableWidget.cpp
+// D2R 91923 Debug - 10 functions, 3,736 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001416AE930
+// sub_00000001416AE930 - 477 bytes
+
+// 0x00000001416AEC10
+// sub_00000001416AEC10 - 1360 bytes
+
+// 0x00000001416AF170
+// sub_00000001416AF170 - 759 bytes
+
+// 0x00000001416AF490
+// sub_00000001416AF490 - 391 bytes
+
+// 0x00000001416AF620
+// sub_00000001416AF620 - 297 bytes
+
+// 0x00000001416B0FB0
+// sub_00000001416B0FB0 - 34 bytes
+
+// 0x00000001416B0FE0
+// sub_00000001416B0FE0 - 36 bytes
+
+// 0x00000001416B1060
+// sub_00000001416B1060 - 210 bytes
+
+// 0x00000001416B1760
+// sub_00000001416B1760 - 84 bytes
+
+// 0x00000001416B18E0
+// sub_00000001416B18E0 - 88 bytes

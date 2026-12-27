@@ -1,0 +1,37 @@
+// Source/D2Render/animation_inertialization.cpp
+// D2R 91923 Debug - 11 functions, 5,762 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001431E0620
+// sub_00000001431E0620 - 199 bytes
+
+// 0x00000001431E0730
+// sub_00000001431E0730 - 741 bytes
+
+// 0x00000001431E0A20
+// sub_00000001431E0A20 - 178 bytes
+
+// 0x00000001431E0AE0
+// sub_00000001431E0AE0 - 1106 bytes
+
+// 0x00000001431E0F80
+// sub_00000001431E0F80 - 176 bytes
+
+// 0x00000001431E1040
+// sub_00000001431E1040 - 94 bytes
+
+// 0x00000001431E10B0
+// sub_00000001431E10B0 - 968 bytes
+
+// 0x00000001431E1480
+// sub_00000001431E1480 - 160 bytes
+
+// 0x00000001431E1530
+// sub_00000001431E1530 - 641 bytes
+
+// 0x00000001431E17C0
+// sub_00000001431E17C0 - 851 bytes
+
+// 0x00000001431E1B20
+// sub_00000001431E1B20 - 648 bytes

@@ -1,10 +1,19 @@
 // Source/D2Client/Core/Video.cpp
-// D2R 91923 Debug - 13 functions, 3,055 bytes
+// D2R 91923 Debug - 17 functions, 4,157 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
+// 0x00000001404871B0
+// sub_00000001404871B0 - 375 bytes
+
+// 0x0000000140487340
+// sub_0000000140487340 - 107 bytes
+
+// 0x00000001404873C0
+// sub_00000001404873C0 - 536 bytes
+
 // 0x0000000140487600
-// sub_0000000140487600 - 1451 bytes
+// ProgressionVideoHelperWidget::OnMessage - 1451 bytes
 
 // 0x0000000140487BC0
 // sub_0000000140487BC0 - 198 bytes
@@ -41,3 +50,6 @@
 
 // 0x00000001404888E0
 // sub_00000001404888E0 - 39 bytes
+
+// 0x0000000140488990
+// sub_0000000140488990 - 84 bytes

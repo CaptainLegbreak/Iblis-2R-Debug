@@ -1,5 +1,5 @@
 // Source/D2Sound/D2SoundUtil.cpp
-// D2R 91923 Debug - 23 functions, 4,322 bytes
+// D2R 91923 Debug - 30 functions, 5,189 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -71,3 +71,24 @@
 
 // 0x0000000141565020
 // sub_0000000141565020 - 76 bytes
+
+// 0x00000001415655F0
+// sub_00000001415655F0 - 115 bytes
+
+// 0x0000000141565680
+// sub_0000000141565680 - 80 bytes
+
+// 0x00000001415656F0
+// sub_00000001415656F0 - 71 bytes
+
+// 0x0000000141565750
+// sub_0000000141565750 - 178 bytes
+
+// 0x0000000141565830
+// sub_0000000141565830 - 252 bytes
+
+// 0x0000000141565970
+// sub_0000000141565970 - 125 bytes
+
+// 0x0000000141565E70
+// sub_0000000141565E70 - 46 bytes

@@ -1,5 +1,5 @@
 // Source/D2Render/compute_task.cpp
-// D2R 91923 Debug - 23 functions, 14,364 bytes
+// D2R 91923 Debug - 25 functions, 14,430 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -71,3 +71,9 @@
 
 // 0x00000001430DA9E0
 // sub_00000001430DA9E0 - 82 bytes
+
+// 0x00000001430DECB0
+// sub_00000001430DECB0 - 30 bytes
+
+// 0x00000001430DECE0
+// sub_00000001430DECE0 - 36 bytes

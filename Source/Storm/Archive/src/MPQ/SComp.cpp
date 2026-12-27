@@ -1,25 +1,25 @@
 // Source/Storm/Archive/src/MPQ/SComp.cpp
-// D2R 91923 Debug - 68 functions, 21,236 bytes
+// D2R 91923 Debug - 76 functions, 22,466 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
 // 0x000000014350B5D0
-// sub_000000014350B5D0 - 2012 bytes
+// SCompCompressEx - 2012 bytes
 
 // 0x000000014350BDC0
-// sub_000000014350BDC0 - 63 bytes
+// SCompDecompress - 63 bytes
 
 // 0x000000014350BE10
 // sub_000000014350BE10 - 68 bytes
 
 // 0x000000014350BE60
-// sub_000000014350BE60 - 151 bytes
+// blk_compress - 151 bytes
 
 // 0x000000014350BF00
-// sub_000000014350BF00 - 154 bytes
+// blk_uncompress - 154 bytes
 
 // 0x000000014350BFA0
-// sub_000000014350BFA0 - 89 bytes
+// pk_uncompress - 89 bytes
 
 // 0x000000014350C000
 // sub_000000014350C000 - 352 bytes
@@ -52,10 +52,10 @@
 // sub_000000014350C8E0 - 175 bytes
 
 // 0x000000014350C9A0
-// sub_000000014350C9A0 - 245 bytes
+// CHuffman::AddSymbol - 245 bytes
 
 // 0x000000014350CAA0
-// sub_000000014350CAA0 - 885 bytes
+// CHuffman::BuildTree - 885 bytes
 
 // 0x000000014350CE20
 // sub_000000014350CE20 - 133 bytes
@@ -67,25 +67,25 @@
 // sub_000000014350CF10 - 600 bytes
 
 // 0x000000014350D170
-// sub_000000014350D170 - 417 bytes
+// CHuffmanEncoder::Compress - 417 bytes
 
 // 0x000000014350D320
-// sub_000000014350D320 - 111 bytes
+// GetCompressionLevel - 111 bytes
 
 // 0x000000014350D3A0
-// sub_000000014350D3A0 - 1820 bytes
+// ImaAdpcmCompress - 1820 bytes
 
 // 0x000000014350DAD0
-// sub_000000014350DAD0 - 1850 bytes
+// ImaAdpcmDecompress - 1850 bytes
 
 // 0x000000014350E210
-// sub_000000014350E210 - 45 bytes
+// PkwareCompress - 45 bytes
 
 // 0x000000014350E250
-// sub_000000014350E250 - 85 bytes
+// PkwareBufferRead - 85 bytes
 
 // 0x000000014350E2B0
-// sub_000000014350E2B0 - 153 bytes
+// PkwareBufferWrite - 153 bytes
 
 // 0x000000014350E350
 // sub_000000014350E350 - 207 bytes
@@ -106,22 +106,22 @@
 // sub_000000014350F120 - 42 bytes
 
 // 0x000000014350F150
-// sub_000000014350F150 - 290 bytes
+// Bzip2Compress - 290 bytes
 
 // 0x000000014350F280
-// sub_000000014350F280 - 103 bytes
+// Bzip2Decompress - 103 bytes
 
 // 0x000000014350F2F0
-// sub_000000014350F2F0 - 142 bytes
+// ImaAdpcmMonoCompress - 142 bytes
 
 // 0x000000014350F390
-// sub_000000014350F390 - 76 bytes
+// ImaAdpcmMonoDecompress - 76 bytes
 
 // 0x000000014350F3F0
-// sub_000000014350F3F0 - 142 bytes
+// ImaAdpcmStereoCompress - 142 bytes
 
 // 0x000000014350F490
-// sub_000000014350F490 - 76 bytes
+// ImaAdpcmStereoDecompress - 76 bytes
 
 // 0x000000014350F4F0
 // sub_000000014350F4F0 - 235 bytes
@@ -130,7 +130,7 @@
 // sub_000000014350F5F0 - 170 bytes
 
 // 0x000000014350F6A0
-// sub_000000014350F6A0 - 87 bytes
+// BuffersOverlap - 87 bytes
 
 // 0x000000014350F700
 // sub_000000014350F700 - 528 bytes
@@ -139,7 +139,7 @@
 // sub_000000014350F920 - 111 bytes
 
 // 0x000000014350F9A0
-// sub_000000014350F9A0 - 1128 bytes
+// SCompCompress - 1128 bytes
 
 // 0x0000000143511090
 // sub_0000000143511090 - 81 bytes
@@ -184,7 +184,7 @@
 // sub_0000000143514C00 - 184 bytes
 
 // 0x0000000143514CF0
-// sub_0000000143514CF0 - 167 bytes
+// CHuffman::AllocNode - 167 bytes
 
 // 0x0000000143514DC0
 // sub_0000000143514DC0 - 31 bytes
@@ -193,10 +193,10 @@
 // sub_0000000143514DF0 - 35 bytes
 
 // 0x0000000143514E30
-// sub_0000000143514E30 - 547 bytes
+// DecodeOne - 547 bytes
 
 // 0x0000000143515100
-// sub_0000000143515100 - 188 bytes
+// CHuffmanEncoder::EncodeSymbol - 188 bytes
 
 // 0x00000001435151F0
 // sub_00000001435151F0 - 105 bytes
@@ -206,3 +206,27 @@
 
 // 0x00000001435153A0
 // sub_00000001435153A0 - 182 bytes
+
+// 0x00000001435154C0
+// CHuffman::IncrementWeight - 373 bytes
+
+// 0x00000001435156E0
+// sub_00000001435156E0 - 131 bytes
+
+// 0x0000000143515790
+// sub_0000000143515790 - 64 bytes
+
+// 0x0000000143515A00
+// sub_0000000143515A00 - 141 bytes
+
+// 0x0000000143515AF0
+// sub_0000000143515AF0 - 123 bytes
+
+// 0x0000000143515C90
+// sub_0000000143515C90 - 202 bytes
+
+// 0x0000000143515D90
+// sub_0000000143515D90 - 123 bytes
+
+// 0x0000000143515EB0
+// sub_0000000143515EB0 - 73 bytes

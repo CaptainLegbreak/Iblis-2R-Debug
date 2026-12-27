@@ -1,5 +1,5 @@
 // Source/Packages/casc/src/static.cpp
-// D2R 91923 Debug - 36 functions, 11,431 bytes
+// D2R 91923 Debug - 39 functions, 12,459 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -84,9 +84,6 @@
 // 0x00000001436014D0
 // sub_00000001436014D0 - 83 bytes
 
-// 0x0000000143601540
-// sub_0000000143601540 - 102 bytes
-
 // 0x00000001436015C0
 // sub_00000001436015C0 - 119 bytes
 
@@ -110,3 +107,15 @@
 
 // 0x0000000143602080
 // sub_0000000143602080 - 155 bytes
+
+// 0x00000001436024F0
+// sub_00000001436024F0 - 234 bytes
+
+// 0x0000000143602620
+// sub_0000000143602620 - 77 bytes
+
+// 0x0000000143602680
+// sub_0000000143602680 - 443 bytes
+
+// 0x00000001436029C0
+// sub_00000001436029C0 - 376 bytes

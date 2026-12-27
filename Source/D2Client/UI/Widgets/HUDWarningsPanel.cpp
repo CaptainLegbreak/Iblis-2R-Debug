@@ -1,0 +1,34 @@
+// Source/D2Client/UI/Widgets/HUDWarningsPanel.cpp
+// D2R 91923 Debug - 10 functions, 6,336 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143EDA0C0
+// sub_0000000143EDA0C0 - 243 bytes
+
+// 0x0000000143EDA1C0
+// sub_0000000143EDA1C0 - 86 bytes
+
+// 0x0000000143EDA220
+// sub_0000000143EDA220 - 2291 bytes
+
+// 0x0000000143EDAC30
+// sub_0000000143EDAC30 - 2319 bytes
+
+// 0x0000000143EDB550
+// sub_0000000143EDB550 - 269 bytes
+
+// 0x0000000143EDB670
+// sub_0000000143EDB670 - 426 bytes
+
+// 0x0000000143EDBE50
+// sub_0000000143EDBE50 - 100 bytes
+
+// 0x0000000143EDBF00
+// sub_0000000143EDBF00 - 331 bytes
+
+// 0x0000000143EDC1E0
+// sub_0000000143EDC1E0 - 187 bytes
+
+// 0x0000000143EDC390
+// sub_0000000143EDC390 - 84 bytes

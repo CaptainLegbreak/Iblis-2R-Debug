@@ -1,10 +1,28 @@
 // Source/D2Client/UI/Widgets/InventoryItemManager.cpp
-// D2R 91923 Debug - 134 functions, 40,679 bytes
+// D2R 91923 Debug - 152 functions, 43,447 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
+// 0x000000014054C4A0
+// InventoryItemManager::Update - 565 bytes
+
+// 0x000000014054C6E0
+// sub_000000014054C6E0 - 14 bytes
+
+// 0x000000014054C700
+// sub_000000014054C700 - 56 bytes
+
+// 0x000000014054C740
+// sub_000000014054C740 - 255 bytes
+
+// 0x000000014054C850
+// sub_000000014054C850 - 55 bytes
+
+// 0x000000014054C890
+// sub_000000014054C890 - 489 bytes
+
 // 0x000000014054CA80
-// sub_000000014054CA80 - 86 bytes
+// InventoryItemManager::GetItemInCursor - 86 bytes
 
 // 0x000000014054CAE0
 // sub_000000014054CAE0 - 24 bytes
@@ -404,3 +422,39 @@
 
 // 0x000000014055EF10
 // sub_000000014055EF10 - 37 bytes
+
+// 0x000000014055EF80
+// sub_000000014055EF80 - 42 bytes
+
+// 0x000000014055F450
+// sub_000000014055F450 - 78 bytes
+
+// 0x000000014055F4C0
+// sub_000000014055F4C0 - 208 bytes
+
+// 0x000000014055F7C0
+// sub_000000014055F7C0 - 17 bytes
+
+// 0x000000014055F850
+// sub_000000014055F850 - 124 bytes
+
+// 0x000000014055F8F0
+// sub_000000014055F8F0 - 132 bytes
+
+// 0x0000000140560560
+// sub_0000000140560560 - 89 bytes
+
+// 0x0000000140560E70
+// sub_0000000140560E70 - 238 bytes
+
+// 0x0000000140561180
+// sub_0000000140561180 - 44 bytes
+
+// 0x0000000140562320
+// sub_0000000140562320 - 44 bytes
+
+// 0x00000001405624E0
+// sub_00000001405624E0 - 85 bytes
+
+// 0x00000001405626A0
+// sub_00000001405626A0 - 233 bytes

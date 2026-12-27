@@ -1,5 +1,5 @@
 // Source/D2Client/Quest/QuestsFX.cpp
-// D2R 91923 Debug - 26 functions, 6,468 bytes
+// D2R 91923 Debug - 36 functions, 8,843 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -80,3 +80,33 @@
 
 // 0x000000014057D4F0
 // sub_000000014057D4F0 - 351 bytes
+
+// 0x000000014057D660
+// sub_000000014057D660 - 349 bytes
+
+// 0x000000014057D7D0
+// sub_000000014057D7D0 - 234 bytes
+
+// 0x000000014057D8C0
+// sub_000000014057D8C0 - 297 bytes
+
+// 0x000000014057DA10
+// sub_000000014057DA10 - 630 bytes
+
+// 0x000000014057DC90
+// sub_000000014057DC90 - 193 bytes
+
+// 0x000000014057DD60
+// sub_000000014057DD60 - 270 bytes
+
+// 0x000000014057EA10
+// sub_000000014057EA10 - 51 bytes
+
+// 0x000000014057EBF0
+// sub_000000014057EBF0 - 240 bytes
+
+// 0x000000014057F580
+// sub_000000014057F580 - 61 bytes
+
+// 0x000000014057F5D0
+// sub_000000014057F5D0 - 50 bytes

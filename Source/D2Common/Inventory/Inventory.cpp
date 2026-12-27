@@ -1,5 +1,5 @@
 // Source/D2Common/Inventory/Inventory.cpp
-// D2R 91923 Debug - 141 functions, 51,451 bytes
+// D2R 91923 Debug - 145 functions, 51,914 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -25,7 +25,7 @@
 // sub_0000000140A6AB90 - 79 bytes
 
 // 0x0000000140A6ABF0
-// sub_0000000140A6ABF0 - 13 bytes
+// SharedInventoryGetProxyUnitId - 13 bytes
 
 // 0x0000000140A6AC50
 // sub_0000000140A6AC50 - 15 bytes
@@ -52,31 +52,31 @@
 // sub_0000000140A6B120 - 123 bytes
 
 // 0x0000000140A6B1B0
-// sub_0000000140A6B1B0 - 44 bytes
+// SharedInventoryIsAdvancedTab - 44 bytes
 
 // 0x0000000140A6B1F0
 // sub_0000000140A6B1F0 - 15 bytes
 
 // 0x0000000140A6B210
-// sub_0000000140A6B210 - 559 bytes
+// Inventory_RemoveItem - 559 bytes
 
 // 0x0000000140A6B450
-// sub_0000000140A6B450 - 187 bytes
+// INVENTORYHasItemTest - 187 bytes
 
 // 0x0000000140A6B520
 // sub_0000000140A6B520 - 256 bytes
 
 // 0x0000000140A6B630
-// sub_0000000140A6B630 - 877 bytes
+// INVENTORY_GetFreePosition - 877 bytes
 
 // 0x0000000140A6B9B0
-// sub_0000000140A6B9B0 - 969 bytes
+// INVENTORY_CanItemBePlaced - 969 bytes
 
 // 0x0000000140A6BD80
-// sub_0000000140A6BD80 - 1039 bytes
+// INVENTORY_CanItemsBeExchanged - 1039 bytes
 
 // 0x0000000140A6C1A0
-// sub_0000000140A6C1A0 - 158 bytes
+// INVENTORY_PlaceItemAtInventoryPage - 158 bytes
 
 // 0x0000000140A6C250
 // sub_0000000140A6C250 - 694 bytes
@@ -97,37 +97,37 @@
 // sub_0000000140A6C8B0 - 336 bytes
 
 // 0x0000000140A6CA10
-// sub_0000000140A6CA10 - 384 bytes
+// INVENTORY_GetLeftHandWeapon - 384 bytes
 
 // 0x0000000140A6CBA0
-// sub_0000000140A6CBA0 - 384 bytes
+// INVENTORY_GetSecondaryWeapon - 384 bytes
 
 // 0x0000000140A6CD30
-// sub_0000000140A6CD30 - 445 bytes
+// INVENTORY_GetCompositItem - 445 bytes
 
 // 0x0000000140A6CF00
-// sub_0000000140A6CF00 - 412 bytes
+// INVENTORYGetItemBodyLocation - 412 bytes
 
 // 0x0000000140A6D0B0
 // sub_0000000140A6D0B0 - 398 bytes
 
 // 0x0000000140A6D250
-// sub_0000000140A6D250 - 493 bytes
+// Inventory_SetContainer - 493 bytes
 
 // 0x0000000140A6D450
-// sub_0000000140A6D450 - 159 bytes
+// INVENTORYGetHandItem - 159 bytes
 
 // 0x0000000140A6D500
-// sub_0000000140A6D500 - 722 bytes
+// INVENTORY_FindBackPackItemForStack - 722 bytes
 
 // 0x0000000140A6D7E0
 // sub_0000000140A6D7E0 - 549 bytes
 
 // 0x0000000140A6DA10
-// sub_0000000140A6DA10 - 760 bytes
+// INVENTORY_FindFillableBook - 760 bytes
 
 // 0x0000000140A6DD10
-// sub_0000000140A6DD10 - 210 bytes
+// INVENTORY_PlaceItemInBeltSlot - 210 bytes
 
 // 0x0000000140A6DDF0
 // sub_0000000140A6DDF0 - 1050 bytes
@@ -148,10 +148,10 @@
 // sub_0000000140A6EC70 - 1066 bytes
 
 // 0x0000000140A6F0A0
-// sub_0000000140A6F0A0 - 265 bytes
+// INVENTORY_GetEquippedShield - 265 bytes
 
 // 0x0000000140A6F1B0
-// sub_0000000140A6F1B0 - 345 bytes
+// INVENTORY_GetEquippedWeapon - 345 bytes
 
 // 0x0000000140A6F310
 // sub_0000000140A6F310 - 129 bytes
@@ -160,7 +160,7 @@
 // sub_0000000140A6F3A0 - 159 bytes
 
 // 0x0000000140A6F450
-// sub_0000000140A6F450 - 201 bytes
+// INVENTORY_IsItemBodyLocFree - 201 bytes
 
 // 0x0000000140A6F520
 // sub_0000000140A6F520 - 114 bytes
@@ -172,43 +172,43 @@
 // sub_0000000140A6F620 - 187 bytes
 
 // 0x0000000140A6F700
-// sub_0000000140A6F700 - 158 bytes
+// INVENTORY_GetItemCount - 158 bytes
 
 // 0x0000000140A6F7B0
-// sub_0000000140A6F7B0 - 786 bytes
+// Inventory_FindItemByState - 786 bytes
 
 // 0x0000000140A6FAD0
-// sub_0000000140A6FAD0 - 509 bytes
+// INVENTORY_GetEquippedItemByType - 509 bytes
 
 // 0x0000000140A6FCE0
 // sub_0000000140A6FCE0 - 678 bytes
 
 // 0x0000000140A6FF90
-// sub_0000000140A6FF90 - 398 bytes
+// INVENTORY_GetSetItemEquipCountByFileIndex - 398 bytes
 
 // 0x0000000140A70130
-// sub_0000000140A70130 - 511 bytes
+// INVENTORY_UpdateWeaponGUIDOnInsert - 511 bytes
 
 // 0x0000000140A70340
 // sub_0000000140A70340 - 336 bytes
 
 // 0x0000000140A704A0
-// sub_0000000140A704A0 - 296 bytes
+// INVENTORY_GetWieldType - 296 bytes
 
 // 0x0000000140A705D0
-// sub_0000000140A705D0 - 162 bytes
+// INVENTORY_SetOwnerId - 162 bytes
 
 // 0x0000000140A70680
-// sub_0000000140A70680 - 164 bytes
+// INVENTORYGetLinkUnitId - 164 bytes
 
 // 0x0000000140A70730
-// sub_0000000140A70730 - 330 bytes
+// INVENTORY_CreateCorpseForPlayer - 330 bytes
 
 // 0x0000000140A70880
 // sub_0000000140A70880 - 425 bytes
 
 // 0x0000000140A70A30
-// sub_0000000140A70A30 - 159 bytes
+// INVENTORY_GetFirstCorpse - 159 bytes
 
 // 0x0000000140A70AE0
 // sub_0000000140A70AE0 - 248 bytes
@@ -229,7 +229,7 @@
 // sub_0000000140A71480 - 134 bytes
 
 // 0x0000000140A71510
-// sub_0000000140A71510 - 298 bytes
+// INVENTORYCountUnidentified - 298 bytes
 
 // 0x0000000140A71640
 // sub_0000000140A71640 - 96 bytes
@@ -256,13 +256,13 @@
 // sub_0000000140A721C0 - 185 bytes
 
 // 0x0000000140A72280
-// sub_0000000140A72280 - 141 bytes
+// ITEMSGetContainer - 141 bytes
 
 // 0x0000000140A72320
-// sub_0000000140A72320 - 251 bytes
+// ItemGetNextItem - 251 bytes
 
 // 0x0000000140A72430
-// sub_0000000140A72430 - 159 bytes
+// INVENTORY_UnitIsItem - 159 bytes
 
 // 0x0000000140A724E0
 // sub_0000000140A724E0 - 177 bytes
@@ -322,13 +322,13 @@
 // sub_0000000140A73F60 - 113 bytes
 
 // 0x0000000140A73FE0
-// sub_0000000140A73FE0 - 798 bytes
+// ItemRemoveFromInventory - 798 bytes
 
 // 0x0000000140A74310
 // sub_0000000140A74310 - 745 bytes
 
 // 0x0000000140A74600
-// sub_0000000140A74600 - 397 bytes
+// Inventory_InsertItemIntoList - 397 bytes
 
 // 0x0000000140A747A0
 // sub_0000000140A747A0 - 352 bytes
@@ -370,22 +370,22 @@
 // sub_0000000140A75E30 - 332 bytes
 
 // 0x0000000140A75F90
-// sub_0000000140A75F90 - 170 bytes
+// INVENTORY_GetArmorComponents - 170 bytes
 
 // 0x0000000140A76040
 // sub_0000000140A76040 - 107 bytes
 
 // 0x0000000140A760C0
-// sub_0000000140A760C0 - 903 bytes
+// INVENTORY_InitializeComponentArray - 903 bytes
 
 // 0x0000000140A76450
-// sub_0000000140A76450 - 112 bytes
+// INVENTORY_FindComponentArrayIndex - 112 bytes
 
 // 0x0000000140A764D0
-// sub_0000000140A764D0 - 864 bytes
+// INVENTORY_SetBowHandComponents - 864 bytes
 
 // 0x0000000140A76840
-// sub_0000000140A76840 - 552 bytes
+// INVENTORY_FillItemComponentGfxInfo - 552 bytes
 
 // 0x0000000140A76A70
 // sub_0000000140A76A70 - 71 bytes
@@ -425,3 +425,15 @@
 
 // 0x0000000140A7B850
 // sub_0000000140A7B850 - 36 bytes
+
+// 0x0000000140A7F770
+// sub_0000000140A7F770 - 141 bytes
+
+// 0x0000000140A7FD80
+// sub_0000000140A7FD80 - 30 bytes
+
+// 0x0000000140A7FFC0
+// sub_0000000140A7FFC0 - 238 bytes
+
+// 0x0000000140A803A0
+// sub_0000000140A803A0 - 54 bytes

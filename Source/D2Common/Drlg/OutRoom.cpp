@@ -1,0 +1,28 @@
+// Source/D2Common/Drlg/OutRoom.cpp
+// D2R 91923 Debug - 8 functions, 2,931 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140B7F3A0
+// sub_0000000140B7F3A0 - 206 bytes
+
+// 0x0000000140B7F480
+// sub_0000000140B7F480 - 1220 bytes
+
+// 0x0000000140B7F950
+// sub_0000000140B7F950 - 675 bytes
+
+// 0x0000000140B7FC00
+// sub_0000000140B7FC00 - 125 bytes
+
+// 0x0000000140B7FC90
+// sub_0000000140B7FC90 - 42 bytes
+
+// 0x0000000140B7FCC0
+// sub_0000000140B7FCC0 - 451 bytes
+
+// 0x0000000140B7FE90
+// sub_0000000140B7FE90 - 97 bytes
+
+// 0x0000000140B80270
+// sub_0000000140B80270 - 115 bytes

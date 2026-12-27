@@ -1,0 +1,28 @@
+// Source/D2CMP/FindTiles.cpp
+// D2R 91923 Debug - 8 functions, 1,889 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143EB9DD0
+// sub_0000000143EB9DD0 - 149 bytes
+
+// 0x0000000143EB9E70
+// sub_0000000143EB9E70 - 94 bytes
+
+// 0x0000000143EB9EE0
+// sub_0000000143EB9EE0 - 262 bytes
+
+// 0x0000000143EB9FF0
+// sub_0000000143EB9FF0 - 351 bytes
+
+// 0x0000000143EBA160
+// sub_0000000143EBA160 - 427 bytes
+
+// 0x0000000143EBA320
+// sub_0000000143EBA320 - 201 bytes
+
+// 0x0000000143EBA3F0
+// sub_0000000143EBA3F0 - 297 bytes
+
+// 0x0000000143EBA780
+// sub_0000000143EBA780 - 108 bytes

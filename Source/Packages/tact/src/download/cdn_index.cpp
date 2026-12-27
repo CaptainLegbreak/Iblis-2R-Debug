@@ -1,5 +1,5 @@
 // Source/Packages/tact/src/download/cdn_index.cpp
-// D2R 91923 Debug - 29 functions, 14,502 bytes
+// D2R 91923 Debug - 32 functions, 16,948 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -89,3 +89,12 @@
 
 // 0x00000001435E1980
 // sub_00000001435E1980 - 1117 bytes
+
+// 0x00000001435E1F60
+// sub_00000001435E1F60 - 209 bytes
+
+// 0x00000001435E2180
+// sub_00000001435E2180 - 1716 bytes
+
+// 0x00000001435E29F0
+// sub_00000001435E29F0 - 521 bytes

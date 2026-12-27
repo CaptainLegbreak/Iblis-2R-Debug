@@ -1,7 +1,10 @@
 // Source/D2BackendServices/ClientDiabloCloneService.cpp
-// D2R 91923 Debug - 8 functions, 2,288 bytes
+// D2R 91923 Debug - 11 functions, 2,595 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143CB7C40
+// sub_0000000143CB7C40 - 161 bytes
 
 // 0x0000000143CB7CF0
 // sub_0000000143CB7CF0 - 607 bytes
@@ -26,3 +29,9 @@
 
 // 0x0000000143CB89D0
 // sub_0000000143CB89D0 - 17 bytes
+
+// 0x0000000143CB8CD0
+// sub_0000000143CB8CD0 - 60 bytes
+
+// 0x0000000143CB8D20
+// sub_0000000143CB8D20 - 86 bytes

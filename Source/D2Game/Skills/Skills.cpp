@@ -1,5 +1,5 @@
 // Source/D2Game/Skills/Skills.cpp
-// D2R 91923 Debug - 161 functions, 60,664 bytes
+// D2R 91923 Debug - 164 functions, 60,919 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -7,37 +7,37 @@
 // sub_0000000140BEE9F0 - 384 bytes
 
 // 0x0000000140BEEB80
-// sub_0000000140BEEB80 - 211 bytes
+// SKILLS_FindAuraTarget - 211 bytes
 
 // 0x0000000140BEEC60
 // sub_0000000140BEEC60 - 308 bytes
 
 // 0x0000000140BEEDA0
-// sub_0000000140BEEDA0 - 262 bytes
+// SKILLS_AllocUnitSearch - 262 bytes
 
 // 0x0000000140BEEEB0
-// sub_0000000140BEEEB0 - 44 bytes
+// SKILLS_FreeUnitSearch - 44 bytes
 
 // 0x0000000140BEEEF0
-// sub_0000000140BEEEF0 - 197 bytes
+// D2GAME_CheckSkillIfUnitsClassSkill - 197 bytes
 
 // 0x0000000140BEEFC0
 // sub_0000000140BEEFC0 - 229 bytes
 
 // 0x0000000140BEF0B0
-// sub_0000000140BEF0B0 - 871 bytes
+// D2GAME_AssignSkill - 871 bytes
 
 // 0x0000000140BEF420
 // sub_0000000140BEF420 - 253 bytes
 
 // 0x0000000140BEF530
-// sub_0000000140BEF530 - 428 bytes
+// SKILLS_CheckUsedSkillTarget - 428 bytes
 
 // 0x0000000140BEF6F0
-// sub_0000000140BEF6F0 - 960 bytes
+// SKILLS_StartUsedSkill - 960 bytes
 
 // 0x0000000140BEFAC0
-// sub_0000000140BEFAC0 - 198 bytes
+// SKILLS_ExecuteUsedSkill - 198 bytes
 
 // 0x0000000140BEFB90
 // sub_0000000140BEFB90 - 471 bytes
@@ -49,25 +49,25 @@
 // sub_0000000140BEFE10 - 124 bytes
 
 // 0x0000000140BEFEA0
-// sub_0000000140BEFEA0 - 1245 bytes
+// D2GAME_CreateLinkPortal - 1245 bytes
 
 // 0x0000000140BF0390
 // sub_0000000140BF0390 - 1032 bytes
 
 // 0x0000000140BF07A0
-// sub_0000000140BF07A0 - 1431 bytes
+// SKILLS_ApplyStateEffect - 1431 bytes
 
 // 0x0000000140BF0D40
 // sub_0000000140BF0D40 - 258 bytes
 
 // 0x0000000140BF0E50
-// sub_0000000140BF0E50 - 639 bytes
+// SKILLS_CreateMissileAtOffset - 639 bytes
 
 // 0x0000000140BF10E0
-// sub_0000000140BF10E0 - 344 bytes
+// D2GAME_CreateMissile - 344 bytes
 
 // 0x0000000140BF1240
-// sub_0000000140BF1240 - 398 bytes
+// SKILLS_CreateMissileFromOrigin - 398 bytes
 
 // 0x0000000140BF13E0
 // sub_0000000140BF13E0 - 113 bytes
@@ -88,10 +88,10 @@
 // sub_0000000140BF1E70 - 40 bytes
 
 // 0x0000000140BF1EA0
-// sub_0000000140BF1EA0 - 221 bytes
+// D2GAME_RollPhysicalDamage - 221 bytes
 
 // 0x0000000140BF1F90
-// sub_0000000140BF1F90 - 350 bytes
+// D2GAME_RollElementalDamage - 350 bytes
 
 // 0x0000000140BF2100
 // sub_0000000140BF2100 - 294 bytes
@@ -100,7 +100,7 @@
 // sub_0000000140BF2230 - 365 bytes
 
 // 0x0000000140BF23B0
-// sub_0000000140BF23B0 - 531 bytes
+// SKILLS_CreateMissilePattern - 531 bytes
 
 // 0x0000000140BF25D0
 // sub_0000000140BF25D0 - 361 bytes
@@ -124,7 +124,7 @@
 // sub_0000000140BF2F00 - 138 bytes
 
 // 0x0000000140BF2F90
-// sub_0000000140BF2F90 - 763 bytes
+// D2GAME_SummonPet - 763 bytes
 
 // 0x0000000140BF32A0
 // sub_0000000140BF32A0 - 226 bytes
@@ -139,7 +139,7 @@
 // sub_0000000140BF36D0 - 174 bytes
 
 // 0x0000000140BF3790
-// sub_0000000140BF3790 - 284 bytes
+// SKILLS_FindNextAuraTarget - 284 bytes
 
 // 0x0000000140BF38C0
 // sub_0000000140BF38C0 - 180 bytes
@@ -169,16 +169,16 @@
 // sub_0000000140BF4130 - 117 bytes
 
 // 0x0000000140BF41B0
-// sub_0000000140BF41B0 - 749 bytes
+// SKILLS_ApplyAreaEffect - 749 bytes
 
 // 0x0000000140BF44B0
-// sub_0000000140BF44B0 - 139 bytes
+// SKILLS_ApplyAreaEffectAtCoordinates - 139 bytes
 
 // 0x0000000140BF4550
-// sub_0000000140BF4550 - 68 bytes
+// SKILLS_RefreshPassivesAndPetLimits - 68 bytes
 
 // 0x0000000140BF45A0
-// sub_0000000140BF45A0 - 493 bytes
+// SKILLS_FindCorpseNearTarget - 493 bytes
 
 // 0x0000000140BF47A0
 // sub_0000000140BF47A0 - 401 bytes
@@ -220,16 +220,16 @@
 // sub_0000000140BF58D0 - 251 bytes
 
 // 0x0000000140BF59E0
-// sub_0000000140BF59E0 - 2504 bytes
+// SKILLS_ExecuteSkill - 2504 bytes
 
 // 0x0000000140BF63B0
-// sub_0000000140BF63B0 - 208 bytes
+// SKILLS_IsActiveSkill - 208 bytes
 
 // 0x0000000140BF6490
 // sub_0000000140BF6490 - 152 bytes
 
 // 0x0000000140BF6530
-// sub_0000000140BF6530 - 377 bytes
+// SKILLS_HasManaOrChargesForUsedSkill - 377 bytes
 
 // 0x0000000140BF66B0
 // sub_0000000140BF66B0 - 106 bytes
@@ -253,10 +253,10 @@
 // sub_0000000140BF6FE0 - 579 bytes
 
 // 0x0000000140BF7230
-// sub_0000000140BF7230 - 93 bytes
+// SKILLS_GetCrossbowClassFlag - 93 bytes
 
 // 0x0000000140BF72A0
-// sub_0000000140BF72A0 - 46 bytes
+// SKILLS_RewindUnitAnimation - 46 bytes
 
 // 0x0000000140BF72E0
 // sub_0000000140BF72E0 - 552 bytes
@@ -265,13 +265,13 @@
 // sub_0000000140BF7510 - 465 bytes
 
 // 0x0000000140BF76F0
-// sub_0000000140BF76F0 - 290 bytes
+// SKILLS_IsMissileTargetPositionClear - 290 bytes
 
 // 0x0000000140BF7850
-// sub_0000000140BF7850 - 289 bytes
+// SKILLS_ApplyAttackRateModifier - 289 bytes
 
 // 0x0000000140BF7980
-// sub_0000000140BF7980 - 820 bytes
+// SKILLS_AddElementalDamage - 820 bytes
 
 // 0x0000000140BF7CC0
 // sub_0000000140BF7CC0 - 244 bytes
@@ -280,16 +280,16 @@
 // sub_0000000140BF7DC0 - 324 bytes
 
 // 0x0000000140BF7F10
-// sub_0000000140BF7F10 - 86 bytes
+// SKILLS_ClearMonsterMinionOwnership - 86 bytes
 
 // 0x0000000140BF7F70
-// sub_0000000140BF7F70 - 214 bytes
+// SKILLS_GetBaseWalkVelocity - 214 bytes
 
 // 0x0000000140BF8050
 // sub_0000000140BF8050 - 428 bytes
 
 // 0x0000000140BF8210
-// sub_0000000140BF8210 - 285 bytes
+// SKILLS_SetDamageResultFlagsFromSkill - 285 bytes
 
 // 0x0000000140BF8340
 // sub_0000000140BF8340 - 474 bytes
@@ -307,10 +307,10 @@
 // sub_0000000140BF8D70 - 50 bytes
 
 // 0x0000000140BF8DB0
-// sub_0000000140BF8DB0 - 2000 bytes
+// SKILLS_CheckAuraTarget - 2000 bytes
 
 // 0x0000000140BF96A0
-// sub_0000000140BF96A0 - 1045 bytes
+// SKILLS_IterateTargetsAroundTarget - 1045 bytes
 
 // 0x0000000140BF9AC0
 // sub_0000000140BF9AC0 - 344 bytes
@@ -361,19 +361,19 @@
 // sub_0000000140BFAB80 - 337 bytes
 
 // 0x0000000140BFACE0
-// sub_0000000140BFACE0 - 1143 bytes
+// SKILLS_SrvDo001_Attack_LeftHandSwing - 1143 bytes
 
 // 0x0000000140BFB160
-// sub_0000000140BFB160 - 1239 bytes
+// SKILLS_SrvDo002_Kick_PowerStrike_MonIceSpear_Impale_Bash_Stun_Concentrate_BearSmite_Vengeance_Berserk_FireClaws - 1239 bytes
 
 // 0x0000000140BFB640
 // sub_0000000140BFB640 - 101 bytes
 
 // 0x0000000140BFB6B0
-// sub_0000000140BFB6B0 - 643 bytes
+// SKILLS_SrvDo003_Throw - 643 bytes
 
 // 0x0000000140BFB940
-// sub_0000000140BFB940 - 643 bytes
+// SKILLS_SrvDo005_LeftHandThrow - 643 bytes
 
 // 0x0000000140BFBBD0
 // sub_0000000140BFBBD0 - 374 bytes
@@ -382,7 +382,7 @@
 // sub_0000000140BFBD50 - 282 bytes
 
 // 0x0000000140BFBE70
-// sub_0000000140BFBE70 - 986 bytes
+// SKILLS_StartAssignedAura - 986 bytes
 
 // 0x0000000140BFC250
 // sub_0000000140BFC250 - 205 bytes
@@ -397,7 +397,7 @@
 // sub_0000000140BFC4D0 - 60 bytes
 
 // 0x0000000140BFC520
-// sub_0000000140BFC520 - 135 bytes
+// SKILLS_StatRemoveCallback_ResetAiAndRefresh - 135 bytes
 
 // 0x0000000140BFC5B0
 // sub_0000000140BFC5B0 - 106 bytes
@@ -485,3 +485,12 @@
 
 // 0x0000000140C03BA0
 // sub_0000000140C03BA0 - 294 bytes
+
+// 0x0000000140C04050
+// sub_0000000140C04050 - 87 bytes
+
+// 0x0000000140C04B90
+// sub_0000000140C04B90 - 117 bytes
+
+// 0x0000000140C04E50
+// sub_0000000140C04E50 - 51 bytes

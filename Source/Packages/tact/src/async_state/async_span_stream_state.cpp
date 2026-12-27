@@ -1,7 +1,28 @@
 // Source/Packages/tact/src/async_state/async_span_stream_state.cpp
-// D2R 91923 Debug - 8 functions, 3,766 bytes
+// D2R 91923 Debug - 15 functions, 5,278 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001435921C0
+// sub_00000001435921C0 - 426 bytes
+
+// 0x0000000143592370
+// sub_0000000143592370 - 76 bytes
+
+// 0x00000001435923D0
+// sub_00000001435923D0 - 340 bytes
+
+// 0x0000000143592530
+// sub_0000000143592530 - 74 bytes
+
+// 0x00000001435925D0
+// sub_00000001435925D0 - 407 bytes
+
+// 0x0000000143592770
+// sub_0000000143592770 - 112 bytes
+
+// 0x00000001435927F0
+// sub_00000001435927F0 - 77 bytes
 
 // 0x0000000143592850
 // sub_0000000143592850 - 842 bytes

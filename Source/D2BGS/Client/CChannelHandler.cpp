@@ -1,70 +1,172 @@
 // Source/D2BGS/Client/CChannelHandler.cpp
-// D2R 91923 Debug - 133 functions, 25,592 bytes
+// D2R 91923 Debug - 173 functions, 32,071 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
+// 0x00000001448C1E00
+// sub_00000001448C1E00 - 181 bytes
+
+// 0x00000001448C2040
+// sub_00000001448C2040 - 194 bytes
+
+// 0x00000001448C2110
+// sub_00000001448C2110 - 194 bytes
+
+// 0x00000001448C22B0
+// sub_00000001448C22B0 - 207 bytes
+
+// 0x00000001448C2390
+// sub_00000001448C2390 - 194 bytes
+
+// 0x00000001448C2600
+// sub_00000001448C2600 - 207 bytes
+
+// 0x00000001448C26E0
+// sub_00000001448C26E0 - 324 bytes
+
+// 0x00000001448C2830
+// sub_00000001448C2830 - 194 bytes
+
+// 0x00000001448C2900
+// sub_00000001448C2900 - 194 bytes
+
+// 0x00000001448C29D0
+// sub_00000001448C29D0 - 207 bytes
+
+// 0x00000001448C2AB0
+// sub_00000001448C2AB0 - 194 bytes
+
+// 0x00000001448C2D10
+// sub_00000001448C2D10 - 227 bytes
+
+// 0x00000001448C2EB0
+// sub_00000001448C2EB0 - 73 bytes
+
+// 0x00000001448C2F00
+// sub_00000001448C2F00 - 73 bytes
+
+// 0x00000001448C2F50
+// sub_00000001448C2F50 - 73 bytes
+
+// 0x00000001448C2FA0
+// sub_00000001448C2FA0 - 73 bytes
+
+// 0x00000001448C2FF0
+// sub_00000001448C2FF0 - 73 bytes
+
+// 0x00000001448C3040
+// sub_00000001448C3040 - 73 bytes
+
+// 0x00000001448C3090
+// sub_00000001448C3090 - 73 bytes
+
+// 0x00000001448C30E0
+// sub_00000001448C30E0 - 173 bytes
+
+// 0x00000001448C31A0
+// sub_00000001448C31A0 - 73 bytes
+
+// 0x00000001448C31F0
+// sub_00000001448C31F0 - 73 bytes
+
+// 0x00000001448C3240
+// sub_00000001448C3240 - 73 bytes
+
+// 0x00000001448C3290
+// sub_00000001448C3290 - 73 bytes
+
+// 0x00000001448C32E0
+// sub_00000001448C32E0 - 73 bytes
+
+// 0x00000001448C3330
+// sub_00000001448C3330 - 73 bytes
+
+// 0x00000001448C3380
+// sub_00000001448C3380 - 73 bytes
+
+// 0x00000001448C33D0
+// sub_00000001448C33D0 - 73 bytes
+
+// 0x00000001448C3420
+// sub_00000001448C3420 - 111 bytes
+
+// 0x00000001448C34A0
+// sub_00000001448C34A0 - 1117 bytes
+
+// 0x00000001448C3910
+// sub_00000001448C3910 - 183 bytes
+
+// 0x00000001448C39D0
+// sub_00000001448C39D0 - 158 bytes
+
+// 0x00000001448C3B30
+// sub_00000001448C3B30 - 178 bytes
+
+// 0x00000001448C3BF0
+// sub_00000001448C3BF0 - 129 bytes
+
 // 0x00000001448C3C80
-// sub_00000001448C3C80 - 362 bytes
+// CChannelHandler::SubscribeMembership - 362 bytes
 
 // 0x00000001448C3DF0
 // sub_00000001448C3DF0 - 261 bytes
 
 // 0x00000001448C3F00
-// sub_00000001448C3F00 - 268 bytes
+// CChannelHandler::CreateChannel - 268 bytes
 
 // 0x00000001448C4020
-// sub_00000001448C4020 - 418 bytes
+// CChannelHandler::JoinChannel - 418 bytes
 
 // 0x00000001448C41D0
-// sub_00000001448C41D0 - 374 bytes
+// CChannelHandler::LeaveChannel - 374 bytes
 
 // 0x00000001448C4350
-// sub_00000001448C4350 - 374 bytes
+// CChannelHandler::DissolveChannel - 374 bytes
 
 // 0x00000001448C44D0
-// sub_00000001448C44D0 - 315 bytes
+// CChannelHandler::SubscribeChannel - 315 bytes
 
 // 0x00000001448C4620
-// sub_00000001448C4620 - 315 bytes
+// CChannelHandler::UnsubscribeChannel - 315 bytes
 
 // 0x00000001448C4770
-// sub_00000001448C4770 - 421 bytes
+// CChannelHandler::SetTypingIndicator - 421 bytes
 
 // 0x00000001448C4920
-// sub_00000001448C4920 - 410 bytes
+// CChannelHandler::SendMessage - 410 bytes
 
 // 0x00000001448C4AC0
-// sub_00000001448C4AC0 - 410 bytes
+// CChannelHandler::Kick - 410 bytes
 
 // 0x00000001448C4C60
-// sub_00000001448C4C60 - 470 bytes
+// CChannelHandler::SendInvitation - 470 bytes
 
 // 0x00000001448C4E40
-// sub_00000001448C4E40 - 395 bytes
+// CChannelHandler::RevokeInvitation - 395 bytes
 
 // 0x00000001448C4FE0
-// sub_00000001448C4FE0 - 395 bytes
+// CChannelHandler::AcceptInvitation - 395 bytes
 
 // 0x00000001448C5180
-// sub_00000001448C5180 - 395 bytes
+// CChannelHandler::DeclineInvitation - 395 bytes
 
 // 0x00000001448C5320
-// sub_00000001448C5320 - 470 bytes
+// CChannelHandler::SuggestInvitation - 470 bytes
 
 // 0x00000001448C5500
-// sub_00000001448C5500 - 394 bytes
+// CChannelHandler::SetPrivacyLevel - 394 bytes
 
 // 0x00000001448C5690
-// sub_00000001448C5690 - 403 bytes
+// CChannelHandler::SetChannelAttributes - 403 bytes
 
 // 0x00000001448C5830
-// sub_00000001448C5830 - 455 bytes
+// CChannelHandler::SetChannelMemberAttributes - 455 bytes
 
 // 0x00000001448C5A00
-// sub_00000001448C5A00 - 403 bytes
+// CChannelHandler::AssignRole - 403 bytes
 
 // 0x00000001448C5BA0
-// sub_00000001448C5BA0 - 403 bytes
+// CChannelHandler::RemoveRole - 403 bytes
 
 // 0x00000001448C5D40
 // sub_00000001448C5D40 - 287 bytes
@@ -401,3 +503,21 @@
 
 // 0x0000000144915A30
 // sub_0000000144915A30 - 61 bytes
+
+// 0x0000000144915E30
+// sub_0000000144915E30 - 101 bytes
+
+// 0x0000000144916150
+// sub_0000000144916150 - 110 bytes
+
+// 0x00000001449164F0
+// sub_00000001449164F0 - 222 bytes
+
+// 0x0000000144916F40
+// sub_0000000144916F40 - 209 bytes
+
+// 0x0000000144917050
+// sub_0000000144917050 - 85 bytes
+
+// 0x00000001449170C0
+// sub_00000001449170C0 - 91 bytes

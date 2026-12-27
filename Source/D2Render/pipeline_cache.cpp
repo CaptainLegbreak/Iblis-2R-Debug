@@ -1,5 +1,5 @@
 // Source/D2Render/pipeline_cache.cpp
-// D2R 91923 Debug - 13 functions, 3,125 bytes
+// D2R 91923 Debug - 13 functions, 3,345 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -30,9 +30,6 @@
 // 0x000000014309DCC0
 // sub_000000014309DCC0 - 142 bytes
 
-// 0x000000014309DFC0
-// sub_000000014309DFC0 - 151 bytes
-
 // 0x000000014309E9D0
 // sub_000000014309E9D0 - 70 bytes
 
@@ -41,3 +38,6 @@
 
 // 0x000000014309F280
 // sub_000000014309F280 - 65 bytes
+
+// 0x00000001430A3AF0
+// sub_00000001430A3AF0 - 371 bytes

@@ -1,5 +1,5 @@
 // Source/D2Common/Chronicle/Chronicle.cpp
-// D2R 91923 Debug - 60 functions, 10,783 bytes
+// D2R 91923 Debug - 63 functions, 11,694 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -40,7 +40,7 @@
 // sub_0000000140B30640 - 554 bytes
 
 // 0x0000000140B30870
-// sub_0000000140B30870 - 154 bytes
+// sValidateChronicalEntry - 154 bytes
 
 // 0x0000000140B31070
 // sub_0000000140B31070 - 79 bytes
@@ -182,3 +182,12 @@
 
 // 0x0000000140B35660
 // sub_0000000140B35660 - 74 bytes
+
+// 0x0000000140B35B00
+// sub_0000000140B35B00 - 176 bytes
+
+// 0x0000000140B36BA0
+// sub_0000000140B36BA0 - 191 bytes
+
+// 0x0000000140B382C0
+// sub_0000000140B382C0 - 544 bytes

@@ -1,0 +1,28 @@
+// Source/dynamics/prismatic_joint.cpp
+// D2R 91923 Debug - 8 functions, 31,914 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014190E3E0
+// sub_000000014190E3E0 - 828 bytes
+
+// 0x000000014190E730
+// sub_000000014190E730 - 592 bytes
+
+// 0x000000014190E990
+// sub_000000014190E990 - 8143 bytes
+
+// 0x0000000141910970
+// sub_0000000141910970 - 6660 bytes
+
+// 0x0000000141912380
+// sub_0000000141912380 - 9652 bytes
+
+// 0x0000000141914940
+// sub_0000000141914940 - 288 bytes
+
+// 0x0000000141914A70
+// sub_0000000141914A70 - 4366 bytes
+
+// 0x0000000141915B90
+// sub_0000000141915B90 - 1385 bytes

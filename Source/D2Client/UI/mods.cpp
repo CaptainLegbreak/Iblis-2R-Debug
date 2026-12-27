@@ -1,7 +1,10 @@
 // Source/D2Client/UI/mods.cpp
-// D2R 91923 Debug - 33 functions, 42,893 bytes
+// D2R 91923 Debug - 37 functions, 43,458 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001408DF870
+// sub_00000001408DF870 - 41 bytes
 
 // 0x00000001408DF8A0
 // sub_00000001408DF8A0 - 2876 bytes
@@ -101,3 +104,12 @@
 
 // 0x00000001408ECDF0
 // sub_00000001408ECDF0 - 87 bytes
+
+// 0x00000001408ED270
+// sub_00000001408ED270 - 221 bytes
+
+// 0x00000001408ED390
+// sub_00000001408ED390 - 214 bytes
+
+// 0x00000001408ED4A0
+// sub_00000001408ED4A0 - 89 bytes

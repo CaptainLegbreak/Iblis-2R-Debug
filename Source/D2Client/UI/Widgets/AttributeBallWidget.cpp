@@ -1,0 +1,40 @@
+// Source/D2Client/UI/Widgets/AttributeBallWidget.cpp
+// D2R 91923 Debug - 12 functions, 7,006 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143F4DC30
+// sub_0000000143F4DC30 - 880 bytes
+
+// 0x0000000143F4DFB0
+// sub_0000000143F4DFB0 - 1020 bytes
+
+// 0x0000000143F4E3C0
+// sub_0000000143F4E3C0 - 2336 bytes
+
+// 0x0000000143F4ECF0
+// sub_0000000143F4ECF0 - 402 bytes
+
+// 0x0000000143F4EE90
+// sub_0000000143F4EE90 - 1309 bytes
+
+// 0x0000000143F4F3E0
+// sub_0000000143F4F3E0 - 226 bytes
+
+// 0x0000000143F4F690
+// sub_0000000143F4F690 - 95 bytes
+
+// 0x0000000143F50570
+// sub_0000000143F50570 - 375 bytes
+
+// 0x0000000143F50890
+// sub_0000000143F50890 - 81 bytes
+
+// 0x0000000143F50AA0
+// sub_0000000143F50AA0 - 84 bytes
+
+// 0x0000000143F50B60
+// sub_0000000143F50B60 - 88 bytes
+
+// 0x0000000143F50BD0
+// sub_0000000143F50BD0 - 110 bytes

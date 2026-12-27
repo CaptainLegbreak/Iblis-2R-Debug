@@ -4,4 +4,4 @@
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
 // 0x0000000140F148A0
-// sub_0000000140F148A0 - 208 bytes
+// ACT1Q0_Callback00_NpcActivate - 208 bytes

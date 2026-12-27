@@ -1,7 +1,10 @@
 // Source/D2Client/Settings/DataSharingOptOutSetting.cpp
-// D2R 91923 Debug - 7 functions, 1,029 bytes
+// D2R 91923 Debug - 8 functions, 1,127 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001406F0E40
+// sub_00000001406F0E40 - 98 bytes
 
 // 0x00000001406F0EB0
 // sub_00000001406F0EB0 - 363 bytes

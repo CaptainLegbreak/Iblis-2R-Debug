@@ -7,13 +7,13 @@
 // sub_000000014064A1A0 - 208 bytes
 
 // 0x000000014064A280
-// sub_000000014064A280 - 680 bytes
+// ITEM_SetItemMode - 680 bytes
 
 // 0x000000014064A530
-// sub_000000014064A530 - 142 bytes
+// ITEM_ReleaseItemUnit - 142 bytes
 
 // 0x000000014064A5D0
-// sub_000000014064A5D0 - 360 bytes
+// ITEM_UpdateItemAnim - 360 bytes
 
 // 0x000000014064A740
 // sub_000000014064A740 - 200 bytes
@@ -37,58 +37,58 @@
 // sub_000000014064AFF0 - 1493 bytes
 
 // 0x000000014064B5D0
-// sub_000000014064B5D0 - 416 bytes
+// ITEM_HandleGroundToCursor - 416 bytes
 
 // 0x000000014064B780
-// sub_000000014064B780 - 575 bytes
+// ITEM_HandleDropToGround - 575 bytes
 
 // 0x000000014064B9D0
-// sub_000000014064B9D0 - 728 bytes
+// ITEM_HandleItemOnGround - 728 bytes
 
 // 0x000000014064BCB0
-// sub_000000014064BCB0 - 1184 bytes
+// ITEM_HandleEquipItem - 1184 bytes
 
 // 0x000000014064C160
-// sub_000000014064C160 - 1569 bytes
+// ITEM_HandleIndirectSwapBodyItem - 1569 bytes
 
 // 0x000000014064C790
-// sub_000000014064C790 - 1283 bytes
+// ITEM_HandleUnequipItem - 1283 bytes
 
 // 0x000000014064CCA0
-// sub_000000014064CCA0 - 236 bytes
+// ITEM_HandleSwapBodyItem - 236 bytes
 
 // 0x000000014064CDA0
-// sub_000000014064CDA0 - 183 bytes
+// ITEM_HandleWeaponSwitch - 183 bytes
 
 // 0x000000014064CE60
-// sub_000000014064CE60 - 371 bytes
+// ITEM_UpdateItemFromPacket - 371 bytes
 
 // 0x000000014064CFE0
-// sub_000000014064CFE0 - 1378 bytes
+// ITEM_HandleShopItem - 1378 bytes
 
 // 0x000000014064D550
-// sub_000000014064D550 - 648 bytes
+// ITEM_HandlePutInBelt - 648 bytes
 
 // 0x000000014064D7E0
-// sub_000000014064D7E0 - 558 bytes
+// ITEM_HandleRemoveFromBelt - 558 bytes
 
 // 0x000000014064DA20
-// sub_000000014064DA20 - 313 bytes
+// ITEM_HandleBeltSwap - 313 bytes
 
 // 0x000000014064DB60
-// sub_000000014064DB60 - 1250 bytes
+// ITEM_HandleAutoUnequip - 1250 bytes
 
 // 0x000000014064E050
-// sub_000000014064E050 - 442 bytes
+// ITEM_HandleItemToCursor - 442 bytes
 
 // 0x000000014064E210
-// sub_000000014064E210 - 620 bytes
+// ITEM_HandleItemToSocket - 620 bytes
 
 // 0x000000014064E490
-// sub_000000014064E490 - 1087 bytes
+// ITEM_HandleGridItemToBody - 1087 bytes
 
 // 0x000000014064E8E0
-// sub_000000014064E8E0 - 3514 bytes
+// ITEM_HandleBodyGridSwap - 3514 bytes
 
 // 0x000000014064F6A0
 // sub_000000014064F6A0 - 477 bytes
@@ -130,7 +130,7 @@
 // sub_00000001406507E0 - 98 bytes
 
 // 0x0000000140650850
-// sub_0000000140650850 - 162 bytes
+// ITEM_ClearUninterruptableState - 162 bytes
 
 // 0x0000000140650900
 // sub_0000000140650900 - 183 bytes
@@ -151,19 +151,19 @@
 // sub_0000000140650DB0 - 332 bytes
 
 // 0x0000000140650F10
-// sub_0000000140650F10 - 1130 bytes
+// ITEM_ApplyItemStats - 1130 bytes
 
 // 0x0000000140651380
-// sub_0000000140651380 - 193 bytes
+// ITEM_PlaceItem - 193 bytes
 
 // 0x0000000140651450
 // sub_0000000140651450 - 276 bytes
 
 // 0x0000000140651570
-// sub_0000000140651570 - 351 bytes
+// ITEM_CreateWorldItem - 351 bytes
 
 // 0x00000001406516E0
-// sub_00000001406516E0 - 466 bytes
+// sUnitItemAddNewUnitEx - 466 bytes
 
 // 0x00000001406518C0
 // sub_00000001406518C0 - 254 bytes
@@ -196,19 +196,19 @@
 // sub_00000001406528A0 - 129 bytes
 
 // 0x0000000140652930
-// sub_0000000140652930 - 1006 bytes
+// ITEM_PlaceItemAt - 1006 bytes
 
 // 0x0000000140652D60
-// sub_0000000140652D60 - 79 bytes
+// ITEM_StoreHandWeaponClass - 79 bytes
 
 // 0x0000000140652DC0
 // sub_0000000140652DC0 - 146 bytes
 
 // 0x0000000140652E60
-// sub_0000000140652E60 - 728 bytes
+// ITEM_HandleItemToBody - 728 bytes
 
 // 0x0000000140653140
-// sub_0000000140653140 - 909 bytes
+// ITEM_HandleItemFromBody - 909 bytes
 
 // 0x00000001406534E0
 // sub_00000001406534E0 - 817 bytes

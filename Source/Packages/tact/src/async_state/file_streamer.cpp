@@ -1,7 +1,13 @@
 // Source/Packages/tact/src/async_state/file_streamer.cpp
-// D2R 91923 Debug - 19 functions, 11,180 bytes
+// D2R 91923 Debug - 22 functions, 11,701 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001435D5D20
+// sub_00000001435D5D20 - 200 bytes
+
+// 0x00000001435D5DF0
+// sub_00000001435D5DF0 - 235 bytes
 
 // 0x00000001435D5EF0
 // sub_00000001435D5EF0 - 1922 bytes
@@ -59,3 +65,6 @@
 
 // 0x00000001435D8B00
 // sub_00000001435D8B00 - 153 bytes
+
+// 0x00000001435DA310
+// sub_00000001435DA310 - 86 bytes

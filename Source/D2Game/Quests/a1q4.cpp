@@ -1,5 +1,5 @@
 // Source/D2Game/Quests/a1q4.cpp
-// D2R 91923 Debug - 54 functions, 20,805 bytes
+// D2R 91923 Debug - 55 functions, 20,885 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -40,7 +40,7 @@
 // sub_0000000140F10680 - 372 bytes
 
 // 0x0000000140F10800
-// sub_0000000140F10800 - 497 bytes
+// Game_TrySpawnInTown_Limited - 497 bytes
 
 // 0x0000000140F10A00
 // sub_0000000140F10A00 - 1721 bytes
@@ -61,7 +61,7 @@
 // sub_0000000140F11F10 - 444 bytes
 
 // 0x0000000140F13680
-// sub_0000000140F13680 - 95 bytes
+// ACT1Q4_RemovePlayerGUID - 95 bytes
 
 // 0x0000000140F136F0
 // sub_0000000140F136F0 - 37 bytes
@@ -97,70 +97,73 @@
 // sub_0000000140F18880 - 213 bytes
 
 // 0x0000000140F18960
-// sub_0000000140F18960 - 305 bytes
+// ACT1Q4_Callback02_NpcDeactivate - 305 bytes
 
 // 0x0000000140F18AA0
-// sub_0000000140F18AA0 - 2005 bytes
+// ACT1Q4_Callback11_ScrollMessage - 2005 bytes
 
 // 0x0000000140F19280
-// sub_0000000140F19280 - 1448 bytes
+// ACT1Q4_Callback00_NpcActivate - 1448 bytes
 
 // 0x0000000140F19830
-// sub_0000000140F19830 - 48 bytes
+// ACT1Q4_DebugStartedQuest - 48 bytes
 
 // 0x0000000140F19870
 // sub_0000000140F19870 - 73 bytes
 
 // 0x0000000140F198C0
-// sub_0000000140F198C0 - 433 bytes
+// ACT1Q4_UnitIterate_RemoveCainFromTristram - 433 bytes
 
 // 0x0000000140F19A80
-// sub_0000000140F19A80 - 190 bytes
+// ACT1Q4_UnitIterate_AddPlayerGUIDs - 190 bytes
 
 // 0x0000000140F19B50
-// sub_0000000140F19B50 - 486 bytes
+// ACT1Q4_Callback14_PlayerJoinedGame - 486 bytes
 
 // 0x0000000140F19D40
 // sub_0000000140F19D40 - 313 bytes
 
 // 0x0000000140F19E80
-// sub_0000000140F19E80 - 264 bytes
+// ACT1Q4_Callback09_PlayerDroppedWithQuestItem - 264 bytes
 
 // 0x0000000140F19F90
-// sub_0000000140F19F90 - 150 bytes
+// ACT1Q4_Callback10_PlayerLeavesGame - 150 bytes
 
 // 0x0000000140F1A030
 // sub_0000000140F1A030 - 959 bytes
 
 // 0x0000000140F1A400
-// sub_0000000140F1A400 - 248 bytes
+// ACT1Q4_OpenPortalToTristram - 248 bytes
 
 // 0x0000000140F1A500
-// sub_0000000140F1A500 - 104 bytes
+// ACT1Q4_Callback04_ItemPickedUp - 104 bytes
 
 // 0x0000000140F1A570
-// sub_0000000140F1A570 - 111 bytes
+// ACT1Q4_Callback06_ResetInifussTree - 111 bytes
 
 // 0x0000000140F1A5F0
-// sub_0000000140F1A5F0 - 417 bytes
+// ACT1Q4_SetMonolithOrder - 417 bytes
 
 // 0x0000000140F1A7A0
-// sub_0000000140F1A7A0 - 419 bytes
+// ACT1Q4_ActiveFilterCallback - 419 bytes
 
 // 0x0000000140F1A950
-// sub_0000000140F1A950 - 231 bytes
+// ACT1Q4_UnitIterate_SetPrimaryGoalDone - 231 bytes
 
 // 0x0000000140F1AA40
-// sub_0000000140F1AA40 - 259 bytes
+// ACT1Q4_UnitIterate_SetPrimaryGoalDoneForPartyMembers - 259 bytes
 
 // 0x0000000140F1AB50
-// sub_0000000140F1AB50 - 138 bytes
+// ACT1Q4_UnitIterate_SetCompletionFlag - 138 bytes
 
 // 0x0000000140F1ABE0
-// sub_0000000140F1ABE0 - 133 bytes
+// ACT1Q4_UnitIterate_FindPlayersInTristram - 133 bytes
 
 // 0x0000000140F1AC70
-// sub_0000000140F1AC70 - 192 bytes
+// ACT1Q4_UnitIterate_SetEnterAreaFlag - 192 bytes
 
 // 0x0000000140F1AD40
 // sub_0000000140F1AD40 - 181 bytes
+
+// 0x0000000140F232B0
+// sub_0000000140F232B0 - 80 bytes

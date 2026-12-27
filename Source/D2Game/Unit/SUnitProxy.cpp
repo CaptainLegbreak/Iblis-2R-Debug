@@ -1,7 +1,22 @@
 // Source/D2Game/Unit/SUnitProxy.cpp
-// D2R 91923 Debug - 17 functions, 2,614 bytes
+// D2R 91923 Debug - 22 functions, 4,258 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140D7DFD0
+// GAME_InitMonsterData - 570 bytes
+
+// 0x0000000140D7E210
+// sub_0000000140D7E210 - 134 bytes
+
+// 0x0000000140D7E2A0
+// sub_0000000140D7E2A0 - 54 bytes
+
+// 0x0000000140D7E2E0
+// sub_0000000140D7E2E0 - 605 bytes
+
+// 0x0000000140D7E550
+// sub_0000000140D7E550 - 281 bytes
 
 // 0x0000000140D7E670
 // sub_0000000140D7E670 - 331 bytes
@@ -16,7 +31,7 @@
 // sub_0000000140D7E880 - 65 bytes
 
 // 0x0000000140D7E8D0
-// sub_0000000140D7E8D0 - 227 bytes
+// SUNITPROXY_GetNpcRecordFromClassId - 227 bytes
 
 // 0x0000000140D7E9C0
 // sub_0000000140D7E9C0 - 84 bytes
@@ -31,7 +46,7 @@
 // sub_0000000140D7EB40 - 233 bytes
 
 // 0x0000000140D7EC30
-// sub_0000000140D7EC30 - 94 bytes
+// SUNITPROXY_CountPlayersInLevel - 94 bytes
 
 // 0x0000000140D7F080
 // sub_0000000140D7F080 - 40 bytes

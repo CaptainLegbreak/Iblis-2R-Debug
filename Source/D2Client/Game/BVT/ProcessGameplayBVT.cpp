@@ -1,10 +1,31 @@
 // Source/D2Client/Game/BVT/ProcessGameplayBVT.cpp
-// D2R 91923 Debug - 2 functions, 420 bytes
+// D2R 91923 Debug - 9 functions, 1,871 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140823980
+// sub_0000000140823980 - 675 bytes
+
+// 0x0000000140824A50
+// sub_0000000140824A50 - 87 bytes
+
+// 0x0000000140824AC0
+// sub_0000000140824AC0 - 96 bytes
+
+// 0x0000000140826720
+// sub_0000000140826720 - 342 bytes
+
+// 0x0000000140826AB0
+// sub_0000000140826AB0 - 68 bytes
+
+// 0x0000000140826B70
+// sub_0000000140826B70 - 69 bytes
 
 // 0x0000000140827520
 // sub_0000000140827520 - 254 bytes
 
 // 0x00000001408276F0
 // sub_00000001408276F0 - 166 bytes
+
+// 0x0000000140827810
+// sub_0000000140827810 - 114 bytes

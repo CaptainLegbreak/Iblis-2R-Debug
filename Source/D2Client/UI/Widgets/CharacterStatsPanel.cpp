@@ -1,7 +1,28 @@
 // Source/D2Client/UI/Widgets/CharacterStatsPanel.cpp
-// D2R 91923 Debug - 16 functions, 15,234 bytes
+// D2R 91923 Debug - 27 functions, 20,160 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143F77DE0
+// CharacterStatsPanel::Draw - 1011 bytes
+
+// 0x0000000143F781E0
+// sub_0000000143F781E0 - 702 bytes
+
+// 0x0000000143F784F0
+// sub_0000000143F784F0 - 623 bytes
+
+// 0x0000000143F78770
+// sub_0000000143F78770 - 657 bytes
+
+// 0x0000000143F78A30
+// sub_0000000143F78A30 - 1052 bytes
+
+// 0x0000000143F78E60
+// sub_0000000143F78E60 - 89 bytes
+
+// 0x0000000143F78EC0
+// sub_0000000143F78EC0 - 472 bytes
 
 // 0x0000000143F790A0
 // sub_0000000143F790A0 - 614 bytes
@@ -50,3 +71,15 @@
 
 // 0x0000000143F7E390
 // sub_0000000143F7E390 - 63 bytes
+
+// 0x0000000143F7E4E0
+// sub_0000000143F7E4E0 - 84 bytes
+
+// 0x0000000143F7E5A0
+// sub_0000000143F7E5A0 - 88 bytes
+
+// 0x0000000143F7E610
+// sub_0000000143F7E610 - 74 bytes
+
+// 0x0000000143F7E670
+// sub_0000000143F7E670 - 74 bytes

@@ -1,5 +1,5 @@
 // Source/Packages/bgs-sdk/src/low/storage/filesystem/filesystem.cpp
-// D2R 91923 Debug - 6 functions, 4,237 bytes
+// D2R 91923 Debug - 7 functions, 4,361 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -20,3 +20,6 @@
 
 // 0x0000000144AFF4C0
 // sub_0000000144AFF4C0 - 742 bytes
+
+// 0x0000000144AFF7E0
+// sub_0000000144AFF7E0 - 124 bytes

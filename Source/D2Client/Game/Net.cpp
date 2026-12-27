@@ -1,7 +1,37 @@
 // Source/D2Client/Game/Net.cpp
-// D2R 91923 Debug - 1 functions, 596 bytes
+// D2R 91923 Debug - 11 functions, 2,281 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
 // 0x00000001403EFA50
 // sub_00000001403EFA50 - 596 bytes
+
+// 0x00000001403EFCB0
+// sub_00000001403EFCB0 - 109 bytes
+
+// 0x00000001403EFD50
+// sub_00000001403EFD50 - 37 bytes
+
+// 0x00000001403EFDB0
+// AttachIdle - 543 bytes
+
+// 0x00000001403EFFE0
+// NetInitIdle - 216 bytes
+
+// 0x00000001403F00C0
+// sub_00000001403F00C0 - 71 bytes
+
+// 0x00000001403F0110
+// sub_00000001403F0110 - 363 bytes
+
+// 0x00000001403F2370
+// sub_00000001403F2370 - 140 bytes
+
+// 0x00000001403F24D0
+// sub_00000001403F24D0 - 72 bytes
+
+// 0x00000001403F2590
+// sub_00000001403F2590 - 75 bytes
+
+// 0x00000001403F2660
+// sub_00000001403F2660 - 59 bytes

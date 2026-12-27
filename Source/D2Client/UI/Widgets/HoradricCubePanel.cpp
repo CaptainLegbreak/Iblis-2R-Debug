@@ -1,7 +1,13 @@
 // Source/D2Client/UI/Widgets/HoradricCubePanel.cpp
-// D2R 91923 Debug - 15 functions, 3,169 bytes
+// D2R 91923 Debug - 19 functions, 4,612 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001408C6BD0
+// sub_00000001408C6BD0 - 466 bytes
+
+// 0x00000001408C6DB0
+// sub_00000001408C6DB0 - 895 bytes
 
 // 0x00000001408C7140
 // sub_00000001408C7140 - 231 bytes
@@ -47,3 +53,9 @@
 
 // 0x00000001408C9900
 // sub_00000001408C9900 - 327 bytes
+
+// 0x00000001408C9CD0
+// sub_00000001408C9CD0 - 19 bytes
+
+// 0x00000001408C9CF0
+// sub_00000001408C9CF0 - 63 bytes

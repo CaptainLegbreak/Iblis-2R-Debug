@@ -4,4 +4,4 @@
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
 // 0x0000000140EAE1D0
-// sub_0000000140EAE1D0 - 219 bytes
+// ACT2Q8_Callback00_NpcActivate - 219 bytes

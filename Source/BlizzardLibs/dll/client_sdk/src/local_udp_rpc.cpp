@@ -1,7 +1,19 @@
 // Source/BlizzardLibs/dll/client_sdk/src/local_udp_rpc.cpp
-// D2R 91923 Debug - 16 functions, 3,032 bytes
+// D2R 91923 Debug - 23 functions, 3,532 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001452E61C0
+// sub_00000001452E61C0 - 86 bytes
+
+// 0x00000001452E6220
+// sub_00000001452E6220 - 50 bytes
+
+// 0x00000001452E6260
+// sub_00000001452E6260 - 15 bytes
+
+// 0x00000001452E6280
+// sub_00000001452E6280 - 161 bytes
 
 // 0x00000001452E63A0
 // sub_00000001452E63A0 - 1113 bytes
@@ -50,3 +62,12 @@
 
 // 0x00000001452E80E0
 // sub_00000001452E80E0 - 267 bytes
+
+// 0x00000001452E8230
+// sub_00000001452E8230 - 66 bytes
+
+// 0x00000001452E8290
+// sub_00000001452E8290 - 61 bytes
+
+// 0x00000001452E82E0
+// sub_00000001452E82E0 - 61 bytes

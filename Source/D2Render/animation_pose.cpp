@@ -1,0 +1,34 @@
+// Source/D2Render/animation_pose.cpp
+// D2R 91923 Debug - 10 functions, 2,108 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001431E6D30
+// sub_00000001431E6D30 - 273 bytes
+
+// 0x00000001431E6E50
+// sub_00000001431E6E50 - 414 bytes
+
+// 0x00000001431E7000
+// sub_00000001431E7000 - 257 bytes
+
+// 0x00000001431E7110
+// sub_00000001431E7110 - 139 bytes
+
+// 0x00000001431E71B0
+// sub_00000001431E71B0 - 139 bytes
+
+// 0x00000001431E7250
+// sub_00000001431E7250 - 45 bytes
+
+// 0x00000001431E7290
+// sub_00000001431E7290 - 212 bytes
+
+// 0x00000001431E7370
+// sub_00000001431E7370 - 392 bytes
+
+// 0x00000001431E7500
+// sub_00000001431E7500 - 174 bytes
+
+// 0x00000001431E7810
+// bcIsAligned - 63 bytes

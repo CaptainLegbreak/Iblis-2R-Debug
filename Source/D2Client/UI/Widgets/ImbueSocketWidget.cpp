@@ -1,7 +1,31 @@
 // Source/D2Client/UI/Widgets/ImbueSocketWidget.cpp
-// D2R 91923 Debug - 1 functions, 47 bytes
+// D2R 91923 Debug - 9 functions, 1,135 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140892B50
+// sub_0000000140892B50 - 110 bytes
+
+// 0x0000000140892BD0
+// sub_0000000140892BD0 - 416 bytes
+
+// 0x0000000140892D80
+// sub_0000000140892D80 - 110 bytes
+
+// 0x0000000140892E00
+// sub_0000000140892E00 - 221 bytes
+
+// 0x0000000140892EF0
+// sub_0000000140892EF0 - 57 bytes
+
+// 0x0000000140892F30
+// sub_0000000140892F30 - 44 bytes
+
+// 0x0000000140892F70
+// sub_0000000140892F70 - 53 bytes
+
+// 0x0000000140892FB0
+// sub_0000000140892FB0 - 77 bytes
 
 // 0x00000001408939F0
 // sub_00000001408939F0 - 47 bytes

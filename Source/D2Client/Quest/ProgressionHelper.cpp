@@ -1,5 +1,5 @@
 // Source/D2Client/Quest/ProgressionHelper.cpp
-// D2R 91923 Debug - 18 functions, 7,215 bytes
+// D2R 91923 Debug - 22 functions, 8,932 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -56,3 +56,15 @@
 
 // 0x0000000140579EC0
 // sub_0000000140579EC0 - 57 bytes
+
+// 0x000000014057A700
+// sub_000000014057A700 - 81 bytes
+
+// 0x000000014057A770
+// sub_000000014057A770 - 39 bytes
+
+// 0x000000014057A8B0
+// sub_000000014057A8B0 - 1223 bytes
+
+// 0x000000014057AEB0
+// sub_000000014057AEB0 - 374 bytes

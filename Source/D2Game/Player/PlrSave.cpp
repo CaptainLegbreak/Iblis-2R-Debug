@@ -1,7 +1,19 @@
 // Source/D2Game/Player/PlrSave.cpp
-// D2R 91923 Debug - 58 functions, 69,429 bytes
+// D2R 91923 Debug - 66 functions, 70,450 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140BCAE10
+// GameSaveClients - 176 bytes
+
+// 0x0000000140BCAED0
+// sub_0000000140BCAED0 - 178 bytes
+
+// 0x0000000140BCAF90
+// sub_0000000140BCAF90 - 180 bytes
+
+// 0x0000000140BCB050
+// sub_0000000140BCB050 - 225 bytes
 
 // 0x0000000140BCB140
 // sub_0000000140BCB140 - 2479 bytes
@@ -16,31 +28,31 @@
 // sub_0000000140BCFCE0 - 90 bytes
 
 // 0x0000000140BCFD40
-// sub_0000000140BCFD40 - 476 bytes
+// PLRSAVE_CreateItemFromSavedData - 476 bytes
 
 // 0x0000000140BCFF30
-// sub_0000000140BCFF30 - 1368 bytes
+// PLRSAVE_CreateAndPlaceLegacyPlayerItem - 1368 bytes
 
 // 0x0000000140BD0490
-// sub_0000000140BD0490 - 1444 bytes
+// PLRSAVE_PlacePlayerItem - 1444 bytes
 
 // 0x0000000140BD0A40
-// sub_0000000140BD0A40 - 820 bytes
+// PLRSAVE_CreateAndPlaceLegacyCorpseItem - 820 bytes
 
 // 0x0000000140BD0D80
 // sub_0000000140BD0D80 - 551 bytes
 
 // 0x0000000140BD0FB0
-// sub_0000000140BD0FB0 - 216 bytes
+// ItemGetModType - 216 bytes
 
 // 0x0000000140BD1090
-// sub_0000000140BD1090 - 2629 bytes
+// GetStatEnumName - 2629 bytes
 
 // 0x0000000140BD1AE0
 // sub_0000000140BD1AE0 - 256 bytes
 
 // 0x0000000140BD1BF0
-// sub_0000000140BD1BF0 - 152 bytes
+// PLRSAVE_CountInventoryItems - 152 bytes
 
 // 0x0000000140BD1C90
 // sub_0000000140BD1C90 - 65 bytes
@@ -52,16 +64,16 @@
 // sub_0000000140BD1D10 - 851 bytes
 
 // 0x0000000140BD2070
-// sub_0000000140BD2070 - 4131 bytes
+// PLRSAVE_WriteItems - 4131 bytes
 
 // 0x0000000140BD30A0
-// sub_0000000140BD30A0 - 112 bytes
+// PLRSAVE_WriteUnitItems - 112 bytes
 
 // 0x0000000140BD3120
-// sub_0000000140BD3120 - 650 bytes
+// PLRSAVE_WriteCorpseSection - 650 bytes
 
 // 0x0000000140BD33B0
-// sub_0000000140BD33B0 - 144 bytes
+// PLAYERSAVEWrite - 144 bytes
 
 // 0x0000000140BD3450
 // sub_0000000140BD3450 - 173 bytes
@@ -70,46 +82,46 @@
 // sub_0000000140BD3510 - 154 bytes
 
 // 0x0000000140BD35B0
-// sub_0000000140BD35B0 - 800 bytes
+// GameSaveClient - 800 bytes
 
 // 0x0000000140BD38E0
-// sub_0000000140BD38E0 - 115 bytes
+// PLRSAVE_AttachPlayerToClient - 115 bytes
 
 // 0x0000000140BD3960
 // sub_0000000140BD3960 - 21 bytes
 
 // 0x0000000140BD3980
-// sub_0000000140BD3980 - 663 bytes
+// PLRSAVE_CreateNewPlayer - 663 bytes
 
 // 0x0000000140BD3C20
-// sub_0000000140BD3C20 - 2442 bytes
+// PLRSAVE_ReadLegacyHeader - 2442 bytes
 
 // 0x0000000140BD45B0
-// sub_0000000140BD45B0 - 485 bytes
+// PLRSAVE_ReadLegacyQuests - 485 bytes
 
 // 0x0000000140BD47A0
-// sub_0000000140BD47A0 - 369 bytes
+// D2GAME_SAVE_ReadWaypointData - 369 bytes
 
 // 0x0000000140BD4920
-// sub_0000000140BD4920 - 308 bytes
+// PLRSAVE_ReadLegacyPlayerIntro - 308 bytes
 
 // 0x0000000140BD4A60
-// sub_0000000140BD4A60 - 34 bytes
+// PLRSAVE_ClearValue - 34 bytes
 
 // 0x0000000140BD4A90
-// sub_0000000140BD4A90 - 511 bytes
+// PLRSAVE_ReadLegacyStats - 511 bytes
 
 // 0x0000000140BD4CA0
-// sub_0000000140BD4CA0 - 66 bytes
+// PLRSAVE_SetSkillIfLevelSet - 66 bytes
 
 // 0x0000000140BD4CF0
-// sub_0000000140BD4CF0 - 359 bytes
+// PLRSAVE_ReadLegacySkills - 359 bytes
 
 // 0x0000000140BD4E60
-// sub_0000000140BD4E60 - 2765 bytes
+// PLRSAVE_ReadLegacyItemData - 2765 bytes
 
 // 0x0000000140BD5940
-// sub_0000000140BD5940 - 2183 bytes
+// PLRSAVE_ReadLegacyItems - 2183 bytes
 
 // 0x0000000140BD61D0
 // sub_0000000140BD61D0 - 421 bytes
@@ -121,43 +133,43 @@
 // sub_0000000140BD6700 - 8240 bytes
 
 // 0x0000000140BD8740
-// sub_0000000140BD8740 - 5757 bytes
+// PLRSAVE_ReadItems - 5757 bytes
 
 // 0x0000000140BD9DD0
-// sub_0000000140BD9DD0 - 213 bytes
+// PLRSAVE_ReadItemSection - 213 bytes
 
 // 0x0000000140BD9EB0
-// sub_0000000140BD9EB0 - 885 bytes
+// PLRSAVE_ReadCorpse - 885 bytes
 
 // 0x0000000140BDA230
-// sub_0000000140BDA230 - 403 bytes
+// PLRSAVE_ReadCorpseSection - 403 bytes
 
 // 0x0000000140BDA3D0
-// sub_0000000140BDA3D0 - 28 bytes
+// PLRSAVE_CalcValue - 28 bytes
 
 // 0x0000000140BDA400
-// sub_0000000140BDA400 - 532 bytes
+// PLRSAVE_GetLegacyHirelingExpFactor - 532 bytes
 
 // 0x0000000140BDA620
-// sub_0000000140BDA620 - 251 bytes
+// PLRSAVE_ConvertLegacyHirelingExperience - 251 bytes
 
 // 0x0000000140BDA730
-// sub_0000000140BDA730 - 1828 bytes
+// PLRSAVE_ReadLegacyMerc - 1828 bytes
 
 // 0x0000000140BDAE60
-// sub_0000000140BDAE60 - 447 bytes
+// PLRSAVE_ReadHotkeySection - 447 bytes
 
 // 0x0000000140BDB030
-// sub_0000000140BDB030 - 2263 bytes
+// D2GAME_SAVE_ProcessSaveFile - 2263 bytes
 
 // 0x0000000140BDB910
 // sub_0000000140BDB910 - 1536 bytes
 
 // 0x0000000140BDBF20
-// sub_0000000140BDBF20 - 328 bytes
+// PLRSAVE_ReadSaveData - 328 bytes
 
 // 0x0000000140BDC070
-// sub_0000000140BDC070 - 359 bytes
+// PLRSAVE_ReadSaveFromClient - 359 bytes
 
 // 0x0000000140BE0700
 // sub_0000000140BE0700 - 29 bytes
@@ -176,3 +188,15 @@
 
 // 0x0000000140BE0F30
 // sub_0000000140BE0F30 - 74 bytes
+
+// 0x0000000140BE12E0
+// sub_0000000140BE12E0 - 15 bytes
+
+// 0x0000000140BE1320
+// sub_0000000140BE1320 - 19 bytes
+
+// 0x0000000140BE1340
+// sub_0000000140BE1340 - 114 bytes
+
+// 0x0000000140BE13D0
+// sub_0000000140BE13D0 - 114 bytes

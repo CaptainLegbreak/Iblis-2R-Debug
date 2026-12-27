@@ -1,5 +1,5 @@
 // Source/Fog/SaveSystem/SaveContainer.cpp
-// D2R 91923 Debug - 23 functions, 4,293 bytes
+// D2R 91923 Debug - 26 functions, 4,650 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -7,7 +7,7 @@
 // sub_0000000141999910 - 270 bytes
 
 // 0x0000000141999A30
-// sub_0000000141999A30 - 482 bytes
+// GetSaveFile - 482 bytes
 
 // 0x0000000141999C20
 // sub_0000000141999C20 - 199 bytes
@@ -71,3 +71,12 @@
 
 // 0x000000014199B6D0
 // sub_000000014199B6D0 - 70 bytes
+
+// 0x000000014199B930
+// sub_000000014199B930 - 240 bytes
+
+// 0x000000014199BB50
+// sub_000000014199BB50 - 56 bytes
+
+// 0x000000014199BBA0
+// sub_000000014199BBA0 - 61 bytes

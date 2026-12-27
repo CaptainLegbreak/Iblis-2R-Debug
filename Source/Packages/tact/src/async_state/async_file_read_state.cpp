@@ -1,7 +1,13 @@
 // Source/Packages/tact/src/async_state/async_file_read_state.cpp
-// D2R 91923 Debug - 63 functions, 29,121 bytes
+// D2R 91923 Debug - 74 functions, 30,382 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143550D00
+// sub_0000000143550D00 - 126 bytes
+
+// 0x0000000143550D90
+// sub_0000000143550D90 - 54 bytes
 
 // 0x0000000143550DD0
 // sub_0000000143550DD0 - 285 bytes
@@ -191,3 +197,30 @@
 
 // 0x000000014355E9F0
 // sub_000000014355E9F0 - 48 bytes
+
+// 0x000000014355EE00
+// sub_000000014355EE00 - 146 bytes
+
+// 0x000000014355EEC0
+// sub_000000014355EEC0 - 146 bytes
+
+// 0x000000014355EFC0
+// sub_000000014355EFC0 - 188 bytes
+
+// 0x000000014355F170
+// sub_000000014355F170 - 44 bytes
+
+// 0x000000014355F210
+// sub_000000014355F210 - 15 bytes
+
+// 0x000000014355F330
+// sub_000000014355F330 - 18 bytes
+
+// 0x000000014355F3B0
+// sub_000000014355F3B0 - 115 bytes
+
+// 0x000000014355F520
+// sub_000000014355F520 - 67 bytes
+
+// 0x000000014355F730
+// sub_000000014355F730 - 342 bytes

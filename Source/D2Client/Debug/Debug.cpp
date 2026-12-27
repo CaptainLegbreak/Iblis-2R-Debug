@@ -1,7 +1,10 @@
 // Source/D2Client/Debug/Debug.cpp
-// D2R 91923 Debug - 17 functions, 4,046 bytes
+// D2R 91923 Debug - 22 functions, 6,690 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001404E6290
+// sub_00000001404E6290 - 99 bytes
 
 // 0x00000001404E6370
 // sub_00000001404E6370 - 476 bytes
@@ -53,3 +56,15 @@
 
 // 0x00000001404E8060
 // sub_00000001404E8060 - 80 bytes
+
+// 0x00000001404E8280
+// sub_00000001404E8280 - 979 bytes
+
+// 0x00000001404E8750
+// sub_00000001404E8750 - 1271 bytes
+
+// 0x00000001404E8D90
+// sub_00000001404E8D90 - 120 bytes
+
+// 0x00000001404E8E30
+// sub_00000001404E8E30 - 175 bytes

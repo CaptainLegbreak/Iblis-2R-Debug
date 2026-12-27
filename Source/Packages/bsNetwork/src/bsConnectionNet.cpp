@@ -1,7 +1,22 @@
 // Source/Packages/bsNetwork/src/bsConnectionNet.cpp
-// D2R 91923 Debug - 17 functions, 4,068 bytes
+// D2R 91923 Debug - 26 functions, 6,658 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000142A322A0
+// sub_0000000142A322A0 - 196 bytes
+
+// 0x0000000142A32370
+// sub_0000000142A32370 - 177 bytes
+
+// 0x0000000142A32430
+// sub_0000000142A32430 - 391 bytes
+
+// 0x0000000142A325C0
+// sub_0000000142A325C0 - 736 bytes
+
+// 0x0000000142A328B0
+// sub_0000000142A328B0 - 614 bytes
 
 // 0x0000000142A32B20
 // sub_0000000142A32B20 - 1263 bytes
@@ -53,3 +68,15 @@
 
 // 0x0000000142A34930
 // sub_0000000142A34930 - 84 bytes
+
+// 0x0000000142A351F0
+// sub_0000000142A351F0 - 66 bytes
+
+// 0x0000000142A35250
+// sub_0000000142A35250 - 204 bytes
+
+// 0x0000000142A35350
+// sub_0000000142A35350 - 180 bytes
+
+// 0x0000000142A35540
+// sub_0000000142A35540 - 26 bytes

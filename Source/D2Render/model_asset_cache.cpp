@@ -1,5 +1,5 @@
 // Source/D2Render/model_asset_cache.cpp
-// D2R 91923 Debug - 17 functions, 6,519 bytes
+// D2R 91923 Debug - 23 functions, 6,987 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -53,3 +53,21 @@
 
 // 0x0000000142FF7390
 // sub_0000000142FF7390 - 51 bytes
+
+// 0x0000000142FF78B0
+// sub_0000000142FF78B0 - 96 bytes
+
+// 0x0000000142FF7990
+// ModelAssetCache::GetCache - 33 bytes
+
+// 0x0000000142FF79C0
+// sub_0000000142FF79C0 - 17 bytes
+
+// 0x0000000142FF79E0
+// sub_0000000142FF79E0 - 158 bytes
+
+// 0x0000000142FF7D30
+// sub_0000000142FF7D30 - 119 bytes
+
+// 0x0000000142FF7E00
+// sub_0000000142FF7E00 - 45 bytes

@@ -1,19 +1,22 @@
 // Source/D2Common/Units/UnitFinds.cpp
-// D2R 91923 Debug - 6 functions, 2,958 bytes
+// D2R 91923 Debug - 7 functions, 3,205 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
+// 0x0000000140AE5DE0
+// UNITFINDS_AreUnitsInNeighboredRooms - 247 bytes
+
 // 0x0000000140AE5EE0
-// sub_0000000140AE5EE0 - 225 bytes
+// UNITFINDS_FindUnitInNeighboredRooms - 225 bytes
 
 // 0x0000000140AE5FD0
-// sub_0000000140AE5FD0 - 419 bytes
+// UnitFindNearestXY - 419 bytes
 
 // 0x0000000140AE6180
-// sub_0000000140AE6180 - 728 bytes
+// UNITFINDS_InitializeUnitFindData - 728 bytes
 
 // 0x0000000140AE6460
-// sub_0000000140AE6460 - 1175 bytes
+// UNITFINDS_TestUnit - 1175 bytes
 
 // 0x0000000140AE6900
 // sub_0000000140AE6900 - 172 bytes

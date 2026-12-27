@@ -1,5 +1,5 @@
 // Source/Packages/tact/src/patch/patch_manifest_binary_reader.cpp
-// D2R 91923 Debug - 12 functions, 6,682 bytes
+// D2R 91923 Debug - 14 functions, 6,939 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -38,3 +38,9 @@
 
 // 0x000000014356AB50
 // sub_000000014356AB50 - 88 bytes
+
+// 0x000000014356AD90
+// sub_000000014356AD90 - 161 bytes
+
+// 0x000000014356B010
+// sub_000000014356B010 - 96 bytes

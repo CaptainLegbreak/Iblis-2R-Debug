@@ -1,5 +1,5 @@
 // Source/BlizzardLibs/dll/client_sdk/src/upnp_helper.cpp
-// D2R 91923 Debug - 93 functions, 24,414 bytes
+// D2R 91923 Debug - 103 functions, 27,749 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -281,3 +281,33 @@
 
 // 0x00000001451F3670
 // sub_00000001451F3670 - 425 bytes
+
+// 0x00000001451F3890
+// sub_00000001451F3890 - 55 bytes
+
+// 0x00000001451F38E0
+// sub_00000001451F38E0 - 140 bytes
+
+// 0x00000001451F3990
+// sub_00000001451F3990 - 47 bytes
+
+// 0x00000001451F4B10
+// sub_00000001451F4B10 - 43 bytes
+
+// 0x00000001451F52C0
+// sub_00000001451F52C0 - 1053 bytes
+
+// 0x00000001451F5840
+// sub_00000001451F5840 - 37 bytes
+
+// 0x00000001451F5870
+// sub_00000001451F5870 - 875 bytes
+
+// 0x00000001451F7A60
+// sub_00000001451F7A60 - 88 bytes
+
+// 0x00000001451F7AD0
+// sub_00000001451F7AD0 - 875 bytes
+
+// 0x00000001451F7F80
+// sub_00000001451F7F80 - 122 bytes

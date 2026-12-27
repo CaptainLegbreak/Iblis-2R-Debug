@@ -1,7 +1,73 @@
 // Source/D2Game/Game/Game.cpp
-// D2R 91923 Debug - 135 functions, 22,562 bytes
+// D2R 91923 Debug - 178 functions, 32,642 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140B965E0
+// sub_0000000140B965E0 - 66 bytes
+
+// 0x0000000140B966C0
+// sub_0000000140B966C0 - 81 bytes
+
+// 0x0000000140B96720
+// sub_0000000140B96720 - 52 bytes
+
+// 0x0000000140B96760
+// sub_0000000140B96760 - 61 bytes
+
+// 0x0000000140B967B0
+// SrvProcessMsgs - 1089 bytes
+
+// 0x0000000140B96C00
+// SrvProcessAllGames - 228 bytes
+
+// 0x0000000140B96CF0
+// SrvSendAllMsgs - 359 bytes
+
+// 0x0000000140B96E60
+// SrvEndAllGames - 279 bytes
+
+// 0x0000000140B96FA0
+// sub_0000000140B96FA0 - 50 bytes
+
+// 0x0000000140B97010
+// sub_0000000140B97010 - 57 bytes
+
+// 0x0000000140B97060
+// GAME_CreateNewEmptyGame - 2923 bytes
+
+// 0x0000000140B97BE0
+// sub_0000000140B97BE0 - 87 bytes
+
+// 0x0000000140B97C40
+// sub_0000000140B97C40 - 28 bytes
+
+// 0x0000000140B97C70
+// sub_0000000140B97C70 - 95 bytes
+
+// 0x0000000140B97CE0
+// sub_0000000140B97CE0 - 141 bytes
+
+// 0x0000000140B97DB0
+// sub_0000000140B97DB0 - 205 bytes
+
+// 0x0000000140B97E90
+// sub_0000000140B97E90 - 228 bytes
+
+// 0x0000000140B97F80
+// sub_0000000140B97F80 - 1172 bytes
+
+// 0x0000000140B98420
+// sub_0000000140B98420 - 196 bytes
+
+// 0x0000000140B984F0
+// sub_0000000140B984F0 - 87 bytes
+
+// 0x0000000140B98550
+// sub_0000000140B98550 - 228 bytes
+
+// 0x0000000140B98640
+// sub_0000000140B98640 - 153 bytes
 
 // 0x0000000140B986E0
 // sub_0000000140B986E0 - 428 bytes
@@ -27,23 +93,20 @@
 // 0x0000000140B990B0
 // sub_0000000140B990B0 - 25 bytes
 
-// 0x0000000140B990E0
-// sub_0000000140B990E0 - 95 bytes
-
 // 0x0000000140B99150
-// sub_0000000140B99150 - 180 bytes
+// SrvSendActInit - 180 bytes
 
 // 0x0000000140B99210
-// sub_0000000140B99210 - 230 bytes
+// GameIterateClients - 230 bytes
 
 // 0x0000000140B99300
-// sub_0000000140B99300 - 96 bytes
+// GameHirelingCache_Insert - 96 bytes
 
 // 0x0000000140B99370
-// sub_0000000140B99370 - 89 bytes
+// GameHirelingCache_Find - 89 bytes
 
 // 0x0000000140B993D0
-// sub_0000000140B993D0 - 49 bytes
+// GameHirelingCache_Erase - 49 bytes
 
 // 0x0000000140B99410
 // sub_0000000140B99410 - 426 bytes
@@ -52,7 +115,7 @@
 // sub_0000000140B995C0 - 122 bytes
 
 // 0x0000000140B99640
-// sub_0000000140B99640 - 78 bytes
+// GameGetNextCastId - 78 bytes
 
 // 0x0000000140B996A0
 // sub_0000000140B996A0 - 48 bytes
@@ -61,7 +124,7 @@
 // sub_0000000140B996F0 - 59 bytes
 
 // 0x0000000140B99740
-// sub_0000000140B99740 - 139 bytes
+// GAME_ActivateRoom - 139 bytes
 
 // 0x0000000140B997E0
 // sub_0000000140B997E0 - 326 bytes
@@ -85,7 +148,7 @@
 // sub_0000000140B99C50 - 68 bytes
 
 // 0x0000000140B99CF0
-// sub_0000000140B99CF0 - 312 bytes
+// SrvPrint - 312 bytes
 
 // 0x0000000140B99E30
 // sub_0000000140B99E30 - 37 bytes
@@ -94,43 +157,43 @@
 // sub_0000000140B99E60 - 42 bytes
 
 // 0x0000000140B99E90
-// sub_0000000140B99E90 - 137 bytes
+// ClientEndGame - 137 bytes
 
 // 0x0000000140B99F20
 // sub_0000000140B99F20 - 62 bytes
 
 // 0x0000000140B99F70
-// sub_0000000140B99F70 - 115 bytes
+// GameOpenFromClientID - 115 bytes
 
 // 0x0000000140B99FF0
-// sub_0000000140B99FF0 - 105 bytes
+// GAME_LookupByHandleImpl - 105 bytes
 
 // 0x0000000140B9A060
-// sub_0000000140B9A060 - 472 bytes
+// GAME_GameTick - 472 bytes
 
 // 0x0000000140B9A240
 // sub_0000000140B9A240 - 89 bytes
 
 // 0x0000000140B9A2A0
-// sub_0000000140B9A2A0 - 471 bytes
+// SrvFreeGame - 471 bytes
 
 // 0x0000000140B9A480
-// sub_0000000140B9A480 - 377 bytes
+// GAME_DeleteGame - 377 bytes
 
 // 0x0000000140B9A600
 // sub_0000000140B9A600 - 145 bytes
 
 // 0x0000000140B9A6A0
-// sub_0000000140B9A6A0 - 102 bytes
+// GAME_IDToHandle - 102 bytes
 
 // 0x0000000140B9A750
-// sub_0000000140B9A750 - 136 bytes
+// GameSendRemoveClient - 136 bytes
 
 // 0x0000000140B9A7F0
 // sub_0000000140B9A7F0 - 71 bytes
 
 // 0x0000000140B9A840
-// sub_0000000140B9A840 - 464 bytes
+// sSendClientShare - 464 bytes
 
 // 0x0000000140B9AA40
 // sub_0000000140B9AA40 - 167 bytes
@@ -151,28 +214,28 @@
 // sub_0000000140B9ABF0 - 94 bytes
 
 // 0x0000000140B9AC60
-// sub_0000000140B9AC60 - 217 bytes
+// GameGetNextId - 217 bytes
 
 // 0x0000000140B9AD40
-// sub_0000000140B9AD40 - 122 bytes
+// SrvSendGameInit - 122 bytes
 
 // 0x0000000140B9ADC0
-// sub_0000000140B9ADC0 - 157 bytes
+// GAME_InitActs - 157 bytes
 
 // 0x0000000140B9AE70
-// sub_0000000140B9AE70 - 258 bytes
+// GAME_InitSeed - 258 bytes
 
 // 0x0000000140B9AF80
 // sub_0000000140B9AF80 - 311 bytes
 
 // 0x0000000140B9B0F0
-// sub_0000000140B9B0F0 - 471 bytes
+// SrvSendClients - 471 bytes
 
 // 0x0000000140B9B2D0
 // sub_0000000140B9B2D0 - 83 bytes
 
 // 0x0000000140B9B330
-// sub_0000000140B9B330 - 328 bytes
+// ClientSendSaveSection - 328 bytes
 
 // 0x0000000140B9B480
 // sub_0000000140B9B480 - 338 bytes
@@ -190,58 +253,58 @@
 // sub_0000000140B9B6A0 - 50 bytes
 
 // 0x0000000140B9B6E0
-// sub_0000000140B9B6E0 - 93 bytes
+// GAME_CompressRoomUnits - 93 bytes
 
 // 0x0000000140B9B750
-// sub_0000000140B9B750 - 79 bytes
+// GAME_PopulateRoom - 79 bytes
 
 // 0x0000000140B9B7B0
 // sub_0000000140B9B7B0 - 421 bytes
 
 // 0x0000000140B9B960
-// sub_0000000140B9B960 - 333 bytes
+// GAME_RemoveUntilableRooms - 333 bytes
 
 // 0x0000000140B9BAC0
-// sub_0000000140B9BAC0 - 175 bytes
+// GAME_FreeInactiveRooms - 175 bytes
 
 // 0x0000000140B9BB80
-// sub_0000000140B9BB80 - 114 bytes
+// GAME_DeleteInactiveItems - 114 bytes
 
 // 0x0000000140B9BC10
-// sub_0000000140B9BC10 - 215 bytes
+// sUpdateClientShares - 215 bytes
 
 // 0x0000000140B9BCF0
-// sub_0000000140B9BCF0 - 2050 bytes
+// SrvJoinAct - 2050 bytes
 
 // 0x0000000140B9C500
-// sub_0000000140B9C500 - 435 bytes
+// GAME_UpdateEnvironment - 435 bytes
 
 // 0x0000000140B9C6C0
-// sub_0000000140B9C6C0 - 276 bytes
+// GAME_ProcessTelemetryEvents - 276 bytes
 
 // 0x0000000140B9C7E0
-// sub_0000000140B9C7E0 - 204 bytes
+// GameUpdateClientPlayerData - 204 bytes
 
 // 0x0000000140B9C8C0
-// sub_0000000140B9C8C0 - 164 bytes
+// GAME_CountUnitsInLists - 164 bytes
 
 // 0x0000000140B9C9B0
 // sub_0000000140B9C9B0 - 361 bytes
 
 // 0x0000000140B9CB20
-// sub_0000000140B9CB20 - 276 bytes
+// GAME_GetPlayerDescription - 276 bytes
 
 // 0x0000000140B9CC40
 // sub_0000000140B9CC40 - 113 bytes
 
 // 0x0000000140B9CCC0
-// sub_0000000140B9CCC0 - 105 bytes
+// GAME_GetObjectDescription - 105 bytes
 
 // 0x0000000140B9CD30
-// sub_0000000140B9CD30 - 116 bytes
+// GAME_GetItemDescription - 116 bytes
 
 // 0x0000000140B9CDB0
-// sub_0000000140B9CDB0 - 45 bytes
+// GAME_GetMissileDescription - 45 bytes
 
 // 0x0000000140B9CDF0
 // sub_0000000140B9CDF0 - 340 bytes
@@ -331,7 +394,7 @@
 // sub_0000000140BA1140 - 187 bytes
 
 // 0x0000000140BA1230
-// sub_0000000140BA1230 - 99 bytes
+// EventTable_Construct - 99 bytes
 
 // 0x0000000140BA1900
 // sub_0000000140BA1900 - 34 bytes
@@ -391,7 +454,7 @@
 // sub_0000000140BA3A40 - 274 bytes
 
 // 0x0000000140BA3BA0
-// sub_0000000140BA3BA0 - 274 bytes
+// CreateNewGame - 274 bytes
 
 // 0x0000000140BA3D80
 // sub_0000000140BA3D80 - 15 bytes
@@ -407,3 +470,69 @@
 
 // 0x0000000140BA4880
 // sub_0000000140BA4880 - 428 bytes
+
+// 0x0000000140BA4D10
+// CleanupList_SetEntryResult - 139 bytes
+
+// 0x0000000140BA4EB0
+// sub_0000000140BA4EB0 - 59 bytes
+
+// 0x0000000140BA5150
+// sub_0000000140BA5150 - 178 bytes
+
+// 0x0000000140BA5250
+// sub_0000000140BA5250 - 92 bytes
+
+// 0x0000000140BA5350
+// sub_0000000140BA5350 - 56 bytes
+
+// 0x0000000140BA53F0
+// sub_0000000140BA53F0 - 46 bytes
+
+// 0x0000000140BA54F0
+// sub_0000000140BA54F0 - 92 bytes
+
+// 0x0000000140BA5570
+// sub_0000000140BA5570 - 381 bytes
+
+// 0x0000000140BA5750
+// sub_0000000140BA5750 - 381 bytes
+
+// 0x0000000140BA69F0
+// sub_0000000140BA69F0 - 191 bytes
+
+// 0x0000000140BA6F50
+// sub_0000000140BA6F50 - 73 bytes
+
+// 0x0000000140BA7010
+// sub_0000000140BA7010 - 73 bytes
+
+// 0x0000000140BA7130
+// sub_0000000140BA7130 - 226 bytes
+
+// 0x0000000140BA85F0
+// sub_0000000140BA85F0 - 20 bytes
+
+// 0x0000000140BA86A0
+// sub_0000000140BA86A0 - 21 bytes
+
+// 0x0000000140BA86C0
+// EventTable_slot2_GetInfo - 38 bytes
+
+// 0x0000000140BA8750
+// sub_0000000140BA8750 - 23 bytes
+
+// 0x0000000140BA8770
+// sub_0000000140BA8770 - 21 bytes
+
+// 0x0000000140BA8790
+// CleanupList_Front - 19 bytes
+
+// 0x0000000140BA93D0
+// CleanupList_PopFront - 84 bytes
+
+// 0x0000000140BA9EE0
+// sub_0000000140BA9EE0 - 51 bytes
+
+// 0x0000000140BAA210
+// sub_0000000140BAA210 - 46 bytes

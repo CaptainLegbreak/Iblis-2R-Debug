@@ -1,7 +1,10 @@
 // Source/Packages/tact/src/codec/codec_zlib.cpp
-// D2R 91923 Debug - 8 functions, 3,765 bytes
+// D2R 91923 Debug - 9 functions, 3,936 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001435CCB20
+// sub_00000001435CCB20 - 171 bytes
 
 // 0x00000001435CCBE0
 // sub_00000001435CCBE0 - 1134 bytes

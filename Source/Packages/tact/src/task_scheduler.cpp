@@ -1,5 +1,5 @@
 // Source/Packages/tact/src/task_scheduler.cpp
-// D2R 91923 Debug - 9 functions, 1,619 bytes
+// D2R 91923 Debug - 11 functions, 1,728 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -29,3 +29,9 @@
 
 // 0x000000014354FE00
 // sub_000000014354FE00 - 60 bytes
+
+// 0x0000000143550780
+// sub_0000000143550780 - 68 bytes
+
+// 0x00000001435507E0
+// sub_00000001435507E0 - 41 bytes

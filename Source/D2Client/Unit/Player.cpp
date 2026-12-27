@@ -1,7 +1,10 @@
 // Source/D2Client/Unit/Player.cpp
-// D2R 91923 Debug - 83 functions, 32,730 bytes
+// D2R 91923 Debug - 93 functions, 35,114 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014049F820
+// sub_000000014049F820 - 1308 bytes
 
 // 0x000000014049FD50
 // sub_000000014049FD50 - 565 bytes
@@ -16,7 +19,7 @@
 // sub_00000001404A00B0 - 127 bytes
 
 // 0x00000001404A0140
-// sub_00000001404A0140 - 270 bytes
+// PLAYER_IsInAuraRange - 270 bytes
 
 // 0x00000001404A0260
 // sub_00000001404A0260 - 119 bytes
@@ -46,10 +49,10 @@
 // sub_00000001404A0B50 - 431 bytes
 
 // 0x00000001404A0D10
-// sub_00000001404A0D10 - 803 bytes
+// PLAYER_InitClientPlayer - 803 bytes
 
 // 0x00000001404A1040
-// sub_00000001404A1040 - 476 bytes
+// PLAYER_FreeClientPlayer - 476 bytes
 
 // 0x00000001404A1230
 // sub_00000001404A1230 - 417 bytes
@@ -91,82 +94,82 @@
 // sub_00000001404A3520 - 89 bytes
 
 // 0x00000001404A3580
-// sub_00000001404A3580 - 302 bytes
+// PLAYER_UpdateRoomState - 302 bytes
 
 // 0x00000001404A36C0
 // sub_00000001404A36C0 - 294 bytes
 
 // 0x00000001404A37F0
-// sub_00000001404A37F0 - 222 bytes
+// PLAYER_PlaceOnFreeCoords - 222 bytes
 
 // 0x00000001404A38E0
 // sub_00000001404A38E0 - 311 bytes
 
 // 0x00000001404A3A20
-// sub_00000001404A3A20 - 49 bytes
+// PLAYER_ReleaseRoomLight - 49 bytes
 
 // 0x00000001404A3A60
-// sub_00000001404A3A60 - 127 bytes
+// PLAYER_ResetPlayerState - 127 bytes
 
 // 0x00000001404A3AF0
-// sub_00000001404A3AF0 - 101 bytes
+// PLAYER_RequestSkillString - 101 bytes
 
 // 0x00000001404A3B60
-// sub_00000001404A3B60 - 385 bytes
+// PLAYER_CheckSkillUse - 385 bytes
 
 // 0x00000001404A3CF0
-// sub_00000001404A3CF0 - 50 bytes
+// PLAYER_CheckCommandSkill - 50 bytes
 
 // 0x00000001404A3D30
-// sub_00000001404A3D30 - 194 bytes
+// PLAYER_RefreshSkillRef - 194 bytes
 
 // 0x00000001404A3E00
-// sub_00000001404A3E00 - 303 bytes
+// PLAYER_ReleaseUsedSkill - 303 bytes
 
 // 0x00000001404A3F70
 // sub_00000001404A3F70 - 93 bytes
 
 // 0x00000001404A3FE0
-// sub_00000001404A3FE0 - 1627 bytes
+// PLAYER_SendCommand - 1627 bytes
 
 // 0x00000001404A4650
-// sub_00000001404A4650 - 162 bytes
+// PLAYER_WalkTo - 162 bytes
 
 // 0x00000001404A4700
-// sub_00000001404A4700 - 612 bytes
+// PLAYER_OperateObject - 612 bytes
 
 // 0x00000001404A4970
-// sub_00000001404A4970 - 439 bytes
+// PLAYER_InteractWithTarget - 439 bytes
 
 // 0x00000001404A4B30
-// sub_00000001404A4B30 - 726 bytes
+// PLAYER_ApproachForAura - 726 bytes
 
 // 0x00000001404A4E30
-// sub_00000001404A4E30 - 739 bytes
+// PLAYER_UseSkillOnTarget - 739 bytes
 
 // 0x00000001404A5120
-// sub_00000001404A5120 - 116 bytes
+// PLAYER_IsPendingMode - 116 bytes
 
 // 0x00000001404A51A0
-// sub_00000001404A51A0 - 2862 bytes
+// PLAYER_InteractWithUnit - 2862 bytes
 
 // 0x00000001404A5CE0
-// sub_00000001404A5CE0 - 1154 bytes
+// PLAYER_PrepareCommand - 1154 bytes
 
 // 0x00000001404A6170
-// sub_00000001404A6170 - 243 bytes
+// PLAYER_ResumeWalk - 243 bytes
 
 // 0x00000001404A6270
-// sub_00000001404A6270 - 549 bytes
+// PLAYER_ClampTarget - 549 bytes
 
 // 0x00000001404A64A0
-// sub_00000001404A64A0 - 117 bytes
+// PLAYER_IsSkillFlagSet - 117 bytes
 
 // 0x00000001404A6520
-// sub_00000001404A6520 - 2374 bytes
+// PLAYER_ExecuteCommand - 2374 bytes
 
 // 0x00000001404A6E70
-// sub_00000001404A6E70 - 322 bytes
+// PLAYER_FilterCommandMessage - 322 bytes
 
 // 0x00000001404A7000
 // sub_00000001404A7000 - 241 bytes
@@ -178,7 +181,7 @@
 // sub_00000001404A7260 - 635 bytes
 
 // 0x00000001404A74F0
-// sub_00000001404A74F0 - 626 bytes
+// PLAYER_CmdLeftSkillMove - 626 bytes
 
 // 0x00000001404A7770
 // sub_00000001404A7770 - 36 bytes
@@ -217,7 +220,7 @@
 // sub_00000001404AA320 - 51 bytes
 
 // 0x00000001404AA3B0
-// sub_00000001404AA3B0 - 69 bytes
+// bcMax - 69 bytes
 
 // 0x00000001404AA420
 // sub_00000001404AA420 - 644 bytes
@@ -243,11 +246,38 @@
 // 0x00000001404AAEC0
 // sub_00000001404AAEC0 - 58 bytes
 
-// 0x00000001404AAF40
-// sub_00000001404AAF40 - 57 bytes
-
 // 0x00000001404AAF90
 // sub_00000001404AAF90 - 87 bytes
 
 // 0x00000001404AB1B0
 // sub_00000001404AB1B0 - 62 bytes
+
+// 0x00000001404ABDB0
+// sub_00000001404ABDB0 - 244 bytes
+
+// 0x00000001404ABF50
+// sub_00000001404ABF50 - 14 bytes
+
+// 0x00000001404AC0E0
+// sub_00000001404AC0E0 - 195 bytes
+
+// 0x00000001404AC1E0
+// sub_00000001404AC1E0 - 36 bytes
+
+// 0x00000001404AC2A0
+// sub_00000001404AC2A0 - 22 bytes
+
+// 0x00000001404AC2C0
+// sub_00000001404AC2C0 - 235 bytes
+
+// 0x00000001404AC6C0
+// sub_00000001404AC6C0 - 114 bytes
+
+// 0x00000001404AC7B0
+// sub_00000001404AC7B0 - 70 bytes
+
+// 0x00000001404ACA50
+// sub_00000001404ACA50 - 187 bytes
+
+// 0x00000001404ACD40
+// sub_00000001404ACD40 - 16 bytes

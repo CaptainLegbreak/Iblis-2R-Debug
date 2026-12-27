@@ -13,40 +13,40 @@
 // sub_0000000140F33F70 - 483 bytes
 
 // 0x0000000140F3BC10
-// sub_0000000140F3BC10 - 410 bytes
+// ACT3Q5_Callback00_NpcActivate - 410 bytes
 
 // 0x0000000140F3BDB0
-// sub_0000000140F3BDB0 - 205 bytes
+// ACT3Q5_Callback02_NpcDeactivate - 205 bytes
 
 // 0x0000000140F3BE90
-// sub_0000000140F3BE90 - 445 bytes
+// ACT3Q5_Callback03_ChangedLevel - 445 bytes
 
 // 0x0000000140F3C060
-// sub_0000000140F3C060 - 1234 bytes
+// ACT3Q5_Callback11_ScrollMessage - 1234 bytes
 
 // 0x0000000140F3C580
 // sub_0000000140F3C580 - 112 bytes
 
 // 0x0000000140F3C600
-// sub_0000000140F3C600 - 441 bytes
+// ACT3Q5_Callback13_PlayerStartedGame - 441 bytes
 
 // 0x0000000140F3C7C0
-// sub_0000000140F3C7C0 - 262 bytes
+// ACT3Q5_UnitIterate_SetPrimaryGoalDone - 262 bytes
 
 // 0x0000000140F3C8D0
-// sub_0000000140F3C8D0 - 123 bytes
+// ACT3Q5_UnitIterate_SetPrimaryGoalDoneForPartyMembers - 123 bytes
 
 // 0x0000000140F3C960
-// sub_0000000140F3C960 - 138 bytes
+// ACT3Q5_UnitIterate_SetCompletionFlag - 138 bytes
 
 // 0x0000000140F3C9F0
-// sub_0000000140F3C9F0 - 90 bytes
+// ACT3Q5_UnitIterate_AttachCompletionSound - 90 bytes
 
 // 0x0000000140F3CA50
-// sub_0000000140F3CA50 - 311 bytes
+// ACT3Q5_UnitIterate_DetermineFlailAndCubeDropCounts - 311 bytes
 
 // 0x0000000140F3CB90
-// sub_0000000140F3CB90 - 877 bytes
+// ACT3Q5_UnitIterate_DeleteKhalimItems - 877 bytes
 
 // 0x0000000140F3CF10
-// sub_0000000140F3CF10 - 924 bytes
+// ACT3Q5_Callback08_MonsterKilled - 924 bytes

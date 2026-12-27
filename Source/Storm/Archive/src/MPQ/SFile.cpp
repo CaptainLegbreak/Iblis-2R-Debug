@@ -1,25 +1,61 @@
 // Source/Storm/Archive/src/MPQ/SFile.cpp
-// D2R 91923 Debug - 144 functions, 53,472 bytes
+// D2R 91923 Debug - 166 functions, 56,218 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
+// 0x00000001434E9360
+// sub_00000001434E9360 - 102 bytes
+
+// 0x00000001434E93D0
+// sub_00000001434E93D0 - 153 bytes
+
+// 0x00000001434E9470
+// sub_00000001434E9470 - 93 bytes
+
+// 0x00000001434E9520
+// sub_00000001434E9520 - 146 bytes
+
+// 0x00000001434E95C0
+// sub_00000001434E95C0 - 166 bytes
+
+// 0x00000001434E9670
+// SFileStream::close - 72 bytes
+
+// 0x00000001434E96C0
+// sub_00000001434E96C0 - 89 bytes
+
+// 0x00000001434E9720
+// sub_00000001434E9720 - 46 bytes
+
+// 0x00000001434E9760
+// sub_00000001434E9760 - 122 bytes
+
+// 0x00000001434E97E0
+// sub_00000001434E97E0 - 237 bytes
+
+// 0x00000001434E98E0
+// sub_00000001434E98E0 - 172 bytes
+
+// 0x00000001434E99A0
+// sub_00000001434E99A0 - 378 bytes
+
 // 0x00000001434E9B20
-// sub_00000001434E9B20 - 3184 bytes
+// SFileAuthenticateArchive - 3184 bytes
 
 // 0x00000001434EA7A0
 // sub_00000001434EA7A0 - 1112 bytes
 
 // 0x00000001434EAC00
-// sub_00000001434EAC00 - 592 bytes
+// SFileCalcFileCrc - 592 bytes
 
 // 0x00000001434EAE60
-// sub_00000001434EAE60 - 161 bytes
+// SFileClearBlockTableMD5s - 161 bytes
 
 // 0x00000001434EAF10
-// sub_00000001434EAF10 - 378 bytes
+// SFileCloseArchive - 378 bytes
 
 // 0x00000001434EB090
-// sub_00000001434EB090 - 219 bytes
+// SFileCloseArchiveGroup - 219 bytes
 
 // 0x00000001434EB180
 // sub_00000001434EB180 - 567 bytes
@@ -43,7 +79,7 @@
 // sub_00000001434EB640 - 457 bytes
 
 // 0x00000001434EB810
-// sub_00000001434EB810 - 108 bytes
+// SFileFileIsDeleted - 108 bytes
 
 // 0x00000001434EB890
 // sub_00000001434EB890 - 208 bytes
@@ -61,10 +97,10 @@
 // sub_00000001434EBD10 - 295 bytes
 
 // 0x00000001434EBE40
-// sub_00000001434EBE40 - 199 bytes
+// SFileGetFileCrc - 199 bytes
 
 // 0x00000001434EBF10
-// sub_00000001434EBF10 - 441 bytes
+// SFileGetFileMD5 - 441 bytes
 
 // 0x00000001434EC0D0
 // sub_00000001434EC0D0 - 339 bytes
@@ -82,52 +118,52 @@
 // sub_00000001434EC5C0 - 216 bytes
 
 // 0x00000001434EC6A0
-// sub_00000001434EC6A0 - 86 bytes
+// SFileLoadFile - 86 bytes
 
 // 0x00000001434EC700
-// sub_00000001434EC700 - 91 bytes
+// SFileLoadFileEx - 91 bytes
 
 // 0x00000001434EC770
 // sub_00000001434EC770 - 624 bytes
 
 // 0x00000001434EC9F0
-// sub_00000001434EC9F0 - 69 bytes
+// SFileOpenArchive - 69 bytes
 
 // 0x00000001434ECA40
-// sub_00000001434ECA40 - 1315 bytes
+// SFileOpenArchiveEx - 1315 bytes
 
 // 0x00000001434ECF70
-// sub_00000001434ECF70 - 805 bytes
+// SFileOpenPathAsArchive - 805 bytes
 
 // 0x00000001434ED2A0
 // sub_00000001434ED2A0 - 44 bytes
 
 // 0x00000001434ED2E0
-// sub_00000001434ED2E0 - 81 bytes
+// SFileOpenFileAsArchive - 81 bytes
 
 // 0x00000001434ED340
 // sub_00000001434ED340 - 1254 bytes
 
 // 0x00000001434ED830
-// sub_00000001434ED830 - 423 bytes
+// SFileOpenStreamAsArchive - 423 bytes
 
 // 0x00000001434ED9E0
-// sub_00000001434ED9E0 - 1575 bytes
+// SFileOpenFileEx - 1575 bytes
 
 // 0x00000001434EE010
-// sub_00000001434EE010 - 81 bytes
+// SFileReadFile - 81 bytes
 
 // 0x00000001434EE070
-// sub_00000001434EE070 - 82 bytes
+// SFileReadFileEx - 82 bytes
 
 // 0x00000001434EE0D0
-// sub_00000001434EE0D0 - 3903 bytes
+// SFileReadFileEx2 - 3903 bytes
 
 // 0x00000001434EF020
 // sub_00000001434EF020 - 50 bytes
 
 // 0x00000001434EF060
-// sub_00000001434EF060 - 459 bytes
+// SFileSetBasePath - 459 bytes
 
 // 0x00000001434EF240
 // sub_00000001434EF240 - 155 bytes
@@ -139,7 +175,7 @@
 // sub_00000001434EF3A0 - 215 bytes
 
 // 0x00000001434EF480
-// sub_00000001434EF480 - 811 bytes
+// SFileSetFilePointer - 811 bytes
 
 // 0x00000001434EF7C0
 // sub_00000001434EF7C0 - 152 bytes
@@ -148,7 +184,7 @@
 // sub_00000001434EF860 - 109 bytes
 
 // 0x00000001434EF8E0
-// sub_00000001434EF8E0 - 102 bytes
+// SFileGetLocale - 102 bytes
 
 // 0x00000001434EF950
 // sub_00000001434EF950 - 108 bytes
@@ -184,13 +220,13 @@
 // sub_00000001434F0220 - 145 bytes
 
 // 0x00000001434F02C0
-// sub_00000001434F02C0 - 709 bytes
+// SFileDestroy - 709 bytes
 
 // 0x00000001434F0590
-// sub_00000001434F0590 - 188 bytes
+// SFileStatic::InitializeHashSource - 188 bytes
 
 // 0x00000001434F0660
-// sub_00000001434F0660 - 74 bytes
+// SFileStatic::CreateCdThread - 74 bytes
 
 // 0x00000001434F06B0
 // sub_00000001434F06B0 - 240 bytes
@@ -250,7 +286,7 @@
 // sub_00000001434F20F0 - 458 bytes
 
 // 0x00000001434F22C0
-// sub_00000001434F22C0 - 188 bytes
+// ReadFileUnbuffered - 188 bytes
 
 // 0x00000001434F2390
 // sub_00000001434F2390 - 51 bytes
@@ -434,3 +470,33 @@
 
 // 0x00000001434FC8C0
 // sub_00000001434FC8C0 - 69 bytes
+
+// 0x00000001434FD070
+// sub_00000001434FD070 - 73 bytes
+
+// 0x00000001434FD1F0
+// sub_00000001434FD1F0 - 93 bytes
+
+// 0x00000001434FD310
+// sub_00000001434FD310 - 70 bytes
+
+// 0x00000001434FD370
+// sub_00000001434FD370 - 73 bytes
+
+// 0x00000001434FD520
+// sub_00000001434FD520 - 15 bytes
+
+// 0x00000001434FDC30
+// sub_00000001434FDC30 - 138 bytes
+
+// 0x00000001434FDCE0
+// sub_00000001434FDCE0 - 138 bytes
+
+// 0x00000001434FDD90
+// sub_00000001434FDD90 - 138 bytes
+
+// 0x00000001434FE2A0
+// IORefcount::Release - 133 bytes
+
+// 0x00000001434FE350
+// sub_00000001434FE350 - 99 bytes

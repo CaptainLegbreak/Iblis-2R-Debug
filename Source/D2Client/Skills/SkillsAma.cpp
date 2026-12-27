@@ -28,10 +28,10 @@
 // sub_0000000140898BE0 - 1176 bytes
 
 // 0x0000000140899080
-// sub_0000000140899080 - 863 bytes
+// SKILLSAMA_CltDoRepeatAttack - 863 bytes
 
 // 0x00000001408993F0
-// sub_00000001408993F0 - 683 bytes
+// SKILLDESC_CreateMissileAtTarget - 683 bytes
 
 // 0x00000001408996B0
 // sub_00000001408996B0 - 105 bytes

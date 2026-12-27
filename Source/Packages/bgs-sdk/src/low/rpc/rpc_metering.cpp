@@ -1,7 +1,34 @@
 // Source/Packages/bgs-sdk/src/low/rpc/rpc_metering.cpp
-// D2R 91923 Debug - 7 functions, 2,828 bytes
+// D2R 91923 Debug - 19 functions, 5,432 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000144B144E0
+// sub_0000000144B144E0 - 447 bytes
+
+// 0x0000000144B146B0
+// sub_0000000144B146B0 - 841 bytes
+
+// 0x0000000144B14A30
+// Metering::IsQueueable - 47 bytes
+
+// 0x0000000144B14A70
+// sub_0000000144B14A70 - 178 bytes
+
+// 0x0000000144B14B30
+// sub_0000000144B14B30 - 92 bytes
+
+// 0x0000000144B14BA0
+// sub_0000000144B14BA0 - 61 bytes
+
+// 0x0000000144B14BF0
+// sub_0000000144B14BF0 - 345 bytes
+
+// 0x0000000144B14D50
+// sub_0000000144B14D50 - 224 bytes
+
+// 0x0000000144B14E40
+// sub_0000000144B14E40 - 324 bytes
 
 // 0x0000000144B14F90
 // sub_0000000144B14F90 - 396 bytes
@@ -23,3 +50,12 @@
 
 // 0x0000000144B16980
 // sub_0000000144B16980 - 132 bytes
+
+// 0x0000000144B16B30
+// sub_0000000144B16B30 - 15 bytes
+
+// 0x0000000144B16B80
+// sub_0000000144B16B80 - 15 bytes
+
+// 0x0000000144B16BA0
+// sub_0000000144B16BA0 - 15 bytes

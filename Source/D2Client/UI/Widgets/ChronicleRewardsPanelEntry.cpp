@@ -1,7 +1,10 @@
 // Source/D2Client/UI/Widgets/ChronicleRewardsPanelEntry.cpp
-// D2R 91923 Debug - 14 functions, 4,814 bytes
+// D2R 91923 Debug - 19 functions, 5,695 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143EF1160
+// sub_0000000143EF1160 - 616 bytes
 
 // 0x0000000143EF14C0
 // sub_0000000143EF14C0 - 925 bytes
@@ -44,3 +47,15 @@
 
 // 0x0000000143EF32D0
 // sub_0000000143EF32D0 - 184 bytes
+
+// 0x0000000143EF3630
+// sub_0000000143EF3630 - 84 bytes
+
+// 0x0000000143EF36F0
+// sub_0000000143EF36F0 - 88 bytes
+
+// 0x0000000143EF3760
+// sub_0000000143EF3760 - 50 bytes
+
+// 0x0000000143EF37A0
+// sub_0000000143EF37A0 - 43 bytes

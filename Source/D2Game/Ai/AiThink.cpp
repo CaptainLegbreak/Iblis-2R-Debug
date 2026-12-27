@@ -1,5 +1,5 @@
 // Source/D2Game/Ai/AiThink.cpp
-// D2R 91923 Debug - 24 functions, 7,552 bytes
+// D2R 91923 Debug - 28 functions, 8,025 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -10,7 +10,7 @@
 // sub_0000000140CC00A0 - 1136 bytes
 
 // 0x0000000140CC0520
-// sub_0000000140CC0520 - 110 bytes
+// AITHINK_SetAiControlParams - 110 bytes
 
 // 0x0000000140CC05C0
 // sub_0000000140CC05C0 - 77 bytes
@@ -21,14 +21,11 @@
 // 0x0000000140CC0680
 // sub_0000000140CC0680 - 181 bytes
 
-// 0x0000000140CC0760
-// sub_0000000140CC0760 - 70 bytes
-
 // 0x0000000140CC07B0
 // sub_0000000140CC07B0 - 335 bytes
 
 // 0x0000000140CC0910
-// sub_0000000140CC0910 - 78 bytes
+// AITHINK_CanUnitSwitchAi - 78 bytes
 
 // 0x0000000140CC0970
 // sub_0000000140CC0970 - 59 bytes
@@ -46,25 +43,25 @@
 // sub_0000000140CC0B40 - 370 bytes
 
 // 0x0000000140CC0CC0
-// sub_0000000140CC0CC0 - 403 bytes
+// AITHINK_TryOpenNearbyDoor - 403 bytes
 
 // 0x0000000140CC0E60
-// sub_0000000140CC0E60 - 413 bytes
+// D2GAME_AICORE_MinionLeash - 413 bytes
 
 // 0x0000000140CC1010
-// sub_0000000140CC1010 - 135 bytes
+// AITHINK_CheckAiTickPreconditions - 135 bytes
 
 // 0x0000000140CC10A0
 // sub_0000000140CC10A0 - 592 bytes
 
 // 0x0000000140CC1300
-// sub_0000000140CC1300 - 287 bytes
+// AITHINK_TryBossTauntOnSight - 287 bytes
 
 // 0x0000000140CC1430
-// sub_0000000140CC1430 - 864 bytes
+// AITHINK_TryTeleportAway - 864 bytes
 
 // 0x0000000140CC17A0
-// sub_0000000140CC17A0 - 652 bytes
+// AITHINK_HandleMonsterAiPreActions - 652 bytes
 
 // 0x0000000140CC2AE0
 // sub_0000000140CC2AE0 - 214 bytes
@@ -74,3 +71,18 @@
 
 // 0x0000000140CC2F70
 // sub_0000000140CC2F70 - 76 bytes
+
+// 0x0000000140CC35E0
+// sub_0000000140CC35E0 - 165 bytes
+
+// 0x0000000140CC37F0
+// sub_0000000140CC37F0 - 66 bytes
+
+// 0x0000000140CC3850
+// sub_0000000140CC3850 - 79 bytes
+
+// 0x0000000140CC39D0
+// sub_0000000140CC39D0 - 96 bytes
+
+// 0x0000000140CC40F0
+// sub_0000000140CC40F0 - 137 bytes

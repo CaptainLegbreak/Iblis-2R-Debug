@@ -1,0 +1,28 @@
+// Source/D2Common/Path/PathWF.cpp
+// D2R 91923 Debug - 8 functions, 6,299 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140B7D300
+// sub_0000000140B7D300 - 990 bytes
+
+// 0x0000000140B7D6F0
+// sub_0000000140B7D6F0 - 66 bytes
+
+// 0x0000000140B7D740
+// sub_0000000140B7D740 - 1065 bytes
+
+// 0x0000000140B7DB70
+// sub_0000000140B7DB70 - 83 bytes
+
+// 0x0000000140B7DBD0
+// sub_0000000140B7DBD0 - 1366 bytes
+
+// 0x0000000140B7E180
+// sub_0000000140B7E180 - 246 bytes
+
+// 0x0000000140B7E280
+// sub_0000000140B7E280 - 1918 bytes
+
+// 0x0000000140B7EA10
+// sub_0000000140B7EA10 - 565 bytes

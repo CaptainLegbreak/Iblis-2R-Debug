@@ -1,0 +1,34 @@
+// Source/D2Client/Unit/CUnitEvent.cpp
+// D2R 91923 Debug - 10 functions, 2,195 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014063C0B0
+// sub_000000014063C0B0 - 173 bytes
+
+// 0x000000014063C170
+// sub_000000014063C170 - 298 bytes
+
+// 0x000000014063C2A0
+// sub_000000014063C2A0 - 299 bytes
+
+// 0x000000014063C3E0
+// sub_000000014063C3E0 - 234 bytes
+
+// 0x000000014063C4D0
+// sub_000000014063C4D0 - 43 bytes
+
+// 0x000000014063C510
+// sub_000000014063C510 - 121 bytes
+
+// 0x000000014063C590
+// sub_000000014063C590 - 201 bytes
+
+// 0x000000014063C660
+// sub_000000014063C660 - 302 bytes
+
+// 0x000000014063E500
+// sub_000000014063E500 - 381 bytes
+
+// 0x000000014063F6D0
+// sub_000000014063F6D0 - 143 bytes

@@ -1,5 +1,5 @@
 // Source/D2Client/UI/Widgets/BeltWidget.cpp
-// D2R 91923 Debug - 38 functions, 15,115 bytes
+// D2R 91923 Debug - 40 functions, 15,283 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -116,3 +116,9 @@
 
 // 0x0000000140727C70
 // sub_0000000140727C70 - 70 bytes
+
+// 0x0000000140727EA0
+// sub_0000000140727EA0 - 84 bytes
+
+// 0x0000000140727F10
+// sub_0000000140727F10 - 84 bytes

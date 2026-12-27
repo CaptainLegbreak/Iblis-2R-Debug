@@ -1,7 +1,13 @@
 // Source/D2Game/Player/PlrModes.cpp
-// D2R 91923 Debug - 56 functions, 25,029 bytes
+// D2R 91923 Debug - 57 functions, 25,612 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140BE5510
+// sub_0000000140BE5510 - 231 bytes
+
+// 0x0000000140BE5600
+// PLRMODE_ChangeModeToCoords - 501 bytes
 
 // 0x0000000140BE5800
 // sub_0000000140BE5800 - 1079 bytes
@@ -24,14 +30,11 @@
 // 0x0000000140BE7C70
 // sub_0000000140BE7C70 - 134 bytes
 
-// 0x0000000140BE7D00
-// sub_0000000140BE7D00 - 149 bytes
-
 // 0x0000000140BE7DA0
 // sub_0000000140BE7DA0 - 536 bytes
 
 // 0x0000000140BE7FC0
-// sub_0000000140BE7FC0 - 66 bytes
+// PLRMODE_IsEndAnimDue - 66 bytes
 
 // 0x0000000140BE8010
 // sub_0000000140BE8010 - 416 bytes
@@ -40,13 +43,13 @@
 // sub_0000000140BE81C0 - 1509 bytes
 
 // 0x0000000140BE87B0
-// sub_0000000140BE87B0 - 137 bytes
+// PLRMODE_StartXY_Neutral - 137 bytes
 
 // 0x0000000140BE8840
-// sub_0000000140BE8840 - 26 bytes
+// PLRMODE_ModeCheck_Death - 26 bytes
 
 // 0x0000000140BE8880
-// sub_0000000140BE8880 - 374 bytes
+// PLRMODE_StartMovement - 374 bytes
 
 // 0x0000000140BE8A00
 // sub_0000000140BE8A00 - 237 bytes
@@ -58,19 +61,19 @@
 // sub_0000000140BE8BA0 - 666 bytes
 
 // 0x0000000140BE8E40
-// sub_0000000140BE8E40 - 560 bytes
+// PLRMODE_DrainRunStamina - 560 bytes
 
 // 0x0000000140BE9080
-// sub_0000000140BE9080 - 516 bytes
+// PlayerTrackMovement_SamplePosition - 516 bytes
 
 // 0x0000000140BE9290
-// sub_0000000140BE9290 - 167 bytes
+// PLRMODE_FinalizeDeath - 167 bytes
 
 // 0x0000000140BE9340
-// sub_0000000140BE9340 - 307 bytes
+// SUNITDMG_DropCorpseGold - 307 bytes
 
 // 0x0000000140BE9480
-// sub_0000000140BE9480 - 155 bytes
+// PLRMODE_IsOtherPlayerOrMinion - 155 bytes
 
 // 0x0000000140BE9530
 // sub_0000000140BE9530 - 50 bytes
@@ -79,43 +82,43 @@
 // sub_0000000140BE9570 - 441 bytes
 
 // 0x0000000140BE9730
-// sub_0000000140BE9730 - 264 bytes
+// PLRMODE_StartXY_Dead - 264 bytes
 
 // 0x0000000140BE9840
-// sub_0000000140BE9840 - 154 bytes
+// PLRMODE_StartXY_Block - 154 bytes
 
 // 0x0000000140BE99A0
-// sub_0000000140BE99A0 - 147 bytes
+// PLRMODE_StartXY_AttackCastThrowKickSpecialSequence - 147 bytes
 
 // 0x0000000140BE9A40
-// sub_0000000140BE9A40 - 178 bytes
+// PLRMODE_StartID_AttackCastThrowKickSpecialSequence - 178 bytes
 
 // 0x0000000140BE9B00
-// sub_0000000140BE9B00 - 1210 bytes
+// sRestoreWeapon - 1210 bytes
 
 // 0x0000000140BE9FC0
-// sub_0000000140BE9FC0 - 213 bytes
+// PLRMODE_SaveActiveSkills - 213 bytes
 
 // 0x0000000140BEA0A0
-// sub_0000000140BEA0A0 - 259 bytes
+// PLRMODE_RestoreWeaponSkills - 259 bytes
 
 // 0x0000000140BEA1B0
-// sub_0000000140BEA1B0 - 270 bytes
+// PLRMODE_UpdateSkill - 270 bytes
 
 // 0x0000000140BEA2D0
-// sub_0000000140BEA2D0 - 308 bytes
+// EVENTS_StaminaRegen - 308 bytes
 
 // 0x0000000140BEA410
-// sub_0000000140BEA410 - 348 bytes
+// EVENTS_HpRegen - 348 bytes
 
 // 0x0000000140BEA580
-// sub_0000000140BEA580 - 530 bytes
+// EVENTS_ManaRegen - 530 bytes
 
 // 0x0000000140BEA7A0
-// sub_0000000140BEA7A0 - 58 bytes
+// PLRMODE_EventUpdateStatListsExpiration - 58 bytes
 
 // 0x0000000140BEA7E0
-// sub_0000000140BEA7E0 - 204 bytes
+// D2GAME_EVENTS_StatRegen - 204 bytes
 
 // 0x0000000140BEA8C0
 // sub_0000000140BEA8C0 - 500 bytes
@@ -127,7 +130,7 @@
 // sub_0000000140BEABD0 - 174 bytes
 
 // 0x0000000140BEAC90
-// sub_0000000140BEAC90 - 121 bytes
+// PLRMODE_EventSynchronizePartyAndPets - 121 bytes
 
 // 0x0000000140BEC3C0
 // sub_0000000140BEC3C0 - 311 bytes

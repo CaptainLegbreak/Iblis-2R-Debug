@@ -1,5 +1,5 @@
 // Source/Packages/bgs-sdk/src/low/service/presence/rich_presence.cpp
-// D2R 91923 Debug - 4 functions, 3,846 bytes
+// D2R 91923 Debug - 11 functions, 4,745 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -14,3 +14,24 @@
 
 // 0x0000000144A53720
 // sub_0000000144A53720 - 1238 bytes
+
+// 0x0000000144A54350
+// sub_0000000144A54350 - 124 bytes
+
+// 0x0000000144A543F0
+// sub_0000000144A543F0 - 155 bytes
+
+// 0x0000000144A544C0
+// sub_0000000144A544C0 - 191 bytes
+
+// 0x0000000144A54EA0
+// sub_0000000144A54EA0 - 100 bytes
+
+// 0x0000000144A55FC0
+// sub_0000000144A55FC0 - 83 bytes
+
+// 0x0000000144A56120
+// sub_0000000144A56120 - 191 bytes
+
+// 0x0000000144A56BF0
+// sub_0000000144A56BF0 - 55 bytes

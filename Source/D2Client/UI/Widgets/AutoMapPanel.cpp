@@ -1,0 +1,40 @@
+// Source/D2Client/UI/Widgets/AutoMapPanel.cpp
+// D2R 91923 Debug - 12 functions, 5,725 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143F74790
+// sub_0000000143F74790 - 761 bytes
+
+// 0x0000000143F74AB0
+// sub_0000000143F74AB0 - 510 bytes
+
+// 0x0000000143F74CC0
+// sub_0000000143F74CC0 - 46 bytes
+
+// 0x0000000143F74D00
+// AutoMapPanel::Draw - 719 bytes
+
+// 0x0000000143F74FE0
+// sub_0000000143F74FE0 - 2548 bytes
+
+// 0x0000000143F75A00
+// sub_0000000143F75A00 - 360 bytes
+
+// 0x0000000143F76280
+// sub_0000000143F76280 - 349 bytes
+
+// 0x0000000143F76480
+// sub_0000000143F76480 - 117 bytes
+
+// 0x0000000143F76580
+// sub_0000000143F76580 - 61 bytes
+
+// 0x0000000143F76610
+// sub_0000000143F76610 - 82 bytes
+
+// 0x0000000143F767B0
+// sub_0000000143F767B0 - 84 bytes
+
+// 0x0000000143F76870
+// sub_0000000143F76870 - 88 bytes

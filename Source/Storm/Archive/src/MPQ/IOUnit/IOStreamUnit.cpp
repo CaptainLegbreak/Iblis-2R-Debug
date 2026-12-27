@@ -4,4 +4,4 @@
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
 // 0x000000014351D080
-// sub_000000014351D080 - 161 bytes
+// IOStreamUnit::Create - 161 bytes

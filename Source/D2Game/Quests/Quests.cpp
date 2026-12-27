@@ -16,16 +16,16 @@
 // sub_0000000140D9B420 - 223 bytes
 
 // 0x0000000140D9B510
-// sub_0000000140D9B510 - 622 bytes
+// GAME_InitQuestManager - 622 bytes
 
 // 0x0000000140D9B790
-// sub_0000000140D9B790 - 230 bytes
+// GameFree_QuestControl - 230 bytes
 
 // 0x0000000140D9B880
 // sub_0000000140D9B880 - 296 bytes
 
 // 0x0000000140D9B9B0
-// sub_0000000140D9B9B0 - 154 bytes
+// QUESTS_SetGoldenBirdSpawn - 154 bytes
 
 // 0x0000000140D9BA50
 // sub_0000000140D9BA50 - 77 bytes
@@ -94,7 +94,7 @@
 // sub_0000000140D9D6F0 - 1112 bytes
 
 // 0x0000000140D9DB50
-// sub_0000000140D9DB50 - 364 bytes
+// QUESTS_CreateChainRecord - 364 bytes
 
 // 0x0000000140D9DCD0
 // sub_0000000140D9DCD0 - 97 bytes
@@ -145,7 +145,7 @@
 // sub_0000000140D9F480 - 212 bytes
 
 // 0x0000000140D9F560
-// sub_0000000140D9F560 - 246 bytes
+// QUESTS_InitScrollTextChain - 246 bytes
 
 // 0x0000000140D9F660
 // sub_0000000140D9F660 - 166 bytes
@@ -160,13 +160,13 @@
 // sub_0000000140D9F8A0 - 304 bytes
 
 // 0x0000000140D9F9E0
-// sub_0000000140D9F9E0 - 72 bytes
+// QUESTS_DebugOutput - 72 bytes
 
 // 0x0000000140D9FA30
 // sub_0000000140D9FA30 - 1216 bytes
 
 // 0x0000000140D9FF00
-// sub_0000000140D9FF00 - 1068 bytes
+// QUESTS_CreateItem - 1068 bytes
 
 // 0x0000000140DA0340
 // sub_0000000140DA0340 - 191 bytes
@@ -175,16 +175,16 @@
 // sub_0000000140DA0410 - 169 bytes
 
 // 0x0000000140DA04C0
-// sub_0000000140DA04C0 - 472 bytes
+// QUESTS_StatusCyclerEx - 472 bytes
 
 // 0x0000000140DA06A0
 // sub_0000000140DA06A0 - 150 bytes
 
 // 0x0000000140DA07C0
-// sub_0000000140DA07C0 - 144 bytes
+// QUESTS_AddPlayerGUID - 144 bytes
 
 // 0x0000000140DA0860
-// sub_0000000140DA0860 - 167 bytes
+// QUESTS_FastRemovePlayerGUID - 167 bytes
 
 // 0x0000000140DA0910
 // sub_0000000140DA0910 - 18 bytes
@@ -193,46 +193,46 @@
 // sub_0000000140DA0930 - 20 bytes
 
 // 0x0000000140DA0950
-// sub_0000000140DA0950 - 81 bytes
+// QUESTS_QuickCheckPlayerGUID - 81 bytes
 
 // 0x0000000140DA09B0
 // sub_0000000140DA09B0 - 258 bytes
 
 // 0x0000000140DA0AC0
-// sub_0000000140DA0AC0 - 85 bytes
+// QUESTS_CheckPlayerGUID - 85 bytes
 
 // 0x0000000140DA0B20
-// sub_0000000140DA0B20 - 88 bytes
+// QUESTS_QuickRemovePlayerGUID - 88 bytes
 
 // 0x0000000140DA0B80
-// sub_0000000140DA0B80 - 178 bytes
+// QUESTS_RemovePlayerGUID - 178 bytes
 
 // 0x0000000140DA0C40
-// sub_0000000140DA0C40 - 762 bytes
+// QUESTS_GetFreePosition - 762 bytes
 
 // 0x0000000140DA0F40
-// sub_0000000140DA0F40 - 141 bytes
+// QUESTS_RemoveItemFromRoom - 141 bytes
 
 // 0x0000000140DA0FE0
-// sub_0000000140DA0FE0 - 87 bytes
+// QUESTS_UpdatePlayerFlags - 87 bytes
 
 // 0x0000000140DA1040
-// sub_0000000140DA1040 - 99 bytes
+// QUESTS_GetGlobalSeed - 99 bytes
 
 // 0x0000000140DA10B0
-// sub_0000000140DA10B0 - 187 bytes
+// QUESTS_SendScrollMessage - 187 bytes
 
 // 0x0000000140DA1180
-// sub_0000000140DA1180 - 70 bytes
+// QUESTS_TriggerFX - 70 bytes
 
 // 0x0000000140DA11D0
-// sub_0000000140DA11D0 - 212 bytes
+// QUESTS_NPCActivateSpeeches - 212 bytes
 
 // 0x0000000140DA12B0
-// sub_0000000140DA12B0 - 317 bytes
+// QUESTS_SetObjectSelection - 317 bytes
 
 // 0x0000000140DA1420
-// sub_0000000140DA1420 - 953 bytes
+// QUESTS_SpawnCriticalMonster - 953 bytes
 
 // 0x0000000140DA17E0
 // sub_0000000140DA17E0 - 255 bytes

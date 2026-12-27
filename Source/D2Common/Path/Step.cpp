@@ -1,7 +1,40 @@
 // Source/D2Common/Path/Step.cpp
-// D2R 91923 Debug - 25 functions, 12,488 bytes
+// D2R 91923 Debug - 36 functions, 15,194 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140A651C0
+// sub_0000000140A651C0 - 670 bytes
+
+// 0x0000000140A65470
+// PathStepVisual - 314 bytes
+
+// 0x0000000140A655B0
+// sub_0000000140A655B0 - 104 bytes
+
+// 0x0000000140A65620
+// sub_0000000140A65620 - 96 bytes
+
+// 0x0000000140A65690
+// sub_0000000140A65690 - 104 bytes
+
+// 0x0000000140A65700
+// sub_0000000140A65700 - 433 bytes
+
+// 0x0000000140A658C0
+// sub_0000000140A658C0 - 85 bytes
+
+// 0x0000000140A65920
+// sub_0000000140A65920 - 72 bytes
+
+// 0x0000000140A65970
+// sub_0000000140A65970 - 319 bytes
+
+// 0x0000000140A65AC0
+// sub_0000000140A65AC0 - 179 bytes
+
+// 0x0000000140A65B80
+// sub_0000000140A65B80 - 330 bytes
 
 // 0x0000000140A65CD0
 // sub_0000000140A65CD0 - 1260 bytes

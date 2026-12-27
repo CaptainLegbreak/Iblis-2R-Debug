@@ -1,7 +1,22 @@
 // Source/D2Client/UI/Widgets/ImbueItemsPanel.cpp
-// D2R 91923 Debug - 11 functions, 1,632 bytes
+// D2R 91923 Debug - 17 functions, 5,754 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001406972D0
+// sub_00000001406972D0 - 762 bytes
+
+// 0x00000001406975D0
+// sub_00000001406975D0 - 2558 bytes
+
+// 0x0000000140697FE0
+// sub_0000000140697FE0 - 606 bytes
+
+// 0x0000000140698250
+// sub_0000000140698250 - 57 bytes
+
+// 0x0000000140698380
+// ImbueItemsPanel::GetImbueItem - 55 bytes
 
 // 0x00000001406983C0
 // sub_00000001406983C0 - 280 bytes
@@ -35,3 +50,6 @@
 
 // 0x0000000140699610
 // sub_0000000140699610 - 64 bytes
+
+// 0x00000001406997F0
+// sub_00000001406997F0 - 84 bytes

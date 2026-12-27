@@ -1,7 +1,34 @@
 // Source/D2BackendServices/NetworkState/Requests/FriendInfoRequest.cpp
-// D2R 91923 Debug - 1 functions, 441 bytes
+// D2R 91923 Debug - 10 functions, 1,389 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
+// 0x0000000143E01DD0
+// sub_0000000143E01DD0 - 240 bytes
+
 // 0x0000000143E01ED0
 // sub_0000000143E01ED0 - 441 bytes
+
+// 0x0000000143E02710
+// sub_0000000143E02710 - 148 bytes
+
+// 0x0000000143E028A0
+// sub_0000000143E028A0 - 110 bytes
+
+// 0x0000000143E02AF0
+// sub_0000000143E02AF0 - 122 bytes
+
+// 0x0000000143E02D30
+// sub_0000000143E02D30 - 77 bytes
+
+// 0x0000000143E02DF0
+// sub_0000000143E02DF0 - 206 bytes
+
+// 0x0000000143E03750
+// sub_0000000143E03750 - 15 bytes
+
+// 0x0000000143E03770
+// sub_0000000143E03770 - 15 bytes
+
+// 0x0000000143E03790
+// sub_0000000143E03790 - 15 bytes

@@ -1,0 +1,31 @@
+// Source/D2Launch/Widgets/TitleScreenHDPanel.cpp
+// D2R 91923 Debug - 9 functions, 4,327 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143FED950
+// sub_0000000143FED950 - 84 bytes
+
+// 0x0000000143FED9B0
+// sub_0000000143FED9B0 - 403 bytes
+
+// 0x0000000143FEDB50
+// sub_0000000143FEDB50 - 374 bytes
+
+// 0x0000000143FEDCD0
+// sub_0000000143FEDCD0 - 725 bytes
+
+// 0x0000000143FEDFB0
+// sub_0000000143FEDFB0 - 136 bytes
+
+// 0x0000000143FEE040
+// sub_0000000143FEE040 - 211 bytes
+
+// 0x0000000143FEE120
+// sub_0000000143FEE120 - 2126 bytes
+
+// 0x0000000143FEE980
+// sub_0000000143FEE980 - 106 bytes
+
+// 0x0000000143FEFDA0
+// sub_0000000143FEFDA0 - 162 bytes

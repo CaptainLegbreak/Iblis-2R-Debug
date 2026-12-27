@@ -1,16 +1,43 @@
 // Source/D2Client/Game/Roster.cpp
-// D2R 91923 Debug - 84 functions, 15,741 bytes
+// D2R 91923 Debug - 93 functions, 16,332 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014050AF10
+// sub_000000014050AF10 - 119 bytes
+
+// 0x000000014050AF90
+// sub_000000014050AF90 - 100 bytes
+
+// 0x000000014050B020
+// sub_000000014050B020 - 92 bytes
+
+// 0x000000014050B090
+// sub_000000014050B090 - 95 bytes
+
+// 0x000000014050B100
+// sub_000000014050B100 - 42 bytes
+
+// 0x000000014050B130
+// sub_000000014050B130 - 42 bytes
+
+// 0x000000014050B160
+// sub_000000014050B160 - 41 bytes
+
+// 0x000000014050B190
+// ROSTER_FindRosterUnitById - 32 bytes
+
+// 0x000000014050B1F0
+// sub_000000014050B1F0 - 28 bytes
 
 // 0x000000014050B250
 // sub_000000014050B250 - 156 bytes
 
 // 0x000000014050B300
-// sub_000000014050B300 - 139 bytes
+// ROSTER_GetEntryIndex - 139 bytes
 
 // 0x000000014050B3A0
-// sub_000000014050B3A0 - 90 bytes
+// ROSTER_LookupPartyNumber - 90 bytes
 
 // 0x000000014050B400
 // sub_000000014050B400 - 104 bytes
@@ -22,10 +49,10 @@
 // sub_000000014050B4E0 - 158 bytes
 
 // 0x000000014050B590
-// sub_000000014050B590 - 113 bytes
+// ROSTER_TestHostileFlag - 113 bytes
 
 // 0x000000014050B610
-// sub_000000014050B610 - 44 bytes
+// ROSTER_GetPartyFlags - 44 bytes
 
 // 0x000000014050B650
 // sub_000000014050B650 - 148 bytes
@@ -37,16 +64,16 @@
 // sub_000000014050B940 - 560 bytes
 
 // 0x000000014050BB80
-// sub_000000014050BB80 - 290 bytes
+// ROSTER_ToggleHostile - 290 bytes
 
 // 0x000000014050BCB0
 // sub_000000014050BCB0 - 37 bytes
 
 // 0x000000014050BCE0
-// sub_000000014050BCE0 - 150 bytes
+// ROSTER_IsHostileRelation - 150 bytes
 
 // 0x000000014050BD80
-// sub_000000014050BD80 - 44 bytes
+// ROSTER_GetRecordUnitId - 44 bytes
 
 // 0x000000014050BDC0
 // sub_000000014050BDC0 - 47 bytes
@@ -55,16 +82,16 @@
 // sub_000000014050BE00 - 78 bytes
 
 // 0x000000014050BE60
-// sub_000000014050BE60 - 92 bytes
+// ROSTER_GetPosition - 92 bytes
 
 // 0x000000014050BED0
-// sub_000000014050BED0 - 41 bytes
+// ROSTER_GetLevelId - 41 bytes
 
 // 0x000000014050BF00
 // sub_000000014050BF00 - 87 bytes
 
 // 0x000000014050BF60
-// sub_000000014050BF60 - 276 bytes
+// ROSTER_GetUnitName - 276 bytes
 
 // 0x000000014050C080
 // sub_000000014050C080 - 13 bytes
@@ -88,19 +115,19 @@
 // sub_000000014050C3F0 - 387 bytes
 
 // 0x000000014050C580
-// sub_000000014050C580 - 400 bytes
+// ROSTER_SetPvpFlags - 400 bytes
 
 // 0x000000014050C720
-// sub_000000014050C720 - 316 bytes
+// ROSTER_AddCorpse - 316 bytes
 
 // 0x000000014050C870
-// sub_000000014050C870 - 174 bytes
+// ROSTER_DropCorpseEntry - 174 bytes
 
 // 0x000000014050C930
-// sub_000000014050C930 - 96 bytes
+// ROSTER_CanLoot - 96 bytes
 
 // 0x000000014050C9A0
-// sub_000000014050C9A0 - 108 bytes
+// ROSTER_IsSameParty - 108 bytes
 
 // 0x000000014050CA20
 // sub_000000014050CA20 - 146 bytes
@@ -118,13 +145,13 @@
 // sub_000000014050CC70 - 128 bytes
 
 // 0x000000014050CD00
-// sub_000000014050CD00 - 79 bytes
+// ROSTER_IsMaleClass - 79 bytes
 
 // 0x000000014050CD60
-// sub_000000014050CD60 - 52 bytes
+// ROSTER_SetPartyLife - 52 bytes
 
 // 0x000000014050CDA0
-// sub_000000014050CDA0 - 101 bytes
+// ROSTER_GetOtherPartyLife - 101 bytes
 
 // 0x000000014050CE10
 // sub_000000014050CE10 - 333 bytes
@@ -154,7 +181,7 @@
 // sub_000000014050DE40 - 68 bytes
 
 // 0x000000014050DE90
-// sub_000000014050DE90 - 306 bytes
+// RosterLinkTownPortal - 306 bytes
 
 // 0x000000014050DFD0
 // sub_000000014050DFD0 - 138 bytes

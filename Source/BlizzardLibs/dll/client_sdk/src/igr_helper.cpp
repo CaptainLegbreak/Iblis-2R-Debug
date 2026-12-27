@@ -1,7 +1,13 @@
 // Source/BlizzardLibs/dll/client_sdk/src/igr_helper.cpp
-// D2R 91923 Debug - 12 functions, 3,540 bytes
+// D2R 91923 Debug - 15 functions, 4,709 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001451FFF50
+// sub_00000001451FFF50 - 976 bytes
+
+// 0x0000000145200330
+// sub_0000000145200330 - 116 bytes
 
 // 0x00000001452003B0
 // sub_00000001452003B0 - 957 bytes
@@ -38,3 +44,6 @@
 
 // 0x00000001452031E0
 // sub_00000001452031E0 - 358 bytes
+
+// 0x0000000145203440
+// sub_0000000145203440 - 77 bytes

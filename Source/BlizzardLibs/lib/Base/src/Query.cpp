@@ -1,5 +1,5 @@
 // Source/BlizzardLibs/lib/Base/src/Query.cpp
-// D2R 91923 Debug - 4 functions, 1,581 bytes
+// D2R 91923 Debug - 17 functions, 4,151 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -14,3 +14,42 @@
 
 // 0x000000014504EC40
 // sub_000000014504EC40 - 473 bytes
+
+// 0x000000014504EE20
+// sub_000000014504EE20 - 128 bytes
+
+// 0x000000014504EEB0
+// sub_000000014504EEB0 - 20 bytes
+
+// 0x000000014504EED0
+// sub_000000014504EED0 - 97 bytes
+
+// 0x000000014504EF40
+// sub_000000014504EF40 - 553 bytes
+
+// 0x000000014504F6B0
+// sub_000000014504F6B0 - 234 bytes
+
+// 0x00000001450504A0
+// sub_00000001450504A0 - 66 bytes
+
+// 0x0000000145050BD0
+// sub_0000000145050BD0 - 286 bytes
+
+// 0x0000000145051570
+// sub_0000000145051570 - 156 bytes
+
+// 0x0000000145051F30
+// sub_0000000145051F30 - 97 bytes
+
+// 0x0000000145051FB0
+// sub_0000000145051FB0 - 476 bytes
+
+// 0x0000000145052360
+// sub_0000000145052360 - 200 bytes
+
+// 0x0000000145052460
+// sub_0000000145052460 - 104 bytes
+
+// 0x0000000145052770
+// sub_0000000145052770 - 153 bytes

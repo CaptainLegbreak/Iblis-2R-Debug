@@ -1,64 +1,118 @@
 // Source/D2Common/Drlg/Maze.cpp
-// D2R 91923 Debug - 32 functions, 13,233 bytes
+// D2R 91923 Debug - 50 functions, 21,335 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140B59F90
+// sub_0000000140B59F90 - 169 bytes
+
+// 0x0000000140B5A040
+// sub_0000000140B5A040 - 2360 bytes
+
+// 0x0000000140B5A980
+// sub_0000000140B5A980 - 132 bytes
+
+// 0x0000000140B5AA10
+// sub_0000000140B5AA10 - 173 bytes
+
+// 0x0000000140B5AAD0
+// sub_0000000140B5AAD0 - 64 bytes
+
+// 0x0000000140B5AB20
+// sub_0000000140B5AB20 - 880 bytes
+
+// 0x0000000140B5AEA0
+// sub_0000000140B5AEA0 - 135 bytes
+
+// 0x0000000140B5AF30
+// sub_0000000140B5AF30 - 326 bytes
+
+// 0x0000000140B5B080
+// sub_0000000140B5B080 - 252 bytes
+
+// 0x0000000140B5B190
+// sub_0000000140B5B190 - 1256 bytes
+
+// 0x0000000140B5B680
+// DRLGMAZE_ReplaceRoomPreset - 279 bytes
+
+// 0x0000000140B5B7A0
+// DRLGMAZE_MergeMazeRooms - 412 bytes
+
+// 0x0000000140B5B950
+// sub_0000000140B5B950 - 332 bytes
+
+// 0x0000000140B5BAB0
+// DRLGMAZE_InitRoomFixedPreset - 277 bytes
+
+// 0x0000000140B5BBD0
+// sub_0000000140B5BBD0 - 267 bytes
+
+// 0x0000000140B5BCF0
+// DRLGMAZE_AddSpecialPreset - 208 bytes
+
+// 0x0000000140B5BDD0
+// sub_0000000140B5BDD0 - 475 bytes
+
+// 0x0000000140B5BFC0
+// sub_0000000140B5BFC0 - 105 bytes
 
 // 0x0000000140B5C030
 // sub_0000000140B5C030 - 381 bytes
 
 // 0x0000000140B5C1C0
-// sub_0000000140B5C1C0 - 407 bytes
+// DRLGMAZE_FillBlankMazeSpaces - 407 bytes
 
 // 0x0000000140B5C360
-// sub_0000000140B5C360 - 394 bytes
+// DRLGMAZE_PlaceAct5LavaPresets - 394 bytes
 
 // 0x0000000140B5C4F0
 // sub_0000000140B5C4F0 - 457 bytes
 
 // 0x0000000140B5C6C0
-// sub_0000000140B5C6C0 - 410 bytes
+// DRLGMAZE_PlaceAct2TombPrev_Act5BaalPrev - 410 bytes
 
 // 0x0000000140B5C860
 // sub_0000000140B5C860 - 1353 bytes
 
 // 0x0000000140B5CDB0
-// sub_0000000140B5CDB0 - 239 bytes
+// DRLGMAZE_CheckIfMayPlaceAdjacentPresetRoom - 239 bytes
 
 // 0x0000000140B5CEB0
-// sub_0000000140B5CEB0 - 121 bytes
+// DRLGMAZE_GetFreeLocationForRoomSouth - 121 bytes
 
 // 0x0000000140B5CF30
-// sub_0000000140B5CF30 - 118 bytes
+// DRLGMAZE_GetFreeLocationForRoomEast - 118 bytes
 
 // 0x0000000140B5CFB0
-// sub_0000000140B5CFB0 - 121 bytes
+// DRLGMAZE_GetFreeLocationForRoomWest - 121 bytes
 
 // 0x0000000140B5D030
-// sub_0000000140B5D030 - 121 bytes
+// DRLGMAZE_GetFreeLocationForRoomNorth - 121 bytes
 
 // 0x0000000140B5D0B0
-// sub_0000000140B5D0B0 - 229 bytes
+// DRLGMAZE_ScanReplaceSpecialPreset - 229 bytes
 
 // 0x0000000140B5D1A0
-// sub_0000000140B5D1A0 - 316 bytes
+// DRLGMAZE_PlaceAct1CaveStuff - 316 bytes
 
 // 0x0000000140B5D2F0
-// sub_0000000140B5D2F0 - 301 bytes
+// DRLGMAZE_PlaceAct1CryptStuff - 301 bytes
 
 // 0x0000000140B5D430
-// sub_0000000140B5D430 - 316 bytes
+// DRLGMAZE_PlaceAct1JailStuff - 316 bytes
 
 // 0x0000000140B5D580
-// sub_0000000140B5D580 - 154 bytes
+// DRLGMAZE_PlaceAct1CatacombsStuff - 154 bytes
 
 // 0x0000000140B5D620
-// sub_0000000140B5D620 - 1043 bytes
+// DRLGMAZE_ScanReplaceSpecialAct2SewersPresets - 1043 bytes
 
 // 0x0000000140B5DA40
-// sub_0000000140B5DA40 - 941 bytes
+// DRLGMAZE_PlaceAct2TombStuff - 941 bytes
 
 // 0x0000000140B5DE00
-// sub_0000000140B5DE00 - 248 bytes
+// DRLGMAZE_PlaceAct2LairStuff - 248 bytes
 
 // 0x0000000140B5DF00
 // sub_0000000140B5DF00 - 96 bytes
@@ -70,31 +124,31 @@
 // sub_0000000140B5E010 - 140 bytes
 
 // 0x0000000140B5E0B0
-// sub_0000000140B5E0B0 - 256 bytes
+// DRLGMAZE_PlaceAct3MephistoStuff - 256 bytes
 
 // 0x0000000140B5E1C0
-// sub_0000000140B5E1C0 - 212 bytes
+// DRLGMAZE_PlaceAct5TempleStuff - 212 bytes
 
 // 0x0000000140B5E2A0
-// sub_0000000140B5E2A0 - 144 bytes
+// DRLGMAZE_PlaceAct5BaalStuff - 144 bytes
 
 // 0x0000000140B5E340
-// sub_0000000140B5E340 - 1294 bytes
+// DRLGMAZE_PlaceAct1Barracks - 1294 bytes
 
 // 0x0000000140B5E860
-// sub_0000000140B5E860 - 761 bytes
+// DRLGMAZE_PlaceAct4Lava - 761 bytes
 
 // 0x0000000140B5EB60
-// sub_0000000140B5EB60 - 310 bytes
+// DRLGMAZE_PlaceAct5IceStuff - 310 bytes
 
 // 0x0000000140B5ECA0
-// sub_0000000140B5ECA0 - 900 bytes
+// DRLGMAZE_RollAct_1_2_3_BasicPresets - 900 bytes
 
 // 0x0000000140B5F030
 // sub_0000000140B5F030 - 724 bytes
 
 // 0x0000000140B5F310
-// sub_0000000140B5F310 - 424 bytes
+// DRLGMAZE_BuildRoomPresetArea - 424 bytes
 
 // 0x0000000140B5F4C0
-// sub_0000000140B5F4C0 - 162 bytes
+// DRLGMAZE_RollBasicPresets - 162 bytes

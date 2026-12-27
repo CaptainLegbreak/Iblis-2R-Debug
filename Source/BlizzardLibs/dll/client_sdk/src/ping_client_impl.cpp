@@ -1,5 +1,5 @@
 // Source/BlizzardLibs/dll/client_sdk/src/ping_client_impl.cpp
-// D2R 91923 Debug - 39 functions, 13,558 bytes
+// D2R 91923 Debug - 44 functions, 13,991 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -119,3 +119,18 @@
 
 // 0x00000001452DD690
 // sub_00000001452DD690 - 247 bytes
+
+// 0x00000001452DD850
+// sub_00000001452DD850 - 83 bytes
+
+// 0x00000001452DD8C0
+// sub_00000001452DD8C0 - 83 bytes
+
+// 0x00000001452DD930
+// sub_00000001452DD930 - 27 bytes
+
+// 0x00000001452DDA70
+// sub_00000001452DDA70 - 49 bytes
+
+// 0x00000001452DE430
+// sub_00000001452DE430 - 191 bytes

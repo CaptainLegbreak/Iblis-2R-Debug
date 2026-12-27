@@ -1,7 +1,13 @@
 // Source/Packages/casc/src/dynamic/lru.cpp
-// D2R 91923 Debug - 51 functions, 16,634 bytes
+// D2R 91923 Debug - 55 functions, 17,532 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001436478A0
+// sub_00000001436478A0 - 275 bytes
+
+// 0x00000001436479C0
+// sub_00000001436479C0 - 175 bytes
 
 // 0x0000000143647A80
 // sub_0000000143647A80 - 669 bytes
@@ -155,3 +161,9 @@
 
 // 0x000000014364E350
 // sub_000000014364E350 - 66 bytes
+
+// 0x000000014364E4B0
+// sub_000000014364E4B0 - 66 bytes
+
+// 0x000000014364EA20
+// sub_000000014364EA20 - 382 bytes

@@ -1,7 +1,16 @@
 // Source/D2BackendServices/ClientGenericResourceService.cpp
-// D2R 91923 Debug - 26 functions, 8,225 bytes
+// D2R 91923 Debug - 35 functions, 11,738 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143CB9000
+// sub_0000000143CB9000 - 680 bytes
+
+// 0x0000000143CB92B0
+// sub_0000000143CB92B0 - 784 bytes
+
+// 0x0000000143CB95D0
+// sub_0000000143CB95D0 - 155 bytes
 
 // 0x0000000143CB9680
 // sub_0000000143CB9680 - 180 bytes
@@ -31,7 +40,7 @@
 // sub_0000000143CBA7F0 - 502 bytes
 
 // 0x0000000143CBA9F0
-// sub_0000000143CBA9F0 - 286 bytes
+// RegisterResourceCallback - 286 bytes
 
 // 0x0000000143CBAB20
 // sub_0000000143CBAB20 - 378 bytes
@@ -80,3 +89,21 @@
 
 // 0x0000000143CC04E0
 // sub_0000000143CC04E0 - 274 bytes
+
+// 0x0000000143CC0C50
+// sub_0000000143CC0C50 - 375 bytes
+
+// 0x0000000143CC11D0
+// sub_0000000143CC11D0 - 455 bytes
+
+// 0x0000000143CC14D0
+// sub_0000000143CC14D0 - 499 bytes
+
+// 0x0000000143CC1780
+// sub_0000000143CC1780 - 434 bytes
+
+// 0x0000000143CC2670
+// sub_0000000143CC2670 - 76 bytes
+
+// 0x0000000143CC2F30
+// sub_0000000143CC2F30 - 55 bytes

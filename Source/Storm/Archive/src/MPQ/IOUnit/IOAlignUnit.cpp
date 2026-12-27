@@ -4,10 +4,10 @@
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
 // 0x0000000143516080
-// sub_0000000143516080 - 338 bytes
+// IOAlignUnit::Create - 338 bytes
 
 // 0x00000001435161E0
-// sub_00000001435161E0 - 1173 bytes
+// IOAlignUnit::Read - 1173 bytes
 
 // 0x0000000143516680
 // sub_0000000143516680 - 1049 bytes
@@ -46,7 +46,7 @@
 // sub_00000001435175F0 - 99 bytes
 
 // 0x0000000143517660
-// sub_0000000143517660 - 96 bytes
+// IOAlignUnit::DumpCacheState - 96 bytes
 
 // 0x0000000143517CF0
 // sub_0000000143517CF0 - 961 bytes

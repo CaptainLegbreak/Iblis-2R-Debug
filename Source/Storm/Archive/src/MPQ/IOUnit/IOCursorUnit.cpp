@@ -4,4 +4,4 @@
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
 // 0x000000014351A930
-// sub_000000014351A930 - 120 bytes
+// IOCursorUnit::Create - 120 bytes

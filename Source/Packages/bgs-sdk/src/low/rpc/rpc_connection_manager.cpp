@@ -1,5 +1,5 @@
 // Source/Packages/bgs-sdk/src/low/rpc/rpc_connection_manager.cpp
-// D2R 91923 Debug - 13 functions, 5,943 bytes
+// D2R 91923 Debug - 14 functions, 6,208 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -41,3 +41,6 @@
 
 // 0x0000000144ADE360
 // sub_0000000144ADE360 - 462 bytes
+
+// 0x0000000144ADE540
+// sub_0000000144ADE540 - 265 bytes

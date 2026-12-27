@@ -1,0 +1,67 @@
+// Source/Packages/bc/src/file.win32.cpp
+// D2R 91923 Debug - 21 functions, 5,662 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001437906D0
+// sub_00000001437906D0 - 185 bytes
+
+// 0x0000000143790790
+// sub_0000000143790790 - 230 bytes
+
+// 0x0000000143790880
+// sub_0000000143790880 - 283 bytes
+
+// 0x00000001437909B0
+// sub_00000001437909B0 - 316 bytes
+
+// 0x0000000143790B00
+// sub_0000000143790B00 - 486 bytes
+
+// 0x0000000143790CF0
+// bcGetFileAttributes - 466 bytes
+
+// 0x0000000143790ED0
+// bcGetFilePath - 264 bytes
+
+// 0x0000000143790FE0
+// sub_0000000143790FE0 - 336 bytes
+
+// 0x0000000143791140
+// sub_0000000143791140 - 676 bytes
+
+// 0x0000000143791430
+// bcCloseFile - 51 bytes
+
+// 0x00000001437914B0
+// sub_00000001437914B0 - 662 bytes
+
+// 0x0000000143791750
+// bcGetFilePos - 58 bytes
+
+// 0x0000000143791790
+// bcSetFilePos - 87 bytes
+
+// 0x00000001437917F0
+// bcReadFile - 163 bytes
+
+// 0x00000001437918A0
+// sub_00000001437918A0 - 189 bytes
+
+// 0x0000000143791970
+// bcWriteFile - 122 bytes
+
+// 0x00000001437919F0
+// sub_00000001437919F0 - 178 bytes
+
+// 0x0000000143791AB0
+// bcFlushFile - 61 bytes
+
+// 0x0000000143791B00
+// sub_0000000143791B00 - 377 bytes
+
+// 0x0000000143791C80
+// sub_0000000143791C80 - 429 bytes
+
+// 0x00000001437926C0
+// sub_00000001437926C0 - 43 bytes

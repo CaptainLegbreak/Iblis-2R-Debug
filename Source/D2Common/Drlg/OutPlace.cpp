@@ -1,7 +1,40 @@
 // Source/D2Common/Drlg/OutPlace.cpp
-// D2R 91923 Debug - 25 functions, 19,941 bytes
+// D2R 91923 Debug - 36 functions, 26,111 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140B660F0
+// sub_0000000140B660F0 - 152 bytes
+
+// 0x0000000140B66190
+// sub_0000000140B66190 - 266 bytes
+
+// 0x0000000140B662A0
+// DRLGOUTPLACE_PlaceAct1245OutdoorBorders - 2183 bytes
+
+// 0x0000000140B66B30
+// DRLGOUTDOORS_GetCornerPresetId - 237 bytes
+
+// 0x0000000140B66C30
+// sub_0000000140B66C30 - 222 bytes
+
+// 0x0000000140B66D20
+// DRLGOUTPLACE_SetBlankBorderGridCells - 632 bytes
+
+// 0x0000000140B66FA0
+// sub_0000000140B66FA0 - 127 bytes
+
+// 0x0000000140B67030
+// DRLGOUTPLACE_Place - 454 bytes
+
+// 0x0000000140B67200
+// DRLGOUTPLACE_PlaceCoordBeside - 451 bytes
+
+// 0x0000000140B673D0
+// sub_0000000140B673D0 - 1188 bytes
+
+// 0x0000000140B67880
+// DRLGOUTPLACE_PlaceAtLevelDefOffset - 258 bytes
 
 // 0x0000000140B67990
 // sub_0000000140B67990 - 405 bytes
@@ -28,46 +61,46 @@
 // sub_0000000140B68850 - 387 bytes
 
 // 0x0000000140B689E0
-// sub_0000000140B689E0 - 434 bytes
+// DRLGOUTPLACE_LinkAct1Wilderness - 434 bytes
 
 // 0x0000000140B68BA0
-// sub_0000000140B68BA0 - 386 bytes
+// DRLGOUTPLACE_LinkAct1Monastery - 386 bytes
 
 // 0x0000000140B68D30
 // sub_0000000140B68D30 - 148 bytes
 
 // 0x0000000140B69050
-// sub_0000000140B69050 - 422 bytes
+// DRLGOUTPLACE_SetAct1OutdoorFlags - 422 bytes
 
 // 0x0000000140B69200
-// sub_0000000140B69200 - 2041 bytes
+// DRLGOUTPLACE_InitLevelLinks - 2041 bytes
 
 // 0x0000000140B69A00
 // sub_0000000140B69A00 - 262 bytes
 
 // 0x0000000140B69B10
-// sub_0000000140B69B10 - 260 bytes
+// DRLGOUTPLACE_AddOrthToLevel - 260 bytes
 
 // 0x0000000140B69C20
 // sub_0000000140B69C20 - 254 bytes
 
 // 0x0000000140B69D30
-// sub_0000000140B69D30 - 127 bytes
+// DRLGOUTPLACE_CreateAct1LevelConnections - 127 bytes
 
 // 0x0000000140B69DC0
-// sub_0000000140B69DC0 - 121 bytes
+// DRLGOUTPLACE_CreateAct2LevelConnections - 121 bytes
 
 // 0x0000000140B69E40
-// sub_0000000140B69E40 - 284 bytes
+// DRLGOUTPLACE_OffsetByDirection - 284 bytes
 
 // 0x0000000140B69F70
 // sub_0000000140B69F70 - 76 bytes
 
 // 0x0000000140B69FD0
-// sub_0000000140B69FD0 - 9826 bytes
+// DRLG_GenerateJungles - 9826 bytes
 
 // 0x0000000140B6C640
-// sub_0000000140B6C640 - 435 bytes
+// DRLGOUTPLACE_PlaceKurastLevels - 435 bytes
 
 // 0x0000000140B6C800
 // sub_0000000140B6C800 - 380 bytes
@@ -76,4 +109,4 @@
 // sub_0000000140B6C990 - 183 bytes
 
 // 0x0000000140B6CA50
-// sub_0000000140B6CA50 - 232 bytes
+// DRLGOUTPLACE_CreateAct5LevelConnections - 232 bytes

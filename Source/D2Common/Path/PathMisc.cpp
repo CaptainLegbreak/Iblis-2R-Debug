@@ -1,13 +1,34 @@
 // Source/D2Common/Path/PathMisc.cpp
-// D2R 91923 Debug - 36 functions, 22,362 bytes
+// D2R 91923 Debug - 45 functions, 25,062 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140AD21D0
+// sub_0000000140AD21D0 - 1164 bytes
+
+// 0x0000000140AD2670
+// sub_0000000140AD2670 - 50 bytes
+
+// 0x0000000140AD26B0
+// sub_0000000140AD26B0 - 192 bytes
+
+// 0x0000000140AD2780
+// sub_0000000140AD2780 - 317 bytes
+
+// 0x0000000140AD28D0
+// sub_0000000140AD28D0 - 173 bytes
+
+// 0x0000000140AD2990
+// sub_0000000140AD2990 - 98 bytes
+
+// 0x0000000140AD2A00
+// PATH_Knockback_Server - 464 bytes
 
 // 0x0000000140AD2BE0
 // sub_0000000140AD2BE0 - 711 bytes
 
 // 0x0000000140AD2EB0
-// sub_0000000140AD2EB0 - 343 bytes
+// PATH_ComputePathBlessedHammer - 343 bytes
 
 // 0x0000000140AD3010
 // sub_0000000140AD3010 - 62 bytes
@@ -67,10 +88,10 @@
 // sub_0000000140AD5DB0 - 3371 bytes
 
 // 0x0000000140AD6AF0
-// sub_0000000140AD6AF0 - 217 bytes
+// PATH_GetScaledDirectionVector - 217 bytes
 
 // 0x0000000140AD6BD0
-// sub_0000000140AD6BD0 - 178 bytes
+// PATH_TraceSegment - 178 bytes
 
 // 0x0000000140AD6C90
 // sub_0000000140AD6C90 - 110 bytes
@@ -110,3 +131,9 @@
 
 // 0x0000000140ADA410
 // sub_0000000140ADA410 - 443 bytes
+
+// 0x0000000140ADA700
+// sub_0000000140ADA700 - 154 bytes
+
+// 0x0000000140ADAC10
+// sub_0000000140ADAC10 - 88 bytes

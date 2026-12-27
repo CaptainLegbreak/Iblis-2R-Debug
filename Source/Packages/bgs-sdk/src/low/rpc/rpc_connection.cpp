@@ -76,7 +76,7 @@
 // sub_0000000144AC4130 - 232 bytes
 
 // 0x0000000144AC4220
-// sub_0000000144AC4220 - 52 bytes
+// tact::VFSOverlayImpl::AttachmentIterator::IsLink - 52 bytes
 
 // 0x0000000144AC4260
 // sub_0000000144AC4260 - 181 bytes

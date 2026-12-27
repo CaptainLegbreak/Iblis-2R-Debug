@@ -1,5 +1,5 @@
 // Source/D2Game/Player/PlrSave2.cpp
-// D2R 91923 Debug - 82 functions, 47,020 bytes
+// D2R 91923 Debug - 88 functions, 47,832 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -10,61 +10,61 @@
 // sub_0000000140DC6EB0 - 13 bytes
 
 // 0x0000000140DC6ED0
-// sub_0000000140DC6ED0 - 664 bytes
+// PlrSave2_SerializeHireling - 664 bytes
 
 // 0x0000000140DC7170
 // sub_0000000140DC7170 - 357 bytes
 
 // 0x0000000140DC72E0
-// sub_0000000140DC72E0 - 667 bytes
+// PlrSave2_CreateHirelingUnit - 667 bytes
 
 // 0x0000000140DC7590
 // sub_0000000140DC7590 - 5052 bytes
 
 // 0x0000000140DC8960
-// sub_0000000140DC8960 - 496 bytes
+// PLRSAVE2_GetItemIndex - 496 bytes
 
 // 0x0000000140DC8B60
-// sub_0000000140DC8B60 - 415 bytes
+// PLRSAVE2_WriteMercData - 415 bytes
 
 // 0x0000000140DC8D10
 // sub_0000000140DC8D10 - 463 bytes
 
 // 0x0000000140DC8EF0
-// sub_0000000140DC8EF0 - 2643 bytes
+// PLRSAVE2_WriteSaveHeader - 2643 bytes
 
 // 0x0000000140DC9950
-// sub_0000000140DC9950 - 318 bytes
+// PLRSAVE2_WriteQuestSection - 318 bytes
 
 // 0x0000000140DC9AA0
-// sub_0000000140DC9AA0 - 305 bytes
+// PLRSAVE2_WriteWaypointData - 305 bytes
 
 // 0x0000000140DC9BE0
-// sub_0000000140DC9BE0 - 326 bytes
+// PLRSAVE2_WritePlrIntroSection - 326 bytes
 
 // 0x0000000140DC9D30
 // sub_0000000140DC9D30 - 1643 bytes
 
 // 0x0000000140DCA3B0
-// sub_0000000140DCA3B0 - 756 bytes
+// PLRSAVE2_WritePlayerStats - 756 bytes
 
 // 0x0000000140DCA6B0
-// sub_0000000140DCA6B0 - 307 bytes
+// PLRSAVE2_WriteSkillSection - 307 bytes
 
 // 0x0000000140DCA7F0
-// sub_0000000140DCA7F0 - 193 bytes
+// PLRSAVE2_WriteItemSection - 193 bytes
 
 // 0x0000000140DCA8C0
-// sub_0000000140DCA8C0 - 503 bytes
+// PLRSAVE2_WriteCorpsesSection - 503 bytes
 
 // 0x0000000140DCAAC0
 // sub_0000000140DCAAC0 - 429 bytes
 
 // 0x0000000140DCAC80
-// sub_0000000140DCAC80 - 230 bytes
+// PLRSAVE2_WriteMercSection - 230 bytes
 
 // 0x0000000140DCAD70
-// sub_0000000140DCAD70 - 615 bytes
+// PLRSAVE2_WriteIronGolemSection - 615 bytes
 
 // 0x0000000140DCAFE0
 // sub_0000000140DCAFE0 - 43 bytes
@@ -85,10 +85,10 @@
 // sub_0000000140DCB990 - 153 bytes
 
 // 0x0000000140DCBA30
-// sub_0000000140DCBA30 - 650 bytes
+// PLRSAVE2_CheckPlayerFlags - 650 bytes
 
 // 0x0000000140DCBCC0
-// sub_0000000140DCBCC0 - 179 bytes
+// PLRSAVE2_UnpackWord - 179 bytes
 
 // 0x0000000140DCBE00
 // sub_0000000140DCBE00 - 758 bytes
@@ -121,52 +121,52 @@
 // sub_0000000140DCCA90 - 169 bytes
 
 // 0x0000000140DCCB40
-// sub_0000000140DCCB40 - 710 bytes
+// PLRSAVE2_CreateNewbiePlayer - 710 bytes
 
 // 0x0000000140DCCE10
-// sub_0000000140DCCE10 - 2811 bytes
+// GameInitClientFromSaveData - 2811 bytes
 
 // 0x0000000140DCD920
 // sub_0000000140DCD920 - 2387 bytes
 
 // 0x0000000140DCE280
-// sub_0000000140DCE280 - 438 bytes
+// PLRSAVE2_ReadQuestSection - 438 bytes
 
 // 0x0000000140DCE440
-// sub_0000000140DCE440 - 330 bytes
+// PLRSAVE2_ReadWaypointData - 330 bytes
 
 // 0x0000000140DCE590
-// sub_0000000140DCE590 - 248 bytes
+// PLRSAVE2_ReadPlrIntroSection - 248 bytes
 
 // 0x0000000140DCE690
-// sub_0000000140DCE690 - 660 bytes
+// PLRSAVE2_ReadStatsEx - 660 bytes
 
 // 0x0000000140DCE930
-// sub_0000000140DCE930 - 620 bytes
+// PLRSAVE2_ReadStats - 620 bytes
 
 // 0x0000000140DCEBB0
 // sub_0000000140DCEBB0 - 640 bytes
 
 // 0x0000000140DCEE40
-// sub_0000000140DCEE40 - 68 bytes
+// PLRSAVE2_SetSkillIfLevelSet - 68 bytes
 
 // 0x0000000140DCEE90
-// sub_0000000140DCEE90 - 366 bytes
+// PLRSAVE2_ReadSkills - 366 bytes
 
 // 0x0000000140DCF010
-// sub_0000000140DCF010 - 213 bytes
+// PLRSAVE2_ReadItemSection - 213 bytes
 
 // 0x0000000140DCF0F0
-// sub_0000000140DCF0F0 - 1084 bytes
+// PLRSAVE2_ReadCorpses - 1084 bytes
 
 // 0x0000000140DCF540
-// sub_0000000140DCF540 - 1108 bytes
+// PLRSAVE2_ReadMercData - 1108 bytes
 
 // 0x0000000140DCF9A0
-// sub_0000000140DCF9A0 - 372 bytes
+// PLRSAVE2_ReadPetSection - 372 bytes
 
 // 0x0000000140DCFB20
-// sub_0000000140DCFB20 - 1311 bytes
+// PLRSAVE2_CreateItem - 1311 bytes
 
 // 0x0000000140DD0050
 // sub_0000000140DD0050 - 2231 bytes
@@ -190,10 +190,10 @@
 // sub_0000000140DD1550 - 98 bytes
 
 // 0x0000000140DD15C0
-// sub_0000000140DD15C0 - 443 bytes
+// PLRSAVE2_GetItemGUIDFromIndex - 443 bytes
 
 // 0x0000000140DD1790
-// sub_0000000140DD1790 - 1160 bytes
+// PLRSAVE2_InitializeStats - 1160 bytes
 
 // 0x0000000140DD4B90
 // sub_0000000140DD4B90 - 75 bytes
@@ -248,3 +248,21 @@
 
 // 0x0000000140DD6800
 // sub_0000000140DD6800 - 29 bytes
+
+// 0x0000000140DD72C0
+// sub_0000000140DD72C0 - 29 bytes
+
+// 0x0000000140DD7310
+// sub_0000000140DD7310 - 352 bytes
+
+// 0x0000000140DD74D0
+// sub_0000000140DD74D0 - 82 bytes
+
+// 0x0000000140DD7540
+// sub_0000000140DD7540 - 283 bytes
+
+// 0x0000000140DD8440
+// sub_0000000140DD8440 - 15 bytes
+
+// 0x0000000140DD8ED0
+// sub_0000000140DD8ED0 - 51 bytes

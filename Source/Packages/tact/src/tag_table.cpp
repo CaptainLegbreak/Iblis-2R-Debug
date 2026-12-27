@@ -1,7 +1,16 @@
 // Source/Packages/tact/src/tag_table.cpp
-// D2R 91923 Debug - 12 functions, 3,790 bytes
+// D2R 91923 Debug - 22 functions, 6,497 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001435ECAA0
+// sub_00000001435ECAA0 - 96 bytes
+
+// 0x00000001435ECB10
+// sub_00000001435ECB10 - 74 bytes
+
+// 0x00000001435ECB60
+// sub_00000001435ECB60 - 765 bytes
 
 // 0x00000001435ECE70
 // sub_00000001435ECE70 - 700 bytes
@@ -38,3 +47,24 @@
 
 // 0x00000001435EEB00
 // sub_00000001435EEB00 - 77 bytes
+
+// 0x00000001435EEE10
+// sub_00000001435EEE10 - 155 bytes
+
+// 0x00000001435EEEF0
+// sub_00000001435EEEF0 - 241 bytes
+
+// 0x00000001435EF3C0
+// sub_00000001435EF3C0 - 358 bytes
+
+// 0x00000001435EF580
+// sub_00000001435EF580 - 152 bytes
+
+// 0x00000001435EF640
+// sub_00000001435EF640 - 359 bytes
+
+// 0x00000001435EF800
+// sub_00000001435EF800 - 480 bytes
+
+// 0x00000001435EFAE0
+// sub_00000001435EFAE0 - 27 bytes

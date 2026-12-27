@@ -1,52 +1,55 @@
 // Source/D2Game/Quests/a5q4.cpp
-// D2R 91923 Debug - 16 functions, 4,338 bytes
+// D2R 91923 Debug - 17 functions, 4,609 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
+// 0x0000000140E13DD0
+// ACT5Q4_OpenDrehyaPortal - 271 bytes
+
 // 0x0000000140E13EF0
-// sub_0000000140E13EF0 - 203 bytes
+// ACT5Q4_Callback02_NpcDeactivate - 203 bytes
 
 // 0x0000000140E13FD0
-// sub_0000000140E13FD0 - 253 bytes
+// ACT5Q4_UnitIterate_UpdateQuestStateFlags - 253 bytes
 
 // 0x0000000140E140E0
 // sub_0000000140E140E0 - 153 bytes
 
 // 0x0000000140E14180
-// sub_0000000140E14180 - 457 bytes
+// ACT5Q4_Callback11_ScrollMessage - 457 bytes
 
 // 0x0000000140E14350
-// sub_0000000140E14350 - 638 bytes
+// ACT5Q4_Callback00_NpcActivate - 638 bytes
 
 // 0x0000000140E145E0
-// sub_0000000140E145E0 - 128 bytes
+// ACT5Q4_Callback10_PlayerLeavesGame - 128 bytes
 
 // 0x0000000140E14670
-// sub_0000000140E14670 - 428 bytes
+// ACT5Q4_UnitIterate_SetRewardPending - 428 bytes
 
 // 0x0000000140E14830
-// sub_0000000140E14830 - 369 bytes
+// ACT5Q4_UnitIterate_SetPrimaryGoalDone - 369 bytes
 
 // 0x0000000140E149B0
-// sub_0000000140E149B0 - 123 bytes
+// ACT5Q4_UnitIterate_SetPrimaryGoalDoneForPartyMembers - 123 bytes
 
 // 0x0000000140E14A40
-// sub_0000000140E14A40 - 164 bytes
+// ACT5Q4_UnitIterate_SetCompletionFlag - 164 bytes
 
 // 0x0000000140E14AF0
-// sub_0000000140E14AF0 - 90 bytes
+// ACT5Q4_UnitIterate_AttachCompletionSound - 90 bytes
 
 // 0x0000000140E14B50
-// sub_0000000140E14B50 - 100 bytes
+// ACT5Q4_Timer_StatusCycler - 100 bytes
 
 // 0x0000000140E14BC0
-// sub_0000000140E14BC0 - 348 bytes
+// ACT5Q4_Callback08_MonsterKilled - 348 bytes
 
 // 0x0000000140E14D30
-// sub_0000000140E14D30 - 242 bytes
+// ACT5Q4_ActiveFilterCallback - 242 bytes
 
 // 0x0000000140E14E30
 // sub_0000000140E14E30 - 390 bytes
 
 // 0x0000000140E14FC0
-// sub_0000000140E14FC0 - 252 bytes
+// ACT5Q4_Callback03_ChangedLevel - 252 bytes

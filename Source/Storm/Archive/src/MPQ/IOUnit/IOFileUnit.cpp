@@ -1,10 +1,10 @@
 // Source/Storm/Archive/src/MPQ/IOUnit/IOFileUnit.cpp
-// D2R 91923 Debug - 20 functions, 4,223 bytes
+// D2R 91923 Debug - 21 functions, 4,646 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
 // 0x000000014351AE20
-// sub_000000014351AE20 - 105 bytes
+// IOFileUnit::Create - 105 bytes
 
 // 0x000000014351AE90
 // sub_000000014351AE90 - 97 bytes
@@ -16,13 +16,13 @@
 // sub_000000014351B020 - 240 bytes
 
 // 0x000000014351B120
-// sub_000000014351B120 - 56 bytes
+// IOWin32FileUnit::Flush - 56 bytes
 
 // 0x000000014351B160
 // sub_000000014351B160 - 104 bytes
 
 // 0x000000014351B1D0
-// sub_000000014351B1D0 - 87 bytes
+// IOWin32FileUnit::SetFileSize - 87 bytes
 
 // 0x000000014351B230
 // sub_000000014351B230 - 191 bytes
@@ -31,7 +31,7 @@
 // sub_000000014351B300 - 106 bytes
 
 // 0x000000014351B370
-// sub_000000014351B370 - 123 bytes
+// IOWin32FileUnit::SetCursor - 123 bytes
 
 // 0x000000014351B400
 // sub_000000014351B400 - 568 bytes
@@ -43,7 +43,7 @@
 // sub_000000014351B940 - 556 bytes
 
 // 0x000000014351BB80
-// sub_000000014351BB80 - 48 bytes
+// IOWin32UnbufferedFileUnit::Flush - 48 bytes
 
 // 0x000000014351BBC0
 // sub_000000014351BBC0 - 30 bytes
@@ -61,4 +61,7 @@
 // sub_000000014351BDD0 - 115 bytes
 
 // 0x000000014351BE50
-// sub_000000014351BE50 - 369 bytes
+// SkipRoot - 369 bytes
+
+// 0x000000014351CD20
+// sub_000000014351CD20 - 423 bytes

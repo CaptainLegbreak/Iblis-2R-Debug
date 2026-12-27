@@ -1,7 +1,13 @@
 // Source/D2Game/Skills/SkillItem.cpp
-// D2R 91923 Debug - 58 functions, 25,244 bytes
+// D2R 91923 Debug - 62 functions, 26,661 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140E65F50
+// SKILLITEM_ActivateAura - 513 bytes
+
+// 0x0000000140E66160
+// SKILLITEM_DeactivateAura - 361 bytes
 
 // 0x0000000140E662D0
 // sub_0000000140E662D0 - 548 bytes
@@ -19,31 +25,31 @@
 // sub_0000000140E66850 - 57 bytes
 
 // 0x0000000140E66890
-// sub_0000000140E66890 - 451 bytes
+// SKILLITEM_EventFunc06_AttackerTakesDamage - 451 bytes
 
 // 0x0000000140E66A60
-// sub_0000000140E66A60 - 451 bytes
+// SKILLITEM_EventFunc10_AttackerTakesLightDamage - 451 bytes
 
 // 0x0000000140E66C30
-// sub_0000000140E66C30 - 451 bytes
+// SKILLITEM_EventFunc11_ApplyFireDamage - 451 bytes
 
 // 0x0000000140E66E00
-// sub_0000000140E66E00 - 560 bytes
+// SKILLITEM_EventFunc12_ApplyColdDamage - 560 bytes
 
 // 0x0000000140E67040
-// sub_0000000140E67040 - 423 bytes
+// SKILLITEM_EventFunc07_Knockback - 423 bytes
 
 // 0x0000000140E671F0
-// sub_0000000140E671F0 - 255 bytes
+// SKILLITEM_EventFunc08_Howl - 255 bytes
 
 // 0x0000000140E67300
-// sub_0000000140E67300 - 599 bytes
+// SKILLITEM_EventFunc09_Stupidity - 599 bytes
 
 // 0x0000000140E67560
-// sub_0000000140E67560 - 438 bytes
+// SKILLITEM_EventFunc13_DamageToMana - 438 bytes
 
 // 0x0000000140E67720
-// sub_0000000140E67720 - 688 bytes
+// SKILLITEM_EventFunc14_Freeze - 688 bytes
 
 // 0x0000000140E679E0
 // sub_0000000140E679E0 - 551 bytes
@@ -52,31 +58,31 @@
 // sub_0000000140E67C10 - 408 bytes
 
 // 0x0000000140E67DB0
-// sub_0000000140E67DB0 - 767 bytes
+// SKILLITEM_EventFunc16_CrushingBlow - 767 bytes
 
 // 0x0000000140E680C0
-// sub_0000000140E680C0 - 333 bytes
+// SKILLITEM_EventFunc17_ManaAfterKill - 333 bytes
 
 // 0x0000000140E68220
-// sub_0000000140E68220 - 319 bytes
+// SKILLITEM_EventFunc28_HealAfterKill - 319 bytes
 
 // 0x0000000140E68370
-// sub_0000000140E68370 - 333 bytes
+// SKILLITEM_EventFunc18_HealAfterDemonKill - 333 bytes
 
 // 0x0000000140E684D0
-// sub_0000000140E684D0 - 723 bytes
+// SKILLITEM_EventFunc19_Slow - 723 bytes
 
 // 0x0000000140E687B0
-// sub_0000000140E687B0 - 787 bytes
+// SKILLITEM_EventFunc20_SkillOnAttackHitKill - 787 bytes
 
 // 0x0000000140E68AD0
-// sub_0000000140E68AD0 - 705 bytes
+// SKILLITEM_EventFunc21_SkillOnGetHit - 705 bytes
 
 // 0x0000000140E68DA0
-// sub_0000000140E68DA0 - 595 bytes
+// SKILLITEM_EventFunc30_SkillOnDeathLevelup - 595 bytes
 
 // 0x0000000140E69000
-// sub_0000000140E69000 - 74 bytes
+// SKILLITEM_EventFunc29_RestInPeace - 74 bytes
 
 // 0x0000000140E69050
 // sub_0000000140E69050 - 445 bytes
@@ -154,7 +160,7 @@
 // sub_0000000140E6BF70 - 416 bytes
 
 // 0x0000000140E6C120
-// sub_0000000140E6C120 - 1284 bytes
+// SKILLITEM_TimerCallback_ReanimateMonster - 1284 bytes
 
 // 0x0000000140E6DFE0
 // sub_0000000140E6DFE0 - 75 bytes
@@ -176,3 +182,9 @@
 
 // 0x0000000140E6EFE0
 // sub_0000000140E6EFE0 - 63 bytes
+
+// 0x0000000140E70020
+// sub_0000000140E70020 - 532 bytes
+
+// 0x0000000140E710D0
+// sub_0000000140E710D0 - 11 bytes

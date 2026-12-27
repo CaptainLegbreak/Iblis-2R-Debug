@@ -1,7 +1,13 @@
 // Source/BlizzardLibs/lib/NetworkClient/src/CurlManager.cpp
-// D2R 91923 Debug - 37 functions, 16,480 bytes
+// D2R 91923 Debug - 47 functions, 18,201 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014513DE40
+// sub_000000014513DE40 - 368 bytes
+
+// 0x000000014513DFC0
+// sub_000000014513DFC0 - 31 bytes
 
 // 0x000000014513DFF0
 // sub_000000014513DFF0 - 1451 bytes
@@ -113,3 +119,27 @@
 
 // 0x0000000145148E00
 // sub_0000000145148E00 - 954 bytes
+
+// 0x00000001451493C0
+// sub_00000001451493C0 - 98 bytes
+
+// 0x00000001451495F0
+// sub_00000001451495F0 - 46 bytes
+
+// 0x0000000145149A20
+// sub_0000000145149A20 - 387 bytes
+
+// 0x0000000145149FC0
+// sub_0000000145149FC0 - 167 bytes
+
+// 0x000000014514A160
+// sub_000000014514A160 - 189 bytes
+
+// 0x000000014514A430
+// sub_000000014514A430 - 59 bytes
+
+// 0x000000014514A570
+// sub_000000014514A570 - 59 bytes
+
+// 0x000000014514EA00
+// sub_000000014514EA00 - 317 bytes

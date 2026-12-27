@@ -1,7 +1,19 @@
 // Source/D2Glue/resource_manager.cpp
-// D2R 91923 Debug - 89 functions, 24,673 bytes
+// D2R 91923 Debug - 105 functions, 29,247 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000142B1DC80
+// ResourceManager::LoadNonEntityPak - 611 bytes
+
+// 0x0000000142B1DEF0
+// ResourceManager::LoadManifestFromJson - 805 bytes
+
+// 0x0000000142B1E220
+// sub_0000000142B1E220 - 61 bytes
+
+// 0x0000000142B1E270
+// sub_0000000142B1E270 - 2149 bytes
 
 // 0x0000000142B1EB00
 // ResourceManager::WaitForAllChunkAssets - 1021 bytes
@@ -150,9 +162,6 @@
 // 0x0000000142B37490
 // sub_0000000142B37490 - 102 bytes
 
-// 0x0000000142B38270
-// sub_0000000142B38270 - 96 bytes
-
 // 0x0000000142B38420
 // sub_0000000142B38420 - 147 bytes
 
@@ -269,3 +278,42 @@
 
 // 0x0000000142B440E0
 // sub_0000000142B440E0 - 183 bytes
+
+// 0x0000000142B44A50
+// sub_0000000142B44A50 - 59 bytes
+
+// 0x0000000142B44AF0
+// sub_0000000142B44AF0 - 59 bytes
+
+// 0x0000000142B44EE0
+// sub_0000000142B44EE0 - 82 bytes
+
+// 0x0000000142B45140
+// sub_0000000142B45140 - 17 bytes
+
+// 0x0000000142B45160
+// sub_0000000142B45160 - 17 bytes
+
+// 0x0000000142B451C0
+// sub_0000000142B451C0 - 79 bytes
+
+// 0x0000000142B452C0
+// sub_0000000142B452C0 - 29 bytes
+
+// 0x0000000142B452F0
+// sub_0000000142B452F0 - 17 bytes
+
+// 0x0000000142B45330
+// sub_0000000142B45330 - 65 bytes
+
+// 0x0000000142B45390
+// sub_0000000142B45390 - 422 bytes
+
+// 0x0000000142B465C0
+// sub_0000000142B465C0 - 82 bytes
+
+// 0x0000000142B469C0
+// sub_0000000142B469C0 - 26 bytes
+
+// 0x0000000142B4BDB0
+// sub_0000000142B4BDB0 - 90 bytes

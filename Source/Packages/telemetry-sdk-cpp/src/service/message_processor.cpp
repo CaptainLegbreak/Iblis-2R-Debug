@@ -1,5 +1,5 @@
 // Source/Packages/telemetry-sdk-cpp/src/service/message_processor.cpp
-// D2R 91923 Debug - 51 functions, 16,976 bytes
+// D2R 91923 Debug - 58 functions, 17,844 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -155,3 +155,24 @@
 
 // 0x00000001457BE9B0
 // sub_00000001457BE9B0 - 92 bytes
+
+// 0x00000001457BEC70
+// sub_00000001457BEC70 - 110 bytes
+
+// 0x00000001457BED00
+// sub_00000001457BED00 - 81 bytes
+
+// 0x00000001457BF440
+// sub_00000001457BF440 - 25 bytes
+
+// 0x00000001457BF480
+// sub_00000001457BF480 - 56 bytes
+
+// 0x00000001457BFA30
+// sub_00000001457BFA30 - 230 bytes
+
+// 0x00000001457C19D0
+// sub_00000001457C19D0 - 260 bytes
+
+// 0x00000001457C1B70
+// sub_00000001457C1B70 - 106 bytes

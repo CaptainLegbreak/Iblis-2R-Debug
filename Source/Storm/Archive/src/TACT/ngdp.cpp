@@ -1,5 +1,5 @@
 // Source/Storm/Archive/src/TACT/ngdp.cpp
-// D2R 91923 Debug - 30 functions, 7,529 bytes
+// D2R 91923 Debug - 31 functions, 7,690 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -92,3 +92,6 @@
 
 // 0x0000000143509E00
 // sub_0000000143509E00 - 75 bytes
+
+// 0x0000000143509FA0
+// sub_0000000143509FA0 - 161 bytes

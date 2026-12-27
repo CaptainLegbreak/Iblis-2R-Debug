@@ -1,10 +1,10 @@
 // Source/D2BGS/Common/NotificationHandler.cpp
-// D2R 91923 Debug - 34 functions, 6,010 bytes
+// D2R 91923 Debug - 40 functions, 6,657 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
 // 0x0000000144945BC0
-// sub_0000000144945BC0 - 527 bytes
+// NotificationHandler::SendNotification - 527 bytes
 
 // 0x0000000144945DE0
 // sub_0000000144945DE0 - 563 bytes
@@ -54,9 +54,6 @@
 // 0x000000014494AF00
 // sub_000000014494AF00 - 397 bytes
 
-// 0x000000014494BC30
-// sub_000000014494BC30 - 277 bytes
-
 // 0x000000014494C780
 // sub_000000014494C780 - 231 bytes
 
@@ -104,3 +101,24 @@
 
 // 0x0000000144950470
 // sub_0000000144950470 - 129 bytes
+
+// 0x0000000144950640
+// sub_0000000144950640 - 299 bytes
+
+// 0x00000001449507C0
+// sub_00000001449507C0 - 233 bytes
+
+// 0x0000000144951440
+// sub_0000000144951440 - 76 bytes
+
+// 0x0000000144952160
+// sub_0000000144952160 - 50 bytes
+
+// 0x00000001449521E0
+// sub_00000001449521E0 - 50 bytes
+
+// 0x0000000144953A80
+// sub_0000000144953A80 - 108 bytes
+
+// 0x0000000144953B10
+// sub_0000000144953B10 - 108 bytes

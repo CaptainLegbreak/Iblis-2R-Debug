@@ -1,5 +1,5 @@
 // Source/D2Game/Quests/a3q3.cpp
-// D2R 91923 Debug - 17 functions, 7,180 bytes
+// D2R 91923 Debug - 18 functions, 7,601 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -13,43 +13,46 @@
 // sub_0000000140F33B10 - 89 bytes
 
 // 0x0000000140F37C80
-// sub_0000000140F37C80 - 218 bytes
+// ACT3Q3_Callback02_NpcDeactivate - 218 bytes
 
 // 0x0000000140F37D60
-// sub_0000000140F37D60 - 520 bytes
+// ACT3Q3_StatusFilterCallback - 520 bytes
 
 // 0x0000000140F37F70
-// sub_0000000140F37F70 - 301 bytes
+// ACT3Q3_ActiveFilterCallback - 301 bytes
 
 // 0x0000000140F380B0
-// sub_0000000140F380B0 - 799 bytes
+// ACT3Q3_Callback00_NpcActivate - 799 bytes
 
 // 0x0000000140F383E0
-// sub_0000000140F383E0 - 308 bytes
+// ACT3Q3_Callback03_ChangedLevel - 308 bytes
 
 // 0x0000000140F38520
-// sub_0000000140F38520 - 198 bytes
+// ACT3Q3_UnitIterate_SetCompletionFlag - 198 bytes
 
 // 0x0000000140F385F0
-// sub_0000000140F385F0 - 276 bytes
+// ACT3Q3_UnitIterate_SetGidbinnBroughtBackQuestState - 276 bytes
 
 // 0x0000000140F38710
-// sub_0000000140F38710 - 1752 bytes
+// ACT3Q3_Callback11_ScrollMessage - 1752 bytes
 
 // 0x0000000140F38DF0
-// sub_0000000140F38DF0 - 420 bytes
+// ACT3Q3_Callback04_ItemPickedUp - 420 bytes
 
 // 0x0000000140F39030
 // sub_0000000140F39030 - 384 bytes
 
 // 0x0000000140F391C0
-// sub_0000000140F391C0 - 141 bytes
+// ACT3Q3_Callback09_PlayerDroppedWithQuestItem - 141 bytes
 
 // 0x0000000140F39260
-// sub_0000000140F39260 - 826 bytes
+// ACT3Q3_Callback13_PlayerStartedGame - 826 bytes
 
 // 0x0000000140F395A0
-// sub_0000000140F395A0 - 180 bytes
+// ACT3Q3_SpawnFetishBoss - 180 bytes
 
 // 0x0000000140F39660
-// sub_0000000140F39660 - 319 bytes
+// ACT3Q3_Callback08_MonsterKilled - 319 bytes
+
+// 0x0000000140F397B0
+// sub_0000000140F397B0 - 421 bytes

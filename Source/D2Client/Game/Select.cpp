@@ -1,31 +1,55 @@
 // Source/D2Client/Game/Select.cpp
-// D2R 91923 Debug - 37 functions, 10,316 bytes
+// D2R 91923 Debug - 48 functions, 12,353 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140488B70
+// sub_0000000140488B70 - 636 bytes
+
+// 0x0000000140488E00
+// sub_0000000140488E00 - 177 bytes
+
+// 0x0000000140488EC0
+// sub_0000000140488EC0 - 35 bytes
+
+// 0x0000000140488EF0
+// sub_0000000140488EF0 - 35 bytes
+
+// 0x0000000140488F20
+// SELECT_RefreshHoverUnit - 161 bytes
+
+// 0x0000000140488FD0
+// SELECT_ClearSelection - 44 bytes
+
+// 0x0000000140489010
+// sub_0000000140489010 - 35 bytes
+
+// 0x0000000140489040
+// sub_0000000140489040 - 639 bytes
 
 // 0x0000000140489340
 // sub_0000000140489340 - 244 bytes
 
 // 0x0000000140489440
-// sub_0000000140489440 - 1259 bytes
+// SELECT_SetHoverUnit - 1259 bytes
 
 // 0x0000000140489940
-// sub_0000000140489940 - 213 bytes
+// SELECT_CheckWarpTileHover - 213 bytes
 
 // 0x0000000140489A20
-// sub_0000000140489A20 - 214 bytes
+// SELECT_AdjustCursorPerspective - 214 bytes
 
 // 0x0000000140489B00
 // sub_0000000140489B00 - 279 bytes
 
 // 0x0000000140489C20
-// sub_0000000140489C20 - 269 bytes
+// SELECT_CheckDoorSideA - 269 bytes
 
 // 0x0000000140489D40
-// sub_0000000140489D40 - 265 bytes
+// SELECT_CheckDoorSideB - 265 bytes
 
 // 0x0000000140489E50
-// sub_0000000140489E50 - 111 bytes
+// SELECT_GetDistanceSquared - 111 bytes
 
 // 0x0000000140489ED0
 // sub_0000000140489ED0 - 78 bytes
@@ -37,13 +61,13 @@
 // sub_000000014048A660 - 107 bytes
 
 // 0x000000014048A6E0
-// sub_000000014048A6E0 - 852 bytes
+// SELECT_FindSkillTarget - 852 bytes
 
 // 0x000000014048AA40
-// sub_000000014048AA40 - 60 bytes
+// SELECT_IsMonsterUnit - 60 bytes
 
 // 0x000000014048AA90
-// sub_000000014048AA90 - 524 bytes
+// SELECT_FindAdjacentTarget - 524 bytes
 
 // 0x000000014048ACB0
 // sub_000000014048ACB0 - 228 bytes
@@ -113,3 +137,12 @@
 
 // 0x000000014048CE10
 // sub_000000014048CE10 - 109 bytes
+
+// 0x000000014048D020
+// sub_000000014048D020 - 18 bytes
+
+// 0x000000014048D3E0
+// sub_000000014048D3E0 - 70 bytes
+
+// 0x000000014048D4C0
+// sub_000000014048D4C0 - 187 bytes

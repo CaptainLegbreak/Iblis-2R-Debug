@@ -1,7 +1,10 @@
 // Source/Packages/tact/src/codec/file_encoder.cpp
-// D2R 91923 Debug - 14 functions, 6,604 bytes
+// D2R 91923 Debug - 15 functions, 7,082 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001435D2D20
+// sub_00000001435D2D20 - 478 bytes
 
 // 0x00000001435D2F10
 // sub_00000001435D2F10 - 635 bytes

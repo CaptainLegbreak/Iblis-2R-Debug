@@ -1,0 +1,34 @@
+// Source/D2Game/Game/Targets.cpp
+// D2R 91923 Debug - 10 functions, 3,921 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140E7F300
+// GAME_ManageClients - 473 bytes
+
+// 0x0000000140E7F4E0
+// sub_0000000140E7F4E0 - 569 bytes
+
+// 0x0000000140E7F720
+// sub_0000000140E7F720 - 489 bytes
+
+// 0x0000000140E7F910
+// sub_0000000140E7F910 - 214 bytes
+
+// 0x0000000140E7F9F0
+// sub_0000000140E7F9F0 - 533 bytes
+
+// 0x0000000140E7FC10
+// sub_0000000140E7FC10 - 706 bytes
+
+// 0x0000000140E7FEE0
+// sub_0000000140E7FEE0 - 337 bytes
+
+// 0x0000000140E80040
+// sub_0000000140E80040 - 95 bytes
+
+// 0x0000000140E800B0
+// sub_0000000140E800B0 - 150 bytes
+
+// 0x0000000140E80150
+// sub_0000000140E80150 - 355 bytes

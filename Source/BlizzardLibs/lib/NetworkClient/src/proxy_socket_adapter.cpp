@@ -1,10 +1,70 @@
 // Source/BlizzardLibs/lib/NetworkClient/src/proxy_socket_adapter.cpp
-// D2R 91923 Debug - 2 functions, 3,941 bytes
+// D2R 91923 Debug - 22 functions, 6,147 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000145308B50
+// sub_0000000145308B50 - 274 bytes
 
 // 0x0000000145308C70
 // sub_0000000145308C70 - 1601 bytes
 
 // 0x00000001453092C0
 // sub_00000001453092C0 - 2340 bytes
+
+// 0x000000014530A070
+// sub_000000014530A070 - 133 bytes
+
+// 0x000000014530A590
+// sub_000000014530A590 - 215 bytes
+
+// 0x000000014530A860
+// sub_000000014530A860 - 115 bytes
+
+// 0x000000014530A8F0
+// sub_000000014530A8F0 - 196 bytes
+
+// 0x000000014530AB40
+// sub_000000014530AB40 - 90 bytes
+
+// 0x000000014530AD50
+// sub_000000014530AD50 - 52 bytes
+
+// 0x000000014530ADA0
+// sub_000000014530ADA0 - 77 bytes
+
+// 0x000000014530AE00
+// sub_000000014530AE00 - 52 bytes
+
+// 0x000000014530AE50
+// sub_000000014530AE50 - 46 bytes
+
+// 0x000000014530AE90
+// sub_000000014530AE90 - 205 bytes
+
+// 0x000000014530AF90
+// sub_000000014530AF90 - 52 bytes
+
+// 0x000000014530B010
+// sub_000000014530B010 - 51 bytes
+
+// 0x000000014530B050
+// sub_000000014530B050 - 52 bytes
+
+// 0x000000014530B0B0
+// tact::VFSOverlayImpl::AttachmentIterator::GetInfo - 72 bytes
+
+// 0x000000014530B110
+// sub_000000014530B110 - 246 bytes
+
+// 0x000000014530B250
+// tact::VFSOverlayImpl::AttachmentIterator::IsDeleted - 52 bytes
+
+// 0x000000014530B2A0
+// sub_000000014530B2A0 - 72 bytes
+
+// 0x000000014530B300
+// sub_000000014530B300 - 72 bytes
+
+// 0x000000014530B360
+// sub_000000014530B360 - 82 bytes

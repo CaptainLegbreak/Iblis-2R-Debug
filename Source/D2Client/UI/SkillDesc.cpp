@@ -1,7 +1,13 @@
 // Source/D2Client/UI/SkillDesc.cpp
-// D2R 91923 Debug - 132 functions, 69,593 bytes
+// D2R 91923 Debug - 136 functions, 74,210 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001408485D0
+// sub_00000001408485D0 - 2237 bytes
+
+// 0x0000000140848EA0
+// sub_0000000140848EA0 - 2195 bytes
 
 // 0x0000000140849740
 // sub_0000000140849740 - 865 bytes
@@ -34,25 +40,25 @@
 // sub_000000014084D780 - 72 bytes
 
 // 0x000000014084D7D0
-// sub_000000014084D7D0 - 239 bytes
+// SKILLDESC_ApplyFireMasteryBonus - 239 bytes
 
 // 0x000000014084D8D0
-// sub_000000014084D8D0 - 239 bytes
+// SKILLDESC_ApplyLightningMasteryBonus - 239 bytes
 
 // 0x000000014084D9D0
 // SKILLDESC_GetETypeDamageStr - 128 bytes
 
 // 0x000000014084DA60
-// sub_000000014084DA60 - 89 bytes
+// SKILLDESC_GetETypeColor - 89 bytes
 
 // 0x000000014084DAC0
-// sub_000000014084DAC0 - 658 bytes
+// SKILLDESC_SumProgressiveBonus - 658 bytes
 
 // 0x000000014084DD60
-// sub_000000014084DD60 - 1171 bytes
+// SKILLDESC_AddProgressiveDamage - 1171 bytes
 
 // 0x000000014084E200
-// sub_000000014084E200 - 425 bytes
+// SKILLDESC_GetElemDamage - 425 bytes
 
 // 0x000000014084E3B0
 // sub_000000014084E3B0 - 521 bytes
@@ -61,19 +67,19 @@
 // sub_000000014084E5C0 - 85 bytes
 
 // 0x000000014084E620
-// sub_000000014084E620 - 100 bytes
+// SKILLDESC_FormatSignedDecimal - 100 bytes
 
 // 0x000000014084E690
-// sub_000000014084E690 - 96 bytes
+// SKILLDESC_FormatIntOrDecimal - 96 bytes
 
 // 0x000000014084E700
-// sub_000000014084E700 - 358 bytes
+// SKILLDESC_FormatDamageRange - 358 bytes
 
 // 0x000000014084E870
-// sub_000000014084E870 - 90 bytes
+// SKILLDESC_FormatValueOrRange - 90 bytes
 
 // 0x000000014084E8D0
-// sub_000000014084E8D0 - 125 bytes
+// SKILLDESC_FormatDecimalRange - 125 bytes
 
 // 0x000000014084E960
 // sub_000000014084E960 - 350 bytes
@@ -82,10 +88,10 @@
 // sub_000000014084EAD0 - 47 bytes
 
 // 0x000000014084EB10
-// sub_000000014084EB10 - 400 bytes
+// SKILLDESC_AppendFrameRange - 400 bytes
 
 // 0x000000014084ECB0
-// sub_000000014084ECB0 - 473 bytes
+// SKILLDESC_AppendScaledRange - 473 bytes
 
 // 0x000000014084EE90
 // sub_000000014084EE90 - 90 bytes
@@ -97,10 +103,10 @@
 // sub_000000014084EFC0 - 179 bytes
 
 // 0x000000014084F080
-// sub_000000014084F080 - 333 bytes
+// SKILLDESC_AppendScaledValue - 333 bytes
 
 // 0x000000014084F1E0
-// sub_000000014084F1E0 - 197 bytes
+// SKILLDESC_AppendLabelDecimal - 197 bytes
 
 // 0x000000014084F2B0
 // sub_000000014084F2B0 - 179 bytes
@@ -136,64 +142,64 @@
 // sub_000000014084FF70 - 302 bytes
 
 // 0x00000001408500B0
-// sub_00000001408500B0 - 267 bytes
+// SKILLDESC_AppendManaValue - 267 bytes
 
 // 0x00000001408501D0
-// sub_00000001408501D0 - 452 bytes
+// SKILLDESC_AppendManaCost - 452 bytes
 
 // 0x00000001408503A0
 // sub_00000001408503A0 - 150 bytes
 
 // 0x0000000140850440
-// sub_0000000140850440 - 1613 bytes
+// SKILLDESC_GetWeaponDamage - 1613 bytes
 
 // 0x0000000140850AA0
-// sub_0000000140850AA0 - 1251 bytes
+// SKILLDESC_GetElementalDamage - 1251 bytes
 
 // 0x0000000140850F90
-// sub_0000000140850F90 - 900 bytes
+// SKILLDESC_AddElementalStatDamage - 900 bytes
 
 // 0x0000000140851320
-// sub_0000000140851320 - 494 bytes
+// SKILLDESC_GetAttackRatingValues - 494 bytes
 
 // 0x0000000140851520
-// sub_0000000140851520 - 76 bytes
+// SKILLDESC_AttackRatingCallback - 76 bytes
 
 // 0x0000000140851580
-// sub_0000000140851580 - 161 bytes
+// SKILLDESC_SkillDescAttackRatingMain - 161 bytes
 
 // 0x0000000140851630
-// sub_0000000140851630 - 580 bytes
+// PLRSKILLS_DescAttackRating - 580 bytes
 
 // 0x0000000140851880
-// sub_0000000140851880 - 415 bytes
+// SKILLDESC_GetAttackRateValues - 415 bytes
 
 // 0x0000000140851A30
-// sub_0000000140851A30 - 345 bytes
+// SKILLDESC_MergeOtherHandWeapon - 345 bytes
 
 // 0x0000000140851B90
-// sub_0000000140851B90 - 452 bytes
+// SKILLDESC_MergeWeaponPair - 452 bytes
 
 // 0x0000000140851D60
-// sub_0000000140851D60 - 791 bytes
+// SKILLDESC_EvaluateForEachWeapon - 791 bytes
 
 // 0x0000000140852080
-// sub_0000000140852080 - 147 bytes
+// SKILLDESC_AttackRatingForEachWeapon - 147 bytes
 
 // 0x0000000140852120
 // sub_0000000140852120 - 223 bytes
 
 // 0x0000000140852210
-// sub_0000000140852210 - 94 bytes
+// SKILLDESC_DescAttackRate - 94 bytes
 
 // 0x0000000140852280
 // sub_0000000140852280 - 215 bytes
 
 // 0x0000000140852360
-// sub_0000000140852360 - 174 bytes
+// SKILLDESC_WeaponDamageCallback - 174 bytes
 
 // 0x0000000140852420
-// sub_0000000140852420 - 228 bytes
+// SKILLDESC_AddScaledWeaponDamage - 228 bytes
 
 // 0x0000000140852510
 // sub_0000000140852510 - 64 bytes
@@ -217,25 +223,25 @@
 // sub_00000001408534B0 - 927 bytes
 
 // 0x0000000140853860
-// sub_0000000140853860 - 214 bytes
+// SKILLDESC_DrawKickBaseDamage - 214 bytes
 
 // 0x0000000140853940
-// sub_0000000140853940 - 1504 bytes
+// SKILLDESC_ThrowDamageCallback - 1504 bytes
 
 // 0x0000000140853F30
-// sub_0000000140853F30 - 1079 bytes
+// SKILLDESC_DrawWeaponStatDamage - 1079 bytes
 
 // 0x0000000140854370
-// sub_0000000140854370 - 400 bytes
+// SKILLDESC_DrawSkillDamage - 400 bytes
 
 // 0x0000000140854510
-// sub_0000000140854510 - 295 bytes
+// SKILLDESC_DrawOtherHandDamage - 295 bytes
 
 // 0x0000000140854640
-// sub_0000000140854640 - 639 bytes
+// SKILLDESC_DrawThrowAndElemDamage - 639 bytes
 
 // 0x00000001408548D0
-// sub_00000001408548D0 - 799 bytes
+// SKILLDESC_DrawWeaponPhysElemDamage - 799 bytes
 
 // 0x0000000140854C00
 // sub_0000000140854C00 - 216 bytes
@@ -244,7 +250,7 @@
 // sub_0000000140854CE0 - 559 bytes
 
 // 0x0000000140854F20
-// sub_0000000140854F20 - 842 bytes
+// SKILLDESC_DrawPhysWeaponElemDamage - 842 bytes
 
 // 0x0000000140855270
 // sub_0000000140855270 - 540 bytes
@@ -253,31 +259,31 @@
 // sub_00000001408554A0 - 827 bytes
 
 // 0x00000001408557F0
-// sub_00000001408557F0 - 242 bytes
+// SKILLDESC_DrawSkillWeaponDamage - 242 bytes
 
 // 0x00000001408558F0
-// sub_00000001408558F0 - 594 bytes
+// SKILLDESC_DrawElemDamage - 594 bytes
 
 // 0x0000000140855B50
-// sub_0000000140855B50 - 540 bytes
+// SKILLDESC_DrawElementalDamageLine - 540 bytes
 
 // 0x0000000140855D80
-// sub_0000000140855D80 - 891 bytes
+// SKILLDESC_DrawThrowDamage - 891 bytes
 
 // 0x0000000140856110
-// sub_0000000140856110 - 1650 bytes
+// SKILLDESC_DrawMasteryWeaponDamage - 1650 bytes
 
 // 0x0000000140856790
-// sub_0000000140856790 - 606 bytes
+// SKILLDESC_DrawBoostedElemDamage - 606 bytes
 
 // 0x0000000140856A00
-// sub_0000000140856A00 - 399 bytes
+// SKILLDESC_DrawWeaponDamageWithParam - 399 bytes
 
 // 0x0000000140856BA0
-// sub_0000000140856BA0 - 704 bytes
+// SKILLDESC_DrawKickDamage - 704 bytes
 
 // 0x0000000140856E70
-// sub_0000000140856E70 - 1219 bytes
+// SKILLDESC_DrawKickDamagePercent - 1219 bytes
 
 // 0x0000000140857340
 // sub_0000000140857340 - 709 bytes
@@ -292,37 +298,37 @@
 // sub_0000000140857A50 - 810 bytes
 
 // 0x0000000140857D80
-// sub_0000000140857D80 - 427 bytes
+// SKILLDESC_AddSummonLife - 427 bytes
 
 // 0x0000000140857F40
-// sub_0000000140857F40 - 293 bytes
+// SKILLDESC_AddElemRange - 293 bytes
 
 // 0x0000000140858070
-// sub_0000000140858070 - 185 bytes
+// SKILLDESC_AddSkillElemDamage - 185 bytes
 
 // 0x0000000140858130
-// sub_0000000140858130 - 182 bytes
+// SKILLDESC_AddMissileElemDamage - 182 bytes
 
 // 0x00000001408581F0
-// sub_00000001408581F0 - 446 bytes
+// SKILLDESC_AddPhysDamage - 446 bytes
 
 // 0x00000001408583C0
-// sub_00000001408583C0 - 88 bytes
+// SKILLDESC_AddToHit - 88 bytes
 
 // 0x0000000140858420
-// sub_0000000140858420 - 300 bytes
+// SKILLDESC_AddElemRatePerSecond - 300 bytes
 
 // 0x0000000140858560
-// sub_0000000140858560 - 269 bytes
+// SKILLDESC_AddMissileElemRate - 269 bytes
 
 // 0x0000000140858680
-// sub_0000000140858680 - 215 bytes
+// SKILLDESC_AddSkillElemRate - 215 bytes
 
 // 0x0000000140858760
 // sub_0000000140858760 - 234 bytes
 
 // 0x0000000140858850
-// sub_0000000140858850 - 194 bytes
+// SKILLDESC_AddSkillElemRateByType - 194 bytes
 
 // 0x0000000140858920
 // sub_0000000140858920 - 481 bytes
@@ -346,16 +352,16 @@
 // sub_0000000140859410 - 182 bytes
 
 // 0x00000001408594D0
-// sub_00000001408594D0 - 714 bytes
+// SKILLDESC_AddSummonDamage - 714 bytes
 
 // 0x00000001408597A0
 // sub_00000001408597A0 - 434 bytes
 
 // 0x0000000140859960
-// sub_0000000140859960 - 148 bytes
+// SKILLDESC_AddNextLevelParam - 148 bytes
 
 // 0x0000000140859A00
-// sub_0000000140859A00 - 374 bytes
+// SKILLDESC_AddAttackInfo - 374 bytes
 
 // 0x0000000140859B80
 // sub_0000000140859B80 - 1059 bytes
@@ -398,3 +404,9 @@
 
 // 0x000000014085FAF0
 // sub_000000014085FAF0 - 31 bytes
+
+// 0x0000000140860C00
+// sub_0000000140860C00 - 116 bytes
+
+// 0x0000000140860CA0
+// sub_0000000140860CA0 - 69 bytes

@@ -1,13 +1,31 @@
 // Source/D2Client/Engine/GfxUtil.cpp
-// D2R 91923 Debug - 37 functions, 12,612 bytes
+// D2R 91923 Debug - 43 functions, 14,249 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
+// 0x00000001405F3080
+// sub_00000001405F3080 - 638 bytes
+
+// 0x00000001405F3310
+// sub_00000001405F3310 - 232 bytes
+
+// 0x00000001405F3400
+// sub_00000001405F3400 - 89 bytes
+
+// 0x00000001405F3460
+// sub_00000001405F3460 - 137 bytes
+
+// 0x00000001405F34F0
+// sub_00000001405F34F0 - 317 bytes
+
+// 0x00000001405F3640
+// sub_00000001405F3640 - 224 bytes
+
 // 0x00000001405F3730
-// sub_00000001405F3730 - 440 bytes
+// GFXUTIL_GetWeaponClassToken - 440 bytes
 
 // 0x00000001405F38F0
-// sub_00000001405F38F0 - 584 bytes
+// GFXUTIL_UnitSupportsMode - 584 bytes
 
 // 0x00000001405F3B40
 // sub_00000001405F3B40 - 104 bytes
@@ -19,46 +37,46 @@
 // sub_00000001405F3C50 - 54 bytes
 
 // 0x00000001405F3C90
-// sub_00000001405F3C90 - 242 bytes
+// GFXUTIL_GetCofLayerOverrideTransLvl - 242 bytes
 
 // 0x00000001405F3D90
 // sub_00000001405F3D90 - 242 bytes
 
 // 0x00000001405F3E90
-// sub_00000001405F3E90 - 242 bytes
+// GFXUTIL_GetCofLayerValue - 242 bytes
 
 // 0x00000001405F3F90
-// sub_00000001405F3F90 - 233 bytes
+// GFXUTIL_GetLayerOrder - 233 bytes
 
 // 0x00000001405F4080
-// sub_00000001405F4080 - 291 bytes
+// GFXUTIL_GetCofLayerNewTransLvl - 291 bytes
 
 // 0x00000001405F41B0
-// sub_00000001405F41B0 - 60 bytes
+// GFXUTIL_IsPlayerMonsterOrObject - 60 bytes
 
 // 0x00000001405F4200
-// sub_00000001405F4200 - 93 bytes
+// GFXUTIL_GetGfxEntryByte - 93 bytes
 
 // 0x00000001405F4270
-// sub_00000001405F4270 - 100 bytes
+// GFXUTIL_SetGfxEntryByte - 100 bytes
 
 // 0x00000001405F42E0
 // sub_00000001405F42E0 - 444 bytes
 
 // 0x00000001405F44B0
-// sub_00000001405F44B0 - 279 bytes
+// GFXUTIL_GetLayerInfo - 279 bytes
 
 // 0x00000001405F45D0
 // sub_00000001405F45D0 - 420 bytes
 
 // 0x00000001405F4780
-// sub_00000001405F4780 - 808 bytes
+// GFXUTIL_GetCompTransparency - 808 bytes
 
 // 0x00000001405F4AB0
-// sub_00000001405F4AB0 - 367 bytes
+// GFXUTIL_GetBodyLocItemShift - 367 bytes
 
 // 0x00000001405F4C30
-// sub_00000001405F4C30 - 573 bytes
+// GFXUTIL_UpdateUnitGfx - 573 bytes
 
 // 0x00000001405F4E80
 // sub_00000001405F4E80 - 285 bytes
@@ -91,10 +109,10 @@
 // sub_00000001405F5860 - 468 bytes
 
 // 0x00000001405F5A40
-// sub_00000001405F5A40 - 2452 bytes
+// GFXUTIL_ResolveUnitCelContext - 2452 bytes
 
 // 0x00000001405F63E0
-// sub_00000001405F63E0 - 914 bytes
+// GFXUTIL_FillMonsterCelContext - 914 bytes
 
 // 0x00000001405F6780
 // sub_00000001405F6780 - 260 bytes

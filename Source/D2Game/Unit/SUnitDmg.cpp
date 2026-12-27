@@ -1,25 +1,25 @@
 // Source/D2Game/Unit/SUnitDmg.cpp
-// D2R 91923 Debug - 95 functions, 49,217 bytes
+// D2R 91923 Debug - 96 functions, 49,276 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
 // 0x0000000140C1E060
-// sub_0000000140C1E060 - 1373 bytes
+// SUNITDMG_IsHitSuccessful - 1373 bytes
 
 // 0x0000000140C1E5D0
-// sub_0000000140C1E5D0 - 425 bytes
+// SUNITDMG_AllocCombat - 425 bytes
 
 // 0x0000000140C1E780
 // sub_0000000140C1E780 - 1139 bytes
 
 // 0x0000000140C1EC00
-// sub_0000000140C1EC00 - 704 bytes
+// SUNITDMG_GetResultFlags - 704 bytes
 
 // 0x0000000140C1EED0
 // sub_0000000140C1EED0 - 1911 bytes
 
 // 0x0000000140C1F650
-// sub_0000000140C1F650 - 834 bytes
+// SUNITDMG_KillMonster - 834 bytes
 
 // 0x0000000140C1F9A0
 // sub_0000000140C1F9A0 - 4226 bytes
@@ -28,19 +28,19 @@
 // sub_0000000140C20A30 - 3090 bytes
 
 // 0x0000000140C21650
-// sub_0000000140C21650 - 4296 bytes
+// SUNITDMG_FillDamageValues - 4296 bytes
 
 // 0x0000000140C22720
-// sub_0000000140C22720 - 269 bytes
+// SUNITDMG_GetDamageFromUnits - 269 bytes
 
 // 0x0000000140C22840
-// sub_0000000140C22840 - 1076 bytes
+// SUNITDMG_ApplyDamageBonuses - 1076 bytes
 
 // 0x0000000140C22C80
-// sub_0000000140C22C80 - 289 bytes
+// SUNITDMG_FreeAttackerCombatList - 289 bytes
 
 // 0x0000000140C22DB0
-// sub_0000000140C22DB0 - 317 bytes
+// SUNITDMG_FreeAttackerDefenderCombatList - 317 bytes
 
 // 0x0000000140C22F00
 // sub_0000000140C22F00 - 341 bytes
@@ -49,7 +49,7 @@
 // sub_0000000140C23060 - 319 bytes
 
 // 0x0000000140C231B0
-// sub_0000000140C231B0 - 880 bytes
+// SUNITDMG_SetMissileDamageFlagsForNearbyUnits - 880 bytes
 
 // 0x0000000140C23530
 // sub_0000000140C23530 - 78 bytes
@@ -100,67 +100,67 @@
 // sub_0000000140C241D0 - 181 bytes
 
 // 0x0000000140C24290
-// sub_0000000140C24290 - 246 bytes
+// SUNITDMG_RollDamageValueInRange - 246 bytes
 
 // 0x0000000140C24390
-// sub_0000000140C24390 - 223 bytes
+// SUNITDMG_AddStatDamage - 223 bytes
 
 // 0x0000000140C24480
-// sub_0000000140C24480 - 94 bytes
+// SUNITDMG_DrainLife - 94 bytes
 
 // 0x0000000140C244F0
-// sub_0000000140C244F0 - 213 bytes
+// SUNITDMG_AddLeechedLife - 213 bytes
 
 // 0x0000000140C245D0
-// sub_0000000140C245D0 - 173 bytes
+// SUNITDMG_AddLeechedMana - 173 bytes
 
 // 0x0000000140C24690
-// sub_0000000140C24690 - 113 bytes
+// SUNITDMG_DrainMana - 113 bytes
 
 // 0x0000000140C24710
-// sub_0000000140C24710 - 128 bytes
+// SUNITDMG_DrainStamina - 128 bytes
 
 // 0x0000000140C247A0
-// sub_0000000140C247A0 - 733 bytes
+// SUNITDMG_ApplyStun - 733 bytes
 
 // 0x0000000140C24A90
 // sub_0000000140C24A90 - 164 bytes
 
 // 0x0000000140C24B40
-// sub_0000000140C24B40 - 847 bytes
+// SUNITDMG_ApplyPoisonDamage - 847 bytes
 
 // 0x0000000140C24EA0
 // sub_0000000140C24EA0 - 460 bytes
 
 // 0x0000000140C25080
-// sub_0000000140C25080 - 134 bytes
+// SUNITDMG_RemoveShatterState - 134 bytes
 
 // 0x0000000140C25110
-// sub_0000000140C25110 - 632 bytes
+// SUNITDMG_ApplyBurnDamage - 632 bytes
 
 // 0x0000000140C25390
-// sub_0000000140C25390 - 107 bytes
+// SUNITDMG_IsMonsterWithoutDeadCol - 107 bytes
 
 // 0x0000000140C25410
-// sub_0000000140C25410 - 884 bytes
+// SUNITDMG_ApplyColdState - 884 bytes
 
 // 0x0000000140C25790
-// sub_0000000140C25790 - 484 bytes
+// SUNITDMG_RemoveFreezeState - 484 bytes
 
 // 0x0000000140C25980
-// sub_0000000140C25980 - 1085 bytes
+// SUNITDMG_ApplyFreezeState - 1085 bytes
 
 // 0x0000000140C25DD0
 // sub_0000000140C25DD0 - 91 bytes
 
 // 0x0000000140C25E40
-// sub_0000000140C25E40 - 160 bytes
+// SUNITDMG_AddUndeadDamagePercent - 160 bytes
 
 // 0x0000000140C25EF0
-// sub_0000000140C25EF0 - 354 bytes
+// SUNITDMG_AddMonTypeDamagePercent - 354 bytes
 
 // 0x0000000140C26060
-// sub_0000000140C26060 - 132 bytes
+// SUNITDMG_ApplyDamageTargetAc - 132 bytes
 
 // 0x0000000140C260F0
 // sub_0000000140C260F0 - 728 bytes
@@ -169,88 +169,88 @@
 // sub_0000000140C263D0 - 752 bytes
 
 // 0x0000000140C266D0
-// sub_0000000140C266D0 - 618 bytes
+// SUNITDMG_GetEffectiveResistance - 618 bytes
 
 // 0x0000000140C26940
-// sub_0000000140C26940 - 330 bytes
+// SUNITDMG_AbsorbDamage - 330 bytes
 
 // 0x0000000140C26A90
-// sub_0000000140C26A90 - 538 bytes
+// SUNITDMG_ApplyResistancesAndAbsorb - 538 bytes
 
 // 0x0000000140C26CB0
-// sub_0000000140C26CB0 - 554 bytes
+// SUNITDMG_GetDamageReductionShift - 554 bytes
 
 // 0x0000000140C26EE0
-// sub_0000000140C26EE0 - 324 bytes
+// SUNITDMG_ApplyFreezeDurationModifiers - 324 bytes
 
 // 0x0000000140C27030
-// sub_0000000140C27030 - 137 bytes
+// SUNITDMG_GetMonsterDrain - 137 bytes
 
 // 0x0000000140C270C0
-// sub_0000000140C270C0 - 1727 bytes
+// SUNITDMG_ApplyLeech - 1727 bytes
 
 // 0x0000000140C27790
-// sub_0000000140C27790 - 439 bytes
+// SUNITDMG_AddCombatRecord - 439 bytes
 
 // 0x0000000140C27950
-// sub_0000000140C27950 - 664 bytes
+// SUNITDMG_ShouldSkipHitRecovery - 664 bytes
 
 // 0x0000000140C27BF0
-// sub_0000000140C27BF0 - 231 bytes
+// SUNITDMG_OpenBarricadeObject - 231 bytes
 
 // 0x0000000140C27CE0
-// sub_0000000140C27CE0 - 478 bytes
+// SUNITDMG_GetHitClass - 478 bytes
 
 // 0x0000000140C27ED0
-// sub_0000000140C27ED0 - 99 bytes
+// SUNITDMG_ApplyHitClass - 99 bytes
 
 // 0x0000000140C27F40
-// sub_0000000140C27F40 - 97 bytes
+// SUNITDMG_SetHitClassIfUnset - 97 bytes
 
 // 0x0000000140C27FB0
 // sub_0000000140C27FB0 - 563 bytes
 
 // 0x0000000140C281F0
-// sub_0000000140C281F0 - 614 bytes
+// SUNITDMG_DamageItems - 614 bytes
 
 // 0x0000000140C28460
-// sub_0000000140C28460 - 237 bytes
+// SUNITDMG_PreventMonsterHeal - 237 bytes
 
 // 0x0000000140C28560
-// sub_0000000140C28560 - 545 bytes
+// SUNITDMG_ApplyTargetDefenseModifiers - 545 bytes
 
 // 0x0000000140C28790
-// sub_0000000140C28790 - 444 bytes
+// SUNITDMG_GetWieldedTypeStatMax - 444 bytes
 
 // 0x0000000140C28960
-// sub_0000000140C28960 - 1539 bytes
+// SUNITDMG_ApplyDodge - 1539 bytes
 
 // 0x0000000140C28F70
-// sub_0000000140C28F70 - 296 bytes
+// SUNITDMG_ApplyLevelDifferenceFactor - 296 bytes
 
 // 0x0000000140C290A0
 // sub_0000000140C290A0 - 95 bytes
 
 // 0x0000000140C29110
-// sub_0000000140C29110 - 332 bytes
+// SUNITDMG_CapHirelingExperience - 332 bytes
 
 // 0x0000000140C29270
-// sub_0000000140C29270 - 309 bytes
+// SUNITDMG_ComputeExperienceGain - 309 bytes
 
 // 0x0000000140C293B0
-// sub_0000000140C293B0 - 463 bytes
+// SUNITDMG_AddExperienceForPlayer - 463 bytes
 
 // 0x0000000140C29590
-// sub_0000000140C29590 - 397 bytes
+// SUNITDMG_PartyCallback_ComputePartyExperience - 397 bytes
 
 // 0x0000000140C29730
-// sub_0000000140C29730 - 611 bytes
+// SUNITDMG_DistributePartyExperience - 611 bytes
 
 // 0x0000000140C299A0
-// sub_0000000140C299A0 - 264 bytes
+// SUNITDMG_GetExperienceOwner - 264 bytes
 
 // 0x0000000140C29AB0
-// sub_0000000140C29AB0 - 686 bytes
+// SUNITDMG_AddExperienceForHireling - 686 bytes
 
 // 0x0000000140C2D2A0
 // sub_0000000140C2D2A0 - 115 bytes
@@ -287,3 +287,6 @@
 
 // 0x0000000140C2EDF0
 // sub_0000000140C2EDF0 - 120 bytes
+
+// 0x0000000140C2EF10
+// sub_0000000140C2EF10 - 59 bytes

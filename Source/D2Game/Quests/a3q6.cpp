@@ -1,5 +1,5 @@
 // Source/D2Game/Quests/a3q6.cpp
-// D2R 91923 Debug - 13 functions, 4,758 bytes
+// D2R 91923 Debug - 16 functions, 5,243 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -12,32 +12,41 @@
 // 0x0000000140F32720
 // sub_0000000140F32720 - 165 bytes
 
+// 0x0000000140F3D600
+// ACT3Q6_SetCompletionStates - 135 bytes
+
+// 0x0000000140F3D690
+// ACT3Q6_UnitIterate_UpdateQuestStateAfterMonsterKill - 189 bytes
+
+// 0x0000000140F3D760
+// ACT3Q6_UnitIterate_StatusCyclerEx - 161 bytes
+
 // 0x0000000140F3D810
-// sub_0000000140F3D810 - 411 bytes
+// ACT3Q6_Callback00_NpcActivate - 411 bytes
 
 // 0x0000000140F3D9C0
-// sub_0000000140F3D9C0 - 175 bytes
+// ACT3Q6_Callback02_NpcDeactivate - 175 bytes
 
 // 0x0000000140F3DA80
-// sub_0000000140F3DA80 - 939 bytes
+// ACT3Q6_Callback03_ChangedLevel - 939 bytes
 
 // 0x0000000140F3DE40
-// sub_0000000140F3DE40 - 598 bytes
+// ACT3Q6_Callback11_ScrollMessage - 598 bytes
 
 // 0x0000000140F3E0E0
-// sub_0000000140F3E0E0 - 96 bytes
+// ACT3Q6_Timer_StatusCycler - 96 bytes
 
 // 0x0000000140F3E150
-// sub_0000000140F3E150 - 217 bytes
+// ACT3Q6_UnitIterate_SetPrimaryGoalDone - 217 bytes
 
 // 0x0000000140F3E230
-// sub_0000000140F3E230 - 123 bytes
+// ACT3Q6_UnitIterate_SetPrimaryGoalDoneForPartyMembers - 123 bytes
 
 // 0x0000000140F3E2C0
-// sub_0000000140F3E2C0 - 138 bytes
+// ACT3Q6_UnitIterate_SetCompletionFlag - 138 bytes
 
 // 0x0000000140F3E350
-// sub_0000000140F3E350 - 90 bytes
+// ACT3Q6_UnitIterate_AttachCompletionSound - 90 bytes
 
 // 0x0000000140F3E3B0
-// sub_0000000140F3E3B0 - 1091 bytes
+// ACT3Q6_Callback08_MonsterKilled - 1091 bytes

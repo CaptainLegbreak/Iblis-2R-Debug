@@ -1,7 +1,28 @@
 // Source/D2Render/clutter.cpp
-// D2R 91923 Debug - 11 functions, 3,301 bytes
+// D2R 91923 Debug - 23 functions, 13,237 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014313FC80
+// sub_000000014313FC80 - 3705 bytes
+
+// 0x0000000143140B00
+// sub_0000000143140B00 - 57 bytes
+
+// 0x0000000143140B40
+// ClutterSystem::ComputePlacement - 2081 bytes
+
+// 0x0000000143141370
+// ClutterSystem::RenderModels - 1710 bytes
+
+// 0x0000000143141A30
+// ClutterSystem::RenderGrass - 1175 bytes
+
+// 0x0000000143141ED0
+// sub_0000000143141ED0 - 35 bytes
+
+// 0x0000000143141F30
+// sub_0000000143141F30 - 465 bytes
 
 // 0x0000000143142160
 // sub_0000000143142160 - 2194 bytes
@@ -35,3 +56,18 @@
 
 // 0x00000001431465A0
 // sub_00000001431465A0 - 112 bytes
+
+// 0x0000000143146750
+// sub_0000000143146750 - 42 bytes
+
+// 0x0000000143146A60
+// sub_0000000143146A60 - 318 bytes
+
+// 0x0000000143147530
+// sub_0000000143147530 - 67 bytes
+
+// 0x0000000143147D10
+// sub_0000000143147D10 - 36 bytes
+
+// 0x0000000143148540
+// sub_0000000143148540 - 245 bytes

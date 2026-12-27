@@ -1,7 +1,31 @@
 // Source/Packages/casc/src/dynamic/key_state.cpp
-// D2R 91923 Debug - 4 functions, 1,866 bytes
+// D2R 91923 Debug - 12 functions, 4,168 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014365E000
+// sub_000000014365E000 - 125 bytes
+
+// 0x000000014365E090
+// sub_000000014365E090 - 614 bytes
+
+// 0x000000014365E300
+// sub_000000014365E300 - 432 bytes
+
+// 0x000000014365E4C0
+// sub_000000014365E4C0 - 26 bytes
+
+// 0x000000014365E4E0
+// sub_000000014365E4E0 - 264 bytes
+
+// 0x000000014365E5F0
+// sub_000000014365E5F0 - 21 bytes
+
+// 0x000000014365E610
+// sub_000000014365E610 - 320 bytes
+
+// 0x000000014365E760
+// sub_000000014365E760 - 500 bytes
 
 // 0x000000014365E960
 // sub_000000014365E960 - 864 bytes

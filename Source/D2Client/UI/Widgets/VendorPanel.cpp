@@ -1,5 +1,5 @@
 // Source/D2Client/UI/Widgets/VendorPanel.cpp
-// D2R 91923 Debug - 21 functions, 11,956 bytes
+// D2R 91923 Debug - 22 functions, 12,040 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -65,3 +65,6 @@
 
 // 0x0000000140750A40
 // sub_0000000140750A40 - 87 bytes
+
+// 0x0000000140750AB0
+// sub_0000000140750AB0 - 84 bytes

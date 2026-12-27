@@ -1,22 +1,25 @@
 // Source/D2Client/Skills/Skills.cpp
-// D2R 91923 Debug - 71 functions, 28,341 bytes
+// D2R 91923 Debug - 72 functions, 28,480 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
+// 0x0000000140702FB0
+// sub_0000000140702FB0 - 139 bytes
+
 // 0x0000000140703050
-// sub_0000000140703050 - 723 bytes
+// SKILLS_ScanArea - 723 bytes
 
 // 0x0000000140703330
 // sub_0000000140703330 - 60 bytes
 
 // 0x0000000140703380
-// sub_0000000140703380 - 216 bytes
+// SKILLS_DoUsedSkill - 216 bytes
 
 // 0x0000000140703460
 // sub_0000000140703460 - 119 bytes
 
 // 0x00000001407034E0
-// sub_00000001407034E0 - 1690 bytes
+// SKILLS_DoClientSkill - 1690 bytes
 
 // 0x0000000140703B80
 // sub_0000000140703B80 - 62 bytes
@@ -40,7 +43,7 @@
 // sub_0000000140704540 - 514 bytes
 
 // 0x0000000140704750
-// sub_0000000140704750 - 220 bytes
+// SKILLS_RaiseTargetUnitEvent - 220 bytes
 
 // 0x0000000140704840
 // sub_0000000140704840 - 267 bytes
@@ -88,7 +91,7 @@
 // sub_0000000140706510 - 129 bytes
 
 // 0x00000001407065A0
-// sub_00000001407065A0 - 249 bytes
+// SKILLS_ScanFindUnit - 249 bytes
 
 // 0x00000001407066A0
 // sub_00000001407066A0 - 253 bytes
@@ -124,7 +127,7 @@
 // sub_00000001407076B0 - 210 bytes
 
 // 0x0000000140707790
-// sub_0000000140707790 - 495 bytes
+// SKILLS_CanThrow - 495 bytes
 
 // 0x0000000140707990
 // sub_0000000140707990 - 93 bytes
@@ -148,40 +151,40 @@
 // sub_0000000140707D00 - 238 bytes
 
 // 0x0000000140707E00
-// sub_0000000140707E00 - 317 bytes
+// SKILLS_GetAttackMode - 317 bytes
 
 // 0x0000000140707F50
-// sub_0000000140707F50 - 236 bytes
+// SKILLS_CheckSkillTarget - 236 bytes
 
 // 0x0000000140708050
-// sub_0000000140708050 - 132 bytes
+// SKILLS_IsAlliedUnit - 132 bytes
 
 // 0x00000001407080E0
-// sub_00000001407080E0 - 1536 bytes
+// SKILLS_CanScanUnit - 1536 bytes
 
 // 0x00000001407086F0
-// sub_00000001407086F0 - 261 bytes
+// SKILLS_IsPointNearRoom - 261 bytes
 
 // 0x0000000140708800
-// sub_0000000140708800 - 51 bytes
+// SKILLS_ScanCountCallback - 51 bytes
 
 // 0x0000000140708840
-// sub_0000000140708840 - 178 bytes
+// SKILLS_ScanFindCallback - 178 bytes
 
 // 0x0000000140708900
-// sub_0000000140708900 - 130 bytes
+// SKILLS_CheckWeaponStart - 130 bytes
 
 // 0x0000000140708990
-// sub_0000000140708990 - 73 bytes
+// SKILLS_CheckThrowStart - 73 bytes
 
 // 0x00000001407089E0
-// sub_00000001407089E0 - 266 bytes
+// SKILLS_CheckPetTarget - 266 bytes
 
 // 0x0000000140708B10
-// sub_0000000140708B10 - 162 bytes
+// SKILLS_UseBowOrCallTarget - 162 bytes
 
 // 0x0000000140708BC0
-// sub_0000000140708BC0 - 292 bytes
+// SKILLS_ThrowWeapon - 292 bytes
 
 // 0x0000000140708CF0
 // sub_0000000140708CF0 - 311 bytes
@@ -199,13 +202,13 @@
 // sub_0000000140709030 - 62 bytes
 
 // 0x0000000140709080
-// sub_0000000140709080 - 3753 bytes
+// SKILLS_StartClientSkill - 3753 bytes
 
 // 0x0000000140709F30
-// sub_0000000140709F30 - 357 bytes
+// SKILLS_SpawnRing - 357 bytes
 
 // 0x000000014070A0A0
-// sub_000000014070A0A0 - 243 bytes
+// SKILLS_HandleMoveSkillEnd - 243 bytes
 
 // 0x000000014070A1E0
 // sub_000000014070A1E0 - 145 bytes

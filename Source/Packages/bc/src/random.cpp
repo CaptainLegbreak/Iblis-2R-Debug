@@ -1,0 +1,46 @@
+// Source/Packages/bc/src/random.cpp
+// D2R 91923 Debug - 14 functions, 3,281 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143795630
+// bcMurmurHashData128 - 167 bytes
+
+// 0x0000000143795720
+// bcMurmur128::Data - 503 bytes
+
+// 0x0000000143795920
+// bcMurmur128::Done - 132 bytes
+
+// 0x00000001437959B0
+// sub_00000001437959B0 - 435 bytes
+
+// 0x0000000143795B70
+// sub_0000000143795B70 - 892 bytes
+
+// 0x0000000143795F00
+// sub_0000000143795F00 - 231 bytes
+
+// 0x0000000143796260
+// sub_0000000143796260 - 48 bytes
+
+// 0x00000001437962A0
+// sub_00000001437962A0 - 36 bytes
+
+// 0x00000001437962D0
+// sub_00000001437962D0 - 105 bytes
+
+// 0x0000000143796340
+// sub_0000000143796340 - 114 bytes
+
+// 0x00000001437963C0
+// sub_00000001437963C0 - 159 bytes
+
+// 0x00000001437964B0
+// sub_00000001437964B0 - 57 bytes
+
+// 0x00000001437964F0
+// sub_00000001437964F0 - 190 bytes
+
+// 0x00000001437965C0
+// sub_00000001437965C0 - 212 bytes

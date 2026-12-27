@@ -1,13 +1,16 @@
 // Source/D2Game/Skills/SkillMonst.cpp
-// D2R 91923 Debug - 53 functions, 29,968 bytes
+// D2R 91923 Debug - 54 functions, 31,017 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140E5BD80
+// sub_0000000140E5BD80 - 1049 bytes
 
 // 0x0000000140E5C1A0
 // sub_0000000140E5C1A0 - 230 bytes
 
 // 0x0000000140E5C290
-// sub_0000000140E5C290 - 581 bytes
+// SKILLS_SrvSt42_FireHit - 581 bytes
 
 // 0x0000000140E5C4E0
 // sub_0000000140E5C4E0 - 142 bytes
@@ -22,13 +25,13 @@
 // sub_0000000140E5C870 - 570 bytes
 
 // 0x0000000140E5CAB0
-// sub_0000000140E5CAB0 - 298 bytes
+// SKILLS_SrvSt44_MaggotUp - 298 bytes
 
 // 0x0000000140E5CBE0
 // sub_0000000140E5CBE0 - 146 bytes
 
 // 0x0000000140E5CC80
-// sub_0000000140E5CC80 - 348 bytes
+// SKILLS_SrvDo086_MaggotDown - 348 bytes
 
 // 0x0000000140E5CDF0
 // sub_0000000140E5CDF0 - 546 bytes
@@ -37,112 +40,112 @@
 // sub_0000000140E5D020 - 139 bytes
 
 // 0x0000000140E5D0C0
-// sub_0000000140E5D0C0 - 859 bytes
+// SKILLS_SrvDo088_AndrialSpray - 859 bytes
 
 // 0x0000000140E5D430
-// sub_0000000140E5D430 - 1078 bytes
+// SKILLS_SrvSt47_Jump - 1078 bytes
 
 // 0x0000000140E5D870
-// sub_0000000140E5D870 - 1178 bytes
+// SKILLS_SrvDo089_Jump - 1178 bytes
 
 // 0x0000000140E5DD10
 // sub_0000000140E5DD10 - 287 bytes
 
 // 0x0000000140E5DE40
-// sub_0000000140E5DE40 - 266 bytes
+// SKILLS_SrvSt48_SwarmMove - 266 bytes
 
 // 0x0000000140E5DF50
-// sub_0000000140E5DF50 - 473 bytes
+// SKILLS_SrvSt49_Nest_EvilHutSpawner - 473 bytes
 
 // 0x0000000140E5E130
-// sub_0000000140E5E130 - 784 bytes
+// SKILLS_SrvDo091_Nest_EvilHutSpawner - 784 bytes
 
 // 0x0000000140E5E450
-// sub_0000000140E5E450 - 230 bytes
+// SKILLS_SrvSt50_QuickStrike - 230 bytes
 
 // 0x0000000140E5E540
-// sub_0000000140E5E540 - 396 bytes
+// SKILLS_SrvDo092_QuickStrike - 396 bytes
 
 // 0x0000000140E5E6E0
-// sub_0000000140E5E6E0 - 793 bytes
+// SKILLS_SrvDo093_GargoyleTrap - 793 bytes
 
 // 0x0000000140E5EA00
 // sub_0000000140E5EA00 - 70 bytes
 
 // 0x0000000140E5EA50
-// sub_0000000140E5EA50 - 83 bytes
+// SKILLS_SrvDo094_Submerge - 83 bytes
 
 // 0x0000000140E5EAB0
 // sub_0000000140E5EAB0 - 79 bytes
 
 // 0x0000000140E5EB10
-// sub_0000000140E5EB10 - 272 bytes
+// SKILLS_SrvSt53_MonInferno - 272 bytes
 
 // 0x0000000140E5EC30
-// sub_0000000140E5EC30 - 1027 bytes
+// SKILLS_SrvDo095_MonInferno - 1027 bytes
 
 // 0x0000000140E5F040
-// sub_0000000140E5F040 - 1027 bytes
+// SKILLS_SrvDo152_DiabLight - 1027 bytes
 
 // 0x0000000140E5F450
-// sub_0000000140E5F450 - 703 bytes
+// SKILLS_SrvDo096_ZakarumHeal_Bestow - 703 bytes
 
 // 0x0000000140E5F720
 // sub_0000000140E5F720 - 632 bytes
 
 // 0x0000000140E5F9A0
-// sub_0000000140E5F9A0 - 694 bytes
+// SKILLS_SrvDo097_Resurrect - 694 bytes
 
 // 0x0000000140E5FC60
-// sub_0000000140E5FC60 - 219 bytes
+// SKILLS_SrvDo098_MonTeleport - 219 bytes
 
 // 0x0000000140E5FD50
-// sub_0000000140E5FD50 - 879 bytes
+// SKILLS_SrvDo099_PrimePoisonNova - 879 bytes
 
 // 0x0000000140E600D0
-// sub_0000000140E600D0 - 638 bytes
+// SKILLS_SrvDo100_DiabCold - 638 bytes
 
 // 0x0000000140E60360
-// sub_0000000140E60360 - 838 bytes
+// SKILLS_SrvDo101_FingerMageSpider - 838 bytes
 
 // 0x0000000140E606B0
-// sub_0000000140E606B0 - 566 bytes
+// SKILLS_SrvDo102_DiabWall - 566 bytes
 
 // 0x0000000140E608F0
-// sub_0000000140E608F0 - 252 bytes
+// SKILLS_SrvSt54_DiabRun - 252 bytes
 
 // 0x0000000140E60A00
-// sub_0000000140E60A00 - 1342 bytes
+// SKILLS_SrvDo103_DiabRun - 1342 bytes
 
 // 0x0000000140E60F50
-// sub_0000000140E60F50 - 485 bytes
+// SKILLS_SrvDo104_DiabPrison - 485 bytes
 
 // 0x0000000140E61140
-// sub_0000000140E61140 - 1042 bytes
+// SKILLS_SrvDo105_DesertTurret - 1042 bytes
 
 // 0x0000000140E61560
-// sub_0000000140E61560 - 356 bytes
+// SKILLS_SrvDo106_ArcaneTower - 356 bytes
 
 // 0x0000000140E616D0
-// sub_0000000140E616D0 - 570 bytes
+// SKILLS_SrvSt55_Mosquito - 570 bytes
 
 // 0x0000000140E61910
-// sub_0000000140E61910 - 1257 bytes
+// SKILLS_SrvDo107_Mosquito - 1257 bytes
 
 // 0x0000000140E61E00
-// sub_0000000140E61E00 - 574 bytes
+// SKILLS_ConsumeCorpse - 574 bytes
 
 // 0x0000000140E62050
 // sub_0000000140E62050 - 703 bytes
 
 // 0x0000000140E62320
-// sub_0000000140E62320 - 703 bytes
+// SKILLS_SrvDo149_NecromageMissile - 703 bytes
 
 // 0x0000000140E625F0
-// sub_0000000140E625F0 - 839 bytes
+// SKILLS_SrvDo110_Hireable_RogueMissile - 839 bytes
 
 // 0x0000000140E62940
-// sub_0000000140E62940 - 594 bytes
+// SKILLS_SrvDo111_FetishAura - 594 bytes
 
 // 0x0000000140E62BA0
 // sub_0000000140E62BA0 - 1289 bytes
@@ -154,10 +157,10 @@
 // sub_0000000140E632B0 - 485 bytes
 
 // 0x0000000140E634A0
-// sub_0000000140E634A0 - 624 bytes
+// SKILLS_UpdateInfernoAnimationParameters - 624 bytes
 
 // 0x0000000140E63720
-// sub_0000000140E63720 - 217 bytes
+// SKILLS_ScheduleInfernoEndAnim - 217 bytes
 
 // 0x0000000140E63800
 // sub_0000000140E63800 - 341 bytes

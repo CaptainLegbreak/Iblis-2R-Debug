@@ -7,43 +7,43 @@
 // sub_0000000140BE1470 - 109 bytes
 
 // 0x0000000140BE14F0
-// sub_0000000140BE14F0 - 269 bytes
+// PLAYER_Create - 269 bytes
 
 // 0x0000000140BE1610
-// sub_0000000140BE1610 - 262 bytes
+// PLAYER_Destroy - 262 bytes
 
 // 0x0000000140BE1720
-// sub_0000000140BE1720 - 119 bytes
+// PLAYER_RemoveAllPlayers - 119 bytes
 
 // 0x0000000140BE17A0
-// sub_0000000140BE17A0 - 210 bytes
+// PLAYER_InitializePosition - 210 bytes
 
 // 0x0000000140BE1880
 // sub_0000000140BE1880 - 58 bytes
 
 // 0x0000000140BE18C0
-// sub_0000000140BE18C0 - 189 bytes
+// PLAYER_CreateStartItemsFromCharStatsTxt - 189 bytes
 
 // 0x0000000140BE1990
 // sub_0000000140BE1990 - 790 bytes
 
 // 0x0000000140BE1CB0
-// sub_0000000140BE1CB0 - 123 bytes
+// PLAYER_IsBusy - 123 bytes
 
 // 0x0000000140BE1D40
-// sub_0000000140BE1D40 - 140 bytes
+// PLAYER_SetUniqueIdInPlayerData - 140 bytes
 
 // 0x0000000140BE1DE0
-// sub_0000000140BE1DE0 - 132 bytes
+// PLAYER_GetUniqueIdFromPlayerData - 132 bytes
 
 // 0x0000000140BE1E70
-// sub_0000000140BE1E70 - 450 bytes
+// PLAYER_RemoveTownPortal - 450 bytes
 
 // 0x0000000140BE2040
 // sub_0000000140BE2040 - 463 bytes
 
 // 0x0000000140BE2220
-// sub_0000000140BE2220 - 523 bytes
+// PLAYER_DropGold - 523 bytes
 
 // 0x0000000140BE2440
 // sub_0000000140BE2440 - 70 bytes
@@ -79,7 +79,7 @@
 // sub_0000000140BE2AC0 - 24 bytes
 
 // 0x0000000140BE2AE0
-// sub_0000000140BE2AE0 - 618 bytes
+// PLAYER_ApplyWeaponStatsForSkill - 618 bytes
 
 // 0x0000000140BE2D50
 // sub_0000000140BE2D50 - 202 bytes
@@ -88,7 +88,7 @@
 // sub_0000000140BE2E20 - 522 bytes
 
 // 0x0000000140BE3030
-// sub_0000000140BE3030 - 93 bytes
+// GameSetClientHotkeySkill - 93 bytes
 
 // 0x0000000140BE30A0
 // sub_0000000140BE30A0 - 243 bytes
@@ -124,13 +124,13 @@
 // sub_0000000140BE3B90 - 64 bytes
 
 // 0x0000000140BE3BE0
-// sub_0000000140BE3BE0 - 699 bytes
+// PLAYER_ApplyDeathGoldLoss - 699 bytes
 
 // 0x0000000140BE3EB0
-// sub_0000000140BE3EB0 - 477 bytes
+// PLAYER_ApplyDeathExperienceLoss - 477 bytes
 
 // 0x0000000140BE40A0
-// sub_0000000140BE40A0 - 74 bytes
+// PLAYER_CheckHostilityCallback - 74 bytes
 
 // 0x0000000140BE40F0
-// sub_0000000140BE40F0 - 74 bytes
+// PLAYER_CheckHostileToUnitCallback - 74 bytes

@@ -1,5 +1,5 @@
 // Source/Packages/tact/src/file_manifest/file_manifest_reader.cpp
-// D2R 91923 Debug - 24 functions, 10,714 bytes
+// D2R 91923 Debug - 25 functions, 10,830 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -74,3 +74,6 @@
 
 // 0x00000001435A81F0
 // sub_00000001435A81F0 - 37 bytes
+
+// 0x00000001435A8520
+// sub_00000001435A8520 - 116 bytes

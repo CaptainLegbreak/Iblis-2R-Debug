@@ -1,5 +1,5 @@
 // Source/D2Render/terrain.cpp
-// D2R 91923 Debug - 135 functions, 45,557 bytes
+// D2R 91923 Debug - 147 functions, 48,491 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -407,3 +407,39 @@
 
 // 0x0000000142D6CCA0
 // BinCache::Update - 4296 bytes
+
+// 0x0000000142D6E1A0
+// BinCache::UpdateBinConstants - 425 bytes
+
+// 0x0000000142D6EB60
+// sub_0000000142D6EB60 - 91 bytes
+
+// 0x0000000142D6F4C0
+// sub_0000000142D6F4C0 - 183 bytes
+
+// 0x0000000142D6F690
+// sub_0000000142D6F690 - 733 bytes
+
+// 0x0000000142D701D0
+// sub_0000000142D701D0 - 17 bytes
+
+// 0x0000000142D701F0
+// sub_0000000142D701F0 - 17 bytes
+
+// 0x0000000142D71790
+// sub_0000000142D71790 - 66 bytes
+
+// 0x0000000142D717F0
+// sub_0000000142D717F0 - 226 bytes
+
+// 0x0000000142D71910
+// sub_0000000142D71910 - 111 bytes
+
+// 0x0000000142D719B0
+// sub_0000000142D719B0 - 11 bytes
+
+// 0x0000000142D71A50
+// sub_0000000142D71A50 - 177 bytes
+
+// 0x0000000142D71DA0
+// sub_0000000142D71DA0 - 877 bytes

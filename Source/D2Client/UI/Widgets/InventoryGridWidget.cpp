@@ -1,5 +1,5 @@
 // Source/D2Client/UI/Widgets/InventoryGridWidget.cpp
-// D2R 91923 Debug - 54 functions, 30,125 bytes
+// D2R 91923 Debug - 60 functions, 30,478 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -164,3 +164,21 @@
 
 // 0x00000001408C29C0
 // sub_00000001408C29C0 - 63 bytes
+
+// 0x00000001408C2B30
+// sub_00000001408C2B30 - 84 bytes
+
+// 0x00000001408C2BF0
+// sub_00000001408C2BF0 - 88 bytes
+
+// 0x00000001408C2C60
+// sub_00000001408C2C60 - 72 bytes
+
+// 0x00000001408C2CC0
+// sub_00000001408C2CC0 - 48 bytes
+
+// 0x00000001408C2D00
+// sub_00000001408C2D00 - 18 bytes
+
+// 0x00000001408C2D20
+// sub_00000001408C2D20 - 43 bytes

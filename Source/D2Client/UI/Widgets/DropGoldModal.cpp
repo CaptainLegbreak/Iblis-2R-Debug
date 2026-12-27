@@ -1,7 +1,10 @@
 // Source/D2Client/UI/Widgets/DropGoldModal.cpp
-// D2R 91923 Debug - 10 functions, 5,376 bytes
+// D2R 91923 Debug - 13 functions, 5,655 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143F88900
+// sub_0000000143F88900 - 107 bytes
 
 // 0x0000000143F88980
 // sub_0000000143F88980 - 1609 bytes
@@ -32,3 +35,9 @@
 
 // 0x0000000143F8AE50
 // sub_0000000143F8AE50 - 65 bytes
+
+// 0x0000000143F8B0D0
+// sub_0000000143F8B0D0 - 84 bytes
+
+// 0x0000000143F8B1B0
+// sub_0000000143F8B1B0 - 88 bytes

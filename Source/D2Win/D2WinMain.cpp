@@ -1,5 +1,5 @@
 // Source/D2Win/D2WinMain.cpp
-// D2R 91923 Debug - 41 functions, 5,450 bytes
+// D2R 91923 Debug - 45 functions, 5,922 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -125,3 +125,15 @@
 
 // 0x00000001416CFDF0
 // sub_00000001416CFDF0 - 287 bytes
+
+// 0x00000001416CFFA0
+// sub_00000001416CFFA0 - 66 bytes
+
+// 0x00000001416D0000
+// sub_00000001416D0000 - 73 bytes
+
+// 0x00000001416D0350
+// sub_00000001416D0350 - 224 bytes
+
+// 0x00000001416D05C0
+// sub_00000001416D05C0 - 109 bytes

@@ -1,5 +1,5 @@
 // Source/D2Common/Dungeon/Dungeon.cpp
-// D2R 91923 Debug - 118 functions, 13,333 bytes
+// D2R 91923 Debug - 119 functions, 13,479 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -28,22 +28,22 @@
 // sub_000000014090B7B0 - 87 bytes
 
 // 0x000000014090B810
-// sub_000000014090B810 - 113 bytes
+// DUNGEON_GetWallTilesFromRoom - 113 bytes
 
 // 0x000000014090B890
-// sub_000000014090B890 - 169 bytes
+// DungeonGetRoomFloorTiles - 169 bytes
 
 // 0x000000014090B940
 // sub_000000014090B940 - 121 bytes
 
 // 0x000000014090B9C0
-// sub_000000014090B9C0 - 31 bytes
+// DUNGEON_GetTileDataFromAct - 31 bytes
 
 // 0x000000014090B9F0
-// sub_000000014090B9F0 - 134 bytes
+// DUNGEON_GetRoomCoordinates - 134 bytes
 
 // 0x000000014090BA80
-// sub_000000014090BA80 - 100 bytes
+// RoomGetClientRooms - 100 bytes
 
 // 0x000000014090BAF0
 // sub_000000014090BAF0 - 266 bytes
@@ -91,10 +91,10 @@
 // sub_000000014090C590 - 67 bytes
 
 // 0x000000014090C5E0
-// sub_000000014090C5E0 - 68 bytes
+// DUNGEON_GetRoomFromAct - 68 bytes
 
 // 0x000000014090C630
-// sub_000000014090C630 - 85 bytes
+// RoomGetLevelID - 85 bytes
 
 // 0x000000014090C690
 // sub_000000014090C690 - 47 bytes
@@ -130,7 +130,7 @@
 // sub_000000014090CB40 - 102 bytes
 
 // 0x000000014090CBB0
-// sub_000000014090CBB0 - 135 bytes
+// DUNGEON_AllocDrlgDelete - 135 bytes
 
 // 0x000000014090CC40
 // sub_000000014090CC40 - 155 bytes
@@ -145,7 +145,7 @@
 // sub_000000014090CDF0 - 70 bytes
 
 // 0x000000014090CE40
-// sub_000000014090CE40 - 110 bytes
+// DUNGEON_SetRoomUnitsActive - 110 bytes
 
 // 0x000000014090CEC0
 // sub_000000014090CEC0 - 243 bytes
@@ -169,13 +169,13 @@
 // sub_000000014090D280 - 122 bytes
 
 // 0x000000014090D300
-// sub_000000014090D300 - 43 bytes
+// DungeonTestRoomTown - 43 bytes
 
 // 0x000000014090D340
 // sub_000000014090D340 - 33 bytes
 
 // 0x000000014090D370
-// sub_000000014090D370 - 51 bytes
+// DUNGEON_GetTownLevelIdFromActNo - 51 bytes
 
 // 0x000000014090D3B0
 // sub_000000014090D3B0 - 73 bytes
@@ -187,13 +187,13 @@
 // sub_000000014090D480 - 79 bytes
 
 // 0x000000014090D4E0
-// sub_000000014090D4E0 - 57 bytes
+// DUNGEON_GetNumberOfPopulatedRoomsInLevel - 57 bytes
 
 // 0x000000014090D520
 // sub_000000014090D520 - 73 bytes
 
 // 0x000000014090D570
-// sub_000000014090D570 - 81 bytes
+// DUNGEON_UpdateWarpRoomSelect - 81 bytes
 
 // 0x000000014090D5D0
 // sub_000000014090D5D0 - 81 bytes
@@ -208,7 +208,7 @@
 // sub_000000014090D6E0 - 92 bytes
 
 // 0x000000014090D750
-// sub_000000014090D750 - 56 bytes
+// DUNGEON_GetRoomCoordListAtSubtile - 56 bytes
 
 // 0x000000014090D790
 // sub_000000014090D790 - 38 bytes
@@ -268,7 +268,7 @@
 // sub_000000014090DE70 - 41 bytes
 
 // 0x000000014090DEA0
-// sub_000000014090DEA0 - 140 bytes
+// DungeonTestRoomGame - 140 bytes
 
 // 0x000000014090DF40
 // sub_000000014090DF40 - 71 bytes
@@ -316,7 +316,7 @@
 // sub_000000014090E5C0 - 94 bytes
 
 // 0x000000014090E630
-// sub_000000014090E630 - 157 bytes
+// sValidateClients - 157 bytes
 
 // 0x000000014090F5A0
 // sub_000000014090F5A0 - 62 bytes
@@ -331,7 +331,7 @@
 // sub_000000014090F710 - 80 bytes
 
 // 0x000000014090F860
-// sub_000000014090F860 - 110 bytes
+// D2DrlgActStrc_alloc - 110 bytes
 
 // 0x000000014090F8F0
 // sub_000000014090F8F0 - 110 bytes
@@ -356,3 +356,6 @@
 
 // 0x0000000140910010
 // sub_0000000140910010 - 31 bytes
+
+// 0x0000000140910760
+// sub_0000000140910760 - 146 bytes

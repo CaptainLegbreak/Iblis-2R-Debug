@@ -1,10 +1,13 @@
 // Source/D2Game/Game/CCmd.cpp
-// D2R 91923 Debug - 16 functions, 2,820 bytes
+// D2R 91923 Debug - 22 functions, 6,912 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
+// 0x0000000140DA5BB0
+// ProcessSystemMessage - 3412 bytes
+
 // 0x0000000140DA6910
-// sub_0000000140DA6910 - 624 bytes
+// ProcessClientMessage - 624 bytes
 
 // 0x0000000140DA6B90
 // sub_0000000140DA6B90 - 289 bytes
@@ -50,3 +53,18 @@
 
 // 0x0000000140DA95C0
 // sub_0000000140DA95C0 - 511 bytes
+
+// 0x0000000140DA9B50
+// sub_0000000140DA9B50 - 59 bytes
+
+// 0x0000000140DAA1E0
+// sub_0000000140DAA1E0 - 378 bytes
+
+// 0x0000000140DAA400
+// sub_0000000140DAA400 - 52 bytes
+
+// 0x0000000140DAA450
+// sub_0000000140DAA450 - 120 bytes
+
+// 0x0000000140DAA620
+// sub_0000000140DAA620 - 71 bytes

@@ -4,4 +4,4 @@
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
 // 0x00000001409A1CC0
-// sub_00000001409A1CC0 - 249 bytes
+// PROFCORE_WriteProfileCounters - 249 bytes

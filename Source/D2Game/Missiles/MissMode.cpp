@@ -1,5 +1,5 @@
 // Source/D2Game/Missiles/MissMode.cpp
-// D2R 91923 Debug - 214 functions, 95,322 bytes
+// D2R 91923 Debug - 218 functions, 95,787 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -7,7 +7,7 @@
 // sub_0000000140C2FA70 - 180 bytes
 
 // 0x0000000140C2FB30
-// sub_0000000140C2FB30 - 2073 bytes
+// MISSMODE_SrvDmgHitHandler - 2073 bytes
 
 // 0x0000000140C30350
 // sub_0000000140C30350 - 559 bytes
@@ -16,7 +16,7 @@
 // sub_0000000140C30590 - 39 bytes
 
 // 0x0000000140C305C0
-// sub_0000000140C305C0 - 1311 bytes
+// MISSMODE_SetDamageFlags - 1311 bytes
 
 // 0x0000000140C30AF0
 // sub_0000000140C30AF0 - 621 bytes
@@ -61,13 +61,13 @@
 // sub_0000000140C31C80 - 107 bytes
 
 // 0x0000000140C31D00
-// sub_0000000140C31D00 - 109 bytes
+// MISSMODE_RollMissileHit - 109 bytes
 
 // 0x0000000140C31D80
-// sub_0000000140C31D80 - 196 bytes
+// MISSMODE_ApplyDamageFlagsAndTargetAc - 196 bytes
 
 // 0x0000000140C31E50
-// sub_0000000140C31E50 - 337 bytes
+// MISSMODE_RollDamageValue - 337 bytes
 
 // 0x0000000140C31FB0
 // sub_0000000140C31FB0 - 390 bytes
@@ -79,13 +79,13 @@
 // sub_0000000140C321D0 - 106 bytes
 
 // 0x0000000140C32240
-// sub_0000000140C32240 - 1689 bytes
+// MISSMODE_FillDamageParams - 1689 bytes
 
 // 0x0000000140C328E0
-// sub_0000000140C328E0 - 1144 bytes
+// MISSMODE_GetDamageValue - 1144 bytes
 
 // 0x0000000140C32D60
-// sub_0000000140C32D60 - 217 bytes
+// MISSMODE_SetElementalLength - 217 bytes
 
 // 0x0000000140C32E40
 // sub_0000000140C32E40 - 472 bytes
@@ -100,13 +100,13 @@
 // sub_0000000140C33380 - 492 bytes
 
 // 0x0000000140C33640
-// sub_0000000140C33640 - 914 bytes
+// MISSMODE_CreateImmolationArrowHitSubmissiles - 914 bytes
 
 // 0x0000000140C339E0
 // sub_0000000140C339E0 - 492 bytes
 
 // 0x0000000140C33BE0
-// sub_0000000140C33BE0 - 380 bytes
+// MISSMODE_CreatePlagueJavelin_PoisonJavelin_PoisonTrapHitSubmissiles - 380 bytes
 
 // 0x0000000140C33D70
 // sub_0000000140C33D70 - 330 bytes
@@ -124,7 +124,7 @@
 // sub_0000000140C343E0 - 437 bytes
 
 // 0x0000000140C345A0
-// sub_0000000140C345A0 - 683 bytes
+// MISSMODE_CreateMissileWithCollisionCheck - 683 bytes
 
 // 0x0000000140C34860
 // sub_0000000140C34860 - 461 bytes
@@ -154,7 +154,7 @@
 // sub_0000000140C35B00 - 547 bytes
 
 // 0x0000000140C35D30
-// sub_0000000140C35D30 - 223 bytes
+// MISSMODE_CreateCairnPortal - 223 bytes
 
 // 0x0000000140C35E20
 // sub_0000000140C35E20 - 546 bytes
@@ -220,10 +220,10 @@
 // sub_0000000140C38EC0 - 696 bytes
 
 // 0x0000000140C39180
-// sub_0000000140C39180 - 1012 bytes
+// MISSMODE_SrvHit01_Fireball_ExplodingArrow_FreezingArrowExplosion - 1012 bytes
 
 // 0x0000000140C39580
-// sub_0000000140C39580 - 791 bytes
+// MISSMODE_SrvHit24_PantherPotOrange - 791 bytes
 
 // 0x0000000140C398A0
 // sub_0000000140C398A0 - 292 bytes
@@ -235,37 +235,37 @@
 // sub_0000000140C39C90 - 422 bytes
 
 // 0x0000000140C39E40
-// sub_0000000140C39E40 - 817 bytes
+// MISSMODE_SrvHit44_ExplodingJavelin - 817 bytes
 
 // 0x0000000140C3A180
-// sub_0000000140C3A180 - 58 bytes
+// MISSMODE_SrvHit03_ExplosivePotion_BombOnGround - 58 bytes
 
 // 0x0000000140C3A1C0
-// sub_0000000140C3A1C0 - 1217 bytes
+// MISSMODE_SrvHit07_HolyBolt_FistOfTheHeavenBolt - 1217 bytes
 
 // 0x0000000140C3A690
-// sub_0000000140C3A690 - 123 bytes
+// MISSMODE_SrvHit08_Blaze - 123 bytes
 
 // 0x0000000140C3A720
-// sub_0000000140C3A720 - 399 bytes
+// MISSMODE_SrvHit06_SpawnMonster - 399 bytes
 
 // 0x0000000140C3A8C0
-// sub_0000000140C3A8C0 - 1190 bytes
+// MISSMODE_SrvHit09_ImmolationArrow - 1190 bytes
 
 // 0x0000000140C3AD70
-// sub_0000000140C3AD70 - 645 bytes
+// MISSMODE_SetGuidedMissileTarget - 645 bytes
 
 // 0x0000000140C3B000
-// sub_0000000140C3B000 - 329 bytes
+// MISSMODE_FindGuidedMissileTarget - 329 bytes
 
 // 0x0000000140C3B150
-// sub_0000000140C3B150 - 317 bytes
+// MISSMODE_SrvHit10_GuidedArrow_BoneSpirit - 317 bytes
 
 // 0x0000000140C3B2A0
-// sub_0000000140C3B2A0 - 1155 bytes
+// MISSMODE_SrvHit12_ChainLightning_LightningStrike - 1155 bytes
 
 // 0x0000000140C3B730
-// sub_0000000140C3B730 - 1093 bytes
+// MISSMODE_SrvHit13_GlacialSpike_HellMeteorDown - 1093 bytes
 
 // 0x0000000140C3BB80
 // sub_0000000140C3BB80 - 506 bytes
@@ -274,67 +274,67 @@
 // sub_0000000140C3BD80 - 439 bytes
 
 // 0x0000000140C3BF40
-// sub_0000000140C3BF40 - 462 bytes
+// MISSMODE_CreateMeteor_MoltenBoulderSubmissiles - 462 bytes
 
 // 0x0000000140C3C120
-// sub_0000000140C3C120 - 998 bytes
+// MISSMODE_SrvHit14_MeteorCenter_CatapultMeteor_RoyalStrikeMeteor - 998 bytes
 
 // 0x0000000140C3C510
-// sub_0000000140C3C510 - 397 bytes
+// MISSMODE_SrvHit15_SpiderGooLay - 397 bytes
 
 // 0x0000000140C3C6B0
-// sub_0000000140C3C6B0 - 777 bytes
+// MISSMODE_SrvHit16_SpiderGoo_VinesTrail_VinesWither - 777 bytes
 
 // 0x0000000140C3C9C0
-// sub_0000000140C3C9C0 - 536 bytes
+// MISSMODE_SrvHit17_Howl - 536 bytes
 
 // 0x0000000140C3CBE0
-// sub_0000000140C3CBE0 - 158 bytes
+// MISSMODE_SrvHit18_Shout_BattleCommand_BattleOrders - 158 bytes
 
 // 0x0000000140C3CC90
-// sub_0000000140C3CC90 - 741 bytes
+// MISSMODE_SrvHit19_FingerMageSpider - 741 bytes
 
 // 0x0000000140C3CF80
-// sub_0000000140C3CF80 - 278 bytes
+// MISSMODE_LightningFury_AuraCallback - 278 bytes
 
 // 0x0000000140C3D0A0
-// sub_0000000140C3D0A0 - 967 bytes
+// MISSMODE_SrvHit20_LightningFury - 967 bytes
 
 // 0x0000000140C3D470
-// sub_0000000140C3D470 - 503 bytes
+// MISSMODE_SrvHit21_BattleCry - 503 bytes
 
 // 0x0000000140C3D670
-// sub_0000000140C3D670 - 452 bytes
+// MISSMODE_FistOfTheHeavensDelay_AuraCallback - 452 bytes
 
 // 0x0000000140C3D840
 // sub_0000000140C3D840 - 1222 bytes
 
 // 0x0000000140C3DD10
-// sub_0000000140C3DD10 - 393 bytes
+// MISSMODE_CreatePantherPotGreenSubmissiles - 393 bytes
 
 // 0x0000000140C3DEA0
-// sub_0000000140C3DEA0 - 407 bytes
+// MISSMODE_SrvHit25_PantherPotGreen - 407 bytes
 
 // 0x0000000140C3E040
-// sub_0000000140C3E040 - 612 bytes
+// MISSMODE_SrvHit26_GrimWardStart - 612 bytes
 
 // 0x0000000140C3E2B0
-// sub_0000000140C3E2B0 - 21 bytes
+// MISSMODE_SrvHit27_GrimWard - 21 bytes
 
 // 0x0000000140C3E2D0
-// sub_0000000140C3E2D0 - 530 bytes
+// MISSMODE_SrvHit28_GrimWardScare - 530 bytes
 
 // 0x0000000140C3E4F0
-// sub_0000000140C3E4F0 - 640 bytes
+// MISSMODE_SrvHit29_FrozenOrb - 640 bytes
 
 // 0x0000000140C3E780
-// sub_0000000140C3E780 - 606 bytes
+// MISSMODE_SrvHit05_CreateRadialSubmissiles - 606 bytes
 
 // 0x0000000140C3E9F0
-// sub_0000000140C3E9F0 - 516 bytes
+// MISSMODE_SrvHit31_FireHead - 516 bytes
 
 // 0x0000000140C3EC00
-// sub_0000000140C3EC00 - 159 bytes
+// MISSMODE_SrvHit32_CairnStones - 159 bytes
 
 // 0x0000000140C3ECB0
 // sub_0000000140C3ECB0 - 72 bytes
@@ -343,16 +343,16 @@
 // sub_0000000140C3ED00 - 1074 bytes
 
 // 0x0000000140C3F140
-// sub_0000000140C3F140 - 319 bytes
+// MISSMODE_SrvHit35_OrbMist - 319 bytes
 
 // 0x0000000140C3F290
-// sub_0000000140C3F290 - 387 bytes
+// MISSMODE_SrvHit36_MissileInAir - 387 bytes
 
 // 0x0000000140C3F420
-// sub_0000000140C3F420 - 35 bytes
+// MISSMODE_SrvHit37_BladeCreeper - 35 bytes
 
 // 0x0000000140C3F450
-// sub_0000000140C3F450 - 701 bytes
+// MISSMODE_SrvHit38_CatapultChargedBall - 701 bytes
 
 // 0x0000000140C3F720
 // sub_0000000140C3F720 - 50 bytes
@@ -364,94 +364,94 @@
 // sub_0000000140C3F7B0 - 97 bytes
 
 // 0x0000000140C3F820
-// sub_0000000140C3F820 - 630 bytes
+// MISSMODE_SrvHit40_CatapultSpikeBall - 630 bytes
 
 // 0x0000000140C3FAA0
 // sub_0000000140C3FAA0 - 468 bytes
 
 // 0x0000000140C3FC80
-// sub_0000000140C3FC80 - 630 bytes
+// MISSMODE_SrvHit43_HealingVortex - 630 bytes
 
 // 0x0000000140C3FF00
-// sub_0000000140C3FF00 - 451 bytes
+// MISSMODE_SrvHit45_LightningTrailingJavelin - 451 bytes
 
 // 0x0000000140C400D0
-// sub_0000000140C400D0 - 1120 bytes
+// MISSMODE_SrvHit47_MoltenBoulder - 1120 bytes
 
 // 0x0000000140C40540
-// sub_0000000140C40540 - 422 bytes
+// MISSMODE_SrvHit48_MoltenBoulderEmerge - 422 bytes
 
 // 0x0000000140C406F0
-// sub_0000000140C406F0 - 178 bytes
+// MISSMODE_SrvHit50_PlagueVinesTrail - 178 bytes
 
 // 0x0000000140C407B0
-// sub_0000000140C407B0 - 471 bytes
+// MISSMODE_SrvHit51_VolcanoDebris - 471 bytes
 
 // 0x0000000140C40990
-// sub_0000000140C40990 - 562 bytes
+// MISSMODE_SrvHit52_BladeFury - 562 bytes
 
 // 0x0000000140C40BD0
-// sub_0000000140C40BD0 - 249 bytes
+// MISSMODE_SrvHit53_RabiesContagion - 249 bytes
 
 // 0x0000000140C40CD0
-// sub_0000000140C40CD0 - 276 bytes
+// MISSMODE_SrvHit54_BaalSpawnMonsters - 276 bytes
 
 // 0x0000000140C40DF0
-// sub_0000000140C40DF0 - 521 bytes
+// MISSMODE_SrvHit55_Baalnferno - 521 bytes
 
 // 0x0000000140C41000
-// sub_0000000140C41000 - 885 bytes
+// MISSMODE_SrvHit56_ArmageddonControl - 885 bytes
 
 // 0x0000000140C41380
-// sub_0000000140C41380 - 654 bytes
+// MISSMODE_SrvHit58_BaalTauntLightningControl - 654 bytes
 
 // 0x0000000140C41620
-// sub_0000000140C41620 - 402 bytes
+// MISSMODE_SrvHit59_BaalTauntPoisonControl - 402 bytes
 
 // 0x0000000140C417C0
-// sub_0000000140C417C0 - 302 bytes
+// MISSMODE_SrvHit23_ExecuteSkillDo - 302 bytes
 
 // 0x0000000140C41900
-// sub_0000000140C41900 - 479 bytes
+// MISSMODE_SrvDmg01_FireArrow_MagicArrow_ColdArrow - 479 bytes
 
 // 0x0000000140C41AF0
-// sub_0000000140C41AF0 - 517 bytes
+// MISSMODE_SrvDmg12_LightningJavelin - 517 bytes
 
 // 0x0000000140C41D00
-// sub_0000000140C41D00 - 323 bytes
+// MISSMODE_SrvDmg02_IceArrow_RoyalStrikeChaos - 323 bytes
 
 // 0x0000000140C41E50
 // sub_0000000140C41E50 - 244 bytes
 
 // 0x0000000140C41F50
-// sub_0000000140C41F50 - 58 bytes
+// MISSMODE_SrvDmg04_IceBlast - 58 bytes
 
 // 0x0000000140C41F90
 // sub_0000000140C41F90 - 185 bytes
 
 // 0x0000000140C42050
-// sub_0000000140C42050 - 447 bytes
+// MISSMODE_SrvDmg05_BlessedHammer - 447 bytes
 
 // 0x0000000140C42220
 // sub_0000000140C42220 - 98 bytes
 
 // 0x0000000140C42290
-// sub_0000000140C42290 - 421 bytes
+// MISSMODE_SrvDmg07_Warcry_ShockWave - 421 bytes
 
 // 0x0000000140C42440
 // sub_0000000140C42440 - 208 bytes
 
 // 0x0000000140C42520
-// sub_0000000140C42520 - 381 bytes
+// MISSMODE_SrvDmg09_Twister - 381 bytes
 
 // 0x0000000140C426B0
-// sub_0000000140C426B0 - 238 bytes
+// MISSMODE_SrvDmg11_RabiesContagion - 238 bytes
 
 // 0x0000000140C427B0
-// sub_0000000140C427B0 - 185 bytes
+// MISSMODE_SrvDmg13_BlessedHammerEx - 185 bytes
 
 // 0x0000000140C42870
-// sub_0000000140C42870 - 934 bytes
+// MISSMODE_SrvDmg14_MoltenBoulder - 934 bytes
 
 // 0x0000000140C42C20
 // sub_0000000140C42C20 - 619 bytes
@@ -463,16 +463,16 @@
 // sub_0000000140C430D0 - 388 bytes
 
 // 0x0000000140C43260
-// sub_0000000140C43260 - 71 bytes
+// MISSMODE_RadamentDeathAreaEffectCallback - 71 bytes
 
 // 0x0000000140C432B0
-// sub_0000000140C432B0 - 71 bytes
+// MISSMODE_RadamentDeathAreaEffectCallbackFirstFrame - 71 bytes
 
 // 0x0000000140C43300
 // sub_0000000140C43300 - 253 bytes
 
 // 0x0000000140C43410
-// sub_0000000140C43410 - 100 bytes
+// MISSMODE_BaalFxOpenPortal - 100 bytes
 
 // 0x0000000140C43480
 // sub_0000000140C43480 - 87 bytes
@@ -532,10 +532,10 @@
 // sub_0000000140C45F70 - 360 bytes
 
 // 0x0000000140C460E0
-// sub_0000000140C460E0 - 112 bytes
+// MISSMODE_IsUnitTypeValidForMissileMode - 112 bytes
 
 // 0x0000000140C46160
-// sub_0000000140C46160 - 214 bytes
+// MISSMODE_GetPierceFlags - 214 bytes
 
 // 0x0000000140C46240
 // sub_0000000140C46240 - 489 bytes
@@ -644,3 +644,15 @@
 
 // 0x0000000140C52A80
 // sub_0000000140C52A80 - 150 bytes
+
+// 0x0000000140C52FC0
+// sub_0000000140C52FC0 - 100 bytes
+
+// 0x0000000140C53790
+// sub_0000000140C53790 - 114 bytes
+
+// 0x0000000140C53940
+// sub_0000000140C53940 - 162 bytes
+
+// 0x0000000140C54270
+// sub_0000000140C54270 - 89 bytes

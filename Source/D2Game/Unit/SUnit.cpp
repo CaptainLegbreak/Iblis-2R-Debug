@@ -1,7 +1,61 @@
 // Source/D2Game/Unit/SUnit.cpp
-// D2R 91923 Debug - 67 functions, 21,843 bytes
+// D2R 91923 Debug - 89 functions, 28,488 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140C98890
+// sub_0000000140C98890 - 1128 bytes
+
+// 0x0000000140C98D00
+// SUNIT_InitSeed - 207 bytes
+
+// 0x0000000140C98DE0
+// SUNIT_InitItemSeeds - 94 bytes
+
+// 0x0000000140C98E50
+// sub_0000000140C98E50 - 291 bytes
+
+// 0x0000000140C98F80
+// GameFreeUnit - 784 bytes
+
+// 0x0000000140C992A0
+// sub_0000000140C992A0 - 1460 bytes
+
+// 0x0000000140C99860
+// UnitSetClient - 159 bytes
+
+// 0x0000000140C99910
+// UnitGetClient - 67 bytes
+
+// 0x0000000140C99960
+// sub_0000000140C99960 - 62 bytes
+
+// 0x0000000140C999B0
+// sub_0000000140C999B0 - 93 bytes
+
+// 0x0000000140C99A20
+// SUNIT_GetNextUnitFromList - 83 bytes
+
+// 0x0000000140C99A80
+// sub_0000000140C99A80 - 211 bytes
+
+// 0x0000000140C99B60
+// sub_0000000140C99B60 - 269 bytes
+
+// 0x0000000140C99C80
+// sub_0000000140C99C80 - 194 bytes
+
+// 0x0000000140C99D50
+// sub_0000000140C99D50 - 144 bytes
+
+// 0x0000000140C99DF0
+// SUNIT_GetLastAttacker - 135 bytes
+
+// 0x0000000140C99E80
+// SUNIT_ClearUpdateData - 583 bytes
+
+// 0x0000000140C9A0D0
+// sub_0000000140C9A0D0 - 146 bytes
 
 // 0x0000000140C9A170
 // sub_0000000140C9A170 - 906 bytes
@@ -10,31 +64,31 @@
 // sub_0000000140C9A500 - 130 bytes
 
 // 0x0000000140C9A590
-// sub_0000000140C9A590 - 964 bytes
+// SUNIT_SynchronizeRoomClients - 964 bytes
 
 // 0x0000000140C9A960
-// sub_0000000140C9A960 - 397 bytes
+// SUNIT_InitializeAnimation - 397 bytes
 
 // 0x0000000140C9AB00
 // sub_0000000140C9AB00 - 1461 bytes
 
 // 0x0000000140C9B0C0
-// sub_0000000140C9B0C0 - 329 bytes
+// SUNIT_ValidateTargetUnit - 329 bytes
 
 // 0x0000000140C9B210
-// sub_0000000140C9B210 - 175 bytes
+// SUNIT_UpdateUnitPath - 175 bytes
 
 // 0x0000000140C9B2D0
-// sub_0000000140C9B2D0 - 114 bytes
+// SUNIT_SetCombatMode - 114 bytes
 
 // 0x0000000140C9B350
-// sub_0000000140C9B350 - 85 bytes
+// SUNIT_GetTargetUnit - 85 bytes
 
 // 0x0000000140C9B3B0
-// sub_0000000140C9B3B0 - 449 bytes
+// SUNIT_LinkPortalCoordinates - 449 bytes
 
 // 0x0000000140C9B580
-// sub_0000000140C9B580 - 371 bytes
+// SUNIT_GetPortalOwner - 371 bytes
 
 // 0x0000000140C9B700
 // sub_0000000140C9B700 - 146 bytes
@@ -43,40 +97,40 @@
 // sub_0000000140C9B7A0 - 103 bytes
 
 // 0x0000000140C9B810
-// sub_0000000140C9B810 - 95 bytes
+// UnitGetEventList - 95 bytes
 
 // 0x0000000140C9B880
 // sub_0000000140C9B880 - 432 bytes
 
 // 0x0000000140C9BA40
-// sub_0000000140C9BA40 - 260 bytes
+// SUNIT_IterateLivingPlayers - 260 bytes
 
 // 0x0000000140C9BB50
-// sub_0000000140C9BB50 - 137 bytes
+// UnitCheckUnitAlloc - 137 bytes
 
 // 0x0000000140C9BBE0
-// sub_0000000140C9BBE0 - 64 bytes
+// D2GAME_DeletePlayerPerFrameEvents - 64 bytes
 
 // 0x0000000140C9BC30
-// sub_0000000140C9BC30 - 793 bytes
+// SUNIT_ScheduleAnimationEvents - 793 bytes
 
 // 0x0000000140C9BF50
-// sub_0000000140C9BF50 - 77 bytes
+// SUNIT_ResetRecurringModeChangeEvent - 77 bytes
 
 // 0x0000000140C9BFB0
-// sub_0000000140C9BFB0 - 848 bytes
+// SUNIT_RewindAnimationByPercentage - 848 bytes
 
 // 0x0000000140C9C310
-// sub_0000000140C9C310 - 896 bytes
+// SUNIT_RewindAnimationByFrames - 896 bytes
 
 // 0x0000000140C9C6A0
-// sub_0000000140C9C6A0 - 810 bytes
+// D2GAME_SKILLS_RewindSkillEx - 810 bytes
 
 // 0x0000000140C9C9D0
 // sub_0000000140C9C9D0 - 875 bytes
 
 // 0x0000000140C9CD50
-// sub_0000000140C9CD50 - 376 bytes
+// SUNIT_FillUnitInfo - 376 bytes
 
 // 0x0000000140C9CED0
 // sub_0000000140C9CED0 - 117 bytes
@@ -85,19 +139,19 @@
 // sub_0000000140C9CF50 - 83 bytes
 
 // 0x0000000140C9CFB0
-// sub_0000000140C9CFB0 - 94 bytes
+// SUNIT_SetTrackedSummonGUID - 94 bytes
 
 // 0x0000000140C9D020
-// sub_0000000140C9D020 - 86 bytes
+// SUNIT_GetTrackedSummonGUID - 86 bytes
 
 // 0x0000000140C9D080
-// sub_0000000140C9D080 - 91 bytes
+// D2GAME_SetSparkChest - 91 bytes
 
 // 0x0000000140C9D0F0
-// sub_0000000140C9D0F0 - 83 bytes
+// D2GAME_CheckIfSparklyChest - 83 bytes
 
 // 0x0000000140C9D150
-// sub_0000000140C9D150 - 78 bytes
+// SUNIT_GetInteractInfo - 78 bytes
 
 // 0x0000000140C9D1B0
 // sub_0000000140C9D1B0 - 150 bytes
@@ -106,7 +160,7 @@
 // sub_0000000140C9D250 - 62 bytes
 
 // 0x0000000140C9D2A0
-// sub_0000000140C9D2A0 - 1288 bytes
+// SUNIT_Restore - 1288 bytes
 
 // 0x0000000140C9D7B0
 // sub_0000000140C9D7B0 - 208 bytes
@@ -121,19 +175,19 @@
 // sub_0000000140C9DA20 - 52 bytes
 
 // 0x0000000140C9DA60
-// sub_0000000140C9DA60 - 233 bytes
+// SUNIT_CanPetBeTargetedBySkill - 233 bytes
 
 // 0x0000000140C9DB50
-// sub_0000000140C9DB50 - 369 bytes
+// SUNIT_CanAllyBeTargetedBySkill - 369 bytes
 
 // 0x0000000140C9DCD0
-// sub_0000000140C9DCD0 - 249 bytes
+// SUNIT_AreUnitsAligned - 249 bytes
 
 // 0x0000000140C9DDD0
 // sub_0000000140C9DDD0 - 394 bytes
 
 // 0x0000000140C9DF60
-// sub_0000000140C9DF60 - 1087 bytes
+// PlayerTrackMovement_ValidateMove - 1087 bytes
 
 // 0x0000000140C9E3B0
 // sub_0000000140C9E3B0 - 205 bytes
@@ -145,7 +199,7 @@
 // sub_0000000140C9E4F0 - 67 bytes
 
 // 0x0000000140C9E540
-// sub_0000000140C9E540 - 551 bytes
+// SUNIT_SetAlignment - 551 bytes
 
 // 0x0000000140C9E770
 // sub_0000000140C9E770 - 147 bytes
@@ -154,7 +208,7 @@
 // sub_0000000140C9E810 - 141 bytes
 
 // 0x0000000140C9E8B0
-// sub_0000000140C9E8B0 - 911 bytes
+// SUNIT_CreatePresetUnit - 911 bytes
 
 // 0x0000000140C9EC50
 // sub_0000000140C9EC50 - 47 bytes
@@ -178,7 +232,7 @@
 // sub_0000000140C9F0D0 - 107 bytes
 
 // 0x0000000140C9F150
-// sub_0000000140C9F150 - 377 bytes
+// SUNIT_SpawnPresetUnit - 377 bytes
 
 // 0x0000000140C9F2D0
 // sub_0000000140C9F2D0 - 243 bytes
@@ -190,7 +244,7 @@
 // sub_0000000140C9F4A0 - 221 bytes
 
 // 0x0000000140C9F590
-// sub_0000000140C9F590 - 206 bytes
+// PlayerTrackMovement_Reset - 206 bytes
 
 // 0x0000000140CA18C0
 // sub_0000000140CA18C0 - 110 bytes
@@ -203,3 +257,15 @@
 
 // 0x0000000140CA2A30
 // sub_0000000140CA2A30 - 121 bytes
+
+// 0x0000000140CA3680
+// sub_0000000140CA3680 - 164 bytes
+
+// 0x0000000140CA3950
+// sub_0000000140CA3950 - 162 bytes
+
+// 0x0000000140CA3CE0
+// sub_0000000140CA3CE0 - 197 bytes
+
+// 0x0000000140CA3EE0
+// sub_0000000140CA3EE0 - 12 bytes

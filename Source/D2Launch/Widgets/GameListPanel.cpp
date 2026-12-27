@@ -1,5 +1,5 @@
 // Source/D2Launch/Widgets/GameListPanel.cpp
-// D2R 91923 Debug - 54 functions, 22,706 bytes
+// D2R 91923 Debug - 66 functions, 23,798 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -164,3 +164,39 @@
 
 // 0x0000000140FB1930
 // sub_0000000140FB1930 - 677 bytes
+
+// 0x0000000140FB1F60
+// sub_0000000140FB1F60 - 84 bytes
+
+// 0x0000000140FB2170
+// sub_0000000140FB2170 - 88 bytes
+
+// 0x0000000140FB2240
+// sub_0000000140FB2240 - 64 bytes
+
+// 0x0000000140FB2290
+// sub_0000000140FB2290 - 17 bytes
+
+// 0x0000000140FB2D00
+// sub_0000000140FB2D00 - 71 bytes
+
+// 0x0000000140FB2E20
+// sub_0000000140FB2E20 - 67 bytes
+
+// 0x0000000140FB2F70
+// sub_0000000140FB2F70 - 24 bytes
+
+// 0x0000000140FB2FD0
+// sub_0000000140FB2FD0 - 18 bytes
+
+// 0x0000000140FB3070
+// sub_0000000140FB3070 - 239 bytes
+
+// 0x0000000140FB3260
+// sub_0000000140FB3260 - 86 bytes
+
+// 0x0000000140FB32D0
+// sub_0000000140FB32D0 - 65 bytes
+
+// 0x0000000140FB33D0
+// sub_0000000140FB33D0 - 269 bytes

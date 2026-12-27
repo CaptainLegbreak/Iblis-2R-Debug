@@ -1,7 +1,22 @@
 // Source/D2Common/Drlg/Drlg.cpp
-// D2R 91923 Debug - 47 functions, 12,972 bytes
+// D2R 91923 Debug - 54 functions, 13,459 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001409A5BA0
+// sub_00000001409A5BA0 - 144 bytes
+
+// 0x00000001409A5C40
+// DrlgGetActNum - 105 bytes
+
+// 0x00000001409A5CB0
+// DRLG_GetSaveMonstersFromLevelId - 47 bytes
+
+// 0x00000001409A5CF0
+// sub_00000001409A5CF0 - 48 bytes
+
+// 0x00000001409A5D30
+// DRLG_GetLOSDrawFromLevelId - 47 bytes
 
 // 0x00000001409A5D70
 // sub_00000001409A5D70 - 683 bytes
@@ -19,25 +34,25 @@
 // sub_00000001409A6310 - 58 bytes
 
 // 0x00000001409A6350
-// sub_00000001409A6350 - 61 bytes
+// LevelIsTown - 61 bytes
 
 // 0x00000001409A63A0
 // sub_00000001409A63A0 - 7 bytes
 
 // 0x00000001409A63B0
-// sub_00000001409A63B0 - 202 bytes
+// DRLG_GetNumberOfPopulatedRoomsInLevel - 202 bytes
 
 // 0x00000001409A6480
 // sub_00000001409A6480 - 109 bytes
 
 // 0x00000001409A6500
-// sub_00000001409A6500 - 453 bytes
+// DRLGANIM_InitCache - 453 bytes
 
 // 0x00000001409A66D0
-// sub_00000001409A66D0 - 505 bytes
+// DRLG_AllocLevel - 505 bytes
 
 // 0x00000001409A68D0
-// sub_00000001409A68D0 - 269 bytes
+// DRLG_GetLevel - 269 bytes
 
 // 0x00000001409A69F0
 // sub_00000001409A69F0 - 291 bytes
@@ -52,7 +67,7 @@
 // sub_00000001409A6E50 - 174 bytes
 
 // 0x00000001409A6F10
-// sub_00000001409A6F10 - 179 bytes
+// DRLG_GetDirectionFromCoordinates - 179 bytes
 
 // 0x00000001409A6FD0
 // sub_00000001409A6FD0 - 196 bytes
@@ -61,7 +76,7 @@
 // sub_00000001409A70A0 - 378 bytes
 
 // 0x00000001409A7220
-// sub_00000001409A7220 - 334 bytes
+// DRLG_SetLevelPositionAndSize - 334 bytes
 
 // 0x00000001409A7380
 // sub_00000001409A7380 - 144 bytes
@@ -76,10 +91,10 @@
 // sub_00000001409A7770 - 638 bytes
 
 // 0x00000001409A7A30
-// sub_00000001409A7A30 - 101 bytes
+// DrlgTestClient - 101 bytes
 
 // 0x00000001409A7AA0
-// sub_00000001409A7AA0 - 399 bytes
+// DRLG_GetMinAndMaxCoordinatesFromLevel - 399 bytes
 
 // 0x00000001409A7C40
 // sub_00000001409A7C40 - 231 bytes
@@ -91,7 +106,7 @@
 // sub_00000001409A80F0 - 315 bytes
 
 // 0x00000001409A8240
-// sub_00000001409A8240 - 573 bytes
+// DRLG_FreeInactiveVisRoomTiles - 573 bytes
 
 // 0x00000001409A8490
 // sub_00000001409A8490 - 148 bytes
@@ -143,3 +158,9 @@
 
 // 0x00000001409AB950
 // sub_00000001409AB950 - 147 bytes
+
+// 0x00000001409ABBC0
+// sub_00000001409ABBC0 - 59 bytes
+
+// 0x00000001409ABEB0
+// DataTablesGetNumActs - 37 bytes

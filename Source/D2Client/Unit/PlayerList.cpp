@@ -1,0 +1,31 @@
+// Source/D2Client/Unit/PlayerList.cpp
+// D2R 91923 Debug - 9 functions, 1,184 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014063BA20
+// sub_000000014063BA20 - 132 bytes
+
+// 0x000000014063BAB0
+// sub_000000014063BAB0 - 183 bytes
+
+// 0x000000014063BB70
+// sub_000000014063BB70 - 125 bytes
+
+// 0x000000014063BC00
+// sub_000000014063BC00 - 204 bytes
+
+// 0x000000014063BCE0
+// sub_000000014063BCE0 - 217 bytes
+
+// 0x000000014063BDC0
+// sub_000000014063BDC0 - 110 bytes
+
+// 0x000000014063BE40
+// sub_000000014063BE40 - 66 bytes
+
+// 0x000000014063BE90
+// sub_000000014063BE90 - 56 bytes
+
+// 0x000000014063BED0
+// sub_000000014063BED0 - 91 bytes

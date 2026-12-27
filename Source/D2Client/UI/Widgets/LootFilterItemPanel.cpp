@@ -1,0 +1,37 @@
+// Source/D2Client/UI/Widgets/LootFilterItemPanel.cpp
+// D2R 91923 Debug - 11 functions, 1,749 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143F26560
+// sub_0000000143F26560 - 270 bytes
+
+// 0x0000000143F26680
+// sub_0000000143F26680 - 171 bytes
+
+// 0x0000000143F26740
+// sub_0000000143F26740 - 104 bytes
+
+// 0x0000000143F267B0
+// sub_0000000143F267B0 - 261 bytes
+
+// 0x0000000143F269B0
+// sub_0000000143F269B0 - 56 bytes
+
+// 0x0000000143F269F0
+// sub_0000000143F269F0 - 66 bytes
+
+// 0x0000000143F26A40
+// sub_0000000143F26A40 - 77 bytes
+
+// 0x0000000143F26AA0
+// sub_0000000143F26AA0 - 62 bytes
+
+// 0x0000000143F26AF0
+// sub_0000000143F26AF0 - 294 bytes
+
+// 0x0000000143F26C20
+// sub_0000000143F26C20 - 252 bytes
+
+// 0x0000000143F270B0
+// sub_0000000143F270B0 - 136 bytes

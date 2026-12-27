@@ -1,5 +1,5 @@
 // Source/D2Client/UI/Widgets/InventorySlotWidget.cpp
-// D2R 91923 Debug - 15 functions, 7,997 bytes
+// D2R 91923 Debug - 16 functions, 8,081 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -47,3 +47,6 @@
 
 // 0x00000001408C6360
 // sub_00000001408C6360 - 77 bytes
+
+// 0x00000001408C64B0
+// sub_00000001408C64B0 - 84 bytes

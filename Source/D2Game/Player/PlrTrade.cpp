@@ -1,7 +1,13 @@
 // Source/D2Game/Player/PlrTrade.cpp
-// D2R 91923 Debug - 86 functions, 48,853 bytes
+// D2R 91923 Debug - 89 functions, 50,414 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140DB1370
+// sub_0000000140DB1370 - 81 bytes
+
+// 0x0000000140DB13D0
+// sub_0000000140DB13D0 - 201 bytes
 
 // 0x0000000140DB14A0
 // sub_0000000140DB14A0 - 2301 bytes
@@ -22,16 +28,16 @@
 // sub_0000000140DB5380 - 65 bytes
 
 // 0x0000000140DB53D0
-// sub_0000000140DB53D0 - 109 bytes
+// PLRTRADE_CountCubeItems - 109 bytes
 
 // 0x0000000140DB5450
-// sub_0000000140DB5450 - 5604 bytes
+// PLRTRADE_CheckCubeInput - 5604 bytes
 
 // 0x0000000140DB6A40
-// sub_0000000140DB6A40 - 213 bytes
+// PLRTRADE_CheckCubeInputs - 213 bytes
 
 // 0x0000000140DB6B20
-// sub_0000000140DB6B20 - 600 bytes
+// PLRTRADE_RollRandomItemClassOfSameType - 600 bytes
 
 // 0x0000000140DB6D80
 // sub_0000000140DB6D80 - 39 bytes
@@ -219,9 +225,6 @@
 // 0x0000000140DC2BB0
 // sub_0000000140DC2BB0 - 101 bytes
 
-// 0x0000000140DC3280
-// sub_0000000140DC3280 - 94 bytes
-
 // 0x0000000140DC3630
 // sub_0000000140DC3630 - 37 bytes
 
@@ -232,7 +235,7 @@
 // sub_0000000140DC3810 - 260 bytes
 
 // 0x0000000140DC3960
-// sub_0000000140DC3960 - 123 bytes
+// PLRTRADE_IterateCallback_SendInventoryReset - 123 bytes
 
 // 0x0000000140DC3A40
 // sub_0000000140DC3A40 - 221 bytes
@@ -260,3 +263,9 @@
 
 // 0x0000000140DC47A0
 // sub_0000000140DC47A0 - 54 bytes
+
+// 0x0000000140DC4C40
+// sub_0000000140DC4C40 - 91 bytes
+
+// 0x0000000140DC5910
+// sub_0000000140DC5910 - 1282 bytes

@@ -1,5 +1,5 @@
 // Source/BlizzardLibs/lib/NetworkClient/src/tls_socket_adapter.cpp
-// D2R 91923 Debug - 52 functions, 12,019 bytes
+// D2R 91923 Debug - 51 functions, 11,914 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -29,9 +29,6 @@
 
 // 0x0000000145176790
 // sub_0000000145176790 - 190 bytes
-
-// 0x0000000145177130
-// sub_0000000145177130 - 105 bytes
 
 // 0x00000001451773D0
 // sub_00000001451773D0 - 149 bytes

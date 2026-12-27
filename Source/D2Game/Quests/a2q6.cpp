@@ -16,67 +16,67 @@
 // sub_0000000140EA1920 - 231 bytes
 
 // 0x0000000140EAB250
-// sub_0000000140EAB250 - 1106 bytes
+// ACT2Q6_Callback00_NpcActivate - 1106 bytes
 
 // 0x0000000140EAB6B0
-// sub_0000000140EAB6B0 - 161 bytes
+// ACT2Q6_UnitIterate_StatusCyclerEx - 161 bytes
 
 // 0x0000000140EAB7A0
-// sub_0000000140EAB7A0 - 136 bytes
+// ACT2Q6_UnitIterate_UpdateQuestStateFlags - 136 bytes
 
 // 0x0000000140EAB830
-// sub_0000000140EAB830 - 90 bytes
+// ACT2Q6_UnitIterate_AttachCompletionSound - 90 bytes
 
 // 0x0000000140EAB890
-// sub_0000000140EAB890 - 430 bytes
+// ACT2Q6_Callback02_NpcDeactivate - 430 bytes
 
 // 0x0000000140EABA50
-// sub_0000000140EABA50 - 117 bytes
+// ACT2Q6_SetPrimaryGoalDoneAndLeaveTown - 117 bytes
 
 // 0x0000000140EABAD0
-// sub_0000000140EABAD0 - 284 bytes
+// ACT2Q6_UnitIterate_SetLeaveTownFlag - 284 bytes
 
 // 0x0000000140EABC00
-// sub_0000000140EABC00 - 253 bytes
+// ACT2Q6_UnitIterate_SetPrimaryGoalDone - 253 bytes
 
 // 0x0000000140EABD10
-// sub_0000000140EABD10 - 123 bytes
+// ACT2Q6_UnitIterate_SetPrimaryGoalDoneForPartyMembers - 123 bytes
 
 // 0x0000000140EABDA0
-// sub_0000000140EABDA0 - 164 bytes
+// ACT2Q6_UnitIterate_SetCompletionFlag - 164 bytes
 
 // 0x0000000140EABE50
-// sub_0000000140EABE50 - 339 bytes
+// ACT2Q6_StatusFilterCallback - 339 bytes
 
 // 0x0000000140EABFB0
-// sub_0000000140EABFB0 - 2092 bytes
+// ACT2Q6_Callback11_ScrollMessage - 2092 bytes
 
 // 0x0000000140EAC7F0
-// sub_0000000140EAC7F0 - 124 bytes
+// ACT2Q6_Timer_StatusCycler - 124 bytes
 
 // 0x0000000140EAC880
-// sub_0000000140EAC880 - 280 bytes
+// ACT2Q6_UnitIterate_SetCustom1Flag - 280 bytes
 
 // 0x0000000140EAC9A0
-// sub_0000000140EAC9A0 - 266 bytes
+// ACT2Q6_UnitIterate_SetCustom1FlagForPartyMembers - 266 bytes
 
 // 0x0000000140EACAB0
-// sub_0000000140EACAB0 - 830 bytes
+// ACT2Q6_Callback08_MonsterKilled - 830 bytes
 
 // 0x0000000140EACE00
-// sub_0000000140EACE00 - 770 bytes
+// ACT2Q6_Callback03_ChangedLevel - 770 bytes
 
 // 0x0000000140EAD110
-// sub_0000000140EAD110 - 598 bytes
+// ACT2Q6_ActiveFilterCallback - 598 bytes
 
 // 0x0000000140EAD370
-// sub_0000000140EAD370 - 131 bytes
+// ACT2Q6_SeqCallback - 131 bytes
 
 // 0x0000000140EAD400
-// sub_0000000140EAD400 - 60 bytes
+// ACT2Q6_Callback14_PlayerJoinedGame - 60 bytes
 
 // 0x0000000140EAD450
-// sub_0000000140EAD450 - 326 bytes
+// ACT2Q6_Callback13_PlayerStartedGame - 326 bytes
 
 // 0x0000000140EAD5A0
-// sub_0000000140EAD5A0 - 941 bytes
+// ACT2Q6_Timer_UpdateObjects - 941 bytes

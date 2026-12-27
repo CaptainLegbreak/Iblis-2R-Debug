@@ -1,7 +1,16 @@
 // Source/D2Analytics/TelemetryEncoder.cpp
-// D2R 91923 Debug - 21 functions, 10,928 bytes
+// D2R 91923 Debug - 25 functions, 12,932 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143E85290
+// sub_0000000143E85290 - 1052 bytes
+
+// 0x0000000143E856C0
+// sub_0000000143E856C0 - 372 bytes
+
+// 0x0000000143E85840
+// sub_0000000143E85840 - 48 bytes
 
 // 0x0000000143E85880
 // sub_0000000143E85880 - 1780 bytes
@@ -65,3 +74,6 @@
 
 // 0x0000000143E8D910
 // sub_0000000143E8D910 - 63 bytes
+
+// 0x0000000143E8FB30
+// sub_0000000143E8FB30 - 532 bytes

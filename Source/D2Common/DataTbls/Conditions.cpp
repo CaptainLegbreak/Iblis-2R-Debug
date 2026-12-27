@@ -1,7 +1,43 @@
 // Source/D2Common/DataTbls/Conditions.cpp
-// D2R 91923 Debug - 6 functions, 1,284 bytes
+// D2R 91923 Debug - 18 functions, 4,368 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140A26C00
+// sub_0000000140A26C00 - 97 bytes
+
+// 0x0000000140A26CE0
+// ConditionGetNumParams - 140 bytes
+
+// 0x0000000140A26D80
+// sub_0000000140A26D80 - 272 bytes
+
+// 0x0000000140A26EA0
+// sub_0000000140A26EA0 - 320 bytes
+
+// 0x0000000140A26FF0
+// sub_0000000140A26FF0 - 300 bytes
+
+// 0x0000000140A272F0
+// sub_0000000140A272F0 - 261 bytes
+
+// 0x0000000140A27400
+// sub_0000000140A27400 - 578 bytes
+
+// 0x0000000140A27650
+// sub_0000000140A27650 - 264 bytes
+
+// 0x0000000140A27760
+// sub_0000000140A27760 - 234 bytes
+
+// 0x0000000140A27850
+// sub_0000000140A27850 - 372 bytes
+
+// 0x0000000140A279D0
+// sub_0000000140A279D0 - 159 bytes
+
+// 0x0000000140A27A80
+// sub_0000000140A27A80 - 87 bytes
 
 // 0x0000000140A27AE0
 // sub_0000000140A27AE0 - 93 bytes

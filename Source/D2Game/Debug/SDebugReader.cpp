@@ -1,7 +1,10 @@
 // Source/D2Game/Debug/SDebugReader.cpp
-// D2R 91923 Debug - 19 functions, 11,532 bytes
+// D2R 91923 Debug - 22 functions, 12,193 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140DAA7F0
+// GAME_SendDebugData - 578 bytes
 
 // 0x0000000140DAAA40
 // sub_0000000140DAAA40 - 312 bytes
@@ -19,7 +22,7 @@
 // sub_0000000140DABC20 - 572 bytes
 
 // 0x0000000140DABE70
-// sub_0000000140DABE70 - 860 bytes
+// DebugData_PopulateTreasure - 860 bytes
 
 // 0x0000000140DAC1E0
 // sub_0000000140DAC1E0 - 108 bytes
@@ -59,3 +62,9 @@
 
 // 0x0000000140DAF190
 // sub_0000000140DAF190 - 596 bytes
+
+// 0x0000000140DAFA20
+// sub_0000000140DAFA20 - 72 bytes
+
+// 0x0000000140DAFF00
+// sub_0000000140DAFF00 - 11 bytes

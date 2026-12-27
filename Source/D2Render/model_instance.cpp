@@ -1,7 +1,16 @@
 // Source/D2Render/model_instance.cpp
-// D2R 91923 Debug - 49 functions, 12,756 bytes
+// D2R 91923 Debug - 59 functions, 15,211 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000142F66470
+// sub_0000000142F66470 - 11 bytes
+
+// 0x0000000142F66540
+// sub_0000000142F66540 - 650 bytes
+
+// 0x0000000142F667D0
+// sub_0000000142F667D0 - 639 bytes
 
 // 0x0000000142F66A60
 // sub_0000000142F66A60 - 161 bytes
@@ -149,3 +158,24 @@
 
 // 0x0000000142F6D170
 // sub_0000000142F6D170 - 65 bytes
+
+// 0x0000000142F6D550
+// sub_0000000142F6D550 - 579 bytes
+
+// 0x0000000142F6D880
+// sub_0000000142F6D880 - 59 bytes
+
+// 0x0000000142F6DA10
+// sub_0000000142F6DA10 - 18 bytes
+
+// 0x0000000142F6DA30
+// sub_0000000142F6DA30 - 58 bytes
+
+// 0x0000000142F6DAA0
+// sub_0000000142F6DAA0 - 113 bytes
+
+// 0x0000000142F6F060
+// sub_0000000142F6F060 - 41 bytes
+
+// 0x0000000142F6FF50
+// sub_0000000142F6FF50 - 287 bytes

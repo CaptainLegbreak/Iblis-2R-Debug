@@ -1,10 +1,25 @@
 // Source/D2Game/Items/ItemsMagic.cpp
-// D2R 91923 Debug - 27 functions, 17,750 bytes
+// D2R 91923 Debug - 34 functions, 18,598 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
+// 0x0000000140E79290
+// ITEMS_AssignStaffModsForFormat - 323 bytes
+
+// 0x0000000140E793E0
+// ITEMS_RollMagicAffixes - 138 bytes
+
+// 0x0000000140E79470
+// sub_0000000140E79470 - 141 bytes
+
+// 0x0000000140E79510
+// ITEMS_RollTemperedItemAffix - 68 bytes
+
+// 0x0000000140E79560
+// D2GAME_RollRareItem - 89 bytes
+
 // 0x0000000140E795C0
-// sub_0000000140E795C0 - 331 bytes
+// ITEMS_FindBookRecordIndex - 331 bytes
 
 // 0x0000000140E79720
 // sub_0000000140E79720 - 86 bytes
@@ -22,49 +37,49 @@
 // sub_0000000140E79E40 - 49 bytes
 
 // 0x0000000140E79E80
-// sub_0000000140E79E80 - 61 bytes
+// SKILLITEM_PercentWithMinimum - 61 bytes
 
 // 0x0000000140E79ED0
-// sub_0000000140E79ED0 - 863 bytes
+// ITEMS_AssignLegacyStaffMods - 863 bytes
 
 // 0x0000000140E7A240
-// sub_0000000140E7A240 - 2446 bytes
+// ITEMS_AssignModernStaffMods - 2446 bytes
 
 // 0x0000000140E7ABE0
-// sub_0000000140E7ABE0 - 1079 bytes
+// ITEMS_RollMagicAffixesOld - 1079 bytes
 
 // 0x0000000140E7B020
-// sub_0000000140E7B020 - 222 bytes
+// ITEMMODS_HasAffixWithGroup - 222 bytes
 
 // 0x0000000140E7B110
-// sub_0000000140E7B110 - 2070 bytes
+// ITEMS_RollMagicAffixesNew - 2070 bytes
 
 // 0x0000000140E7B930
-// sub_0000000140E7B930 - 566 bytes
+// SKILLITEM_RollRareAffixLegacy - 566 bytes
 
 // 0x0000000140E7BB70
-// sub_0000000140E7BB70 - 581 bytes
+// SKILLITEM_RollRareAffix - 581 bytes
 
 // 0x0000000140E7BDC0
-// sub_0000000140E7BDC0 - 1085 bytes
+// ITEMS_RollRareItemNew - 1085 bytes
 
 // 0x0000000140E7C210
-// sub_0000000140E7C210 - 1387 bytes
+// ITEMS_RollLegacyRareItem - 1387 bytes
 
 // 0x0000000140E7C790
-// sub_0000000140E7C790 - 1085 bytes
+// ITEMS_RollSetItemRecord - 1085 bytes
 
 // 0x0000000140E7CBE0
 // sub_0000000140E7CBE0 - 1182 bytes
 
 // 0x0000000140E7D090
-// sub_0000000140E7D090 - 566 bytes
+// ITEMS_RollSuperiorItemRecord - 566 bytes
 
 // 0x0000000140E7D2D0
-// sub_0000000140E7D2D0 - 1035 bytes
+// ITEMS_ApplyLegacyLowQuality - 1035 bytes
 
 // 0x0000000140E7D6F0
-// sub_0000000140E7D6F0 - 1057 bytes
+// ITEMS_ApplyLowQuality - 1057 bytes
 
 // 0x0000000140E7ED40
 // sub_0000000140E7ED40 - 95 bytes
@@ -83,3 +98,9 @@
 
 // 0x0000000140E7EF60
 // sub_0000000140E7EF60 - 84 bytes
+
+// 0x0000000140E7F280
+// sub_0000000140E7F280 - 18 bytes
+
+// 0x0000000140E7F2A0
+// sub_0000000140E7F2A0 - 71 bytes

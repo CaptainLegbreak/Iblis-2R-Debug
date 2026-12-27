@@ -1,0 +1,37 @@
+// Source/Packages/tact/src/file_manifest/path_utils.cpp
+// D2R 91923 Debug - 11 functions, 2,170 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001435EB800
+// sub_00000001435EB800 - 534 bytes
+
+// 0x00000001435EBA20
+// sub_00000001435EBA20 - 277 bytes
+
+// 0x00000001435EBB40
+// sub_00000001435EBB40 - 540 bytes
+
+// 0x00000001435EC090
+// sub_00000001435EC090 - 150 bytes
+
+// 0x00000001435EC250
+// sub_00000001435EC250 - 144 bytes
+
+// 0x00000001435EC310
+// sub_00000001435EC310 - 145 bytes
+
+// 0x00000001435EC3D0
+// sub_00000001435EC3D0 - 108 bytes
+
+// 0x00000001435EC460
+// sub_00000001435EC460 - 110 bytes
+
+// 0x00000001435EC4F0
+// sub_00000001435EC4F0 - 64 bytes
+
+// 0x00000001435EC540
+// sub_00000001435EC540 - 63 bytes
+
+// 0x00000001435EC650
+// sub_00000001435EC650 - 35 bytes

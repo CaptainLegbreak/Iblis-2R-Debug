@@ -1,0 +1,34 @@
+// Source/D2CMP/GfxHash.cpp
+// D2R 91923 Debug - 10 functions, 3,168 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143EAF300
+// sub_0000000143EAF300 - 554 bytes
+
+// 0x0000000143EAF530
+// sub_0000000143EAF530 - 474 bytes
+
+// 0x0000000143EAF710
+// sub_0000000143EAF710 - 205 bytes
+
+// 0x0000000143EAF7F0
+// sub_0000000143EAF7F0 - 165 bytes
+
+// 0x0000000143EAF8A0
+// sub_0000000143EAF8A0 - 444 bytes
+
+// 0x0000000143EAFA70
+// sub_0000000143EAFA70 - 90 bytes
+
+// 0x0000000143EAFAD0
+// sub_0000000143EAFAD0 - 280 bytes
+
+// 0x0000000143EAFBF0
+// sub_0000000143EAFBF0 - 705 bytes
+
+// 0x0000000143EAFEC0
+// sIsInTable - 136 bytes
+
+// 0x0000000143EB0330
+// sub_0000000143EB0330 - 115 bytes

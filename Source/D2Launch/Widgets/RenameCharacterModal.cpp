@@ -1,0 +1,31 @@
+// Source/D2Launch/Widgets/RenameCharacterModal.cpp
+// D2R 91923 Debug - 9 functions, 3,456 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014402A580
+// sub_000000014402A580 - 476 bytes
+
+// 0x000000014402A860
+// sub_000000014402A860 - 537 bytes
+
+// 0x000000014402B770
+// sub_000000014402B770 - 115 bytes
+
+// 0x000000014402B9E0
+// sub_000000014402B9E0 - 680 bytes
+
+// 0x000000014402BD40
+// sub_000000014402BD40 - 331 bytes
+
+// 0x000000014402BF10
+// sub_000000014402BF10 - 59 bytes
+
+// 0x000000014402C050
+// sub_000000014402C050 - 57 bytes
+
+// 0x000000014402C0D0
+// sub_000000014402C0D0 - 635 bytes
+
+// 0x000000014402C3F0
+// sub_000000014402C3F0 - 566 bytes

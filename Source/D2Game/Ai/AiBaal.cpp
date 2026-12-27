@@ -1,37 +1,46 @@
 // Source/D2Game/Ai/AiBaal.cpp
-// D2R 91923 Debug - 21 functions, 13,218 bytes
+// D2R 91923 Debug - 25 functions, 15,731 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
+// 0x0000000140EB4150
+// sub_0000000140EB4150 - 378 bytes
+
+// 0x0000000140EB42D0
+// sub_0000000140EB42D0 - 1468 bytes
+
+// 0x0000000140EB48A0
+// sub_0000000140EB48A0 - 617 bytes
+
 // 0x0000000140EB4B10
-// sub_0000000140EB4B10 - 1120 bytes
+// AIBAAL_GetUberTargetScore - 1120 bytes
 
 // 0x0000000140EB4F80
-// sub_0000000140EB4F80 - 1147 bytes
+// AIBAAL_GetUberTarget - 1147 bytes
 
 // 0x0000000140EB5410
-// sub_0000000140EB5410 - 229 bytes
+// AIBAAL_CullPotentialTargets - 229 bytes
 
 // 0x0000000140EB5500
-// sub_0000000140EB5500 - 170 bytes
+// AIBAAL_IsDangerousSkill - 170 bytes
 
 // 0x0000000140EB55B0
 // sub_0000000140EB55B0 - 79 bytes
 
 // 0x0000000140EB5610
-// sub_0000000140EB5610 - 243 bytes
+// AI_GetRandomArrayIndex - 243 bytes
 
 // 0x0000000140EB5710
-// sub_0000000140EB5710 - 619 bytes
+// AIBAAL_RollMeleeAiParam - 619 bytes
 
 // 0x0000000140EB5990
-// sub_0000000140EB5990 - 738 bytes
+// AIBAAL_RollRangedAiParam - 738 bytes
 
 // 0x0000000140EB5C80
-// sub_0000000140EB5C80 - 1089 bytes
+// AIBAAL_RollRandomAiParamForNonCollidingUnit - 1089 bytes
 
 // 0x0000000140EB60D0
-// sub_0000000140EB60D0 - 831 bytes
+// AIBAAL_RollRandomAiParam - 831 bytes
 
 // 0x0000000140EB6420
 // sub_0000000140EB6420 - 453 bytes
@@ -46,16 +55,16 @@
 // sub_0000000140EB6B70 - 827 bytes
 
 // 0x0000000140EB6EC0
-// sub_0000000140EB6EC0 - 80 bytes
+// AIBAAL_CountLivingMinions - 80 bytes
 
 // 0x0000000140EB6F20
-// sub_0000000140EB6F20 - 1410 bytes
+// AIBAAL_SummonClone - 1410 bytes
 
 // 0x0000000140EB74B0
-// sub_0000000140EB74B0 - 2160 bytes
+// AIBAAL_MainSkillHandler - 2160 bytes
 
 // 0x0000000140EB7D30
-// sub_0000000140EB7D30 - 371 bytes
+// AIBAAL_SpawnUberBaalMinion - 371 bytes
 
 // 0x0000000140EB9760
 // sub_0000000140EB9760 - 115 bytes
@@ -65,3 +74,6 @@
 
 // 0x0000000140EB9970
 // sub_0000000140EB9970 - 61 bytes
+
+// 0x0000000140EB9D80
+// sub_0000000140EB9D80 - 50 bytes

@@ -1,5 +1,5 @@
 // Source/D2Entity/overlay.cpp
-// D2R 91923 Debug - 7 functions, 1,539 bytes
+// D2R 91923 Debug - 8 functions, 1,695 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -23,3 +23,6 @@
 
 // 0x00000001417CFBC0
 // sub_00000001417CFBC0 - 164 bytes
+
+// 0x00000001417CFD10
+// sub_00000001417CFD10 - 156 bytes

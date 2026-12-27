@@ -1,5 +1,5 @@
 // Source/Fog/Excel/Excel.cpp
-// D2R 91923 Debug - 45 functions, 20,274 bytes
+// D2R 91923 Debug - 46 functions, 20,440 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -16,7 +16,7 @@
 // sub_00000001419D8A20 - 79 bytes
 
 // 0x00000001419D8A80
-// sub_00000001419D8A80 - 31 bytes
+// FOG_AllocLinker - 31 bytes
 
 // 0x00000001419D8AB0
 // sub_00000001419D8AB0 - 88 bytes
@@ -28,13 +28,13 @@
 // sub_00000001419D8B70 - 59 bytes
 
 // 0x00000001419D8BC0
-// sub_00000001419D8BC0 - 573 bytes
+// FOG_GetLinkIndexByCode - 573 bytes
 
 // 0x00000001419D8E10
-// sub_00000001419D8E10 - 614 bytes
+// FOG_GetStringFromLinkIndex - 614 bytes
 
 // 0x00000001419D9080
-// sub_00000001419D9080 - 752 bytes
+// FOG_AddLinkCode - 752 bytes
 
 // 0x00000001419D9380
 // sub_00000001419D9380 - 478 bytes
@@ -137,3 +137,6 @@
 
 // 0x00000001419DFEA0
 // sub_00000001419DFEA0 - 66 bytes
+
+// 0x00000001419E2970
+// sub_00000001419E2970 - 166 bytes

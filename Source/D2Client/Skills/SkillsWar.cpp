@@ -1,7 +1,10 @@
 // Source/D2Client/Skills/SkillsWar.cpp
-// D2R 91923 Debug - 16 functions, 8,720 bytes
+// D2R 91923 Debug - 29 functions, 11,586 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001408A0FB0
+// sub_00000001408A0FB0 - 555 bytes
 
 // 0x00000001408A11F0
 // sub_00000001408A11F0 - 160 bytes
@@ -50,3 +53,39 @@
 
 // 0x00000001408A3100
 // sub_00000001408A3100 - 1110 bytes
+
+// 0x00000001408A41E0
+// sub_00000001408A41E0 - 380 bytes
+
+// 0x00000001408A43C0
+// sub_00000001408A43C0 - 120 bytes
+
+// 0x00000001408A4B70
+// sub_00000001408A4B70 - 71 bytes
+
+// 0x00000001408A52C0
+// sub_00000001408A52C0 - 342 bytes
+
+// 0x00000001408A5970
+// sub_00000001408A5970 - 70 bytes
+
+// 0x00000001408A59D0
+// sub_00000001408A59D0 - 140 bytes
+
+// 0x00000001408A60A0
+// sub_00000001408A60A0 - 32 bytes
+
+// 0x00000001408A61C0
+// sub_00000001408A61C0 - 150 bytes
+
+// 0x00000001408A6D70
+// sub_00000001408A6D70 - 378 bytes
+
+// 0x00000001408A73E0
+// sub_00000001408A73E0 - 354 bytes
+
+// 0x00000001408A75A0
+// sub_00000001408A75A0 - 190 bytes
+
+// 0x00000001408A7690
+// bcVecSet - 84 bytes

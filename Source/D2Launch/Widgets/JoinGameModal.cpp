@@ -1,0 +1,34 @@
+// Source/D2Launch/Widgets/JoinGameModal.cpp
+// D2R 91923 Debug - 10 functions, 4,383 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143FF2470
+// sub_0000000143FF2470 - 269 bytes
+
+// 0x0000000143FF2590
+// sub_0000000143FF2590 - 320 bytes
+
+// 0x0000000143FF26E0
+// sub_0000000143FF26E0 - 1103 bytes
+
+// 0x0000000143FF2B40
+// sub_0000000143FF2B40 - 909 bytes
+
+// 0x0000000143FF3020
+// sub_0000000143FF3020 - 85 bytes
+
+// 0x0000000143FF3080
+// sub_0000000143FF3080 - 495 bytes
+
+// 0x0000000143FF3280
+// sub_0000000143FF3280 - 495 bytes
+
+// 0x0000000143FF3480
+// sub_0000000143FF3480 - 495 bytes
+
+// 0x0000000143FF3AF0
+// sub_0000000143FF3AF0 - 39 bytes
+
+// 0x0000000143FF3B20
+// sub_0000000143FF3B20 - 173 bytes

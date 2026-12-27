@@ -1,22 +1,49 @@
 // Source/Fog/BitManip/BitManip.cpp
-// D2R 91923 Debug - 6 functions, 1,258 bytes
+// D2R 91923 Debug - 15 functions, 2,909 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
+// 0x00000001419F3AF0
+// BITMANIP_Initialize - 140 bytes
+
+// 0x00000001419F3B90
+// BITMANIP_GetSize - 43 bytes
+
+// 0x00000001419F3BD0
+// BitBufferPushInt - 833 bytes
+
+// 0x00000001419F3F20
+// BITMANIP_Read - 62 bytes
+
+// 0x00000001419F3F70
+// BITMANIP_ReadSigned - 148 bytes
+
+// 0x00000001419F4010
+// sub_00000001419F4010 - 216 bytes
+
+// 0x00000001419F40F0
+// BITMANIP_GoToNextByte - 108 bytes
+
+// 0x00000001419F4170
+// sub_00000001419F4170 - 73 bytes
+
+// 0x00000001419F41C0
+// sub_00000001419F41C0 - 28 bytes
+
 // 0x00000001419F41F0
-// sub_00000001419F41F0 - 80 bytes
+// BITMANIP_WriteCode - 80 bytes
 
 // 0x00000001419F4250
-// sub_00000001419F4250 - 236 bytes
+// BITMANIP_ReadTreeCode - 236 bytes
 
 // 0x00000001419F4350
-// sub_00000001419F4350 - 115 bytes
+// ComputeSaveDataHash - 115 bytes
 
 // 0x00000001419F43D0
-// sub_00000001419F43D0 - 112 bytes
+// BITMANIP_SumByteTable - 112 bytes
 
 // 0x00000001419F4450
-// sub_00000001419F4450 - 179 bytes
+// BITMANIP_GetLowestSetBit - 179 bytes
 
 // 0x00000001419F4510
-// sub_00000001419F4510 - 536 bytes
+// BITMANIP_ReadBits - 536 bytes

@@ -1,0 +1,79 @@
+// Source/Storm/Os/src/Microsoft/Path.cpp
+// D2R 91923 Debug - 25 functions, 4,616 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143703790
+// sub_0000000143703790 - 44 bytes
+
+// 0x00000001437037D0
+// sub_00000001437037D0 - 71 bytes
+
+// 0x0000000143703820
+// OsGetModuleName - 138 bytes
+
+// 0x00000001437038B0
+// sub_00000001437038B0 - 275 bytes
+
+// 0x00000001437039D0
+// OsClearModuleHandle - 110 bytes
+
+// 0x0000000143703A50
+// sub_0000000143703A50 - 288 bytes
+
+// 0x0000000143703B80
+// OsPathStripFilename - 138 bytes
+
+// 0x0000000143703C10
+// OsPathStripLastDir - 138 bytes
+
+// 0x0000000143703CA0
+// OsPathStripTrailingSlash - 99 bytes
+
+// 0x0000000143703D10
+// sub_0000000143703D10 - 144 bytes
+
+// 0x0000000143703DB0
+// sub_0000000143703DB0 - 293 bytes
+
+// 0x0000000143703F20
+// OsPathHasInvalidChars - 89 bytes
+
+// 0x0000000143703FE0
+// sub_0000000143703FE0 - 279 bytes
+
+// 0x0000000143704100
+// sub_0000000143704100 - 320 bytes
+
+// 0x0000000143704250
+// sub_0000000143704250 - 146 bytes
+
+// 0x00000001437043B0
+// OsPathCheckExtension - 69 bytes
+
+// 0x0000000143704400
+// OsPathReplaceExtension - 365 bytes
+
+// 0x0000000143704580
+// sub_0000000143704580 - 226 bytes
+
+// 0x0000000143704670
+// sub_0000000143704670 - 226 bytes
+
+// 0x0000000143704760
+// sub_0000000143704760 - 226 bytes
+
+// 0x0000000143704850
+// sub_0000000143704850 - 226 bytes
+
+// 0x0000000143704940
+// OsBuildFontFilePath - 64 bytes
+
+// 0x0000000143704990
+// sub_0000000143704990 - 208 bytes
+
+// 0x0000000143704AF0
+// sub_0000000143704AF0 - 202 bytes
+
+// 0x0000000143705130
+// sub_0000000143705130 - 232 bytes

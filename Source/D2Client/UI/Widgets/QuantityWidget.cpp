@@ -1,5 +1,5 @@
 // Source/D2Client/UI/Widgets/QuantityWidget.cpp
-// D2R 91923 Debug - 7 functions, 3,487 bytes
+// D2R 91923 Debug - 9 functions, 3,659 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -23,3 +23,9 @@
 
 // 0x0000000143F73CC0
 // sub_0000000143F73CC0 - 77 bytes
+
+// 0x0000000143F73F40
+// sub_0000000143F73F40 - 84 bytes
+
+// 0x0000000143F74000
+// sub_0000000143F74000 - 88 bytes

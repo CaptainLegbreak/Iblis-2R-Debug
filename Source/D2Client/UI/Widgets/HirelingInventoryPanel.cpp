@@ -1,7 +1,34 @@
 // Source/D2Client/UI/Widgets/HirelingInventoryPanel.cpp
-// D2R 91923 Debug - 9 functions, 10,245 bytes
+// D2R 91923 Debug - 18 functions, 13,085 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143F83E70
+// HirelingInventoryPanel::Draw - 248 bytes
+
+// 0x0000000143F83F70
+// sub_0000000143F83F70 - 598 bytes
+
+// 0x0000000143F841D0
+// sub_0000000143F841D0 - 480 bytes
+
+// 0x0000000143F843C0
+// sub_0000000143F843C0 - 535 bytes
+
+// 0x0000000143F845E0
+// sub_0000000143F845E0 - 552 bytes
+
+// 0x0000000143F84830
+// sub_0000000143F84830 - 177 bytes
+
+// 0x0000000143F848F0
+// sub_0000000143F848F0 - 47 bytes
+
+// 0x0000000143F849E0
+// sub_0000000143F849E0 - 88 bytes
+
+// 0x0000000143F84A40
+// sub_0000000143F84A40 - 115 bytes
 
 // 0x0000000143F84AC0
 // sub_0000000143F84AC0 - 6818 bytes

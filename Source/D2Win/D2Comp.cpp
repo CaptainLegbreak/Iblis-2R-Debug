@@ -1,10 +1,43 @@
 // Source/D2Win/D2Comp.cpp
-// D2R 91923 Debug - 2 functions, 4,414 bytes
+// D2R 91923 Debug - 13 functions, 10,674 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001416F3A30
+// sub_00000001416F3A30 - 426 bytes
+
+// 0x00000001416F3BE0
+// sub_00000001416F3BE0 - 2556 bytes
+
+// 0x00000001416F45F0
+// sub_00000001416F45F0 - 198 bytes
 
 // 0x00000001416F46C0
 // sub_00000001416F46C0 - 2759 bytes
 
 // 0x00000001416F5190
-// sub_00000001416F5190 - 1655 bytes
+// D2COMP_LoadItems - 1655 bytes
+
+// 0x00000001416F5810
+// D2COMP_IsItemTypeDescendant - 443 bytes
+
+// 0x00000001416F59E0
+// sub_00000001416F59E0 - 80 bytes
+
+// 0x00000001416F5A40
+// sub_00000001416F5A40 - 55 bytes
+
+// 0x00000001416F5A80
+// D2COMP_GetWeaponClass - 1323 bytes
+
+// 0x00000001416F5FC0
+// D2COMP_FixComponent - 995 bytes
+
+// 0x00000001416F6E90
+// sub_00000001416F6E90 - 57 bytes
+
+// 0x00000001416F6F10
+// sub_00000001416F6F10 - 66 bytes
+
+// 0x00000001416F6F70
+// sub_00000001416F6F70 - 61 bytes

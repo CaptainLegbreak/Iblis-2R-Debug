@@ -1,5 +1,5 @@
 // Source/D2Common/Items/ItemMods.cpp
-// D2R 91923 Debug - 97 functions, 39,962 bytes
+// D2R 91923 Debug - 107 functions, 40,954 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -16,7 +16,7 @@
 // sub_0000000140B1ABC0 - 24 bytes
 
 // 0x0000000140B1ABE0
-// sub_0000000140B1ABE0 - 74 bytes
+// ITEMMODS_DecodeChanceSkill - 74 bytes
 
 // 0x0000000140B1AC30
 // sub_0000000140B1AC30 - 93 bytes
@@ -43,7 +43,7 @@
 // sub_0000000140B1B6F0 - 206 bytes
 
 // 0x0000000140B1B7D0
-// sub_0000000140B1B7D0 - 432 bytes
+// ITEMMODS_CanItemHaveMagicAffix - 432 bytes
 
 // 0x0000000140B1B990
 // sub_0000000140B1B990 - 288 bytes
@@ -52,10 +52,10 @@
 // sub_0000000140B1BAC0 - 523 bytes
 
 // 0x0000000140B1BCE0
-// sub_0000000140B1BCE0 - 54 bytes
+// ITEMMODSIsMagicProperty - 54 bytes
 
 // 0x0000000140B1BD20
-// sub_0000000140B1BD20 - 54 bytes
+// ITEMMODSIsPropertyGroup - 54 bytes
 
 // 0x0000000140B1BD60
 // sub_0000000140B1BD60 - 54 bytes
@@ -88,94 +88,94 @@
 // sub_0000000140B1C8A0 - 830 bytes
 
 // 0x0000000140B1CBF0
-// sub_0000000140B1CBF0 - 268 bytes
+// ITEMMODS_RollItemRange - 268 bytes
 
 // 0x0000000140B1CE30
-// sub_0000000140B1CE30 - 134 bytes
+// ITEMMODS_GetAffixProperty - 134 bytes
 
 // 0x0000000140B1CEC0
-// sub_0000000140B1CEC0 - 89 bytes
+// ITEMMODS_GetGradeProperty - 89 bytes
 
 // 0x0000000140B1CF20
-// sub_0000000140B1CF20 - 212 bytes
+// ITEMMODS_GetGemProperty - 212 bytes
 
 // 0x0000000140B1D000
-// sub_0000000140B1D000 - 344 bytes
+// ITEMMODS_GetModsProperty - 344 bytes
 
 // 0x0000000140B1D160
-// sub_0000000140B1D160 - 330 bytes
+// ITEMMODS_GetOrCreateStatList - 330 bytes
 
 // 0x0000000140B1D2B0
-// sub_0000000140B1D2B0 - 49 bytes
+// ITEMMODS_IsPercentArmorOrDamageStat - 49 bytes
 
 // 0x0000000140B1D2F0
-// sub_0000000140B1D2F0 - 676 bytes
+// ITEMMODS_SetItemBaseStats - 676 bytes
 
 // 0x0000000140B1D5A0
-// sub_0000000140B1D5A0 - 396 bytes
+// ITEMMODS_ShiftStatValue - 396 bytes
 
 // 0x0000000140B1D740
-// sub_0000000140B1D740 - 400 bytes
+// ITEMMODS_AddRolledStatEx - 400 bytes
 
 // 0x0000000140B1D8E0
-// sub_0000000140B1D8E0 - 258 bytes
+// ITEMMODS_AddValueStatEx - 258 bytes
 
 // 0x0000000140B1D9F0
-// sub_0000000140B1D9F0 - 311 bytes
+// ITEMMODS_AssignLayerStat - 311 bytes
 
 // 0x0000000140B1DB30
-// sub_0000000140B1DB30 - 135 bytes
+// ITEMMODS_AssignRolledStat - 135 bytes
 
 // 0x0000000140B1DBC0
-// sub_0000000140B1DBC0 - 133 bytes
+// ITEMMODS_AddValueStat - 133 bytes
 
 // 0x0000000140B1DC50
 // sub_0000000140B1DC50 - 118 bytes
 
 // 0x0000000140B1DCD0
-// sub_0000000140B1DCD0 - 141 bytes
+// ITEMMODS_AssignIndestructible - 141 bytes
 
 // 0x0000000140B1DD70
-// sub_0000000140B1DD70 - 135 bytes
+// ITEMMODS_AssignRolledStatForceBase - 135 bytes
 
 // 0x0000000140B1DE00
-// sub_0000000140B1DE00 - 133 bytes
+// ITEMMODS_AddValueStatForceBase - 133 bytes
 
 // 0x0000000140B1DE90
-// sub_0000000140B1DE90 - 910 bytes
+// ITEMMODS_AssignAllResist - 910 bytes
 
 // 0x0000000140B1E230
-// sub_0000000140B1E230 - 910 bytes
+// ITEMMODS_AssignAllMaxResist - 910 bytes
 
 // 0x0000000140B1E5D0
-// sub_0000000140B1E5D0 - 710 bytes
+// ITEMMODS_AssignMinDamage - 710 bytes
 
 // 0x0000000140B1E8A0
-// sub_0000000140B1E8A0 - 710 bytes
+// ITEMMODS_AssignMaxDamage - 710 bytes
 
 // 0x0000000140B1EB70
-// sub_0000000140B1EB70 - 1242 bytes
+// ITEMMODS_AssignDamagePercent - 1242 bytes
 
 // 0x0000000140B1F050
-// sub_0000000140B1F050 - 125 bytes
+// ITEMMODS_AssignAllSkills - 125 bytes
 
 // 0x0000000140B1F0E0
-// sub_0000000140B1F0E0 - 1087 bytes
+// ITEMMODS_AssignChargedSkill - 1087 bytes
 
 // 0x0000000140B1F530
-// sub_0000000140B1F530 - 449 bytes
+// ITEMMODS_AssignByTimeStat - 449 bytes
 
 // 0x0000000140B1F700
-// sub_0000000140B1F700 - 1338 bytes
+// ITEMMODS_AssignStatPair - 1338 bytes
 
 // 0x0000000140B1FC40
-// sub_0000000140B1FC40 - 483 bytes
+// ITEMMODS_AssignStatTriple - 483 bytes
 
 // 0x0000000140B1FE30
-// sub_0000000140B1FE30 - 361 bytes
+// ITEMMODS_AssignSingleSkill - 361 bytes
 
 // 0x0000000140B1FFA0
-// sub_0000000140B1FFA0 - 260 bytes
+// ITEMMODS_AssignElemSkill - 260 bytes
 
 // 0x0000000140B200B0
 // sub_0000000140B200B0 - 534 bytes
@@ -184,91 +184,91 @@
 // sub_0000000140B202F0 - 226 bytes
 
 // 0x0000000140B203E0
-// sub_0000000140B203E0 - 558 bytes
+// ITEMMODS_DispatchPropertyAssign - 558 bytes
 
 // 0x0000000140B20650
 // sub_0000000140B20650 - 120 bytes
 
 // 0x0000000140B206D0
-// sub_0000000140B206D0 - 267 bytes
+// ITEMMODS_RollRandomValueInRange - 267 bytes
 
 // 0x0000000140B207F0
 // sub_0000000140B207F0 - 563 bytes
 
 // 0x0000000140B20A30
-// sub_0000000140B20A30 - 324 bytes
+// ITEMMODS_PropertyFunc01 - 324 bytes
 
 // 0x0000000140B20B80
-// sub_0000000140B20B80 - 314 bytes
+// ITEMMODS_PropertyFunc02 - 314 bytes
 
 // 0x0000000140B20CC0
-// sub_0000000140B20CC0 - 334 bytes
+// ITEMMODS_PropertyFunc03 - 334 bytes
 
 // 0x0000000140B20E20
-// sub_0000000140B20E20 - 324 bytes
+// ITEMMODS_PropertyFunc04 - 324 bytes
 
 // 0x0000000140B20F70
-// sub_0000000140B20F70 - 1067 bytes
+// ITEMMODS_PropertyFunc05 - 1067 bytes
 
 // 0x0000000140B213B0
-// sub_0000000140B213B0 - 1061 bytes
+// ITEMMODS_PropertyFunc06 - 1061 bytes
 
 // 0x0000000140B217E0
-// sub_0000000140B217E0 - 1222 bytes
+// ITEMMODS_PropertyFunc07 - 1222 bytes
 
 // 0x0000000140B21CB0
-// sub_0000000140B21CB0 - 274 bytes
+// ITEMMODS_PropertyFunc08 - 274 bytes
 
 // 0x0000000140B21DD0
-// sub_0000000140B21DD0 - 350 bytes
+// ITEMMODS_PropertyFunc09 - 350 bytes
 
 // 0x0000000140B21F40
-// sub_0000000140B21F40 - 292 bytes
+// ITEMMODS_PropertyFunc24 - 292 bytes
 
 // 0x0000000140B22070
-// sub_0000000140B22070 - 446 bytes
+// ITEMMODS_PropertyFunc10 - 446 bytes
 
 // 0x0000000140B22240
-// sub_0000000140B22240 - 543 bytes
+// ITEMMODS_PropertyFunc11 - 543 bytes
 
 // 0x0000000140B22470
-// sub_0000000140B22470 - 650 bytes
+// ITEMMODS_PropertyFunc14 - 650 bytes
 
 // 0x0000000140B22700
-// sub_0000000140B22700 - 1063 bytes
+// ITEMMODS_PropertyFunc19 - 1063 bytes
 
 // 0x0000000140B22B30
-// sub_0000000140B22B30 - 787 bytes
+// ITEMMODS_PropertyFunc18 - 787 bytes
 
 // 0x0000000140B22E50
-// sub_0000000140B22E50 - 391 bytes
+// ITEMMODS_PropertyFunc15 - 391 bytes
 
 // 0x0000000140B22FE0
-// sub_0000000140B22FE0 - 391 bytes
+// ITEMMODS_PropertyFunc16 - 391 bytes
 
 // 0x0000000140B23170
-// sub_0000000140B23170 - 461 bytes
+// ITEMMODS_PropertyFunc17 - 461 bytes
 
 // 0x0000000140B23350
-// sub_0000000140B23350 - 328 bytes
+// ITEMMODS_PropertyFunc20 - 328 bytes
 
 // 0x0000000140B234A0
-// sub_0000000140B234A0 - 270 bytes
+// ITEMMODS_PropertyFunc21 - 270 bytes
 
 // 0x0000000140B235C0
-// sub_0000000140B235C0 - 271 bytes
+// ITEMMODS_PropertyFunc36 - 271 bytes
 
 // 0x0000000140B236E0
-// sub_0000000140B236E0 - 274 bytes
+// ITEMMODS_PropertyFunc22 - 274 bytes
 
 // 0x0000000140B23800
-// sub_0000000140B23800 - 268 bytes
+// ITEMMODS_PropertyFunc12 - 268 bytes
 
 // 0x0000000140B23920
-// sub_0000000140B23920 - 415 bytes
+// ITEMMODS_PropertyFunc13 - 415 bytes
 
 // 0x0000000140B23AD0
-// sub_0000000140B23AD0 - 189 bytes
+// ITEMMODS_PropertyFunc23 - 189 bytes
 
 // 0x0000000140B23BA0
 // sub_0000000140B23BA0 - 1103 bytes
@@ -293,3 +293,33 @@
 
 // 0x0000000140B27BB0
 // sub_0000000140B27BB0 - 57 bytes
+
+// 0x0000000140B297E0
+// sub_0000000140B297E0 - 45 bytes
+
+// 0x0000000140B29820
+// sub_0000000140B29820 - 145 bytes
+
+// 0x0000000140B299A0
+// DataTablesGetNumMagicProperties - 45 bytes
+
+// 0x0000000140B299E0
+// sub_0000000140B299E0 - 51 bytes
+
+// 0x0000000140B29A20
+// sub_0000000140B29A20 - 65 bytes
+
+// 0x0000000140B29A80
+// sub_0000000140B29A80 - 210 bytes
+
+// 0x0000000140B29CA0
+// sub_0000000140B29CA0 - 76 bytes
+
+// 0x0000000140B29D00
+// sub_0000000140B29D00 - 178 bytes
+
+// 0x0000000140B29DE0
+// sub_0000000140B29DE0 - 88 bytes
+
+// 0x0000000140B2A000
+// sub_0000000140B2A000 - 89 bytes

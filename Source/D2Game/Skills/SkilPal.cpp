@@ -1,40 +1,43 @@
 // Source/D2Game/Skills/SkilPal.cpp
-// D2R 91923 Debug - 27 functions, 24,617 bytes
+// D2R 91923 Debug - 29 functions, 25,609 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
+// 0x0000000140E35B20
+// SKILLS_SrvSt29_Sacrifice - 866 bytes
+
 // 0x0000000140E35E90
-// sub_0000000140E35E90 - 823 bytes
+// SKILLS_SrvDo064_Sacrifice - 823 bytes
 
 // 0x0000000140E361D0
-// sub_0000000140E361D0 - 1678 bytes
+// SKILLS_SrvDo150_Smite - 1678 bytes
 
 // 0x0000000140E36870
-// sub_0000000140E36870 - 1573 bytes
+// SKILLS_SrvDo065_BasicAura - 1573 bytes
 
 // 0x0000000140E36EA0
-// sub_0000000140E36EA0 - 1892 bytes
+// SKILLS_SrvDo066_HolyFire_HolyShock_Sanctuary_Conviction - 1892 bytes
 
 // 0x0000000140E37610
-// sub_0000000140E37610 - 1298 bytes
+// SKILLS_SrvSt31_Charge - 1298 bytes
 
 // 0x0000000140E37B30
-// sub_0000000140E37B30 - 2426 bytes
+// SKILLS_SrvDo067_Charge - 2426 bytes
 
 // 0x0000000140E384B0
-// sub_0000000140E384B0 - 1520 bytes
+// SKILLS_SrvSt35_Vengeance - 1520 bytes
 
 // 0x0000000140E38AB0
-// sub_0000000140E38AB0 - 653 bytes
+// SKILLS_SrvDo073_BlessedHammer - 653 bytes
 
 // 0x0000000140E38D50
-// sub_0000000140E38D50 - 94 bytes
+// SKILLS_SrvSt36_HolyShield - 94 bytes
 
 // 0x0000000140E38DC0
-// sub_0000000140E38DC0 - 2001 bytes
+// SKILLS_SrvDo079_Conversion - 2001 bytes
 
 // 0x0000000140E395A0
-// sub_0000000140E395A0 - 486 bytes
+// SKILLS_SrvDo080_FistOfTheHeavens - 486 bytes
 
 // 0x0000000140E39790
 // sub_0000000140E39790 - 1892 bytes
@@ -66,6 +69,9 @@
 // 0x0000000140E3B570
 // sub_0000000140E3B570 - 78 bytes
 
+// 0x0000000140E3B5D0
+// SKILLS_GetSequenceEventFrame - 126 bytes
+
 // 0x0000000140E3B660
 // sub_0000000140E3B660 - 376 bytes
 
@@ -73,13 +79,13 @@
 // sub_0000000140E3B7E0 - 782 bytes
 
 // 0x0000000140E3BB00
-// sub_0000000140E3BB00 - 306 bytes
+// SKILLS_CanConvertTarget - 306 bytes
 
 // 0x0000000140E3BC40
-// sub_0000000140E3BC40 - 134 bytes
+// SKILLS_CurseStateCallback_HolyFreeze - 134 bytes
 
 // 0x0000000140E3BCD0
-// sub_0000000140E3BCD0 - 799 bytes
+// SKILLS_AuraCallback_HolyFreeze - 799 bytes
 
 // 0x0000000140E3C000
 // sub_0000000140E3C000 - 141 bytes

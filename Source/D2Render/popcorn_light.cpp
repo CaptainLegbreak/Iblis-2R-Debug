@@ -1,5 +1,5 @@
 // Source/D2Render/popcorn_light.cpp
-// D2R 91923 Debug - 23 functions, 18,512 bytes
+// D2R 91923 Debug - 30 functions, 19,195 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -71,3 +71,24 @@
 
 // 0x00000001431A0FA0
 // sub_00000001431A0FA0 - 334 bytes
+
+// 0x00000001431A1940
+// sub_00000001431A1940 - 59 bytes
+
+// 0x00000001431A1990
+// sub_00000001431A1990 - 59 bytes
+
+// 0x00000001431A1BF0
+// sub_00000001431A1BF0 - 37 bytes
+
+// 0x00000001431A1E40
+// sub_00000001431A1E40 - 128 bytes
+
+// 0x00000001431A1EE0
+// sub_00000001431A1EE0 - 128 bytes
+
+// 0x00000001431A2280
+// sub_00000001431A2280 - 193 bytes
+
+// 0x00000001431A23A0
+// sub_00000001431A23A0 - 79 bytes

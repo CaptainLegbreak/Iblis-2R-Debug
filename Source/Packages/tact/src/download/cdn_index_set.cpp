@@ -1,7 +1,16 @@
 // Source/Packages/tact/src/download/cdn_index_set.cpp
-// D2R 91923 Debug - 23 functions, 11,118 bytes
+// D2R 91923 Debug - 28 functions, 12,119 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000143596920
+// sub_0000000143596920 - 305 bytes
+
+// 0x0000000143596A60
+// sub_0000000143596A60 - 173 bytes
+
+// 0x0000000143596B20
+// sub_0000000143596B20 - 254 bytes
 
 // 0x0000000143596C30
 // sub_0000000143596C30 - 1273 bytes
@@ -71,3 +80,9 @@
 
 // 0x000000014359AC40
 // sub_000000014359AC40 - 82 bytes
+
+// 0x000000014359B000
+// sub_000000014359B000 - 15 bytes
+
+// 0x000000014359B040
+// sub_000000014359B040 - 254 bytes

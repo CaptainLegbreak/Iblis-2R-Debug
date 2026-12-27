@@ -31,64 +31,64 @@
 // sub_0000000140E0E0E0 - 412 bytes
 
 // 0x0000000140E11410
-// sub_0000000140E11410 - 252 bytes
+// ACT5Q3_Callback02_NpcDeactivate - 252 bytes
 
 // 0x0000000140E11520
-// sub_0000000140E11520 - 214 bytes
+// ACT5Q3_UnitIterate_SetPrimaryGoalDone - 214 bytes
 
 // 0x0000000140E11600
-// sub_0000000140E11600 - 246 bytes
+// ACT5Q3_RemoveDrehyaIced - 246 bytes
 
 // 0x0000000140E11700
-// sub_0000000140E11700 - 134 bytes
+// ACT5Q3_SeqCallback - 134 bytes
 
 // 0x0000000140E11790
 // sub_0000000140E11790 - 672 bytes
 
 // 0x0000000140E11A40
-// sub_0000000140E11A40 - 174 bytes
+// ACT5Q3_KillNihlathakInTown - 174 bytes
 
 // 0x0000000140E11B00
-// sub_0000000140E11B00 - 595 bytes
+// ACT5Q3_RemoveTownNpcs - 595 bytes
 
 // 0x0000000140E11D60
-// sub_0000000140E11D60 - 2349 bytes
+// ACT5Q3_Callback11_ScrollMessage - 2349 bytes
 
 // 0x0000000140E126A0
-// sub_0000000140E126A0 - 123 bytes
+// ACT5Q3_UnitIterate_SetPrimaryGoalDoneForPartyMembers - 123 bytes
 
 // 0x0000000140E12730
-// sub_0000000140E12730 - 164 bytes
+// ACT5Q3_UnitIterate_SetCompletionFlag - 164 bytes
 
 // 0x0000000140E127E0
-// sub_0000000140E127E0 - 993 bytes
+// ACT5Q3_Callback00_NpcActivate - 993 bytes
 
 // 0x0000000140E12BD0
-// sub_0000000140E12BD0 - 185 bytes
+// ACT5Q3_Callback10_PlayerLeavesGame - 185 bytes
 
 // 0x0000000140E12C90
-// sub_0000000140E12C90 - 685 bytes
+// ACT5Q3_Callback03_ChangedLevel - 685 bytes
 
 // 0x0000000140E12F50
-// sub_0000000140E12F50 - 391 bytes
+// ACT5Q3_ActiveFilterCallback - 391 bytes
 
 // 0x0000000140E130E0
-// sub_0000000140E130E0 - 804 bytes
+// ACT5Q3_Callback13_PlayerStartedGame - 804 bytes
 
 // 0x0000000140E13410
-// sub_0000000140E13410 - 769 bytes
+// ACT5Q3_Callback14_PlayerJoinedGame - 769 bytes
 
 // 0x0000000140E13720
-// sub_0000000140E13720 - 104 bytes
+// ACT5Q3_UnitIterate_CheckForDefrostPotion - 104 bytes
 
 // 0x0000000140E13790
-// sub_0000000140E13790 - 167 bytes
+// ACT5Q3_HasDefrostPotion - 167 bytes
 
 // 0x0000000140E13840
-// sub_0000000140E13840 - 380 bytes
+// ACT5Q3_StatusFilterCallback - 380 bytes
 
 // 0x0000000140E139D0
-// sub_0000000140E139D0 - 562 bytes
+// ACT5Q3_SpawnDrehyaIcedMonsterOutsideTown - 562 bytes
 
 // 0x0000000140E1D9D0
 // sub_0000000140E1D9D0 - 338 bytes

@@ -1,7 +1,22 @@
 // Source/D2Render/shader.cpp
-// D2R 91923 Debug - 58 functions, 16,230 bytes
+// D2R 91923 Debug - 72 functions, 22,165 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000142B63A60
+// ShaderManager::Destroy - 514 bytes
+
+// 0x0000000142B63C70
+// ShaderManager::LoadShaderFile - 790 bytes
+
+// 0x0000000142B63F90
+// ShaderManager::LoadShader - 2738 bytes
+
+// 0x0000000142B64A50
+// sub_0000000142B64A50 - 159 bytes
+
+// 0x0000000142B64B00
+// ShaderManager::LoadShaderCompute - 905 bytes
 
 // 0x0000000142B64E90
 // ShaderManager::Update - 2317 bytes
@@ -176,3 +191,30 @@
 
 // 0x0000000142B70F90
 // sub_0000000142B70F90 - 154 bytes
+
+// 0x0000000142B71190
+// sub_0000000142B71190 - 156 bytes
+
+// 0x0000000142B71D60
+// sub_0000000142B71D60 - 27 bytes
+
+// 0x0000000142B71DC0
+// sub_0000000142B71DC0 - 24 bytes
+
+// 0x0000000142B72050
+// sub_0000000142B72050 - 17 bytes
+
+// 0x0000000142B72160
+// sub_0000000142B72160 - 230 bytes
+
+// 0x0000000142B72280
+// sub_0000000142B72280 - 86 bytes
+
+// 0x0000000142B723B0
+// sub_0000000142B723B0 - 27 bytes
+
+// 0x0000000142B741D0
+// sub_0000000142B741D0 - 226 bytes
+
+// 0x0000000142B77FB0
+// sub_0000000142B77FB0 - 36 bytes

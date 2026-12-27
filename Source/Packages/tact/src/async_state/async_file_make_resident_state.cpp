@@ -1,5 +1,5 @@
 // Source/Packages/tact/src/async_state/async_file_make_resident_state.cpp
-// D2R 91923 Debug - 19 functions, 8,506 bytes
+// D2R 91923 Debug - 20 functions, 8,514 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -59,3 +59,6 @@
 
 // 0x0000000143579260
 // sub_0000000143579260 - 83 bytes
+
+// 0x000000014357A050
+// sub_000000014357A050 - 8 bytes

@@ -1,5 +1,5 @@
 // Source/D2Command/CommandDefinition.cpp
-// D2R 91923 Debug - 21 functions, 4,579 bytes
+// D2R 91923 Debug - 33 functions, 6,251 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -65,3 +65,39 @@
 
 // 0x00000001408FAA10
 // sub_00000001408FAA10 - 379 bytes
+
+// 0x00000001408FABA0
+// sub_00000001408FABA0 - 139 bytes
+
+// 0x00000001408FB880
+// sub_00000001408FB880 - 42 bytes
+
+// 0x00000001408FB8C0
+// sub_00000001408FB8C0 - 125 bytes
+
+// 0x00000001408FC130
+// sub_00000001408FC130 - 448 bytes
+
+// 0x00000001408FC790
+// sub_00000001408FC790 - 70 bytes
+
+// 0x00000001408FCA10
+// sub_00000001408FCA10 - 97 bytes
+
+// 0x00000001408FCAC0
+// sub_00000001408FCAC0 - 332 bytes
+
+// 0x00000001408FD0C0
+// sub_00000001408FD0C0 - 59 bytes
+
+// 0x00000001408FD170
+// sub_00000001408FD170 - 151 bytes
+
+// 0x00000001408FD960
+// sub_00000001408FD960 - 120 bytes
+
+// 0x00000001408FDC20
+// sub_00000001408FDC20 - 73 bytes
+
+// 0x00000001408FE0C0
+// sub_00000001408FE0C0 - 16 bytes

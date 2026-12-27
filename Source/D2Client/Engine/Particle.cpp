@@ -1,0 +1,100 @@
+// Source/D2Client/Engine/Particle.cpp
+// D2R 91923 Debug - 32 functions, 5,717 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001405F0EB0
+// sub_00000001405F0EB0 - 134 bytes
+
+// 0x00000001405F0F70
+// sub_00000001405F0F70 - 66 bytes
+
+// 0x00000001405F0FC0
+// sub_00000001405F0FC0 - 51 bytes
+
+// 0x00000001405F1000
+// sub_00000001405F1000 - 51 bytes
+
+// 0x00000001405F1040
+// sub_00000001405F1040 - 51 bytes
+
+// 0x00000001405F1080
+// sub_00000001405F1080 - 54 bytes
+
+// 0x00000001405F10C0
+// GFXUTIL_GetMotionAY - 54 bytes
+
+// 0x00000001405F1100
+// GFXUTIL_GetMotionAZ - 54 bytes
+
+// 0x00000001405F1140
+// sub_00000001405F1140 - 51 bytes
+
+// 0x00000001405F1180
+// sub_00000001405F1180 - 51 bytes
+
+// 0x00000001405F11C0
+// sub_00000001405F11C0 - 51 bytes
+
+// 0x00000001405F1200
+// GFXUTIL_SetMotionVectorA - 96 bytes
+
+// 0x00000001405F1270
+// GFXUTIL_SetMotionVectorB - 141 bytes
+
+// 0x00000001405F1310
+// GFXUTIL_SetMotionVectorD - 141 bytes
+
+// 0x00000001405F13B0
+// GFXUTIL_SetMotionVectorC - 141 bytes
+
+// 0x00000001405F1450
+// GFXUTIL_SetBallistic - 278 bytes
+
+// 0x00000001405F1570
+// sub_00000001405F1570 - 186 bytes
+
+// 0x00000001405F1630
+// GFXUTIL_SetMotionFlag10 - 118 bytes
+
+// 0x00000001405F16B0
+// GFXUTIL_SetMotionParams - 87 bytes
+
+// 0x00000001405F1710
+// GFXUTIL_GetMotionFirstParam - 49 bytes
+
+// 0x00000001405F1750
+// GFXUTIL_ClearMotionFlagTwo - 54 bytes
+
+// 0x00000001405F1790
+// GFXUTIL_UpdateMotion - 1529 bytes
+
+// 0x00000001405F1D90
+// sub_00000001405F1D90 - 1313 bytes
+
+// 0x00000001405F22C0
+// GFXUTIL_SetMotionFlag1 - 54 bytes
+
+// 0x00000001405F2300
+// sub_00000001405F2300 - 60 bytes
+
+// 0x00000001405F2350
+// GFXUTIL_ReplaceMotionFlag1With8 - 71 bytes
+
+// 0x00000001405F23A0
+// GFXUTIL_TestMotionFlags - 74 bytes
+
+// 0x00000001405F23F0
+// GFXUTIL_SetMotionFlagMask - 84 bytes
+
+// 0x00000001405F2450
+// sub_00000001405F2450 - 66 bytes
+
+// 0x00000001405F24A0
+// sub_00000001405F24A0 - 182 bytes
+
+// 0x00000001405F2560
+// sub_00000001405F2560 - 217 bytes
+
+// 0x00000001405F2C20
+// sub_00000001405F2C20 - 108 bytes

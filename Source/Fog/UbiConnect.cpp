@@ -1,7 +1,22 @@
 // Source/Fog/UbiConnect.cpp
-// D2R 91923 Debug - 5 functions, 635 bytes
+// D2R 91923 Debug - 11 functions, 1,115 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001419984E0
+// sub_00000001419984E0 - 75 bytes
+
+// 0x0000000141998540
+// sub_0000000141998540 - 85 bytes
+
+// 0x00000001419985A0
+// sub_00000001419985A0 - 74 bytes
+
+// 0x0000000141998650
+// sub_0000000141998650 - 101 bytes
+
+// 0x00000001419986C0
+// sub_00000001419986C0 - 101 bytes
 
 // 0x0000000141998730
 // sub_0000000141998730 - 300 bytes
@@ -17,3 +32,6 @@
 
 // 0x0000000141998A30
 // sub_0000000141998A30 - 80 bytes
+
+// 0x0000000141999110
+// sub_0000000141999110 - 44 bytes

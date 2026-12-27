@@ -1,5 +1,5 @@
 // Source/BlizzardLibs/lib/NetworkClient/src/chromium_websocket.cpp
-// D2R 91923 Debug - 40 functions, 15,631 bytes
+// D2R 91923 Debug - 44 functions, 16,045 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -122,3 +122,15 @@
 
 // 0x0000000145306320
 // sub_0000000145306320 - 939 bytes
+
+// 0x00000001453067C0
+// sub_00000001453067C0 - 136 bytes
+
+// 0x0000000145306A00
+// sub_0000000145306A00 - 189 bytes
+
+// 0x0000000145308700
+// sub_0000000145308700 - 43 bytes
+
+// 0x00000001453089A0
+// sub_00000001453089A0 - 46 bytes

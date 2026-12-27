@@ -1,7 +1,46 @@
 // Source/D2Client/UI/chat.cpp
-// D2R 91923 Debug - 1 functions, 10,926 bytes
+// D2R 91923 Debug - 14 functions, 13,715 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
+// 0x00000001405E0010
+// sub_00000001405E0010 - 98 bytes
+
+// 0x00000001405E0080
+// sub_00000001405E0080 - 219 bytes
+
+// 0x00000001405E0170
+// sub_00000001405E0170 - 734 bytes
+
+// 0x00000001405E0460
+// sub_00000001405E0460 - 1134 bytes
+
+// 0x00000001405E08E0
+// sub_00000001405E08E0 - 105 bytes
+
+// 0x00000001405E0950
+// sub_00000001405E0950 - 74 bytes
+
 // 0x00000001405E09A0
-// sub_00000001405E09A0 - 10926 bytes
+// CHAT_HandleChatCommand - 10926 bytes
+
+// 0x00000001405E3460
+// ProcessBNETMsgs - 64 bytes
+
+// 0x00000001405E4360
+// sub_00000001405E4360 - 11 bytes
+
+// 0x00000001405E4370
+// sub_00000001405E4370 - 152 bytes
+
+// 0x00000001405E4430
+// sub_00000001405E4430 - 81 bytes
+
+// 0x00000001405E44A0
+// sub_00000001405E44A0 - 39 bytes
+
+// 0x00000001405E44D0
+// sub_00000001405E44D0 - 39 bytes
+
+// 0x00000001405E4530
+// sub_00000001405E4530 - 39 bytes

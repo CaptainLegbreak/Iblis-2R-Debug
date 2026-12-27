@@ -1,0 +1,34 @@
+// Source/D2Common/QuestRecord/QuestRecord.cpp
+// D2R 91923 Debug - 10 functions, 1,166 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001409A5180
+// sub_00000001409A5180 - 150 bytes
+
+// 0x00000001409A5220
+// sub_00000001409A5220 - 124 bytes
+
+// 0x00000001409A5340
+// sub_00000001409A5340 - 148 bytes
+
+// 0x00000001409A53E0
+// sub_00000001409A53E0 - 98 bytes
+
+// 0x00000001409A5450
+// sub_00000001409A5450 - 104 bytes
+
+// 0x00000001409A54C0
+// sub_00000001409A54C0 - 234 bytes
+
+// 0x00000001409A55B0
+// sub_00000001409A55B0 - 114 bytes
+
+// 0x00000001409A5630
+// sub_00000001409A5630 - 18 bytes
+
+// 0x00000001409A5930
+// sub_00000001409A5930 - 56 bytes
+
+// 0x00000001409A5980
+// sub_00000001409A5980 - 120 bytes

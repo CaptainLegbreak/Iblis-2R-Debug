@@ -1,0 +1,31 @@
+// Source/dynamics/distance_joint.cpp
+// D2R 91923 Debug - 9 functions, 15,919 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000141907920
+// sub_0000000141907920 - 518 bytes
+
+// 0x0000000141907B30
+// sub_0000000141907B30 - 177 bytes
+
+// 0x0000000141907BF0
+// sub_0000000141907BF0 - 4384 bytes
+
+// 0x0000000141908D20
+// sub_0000000141908D20 - 4546 bytes
+
+// 0x0000000141909EF0
+// sub_0000000141909EF0 - 2903 bytes
+
+// 0x000000014190AA50
+// sub_000000014190AA50 - 457 bytes
+
+// 0x000000014190AC20
+// sub_000000014190AC20 - 288 bytes
+
+// 0x000000014190AD50
+// sub_000000014190AD50 - 1943 bytes
+
+// 0x000000014190B4F0
+// sub_000000014190B4F0 - 703 bytes

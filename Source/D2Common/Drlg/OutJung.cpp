@@ -1,0 +1,31 @@
+// Source/D2Common/Drlg/OutJung.cpp
+// D2R 91923 Debug - 9 functions, 6,051 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140B88700
+// sub_0000000140B88700 - 1021 bytes
+
+// 0x0000000140B88B10
+// sub_0000000140B88B10 - 750 bytes
+
+// 0x0000000140B88E10
+// sub_0000000140B88E10 - 713 bytes
+
+// 0x0000000140B890E0
+// sub_0000000140B890E0 - 746 bytes
+
+// 0x0000000140B893D0
+// sub_0000000140B893D0 - 761 bytes
+
+// 0x0000000140B896D0
+// sub_0000000140B896D0 - 1542 bytes
+
+// 0x0000000140B89CE0
+// sub_0000000140B89CE0 - 309 bytes
+
+// 0x0000000140B8A490
+// sub_0000000140B8A490 - 63 bytes
+
+// 0x0000000140B8A4E0
+// sub_0000000140B8A4E0 - 146 bytes

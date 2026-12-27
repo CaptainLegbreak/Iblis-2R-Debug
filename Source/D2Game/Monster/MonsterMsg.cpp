@@ -4,10 +4,10 @@
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
 // 0x0000000140E9DEE0
-// sub_0000000140E9DEE0 - 2232 bytes
+// MONSTERMSG_SendMonsterModeUpdate - 2232 bytes
 
 // 0x0000000140E9E7A0
-// sub_0000000140E9E7A0 - 778 bytes
+// MONSTERMSG_SendMonsterUpdates - 778 bytes
 
 // 0x0000000140E9EAB0
 // sub_0000000140E9EAB0 - 463 bytes

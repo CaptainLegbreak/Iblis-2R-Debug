@@ -1,13 +1,16 @@
 // Source/D2Common/Items/Items.cpp
-// D2R 91923 Debug - 270 functions, 102,102 bytes
+// D2R 91923 Debug - 272 functions, 102,407 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
+// 0x0000000140A3EF00
+// sub_0000000140A3EF00 - 181 bytes
+
 // 0x0000000140A3EFC0
-// sub_0000000140A3EFC0 - 300 bytes
+// ITEMSDataChronicleInit - 300 bytes
 
 // 0x0000000140A3F100
-// sub_0000000140A3F100 - 232 bytes
+// ItemDataFree - 232 bytes
 
 // 0x0000000140A3F1F0
 // sub_0000000140A3F1F0 - 225 bytes
@@ -16,76 +19,76 @@
 // sub_0000000140A3F2E0 - 60 bytes
 
 // 0x0000000140A3F330
-// sub_0000000140A3F330 - 184 bytes
+// ItemGetBodyLoc - 184 bytes
 
 // 0x0000000140A3F3F0
-// sub_0000000140A3F3F0 - 188 bytes
+// ItemSetBodyLoc - 188 bytes
 
 // 0x0000000140A3F4C0
 // sub_0000000140A3F4C0 - 184 bytes
 
 // 0x0000000140A3F580
-// sub_0000000140A3F580 - 188 bytes
+// ItemSeedInit - 188 bytes
 
 // 0x0000000140A3F650
-// sub_0000000140A3F650 - 183 bytes
+// ItemGetModSeed - 183 bytes
 
 // 0x0000000140A3F710
-// sub_0000000140A3F710 - 189 bytes
+// ItemSetModSeed - 189 bytes
 
 // 0x0000000140A3F7E0
-// sub_0000000140A3F7E0 - 189 bytes
+// ItemGetQuality - 189 bytes
 
 // 0x0000000140A3F8B0
-// sub_0000000140A3F8B0 - 187 bytes
+// ItemSetQuality - 187 bytes
 
 // 0x0000000140A3F980
-// sub_0000000140A3F980 - 184 bytes
+// ItemGetAutoAffix - 184 bytes
 
 // 0x0000000140A3FA40
-// sub_0000000140A3FA40 - 190 bytes
+// ItemSetAutoAffix - 190 bytes
 
 // 0x0000000140A3FB10
-// sub_0000000140A3FB10 - 194 bytes
+// ItemGetMagicPrefix - 194 bytes
 
 // 0x0000000140A3FBE0
-// sub_0000000140A3FBE0 - 201 bytes
+// ItemSetMagicPrefix - 201 bytes
 
 // 0x0000000140A3FCB0
-// sub_0000000140A3FCB0 - 194 bytes
+// ItemGetMagicSuffix - 194 bytes
 
 // 0x0000000140A3FD80
-// sub_0000000140A3FD80 - 201 bytes
+// ItemSetMagicSuffix - 201 bytes
 
 // 0x0000000140A3FE50
-// sub_0000000140A3FE50 - 184 bytes
+// ItemGetRarePrefix - 184 bytes
 
 // 0x0000000140A3FF10
-// sub_0000000140A3FF10 - 190 bytes
+// ItemSetRarePrefix - 190 bytes
 
 // 0x0000000140A3FFE0
-// sub_0000000140A3FFE0 - 184 bytes
+// ItemGetRareSuffix - 184 bytes
 
 // 0x0000000140A400A0
-// sub_0000000140A400A0 - 190 bytes
+// ItemSetRareSuffix - 190 bytes
 
 // 0x0000000140A40170
-// sub_0000000140A40170 - 203 bytes
+// ITEMSDataTestFlagsDebug - 203 bytes
 
 // 0x0000000140A40250
-// sub_0000000140A40250 - 270 bytes
+// ItemSetFlags - 270 bytes
 
 // 0x0000000140A40370
-// sub_0000000140A40370 - 183 bytes
+// ITEMSDataGetFlags - 183 bytes
 
 // 0x0000000140A40430
-// sub_0000000140A40430 - 193 bytes
+// ItemTestFlag - 193 bytes
 
 // 0x0000000140A40500
-// sub_0000000140A40500 - 270 bytes
+// ItemSetCommandFlags - 270 bytes
 
 // 0x0000000140A40620
-// sub_0000000140A40620 - 183 bytes
+// ItemGetCommandFlags - 183 bytes
 
 // 0x0000000140A406E0
 // sub_0000000140A406E0 - 63 bytes
@@ -94,37 +97,37 @@
 // sub_0000000140A40730 - 120 bytes
 
 // 0x0000000140A407B0
-// sub_0000000140A407B0 - 152 bytes
+// ItemGetItemLevel - 152 bytes
 
 // 0x0000000140A40850
-// sub_0000000140A40850 - 202 bytes
+// ItemSetItemLevel - 202 bytes
 
 // 0x0000000140A40920
-// sub_0000000140A40920 - 181 bytes
+// ItemGetFileIndex - 181 bytes
 
 // 0x0000000140A409E0
 // sub_0000000140A409E0 - 189 bytes
 
 // 0x0000000140A40AB0
-// sub_0000000140A40AB0 - 248 bytes
+// ItemGetGUID - 248 bytes
 
 // 0x0000000140A40BB0
-// sub_0000000140A40BB0 - 208 bytes
+// ItemSetGUID - 208 bytes
 
 // 0x0000000140A40C90
-// sub_0000000140A40C90 - 189 bytes
+// ItemSetOwnerGUID - 189 bytes
 
 // 0x0000000140A40D60
-// sub_0000000140A40D60 - 181 bytes
+// ItemGetOwnerGUID - 181 bytes
 
 // 0x0000000140A40E20
-// sub_0000000140A40E20 - 559 bytes
+// ITEMS_CheckItemTypeIdByItemId - 559 bytes
 
 // 0x0000000140A41060
-// sub_0000000140A41060 - 309 bytes
+// ITEMS_CheckType - 309 bytes
 
 // 0x0000000140A411A0
-// sub_0000000140A411A0 - 574 bytes
+// ITEMSIsA - 574 bytes
 
 // 0x0000000140A413F0
 // sub_0000000140A413F0 - 223 bytes
@@ -136,7 +139,7 @@
 // sub_0000000140A41570 - 239 bytes
 
 // 0x0000000140A41670
-// sub_0000000140A41670 - 278 bytes
+// ITEMS_GetClassOfClassSpecificItem - 278 bytes
 
 // 0x0000000140A41790
 // sub_0000000140A41790 - 188 bytes
@@ -154,22 +157,22 @@
 // sub_0000000140A41AB0 - 148 bytes
 
 // 0x0000000140A41B50
-// sub_0000000140A41B50 - 234 bytes
+// ITEMS_GetWeaponClassCode - 234 bytes
 
 // 0x0000000140A41C40
-// sub_0000000140A41C40 - 229 bytes
+// ITEMS_Get2HandWeaponClassCode - 229 bytes
 
 // 0x0000000140A41D30
-// sub_0000000140A41D30 - 241 bytes
+// UnitGetItemCode - 241 bytes
 
 // 0x0000000140A41E30
-// sub_0000000140A41E30 - 268 bytes
+// ITEMS_GetAltGfx - 268 bytes
 
 // 0x0000000140A41F50
-// sub_0000000140A41F50 - 230 bytes
+// ITEMS_GetComponent - 230 bytes
 
 // 0x0000000140A42040
-// sub_0000000140A42040 - 270 bytes
+// ITEMS_GetDimensions - 270 bytes
 
 // 0x0000000140A42160
 // sub_0000000140A42160 - 232 bytes
@@ -178,7 +181,7 @@
 // sub_0000000140A42250 - 57 bytes
 
 // 0x0000000140A42290
-// sub_0000000140A42290 - 145 bytes
+// ITEMS_CheckIfThrowable - 145 bytes
 
 // 0x0000000140A42330
 // sub_0000000140A42330 - 66 bytes
@@ -196,16 +199,16 @@
 // sub_0000000140A42560 - 54 bytes
 
 // 0x0000000140A425A0
-// sub_0000000140A425A0 - 108 bytes
+// ITEMS_GetItemTypeFromItemId - 108 bytes
 
 // 0x0000000140A42620
-// sub_0000000140A42620 - 135 bytes
+// ITEMSGetType - 135 bytes
 
 // 0x0000000140A426B0
 // sub_0000000140A426B0 - 124 bytes
 
 // 0x0000000140A42740
-// sub_0000000140A42740 - 230 bytes
+// ITEMS_GetItemQlvl - 230 bytes
 
 // 0x0000000140A42850
 // sub_0000000140A42850 - 96 bytes
@@ -235,40 +238,40 @@
 // sub_0000000140A43C60 - 175 bytes
 
 // 0x0000000140A43D20
-// sub_0000000140A43D20 - 184 bytes
+// ItemGetInvPage - 184 bytes
 
 // 0x0000000140A43DE0
-// sub_0000000140A43DE0 - 188 bytes
+// ItemSetInvPage - 188 bytes
 
 // 0x0000000140A43EB0
-// sub_0000000140A43EB0 - 183 bytes
+// ItemGetSavedBodyLoc - 183 bytes
 
 // 0x0000000140A43F70
-// sub_0000000140A43F70 - 187 bytes
+// ItemSetSavedBodyLoc - 187 bytes
 
 // 0x0000000140A44040
-// sub_0000000140A44040 - 184 bytes
+// ItemGetItemCell - 184 bytes
 
 // 0x0000000140A44100
-// sub_0000000140A44100 - 188 bytes
+// ItemSetItemCell - 188 bytes
 
 // 0x0000000140A441D0
-// sub_0000000140A441D0 - 184 bytes
+// ItemGetPlayerNamePtr - 184 bytes
 
 // 0x0000000140A44290
-// sub_0000000140A44290 - 198 bytes
+// ItemSetPlayerName - 198 bytes
 
 // 0x0000000140A44360
-// sub_0000000140A44360 - 184 bytes
+// ItemGetEarLevel - 184 bytes
 
 // 0x0000000140A44420
 // sub_0000000140A44420 - 298 bytes
 
 // 0x0000000140A44550
-// sub_0000000140A44550 - 188 bytes
+// ItemSetEarLevel - 188 bytes
 
 // 0x0000000140A44620
-// sub_0000000140A44620 - 184 bytes
+// ItemGetInvGfxIndex - 184 bytes
 
 // 0x0000000140A446E0
 // sub_0000000140A446E0 - 212 bytes
@@ -289,25 +292,25 @@
 // sub_0000000140A44B70 - 239 bytes
 
 // 0x0000000140A44C70
-// sub_0000000140A44C70 - 88 bytes
+// ItemGetChronicleData - 88 bytes
 
 // 0x0000000140A44CD0
-// sub_0000000140A44CD0 - 98 bytes
+// ItemSetChronicleData - 98 bytes
 
 // 0x0000000140A44D40
 // sub_0000000140A44D40 - 173 bytes
 
 // 0x0000000140A44E00
-// sub_0000000140A44E00 - 200 bytes
+// ItemGetAdvancedStashStackSize - 200 bytes
 
 // 0x0000000140A44ED0
-// sub_0000000140A44ED0 - 204 bytes
+// ItemSetAdvancedStashStackSize - 204 bytes
 
 // 0x0000000140A44FB0
-// sub_0000000140A44FB0 - 158 bytes
+// ITEMS_CheckWeaponIfTwoHanded - 158 bytes
 
 // 0x0000000140A45060
-// sub_0000000140A45060 - 220 bytes
+// ITEMS_CheckIfStackable - 220 bytes
 
 // 0x0000000140A45150
 // sub_0000000140A45150 - 75 bytes
@@ -322,7 +325,7 @@
 // sub_0000000140A45250 - 71 bytes
 
 // 0x0000000140A452A0
-// sub_0000000140A452A0 - 114 bytes
+// ITEMS_CheckWeaponClassByItemId - 114 bytes
 
 // 0x0000000140A45320
 // sub_0000000140A45320 - 167 bytes
@@ -331,7 +334,7 @@
 // sub_0000000140A453D0 - 95 bytes
 
 // 0x0000000140A45440
-// sub_0000000140A45440 - 171 bytes
+// ITEMSIsBeltable - 171 bytes
 
 // 0x0000000140A45500
 // sub_0000000140A45500 - 206 bytes
@@ -340,16 +343,16 @@
 // sub_0000000140A455E0 - 153 bytes
 
 // 0x0000000140A45680
-// sub_0000000140A45680 - 267 bytes
+// ITEMS_CheckIfAutoBeltable - 267 bytes
 
 // 0x0000000140A457A0
-// sub_0000000140A457A0 - 185 bytes
+// ITEMS_CheckIfUseable - 185 bytes
 
 // 0x0000000140A45860
-// sub_0000000140A45860 - 230 bytes
+// ITEMS_GetUniqueColumnFromItemsTxt - 230 bytes
 
 // 0x0000000140A45950
-// sub_0000000140A45950 - 230 bytes
+// ITEMS_IsQuestItem - 230 bytes
 
 // 0x0000000140A45A40
 // sub_0000000140A45A40 - 97 bytes
@@ -367,16 +370,16 @@
 // sub_0000000140A45C20 - 70 bytes
 
 // 0x0000000140A45C70
-// sub_0000000140A45C70 - 188 bytes
+// ItemSetInvGfxIndex - 188 bytes
 
 // 0x0000000140A45D40
-// sub_0000000140A45D40 - 340 bytes
+// ITEMS_IsRepairable - 340 bytes
 
 // 0x0000000140A45EA0
 // sub_0000000140A45EA0 - 57 bytes
 
 // 0x0000000140A45EE0
-// sub_0000000140A45EE0 - 145 bytes
+// ITEMS_GetAmmoType - 145 bytes
 
 // 0x0000000140A45F80
 // sub_0000000140A45F80 - 57 bytes
@@ -385,16 +388,16 @@
 // sub_0000000140A46060 - 57 bytes
 
 // 0x0000000140A46140
-// sub_0000000140A46140 - 171 bytes
+// ITEMS_GetReload - 171 bytes
 
 // 0x0000000140A46200
 // sub_0000000140A46200 - 171 bytes
 
 // 0x0000000140A462C0
-// sub_0000000140A462C0 - 191 bytes
+// ITEMS_GetStorePage - 191 bytes
 
 // 0x0000000140A46390
-// sub_0000000140A46390 - 171 bytes
+// ITEMS_GetVarInvGfxCount - 171 bytes
 
 // 0x0000000140A46450
 // sub_0000000140A46450 - 351 bytes
@@ -403,31 +406,31 @@
 // sub_0000000140A465C0 - 166 bytes
 
 // 0x0000000140A46670
-// sub_0000000140A46670 - 171 bytes
+// ITEMS_CanBeRare - 171 bytes
 
 // 0x0000000140A46730
-// sub_0000000140A46730 - 171 bytes
+// ITEMS_CanBeMagic - 171 bytes
 
 // 0x0000000140A467F0
-// sub_0000000140A467F0 - 177 bytes
+// ITEMS_CanBeNormal - 177 bytes
 
 // 0x0000000140A468B0
-// sub_0000000140A468B0 - 94 bytes
+// ITEMS_GetMaxStack - 94 bytes
 
 // 0x0000000140A46920
-// sub_0000000140A46920 - 242 bytes
+// ITEMSGetMaxStack - 242 bytes
 
 // 0x0000000140A46A20
-// sub_0000000140A46A20 - 94 bytes
+// ITEMS_GetMinStackFromItemId - 94 bytes
 
 // 0x0000000140A46A90
-// sub_0000000140A46A90 - 168 bytes
+// ITEMS_GetMinStack - 168 bytes
 
 // 0x0000000140A46B40
 // sub_0000000140A46B40 - 94 bytes
 
 // 0x0000000140A46BB0
-// sub_0000000140A46BB0 - 176 bytes
+// ITEMS_GetSpawnStack - 176 bytes
 
 // 0x0000000140A46C70
 // sub_0000000140A46C70 - 232 bytes
@@ -436,52 +439,52 @@
 // sub_0000000140A46D60 - 362 bytes
 
 // 0x0000000140A46ED0
-// sub_0000000140A46ED0 - 230 bytes
+// ITEMS_GetDurWarnCount - 230 bytes
 
 // 0x0000000140A46FC0
-// sub_0000000140A46FC0 - 230 bytes
+// ITEMS_GetQtyWarnCount - 230 bytes
 
 // 0x0000000140A470B0
-// sub_0000000140A470B0 - 261 bytes
+// ITEMS_GetStrengthBonus - 261 bytes
 
 // 0x0000000140A471C0
-// sub_0000000140A471C0 - 261 bytes
+// ITEMS_GetDexBonus - 261 bytes
 
 // 0x0000000140A472D0
-// sub_0000000140A472D0 - 107 bytes
+// ITEMS_CheckIfSocketableByItemId - 107 bytes
 
 // 0x0000000140A47350
-// sub_0000000140A47350 - 223 bytes
+// ITEMS_CheckIfSocketable - 223 bytes
 
 // 0x0000000140A47440
-// sub_0000000140A47440 - 312 bytes
+// ITEMS_HasDurability - 312 bytes
 
 // 0x0000000140A47580
-// sub_0000000140A47580 - 203 bytes
+// ITEMS_GetStaffMods - 203 bytes
 
 // 0x0000000140A47660
-// sub_0000000140A47660 - 107 bytes
+// ITEMS_GetAllowedGemSocketsFromItemId - 107 bytes
 
 // 0x0000000140A476E0
-// sub_0000000140A476E0 - 388 bytes
+// ITEMS_GetMaxSockets - 388 bytes
 
 // 0x0000000140A47870
 // sub_0000000140A47870 - 164 bytes
 
 // 0x0000000140A47920
-// sub_0000000140A47920 - 131 bytes
+// ITEMS_GetSockets - 131 bytes
 
 // 0x0000000140A479B0
-// sub_0000000140A479B0 - 760 bytes
+// ITEMS_AddSockets - 760 bytes
 
 // 0x0000000140A47CB0
-// sub_0000000140A47CB0 - 404 bytes
+// ITEMS_SetSockets - 404 bytes
 
 // 0x0000000140A47E50
 // sub_0000000140A47E50 - 95 bytes
 
 // 0x0000000140A47EC0
-// sub_0000000140A47EC0 - 168 bytes
+// ITEMS_GetGemApplyTypeFromItemId - 168 bytes
 
 // 0x0000000140A47F70
 // sub_0000000140A47F70 - 29 bytes
@@ -505,7 +508,7 @@
 // sub_0000000140A48500 - 161 bytes
 
 // 0x0000000140A485B0
-// sub_0000000140A485B0 - 1040 bytes
+// ITEMS_GetRunesTxtRecordFromItem - 1040 bytes
 
 // 0x0000000140A489D0
 // sub_0000000140A489D0 - 102 bytes
@@ -514,28 +517,28 @@
 // sub_0000000140A48A40 - 69 bytes
 
 // 0x0000000140A48A90
-// sub_0000000140A48A90 - 164 bytes
+// ITEMS_GetWeaponClassId - 164 bytes
 
 // 0x0000000140A48B40
-// sub_0000000140A48B40 - 116 bytes
+// ITEMS_GetTransmogrifyFromItemId - 116 bytes
 
 // 0x0000000140A48BC0
-// sub_0000000140A48BC0 - 168 bytes
+// ITEMS_GetTransmogrify - 168 bytes
 
 // 0x0000000140A48C70
-// sub_0000000140A48C70 - 112 bytes
+// ITEMS_IsMagSetRarUniCrfOrTmp - 112 bytes
 
 // 0x0000000140A48CF0
-// sub_0000000140A48CF0 - 114 bytes
+// ITEMS_IsNotQuestItem - 114 bytes
 
 // 0x0000000140A48D70
-// sub_0000000140A48D70 - 230 bytes
+// ITEMS_GetHitClassFromItem - 230 bytes
 
 // 0x0000000140A48E60
-// sub_0000000140A48E60 - 429 bytes
+// ITEMS_Is1Or2Handed - 429 bytes
 
 // 0x0000000140A49020
-// sub_0000000140A49020 - 2474 bytes
+// ITEMS_GetColor - 2474 bytes
 
 // 0x0000000140A499D0
 // sub_0000000140A499D0 - 126 bytes
@@ -559,13 +562,13 @@
 // sub_0000000140A49F20 - 627 bytes
 
 // 0x0000000140A4A1A0
-// sub_0000000140A4A1A0 - 128 bytes
+// ITEMS_CanItemBeUsedForThrowSkill - 128 bytes
 
 // 0x0000000140A4A230
-// sub_0000000140A4A230 - 630 bytes
+// ITEMS_GetSetItemsMask - 630 bytes
 
 // 0x0000000140A4A4B0
-// sub_0000000140A4A4B0 - 99 bytes
+// ITEMS_CanBeEquipped - 99 bytes
 
 // 0x0000000140A4A520
 // sub_0000000140A4A520 - 141 bytes
@@ -580,22 +583,22 @@
 // sub_0000000140A4A6C0 - 157 bytes
 
 // 0x0000000140A4A770
-// sub_0000000140A4A770 - 182 bytes
+// ItemGetVersion - 182 bytes
 
 // 0x0000000140A4A830
-// sub_0000000140A4A830 - 192 bytes
+// ItemSetVersion - 192 bytes
 
 // 0x0000000140A4A900
 // sub_0000000140A4A900 - 549 bytes
 
 // 0x0000000140A4AB30
-// sub_0000000140A4AB30 - 721 bytes
+// ITEMS_GetWeaponAttackSpeed - 721 bytes
 
 // 0x0000000140A4AE40
-// sub_0000000140A4AE40 - 247 bytes
+// ITEMS_HasUsedCharges - 247 bytes
 
 // 0x0000000140A4AF40
-// sub_0000000140A4AF40 - 42 bytes
+// ITEMS_IsEthereal - 42 bytes
 
 // 0x0000000140A4AF70
 // sub_0000000140A4AF70 - 199 bytes
@@ -613,10 +616,10 @@
 // sub_0000000140A4B390 - 71 bytes
 
 // 0x0000000140A4B3E0
-// sub_0000000140A4B3E0 - 712 bytes
+// ITEMS_GetCompactItemDataFromBitstream - 712 bytes
 
 // 0x0000000140A4B6B0
-// sub_0000000140A4B6B0 - 649 bytes
+// ITEMS_DecodeItemFromBitstream - 649 bytes
 
 // 0x0000000140A4B940
 // sub_0000000140A4B940 - 352 bytes
@@ -652,7 +655,7 @@
 // sub_0000000140A4C010 - 258 bytes
 
 // 0x0000000140A4C120
-// sub_0000000140A4C120 - 2667 bytes
+// ITEMS_GetRequiredLevel - 2667 bytes
 
 // 0x0000000140A4CBA0
 // sub_0000000140A4CBA0 - 812 bytes
@@ -700,7 +703,7 @@
 // sub_0000000140A506E0 - 152 bytes
 
 // 0x0000000140A50780
-// sub_0000000140A50780 - 47 bytes
+// ITEMS_ReadBits - 47 bytes
 
 // 0x0000000140A507C0
 // sub_0000000140A507C0 - 435 bytes
@@ -724,13 +727,13 @@
 // sub_0000000140A50D80 - 1422 bytes
 
 // 0x0000000140A51320
-// sub_0000000140A51320 - 932 bytes
+// ITEMS_SetDefenseOrDamage - 932 bytes
 
 // 0x0000000140A516D0
-// sub_0000000140A516D0 - 828 bytes
+// ITEMS_ReadStatFromItemBitstream - 828 bytes
 
 // 0x0000000140A51AA0
-// sub_0000000140A51AA0 - 13906 bytes
+// ITEMS_DecodeItemBitstreamComplete - 13906 bytes
 
 // 0x0000000140A55100
 // sub_0000000140A55100 - 579 bytes
@@ -754,10 +757,10 @@
 // sub_0000000140A55890 - 1482 bytes
 
 // 0x0000000140A55E60
-// sub_0000000140A55E60 - 8972 bytes
+// ITEMS_SerializeItemComplete - 8972 bytes
 
 // 0x0000000140A58180
-// sub_0000000140A58180 - 997 bytes
+// ITEMS_SerializeItem - 997 bytes
 
 // 0x0000000140A58570
 // sub_0000000140A58570 - 498 bytes
@@ -778,7 +781,7 @@
 // sub_0000000140A5F360 - 110 bytes
 
 // 0x0000000140A5F3F0
-// sub_0000000140A5F3F0 - 110 bytes
+// D2ItemDataStrc_Alloc - 110 bytes
 
 // 0x0000000140A5F5E0
 // sub_0000000140A5F5E0 - 82 bytes
@@ -812,3 +815,6 @@
 
 // 0x0000000140A646A0
 // sub_0000000140A646A0 - 123 bytes
+
+// 0x0000000140A648C0
+// sub_0000000140A648C0 - 124 bytes

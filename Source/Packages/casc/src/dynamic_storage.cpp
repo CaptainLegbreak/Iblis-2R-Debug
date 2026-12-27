@@ -1,5 +1,5 @@
 // Source/Packages/casc/src/dynamic_storage.cpp
-// D2R 91923 Debug - 22 functions, 7,896 bytes
+// D2R 91923 Debug - 23 functions, 8,028 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -55,7 +55,7 @@
 // sub_0000000143612F70 - 804 bytes
 
 // 0x00000001436132D0
-// sub_00000001436132D0 - 193 bytes
+// cas::DynamicStorage::GetSegment - 193 bytes
 
 // 0x00000001436133A0
 // sub_00000001436133A0 - 70 bytes
@@ -68,3 +68,6 @@
 
 // 0x0000000143613E50
 // sub_0000000143613E50 - 60 bytes
+
+// 0x0000000143614230
+// sub_0000000143614230 - 132 bytes

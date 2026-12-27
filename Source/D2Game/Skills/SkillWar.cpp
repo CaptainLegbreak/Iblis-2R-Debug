@@ -1,7 +1,19 @@
 // Source/D2Game/Skills/SkillWar.cpp
-// D2R 91923 Debug - 54 functions, 35,859 bytes
+// D2R 91923 Debug - 60 functions, 38,574 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140DDDF10
+// sub_0000000140DDDF10 - 760 bytes
+
+// 0x0000000140DDE210
+// sub_0000000140DDE210 - 817 bytes
+
+// 0x0000000140DDE550
+// sub_0000000140DDE550 - 123 bytes
+
+// 0x0000000140DDE5E0
+// sub_0000000140DDE5E0 - 514 bytes
 
 // 0x0000000140DDE7F0
 // sub_0000000140DDE7F0 - 2077 bytes
@@ -164,3 +176,9 @@
 
 // 0x0000000140DEBB20
 // sub_0000000140DEBB20 - 44 bytes
+
+// 0x0000000140DEC260
+// sub_0000000140DEC260 - 378 bytes
+
+// 0x0000000140DEC440
+// sub_0000000140DEC440 - 123 bytes

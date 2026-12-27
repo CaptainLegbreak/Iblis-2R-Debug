@@ -1,0 +1,37 @@
+// Source/D2Prism/D2PrismShader.cpp
+// D2R 91923 Debug - 11 functions, 1,229 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014142FA30
+// sub_000000014142FA30 - 138 bytes
+
+// 0x000000014142FAC0
+// sub_000000014142FAC0 - 138 bytes
+
+// 0x000000014142FB50
+// sub_000000014142FB50 - 62 bytes
+
+// 0x000000014142FBA0
+// sub_000000014142FBA0 - 242 bytes
+
+// 0x000000014142FE40
+// sub_000000014142FE40 - 112 bytes
+
+// 0x000000014142FFF0
+// sub_000000014142FFF0 - 50 bytes
+
+// 0x0000000141430030
+// sub_0000000141430030 - 238 bytes
+
+// 0x0000000141430160
+// sub_0000000141430160 - 134 bytes
+
+// 0x00000001414302E0
+// sub_00000001414302E0 - 45 bytes
+
+// 0x0000000141430510
+// sub_0000000141430510 - 44 bytes
+
+// 0x0000000141430550
+// sub_0000000141430550 - 26 bytes

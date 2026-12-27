@@ -1,7 +1,145 @@
 // Source/D2Render/shadow_pass.cpp
-// D2R 91923 Debug - 81 functions, 37,086 bytes
+// D2R 91923 Debug - 140 functions, 71,937 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000142F70BB0
+// DirectLightShadows::Render - 1006 bytes
+
+// 0x0000000142F70FB0
+// DirectLightShadows::RenderVFX - 1272 bytes
+
+// 0x0000000142F714B0
+// sub_0000000142F714B0 - 278 bytes
+
+// 0x0000000142F715D0
+// sub_0000000142F715D0 - 6689 bytes
+
+// 0x0000000142F73000
+// sub_0000000142F73000 - 317 bytes
+
+// 0x0000000142F73170
+// NegativeDirectLightShadows::UpdateMatrices - 124 bytes
+
+// 0x0000000142F73200
+// sub_0000000142F73200 - 1221 bytes
+
+// 0x0000000142F736D0
+// sub_0000000142F736D0 - 261 bytes
+
+// 0x0000000142F737E0
+// SpotLightShadows::Render - 1628 bytes
+
+// 0x0000000142F73E50
+// sub_0000000142F73E50 - 115 bytes
+
+// 0x0000000142F73ED0
+// sub_0000000142F73ED0 - 94 bytes
+
+// 0x0000000142F73F40
+// SpotLightShadows::UpdateMatricesAndDrawLists - 1605 bytes
+
+// 0x0000000142F74590
+// SpotLightShadows::CopyDebugSurfaces - 1243 bytes
+
+// 0x0000000142F74A80
+// sub_0000000142F74A80 - 52 bytes
+
+// 0x0000000142F74AC0
+// sub_0000000142F74AC0 - 52 bytes
+
+// 0x0000000142F74B00
+// sub_0000000142F74B00 - 314 bytes
+
+// 0x0000000142F74C40
+// SpotLightShadows::DrawStaticShadowMaps - 1277 bytes
+
+// 0x0000000142F75150
+// SpotLightShadows::CopyMaps - 581 bytes
+
+// 0x0000000142F753A0
+// sub_0000000142F753A0 - 3703 bytes
+
+// 0x0000000142F76220
+// sub_0000000142F76220 - 843 bytes
+
+// 0x0000000142F76580
+// sub_0000000142F76580 - 99 bytes
+
+// 0x0000000142F765F0
+// OmniShadows::UpdateMatricesAndDrawLists - 637 bytes
+
+// 0x0000000142F76880
+// OmniShadows::Render - 1455 bytes
+
+// 0x0000000142F76E40
+// OmniShadows::ProcessMatricesAndDrawLists - 1420 bytes
+
+// 0x0000000142F773E0
+// sub_0000000142F773E0 - 207 bytes
+
+// 0x0000000142F774C0
+// sub_0000000142F774C0 - 70 bytes
+
+// 0x0000000142F77510
+// ShadowRenderPasses::CollectDirectionalDrawCalls - 629 bytes
+
+// 0x0000000142F77790
+// ShadowRenderPasses::RenderDirectionalShadows - 454 bytes
+
+// 0x0000000142F77960
+// ShadowRenderPasses::RenderNegativeSpotOmniShadows - 571 bytes
+
+// 0x0000000142F77BB0
+// ShadowRenderPasses::RenderVFX - 191 bytes
+
+// 0x0000000142F77C80
+// sub_0000000142F77C80 - 137 bytes
+
+// 0x0000000142F77D10
+// ShadowRenderPasses::Update - 829 bytes
+
+// 0x0000000142F78060
+// sub_0000000142F78060 - 1504 bytes
+
+// 0x0000000142F786D0
+// sub_0000000142F786D0 - 123 bytes
+
+// 0x0000000142F78760
+// sub_0000000142F78760 - 46 bytes
+
+// 0x0000000142F787A0
+// sub_0000000142F787A0 - 625 bytes
+
+// 0x0000000142F78A20
+// sub_0000000142F78A20 - 664 bytes
+
+// 0x0000000142F78CC0
+// sub_0000000142F78CC0 - 296 bytes
+
+// 0x0000000142F78DF0
+// sub_0000000142F78DF0 - 157 bytes
+
+// 0x0000000142F7C770
+// sub_0000000142F7C770 - 60 bytes
+
+// 0x0000000142F7CBC0
+// sub_0000000142F7CBC0 - 46 bytes
+
+// 0x0000000142F7D290
+// sub_0000000142F7D290 - 371 bytes
+
+// 0x0000000142F84280
+// sub_0000000142F84280 - 43 bytes
+
+// 0x0000000142F842C0
+// sub_0000000142F842C0 - 71 bytes
+
+// 0x0000000142F84840
+// sub_0000000142F84840 - 339 bytes
+
+// 0x0000000142F849F0
+// sub_0000000142F849F0 - 430 bytes
 
 // 0x0000000142F84CE0
 // sub_0000000142F84CE0 - 619 bytes
@@ -245,3 +383,42 @@
 
 // 0x0000000142F9F860
 // sub_0000000142F9F860 - 63 bytes
+
+// 0x0000000142F9FBC0
+// sub_0000000142F9FBC0 - 75 bytes
+
+// 0x0000000142F9FC70
+// sub_0000000142F9FC70 - 75 bytes
+
+// 0x0000000142F9FCF0
+// sub_0000000142F9FCF0 - 34 bytes
+
+// 0x0000000142F9FD20
+// sub_0000000142F9FD20 - 34 bytes
+
+// 0x0000000142F9FD70
+// sub_0000000142F9FD70 - 17 bytes
+
+// 0x0000000142F9FE80
+// sub_0000000142F9FE80 - 39 bytes
+
+// 0x0000000142F9FEB0
+// sub_0000000142F9FEB0 - 43 bytes
+
+// 0x0000000142F9FEF0
+// sub_0000000142F9FEF0 - 43 bytes
+
+// 0x0000000142F9FF30
+// sub_0000000142F9FF30 - 17 bytes
+
+// 0x0000000142F9FF70
+// sub_0000000142F9FF70 - 17 bytes
+
+// 0x0000000142F9FFD0
+// sub_0000000142F9FFD0 - 41 bytes
+
+// 0x0000000142FA0010
+// sub_0000000142FA0010 - 41 bytes
+
+// 0x0000000142FA0830
+// sub_0000000142FA0830 - 226 bytes

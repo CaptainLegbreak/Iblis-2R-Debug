@@ -7,31 +7,31 @@
 // sub_0000000140F33A30 - 218 bytes
 
 // 0x0000000140F33B70
-// sub_0000000140F33B70 - 98 bytes
+// ACT3Q4_CheckGoldenBirdBoss - 98 bytes
 
 // 0x0000000140F39BA0
-// sub_0000000140F39BA0 - 761 bytes
+// ACT3Q4_Callback00_NpcActivate - 761 bytes
 
 // 0x0000000140F39EA0
-// sub_0000000140F39EA0 - 63 bytes
+// ACT3Q4_Callback03_ChangedLevel - 63 bytes
 
 // 0x0000000140F39EF0
-// sub_0000000140F39EF0 - 374 bytes
+// ACT3Q4_Callback02_NpcDeactivate - 374 bytes
 
 // 0x0000000140F3A070
-// sub_0000000140F3A070 - 448 bytes
+// ACT3Q4_StatusFilterCallback - 448 bytes
 
 // 0x0000000140F3A240
-// sub_0000000140F3A240 - 161 bytes
+// ACT3Q4_UnitIterate_UpdateCurrentQuestState - 161 bytes
 
 // 0x0000000140F3A2F0
-// sub_0000000140F3A2F0 - 78 bytes
+// ACT3Q4_UpdatePartyQuestState - 78 bytes
 
 // 0x0000000140F3A350
-// sub_0000000140F3A350 - 2011 bytes
+// ACT3Q4_Callback11_ScrollMessage - 2011 bytes
 
 // 0x0000000140F3AB40
-// sub_0000000140F3AB40 - 448 bytes
+// ACT3Q4_Callback04_ItemPickedUp - 448 bytes
 
 // 0x0000000140F3AD10
 // sub_0000000140F3AD10 - 225 bytes
@@ -46,4 +46,4 @@
 // sub_0000000140F3B2B0 - 768 bytes
 
 // 0x0000000140F3B5C0
-// sub_0000000140F3B5C0 - 483 bytes
+// ACT3Q4_Callback08_MonsterKilled - 483 bytes

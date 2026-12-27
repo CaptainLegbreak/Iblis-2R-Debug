@@ -1,5 +1,5 @@
 // Source/D2CMP/SpriteCache.cpp
-// D2R 91923 Debug - 79 functions, 31,581 bytes
+// D2R 91923 Debug - 84 functions, 33,419 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
@@ -16,7 +16,7 @@
 // sub_0000000143E92880 - 35 bytes
 
 // 0x0000000143E928B0
-// sub_0000000143E928B0 - 2315 bytes
+// D2CMPSpriteValidate - 2315 bytes
 
 // 0x0000000143E931D0
 // sub_0000000143E931D0 - 1030 bytes
@@ -49,7 +49,7 @@
 // sub_0000000143E94320 - 161 bytes
 
 // 0x0000000143E943D0
-// sub_0000000143E943D0 - 732 bytes
+// SpriteCacheBlockNew - 732 bytes
 
 // 0x0000000143E946C0
 // sub_0000000143E946C0 - 584 bytes
@@ -73,10 +73,10 @@
 // sub_0000000143E94D20 - 169 bytes
 
 // 0x0000000143E94DD0
-// sub_0000000143E94DD0 - 1410 bytes
+// D2CMPSpriteBuildName - 1410 bytes
 
 // 0x0000000143E95360
-// sub_0000000143E95360 - 2438 bytes
+// D2CMPSpriteBuildPath - 2438 bytes
 
 // 0x0000000143E95CF0
 // sub_0000000143E95CF0 - 305 bytes
@@ -97,7 +97,7 @@
 // sub_0000000143E970F0 - 1049 bytes
 
 // 0x0000000143E97510
-// sub_0000000143E97510 - 977 bytes
+// sFindCel - 977 bytes
 
 // 0x0000000143E978F0
 // sub_0000000143E978F0 - 249 bytes
@@ -106,13 +106,13 @@
 // sub_0000000143E979F0 - 372 bytes
 
 // 0x0000000143E97B70
-// sub_0000000143E97B70 - 852 bytes
+// D2CMPSpriteInitFrames - 852 bytes
 
 // 0x0000000143E97ED0
 // sub_0000000143E97ED0 - 1448 bytes
 
 // 0x0000000143E98480
-// sub_0000000143E98480 - 778 bytes
+// D2CMPSpriteLoadConvertedEntry - 778 bytes
 
 // 0x0000000143E98790
 // sub_0000000143E98790 - 297 bytes
@@ -239,3 +239,18 @@
 
 // 0x0000000143EA16F0
 // sub_0000000143EA16F0 - 52 bytes
+
+// 0x0000000143EA1F20
+// sub_0000000143EA1F20 - 118 bytes
+
+// 0x0000000143EA21E0
+// sub_0000000143EA21E0 - 76 bytes
+
+// 0x0000000143EA28A0
+// sub_0000000143EA28A0 - 607 bytes
+
+// 0x0000000143EA5880
+// sub_0000000143EA5880 - 515 bytes
+
+// 0x0000000143EA5B10
+// sub_0000000143EA5B10 - 522 bytes

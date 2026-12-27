@@ -1,7 +1,22 @@
 // Source/D2Render/popcorn_utils.cpp
-// D2R 91923 Debug - 10 functions, 1,409 bytes
+// D2R 91923 Debug - 16 functions, 4,472 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x00000001431685B0
+// sub_00000001431685B0 - 1259 bytes
+
+// 0x0000000143168AB0
+// sub_0000000143168AB0 - 161 bytes
+
+// 0x0000000143168B60
+// sub_0000000143168B60 - 58 bytes
+
+// 0x0000000143168BE0
+// PopcornProcessBatckKeyModelInstanceRequests - 524 bytes
+
+// 0x0000000143168E20
+// PopcornProcessPendingAnimationRequests - 1043 bytes
 
 // 0x0000000143169240
 // sub_0000000143169240 - 318 bytes
@@ -32,3 +47,6 @@
 
 // 0x000000014316C170
 // sub_000000014316C170 - 83 bytes
+
+// 0x000000014316CA10
+// sub_000000014316CA10 - 18 bytes

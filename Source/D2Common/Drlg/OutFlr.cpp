@@ -1,7 +1,37 @@
 // Source/D2Common/Drlg/OutFlr.cpp
-// D2R 91923 Debug - 1 functions, 987 bytes
+// D2R 91923 Debug - 11 functions, 6,181 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140B8DB10
+// sub_0000000140B8DB10 - 159 bytes
+
+// 0x0000000140B8DBC0
+// sub_0000000140B8DBC0 - 179 bytes
+
+// 0x0000000140B8DC80
+// sub_0000000140B8DC80 - 114 bytes
+
+// 0x0000000140B8DD00
+// sub_0000000140B8DD00 - 250 bytes
+
+// 0x0000000140B8DE00
+// sub_0000000140B8DE00 - 608 bytes
+
+// 0x0000000140B8E070
+// sub_0000000140B8E070 - 314 bytes
+
+// 0x0000000140B8E1B0
+// sub_0000000140B8E1B0 - 407 bytes
+
+// 0x0000000140B8E350
+// sub_0000000140B8E350 - 291 bytes
+
+// 0x0000000140B8E480
+// sub_0000000140B8E480 - 1513 bytes
+
+// 0x0000000140B8EA70
+// sub_0000000140B8EA70 - 1359 bytes
 
 // 0x0000000140B8EFD0
 // sub_0000000140B8EFD0 - 987 bytes

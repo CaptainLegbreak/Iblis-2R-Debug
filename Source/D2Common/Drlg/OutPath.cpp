@@ -1,0 +1,28 @@
+// Source/D2Common/Drlg/OutPath.cpp
+// D2R 91923 Debug - 8 functions, 3,148 bytes
+//
+// STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x0000000140B8FAE0
+// sub_0000000140B8FAE0 - 1534 bytes
+
+// 0x0000000140B900F0
+// sub_0000000140B900F0 - 182 bytes
+
+// 0x0000000140B901B0
+// sub_0000000140B901B0 - 126 bytes
+
+// 0x0000000140B90240
+// sub_0000000140B90240 - 70 bytes
+
+// 0x0000000140B90290
+// sub_0000000140B90290 - 57 bytes
+
+// 0x0000000140B902D0
+// sub_0000000140B902D0 - 219 bytes
+
+// 0x0000000140B903C0
+// sub_0000000140B903C0 - 261 bytes
+
+// 0x0000000140B904D0
+// sub_0000000140B904D0 - 699 bytes

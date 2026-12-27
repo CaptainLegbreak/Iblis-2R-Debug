@@ -1,7 +1,10 @@
 // Source/D2Client/Unit/UnitGfx.cpp
-// D2R 91923 Debug - 6 functions, 4,123 bytes
+// D2R 91923 Debug - 7 functions, 4,331 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
+
+// 0x000000014065B130
+// sub_000000014065B130 - 208 bytes
 
 // 0x000000014065B210
 // sub_000000014065B210 - 142 bytes
