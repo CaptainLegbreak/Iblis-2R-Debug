@@ -3,11 +3,11 @@
 void sub_000000014365C460(void*);   // 0x000000014365C460
 
 // 0x000000014365B9E0
-int sub_000000014365B9E0(int* pArg1)
+int sub_000000014365B9E0(int* result)
 {
-    if (*pArg1 == 2)
+    if (*result == 2)
         return 2;
     if (0)
-        sub_000000014365C460(pArg1);
+        sub_000000014365C460(result);
     return 8;
 }

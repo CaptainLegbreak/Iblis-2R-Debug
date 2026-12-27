@@ -11,10 +11,10 @@ void* sub_00000001434F18E0(void*);   // 0x00000001434F18E0
 int sub_00000001434F19F0(void*);   // 0x00000001434F19F0
 
 // 0x00000001434FBE70
-bool sub_00000001434FBE70(void* pArg1, void* pArg2, int nArg3)
+bool sub_00000001434FBE70(void* pArg1, void* arch, int priority)
 {
-    Object_1434FBE70* pLocal1 = (Object_1434FBE70*)sub_00000001434F18E0(pArg2);
-    bool bLocal2 = pLocal1->n134 > nArg3;
-    sub_00000001434F19F0(pLocal1);
-    return bLocal2;
+    Object_1434FBE70* archptr = (Object_1434FBE70*)sub_00000001434F18E0(arch);
+    bool ordered = archptr->n134 > priority;
+    sub_00000001434F19F0(archptr);
+    return ordered;
 }

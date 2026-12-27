@@ -28,7 +28,7 @@ void sub_000000014352A900(unsigned char*, unsigned char*, unsigned char);   // 0
 void sub_00000001437D6850(unsigned long);   // 0x00000001437D6850
 
 // 0x000000014352A1F0
-void sub_000000014352A1F0(void* pArg1, void* pArg2, Object_14352A1F0* pArg3)
+void sub_000000014352A1F0(void* pArg1, void* length, Object_14352A1F0* key)
 {
     if (!pArg1)
     {
@@ -37,20 +37,20 @@ void sub_000000014352A1F0(void* pArg1, void* pArg2, Object_14352A1F0* pArg3)
         sub_00000001437D6850(87);
         return;
     }
-    sub_000000014352A900((unsigned char*)sub_000000014352A8D0(pArg3), (unsigned char*)sub_000000014352A8E0(&pArg3->n00), 0);
-    pArg3->n100 = 0;
-    pArg3->n101 = 0;
-    unsigned long long nLocal1 = 0;
-    unsigned long long nLocal2 = 0;
-    int nLocal3 = 0;
-    for (; nLocal3 < 256; ++nLocal3)
+    sub_000000014352A900((unsigned char*)sub_000000014352A8D0(key), (unsigned char*)sub_000000014352A8E0(&key->n00), 0);
+    key->n100 = 0;
+    key->n101 = 0;
+    unsigned long long index1 = 0;
+    unsigned long long index2 = 0;
+    int counter = 0;
+    for (; counter < 256; ++counter)
     {
-        nLocal2 = (long long)(((Object_14352A1F0_1*)((char*)pArg1 + nLocal1))->n00 + ((unsigned char*)pArg3)[nLocal3]) + nLocal2;
-        sub_0000000140FE5250(&((char*)pArg3)[nLocal3], (char*)pArg3 + nLocal2);
-        ++nLocal1;
-        if ((void*)nLocal1 == pArg2)
+        index2 = (long long)(((Object_14352A1F0_1*)((char*)pArg1 + index1))->n00 + ((unsigned char*)key)[counter]) + index2;
+        sub_0000000140FE5250(&((char*)key)[counter], (char*)key + index2);
+        ++index1;
+        if ((void*)index1 == length)
         {
-            nLocal1 = 0;
+            index1 = 0;
         }
     }
 }

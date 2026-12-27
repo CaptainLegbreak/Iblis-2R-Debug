@@ -3,12 +3,12 @@
 // 0x000000014350A740
 int sub_000000014350A740(char cArg1)
 {
-    int nLocal1 = 0;
+    int x = 0;
     if (cArg1 >= 48 && cArg1 <= 57)
-        nLocal1 = cArg1 - 48;
+        x = cArg1 - 48;
     else if (cArg1 >= 97 && cArg1 <= 102)
-        nLocal1 = cArg1 - 87;
+        x = cArg1 - 87;
     else if (cArg1 >= 65 && cArg1 <= 70)
-        nLocal1 = cArg1 - 55;
-    return nLocal1;
+        x = cArg1 - 55;
+    return x;
 }

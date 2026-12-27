@@ -21,10 +21,10 @@ void* sub_0000000140335550(void*, void*);   // 0x0000000140335550
 void sub_0000000143528250(void*, unsigned int, int);   // 0x0000000143528250
 
 // 0x00000001435276A0
-void* sub_00000001435276A0(Object_1435276A0* pArg1, Object_1435276A0_2* pArg2)
+void* sub_00000001435276A0(Object_1435276A0* pArg1, Object_1435276A0_2* data)
 {
     sub_0000000143528250(pArg1, 1, 1);
         Object_1435276A0_1* pLocal2 = (Object_1435276A0_1*)sub_0000000140335550((void*)1, &((char*)pArg1->p08)[pArg1->n00++]);
-    pLocal2->n00 = pArg2->n00;
+    pLocal2->n00 = data->n00;
     return pLocal2;
 }

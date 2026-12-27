@@ -1,14 +1,16 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 void GetCompressionLevel(int, void*, void*);   // 0x000000014350D320
+// iblis: differs the types here are placeholders, and the code is the same
 void* ImaAdpcmCompress(void*, int, void*, int, int, unsigned char);   // 0x000000014350D3A0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014350F2F0
-int sub_000000014350F2F0(void* pArg1, unsigned int* pArg2, void* pArg3, int nArg4, void* pArg5, int nArg6)
+int sub_000000014350F2F0(void* dest, unsigned int* destsize, void* pArg3, int sourcesize, void* hint, int optimization)
 {
-    unsigned char nLocal1;
-    GetCompressionLevel(nArg6, &nLocal1, pArg5);
-    unsigned int nLocal2 = *pArg2;
-    *pArg2 = (unsigned int)ImaAdpcmCompress(pArg1, nLocal2, pArg3, nArg4, 1, nLocal1);
-    return *pArg2 <= nLocal2 ? 1 : 0;
+    unsigned char bitspersample;
+    GetCompressionLevel(optimization, &bitspersample, hint);
+    unsigned int avail = *destsize;
+    *destsize = (unsigned int)ImaAdpcmCompress(dest, avail, pArg3, sourcesize, 1, bitspersample);
+    return *destsize <= avail ? 1 : 0;
 }

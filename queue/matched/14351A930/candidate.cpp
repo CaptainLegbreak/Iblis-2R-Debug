@@ -15,12 +15,12 @@ struct New_14351A930
 };
 
 // 0x000000014351A930
-void* Create_14351A930(void* pArg1, void* pArg2)
+void* Create_14351A930(void* pArg1, void* next)
 {
-    if (!pArg2)
+    if (!next)
     {
         sub_00000001437D67D0((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\IOUnit\\IOCursorUnit.cpp", 23, (void*)"IOCursorUnit::Create: The Cursor unit needs to be followed by another unit.");
     }
-    return new New_14351A930(pArg2);
+    return new New_14351A930(next);
 }
 }

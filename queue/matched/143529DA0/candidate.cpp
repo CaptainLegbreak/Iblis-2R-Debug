@@ -3,12 +3,12 @@
 
 
 // 0x0000000143529DA0
-void sub_0000000143529DA0(unsigned int nArg1, void* pArg2)
+void sub_0000000143529DA0(unsigned int nArg1, void* b)
 {
-    int nLocal1 = 3;
-    for (; nLocal1 >= 0; --nLocal1)
+    int i = 3;
+    for (; i >= 0; --i)
     {
-        ((unsigned char*)pArg2)[nLocal1] = *(unsigned char*)&nArg1;
+        ((unsigned char*)b)[i] = *(unsigned char*)&nArg1;
         nArg1 = nArg1 >> 8;
     }
 }

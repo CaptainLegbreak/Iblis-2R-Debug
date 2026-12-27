@@ -9,13 +9,14 @@ struct Object_143511B70
 };
 
 void sub_00000001435151F0(void*, void*);   // 0x00000001435151F0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143511B70
-void* sub_0000000143511B70(Object_143511B70* pArg1, unsigned long long nArg2)
+void* sub_0000000143511B70(Object_143511B70* pArg1, unsigned long long index)
 {
-    if (nArg2 >= (unsigned long long)pArg1->n00)
+    if (index >= (unsigned long long)pArg1->n00)
     {
-        sub_00000001435151F0(pArg1, (void*)nArg2);
+        sub_00000001435151F0(pArg1, (void*)index);
     }
-    return (void**)pArg1->p08 + (nArg2);
+    return (void**)pArg1->p08 + (index);
 }

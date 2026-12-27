@@ -47,20 +47,20 @@ extern char g_000000014820CA30[];   // 0x000000014820CA30
 extern char g_000000014820CAB0[];   // 0x000000014820CAB0
 
 // 0x000000014350DAD0
-int ImaAdpcmDecompress(Object_14350DAD0_1* pArg1, unsigned int nArg2, unsigned long long nArg3, unsigned int nArg4, unsigned int nArg5)
+int ImaAdpcmDecompress(Object_14350DAD0_1* pArg1, unsigned int destsize, unsigned long long nArg3, unsigned int sourcesize, unsigned int channels)
 {
     void* pLocal1 = pArg1;
-    void* pLocal2 = (void*)(nArg3 + (unsigned long long)nArg4);
-    Object_14350DAD0_4* pLocal3 = (Object_14350DAD0_4*)nArg3;
+    void* endsource = (void*)(nArg3 + (unsigned long long)sourcesize);
+    Object_14350DAD0_4* header = (Object_14350DAD0_4*)nArg3;
     nArg3 += 2;
-    int aLocal9[] = { 44, 44 };
-    unsigned int nLocal4 = 0;
-    Object_14350DAD0_2 tLocal5;
-    for (; nLocal4 < nArg5; ++nLocal4)
+    int index[] = { 44, 44 };
+    unsigned int loop = 0;
+    Object_14350DAD0_2 last;
+    for (; loop < channels; ++loop)
     {
-        ((int*)((char*)&tLocal5 + 0))[nLocal4] = ((Object_14350DAD0*)nArg3)->n00;
+        ((int*)((char*)&last + 0))[loop] = ((Object_14350DAD0*)nArg3)->n00;
         nArg3 += 2;
-        if ((unsigned long long)nArg2 < 2)
+        if ((unsigned long long)destsize < 2)
         {
 #line 948 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SComp.cpp"
             D2_ASSERT_TEXT(pArg1 >= pLocal1, "((LPBYTE)dest) >= ((LPBYTE)basedest)");
@@ -68,30 +68,30 @@ int ImaAdpcmDecompress(Object_14350DAD0_1* pArg1, unsigned int nArg2, unsigned l
             D2_ASSERT_TEXT((long long)((char*)pArg1 - (char*)pLocal1) <= 0x7FFFFFFF, "((ptrdiff_t)(((LPBYTE)dest)-((LPBYTE)basedest))) <= 0x7FFFFFFF");
             return (int)((char*)pArg1 - (char*)pLocal1);
         }
-        pArg1->n00 = tLocal5.a00[nLocal4].n00;
+        pArg1->n00 = last.a00[loop].n00;
         pArg1 = (Object_14350DAD0_1*)(&pArg1->n02);
-        nArg2 = (unsigned int)((unsigned long long)nArg2 - 2);
+        destsize = (unsigned int)((unsigned long long)destsize - 2);
     }
-    unsigned int nLocal6 = nArg5 - 1;
-    while ((void*)nArg3 < pLocal2)
+    unsigned int channel = channels - 1;
+    while ((void*)nArg3 < endsource)
     {
-        if (nArg5 == 2)
+        if (channels == 2)
         {
-            nLocal6 = !nLocal6;
+            channel = !channel;
         }
         unsigned char nLocal7 = *(unsigned char*)((char*)((void*)nArg3) + 0);
         ++nArg3;
         if (nLocal7 & 128)
         {
-            int nLocal8 = 1;
+            int nextsample = 1;
             switch (nLocal7 & 127)
             {
             case 0:
-                if (aLocal9[nLocal6])
+                if (index[channel])
                 {
-                    --aLocal9[nLocal6];
+                    --index[channel];
                 }
-                if ((unsigned long long)nArg2 < 2)
+                if ((unsigned long long)destsize < 2)
                 {
 #line 970 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SComp.cpp"
                     D2_ASSERT_TEXT(pArg1 >= pLocal1, "((LPBYTE)dest) >= ((LPBYTE)basedest)");
@@ -99,64 +99,64 @@ int ImaAdpcmDecompress(Object_14350DAD0_1* pArg1, unsigned int nArg2, unsigned l
                     D2_ASSERT_TEXT((long long)((char*)pArg1 - (char*)pLocal1) <= 0x7FFFFFFF, "((ptrdiff_t)(((LPBYTE)dest)-((LPBYTE)basedest))) <= 0x7FFFFFFF");
                     return (int)((char*)pArg1 - (char*)pLocal1);
                 }
-                pArg1->n00 = tLocal5.a00[nLocal6].n00;
+                pArg1->n00 = last.a00[channel].n00;
                 pArg1 = (Object_14350DAD0_1*)(&pArg1->n02);
-                nArg2 = (unsigned int)((unsigned long long)nArg2 - 2);
+                destsize = (unsigned int)((unsigned long long)destsize - 2);
                 break;
             case 1:
             {
-                aLocal9[nLocal6] += 8;
-                if (aLocal9[nLocal6] > 88)
+                index[channel] += 8;
+                if (index[channel] > 88)
                 {
-                    aLocal9[nLocal6] = 88;
+                    index[channel] = 88;
                 }
-                nLocal8 = 0;
+                nextsample = 0;
                 break;
             }
             case 2:
             {
-                aLocal9[nLocal6] -= 8;
-                if (aLocal9[nLocal6] < 0)
+                index[channel] -= 8;
+                if (index[channel] < 0)
                 {
-                    aLocal9[nLocal6] = 0;
+                    index[channel] = 0;
                 }
-                nLocal8 = 0;
+                nextsample = 0;
             }
             }
-            if (!nLocal8 && nArg5 == 2)
+            if (!nextsample && channels == 2)
             {
-                nLocal6 = !nLocal6;
+                channel = !channel;
             }
             continue;
         }
-        unsigned int nLocal10 = ((int*)g_000000014820CAB0)[aLocal9[nLocal6]];
-        int nLocal11 = nLocal10 >> pLocal3->n01;
+        unsigned int step = ((int*)g_000000014820CAB0)[index[channel]];
+        int scaled = step >> header->n01;
         if (nLocal7 & 1)
         {
-            nLocal11 += nLocal10;
+            scaled += step;
         }
         if (nLocal7 & 2)
         {
-            nLocal11 += nLocal10 / 2;
+            scaled += step / 2;
         }
         if (nLocal7 & 4)
         {
-            nLocal11 += nLocal10 / 4;
+            scaled += step / 4;
         }
         if (nLocal7 & 8)
         {
-            nLocal11 += nLocal10 / 8;
+            scaled += step / 8;
         }
         if (nLocal7 & 16)
         {
-            nLocal11 += nLocal10 / 16;
+            scaled += step / 16;
         }
         if (nLocal7 & 32)
         {
-            nLocal11 += nLocal10 / 32;
+            scaled += step / 32;
         }
-        ((int*)((char*)&tLocal5 + 0))[nLocal6] = nLocal7 & 64 ? (((int*)((char*)&tLocal5 + 0))[nLocal6] - nLocal11 > -0x8000 ? ((int*)((char*)&tLocal5 + 0))[nLocal6] - nLocal11 : -0x8000) : (((int*)((char*)&tLocal5 + 0))[nLocal6] + nLocal11 < 0x7FFF ? ((int*)((char*)&tLocal5 + 0))[nLocal6] + nLocal11 : 0x7FFF);
-        if ((unsigned long long)nArg2 < 2)
+        ((int*)((char*)&last + 0))[channel] = nLocal7 & 64 ? (((int*)((char*)&last + 0))[channel] - scaled > -0x8000 ? ((int*)((char*)&last + 0))[channel] - scaled : -0x8000) : (((int*)((char*)&last + 0))[channel] + scaled < 0x7FFF ? ((int*)((char*)&last + 0))[channel] + scaled : 0x7FFF);
+        if ((unsigned long long)destsize < 2)
         {
 #line 1011 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SComp.cpp"
             D2_ASSERT_TEXT(pArg1 >= pLocal1, "((LPBYTE)dest) >= ((LPBYTE)basedest)");
@@ -164,19 +164,19 @@ int ImaAdpcmDecompress(Object_14350DAD0_1* pArg1, unsigned int nArg2, unsigned l
             D2_ASSERT_TEXT((long long)((char*)pArg1 - (char*)pLocal1) <= 0x7FFFFFFF, "((ptrdiff_t)(((LPBYTE)dest)-((LPBYTE)basedest))) <= 0x7FFFFFFF");
             return (int)((char*)pArg1 - (char*)pLocal1);
         }
-        pArg1->n00 = tLocal5.a00[nLocal6].n00;
+        pArg1->n00 = last.a00[channel].n00;
         pArg1 = (Object_14350DAD0_1*)(&pArg1->n02);
-        nArg2 = (unsigned int)((unsigned long long)nArg2 - 2);
-        aLocal9[nLocal6] += ((int*)g_000000014820CA30)[nLocal7 & 31];
-        if (aLocal9[nLocal6] < 0)
+        destsize = (unsigned int)((unsigned long long)destsize - 2);
+        index[channel] += ((int*)g_000000014820CA30)[nLocal7 & 31];
+        if (index[channel] < 0)
         {
-            aLocal9[nLocal6] = 0;
+            index[channel] = 0;
         }
         else
         {
-            if (aLocal9[nLocal6] > 88)
+            if (index[channel] > 88)
             {
-                aLocal9[nLocal6] = 88;
+                index[channel] = 88;
             }
         }
     }

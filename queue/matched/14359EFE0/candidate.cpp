@@ -13,13 +13,14 @@ struct Object_14359EFE0_1
 };
 
 int sub_000000014359F860(void*, void*, int);   // 0x000000014359F860
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001435A1380(void*, void*);   // 0x00000001435A1380
 
 // 0x000000014359EFE0
-bool sub_000000014359EFE0(Object_14359EFE0_1* pArg1, Object_14359EFE0* pArg2)
+bool sub_000000014359EFE0(Object_14359EFE0_1* pArg1, Object_14359EFE0* key)
 {
     unsigned char nLocal2;
-    int nLocal1 = sub_00000001435A1380(&nLocal2, pArg2->p00) & pArg1->n20 - 1;
-    int nLocal3 = sub_000000014359F860(pArg1, pArg2, nLocal1);
-    return nLocal3 != -1;
+    int h = sub_00000001435A1380(&nLocal2, key->p00) & pArg1->n20 - 1;
+    int node = sub_000000014359F860(pArg1, key, h);
+    return node != -1;
 }

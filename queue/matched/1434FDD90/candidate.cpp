@@ -25,12 +25,12 @@ static_assert(sizeof(Class_1434FB540) == 88, "size");
 void sub_00000001434FD9E0(void*, void*, int, void*);   // 0x00000001434FD9E0
 
 // 0x00000001434FDD90
-void* sub_00000001434FDD90(void* pArg1, int nArg2)
+void* sub_00000001434FDD90(void* pArg1, int location)
 {
     Class_1434FB540* pNode = new Class_1434FB540();
-    if (nArg2)
+    if (location)
     {
-        sub_00000001434FD9E0(pArg1, pNode, nArg2, 0);
+        sub_00000001434FD9E0(pArg1, pNode, location, 0);
     }
     return pNode;
 }

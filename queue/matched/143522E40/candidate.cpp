@@ -14,23 +14,27 @@ struct Object_143522E40
 };
 
 int sub_00000001435224C0(void*);   // 0x00000001435224C0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143526B90(void*, int);   // 0x0000000143526B90
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000143526BE0(void*, int);   // 0x0000000143526BE0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000143527590(void*, int);   // 0x0000000143527590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001435287D0(Object_1435287D0*, int);   // 0x00000001435287D0
 
 // 0x0000000143522E40
-void sub_0000000143522E40(void* pArg1, void* pArg2, unsigned long long nArg3)
+void sub_0000000143522E40(void* pArg1, void* b, unsigned long long nArg3)
 {
 #line 677 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SBig.cpp"
     D2_ASSERT_TEXT(nArg3 <= 0x100000000LL, "c <= SMALL_BOUND");
-    void* pLocal1 = 0;
-    int nLocal2 = 0;
-    for (; pLocal1 || sub_0000000143527590(pArg2, nLocal2); ++nLocal2)
+    void* carry = 0;
+    int index = 0;
+    for (; carry || sub_0000000143527590(b, index); ++index)
     {
-        pLocal1 = &((char*)pLocal1)[(unsigned long long)(unsigned int)sub_0000000143526BE0(pArg2, nLocal2) * nArg3];
-        int nLocal3 = sub_00000001435224C0(&pLocal1);
-        ((Object_143522E40*)sub_0000000143526B90(pArg1, nLocal2))->n00 = nLocal3;
+        carry = &((char*)carry)[(unsigned long long)(unsigned int)sub_0000000143526BE0(b, index) * nArg3];
+        int nLocal3 = sub_00000001435224C0(&carry);
+        ((Object_143522E40*)sub_0000000143526B90(pArg1, index))->n00 = nLocal3;
     }
-    sub_00000001435287D0((Object_1435287D0*)pArg1, nLocal2);
+    sub_00000001435287D0((Object_1435287D0*)pArg1, index);
 }

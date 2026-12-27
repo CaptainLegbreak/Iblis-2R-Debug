@@ -3,12 +3,12 @@
 
 
 // 0x0000000143529E00
-void sub_0000000143529E00(unsigned long long nArg1, void* pArg2)
+void sub_0000000143529E00(unsigned long long nArg1, void* b)
 {
-    int nLocal1 = 7;
-    for (; nLocal1 >= 0; --nLocal1)
+    int i = 7;
+    for (; i >= 0; --i)
     {
-        ((unsigned char*)pArg2)[nLocal1] = *(unsigned char*)&nArg1;
+        ((unsigned char*)b)[i] = *(unsigned char*)&nArg1;
         nArg1 = nArg1 >> 8;
     }
 }

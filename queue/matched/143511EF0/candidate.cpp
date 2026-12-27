@@ -15,10 +15,10 @@ extern "C" int isprint(int);
 // 0x0000000143511EF0
 int sub_0000000143511EF0(void* pArg1)
 {
-    Object_143511EF0 tLocal1;
-    sub_0000000143511090(&tLocal1, isprint(0) && isprint(0) && isprint(0) && isprint(159) ? (void*)"\"%s\", %s = %d (0x%08X, '%c%c%c%c')" : (void*)"\"%s\", %s = %d (0x%08X)", (void*)"(159) <= 159", (void*)"(159)", 159, 159, 0, 0, 0, 159);
+    Object_143511EF0 _msg;
+    sub_0000000143511090(&_msg, isprint(0) && isprint(0) && isprint(0) && isprint(159) ? (void*)"\"%s\", %s = %d (0x%08X, '%c%c%c%c')" : (void*)"\"%s\", %s = %d (0x%08X)", (void*)"(159) <= 159", (void*)"(159)", 159, 159, 0, 0, 0, 159);
     void* pLocal2;
-    if (sub_0000000143514070(sub_0000000143511490(&pLocal2, &tLocal1)))
+    if (sub_0000000143514070(sub_0000000143511490(&pLocal2, &_msg)))
     {
         __debugbreak();
         return 0;

@@ -13,18 +13,18 @@ void sub_00000001437D67D0(void*, int, void*, ...);   // 0x00000001437D67D0
 // iblis: differs its verified types are not declared in this unit
 
 // 0x00000001435153A0
-void sub_00000001435153A0(Object_1435153A0* pArg1, long long nArg2)
+void sub_00000001435153A0(Object_1435153A0* pArg1, long long ptr)
 {
-    int nLocal1 = 1 << pArg1->n0C;
-    long long nLocal2 = pArg1->n00;
-    for (int nLocal3 = 0; nLocal3 != nLocal1; nLocal3 <<= 1)
+    int stop = 1 << pArg1->n0C;
+    long long current = pArg1->n00;
+    for (int bit = 0; bit != stop; bit <<= 1)
     {
-        if (nLocal2 == nArg2)
+        if (current == ptr)
         {
-            pArg1->n10 &= ~nLocal3;
+            pArg1->n10 &= ~bit;
             return;
         }
-        nLocal2 = nLocal2 + (unsigned long long)pArg1->n08;
+        current = current + (unsigned long long)pArg1->n08;
     }
     sub_00000001437D67D0((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SComp.cpp", 0x7BE, (void*)"freed a non-pool entry!");
 }

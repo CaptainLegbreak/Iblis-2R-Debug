@@ -8,7 +8,7 @@ struct Object_14350A120
 
 
 // 0x000000014350A120
-bool sub_000000014350A120(Object_14350A120* pArg1, int nArg2)
+bool sub_000000014350A120(Object_14350A120* pArg1, int v)
 {
-    return (pArg1->n00 & nArg2) == nArg2;
+    return (pArg1->n00 & v) == v;
 }

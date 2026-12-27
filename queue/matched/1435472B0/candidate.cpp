@@ -10,6 +10,6 @@ struct Object_1435472B0
 // 0x00000001435472B0
 int sub_00000001435472B0(Object_1435472B0* pArg1)
 {
-    unsigned char nLocal1 = pArg1->an08[23];
-    return 23 - nLocal1;
+    unsigned char unusedCharCount = pArg1->an08[23];
+    return 23 - unusedCharCount;
 }

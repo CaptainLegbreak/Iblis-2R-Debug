@@ -19,8 +19,8 @@ void sub_0000000143548980(Object_143548980* pArg1, unsigned int nArg2)
 {
 #line 433 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\include\\bc\\internal\\string_buffer.inl"
     D2_ASSERT_TEXT(nArg2 <= 23, "size <= EmbedSize");
-    unsigned char nLocal1 = (unsigned char)(23 - *(unsigned char*)&nArg2);
+    unsigned char unusedCharCount = (unsigned char)(23 - *(unsigned char*)&nArg2);
     pArg1->p00 = (void*)((long long)pArg1->p00 | 1);
     pArg1->a08[nArg2] = 0;
-    pArg1->a08[23] = nLocal1;
+    pArg1->a08[23] = unusedCharCount;
 }

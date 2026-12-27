@@ -16,24 +16,24 @@ void sub_0000000143646F60(void**, long long, long long, void**, bool(*)(void*,vo
 void* sub_0000000143647310(void*);   // 0x0000000143647310
 
 // 0x0000000143647050
-void sub_0000000143647050(void* pArg1, long long nArg2, long long nArg3, void* pArg4, void* pArg5)
+void sub_0000000143647050(void* heap, long long pos, long long end, void* value, void* comp)
 {
-    void* pLocal1 = (void*)nArg2;
-    long long nLocal2 = nArg2 * 2 + 2;
-    while (nLocal2 < nArg3)
+    void* top = (void*)pos;
+    long long child = pos * 2 + 2;
+    while (child < end)
     {
-        if (((bool (*)(void*, void*))pArg5)((void*)((long long*)pArg1)[nLocal2], (void*)((long long*)pArg1)[nLocal2 - 1]))
+        if (((bool (*)(void*, void*))comp)((void*)((long long*)heap)[child], (void*)((long long*)heap)[child - 1]))
         {
-            --nLocal2;
+            --child;
         }
-        ((long long*)pArg1)[nArg2] = ((Object_143647050*)sub_0000000143647310((void**)pArg1 + (nLocal2)))->n00;
-        nArg2 = nLocal2;
-        nLocal2 = nArg2 * 2 + 2;
+        ((long long*)heap)[pos] = ((Object_143647050*)sub_0000000143647310((void**)heap + (child)))->n00;
+        pos = child;
+        child = pos * 2 + 2;
     }
-    if (nLocal2 == nArg3)
+    if (child == end)
     {
-        ((long long*)pArg1)[nArg2] = ((Object_143647050*)sub_0000000143647310((char*)pArg1 + -8 + nLocal2 * 8))->n00;
-        nArg2 = nLocal2 - 1;
+        ((long long*)heap)[pos] = ((Object_143647050*)sub_0000000143647310((char*)heap + -8 + child * 8))->n00;
+        pos = child - 1;
     }
-    sub_0000000143646F60((void**)pArg1, (long long)pLocal1, nArg2, (void**)sub_0000000143647310(pArg4), (bool(*)(void*,void*))pArg5);
+    sub_0000000143646F60((void**)heap, (long long)top, pos, (void**)sub_0000000143647310(value), (bool(*)(void*,void*))comp);
 }

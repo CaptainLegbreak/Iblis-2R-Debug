@@ -8,11 +8,11 @@ int sub_00000001435471D0(void*);   // 0x00000001435471D0
 void sub_00000001437C62F0(Object_1435472B0*, void*, unsigned int);   // 0x00000001437C62F0
 
 // 0x0000000143542850
-void* sub_0000000143542850(void* pArg1, void* pArg2)
+void* sub_0000000143542850(void* pArg1, void* other)
 {
-    if (pArg2 != pArg1)
+    if (other != pArg1)
     {
-        sub_00000001437C62F0((Object_1435472B0*)pArg1, sub_0000000143544970(pArg2), sub_00000001435471D0(pArg2));
+        sub_00000001437C62F0((Object_1435472B0*)pArg1, sub_0000000143544970(other), sub_00000001435471D0(other));
     }
     return pArg1;
 }

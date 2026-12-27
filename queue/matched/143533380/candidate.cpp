@@ -17,15 +17,16 @@ struct Object_143533380
 };
 
 void sub_0000000143533610(void*, unsigned int);   // 0x0000000143533610
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143533380
-void* sub_0000000143533380(Object_143533380* pArg1, int nArg2)
+void* sub_0000000143533380(Object_143533380* pArg1, int h)
 {
-    unsigned int nLocal1 = pArg1->n24;
-    if (nLocal1 == pArg1->n28)
+    unsigned int node = pArg1->n24;
+    if (node == pArg1->n28)
         sub_0000000143533610(pArg1, pArg1->n28 << 1);
-    pArg1->p10[(unsigned long long)nLocal1] = pArg1->p00[(unsigned long long)(unsigned int)nArg2];
-    pArg1->p00[(unsigned long long)(unsigned int)nArg2] = nLocal1;
+    pArg1->p10[(unsigned long long)node] = pArg1->p00[(unsigned long long)(unsigned int)h];
+    pArg1->p00[(unsigned long long)(unsigned int)h] = node;
     ++pArg1->n24;
-    return &pArg1->p08[(unsigned long long)nLocal1];
+    return &pArg1->p08[(unsigned long long)node];
 }

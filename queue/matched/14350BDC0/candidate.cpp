@@ -2,9 +2,10 @@
 
 
 void SCompCompress(void*, void*, void*, int, void*);   // 0x000000014350F9A0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014350BDC0
-void sub_000000014350BDC0(void* pArg1, void* pArg2, void* pArg3, int nArg4)
+void sub_000000014350BDC0(void* dest, void* destsize, void* pArg3, int sourcesize)
 {
-    SCompCompress(pArg1, pArg2, pArg3, nArg4, 0);
+    SCompCompress(dest, destsize, pArg3, sourcesize, 0);
 }

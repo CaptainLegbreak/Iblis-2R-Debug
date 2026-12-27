@@ -21,12 +21,12 @@ struct New_143519EA0
 };
 
 // 0x0000000143519EA0
-void* Create_143519EA0(Object_143519EA0* pArg1, void* pArg2)
+void* Create_143519EA0(Object_143519EA0* param, void* next)
 {
-    if (!pArg2)
+    if (!next)
     {
         sub_00000001437D67D0((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\IOUnit\\IOARC4Unit.cpp", 22, (void*)"IOARC4Unit::Create: The ARC4 unit cannot be the last unit in the IO chain.");
     }
-    return new New_143519EA0(pArg1->p00, pArg1->p08, pArg1->p10, pArg2);
+    return new New_143519EA0(param->p00, param->p08, param->p10, next);
 }
 }

@@ -12,22 +12,22 @@ bool sub_000000014351B370(D2File140B28AD0Strc*, long long);   // 0x000000014351B
 extern "C" __declspec(dllimport) int WriteFile(void*, void*, int, void*, void*);
 
 // 0x000000014351B020
-bool sub_000000014351B020(D2File140B28AD0Strc* pArg1, void* pArg2, long long nArg3, long long nArg4)
+bool sub_000000014351B020(D2File140B28AD0Strc* pArg1, void* buffer, long long start, long long amount)
 {
-    if (!sub_000000014351B370(pArg1, nArg3))
+    if (!sub_000000014351B370(pArg1, start))
         return false;
-    while (nArg4 != 0)
+    while (amount != 0)
     {
-        int nLocal1 = (int)((unsigned long long)nArg4 < 0xFFFFFFFF ? nArg4 : 0xFFFFFFFF);
-        unsigned int nLocal2;
-        int nLocal3 = WriteFile(pArg1->p18, pArg2, nLocal1, &nLocal2, nullptr);
-        if (nLocal3 == 0 || nLocal2 != nLocal1)
+        int bytes = (int)((unsigned long long)amount < 0xFFFFFFFF ? amount : 0xFFFFFFFF);
+        unsigned int actual;
+        int success = WriteFile(pArg1->p18, buffer, bytes, &actual, nullptr);
+        if (success == 0 || actual != bytes)
         {
             pArg1->n20 = -1;
             return false;
         }
-        pArg1->n20 = nArg3 + (unsigned long long)nLocal2;
-        nArg4 = nArg4 - (unsigned long long)nLocal2;
+        pArg1->n20 = start + (unsigned long long)actual;
+        amount = amount - (unsigned long long)actual;
     }
     return true;
 }

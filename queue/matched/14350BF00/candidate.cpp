@@ -7,19 +7,19 @@ int sub_000000014350E350(void*, int*, void*, int, void*);   // 0x000000014350E35
 // iblis: differs the caller passes 5 arguments
 
 // 0x000000014350BF00
-int sub_000000014350BF00(void* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5)
+int sub_000000014350BF00(void* dest, void* destLen, void* pArg3, int sourceLen, int fallbackToPkWare)
 {
-    int nLocal1 = sub_000000014350C700(pArg1, (int*)pArg2, pArg3, nArg4, 0);
-    if (nLocal1)
+    int result = sub_000000014350C700(dest, (int*)destLen, pArg3, sourceLen, 0);
+    if (result)
     {
         return 0;
     }
     else
     {
-        if (!nArg5)
+        if (!fallbackToPkWare)
         {
             return 1;
         }
     }
-    return sub_000000014350E350(pArg1, (int*)pArg2, pArg3, nArg4, 0) ? 0 : -1;
+    return sub_000000014350E350(dest, (int*)destLen, pArg3, sourceLen, 0) ? 0 : -1;
 }

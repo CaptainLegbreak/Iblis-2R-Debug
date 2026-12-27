@@ -24,16 +24,16 @@ void* sub_0000000143515490(void*);   // 0x0000000143515490
 void sub_0000000143515860(void*, void*, int, void*);   // 0x0000000143515860
 
 // 0x0000000143514CF0
-void* sub_0000000143514CF0(Object_143514CF0_1* pArg1, int nArg2)
+void* sub_0000000143514CF0(Object_143514CF0_1* pArg1, int linktype)
 {
-    Object_143514CF0* pLocal1 = (Object_143514CF0*)sub_0000000143515490(&pArg1->n5080);
-    if (!pLocal1)
+    Object_143514CF0* curr = (Object_143514CF0*)sub_0000000143515490(&pArg1->n5080);
+    if (!curr)
     {
-        pLocal1 = &pArg1->at08[(unsigned long long)pArg1->n50B0];
+        curr = &pArg1->at08[(unsigned long long)pArg1->n50B0];
         ++pArg1->n50B0;
     }
-    sub_0000000143515860(&pArg1->n5098, pLocal1, nArg2, nullptr);
-    pLocal1->p18 = nullptr;
-    pLocal1->p20 = nullptr;
-    return pLocal1;
+    sub_0000000143515860(&pArg1->n5098, curr, linktype, nullptr);
+    curr->p18 = nullptr;
+    curr->p20 = nullptr;
+    return curr;
 }

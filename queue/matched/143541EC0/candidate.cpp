@@ -15,12 +15,12 @@ struct Object_143541EC0
 };
 
 // 0x0000000143541EC0
-void* IntSettings(void* pArg1, long long nArg2)
+void* IntSettings(void* pArg1, long long allocator)
 {
     ((Object_143541EC0*)pArg1)->n00 = 0;
     ((Object_143541EC0*)pArg1)->an08[0] = 0;
     ((Object_143541EC0*)pArg1)->an08[23] = 23;
-    ((Object_143541EC0*)pArg1)->n00 = nArg2;
+    ((Object_143541EC0*)pArg1)->n00 = allocator;
 #line 20 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\include\\bc\\internal\\string_buffer.inl"
     D2_ASSERT_TEXT(!(((Object_143541EC0*)pArg1)->n00 & 1), "(m_allocAndEmbedded & IsEmbeddedMask) == 0");
     ((Object_143541EC0*)pArg1)->n00 |= 1;

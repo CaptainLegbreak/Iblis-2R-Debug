@@ -16,14 +16,14 @@ struct Object_14350E250_1
 
 
 // 0x000000014350E250
-int sub_000000014350E250(void* pArg1, Object_14350E250* pArg2)
+int sub_000000014350E250(void* param, Object_14350E250* buffer)
 {
-    Object_14350E250_1* pLocal1 = (Object_14350E250_1*)pArg1;
-    pArg2->p00 = pLocal1->p10;
-    if (pLocal1->n1C == pLocal1->n18)
+    Object_14350E250_1* infoptr = (Object_14350E250_1*)param;
+    buffer->p00 = infoptr->p10;
+    if (infoptr->n1C == infoptr->n18)
     {
         return 0;
     }
-    pLocal1->n18 = pLocal1->n1C;
-    return pLocal1->n1C;
+    infoptr->n18 = infoptr->n1C;
+    return infoptr->n1C;
 }

@@ -17,11 +17,12 @@ struct Object_1436201A0_1
 
 void* sub_0000000143620120(Object_143620120*, void*);   // 0x0000000143620120
 void Write40_140AF7BB0(unsigned char*, unsigned long long);   // 0x0000000143620160
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001436201A0
-void* sub_00000001436201A0(Object_1436201A0* pArg1, Object_1436201A0_1* pArg2)
+void* sub_00000001436201A0(Object_1436201A0* pArg1, Object_1436201A0_1* x)
 {
-    Write40_140AF7BB0(&pArg1->n00, pArg2->n00);
-    sub_0000000143620120((Object_143620120*)(&pArg1->n05), (void*)(unsigned long long)pArg2->n08);
+    Write40_140AF7BB0(&pArg1->n00, x->n00);
+    sub_0000000143620120((Object_143620120*)(&pArg1->n05), (void*)(unsigned long long)x->n08);
     return pArg1;
 }

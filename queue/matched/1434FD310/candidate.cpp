@@ -2,12 +2,13 @@
 
 
 void sub_00000001434F9730(void*, void*, void*, unsigned char);   // 0x00000001434F9730
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001434FD310
-int sub_00000001434FD310(void* pArg1, int nArg2, unsigned char nArg3)
+int sub_00000001434FD310(void* filename, int hashType, unsigned char preserveSeparators)
 {
-    int nLocal2 = nArg2;
-    int aLocal1[1];
-    sub_00000001434F9730(pArg1, &nLocal2, aLocal1, nArg3);
-    return aLocal1[0];
+    int hashTypes = hashType;
+    int results[1];
+    sub_00000001434F9730(filename, &hashTypes, results, preserveSeparators);
+    return results[0];
 }

@@ -2,8 +2,8 @@
 #include <cstring>
 
 // 0x000000014359A3F0
-void* sub_000000014359A3F0(void* pArg1, void* pArg2, int nArg3)
+void* sub_000000014359A3F0(void* destPtr, void* sourcePtr, int count)
 {
-    if (nArg3 != 0)
-        return memcpy(pArg1, pArg2, (unsigned long long)(unsigned int)nArg3);
+    if (count != 0)
+        return memcpy(destPtr, sourcePtr, (unsigned long long)(unsigned int)count);
 }

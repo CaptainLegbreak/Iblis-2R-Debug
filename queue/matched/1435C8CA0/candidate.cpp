@@ -14,15 +14,15 @@ void sub_0000000143561470(void*, unsigned int);   // 0x0000000143561470
 void sub_00000001435BEF40(void*, int);   // 0x00000001435BEF40
 
 // 0x00000001435C8CA0
-void sub_00000001435C8CA0(Object_1435C8CA0* pArg1, unsigned int nArg2, unsigned char nArg3)
+void sub_00000001435C8CA0(Object_1435C8CA0* pArg1, unsigned int size, unsigned char nArg3)
 {
-    if (nArg2 < pArg1->n10)
-        sub_000000014355FE60(&pArg1->p08[(unsigned long long)nArg2], pArg1->n10 - nArg2);
+    if (size < pArg1->n10)
+        sub_000000014355FE60(&pArg1->p08[(unsigned long long)size], pArg1->n10 - size);
     else
     {
-        if (nArg2 > pArg1->n14)
-            sub_0000000143561470(pArg1, nArg2);
-        sub_00000001435BEF40(&pArg1->p08[(unsigned long long)pArg1->n10], nArg2 - pArg1->n10);
+        if (size > pArg1->n14)
+            sub_0000000143561470(pArg1, size);
+        sub_00000001435BEF40(&pArg1->p08[(unsigned long long)pArg1->n10], size - pArg1->n10);
     }
-    pArg1->n10 = nArg2;
+    pArg1->n10 = size;
 }

@@ -8,11 +8,12 @@ struct Object_1436E8BB0
 
 void* sub_00000001414C0AC0(void*, int);   // 0x00000001414C0AC0
 void sub_00000001437000B0(void*, void*, void*, int, int);   // 0x00000001437000B0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001436E8BB0
-void sub_00000001436E8BB0(void* pArg1, void* pArg2, void* pArg3, void* pArg4)
+void sub_00000001436E8BB0(void* pArg1, void* oldPtr, void* newRequestedSize, void* alignment)
 {
     int nLocal2;
     void* pLocal1 = &nLocal2;
-    sub_00000001437000B0(pArg2, pArg3, pArg4, ((Object_1436E8BB0*)sub_00000001414C0AC0(pLocal1, 0))->n00, 0);
+    sub_00000001437000B0(oldPtr, newRequestedSize, alignment, ((Object_1436E8BB0*)sub_00000001414C0AC0(pLocal1, 0))->n00, 0);
 }

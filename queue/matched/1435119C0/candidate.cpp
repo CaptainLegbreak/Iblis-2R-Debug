@@ -3,7 +3,7 @@
 // 0x00000001435119C0
 void sub_00000001435119C0(unsigned int* pArg1)
 {
-    for (unsigned int nLocal1 = 0; nLocal1 < *pArg1; ++nLocal1)
+    for (unsigned int i = 0; i < *pArg1; ++i)
     {
     }
 }

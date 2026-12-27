@@ -8,7 +8,7 @@ struct Object_143529E60
 
 
 // 0x0000000143529E60
-void sub_0000000143529E60(Object_143529E60* pArg1, void* pArg2)
+void sub_0000000143529E60(Object_143529E60* pArg1, void* b)
 {
-    pArg1->n00 = ((unsigned char*)pArg2)[0] << 24 | ((unsigned char*)pArg2)[1] << 16 | ((unsigned char*)pArg2)[2] << 8 | ((unsigned char*)pArg2)[3];
+    pArg1->n00 = ((unsigned char*)b)[0] << 24 | ((unsigned char*)b)[1] << 16 | ((unsigned char*)b)[2] << 8 | ((unsigned char*)b)[3];
 }

@@ -12,46 +12,46 @@ struct Object_14351BE50
 extern "C" wchar_t* wcschr(const wchar_t*, wchar_t);
 
 // 0x000000014351BE50
-void* sub_000000014351BE50(void* pArg1)
+void* sub_000000014351BE50(void* path)
 {
-    Object_14351BE50* pLocal1 = (Object_14351BE50*)pArg1;
-    if ((pLocal1->n00 >= 65 && pLocal1->n00 <= 90) || (pLocal1->n00 >= 97 && pLocal1->n00 <= 122))
+    Object_14351BE50* p = (Object_14351BE50*)path;
+    if ((p->n00 >= 65 && p->n00 <= 90) || (p->n00 >= 97 && p->n00 <= 122))
     {
-        if (((unsigned short*)pLocal1)[1] != 58)
+        if (((unsigned short*)p)[1] != 58)
         {
-            return pLocal1;
+            return p;
         }
-        pLocal1 = (Object_14351BE50*)(&pLocal1->n04);
-        if (pLocal1->n00 == 92 || pLocal1->n00 == 47)
+        p = (Object_14351BE50*)(&p->n04);
+        if (p->n00 == 92 || p->n00 == 47)
         {
-            pLocal1 = (Object_14351BE50*)(&pLocal1->n02);
+            p = (Object_14351BE50*)(&p->n02);
         }
-        return pLocal1;
+        return p;
     }
-    if (pLocal1->n00 == 47)
+    if (p->n00 == 47)
     {
-        pLocal1 = (Object_14351BE50*)(&pLocal1->n02);
-        return pLocal1;
+        p = (Object_14351BE50*)(&p->n02);
+        return p;
     }
-    if (pLocal1->n00 == 92)
+    if (p->n00 == 92)
     {
-        pLocal1 = (Object_14351BE50*)(&pLocal1->n02);
-        if (pLocal1->n00 != 92)
+        p = (Object_14351BE50*)(&p->n02);
+        if (p->n00 != 92)
         {
-            return pLocal1;
+            return p;
         }
-        pLocal1 = (Object_14351BE50*)wcschr((const wchar_t*)(&pLocal1->n02), 92);
-        if (!pLocal1)
+        p = (Object_14351BE50*)wcschr((const wchar_t*)(&p->n02), 92);
+        if (!p)
         {
-            return pArg1;
+            return path;
         }
-        pLocal1 = (Object_14351BE50*)wcschr((const wchar_t*)(&pLocal1->n02), 92);
-        if (!pLocal1)
+        p = (Object_14351BE50*)wcschr((const wchar_t*)(&p->n02), 92);
+        if (!p)
         {
-            return pArg1;
+            return path;
         }
-        pLocal1 = (Object_14351BE50*)(&pLocal1->n02);
-        return pLocal1;
+        p = (Object_14351BE50*)(&p->n02);
+        return p;
     }
-    return pArg1;
+    return path;
 }

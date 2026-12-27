@@ -16,18 +16,19 @@ struct Object_1435C8B00
 
 void sub_000000014352F5A0(void*, int);   // 0x000000014352F5A0
 void sub_0000000143547800(void*, unsigned int);   // 0x0000000143547800
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001435BEE80(void*, int);   // 0x00000001435BEE80
 
 // 0x00000001435C8B00
-void sub_00000001435C8B00(Object_1435C8B00* pArg1, unsigned int nArg2, unsigned char nArg3)
+void sub_00000001435C8B00(Object_1435C8B00* pArg1, unsigned int size, unsigned char nArg3)
 {
-    if (nArg2 < pArg1->n10)
-        sub_000000014352F5A0(&pArg1->p08[(unsigned long long)nArg2], pArg1->n10 - nArg2);
+    if (size < pArg1->n10)
+        sub_000000014352F5A0(&pArg1->p08[(unsigned long long)size], pArg1->n10 - size);
     else
     {
-        if (nArg2 > pArg1->n14)
-            sub_0000000143547800(pArg1, nArg2);
-        sub_00000001435BEE80(&pArg1->p08[(unsigned long long)pArg1->n10], nArg2 - pArg1->n10);
+        if (size > pArg1->n14)
+            sub_0000000143547800(pArg1, size);
+        sub_00000001435BEE80(&pArg1->p08[(unsigned long long)pArg1->n10], size - pArg1->n10);
     }
-    pArg1->n10 = nArg2;
+    pArg1->n10 = size;
 }

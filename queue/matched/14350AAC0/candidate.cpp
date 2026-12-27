@@ -18,29 +18,29 @@ struct Sha1
 };
 
 // 0x000000014350AAC0
-void sub_000000014350AAC0(Object_14350AAC0* token, long long nArg2, int nArg3)
+void sub_000000014350AAC0(Object_14350AAC0* token, long long data, int size)
 {
 #line 119 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SSignature.cpp"
     D2_ASSERT(token);
-    int nLocal1 = nArg3 - token->n0C;
-    if (nLocal1 >= 0)
+    int sizeMinusMagicBuffer = size - token->n0C;
+    if (sizeMinusMagicBuffer >= 0)
     {
         if (token->n08 > 0)
             ((Sha1*)(&token->n18))->Append((void*)token->n10, (void*)(unsigned long long)token->n08);
-        if (nLocal1 > 0)
-            ((Sha1*)(&token->n18))->Append((void*)nArg2, (void*)(long long)nLocal1);
-        memcpy((void*)token->n10, (const void*)(nArg2 + (long long)nLocal1), token->n0C);
+        if (sizeMinusMagicBuffer > 0)
+            ((Sha1*)(&token->n18))->Append((void*)data, (void*)(long long)sizeMinusMagicBuffer);
+        memcpy((void*)token->n10, (const void*)(data + (long long)sizeMinusMagicBuffer), token->n0C);
         token->n08 = token->n0C;
         return;
     }
-    int nLocal2 = nArg3 + token->n08;
-    int nLocal3 = nLocal2 - token->n0C;
-    if (nLocal3 > 0)
+    int totalDataAvailable = size + token->n08;
+    int overflowDataAmount = totalDataAvailable - token->n0C;
+    if (overflowDataAmount > 0)
     {
-        ((Sha1*)(&token->n18))->Append((void*)token->n10, (void*)(long long)nLocal3);
-        token->n08 -= nLocal3;
-        memcpy((void*)token->n10, (const void*)((long long)nLocal3 + token->n10), token->n08);
+        ((Sha1*)(&token->n18))->Append((void*)token->n10, (void*)(long long)overflowDataAmount);
+        token->n08 -= overflowDataAmount;
+        memcpy((void*)token->n10, (const void*)((long long)overflowDataAmount + token->n10), token->n08);
     }
-    memcpy((void*)((unsigned long long)token->n08 + token->n10), (const void*)nArg2, (unsigned long long)(unsigned int)nArg3);
-    token->n08 += nArg3;
+    memcpy((void*)((unsigned long long)token->n08 + token->n10), (const void*)data, (unsigned long long)(unsigned int)size);
+    token->n08 += size;
 }

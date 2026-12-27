@@ -20,11 +20,12 @@ struct Interface_14351D2B0
 };
 
 void* sub_00000001434FA650(void*);   // 0x00000001434FA650
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014351D2B0
-bool sub_000000014351D2B0(Object_14351D2B0* pArg1, Object_14351D2B0_1* pArg2)
+bool sub_000000014351D2B0(Object_14351D2B0* pArg1, Object_14351D2B0_1* fileSize)
 {
-    void* pLocal1 = sub_00000001434FA650(&pArg1->n18);
-    pArg2->p00 = (void*)(unsigned long long)(unsigned int)((Interface_14351D2B0*)pLocal1)->vf3();
+    void* seeker = sub_00000001434FA650(&pArg1->n18);
+    fileSize->p00 = (void*)(unsigned long long)(unsigned int)((Interface_14351D2B0*)seeker)->vf3();
     return true;
 }

@@ -3,19 +3,22 @@
 struct Object_1435287D0;
 
 void* sub_0000000143526B90(void*, int);   // 0x0000000143526B90
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000143526BE0(void*, int);   // 0x0000000143526BE0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000143527590(void*, int);   // 0x0000000143527590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001435287D0(Object_1435287D0*, int);   // 0x00000001435287D0
 
 // 0x0000000143523D90
-void sub_0000000143523D90(Object_1435287D0* pArg1, void* pArg2, void* pArg3)
+void sub_0000000143523D90(Object_1435287D0* pArg1, void* b, void* c)
 {
-    int nLocal1 = 0;
-    for (; sub_0000000143527590(pArg2, nLocal1) || sub_0000000143527590(pArg3, nLocal1); ++nLocal1)
+    int index = 0;
+    for (; sub_0000000143527590(b, index) || sub_0000000143527590(c, index); ++index)
     {
-        int nLocal2 = sub_0000000143526BE0(pArg2, nLocal1);
-        int nLocal3 = nLocal2 & sub_0000000143526BE0(pArg3, nLocal1);
-        *(int*)sub_0000000143526B90(pArg1, nLocal1) = nLocal3;
+        int nLocal2 = sub_0000000143526BE0(b, index);
+        int nLocal3 = nLocal2 & sub_0000000143526BE0(c, index);
+        *(int*)sub_0000000143526B90(pArg1, index) = nLocal3;
     }
-    sub_00000001435287D0(pArg1, nLocal1);
+    sub_00000001435287D0(pArg1, index);
 }

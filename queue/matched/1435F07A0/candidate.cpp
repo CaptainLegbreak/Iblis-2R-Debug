@@ -2,12 +2,12 @@
 
 void* sub_00000001435F0750(unsigned int);   // 0x00000001435F0750
 // iblis: differs its verified types are not declared in this unit
-void* sub_0000000143776A30(void*, void*, void*);   // 0x0000000143776A30
+void* bcStrCopy(void*, void*, void*);   // 0x0000000143776A30
 // iblis: differs the function keeps parameters of other sizes
 
 // 0x00000001435F07A0
-void* sub_00000001435F07A0(void* pArg1, void* pArg2, int nArg3)
+void* sub_00000001435F07A0(void* dst, void* dstLen, int result)
 {
-    void* pLocal1 = sub_00000001435F0750(nArg3);
-    return sub_0000000143776A30(pArg1, pArg2, pLocal1);
+    void* str = sub_00000001435F0750(result);
+    return bcStrCopy(dst, dstLen, str);
 }

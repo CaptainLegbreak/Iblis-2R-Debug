@@ -17,7 +17,7 @@ int sub_0000000140353380(void*, void*, void*, void*, void*, void*);   // 0x00000
 // iblis: differs the function keeps parameters of other sizes
 
 // 0x0000000143502090
-int sub_0000000143502090(Object_143502090* pArg1, void* pArg2, void* pArg3, Object_143502090_1* pArg4)
+int sub_0000000143502090(Object_143502090* pArg1, void* pos1, void* n1, Object_143502090_1* s)
 {
-    return sub_0000000140353380(pArg1->p00, pArg1->p08, pArg2, pArg3, pArg4->p00, pArg4->p08);
+    return sub_0000000140353380(pArg1->p00, pArg1->p08, pos1, n1, s->p00, s->p08);
 }

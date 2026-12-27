@@ -10,15 +10,15 @@ void* sub_00000001435C1EA0(void*);   // 0x00000001435C1EA0
 bool sub_00000001435C51B0(void*, void*, void*);   // 0x00000001435C51B0
 
 // 0x00000001435C0CA0
-void sub_00000001435C0CA0(Object_1435C0CA0* pArg1, long long nArg2, long long nArg3, void* pArg4, void* pArg5)
+void sub_00000001435C0CA0(Object_1435C0CA0* heap, long long top, long long pos, void* value, void* comp)
 {
-    while (nArg3 > nArg2)
+    while (pos > top)
     {
-        long long nLocal1 = nArg3 - 1 >> 1;
-        if (!sub_00000001435C51B0(&pArg5, &pArg1[nLocal1], pArg4))
+        long long parent = pos - 1 >> 1;
+        if (!sub_00000001435C51B0(&comp, &heap[parent], value))
             break;
-        pArg1[nArg3] = *(Object_1435C0CA0*)sub_00000001435C1EA0(&pArg1[nLocal1]);
-        nArg3 = nLocal1;
+        heap[pos] = *(Object_1435C0CA0*)sub_00000001435C1EA0(&heap[parent]);
+        pos = parent;
     }
-    pArg1[nArg3] = *(Object_1435C0CA0*)sub_00000001435C1EA0(pArg4);
+    heap[pos] = *(Object_1435C0CA0*)sub_00000001435C1EA0(value);
 }

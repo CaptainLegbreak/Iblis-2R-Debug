@@ -17,11 +17,11 @@ struct Object_14351AA40
 void* sub_0000000143519730(void*);   // 0x0000000143519730
 
 // 0x000000014351AA40
-void* sub_000000014351AA40(Object_14351AA40_1* pArg1, void* pArg2, long long nArg3)
+void* sub_000000014351AA40(Object_14351AA40_1* pArg1, void* buffer, long long bytesToWrite)
 {
     Object_14351AA40* pLocal1 = (Object_14351AA40*)sub_0000000143519730(pArg1);
-    if (!pLocal1->Slot2(pArg2, (void*)pArg1->n18, (void*)nArg3))
+    if (!pLocal1->Slot2(buffer, (void*)pArg1->n18, (void*)bytesToWrite))
         return nullptr;
-    pArg1->n18 += nArg3;
-    return (void*)nArg3;
+    pArg1->n18 += bytesToWrite;
+    return (void*)bytesToWrite;
 }

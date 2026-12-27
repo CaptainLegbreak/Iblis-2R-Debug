@@ -19,14 +19,14 @@ extern "C" void* memcpy(void*, const void*, unsigned long long);
 void sub_00000001436454F0(Object_1436454F0* pArg1)
 {
     unsigned long long nLocal1 = (long long)((char*)pArg1->p10 - (char*)pArg1->p00) >> 3 << 1;
-    unsigned long long nLocal2 = (long long)((char*)pArg1->p08 - (char*)pArg1->p00) >> 3;
-    void* pLocal3 = new long long[nLocal1];
-    memcpy(pLocal3, pArg1->p00, nLocal2 << 3);
-    pArg1->p08 = (void**)pLocal3 + (nLocal2);
-    pArg1->p10 = (void**)pLocal3 + (nLocal1);
+    unsigned long long count = (long long)((char*)pArg1->p08 - (char*)pArg1->p00) >> 3;
+    void* newBegin = new long long[nLocal1];
+    memcpy(newBegin, pArg1->p00, count << 3);
+    pArg1->p08 = (void**)newBegin + (count);
+    pArg1->p10 = (void**)newBegin + (nLocal1);
     if (pArg1->p00 != &pArg1->n18)
     {
         delete[] (char*)pArg1->p00;
     }
-    pArg1->p00 = pLocal3;
+    pArg1->p00 = newBegin;
 }

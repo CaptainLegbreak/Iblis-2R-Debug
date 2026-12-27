@@ -14,7 +14,7 @@ struct Object_1436536A0
 };
 
 // 0x00000001436536A0
-bool sub_00000001436536A0(Object_1436536A0* pArg1, Object_1436536A0_1* pArg2)
+bool sub_00000001436536A0(Object_1436536A0* pArg1, Object_1436536A0_1* entry)
 {
-    return pArg1->n00 < pArg2->n00 || pArg1->n00 == pArg2->n00 && pArg1->n04 < pArg2->n04;
+    return pArg1->n00 < entry->n00 || pArg1->n00 == entry->n00 && pArg1->n04 < entry->n04;
 }

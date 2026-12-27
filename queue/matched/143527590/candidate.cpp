@@ -10,7 +10,7 @@ struct Object_143527590
 int sub_0000000143527150(void*);   // 0x0000000143527150
 
 // 0x0000000143527590
-int sub_0000000143527590(Object_143527590* pArg1, int nArg2)
+int sub_0000000143527590(Object_143527590* pArg1, int index)
 {
-    return (unsigned int)(nArg2 + pArg1->n18) < sub_0000000143527150(pArg1) ? 1 : 0;
+    return (unsigned int)(index + pArg1->n18) < sub_0000000143527150(pArg1) ? 1 : 0;
 }

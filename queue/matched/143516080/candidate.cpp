@@ -29,6 +29,7 @@ struct Interface_143516080
 
 void* sub_0000000143518E00(void*, void*);   // 0x0000000143518E00
 void sub_0000000143519170(void*);   // 0x0000000143519170
+// iblis: differs the types here are placeholders, and the code is the same
 void* operator new(unsigned long long);   // 0x00000001437D54F0
 void sub_00000001437D67D0(void*, int, void*, ...);   // 0x00000001437D67D0
 
@@ -40,25 +41,25 @@ struct New_143516080
 };
 
 // 0x0000000143516080
-void* Create_143516080(Object_143516080* pArg1, void* pArg2)
+void* Create_143516080(Object_143516080* param, void* next)
 {
-    if (!pArg2)
+    if (!next)
     {
         sub_00000001437D67D0((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\IOUnit\\IOAlignUnit.cpp", 46, (void*)"IOAlignUnit::Create: The Align unit needs to be followed by another unit.");
     }
-    void* pLocal2;
-    if (!((Interface_143516080*)pArg2)->vf4(&pLocal2))
+    void* fileSize;
+    if (!((Interface_143516080*)next)->vf4(&fileSize))
     {
         return 0;
     }
-    if (!((long long)pArg1->p20 & (long long)((char*)pArg1->p20 - 1)))
+    if (!((long long)param->p20 & (long long)((char*)param->p20 - 1)))
     {
     }
     else
     {
         Object_143516080_1 tLocal3;
-        sub_0000000143519170(sub_0000000143518E00(&tLocal3, pArg1));
+        sub_0000000143519170(sub_0000000143518E00(&tLocal3, param));
     }
-    return new New_143516080(pArg1->p00, pArg1->p08, pArg1->p10, pArg1->n18, pArg1->n19, pArg1->p20, pLocal2, pArg2);
+    return new New_143516080(param->p00, param->p08, param->p10, param->n18, param->n19, param->p20, fileSize, next);
 }
 }

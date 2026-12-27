@@ -13,10 +13,10 @@ void* sub_0000000143519E20(void*);   // 0x0000000143519E20
 // 0x0000000143517660
 void sub_0000000143517660(Object_143517660* pArg1)
 {
-    void* pLocal1 = sub_0000000143519E20(&pArg1->n38);
-    unsigned long long nLocal2 = 0;
-    for (; (void*)nLocal2 < pLocal1; ++nLocal2)
+    void* entryCount = sub_0000000143519E20(&pArg1->n38);
+    unsigned long long index = 0;
+    for (; (void*)index < entryCount; ++index)
     {
-        sub_00000001435190A0(&pArg1->n38, (void*)nLocal2);
+        sub_00000001435190A0(&pArg1->n38, (void*)index);
     }
 }

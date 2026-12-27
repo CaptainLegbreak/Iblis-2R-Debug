@@ -21,13 +21,13 @@ void* sub_0000000143515C10(void*, int);   // 0x0000000143515C10
 void sub_0000000143515F40(void*);   // 0x0000000143515F40
 
 // 0x0000000143515A00
-void sub_0000000143515A00(Object_143515A00_1* pArg1, void* pArg2)
+void sub_0000000143515A00(Object_143515A00_1* pArg1, void* ptr)
 {
-    Object_143515A00* pLocal1 = (Object_143515A00*)sub_0000000143515800(pArg1, pArg2);
-    if (pLocal1->p00)
-        sub_0000000143515F40(pLocal1);
-    pLocal1->p00 = &pArg1->n08;
-    pLocal1->p08 = pArg1->p10;
-    *(Object_143515A00**)sub_0000000143515C10(&pArg1->n08, pArg1->n00) = pLocal1;
-    pArg1->p10 = pArg2;
+    Object_143515A00* link = (Object_143515A00*)sub_0000000143515800(pArg1, ptr);
+    if (link->p00)
+        sub_0000000143515F40(link);
+    link->p00 = &pArg1->n08;
+    link->p08 = pArg1->p10;
+    *(Object_143515A00**)sub_0000000143515C10(&pArg1->n08, pArg1->n00) = link;
+    pArg1->p10 = ptr;
 }

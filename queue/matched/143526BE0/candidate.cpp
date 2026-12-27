@@ -9,10 +9,12 @@ struct Object_143526BE0
 };
 
 void* sub_0000000143526B30(void*, void*);   // 0x0000000143526B30
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000143527590(void*, int);   // 0x0000000143527590
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143526BE0
-int sub_0000000143526BE0(Object_143526BE0* pArg1, int nArg2)
+int sub_0000000143526BE0(Object_143526BE0* pArg1, int index)
 {
-    return sub_0000000143527590(pArg1, nArg2) ? *(int*)sub_0000000143526B30(&pArg1->n00, (void*)(unsigned long long)(unsigned int)(nArg2 + pArg1->n18)) : 0;
+    return sub_0000000143527590(pArg1, index) ? *(int*)sub_0000000143526B30(&pArg1->n00, (void*)(unsigned long long)(unsigned int)(index + pArg1->n18)) : 0;
 }

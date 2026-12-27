@@ -8,17 +8,18 @@ struct Object_1436132D0
 };
 
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001436132D0
-unsigned char sub_00000001436132D0(Object_1436132D0* pArg1, unsigned char* pArg2, unsigned int nArg3, unsigned int* pArg4)
+unsigned char sub_00000001436132D0(Object_1436132D0* pArg1, unsigned char* offset, unsigned int size, unsigned int* outSegment)
 {
-    unsigned int nLocal1 = (unsigned int)((unsigned long long)(long long)pArg2 >> pArg1->n298);
-    unsigned int nLocal2 = nArg3 > 0 ? (unsigned int)((unsigned long long)(long long)(&pArg2[(unsigned long long)nArg3 - 1]) >> pArg1->n298) : nLocal1;
-    if (nLocal1 >= 1023 || nLocal2 != nLocal1)
+    unsigned int startSegment = (unsigned int)((unsigned long long)(long long)offset >> pArg1->n298);
+    unsigned int endSegment = size > 0 ? (unsigned int)((unsigned long long)(long long)(&offset[(unsigned long long)size - 1]) >> pArg1->n298) : startSegment;
+    if (startSegment >= 1023 || endSegment != startSegment)
     {
         LogWrite((char const*)"casc", 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\casc\\1.4.28\\src\\dynamic_storage.cpp", 551, (char const*)"requested span is outside segment boundaries");
         return 0;
     }
-    *pArg4 = nLocal1;
+    *outSegment = startSegment;
     return 1;
 }

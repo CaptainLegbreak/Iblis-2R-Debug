@@ -5,7 +5,7 @@ int sub_000000014350E350(void*, int*, void*, int, void*);   // 0x000000014350E35
 // iblis: differs the caller passes 5 arguments
 
 // 0x000000014350BFA0
-int sub_000000014350BFA0(void* pArg1, void* pArg2, void* pArg3, int nArg4)
+int sub_000000014350BFA0(void* dest, void* destLen, void* pArg3, int sourceLen)
 {
-    return sub_000000014350E350(pArg1, (int*)pArg2, pArg3, nArg4, 0) ? 0 : -1;
+    return sub_000000014350E350(dest, (int*)destLen, pArg3, sourceLen, 0) ? 0 : -1;
 }

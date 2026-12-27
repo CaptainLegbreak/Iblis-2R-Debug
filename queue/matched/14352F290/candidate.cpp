@@ -17,17 +17,17 @@ bool sub_000000014352DD40(void*, void*, void*);   // 0x000000014352DD40
 void* sub_0000000143532F50(void*);   // 0x0000000143532F50
 
 // 0x000000014352F290
-int sub_000000014352F290(Object_14352F290* pArg1, void* pArg2, int nArg3)
+int sub_000000014352F290(Object_14352F290* pArg1, void* key, int h)
 {
     if (!pArg1->p00)
         return -1;
-    unsigned int nLocal1 = pArg1->p00[(unsigned long long)(unsigned int)nArg3];
-    for (; nLocal1 != -1; nLocal1 = pArg1->p10[(unsigned long long)nLocal1])
+    unsigned int node = pArg1->p00[(unsigned long long)(unsigned int)h];
+    for (; node != -1; node = pArg1->p10[(unsigned long long)node])
     {
-        Object_14352F290_1* pLocal2;
+        Object_14352F290_1* entry;
         unsigned char nLocal3;
-        if (sub_000000014352DD40(&nLocal3, (pLocal2 = &pArg1->p08[(unsigned long long)nLocal1], sub_0000000143532F50(pLocal2)), pArg2))
+        if (sub_000000014352DD40(&nLocal3, (entry = &pArg1->p08[(unsigned long long)node], sub_0000000143532F50(entry)), key))
             break;
     }
-    return nLocal1;
+    return node;
 }

@@ -58,25 +58,25 @@ struct Class_143528BA0_4
 };
 
 // 0x0000000143528BA0
-unsigned char sub_0000000143528BA0(Object_143528BA0* pArg1, void* pArg2, int nArg3)
+unsigned char sub_0000000143528BA0(Object_143528BA0* pArg1, void* data, int length)
 {
-    Class_143528BA0_4 pLocal1;
-    sub_0000000143528F20((void**)&pLocal1, pArg2, nArg3);
-    bool nLocal2 = sub_0000000143528EE0((void**)&pLocal1, &pArg1->n00) < 0;
-    Class_143528BA0_3 pLocal3;
-    sub_0000000143529050((void**)&pLocal3, (void**)&pLocal1, &pArg1->n20, &pArg1->n08);
-    Class_143528BA0_2 pLocal4;
-    sub_0000000143529050((void**)&pLocal4, (void**)&pLocal1, &pArg1->n28, &pArg1->n10);
-    Class_143528BA0_1 pLocal5;
-    if (sub_0000000143528EE0((void**)&pLocal3, (void**)&pLocal4) < 0)
+    Class_143528BA0_4 src;
+    sub_0000000143528F20((void**)&src, data, length);
+    bool result = sub_0000000143528EE0((void**)&src, &pArg1->n00) < 0;
+    Class_143528BA0_3 mP;
+    sub_0000000143529050((void**)&mP, (void**)&src, &pArg1->n20, &pArg1->n08);
+    Class_143528BA0_2 mQ;
+    sub_0000000143529050((void**)&mQ, (void**)&src, &pArg1->n28, &pArg1->n10);
+    Class_143528BA0_1 h;
+    if (sub_0000000143528EE0((void**)&mP, (void**)&mQ) < 0)
     {
-        sub_0000000143528E60((void**)&pLocal3, &pArg1->n08);
+        sub_0000000143528E60((void**)&mP, &pArg1->n08);
     }
-    sub_00000001435290B0((void**)&pLocal5, (void**)&pLocal3, (void**)&pLocal4);
-    sub_0000000143529010((void**)&pLocal5, &pArg1->n18, &pArg1->n08);
-    Class_143528BA0_0 pLocal6;
-    sub_0000000143528F60((void**)&pLocal6, (void**)&pLocal5, &pArg1->n10);
-    sub_0000000143528E60((void**)&pLocal6, (void**)&pLocal4);
-    sub_0000000143529100((void**)&pLocal6, (long long)pArg2, nArg3);
-    return (unsigned char)nLocal2;
+    sub_00000001435290B0((void**)&h, (void**)&mP, (void**)&mQ);
+    sub_0000000143529010((void**)&h, &pArg1->n18, &pArg1->n08);
+    Class_143528BA0_0 dst;
+    sub_0000000143528F60((void**)&dst, (void**)&h, &pArg1->n10);
+    sub_0000000143528E60((void**)&dst, (void**)&mQ);
+    sub_0000000143529100((void**)&dst, (long long)data, length);
+    return (unsigned char)result;
 }

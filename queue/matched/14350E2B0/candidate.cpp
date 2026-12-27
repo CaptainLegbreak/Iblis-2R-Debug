@@ -10,11 +10,11 @@ struct Object_14350E2B0
 };
 
 // 0x000000014350E2B0
-int sub_000000014350E2B0(Object_14350E2B0* pArg1, void* pArg2, unsigned int nArg3)
+int sub_000000014350E2B0(Object_14350E2B0* param, void* buffer, unsigned int size)
 {
-    Object_14350E2B0* pLocal1 = pArg1;
-    unsigned int nLocal2 = nArg3 < pLocal1->n0C - pLocal1->n08 ? nArg3 : pLocal1->n0C - pLocal1->n08;
-    memcpy((void*)((unsigned long long)pLocal1->n08 + pLocal1->n00), pArg2, nLocal2);
-    pLocal1->n08 += nLocal2;
+    Object_14350E2B0* infoptr = param;
+    unsigned int bytes = size < infoptr->n0C - infoptr->n08 ? size : infoptr->n0C - infoptr->n08;
+    memcpy((void*)((unsigned long long)infoptr->n08 + infoptr->n00), buffer, bytes);
+    infoptr->n08 += bytes;
     return 0;
 }

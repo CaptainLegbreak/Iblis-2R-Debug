@@ -12,17 +12,18 @@ struct Object_143518B10
 };
 
 void sub_00000001435187D0(void*, void*, void*, void*, unsigned char);   // 0x00000001435187D0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143518B00(void*);   // 0x0000000143518B00
 
 // 0x0000000143518B10
-void sub_0000000143518B10(Object_143518B10* pArg1, Object_143518B10* pArg2, unsigned char nArg3)
+void sub_0000000143518B10(Object_143518B10* first, Object_143518B10* last, unsigned char comp)
 {
-    while (pArg2 - pArg1 > 1)
+    while (last - first > 1)
     {
-        --pArg2;
-        Object_143518B10_1 tLocal1;
-        tLocal1 = *(Object_143518B10_1*)sub_0000000143518B00(pArg2);
-        *pArg2 = *(Object_143518B10*)sub_0000000143518B00(pArg1);
-        sub_00000001435187D0(pArg1, nullptr, (void*)(pArg2 - pArg1), sub_0000000143518B00(&tLocal1), nArg3);
+        --last;
+        Object_143518B10_1 v;
+        v = *(Object_143518B10_1*)sub_0000000143518B00(last);
+        *last = *(Object_143518B10*)sub_0000000143518B00(first);
+        sub_00000001435187D0(first, nullptr, (void*)(last - first), sub_0000000143518B00(&v), comp);
     }
 }

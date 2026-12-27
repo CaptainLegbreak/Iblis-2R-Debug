@@ -20,26 +20,29 @@ struct Object_14350E350
 };
 
 int sub_000000014350E250(void*, void*);   // 0x000000014350E250
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014350E2B0(void*, void*, unsigned int);   // 0x000000014350E2B0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001437EFEE0(void*, void*, void*, void*, void*, void*);   // 0x00000001437EFEE0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014350E350
-int sub_000000014350E350(void* pArg1, int* pArg2, void* pArg3, int nArg4)
+int sub_000000014350E350(void* dest, int* destsize, void* pArg3, int sourcesize)
 {
-    Object_14350E350 tLocal1;
-    tLocal1.p00 = pArg1;
-    tLocal1.n08 = 0;
-    tLocal1.n0C = *pArg2;
-    tLocal1.p10 = pArg3;
-    tLocal1.n18 = 0;
-    tLocal1.n1C = nArg4;
-    int nLocal2 = sub_00000001437EFEE0((void*)sub_000000014350E250, &tLocal1, (void*)sub_000000014350E2B0, &tLocal1, nullptr, nullptr);
-    if (nLocal2 != 0)
+    Object_14350E350 info;
+    info.p00 = dest;
+    info.n08 = 0;
+    info.n0C = *destsize;
+    info.p10 = pArg3;
+    info.n18 = 0;
+    info.n1C = sourcesize;
+    int err = sub_00000001437EFEE0((void*)sub_000000014350E250, &info, (void*)sub_000000014350E2B0, &info, nullptr, nullptr);
+    if (err != 0)
     {
 #line 1113 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SComp.cpp"
         D2_ASSERT_FAIL("Bad Pkware data");
         return 0;
     }
-    *pArg2 = tLocal1.n08;
+    *destsize = info.n08;
     return 1;
 }

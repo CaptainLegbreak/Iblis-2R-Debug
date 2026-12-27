@@ -23,51 +23,51 @@ bool sub_00000001436EB8E0(void*, unsigned short);   // 0x00000001436EB8E0
 int sub_00000001437A3F70(unsigned char, void*, void*);   // 0x00000001437A3F70
 
 // 0x00000001436E93B0
-int sub_00000001436E93B0(void* pArg1, void* pArg2, Object_1436E93B0* pArg3, int nArg4)
+int sub_00000001436E93B0(void* in, void* out, Object_1436E93B0* state, int options)
 {
-    int nLocal1 = pArg3->n00 >> 26 & 3 ? 1 : (pArg3->n00 >> 24 & 3 ? 2 : 0);
-    if (pArg3->n00 >> 30 & 1)
+    int result = state->n00 >> 26 & 3 ? 1 : (state->n00 >> 24 & 3 ? 2 : 0);
+    if (state->n00 >> 30 & 1)
     {
-        void* pLocal2 = sub_00000001436EB000(pArg2);
-        void* pLocal3 = sub_00000001406003A0(pArg1);
-        nLocal1 = sub_00000001436EA430(pLocal3, pLocal2, pArg3, nArg4);
-        if (nLocal1)
+        void* pLocal2 = sub_00000001436EB000(out);
+        void* pLocal3 = sub_00000001406003A0(in);
+        result = sub_00000001436EA430(pLocal3, pLocal2, state, options);
+        if (result)
         {
-            return nLocal1;
+            return result;
         }
     }
-    while (sub_0000000140601080((char**)pArg1))
+    while (sub_0000000140601080((char**)in))
     {
-        ((Bits32_31_1*)&pArg3->n00)->b = !(pArg3->n00 >> 26 & 3);
-        unsigned int nLocal4 = pArg3->n00;
-        unsigned short nLocal5;
-        nLocal1 = sub_00000001437A3F70(((Object_1436E93B0_1*)sub_00000001406010C0(pArg1))->n00, &nLocal5, pArg3);
-        if (nLocal1 == 3)
+        ((Bits32_31_1*)&state->n00)->b = !(state->n00 >> 26 & 3);
+        unsigned int savedState = state->n00;
+        unsigned short ch;
+        result = sub_00000001437A3F70(((Object_1436E93B0_1*)sub_00000001406010C0(in))->n00, &ch, state);
+        if (result == 3)
         {
-            if (sub_00000001404E3220(nArg4, 1) != 1)
+            if (sub_00000001404E3220(options, 1) != 1)
             {
                 return 3;
             }
-            void* pLocal6 = sub_00000001436EB000(pArg2);
-            void* pLocal7 = sub_00000001406003A0(pArg1);
-            nLocal1 = sub_00000001436EA430(pLocal7, pLocal6, pArg3, nArg4);
-            if (nLocal1)
+            void* pLocal6 = sub_00000001436EB000(out);
+            void* pLocal7 = sub_00000001406003A0(in);
+            result = sub_00000001436EA430(pLocal7, pLocal6, state, options);
+            if (result)
             {
-                return nLocal1;
+                return result;
             }
         }
         else
         {
-            if (nLocal1 != 1 && !sub_00000001436EB8E0(pArg2, nLocal5))
+            if (result != 1 && !sub_00000001436EB8E0(out, ch))
             {
-                pArg3->n00 = nLocal4;
+                state->n00 = savedState;
                 return 2;
             }
-            if (nLocal1 != 2)
+            if (result != 2)
             {
-                sub_00000001406010E0(pArg1);
+                sub_00000001406010E0(in);
             }
         }
     }
-    return nLocal1;
+    return result;
 }

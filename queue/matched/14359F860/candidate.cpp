@@ -12,17 +12,17 @@ bool sub_000000014359EF90(void*, void*, void*);   // 0x000000014359EF90
 void* sub_00000001435A19B0(void*);   // 0x00000001435A19B0
 
 // 0x000000014359F860
-int sub_000000014359F860(Object_14359F860* pArg1, void* pArg2, int nArg3)
+int sub_000000014359F860(Object_14359F860* pArg1, void* key, int h)
 {
     if (!pArg1->p00)
         return -1;
-    unsigned int nLocal1 = pArg1->p00[(unsigned long long)(unsigned int)nArg3];
-    for (; nLocal1 != -1; nLocal1 = pArg1->p10[(unsigned long long)nLocal1])
+    unsigned int node = pArg1->p00[(unsigned long long)(unsigned int)h];
+    for (; node != -1; node = pArg1->p10[(unsigned long long)node])
     {
-        void* pLocal2;
+        void* entry;
         unsigned char nLocal3;
-        if (sub_000000014359EF90(&nLocal3, (pLocal2 = &pArg1->p08[(unsigned long long)nLocal1], sub_00000001435A19B0(pLocal2)), pArg2))
+        if (sub_000000014359EF90(&nLocal3, (entry = &pArg1->p08[(unsigned long long)node], sub_00000001435A19B0(entry)), key))
             break;
     }
-    return nLocal1;
+    return node;
 }

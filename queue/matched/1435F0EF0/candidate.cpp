@@ -5,15 +5,15 @@ void* sub_000000014054BAC0(void*, void*, void*);   // 0x000000014054BAC0
 void* sub_00000001435F1090(void*, void*, void*, void*, void*, void*);   // 0x00000001435F1090
 
 // 0x00000001435F0EF0
-void* sub_00000001435F0EF0(long long nArg1, long long nArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6, void* pArg7)
+void* sub_00000001435F0EF0(long long dst, long long len, void* pArg3, void* pArg4, void* pArg5, void* pArg6, void* pArg7)
 {
-    long long nLocal1 = (long long)sub_000000014054BAC0((void*)nArg1, (void*)nArg2, pArg3);
-    if ((unsigned long long)nLocal1 < nArg2)
+    long long length = (long long)sub_000000014054BAC0((void*)dst, (void*)len, pArg3);
+    if ((unsigned long long)length < len)
     {
-        nArg1 += nLocal1;
-        nArg2 -= nLocal1;
+        dst += length;
+        len -= length;
     }
     else
-        nArg2 = 0;
-    return (void*)(nLocal1 + (long long)sub_00000001435F1090((void*)nArg1, (void*)nArg2, pArg4, pArg5, pArg6, pArg7));
+        len = 0;
+    return (void*)(length + (long long)sub_00000001435F1090((void*)dst, (void*)len, pArg4, pArg5, pArg6, pArg7));
 }

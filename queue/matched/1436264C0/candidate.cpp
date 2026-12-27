@@ -3,8 +3,8 @@
 char sub_0000000143630650(void*, void*, int);   // 0x0000000143630650
 
 // 0x00000001436264C0
-bool sub_00000001436264C0(void* pArg1, int nArg2)
+bool sub_00000001436264C0(void* obj, int m)
 {
     unsigned char nLocal1 = 1;
-    return sub_0000000143630650(pArg1, &nLocal1, nArg2) == 1;
+    return sub_0000000143630650(obj, &nLocal1, m) == 1;
 }

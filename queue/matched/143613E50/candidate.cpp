@@ -13,11 +13,12 @@ struct sub_0000000142A3C040
 };
 void* sub_0000000143613DD0(void*);   // 0x0000000143613DD0
 void sub_0000000143614230(void*, void*);   // 0x0000000143614230
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143613E50
-void* sub_0000000143613E50(Object_143613E50* pArg1, void* pArg2)
+void* sub_0000000143613E50(Object_143613E50* pArg1, void* x)
 {
     ((sub_0000000142A3C040*)(&pArg1->n00))->sub_0000000142A3C040::sub_0000000142A3C040();
-    sub_0000000143614230(pArg1, sub_0000000143613DD0(pArg2));
+    sub_0000000143614230(pArg1, sub_0000000143613DD0(x));
     return pArg1;
 }

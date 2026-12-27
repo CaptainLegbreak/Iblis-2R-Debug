@@ -7,14 +7,15 @@ struct Object_143525090
 };
 
 void* sub_0000000143527740(void*);   // 0x0000000143527740
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143525090
-void sub_0000000143525090(void* pArg1, unsigned int nArg2)
+void sub_0000000143525090(void* output, unsigned int dataBytes)
 {
-    while (nArg2)
+    while (dataBytes)
     {
-        ((Object_143525090*)sub_0000000143527740(pArg1))->n00 = (unsigned char)(nArg2 % 255);
-        nArg2 = nArg2 / 255;
+        ((Object_143525090*)sub_0000000143527740(output))->n00 = (unsigned char)(dataBytes % 255);
+        dataBytes = dataBytes / 255;
     }
-    ((Object_143525090*)sub_0000000143527740(pArg1))->n00 = 255;
+    ((Object_143525090*)sub_0000000143527740(output))->n00 = 255;
 }

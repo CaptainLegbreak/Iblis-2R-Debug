@@ -16,33 +16,35 @@ struct Object_14351D130
 };
 
 void* sub_00000001434D8970(void*, void*, void*);   // 0x00000001434D8970
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001434FA650(void*);   // 0x00000001434FA650
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014351D490(void*);   // 0x000000014351D490
 
 // 0x000000014351D130
-bool sub_000000014351D130(Object_14351D130* pArg1, void* pArg2, long long nArg3, long long nArg4, long long* pArg5)
+bool sub_000000014351D130(Object_14351D130* pArg1, void* buffer, long long start, long long amount, long long* actual)
 {
-    if (nArg3 < 0)
+    if (start < 0)
         return false;
-    unsigned int nLocal1 = (unsigned int)nArg3;
-    if ((unsigned long long)nLocal1 != nArg3)
+    unsigned int startIndex = (unsigned int)start;
+    if ((unsigned long long)startIndex != start)
         return false;
-    void* pLocal2 = sub_000000014351D490(&pArg1->n18);
+    void* inputStream = sub_000000014351D490(&pArg1->n18);
     Object_14351D130_1* pLocal3 = (Object_14351D130_1*)sub_00000001434FA650(&pArg1->n18);
-    unsigned int nLocal4 = pLocal3->Slot3();
-    if (!pArg5)
+    unsigned int dataSize = pLocal3->Slot3();
+    if (!actual)
     {
-        if ((unsigned long long)nLocal1 + nArg4 > (unsigned long long)nLocal4)
+        if ((unsigned long long)startIndex + amount > (unsigned long long)dataSize)
             return false;
     }
     else
     {
-        if (nLocal1 > nLocal4)
+        if (startIndex > dataSize)
             return false;
-        nArg4 -= (long long)((long long)((unsigned long long)nLocal1 + nArg4 - (unsigned long long)nLocal4) < 0 ? nullptr : (void*)((unsigned long long)nLocal1 + nArg4 - (unsigned long long)nLocal4));
-        *pArg5 = nArg4;
+        amount -= (long long)((long long)((unsigned long long)startIndex + amount - (unsigned long long)dataSize) < 0 ? nullptr : (void*)((unsigned long long)startIndex + amount - (unsigned long long)dataSize));
+        *actual = amount;
     }
-    pLocal3->Slot2(nLocal1);
-    sub_00000001434D8970(pLocal2, pArg2, (void*)nArg4);
+    pLocal3->Slot2(startIndex);
+    sub_00000001434D8970(inputStream, buffer, (void*)amount);
     return true;
 }

@@ -8,9 +8,9 @@ struct Object_1435224C0
 
 
 // 0x00000001435224C0
-int sub_00000001435224C0(Object_1435224C0* pArg1)
+int sub_00000001435224C0(Object_1435224C0* b)
 {
-    int nLocal1 = (int)(pArg1->n00 % 0x100000000LL);
-    pArg1->n00 = pArg1->n00 / 0x100000000LL;
-    return nLocal1;
+    int result = (int)(b->n00 % 0x100000000LL);
+    b->n00 = b->n00 / 0x100000000LL;
+    return result;
 }

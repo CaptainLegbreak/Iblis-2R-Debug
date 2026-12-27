@@ -19,12 +19,12 @@ struct New_14351A530
 };
 
 // 0x000000014351A530
-void* Create_14351A530(Object_14351A530* pArg1, void* pArg2)
+void* Create_14351A530(Object_14351A530* param, void* next)
 {
-    if (pArg2)
+    if (next)
     {
         sub_00000001437D67D0((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\IOUnit\\IOChainUnit.cpp", 21, (void*)"IOChainUnit::Create: The Chain unit must be the last unit in the IO chain.");
     }
-    return new New_14351A530(pArg1->p00);
+    return new New_14351A530(param->p00);
 }
 }

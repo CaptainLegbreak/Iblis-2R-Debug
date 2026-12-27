@@ -8,9 +8,9 @@ struct Object_14350A350
 };
 
 // 0x000000014350A350
-void* sub_000000014350A350(Object_14350A350* pArg1, void* pArg2)
+void* sub_000000014350A350(Object_14350A350* pArg1, void* array)
 {
-    if (pArg2)
-        memcpy(pArg2, (const void*)(&pArg1->n00), 16);
-    return pArg2;
+    if (array)
+        memcpy(array, (const void*)(&pArg1->n00), 16);
+    return array;
 }

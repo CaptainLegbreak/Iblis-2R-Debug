@@ -11,9 +11,9 @@ struct Object_143526AE0
 void sub_0000000143527290(void*, void*);   // 0x0000000143527290
 
 // 0x0000000143526AE0
-void* sub_0000000143526AE0(Object_143526AE0* pArg1, long long nArg2)
+void* sub_0000000143526AE0(Object_143526AE0* pArg1, long long index)
 {
-    if (nArg2 >= (unsigned long long)pArg1->n00)
-        sub_0000000143527290(pArg1, (void*)nArg2);
-    return (void*)(pArg1->n08 + nArg2);
+    if (index >= (unsigned long long)pArg1->n00)
+        sub_0000000143527290(pArg1, (void*)index);
+    return (void*)(pArg1->n08 + index);
 }

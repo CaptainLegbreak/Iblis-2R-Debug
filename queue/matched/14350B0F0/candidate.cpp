@@ -8,13 +8,13 @@ struct Object_14350B0F0
 
 
 // 0x000000014350B0F0
-int sub_000000014350B0F0(void* pArg1, unsigned int nArg2, unsigned int nArg3, Object_14350B0F0* pArg4)
+int sub_000000014350B0F0(void* data, unsigned int size, unsigned int modulusSize, Object_14350B0F0* dataSize)
 {
-    pArg4->n00 = (unsigned int)((unsigned long long)(nArg2 - nArg3) - 4);
-    if ((unsigned long long)nArg2 >= (unsigned long long)nArg3 + 4)
+    dataSize->n00 = (unsigned int)((unsigned long long)(size - modulusSize) - 4);
+    if ((unsigned long long)size >= (unsigned long long)modulusSize + 4)
     {
-        int nLocal1 = *(int*)((char*)pArg1 + (unsigned long long)pArg4->n00);
-        if (nLocal1 == 0x5349474E)
+        int value = *(int*)((char*)data + (unsigned long long)dataSize->n00);
+        if (value == 0x5349474E)
         {
             return 1;
         }

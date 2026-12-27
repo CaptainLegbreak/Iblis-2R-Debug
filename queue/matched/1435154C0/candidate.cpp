@@ -22,31 +22,31 @@ void sub_0000000143515860(void*, void*, int, void*);   // 0x0000000143515860
 void* sub_0000000143515BE0(void*);   // 0x0000000143515BE0
 
 // 0x00000001435154C0
-void sub_00000001435154C0(Object_1435154C0_1* pArg1, Object_1435154C0* pArg2)
+void sub_00000001435154C0(Object_1435154C0_1* pArg1, Object_1435154C0* node)
 {
-    for (Object_1435154C0* pLocal1 = pArg2; pLocal1; pLocal1 = pLocal1->p18)
+    for (Object_1435154C0* currnode = node; currnode; currnode = currnode->p18)
     {
-        ++pLocal1->n14;
-        Object_1435154C0* pLocal2 = pLocal1;
-        Object_1435154C0* pLocal3;
-        while (pLocal3 = (Object_1435154C0*)sub_0000000143515BE0(pLocal2))
+        ++currnode->n14;
+        Object_1435154C0* checknode = currnode;
+        Object_1435154C0* nextchecknode;
+        while (nextchecknode = (Object_1435154C0*)sub_0000000143515BE0(checknode))
         {
-            if (pLocal3->n14 < pLocal1->n14)
-                pLocal2 = pLocal3;
+            if (nextchecknode->n14 < currnode->n14)
+                checknode = nextchecknode;
             else
                 break;
         }
-        if (pLocal2 != pLocal1)
+        if (checknode != currnode)
         {
-            sub_0000000143515860(&pArg1->n5098, pLocal2, 2, pLocal1);
-            sub_0000000143515860(&pArg1->n5098, pLocal1, 2, pLocal3);
-            Object_1435154C0* pLocal4 = pLocal1->p18->p20;
-            Object_1435154C0* pLocal5 = pLocal2->p18->p20;
-            if (pLocal4 == pLocal1)
-                pLocal1->p18->p20 = pLocal2;
-            if (pLocal5 == pLocal2)
-                pLocal2->p18->p20 = pLocal1;
-            sub_0000000143511040(&pLocal1->p18, &pLocal2->p18);
+            sub_0000000143515860(&pArg1->n5098, checknode, 2, currnode);
+            sub_0000000143515860(&pArg1->n5098, currnode, 2, nextchecknode);
+            Object_1435154C0* currnodefirstchild = currnode->p18->p20;
+            Object_1435154C0* checknodefirstchild = checknode->p18->p20;
+            if (currnodefirstchild == currnode)
+                currnode->p18->p20 = checknode;
+            if (checknodefirstchild == checknode)
+                checknode->p18->p20 = currnode;
+            sub_0000000143511040(&currnode->p18, &checknode->p18);
             ++pArg1->n04;
         }
     }

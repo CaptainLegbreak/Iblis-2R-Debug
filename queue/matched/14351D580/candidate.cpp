@@ -9,12 +9,12 @@ struct Object_14351D580
 };
 
 // 0x000000014351D580
-void sub_000000014351D580(Object_14351D580* pArg1)
+void sub_000000014351D580(Object_14351D580* context)
 {
-    pArg1->an10[1] = 0;
-    pArg1->an10[0] = 0;
-    pArg1->an00[0] = 0x67452301;
-    pArg1->an00[1] = 0xEFCDAB89;
-    pArg1->an00[2] = 0x98BADCFE;
-    pArg1->an00[3] = 0x10325476;
+    context->an10[1] = 0;
+    context->an10[0] = 0;
+    context->an00[0] = 0x67452301;
+    context->an00[1] = 0xEFCDAB89;
+    context->an00[2] = 0x98BADCFE;
+    context->an00[3] = 0x10325476;
 }

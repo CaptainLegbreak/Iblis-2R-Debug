@@ -12,22 +12,23 @@ struct Object_1435189F0
 };
 
 void sub_00000001435187D0(void*, void*, void*, void*, unsigned char);   // 0x00000001435187D0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143518B00(void*);   // 0x0000000143518B00
 
 // 0x00000001435189F0
-void sub_00000001435189F0(Object_1435189F0* pArg1, Object_1435189F0* pArg2, unsigned char nArg3)
+void sub_00000001435189F0(Object_1435189F0* first, Object_1435189F0* last, unsigned char comp)
 {
-    long long nLocal1 = pArg2 - pArg1;
-    if (nLocal1 < 2)
+    long long len = last - first;
+    if (len < 2)
         return;
-    long long nLocal2 = (nLocal1 >> 1) - 1;
+    long long start = (len >> 1) - 1;
     for (;;)
     {
-        Object_1435189F0_1 tLocal3;
-        tLocal3 = *(Object_1435189F0_1*)sub_0000000143518B00(&pArg1[nLocal2]);
-        sub_00000001435187D0(pArg1, (void*)nLocal2, (void*)nLocal1, sub_0000000143518B00(&tLocal3), nArg3);
-        if (nLocal2 == 0)
+        Object_1435189F0_1 tmp;
+        tmp = *(Object_1435189F0_1*)sub_0000000143518B00(&first[start]);
+        sub_00000001435187D0(first, (void*)start, (void*)len, sub_0000000143518B00(&tmp), comp);
+        if (start == 0)
             break;
-        --nLocal2;
+        --start;
     }
 }

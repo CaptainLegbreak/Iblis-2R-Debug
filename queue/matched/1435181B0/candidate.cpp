@@ -15,20 +15,20 @@ bool sub_0000000143517C50(unsigned char, void*, void*);   // 0x0000000143517C50
 void* sub_0000000143518B00(void*);   // 0x0000000143518B00
 
 // 0x00000001435181B0
-void sub_00000001435181B0(Object_1435181B0* pArg1, Object_1435181B0* pArg2, unsigned char nArg3)
+void sub_00000001435181B0(Object_1435181B0* first, Object_1435181B0* last, unsigned char comp)
 {
-    Object_1435181B0* pLocal1 = pArg1;
-    ++pLocal1;
-    for (; pLocal1 != pArg2; ++pLocal1)
+    Object_1435181B0* sorted = first;
+    ++sorted;
+    for (; sorted != last; ++sorted)
     {
-        Object_1435181B0* pLocal2 = pLocal1;
-        Object_1435181B0_1 tLocal3;
-        tLocal3 = *(Object_1435181B0_1*)sub_0000000143518B00(pLocal1);
-        while (pLocal2 != pArg1 && sub_0000000143517C50(nArg3, &tLocal3, (char*)pLocal2 - 24))
+        Object_1435181B0* hole = sorted;
+        Object_1435181B0_1 tmp;
+        tmp = *(Object_1435181B0_1*)sub_0000000143518B00(sorted);
+        while (hole != first && sub_0000000143517C50(comp, &tmp, (char*)hole - 24))
         {
-            *pLocal2 = *(Object_1435181B0*)sub_0000000143518B00((char*)pLocal2 - 24);
-            --pLocal2;
+            *hole = *(Object_1435181B0*)sub_0000000143518B00((char*)hole - 24);
+            --hole;
         }
-        *pLocal2 = *(Object_1435181B0*)sub_0000000143518B00(&tLocal3);
+        *hole = *(Object_1435181B0*)sub_0000000143518B00(&tmp);
     }
 }

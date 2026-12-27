@@ -1,14 +1,15 @@
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
 int sub_000000014350C170(void*, void*, void*, int, void*);   // 0x000000014350C170
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014350C700
-int sub_000000014350C700(void* pArg1, int* pArg2, void* pArg3, int nArg4)
+int sub_000000014350C700(void* dest, int* destsize, void* pArg3, int sourcesize)
 {
-    int nLocal1 = *pArg2;
-    int nLocal2 = sub_000000014350C170(pArg1, &nLocal1, pArg3, nArg4, nullptr);
-    if (nLocal2 != 0)
+    int size = *destsize;
+    int result = sub_000000014350C170(dest, &size, pArg3, sourcesize, nullptr);
+    if (result != 0)
         return 0;
-    *pArg2 = nLocal1;
+    *destsize = size;
     return 1;
 }

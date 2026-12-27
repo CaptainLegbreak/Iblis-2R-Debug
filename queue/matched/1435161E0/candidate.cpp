@@ -20,64 +20,66 @@ struct Object_1435161E0
 };
 
 void* sub_0000000143517010(void*, void*, unsigned char);   // 0x0000000143517010
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000143517390(void*, void*);   // 0x0000000143517390
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001435190A0(void*, void*);   // 0x00000001435190A0
 void* sub_0000000143519730(void*);   // 0x0000000143519730
 void* sub_0000000143519E20(void*);   // 0x0000000143519E20
 
 // 0x00000001435161E0
-bool sub_00000001435161E0(Object_1435161E0* pArg1, long long nArg2, long long nArg3, unsigned long long nArg4, unsigned long long* pArg5)
+bool sub_00000001435161E0(Object_1435161E0* pArg1, long long buffer, long long start, unsigned long long amount, unsigned long long* actual)
 {
-    if (nArg3 < pArg1->n18)
+    if (start < pArg1->n18)
         return false;
-    if (!pArg5 && (long long)(nArg3 + nArg4) > pArg1->n30)
+    if (!actual && (long long)(start + amount) > pArg1->n30)
         return false;
-    if (nArg3 >= pArg1->n30)
+    if (start >= pArg1->n30)
         return false;
-    nArg4 = nArg4 < pArg1->n30 - nArg3 ? nArg4 : pArg1->n30 - nArg3;
-    long long nLocal1 = nArg2;
-    long long nLocal2 = (unsigned long long)(nArg3 - pArg1->n18) / pArg1->n20 * pArg1->n20 + pArg1->n18;
-    unsigned long long nLocal3 = nArg4;
-    if (nLocal2 != nArg3)
+    amount = amount < pArg1->n30 - start ? amount : pArg1->n30 - start;
+    long long destBuffer = buffer;
+    long long locationAligned = (unsigned long long)(start - pArg1->n18) / pArg1->n20 * pArg1->n20 + pArg1->n18;
+    unsigned long long remaining = amount;
+    if (locationAligned != start)
     {
-        long long nLocal4 = nArg3 - nLocal2;
-        unsigned long long nLocal5 = nLocal3 < pArg1->n20 - nLocal4 ? nLocal3 : pArg1->n20 - nLocal4;
-        long long nLocal6 = (long long)sub_0000000143517010(pArg1, (void*)nLocal2, 0);
+        long long skipBytes = start - locationAligned;
+        unsigned long long nLocal5 = remaining < pArg1->n20 - skipBytes ? remaining : pArg1->n20 - skipBytes;
+        long long nLocal6 = (long long)sub_0000000143517010(pArg1, (void*)locationAligned, 0);
         if (nLocal6 == 0)
             return false;
-        memcpy((void*)nLocal1, (const void*)(nLocal6 + nLocal4), nLocal5);
-        nLocal1 = nLocal1 + nLocal5;
-        nLocal3 -= nLocal5;
-        nLocal2 = nLocal2 + pArg1->n20;
+        memcpy((void*)destBuffer, (const void*)(nLocal6 + skipBytes), nLocal5);
+        destBuffer = destBuffer + nLocal5;
+        remaining -= nLocal5;
+        locationAligned = locationAligned + pArg1->n20;
     }
-    if (nLocal3 >= pArg1->n20)
+    if (remaining >= pArg1->n20)
     {
-        long long nLocal7 = nLocal3 / pArg1->n20;
-        unsigned long long nLocal8 = nLocal7 * pArg1->n20;
-        unsigned long long nLocal9 = pArg1->n28 ? nLocal8 : pArg1->n20;
-        long long nLocal10 = (long long)sub_0000000143519E20(&pArg1->n38);
-        for (long long nLocal11 = 0; (unsigned long long)nLocal11 < nLocal10; ++nLocal11)
+        long long fullBlocksToConsume = remaining / pArg1->n20;
+        unsigned long long bytesToConsume = fullBlocksToConsume * pArg1->n20;
+        unsigned long long bytesPerPass = pArg1->n28 ? bytesToConsume : pArg1->n20;
+        long long entryCount = (long long)sub_0000000143519E20(&pArg1->n38);
+        for (long long index = 0; (unsigned long long)index < entryCount; ++index)
         {
-            if (*(long long*)sub_00000001435190A0(&pArg1->n38, (void*)nLocal11) >= nLocal2 && *(long long*)sub_00000001435190A0(&pArg1->n38, (void*)nLocal11) < (long long)(nLocal2 + nLocal8))
-                sub_0000000143517390(pArg1, (void*)nLocal11);
+            if (*(long long*)sub_00000001435190A0(&pArg1->n38, (void*)index) >= locationAligned && *(long long*)sub_00000001435190A0(&pArg1->n38, (void*)index) < (long long)(locationAligned + bytesToConsume))
+                sub_0000000143517390(pArg1, (void*)index);
         }
         do
         {
             Object_1435161E0_1* pLocal12 = (Object_1435161E0_1*)sub_0000000143519730(pArg1);
-            if (!pLocal12->Slot1((void*)nLocal1, (void*)nLocal2, (void*)nLocal9, nullptr))
+            if (!pLocal12->Slot1((void*)destBuffer, (void*)locationAligned, (void*)bytesPerPass, nullptr))
                 return false;
-            nLocal1 = nLocal1 + nLocal9;
-            nLocal3 -= nLocal9;
-            nLocal2 = nLocal2 + nLocal9;
-        } while (nLocal3 >= nLocal9);
+            destBuffer = destBuffer + bytesPerPass;
+            remaining -= bytesPerPass;
+            locationAligned = locationAligned + bytesPerPass;
+        } while (remaining >= bytesPerPass);
     }
-    if (nLocal3 > 0)
+    if (remaining > 0)
     {
-        void* pLocal13 = sub_0000000143517010(pArg1, (void*)nLocal2, 0);
+        void* pLocal13 = sub_0000000143517010(pArg1, (void*)locationAligned, 0);
         if (!pLocal13)
             return false;
-        memcpy((void*)nLocal1, pLocal13, nLocal3);
+        memcpy((void*)destBuffer, pLocal13, remaining);
     }
-    *pArg5 = nArg4;
+    *actual = amount;
     return true;
 }

@@ -13,9 +13,9 @@ extern char g_000000014820DC70[];   // 0x000000014820DC70
 void* sub_0000000143518FA0(Object_143518FA0*, void*);   // 0x0000000143518FA0
 
 // 0x000000014351AC80
-void* sub_000000014351AC80(Object_14351AC80* pArg1, void* pArg2)
+void* sub_000000014351AC80(Object_14351AC80* pArg1, void* next)
 {
-    sub_0000000143518FA0((Object_143518FA0*)pArg1, pArg2);
+    sub_0000000143518FA0((Object_143518FA0*)pArg1, next);
     pArg1->p00 = g_000000014820DC70;
     pArg1->p18 = 0;
     return pArg1;

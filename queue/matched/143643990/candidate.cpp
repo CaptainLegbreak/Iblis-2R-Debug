@@ -13,7 +13,7 @@ struct Object_143643990
 };
 
 // 0x0000000143643990
-bool sub_0000000143643990(Object_143643990* pArg1, Object_143643990_1* pArg2)
+bool sub_0000000143643990(Object_143643990* pArg1, Object_143643990_1* key)
 {
-    return memcmp((const void*)(&pArg1->n00), (const void*)(&pArg2->n00), 9) != 0;
+    return memcmp((const void*)(&pArg1->n00), (const void*)(&key->n00), 9) != 0;
 }

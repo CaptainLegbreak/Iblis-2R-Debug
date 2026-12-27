@@ -4,35 +4,42 @@ struct Object_143527040;
 
 int sub_0000000143523E40(void*, unsigned int);   // 0x0000000143523E40
 void sub_0000000143523F90(void*, void*, void*, void*);   // 0x0000000143523F90
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000143526600(unsigned char*, unsigned char*);   // 0x0000000143526600
 void* sub_0000000143526A90(void*, void*);   // 0x0000000143526A90
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143526AE0(void*, void*);   // 0x0000000143526AE0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143527040(Object_143527040*, int*);   // 0x0000000143527040
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000143527140(void*);   // 0x0000000143527140
 void sub_00000001435273B0(void*, unsigned int);   // 0x00000001435273B0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001435276A0(void*, void*);   // 0x00000001435276A0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143527740(void*);   // 0x0000000143527740
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001435285E0(void*, unsigned int);   // 0x00000001435285E0
 
 // 0x0000000143525320
-void sub_0000000143525320(void* pArg1, void* pArg2, Object_143527040* pArg3)
+void sub_0000000143525320(void* output, void* pArg2, Object_143527040* stack)
 {
-    int nLocal1 = 0;
-    void* pLocal2 = sub_0000000143527040(pArg3, &nLocal1);
-    sub_0000000143526A90(pLocal2, pArg2);
-    sub_00000001435285E0(pArg1, 0);
+    int allocCount = 0;
+    void* work = sub_0000000143527040(stack, &allocCount);
+    sub_0000000143526A90(work, pArg2);
+    sub_00000001435285E0(output, 0);
     do
     {
-        int nLocal3;
-        sub_0000000143523F90(pLocal2, &nLocal3, pLocal2, (void*)10);
-        unsigned char nLocal4 = (unsigned char)(nLocal3 + 48);
-        sub_00000001435276A0(pArg1, &nLocal4);
-    } while (sub_0000000143523E40(pLocal2, 0));
-    unsigned int nLocal5 = sub_0000000143527140(pArg1);
-    for (unsigned int nLocal6 = 0; nLocal6 < nLocal5 / 2; ++nLocal6)
+        int remainder;
+        sub_0000000143523F90(work, &remainder, work, (void*)10);
+        unsigned char ch = (unsigned char)(remainder + 48);
+        sub_00000001435276A0(output, &ch);
+    } while (sub_0000000143523E40(work, 0));
+    unsigned int count = sub_0000000143527140(output);
+    for (unsigned int loop = 0; loop < count / 2; ++loop)
     {
-        sub_0000000143526600((unsigned char*)sub_0000000143526AE0(pArg1, (void*)(unsigned long long)nLocal6), (unsigned char*)sub_0000000143526AE0(pArg1, (void*)(unsigned long long)(nLocal5 - nLocal6 - 1)));
+        sub_0000000143526600((unsigned char*)sub_0000000143526AE0(output, (void*)(unsigned long long)loop), (unsigned char*)sub_0000000143526AE0(output, (void*)(unsigned long long)(count - loop - 1)));
     }
-    *(unsigned char*)sub_0000000143527740(pArg1) = 0;
-    sub_00000001435273B0(pArg3, nLocal1);
+    *(unsigned char*)sub_0000000143527740(output) = 0;
+    sub_00000001435273B0(stack, allocCount);
 }

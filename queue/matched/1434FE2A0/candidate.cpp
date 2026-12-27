@@ -11,7 +11,7 @@ struct Object_1434FE2A0
 // 0x00000001434FE2A0
 void sub_00000001434FE2A0(Object_1434FE2A0* pArg1)
 {
-    void* pLocal1 = pArg1->p08;
+    void* next = pArg1->p08;
     int nLocal2 = pArg1->n10 - 1;
     pArg1->n10 = nLocal2;
     if (nLocal2 == 0)
@@ -23,6 +23,6 @@ void sub_00000001434FE2A0(Object_1434FE2A0* pArg1)
         else
             pLocal4 = nullptr;
     }
-    if (pLocal1)
-        sub_00000001434FE2A0((Object_1434FE2A0*)pLocal1);
+    if (next)
+        sub_00000001434FE2A0((Object_1434FE2A0*)next);
 }

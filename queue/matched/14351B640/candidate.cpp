@@ -30,55 +30,55 @@ void sub_000000014351C720(void*);   // 0x000000014351C720
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x000000014351B640
-unsigned char sub_000000014351B640(Object_14351B640* pArg1, void* pArg2, void* pArg3, void* pArg4, Object_14351B640_2* pArg5)
+unsigned char sub_000000014351B640(Object_14351B640* pArg1, void* buffer, void* start, void* amount, Object_14351B640_2* actual)
 {
-    if (!((long long)pArg2 & pArg1->n50) && !((long long)pArg4 & pArg1->n50))
+    if (!((long long)buffer & pArg1->n50) && !((long long)amount & pArg1->n50))
     {
-        return (unsigned char)((Interface_14351B640*)(&pArg1->n18))->vf1(pArg2, pArg3, pArg4, pArg5);
+        return (unsigned char)((Interface_14351B640*)(&pArg1->n18))->vf1(buffer, start, amount, actual);
     }
     if (!pArg1->p48)
     {
         return 0;
     }
-    void* pLocal1 = 0;
-    unsigned char nLocal2 = 1;
-    while (pArg4 > (void*)0)
+    void* totalActual = 0;
+    unsigned char success = 1;
+    while (amount > (void*)0)
     {
-        void* pLocal3 = pArg4 < (void*)0x100000 ? pArg4 : (void*)1048576;
-        void* pLocal4 = pLocal3;
-        if ((long long)pLocal4 & pArg1->n50)
+        void* currentAmount = amount < (void*)0x100000 ? amount : (void*)1048576;
+        void* readAmount = currentAmount;
+        if ((long long)readAmount & pArg1->n50)
         {
-            pLocal4 = (void*)((long long)((char*)pLocal4 + pArg1->n50) & ~pArg1->n50);
-            if (pLocal4 <= (void*)0x100000)
+            readAmount = (void*)((long long)((char*)readAmount + pArg1->n50) & ~pArg1->n50);
+            if (readAmount <= (void*)0x100000)
             {
             }
             else
             {
                 Object_14351B640_1 tLocal5;
-                sub_000000014351C720(sub_000000014351C4D0(&tLocal5, &pLocal4));
+                sub_000000014351C720(sub_000000014351C4D0(&tLocal5, &readAmount));
             }
         }
-        unsigned long long nLocal6;
-        nLocal2 = (unsigned char)((Interface_14351B640*)(&pArg1->n18))->vf1(pArg1->p48, pArg3, pLocal4, &nLocal6);
-        if (!nLocal2)
+        unsigned long long currentActual;
+        success = (unsigned char)((Interface_14351B640*)(&pArg1->n18))->vf1(pArg1->p48, start, readAmount, &currentActual);
+        if (!success)
         {
             break;
         }
-        nLocal6 = pLocal4 < pLocal3 ? (unsigned long long)pLocal4 : (unsigned long long)pLocal3;
-        memcpy(pArg2, pArg1->p48, nLocal6);
-        pArg2 = (char*)pArg2 + nLocal6;
-        pArg3 = (char*)pArg3 + nLocal6;
-        pArg4 = (char*)pArg4 - nLocal6;
-        pLocal1 = (char*)pLocal1 + nLocal6;
-        if ((void*)nLocal6 < pLocal3)
+        currentActual = readAmount < currentAmount ? (unsigned long long)readAmount : (unsigned long long)currentAmount;
+        memcpy(buffer, pArg1->p48, currentActual);
+        buffer = (char*)buffer + currentActual;
+        start = (char*)start + currentActual;
+        amount = (char*)amount - currentActual;
+        totalActual = (char*)totalActual + currentActual;
+        if ((void*)currentActual < currentAmount)
         {
             break;
         }
     }
-    if (!pArg5)
+    if (!actual)
     {
-        return !pArg4 ? 1 : 0;
+        return !amount ? 1 : 0;
     }
-    pArg5->p00 = pLocal1;
-    return (unsigned char)nLocal2;
+    actual->p00 = totalActual;
+    return (unsigned char)success;
 }

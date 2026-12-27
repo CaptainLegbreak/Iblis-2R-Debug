@@ -10,8 +10,8 @@ struct Object_143515EB0
 
 
 // 0x0000000143515EB0
-void sub_0000000143515EB0(Object_143515EB0* pArg1, int nArg2)
+void sub_0000000143515EB0(Object_143515EB0* pArg1, int count)
 {
-    pArg1->n08 = pArg1->n08 >> nArg2;
-    pArg1->n0C -= nArg2;
+    pArg1->n08 = pArg1->n08 >> count;
+    pArg1->n0C -= count;
 }

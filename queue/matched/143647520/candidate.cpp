@@ -14,7 +14,7 @@ struct Object_143647520_1
 extern "C" int memcmp(const void*, const void*, unsigned long long);
 
 // 0x0000000143647520
-bool sub_0000000143647520(Object_143647520* pArg1, Object_143647520_1* pArg2)
+bool sub_0000000143647520(Object_143647520* pArg1, Object_143647520_1* o)
 {
-    return memcmp(&pArg1->n00, &pArg2->n00, 4) < 0;
+    return memcmp(&pArg1->n00, &o->n00, 4) < 0;
 }

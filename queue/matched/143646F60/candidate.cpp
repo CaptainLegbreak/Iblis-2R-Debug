@@ -6,15 +6,15 @@ typedef bool (*Fn_143646F60)(void*, void*);
 void* sub_0000000143647310(void*);   // 0x0000000143647310
 
 // 0x0000000143646F60
-void sub_0000000143646F60(void** pArg1, long long nArg2, long long nArg3, void** pArg4, Fn_143646F60 pArg5)
+void sub_0000000143646F60(void** heap, long long top, long long pos, void** value, Fn_143646F60 comp)
 {
-    while (nArg3 > nArg2)
+    while (pos > top)
     {
-        long long nLocal1 = nArg3 - 1 >> 1;
-        if (!pArg5(pArg1[nLocal1], *pArg4))
+        long long parent = pos - 1 >> 1;
+        if (!comp(heap[parent], *value))
             break;
-        pArg1[nArg3] = *(void**)sub_0000000143647310(&pArg1[nLocal1]);
-        nArg3 = nLocal1;
+        heap[pos] = *(void**)sub_0000000143647310(&heap[parent]);
+        pos = parent;
     }
-    pArg1[nArg3] = *(void**)sub_0000000143647310(pArg4);
+    heap[pos] = *(void**)sub_0000000143647310(value);
 }

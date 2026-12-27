@@ -35,15 +35,15 @@ extern "C" void* memcpy(void*, const void*, unsigned long long);
 extern Object_14350F9A0_2 g_000000014820C050[];   // 0x000000014820C050
 
 // 0x000000014350F9A0
-int SCompCompress(void* pArg1, Object_14350F9A0* pArg2, long long nArg3, unsigned int nArg4, void* pArg5)
+int SCompCompress(void* pArg1, Object_14350F9A0* destsize, long long nArg3, unsigned int nArg4, void* pArg5)
 {
     if (!nArg4)
     {
-        pArg2->n00 = 0;
+        destsize->n00 = 0;
         return 1;
     }
-    unsigned int nLocal1 = pArg2->n00;
-    int nLocal2 = 0;
+    unsigned int nLocal1 = destsize->n00;
+    int intrn_valresult = 0;
     while (true)
     {
         if (!pArg1)
@@ -70,10 +70,10 @@ int SCompCompress(void* pArg1, Object_14350F9A0* pArg2, long long nArg3, unsigne
             D2_ASSERT_FAIL("sourcesize >= sizeof(BYTE)");
             break;
         }
-        nLocal2 = 1;
+        intrn_valresult = 1;
         break;
     }
-    if (!nLocal2)
+    if (!intrn_valresult)
     {
         sub_00000001437D6850(87);
         return 0;
@@ -86,59 +86,59 @@ int SCompCompress(void* pArg1, Object_14350F9A0* pArg2, long long nArg3, unsigne
         }
         return 1;
     }
-    int nLocal3 = ((Object_14350F9A0_1*)nArg3)->n00;
+    int compressiontypes = ((Object_14350F9A0_1*)nArg3)->n00;
     ++nArg3;
     --nArg4;
-    unsigned int nLocal4 = 0;
-    int nLocal5 = nLocal3;
-    int nLocal6 = 6;
-    for (; nLocal6 >= 0; --nLocal6)
+    unsigned int operations = 0;
+    int remaining = compressiontypes;
+    int loop = 6;
+    for (; loop >= 0; --loop)
     {
-        if (nLocal3 & g_000000014820C050[nLocal6].n00)
+        if (compressiontypes & g_000000014820C050[loop].n00)
         {
-            ++nLocal4;
+            ++operations;
         }
-        nLocal5 &= ~g_000000014820C050[nLocal6].n00;
+        remaining &= ~g_000000014820C050[loop].n00;
     }
-    if (nLocal5)
+    if (remaining)
     {
         return 0;
     }
-    int nLocal7 = 0;
-    void* pLocal8 = 0;
-    if (nLocal4 >= 2 || (sub_000000014350F6A0((long long)pArg1, nArg3, nArg4) && nLocal4))
+    int global = 0;
+    void* work = 0;
+    if (operations >= 2 || (sub_000000014350F6A0((long long)pArg1, nArg3, nArg4) && operations))
     {
-        pLocal8 = sub_000000014350F700(nLocal1, &nLocal7);
+        work = sub_000000014350F700(nLocal1, &global);
     }
-    void* pLocal9 = (void*)nArg3;
-    unsigned int nLocal10 = nArg4;
-    nLocal6 = 6;
-    for (; nLocal6 >= 0; --nLocal6)
+    void* curr = (void*)nArg3;
+    unsigned int size = nArg4;
+    loop = 6;
+    for (; loop >= 0; --loop)
     {
-        if (nLocal3 & g_000000014820C050[nLocal6].n00)
+        if (compressiontypes & g_000000014820C050[loop].n00)
         {
-            --nLocal4;
-            void* pLocal11 = nLocal4 & 1 ? pLocal8 : pArg1;
-            if (sub_000000014350F6A0((long long)pLocal11, (long long)pLocal9, nLocal10))
+            --operations;
+            void* target = operations & 1 ? work : pArg1;
+            if (sub_000000014350F6A0((long long)target, (long long)curr, size))
             {
-                pLocal11 = sub_000000014350F6A0((long long)pLocal11, (long long)pLocal8, nLocal10) ? pArg1 : pLocal8;
+                target = sub_000000014350F6A0((long long)target, (long long)work, size) ? pArg1 : work;
             }
-            unsigned int nLocal12 = nLocal1;
-            int nLocal13 = ((int (*)(void*, void*, void*, int, void*))((Object_14350F9A0_2*)((void*)"@"))[nLocal6].p08)(pLocal11, &nLocal12, pLocal9, nLocal10, pArg5);
-            if (!nLocal13)
+            unsigned int targetsize = nLocal1;
+            int ok = ((int (*)(void*, void*, void*, int, void*))((Object_14350F9A0_2*)((void*)"@"))[loop].p08)(target, &targetsize, curr, size, pArg5);
+            if (!ok)
             {
-                sub_000000014350F920(pLocal8, nLocal7);
+                sub_000000014350F920(work, global);
                 return 0;
             }
-            pLocal9 = pLocal11;
-            nLocal10 = nLocal12;
+            curr = target;
+            size = targetsize;
         }
     }
-    if (pLocal9 != pArg1)
+    if (curr != pArg1)
     {
-        memcpy(pArg1, pLocal9, (unsigned long long)nLocal10);
+        memcpy(pArg1, curr, (unsigned long long)size);
     }
-    pArg2->n00 = nLocal10;
-    sub_000000014350F920(pLocal8, nLocal7);
+    destsize->n00 = size;
+    sub_000000014350F920(work, global);
     return 1;
 }

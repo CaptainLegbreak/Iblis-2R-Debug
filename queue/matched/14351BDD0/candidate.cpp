@@ -13,12 +13,12 @@ struct New_14351BDD0
 };
 
 // 0x000000014351BDD0
-void* sub_000000014351BDD0(void* pArg1)
+void* sub_000000014351BDD0(void* param)
 {
-    void* pLocal2 = sub_000000014351B230((OpenRequest_140AAE910 const*)pArg1);
-    if (pLocal2 == (void*)-1)
+    void* file = sub_000000014351B230((OpenRequest_140AAE910 const*)param);
+    if (file == (void*)-1)
     {
         return 0;
     }
-    return new New_14351BDD0(pLocal2, pArg1);
+    return new New_14351BDD0(file, param);
 }

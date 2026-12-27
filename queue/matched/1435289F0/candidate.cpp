@@ -38,13 +38,13 @@ struct Class_1435289F0_1
 };
 
 // 0x00000001435289F0
-unsigned char sub_00000001435289F0(Object_1435289F0* pArg1, void* pArg2, int nArg3)
+unsigned char sub_00000001435289F0(Object_1435289F0* pArg1, void* data, int length)
 {
-    Class_1435289F0_1 pLocal1;
-    sub_0000000143528F20((void**)&pLocal1, pArg2, nArg3);
-    bool nLocal2 = sub_0000000143528EE0((void**)&pLocal1, &pArg1->n00) < 0;
-    Class_1435289F0_0 tLocal3;
-    sub_0000000143529050((Object_1435289F0_1*)&tLocal3, (void**)&pLocal1, &pArg1->n08, &pArg1->n00);
-    sub_0000000143529100((void**)((Object_1435289F0_1*)&tLocal3), (long long)pArg2, nArg3);
-    return (unsigned char)nLocal2;
+    Class_1435289F0_1 src;
+    sub_0000000143528F20((void**)&src, data, length);
+    bool result = sub_0000000143528EE0((void**)&src, &pArg1->n00) < 0;
+    Class_1435289F0_0 dst;
+    sub_0000000143529050((Object_1435289F0_1*)&dst, (void**)&src, &pArg1->n08, &pArg1->n00);
+    sub_0000000143529100((void**)((Object_1435289F0_1*)&dst), (long long)data, length);
+    return (unsigned char)result;
 }

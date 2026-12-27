@@ -21,58 +21,58 @@ struct Object_14352A350_2
 void sub_0000000140FE5250(void*, void*);   // 0x0000000140FE5250
 
 // 0x000000014352A350
-void sub_000000014352A350(void* pArg1, unsigned long long nArg2, void* pArg3, Object_14352A350_1* pArg4)
+void sub_000000014352A350(void* data, unsigned long long length, void* cryptKey, Object_14352A350_1* resultKey)
 {
-    if (!pArg4)
+    if (!resultKey)
     {
-        pArg4 = (Object_14352A350_1*)pArg3;
+        resultKey = (Object_14352A350_1*)cryptKey;
     }
     else
     {
-        if (pArg3 != pArg4)
+        if (cryptKey != resultKey)
         {
-            *(Object_14352A350*)pArg4 = *(Object_14352A350*)pArg3;
+            *(Object_14352A350*)resultKey = *(Object_14352A350*)cryptKey;
         }
     }
-    unsigned char nLocal1 = pArg4->n100;
-    unsigned char nLocal2 = pArg4->n101;
-    void* pLocal3 = &((char*)pArg4)[0];
-    int nLocal4 = 0;
-    unsigned long long nLocal5 = nArg2 / 4;
-    unsigned long long nLocal6 = 0;
-    for (; nLocal6 < nLocal5; ++nLocal6)
+    unsigned char x = resultKey->n100;
+    unsigned char y = resultKey->n101;
+    void* state = &((char*)resultKey)[0];
+    int accumulatedXor = 0;
+    unsigned long long lengthInFours = length / 4;
+    unsigned long long counter = 0;
+    for (; counter < lengthInFours; ++counter)
     {
-        ++nLocal1;
-        nLocal2 += ((unsigned char*)pLocal3)[(unsigned int)nLocal1];
-        sub_0000000140FE5250(&((char*)pLocal3)[(unsigned int)nLocal1], &((char*)pLocal3)[(unsigned int)nLocal2]);
-        unsigned char nLocal7 = (unsigned char)(((unsigned char*)pLocal3)[(unsigned int)nLocal1] + ((unsigned char*)pLocal3)[(unsigned int)nLocal2]);
-        nLocal4 = ((unsigned char*)pLocal3)[(unsigned int)nLocal7];
-        ++nLocal1;
-        nLocal2 += ((unsigned char*)pLocal3)[(unsigned int)nLocal1];
-        sub_0000000140FE5250(&((char*)pLocal3)[(unsigned int)nLocal1], &((char*)pLocal3)[(unsigned int)nLocal2]);
-        nLocal7 = (unsigned char)(((unsigned char*)pLocal3)[(unsigned int)nLocal1] + ((unsigned char*)pLocal3)[(unsigned int)nLocal2]);
-        nLocal4 |= ((unsigned char*)pLocal3)[(unsigned int)nLocal7] << 8;
-        ++nLocal1;
-        nLocal2 += ((unsigned char*)pLocal3)[(unsigned int)nLocal1];
-        sub_0000000140FE5250(&((char*)pLocal3)[(unsigned int)nLocal1], &((char*)pLocal3)[(unsigned int)nLocal2]);
-        nLocal7 = (unsigned char)(((unsigned char*)pLocal3)[(unsigned int)nLocal1] + ((unsigned char*)pLocal3)[(unsigned int)nLocal2]);
-        nLocal4 |= ((unsigned char*)pLocal3)[(unsigned int)nLocal7] << 16;
-        ++nLocal1;
-        nLocal2 += ((unsigned char*)pLocal3)[(unsigned int)nLocal1];
-        sub_0000000140FE5250(&((char*)pLocal3)[(unsigned int)nLocal1], &((char*)pLocal3)[(unsigned int)nLocal2]);
-        nLocal7 = (unsigned char)(((unsigned char*)pLocal3)[(unsigned int)nLocal1] + ((unsigned char*)pLocal3)[(unsigned int)nLocal2]);
-        nLocal4 |= ((unsigned char*)pLocal3)[(unsigned int)nLocal7] << 24;
-        ((int*)pArg1)[nLocal6] ^= nLocal4;
+        ++x;
+        y += ((unsigned char*)state)[(unsigned int)x];
+        sub_0000000140FE5250(&((char*)state)[(unsigned int)x], &((char*)state)[(unsigned int)y]);
+        unsigned char nLocal7 = (unsigned char)(((unsigned char*)state)[(unsigned int)x] + ((unsigned char*)state)[(unsigned int)y]);
+        accumulatedXor = ((unsigned char*)state)[(unsigned int)nLocal7];
+        ++x;
+        y += ((unsigned char*)state)[(unsigned int)x];
+        sub_0000000140FE5250(&((char*)state)[(unsigned int)x], &((char*)state)[(unsigned int)y]);
+        nLocal7 = (unsigned char)(((unsigned char*)state)[(unsigned int)x] + ((unsigned char*)state)[(unsigned int)y]);
+        accumulatedXor |= ((unsigned char*)state)[(unsigned int)nLocal7] << 8;
+        ++x;
+        y += ((unsigned char*)state)[(unsigned int)x];
+        sub_0000000140FE5250(&((char*)state)[(unsigned int)x], &((char*)state)[(unsigned int)y]);
+        nLocal7 = (unsigned char)(((unsigned char*)state)[(unsigned int)x] + ((unsigned char*)state)[(unsigned int)y]);
+        accumulatedXor |= ((unsigned char*)state)[(unsigned int)nLocal7] << 16;
+        ++x;
+        y += ((unsigned char*)state)[(unsigned int)x];
+        sub_0000000140FE5250(&((char*)state)[(unsigned int)x], &((char*)state)[(unsigned int)y]);
+        nLocal7 = (unsigned char)(((unsigned char*)state)[(unsigned int)x] + ((unsigned char*)state)[(unsigned int)y]);
+        accumulatedXor |= ((unsigned char*)state)[(unsigned int)nLocal7] << 24;
+        ((int*)data)[counter] ^= accumulatedXor;
     }
-    nLocal6 <<= 2;
-    for (; nLocal6 < nArg2; ++nLocal6)
+    counter <<= 2;
+    for (; counter < length; ++counter)
     {
-        ++nLocal1;
-        nLocal2 += ((unsigned char*)pLocal3)[(unsigned int)nLocal1];
-        sub_0000000140FE5250(&((char*)pLocal3)[(unsigned int)nLocal1], &((char*)pLocal3)[(unsigned int)nLocal2]);
-        unsigned char nLocal8 = (unsigned char)(((unsigned char*)pLocal3)[(unsigned int)nLocal1] + ((unsigned char*)pLocal3)[(unsigned int)nLocal2]);
-        ((Object_14352A350_2*)((char*)pArg1 + nLocal6))->n00 ^= ((unsigned char*)pLocal3)[(unsigned int)nLocal8];
+        ++x;
+        y += ((unsigned char*)state)[(unsigned int)x];
+        sub_0000000140FE5250(&((char*)state)[(unsigned int)x], &((char*)state)[(unsigned int)y]);
+        unsigned char nLocal8 = (unsigned char)(((unsigned char*)state)[(unsigned int)x] + ((unsigned char*)state)[(unsigned int)y]);
+        ((Object_14352A350_2*)((char*)data + counter))->n00 ^= ((unsigned char*)state)[(unsigned int)nLocal8];
     }
-    pArg4->n100 = nLocal1;
-    pArg4->n101 = nLocal2;
+    resultKey->n100 = x;
+    resultKey->n101 = y;
 }

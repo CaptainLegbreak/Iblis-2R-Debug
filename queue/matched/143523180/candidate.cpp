@@ -25,50 +25,50 @@ void sub_00000001435288D0(Object_1435288D0*);   // 0x00000001435288D0
 void sub_0000000143528930(void*, void*, void*);   // 0x0000000143528930
 
 // 0x0000000143523180
-void sub_0000000143523180(void* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5)
+void sub_0000000143523180(void* pArg1, void* b, void* c, void* d, void* stack)
 {
-    sub_00000001435288D0((Object_1435288D0*)pArg3);
-    if (!sub_0000000143527160((Object_143527160*)pArg3))
+    sub_00000001435288D0((Object_1435288D0*)c);
+    if (!sub_0000000143527160((Object_143527160*)c))
     {
         sub_00000001435235B0(pArg1);
         return;
     }
-    unsigned int nLocal1 = 0;
-    void* pLocal2 = sub_0000000143527040((Object_143527040*)pArg5, (Object_143527040_1*)(&nLocal1));
-    void* pLocal3 = sub_0000000143527040((Object_143527040*)pArg5, (Object_143527040_1*)(&nLocal1));
-    void* pLocal4 = sub_0000000143527040((Object_143527040*)pArg5, (Object_143527040_1*)(&nLocal1));
-    void* pLocal5 = sub_0000000143527600(pArg5, pArg1, pArg1 == pArg2 || pArg1 == pArg3 || pArg1 == pArg4);
-    sub_00000001435230F0(pLocal3, pArg2, pArg2, pArg4, pArg5);
-    sub_00000001435230F0(pLocal4, pLocal3, pArg2, pArg4, pArg5);
-    void* aLocal11[] = { pArg2, pLocal3, pLocal4 };
-    sub_00000001435235B0(pLocal5);
-    int nLocal6 = sub_0000000143527160((Object_143527160*)pArg3);
+    unsigned int allocCount = 0;
+    void* temp = sub_0000000143527040((Object_143527040*)stack, (Object_143527040_1*)(&allocCount));
+    void* b2 = sub_0000000143527040((Object_143527040*)stack, (Object_143527040_1*)(&allocCount));
+    void* b3 = sub_0000000143527040((Object_143527040*)stack, (Object_143527040_1*)(&allocCount));
+    void* aa = sub_0000000143527600(stack, pArg1, pArg1 == b || pArg1 == c || pArg1 == d);
+    sub_00000001435230F0(b2, b, b, d, stack);
+    sub_00000001435230F0(b3, b2, b, d, stack);
+    void* bPower[] = { b, b2, b3 };
+    sub_00000001435235B0(aa);
+    int index = sub_0000000143527160((Object_143527160*)c);
     int nLocal7;
-    while ((nLocal7 = nLocal6, --nLocal6, nLocal7))
+    while ((nLocal7 = index, --index, nLocal7))
     {
-        unsigned int nLocal8 = sub_0000000143526BE0((Object_143526BE0*)pArg3, nLocal6);
-        unsigned int nLocal9 = 32;
-        if (nLocal6 + 1 == sub_0000000143527160((Object_143527160*)pArg3))
+        unsigned int ci = sub_0000000143526BE0((Object_143526BE0*)c, index);
+        unsigned int ciBits = 32;
+        if (index + 1 == sub_0000000143527160((Object_143527160*)c))
         {
-            while (!(nLocal8 >> 30 & 3))
+            while (!(ci >> 30 & 3))
             {
-                nLocal8 <<= 2;
-                nLocal9 -= 2;
+                ci <<= 2;
+                ciBits -= 2;
             }
         }
-        unsigned int nLocal10 = 0;
-        for (; nLocal10 < nLocal9; nLocal10 += 2, nLocal8 <<= 2)
+        unsigned int bit = 0;
+        for (; bit < ciBits; bit += 2, ci <<= 2)
         {
-            sub_0000000143523850(pLocal5, pLocal5, pArg5);
-            sub_00000001435240A0((Object_1435287D0*)pLocal2, (Object_1435287D0*)pLocal5, pLocal5, pArg4, (Object_143527040*)pArg5);
-            sub_0000000143523850(pLocal5, pLocal5, pArg5);
-            sub_00000001435240A0((Object_1435287D0*)pLocal2, (Object_1435287D0*)pLocal5, pLocal5, pArg4, (Object_143527040*)pArg5);
-            if (nLocal8 >> 30 & 3)
+            sub_0000000143523850(aa, aa, stack);
+            sub_00000001435240A0((Object_1435287D0*)temp, (Object_1435287D0*)aa, aa, d, (Object_143527040*)stack);
+            sub_0000000143523850(aa, aa, stack);
+            sub_00000001435240A0((Object_1435287D0*)temp, (Object_1435287D0*)aa, aa, d, (Object_143527040*)stack);
+            if (ci >> 30 & 3)
             {
-                sub_00000001435230F0(pLocal5, pLocal5, aLocal11[(nLocal8 >> 30 & 3) - 1], pArg4, pArg5);
+                sub_00000001435230F0(aa, aa, bPower[(ci >> 30 & 3) - 1], d, stack);
             }
         }
     }
-    sub_0000000143528930(pArg5, pArg1, pLocal5);
-    ((Object_1435273B0*)pArg5)->sub_00000001435273B0(nLocal1);
+    sub_0000000143528930(stack, pArg1, aa);
+    ((Object_1435273B0*)stack)->sub_00000001435273B0(allocCount);
 }

@@ -24,8 +24,8 @@ struct Class_14351A780 : Base_14351A780
 };
 
 // 0x000000014351A780
-Class_14351A780::Class_14351A780(void* pArg2)
-    : Base_14351A780(pArg2)
+Class_14351A780::Class_14351A780(void* chain)
+    : Base_14351A780(chain)
 {
     ((Object_14351A780*)this)->p00 = g_000000014820DB50;
     sub_000000014351A8E0((sub_000000014351A8E0_Node*)sub_0000000143519730(((Object_14351A780*)this)));

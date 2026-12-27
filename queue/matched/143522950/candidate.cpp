@@ -26,88 +26,95 @@ void sub_0000000143523740(Object_1435287D0*, void*, int);   // 0x000000014352374
 void sub_0000000143523A10(Object_1435287D0*, void*, int);   // 0x0000000143523A10
 int sub_0000000143523EC0(void*, void*);   // 0x0000000143523EC0
 void sub_0000000143523F90(void*, void*, void*, void*);   // 0x0000000143523F90
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001435240A0(void*, void*, void*, void*, void*);   // 0x00000001435240A0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143526A90(void*, void*);   // 0x0000000143526A90
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000143526BE0(void*, int);   // 0x0000000143526BE0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143527040(Object_143527040*, int*);   // 0x0000000143527040
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001435273B0(void*, unsigned int);   // 0x00000001435273B0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001435288D0(void*);   // 0x00000001435288D0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143522950
-int sub_0000000143522950(void* pArg1, Object_143527040* pArg2)
+int sub_0000000143522950(void* pArg1, Object_143527040* stack)
 {
-    int nLocal1 = 0;
-    Object_143522950 tLocal2;
-    tLocal2.p08 = (Object_1435287D0*)sub_0000000143527040(pArg2, &nLocal1);
-    Object_1435287D0* pLocal3 = (Object_1435287D0*)sub_0000000143527040(pArg2, &nLocal1);
-    void* pLocal4 = sub_0000000143527040(pArg2, &nLocal1);
-    void* pLocal5 = sub_0000000143527040(pArg2, &nLocal1);
-    int nLocal6 = 1;
+    int allocCount = 0;
+    Object_143522950 remainder;
+    remainder.p08 = (Object_1435287D0*)sub_0000000143527040(stack, &allocCount);
+    Object_1435287D0* m = (Object_1435287D0*)sub_0000000143527040(stack, &allocCount);
+    void* z = sub_0000000143527040(stack, &allocCount);
+    void* witness = sub_0000000143527040(stack, &allocCount);
+    int result = 1;
     sub_00000001435288D0(pArg1);
     if (sub_0000000143522D50(pArg1))
-        nLocal6 = 0;
+        result = 0;
     else if (!(sub_0000000143526BE0(pArg1, 0) & 1))
-        nLocal6 = 0;
-    unsigned int nLocal7 = 0;
-    for (; nLocal6 != 0 && (unsigned long long)nLocal7 < 171; ++nLocal7)
+        result = 0;
+    unsigned int loop = 0;
+    for (; result != 0 && (unsigned long long)loop < 171; ++loop)
     {
-        void* pLocal8;
-        if ((pLocal8 = (void*)(unsigned long long)g_000000014820EBA0[(unsigned long long)nLocal7]) < (void*)0x100000000)
+        void* smallPrime;
+        if ((smallPrime = (void*)(unsigned long long)g_000000014820EBA0[(unsigned long long)loop]) < (void*)0x100000000)
         {
-            sub_0000000143523F90(pLocal4, &tLocal2, pArg1, (void*)(unsigned long long)g_000000014820EBA0[(unsigned long long)nLocal7]);
-            if (tLocal2.n00 == 0 && !sub_00000001435228F0(pLocal4))
-                nLocal6 = 0;
+            sub_0000000143523F90(z, &remainder, pArg1, (void*)(unsigned long long)g_000000014820EBA0[(unsigned long long)loop]);
+            if (remainder.n00 == 0 && !sub_00000001435228F0(z))
+                result = 0;
         }
         else
         {
-            tLocal2.p10 = pLocal5;
-            tLocal2.p18 = pLocal3;
-            sub_00000001435226A0(tLocal2.p10, g_000000014820EBA0[(unsigned long long)nLocal7]);
-            sub_00000001435240A0(pLocal4, tLocal2.p18, pArg1, tLocal2.p10, pArg2);
-            if (sub_0000000143522D50(tLocal2.p18) && !sub_00000001435228F0(pLocal4))
-                nLocal6 = 0;
+            remainder.p10 = witness;
+            remainder.p18 = m;
+            sub_00000001435226A0(remainder.p10, g_000000014820EBA0[(unsigned long long)loop]);
+            sub_00000001435240A0(z, remainder.p18, pArg1, remainder.p10, stack);
+            if (sub_0000000143522D50(remainder.p18) && !sub_00000001435228F0(z))
+                result = 0;
         }
     }
-    sub_0000000143523A10(tLocal2.p08, pArg1, 1);
-    sub_0000000143526A90(pLocal3, tLocal2.p08);
-    int nLocal9 = sub_0000000143522DA0(pLocal3);
-    if (nLocal9 != 0)
-        sub_0000000143523740(pLocal3, pLocal3, nLocal9);
-    tLocal2.n20 = 6;
-    nLocal7 = 0;
-    for (; nLocal6 != 0 && nLocal7 < 6; ++nLocal7)
+    sub_0000000143523A10(remainder.p08, pArg1, 1);
+    sub_0000000143526A90(m, remainder.p08);
+    int b = sub_0000000143522DA0(m);
+    if (b != 0)
+        sub_0000000143523740(m, m, b);
+    remainder.n20 = 6;
+    loop = 0;
+    for (; result != 0 && loop < 6; ++loop)
     {
-        sub_00000001435226A0(pLocal5, g_000000014820EBA0[(unsigned long long)nLocal7]);
-        if (sub_0000000143523EC0(pLocal5, pArg1) >= 0)
+        sub_00000001435226A0(witness, g_000000014820EBA0[(unsigned long long)loop]);
+        if (sub_0000000143523EC0(witness, pArg1) >= 0)
             break;
-        sub_0000000143523180(pLocal4, pLocal5, pLocal3, pArg1, pArg2);
-        if (sub_00000001435228F0(pLocal4))
+        sub_0000000143523180(z, witness, m, pArg1, stack);
+        if (sub_00000001435228F0(z))
             continue;
-        int nLocal10 = 0;
-        while (sub_0000000143523EC0(pLocal4, tLocal2.p08))
+        int j = 0;
+        while (sub_0000000143523EC0(z, remainder.p08))
         {
-            ++nLocal10;
-            if (nLocal10 == nLocal9)
+            ++j;
+            if (j == b)
             {
-                nLocal6 = 0;
+                result = 0;
                 break;
             }
-            sub_00000001435230F0(pLocal4, pLocal4, pLocal4, pArg1, pArg2);
-            if (sub_00000001435228F0(pLocal4))
+            sub_00000001435230F0(z, z, z, pArg1, stack);
+            if (sub_00000001435228F0(z))
             {
-                nLocal6 = 0;
+                result = 0;
                 break;
             }
         }
     }
-    nLocal7 = 0;
-    for (; nLocal6 != 0 && (unsigned long long)nLocal7 < 1; ++nLocal7)
+    loop = 0;
+    for (; result != 0 && (unsigned long long)loop < 1; ++loop)
     {
-        sub_00000001435226A0(pLocal5, g_000000014820EED4[(unsigned long long)nLocal7]);
-        sub_0000000143523180(pLocal4, pLocal5, pArg1, pArg1, pArg2);
-        if (sub_0000000143523EC0(pLocal4, pLocal5))
-            nLocal6 = 0;
+        sub_00000001435226A0(witness, g_000000014820EED4[(unsigned long long)loop]);
+        sub_0000000143523180(z, witness, pArg1, pArg1, stack);
+        if (sub_0000000143523EC0(z, witness))
+            result = 0;
     }
-    sub_00000001435273B0(pArg2, nLocal1);
-    return nLocal6;
+    sub_00000001435273B0(stack, allocCount);
+    return result;
 }

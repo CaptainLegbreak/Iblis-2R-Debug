@@ -41,15 +41,15 @@ void sub_00000001437C62F0(Object_1435472B0*, void*, unsigned int);   // 0x000000
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x0000000143542700
-void* sub_0000000143542700(Object_143542700_1* pArg1, Object_143542700_2* pArg2)
+void* sub_0000000143542700(Object_143542700_1* pArg1, Object_143542700_2* other)
 {
-    if ((void*)pArg2 == pArg1)
+    if ((void*)other == pArg1)
     {
         return pArg1;
     }
-    if (sub_0000000143532A80((long long*)pArg1) != sub_0000000143532A80((long long*)pArg2))
+    if (sub_0000000143532A80((long long*)pArg1) != sub_0000000143532A80((long long*)other))
     {
-        sub_00000001437C62F0((Object_1435472B0*)pArg1, sub_0000000143544910((Object_143544910*)pArg2), sub_00000001435471D0(pArg2));
+        sub_00000001437C62F0((Object_1435472B0*)pArg1, sub_0000000143544910((Object_143544910*)other), sub_00000001435471D0(other));
     }
     else
     {
@@ -58,9 +58,9 @@ void* sub_0000000143542700(Object_143542700_1* pArg1, Object_143542700_2* pArg2)
             void* pLocal1 = sub_0000000143532A80((long long*)pArg1);
             ((Interface_143542700*)pLocal1)->vf4(((Object_143542700*)sub_0000000143533210((Object_143533210*)pArg1))->p00);
         }
-        pArg1->p00 = pArg2->p00;
-        memcpy(&pArg1->n08, &pArg2->n08, 24);
-        sub_0000000143548980((Object_143548980*)pArg2, 0);
+        pArg1->p00 = other->p00;
+        memcpy(&pArg1->n08, &other->n08, 24);
+        sub_0000000143548980((Object_143548980*)other, 0);
     }
     return pArg1;
 }

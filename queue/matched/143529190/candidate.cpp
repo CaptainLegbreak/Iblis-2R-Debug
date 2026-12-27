@@ -19,71 +19,73 @@ void sub_0000000143529E60(Object_143529E60*, void*);   // 0x0000000143529E60
 void sub_0000000143529EF0(int, int*, int, int, int*, int*);   // 0x0000000143529EF0
 void sub_0000000143529FA0(int, int*, int, int, int*, int*);   // 0x0000000143529FA0
 void sub_000000014352A040(int, void*, int, int, void*, void*);   // 0x000000014352A040
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014352A110(int, void*, int, int, void*, void*);   // 0x000000014352A110
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014352A1C0(int, int);   // 0x000000014352A1C0
 
 namespace Sha1 {
 // 0x0000000143529190
-void Pump(void* pArg1, Object_143529190* pArg2)
+void Pump(void* hash, Object_143529190* data)
 {
-    int nLocal1 = 0;
-    int aLocal2[80];
-    for (; nLocal1 < 16; ++nLocal1, pArg2 = (Object_143529190*)(&pArg2->n04))
+    int i = 0;
+    int w[80];
+    for (; i < 16; ++i, data = (Object_143529190*)(&data->n04))
     {
-        sub_0000000143529E60((Object_143529E60*)(&aLocal2[nLocal1]), pArg2);
+        sub_0000000143529E60((Object_143529E60*)(&w[i]), data);
     }
     do
     {
-        aLocal2[nLocal1] = sub_000000014352A1C0(aLocal2[nLocal1 - 3] ^ aLocal2[nLocal1 - 8] ^ aLocal2[nLocal1 - 14] ^ aLocal2[nLocal1 - 16], 1);
-        ++nLocal1;
-    } while (nLocal1 < 80);
-    int nLocal3 = ((int*)pArg1)[0];
-    int nLocal4 = ((int*)pArg1)[1];
-    int nLocal5 = ((int*)pArg1)[2];
-    Object_143529190_1 tLocal6;
-    tLocal6.n00 = ((int*)pArg1)[3];
-    tLocal6.n04 = ((int*)pArg1)[4];
-    nLocal1 = 0;
+        w[i] = sub_000000014352A1C0(w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16], 1);
+        ++i;
+    } while (i < 80);
+    int nLocal3 = ((int*)hash)[0];
+    int b = ((int*)hash)[1];
+    int c = ((int*)hash)[2];
+    Object_143529190_1 d;
+    d.n00 = ((int*)hash)[3];
+    d.n04 = ((int*)hash)[4];
+    i = 0;
     do
     {
-        sub_0000000143529EF0(nLocal3, &nLocal4, nLocal5, tLocal6.n00, &tLocal6.n04, &aLocal2[nLocal1 + 0]);
-        sub_0000000143529EF0(tLocal6.n04, &nLocal3, nLocal4, nLocal5, (int*)(&tLocal6), &aLocal2[nLocal1 + 1]);
-        sub_0000000143529EF0(tLocal6.n00, &tLocal6.n04, nLocal3, nLocal4, &nLocal5, &aLocal2[nLocal1 + 2]);
-        sub_0000000143529EF0(nLocal5, (int*)(&tLocal6), tLocal6.n04, nLocal3, &nLocal4, &aLocal2[nLocal1 + 3]);
-        sub_0000000143529EF0(nLocal4, &nLocal5, tLocal6.n00, tLocal6.n04, &nLocal3, &aLocal2[nLocal1 + 4]);
-        nLocal1 += 5;
-    } while (nLocal1 < 20);
+        sub_0000000143529EF0(nLocal3, &b, c, d.n00, &d.n04, &w[i + 0]);
+        sub_0000000143529EF0(d.n04, &nLocal3, b, c, (int*)(&d), &w[i + 1]);
+        sub_0000000143529EF0(d.n00, &d.n04, nLocal3, b, &c, &w[i + 2]);
+        sub_0000000143529EF0(c, (int*)(&d), d.n04, nLocal3, &b, &w[i + 3]);
+        sub_0000000143529EF0(b, &c, d.n00, d.n04, &nLocal3, &w[i + 4]);
+        i += 5;
+    } while (i < 20);
     do
     {
-        sub_0000000143529FA0(nLocal3, &nLocal4, nLocal5, tLocal6.n00, &tLocal6.n04, &aLocal2[nLocal1 + 0]);
-        sub_0000000143529FA0(tLocal6.n04, &nLocal3, nLocal4, nLocal5, (int*)(&tLocal6), &aLocal2[nLocal1 + 1]);
-        sub_0000000143529FA0(tLocal6.n00, &tLocal6.n04, nLocal3, nLocal4, &nLocal5, &aLocal2[nLocal1 + 2]);
-        sub_0000000143529FA0(nLocal5, (int*)(&tLocal6), tLocal6.n04, nLocal3, &nLocal4, &aLocal2[nLocal1 + 3]);
-        sub_0000000143529FA0(nLocal4, &nLocal5, tLocal6.n00, tLocal6.n04, &nLocal3, &aLocal2[nLocal1 + 4]);
-        nLocal1 += 5;
-    } while (nLocal1 < 40);
+        sub_0000000143529FA0(nLocal3, &b, c, d.n00, &d.n04, &w[i + 0]);
+        sub_0000000143529FA0(d.n04, &nLocal3, b, c, (int*)(&d), &w[i + 1]);
+        sub_0000000143529FA0(d.n00, &d.n04, nLocal3, b, &c, &w[i + 2]);
+        sub_0000000143529FA0(c, (int*)(&d), d.n04, nLocal3, &b, &w[i + 3]);
+        sub_0000000143529FA0(b, &c, d.n00, d.n04, &nLocal3, &w[i + 4]);
+        i += 5;
+    } while (i < 40);
     do
     {
-        sub_000000014352A040(nLocal3, &nLocal4, nLocal5, tLocal6.n00, &tLocal6.n04, &aLocal2[nLocal1 + 0]);
-        sub_000000014352A040(tLocal6.n04, &nLocal3, nLocal4, nLocal5, &tLocal6, &aLocal2[nLocal1 + 1]);
-        sub_000000014352A040(tLocal6.n00, &tLocal6.n04, nLocal3, nLocal4, &nLocal5, &aLocal2[nLocal1 + 2]);
-        sub_000000014352A040(nLocal5, &tLocal6, tLocal6.n04, nLocal3, &nLocal4, &aLocal2[nLocal1 + 3]);
-        sub_000000014352A040(nLocal4, &nLocal5, tLocal6.n00, tLocal6.n04, &nLocal3, &aLocal2[nLocal1 + 4]);
-        nLocal1 += 5;
-    } while (nLocal1 < 60);
+        sub_000000014352A040(nLocal3, &b, c, d.n00, &d.n04, &w[i + 0]);
+        sub_000000014352A040(d.n04, &nLocal3, b, c, &d, &w[i + 1]);
+        sub_000000014352A040(d.n00, &d.n04, nLocal3, b, &c, &w[i + 2]);
+        sub_000000014352A040(c, &d, d.n04, nLocal3, &b, &w[i + 3]);
+        sub_000000014352A040(b, &c, d.n00, d.n04, &nLocal3, &w[i + 4]);
+        i += 5;
+    } while (i < 60);
     do
     {
-        sub_000000014352A110(nLocal3, &nLocal4, nLocal5, tLocal6.n00, &tLocal6.n04, &aLocal2[nLocal1 + 0]);
-        sub_000000014352A110(tLocal6.n04, &nLocal3, nLocal4, nLocal5, &tLocal6, &aLocal2[nLocal1 + 1]);
-        sub_000000014352A110(tLocal6.n00, &tLocal6.n04, nLocal3, nLocal4, &nLocal5, &aLocal2[nLocal1 + 2]);
-        sub_000000014352A110(nLocal5, &tLocal6, tLocal6.n04, nLocal3, &nLocal4, &aLocal2[nLocal1 + 3]);
-        sub_000000014352A110(nLocal4, &nLocal5, tLocal6.n00, tLocal6.n04, &nLocal3, &aLocal2[nLocal1 + 4]);
-        nLocal1 += 5;
-    } while (nLocal1 < 80);
-    ((int*)pArg1)[0] += nLocal3;
-    ((int*)pArg1)[1] += nLocal4;
-    ((int*)pArg1)[2] += nLocal5;
-    ((int*)pArg1)[3] += tLocal6.n00;
-    ((int*)pArg1)[4] += tLocal6.n04;
+        sub_000000014352A110(nLocal3, &b, c, d.n00, &d.n04, &w[i + 0]);
+        sub_000000014352A110(d.n04, &nLocal3, b, c, &d, &w[i + 1]);
+        sub_000000014352A110(d.n00, &d.n04, nLocal3, b, &c, &w[i + 2]);
+        sub_000000014352A110(c, &d, d.n04, nLocal3, &b, &w[i + 3]);
+        sub_000000014352A110(b, &c, d.n00, d.n04, &nLocal3, &w[i + 4]);
+        i += 5;
+    } while (i < 80);
+    ((int*)hash)[0] += nLocal3;
+    ((int*)hash)[1] += b;
+    ((int*)hash)[2] += c;
+    ((int*)hash)[3] += d.n00;
+    ((int*)hash)[4] += d.n04;
 }
 }

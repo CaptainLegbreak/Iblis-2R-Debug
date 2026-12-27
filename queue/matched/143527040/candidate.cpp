@@ -25,13 +25,13 @@ struct Object_143527040_2
 
 
 // 0x0000000143527040
-void* sub_0000000143527040(Object_143527040* pArg1, Object_143527040_1* pArg2)
+void* sub_0000000143527040(Object_143527040* pArg1, Object_143527040_1* count)
 {
 #line 84 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SBig.cpp"
     D2_ASSERT_TEXT(pArg1->n200 < 16, "m_used < SIZE");
-    if (pArg2)
+    if (count)
     {
-        ++pArg2->n00;
+        ++count->n00;
     }
     void* pLocal1 = &((Object_143527040_2*)pArg1)[pArg1->n200];
     ++pArg1->n200;

@@ -7,17 +7,17 @@ void* sub_000000014054BAC0(void*, void*, void*);   // 0x000000014054BAC0
 unsigned long long sub_00000001435F0FD0(void*, void*, Object_1435F0FD0*, void*);   // 0x00000001435F0FD0
 
 // 0x00000001435F0E20
-unsigned long long sub_00000001435F0E20(void* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5)
+unsigned long long sub_00000001435F0E20(void* dst, void* len, void* pArg3, void* pArg4, void* pArg5)
 {
-    unsigned long long nLocal1 = (unsigned long long)sub_000000014054BAC0(pArg1, pArg2, pArg3);
-    if ((void*)nLocal1 < pArg2)
+    unsigned long long length = (unsigned long long)sub_000000014054BAC0(dst, len, pArg3);
+    if ((void*)length < len)
     {
-        pArg1 = (char*)pArg1 + nLocal1;
-        pArg2 = (char*)pArg2 - nLocal1;
+        dst = (char*)dst + length;
+        len = (char*)len - length;
     }
     else
     {
-        pArg2 = 0;
+        len = 0;
     }
-    return nLocal1 + sub_00000001435F0FD0(pArg1, pArg2, (Object_1435F0FD0*)pArg4, pArg5);
+    return length + sub_00000001435F0FD0(dst, len, (Object_1435F0FD0*)pArg4, pArg5);
 }

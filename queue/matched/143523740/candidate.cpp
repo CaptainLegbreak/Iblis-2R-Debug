@@ -3,24 +3,27 @@
 struct Object_1435287D0;
 
 void* sub_0000000143526B90(void*, int);   // 0x0000000143526B90
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000143526BE0(void*, int);   // 0x0000000143526BE0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000143527590(void*, int);   // 0x0000000143527590
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001435287D0(Object_1435287D0*, int);   // 0x00000001435287D0
 
 // 0x0000000143523740
-void sub_0000000143523740(Object_1435287D0* pArg1, void* pArg2, int nArg3)
+void sub_0000000143523740(Object_1435287D0* pArg1, void* b, int c)
 {
-    int nLocal1 = (unsigned int)nArg3 / 32;
-    int nLocal2 = (unsigned int)nArg3 % 32;
-    int nLocal3 = 0;
-    nLocal3 = 0;
-    for (; sub_0000000143527590(pArg2, nLocal3 + nLocal1); ++nLocal3)
+    int cWords = (unsigned int)c / 32;
+    int cBits = (unsigned int)c % 32;
+    int index = 0;
+    index = 0;
+    for (; sub_0000000143527590(b, index + cWords); ++index)
     {
-        int nLocal4 = 0;
-        nLocal4 = nLocal4 + ((unsigned int)sub_0000000143526BE0(pArg2, nLocal3 + nLocal1) >> nLocal2);
-        if (nLocal2 != 0)
-            nLocal4 += sub_0000000143526BE0(pArg2, nLocal3 + nLocal1 + 1) << 32 - nLocal2;
-        *(int*)sub_0000000143526B90(pArg1, nLocal3) = nLocal4;
+        int result = 0;
+        result = result + ((unsigned int)sub_0000000143526BE0(b, index + cWords) >> cBits);
+        if (cBits != 0)
+            result += sub_0000000143526BE0(b, index + cWords + 1) << 32 - cBits;
+        *(int*)sub_0000000143526B90(pArg1, index) = result;
     }
-    sub_00000001435287D0(pArg1, nLocal3);
+    sub_00000001435287D0(pArg1, index);
 }

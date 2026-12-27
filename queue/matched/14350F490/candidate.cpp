@@ -4,8 +4,8 @@ void* ImaAdpcmDecompress(void*, int, void*, int, int);   // 0x000000014350DAD0
 // iblis: differs its result is read at the size this caller uses
 
 // 0x000000014350F490
-int sub_000000014350F490(void* pArg1, int* pArg2, void* pArg3, int nArg4)
+int sub_000000014350F490(void* dest, int* destsize, void* pArg3, int sourcesize)
 {
-    *pArg2 = (int)ImaAdpcmDecompress(pArg1, *pArg2, pArg3, nArg4, 2);
+    *destsize = (int)ImaAdpcmDecompress(dest, *destsize, pArg3, sourcesize, 2);
     return 1;
 }

@@ -4,24 +4,25 @@ struct Object_143526BE0;
 
 int sub_0000000143526BE0(Object_143526BE0*, int);   // 0x0000000143526BE0
 void* sub_0000000143527160(void*);   // 0x0000000143527160
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143522DA0
 int sub_0000000143522DA0(void* pArg1)
 {
-    unsigned int nLocal1 = 0;
-    for (; nLocal1 < (unsigned int)(long long)sub_0000000143527160(pArg1); ++nLocal1)
+    unsigned int index = 0;
+    for (; index < (unsigned int)(long long)sub_0000000143527160(pArg1); ++index)
     {
-        if (!sub_0000000143526BE0((Object_143526BE0*)pArg1, nLocal1))
+        if (!sub_0000000143526BE0((Object_143526BE0*)pArg1, index))
         {
             continue;
         }
-        int nLocal2 = 1;
-        unsigned int nLocal3 = 0;
-        for (; nLocal3 < 32; ++nLocal3, nLocal2 <<= 1)
+        int bitVal = 1;
+        unsigned int bitPos = 0;
+        for (; bitPos < 32; ++bitPos, bitVal <<= 1)
         {
-            if (sub_0000000143526BE0((Object_143526BE0*)pArg1, nLocal1) & nLocal2)
+            if (sub_0000000143526BE0((Object_143526BE0*)pArg1, index) & bitVal)
             {
-                return nLocal1 * 32 + nLocal3;
+                return index * 32 + bitPos;
             }
         }
     }

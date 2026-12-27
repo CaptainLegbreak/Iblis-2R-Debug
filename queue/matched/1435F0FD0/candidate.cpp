@@ -10,17 +10,17 @@ void* bcToString(void*, void*, int);   // 0x0000000142F139F0
 void* sub_00000001435F0D70(void*, void*, void*);   // 0x00000001435F0D70
 
 // 0x00000001435F0FD0
-unsigned long long sub_00000001435F0FD0(void* pArg1, void* pArg2, Object_1435F0FD0* pArg3, void* pArg4)
+unsigned long long sub_00000001435F0FD0(void* dst, void* len, Object_1435F0FD0* pArg3, void* pArg4)
 {
-    unsigned long long nLocal1 = (unsigned long long)bcToString(pArg1, pArg2, pArg3->n00);
-    if ((void*)nLocal1 < pArg2)
+    unsigned long long length = (unsigned long long)bcToString(dst, len, pArg3->n00);
+    if ((void*)length < len)
     {
-        pArg1 = (char*)pArg1 + nLocal1;
-        pArg2 = (char*)pArg2 - nLocal1;
+        dst = (char*)dst + length;
+        len = (char*)len - length;
     }
     else
     {
-        pArg2 = 0;
+        len = 0;
     }
-    return nLocal1 + (long long)sub_00000001435F0D70(pArg1, pArg2, pArg4);
+    return length + (long long)sub_00000001435F0D70(dst, len, pArg4);
 }

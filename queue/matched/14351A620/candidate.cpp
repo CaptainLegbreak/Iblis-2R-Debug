@@ -11,8 +11,8 @@ struct Object_14351A620
 void* sub_0000000143519730(void*);   // 0x0000000143519730
 
 // 0x000000014351A620
-void sub_000000014351A620(void* pArg1, void* pArg2, void* pArg3, void* pArg4)
+void sub_000000014351A620(void* pArg1, void* buffer, void* start, void* amount)
 {
     Object_14351A620* pLocal1 = (Object_14351A620*)sub_0000000143519730(pArg1);
-    pLocal1->Slot2(pArg2, pArg3, pArg4);
+    pLocal1->Slot2(buffer, start, amount);
 }

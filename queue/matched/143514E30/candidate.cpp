@@ -41,65 +41,65 @@ void sub_0000000143515EB0(Object_143515EB0*, int);   // 0x0000000143515EB0
 void* sub_0000000143515F10(void*);   // 0x0000000143515F10
 
 // 0x0000000143514E30
-int DecodeOne(Object_143514E30* pArg1, void* pArg2)
+int DecodeOne(Object_143514E30* pArg1, void* input)
 {
-    unsigned int nLocal1 = sub_0000000143515D90((Object_143515D90*)pArg2, 7, 127);
-    Object_143514E30_2* pLocal2 = (Object_143514E30_2*)(&pArg1->a58C8[nLocal1]);
-    int nLocal3 = pLocal2->n00 == pArg1->n04;
-    Object_143514E30_3* pLocal4;
-    if (nLocal3)
+    unsigned int cachebits = sub_0000000143515D90((Object_143515D90*)input, 7, 127);
+    Object_143514E30_2* cacheslot = (Object_143514E30_2*)(&pArg1->a58C8[cachebits]);
+    int foundincache = cacheslot->n00 == pArg1->n04;
+    Object_143514E30_3* currnode;
+    if (foundincache)
     {
-        if (pLocal2->n04 > 7)
+        if (cacheslot->n04 > 7)
         {
-            sub_0000000143515EB0((Object_143515EB0*)pArg2, 7);
-            pLocal4 = (Object_143514E30_3*)pLocal2->p08;
+            sub_0000000143515EB0((Object_143515EB0*)input, 7);
+            currnode = (Object_143514E30_3*)cacheslot->p08;
         }
         else
         {
-            sub_0000000143515EB0((Object_143515EB0*)pArg2, pLocal2->n04);
-            return *(int*)((char*)pLocal2 + 8);
+            sub_0000000143515EB0((Object_143515EB0*)input, cacheslot->n04);
+            return *(int*)((char*)cacheslot + 8);
         }
     }
     else
     {
-        pLocal4 = (Object_143514E30_3*)sub_0000000143515F10(&pArg1->n5098);
+        currnode = (Object_143514E30_3*)sub_0000000143515F10(&pArg1->n5098);
     }
-    unsigned int nLocal5 = 0;
-    void* pLocal6 = 0;
+    unsigned int bits = 0;
+    void* cachenode = 0;
     do
     {
-        pLocal4 = (Object_143514E30_3*)pLocal4->p20;
-        if (sub_00000001435156E0((Object_1435156E0*)pArg2))
+        currnode = (Object_143514E30_3*)currnode->p20;
+        if (sub_00000001435156E0((Object_1435156E0*)input))
         {
-            pLocal4 = (Object_143514E30_3*)sub_0000000143515E80(pLocal4);
+            currnode = (Object_143514E30_3*)sub_0000000143515E80(currnode);
         }
-        ++nLocal5;
-        if (nLocal5 == 7)
+        ++bits;
+        if (bits == 7)
         {
-            pLocal6 = pLocal4;
+            cachenode = currnode;
         }
-    } while (pLocal4->p20);
-    if (!nLocal3)
+    } while (currnode->p20);
+    if (!foundincache)
     {
-        if (nLocal5 > 7)
+        if (bits > 7)
         {
-            pLocal2->n00 = pArg1->n04;
-            pLocal2->n04 = nLocal5;
-            pLocal2->p08 = pLocal6;
+            cacheslot->n00 = pArg1->n04;
+            cacheslot->n04 = bits;
+            cacheslot->p08 = cachenode;
         }
         else
         {
-            unsigned int nLocal8 = nLocal1 & 0xFFFFFFFF >> 32 - nLocal5;
-            int nLocal10 = 1 << nLocal5;
+            unsigned int encoding = cachebits & 0xFFFFFFFF >> 32 - bits;
+            int delta = 1 << bits;
             do
             {
-                pLocal2 = (Object_143514E30_2*)(&pArg1->a58C8[nLocal8]);
-                pLocal2->n00 = pArg1->n04;
-                pLocal2->n04 = nLocal5;
-                *(int*)((char*)pLocal2 + 8) = pLocal4->n10;
-                nLocal8 += nLocal10;
-            } while (nLocal8 <= 127);
+                cacheslot = (Object_143514E30_2*)(&pArg1->a58C8[encoding]);
+                cacheslot->n00 = pArg1->n04;
+                cacheslot->n04 = bits;
+                *(int*)((char*)cacheslot + 8) = currnode->n10;
+                encoding += delta;
+            } while (encoding <= 127);
         }
     }
-    return pLocal4->n10;
+    return currnode->n10;
 }

@@ -7,10 +7,11 @@ struct Object_14350F390
 };
 
 int ImaAdpcmDecompress(void*, int, void*, int, int);   // 0x000000014350DAD0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014350F390
-int ImaAdpcmMonoDecompress(void* pArg1, Object_14350F390* pArg2, void* pArg3, int nArg4)
+int ImaAdpcmMonoDecompress(void* dest, Object_14350F390* destsize, void* pArg3, int sourcesize)
 {
-    pArg2->n00 = ImaAdpcmDecompress(pArg1, pArg2->n00, pArg3, nArg4, 1);
+    destsize->n00 = ImaAdpcmDecompress(dest, destsize->n00, pArg3, sourcesize, 1);
     return 1;
 }

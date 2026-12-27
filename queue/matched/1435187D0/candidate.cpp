@@ -18,24 +18,24 @@ void* sub_0000000143518B00(void*);   // 0x0000000143518B00
 bool sub_0000000143519440(void*, long long*, long long*);   // 0x0000000143519440
 
 // 0x00000001435187D0
-void sub_00000001435187D0(void* pArg1, long long nArg2, long long nArg3, void* pArg4, void* pArg5)
+void sub_00000001435187D0(void* heap, long long pos, long long end, void* value, void* comp)
 {
-    void* pLocal1 = (void*)nArg2;
-    long long nLocal2 = nArg2 * 2 + 2;
-    while (nLocal2 < nArg3)
+    void* top = (void*)pos;
+    long long child = pos * 2 + 2;
+    while (child < end)
     {
-        if (sub_0000000143519440(&pArg5, (long long*)(&((Object_1435187D0*)pArg1)[nLocal2]), (long long*)(&((Object_1435187D0*)pArg1)[(nLocal2 - 1)])))
+        if (sub_0000000143519440(&comp, (long long*)(&((Object_1435187D0*)heap)[child]), (long long*)(&((Object_1435187D0*)heap)[(child - 1)])))
         {
-            --nLocal2;
+            --child;
         }
-        *(Object_1435187D0_1*)((Object_1435187D0*)pArg1 + (nArg2)) = *(Object_1435187D0_1*)sub_0000000143518B00(&((Object_1435187D0*)pArg1)[nLocal2]);
-        nArg2 = nLocal2;
-        nLocal2 = nArg2 * 2 + 2;
+        *(Object_1435187D0_1*)((Object_1435187D0*)heap + (pos)) = *(Object_1435187D0_1*)sub_0000000143518B00(&((Object_1435187D0*)heap)[child]);
+        pos = child;
+        child = pos * 2 + 2;
     }
-    if (nLocal2 == nArg3)
+    if (child == end)
     {
-        *(Object_1435187D0_1*)((Object_1435187D0*)pArg1 + (nArg2)) = *(Object_1435187D0_1*)sub_0000000143518B00(&((Object_1435187D0*)pArg1)[(nLocal2 - 1)]);
-        nArg2 = nLocal2 - 1;
+        *(Object_1435187D0_1*)((Object_1435187D0*)heap + (pos)) = *(Object_1435187D0_1*)sub_0000000143518B00(&((Object_1435187D0*)heap)[(child - 1)]);
+        pos = child - 1;
     }
-    sub_00000001435185C0((Object_1435185C0*)pArg1, (long long)pLocal1, nArg2, sub_0000000143518B00(pArg4), *(unsigned char*)&pArg5);
+    sub_00000001435185C0((Object_1435185C0*)heap, (long long)top, pos, sub_0000000143518B00(value), *(unsigned char*)&comp);
 }

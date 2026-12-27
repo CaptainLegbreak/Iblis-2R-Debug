@@ -15,16 +15,16 @@ void* sub_00000001437D67D0(void*, int, void*, ...);   // 0x00000001437D67D0
 // 0x0000000143514C00
 void* sub_0000000143514C00(Object_143514C00* pArg1)
 {
-    int nLocal1 = 1 << pArg1->n0C;
-    long long nLocal2 = pArg1->n00;
-    for (int nLocal3 = 0; nLocal3 != nLocal1; nLocal3 <<= 1)
+    int stop = 1 << pArg1->n0C;
+    long long current = pArg1->n00;
+    for (int bit = 0; bit != stop; bit <<= 1)
     {
-        if (!(pArg1->n10 & nLocal3))
+        if (!(pArg1->n10 & bit))
         {
-            pArg1->n10 |= nLocal3;
-            return (void*)nLocal2;
+            pArg1->n10 |= bit;
+            return (void*)current;
         }
-        nLocal2 = nLocal2 + (unsigned long long)pArg1->n08;
+        current = current + (unsigned long long)pArg1->n08;
     }
     return sub_00000001437D67D0((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SComp.cpp", 0x7AB, (void*)"pool ran out of entries!");
 }

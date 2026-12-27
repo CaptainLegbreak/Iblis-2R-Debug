@@ -10,11 +10,11 @@ struct Object_14350A5A0
 };
 
 // 0x000000014350A5A0
-void* sub_000000014350A5A0(int* pArg1, Object_14350A5A0* pArg2)
+void* sub_000000014350A5A0(int* pArg1, Object_14350A5A0* bp)
 {
-    pArg1[0] = pArg2->n00;
-    pArg1[1] = pArg2->n04;
-    pArg1[2] = pArg2->n08;
-    pArg1[3] = pArg2->n0C;
+    pArg1[0] = bp->n00;
+    pArg1[1] = bp->n04;
+    pArg1[2] = bp->n08;
+    pArg1[3] = bp->n0C;
     return pArg1;
 }

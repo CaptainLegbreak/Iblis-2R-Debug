@@ -3,18 +3,19 @@
 struct Object_143527110;
 
 void* sub_0000000143526B90(void*, int);   // 0x0000000143526B90
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000143527110(Object_143527110*);   // 0x0000000143527110
 
 // 0x0000000143525100
-void sub_0000000143525100(void* pArg1, void* pArg2, int nArg3)
+void sub_0000000143525100(void* pArg1, void* data, int bytes)
 {
     sub_0000000143527110((Object_143527110*)pArg1);
-    for (unsigned int nLocal1 = 0; nLocal1 < nArg3; ++nLocal1)
+    for (unsigned int loop = 0; loop < bytes; ++loop)
     {
-        int nLocal2 = (int)((unsigned long long)nLocal1 / 4);
-        int nLocal3 = (int)((unsigned long long)nLocal1 % 4);
-        int nLocal4 = ((unsigned char*)pArg2)[(unsigned long long)nLocal1];
-        int nLocal5 = (nLocal3 != 0 ? *(int*)sub_0000000143526B90(pArg1, nLocal2) : 0) + (nLocal4 << (nLocal3 << 3));
-        *(int*)sub_0000000143526B90(pArg1, nLocal2) = nLocal5;
+        int word = (int)((unsigned long long)loop / 4);
+        int nLocal3 = (int)((unsigned long long)loop % 4);
+        int val = ((unsigned char*)data)[(unsigned long long)loop];
+        int nLocal5 = (nLocal3 != 0 ? *(int*)sub_0000000143526B90(pArg1, word) : 0) + (val << (nLocal3 << 3));
+        *(int*)sub_0000000143526B90(pArg1, word) = nLocal5;
     }
 }

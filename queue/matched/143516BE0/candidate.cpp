@@ -29,29 +29,31 @@ struct Object_143516BE0
 };
 
 void sub_00000001435175F0(void*, void*);   // 0x00000001435175F0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000143517660(void*);   // 0x0000000143517660
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001435190A0(void*, void*);   // 0x00000001435190A0
 void* sub_0000000143519730(void*);   // 0x0000000143519730
 void* sub_0000000143519E20(void*);   // 0x0000000143519E20
 
 // 0x0000000143516BE0
-void sub_0000000143516BE0(Object_143516BE0* pArg1, long long nArg2)
+void sub_0000000143516BE0(Object_143516BE0* pArg1, long long fileSize)
 {
-    if (nArg2 < pArg1->n30)
+    if (fileSize < pArg1->n30)
     {
-        long long nLocal1 = (unsigned long long)(nArg2 - 1 - pArg1->n18) / pArg1->n20 * pArg1->n20 + pArg1->n18;
-        long long nLocal2 = nArg2 - nLocal1;
+        long long lastBlock = (unsigned long long)(fileSize - 1 - pArg1->n18) / pArg1->n20 * pArg1->n20 + pArg1->n18;
+        long long lastBlockSize = fileSize - lastBlock;
         long long nLocal3 = (long long)sub_0000000143519E20(&pArg1->n38);
         while ((unsigned long long)nLocal3-- > 0)
         {
-            if (*(long long*)sub_00000001435190A0(&pArg1->n38, (void*)nLocal3) > nLocal1)
+            if (*(long long*)sub_00000001435190A0(&pArg1->n38, (void*)nLocal3) > lastBlock)
                 sub_00000001435175F0(pArg1, (void*)nLocal3);
-            else if (*(long long*)sub_00000001435190A0(&pArg1->n38, (void*)nLocal3) == nLocal1)
-                memset((void*)(((Object_143516BE0_1*)sub_00000001435190A0(&pArg1->n38, (void*)nLocal3))->n10 + nLocal2), 0, pArg1->n20 - nLocal2);
+            else if (*(long long*)sub_00000001435190A0(&pArg1->n38, (void*)nLocal3) == lastBlock)
+                memset((void*)(((Object_143516BE0_1*)sub_00000001435190A0(&pArg1->n38, (void*)nLocal3))->n10 + lastBlockSize), 0, pArg1->n20 - lastBlockSize);
         }
         sub_0000000143517660(pArg1);
     }
-    pArg1->n30 = nArg2;
+    pArg1->n30 = fileSize;
     Object_143516BE0_2* pLocal4 = (Object_143516BE0_2*)sub_0000000143519730(pArg1);
-    pLocal4->Slot5((void*)nArg2);
+    pLocal4->Slot5((void*)fileSize);
 }

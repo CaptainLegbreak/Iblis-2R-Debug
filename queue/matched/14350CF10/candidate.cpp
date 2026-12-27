@@ -19,35 +19,37 @@ struct Object_14350C9A0_1
 
 void sub_000000014350C9A0(Object_14350C9A0_1*, int);   // 0x000000014350C9A0
 void sub_000000014350CAA0(void*, unsigned char);   // 0x000000014350CAA0
-int sub_0000000143514E30(void*, void*);   // 0x0000000143514E30
+// iblis: differs the types here are placeholders, and the code is the same
+int DecodeOne(void*, void*);   // 0x0000000143514E30
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001435154C0(Object_1435154C0_1*, Object_1435154C0*);   // 0x00000001435154C0
 int sub_0000000143515790(void*, int, int);   // 0x0000000143515790
 
 // 0x000000014350CF10
-void* sub_000000014350CF10(Object_14350C9A0_1* pArg1, unsigned char* pArg2, int nArg3, void* pArg4)
+void* sub_000000014350CF10(Object_14350C9A0_1* pArg1, unsigned char* pArg2, int destsize, void* input)
 {
-    if (nArg3 == 0)
+    if (destsize == 0)
         return nullptr;
-    unsigned char nLocal1 = sub_0000000143515790(pArg4, 8, 255);
-    sub_000000014350CAA0(pArg1, nLocal1);
-    pArg1->n00 = !nLocal1 ? 1 : 0;
+    unsigned char hint = sub_0000000143515790(input, 8, 255);
+    sub_000000014350CAA0(pArg1, hint);
+    pArg1->n00 = !hint ? 1 : 0;
     unsigned char* pLocal2 = pArg2;
     for (;;)
     {
-        int nLocal3 = sub_0000000143514E30(pArg1, pArg4);
-        if (nLocal3 == 257)
+        int symbol = DecodeOne(pArg1, input);
+        if (symbol == 257)
         {
-            nLocal3 = sub_0000000143515790(pArg4, 8, 255);
-            sub_000000014350C9A0(pArg1, nLocal3);
+            symbol = sub_0000000143515790(input, 8, 255);
+            sub_000000014350C9A0(pArg1, symbol);
             if (pArg1->n00 == 0)
-                sub_00000001435154C0((Object_1435154C0_1*)pArg1, pArg1->ap50B8[nLocal3]);
+                sub_00000001435154C0((Object_1435154C0_1*)pArg1, pArg1->ap50B8[symbol]);
         }
-        if (nLocal3 == 256)
+        if (symbol == 256)
             break;
-        *pLocal2 = (unsigned char)nLocal3;
+        *pLocal2 = (unsigned char)symbol;
         ++pLocal2;
-        --nArg3;
-        if (nArg3 == 0)
+        --destsize;
+        if (destsize == 0)
         {
 #line 628 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SComp.cpp"
             D2_ASSERT_TEXT(pLocal2 >= pArg2, "((LPBYTE)currdest) >= ((LPBYTE)dest)");
@@ -56,7 +58,7 @@ void* sub_000000014350CF10(Object_14350C9A0_1* pArg1, unsigned char* pArg2, int 
             return (void*)((long long)pLocal2 - (long long)pArg2);
         }
         if (pArg1->n00 != 0)
-            sub_00000001435154C0((Object_1435154C0_1*)pArg1, pArg1->ap50B8[nLocal3]);
+            sub_00000001435154C0((Object_1435154C0_1*)pArg1, pArg1->ap50B8[symbol]);
     }
 #line 636 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Archive\\src\\MPQ\\SComp.cpp"
     D2_ASSERT_TEXT(pLocal2 >= pArg2, "((LPBYTE)currdest) >= ((LPBYTE)dest)");

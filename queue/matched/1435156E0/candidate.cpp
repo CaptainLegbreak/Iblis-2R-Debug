@@ -18,7 +18,7 @@ struct Object_1435156E0_1
 // 0x00000001435156E0
 int sub_00000001435156E0(Object_1435156E0* pArg1)
 {
-    int nLocal1 = pArg1->n08 & 1;
+    int result = pArg1->n08 & 1;
     pArg1->n08 = pArg1->n08 >> 1;
     int nLocal2 = pArg1->n0C - 1;
     pArg1->n0C = nLocal2;
@@ -28,5 +28,5 @@ int sub_00000001435156E0(Object_1435156E0* pArg1)
         pArg1->p00 = (Object_1435156E0_1*)(&pArg1->p00->n04);
         pArg1->n0C = 32;
     }
-    return nLocal1;
+    return result;
 }

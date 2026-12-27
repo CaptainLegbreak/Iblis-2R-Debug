@@ -27,29 +27,30 @@ struct Object_1435420D0
 };
 
 void sub_000000014352F360(void*, int);   // 0x000000014352F360
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014353E420(void*, void*, int);   // 0x000000014353E420
 void sub_0000000143546450(void*, int);   // 0x0000000143546450
 
 // 0x00000001435420D0
-void* sub_00000001435420D0(Object_1435420D0* pArg1, Object_1435420D0_2* pArg2)
+void* sub_00000001435420D0(Object_1435420D0* pArg1, Object_1435420D0_2* other)
 {
-    if (pArg1->p00 == pArg2->p00)
+    if (pArg1->p00 == other->p00)
     {
         sub_000000014352F360(pArg1->p08, pArg1->n10);
         pArg1->p00->Slot4(pArg1->p08);
-        pArg1->p08 = pArg2->p08;
-        pArg1->n10 = pArg2->n10;
-        pArg1->n14 = pArg2->n14;
-        pArg2->p08 = nullptr;
-        pArg2->n10 = 0;
-        pArg2->n14 = 0;
+        pArg1->p08 = other->p08;
+        pArg1->n10 = other->n10;
+        pArg1->n14 = other->n14;
+        other->p08 = nullptr;
+        other->n10 = 0;
+        other->n14 = 0;
     }
     else
     {
         sub_000000014352F360(pArg1->p08, pArg1->n10);
-        sub_0000000143546450(pArg1, pArg2->n10);
-        pArg1->p08 = sub_000000014353E420(pArg1->p08, pArg2->p08, pArg2->n10);
-        pArg1->n10 = pArg2->n10;
+        sub_0000000143546450(pArg1, other->n10);
+        pArg1->p08 = sub_000000014353E420(pArg1->p08, other->p08, other->n10);
+        pArg1->n10 = other->n10;
     }
     return pArg1;
 }

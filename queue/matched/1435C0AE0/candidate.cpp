@@ -2,17 +2,18 @@
 
 void* sub_0000000140867AA0(void*);   // 0x0000000140867AA0
 bool sub_00000001435C5F70(void*, void*, void*);   // 0x00000001435C5F70
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001435C0AE0
-void sub_00000001435C0AE0(int* pArg1, long long nArg2, long long nArg3, void* pArg4, void* pArg5)
+void sub_00000001435C0AE0(int* heap, long long top, long long pos, void* value, void* comp)
 {
-    while (nArg3 > nArg2)
+    while (pos > top)
     {
-        long long nLocal1 = nArg3 - 1 >> 1;
-        if (!sub_00000001435C5F70(pArg5, &pArg1[nLocal1], pArg4))
+        long long parent = pos - 1 >> 1;
+        if (!sub_00000001435C5F70(comp, &heap[parent], value))
             break;
-        pArg1[nArg3] = *(int*)sub_0000000140867AA0(&pArg1[nLocal1]);
-        nArg3 = nLocal1;
+        heap[pos] = *(int*)sub_0000000140867AA0(&heap[parent]);
+        pos = parent;
     }
-    pArg1[nArg3] = *(int*)sub_0000000140867AA0(pArg4);
+    heap[pos] = *(int*)sub_0000000140867AA0(value);
 }

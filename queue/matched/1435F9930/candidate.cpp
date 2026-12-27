@@ -67,88 +67,88 @@ struct Frame_1435F9930_1
 };
 
 // 0x00000001435F9930
-void sub_00000001435F9930(void* pArg1, void* pArg2, void* pArg3, void* pArg4)
+void sub_00000001435F9930(void* first, void* last, void* limit, void* comp)
 {
     Frame_1435F9930_1 tFrame1;
-    int nLocal1 = 32;
-    while ((long long)((char*)pArg2 - (char*)pArg1) >> 2 > 32 && (long long)pArg3 > 0)
+    int InsertionSortThreshold = 32;
+    while ((long long)((char*)last - (char*)first) >> 2 > 32 && (long long)limit > 0)
     {
-        void* pLocal2 = pArg1;
-        Object_1435F9930_13* pLocal3 = (Object_1435F9930_13*)((char*)pArg2 - 4);
-        Object_1435F9930_3* pLocal4 = (Object_1435F9930_3*)pLocal2;
-        Object_1435F9930_12* pLocal5 = (Object_1435F9930_12*)pLocal3;
-        Object_1435F9930_7* pLocal6 = (Object_1435F9930_7*)pLocal2;
-        void* pLocal7 = pLocal3;
-        tFrame1.tLocal8 = *(Object_1435F9930*)pArg4;
-        void* pLocal9 = sub_00000001435FA330(pArg1, pArg2, &tFrame1.tLocal8);
-        sub_0000000140867AD0(pLocal9, pLocal3);
+        void* l = first;
+        Object_1435F9930_13* r = (Object_1435F9930_13*)((char*)last - 4);
+        Object_1435F9930_3* i = (Object_1435F9930_3*)l;
+        Object_1435F9930_12* j = (Object_1435F9930_12*)r;
+        Object_1435F9930_7* p = (Object_1435F9930_7*)l;
+        void* q = r;
+        tFrame1.tLocal8 = *(Object_1435F9930*)comp;
+        void* pivot = sub_00000001435FA330(first, last, &tFrame1.tLocal8);
+        sub_0000000140867AD0(pivot, r);
         for (;;)
         {
-            while ((tFrame1.tLocal10 = *(Object_1435F9930*)pArg4, sub_00000001435F95C0(&tFrame1.tLocal10, pLocal4, pLocal3)))
+            while ((tFrame1.tLocal10 = *(Object_1435F9930*)comp, sub_00000001435F95C0(&tFrame1.tLocal10, i, r)))
             {
-                pLocal4 = (Object_1435F9930_3*)(&pLocal4->n04);
+                i = (Object_1435F9930_3*)(&i->n04);
             }
             do
             {
-                pLocal5 = (Object_1435F9930_12*)((char*)pLocal5 - 4);
-                tFrame1.tLocal11 = *(Object_1435F9930*)pArg4;
-            } while (sub_00000001435F95C0(&tFrame1.tLocal11, pLocal3, pLocal5) && pLocal5 != pLocal2);
-            if ((void*)pLocal4 >= pLocal5)
+                j = (Object_1435F9930_12*)((char*)j - 4);
+                tFrame1.tLocal11 = *(Object_1435F9930*)comp;
+            } while (sub_00000001435F95C0(&tFrame1.tLocal11, r, j) && j != l);
+            if ((void*)i >= j)
             {
                 break;
             }
-            sub_0000000140867AD0(pLocal4, pLocal5);
-            tFrame1.tLocal12 = *(Object_1435F9930*)pArg4;
-            if (!sub_00000001435F95C0(&tFrame1.tLocal12, pLocal4, pLocal3))
+            sub_0000000140867AD0(i, j);
+            tFrame1.tLocal12 = *(Object_1435F9930*)comp;
+            if (!sub_00000001435F95C0(&tFrame1.tLocal12, i, r))
             {
-                tFrame1.tLocal13 = *(Object_1435F9930*)pArg4;
-                if (!sub_00000001435F95C0(&tFrame1.tLocal13, pLocal3, pLocal4))
+                tFrame1.tLocal13 = *(Object_1435F9930*)comp;
+                if (!sub_00000001435F95C0(&tFrame1.tLocal13, r, i))
                 {
-                    void* pLocal14 = pLocal6;
-                    pLocal6 = (Object_1435F9930_7*)(&pLocal6->n04);
-                    sub_0000000140867AD0(pLocal14, pLocal4);
+                    void* pLocal14 = p;
+                    p = (Object_1435F9930_7*)(&p->n04);
+                    sub_0000000140867AD0(pLocal14, i);
                 }
             }
-            tFrame1.tLocal15 = *(Object_1435F9930*)pArg4;
-            if (!sub_00000001435F95C0(&tFrame1.tLocal15, pLocal3, pLocal5))
+            tFrame1.tLocal15 = *(Object_1435F9930*)comp;
+            if (!sub_00000001435F95C0(&tFrame1.tLocal15, r, j))
             {
-                tFrame1.tLocal16 = *(Object_1435F9930*)pArg4;
-                if (!sub_00000001435F95C0(&tFrame1.tLocal16, pLocal5, pLocal3))
+                tFrame1.tLocal16 = *(Object_1435F9930*)comp;
+                if (!sub_00000001435F95C0(&tFrame1.tLocal16, j, r))
                 {
-                    pLocal7 = (char*)pLocal7 - 4;
-                    sub_0000000140867AD0(pLocal5, pLocal7);
+                    q = (char*)q - 4;
+                    sub_0000000140867AD0(j, q);
                 }
             }
-            pLocal4 = (Object_1435F9930_3*)(&pLocal4->n04);
+            i = (Object_1435F9930_3*)(&i->n04);
         }
-        sub_0000000140867AD0(pLocal4, pLocal3);
-        pLocal5 = (Object_1435F9930_12*)((char*)pLocal4 - 4);
-        pLocal4 = (Object_1435F9930_3*)(&pLocal4->n04);
-        Object_1435F9930_10* pLocal17 = (Object_1435F9930_10*)pLocal2;
-        for (; (void*)(&pLocal17->n04) < pLocal6; pLocal17 = (Object_1435F9930_10*)(&pLocal17->n04), pLocal5 = (Object_1435F9930_12*)((char*)pLocal5 - 4))
+        sub_0000000140867AD0(i, r);
+        j = (Object_1435F9930_12*)((char*)i - 4);
+        i = (Object_1435F9930_3*)(&i->n04);
+        Object_1435F9930_10* pLocal17 = (Object_1435F9930_10*)l;
+        for (; (void*)(&pLocal17->n04) < p; pLocal17 = (Object_1435F9930_10*)(&pLocal17->n04), j = (Object_1435F9930_12*)((char*)j - 4))
         {
-            sub_0000000140867AD0(pLocal17, pLocal5);
+            sub_0000000140867AD0(pLocal17, j);
         }
-        void* pLocal18 = (char*)pLocal3 - 4;
-        for (; pLocal18 > pLocal7; pLocal18 = (char*)pLocal18 - 4, pLocal4 = (Object_1435F9930_3*)(&pLocal4->n04))
+        void* pLocal18 = (char*)r - 4;
+        for (; pLocal18 > q; pLocal18 = (char*)pLocal18 - 4, i = (Object_1435F9930_3*)(&i->n04))
         {
-            sub_0000000140867AD0(pLocal4, pLocal18);
+            sub_0000000140867AD0(i, pLocal18);
         }
-        pArg3 = (void*)((long long)pArg3 >> 1);
-        tFrame1.tLocal19 = *(Object_1435F9930*)pArg4;
-        sub_00000001435F9930(pLocal2, &pLocal5->n04, pArg3, &tFrame1.tLocal19);
-        pArg1 = pLocal4;
-        pArg2 = &pLocal3->n04;
+        limit = (void*)((long long)limit >> 1);
+        tFrame1.tLocal19 = *(Object_1435F9930*)comp;
+        sub_00000001435F9930(l, &j->n04, limit, &tFrame1.tLocal19);
+        first = i;
+        last = &r->n04;
     }
-    if ((long long)((char*)pArg2 - (char*)pArg1) >> 2 > 32)
+    if ((long long)((char*)last - (char*)first) >> 2 > 32)
     {
-        tFrame1.tLocal20 = *(Object_1435F9930*)pArg4;
-        sub_00000001435FA9C0(pArg1, pArg2, &tFrame1.tLocal20);
+        tFrame1.tLocal20 = *(Object_1435F9930*)comp;
+        sub_00000001435FA9C0(first, last, &tFrame1.tLocal20);
         return;
     }
-    if (pArg2 > pArg1)
+    if (last > first)
     {
-        tFrame1.tLocal21 = *(Object_1435F9930*)pArg4;
-        sub_00000001435FA000(pArg1, pArg2, &tFrame1.tLocal21);
+        tFrame1.tLocal21 = *(Object_1435F9930*)comp;
+        sub_00000001435FA000(first, last, &tFrame1.tLocal21);
     }
 }

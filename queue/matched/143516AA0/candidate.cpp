@@ -25,6 +25,7 @@ struct Interface_143516AA0
 };
 
 bool sub_0000000143517390(void*, void*);   // 0x0000000143517390
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000143518D00(void*, void*, unsigned char);   // 0x0000000143518D00
 void* sub_0000000143519730(void*);   // 0x0000000143519730
 void* sub_0000000143519AB0(void*);   // 0x0000000143519AB0
@@ -34,21 +35,21 @@ void* sub_0000000143519E20(void*);   // 0x0000000143519E20
 // 0x0000000143516AA0
 unsigned char sub_0000000143516AA0(Object_143516AA0* pArg1)
 {
-    unsigned char nLocal1 = 1;
-    void* pLocal2 = sub_0000000143519E20(&pArg1->n38);
+    unsigned char success = 1;
+    void* entryCount = sub_0000000143519E20(&pArg1->n38);
     Object_143516AA0_1 tLocal3 = {};
     sub_0000000143518D00(sub_0000000143519AB0(&pArg1->n38), &((Object_143516AA0_2*)sub_0000000143519B10(&pArg1->n38))->n00, tLocal3.n00);
-    unsigned long long nLocal4 = 0;
-    for (; (void*)nLocal4 < pLocal2; ++nLocal4)
+    unsigned long long index = 0;
+    for (; (void*)index < entryCount; ++index)
     {
-        if (!sub_0000000143517390(pArg1, (void*)nLocal4))
+        if (!sub_0000000143517390(pArg1, (void*)index))
         {
-            nLocal1 = 0;
+            success = 0;
         }
     }
     void* pLocal5;
     int nLocal6;
-    if (nLocal1 && (pLocal5 = sub_0000000143519730(pArg1), ((Interface_143516AA0*)pLocal5)->vf3()))
+    if (success && (pLocal5 = sub_0000000143519730(pArg1), ((Interface_143516AA0*)pLocal5)->vf3()))
     {
         nLocal6 = 1;
     }

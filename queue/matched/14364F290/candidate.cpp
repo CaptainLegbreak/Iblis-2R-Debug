@@ -21,61 +21,61 @@ struct Object_14364F290_2
 
 
 // 0x000000014364F290
-void sub_000000014364F290(Object_14364F290_2* pArg1, unsigned long long nArg2, Object_14364F290* pArg3, Object_14364F290_1* pArg4)
+void sub_000000014364F290(Object_14364F290_2* k, unsigned long long length, Object_14364F290* pc, Object_14364F290_1* pb)
 {
-    unsigned int nLocal1 = 0xDEADBEEF + (unsigned int)(nArg2 << 2) + pArg3->n00;
-    unsigned int nLocal2 = nLocal1;
-    unsigned int nLocal3 = nLocal2;
-    nLocal1 += pArg4->n00;
-    while (nArg2 > 3)
+    unsigned int c = 0xDEADBEEF + (unsigned int)(length << 2) + pc->n00;
+    unsigned int b = c;
+    unsigned int nLocal3 = b;
+    c += pb->n00;
+    while (length > 3)
     {
-        nLocal3 += ((int*)pArg1)[0];
-        nLocal2 += ((int*)pArg1)[1];
-        nLocal1 += ((int*)pArg1)[2];
-        nLocal3 -= nLocal1;
-        nLocal3 ^= nLocal1 << 4 | nLocal1 >> 28;
-        nLocal1 += nLocal2;
-        nLocal2 -= nLocal3;
-        nLocal2 ^= nLocal3 << 6 | nLocal3 >> 26;
-        nLocal3 += nLocal1;
-        nLocal1 -= nLocal2;
-        nLocal1 ^= nLocal2 << 8 | nLocal2 >> 24;
-        nLocal2 += nLocal3;
-        nLocal3 -= nLocal1;
-        nLocal3 ^= nLocal1 << 16 | nLocal1 >> 16;
-        nLocal1 += nLocal2;
-        nLocal2 -= nLocal3;
-        nLocal2 ^= nLocal3 << 19 | nLocal3 >> 13;
-        nLocal3 += nLocal1;
-        nLocal1 -= nLocal2;
-        nLocal1 ^= nLocal2 << 4 | nLocal2 >> 28;
-        nLocal2 += nLocal3;
-        nArg2 -= 3;
-        pArg1 = (Object_14364F290_2*)(&pArg1->n0C);
+        nLocal3 += ((int*)k)[0];
+        b += ((int*)k)[1];
+        c += ((int*)k)[2];
+        nLocal3 -= c;
+        nLocal3 ^= c << 4 | c >> 28;
+        c += b;
+        b -= nLocal3;
+        b ^= nLocal3 << 6 | nLocal3 >> 26;
+        nLocal3 += c;
+        c -= b;
+        c ^= b << 8 | b >> 24;
+        b += nLocal3;
+        nLocal3 -= c;
+        nLocal3 ^= c << 16 | c >> 16;
+        c += b;
+        b -= nLocal3;
+        b ^= nLocal3 << 19 | nLocal3 >> 13;
+        nLocal3 += c;
+        c -= b;
+        c ^= b << 4 | b >> 28;
+        b += nLocal3;
+        length -= 3;
+        k = (Object_14364F290_2*)(&k->n0C);
     }
-    switch ((long long)nArg2)
+    switch ((long long)length)
     {
     case 3:
-        nLocal1 += ((int*)pArg1)[2];
+        c += ((int*)k)[2];
     case 2:
-        nLocal2 += ((int*)pArg1)[1];
+        b += ((int*)k)[1];
     case 1:
-        nLocal3 += ((int*)pArg1)[0];
-        nLocal1 ^= nLocal2;
-        nLocal1 -= nLocal2 << 14 | nLocal2 >> 18;
-        nLocal3 ^= nLocal1;
-        nLocal3 -= nLocal1 << 11 | nLocal1 >> 21;
-        nLocal2 ^= nLocal3;
-        nLocal2 -= nLocal3 << 25 | nLocal3 >> 7;
-        nLocal1 ^= nLocal2;
-        nLocal1 -= nLocal2 << 16 | nLocal2 >> 16;
-        nLocal3 ^= nLocal1;
-        nLocal3 -= nLocal1 << 4 | nLocal1 >> 28;
-        nLocal2 ^= nLocal3;
-        nLocal2 -= nLocal3 << 14 | nLocal3 >> 18;
-        nLocal1 ^= nLocal2;
-        nLocal1 -= nLocal2 << 24 | nLocal2 >> 8;
+        nLocal3 += ((int*)k)[0];
+        c ^= b;
+        c -= b << 14 | b >> 18;
+        nLocal3 ^= c;
+        nLocal3 -= c << 11 | c >> 21;
+        b ^= nLocal3;
+        b -= nLocal3 << 25 | nLocal3 >> 7;
+        c ^= b;
+        c -= b << 16 | b >> 16;
+        nLocal3 ^= c;
+        nLocal3 -= c << 4 | c >> 28;
+        b ^= nLocal3;
+        b -= nLocal3 << 14 | nLocal3 >> 18;
+        c ^= b;
+        c -= b << 24 | b >> 8;
     }
-    pArg3->n00 = nLocal1;
-    pArg4->n00 = nLocal2;
+    pc->n00 = c;
+    pb->n00 = b;
 }

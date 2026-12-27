@@ -8,7 +8,7 @@ struct Object_1435B36A0
 };
 
 // 0x00000001435B36A0
-bool sub_00000001435B36A0(Object_1435B36A0* pArg1)
+bool sub_00000001435B36A0(Object_1435B36A0* ver)
 {
-    return pArg1->b15;
+    return ver->b15;
 }

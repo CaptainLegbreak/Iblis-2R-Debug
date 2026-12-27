@@ -19,22 +19,22 @@ struct Object_14351AAC0
 void* sub_0000000143519730(void*);   // 0x0000000143519730
 
 // 0x000000014351AAC0
-void* sub_000000014351AAC0(Object_14351AAC0_1* pArg1, long long nArg2, int nArg3)
+void* sub_000000014351AAC0(Object_14351AAC0_1* pArg1, long long distanceToMove, int seekMethod)
 {
-    long long nLocal1;
+    long long fileSize;
     Object_14351AAC0* pLocal2;
-    switch (nArg3)
+    switch (seekMethod)
     {
     case 0:
-        pArg1->n18 = nArg2;
+        pArg1->n18 = distanceToMove;
         break;
     case 1:
-        pArg1->n18 += nArg2;
+        pArg1->n18 += distanceToMove;
         break;
     case 2:
         pLocal2 = (Object_14351AAC0*)sub_0000000143519730(pArg1);
-        if (pLocal2->Slot4(&nLocal1))
-            pArg1->n18 = nLocal1 + nArg2;
+        if (pLocal2->Slot4(&fileSize))
+            pArg1->n18 = fileSize + distanceToMove;
     }
     return (void*)pArg1->n18;
 }

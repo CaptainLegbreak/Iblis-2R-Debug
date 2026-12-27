@@ -10,9 +10,9 @@ struct Object_14365B1F0
 void* sub_00000001403EE580(void*);   // 0x00000001403EE580
 
 // 0x000000014365B1F0
-void* sub_000000014365B1F0(void* pArg1, Object_14365B1F0* pArg2)
+void* sub_000000014365B1F0(void* pArg1, Object_14365B1F0* key)
 {
-    void* pLocal1 = sub_00000001403EE580(pArg2->p00);
-    void* pLocal2 = sub_00000001403EE580((void*)(unsigned long long)(unsigned int)pArg2->n08);
-    return (void*)((long long)pLocal1 ^ (0x9E3779B9LL + (long long)pLocal2) + ((long long)pLocal1 << 6) + ((unsigned long long)pLocal1 >> 2));
+    void* v0 = sub_00000001403EE580(key->p00);
+    void* v1 = sub_00000001403EE580((void*)(unsigned long long)(unsigned int)key->n08);
+    return (void*)((long long)v0 ^ (0x9E3779B9LL + (long long)v1) + ((long long)v0 << 6) + ((unsigned long long)v0 >> 2));
 }

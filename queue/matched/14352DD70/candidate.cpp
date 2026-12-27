@@ -12,12 +12,12 @@ struct Interface_14352DD70
 void* sub_0000000143532900(void*, unsigned int);   // 0x0000000143532900
 
 // 0x000000014352DD70
-void sub_000000014352DD70(void* pArg1, void* pArg2)
+void sub_000000014352DD70(void* pArg1, void* p)
 {
-    if (pArg2)
+    if (p)
     {
-        void* pLocal1 = pArg2;
-        sub_0000000143532900(pLocal1, 0);
-        ((Interface_14352DD70*)pArg1)->vf4(pLocal1);
+        void* q = p;
+        sub_0000000143532900(q, 0);
+        ((Interface_14352DD70*)pArg1)->vf4(q);
     }
 }
