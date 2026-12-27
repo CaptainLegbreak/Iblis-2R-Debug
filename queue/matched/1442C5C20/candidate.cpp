@@ -99,6 +99,9 @@ void* sub_00000001442C59D0(Object_1442C59D0*, Object_1442C58C0*, unsigned char, 
 void sub_00000001443BC980(Object_1443BC980_1*, Object_1443BC980*, int, int, int, int);   // 0x00000001443BC980
 void sub_00000001443C9740(Object_1443C9740_1*, Object_1443C9740_3*, int, int, void*, int, int);   // 0x00000001443C9740
 
+extern int ss_size_lookup[];   // 0x0000000148A32AB8
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x00000001442C5C20
 void sub_00000001442C5C20(Object_1442C5C20* pArg1, Object_1442C5C20_2* pArg2, int nArg3, int nArg4, void* pArg5, unsigned char nArg6, int nArg7, int nArg8)
 {
@@ -111,7 +114,7 @@ void sub_00000001442C5C20(Object_1442C5C20* pArg1, Object_1442C5C20_2* pArg2, in
     Object_1442C5C20_3* pLocal7 = (Object_1442C5C20_3*)sub_00000001442C59D0((Object_1442C59D0*)pLocal1, (Object_1442C58C0*)pArg2, nArg6, nArg3, nArg4, nLocal3, nLocal4, nLocal5, nLocal6, nArg7, nArg8);
     if (nArg6 >= 3 && (pLocal1->n180 || pLocal1->n184))
     {
-        unsigned char nLocal8 = ((unsigned char*)((short*)((int*)(void*)"" + ((unsigned int)nArg6)) + pLocal1->n180))[pLocal1->n184];
+        unsigned char nLocal8 = ((unsigned char*)((short*)(ss_size_lookup + ((unsigned int)nArg6)) + pLocal1->n180))[pLocal1->n184];
         if (nLocal8 == 13)
         {
             sub_00000001442AECE0((Object_1442AECE0*)pArg2->p260, 7, g_0000000149CAA9A8);

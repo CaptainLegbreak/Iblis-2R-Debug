@@ -23,8 +23,10 @@ struct Object_1443BE000_2
 };
 
 
+extern int g_0000000148A31450[];   // 0x0000000148A31450
+
 // 0x00000001443BE000
 bool sub_00000001443BE000(Object_1443BE000* pArg1, Object_1443BE000_2* pArg2)
 {
-    return *(bool*)&((unsigned char*)((short*)(&pArg1->aC00[(long long)pArg2->n04]) + (long long)(char)pArg2->a08[0]))[((int*)((void*)""))[pArg2->n01]];
+    return *(bool*)&((unsigned char*)((short*)(&pArg1->aC00[(long long)pArg2->n04]) + (long long)(char)pArg2->a08[0]))[g_0000000148A31450[pArg2->n01]];
 }

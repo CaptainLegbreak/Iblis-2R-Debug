@@ -36,6 +36,8 @@ struct Object_145344860_3
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 void* sub_000000014533DA20(void*);   // 0x000000014533DA20
 
+extern int g_00000001493FAD30[];   // 0x00000001493FAD30
+
 // 0x0000000145344860
 void sub_0000000145344860(Object_145344860_1* pArg1, int nArg2, Object_145344860* pArg3)
 {
@@ -45,7 +47,7 @@ void sub_0000000145344860(Object_145344860_1* pArg1, int nArg2, Object_145344860
     }
     nArg2 >= 0 && nArg2 < 28 || (_wassert(L"primeIndex >= 0 && primeIndex < (int32_t)(sizeof(PRIMES)/sizeof((PRIMES)[0]))", L"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\ICU_legacy\\5.8.1-src-revision-4\\noarch\\src\\common\\uhash.c", 219), 0);
     pArg1->n48 = *(unsigned char*)&nArg2;
-    pArg1->n34 = ((int*)((void*)"\r"))[nArg2];
+    pArg1->n34 = g_00000001493FAD30[nArg2];
     void* pLocal1 = sub_000000014533DA20((void*)((long long)pArg1->n34 * 24));
     pArg1->p00 = pLocal1;
     Object_145344860_3* pLocal2 = (Object_145344860_3*)pLocal1;

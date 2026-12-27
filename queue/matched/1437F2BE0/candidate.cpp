@@ -40,9 +40,13 @@ struct Object_1437F2BE0_2
 };
 
 int sub_00000001437F0DF0(void*, int);   // 0x00000001437F0DF0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001437F3900(Object_1437F3900*);   // 0x00000001437F3900
 void sub_00000001437F8EA0(DeflateState_140B5EFB0*);   // 0x00000001437F8EA0
 extern "C" void* memset(void*, int, unsigned long long);
+
+extern Object_1437F2BE0_1 g_000000014827A860[];   // 0x000000014827A860
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001437F2BE0
 int sub_00000001437F2BE0(Object_1437F2BE0* pArg1, int nArg2, int nArg3)
@@ -60,8 +64,8 @@ int sub_00000001437F2BE0(Object_1437F2BE0* pArg1, int nArg2, int nArg3)
     {
         return -2;
     }
-    void* pLocal3 = ((Object_1437F2BE0_1*)((void*)""))[pLocal2->nAC].p08;
-    if ((nArg3 != pLocal2->nB0 || pLocal3 != ((Object_1437F2BE0_1*)((void*)""))[nArg2].p08) && pLocal2->n1718)
+    void* pLocal3 = g_000000014827A860[pLocal2->nAC].p08;
+    if ((nArg3 != pLocal2->nB0 || pLocal3 != g_000000014827A860[nArg2].p08) && pLocal2->n1718)
     {
         int nLocal1 = sub_00000001437F0DF0(pArg1, 5);
         if (nLocal1 == -2)
@@ -89,10 +93,10 @@ int sub_00000001437F2BE0(Object_1437F2BE0* pArg1, int nArg2, int nArg3)
             pLocal2->n1708 = 0;
         }
         pLocal2->nAC = nArg2;
-        pLocal2->nA8 = ((Object_1437F2BE0_1*)((void*)""))[nArg2].n02;
-        pLocal2->nB4 = ((Object_1437F2BE0_1*)((void*)""))[nArg2].n00;
-        pLocal2->nB8 = ((Object_1437F2BE0_1*)((void*)""))[nArg2].n04;
-        pLocal2->nA4 = ((Object_1437F2BE0_1*)((void*)""))[nArg2].n06;
+        pLocal2->nA8 = g_000000014827A860[nArg2].n02;
+        pLocal2->nB4 = g_000000014827A860[nArg2].n00;
+        pLocal2->nB8 = g_000000014827A860[nArg2].n04;
+        pLocal2->nA4 = g_000000014827A860[nArg2].n06;
     }
     pLocal2->nB0 = nArg3;
     return 0;

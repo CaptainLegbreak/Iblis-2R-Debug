@@ -149,7 +149,8 @@ extern char g_00000001482693C8[];   // 0x00000001482693C8
 extern char g_00000001482693CC[];   // 0x00000001482693CC
 extern char g_00000001482693D4[];   // 0x00000001482693D4
 extern char g_00000001482693D8[];   // 0x00000001482693D8
-extern char g_00000001482693DC[];   // 0x00000001482693DC
+extern char g_error_bad_alloc[];   // 0x00000001482693DC
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001437232B0(void*);   // 0x00000001437232B0
 
 stdext::bad_alloc Made_1437216F0();   // 0x00000001437216F0
@@ -169,10 +170,14 @@ winrt::hresult_illegal_delegate_assignment Made_143721DC0(unsigned char);   // 0
 winrt::hresult_canceled Made_1437218A0(unsigned char);   // 0x00000001437218A0
 winrt::hresult_error Made_143721AE0(int, unsigned char);   // 0x0000000143721AE0
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
+extern char g_00000001482693B8[];   // 0x00000001482693B8
+// iblis: differs the types here are placeholders, and the code is the same
+extern char g_00000001482693D0[];   // 0x00000001482693D0
+
 // 0x0000000143725910
 void sub_0000000143725910(int nArg1)
 {
-    if (sub_00000001437232B0(&nArg1) == sub_00000001437232B0(g_00000001482693DC))
+    if (sub_00000001437232B0(&nArg1) == sub_00000001437232B0(g_error_bad_alloc))
     {
         throw Made_1437216F0();
     }
@@ -188,7 +193,7 @@ void sub_0000000143725910(int nArg1)
     {
         throw Made_143722030(g_00000001482692DA);
     }
-    if (sub_00000001437232B0(&nArg1) == sub_00000001437232B0((void*)"W"))
+    if (sub_00000001437232B0(&nArg1) == sub_00000001437232B0(g_00000001482693B8))
     {
         throw Made_143721F50(g_00000001482692DA);
     }
@@ -212,7 +217,7 @@ void sub_0000000143725910(int nArg1)
     {
         throw Made_143721E30(g_00000001482692DA);
     }
-    if (sub_00000001437232B0(&nArg1) == sub_00000001437232B0((void*)"\r"))
+    if (sub_00000001437232B0(&nArg1) == sub_00000001437232B0(g_00000001482693D0))
     {
         throw Made_143721EA0(g_00000001482692DA);
     }

@@ -28,7 +28,10 @@ extern "C" void* memset(void*, int, unsigned long long);
 int sub_0000000143B98930(void*);   // 0x0000000143B98930
 void sub_0000000143B9BAE0(Object_143B9BAE0*);   // 0x0000000143B9BAE0
 int sub_0000000143B9BBF0(void*, void*);   // 0x0000000143B9BBF0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000143B9BE90(Object_143B9BE90*, int);   // 0x0000000143B9BE90
+
+extern unsigned char g_00000001484178C0[];   // 0x00000001484178C0
 
 // 0x0000000143B9C0C0
 int sub_0000000143B9C0C0(Object_143B9C0C0* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, int nArg6, void* pArg7)
@@ -64,7 +67,7 @@ int sub_0000000143B9C0C0(Object_143B9C0C0* pArg1, void* pArg2, void* pArg3, void
             nLocal7 = nLocal6 & 15;
             pArg1->n4820 = ((Object_143B9C0C0_2*)((Object_143B9C0C0_2*)pArg1))->n4820 << nLocal7;
             pArg1->n4824 -= nLocal7;
-            unsigned int nLocal9 = ((unsigned char*)((void*)""))[nLocal4];
+            unsigned int nLocal9 = g_00000001484178C0[nLocal4];
             ++nLocal4;
             nLocal10 = nLocal9;
             ((unsigned short*)pArg2)[nLocal10] = (unsigned short)((nLocal6 >> 8) * ((unsigned short*)pArg7)[nLocal10]);
@@ -87,7 +90,7 @@ int sub_0000000143B9C0C0(Object_143B9C0C0* pArg1, void* pArg2, void* pArg3, void
             continue;
         }
         nLocal4 += nLocal6;
-        unsigned int nLocal12 = ((unsigned char*)((void*)""))[nLocal4];
+        unsigned int nLocal12 = g_00000001484178C0[nLocal4];
         ++nLocal4;
         nLocal10 = nLocal12;
         ((unsigned short*)pArg2)[nLocal10] = (unsigned short)(sub_0000000143B9BE90((Object_143B9BE90*)pArg1, nLocal7) * ((unsigned short*)pArg7)[nLocal10]);

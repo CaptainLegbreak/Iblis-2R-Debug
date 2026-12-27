@@ -57,22 +57,22 @@ bool sub_000000014378B1E0(Object_14378B1E0_3* pArg1, Object_14378B1E0_2* pArg2, 
     pArg6->n00 = ((unsigned int)(*(int*)((char*)&tLocal2 + 4)) >> 31 & 1) != 0 ? 1 : 0;
     if (nLocal1 == 2)
     {
-        pArg9->n00 = nArg3 ? sub_000000014375A500((void**)pArg8, (void*)"nan", (void*)"n", (void*)"n", (void*)"n") : sub_000000014375A500((void**)pArg8, (void*)"NAN", (void*)"N", (void*)"N", (void*)"N");
+        pArg9->n00 = nArg3 ? sub_000000014375A500((void**)pArg8, (void*)"nan", (void*)L"nan", (void*)L"nan", (void*)"n") : sub_000000014375A500((void**)pArg8, (void*)"NAN", (void*)L"NAN", (void*)L"NAN", (void*)"N");
         return true;
     }
     if (nLocal1 == 3)
     {
-        pArg9->n00 = nArg3 ? sub_000000014375A590((void**)pArg8, (void*)"nan(snan)", (void*)"n", (void*)"n", (void*)"n") : sub_000000014375A590((void**)pArg8, (void*)"NAN(SNAN)", (void*)"N", (void*)"N", (void*)"N");
+        pArg9->n00 = nArg3 ? sub_000000014375A590((void**)pArg8, (void*)"nan(snan)", (void*)L"nan(snan)", (void*)L"nan(snan)", (void*)"n") : sub_000000014375A590((void**)pArg8, (void*)"NAN(SNAN)", (void*)L"NAN(SNAN)", (void*)L"NAN(SNAN)", (void*)"N");
         return true;
     }
     if (nLocal1 == 4)
     {
-        pArg9->n00 = nArg3 ? sub_000000014375A560((void**)pArg8, (void*)"nan(ind)", (void*)"n", (void*)"n", (void*)"n") : sub_000000014375A560((void**)pArg8, (void*)"NAN(IND)", (void*)"N", (void*)"N", (void*)"N");
+        pArg9->n00 = nArg3 ? sub_000000014375A560((void**)pArg8, (void*)"nan(ind)", (void*)L"nan(ind)", (void*)L"nan(ind)", (void*)"n") : sub_000000014375A560((void**)pArg8, (void*)"NAN(IND)", (void*)L"NAN(IND)", (void*)L"NAN(IND)", (void*)"N");
         return true;
     }
     if (nLocal1 == 1)
     {
-        pArg9->n00 = nArg3 ? sub_000000014375A500((void**)pArg8, (void*)"inf", (void*)"i", (void*)"i", (void*)"i") : sub_000000014375A500((void**)pArg8, (void*)"INF", (void*)"I", (void*)"I", (void*)"I");
+        pArg9->n00 = nArg3 ? sub_000000014375A500((void**)pArg8, (void*)"inf", (void*)L"inf", (void*)L"inf", (void*)"i") : sub_000000014375A500((void**)pArg8, (void*)"INF", (void*)L"INF", (void*)L"INF", (void*)"I");
         return true;
     }
     if (pArg6->n00)

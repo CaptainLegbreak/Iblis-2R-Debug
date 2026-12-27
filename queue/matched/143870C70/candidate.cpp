@@ -2,8 +2,10 @@
 
 
 
+extern unsigned short g_00000001483455B0[];   // 0x00000001483455B0
+
 // 0x0000000143870C70
 int sub_0000000143870C70(void* pArg1, unsigned short nArg2)
 {
-    return ((unsigned short*)((void*)""))[nArg2 & 255] + ((unsigned short*)((void*)""))[nArg2 >> 8];
+    return g_00000001483455B0[nArg2 & 255] + g_00000001483455B0[nArg2 >> 8];
 }

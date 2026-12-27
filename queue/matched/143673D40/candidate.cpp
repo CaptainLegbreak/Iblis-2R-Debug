@@ -16,6 +16,8 @@ struct Object_143673D40_1
 };
 
 
+extern long long g_0000000148247B50[];   // 0x0000000148247B50
+
 // 0x0000000143673D40
 void sub_0000000143673D40(Object_143673D40* pArg1, int nArg2)
 {
@@ -32,7 +34,7 @@ void sub_0000000143673D40(Object_143673D40* pArg1, int nArg2)
         } while (false);
         --pArg1->pD8->n1C;
     }
-    if (((long long*)((void*)""))[nArg2])
+    if (g_0000000148247B50[nArg2])
     {
         ((void (*)(void*))((void*)((long long*)((void*)""))[nArg2]))(pArg1);
     }

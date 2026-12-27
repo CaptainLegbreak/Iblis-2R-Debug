@@ -37,6 +37,8 @@ int sub_0000000143B9BE90(Object_143B9BE90*, int);   // 0x0000000143B9BE90
 int sub_0000000143B9BF90(Object_143B9BF90*, int);   // 0x0000000143B9BF90
 int sub_0000000143B9C040(Object_143B9C040*);   // 0x0000000143B9C040
 
+extern unsigned char g_00000001484178C0[];   // 0x00000001484178C0
+
 // 0x0000000143B9C540
 int sub_0000000143B9C540(Object_143B9C540* pArg1, void* pArg2, void* pArg3, void* pArg4)
 {
@@ -70,7 +72,7 @@ int sub_0000000143B9C540(Object_143B9C540* pArg1, void* pArg2, void* pArg3, void
                 nLocal5 = nLocal4 & 15;
                 pArg1->n4820 <<= nLocal5;
                 pArg1->n4824 -= nLocal5;
-                unsigned int nLocal6 = ((unsigned char*)((void*)""))[nLocal2];
+                unsigned int nLocal6 = g_00000001484178C0[nLocal2];
                 ++nLocal2;
                 nLocal7 = nLocal6;
                 ((unsigned short*)pArg2)[nLocal7] = (unsigned short)(nLocal4 >> 8 << nLocal1);
@@ -101,7 +103,7 @@ int sub_0000000143B9C540(Object_143B9C540* pArg1, void* pArg2, void* pArg3, void
                 continue;
             }
             nLocal2 += nLocal4;
-            unsigned int nLocal11 = ((unsigned char*)((void*)""))[nLocal2];
+            unsigned int nLocal11 = g_00000001484178C0[nLocal2];
             ++nLocal2;
             nLocal7 = nLocal11;
             ((unsigned short*)pArg2)[nLocal7] = (unsigned short)(sub_0000000143B9BE90((Object_143B9BE90*)pArg1, nLocal5) << nLocal1);
@@ -116,7 +118,7 @@ int sub_0000000143B9C540(Object_143B9C540* pArg1, void* pArg2, void* pArg3, void
             nLocal2 = pArg1->n4834;
             for (; nLocal2 <= pArg1->n4838; ++nLocal2)
             {
-                Object_143B9C540_1* pLocal13 = (Object_143B9C540_1*)((short*)pArg2 + ((unsigned int)((unsigned char*)((void*)""))[nLocal2]));
+                Object_143B9C540_1* pLocal13 = (Object_143B9C540_1*)((short*)pArg2 + ((unsigned int)g_00000001484178C0[nLocal2]));
                 if (pLocal13->n00 && sub_0000000143B9C040((Object_143B9C040*)pArg1) && !(pLocal13->n00 & nLocal12))
                 {
                     if (pLocal13->n00 > 0)
@@ -173,7 +175,7 @@ int sub_0000000143B9C540(Object_143B9C540* pArg1, void* pArg2, void* pArg3, void
                 }
                 while (nLocal2 <= pArg1->n4838)
                 {
-                    void* pLocal19 = (short*)pArg2 + ((unsigned int)((unsigned char*)((void*)""))[nLocal2]);
+                    void* pLocal19 = (short*)pArg2 + ((unsigned int)g_00000001484178C0[nLocal2]);
                     ++nLocal2;
                     Object_143B9C540_2* pLocal20 = (Object_143B9C540_2*)pLocal19;
                     if (pLocal20->n00)

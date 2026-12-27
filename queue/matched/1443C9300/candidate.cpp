@@ -29,10 +29,12 @@ struct Object_1443C9300_3
 };
 
 
+extern unsigned char max_txsize_lookup[];   // 0x0000000148A32AA0
+
 // 0x00000001443C9300
 int sub_00000001443C9300(Object_1443C9300_1* pArg1)
 {
-    int nLocal1 = ((unsigned char*)((void*)""))[((Object_1443C9300*)((long long*)pArg1->p1A8)[0])->n00];
+    int nLocal1 = max_txsize_lookup[((Object_1443C9300*)((long long*)pArg1->p1A8)[0])->n00];
     Object_1443C9300_2* pLocal2 = (Object_1443C9300_2*)pArg1->p1B8;
     Object_1443C9300_3* pLocal3 = (Object_1443C9300_3*)pArg1->p1B0;
     int nLocal4 = pLocal2 != 0;

@@ -119,6 +119,8 @@ int sub_00000001444E6220(void*);   // 0x00000001444E6220
 int sub_00000001444E6280(void*);   // 0x00000001444E6280
 void* sub_00000001444E6DE0(void*, unsigned char);   // 0x00000001444E6DE0
 
+extern int g_0000000148A49428[];   // 0x0000000148A49428
+
 // 0x00000001444E7B30
 void sub_00000001444E7B30(Object_1444E7B30* pArg1, Object_1444E7B30_2* pArg2, int nArg3, int nArg4)
 {
@@ -157,7 +159,7 @@ void sub_00000001444E7B30(Object_1444E7B30* pArg1, Object_1444E7B30_2* pArg2, in
             for (; nLocal4 <= 3; ++nLocal4)
             {
                 void* pLocal5 = sub_00000001444E6DE0(pArg1, (unsigned char)nLocal4);
-                if (pLocal5 && pArg1->nB21B0 & ((int*)((void*)""))[(long long)nLocal4])
+                if (pLocal5 && pArg1->nB21B0 & g_0000000148A49428[(long long)nLocal4])
                 {
                     void* pLocal6 = &pLocal1->a1F0[nLocal4 - 1];
                     if (sub_00000001444E6220(pLocal6))

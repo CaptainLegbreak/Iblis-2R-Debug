@@ -77,10 +77,16 @@ void sub_00000001443B82A0(void*, void*, int, int);   // 0x00000001443B82A0
 void sub_00000001443B8320(void*, void*, int, int);   // 0x00000001443B8320
 void sub_00000001443B83A0(void*, void*, int, int);   // 0x00000001443B83A0
 int sub_00000001444A3F30(unsigned char, unsigned char);   // 0x00000001444A3F30
-int sub_00000001444A4390(void*, int, int, unsigned char, int);   // 0x00000001444A4390
+int vp9_optimize_b(void*, int, int, unsigned char, int);   // 0x00000001444A4390
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001444A5F20(void*, int, int, int, int, unsigned char, unsigned char);   // 0x00000001444A5F20
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001444A64C0(void*, int, int, int, int, unsigned char, unsigned char);   // 0x00000001444A64C0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001444A68E0(void*, int, int, int, int, unsigned char, unsigned char);   // 0x00000001444A68E0
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern unsigned char max_txsize_lookup[];   // 0x0000000148A32AA0
 
 // 0x00000001444A8270
 void sub_00000001444A8270(int nArg1, int nArg2, int nArg3, int nArg4, unsigned char nArg5, unsigned char nArg6, void* pArg7)
@@ -119,7 +125,7 @@ void sub_00000001444A8270(int nArg1, int nArg2, int nArg3, int nArg4, unsigned c
         }
         else
         {
-            if (((unsigned char*)((void*)""))[(unsigned int)nArg5] == nArg6)
+            if (max_txsize_lookup[(unsigned int)nArg5] == nArg6)
             {
                 int nLocal10 = (nArg2 >> (nArg6 << 1)) + nArg1 * 4;
                 if (!pLocal2->a140E8[nLocal10])
@@ -151,7 +157,7 @@ void sub_00000001444A8270(int nArg1, int nArg2, int nArg3, int nArg4, unsigned c
     {
         int nLocal11 = sub_00000001444A3F30(pLocal8->n00, pLocal9->n00);
         int nLocal12;
-        if (sub_00000001444A4390(pLocal2, nArg1, nArg2, nArg6, nLocal11) > 0)
+        if (vp9_optimize_b(pLocal2, nArg1, nArg2, nArg6, nLocal11) > 0)
         {
             nLocal12 = 1;
         }

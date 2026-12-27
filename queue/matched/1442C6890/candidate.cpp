@@ -30,8 +30,13 @@ struct Object_1442C6890_3
 
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 void sub_00000001442C5C20(void*, void*, int, int, void*, unsigned char, int, int);   // 0x00000001442C5C20
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001442C6670(void*, int, int, unsigned char, int);   // 0x00000001442C6670
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001442C6710(Object_1442C2540_1*, int, int, void*, int, int, int);   // 0x00000001442C6710
+
+extern Object_1442C6890_2 subsize_lookup[];   // 0x0000000148A32A68
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001442C6890
 void sub_00000001442C6890(Object_1442C6890* pArg1, Object_1442C6890_3* pArg2, int nArg3, int nArg4, void* pArg5, unsigned char nArg6, int nArg7)
@@ -47,7 +52,7 @@ void sub_00000001442C6890(Object_1442C6890* pArg1, Object_1442C6890_3* pArg2, in
         return;
     }
     int nLocal7 = sub_00000001442C6710((Object_1442C2540_1*)pArg2, nArg3, nArg4, pArg5, nLocal5, nLocal6, nLocal3);
-    unsigned char nLocal8 = ((unsigned char*)((Object_1442C6890_2*)(void*)"" + nLocal7))[nArg6];
+    unsigned char nLocal8 = ((unsigned char*)(subsize_lookup + nLocal7))[nArg6];
     if (!nLocal4)
     {
         pArg2->n180 = (unsigned char)(1 >> ((nLocal7 & 2) != 0));

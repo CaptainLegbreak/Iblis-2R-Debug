@@ -47,6 +47,11 @@ void read_char_range(compiler_common*, unsigned int, unsigned int, int);   // 0x
 int check_class_ranges(compiler_common*, unsigned char const*, int, int, jump_list**);   // 0x0000000144F82030
 unsigned char* compile_char1_matchingpath(compiler_common*, unsigned char, unsigned char*, jump_list**, int);   // 0x0000000144F85CA0
 
+extern char _pcre_ucd_records[];   // 0x000000014935F330
+// iblis: differs the types here are placeholders, and the code is the same
+extern char _pcre_ucd_stage1[];   // 0x00000001493609B0
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x0000000144F88160
 void sub_0000000144F88160(Object_144F88160* pArg1, long long nArg2, void* pArg3)
 {
@@ -364,7 +369,7 @@ void sub_0000000144F88160(Object_144F88160* pArg1, long long nArg2, void* pArg3)
             sub_0000000144F6BFC0((sljit_compiler*)pLocal1, 32, 5, 0, 1, 0);
         }
         sljit_emit_op2((sljit_compiler*)pLocal1, 105, 3, 0, 1, 0, 64, 7);
-        sub_0000000144F6BFC0((sljit_compiler*)pLocal1, 33, 3, 0, 131, (long long)"");
+        sub_0000000144F6BFC0((sljit_compiler*)pLocal1, 33, 3, 0, 131, (long long)_pcre_ucd_stage1);
         sljit_emit_op2((sljit_compiler*)pLocal1, 101, 1, 0, 1, 0, 64, 127);
         sljit_emit_op2((sljit_compiler*)pLocal1, 104, 3, 0, 3, 0, 64, 7);
         sljit_emit_op2((sljit_compiler*)pLocal1, 96, 1, 0, 1, 0, 3, 0);
@@ -372,7 +377,7 @@ void sub_0000000144F88160(Object_144F88160* pArg1, long long nArg2, void* pArg3)
         sub_0000000144F6BFC0((sljit_compiler*)pLocal1, 35, 3, 0, 387, 1);
         if (nLocal9)
         {
-            sub_0000000144F6BFC0((sljit_compiler*)pLocal1, 32, 1, 0, 64, (long long)"\t");
+            sub_0000000144F6BFC0((sljit_compiler*)pLocal1, 32, 1, 0, 64, (long long)_pcre_ucd_records);
             sub_0000000144F6BFC0((sljit_compiler*)pLocal1, 33, 1, 0, 897, 3);
             nLocal13 = nArg2;
             while (((Object_144F88160_1*)nArg2)->n00)
@@ -535,13 +540,13 @@ void sub_0000000144F88160(Object_144F88160* pArg1, long long nArg2, void* pArg3)
         {
             if (!nLocal10)
             {
-                sub_0000000144F6BFC0((sljit_compiler*)pLocal1, 32, 1, 0, 64, (long long)((char*)(void*)"\t" + 1));
+                sub_0000000144F6BFC0((sljit_compiler*)pLocal1, 32, 1, 0, 64, (long long)(_pcre_ucd_records + 1));
                 sub_0000000144F6BFC0((sljit_compiler*)pLocal1, 33, 1, 0, 897, 3);
             }
             else
             {
                 sljit_emit_op2((sljit_compiler*)pLocal1, 104, 3, 0, 3, 0, 64, 3);
-                sub_0000000144F6BFC0((sljit_compiler*)pLocal1, 33, 5, 0, 131, (long long)((char*)(void*)"\t" + 1));
+                sub_0000000144F6BFC0((sljit_compiler*)pLocal1, 33, 5, 0, 131, (long long)(_pcre_ucd_records + 1));
                 nLocal12 = 5;
             }
         }

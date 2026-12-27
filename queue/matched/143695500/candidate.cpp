@@ -21,6 +21,8 @@ struct Object_143695500_1
 void sub_0000000143672BE0(Object_143672BE0*, unsigned char);   // 0x0000000143672BE0
 extern "C" unsigned long long fwrite(const void*, unsigned long long, unsigned long long, void*);
 
+extern Object_143695500_1 g_0000000148248110[];   // 0x0000000148248110
+
 // 0x0000000143695500
 int sub_0000000143695500(Object_143695500* pArg1, int nArg2, void* pArg3, void* pArg4)
 {
@@ -40,7 +42,7 @@ int sub_0000000143695500(Object_143695500* pArg1, int nArg2, void* pArg3, void* 
             case 0:
             case 1:
             case 2:
-                fwrite((Object_143695500_1*)(void*)"* " + nArg2, 2, 1, pArg1->p1D8);
+                fwrite(g_0000000148248110 + nArg2, 2, 1, pArg1->p1D8);
                 fwrite(pArg3, (unsigned long long)pArg4, 1, pArg1->p1D8);
             }
         }

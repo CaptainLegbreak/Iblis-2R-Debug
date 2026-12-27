@@ -112,10 +112,13 @@ struct Object_144485FF0_19
 
 extern char g_0000000148A38CE8[];   // 0x0000000148A38CE8
 extern char g_0000000148A39120[];   // 0x0000000148A39120
-extern char g_0000000148A392C0[];   // 0x0000000148A392C0
+extern char vp8_coef_update_probs[];   // 0x0000000148A392C0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000144485EA0(void*, void*);   // 0x0000000144485EA0
 int sub_0000000144485F60(void*, unsigned char, unsigned char, unsigned char);   // 0x0000000144485F60
 void sub_00000001444FBC90(int, void*, void*, unsigned char*, void**, void*, int, int);   // 0x00000001444FBC90
+
+extern Object_144485FF0_5 g_0000000148A42E70[];   // 0x0000000148A42E70
 
 // 0x0000000144485FF0
 int sub_0000000144485FF0(Object_144485FF0* pArg1)
@@ -134,7 +137,7 @@ int sub_0000000144485FF0(Object_144485FF0* pArg1)
             void* pLocal6 = (Object_144485FF0_1*)(&pLocal1->a242C[nLocal3]) + nLocal4;
             if (!pArg1->n1B344)
             {
-                pLocal6 = (Object_144485FF0_4*)((Object_144485FF0_5*)(void*)"" + nLocal3) + nLocal4;
+                pLocal6 = (Object_144485FF0_4*)(g_0000000148A42E70 + nLocal3) + nLocal4;
             }
             sub_0000000144485EA0(pLocal6, &tLocal7);
             do
@@ -146,7 +149,7 @@ int sub_0000000144485FF0(Object_144485FF0* pArg1)
                     void* pLocal9 = (void**)((Object_144485FF0_10*)((Object_144485FF0_11*)(&pArg1->a21970[nLocal3]) + nLocal4) + nLocal5) + nLocal8;
                     unsigned char nLocal10 = ((unsigned char*)((Object_144485FF0_7*)((Object_144485FF0_8*)(&pArg1->a21130[nLocal3]) + nLocal4) + nLocal5))[nLocal8];
                     unsigned char nLocal11 = ((unsigned char*)((Object_144485FF0_13*)((Object_144485FF0_14*)(&pArg1->a1C575[nLocal3]) + nLocal4) + nLocal5))[nLocal8];
-                    unsigned char nLocal12 = ((unsigned char*)((Object_144485FF0_16*)((Object_144485FF0_17*)((Object_144485FF0_18*)g_0000000148A392C0 + nLocal3) + nLocal4) + nLocal5))[nLocal8];
+                    unsigned char nLocal12 = ((unsigned char*)((Object_144485FF0_16*)((Object_144485FF0_17*)((Object_144485FF0_18*)vp8_coef_update_probs + nLocal3) + nLocal4) + nLocal5))[nLocal8];
                     int nLocal13 = sub_0000000144485F60(pLocal9, nLocal11, nLocal10, nLocal12);
                     if (pArg1->n1B344 || (!pArg1->n1B344 && nLocal10 != nLocal11))
                     {

@@ -20,8 +20,12 @@ struct Object_144F7AD00_2
     int n04;                            // 0x04
 };
 
-extern unsigned char g_000000014935DF20[];   // 0x000000014935DF20
+extern unsigned char _pcre_utf8_table4[];   // 0x000000014935DF20
 int sub_0000000144F794C0(int);   // 0x0000000144F794C0
+
+extern Object_144F7AD00_2 _pcre_ucd_records[];   // 0x000000014935F330
+// iblis: differs the types here are placeholders, and the code is the same
+extern unsigned char _pcre_ucd_stage1[];   // 0x00000001493609B0
 
 // 0x0000000144F7AD00
 unsigned int sub_0000000144F7AD00(Object_144F7AD00* pArg1, Object_144F7AD00_1* pArg2)
@@ -69,8 +73,8 @@ unsigned int sub_0000000144F7AD00(Object_144F7AD00* pArg1, Object_144F7AD00_1* p
         }
         else
         {
-            int nLocal3 = ((unsigned char*)((void*)""))[nLocal1 / 128] * 128;
-            nLocal2 = nLocal1 + ((Object_144F7AD00_2*)((void*)"\t"))[(unsigned int)((unsigned short*)((void*)""))[nLocal3 + nLocal1 % 128]].n04;
+            int nLocal3 = _pcre_ucd_stage1[nLocal1 / 128] * 128;
+            nLocal2 = nLocal1 + _pcre_ucd_records[(unsigned int)((unsigned short*)((void*)""))[nLocal3 + nLocal1 % 128]].n04;
         }
     }
     else
@@ -92,7 +96,7 @@ unsigned int sub_0000000144F7AD00(Object_144F7AD00* pArg1, Object_144F7AD00_1* p
     }
     if (pArg1->n1AC && (unsigned int)nLocal1 > 127)
     {
-        int nLocal5 = ((unsigned char*)g_000000014935DF20)[pArg2->n00 & 63];
+        int nLocal5 = ((unsigned char*)_pcre_utf8_table4)[pArg2->n00 & 63];
         while (!(nLocal4 & 63))
         {
             --nLocal5;

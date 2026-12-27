@@ -145,8 +145,16 @@ struct Object_1443E9C80_24
     long long _unk0x00[6];
 };
 
-extern Object_1442D7110_4* g_0000000148A3F9D8;   // 0x0000000148A3F9D8
+extern Object_1442D7110_4* vp8_dct_value_tokens_ptr;   // 0x0000000148A3F9D8
+// iblis: differs the types here are placeholders, and the code is the same
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
+
+extern unsigned char vp8_block2above[];   // 0x0000000148A38B50
+extern unsigned char vp8_coef_bands[];   // 0x0000000148A392A0
+// iblis: differs the types here are placeholders, and the code is the same
+extern unsigned char vp8_prev_token_class[];   // 0x0000000148A392B0
+// iblis: differs the types here are placeholders, and the code is the same
+extern int vp8_default_zig_zag1d[];   // 0x0000000148A396E0
 
 // 0x00000001443E9C80
 void sub_00000001443E9C80(Object_1443E9C80* pArg1, Object_1443E9C80_1* pArg2, int nArg3, Object_1443E9C80_10* pArg4)
@@ -169,7 +177,7 @@ void sub_00000001443E9C80(Object_1443E9C80* pArg1, Object_1443E9C80_1* pArg2, in
     for (; nLocal4 < 16; ++nLocal4, pLocal3 = (Object_1443E9C80_3*)(&pLocal3->n38))
     {
         int nLocal5 = pLocal3->p28->n00;
-        nLocal6 = ((unsigned char*)((void*)""))[nLocal4];
+        nLocal6 = vp8_block2above[nLocal4];
         nLocal7 = ((unsigned char*)((void*)""))[nLocal4];
         pLocal8 = pLocal3->p00;
         pLocal9 = (Object_1443E9C80_5*)((char*)pLocal1->pF50 + nLocal6);
@@ -189,33 +197,33 @@ void sub_00000001443E9C80(Object_1443E9C80* pArg1, Object_1443E9C80_1* pArg2, in
             continue;
         }
         nLocal13 = (short)((unsigned short*)pLocal8)[nLocal12];
-        pLocal2->n08 = ((Object_1443E9C80_15*)g_0000000148A3F9D8)->a00[nLocal13].n02;
-        nLocal14 = ((Object_1443E9C80_15*)g_0000000148A3F9D8)->a00[nLocal13].n00;
+        pLocal2->n08 = ((Object_1443E9C80_15*)vp8_dct_value_tokens_ptr)->a00[nLocal13].n02;
+        nLocal14 = ((Object_1443E9C80_15*)vp8_dct_value_tokens_ptr)->a00[nLocal13].n00;
         pLocal2->n0A = *(unsigned char*)((char*)&nLocal14 + 0);
         pLocal2->p00 = (Object_1443E9C80_8*)((Object_1443E9C80_9*)(&pArg4->a1C575[nArg3]) + nLocal12) + nLocal11;
         pLocal2->n0B = 0;
         ++((int*)((Object_1443E9C80_12*)((Object_1443E9C80_13*)(&pArg1->a242C[nArg3]) + nLocal12) + nLocal11))[nLocal14];
-        nLocal11 = ((unsigned char*)((void*)""))[nLocal14];
+        nLocal11 = vp8_prev_token_class[nLocal14];
         pLocal2 = (Object_1443E9C80_7*)(&pLocal2->n10);
         ++nLocal12;
         nLocal5 <= 16 || (_wassert(L"eob <= 16", L"D:\\jenkins\\workspace\\diablo2_pipeline\\contrib\\vpx\\vp8\\encoder\\tokenize.c", 240), 0);
         for (; nLocal12 < nLocal5; ++nLocal12)
         {
-            nLocal15 = ((int*)((void*)""))[nLocal12];
-            nLocal16 = ((unsigned char*)((void*)""))[nLocal12];
+            nLocal15 = vp8_default_zig_zag1d[nLocal12];
+            nLocal16 = vp8_coef_bands[nLocal12];
             nLocal13 = (short)((unsigned short*)pLocal8)[nLocal15];
-            pLocal2->n08 = ((Object_1443E9C80_15*)g_0000000148A3F9D8)->a00[nLocal13].n02;
-            nLocal14 = ((Object_1443E9C80_15*)g_0000000148A3F9D8)->a00[nLocal13].n00;
+            pLocal2->n08 = ((Object_1443E9C80_15*)vp8_dct_value_tokens_ptr)->a00[nLocal13].n02;
+            nLocal14 = ((Object_1443E9C80_15*)vp8_dct_value_tokens_ptr)->a00[nLocal13].n00;
             pLocal2->n0A = *(unsigned char*)((char*)&nLocal14 + 0);
             pLocal2->p00 = (Object_1443E9C80_17*)((Object_1443E9C80_9*)(&pArg4->a1C575[nArg3]) + nLocal16) + nLocal11;
             pLocal2->n0B = !nLocal11 ? 1 : 0;
             ++((int*)((Object_1443E9C80_18*)((Object_1443E9C80_13*)(&pArg1->a242C[nArg3]) + nLocal16) + nLocal11))[nLocal14];
-            nLocal11 = ((unsigned char*)((void*)""))[nLocal14];
+            nLocal11 = vp8_prev_token_class[nLocal14];
             pLocal2 = (Object_1443E9C80_7*)(&pLocal2->n10);
         }
         if (nLocal12 < 16)
         {
-            nLocal16 = ((unsigned char*)((void*)""))[nLocal12];
+            nLocal16 = vp8_coef_bands[nLocal12];
             pLocal2->n0A = 11;
             pLocal2->p00 = (Object_1443E9C80_17*)((Object_1443E9C80_9*)(&pArg4->a1C575[nArg3]) + nLocal16) + nLocal11;
             pLocal2->n0B = 0;
@@ -230,7 +238,7 @@ void sub_00000001443E9C80(Object_1443E9C80* pArg1, Object_1443E9C80_1* pArg2, in
     for (; nLocal4 < 24; ++nLocal4, pLocal3 = (Object_1443E9C80_3*)(&pLocal3->n38))
     {
         int nLocal17 = pLocal3->p28->n00;
-        nLocal6 = ((unsigned char*)((void*)""))[nLocal4];
+        nLocal6 = vp8_block2above[nLocal4];
         nLocal7 = ((unsigned char*)((void*)""))[nLocal4];
         pLocal8 = pLocal3->p00;
         pLocal9 = (Object_1443E9C80_5*)((char*)pLocal1->pF50 + nLocal6);
@@ -249,33 +257,33 @@ void sub_00000001443E9C80(Object_1443E9C80* pArg1, Object_1443E9C80_1* pArg2, in
             continue;
         }
         nLocal13 = (short)((unsigned short*)pLocal8)[0];
-        pLocal2->n08 = ((Object_1443E9C80_15*)g_0000000148A3F9D8)->a00[nLocal13].n02;
-        nLocal14 = ((Object_1443E9C80_15*)g_0000000148A3F9D8)->a00[nLocal13].n00;
+        pLocal2->n08 = ((Object_1443E9C80_15*)vp8_dct_value_tokens_ptr)->a00[nLocal13].n02;
+        nLocal14 = ((Object_1443E9C80_15*)vp8_dct_value_tokens_ptr)->a00[nLocal13].n00;
         pLocal2->n0A = *(unsigned char*)((char*)&nLocal14 + 0);
         pLocal2->p00 = (Object_1443E9C80_19*)(&((Object_1443E9C80_20*)(&pArg4->a1C575[2]))[0]) + nLocal11;
         pLocal2->n0B = 0;
         ++((int*)((Object_1443E9C80_21*)(&((Object_1443E9C80_22*)(&pArg1->a242C[2]))[0]) + nLocal11))[nLocal14];
-        nLocal11 = ((unsigned char*)((void*)""))[nLocal14];
+        nLocal11 = vp8_prev_token_class[nLocal14];
         pLocal2 = (Object_1443E9C80_7*)(&pLocal2->n10);
         nLocal12 = 1;
         nLocal17 <= 16 || (_wassert(L"eob <= 16", L"D:\\jenkins\\workspace\\diablo2_pipeline\\contrib\\vpx\\vp8\\encoder\\tokenize.c", 309), 0);
         for (; nLocal12 < nLocal17; ++nLocal12)
         {
-            nLocal15 = ((int*)((void*)""))[nLocal12];
-            nLocal16 = ((unsigned char*)((void*)""))[nLocal12];
+            nLocal15 = vp8_default_zig_zag1d[nLocal12];
+            nLocal16 = vp8_coef_bands[nLocal12];
             nLocal13 = (short)((unsigned short*)pLocal8)[nLocal15];
-            pLocal2->n08 = ((Object_1443E9C80_15*)g_0000000148A3F9D8)->a00[nLocal13].n02;
-            nLocal14 = ((Object_1443E9C80_15*)g_0000000148A3F9D8)->a00[nLocal13].n00;
+            pLocal2->n08 = ((Object_1443E9C80_15*)vp8_dct_value_tokens_ptr)->a00[nLocal13].n02;
+            nLocal14 = ((Object_1443E9C80_15*)vp8_dct_value_tokens_ptr)->a00[nLocal13].n00;
             pLocal2->n0A = *(unsigned char*)((char*)&nLocal14 + 0);
             pLocal2->p00 = (Object_1443E9C80_23*)((Object_1443E9C80_20*)(&pArg4->a1C575[2]) + nLocal16) + nLocal11;
             pLocal2->n0B = !nLocal11 ? 1 : 0;
             ++((int*)((Object_1443E9C80_24*)((Object_1443E9C80_22*)(&pArg1->a242C[2]) + nLocal16) + nLocal11))[nLocal14];
-            nLocal11 = ((unsigned char*)((void*)""))[nLocal14];
+            nLocal11 = vp8_prev_token_class[nLocal14];
             pLocal2 = (Object_1443E9C80_7*)(&pLocal2->n10);
         }
         if (nLocal12 < 16)
         {
-            nLocal16 = ((unsigned char*)((void*)""))[nLocal12];
+            nLocal16 = vp8_coef_bands[nLocal12];
             pLocal2->n0A = 11;
             pLocal2->p00 = (Object_1443E9C80_23*)((Object_1443E9C80_20*)(&pArg4->a1C575[2]) + nLocal16) + nLocal11;
             pLocal2->n0B = 0;

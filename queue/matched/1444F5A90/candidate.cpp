@@ -97,9 +97,15 @@ struct Object_1444F5A90_13
 };
 
 extern char g_0000000148A30294[];   // 0x0000000148A30294
-extern char g_0000000148A302B4[];   // 0x0000000148A302B4
+extern char vp9_mv_class0_tree[];   // 0x0000000148A302B4
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001444F6AC0(void*, int*, unsigned char*, unsigned char);   // 0x00000001444F6AC0
 void sub_00000001444F6BE0(void*, long long, void*, int, void*);   // 0x00000001444F6BE0
+
+extern char vp9_mv_class_tree[];   // 0x0000000148A302A0
+// iblis: differs the types here are placeholders, and the code is the same
+extern char vp9_mv_fp_tree[];   // 0x0000000148A302B8
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001444F5A90
 void sub_00000001444F5A90(Object_1444F5A90* pArg1, int nArg2, void* pArg3, Object_1444F5A90_3* pArg4)
@@ -113,8 +119,8 @@ void sub_00000001444F5A90(Object_1444F5A90* pArg1, int nArg2, void* pArg3, Objec
         Object_1444F5A90_7* pLocal3 = (Object_1444F5A90_7*)(&pLocal1->a03[nLocal2]);
         Object_1444F5A90_6* pLocal4 = (Object_1444F5A90_6*)(&pArg4->a10[nLocal2]);
         sub_00000001444F6AC0(pArg3, (int*)(&pLocal4->n00), &pLocal3->n00, 252);
-        sub_00000001444F6BE0((void*)"", (long long)(&pLocal3->n01), &pLocal4->n08, 11, pArg3);
-        sub_00000001444F6BE0(g_0000000148A302B4, (long long)(&pLocal3->n0B), &pLocal4->n34, 2, pArg3);
+        sub_00000001444F6BE0(vp9_mv_class_tree, (long long)(&pLocal3->n01), &pLocal4->n08, 11, pArg3);
+        sub_00000001444F6BE0(vp9_mv_class0_tree, (long long)(&pLocal3->n0B), &pLocal4->n34, 2, pArg3);
         nLocal5 = 0;
         for (; nLocal5 < 10; ++nLocal5)
         {
@@ -127,9 +133,9 @@ void sub_00000001444F5A90(Object_1444F5A90* pArg1, int nArg2, void* pArg3, Objec
         nLocal5 = 0;
         for (; nLocal5 < 2; ++nLocal5)
         {
-            sub_00000001444F6BE0((void*)"", (long long)(&((Object_1444F5A90_9*)(&pLocal1->a03[nLocal2]))->a16[nLocal5]), &((Object_1444F5A90_11*)(&pArg4->a10[nLocal2]))->a8C[nLocal5], 4, pArg3);
+            sub_00000001444F6BE0(vp9_mv_fp_tree, (long long)(&((Object_1444F5A90_9*)(&pLocal1->a03[nLocal2]))->a16[nLocal5]), &((Object_1444F5A90_11*)(&pArg4->a10[nLocal2]))->a8C[nLocal5], 4, pArg3);
         }
-        sub_00000001444F6BE0((void*)"", (long long)(&pLocal1->a03[nLocal2].n1C), &pArg4->a10[nLocal2].nAC, 4, pArg3);
+        sub_00000001444F6BE0(vp9_mv_fp_tree, (long long)(&pLocal1->a03[nLocal2].n1C), &pArg4->a10[nLocal2].nAC, 4, pArg3);
     }
     if (nArg2)
     {

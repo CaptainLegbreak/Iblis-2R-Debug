@@ -60,10 +60,15 @@ struct Object_1445090F0_7
     void* p08;                          // 0x08
 };
 
-extern unsigned char g_0000000148A32A64[];   // 0x0000000148A32A64
+extern unsigned char txsize_to_bsize[];   // 0x0000000148A32A64
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001443C3A50(Object_1443C3A50*, int, unsigned char, unsigned char, void*, int, void*, int, int, int, int);   // 0x00000001443C3A50
 void sub_0000000144507E60(void*, void*, void*, void*, void*, unsigned char, unsigned char);   // 0x0000000144507E60
-void sub_0000000144508830(void*, unsigned char, void*, void*, void*, void*, void*, int, int);   // 0x0000000144508830
+// iblis: differs the types here are placeholders, and the code is the same
+void model_rd_for_sb_uv(void*, unsigned char, void*, void*, void*, void*, void*, int, int);   // 0x0000000144508830
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern unsigned char b_width_log2_lookup[];   // 0x0000000148A328D0
 
 // 0x00000001445090F0
 void sub_00000001445090F0(int nArg1, int nArg2, int nArg3, int nArg4, unsigned char nArg5, unsigned char nArg6, void* pArg7)
@@ -74,14 +79,14 @@ void sub_00000001445090F0(int nArg1, int nArg2, int nArg3, int nArg4, unsigned c
     void* pLocal4 = &pLocal3->n6150;
     Object_1445090F0_4* pLocal5 = (Object_1445090F0_4*)(&((Object_1445090F0_2*)pLocal3)[0]);
     Object_1445090F0_5* pLocal6 = (Object_1445090F0_5*)(&((Object_1445090F0_3*)pLocal4)[0]);
-    unsigned char nLocal7 = ((unsigned char*)g_0000000148A32A64)[nArg6];
+    unsigned char nLocal7 = ((unsigned char*)txsize_to_bsize)[nArg6];
     void* pLocal8 = pLocal5->p2018;
     void* pLocal9 = pLocal6->p10;
     int nLocal10 = pLocal5->n2020;
     int nLocal11 = pLocal6->n18;
     pLocal5->p2018 = &((char*)pLocal8)[nArg3 * nLocal10 + nArg4 << 2];
     pLocal6->p10 = &((char*)pLocal9)[nArg3 * nLocal11 + nArg4 << 2];
-    sub_00000001443C3A50((Object_1443C3A50*)pLocal4, ((unsigned char*)((void*)""))[nArg5], nArg6, pLocal1->n10, pLocal3->n140E0 ? pLocal5->p2018 : pLocal6->p10, pLocal3->n140E0 ? nLocal10 : nLocal11, pLocal6->p10, nLocal11, nArg4, nArg3, nArg1);
+    sub_00000001443C3A50((Object_1443C3A50*)pLocal4, b_width_log2_lookup[nArg5], nArg6, pLocal1->n10, pLocal3->n140E0 ? pLocal5->p2018 : pLocal6->p10, pLocal3->n140E0 ? nLocal10 : nLocal11, pLocal6->p10, nLocal11, nArg4, nArg3, nArg1);
     Object_1445090F0_6 tLocal14;
     if (!nArg1)
     {
@@ -101,7 +106,7 @@ void sub_00000001445090F0(int nArg1, int nArg2, int nArg3, int nArg4, unsigned c
     {
         int nLocal15 = 0;
         int nLocal16 = 0;
-        sub_0000000144508830(pLocal2, nArg5, pLocal3, pLocal4, &tLocal14, &nLocal15, &nLocal16, nArg1, nArg1);
+        model_rd_for_sb_uv(pLocal2, nArg5, pLocal3, pLocal4, &tLocal14, &nLocal15, &nLocal16, nArg1, nArg1);
     }
     pLocal5->p2018 = pLocal8;
     pLocal6->p10 = pLocal9;

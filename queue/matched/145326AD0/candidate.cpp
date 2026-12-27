@@ -10,6 +10,8 @@ extern "C" unsigned long long strlen(const char*);
 void sub_0000000144FEBC80();   // 0x0000000144FEBC80
 void sub_0000000145039870(void*, void*, int);   // 0x0000000145039870
 
+extern unsigned short g_00000001493D0020[];   // 0x00000001493D0020
+
 // 0x0000000145326AD0
 unsigned char sub_0000000145326AD0(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
@@ -28,7 +30,7 @@ unsigned char sub_0000000145326AD0(void* pArg1, void* pArg2, void* pArg3, int nA
     }
     if (nArg4 != 16)
     {
-        SetConsoleTextAttribute(pArg1, ((unsigned short*)((void*)""))[nArg4]);
+        SetConsoleTextAttribute(pArg1, g_00000001493D0020[nArg4]);
     }
     if (pArg3 == (void*)-1)
     {

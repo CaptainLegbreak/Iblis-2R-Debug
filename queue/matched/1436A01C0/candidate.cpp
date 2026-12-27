@@ -28,11 +28,13 @@ int sub_000000014369FAA0(unsigned long long, unsigned long long);   // 0x0000000
 extern "C" unsigned long long strlen(const char*);
 extern "C" char* strcpy(char*, const char*);
 
+extern char g_0000000148248230[];   // 0x0000000148248230
+
 // 0x00000001436A01C0
 void* sub_00000001436A01C0()
 {
     void* pLocal1 = 0;
-    Object_1436A01C0* pLocal2 = (Object_1436A01C0*)"";
+    Object_1436A01C0* pLocal2 = (Object_1436A01C0*)g_0000000148248230;
     Object_1436A01C0_1* pLocal3;
     for (; pLocal2->p00; pLocal2 = (Object_1436A01C0*)(&pLocal2->n08))
     {
@@ -50,7 +52,7 @@ void* sub_00000001436A01C0()
     if (pLocal4)
     {
         unsigned long long nLocal5 = (unsigned long long)pLocal4;
-        pLocal2 = (Object_1436A01C0*)"";
+        pLocal2 = (Object_1436A01C0*)g_0000000148248230;
         for (; pLocal2->p00; pLocal2 = (Object_1436A01C0*)(&pLocal2->n08))
         {
             pLocal3 = (Object_1436A01C0_1*)pLocal2->p00;

@@ -112,6 +112,8 @@ int sub_00000001444574A0(Object_1444574A0_3*, Object_1444574A0_1*, Object_144457
 int sub_00000001444579A0(Object_1444579A0*, int, int, int);   // 0x00000001444579A0
 int sub_0000000144457A80(Object_144457A80_1*, Object_144457A80*);   // 0x0000000144457A80
 
+extern Object_144457B00_12 g_0000000148A41DF8[];   // 0x0000000148A41DF8
+
 // 0x0000000144457B00
 void sub_0000000144457B00(Object_144457B00* pArg1, Object_144457B00_6* pArg2, int nArg3, Object_144457B00_11* pArg4, Object_144457B00_7* pArg5, void* pArg6)
 {
@@ -133,8 +135,8 @@ void sub_0000000144457B00(Object_144457B00* pArg1, Object_144457B00_6* pArg2, in
         nLocal8 = 0;
         for (; nLocal8 < 4; ++nLocal8)
         {
-            tLocal6.n08 = (unsigned short)(nLocal4 + ((Object_144457B00_12*)"")->a00[nLocal8].n00);
-            tLocal6.n0A = (unsigned short)(nLocal5 + ((Object_144457B00_12*)"")->a00[nLocal8].n02);
+            tLocal6.n08 = (unsigned short)(nLocal4 + g_0000000148A41DF8->a00[nLocal8].n00);
+            tLocal6.n0A = (unsigned short)(nLocal5 + g_0000000148A41DF8->a00[nLocal8].n02);
             ((int*)pArg6)[nLocal8 + 1] = ((int (*)(void*, int, void*, int, void*))pArg4->p10)(pLocal1->p00, pLocal1->n08, sub_00000001444572F0((Object_1444572F0*)pLocal2, (Object_1444572F0_1*)(&tLocal6.n08)), pLocal2->n08, &nLocal7) + sub_0000000144457420((Object_144457420_1*)(&tLocal6.n08), (Object_144457420_2*)(&tLocal3), &pArg1->n6450, pArg1->p6480, pArg1->n63DC);
         }
         return;
@@ -142,8 +144,8 @@ void sub_0000000144457B00(Object_144457B00* pArg1, Object_144457B00_6* pArg2, in
     nLocal8 = 0;
     for (; nLocal8 < 4; ++nLocal8)
     {
-        tLocal6.n00 = (unsigned short)(nLocal4 + ((Object_144457B00_12*)"")->a00[nLocal8].n00);
-        tLocal6.n02 = (unsigned short)(nLocal5 + ((Object_144457B00_12*)"")->a00[nLocal8].n02);
+        tLocal6.n00 = (unsigned short)(nLocal4 + g_0000000148A41DF8->a00[nLocal8].n00);
+        tLocal6.n02 = (unsigned short)(nLocal5 + g_0000000148A41DF8->a00[nLocal8].n02);
         if (!sub_0000000144457A80((Object_144457A80_1*)(&pArg1->n64C0), (Object_144457A80*)(&tLocal6)))
         {
             ((int*)pArg6)[nLocal8 + 1] = 0x7FFFFFFF;

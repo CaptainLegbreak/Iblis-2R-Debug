@@ -48,7 +48,11 @@ struct Object_1444840C0_5
 
 extern char g_0000000148A38CE8[];   // 0x0000000148A38CE8
 extern char g_0000000148A39120[];   // 0x0000000148A39120
-void sub_0000000144482A50(void*, void*, void*, void*);   // 0x0000000144482A50
+void validate_buffer(void*, void*, void*, void*);   // 0x0000000144482A50
+
+extern unsigned char vp8_norm[];   // 0x0000000148A38B80
+// iblis: differs the types here are placeholders, and the code is the same
+extern Object_1444840C0_3 g_0000000148A39180[];   // 0x0000000148A39180
 
 // 0x00000001444840C0
 void sub_00000001444840C0(Object_1444840C0_1* pArg1, Object_1444840C0_2* pArg2, int nArg3)
@@ -61,7 +65,7 @@ void sub_00000001444840C0(Object_1444840C0_1* pArg1, Object_1444840C0_2* pArg2, 
     {
         int nLocal5 = pArg2->n0A;
         Object_1444840C0_4* pLocal6 = (Object_1444840C0_4*)((void**)g_0000000148A39120 + nLocal5);
-        Object_1444840C0_5* pLocal7 = (Object_1444840C0_5*)((Object_1444840C0_3*)(void*)"" + nLocal5);
+        Object_1444840C0_5* pLocal7 = (Object_1444840C0_5*)(g_0000000148A39180 + nLocal5);
         int nLocal8 = 0;
         void* pLocal9 = pArg2->p00;
         int nLocal10 = pLocal6->n00;
@@ -88,7 +92,7 @@ void sub_00000001444840C0(Object_1444840C0_1* pArg1, Object_1444840C0_2* pArg2, 
             {
                 nLocal3 = nLocal13;
             }
-            nLocal14 = ((unsigned char*)((void*)""))[nLocal3];
+            nLocal14 = vp8_norm[nLocal3];
             nLocal3 = nLocal3 << nLocal14;
             nLocal2 = nLocal2 + nLocal14;
             if (nLocal2 >= 0)
@@ -104,7 +108,7 @@ void sub_00000001444840C0(Object_1444840C0_1* pArg1, Object_1444840C0_2* pArg2, 
                     }
                     ((unsigned char*)pArg1->p10)[nLocal16] = (unsigned char)(((unsigned char*)pArg1->p10)[nLocal16] + 1);
                 }
-                sub_0000000144482A50((char*)pArg1->p10 + pArg1->n0C, (void*)1, pArg1->p18, pArg1->p20);
+                validate_buffer((char*)pArg1->p10 + pArg1->n0C, (void*)1, pArg1->p18, pArg1->p20);
                 ((unsigned char*)pArg1->p10)[pArg1->n0C] = (unsigned char)(nLocal4 >> 24 - nLocal15);
                 ++pArg1->n0C;
                 nLocal4 = nLocal4 << nLocal15;
@@ -139,7 +143,7 @@ void sub_00000001444840C0(Object_1444840C0_1* pArg1, Object_1444840C0_2* pArg2, 
                     {
                         nLocal3 = nLocal13;
                     }
-                    nLocal14 = ((unsigned char*)((void*)""))[nLocal3];
+                    nLocal14 = vp8_norm[nLocal3];
                     nLocal3 = nLocal3 << nLocal14;
                     nLocal2 = nLocal2 + nLocal14;
                     if (nLocal2 >= 0)
@@ -155,7 +159,7 @@ void sub_00000001444840C0(Object_1444840C0_1* pArg1, Object_1444840C0_2* pArg2, 
                             }
                             ((unsigned char*)pArg1->p10)[nLocal24] = (unsigned char)(((unsigned char*)pArg1->p10)[nLocal24] + 1);
                         }
-                        sub_0000000144482A50((char*)pArg1->p10 + pArg1->n0C, (void*)1, pArg1->p18, pArg1->p20);
+                        validate_buffer((char*)pArg1->p10 + pArg1->n0C, (void*)1, pArg1->p18, pArg1->p20);
                         ((unsigned char*)pArg1->p10)[pArg1->n0C] = (unsigned char)(nLocal4 >> 24 - nLocal23);
                         ++pArg1->n0C;
                         nLocal4 = nLocal4 << nLocal23;
@@ -192,7 +196,7 @@ void sub_00000001444840C0(Object_1444840C0_1* pArg1, Object_1444840C0_2* pArg2, 
             if (!nLocal2)
             {
                 nLocal2 = -8;
-                sub_0000000144482A50((char*)pArg1->p10 + pArg1->n0C, (void*)1, pArg1->p18, pArg1->p20);
+                validate_buffer((char*)pArg1->p10 + pArg1->n0C, (void*)1, pArg1->p18, pArg1->p20);
                 ((unsigned char*)pArg1->p10)[pArg1->n0C] = (unsigned char)(nLocal4 >> 24);
                 ++pArg1->n0C;
                 nLocal4 = nLocal4 & 0xFFFFFF;

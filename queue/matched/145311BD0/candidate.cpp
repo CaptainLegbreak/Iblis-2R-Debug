@@ -63,11 +63,11 @@ void FreeBuffer(Buffer&);   // 0x0000000140335510
 void sub_00000001403363A0(Object_1403363A0*, void*);   // 0x00000001403363A0
 void* c_str(void*);   // 0x000000014033DC20
 void* sub_000000014033DF70(void*);   // 0x000000014033DF70
-void* sub_000000014033EFC0(void*);   // 0x000000014033EFC0
+void* size(void*);   // 0x000000014033EFC0
 void* sub_00000001403B5EB0(void*, void*);   // 0x00000001403B5EB0
 void* sub_000000014087FFB0(void*, void*, unsigned char, void*);   // 0x000000014087FFB0
 void* sub_000000014144B080(void*, void*, void*);   // 0x000000014144B080
-void* sub_000000014337AD30(void*);   // 0x000000014337AD30
+void* Allocator_14337AD30(void*);   // 0x000000014337AD30
 void sub_0000000144FEBC80();   // 0x0000000144FEBC80
 void sub_0000000145039870(void*, void*, int);   // 0x0000000145039870
 bool sub_0000000145312CA0(void*, void*);   // 0x0000000145312CA0
@@ -101,7 +101,7 @@ void* sub_0000000145311BD0(void* pArg1, void* pArg2)
         {
             unsigned char nLocal7;
             unsigned char nLocal6;
-            if (sub_0000000145312CA0((void*)&(const Temp_14337E900&)Temp_14337E900((void*)".", sub_000000014337AD30(&nLocal6)), &tLocal5.n2C) || sub_0000000145312CA0((void*)&(const Temp_14337E900&)Temp_14337E900((void*)".", sub_000000014337AD30(&nLocal7)), &tLocal5.n2C))
+            if (sub_0000000145312CA0((void*)&(const Temp_14337E900&)Temp_14337E900((void*)".", Allocator_14337AD30(&nLocal6)), &tLocal5.n2C) || sub_0000000145312CA0((void*)&(const Temp_14337E900&)Temp_14337E900((void*)L"..", Allocator_14337AD30(&nLocal7)), &tLocal5.n2C))
             {
                 continue;
             }
@@ -116,7 +116,7 @@ void* sub_0000000145311BD0(void* pArg1, void* pArg2)
             }
             unsigned char nLocal10;
             sub_000000014087FFB0(&tLocal8, (void*)(long long)(nLocal9 - 1), 0, Allocator_143E5C680(&nLocal10));
-            nLocal11 = (int)(long long)(&((Object_145311BD0_5*)sub_000000014033EFC0(&tLocal8))->n01);
+            nLocal11 = (int)(long long)(&((Object_145311BD0_5*)size(&tLocal8))->n01);
             pLocal12 = sub_000000014033DF70(&tLocal8);
             WideCharToMultiByte(0xFDE9, 0, &tLocal5.n2C, -1, pLocal12, nLocal11, 0, 0);
             sub_00000001403363A0((Object_1403363A0*)(&tLocal1), sub_00000001403352C0(&tLocal8));

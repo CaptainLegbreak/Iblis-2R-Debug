@@ -19,6 +19,10 @@ struct Object_14533DE60_2
 extern char g_00000001493D66C0[];   // 0x00000001493D66C0
 extern char g_0000000149CF61C0[];   // 0x0000000149CF61C0
 void sub_000000014534A220(void*, void*, ...);   // 0x000000014534A220
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern unsigned char g_00000001493D64C0[];   // 0x00000001493D64C0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014533DE60
 int sub_000000014533DE60(void* pArg1, void* pArg2, int nArg3, void* pArg4, Object_14533DE60* pArg5)
@@ -45,7 +49,7 @@ int sub_000000014533DE60(void* pArg1, void* pArg2, int nArg3, void* pArg4, Objec
             pArg5->n00 = 10;
             return 0;
         }
-        ((Object_14533DE60_2*)nLocal2)->n00 = ((unsigned char*)((void*)""))[nLocal4];
+        ((Object_14533DE60_2*)nLocal2)->n00 = g_00000001493D64C0[nLocal4];
         ++nLocal2;
         --nLocal3;
     }

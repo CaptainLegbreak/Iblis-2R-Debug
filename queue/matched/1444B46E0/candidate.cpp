@@ -49,6 +49,9 @@ struct Object_1444B46E0_4
 void sub_00000001444AA100(Object_1444AA100*);   // 0x00000001444AA100
 int sub_00000001444AD860(void*);   // 0x00000001444AD860
 
+extern unsigned char max_txsize_lookup[];   // 0x0000000148A32AA0
+extern unsigned char tx_mode_to_biggest_tx_size[];   // 0x0000000148A32AB0
+
 // 0x00000001444B46E0
 void sub_00000001444B46E0(Object_1444B46E0* pArg1, int nArg2, void* pArg3, unsigned char nArg4)
 {
@@ -62,13 +65,13 @@ void sub_00000001444B46E0(Object_1444B46E0* pArg1, int nArg2, void* pArg3, unsig
     pLocal2->n00 = nArg4;
     pLocal2->n01 = 12;
     int nLocal4;
-    if (((unsigned char*)((void*)""))[nArg4] < ((unsigned char*)((void*)""))[nArg2])
+    if (max_txsize_lookup[nArg4] < tx_mode_to_biggest_tx_size[nArg2])
     {
-        nLocal4 = ((unsigned char*)((void*)""))[nArg4];
+        nLocal4 = max_txsize_lookup[nArg4];
     }
     else
     {
-        nLocal4 = ((unsigned char*)((void*)""))[nArg2];
+        nLocal4 = tx_mode_to_biggest_tx_size[nArg2];
     }
     pLocal2->n02 = *(unsigned char*)((char*)&nLocal4 + 0);
     pLocal2->n03 = 1;

@@ -150,10 +150,14 @@ struct Object_1439C8980_30
 };
 
 extern char g_000000014B0E793C[];   // 0x000000014B0E793C
+// iblis: differs the types here are placeholders, and the code is the same
 extern char g_000000014B0E796C[];   // 0x000000014B0E796C
+// iblis: differs the types here are placeholders, and the code is the same
 extern char g_000000014B0E7A7C[];   // 0x000000014B0E7A7C
 extern char g_000000014B0E7B0C[];   // 0x000000014B0E7B0C
+// iblis: differs the types here are placeholders, and the code is the same
 extern char g_000000014B0E7B1C[];   // 0x000000014B0E7B1C
+// iblis: differs the types here are placeholders, and the code is the same
 extern float g_000000014B0E7B38;   // 0x000000014B0E7B38
 extern float g_000000014B0E7B3C;   // 0x000000014B0E7B3C
 extern float g_000000014B0E7B40;   // 0x000000014B0E7B40
@@ -169,6 +173,7 @@ void* sub_00000001439C54B0(Object_1439C54B0_2*, Object_1439C54B0_1*, float);   /
 void* sub_00000001439C5600(Object_1439C5600_2*, Object_1439C5600_1*, Object_1439C5600_3*);   // 0x00000001439C5600
 void* sub_00000001439C56C0(Object_1439C56C0_2*, Object_1439C56C0_1*, Object_1439C56C0_3*);   // 0x00000001439C56C0
 void sub_00000001439C5CB0(void*, void*);   // 0x00000001439C5CB0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001439C62B0(void*, float, float, float, float);   // 0x00000001439C62B0
 void* sub_00000001439C6340(Object_1439C6340*, void*);   // 0x00000001439C6340
 void* sub_00000001439C6590(Object_1439C6590_2*, void*, void*);   // 0x00000001439C6590
@@ -176,9 +181,11 @@ void sub_00000001439C9980(void*, void*, void*, void*, void*);   // 0x00000001439
 // iblis: differs the caller passes 8 bytes
 float sub_00000001439CA100(void*, void*, Object_1439CA100*);   // 0x00000001439CA100
 void* sub_00000001439CA990(int, void*, void*, void*, Object_1439CA990_2*, Object_1439CA990_3*);   // 0x00000001439CA990
-float sub_00000001439D40A0(void*, void*);   // 0x00000001439D40A0
-float sub_00000001439D44B0(void*);   // 0x00000001439D44B0
+float Dot3(void*, void*);   // 0x00000001439D40A0
+float Length(void*);   // 0x00000001439D44B0
 void* sub_00000001439D48D0(void*, void*, void*, void*);   // 0x00000001439D48D0
+
+extern float g_00000001483BABA8[];   // 0x00000001483BABA8
 
 // 0x00000001439C8980
 int sub_00000001439C8980(void* pArg1)
@@ -254,7 +261,7 @@ int sub_00000001439C8980(void* pArg1)
         Object_1439C8980_4 tLocal50;
         tLocal50 = *(Object_1439C8980_4*)sub_00000001439C6340((Object_1439C6340*)(&tLocal49), pLocal18);
         Object_1439C8980_25 tLocal51;
-        if (12.0f > sub_00000001439D44B0(sub_00000001439C5600((Object_1439C5600_2*)(&tLocal48), (Object_1439C5600_1*)(&tLocal51), (Object_1439C5600_3*)(&tLocal50))))
+        if (12.0f > Length(sub_00000001439C5600((Object_1439C5600_2*)(&tLocal48), (Object_1439C5600_1*)(&tLocal51), (Object_1439C5600_3*)(&tLocal50))))
         {
             nLocal2 = nLocal3 + 1;
         }
@@ -262,13 +269,13 @@ int sub_00000001439C8980(void* pArg1)
         void* pLocal52 = sub_00000001439C5600((Object_1439C5600_2*)(&tLocal12), (Object_1439C5600_1*)(&tLocal53), (Object_1439C5600_3*)g_000000014B0E796C);
         float fLocal54 = 1.0f / g_000000014B0E7B48;
         Object_1439C8980_27 tLocal56;
-        float fLocal55 = sub_00000001439D40A0(&tLocal5, sub_00000001439C54B0((Object_1439C54B0_2*)pLocal52, (Object_1439C54B0_1*)(&tLocal56), fLocal54));
+        float fLocal55 = Dot3(&tLocal5, sub_00000001439C54B0((Object_1439C54B0_2*)pLocal52, (Object_1439C54B0_1*)(&tLocal56), fLocal54));
         Object_1439C8980_28 tLocal58;
         void* pLocal57 = sub_00000001439C5600((Object_1439C5600_2*)(&tLocal12), (Object_1439C5600_1*)(&tLocal58), (Object_1439C5600_3*)g_000000014B0E796C);
         float fLocal59 = 1.0f / g_000000014B0E7B48;
         Object_1439C8980_29 tLocal61;
-        float fLocal60 = sub_00000001439D40A0(&tLocal6, sub_00000001439C54B0((Object_1439C54B0_2*)pLocal57, (Object_1439C54B0_1*)(&tLocal61), fLocal59));
-        if (nLocal8 && fLocal55 >= ((float*)((void*)""))[0] && ((float*)((void*)""))[4] >= fLocal55 && fLocal60 >= ((float*)((void*)""))[1] && ((float*)((void*)""))[3] >= fLocal60)
+        float fLocal60 = Dot3(&tLocal6, sub_00000001439C54B0((Object_1439C54B0_2*)pLocal57, (Object_1439C54B0_1*)(&tLocal61), fLocal59));
+        if (nLocal8 && fLocal55 >= g_00000001483BABA8[0] && g_00000001483BABA8[4] >= fLocal55 && fLocal60 >= g_00000001483BABA8[1] && g_00000001483BABA8[3] >= fLocal60)
         {
             nLocal2 = nLocal3 + 4;
         }

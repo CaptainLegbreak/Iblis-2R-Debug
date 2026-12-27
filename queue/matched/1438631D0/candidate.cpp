@@ -285,7 +285,9 @@ public:
 };
 }
 float sub_00000001404200A0(float);   // 0x00000001404200A0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001419B3570(void*);   // 0x00000001419B3570
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001419B3EC0(void*, void*, void*);   // 0x00000001419B3EC0
 void sub_00000001419B4B80(void*);   // 0x00000001419B4B80
 void sub_00000001419B5170(void*);   // 0x00000001419B5170
@@ -299,6 +301,7 @@ void operator delete[](void*);   // 0x00000001437D56D0
 void* sub_0000000143857EA0(void*, void*);   // 0x0000000143857EA0
 int sub_0000000143858680(int, int);   // 0x0000000143858680
 void sub_0000000143866130(void*, void*);   // 0x0000000143866130
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000143866C80(Object_143866C80*);   // 0x0000000143866C80
 void sub_0000000143867340(Object_143867340*);   // 0x0000000143867340
 void sub_0000000143867E60(Object_143867E60_1*, void*);   // 0x0000000143867E60
@@ -306,6 +309,7 @@ void sub_0000000143868AA0(Object_143868AA0*, int, int, int, int);   // 0x0000000
 void sub_000000014386FDA0(void*);   // 0x000000014386FDA0
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
 unsigned short sub_00000001439158B0();   // 0x00000001439158B0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000143915A20(void*, unsigned short);   // 0x0000000143915A20
 void sub_0000000143915BB0(void*, unsigned long long);   // 0x0000000143915BB0
 void* sub_00000001439169F0(void*);   // 0x00000001439169F0
@@ -321,8 +325,10 @@ void sub_0000000143919080(void*);   // 0x0000000143919080
 void sub_00000001439190B0(void*);   // 0x00000001439190B0
 void* sub_0000000143919660(void*, void*);   // 0x0000000143919660
 void* sub_0000000143919760(void*, void*);   // 0x0000000143919760
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143919960(void*, void*);   // 0x0000000143919960
 void* sub_0000000143919B60(void*, void*);   // 0x0000000143919B60
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143919F60(void*, void*);   // 0x0000000143919F60
 int sub_00000001439216F0(void*);   // 0x00000001439216F0
 int sub_0000000143921730(void*);   // 0x0000000143921730
@@ -341,6 +347,8 @@ extern "C" void* memcpy(void*, const void*, unsigned long long);
 extern "C" void* memset(void*, int, unsigned long long);
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 int sub_00000001447F3B50(void*, int*, void*, int, int);   // 0x00000001447F3B50
+
+extern char g_0000000148311450[];   // 0x0000000148311450
 
 // 0x00000001438631D0
 int sub_00000001438631D0(Object_1438631D0_1* pArg1, void* pArg2, int nArg3, Object_1438631D0_2* pArg4, Object_1438631D0_35* pArg5)
@@ -454,7 +462,7 @@ int sub_00000001438631D0(Object_1438631D0_1* pArg1, void* pArg2, int nArg3, Obje
     for (; (void*)(unsigned long long)nLocal37 < sub_0000000143921B50((Object_143921B50*)(&pArg1->n68)); ++nLocal37)
     {
         Object_1438631D0_12 tLocal38;
-        sub_0000000143918160((Object_143918160*)(&tLocal38), pArg1->f120 / 100000.0f, sub_0000000143919F60(&tLocal30, (void*)(long long)((int*)sub_0000000143919B60(&pArg1->n68, (void*)(unsigned long long)nLocal37))[0]), sub_0000000143919F60(&tLocal30, (void*)(long long)((int*)sub_0000000143919B60(&pArg1->n68, (void*)(unsigned long long)nLocal37))[1]), sub_0000000143919F60(&tLocal30, (void*)(long long)((int*)sub_0000000143919B60(&pArg1->n68, (void*)(unsigned long long)nLocal37))[2]), pLocal3, pLocal4, (void*)"", ((Object_1438631D0_11*)sub_0000000143919760(&pArg1->n48, (void*)(long long)((int*)sub_0000000143919B60(&pArg1->n68, (void*)(unsigned long long)nLocal37))[0]))->n3C, ((Object_1438631D0_11*)sub_0000000143919760(&pArg1->n48, (void*)(long long)((int*)sub_0000000143919B60(&pArg1->n68, (void*)(unsigned long long)nLocal37))[0]))->n40, ((Object_1438631D0_11*)sub_0000000143919760(&pArg1->n48, (void*)(long long)((int*)sub_0000000143919B60(&pArg1->n68, (void*)(unsigned long long)nLocal37))[0]))->n34, ((Object_1438631D0_11*)sub_0000000143919760(&pArg1->n48, (void*)(long long)((int*)sub_0000000143919B60(&pArg1->n68, (void*)(unsigned long long)nLocal37))[1]))->n34, ((Object_1438631D0_11*)sub_0000000143919760(&pArg1->n48, (void*)(long long)((int*)sub_0000000143919B60(&pArg1->n68, (void*)(unsigned long long)nLocal37))[2]))->n34);
+        sub_0000000143918160((Object_143918160*)(&tLocal38), pArg1->f120 / 100000.0f, sub_0000000143919F60(&tLocal30, (void*)(long long)((int*)sub_0000000143919B60(&pArg1->n68, (void*)(unsigned long long)nLocal37))[0]), sub_0000000143919F60(&tLocal30, (void*)(long long)((int*)sub_0000000143919B60(&pArg1->n68, (void*)(unsigned long long)nLocal37))[1]), sub_0000000143919F60(&tLocal30, (void*)(long long)((int*)sub_0000000143919B60(&pArg1->n68, (void*)(unsigned long long)nLocal37))[2]), pLocal3, pLocal4, g_0000000148311450, ((Object_1438631D0_11*)sub_0000000143919760(&pArg1->n48, (void*)(long long)((int*)sub_0000000143919B60(&pArg1->n68, (void*)(unsigned long long)nLocal37))[0]))->n3C, ((Object_1438631D0_11*)sub_0000000143919760(&pArg1->n48, (void*)(long long)((int*)sub_0000000143919B60(&pArg1->n68, (void*)(unsigned long long)nLocal37))[0]))->n40, ((Object_1438631D0_11*)sub_0000000143919760(&pArg1->n48, (void*)(long long)((int*)sub_0000000143919B60(&pArg1->n68, (void*)(unsigned long long)nLocal37))[0]))->n34, ((Object_1438631D0_11*)sub_0000000143919760(&pArg1->n48, (void*)(long long)((int*)sub_0000000143919B60(&pArg1->n68, (void*)(unsigned long long)nLocal37))[1]))->n34, ((Object_1438631D0_11*)sub_0000000143919760(&pArg1->n48, (void*)(long long)((int*)sub_0000000143919B60(&pArg1->n68, (void*)(unsigned long long)nLocal37))[2]))->n34);
         sub_000000014386FDA0(&tLocal38);
         pLocal19->p00 = (char*)pLocal19->p00 + sub_00000001439216F0(&tLocal38);
         pLocal20->p00 = (char*)pLocal20->p00 + sub_0000000143921730(&tLocal38);
@@ -489,7 +497,7 @@ int sub_00000001438631D0(Object_1438631D0_1* pArg1, void* pArg2, int nArg3, Obje
             void* pLocal46 = 0;
             if (!pLocal43->n38)
             {
-                pLocal46 = (void*)"";
+                pLocal46 = g_0000000148311450;
             }
                 Object_1438631D0_20 tLocal47;
             sub_0000000143918090((Object_143918090*)(&tLocal47), pArg1->f120 / 100000.0f, sub_0000000143919F60(&tLocal30, (void*)(unsigned long long)nLocal42), pLocal3, pLocal4, pLocal46, pLocal43->n3C, pLocal43->n40, pLocal43->n34);

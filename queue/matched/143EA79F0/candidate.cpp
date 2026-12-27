@@ -93,8 +93,11 @@ extern int g_000000014B82C0A8;   // 0x000000014B82C0A8
 void* ZoneScoped(Object_14033A3B0*, void*, unsigned char);   // 0x000000014033A3B0
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void* sub_000000014049A420(void*);   // 0x000000014049A420
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014049AB90(void*);   // 0x000000014049AB90
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014054A7C0(void*);   // 0x000000014054A7C0
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 bool sub_0000000143EA82B0(D2AssertSite*, const char*, const void*);   // 0x0000000143EA82B0
 // iblis: differs the variables are handed on by their address
@@ -107,6 +110,8 @@ void* sub_0000000143EA9BA0(void*, void*, void*);   // 0x0000000143EA9BA0
 void* sub_0000000143EAA4F0(void*);   // 0x0000000143EAA4F0
 void* sub_0000000143EB8F60(Object_143EB9350*, unsigned int, void*);   // 0x0000000143EB8F60
 void sub_0000000143EB91B0(Object_143EB9620*, Object_143EB9620_1*);   // 0x0000000143EB91B0
+
+extern char g_00000001489A9D30[];   // 0x00000001489A9D30
 
 // 0x0000000143EA79F0
 void* TileLoadFileData(void* pArg1, Object_143EA79F0* pArg2)
@@ -128,7 +133,7 @@ void* TileLoadFileData(void* pArg1, Object_143EA79F0* pArg2)
     else
     {
         Object_143EA79F0_4 tLocal5;
-        ZoneScoped((Object_14033A3B0*)(&tLocal5), (void*)"", 1);
+        ZoneScoped((Object_14033A3B0*)(&tLocal5), g_00000001489A9D30, 1);
         unsigned int nLocal6 = sub_0000000143EA8510(sub_000000014054A7C0(sub_000000014049A420(pArg1)));
         pLocal2 = (Object_143EA79F0_5*)sub_0000000143EB8F60((Object_143EB9350*)g_000000014B82C0A0, nLocal6, pLocal1);
 #line 212 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2CMP\\src\\TileCache.cpp"

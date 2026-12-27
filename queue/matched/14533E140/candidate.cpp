@@ -21,6 +21,8 @@ extern char g_00000001493D66C0[];   // 0x00000001493D66C0
 extern char g_0000000149CF6260[];   // 0x0000000149CF6260
 void sub_000000014534A220(Object_14534A220*, void*, ...);   // 0x000000014534A220
 
+extern unsigned char g_00000001493D63C0[];   // 0x00000001493D63C0
+
 // 0x000000014533E140
 int sub_000000014533E140(void* pArg1, void* pArg2, int nArg3, void* pArg4, Object_14533E140* pArg5)
 {
@@ -42,7 +44,7 @@ int sub_000000014533E140(void* pArg1, void* pArg2, int nArg3, void* pArg4, Objec
         ++nLocal1;
         if (nLocal4)
         {
-            nLocal4 = ((unsigned char*)((void*)""))[(unsigned int)nLocal4];
+            nLocal4 = g_00000001493D63C0[(unsigned int)nLocal4];
             if (!nLocal4 || nLocal4 > 127 || !(((int*)g_00000001493D66C0)[nLocal4 >> 5] & 1 << (nLocal4 & 31)))
             {
                 sub_000000014534A220((Object_14534A220*)pArg1, g_0000000149CF6260, nArg3, nArg3 - nLocal3);

@@ -108,12 +108,15 @@ struct Object_1443F9540_18
 
 extern char g_0000000148A413E0[];   // 0x0000000148A413E0
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
-int sub_00000001443F0C00(void*);   // 0x00000001443F0C00
+int is_inter_block(void*);   // 0x00000001443F0C00
 int sub_00000001443F0C80(int);   // 0x00000001443F0C80
 bool sub_00000001443F0DD0(void*, void*);   // 0x00000001443F0DD0
 int sub_00000001443F15A0(void*, void*, int);   // 0x00000001443F15A0
 void* sub_00000001443F1720(int);   // 0x00000001443F1720
 int sub_00000001443F1740(int, short*, int*);   // 0x00000001443F1740
+
+extern unsigned char vp9_pt_energy_class[];   // 0x0000000148A2EA80
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001443F9540
 int sub_00000001443F9540(Object_1443F9540* pArg1, int nArg2, int nArg3, unsigned char nArg4, int nArg5, void* pArg6, void* pArg7, int nArg8)
@@ -126,7 +129,7 @@ int sub_00000001443F9540(Object_1443F9540* pArg1, int nArg2, int nArg3, unsigned
     int nLocal7 = ((unsigned short*)pLocal4->p2010)[nArg3];
     void* pLocal8 = (short*)pLocal4->p2000 + (nArg3 * 16);
     void* pLocal9 = (Object_1443F9540_5*)(&pArg1->a68D8[nArg4]) + nLocal5;
-    Object_1443F9540_16* pLocal10 = (Object_1443F9540_16*)(&((Object_1443F9540_7*)pLocal9)[sub_00000001443F0C00(pLocal3)]);
+    Object_1443F9540_16* pLocal10 = (Object_1443F9540_16*)(&((Object_1443F9540_7*)pLocal9)[is_inter_block(pLocal3)]);
     void* pLocal11 = sub_00000001443F1720(8);
     (!nLocal5 ? pLocal3->n02 == nArg4 : sub_00000001443F0DD0(pLocal3, &((Object_1443F9540_9*)pLocal2)[nArg2]) == nArg4) || (_wassert(L"type == PLANE_TYPE_Y ? mi->tx_size == tx_size : get_uv_tx_size(mi, &xd->plane[plane]) == tx_size", L"D:\\jenkins\\workspace\\diablo2_pipeline\\contrib\\vpx\\vp9\\encoder\\vp9_rdopt.c", 371), 0);
     int nLocal1;
@@ -147,7 +150,7 @@ int sub_00000001443F9540(Object_1443F9540* pArg1, int nArg2, int nArg3, unsigned
             short nLocal15;
             nLocal1 = sub_00000001443F1740(nLocal14, &nLocal15, (int*)pLocal11);
             nLocal1 += ((int*)((Object_1443F9540_14*)(&((Object_1443F9540_15*)pLocal10)[0]) + nArg5))[(long long)nLocal15];
-            aLocal16[0] = ((unsigned char*)((void*)""))[(long long)nLocal15];
+            aLocal16[0] = vp9_pt_energy_class[(long long)nLocal15];
             pLocal10 = (Object_1443F9540_16*)(&pLocal10->n240);
             nLocal12 = 1;
             for (; nLocal12 < nLocal7; ++nLocal12)
@@ -179,7 +182,7 @@ int sub_00000001443F9540(Object_1443F9540* pArg1, int nArg2, int nArg3, unsigned
             short nLocal21;
             nLocal1 = sub_00000001443F1740(nLocal20, &nLocal21, (int*)pLocal11);
             nLocal1 += ((int*)((Object_1443F9540_14*)(&((Object_1443F9540_15*)pLocal10)[0]) + nArg5))[(long long)nLocal21];
-            aLocal16[0] = ((unsigned char*)((void*)""))[(long long)nLocal21];
+            aLocal16[0] = vp9_pt_energy_class[(long long)nLocal21];
             pLocal10 = (Object_1443F9540_16*)(&pLocal10->n240);
             void* pLocal22 = &((Object_1443F9540_15*)pLocal10)[!nLocal21];
             nLocal12 = 1;
@@ -190,7 +193,7 @@ int sub_00000001443F9540(Object_1443F9540* pArg1, int nArg2, int nArg3, unsigned
                 nLocal1 += sub_00000001443F1740(nLocal20, &nLocal21, (int*)pLocal11);
                 nArg5 = sub_00000001443F15A0(pArg7, aLocal16, nLocal12);
                 nLocal1 += ((int*)(&((Object_1443F9540_18*)pLocal22)[nArg5]))[(long long)nLocal21];
-                aLocal16[nLocal23] = ((unsigned char*)((void*)""))[(long long)nLocal21];
+                aLocal16[nLocal23] = vp9_pt_energy_class[(long long)nLocal21];
                 --nLocal19;
                 if (!nLocal19)
                 {

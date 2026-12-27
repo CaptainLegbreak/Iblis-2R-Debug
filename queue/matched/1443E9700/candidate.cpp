@@ -121,6 +121,12 @@ struct Object_1443E9700_19
 extern Object_1443E9700_16* g_0000000148A3F9D8;   // 0x0000000148A3F9D8
 // iblis: differs the object is seen here through a placeholder type of this unit
 
+extern unsigned char vp8_coef_bands[];   // 0x0000000148A392A0
+// iblis: differs the types here are placeholders, and the code is the same
+extern unsigned char vp8_prev_token_class[];   // 0x0000000148A392B0
+// iblis: differs the types here are placeholders, and the code is the same
+extern int vp8_default_zig_zag1d[];   // 0x0000000148A396E0
+
 // 0x00000001443E9700
 void sub_00000001443E9700(Object_1443E9700* pArg1, Object_1443E9700_1* pArg2, Object_1443E9700_11* pArg3)
 {
@@ -151,14 +157,14 @@ void sub_00000001443E9700(Object_1443E9700* pArg1, Object_1443E9700_1* pArg2, Ob
     pLocal2->p00 = (Object_1443E9700_9*)(&((Object_1443E9700_10*)(&pArg3->a1C575[1]))[0]) + nLocal8;
     pLocal2->n0B = 0;
     ++((int*)((Object_1443E9700_13*)(&((Object_1443E9700_14*)(&pArg1->a242C[1]))[0]) + nLocal8))[nLocal10];
-    nLocal8 = ((unsigned char*)((void*)""))[nLocal10];
+    nLocal8 = vp8_prev_token_class[nLocal10];
     pLocal2 = (Object_1443E9700_8*)(&pLocal2->n10);
     int nLocal11 = 1;
     int nLocal13;
     for (; nLocal11 < nLocal7; ++nLocal11)
     {
-        int nLocal12 = ((int*)((void*)""))[nLocal11];
-        nLocal13 = ((unsigned char*)((void*)""))[nLocal11];
+        int nLocal12 = vp8_default_zig_zag1d[nLocal11];
+        nLocal13 = vp8_coef_bands[nLocal11];
         nLocal9 = (short)((unsigned short*)pLocal4)[nLocal12];
         pLocal2->n08 = g_0000000148A3F9D8->a00[nLocal9].n02;
         nLocal10 = g_0000000148A3F9D8->a00[nLocal9].n00;
@@ -166,12 +172,12 @@ void sub_00000001443E9700(Object_1443E9700* pArg1, Object_1443E9700_1* pArg2, Ob
         pLocal2->p00 = (Object_1443E9700_18*)((Object_1443E9700_10*)(&pArg3->a1C575[1]) + nLocal13) + nLocal8;
         pLocal2->n0B = (int)(!nLocal8);
         ++((int*)((Object_1443E9700_19*)((Object_1443E9700_14*)(&pArg1->a242C[1]) + nLocal13) + nLocal8))[nLocal10];
-        nLocal8 = ((unsigned char*)((void*)""))[nLocal10];
+        nLocal8 = vp8_prev_token_class[nLocal10];
         pLocal2 = (Object_1443E9700_8*)(&pLocal2->n10);
     }
     if (nLocal11 < 16)
     {
-        nLocal13 = ((unsigned char*)((void*)""))[nLocal11];
+        nLocal13 = vp8_coef_bands[nLocal11];
         pLocal2->n0A = 11;
         pLocal2->p00 = (Object_1443E9700_18*)((Object_1443E9700_10*)(&pArg3->a1C575[1]) + nLocal13) + nLocal8;
         pLocal2->n0B = 0;

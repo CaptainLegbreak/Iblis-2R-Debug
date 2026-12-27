@@ -237,7 +237,8 @@ int sub_0000000144F6B4E0(Object_144F6B4E0*, int, int, void*);   // 0x0000000144F
 int sub_0000000144F6BA10(Pool_1412635A0*, int, long long);   // 0x0000000144F6BA10
 int sub_0000000144F6BC30(Object_144F6BC30*, int, void*);   // 0x0000000144F6BC30
 int sub_0000000144F6BFC0(sljit_compiler*, int, int, long long, int, long long);   // 0x0000000144F6BFC0
-int sub_0000000144F6C990(Compiler_1412679C0*, int, int, long long, int, long long, int, long long);   // 0x0000000144F6C990
+int sljit_emit_op2(Compiler_1412679C0*, int, int, long long, int, long long, int, long long);   // 0x0000000144F6C990
+// iblis: differs the types here are placeholders, and the code is the same
 Node_141267930* sub_0000000144F6D0D0(Context_141267930*);   // 0x0000000144F6D0D0
 void* sub_0000000144F6D1C0(sljit_compiler*, int);   // 0x0000000144F6D1C0
 void* sub_0000000144F6D310(Compiler_1412679C0*, int, int, void*, int, void*);   // 0x0000000144F6D310
@@ -280,6 +281,9 @@ void compile_matchingpath(compiler_common*, unsigned char*, unsigned char*, back
 void compile_backtrackingpath(compiler_common*, backtrack_common*);   // 0x0000000144F8FAF0
 void sub_0000000144F9E390(Object_144F9E390*);   // 0x0000000144F9E390
 
+extern char _pcre_default_tables[];   // 0x000000014935ECD0
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x0000000144F674F0
 void sub_0000000144F674F0(Object_144F674F0_1* pArg1, Object_144F674F0_2* pArg2, int nArg3)
 {
@@ -298,7 +302,7 @@ void sub_0000000144F674F0(Object_144F674F0_1* pArg1, Object_144F674F0_2* pArg2, 
     Object_144F674F0_6* pLocal10 = (Object_144F674F0_6*)pArg2->p08;
     if (!pLocal3)
     {
-        pLocal3 = (Object_144F674F0_5*)"";
+        pLocal3 = (Object_144F674F0_5*)_pcre_default_tables;
     }
     Object_144F674F0_3 tLocal11;
     memset(&tLocal11, 0, 40);
@@ -523,7 +527,7 @@ void sub_0000000144F674F0(Object_144F674F0_1* pArg1, Object_144F674F0_2* pArg2, 
     sub_0000000144F6BFC0((sljit_compiler*)pLocal15, 37, 1, 0, 129, 64);
     sub_0000000144F6BFC0((sljit_compiler*)pLocal15, 32, 2, 0, 131, 8);
     sub_0000000144F6BFC0((sljit_compiler*)pLocal15, 32, 11, 0, 131, 16);
-    sub_0000000144F6C990((Compiler_1412679C0*)pLocal15, 96, 1, 0, 1, 0, 64, 1);
+    sljit_emit_op2((Compiler_1412679C0*)pLocal15, 96, 1, 0, 1, 0, 64, 1);
     sub_0000000144F6BFC0((sljit_compiler*)pLocal15, 32, 142, 32, 1, 0);
     if (pLocal1->n70 < pLocal1->n74)
     {
@@ -581,7 +585,7 @@ void sub_0000000144F674F0(Object_144F674F0_1* pArg1, Object_144F674F0_2* pArg2, 
     if (!nArg3 && pLocal10->n28 > 0 && !(pArg1->n08 & 0x4000000))
     {
         sub_0000000144F6BFC0((sljit_compiler*)pLocal15, 32, 1, 0, 64, -1);
-        sub_0000000144F6C990((Compiler_1412679C0*)pLocal15, 96, 3, 0, 13, 0, 64, (unsigned long long)pLocal10->n28);
+        sljit_emit_op2((Compiler_1412679C0*)pLocal15, 96, 3, 0, 13, 0, 64, (unsigned long long)pLocal10->n28);
         pLocal7 = sub_0000000144F6D310((Compiler_1412679C0*)pLocal15, 4, 3, 0, 12, 0);
     }
     if (pLocal1->n44)
@@ -757,7 +761,7 @@ void sub_0000000144F674F0(Object_144F674F0_1* pArg1, Object_144F674F0_2* pArg2, 
     sub_0000000144F6BFC0((sljit_compiler*)pLocal15, 32, 1, 0, 9, 0);
     sub_0000000144F6BFC0((sljit_compiler*)pLocal15, 32, 1, 0, 129, 0);
     sub_0000000144F6BFC0((sljit_compiler*)pLocal15, 32, 129, 0, 2, 0);
-    sub_0000000144F6C990((Compiler_1412679C0*)pLocal15, 98, 3, 0, 129, 16, 64, 0x2000);
+    sljit_emit_op2((Compiler_1412679C0*)pLocal15, 98, 3, 0, 129, 16, 64, 0x2000);
     sub_0000000144F6D580((Compiler_141263C50*)pLocal15, 28, 64, (long long)sub_0000000144F6E1F0);
     pLocal17 = sub_0000000144F6D310((Compiler_1412679C0*)pLocal15, 1, 1, 0, 64, 0);
     sub_0000000144F6BFC0((sljit_compiler*)pLocal15, 32, 1, 0, 9, 0);

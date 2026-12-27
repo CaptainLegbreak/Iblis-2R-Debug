@@ -58,6 +58,8 @@ void* sub_00000001403361E0(void*, void*);   // 0x00000001403361E0
 void sub_00000001437CB820(unsigned short*, unsigned short);   // 0x00000001437CB820
 void sub_00000001437CB850(void*, int);   // 0x00000001437CB850
 
+extern unsigned short g_00000001482742B8[];   // 0x00000001482742B8
+
 // 0x00000001437CBD70
 void* sub_00000001437CBD70(Object_1437CBD70_1* pArg1, void* pArg2, Object_1437CBD70* pArg3)
 {
@@ -74,7 +76,7 @@ void* sub_00000001437CBD70(Object_1437CBD70_1* pArg1, void* pArg2, Object_1437CB
         }
         Object_1437CBD70_2* pLocal3 = (Object_1437CBD70_2*)pLocal1;
         sub_00000001403361E0(pLocal3, (void*)16);
-        pLocal3->n00 = ((unsigned short*)((void*)""))[2];
+        pLocal3->n00 = g_00000001482742B8[2];
         pLocal3->n04 = pArg1->n08;
         sub_00000001437CB820((unsigned short*)(&pLocal3->n02), pArg1->n04);
         break;
@@ -88,7 +90,7 @@ void* sub_00000001437CBD70(Object_1437CBD70_1* pArg1, void* pArg2, Object_1437CB
         }
         Object_1437CBD70_3* pLocal4 = (Object_1437CBD70_3*)pLocal1;
         sub_00000001403361E0(pLocal4, (void*)28);
-        pLocal4->n00 = ((unsigned short*)((void*)""))[3];
+        pLocal4->n00 = g_00000001482742B8[3];
         sub_00000001437CB820((unsigned short*)(&pLocal4->n02), pArg1->n04);
         sub_00000001437CB850(&pLocal4->n04, pArg1->n08);
         sub_00000001437CB850(&pLocal4->n18, pArg1->n1C);

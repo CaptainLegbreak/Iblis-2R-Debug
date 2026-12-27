@@ -84,8 +84,12 @@ struct Object_1444ABB90_10
 
 extern Object_1444F0120_2 g_0000000148A30870[];   // 0x0000000148A30870
 extern char g_0000000148A308D0[];   // 0x0000000148A308D0
-extern char g_0000000148A30C54[];   // 0x0000000148A30C54
-void sub_00000001444C8E00(void*, void*, void*);   // 0x00000001444C8E00
+extern char vp9_switchable_interp_tree[];   // 0x0000000148A30C54
+// iblis: differs the types here are placeholders, and the code is the same
+void vp9_cost_tokens(void*, void*, void*);   // 0x00000001444C8E00
+
+extern char vp9_intra_mode_tree[];   // 0x0000000148A30C88
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001444ABB90
 void sub_00000001444ABB90(Object_1444ABB90* pArg1)
@@ -97,19 +101,19 @@ void sub_00000001444ABB90(Object_1444ABB90* pArg1)
         int nLocal3 = 0;
         for (; nLocal3 < 10; ++nLocal3)
         {
-            sub_00000001444C8E00((Object_1444ABB90_1*)(&pArg1->aBB5D8[nLocal2]) + nLocal3, (Object_1444ABB90_3*)((Object_1444ABB90_4*)g_0000000148A308D0 + nLocal2) + nLocal3, (void*)"");
+            vp9_cost_tokens((Object_1444ABB90_1*)(&pArg1->aBB5D8[nLocal2]) + nLocal3, (Object_1444ABB90_3*)((Object_1444ABB90_4*)g_0000000148A308D0 + nLocal2) + nLocal3, vp9_intra_mode_tree);
         }
     }
-    sub_00000001444C8E00(&pArg1->nBB220, &((Object_1444ABB90_5*)pLocal1)[1], (void*)"");
+    vp9_cost_tokens(&pArg1->nBB220, &((Object_1444ABB90_5*)pLocal1)[1], vp9_intra_mode_tree);
     nLocal2 = 0;
     for (; nLocal2 < 10; ++nLocal2)
     {
-        sub_00000001444C8E00((Object_1444ABB90_6*)(&pArg1->aBB2B8[0]) + nLocal2, (Object_1444ABB90_8*)g_0000000148A30870 + nLocal2, (void*)"");
-        sub_00000001444C8E00((Object_1444ABB90_9*)(&pArg1->aBB2B8[1]) + nLocal2, &pLocal1->a24[nLocal2], (void*)"");
+        vp9_cost_tokens((Object_1444ABB90_6*)(&pArg1->aBB2B8[0]) + nLocal2, (Object_1444ABB90_8*)g_0000000148A30870 + nLocal2, vp9_intra_mode_tree);
+        vp9_cost_tokens((Object_1444ABB90_9*)(&pArg1->aBB2B8[1]) + nLocal2, &pLocal1->a24[nLocal2], vp9_intra_mode_tree);
     }
     nLocal2 = 0;
     for (; nLocal2 < 4; ++nLocal2)
     {
-        sub_00000001444C8E00(&pArg1->aBC578[nLocal2], &pLocal1->a76E[nLocal2], g_0000000148A30C54);
+        vp9_cost_tokens(&pArg1->aBC578[nLocal2], &pLocal1->a76E[nLocal2], vp9_switchable_interp_tree);
     }
 }

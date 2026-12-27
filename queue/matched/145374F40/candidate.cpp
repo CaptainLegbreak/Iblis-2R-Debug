@@ -49,7 +49,7 @@ int sub_0000000145374F40(void* pArg1, Object_145374F40_1* pArg2, unsigned char n
     {
         sub_00000001453765E0(pArg2, nArg3);
         int nLocal1 = 0;
-        nLocal1 || _CrtDbgReportW(2, L"minkernel\\crts\\ucrt\\src\\appcrt\\filesystem\\splitpath.cpp", 80, 0, L"%ls", (void*)"f") != 1 || (__debugbreak(), 0);
+        nLocal1 || _CrtDbgReportW(2, L"minkernel\\crts\\ucrt\\src\\appcrt\\filesystem\\splitpath.cpp", 80, 0, L"%ls", (void*)L"false") != 1 || (__debugbreak(), 0);
         if (!nLocal1)
         {
             ((Object_145374F40*)_errno())->n00 = 22;
@@ -61,7 +61,7 @@ int sub_0000000145374F40(void* pArg1, Object_145374F40_1* pArg2, unsigned char n
     {
         sub_00000001453765E0(pArg2, nArg3);
         int nLocal2 = 0;
-        nLocal2 || _CrtDbgReportW(2, L"minkernel\\crts\\ucrt\\src\\appcrt\\filesystem\\splitpath.cpp", 89, 0, L"%ls", (void*)"f") != 1 || (__debugbreak(), 0);
+        nLocal2 || _CrtDbgReportW(2, L"minkernel\\crts\\ucrt\\src\\appcrt\\filesystem\\splitpath.cpp", 89, 0, L"%ls", (void*)L"false") != 1 || (__debugbreak(), 0);
         if (!nLocal2)
         {
             ((Object_145374F40*)_errno())->n00 = 22;

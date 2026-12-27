@@ -133,6 +133,8 @@ int sub_00000001444A2560(void*, int, int, int);   // 0x00000001444A2560
 int sub_00000001444A2600(void*, int, unsigned char, void*);   // 0x00000001444A2600
 int sub_00000001444A2680(void*, int, int, int, void*);   // 0x00000001444A2680
 
+extern int g_0000000148A46568[];   // 0x0000000148A46568
+
 // 0x00000001444A2CA0
 void sub_00000001444A2CA0(Object_1444A2CA0* pArg1, Object_1444A2CA0_6* pArg2, Object_1444A2CA0_2* pArg3, char nArg4, void* pArg5, int nArg6, int nArg7, int nArg8, void* pArg9)
 {
@@ -151,7 +153,7 @@ void sub_00000001444A2CA0(Object_1444A2CA0* pArg1, Object_1444A2CA0_6* pArg2, Ob
         if (sub_00000001444A2680(pLocal7, nArg8, nArg7, pArg1->n35C, pLocal9))
         {
             Object_1444A2CA0_8* pLocal10 = (Object_1444A2CA0_8*)((long long*)pArg2->p1A8)[pLocal9->n04 + pLocal9->n00 * pArg2->n1A0];
-            nLocal5 += ((int*)((void*)"\t"))[(unsigned int)pLocal10->n01];
+            nLocal5 += g_0000000148A46568[(unsigned int)pLocal10->n01];
             nLocal4 = 1;
             if ((char)pLocal10->a08[0] == nArg4)
             {

@@ -11,6 +11,8 @@ struct Object_1444EE540
 };
 
 
+extern unsigned char vpx_norm[];   // 0x0000000148A32290
+
 // 0x00000001444EE540
 void sub_00000001444EE540(Object_1444EE540* pArg1, int nArg2, int nArg3)
 {
@@ -24,7 +26,7 @@ void sub_00000001444EE540(Object_1444EE540* pArg1, int nArg2, int nArg3)
         nLocal3 += nLocal4;
         nLocal2 = pArg1->n04 - nLocal4;
     }
-    int nLocal5 = ((unsigned char*)((void*)""))[nLocal2];
+    int nLocal5 = vpx_norm[nLocal2];
     nLocal2 <<= nLocal5;
     nLocal1 += nLocal5;
     if (nLocal1 >= 0)

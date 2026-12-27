@@ -24,6 +24,10 @@ struct Object_144F213D0_3
 };
 
 
+extern Object_144F213D0_1 _pcre_ucd_records[];   // 0x000000014935F330
+// iblis: differs the types here are placeholders, and the code is the same
+extern unsigned char _pcre_ucd_stage1[];   // 0x00000001493609B0
+
 // 0x0000000144F213D0
 int sub_0000000144F213D0(Object_144F213D0* pArg1, unsigned int nArg2, Object_144F213D0_2* pArg3, Object_144F213D0_3* pArg4)
 {
@@ -32,8 +36,8 @@ int sub_0000000144F213D0(Object_144F213D0* pArg1, unsigned int nArg2, Object_144
     int nLocal4;
     for (; (unsigned int)nLocal2 <= nArg2; ++nLocal2)
     {
-        int nLocal3 = ((unsigned char*)((void*)""))[nLocal2 / 128] * 128;
-        nLocal4 = ((Object_144F213D0_1*)((void*)"\t"))[(unsigned int)((unsigned short*)((void*)""))[nLocal3 + nLocal2 % 128]].n03;
+        int nLocal3 = _pcre_ucd_stage1[nLocal2 / 128] * 128;
+        nLocal4 = _pcre_ucd_records[(unsigned int)((unsigned short*)((void*)""))[nLocal3 + nLocal2 % 128]].n03;
         if (nLocal4)
         {
             pArg3->n00 = nLocal2;
@@ -41,8 +45,8 @@ int sub_0000000144F213D0(Object_144F213D0* pArg1, unsigned int nArg2, Object_144
             pArg1->n00 = nLocal2;
             return nLocal4;
         }
-        int nLocal5 = ((unsigned char*)((void*)""))[nLocal2 / 128] * 128;
-        nLocal1 = nLocal2 + ((Object_144F213D0_1*)((void*)"\t"))[(unsigned int)((unsigned short*)((void*)""))[nLocal5 + nLocal2 % 128]].n04;
+        int nLocal5 = _pcre_ucd_stage1[nLocal2 / 128] * 128;
+        nLocal1 = nLocal2 + _pcre_ucd_records[(unsigned int)((unsigned short*)((void*)""))[nLocal5 + nLocal2 % 128]].n04;
         if (nLocal1 != nLocal2)
         {
             break;
@@ -57,10 +61,10 @@ int sub_0000000144F213D0(Object_144F213D0* pArg1, unsigned int nArg2, Object_144
     ++nLocal2;
     for (; (unsigned int)nLocal2 <= nArg2; ++nLocal2)
     {
-        int nLocal7 = ((unsigned char*)((void*)""))[nLocal2 / 128] * 128;
-        nLocal4 = ((Object_144F213D0_1*)((void*)"\t"))[(unsigned int)((unsigned short*)((void*)""))[nLocal7 + nLocal2 % 128]].n03;
+        int nLocal7 = _pcre_ucd_stage1[nLocal2 / 128] * 128;
+        nLocal4 = _pcre_ucd_records[(unsigned int)((unsigned short*)((void*)""))[nLocal7 + nLocal2 % 128]].n03;
         int nLocal8;
-        if (nLocal4 || (nLocal8 = ((unsigned char*)((void*)""))[nLocal2 / 128] * 128, nLocal2 + ((Object_144F213D0_1*)((void*)"\t"))[(unsigned int)((unsigned short*)((void*)""))[nLocal8 + nLocal2 % 128]].n04 != nLocal6))
+        if (nLocal4 || (nLocal8 = _pcre_ucd_stage1[nLocal2 / 128] * 128, nLocal2 + _pcre_ucd_records[(unsigned int)((unsigned short*)((void*)""))[nLocal8 + nLocal2 % 128]].n04 != nLocal6))
         {
             break;
         }

@@ -12,6 +12,8 @@ struct Object_144B27190_1
 };
 
 
+extern unsigned char g_00000001490C4AE0[];   // 0x00000001490C4AE0
+
 // 0x0000000144B27190
 bool sub_0000000144B27190(unsigned long long nArg1, unsigned long long nArg2, unsigned long long nArg3, void* pArg4, unsigned char nArg5)
 {
@@ -35,7 +37,7 @@ bool sub_0000000144B27190(unsigned long long nArg1, unsigned long long nArg2, un
         unsigned long long nLocal2 = nArg1 + nArg2;
         for (; nArg1 < nLocal2; ++nArg1, ++nArg3)
         {
-            if (((unsigned char*)((void*)""))[((Object_144B27190*)nArg1)->n00] != ((unsigned char*)((void*)""))[((Object_144B27190_1*)nArg3)->n00])
+            if (g_00000001490C4AE0[((Object_144B27190*)nArg1)->n00] != g_00000001490C4AE0[((Object_144B27190_1*)nArg3)->n00])
             {
                 return false;
             }

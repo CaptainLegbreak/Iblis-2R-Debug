@@ -33,8 +33,10 @@ struct Object_1444C1D20_3
     Object_1444C1D20_4 aA0[1];
 };
 
-extern unsigned char g_0000000148A32920[];   // 0x0000000148A32920
-extern unsigned char g_0000000148A32930[];   // 0x0000000148A32930
+extern unsigned char num_4x4_blocks_high_lookup[];   // 0x0000000148A32920
+extern unsigned char num_4x4_blocks_wide_lookup[];   // 0x0000000148A32930
+
+extern unsigned char size_group_lookup[];   // 0x0000000148A32940
 
 // 0x00000001444C1D20
 void sub_00000001444C1D20(Object_1444C1D20_3* pArg1, Object_1444C1D20* pArg2)
@@ -44,8 +46,8 @@ void sub_00000001444C1D20(Object_1444C1D20_3* pArg1, Object_1444C1D20* pArg2)
     unsigned char nLocal3 = pArg2->n00;
     if (nLocal3 < 3)
     {
-        int nLocal4 = ((unsigned char*)g_0000000148A32930)[nLocal3];
-        int nLocal5 = ((unsigned char*)g_0000000148A32920)[nLocal3];
+        int nLocal4 = ((unsigned char*)num_4x4_blocks_wide_lookup)[nLocal3];
+        int nLocal5 = ((unsigned char*)num_4x4_blocks_high_lookup)[nLocal3];
         int nLocal6 = 0;
         for (; nLocal6 < 2; nLocal6 += nLocal5)
         {
@@ -58,7 +60,7 @@ void sub_00000001444C1D20(Object_1444C1D20_3* pArg1, Object_1444C1D20* pArg2)
     }
     else
     {
-        ++((int*)(&((Object_1444C1D20_1*)pArg1)[((unsigned char*)((void*)""))[nLocal3]]))[nLocal1];
+        ++((int*)(&((Object_1444C1D20_1*)pArg1)[size_group_lookup[nLocal3]]))[nLocal1];
     }
     ++((int*)(&pArg1->aA0[nLocal1]))[nLocal2];
 }

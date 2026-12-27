@@ -9,6 +9,8 @@ struct Object_145347810
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 int sub_00000001453486B0(int, char);   // 0x00000001453486B0
 
+extern int g_0000000149402050[];   // 0x0000000149402050
+
 // 0x0000000145347810
 int sub_0000000145347810(void* pArg1, Object_145347810* pArg2, int nArg3, int nArg4, char nArg5)
 {
@@ -61,7 +63,7 @@ int sub_0000000145347810(void* pArg1, Object_145347810* pArg2, int nArg3, int nA
             {
                 break;
             }
-            if (nArg4 >= ((int*)((void*)""))[(unsigned int)nLocal3] && (nArg5 <= 0 || nArg4 < 0xFDD0 || ((unsigned int)nArg4 > 0xFDEF && (nArg4 & 0xFFFE) != 0xFFFE) || (unsigned int)nArg4 > 0x10FFFF))
+            if (nArg4 >= g_0000000149402050[(unsigned int)nLocal3] && (nArg5 <= 0 || nArg4 < 0xFDD0 || ((unsigned int)nArg4 > 0xFDEF && (nArg4 & 0xFFFE) != 0xFFFE) || (unsigned int)nArg4 > 0x10FFFF))
             {
                 pArg2->n00 = nLocal1;
                 return nArg4;

@@ -33,6 +33,9 @@ int sub_0000000143BA56F0(Object_143BA56F0*, int);   // 0x0000000143BA56F0
 int sub_0000000143BA58C0(Object_143BA58C0*, void*);   // 0x0000000143BA58C0
 int sub_0000000143BA5970(Object_143BA5970*, long long, int);   // 0x0000000143BA5970
 
+extern int g_0000000148417E40[];   // 0x0000000148417E40
+extern int g_0000000148417F40[];   // 0x0000000148417F40
+
 // 0x0000000143BA5A90
 int stbi__parse_huffman_block(Object_143BA5A90* pArg1)
 {
@@ -66,9 +69,9 @@ int stbi__parse_huffman_block(Object_143BA5A90* pArg1)
             }
             nLocal2 -= 257;
             int nLocal3 = ((int*)g_0000000148417DC0)[nLocal2];
-            if (((int*)((void*)""))[nLocal2])
+            if (g_0000000148417E40[nLocal2])
             {
-                nLocal3 += sub_0000000143BA56F0((Object_143BA56F0*)pArg1, ((int*)((void*)""))[nLocal2]);
+                nLocal3 += sub_0000000143BA56F0((Object_143BA56F0*)pArg1, g_0000000148417E40[nLocal2]);
             }
             nLocal2 = sub_0000000143BA58C0((Object_143BA58C0*)pArg1, &pArg1->n818);
             if (nLocal2 < 0)
@@ -76,9 +79,9 @@ int stbi__parse_huffman_block(Object_143BA5A90* pArg1)
                 return sub_0000000143B98930((void*)"bad huffman code");
             }
             int nLocal4 = ((int*)g_0000000148417EC0)[nLocal2];
-            if (((int*)((void*)""))[nLocal2])
+            if (g_0000000148417F40[nLocal2])
             {
-                nLocal4 += sub_0000000143BA56F0((Object_143BA56F0*)pArg1, ((int*)((void*)""))[nLocal2]);
+                nLocal4 += sub_0000000143BA56F0((Object_143BA56F0*)pArg1, g_0000000148417F40[nLocal2]);
             }
             if ((long long)(nLocal1 - (long long)pArg1->p20) < (long long)nLocal4)
             {

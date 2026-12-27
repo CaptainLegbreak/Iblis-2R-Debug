@@ -84,6 +84,8 @@ int sub_0000000143B74CC0(int);   // 0x0000000143B74CC0
 void sub_0000000143B74E10(int, int);   // 0x0000000143B74E10
 void sub_0000000143B74EC0(int, void*);   // 0x0000000143B74EC0
 
+extern char g_000000014824B808[];   // 0x000000014824B808
+
 // 0x000000014370A6D0
 void OsControllerUpdateControllerMap()
 {
@@ -101,7 +103,7 @@ void OsControllerUpdateControllerMap()
             if (pLocal5->n00 || (pLocal6 = sub_0000000140419150(pLocal3, pLocal5->p28), (long long)bcToSeconds(pLocal6) > 3))
             {
                 Object_14370A6D0_3 tLocal7;
-                ZoneScoped((Object_14033A3B0*)(&tLocal7), (void*)"", 1);
+                ZoneScoped((Object_14033A3B0*)(&tLocal7), g_000000014824B808, 1);
                 int nLocal8 = sub_0000000143B642D0(nLocal4, &pLocal5->n04);
                 pLocal5->n00 = !nLocal8 ? 1 : 0;
                 void* pLocal9 = (void*)sub_0000000143794CB0();

@@ -19,7 +19,7 @@ int sub_0000000145371F90(void**, void**, int*, int*, int*);   // 0x0000000145371
 int sub_0000000145371810(void* pArg1, void* pArg2)
 {
     int nLocal2 = pArg1 != 0;
-    nLocal2 || _CrtDbgReportW(2, L"minkernel\\crts\\ucrt\\src\\appcrt\\time\\utime.cpp", 24, 0, L"%ls", (void*)"f") != 1 || (__debugbreak(), 0);
+    nLocal2 || _CrtDbgReportW(2, L"minkernel\\crts\\ucrt\\src\\appcrt\\time\\utime.cpp", 24, 0, L"%ls", (void*)L"file_name != nullptr") != 1 || (__debugbreak(), 0);
     if (!nLocal2)
     {
         ((Object_145371810*)_errno())->n00 = 22;

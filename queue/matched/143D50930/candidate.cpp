@@ -68,6 +68,8 @@ struct Group_143D50930_6
     Object_143D50930_4 tLocal7;
 };
 
+extern char g_000000014863D130[];   // 0x000000014863D130
+
 // 0x0000000143D50930
 void sub_0000000143D50930(Object_143D50930* pArg1)
 {
@@ -81,7 +83,7 @@ void sub_0000000143D50930(Object_143D50930* pArg1)
             if (!pLocal2->n7C)
             {
                 void* pLocal3;
-                if (sub_0000000141013B70(sub_000000014037A720(&pLocal3, &pLocal1, &pLocal2->n88), (void*)""))
+                if (sub_0000000141013B70(sub_000000014037A720(&pLocal3, &pLocal1, &pLocal2->n88), g_000000014863D130))
                 {
                     Object_143D50930_2 tLocal4;
                     sub_0000000140385960((Object_140385960*)(&tLocal4));

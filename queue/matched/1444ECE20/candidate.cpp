@@ -44,13 +44,17 @@ struct Object_1444ECE20_3
     unsigned char n00;                  // 0x00
 };
 
-void sub_00000001401FA900();   // 0x00000001401FA900
+void vpx_reset_mmx_state();   // 0x00000001401FA900
 void sub_00000001443B93A0(void*);   // 0x00000001443B93A0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001443B9400(Object_1443B9400*, int, int);   // 0x00000001443B9400
 void sub_00000001443B9480(void*, int, int, unsigned int);   // 0x00000001443B9480
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001444CF870(Object_1444CF870*, int, int, double, int);   // 0x00000001444CF870
 int sub_00000001444ECD80(void*);   // 0x00000001444ECD80
 void sub_00000001444FA330(Object_1444FA330*);   // 0x00000001444FA330
+
+extern double g_0000000148A49900[];   // 0x0000000148A49900
 
 // 0x00000001444ECE20
 void sub_00000001444ECE20(Object_1444ECE20* pArg1)
@@ -62,16 +66,16 @@ void sub_00000001444ECE20(Object_1444ECE20* pArg1)
         sub_00000001444FA330((Object_1444FA330*)pLocal2);
         sub_00000001443B93A0(pLocal2);
         pLocal2->n03 = 0;
-        sub_00000001401FA900();
+        vpx_reset_mmx_state();
         int nLocal3 = 0;
         for (; nLocal3 < 8; ++nLocal3)
         {
-            unsigned int nLocal4 = sub_00000001444CF870((Object_1444CF870*)(&((Object_1444ECE20_3*)(&pArg1->nB1E28))->n00), pLocal1->n338, pLocal1->n370, ((double*)((void*)""))[nLocal3], pLocal1->n452C);
+            unsigned int nLocal4 = sub_00000001444CF870((Object_1444CF870*)(&((Object_1444ECE20_3*)(&pArg1->nB1E28))->n00), pLocal1->n338, pLocal1->n370, g_0000000148A49900[nLocal3], pLocal1->n452C);
             if (pLocal1->n370 && !(pLocal1->n370 + nLocal4))
             {
                 nLocal4 = -pLocal1->n370 + 1;
             }
-            if (((double*)((void*)""))[nLocal3] == 1.0)
+            if (g_0000000148A49900[nLocal3] == 1.0)
             {
                 continue;
             }

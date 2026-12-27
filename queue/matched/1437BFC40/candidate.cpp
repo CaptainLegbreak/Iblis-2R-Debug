@@ -44,6 +44,8 @@ bool sub_00000001437BF880(void*, unsigned int);   // 0x00000001437BF880
 bool sub_00000001437BF8C0(void*, int);   // 0x00000001437BF8C0
 void* sub_00000001437BF9F0(void*, void*, int, Object_1437BF9F0*, Object_1437BF9F0_1*, unsigned int);   // 0x00000001437BF9F0
 
+extern Object_1437BFC40_2 g_0000000148271C50[];   // 0x0000000148271C50
+
 // 0x00000001437BFC40
 void* sub_00000001437BFC40(void* pArg1, void* pArg2, unsigned int nArg3)
 {
@@ -103,7 +105,7 @@ void* sub_00000001437BFC40(void* pArg1, void* pArg2, unsigned int nArg3)
         int nLocal18 = -nLocal1 - nLocal17;
         int nLocal19 = sub_00000001437BF460(nLocal18) - 121;
         int nLocal20 = nLocal17 - nLocal19;
-        pLocal13 = sub_00000001437BF9F0(pLocal2, (Object_1437BFC40_2*)(void*)"" + nLocal18, nLocal20, (Object_1437BF9F0*)(&nLocal14), (Object_1437BF9F0_1*)(&pLocal15), nLocal6);
+        pLocal13 = sub_00000001437BF9F0(pLocal2, g_0000000148271C50 + nLocal18, nLocal20, (Object_1437BF9F0*)(&nLocal14), (Object_1437BF9F0_1*)(&pLocal15), nLocal6);
         if (nLocal17 <= 1)
         {
             nLocal8 = 1;

@@ -50,6 +50,8 @@ void* sub_0000000143B98BF0(int, int, int, int);   // 0x0000000143B98BF0
 // iblis: differs the caller takes 8 bytes
 int sub_0000000143BA65B0(int, int, int);   // 0x0000000143BA65B0
 
+extern unsigned char g_0000000148418320[];   // 0x0000000148418320
+
 // 0x0000000143BA6660
 int sub_0000000143BA6660(Object_143BA6660* pArg1, unsigned long long nArg2, unsigned int nArg3, int nArg4, unsigned int nArg5, unsigned int nArg6, int nArg7, int nArg8)
 {
@@ -336,7 +338,7 @@ int sub_0000000143BA6660(Object_143BA6660* pArg1, unsigned long long nArg2, unsi
         {
             unsigned long long nLocal18 = (unsigned long long)((char*)pArg1->p18 + (nLocal3 * nLocal10));
             unsigned long long nLocal19 = (unsigned long long)((char*)((char*)(&((char*)pArg1->p18)[nLocal3 * nLocal10]) + (nArg5 * nArg4)) - (unsigned long long)nLocal8);
-            unsigned char nLocal20 = (unsigned char)(!nArg8 ? ((unsigned char*)((void*)""))[nArg7] : 1);
+            unsigned char nLocal20 = (unsigned char)(!nArg8 ? g_0000000148418320[nArg7] : 1);
             if (nArg7 == 4)
             {
                 nLocal15 = nArg5 * nLocal4;

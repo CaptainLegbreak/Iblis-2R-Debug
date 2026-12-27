@@ -133,9 +133,12 @@ struct ImDrawList
     void* _unk0x00[1];
 };
 extern int g_00000001483BA9F0[];   // 0x00000001483BA9F0
+// iblis: differs the types here are placeholders, and the code is the same
 extern char g_0000000149C742A8[];   // 0x0000000149C742A8
 extern void* g_000000014B0E78B0;   // 0x000000014B0E78B0
+// iblis: differs the types here are placeholders, and the code is the same
 extern char g_000000014B0E796C[];   // 0x000000014B0E796C
+// iblis: differs the types here are placeholders, and the code is the same
 extern char g_000000014B0E7A3C[];   // 0x000000014B0E7A3C
 extern char g_000000014B0E7A7C[];   // 0x000000014B0E7A7C
 extern void* g_000000014B0E7B30;   // 0x000000014B0E7B30
@@ -157,10 +160,13 @@ void sub_00000001429CD2F0(Object_1429CD2F0*, void*, float, int, int);   // 0x000
 void sub_00000001429CD5D0(void*, void*, int, void*, void*);   // 0x00000001429CD5D0
 int sub_0000000142A0F8C0(unsigned char*, long long, void*, ...);   // 0x0000000142A0F8C0
 void* sub_00000001439C1020(void*, void*, void*);   // 0x00000001439C1020
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001439C1080(void*, void*, void*);   // 0x00000001439C1080
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001439C10E0(void*, float);   // 0x00000001439C10E0
 void* sub_00000001439C1130(Object_1439C1130*, float);   // 0x00000001439C1130
 float sub_00000001439C1210(void*);   // 0x00000001439C1210
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001439C54B0(Object_1439C54B0_2*, Object_1439C54B0_1*, float);   // 0x00000001439C54B0
 void* sub_00000001439C5600(Object_1439C5600_2*, Object_1439C5600_1*, Object_1439C5600_3*);   // 0x00000001439C5600
 void* sub_00000001439C56C0(Object_1439C56C0_2*, Object_1439C56C0_1*, Object_1439C56C0_3*);   // 0x00000001439C56C0
@@ -173,6 +179,8 @@ void* sub_00000001439D3CA0(int*, void*);   // 0x00000001439D3CA0
 void* sub_00000001439D3D20(Object_1439D3D20*, float);   // 0x00000001439D3D20
 void* sub_00000001439D47B0(Object_1439D47B0*, Object_1439D47B0*);   // 0x00000001439D47B0
 extern "C" float sqrtf(float);
+
+extern float g_00000001483BABA8[];   // 0x00000001483BABA8
 
 // 0x00000001439CC6A0
 void sub_00000001439CC6A0(int nArg1)
@@ -255,9 +263,9 @@ void sub_00000001439CC6A0(int nArg1)
             for (; nLocal47 < 4; ++nLocal47)
             {
                 Object_1439CC6A0_8 tLocal49;
-                void* pLocal48 = sub_00000001439C54B0((Object_1439C54B0_2*)(&tLocal12), (Object_1439C54B0_1*)(&tLocal49), ((float*)((void*)""))[nLocal47 * 2]);
+                void* pLocal48 = sub_00000001439C54B0((Object_1439C54B0_2*)(&tLocal12), (Object_1439C54B0_1*)(&tLocal49), g_00000001483BABA8[nLocal47 * 2]);
                 Object_1439CC6A0_9 tLocal51;
-                void* pLocal50 = sub_00000001439C54B0((Object_1439C54B0_2*)(&tLocal13), (Object_1439C54B0_1*)(&tLocal51), ((float*)((void*)""))[nLocal47 * 2 + 1]);
+                void* pLocal50 = sub_00000001439C54B0((Object_1439C54B0_2*)(&tLocal13), (Object_1439C54B0_1*)(&tLocal51), g_00000001483BABA8[nLocal47 * 2 + 1]);
                 Object_1439CC6A0_10 tLocal53;
                 void* pLocal52 = sub_00000001439C56C0((Object_1439C56C0_2*)pLocal48, (Object_1439C56C0_1*)(&tLocal53), (Object_1439C56C0_3*)pLocal50);
                 float fLocal54 = g_000000014B0E7B48;

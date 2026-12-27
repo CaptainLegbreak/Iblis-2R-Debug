@@ -7,6 +7,8 @@ struct Object_14532ECC0
 };
 
 
+extern long long g_00000001493D3F00[];   // 0x00000001493D3F00
+
 // 0x000000014532ECC0
 void* sub_000000014532ECC0(void* pArg1, unsigned long long nArg2)
 {
@@ -15,7 +17,7 @@ void* sub_000000014532ECC0(void* pArg1, unsigned long long nArg2)
     for (; nLocal2 < nArg2; ++nLocal2)
     {
         unsigned char nLocal3 = ((Object_14532ECC0*)((char*)pArg1 + nLocal2))->n00;
-        pLocal1 = (void*)(((long long*)((void*)""))[*(unsigned char*)((char*)&pLocal1 + 0) ^ nLocal3] ^ (unsigned long long)pLocal1 >> 8);
+        pLocal1 = (void*)(g_00000001493D3F00[*(unsigned char*)((char*)&pLocal1 + 0) ^ nLocal3] ^ (unsigned long long)pLocal1 >> 8);
     }
     return pLocal1;
 }

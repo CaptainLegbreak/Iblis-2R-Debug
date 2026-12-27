@@ -54,6 +54,9 @@ void sub_00000001437F39C0(Object_1437F39C0*);   // 0x00000001437F39C0
 void sub_00000001437F6E80(Stream_140B5F460*);   // 0x00000001437F6E80
 void sub_00000001437FF250(Object_1438029F0*, void*, int, int);   // 0x00000001437FF250
 
+extern unsigned char g_000000014827B400[];   // 0x000000014827B400
+extern unsigned char g_000000014827B500[];   // 0x000000014827B500
+
 // 0x00000001437F6090
 int sub_00000001437F6090(Object_1437F6090* pArg1, int nArg2)
 {
@@ -98,15 +101,15 @@ int sub_00000001437F6090(Object_1437F6090* pArg1, int nArg2)
             ((unsigned char*)pArg1->p16E8)[pArg1->n16F4] = nLocal4;
             ++pArg1->n16F4;
             --nLocal5;
-            ++pArg1->aBC[((unsigned char*)((void*)""))[(unsigned int)nLocal4] + 257].n00;
+            ++pArg1->aBC[g_000000014827B400[(unsigned int)nLocal4] + 257].n00;
             int nLocal6;
             if (nLocal5 < 256)
             {
-                nLocal6 = ((unsigned char*)((void*)""))[(unsigned int)nLocal5];
+                nLocal6 = g_000000014827B500[(unsigned int)nLocal5];
             }
             else
             {
-                nLocal6 = ((unsigned char*)((void*)""))[(nLocal5 >> 7) + 256];
+                nLocal6 = g_000000014827B500[(nLocal5 >> 7) + 256];
             }
             ++pArg1->a9B0[nLocal6].n00;
             nLocal7 = pArg1->n16F4 == pArg1->n16F0 - 1;

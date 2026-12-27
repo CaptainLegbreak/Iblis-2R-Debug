@@ -45,7 +45,8 @@ struct Object_144456D60_5
 };
 
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
-int sub_00000001444265A0(void*, void*, void*, void*, int);   // 0x00000001444265A0
+int vp9_get_mvpred_var(void*, void*, void*, void*, int);   // 0x00000001444265A0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014445A550(void*, void*, int, int, int, void*, void*, int, void*, void*);   // 0x000000014445A550
 // iblis: differs the result is used here
 int sub_000000014445A600(void*, void*, int, int, int, void*, void*, int, void*, void*);   // 0x000000014445A600
@@ -56,6 +57,9 @@ int sub_000000014445A810(void*, void*, int, int, int, void*, void*, int, void*, 
 int sub_000000014445B270(Object_14445B270*, void*, void*, int, int, int, int, void*, void*, void*, int*);   // 0x000000014445B270
 int sub_000000014445B5A0(Object_14445B5A0_1*, Object_14445B5A0_7*, Object_14445B5A0_3*, int, void*, void*, Object_14445B5A0_5*, int*);   // 0x000000014445B5A0
 int sub_000000014445B960(Object_14445B960_1*, Object_14445B960_2*);   // 0x000000014445B960
+
+extern unsigned char b_width_log2_lookup[];   // 0x0000000148A328D0
+extern unsigned char b_height_log2_lookup[];   // 0x0000000148A328E0
 
 // 0x0000000144456D60
 int sub_0000000144456D60(Object_144456D60* pArg1, Object_144456D60_4* pArg2, unsigned char nArg3, void* pArg4, int nArg5, int nArg6, void* pArg7, void* pArg8, Object_144456D60_5* pArg9, int nArg10, int nArg11)
@@ -106,7 +110,7 @@ int sub_0000000144456D60(Object_144456D60* pArg1, Object_144456D60_4* pArg2, uns
         if (sub_000000014445B960((Object_14445B960_1*)pArg1, (Object_14445B960_2*)pArg2))
         {
             long long nLocal5 = (long long)pLocal2->n90;
-            nLocal5 >>= 8 - (((unsigned char*)((void*)""))[(unsigned int)nArg3] + ((unsigned char*)((void*)""))[(unsigned int)nArg3]);
+            nLocal5 >>= 8 - (b_width_log2_lookup[(unsigned int)nArg3] + b_height_log2_lookup[(unsigned int)nArg3]);
             if ((long long)nLocal1 > nLocal5)
             {
                     int nLocal7;
@@ -125,7 +129,7 @@ int sub_0000000144456D60(Object_144456D60* pArg1, Object_144456D60_4* pArg2, uns
     }
     if (nLocal3 != 1 && nArg11 && nLocal1 < nArg10)
     {
-        nLocal1 = sub_00000001444265A0(pArg2, pArg9, pArg8, pLocal4, 1);
+        nLocal1 = vp9_get_mvpred_var(pArg2, pArg9, pArg8, pLocal4, 1);
     }
     return nLocal1;
 }

@@ -123,14 +123,17 @@ struct Object_144508B90_18
 
 void sub_00000001443C5A90(void*, int, int, unsigned char);   // 0x00000001443C5A90
 int sub_00000001444FFB40(int, int, int);   // 0x00000001444FFB40
-bool sub_00000001444FFEF0(unsigned char, void*);   // 0x00000001444FFEF0
+bool get_plane_block_size(unsigned char, void*);   // 0x00000001444FFEF0
+
+extern unsigned char b_width_log2_lookup[];   // 0x0000000148A328D0
+extern unsigned char b_height_log2_lookup[];   // 0x0000000148A328E0
 
 // 0x0000000144508B90
 void sub_0000000144508B90(Object_144508B90_13* pArg1, Object_144508B90* pArg2, unsigned char nArg3, int nArg4, int nArg5, char nArg6, unsigned char nArg7, unsigned int nArg8, int nArg9, void* pArg10, Object_144508B90_15* pArg11, Object_144508B90_18* pArg12)
 {
     Object_144508B90_1* pLocal1 = (Object_144508B90_1*)(&pArg2->n6150);
     Object_144508B90_3* pLocal2 = (Object_144508B90_3*)((long long*)pLocal1->p1A8)[0];
-    unsigned char nLocal3 = (unsigned char)sub_00000001444FFEF0(nArg3, &((Object_144508B90_2*)pLocal1)[1]);
+    unsigned char nLocal3 = (unsigned char)get_plane_block_size(nArg3, &((Object_144508B90_2*)pLocal1)[1]);
     unsigned int nLocal4 = nArg8;
     int nLocal5 = nArg9;
     int nLocal6 = 1;
@@ -146,7 +149,7 @@ void sub_0000000144508B90(Object_144508B90_13* pArg1, Object_144508B90* pArg2, u
         int nLocal8 = (unsigned int)(pArg2->n68D4 << 4) < nLocal7 ? pArg2->n68D4 << 4 : (int)nLocal7;
         nLocal9 = (short)((unsigned short*)((Object_144508B90_2*)pLocal1)[0].p78)[1] * (short)((unsigned short*)((Object_144508B90_2*)pLocal1)[0].p78)[1] >> 3;
         nLocal9 = sub_00000001444FFB40(nLocal9, nLocal8, nLocal7);
-        nLocal9 = nLocal9 >> 8 - (((unsigned char*)((void*)""))[nArg3] + ((unsigned char*)((void*)""))[nArg3]);
+        nLocal9 = nLocal9 >> 8 - (b_width_log2_lookup[nArg3] + b_height_log2_lookup[nArg3]);
         nLocal10 = (short)((unsigned short*)((Object_144508B90_2*)pLocal1)[0].p78)[0] * (short)((unsigned short*)((Object_144508B90_2*)pLocal1)[0].p78)[0] >> 6;
     }
     else

@@ -35,6 +35,9 @@ void sub_00000001444848A0(void*, int, void*, void*, unsigned char*, unsigned cha
 
 struct Tag_144484A70_nLocal5 { unsigned char n00; unsigned char n01; unsigned char n02; };
 
+extern char g_0000000148A2E290[];   // 0x0000000148A2E290
+extern char g_0000000148A2E2A0[];   // 0x0000000148A2E2A0
+
 // 0x0000000144484A70
 void sub_0000000144484A70(Object_144484A70* pArg1)
 {
@@ -42,8 +45,8 @@ void sub_0000000144484A70(Object_144484A70* pArg1)
     void* pLocal2 = &pArg1->n1CA00;
     int nLocal3;
     Object_144484A70_2 tLocal4;
-    sub_00000001444848A0(pLocal2, 5, (void*)"", (void*)"", (unsigned char*)(&nLocal3), &pLocal1->n1DCB, (void**)(&tLocal4), &pArg1->n19624);
+    sub_00000001444848A0(pLocal2, 5, (void*)"", g_0000000148A2E290, (unsigned char*)(&nLocal3), &pLocal1->n1DCB, (void**)(&tLocal4), &pArg1->n19624);
     Tag_144484A70_nLocal5 nLocal5;
     Object_144484A70_3 tLocal6;
-    sub_00000001444848A0(pLocal2, 4, (void*)"", (void*)"", (unsigned char*)(&nLocal5), &pLocal1->n1DCF, (void**)(&tLocal6), &pArg1->n19638);
+    sub_00000001444848A0(pLocal2, 4, (void*)"", g_0000000148A2E2A0, (unsigned char*)(&nLocal5), &pLocal1->n1DCF, (void**)(&tLocal6), &pArg1->n19638);
 }

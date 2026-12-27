@@ -18,6 +18,9 @@ struct Object_1437EEE20_2
 };
 
 
+extern Object_1437EEE20 crc_table[];   // 0x00000001482780D0
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x00000001437EEE20
 unsigned int sub_00000001437EEE20(unsigned int nArg1, unsigned long long nArg2, unsigned long long nArg3)
 {
@@ -25,7 +28,7 @@ unsigned int sub_00000001437EEE20(unsigned int nArg1, unsigned long long nArg2, 
     nLocal1 = ~nLocal1;
     while (nArg3 && nArg2 & 3)
     {
-        nLocal1 = ((int*)(&((Object_1437EEE20*)(void*)"")[4]))[nLocal1 >> 24 ^ ((Object_1437EEE20_1*)nArg2)->n00] ^ nLocal1 << 8;
+        nLocal1 = ((int*)(&crc_table[4]))[nLocal1 >> 24 ^ ((Object_1437EEE20_1*)nArg2)->n00] ^ nLocal1 << 8;
         ++nArg2;
         --nArg3;
     }
@@ -34,35 +37,35 @@ unsigned int sub_00000001437EEE20(unsigned int nArg1, unsigned long long nArg2, 
     {
         nLocal1 ^= pLocal2->n00;
         pLocal2 = (Object_1437EEE20_2*)(&pLocal2->n04);
-        nLocal1 = ((int*)(&((Object_1437EEE20*)(void*)"")[4]))[nLocal1 & 255] ^ ((int*)(&((Object_1437EEE20*)(void*)"")[5]))[nLocal1 >> 8 & 255] ^ ((int*)(&((Object_1437EEE20*)(void*)"")[6]))[nLocal1 >> 16 & 255] ^ ((int*)(&((Object_1437EEE20*)(void*)"")[7]))[nLocal1 >> 24];
+        nLocal1 = ((int*)(&crc_table[4]))[nLocal1 & 255] ^ ((int*)(&crc_table[5]))[nLocal1 >> 8 & 255] ^ ((int*)(&crc_table[6]))[nLocal1 >> 16 & 255] ^ ((int*)(&crc_table[7]))[nLocal1 >> 24];
         nLocal1 ^= pLocal2->n00;
         pLocal2 = (Object_1437EEE20_2*)(&pLocal2->n04);
-        nLocal1 = ((int*)(&((Object_1437EEE20*)(void*)"")[4]))[nLocal1 & 255] ^ ((int*)(&((Object_1437EEE20*)(void*)"")[5]))[nLocal1 >> 8 & 255] ^ ((int*)(&((Object_1437EEE20*)(void*)"")[6]))[nLocal1 >> 16 & 255] ^ ((int*)(&((Object_1437EEE20*)(void*)"")[7]))[nLocal1 >> 24];
+        nLocal1 = ((int*)(&crc_table[4]))[nLocal1 & 255] ^ ((int*)(&crc_table[5]))[nLocal1 >> 8 & 255] ^ ((int*)(&crc_table[6]))[nLocal1 >> 16 & 255] ^ ((int*)(&crc_table[7]))[nLocal1 >> 24];
         nLocal1 ^= pLocal2->n00;
         pLocal2 = (Object_1437EEE20_2*)(&pLocal2->n04);
-        nLocal1 = ((int*)(&((Object_1437EEE20*)(void*)"")[4]))[nLocal1 & 255] ^ ((int*)(&((Object_1437EEE20*)(void*)"")[5]))[nLocal1 >> 8 & 255] ^ ((int*)(&((Object_1437EEE20*)(void*)"")[6]))[nLocal1 >> 16 & 255] ^ ((int*)(&((Object_1437EEE20*)(void*)"")[7]))[nLocal1 >> 24];
+        nLocal1 = ((int*)(&crc_table[4]))[nLocal1 & 255] ^ ((int*)(&crc_table[5]))[nLocal1 >> 8 & 255] ^ ((int*)(&crc_table[6]))[nLocal1 >> 16 & 255] ^ ((int*)(&crc_table[7]))[nLocal1 >> 24];
         nLocal1 ^= pLocal2->n00;
         pLocal2 = (Object_1437EEE20_2*)(&pLocal2->n04);
-        nLocal1 = ((int*)(&((Object_1437EEE20*)(void*)"")[4]))[nLocal1 & 255] ^ ((int*)(&((Object_1437EEE20*)(void*)"")[5]))[nLocal1 >> 8 & 255] ^ ((int*)(&((Object_1437EEE20*)(void*)"")[6]))[nLocal1 >> 16 & 255] ^ ((int*)(&((Object_1437EEE20*)(void*)"")[7]))[nLocal1 >> 24];
+        nLocal1 = ((int*)(&crc_table[4]))[nLocal1 & 255] ^ ((int*)(&crc_table[5]))[nLocal1 >> 8 & 255] ^ ((int*)(&crc_table[6]))[nLocal1 >> 16 & 255] ^ ((int*)(&crc_table[7]))[nLocal1 >> 24];
         nLocal1 ^= pLocal2->n00;
         pLocal2 = (Object_1437EEE20_2*)(&pLocal2->n04);
-        nLocal1 = ((int*)(&((Object_1437EEE20*)(void*)"")[4]))[nLocal1 & 255] ^ ((int*)(&((Object_1437EEE20*)(void*)"")[5]))[nLocal1 >> 8 & 255] ^ ((int*)(&((Object_1437EEE20*)(void*)"")[6]))[nLocal1 >> 16 & 255] ^ ((int*)(&((Object_1437EEE20*)(void*)"")[7]))[nLocal1 >> 24];
+        nLocal1 = ((int*)(&crc_table[4]))[nLocal1 & 255] ^ ((int*)(&crc_table[5]))[nLocal1 >> 8 & 255] ^ ((int*)(&crc_table[6]))[nLocal1 >> 16 & 255] ^ ((int*)(&crc_table[7]))[nLocal1 >> 24];
         nLocal1 ^= pLocal2->n00;
         pLocal2 = (Object_1437EEE20_2*)(&pLocal2->n04);
-        nLocal1 = ((int*)(&((Object_1437EEE20*)(void*)"")[4]))[nLocal1 & 255] ^ ((int*)(&((Object_1437EEE20*)(void*)"")[5]))[nLocal1 >> 8 & 255] ^ ((int*)(&((Object_1437EEE20*)(void*)"")[6]))[nLocal1 >> 16 & 255] ^ ((int*)(&((Object_1437EEE20*)(void*)"")[7]))[nLocal1 >> 24];
+        nLocal1 = ((int*)(&crc_table[4]))[nLocal1 & 255] ^ ((int*)(&crc_table[5]))[nLocal1 >> 8 & 255] ^ ((int*)(&crc_table[6]))[nLocal1 >> 16 & 255] ^ ((int*)(&crc_table[7]))[nLocal1 >> 24];
         nLocal1 ^= pLocal2->n00;
         pLocal2 = (Object_1437EEE20_2*)(&pLocal2->n04);
-        nLocal1 = ((int*)(&((Object_1437EEE20*)(void*)"")[4]))[nLocal1 & 255] ^ ((int*)(&((Object_1437EEE20*)(void*)"")[5]))[nLocal1 >> 8 & 255] ^ ((int*)(&((Object_1437EEE20*)(void*)"")[6]))[nLocal1 >> 16 & 255] ^ ((int*)(&((Object_1437EEE20*)(void*)"")[7]))[nLocal1 >> 24];
+        nLocal1 = ((int*)(&crc_table[4]))[nLocal1 & 255] ^ ((int*)(&crc_table[5]))[nLocal1 >> 8 & 255] ^ ((int*)(&crc_table[6]))[nLocal1 >> 16 & 255] ^ ((int*)(&crc_table[7]))[nLocal1 >> 24];
         nLocal1 ^= pLocal2->n00;
         pLocal2 = (Object_1437EEE20_2*)(&pLocal2->n04);
-        nLocal1 = ((int*)(&((Object_1437EEE20*)(void*)"")[4]))[nLocal1 & 255] ^ ((int*)(&((Object_1437EEE20*)(void*)"")[5]))[nLocal1 >> 8 & 255] ^ ((int*)(&((Object_1437EEE20*)(void*)"")[6]))[nLocal1 >> 16 & 255] ^ ((int*)(&((Object_1437EEE20*)(void*)"")[7]))[nLocal1 >> 24];
+        nLocal1 = ((int*)(&crc_table[4]))[nLocal1 & 255] ^ ((int*)(&crc_table[5]))[nLocal1 >> 8 & 255] ^ ((int*)(&crc_table[6]))[nLocal1 >> 16 & 255] ^ ((int*)(&crc_table[7]))[nLocal1 >> 24];
         nArg3 -= 32;
     }
     while (nArg3 >= 4)
     {
         nLocal1 ^= pLocal2->n00;
         pLocal2 = (Object_1437EEE20_2*)(&pLocal2->n04);
-        nLocal1 = ((int*)(&((Object_1437EEE20*)(void*)"")[4]))[nLocal1 & 255] ^ ((int*)(&((Object_1437EEE20*)(void*)"")[5]))[nLocal1 >> 8 & 255] ^ ((int*)(&((Object_1437EEE20*)(void*)"")[6]))[nLocal1 >> 16 & 255] ^ ((int*)(&((Object_1437EEE20*)(void*)"")[7]))[nLocal1 >> 24];
+        nLocal1 = ((int*)(&crc_table[4]))[nLocal1 & 255] ^ ((int*)(&crc_table[5]))[nLocal1 >> 8 & 255] ^ ((int*)(&crc_table[6]))[nLocal1 >> 16 & 255] ^ ((int*)(&crc_table[7]))[nLocal1 >> 24];
         nArg3 -= 4;
     }
     nArg2 = (unsigned long long)pLocal2;
@@ -70,7 +73,7 @@ unsigned int sub_00000001437EEE20(unsigned int nArg1, unsigned long long nArg2, 
     {
         do
         {
-            nLocal1 = ((int*)(&((Object_1437EEE20*)(void*)"")[4]))[nLocal1 >> 24 ^ ((Object_1437EEE20_1*)nArg2)->n00] ^ nLocal1 << 8;
+            nLocal1 = ((int*)(&crc_table[4]))[nLocal1 >> 24 ^ ((Object_1437EEE20_1*)nArg2)->n00] ^ nLocal1 << 8;
             ++nArg2;
             --nArg3;
         } while (nArg3);

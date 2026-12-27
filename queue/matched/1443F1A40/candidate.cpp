@@ -80,6 +80,8 @@ void* sub_00000001443FD880(Object_1443FD880_3*, Object_1443FD880_1*, int*, int*,
 void* sub_00000001443FDE00(void*, void*, void*, void*, void*, void*, void*, unsigned char, unsigned char);   // 0x00000001443FDE00
 // iblis: differs the object is seen here through a placeholder type of this unit
 
+extern unsigned short vp9_prob_cost[];   // 0x0000000148A48AC0
+
 // 0x00000001443F1A40
 void sub_00000001443F1A40(Object_1443F1A40* pArg1, Object_1443F1A40_1* pArg2, Object_1443F1A40_5* pArg3, unsigned char nArg4, Object_1443F1A40_2* pArg5, void* pArg6)
 {
@@ -129,12 +131,12 @@ void sub_00000001443F1A40(Object_1443F1A40* pArg1, Object_1443F1A40_1* pArg2, Ob
     sub_00000001443FDE00(pArg1, pArg2, pArg5, &nLocal5, &nLocal7, &pLocal11, &nLocal9, *(unsigned char*)((char*)&nLocal13 + 0), nLocal12);
     if (nLocal8 && nLocal9)
     {
-        pArg3->n00 = nLocal4 + nLocal5 - nLocal6 - nLocal7 + ((unsigned short*)((void*)""))[256 - sub_00000001443F0F70(pLocal1, pLocal2)];
+        pArg3->n00 = nLocal4 + nLocal5 - nLocal6 - nLocal7 + vp9_prob_cost[256 - sub_00000001443F0F70(pLocal1, pLocal2)];
         pArg3->p08 = (void*)(nLocal10 + (long long)pLocal11);
     }
     else
     {
-        pArg3->n00 = nLocal4 + nLocal5 + ((unsigned short*)((void*)""))[sub_00000001443F0F70(pLocal1, pLocal2)];
+        pArg3->n00 = nLocal4 + nLocal5 + vp9_prob_cost[sub_00000001443F0F70(pLocal1, pLocal2)];
         pArg3->p08 = (void*)(nLocal10 + (long long)pLocal11);
     }
     *(Object_1443F1A40_7*)pArg5 = *(Object_1443F1A40_7*)(void*)((long long*)pLocal2->p1A8)[0];

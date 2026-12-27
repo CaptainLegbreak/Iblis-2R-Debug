@@ -74,6 +74,8 @@ struct Frame_1437CD1D0_1
     unsigned short nLocal7;
 };
 
+extern int g_0000000148274290[];   // 0x0000000148274290
+
 // 0x00000001437CD1D0
 int sub_00000001437CD1D0(void* pArg1, int nArg2, void* pArg3, void* pArg4)
 {
@@ -112,7 +114,7 @@ int sub_00000001437CD1D0(void* pArg1, int nArg2, void* pArg3, void* pArg4)
             D2_ASSERT_TEXT_MESSAGE(false, "false", "Unexpected!");
         }
     }
-    int nLocal8 = ((int*)((void*)""))[pLocal2->n08];
+    int nLocal8 = g_0000000148274290[pLocal2->n08];
     nLocal1 = getsockopt(pArg1, ((int*)g_00000001482742E8)[nLocal3], pLocal2->n00, pLocal4, &nLocal8);
     if (pLocal2->n04 != pLocal2->n08)
     {

@@ -15,8 +15,11 @@ struct Object_14533E2D0_1
 extern char g_00000001493D66C0[];   // 0x00000001493D66C0
 extern char g_0000000149CF62B0[];   // 0x0000000149CF62B0
 extern "C" void* memcpy(void*, const void*, unsigned long long);
-void sub_000000014533D970(void*, void*);   // 0x000000014533D970
+void uprv_checkValidMemory(void*, void*);   // 0x000000014533D970
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014534A220(Object_14534A220*, void*, ...);   // 0x000000014534A220
+
+extern unsigned char g_00000001493D63C0[];   // 0x00000001493D63C0
 
 // 0x000000014533E2D0
 int sub_000000014533E2D0(void* pArg1, void* pArg2, int nArg3, void* pArg4, Object_14533E2D0* pArg5)
@@ -38,7 +41,7 @@ int sub_000000014533E2D0(void* pArg1, void* pArg2, int nArg3, void* pArg4, Objec
         ++nLocal1;
         if (nLocal3)
         {
-            nLocal3 = ((unsigned char*)((void*)""))[(unsigned int)nLocal3];
+            nLocal3 = g_00000001493D63C0[(unsigned int)nLocal3];
             if (!nLocal3 || nLocal3 > 127 || !(((int*)g_00000001493D66C0)[nLocal3 >> 5] & 1 << (nLocal3 & 31)))
             {
                 sub_000000014534A220((Object_14534A220*)pArg1, g_0000000149CF62B0, nArg3, nArg3 - nLocal2);
@@ -50,7 +53,7 @@ int sub_000000014533E2D0(void* pArg1, void* pArg2, int nArg3, void* pArg4, Objec
     }
     if (nArg3 > 0 && pArg2 != pArg4)
     {
-        sub_000000014533D970(pArg2, (void*)1);
+        uprv_checkValidMemory(pArg2, (void*)1);
         memcpy(pArg4, pArg2, (long long)nArg3);
     }
     return nArg3;

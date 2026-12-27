@@ -119,21 +119,26 @@ extern "C" void* memset(void*, int, unsigned long long);
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 void sub_00000001443C59F0(void*, int, int, unsigned char);   // 0x00000001443C59F0
 void sub_00000001443C5A90(void*, int, int, unsigned char);   // 0x00000001443C5A90
-void sub_00000001443C5F80(void*, int, void*, int, int, void*);   // 0x00000001443C5F80
+void vp9_setup_pre_planes(void*, int, void*, int, int, void*);   // 0x00000001443C5F80
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001444A5C70(Object_1444A5C70*, unsigned char);   // 0x00000001444A5C70
-void sub_00000001444A7DE0(void*, unsigned char, int, int);   // 0x00000001444A7DE0
-int sub_00000001444ACFB0(void*, int, int);   // 0x00000001444ACFB0
-int sub_00000001444AD040(void*);   // 0x00000001444AD040
-int sub_00000001444AD080(void*);   // 0x00000001444AD080
+void vp9_encode_intra_block_plane(void*, unsigned char, int, int);   // 0x00000001444A7DE0
+// iblis: differs the types here are placeholders, and the code is the same
+int segfeature_active(void*, int, int);   // 0x00000001444ACFB0
+int is_inter_block(void*);   // 0x00000001444AD040
+int has_second_ref(void*);   // 0x00000001444AD080
 bool sub_00000001444AD190(void*, void*);   // 0x00000001444AD190
 int sub_00000001444ADAB0(void*);   // 0x00000001444ADAB0
 void* sub_00000001444ADC00(unsigned char, int, void*);   // 0x00000001444ADC00
-void* sub_00000001444ADF50(void*, unsigned char);   // 0x00000001444ADF50
+void* get_ref_frame_buffer(void*, unsigned char);   // 0x00000001444ADF50
 void sub_00000001444AE0A0(void*, void*, unsigned char, unsigned char);   // 0x00000001444AE0A0
 void sub_00000001444C1D20(Object_1444C1D20_3*, Object_1444C1D20*);   // 0x00000001444C1D20
 void sub_00000001444C1EE0(Object_1444C1EE0*, Object_1444C1EE0_1*, int, int, unsigned char);   // 0x00000001444C1EE0
 void sub_00000001444C7C80(void*, Object_1444C7C80_3*, void*, int, int, unsigned char);   // 0x00000001444C7C80
 void sub_00000001444C9AB0(Object_1444C9AB0_1*, Object_1444C9AB0_3*, int, int, unsigned char);   // 0x00000001444C9AB0
+
+extern unsigned char max_txsize_lookup[];   // 0x0000000148A32AA0
+extern unsigned char tx_mode_to_biggest_tx_size[];   // 0x0000000148A32AB0
 
 // 0x00000001444AF300
 void sub_00000001444AF300(Object_1444AF300* pArg1, Object_1444AF300_6* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6, unsigned char nArg7, Object_1444AF300_5* pArg8)
@@ -142,7 +147,7 @@ void sub_00000001444AF300(Object_1444AF300* pArg1, Object_1444AF300_6* pArg2, vo
     Object_1444AF300_1* pLocal2 = (Object_1444AF300_1*)pArg2;
     Object_1444AF300_2* pLocal3 = (Object_1444AF300_2*)(&pLocal2->n6150);
     Object_1444AF300_4* pLocal4 = (Object_1444AF300_4*)((long long*)pLocal3->p1A8)[0];
-    int nLocal5 = sub_00000001444ACFB0(&pLocal1->n10E8, pLocal4->n04, 3);
+    int nLocal5 = segfeature_active(&pLocal1->n10E8, pLocal4->n04, 3);
     pLocal2->n63D0 = !pLocal2->n63CC && pLocal4->n00 >= 3 && pArg1->n2D43C != 2 && pArg1->n2D43C != 3 && pArg1->nB21F4;
     if (!pLocal2->n63D0 && !pArg1->nB2304)
     {
@@ -156,7 +161,7 @@ void sub_00000001444AF300(Object_1444AF300* pArg1, Object_1444AF300_6* pArg2, vo
     {
         return;
     }
-    if (!sub_00000001444AD040(pLocal4))
+    if (!is_inter_block(pLocal4))
     {
         pLocal4->n03 = 1;
         int nLocal6 = 0;
@@ -171,7 +176,7 @@ void sub_00000001444AF300(Object_1444AF300* pArg1, Object_1444AF300_6* pArg2, vo
             {
                 nLocal7 = 3;
             }
-            sub_00000001444A7DE0(pLocal2, *(unsigned char*)((char*)&nLocal7 + 0), nLocal6, 1);
+            vp9_encode_intra_block_plane(pLocal2, *(unsigned char*)((char*)&nLocal7 + 0), nLocal6, 1);
         }
         if (nArg4)
         {
@@ -190,14 +195,14 @@ void sub_00000001444AF300(Object_1444AF300* pArg1, Object_1444AF300_6* pArg2, vo
     }
     else
     {
-        int nLocal9 = sub_00000001444AD080(pLocal4);
+        int nLocal9 = has_second_ref(pLocal4);
         sub_00000001444AE0A0(pLocal1, pLocal3, pLocal4->a08[0], pLocal4->a08[1]);
         int nLocal10 = 0;
         for (; nLocal10 < nLocal9 + 1; ++nLocal10)
         {
-            void* pLocal11 = sub_00000001444ADF50(pArg1, pLocal4->a08[nLocal10]);
+            void* pLocal11 = get_ref_frame_buffer(pArg1, pLocal4->a08[nLocal10]);
             pLocal11 || (_wassert(L"cfg != NULL", L"D:\\jenkins\\workspace\\diablo2_pipeline\\contrib\\vpx\\vp9\\encoder\\vp9_encodeframe.c", 0x10EB), 0);
-            sub_00000001443C5F80(pLocal3, nLocal10, pLocal11, nArg5, nArg6, (void*)(pLocal3->a1E8[nLocal10] + 16));
+            vp9_setup_pre_planes(pLocal3, nLocal10, pLocal11, nArg5, nArg6, (void*)(pLocal3->a1E8[nLocal10] + 16));
         }
         if (!pArg1->nB234C || !pArg8->n2BC || nLocal5)
         {
@@ -246,23 +251,23 @@ void sub_00000001444AF300(Object_1444AF300* pArg1, Object_1444AF300_6* pArg2, vo
     !nLocal5 || pLocal4->n03 || (_wassert(L"mi->skip", L"D:\\jenkins\\workspace\\diablo2_pipeline\\contrib\\vpx\\vp9\\encoder\\vp9_encodeframe.c", 0x10FC), 0);
     if (nArg4)
     {
-        if (pLocal1->n36C == 4 && pLocal4->n00 >= 3 && (!sub_00000001444AD040(pLocal4) || !pLocal4->n03))
+        if (pLocal1->n36C == 4 && pLocal4->n00 >= 3 && (!is_inter_block(pLocal4) || !pLocal4->n03))
         {
-            Object_1444AF300_8* pLocal16 = (Object_1444AF300_8*)((int*)sub_00000001444ADC00(((unsigned char*)((void*)""))[(unsigned int)nArg7], sub_00000001444ADAB0(pLocal3), &pArg2->p1ADE0->n3190) + ((unsigned int)pLocal4->n02));
+            Object_1444AF300_8* pLocal16 = (Object_1444AF300_8*)((int*)sub_00000001444ADC00(max_txsize_lookup[(unsigned int)nArg7], sub_00000001444ADAB0(pLocal3), &pArg2->p1ADE0->n3190) + ((unsigned int)pLocal4->n02));
             ++pLocal16->n00;
         }
         else
         {
-            if (sub_00000001444AD040(pLocal4))
+            if (is_inter_block(pLocal4))
             {
                 int nLocal17;
-                if (((unsigned char*)((void*)""))[pLocal1->n36C] < ((unsigned char*)((void*)""))[(unsigned int)nArg7])
+                if (tx_mode_to_biggest_tx_size[pLocal1->n36C] < max_txsize_lookup[(unsigned int)nArg7])
                 {
-                    nLocal17 = ((unsigned char*)((void*)""))[pLocal1->n36C];
+                    nLocal17 = tx_mode_to_biggest_tx_size[pLocal1->n36C];
                 }
                 else
                 {
-                    nLocal17 = ((unsigned char*)((void*)""))[(unsigned int)nArg7];
+                    nLocal17 = max_txsize_lookup[(unsigned int)nArg7];
                 }
                 pLocal4->n02 = *(unsigned char*)((char*)&nLocal17 + 0);
             }

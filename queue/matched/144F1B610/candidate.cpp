@@ -45,6 +45,8 @@ struct Object_144F1B610_6
 extern int g_000000014935DEEC;   // 0x000000014935DEEC
 int strcmp(const char*, const char*);
 
+extern Object_144F1B610_3 g_000000014935E470[];   // 0x000000014935E470
+
 // 0x0000000144F1B610
 int sub_0000000144F1B610(Object_144F1B610* pArg1, Object_144F1B610_2* pArg2, Object_144F1B610_4* pArg3, Object_144F1B610_5* pArg4, Object_144F1B610_6* pArg5)
 {
@@ -101,8 +103,8 @@ int sub_0000000144F1B610(Object_144F1B610* pArg1, Object_144F1B610_2* pArg2, Obj
             int nLocal7 = strcmp((const char*)aLocal4, (const char*)((char*)(void*)"Any" + ((unsigned int)((Object_144F1B610_3*)((void*)""))[nLocal3].n00)));
             if (nLocal7 == 0)
             {
-                pArg3->n00 = ((Object_144F1B610_3*)((void*)""))[nLocal3].n02;
-                pArg4->n00 = ((Object_144F1B610_3*)((void*)""))[nLocal3].n04;
+                pArg3->n00 = g_000000014935E470[nLocal3].n02;
+                pArg4->n00 = g_000000014935E470[nLocal3].n04;
                 return 1;
             }
             if (nLocal7 > 0)

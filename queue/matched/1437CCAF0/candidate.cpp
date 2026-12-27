@@ -68,6 +68,8 @@ bool sub_0000000140558430(D2AssertSite*, const char*);   // 0x0000000140558430
 // iblis: differs the variables are handed on by their address
 int sub_00000001437CE1D0(int);   // 0x00000001437CE1D0
 
+extern int g_0000000148274290[];   // 0x0000000148274290
+
 // 0x00000001437CCAF0
 int sub_00000001437CCAF0(void* pArg1, int nArg2, Object_1437CCAF0_2* pArg3, void* pArg4)
 {
@@ -146,6 +148,6 @@ int sub_00000001437CCAF0(void* pArg1, int nArg2, Object_1437CCAF0_2* pArg3, void
             D2_ASSERT_TEXT_MESSAGE_sub_00000001437CF140(false, "false", "Unexpected!");
         }
     }
-    nLocal1 = setsockopt(pArg1, ((int*)g_00000001482742E8)[nLocal5], pLocal2->n00, pLocal6, ((int*)((void*)""))[pLocal2->n08]);
+    nLocal1 = setsockopt(pArg1, ((int*)g_00000001482742E8)[nLocal5], pLocal2->n00, pLocal6, g_0000000148274290[pLocal2->n08]);
     return nLocal1;
 }

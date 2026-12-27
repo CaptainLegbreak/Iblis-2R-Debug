@@ -58,6 +58,7 @@ bool sub_00000001437567B0(void*, void*, unsigned short, int, void*, void*, void*
 int sub_000000014375A3B0(void**, void*, void*, void*, void*);   // 0x000000014375A3B0
 // iblis: differs the caller passes 5 arguments
 int sub_00000001437C0B90(double, void*, int);   // 0x00000001437C0B90
+// iblis: differs the types here are placeholders, and the code is the same
 extern "C" double log10(double);
 extern "C" double floor(double);
 extern "C" double frexp(double, int*);
@@ -512,7 +513,7 @@ void sub_00000001437518F0(Object_1437518F0* pArg1, void* pArg2, void* pArg3)
         }
         else
         {
-            nLocal4 = sub_000000014375A3B0((void**)(&pLocal1), (void*)"(null)", (void*)"(", (void*)"(", (void*)"(");
+            nLocal4 = sub_000000014375A3B0((void**)(&pLocal1), (void*)"(null)", (void*)L"(null)", (void*)L"(null)", (void*)"(");
         }
         if (pArg1->n24 != -1 && nLocal4 > pArg1->n24)
         {

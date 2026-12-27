@@ -68,12 +68,16 @@ extern char g_0000000148A2E3F8[];   // 0x0000000148A2E3F8
 extern Object_1443ECA00_3 g_0000000148A2E440[];   // 0x0000000148A2E440
 void sub_00000001443CF570(void*, void*, void*);   // 0x00000001443CF570
 
+extern char g_0000000148A2E278[];   // 0x0000000148A2E278
+extern char g_0000000148A2E290[];   // 0x0000000148A2E290
+extern char g_0000000148A2E2A0[];   // 0x0000000148A2E2A0
+
 // 0x00000001443E3370
 void sub_00000001443E3370(Object_1443E3370* pArg1)
 {
     Object_1443E3370_6* pLocal1 = (Object_1443E3370_6*)(&pArg1->n1A7A0);
     Object_1443E3370_2* pLocal2 = (Object_1443E3370_2*)(&pArg1->n2632C);
-    void* pLocal3 = (void*)"";
+    void* pLocal3 = g_0000000148A2E278;
     int nLocal4 = 0;
     do
     {
@@ -87,8 +91,8 @@ void sub_00000001443E3370(Object_1443E3370* pArg1)
     } while (nLocal4 < 10);
     sub_00000001443CF570(&pLocal2->n6040, &pLocal1->n1DC2, pLocal3);
     sub_00000001443CF570(&pLocal2->n6040, &pLocal1->n1DD2, g_0000000148A2E2B8);
-    sub_00000001443CF570(&pLocal2->a5000[1], &pLocal1->n1DCB, (void*)"");
+    sub_00000001443CF570(&pLocal2->a5000[1], &pLocal1->n1DCB, g_0000000148A2E290);
     sub_00000001443CF570(&pLocal2->a5000[0], g_0000000148A2E3F8, g_0000000148A2E298);
-    sub_00000001443CF570(&pLocal2->a5050[1], &pLocal1->n1DCF, (void*)"");
-    sub_00000001443CF570(&pLocal2->a5050[0], g_0000000148A2E28C, (void*)"");
+    sub_00000001443CF570(&pLocal2->a5050[1], &pLocal1->n1DCF, g_0000000148A2E2A0);
+    sub_00000001443CF570(&pLocal2->a5050[0], g_0000000148A2E28C, g_0000000148A2E2A0);
 }

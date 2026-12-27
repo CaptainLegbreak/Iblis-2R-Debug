@@ -13,6 +13,10 @@ struct Object_1443EB640
 };
 
 void sub_00000001443EB5C0(void*, void*, void*, void*);   // 0x00000001443EB5C0
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern unsigned char vp8_norm[];   // 0x0000000148A38B80
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001443EB640
 void sub_00000001443EB640(Object_1443EB640* pArg1, int nArg2, int nArg3)
@@ -27,7 +31,7 @@ void sub_00000001443EB640(Object_1443EB640* pArg1, int nArg2, int nArg3)
         nLocal3 = nLocal3 + nLocal4;
         nLocal2 = pArg1->n04 - nLocal4;
     }
-    int nLocal5 = ((unsigned char*)((void*)""))[nLocal2];
+    int nLocal5 = vp8_norm[nLocal2];
     nLocal2 = nLocal2 << nLocal5;
     nLocal1 = nLocal1 + nLocal5;
     if (nLocal1 >= 0)

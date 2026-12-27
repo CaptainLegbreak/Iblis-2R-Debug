@@ -26,7 +26,8 @@ struct Object_143672860_2
 
 extern long long g_0000000148247BD8;   // 0x0000000148247BD8
 extern int g_0000000148247BE0;   // 0x0000000148247BE0
-int sub_0000000143673A20(void*, void*);   // 0x0000000143673A20
+int multi_timeout(void*, void*);   // 0x0000000143673A20
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143672860
 void sub_0000000143672860(Object_143672860* pArg1)
@@ -36,7 +37,7 @@ void sub_0000000143672860(Object_143672860* pArg1)
         return;
     }
     int nLocal1;
-    if (sub_0000000143673A20(pArg1, &nLocal1))
+    if (multi_timeout(pArg1, &nLocal1))
     {
         return;
     }
@@ -44,7 +45,7 @@ void sub_0000000143672860(Object_143672860* pArg1)
     {
         if (g_0000000148247BD8 < pArg1->n160 ? -1 : (g_0000000148247BD8 > pArg1->n160 ? 1 : (g_0000000148247BE0 < pArg1->n168 ? -1 : g_0000000148247BE0 > pArg1->n168)))
         {
-            *(Object_143672860_1*)(&pArg1->n160) = *(Object_143672860_1*)(void*)"";
+            *(Object_143672860_1*)(&pArg1->n160) = *(Object_143672860_1*)&g_0000000148247BD8;
             ((void (*)(void*, int, void*))pArg1->p150)(pArg1, -1, pArg1->p158);
             return;
         }

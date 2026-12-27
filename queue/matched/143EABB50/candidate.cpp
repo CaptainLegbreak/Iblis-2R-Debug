@@ -29,6 +29,9 @@ extern "C" void exit(int);
 int bcPopCntSafe(int);   // 0x0000000143EAD1A0
 int GetFirstBitFromRight(int);   // 0x0000000143EAE330
 
+extern Object_143EABB50_1 g_00000001489AACE0[];   // 0x00000001489AACE0
+extern Object_143EABB50 g_00000001489AB4E0[];   // 0x00000001489AB4E0
+
 // 0x0000000143EABB50
 int sub_0000000143EABB50(unsigned int nArg1, int nArg2)
 {
@@ -40,13 +43,13 @@ int sub_0000000143EABB50(unsigned int nArg1, int nArg2)
     D2_ASSERT_TEXT(bcPopCntSafe(nArg2) == 1, "bcPopCntSafe(nLevelOfRotation) == 1");
     if (true)
     {
-        return ((int*)((Object_143EABB50*)(void*)"" + (unsigned int)GetFirstBitFromRight(nArg2)))[nArg1];
+        return ((int*)(g_00000001489AB4E0 + (unsigned int)GetFirstBitFromRight(nArg2)))[nArg1];
     }
     else
     {
         if (false)
         {
-            return ((int*)((Object_143EABB50_1*)(void*)"" + (unsigned int)GetFirstBitFromRight(nArg2)))[nArg1];
+            return ((int*)(g_00000001489AACE0 + (unsigned int)GetFirstBitFromRight(nArg2)))[nArg1];
         }
     }
 #line 380 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2CMP\\src\\CelCmp.cpp"

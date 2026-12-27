@@ -34,8 +34,11 @@ struct Object_1443CFB30_4
 };
 
 extern "C" void* memcpy(void*, const void*, unsigned long long);
-void sub_00000001443D0520(void*, int, int, void*, void*);   // 0x00000001443D0520
+void optimize_b(void*, int, int, void*, void*);   // 0x00000001443D0520
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001443D16F0(Object_1443D16F0_1*, int, unsigned char*, unsigned char*);   // 0x00000001443D16F0
+
+extern unsigned char vp8_block2above[];   // 0x0000000148A38B50
 
 // 0x00000001443CFB30
 void sub_00000001443CFB30(Object_1443CFB30* pArg1)
@@ -59,12 +62,12 @@ void sub_00000001443CFB30(Object_1443CFB30* pArg1)
     int nLocal7 = 0;
     for (; nLocal7 < 16; ++nLocal7)
     {
-        sub_00000001443D0520(pArg1, nLocal7, nLocal6, &((char*)pLocal3)[((unsigned char*)((void*)""))[nLocal7]], &((char*)pLocal4)[((unsigned char*)((void*)""))[nLocal7]]);
+        optimize_b(pArg1, nLocal7, nLocal6, &((char*)pLocal3)[vp8_block2above[nLocal7]], &((char*)pLocal4)[((unsigned char*)((void*)""))[nLocal7]]);
     }
     if (nLocal5)
     {
         nLocal7 = 24;
-        sub_00000001443D0520(pArg1, nLocal7, 1, &((char*)pLocal3)[((unsigned char*)((void*)""))[nLocal7]], &((char*)pLocal4)[((unsigned char*)((void*)""))[nLocal7]]);
-        sub_00000001443D16F0((Object_1443D16F0_1*)(&((Object_1443CFB30_4*)(&pArg1->n1080))->n00), 1, (unsigned char*)(&((char*)pLocal3)[((unsigned char*)((void*)""))[nLocal7]]), (unsigned char*)(&((char*)pLocal4)[((unsigned char*)((void*)""))[nLocal7]]));
+        optimize_b(pArg1, nLocal7, 1, &((char*)pLocal3)[vp8_block2above[nLocal7]], &((char*)pLocal4)[((unsigned char*)((void*)""))[nLocal7]]);
+        sub_00000001443D16F0((Object_1443D16F0_1*)(&((Object_1443CFB30_4*)(&pArg1->n1080))->n00), 1, (unsigned char*)(&((char*)pLocal3)[vp8_block2above[nLocal7]]), (unsigned char*)(&((char*)pLocal4)[((unsigned char*)((void*)""))[nLocal7]]));
     }
 }

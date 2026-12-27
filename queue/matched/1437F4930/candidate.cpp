@@ -57,9 +57,13 @@ struct Object_1437F4930_3
 };
 
 void sub_00000001437F39C0(void*);   // 0x00000001437F39C0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001437F6E80(Stream_140B5F460*);   // 0x00000001437F6E80
 unsigned int longest_match(deflate_state*, unsigned int);   // 0x00000001437F70A0
 void sub_00000001437FF250(Object_1438029F0*, void*, int, int);   // 0x00000001437FF250
+
+extern unsigned char g_000000014827B400[];   // 0x000000014827B400
+extern unsigned char g_000000014827B500[];   // 0x000000014827B500
 
 // 0x00000001437F4930
 int sub_00000001437F4930(Object_1437F4930* pArg1, int nArg2)
@@ -99,15 +103,15 @@ int sub_00000001437F4930(Object_1437F4930* pArg1, int nArg2)
             ((unsigned char*)pArg1->p16E8)[pArg1->n16F4] = nLocal2;
             ++pArg1->n16F4;
             --nLocal3;
-            ++pArg1->aBC[((unsigned char*)((void*)""))[nLocal2] + 257].n00;
+            ++pArg1->aBC[g_000000014827B400[nLocal2] + 257].n00;
             int nLocal4;
             if (nLocal3 < 256)
             {
-                nLocal4 = ((unsigned char*)((void*)""))[nLocal3];
+                nLocal4 = g_000000014827B500[nLocal3];
             }
             else
             {
-                nLocal4 = ((unsigned char*)((void*)""))[(nLocal3 >> 7) + 256];
+                nLocal4 = g_000000014827B500[(nLocal3 >> 7) + 256];
             }
             ++pArg1->a9B0[nLocal4].n00;
             nLocal5 = pArg1->n16F4 == pArg1->n16F0 - 1;

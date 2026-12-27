@@ -22,6 +22,8 @@ struct Object_143B9BBF0_1
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 void sub_0000000143B9BAE0(Object_143B9BAE0*);   // 0x0000000143B9BAE0
 
+extern int g_0000000148417600[];   // 0x0000000148417600
+
 // 0x0000000143B9BBF0
 int sub_0000000143B9BBF0(Object_143B9BBF0* pArg1, Object_143B9BBF0_1* pArg2)
 {
@@ -60,8 +62,8 @@ int sub_0000000143B9BBF0(Object_143B9BBF0* pArg1, Object_143B9BBF0_1* pArg2)
     {
         return -1;
     }
-    nLocal1 = (pArg1->n4820 >> 32 - nLocal2 & ((int*)((void*)""))[nLocal2]) + pArg2->a64C[nLocal2];
-    (pArg1->n4820 >> 32 - pArg2->a500[nLocal1] & ((int*)((void*)""))[(unsigned int)pArg2->a500[nLocal1]]) == pArg2->a200[nLocal1] || (_wassert(L"(((j->code_buffer) >> (32 - h->size[c])) & stbi__bmask[h->size[c]]) == h->code[c]", L"D:\\jenkins\\workspace\\diablo2_pipeline\\contrib\\stb\\h\\stb_image.h", 0x75E), 0);
+    nLocal1 = (pArg1->n4820 >> 32 - nLocal2 & g_0000000148417600[nLocal2]) + pArg2->a64C[nLocal2];
+    (pArg1->n4820 >> 32 - pArg2->a500[nLocal1] & g_0000000148417600[(unsigned int)pArg2->a500[nLocal1]]) == pArg2->a200[nLocal1] || (_wassert(L"(((j->code_buffer) >> (32 - h->size[c])) & stbi__bmask[h->size[c]]) == h->code[c]", L"D:\\jenkins\\workspace\\diablo2_pipeline\\contrib\\stb\\h\\stb_image.h", 0x75E), 0);
     pArg1->n4824 -= nLocal2;
     pArg1->n4820 <<= nLocal2;
     return pArg2->a400[nLocal1];

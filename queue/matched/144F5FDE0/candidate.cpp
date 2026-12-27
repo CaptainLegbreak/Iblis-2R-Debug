@@ -48,6 +48,10 @@ struct Object_144F5FDE0_4
 };
 
 int sub_0000000144F69CF0(void*);   // 0x0000000144F69CF0
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern char _pcre_default_tables[];   // 0x000000014935ECD0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000144F5FDE0
 int sub_0000000144F5FDE0(void* pArg1, Object_144F5FDE0* pArg2, int nArg3, Object_144F5FDE0_2* pArg4)
@@ -127,7 +131,7 @@ int sub_0000000144F5FDE0(void* pArg1, Object_144F5FDE0* pArg2, int nArg3, Object
         pArg4->p00 = &((char*)pLocal1)[pLocal1->n22];
         break;
     case 11:
-        pArg4->p00 = (void*)"";
+        pArg4->p00 = _pcre_default_tables;
         break;
     case 12:
         *(int*)((char*)pArg4 + 0) = !(pLocal1->n0C & 512);

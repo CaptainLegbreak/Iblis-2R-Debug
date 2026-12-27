@@ -69,14 +69,17 @@ void sub_00000001441CA680(Object_1441CA680*, int);   // 0x00000001441CA680
 void sub_00000001441CEBB0(Object_1441CEBB0*, unsigned short);   // 0x00000001441CEBB0
 unsigned short sub_00000001441CEBE0(Object_1441CEBE0*);   // 0x00000001441CEBE0
 int sub_00000001441CECB0(void*, void*, unsigned int);   // 0x00000001441CECB0
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern int g_0000000148A23430[];   // 0x0000000148A23430
 
 // 0x00000001441C7950
 int sub_00000001441C7950(Object_1441C7950_2* pArg1, Object_1441C7950* pArg2, int nArg3)
 {
     pArg2->n00 = 0;
     unsigned int nLocal1 = 0;
-    nLocal1 = nLocal1 << 8 & 0xFFFF ^ ((int*)((void*)""))[nLocal1 >> 8 ^ pArg1->p08->aFC4[0]];
-    nLocal1 = nLocal1 << 8 & 0xFFFF ^ ((int*)((void*)""))[nLocal1 >> 8 ^ pArg1->p08->aFC4[1]];
+    nLocal1 = nLocal1 << 8 & 0xFFFF ^ g_0000000148A23430[nLocal1 >> 8 ^ pArg1->p08->aFC4[0]];
+    nLocal1 = nLocal1 << 8 & 0xFFFF ^ g_0000000148A23430[nLocal1 >> 8 ^ pArg1->p08->aFC4[1]];
     sub_00000001441CEBB0((Object_1441CEBB0*)pArg1->p08->p78, *(unsigned short*)((char*)&nLocal1 + 0));
     if (!sub_00000001441C8010((Object_1441C8010_1*)pArg1))
     {

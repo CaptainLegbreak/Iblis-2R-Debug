@@ -70,7 +70,7 @@ struct Interface_143EC6F10_1
 extern char g_00000001489B0928[];   // 0x00000001489B0928
 void* ZoneScoped(Object_14033A3B0*, void*, unsigned char);   // 0x000000014033A3B0
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
-void* sub_0000000140344000(void*, void*);   // 0x0000000140344000
+void* Min(void*, void*);   // 0x0000000140344000
 bool FReadFile(Object_1419A8F70_1*, void*, void*, void**);   // 0x00000001419A8F70
 Object_143EC6F10_2 sub_00000001419A9070(Object_1419A9070_2*, void*, void*, int, void*);   // 0x00000001419A9070
 // iblis: differs it hands back a struct
@@ -81,6 +81,8 @@ Allocator_1436E8960* AllocatorInstance();   // 0x00000001436E8960
 void sub_0000000143EC7B50(void*, void*);   // 0x0000000143EC7B50
 
 namespace VideoReader { void FlipBuffers(Object_143EC6F10_1* pArg1, unsigned char nArg2); }
+extern char g_00000001489B0648[];   // 0x00000001489B0648
+
 // 0x0000000143EC6F10
 void VideoReader::FlipBuffers(Object_143EC6F10_1* pArg1, unsigned char nArg2)
 {
@@ -104,7 +106,7 @@ void VideoReader::FlipBuffers(Object_143EC6F10_1* pArg1, unsigned char nArg2)
         nLocal4 = pArg1->n10;
     }
     pArg1->n30 = (int)((Interface_143EC6F10*)pArg1->p08)->vf5();
-    pArg1->n34 = ((Object_143EC6F10_5*)sub_0000000140344000((void*)"", &nLocal4))->n00;
+    pArg1->n34 = ((Object_143EC6F10_5*)Min(g_00000001489B0648, &nLocal4))->n00;
     if (nArg2)
     {
         Object_143EC6F10_6 tLocal5 = {};

@@ -33,8 +33,13 @@ struct Object_144F6AAF0_2
 int sub_0000000144F6D580(Compiler_141263C50*, int, int, long long);   // 0x0000000144F6D580
 void* sub_0000000144F6E650(Pool_1412635A0*, unsigned long long);   // 0x0000000144F6E650
 void sub_0000000144F6E8A0(void*, int, int, int, int, int, int, int);   // 0x0000000144F6E8A0
+// iblis: differs the types here are placeholders, and the code is the same
 void sljit_unaligned_store_s32(void*, int);   // 0x0000000144F6EB80
 void sub_0000000144F70CF0(void*);   // 0x0000000144F70CF0
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern unsigned char g_00000001493747A8[];   // 0x00000001493747A8
+extern unsigned char g_00000001493747C0[];   // 0x00000001493747C0
 
 // 0x0000000144F6AAF0
 int sub_0000000144F6AAF0(Object_144F6AAF0* pArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8)
@@ -62,7 +67,7 @@ int sub_0000000144F6AAF0(Object_144F6AAF0* pArg1, int nArg2, int nArg3, int nArg
     unsigned long long nLocal5;
     for (; nLocal3 >= nLocal2; --nLocal3)
     {
-        nLocal4 = ((unsigned char*)((void*)""))[nLocal3] >= 8 ? 2 : 1;
+        nLocal4 = g_00000001493747A8[nLocal3] >= 8 ? 2 : 1;
         nLocal5 = (unsigned long long)sub_0000000144F6E650((Pool_1412635A0*)pArg1, (long long)(nLocal4 + 1));
         do
         {
@@ -74,18 +79,18 @@ int sub_0000000144F6AAF0(Object_144F6AAF0* pArg1, int nArg2, int nArg3, int nArg
         ((Object_144F6AAF0_1*)nLocal5)->n00 = *(unsigned char*)((char*)&nLocal4 + 0);
         ++nLocal5;
         pArg1->p68 = (Object_144F6AAF0_2*)((char*)pArg1->p68 + nLocal4);
-        if (((unsigned char*)((void*)""))[nLocal3] >= 8)
+        if (g_00000001493747A8[nLocal3] >= 8)
         {
             ((Object_144F6AAF0_1*)nLocal5)->n00 = 65;
             ++nLocal5;
         }
-        ((Object_144F6AAF0_1*)nLocal5)->n00 = (unsigned char)(((unsigned char*)((void*)""))[nLocal3] + 80);
+        ((Object_144F6AAF0_1*)nLocal5)->n00 = (unsigned char)(g_00000001493747C0[nLocal3] + 80);
         ++nLocal5;
     }
     nLocal3 = nArg4;
     for (; nLocal3 >= 6; --nLocal3)
     {
-        nLocal4 = ((unsigned char*)((void*)""))[nLocal3] >= 8 ? 2 : 1;
+        nLocal4 = g_00000001493747A8[nLocal3] >= 8 ? 2 : 1;
         nLocal5 = (unsigned long long)sub_0000000144F6E650((Pool_1412635A0*)pArg1, (long long)(nLocal4 + 1));
         do
         {
@@ -97,12 +102,12 @@ int sub_0000000144F6AAF0(Object_144F6AAF0* pArg1, int nArg2, int nArg3, int nArg
         ((Object_144F6AAF0_1*)nLocal5)->n00 = *(unsigned char*)((char*)&nLocal4 + 0);
         ++nLocal5;
         pArg1->p68 = (Object_144F6AAF0_2*)((char*)pArg1->p68 + nLocal4);
-        if (((unsigned char*)((void*)""))[nLocal3] >= 8)
+        if (g_00000001493747A8[nLocal3] >= 8)
         {
             ((Object_144F6AAF0_1*)nLocal5)->n00 = 65;
             ++nLocal5;
         }
-        ((Object_144F6AAF0_1*)nLocal5)->n00 = (unsigned char)(((unsigned char*)((void*)""))[nLocal3] + 80);
+        ((Object_144F6AAF0_1*)nLocal5)->n00 = (unsigned char)(g_00000001493747C0[nLocal3] + 80);
         ++nLocal5;
     }
     if (nArg3 > 0)
@@ -125,7 +130,7 @@ int sub_0000000144F6AAF0(Object_144F6AAF0* pArg1, int nArg2, int nArg3, int nArg
             ++nLocal5;
             ((Object_144F6AAF0_1*)nLocal5)->n00 = 139;
             ++nLocal5;
-            ((Object_144F6AAF0_1*)nLocal5)->n00 = (unsigned char)(((unsigned char*)((void*)""))[13] << 3 | 192 | 1);
+            ((Object_144F6AAF0_1*)nLocal5)->n00 = (unsigned char)(g_00000001493747A8[13] << 3 | 192 | 1);
             ++nLocal5;
         }
         if (nArg3 > 1)
@@ -134,7 +139,7 @@ int sub_0000000144F6AAF0(Object_144F6AAF0* pArg1, int nArg2, int nArg3, int nArg
             ++nLocal5;
             ((Object_144F6AAF0_1*)nLocal5)->n00 = 139;
             ++nLocal5;
-            ((Object_144F6AAF0_1*)nLocal5)->n00 = (unsigned char)(((unsigned char*)((void*)""))[12] << 3 | 192 | 2);
+            ((Object_144F6AAF0_1*)nLocal5)->n00 = (unsigned char)(g_00000001493747A8[12] << 3 | 192 | 2);
             ++nLocal5;
         }
         if (nArg3 > 2)
@@ -143,7 +148,7 @@ int sub_0000000144F6AAF0(Object_144F6AAF0* pArg1, int nArg2, int nArg3, int nArg
             ++nLocal5;
             ((Object_144F6AAF0_1*)nLocal5)->n00 = 139;
             ++nLocal5;
-            ((Object_144F6AAF0_1*)nLocal5)->n00 = (unsigned char)(((unsigned char*)((void*)""))[11] << 3 | 192);
+            ((Object_144F6AAF0_1*)nLocal5)->n00 = (unsigned char)(g_00000001493747A8[11] << 3 | 192);
             ++nLocal5;
         }
     }
@@ -166,7 +171,7 @@ int sub_0000000144F6AAF0(Object_144F6AAF0* pArg1, int nArg2, int nArg3, int nArg
         ++nLocal5;
         ((Object_144F6AAF0_1*)nLocal5)->n00 = 131;
         ++nLocal5;
-        ((Object_144F6AAF0_1*)nLocal5)->n00 = (unsigned char)(((unsigned char*)((void*)""))[14] | 232);
+        ((Object_144F6AAF0_1*)nLocal5)->n00 = (unsigned char)(g_00000001493747A8[14] | 232);
         ++nLocal5;
         do
         {
@@ -190,7 +195,7 @@ int sub_0000000144F6AAF0(Object_144F6AAF0* pArg1, int nArg2, int nArg3, int nArg
         ++nLocal5;
         ((Object_144F6AAF0_1*)nLocal5)->n00 = 199;
         ++nLocal5;
-        ((Object_144F6AAF0_1*)nLocal5)->n00 = (unsigned char)(((unsigned char*)((void*)""))[1] | 192);
+        ((Object_144F6AAF0_1*)nLocal5)->n00 = (unsigned char)(g_00000001493747C0[1] | 192);
         ++nLocal5;
         sljit_unaligned_store_s32((void*)nLocal5, nArg8);
         do
@@ -220,7 +225,7 @@ int sub_0000000144F6AAF0(Object_144F6AAF0* pArg1, int nArg2, int nArg3, int nArg
             ++nLocal5;
             ((Object_144F6AAF0_1*)nLocal5)->n00 = 131;
             ++nLocal5;
-            ((Object_144F6AAF0_1*)nLocal5)->n00 = (unsigned char)(((unsigned char*)((void*)""))[14] | 232);
+            ((Object_144F6AAF0_1*)nLocal5)->n00 = (unsigned char)(g_00000001493747A8[14] | 232);
             ++nLocal5;
             ((Object_144F6AAF0_1*)nLocal5)->n00 = *(unsigned char*)&nArg8;
             ++nLocal5;
@@ -242,7 +247,7 @@ int sub_0000000144F6AAF0(Object_144F6AAF0* pArg1, int nArg2, int nArg3, int nArg
             ++nLocal5;
             ((Object_144F6AAF0_1*)nLocal5)->n00 = 129;
             ++nLocal5;
-            ((Object_144F6AAF0_1*)nLocal5)->n00 = (unsigned char)(((unsigned char*)((void*)""))[14] | 232);
+            ((Object_144F6AAF0_1*)nLocal5)->n00 = (unsigned char)(g_00000001493747A8[14] | 232);
             ++nLocal5;
             sljit_unaligned_store_s32((void*)nLocal5, nArg8);
             nLocal5 += 4;

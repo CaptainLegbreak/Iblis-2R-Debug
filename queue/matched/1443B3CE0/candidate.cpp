@@ -26,6 +26,9 @@ extern char g_0000000148A2E9C0[];   // 0x0000000148A2E9C0
 int sub_00000001443B3BE0(Object_1443B3BE0*, int);   // 0x00000001443B3BE0
 void* sub_00000001443B4320(void*, int);   // 0x00000001443B4320
 
+extern unsigned char g_0000000148A2E988[];   // 0x0000000148A2E988
+extern unsigned char g_0000000148A2E9E0[];   // 0x0000000148A2E9E0
+
 // 0x00000001443B3CE0
 int sub_00000001443B3CE0(void* pArg1, void* pArg2, int nArg3, int nArg4, void* pArg5)
 {
@@ -39,14 +42,14 @@ int sub_00000001443B3CE0(void* pArg1, void* pArg2, int nArg3, int nArg4, void* p
         ++nArg4;
         if (!(int)(long long)sub_00000001443B4320(pArg1, ((unsigned char*)pLocal1)[1]))
         {
-            pLocal1 = &((Object_1443B3CE0_2*)(&((Object_1443B3CE0_1*)pArg2)[(unsigned int)((unsigned char*)((void*)""))[nArg4]]))[0];
+            pLocal1 = &((Object_1443B3CE0_2*)(&((Object_1443B3CE0_1*)pArg2)[(unsigned int)g_0000000148A2E988[nArg4]]))[0];
         }
         else
         {
             int nLocal2;
             if (!(int)(long long)sub_00000001443B4320(pArg1, ((unsigned char*)pLocal1)[2]))
             {
-                pLocal1 = &((Object_1443B3CE0_2*)(&((Object_1443B3CE0_1*)pArg2)[(unsigned int)((unsigned char*)((void*)""))[nArg4]]))[1];
+                pLocal1 = &((Object_1443B3CE0_2*)(&((Object_1443B3CE0_1*)pArg2)[(unsigned int)g_0000000148A2E988[nArg4]]))[1];
                 nLocal2 = 1;
             }
             else
@@ -90,9 +93,9 @@ int sub_00000001443B3CE0(void* pArg1, void* pArg2, int nArg3, int nArg4, void* p
                         nLocal2 = nLocal2 + (8 << nLocal5) + 3;
                     }
                 }
-                pLocal1 = &((Object_1443B3CE0_2*)(&((Object_1443B3CE0_1*)pArg2)[(unsigned int)((unsigned char*)((void*)""))[nArg4]]))[2];
+                pLocal1 = &((Object_1443B3CE0_2*)(&((Object_1443B3CE0_1*)pArg2)[(unsigned int)g_0000000148A2E988[nArg4]]))[2];
             }
-            int nLocal7 = ((unsigned char*)((void*)""))[nArg4 - 1];
+            int nLocal7 = g_0000000148A2E9E0[nArg4 - 1];
             ((unsigned short*)pArg5)[nLocal7] = (unsigned short)sub_00000001443B3BE0((Object_1443B3BE0*)pArg1, nLocal2);
             if (nArg4 == 16 || !(int)(long long)sub_00000001443B4320(pArg1, ((unsigned char*)pLocal1)[0]))
             {

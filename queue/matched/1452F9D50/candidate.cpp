@@ -111,7 +111,9 @@ void Stream_140A18E40(void*, int, int);   // 0x0000000140A18E40
 void sub_0000000140A1FBE0(Object_140A1FBE0*);   // 0x0000000140A1FBE0
 void* sub_0000000140A26150(Object_140A26150*, void*);   // 0x0000000140A26150
 void* sub_0000000144A359F0(void*, int);   // 0x0000000144A359F0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000144B0BEA0(void*, unsigned char);   // 0x0000000144B0BEA0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000145039AC0(void*, void*);   // 0x0000000145039AC0
 void* sub_000000014503C8B0(void*, Object_14503C8B0*);   // 0x000000014503C8B0
 void* sub_000000014503D3D0(void*, void*, int, void*, unsigned char);   // 0x000000014503D3D0
@@ -121,6 +123,8 @@ void* sub_0000000145182900(Object_145182900_1*, void*);   // 0x0000000145182900
 void* sub_00000001452F5A30(void*);   // 0x00000001452F5A30
 void sub_00000001453269D0(void*, void*, int);   // 0x00000001453269D0
 bool sub_0000000145326A10(void*, void*, int);   // 0x0000000145326A10
+
+extern int g_00000001493C8470[];   // 0x00000001493C8470
 
 // 0x00000001452F9D50
 void sub_00000001452F9D50(Object_1452F9D50_9* pArg1, Object_1452F9D50_6* pArg2)
@@ -157,7 +161,7 @@ void sub_00000001452F9D50(Object_1452F9D50_9* pArg1, Object_1452F9D50_6* pArg2)
     sub_0000000145039AC0(&tLocal2, (void*)"\r\n");
     if (pArg2->n08 == 5)
     {
-        int nLocal22 = ((int*)((void*)""))[pArg2->n08];
+        int nLocal22 = g_00000001493C8470[pArg2->n08];
         Object_1452F9D50_10 tLocal24;
         void* pLocal23 = sub_00000001403C0420(sub_0000000145182900((Object_145182900_1*)(&tLocal2), &tLocal24));
         Object_1452F9D50_11 tLocal26;
@@ -167,7 +171,7 @@ void sub_00000001452F9D50(Object_1452F9D50_9* pArg1, Object_1452F9D50_6* pArg2)
     }
     else
     {
-        int nLocal27 = ((int*)((void*)""))[pArg2->n08];
+        int nLocal27 = g_00000001493C8470[pArg2->n08];
         Object_1452F9D50_12 tLocal29;
         void* pLocal28 = sub_00000001403C0420(sub_0000000145182900((Object_145182900_1*)(&tLocal2), &tLocal29));
         Object_1452F9D50_13 tLocal31;

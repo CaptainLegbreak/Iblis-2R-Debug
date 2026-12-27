@@ -62,8 +62,8 @@ struct Object_1451FF8C0
     void* sub_00000001451FF8C0(void*, unsigned long long, unsigned long long);   // 0x00000001451FF8C0
     void* _unk0x00[1];
 };
-void* sub_000000014337AD30(void*);   // 0x000000014337AD30
-void* sub_000000014337AD40(void*, void*, void*);   // 0x000000014337AD40
+void* Allocator_14337AD30(void*);   // 0x000000014337AD30
+void* Part_14337E900(void*, void*, void*);   // 0x000000014337AD40
 void sub_000000014337E900(void*);   // 0x000000014337E900
 void sub_000000014579BE40(void*);   // 0x000000014579BE40
 bool sub_00000001457EEA50(void*, void*);   // 0x00000001457EEA50
@@ -118,12 +118,12 @@ void* sub_00000001457EC6F0(void* pArg1, void* pArg2)
     for (; nLocal12 <= nLocal6; ++nLocal12)
     {
         unsigned char nLocal14;
-        void* pLocal13 = sub_000000014337AD30(&nLocal14);
+        void* pLocal13 = Allocator_14337AD30(&nLocal14);
         void* pLocal15 = (void*)((long long*)pLocal8)[nLocal12];
         Object_1457EC6F0_5 tLocal16;
-        sub_000000014337AD40(&tLocal16, pLocal15, pLocal13);
+        Part_14337E900(&tLocal16, pLocal15, pLocal13);
         Object_1457EC6F0_6 tLocal18;
-        unsigned char nLocal17 = (unsigned char)sub_00000001457EEA50(((Object_1451FF8C0*)(&tLocal16))->sub_00000001451FF8C0(&tLocal18, 0, 2), (void*)"_");
+        unsigned char nLocal17 = (unsigned char)sub_00000001457EEA50(((Object_1451FF8C0*)(&tLocal16))->sub_00000001451FF8C0(&tLocal18, 0, 2), (void*)L"__");
         sub_000000014337E900(&tLocal18);
         if (nLocal17)
         {

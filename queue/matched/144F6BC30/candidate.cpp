@@ -29,6 +29,10 @@ void* sub_0000000144F6E650(Pool_1412635A0*, unsigned long long);   // 0x00000001
 void sljit_unaligned_store_s32(void*, int);   // 0x0000000144F6EB80
 int sub_0000000144F70D60(Compiler_141263C50*, int, long long);   // 0x0000000144F70D60
 unsigned char* emit_x86_instruction(Compiler_141263C50*, int, int, long long, int, long long);   // 0x0000000144F70F60
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern unsigned char g_00000001493747A8[];   // 0x00000001493747A8
+extern unsigned char g_00000001493747C0[];   // 0x00000001493747C0
 
 // 0x0000000144F6BC30
 int sub_0000000144F6BC30(Object_144F6BC30* pArg1, int nArg2, void* pArg3)
@@ -58,7 +62,7 @@ int sub_0000000144F6BC30(Object_144F6BC30* pArg1, int nArg2, void* pArg3)
     unsigned long long nLocal1;
     if (nArg2 <= 63)
     {
-        if (((unsigned char*)((void*)""))[nArg2] < 8)
+        if (g_00000001493747A8[nArg2] < 8)
         {
             nLocal1 = (unsigned long long)sub_0000000144F6E650((Pool_1412635A0*)pArg1, 3);
             do
@@ -71,7 +75,7 @@ int sub_0000000144F6BC30(Object_144F6BC30* pArg1, int nArg2, void* pArg3)
             ((Object_144F6BC30_1*)nLocal1)->n00 = 2;
             ++nLocal1;
             pArg1->n68 += 2;
-            ((Object_144F6BC30_1*)nLocal1)->n00 = (unsigned char)(((unsigned char*)((void*)""))[nArg2] + 80);
+            ((Object_144F6BC30_1*)nLocal1)->n00 = (unsigned char)(g_00000001493747C0[nArg2] + 80);
             ++nLocal1;
         }
         else
@@ -89,7 +93,7 @@ int sub_0000000144F6BC30(Object_144F6BC30* pArg1, int nArg2, void* pArg3)
             pArg1->n68 += 3;
             ((Object_144F6BC30_1*)nLocal1)->n00 = 65;
             ++nLocal1;
-            ((Object_144F6BC30_1*)nLocal1)->n00 = (unsigned char)(((unsigned char*)((void*)""))[nArg2] + 80);
+            ((Object_144F6BC30_1*)nLocal1)->n00 = (unsigned char)(g_00000001493747C0[nArg2] + 80);
             ++nLocal1;
         }
     }

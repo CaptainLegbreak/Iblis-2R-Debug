@@ -142,7 +142,7 @@ void* sub_0000000143D3E990(Object_143D3E990*, void*, int, unsigned char);   // 0
 void sub_0000000143D401D0(void*);   // 0x0000000143D401D0
 void sub_0000000143D40F20(void*);   // 0x0000000143D40F20
 void* sub_0000000143D41DC0(void*, void*);   // 0x0000000143D41DC0
-void* sub_0000000143D42310(void*, void*);   // 0x0000000143D42310
+void* Get(void*, void*);   // 0x0000000143D42310
 void* sub_0000000143D42390(void*, void*);   // 0x0000000143D42390
 bool sub_0000000143D42C70(Object_143D42C70*, Object_143D42C70_1*);   // 0x0000000143D42C70
 void* sub_0000000143D4BDA0(void*);   // 0x0000000143D4BDA0
@@ -160,6 +160,9 @@ void* sub_000000014487E6B0(Object_14487E6B0*);   // 0x000000014487E6B0
 bool sub_00000001448B3BD0(Object_1448B3BD0*);   // 0x00000001448B3BD0
 
 namespace D2BackendServices { namespace BGS { namespace BGSAccountStorage { void Update(Object_143D1DB60_1* pArg1); }}}
+extern char g_00000001486257A0[];   // 0x00000001486257A0
+extern char g_0000000148625C50[];   // 0x0000000148625C50
+
 // 0x0000000143D1DB60
 void D2BackendServices::BGS::BGSAccountStorage::Update(Object_143D1DB60_1* pArg1)
 {
@@ -178,7 +181,7 @@ void D2BackendServices::BGS::BGSAccountStorage::Update(Object_143D1DB60_1* pArg1
     void* pLocal3;
     sub_00000001403981F0(&pLocal3);
     void* pLocal4;
-    if (sub_00000001408DCDD0(sub_000000014037A720(&pLocal4, &pLocal3, &pArg1->n4F9318), (void*)""))
+    if (sub_00000001408DCDD0(sub_000000014037A720(&pLocal4, &pLocal3, &pArg1->n4F9318), g_00000001486257A0))
     {
         if (sub_0000000143D4BFB0(&pArg1->n4F9568))
         {
@@ -188,10 +191,10 @@ void D2BackendServices::BGS::BGSAccountStorage::Update(Object_143D1DB60_1* pArg1
             for (; (void*)nLocal6 < sub_0000000143D4D8D0(&pArg1->n1E188); ++nLocal6)
             {
                 void* pLocal7 = &pArg1->n1E188;
-                if (sub_0000000143D4C980(sub_0000000143D42310(pLocal7, (void*)nLocal6)))
+                if (sub_0000000143D4C980(Get(pLocal7, (void*)nLocal6)))
                 {
                     void* pLocal8 = &pArg1->n1E188;
-                    Object_143D1DB60_3* pLocal9 = (Object_143D1DB60_3*)sub_0000000143D4E490(sub_0000000143D42310(pLocal8, (void*)nLocal6));
+                    Object_143D1DB60_3* pLocal9 = (Object_143D1DB60_3*)sub_0000000143D4E490(Get(pLocal8, (void*)nLocal6));
                     if (!pLocal9->n15)
                     {
                         continue;
@@ -201,7 +204,7 @@ void D2BackendServices::BGS::BGSAccountStorage::Update(Object_143D1DB60_1* pArg1
                         continue;
                     }
                     void* pLocal10;
-                    if (sub_0000000141013AF0(sub_000000014037A720(&pLocal10, &pLocal3, &pLocal9->p20), (void*)"") || nLocal5)
+                    if (sub_0000000141013AF0(sub_000000014037A720(&pLocal10, &pLocal3, &pLocal9->p20), g_0000000148625C50) || nLocal5)
                     {
                         continue;
                     }
@@ -258,10 +261,10 @@ void D2BackendServices::BGS::BGSAccountStorage::Update(Object_143D1DB60_1* pArg1
             for (; (void*)nLocal21 < sub_0000000143D4D8D0(&pArg1->n1E188); ++nLocal21)
             {
                 void* pLocal22 = &pArg1->n1E188;
-                if (sub_0000000143D4C980(sub_0000000143D42310(pLocal22, (void*)nLocal21)))
+                if (sub_0000000143D4C980(Get(pLocal22, (void*)nLocal21)))
                 {
                     void* pLocal23 = &pArg1->n1E188;
-                    Object_143D1DB60_5* pLocal24 = (Object_143D1DB60_5*)sub_0000000143D4E490(sub_0000000143D42310(pLocal23, (void*)nLocal21));
+                    Object_143D1DB60_5* pLocal24 = (Object_143D1DB60_5*)sub_0000000143D4E490(Get(pLocal23, (void*)nLocal21));
                     if (pLocal24->n15)
                     {
                         continue;

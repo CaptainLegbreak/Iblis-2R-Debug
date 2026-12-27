@@ -17,6 +17,9 @@ struct Object_144F6ED30_1
 void* sub_0000000144F6EBB0(void*, void*);   // 0x0000000144F6EBB0
 unsigned char sub_0000000144F6EC50(int);   // 0x0000000144F6EC50
 
+extern unsigned char g_00000001493747A8[];   // 0x00000001493747A8
+extern unsigned char g_00000001493747C0[];   // 0x00000001493747C0
+
 // 0x0000000144F6ED30
 unsigned long long sub_0000000144F6ED30(Object_144F6ED30_1* pArg1, unsigned long long nArg2, int nArg3)
 {
@@ -27,9 +30,9 @@ unsigned long long sub_0000000144F6ED30(Object_144F6ED30_1* pArg1, unsigned long
         ((Object_144F6ED30*)nArg2)->n00 = 13;
         ++nArg2;
     }
-    ((Object_144F6ED30*)nArg2)->n00 = (unsigned char)((((unsigned char*)((void*)""))[16] <= 7 ? 0 : 65) | 72);
+    ((Object_144F6ED30*)nArg2)->n00 = (unsigned char)((g_00000001493747A8[16] <= 7 ? 0 : 65) | 72);
     ++nArg2;
-    ((Object_144F6ED30*)nArg2)->n00 = (unsigned char)(((unsigned char*)((void*)""))[16] | 184);
+    ((Object_144F6ED30*)nArg2)->n00 = (unsigned char)(g_00000001493747C0[16] | 184);
     ++nArg2;
     pArg1->p08 = (void*)nArg2;
     if ((long long)pArg1->p10 & 1)
@@ -41,14 +44,14 @@ unsigned long long sub_0000000144F6ED30(Object_144F6ED30_1* pArg1, unsigned long
         sub_0000000144F6EBB0((void*)nArg2, pArg1->p18);
     }
     nArg2 += 8;
-    if (((unsigned char*)((void*)""))[16] >= 8)
+    if (g_00000001493747A8[16] >= 8)
     {
         ((Object_144F6ED30*)nArg2)->n00 = 65;
         ++nArg2;
     }
     ((Object_144F6ED30*)nArg2)->n00 = 255;
     ++nArg2;
-    ((Object_144F6ED30*)nArg2)->n00 = (unsigned char)((nArg3 >= 25 ? 16 : 32) | 192 | ((unsigned char*)((void*)""))[16]);
+    ((Object_144F6ED30*)nArg2)->n00 = (unsigned char)((nArg3 >= 25 ? 16 : 32) | 192 | g_00000001493747C0[16]);
     ++nArg2;
     return nArg2;
 }

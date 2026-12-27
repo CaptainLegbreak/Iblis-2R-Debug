@@ -157,6 +157,8 @@ void sub_00000001443D9100(Object_1443D9100*);   // 0x00000001443D9100
 void sub_00000001443D91F0(Object_1443D91F0*);   // 0x00000001443D91F0
 void sub_00000001443D9A30(Object_1443D9A30*);   // 0x00000001443D9A30
 
+extern int q_trans[];   // 0x0000000148A38340
+
 // 0x00000001443D4110
 void sub_00000001443D4110(Object_1443D4110* pArg1, Object_1443D4110_2* pArg2)
 {
@@ -232,42 +234,42 @@ void sub_00000001443D4110(Object_1443D4110* pArg1, Object_1443D4110_2* pArg2)
     {
         pArg1->n23AA8 = 1;
     }
-    pArg1->n1CBEC = ((int*)((void*)""))[pArg2->n84];
-    pArg1->n1CBF0 = ((int*)((void*)""))[pArg2->n88];
-    pArg1->n1CBF4 = ((int*)((void*)""))[pArg1->n1CBF4];
+    pArg1->n1CBEC = q_trans[pArg2->n84];
+    pArg1->n1CBF0 = q_trans[pArg2->n88];
+    pArg1->n1CBF4 = q_trans[pArg1->n1CBF4];
     if (pArg2->n80 >= 0)
     {
         if (pArg2->n84 < 0)
         {
-            pArg1->n1CBE8 = ((int*)((void*)""))[0];
+            pArg1->n1CBE8 = q_trans[0];
         }
         else
         {
-            pArg1->n1CBE8 = ((int*)((void*)""))[pArg2->n84];
+            pArg1->n1CBE8 = q_trans[pArg2->n84];
         }
         if (pArg2->nB8 < 0)
         {
-            pArg1->n1CC20 = ((int*)((void*)""))[0];
+            pArg1->n1CC20 = q_trans[0];
         }
         else
         {
-            pArg1->n1CC20 = ((int*)((void*)""))[pArg2->nB8];
+            pArg1->n1CC20 = q_trans[pArg2->nB8];
         }
         if (pArg2->nBC < 0)
         {
-            pArg1->n1CC24 = ((int*)((void*)""))[0];
+            pArg1->n1CC24 = q_trans[0];
         }
         else
         {
-            pArg1->n1CC24 = ((int*)((void*)""))[pArg2->nBC];
+            pArg1->n1CC24 = q_trans[pArg2->nBC];
         }
         if (pArg2->nC0 < 0)
         {
-            pArg1->n1CC28 = ((int*)((void*)""))[0];
+            pArg1->n1CC28 = q_trans[0];
         }
         else
         {
-            pArg1->n1CC28 = ((int*)((void*)""))[pArg2->nC0];
+            pArg1->n1CC28 = q_trans[pArg2->nC0];
         }
     }
     pArg1->n21060 = pArg1->n1CC1C ? pArg1->n1CC1C : 7;

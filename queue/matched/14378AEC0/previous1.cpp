@@ -1,0 +1,83 @@
+// Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+struct Object_14378AEC0;
+struct Object_14378AEC0_1;
+struct Object_14378AEC0_2;
+struct Object_14378AEC0_3;
+struct Object_14378AEC0_4;
+struct Object_14378AEC0_5;
+struct Object_14378AEC0_6;
+struct Object_14378AEC0
+{
+    unsigned char n00;                  // 0x00
+};
+struct Object_14378AEC0_1
+{
+    int n00;                            // 0x00
+};
+struct Object_14378AEC0_2
+{
+    char _unk0x00[0x24];
+    int n24;                            // 0x24
+};
+struct Object_14378AEC0_3
+{
+    double f00;                         // 0x00
+};
+struct Object_14378AEC0_4
+{
+    double f00;                         // 0x00
+    void* _unk0x08[1];
+};
+struct Object_14378AEC0_5
+{
+    unsigned char n00;                  // 0x00
+};
+struct Object_14378AEC0_6
+{
+    int n00;                            // 0x00
+};
+
+int sub_0000000142B123A0(void**, void*, void*, void*, void*);   // 0x0000000142B123A0
+// iblis: differs the caller passes 5 arguments
+int sub_0000000142B12400(void**, void*, void*, void*, void*);   // 0x0000000142B12400
+// iblis: differs the caller passes 5 arguments
+int sub_0000000142B12430(void**, void*, void*, void*, void*);   // 0x0000000142B12430
+// iblis: differs the caller passes 5 arguments
+int sub_00000001437BF0B0(double);   // 0x00000001437BF0B0
+
+// 0x000000014378AEC0
+bool sub_000000014378AEC0(Object_14378AEC0_3* pArg1, Object_14378AEC0_2* pArg2, char nArg3, int nArg4, Object_14378AEC0* pArg5, Object_14378AEC0_5* pArg6, Object_14378AEC0_1* pArg7, void* pArg8, Object_14378AEC0_6* pArg9)
+{
+    pArg5->n00 = 1;
+    pArg7->n00 = pArg2->n24 == -1 ? nArg4 : pArg2->n24;
+    int nLocal1 = sub_00000001437BF0B0(pArg1->f00);
+    Object_14378AEC0_4 tLocal2;
+    tLocal2.f00 = pArg1->f00;
+    pArg6->n00 = ((unsigned int)(*(int*)((char*)&tLocal2 + 4)) >> 31 & 1) != 0 ? 1 : 0;
+    if (nLocal1 == 2)
+    {
+        pArg9->n00 = nArg3 ? sub_0000000142B123A0((void**)pArg8, (void*)"nan", (void*)"n", (void*)"n", (void*)"n") : sub_0000000142B123A0((void**)pArg8, (void*)"NAN", (void*)"N", (void*)"N", (void*)"N");
+        return true;
+    }
+    if (nLocal1 == 3)
+    {
+        pArg9->n00 = nArg3 ? sub_0000000142B12430((void**)pArg8, (void*)"nan(snan)", (void*)"n", (void*)"n", (void*)"n") : sub_0000000142B12430((void**)pArg8, (void*)"NAN(SNAN)", (void*)"N", (void*)"N", (void*)"N");
+        return true;
+    }
+    if (nLocal1 == 4)
+    {
+        pArg9->n00 = nArg3 ? sub_0000000142B12400((void**)pArg8, (void*)"nan(ind)", (void*)"n", (void*)"n", (void*)"n") : sub_0000000142B12400((void**)pArg8, (void*)"NAN(IND)", (void*)"N", (void*)"N", (void*)"N");
+        return true;
+    }
+    if (nLocal1 == 1)
+    {
+        pArg9->n00 = nArg3 ? sub_0000000142B123A0((void**)pArg8, (void*)"inf", (void*)"i", (void*)"i", (void*)"i") : sub_0000000142B123A0((void**)pArg8, (void*)"INF", (void*)"I", (void*)"I", (void*)"I");
+        return true;
+    }
+    if (pArg6->n00)
+    {
+        pArg1->f00 = -pArg1->f00;
+    }
+    return false;
+}

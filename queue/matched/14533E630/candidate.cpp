@@ -13,8 +13,10 @@ struct Object_14533E630_1
 };
 
 extern char g_00000001493D66C0[];   // 0x00000001493D66C0
-int sub_0000000143403A10(void*);   // 0x0000000143403A10
+int u_strlen_58(void*);   // 0x0000000143403A10
 extern "C" unsigned long long strlen(const char*);
+
+extern unsigned char g_00000001493D63C0[];   // 0x00000001493D63C0
 
 // 0x000000014533E630
 int sub_000000014533E630(void* pArg1, unsigned long long nArg2, int nArg3, Object_14533E630_1* pArg4, int nArg5)
@@ -29,7 +31,7 @@ int sub_000000014533E630(void* pArg1, unsigned long long nArg2, int nArg3, Objec
     }
     if (nArg5 < 0)
     {
-        nArg5 = sub_0000000143403A10(pArg4);
+        nArg5 = u_strlen_58(pArg4);
     }
     int nLocal1 = nArg3 < nArg5 ? nArg3 : nArg5;
     while (nLocal1 > 0)
@@ -43,7 +45,7 @@ int sub_000000014533E630(void* pArg1, unsigned long long nArg2, int nArg3, Objec
         }
         else
         {
-            nLocal3 = ((unsigned char*)((void*)""))[nLocal2];
+            nLocal3 = g_00000001493D63C0[nLocal2];
             if (nLocal3 && nLocal3 <= 127 && ((int*)g_00000001493D66C0)[nLocal3 >> 5] & 1 << (nLocal3 & 31))
             {
             }
