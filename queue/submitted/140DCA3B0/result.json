@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DCA3B0",
+ "target": "PLRSAVE2_WritePlayerStats",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DCA3B0",
+  "0x0000000140DD6F50"
+ ],
+ "imports": {},
+ "source_sha256": "bae2064087a52c91c7b4a9305927fe083189a22fe9c0d11a2299366de532cfe5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:15:57",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

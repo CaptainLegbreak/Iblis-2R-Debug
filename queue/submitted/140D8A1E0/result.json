@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D8A1E0",
+ "target": "MONSTERREGION_RecordMonsterKill",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D8A1E0"
+ ],
+ "imports": {},
+ "source_sha256": "54032b1900547a6652a11e9d30fe589147d13684d73041ec39ed9c845810e728",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:15:45",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

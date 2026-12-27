@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CE9140",
+ "target": "Handle_CCMD_QUESTCOMPLETESEEN",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CE9140",
+  "0x0000000140D6E900"
+ ],
+ "imports": {},
+ "source_sha256": "421f698cbb10322e53519f701cc95b4d07b671b07e2412d6404a6950d5484a20",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:15:38",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

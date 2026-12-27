@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DCF9A0",
+ "target": "PLRSAVE2_ReadPetSection",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DCF9A0"
+ ],
+ "imports": {},
+ "source_sha256": "60cfb5a45a2b081f35908d24c34664ae9e7b04ef89b411d14c62e006435798ab",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:15:59",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

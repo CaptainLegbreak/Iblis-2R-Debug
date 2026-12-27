@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DA0B80",
+ "target": "QUESTS_RemovePlayerGUID",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DA0B80"
+ ],
+ "imports": {},
+ "source_sha256": "2e8fae96ba62abe25c62f0b2375a785f1f431137f82b484c2b72c26077199822",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:15:53",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

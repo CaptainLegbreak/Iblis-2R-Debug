@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DA1040",
+ "target": "QUESTS_GetGlobalSeed",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DA1040",
+  "0x0000000140DA5530"
+ ],
+ "imports": {},
+ "source_sha256": "7f9345f4c6e2a815ac5719ec68fc39dc4355d089f371297062f1e844f5366039",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:15:53",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D929A0",
+ "target": "OBJECTS_InitFunction51_TrappedSoul",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D929A0"
+ ],
+ "imports": {},
+ "source_sha256": "a0001da12116d22ab4032dc31c3841535db2c28931b431682268c9b7d849edce",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:15:49",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CE1720",
+ "target": "Handle_CCMD_BANKGOLD",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CE1720",
+  "0x0000000140D0E360",
+  "0x0000000140D2F040",
+  "0x0000000140D6FAB0"
+ ],
+ "imports": {},
+ "source_sha256": "a7c7a834622a0cad33c406b9b377d502fd526859e91ff529a6f2c88b87446d32",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:15:37",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

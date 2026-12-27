@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D99F60",
+ "target": "OBJRGN_CanSpawnShrine",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D99F60"
+ ],
+ "imports": {},
+ "source_sha256": "bd14a6c03160ddd19a173276fad23f42917b89567d665f49992af0aeab154f8b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:15:51",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

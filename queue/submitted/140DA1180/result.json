@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DA1180",
+ "target": "QUESTS_TriggerFX",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DA1180"
+ ],
+ "imports": {},
+ "source_sha256": "fad42a1bb0cbd8c30e878cfdcd8874e49328f753cd910ff8edbfd2fb70a5cd6c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:15:53",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

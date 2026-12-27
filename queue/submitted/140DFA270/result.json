@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DFA270",
+ "target": "D2GAME_NPC_FillStoreInventory",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DFA270",
+  "0x0000000140DFFFE0"
+ ],
+ "imports": {},
+ "source_sha256": "be0a1267238f94dba58b3624c03a499ecfb8786e405b31c55cd64fb56d8d2128",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:16:09",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

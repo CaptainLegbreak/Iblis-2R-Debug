@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E04420",
+ "target": "MONSTER_ResetMonsterModesInLevel",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E04420"
+ ],
+ "imports": {},
+ "source_sha256": "a60ec0fe9e1292bf4bdc350b7e1ba0bbe45c0ede8d23a01ad5cc5d0b5227b655",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:16:14",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

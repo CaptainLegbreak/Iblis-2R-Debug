@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DC9950",
+ "target": "PLRSAVE2_WriteQuestSection",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DC9950"
+ ],
+ "imports": {},
+ "source_sha256": "08e8e2c5fec9be8d4c080a99e84edf429eee46caec04eba458e2af5912db30c8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:15:57",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

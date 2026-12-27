@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DCAD70",
+ "target": "PLRSAVE2_WriteIronGolemSection",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DCAD70"
+ ],
+ "imports": {},
+ "source_sha256": "b9fecbbfb428af7807e4fe929e0d7037c6e63c8e71a1d710705a19ad42a49abe",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:15:57",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

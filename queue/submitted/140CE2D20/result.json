@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CE2D20",
+ "target": "Handle_CCMD_INVADDSCROLLTOBOOK",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CE2D20",
+  "0x0000000140D43300"
+ ],
+ "imports": {},
+ "source_sha256": "8bd30464d6f54f722ff7915e7947fdc53bf45651d1e9d24ac361c30cdb5ca8b0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:15:37",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

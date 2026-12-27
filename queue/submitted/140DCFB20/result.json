@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DCFB20",
+ "target": "PLRSAVE2_CreateItem",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DCFB20"
+ ],
+ "imports": {},
+ "source_sha256": "a08c2b361feb3204edb38b81cde033c511ee1d37ea546019d53193147bc66df3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 23:15:59",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

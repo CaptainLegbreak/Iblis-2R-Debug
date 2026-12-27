@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DF98E0",
+ "target": "D2GAME_NPC_GenerateStoreItem",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DF98E0",
+  "0x0000000140DFF5E0",
+  "0x0000000140DFFB60"
+ ],
+ "imports": {},
+ "source_sha256": "31b59d09a85f54c41961ab294efbfb3b79232e9b95219a1c086b2056654f8b63",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:16:09",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

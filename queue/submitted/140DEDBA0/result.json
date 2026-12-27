@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DEDBA0",
+ "target": "UnitSendRemoveToClient",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DEDBA0",
+  "0x0000000140DF1D20"
+ ],
+ "imports": {},
+ "source_sha256": "be1e73985bbdff3912439495d09929c77fe6ce12d12070ceeec87544f68a25ef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:16:05",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

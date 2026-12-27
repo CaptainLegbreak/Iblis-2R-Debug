@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CE92F0",
+ "target": "Handle_CCMD_STOPNPCREQUEST",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CE92F0",
+  "0x0000000140D3F700"
+ ],
+ "imports": {},
+ "source_sha256": "d901825c79ae7dca12a3b51abe5826736f3d29c2b644fbe26772e3a1f7fbf6a4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:15:38",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DB6B20",
+ "target": "PLRTRADE_RollRandomItemClassOfSameType",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DB6B20",
+  "0x0000000140DC3B60"
+ ],
+ "imports": {},
+ "source_sha256": "82560301f508fa4b25f889ddfdd53eeda8d0dc7e161678930b59d11576c11a4a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:15:56",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

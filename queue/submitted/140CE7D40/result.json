@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CE7D40",
+ "target": "Handle_CCMD_WARP_TO_WAYPOINT",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CE7D40",
+  "0x0000000140D17C80"
+ ],
+ "imports": {},
+ "source_sha256": "af25806d06511014d3b086ac04b9986fccd5a5262a913b067f96f5d38ba12b34",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:15:38",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

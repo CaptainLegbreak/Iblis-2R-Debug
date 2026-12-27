@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D99E40",
+ "target": "OBJRGN_CanSpawnWell",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D99E40"
+ ],
+ "imports": {},
+ "source_sha256": "6d65758571affd6da76c4fdfbc060b83702a7e14cdcb1ff70dbb96ab9ea3de51",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:15:51",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D86FF0",
+ "target": "PARTY_IteratePartyMembers",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D86FF0",
+  "0x0000000140D88510",
+  "0x0000000140D887D0"
+ ],
+ "imports": {},
+ "source_sha256": "9c332155fafa46cc5a648b180c3efb47d73c371080d5e850aab68460eab48a3c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 23:15:44",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

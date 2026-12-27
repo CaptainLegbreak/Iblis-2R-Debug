@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CE8630",
+ "target": "Handle_CCMD_UNITREMOVEDBYCLIENT",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CE8630",
+  "0x0000000140D1A340"
+ ],
+ "imports": {},
+ "source_sha256": "972c4075ec22af1687996a55de5b7cf7c8f9a2a1e7c845cafba116aaa70703fd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 23:15:38",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

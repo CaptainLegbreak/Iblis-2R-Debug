@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D89F60",
+ "target": "MonsterRegion_IncSpawnCount",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D89F60"
+ ],
+ "imports": {},
+ "source_sha256": "e1205ffad3d13dc0be4cd0011898471673fe924bb60889e7e5a3a9605445f77d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:15:45",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

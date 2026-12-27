@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CE7740",
+ "target": "Handle_CCMD_RESTART",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CE7740",
+  "0x0000000140D3FBD0",
+  "0x0000000140D58290"
+ ],
+ "imports": {},
+ "source_sha256": "51eeaded5ce1737ce64ae5763b2c71028a5cde82b6a01eb5f44a143278db2df1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:15:38",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

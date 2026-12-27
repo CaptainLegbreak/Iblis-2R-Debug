@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E05440",
+ "target": "MONSTER_GetInitAttributes",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140385C00",
+  "0x0000000140A04F50",
+  "0x0000000140E05440"
+ ],
+ "imports": {},
+ "source_sha256": "30b9f6d4bba80b2f4afdf595fe6824100b563ce5572300f8c5bfdaf9cdb4709b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 23:16:15",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

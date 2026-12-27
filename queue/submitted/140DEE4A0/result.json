@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DEE4A0",
+ "target": "SUNITMSG_SendQueuedMessages",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DEE4A0"
+ ],
+ "imports": {},
+ "source_sha256": "aae00ed416fde0207f0ef36c37a42144b5905a230ddf872575055e67a244fdc9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 23:16:05",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

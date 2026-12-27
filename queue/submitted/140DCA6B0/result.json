@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DCA6B0",
+ "target": "PLRSAVE2_WriteSkillSection",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DCA6B0"
+ ],
+ "imports": {},
+ "source_sha256": "05eac1c9b3bf84e4eb7a0f1e18d5c181e1ac8ec7812dd620eae647c3383821d1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:15:57",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}
