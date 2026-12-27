@@ -42,6 +42,8 @@ bool sub_000000014068CC90(sub_000000014068CC60_Object*);   // 0x000000014068CC90
 void sub_000000014068CCD0(sub_000000014068CC60_Object*, unsigned char);   // 0x000000014068CCD0
 int sub_00000001436F0B20_IsKeyDown(int);   // 0x00000001436F0B20
 
+extern float g_0000000145BD8740[];   // 0x0000000145BD8740
+
 // 0x00000001403BB950
 bool sub_00000001403BB950(Object_1403BB950* pArg1)
 {
@@ -84,7 +86,7 @@ bool sub_00000001403BB950(Object_1403BB950* pArg1)
         }
         }
     }
-    float fLocal4 = ((float*)((void*)""))[nLocal3];
+    float fLocal4 = g_0000000145BD8740[nLocal3];
     if (sub_000000014068CC90((sub_000000014068CC60_Object*)(&pLocal1->nC0)) && fLocal4 == pLocal1->fC8)
     {
         void* pLocal5 = &pLocal1->nC0;

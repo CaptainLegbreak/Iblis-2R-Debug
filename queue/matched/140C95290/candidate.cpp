@@ -30,12 +30,14 @@ struct Object_140C95290
 D2EventTimerQueueStrc* GameGetEvents(D2GameStrc*);   // 0x0000000140C95200
 // iblis: differs the object is seen here through a placeholder type of this unit
 
+extern int g_0000000145D2C278[];   // 0x0000000145D2C278
+
 // 0x0000000140C95290
 D2EventTimerStrc** sub_0000000140C95290(void* pArg1, int nArg2, int nArg3)
 {
 #line 115 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
     D2_ASSERT_TEXT(nArg2 >= 0 && nArg2 < 6, "eTOU >= 0 && eTOU < NUM_UNITTYPE");
-    int nLocal1 = ((int*)((void*)""))[nArg2];
+    int nLocal1 = g_0000000145D2C278[nArg2];
 #line 118 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
     D2_ASSERT_TEXT(nLocal1 != -1, "nUnitTypeIndex != EVENT_LIST_NONE");
     Object_140C95290* pLocal2 = (Object_140C95290*)GameGetEvents((D2GameStrc*)pArg1);

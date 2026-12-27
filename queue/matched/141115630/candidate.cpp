@@ -35,6 +35,9 @@ Object_141115630_1 sub_000000014046D230(void*);   // 0x000000014046D230
 void sub_00000001410CA130(Object_1410CA130*, void*, void*, int);   // 0x00000001410CA130
 unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
 
+extern char g_000000014826EF50[];   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x0000000141115630
 void sub_0000000141115630(void* pArg1, int nArg2, Object_141115630_3* pArg3, void* pArg4)
 {
@@ -50,5 +53,5 @@ void sub_0000000141115630(void* pArg1, int nArg2, Object_141115630_3* pArg3, voi
     __m128 nLocal5 = pArg3->n50;
     *(Object_141115630_1*)(&tLocal4.n0C) = sub_000000014046D230(&nLocal5);
     void* pLocal6 = sub_0000000142B78350();
-    sub_00000001410CA130((Object_1410CA130*)pLocal6, (void*)"", &tLocal4, 0);
+    sub_00000001410CA130((Object_1410CA130*)pLocal6, g_000000014826EF50, &tLocal4, 0);
 }

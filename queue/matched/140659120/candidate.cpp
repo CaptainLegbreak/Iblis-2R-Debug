@@ -25,11 +25,14 @@ void sub_000000014053C230(UNIT*, int, int);   // 0x000000014053C230
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
+extern Object_140659120_1 g_0000000145C63ED0[];   // 0x0000000145C63ED0
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x0000000140659120
 void OBJECT_InitShrineOverlays(void* pArg1, Object_140659120* pArg2)
 {
     pArg2->n00 < g_0000000149971900 || (_wassert(L"ptShrineData->bCode < sgnShrineChartSize", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Object.cpp", 894), 0);
-    Object_140659120_2* pLocal1 = (Object_140659120_2*)((Object_140659120_1*)(void*)"" + (pArg2->n00));
+    Object_140659120_2* pLocal1 = (Object_140659120_2*)(g_0000000145C63ED0 + (pArg2->n00));
     if (pLocal1->n10 != -1)
     {
         sub_000000014053C230((UNIT*)pArg1, 0, pLocal1->n10);

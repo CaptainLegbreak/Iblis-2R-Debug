@@ -82,6 +82,8 @@ void* sub_00000001415C1420(void*);   // 0x00000001415C1420
 void* sub_00000001415C1620(void*, void*, void*);   // 0x00000001415C1620
 void sub_00000001415C1A00(void*, void*, void*, void*, void*, void*);   // 0x00000001415C1A00
 
+extern Object_1402CA7B0_1 g_0000000145FA3F18;   // 0x0000000145FA3F18
+
 // 0x00000001402CA7B0
 void sub_00000001402CA7B0()
 {
@@ -105,7 +107,7 @@ void sub_00000001402CA7B0()
     int nLocal7 = 33;
     sub_00000001415BF620((Object_1415BF620*)(&tLocal3.n128), (Object_1415BF620_1*)(&nLocal7), &tLocal3.n48);
     tLocal3.n60 = 2;
-    *(Object_1402CA7B0_1*)(&tLocal3.n64) = *(Object_1402CA7B0_1*)(void*)"";
+    *(Object_1402CA7B0_1*)(&tLocal3.n64) = g_0000000145FA3F18;
     int nLocal8 = 34;
     sub_00000001415BF620((Object_1415BF620*)(&tLocal3.n140), (Object_1415BF620_1*)(&nLocal8), &tLocal3.n60);
     tLocal3.n78 = 9;

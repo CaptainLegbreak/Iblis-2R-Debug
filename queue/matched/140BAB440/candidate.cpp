@@ -76,6 +76,8 @@ int sub_0000000143A6B4B0(char const*);   // 0x0000000143A6B4B0
 extern "C" char* strtok(char*, const char*);
 extern "C" int fclose(void*);
 
+extern int g_0000000145D0C6B0[];   // 0x0000000145D0C6B0
+
 // 0x0000000140BAB440
 int sub_0000000140BAB440(Object_140BAB440* pArg1, void* pArg2, void* pArg3)
 {
@@ -244,7 +246,7 @@ int sub_0000000140BAB440(Object_140BAB440* pArg1, void* pArg2, void* pArg3)
             int nLocal31 = ptItemStats->n10D;
             char aLocal33[32];
             void* pLocal32 = sub_0000000140924740(pArg1->n106, (UNIT*)pLocal25, (unsigned char*)aLocal33, 32);
-            fprintf(pLocal20, (void*)"%d\t%s\t%d\t%s\t%d\n", nLocal24, pLocal32, nLocal31, (int*)(void*)"any" + nLocal29, nLocal30);
+            fprintf(pLocal20, (void*)"%d\t%s\t%d\t%s\t%d\n", nLocal24, pLocal32, nLocal31, g_0000000145D0C6B0 + nLocal29, nLocal30);
         }
         if (nLocal6)
         {

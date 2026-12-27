@@ -159,6 +159,7 @@ void* sub_000000014046CED0(Object_14046CED0*, Object_14046CED0_1*, float);   // 
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 void* sub_0000000140AD2180(Object_140AD2180*);   // 0x0000000140AD2180
 void* sub_000000014106B7E0(void*, void*, void*);   // 0x000000014106B7E0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001410AF080(void*, void*, Object_1410AF080_1*);   // 0x00000001410AF080
 void sub_00000001410AF4B0(void*, void*, void*, float);   // 0x00000001410AF4B0
 void sub_00000001410AF590(void*, Object_1410AF590_1*, Object_1410AF770_2);   // 0x00000001410AF590
@@ -166,6 +167,9 @@ void sub_00000001410AF590(void*, Object_1410AF590_1*, Object_1410AF770_2);   // 
 void sub_00000001410CA410(void*, void*, void*, int);   // 0x00000001410CA410
 bool sub_00000001419E3D30(void*);   // 0x00000001419E3D30
 unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
+
+extern char g_000000014826EF50[];   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001410AF770
 void sub_00000001410AF770(void* pArg1)
@@ -263,7 +267,7 @@ void sub_00000001410AF770(void* pArg1)
         *(Object_1410AF770_2*)(&tLocal5.n70) = *(Object_1410AF770_2*)sub_000000014106B7E0(&tLocal11, &tLocal5.n50, &tLocal5.n60);
         *(Object_1410AF770_2*)(&tLocal5.nAC) = *(Object_1410AF770_2*)(&tLocal5.n70);
         void* pLocal12 = sub_0000000142B78350();
-        sub_00000001410CA410(pLocal12, (void*)"", &tLocal5.nA0, 1);
+        sub_00000001410CA410(pLocal12, g_000000014826EF50, &tLocal5.nA0, 1);
         tLocal5.f40 = pLocal3->fFC2;
         tLocal5.f44 = 0.0f;
         tLocal5.f48 = pLocal3->fFC6;
@@ -273,6 +277,6 @@ void sub_00000001410AF770(void* pArg1)
         *(Object_1410AF770_2*)(&tLocal5.n90) = *(Object_1410AF770_2*)sub_000000014106B7E0(&tLocal14, &tLocal5.n50, &tLocal5.n80);
         *(Object_1410AF770_2*)(&tLocal5.nAC) = *(Object_1410AF770_2*)(&tLocal5.n90);
         void* pLocal15 = sub_0000000142B78350();
-        sub_00000001410CA410(pLocal15, (void*)"", &tLocal5.nA0, 1);
+        sub_00000001410CA410(pLocal15, g_000000014826EF50, &tLocal5.nA0, 1);
     }
 }

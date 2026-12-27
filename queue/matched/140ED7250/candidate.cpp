@@ -61,6 +61,9 @@ bool sub_0000000140ADBB00(unsigned char);   // 0x0000000140ADBB00
 int sub_0000000140CC7D20(D2GameStrc*, UNIT*, unsigned char, int, void*, int, int, unsigned char);   // 0x0000000140CC7D20
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 int sub_0000000140EB2420(void*, void*, int, void*, int, int);   // 0x0000000140EB2420
+// iblis: differs the types here are placeholders, and the code is the same
+
+extern Object_140ED7250_4 g_0000000145D78FF0[];   // 0x0000000145D78FF0
 
 // 0x0000000140ED7250
 void sub_0000000140ED7250(Object_140ED7250_3* pArg1, void* pArg2, Object_140ED7250* pArg3)
@@ -98,7 +101,7 @@ void sub_0000000140ED7250(Object_140ED7250_3* pArg1, void* pArg2, Object_140ED72
     int nLocal10 = sub_00000001409FBDE0(pArg2, nLocal6, nLocal7);
     int nLocal11 = pLocal4->n4C % 8;
     nLocal10 = sub_0000000140ADBB00(*(unsigned char*)((char*)&nLocal10 + 0)) % 8;
-    nLocal11 = ((int*)((Object_140ED7250_4*)(void*)"" + nLocal10))[nLocal11];
+    nLocal11 = ((int*)(g_0000000145D78FF0 + nLocal10))[nLocal11];
     pLocal4->n4C = nLocal11;
     nLocal6 = nLocal8 + ((int*)((void**)g_0000000145D79130 + nLocal11))[0] * (short)pLocal3->aA8[nLocal5];
     nLocal7 = nLocal9 + ((int*)((void**)g_0000000145D79130 + nLocal11))[1] * (short)pLocal3->aA8[nLocal5];

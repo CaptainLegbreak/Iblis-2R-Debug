@@ -360,6 +360,8 @@ int sub_0000000143C678C0(Object_143C678C0*);   // 0x0000000143C678C0
 bool sub_0000000143C678E0(Object_143C678E0*);   // 0x0000000143C678E0
 bool sub_0000000143C67900(Object_143C67900*);   // 0x0000000143C67900
 
+extern Object_140F738C0_16 g_0000000145D8F490;   // 0x0000000145D8F490
+
 // 0x0000000140F738C0
 void sub_0000000140F738C0(Object_140F738C0* pArg1, Object_140F738C0_3* pArg2)
 {
@@ -615,7 +617,7 @@ void sub_0000000140F738C0(Object_140F738C0* pArg1, Object_140F738C0_3* pArg2)
             }
             else
             {
-                sub_0000000140744860((Object_140744860*)pLocal64, *(Object_140F738C0_16*)(void*)"");
+                sub_0000000140744860((Object_140744860*)pLocal64, g_0000000145D8F490);
             }
         }
         ((Interface_140F738C0_9*)pArg1->p170)->vf9(pArg2 ? true : false);

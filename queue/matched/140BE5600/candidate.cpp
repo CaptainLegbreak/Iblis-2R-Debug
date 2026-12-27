@@ -36,6 +36,9 @@ int GameGetNextCastId(Object_140B99640*);   // 0x0000000140B99640
 int sub_0000000140BE7DA0(Object_140BE7DA0*, UNIT*, int, void*, int);   // 0x0000000140BE7DA0
 int sub_0000000140CCBE00(void*, void*, unsigned int, unsigned int, void*, void*);   // 0x0000000140CCBE00
 
+extern Object_140BE5600_1 g_0000000145D15E70[];   // 0x0000000145D15E70
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x0000000140BE5600
 int PLRMODE_ChangeModeToCoords(Object_140BE5600* ptGame, void* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6, int nArg7, void* pArg8)
 {
@@ -71,7 +74,7 @@ int PLRMODE_ChangeModeToCoords(Object_140BE5600* ptGame, void* pArg2, void* pArg
         void* pLocal4 = pArg3;
         sub_00000001409F6540((Object_1409F65C0*)pArg2, pLocal4, nLocal3);
     }
-    Object_140BE5600_2* pLocal5 = (Object_140BE5600_2*)((Object_140BE5600_1*)(void*)"" + nArg4);
+    Object_140BE5600_2* pLocal5 = (Object_140BE5600_2*)(g_0000000145D15E70 + nArg4);
     ((void (*)(void*, void*, int, int, int))pLocal5->p00)(ptGame, pArg2, nArg4, nArg5, nArg6);
     return nLocal1;
 }

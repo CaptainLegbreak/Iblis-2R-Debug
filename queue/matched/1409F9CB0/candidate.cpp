@@ -27,6 +27,9 @@ D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 void* UNITS_GetMonModeAnimModulator(int, int);   // 0x0000000140A00690
 int sub_0000000140A006F0(void*, int);   // 0x0000000140A006F0
 
+extern Object_1409F9CB0 g_0000000145CD3370[];   // 0x0000000145CD3370
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x00000001409F9CB0
 int UNITS_CanAnimModeUseVelocityModifier(void* pArg1, int nArg2, int nArg3, int nArg4)
 {
@@ -35,7 +38,7 @@ int UNITS_CanAnimModeUseVelocityModifier(void* pArg1, int nArg2, int nArg3, int 
     {
     case 0:
     {
-        pLocal1 = (Object_1409F9CB0_1*)((Object_1409F9CB0*)(void*)"" + nArg4);
+        pLocal1 = (Object_1409F9CB0_1*)(g_0000000145CD3370 + nArg4);
         break;
     }
     case 1:

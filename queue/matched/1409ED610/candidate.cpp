@@ -20,6 +20,8 @@ int sub_00000001404D38A0(void*);   // 0x00000001404D38A0
 float sub_00000001409F3640(float, float, float);   // 0x00000001409F3640
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 
+extern int g_0000000145CD29D0[];   // 0x0000000145CD29D0
+
 // 0x00000001409ED610
 void sub_00000001409ED610(Object_1409ED610* pArg1, float fArg2)
 {
@@ -40,7 +42,7 @@ void sub_00000001409ED610(Object_1409ED610* pArg1, float fArg2)
     default:
     {
         int nLocal2 = (unsigned char)((unsigned char)(int)fArg2 - (unsigned char)(int)pArg1->f80 & 63);
-        int nLocal3 = ((int*)((void*)""))[nLocal2];
+        int nLocal3 = g_0000000145CD29D0[nLocal2];
         pArg1->f84 = fArg2;
         if (!nLocal3)
         {

@@ -122,6 +122,8 @@ void* sub_0000000141A00380();   // 0x0000000141A00380
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 extern "C" void* memset(void*, int, unsigned long long);
 
+extern Object_140B69FD0_9 g_0000000145CFCFD0[];   // 0x0000000145CFCFD0
+
 // 0x0000000140B69FD0
 void* DRLG_GenerateJungles(unsigned char nArg1, Object_140B69FD0* pArg2)
 {
@@ -593,19 +595,19 @@ L_B6A736:;
                 {
                     if (nLocal51 & 16)
                     {
-                        nLocal52 = ((int*)((Object_140B69FD0_9*)(void*)"" + (nLocal52 - 1)))[0];
+                        nLocal52 = ((int*)(g_0000000145CFCFD0 + (nLocal52 - 1)))[0];
                     }
                     if (nLocal51 & 32)
                     {
-                        nLocal52 = ((int*)((Object_140B69FD0_9*)(void*)"" + (nLocal52 - 1)))[1];
+                        nLocal52 = ((int*)(g_0000000145CFCFD0 + (nLocal52 - 1)))[1];
                     }
                     if (nLocal51 & 64)
                     {
-                        nLocal52 = ((int*)((Object_140B69FD0_9*)(void*)"" + (nLocal52 - 1)))[2];
+                        nLocal52 = ((int*)(g_0000000145CFCFD0 + (nLocal52 - 1)))[2];
                     }
                     if (nLocal51 & 128)
                     {
-                        nLocal52 = ((int*)((Object_140B69FD0_9*)(void*)"" + (nLocal52 - 1)))[3];
+                        nLocal52 = ((int*)(g_0000000145CFCFD0 + (nLocal52 - 1)))[3];
                     }
 #line 2669 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp"
                     BC_VERIFY_TEXT(nLocal52, "nPDef != PRESET_DEF_NONE");

@@ -56,6 +56,8 @@ unsigned char sub_00000001416D3C10(unsigned char, unsigned char, unsigned char);
 int sub_0000000143701630();   // 0x0000000143701630
 int SStrPrintf(char*, unsigned long long, char const*, ...);   // 0x00000001437DCF20
 
+extern Object_1404EACA0_1 g_0000000145C10F90[];   // 0x0000000145C10F90
+
 // 0x00000001404EACA0
 void DrawUpdatePingometer()
 {
@@ -71,7 +73,7 @@ void DrawUpdatePingometer()
         nLocal3 = 0;
         for (; nLocal3 < 6; ++nLocal3)
         {
-            if (nLocal2 >= ((Object_1404EACA0_1*)((void*)""))[nLocal3].n00 && nLocal2 <= ((Object_1404EACA0_1*)((void*)""))[nLocal3].n04)
+            if (nLocal2 >= g_0000000145C10F90[nLocal3].n00 && nLocal2 <= g_0000000145C10F90[nLocal3].n04)
             {
                 ++((int*)g_0000000149D677B8)[nLocal3];
                 break;
@@ -111,7 +113,7 @@ void DrawUpdatePingometer()
         if (nLocal11 > 0)
         {
             int nLocal12 = nLocal7 - nLocal11;
-            sub_0000000141002B60(nLocal9, nLocal12, nLocal10, nLocal7, sub_00000001416D3C10(((Object_1404EACA0_1*)((void*)""))[nLocal3].n08, ((Object_1404EACA0_2*)((void*)((void*)"")))[nLocal3].n09, ((Object_1404EACA0_1*)((void*)""))[nLocal3].n0A), 1, 1);
+            sub_0000000141002B60(nLocal9, nLocal12, nLocal10, nLocal7, sub_00000001416D3C10(g_0000000145C10F90[nLocal3].n08, ((Object_1404EACA0_2*)((void*)(g_0000000145C10F90)))[nLocal3].n09, g_0000000145C10F90[nLocal3].n0A), 1, 1);
         }
     }
     int nLocal14 = sub_00000001416D0C20(6);
@@ -133,7 +135,7 @@ void DrawUpdatePingometer()
         nLocal3 = 0;
         for (; nLocal3 < 6; ++nLocal3)
         {
-            SStrPrintf((char*)(&tLocal15), 30, "Bucket #%2d: %u - %u", nLocal3 + 1, ((Object_1404EACA0_1*)((void*)""))[nLocal3].n00, ((Object_1404EACA0_1*)((void*)""))[nLocal3].n04);
+            SStrPrintf((char*)(&tLocal15), 30, "Bucket #%2d: %u - %u", nLocal3 + 1, g_0000000145C10F90[nLocal3].n00, g_0000000145C10F90[nLocal3].n04);
             sub_00000001404ED2D0((Registry_1409A3300*)(&tLocal16), &tLocal15);
             sub_00000001416D2880(&tLocal16, 246, nLocal3 * 12 + 60, 0, 0, 5);
         }

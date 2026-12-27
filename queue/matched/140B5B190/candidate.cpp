@@ -54,8 +54,11 @@ void sub_00000001409A7A00();   // 0x00000001409A7A00
 void sub_00000001409AC000();   // 0x00000001409AC000
 int sub_0000000140B5AA10(Object_140B5AA10*);   // 0x0000000140B5AA10
 int sub_0000000140B5AEA0(void*);   // 0x0000000140B5AEA0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140B5AF30(Object_140B5AF30*, int, int, int);   // 0x0000000140B5AF30
 extern "C" void exit(int);
+
+extern Object_140B5B190_3 g_0000000145CF9690[];   // 0x0000000145CF9690
 
 // 0x0000000140B5B190
 void* sub_0000000140B5B190(Object_140B5B190* pArg1, int nArg2)
@@ -119,12 +122,12 @@ void* sub_0000000140B5B190(Object_140B5B190* pArg1, int nArg2)
         break;
     case 14:
     {
-        nLocal2 = ((int*)((Object_140B5B190_3*)(void*)"" + nLocal2))[0];
+        nLocal2 = ((int*)(g_0000000145CF9690 + nLocal2))[0];
         break;
     }
     case 15:
     {
-        nLocal2 = ((int*)((Object_140B5B190_3*)(void*)"" + nLocal2))[1];
+        nLocal2 = ((int*)(g_0000000145CF9690 + nLocal2))[1];
         if (pArg1->p98->n1F8 == 52 && nLocal2 == 361)
         {
             nLocal3 = 2;
@@ -149,7 +152,7 @@ void* sub_0000000140B5B190(Object_140B5B190* pArg1, int nArg2)
         break;
     case 23:
     {
-        nLocal2 = ((int*)((Object_140B5B190_3*)(void*)"" + nLocal2))[2];
+        nLocal2 = ((int*)(g_0000000145CF9690 + nLocal2))[2];
         if (pArg1->p98->n1F8 == 84 && nLocal2 == 662)
         {
             nLocal2 = 664;

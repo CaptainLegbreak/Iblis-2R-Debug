@@ -85,15 +85,18 @@ void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
 void sub_0000000140914A40(Object_140914A40*, int);   // 0x0000000140914A40
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int sub_0000000140A8D7B0(unsigned char, int, int);   // 0x0000000140A8D7B0
 void* DATATBLS_GetSuperUniquesTxtRecord(unsigned char, int);   // 0x0000000140A8ECC0
+// iblis: differs the types here are placeholders, and the code is the same
 D2AiControlStrc* CMNACCESS_GetMonsterUnk30(UNIT*);   // 0x0000000140B95BA0
 void SUNIT_AttachSound(UNIT*, unsigned short, UNIT*);   // 0x0000000140C9A500
 void sub_0000000140CC00A0(void*, void*, void*, int);   // 0x0000000140CC00A0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140CC7D20(D2GameStrc*, UNIT*, unsigned char, int, void*, int, int, unsigned char);   // 0x0000000140CC7D20
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 void SUNITMSG_QueueMonsterPrecache(void*, unsigned short);   // 0x0000000140DEEF40
@@ -102,7 +105,10 @@ int sub_0000000140E1DDF0(unsigned char, int);   // 0x0000000140E1DDF0
 void* sub_0000000140E8E9D0(void*, void*, void*, void*, int);   // 0x0000000140E8E9D0
 int sub_0000000140EF8B40(Object_140EF8B40**, int);   // 0x0000000140EF8B40
 void AITHINK_BaalThroneSetAiParamFlag(void*, int, int);   // 0x0000000140EF8B70
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140EF8BF0(UNIT*, int, Object_140EF8BF0_1**);   // 0x0000000140EF8BF0
+
+extern int g_0000000145D7A988[];   // 0x0000000145D7A988
 
 // 0x0000000140EF21C0
 void AITHINK_Fn134_BaalThrone(Object_140EF21C0_1* pArg1, void* pArg2, Object_140EF21C0* pArg3)
@@ -133,7 +139,7 @@ void AITHINK_Fn134_BaalThrone(Object_140EF21C0_1* pArg1, void* pArg2, Object_140
         {
             if (nLocal4 >= 0 && nLocal4 < 5)
             {
-                int nLocal6 = sub_0000000140E1DDF0(pArg1->n106, ((int*)((void*)"="))[nLocal4]);
+                int nLocal6 = sub_0000000140E1DDF0(pArg1->n106, g_0000000145D7A988[nLocal4]);
                 Object_140EF21C0_4* pLocal7 = (Object_140EF21C0_4*)DATATBLS_GetSuperUniquesTxtRecord(pArg1->n106, nLocal6);
                 if (!pLocal7)
                 {
@@ -179,7 +185,7 @@ void AITHINK_Fn134_BaalThrone(Object_140EF21C0_1* pArg1, void* pArg2, Object_140
         }
         else
         {
-            int nLocal12 = sub_0000000140E1DDF0(pArg1->n106, ((int*)((void*)"="))[nLocal4]);
+            int nLocal12 = sub_0000000140E1DDF0(pArg1->n106, g_0000000145D7A988[nLocal4]);
             unsigned char nLocal13 = pArg1->n106;
             int nLocal14 = sub_0000000140A8D7B0(nLocal13, 2, nLocal12);
             sub_0000000140EF8BF0((UNIT*)pArg2, nLocal14, (Object_140EF8BF0_1**)pArg3);
@@ -199,11 +205,11 @@ void AITHINK_Fn134_BaalThrone(Object_140EF21C0_1* pArg1, void* pArg2, Object_140
         {
             break;
         }
-        if (pLocal17->nA0 >= 0 && pLocal17->nA0 < DataTablesGetNumStates(pArg1->n106) && StatsGetState((UNIT*)pArg2, pLocal17->nA0))
+        if (pLocal17->nA0 >= 0 && pLocal17->nA0 < DataTablesGetNumStates(pArg1->n106) && StatsGetState_1409D1C80((UNIT*)pArg2, pLocal17->nA0))
         {
             break;
         }
-        if (pLocal17->nA2 >= 0 && pLocal17->nA2 < DataTablesGetNumStates(pArg1->n106) && StatsGetState((UNIT*)pLocal15, pLocal17->nA2))
+        if (pLocal17->nA2 >= 0 && pLocal17->nA2 < DataTablesGetNumStates(pArg1->n106) && StatsGetState_1409D1C80((UNIT*)pLocal15, pLocal17->nA2))
         {
             break;
         }

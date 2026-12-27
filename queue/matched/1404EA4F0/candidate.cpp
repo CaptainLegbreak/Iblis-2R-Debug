@@ -68,11 +68,14 @@ extern char g_0000000149D683E0[];   // 0x0000000149D683E0
 extern char g_0000000149D683F0[];   // 0x0000000149D683F0
 extern char g_0000000149D68400[];   // 0x0000000149D68400
 void* sub_0000000140347B20(void*);   // 0x0000000140347B20
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001403EF270(void*);   // 0x00000001403EF270
 float sub_0000000140411050(float);   // 0x0000000140411050
 float sub_00000001404205A0(float);   // 0x00000001404205A0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001404EBE50(int, int);   // 0x00000001404EBE50
 void sub_00000001404EBFE0(void*, float, void*, int, int);   // 0x00000001404EBFE0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001404ED0E0(void*, void*, void*);   // 0x00000001404ED0E0
 void* sub_00000001404ED350(void*, void*);   // 0x00000001404ED350
 void sub_00000001404ED9F0(void*, void*);   // 0x00000001404ED9F0
@@ -82,6 +85,7 @@ void sub_00000001404EE5A0(void*, void*, float);   // 0x00000001404EE5A0
 float sub_00000001404EE7B0(void*, void*);   // 0x00000001404EE7B0
 void* sub_00000001404EEF80(Object_1404EFCB0*);   // 0x00000001404EEF80
 float sub_00000001404EFC40(void*);   // 0x00000001404EFC40
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001404EFCB0(Object_1404EFCB0*);   // 0x00000001404EFCB0
 void* sub_00000001404F0E10(Object_1404EFCB0*);   // 0x00000001404F0E10
 void sub_00000001404F1070(void*, void*);   // 0x00000001404F1070
@@ -89,6 +93,10 @@ float sub_0000000141003FB0();   // 0x0000000141003FB0
 void sub_0000000141004030(float*, float*, float);   // 0x0000000141004030
 sub_0000000142E707A0_Record* sub_0000000142B782F0();   // 0x0000000142B782F0
 float sub_0000000142E86660();   // 0x0000000142E86660
+
+extern char g_0000000145C11AC0[];   // 0x0000000145C11AC0
+extern char g_0000000145C11AE0[];   // 0x0000000145C11AE0
+extern char g_0000000145C11AF0[];   // 0x0000000145C11AF0
 
 // 0x00000001404EA4F0
 void sub_00000001404EA4F0()
@@ -133,7 +141,7 @@ void sub_00000001404EA4F0()
     sub_00000001404EE5A0(&pLocal17, g_0000000149D683F0, fLocal14);
     sub_00000001404EE5A0(&pLocal17, g_0000000149D68400, fLocal12);
     float fLocal20 = *(float*)g_0000000149D68390 > 0.0f ? 1000.0f / *(float*)g_0000000149D68390 : 0.0f;
-    void* pLocal21 = 1.0f > sub_0000000142E86660() ? (void*)g_0000000145C11B00 : (void*)"";
+    void* pLocal21 = 1.0f > sub_0000000142E86660() ? (void*)g_0000000145C11B00 : g_0000000145C11AF0;
     void* pLocal22 = pLocal21;
     int nLocal23 = 10;
     int nLocal24 = 100;
@@ -154,12 +162,12 @@ void sub_00000001404EA4F0()
             void* pLocal32;
             float fLocal31 = (float)(long long)sub_0000000140347B20(sub_00000001404ED0E0(&pLocal32, pLocal30, pLocal29)) / 1e+09f;
             fLocal31 = 10.0f > sub_00000001404205A0(fLocal31 + 0.0500000007f) ? fLocal31 / 10.0f : fLocal31;
-            sub_00000001404EBFE0((void*)"@ %.1f s]", fLocal31, (void*)"", nLocal24 + (int)fLocal26 * 100, nLocal25);
+            sub_00000001404EBFE0((void*)"@ %.1f s]", fLocal31, g_0000000145C11AC0, nLocal24 + (int)fLocal26 * 100, nLocal25);
         }
     }
     nLocal25 += (int)fLocal26 * 20;
-    sub_00000001404EBFE0((void*)"CPU: %.1f", *(float*)g_0000000149D68394, (void*)"", nLocal23, nLocal25);
-    sub_00000001404EBFE0((void*)"(%.1f)", *(float*)g_0000000149D683C0, (void*)"", nLocal24, nLocal25);
+    sub_00000001404EBFE0((void*)"CPU: %.1f", *(float*)g_0000000149D68394, g_0000000145C11AE0, nLocal23, nLocal25);
+    sub_00000001404EBFE0((void*)"(%.1f)", *(float*)g_0000000149D683C0, g_0000000145C11AE0, nLocal24, nLocal25);
     nLocal25 += (int)fLocal26 * 20;
     sub_00000001404EBFE0((void*)"GPU: %.1f", *(float*)g_0000000149D683A0, pLocal22, nLocal23, nLocal25);
     sub_00000001404EBFE0((void*)"(%.1f)", *(float*)g_0000000149D683F0, pLocal22, nLocal24, nLocal25);

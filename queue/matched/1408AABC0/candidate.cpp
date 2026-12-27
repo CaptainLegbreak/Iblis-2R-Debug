@@ -34,8 +34,11 @@ struct Object_1408AABC0_1
 
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140704960(UNIT*, int*, int*);   // 0x0000000140704960
 extern "C" void* memset(void*, int, unsigned long long);
+
+extern Object_1408AABC0_1 g_0000000145CA64A0[];   // 0x0000000145CA64A0
 
 // 0x00000001408AABC0
 int sub_00000001408AABC0(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6)
@@ -57,9 +60,9 @@ int sub_00000001408AABC0(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5
     int nLocal2 = 0;
     for (; nLocal2 < nArg3; ++nLocal2)
     {
-        void* pLocal3 = &((Object_1408AABC0_1*)(void*)"")[0];
+        void* pLocal3 = &g_0000000145CA64A0[0];
         tLocal1.n2C = ((int*)pLocal3)[nLocal2 % 8];
-        void* pLocal4 = &((Object_1408AABC0_1*)(void*)"")[1];
+        void* pLocal4 = &g_0000000145CA64A0[1];
         tLocal1.n30 = ((int*)pLocal4)[nLocal2 % 8];
         tLocal1.n74 = nLocal2;
         sub_000000014061AB90(&tLocal1, 0);

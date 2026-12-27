@@ -21,10 +21,12 @@ void* sub_0000000140354EC0(void*, short);   // 0x0000000140354EC0
 void* sub_0000000140354EF0(void*, unsigned char);   // 0x0000000140354EF0
 void* sub_0000000140355CC0(Object_140355CC0*);   // 0x0000000140355CC0
 
+extern void* g_0000000145B95D08[];   // 0x0000000145B95D08
+
 // 0x0000000140355830
 void* sub_0000000140355830(Object_140355830* pArg1, void* pArg2)
 {
-    pArg1->p00 = (void*)"";
+    pArg1->p00 = g_0000000145B95D08;
     void* pLocal1 = &pArg1->n08;
     sub_00000001403549C0((Object_1403549C0*)pLocal1, pArg2);
     void* pLocal2 = &pArg1->n28;

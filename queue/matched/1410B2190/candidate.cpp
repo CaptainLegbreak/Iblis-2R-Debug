@@ -40,11 +40,18 @@ int sub_0000000140367E00();   // 0x0000000140367E00
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 void* sub_000000014046D230(Object_14046D230_2*, void*);   // 0x000000014046D230
 float bcGetX(void*);   // 0x00000001406EA8B0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014106B7E0(void*, void*, void*);   // 0x000000014106B7E0
+// iblis: differs the types here are placeholders, and the code is the same
 __m128 sub_0000000141123380(Object_141123380*, Object_141123380_1*);   // 0x0000000141123380
 __m128 sub_0000000141123820(float, void*);   // 0x0000000141123820
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000141420420(void*);   // 0x0000000141420420
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000141420670(Object_141420670_1*, void*, void*, unsigned char);   // 0x0000000141420670
+
+extern Object_1410B2190 g_0000000145E038A8;   // 0x0000000145E038A8
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001410B2190
 void* sub_00000001410B2190(void* pArg1)
@@ -75,6 +82,6 @@ void* sub_00000001410B2190(void* pArg1)
         *(Object_1410B2190*)pArg1 = tLocal18;
         return pArg1;
     }
-    *(Object_1410B2190*)pArg1 = *(Object_1410B2190*)(void*)"";
+    *(Object_1410B2190*)pArg1 = g_0000000145E038A8;
     return pArg1;
 }

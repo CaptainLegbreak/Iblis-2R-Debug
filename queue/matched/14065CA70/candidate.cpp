@@ -24,13 +24,16 @@ struct Object_14065CA70
 bool sub_00000001404DBE90(D2AssertSite*, const char*);   // 0x00000001404DBE90
 // iblis: differs the variables are handed on by their address
 
+extern Object_14065CA70 g_0000000145C65F50[];   // 0x0000000145C65F50
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x000000014065CA70
 void* sub_000000014065CA70(int nArg1)
 {
 #line 618 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Quest\\QuestData.cpp"
-    if (BC_VERIFY_VALUE_WITH(nArg1 < 41 && ((Object_14065CA70*)((void*)""))[nArg1].n14 == nArg1, "qf < MAX_QUEST_STATUS && s_QuestLogTbl[qf].qf == qf", "\"s_QuestLogTbl isn't ordered or qf >= MAX_QUEST_STATUS.\"", sub_00000001404DBE90, "s_QuestLogTbl isn't ordered or qf >= MAX_QUEST_STATUS."))
+    if (BC_VERIFY_VALUE_WITH(nArg1 < 41 && g_0000000145C65F50[nArg1].n14 == nArg1, "qf < MAX_QUEST_STATUS && s_QuestLogTbl[qf].qf == qf", "\"s_QuestLogTbl isn't ordered or qf >= MAX_QUEST_STATUS.\"", sub_00000001404DBE90, "s_QuestLogTbl isn't ordered or qf >= MAX_QUEST_STATUS."))
     {
-        return (Object_14065CA70*)(void*)"" + nArg1;
+        return g_0000000145C65F50 + nArg1;
     }
     return 0;
 }

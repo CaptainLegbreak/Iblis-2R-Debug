@@ -194,12 +194,17 @@ bool StartsWith(void*, void*);   // 0x00000001403624E0
 void FreeBuffer(Buffer&);   // 0x0000000140366EE0
 void sub_0000000140386E20(void**);   // 0x0000000140386E20
 bool sub_0000000140388800(void*);   // 0x0000000140388800
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001403888C0(void*);   // 0x00000001403888C0
+// iblis: differs the types here are placeholders, and the code is the same
 Object_1410AD460 sub_000000014046CED0(Object_14046CED0_1*, float);   // 0x000000014046CED0
 // iblis: differs it hands back a struct
 void* sub_0000000140B4C780(void*);   // 0x0000000140B4C780
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140B4C9B0(void*);   // 0x0000000140B4C9B0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140F67B60(void*, void*);   // 0x0000000140F67B60
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001410B1F50(Object_1410B1F50*, int, int);   // 0x00000001410B1F50
 Object_1410AD460 sub_00000001410B2190();   // 0x00000001410B2190
 // iblis: differs it hands back a struct
@@ -219,8 +224,10 @@ void* sub_0000000141119EA0(void*);   // 0x0000000141119EA0
 Object_1410AD460_23 sub_00000001411235E0(void*);   // 0x00000001411235E0
 // iblis: differs the library's own name and prototype
 void* sub_0000000141124B80(void*);   // 0x0000000141124B80
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000141127FE0(void*, void*);   // 0x0000000141127FE0
 void* sub_0000000141128720(void*);   // 0x0000000141128720
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000141129580(void*, void*, void*);   // 0x0000000141129580
 void* sub_00000001411317B0(void*);   // 0x00000001411317B0
 void sub_00000001416D4D20(int, int, void*, ...);   // 0x00000001416D4D20
@@ -229,6 +236,9 @@ unsigned char* sub_0000000142B78350();   // 0x0000000142B78350
 void* sub_0000000142D56A30(void*, void*);   // 0x0000000142D56A30
 void* sub_0000000142FE5C90(Object_142FE5C90_1*, Object_142FE5C90*);   // 0x0000000142FE5C90
 void* sub_00000001436F0930(void*);   // 0x00000001436F0930
+
+extern char g_000000014826EF50[];   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001410AD460
 void sub_00000001410AD460(Object_1410AD460_2* pArg1)
@@ -299,7 +309,7 @@ void sub_00000001410AD460(Object_1410AD460_2* pArg1)
                         tLocal20.n04 += 16;
                         tLocal21.tColor = {0.300000012f, 0.300000012f, 0.300000012f};
                         void* pLocal35 = sub_0000000142B78350();
-                        sub_00000001410CA6F0(pLocal35, (void*)"", &tLocal21, 0);
+                        sub_00000001410CA6F0(pLocal35, g_000000014826EF50, &tLocal21, 0);
                         void* pLocal36 = sub_000000014110FCE0(&((Object_1410AD460_10*)sub_00000001403888C0(&pLocal16))->n4680);
                         if (sub_0000000142FE5C90((Object_142FE5C90_1*)pLocal36, (Object_142FE5C90*)pLocal14))
                         {

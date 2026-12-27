@@ -63,6 +63,8 @@ int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_0000000140A35850(void*, int, int, int, int);   // 0x0000000140A35850
 unsigned char sub_0000000140B08950(int, int, int*, int);   // 0x0000000140B08950
 
+extern Object_140B7DBD0_4 g_0000000145CFEF90[];   // 0x0000000145CFEF90
+
 // 0x0000000140B7DBD0
 int sub_0000000140B7DBD0(Object_140B7DBD0* pArg1, Object_140B7DBD0_2* pArg2)
 {
@@ -82,8 +84,8 @@ int sub_0000000140B7DBD0(Object_140B7DBD0* pArg1, Object_140B7DBD0_2* pArg2)
         for (; nLocal7 < 2; ++nLocal7)
         {
             nLocal6 = ((int*)pArg2->p20)[nLocal6];
-            unsigned short nLocal8 = (unsigned short)(pArg2->n08 + ((Object_140B7DBD0_4*)((void*)""))[nLocal6].n00);
-            unsigned short nLocal9 = (unsigned short)(pArg2->n0A + ((Object_140B7DBD0_4*)((void*)""))[nLocal6].n04);
+            unsigned short nLocal8 = (unsigned short)(pArg2->n08 + g_0000000145CFEF90[nLocal6].n00);
+            unsigned short nLocal9 = (unsigned short)(pArg2->n0A + g_0000000145CFEF90[nLocal6].n04);
             Object_140B7DBD0_5 tLocal10;
             tLocal10.n00 = nLocal8;
             tLocal10.n02 = nLocal9;
@@ -100,8 +102,8 @@ int sub_0000000140B7DBD0(Object_140B7DBD0* pArg1, Object_140B7DBD0_2* pArg2)
             }
         }
     }
-    pArg2->n0C = (unsigned short)(pArg2->n08 + ((Object_140B7DBD0_4*)((void*)""))[pArg2->n00].n00);
-    pArg2->n0E = (unsigned short)(pArg2->n0A + ((Object_140B7DBD0_4*)((void*)""))[pArg2->n00].n04);
+    pArg2->n0C = (unsigned short)(pArg2->n08 + g_0000000145CFEF90[pArg2->n00].n00);
+    pArg2->n0E = (unsigned short)(pArg2->n0A + g_0000000145CFEF90[pArg2->n00].n04);
     if (!sub_0000000140A35850(pLocal1, pArg2->n0C, pArg2->n0E, nLocal3, nLocal4))
     {
         return 1;
@@ -109,8 +111,8 @@ int sub_0000000140B7DBD0(Object_140B7DBD0* pArg1, Object_140B7DBD0_2* pArg2)
     if (!aLocal11[0])
     {
         pArg2->n00 = ((int*)pArg2->p20)[pArg2->n00];
-        pArg2->n0C = (unsigned short)(pArg2->n08 + ((Object_140B7DBD0_4*)((void*)""))[pArg2->n00].n00);
-        pArg2->n0E = (unsigned short)(pArg2->n0A + ((Object_140B7DBD0_4*)((void*)""))[pArg2->n00].n04);
+        pArg2->n0C = (unsigned short)(pArg2->n08 + g_0000000145CFEF90[pArg2->n00].n00);
+        pArg2->n0E = (unsigned short)(pArg2->n0A + g_0000000145CFEF90[pArg2->n00].n04);
         if (!sub_0000000140A35850(pLocal1, pArg2->n0C, pArg2->n0E, nLocal3, nLocal4))
         {
             return 1;
@@ -119,8 +121,8 @@ int sub_0000000140B7DBD0(Object_140B7DBD0* pArg1, Object_140B7DBD0_2* pArg2)
     if (!aLocal11[1])
     {
         pArg2->n00 = ((int*)pArg2->p20)[pArg2->n00];
-        pArg2->n0C = (unsigned short)(pArg2->n08 + ((Object_140B7DBD0_4*)((void*)""))[pArg2->n00].n00);
-        pArg2->n0E = (unsigned short)(pArg2->n0A + ((Object_140B7DBD0_4*)((void*)""))[pArg2->n00].n04);
+        pArg2->n0C = (unsigned short)(pArg2->n08 + g_0000000145CFEF90[pArg2->n00].n00);
+        pArg2->n0E = (unsigned short)(pArg2->n0A + g_0000000145CFEF90[pArg2->n00].n04);
         if (!sub_0000000140A35850(pLocal1, pArg2->n0C, pArg2->n0E, nLocal3, nLocal4))
         {
             return 1;
@@ -128,8 +130,8 @@ int sub_0000000140B7DBD0(Object_140B7DBD0* pArg1, Object_140B7DBD0_2* pArg2)
     }
     pArg2->n10 = 1;
     pArg2->n00 = ((int*)pArg2->p20)[pArg2->n00];
-    pArg2->n0C = (unsigned short)(pArg2->n08 + ((Object_140B7DBD0_4*)((void*)""))[pArg2->n00].n00);
-    pArg2->n0E = (unsigned short)(pArg2->n0A + ((Object_140B7DBD0_4*)((void*)""))[pArg2->n00].n04);
+    pArg2->n0C = (unsigned short)(pArg2->n08 + g_0000000145CFEF90[pArg2->n00].n00);
+    pArg2->n0E = (unsigned short)(pArg2->n0A + g_0000000145CFEF90[pArg2->n00].n04);
     if (!sub_0000000140A35850(pLocal1, pArg2->n0C, pArg2->n0E, nLocal3, nLocal4))
     {
         return 1;

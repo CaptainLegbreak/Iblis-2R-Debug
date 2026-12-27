@@ -2,6 +2,8 @@
 
 
 
+extern int g_0000000145D70980[];   // 0x0000000145D70980
+
 // 0x0000000140E77F60
 int sub_0000000140E77F60(unsigned char nArg1, int nArg2)
 {
@@ -15,7 +17,7 @@ int sub_0000000140E77F60(unsigned char nArg1, int nArg2)
     }
     if (nArg2 < 9)
     {
-        return ((int*)((void*)""))[nArg2];
+        return g_0000000145D70980[nArg2];
     }
-    return ((int*)((void*)""))[8] + nArg2 * 8 - 72;
+    return g_0000000145D70980[8] + nArg2 * 8 - 72;
 }

@@ -31,11 +31,14 @@ struct Object_140850AA0_4
 extern char g_0000000145C9C418[];   // 0x0000000145C9C418
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 void* sub_000000014040F460(int, int, int, void*, int);   // 0x000000014040F460
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014084DD60(UNIT*, int*, int*, int*);   // 0x000000014084DD60
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_00000001409D2890(void*);   // 0x00000001409D2890
 int sub_00000001409D2AC0(void*);   // 0x00000001409D2AC0
 void* SKILLS_GetSkillsTxtRecordFromSkill(void*);   // 0x00000001409D5A20
+
+extern Object_140850AA0 g_0000000145C9C3D8[];   // 0x0000000145C9C3D8
 
 // 0x0000000140850AA0
 void SKILLDESC_GetElementalDamage(void* pArg1, Object_140850AA0_1* pArg2, Object_140850AA0_2* pArg3, Object_140850AA0_3* pArg4, void*, void* pArg6)
@@ -44,11 +47,11 @@ void SKILLDESC_GetElementalDamage(void* pArg1, Object_140850AA0_1* pArg2, Object
     int nLocal2 = 0;
     for (; nLocal2 < 4; ++nLocal2)
     {
-        int nLocal3 = StatsGetCurrentStat((UNIT*)pArg1, ((int*)((Object_140850AA0*)(void*)"0" + nLocal2))[0], 0);
-        int nLocal4 = StatsGetCurrentStat((UNIT*)pArg1, ((int*)((Object_140850AA0*)(void*)"0" + nLocal2))[1], 0);
-        if (((int*)((Object_140850AA0*)(void*)"0" + nLocal2))[2] != -1)
+        int nLocal3 = StatsGetCurrentStat((UNIT*)pArg1, ((int*)(g_0000000145C9C3D8 + nLocal2))[0], 0);
+        int nLocal4 = StatsGetCurrentStat((UNIT*)pArg1, ((int*)(g_0000000145C9C3D8 + nLocal2))[1], 0);
+        if (((int*)(g_0000000145C9C3D8 + nLocal2))[2] != -1)
         {
-            int nLocal5 = StatsGetCurrentStat((UNIT*)pArg1, ((int*)((Object_140850AA0*)(void*)"0" + nLocal2))[2], 0);
+            int nLocal5 = StatsGetCurrentStat((UNIT*)pArg1, ((int*)(g_0000000145C9C3D8 + nLocal2))[2], 0);
             if (nLocal5)
             {
                 nLocal3 += (int)(long long)sub_000000014040F460(nLocal3, nLocal5, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x43A);

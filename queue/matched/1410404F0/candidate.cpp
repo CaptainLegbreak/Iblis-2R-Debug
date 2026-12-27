@@ -62,11 +62,16 @@ extern Object_141041420 g_000000014AA402C8[];   // 0x000000014AA402C8
 long long sub_000000014040F3F0(char*);   // 0x000000014040F3F0
 void* sub_0000000140672C60(void*, int);   // 0x0000000140672C60
 void* sub_0000000140675AB0(void*, void*);   // 0x0000000140675AB0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014067B010(void*);   // 0x000000014067B010
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001406806C0(void*);   // 0x00000001406806C0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140680A10(Object_140680A10*);   // 0x0000000140680A10
 void* sub_0000000140689B60(void*);   // 0x0000000140689B60
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014068AEE0(void*);   // 0x000000014068AEE0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000141059290(void*, int);   // 0x0000000141059290
 bool sub_000000014106FA00(int);   // 0x000000014106FA00
 void* sub_000000014107FCD0();   // 0x000000014107FCD0
@@ -77,6 +82,9 @@ void* GetInstance();   // 0x00000001416F7130
 void* sub_00000001416F7360(void*);   // 0x00000001416F7360
 void* sub_0000000142E885A0(Object_142E885A0*, int);   // 0x0000000142E885A0
 void sub_0000000142E88610(Object_142E88610*);   // 0x0000000142E88610
+
+extern Object_1410404F0_3 g_000000014826EF50;   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001410404F0
 unsigned char sub_00000001410404F0(int nArg1, unsigned char nArg2, int nArg3)
@@ -93,7 +101,7 @@ unsigned char sub_00000001410404F0(int nArg1, unsigned char nArg2, int nArg3)
         }
         void* pLocal5 = (void*)sub_000000014040F3F0((char*)sub_000000014107FCD0());
         Object_1410404F0_3 tLocal6;
-        tLocal6 = *(Object_1410404F0_3*)(void*)"";
+        tLocal6 = g_000000014826EF50;
         Object_1410404F0_3 tLocal7;
         tLocal7 = tLocal6;
         Object_1410404F0_3 tLocal8;

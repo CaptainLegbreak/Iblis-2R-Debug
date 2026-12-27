@@ -63,6 +63,8 @@ int DRLGOUTDOORS_SpawnOutdoorLevelPreset(unsigned char, void*, int, int, int, in
 void* sub_0000000140B818B0(void*, int, int);   // 0x0000000140B818B0
 extern "C" void exit(int);
 
+extern unsigned char g_0000000145CFB018[];   // 0x0000000145CFB018
+
 // 0x0000000140B63180
 int DRLGOUTDOORS_SpawnRandomOutdoorDS1(unsigned char nArg1, Object_140B63180_1* pArg2, int nArg3, int nArg4)
 {
@@ -128,7 +130,7 @@ int DRLGOUTDOORS_SpawnRandomOutdoorDS1(unsigned char nArg1, Object_140B63180_1* 
             for (; nLocal13 < 8; ++nLocal13)
             {
                 int nLocal14 = nLocal11 + (char)((unsigned char*)g_0000000145CFB008)[nLocal13];
-                int nLocal15 = nLocal12 + (char)((unsigned char*)((void*)""))[nLocal13];
+                int nLocal15 = nLocal12 + (char)g_0000000145CFB018[nLocal13];
                 if (DRLGOUTDOORS_TestOutdoorLevelPreset(nArg1, (Object_140B62580*)pArg2, nLocal14, nLocal15, nArg3, 0, 15))
                 {
                     sub_0000000140B629A0(nArg1, (Object_140B64340_1*)pArg2, nLocal14, nLocal15, nArg3, nArg4, 0);

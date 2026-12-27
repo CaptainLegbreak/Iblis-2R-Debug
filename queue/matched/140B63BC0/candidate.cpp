@@ -46,12 +46,15 @@ struct Object_140B63BC0_4
 };
 
 void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 void sub_00000001409A7A00();   // 0x00000001409A7A00
 void sub_00000001409AC000();   // 0x00000001409AC000
 bool sub_0000000140B62500(Object_140B62500_1*, int, int);   // 0x0000000140B62500
 void sub_0000000140B815D0(void*, int, int, void*, int);   // 0x0000000140B815D0
 extern "C" void exit(int);
+
+extern int g_0000000145CFB040[];   // 0x0000000145CFB040
 
 // 0x0000000140B63BC0
 void DRLGOUTDOORS_SpawnAct12Shrines(Object_140B63BC0* pArg1, int nArg2)
@@ -97,7 +100,7 @@ void DRLGOUTDOORS_SpawnAct12Shrines(Object_140B63BC0* pArg1, int nArg2)
         int nLocal11 = tLocal7.a08[nLocal6].n04 + 1;
         if (sub_0000000140B62500((Object_140B62500_1*)pArg1, nLocal10, nLocal11))
         {
-            sub_0000000140B815D0(&pLocal1->n30, nLocal10, nLocal11, (void*)(long long)((int*)((void*)""))[nLocal2], 0);
+            sub_0000000140B815D0(&pLocal1->n30, nLocal10, nLocal11, (void*)(long long)g_0000000145CFB040[nLocal2], 0);
             sub_0000000140B815D0(&pLocal1->n58, nLocal10, nLocal11, (void*)4096, 0);
             ++nLocal2;
             nLocal2 = nLocal2 % 4;

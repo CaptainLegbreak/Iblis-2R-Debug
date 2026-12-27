@@ -14,6 +14,8 @@ struct Object_140B66B30_1
 extern char g_0000000145CFB240[];   // 0x0000000145CFB240
 extern char g_0000000145CFC930[];   // 0x0000000145CFC930
 
+extern Object_140B66B30_1 g_0000000145CFB170[];   // 0x0000000145CFB170
+
 // 0x0000000140B66B30
 int DRLGOUTDOORS_GetCornerPresetId(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5)
 {
@@ -48,5 +50,5 @@ int DRLGOUTDOORS_GetCornerPresetId(int nArg1, int nArg2, int nArg3, int nArg4, i
     {
         return ((int*)((void**)g_0000000145CFB240 + (nLocal1 - 1)))[nArg5 - 4];
     }
-    return ((int*)((Object_140B66B30_1*)(void*)"" + (nLocal1 - 1)))[nArg5];
+    return ((int*)(g_0000000145CFB170 + (nLocal1 - 1)))[nArg5];
 }

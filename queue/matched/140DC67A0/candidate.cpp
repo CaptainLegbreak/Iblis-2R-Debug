@@ -56,11 +56,14 @@ void sub_0000000140C82C40(Object_140C82C40*, UNIT*);   // 0x0000000140C82C40
 void sub_0000000140C98F80(Object_140E03880*, D2UnitStrc*);   // 0x0000000140C98F80
 int sub_0000000140DC6EB0(void*, void*);   // 0x0000000140DC6EB0
 int sub_0000000140DC7590(void*, void*, void*);   // 0x0000000140DC7590
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140DCC3D0(void*, void*, void*);   // 0x0000000140DCC3D0
 int sub_0000000140DCCB40(D2GameStrc*, void*, UNIT**, void*, int, int);   // 0x0000000140DCCB40
 // iblis: differs the caller passes 6 arguments
 int GameInitClientFromSaveData(void*, void*, void*, void*, void*, void*, void*, void*, void*);   // 0x0000000140DCCE10
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140DCD920(void*, void*, void*, void*, void*, void*, void*, void*, void*);   // 0x0000000140DCD920
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140DCE280(void*, UNIT*, Object_140DCE280**, void*, int, unsigned char);   // 0x0000000140DCE280
 // iblis: differs the caller passes 4 bytes
 int PLRSAVE2_ReadWaypointData(void*, void*, Object_140DCE440*, unsigned long long, int);   // 0x0000000140DCE440
@@ -75,9 +78,13 @@ int PLRSAVE2_ReadCorpses(void*, void*, Object_140DCF0F0*, unsigned long long, in
 void* sub_0000000140DCF540(Object_140E03880*, UNIT*, Object_140DCF540*, int);   // 0x0000000140DCF540
 int PLRSAVE2_ReadPetSection(Object_140DCF9A0_1*, void*, void*, Object_140DCF9A0*, unsigned long long, int, Object_140DCF9A0_3*);   // 0x0000000140DCF9A0
 int sub_0000000140DD0050(void*, void*, void*, void*, int);   // 0x0000000140DD0050
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140DD10B0(void*, void*, void*, void*, int);   // 0x0000000140DD10B0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140DD1790(Object_140C9ED20*, UNIT*, int, int);   // 0x0000000140DD1790
 void sub_0000000140E07820(D2GameStrc*, UNIT*, int);   // 0x0000000140E07820
+
+extern int g_0000000145D60260[];   // 0x0000000145D60260
 
 // 0x0000000140DC67A0
 int sub_0000000140DC67A0(Object_140DC67A0_2* pArg1, void* hClient, void* pArg3, int nArg4, Object_140DC67A0* pArg5, void* pArg6, int nArg7, int nArg8, int nArg9)
@@ -212,5 +219,5 @@ L_DC6DAF:;
         pLocal5 = 0;
     }
     sub_0000000140C82C40((Object_140C82C40*)hClient, 0);
-    return ((int*)((void*)""))[nLocal3];
+    return g_0000000145D60260[nLocal3];
 }

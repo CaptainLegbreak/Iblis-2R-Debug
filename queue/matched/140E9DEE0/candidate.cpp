@@ -33,8 +33,10 @@ extern char g_0000000145D74300[];   // 0x0000000145D74300
 int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 int STATLIST_GetUnitBaseStat(UNIT*, int, unsigned short);   // 0x0000000140912920
 bool PATH_GetDirection(void*);   // 0x00000001409E8A50
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409E8C20(void*);   // 0x00000001409E8C20
 int sub_00000001409E8C70(void*);   // 0x00000001409E8C70
 int sub_00000001409E90C0(void*);   // 0x00000001409E90C0
@@ -53,9 +55,12 @@ D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 bool MonsterUniqueTestFlag(UNIT*, unsigned short);   // 0x0000000140A80620
 int sub_0000000140ADB6F0(UNIT*, Object_140ADB6F0*);   // 0x0000000140ADB6F0
 void D2GAME_PACKETS_SendPacket0x68(void*, unsigned char, int, unsigned char, unsigned char, int, unsigned char);   // 0x0000000140C757B0
+// iblis: differs the types here are placeholders, and the code is the same
 void D2GAME_PACKETS_SendPacket0x67(void*, unsigned char, int, unsigned char, unsigned short, unsigned short, unsigned char, unsigned char);   // 0x0000000140C75A00
+// iblis: differs the types here are placeholders, and the code is the same
 void D2GAME_PACKETS_SendPacket0x68Ex(void*, unsigned char, int, unsigned char, unsigned char, int, unsigned char, unsigned char, unsigned char);   // 0x0000000140C75CB0
 void D2GAME_PACKETS_SendPacket0x67Ex(void*, unsigned char, int, unsigned char, unsigned short, unsigned short, unsigned char, unsigned char, unsigned char);   // 0x0000000140C75F20
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140C761D0(void*, unsigned char, int, unsigned char, unsigned char, int, unsigned char);   // 0x0000000140C761D0
 void sub_0000000140C76270(void*, unsigned char, int, unsigned char, unsigned short, unsigned short, unsigned char, unsigned char);   // 0x0000000140C76270
 void sub_0000000140C76320(void*, unsigned char, int, unsigned char, unsigned char, int, unsigned char, int, int);   // 0x0000000140C76320
@@ -66,6 +71,7 @@ void sub_0000000140C764B0(void*, int, unsigned short, unsigned short, unsigned c
 int sub_0000000140C82BB0(void*, void*);   // 0x0000000140C82BB0
 UNIT* SUNIT_GetTargetUnit(void*, void*);   // 0x0000000140C9B350
 bool MONSTERMODE_GetHpPercent128(void*);   // 0x0000000140E76D40
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140E9ED60(void*, void*, void*);   // 0x0000000140E9ED60
 
 // one object in the frame
@@ -74,6 +80,8 @@ struct Group_140E9DEE0_13
     unsigned short nLocal13;
     unsigned short nLocal14;
 };
+
+extern Object_140E9DEE0 g_0000000145D74620[];   // 0x0000000145D74620
 
 // 0x0000000140E9DEE0
 void MONSTERMSG_SendMonsterModeUpdate(void* pArg1, void* hMonster, void* hClient)
@@ -87,7 +95,7 @@ void MONSTERMSG_SendMonsterModeUpdate(void* pArg1, void* hMonster, void* hClient
 #line 302 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMsg.cpp"
     D2_ASSERT_TEXT(hClient, "hClient");
     int nLocal5 = UnitGetMode((UNIT const*)hMonster);
-    Object_140E9DEE0_1* pLocal6 = (Object_140E9DEE0_1*)((Object_140E9DEE0*)(void*)"" + nLocal5);
+    Object_140E9DEE0_1* pLocal6 = (Object_140E9DEE0_1*)(g_0000000145D74620 + nLocal5);
     void* pLocal7 = SUNIT_GetTargetUnit(pArg1, hMonster);
     if ((pLocal7 && !sub_0000000140C82BB0(pLocal7, hClient)) || !pLocal6->n00)
     {

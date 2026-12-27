@@ -32,10 +32,13 @@ void* OBJMODE_ApplyShrineCurse(void*, void*, int, int, int, int, void*);   // 0x
 void sub_0000000140E8A780(UNIT*);   // 0x0000000140E8A780
 void sub_0000000140E8A7A0(unsigned char, UNIT*, int, D2StatListStrc*);   // 0x0000000140E8A7A0
 
+extern Object_140E89EE0 g_0000000145D71E60[];   // 0x0000000145D71E60
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x0000000140E89EE0
 void sub_0000000140E89EE0(unsigned char nArg1, Object_140E89EE0_2* pArg2, Object_140E89EE0_1* pArg3)
 {
-    Object_140E89EE0_3* pLocal1 = (Object_140E89EE0_3*)((Object_140E89EE0*)(void*)"" + (pArg3->n00));
+    Object_140E89EE0_3* pLocal1 = (Object_140E89EE0_3*)(g_0000000145D71E60 + (pArg3->n00));
     OBJMODE_ApplyShrineCurse(pArg2->p08, pArg2->p10, pArg3->n0C, 0, 11, pLocal1->n0C, (void*)sub_0000000140E8A7A0);
     sub_0000000140E8A780((UNIT*)pArg2->p10);
 }

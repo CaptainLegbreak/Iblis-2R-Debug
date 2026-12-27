@@ -17,6 +17,7 @@ int UnitGetGameX(UNIT*);   // 0x0000000140391D20
 int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
 void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 int sub_0000000140491100(void*, int);   // 0x0000000140491100
 void* sub_000000014061BDA0(UNIT*, int, int, int, int, int, int, int, int);   // 0x000000014061BDA0
@@ -31,6 +32,8 @@ D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 bool sub_00000001409FBE30(Object_1409FBE30*);   // 0x00000001409FBE30
 unsigned short COLLISION_CheckMask(ROOM*, int, int, int);   // 0x0000000140A35560
+
+extern int g_0000000145C54518[];   // 0x0000000145C54518
 
 // 0x000000014060FFE0
 void sub_000000014060FFE0(void* pArg1, int nArg2, int nArg3)
@@ -78,7 +81,7 @@ void sub_000000014060FFE0(void* pArg1, int nArg2, int nArg3)
         int nLocal13 = nLocal8;
         for (; nLocal13 != (nLocal8 - 1 & 7); nLocal13 = nLocal13 + 1 & 7)
         {
-            nLocal9 = UnitGetGameX((UNIT*)pArg1) + ((int*)((void*)""))[nLocal13];
+            nLocal9 = UnitGetGameX((UNIT*)pArg1) + g_0000000145C54518[nLocal13];
             nLocal10 = UnitGetGameY((UNIT*)pArg1) + ((int*)g_0000000145C54540)[nLocal13];
             if (!COLLISION_CheckMask((ROOM*)pLocal12, nLocal9, nLocal10, 1))
             {

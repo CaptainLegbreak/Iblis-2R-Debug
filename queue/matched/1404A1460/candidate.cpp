@@ -34,6 +34,7 @@ extern Object_1404A1940 g_0000000149956C70[];   // 0x0000000149956C70
 bool sub_0000000140336790();   // 0x0000000140336790
 namespace tracy { 
 float ZoneScoped(void*, void*, unsigned char);   // 0x000000014033A3B0
+// iblis: differs the types here are placeholders, and the code is the same
 }
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 int sub_0000000140367E00();   // 0x0000000140367E00
@@ -45,6 +46,7 @@ void PLAYER_UpdateRoomState(void*);   // 0x00000001404A3580
 void sub_00000001404A36C0(UNIT*);   // 0x00000001404A36C0
 void PLAYER_PlaceOnFreeCoords(void*);   // 0x00000001404A37F0
 void sub_00000001404A38E0(void*, void*);   // 0x00000001404A38E0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001404B0E40(void*);   // 0x00000001404B0E40
 int sub_000000014053CA60(void*, int);   // 0x000000014053CA60
 void ITEM_RefreshUnitEquipment(void*);   // 0x0000000140650770
@@ -69,11 +71,13 @@ void sub_00000001409F87A0(UNIT*, int);   // 0x00000001409F87A0
 void sub_00000001409F91E0(UNIT*, float);   // 0x00000001409F91E0
 int sub_00000001409FB4E0(UNIT*);   // 0x00000001409FB4E0
 
+extern char g_0000000145BFC8D0[];   // 0x0000000145BFC8D0
+
 // 0x00000001404A1460
 void UnitProcessPlayerModeSimulation(Object_1404A1460_2* pArg1)
 {
     Object_1404A1460 tLocal1;
-    tracy::ZoneScoped(&tLocal1, (void*)"", 1);
+    tracy::ZoneScoped(&tLocal1, g_0000000145BFC8D0, 1);
     int nLocal2 = 0;
     void* pLocal3 = sub_00000001409F41F0((UNIT*)pArg1);
     if (((Object_1404A1460_1*)g_0000000149956C70)[pArg1->n0C].n00 == 1)

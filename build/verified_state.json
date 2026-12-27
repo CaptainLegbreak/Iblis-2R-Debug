@@ -1,6 +1,6 @@
 {
  "verifier": "claude",
- "time": "2026-12-26 17:14:05",
+ "time": "2026-12-26 17:24:52",
  "files": {
   "tools/array_helper_test.py": "83238ddadfc63c5b67ebe9d3027c4532d24c5fb1bd8df51d0794f08ac5bb0250",
   "tools/batch_test.py": "a55c3370a8659b4a989961c9e796ae35de681d7ab65c7dc42396c02309a9ed28",
@@ -24,7 +24,7 @@
   "tools/library_identity.py": "b70979b5b6d7efe18439730249073d36e9b7d7cbe45442c8f83bcd9a3c760296",
   "tools/marker_tests/multiline.cpp": "d682997b5b466383c452e53d4b123417b1d0e701cd0aa79e8813453481b1077f",
   "tools/markers_test.py": "e7f90c5704bddd25719b950d31017da23e39668577d5c418ce631359d7f0302f",
-  "tools/match.py": "88fba2c821266531bd12695287bef8355f3cf1f8abd39e65e0103339c0c7d23c",
+  "tools/match.py": "a0cd5ab7cfeaa2bf727926c295d1f24950b88d6120adac919d268640852beaa5",
   "tools/match_tests/oneaddress_14006EFD0.cpp": "0f3f9928fefc4794789a96d926051d975dc3b973e3669f4fd50f6241639d7519",
   "tools/match_tests/oneaddress_140079D20.cpp": "13c2253d581ac32eae64ec96f974b497d7a22b0be3bbd76449ba55140cb46f11",
   "tools/match_tests/oneaddress_14075BF80.cpp": "76209686d3e7c184198add075e760ee8fd3aaf14bbef1d11d7df0b301d9b000a",
@@ -41,6 +41,7 @@
   "tools/source_tree.py": "21a56957733c999e5493e0168dd225c9b9a958044264f78a76192facb9c37b05",
   "tools/submit.py": "5a18714add3a93ff92db65ccea9524a0457bdb78644c68a04eb4f89a780a190b",
   "tools/survey.py": "eee59706ad83c64bfe4f5de497153b720ad0deb14a8d9ff00272ae7dad9cd6e7",
+  "tools/text_literal_test.py": "dc5e43feccbd414e1d110ec22cfef8ca31a05e18df17ffe66d8ce4acaab0400a",
   "tools/typeunify.py": "5d7fe8a19add81e5ed2ce9a71c1de390457cc8a51ced98b653cd5c6ce5ddcba4",
   "tools/verify.py": "ff18f0619102dc0f85d4c8ae157d034953a49c5fc95fd47af500ab4ff6770ec5",
   "tools/workqueue.py": "6b2df03de1aac15373ba890366fbaeefba0e6a7845e1df730e4466ae0122dee3",

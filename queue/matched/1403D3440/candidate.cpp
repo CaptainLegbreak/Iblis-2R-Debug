@@ -21,12 +21,14 @@ struct Object_1403D3440_1
 
 void sub_00000001403DF850(unsigned char*, int);   // 0x00000001403DF850
 
+extern unsigned short g_0000000145BDB030[];   // 0x0000000145BDB030
+
 // 0x00000001403D3440
 Object_1403D3440_1::Object_1403D3440_1(int nArg2) : _m0()
 {
 #line 635 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
     D2_ASSERT_TEXT(nArg2 >= 0 && nArg2 <= 6, "type >= kNullType && type <= kNumberType");
-    *(unsigned short*)((char*)this + 14) = ((unsigned short*)((void*)""))[nArg2];
+    *(unsigned short*)((char*)this + 14) = g_0000000145BDB030[nArg2];
     if (nArg2 == 5)
     {
         void* pLocal1 = this;

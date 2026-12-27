@@ -37,6 +37,9 @@ void* sub_00000001409FC830(Object_1409FC830*);   // 0x00000001409FC830
 void* sub_0000000140A82780(unsigned char, unsigned int);   // 0x0000000140A82780
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
+extern Object_140659310_3 g_0000000145C63ED0[];   // 0x0000000145C63ED0
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x0000000140659310
 void sub_0000000140659310(void* pArg1, Object_140659310_2* pArg2)
 {
@@ -61,7 +64,7 @@ void sub_0000000140659310(void* pArg1, Object_140659310_2* pArg2)
     {
         return;
     }
-    if (nLocal1 > 0 && nLocal1 < g_0000000149971900 && ((Object_140659310_3*)((void*)""))[nLocal1].p08)
+    if (nLocal1 > 0 && nLocal1 < g_0000000149971900 && g_0000000145C63ED0[nLocal1].p08)
     {
         ((void (*)(void*, void*, void*))((Object_140659310_3*)((void*)""))[nLocal1].p08)(pLocal2, pLocal7, pLocal3);
     }

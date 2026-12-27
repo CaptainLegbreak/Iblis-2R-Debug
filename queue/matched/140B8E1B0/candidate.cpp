@@ -39,6 +39,8 @@ int sub_0000000140B8DC80(void*);   // 0x0000000140B8DC80
 void sub_0000000140B8DD00(void*, void*, int, int);   // 0x0000000140B8DD00
 void sub_0000000140B8DE00(void*, void**, int, int);   // 0x0000000140B8DE00
 
+extern unsigned char g_0000000145D01010[];   // 0x0000000145D01010
+
 // 0x0000000140B8E1B0
 void sub_0000000140B8E1B0(Object_140B8E1B0* pArg1)
 {
@@ -57,7 +59,7 @@ void sub_0000000140B8E1B0(Object_140B8E1B0* pArg1)
             int nLocal8;
             if (nLocal7)
             {
-                nLocal8 = ((unsigned char*)((void*)""))[nLocal7];
+                nLocal8 = g_0000000145D01010[nLocal7];
             }
             else
             {

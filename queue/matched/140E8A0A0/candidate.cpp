@@ -46,18 +46,22 @@ struct Object_140E8A0A0_4
 
 extern int sgnShrineChartSize;   // 0x00000001499E4624
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140914E60(unsigned char, Object_140914E60*, int, int, unsigned short);   // 0x0000000140914E60
 int STATLIST_GetMaxStaminaFromUnit(UNIT*);   // 0x0000000140916140
 void* OBJMODE_ApplyShrineCurse(void*, void*, int, int, int, int, void*);   // 0x0000000140E88510
 int sub_0000000140E8A3F0(unsigned char, void*, int, int, void*);   // 0x0000000140E8A3F0
 void sub_0000000140E8A720(unsigned char, UNIT*, int, D2StatListStrc*);   // 0x0000000140E8A720
 
+extern Object_140E8A0A0_1 g_0000000145D71E60[];   // 0x0000000145D71E60
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x0000000140E8A0A0
 int D2GAME_SHRINES_Stamina(unsigned char nArg1, Object_140E8A0A0_2* pArg2, Object_140E8A0A0* pArg3)
 {
 #line 2346 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
     D2_ASSERT_TEXT(pArg3->n00 < sgnShrineChartSize, "ptShrineData->bCode < sgnShrineChartSize");
-    Object_140E8A0A0_3* pLocal1 = (Object_140E8A0A0_3*)((Object_140E8A0A0_1*)(void*)"" + (pArg3->n00));
+    Object_140E8A0A0_3* pLocal1 = (Object_140E8A0A0_3*)(g_0000000145D71E60 + (pArg3->n00));
     int nLocal2 = STATLIST_GetMaxStaminaFromUnit((UNIT*)pArg2->p10);
     STATLIST_SetUnitStat((UNIT*)pArg2->p10, 10, nLocal2, 0);
     int nLocal3 = sub_0000000140E8A3F0(nArg1, pArg3, pLocal1->n08, pArg3->n04, pArg2->p10);

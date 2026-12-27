@@ -45,9 +45,13 @@ bool sub_0000000140A406E0(void*);   // 0x0000000140A406E0
 int sub_0000000140A40920(UNIT*);   // 0x0000000140A40920
 unsigned short sub_0000000140A4A770(UNIT*);   // 0x0000000140A4A770
 bool ITEMMODSIsPropertyGroup(void*);   // 0x0000000140B1BD20
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_0000000140B1BD60(short*);   // 0x0000000140B1BD60
 void* ITEMMODS_GetModsProperty(void*, int, int, int);   // 0x0000000140B1D000
 void sub_0000000140B203E0(unsigned char, int, void*, UNIT*, void*, int, int, int, short*, int, int, void*);   // 0x0000000140B203E0
+
+extern int g_0000000145CF4DC8[];   // 0x0000000145CF4DC8
+extern int g_0000000145CF4DF0[];   // 0x0000000145CF4DF0
 
 // 0x0000000140B1AF00
 void sub_0000000140B1AF00(int nArg1, void* pArg2, void* hItem, void* pMods, int nArg5, int nArg6)
@@ -132,7 +136,7 @@ void sub_0000000140B1AF00(int nArg1, void* pArg2, void* hItem, void* pMods, int 
                     continue;
                 }
                 int nLocal11 = nLocal10 / 2 + 2;
-                sub_0000000140B203E0(nLocal1, nArg1, 0, (UNIT*)hItem, 0, 0, 0, nArg6, (short*)(&pLocal7->a128[nLocal10]), !pLocal7->n95 ? 0 : ((int*)((void*)""))[nLocal11], !pLocal7->n95 ? 64 : ((int*)((void*)"@"))[nLocal11], 0);
+                sub_0000000140B203E0(nLocal1, nArg1, 0, (UNIT*)hItem, 0, 0, 0, nArg6, (short*)(&pLocal7->a128[nLocal10]), !pLocal7->n95 ? 0 : g_0000000145CF4DF0[nLocal11], !pLocal7->n95 ? 64 : g_0000000145CF4DC8[nLocal11], 0);
             }
         }
         return;

@@ -2,6 +2,8 @@
 
 
 
+extern int g_0000000145CECD60[];   // 0x0000000145CECD60
+
 // 0x0000000140ADD730
 int sub_0000000140ADD730(int nArg1, int nArg2, int nArg3)
 {
@@ -9,5 +11,5 @@ int sub_0000000140ADD730(int nArg1, int nArg2, int nArg3)
     {
         return 12;
     }
-    return ((int*)((int*)(void*)"" + nArg2))[0];
+    return ((int*)(g_0000000145CECD60 + nArg2))[0];
 }

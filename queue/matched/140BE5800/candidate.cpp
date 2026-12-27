@@ -55,6 +55,9 @@ int sub_0000000140BE7DA0(Object_140BE7DA0*, UNIT*, int, void*, int);   // 0x0000
 void* SUNIT_GetServerUnit(Object_140C9ED20*, int, int);   // 0x0000000140C99C80
 int sub_0000000140CCBE50(void*, void*, void*, void*, void*, int, void*, void*);   // 0x0000000140CCBE50
 
+extern Object_140BE5800_2 g_0000000145D15E70[];   // 0x0000000145D15E70
+// iblis: differs the types here are placeholders, and the code is the same
+
 // 0x0000000140BE5800
 int sub_0000000140BE5800(Object_140BE5800* ptGame, void* pArg2, void* pArg3, int nArg4, void* pArg5, void* pArg6, int nArg7, void* pArg8)
 {
@@ -116,7 +119,7 @@ int sub_0000000140BE5800(Object_140BE5800* ptGame, void* pArg2, void* pArg3, int
         void* pLocal10 = pArg3;
         sub_00000001409F6540((Object_1409F65C0*)pArg2, pLocal10, nLocal9);
     }
-    Object_140BE5800_3* pLocal11 = (Object_140BE5800_3*)((Object_140BE5800_2*)(void*)"" + nArg4);
+    Object_140BE5800_3* pLocal11 = (Object_140BE5800_3*)(g_0000000145D15E70 + nArg4);
     ((void (*)(void*, void*, int, void*))pLocal11->p08)(ptGame, pArg2, nArg4, pLocal7);
     return nLocal1;
 }

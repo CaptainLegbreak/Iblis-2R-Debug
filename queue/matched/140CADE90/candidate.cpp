@@ -80,6 +80,9 @@ int sub_0000000140CADE50(int, Object_140CADE50*);   // 0x0000000140CADE50
 int sub_0000000140CAE2A0(int, void*, void*);   // 0x0000000140CAE2A0
 int sub_0000000140CAE3E0(int, void*, void*);   // 0x0000000140CAE3E0
 
+extern Array_140CBBA50 g_0000000145D2E250[];   // 0x0000000145D2E250
+extern Array_140CBB9F0 g_0000000145D2E300[];   // 0x0000000145D2E300
+
 // 0x0000000140CADE90
 void MONSTERUNIQUE_UMod30_AuraEnchanted(void* pArg1, int nArg2, int nArg3)
 {
@@ -121,7 +124,7 @@ void MONSTERUNIQUE_UMod30_AuraEnchanted(void* pArg1, int nArg2, int nArg3)
     Object_140CADE90_2 tLocal6;
     if (nLocal3 >= 0)
     {
-        *(Object_140CADE90_1*)(&tLocal6) = *(Object_140CADE90_1*)&((Array_140CBBA50*)"")->operator[]((long long)nLocal3);
+        *(Object_140CADE90_1*)(&tLocal6) = *(Object_140CADE90_1*)&g_0000000145D2E250->operator[]((long long)nLocal3);
         int nLocal7 = sub_0000000140CADE50(nLocal1, (Object_140CADE50*)(&tLocal6));
         int nLocal8 = 99;
         int nLocal9 = 1;
@@ -137,7 +140,7 @@ void MONSTERUNIQUE_UMod30_AuraEnchanted(void* pArg1, int nArg2, int nArg3)
         int nLocal11 = sub_0000000140CAE3E0(nLocal1, &tLocal10, (void*)"");
         if (nLocal11 >= 0)
         {
-            *(Object_140CADE90_1*)(&tLocal6.n18) = *(Object_140CADE90_1*)&((Array_140CBB9F0*)"")->operator[]((long long)nLocal11);
+            *(Object_140CADE90_1*)(&tLocal6.n18) = *(Object_140CADE90_1*)&g_0000000145D2E300->operator[]((long long)nLocal11);
             int nLocal12 = sub_0000000140CADE50(nLocal1, (Object_140CADE50*)(&tLocal6.n18));
             int nLocal13 = 99;
             int nLocal14 = 1;

@@ -30,6 +30,8 @@ int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 bool sub_00000001409FBE30(Object_1409FBE30*);   // 0x00000001409FBE30
 int sub_0000000140AE7590(unsigned char, void*, unsigned int, int, int);   // 0x0000000140AE7590
 
+extern int g_0000000145C82730[];   // 0x0000000145C82730
+
 // 0x000000014072C830
 int sub_000000014072C830(void* pArg1, int nArg2, int nArg3)
 {
@@ -65,7 +67,7 @@ int sub_000000014072C830(void* pArg1, int nArg2, int nArg3)
     }
     nLocal5 = (nLocal5 + 4) % 8;
     nLocal5 = nLocal5 + sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), 3) - 1 & 7;
-    int nLocal6 = UnitGetGameX((UNIT*)pArg1) + ((int*)((void*)""))[nLocal5];
+    int nLocal6 = UnitGetGameX((UNIT*)pArg1) + g_0000000145C82730[nLocal5];
     int nLocal7 = UnitGetGameY((UNIT*)pArg1) + ((int*)g_0000000145C82758)[nLocal5];
     int nLocal8 = sub_0000000140AE7590(nLocal1, pArg1, pLocal2->a16C[0], nArg2, nArg3);
     if (nLocal8 > 0)

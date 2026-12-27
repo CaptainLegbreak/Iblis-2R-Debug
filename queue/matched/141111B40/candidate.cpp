@@ -163,6 +163,7 @@ void sub_000000014111A200(Object_14111A200*, int);   // 0x000000014111A200
 Object_141111B40_9 sub_0000000141123730(Object_141123730*);   // 0x0000000141123730
 // iblis: differs it hands back a struct
 __m128 sub_0000000141123C60(void*);   // 0x0000000141123C60
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001411317B0(void*);   // 0x00000001411317B0
 void* sub_0000000141420940(int, int);   // 0x0000000141420940
 void* sub_0000000141420980(float, float, unsigned char);   // 0x0000000141420980
@@ -172,6 +173,9 @@ void sub_0000000142E88CE0(Object_142E88CE0*, unsigned char);   // 0x0000000142E8
 void sub_0000000142E89090(Object_142E89090*, bool);   // 0x0000000142E89090
 float sub_0000000142E8B570(Object_142E8B570*);   // 0x0000000142E8B570
 void sub_0000000142E8B630(Object_142E8B630*, float, float);   // 0x0000000142E8B630
+
+extern char g_000000014826EF50[];   // 0x000000014826EF50
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000141111B40
 void sub_0000000141111B40(Object_141111B40_3* pArg1, int nArg2, void* pArg3, void* pArg4, Object_141111B40_5* pArg5)
@@ -255,7 +259,7 @@ void sub_0000000141111B40(Object_141111B40_3* pArg1, int nArg2, void* pArg3, voi
             tLocal33.f08 = *(float*)&*(int*)((char*)&tLocal28 + 4);
             *(Object_141111B40_13*)(&tLocal26.n1C) = *(Object_141111B40_13*)(&tLocal33);
             void* pLocal34 = sub_0000000142B78350();
-            sub_00000001410CA410(pLocal34, (void*)"", &tLocal26.n10, 0);
+            sub_00000001410CA410(pLocal34, g_000000014826EF50, &tLocal26.n10, 0);
         }
         void* pLocal35 = pArg1->p08->p00;
         void* pLocal36 = sub_000000014105ACF0(pLocal35, nArg2);
