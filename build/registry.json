@@ -677175,10 +677175,10 @@
 "text": null
 },
 "0x0000000143BD4EC0": {
-"name": "Blizzard::Telemetry::Fenway::Client::GameClientClosed::mutable_online_game_creation_settings",
+"name": "Blizzard::Telemetry::Fenway::Client::GameClientOpened::mutable_online_game_creation_settings",
 "proto": ":: Blizzard :: Telemetry :: Fenway :: Client :: OnlineGameCreationSettings*()",
 "source": "definition in 0x0000000143BD4EC0",
-"text": "::Blizzard::Telemetry::Fenway::Client::OnlineGameCreationSettings* Blizzard::Telemetry::Fenway::Client::GameClientClosed::mutable_online_game_creation_settings();"
+"text": "::Blizzard::Telemetry::Fenway::Client::OnlineGameCreationSettings* Blizzard::Telemetry::Fenway::Client::GameClientOpened::mutable_online_game_creation_settings();"
 },
 "0x0000000143BD4F50": {
 "name": "mutable_field1",
@@ -679305,10 +679305,10 @@
 "text": "void Blizzard::Telemetry::Fenway::Client::ItemBought::SharedCtor();"
 },
 "0x0000000143C04790": {
-"name": "Blizzard::Telemetry::Fenway::Client::ChangedInputMethod::mutable_game_context",
+"name": "Blizzard::Telemetry::Fenway::Client::ItemBought::mutable_game_context",
 "proto": ":: Blizzard :: Telemetry :: Fenway :: Client :: GameContext*()",
 "source": "definition in 0x0000000143C04790",
-"text": "::Blizzard::Telemetry::Fenway::Client::GameContext* Blizzard::Telemetry::Fenway::Client::ChangedInputMethod::mutable_game_context();"
+"text": "::Blizzard::Telemetry::Fenway::Client::GameContext* Blizzard::Telemetry::Fenway::Client::ItemBought::mutable_game_context();"
 },
 "0x0000000143C04A20": {
 "name": "protobuf_AddDesc_item_5fsold_2eproto",
@@ -719175,10 +719175,10 @@
 "text": "::Blizzard::Telemetry::Fenway::Client::CpuDetails* Blizzard::Telemetry::Fenway::Client::UserReportV4::mutable_cpu_details();"
 },
 "0x0000000143E7EEF0": {
-"name": "Blizzard::Telemetry::Fenway::Client::ActUpdated::mutable_game_context",
+"name": "Blizzard::Telemetry::Fenway::Client::CompletedRespec::mutable_game_context",
 "proto": ":: Blizzard :: Telemetry :: Fenway :: Client :: GameContext*()",
 "source": "definition in 0x0000000143E7EEF0",
-"text": "::Blizzard::Telemetry::Fenway::Client::GameContext* Blizzard::Telemetry::Fenway::Client::ActUpdated::mutable_game_context();"
+"text": "::Blizzard::Telemetry::Fenway::Client::GameContext* Blizzard::Telemetry::Fenway::Client::CompletedRespec::mutable_game_context();"
 },
 "0x0000000143E7F400": {
 "name": "Blizzard::Telemetry::Fenway::Client::PerformanceDecreaseUpdate::mutable_game_context",
