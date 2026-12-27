@@ -8,8 +8,12 @@ Compiles each source as the ReleaseAssert program was built (/O2, no link-time c
 code up among that program's functions, everything but the addresses the linker fills in. Functions the compiler described in several
 pieces, and small ones without unwind data, count like the others. FOUND says the source is right for the optimized game too. NOT FOUND is
 no error: most often the optimizer placed something differently, or the function was inlined everywhere and isn't there. Nothing
-waits for this check; results go to build/optcheck.json."""
-import argparse, collections, json, os, pickle, shutil, sys
+waits for this check; results go to build/optcheck.json.
+
+Whether the compiler folds a larger inline function (D2Common/CmnAccess.h) into its caller depends on the whole file: used once it is
+folded, used more often it is called. A source with one function can't show that, so one that isn't found is tried again as if its file
+had more uses of the inline functions it includes."""
+import argparse, collections, json, os, pickle, re, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 import common, capstone
@@ -115,6 +119,26 @@ def save():
               open(out_path, 'w'), indent=1)
 
 
+def more_uses(text):
+    out = []
+    for ret, name, params in included_inlines(text):
+        args = ', '.join(re.search(r'(\w+)$', x.strip()).group(1) for x in params.split(',') if x.strip())
+        out += ['%siblis_use%d_%s(%s) { return %s(%s); }' % (ret, i, name, params, name, args) for i in (1, 2)]
+    return text + '\n' + '\n'.join(out) + '\n' if out else None
+
+
+def find(path, va):
+    """where the program has the function that the compiled unit defines for va"""
+    p = objs.get(path)
+    if not p:
+        return None
+    obj = Obj(p)
+    name = next((k for k, x in markers(path)[0].items() if va_key(x) == va), '')
+    for sym in obj.functions():
+        if undecorate_base(sym['name']).split('::')[-1] == name.split('::')[-1]:
+            return lookup(obj, *obj.function_extent(sym))
+
+
 d = os.path.join(WORK, '_opt')
 if a.file is not None:
     total = [0, 0, 0, 0]
@@ -152,16 +176,18 @@ for i in range(0, len(vas), 30):
     for v in group:
         shutil.copy(os.path.join(Q, 'matched', short(v), 'candidate.cpp'), os.path.join(d, short(v) + '.cpp'))
     objs = compile_units([os.path.join(d, short(v) + '.cpp') for v in group])
+    hits, again = {v: find(os.path.join(d, short(v) + '.cpp'), v) for v in group}, []
     for v in group:
-        p, hit = objs.get(os.path.join(d, short(v) + '.cpp')), None
-        if p:
-            obj = Obj(p)
-            name = next((k for k, x in markers(os.path.join(d, short(v) + '.cpp'))[0].items() if va_key(x) == v), '')
-            for sym in obj.functions():
-                if undecorate_base(sym['name']).split('::')[-1] == name.split('::')[-1]:
-                    sec, b, e = obj.function_extent(sym)
-                    hit = lookup(obj, sec, b, e)
-                    break
+        q = os.path.join(d, short(v) + '.cpp')
+        more = None if hits[v] or not objs.get(q) else more_uses(open(q, errors='replace').read())
+        if more:
+            again.append((v, os.path.join(d, short(v) + '_m.cpp')))
+            open(again[-1][1], 'w').write(more)
+    objs.update(compile_units([q for _, q in again]) if again else {})
+    for v, q in again:
+        hits[v] = find(q, v)
+    for v in group:
+        hit = hits[v]
         found.pop(v, None)
         if hit:
             found[v] = va_key(hit)

@@ -540,12 +540,12 @@ def mangled_spec(raw, qualified=False):
     if r and r[1].startswith('@'):
         owner = re.match(r'@(\w+)@', r[1])
         return ('%s::' % owner.group(1) if qualified and owner else '') + '%s<%s>' % (m.group(1), r[0])
-    m = re.match(r'\?(\w+)@\?\$(\w+)@', raw)
+    m = re.match(r'\?(\w+)@\?\$(\w+)@', raw) or re.match(r'\?\?(A)\?\$(\w+)@', raw)
     r = _mangled_type(raw[m.end():]) if m else None
     if r and r[1].startswith('X@'):
         r = (r[0], r[1][1:])          # a defaulted `typename = void`
     if r and r[1].startswith('@'):
-        return '%s<%s>::%s' % (m.group(2), r[0], m.group(1))
+        return '%s<%s>::%s' % (m.group(2), r[0], 'operator[]' if raw.startswith('??') else m.group(1))
     return None
 
 
@@ -1366,3 +1366,25 @@ def real_files():
 def file_functions(path):
     """the addresses of the functions a real source file defines, in its order"""
     return re.findall(r'(?m)^// (0x[0-9A-F]{16})$', open(path, errors='replace').read())
+
+
+INLINE_FUNCTION = re.compile(r'^// (0x[0-9A-F]{16})\ninline ([^\n(]*?)(\w+)\(([^\n]*)\)\n\{\n.*?^\}\n', re.M | re.S)
+
+
+def inline_headers():
+    """the shared headers that hold inline functions of the game"""
+    top = os.path.join(ROOT, 'Source', 'Include')
+    return sorted(os.path.join(d, f) for d, _, fs in os.walk(top) for f in fs if f.endswith('.h') and d.count(os.sep) <= top.count(os.sep) + 1
+                  and INLINE_FUNCTION.search(open(os.path.join(d, f), errors='replace').read()))
+
+
+def included_inlines(text, _seen=None):
+    """(return type, name, parameters) of the inline functions the unit gets from shared headers"""
+    _seen, out = _seen if _seen is not None else set(), []
+    for h in re.findall(r'(?m)^#include "([^"]+)"', text):
+        p = os.path.join(ROOT, 'Source', 'Include', *h.split('/'))
+        if h not in _seen and os.path.exists(p):
+            _seen.add(h)
+            t = open(p, errors='replace').read()
+            out += included_inlines(t, _seen) + [m.groups()[1:] for m in INLINE_FUNCTION.finditer(t)]
+    return out
