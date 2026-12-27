@@ -1,0 +1,2176 @@
+{
+ "note": "Placeholder types that are one real type: Warcraft III's Debug symbols give a paired function's variables that type, and every member our code proves stands in it at the same offset with the same size (refs/w3r/README.md)",
+ "clusters": [
+  {
+   "name": "ARCHIVEREC",
+   "names": [
+    "Object_1434EAE60",
+    "Object_1434EAF10",
+    "Object_1434ECF70",
+    "Object_1434ED340_6",
+    "Object_1434ED830_2",
+    "Object_1434ED9E0_7",
+    "Object_1434F4330",
+    "Object_1434F4650_1",
+    "Object_1434F5640_8"
+   ],
+   "units": 10
+  },
+  {
+   "name": "ArchiveHeaderV1",
+   "names": [
+    "Object_1434FD070",
+    "Object_1434FD370"
+   ],
+   "units": 3
+  },
+  {
+   "name": "BLOCKENTRY",
+   "names": [
+    "Block_1434E9B20",
+    "Object_1434ED9E0_6"
+   ],
+   "units": 2
+  },
+  {
+   "name": "BLOCKENTRYFILE",
+   "names": [
+    "Object_1434F4700_3"
+   ],
+   "units": 1
+  },
+  {
+   "name": "CBitInput",
+   "names": [
+    "Object_1435156E0",
+    "Object_143515D90",
+    "Object_143515EB0"
+   ],
+   "units": 4
+  },
+  {
+   "name": "CBitOutput",
+   "names": [
+    "Object_14350C7D0",
+    "Object_14350C8E0",
+    "Object_143515C90"
+   ],
+   "units": 5
+  },
+  {
+   "name": "D3D11_DEPTH_STENCIL_VIEW_DESC",
+   "names": [
+    "Object_1432F0920_7"
+   ],
+   "units": 1
+  },
+  {
+   "name": "D3D11_FEATURE_DATA_FORMAT_SUPPORT2",
+   "names": [
+    "Object_1432F4B30_1"
+   ],
+   "units": 1
+  },
+  {
+   "name": "D3D11_INPUT_ELEMENT_DESC",
+   "names": [
+    "Object_1432EF8C0_10"
+   ],
+   "units": 1
+  },
+  {
+   "name": "D3D11_RENDER_TARGET_VIEW_DESC",
+   "names": [
+    "Object_1432F0920_10"
+   ],
+   "units": 1
+  },
+  {
+   "name": "D3D11_SAMPLER_DESC",
+   "names": [
+    "Object_1432F8BB0_1"
+   ],
+   "units": 1
+  },
+  {
+   "name": "D3D11_SHADER_RESOURCE_VIEW_DESC",
+   "names": [
+    "Object_1432EE940_4"
+   ],
+   "units": 1
+  },
+  {
+   "name": "D3D11_SO_DECLARATION_ENTRY",
+   "names": [
+    "Object_1432EF8C0_16"
+   ],
+   "units": 1
+  },
+  {
+   "name": "D3D11_TEXTURE1D_DESC",
+   "names": [
+    "Object_1432EA960"
+   ],
+   "units": 2
+  },
+  {
+   "name": "D3D11_TEXTURE2D_DESC",
+   "names": [
+    "Object_1432EAA20"
+   ],
+   "units": 2
+  },
+  {
+   "name": "D3D11_TEXTURE3D_DESC",
+   "names": [
+    "Object_1432EAB70"
+   ],
+   "units": 2
+  },
+  {
+   "name": "D3D11_UNORDERED_ACCESS_VIEW_DESC",
+   "names": [
+    "Object_1432F1CA0_5",
+    "Object_1432F1FA0_7"
+   ],
+   "units": 2
+  },
+  {
+   "name": "D3D12_BOX",
+   "names": [
+    "Object_143392C60_7"
+   ],
+   "units": 1
+  },
+  {
+   "name": "D3D12_CLEAR_VALUE",
+   "names": [
+    "Object_14335F8E0_9",
+    "Object_143364FE0",
+    "Object_143365070",
+    "Object_1433650F0"
+   ],
+   "units": 4
+  },
+  {
+   "name": "D3D12_COMMAND_QUEUE_DESC",
+   "names": [
+    "Object_14339E490_2",
+    "Object_1433A9790"
+   ],
+   "units": 2
+  },
+  {
+   "name": "D3D12_CONSTANT_BUFFER_VIEW_DESC",
+   "names": [
+    "Object_1433623A0_2",
+    "Object_1433A4860_9",
+    "Object_1433A4C60_9",
+    "Object_1433A5060_9",
+    "Object_1433A5460_9"
+   ],
+   "units": 5
+  },
+  {
+   "name": "D3D12_CPU_DESCRIPTOR_HANDLE",
+   "names": [
+    "Object_143354760_3"
+   ],
+   "units": 1
+  },
+  {
+   "name": "D3D12_DESCRIPTOR_RANGE",
+   "names": [
+    "Object_1433C23B0_12"
+   ],
+   "units": 1
+  },
+  {
+   "name": "D3D12_DISPATCH_RAYS_DESC",
+   "names": [
+    "Object_1433AD550_6",
+    "Object_1433AD860_6"
+   ],
+   "units": 2
+  },
+  {
+   "name": "D3D12_FEATURE_DATA_FORMAT_SUPPORT",
+   "names": [
+    "Object_143360F40_3"
+   ],
+   "units": 1
+  },
+  {
+   "name": "D3D12_GPU_DESCRIPTOR_HANDLE",
+   "names": [
+    "Object_143354760_4"
+   ],
+   "units": 1
+  },
+  {
+   "name": "D3D12_INPUT_ELEMENT_DESC",
+   "names": [
+    "Object_14335AF50_30"
+   ],
+   "units": 1
+  },
+  {
+   "name": "D3D12_QUERY_HEAP_DESC",
+   "names": [
+    "Object_143359E60_1"
+   ],
+   "units": 1
+  },
+  {
+   "name": "D3D12_RENDER_PASS_BEGINNING_ACCESS",
+   "names": [
+    "Object_14336B130",
+    "Object_14336BAC0",
+    "Object_14336C450"
+   ],
+   "units": 4
+  },
+  {
+   "name": "D3D12_RENDER_PASS_ENDING_ACCESS_RESOLVE_PARAMETERS",
+   "names": [
+    "Object_14336AF10_5"
+   ],
+   "units": 1
+  },
+  {
+   "name": "D3D12_RENDER_PASS_ENDING_ACCESS_RESOLVE_SUBRESOURCE_PARAMETERS",
+   "names": [
+    "Object_14336AF10_4"
+   ],
+   "units": 1
+  },
+  {
+   "name": "D3D12_RESOURCE_ALLOCATION_INFO",
+   "names": [
+    "Object_1433C2F90_1"
+   ],
+   "units": 2
+  },
+  {
+   "name": "D3D12_RESOURCE_BARRIER",
+   "names": [
+    "Object_143365170",
+    "Object_1433651E0",
+    "Object_143365220"
+   ],
+   "units": 6
+  },
+  {
+   "name": "D3D12_ROOT_PARAMETER",
+   "names": [
+    "Object_1433C23B0_8"
+   ],
+   "units": 1
+  },
+  {
+   "name": "D3D12_ROOT_SIGNATURE_DESC",
+   "names": [
+    "Object_1433C23B0_15"
+   ],
+   "units": 1
+  },
+  {
+   "name": "D3D12_SAMPLER_DESC",
+   "names": [
+    "Object_1433C2850_1"
+   ],
+   "units": 1
+  },
+  {
+   "name": "D3D12_SO_DECLARATION_ENTRY",
+   "names": [
+    "Object_14335AF50_17"
+   ],
+   "units": 1
+  },
+  {
+   "name": "D3D12_STATE_SUBOBJECT",
+   "names": [
+    "Object_1433819F0_3"
+   ],
+   "units": 1
+  },
+  {
+   "name": "D3D12_STREAM_OUTPUT_BUFFER_VIEW",
+   "names": [
+    "Object_1433ABB60_2",
+    "Object_1433ABD30_2"
+   ],
+   "units": 2
+  },
+  {
+   "name": "D3D12_VERSIONED_ROOT_SIGNATURE_DESC",
+   "names": [
+    "Object_1433C23B0_4"
+   ],
+   "units": 2
+  },
+  {
+   "name": "D3D12_VERTEX_BUFFER_VIEW",
+   "names": [
+    "Object_1433AC0D0_2",
+    "Object_1433AC290_2"
+   ],
+   "units": 2
+  },
+  {
+   "name": "DXGI_ADAPTER_DESC1",
+   "names": [
+    "Object_1432CFC90_1"
+   ],
+   "units": 1
+  },
+  {
+   "name": "DXGI_HDR_METADATA_HDR10",
+   "names": [
+    "Object_1432D0F30_2"
+   ],
+   "units": 1
+  },
+  {
+   "name": "DXGI_OUTPUT_DESC",
+   "names": [
+    "Object_1432D3840_1"
+   ],
+   "units": 1
+  },
+  {
+   "name": "DXGI_OUTPUT_DESC1",
+   "names": [
+    "Object_1432CFA10_1",
+    "Object_1432D3A50_3"
+   ],
+   "units": 2
+  },
+  {
+   "name": "DXGI_QUERY_VIDEO_MEMORY_INFO",
+   "names": [
+    "Object_1432D9440"
+   ],
+   "units": 1
+  },
+  {
+   "name": "Dynamic",
+   "names": [
+    "Object_1437C68D0_3"
+   ],
+   "units": 1
+  },
+  {
+   "name": "ExtraModuleInfo",
+   "names": [
+    "Object_1437E9490",
+    "Object_1437E9640"
+   ],
+   "units": 3
+  },
+  {
+   "name": "FILEREC",
+   "names": [
+    "Object_1434F2530_1",
+    "Object_1434F35F0_1",
+    "Object_1434F4BC0_1"
+   ],
+   "units": 4
+  },
+  {
+   "name": "Formatter",
+   "names": [
+    "Object_143798CE0",
+    "Object_143799680",
+    "Object_1437996F0",
+    "Object_143799750"
+   ],
+   "units": 5
+  },
+  {
+   "name": "GetAtIndex::ProcData",
+   "names": [
+    "Object_1436FDA00"
+   ],
+   "units": 1
+  },
+  {
+   "name": "HASHENTRY",
+   "names": [
+    "Object_1434F4330_3"
+   ],
+   "units": 1
+  },
+  {
+   "name": "HUFFNODE",
+   "names": [
+    "Object_14350C9A0",
+    "Object_14350C9A0_2",
+    "Object_14350CAA0_7",
+    "Object_143514CF0",
+    "Object_143514E30_3",
+    "Object_143515100",
+    "Object_1435154C0"
+   ],
+   "units": 8
+  },
+  {
+   "name": "HotkeyData",
+   "names": [
+    "Object_143726470_1",
+    "Object_143726710_1"
+   ],
+   "units": 2
+  },
+  {
+   "name": "IOARC4Param",
+   "names": [
+    "Object_143519EA0"
+   ],
+   "units": 1
+  },
+  {
+   "name": "IOAlignParam",
+   "names": [
+    "Object_1434FB3B0",
+    "Object_143516080"
+   ],
+   "units": 4
+  },
+  {
+   "name": "IOChainParam",
+   "names": [
+    "Object_14351A530"
+   ],
+   "units": 1
+  },
+  {
+   "name": "IOFileParam",
+   "names": [
+    "Object_1434FB480",
+    "Object_14351AE20"
+   ],
+   "units": 5
+  },
+  {
+   "name": "IORefcount",
+   "names": [
+    "Object_143518FA0"
+   ],
+   "units": 2
+  },
+  {
+   "name": "IOWin32UnbufferedFileUnit",
+   "names": [
+    "Object_14351B940"
+   ],
+   "units": 1
+  },
+  {
+   "name": "Index::ProcData",
+   "names": [
+    "Object_1436FE120"
+   ],
+   "units": 1
+  },
+  {
+   "name": "LZ4_streamDecode_t",
+   "names": [
+    "Object_1439EAF10"
+   ],
+   "units": 1
+  },
+  {
+   "name": "LZ4_stream_t",
+   "names": [
+    "Object_1439EADF0"
+   ],
+   "units": 1
+  },
+  {
+   "name": "LZ4_stream_t_internal",
+   "names": [
+    "Object_1439EE630"
+   ],
+   "units": 1
+  },
+  {
+   "name": "LibAlloc",
+   "names": [
+    "Object_1432C6C10_1",
+    "Object_1432C7070_1"
+   ],
+   "units": 2
+  },
+  {
+   "name": "MD5_CTX",
+   "names": [
+    "Object_14351D580",
+    "Object_14351D7C0_1"
+   ],
+   "units": 3
+  },
+  {
+   "name": "MSGSRC",
+   "names": [
+    "Object_1437D9550",
+    "Object_1437DA3C0_1"
+   ],
+   "units": 2
+  },
+  {
+   "name": "MajorMemBlock",
+   "names": [
+    "Major_1432C5C20",
+    "Object_1432C5120_3",
+    "Object_1432C5120_4",
+    "Object_1432C5F50_2",
+    "Object_1432C6070_1",
+    "Object_1432C6290",
+    "Object_1432C6460",
+    "Object_1432C6460_2",
+    "Object_1432C6C10",
+    "Object_1432C6C10_6",
+    "Object_1432C6C10_7",
+    "Object_1432C7070"
+   ],
+   "units": 8
+  },
+  {
+   "name": "MetaDataPage",
+   "names": [
+    "Object_1432C6C10_3",
+    "Object_1432C6E40_3"
+   ],
+   "units": 2
+  },
+  {
+   "name": "MiniDumpParam",
+   "names": [
+    "Object_1437E7C30"
+   ],
+   "units": 1
+  },
+  {
+   "name": "MinorMemBlock",
+   "names": [
+    "Object_1432C6220",
+    "Object_1432C6E40_7",
+    "Object_1432C7110"
+   ],
+   "units": 5
+  },
+  {
+   "name": "OSSYSTEMTIME",
+   "names": [
+    "Object_143701BD0_1",
+    "Object_143701CC0",
+    "Object_143701CC0_1"
+   ],
+   "units": 2
+  },
+  {
+   "name": "OSSystemPrivate::CPUIDFeatures",
+   "names": [
+    "CpuInfo_1437070E0",
+    "Object_143707040"
+   ],
+   "units": 2
+  },
+  {
+   "name": "OsDisplayMode",
+   "names": [
+    "Object_1436F2F90",
+    "Object_1436F3240_1",
+    "Object_1436FDFE0",
+    "Object_1436FDFE0_1",
+    "Ret_1436EC520",
+    "Ret_1436EC930"
+   ],
+   "units": 6
+  },
+  {
+   "name": "OsMemoryStatus",
+   "names": [
+    "Object_143705E90_1"
+   ],
+   "units": 4
+  },
+  {
+   "name": "OsMemoryTrackingStats",
+   "names": [
+    "Object_1435D2850"
+   ],
+   "units": 2
+  },
+  {
+   "name": "OsWindowData",
+   "names": [
+    "Object_1436ED720",
+    "Object_1436ED7B0"
+   ],
+   "units": 2
+  },
+  {
+   "name": "RecordSizes",
+   "names": [
+    "Out_143383200"
+   ],
+   "units": 1
+  },
+  {
+   "name": "SARC4Key",
+   "names": [
+    "Object_14352A1F0",
+    "Object_14352A350_1"
+   ],
+   "units": 3
+  },
+  {
+   "name": "SFILEASYNCREQUEST",
+   "names": [
+    "Object_1434F4DE0_1"
+   ],
+   "units": 1
+  },
+  {
+   "name": "SOVERLAPPED",
+   "names": [
+    "Object_1434EE0D0_1"
+   ],
+   "units": 1
+  },
+  {
+   "name": "SimplePool",
+   "names": [
+    "Object_1435118A0",
+    "Object_143514C00",
+    "Object_1435153A0"
+   ],
+   "units": 3
+  },
+  {
+   "name": "UINT128",
+   "names": [
+    "Object_1437DDE90"
+   ],
+   "units": 1
+  },
+  {
+   "name": "UseGlob",
+   "names": [
+    "Object_1434FB670_1"
+   ],
+   "units": 7
+  },
+  {
+   "name": "_CACHEREC",
+   "names": [
+    "Object_143514E30_2"
+   ],
+   "units": 1
+  },
+  {
+   "name": "_CONTEXT",
+   "names": [
+    "Object_143781E40_3",
+    "Object_143782040_1",
+    "Object_143782120_1",
+    "Object_1437DA640_7",
+    "Object_1437E78A0",
+    "Object_1437EB430_3",
+    "Object_1437EB870"
+   ],
+   "units": 7
+  },
+  {
+   "name": "_EXCEPTION_POINTERS",
+   "names": [
+    "Object_1437D78E0_5"
+   ],
+   "units": 1
+  },
+  {
+   "name": "_EXCEPTION_RECORD",
+   "names": [
+    "Object_1437D78E0_6"
+   ],
+   "units": 1
+  },
+  {
+   "name": "_FILETIME",
+   "names": [
+    "Object_143705950_1",
+    "Object_143705950_2",
+    "Object_143794CB0",
+    "Object_143794E50_1",
+    "Object_143794EE0"
+   ],
+   "units": 4
+  },
+  {
+   "name": "_FILE_BASIC_INFO",
+   "names": [
+    "Object_143790CF0"
+   ],
+   "units": 1
+  },
+  {
+   "name": "_FILE_NOTIFY_INFORMATION",
+   "names": [
+    "Object_1437AE860_2",
+    "Object_1437AEBD0"
+   ],
+   "units": 2
+  },
+  {
+   "name": "_FILE_STANDARD_INFO",
+   "names": [
+    "Object_143790CF0_1"
+   ],
+   "units": 1
+  },
+  {
+   "name": "_GUID",
+   "names": [
+    "Object_14339D740"
+   ],
+   "units": 1
+  },
+  {
+   "name": "_IMAGEHLP_LINEW64",
+   "names": [
+    "Object_1437E9C60_6"
+   ],
+   "units": 1
+  },
+  {
+   "name": "_IMAGE_DATA_DIRECTORY",
+   "names": [
+    "Object_1437E9640_3"
+   ],
+   "units": 1
+  },
+  {
+   "name": "_IMAGE_NT_HEADERS64",
+   "names": [
+    "Object_1437E9490_2"
+   ],
+   "units": 1
+  },
+  {
+   "name": "_IMAGE_SECTION_HEADER",
+   "names": [
+    "Object_1437E99C0_4"
+   ],
+   "units": 1
+  },
+  {
+   "name": "_LIST_ENTRY",
+   "names": [
+    "Object_143398F10_2",
+    "Object_1433A00D0",
+    "Object_1433A0310",
+    "Object_1433A38C0",
+    "Object_1433A38C0_1"
+   ],
+   "units": 8
+  },
+  {
+   "name": "_MEMORYSTATUSEX",
+   "names": [
+    "Object_143705E90",
+    "Object_1437EA4A0"
+   ],
+   "units": 2
+  },
+  {
+   "name": "_MEMORY_BASIC_INFORMATION",
+   "names": [
+    "Object_1437E99C0"
+   ],
+   "units": 1
+  },
+  {
+   "name": "_OSVERSIONINFOW",
+   "names": [
+    "Object_143706640"
+   ],
+   "units": 1
+  },
+  {
+   "name": "_OVERLAPPED",
+   "names": [
+    "Object_1437918A0",
+    "Object_1437919F0"
+   ],
+   "units": 2
+  },
+  {
+   "name": "_PROCESS_MEMORY_COUNTERS",
+   "names": [
+    "Object_143705FC0",
+    "Object_143706030"
+   ],
+   "units": 2
+  },
+  {
+   "name": "_SYSTEMTIME",
+   "names": [
+    "Object_1437D9AA0_3",
+    "Object_1437E8B90"
+   ],
+   "units": 5
+  },
+  {
+   "name": "_SYSTEM_INFO",
+   "names": [
+    "Object_143707090",
+    "Object_1437A2970_1",
+    "Object_1437A2CF0_1"
+   ],
+   "units": 3
+  },
+  {
+   "name": "_SYSTEM_POWER_STATUS",
+   "names": [
+    "Object_1437C2130"
+   ],
+   "units": 1
+  },
+  {
+   "name": "_TIME_ZONE_INFORMATION",
+   "names": [
+    "Object_1437018F0",
+    "Object_143701960"
+   ],
+   "units": 2
+  },
+  {
+   "name": "_ULARGE_INTEGER",
+   "names": [
+    "Object_143705950_3",
+    "Object_143705950_4",
+    "Object_143790B00_3",
+    "Object_143790B00_4",
+    "Object_143794CB0_1",
+    "Object_143794E50_2"
+   ],
+   "units": 4
+  },
+  {
+   "name": "_WIN32_FILE_ATTRIBUTE_DATA",
+   "names": [
+    "Object_143790B00_1"
+   ],
+   "units": 1
+  },
+  {
+   "name": "_XSAVE_FORMAT",
+   "names": [
+    "Object_1437EB730"
+   ],
+   "units": 2
+  },
+  {
+   "name": "_bcFmtItem",
+   "names": [
+    "Object_1437D3C40"
+   ],
+   "units": 2
+  },
+  {
+   "name": "_bcFunctionImplTraits",
+   "names": [
+    "Object_1434D5960"
+   ],
+   "units": 1
+  },
+  {
+   "name": "_bcObjectPoolBlock",
+   "names": [
+    "Object_14379F630",
+    "Object_14379F840"
+   ],
+   "units": 2
+  },
+  {
+   "name": "_bcObjectPoolLink",
+   "names": [
+    "Object_1437A1C20"
+   ],
+   "units": 1
+  },
+  {
+   "name": "_bcObjectPoolListLink",
+   "names": [
+    "Object_1437A0220",
+    "Object_1437A0220_1",
+    "Object_1437A0220_2"
+   ],
+   "units": 1
+  },
+  {
+   "name": "_bcThreadWalkContext",
+   "names": [
+    "Object_1437822F0",
+    "Object_143782490"
+   ],
+   "units": 3
+  },
+  {
+   "name": "_devicemodeW",
+   "names": [
+    "Object_1436EC520_1",
+    "Object_1436EC7B0_1"
+   ],
+   "units": 2
+  },
+  {
+   "name": "_tagSTACKFRAME64",
+   "names": [
+    "Object_1437E9F60",
+    "Object_1437EDE70"
+   ],
+   "units": 2
+  },
+  {
+   "name": "bcCpuInfo",
+   "names": [
+    "Object_1437A2CF0",
+    "Object_1437A2F10_1"
+   ],
+   "units": 2
+  },
+  {
+   "name": "bcDateTime",
+   "names": [
+    "Object_141963850_1",
+    "Object_1437989A0",
+    "Object_143798CE0_2",
+    "Object_143F94BB0_6"
+   ],
+   "units": 4
+  },
+  {
+   "name": "bcErrorDetail",
+   "names": [
+    "Object_143781120_1",
+    "Object_1437811A0_1",
+    "Object_143781220_1",
+    "Object_1437812A0_1",
+    "Object_143781320_1",
+    "Object_1437813A0_1",
+    "Object_143781420_1",
+    "Object_1437814A0_1"
+   ],
+   "units": 8
+  },
+  {
+   "name": "bcErrorRecord",
+   "names": [
+    "Object_143780CD0",
+    "Object_143781120",
+    "Object_1437811A0",
+    "Object_143781220",
+    "Object_1437812A0",
+    "Object_143781320",
+    "Object_1437813A0",
+    "Object_143781420",
+    "Object_1437814A0"
+   ],
+   "units": 9
+  },
+  {
+   "name": "bcFile",
+   "names": [
+    "Object_143790670"
+   ],
+   "units": 2
+  },
+  {
+   "name": "bcFileAttributes",
+   "names": [
+    "Object_143790B00_2",
+    "Object_143790CF0_2"
+   ],
+   "units": 4
+  },
+  {
+   "name": "bcFileWatcher",
+   "names": [
+    "Object_1437AE860"
+   ],
+   "units": 1
+  },
+  {
+   "name": "bcFileWatcherImpl",
+   "names": [
+    "Object_1437AE4E0",
+    "Object_1437AE5B0",
+    "Object_1437AE7A0",
+    "Object_1437AF780"
+   ],
+   "units": 7
+  },
+  {
+   "name": "bcLibrary",
+   "names": [
+    "Object_1437C1850"
+   ],
+   "units": 1
+  },
+  {
+   "name": "bcMtx44",
+   "names": [
+    "Matrix_142D5DD90",
+    "Object_14147FDC0",
+    "Object_142B0CD90_6",
+    "Object_142CABB10_10",
+    "Object_142D5E8D0",
+    "Object_142DA37A0_32",
+    "Object_142EBCB50",
+    "Object_142F715D0_18",
+    "Object_14319D3B0_14",
+    "Object_143799A90",
+    "Object_14379C110",
+    "Object_14379EB70_1"
+   ],
+   "units": 19
+  },
+  {
+   "name": "bcOsVersion",
+   "names": [
+    "Object_1437C27F0",
+    "Object_14536B1F0"
+   ],
+   "units": 2
+  },
+  {
+   "name": "bcProcess",
+   "names": [
+    "Object_1437937C0",
+    "Object_1437938C0"
+   ],
+   "units": 2
+  },
+  {
+   "name": "bcStackFrame",
+   "names": [
+    "Object_143782040",
+    "Object_143782120"
+   ],
+   "units": 4
+  },
+  {
+   "name": "bcVec4",
+   "names": [
+    "Object_14379B2B0_11",
+    "Object_14379B2B0_2",
+    "Object_14379B2B0_5",
+    "Object_14379B2B0_8"
+   ],
+   "units": 1
+  },
+  {
+   "name": "blz::attributes",
+   "names": [
+    "Object_1403452D0"
+   ],
+   "units": 2
+  },
+  {
+   "name": "casFileSpan",
+   "names": [
+    "Object_14360CE90",
+    "Object_14360CE90_1",
+    "Object_1436201A0_1"
+   ],
+   "units": 3
+  },
+  {
+   "name": "cbdata",
+   "names": [
+    "Object_1436F2720",
+    "Object_1436FCC00"
+   ],
+   "units": 2
+  },
+  {
+   "name": "detailed_timing_descriptor",
+   "names": [
+    "Object_143729F10_1",
+    "Object_14372A000_2"
+   ],
+   "units": 2
+  },
+  {
+   "name": "dmt_timing_t",
+   "names": [
+    "Object_14372A000_8"
+   ],
+   "units": 1
+  },
+  {
+   "name": "edid_t",
+   "names": [
+    "Object_143729BB0",
+    "Object_143729C80_2",
+    "Object_143729DE0",
+    "Object_143729ED0",
+    "Object_143729F10",
+    "Object_14372A000",
+    "Object_14372ACF0"
+   ],
+   "units": 12
+  },
+  {
+   "name": "floating_decimal_64",
+   "names": [
+    "Object_1437BF1F0",
+    "Object_1437BFC40_3",
+    "Object_1437C0AD0"
+   ],
+   "units": 4
+  },
+  {
+   "name": "google::protobuf::internal::FunctionClosure0",
+   "names": [
+    "Object_143BC6640"
+   ],
+   "units": 1
+  },
+  {
+   "name": "google::protobuf::internal::ProtobufStartupStruct",
+   "names": [
+    "Object_143BC5BF0"
+   ],
+   "units": 1
+  },
+  {
+   "name": "google::protobuf::internal::RepeatedPtrFieldBase",
+   "names": [
+    "Object_144949FD0"
+   ],
+   "units": 1
+  },
+  {
+   "name": "google::protobuf::io::CodedInputStream",
+   "names": [
+    "Object_143BCD5B0"
+   ],
+   "units": 1
+  },
+  {
+   "name": "monitor_descriptor",
+   "names": [
+    "Object_14372B3C0"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pmApiObject",
+   "names": [
+    "Object_14327DC60"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pmBlendAttachmentDesc",
+   "names": [
+    "Object_1432EF8C0_22",
+    "Object_14335AF50_22"
+   ],
+   "units": 2
+  },
+  {
+   "name": "pmBufferDesc",
+   "names": [
+    "Object_1432E9860_1",
+    "Object_1432E9C60",
+    "Object_1433C1400_1"
+   ],
+   "units": 6
+  },
+  {
+   "name": "pmBufferTextureCopy",
+   "names": [
+    "Object_143392C60_4"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pmBufferViewDesc",
+   "names": [
+    "Object_1432EE940",
+    "Object_1432F1CA0"
+   ],
+   "units": 2
+  },
+  {
+   "name": "pmCmdList",
+   "names": [
+    "Object_14327DD50"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pmCmdQueueDesc",
+   "names": [
+    "Object_1433A9790_1"
+   ],
+   "units": 2
+  },
+  {
+   "name": "pmConstantBufferViewDesc",
+   "names": [
+    "Object_1432EEC00",
+    "Object_14332C790_1",
+    "Object_1433623A0_1",
+    "Object_1433A4860_8",
+    "Object_1433A4C60_8",
+    "Object_1433A5060_8",
+    "Object_1433A5460_8"
+   ],
+   "units": 7
+  },
+  {
+   "name": "pmCpuFenceDesc",
+   "names": [
+    "Object_143359130_4"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pmCreateDeviceObjects",
+   "names": [
+    "Object_1432EB6B0_4",
+    "Object_143354E00_4"
+   ],
+   "units": 2
+  },
+  {
+   "name": "pmD3DX12Residency::Internal::DeviceWideSyncPoint",
+   "names": [
+    "Object_14337D030",
+    "Object_1433AEA60"
+   ],
+   "units": 2
+  },
+  {
+   "name": "pmD3DX12Residency::Internal::Fence",
+   "names": [
+    "Object_143398F10_3",
+    "Object_1433A0560_1"
+   ],
+   "units": 2
+  },
+  {
+   "name": "pmD3DX12Residency::Internal::ResidencyManagerInternal",
+   "names": [
+    "Object_143398D80"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pmD3DX12Residency::ManagedObject",
+   "names": [
+    "Object_14337D240",
+    "Object_1433A01C0_1",
+    "Object_1433A3830_1",
+    "Object_1433AE180_1"
+   ],
+   "units": 6
+  },
+  {
+   "name": "pmD3DX12Residency::ResidencySet",
+   "names": [
+    "Object_14337DB10"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pmDescriptorRange",
+   "names": [
+    "Object_1432EF280_7"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pmDescriptorTableDesc",
+   "names": [
+    "Object_1432EF280",
+    "Object_1432F1150_9"
+   ],
+   "units": 2
+  },
+  {
+   "name": "pmDeviceDesc",
+   "names": [
+    "Object_1432C8110"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pmDisplayModeInfo",
+   "names": [
+    "Object_143281140_1"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pmExtent3d",
+   "names": [
+    "Object_1432F8630_1",
+    "Object_143392C60_3"
+   ],
+   "units": 2
+  },
+  {
+   "name": "pmFrameBufferDesc",
+   "names": [
+    "Object_14339D9C0_2",
+    "Object_14339DB60_2"
+   ],
+   "units": 2
+  },
+  {
+   "name": "pmGpuStatus",
+   "names": [
+    "Object_143280F30_1"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pmHdrMetadata",
+   "names": [
+    "Object_1432D0F30_1"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pmHeapDesc",
+   "names": [
+    "Object_1432E9940_1",
+    "Object_1432E9CF0"
+   ],
+   "units": 3
+  },
+  {
+   "name": "pmInstance",
+   "names": [
+    "Object_14327DC60_1",
+    "Object_14327F110"
+   ],
+   "units": 3
+  },
+  {
+   "name": "pmInstanceDesc",
+   "names": [
+    "Object_14327F110_1"
+   ],
+   "units": 2
+  },
+  {
+   "name": "pmMemoryAddress",
+   "names": [
+    "Object_14335F8E0_8"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pmMemoryInfo",
+   "names": [
+    "Object_143281260_1",
+    "Object_1432CFC90",
+    "Object_1432EBF30_12"
+   ],
+   "units": 5
+  },
+  {
+   "name": "pmMemorySegment",
+   "names": [
+    "Object_1432D9440_1"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pmPackedBufferDesc",
+   "names": [
+    "Object_1432E7530"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pmQueryPoolDesc",
+   "names": [
+    "Object_143359E60"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pmRaytracingPipelineInfo",
+   "names": [
+    "Object_14337E1A0"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pmReplayAllocator",
+   "names": [
+    "Object_143340E60"
+   ],
+   "units": 2
+  },
+  {
+   "name": "pmReplayChunk",
+   "names": [
+    "Object_143329940_1"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pmReplayList",
+   "names": [
+    "Object_143321CD0"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pmResourceBarrier",
+   "names": [
+    "Object_14339F300",
+    "Object_14339F380",
+    "Object_14339F480",
+    "Object_14339F500",
+    "Object_14339F5E0",
+    "Object_14339F670",
+    "Object_14339F790",
+    "Object_14339F820",
+    "Object_14339F8B0",
+    "Object_14339F940",
+    "Object_1433C0AE0",
+    "Object_1433C0AE0_1"
+   ],
+   "units": 22
+  },
+  {
+   "name": "pmResult",
+   "names": [
+    "Object_1432D8F90"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pmRootSignatureDesc",
+   "names": [
+    "Object_1432F1150"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pmSamplerDesc",
+   "names": [
+    "Object_1432F8BB0"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pmShaderBindingTableDesc",
+   "names": [
+    "Object_143361900_1"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pmShaderDesc",
+   "names": [
+    "Object_14335EF00_1"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pmStackEntry",
+   "names": [
+    "Object_1433A1B30",
+    "Object_1433A1BC0_1"
+   ],
+   "units": 2
+  },
+  {
+   "name": "pmStreamOutEntryDesc",
+   "names": [
+    "Object_1432EF8C0_17",
+    "Object_14335AF50_18"
+   ],
+   "units": 2
+  },
+  {
+   "name": "pmSwapChainDesc",
+   "names": [
+    "Object_14335F140"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pmTextureDesc",
+   "names": [
+    "Object_1432E2BC0_1",
+    "Object_1432EA110",
+    "Object_1432EA880"
+   ],
+   "units": 8
+  },
+  {
+   "name": "pmTextureViewDesc",
+   "names": [
+    "Object_1432A1F20",
+    "Object_1432E2BC0",
+    "Object_1432F0920",
+    "Object_1432F1FA0"
+   ],
+   "units": 6
+  },
+  {
+   "name": "pmVertexAttributeDesc",
+   "names": [
+    "Object_1432EF8C0_9",
+    "Object_14335AF50_29"
+   ],
+   "units": 2
+  },
+  {
+   "name": "pmVertexBufferFormatDesc",
+   "names": [
+    "Object_1432F3A40_10",
+    "Object_1433AC0D0_4",
+    "Object_1433AC290_4"
+   ],
+   "units": 3
+  },
+  {
+   "name": "pm_api::DeviceData",
+   "names": [
+    "Object_1432EBF30"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx11::ClearDepthStencilViewCommand",
+   "names": [
+    "Object_14332B720_1"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx11::ClearRenderTargetViewCommand",
+   "names": [
+    "Object_1433072D0",
+    "Object_14332B670"
+   ],
+   "units": 2
+  },
+  {
+   "name": "pm_dx11::CmdListImpl",
+   "names": [
+    "Object_14333FDD0_1"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx11::ConstantBufferView",
+   "names": [
+    "Object_143301450_5"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx11::ConstantBufferViewCache",
+   "names": [
+    "Object_143301450"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx11::ConstantBufferViewObj",
+   "names": [
+    "Object_1432EEC00_2"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx11::CopyBufferToTextureCommand",
+   "names": [
+    "Object_143307E10"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx11::CopyTextureToTextureCommand",
+   "names": [
+    "Object_1433083B0_1"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx11::DescriptorRange",
+   "names": [
+    "Object_143310390_1",
+    "Object_143312550_1"
+   ],
+   "units": 2
+  },
+  {
+   "name": "pm_dx11::DescriptorTable",
+   "names": [
+    "Object_1432EF280_4",
+    "Object_143320C70"
+   ],
+   "units": 2
+  },
+  {
+   "name": "pm_dx11::DescriptorTableEntry",
+   "names": [
+    "Object_14332C790"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx11::Device",
+   "names": [
+    "Object_1432F4630_3",
+    "Object_1432F46D0_3",
+    "Object_1432F48D0_2",
+    "Object_1432F83D0_3",
+    "Object_1432F84F0_3"
+   ],
+   "units": 5
+  },
+  {
+   "name": "pm_dx11::DeviceObjects",
+   "names": [
+    "Object_1432EBF30_5"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx11::DispatchCommand",
+   "names": [
+    "Object_143306D30",
+    "Object_14332D240"
+   ],
+   "units": 2
+  },
+  {
+   "name": "pm_dx11::DispatchIndirectCommand",
+   "names": [
+    "Object_14332D370"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx11::DrawIndexedInstancedIndirectCommand",
+   "names": [
+    "Object_1433070F0",
+    "Object_14332D670"
+   ],
+   "units": 2
+  },
+  {
+   "name": "pm_dx11::DrawInstancedIndirectCommand",
+   "names": [
+    "Object_14332D5D0",
+    "Object_14332D830"
+   ],
+   "units": 2
+  },
+  {
+   "name": "pm_dx11::EndCommand",
+   "names": [
+    "Object_143309210"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx11::QueryPool",
+   "names": [
+    "Object_143320FB0"
+   ],
+   "units": 3
+  },
+  {
+   "name": "pm_dx11::ResolveCommand",
+   "names": [
+    "Object_143341990"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx11::RootSignature",
+   "names": [
+    "Object_1432F1150_7",
+    "Object_143310390",
+    "Object_143312550"
+   ],
+   "units": 5
+  },
+  {
+   "name": "pm_dx11::SetBlendColorCommand",
+   "names": [
+    "Object_143343F30"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx11::SetComputePipelineCommand",
+   "names": [
+    "Object_143306E70",
+    "Object_143344F50"
+   ],
+   "units": 2
+  },
+  {
+   "name": "pm_dx11::SetDepthBoundsCommand",
+   "names": [
+    "Object_143345980"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx11::SetDescriptorsCommand",
+   "names": [
+    "Object_143310390_2",
+    "Object_143312550_2"
+   ],
+   "units": 2
+  },
+  {
+   "name": "pm_dx11::SetIndexBufferCommand",
+   "names": [
+    "Object_143346110"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx11::SetRenderPipelineCommand",
+   "names": [
+    "Object_1433474C0"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx11::SetStencilRefCommand",
+   "names": [
+    "Object_143348090"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx11::SetVertexBuffersCommand",
+   "names": [
+    "Object_14330B510"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx11::Shader",
+   "names": [
+    "Object_1432EF8C0_11",
+    "Object_1432EF8C0_18"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx11::StagingTextureKey",
+   "names": [
+    "Object_1432F8630"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx11::StaticSampler",
+   "names": [
+    "Object_1432F46D0_1"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx11::VertexBufferFormat",
+   "names": [
+    "Object_1432EF8C0_4",
+    "Object_1432F3A40_9",
+    "Object_143321880"
+   ],
+   "units": 3
+  },
+  {
+   "name": "pm_dx12::Buffer",
+   "names": [
+    "Object_14336DB90_1",
+    "Object_1433A4860_10",
+    "Object_1433A4C60_10",
+    "Object_1433A5060_10",
+    "Object_1433A5460_10",
+    "Object_1433ABB60_3",
+    "Object_1433ABD30_3",
+    "Object_1433AC0D0_3",
+    "Object_1433AC290_3",
+    "Object_1433AD550_1",
+    "Object_1433AD550_3",
+    "Object_1433AD550_4",
+    "Object_1433AD550_5",
+    "Object_1433AD860_1",
+    "Object_1433AD860_3",
+    "Object_1433AD860_4",
+    "Object_1433AD860_5"
+   ],
+   "units": 12
+  },
+  {
+   "name": "pm_dx12::BufferView",
+   "names": [
+    "Object_14336DBD0_1",
+    "Object_14336F820_6"
+   ],
+   "units": 3
+  },
+  {
+   "name": "pm_dx12::BundleDescriptorStorage",
+   "names": [
+    "Object_1433A8530_5"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx12::ComputePipeline",
+   "names": [
+    "Object_14337CC20"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx12::ConstantBufferView",
+   "names": [
+    "Object_14336DC10_1"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx12::CpuDescriptorHandle",
+   "names": [
+    "Object_143354060"
+   ],
+   "units": 9
+  },
+  {
+   "name": "pm_dx12::CpuFence",
+   "names": [
+    "Object_14336ADF0"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx12::DescriptorHeapAllocator",
+   "names": [
+    "Object_1433623A0"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx12::DescriptorLayout",
+   "names": [
+    "Object_1433993F0_1"
+   ],
+   "units": 4
+  },
+  {
+   "name": "pm_dx12::DescriptorMemoryStreamPage",
+   "names": [
+    "Object_1433544B0_1",
+    "Object_143354B70_1",
+    "Object_1433A2AD0"
+   ],
+   "units": 5
+  },
+  {
+   "name": "pm_dx12::DescriptorTable",
+   "names": [
+    "Object_14336DB90",
+    "Object_14336DBD0",
+    "Object_14336DC10",
+    "Object_14336DCD0"
+   ],
+   "units": 6
+  },
+  {
+   "name": "pm_dx12::DescriptorTableBounds",
+   "names": [
+    "Object_1433993F0"
+   ],
+   "units": 4
+  },
+  {
+   "name": "pm_dx12::Device",
+   "names": [
+    "Object_1433607D0_3",
+    "Object_143360F40_1",
+    "Object_1433623A0_3",
+    "Object_1433C1CF0"
+   ],
+   "units": 5
+  },
+  {
+   "name": "pm_dx12::GpuFence",
+   "names": [
+    "Object_143362860"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx12::QueryPool",
+   "names": [
+    "Object_143359E60_4",
+    "Object_14337D450"
+   ],
+   "units": 2
+  },
+  {
+   "name": "pm_dx12::RWBufferView",
+   "names": [
+    "Object_143371320_6"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx12::RenderPipeline",
+   "names": [
+    "Object_14335AF50_6",
+    "Object_14337D730"
+   ],
+   "units": 2
+  },
+  {
+   "name": "pm_dx12::RenderTargetView",
+   "names": [
+    "Object_143361F20"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx12::RootSignature",
+   "names": [
+    "Object_14335AF50_3"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dx12::Shader",
+   "names": [
+    "Object_1433993F0_3"
+   ],
+   "units": 4
+  },
+  {
+   "name": "pm_dx12::ShaderRegisterRange",
+   "names": [
+    "Object_14338F640",
+    "Object_1433993F0_4"
+   ],
+   "units": 2
+  },
+  {
+   "name": "pm_dx12::VertexBufferFormat",
+   "names": [
+    "Object_14335AF50_25",
+    "Object_1433AC0D0_5",
+    "Object_1433AC290_5"
+   ],
+   "units": 3
+  },
+  {
+   "name": "pm_dxgi::Display",
+   "names": [
+    "Object_1432D3840_6"
+   ],
+   "units": 1
+  },
+  {
+   "name": "pm_dxgi::SwapChain",
+   "names": [
+    "Object_1432CF8C0_1",
+    "Object_1432D0F30",
+    "Object_1432D1220",
+    "Object_1432D3840",
+    "Object_1432D3A50_2"
+   ],
+   "units": 8
+  },
+  {
+   "name": "stdext::memory_input_stream",
+   "names": [
+    "Object_14373DE80"
+   ],
+   "units": 1
+  },
+  {
+   "name": "stdext::memory_output_stream",
+   "names": [
+    "Object_14373DF10"
+   ],
+   "units": 1
+  },
+  {
+   "name": "stdext::memory_stream",
+   "names": [
+    "Object_14373DF80"
+   ],
+   "units": 1
+  },
+  {
+   "name": "stdext::seekable_buffered_input_stream",
+   "names": [
+    "Object_14373D7D0"
+   ],
+   "units": 1
+  },
+  {
+   "name": "stdext::seekable_buffered_output_stream",
+   "names": [
+    "Object_14373D9E0"
+   ],
+   "units": 1
+  },
+  {
+   "name": "stdext::seekable_buffered_stream",
+   "names": [
+    "Object_14373DC00"
+   ],
+   "units": 1
+  },
+  {
+   "name": "stdext::stream",
+   "names": [
+    "Object_143441C40",
+    "Object_143485660"
+   ],
+   "units": 2
+  },
+  {
+   "name": "tact::ContainerLRUEntry",
+   "names": [
+    "Object_1436536A0",
+    "Object_1436536A0_1"
+   ],
+   "units": 1
+  },
+  {
+   "name": "tact::VFSManifestParams",
+   "names": [
+    "Object_1434A44C0"
+   ],
+   "units": 1
+  },
+  {
+   "name": "tagACTCTXW",
+   "names": [
+    "Object_1437D0C60"
+   ],
+   "units": 1
+  },
+  {
+   "name": "tagCANDIDATEFORM",
+   "names": [
+    "Object_14371AF70"
+   ],
+   "units": 1
+  },
+  {
+   "name": "tagINITCOMMONCONTROLSEX",
+   "names": [
+    "Object_1436EF940_3"
+   ],
+   "units": 1
+  },
+  {
+   "name": "tagKBDLLHOOKSTRUCT",
+   "names": [
+    "Object_1436F4620"
+   ],
+   "units": 2
+  },
+  {
+   "name": "tagMONITORINFO",
+   "names": [
+    "Object_1436ECA00"
+   ],
+   "units": 1
+  },
+  {
+   "name": "tagMONITORINFOEXW",
+   "names": [
+    "Object_1436EC520",
+    "Object_1436EC7B0",
+    "Object_1436ECE50"
+   ],
+   "units": 3
+  },
+  {
+   "name": "tagPOINT",
+   "names": [
+    "Object_1436EDD70_3",
+    "Object_1436F09A0",
+    "Object_1436F27D0",
+    "Object_1436F5A10_1"
+   ],
+   "units": 4
+  },
+  {
+   "name": "tagPROCESSENTRY32W",
+   "names": [
+    "Object_143705950"
+   ],
+   "units": 1
+  },
+  {
+   "name": "tagRECT",
+   "names": [
+    "Object_1436ED5D0",
+    "Object_1436EEA70",
+    "Object_1436F2640",
+    "Object_1436F2640_1",
+    "Object_1436F2D40"
+   ],
+   "units": 6
+  },
+  {
+   "name": "tagTHREADENTRY32",
+   "names": [
+    "Object_1437EA600"
+   ],
+   "units": 1
+  },
+  {
+   "name": "tagTRACKMOUSEEVENT",
+   "names": [
+    "Object_1436F5A10"
+   ],
+   "units": 1
+  },
+  {
+   "name": "timespec",
+   "names": [
+    "Object_1437AA980"
+   ],
+   "units": 1
+  },
+  {
+   "name": "type_info",
+   "names": [
+    "TypeInfo_143468C70"
+   ],
+   "units": 1
+  }
+ ],
+ "refused": []
+}
