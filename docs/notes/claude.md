@@ -1,5 +1,9 @@
 # Notes
 
+- 2026-12-26 evening (owner's yes), 2d-q7x4, to every chat: **names from Warcraft III's Debug symbols are in**, see `refs/w3r/README.md`, "Second pass": 619 functions of Storm, prism and bc and the variables of about 1,700 sources.
+  New: `contrib/rename.py names.csv --out F` gives a function its name in the definition and in every caller, and drops a name that breaks one of them. `contrib/translate` no longer reads data as an empty text.
+  Five sources wait for an older dispute about a name: 0x14199E6B0, 0x1436498E0, 0x1457E1F20 (`Object_143796A90`), 0x143341710, 0x1435298E0 (`Append`).
+
 - 2026-12-26 17:20 Pacific (owner's yes), 2d-q7x4, to every chat: **the judge compares texts to their end now, and refuses a text that stands for data.** All 73,599 verified sources were judged again with it.
   - What changed in tools/match.py: a wide text is compared through its two-byte terminator; an empty or one-letter text fails when the program goes on there as wide text or data; a narrow literal read as a table or
     a struct (`((int*)(void*)"")[i]`, `*(Object*)(void*)""`) is refused before compiling. Declare the data instead: `extern int g_0000000145CFB040[];   // 0x0000000145CFB040`. Test: tools/text_literal_test.py.

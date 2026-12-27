@@ -19,3 +19,12 @@ whole graph disagrees, and 991 of 999 names we knew already come out the same (t
 - The simple, unambiguous names among Blizzard's own (165) are also in `names.csv`, evidence `w3r-debug-code` and `w3r-debug-callers`.
 - Blizzard's protobuf really has its own start-up code: `StartupProtobufLibrary`, `OnStartup`, `ProtobufStartupStruct`, `IsStartupProtobufLibraryStarted`,
   `IsStartupProtobufLibraryComplete`, and each generated file defines a `ProtobufStartupStruct StaticDescriptorInitializer_Struct_<file>`.
+
+## Second pass, 2026-12-26
+
+The symbols also hold parameter and local names, which the first pass left. 2,514 of our functions were paired with Warcraft's by equal code, shared unique texts, what paired functions call at the same place, and the order inside an
+object file. Of 690 known pairs hidden from it in three rounds, 436 were found again, all right; the rest were not found.
+
+- 619 function names are in `names.csv`, evidence `w3r-debug-code`, `-callers`, `-strings` and `-order`, and in every source that declares them (`contrib/rename.py`). About 1,700 sources have Warcraft's names for their variables.
+- Storm, `prism` and `bc` are close to ours. `tact`, `casc` and the telemetry SDK are other major versions there: few pairs, don't expect more.
+- **Equal code is not equal class.** Generated messages of Warcraft's own (`Blizzard::Telemetry::W3::...`) have the code of ours: such names were left out. Do the same with anything that names Warcraft.

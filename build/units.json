@@ -146209,7 +146209,7 @@
     {
      "va": "0x0000000143782120",
      "length": 452,
-     "name": "sub_0000000143782120"
+     "name": "bcWalkStack"
     },
     {
      "va": "0x00000001437822F0",
@@ -146229,12 +146229,12 @@
     {
      "va": "0x0000000143782490",
      "length": 207,
-     "name": "sub_0000000143782490"
+     "name": "_bcCaptureThreadContext"
     },
     {
      "va": "0x0000000143782570",
      "length": 131,
-     "name": "sub_0000000143782570"
+     "name": "_NtQueryInformationThreadInitialize"
     },
     {
      "va": "0x0000000143782820",
@@ -146383,12 +146383,12 @@
     {
      "va": "0x0000000143794D70",
      "length": 88,
-     "name": "sub_0000000143794D70"
+     "name": "bcPerfTicksToNanoseconds"
     },
     {
      "va": "0x0000000143794DD0",
      "length": 118,
-     "name": "sub_0000000143794DD0"
+     "name": "bcReadSystemBootTime"
     },
     {
      "va": "0x0000000143794E50",
@@ -146398,7 +146398,7 @@
     {
      "va": "0x0000000143794EE0",
      "length": 135,
-     "name": "sub_0000000143794EE0"
+     "name": "_bcGetSystemTimePreciseAsFileTimeInitial"
     },
     {
      "va": "0x0000000143794F70",
@@ -146448,7 +146448,7 @@
     {
      "va": "0x0000000143795530",
      "length": 62,
-     "name": "sub_0000000143795530"
+     "name": "bcTryAcquireLock"
     }
    ]
   },
@@ -158060,7 +158060,7 @@
     {
      "va": "0x0000000144AC4220",
      "length": 52,
-     "name": "sub_0000000144AC4220"
+     "name": "tact::VFSOverlayImpl::AttachmentIterator::IsLink"
     },
     {
      "va": "0x0000000144AC4260",
@@ -159785,12 +159785,12 @@
     {
      "va": "0x000000014365B9A0",
      "length": 48,
-     "name": "sub_000000014365B9A0"
+     "name": "cas::ArchiveFileCache::Clear"
     },
     {
      "va": "0x000000014365B9E0",
      "length": 52,
-     "name": "sub_000000014365B9E0"
+     "name": "TranslateBcError"
     },
     {
      "va": "0x000000014365BA20",
@@ -161541,7 +161541,7 @@
     {
      "va": "0x0000000143637F20",
      "length": 168,
-     "name": "sub_0000000143637F20"
+     "name": "cas::DynamicArchiveCache::GetArchivePath"
     },
     {
      "va": "0x0000000143637FD0",
@@ -161643,7 +161643,7 @@
     {
      "va": "0x00000001436132D0",
      "length": 193,
-     "name": "sub_00000001436132D0"
+     "name": "cas::DynamicStorage::GetSegment"
     },
     {
      "va": "0x00000001436133A0",
@@ -170525,7 +170525,7 @@
     {
      "va": "0x00000001435161E0",
      "length": 1173,
-     "name": "sub_00000001435161E0"
+     "name": "IOAlignUnit::Read"
     },
     {
      "va": "0x0000000143516680",
@@ -170590,7 +170590,7 @@
     {
      "va": "0x0000000143517660",
      "length": 96,
-     "name": "sub_0000000143517660"
+     "name": "IOAlignUnit::DumpCacheState"
     },
     {
      "va": "0x0000000143517CF0",
@@ -170701,7 +170701,7 @@
     {
      "va": "0x000000014351B120",
      "length": 56,
-     "name": "sub_000000014351B120"
+     "name": "IOWin32FileUnit::Flush"
     },
     {
      "va": "0x000000014351B160",
@@ -170711,7 +170711,7 @@
     {
      "va": "0x000000014351B1D0",
      "length": 87,
-     "name": "sub_000000014351B1D0"
+     "name": "IOWin32FileUnit::SetFileSize"
     },
     {
      "va": "0x000000014351B230",
@@ -170726,7 +170726,7 @@
     {
      "va": "0x000000014351B370",
      "length": 123,
-     "name": "sub_000000014351B370"
+     "name": "IOWin32FileUnit::SetCursor"
     },
     {
      "va": "0x000000014351B400",
@@ -170746,7 +170746,7 @@
     {
      "va": "0x000000014351BB80",
      "length": 48,
-     "name": "sub_000000014351BB80"
+     "name": "IOWin32UnbufferedFileUnit::Flush"
     },
     {
      "va": "0x000000014351BBC0",
@@ -170776,7 +170776,7 @@
     {
      "va": "0x000000014351BE50",
      "length": 369,
-     "name": "sub_000000014351BE50"
+     "name": "SkipRoot"
     }
    ]
   },
@@ -170800,12 +170800,12 @@
     {
      "va": "0x000000014350B5D0",
      "length": 2012,
-     "name": "sub_000000014350B5D0"
+     "name": "SCompCompressEx"
     },
     {
      "va": "0x000000014350BDC0",
      "length": 63,
-     "name": "sub_000000014350BDC0"
+     "name": "SCompDecompress"
     },
     {
      "va": "0x000000014350BE10",
@@ -170815,17 +170815,17 @@
     {
      "va": "0x000000014350BE60",
      "length": 151,
-     "name": "sub_000000014350BE60"
+     "name": "blk_compress"
     },
     {
      "va": "0x000000014350BF00",
      "length": 154,
-     "name": "sub_000000014350BF00"
+     "name": "blk_uncompress"
     },
     {
      "va": "0x000000014350BFA0",
      "length": 89,
-     "name": "sub_000000014350BFA0"
+     "name": "pk_uncompress"
     },
     {
      "va": "0x000000014350C000",
@@ -170880,12 +170880,12 @@
     {
      "va": "0x000000014350C9A0",
      "length": 245,
-     "name": "sub_000000014350C9A0"
+     "name": "CHuffman::AddSymbol"
     },
     {
      "va": "0x000000014350CAA0",
      "length": 885,
-     "name": "sub_000000014350CAA0"
+     "name": "CHuffman::BuildTree"
     },
     {
      "va": "0x000000014350CE20",
@@ -170905,7 +170905,7 @@
     {
      "va": "0x000000014350D170",
      "length": 417,
-     "name": "sub_000000014350D170"
+     "name": "CHuffmanEncoder::Compress"
     },
     {
      "va": "0x000000014350D320",
@@ -170925,17 +170925,17 @@
     {
      "va": "0x000000014350E210",
      "length": 45,
-     "name": "sub_000000014350E210"
+     "name": "PkwareCompress"
     },
     {
      "va": "0x000000014350E250",
      "length": 85,
-     "name": "sub_000000014350E250"
+     "name": "PkwareBufferRead"
     },
     {
      "va": "0x000000014350E2B0",
      "length": 153,
-     "name": "sub_000000014350E2B0"
+     "name": "PkwareBufferWrite"
     },
     {
      "va": "0x000000014350E350",
@@ -170970,12 +170970,12 @@
     {
      "va": "0x000000014350F150",
      "length": 290,
-     "name": "sub_000000014350F150"
+     "name": "Bzip2Compress"
     },
     {
      "va": "0x000000014350F280",
      "length": 103,
-     "name": "sub_000000014350F280"
+     "name": "Bzip2Decompress"
     },
     {
      "va": "0x000000014350F2F0",
@@ -171010,7 +171010,7 @@
     {
      "va": "0x000000014350F6A0",
      "length": 87,
-     "name": "sub_000000014350F6A0"
+     "name": "BuffersOverlap"
     },
     {
      "va": "0x000000014350F700",
@@ -171100,7 +171100,7 @@
     {
      "va": "0x0000000143514CF0",
      "length": 167,
-     "name": "sub_0000000143514CF0"
+     "name": "CHuffman::AllocNode"
     },
     {
      "va": "0x0000000143514DC0",
@@ -171120,7 +171120,7 @@
     {
      "va": "0x0000000143515100",
      "length": 188,
-     "name": "sub_0000000143515100"
+     "name": "CHuffmanEncoder::EncodeSymbol"
     },
     {
      "va": "0x00000001435151F0",
@@ -171147,7 +171147,7 @@
     {
      "va": "0x00000001434E9B20",
      "length": 3184,
-     "name": "sub_00000001434E9B20"
+     "name": "SFileAuthenticateArchive"
     },
     {
      "va": "0x00000001434EA7A0",
@@ -171157,22 +171157,22 @@
     {
      "va": "0x00000001434EAC00",
      "length": 592,
-     "name": "sub_00000001434EAC00"
+     "name": "SFileCalcFileCrc"
     },
     {
      "va": "0x00000001434EAE60",
      "length": 161,
-     "name": "sub_00000001434EAE60"
+     "name": "SFileClearBlockTableMD5s"
     },
     {
      "va": "0x00000001434EAF10",
      "length": 378,
-     "name": "sub_00000001434EAF10"
+     "name": "SFileCloseArchive"
     },
     {
      "va": "0x00000001434EB090",
      "length": 219,
-     "name": "sub_00000001434EB090"
+     "name": "SFileCloseArchiveGroup"
     },
     {
      "va": "0x00000001434EB180",
@@ -171212,7 +171212,7 @@
     {
      "va": "0x00000001434EB810",
      "length": 108,
-     "name": "sub_00000001434EB810"
+     "name": "SFileFileIsDeleted"
     },
     {
      "va": "0x00000001434EB890",
@@ -171277,12 +171277,12 @@
     {
      "va": "0x00000001434EC6A0",
      "length": 86,
-     "name": "sub_00000001434EC6A0"
+     "name": "SFileLoadFile"
     },
     {
      "va": "0x00000001434EC700",
      "length": 91,
-     "name": "sub_00000001434EC700"
+     "name": "SFileLoadFileEx"
     },
     {
      "va": "0x00000001434EC770",
@@ -171292,17 +171292,17 @@
     {
      "va": "0x00000001434EC9F0",
      "length": 69,
-     "name": "sub_00000001434EC9F0"
+     "name": "SFileOpenArchive"
     },
     {
      "va": "0x00000001434ECA40",
      "length": 1315,
-     "name": "sub_00000001434ECA40"
+     "name": "SFileOpenArchiveEx"
     },
     {
      "va": "0x00000001434ECF70",
      "length": 805,
-     "name": "sub_00000001434ECF70"
+     "name": "SFileOpenPathAsArchive"
     },
     {
      "va": "0x00000001434ED2A0",
@@ -171312,7 +171312,7 @@
     {
      "va": "0x00000001434ED2E0",
      "length": 81,
-     "name": "sub_00000001434ED2E0"
+     "name": "SFileOpenFileAsArchive"
     },
     {
      "va": "0x00000001434ED340",
@@ -171322,27 +171322,27 @@
     {
      "va": "0x00000001434ED830",
      "length": 423,
-     "name": "sub_00000001434ED830"
+     "name": "SFileOpenStreamAsArchive"
     },
     {
      "va": "0x00000001434ED9E0",
      "length": 1575,
-     "name": "sub_00000001434ED9E0"
+     "name": "SFileOpenFileEx"
     },
     {
      "va": "0x00000001434EE010",
      "length": 81,
-     "name": "sub_00000001434EE010"
+     "name": "SFileReadFile"
     },
     {
      "va": "0x00000001434EE070",
      "length": 82,
-     "name": "sub_00000001434EE070"
+     "name": "SFileReadFileEx"
     },
     {
      "va": "0x00000001434EE0D0",
      "length": 3903,
-     "name": "sub_00000001434EE0D0"
+     "name": "SFileReadFileEx2"
     },
     {
      "va": "0x00000001434EF020",
@@ -171372,7 +171372,7 @@
     {
      "va": "0x00000001434EF480",
      "length": 811,
-     "name": "sub_00000001434EF480"
+     "name": "SFileSetFilePointer"
     },
     {
      "va": "0x00000001434EF7C0",
@@ -171452,12 +171452,12 @@
     {
      "va": "0x00000001434F0590",
      "length": 188,
-     "name": "sub_00000001434F0590"
+     "name": "SFileStatic::InitializeHashSource"
     },
     {
      "va": "0x00000001434F0660",
      "length": 74,
-     "name": "sub_00000001434F0660"
+     "name": "SFileStatic::CreateCdThread"
     },
     {
      "va": "0x00000001434F06B0",
@@ -172257,7 +172257,7 @@
     {
      "va": "0x00000001436E8BB0",
      "length": 82,
-     "name": "sub_00000001436E8BB0"
+     "name": "BcAllocatorWrap::Realloc"
     },
     {
      "va": "0x00000001436E8C80",
@@ -172356,12 +172356,12 @@
     {
      "va": "0x0000000143707940",
      "length": 58,
-     "name": "sub_0000000143707940"
+     "name": "FileTimeToMilliseconds"
     },
     {
      "va": "0x00000001437079A0",
      "length": 71,
-     "name": "sub_00000001437079A0"
+     "name": "OsSetCurrentThreadAffinity"
     },
     {
      "va": "0x0000000143707A10",
@@ -172523,17 +172523,17 @@
     {
      "va": "0x00000001436F2720",
      "length": 164,
-     "name": "sub_00000001436F2720"
+     "name": "InternalEnumDisplayMonitors"
     },
     {
      "va": "0x00000001436F27D0",
      "length": 61,
-     "name": "sub_00000001436F27D0"
+     "name": "ISetCursorPos"
     },
     {
      "va": "0x00000001436F2820",
      "length": 47,
-     "name": "sub_00000001436F2820"
+     "name": "SaveMouse"
     },
     {
      "va": "0x00000001436F2860",
@@ -172563,17 +172563,17 @@
     {
      "va": "0x00000001436F2F90",
      "length": 100,
-     "name": "sub_00000001436F2F90"
+     "name": "IsPotentialDuplicateDisplayMode"
     },
     {
      "va": "0x00000001436F3000",
      "length": 565,
-     "name": "sub_00000001436F3000"
+     "name": "StripDuplicateDisplayModeList"
     },
     {
      "va": "0x00000001436F3240",
      "length": 675,
-     "name": "sub_00000001436F3240"
+     "name": "EnumerateAvailableDisplayModes"
     },
     {
      "va": "0x00000001436F34F0",
@@ -172583,7 +172583,7 @@
     {
      "va": "0x00000001436F3630",
      "length": 191,
-     "name": "sub_00000001436F3630"
+     "name": "UpdateCursor"
     },
     {
      "va": "0x00000001436F3700",
@@ -172613,32 +172613,32 @@
     {
      "va": "0x00000001436F40D0",
      "length": 85,
-     "name": "sub_00000001436F40D0"
+     "name": "ProgressDialogProc"
     },
     {
      "va": "0x00000001436F4130",
      "length": 39,
-     "name": "sub_00000001436F4130"
+     "name": "OsProgressGetAdjustedFontHeight"
     },
     {
      "va": "0x00000001436F4160",
      "length": 1201,
-     "name": "sub_00000001436F4160"
+     "name": "MakeCursor"
     },
     {
      "va": "0x00000001436F4620",
      "length": 235,
-     "name": "sub_00000001436F4620"
+     "name": "OsLowLevelKeyboardProc"
     },
     {
      "va": "0x00000001436F4720",
      "length": 163,
-     "name": "sub_00000001436F4720"
+     "name": "UpdateKeyboardHook"
     },
     {
      "va": "0x00000001436F47D0",
      "length": 232,
-     "name": "sub_00000001436F47D0"
+     "name": "SendOsMouseEvent"
     },
     {
      "va": "0x00000001436F48C0",
@@ -172653,7 +172653,7 @@
     {
      "va": "0x00000001436F4A30",
      "length": 304,
-     "name": "sub_00000001436F4A30"
+     "name": "UpdateAppIsActive"
     },
     {
      "va": "0x00000001436F4B70",
@@ -172673,12 +172673,12 @@
     {
      "va": "0x00000001436F4CB0",
      "length": 76,
-     "name": "sub_00000001436F4CB0"
+     "name": "OnIMESetContext"
     },
     {
      "va": "0x00000001436F4D10",
      "length": 172,
-     "name": "sub_00000001436F4D10"
+     "name": "OnIMEComposition"
     },
     {
      "va": "0x00000001436F4DD0",
@@ -172688,22 +172688,22 @@
     {
      "va": "0x00000001436F4F60",
      "length": 74,
-     "name": "sub_00000001436F4F60"
+     "name": "OnIMEStartComposition"
     },
     {
      "va": "0x00000001436F4FB0",
      "length": 74,
-     "name": "sub_00000001436F4FB0"
+     "name": "OnIMEEndComposition"
     },
     {
      "va": "0x00000001436F5000",
      "length": 456,
-     "name": "sub_00000001436F5000"
+     "name": "OnChar"
     },
     {
      "va": "0x00000001436F51D0",
      "length": 42,
-     "name": "sub_00000001436F51D0"
+     "name": "GetOsKeyForShift"
     },
     {
      "va": "0x00000001436F5200",
@@ -172713,17 +172713,17 @@
     {
      "va": "0x00000001436F5280",
      "length": 1847,
-     "name": "sub_00000001436F5280"
+     "name": "OnKeyEvent"
     },
     {
      "va": "0x00000001436F59C0",
      "length": 59,
-     "name": "sub_00000001436F59C0"
+     "name": "OnCaptureChanged"
     },
     {
      "va": "0x00000001436F5A10",
      "length": 410,
-     "name": "sub_00000001436F5A10"
+     "name": "OnMouseMove"
     },
     {
      "va": "0x00000001436F5BB0",
@@ -172947,12 +172947,12 @@
     {
      "va": "0x00000001437D8E20",
      "length": 149,
-     "name": "sub_00000001437D8E20"
+     "name": "StormExceptionContext::SetAssertInfo"
     },
     {
      "va": "0x00000001437D8EC0",
      "length": 1331,
-     "name": "sub_00000001437D8EC0"
+     "name": "SErrInternal::DisplayDialog"
     },
     {
      "va": "0x00000001437D9400",
@@ -172982,12 +172982,12 @@
     {
      "va": "0x00000001437D9630",
      "length": 332,
-     "name": "sub_00000001437D9630"
+     "name": "UndecorateObjectName"
     },
     {
      "va": "0x00000001437D9790",
      "length": 121,
-     "name": "sub_00000001437D9790"
+     "name": "MakeDirectory"
     },
     {
      "va": "0x00000001437D9810",
@@ -172997,12 +172997,12 @@
     {
      "va": "0x00000001437D9920",
      "length": 370,
-     "name": "sub_00000001437D9920"
+     "name": "WriteMessageToLog"
     },
     {
      "va": "0x00000001437D9AA0",
      "length": 1003,
-     "name": "sub_00000001437D9AA0"
+     "name": "CreateErrorLogName"
     },
     {
      "va": "0x00000001437D9EA0",
@@ -173012,12 +173012,12 @@
     {
      "va": "0x00000001437DA020",
      "length": 314,
-     "name": "sub_00000001437DA020"
+     "name": "LogBlizzardErrorException"
     },
     {
      "va": "0x00000001437DA160",
      "length": 70,
-     "name": "sub_00000001437DA160"
+     "name": "LogContext"
     },
     {
      "va": "0x00000001437DA1B0",
@@ -173027,12 +173027,12 @@
     {
      "va": "0x00000001437DA240",
      "length": 263,
-     "name": "sub_00000001437DA240"
+     "name": "SErrDisplayErrorV"
     },
     {
      "va": "0x00000001437DA350",
      "length": 96,
-     "name": "sub_00000001437DA350"
+     "name": "SErrDisplayAppFatalCustomV"
     },
     {
      "va": "0x00000001437DA3C0",
@@ -173047,7 +173047,7 @@
     {
      "va": "0x00000001437DA640",
      "length": 1157,
-     "name": "sub_00000001437DA640"
+     "name": "LogThreads"
     },
     {
      "va": "0x00000001437DC000",
@@ -173101,7 +173101,7 @@
     {
      "va": "0x000000014184C840",
      "length": 34,
-     "name": "sub_000000014184C840"
+     "name": "wcsrchr"
     },
     {
      "va": "0x000000014184C870",
