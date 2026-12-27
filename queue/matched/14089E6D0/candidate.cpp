@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct UNIT;
@@ -8,15 +11,11 @@ struct D2SkillsTxt
     int dwAuraRangeCalc;                    // 0x84
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* UnitGetEnemy(UNIT*);   // 0x000000014039EF70
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014089F2E0(UNIT*, int);   // 0x000000014089F2E0
 int sub_000000014089F5B0(UNIT*, int, int);   // 0x000000014089F5B0
 void sub_000000014089FDA0(void*, int, int, int, int, int, int, int);   // 0x000000014089FDA0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 unsigned int UnitGetDwGameVersion(UNIT*);   // 0x00000001409F4D90
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
@@ -37,7 +36,7 @@ int sub_000000014089E6D0(UNIT* pArg1, int nArg2, int nArg3)
         return 0;
     int nLocal5 = sub_000000014089F5B0(pArg1, nArg2, nArg3);
     if (nLocal5 <= 0)
-        nLocal5 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->dwAuraRangeCalc, nArg2, nArg3);
+        nLocal5 = sub_0000000140AE7590(nLocal1, pArg1, pLocal2->dwAuraRangeCalc, nArg2, nArg3);
     unsigned int nLocal6 = UnitGetDwGameVersion(pArg1);
     int nLocal7 = UnitGetGameX(pLocal4);
     int nLocal8 = UnitGetGameY(pLocal4);

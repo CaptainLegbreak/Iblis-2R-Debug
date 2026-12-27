@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -32,7 +34,6 @@ struct Object_140A50D80_2
     int a18[1];
 };
 
-void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 void sub_0000000140911120(UNIT*, D2StatListExStrc*, int);   // 0x0000000140911120
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140912D10(UNIT*, int, int);   // 0x0000000140912D10
@@ -42,9 +43,7 @@ void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x000
 D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 void* DataTablesGetItemStatsByCode(unsigned char, unsigned int, Object_14095E090_1*);   // 0x000000014095E090
 int sub_000000014095E120(unsigned char, int);   // 0x000000014095E120
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void sub_00000001409F3E90(UNIT*, int);   // 0x00000001409F3E90
 // iblis: differs the types here are placeholders, and the code is the same
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
@@ -150,7 +149,7 @@ int sub_0000000140A50D80(void* pArg1, void* pArg2, int nArg3, unsigned int nArg4
         }
         if (pLocal7->n13A && pLocal7->bQuestDifficulty)
         {
-            Object_140A50D80_2* ptStatsDesc = (Object_140A50D80_2*)DataTablesGetItemStatCost(nLocal6, 356);
+            Object_140A50D80_2* ptStatsDesc = (Object_140A50D80_2*)((void*)DataTablesGetItemStatCost(nLocal6, 356));
 #line 6392 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
             D2_ASSERT_TEXT(ptStatsDesc, "ptStatsDesc");
             int nLocal10 = sub_0000000140A50780(pArg2, (void*)(unsigned long long)(unsigned int)ptStatsDesc->a15[0]) - ptStatsDesc->a18[0];

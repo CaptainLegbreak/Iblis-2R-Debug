@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct UNIT;
@@ -27,9 +29,6 @@ struct D2SkillsTxt
 };
 
 int sub_0000000140367E00();   // 0x0000000140367E00
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 UNIT* UnitGetEnemy(UNIT*);   // 0x000000014039EF70
 // iblis: differs the types here are placeholders, and the code is the same
@@ -39,7 +38,6 @@ void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 void* sub_00000001407065A0(void*, int, int, int, int, int, int*);   // 0x00000001407065A0
 int sub_000000014089F2E0(UNIT*, int);   // 0x000000014089F2E0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
@@ -60,14 +58,14 @@ int sub_00000001408993F0(UNIT* pArg1, int nArg2, int nArg3)
     UNIT* pLocal4 = UnitGetEnemy(pArg1);
     if (!pLocal4)
         return 0;
-    int nLocal5 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->an190[0], nArg2, nArg3);
+    int nLocal5 = sub_0000000140AE7590(nLocal1, pArg1, pLocal2->an190[0], nArg2, nArg3);
     int nLocal6 = UnitGetIdEx(pLocal4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAma.cpp", 667);
     int nLocal7 = UnitGetGameY(pLocal4);
     int nLocal8 = UnitGetGameX(pLocal4);
     UNIT* pLocal9 = (UNIT*)sub_00000001407065A0(pArg1, nLocal8, nLocal7, nLocal5, 3, nLocal6, nullptr);
     if (!pLocal9)
         return 0;
-    int nLocal10 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->an190[1], nArg2, nArg3);
+    int nLocal10 = sub_0000000140AE7590(nLocal1, pArg1, pLocal2->an190[1], nArg2, nArg3);
     Object_14057F5D0 tLocal11;
     sub_000000014057F5D0(&tLocal11);
     memset(&tLocal11, 0, 152);

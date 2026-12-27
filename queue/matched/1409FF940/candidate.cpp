@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 enum
 {
@@ -7,10 +9,7 @@ enum
 };
 struct UNIT;
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_00000001409A2640(UNIT*, UNIT*);   // 0x00000001409A2640
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int GetCachedSizeX(UNIT*);   // 0x00000001409F6FB0
 int sub_00000001409F7240(UNIT*);   // 0x00000001409F7240
 int sub_00000001409FFA20(void*, int, int, int, int);   // 0x00000001409FFA20

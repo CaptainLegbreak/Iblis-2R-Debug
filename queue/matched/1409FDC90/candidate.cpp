@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -15,10 +17,6 @@ struct Object_1409FDC90
     unsigned char n0E;                  // 0x0E
 };
 
-void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 unsigned char sub_0000000140A43C60(UNIT*);   // 0x0000000140A43C60
 int sub_0000000140A6F1B0(void*, UNIT**, int*, int*);   // 0x0000000140A6F1B0
@@ -52,7 +50,7 @@ int UNITS_GetMeleeRange(void* hUnit)
     {
         int nLocal6 = UnitGetClassEx((UNIT*)hUnit, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp", 0x156E);
         unsigned char nLocal7 = UnitGetGameVersion((UNIT const*)hUnit);
-        Object_1409FDC90* pLocal8 = (Object_1409FDC90*)sub_00000001403A83B0(nLocal7, nLocal6);
+        Object_1409FDC90* pLocal8 = (Object_1409FDC90*)((void*)sub_00000001403A83B0(nLocal7, nLocal6));
         if (!pLocal8)
         {
             return 0;

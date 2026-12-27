@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct UNIT;
@@ -8,12 +11,11 @@ struct D2SkillsTxt
     char c112;                              // 0x112
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* UnitGetEnemy(UNIT*);   // 0x000000014039EF70
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001405114F0(int);   // 0x00000001405114F0
 unsigned char sub_0000000140511940(UNIT*, int, int, unsigned char);   // 0x0000000140511940
 int DataTablesGetNumPetTypes(unsigned char);   // 0x000000014069E2F0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
 
 // 0x00000001408A1710

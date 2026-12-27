@@ -1,6 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -33,13 +34,10 @@ struct D2StatesTxt
     unsigned char a10[1];
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern char g_adwInvertedBits[];   // 0x00000001460164C0
 // iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
-void* sub_000000014070C680(unsigned char, int);   // 0x000000014070C680
 int sub_00000001409D3170(UNIT*, int);   // 0x00000001409D3170
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void UNITS_SetFlag(UNIT*, int, int);   // 0x00000001409F3AA0
 D2StatListExStrc* UNITS_GetStatListEx(UNIT*);   // 0x00000001409F4E40
 
@@ -87,7 +85,7 @@ void sub_0000000140913940(void* hUnit, int nState, int nArg3)
         Object_140913940_2* pLocal5 = (Object_140913940_2*)((int*)(&pLocal1->aAF0[(DataTablesGetNumStates(nLocal3) + 31) / 32]) + (nState >> 5));
         int nLocal6 = pLocal5->n00;
         pLocal5->n00 = nLocal6 | nLocal4;
-        D2StatesTxt* pLocal7 = (D2StatesTxt*)sub_000000014070C680(nLocal3, nState);
+        D2StatesTxt* pLocal7 = (D2StatesTxt*)((void*)sub_000000014070C680(nLocal3, nState));
         if (!pLocal7)
         {
             return;

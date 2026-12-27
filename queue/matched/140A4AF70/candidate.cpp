@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 enum
 {
@@ -13,9 +15,6 @@ struct Object_140A4AF70
     short n32;                              // 0x32
 };
 
-void* sub_000000014040F000(unsigned char, int);   // 0x000000014040F000
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_0000000140A3F7E0(UNIT*);   // 0x0000000140A3F7E0
 int sub_0000000140A40920(UNIT*);   // 0x0000000140A40920
 
@@ -30,7 +29,7 @@ int sub_0000000140A4AF70(UNIT* hItem)
         return -1;
     int nLocal1 = sub_0000000140A40920(hItem);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)hItem);
-    Object_140A4AF70* pLocal3 = (Object_140A4AF70*)sub_000000014040F000(nLocal2, nLocal1);
+    Object_140A4AF70* pLocal3 = (Object_140A4AF70*)((void*)sub_000000014040F000(nLocal2, nLocal1));
     if (!pLocal3)
         return -1;
     return pLocal3->n32;

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 struct Object_1409FD770;
@@ -19,13 +22,11 @@ struct Object_1409FD770_2
     int n00;                            // 0x00
 };
 
-void* sub_000000014038E4C0(unsigned char, int);   // 0x000000014038E4C0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 
 // 0x00000001409FD770
 void sub_00000001409FD770(void* pArg1, int nArg2, Object_1409FD770* pArg3, Object_1409FD770_2* pArg4)
 {
-    D2CharStatsTxt* pLocal1 = (D2CharStatsTxt*)sub_000000014038E4C0(UnitGetGameVersion((UNIT const*)pArg1), nArg2);
+    D2CharStatsTxt* pLocal1 = (D2CharStatsTxt*)((void*)sub_000000014038E4C0(UnitGetGameVersion((UNIT const*)pArg1), nArg2));
     pArg3->n00 = pLocal1->n3C;
     pArg4->n00 = pLocal1->nRunSpeed;
 }

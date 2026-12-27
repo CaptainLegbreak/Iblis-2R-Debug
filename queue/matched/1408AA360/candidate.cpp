@@ -1,5 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 enum
 {
@@ -33,12 +36,6 @@ struct Record_1400C5F30
     unsigned char n1C5;                     // 0x1C5
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001406198A0(void*, void*, int);   // 0x00000001406198A0
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001408AAD50(UNIT*, int, int, int, int);   // 0x00000001408AAD50
@@ -51,8 +48,6 @@ void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 void sub_00000001409D4EB0(UNIT*, int, int, int, void*, int);   // 0x00000001409D4EB0
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
@@ -89,10 +84,10 @@ int sub_00000001408AA360(UNIT* hUnit, int nArg2, int nArg3)
     D2SkillsTxt* pLocal8 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal7, nArg2);
     if (!pLocal8)
         return 0;
-    int nLocal9 = sub_0000000140AE7590(nLocal7, (UNIT*)hUnit, pLocal8->an16C[1], nArg2, nArg3);
+    int nLocal9 = sub_0000000140AE7590(nLocal7, hUnit, pLocal8->an16C[1], nArg2, nArg3);
     if (nLocal3 >= nLocal9)
         nLocal6 = 1;
-    int nLocal10 = sub_0000000140AE7590(nLocal7, (UNIT*)hUnit, pLocal8->an16C[1], nArg2, nArg3);
+    int nLocal10 = sub_0000000140AE7590(nLocal7, hUnit, pLocal8->an16C[1], nArg2, nArg3);
     if (sub_00000001409A27E0(hUnit, nLocal4, nLocal5) >= nLocal10)
         nLocal6 = 1;
     int nLocal11 = -1;
@@ -101,7 +96,7 @@ int sub_00000001408AA360(UNIT* hUnit, int nArg2, int nArg3)
     switch ((int)UnitGetMode((UNIT const*)hUnit))
     {
     case 2:
-        nLocal12 = sub_0000000140491090(UNITS_GetSeed(hUnit), 2);
+        nLocal12 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(hUnit)), 2);
         nLocal11 = pLocal8->an140[2] + nLocal12;
         break;
     case 1:
@@ -117,7 +112,7 @@ int sub_00000001408AA360(UNIT* hUnit, int nArg2, int nArg3)
         nLocal11 = pLocal8->an140[3];
         break;
     case 8:
-        pLocal13 = sub_00000001403A81B0(nLocal7, 469);
+        pLocal13 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal7, 469));
         if (pLocal13)
         {
             int nLocal18 = pLocal13->n1C5 > 0 ? (pLocal13->n1A0 << 8) / (pLocal13->n1C5 << 4) : 0;

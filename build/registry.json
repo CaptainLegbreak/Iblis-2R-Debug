@@ -13977,7 +13977,7 @@
 "0x0000000146016440": {
 "name": "gdwBitMasks",
 "proto": "unsigned int[]",
-"source": "declarations in 300 unit(s)",
+"source": "declarations in 277 unit(s)",
 "text": "extern unsigned int gdwBitMasks[];"
 },
 "0x00000001460164C0": {
@@ -131652,7 +131652,7 @@
 "name": "end",
 "proto": "void*(void*)",
 "source": "declarations in 13 unit(s)",
-"text": "void* sub_000000014048D490(void*);"
+"text": "void* end(void*);"
 },
 "0x000000014048D4C0": {
 "name": "sub_000000014048D4C0",

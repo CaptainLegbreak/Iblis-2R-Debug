@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -27,9 +29,7 @@ struct Object_140917400_2
     unsigned char n00;                  // 0x00
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 void* sub_00000001403963A0(void*);   // 0x00000001403963A0
-void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 int sub_0000000140917360(Object_1403977E0*, int);   // 0x0000000140917360
 void* sub_000000014091DBC0(void*, void*);   // 0x000000014091DBC0
 void* sub_0000000140922B20(int**, int*, int*);   // 0x0000000140922B20
@@ -54,7 +54,7 @@ void sub_0000000140917400(unsigned char nArg1, D2StatListExStrc* pArg2, int nArg
         break;
     default:
     {
-        Object_140917400_1* pLocal2 = (Object_140917400_1*)DataTablesGetItemStatCost(nArg1, nLocal1);
+        Object_140917400_1* pLocal2 = (Object_140917400_1*)((void*)DataTablesGetItemStatCost(nArg1, nLocal1));
         if (!pLocal2)
         {
             break;

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct UNIT;
@@ -8,12 +11,8 @@ struct D2SkillsTxt
     short an140[1];                         // 0x140
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014061BCA0(void*, int, int, int, int, int, int, int, int);   // 0x000000014061BCA0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 
 // 0x00000001408A88F0

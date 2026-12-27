@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -31,7 +33,6 @@ struct Object_1409D4120_1
     unsigned short n00;                 // 0x00
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
@@ -41,7 +42,6 @@ void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
 void* sub_00000001409DD990(D2UnitStrc*, int, int);   // 0x00000001409DD990
 void* sub_00000001409E4400(Object_1409E4400*, Object_1409E4400_1*);   // 0x00000001409E4400
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int sub_0000000140AE7590(unsigned char, void*, unsigned int, int, int);   // 0x0000000140AE7590
 
 // 0x00000001409D4120

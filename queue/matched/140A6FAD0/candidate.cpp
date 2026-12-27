@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -34,8 +36,7 @@ struct Object_140A6FAD0_3
 };
 
 extern char gtDefaultGrid[];   // 0x00000001499A4C20
-// iblis: differs only its bytes are used here
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
+// iblis: differs the types here are placeholders, and the code is the same
 int ITEMSIsA(UNIT*, int);   // 0x0000000140A411A0
 void* ItemGetInvDataEx(UNIT*, void*, int);   // 0x0000000140A73050
 void* sInventoryGetGrid(Object_140A74310*, Object_140A74310_1*, Object_140A74310_3*);   // 0x0000000140A74310

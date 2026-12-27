@@ -1,6 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -33,13 +34,8 @@ struct Interface_140A55890
     virtual void vf0(void*);
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 unsigned char sub_0000000140A3F330(UNIT*);   // 0x0000000140A3F330
 int sub_0000000140A40370(UNIT*);   // 0x0000000140A40370
@@ -113,7 +109,7 @@ void sub_0000000140A55890(void* pArg1, void* pArg2, int nArg3, void* pArg4)
     }
     if (ptItemStats->n13A && ptItemStats->bQuestDifficulty)
     {
-        Object_140A55890_2* ptStatsDesc = (Object_140A55890_2*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 356);
+        Object_140A55890_2* ptStatsDesc = (Object_140A55890_2*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 356));
 #line 8032 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
         D2_ASSERT_TEXT(ptStatsDesc, "ptStatsDesc");
         int nLocal9 = StatsGetCurrentStat((UNIT*)pArg1, 356, 0);

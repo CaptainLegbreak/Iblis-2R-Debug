@@ -1,15 +1,15 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 typedef int (*Fn_1409A2930)(bool, void*, void*);
 struct ROOM;
 struct UNIT;
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_000000014041DF40(int);   // 0x000000014041DF40
 void DUNGEON_GetAdjacentRoomsListFromRoom(ROOM*, ROOM***, int*);   // 0x000000014090BA80
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 int sub_00000001409A33D0(void*, int, int, int);   // 0x00000001409A33D0
 int sub_00000001409A34E0(UNIT*, int);   // 0x00000001409A34E0

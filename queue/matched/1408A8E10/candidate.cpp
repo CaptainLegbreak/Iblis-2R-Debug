@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // An assert whose text uses names this unit does not have: the text is given beside the condition.
 #define D2_ASSERT_TEXT(expr, text) \
@@ -24,10 +26,6 @@ struct Record_1400C5F30
     int an5C[1];                            // 0x5C
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void* sub_000000014061BCA0(void*, int, int, int, int, int, int, int, int);   // 0x000000014061BCA0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int sub_0000000140704960(UNIT*, int*, int*);   // 0x0000000140704960
@@ -35,7 +33,6 @@ void* sub_0000000140705260(UNIT*, int, int, int, int);   // 0x0000000140705260
 int sub_00000001409A27E0(void*, int, int);   // 0x00000001409A27E0
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409E8B00(void*, unsigned char);   // 0x00000001409E8B00
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void sub_00000001409F4060(UNIT*, int);   // 0x00000001409F4060
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
@@ -59,7 +56,7 @@ int sub_00000001408A8E10(UNIT* pArg1, int nArg2, int nArg3)
     int nMissile = pLocal1->an140[1];
 #line 527 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsEMon.cpp"
     D2_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ver));
-    Record_1400C5F30* pLocal2 = sub_00000001403A81B0(ver, nMissile);
+    Record_1400C5F30* pLocal2 = ((Record_1400C5F30*)DataTables_GetMissileTxt(ver, nMissile));
     if (!pLocal2)
         return 0;
     int nLocal3;
@@ -100,7 +97,7 @@ int sub_00000001408A8E10(UNIT* pArg1, int nArg2, int nArg3)
         UNIT* pLocal20 = (UNIT*)sub_0000000140705260(pArg1, nMissile, nArg2, nArg3, GetUnitCastId(pArg1));
         if (!pLocal20)
             return 0;
-        int nLocal21 = sub_0000000140AE7590(ver, (UNIT*)pArg1, pLocal1->an190[0], nArg2, nArg3);
+        int nLocal21 = sub_0000000140AE7590(ver, pArg1, pLocal1->an190[0], nArg2, nArg3);
         if (nLocal21 > 0)
             sub_00000001409F9A70(pLocal20, nLocal21);
         int nLocal22 = sub_0000000140AF0490(pLocal20);

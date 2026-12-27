@@ -1,6 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 
+#include "D2Common/CmnAccess.h"
+
 struct Object_1403916E0_1;
 struct Object_14088DC80_2;
 struct Object_14088DC80_3;
@@ -80,8 +82,6 @@ struct Interface_1408BF0E0
 };
 
 void* sub_00000001403916E0(Object_1403916E0_1*);   // 0x00000001403916E0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014088DC80(Object_14088DC80_2*, Object_14088DC80_3*);   // 0x000000014088DC80
 float sub_00000001408BEF50(void*, void*, float, float);   // 0x00000001408BEF50
 float sub_00000001408BF020(Object_1408BF020*, float, float);   // 0x00000001408BF020

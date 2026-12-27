@@ -1,3 +1,6 @@
+// iblis: std:c++17
+#include "D2Common/CmnAccess.h"
+
 struct D2SkillsTxt
 {
     char _unk0x00[0x228];
@@ -6,7 +9,6 @@ struct D2SkillsTxt
     short n22C;                         // 0x22C
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 
 // 0x00000001409D69B0
 int SKILLS_GetManaCosts(unsigned char nArg1, int nArg2, int nArg3)

@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct Object_140388C40_1;
@@ -23,9 +26,7 @@ struct D2DynamicPathStrc
 #pragma pack(pop)
 
 void* sub_0000000140388C40(Object_140388C40_1*, Object_140388C40_2*);   // 0x0000000140388C40
-void sub_0000000140391BE0(UNIT*, Object_140391BE0*);   // 0x0000000140391BE0
 float sub_0000000140508DE0(Object_140508DE0*, Object_140508DE0_1*);   // 0x0000000140508DE0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 int sub_00000001409F68C0(UNIT*);   // 0x00000001409F68C0
 
@@ -38,9 +39,9 @@ int sub_00000001409F6A00(void* pArg1, void* pArg2)
         if (sub_00000001409F68C0((UNIT*)pArg2))
         {
             void* pLocal2;
-            sub_0000000140391BE0((UNIT*)pArg1, (Object_140391BE0*)(&pLocal2));
+            sub_0000000140391BE0((UNIT*)pArg1, (D2ScreenPosStrc*)((Object_140391BE0*)(&pLocal2)));
             void* pLocal3;
-            sub_0000000140391BE0((UNIT*)pArg2, (Object_140391BE0*)(&pLocal3));
+            sub_0000000140391BE0((UNIT*)pArg2, (D2ScreenPosStrc*)((Object_140391BE0*)(&pLocal3)));
             void* pLocal4 = sub_0000000140388C40((Object_140388C40_1*)(&pLocal3), (Object_140388C40_2*)(&pLocal2));
             D2DynamicPathStrc* pLocal5 = (D2DynamicPathStrc*)sub_00000001409F41F0((UNIT*)pArg2);
             Object_1409F6A00 tLocal6;

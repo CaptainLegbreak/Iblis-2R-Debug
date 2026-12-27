@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2ItemsTxt;
 struct Object_140A77670;
@@ -25,18 +28,16 @@ struct D2ItemsTxt
     unsigned char n1B4;                     // 0x1B4
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-void* DATATBLS_GetMonStatsTxtRecord(unsigned char, int);   // 0x00000001403A85A0
-D2ItemsTxt* DATATBLS_GetItemsTxtRecord(unsigned char, int);   // 0x000000014095E020
+D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 void* sub_0000000140A8D100(unsigned char, int);   // 0x0000000140A8D100
 
 // 0x0000000140A77670
 bool sub_0000000140A77670(unsigned char nArg1, int nArg2, int nArg3)
 {
-    D2ItemsTxt* pLocal1 = DATATBLS_GetItemsTxtRecord(nArg1, nArg3);
+    D2ItemsTxt* pLocal1 = DataTables_GetItemsTxt(nArg1, nArg3);
     if (!pLocal1)
         return false;
-    Object_140A77670* pLocal2 = (Object_140A77670*)DATATBLS_GetMonStatsTxtRecord(nArg1, nArg2);
+    Object_140A77670* pLocal2 = (Object_140A77670*)((void*)DATATBLS_GetMonStatsTxtRecord(nArg1, nArg2));
     if (!pLocal2 || !(pLocal2->an3C[1] & gdwBitMasks[1]))
         return false;
     Object_140A77670_1* pLocal3 = (Object_140A77670_1*)sub_0000000140A8D100(nArg1, nArg2);

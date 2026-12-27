@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct UNIT;
@@ -36,9 +39,7 @@ struct Object_140A4CBA0_5
     int n00;                            // 0x00
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_0000000140916770(UNIT*, int, void*, int);   // 0x0000000140916770
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int sub_0000000140A47580(UNIT*);   // 0x0000000140A47580
 
 // 0x0000000140A4CBA0

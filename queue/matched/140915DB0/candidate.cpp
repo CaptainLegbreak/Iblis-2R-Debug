@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_140915DB0;
 struct Object_140915DB0_1;
@@ -51,7 +54,6 @@ struct Object_1409179A0_1
     unsigned short an54[1];                 // 0x54
 };
 
-void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 void* sub_00000001409176B0(D2StatListExStrc*);   // 0x00000001409176B0
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409179A0(D2StatListExStrc*, int, int, Object_1409179A0_1*, void*);   // 0x00000001409179A0
@@ -60,7 +62,6 @@ int sub_0000000140917ED0(void*, int);   // 0x0000000140917ED0
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409226C0(void*);   // 0x00000001409226C0
 void* sub_0000000140922970(void*);   // 0x0000000140922970
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 
 // 0x0000000140915DB0
 void sub_0000000140915DB0(UNIT* pArg1, D2StatListExStrc* pArg2)
@@ -76,7 +77,7 @@ void sub_0000000140915DB0(UNIT* pArg1, D2StatListExStrc* pArg2)
     for (Object_140915DB0* pLocal8 = (Object_140915DB0*)sub_0000000140922970(pLocal6); pLocal7 != pLocal8; ++pLocal7)
     {
         Object_140915DB0* pLocal10 = pLocal7;
-        Object_140915DB0_2* pLocal11 = (Object_140915DB0_2*)DataTablesGetItemStatCost(nLocal5, pLocal10->n00 >> 16 & 0xFFFF);
+        Object_140915DB0_2* pLocal11 = (Object_140915DB0_2*)((void*)DataTablesGetItemStatCost(nLocal5, pLocal10->n00 >> 16 & 0xFFFF));
         if (pLocal11 && pLocal11->n4F)
         {
             tLocal9.an00[nLocal4] = pLocal10->n00;
@@ -85,7 +86,7 @@ void sub_0000000140915DB0(UNIT* pArg1, D2StatListExStrc* pArg2)
     }
     for (int nLocal12 = 0; nLocal12 < nLocal4; ++nLocal12)
     {
-        Object_1409179A0_1* pLocal13 = (Object_1409179A0_1*)DataTablesGetItemStatCost(nLocal5, tLocal9.an00[nLocal12] >> 16 & 0xFFFF);
+        Object_1409179A0_1* pLocal13 = (Object_1409179A0_1*)((void*)DataTablesGetItemStatCost(nLocal5, tLocal9.an00[nLocal12] >> 16 & 0xFFFF));
         if (pLocal13 && (pLocal13->n4D || pLocal13->n4E))
         {
             int nLocal14 = sub_0000000140917ED0(pLocal2, tLocal9.an00[nLocal12]);

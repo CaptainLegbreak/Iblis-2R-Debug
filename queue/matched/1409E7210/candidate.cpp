@@ -1,6 +1,7 @@
 // iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include <new>
+#include "D2Common/CmnAccess.h"
 
 struct D2DynamicPathStrc;
 struct D2UnitStrc;
@@ -149,9 +150,7 @@ struct PathTrail
 extern char g_0000000149E91440[];   // 0x0000000149E91440
 extern char g_0000000149E914E0[];   // 0x0000000149E914E0
 void* operator new(unsigned long long, void*) noexcept;   // 0x0000000140335550
-// iblis: differs the records it takes are written out in this unit
-short sub_00000001403A8E10(unsigned char, int);   // 0x00000001403A8E10
-int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409D15D0(int*, int*);   // 0x00000001409D15D0
 int sub_00000001409E9480(D2DynamicPathStrc*, int);   // 0x00000001409E9480
 // iblis: differs the types here are placeholders, and the code is the same
@@ -161,8 +160,6 @@ int sub_00000001409EAE00();   // 0x00000001409EAE00
 int sub_00000001409EEF60(UNIT*);   // 0x00000001409EEF60
 void* sub_00000001409F2F30(void*);   // 0x00000001409F2F30
 void* sub_00000001409F2F90(void*);   // 0x00000001409F2F90
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void UNITS_SetDynamicPath(D2UnitStrc*, D2DynamicPathStrc*);   // 0x00000001409F4280
 int GetCachedSizeX(UNIT*);   // 0x00000001409F6FB0
 int sub_0000000140A81540(void*, void*);   // 0x0000000140A81540

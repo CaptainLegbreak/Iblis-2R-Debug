@@ -1,7 +1,9 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstdlib>
 #include "D2HaltAssert.h"
 #include "D2R/Drlg.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct Object_14090E210;
@@ -50,7 +52,6 @@ struct Object_1409A6BA0_1
     int n1C;                                // 0x1C
 };
 
-unsigned int SEED_RollRandomNumber(D2SeedStrc*);   // 0x00000001403A9280
 void* sub_000000014090E210(Object_14090E210*, void*, void*, void*, int, int);   // 0x000000014090E210
 bool sub_00000001409AC8F0(void*);   // 0x00000001409AC8F0
 void sub_00000001409D1630(int*, int*);   // 0x00000001409D1630

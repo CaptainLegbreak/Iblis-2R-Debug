@@ -1,6 +1,7 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -99,10 +100,6 @@ struct Interface_140A55E60
 };
 
 extern char g_0000000145CDE800[];   // 0x0000000145CDE800
-int sub_0000000140382210(void*);   // 0x0000000140382210
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 int sub_000000014065C780(void*);   // 0x000000014065C780
 void* sub_000000014068A280(void*);   // 0x000000014068A280
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
@@ -114,8 +111,6 @@ int StatsGetStatsInList(void*, Object_1409156D0_2*, int);   // 0x00000001409156D
 int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
 D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 void* sub_000000014095E160(unsigned char);   // 0x000000014095E160
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 int UnitGetDwGameVersion(UNIT*);   // 0x00000001409F4D90
 unsigned char sub_0000000140A3F330(UNIT*);   // 0x0000000140A3F330
@@ -390,16 +385,16 @@ void ITEMS_SerializeItemComplete(void* pArg1, void* pArg2, int nArg3, int nArg4,
     Object_140A55E60_6* pLocal20;
     if (ITEMSIsA((UNIT*)pArg1, 50))
     {
-        pLocal20 = (Object_140A55E60_6*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 31);
+        pLocal20 = (Object_140A55E60_6*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 31));
         void* pLocal21 = (void*)(unsigned long long)(unsigned int)pLocal20->a15[0];
         unsigned int nLocal22 = STATLIST_GetUnitBaseStat((UNIT*)pArg1, 31, 0) + pLocal20->a18[0];
         sub_0000000140A55100(pArg2, nLocal22, pLocal21, (void*)"D2Common/ITEMS/Items.cpp(8277u)", 0);
-        pLocal20 = (Object_140A55E60_6*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 73);
+        pLocal20 = (Object_140A55E60_6*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 73));
         int nLocal23 = STATLIST_GetUnitBaseStat((UNIT*)pArg1, 73, 0);
         sub_0000000140A55100(pArg2, (nLocal23 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8280u)", 0);
         if (nLocal23)
         {
-            pLocal20 = (Object_140A55E60_6*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 72);
+            pLocal20 = (Object_140A55E60_6*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 72));
             void* pLocal24 = (void*)(unsigned long long)(unsigned int)pLocal20->a15[0];
             unsigned int nLocal25 = StatsGetCurrentStat((UNIT*)pArg1, 72, 0) + pLocal20->a18[0];
             sub_0000000140A55100(pArg2, nLocal25, pLocal24, (void*)"D2Common/ITEMS/Items.cpp(8284u)", 0);
@@ -409,12 +404,12 @@ void ITEMS_SerializeItemComplete(void* pArg1, void* pArg2, int nArg3, int nArg4,
     {
         if (ITEMSIsA((UNIT*)pArg1, 45))
         {
-            pLocal20 = (Object_140A55E60_6*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 73);
+            pLocal20 = (Object_140A55E60_6*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 73));
             int nLocal26 = STATLIST_GetUnitBaseStat((UNIT*)pArg1, 73, 0);
             sub_0000000140A55100(pArg2, (nLocal26 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8291u)", 0);
             if (nLocal26)
             {
-                pLocal20 = (Object_140A55E60_6*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 72);
+                pLocal20 = (Object_140A55E60_6*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 72));
                 void* pLocal27 = (void*)(unsigned long long)(unsigned int)pLocal20->a15[0];
                 unsigned int nLocal28 = StatsGetCurrentStat((UNIT*)pArg1, 72, 0) + pLocal20->a18[0];
                 sub_0000000140A55100(pArg2, nLocal28, pLocal27, (void*)"D2Common/ITEMS/Items.cpp(8295u)", 0);
@@ -439,7 +434,7 @@ void ITEMS_SerializeItemComplete(void* pArg1, void* pArg2, int nArg3, int nArg4,
     }
     if (sub_0000000140A40370((UNIT*)pArg1) & 0x800 && (nArg3 || sub_0000000140A40370((UNIT*)pArg1) & 16))
     {
-        pLocal20 = (Object_140A55E60_6*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 194);
+        pLocal20 = (Object_140A55E60_6*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 194));
         void* pLocal29 = (void*)(unsigned long long)(unsigned int)pLocal20->a15[0];
         unsigned int nLocal30 = STATLIST_GetUnitBaseStat((UNIT*)pArg1, 194, 0);
         sub_0000000140A55100(pArg2, nLocal30, pLocal29, (void*)"D2Common/ITEMS/Items.cpp(8319u)", 0);
@@ -462,7 +457,7 @@ void ITEMS_SerializeItemComplete(void* pArg1, void* pArg2, int nArg3, int nArg4,
                 if (pLocal34)
                 {
                     nLocal32 += 1 << nLocal33;
-                    nLocal31 = sub_0000000140382210((void*)(nLocal33 + 1));
+                    nLocal31 = sub_0000000140382210((unsigned long long)((void*)(nLocal33 + 1)));
                 }
             }
             sub_0000000140A55100(pArg2, nLocal32, (void*)5, (void*)"D2Common/ITEMS/Items.cpp(8344u)", 0);
@@ -505,7 +500,7 @@ void ITEMS_SerializeItemComplete(void* pArg1, void* pArg2, int nArg3, int nArg4,
                 {
                     int nLocal40 = tLocal38[nLocal39].n00 >> 16 & 0xFFFF;
                     unsigned short nLocal41 = (unsigned short)(tLocal38[nLocal39].n00 & 0xFFFF);
-                    pLocal20 = (Object_140A55E60_6*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), nLocal40);
+                    pLocal20 = (Object_140A55E60_6*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), nLocal40));
                     if (!pLocal20->a15[0])
                     {
                         continue;
@@ -526,7 +521,7 @@ void ITEMS_SerializeItemComplete(void* pArg1, void* pArg2, int nArg3, int nArg4,
                     {
                         sub_0000000140A55100(pArg2, (nLocal42 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8410u)", 0);
                         nLocal40 = 18;
-                        pLocal20 = (Object_140A55E60_6*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 18);
+                        pLocal20 = (Object_140A55E60_6*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 18));
                         nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (D2StatListStrc*)pLocal34, nLocal40, 0);
                         tLocal44[nLocal40] = nLocal42;
                         sub_0000000140A55100(pArg2, (nLocal42 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8415u)", 0);
@@ -536,7 +531,7 @@ void ITEMS_SerializeItemComplete(void* pArg1, void* pArg2, int nArg3, int nArg4,
                     {
                         sub_0000000140A55100(pArg2, (nLocal42 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8418u)", 0);
                         nLocal40 = 49;
-                        pLocal20 = (Object_140A55E60_6*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 49);
+                        pLocal20 = (Object_140A55E60_6*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 49));
                         nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (D2StatListStrc*)pLocal34, nLocal40, 0);
                         tLocal44[nLocal40] = nLocal42;
                         sub_0000000140A55100(pArg2, (nLocal42 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8423u)", 0);
@@ -546,7 +541,7 @@ void ITEMS_SerializeItemComplete(void* pArg1, void* pArg2, int nArg3, int nArg4,
                     {
                         sub_0000000140A55100(pArg2, (nLocal42 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8426u)", 0);
                         nLocal40 = 51;
-                        pLocal20 = (Object_140A55E60_6*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 51);
+                        pLocal20 = (Object_140A55E60_6*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 51));
                         nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (D2StatListStrc*)pLocal34, nLocal40, 0);
                         tLocal44[nLocal40] = nLocal42;
                         sub_0000000140A55100(pArg2, (nLocal42 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8431u)", 0);
@@ -556,7 +551,7 @@ void ITEMS_SerializeItemComplete(void* pArg1, void* pArg2, int nArg3, int nArg4,
                     {
                         sub_0000000140A55100(pArg2, (nLocal42 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8434u)", 0);
                         nLocal40 = 53;
-                        pLocal20 = (Object_140A55E60_6*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 53);
+                        pLocal20 = (Object_140A55E60_6*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 53));
                         nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (D2StatListStrc*)pLocal34, nLocal40, 0);
                         tLocal44[nLocal40] = nLocal42;
                         sub_0000000140A55100(pArg2, (nLocal42 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8439u)", 0);
@@ -566,12 +561,12 @@ void ITEMS_SerializeItemComplete(void* pArg1, void* pArg2, int nArg3, int nArg4,
                     {
                         sub_0000000140A55100(pArg2, (nLocal42 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8442u)", 0);
                         nLocal40 = 55;
-                        pLocal20 = (Object_140A55E60_6*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 55);
+                        pLocal20 = (Object_140A55E60_6*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 55));
                         nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (D2StatListStrc*)pLocal34, nLocal40, 0);
                         tLocal44[nLocal40] = nLocal42;
                         sub_0000000140A55100(pArg2, (nLocal42 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8447u)", 0);
                         nLocal40 = 56;
-                        pLocal20 = (Object_140A55E60_6*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 56);
+                        pLocal20 = (Object_140A55E60_6*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 56));
                         nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (D2StatListStrc*)pLocal34, nLocal40, 0);
                         tLocal44[nLocal40] = nLocal42;
                         sub_0000000140A55100(pArg2, (nLocal42 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8452u)", 0);
@@ -581,12 +576,12 @@ void ITEMS_SerializeItemComplete(void* pArg1, void* pArg2, int nArg3, int nArg4,
                     {
                         sub_0000000140A55100(pArg2, (nLocal42 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8455u)", 0);
                         nLocal40 = 58;
-                        pLocal20 = (Object_140A55E60_6*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 58);
+                        pLocal20 = (Object_140A55E60_6*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 58));
                         nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (D2StatListStrc*)pLocal34, nLocal40, 0);
                         tLocal44[nLocal40] = nLocal42;
                         sub_0000000140A55100(pArg2, (nLocal42 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8460u)", 0);
                         nLocal40 = 59;
-                        pLocal20 = (Object_140A55E60_6*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 59);
+                        pLocal20 = (Object_140A55E60_6*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 59));
                         nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (D2StatListStrc*)pLocal34, nLocal40, 0);
                         tLocal44[nLocal40] = nLocal42;
                         sub_0000000140A55100(pArg2, (nLocal42 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8465u)", 0);

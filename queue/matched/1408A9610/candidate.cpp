@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillStrc;
 struct UNIT;
@@ -10,9 +13,8 @@ struct Object_1408A9610
     int n28;                            // 0x28
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* UnitGetEnemy(UNIT*);   // 0x000000014039EF70
+// iblis: differs the types here are placeholders, and the code is the same
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 
 // 0x00000001408A9610

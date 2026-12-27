@@ -1,10 +1,11 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2InventoryStrc;
 struct UNIT;
 
-void* sub_000000014040F000(unsigned char, int);   // 0x000000014040F000
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int sub_0000000140A3F7E0(UNIT*);   // 0x0000000140A3F7E0
 int ITEMSDataTestFlagsDebug(UNIT*, int, int, void*);   // 0x0000000140A40170
 int sub_0000000140A40920(UNIT*);   // 0x0000000140A40920
@@ -31,7 +32,7 @@ void* sub_00000001408B4EF0(D2InventoryStrc* pArg1, int nArg2)
                 {
                     int nLocal5 = sub_0000000140A40920(pLocal2);
                     unsigned char nLocal6 = UnitGetGameVersion((UNIT const*)pLocal2);
-                    short* pLocal7 = (short*)sub_000000014040F000(nLocal6, nLocal5);
+                    short* pLocal7 = (short*)((void*)sub_000000014040F000(nLocal6, nLocal5));
                     if (pLocal7 && *pLocal7 == nArg2)
                         return pLocal2;
                 }

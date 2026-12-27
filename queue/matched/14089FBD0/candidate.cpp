@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct Object_14057F5D0;
@@ -28,10 +31,9 @@ struct Object_14089FBD0_1
     void* _unk0x48[11];
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the object is seen here through a placeholder type of this unit
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
@@ -58,8 +60,8 @@ void SKILLDESC_MissileScatter(void* pArg1, int nArg2, int nArg3, int nArg4, int 
     int nLocal8 = 0;
     for (; nLocal8 < nLocal4; ++nLocal8)
     {
-        int nLocal9 = nArg6 - sub_0000000140491090(pLocal1, nLocal5);
-        int nLocal10 = nArg6 - sub_0000000140491090(pLocal1, nLocal5);
+        int nLocal9 = nArg6 - sub_0000000140491090((D2SeedStrc*)pLocal1, nLocal5);
+        int nLocal10 = nArg6 - sub_0000000140491090((D2SeedStrc*)pLocal1, nLocal5);
         if (nLocal9 * nLocal9 + nLocal10 * nLocal10 <= nLocal3)
         {
             tLocal6.n24 = nArg4 + nLocal9;

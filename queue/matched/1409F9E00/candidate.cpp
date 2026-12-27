@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 enum
 {
@@ -24,10 +26,7 @@ struct D2SkillsTxt
 };
 
 extern Object_1409F9E00 g_0000000145CD3370[];   // 0x0000000145CD3370
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 void* sub_0000000140A00690(int, int);   // 0x0000000140A00690
 

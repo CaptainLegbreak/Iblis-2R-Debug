@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 enum class Byte : unsigned char {};
 struct D2SkillListStrc;
@@ -46,14 +49,11 @@ struct D2SkillListStrc
 
 extern char g_0000000149E91180[];   // 0x0000000149E91180
 void* sub_00000001403361E0(void*, void*);   // 0x00000001403361E0
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void sub_00000001409D52D0(UNIT*, int, int);   // 0x00000001409D52D0
 void sub_00000001409D53C0(UNIT*, int, int);   // 0x00000001409D53C0
 int sub_00000001409D54B0(void*, void*, int);   // 0x00000001409D54B0
 void* sub_00000001409E2E40(void*);   // 0x00000001409E2E40
 void sub_00000001409E5F20(void*, void*);   // 0x00000001409E5F20
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2SkillListStrc* UNITS_GetSkillList(UNIT*);   // 0x00000001409F5D10
 
 // 0x00000001409DE080

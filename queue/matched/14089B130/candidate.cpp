@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 enum class Byte : unsigned char {};
 struct D2SkillsTxt;
@@ -30,14 +32,11 @@ struct D2SkillsTxt
     short an140[1];                         // 0x140
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
+// iblis: differs the types here are placeholders, and the code is the same
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 void* sub_000000014089B800(UNIT*);   // 0x000000014089B800
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 
 // 0x000000014089B130
 int sub_000000014089B130(UNIT* pArg1, int nArg2, int nArg3)
@@ -49,7 +48,7 @@ int sub_000000014089B130(UNIT* pArg1, int nArg2, int nArg3)
     UNIT* pLocal3 = (UNIT*)sub_000000014089B800(pArg1);
     if (!pLocal3)
         return 0;
-    Object_14089B130* pLocal4 = (Object_14089B130*)sub_00000001403A83B0(nLocal1, UnitGetClassEx(pLocal3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsNec.cpp", 637));
+    Object_14089B130* pLocal4 = (Object_14089B130*)((void*)sub_00000001403A83B0(nLocal1, UnitGetClassEx(pLocal3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsNec.cpp", 637)));
     if (!pLocal4)
         return 0;
     int nLocal5 = pLocal2->an140[0];

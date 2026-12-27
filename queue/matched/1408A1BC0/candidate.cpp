@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct UNIT;
@@ -17,14 +20,12 @@ struct D2SkillsTxt
     int an190[1];                           // 0x190
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* sub_0000000140502C70(void*, void*, void*);   // 0x0000000140502C70
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014072EB70(void*, int, int);   // 0x000000014072EB70
 void sub_00000001408A2D60(void*, int);   // 0x00000001408A2D60
 void sub_00000001408A6A40(void*, void*);   // 0x00000001408A6A40
 void* sub_00000001408A6BF0(void*);   // 0x00000001408A6BF0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void* sub_0000000140A2E750();   // 0x0000000140A2E750
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
@@ -37,10 +38,10 @@ int sub_00000001408A1BC0(UNIT* pArg1, int nArg2, int nArg3)
     D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
     if (pLocal2)
     {
-        int nLocal3 = COMPOSITIsRangedAttack(pArg1) ? 0 : sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->an190[4], nArg2, nArg3);
+        int nLocal3 = COMPOSITIsRangedAttack(pArg1) ? 0 : sub_0000000140AE7590(nLocal1, pArg1, pLocal2->an190[4], nArg2, nArg3);
         if (nLocal3 > 0)
         {
-            int nLocal4 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->an16C[1], nArg2, nArg3);
+            int nLocal4 = sub_0000000140AE7590(nLocal1, pArg1, pLocal2->an16C[1], nArg2, nArg3);
             int nLocal5 = 0;
             int nLocal6 = nLocal3 - 1;
             int nLocal7 = *(int*)sub_0000000140502C70(&nLocal6, &nLocal5, &nLocal4);

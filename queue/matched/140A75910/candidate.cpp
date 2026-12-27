@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // An assert whose text uses names this unit does not have: the text is given beside the condition.
 #define D2_ASSERT_TEXT(expr, text) \
@@ -27,11 +29,10 @@ struct Object_140A75910
     char nInvPage;                          // 0x18
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void sub_0000000140A42040(void*, void*, void*, void*, int);   // 0x0000000140A42040
 // iblis: differs the function keeps 4 parameters
 void* ItemGetInvDataEx(void*, void*, int);   // 0x0000000140A73050
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140A75910
 void sub_0000000140A75910(Object_140A75910_1* pInventory, UNIT* pArg2, int page, int nArg4, int nArg5)

@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -19,10 +21,6 @@ struct Object_140912AB0
     unsigned char n35;                  // 0x35
 };
 
-void* sub_000000014038E4C0(unsigned char, int);   // 0x000000014038E4C0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
-void DebugTrace(char const*, ...);   // 0x0000000141962F20
 
 // 0x0000000140912AB0
 int sub_0000000140912AB0(void* hUnit, int nArg2)
@@ -31,7 +29,7 @@ int sub_0000000140912AB0(void* hUnit, int nArg2)
     D2_ASSERT_TEXT(hUnit, "hUnit");
     int nLocal1 = UnitGetClassEx((UNIT*)hUnit, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp", 0x897);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)hUnit);
-    Object_140912AB0* playerStats = (Object_140912AB0*)sub_000000014038E4C0(nLocal2, nLocal1);
+    Object_140912AB0* playerStats = (Object_140912AB0*)((void*)sub_000000014038E4C0(nLocal2, nLocal1));
     if (playerStats)
     {
         switch (nArg2)

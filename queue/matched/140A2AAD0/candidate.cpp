@@ -1,13 +1,14 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstdlib>
 #include "D2HaltAssert.h"
 #include "D2R/Drlg.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 
 extern char g_0000000149E91908[];   // 0x0000000149E91908
 void* sub_00000001403A6350(void*, int);   // 0x00000001403A6350
-unsigned int SEED_RollRandomNumber(D2SeedStrc*);   // 0x00000001403A9280
 void* sub_0000000140A2D5F0(void*);   // 0x0000000140A2D5F0
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
 void sub_0000000140B3C830(DRLG_ROOM*);   // 0x0000000140B3C830

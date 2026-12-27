@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct UNIT;
@@ -10,12 +13,11 @@ struct D2SkillsTxt
     short an166[1];                         // 0x166
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumOverlays(unsigned char);   // 0x0000000140506D40
 void sub_000000014053BCA0(void*, int, int, int, int, int, int);   // 0x000000014053BCA0
 int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014089C0B0
 int sub_000000014089C0B0(UNIT* pArg1, int nArg2, int nArg3)
@@ -29,7 +31,7 @@ int sub_000000014089C0B0(UNIT* pArg1, int nArg2, int nArg3)
     if (pLocal2->an166[0] < 0 || pLocal2->an166[0] >= DataTablesGetNumOverlays(nLocal1))
         return 0;
     int nLocal3 = pLocal2->an166[0];
-    if (pLocal2->an166[1] >= 0 && pLocal2->an166[1] < DataTablesGetNumOverlays(nLocal1) && StatsGetState(pArg1, pLocal2->nA0))
+    if (pLocal2->an166[1] >= 0 && pLocal2->an166[1] < DataTablesGetNumOverlays(nLocal1) && StatsGetState_1409D1C80(pArg1, pLocal2->nA0))
         nLocal3 = pLocal2->an166[1];
     sub_000000014053BCA0(pArg1, nLocal3, 2, 0, 0, 0, 0);
     return 1;

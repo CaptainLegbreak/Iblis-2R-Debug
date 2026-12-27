@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct UNIT;
@@ -26,12 +28,10 @@ struct D2SkillsTxt
     short an140[1];                         // 0x140
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140704960(UNIT*, int*, int*);   // 0x0000000140704960
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140AF10C0(void*, unsigned int);   // 0x0000000140AF10C0
@@ -55,7 +55,7 @@ int sub_000000014089E210(UNIT* pArg1, int nArg2, int nArg3)
     int nLocal6 = pLocal2->an140[1];
     if (nLocal6 < 0)
         return 0;
-    int nLocal7 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->dwAuraRangeCalc, nArg2, nArg3);
+    int nLocal7 = sub_0000000140AE7590(nLocal1, pArg1, pLocal2->dwAuraRangeCalc, nArg2, nArg3);
     Object_14057F5D0 tLocal8;
     sub_000000014057F5D0(&tLocal8);
     memset(&tLocal8, 0, 152);

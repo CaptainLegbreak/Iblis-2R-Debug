@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct UNIT;
@@ -8,13 +11,12 @@ struct D2SkillsTxt
     short nB4;                              // 0xB4
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
-void sub_00000001409D4120(void*, int, unsigned char);   // 0x00000001409D4120
+int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
+// iblis: differs the types here are placeholders, and the code is the same
+void SKILLS_RefreshSkill(void*, int, unsigned char);   // 0x00000001409D4120
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 int sub_00000001409E5DE0(unsigned char);   // 0x00000001409E5DE0
 short sub_00000001409E5E20(unsigned char, int);   // 0x00000001409E5E20
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 
 // 0x00000001409D4510
 void sub_00000001409D4510(UNIT* pArg1, unsigned char nArg2)
@@ -28,7 +30,7 @@ void sub_00000001409D4510(UNIT* pArg1, unsigned char nArg2)
         if (!pLocal5 || pLocal5->nB4 <= 0)
             continue;
         void* pLocal6 = sub_00000001409D4A80(pArg1, nLocal4, 0);
-        if (pLocal6 && StatsGetState(pArg1, pLocal5->nB4))
-            sub_00000001409D4120(pArg1, nLocal4, nArg2);
+        if (pLocal6 && StatsGetState_1409D1C80(pArg1, pLocal5->nB4))
+            SKILLS_RefreshSkill(pArg1, nLocal4, nArg2);
     }
 }

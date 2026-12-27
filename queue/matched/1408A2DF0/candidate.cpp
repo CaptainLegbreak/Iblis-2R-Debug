@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct Object_1408A2DF0_1;
@@ -14,8 +17,6 @@ struct D2SkillsTxt
 };
 
 int sub_000000014036B240();   // 0x000000014036B240
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014061A220(void*, int, int, int, int, int, int, int, int, int);   // 0x000000014061A220
 // iblis: differs this caller does not show the class behind the pointer
 int sub_0000000140704960(UNIT*, int*, int*);   // 0x0000000140704960

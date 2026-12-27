@@ -1,5 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -75,13 +78,7 @@ struct Object_14089A7F0_7
     float f00;                          // 0x00
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* UnitGetEnemy(void*);   // 0x000000014039EF70
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-void* sub_00000001403A83B0(unsigned char, int);   // 0x00000001403A83B0
-void* sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
-// iblis: differs the caller takes 8 bytes
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_0000000140601530(int, UNIT*, int, int, unsigned char);   // 0x0000000140601530
 void* sub_000000014061AB90(Object_14061AB90*, unsigned int);   // 0x000000014061AB90
@@ -89,7 +86,6 @@ int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 void sub_00000001407074A0(void*, Object_1407074A0*, int, int, Object_1407074A0_1*, void*);   // 0x00000001407074A0
 void* sub_000000014089BF00(void*);   // 0x000000014089BF00
 void* sub_000000014089BF10(void*);   // 0x000000014089BF10
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 void* sub_0000000140AF7D60(UNIT*);   // 0x0000000140AF7D60
@@ -115,7 +111,7 @@ int sub_000000014089A7F0(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5
     {
         return 0;
     }
-    Object_14089A7F0_2* pLocal4 = (Object_14089A7F0_2*)sub_00000001403A83B0(nLocal1, nArg6);
+    Object_14089A7F0_2* pLocal4 = (Object_14089A7F0_2*)((void*)sub_00000001403A83B0(nLocal1, nArg6));
     if (!pLocal4)
     {
         return 0;
@@ -127,15 +123,15 @@ int sub_000000014089A7F0(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5
     tLocal5.n00 = 0x2021;
     tLocal5.p08 = pArg1;
     tLocal5.p10 = pArg1;
-    tLocal5.n2C = nArg4 + (int)(long long)sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), 3) - 1;
-    tLocal5.n30 = nArg5 + (int)(long long)sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), 3) - 1;
+    tLocal5.n2C = nArg4 + (int)(long long)((void*)sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), 3)) - 1;
+    tLocal5.n30 = nArg5 + (int)(long long)((void*)sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), 3)) - 1;
     tLocal5.n24 = nArg4;
     tLocal5.n28 = nArg5;
     tLocal5.n3C = nArg2;
     tLocal5.n40 = nArg3;
     tLocal5.n20 = nLocal3;
     Object_14089A7F0_3 tLocal8 = {};
-    Object_14089A7F0_4* pLocal6 = (Object_14089A7F0_4*)sub_00000001403A81B0(nLocal1, nLocal3);
+    Object_14089A7F0_4* pLocal6 = (Object_14089A7F0_4*)((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal1, nLocal3));
     if (pLocal4->a04[1] & ((int*)gdwBitMasks)[2])
     {
         void* pLocal7 = sub_000000014089BF10(&tLocal8);

@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 enum
 {
@@ -22,10 +24,6 @@ struct Object_1409D5510
     unsigned char n33;                      // 0x33
 };
 
-void* DATATBLS_GetMonStatsTxtRecord(unsigned char, int);   // 0x00000001403A85A0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 
 // 0x00000001409D5510
 int sub_00000001409D5510(UNIT* hUnit, Object_1409D5510** hSkill)
@@ -51,7 +49,7 @@ int sub_00000001409D5510(UNIT* hUnit, Object_1409D5510** hSkill)
         int nLocal4 = (*pLocal1)->n00;
         if (nLocal4 == 199)
             return 0;
-        D2MonStatsTxt* pLocal5 = (D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(UnitGetGameVersion((UNIT const*)hUnit), nLocal2);
+        D2MonStatsTxt* pLocal5 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(UnitGetGameVersion((UNIT const*)hUnit), nLocal2));
         for (int nLocal6 = 0; nLocal6 < 8; ++nLocal6)
         {
             if (pLocal5->an1C4[nLocal6] == nLocal4)

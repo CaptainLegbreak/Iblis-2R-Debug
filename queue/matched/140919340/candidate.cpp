@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // An assert whose text uses names this unit does not have: the text is given beside the condition.
 #define D2_ASSERT_TEXT(expr, text) \
@@ -28,8 +30,6 @@ struct D2StatListExStrc
     D2StatListExStrc* p78;              // 0x78
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 int sub_0000000140917820(void*, int, int, void*, void*);   // 0x0000000140917820
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140917CF0(D2StatListExStrc*, int, int, UNIT*);   // 0x0000000140917CF0
@@ -42,7 +42,7 @@ void sub_0000000140919340(unsigned char nArg1, D2StatListExStrc* pArg2, int nArg
 {
     if (nArg4 == 0)
         return;
-    Object_140919340* ptData = (Object_140919340*)DataTablesGetItemStatCost(nArg1, nArg3 >> 16 & 0xFFFF);
+    Object_140919340* ptData = (Object_140919340*)((void*)DataTablesGetItemStatCost(nArg1, nArg3 >> 16 & 0xFFFF));
 #line 1043 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
     D2_ASSERT(ptData);
     if (!ptData)

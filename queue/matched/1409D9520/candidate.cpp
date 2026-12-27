@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -42,9 +44,7 @@ struct Object_1409D9520_2
 
 void* sub_0000000140388C40(Object_140388C40_1*, Object_140388C40_2*);   // 0x0000000140388C40
 void* sub_000000014038C210(void*, void*);   // 0x000000014038C210
-void sub_0000000140391BE0(UNIT*, Object_140391BE0*);   // 0x0000000140391BE0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014040E7A0(Object_14040E7A0_1*, float);   // 0x000000014040E7A0
 bool sub_00000001405349A0(void*);   // 0x00000001405349A0
 void* sub_0000000140534B10(Object_140534B10*);   // 0x0000000140534B10
@@ -52,7 +52,6 @@ int sub_00000001409A27E0(UNIT*, int, int);   // 0x00000001409A27E0
 int sub_00000001409D8330(int, int, int, int, void*, int);   // 0x00000001409D8330
 int SKILLS_IsPointOutsideTown(void*, int, int);   // 0x00000001409DFCC0
 int sub_00000001409E9F90(UNIT*);   // 0x00000001409E9F90
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int sub_00000001409F5770(void*);   // 0x00000001409F5770
 int sub_00000001409F57A0(void*);   // 0x00000001409F57A0
 int sub_00000001409F6A00(void*, void*);   // 0x00000001409F6A00
@@ -75,8 +74,8 @@ int SKILLS_CheckIfCanLeapTo(void* pArg1, void* pArg2, Object_1409D9520_1* pArg3,
         if (!UnitGetType((UNIT*)pArg1))
         {
             void* pLocal5;
-            sub_0000000140391BE0((UNIT*)pArg1, (Object_140391BE0*)(&pLocal5));
-            sub_0000000140391BE0((UNIT*)pArg2, (Object_140391BE0*)(&tLocal1.f08));
+            sub_0000000140391BE0((UNIT*)pArg1, (D2ScreenPosStrc*)((Object_140391BE0*)(&pLocal5)));
+            sub_0000000140391BE0((UNIT*)pArg2, (D2ScreenPosStrc*)((Object_140391BE0*)(&tLocal1.f08)));
             tLocal1.p00 = sub_0000000140388C40((Object_140388C40_1*)(&tLocal1.f08), (Object_140388C40_2*)(&pLocal5));
             if (!sub_00000001405349A0(&tLocal1))
             {

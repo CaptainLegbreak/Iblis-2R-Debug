@@ -1,5 +1,7 @@
+// iblis: std:c++17
+#include "D2Common/CmnAccess.h"
+
 struct D2SkillsTxt { unsigned char pad0[0x214]; short nRequiredLevel; };
-const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char, int); // 0x000000014038E5C0
 // 0x00000001409D63C0
 int SKILLS_GetLevelRequirementForCharges(unsigned char nDataSet, int nSkillId)
 {

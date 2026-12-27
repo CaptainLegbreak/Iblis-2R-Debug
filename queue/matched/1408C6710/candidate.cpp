@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2MonStatsTxt;
 struct Object_1408C6710_1;
@@ -19,16 +22,13 @@ struct D2MonStatsTxt
     short an1C4[1];                         // 0x1C4
 };
 
-void* DATATBLS_GetMonStatsTxtRecord(unsigned char, int);   // 0x00000001403A85A0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* DATATBLS_GetMonSoundsTxtRecordFromSoundId(unsigned char, int);   // 0x0000000140A8D580
 
 // 0x00000001408C6710
 int sub_00000001408C6710(UNIT* pArg1, int nArg2)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    D2MonStatsTxt* pLocal2 = (D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\MonSkill.cpp", 52));
+    D2MonStatsTxt* pLocal2 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\MonSkill.cpp", 52)));
     if (!pLocal2)
         return 0;
     Object_1408C6710_1* pLocal3 = (Object_1408C6710_1*)DATATBLS_GetMonSoundsTxtRecordFromSoundId(nLocal1, pLocal2->n48);

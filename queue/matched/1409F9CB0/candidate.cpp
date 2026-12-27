@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -20,9 +22,7 @@ struct Object_1409F9CB0_1
     int n04;                            // 0x04
 };
 
-int MonsterClassTestFlag(unsigned char, int, int);   // 0x000000014041E790
 int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 void* UNITS_GetMonModeAnimModulator(int, int);   // 0x0000000140A00690
 int sub_0000000140A006F0(void*, int);   // 0x0000000140A006F0

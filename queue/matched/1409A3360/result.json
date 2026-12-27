@@ -4,6 +4,12 @@
  "target": "sub_00000001409A3360",
  "problems": [],
  "functions_verified": [
+  "0x000000014049EAB0",
+  "0x000000014049EE30",
+  "0x000000014049F690",
+  "0x00000001404AB550",
+  "0x00000001404AB780",
+  "0x00000001404AC0E0",
   "0x00000001409A3360"
  ],
  "imports": {},
@@ -17,5 +23,24 @@
  "attempts": 3,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-25 11:50:04"
+ "verified": "2026-12-25 11:50:04",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2d-q7x4",
+   "verified": "2026-12-27 11:33:27",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x000000014049EAB0",
+    "0x000000014049EE30",
+    "0x000000014049F690",
+    "0x00000001404AB550",
+    "0x00000001404AB780",
+    "0x00000001404AC0E0",
+    "0x00000001409A3360"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

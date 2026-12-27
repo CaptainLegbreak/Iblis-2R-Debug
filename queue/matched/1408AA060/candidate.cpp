@@ -1,4 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 struct D2SeedStrc;
 struct Object_1408AA060;
@@ -30,19 +34,13 @@ struct Object_140AE6180
     int n3C;                                // 0x3C
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014048CC60(void*);   // 0x000000014048CC60
 void sub_000000014048CD00(void*);   // 0x000000014048CD00
 void* sub_000000014048D3C0(void*);   // 0x000000014048D3C0
 // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
-void* sub_000000014048D490(void*);   // 0x000000014048D490
-// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
-unsigned long long sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs eight bytes of the result are used here
+void* end(void*);   // 0x000000014048D490
 void* sub_000000014061BCA0(void*, int, int, int, int, int, int, int, int);   // 0x000000014061BCA0
 int sub_00000001408AC130(unsigned char, int, int);   // 0x00000001408AC130
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
@@ -76,7 +74,7 @@ int sub_00000001408AA060(UNIT* pArg1, int nArg2, int nArg3)
     sub_0000000140AE6180(nLocal1, &tLocal6);
     Object_140AE6180* pLocal7 = &tLocal6;
     UNIT** pLocal8 = (UNIT**)sub_000000014048D3C0(pLocal7);
-    for (UNIT** pLocal9 = (UNIT**)sub_000000014048D490(pLocal7); pLocal8 != pLocal9; ++pLocal8)
+    for (UNIT** pLocal9 = (UNIT**)end(pLocal7); pLocal8 != pLocal9; ++pLocal8)
     {
         UNIT* pLocal10 = *pLocal8;
         int nLocal11 = GetUnitCastId(pArg1);
@@ -86,7 +84,7 @@ int sub_00000001408AA060(UNIT* pArg1, int nArg2, int nArg3)
         if (pLocal14)
         {
             int nLocal15 = sub_0000000140AF0490(pLocal14);
-            nLocal15 = nLocal15 + (int)sub_0000000140491090(UNITS_GetSeed(pArg1), 20) - 10;
+            nLocal15 = nLocal15 + (int)((unsigned long long)sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg1)), 20)) - 10;
             sub_0000000140AF0330(pLocal14, nLocal15);
             sub_0000000140AF0560(pLocal14, nLocal15);
         }

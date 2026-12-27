@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "Fog/NarrowCast.h"
 
 // A check whose report gets a message and the variables it speaks of.
 #define BC_ASSERT_WITH(expr, text, message, report, ...) \
@@ -39,7 +41,6 @@ struct Object_140979960_3
 bool sub_000000014034D5C0(D2AssertSite*, const void*, const void*);   // 0x000000014034D5C0
 // iblis: differs the variables are handed on by their address
 bool bcIsStrNullOrEmpty(char*);   // 0x0000000140362310
-int sub_0000000140382210(void*);   // 0x0000000140382210
 void* sub_000000014085FA60(void*);   // 0x000000014085FA60
 void sub_000000014085FAD0(void*);   // 0x000000014085FAD0
 void sub_00000001408D5890(void*);   // 0x00000001408D5890
@@ -98,7 +99,7 @@ void sub_0000000140979960(void* pArg1, void* pArg2, void* pArg3, unsigned char n
         for (; (void*)nLocal13 < pLocal11; ++nLocal13)
         {
 #line 246 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnDTbls.h"
-            BC_ASSERT_WITH((!bcIsStrNullOrEmpty((char*)sub_00000001419D95A0(pArg3, sub_0000000140382210((void*)nLocal13), 1)) || !"Detected empty row in data table"), "!\"Detected empty row in data table\"", "filename\0index", sub_000000014034D5C0, &pArg1, &nLocal13);
+            BC_ASSERT_WITH((!bcIsStrNullOrEmpty((char*)sub_00000001419D95A0(pArg3, sub_0000000140382210((unsigned long long)((void*)nLocal13)), 1)) || !"Detected empty row in data table"), "!\"Detected empty row in data table\"", "filename\0index", sub_000000014034D5C0, &pArg1, &nLocal13);
         }
     }
 }

@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2StatListExStrc;
 struct Object_140911120;
@@ -54,8 +56,6 @@ struct D2StatListExStrc
     UNIT* pA0;                          // 0xA0
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 void sub_00000001409116E0(unsigned char, D2StatListExStrc*);   // 0x00000001409116E0
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409176B0(D2StatListExStrc*);   // 0x00000001409176B0
@@ -66,7 +66,6 @@ void sub_0000000140919340(unsigned char, D2StatListExStrc*, int, int, UNIT*);   
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409226C0(void*);   // 0x00000001409226C0
 void* sub_0000000140922970(void*);   // 0x0000000140922970
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2StatListExStrc* UNITS_GetStatListEx(UNIT*);   // 0x00000001409F4E40
 
 // 0x0000000140911120
@@ -121,7 +120,7 @@ void sub_0000000140911120(UNIT* hUnit, D2StatListExStrc* hStats, int nArg3)
         for (Object_140911120* pLocal10 = (Object_140911120*)sub_0000000140922970(pLocal8); pLocal9 != pLocal10; ++pLocal9)
         {
             Object_140911120* pLocal12 = pLocal9;
-            Object_140911120_2* pLocal13 = (Object_140911120_2*)DataTablesGetItemStatCost(nLocal5, pLocal12->n00 >> 16 & 0xFFFF);
+            Object_140911120_2* pLocal13 = (Object_140911120_2*)((void*)DataTablesGetItemStatCost(nLocal5, pLocal12->n00 >> 16 & 0xFFFF));
             if (pLocal13 && pLocal13->n4F)
             {
                 tLocal11.an00[nLocal7] = pLocal12->n00;
@@ -130,7 +129,7 @@ void sub_0000000140911120(UNIT* hUnit, D2StatListExStrc* hStats, int nArg3)
         }
         for (int nLocal14 = 0; nLocal14 < nLocal7; ++nLocal14)
         {
-            void* pLocal15 = DataTablesGetItemStatCost(nLocal5, tLocal11.an00[nLocal14] >> 16 & 0xFFFF);
+            void* pLocal15 = ((void*)DataTablesGetItemStatCost(nLocal5, tLocal11.an00[nLocal14] >> 16 & 0xFFFF));
             if (pLocal15)
                 sub_0000000140918E60(pLocal2, tLocal11.an00[nLocal14], pLocal15, nullptr);
         }
@@ -154,7 +153,7 @@ void sub_0000000140911120(UNIT* hUnit, D2StatListExStrc* hStats, int nArg3)
     for (Object_140911120_4* pLocal23 = (Object_140911120_4*)sub_0000000140922970(pLocal21); pLocal22 != pLocal23; ++pLocal22)
     {
         Object_140911120_4* pLocal24 = pLocal22;
-        Object_140911120_5* pLocal25 = (Object_140911120_5*)DataTablesGetItemStatCost(nLocal5, pLocal24->n00 >> 16 & 0xFFFF);
+        Object_140911120_5* pLocal25 = (Object_140911120_5*)((void*)DataTablesGetItemStatCost(nLocal5, pLocal24->n00 >> 16 & 0xFFFF));
         if (pLocal25 && !(pLocal25->an04[0] & gdwBitMasks[2]))
             sub_0000000140919340(nLocal5, (D2StatListExStrc*)pLocal1, pLocal24->n00, pLocal24->n04, pLocal4);
     }

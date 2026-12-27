@@ -1,6 +1,8 @@
 // iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 
+#include "D2Common/CmnRand.h"
+
 struct Buffer;
 struct D2SeedStrc;
 struct D2UIWidgetStrc;
@@ -96,13 +98,12 @@ extern char g_0000000149E8FF44[];   // 0x0000000149E8FF44
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 int sub_0000000140367E00();   // 0x0000000140367E00
 void* sub_000000014037A6E0(void*, void*);   // 0x000000014037A6E0
-void sub_00000001403965F0(void*);   // 0x00000001403965F0
+void clear(void*);   // 0x00000001403965F0
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 void* String_000000014005D040(void*, void*);   // 0x00000001403B6390
 unsigned char sub_00000001404032B0(int);   // 0x00000001404032B0
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 void* sub_0000000140536350();   // 0x0000000140536350
-void* sub_00000001407279C0(void*, unsigned char);   // 0x00000001407279C0
+void* Optional_1404B6510(void*, unsigned char);   // 0x00000001407279C0
 void sub_000000014088D060(D2UIWidgetStrc*);   // 0x000000014088D060
 void* sub_000000014088DBF0(Object_14088DBF0*);   // 0x000000014088DBF0
 void* sub_000000014088DC80(Object_14088DC80_2*, Object_14088DC80_3*);   // 0x000000014088DC80
@@ -146,7 +147,7 @@ void sub_00000001408B86F0(Object_1408B86F0_2* pArg1)
     {
         return;
     }
-    sub_00000001403965F0(&pArg1->n558);
+    clear(&pArg1->n558);
     if (sub_00000001408C26E0(&pArg1->n5D8))
     {
         void* pLocal4 = (void*)TIME_GetNanoseconds();
@@ -173,7 +174,7 @@ void sub_00000001408B86F0(Object_1408B86F0_2* pArg1)
         {
             char aLocal23[16];
             void* pLocal22 = aLocal23;
-            void* pLocal24 = sub_00000001407279C0(pLocal22, g_0000000145CA8A8B);
+            void* pLocal24 = Optional_1404B6510(pLocal22, g_0000000145CA8A8B);
             unsigned char nLocal25 = pArg1->n633;
             int nLocal26 = pArg1->n5C0;
             void* pLocal27 = pArg1->p5D0;

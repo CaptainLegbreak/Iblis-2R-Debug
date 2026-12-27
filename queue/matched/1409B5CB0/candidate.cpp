@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "Fog/NarrowCast.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -61,7 +63,6 @@ struct Object_1409B5CB0_4
 extern void* g_00000001499973B0;   // 0x00000001499973B0
 extern char g_0000000149E90FF0[];   // 0x0000000149E90FF0
 extern char g_0000000149E91010[];   // 0x0000000149E91010
-int sub_0000000140382210(void*);   // 0x0000000140382210
 int sub_00000001409B6540(char*);   // 0x00000001409B6540
 int sub_00000001409B65E0(char*);   // 0x00000001409B65E0
 void sub_00000001409BB6B0(void*, unsigned char, void*, void*);   // 0x00000001409BB6B0
@@ -72,6 +73,7 @@ void sub_00000001409CF4E0(void*, void*);   // 0x00000001409CF4E0
 void* sub_00000001409D11F0(void*);   // 0x00000001409D11F0
 void* sub_00000001409D1210(void*);   // 0x00000001409D1210
 void sub_0000000140A3EBC0(Object_140A3EBC0*);   // 0x0000000140A3EBC0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
 
 // 0x00000001409B5CB0
@@ -129,11 +131,11 @@ void DATATBLS_LoadAutomapTxt(unsigned char nArg1)
     for (; (void*)nLocal8 < sub_00000001409D1210(g_0000000149E90FF0); ++nLocal8)
     {
         int nLocal9 = ((Object_1409B5CB0_4*)sub_00000001409C4D00(g_0000000149E90FF0, (void*)nLocal8))->n00;
-        ((Object_1409B5CB0_3*)g_0000000149E91010)[nLocal9].n00 = sub_0000000140382210((void*)nLocal8);
+        ((Object_1409B5CB0_3*)g_0000000149E91010)[nLocal9].n00 = sub_0000000140382210((unsigned long long)((void*)nLocal8));
         while ((void*)(nLocal8 + 1) < sub_00000001409D1210(g_0000000149E90FF0) && nLocal9 == ((Object_1409B5CB0_4*)sub_00000001409C4D00(g_0000000149E90FF0, (void*)(nLocal8 + 1)))->n00)
         {
             ++nLocal8;
         }
-        ((Object_1409B5CB0_3*)g_0000000149E91010)[nLocal9].n04 = sub_0000000140382210((void*)(nLocal8 + 1));
+        ((Object_1409B5CB0_3*)g_0000000149E91010)[nLocal9].n04 = sub_0000000140382210((unsigned long long)((void*)(nLocal8 + 1)));
     }
 }

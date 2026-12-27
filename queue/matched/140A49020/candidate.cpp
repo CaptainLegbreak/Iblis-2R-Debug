@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2DataTablesStrc;
 struct D2InventoryStrc;
@@ -69,18 +72,12 @@ struct D2ItemsTxt
     unsigned char n152;                 // 0x152
 };
 
-void* sub_000000014040F000(unsigned char, int);   // 0x000000014040F000
-void* sub_000000014040F100(unsigned char, int);   // 0x000000014040F100
 void* sub_0000000140420460(Object_140420460*);   // 0x0000000140420460
-void* sub_000000014070C680(unsigned char, int);   // 0x000000014070C680
 void* begin(void*);   // 0x000000014070C780
-D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x0000000140924590
 D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 void* sub_000000014095E190(unsigned char, int);   // 0x000000014095E190
 // iblis: differs the caller takes 8 bytes
 int StatsGetState_1409D1C80(void*, int);   // 0x00000001409D1C80
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 int sub_0000000140A3F7E0(UNIT*);   // 0x0000000140A3F7E0
 unsigned short sub_0000000140A3F980(UNIT*);   // 0x0000000140A3F980
@@ -116,7 +113,7 @@ void* ITEMS_GetColor(void* pArg1, void* pArg2, Object_140A49020_5* pArg3, int nA
                 {
                     continue;
                 }
-                Object_140A49020_2* pLocal6 = (Object_140A49020_2*)sub_000000014070C680(UnitGetGameVersion((UNIT const*)pArg1), nLocal5);
+                Object_140A49020_2* pLocal6 = (Object_140A49020_2*)((void*)sub_000000014070C680(UnitGetGameVersion((UNIT const*)pArg1), nLocal5));
                 if (!pLocal6)
                 {
                     continue;
@@ -203,7 +200,7 @@ void* ITEMS_GetColor(void* pArg1, void* pArg2, Object_140A49020_5* pArg3, int nA
             }
             int nLocal26 = sub_0000000140A40920((UNIT*)pArg2);
             unsigned char nLocal27 = UnitGetGameVersion((UNIT const*)pArg2);
-            Object_140A49020_9* pLocal28 = (Object_140A49020_9*)sub_000000014040F100(nLocal27, nLocal26);
+            Object_140A49020_9* pLocal28 = (Object_140A49020_9*)((void*)sub_000000014040F100(nLocal27, nLocal26));
             if (!pLocal28)
             {
                 return 0;
@@ -235,7 +232,7 @@ void* ITEMS_GetColor(void* pArg1, void* pArg2, Object_140A49020_5* pArg3, int nA
             }
             int nLocal32 = sub_0000000140A40920((UNIT*)pArg2);
             unsigned char nLocal33 = UnitGetGameVersion((UNIT const*)pArg2);
-            Object_140A49020_11* pLocal34 = (Object_140A49020_11*)sub_000000014040F000(nLocal33, nLocal32);
+            Object_140A49020_11* pLocal34 = (Object_140A49020_11*)((void*)sub_000000014040F000(nLocal33, nLocal32));
             if (!pLocal34)
             {
                 return 0;

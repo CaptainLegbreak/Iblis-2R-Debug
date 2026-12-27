@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct UNIT;
@@ -16,8 +18,6 @@ struct Record_1400C5F30
 };
 
 float sub_0000000140369130();   // 0x0000000140369130
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 void GFXUTIL_SetMotionVectorA(void*, int, int, int);   // 0x00000001405F1200
 void sub_00000001405F1270(void*, int, int, int, int);   // 0x00000001405F1270
 // iblis: differs the types here are placeholders, and the code is the same
@@ -28,7 +28,6 @@ void* sub_0000000140705260(UNIT*, int, int, int, int);   // 0x0000000140705260
 int sub_000000014089F2E0(UNIT*, int);   // 0x000000014089F2E0
 void sub_00000001409D1500(void*, void*);   // 0x00000001409D1500
 // iblis: differs the types here are placeholders, and the code is the same
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 void sub_0000000140ADCE90(void*, void*, void*);   // 0x0000000140ADCE90
 // iblis: differs the types here are placeholders, and the code is the same
@@ -49,7 +48,7 @@ int sub_00000001408A8480(UNIT* pArg1, int nArg2, int nArg3)
     D2_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ver));
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ver))
         return 0;
-    Record_1400C5F30* pLocal2 = sub_00000001403A81B0(ver, nMissile);
+    Record_1400C5F30* pLocal2 = ((Record_1400C5F30*)DataTables_GetMissileTxt(ver, nMissile));
     if (!pLocal2)
         return 0;
     int nDX = 0;
@@ -64,7 +63,7 @@ int sub_00000001408A8480(UNIT* pArg1, int nArg2, int nArg3)
         return 0;
     int nLocal4 = sub_0000000140AE7410(ver, pLocal3, pArg1, pLocal2->nBC, nMissile, nArg3);
     nLocal4 = nLocal4 < 1 ? 1 : nLocal4;
-    int nLocal5 = sub_0000000140AE7590(ver, (UNIT*)pArg1, pLocal1->an16C[0], nArg2, nArg3);
+    int nLocal5 = sub_0000000140AE7590(ver, pArg1, pLocal1->an16C[0], nArg2, nArg3);
     int nLocal6 = nLocal5 * nLocal4;
     int nLocal7 = 1;
     int nLocal8 = nLocal7 * nLocal4;

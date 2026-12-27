@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // The code of 0x00000001409E6160 with other addresses and constants; the names are placeholders.
+#include "D2Common/CmnAccess.h"
+
 struct D2SkillsTxt;
 struct D2SkillsTxt
 {
@@ -6,7 +9,6 @@ struct D2SkillsTxt
     int a1B8[1];
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 
 // 0x00000001408A0F50
 int sub_00000001408A0F50(unsigned char nArg1, int nArg2)

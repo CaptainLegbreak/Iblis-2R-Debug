@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnRand.h"
 
 struct D2DrlgStrc;
 struct D2SeedStrc;
@@ -47,16 +50,17 @@ struct Object_1409A7C40_1
 
 extern char g_0000000149E90D50[];   // 0x0000000149E90D50
 void VectorConstructorIterator(void*, unsigned long long, unsigned long long, void(*)(void*));   // 0x000000014033B950
-unsigned int SEED_RollRandomNumber(D2SeedStrc*);   // 0x00000001403A9280
-void* sub_0000000140490FC0(void*, int, void*, int);   // 0x0000000140490FC0
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409A68D0(unsigned char, void*, int);   // 0x00000001409A68D0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409A6E50(unsigned char, Object_1409A6E50*);   // 0x00000001409A6E50
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409A7C40(Object_1409A7C40_1*);   // 0x00000001409A7C40
 void* sub_00000001409A9BF0(void*);   // 0x00000001409A9BF0
 void* sub_00000001409AA760(void*);   // 0x00000001409AA760
 void sub_00000001409AA950(Object_1409AA950*);   // 0x00000001409AA950
 void* sub_00000001409AAA20(void*, void*);   // 0x00000001409AAA20
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001409AD350(Object_1409AD350*);   // 0x00000001409AD350
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
 void DRLGOUTPLACE_CreateLevelConnections(unsigned char, D2DrlgStrc*, unsigned char);   // 0x0000000140B660F0
@@ -87,14 +91,14 @@ void* sub_00000001409A5D70(unsigned char nArg1, void* pArg2, unsigned char nArg3
         int nLocal6 = 0;
         do
         {
-            nLocal5 = sub_0000000140491090(&pLocal1->n00, 7);
-            nLocal6 = sub_0000000140491090(&pLocal1->n00, 7);
+            nLocal5 = sub_0000000140491090((D2SeedStrc*)(&pLocal1->n00), 7);
+            nLocal6 = sub_0000000140491090((D2SeedStrc*)(&pLocal1->n00), 7);
         } while (nLocal5 == nLocal6);
         pLocal1->n120 = nLocal5 + 66;
         pLocal1->n894 = nLocal6 + 66;
     }
     if (nArg3 == 2)
-        pLocal1->n884 = (int)sub_0000000140490FC0(&pLocal1->n00, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp", 114);
+        pLocal1->n884 = (int)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pLocal1->n00), 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"), 114));
     sub_00000001409A7C40(pLocal1);
     sub_00000001409AD350((Object_1409AD350*)pLocal1);
     DRLGOUTPLACE_CreateLevelConnections(nArg1, (D2DrlgStrc*)pLocal1, nArg3);

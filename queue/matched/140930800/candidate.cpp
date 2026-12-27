@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "Fog/NarrowCast.h"
 
 struct VerifySite { const char* szFile; int nLine; const char* szMessage; const char* szTitle; const char* szExpression; unsigned char nKind; };
 // A check whose report gets a message and the variables it speaks of.
@@ -117,7 +119,6 @@ struct Object_140930800_10
     void* _unk0x00[3];
 };
 
-int sub_0000000140382210(void*);   // 0x0000000140382210
 bool sub_00000001403EA500(D2AssertSite*, const char*);   // 0x00000001403EA500
 // iblis: differs the variables are handed on by their address
 void sub_000000014041C640(void*);   // 0x000000014041C640
@@ -226,7 +227,7 @@ void DATATBLS_LoadStatesTxt(unsigned char nArg1)
     BC_VERIFY_WITH(sub_00000001405780A0(&pLocal1->n290) <= (void*)511, "dataTable->statesTbl.size() <= MAX_STATES", "\"Exceeded maximum allowable number of states\"", sub_00000001405581D0, "Exceeded maximum allowable number of states");
 #line 1599 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp"
     BC_VERIFY_WITH(sub_00000001405780A0(&pLocal1->n290) < (void*)512, "dataTable->statesTbl.size() < MAX_STATE_BLOCKS * 32", "\"Exceeded maximum allowable number of states (block size)\"", sub_00000001403EA500, "Exceeded maximum allowable number of states (block size)");
-    int nLocal4 = sub_0000000140382210((void*)((unsigned long long)(&((Object_140930800_2*)sub_00000001405780A0(&pLocal1->n290))->n1F) / 32));
+    int nLocal4 = sub_0000000140382210((unsigned long long)((void*)((unsigned long long)(&((Object_140930800_2*)sub_00000001405780A0(&pLocal1->n290))->n1F) / 32)));
     void* pLocal5 = &pLocal1->n2B0;
     sub_000000014095BC50(pLocal5, (void*)(long long)(nLocal4 * 43));
     int nLocal6 = 0;

@@ -1,11 +1,11 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 
 extern int g_0000000145CCA2A0[];   // 0x0000000145CCA2A0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_000000014041DF40(int);   // 0x000000014041DF40
 int GetCachedSizeX(UNIT*);   // 0x00000001409F6FB0
 

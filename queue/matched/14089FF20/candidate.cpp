@@ -1,6 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
-#include "D2R/Seed.h"
+#include "D2Common/CmnRand.h"
 
 struct Object_14057F5D0;
 struct UNIT;
@@ -28,7 +29,6 @@ struct Object_14057F5D0
 
 extern int g_0000000145CA4300[];   // 0x0000000145CA4300
 extern int g_0000000145CA4440[];   // 0x0000000145CA4440
-unsigned int SEED_RollRandomNumber(D2SeedStrc*);   // 0x00000001403A9280
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
 // iblis: differs the types here are placeholders, and the code is the same

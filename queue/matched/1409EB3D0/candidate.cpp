@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2LinkCollideStrc;
 struct Object_1409EB3D0_1;
@@ -38,8 +41,6 @@ struct D2LinkCollideStrc
     int n08;                                // 0x08
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_00000001409A2E60(unsigned char, ROOM*, int, int, int(*)(bool,void*,void*), void*, int, int);   // 0x00000001409A2E60
 int sub_00000001409EA9B0(UNIT*, int);   // 0x00000001409EA9B0
 int sub_00000001409EF080(unsigned char, void*, void*);   // 0x00000001409EF080

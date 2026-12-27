@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // An assert whose text uses names this unit does not have: the text is given beside the condition.
 #define D2_ASSERT_TEXT(expr, text) \
@@ -28,8 +30,6 @@ struct D2StatListExStrc
     int n1C;                                // 0x1C
 };
 
-extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 void sub_0000000140912FC0(UNIT*, UNIT*, int);   // 0x0000000140912FC0
 void* sub_00000001409176B0(D2StatListExStrc*);   // 0x00000001409176B0
 // iblis: differs the types here are placeholders, and the code is the same
@@ -37,7 +37,6 @@ void sub_0000000140919340(unsigned char, D2StatListExStrc*, int, int, UNIT*);   
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409226C0(void*);   // 0x00000001409226C0
 void* sub_0000000140922970(void*);   // 0x0000000140922970
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2StatListExStrc* UNITS_GetStatListEx(UNIT*);   // 0x00000001409F4E40
 
 // 0x0000000140916BD0
@@ -78,7 +77,7 @@ int sub_0000000140916BD0(UNIT* hCloth, UNIT* hDye)
     for (Object_140916BD0* pLocal5 = (Object_140916BD0*)sub_0000000140922970(pLocal3); pLocal4 != pLocal5; ++pLocal4)
     {
         Object_140916BD0* pLocal6 = pLocal4;
-        Object_140916BD0_1* pLocal7 = (Object_140916BD0_1*)DataTablesGetItemStatCost(nLocal1, pLocal6->n00 >> 16 & 0xFFFF);
+        Object_140916BD0_1* pLocal7 = (Object_140916BD0_1*)((void*)DataTablesGetItemStatCost(nLocal1, pLocal6->n00 >> 16 & 0xFFFF));
         if (pLocal7 && pLocal7->an04[0] & gdwBitMasks[2])
             sub_0000000140919340(nLocal1, (D2StatListExStrc*)ptParent, pLocal6->n00, -pLocal6->n04, hDye);
     }

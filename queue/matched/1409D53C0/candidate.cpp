@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillListStrc;
 struct D2SkillStrc;
@@ -18,8 +20,6 @@ struct D2SkillListStrc
     D2SkillStrc* p10;                       // 0x10
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2SkillListStrc* UNITS_GetSkillList(UNIT*);   // 0x00000001409F5D10
 D2SkillStrc* UNITS_GetStartSkill(UNIT*);   // 0x00000001409F63C0
 

@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "Fog/NarrowCast.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -27,7 +29,6 @@ struct Object_1409156D0_2
     unsigned char n08;                  // 0x08
 };
 
-int sub_0000000140382210(void*);   // 0x0000000140382210
 void* sub_000000014091DC20(void*, void*);   // 0x000000014091DC20
 void* sub_00000001409226C0(void*);   // 0x00000001409226C0
 void* sub_0000000140923AA0(void*);   // 0x0000000140923AA0
@@ -53,5 +54,5 @@ int StatsGetStatsInList(void* pArg1, Object_1409156D0_2* ptBuf, int nArg3)
         ptBuf->n04 = pLocal3->n04;
         ptBuf = (Object_1409156D0_2*)(&ptBuf->n08);
     }
-    return sub_0000000140382210(pLocal2);
+    return sub_0000000140382210((unsigned long long)pLocal2);
 }

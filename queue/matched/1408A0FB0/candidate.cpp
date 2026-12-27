@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct UNIT;
@@ -23,7 +26,6 @@ struct D2SkillsTxt
 };
 
 int sub_00000001403690C0();   // 0x00000001403690C0
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 void* sub_0000000140705260(UNIT*, int, int, int, int);   // 0x0000000140705260
 void sub_0000000140706D60(unsigned char, void*, int, void*);   // 0x0000000140706D60
@@ -33,7 +35,6 @@ void* sub_00000001408A4060(void*, unsigned char);   // 0x00000001408A4060
 int sub_00000001408A4B70(unsigned char, void*, int, int, void*);   // 0x00000001408A4B70
 // iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001409DD0B0(void*, void*, int, int, int, int, void*, void*);   // 0x00000001409DD0B0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 int GetUnitCastId(UNIT*);   // 0x00000001409F65F0
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
@@ -58,7 +59,7 @@ int sub_00000001408A0FB0(UNIT* pArg1, int nArg2, int nArg3)
     UNIT* pLocal4 = (UNIT*)sub_0000000140705260(pArg1, nLocal3, nArg2, nArg3, GetUnitCastId(pArg1));
     if (!pLocal4)
         return 0;
-    int nLocal5 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->an190[2], nArg2, nArg3);
+    int nLocal5 = sub_0000000140AE7590(nLocal1, pArg1, pLocal2->an190[2], nArg2, nArg3);
     int nLocal6 = MISSILE_GetFramesLeft(pLocal4);
     Object_1408A0FB0 tLocal7;
     Object_1408A0FB0* pLocal8 = &tLocal7;

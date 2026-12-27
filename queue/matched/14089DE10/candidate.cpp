@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct Object_14057F5D0;
@@ -40,7 +43,6 @@ struct D2SkillStrc
 };
 
 int sub_0000000140367E00();   // 0x0000000140367E00
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void GFXUTIL_SetMotionVectorA(void*, int, int, int);   // 0x00000001405F1200
@@ -55,7 +57,6 @@ int sub_000000014089F5B0(UNIT*, int, int);   // 0x000000014089F5B0
 int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void UNITS_SetFrameCount(UNIT*, int);   // 0x00000001409F5E80
 void sub_00000001409F9160(UNIT*, int);   // 0x00000001409F9160
 // iblis: differs the types here are placeholders, and the code is the same

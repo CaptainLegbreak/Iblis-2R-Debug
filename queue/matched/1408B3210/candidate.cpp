@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_1408B3210;
 struct Object_1408B3210_1;
@@ -37,8 +40,7 @@ struct Object_1408B3210
 
 int sub_0000000140367E00();   // 0x0000000140367E00
 void* from_c_str(void*, void*);   // 0x0000000140384160
-// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
-void* sub_000000014038E4C0(unsigned char, int);   // 0x000000014038E4C0
+// iblis: differs the types here are placeholders, and the code is the same
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void* sub_0000000140406D30(char*, int);   // 0x0000000140406D30
 void* sub_000000014040D210(void*, void*);   // 0x000000014040D210
@@ -51,8 +53,6 @@ int StatsGetState_1409D1C80(UNIT*, int);   // 0x00000001409D1C80
 void* sub_00000001409D4A80(void*, int, unsigned char);   // 0x00000001409D4A80
 int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x00000001409D5AE0
 int sub_00000001409D94A0(unsigned char, int, int);   // 0x00000001409D94A0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 void* StrGetStringByKey(void*);   // 0x0000000140F44630
 void* sub_0000000143776810(void*, void*);   // 0x0000000143776810
 
@@ -64,7 +64,7 @@ void sub_00000001408B3210(UNIT* pArg1, void* pArg2, D2ItemsTxt* pArg3)
     if (pLocal2)
     {
         unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pLocal2);
-        Object_1408B3210* pLocal4 = (Object_1408B3210*)sub_000000014038E4C0(nLocal3, UnitGetClassEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp", 633));
+        Object_1408B3210* pLocal4 = (Object_1408B3210*)((void*)sub_000000014038E4C0(nLocal3, UnitGetClassEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp", 633)));
         nLocal1 += pLocal4->n45;
         Object_1409D5AE0* pLocal5 = (Object_1409D5AE0*)sub_00000001409D4A80(pLocal2, 117, 0);
         if (pLocal5 && StatsGetState_1409D1C80(pLocal2, 101))

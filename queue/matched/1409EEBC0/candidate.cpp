@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct Object_1409EEBC0;
 struct Object_1409EEBC0_1;
@@ -19,10 +22,10 @@ struct Object_1409EEBC0
     UNIT* p70;                              // 0x70
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_00000001409F8BB0(void*);   // 0x00000001409F8BB0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409F8C70(void*);   // 0x00000001409F8C70
+// iblis: differs the types here are placeholders, and the code is the same
 void _wassert(wchar_t const*, wchar_t const*, unsigned int);   // 0x0000000143A72220
 
 // 0x00000001409EEBC0

@@ -1,6 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
-#include "D2R/Seed.h"
+#include "D2Common/CmnRand.h"
 
 struct D2DynamicPathStrc;
 struct Object_14057F5D0;
@@ -23,8 +24,6 @@ struct Object_14057F5D0
     void* _unk0x48[11];
 };
 
-int sub_0000000140491090(void*, int);   // 0x0000000140491090
-// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
 // iblis: differs the types here are placeholders, and the code is the same
@@ -51,8 +50,8 @@ void sub_00000001408A00A0(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg
     tLocal3.n40 = nArg6;
     for (int nLocal4 = 0; nLocal4 < nArg8; ++nLocal4)
     {
-        tLocal3.n2C = sub_0000000140491090(pLocal2, 40) - 20;
-        tLocal3.n30 = sub_0000000140491090(pLocal2, 40) - 20;
+        tLocal3.n2C = sub_0000000140491090((D2SeedStrc*)pLocal2, 40) - 20;
+        tLocal3.n30 = sub_0000000140491090((D2SeedStrc*)pLocal2, 40) - 20;
         if (tLocal3.n2C == 0 && tLocal3.n30 == 0)
             tLocal3.n2C = 20;
         void* pLocal5 = sub_000000014061AB90(&tLocal3, 0);

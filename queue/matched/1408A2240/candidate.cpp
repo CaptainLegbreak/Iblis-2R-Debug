@@ -1,6 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 
+#include "D2Common/CmnAccess.h"
+
 struct D2SkillsTxt;
 struct Object_14060CC40;
 struct Object_1408A43C0;
@@ -170,7 +172,6 @@ struct alignas(16) Object_1408A2240_18
     long long _unk0x00[8];
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 const int& std_max(const int&, const int&);   // 0x00000001404AA3B0
 // iblis: differs the library's own name and prototype
 void* sub_000000014060CC40(Object_14060CC40*, float);   // 0x000000014060CC40
@@ -185,7 +186,6 @@ void* sub_00000001408A61C0(Object_1408A61C0*, Object_1408A61C0_1*);   // 0x00000
 Object_1408A2240_18 sub_00000001408A75A0(void*, void*);   // 0x00000001408A75A0
 // iblis: differs it hands back a struct
 int sub_00000001409A2420(UNIT*, int, int, int);   // 0x00000001409A2420
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int sub_00000001409F6B20(UNIT*);   // 0x00000001409F6B20
 void UNITS_GetCoords(UNIT*, Object_1409F7650_1*);   // 0x00000001409F7650
 // iblis: differs the types here are placeholders, and the code is the same

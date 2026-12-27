@@ -1,6 +1,8 @@
 // iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 
+#include "Fog/NarrowCast.h"
+
 struct Object_140874910;
 struct Object_140874910_1;
 struct Object_140874910_2;
@@ -30,7 +32,6 @@ struct Object_1439BA750
 };
 
 int sub_0000000140340BA0(void*);   // 0x0000000140340BA0
-int sub_0000000140382210(void*);   // 0x0000000140382210
 void sub_0000000140446210(void*);   // 0x0000000140446210
 bool sub_00000001406A37A0(void*);   // 0x00000001406A37A0
 void* sub_00000001408730C0(void*, void*);   // 0x00000001408730C0
@@ -39,6 +40,7 @@ void* sub_0000000140873320(void*, void*, int);   // 0x0000000140873320
 void* sub_0000000140873640(void*, void*);   // 0x0000000140873640
 void* sub_0000000140873E90(void*);   // 0x0000000140873E90
 void* sub_00000001408746A0(void*, void*);   // 0x00000001408746A0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140875A00(void*);   // 0x0000000140875A00
 void sub_0000000140875A80(void*);   // 0x0000000140875A80
 void* sub_0000000140875BE0(void*);   // 0x0000000140875BE0
@@ -61,7 +63,7 @@ void sub_0000000140874910(Object_1439BA750* pArg1, Object_140874910_1* pArg2)
         {
             void* pLocal6 = &pArg1->n120;
             Object_140874910_2 tLocal7;
-            tLocal7.n00 = sub_0000000140382210((void*)nLocal3);
+            tLocal7.n00 = sub_0000000140382210((unsigned long long)((void*)nLocal3));
             tLocal7.p08 = pLocal4;
             sub_0000000140873230(pLocal6, &tLocal7);
         }

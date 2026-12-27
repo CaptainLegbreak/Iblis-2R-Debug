@@ -1,6 +1,7 @@
 // iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // A check whose report gets a message and the variables it speaks of.
 #define BC_ASSERT_WITH(expr, text, message, report, ...) \
@@ -54,14 +55,11 @@ struct Object_1409EE020_2
     int _unk0x00[1];
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 int sub_000000014041DF40(int);   // 0x000000014041DF40
 bool sub_0000000140546760(D2AssertSite*, void* const&);   // 0x0000000140546760
 // iblis: differs the variables are handed on by their address
 void* sub_0000000140547950(void*, void*, ...);   // 0x0000000140547950
 int sub_000000014090DEA0(ROOM*, int, int);   // 0x000000014090DEA0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 int sub_0000000140A65CD0(Object_140A65CD0_1*, int, int);   // 0x0000000140A65CD0
 
 // 0x00000001409EE020

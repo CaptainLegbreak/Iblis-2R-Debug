@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillStrc;
 struct UNIT;
@@ -11,14 +14,10 @@ struct D2SkillStrc
 };
 
 int sub_0000000140367E00();   // 0x0000000140367E00
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 UNIT* UnitGetEnemy(UNIT*);   // 0x000000014039EF70
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001409D7D60(void*, unsigned char);   // 0x00000001409D7D60
-// iblis: differs the result is used here
-int UnitGetClassEx(void*, void*, int);   // 0x00000001409F3E10
-// iblis: differs the function keeps 3 parameters
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 
 // 0x000000014089A690
@@ -35,6 +34,6 @@ int sub_000000014089A690(UNIT* pArg1, int nArg2, int nArg3)
     D2SkillStrc* pLocal3 = pLocal1;
     pLocal3->nParam1 = UnitGetGameX(pLocal2);
     pLocal3->n28 = UnitGetGameY(pLocal2);
-    pLocal3->n2C = UnitGetClassEx(pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsNec.cpp", 274);
+    pLocal3->n2C = UnitGetClassEx((UNIT*)pLocal2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsNec.cpp"), 274);
     return 1;
 }

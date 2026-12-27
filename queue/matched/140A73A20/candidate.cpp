@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -47,9 +49,6 @@ struct Object_140A73A20_4
     void* p00;                          // 0x00
 };
 
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 void sub_0000000140A42040(void*, void*, void*, void*, int);   // 0x0000000140A42040
 // iblis: differs the object is seen here through a placeholder type of this unit
 void* ItemGetInvDataEx(UNIT*, void*, int);   // 0x0000000140A73050

@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 enum
 {
@@ -7,10 +9,6 @@ enum
 };
 struct UNIT;
 
-short sub_00000001403A8E10(unsigned char, unsigned int);   // 0x00000001403A8E10
-int sub_00000001403A8EA0(UNIT*);   // 0x00000001403A8EA0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 int UNITS_GetAnimOrSeqMode(UNIT*);   // 0x00000001409F8F20
 
@@ -39,7 +37,7 @@ int sub_00000001409F68C0(UNIT* hUnit)
             return 1;
         case 8:
         case 9:
-            if (sub_00000001403A8E10(nLocal1, sub_00000001403A8EA0(hUnit)) == 110)
+            if (sub_00000001403A8E10(nLocal1, (int)(sub_00000001403A8EA0(hUnit))) == 110)
             {
                 return 1;
                 break;

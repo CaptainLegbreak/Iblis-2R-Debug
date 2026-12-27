@@ -1,6 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 
+#include "D2Common/CmnAccess.h"
+
 struct D2StatListStrc;
 struct Object_1404443E0;
 struct Object_1408E1EE0;
@@ -34,20 +36,19 @@ Temp_140446210 Made_140385240(unsigned char);   // 0x0000000140385240
 // iblis: differs a constructor
 extern unsigned char g_0000000145CB5587;   // 0x0000000145CB5587
 void sub_0000000140446210(void*);   // 0x0000000140446210
-void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 int sub_00000001408E1EE0(UNIT*, int, int, Object_1408E1EE0*, Object_1404443E0, unsigned char);   // 0x00000001408E1EE0
 // iblis: differs an object is passed by value
 int sub_00000001408E2110(UNIT*, D2StatListStrc*, int, int, Object_1408E2110*, int*);   // 0x00000001408E2110
 bool sub_00000001408E7910(void*, void*, int, int, int, unsigned char, void*, int);   // 0x00000001408E7910
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001408ECCD0(void*, void*);   // 0x00000001408ECCD0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 
 // 0x00000001408E4270
 int sub_00000001408E4270(void* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, void* pArg7, int nArg8)
 {
     ((unsigned char*)pArg7)[0] = 0;
     unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pArg1);
-    void* pLocal4 = DataTablesGetItemStatCost(nLocal3, nArg3);
+    void* pLocal4 = ((void*)DataTablesGetItemStatCost(nLocal3, nArg3));
     if (!pLocal4)
     {
         return 0;

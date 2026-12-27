@@ -1,6 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 
+#include "Fog/NarrowCast.h"
+
 struct D2DataTablesStrc;
 struct Object_14096CDA0;
 struct Object_14096CDA0_1;
@@ -44,7 +46,6 @@ struct Object_14096CDA0_2
 };
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-int sub_0000000140382210(void*);   // 0x0000000140382210
 void* sub_000000014068C070(void*);   // 0x000000014068C070
 void* sub_0000000140867EE0(void*, void*);   // 0x0000000140867EE0
 D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x0000000140924590
@@ -112,7 +113,7 @@ void DATATBLS_LoadItemTypesTxt(unsigned char nArg1)
     {
         sub_000000014097E1B0(&pLocal1->n1348, pLocal1->p1340);
     }
-    pLocal1->n1360 = sub_0000000140382210((void*)((unsigned long long)(&((Object_14096CDA0_2*)sub_000000014068C070(&pLocal1->n1348))->n1F) / 32));
+    pLocal1->n1360 = sub_0000000140382210((unsigned long long)((void*)((unsigned long long)(&((Object_14096CDA0_2*)sub_000000014068C070(&pLocal1->n1348))->n1F) / 32)));
     void* pLocal4 = (void*)((long long)sub_000000014068C070(&pLocal1->n1348) * (long long)pLocal1->n1360);
     void* pLocal5 = &pLocal1->n1368;
     sub_000000014095BC50(pLocal5, pLocal4);
@@ -124,8 +125,8 @@ void DATATBLS_LoadItemTypesTxt(unsigned char nArg1)
         unsigned long long nLocal9 = 0;
         for (; (void*)nLocal9 < sub_000000014068C070(&pLocal1->n1348); ++nLocal9)
         {
-            int nLocal10 = sub_0000000140382210((void*)nLocal9);
-            int nLocal11 = sub_0000000140382210((void*)nLocal6);
+            int nLocal10 = sub_0000000140382210((unsigned long long)((void*)nLocal9));
+            int nLocal11 = sub_0000000140382210((unsigned long long)((void*)nLocal6));
             if (sub_000000014096ED10(nArg1, nLocal11, nLocal10))
             {
                 ((int*)pLocal8)[(nLocal9 >> 5)] |= ((int*)gdwBitMasks)[(nLocal9 & 31)];

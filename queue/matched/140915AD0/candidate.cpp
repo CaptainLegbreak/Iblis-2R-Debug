@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 // An assert whose text uses names this unit does not have: the text is given beside the condition.
 #define D2_ASSERT_TEXT(expr, text) \
@@ -33,15 +35,12 @@ struct D2StatListExStrc
     unsigned char nA8;                      // 0xA8
 };
 
-void* DataTablesGetItemStatCost(unsigned char, int);   // 0x0000000140506D80
 void sub_00000001409179A0(D2StatListExStrc*, int, int, Object_1409179A0_1*, void*);   // 0x00000001409179A0
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140917ED0(void*, int);   // 0x0000000140917ED0
 // iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001409226C0(void*);   // 0x00000001409226C0
 void* sub_0000000140922970(void*);   // 0x0000000140922970
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 D2StatListExStrc* UNITS_GetStatListEx(UNIT*);   // 0x00000001409F4E40
 
 // 0x0000000140915AD0
@@ -64,7 +63,7 @@ void sub_0000000140915AD0(UNIT* pArg1, UNIT* pArg2)
     for (Object_140915AD0* pLocal5 = (Object_140915AD0*)sub_0000000140922970(pLocal3); pLocal4 != pLocal5; ++pLocal4)
     {
         Object_140915AD0* pLocal6 = pLocal4;
-        Object_140915AD0_1* pLocal7 = (Object_140915AD0_1*)DataTablesGetItemStatCost(nLocal2, pLocal6->n00 >> 16 & 0xFFFF);
+        Object_140915AD0_1* pLocal7 = (Object_140915AD0_1*)((void*)DataTablesGetItemStatCost(nLocal2, pLocal6->n00 >> 16 & 0xFFFF));
         int nLocal8;
         switch (Byte(pLocal7->n50))
         {
@@ -75,7 +74,7 @@ void sub_0000000140915AD0(UNIT* pArg1, UNIT* pArg2)
             {
                 if (pLocal7->an54[nLocal8] == 0xFFFF)
                     break;
-                Object_1409179A0_1* pLocal9 = (Object_1409179A0_1*)DataTablesGetItemStatCost(nLocal2, pLocal7->an54[nLocal8]);
+                Object_1409179A0_1* pLocal9 = (Object_1409179A0_1*)((void*)DataTablesGetItemStatCost(nLocal2, pLocal7->an54[nLocal8]));
                 int nLocal10 = pLocal7->an54[nLocal8] << 16;
                 int nLocal11 = sub_0000000140917ED0(UNITS_GetStatListEx(pArg1), nLocal10);
                 sub_00000001409179A0((D2StatListExStrc*)UNITS_GetStatListEx(pArg1), nLocal10, nLocal11, pLocal9, pArg1);

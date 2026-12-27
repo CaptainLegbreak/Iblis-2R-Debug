@@ -1,13 +1,12 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct UNIT;
 
 int UnitIsInTown(void*);   // 0x0000000140391EC0
-int MonsterClassTestFlag(unsigned char, int, int);   // 0x000000014041E790
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
-int UnitGetClassEx(void*, void*, int);   // 0x00000001409F3E10
-// iblis: differs the function keeps 3 parameters
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001409FF670
 int sub_00000001409FF670(UNIT* pArg1, UNIT* pArg2)
@@ -20,7 +19,7 @@ int sub_00000001409FF670(UNIT* pArg1, UNIT* pArg2)
         switch (UnitGetType(pArg2))
         {
         case 1:
-            nLocal2 = UnitGetClassEx(pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp", 0x1A1D);
+            nLocal2 = UnitGetClassEx(pArg2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"), 0x1A1D);
             nLocal3 = UnitGetGameVersion((UNIT const*)pArg1);
             nLocal1 = MonsterClassTestFlag(nLocal3, nLocal2, 9);
             break;

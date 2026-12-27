@@ -4,6 +4,10 @@
  "target": "DATATBLS_LoadPropertiesTxt",
  "problems": [],
  "functions_verified": [
+  "0x0000000140340C30",
+  "0x0000000140382210",
+  "0x00000001403823D0",
+  "0x000000014038BAC0",
   "0x000000014096AB60",
   "0x00000001409870E0",
   "0x0000000140987AA0",
@@ -21,5 +25,26 @@
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-25 19:22:56"
+ "verified": "2026-12-25 19:22:56",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2d-q7x4",
+   "verified": "2026-12-27 11:33:27",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x0000000140340C30",
+    "0x0000000140382210",
+    "0x00000001403823D0",
+    "0x000000014038BAC0",
+    "0x000000014096AB60",
+    "0x00000001409870E0",
+    "0x0000000140987AA0",
+    "0x000000014098DEB0",
+    "0x000000014098F360"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

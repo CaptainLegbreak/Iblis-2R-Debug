@@ -4,6 +4,8 @@
  "target": "INVENTORYGetItemBodyLocation",
  "problems": [],
  "functions_verified": [
+  "0x0000000140389CE0",
+  "0x0000000140391D20",
   "0x0000000140A6CF00",
   "0x0000000140A7D1A0",
   "0x0000000140A7D4E0",
@@ -21,5 +23,24 @@
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-25 12:26:18"
+ "verified": "2026-12-25 12:26:18",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2d-q7x4",
+   "verified": "2026-12-27 11:33:27",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x0000000140389CE0",
+    "0x0000000140391D20",
+    "0x0000000140A6CF00",
+    "0x0000000140A7D1A0",
+    "0x0000000140A7D4E0",
+    "0x0000000140A7D960",
+    "0x0000000140A7EB40"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

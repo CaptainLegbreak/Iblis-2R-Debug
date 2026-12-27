@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct UNIT;
@@ -28,7 +30,6 @@ struct D2SkillsTxt
     int an16C[1];                           // 0x16C
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void GFXUTIL_SetMotionVectorA(void*, int, int, int);   // 0x00000001405F1200
 void sub_00000001405F1270(void*, int, int, int, int);   // 0x00000001405F1270
@@ -36,7 +37,6 @@ void sub_00000001405F1270(void*, int, int, int, int);   // 0x00000001405F1270
 void* sub_000000014061AB90(void*, int);   // 0x000000014061AB90
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_0000000140704960(UNIT*, int*, int*);   // 0x0000000140704960
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
 
@@ -47,16 +47,16 @@ int sub_000000014089C810(UNIT* pArg1, int nArg2, int nArg3)
     D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
     if (!pLocal2)
         return 0;
-    int nLocal3 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->dwAuraRangeCalc, nArg2, nArg3);
+    int nLocal3 = sub_0000000140AE7590(nLocal1, pArg1, pLocal2->dwAuraRangeCalc, nArg2, nArg3);
     if (nLocal3 <= 0)
         return 0;
-    int nLocal4 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->an16C[0], nArg2, nArg3);
+    int nLocal4 = sub_0000000140AE7590(nLocal1, pArg1, pLocal2->an16C[0], nArg2, nArg3);
     if (nLocal4 <= 0)
         return 0;
-    int nLocal5 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->an16C[1], nArg2, nArg3);
+    int nLocal5 = sub_0000000140AE7590(nLocal1, pArg1, pLocal2->an16C[1], nArg2, nArg3);
     if (nLocal5 <= 0)
         return 0;
-    int nLocal6 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->an16C[2], nArg2, nArg3);
+    int nLocal6 = sub_0000000140AE7590(nLocal1, pArg1, pLocal2->an16C[2], nArg2, nArg3);
     if (nLocal6 <= 0)
         return 0;
     int nLocal7 = nLocal5 * nLocal4;

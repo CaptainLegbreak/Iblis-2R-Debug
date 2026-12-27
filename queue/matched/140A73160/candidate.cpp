@@ -1,6 +1,7 @@
 // iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -45,16 +46,12 @@ struct Object_140A73160_4
 };
 
 extern char g_0000000145CE19F6[];   // 0x0000000145CE19F6
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void sub_0000000140A42040(void*, void*, void*, void*, int);   // 0x0000000140A42040
 // iblis: differs the records it takes are written out in this unit
 void* ItemGetInvDataEx(UNIT*, void*, int);   // 0x0000000140A73050
 void* sub_0000000140A7B8F0(void*, void*);   // 0x0000000140A7B8F0
 void* sub_0000000140A80510(void*);   // 0x0000000140A80510
-void DebugTrace(char const*, ...);   // 0x0000000141962F20
 int SStrPrintf(char*, unsigned long long, char const*, ...);   // 0x00000001437DCF20
 void strcat(void*, void*);   // 0x0000000143ACF5C0
 

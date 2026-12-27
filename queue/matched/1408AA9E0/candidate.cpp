@@ -1,6 +1,8 @@
+// iblis: std:c++17
 // Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
 #include <cstring>
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct UNIT;
@@ -27,15 +29,11 @@ struct D2SkillsTxt
     int an190[1];                           // 0x190
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 void sub_0000000140704540(int, void*);   // 0x0000000140704540
 // iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014089F2E0(UNIT*, int);   // 0x000000014089F2E0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 void UNITS_SetUnitFlag40(UNIT*, int);   // 0x00000001409F4490
 int sub_0000000140AE7590(unsigned char, UNIT*, int, int, int);   // 0x0000000140AE7590
 // iblis: differs the types here are placeholders, and the code is the same
@@ -53,7 +51,7 @@ int sub_00000001408AA9E0(UNIT* pArg1, int nArg2, int nArg3)
     D2_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ver));
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ver))
         return 0;
-    int nLocal2 = sub_0000000140AE7590(ver, (UNIT*)pArg1, pLocal1->an190[0], nArg2, nArg3);
+    int nLocal2 = sub_0000000140AE7590(ver, pArg1, pLocal1->an190[0], nArg2, nArg3);
     Object_14057F5D0 tLocal3;
     sub_000000014057F5D0(&tLocal3);
     memset(&tLocal3, 0, 152);

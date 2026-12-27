@@ -1,3 +1,6 @@
+// iblis: std:c++17
+#include "D2Common/CmnAccess.h"
+
 struct MonsterData
 {
     char _unk0x00[0x2A];
@@ -6,13 +9,11 @@ struct MonsterData
 
 struct UNIT;
 
-MonsterData* UnitGetMonsterData(UNIT* hUnit);   // 0x0000000140618EF0
-// iblis: differs its definition returns the monster data of a UNIT
 
 // 0x0000000140A80890
 void MonsterSetBossHcIdx(UNIT* hMonster, short wBossHcIdx)
 {
-    MonsterData* ptMonsterData = UnitGetMonsterData(hMonster);
+    MonsterData* ptMonsterData = ((MonsterData*)UnitGetMonsterData(hMonster));
     if (!ptMonsterData)
         return;
     ptMonsterData->wBossHcIdx = wBossHcIdx;

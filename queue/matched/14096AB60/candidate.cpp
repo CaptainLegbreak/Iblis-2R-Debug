@@ -1,5 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "Fog/NarrowCast.h"
 
 // A check whose report gets a message and the variables it speaks of.
 #define BC_ASSERT_WITH(expr, text, message, report, ...) \
@@ -106,7 +108,6 @@ struct Object_14096AB60_9
 
 D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 bool bcIsStrNullOrEmpty(char*);   // 0x0000000140362310
-int sub_0000000140382210(void*);   // 0x0000000140382210
 void* sub_00000001408ECD80(void*, void*);   // 0x00000001408ECD80
 void* sub_00000001408ED530(void*);   // 0x00000001408ED530
 D2DataTablesStrc const* DataTablesGetInstance(unsigned char);   // 0x0000000140924590
@@ -241,7 +242,7 @@ void DATATBLS_LoadPropertiesTxt(unsigned char nArg1)
         unsigned long long nLocal9 = 0;
         for (; (void*)nLocal9 < pLocal8; ++nLocal9)
         {
-            int nLocal10 = sub_0000000140382210((void*)nLocal9);
+            int nLocal10 = sub_0000000140382210((unsigned long long)((void*)nLocal9));
             void* pLocal11 = pLocal1->p278;
             void* pLocal12 = sub_00000001419D95A0(pLocal11, nLocal10, 1);
             if (!bcIsStrNullOrEmpty((char*)pLocal12) && sub_00000001419D9380((Object_1419D9380*)pLocal1->p270, (char*)pLocal12, 0) >= 0)

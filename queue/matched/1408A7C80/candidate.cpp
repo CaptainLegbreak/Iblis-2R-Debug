@@ -1,5 +1,8 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 #include "D2Assert.h"
+#include "D2Common/CmnAccess.h"
+#include "D2Common/CmnRand.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -51,13 +54,8 @@ struct Object_1408A7C80_2
 
 extern char g_0000000145CA6400[];   // 0x0000000145CA6400
 float sub_0000000140369130();   // 0x0000000140369130
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 UNIT* UnitGetEnemy(void*);   // 0x000000014039EF70
 void CUNIT_SetPathTargetToTargetUnit(void*, int);   // 0x00000001403A01F0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
-int sub_0000000140491090(D2SeedStrc*, int);   // 0x0000000140491090
 void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 int sub_00000001405F1100(UNIT*);   // 0x00000001405F1100
 void GFXUTIL_SetMotionVectorA(void*, int, int, int);   // 0x00000001405F1200
@@ -68,7 +66,6 @@ int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 int sub_0000000140704960(UNIT*, int*, int*);   // 0x0000000140704960
 void sub_00000001409E8EF0(Object_1409E8EF0*, unsigned int, unsigned int);   // 0x00000001409E8EF0
 void PATH_SetNewDistance(void*, unsigned char);   // 0x00000001409E9710
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 D2DynamicPathStrc* sub_00000001409F41F0(UNIT*);   // 0x00000001409F41F0
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 void sub_00000001409F9A70(UNIT*, int);   // 0x00000001409F9A70
@@ -94,7 +91,7 @@ int sub_00000001408A7C80(void* pArg1, int nArg2, int nArg3)
     {
         return 0;
     }
-    Object_1408A7C80_2* pLocal4 = (Object_1408A7C80_2*)sub_00000001403A81B0(nLocal1, nLocal3);
+    Object_1408A7C80_2* pLocal4 = (Object_1408A7C80_2*)((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal1, nLocal3));
     if (!pLocal4)
     {
         return 0;

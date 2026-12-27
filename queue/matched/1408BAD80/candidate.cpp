@@ -1,6 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 
+#include "D2Common/CmnAccess.h"
+
 struct D2UnitStrc;
 struct Object_140355A80;
 struct Object_140356B90;
@@ -132,8 +134,6 @@ int sub_0000000140367E00();   // 0x0000000140367E00
 bool sub_000000014036AEC0();   // 0x000000014036AEC0
 bool sub_000000014036B040();   // 0x000000014036B040
 void* sub_0000000140385240(Object_140385240*, unsigned char);   // 0x0000000140385240
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014039C750(int, int);   // 0x000000014039C750
 UNIT* sub_000000014039CEC0(int);   // 0x000000014039CEC0
 unsigned char sub_00000001404032B0(int);   // 0x00000001404032B0
@@ -181,9 +181,7 @@ void sub_00000001408BC890(Object_1408BC890*, Object_1408BC890_1*);   // 0x000000
 bool sub_00000001408BD840(void*);   // 0x00000001408BD840
 void* sub_00000001408BF9E0();   // 0x00000001408BF9E0
 bool sub_0000000140923CC0(void*);   // 0x0000000140923CC0
-unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetIdEx(UNIT*, char const*, int);   // 0x00000001409F3D30
-int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 int sub_00000001409F7610(void*);   // 0x00000001409F7610

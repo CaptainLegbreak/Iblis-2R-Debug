@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
+
+#include "D2Common/CmnAccess.h"
 
 struct D2SkillsTxt;
 struct D2UnitStrc;
@@ -68,9 +71,7 @@ struct Object_1409DA600_7
     unsigned short a38[1];
 };
 
-D2SkillsTxt const* SKILLS_GetSkillsTxtRecord(unsigned char, int);   // 0x000000014038E5C0
 void* sub_000000014038E6C0(unsigned char, int);   // 0x000000014038E6C0
-Record_1400C5F30* sub_00000001403A81B0(unsigned char, int);   // 0x00000001403A81B0
 int MISSILE_GetSkillMissileRange(unsigned char, int, int);   // 0x000000014063A2C0
 int sub_000000014072E590(unsigned char, int);   // 0x000000014072E590
 int sub_0000000140860C00(unsigned char, int, int);   // 0x0000000140860C00
@@ -300,7 +301,7 @@ int sub_00000001409DA600(unsigned char nArg1, void* pArg2, unsigned char nArg3, 
             nLocal2 = 0;
             break;
         }
-        void* pLocal5 = sub_00000001403A81B0(nArg1, (short)pLocal4->a38[nLocal3]);
+        void* pLocal5 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nArg1, (short)pLocal4->a38[nLocal3]));
         if (!pLocal5)
         {
             nLocal2 = 0;
@@ -325,7 +326,7 @@ int sub_00000001409DA600(unsigned char nArg1, void* pArg2, unsigned char nArg3, 
             nLocal2 = 0;
             break;
         }
-        void* pLocal8 = sub_00000001403A81B0(nArg1, (short)pLocal7->a38[nLocal6]);
+        void* pLocal8 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nArg1, (short)pLocal7->a38[nLocal6]));
         if (!pLocal8)
         {
             nLocal2 = 0;
@@ -350,7 +351,7 @@ int sub_00000001409DA600(unsigned char nArg1, void* pArg2, unsigned char nArg3, 
             nLocal2 = 0;
             break;
         }
-        void* pLocal11 = sub_00000001403A81B0(nArg1, (short)pLocal10->a38[nLocal9]);
+        void* pLocal11 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nArg1, (short)pLocal10->a38[nLocal9]));
         if (!pLocal11)
         {
             nLocal2 = 0;
@@ -371,7 +372,7 @@ int sub_00000001409DA600(unsigned char nArg1, void* pArg2, unsigned char nArg3, 
             break;
         }
         int nLocal14 = (short)pLocal13->a38[nLocal12];
-        D2MissilesTxt* pLocal15 = (D2MissilesTxt*)sub_00000001403A81B0(nArg1, nLocal14);
+        D2MissilesTxt* pLocal15 = (D2MissilesTxt*)((Record_1400C5F30*)DataTables_GetMissileTxt(nArg1, nLocal14));
         if (!pLocal15)
         {
             nLocal2 = 0;
@@ -446,7 +447,7 @@ int sub_00000001409DA600(unsigned char nArg1, void* pArg2, unsigned char nArg3, 
             nLocal2 = 0;
             break;
         }
-        void* pLocal19 = sub_00000001403A81B0(nArg1, (short)pLocal18->a38[nLocal17]);
+        void* pLocal19 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nArg1, (short)pLocal18->a38[nLocal17]));
         if (!pLocal19)
         {
             nLocal2 = 0;
@@ -471,7 +472,7 @@ int sub_00000001409DA600(unsigned char nArg1, void* pArg2, unsigned char nArg3, 
             nLocal2 = 0;
             break;
         }
-        void* pLocal22 = sub_00000001403A81B0(nArg1, (short)pLocal21->a38[nLocal20]);
+        void* pLocal22 = ((Record_1400C5F30*)DataTables_GetMissileTxt(nArg1, (short)pLocal21->a38[nLocal20]));
         if (!pLocal22)
         {
             nLocal2 = 0;

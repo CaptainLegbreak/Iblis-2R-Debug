@@ -1,6 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 
+#include "D2Common/CmnAccess.h"
+
 struct D2DynamicPathStrc;
 struct Object_1409EEBC0_1;
 struct Object_1409EEE00;
@@ -78,8 +80,6 @@ struct Object_1409E7B60_1
 extern unsigned short g_0000000145CCF424;   // 0x0000000145CCF424
 extern unsigned short g_0000000145CCF426;   // 0x0000000145CCF426
 extern char g_0000000145CD2920[];   // 0x0000000145CD2920
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void sub_00000001409E9E80(D2DynamicPathStrc*, int);   // 0x00000001409E9E80
 // iblis: differs the types here are placeholders, and the code is the same
 void PATH_AddCollisionFootprintForUnit(void*);   // 0x00000001409EA330
@@ -93,7 +93,6 @@ int sub_00000001409EEA80(D2DynamicPathStrc*, void*);   // 0x00000001409EEA80
 unsigned char sub_00000001409EECD0(Object_1409EEBC0_1*);   // 0x00000001409EECD0
 int sub_00000001409EEE00(UNIT*, Object_1409EEE00*);   // 0x00000001409EEE00
 void sub_00000001409EEF40(void*, void*);   // 0x00000001409EEF40
-int UnitGetType(UNIT*);   // 0x00000001409F3CD0
 int GetCachedSizeX(UNIT*);   // 0x00000001409F6FB0
 int sub_0000000140A35850(void*, int, int, int, int);   // 0x0000000140A35850
 int sub_0000000140A65CD0(void*, int, int);   // 0x0000000140A65CD0

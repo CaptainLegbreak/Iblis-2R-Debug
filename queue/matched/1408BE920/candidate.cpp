@@ -1,6 +1,8 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
 
+#include "D2Common/CmnAccess.h"
+
 struct D2UIManagerStrc;
 struct Object_1403916E0_1;
 struct Object_14040D670;
@@ -78,14 +80,13 @@ struct Interface_1408BE920
 };
 
 void* sub_00000001403916E0(Object_1403916E0_1*);   // 0x00000001403916E0
-int UnitGetGameX(UNIT*);   // 0x0000000140391D20
-int UnitGetGameY(UNIT*);   // 0x0000000140391DF0
 void* sub_000000014040D670(Object_14040D670*, void*, void*);   // 0x000000014040D670
 void* GetItemInCursor();   // 0x000000014054CA80
 void* sub_00000001406A3DB0(void*);   // 0x00000001406A3DB0
 void sub_00000001406AC8E0(void*, void*);   // 0x00000001406AC8E0
 void* sub_000000014088DC80(Object_14088DC80_2*, Object_14088DC80_3*);   // 0x000000014088DC80
 void* sub_00000001408BF0E0(void*, void*, void*, float, float, void*);   // 0x00000001408BF0E0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000140A42040(void*, void*, void*, void*, int);   // 0x0000000140A42040
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
 D2UIManagerStrc* sub_000000014158F8B0();   // 0x000000014158F8B0
