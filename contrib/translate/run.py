@@ -2,7 +2,7 @@
 import os, sys, re, json, csv, collections, struct
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT_ = os.path.dirname(os.path.dirname(HERE)); sys.path[:0] = [HERE, os.path.join(ROOT_, 'tools')]
 _argv, sys.argv = sys.argv, sys.argv[:1]
-from common import *; import brief
+from common import *; import brief, match
 sys.argv = _argv
 from front import *; from flow import Flow; from back import Writer, isp, SIZE
 img = Image(settings()['image'])
@@ -142,6 +142,7 @@ def what(va):
     if img.section(t) == '.rdata':
         b = img.read(t, 2000).split(b'\0')[0]
         if all(31 < c < 127 or c in (9, 10, 13) for c in b) and (len(b) or True) and len(b) < 1990: 
+            if len(b) < 2 and match.goes_on(b + b'\0', va, img.read(t + len(b) + 1, 32)): return 'data', t   # a table or a wide text, no text of one letter
             if len(b) >= 1 or img.read(t, 1) == b'\0' and t % 8 == 0: return 'str', b.decode('latin1')
     return 'data', t
 def dname(va):
