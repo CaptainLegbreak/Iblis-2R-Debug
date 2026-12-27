@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140969060",
+ "target": "DATATBLS_LoadItemRatioTxt",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140969060"
+ ],
+ "imports": {},
+ "source_sha256": "498c00fde4e72de66699dafc0ba58820ea152d5059196902f50098eb920341db",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 22:57:44",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

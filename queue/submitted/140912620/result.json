@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140912620",
+ "target": "STATLIST_SetUnitStat",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140912620",
+  "0x000000014091FE60"
+ ],
+ "imports": {},
+ "source_sha256": "6a33716c92193ac4c92d712efbd3b60ee9d7fcbe18da234d81fb715d62b49697",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 22:57:34",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

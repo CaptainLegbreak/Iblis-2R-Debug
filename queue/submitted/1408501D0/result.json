@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408501D0",
+ "target": "SKILLDESC_AppendManaCost",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001408501D0"
+ ],
+ "imports": {},
+ "source_sha256": "14af507f7c726cd8a1caef4060a6fba519e08009790d27781b5398b5d0471391",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 22:57:13",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}
