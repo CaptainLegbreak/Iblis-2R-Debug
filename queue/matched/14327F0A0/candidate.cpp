@@ -3,9 +3,9 @@
 enum class Byte : unsigned char {};
 
 // 0x000000014327F0A0
-unsigned char sub_000000014327F0A0(unsigned char nArg1)
+unsigned char sub_000000014327F0A0(unsigned char api)
 {
-    switch (Byte(nArg1))
+    switch (Byte(api))
     {
     case Byte(0):
         return 1;

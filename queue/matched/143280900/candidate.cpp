@@ -45,13 +45,13 @@ bool sub_00000001433CB1B0(unsigned char, unsigned char);   // 0x00000001433CB1B0
 int bcVSPrintf(void*, void*, void*, void*);   // 0x0000000143782830
 
 // 0x0000000143280900
-void pmLogV(Object_143280900_2* pArg1, unsigned char nArg2, void* pArg3, void* pArg4, int nArg5, void* pArg6, void* pArg7)
+void pmLogV(Object_143280900_2* instance, unsigned char level, void* function, void* r, int flags, void* fmt, void* arglist)
 {
-    Object_143280900 tLocal1;
-    bcVSPrintf(&tLocal1, (void*)0x400, pArg6, pArg7);
-    Object_143280900_1* pLocal2 = (Object_143280900_1*)sub_0000000143285440(pArg1);
-    Object_143280900_3* pLocal3 = (Object_143280900_3*)pArg1->Slot16();
-    if (sub_00000001433CB1B0(pLocal3->n0C, nArg2))
-        sub_00000001432853C0(&nArg5, 2);
-    pLocal2->Slot1(*(bool*)&nArg2, pArg3, pArg4, nArg5, &tLocal1);
+    Object_143280900 message;
+    bcVSPrintf(&message, (void*)0x400, fmt, arglist);
+    Object_143280900_1* logHandler = (Object_143280900_1*)sub_0000000143285440(instance);
+    Object_143280900_3* debugSettings = (Object_143280900_3*)instance->Slot16();
+    if (sub_00000001433CB1B0(debugSettings->n0C, level))
+        sub_00000001432853C0(&flags, 2);
+    logHandler->Slot1(*(bool*)&level, function, r, flags, &message);
 }

@@ -5,12 +5,12 @@ void* sub_0000000142A11550(void*, void*);   // 0x0000000142A11550
 void* sub_0000000142A13800(void*);   // 0x0000000142A13800
 
 // 0x0000000142A117B0
-void* sub_0000000142A117B0(void* pArg1, void** pArg2, void* pArg3)
+void* sub_0000000142A117B0(void* pArg1, void** lhs, void* rhs)
 {
-    void* pLocal1 = *pArg2;
+    void* pLocal1 = *lhs;
     long long nLocal2 = (long long)sub_0000000142A13800(&pLocal1);
     void* pLocal3;
-    long long nLocal4 = nLocal2 - (long long)sub_0000000142A13800(sub_0000000142A11550(&pLocal3, pArg3));
+    long long nLocal4 = nLocal2 - (long long)sub_0000000142A13800(sub_0000000142A11550(&pLocal3, rhs));
     sub_0000000142A11450(pArg1, &nLocal4);
     return pArg1;
 }

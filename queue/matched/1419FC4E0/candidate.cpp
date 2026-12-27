@@ -3,8 +3,8 @@
 void sub_00000001419FC5C0(void*);   // 0x00000001419FC5C0
 
 // 0x00000001419FC4E0
-void sub_00000001419FC4E0(void* pArg1)
+void sub_00000001419FC4E0(void* m)
 {
     if (0 != 0)
-        sub_00000001419FC5C0(pArg1);
+        sub_00000001419FC5C0(m);
 }

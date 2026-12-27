@@ -10,9 +10,9 @@ struct Object_141802A90
 
 
 // 0x0000000141802A90
-float bcGetW(Object_141802A90* pArg1)
+float bcGetW(Object_141802A90* v)
 {
     float fLocal1;
-    _mm_store_ss(&fLocal1, _mm_shuffle_ps(pArg1->n00, pArg1->n00, 255));
+    _mm_store_ss(&fLocal1, _mm_shuffle_ps(v->n00, v->n00, 255));
     return fLocal1;
 }

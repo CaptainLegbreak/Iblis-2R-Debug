@@ -33,15 +33,15 @@ void sub_0000000140FF5FC0(void*);   // 0x0000000140FF5FC0
 // iblis: differs this caller does not show the class behind the pointer
 
 // 0x0000000140FE2120
-void* sub_0000000140FE2120(void* pArg1, Object_140FE2120_1* pArg2, Object_140FE2120* pArg3)
+void* sub_0000000140FE2120(void* pArg1, Object_140FE2120_1* first, Object_140FE2120* last)
 {
     sub_0000000140FF5FC0(pArg1);
     Object_140FE2120 tLocal1;
-    tLocal1 = *pArg3;
+    tLocal1 = *last;
     Object_140FE2120 tLocal2;
     tLocal2 = tLocal1;
     Object_140FE2120_1 tLocal3;
-    tLocal3 = *pArg2;
+    tLocal3 = *first;
     Object_140FE2120_1 tLocal4;
     tLocal4 = tLocal3;
     Object_140FE2120_2 tLocal5;

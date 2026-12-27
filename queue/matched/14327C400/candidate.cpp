@@ -64,6 +64,7 @@ void* sub_0000000140A26B90(void*, void*);   // 0x0000000140A26B90
 void* sub_000000014101C9F0(void*);   // 0x000000014101C9F0
 // iblis: differs the object is seen here through a placeholder type of this unit
 void* sub_000000014101EE10(void*, void*);   // 0x000000014101EE10
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_000000014101F7F0(unsigned char*);   // 0x000000014101F7F0
 void* sub_0000000142EC1900(void*);   // 0x0000000142EC1900
 void* sub_0000000142F012F0(Object_142F012F0_1*);   // 0x0000000142F012F0
@@ -82,28 +83,28 @@ void* sub_000000014327C400(Object_14327C400* pArg1)
 {
 #line 86 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\util\\streaming_engine.cpp"
     D2_ASSERT_TEXT(pArg1->p08, "m_device");
-    void* pLocal1;
-    sub_0000000140A26B90(&pLocal1, &pArg1->n00);
-    Object_14327C400_2* pLocal2 = (Object_14327C400_2*)sub_0000000142F01F00(&pArg1->n10);
-    if (!pLocal2)
+    void* lock;
+    sub_0000000140A26B90(&lock, &pArg1->n00);
+    Object_14327C400_2* page = (Object_14327C400_2*)sub_0000000142F01F00(&pArg1->n10);
+    if (!page)
     {
-        Group_14327C400_3 tGroup3;
+        Group_14327C400_3 desc;
 
-        sub_000000014101C9F0(&tGroup3.tLocal3);
-        sub_000000014101EE10(&tGroup3.pLocal4, (void*)"pmUploadAllocator");
-        tGroup3.tLocal3.n0C = pArg1->n60;
-        void* pLocal6;
+        sub_000000014101C9F0(&desc.tLocal3);
+        sub_000000014101EE10(&desc.pLocal4, (void*)"pmUploadAllocator");
+        desc.tLocal3.n0C = pArg1->n60;
+        void* buffer;
         void* pLocal5;
-        if (!sub_000000014101F7F0((unsigned char*)((Interface_14327C400*)pArg1->p08)->vf2(&pLocal5, &tGroup3.tLocal3, 9, &pLocal6)))
+        if (!sub_000000014101F7F0((unsigned char*)((Interface_14327C400*)pArg1->p08)->vf2(&pLocal5, &desc.tLocal3, 9, &buffer)))
         {
             void* pLocal7 = 0;
-            ((sub_00000001433997B0_Guard*)(&pLocal1))->sub_00000001433997B0_Guard::~sub_00000001433997B0_Guard();
+            ((sub_00000001433997B0_Guard*)(&lock))->sub_00000001433997B0_Guard::~sub_00000001433997B0_Guard();
             return pLocal7;
         }
-        void* pLocal8 = sub_0000000142EC1900(pArg1->p08);
-        pLocal2 = (Object_14327C400_2*)sub_0000000142F012F0((Object_142F012F0_1*)pLocal8);
-        pLocal2->p10 = pLocal6;
-        pLocal2->p20 = ((Interface_14327C400*)pArg1->p08)->vf13(pLocal6, 0, 0);
+        void* allocator = sub_0000000142EC1900(pArg1->p08);
+        page = (Object_14327C400_2*)sub_0000000142F012F0((Object_142F012F0_1*)allocator);
+        page->p10 = buffer;
+        page->p20 = ((Interface_14327C400*)pArg1->p08)->vf13(buffer, 0, 0);
         ++pArg1->n64;
     }
     else
@@ -112,8 +113,8 @@ void* sub_000000014327C400(Object_14327C400* pArg1)
         D2_ASSERT_TEXT(pArg1->n20, "m_freeCount");
         --pArg1->n20;
     }
-    pLocal2->n18 = 0;
-    void* pLocal9 = pLocal2;
-    ((sub_00000001433997B0_Guard*)(&pLocal1))->sub_00000001433997B0_Guard::~sub_00000001433997B0_Guard();
+    page->n18 = 0;
+    void* pLocal9 = page;
+    ((sub_00000001433997B0_Guard*)(&lock))->sub_00000001433997B0_Guard::~sub_00000001433997B0_Guard();
     return pLocal9;
 }

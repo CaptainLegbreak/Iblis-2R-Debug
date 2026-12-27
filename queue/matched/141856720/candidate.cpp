@@ -3,7 +3,7 @@
 void sub_0000000141857CB0(void*, void*);   // 0x0000000141857CB0
 
 // 0x0000000141856720
-void sub_0000000141856720(void** pArg1, void** pArg2)
+void sub_0000000141856720(void** pArg1, void** c)
 {
-    sub_0000000141857CB0(*pArg1, *pArg2);
+    sub_0000000141857CB0(*pArg1, *c);
 }

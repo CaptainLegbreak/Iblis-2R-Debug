@@ -20,20 +20,20 @@ extern "C" int fputs(const char*, void*);
 
 namespace pmDefaultLogHandler {
 // 0x0000000143280A10
-void OnEvent(void* pArg1, unsigned char nArg2, void* pArg3, void* pArg4, int nArg5, void* pArg6)
+void OnEvent(void* pArg1, unsigned char level, void* function, void* r, int flags, void* message)
 {
-    Object_143280A10 tLocal1;
-    sub_00000001432806D0(&tLocal1, (void*)(unsigned long long)(unsigned int)sub_0000000141017520(&tLocal1), nArg2, pArg3, pArg4, 1, pArg6);
-    if (bcIsDebuggerPresent() && sub_0000000143284F70(sub_0000000143285000(nArg5, 1)))
+    Object_143280A10 buf;
+    sub_00000001432806D0(&buf, (void*)(unsigned long long)(unsigned int)sub_0000000141017520(&buf), level, function, r, 1, message);
+    if (bcIsDebuggerPresent() && sub_0000000143284F70(sub_0000000143285000(flags, 1)))
     {
-        bcOutputDebugString((char const*)(&tLocal1));
+        bcOutputDebugString((char const*)(&buf));
     }
     else
     {
-        fputs((const char*)(&tLocal1), __acrt_iob_func(1));
+        fputs((const char*)(&buf), __acrt_iob_func(1));
         fflush(__acrt_iob_func(1));
     }
-    if (bcIsDebuggerPresent() && sub_0000000143284FC0(sub_0000000143285000(nArg5, 2)))
+    if (bcIsDebuggerPresent() && sub_0000000143284FC0(sub_0000000143285000(flags, 2)))
     {
         __debugbreak();
     }

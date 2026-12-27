@@ -17,12 +17,13 @@ void* sub_0000000140FE1E10(void*, void*);   // 0x0000000140FE1E10
 void* sub_0000000140FE3860(void*);   // 0x0000000140FE3860
 void* sub_0000000140FE39D0(void*);   // 0x0000000140FE39D0
 void sub_0000000140FE4510(void*, void*, void*);   // 0x0000000140FE4510
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140FE1740
-void sub_0000000140FE1740(Object_140FE1740* pArg1, unsigned char nArg2, void* pArg3)
+void sub_0000000140FE1740(Object_140FE1740* pArg1, unsigned char nArg2, void* args)
 {
-    void* pLocal1 = sub_0000000140FE1E10(sub_0000000140FE3860(&pArg1->n10), pArg3);
-    void* pLocal2 = sub_0000000140FE1D20(sub_0000000140FE39D0(&pArg1->n10), pArg3);
+    void* pLocal1 = sub_0000000140FE1E10(sub_0000000140FE3860(&pArg1->n10), args);
+    void* pLocal2 = sub_0000000140FE1D20(sub_0000000140FE39D0(&pArg1->n10), args);
     Object_140FE1740_1 tLocal3;
     tLocal3 = pArg1->t00;
     Object_140FE1740_1 tLocal4;

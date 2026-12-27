@@ -25,14 +25,14 @@ struct Object_14327EEB0
 int sub_00000001432802C0(int, int);   // 0x00000001432802C0
 
 // 0x000000014327EEB0
-unsigned char sub_000000014327EEB0(Object_14327EEB0* pArg1, int nArg2, unsigned char* pArg3, int nArg4)
+unsigned char sub_000000014327EEB0(Object_14327EEB0* device, int count, unsigned char* formats, int requiredFormatCaps)
 {
-    for (unsigned int nLocal1 = 0; nLocal1 < nArg2; ++nLocal1)
+    for (unsigned int i = 0; i < count; ++i)
     {
-        unsigned char nLocal2 = pArg3[(unsigned long long)nLocal1];
-        int nLocal3 = pArg1->Slot16(*(bool*)&nLocal2, 0);
-        if (sub_00000001432802C0(nLocal3, nArg4) == nArg4)
-            return nLocal2;
+        unsigned char format = formats[(unsigned long long)i];
+        int formatCaps = device->Slot16(*(bool*)&format, 0);
+        if (sub_00000001432802C0(formatCaps, requiredFormatCaps) == requiredFormatCaps)
+            return format;
     }
     return 0;
 }

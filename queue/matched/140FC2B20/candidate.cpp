@@ -8,10 +8,10 @@ int sub_0000000140FC0D20(int);   // 0x0000000140FC0D20
 int sub_0000000140FC2B20(int* pArg1)
 {
     int nLocal1 = pArg1[0];
-    int nLocal2 = nLocal1;
-    nLocal2 ^= sub_0000000140FC0D10(nLocal2);
-    nLocal2 ^= sub_0000000140FC0D20(nLocal2);
-    nLocal2 ^= sub_0000000140FC0D00(nLocal2);
-    pArg1[0] = nLocal2;
-    return 0 ? nLocal2 * 0 : nLocal2 + nLocal1;
+    int s1 = nLocal1;
+    s1 ^= sub_0000000140FC0D10(s1);
+    s1 ^= sub_0000000140FC0D20(s1);
+    s1 ^= sub_0000000140FC0D00(s1);
+    pArg1[0] = s1;
+    return 0 ? s1 * 0 : s1 + nLocal1;
 }

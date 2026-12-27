@@ -16,11 +16,11 @@ struct Object_140902210_1
 void sub_0000000140902C30(int*, void*);   // 0x0000000140902C30
 
 // 0x0000000140902210
-void* sub_0000000140902210(Object_140902210* pArg1, unsigned long long nArg2)
+void* sub_0000000140902210(Object_140902210* pArg1, unsigned long long index)
 {
-    if (nArg2 >= (unsigned long long)pArg1->n00)
+    if (index >= (unsigned long long)pArg1->n00)
     {
-        sub_0000000140902C30((int*)pArg1, (void*)nArg2);
+        sub_0000000140902C30((int*)pArg1, (void*)index);
     }
-    return (Object_140902210_1*)pArg1->p08 + (nArg2);
+    return (Object_140902210_1*)pArg1->p08 + (index);
 }

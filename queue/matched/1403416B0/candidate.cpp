@@ -14,9 +14,9 @@ struct Object_1403416B0_1
 
 
 // 0x00000001403416B0
-void sub_00000001403416B0(void* pArg1, void* pArg2)
+void sub_00000001403416B0(void* pArg1, void* p)
 {
-    Object_1403416B0_1* pLocal1 = (Object_1403416B0_1*)pArg2;
+    Object_1403416B0_1* pLocal1 = (Object_1403416B0_1*)p;
     void* pLocal3;
     if (pLocal1)
     {

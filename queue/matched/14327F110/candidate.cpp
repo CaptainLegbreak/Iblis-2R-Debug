@@ -17,13 +17,14 @@ struct Object_14327F110
 
 extern char g_000000014818DFF0[];   // 0x000000014818DFF0
 void* sub_000000014327DC60(void*, void*);   // 0x000000014327DC60
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014327F110
-void* sub_000000014327F110(Object_14327F110* pArg1, Object_14327F110_1* pArg2)
+void* sub_000000014327F110(Object_14327F110* pArg1, Object_14327F110_1* desc)
 {
     sub_000000014327DC60(pArg1, pArg1);
     pArg1->p00 = g_000000014818DFF0;
-    pArg1->p10 = pArg2->p00;
-    pArg1->p18 = pArg2->p08;
+    pArg1->p10 = desc->p00;
+    pArg1->p18 = desc->p08;
     return pArg1;
 }

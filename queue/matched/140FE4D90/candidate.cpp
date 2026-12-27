@@ -9,16 +9,18 @@ struct Object_140FE4D90
 void* sub_0000000140381E10(void*);   // 0x0000000140381E10
 bool sub_0000000140FE9A10(void*, void*);   // 0x0000000140FE9A10
 void* sub_0000000140FE9FD0(void*);   // 0x0000000140FE9FD0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000140FEA500(void*);   // 0x0000000140FEA500
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000140FE4D90
-void* sub_0000000140FE4D90(Object_140FE4D90* pArg1, void* pArg2, void* pArg3, Object_140FE4D90* pArg4)
+void* sub_0000000140FE4D90(Object_140FE4D90* pArg1, void* first, void* last, Object_140FE4D90* result)
 {
-    while (sub_0000000140FE9A10(pArg2, pArg3))
+    while (sub_0000000140FE9A10(first, last))
     {
-        unsigned char nLocal1 = *(unsigned char*)sub_0000000140381E10(sub_0000000140FE9FD0(sub_0000000140FEA500(pArg3)));
-        *(unsigned char*)sub_0000000140FE9FD0(sub_0000000140FEA500(pArg4)) = nLocal1;
+        unsigned char nLocal1 = *(unsigned char*)sub_0000000140381E10(sub_0000000140FE9FD0(sub_0000000140FEA500(last)));
+        *(unsigned char*)sub_0000000140FE9FD0(sub_0000000140FEA500(result)) = nLocal1;
     }
-    *pArg1 = *pArg4;
+    *pArg1 = *result;
     return pArg1;
 }

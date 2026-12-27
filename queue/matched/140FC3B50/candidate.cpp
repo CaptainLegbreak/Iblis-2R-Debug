@@ -5,18 +5,18 @@ int sub_0000000140FC3A10(int);   // 0x0000000140FC3A10
 void sub_0000000140FC3B00(void*);   // 0x0000000140FC3B00
 
 // 0x0000000140FC3B50
-void sub_0000000140FC3B50(int* pArg1, int nArg2)
+void sub_0000000140FC3B50(int* pArg1, int s)
 {
-    if (nArg2 == 0)
-        nArg2 = 1;
+    if (s == 0)
+        s = 1;
     if (0 != 1)
-        pArg1[0] = nArg2;
+        pArg1[0] = s;
     else
     {
-        for (long long nLocal1 = 0; (unsigned long long)nLocal1 < 1; ++nLocal1)
+        for (long long i = 0; (unsigned long long)i < 1; ++i)
         {
-            nArg2 = sub_0000000140FC3A10(nArg2);
-            pArg1[nLocal1] = nArg2;
+            s = sub_0000000140FC3A10(s);
+            pArg1[i] = s;
         }
     }
     sub_0000000140FC3B00(pArg1);

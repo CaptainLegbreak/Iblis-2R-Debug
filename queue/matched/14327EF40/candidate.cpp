@@ -50,24 +50,24 @@ void* sub_000000014101D7F0(void*);   // 0x000000014101D7F0
 int sub_000000014327FF50(void*);   // 0x000000014327FF50
 
 // 0x000000014327EF40
-void* sub_000000014327EF40(Object_14327EF40_1* pArg1, void* pArg2, void* pArg3, unsigned int nArg4, void* pArg5)
+void* sub_000000014327EF40(Object_14327EF40_1* pArg1, void* device, void* nativeViewHandle, unsigned int count, void* formats)
 {
-    unsigned short aLocal1[64];
-    VectorConstructorIterator((long long)aLocal1, 2, 64, (void(*)(void*))sub_000000014101D7F0);
-    Object_14327EF40 tLocal2;
-    tLocal2.n10 = sub_000000014327FF50(aLocal1);
-    ((Interface_14327EF40*)pArg2)->vf17(&tLocal2.n14, pArg3, &tLocal2.n10, aLocal1);
-    tLocal2.n08 = 0;
-    for (; tLocal2.n08 < nArg4; ++tLocal2.n08)
+    unsigned short availFormats[64];
+    VectorConstructorIterator((long long)availFormats, 2, 64, (void(*)(void*))sub_000000014101D7F0);
+    Object_14327EF40 reqFormat;
+    reqFormat.n10 = sub_000000014327FF50(availFormats);
+    ((Interface_14327EF40*)device)->vf17(&reqFormat.n14, nativeViewHandle, &reqFormat.n10, availFormats);
+    reqFormat.n08 = 0;
+    for (; reqFormat.n08 < count; ++reqFormat.n08)
     {
-        tLocal2.n00 = ((unsigned short*)pArg5)[tLocal2.n08];
-        tLocal2.n0C = 0;
-        for (; tLocal2.n0C < tLocal2.n10; ++tLocal2.n0C)
+        reqFormat.n00 = ((unsigned short*)formats)[reqFormat.n08];
+        reqFormat.n0C = 0;
+        for (; reqFormat.n0C < reqFormat.n10; ++reqFormat.n0C)
         {
-            tLocal2.n04 = aLocal1[tLocal2.n0C];
-            if (*(E8*)&*(unsigned char*)((char*)&tLocal2 + 0) == *(E8*)&*(unsigned char*)((char*)&tLocal2 + 4) && *(E8*)&*(unsigned char*)((char*)&tLocal2 + 1) == *(E8*)&*(unsigned char*)((char*)&tLocal2 + 5))
+            reqFormat.n04 = availFormats[reqFormat.n0C];
+            if (*(E8*)&*(unsigned char*)((char*)&reqFormat + 0) == *(E8*)&*(unsigned char*)((char*)&reqFormat + 4) && *(E8*)&*(unsigned char*)((char*)&reqFormat + 1) == *(E8*)&*(unsigned char*)((char*)&reqFormat + 5))
             {
-                pArg1->n00 = tLocal2.n00;
+                pArg1->n00 = reqFormat.n00;
                 return pArg1;
             }
         }

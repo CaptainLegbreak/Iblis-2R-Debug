@@ -4,13 +4,13 @@
 
 
 // 0x0000000141A0DEF0
-void sub_0000000141A0DEF0(int nArg1)
+void sub_0000000141A0DEF0(int m)
 {
-    if (!nArg1)
+    if (!m)
     {
         return;
     }
-    if (nArg1 != 5)
+    if (m != 5)
     {
         return;
     }

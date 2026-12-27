@@ -77,27 +77,27 @@ void* sub_00000001433C7840(unsigned char);   // 0x00000001433C7840
 void* sub_00000001433C78D0(void*, void*, unsigned short);   // 0x00000001433C78D0
 
 // 0x0000000143280BC0
-void sub_0000000143280BC0(void* pArg1, Object_143280BC0_1* pArg2)
+void sub_0000000143280BC0(void* pArg1, Object_143280BC0_1* info)
 {
     Object_143280BC0 tLocal1 = {};
-    pmLog(pArg1, 0, nullptr, tLocal1.p00, 0, (void*)"name: %s", pArg2->p00);
+    pmLog(pArg1, 0, nullptr, tLocal1.p00, 0, (void*)"name: %s", info->p00);
     Object_143280BC0_2 tLocal2 = {};
-    pmLog(pArg1, 0, nullptr, tLocal2.p00, 0, (void*)"driverVersion: 0x%016llx", pArg2->p08);
+    pmLog(pArg1, 0, nullptr, tLocal2.p00, 0, (void*)"driverVersion: 0x%016llx", info->p08);
     Object_143280BC0_3 tLocal3 = {};
-    Object_143280BC0_4 tLocal4;
-    pmLog(pArg1, 0, nullptr, tLocal3.p00, 0, (void*)"vendorId: %s", sub_00000001433C78D0(&tLocal4, (void*)256, pArg2->n10));
+    Object_143280BC0_4 buf;
+    pmLog(pArg1, 0, nullptr, tLocal3.p00, 0, (void*)"vendorId: %s", sub_00000001433C78D0(&buf, (void*)256, info->n10));
     Object_143280BC0_5 tLocal5 = {};
-    pmLog(pArg1, 0, nullptr, tLocal5.p00, 0, (void*)"deviceId: 0x%04x", pArg2->n12);
+    pmLog(pArg1, 0, nullptr, tLocal5.p00, 0, (void*)"deviceId: 0x%04x", info->n12);
     Object_143280BC0_6 tLocal6 = {};
-    pmLog(pArg1, 0, nullptr, tLocal6.p00, 0, (void*)"subsystemVendorId: 0x%04x", pArg2->n14);
+    pmLog(pArg1, 0, nullptr, tLocal6.p00, 0, (void*)"subsystemVendorId: 0x%04x", info->n14);
     Object_143280BC0_7 tLocal7 = {};
-    pmLog(pArg1, 0, nullptr, tLocal7.p00, 0, (void*)"subsystemId: 0x%04x", pArg2->n16);
+    pmLog(pArg1, 0, nullptr, tLocal7.p00, 0, (void*)"subsystemId: 0x%04x", info->n16);
     Object_143280BC0_8 tLocal8 = {};
-    pmLog(pArg1, 0, nullptr, tLocal8.p00, 0, (void*)"revisionId: 0x%02x", pArg2->n18);
+    pmLog(pArg1, 0, nullptr, tLocal8.p00, 0, (void*)"revisionId: 0x%02x", info->n18);
     Object_143280BC0_9 tLocal9 = {};
-    pmLog(pArg1, 0, nullptr, tLocal9.p00, 0, (void*)"type: %s", sub_00000001433C7840(pArg2->n1A));
+    pmLog(pArg1, 0, nullptr, tLocal9.p00, 0, (void*)"type: %s", sub_00000001433C7840(info->n1A));
     Object_143280BC0_10 tLocal10 = {};
-    pmLog(pArg1, 0, nullptr, tLocal10.p00, 0, (void*)"luid: %016x", pArg2->p30);
+    pmLog(pArg1, 0, nullptr, tLocal10.p00, 0, (void*)"luid: %016x", info->p30);
     Object_143280BC0_11 tLocal11 = {};
-    pmLog(pArg1, 0, nullptr, tLocal11.p00, 0, (void*)"index: %u", pArg2->n38);
+    pmLog(pArg1, 0, nullptr, tLocal11.p00, 0, (void*)"index: %u", info->n38);
 }

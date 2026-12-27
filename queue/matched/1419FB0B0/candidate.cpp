@@ -9,7 +9,7 @@ struct Object_1419FB0B0
 void* sub_00000001419FB1D0(long long, long long, unsigned char);   // 0x00000001419FB1D0
 
 // 0x00000001419FB0B0
-void* sub_00000001419FB0B0(long long nArg1, void* pArg2, Object_1419FB0B0* pArg3, unsigned char nArg4)
+void* sub_00000001419FB0B0(long long first, void* last, Object_1419FB0B0* value, unsigned char nArg4)
 {
-    return sub_00000001419FB1D0(nArg1, (long long)((char*)pArg2 - nArg1), pArg3->n00);
+    return sub_00000001419FB1D0(first, (long long)((char*)last - first), value->n00);
 }

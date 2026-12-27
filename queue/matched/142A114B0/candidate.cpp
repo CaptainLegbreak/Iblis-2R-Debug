@@ -10,9 +10,9 @@ void* sub_0000000142A12400(void*, void*);   // 0x0000000142A12400
 void* sub_0000000142A13800(void*);   // 0x0000000142A13800
 
 // 0x0000000142A114B0
-void* sub_0000000142A114B0(void** pArg1, void* pArg2)
+void* sub_0000000142A114B0(void** pArg1, void* d)
 {
     Object_142A114B0 tLocal1;
-    *pArg1 = sub_0000000142A13800(sub_0000000142A12400(&tLocal1, pArg2));
+    *pArg1 = sub_0000000142A13800(sub_0000000142A12400(&tLocal1, d));
     return pArg1;
 }

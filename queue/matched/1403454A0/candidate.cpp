@@ -15,9 +15,9 @@ struct Object_1403454A0_1
 extern char g_0000000145B90B50[];   // 0x0000000145B90B50
 
 // 0x00000001403454A0
-void* sub_00000001403454A0(Object_1403454A0* pArg1, void* pArg2)
+void* sub_00000001403454A0(Object_1403454A0* pArg1, void* attr)
 {
     pArg1->p00 = g_0000000145B90B50;
-    *(Object_1403454A0_1*)(&pArg1->n08) = *(Object_1403454A0_1*)pArg2;
+    *(Object_1403454A0_1*)(&pArg1->n08) = *(Object_1403454A0_1*)attr;
     return pArg1;
 }

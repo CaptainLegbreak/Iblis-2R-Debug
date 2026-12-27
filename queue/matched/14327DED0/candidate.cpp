@@ -3,8 +3,8 @@
 void sub_000000014327FF00(void*, void*, void*, void*, void*, void*, void*, void*, void*);   // 0x000000014327FF00
 
 // 0x000000014327DED0
-void sub_000000014327DED0(void* pArg1, unsigned char nArg2, void* pArg3, int nArg4, void* pArg5, void* pArg6, void* pArg7, void* pArg8, void* pArg9, void* pArg10)
+void sub_000000014327DED0(void* pArg1, unsigned char primitiveType, void* argsBuffer, int argsOffset, void* commandCount, void* indexBuffer, void* indexOffset, void* indexType, void* countBuffer, void* countOffset)
 {
     if (0)
-        sub_000000014327FF00(&nArg2, &pArg3, &nArg4, &pArg5, &pArg6, &pArg7, &pArg8, &pArg9, &pArg10);
+        sub_000000014327FF00(&primitiveType, &argsBuffer, &argsOffset, &commandCount, &indexBuffer, &indexOffset, &indexType, &countBuffer, &countOffset);
 }
