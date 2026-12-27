@@ -12,3 +12,4 @@ work/
 *.ilk
 .iblis.lock
 build/.member_probes.json*
+build/.members_all.json

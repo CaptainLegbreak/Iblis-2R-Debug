@@ -122,7 +122,8 @@ def main():
             if args.show in c['names']:
                 print(json.dumps(c, indent=1))
         return
-    members = json.load(open(os.path.join(ROOT, 'build', 'members.json')))
+    p = os.path.join(ROOT, 'build', '.members_all.json')       # with the placeholders of one unit, when tools/headers.py ran here
+    members = json.load(open(p if os.path.exists(p) else os.path.join(ROOT, 'build', 'members.json')))
     defs, uses, users = collect()
     witnesses = collections.defaultdict(set)
     for va, (unit, dproto) in defs.items():

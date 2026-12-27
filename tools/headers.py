@@ -9,6 +9,9 @@ original uses. Members a candidate declares but never touches prove nothing and 
 proved member at its offset, pads the gaps it knows nothing about, and names the function that proved each member,
 so a new candidate can copy the parts it needs (candidates stay self-contained).
 
+A placeholder type (`Object_<address>`) that only one unit proves is left out, with build/members.json: nobody else can use it, and
+there are more than 80,000 of them. build/.members_all.json has them too (git-ignored; tools/typeunify.py reads it).
+
 The new header is compiled before it takes the place of the old one: when it doesn't compile, the old one stays and the
 exit code isn't 0 (tools/headers_test.py).
 """
@@ -26,6 +29,11 @@ BUILTIN = {'int', 'unsigned', 'char', 'short', 'long', 'float', 'double', 'bool'
 STDINT = {'%sint%d_t' % (u, n): 'typedef %s %sint%d_t;' % (t, u, n) for n, s, w in (
     (8, 'signed char', 'unsigned char'), (16, 'short', 'unsigned short'), (32, 'int', 'unsigned int'),
     (64, 'long long', 'unsigned long long')) for u, t in (('', s), ('u', w))}
+# words that are types of the language itself: a C source's `typedef char bool;` can't go into a C++ header
+KEYWORDS = {'bool', 'wchar_t', 'char16_t', 'char32_t', 'int', 'char', 'short', 'long', 'float', 'double', 'void', 'signed', 'unsigned'}
+# a name made up for one function's draft: Object_1418D1440, Array_14046C780_2
+PLACEHOLDER = re.compile(r'^[A-Za-z]\w*?_(?:0000000)?1[0-9A-F]{8}(?:_\w+)?$')
+ALL_MEMBERS = '.members_all.json'     # in build/: members.json and the placeholders of one unit (git-ignored)
 OUT = os.path.join(ROOT, 'Source', 'Include', 'D2R', 'Structs.h')
 # protobuf's scalar typedefs (google/protobuf/stubs/common.h on MSVC); the header includes no protobuf header
 PB_SCALARS = {'int32': '__int32', 'int64': '__int64', 'uint32': 'unsigned __int32', 'uint64': 'unsigned __int64'}
@@ -166,6 +174,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true')
     a = ap.parse_args()
+    units = collections.defaultdict(set)        # struct -> the units that prove a member of it
     proved = collections.defaultdict(dict)      # struct -> member -> (offset, size, decl, va)
     conflicts, aliases, alias_from = [], {}, {}
     scalars = {}                                # va -> {alias: the built-in type it means in that source}
@@ -184,10 +193,15 @@ def main():
             ft = re.search(r'^typedef\s+.+?\b(\w+)\s*\(', t) if t.startswith('typedef') and not fp else None      # typedef R Name(...)
             tail = re.findall(r'(\w+)\s*(?:\[[^\]]*\])?\s*;$', t)
             name = m.group(2) or (fp.group(1) if fp else ft.group(1) if ft else tail[0] if tail else '')
-            if not name:
+            if not name or name in KEYWORDS:
                 continue
+            own = set(re.findall(r'(?m)^\s*typedef\b[^;{]*?\b(\w+)\s*;', src))
             bare = re.match(r'^typedef\s+(\w+)\s+(\w+)\s*;$', t)          # typedef _iobuf FILE; needs the struct keyword
-            if bare and bare.group(1) not in BUILTIN:                       # in the header, which declares no _iobuf
+            if bare and name in STDINT and bare.group(1) not in BUILTIN:
+                t, bare = STDINT[name], None                                # ICU's `typedef INT32 int32_t;`, INT32 from <windows.h>
+            if re.match(r'^typedef\s+(?:struct\s+|union\s+)?(\w+)\s+\1\s*;$', t):
+                continue                                                    # C's `typedef struct X X;` says nothing in C++
+            if bare and bare.group(1) not in BUILTIN and bare.group(1) not in own:      # in the header, which declares no _iobuf
                 t = 'typedef struct %s %s;' % (bare.group(1), bare.group(2))
             # a type from a namespace (`using Storage = entt::basic_storage<...>;`): the header includes no library and
             # declares no namespace, so it could not compile it. A member of that type gets a size-only definition below
@@ -223,6 +237,7 @@ def main():
             if old and old[0] != off:
                 conflicts.append('%s::%s at 0x%X (%s) and 0x%X (0x%s)' % (n, f, old[0], old[3], off, d))
                 continue
+            units[n].add(d)
             proved[n].setdefault(f, (off, size, decl, '0x%016X' % int(d, 16)))
     # an agreed name (build/member_names.csv) that some unit proves replaces what other units call that member, and what they
     # wrongly give that name
@@ -235,8 +250,13 @@ def main():
         if name not in aliases:
             aliases[name], alias_from[name] = t, None
     _flush_cache()
-    json.dump({n: {f: [o, sz, decl, va] for f, (o, sz, decl, va) in mem.items()} for n, mem in proved.items()},
-              open(os.path.join(ROOT, 'build', 'members.json'), 'w'), indent=0, sort_keys=True)
+    table = lambda: {n: {f: [o, sz, decl, va] for f, (o, sz, decl, va) in mem.items()} for n, mem in proved.items()}
+    if not a.check:
+        json.dump(table(), open(os.path.join(ROOT, 'build', ALL_MEMBERS), 'w'), indent=0, sort_keys=True)
+    for n in [n for n in proved if PLACEHOLDER.match(n) and len(units[n]) < 2]:
+        del proved[n]
+    if not a.check:
+        json.dump(table(), open(os.path.join(ROOT, 'build', 'members.json'), 'w'), indent=0, sort_keys=True)
     # one source's other name for a built-in type can be another's struct (`Size`: unsigned long long in most, a width and a
     # height in 0x1402D61F0). The header can only declare the struct, so a member keeps the built-in type its own source means
     for n, mem in proved.items():
@@ -253,6 +273,24 @@ def main():
         print('CONFLICT ' + c)
     if a.check:
         sys.exit(1 if conflicts else 0)
+
+    # an alias written with a type the header can't name (`typedef volatile LONG u_atomic_int32_t;`, a template) goes, and then what was
+    # written with that alias; a member of such a type gets a size-only definition below
+    plain = BUILTIN | {'typedef', 'using', 'const', 'struct', 'union', 'enum', 'volatile', '__cdecl', '__stdcall', '__fastcall', '__int8', '__int16'}
+    while True:
+        gone = []
+        for al, t in aliases.items():
+            if '(' in t:
+                continue                        # a function pointer: what it names is forward-declared below
+            code = re.sub(r'\[[^\]]*\]', '', t.rstrip(';'))
+            named = [w for w in re.findall(r'(?<![\w])[A-Za-z_]\w*', code) if w != al and w not in plain]
+            if '<' in t or any(w not in aliases and w not in proved and not re.search(r'\b(?:struct|union)\s+%s\b' % w, t) and
+                               not re.search(r'\b%s\s*(?:const\s*)?[*&]' % w, t) for w in named):
+                gone.append(al)
+        if not gone:
+            break
+        for al in gone:
+            del aliases[al]
 
     # by-value members need their type defined first; a type nothing proves gets a size-only definition
     byval, sizes_only = collections.defaultdict(set), {}
