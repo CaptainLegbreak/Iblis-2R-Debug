@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141605A30",
+ "target": "TextInput::OnKeyDown",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141605A30"
+ ],
+ "imports": {},
+ "source_sha256": "b6ea9e2983acf8275aa72ace2953476e3256ef3dbf6d49bbd5bd02c65bcfd556",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 19:32:41",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432DF980",
+ "target": "pm_dx11::Extension::EndAFRUpdate",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432DF980"
+ ],
+ "imports": {},
+ "source_sha256": "ebf29d4d6e9c89138c34d08ca55861709a7d14702a968239634a05f68aa57540",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:33:07",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001416A43B0",
+ "target": "MoviePlayerWidget::OnMessage",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001416A43B0"
+ ],
+ "imports": {},
+ "source_sha256": "941d223d3a664a2b4b1be51a727047265e88889f70f57bc772b3276de209435e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:32:42",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

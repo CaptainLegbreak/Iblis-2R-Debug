@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014158DE80",
+ "target": "UISystem::Update",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014158DE80"
+ ],
+ "imports": {},
+ "source_sha256": "ba6b93e9f5c3381843e7af33c6a9a617689a399e3c2e74c4e0e479e18f4d7ee3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:32:40",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

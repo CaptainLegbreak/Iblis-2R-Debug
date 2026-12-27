@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432C6290",
+ "target": "LibAlloc::NewBlock",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432C6290"
+ ],
+ "imports": {},
+ "source_sha256": "606b1f23ed70d99c62bbaf1a53425de7d664db3c02bbbaadb83fb65b977e0c20",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:33:04",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

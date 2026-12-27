@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432C60F0",
+ "target": "LibAlloc::PrintHeapInfo",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432C60F0"
+ ],
+ "imports": {},
+ "source_sha256": "bbbe992e33e384d1a42058910d233a6dc6950f09073c84a8dad33ce3293e30d5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:33:04",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

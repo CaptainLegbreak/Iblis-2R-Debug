@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432C47F0",
+ "target": "pm_win32::Instance::IsCompatible",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432C47F0"
+ ],
+ "imports": {},
+ "source_sha256": "5745e3b79fed51037d1bf39971c5935f7b893f3c4ea0a6ac6f489a29b1f50650",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:33:03",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

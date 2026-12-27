@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432B3BC0",
+ "target": "pmPackedTextureDesc::MipLevels",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432B3BC0"
+ ],
+ "imports": {},
+ "source_sha256": "a61fe441c4fcdae5f0ff718d1a21594dc0162a2d4bf777dc3a8c4ea847210839",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:33:02",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

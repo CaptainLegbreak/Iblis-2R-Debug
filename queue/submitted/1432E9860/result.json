@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432E9860",
+ "target": "pmPackedBufferDesc::Pack",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432E9860"
+ ],
+ "imports": {},
+ "source_sha256": "42004d5686b3d46419a5b48c8ea05bbaa52c17327a07c34a11797d7c22c17bdd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:33:07",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

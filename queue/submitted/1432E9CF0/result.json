@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432E9CF0",
+ "target": "pmPackedHeapDesc::Unpack",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432E9CF0"
+ ],
+ "imports": {},
+ "source_sha256": "d2e7d9efddba34e0167ed6fe2d54639c072bbeb464617c3bee7bd1b8a8b65e5b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:33:07",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

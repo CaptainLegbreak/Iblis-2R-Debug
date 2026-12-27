@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014327E0D0",
+ "target": "pmCmdList::BeginAFRUpdate",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014327E0D0"
+ ],
+ "imports": {},
+ "source_sha256": "d135923328f808cc802a942943e6855bee1f069760af5a71912d25eac899ad9e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:33:00",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

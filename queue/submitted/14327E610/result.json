@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014327E610",
+ "target": "pmCmdList::DispatchThreadsPerTile",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014327E610"
+ ],
+ "imports": {},
+ "source_sha256": "48a605cc285a4646870ecde3cb86e317906edc3164d77e36e9690ee5c943ace5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:33:01",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

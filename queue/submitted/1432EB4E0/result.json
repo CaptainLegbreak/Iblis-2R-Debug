@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432EB4E0",
+ "target": "pm_dx11::Instance::Init",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432EB4E0"
+ ],
+ "imports": {},
+ "source_sha256": "755c5c3d101972e655ac0990e1653d805f741ca8abbb5653d6a89c533a05d521",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:33:08",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

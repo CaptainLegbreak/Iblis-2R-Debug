@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432C65A0",
+ "target": "LibAlloc::Log",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432C65A0"
+ ],
+ "imports": {},
+ "source_sha256": "1a14a8a62f3b0d5550cced6034ed246af75a26dd8d0c2e45826340c1f9aab413",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:33:04",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

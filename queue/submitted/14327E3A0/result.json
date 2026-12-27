@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014327E3A0",
+ "target": "pmCmdList::SetTileDescriptorTable",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014327E3A0"
+ ],
+ "imports": {},
+ "source_sha256": "33ebfeb6ba2888435ba5c1674dc3218c91580522ec77d315831ca60dac684cca",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:33:01",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

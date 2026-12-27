@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432C5120",
+ "target": "LibAlloc::AllocateHandle",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432C5120"
+ ],
+ "imports": {},
+ "source_sha256": "7d9a8720964dd15b935bbd86c06351bbb3749d9a502ca2bf6912514b12b8f472",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:33:03",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

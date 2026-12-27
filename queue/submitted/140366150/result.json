@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140366150",
+ "target": "D2_ReportAssertMessage",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140366150"
+ ],
+ "imports": {},
+ "source_sha256": "0f848a2cac87976285f4d1ac7e8034c1c9973e2f579b415fbf0d0dbcc216e411",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:32:29",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

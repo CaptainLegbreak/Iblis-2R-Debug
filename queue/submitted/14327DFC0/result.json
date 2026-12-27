@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014327DFC0",
+ "target": "pmCmdList::AliasingBarrier",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014327DFC0"
+ ],
+ "imports": {},
+ "source_sha256": "030c432eb6a75cfdf02bd2ad81b540dc2c11c3888f3915205015b854ac9b7322",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:33:00",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

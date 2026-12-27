@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141A200B0",
+ "target": "pm_dx12::BundleDescriptorStorage::GetWriteOffset",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141A200B0"
+ ],
+ "imports": {},
+ "source_sha256": "397339c0d43557be589043783113cf1bdf831f0d170fc40e6d04339d81b02932",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:32:52",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

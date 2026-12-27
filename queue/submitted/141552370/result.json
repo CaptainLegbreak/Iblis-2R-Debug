@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141552370",
+ "target": "PreStep",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141552370"
+ ],
+ "imports": {},
+ "source_sha256": "b27301b2f30ee4c08f283ceba3b03a13c09e89cb5ea9a1bae5cd66cd1054bfdf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:32:40",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

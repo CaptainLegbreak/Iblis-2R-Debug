@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432E1050",
+ "target": "pm_dx11::CmdListImpl::EmitAccelCompactSize",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432E1050"
+ ],
+ "imports": {},
+ "source_sha256": "6e6d892f0f689a0bca3e890e96f3311c8bd559d5c3d6ae6969551719a4f0f66e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:33:07",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

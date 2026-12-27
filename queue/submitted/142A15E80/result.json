@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000142A15E80",
+ "target": "_bcObjectPoolRoundUpToNextMultiple",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000142A15E80"
+ ],
+ "imports": {},
+ "source_sha256": "8a4095262d23b60c3383f785d214015978077e01a5f4a687331760def0449f15",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:32:52",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 2,
+ "history": []
+}

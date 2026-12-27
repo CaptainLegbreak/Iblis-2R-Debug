@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432D3DC0",
+ "target": "pm_dxgi::GetSwapChainFormat",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432D3DC0"
+ ],
+ "imports": {},
+ "source_sha256": "25fb164bce213c06460c384bd3173705a298d9e3874bcfe4785ce9af652e0f13",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:33:05",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 3,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001432CE950",
+ "target": "pm_dxgi::Instance::Init",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001432CE950"
+ ],
+ "imports": {},
+ "source_sha256": "8c4c59729ca9f1a59d115ef6aa3d861961fd3c2b0c714a20418cba5613216a9b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 19:33:04",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}
